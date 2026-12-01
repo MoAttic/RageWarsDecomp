@@ -1,0 +1,477 @@
+#include "Engine/contpad.h"
+
+/* CONTPAD.CPP */
+
+/* Builds the player's analog input from its controller: remaps the buttons through g_controllerButtonRemap when the
+   profile asks for it (control modes 0 and 1), turns stick and C buttons into turn, pitch, strafe and
+   forward for the profile's control mode (pitch steps scale with the profile sensitivity, the frame time
+   g_frameElapsedTime and the player's 0x7EC damping; mode 1 recentres the pitch through Graphu64_DecayToZero while
+   moving), then writes the cubic-shaped turn and strafe and the pitch and forward copies.
+   The ROM keeps two pieces of dead source: a first per-mode table choice that the reset to NULL
+   overrides, and a pitch-mode test whose two arms are the same. gcc deletes the dead stores and the
+   merged branches, but their tests still load controlMode once more and keep the profile live
+   in a saved register across Graphu64_DecayToZero. */
+void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
+    AiProfile *profile;
+    f32 forward;
+    f32 sensitivity;
+    f32 pitchStep;
+    f32 pitch;
+    f32 strafeSquared;
+    f32 turnSquared;
+    f32 strafe;
+    f32 turn;
+    f32 recenterStep;
+    f32 pitchLimit;
+    f32 nextPitch;
+    f32 shapedStrafe;
+    ButtonRemap *remap;
+    s32 sourceButtons;
+    s32 mappedButtons;
+    s32 strafeButtons;
+    s32 forwardButtons;
+    s32 moveButtons;
+    s32 pitchButtons;
+    s8 stickY;
+    s8 controlMode;
+    struct ControllerProfile *controller;
+
+    profile = player->profile;
+    sensitivity = 1.0f - (player->state7EC * 0.99f);
+    controller = input->controller;
+    pitchStep = (f32)profile->sensitivity * 0.0078125f - 1.0f;
+    pitchStep = pitchStep * 0.75f + 1.0f;
+    pitchStep *= g_frameElapsedTime * (sensitivity * 0.1f);
+    switch (profile->controlMode) {
+    case 0:
+        remap = g_controllerButtonRemap;
+        break;
+    case 1:
+        remap = g_controllerButtonRemap;
+        break;
+    }
+    remap = NULL;
+    if (profile->controlMode < 2) {
+        if (profile->controlMode >= 0 && profile->remap == 1) {
+            remap = g_controllerButtonRemap;
+        }
+    }
+    if (remap != NULL) {
+        input->buttons = 0;
+        input->pressedButtons = 0;
+        input->history[0] = 0;
+        input->history[1] = 0;
+        input->buttonState = 0;
+        if (remap->source != 0) {
+            do {
+                sourceButtons = remap->source;
+                mappedButtons = remap->mapped;
+                if (controller->buttons & sourceButtons) {
+                    input->buttons |= mappedButtons;
+                }
+                if (controller->pressedButtons & sourceButtons) {
+                    input->pressedButtons |= mappedButtons;
+                }
+                if (controller->history[0] & sourceButtons) {
+                    input->history[0] |= mappedButtons;
+                }
+                if (controller->history[1] & sourceButtons) {
+                    input->history[1] |= mappedButtons;
+                }
+                remap++;
+                if (controller->buttonState & sourceButtons) {
+                    input->buttonState |= mappedButtons;
+                }
+            } while (remap->source != 0);
+        }
+    } else {
+        input->buttons = controller->buttons;
+        input->pressedButtons = controller->pressedButtons;
+        input->history[0] = controller->history[0];
+        input->history[1] = controller->history[1];
+        input->buttonState = controller->buttonState;
+    }
+    controlMode = profile->controlMode;
+    switch (controlMode) {
+    case 0:
+        strafeButtons = input->buttons;
+        if (strafeButtons & 1) {
+            input->strafe = 1.0f;
+        } else if (strafeButtons & 2) {
+            input->strafe = -1.0f;
+        } else {
+            input->strafe = 0.0f;
+        }
+        forwardButtons = input->buttons;
+        input->turn = controller->previousStickX * 0.0125f;
+        if (forwardButtons & 8) {
+            input->forward = 1.0f;
+        } else if (forwardButtons & 4) {
+            input->forward = -1.0f;
+        } else {
+            input->forward = 0.0f;
+        }
+        if (profile->pitchMode != 0) {
+            input->pitch = controller->previousStickY * 0.0125f;
+        } else if (player->locked == 0) {
+            stickY = controller->previousStickY;
+            if (stickY != 0) {
+                input->pitch += pitchStep * 0.0125f * stickY;
+            }
+            pitch = input->pitch;
+            if (1.0f < pitch) {
+                input->pitch = 1.0f;
+            } else if (pitch < -1.0f) {
+                input->pitch = -1.0f;
+            }
+        }
+        break;
+    case 1:
+        moveButtons = input->buttons;
+        input->turn = controller->previousStickX * 0.0125f;
+        if (moveButtons & 1) {
+            input->strafe = 1.0f;
+        } else if (moveButtons & 2) {
+            input->strafe = -1.0f;
+        } else {
+            input->strafe = 0.0f;
+        }
+        if (player->locked == 0) {
+            input->forward = controller->previousStickY * 0.0125f;
+        } else {
+            input->forward = 0.0f;
+        }
+        pitchButtons = input->buttons;
+        if (!(pitchButtons & 0x10)) {
+            if (pitchButtons & 8) {
+                nextPitch = input->pitch + pitchStep * 0.75f;
+                pitchLimit = 1.0f;
+                if (pitchLimit < nextPitch) {
+                    nextPitch = pitchLimit;
+                }
+                input->pitch = nextPitch;
+            } else if (pitchButtons & 4) {
+                nextPitch = input->pitch - pitchStep * 0.75f;
+                pitchLimit = -1.0f;
+                if (nextPitch < pitchLimit) {
+                    nextPitch = pitchLimit;
+                }
+                input->pitch = nextPitch;
+            } else if (profile->pitchMode != 0) {
+                forward = input->forward;
+                if (forward != 0.0f && player->state7E8 == 0) {
+                    recenterStep = forward * (sensitivity * 0.1f);
+                    if (recenterStep < 0.0f) {
+                        recenterStep = -recenterStep;
+                    }
+                    input->pitch = Graphu64_DecayToZero(input->pitch, recenterStep);
+                }
+            }
+        }
+        break;
+    }
+    strafe = input->strafe;
+    strafeSquared = strafe * strafe;
+    if (strafeSquared < 0.0f) {
+        shapedStrafe = strafe * -strafeSquared;
+    } else {
+        shapedStrafe = strafe * strafeSquared;
+    }
+    turn = input->turn;
+    turnSquared = turn * turn;
+    input->shapedStrafe = shapedStrafe;
+    if (turnSquared < 0.0f) {
+        input->shapedTurn = turn * -turnSquared;
+    } else {
+        input->shapedTurn = turn * turnSquared;
+    }
+    if (profile->pitchMode != 0) {
+        input->shapedForward = input->forward;
+        input->shapedPitch = input->pitch;
+    } else {
+        input->shapedForward = input->forward;
+        input->shapedPitch = input->pitch;
+    }
+}
+
+void ContPad_InitControllerInput(struct AnimationResourceHandleView *input, s32 attributes) {
+    ContPad_ClearControllerInput(input);
+    (((struct ControllerInput *) ((s8 *) input))->controller) = (struct ControllerProfile *)attributes;
+}
+
+/** Clear the object's fields, preserving the field. */
+void ContPad_ClearControllerInput(Shared_Input *object) {
+    object->word0 = 0;
+    object->word4 = 0;
+    object->word8 = 0;
+    object->wordC = 0;
+    object->word14 = 0;
+    object->word18 = 0;
+    object->word1C = 0;
+    object->word20 = 0;
+    object->held = 0;
+    object->pressed = 0;
+    object->reservedWord = 0;
+    object->reservedWord1 = 0;
+    object->reservedWord2 = 0;
+}
+
+s32 ContPad_SwapButtonPairs(s32 buttons)
+{
+  int secondSourceMask;
+  s32 remappedButtons;
+  secondSourceMask = 0x80000;
+  remappedButtons = buttons & 0xFFF6FFF3;
+  if (buttons & 0x10000)
+  {
+    remappedButtons |= 8;
+  }
+  if (buttons & 8)
+  {
+    remappedButtons = remappedButtons | 0x10000;
+  }
+  if (buttons & secondSourceMask)
+  {
+    remappedButtons |= 4;
+  }
+  if (buttons & 4)
+  {
+    remappedButtons |= 0x80000;
+  }
+  return remappedButtons;
+}
+
+/* G_CONTROLLERBUTTONREMAP_DE.CPP */
+#if defined(VERSION_DE)
+ButtonRemap g_controllerButtonRemap[20] = {
+    { 0x8000, 0x8000 },
+    { 0x4000, 0x4000 },
+    { 0x20, 0x10 },
+    { 0x10, 0x20 },
+    { 0x2000, 0x2000 },
+    { 0x1000, 0x1000 },
+    { 0x800, 0x8 },
+    { 0x200, 0x2 },
+    { 0x100, 0x1 },
+    { 0x400, 0x4 },
+    { 0x8, 0x800 },
+    { 0x2, 0x200 },
+    { 0x1, 0x100 },
+    { 0x4, 0x400 },
+    { 0x10000, 0x10000 },
+    { 0x20000, 0x20000 },
+    { 0x40000, 0x40000 },
+    { 0x80000, 0x80000 },
+    { 0, 0 },
+    /* The DE table holds one more record after its terminator; no instruction reads it. */
+    { 0, (s32)0xFFFFFFFF },
+};
+#endif
+
+/* G_CONTROLLERBUTTONREMAP_RESOURCES.CPP */
+#if defined(VERSION_EU)
+ButtonRemap g_controllerButtonRemap[19] = {
+    { 0x8000, 0x8000 },
+    { 0x4000, 0x4000 },
+    { 0x20, 0x10 },
+    { 0x10, 0x20 },
+    { 0x2000, 0x2000 },
+    { 0x1000, 0x1000 },
+    { 0x800, 0x8 },
+    { 0x200, 0x2 },
+    { 0x100, 0x1 },
+    { 0x400, 0x4 },
+    { 0x8, 0x800 },
+    { 0x2, 0x200 },
+    { 0x1, 0x100 },
+    { 0x4, 0x400 },
+    { 0x10000, 0x10000 },
+    { 0x20000, 0x20000 },
+    { 0x40000, 0x40000 },
+    { 0x80000, 0x80000 },
+    { 0, 0 },
+};
+#if defined(VERSION_EU)
+char g_staleTextEnToute[8] __attribute__((aligned(4))) = "EN TOUTE";
+#endif
+#endif
+
+/* G_CONTROLLERBUTTONREMAP.CPP */
+#if defined(VERSION_EU_X)
+ButtonRemap g_controllerButtonRemap[19] = {
+    { 0x8000, 0x8000 },
+    { 0x4000, 0x4000 },
+    { 0x20, 0x10 },
+    { 0x10, 0x20 },
+    { 0x2000, 0x2000 },
+    { 0x1000, 0x1000 },
+    { 0x800, 0x8 },
+    { 0x200, 0x2 },
+    { 0x100, 0x1 },
+    { 0x400, 0x4 },
+    { 0x8, 0x800 },
+    { 0x2, 0x200 },
+    { 0x1, 0x100 },
+    { 0x4, 0x400 },
+    { 0x10000, 0x10000 },
+    { 0x20000, 0x20000 },
+    { 0x40000, 0x40000 },
+    { 0x80000, 0x80000 },
+    { 0, 0 },
+};
+float g_controllerStickScalePair[2] = {
+    1.0341676f, 1.0330299f,
+};
+#endif
+
+/* G_CONTROLLERBUTTONREMAP_US.CPP */
+#if defined(VERSION_US)
+ButtonRemap g_controllerButtonRemap[19] = {
+    { 0x8000, 0x8000 },
+    { 0x4000, 0x4000 },
+    { 0x20, 0x10 },
+    { 0x10, 0x20 },
+    { 0x2000, 0x2000 },
+    { 0x1000, 0x1000 },
+    { 0x800, 0x8 },
+    { 0x200, 0x2 },
+    { 0x100, 0x1 },
+    { 0x400, 0x4 },
+    { 0x8, 0x800 },
+    { 0x2, 0x200 },
+    { 0x1, 0x100 },
+    { 0x4, 0x400 },
+    { 0x10000, 0x10000 },
+    { 0x20000, 0x20000 },
+    { 0x40000, 0x40000 },
+    { 0x80000, 0x80000 },
+    { 0, 0 },
+};
+/* Bytes the original holds up to the next 16-byte object boundary; no instruction reads them. */
+unsigned int g_buttonRemapTagWords[2] = {
+    0x4E476571, 0x75520000,
+};
+#endif
+
+/* G_CONTROLLERBUTTONREMAP_CONTPAD.CPP */
+#if defined(VERSION_US_REV1)
+
+ButtonRemap g_controllerButtonRemap[19] = {
+    { 0x8000, 0x8000 },
+    { 0x4000, 0x4000 },
+    { 0x20, 0x10 },
+    { 0x10, 0x20 },
+    { 0x2000, 0x2000 },
+    { 0x1000, 0x1000 },
+    { 0x800, 0x8 },
+    { 0x200, 0x2 },
+    { 0x100, 0x1 },
+    { 0x400, 0x4 },
+    { 0x8, 0x800 },
+    { 0x2, 0x200 },
+    { 0x1, 0x100 },
+    { 0x4, 0x400 },
+    { 0x10000, 0x10000 },
+    { 0x20000, 0x20000 },
+    { 0x40000, 0x40000 },
+    { 0x80000, 0x80000 },
+    { 0, 0 },
+};
+#endif
+#if defined(VERSION_US_REV1)
+
+/* Bytes the original holds up to the next 16-byte object boundary; no instruction reads them. */
+unsigned int g_buttonRemapScalePair[2] = {
+    0x3F84F47C, 0x3F84CF4E,
+};
+#endif
+
+/* CONTROL_RESETCONTROLLERPAK_DATA.CPP */
+
+#if defined(VERSION_DE)
+u8 g_controllerInputReady = 0;
+#endif
+#if defined(VERSION_EU)
+u8 g_controllerInputReady = 0;
+#endif
+#if defined(VERSION_EU_X)
+u8 g_controllerInputReady = 0;
+#endif
+#if defined(VERSION_US)
+u8 g_controllerInputReady = 0;
+#endif
+#if defined(VERSION_US_REV1)
+u8 g_controllerInputReady = 0;
+#endif
+
+/* OVLGAME_INITIALIZECONTROLLERSESSION_DATA.CPP */
+
+unsigned char g_OvlgameInitializecontrollersessionEncodedBytes[1] __attribute__((aligned(1))) = {
+    0x00,
+};
+
+#ifdef VERSION_DE
+/* A 16-bit flag followed by seven 32-bit words that start two bytes in, so the record is packed to keep them unaligned. Its words are read at g_frontendTransitionCountdown. */
+struct {
+    unsigned short flag;
+    unsigned int countdownWords[7];
+} __attribute__((packed)) g_controllerSessionCountdownRecord = {
+    0x0000,
+    {
+        0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000001,
+        0x0000F000, 0x0001E800, 0x0001CC00,
+    },
+};
+#endif
+#ifdef VERSION_EU
+/* A 16-bit flag followed by seven 32-bit words that start two bytes in, so the record is packed to keep them unaligned. Its words are read at g_frontendTransitionCountdown. */
+struct {
+    unsigned short flag;
+    unsigned int countdownWords[7];
+} __attribute__((packed)) g_controllerSessionCountdownRecord = {
+    0x0000,
+    {
+        0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000001,
+        0x4C455552, 0x20434F4D, 0x50524548,
+    },
+};
+#endif
+#ifdef VERSION_EU_X
+/* A 16-bit flag followed by seven 32-bit words that start two bytes in, so the record is packed to keep them unaligned. Its words are read at g_frontendTransitionCountdown. */
+struct {
+    unsigned short flag;
+    unsigned int countdownWords[7];
+} __attribute__((packed)) g_controllerSessionCountdownRecord = {
+    0x0000,
+    {
+        0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000001,
+        0x3F835A18, 0x3F8334A1, 0x3F830F24,
+    },
+};
+#endif
+#ifdef VERSION_US
+/* A 16-bit flag followed by seven 32-bit words that start two bytes in, so the record is packed to keep them unaligned. Its words are read at g_frontendTransitionCountdown. */
+struct {
+    unsigned short flag;
+    unsigned int countdownWords[7];
+} __attribute__((packed)) g_controllerSessionCountdownRecord = {
+    0x0000,
+    {
+        0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000001,
+        0x45425241, 0x4C5F424F, 0x52455F42,
+    },
+};
+#endif
+#ifdef VERSION_US_REV1
+/* A 16-bit flag followed by seven 32-bit words that start two bytes in, so the record is packed to keep them unaligned. Its words are read at g_frontendTransitionCountdown. */
+struct {
+    unsigned short flag;
+    unsigned int countdownWords[7];
+} __attribute__((packed)) g_controllerSessionCountdownRecord = {
+    0x0000,
+    {
+        0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000001,
+        0x3F83EFAF, 0x3F83CA53, 0x3F83A4F0,
+    },
+};
+#endif
