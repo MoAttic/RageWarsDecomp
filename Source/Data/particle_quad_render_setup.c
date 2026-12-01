@@ -1,0 +1,148 @@
+#if defined(VERSION_EU_X)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#include "Fx/fx_address_symbols.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+typedef struct FillFade {
+    f32 alpha;
+    f32 target;
+} FillFade;
+
+struct ParticleQuadRenderSetup {
+    unsigned int words0[70];
+    char text1[8];
+} g_particleQuadRenderSetup = {
+    {
+        0xE3001001, 0x00000000, 0xD7000002, 0x80008000, 0xD9F9FBFF, 0x00000000, 0xD9FFFFFF, 0x00210004,
+        0xFCFF97FF, 0xFFFFFE38, 0xE200001C, 0xC8104B50, 0xDB040004, 0x00000001, 0xDB04000C, 0x00000001,
+        0xDB040014, 0x0000FFFF, 0xDB04001C, 0x0000FFFF, 0x01004008, (unsigned int)g_particleQuadVertices, 0xDF000000, 0x00000000,
+        0xE3001001, 0x00000000, 0xD7FF0002, 0x80008000, 0xD9F9FBFF, 0x00000000, 0xD9FFFFFF, 0x00210004,
+        0xFCFF97FF, 0xFFFFFE38, 0xE200001C, 0xC8104E50, 0xDB040004, 0x00000001, 0xDB04000C, 0x00000001,
+        0xDB040014, 0x0000FFFF, 0xDB04001C, 0x0000FFFF, 0xDF000000, 0x00000000, 0xE3001001, 0x00000000,
+        0xD7000002, 0x80008000, 0xD9F9FBFF, 0x00000000, 0xD9FFFFFF, 0x00210004, 0xFCFF97FF, 0xFFFDFE38,
+        0xE200001C, 0xC8104B50, 0xDB040004, 0x00000001, 0xDB04000C, 0x00000001, 0xDB040014, 0x0000FFFF,
+        0xDB04001C, 0x0000FFFF, 0x01004008, (unsigned int)g_particleQuadVertices, 0xDF000000, 0x00000000, 0x454E5420, 0x4F4E2054,
+    },
+    "ENT ON T",
+};
+#endif

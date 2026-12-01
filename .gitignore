@@ -1,0 +1,15 @@
+/.env
+/asm/
+/build/
+/roms/
+/tools/abumas/
+/tools/gcc-2.7.2-sn64/
+/tools/gcc-2.8.1-sn64/
+/tools/*.tar.gz
+/local.mk
+*.z64
+*.n64
+*.v64
+.abu/
+.tmp/
+__pycache__/

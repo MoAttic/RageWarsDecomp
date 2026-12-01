@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350"><desc id="rom-credit">Exact ROM coverage 8,388,608 of 8,388,608 bytes.</desc><style>text{font:10px monospace;fill:#6b675c}.q0{fill:#d9d4c7}.q1{fill:#e3e2f2}.q2{fill:#d6d6ef}.q3{fill:#c8c9ec}.q4{fill:#babce8}.q5{fill:#acafe4}.q6{fill:#9ea2df}.q7{fill:#9094d8}.q8{fill:#8186cf}.q9{fill:#7277c4}.q10{fill:#1b1a17}@media (prefers-color-scheme:dark){text{fill:#a8a293}.q0{fill:#4a463d}.q1{fill:#35375a}.q2{fill:#3c3f66}.q3{fill:#444772}.q4{fill:#4d517f}.q5{fill:#575b8c}.q6{fill:#62669a}.q7{fill:#6e72a8}.q8{fill:#7b7fb6}.q9{fill:#888cc4}.q10{fill:#d6d0bd}}</style>
+<text x="0" y="10">0x000000</text>
+<text x="0" y="27">0x010000</text>
+<text x="0" y="44">0x020000</text>
+<text x="0" y="61">0x030000</text>
+<text x="0" y="78">0x040000</text>
+<text x="0" y="95">0x050000</text>
+<text x="0" y="112">0x060000</text>
+<text x="0" y="129">0x070000</text>
+<text x="0" y="146">0x080000</text>
+<text x="0" y="163">0x090000</text>
+<text x="0" y="180">0x0A0000</text>
+<text x="0" y="197">0x0B0000</text>
+<text x="0" y="214">0x0C0000</text>
+<text x="0" y="231">0x160000</text>
+<text x="0" y="248">0x170000</text>
+<text x="0" y="265">0x180000</text>
+<text x="0" y="282">0x190000</text>
+<text x="0" y="299">0x1A0000</text>
+<text x="0" y="316">0x1B0000</text>
+<path class="q10" d="M104.5 0h91.3v13h-91.3zM196.2 0h515.8v13h-515.8zM64 17h648v13h-648zM64 34h648v13h-648zM64 51h648v13h-648zM64 68h648v13h-648zM64 85h648v13h-648zM64 102h648v13h-648zM64 119h648v13h-648zM64 136h648v13h-648zM64 153h648v13h-648zM64 170h563.6v13h-563.6zM637 170h75v13h-75zM64 187h648v13h-648zM64 204h300.4v13h-300.4zM631 221h81v13h-81zM64 238h648v13h-648zM64 255h648v13h-648zM64 272h648v13h-648zM64 289h321.6v13h-321.6zM386 289h202.2v13h-202.2zM588.7 289h123.3v13h-123.3zM64 306h376.2v13h-376.2zM454.4 306h8.9v13h-8.9zM468.5 306h115.8v13h-115.8z"/>
+<rect class="q0" x="64" y="329" width="28" height="6"/><rect class="q3" x="94" y="329" width="72" height="6"/><rect class="q7" x="168" y="329" width="72" height="6"/><rect class="q10" x="242" y="329" width="28" height="6"/><text x="64" y="346">0 %</text><text x="270" y="346" text-anchor="end">100 %</text>
+</svg>

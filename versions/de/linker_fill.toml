@@ -1,0 +1,3035 @@
+# Retained bytes in gaps between linked ROM sections or objects.
+version = "de"
+
+[[fill]]
+object = "1"
+section = ".game_code"
+rom = 0x2E68
+address = 0x80202268
+size = 8
+bytes = "063fb64e2bdf9701"
+provenance = "unattributed"
+
+[[fill]]
+object = "3"
+section = ".game_code"
+rom = 0x3898
+address = 0x80202C98
+size = 8
+bytes = "5b735181b703be02"
+provenance = "unattributed"
+
+[[fill]]
+object = "4"
+section = ".game_code"
+rom = 0x4C2C
+address = 0x8020402C
+size = 4
+bytes = "ddc190fc"
+provenance = "unattributed"
+
+[[fill]]
+object = "6"
+section = ".game_code"
+rom = 0x5468
+address = 0x80204868
+size = 8
+bytes = "f041c0a8c1c218fd"
+provenance = "unattributed"
+
+[[fill]]
+object = "7"
+section = ".game_code"
+rom = 0x5C94
+address = 0x80205094
+size = 12
+bytes = "390000000400000010000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "12"
+section = ".game_code"
+rom = 0x8BF8
+address = 0x80207FF8
+size = 8
+bytes = "428da56d4312caba"
+provenance = "unattributed"
+
+[[fill]]
+object = "16"
+section = ".game_code"
+rom = 0xDF64
+address = 0x8020D364
+size = 12
+bytes = "a66bfb059fa5010aa0698dcd"
+provenance = "unattributed"
+
+[[fill]]
+object = "17"
+section = ".game_code"
+rom = 0xE804
+address = 0x8020DC04
+size = 12
+bytes = "12f214ac4a1200039629070c"
+provenance = "unattributed"
+
+[[fill]]
+object = "19"
+section = ".game_code"
+rom = 0xE9D4
+address = 0x8020DDD4
+size = 12
+bytes = "009af908af4f7a8a60040061"
+provenance = "unattributed"
+
+[[fill]]
+object = "20"
+section = ".game_code"
+rom = 0xF604
+address = 0x8020EA04
+size = 12
+bytes = "6f857bac71eb24f7ce54520a"
+provenance = "unattributed"
+
+[[fill]]
+object = "22"
+section = ".game_code"
+rom = 0xFB54
+address = 0x8020EF54
+size = 12
+bytes = "d0547742976c84ba7231a1e8"
+provenance = "unattributed"
+
+[[fill]]
+object = "23"
+section = ".game_code"
+rom = 0x102B8
+address = 0x8020F6B8
+size = 8
+bytes = "0ed090b368328e00"
+provenance = "unattributed"
+
+[[fill]]
+object = "25"
+section = ".game_code"
+rom = 0x10D78
+address = 0x80210178
+size = 8
+bytes = "7235699eb7fd4342"
+provenance = "unattributed"
+
+[[fill]]
+object = "26"
+section = ".game_code"
+rom = 0x10E28
+address = 0x80210228
+size = 8
+bytes = "48478600e4eab100"
+provenance = "unattributed"
+
+[[fill]]
+object = "27"
+section = ".game_code"
+rom = 0x112DC
+address = 0x802106DC
+size = 4
+bytes = "32ec1593"
+provenance = "unattributed"
+
+[[fill]]
+object = "28"
+section = ".game_code"
+rom = 0x11C14
+address = 0x80211014
+size = 12
+bytes = "3391bb8e543aa8c22ecc93c0"
+provenance = "unattributed"
+
+[[fill]]
+object = "29"
+section = ".game_code"
+rom = 0x11D1C
+address = 0x8021111C
+size = 4
+bytes = "12ed5f05"
+provenance = "unattributed"
+
+[[fill]]
+object = "30"
+section = ".game_code"
+rom = 0x13264
+address = 0x80212664
+size = 12
+bytes = "ad2000088ce5000024e70004"
+provenance = "unattributed"
+
+[[fill]]
+object = "31"
+section = ".game_code"
+rom = 0x13958
+address = 0x80212D58
+size = 8
+bytes = "265200012610ffff"
+provenance = "unattributed"
+
+[[fill]]
+object = "32"
+section = ".game_code"
+rom = 0x13A04
+address = 0x80212E04
+size = 12
+bytes = "3c02800d8c42813027bdffb8"
+provenance = "unattributed"
+
+[[fill]]
+object = "34"
+section = ".game_code"
+rom = 0x13DD8
+address = 0x802131D8
+size = 8
+bytes = "8c4300048c440008"
+provenance = "unattributed"
+
+[[fill]]
+object = "35"
+section = ".game_code"
+rom = 0x13F3C
+address = 0x8021333C
+size = 4
+bytes = "34840010"
+provenance = "unattributed"
+
+[[fill]]
+object = "36"
+section = ".game_code"
+rom = 0x144E8
+address = 0x802138E8
+size = 8
+bytes = "1040001202602021"
+provenance = "unattributed"
+
+[[fill]]
+object = "39"
+section = ".game_code"
+rom = 0x1822C
+address = 0x8021762C
+size = 4
+bytes = "00804021"
+provenance = "unattributed"
+
+[[fill]]
+object = "41"
+section = ".game_code"
+rom = 0x19EB4
+address = 0x802192B4
+size = 12
+bytes = "c620014c4601000246001080"
+provenance = "unattributed"
+
+[[fill]]
+object = "48"
+section = ".game_code"
+rom = 0x343C8
+address = 0x802337C8
+size = 8
+bytes = "c6010004c6000008"
+provenance = "unattributed"
+
+[[fill]]
+object = "51"
+section = ".game_code"
+rom = 0x3B0DC
+address = 0x8023A4DC
+size = 4
+bytes = "02202021"
+provenance = "unattributed"
+
+[[fill]]
+object = "52"
+section = ".game_code"
+rom = 0x3C5A4
+address = 0x8023B9A4
+size = 12
+bytes = "afb1001c0c0994d0afb00018"
+provenance = "unattributed"
+
+[[fill]]
+object = "53"
+section = ".game_code"
+rom = 0x3DBC8
+address = 0x8023CFC8
+size = 8
+bytes = "27bdfff03c01800d"
+provenance = "unattributed"
+
+[[fill]]
+object = "54"
+section = ".game_code"
+rom = 0x3DBD8
+address = 0x8023CFD8
+size = 8
+bytes = "c4203610460008c2"
+provenance = "unattributed"
+
+[[fill]]
+object = "55"
+section = ".game_code"
+rom = 0x3F9F8
+address = 0x8023EDF8
+size = 8
+bytes = "3c018010ac22ffcc"
+provenance = "unattributed"
+
+[[fill]]
+object = "56"
+section = ".game_code"
+rom = 0x3FAFC
+address = 0x8023EEFC
+size = 4
+bytes = "afbf014c"
+provenance = "unattributed"
+
+[[fill]]
+object = "57"
+section = ".game_code"
+rom = 0x40344
+address = 0x8023F744
+size = 12
+bytes = "afb601b800c0b021afbe01c0"
+provenance = "unattributed"
+
+[[fill]]
+object = "58"
+section = ".game_code"
+rom = 0x4125C
+address = 0x8024065C
+size = 4
+bytes = "8fa80b6c"
+provenance = "unattributed"
+
+[[fill]]
+object = "59"
+section = ".game_code"
+rom = 0x412CC
+address = 0x802406CC
+size = 4
+bytes = "afb3004c"
+provenance = "unattributed"
+
+[[fill]]
+object = "60"
+section = ".game_code"
+rom = 0x4254C
+address = 0x8024194C
+size = 4
+bytes = "afb000f0"
+provenance = "unattributed"
+
+[[fill]]
+object = "62"
+section = ".game_code"
+rom = 0x44688
+address = 0x80243A88
+size = 8
+bytes = "afbf02e8afb502e4"
+provenance = "unattributed"
+
+[[fill]]
+object = "63"
+section = ".game_code"
+rom = 0x45964
+address = 0x80244D64
+size = 12
+bytes = "ac400000ac400004ac400008"
+provenance = "unattributed"
+
+[[fill]]
+object = "65"
+section = ".game_code"
+rom = 0x46928
+address = 0x80245D28
+size = 8
+bytes = "00c0a021afb30044"
+provenance = "unattributed"
+
+[[fill]]
+object = "68"
+section = ".game_code"
+rom = 0x4F584
+address = 0x8024E984
+size = 12
+bytes = "24020003afbf002cafb20028"
+provenance = "unattributed"
+
+[[fill]]
+object = "69"
+section = ".game_code"
+rom = 0x50544
+address = 0x8024F944
+size = 12
+bytes = "afb0006000c08021afb3006c"
+provenance = "unattributed"
+
+[[fill]]
+object = "70"
+section = ".game_code"
+rom = 0x51A68
+address = 0x80250E68
+size = 8
+bytes = "02002021afbf0028"
+provenance = "unattributed"
+
+[[fill]]
+object = "72"
+section = ".game_code"
+rom = 0x55ED8
+address = 0x802552D8
+size = 8
+bytes = "0000302100c03821"
+provenance = "unattributed"
+
+[[fill]]
+object = "73"
+section = ".game_code"
+rom = 0x56228
+address = 0x80255628
+size = 8
+bytes = "8c8300081060004e"
+provenance = "unattributed"
+
+[[fill]]
+object = "74"
+section = ".game_code"
+rom = 0x5689C
+address = 0x80255C9C
+size = 4
+bytes = "ac800000"
+provenance = "unattributed"
+
+[[fill]]
+object = "75"
+section = ".game_code"
+rom = 0x56E74
+address = 0x80256274
+size = 12
+bytes = "afb2002000809021afb30024"
+provenance = "unattributed"
+
+[[fill]]
+object = "76"
+section = ".game_code"
+rom = 0x572E8
+address = 0x802566E8
+size = 8
+bytes = "00808021afbf0014"
+provenance = "unattributed"
+
+[[fill]]
+object = "77"
+section = ".game_code"
+rom = 0x573C8
+address = 0x802567C8
+size = 8
+bytes = "3c108040afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "79"
+section = ".game_code"
+rom = 0x59E58
+address = 0x80259258
+size = 8
+bytes = "00809021afb3001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "81"
+section = ".game_code"
+rom = 0x5A70C
+address = 0x80259B0C
+size = 4
+bytes = "afbf0048"
+provenance = "unattributed"
+
+[[fill]]
+object = "82"
+section = ".game_code"
+rom = 0x5D884
+address = 0x8025CC84
+size = 12
+bytes = "afb0001800808021afbf0028"
+provenance = "unattributed"
+
+[[fill]]
+object = "83"
+section = ".game_code"
+rom = 0x5E048
+address = 0x8025D448
+size = 8
+bytes = "00808821afbf001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "84"
+section = ".game_code"
+rom = 0x5EA2C
+address = 0x8025DE2C
+size = 4
+bytes = "afbf0010"
+provenance = "unattributed"
+
+[[fill]]
+object = "85"
+section = ".game_code"
+rom = 0x5F0FC
+address = 0x8025E4FC
+size = 4
+bytes = "84820002"
+provenance = "unattributed"
+
+[[fill]]
+object = "86"
+section = ".game_code"
+rom = 0x5F1A8
+address = 0x8025E5A8
+size = 8
+bytes = "0080a821afb40020"
+provenance = "unattributed"
+
+[[fill]]
+object = "88"
+section = ".game_code"
+rom = 0x62268
+address = 0x80261668
+size = 8
+bytes = "8fb50088afb10054"
+provenance = "unattributed"
+
+[[fill]]
+object = "89"
+section = ".game_code"
+rom = 0x63394
+address = 0x80262794
+size = 12
+bytes = "afbe00b80080f021afb400a8"
+provenance = "unattributed"
+
+[[fill]]
+object = "90"
+section = ".game_code"
+rom = 0x63CDC
+address = 0x802630DC
+size = 4
+bytes = "27bdffe8"
+provenance = "unattributed"
+
+[[fill]]
+object = "91"
+section = ".game_code"
+rom = 0x63DA8
+address = 0x802631A8
+size = 8
+bytes = "afb10014afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "92"
+section = ".game_code"
+rom = 0x64334
+address = 0x80263734
+size = 12
+bytes = "3c0380119063bbb824020001"
+provenance = "unattributed"
+
+[[fill]]
+object = "93"
+section = ".game_code"
+rom = 0x65B5C
+address = 0x80264F5C
+size = 4
+bytes = "3c098011"
+provenance = "unattributed"
+
+[[fill]]
+object = "94"
+section = ".game_code"
+rom = 0x65F44
+address = 0x80265344
+size = 12
+bytes = "3463ffff3c0480008c840318"
+provenance = "unattributed"
+
+[[fill]]
+object = "96"
+section = ".game_code"
+rom = 0x66A08
+address = 0x80265E08
+size = 8
+bytes = "0080a021afb60058"
+provenance = "unattributed"
+
+[[fill]]
+object = "98"
+section = ".game_code"
+rom = 0x698D4
+address = 0x80268CD4
+size = 12
+bytes = "8c42c3501044015a2c82002a"
+provenance = "unattributed"
+
+[[fill]]
+object = "99"
+section = ".game_code"
+rom = 0x6F1DC
+address = 0x8026E5DC
+size = 4
+bytes = "afb500b4"
+provenance = "unattributed"
+
+[[fill]]
+object = "103"
+section = ".game_code"
+rom = 0x771A8
+address = 0x802765A8
+size = 8
+bytes = "00a0702100c07821"
+provenance = "unattributed"
+
+[[fill]]
+object = "104"
+section = ".game_code"
+rom = 0x778A4
+address = 0x80276CA4
+size = 12
+bytes = "afb200d800a09021afbf00e0"
+provenance = "unattributed"
+
+[[fill]]
+object = "106"
+section = ".game_code"
+rom = 0x7980C
+address = 0x80278C0C
+size = 4
+bytes = "afbf0020"
+provenance = "unattributed"
+
+[[fill]]
+object = "107"
+section = ".game_code"
+rom = 0x7A0A4
+address = 0x802794A4
+size = 12
+bytes = "ac80000403e00008ac800008"
+provenance = "unattributed"
+
+[[fill]]
+object = "109"
+section = ".game_code"
+rom = 0x7A5F4
+address = 0x802799F4
+size = 12
+bytes = "afb1001400808821afbf001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "110"
+section = ".game_code"
+rom = 0x85D5C
+address = 0x8028515C
+size = 4
+bytes = "0c0a145c"
+provenance = "unattributed"
+
+[[fill]]
+object = "111"
+section = ".game_code"
+rom = 0x85EB8
+address = 0x802852B8
+size = 8
+bytes = "00c0a021afb60120"
+provenance = "unattributed"
+
+[[fill]]
+object = "112"
+section = ".game_code"
+rom = 0x8616C
+address = 0x8028556C
+size = 4
+bytes = "ac820000"
+provenance = "unattributed"
+
+[[fill]]
+object = "113"
+section = ".game_code"
+rom = 0x862DC
+address = 0x802856DC
+size = 4
+bytes = "afbf0028"
+provenance = "unattributed"
+
+[[fill]]
+object = "114"
+section = ".game_code"
+rom = 0x869AC
+address = 0x80285DAC
+size = 4
+bytes = "afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "117"
+section = ".game_code"
+rom = 0x90988
+address = 0x8028FD88
+size = 8
+bytes = "008528218c420004"
+provenance = "unattributed"
+
+[[fill]]
+object = "118"
+section = ".game_code"
+rom = 0x915E4
+address = 0x802909E4
+size = 12
+bytes = "0c09c81b248400148fbf0010"
+provenance = "unattributed"
+
+[[fill]]
+object = "119"
+section = ".game_code"
+rom = 0x915F8
+address = 0x802909F8
+size = 8
+bytes = "8c8200208fa30010"
+provenance = "unattributed"
+
+[[fill]]
+object = "120"
+section = ".game_code"
+rom = 0x91688
+address = 0x80290A88
+size = 8
+bytes = "3c01800cc42053b0"
+provenance = "unattributed"
+
+[[fill]]
+object = "121"
+section = ".game_code"
+rom = 0x95884
+address = 0x80294C84
+size = 12
+bytes = "03e0000827bd001800290821"
+provenance = "unattributed"
+
+[[fill]]
+object = "122"
+section = ".game_code"
+rom = 0x96C14
+address = 0x80296014
+size = 12
+bytes = "127100092402ffff00132400"
+provenance = "unattributed"
+
+[[fill]]
+object = "123"
+section = ".game_code"
+rom = 0x978C8
+address = 0x80296CC8
+size = 8
+bytes = "ae0a0010afa20010"
+provenance = "unattributed"
+
+[[fill]]
+object = "127"
+section = ".game_code"
+rom = 0x9AA74
+address = 0x80299E74
+size = 12
+bytes = "c6000008020020210c093499"
+provenance = "unattributed"
+
+[[fill]]
+object = "128"
+section = ".game_code"
+rom = 0x9B798
+address = 0x8029AB98
+size = 8
+bytes = "ad910000258c0004"
+provenance = "unattributed"
+
+[[fill]]
+object = "129"
+section = ".game_code"
+rom = 0xA0068
+address = 0x8029F468
+size = 8
+bytes = "afb1003400808821"
+provenance = "unattributed"
+
+[[fill]]
+object = "130"
+section = ".game_code"
+rom = 0xA16C4
+address = 0x802A0AC4
+size = 12
+bytes = "3c048010248462480c0aed78"
+provenance = "unattributed"
+
+[[fill]]
+object = "131"
+section = ".game_code"
+rom = 0xA1E64
+address = 0x802A1264
+size = 12
+bytes = "240200011462008802602021"
+provenance = "unattributed"
+
+[[fill]]
+object = "132"
+section = ".game_code"
+rom = 0xA246C
+address = 0x802A186C
+size = 4
+bytes = "27bdffd8"
+provenance = "unattributed"
+
+[[fill]]
+object = "134"
+section = ".game_code"
+rom = 0xA2C8C
+address = 0x802A208C
+size = 4
+bytes = "2442b388"
+provenance = "unattributed"
+
+[[fill]]
+object = "135"
+section = ".game_code"
+rom = 0xA31C4
+address = 0x802A25C4
+size = 12
+bytes = "afb3002c00a09821afb10024"
+provenance = "unattributed"
+
+[[fill]]
+object = "137"
+section = ".game_code"
+rom = 0xA825C
+address = 0x802A765C
+size = 4
+bytes = "afbf0044"
+provenance = "unattributed"
+
+[[fill]]
+object = "138"
+section = ".game_code"
+rom = 0xABFFC
+address = 0x802AB3FC
+size = 4
+bytes = "afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "140"
+section = ".game_code"
+rom = 0xADE98
+address = 0x802AD298
+size = 8
+bytes = "240207cf1082000d"
+provenance = "unattributed"
+
+[[fill]]
+object = "141"
+section = ".game_code"
+rom = 0xADF68
+address = 0x802AD368
+size = 8
+bytes = "8fb90014200fffff"
+provenance = "unattributed"
+
+[[fill]]
+object = "143"
+section = ".game_code"
+rom = 0xAE0B4
+address = 0x802AD4B4
+size = 12
+bytes = "afb00000afb10004afb20008"
+provenance = "unattributed"
+
+[[fill]]
+object = "144"
+section = ".game_code"
+rom = 0xAE538
+address = 0x802AD938
+size = 8
+bytes = "afa50004afa60008"
+provenance = "unattributed"
+
+[[fill]]
+object = "145"
+section = ".game_code"
+rom = 0xAE5EC
+address = 0x802AD9EC
+size = 4
+bytes = "00a08821"
+provenance = "unattributed"
+
+[[fill]]
+object = "146"
+section = ".game_code"
+rom = 0xAEC28
+address = 0x802AE028
+size = 8
+bytes = "00808821afb3001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "148"
+section = ".game_code"
+rom = 0xAF6AC
+address = 0x802AEAAC
+size = 4
+bytes = "afb1001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "149"
+section = ".game_code"
+rom = 0xB0A2C
+address = 0x802AFE2C
+size = 4
+bytes = "c4217424"
+provenance = "unattributed"
+
+[[fill]]
+object = "150"
+section = ".game_code"
+rom = 0xB0AAC
+address = 0x802AFEAC
+size = 4
+bytes = "afa50014"
+provenance = "unattributed"
+
+[[fill]]
+object = "151"
+section = ".game_code"
+rom = 0xB0B24
+address = 0x802AFF24
+size = 12
+bytes = "2402000d24840048afa50014"
+provenance = "unattributed"
+
+[[fill]]
+object = "152"
+section = ".game_code"
+rom = 0xB0BBC
+address = 0x802AFFBC
+size = 4
+bytes = "00a02021"
+provenance = "unattributed"
+
+[[fill]]
+object = "153"
+section = ".game_code"
+rom = 0xB0F08
+address = 0x802B0308
+size = 8
+bytes = "9082000024840001"
+provenance = "unattributed"
+
+[[fill]]
+object = "154"
+section = ".game_code"
+rom = 0xB0F3C
+address = 0x802B033C
+size = 4
+bytes = "8cc40008"
+provenance = "unattributed"
+
+[[fill]]
+object = "155"
+section = ".game_code"
+rom = 0xB0F88
+address = 0x802B0388
+size = 8
+bytes = "0043182310620003"
+provenance = "unattributed"
+
+[[fill]]
+object = "156"
+section = ".game_code"
+rom = 0xB0FC4
+address = 0x802B03C4
+size = 12
+bytes = "afb0001800808021afb1001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "159"
+section = ".game_code"
+rom = 0xB3044
+address = 0x802B2444
+size = 12
+bytes = "10600003000000008c820004"
+provenance = "unattributed"
+
+[[fill]]
+object = "160"
+section = ".game_code"
+rom = 0xB310C
+address = 0x802B250C
+size = 4
+bytes = "00004021"
+provenance = "unattributed"
+
+[[fill]]
+object = "161"
+section = ".game_code"
+rom = 0xB31C8
+address = 0x802B25C8
+size = 8
+bytes = "0005104000451021"
+provenance = "unattributed"
+
+[[fill]]
+object = "162"
+section = ".game_code"
+rom = 0xB3214
+address = 0x802B2614
+size = 12
+bytes = "00031040004310218c830040"
+provenance = "unattributed"
+
+[[fill]]
+object = "163"
+section = ".game_code"
+rom = 0xB3244
+address = 0x802B2644
+size = 12
+bytes = "afb1002c00808821afb20030"
+provenance = "unattributed"
+
+[[fill]]
+object = "164"
+section = ".game_code"
+rom = 0xB3978
+address = 0x802B2D78
+size = 8
+bytes = "8c82003c8c850040"
+provenance = "unattributed"
+
+[[fill]]
+object = "165"
+section = ".game_code"
+rom = 0xB3A2C
+address = 0x802B2E2C
+size = 4
+bytes = "24020002"
+provenance = "unattributed"
+
+[[fill]]
+object = "166"
+section = ".game_code"
+rom = 0xB3A7C
+address = 0x802B2E7C
+size = 4
+bytes = "24020004"
+provenance = "unattributed"
+
+[[fill]]
+object = "167"
+section = ".game_code"
+rom = 0xB3ACC
+address = 0x802B2ECC
+size = 4
+bytes = "00451021"
+provenance = "unattributed"
+
+[[fill]]
+object = "168"
+section = ".game_code"
+rom = 0xB3AF8
+address = 0x802B2EF8
+size = 8
+bytes = "03e00008ac85003c"
+provenance = "unattributed"
+
+[[fill]]
+object = "169"
+section = ".game_code"
+rom = 0xB3B5C
+address = 0x802B2F5C
+size = 4
+bytes = "24020001"
+provenance = "unattributed"
+
+[[fill]]
+object = "170"
+section = ".game_code"
+rom = 0xB3BA8
+address = 0x802B2FA8
+size = 8
+bytes = "00808821afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "172"
+section = ".game_code"
+rom = 0xB3DE8
+address = 0x802B31E8
+size = 8
+bytes = "27bd002003e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "173"
+section = ".game_code"
+rom = 0xB3DF8
+address = 0x802B31F8
+size = 8
+bytes = "00a08021afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "174"
+section = ".game_code"
+rom = 0xB3E9C
+address = 0x802B329C
+size = 4
+bytes = "afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "175"
+section = ".game_code"
+rom = 0xB406C
+address = 0x802B346C
+size = 4
+bytes = "e4630000"
+provenance = "unattributed"
+
+[[fill]]
+object = "176"
+section = ".game_code"
+rom = 0xB4078
+address = 0x802B3478
+size = 8
+bytes = "0080a021afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "177"
+section = ".game_code"
+rom = 0xB4138
+address = 0x802B3538
+size = 8
+bytes = "00808821afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "178"
+section = ".game_code"
+rom = 0xB41D4
+address = 0x802B35D4
+size = 12
+bytes = "f7b400384487a000afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "179"
+section = ".game_code"
+rom = 0xB42E4
+address = 0x802B36E4
+size = 12
+bytes = "afb0001000a08021afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "180"
+section = ".game_code"
+rom = 0xB436C
+address = 0x802B376C
+size = 4
+bytes = "afb60030"
+provenance = "unattributed"
+
+[[fill]]
+object = "181"
+section = ".game_code"
+rom = 0xB49F4
+address = 0x802B3DF4
+size = 12
+bytes = "afb4002800a0a021afb30024"
+provenance = "unattributed"
+
+[[fill]]
+object = "182"
+section = ".game_code"
+rom = 0xB4B0C
+address = 0x802B3F0C
+size = 4
+bytes = "afb70034"
+provenance = "unattributed"
+
+[[fill]]
+object = "183"
+section = ".game_code"
+rom = 0xB5328
+address = 0x802B4728
+size = 8
+bytes = "8fb30058afb60038"
+provenance = "unattributed"
+
+[[fill]]
+object = "184"
+section = ".game_code"
+rom = 0xB5FD4
+address = 0x802B53D4
+size = 12
+bytes = "ac850004ac860008a480000c"
+provenance = "unattributed"
+
+[[fill]]
+object = "185"
+section = ".game_code"
+rom = 0xB5FFC
+address = 0x802B53FC
+size = 4
+bytes = "3c030200"
+provenance = "unattributed"
+
+[[fill]]
+object = "188"
+section = ".game_code"
+rom = 0xB6F78
+address = 0x802B6378
+size = 8
+bytes = "0080a821afb30024"
+provenance = "unattributed"
+
+[[fill]]
+object = "189"
+section = ".game_code"
+rom = 0xB70B4
+address = 0x802B64B4
+size = 12
+bytes = "afb100140080882100051400"
+provenance = "unattributed"
+
+[[fill]]
+object = "190"
+section = ".game_code"
+rom = 0xB7154
+address = 0x802B6554
+size = 12
+bytes = "8fa2000000021583304201ff"
+provenance = "unattributed"
+
+[[fill]]
+object = "191"
+section = ".game_code"
+rom = 0xB7264
+address = 0x802B6664
+size = 12
+bytes = "f7bd00b04485e8004486f800"
+provenance = "unattributed"
+
+[[fill]]
+object = "192"
+section = ".game_code"
+rom = 0xB7778
+address = 0x802B6B78
+size = 8
+bytes = "3c01800cc4207870"
+provenance = "unattributed"
+
+[[fill]]
+object = "193"
+section = ".game_code"
+rom = 0xB79EC
+address = 0x802B6DEC
+size = 4
+bytes = "f7b50068"
+provenance = "unattributed"
+
+[[fill]]
+object = "194"
+section = ".game_code"
+rom = 0xB7D28
+address = 0x802B7128
+size = 8
+bytes = "00021d83306301ff"
+provenance = "unattributed"
+
+[[fill]]
+object = "195"
+section = ".game_code"
+rom = 0xB7EAC
+address = 0x802B72AC
+size = 4
+bytes = "ae250000"
+provenance = "unattributed"
+
+[[fill]]
+object = "196"
+section = ".game_code"
+rom = 0xB7EBC
+address = 0x802B72BC
+size = 4
+bytes = "03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "197"
+section = ".game_code"
+rom = 0xB7ED4
+address = 0x802B72D4
+size = 12
+bytes = "468008613c01800dc4225240"
+provenance = "unattributed"
+
+[[fill]]
+object = "198"
+section = ".game_code"
+rom = 0xB7FF8
+address = 0x802B73F8
+size = 8
+bytes = "00a088213c03800d"
+provenance = "unattributed"
+
+[[fill]]
+object = "199"
+section = ".game_code"
+rom = 0xB808C
+address = 0x802B748C
+size = 4
+bytes = "03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "200"
+section = ".game_code"
+rom = 0xB80A4
+address = 0x802B74A4
+size = 12
+bytes = "afb0001000808021afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "201"
+section = ".game_code"
+rom = 0xB8158
+address = 0x802B7558
+size = 8
+bytes = "00808821afbf001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "203"
+section = ".game_code"
+rom = 0xB878C
+address = 0x802B7B8C
+size = 4
+bytes = "afb30018"
+provenance = "unattributed"
+
+[[fill]]
+object = "204"
+section = ".game_code"
+rom = 0xB882C
+address = 0x802B7C2C
+size = 4
+bytes = "30420100"
+provenance = "unattributed"
+
+[[fill]]
+object = "205"
+section = ".game_code"
+rom = 0xB8848
+address = 0x802B7C48
+size = 8
+bytes = "00808821afbf0040"
+provenance = "unattributed"
+
+[[fill]]
+object = "206"
+section = ".game_code"
+rom = 0xB90B4
+address = 0x802B84B4
+size = 12
+bytes = "afb700540080b821afb40048"
+provenance = "unattributed"
+
+[[fill]]
+object = "207"
+section = ".game_code"
+rom = 0xB9478
+address = 0x802B8878
+size = 8
+bytes = "0080a021afb1003c"
+provenance = "unattributed"
+
+[[fill]]
+object = "208"
+section = ".game_code"
+rom = 0xB9838
+address = 0x802B8C38
+size = 8
+bytes = "30a2001010400002"
+provenance = "unattributed"
+
+[[fill]]
+object = "209"
+section = ".game_code"
+rom = 0xB98E8
+address = 0x802B8CE8
+size = 8
+bytes = "27bdffe8afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "210"
+section = ".game_code"
+rom = 0xB999C
+address = 0x802B8D9C
+size = 4
+bytes = "10400004"
+provenance = "unattributed"
+
+[[fill]]
+object = "211"
+section = ".game_code"
+rom = 0xB99C8
+address = 0x802B8DC8
+size = 8
+bytes = "0080a021afb5002c"
+provenance = "unattributed"
+
+[[fill]]
+object = "212"
+section = ".game_code"
+rom = 0xB9B48
+address = 0x802B8F48
+size = 8
+bytes = "3c118015263186c0"
+provenance = "unattributed"
+
+[[fill]]
+object = "213"
+section = ".game_code"
+rom = 0xB9FA8
+address = 0x802B93A8
+size = 8
+bytes = "00808021afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "214"
+section = ".game_code"
+rom = 0xBA184
+address = 0x802B9584
+size = 12
+bytes = "afb0001000808021afb20018"
+provenance = "unattributed"
+
+[[fill]]
+object = "215"
+section = ".game_code"
+rom = 0xBA324
+address = 0x802B9724
+size = 12
+bytes = "344200108c42000030420003"
+provenance = "unattributed"
+
+[[fill]]
+object = "216"
+section = ".game_code"
+rom = 0xBA544
+address = 0x802B9944
+size = 12
+bytes = "24020001afb000103c108015"
+provenance = "unattributed"
+
+[[fill]]
+object = "217"
+section = ".game_code"
+rom = 0xBA638
+address = 0x802B9A38
+size = 8
+bytes = "00808021afb10014"
+provenance = "unattributed"
+
+[[fill]]
+object = "218"
+section = ".game_code"
+rom = 0xBA714
+address = 0x802B9B14
+size = 12
+bytes = "afb1001400808821afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "219"
+section = ".game_code"
+rom = 0xBA7B4
+address = 0x802B9BB4
+size = 12
+bytes = "24020001afb000103c108015"
+provenance = "unattributed"
+
+[[fill]]
+object = "220"
+section = ".game_code"
+rom = 0xBA8A8
+address = 0x802B9CA8
+size = 8
+bytes = "00808821afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "221"
+section = ".game_code"
+rom = 0xBA968
+address = 0x802B9D68
+size = 8
+bytes = "8c42000030420003"
+provenance = "unattributed"
+
+[[fill]]
+object = "222"
+section = ".game_code"
+rom = 0xBA988
+address = 0x802B9D88
+size = 8
+bytes = "afb000103c108015"
+provenance = "unattributed"
+
+[[fill]]
+object = "223"
+section = ".game_code"
+rom = 0xBABA8
+address = 0x802B9FA8
+size = 8
+bytes = "8c4200003042001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "224"
+section = ".game_code"
+rom = 0xBABC8
+address = 0x802B9FC8
+size = 8
+bytes = "00809821afb20018"
+provenance = "unattributed"
+
+[[fill]]
+object = "225"
+section = ".game_code"
+rom = 0xBACCC
+address = 0x802BA0CC
+size = 4
+bytes = "30420001"
+provenance = "unattributed"
+
+[[fill]]
+object = "226"
+section = ".game_code"
+rom = 0xBACFC
+address = 0x802BA0FC
+size = 4
+bytes = "03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "227"
+section = ".game_code"
+rom = 0xBAD14
+address = 0x802BA114
+size = 12
+bytes = "afbf00100c0ae83c24040400"
+provenance = "unattributed"
+
+[[fill]]
+object = "228"
+section = ".game_code"
+rom = 0xBAD3C
+address = 0x802BA13C
+size = 4
+bytes = "0c0ae860"
+provenance = "unattributed"
+
+[[fill]]
+object = "229"
+section = ".game_code"
+rom = 0xBAD8C
+address = 0x802BA18C
+size = 4
+bytes = "03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "230"
+section = ".game_code"
+rom = 0xBADA4
+address = 0x802BA1A4
+size = 12
+bytes = "afb00010afbf00140c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "231"
+section = ".game_code"
+rom = 0xBAE0C
+address = 0x802BA20C
+size = 4
+bytes = "261043a0"
+provenance = "unattributed"
+
+[[fill]]
+object = "232"
+section = ".game_code"
+rom = 0xBAF0C
+address = 0x802BA30C
+size = 4
+bytes = "afb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "233"
+section = ".game_code"
+rom = 0xBAF48
+address = 0x802BA348
+size = 8
+bytes = "3c12800d26524410"
+provenance = "unattributed"
+
+[[fill]]
+object = "235"
+section = ".game_code"
+rom = 0xBB2A8
+address = 0x802BA6A8
+size = 8
+bytes = "afbf00140c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "236"
+section = ".game_code"
+rom = 0xBB2FC
+address = 0x802BA6FC
+size = 4
+bytes = "0c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "237"
+section = ".game_code"
+rom = 0xBB464
+address = 0x802BA864
+size = 12
+bytes = "f7b40018afbf00100c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "238"
+section = ".game_code"
+rom = 0xBB4B4
+address = 0x802BA8B4
+size = 12
+bytes = "afb00010afbf00140c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "239"
+section = ".game_code"
+rom = 0xBB504
+address = 0x802BA904
+size = 12
+bytes = "3c02a440afbe00503c1e800d"
+provenance = "unattributed"
+
+[[fill]]
+object = "241"
+section = ".game_code"
+rom = 0xBB858
+address = 0x802BAC58
+size = 8
+bytes = "ac820000ac820004"
+provenance = "unattributed"
+
+[[fill]]
+object = "242"
+section = ".game_code"
+rom = 0xBB884
+address = 0x802BAC84
+size = 12
+bytes = "afb000100080802100e04821"
+provenance = "unattributed"
+
+[[fill]]
+object = "243"
+section = ".game_code"
+rom = 0xBB968
+address = 0x802BAD68
+size = 8
+bytes = "03e0000800000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "244"
+section = ".game_code"
+rom = 0xBB99C
+address = 0x802BAD9C
+size = 4
+bytes = "8c845260"
+provenance = "unattributed"
+
+[[fill]]
+object = "245"
+section = ".game_code"
+rom = 0xBB9BC
+address = 0x802BADBC
+size = 4
+bytes = "afb20018"
+provenance = "unattributed"
+
+[[fill]]
+object = "246"
+section = ".game_code"
+rom = 0xBBA3C
+address = 0x802BAE3C
+size = 4
+bytes = "afa00014"
+provenance = "unattributed"
+
+[[fill]]
+object = "248"
+section = ".game_code"
+rom = 0xBBD5C
+address = 0x802BB15C
+size = 4
+bytes = "afb50024"
+provenance = "unattributed"
+
+[[fill]]
+object = "249"
+section = ".game_code"
+rom = 0xBBE94
+address = 0x802BB294
+size = 12
+bytes = "afb0001000808021afb40020"
+provenance = "unattributed"
+
+[[fill]]
+object = "250"
+section = ".game_code"
+rom = 0xBBFC4
+address = 0x802BB3C4
+size = 12
+bytes = "afb00010afbf00140c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "251"
+section = ".game_code"
+rom = 0xBC018
+address = 0x802BB418
+size = 8
+bytes = "00808021afb50024"
+provenance = "unattributed"
+
+[[fill]]
+object = "253"
+section = ".game_code"
+rom = 0xBC1AC
+address = 0x802BB5AC
+size = 4
+bytes = "0c0af3c8"
+provenance = "unattributed"
+
+[[fill]]
+object = "255"
+section = ".game_code"
+rom = 0xBC2B4
+address = 0x802BB6B4
+size = 12
+bytes = "8fa200288fa3002cafb00010"
+provenance = "unattributed"
+
+[[fill]]
+object = "256"
+section = ".game_code"
+rom = 0xBC34C
+address = 0x802BB74C
+size = 4
+bytes = "afbf001c"
+provenance = "unattributed"
+
+[[fill]]
+object = "257"
+section = ".game_code"
+rom = 0xBC464
+address = 0x802BB864
+size = 12
+bytes = "104000090000000054450004"
+provenance = "unattributed"
+
+[[fill]]
+object = "258"
+section = ".game_code"
+rom = 0xBC4A4
+address = 0x802BB8A4
+size = 12
+bytes = "8c63527027bdffd8afbf0020"
+provenance = "unattributed"
+
+[[fill]]
+object = "259"
+section = ".game_code"
+rom = 0xBC7B4
+address = 0x802BBBB4
+size = 12
+bytes = "0481000aafbf00103c029fff"
+provenance = "unattributed"
+
+[[fill]]
+object = "262"
+section = ".game_code"
+rom = 0xBDA1C
+address = 0x802BCE1C
+size = 4
+bytes = "afbf0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "263"
+section = ".game_code"
+rom = 0xBDAF8
+address = 0x802BCEF8
+size = 8
+bytes = "0000000026b20008"
+provenance = "unattributed"
+
+[[fill]]
+object = "264"
+section = ".game_code"
+rom = 0xBDB0C
+address = 0x802BCF0C
+size = 4
+bytes = "afb3002c"
+provenance = "unattributed"
+
+[[fill]]
+object = "265"
+section = ".game_code"
+rom = 0xBDB1C
+address = 0x802BCF1C
+size = 4
+bytes = "f7ba0070"
+provenance = "unattributed"
+
+[[fill]]
+object = "266"
+section = ".game_code"
+rom = 0xBDB2C
+address = 0x802BCF2C
+size = 4
+bytes = "40896000"
+provenance = "unattributed"
+
+[[fill]]
+object = "267"
+section = ".game_code"
+rom = 0xBDB6C
+address = 0x802BCF6C
+size = 4
+bytes = "00ab082b"
+provenance = "unattributed"
+
+[[fill]]
+object = "268"
+section = ".game_code"
+rom = 0xBDC08
+address = 0x802BD008
+size = 8
+bytes = "00ab082b1020000d"
+provenance = "unattributed"
+
+[[fill]]
+object = "269"
+section = ".game_code"
+rom = 0xBDC78
+address = 0x802BD078
+size = 8
+bytes = "310900ff2401e000"
+provenance = "unattributed"
+
+[[fill]]
+object = "270"
+section = ".game_code"
+rom = 0xBDD48
+address = 0x802BD148
+size = 8
+bytes = "000000008fa80024"
+provenance = "unattributed"
+
+[[fill]]
+object = "273"
+section = ".game_code"
+rom = 0xBDE18
+address = 0x802BD218
+size = 8
+bytes = "03e0000800000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "275"
+section = ".game_code"
+rom = 0xBDE74
+address = 0x802BD274
+size = 12
+bytes = "240b200000ab082b1020000d"
+provenance = "unattributed"
+
+[[fill]]
+object = "276"
+section = ".game_code"
+rom = 0xBDEE8
+address = 0x802BD2E8
+size = 8
+bytes = "010a48212529fff0"
+provenance = "unattributed"
+
+[[fill]]
+object = "277"
+section = ".game_code"
+rom = 0xBDF18
+address = 0x802BD318
+size = 8
+bytes = "afa7000c27bdffe8"
+provenance = "unattributed"
+
+[[fill]]
+object = "278"
+section = ".game_code"
+rom = 0xBE024
+address = 0x802BD424
+size = 12
+bytes = "afb400780080a021afb30074"
+provenance = "unattributed"
+
+[[fill]]
+object = "281"
+section = ".game_code"
+rom = 0xBECB8
+address = 0x802BE0B8
+size = 8
+bytes = "c42062640c097843"
+provenance = "unattributed"
+
+[[fill]]
+object = "282"
+section = ".game_code"
+rom = 0xBECC8
+address = 0x802BE0C8
+size = 8
+bytes = "8fb20068afb7004c"
+provenance = "unattributed"
+
+[[fill]]
+object = "283"
+section = ".game_code"
+rom = 0xBF9AC
+address = 0x802BEDAC
+size = 4
+bytes = "3c04800d"
+provenance = "unattributed"
+
+[[fill]]
+object = "284"
+section = ".game_code"
+rom = 0xC0E2C
+address = 0x802C022C
+size = 4
+bytes = "00054823"
+provenance = "unattributed"
+
+[[fill]]
+object = "285"
+section = ".game_code"
+rom = 0xC141C
+address = 0x802C081C
+size = 4
+bytes = "afb1000c"
+provenance = "unattributed"
+
+[[fill]]
+object = "286"
+section = ".game_code"
+rom = 0xC1998
+address = 0x802C0D98
+size = 8
+bytes = "150000e800a05821"
+provenance = "unattributed"
+
+[[fill]]
+object = "287"
+section = ".game_code"
+rom = 0xC1F24
+address = 0x802C1324
+size = 12
+bytes = "00e0402100c0482100a05821"
+provenance = "unattributed"
+
+[[fill]]
+object = "288"
+section = ".game_code"
+rom = 0xC2424
+address = 0x802C1824
+size = 12
+bytes = "1040000300c4102a03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "289"
+section = ".game_code"
+rom = 0xC2478
+address = 0x802C1878
+size = 8
+bytes = "04c1000600002821"
+provenance = "unattributed"
+
+[[fill]]
+object = "290"
+section = ".game_code"
+rom = 0xC2508
+address = 0x802C1908
+size = 8
+bytes = "04c1000600002821"
+provenance = "unattributed"
+
+[[fill]]
+object = "6"
+section = ".game_data"
+rom = 0xC267C
+address = 0x800C1A7C
+size = 4
+bytes = "00031080"
+provenance = "unattributed"
+
+[[fill]]
+object = "55"
+section = ".game_data"
+rom = 0xC42DC
+address = 0x800C36DC
+size = 4
+bytes = "afb40020"
+provenance = "unattributed"
+
+[[fill]]
+object = "61"
+section = ".game_data"
+rom = 0xC4364
+address = 0x800C3764
+size = 12
+bytes = "3f3333333f3333332490ffff"
+provenance = "unattributed"
+
+[[fill]]
+object = "63"
+section = ".game_data"
+rom = 0xC43AC
+address = 0x800C37AC
+size = 4
+bytes = "bf000000"
+provenance = "earlier-link 0x1C7BE8"
+
+[[fill]]
+object = "66"
+section = ".game_data"
+rom = 0xC442C
+address = 0x800C382C
+size = 4
+bytes = "6e737461"
+provenance = "unattributed"
+
+[[fill]]
+object = "66"
+section = ".game_data"
+rom = 0xC47B4
+address = 0x800C3BB4
+size = 12
+bytes = "0024d1fc0024d1e00024d278"
+provenance = "unattributed"
+
+[[fill]]
+object = "70"
+section = ".game_data"
+rom = 0xC4A9F
+address = 0x800C3E9F
+size = 1
+bytes = "21"
+provenance = "unattributed"
+
+[[fill]]
+object = "79"
+section = ".game_data"
+rom = 0xC4AFC
+address = 0x800C3EFC
+size = 4
+bytes = "447a0000"
+provenance = "unattributed"
+
+[[fill]]
+object = "89"
+section = ".game_data"
+rom = 0xC4E5C
+address = 0x800C425C
+size = 4
+bytes = "696e6465"
+provenance = "unattributed"
+
+[[fill]]
+object = "92"
+section = ".game_data"
+rom = 0xC4EEC
+address = 0x800C42EC
+size = 4
+bytes = "c2fe0000"
+provenance = "unattributed"
+
+[[fill]]
+object = "93"
+section = ".game_data"
+rom = 0xC4F0C
+address = 0x800C430C
+size = 4
+bytes = "41800000"
+provenance = "unattributed"
+
+[[fill]]
+object = "95"
+section = ".game_data"
+rom = 0xC4FA8
+address = 0x800C43A8
+size = 8
+bytes = "2463000103e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "97"
+section = ".game_data"
+rom = 0xC5088
+address = 0x800C4488
+size = 8
+bytes = "3f800000aca40000"
+provenance = "unattributed"
+
+[[fill]]
+object = "103"
+section = ".game_data"
+rom = 0xC5608
+address = 0x800C4A08
+size = 8
+bytes = "3c40c0c14f000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "104"
+section = ".game_data"
+rom = 0xC5658
+address = 0x800C4A58
+size = 8
+bytes = "bf80000032200000"
+provenance = "unattributed"
+
+[[fill]]
+object = "110"
+section = ".game_data"
+rom = 0xC5AA4
+address = 0x800C4EA4
+size = 12
+bytes = "000000003800010000003021"
+provenance = "unattributed"
+
+[[fill]]
+object = "113"
+section = ".game_data"
+rom = 0xC5ABC
+address = 0x800C4EBC
+size = 4
+bytes = "3f800000"
+provenance = "earlier-link 0x1C7C24"
+
+[[fill]]
+object = "118"
+section = ".game_data"
+rom = 0xC5FBC
+address = 0x800C53BC
+size = 4
+bytes = "3f333333"
+provenance = "earlier-link 0x1C7C18"
+
+[[fill]]
+object = "121"
+section = ".game_data"
+rom = 0xC60E4
+address = 0x800C54E4
+size = 12
+bytes = "757265000029523c002954a0"
+provenance = "unattributed"
+
+[[fill]]
+object = "123"
+section = ".game_data"
+rom = 0xC6114
+address = 0x800C5514
+size = 12
+bytes = "0029702c00296f3c00296f3c"
+provenance = "unattributed"
+
+[[fill]]
+object = "157"
+section = ".game_data"
+rom = 0xC80D4
+address = 0x800C74D4
+size = 12
+bytes = "0000000041f0000000000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "158"
+section = ".game_data"
+rom = 0xC8104
+address = 0x800C7504
+size = 12
+bytes = "8fb700348fb600308fb5002c"
+provenance = "unattributed"
+
+[[fill]]
+object = "184"
+section = ".game_data"
+rom = 0xC8338
+address = 0x800C7738
+size = 8
+bytes = "3800000000000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "213"
+section = ".game_data"
+rom = 0xC854C
+address = 0x800C794C
+size = 4
+bytes = "77726561"
+provenance = "unattributed"
+
+[[fill]]
+object = "240"
+section = ".game_data"
+rom = 0xC85DC
+address = 0x800C79DC
+size = 4
+bytes = "72656164"
+provenance = "unattributed"
+
+[[fill]]
+object = "292"
+section = ".game_data"
+rom = 0xDD888
+address = 0x800DCC88
+size = 8
+bytes = "004040e000404120"
+provenance = "unattributed"
+
+[[fill]]
+object = "292"
+section = ".game_data"
+rom = 0xDF3FC
+address = 0x800DE7FC
+size = 4
+bytes = "007e7e7e"
+provenance = "unattributed"
+
+[[fill]]
+object = "292"
+section = ".ovl_frontendMenu"
+rom = 0x169E88
+address = 0x80403E88
+size = 8
+bytes = "ffee40daacacabaa"
+provenance = "unattributed"
+
+[[fill]]
+object = "293"
+section = ".ovl_frontendMenu"
+rom = 0x16BDB4
+address = 0x80405DB4
+size = 12
+bytes = "43523a422221312340345262"
+provenance = "unattributed"
+
+[[fill]]
+object = "296"
+section = ".ovl_frontendMenu"
+rom = 0x171BAC
+address = 0x8040BBAC
+size = 4
+bytes = "d31fff0d"
+provenance = "unattributed"
+
+[[fill]]
+object = "297"
+section = ".ovl_frontendMenu"
+rom = 0x1725B8
+address = 0x8040C5B8
+size = 8
+bytes = "0d0f01e1f011ef0b"
+provenance = "unattributed"
+
+[[fill]]
+object = "298"
+section = ".ovl_frontendMenu"
+rom = 0x1726FC
+address = 0x8040C6FC
+size = 4
+bytes = "d0149c2c"
+provenance = "unattributed"
+
+[[fill]]
+object = "299"
+section = ".ovl_frontendMenu"
+rom = 0x172AA4
+address = 0x8040CAA4
+size = 12
+bytes = "05df01132d04efefc10dd311"
+provenance = "unattributed"
+
+[[fill]]
+object = "301"
+section = ".ovl_frontendMenu"
+rom = 0x178CDC
+address = 0x80412CDC
+size = 4
+bytes = "8c480008"
+provenance = "unattributed"
+
+[[fill]]
+object = "302"
+section = ".ovl_frontendMenu"
+rom = 0x17A2AC
+address = 0x804142AC
+size = 4
+bytes = "460001cd"
+provenance = "unattributed"
+
+[[fill]]
+object = "303"
+section = ".ovl_frontendMenu"
+rom = 0x17A358
+address = 0x80414358
+size = 8
+bytes = "3c06e30046001001"
+provenance = "unattributed"
+
+[[fill]]
+object = "304"
+section = ".ovl_frontendMenu"
+rom = 0x17A3A8
+address = 0x804143A8
+size = 8
+bytes = "8c83000001821025"
+provenance = "unattributed"
+
+[[fill]]
+object = "305"
+section = ".ovl_frontendMenu"
+rom = 0x17A3FC
+address = 0x804143FC
+size = 4
+bytes = "24650018"
+provenance = "unattributed"
+
+[[fill]]
+object = "306"
+section = ".ovl_frontendMenu"
+rom = 0x17BC1C
+address = 0x80415C1C
+size = 4
+bytes = "afa20010"
+provenance = "unattributed"
+
+[[fill]]
+object = "307"
+section = ".ovl_frontendMenu"
+rom = 0x17BC84
+address = 0x80415C84
+size = 12
+bytes = "460063024603108146027002"
+provenance = "unattributed"
+
+[[fill]]
+object = "309"
+section = ".ovl_frontendMenu"
+rom = 0x17F428
+address = 0x80419428
+size = 8
+bytes = "0c094e0700002021"
+provenance = "unattributed"
+
+[[fill]]
+object = "311"
+section = ".ovl_frontendMenu"
+rom = 0x17F6D8
+address = 0x804196D8
+size = 8
+bytes = "8ca5e85010a00003"
+provenance = "unattributed"
+
+[[fill]]
+object = "312"
+section = ".ovl_frontendMenu"
+rom = 0x17FB0C
+address = 0x80419B0C
+size = 4
+bytes = "8ca5374c"
+provenance = "unattributed"
+
+[[fill]]
+object = "313"
+section = ".ovl_frontendMenu"
+rom = 0x18005C
+address = 0x8041A05C
+size = 4
+bytes = "00001821"
+provenance = "unattributed"
+
+[[fill]]
+object = "319"
+section = ".ovl_frontendMenu"
+rom = 0x182604
+address = 0x8041C604
+size = 12
+bytes = "8fbf00100000102103e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "320"
+section = ".ovl_frontendMenu"
+rom = 0x182E38
+address = 0x8041CE38
+size = 8
+bytes = "2442383408102bbc"
+provenance = "unattributed"
+
+[[fill]]
+object = "322"
+section = ".ovl_frontendMenu"
+rom = 0x183F44
+address = 0x8041DF44
+size = 12
+bytes = "00162280afac0018a7a50012"
+provenance = "unattributed"
+
+[[fill]]
+object = "324"
+section = ".ovl_frontendMenu"
+rom = 0x185138
+address = 0x8041F138
+size = 8
+bytes = "000020218faa0040"
+provenance = "unattributed"
+
+[[fill]]
+object = "325"
+section = ".ovl_frontendMenu"
+rom = 0x185228
+address = 0x8041F228
+size = 8
+bytes = "0002160000822025"
+provenance = "unattributed"
+
+[[fill]]
+object = "330"
+section = ".ovl_frontendMenu"
+rom = 0x187AE8
+address = 0x80421AE8
+size = 8
+bytes = "8c6303f000402021"
+provenance = "unattributed"
+
+[[fill]]
+object = "331"
+section = ".ovl_frontendMenu"
+rom = 0x18801C
+address = 0x8042201C
+size = 4
+bytes = "24050024"
+provenance = "unattributed"
+
+[[fill]]
+object = "332"
+section = ".ovl_frontendMenu"
+rom = 0x188228
+address = 0x80422228
+size = 8
+bytes = "8fbf001800001021"
+provenance = "unattributed"
+
+[[fill]]
+object = "333"
+section = ".ovl_frontendMenu"
+rom = 0x1884DC
+address = 0x804224DC
+size = 4
+bytes = "0c0978b5"
+provenance = "unattributed"
+
+[[fill]]
+object = "334"
+section = ".ovl_frontendMenu"
+rom = 0x18A3D8
+address = 0x804243D8
+size = 8
+bytes = "aee200000c10988d"
+provenance = "unattributed"
+
+[[fill]]
+object = "336"
+section = ".ovl_frontendMenu"
+rom = 0x18C304
+address = 0x80426304
+size = 12
+bytes = "02202021000028212406013c"
+provenance = "unattributed"
+
+[[fill]]
+object = "338"
+section = ".ovl_frontendMenu"
+rom = 0x18EF98
+address = 0x80428F98
+size = 8
+bytes = "0c0a668200000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "341"
+section = ".ovl_frontendMenu"
+rom = 0x18FA24
+address = 0x80429A24
+size = 12
+bytes = "3c01800eac220f000c106d84"
+provenance = "unattributed"
+
+[[fill]]
+object = "346"
+section = ".ovl_frontendMenu"
+rom = 0x1939E8
+address = 0x8042D9E8
+size = 8
+bytes = "8c6313d000402021"
+provenance = "unattributed"
+
+[[fill]]
+object = "349"
+section = ".ovl_frontendMenu"
+rom = 0x194F4C
+address = 0x8042EF4C
+size = 4
+bytes = "00003021"
+provenance = "unattributed"
+
+[[fill]]
+object = "351"
+section = ".ovl_frontendMenu"
+rom = 0x19BB08
+address = 0x80435B08
+size = 8
+bytes = "240400142404ffff"
+provenance = "unattributed"
+
+[[fill]]
+object = "352"
+section = ".ovl_frontendMenu"
+rom = 0x19C4E4
+address = 0x804364E4
+size = 12
+bytes = "2404005c0c106c44ac620000"
+provenance = "unattributed"
+
+[[fill]]
+object = "353"
+section = ".ovl_frontendMenu"
+rom = 0x19D304
+address = 0x80437304
+size = 12
+bytes = "3c03800e8c63172000002821"
+provenance = "unattributed"
+
+[[fill]]
+object = "354"
+section = ".ovl_frontendMenu"
+rom = 0x19DA48
+address = 0x80437A48
+size = 8
+bytes = "2405006700003021"
+provenance = "unattributed"
+
+[[fill]]
+object = "356"
+section = ".ovl_frontendMenu"
+rom = 0x19EF0C
+address = 0x80438F0C
+size = 4
+bytes = "0c106960"
+provenance = "unattributed"
+
+[[fill]]
+object = "357"
+section = ".ovl_frontendMenu"
+rom = 0x19F4DC
+address = 0x804394DC
+size = 4
+bytes = "2624ffb8"
+provenance = "unattributed"
+
+[[fill]]
+object = "358"
+section = ".ovl_frontendMenu"
+rom = 0x19F7E8
+address = 0x804397E8
+size = 8
+bytes = "ac20c370106200c0"
+provenance = "unattributed"
+
+[[fill]]
+object = "361"
+section = ".ovl_frontendMenu"
+rom = 0x19FEC4
+address = 0x80439EC4
+size = 12
+bytes = "afb000488fa4007024050004"
+provenance = "unattributed"
+
+[[fill]]
+object = "364"
+section = ".ovl_frontendMenu"
+rom = 0x1A2314
+address = 0x8043C314
+size = 12
+bytes = "3c020043244260ec03e00008"
+provenance = "unattributed"
+
+[[fill]]
+object = "365"
+section = ".ovl_frontendMenu"
+rom = 0x1A254C
+address = 0x8043C54C
+size = 4
+bytes = "3c020001"
+provenance = "unattributed"
+
+[[fill]]
+object = "367"
+section = ".ovl_frontendMenu"
+rom = 0x1A3ADC
+address = 0x8043DADC
+size = 4
+bytes = "3c048012"
+provenance = "unattributed"
+
+[[fill]]
+object = "368"
+section = ".ovl_frontendMenu"
+rom = 0x1A3B4C
+address = 0x8043DB4C
+size = 4
+bytes = "02202021"
+provenance = "unattributed"
+
+[[fill]]
+object = "371"
+section = ".ovl_frontendMenu"
+rom = 0x1A4DA4
+address = 0x8043EDA4
+size = 12
+bytes = "4480000027bdffe84600083e"
+provenance = "unattributed"
+
+[[fill]]
+object = "372"
+section = ".ovl_frontendMenu"
+rom = 0x1A4E5C
+address = 0x8043EE5C
+size = 4
+bytes = "00008021"
+provenance = "unattributed"
+
+[[fill]]
+object = "373"
+section = ".ovl_frontendMenu"
+rom = 0x1A5114
+address = 0x8043F114
+size = 12
+bytes = "3c01800e002208218c22e388"
+provenance = "unattributed"
+
+[[fill]]
+object = "375"
+section = ".ovl_frontendMenu"
+rom = 0x1A93B8
+address = 0x804433B8
+size = 8
+bytes = "3c0480138c8471fc"
+provenance = "unattributed"
+
+[[fill]]
+object = "376"
+section = ".ovl_frontendMenu"
+rom = 0x1A9EB4
+address = 0x80443EB4
+size = 12
+bytes = "afb20018a2220018240200fa"
+provenance = "unattributed"
+
+[[fill]]
+object = "378"
+section = ".ovl_frontendMenu"
+rom = 0x1AAE28
+address = 0x80444E28
+size = 8
+bytes = "03e0000827bd0018"
+provenance = "unattributed"
+
+[[fill]]
+object = "379"
+section = ".ovl_frontendMenu"
+rom = 0x1AB6D4
+address = 0x804456D4
+size = 12
+bytes = "144000052402000211620023"
+provenance = "unattributed"
+
+[[fill]]
+object = "380"
+section = ".ovl_frontendMenu"
+rom = 0x1ABF74
+address = 0x80445F74
+size = 12
+bytes = "30b0ffffafbf0294afb50284"
+provenance = "unattributed"
+
+[[fill]]
+object = "381"
+section = ".ovl_frontendMenu"
+rom = 0x1ACA1C
+address = 0x80446A1C
+size = 4
+bytes = "00c0b021"
+provenance = "unattributed"
+
+[[fill]]
+object = "382"
+section = ".ovl_frontendMenu"
+rom = 0x1ACC5C
+address = 0x80446C5C
+size = 4
+bytes = "08111b44"
+provenance = "unattributed"
+
+[[fill]]
+object = "383"
+section = ".ovl_frontendMenu"
+rom = 0x1ACD78
+address = 0x80446D78
+size = 8
+bytes = "0220282102402021"
+provenance = "unattributed"
+
+[[fill]]
+object = "385"
+section = ".ovl_frontendMenu"
+rom = 0x1AD818
+address = 0x80447818
+size = 8
+bytes = "afb1002c3c138015"
+provenance = "unattributed"
+
+[[fill]]
+object = "386"
+section = ".ovl_frontendMenu"
+rom = 0x1ADAEC
+address = 0x80447AEC
+size = 4
+bytes = "8fb60178"
+provenance = "unattributed"
+
+[[fill]]
+object = "387"
+section = ".ovl_frontendMenu"
+rom = 0x1ADF24
+address = 0x80447F24
+size = 12
+bytes = "8e2400048e2500080c0ae12c"
+provenance = "unattributed"
+
+[[fill]]
+object = "388"
+section = ".ovl_frontendMenu"
+rom = 0x1AE254
+address = 0x80448254
+size = 12
+bytes = "00c0a0210c112321a2400065"
+provenance = "unattributed"
+
+[[fill]]
+object = "389"
+section = ".ovl_frontendMenu"
+rom = 0x1AED18
+address = 0x80448D18
+size = 8
+bytes = "3c0300108e420100"
+provenance = "unattributed"
+
+[[fill]]
+object = "391"
+section = ".ovl_frontendMenu"
+rom = 0x1B0848
+address = 0x8044A848
+size = 8
+bytes = "0000000200000000"
+provenance = "unattributed"
+
+[[fill]]
+object = "393"
+section = ".ovl_frontendMenu"
+rom = 0x1B0E64
+address = 0x8044AE64
+size = 12
+bytes = "020020213c05801124a5bbd8"
+provenance = "unattributed"
+
+[[fill]]
+object = "394"
+section = ".ovl_frontendMenu"
+rom = 0x1B10D8
+address = 0x8044B0D8
+size = 8
+bytes = "2406000400009021"
+provenance = "unattributed"
+
+[[fill]]
+object = "396"
+section = ".ovl_frontendMenu"
+rom = 0x1B15F4
+address = 0x8044B5F4
+size = 12
+bytes = "14a200030000000008112dd8"
+provenance = "unattributed"
+
+[[fill]]
+object = "398"
+section = ".ovl_frontendMenu"
+rom = 0x1B3C5C
+address = 0x8044DC5C
+size = 4
+bytes = "24020001"
+provenance = "unattributed"
+
+[[fill]]
+object = "399"
+section = ".ovl_frontendMenu"
+rom = 0x1B3CB4
+address = 0x8044DCB4
+size = 12
+bytes = "a4a20014a4a30018a4a0001a"
+provenance = "unattributed"
+
+[[fill]]
+object = "400"
+section = ".ovl_frontendMenu"
+rom = 0x1B3F54
+address = 0x8044DF54
+size = 12
+bytes = "264575342406001c0c09e56c"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BB378
+address = 0x00000000
+size = 8
+bytes = "1f3c5f20ffe00f3e"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BCDE8
+address = 0x00000000
+size = 8
+bytes = "7a42a71eed08050b"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BDEEC
+address = 0x00000000
+size = 4
+bytes = "dfca2af2"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BDF34
+address = 0x00000000
+size = 12
+bytes = "7f0252ffc7c6aaff1ce33f1b"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BEC1C
+address = 0x00000000
+size = 4
+bytes = "dd5c8f11"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BF7D8
+address = 0x00000000
+size = 8
+bytes = "ba5dae6a3e27ff42"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1BFEE4
+address = 0x00000000
+size = 12
+bytes = "54b59025ef8e2864accc18ef"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C0214
+address = 0x00000000
+size = 12
+bytes = "e7eda29623760b97593823ef"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C0CD8
+address = 0x00000000
+size = 8
+bytes = "0044000e0f033000"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C2808
+address = 0x00000000
+size = 8
+bytes = "4cda2bfb02a55f9c"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C2E24
+address = 0x00000000
+size = 12
+bytes = "0074ea70e46a9d0098ea5d5f"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C3098
+address = 0x00000000
+size = 8
+bytes = "a222b30f021488a3"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C3138
+address = 0x00000000
+size = 8
+bytes = "20032dc703b79e04"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C5C1C
+address = 0x00000000
+size = 4
+bytes = "15c1080b"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C5C74
+address = 0x00000000
+size = 12
+bytes = "5258230b4316cb52167b2308"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C6EFC
+address = 0x00000000
+size = 4
+bytes = "470a0147"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C777C
+address = 0x00000000
+size = 4
+bytes = "0dc00a01"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C815C
+address = 0x00000000
+size = 4
+bytes = "aec3dc96"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C88DC
+address = 0x00000000
+size = 4
+bytes = "e31b2a07"
+provenance = "unattributed"
+
+[[fill]]
+object = "debug_symbols_and_assets"
+section = ".bin"
+rom = 0x1C9204
+address = 0x00000000
+size = 12
+bytes = "9d288403a909400122cae33c"
+provenance = "unattributed"
