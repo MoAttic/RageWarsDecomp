@@ -3,7 +3,6 @@
 ## Layout
 
 The game sources are under `Source/`, with headers under `Include/` and SDK code under `sdk/`.
-[docs/progress.md](docs/progress.md) says what each figure in the README's progress block counts.
 
 ## Build
 
