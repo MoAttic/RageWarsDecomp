@@ -22,7 +22,7 @@
 #include "Common/game_session.h"
 #include "Ai/Nav/scaled_initplayerstate.h"
 #include "Fx/contpad_initcontrollerinput.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/list.h"
 #include "Cache/cache_allocateresourceat.h"
 #include "Source/itemmenu.h"

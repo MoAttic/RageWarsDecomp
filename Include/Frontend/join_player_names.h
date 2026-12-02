@@ -1,6 +1,6 @@
 #ifndef FRONTEND_JOIN_PLAYER_NAMES_H
 #define FRONTEND_JOIN_PLAYER_NAMES_H
-#include "Data/Character_preview/character_preview.h"
+#include "Data/CharacterPreview/character_preview.h"
 #include "types.h"
 #include "Common/Lone/g_languageindex.h"
 struct JoinNameEntry;

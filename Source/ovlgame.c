@@ -6,7 +6,7 @@ extern char addrLow_Pak_SelectProfilePrompt[];
 extern char addrLow_Pak_SelectProfilePromptWithSavePending[];
 #include "Engine/Cache/list.h"
 #include "Common/runtime_declarations.h"
-#include "PFS/CONTROLLER.H"
+#include "Pfs/CONTROLLER.H"
 #include "Common/pakqueuestate.h"
 #include "Render/effect_pool_operations.h"
 #include "Playerai/playerai__playerai.h"

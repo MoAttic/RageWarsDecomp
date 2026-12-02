@@ -1,6 +1,6 @@
 #include "Ai/Devices/actionai.h"
 
-/* DE image of Libgultra_DispatchExceptionVectors (sdk/libsn/debugger.s builds it for the other versions): the debugger's exception and TLB vector
+/* DE image of Libgultra_DispatchExceptionVectors (Sdk/Libsn/debugger.s builds it for the other versions): the debugger's exception and TLB vector
    patches, copied word by word over the vectors by Libsn_InstallDebuggerExceptionHooks. Each patch is the 5-word stub installed at the vector
    (parks k0 in ErrorEPC and jumps to the trace handler), the 5-word slot the original vector words are saved into (filled at run
    time) and the 4-word stub that resumes the vector 0x14 bytes in. */

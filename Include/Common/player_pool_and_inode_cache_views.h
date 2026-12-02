@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
-#include "PFS/INODE.H"
+#include "Pfs/INODE.H"
 
 
 struct ControllerInitStatusBytes;

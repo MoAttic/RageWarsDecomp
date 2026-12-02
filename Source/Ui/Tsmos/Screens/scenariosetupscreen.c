@@ -13,10 +13,10 @@ extern float g_scenarioPreviewOffsetY;
 #include "Frontend/frontend_accumulateplayerstatistics.h"
 #include "Frontend/menuimage.h"
 #include "Frontend/widget_findwidgetatpoint.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/defs.h"
 #include "Achieve/modelpreviewscreen.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Ui/match_reason.h"
 #include "Ui/ui_address_symbols.h"
 

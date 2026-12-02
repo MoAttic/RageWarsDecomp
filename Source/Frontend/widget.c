@@ -6,7 +6,7 @@
 #include "Frontend/node_getimagetexture.h"
 #include "Menu/Gfx/gfx_drawclippedgradientquad.h"
 #include "Node/node_getbanktiletexture.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Widget/widget_drawtextwidget.h"
 
 void Widget_DrawVisibleSiblings(Widget *node, sm_dldc event);

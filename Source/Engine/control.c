@@ -1,6 +1,6 @@
 #include "Ovlgame/match.h"
 #include "Common/pakqueuestate.h"
-#include "libultra/os/control_updatecontrollerrumble_data.CPP.h"
+#include "Libultra/Os/control_updatecontrollerrumble_data.CPP.h"
 #include "Ui/Smos/Controller/math_controller_events.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Ai/Player/playerai_findtransientplayer.h"

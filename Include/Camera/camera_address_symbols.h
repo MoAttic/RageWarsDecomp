@@ -11,7 +11,7 @@
 typedef struct Shared_CameraModeCallback CameraModeCallbackEntry;
 /* Symbols that exist only at a fixed ROM address; each is referenced through its address. */
 #include "Data/Common/g_tlbmissexceptionvector.h"
-#include "Data/Weapon_callbacks/weapon_fire_state_table.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 extern u8 g_playerSequenceSavedViewBytes[4];
 extern struct MenuModelScreen g_fallbackScreenMessageEmitter[];
 extern CameraModeCallbackEntry g_cameraModeCallbacks[];

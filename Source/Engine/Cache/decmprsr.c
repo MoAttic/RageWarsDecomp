@@ -1,6 +1,6 @@
 #include "Common/heap_arena.h"
 #include "Texture/cache_recycleloadrequest.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/decmprsr.h"
 
 /* DECMPRSR.CPP */

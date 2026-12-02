@@ -1,6 +1,6 @@
 #include "Common/runtime_declarations.h"
 #include "Ui/Tsmos/Smp/smp_fade.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Smp/smp_slider.h"
 #include "Common/pakqueuestate.h"
 #include "Frontend/frontend_dispatchplayercountevent.h"

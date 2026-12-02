@@ -1,8 +1,8 @@
 #include "Weapons/charge_and_linked_actor_handles.h"
 #include "Data/Overlays/encoded_callback.h"
-#include "Data/Weapon_callbacks/weapon_updatenormalfireaction_address.h"
-#include "Data/Weapon_callbacks/secondary_actor_callback_labels.h"
-#include "Data/Weapon_callbacks/weaponai_updatechargeandrepeatcue_address.h"
+#include "Data/WeaponCallbacks/weapon_updatenormalfireaction_address.h"
+#include "Data/WeaponCallbacks/secondary_actor_callback_labels.h"
+#include "Data/WeaponCallbacks/weaponai_updatechargeandrepeatcue_address.h"
 
 /* WEAPON_FIRE_AND_CHARGE_RESOURCES.CPP */
 #if defined(VERSION_US_REV1)

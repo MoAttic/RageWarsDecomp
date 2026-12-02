@@ -1,5 +1,5 @@
 #include "Multi/initial.h"
-#include "../../sdk/include/AUDIO/sprintf.H"
+#include "../../Sdk/Include/Audio/sprintf.H"
 
 /* Read the descriptor's runtime value type and format the scaled value. */
 char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {

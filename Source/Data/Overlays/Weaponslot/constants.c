@@ -2,8 +2,8 @@
 #include "Weapons/pitch_translation_and_spin_actions.h"
 #include "Data/Overlays/Weaponslot/weapon_slot_block.h"
 #include "Data/Overlays/Weaponslot/constants_addresses.h"
-#include "Menu_label_slots/menu_label_slots.h"
-#include "Data/Weapon_event_translation/weaponai_initializeswitchandrequestidle_data.h"
+#include "MenuLabelSlots/menu_label_slots.h"
+#include "Data/WeaponEventTranslation/weaponai_initializeswitchandrequestidle_data.h"
 extern char addrLow_Weapon_TranslateEventSixByPitch[];
 
 /* OVERLAY_SEVEN_THREE_THEN_ZERO_FLOATS.CPP */

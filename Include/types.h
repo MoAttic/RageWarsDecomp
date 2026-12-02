@@ -5,7 +5,7 @@ struct IntrusiveList;
 /* Highest bit of a 32-bit word. */
 #define SIGN_BIT_32 0x80000000
 #include <platform_sdk.h>
-#include <../sdk/include/PR/sched.h>
+#include <../Sdk/Include/Pr/sched.h>
 
 #ifndef offsetof
 #define offsetof(type, member) ((u32) &((type *) 0)->member)
@@ -225,7 +225,7 @@ struct Player;
 s32 Pickup_ApplyAmmoBundle(struct Player *player, struct AmmoBundleDefinition *ammoBundle);
 
 
-#include "libultra/audio/seqp.h"
+#include "Libultra/Audio/seqp.h"
 
 
 extern void __setUsptFromTempo(void *sequencePlayer, f32 tempo);

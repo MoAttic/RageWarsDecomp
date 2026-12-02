@@ -1,7 +1,7 @@
 #ifndef COMMON_GAMEPLAY_SETTINGS_H
 #define COMMON_GAMEPLAY_SETTINGS_H
 #include "types.h"
-#include "Menu_choice/frontend_initplaymodemenu.h"
+#include "MenuChoice/frontend_initplaymodemenu.h"
 struct Shared_PlayerSettingsRecord;
 /* Actual 0x96-byte player-settings records based at Game+0xD0.
  * ROM joining-player stores (+0x78/+0x7F) and exact transition caller

@@ -1,10 +1,10 @@
 #include "types.h"
-#include "Data/Player_callbacks/playerstate_callback_rom_entry.h"
+#include "Data/PlayerCallbacks/playerstate_callback_rom_entry.h"
 #include "Data/Overlays/Playerstate/linktables_addresses.h"
-#include "Data/Player_callbacks/playerstate_link_record_rom_link_targets.h"
-#include "Data/Player_callbacks/player_sequence_callback_addresses.h"
+#include "Data/PlayerCallbacks/playerstate_link_record_rom_link_targets.h"
+#include "Data/PlayerCallbacks/player_sequence_callback_addresses.h"
 #include "Data/Ovltbl/player_state_callback_link_targets.h"
-#include "Data/Player_callbacks/player_empty_action_hook_addresses.h"
+#include "Data/PlayerCallbacks/player_empty_action_hook_addresses.h"
 extern char addrLow_Playerai_InitializeActorModelEffect[];
 
 /* G_OVERLAYFIVELINKRECORDCONSTANTWORDS.CPP */

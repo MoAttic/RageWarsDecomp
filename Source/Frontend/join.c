@@ -2,7 +2,7 @@
 #include "Common/player_join_requests.h"
 #include "Render/soundelement_playflatsound.h"
 #include "Scene/cache_freememory.h"
-#include "X_files/x_plus.h"
+#include "XFiles/x_plus.h"
 #include "Rsp/random_direction_and_affine_math.h"
 
 /* unit JOIN_CYCLEJOINREQUESTRANK.CPP */

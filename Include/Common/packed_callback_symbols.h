@@ -196,7 +196,7 @@ extern char addrLow_Menu_ApplySoundSliders[];
 extern char g_Menu_BeginSelectionMenuExitPackedAddress[];
 extern char g_Menu_CancelScrollingChoiceScreenPackedAddress_de[];
 extern char addrLow_Menu_CancelPakActionMenu[];
-#include "Data/Ovl1_j/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
+#include "Data/Ovl1J/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
 extern char addrLow_Menu_CancelSoundSliderPopup[];
 extern char g_Menu_CancelTitleButtonScreenPackedAddress_de[];
 extern char addrLow_Menu_ChoosePakActionOption[];
@@ -265,7 +265,7 @@ extern char addrLow_Player_DrawFourPlayerResults[];
 extern char addrLow_Player_EmptyAlternateSettingsEntryHook_eu[];
 extern char addrLow_Player_EmptyAlternateSettingsExitHook_eu[];
 extern char addrLow_Player_EmptySettingsConfirmHook_eu[];
-#include "Data/Ovl1_j/player_dispatchplayersettingsevent_data.h"
+#include "Data/Ovl1J/player_dispatchplayersettingsevent_data.h"
 extern char g_Player_FreeAlternatePlayerSettingsScreenPackedAddress[];
 extern char g_Player_FreePlayerSettingsScreenPackedAddress[];
 extern char g_Player_InitPlayerSettingsScreenPackedAddress[];

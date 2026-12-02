@@ -10,7 +10,7 @@
 #include "Common/runtime_declarations.h"
 #include "Common/soundvoicepool.h"
 #include "Engine/Audio/sequencer.h"
-#include "../../../../sdk/include/libgultra_inferred/cseq.H"
+#include "../../../../Sdk/Include/LibgultraInferred/cseq.H"
 #include <platform_sdk.h>
 #include "Render/setn64_getpacksection.h"
 #include "Engine/defs.h"

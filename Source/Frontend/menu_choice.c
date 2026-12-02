@@ -1,7 +1,7 @@
 #include "Common/rg.h"
 #include "Scene/cache_freememory.h"
 #include "Common/playerprofiles.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Ui/Tsmos/Smp/smp_fade.h"
 #include "World/playerprofile.h"
 #include "Frontend/scenario_cup_catalogue.h"

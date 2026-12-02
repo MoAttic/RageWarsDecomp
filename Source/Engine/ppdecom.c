@@ -1,8 +1,8 @@
 #include "Common/ppdecom_unpackresource.h"
 #include "LIBC.H"
 #include "Render/particle_spawninterpolatedtrail.h"
-#include "libgultra_inferred/RNC_UNPACKMETHOD2.H"
-#include "libgultra/RNC_UNPACKMETHOD1.H"
+#include "LibgultraInferred/RNC_UNPACKMETHOD2.H"
+#include "Libgultra/RNC_UNPACKMETHOD1.H"
 #include "Engine/Cache/cache_allocresourceblock.h"
 
 /* CRESOURCE_UNPACKREQUEST.CPP */

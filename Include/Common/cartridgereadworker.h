@@ -38,8 +38,8 @@ struct Voice {
 };
 typedef struct Voice Voice;
 #include <platform_sdk.h>
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 #include "Common/sound_player_parameter_events.h"
 #include "Common/albank_s.h"
 #include "Common/runtime_declarations.h"

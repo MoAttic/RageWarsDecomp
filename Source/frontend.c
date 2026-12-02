@@ -7,7 +7,7 @@
 #include "System/sound_context_music_and_voice_control.h"
 #include "Achieve/achieve.h"
 #include "Ui/Tsmos/TSMOS.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Random/random_setuprandomteams.h"
 #include "Common/stagepreset.h"
 #include "Common/playerprofiles.h"

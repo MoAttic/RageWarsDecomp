@@ -1336,7 +1336,7 @@ extern s32 g_sliderTransitionEventActorKinds;
 extern f32 g_frameHeapLowAllocationStatLowerLimit;
 
 
-#include "SCHED/osscremoveclient.H"
+#include "Sched/osscremoveclient.H"
 
 extern struct EffectSlot *g_effectPoolFreeHead;
 
@@ -1384,7 +1384,7 @@ extern char addrLow_Libsn_DisableInterrupts;
 
 extern struct CVector3_t g_particleTertiaryContactPosition;
 
-#include "libultra/audio/seqp.h"
+#include "Libultra/Audio/seqp.h"
 
 
 
@@ -2197,7 +2197,7 @@ extern float g_menuModelPreviewYawSpeedScale;
 extern char g_staticJumpTableRegionByteCount;
 
 
-#include "Data/Weapon_callbacks/weapon_fire_state_table.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 
 extern struct OSTimer_s *g_timerListSentinel;
 

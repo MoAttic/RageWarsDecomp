@@ -10,7 +10,7 @@
 #include "Frontend/frontend_configureimageconversion.h"
 #include "Image/image.h"
 #include "Ui/smp.h"
-#include "X_stdio/x_stdio.h"
+#include "XStdio/x_stdio.h"
 #include "Common/widget_texture_retention.h"
 #include "Node/node_configurescrolledtablecell.h"
 #include "Node/node_acquirearchiveentry.h"

@@ -1,7 +1,7 @@
-# Refuse missing matching inputs before expanding any build recipe.
-MATCHING_INPUTS := RageWars.ld $(foreach v,de eu eu-x us us-rev1,versions/$(v)/text_sizes.mk versions/$(v)/splat.yaml)
-$(foreach path,$(MATCHING_INPUTS),$(if $(wildcard $(path)),,$(error $(path) is missing from the checkout)))
 include layout.mk
+# Refuse missing matching inputs before expanding any build recipe.
+MATCHING_INPUTS := RageWars.ld $(foreach v,de eu eu-x us us-rev1,$(LAYOUT_VERSIONS)/$(VDIR_$(v))/text_sizes.mk $(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml)
+$(foreach path,$(MATCHING_INPUTS),$(if $(wildcard $(path)),,$(error $(path) is missing from the checkout)))
 # Turok: Rage Wars matching build. local.mk can override tool paths.
 NAME := RageWars
 VERSIONS := de eu eu-x us us-rev1
@@ -9,10 +9,10 @@ TOOLCHAIN := gcc_2_8_1_sn64
 NM_DEFINE := NON_MATCHING
 LABEL := [A-Za-z_.]*auto_
 ASFLAGS := -march=vr4300 -mabi=32 -EB --no-pad-sections -mips3
-AS_CPPFLAGS := -D_LANGUAGE_ASSEMBLY -Dmips -D_MIPS_SIM_ABI32=1 -D_MIPS_SIM=1 -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/libgcc -I$(LAYOUT_SDK_HEADER)
+AS_CPPFLAGS := -D_LANGUAGE_ASSEMBLY -Dmips -D_MIPS_SIM_ABI32=1 -D_MIPS_SIM=1 -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/Libgcc -I$(LAYOUT_SDK_HEADER)
 # The tools and toolchains: a variable local.mk sets wins.
 ifneq ($(filter default undefined,$(origin ABUMAS)),)
-ABUMAS := tools/abumas/abumas
+ABUMAS := Tools/abumas/abumas
 endif
 ifneq ($(filter default undefined,$(origin AS)),)
 AS := mips-linux-gnu-as
@@ -29,19 +29,19 @@ endif
 ifneq ($(filter default undefined,$(origin SPLAT)),)
 SPLAT := splat
 endif
-CC_gcc_2_7_2_sn64 ?= tools/gcc-2.7.2-sn64/cc1
+CC_gcc_2_7_2_sn64 ?= Tools/gcc-2.7.2-sn64/cc1
 AS_gcc_2_7_2_sn64 ?= $(AS)
-TOOLCHAIN_gcc_2_7_2_sn64 ?= tools/gcc-2.7.2-sn64/.stamp
-CC_gcc_2_8_1_sn64 ?= tools/gcc-2.8.1-sn64/cc1
+TOOLCHAIN_gcc_2_7_2_sn64 ?= Tools/gcc-2.7.2-sn64/.stamp
+CC_gcc_2_8_1_sn64 ?= Tools/gcc-2.8.1-sn64/cc1
 AS_gcc_2_8_1_sn64 ?= $(AS)
-TOOLCHAIN_gcc_2_8_1_sn64 ?= tools/gcc-2.8.1-sn64/.stamp
-CPPFLAGS_gcc_2_7_2_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STDARG_GCC -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/libgcc -I$(LAYOUT_SDK_HEADER)
+TOOLCHAIN_gcc_2_8_1_sn64 ?= Tools/gcc-2.8.1-sn64/.stamp
+CPPFLAGS_gcc_2_7_2_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STDARG_GCC -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/Libgcc -I$(LAYOUT_SDK_HEADER)
 CFLAGS_gcc_2_7_2_sn64 := -G0 -mips3 -mgp32 -mfp32 -O2 -fno-exceptions
-CPPFLAGS_gcc_2_8_1_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STDARG_GCC -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/libgcc -I$(LAYOUT_SDK_HEADER)
+CPPFLAGS_gcc_2_8_1_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__STDARG_GCC -D_LANGUAGE_C -DF3DEX_GBI_2 -I$(LAYOUT_SDK)/Libgcc -I$(LAYOUT_SDK_HEADER)
 # Source units refuse calls to undeclared functions; gcc 2.7.2 has no such flag.
 WERROR_gcc_2_8_1_sn64 := -Werror-implicit-function-declaration
 CFLAGS_gcc_2_8_1_sn64 := -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mgp32 -mfp64 -mno-fix4300
-STAMPS := tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_sn64) $(TOOLCHAIN_gcc_2_8_1_sn64)
+STAMPS := Tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_sn64) $(TOOLCHAIN_gcc_2_8_1_sn64)
 # The program of each toolchain in use (PASS runs a helper of MKTOOLS).
 PASS = python3 -I $(MKTOOLS)/
 define PREPROCESS_gcc_2_7_2_sn64
@@ -63,43 +63,42 @@ FILE.Source/Ui/Tsmos/pakinterface_updatestartgroup.c := gcc_2_8_1_sn64
 CFLAGS.Source/Ui/Tsmos/pakinterface_updatestartgroup.c := -O0
 OMIT.Source/Ui/Tsmos/pakinterface_updatestartgroup.c := -O2 -mgas
 UNRELOC.Source/Ui/Tsmos/pakinterface_updatestartgroup.c := 1
-FILE.$(LAYOUT_SDK_HEADER)/PR/ := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK_HEADER)/Pr/ := gcc_2_8_1_sn64
 FILE.$(LAYOUT_SDK)/LIBGCC2.c := gcc_2_8_1_sn64
 CFLAGS.$(LAYOUT_SDK)/LIBGCC2.c := -mfp32
 OMIT.$(LAYOUT_SDK)/LIBGCC2.c := -mfp64
-FILE.$(LAYOUT_SDK)/LIBSN/ := gcc_2_7_2_sn64
-FILE.$(LAYOUT_SDK)/MATH/ := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Math/ := gcc_2_8_1_sn64
 FILE.$(LAYOUT_SDK_HEADER)/ := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libgcc/ := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libsn/ := gcc_2_7_2_sn64
-FILE.$(LAYOUT_SDK)/libsn/libsn_spindelay_data.c := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libsn/libsn_writememorybyte.c := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libsn/nav_isballisticarcobstructed_data.c := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libultra/ := gcc_2_8_1_sn64
-FILE.$(LAYOUT_SDK)/libultra/audio/_udivdi3.CPP.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/audio/_udivdi3.CPP.c := -msplit-addresses
-FILE.$(LAYOUT_SDK)/libultra/audio/env.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/audio/env.c := -fforce-addr
-FILE.$(LAYOUT_SDK)/libultra/gu/sqrtf.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/gu/sqrtf.c := -ffast-math -fno-delayed-branch
-FILE.$(LAYOUT_SDK)/libultra/io/pfschecker/pfschecker.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/io/pfschecker/pfschecker.c := -fforce-addr
-FILE.$(LAYOUT_SDK)/libultra/libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c := -mfp32
-FILE.$(LAYOUT_SDK)/libultra/libc/_divdi3.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/_divdi3.c := -msplit-addresses
-HILO.$(LAYOUT_SDK)/libultra/libc/_divdi3.c := 1
-FILE.$(LAYOUT_SDK)/libultra/libc/_moddi3.CPP/_moddi3.CPP.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/_moddi3.CPP/_moddi3.CPP.c := -msplit-addresses
-HILO.$(LAYOUT_SDK)/libultra/libc/_moddi3.CPP/_moddi3.CPP.c := 1
-FILE.$(LAYOUT_SDK)/libultra/libc/_umoddi3.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/_umoddi3.c := -msplit-addresses
-HILO.$(LAYOUT_SDK)/libultra/libc/_umoddi3.c := 1
-FILE.$(LAYOUT_SDK)/libultra/libc/gfx_getconvertedcounterratio_data.CPP.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/gfx_getconvertedcounterratio_data.CPP.c := -mfp32
-FILE.$(LAYOUT_SDK)/libultra/libc/longarith.c := gcc_2_8_1_sn64
-CFLAGS.$(LAYOUT_SDK)/libultra/libc/longarith.c := -mfp32
-FILE.$(LAYOUT_SDK)/rnc/ := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libgcc/ := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libsn/ := gcc_2_7_2_sn64
+FILE.$(LAYOUT_SDK)/Libsn/libsn_spindelay_data.c := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libsn/libsn_writememorybyte.c := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libsn/nav_isballisticarcobstructed_data.c := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libultra/ := gcc_2_8_1_sn64
+FILE.$(LAYOUT_SDK)/Libultra/Audio/_udivdi3.CPP.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Audio/_udivdi3.CPP.c := -msplit-addresses
+FILE.$(LAYOUT_SDK)/Libultra/Audio/env.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Audio/env.c := -fforce-addr
+FILE.$(LAYOUT_SDK)/Libultra/Gu/sqrtf.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Gu/sqrtf.c := -ffast-math -fno-delayed-branch
+FILE.$(LAYOUT_SDK)/Libultra/Io/Pfschecker/pfschecker.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Io/Pfschecker/pfschecker.c := -fforce-addr
+FILE.$(LAYOUT_SDK)/Libultra/Libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c := -mfp32
+FILE.$(LAYOUT_SDK)/Libultra/Libc/_divdi3.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/_divdi3.c := -msplit-addresses
+HILO.$(LAYOUT_SDK)/Libultra/Libc/_divdi3.c := 1
+FILE.$(LAYOUT_SDK)/Libultra/Libc/Moddi3Cpp/_moddi3.CPP.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/Moddi3Cpp/_moddi3.CPP.c := -msplit-addresses
+HILO.$(LAYOUT_SDK)/Libultra/Libc/Moddi3Cpp/_moddi3.CPP.c := 1
+FILE.$(LAYOUT_SDK)/Libultra/Libc/_umoddi3.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/_umoddi3.c := -msplit-addresses
+HILO.$(LAYOUT_SDK)/Libultra/Libc/_umoddi3.c := 1
+FILE.$(LAYOUT_SDK)/Libultra/Libc/gfx_getconvertedcounterratio_data.CPP.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/gfx_getconvertedcounterratio_data.CPP.c := -mfp32
+FILE.$(LAYOUT_SDK)/Libultra/Libc/longarith.c := gcc_2_8_1_sn64
+CFLAGS.$(LAYOUT_SDK)/Libultra/Libc/longarith.c := -mfp32
+FILE.$(LAYOUT_SDK)/Rnc/ := gcc_2_8_1_sn64
 FILE.Source/Engine/Audio/decoder.c := gcc_2_8_1_sn64
 CFLAGS.Source/Engine/Audio/decoder.c := -fforce-addr
 FILE.Source/Engine/particle.c := gcc_2_8_1_sn64
@@ -107,17 +106,17 @@ CFLAGS.Source/Engine/particle.c := -ffast-math
 FILE.Source/Ui/Smos/SM_Xlate.c := gcc_2_8_1_sn64
 CFLAGS.Source/Ui/Smos/SM_Xlate.c := -fno-thread-jumps -fno-rerun-cse-after-loop
 FILE.Source/Ui/Tsmos/Screens/pakinterfacescreen.c := gcc_2_8_1_sn64
-tools/abumas/.stamp:
-	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/AbuN64/mas-n64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo '9173e4f2f3bad16d94eaf149cbe09e5363060dcdf72fa64f6f66fc7b7bdb9e03  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' '0fe945e19ccfb49b2b6cebd42d93de6de52c9bd811a8f4b0275c074050f6d418  abumas' | sha256sum -c - >/dev/null && touch .stamp
+Tools/abumas/.stamp:
+	$(Q)mkdir -p Tools/abumas && curl -fsSL https://github.com/AbuN64/mas-n64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o Tools/abumas.tar.gz && echo '9173e4f2f3bad16d94eaf149cbe09e5363060dcdf72fa64f6f66fc7b7bdb9e03  Tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf Tools/abumas.tar.gz -C Tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f Tools/abumas.tar.gz && cd Tools/abumas && printf '%s\n' '0fe945e19ccfb49b2b6cebd42d93de6de52c9bd811a8f4b0275c074050f6d418  abumas' | sha256sum -c - >/dev/null && touch .stamp
 
-tools/gcc-2.7.2-sn64/.stamp:
-	$(Q)mkdir -p tools/gcc-2.7.2-sn64 && curl -fsSL https://github.com/decompals/SN64-gcc/releases/download/gcc-2.7.2-970404/SN64-gcc-2.7.2-970404-linux.tar.gz -o tools/gcc-2.7.2-sn64.tar.gz && echo '60abe17c2562f5ae28444fe4f783fa8217d84b73e59e29cf39c41f7551d968f4  tools/gcc-2.7.2-sn64.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/gcc-2.7.2-sn64.tar.gz -C tools/gcc-2.7.2-sn64 cc1 && rm -f tools/gcc-2.7.2-sn64.tar.gz && cd tools/gcc-2.7.2-sn64 && printf '%s\n' '566d91772fc1435d23dbca5e8040d3e441b31375b2aec4f430e5cddc5d70d8d4  cc1' | sha256sum -c - >/dev/null && touch .stamp
+Tools/gcc-2.7.2-sn64/.stamp:
+	$(Q)mkdir -p Tools/gcc-2.7.2-sn64 && curl -fsSL https://github.com/decompals/SN64-gcc/releases/download/gcc-2.7.2-970404/SN64-gcc-2.7.2-970404-linux.tar.gz -o Tools/gcc-2.7.2-sn64.tar.gz && echo '60abe17c2562f5ae28444fe4f783fa8217d84b73e59e29cf39c41f7551d968f4  Tools/gcc-2.7.2-sn64.tar.gz' | sha256sum -c - >/dev/null && tar -xzf Tools/gcc-2.7.2-sn64.tar.gz -C Tools/gcc-2.7.2-sn64 cc1 && rm -f Tools/gcc-2.7.2-sn64.tar.gz && cd Tools/gcc-2.7.2-sn64 && printf '%s\n' '566d91772fc1435d23dbca5e8040d3e441b31375b2aec4f430e5cddc5d70d8d4  cc1' | sha256sum -c - >/dev/null && touch .stamp
 
-tools/gcc-2.8.1-sn64/.stamp:
-	$(Q)mkdir -p tools/gcc-2.8.1-sn64 && curl -fsSL https://github.com/pmret/gcc-papermario/releases/download/master/linux.tar.gz -o tools/gcc-2.8.1-sn64.tar.gz && echo '1156cf0d6a88a64c20e2a10fc9445d99cb9a38518f432b1669528dfa82ebb45f  tools/gcc-2.8.1-sn64.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/gcc-2.8.1-sn64.tar.gz -C tools/gcc-2.8.1-sn64 cc1 && rm -f tools/gcc-2.8.1-sn64.tar.gz && cd tools/gcc-2.8.1-sn64 && printf '%s\n' 'd1ddfe21dfa61840a83f833c8bd45ed7e2f606c3d9c351d2ec732fb6e4f97c89  cc1' | sha256sum -c - >/dev/null && touch .stamp
+Tools/gcc-2.8.1-sn64/.stamp:
+	$(Q)mkdir -p Tools/gcc-2.8.1-sn64 && curl -fsSL https://github.com/pmret/gcc-papermario/releases/download/master/linux.tar.gz -o Tools/gcc-2.8.1-sn64.tar.gz && echo '1156cf0d6a88a64c20e2a10fc9445d99cb9a38518f432b1669528dfa82ebb45f  Tools/gcc-2.8.1-sn64.tar.gz' | sha256sum -c - >/dev/null && tar -xzf Tools/gcc-2.8.1-sn64.tar.gz -C Tools/gcc-2.8.1-sn64 cc1 && rm -f Tools/gcc-2.8.1-sn64.tar.gz && cd Tools/gcc-2.8.1-sn64 && printf '%s\n' 'd1ddfe21dfa61840a83f833c8bd45ed7e2f606c3d9c351d2ec732fb6e4f97c89  cc1' | sha256sum -c - >/dev/null && touch .stamp
 
 
-# The build rules. The project facts sit above them and each version's facts live in $(LAYOUT_VERSIONS)/<version>/text_sizes.mk.
+# The build rules. The project facts sit above them and each version's facts live in $(LAYOUT_VERSIONS)/$(VDIR_<version>)/text_sizes.mk.
 #
 # make check             builds every version ROM from the committed sources and verifies its SHA-1.
 # make check CHECK=tree  verifies only that the generated build inputs are present (no ROMs needed).
@@ -140,7 +139,7 @@ ifeq ($(filter -j% --jobserver%,$(MAKEFLAGS)),)
 MAKEFLAGS += -j$(JOBS)
 endif
 endif
-MKTOOLS := tools/build
+MKTOOLS := Tools/Build
 PPUNIT := python3 -I $(MKTOOLS)/preprocess.py
 HOSTCC ?= cc
 
@@ -170,7 +169,7 @@ ASINC = -Iasm/$(call ver,$*)
 ASDEFS = $(foreach w,$(VERSIONS),--defsym $(VMACRO_$(w))=$(if $(filter $(w),$(call ver,$*)),1,0))
 # Each version's facts (VMACRO_, SHA1_, ROM0_, ROM_SECTIONS_) and the size each object's .text has in the ROM: a
 # compiler may pad the section past its last function, and a zero tail past that size is cut before the object links.
-include $(VERSIONS:%=$(LAYOUT_VERSIONS)/%/text_sizes.mk)
+include $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/text_sizes.mk)
 # Compare each object's last successful size with its own target-specific value during second expansion.
 # A shared text_sizes.mk timestamp would rebuild every object; removed sizes must also invalidate the old trim.
 text_size_changed = $(if $(filter x$(TEXTSIZE),x$(file <$@.textsize)),,text-size-changed)
@@ -182,7 +181,7 @@ TRIM_TEXT = $(PPUNIT) --trim
 all: check
 ifeq ($(CHECK),tree)
 check:
-	$(Q)for f in Makefile $(NAME).ld $(LAYOUT_HEADER)/include_asm.h $(VERSIONS:%=$(LAYOUT_VERSIONS)/%/splat.yaml); do test -s $$f || { echo "$$f is missing" >&2; exit 1; }; done
+	$(Q)for f in Makefile $(NAME).ld $(LAYOUT_HEADER)/include_asm.h $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml); do test -s $$f || { echo "$$f is missing" >&2; exit 1; }; done
 else ifeq ($(CHECK),rom)
 check: $(VERSIONS:%=$(LAYOUT_BUILD)/%/$(NAME).z64)
 else
@@ -210,14 +209,14 @@ CODE_SED := -e 's@^(\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/\s*)[^%]*/\* h
 # `make extract-force-<v>` (or removing $(LAYOUT_ASM)/<v>/.extracted) splits regardless. One recipe, no sub-make (parallel sub-makes raced
 # on remaking the included files). Bump rev1 when the recipe changes.
 export EXTRACT_RECIPE := rev1 $(DATA_SED) $(CODE_SED)
-EXTRACT_KEY = { cat $(LAYOUT_ROMS)/baserom.$*.z64 $(LAYOUT_VERSIONS)/$*/splat.yaml $(LAYOUT_VERSIONS)/$*/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$*/earlier_build_symbols.txt); $(SPLAT) --version 2>&1; printf %s "$$EXTRACT_RECIPE"; } | sha1sum | cut -d" " -f1
+EXTRACT_KEY = { cat $(LAYOUT_ROMS)/baserom.$*.z64 $(LAYOUT_VERSIONS)/$(VDIR_$*)/splat.yaml $(LAYOUT_VERSIONS)/$(VDIR_$*)/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$(VDIR_$*)/earlier_build_symbols.txt); $(SPLAT) --version 2>&1; printf %s "$$EXTRACT_RECIPE"; } | sha1sum | cut -d" " -f1
 # $(LAYOUT_ASM)/<v>/.extracted has only the ROM as prerequisite: a rebase that changed symbol_addrs.txt or splat.yaml left stale asm. A version whose
 # two files differ from $(LAYOUT_BUILD)/.extract-src-<v> (or have no record) gets the phony extract-stale: the full key is checked once, then recorded.
-SRC_KEY = cat $(LAYOUT_VERSIONS)/$*/splat.yaml $(LAYOUT_VERSIONS)/$*/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$*/earlier_build_symbols.txt) 2>/dev/null | sha1sum | cut -d" " -f1
+SRC_KEY = cat $(LAYOUT_VERSIONS)/$(VDIR_$*)/splat.yaml $(LAYOUT_VERSIONS)/$(VDIR_$*)/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$(VDIR_$*)/earlier_build_symbols.txt) 2>/dev/null | sha1sum | cut -d" " -f1
 .PHONY: extract-stale
-$(foreach v,$(VERSIONS),$(if $(wildcard $(LAYOUT_BUILD)/.extract-key-$(v)),$(if $(filter $(shell cat $(LAYOUT_VERSIONS)/$(v)/splat.yaml $(LAYOUT_VERSIONS)/$(v)/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$(v)/earlier_build_symbols.txt) 2>/dev/null | sha1sum | cut -d" " -f1),$(shell cat $(LAYOUT_BUILD)/.extract-src-$(v) 2>/dev/null)),,$(eval $(LAYOUT_ASM)/$(v)/.extracted: extract-stale))))
+$(foreach v,$(VERSIONS),$(if $(wildcard $(LAYOUT_BUILD)/.extract-key-$(v)),$(if $(filter $(shell cat $(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml $(LAYOUT_VERSIONS)/$(VDIR_$(v))/symbol_addrs.txt $(wildcard $(LAYOUT_VERSIONS)/$(VDIR_$(v))/earlier_build_symbols.txt) 2>/dev/null | sha1sum | cut -d" " -f1),$(shell cat $(LAYOUT_BUILD)/.extract-src-$(v) 2>/dev/null)),,$(eval $(LAYOUT_ASM)/$(v)/.extracted: extract-stale))))
 # $(LAYOUT_ASM)/<v>/.extracted holds the hash of the facts it was made from; an object of other facts is refused (an empty mark is not checked).
-$(foreach v,$(VERSIONS),$(eval FACTS_NOW_$(v) := $(shell cat $(LAYOUT_VERSIONS)/$(v)/symbol_addrs.txt $(LAYOUT_VERSIONS)/$(v)/splat.yaml 2>/dev/null | sha1sum | cut -d' ' -f1)))
+$(foreach v,$(VERSIONS),$(eval FACTS_NOW_$(v) := $(shell cat $(LAYOUT_VERSIONS)/$(VDIR_$(v))/symbol_addrs.txt $(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml 2>/dev/null | sha1sum | cut -d' ' -f1)))
 extract: $(VERSIONS:%=extract-%)
 extract-force-%:
 	$(Q)rm -f $(LAYOUT_BUILD)/.extract-key-$* && $(MAKE) --no-print-directory extract-$*
@@ -231,13 +230,13 @@ extract-%:
 extract-do-%:
 	$(Q)mkdir -p build; if test -f $(LAYOUT_ASM)/$*/.extracted && test "$$($(EXTRACT_KEY))" = "$$(cat $(LAYOUT_BUILD)/.extract-key-$* 2>/dev/null)"; then rm -f $(LAYOUT_BUILD)/.extract-run-$*; echo "extract-$*: inputs unchanged, not split again (make extract-force-$* splits)"; { $(SRC_KEY); } > $(LAYOUT_BUILD)/.extract-src-$*; else touch $(LAYOUT_BUILD)/.extract-run-$*; fi
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py $(LAYOUT_ASM) $(LAYOUT_BUILD) save $*
-	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(SPLAT) split $(LAYOUT_VERSIONS)/$*/splat.yaml
+	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(SPLAT) split $(LAYOUT_VERSIONS)/$(VDIR_$*)/splat.yaml
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; find $(LAYOUT_ASM)/$* \( -name '*.data.s' -o -name '*.rodata.s' \) | while read f; do \
 		case $$(grep -m1 -oE '^ */\* [0-9A-F]+ [0-9A-F]{8}' "$$f" | tail -c 2) in \
 		0*) c='';; 8*) c='s/^\.align [4-9]/.align 3/';; [4C]*) c='s/^\.align [3-9]/.align 2/';; \
 		[26AE]*) c='s/^\.align [2-9]/.align 1/';; *) c='s/^\.align [1-9]/.align 0/';; esac; \
 		sed -E $(DATA_SED) -e "$$c" "$$f" > "$${f%.*.s}.s" && rm "$$f"; done
-	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/fill_data.py $(LAYOUT_ASM) $(LAYOUT_ROMS) $(LAYOUT_VERSIONS) $*
+	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/fill_data.py $(LAYOUT_ASM) $(LAYOUT_ROMS) $(LAYOUT_VERSIONS)/$(VDIR_$*) $*
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; find $(LAYOUT_ASM)/$*/nonmatchings -name '*.s' -exec sed -i -E $(CODE_SED) {} +
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; printf '%s\n' $(FACTS_NOW_$*) > $(LAYOUT_ASM)/$*/.extracted
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py $(LAYOUT_ASM) $(LAYOUT_BUILD) restore $*
@@ -335,7 +334,7 @@ $(LAYOUT_BUILD)/%/link.ld: $(NAME).ld
 # spells, at the address the name carries: a .L label the assembler keeps out of the object, or a label inside bytes
 # a C file compiles. Every object of the version is a prerequisite (the .i/.s the grep reads are complete once it is
 # built) but never an input of the sed.
-$(LAYOUT_BUILD)/%/undefined_syms.ld: $(LAYOUT_VERSIONS)/%/symbol_addrs.txt $(LAYOUT_BUILD)/%/undefined_syms_auto.txt $(LAYOUT_BUILD)/%/undefined_funcs_auto.txt $(LAYOUT_ASM)/%/.extracted $$(wildcard $(LAYOUT_VERSIONS)/$$*/aliases.txt $(LAYOUT_VERSIONS)/$$*/earlier_build_symbols.txt)
+$(LAYOUT_BUILD)/%/undefined_syms.ld: $(LAYOUT_VERSIONS)/$$(VDIR_$$*)/symbol_addrs.txt $(LAYOUT_BUILD)/%/undefined_syms_auto.txt $(LAYOUT_BUILD)/%/undefined_funcs_auto.txt $(LAYOUT_ASM)/%/.extracted $$(wildcard $(LAYOUT_VERSIONS)/$$(VDIR_$$*)/aliases.txt $(LAYOUT_VERSIONS)/$$(VDIR_$$*)/earlier_build_symbols.txt)
 	$(Q)sed -nE 's/^([A-Za-z_.][A-Za-z0-9_.$$]*)[[:space:]]*=[[:space:]]*(0x[0-9A-Fa-f]+);.*/PROVIDE(\1 = \2);/p' $(filter-out %.o,$^) > $@
 	$(Q)grep -rhoE --include='*.s' --include='*.i' '$(LABEL)[0-9A-F]{8}\b' $(LAYOUT_ASM)/$* $(LAYOUT_BUILD)/$* | sort -u | sed -E 's/^($(LABEL)(.*))$$/PROVIDE(\1 = 0x\2);/' >> $@
 # The objects are prerequisites of each version's list by a plain rule, not by the pattern rule's second expansion:
@@ -373,7 +372,7 @@ $(foreach v,$(VERSIONS),$(eval OBJS_nm_$(v) := $(patsubst $(LAYOUT_BUILD)/$(v)/%
 ifeq ($(CHECK),rom)
 $(shell sed -E 's@^$(LAYOUT_BUILD)/@$(LAYOUT_BUILD)/nmraw/@' $(LAYOUT_BUILD)/asm.deps > $(LAYOUT_BUILD)/asm-nmraw.deps.$$$$ && mv $(LAYOUT_BUILD)/asm-nmraw.deps.$$$$ $(LAYOUT_BUILD)/asm-nmraw.deps)
 -include $(LAYOUT_BUILD)/asm-nmraw.deps
-$(shell cat $(VERSIONS:%=$(LAYOUT_VERSIONS)/%/text_sizes.mk) | sed -nE 's@^$(LAYOUT_BUILD)/@$(LAYOUT_BUILD)/nmraw/@p' > $(LAYOUT_BUILD)/text_sizes_nmraw.mk.$$$$ && mv $(LAYOUT_BUILD)/text_sizes_nmraw.mk.$$$$ $(LAYOUT_BUILD)/text_sizes_nmraw.mk)
+$(shell cat $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/text_sizes.mk) | sed -nE 's@^$(LAYOUT_BUILD)/@$(LAYOUT_BUILD)/nmraw/@p' > $(LAYOUT_BUILD)/text_sizes_nmraw.mk.$$$$ && mv $(LAYOUT_BUILD)/text_sizes_nmraw.mk.$$$$ $(LAYOUT_BUILD)/text_sizes_nmraw.mk)
 -include $(LAYOUT_BUILD)/text_sizes_nmraw.mk
 endif
 $(LAYOUT_BUILD)/nm/%.o: $(LAYOUT_BUILD)/nmraw/%.o $(LAYOUT_BUILD)/%.o

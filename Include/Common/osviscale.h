@@ -1,6 +1,6 @@
 #ifndef COMMON_OSVISCALE_H
 #define COMMON_OSVISCALE_H
-#include <PR/abi.h>
+#include <Pr/abi.h>
 #include "types.h"
 
 struct __OSViScale;

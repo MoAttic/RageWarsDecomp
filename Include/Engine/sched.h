@@ -2,7 +2,7 @@
 #define ENGINE_SCHED_H
 #include "Common/sessionhandlerrow.h"
 #include "types.h"
-#include <PR/sched.h>
+#include <Pr/sched.h>
 extern f32 g_schedulerAccumulatedGraphicsRspDuration;
 
 extern void Sched_SendSchedulerTask(s32 schedulerAddress, s32 taskMessage);

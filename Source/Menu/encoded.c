@@ -43,7 +43,7 @@ static inline s32 levelBit(s32 level) {
 }
 
 #include "Menu/handle_unlocked_level_selection_body.h"
-#include "../../sdk/include/LIBC.H"
+#include "../../Sdk/Include/LIBC.H"
 #include "Menu/menu_drawanimatedmenusprite.h"
 #include "Menu/menu_createmenufromparameters.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"

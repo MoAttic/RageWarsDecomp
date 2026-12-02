@@ -12,7 +12,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/geometry_blend_and_instance_views.h"
 #include "Common/frustum.h"
-#include <PR/gbi.h>
+#include <Pr/gbi.h>
 #include "types.h"
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Common/sessionhandlerrow.h"

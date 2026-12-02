@@ -1,6 +1,6 @@
 #include "Render/setn64_startsessionthreads.h"
 #include "itemmenu.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Render/setn64_updatefadetransition.h"
 

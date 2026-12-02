@@ -1,9 +1,9 @@
 #include "Gfxdata/audio_decodeframe_data.h"
 #include "Data/Gfxdata/audio_decodeframe_data.h"
-#include "Data/Ovl1_f/ovl1_f.h"
-#include "Data/Weapon_spin_callbacks/weapon_no_operation_callback_address.h"
+#include "Data/Ovl1F/ovl1_f.h"
+#include "Data/WeaponSpinCallbacks/weapon_no_operation_callback_address.h"
 #include "Resources/weapon_slot_behavior_words.h"
-#include "Data/Weapon_spin_callbacks/weapon_spin_and_side_yaw_callback_addresses.h"
+#include "Data/WeaponSpinCallbacks/weapon_spin_and_side_yaw_callback_addresses.h"
 #include "Data/Overlays/Weaponslot/weapon_slot_block.h"
 
 #if defined(VERSION_US_REV1)

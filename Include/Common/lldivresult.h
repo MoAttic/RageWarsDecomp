@@ -15,7 +15,7 @@ extern s64 Libc_SignedDivide(s64, s64) __attribute__((const));
 
 extern s64 Libc_SignedRemainder(s64, s64) __attribute__((const));
 
-#include <PR/abi.h>
+#include <Pr/abi.h>
 #include "Common/audio_callbacks.h"
 #include "Common/sharedplayer.h"
 #include "Common/particle_lighting.h"

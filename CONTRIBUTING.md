@@ -2,7 +2,7 @@
 
 ## Layout
 
-The game sources are under `Source/`, with headers under `Include/` and SDK code under `sdk/`.
+The game sources are under `Source/`, with headers under `Include/` and SDK code under `Sdk/`.
 
 ## Build
 

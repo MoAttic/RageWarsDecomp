@@ -1,7 +1,7 @@
 #include "Data/rest_source_records.h"
 #include "Constants/credits_lines_data.h"
 #include "Constants/pak_ok_label_data.h"
-#include "Menu_label_slots/menu_label_slots.h"
+#include "MenuLabelSlots/menu_label_slots.h"
 
 /* MENU_LABEL_SLOTS.CPP */
 #if defined(VERSION_US_REV1)

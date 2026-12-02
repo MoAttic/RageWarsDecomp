@@ -1,6 +1,6 @@
 #ifndef COMMON_OBJB_H
 #define COMMON_OBJB_H
-#include <PR/ultratypes.h>
+#include <Pr/ultratypes.h>
 /* One of the dynamic-light pool's eight 0x18-byte records, threaded through its lists by m_pPrev (+0) and m_pNext (+4). */
 struct CDLight_t {
     struct CDLight_t *m_pPrev;

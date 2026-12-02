@@ -1,6 +1,6 @@
 #ifndef COMMON_SCENE_SWITCH_H
 #define COMMON_SCENE_SWITCH_H
-#include <PR/ultratypes.h>
+#include <Pr/ultratypes.h>
 typedef struct Bounds2D37 { f32 minX,minZ,maxX,maxZ; } Bounds2D37;
 #include "types.h"
 #include "Common/vector4f.h"

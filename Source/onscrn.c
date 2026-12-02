@@ -6,7 +6,7 @@
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Common/tile_grid_bytes.h"
-#include "../sdk/include/LIBC.H"
+#include "../Sdk/Include/LIBC.H"
 #include "Resmgr/tsmos_updatefrontend.h"
 #include "System/textload_resettexturecache.h"
 #include "Common/Lone/screen_image_resources_enabled.h"

@@ -1,6 +1,6 @@
 #include "Menu/Items/game_and_player_options.h"
 #include "System/sound_context_music_and_voice_control.h"
-#include "../../../sdk/include/AUDIO/sprintf.H"
+#include "../../../Sdk/Include/Audio/sprintf.H"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Engine/voice.h"
 #include "Menu/player_status_text.h"
@@ -23,7 +23,7 @@
 #include "Menu/Items/Player/player_formatplayerrewardscore_symbols.h"
 #endif
 #include "Common/pak_preview_selection.h"
-#include "../../../sdk/include/PFS/PLAYER_CONFIGUREANDPROBECONTROLLERPAK.H"
+#include "../../../Sdk/Include/Pfs/PLAYER_CONFIGUREANDPROBECONTROLLERPAK.H"
 #include "Menu/menu_event_handlers.h"
 #include "Menu/Pak/pak_menu_entries.h"
 #include "Menu/pak_action_prompt.h"

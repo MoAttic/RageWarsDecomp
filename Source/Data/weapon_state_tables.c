@@ -1,5 +1,5 @@
-#include "Data/Ovl1_f/weapon_charge_callback_address.h"
-#include "Data/Weapon_event_callbacks/resource_callback_labels.h"
+#include "Data/Ovl1F/weapon_charge_callback_address.h"
+#include "Data/WeaponEventCallbacks/resource_callback_labels.h"
 #include "Common/runtime_declarations.h"
 
 /* WEAPON_STATE_TABLES.CPP */

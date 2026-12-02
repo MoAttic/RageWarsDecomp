@@ -1,7 +1,7 @@
 #include "Common/Lone/weapon_locked_notice_text.h"
 #include "Frontend/frontend_data_address_symbols.h"
-#include "Data/Ovl1_g/weapon_update_callback_addresses.h"
-#include "Data/Ovl1_g/weapon_spin_feedback_callback_address.h"
+#include "Data/Ovl1G/weapon_update_callback_addresses.h"
+#include "Data/Ovl1G/weapon_spin_feedback_callback_address.h"
 
 #if defined(VERSION_US_REV1)
 struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((aligned(8))) = {

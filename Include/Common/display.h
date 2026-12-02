@@ -4,7 +4,7 @@
 #include "Common/runtime_declarations.h"
 #include "Common/vector.h"
 #include <platform_sdk.h>
-#include <PR/sched.h>
+#include <Pr/sched.h>
 struct Frame;
 /* One frame of the three-frame display ring, 0x140 bytes: its RSP task (and a second one when dual), the message
    the scheduler sends back when the frame is done, its color image and its display lists. */

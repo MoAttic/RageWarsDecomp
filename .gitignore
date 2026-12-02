@@ -2,10 +2,10 @@
 /asm/
 /build/
 /roms/
-/tools/abumas/
-/tools/gcc-2.7.2-sn64/
-/tools/gcc-2.8.1-sn64/
-/tools/*.tar.gz
+/Tools/abumas/
+/Tools/gcc-2.7.2-sn64/
+/Tools/gcc-2.8.1-sn64/
+/Tools/*.tar.gz
 /local.mk
 *.z64
 *.n64

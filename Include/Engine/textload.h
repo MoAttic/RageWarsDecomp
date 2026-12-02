@@ -1,6 +1,6 @@
 #ifndef ENGINE_TEXTLOAD_H
 #define ENGINE_TEXTLOAD_H
-#include <PR/gbi.h>
+#include <Pr/gbi.h>
 #include "Common/residentstate.h"
 
 struct Request {

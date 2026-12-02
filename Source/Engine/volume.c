@@ -1,6 +1,6 @@
 #include "Ai/cteamselect.h"
 #include "Engine/defs.h"
-#include "AUDIO/sprintf.H"
+#include "Audio/sprintf.H"
 #include "Render/setn64_getpacksection.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Engine/scene_drawopaqueactors.h"

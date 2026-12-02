@@ -7,7 +7,7 @@
 #include "Common/controller_motor_state.h"
 #include "Common/os_timer_interrupt_internals.h"
 #include "Common/manager.h"
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 extern OSMesgQueue g_resourceHeapLockQueue;
 #endif

@@ -11,7 +11,7 @@
 #include "Sound/sound.h"
 #include "Common/gameplay_round_rules.h"
 #include "Texture/sound_updateaudiocontext.h"
-#include "AUDIO/AUDIO.H"
+#include "Audio/AUDIO.H"
 #include "Fade/fade.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Os/audio_stopmusic.h"

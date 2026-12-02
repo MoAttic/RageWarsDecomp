@@ -14,7 +14,7 @@
 #include "Ui/pakinterface_checkrecordsnotecapacity.h"
 #include "Ui/smp_overlay.h"
 #include "Ui/ui_address_symbols.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Menu/Pak/pak_note_search.h"
 #include "Frontend/node_insertwidgetbefore.h"
 #include "Frontend/widget_drawtextwidget.h"

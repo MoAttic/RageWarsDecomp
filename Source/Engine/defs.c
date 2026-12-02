@@ -2,7 +2,7 @@
 #include "Menu/track.h"
 #include "Common/gameplay_camera.h"
 #include "Engine/defs.h"
-#include "AUDIO/sprintf.H"
+#include "Audio/sprintf.H"
 #include "Scene/cache_requestresource.h"
 #include "Scene/cache_allocateresourceat.h"
 

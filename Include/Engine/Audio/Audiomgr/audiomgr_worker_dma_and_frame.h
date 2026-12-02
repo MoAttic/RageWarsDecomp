@@ -18,9 +18,9 @@
 #include "System/sound_context_lock_and_activity.h"
 #include "Engine/Audio/AUDIOMGR.h"
 #include <platform_sdk.h>
-#include "libgultra/alunlink.h"
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include "Libgultra/alunlink.h"
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 #include "Common/triple.h"
 struct AudioFrameTask;
 extern void Sound_RetireCompletedSampleWindows(struct AudioFrameTask *audioTask);

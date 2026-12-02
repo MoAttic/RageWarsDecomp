@@ -1,6 +1,6 @@
 #include "Data/rest_source_records.h"
 #include "Ui/ui_address_symbols.h"
-#include "Data/Ovl1_i/smpoverlay_dispatchpakdialogevent_data.h"
+#include "Data/Ovl1I/smpoverlay_dispatchpakdialogevent_data.h"
 
 #if defined(VERSION_US_REV1)
 ButtonWidgetHandlerTailUsRev1Layout g_smpOverlayPlayerCountWidgetHandlers = {

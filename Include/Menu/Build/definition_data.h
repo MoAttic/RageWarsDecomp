@@ -2,7 +2,7 @@
 #ifndef MENU_BUILD_DEFINITION_DATA_H
 #define MENU_BUILD_DEFINITION_DATA_H
 
-#include "PR/ultratypes.h"
+#include "Pr/ultratypes.h"
 
 /* ROM menu records consumed by Menu_InitializeMenu through the cartridge window.
  * Keep halfwords and color bytes at their load widths; callback words retain

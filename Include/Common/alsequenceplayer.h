@@ -13,7 +13,7 @@
 
 /* alSeqNextEvent */
 extern void Seqplayer_HandleSequenceMidiEvent(ALSeqPlayer *, ALEvent *);           /* __handleMIDIMsg */
-#include "libultra/audio/seqp_events.h"
+#include "Libultra/Audio/seqp_events.h"
 /* alSeqGetTicks */
 /* alSeqSetLoc */
 /* alEvtqPostEvent */

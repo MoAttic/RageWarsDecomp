@@ -1,11 +1,11 @@
-#include "Data/Ovl1_f/ovl1_f.h"
+#include "Data/Ovl1F/ovl1_f.h"
 #include "Weapons/charge_and_linked_actor_handles.h"
 #include "Data/Overlays/encoded_callback.h"
 #include "Data/Overlays/Credits/constants_addresses.h"
 #include "Ai/weaponai.h"
 #include "Weapons/pitch_translation_and_spin_actions.h"
 #include "Common/Lone/weapon_locked_notice_text.h"
-#include "Data/Weapon_event_callbacks/resource_callback_labels.h"
+#include "Data/WeaponEventCallbacks/resource_callback_labels.h"
 extern char addrLow_Gsky_FloorSurfaceNoOp_de[];
 extern char addrLow_Weapon_ApplyScaledSideYaw_de[];
 extern char addrLow_Weapon_ApplySideDependentYaw_de[];

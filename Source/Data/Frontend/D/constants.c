@@ -1,5 +1,5 @@
 #include "Common/effectcontribution.h"
-#include "Data/Ovl1_d/weapon_charge_and_loop_sound_callback_address.h"
+#include "Data/Ovl1D/weapon_charge_and_loop_sound_callback_address.h"
 
 /* PLAYER_RESETPLAYERFORROUND_DATA_DATA.CPP */
 const float g_roundResetQuarterScaleConstant[1] = {

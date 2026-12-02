@@ -16,7 +16,7 @@ extern float g_creditsScrollPosition;
 #include "Common/sessionhandlerrow.h"
 #include "types.h"
 #include "Common/rendersettings.h"
-#include <PR/ucode.h>
+#include <Pr/ucode.h>
 
 struct EngineSessionHandlers;
 struct SessionInitializeHandler;

@@ -3,8 +3,8 @@
 #include "Common/player_sequence_state.h"
 #include "Data/Overlays/encoded_callback.h"
 #include "Data/Overlays/Playerstate/constants_addresses.h"
-#include "Data/Player_stun/player_resetstunflags.h"
-#include "Data/Player_stun/player_stun_reset_address.h"
+#include "Data/PlayerStun/player_resetstunflags.h"
+#include "Data/PlayerStun/player_stun_reset_address.h"
 extern char addrLow_Playerai_BeginRoundEndWait[];
 
 /* PLAYER_SPECIAL_STATE_17_AUXILIARY.CPP */
