@@ -14,6 +14,7 @@ sdk = "Sdk"
 sdk_header = "Sdk/Include"
 asm = "asm"
 versions = "Versions"
+versions_root = "Versions"
 roms = "roms"
 build = "build"
 assets = "assets"
@@ -33,6 +34,7 @@ makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|Sdk)/[^ ]+ :="
 
 
 [version.de]
+folder = "De"
 sha1 = "a6daacbd0e7f77c73208cf494aefc24703060b17"
 size = 0x800000
 cartridge_id = "NUS-NRWD-0"
@@ -3434,6 +3436,7 @@ segments = [
 ]
 
 [version.eu]
+folder = "Eu"
 sha1 = "46b474fac79a4b21535bb6c78ce3039a2c202359"
 size = 0x800000
 cartridge_id = "NUS-NRWP-0"
@@ -6511,6 +6514,7 @@ segments = [
 ]
 
 [version."eu-x"]
+folder = "EuX"
 sha1 = "0b54615930a55675955eef8d8a22f1dfc34d2b44"
 size = 0x800000
 cartridge_id = "NUS-NRWX-0"
@@ -12426,6 +12430,7 @@ segments = [
 ]
 
 [version.us]
+folder = "Us"
 sha1 = "9f8cb190831945f6f707aa8c2b20e04fa4276795"
 size = 0x800000
 cartridge_id = "NUS-NRWE-0"
@@ -14941,6 +14946,7 @@ segments = [
 ]
 
 [version."us-rev1"]
+folder = "UsRev1"
 sha1 = "037fb397cee2669048ed6b762a64698de4a4d88a"
 size = 0x800000
 cartridge_id = "NUS-NRWE-1"
