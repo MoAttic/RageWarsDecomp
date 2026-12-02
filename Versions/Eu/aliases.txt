@@ -4615,3 +4615,4 @@ g_vhandlerAssertText = 0x00458D98; // rom:0x151D98 size:0xC
 g_menuLetterJText = 0x800E4368; //
 g_menuLetterNText = 0x800E43B8; //
 g_pickupCodePointers = 0x00462000;
+literals__VirtualToPhysicalTask = 0x8015D480; // rom:0x160080
