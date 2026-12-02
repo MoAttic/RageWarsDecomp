@@ -3,7 +3,7 @@
 #include "Common/actor_header.h"
 #include "Common/multiplayeroptions.h"
 #include "Common/runtime_declarations.h"
-#include "Player_updateplayercamera/player_updateplayercamera.h"
+#include "PlayerUpdateplayercamera/player_updateplayercamera.h"
 
 struct SharedPlayer;
 /* Published implementations use these concrete actor and tuning records. */

@@ -10,8 +10,8 @@
 #include "Common/boot_memory_and_thread_boundaries.h"
 #include "types.h"
 #include <platform_sdk.h>
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 #include "Scene/cache_freememory.h"
 extern OSMesgQueue g_resourceHeapLockQueue;
 extern void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);

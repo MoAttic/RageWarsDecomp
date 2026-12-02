@@ -1,6 +1,6 @@
 #include "Menu/gnu_va_arg.h"
 #include "Menu/Gfx/gfx_formatfloatingpoint.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Menu/Gfx/Printf/gfxdata_symbols.h"
 #include "Common/triple.h"
 #include "Math/xmath_evaluateexponentialdouble.h"

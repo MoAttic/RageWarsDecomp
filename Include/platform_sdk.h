@@ -22,19 +22,19 @@
 #ifndef PLATFORM_SDK_H
 #define PLATFORM_SDK_H
 
-#include <../sdk/include/PR/ultratypes.h>
-#include <../sdk/include/PR/rcp.h>
-#include <../sdk/include/PR/os.h>
-#include <../sdk/include/PR/region.h>
-#include <../sdk/include/PR/rmon.h>
-#include <../sdk/include/PR/sptask.h>
-#include <../sdk/include/PR/mbi.h>
-#include <../sdk/include/PR/libaudio.h>
-#include <../sdk/include/PR/gu.h>
-#include <../sdk/include/PR/ramrom.h>
-#include <../sdk/include/PR/sp.h>
-#include <../sdk/include/PR/ucode.h>
-#include <../sdk/include/PR/ultraerror.h>
-#include <../sdk/include/PR/ultralog.h>
+#include <../Sdk/Include/Pr/ultratypes.h>
+#include <../Sdk/Include/Pr/rcp.h>
+#include <../Sdk/Include/Pr/os.h>
+#include <../Sdk/Include/Pr/region.h>
+#include <../Sdk/Include/Pr/rmon.h>
+#include <../Sdk/Include/Pr/sptask.h>
+#include <../Sdk/Include/Pr/mbi.h>
+#include <../Sdk/Include/Pr/libaudio.h>
+#include <../Sdk/Include/Pr/gu.h>
+#include <../Sdk/Include/Pr/ramrom.h>
+#include <../Sdk/Include/Pr/sp.h>
+#include <../Sdk/Include/Pr/ucode.h>
+#include <../Sdk/Include/Pr/ultraerror.h>
+#include <../Sdk/Include/Pr/ultralog.h>
 
 #endif

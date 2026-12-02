@@ -2,7 +2,7 @@
 #include "Ai/Nav/nav_selectpickupgoal.h"
 #include "Common/effectcontribution.h"
 #include "Data/Ovltbl/motion_open_rom_entries.h"
-#include "Data/Action_callbacks/actor_state_callback_address.h"
+#include "Data/ActionCallbacks/actor_state_callback_address.h"
 #include "Render/triggered_updatetriggeredmotion.h"
 #include "Data/Ovltbl/actor_motion_callback_addresses.h"
 #include "Data/Ovltbl/actor_state_entry4_us_rev1_data.h"

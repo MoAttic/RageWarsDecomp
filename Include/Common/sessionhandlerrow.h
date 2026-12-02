@@ -8,7 +8,7 @@
 #include "Common/aiprofile.h"
 #include "Common/display.h"
 #include "Common/textlayermetrics.h"
-#include "PFS/OVLGAME_INITIALIZERENDERDIRECTION.H"
+#include "Pfs/OVLGAME_INITIALIZERENDERDIRECTION.H"
 
 
 
@@ -56,7 +56,7 @@ extern s32 g_schedulerThreadPriority;
 extern u32 g_renderFrameBufferCount;
 extern void *g_colorImageBuffers[];
 extern void Sched_InitializeSchedulerThread(struct Panel *, s32, s32, s32, u8);
-#include "SCHED/osscremoveclient.H"
+#include "Sched/osscremoveclient.H"
 struct COptions;
 extern void Items_ResetGameOptions(struct COptions *options);
 

@@ -1,6 +1,6 @@
 #include "stdarg.h"
 #include "Menu/Gfx/gfx_formatargumentlist.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Menu/Gfx/Debug/debug_symbols.h"
 
 s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {

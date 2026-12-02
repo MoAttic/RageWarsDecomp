@@ -3,7 +3,7 @@
 #include "Common/boot_memory_and_thread_boundaries.h"
 #include "types.h"
 #include <platform_sdk.h>
-#include <PR/sched.h>
+#include <Pr/sched.h>
 #include "Common/sharedplayer.h"
 #include "Common/resident_event_handler.h"
 typedef struct WorldSortEntry { s32 item; f32 distance; } WorldSortEntry;

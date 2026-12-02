@@ -18,7 +18,7 @@ struct LevelActor;
 #include "Common/Lone/resource_request_queue.h"
 #include "Common/triple.h"
 #include "Frontend/frontend_address_symbols.h"
-#include "Data/Character_preview/character_preview.h"
+#include "Data/CharacterPreview/character_preview.h"
 #include "Common/level_actor.h"
 #include "Common/runtime_declarations.h"
 struct ResultsHeadingCharacter;

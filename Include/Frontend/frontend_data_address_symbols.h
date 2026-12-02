@@ -258,7 +258,7 @@ extern char g_Menu_BeginSelectionMenuExitPackedAddress[];
 extern char g_Menu_CancelScrollingChoiceScreenPackedAddress_de[];
 extern char g_Menu_CancelScrollingChoiceScreenPackedAddress_eu[];
 extern char addrLow_Menu_CancelPakActionMenu[];
-#include "Data/Ovl1_j/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
+#include "Data/Ovl1J/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
 extern char addrLow_Menu_CancelSoundSliderPopup[];
 extern char g_Menu_CancelTitleButtonScreenPackedAddress_de[];
 extern char g_Menu_CancelTitleButtonScreenPackedAddress_eu[];
@@ -453,7 +453,7 @@ extern char addrLow_Player_FreePlayerSettingsScreen[];
 extern char addrLow_Player_InitPlayerSettingsScreen[];
 extern char addrLow_Player_OpenAlternatePlayerSettingsScreen[];
 extern char addrLow_Player_PlayerSettingsEvent0AHandler[];
-#include "Data/Ovl1_j/player_dispatchplayersettingsevent_data.h"
+#include "Data/Ovl1J/player_dispatchplayersettingsevent_data.h"
 extern char g_Player_ResetMovementInputAddress[];
 extern char g_Player_ResetMovementInputCallbackAddressDe[];
 extern char g_Player_ResetObjectVelocityAddress_de_us_rev1[];

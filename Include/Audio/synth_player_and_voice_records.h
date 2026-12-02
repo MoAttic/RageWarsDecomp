@@ -2,7 +2,7 @@
 #define AUDIO_SYNTH_PLAYER_AND_VOICE_RECORDS_H
 #include "Common/small_records.h"
 #include "types.h"
-#include <PR/libaudio.h>
+#include <Pr/libaudio.h>
 #include "Common/audio_callbacks.h"
 
 struct ALPlayer_s14 {

@@ -2,7 +2,7 @@
 #include "Scene/cache_freememory.h"
 #include "Common/playerprofiles.h"
 #include "Common/runtime_declarations.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 
 /* unit FOCUS.CPP */
 static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScreen(void) {

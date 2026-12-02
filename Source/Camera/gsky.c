@@ -6,7 +6,7 @@
 #include "Common/output.h"
 #include "Engine/Cache/list.h"
 #include "Weaponshake/weaponshake.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Common/cache_allocateresource.h"

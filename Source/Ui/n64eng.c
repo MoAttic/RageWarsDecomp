@@ -2,7 +2,7 @@
 #include "Common/texture.h"
 #include "Frontend/frontend_openresourcearchive.h"
 #include "Resmgr/resmgr_string_memory.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value);
 

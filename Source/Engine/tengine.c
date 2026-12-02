@@ -19,7 +19,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #endif
 #if defined(VERSION_US_REV1)
-#include "AUDIO/sprintf.H"
+#include "Audio/sprintf.H"
 #endif
 #if defined(VERSION_US_REV1)
 #endif

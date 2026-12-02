@@ -51,12 +51,12 @@
 #include "Ai/cteamselect.h"
 #include "Common/player_record_and_fragtag_views.h"
 #include "Common/player_sequence_state.h"
-#include "Data/Weapon_callbacks/playerai_initializeplayerhealth.h"
+#include "Data/WeaponCallbacks/playerai_initializeplayerhealth.h"
 #include "Engine/Audio/voice.h"
 #include "Engine/gameobject_loadmodel.h"
 #include "Player/player_getammocapacity.h"
 #include "Scene/scene_findtrackedactors.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #endif
 
 /* Steps an animation cursor one frame: looks up the clip in g_world_AchieveUpdateresultsscreen, keeps the previous frame,

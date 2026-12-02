@@ -3,7 +3,7 @@
 #include "Engine/Cinema/cinema.h"
 #include "Camera/ccinema_updatesequence.h"
 #include "Menu/track.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Common/viewflags.h"
 
 /* CINEMA.CPP */

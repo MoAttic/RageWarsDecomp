@@ -1,4 +1,4 @@
-#include "Data/Character_preview/character_preview.h"
+#include "Data/CharacterPreview/character_preview.h"
 
 /* CHARACTER_PREVIEW.CPP */
 #if defined(VERSION_US_REV1)

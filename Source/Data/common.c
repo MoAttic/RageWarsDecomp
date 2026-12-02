@@ -1,4 +1,4 @@
-#include "Menu_label_slots/menu_label_slots.h"
+#include "MenuLabelSlots/menu_label_slots.h"
 #include "Data/Common/g_pickupammodefinitions.h"
 #include "Common/gameplay_transition.h"
 extern char addrLow_Pickup_ApplyLifePoints[];

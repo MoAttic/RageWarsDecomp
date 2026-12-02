@@ -1,6 +1,6 @@
 #ifndef AI_SOURCE_H
 #define AI_SOURCE_H
-#include <PR/abi.h>
+#include <Pr/abi.h>
 #include "Common/audio_callbacks.h"
 #include "Common/vector4f.h"
 #include "Common/actor_definition.h"

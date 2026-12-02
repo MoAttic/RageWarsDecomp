@@ -15,7 +15,7 @@
 #include "Engine/cache.h"
 #include "Common/packedmeshmaterial.h"
 #include "Scene/cache_requestresource.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/textload.h"
 #include "Data/Overlays/encoded_callback.h"
 #include "Data/Overlays/Actor/resources_addresses.h"

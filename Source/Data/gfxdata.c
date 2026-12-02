@@ -1,4 +1,4 @@
-#include "Data/Ovl1_i/smpoverlay_dispatchpakdialogevent_data.h"
+#include "Data/Ovl1I/smpoverlay_dispatchpakdialogevent_data.h"
 #include "Data/Gfxdata/smpframeanim_dispatchevent_data.h"
 
 /* S_GFXDATARAXVICTORYTEXT.CPP */

@@ -1,7 +1,7 @@
 #include "Ai/source.h"
 #include "Ai/actor_setup_versions.h"
 extern u8 ACTOR_TABLE_B[];
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/gregion.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Render/triggered_updatetriggeredmotion.h"

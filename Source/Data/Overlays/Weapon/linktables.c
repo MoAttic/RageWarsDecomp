@@ -1,6 +1,6 @@
 #include "Gfxdata/audio_decodeframe_data.h"
-#include "Weapon_state_tables/weapon_state_tables.h"
-#include "Data/Ovl1_g/weapon_spin_feedback_callback_address.h"
+#include "WeaponStateTables/weapon_state_tables.h"
+#include "Data/Ovl1G/weapon_spin_feedback_callback_address.h"
 
 /* WEAPON_SECONDARY_PRESENTATION_LABEL_DATA.CPP */
 #if defined(VERSION_US_REV1)

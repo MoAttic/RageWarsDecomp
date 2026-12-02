@@ -6,7 +6,7 @@
 #include "Ui/Tsmos/Smp/smp_button.h"
 #include "Smp/smp_button.h"
 #include "N64eng/n64eng.h"
-#include "Match_options/frontend_creatematchoptions.h"
+#include "MatchOptions/frontend_creatematchoptions.h"
 #include "Common/level_goal.h"
 #include "Frontend/menuimage.h"
 #include "Widget/widget_findwidgetatpoint.h"

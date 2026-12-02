@@ -10,7 +10,7 @@
 #include "Ai/Player/player_startplayeranimation.h"
 #include "Common/ppdecom_unpackresource.h"
 #include "Cache/cache_allocateresourceat.h"
-#include "../../sdk/include/LIBC.H"
+#include "../../Sdk/Include/LIBC.H"
 #include "Common/level_spawn.h"
 #include "Common/game_player_and_menu_state.h"
 #include "Weapons/barrel_geteyedistancesquared.h"

@@ -3,8 +3,8 @@
 #include "Common/audio_callbacks.h"
 #include "types.h"
 #include "Common/resident_event_handler.h"
-#include <PR/abi.h>
-#include "libultra/audio/reverb_internal.h"
+#include <Pr/abi.h>
+#include "Libultra/Audio/reverb_internal.h"
 
 #include "Common/audio_effect_chain.h"
 

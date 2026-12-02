@@ -9,8 +9,8 @@
 #include "types.h"
 #include "Engine/Cache/cache.h"
 #include <platform_sdk.h>
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 #include "Texture/cache_recycleloadrequest.h"
 #include "Engine/Cache/list.h"
 #include "Engine/Cache/list.h"

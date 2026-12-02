@@ -3,31 +3,31 @@ name = "RageWars"
 title = "Turok: Rage Wars"
 toolchain = "gcc-2.8.1-sn64"
 names_from = "us-rev1"
-cppflags = ["-D_LANGUAGE_C", "-DF3DEX_GBI_2", "-Isdk/libgcc", "-Isdk/include"]
+cppflags = ["-D_LANGUAGE_C", "-DF3DEX_GBI_2", "-ISdk/Libgcc", "-ISdk/Include"]
 readme_map = "us-rev1"
 
 [layout]
 source = "Source"
 header = "Include"
-leftover = "leftover"
-sdk = "sdk"
-sdk_header = "sdk/include"
+leftover = "Leftover"
+sdk = "Sdk"
+sdk_header = "Sdk/Include"
 asm = "asm"
-versions = "versions"
+versions = "Versions"
 roms = "roms"
 build = "build"
 assets = "assets"
-source_roots = ["Source", "sdk", "Include", "leftover"]
-header_roots = ["Include", "leftover/Include", "sdk/include"]
-library_source = "sdk/{library}"
-library_header = "sdk/include/{library}.h"
+source_roots = ["Source", "Sdk", "Include", "Leftover"]
+header_roots = ["Include", "Leftover/Include", "Sdk/Include"]
+library_source = "Sdk/{library}"
+library_header = "Sdk/Include/{library}.h"
 subsystem_source = "Source/{subsystem}"
 subsystem_header = "Include/{subsystem}.h"
 
 [cheat]
-source = ["Source", "Include", "sdk", "leftover"]
-asm_home = ["sdk/"]
-makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|sdk)/[^ ]+ :="
+source = ["Source", "Include", "Sdk", "Leftover"]
+asm_home = ["Sdk/"]
+makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|Sdk)/[^ ]+ :="
 
 [non_matching]
 
@@ -19497,44 +19497,40 @@ segments = [
   { name = "tail_us_rev1_automatic_fill_7c0000", rom = 0x7c0000, kind = "bin" },
 ]
 
-[library."sdk/MATH/"]
+[library."Sdk/Math/"]
 origin = "unidentified library"
 
-[library."sdk/libgcc/"]
+[library."Sdk/Libgcc/"]
 origin = "gcc libgcc2"
 
-[library."sdk/libultra/"]
+[library."Sdk/Libultra/"]
 origin = "Nintendo libgultra"
 
-[library."sdk/include/"]
+[library."Sdk/Include/"]
 origin = "Nintendo libgultra and SGI headers"
 
-[library."sdk/include/PR/"]
+[library."Sdk/Include/Pr/"]
 origin = "SGI and Nintendo headers (decompals/ultralib e24c8367)"
 
-[library."sdk/rnc/"]
+[library."Sdk/Rnc/"]
 origin = "Rob Northen compression"
 
-[library."sdk/libsn/"]
-origin = "SN Systems libsn"
-toolchain = "gcc-2.7.2-sn64"
-
-[library."sdk/LIBSN/"]
+[library."Sdk/Libsn/"]
 origin = "SN Systems libsn"
 toolchain = "gcc-2.7.2-sn64"
 
 
-[file."sdk/libultra/gu/sqrtf.c"]
+[file."Sdk/Libultra/Gu/sqrtf.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-ffast-math", "-fno-delayed-branch"]
 omit = []
 
-[file."sdk/libultra/audio/env.c"]
+[file."Sdk/Libultra/Audio/env.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-fforce-addr"]
 omit = []
 
-[file."sdk/libultra/io/siacs.c"]
+[file."Sdk/Libultra/Io/siacs.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-fforce-addr"]
 omit = []
@@ -19549,30 +19545,30 @@ toolchain = "gcc-2.8.1-sn64"
 cflags = ["-ffast-math"]
 omit = []
 
-[file."sdk/libultra/libc/longarith.c"]
+[file."Sdk/Libultra/Libc/longarith.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-mfp32"]
 omit = []
 
-[file."sdk/libsn/libsn_spindelay_data.c"]
+[file."Sdk/Libsn/libsn_spindelay_data.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = []
 
-[file."sdk/libsn/libsn_writememorybyte.c"]
+[file."Sdk/Libsn/libsn_writememorybyte.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = []
 
-[file."sdk/libsn/nav_isballisticarcobstructed_data.c"]
+[file."Sdk/Libsn/nav_isballisticarcobstructed_data.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = []
 
-[file."sdk/libultra/libc/_umoddi3.c"]
+[file."Sdk/Libultra/Libc/_umoddi3.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses"]
 omit = []
 hilo_nops = true
 
-[file."sdk/libultra/libc/_divdi3.c"]
+[file."Sdk/Libultra/Libc/_divdi3.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses"]
 omit = []
@@ -19599,34 +19595,34 @@ cflags = ["-O0"]
 omit = ["-O2", "-mgas"]
 unrelocated = true
 
-[file."sdk/libultra/libc/gfx_getconvertedcounterratio_data.CPP.c"]
+[file."Sdk/Libultra/Libc/gfx_getconvertedcounterratio_data.CPP.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-mfp32"]
 omit = []
 
-[file."sdk/libultra/libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c"]
+[file."Sdk/Libultra/Libc/LIBC_SIGNEDLONGLONGTODOUBLE_USREV1.CPP.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-mfp32"]
 omit = []
 
-[file."sdk/LIBGCC2.c"]
+[file."Sdk/LIBGCC2.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-mfp32"]
 omit = ["-mfp64"]
 
-[file."sdk/libultra/audio/_udivdi3.CPP.c"]
+[file."Sdk/Libultra/Audio/_udivdi3.CPP.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses"]
 omit = []
 
 
-[file."sdk/libultra/libc/_moddi3.CPP/_moddi3.CPP.c"]
+[file."Sdk/Libultra/Libc/Moddi3Cpp/_moddi3.CPP.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses"]
 omit = []
 hilo_nops = true
 
-[file."sdk/libultra/io/pfschecker/pfschecker.c"]
+[file."Sdk/Libultra/Io/Pfschecker/pfschecker.c"]
 toolchain = "gcc-2.8.1-sn64"
 cflags = ["-fforce-addr"]
 omit = []

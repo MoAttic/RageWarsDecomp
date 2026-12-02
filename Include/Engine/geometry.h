@@ -5,7 +5,7 @@ extern int g_geometryTranslucentRenderMode;
 extern int g_geometryOpaqueRenderMode;
 #include "Ai/ai_shared_symbols.h"
 #include "Common/ballisticparams.h"
-#include <PR/gbi.h>
+#include <Pr/gbi.h>
 #include "Common/rendercounters.h"
 #include "Common/shared_gameslot.h"
 #include "Common/runtime_declarations.h"

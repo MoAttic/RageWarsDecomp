@@ -1,6 +1,6 @@
 #ifndef UI_SMP_OVERLAY_H
 #define UI_SMP_OVERLAY_H
-#include "Smp_overlay/smp_overlay.h"
+#include "SmpOverlay/smp_overlay.h"
 #include "types.h"
 
 struct SlotDialog;

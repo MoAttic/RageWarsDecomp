@@ -1,7 +1,7 @@
 #include "Frontend/frontend_data_address_symbols.h"
 #include "Common/packed_callback.h"
 #include "Common/packed_callback_symbols.h"
-#include "Data/Ovl1_j/frontend_pulseprofileresetwidget_data.h"
+#include "Data/Ovl1J/frontend_pulseprofileresetwidget_data.h"
 #include "Common/Lone/weapon_locked_notice_text.h"
 #include "Menu/localized_game_option_choices.h"
 #include "Multi/setup.h"

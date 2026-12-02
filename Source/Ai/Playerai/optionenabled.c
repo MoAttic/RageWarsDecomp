@@ -1,6 +1,6 @@
-#include "Data/Weapon_callbacks/g_weapon_resetcontrollerandspinencodedcallback.h"
-#include "Data/Ovl1_d/weapon_charge_and_loop_sound_callback_address.h"
-#include "Data/Weapon_callbacks/weapon_fire_state_table.h"
+#include "Data/WeaponCallbacks/g_weapon_resetcontrollerandspinencodedcallback.h"
+#include "Data/Ovl1D/weapon_charge_and_loop_sound_callback_address.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 #include "Ai/player_reaction_rate_data.h"
 extern char addrLow_Weaponai_SelectReleasedFireState[];
 extern char addrLow_Weapon_AdvanceSpinAndTriggerMode[];

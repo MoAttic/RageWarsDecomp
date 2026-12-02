@@ -133,7 +133,7 @@ struct LogTab {
     f64 v[8];
 };
 
-#include "libultra/audio/env.h"
+#include "Libultra/Audio/env.h"
 
 struct ALEnvMixer;
 typedef struct ALEnvMixer ALEnvMixer;

@@ -43,5 +43,5 @@ extern char g_weaponai_UpdateSpinAndAlternateFireEntry[];
 extern char g_weaponai_UpdateSpinAndRepeatCueEntry[];
 extern unsigned int g_actionInitBreakableMotionRecordTable_de[];
 extern char g_turretDispatchTriggerPairs_de[];
-#include "Data/Weapon_callbacks/weapon_fire_state_table.h"
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 #endif

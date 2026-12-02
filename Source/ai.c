@@ -5,7 +5,7 @@
 #include "Common/playerprofiles.h"
 #include "Ai/player_message_history.h"
 #include "Weapon/weapon.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Gsky/sky_postscaledscreenmessage.h"
 #include "Weapons/player_movement_interfaces.h"
@@ -22,9 +22,9 @@
 #include "World/playerprofile.h"
 #include "Game/builddirectionmatrix.h"
 #include "Engine/defs.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Ai/playerai_updatedelayeddamage__player.h"
-#include "X_files/x_plus.h"
+#include "XFiles/x_plus.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const float g_forceMarkerDurationEuropean = 150.0f;

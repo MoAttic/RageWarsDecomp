@@ -105,7 +105,7 @@ void Preview_DrawModelPreview(ModelPreview *self) {
     }
 }
 
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Gobjinst/gobjinst_findnearestbonebounds.h"
 /* Starts a menu model preview: loads the projection, spawns the model through Scene_FindActorDefinition, keeps a copy
  * of its record, places it scaled to the screen and runs its first update. Returns the copy, or 0 when no model. */
@@ -191,7 +191,7 @@ void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 ex
 #include "Geometry/geometry_drawblendparts.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
 #include "Graphu64/builddirectionmatrix.h"
-#include "N64_eng/N64_Eng.h"
+#include "N64Eng/N64_Eng.h"
 
 /* Draws a menu model with screen-scaled translation, animated and fixed rotations, restoring the render-state flag afterward; the unsigned offset-to-pointer cast preserves matrix-address scheduling. */
 #if !(defined(VERSION_US_REV1))

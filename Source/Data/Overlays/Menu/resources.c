@@ -2,7 +2,7 @@
 #include "Data/Overlays/Menu/resources_addresses.h"
 #include "Common/resident_event_handler.h"
 #include "Data/Gfxdata/event_handler_code_targets.h"
-#include "Data/Pixel_format/g_pixelformatdescriptors.h"
+#include "Data/PixelFormat/g_pixelformatdescriptors.h"
 
 /* The eu-x ROM slot holds only the format buffer below; these two words exist in the other four versions. */
 

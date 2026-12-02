@@ -1,4 +1,4 @@
-#include "Menu/Event/Event_drawclippedwidgetchildren/event_drawclippedwidgetchildren_symbols.h"
+#include "Menu/Event/EventDrawclippedwidgetchildren/event_drawclippedwidgetchildren_symbols.h"
 
 #if defined(VERSION_EU_X)
 /* Serialized callback words retain their packed EU-X addresses, not runtime pointers. */

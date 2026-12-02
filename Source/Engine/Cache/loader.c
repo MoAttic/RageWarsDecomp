@@ -1,5 +1,5 @@
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/list.h"
 #if defined(VERSION_US_REV1)
 #endif

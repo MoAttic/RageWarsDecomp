@@ -14,7 +14,7 @@
 #include "Common/shared_menureply.h"
 #include "Common/sessionhandlerrow.h"
 #include "Common/triple.h"
-#include "Data/Character_preview/character_preview.h"
+#include "Data/CharacterPreview/character_preview.h"
 #include "Achieve/achieve_address_symbols.h"
 #include "Data/Overlays/Credits/objectdata_addresses.h"
 #include "Ai/nav_symbols.h"

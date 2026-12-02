@@ -7,7 +7,7 @@
 #if ((defined(VERSION_EU)))
 #endif
 #include "Menu/Pak/snapshot_payload.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Common/cache_releaseresource.h"
 #include "Common/resourcelockstate.h"
 #include "Common/cache_allocateresource.h"

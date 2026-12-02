@@ -670,7 +670,7 @@ extern s32 x_abs(s32 anValue);
 struct WidgetNode;
 struct MenuWidget;
 extern s32 Widget_ListHasFlag100(struct WidgetNode *node);
-#include "Smp_overlay/smp_overlay.h"
+#include "SmpOverlay/smp_overlay.h"
 extern void PAKInterface_RelabelSlotRows(s32);
 extern void PAKInterface_UpdatePlayerControlRows(s32);
 extern void PAKInterface_ScrollNoteList(s32, s32);

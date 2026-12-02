@@ -7,7 +7,7 @@
 #include "Scene/cache_freememory.h"
 #include "Render/soundelement_playflatsound.h"
 #include "Menu/Player/player_selectnextplayersettingsentry_symbols.h"
-#include "Ui/X_files/x_stdio.h"
+#include "Ui/XFiles/x_stdio.h"
 #include "Common/player_join_requests.h"
 #include "Menu/Player/player_selectnextalternateplayersettingsentry_symbols.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

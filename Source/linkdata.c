@@ -1,5 +1,5 @@
 #include "Engine/defs.h"
-#include "Data/Character_preview/character_preview.h"
+#include "Data/CharacterPreview/character_preview.h"
 #include "Linkdata/german_link_data.h"
 
 #if defined(VERSION_DE)

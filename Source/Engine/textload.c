@@ -9,7 +9,7 @@
 #endif
 #include "Common/texture_request.h"
 #include "Render/resident_texture_menu_views.h"
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Engine/tengine.h"
 #include "Scene/cache_allocateresourceat.h"
 #if defined(VERSION_US_REV1)

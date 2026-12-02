@@ -2,7 +2,7 @@
 #ifndef DATA_REST_SOURCE_RECORDS_H
 #define DATA_REST_SOURCE_RECORDS_H
 #include "types.h"
-#include "Weapon_state_tables/weapon_state_tables.h"
+#include "WeaponStateTables/weapon_state_tables.h"
 #include "Data/Ui/event_handler_record.h"
 #include "Io/debug_memory.h"
 

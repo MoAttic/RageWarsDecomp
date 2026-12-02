@@ -1,8 +1,8 @@
-#include "Ui/X_files/x_plus.h"
+#include "Ui/XFiles/x_plus.h"
 #include "Common/level_goal.h"
 #include "Common/player_join_requests.h"
 #include "Frontend/random_chooserandomcharacter.h"
-#include "X_files/x_plus.h"
+#include "XFiles/x_plus.h"
 #include "Rsp/random_direction_and_affine_math.h"
 
 /* unit RANDOM_SETUPRANDOMTEAMS.CPP */

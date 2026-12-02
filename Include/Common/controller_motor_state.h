@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/Lone/controller_motor_start_data.h"
 #include "Common/boot_memory_and_thread_boundaries.h"
-#include "../../sdk/include/libultra/io/crc.h"
+#include "../../Sdk/Include/Libultra/Io/crc.h"
 
 
 

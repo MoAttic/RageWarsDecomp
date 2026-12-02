@@ -9,8 +9,8 @@ extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle
 #include "Audio/hashtable.h"
 #include "Common/manager.h"
 #include <platform_sdk.h>
-#include <PR/os_internal_reg.h>
-#include <PR/os_internal_si.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
 #include "Common/osthread_s.h"
 #include "Common/resourcelockstate.h"
 #include "Common/small_records.h"
