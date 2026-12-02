@@ -9,6 +9,8 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 <!-- progress -->
 <pre><code>all       [████████████████████]  100.00%  41,943,040 of 41,943,040 bytes</code><br><code>de        [████████████████████]  100.00%  8,388,608 of 8,388,608 bytes</code><br><code>eu        [████████████████████]  100.00%  8,388,608 of 8,388,608 bytes</code><br><code>eu-x      [████████████████████]  100.00%  8,388,608 of 8,388,608 bytes</code><br><code>us        [████████████████████]  100.00%  8,388,608 of 8,388,608 bytes</code><br><code>us-rev1   [████████████████████]  100.00%  8,388,608 of 8,388,608 bytes</code></pre>
 
+<a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="Docs/overview-us-rev1.svg" width="720"></a>
+
 | de (NUS-NRWD-0, Germany). Censored German release. SHA256 `9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8` |
 |---|
 | <pre><code>code      [████████████████████]  100.00%  1,109,496 of 1,109,496</code><br><code>data      [████████████████████]  100.00%  254,421 of 254,421</code><br><code>functions [████████████████████]  100.00%  4,250 of 4,250</code><br><code>blobs     [████████████████████]  100.00%  6,987,676 of 6,987,676</code></pre> |
