@@ -1,7 +1,7 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* String and constant data used by the x_plus module. */
 float g_xplusFloats_eu_155EB0[7] = { 1.0f, 1.0f, 9.99999975e-05f, 1.0f, 1.0f, 1.0f, 1.0f };
-char g_xplusTextLdercProjectsDmN64Source[52] = "LDERC:/Projects/DM/n64/Source/Ui/XFiles/x_plus.cpp";
+char g_xplusTextLdercProjectsDmN64Source[52] = "LDERC:/Projects/DM/n64/Source/Ui/X_files/x_plus.cpp";
 char g_xplusTextDest[8] = "dest";
 char g_xplusTextSource[8] = "source";
 char g_xplusTextCount1024Count0[32] = "(count < 1024) && (count>=0)";
