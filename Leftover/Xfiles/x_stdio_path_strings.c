@@ -1,6 +1,6 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* String and constant data used by the x_stdio module. */
-char g_xstdioTextPathX_stdio[52] = "C:/Projects/DM/n64/Source/Ui/XFiles/x_stdio.cpp";
+char g_xstdioTextPathX_stdio[52] = "C:/Projects/DM/n64/Source/Ui/X_files/x_stdio.cpp";
 char g_xstdioTextSmosioMPfilebuffer[24] = "SmosIO.m_pFileBuffer";
 char g_xstdioTextWriteFalse[16] = "Write == FALSE";
 char g_xstdioTextAppendFalse[16] = "Append == FALSE";
