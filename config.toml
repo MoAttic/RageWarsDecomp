@@ -5,6 +5,7 @@ toolchain = "gcc-2.8.1-sn64"
 names_from = "us-rev1"
 cppflags = ["-D_LANGUAGE_C", "-DF3DEX_GBI_2", "-ISdk/Libgcc", "-ISdk/Include"]
 readme_map = "us-rev1"
+readme_map_link = "https://itsmo.me/attic/cake-unbake/nrw/"
 
 [layout]
 source = "Source"
