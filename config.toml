@@ -19,6 +19,7 @@ versions_root = "Versions"
 roms = "roms"
 build = "build"
 assets = "assets"
+docs = "Docs"
 source_roots = ["Source", "Sdk", "Include", "Leftover"]
 header_roots = ["Include", "Leftover/Include", "Sdk/Include"]
 library_source = "Sdk/{library}"
