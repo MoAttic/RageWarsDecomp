@@ -5237,7 +5237,6 @@ Pickup_SetupPickupText = 0x802AC398; // type:func rom:0xACF98
 Pickup_CanCollect = 0x802AC3F0; // type:func rom:0xACFF0
 Pickup_DispatchHandler = 0x802AC6DC; // type:func rom:0xAD2DC
 Pickup_ApplySpecialPickup = 0x802ACBCC; // type:func rom:0xAD7CC
-Pickup_ClassifyMenuCode = 0x802AD2A8; // type:func rom:0xADEA8
 Pickup_HandlePowerWeaponPickup = 0x802AD65C; // type:func rom:0xAE25C
 Pickup_FindPowerupEntry = 0x802AD90C; // type:func rom:0xAE50C
 Pickup_FindAmmoEntry = 0x802AD940; // type:func rom:0xAE540
