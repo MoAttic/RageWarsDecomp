@@ -1,0 +1,23 @@
+schema = 1
+
+[platform]
+boot = [[0, 4096]]
+
+[platform.rsp.rsp_microcode]
+name = "RSP microcode image"
+format = "microcode: reviewed SDK binary"
+state = "identified"
+stored_size = 16096
+rom."de" = [[0xd9810, 0xdd6f0], [0xeb800, 0xef6e0]]
+rom."eu" = [[0xe9e90, 0xedd70]]
+rom."eu-x" = [[0xe5050, 0xe8f30]]
+rom."us" = [[0xd84c0, 0xdc3a0]]
+rom."us-rev1" = [[0xdd840, 0xe1720]]
+sha256."de" = [
+  "9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88",
+  "9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88",
+]
+sha256."eu" = ["9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88"]
+sha256."eu-x" = ["9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88"]
+sha256."us" = ["9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88"]
+sha256."us-rev1" = ["9e5bf19cd67cbfe27b160b8f0239faf56f5ece35b06c613e934abaa669a0ec88"]
