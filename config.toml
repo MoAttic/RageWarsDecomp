@@ -32,6 +32,8 @@ makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|Sdk)/[^ ]+ :="
 
 [non_matching]
 
+[paths]
+blobs = "Config/blobs.toml"
 
 [version.de]
 folder = "De"
