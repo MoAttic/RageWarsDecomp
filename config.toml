@@ -30,7 +30,11 @@ subsystem_header = "Include/{subsystem}.h"
 [cheat]
 source = ["Source", "Include", "Sdk", "Leftover"]
 asm_home = ["Sdk/"]
+handwritten = ["Boot_EntryPoint", "Pfs_SetWatchpointAddress"]
 makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|Sdk)/[^ ]+ :="
+
+[audit.generated]
+paths = ["README.md", "Docs/map-*.json", "Docs/*.map.json", "progress.json"]
 
 [non_matching]
 
