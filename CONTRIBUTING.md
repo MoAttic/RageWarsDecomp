@@ -4,6 +4,17 @@
 
 The game sources are under `Source/`, with headers under `Include/` and SDK code under `Sdk/`.
 
+## Decompilation stages
+
+Unbake work in this repository follows four ordered stages:
+
+1. **Stage 1 Map**: Function map to near 100% while decompiling as we go.
+2. **Stage 2 Data**: Data alongside code until data hits 100%.
+3. **Stage 3 Blobs**: Blobs alongside code until blobs hit 100%.
+4. **Stage 4 Code**: Remaining code to 100%.
+
+See `Docs/unbake-rules.md` for stage transitions and rules.
+
 ## Build
 
 You need GNU Make, curl, tar, sha256sum, Python 3, cpp, a host C compiler and the MIPS binutils
