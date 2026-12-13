@@ -15,6 +15,8 @@ s32 g_playerSequenceAxisSigns[15] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1,
 };
 
+s32 g_playerSequenceCompletionPending = 0;
+
 
 
 #endif
