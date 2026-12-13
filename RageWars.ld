@@ -57120,7 +57120,9 @@ SECTIONS
         . = MAX(., 0x438);
         . = DEFINED(__align8_g_audioFrexpLowerLimit) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_audioFrexpLowerLimit);
-        . = 0x448; BYTE(0x38); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00);
+        . = MAX(., 0x440);
+        . = DEFINED(__align8_g_audioFrexpRestoreSignThreshold) ? ALIGN(8) : .;
+        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_audioFrexpRestoreSignThreshold);
         . = MAX(., 0x450);
         . = DEFINED(__align8_g_audioResamplerMaximumRatio_StorageWords) ? ALIGN(8) : .;
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.rodata.g_audioResamplerMaximumRatio_StorageWords .rdata.g_audioResamplerMaximumRatio_StorageWords);
@@ -67319,6 +67321,9 @@ SECTIONS
         . = MAX(., 0x20);
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/ai_sequence_link_records.c.o(.data.g_playerSequenceAxisSigns);
+        . = MAX(., 0x5C);
+        . = DEFINED(__align8_g_playerSequenceCompletionPending) ? ALIGN(8) : .;
+        Source/Data/ai_sequence_link_records.c.o(.data.g_playerSequenceCompletionPending);
     }
     .aiSequenceLinkRecords.bss (NOLOAD) :
     {
@@ -68187,6 +68192,9 @@ SECTIONS
         . = MAX(., 0x1A4);
         . = DEFINED(__align8_g_ribbonBlendResourceTable) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_ribbonBlendResourceTable);
+        . = MAX(., 0x1BC);
+        . = DEFINED(__align8_g_particleQuadDisplayListState) ? ALIGN(8) : .;
+        Source/Data/tsmos_setmodeoneflag.c.o(.data.g_particleQuadDisplayListState);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_FxDrawboundedparticlequadsBlock) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_FxDrawboundedparticlequadsBlock);
@@ -93100,9 +93108,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1480F4 0x0045A0F4 (INFO) : AT(0x1480F4) SUBALIGN(1)
     {
+        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.data);
     }
     .debug_symbols_and_assets_earlier_1480F4.bss ADDR(.debug_symbols_and_assets_earlier_1480F4) + SIZEOF(.debug_symbols_and_assets_earlier_1480F4) (INFO) : SUBALIGN(1)
     {
+        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93120,9 +93130,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148134 0x0045A134 (INFO) : AT(0x148134) SUBALIGN(1)
     {
+        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.data);
     }
     .debug_symbols_and_assets_earlier_148134.bss ADDR(.debug_symbols_and_assets_earlier_148134) + SIZEOF(.debug_symbols_and_assets_earlier_148134) (INFO) : SUBALIGN(1)
     {
+        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)

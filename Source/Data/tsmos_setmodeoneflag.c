@@ -114,3 +114,5 @@ int g_ribbonBlendResourceTable[6] = {
     (int)(g_ribbonBlendResources + 0x14C),
     (int)(g_ribbonBlendResources + 0x174),
 };
+
+int g_particleQuadDisplayListState = 0;
