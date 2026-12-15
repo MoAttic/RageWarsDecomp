@@ -3225,6 +3225,13 @@ s32 Scene_GetIndexedModelResource(Shared_World *world, s32 type) {
     return 0;
 }
 
+/* Port hazard (unsequenced args + 64-bit pointer truncation): passes uninitialized
+ * alternateRecordIndex and alternateRecordCount as args 1 and 2 to Defs_FindSortedGroupRange
+ * while assigning them in arg 4 via a comma expression. Argument evaluation order is unspecified
+ * in C (GCC x86_64/SN64 evaluate right-to-left and mask it; Clang AArch64 evaluates left-to-right
+ * and faults). Also narrows alternateRecordIndex and alternateRecordArray pointers to s32.
+ * Kept verbatim to preserve 100% ROM byte matching; native ports hoist the assignments and use
+ * guest-address conversion. */
 s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *firstIndex, s32 *lastIndex) {
     s32 groupFirst;
     s32 groupLast;
@@ -3246,6 +3253,11 @@ s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *f
     return matchCount;
 }
 
+/* Port hazard (unsequenced args + 64-bit pointer truncation): passes uninitialized
+ * recordIndex and recordCount as args 1 and 2 to Defs_FindSortedGroupRange while assigning them
+ * in arg 4 via a comma expression (Clang AArch64 left-to-right SIGSEGV vs GCC x86_64 right-to-left).
+ * Also casts levelActor, world->actors, world->recordIndex, and world->recordArray to 32-bit
+ * u32/s32 integers. Kept verbatim to preserve 100% ROM byte matching. */
 void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s32 *firstIndex, s32 *lastIndex) {
     s32 groupFirst;
     s32 last;
