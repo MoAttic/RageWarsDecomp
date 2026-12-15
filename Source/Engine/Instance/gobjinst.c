@@ -1229,6 +1229,10 @@ static inline void quatToMtx(PoseMatrix m, CQuatern *q, CVector3 *t) {
     m[3][3] = 1.0f;
 }
 
+/* Port hazard (negative float to unsigned UB): casts signed pose matrix floats directly to u32.
+ * MIPS trunc.w.s and x86_64 wrap negative values in two's complement, whereas ARM64 fcvtzu
+ * saturates negative floats to 0 and flattens actor bone transforms. Kept verbatim to preserve
+ * 100% ROM byte matching; native ports convert through a bit-level IEEE-754 helper. */
 static inline void packMtx(u32 *out, PoseMatrix m) {
     u32 *hi = out;
     u32 *lo = out + 8;
@@ -3010,7 +3014,10 @@ static inline s32 Gobjinst_FloatToUnsignedFlaggedWord(f32 value, f32 threshold) 
     *lower++ = first << 16;
 
 /* Converts the twelve used entries of a 4x4 float matrix (the fourth column is skipped) to unsigned integers, splitting
- * each pair into the high and low halfword arrays of a packed matrix and setting the final high word's low bit. */
+ * each pair into the high and low halfword arrays of a packed matrix and setting the final high word's low bit.
+ * Port hazard (FPU conversion UB / FE_INVALID): direct float-to-s32 casts can fault on out-of-range
+ * or NaN inputs when guest FP traps are unmasked and require bit-level conversion on native ports.
+ * Kept verbatim to preserve 100% ROM byte matching. */
 void Gobjinst_PackAffineMatrixWords(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;

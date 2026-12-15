@@ -319,6 +319,9 @@ void Lighting_AccumulateVertexLighting(SceneLightVolume **lights, s32 lightCount
                                 (((colour % 7 + 1) << 4) & 0x70);
             }
             if (mode == 2) {
+                /* Port hazard (negative float to unsigned UB): worldPosition components may be
+                 * negative; casting directly to u32 saturates to 0 under ARM64 fcvtzu instead of
+                 * wrapping two's-complement bits as on MIPS/x86_64. Kept verbatim for ROM matching. */
                 pattern = 0;
                 pattern += (u32)worldPosition.x / 10;
                 pattern += (u32)worldPosition.y / 10;

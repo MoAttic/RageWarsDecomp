@@ -77,6 +77,11 @@ void Link_DispatchActorLinks(struct Shared_Actor *actor, s32 event, void *contex
     }
 }
 
+/* Port hazard (64-bit pointer truncation): actorAddress and triggers carry 32-bit guest object
+ * and trigger pointers in s32 values across Scene_FindAlternateTriggerRange and
+ * Link_DispatchMatchingTriggers. Callers passing native pointers on LP64/LLP64 hosts truncate
+ * the upper 32 bits unless converted through a 32-bit guest handle. Kept verbatim to preserve
+ * 100% ROM byte matching. */
 void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor) {
     s32 triggers;
     s32 triggerCount;

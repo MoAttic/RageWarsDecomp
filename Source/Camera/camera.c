@@ -211,6 +211,9 @@ void Camera_AnimateViewColorsAndLight(View *actor) {
     direction.x *= 120.0f;
     direction.y *= 120.0f;
     direction.z *= 120.0f;
+    /* Port hazard (negative float to unsigned UB): direction components range over [-120, 120];
+     * casting negative floats directly to u32 saturates to 0 under ARM64 fcvtzu instead of
+     * preserving signed two's-complement direction bytes. Kept verbatim for 100% ROM matching. */
     g_playerModelLighting[0].direction[0] = (u32)direction.x;
     g_playerModelLighting[0].direction[1] = (u32)direction.y;
     g_playerModelLighting[0].direction[2] = (u32)direction.z;

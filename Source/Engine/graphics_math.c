@@ -263,6 +263,9 @@ void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right)
         } \
     } while (0)
 
+/* Port hazard (FPU conversion UB / FE_INVALID): direct float-to-fixed (s32) conversions can
+ * trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
+ * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
 void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;
@@ -383,6 +386,9 @@ void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
     lower++;
 }
 
+/* Port hazard (FPU conversion UB / FE_INVALID): scaled matrix float-to-fixed (s32) conversions
+ * can trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
+ * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
 void Graphu64_ConvertMatrixToFixed(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;
