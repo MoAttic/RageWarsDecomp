@@ -40,4 +40,5 @@ for (start, kind, name), (end, _, _) in zip(rows, rows[1:]):
         ]
         out += ["dlabel " + label] if label else []
         here = offset
+    # @PersistentWrite: the rewritten extracted data file is read by the assembler on the next build after a restart
     open(path, "w").write("\n".join(out) + "\n")

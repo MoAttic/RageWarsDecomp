@@ -18,4 +18,5 @@ for line in open(path):
         if start % 4:
             line = re.sub(r"^(\s*)\.word\b", r"\1.4byte", re.sub(r"^(\s*)\.(half|short)\b", r"\1.2byte", line))
     out.append(line)
+# @PersistentWrite: the rewritten assembly is read by the assembler on the next build after a restart
 open(path, "w").write("".join(out))

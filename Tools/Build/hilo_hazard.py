@@ -18,4 +18,5 @@ for line in open(path):
                 out.append("\tnop\n\tnop\n")
         last = 0 if word in ("mfhi", "mflo") else (None if last is None else last + 1)
     out.append(line)
+# @PersistentWrite: the rewritten assembly is read by the assembler on the next build after a restart
 open(path, "w").write("".join(out))
