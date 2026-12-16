@@ -1,3 +1,5 @@
+<p align="center"><a href="https://ko-fi.com/moalawi"><img src="https://img.shields.io/badge/Support%20me%20on%20Ko--fi-f57873?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a></p>
+
 # Turok: Rage Wars decompilation
 
 A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
@@ -11,12 +13,6 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
       <source media="(prefers-color-scheme: light)" srcset="Docs/monkeywars-restoration-card-light.png">
       <img src="Docs/monkeywars-restoration-card-light.png" width="340" alt="Restoration: See the restoration project at MoAttic/MonkeyWars">
     </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://ko-fi.com/moalawi">
-    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support on Ko-fi">
   </a>
 </p>
 
