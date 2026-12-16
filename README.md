@@ -14,6 +14,12 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
   </a>
 </p>
 
+<p align="center">
+  <a href="https://ko-fi.com/moalawi">
+    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support on Ko-fi">
+  </a>
+</p>
+
 ## Progress
 
 <!-- progress -->
