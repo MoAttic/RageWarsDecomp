@@ -6,7 +6,7 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 
 <p align="center">
   <a href="https://github.com/MoAttic/MonkeyWars">
-    <img src="Docs/monkeywars-restoration-banner.png" width="540" alt="See the restoration effort: MonkeyWars">
+    <img src="Docs/monkeywars-restoration-banner.png" width="380" alt="See the restoration effort: MonkeyWars">
   </a>
 </p>
 
