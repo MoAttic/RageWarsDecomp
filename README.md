@@ -1,13 +1,20 @@
+<p align="center"><a href="https://ko-fi.com/moalawi"><img src="https://img.shields.io/badge/Support%20me%20on%20Ko--fi-f57873?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a></p>
+
 # Turok: Rage Wars decompilation
 
 A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 
 > **This repository contains no game content.** You must supply a legally acquired cartridge dump.
 
-> [!TIP]
-> See the restoration project at [**MonkeyWars**](https://github.com/MoAttic/MonkeyWars)
->
-> <p align="right"><a href="https://github.com/MoAttic/MonkeyWars"><img src="Docs/monkeywars-logo.png" width="240" alt="MonkeyWars"></a></p>
+<p align="center">
+  <a href="https://github.com/MoAttic/MonkeyWars">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="Docs/monkeywars-restoration-card-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="Docs/monkeywars-restoration-card-light.png">
+      <img src="Docs/monkeywars-restoration-card-light.png" width="340" alt="Restoration: See the restoration project at MoAttic/MonkeyWars">
+    </picture>
+  </a>
+</p>
 
 ## Progress
 
