@@ -4,15 +4,8 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 
 > **This repository contains no game content.** You must supply a legally acquired cartridge dump.
 
-<p>
-  <a href="https://github.com/MoAttic/MonkeyWars">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="Docs/monkeywars-restoration-alert-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="Docs/monkeywars-restoration-alert-light.png">
-      <img src="Docs/monkeywars-restoration-alert-light.png" width="100%" alt="Restoration: See the restoration project at MoAttic/MonkeyWars">
-    </picture>
-  </a>
-</p>
+> [!TIP]
+> See the restoration project at <a href="https://github.com/MoAttic/MonkeyWars"><img src="Docs/monkeywars-logo.png" height="32" align="absmiddle" alt="MonkeyWars"></a>
 
 ## Progress
 
