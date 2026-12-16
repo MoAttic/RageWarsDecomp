@@ -23,6 +23,8 @@ for here, _, names in sorted(w for top in sources.split(",") for w in os.walk(to
             if files:
                 lines.append("%s/%s/%s.o: %s\n" % (build, version, path, " ".join(files)))
 tmp = "%s.%d" % (out, os.getpid())
+# @PersistentWrite: build/asm.deps is read by make on the next build after a restart
 with open(tmp, "w") as handle:
     handle.write("".join(lines))
+# @PersistentWrite: build/asm.deps is read by make on the next build after a restart
 os.replace(tmp, out)

@@ -48,4 +48,5 @@ struct.pack_into(">I", raw, 32, len(raw))
 struct.pack_into(">H", raw, 48, len(sections))
 for section in sections:
     raw += struct.pack(">IIIIIIIIII", *section)
+# @PersistentWrite: the cut object is read by the linker on the next build after a restart
 open(path, "wb").write(raw)

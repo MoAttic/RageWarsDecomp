@@ -28,4 +28,5 @@ for index, (name, kind, flags, addr, off, size, link, info, align, entsize) in e
         struct.pack_into(">I", raw, target[4] + place, word)
     raw[off:off + size] = bytes(size)
     struct.pack_into(">I", raw, shoff + index * shentsize + 20, 0)
+# @PersistentWrite: the unrelocated object is read by the linker on the next build after a restart
 open(path, "wb").write(raw)

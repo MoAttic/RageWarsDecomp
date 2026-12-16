@@ -168,4 +168,5 @@ for i, line in enumerate(lines):
             used.setdefault(key, 0)
     else:
         out.append(line)
+# @PersistentWrite: the split assembly is read by the assembler on the next build after a restart
 open(sys.argv[2], "w").write("\n".join(out))

@@ -65,6 +65,7 @@ def load():
         state = {}
     replay(state, log_path)
     return state
+# @PersistentWrite: build/.inputs.json is read by the next stamp sweep after a restart
 def save(state):
     os.makedirs(build, exist_ok=True)
     tmp = state_path + "." + str(os.getpid())
@@ -76,6 +77,7 @@ if sys.argv[1] == "record":
     key = stamp_key(path) if path.endswith(".i.ok") else object_key(path, sys.argv[3:])
     if key is not None:
         line = (json.dumps([path, os.stat(path).st_mtime_ns, key]) + chr(10)).encode()
+        # @PersistentWrite: build/.inputs.log is read by the next stamp sweep after a restart
         fd = os.open(log_path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
             os.write(fd, line)
@@ -94,6 +96,7 @@ versions = set(sys.argv[2:])
 def twin(obj):
     parts = obj.split("/")
     return obj if parts[1] in versions else "/".join(parts[:1] + parts[2:])
+# @PersistentWrite: the dependency cache is read by the next stamp sweep after a restart
 def save_cache(doc):
     tmp = cache_path + "." + str(os.getpid())
     with open(tmp, "w") as handle:
@@ -156,6 +159,7 @@ known.clear()
 known.update(doc.get("files", {}) if doc.get("sig") == sig else {})
 pending = log_path + "." + str(os.getpid())
 try:
+    # @PersistentWrite: the pending log is renamed so the next stamp sweep folds it into its state after a restart
     os.replace(log_path, pending)
 except OSError:
     pending = None

@@ -17,9 +17,11 @@ def scan():
                     found[path] = hashlib.sha1(data.read()).hexdigest()
     return found
 if mode == "save":
+    # @PersistentWrite: the kept-dates json is read by this script's restore step and by make on the next build
     os.makedirs(build, exist_ok=True)
     files = {path: [digest, os.stat(path).st_mtime_ns] for path, digest in scan().items()}
     when = os.stat(stamp).st_mtime_ns if os.path.exists(stamp) else None
+    # @PersistentWrite: the kept-dates json is read by this script's restore step after a restart
     with open(keep, "w") as out:
         json.dump({"files": files, "stamp": when}, out)
 else:

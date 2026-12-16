@@ -11,6 +11,7 @@ def read(path: str) -> bytes:
     return Path(path).read_bytes()
 
 
+# @PersistentWrite: the preprocessed text and flags stamps written here are read by make on the next build after a restart
 def write(path: str, data: bytes) -> None:
     Path(path).write_bytes(data)
 
@@ -31,6 +32,7 @@ def newer(a: str, b: str) -> bool:
         return False
 
 
+# @PersistentWrite: the compile key file is read by settle on the next build after a restart
 def compile_key(hdrkey: str, text: str, out: str) -> bool:
     """`hdrkey text > out`; False when the tool is missing or fails."""
     import subprocess
@@ -41,6 +43,7 @@ def compile_key(hdrkey: str, text: str, out: str) -> bool:
         return subprocess.run([hdrkey, text], stdout=handle, check=False).returncode == 0
 
 
+# @PersistentWrite: the settled text and key files are read by make and the compiler on the next build after a restart
 def settle(i: str, hdrkey: str) -> None:
     """Put the text `i.new` where `i` is, the key beside it (`i.key`); when it has the compile key the old text had (a
     header edit that moves no code changes nothing the compiler sees), `i` keeps the old date, so its object stands.
@@ -98,6 +101,7 @@ def trim_text(path: str, size: str) -> None:
         write(path, bytes(d))
 
 
+# @PersistentWrite: the stamp, preprocessed text and flags files are read by make on the next build after a restart
 def unit(stamp, flags, hdrkey, stamprec, preprocessor, *args):
     path = Path(stamp)
     path.parent.mkdir(parents=True, exist_ok=True)

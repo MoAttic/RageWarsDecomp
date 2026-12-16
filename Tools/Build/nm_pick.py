@@ -4,7 +4,7 @@
 # matching object in: it is not in that ROM (report.txt names it). Inside a padded unit the code after the first
 # draft moves, so a raw table of the ROM that names such a function is stale: the report counts the symbols that move.
 # usage: nm_pick.py RAW MATCHING OUT OBJCOPY LD
-import os, shutil, struct, subprocess, sys
+import os, shutil, struct, subprocess, sys, tempfile
 def read(path):
     d = open(path, "rb").read()
     o = struct.unpack_from(">I", d, 32)[0]
@@ -48,9 +48,10 @@ elif a[:2] == b[:2]:
 elif rest(a[0]) == rest(b[0]) and a[0].get(".text", 0) <= b[0].get(".text", 0):
     # a shorter text keeps the unit's size when zeros fill the rest: the next unit starts where it did
     # ld -r keeps the relocations, which objcopy --update-section drops from a section it replaces
-    open(out + ".lds", "w").write("SECTIONS { .text : { *(.text) . = %d; } }\n" % b[0][".text"])
-    subprocess.run([ld, "-r", "-T", out + ".lds", "-o", out, raw], check=True)
-    os.remove(out + ".lds")
+    with tempfile.TemporaryDirectory() as scratch:
+        lds = os.path.join(scratch, "pad.lds")
+        open(lds, "w").write("SECTIONS { .text : { *(.text) . = %d; } }\n" % b[0][".text"])
+        subprocess.run([ld, "-r", "-T", lds, "-o", out, raw], check=True)
     moved = len({sym[0] for sym in a[1] ^ b[1]})
     verdict, pick = "draft-padded %d bytes, %d symbols move" % (b[0][".text"] - a[0][".text"], moved), None
 else:
@@ -58,5 +59,7 @@ else:
     why = " ".join("%s:%d->%d" % (k, b[0].get(k, 0), a[0].get(k, 0)) for k in grown)
     verdict, pick = "left-out " + (why or "symbols moved"), matching
 if pick:
+    # @PersistentWrite: the picked object is read by the linker on the next build
     shutil.copyfile(pick, out)
+# @PersistentWrite: the .pick verdict is read by report.txt on the next build
 open(out + ".pick", "w").write("%s %s\n" % (verdict, out))
