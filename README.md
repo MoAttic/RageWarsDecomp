@@ -7,7 +7,7 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 > [!TIP]
 > See the restoration project at [**MonkeyWars**](https://github.com/MoAttic/MonkeyWars)
 >
-> <a href="https://github.com/MoAttic/MonkeyWars"><img src="Docs/monkeywars-logo.png" width="240" alt="MonkeyWars"></a>
+> <p align="right"><a href="https://github.com/MoAttic/MonkeyWars"><img src="Docs/monkeywars-logo.png" width="240" alt="MonkeyWars"></a></p>
 
 ## Progress
 
