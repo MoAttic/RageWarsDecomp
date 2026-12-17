@@ -1,0 +1,60 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Turok: Rage Wars",
+  "wikidata": "Q3282847",
+  "system": "N64",
+  "type": "decomp",
+  "project": "RageWarsDecomp",
+  "status": "complete",
+  "toolchain": "CakeUnbakeFramework",
+  "approach": "Matching C decompilation of all five Nintendo 64 ROM releases using GCC 2.8.1 and abumas.",
+  "original": [
+    {
+      "region": "USA",
+      "revision": "Rev 1",
+      "serial": "NUS-NRWE-1",
+      "sha1": "037fb397cee2669048ed6b762a64698de4a4d88a"
+    },
+    {
+      "region": "USA",
+      "revision": "Rev 0",
+      "serial": "NUS-NRWE-0",
+      "sha1": "9f8cb190831945f6f707aa8c2b20e04fa4276795"
+    },
+    {
+      "region": "Europe",
+      "revision": "Rev 0",
+      "serial": "NUS-NRWP-0",
+      "sha1": "46b474fac79a4b21535bb6c78ce3039a2c202359"
+    },
+    {
+      "region": "Europe (Multi)",
+      "revision": "Rev 0",
+      "serial": "NUS-NRWX-0",
+      "sha1": "0b54615930a55675955eef8d8a22f1dfc34d2b44"
+    },
+    {
+      "region": "Germany",
+      "revision": "Rev 0",
+      "serial": "NUS-NRWD-0",
+      "sha1": "a6daacbd0e7f77c73208cf494aefc24703060b17"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "mo",
+      "link": "https://itsmo.me"
+    }
+  ],
+  "links": [
+    {
+      "label": "Source port",
+      "url": "https://github.com/MoAttic/MonkeyWars"
+    },
+    {
+      "label": "Progress map",
+      "url": "https://itsmo.me/attic/cake-unbake/nrw/"
+    }
+  ],
+  "notes": "100% matching decompilation of all five Turok: Rage Wars Nintendo 64 releases (USA Rev 1, USA Rev 0, Europe, Europe Multi, and Germany)."
+}
