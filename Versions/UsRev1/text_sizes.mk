@@ -834,3 +834,7 @@ build/us-rev1/Sdk/Libultra/LibultraExecutedebuglinkaddress/BUILD.c.o: POOLPHASE 
 build/us-rev1/Sdk/Libultra/Os/ControllerCpp/controller.CPP.c.o: POOLPHASE := g_controllerInitialized:0 g_osmotorinitDataAddressWords:4 g_osmotorinitDataZeroWords:0
 build/us-rev1/Sdk/Libultra/Os/recvmesg.c.o: POOLPHASE := g_osRecvMesgZeroWord:4 g_osRecvMesgStaleFloat:0
 build/us-rev1/Sdk/Libultra/Sched/SchedHandlerspcompletionData/sched_handlerspcompletion_data.c.o: POOLPHASE := g_schedulerVideoYScale_StorageWords:0 g_schedulerRspDurationScales:4 g_schedulerElapsedDurationScale_StorageWords:4
+build/us-rev1/Leftover/DebugSym/UsRev1/sfx_equates.c.o: NOALIGN := 1
+build/us-rev1/Leftover/DebugSym/UsRev1/sfx_equates.c.o: FSPLIT := fsplit
+build/us-rev1/Leftover/DebugSym/UsRev1/portal_sn_records.c.o: NOALIGN := 1:data
+build/us-rev1/Leftover/DebugSym/UsRev1/portal_sn_records.c.o: FSPLIT := fsplit
