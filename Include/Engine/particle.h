@@ -114,11 +114,22 @@ typedef union ParticleActionPair {
 
 #define PARTICLE_DEPTH_RAMP_LENGTH (PARTICLE_DEPTH_RAMP_END - PARTICLE_DEPTH_RAMP_START)
 
-/* Size scale of a particle seen through a camera: a descriptor with flag 4 scales with the distance, ramping from the
- * descriptor's near scale to its far scale, in thousandths of the distance, between
- * PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1); the result is corrected for the camera's
- * vertical field of view against the 47.5 degree default. Particle_CameraScale is its out-of-line copy and
- * Particle_BuildMatrix inlines it, as the release build did.
+/**
+ * Returns the size scale of a particle seen through a camera. A descriptor with
+ * flag 4 scales with distance, ramping from its near scale to its far scale
+ * between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1),
+ * then the result is corrected for the camera's vertical field of view against
+ * the 47.5 degree default.
+ *
+ * @note Retail dead code: the second farness assignment is never read, and the
+ *       release build deletes it.
+ * @param particle Particle whose descriptor supplies the scaling.
+ * @param distFromCamera Distance from the camera, at least 0.
+ * @param camera Camera supplying the vertical field of view.
+ * @return Scale factor for the particle's size.
+ *
+ * Particle_CameraScale is the out-of-line copy and Particle_BuildMatrix inlines
+ * it, as the release build did.
  *
  * What pins the text: the original's debug build. Its read-only data survives in the eu and eu-x ROMs (eu rom
  * 0x14EF58, eu-x 0x143F58): this function's assert strings "DistFromCamera >= 0.0f", "pEffect" and "pCamera", in that
