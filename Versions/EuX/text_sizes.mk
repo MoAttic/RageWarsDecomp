@@ -1206,3 +1206,4 @@ build/eu-x/Sdk/Libultra/Os/recvmesg.c.o: POOLPHASE := g_osRecvMesgZeroTail:4 g_o
 build/eu-x/Sdk/Libultra/Sched/SchedHandlerspcompletionData/sched_handlerspcompletion_data.c.o: POOLPHASE := g_schedulerVideoYScale_StorageWords:0 g_schedulerRspDurationScales:4 g_schedulerElapsedDurationScale_StorageWords:4
 build/eu-x/Sdk/Libultra/turret_construct_data.c.o: POOLPHASE := k_TurretConstructDataEncodedWords:0 g_turretConstructRecordTable_eu_x:0
 build/eu-x/Source/Data/Engine/Audio/audio_tables.c.o: FSPLIT := fsplit
+build/eu-x/Source/Data/Ai/ai_tables.c.o: FSPLIT := fsplit

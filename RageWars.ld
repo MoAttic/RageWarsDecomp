@@ -55903,11 +55903,11 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .find_data 0x800C6E94 : AT(0xC7A94) SUBALIGN(1)
     {
-        Source/Data/Ai/find_data.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.g_FindData);
     }
     .find_data.bss (NOLOAD) :
     {
-        Source/Data/Ai/find_data.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -59371,11 +59371,11 @@ SECTIONS
 #if defined(VERSION_US)
     .scaled_updatetargetpitch_data 0x800C870C : AT(0xC930C) SUBALIGN(1)
     {
-        Source/Data/Ai/Nav/scaled_updatetargetpitch_data.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.k_ScaledUpdatetargetpitchData);
     }
     .scaled_updatetargetpitch_data.bss (NOLOAD) :
     {
-        Source/Data/Ai/Nav/scaled_updatetargetpitch_data.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -61430,21 +61430,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .scene_effect_lookup_words_eu_encoded_halfwords 0x800C93DC : AT(0xC9FDC) SUBALIGN(1)
     {
-        Source/Data/Ai/Nav/scene_effect_lookup_words_eu_encoded_halfwords.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.k_SceneEffectLookupWordsEuEncodedHalfwords);
     }
     .scene_effect_lookup_words_eu_encoded_halfwords.bss (NOLOAD) :
     {
-        Source/Data/Ai/Nav/scene_effect_lookup_words_eu_encoded_halfwords.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
     .decode_data 0x800C942C : AT(0xCA02C) SUBALIGN(1)
     {
-        Source/Data/Ai/decode_data.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.k_DecodeData);
     }
     .decode_data.bss (NOLOAD) :
     {
-        Source/Data/Ai/decode_data.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -63676,11 +63676,11 @@ SECTIONS
 #if defined(VERSION_US)
     .scene_loadlevelresources_data 0x800C9E9C : AT(0xCAA9C) SUBALIGN(1)
     {
-        Source/Data/Ai/scene_loadlevelresources_data.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.k_SceneLoadlevelresourcesData);
     }
     .scene_loadlevelresources_data.bss (NOLOAD) :
     {
-        Source/Data/Ai/scene_loadlevelresources_data.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_US)
@@ -63725,11 +63725,11 @@ SECTIONS
 #if defined(VERSION_US)
     .weapon_switch_state_words_us 0x800C9F00 : AT(0xCAB00) SUBALIGN(1)
     {
-        Source/Data/Ai/weapon_switch_state_words_us.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.g_weaponSwitchStateWordsUs);
     }
     .weapon_switch_state_words_us.bss (NOLOAD) :
     {
-        Source/Data/Ai/weapon_switch_state_words_us.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -64042,11 +64042,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .playerai_initializeplayerhealth_data 0x800CABD0 : AT(0xCB7D0) SUBALIGN(1)
     {
-        Source/Data/Ai/playerai_initializeplayerhealth_data.c.o(.data);
+        Source/Data/Ai/ai_tables.c.o(.data.k_PlayeraiInitializeplayerhealthData);
     }
     .playerai_initializeplayerhealth_data.bss (NOLOAD) :
     {
-        Source/Data/Ai/playerai_initializeplayerhealth_data.c.o(.bss .sbss COMMON);
+        Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)

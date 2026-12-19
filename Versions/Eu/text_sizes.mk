@@ -1179,3 +1179,4 @@ build/eu/Sdk/Libultra/Io/epirawread.c.o: POOLPHASE := k_systemRunPiManagerJumpTa
 build/eu/Sdk/Libultra/Sched/SchedHandlerspcompletionData/sched_handlerspcompletion_data.c.o: POOLPHASE := g_schedulerVideoYScale_StorageWords:0 g_schedulerRspDurationScales:4 g_schedulerElapsedDurationScale_StorageWords:4
 build/eu/Sdk/Libultra/turret_construct_data.c.o: POOLPHASE := k_TurretConstructDataEncodedWords:0 g_turretConstructRecordTable_eu:0
 build/eu/Source/Data/Engine/Audio/audio_tables.c.o: FSPLIT := fsplit
+build/eu/Source/Data/Ai/ai_tables.c.o: FSPLIT := fsplit

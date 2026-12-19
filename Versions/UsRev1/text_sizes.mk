@@ -839,3 +839,4 @@ build/us-rev1/Leftover/DebugSym/UsRev1/sfx_equates.c.o: FSPLIT := fsplit
 build/us-rev1/Leftover/DebugSym/UsRev1/portal_sn_records.c.o: NOALIGN := 1:data
 build/us-rev1/Leftover/DebugSym/UsRev1/portal_sn_records.c.o: FSPLIT := fsplit
 build/us-rev1/Source/Data/Engine/Audio/audio_tables.c.o: FSPLIT := fsplit
+build/us-rev1/Source/Data/Ai/ai_tables.c.o: FSPLIT := fsplit
