@@ -30,33 +30,51 @@ enum { k_keypadHiddenWidget = 943, k_keypadDigitWidgetBase = 956 };
 enum { k_keypadHiddenWidget = 939, k_keypadDigitWidgetBase = 952 };
 #endif
 
+/** Game flag bits driven by the four extra option buttons, in button order. */
+#define EXTRA_OPTION_FLAG_BUTTON_0 0x08000000
+#define EXTRA_OPTION_FLAG_BUTTON_1 0x10000000
+#define EXTRA_OPTION_FLAG_BUTTON_2 0x8
+#define EXTRA_OPTION_FLAG_BUTTON_3 0x20000000
+
+/** Earned achievement totals that unlock each extra option tier. */
+#define EXTRA_OPTION_LOWEST_TIER_MIN_EARNED 6
+#define EXTRA_OPTION_LOW_TIER_MIN_EARNED 10
+#define EXTRA_OPTION_HIGH_TIER_MIN_EARNED 12
+#define EXTRA_OPTION_TOP_TIER_MIN_EARNED 14
+
+/** Earned total reported when the frontend's extra-limit flag unlocks everything. */
+#define EXTRA_OPTION_ALL_UNLOCKED_EARNED 40
+
+/**
+ * Copies the four extra option button selections into the game flag bits.
+ */
 void Menu_ApplyExtraOptionFlags(void) {
     if (SmpButton_GetListSelection(g_extraOptionsScreen->buttons[0]) == 0) {
-        g_gameSettings.flags &= ~0x08000000;
+        g_gameSettings.flags &= ~EXTRA_OPTION_FLAG_BUTTON_0;
     } else {
-        g_gameSettings.flags |= 0x08000000;
+        g_gameSettings.flags |= EXTRA_OPTION_FLAG_BUTTON_0;
     }
     if (SmpButton_GetListSelection(g_extraOptionsScreen->buttons[1]) == 0) {
-        g_gameSettings.flags &= ~0x10000000;
+        g_gameSettings.flags &= ~EXTRA_OPTION_FLAG_BUTTON_1;
     } else {
-        g_gameSettings.flags |= 0x10000000;
+        g_gameSettings.flags |= EXTRA_OPTION_FLAG_BUTTON_1;
     }
     if (SmpButton_GetListSelection(g_extraOptionsScreen->buttons[2]) == 0) {
-        g_gameSettings.flags &= ~0x8;
+        g_gameSettings.flags &= ~EXTRA_OPTION_FLAG_BUTTON_2;
     } else {
-        g_gameSettings.flags |= 0x8;
+        g_gameSettings.flags |= EXTRA_OPTION_FLAG_BUTTON_2;
     }
     if (SmpButton_GetListSelection(g_extraOptionsScreen->buttons[3]) == 0) {
-        g_gameSettings.flags &= ~0x20000000;
+        g_gameSettings.flags &= ~EXTRA_OPTION_FLAG_BUTTON_3;
     } else {
-        g_gameSettings.flags |= 0x20000000;
+        g_gameSettings.flags |= EXTRA_OPTION_FLAG_BUTTON_3;
     }
 }
 
-/* Updates the limit markers of the screen g_extraOptionsScreen: totals Achieve_CountEarnedAchievements over the four 400-byte
-   records of g_localPlayerProfiles whose owner is not negative (or takes 40 when the frontend's extra-limit flag is
-   1), enables items 0x3B4, 0x3B1, 0x3AD and 0x3AF of the screen's window through Widget_SetWidgetFlag100_MenuRefreshextraoptionlocks, then
-   disables 0x3B1 from a total of 10, 0x3B4 from 6, 0x3AD from 12 and 0x3AF from 14. */
+/**
+ * Locks every extra option tier, then unlocks the tiers the player's earned
+ * achievement total reaches.
+ */
 void Menu_RefreshExtraOptionLocks(void) {
     s32 total;
     s32 i;
@@ -68,22 +86,22 @@ void Menu_RefreshExtraOptionLocks(void) {
         }
     }
     if (g_extraOptionsScreen->full == 1) {
-        total = 40;
+        total = EXTRA_OPTION_ALL_UNLOCKED_EARNED;
     }
     Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionLowestTierLockId), 1);
     Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionLowTierLockId), 1);
     Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionHighTierLockId), 1);
     Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionTopTierLockId), 1);
-    if (total >= 10) {
+    if (total >= EXTRA_OPTION_LOW_TIER_MIN_EARNED) {
         Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionLowTierLockId), 0);
     }
-    if (total >= 6) {
+    if (total >= EXTRA_OPTION_LOWEST_TIER_MIN_EARNED) {
         Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionLowestTierLockId), 0);
     }
-    if (total >= 12) {
+    if (total >= EXTRA_OPTION_HIGH_TIER_MIN_EARNED) {
         Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionHighTierLockId), 0);
     }
-    if (total >= 14) {
+    if (total >= EXTRA_OPTION_TOP_TIER_MIN_EARNED) {
         Widget_SetWidgetFlag100(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_extraOptionTopTierLockId), 0);
     }
 }
@@ -520,17 +538,27 @@ s32 Menu_HandleGermanExtraOptionsChoice(void) {
 #endif
 
 #if !(defined(VERSION_DE) || defined(VERSION_EU_X))
+/** Widget ids of the confirm button and the code entry button on the extra options panel. */
+#define EXTRA_OPTIONS_CONFIRM_ITEM 940
+#define EXTRA_OPTIONS_CODE_ENTRY_ITEM 950
+
+/**
+ * Handles a choice on the extra options screen: opens the panel when closed,
+ * otherwise confirms the option flags or opens the cheat code keypad.
+ *
+ * @return Always 0.
+ */
 s32 Menu_HandleExtraOptionsChoice(void) {
     MarkMenuEventHandled();
     if (g_extraOptionsScreen->open == 0) {
         Menu_ShowExtraOptionsPanel();
     } else {
         switch (Menu_GetFocusedElementId()) {
-        case 940:
+        case EXTRA_OPTIONS_CONFIRM_ITEM:
             SmpSlider_SetTransitionMode(g_extraOptionsScreen->dialog, 2);
             Menu_ApplyExtraOptionFlags();
             break;
-        case 950:
+        case EXTRA_OPTIONS_CODE_ENTRY_ITEM:
             Menu_OpenOptionsKeypad();
             break;
         }

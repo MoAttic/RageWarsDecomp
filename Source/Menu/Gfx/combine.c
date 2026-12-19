@@ -21,6 +21,19 @@ static inline void putVertex_gfxDrawclippedgradientquad(s32 index, s32 x, s32 y,
     gSPModifyVertex(g, index, G_MWO_POINT_ST, 0);
 }
 
+/**
+ * Draws a gradient quad clipped to the current clip bounds, interpolating the
+ * corner colours along each clipped edge before emitting the vertices.
+ *
+ * @param x Left edge.
+ * @param y Top edge.
+ * @param w Width.
+ * @param h Height.
+ * @param col0 Top left colour.
+ * @param col1 Top right colour.
+ * @param col2 Bottom left colour.
+ * @param col3 Bottom right colour.
+ */
 void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 w, f32 h, u32 col0, u32 col1, u32 col2, u32 col3) {
     s32 left;
     s32 top;
