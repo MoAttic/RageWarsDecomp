@@ -181,6 +181,14 @@ struct {
 /* Bytes the original holds up to the next 16-byte object boundary; no instruction reads them. */
 unsigned int g_menuCheatCodeDataLeadingPadding[1] = { 0x00010201 };
 
+/**
+ * Menu rows for the twelve cheat entries: label text, confirmation message,
+ * unlock flag bits and a trailing word per row.
+ *
+ * @note Leftover from Turok 2: the entries mirror its cheat table and the
+ *       matching code in Encoded_ApplyCheatCode xors each stored code with its
+ *       character index.
+ */
 struct MenuCheatCodeData g_menuCheatCodeData[12] = {
     { MENU_DATA_ADDRESS(g_residentTextFragmentB, 0x24), MENU_DATA_ADDRESS(g_optionFlagsChangedMessageText, 0x18), 0x00000020, 0x00000001 },
     { MENU_DATA_ADDRESS(g_residentTextFragmentB, 0x14), MENU_DATA_ADDRESS(g_optionFlagsChangedMessageText, 0x20), 0x00000080, 0x00000001 },

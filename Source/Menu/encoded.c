@@ -469,9 +469,20 @@ void Encoded_ResetTextEntryResult(void) {
     g_encodedCheatCharacterIndex = -1;
 }
 
-/* Checks the entered code g_encodedCheatCode against the twelve cheat codes of g_encodedCheatDefinitions (each stored with
-   every character xored with its index): for each one that matches, ors its flags into the cheat word of g_gameSettings,
-   copies them to g_persistedOptionUnlockFlags, records its index in g_encodedCheatCharacterIndex (-1 when none) and plays its sound. */
+/** Number of entries in the cheat table. */
+#define ENCODED_CHEAT_COUNT 12
+
+/**
+ * Matches the entered code against the cheat table and applies each match:
+ * ors its flags into the unlocked levels word, mirrors that word into the
+ * persisted unlock flags, records the entry index and plays its sound.
+ *
+ * @note The table is a leftover from Turok 2. Each code is stored with every
+ *       character xored with its index, so a match compares code[j] ^ j with
+ *       the typed character.
+ * @return Always 0; the matched index is left in g_encodedCheatCharacterIndex
+ *         (-1 when none).
+ */
 s32 Encoded_ApplyCheatCode(void)
 {
     u32 i;
@@ -482,7 +493,7 @@ s32 Encoded_ApplyCheatCode(void)
     u8 *code;
 
     g_encodedCheatCharacterIndex = -1;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < ENCODED_CHEAT_COUNT; i++) {
         code = g_encodedCheatDefinitions[i].code;
         j = 0;
         if ((s32)Libc_StringLength((const char *)code) != (s32)Libc_StringLength((const char *)g_encodedCheatCode)) {
