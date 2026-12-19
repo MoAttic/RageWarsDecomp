@@ -354,6 +354,17 @@ s32 Combine_LoadPalette(s32 bits, void *palette) {
     return result;
 }
 
+/**
+ * Binds an image as the current combine texture and, when it fits texture memory, emits its tile setup and load.
+ * Passing null clears the bound image state.
+ * @param image the image to bind, or null to unbind
+ * @note A paletted image above 2048 bytes and a true color image above 4096 bytes cannot be loaded in one piece. They
+ * set g_combineImageRequiresChunks and no load is emitted here, because Combine_DrawTextureRectangleChunks loads
+ * them in strips.
+ * @note The G_LOADBLOCK command of the 4, 8 and 16 bit paths is written word by word with _SHIFTL(G_LOADBLOCK,24,8)
+ * in the high word and a block word helper for the low word, instead of the gDPLoadBlock macro.
+ * @note The 8 bit path reorders its commands: the tile and size setup come before gDPSetTextureImage.
+ */
 void Combine_BindImageTexture(struct Texture *image) {
  s32 paletteSame,flags,size;
  struct Texture *tex=image;
@@ -566,6 +577,22 @@ void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width,
     }
 }
 
+/**
+ * Draws the bound image as a screen rectangle in horizontal strips, loading each strip into texture memory with
+ * G_LOADBLOCK before its texture rectangle command.
+ * @param x0 the left edge in screen pixels
+ * @param y0 the top edge in screen pixels
+ * @param x1 the right edge in screen pixels
+ * @param y1 the bottom edge in screen pixels
+ * @param u0 the left texture coordinate as a fraction of the image width
+ * @param v0 the top texture coordinate as a fraction of the image height
+ * @param u1 the right texture coordinate as a fraction of the image width
+ * @param v1 the bottom texture coordinate as a fraction of the image height
+ * @note Each strip loads at most 2047 as its texel count, the largest value of the 11 bit field. When
+ * g_combineImageRequiresChunks is zero the dxt value is computed from the stride in 64 bit words, and when it is set
+ * the dxt value is zero, so no odd row swap happens for the strips.
+ * @note The function returns without drawing when the image has no width or height or when x0 equals x1 or y0 equals y1.
+ */
 void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, f32 v0, f32 u1, f32 v1) {
     s32 scale;
     s32 dsdx;

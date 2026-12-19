@@ -146,8 +146,24 @@ void Textload_PrepareTextureVariation(s32 textureResource, TextureVariationResou
 #if !(defined(VERSION_US_REV1))
 
 
-/* Non-rev1 copy of Textload_LoadTextureFrameTiles (the texture state setter): the same gDP texture/TLUT load per header
-   format, without rev1's two resource relocation calls before the switch. */
+/**
+ * Non rev1 copy of Textload_LoadTextureFrameTiles. It emits the gDP texture and palette load for one frame of a
+ * texture resource, picked by the header format, without the two resource relocation calls rev1 makes before its switch.
+ * @param output unused by this copy
+ * @param resource the texture resource handle, marked in use and cached by address
+ * @param frame the frame index inside the resource
+ * @param secondary the palette variation index
+ * @param scaleS the S scale given to gSPTexture
+ * @param scaleT the T scale given to gSPTexture
+ * @param wrapS the S wrap flags, where G_TX_CLAMP removes the mask
+ * @param wrapT the T wrap flags, where G_TX_CLAMP removes the mask
+ * @param mode the shift value given to gDPSetTile for both axes
+ * @note Every image goes through G_LOADBLOCK on tile G_TX_LOADTILE, never G_LOADTILE. The texel count is the pixel count
+ * shifted for the pixel size, minus one, and is capped at 2047 because the field is 11 bits wide. The dxt value is
+ * G_TX_DXT_FRAC based and set from the row width in 64 bit words, so the texture unit swaps the 32 bit halves of odd rows.
+ * @note The texture and palette are reloaded only when the resource, frame, wrap flags or palette variation differ from
+ * the cached values, so the same call in a row emits no load commands.
+ */
 void Textload_LoadTextureFrame(s32 *output, void **resource, s32 frame, s32 secondary, s32 scaleS, s32 scaleT, s32 wrapS, s32 wrapT, s32 mode) {
     s32 *texture;
     s32 *palette;
@@ -685,10 +701,23 @@ int TextLoad_GetArtsendModeMask(void) {
 /* TEXTLOAD_LOADTEXTUREFRAMETILES.CPP */
 
 #if defined(VERSION_US_REV1)
-/* Preserve the original SDK shift expression used by the texture commands. */
-
-
-
+/**
+ * Emits the gDP texture and palette load for one frame of a texture resource, picked by the header format. This is the
+ * rev1 version, which relocates the resource first.
+ * @param output unused by this version
+ * @param resource the texture resource handle, marked in use and cached by address
+ * @param frame the frame index inside the resource
+ * @param secondary the palette variation index
+ * @param scaleS the S scale given to gSPTexture
+ * @param scaleT the T scale given to gSPTexture
+ * @param wrapS the S wrap flags, where G_TX_CLAMP removes the mask
+ * @param wrapT the T wrap flags, where G_TX_CLAMP removes the mask
+ * @param mode the shift value given to gDPSetTile for both axes
+ * @note Despite the name, every image goes through G_LOADBLOCK and never G_LOADTILE. G_LOADBLOCK streams one linear run
+ * of up to 2048 texels and uses dxt to swap the halves of odd rows. G_LOADTILE would load a rectangle by row and
+ * needs no swap.
+ * @note The shift expressions keep the original SDK macro expansion.
+ */
 void Textload_LoadTextureFrameTiles(s32 *output, void **resource, s32 frame, s32 secondary, s32 scaleS, s32 scaleT, s32 wrapS, s32 wrapT, s32 mode) {
     s32 *texture;
     s32 *palette;

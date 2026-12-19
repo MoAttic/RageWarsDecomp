@@ -3,8 +3,15 @@
 #include "Menu/image.h"
 #include "fx.h"
 
-/* Copies image src into dst when they differ, then fixes dst's pixel rows through Image_SwizzleImage when a paletted image has more than 0x800 bytes of pixels or a true-color image more than 0x1000; returns zero. */
-
+/**
+ * Copies image src into dst when they differ, then fixes the pixel rows of dst through Image_SwizzleImage when the
+ * image is large enough to need the G_LOADBLOCK row swap.
+ * @param dst the destination image, which also receives the row fix
+ * @param src the source image, or the same image as dst for an in place fix
+ * @return always zero
+ * @note A paletted image is fixed above 0x800 bytes of pixels and a true color image above 0x1000 bytes. The two
+ * limits match the 4096 byte texture memory, which a palette shares with the pixels.
+ */
 s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
     s32 palette;
     s32 size;
@@ -29,6 +36,10 @@ s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
     return 0;
 }
 
+/**
+ * Sets the switch that lets Image_SwizzleImage rewrite pixel rows.
+ * @param value nonzero enables the row fix and zero disables it
+ */
 void Smp_SetImageStateWord(int value) {
     g_imageSwizzleEnabled = value;
 }
