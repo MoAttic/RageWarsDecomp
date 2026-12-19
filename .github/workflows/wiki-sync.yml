@@ -1,0 +1,91 @@
+name: Wiki Sync
+
+# Out of band documentation publishing. The decomp itself has no dependency on
+# CakeUnbakeFramework: cloning and building never touch it. Only this workflow
+# fetches the framework, generates Markdown code specs from the C docblocks and
+# pushes them to the GitHub Wiki.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Source/**"
+      - "Include/**"
+      - "Leftover/Include/**"
+      - ".github/workflows/wiki-sync.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-sync
+  cancel-in-progress: true
+
+env:
+  FRAMEWORK_REPO: MoAttic/CakeUnbakeFramework
+  FRAMEWORK_REF: e1d460dfb400209090484f2500615ec70eb7269d
+
+jobs:
+  spec:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.FRAMEWORK_REPO }}
+          ref: ${{ env.FRAMEWORK_REF }}
+          path: .cakeunbake-framework
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate the code specs
+        run: |
+          set -eu
+          # The project file exists only inside this CI job. It is never committed.
+          cat > cakeunbake.toml <<'EOF'
+          [project]
+          plugin = "n64"
+          name = "RageWars"
+          title = "Turok: Rage Wars"
+          src = "Source"
+          include = ["Include", "Leftover/Include"]
+
+          [[version]]
+          name = "us-rev1"
+          dump = "roms/baserom.us-rev1.z64"
+          EOF
+          PYTHONPATH="${GITHUB_WORKSPACE}/.cakeunbake-framework/src" \
+            python -m cakeunbake spec --out "${RUNNER_TEMP}/spec"
+          rm -f cakeunbake.toml
+
+      - name: Publish the specs to the GitHub Wiki
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          wiki_url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git"
+          wiki="${RUNNER_TEMP}/wiki"
+          rm -rf "$wiki"
+          if ! git clone --depth 1 "$wiki_url" "$wiki" 2>/dev/null; then
+            # A wiki with no page yet has no repository. The first push creates it.
+            mkdir -p "$wiki"
+            git -C "$wiki" init -q -b master
+            git -C "$wiki" remote add origin "$wiki_url"
+          fi
+          find "$wiki" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -R "${RUNNER_TEMP}/spec/." "$wiki/"
+          cd "$wiki"
+          git config user.name "mo"
+          git config user.email "me@itsmo.me"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki already matches the generated specs."
+            exit 0
+          fi
+          git commit -m "docs(wiki): generate code specs from main (${GITHUB_SHA::12})"
+          git push origin HEAD
