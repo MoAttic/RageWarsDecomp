@@ -66351,11 +66351,11 @@ SECTIONS
 #if defined(VERSION_US)
     .fx_draw_bounded_particle_quads_halfwords 0x800CDB00 : AT(0xCE700) SUBALIGN(1)
     {
-        Source/Data/fx_draw_bounded_particle_quads_halfwords.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/fx_draw_bounded_particle_quads_halfwords.c.o(.data);
     }
     .fx_draw_bounded_particle_quads_halfwords.bss (NOLOAD) :
     {
-        Source/Data/fx_draw_bounded_particle_quads_halfwords.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/fx_draw_bounded_particle_quads_halfwords.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -95825,98 +95825,98 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_fxSourcePath) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxSourcePath);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSourcePath);
         . = MAX(., 0x24);
         . = DEFINED(__align8_g_fxAssertThisNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertThisNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertThisNotNull);
         . = MAX(., 0x2C);
         . = DEFINED(__align8_g_fxAssertInfoNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertInfoNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoNotNull);
         . = MAX(., 0x34);
         . = DEFINED(__align8_g_fxAssertInfoPointsNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertInfoPointsNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoPointsNotNull);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_fxAssertInfoPointCountNonZero) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertInfoPointCountNonZero);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoPointCountNonZero);
         . = MAX(., 0x54);
         . = DEFINED(__align8_g_fxAssertInfoStartHotPointsNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertInfoStartHotPointsNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoStartHotPointsNotNull);
         . = MAX(., 0x6C);
         . = DEFINED(__align8_g_fxAssertInfoEndHotPointsNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertInfoEndHotPointsNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoEndHotPointsNotNull);
         . = MAX(., 0x80);
         . = DEFINED(__align8_g_fxSwooshHotPointConstants) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxSwooshHotPointConstants);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshHotPointConstants);
         . = MAX(., 0x9C);
         . = DEFINED(__align8_g_fxAssertStartHotPointNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertStartHotPointNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertStartHotPointNotNull);
         . = MAX(., 0xAC);
         . = DEFINED(__align8_g_fxAssertStartHotPointOnSwooshNode) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertStartHotPointOnSwooshNode);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertStartHotPointOnSwooshNode);
         . = MAX(., 0xE4);
         . = DEFINED(__align8_g_fxAssertEndHotPointNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEndHotPointNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEndHotPointNotNull);
         . = MAX(., 0xF4);
         . = DEFINED(__align8_g_fxAssertEndHotPointOnSwooshNode) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEndHotPointOnSwooshNode);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEndHotPointOnSwooshNode);
         . = MAX(., 0x12C);
         . = DEFINED(__align8_g_fxSwooshEdgeConstants) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxSwooshEdgeConstants);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshEdgeConstants);
         . = MAX(., 0x19C);
         . = DEFINED(__align8_g_fxAssertEdgeANotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdgeANotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeANotNull);
         . = MAX(., 0x1A4);
         . = DEFINED(__align8_g_fxAssertEdgeBNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdgeBNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeBNotNull);
         . = MAX(., 0x1AC);
         . = DEFINED(__align8_g_fxAssertCameraNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertCameraNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertCameraNotNull);
         . = MAX(., 0x1B4);
         . = DEFINED(__align8_g_fxAssertEdgesApart) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdgesApart);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgesApart);
         . = MAX(., 0x1F8);
         . = DEFINED(__align8_g_fxEdgeSideSigns) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxEdgeSideSigns);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxEdgeSideSigns);
         . = MAX(., 0x204);
         . = DEFINED(__align8_g_fxAssertPrevEdgeNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertPrevEdgeNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertPrevEdgeNotNull);
         . = MAX(., 0x210);
         . = DEFINED(__align8_g_fxAssertEdgeNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdgeNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeNotNull);
         . = MAX(., 0x218);
         . = DEFINED(__align8_g_fxSwooshStretchConstants) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxSwooshStretchConstants);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshStretchConstants);
         . = MAX(., 0x220);
         . = DEFINED(__align8_g_fxAssertSwooshTextureStretched) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertSwooshTextureStretched);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshTextureStretched);
         . = MAX(., 0x264);
         . = DEFINED(__align8_g_fxAssertRomSwooshNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertRomSwooshNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertRomSwooshNotNull);
         . = MAX(., 0x270);
         . = DEFINED(__align8_g_fxAssertSwooshTextureSetValid) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertSwooshTextureSetValid);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshTextureSetValid);
         . = MAX(., 0x28C);
         . = DEFINED(__align8_g_fxAssertSwooshHasEdgePair) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertSwooshHasEdgePair);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshHasEdgePair);
         . = MAX(., 0x2B4);
         . = DEFINED(__align8_g_fxAssertUnreachable) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertUnreachable);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertUnreachable);
         . = MAX(., 0x2BC);
         . = DEFINED(__align8_g_fxAssertEdge1NotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdge1NotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdge1NotNull);
         . = MAX(., 0x2C4);
         . = DEFINED(__align8_g_fxAssertEdge2NotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertEdge2NotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdge2NotNull);
         . = MAX(., 0x2CC);
         . = DEFINED(__align8_g_fxAssertMeTextureNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxAssertMeTextureNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertMeTextureNotNull);
         . = MAX(., 0x2D8);
         . = DEFINED(__align8_g_fxTextureUnitScale) ? ALIGN(8) : .;
-        Source/Data/fx_source_path.c.o(.data.g_fxTextureUnitScale);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxTextureUnitScale);
     }
     .fx_source_path.bss (NOLOAD) :
     {
-        Source/Data/fx_source_path.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -95926,11 +95926,11 @@ SECTIONS
     .fx_texture_switch_cases 0x0045D980 : AT(0x14B980) SUBALIGN(1)
 #endif
     {
-        Source/Data/fx_texture_switch_cases.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/fx_texture_switch_cases.c.o(.data);
     }
     .fx_texture_switch_cases.bss (NOLOAD) :
     {
-        Source/Data/fx_texture_switch_cases.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/fx_texture_switch_cases.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -95942,38 +95942,38 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_fxAssertFreeVertsNonNegative) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertFreeVertsNonNegative);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertFreeVertsNonNegative);
         . = MAX(., 0x18);
         . = DEFINED(__align8_g_fxAssertSwooshNodeSet) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSwooshNodeSet);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSwooshNodeSet);
         . = MAX(., 0x40);
         . = DEFINED(__align8_g_fxSwooshNodeConstants) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxSwooshNodeConstants);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxSwooshNodeConstants);
         . = MAX(., 0x4C);
         . = DEFINED(__align8_g_fxAssertParticleType) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleType);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleType);
         . = MAX(., 0x74);
         . = DEFINED(__align8_g_fxAssertParticleNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleNotNull);
         . = MAX(., 0x80);
         . = DEFINED(__align8_g_fxAssertRomHotPointNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomHotPointNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomHotPointNotNull);
         . = MAX(., 0x90);
         . = DEFINED(__align8_g_fxAssertRomEndHotPointNotNull) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomEndHotPointNotNull);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomEndHotPointNotNull);
         . = MAX(., 0xA0);
         . = DEFINED(__align8_g_fxAssertSeveralCamerasActive) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSeveralCamerasActive);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSeveralCamerasActive);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_g_fxAssertDisplayListGrows) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertDisplayListGrows);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertDisplayListGrows);
         . = MAX(., 0xE4);
         . = DEFINED(__align8_g_fxDisplayListColorScale) ? ALIGN(8) : .;
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.data.g_fxDisplayListColorScale);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxDisplayListColorScale);
     }
     .fx_assert_free_verts_non_negative.bss (NOLOAD) :
     {
-        Source/Data/fx_assert_free_verts_non_negative.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -95983,11 +95983,11 @@ SECTIONS
     .fx_display_list_switch_cases 0x0045DA88 : AT(0x14BA88) SUBALIGN(1)
 #endif
     {
-        Source/Data/fx_display_list_switch_cases.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/fx_display_list_switch_cases.c.o(.data);
     }
     .fx_display_list_switch_cases.bss (NOLOAD) :
     {
-        Source/Data/fx_display_list_switch_cases.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/fx_display_list_switch_cases.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -96018,35 +96018,35 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_itemmenuFloatPair) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuFloatPair);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuFloatPair);
         . = MAX(., 0x8);
         . = DEFINED(__align8_g_itemmenuTextLayecProjectsDmN64Source) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextLayecProjectsDmN64Source);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextLayecProjectsDmN64Source);
         . = MAX(., 0x34);
         . = DEFINED(__align8_g_itemmenuTextPthisNull) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthisNull);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthisNull);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_itemmenuTextPplayerNull) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayerNull);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayerNull);
         . = MAX(., 0x54);
         . = DEFINED(__align8_g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue);
         . = MAX(., 0x84);
         . = DEFINED(__align8_g_itemmenuTextDirectionCitemmenuDirectionPrev) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextDirectionCitemmenuDirectionPrev);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextDirectionCitemmenuDirectionPrev);
         . = MAX(., 0xAC);
         . = DEFINED(__align8_g_itemmenuTextPthis) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthis);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthis);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_g_itemmenuTextPplayer) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayer);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayer);
         . = MAX(., 0xBC);
         . = DEFINED(__align8_g_itemmenuTextPcamera) ? ALIGN(8) : .;
-        Source/Data/itemmenu_float_pair.c.o(.data.g_itemmenuTextPcamera);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPcamera);
     }
     .itemmenu_float_pair.bss (NOLOAD) :
     {
-        Source/Data/itemmenu_float_pair.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -97271,26 +97271,26 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_frenchLegalEntertainmentInc) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_frenchLegalEntertainmentInc);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalEntertainmentInc);
         . = MAX(., 0x14);
         . = DEFINED(__align8_g_frenchLegalCopyrightAcclaim) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_frenchLegalCopyrightAcclaim);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalCopyrightAcclaim);
         . = MAX(., 0x28);
         . = DEFINED(__align8_g_frenchLegalDacclaimEntertainmentInc) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_frenchLegalDacclaimEntertainmentInc);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalDacclaimEntertainmentInc);
         . = MAX(., 0x48);
         . = DEFINED(__align8_g_frenchLegalAcclaimEstUneDivision) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_frenchLegalAcclaimEstUneDivision);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalAcclaimEstUneDivision);
         . = MAX(., 0x64);
         . = DEFINED(__align8_g_creditsTextUnStudioAcclaimLowercase) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_creditsTextUnStudioAcclaimLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_creditsTextUnStudioAcclaimLowercase);
         . = MAX(., 0x78);
         . = DEFINED(__align8_g_frenchLegalIguanaEntertainment) ? ALIGN(8) : .;
-        Source/Data/french_legal_entertainment_inc.c.o(.data.g_frenchLegalIguanaEntertainment);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalIguanaEntertainment);
     }
     .french_legal_entertainment_inc.bss (NOLOAD) :
     {
-        Source/Data/french_legal_entertainment_inc.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -97621,80 +97621,80 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_frenchPressAnyKey) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchPressAnyKey);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchPressAnyKey);
         . = MAX(., 0x24);
         . = DEFINED(__align8_g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase);
         . = MAX(., 0x4C);
         . = DEFINED(__align8_g_frenchCreditsLauraAlexEricTeresaChetCatEt) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsLauraAlexEricTeresaChetCatEt);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsLauraAlexEricTeresaChetCatEt);
         . = MAX(., 0x78);
         . = DEFINED(__align8_g_frenchCreditsKtMikeSqueakDroopyBillRobDan) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsKtMikeSqueakDroopyBillRobDan);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsKtMikeSqueakDroopyBillRobDan);
         . = MAX(., 0xA4);
         . = DEFINED(__align8_g_creditsTextMachelleEtVincentLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMachelleEtVincentLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMachelleEtVincentLowercase);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_g_creditsTextMmmmmmmViperLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMmmmmmmViperLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMmmmmmmViperLowercase);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_g_creditsTextMichaelSimmonsLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMichaelSimmonsLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMichaelSimmonsLowercase);
         . = MAX(., 0xD8);
         . = DEFINED(__align8_g_frenchCreditsBrettGow) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsBrettGow);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsBrettGow);
         . = MAX(., 0xE4);
         . = DEFINED(__align8_g_creditsTextTomBassLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextTomBassLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextTomBassLowercase);
         . = MAX(., 0xF0);
         . = DEFINED(__align8_g_frenchCreditsDonJackson) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsDonJackson);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDonJackson);
         . = MAX(., 0xFC);
         . = DEFINED(__align8_g_frenchCreditsCasperFieldFerHangin) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsCasperFieldFerHangin);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsCasperFieldFerHangin);
         . = MAX(., 0x118);
         . = DEFINED(__align8_g_frenchCreditsEchoFarmFerDaTunes) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsEchoFarmFerDaTunes);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsEchoFarmFerDaTunes);
         . = MAX(., 0x134);
         . = DEFINED(__align8_g_frenchCreditsGinaNomellini) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsGinaNomellini);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsGinaNomellini);
         . = MAX(., 0x144);
         . = DEFINED(__align8_g_creditsTextTheZachsterLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextTheZachsterLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextTheZachsterLowercase);
         . = MAX(., 0x154);
         . = DEFINED(__align8_g_creditsTextMaxxbassParKsWavesLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMaxxbassParKsWavesLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMaxxbassParKsWavesLowercase);
         . = MAX(., 0x16C);
         . = DEFINED(__align8_g_frenchCreditsJefferyGreenDeSweetwater) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsJefferyGreenDeSweetwater);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsJefferyGreenDeSweetwater);
         . = MAX(., 0x188);
         . = DEFINED(__align8_g_frenchCreditsCjDeEventide) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsCjDeEventide);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsCjDeEventide);
         . = MAX(., 0x198);
         . = DEFINED(__align8_g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_creditsTextMikePruittDeActorsClearinghouseLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMikePruittDeActorsClearinghouseLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMikePruittDeActorsClearinghouseLowercase);
         . = MAX(., 0x1E4);
         . = DEFINED(__align8_g_frenchCreditsDaveEtMattDeSatelliteStudio) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsDaveEtMattDeSatelliteStudio);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDaveEtMattDeSatelliteStudio);
         . = MAX(., 0x208);
         . = DEFINED(__align8_g_creditsTextMariaParadisoLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextMariaParadisoLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMariaParadisoLowercase);
         . = MAX(., 0x218);
         . = DEFINED(__align8_g_creditsTextSteveEtColleenDienstbierLowercase) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_creditsTextSteveEtColleenDienstbierLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextSteveEtColleenDienstbierLowercase);
         . = MAX(., 0x234);
         . = DEFINED(__align8_g_frenchCreditsDanEtBarbaraDienstbier) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsDanEtBarbaraDienstbier);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDanEtBarbaraDienstbier);
         . = MAX(., 0x250);
         . = DEFINED(__align8_g_frenchCreditsJaneBroumleyPourSaPatience) ? ALIGN(8) : .;
-        Source/Data/french_press_any_key.c.o(.data.g_frenchCreditsJaneBroumleyPourSaPatience);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsJaneBroumleyPourSaPatience);
     }
     .french_press_any_key.bss (NOLOAD) :
     {
-        Source/Data/french_press_any_key.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -98182,20 +98182,20 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_frenchCreditsIfsJamesCraddock) ? ALIGN(8) : .;
-        Source/Data/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsIfsJamesCraddock);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsIfsJamesCraddock);
         . = MAX(., 0x18);
         . = DEFINED(__align8_g_creditsTextProducteurDouglasYellinLowercase) ? ALIGN(8) : .;
-        Source/Data/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextProducteurDouglasYellinLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextProducteurDouglasYellinLowercase);
         . = MAX(., 0x40);
         . = DEFINED(__align8_g_creditsTextPourAcclaimEntertainmentLowercase) ? ALIGN(8) : .;
-        Source/Data/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextPourAcclaimEntertainmentLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextPourAcclaimEntertainmentLowercase);
         . = MAX(., 0x5C);
         . = DEFINED(__align8_g_frenchCreditsDuSon) ? ALIGN(8) : .;
-        Source/Data/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsDuSon);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsDuSon);
     }
     .french_credits_ifs_james_craddock.bss (NOLOAD) :
     {
-        Source/Data/french_credits_ifs_james_craddock.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98211,11 +98211,11 @@ SECTIONS
     .french_credits_des_graphismes 0x0045FE34 : AT(0x14DE34) SUBALIGN(1)
 #endif
     {
-        Source/Data/french_credits_des_graphismes.c.o(.data);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_des_graphismes.c.o(.data);
     }
     .french_credits_des_graphismes.bss (NOLOAD) :
     {
-        Source/Data/french_credits_des_graphismes.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_des_graphismes.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98231,11 +98231,11 @@ SECTIONS
     .french_credits_digital_productions 0x0045FE80 : AT(0x14DE80) SUBALIGN(1)
 #endif
     {
-        Source/Data/french_credits_digital_productions.c.o(.data);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_digital_productions.c.o(.data);
     }
     .french_credits_digital_productions.bss (NOLOAD) :
     {
-        Source/Data/french_credits_digital_productions.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_digital_productions.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98327,11 +98327,11 @@ SECTIONS
     .french_credits_loppement_et_de 0x0045FF70 : AT(0x14DF70) SUBALIGN(1)
 #endif
     {
-        Source/Data/french_credits_loppement_et_de.c.o(.data);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_loppement_et_de.c.o(.data);
     }
     .french_credits_loppement_et_de.bss (NOLOAD) :
     {
-        Source/Data/french_credits_loppement_et_de.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_loppement_et_de.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98542,29 +98542,29 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_frenchCreditsEntaires) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_frenchCreditsEntaires);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsEntaires);
         . = MAX(., 0xC);
         . = DEFINED(__align8_g_frenchCreditsDavidDienstbierEstOblivion) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_frenchCreditsDavidDienstbierEstOblivion);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsDavidDienstbierEstOblivion);
         . = MAX(., 0x2C);
         . = DEFINED(__align8_g_creditsTextRyanWickerhamEstPrimagenLowercase) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_creditsTextRyanWickerhamEstPrimagenLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextRyanWickerhamEstPrimagenLowercase);
         . = MAX(., 0x48);
         . = DEFINED(__align8_g_frenchCreditsBernadetteNasonEstAdon) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_frenchCreditsBernadetteNasonEstAdon);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsBernadetteNasonEstAdon);
         . = MAX(., 0x64);
         . = DEFINED(__align8_g_frenchCreditsDeanSeltzerEstTurok) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_frenchCreditsDeanSeltzerEstTurok);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsDeanSeltzerEstTurok);
         . = MAX(., 0x7C);
         . = DEFINED(__align8_g_creditsTextVoixLowercase) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_creditsTextVoixLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextVoixLowercase);
         . = MAX(., 0x84);
         . = DEFINED(__align8_g_creditsTextRandyBuckLowercase) ? ALIGN(8) : .;
-        Source/Data/french_credits_entaires.c.o(.data.g_creditsTextRandyBuckLowercase);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextRandyBuckLowercase);
     }
     .french_credits_entaires.bss (NOLOAD) :
     {
-        Source/Data/french_credits_entaires.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99655,11 +99655,11 @@ SECTIONS
     .pickup_kind_name_tail_ai_objeex 0x00460DA8 : AT(0x14EDA8) SUBALIGN(1)
 #endif
     {
-        Source/Data/pickup_kind_name_tail_ai_objeex.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_ai_objeex.c.o(.data);
     }
     .pickup_kind_name_tail_ai_objeex.bss (NOLOAD) :
     {
-        Source/Data/pickup_kind_name_tail_ai_objeex.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_ai_objeex.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99691,11 +99691,11 @@ SECTIONS
     .pickup_kind_name_tail_cial_pickup_ex 0x00460DE4 : AT(0x14EDE4) SUBALIGN(1)
 #endif
     {
-        Source/Data/pickup_kind_name_tail_cial_pickup_ex.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_cial_pickup_ex.c.o(.data);
     }
     .pickup_kind_name_tail_cial_pickup_ex.bss (NOLOAD) :
     {
-        Source/Data/pickup_kind_name_tail_cial_pickup_ex.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_cial_pickup_ex.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -111326,11 +111326,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .libultra_assert_path_io_pi_raw_read_with_trailing_words 0x00460DB4 : AT(0x159DB4) SUBALIGN(1)
     {
-        Source/Data/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.data);
     }
     .libultra_assert_path_io_pi_raw_read_with_trailing_words.bss (NOLOAD) :
     {
-        Source/Data/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -111352,11 +111352,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag 0x00460DF4 : AT(0x159DF4) SUBALIGN(1)
     {
-        Source/Data/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.data);
+        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.data);
     }
     .libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.bss (NOLOAD) :
     {
-        Source/Data/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.bss .sbss COMMON);
+        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
