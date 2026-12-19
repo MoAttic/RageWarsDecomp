@@ -431,6 +431,14 @@ void Weapon_ApplyScaledSideYaw(void *obj, Event *event) {
     }
 }
 
+/**
+ * Updates a weapon with the normal fire action: switches weapon when out of
+ * ammo, otherwise flags a fire request and requests the firing state or the
+ * pose's default action.
+ *
+ * @param actor Weapon actor whose first part's controller is the owning player.
+ * @param attack Fire action state of the weapon.
+ */
 void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *attack) {
     char *weaponActorView = (char *) actor;
     void *weaponOwner;
@@ -445,7 +453,7 @@ void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *atta
         ((Player *)weaponOwner)->weapon = Weaponai_FindNextUsableWeapon(weaponOwner);
     } else {
         attack->fireRequestFlag = 1;
-        if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((Player *)actor)->weaponFlags & 0x400)) {
+        if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((Player *)actor)->weaponFlags & WEAPON_FLAG_HOLD_ACTION)) {
             Actor_RequestActorState(actor, attack, action);
         }
     }

@@ -5,6 +5,19 @@
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Weapons/weapon_switch_actions.h"
 
+/** Actor flag bits set while an AI controller drives the actor. */
+#define ACTOR_FLAGS_AI_DRIVEN 0x300000
+/** Player input bit held while the fire button is down. */
+#define PLAYER_INPUT_FIRE 0x2000
+/** Weapon flag bit that stops the weapon from requesting its default action state. */
+#define WEAPON_FLAG_HOLD_ACTION 0x400
+/** Actor states requested for a single shot and for repeating fire. */
+#define ACTOR_STATE_FIRE_SINGLE 4
+#define ACTOR_STATE_FIRE_REPEAT 8
+/** Weapon fire modes: one shot per trigger pull, or repeating fire. */
+#define WEAPON_FIRE_MODE_SINGLE 1
+#define WEAPON_FIRE_MODE_REPEAT 2
+
 struct Shared_Actor;
 struct WeaponFireState;
 extern u8 *g_weaponLockedNoticeTextEu[];

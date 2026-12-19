@@ -53,6 +53,18 @@ static __inline__ f32 wrapAngle(CGameAnimateState_t *anim,f32 time) {
     return Graphu64_InterpolateWrappedValue(time-(f32)first,(f32)keys[first]*g_rootMotionWrappedAngleScale,(f32)keys[last]*g_rootMotionWrappedAngleScale);
 }
 
+/**
+ * Switches an animation to its requested next entry. With blending enabled
+ * and a new entry requested, loads it and optionally saves the old state into
+ * previous as a fading animation; otherwise reloads the current entry.
+ *
+ * @param anim Animation channel to update.
+ * @param table Animation table to load from.
+ * @param key Key of the animation set.
+ * @param blend Nonzero to allow switching to the requested entry.
+ * @param switched Optional out flag, 1 when the switch succeeded.
+ * @param previous Optional out copy of the outgoing animation.
+ */
 void Gastate_SwitchRequestedAnimation(Anim *anim, s32 table, s32 key, s32 blend, s32 *switched, Anim *previous) {
     s32 current;
     s32 next;

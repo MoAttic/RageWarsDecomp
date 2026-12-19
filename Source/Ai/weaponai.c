@@ -388,6 +388,14 @@ static inline s32 can_fire_Weaponai_TryRequestFiringState(char *player) {
     return ammo;
 }
 
+/**
+ * Requests the firing state when the trigger is down: from the AI's fire
+ * request for computer players, or the fire input bit for humans.
+ *
+ * @param actor Weapon actor whose controller is the owning player.
+ * @param attack Fire state of the weapon.
+ * @return 2 for a repeating fire request, 1 for a single shot, 0 for none.
+ */
 s32 Weaponai_TryRequestFiringState(void *actor, void *attack) {
     char *player;
     s32 trigger;
@@ -397,19 +405,19 @@ s32 Weaponai_TryRequestFiringState(void *actor, void *attack) {
     if (((Player *)(player))->cooldown > g_weaponTriggerCooldownLimit) {
         return 0;
     }
-    if ((((LevelActor *)(actor))->flags & 0x300000) && ((Player *)(player))->computer != 0) {
+    if ((((LevelActor *)(actor))->flags & ACTOR_FLAGS_AI_DRIVEN) && ((Player *)(player))->computer != 0) {
         control = ((Player *)(player))->controller;
         trigger = ((AiController *)(control))->fireRequested;
         ((AiController *)(control))->fireRequested = 0;
     } else {
-        trigger = ((Player *)(player))->inputFlags & 0x2000;
+        trigger = ((Player *)(player))->inputFlags & PLAYER_INPUT_FIRE;
     }
     if (trigger != 0 && Weaponai_CanStartFiring(actor, attack) != 0) {
-        if (((WeaponFireState *)(attack))->mode == 2 && can_fire_Weaponai_TryRequestFiringState(player)) {
-            Actor_RequestActorState(actor, attack, 8);
+        if (((WeaponFireState *)(attack))->mode == WEAPON_FIRE_MODE_REPEAT && can_fire_Weaponai_TryRequestFiringState(player)) {
+            Actor_RequestActorState(actor, attack, ACTOR_STATE_FIRE_REPEAT);
             return 2;
         }
-        Actor_RequestActorState(actor, attack, 4);
+        Actor_RequestActorState(actor, attack, ACTOR_STATE_FIRE_SINGLE);
         ((WeaponFireState *)(attack))->triggerMode = 0;
         return 1;
     }
@@ -1017,6 +1025,15 @@ static inline s32 can_fire_Weaponai_UpdateSpinAndRepeatCue(Player *player) {
     }
     return ammo;
 }
+/**
+ * Updates a weapon with an animated fire mode: switches weapon when out of
+ * ammo, toggles single and repeating fire on the mode button, eases the fire
+ * spin toward its mode's rate, advances the fire frame, then requests the
+ * firing state.
+ *
+ * @param actor Weapon actor whose entity is the owning player.
+ * @param fireState Fire state holding the mode and round count.
+ */
 void Weaponai_UpdateAnimatedFiringMode(Shared_Actor *actor, WeaponFireState *fireState) {
     Player *player;
     s32 action;
@@ -1071,7 +1088,7 @@ spin:
         }
     }
     player->fireFrame = (player->fireFrame + (s32)player->fireSpin) % 8;
-    if (Weaponai_TryRequestFiringState(actor, fireState) == 0 && !(actor->weaponFlags & 0x400)) {
+    if (Weaponai_TryRequestFiringState(actor, fireState) == 0 && !(actor->weaponFlags & WEAPON_FLAG_HOLD_ACTION)) {
         Actor_RequestActorState(actor, fireState, action);
     }
 }
