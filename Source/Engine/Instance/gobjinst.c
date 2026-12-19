@@ -2184,6 +2184,18 @@ void Gobjinst_DispatchActorTypeUpdate(char *actor)
     }
 }
 
+/**
+ * Initializes an actor from its level placement record: resolves the actor
+ * definition and model records, scales the amount, looks up the saved state
+ * bit and hands everything to Gobjinst_InitializeActor.
+ *
+ * @note Retail bug: the saved state bit lookup reads actor->flags from the
+ *       actor storage before Gobjinst_InitializeActor has written it.
+ * @param actorStorage Storage the actor is built in.
+ * @param placement Level placement record.
+ * @param mode Initialization mode.
+ * @param index Placement index.
+ */
 void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *placement, s32 mode, s32 index) {
     void *resource0;
     s32 resource1;
