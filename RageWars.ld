@@ -42864,11 +42864,11 @@ SECTIONS
 #if defined(VERSION_US)
     .navigation_constant_storage_retained_words_eu_eu_x_us 0x800C3EF4 : AT(0xC4AF4) SUBALIGN(1)
     {
-        Source/Data/Engine/Audio/navigation_constant_storage_retained_words_eu_eu_x_us.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.g_navigationConstantStorageRetainedWordsEuEuXUs);
     }
     .navigation_constant_storage_retained_words_eu_eu_x_us.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/navigation_constant_storage_retained_words_eu_eu_x_us.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -43539,11 +43539,11 @@ SECTIONS
 #if defined(VERSION_DE)
     .raxplayer 0x800C3FC4 : AT(0xC4BC4) SUBALIGN(1)
     {
-        Source/Data/Engine/Audio/raxplayer.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.k_Raxplayer);
     }
     .raxplayer.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/raxplayer.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -44215,11 +44215,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .control_restoreactorsnapshot_encoded_bytes 0x800C42B4 : AT(0xC4EB4) SUBALIGN(1)
     {
-        Source/Data/Engine/Audio/control_restoreactorsnapshot_encoded_bytes.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.g_ControlRestoreactorsnapshotEncodedBytes);
     }
     .control_restoreactorsnapshot_encoded_bytes.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/control_restoreactorsnapshot_encoded_bytes.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -60595,11 +60595,11 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .binaries_text 0x800C90B4 : AT(0xC9CB4) SUBALIGN(1)
     {
-        Source/Data/Engine/Audio/binaries_text.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.s_binariesText);
     }
     .binaries_text.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/binaries_text.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -65208,11 +65208,11 @@ SECTIONS
     .g_audiopitchratiocurve_encoded_halfwords 0x800CBA48 : AT(0xCC648) SUBALIGN(1)
 #endif
     {
-        Source/Data/Engine/Audio/g_audiopitchratiocurve_encoded_halfwords.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.k_GAudiopitchratiocurveEncodedHalfwords);
     }
     .g_audiopitchratiocurve_encoded_halfwords.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/g_audiopitchratiocurve_encoded_halfwords.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -67816,11 +67816,11 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .audiopitchratiocurve 0x800D0D78 : AT(0xD1978) SUBALIGN(1)
     {
-        Source/Data/Engine/Audio/audiopitchratiocurve.c.o(.data);
+        Source/Data/Engine/Audio/audio_tables.c.o(.data.g_audiopitchratiocurve);
     }
     .audiopitchratiocurve.bss (NOLOAD) :
     {
-        Source/Data/Engine/Audio/audiopitchratiocurve.c.o(.bss .sbss COMMON);
+        Source/Data/Engine/Audio/audio_tables.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)

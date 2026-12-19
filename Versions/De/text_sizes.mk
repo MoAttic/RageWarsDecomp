@@ -765,3 +765,4 @@ build/de/Sdk/Libultra/Gu/perspective.c.o: POOLPHASE := k_perspectiveProjectionCo
 build/de/Sdk/Libultra/Io/epirawread.c.o: POOLPHASE := s_epirawreadExText:0 s_epirawreadText:4 g_piRawReadSourceName:4
 build/de/Sdk/Libultra/Sched/SchedHandlerspcompletionData/sched_handlerspcompletion_data.c.o: POOLPHASE := g_schedulerVideoYScale_StorageWords:0 g_schedulerRspDurationScales:4 g_schedulerElapsedDurationScale_StorageWords:4
 build/de/Sdk/Libultra/turret_construct_data.c.o: POOLPHASE := k_TurretConstructDataEncodedWords:0 g_turretConstructRecordTable_de:0
+build/de/Source/Data/Engine/Audio/audio_tables.c.o: FSPLIT := fsplit
