@@ -1694,9 +1694,16 @@ static inline Shared_Game *currentGame(void) {
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
-/* Returns 1 when a team (team rounds) or a player has reached the score limit. With a controller
-   mode set, humanWon records whether the human team or a human player got there; in mode 1 a
-   computer winner does not end the round. */
+/**
+ * Checks whether a team (team rounds) or a player has reached the score limit.
+ * With a controller mode set, humanWon records whether a human got there; in
+ * mode 1 a computer winner does not end the round.
+ *
+ * @note Retail bug: Frag Tag stores a score limit of 0, so every score meets
+ *       the limit and this returns 1 for a Frag Tag match from the start.
+ * @param round Round whose player list is scanned in non-team rounds.
+ * @return 1 when the score limit is reached, otherwise 0.
+ */
 s32 Player_CheckScoreLimit(Round *round) {
     Shared_Game *game;
     ActorNode *player;

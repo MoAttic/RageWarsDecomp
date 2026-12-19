@@ -118,6 +118,14 @@ void Frontend_OpenControllerModeResults(void) {
     SmXlate_SwitchScreen(15);
 }
 
+/**
+ * Returns why the current match ended.
+ *
+ * @note Retail bug: the score limit is tested before the Frag Tag tag limit and
+ *       always passes for Frag Tag, so the tag limit reason is never reached
+ *       and results rank by frags instead of tags.
+ * @return A MATCH_END_* reason, or the last standing flag when none applies.
+ */
 s32 Frontend_GetMatchEndReason(void) {
     MatchTimeSettingView *settings;
     settings = &((MatchResultsGameSettingsView *)&g_gameSession.match)->settings;

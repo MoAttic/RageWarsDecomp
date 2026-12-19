@@ -1085,6 +1085,15 @@ s32 ScenarioSetup_DispatchCatalogueEvent(void *widget, s32 eventId, s32 eventDat
     return 0;
 }
 
+/**
+ * Builds the results screen for a finished match: sorts the players, awards
+ * achievements and fills the result rows.
+ *
+ * @note Retail bug: the wrong end reason from Frontend_GetMatchEndReason makes
+ *       a won Frag Tag trial report failure and withholds its medal.
+ * @param root Window the results widgets belong to.
+ * @return Result of the final screen setup step.
+ */
 s32 ScenarioSetup_OpenResultsScreen(void *root) {
     char buffer[64];
     MenuWidget *item;
