@@ -1,8 +1,8 @@
 **RageWarsDecomp**
 
 * [Home](Home)
-* [Subsystems](Subsystems)
-* [RomVersionsAndBuild](RomVersionsAndBuild)
-* [PointerHazards](PointerHazards)
-* [UnbakeRules](UnbakeRules)
-* [DocumentationMeta](DocumentationMeta)
+* [Header](Header)
+* [Blobs](Blobs)
+* [Data](Data)
+* [Functions](Functions)
+* [Meta](Meta)
