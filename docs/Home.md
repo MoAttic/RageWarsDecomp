@@ -723,6 +723,7 @@
 
 ### Findings
 
+- [CollisionPolygonStructLayout](CollisionPolygonStructLayout)
 - [Index](Index)
 - [PointerWidthHazards](PointerWidthHazards)
 - [PointerWidthHazardsDetached](PointerWidthHazardsDetached)

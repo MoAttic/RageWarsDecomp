@@ -1,10 +1,14 @@
 <!-- cakeunbake:nav:begin -->
-Prev | [Up](Home) | [Next](PointerWidthHazards)
+[Prev](CollisionPolygonStructLayout) | [Up](Home) | [Next](PointerWidthHazards)
 <!-- cakeunbake:nav:end -->
 
 # Findings Index
 
 Hand authored findings of the reverse engineering work.
+
+## Collision struct layout
+
+- [CollisionPolygonStructLayout](CollisionPolygonStructLayout): `CollisionBuildTriangle` and `Node75` stride and offset divergence under 64 bit pointers.
 
 ## Pointer width hazards
 

@@ -716,6 +716,7 @@
     - [ActorMotionEvent](ActorMotionEvent)
     - [CollisionRecords](CollisionRecords)
 - Findings
+  - [CollisionPolygonStructLayout](CollisionPolygonStructLayout)
   - [Index](Index)
   - [PointerWidthHazards](PointerWidthHazards)
   - [PointerWidthHazardsDetached](PointerWidthHazardsDetached)
