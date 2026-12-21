@@ -1,4 +1,4 @@
-# 64 Bit Portability and Pointer Hazards
+# Pointer Hazards
 
 This page catalogs every original game UB and 64 bit pointer pattern found so far. MonkeyWars and CakeUnbakeFramework static checks SHOULD reuse the pattern names below.
 

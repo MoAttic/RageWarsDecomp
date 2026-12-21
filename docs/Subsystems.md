@@ -35,12 +35,12 @@ This page maps source locations. Contributors MUST keep it in step with the tree
 
 - A new subsystem MUST get a line on this page in the same commit.
 - A moved file MUST be renamed here. The old path MUST NOT remain.
-- Hazard sites MUST link to a pattern on [64 Bit Portability and Pointer Hazards](64-Bit-Portability-and-Pointer-Hazards).
-- Build facts MUST live on [ROM Versions and Build](ROM-Versions-and-Build).
+- Hazard sites MUST link to a pattern on [PointerHazards](PointerHazards).
+- Build facts MUST live on [RomVersionsAndBuild](RomVersionsAndBuild).
 
 ## Staging
 
-The project works in four stages: Map, Data, Blobs, Code. The rules are in `Docs/unbake-rules.md`.
+The project works in four stages: Map, Data, Blobs, Code. The rules are in [UnbakeRules](UnbakeRules).
 
 - Code MUST match the original ROM byte for byte.
 - Code MUST NOT be changed to look nicer when the bytes change.

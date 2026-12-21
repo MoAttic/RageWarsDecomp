@@ -1,13 +1,13 @@
 name: Wiki Sync
 
-# Mirrors the tracked wiki/ folder to the GitHub Wiki. No other repository is
+# Mirrors the tracked docs/ folder to the GitHub Wiki. No other repository is
 # checked out. The GitHub Wiki must hold a first page before a push can land.
 
 on:
   push:
     branches: [main]
     paths:
-      - "wiki/**"
+      - "docs/**"
       - ".github/workflows/wiki-sync.yml"
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Mirror wiki/ to the GitHub Wiki
+      - name: Mirror docs/ to the GitHub Wiki
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -38,13 +38,13 @@ jobs:
             exit 0
           fi
           find "$wiki" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-          cp -R "${GITHUB_WORKSPACE}/wiki/." "$wiki/"
+          cp -R "${GITHUB_WORKSPACE}/docs/." "$wiki/"
           cd "$wiki"
           git config user.name "mo"
           git config user.email "me@itsmo.me"
           git add -A
           if git diff --cached --quiet; then
-            echo "Wiki already matches wiki/."
+            echo "Wiki already matches docs/."
             exit 0
           fi
           git commit -m "docs(wiki): mirror wiki from main (${GITHUB_SHA::12})"

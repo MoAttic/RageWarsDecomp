@@ -13,7 +13,7 @@ Unbake work in this repository follows four ordered stages:
 3. **Stage 3 Blobs**: Blobs alongside code until blobs hit 100%.
 4. **Stage 4 Code**: Remaining code to 100%.
 
-See `Docs/unbake-rules.md` for stage transitions and rules.
+See `docs/UnbakeRules.md` for stage transitions and rules.
 
 ## Build
 

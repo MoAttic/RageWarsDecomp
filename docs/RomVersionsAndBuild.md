@@ -43,10 +43,10 @@ Each version has a directory under `Versions/`: `Us`, `UsRev1`, `Eu`, `EuX`, `De
 ## Matching
 
 - A change MUST NOT alter the SHA1 of any version.
-- A hazard fix for native ports MUST NOT change matched ROM bytes. See [64 Bit Portability and Pointer Hazards](64-Bit-Portability-and-Pointer-Hazards).
+- A hazard fix for native ports MUST NOT change matched ROM bytes. See [PointerHazards](PointerHazards).
 
 ## Wiki publishing
 
-- Edits MUST be made under `wiki/` on main.
-- The `Wiki Sync` workflow mirrors `wiki/` to the GitHub Wiki on push.
+- Edits MUST be made under `docs/` on main.
+- The `Wiki Sync` workflow mirrors `docs/` to the GitHub Wiki on push.
 - Edits made in the GitHub Wiki web editor MUST NOT be expected to survive. The next sync replaces them.
