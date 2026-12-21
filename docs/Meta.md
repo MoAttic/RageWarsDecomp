@@ -1,117 +1,76 @@
 # Meta
 
-This page defines how to write and maintain pages in `docs/`. The key words MUST, MUST NOT, SHOULD and MAY follow RFC 2119.
+This page is normative. The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
+`docs/Meta.md` is the sole documentation rules file. A repository MUST track it.
+Every rule about how documentation is written, named, generated or kept MUST live on this page and on no other.
+`cakeunbake check` MUST fail rule `wiki.no-meta-leak` on a page outside `Meta.md` that holds such a rule.
 
-## Authority
+## Folder
 
-- This page is the only page that holds rules about how documentation is written or updated.
-- Every other page MUST state technical facts and behavioral contracts only.
-- A topic page MUST NOT tell a contributor to add, move, rename or place a page, a line or a fact.
-- `DocumentationMeta.md` MUST NOT exist. `Meta.md` replaces it with no redirect and no copy.
+- All documentation MUST live in `docs/`. It is the single canonical folder.
+- A tracked `wiki/` folder MUST NOT exist.
+- The wiki sync workflow MUST publish `docs/` to the wiki. It MUST NOT publish another folder.
+- `docs/` MUST track `Home.md`, `_Sidebar.md` and `Meta.md`.
+- A repository with code under include or src MUST track `docs/Header/`, `docs/Blobs/` and `docs/Source/`.
+- `docs/Artifacts/` holds every svg and json file. A loose svg or json file in the docs root MUST fail `wiki.artifacts`.
+- `docs/Source/` MUST mirror the include and src folders 1 to 1. A folder with no counterpart MUST fail `wiki.source-mirror`.
+- `docs/Findings/` MAY exist. It is the only folder of human authored discoveries.
+- Other subfolders of `docs/` MAY nest to any depth.
 
-## Location
+## File names
 
-- Pages MUST live in `docs/`. No other documentation folder MAY exist.
-- The `Wiki Sync` workflow mirrors `docs/` to the GitHub Wiki on push to main.
-- Edits made in the GitHub Wiki web editor MUST NOT be expected to survive.
-- Diagrams and images MAY live in subfolders of `docs/`.
+- Every Markdown file in `docs/`, in any subfolder, MUST have a strict PascalCase name, such as `BuildCaching.md`.
+- A name MUST NOT hold a hyphen, an underscore, a space or a run of capitals.
+- A digit MUST follow a word, as in `Phase4ShimRemoval.md`.
+- `_Sidebar.md` is the only exception.
+- A basename MUST be unique across all of `docs/`. A flat wiki link names the basename only.
+- A renamed page MUST update every link that points to it.
 
-## Filenames
+## Generated pages
 
-- Every Markdown filename MUST be PascalCase.
-- Filenames MUST NOT contain hyphens, spaces or underscores.
-- `_Sidebar.md` is the sole exception.
-- A basename MUST be unique in `docs/`, nested folders included, so a flat wiki link never collides.
-- `Home.md` and `Meta.md` MUST exist.
-- `Home.md` MUST link to every topic page. `_Sidebar.md` MUST list every topic page.
-- The names `Home`, `Meta`, `OriginalBugs` and `PointerHazards` belong to the handbook and no module takes them.
+- `cakeunbake spec` MUST read every unit under the include and src folders, headers and sources alike.
+- It MUST skip every folder named `lib`, `sdk` or `Sdk`.
+- It MUST pair a header and a source of one stem and one folder into one PascalCase page under `docs/Source/`.
+- A source page MUST hold a Data section and a Functions section.
+- It MUST write `docs/Header/Header.md` and `docs/Blobs/Blobs.md`.
+- A source page MUST open with a navbar of Prev, Up and Next links.
+- A source page MUST close with a Related footer of Uses, Used By and Related Blobs.
+- Uses and Used By MUST come from the real include lines. Related Blobs MUST come from the `@blob` tags.
+- `@bug` and `@hazard` notes MUST print on the struct or function they mark. No separate index page exists.
+- A generated page starts with the generated marker. A person MUST NOT edit it.
+- The block between the module markers of `Home.md` and `_Sidebar.md` is generated. The rest is hand written.
+- `cakeunbake spec --check` MUST fail with a nonzero exit when a generated file is stale, missing or left over.
+- `cakeunbake check` MUST run the same parity test.
+- Every public function and struct MUST carry a `@behavior` docblock.
 
-## Style
+## Findings
 
-- Sentences MUST be short, plain and technical.
-- A sentence MUST NOT pass 25 words and a paragraph MUST NOT pass 120 words.
-- Pages MUST NOT contain ranting, filler or marketing language.
-- Pages MUST NOT contain middle dot characters.
-- Pages MUST NOT name private hosts, private tools or private paths.
-- Pages SHOULD use lists over long paragraphs.
-- Code names MUST be wrapped in backticks.
-- A normative page MUST write RFC 2119 key words in capitals.
+- A finding records a notable reverse engineering discovery or a recurring engine defect.
+- A finding MUST be written by a person, in a mechanical tone, with facts and no opinion.
+- A finding MUST pass the wiki prose rules and the PascalCase name rule.
+- A finding MUST NOT hold a documentation rule.
+- `cakeunbake spec` MUST keep the hand text and add a navbar block on top and a Related footer block at the bottom.
+- The Related footer MUST list the source pages the finding links, the findings that link it, and the Blobs link.
 
 ## Home page
 
-- `Home.md` MUST be a clean guide breakdown with one link per topic page.
-- `Home.md` MUST NOT have a Scope heading or a Rules heading.
-- `Home.md` MUST link `Meta`.
-- `Home.md` MUST show the overview image `overview-us-rev1.svg` inline, right below the title.
-- The image MUST link to https://itsmo.me/attic/cake-unbake/nrw/ and MUST carry no heading and no caption.
-- The breakdown below the image MUST list `Header`, `Blobs`, `Data`, `Functions` and `Meta` in that order.
+- `Home.md` MUST be a crisp guide breakdown. It MUST list each page with one short line.
+- `Home.md` MUST NOT have a heading named Scope, Rules or ROM Map.
+- When `map_link` is set in `cakeunbake.toml`, `Home.md` MUST show the overview SVG as an inline link to it.
+- The link MUST read `[![Overview](Artifacts/overview-<version>.svg)](<map_link>)`. The `<a><img></a>` form is also valid.
+- `_Sidebar.md` MUST link every page.
 
-## Binary anatomy
+## Wording
 
-The decomp pages follow the anatomy of the binary, in four top level areas.
-
-- `Header.md` covers ROM versions, the cartridge header, segments and the compiler.
-- `Blobs.md` covers binary asset spans and their formats.
-- `Data.md` covers global tables, structs and memory layouts.
-- `Functions.md` covers executable code and behavioral contracts, grouped by module.
-- A pointer hazard or an original bug MUST sit on the entry of the data or function it belongs to.
-- A hand written page for hazards, subsystems, stages or build facts MUST NOT exist.
-
-## Docblock tags
-
-The code is the source of every module fact. A docblock is a `/** ... */` block that ends directly above its symbol.
-
-- `@module` names what the unit is for. The block documents no symbol.
-- `@behavior` states what a symbol does as seen from outside. Every public function and struct MUST have one.
-- `@invariant` states what always holds around the symbol.
-- `@bug` records a bug of the original game. The index is `OriginalBugs`.
-- `@hazard` records a pointer or memory hazard. The index is `PointerHazards`.
-- `@param`, `@return` and `@note` follow the javadoc rule of the linter.
-
-Public means a non static function definition, and a struct or union defined in a header. A tag text MAY continue on the next lines.
-
-```c
-/**
- * @module Fixed step clock of the engine.
- */
-
-/**
- * Advances the clock.
- * @behavior Runs as many fixed ticks as fit in dt.
- * @invariant The tick count never decreases.
- * @hazard The count wraps at 2 to the power 64.
- */
-```
-
-## Nested layout
-
-- `cakeunbake spec` writes one page per module under `docs/Modules/`.
-- A module is every unit that shares a folder and a stem. `actor.h` and `actor.c` make one module.
-- Each source folder becomes one nested PascalCase folder. The root folders `src`, `source`, `include` and `inc` are dropped.
-- The page basename is the PascalCase of the whole path.
-- The folders `lib`, `sdk` and `Sdk` feed no module.
-- A generated page starts with a marker comment. It MUST NOT be edited by hand.
-- `OriginalBugs.md` and `PointerHazards.md` list every `@bug` and `@hazard` tag with a link to its symbol.
-
-## Spec check parity gate
-
-- `cakeunbake spec --check` writes nothing. It fails when a generated file is missing, stale, left over or untracked.
-- `cakeunbake check` runs the same gate beside the wiki rules and the `@behavior` coverage.
-- A commit MUST NOT land while either command exits non zero.
-- Generated files MUST be committed with the code that changed them.
-- A hand written fact MUST NOT repeat what a docblock already states.
-
-## Bounds
-
-- Every Markdown page MUST stay under 150 lines.
-- Every Markdown page MUST stay under 8 KiB.
-- A page that grows past a bound MUST be split into two topic pages.
-- A split MUST add both pages to `Home.md` and `_Sidebar.md`.
+- A normative page MUST use MUST, MUST NOT, SHOULD and MAY in capitals.
+- A sentence MUST NOT pass 25 words. A paragraph MUST NOT pass 120 words.
+- A sentence SHOULD be imperative and technical.
+- A page MUST NOT use filler words, marketing hype, shouting or rhetorical questions.
+- A page MUST NOT hedge. Write the rule, not a guess.
+- A page and a commit message MUST NOT write an internal ruling number.
 
 ## Maintenance
 
-- A source change that moves a fact MUST update its page in the same commit.
-- A moved file MUST be renamed on its page. The old path MUST NOT remain.
-- A new page MUST be added to `Home.md` and `_Sidebar.md` in the same commit.
-- A page SHOULD link to the topic page that owns a fact instead of repeating it.
-- Links between pages MAY omit the `.md` extension.
+- A change to a rule MUST change its page in the same commit.
+- An author SHOULD run `cakeunbake check` before each push.
+- An author MAY add diagrams under `docs/diagrams/`.

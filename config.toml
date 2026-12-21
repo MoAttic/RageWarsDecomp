@@ -34,7 +34,7 @@ handwritten = ["Boot_EntryPoint", "Pfs_SetWatchpointAddress"]
 makefile_row = "^(FILE|CPPFLAGS|CFLAGS)\\.(Source|Sdk)/[^ ]+ :="
 
 [audit.generated]
-paths = ["README.md", "docs/map-*.json", "docs/*.map.json", "progress.json"]
+paths = ["README.md", "docs/Artifacts/map-*.json", "docs/Artifacts/*.map.json", "progress.json"]
 
 [non_matching]
 

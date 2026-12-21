@@ -1,0 +1,363 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](T2SoundElement) | [Up](Home) | [Next](Decmprsr)
+
+# EngineCacheCache
+
+Source: `Include/Engine/Cache/cache.h`, `Source/Engine/Cache/cache.c`
+
+## Data
+
+### struct Manager
+
+```c
+struct Manager
+```
+
+No docblock yet.
+
+### struct CacheAllocationNodeView
+
+```c
+struct CacheAllocationNodeView
+```
+
+No docblock yet.
+
+### struct ResourceNodePair
+
+```c
+struct ResourceNodePair
+```
+
+No docblock yet.
+
+### struct ResourceLockState
+
+```c
+struct ResourceLockState
+```
+
+No docblock yet.
+
+### struct ResLink
+
+```c
+struct ResLink
+```
+
+No docblock yet.
+
+### struct ResMgr
+
+```c
+struct ResMgr
+```
+
+No docblock yet.
+
+### struct ResourceCompaction
+
+```c
+struct ResourceCompaction
+```
+
+No docblock yet.
+
+## Functions
+
+### Cache_InitializeResourceCache
+
+```c
+void Cache_InitializeResourceCache(s32 cacheContext, s32 count);
+```
+
+No docblock yet.
+
+### find_stale
+
+```c
+static inline CMemEntry *find_stale(CMemEntry **recent);
+```
+
+No docblock yet.
+
+### pool_alloc
+
+```c
+static inline void *pool_alloc(s32 byteCount);
+```
+
+No docblock yet.
+
+### Cache_WaitForResourceSlotRelease
+
+```c
+void Cache_WaitForResourceSlotRelease(s32 slot);
+```
+
+No docblock yet.
+
+### Cache_EvictResource
+
+```c
+s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent);
+```
+
+No docblock yet.
+
+### Cache_AcquireResourceNodeWithEviction
+
+```c
+void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags);
+```
+
+No docblock yet.
+
+### Cache_CompactResourceHeap
+
+```c
+void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll);
+```
+
+No docblock yet.
+
+### Cache_RetainResourceByKey
+
+```c
+void *Cache_RetainResourceByKey(s32 unusedCache, s32 resourceKey);
+```
+
+No docblock yet.
+
+### Cache_LockHeap
+
+```c
+static inline void Cache_LockHeap(void);
+```
+
+No docblock yet.
+
+### Cache_UnlockHeap
+
+```c
+static inline void Cache_UnlockHeap(void);
+```
+
+No docblock yet.
+
+### Cache_FindRequestByKey
+
+```c
+static inline void Cache_FindRequestByKey(u32 key, ResourceLoadRequest **out);
+```
+
+No docblock yet.
+
+### Cache_AddResourceReference
+
+```c
+static inline void Cache_AddResourceReference(CachedResource *node);
+```
+
+No docblock yet.
+
+### Cache_StampResource
+
+```c
+static inline void Cache_StampResource(CachedResource *node);
+```
+
+No docblock yet.
+
+### Cache_AllocateResourceNode
+
+```c
+static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags);
+```
+
+No docblock yet.
+
+### Cache_RequestResource
+
+```c
+void *Cache_RequestResource(s32 cacheContext, u32 key, u32 source, u32 size, u32 mode, s32 owner, void *tag, const char *spare, u32 direct);
+```
+
+No docblock yet.
+
+### addref
+
+```c
+static inline void addref(CachedResource *node);
+```
+
+No docblock yet.
+
+### stamp
+
+```c
+static inline void stamp(CachedResource *node);
+```
+
+No docblock yet.
+
+### unref
+
+```c
+static inline void unref(CachedResource *node);
+```
+
+No docblock yet.
+
+### acquire
+
+```c
+static inline void acquire(void);
+```
+
+No docblock yet.
+
+### release
+
+```c
+static inline void release(void);
+```
+
+No docblock yet.
+
+### lock
+
+```c
+static inline void lock(void);
+```
+
+No docblock yet.
+
+### unlock
+
+```c
+static inline void unlock(void);
+```
+
+No docblock yet.
+
+### Cache_RequestPairedResource
+
+```c
+CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, CachedResource *first, CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);
+```
+
+No docblock yet.
+
+### Cache_RunResourceCompletionWorker
+
+```c
+void Cache_RunResourceCompletionWorker(void *arg);
+```
+
+No docblock yet.
+
+### find
+
+```c
+static inline void find(s32 key, ResourceLoadRequest **out);
+```
+
+No docblock yet.
+
+### release_cache_drawmemoryusage
+
+```c
+static inline void release_cache_drawmemoryusage(s32 node);
+```
+
+No docblock yet.
+
+### Cache_FinalizeResourceLoad
+
+```c
+ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, ResourceLoadRequest *request, s32 dropReference);
+```
+
+No docblock yet.
+
+### mainHeap
+
+```c
+static inline struct Heap *mainHeap(void);
+```
+
+No docblock yet.
+
+### lock_cache_drawmemoryusage
+
+```c
+static inline void lock_cache_drawmemoryusage(void);
+```
+
+No docblock yet.
+
+### unlock_cache_drawmemoryusage
+
+```c
+static inline void unlock_cache_drawmemoryusage(void);
+```
+
+No docblock yet.
+
+### Cache_DrawMemoryUsage
+
+```c
+void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 bottom);
+```
+
+No docblock yet.
+
+### Cache_AllocateMemory
+
+```c
+struct Record *Cache_AllocateMemory(s32 size);
+```
+
+No docblock yet.
+
+### Cache_IsResourceRetained
+
+```c
+int Cache_IsResourceRetained(void *resource);
+```
+
+No docblock yet.
+
+### Cache_RetainResource
+
+```c
+void Cache_RetainResource(CacheResourceNode *resource);
+```
+
+No docblock yet.
+
+### Cache_ReleaseResourceReference
+
+```c
+void Cache_ReleaseResourceReference(CacheResourceNode *resource);
+```
+
+No docblock yet.
+
+### Cache_RunCompactionPasses
+
+```c
+void Cache_RunCompactionPasses(s32 cacheContext);
+```
+
+No docblock yet.
+
+---
+
+## Related
+
+- Uses: [Defs](Defs), [EngineCache](EngineCache), [EngineSession](EngineSession), [Heap](Heap), [Manager](Manager), [OsthreadS](OsthreadS), [SmallRecords](SmallRecords), [Types](Types), [WeaponMarkerAndProfileViews](WeaponMarkerAndProfileViews)
+- Used By: [GameObjectMoveToXzKeepHeightRetainedWords](GameObjectMoveToXzKeepHeightRetainedWords), [GobjinstPackaffinematrixwordsEncodedBytes](GobjinstPackaffinematrixwordsEncodedBytes), [OvlgameScene](OvlgameScene)
+- Related Blobs: none

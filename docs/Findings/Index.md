@@ -1,0 +1,31 @@
+<!-- cakeunbake:nav:begin -->
+Prev | [Up](Home) | [Next](PointerWidthHazards)
+<!-- cakeunbake:nav:end -->
+
+# Findings Index
+
+Hand authored findings of the reverse engineering work.
+
+## Pointer width hazards
+
+- [PointerWidthHazards](PointerWidthHazards): the full catalog, with the pattern groups and the entry fields.
+- [PointerWidthHazardsNarrowingOne](PointerWidthHazardsNarrowingOne): Integer narrowing of pointers, 26 entries.
+- [PointerWidthHazardsNarrowingTwo](PointerWidthHazardsNarrowingTwo): Integer narrowing of pointers, 26 entries.
+- [PointerWidthHazardsNarrowingThree](PointerWidthHazardsNarrowingThree): Integer narrowing of pointers, 13 entries.
+- [PointerWidthHazardsStrides](PointerWidthHazardsStrides): Fixed strides and record sizes, 25 entries.
+- [PointerWidthHazardsDetached](PointerWidthHazardsDetached): Detached globals and aliases, 22 entries.
+- [PointerWidthHazardsOverlaysOne](PointerWidthHazardsOverlaysOne): Fixed offsets and padded overlay views, 25 entries.
+- [PointerWidthHazardsOverlaysTwo](PointerWidthHazardsOverlaysTwo): Fixed offsets and padded overlay views, 29 entries.
+- [PointerWidthHazardsOverlaysThree](PointerWidthHazardsOverlaysThree): Fixed offsets and padded overlay views, 25 entries.
+- [PointerWidthHazardsOverlaysFour](PointerWidthHazardsOverlaysFour): Fixed offsets and padded overlay views, 27 entries.
+- [PointerWidthHazardsOverlaysFive](PointerWidthHazardsOverlaysFive): Fixed offsets and padded overlay views, 21 entries.
+
+<!-- cakeunbake:related:begin -->
+---
+
+## Related
+
+- Uses: none
+- Used By: [PointerWidthHazards](PointerWidthHazards)
+- Related Blobs: none
+<!-- cakeunbake:related:end -->

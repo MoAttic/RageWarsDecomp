@@ -9,9 +9,9 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 <p align="center">
   <a href="https://github.com/MoAttic/MonkeyWars">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/monkeywars-restoration-card-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="docs/monkeywars-restoration-card-light.png">
-      <img src="docs/monkeywars-restoration-card-light.png" width="340" alt="Restoration: See the restoration project at MoAttic/MonkeyWars">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/Artifacts/monkeywars-restoration-card-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/Artifacts/monkeywars-restoration-card-light.png">
+      <img src="docs/Artifacts/monkeywars-restoration-card-light.png" width="340" alt="Restoration: See the restoration project at MoAttic/MonkeyWars">
     </picture>
   </a>
 </p>
@@ -21,7 +21,7 @@ A matching decompilation of *Turok: Rage Wars* for the Nintendo 64.
 <!-- progress -->
 <pre><code>all      [████████████████████]  100.00%  41,938,786 of 41,938,786 bytes</code><br><code>de       [████████████████████]  100.00%  8,387,905 of 8,387,905 bytes</code><br><code>eu       [████████████████████]  100.00%  8,388,046 of 8,388,046 bytes</code><br><code>eu-x     [████████████████████]  100.00%  8,388,007 of 8,388,007 bytes</code><br><code>us       [████████████████████]  100.00%  8,388,039 of 8,388,039 bytes</code><br><code>us-rev1  [████████████████████]  100.00%  8,386,789 of 8,386,789 bytes</code></pre>
 
-<a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="docs/overview-us-rev1.svg" width="720"></a>
+<a href="https://itsmo.me/attic/cake-unbake/nrw/"><img src="docs/Artifacts/overview-us-rev1.svg" width="720"></a>
 
 | de (NUS-NRWD-0, Germany). Censored German release. SHA256 `9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8` |
 |---|

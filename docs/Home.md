@@ -1,11 +1,738 @@
 # Turok: Rage Wars Decomp
 
-[![Overview of the US Rev 1 ROM](overview-us-rev1.svg)](https://itsmo.me/attic/cake-unbake/nrw/)
+[![Overview](Artifacts/overview-us-rev1.svg)](https://itsmo.me/attic/cake-unbake/nrw/)
 
-## Guide
+- [Meta](Meta): the documentation rules.
+- [Findings Index](Index): hand written reverse engineering findings, led by the [Pointer Width Hazards](PointerWidthHazards) catalog.
 
-- [Header](Header) covers ROM versions, the cartridge header, segments and the compiler.
-- [Blobs](Blobs) covers binary asset spans and formats.
-- [Data](Data) covers global tables, structs and memory layouts.
-- [Functions](Functions) covers executable code and behavioral contracts by module.
-- [Meta](Meta) defines how to write and maintain these pages.
+<!-- cakeunbake:modules:begin -->
+## Anatomy
+
+- [Header](Header): every header and the symbols it declares.
+- [Blobs](Blobs): every `@blob` tag of the code.
+
+### Source
+
+- [Achieve](Achieve): 0 types, 9 functions
+- [Ai](Ai): 0 types, 87 functions
+- [DataOverlayLayouts](DataOverlayLayouts): 3 types, 0 functions
+- [DataOverlaySnRecords](DataOverlaySnRecords): 2 types, 0 functions
+- [ExtraOptionsMenu](ExtraOptionsMenu): 0 types, 2 functions
+- [Frontend](Frontend): 3 types, 26 functions
+- [FrontendSymbols](FrontendSymbols): 1 type, 0 functions
+- [Fx](Fx): 3 types, 40 functions
+- [Itemmenu](Itemmenu): 0 types, 15 functions
+- [Linkdata](Linkdata): 1 type, 0 functions
+- [Menu](Menu): 4 types, 29 functions
+- [Multi](Multi): 0 types, 2 functions
+- [Object](Object): 1 type, 0 functions
+- [Onscrn](Onscrn): 4 types, 45 functions
+- [Options](Options): 1 type, 2 functions
+- [Ovlgame](Ovlgame): 0 types, 13 functions
+- [Pause](Pause): 0 types, 6 functions
+- [Pickup](Pickup): 8 types, 27 functions
+- [Stdarg](Stdarg): 0 types, 2 functions
+- [Types](Types): 4 types, 0 functions
+- Achieve
+  - [AchieveAchieve](AchieveAchieve): 1 type, 0 functions
+  - [AchieveAdvanceresultmodelpreview](AchieveAdvanceresultmodelpreview): 1 type, 0 functions
+  - [AchieveMatchSetup](AchieveMatchSetup): 2 types, 0 functions
+  - [AchieveMatch](AchieveMatch): 0 types, 4 functions
+  - [MatchGetresulttext](MatchGetresulttext): 1 type, 0 functions
+  - [MatchQualifies](MatchQualifies): 0 types, 3 functions
+  - [PresetAndWeaponUnlockViews](PresetAndWeaponUnlockViews): 2 types, 0 functions
+  - [AchieveResults](AchieveResults): 0 types, 15 functions
+  - [WeaponUnlockRecords](WeaponUnlockRecords): 2 types, 0 functions
+- Actors
+  - [VertexLightAndActorViews](VertexLightAndActorViews): 7 types, 0 functions
+- Ai
+  - [Cbarrel](Cbarrel): 11 types, 38 functions
+  - [Cteamselect](Cteamselect): 11 types, 21 functions
+  - [Nav](Nav): 0 types, 76 functions
+  - [NavBehaviorCallbackRows](NavBehaviorCallbackRows): 1 type, 0 functions
+  - [AiPlayer](AiPlayer): 3 types, 204 functions
+  - [PlayerUpdatefragtagselection](PlayerUpdatefragtagselection): 3 types, 0 functions
+  - [PlayerUpdateplayercamera](PlayerUpdateplayercamera): 3 types, 17 functions
+  - [Playerai](Playerai): 3 types, 37 functions
+  - [PlayeraiUpdatedelayeddamagePlayer](PlayeraiUpdatedelayeddamagePlayer): 1 type, 0 functions
+  - [SharedPickupgoalnode](SharedPickupgoalnode): 1 type, 0 functions
+  - [Source](Source): 1 type, 0 functions
+  - [AiWeapon](AiWeapon): 0 types, 37 functions
+  - [WeaponFireStateTableRow](WeaponFireStateTableRow): 1 type, 0 functions
+  - [Weaponai](Weaponai): 2 types, 40 functions
+  - [Weaponshake](Weaponshake): 0 types, 1 function
+  - Devices
+    - [Actionai](Actionai): 1 type, 16 functions
+    - [AiDevicesActionhit](AiDevicesActionhit): 1 type, 16 functions
+    - [Damageai](Damageai): 0 types, 11 functions
+    - [Devicecallback](Devicecallback): 0 types, 7 functions
+    - [AiDevicesMovingai](AiDevicesMovingai): 1 type, 35 functions
+    - [Playermatrix](Playermatrix): 0 types, 20 functions
+    - [Spawnai](Spawnai): 0 types, 19 functions
+    - Actionhit
+      - [AiDevicesActionhitActionhit](AiDevicesActionhitActionhit): 1 type, 0 functions
+    - Movingai
+      - [AiDevicesMovingaiMovingai](AiDevicesMovingaiMovingai): 2 types, 0 functions
+  - Enemies
+    - [Turretai](Turretai): 3 types, 27 functions
+  - Nav
+    - [Actor](Actor): 1 type, 5 functions
+    - [Attack](Attack): 0 types, 2 functions
+    - [Attacktarget](Attacktarget): 0 types, 2 functions
+    - [Behaviour](Behaviour): 0 types, 2 functions
+    - [Combatinit](Combatinit): 0 types, 4 functions
+    - [Farthest](Farthest): 1 type, 0 functions
+    - [AiNavPatrol](AiNavPatrol): 0 types, 2 functions
+    - [AiNavPlayer](AiNavPlayer): 0 types, 28 functions
+    - [Portal](Portal): 0 types, 36 functions
+    - [Reselect](Reselect): 0 types, 2 functions
+    - [Roam](Roam): 1 type, 0 functions
+    - [Route](Route): 0 types, 5 functions
+    - [Searchnode](Searchnode): 1 type, 0 functions
+    - [Targetfollow](Targetfollow): 0 types, 5 functions
+    - [Wheel](Wheel): 0 types, 8 functions
+    - Patrol
+      - [AiNavPatrolPatrol](AiNavPatrolPatrol): 1 type, 0 functions
+  - Player
+    - [PlayerUpdatefragtagselectionDataPlayerUpdatefragtagselectionData](PlayerUpdatefragtagselectionDataPlayerUpdatefragtagselectionData): 1 type, 0 functions
+    - [PlayeraiEntermovingsequencestateData](PlayeraiEntermovingsequencestateData): 1 type, 0 functions
+    - [PlayeraiFindtransientplayer](PlayeraiFindtransientplayer): 1 type, 0 functions
+  - Playerai
+    - [PlayeraiPlayerai](PlayeraiPlayerai): 1 type, 0 functions
+  - Weapon
+    - [AiWeaponWeapon](AiWeaponWeapon): 1 type, 0 functions
+- Anim
+  - [AnimationFrame](AnimationFrame): 2 types, 0 functions
+  - [CollisionRay](CollisionRay): 28 types, 0 functions
+- Audio
+  - [AudioChooseweightedsoundvariant](AudioChooseweightedsoundvariant): 1 type, 0 functions
+  - [Externs](Externs): 0 types, 1 function
+  - [ListAndChannelViews](ListAndChannelViews): 8 types, 0 functions
+  - [SequenceTimingRecords](SequenceTimingRecords): 1 type, 0 functions
+  - [SongPlayerViews](SongPlayerViews): 3 types, 0 functions
+  - [SynthPlayerAndVoiceRecords](SynthPlayerAndVoiceRecords): 3 types, 0 functions
+  - [VoiceAndSpatialSourceViews](VoiceAndSpatialSourceViews): 14 types, 0 functions
+- Cache
+  - [CacheAllocresourceblock](CacheAllocresourceblock): 1 type, 0 functions
+- Camera
+  - [Camera](Camera): 1 type, 23 functions
+  - [CollisionSweepViews](CollisionSweepViews): 9 types, 0 functions
+  - [FadeAndColorBlendViews](FadeAndColorBlendViews): 8 types, 0 functions
+  - [Gsky](Gsky): 0 types, 58 functions
+  - [Sky](Sky): 0 types, 12 functions
+- Common
+  - [Active](Active): 3 types, 0 functions
+  - [ActorDefinition](ActorDefinition): 2 types, 0 functions
+  - [ActorHeader](ActorHeader): 1 type, 0 functions
+  - [Actorrec](Actorrec): 8 types, 0 functions
+  - [Actorresourceheader](Actorresourceheader): 16 types, 0 functions
+  - [AiBehaviourTypes](AiBehaviourTypes): 12 types, 0 functions
+  - [Aiprofile](Aiprofile): 10 types, 0 functions
+  - [AlauxbusS](AlauxbusS): 9 types, 0 functions
+  - [AlbankS](AlbankS): 2 types, 0 functions
+  - [AlparamS](AlparamS): 7 types, 0 functions
+  - [Alsequenceplayer](Alsequenceplayer): 0 types, 1 function
+  - [Animation](Animation): 7 types, 0 functions
+  - [AnimationPool](AnimationPool): 5 types, 0 functions
+  - [Animationtriggerdefinition](Animationtriggerdefinition): 34 types, 0 functions
+  - [Approachlocation](Approachlocation): 0 types, 1 function
+  - [ArchiveChunkImages](ArchiveChunkImages): 18 types, 0 functions
+  - [ArgbColor](ArgbColor): 1 type, 0 functions
+  - [AudioContext](AudioContext): 2 types, 0 functions
+  - [AudioEffectChain](AudioEffectChain): 6 types, 0 functions
+  - [AudioInitialize](AudioInitialize): 3 types, 0 functions
+  - [AudioLoaddecodedsamples](AudioLoaddecodedsamples): 8 types, 0 functions
+  - [AudioVoiceAllocation](AudioVoiceAllocation): 7 types, 0 functions
+  - [AudioVoiceSlots](AudioVoiceSlots): 13 types, 0 functions
+  - [BoxContact](BoxContact): 9 types, 0 functions
+  - [Brain](Brain): 1 type, 0 functions
+  - [BreakableHits](BreakableHits): 4 types, 0 functions
+  - [Callback](Callback): 4 types, 0 functions
+  - [CameraShake](CameraShake): 2 types, 0 functions
+  - [Cartridgereadworker](Cartridgereadworker): 4 types, 0 functions
+  - [Ccollisioninfo2T](Ccollisioninfo2T): 1 type, 0 functions
+  - [CcollisionsetupT](CcollisionsetupT): 2 types, 0 functions
+  - [Characterselectionroot](Characterselectionroot): 7 types, 0 functions
+  - [Cheatcode](Cheatcode): 4 types, 0 functions
+  - [Colorentry](Colorentry): 2 types, 0 functions
+  - [CompressedSequenceAndEventViews](CompressedSequenceAndEventViews): 8 types, 0 functions
+  - [Contreadformat](Contreadformat): 6 types, 0 functions
+  - [ControllerMotorState](ControllerMotorState): 1 type, 0 functions
+  - [Ctx](Ctx): 2 types, 0 functions
+  - [Display](Display): 2 types, 0 functions
+  - [EffectSlotPool](EffectSlotPool): 2 types, 0 functions
+  - [Effectcontribution](Effectcontribution): 5 types, 0 functions
+  - [Format](Format): 2 types, 0 functions
+  - [FragTagScores](FragTagScores): 40 types, 0 functions
+  - [FrontendVideoMode](FrontendVideoMode): 4 types, 0 functions
+  - [GamePlayerAndMenuState](GamePlayerAndMenuState): 4 types, 0 functions
+  - [GameSession](GameSession): 1 type, 0 functions
+  - [GameplayCamera](GameplayCamera): 14 types, 0 functions
+  - [GameplayMovement](GameplayMovement): 11 types, 1 function
+  - [GameplayReactionRules](GameplayReactionRules): 1 type, 0 functions
+  - [GameplayReactions](GameplayReactions): 8 types, 0 functions
+  - [GameplayRoundRules](GameplayRoundRules): 10 types, 0 functions
+  - [GameplaySettings](GameplaySettings): 1 type, 0 functions
+  - [GameplaySoundTable](GameplaySoundTable): 1 type, 3 functions
+  - [GameplayTransition](GameplayTransition): 7 types, 0 functions
+  - [GeometryBlendAndInstanceViews](GeometryBlendAndInstanceViews): 6 types, 0 functions
+  - [Group](Group): 1 type, 0 functions
+  - [HeapArena](HeapArena): 5 types, 0 functions
+  - [HudEffects](HudEffects): 14 types, 0 functions
+  - [Integerstate2C](Integerstate2C): 8 types, 0 functions
+  - [Label](Label): 10 types, 0 functions
+  - [LegacyCollisionActor](LegacyCollisionActor): 4 types, 0 functions
+  - [LensFlare](LensFlare): 3 types, 0 functions
+  - [CommonLevel](CommonLevel): 1 type, 0 functions
+  - [LevelActor](LevelActor): 1 type, 0 functions
+  - [LevelGoal](LevelGoal): 1 type, 0 functions
+  - [LevelInput](LevelInput): 1 type, 0 functions
+  - [LevelPlacement](LevelPlacement): 1 type, 0 functions
+  - [LevelSpawn](LevelSpawn): 1 type, 0 functions
+  - [Lightdata](Lightdata): 2 types, 0 functions
+  - [Listheader](Listheader): 6 types, 0 functions
+  - [Listnode](Listnode): 21 types, 0 functions
+  - [Lldivresult](Lldivresult): 1 type, 0 functions
+  - [Loadout](Loadout): 13 types, 0 functions
+  - [Localdecoderange](Localdecoderange): 3 types, 0 functions
+  - [Manager](Manager): 6 types, 0 functions
+  - [MatchSettings](MatchSettings): 8 types, 0 functions
+  - [MaterialTree](MaterialTree): 3 types, 0 functions
+  - [MeasuredStorage](MeasuredStorage): 11 types, 0 functions
+  - [MemoryStreamBuffer](MemoryStreamBuffer): 1 type, 0 functions
+  - [MenuInitializeoptionsscene](MenuInitializeoptionsscene): 1 type, 0 functions
+  - [MenuMatchGlobals](MenuMatchGlobals): 2 types, 0 functions
+  - [MenuModelPreview](MenuModelPreview): 4 types, 0 functions
+  - [MenuOptionsAndResults](MenuOptionsAndResults): 7 types, 0 functions
+  - [MenuOverlay](MenuOverlay): 16 types, 0 functions
+  - [MenuScreenElements](MenuScreenElements): 7 types, 0 functions
+  - [MenuScreenSetup](MenuScreenSetup): 3 types, 0 functions
+  - [MenuUiProviders](MenuUiProviders): 1 type, 0 functions
+  - [Menulistscreen](Menulistscreen): 5 types, 0 functions
+  - [Menuselectionmessage](Menuselectionmessage): 1 type, 0 functions
+  - [ModelInstance](ModelInstance): 1 type, 0 functions
+  - [ModelPreviewTransform](ModelPreviewTransform): 4 types, 0 functions
+  - [ModelTreeRegionOperations](ModelTreeRegionOperations): 3 types, 0 functions
+  - [MotionStep](MotionStep): 2 types, 0 functions
+  - [Mtx](Mtx): 1 type, 0 functions
+  - [Multiplayeroptions](Multiplayeroptions): 31 types, 0 functions
+  - [MusicTrackVolume](MusicTrackVolume): 1 type, 0 functions
+  - [Name](Name): 14 types, 0 functions
+  - [NavigationActorSearchViews](NavigationActorSearchViews): 5 types, 0 functions
+  - [NavigationGraph](NavigationGraph): 5 types, 5 functions
+  - [NavigationNodeAndRouteViews](NavigationNodeAndRouteViews): 4 types, 0 functions
+  - [NoteState](NoteState): 2 types, 0 functions
+  - [Numberpadscreen](Numberpadscreen): 2 types, 0 functions
+  - [Obj](Obj): 12 types, 0 functions
+  - [Objb](Objb): 8 types, 0 functions
+  - [ObjectInstanceTransformAndRenderViews](ObjectInstanceTransformAndRenderViews): 18 types, 0 functions
+  - [OsTimerNodes](OsTimerNodes): 2 types, 0 functions
+  - [OsthreadS](OsthreadS): 1 type, 0 functions
+  - [Osviscale](Osviscale): 3 types, 0 functions
+  - [Output](Output): 12 types, 0 functions
+  - [Packed](Packed): 5 types, 0 functions
+  - [Packedmeshmaterial](Packedmeshmaterial): 2 types, 0 functions
+  - [PakEnterPlayerOptions](PakEnterPlayerOptions): 2 types, 0 functions
+  - [PakMenu](PakMenu): 2 types, 0 functions
+  - [PakPlayerPanel](PakPlayerPanel): 7 types, 0 functions
+  - [PakPreviewSelection](PakPreviewSelection): 1 type, 0 functions
+  - [PakProfileLoad](PakProfileLoad): 2 types, 0 functions
+  - [PakSaveText](PakSaveText): 1 type, 6 functions
+  - [Pakqueuestate](Pakqueuestate): 2 types, 0 functions
+  - [ParticleLighting](ParticleLighting): 1 type, 0 functions
+  - [PickupEntryTables](PickupEntryTables): 8 types, 0 functions
+  - [PlayerActionAndPoseViews](PlayerActionAndPoseViews): 8 types, 0 functions
+  - [PlayerItemInventory](PlayerItemInventory): 3 types, 0 functions
+  - [PlayerJoinRequests](PlayerJoinRequests): 4 types, 0 functions
+  - [PlayerMessageMenu](PlayerMessageMenu): 2 types, 0 functions
+  - [PlayerPoolAndInodeCacheViews](PlayerPoolAndInodeCacheViews): 4 types, 0 functions
+  - [PlayerRecordAndFragtagViews](PlayerRecordAndFragtagViews): 5 types, 0 functions
+  - [PlayerScoreTable](PlayerScoreTable): 4 types, 0 functions
+  - [PlayerSequenceState](PlayerSequenceState): 3 types, 0 functions
+  - [Probe](Probe): 7 types, 0 functions
+  - [Propgeometry](Propgeometry): 6 types, 0 functions
+  - [Rec](Rec): 7 types, 0 functions
+  - [Record](Record): 1 type, 0 functions
+  - [RectangleDraw](RectangleDraw): 1 type, 0 functions
+  - [Rendercounters](Rendercounters): 1 type, 0 functions
+  - [Rendersettings](Rendersettings): 1 type, 0 functions
+  - [Rendersortrecord](Rendersortrecord): 4 types, 0 functions
+  - [ResidentEventHandler](ResidentEventHandler): 1 type, 0 functions
+  - [Residentstate](Residentstate): 1 type, 0 functions
+  - [RespawnMenuActor](RespawnMenuActor): 11 types, 0 functions
+  - [Response](Response): 6 types, 0 functions
+  - [CommonResults](CommonResults): 3 types, 0 functions
+  - [ResultsText](ResultsText): 0 types, 1 function
+  - [Resultsoptionsscreen](Resultsoptionsscreen): 10 types, 0 functions
+  - [Rg](Rg): 1 type, 0 functions
+  - [RoundSession](RoundSession): 1 type, 0 functions
+  - [RoundStateVariants](RoundStateVariants): 0 types, 8 functions
+  - [RouteChaseRecords](RouteChaseRecords): 4 types, 0 functions
+  - [RouteCursor](RouteCursor): 1 type, 0 functions
+  - [RuntimeDeclarations](RuntimeDeclarations): 84 types, 0 functions
+  - [SceneSwitch](SceneSwitch): 4 types, 0 functions
+  - [Selectionscreenstate](Selectionscreenstate): 6 types, 0 functions
+  - [Self](Self): 7 types, 0 functions
+  - [SessionState](SessionState): 5 types, 0 functions
+  - [SharedDebugfield](SharedDebugfield): 2 types, 0 functions
+  - [SharedGameslot](SharedGameslot): 2 types, 0 functions
+  - [SharedMenuselection](SharedMenuselection): 3 types, 0 functions
+  - [SharedOptionsscreen](SharedOptionsscreen): 4 types, 0 functions
+  - [SharedParticleinstance](SharedParticleinstance): 21 types, 0 functions
+  - [SharedScratch](SharedScratch): 1 type, 0 functions
+  - [SharedVoidcallback](SharedVoidcallback): 2 types, 0 functions
+  - [Sharedplayer](Sharedplayer): 34 types, 0 functions
+  - [SkyLayers](SkyLayers): 4 types, 0 functions
+  - [SmallRecords](SmallRecords): 17 types, 0 functions
+  - [SnapshotActor](SnapshotActor): 4 types, 0 functions
+  - [SoundPlayerParameterEvents](SoundPlayerParameterEvents): 3 types, 0 functions
+  - [Soundvoicepool](Soundvoicepool): 10 types, 0 functions
+  - [Stagepreset](Stagepreset): 1 type, 0 functions
+  - [Statepair](Statepair): 2 types, 0 functions
+  - [CommonStream](CommonStream): 1 type, 0 functions
+  - [StructFadeMeterRecord](StructFadeMeterRecord): 1 type, 0 functions
+  - [Textlayermetrics](Textlayermetrics): 6 types, 0 functions
+  - [Texture](Texture): 1 type, 0 functions
+  - [TextureRequest](TextureRequest): 0 types, 2 functions
+  - [TimingWorld](TimingWorld): 2 types, 0 functions
+  - [TrackSpline](TrackSpline): 12 types, 0 functions
+  - [TrackTransformKeys](TrackTransformKeys): 3 types, 0 functions
+  - [TriggerAndFloatValueOperations](TriggerAndFloatValueOperations): 0 types, 1 function
+  - [Vector](Vector): 1 type, 0 functions
+  - [Vector4F](Vector4F): 21 types, 0 functions
+  - [VirtualPager](VirtualPager): 8 types, 0 functions
+  - [WeaponMarkerAndProfileViews](WeaponMarkerAndProfileViews): 12 types, 0 functions
+  - [WeaponSpecialFire](WeaponSpecialFire): 1 type, 0 functions
+  - [WeaponUnlockPresets](WeaponUnlockPresets): 4 types, 0 functions
+  - [WidgetTextureRetention](WidgetTextureRetention): 2 types, 0 functions
+  - [WidgetTree](WidgetTree): 14 types, 0 functions
+  - [World](World): 9 types, 0 functions
+  - [Worldsortentry](Worldsortentry): 6 types, 0 functions
+- Data
+  - [Common](Common): 2 types, 0 functions
+  - [CommonConstant](CommonConstant): 1 type, 0 functions
+  - [FrontendEncodedWords](FrontendEncodedWords): 3 types, 0 functions
+  - [FrontendStaleTagText](FrontendStaleTagText): 3 types, 0 functions
+  - [FxImpactColorConstants](FxImpactColorConstants): 1 type, 0 functions
+  - [GUnlockgatedlistscreen](GUnlockgatedlistscreen): 1 type, 0 functions
+  - [InitializedRuntimeBuffers](InitializedRuntimeBuffers): 2 types, 0 functions
+  - [LibsnDebugVectorPatches](LibsnDebugVectorPatches): 1 type, 0 functions
+  - [ParticleQuadRenderSetup](ParticleQuadRenderSetup): 2 types, 0 functions
+  - [RestSourceRecords](RestSourceRecords): 289 types, 0 functions
+  - [RomCallbackWord](RomCallbackWord): 1 type, 0 functions
+  - [SelectionMessageStage](SelectionMessageStage): 1 type, 0 functions
+  - [SkyPostscaledscreenmessageEncodedWords](SkyPostscaledscreenmessageEncodedWords): 1 type, 0 functions
+  - [TotalsPanels](TotalsPanels): 5 types, 0 functions
+  - [TsmosSetmodeoneflag](TsmosSetmodeoneflag): 1 type, 0 functions
+  - Ai
+    - [AiTables](AiTables): 3 types, 0 functions
+  - CharacterPreview
+    - [CharacterPreview](CharacterPreview): 1 type, 0 functions
+  - Decode
+    - [Decode](Decode): 3 types, 0 functions
+  - Engine
+    - [BreakableMotionZeros](BreakableMotionZeros): 9 types, 0 functions
+    - [EngineLinkUnitScaleFloats](EngineLinkUnitScaleFloats): 1 type, 0 functions
+    - [GMiniguntextWords](GMiniguntextWords): 1 type, 0 functions
+    - [Graphu64Getcachedsurfacenormal](Graphu64Getcachedsurfacenormal): 9 types, 0 functions
+    - Instance
+      - [GameObjectMoveToXzKeepHeightRetainedWords](GameObjectMoveToXzKeepHeightRetainedWords): 11 types, 0 functions
+      - [GobjinstPackaffinematrixwordsEncodedBytes](GobjinstPackaffinematrixwordsEncodedBytes): 11 types, 0 functions
+  - Frontend
+    - [FrontendOpenresourcearchiveElintro4EquText](FrontendOpenresourcearchiveElintro4EquText): 5 types, 0 functions
+    - J
+      - [Constants](Constants): 2 types, 0 functions
+  - Overlays
+    - Controller
+      - [Resources](Resources): 1 type, 0 functions
+    - Weaponslot
+      - [WeaponSlotBlock](WeaponSlotBlock): 8 types, 0 functions
+  - Ui
+    - [EventHandlerRecord](EventHandlerRecord): 1 type, 0 functions
+    - [NumericWidgetEventTable](NumericWidgetEventTable): 1 type, 0 functions
+    - [RibbonBlendResourceData](RibbonBlendResourceData): 2 types, 0 functions
+    - [TypeTextEventTable](TypeTextEventTable): 1 type, 0 functions
+  - WeaponCallbacks
+    - [WeaponFireStateTable](WeaponFireStateTable): 3 types, 0 functions
+- Engine
+  - [ActorStateBits](ActorStateBits): 0 types, 2 functions
+  - [Animpool](Animpool): 0 types, 13 functions
+  - [BitReader](BitReader): 0 types, 3 functions
+  - [EngineCache](EngineCache): 1 type, 0 functions
+  - [Contpad](Contpad): 2 types, 4 functions
+  - [Control](Control): 12 types, 51 functions
+  - [Curve](Curve): 0 types, 5 functions
+  - [DebugValueLabels](DebugValueLabels): 2 types, 0 functions
+  - [Defs](Defs): 1 type, 21 functions
+  - [Events](Events): 27 types, 27 functions
+  - [Gdynlight](Gdynlight): 0 types, 6 functions
+  - [Geometry](Geometry): 3 types, 19 functions
+  - [Ghot](Ghot): 5 types, 1 function
+  - [GraphicsMath](GraphicsMath): 1 type, 109 functions
+  - [Gregion](Gregion): 1 type, 31 functions
+  - [LightVolumeLookup](LightVolumeLookup): 1 type, 0 functions
+  - [Lighting](Lighting): 13 types, 11 functions
+  - [Link](Link): 2 types, 5 functions
+  - [Lists](Lists): 2 types, 13 functions
+  - [Map](Map): 1 type, 2 functions
+  - [Mattable](Mattable): 1 type, 2 functions
+  - [Particle](Particle): 7 types, 102 functions
+  - [Ppdecom](Ppdecom): 0 types, 2 functions
+  - [ResourceSort](ResourceSort): 0 types, 2 functions
+  - [Rumble](Rumble): 4 types, 13 functions
+  - [EngineScene](EngineScene): 10 types, 15 functions
+  - [SceneEmacText](SceneEmacText): 1 type, 0 functions
+  - [Sched](Sched): 0 types, 6 functions
+  - [EngineSession](EngineSession): 10 types, 43 functions
+  - [Simppool](Simppool): 0 types, 2 functions
+  - [Tengine](Tengine): 0 types, 3 functions
+  - [Textload](Textload): 1 type, 28 functions
+  - [TriggerLinks](TriggerLinks): 1 type, 21 functions
+  - [Virtual](Virtual): 0 types, 1 function
+  - [Visdata](Visdata): 2 types, 6 functions
+  - [VisdataDecoderegiongrid](VisdataDecoderegiongrid): 0 types, 17 functions
+  - [Volume](Volume): 1 type, 58 functions
+  - Anim
+    - [BitArray](BitArray): 0 types, 9 functions
+    - [CompressedMotion](CompressedMotion): 7 types, 57 functions
+    - [GaState](GaState): 0 types, 15 functions
+  - Audio
+    - [Audio](Audio): 1 type, 0 functions
+    - [Audiomgr](Audiomgr): 1 type, 5 functions
+    - [Audioworld](Audioworld): 6 types, 73 functions
+    - [Audqueue](Audqueue): 0 types, 1 function
+    - [Channel](Channel): 17 types, 60 functions
+    - [Decoder](Decoder): 1 type, 25 functions
+    - [RaxPlayer](RaxPlayer): 1 type, 9 functions
+    - [Sequencer](Sequencer): 4 types, 13 functions
+    - [EngineAudioSoundinfo](EngineAudioSoundinfo): 0 types, 14 functions
+    - [T2SoundElement](T2SoundElement): 0 types, 32 functions
+  - Cache
+    - [EngineCacheCache](EngineCacheCache): 7 types, 36 functions
+    - [Decmprsr](Decmprsr): 0 types, 8 functions
+    - [Hashtable](Hashtable): 1 type, 5 functions
+    - [Heap](Heap): 3 types, 8 functions
+    - [List](List): 0 types, 14 functions
+    - [Loader](Loader): 1 type, 7 functions
+    - [Mutex](Mutex): 2 types, 2 functions
+  - Cinema
+    - [Cinema](Cinema): 0 types, 36 functions
+    - [Sequence](Sequence): 0 types, 6 functions
+  - Instance
+    - [Gobjinst](Gobjinst): 21 types, 97 functions
+    - [Insthdr](Insthdr): 10 types, 58 functions
+    - [Simpinst](Simpinst): 0 types, 15 functions
+    - [EngineInstanceStatinst](EngineInstanceStatinst): 0 types, 22 functions
+    - Statinst
+      - [EngineInstanceStatinstStatinst](EngineInstanceStatinstStatinst): 5 types, 0 functions
+  - Unicol
+    - [Accepts](Accepts): 0 types, 3 functions
+    - [Collide](Collide): 0 types, 29 functions
+    - [Instcol](Instcol): 5 types, 11 functions
+    - [Plane](Plane): 1 type, 23 functions
+    - [Pltfmcol](Pltfmcol): 1 type, 8 functions
+    - [Polycol](Polycol): 0 types, 12 functions
+    - [Unicol](Unicol): 0 types, 5 functions
+    - Polycol
+      - [PolycolTracegeometry](PolycolTracegeometry): 1 type, 0 functions
+  - Virtual
+    - [Vhandler](Vhandler): 6 types, 27 functions
+- Frontend
+  - [Achievement](Achievement): 0 types, 1 function
+  - [Archivedata](Archivedata): 8 types, 0 functions
+  - [Equip](Equip): 1 type, 7 functions
+  - [Focus](Focus): 0 types, 8 functions
+  - [FrontendFrontend](FrontendFrontend): 20 types, 0 functions
+  - [FrontendAddressSymbols](FrontendAddressSymbols): 2 types, 0 functions
+  - [FrontendDispatchplayercountevent](FrontendDispatchplayercountevent): 1 type, 0 functions
+  - [FrontendDrawmodelpreview](FrontendDrawmodelpreview): 3 types, 0 functions
+  - [FrontendGame](FrontendGame): 0 types, 28 functions
+  - [GameOptionsLabels](GameOptionsLabels): 0 types, 1 function
+  - [FrontendImage](FrontendImage): 0 types, 48 functions
+  - [FrontendJoin](FrontendJoin): 0 types, 28 functions
+  - [JoinPlayerNames](JoinPlayerNames): 1 type, 3 functions
+  - [Layout](Layout): 9 types, 0 functions
+  - [FrontendMatch](FrontendMatch): 0 types, 8 functions
+  - [MatchOptions](MatchOptions): 0 types, 15 functions
+  - [FrontendMenu](FrontendMenu): 0 types, 6 functions
+  - [MenuChoice](MenuChoice): 0 types, 7 functions
+  - [MenuImage](MenuImage): 0 types, 12 functions
+  - [Menuimage](Menuimage): 1 type, 8 functions
+  - [Model](Model): 0 types, 5 functions
+  - [Node](Node): 5 types, 82 functions
+  - [Nodepair](Nodepair): 0 types, 4 functions
+  - [FrontendPak](FrontendPak): 0 types, 17 functions
+  - [Pakprofile](Pakprofile): 0 types, 12 functions
+  - [FrontendPlayer](FrontendPlayer): 0 types, 4 functions
+  - [PlayerMenuRecords](PlayerMenuRecords): 8 types, 0 functions
+  - [Playercount](Playercount): 0 types, 11 functions
+  - [PlaymodemenuState](PlaymodemenuState): 1 type, 0 functions
+  - [Preview](Preview): 1 type, 14 functions
+  - [Profilereset](Profilereset): 0 types, 9 functions
+  - [Random](Random): 0 types, 14 functions
+  - [Resident](Resident): 0 types, 8 functions
+  - [FrontendResults](FrontendResults): 2 types, 40 functions
+  - [ResultsPlayerPanels](ResultsPlayerPanels): 2 types, 0 functions
+  - [ResultsSetupText](ResultsSetupText): 0 types, 5 functions
+  - [Screen](Screen): 1 type, 0 functions
+  - [Stats](Stats): 0 types, 1 function
+  - [TextRender](TextRender): 2 types, 0 functions
+  - [Timed](Timed): 0 types, 13 functions
+  - [TimedTransition](TimedTransition): 0 types, 4 functions
+  - [FrontendWidget](FrontendWidget): 1 type, 33 functions
+  - Node
+    - [NodeResourceAndCollisionLinkData](NodeResourceAndCollisionLinkData): 1 type, 0 functions
+- Fx
+  - [EuScreenMessageSetup](EuScreenMessageSetup): 1 type, 0 functions
+  - [SkyPostscaledscreenmessageData](SkyPostscaledscreenmessageData): 2 types, 0 functions
+  - [UsScreenMessageData](UsScreenMessageData): 1 type, 0 functions
+- Game
+  - [AttackSelectweightedattackbehavior](AttackSelectweightedattackbehavior): 3 types, 0 functions
+  - [PlayerRules](PlayerRules): 1 type, 0 functions
+  - [GameSoundinfo](GameSoundinfo): 11 types, 0 functions
+  - [Weaponselect](Weaponselect): 1 type, 0 functions
+- Gfx
+  - [PlayerUpdatefragtagselectionData](PlayerUpdatefragtagselectionData): 1 type, 0 functions
+- Io
+  - [ControllerRequest](ControllerRequest): 2 types, 0 functions
+  - [DebugMemory](DebugMemory): 3 types, 0 functions
+- Math
+  - [Doublebits](Doublebits): 1 type, 0 functions
+  - [InputEvent](InputEvent): 1 type, 0 functions
+  - [SharedWidgetide](SharedWidgetide): 1 type, 1 function
+- Menu
+  - [Bound](Bound): 2 types, 0 functions
+  - [BuiltMenu](BuiltMenu): 4 types, 0 functions
+  - [MenuCharacter](MenuCharacter): 0 types, 6 functions
+  - [CharacterUnlocks](CharacterUnlocks): 0 types, 8 functions
+  - [Choice](Choice): 2 types, 10 functions
+  - [MenuCmenuprofileOpentimedplayerdialog](MenuCmenuprofileOpentimedplayerdialog): 1 type, 0 functions
+  - [Course](Course): 1 type, 1 function
+  - [Encoded](Encoded): 0 types, 15 functions
+  - [Extraoptions](Extraoptions): 0 types, 14 functions
+  - [Floatconvert](Floatconvert): 1 type, 3 functions
+  - [FrameSequence](FrameSequence): 1 type, 0 functions
+  - [Gfx](Gfx): 0 types, 15 functions
+  - [HandleUnlockedLevelSelectionBody](HandleUnlockedLevelSelectionBody): 0 types, 2 functions
+  - [Identifier](Identifier): 0 types, 3 functions
+  - [ImageAndDisplayCommandViews](ImageAndDisplayCommandViews): 3 types, 0 functions
+  - [Initview](Initview): 1 type, 0 functions
+  - [Items](Items): 1 type, 8 functions
+  - [MenuJoin](MenuJoin): 1 type, 1 function
+  - [MenuLevel](MenuLevel): 0 types, 1 function
+  - [LevelselectTypes](LevelselectTypes): 2 types, 0 functions
+  - [MenuAdvancefademeter](MenuAdvancefademeter): 2 types, 0 functions
+  - [MenuBox](MenuBox): 1 type, 0 functions
+  - [MenuCreatemenufromparameters](MenuCreatemenufromparameters): 1 type, 0 functions
+  - [MenuEventHandlers](MenuEventHandlers): 1 type, 0 functions
+  - [MenuItemViews](MenuItemViews): 18 types, 0 functions
+  - [MenuOption](MenuOption): 1 type, 4 functions
+  - [OptionAndTextLayerViews](OptionAndTextLayerViews): 16 types, 0 functions
+  - [OptionTextType](OptionTextType): 1 type, 0 functions
+  - [Optioneditstate](Optioneditstate): 4 types, 0 functions
+  - [OptionsTypes](OptionsTypes): 1 type, 0 functions
+  - [Optionscene](Optionscene): 0 types, 4 functions
+  - [Optiontransition](Optiontransition): 0 types, 8 functions
+  - [MenuPak](MenuPak): 4 types, 49 functions
+  - [PakActionPrompt](PakActionPrompt): 2 types, 0 functions
+  - [PakDirectoryViews](PakDirectoryViews): 3 types, 0 functions
+  - [PakLoad](PakLoad): 1 type, 13 functions
+  - [PakPreviewViews](PakPreviewViews): 5 types, 0 functions
+  - [PakProfilePromptViews](PakProfilePromptViews): 7 types, 0 functions
+  - [PakPromptLines](PakPromptLines): 1 type, 0 functions
+  - [PakRecords](PakRecords): 2 types, 0 functions
+  - [Paktext](Paktext): 4 types, 5 functions
+  - [MenuPlayer](MenuPlayer): 0 types, 11 functions
+  - [PlayerSettingsText](PlayerSettingsText): 3 types, 0 functions
+  - [Playersettings](Playersettings): 12 types, 0 functions
+  - [SceneResourcePreviewAndCollisionViews](SceneResourcePreviewAndCollisionViews): 7 types, 0 functions
+  - [Scroll](Scroll): 3 types, 0 functions
+  - [Sessionoptions](Sessionoptions): 0 types, 3 functions
+  - [SmpRecords](SmpRecords): 8 types, 0 functions
+  - [Sound](Sound): 0 types, 5 functions
+  - [State](State): 1 type, 0 functions
+  - [Teammenu](Teammenu): 16 types, 0 functions
+  - [Title](Title): 0 types, 7 functions
+  - [Track](Track): 0 types, 26 functions
+  - [TrackAngles](TrackAngles): 1 type, 28 functions
+  - [TrackTables](TrackTables): 3 types, 0 functions
+  - [TrackTypes](TrackTypes): 3 types, 0 functions
+  - [Unlocklist](Unlocklist): 0 types, 14 functions
+  - [WidgetRecords](WidgetRecords): 7 types, 0 functions
+  - Build
+    - [DefinitionData](DefinitionData): 3 types, 0 functions
+  - Event
+    - [Slider](Slider): 0 types, 2 functions
+    - [MenuEventWidget](MenuEventWidget): 0 types, 2 functions
+  - Gfx
+    - [Combine](Combine): 0 types, 20 functions
+    - [Debug](Debug): 0 types, 2 functions
+    - [MenuGfxImage](MenuGfxImage): 0 types, 4 functions
+    - [Init](Init): 0 types, 2 functions
+    - [Printf](Printf): 1 type, 6 functions
+    - [Video](Video): 0 types, 1 function
+  - Items
+    - [Batch](Batch): 1 type, 2 functions
+    - [MenuItemsCharacter](MenuItemsCharacter): 1 type, 2 functions
+    - [MenuItemsGame](MenuItemsGame): 1 type, 30 functions
+    - [GameAndPlayerOptions](GameAndPlayerOptions): 2 types, 1 function
+    - [Gameover](Gameover): 0 types, 1 function
+    - [ItemsPreparemenureturneux](ItemsPreparemenureturneux): 0 types, 1 function
+    - [Language](Language): 0 types, 3 functions
+    - [MenuItemsOption](MenuItemsOption): 0 types, 32 functions
+    - [MenuItemsPlayer](MenuItemsPlayer): 3 types, 30 functions
+    - [Pool](Pool): 0 types, 1 function
+    - [Pools](Pools): 0 types, 8 functions
+    - [Return](Return): 0 types, 5 functions
+    - [MenuItemsScene](MenuItemsScene): 0 types, 1 function
+    - [MenuItemsSession](MenuItemsSession): 0 types, 2 functions
+    - Batch
+      - [BatchSymbols](BatchSymbols): 1 type, 0 functions
+  - Level
+    - [Event](Event): 0 types, 1 function
+    - [Select](Select): 0 types, 1 function
+  - Misc
+    - [MenuMiscCmenuprofileOpentimedplayerdialog](MenuMiscCmenuprofileOpentimedplayerdialog): 2 types, 0 functions
+    - [Playerstate](Playerstate): 0 types, 18 functions
+  - Pak
+    - [Button](Button): 0 types, 3 functions
+    - [Note](Note): 0 types, 38 functions
+    - [PakMenuEntries](PakMenuEntries): 1 type, 0 functions
+    - [Profile](Profile): 0 types, 35 functions
+    - [Prompt](Prompt): 0 types, 3 functions
+    - [SaveSnapshot](SaveSnapshot): 3 types, 0 functions
+    - [Snapshot](Snapshot): 1 type, 34 functions
+    - [SnapshotPayload](SnapshotPayload): 3 types, 0 functions
+    - [Status](Status): 1 type, 2 functions
+    - [Timer](Timer): 0 types, 52 functions
+- Multi
+  - [Initial](Initial): 8 types, 18 functions
+  - [Item](Item): 0 types, 5 functions
+  - [PlayerSlots](PlayerSlots): 2 types, 0 functions
+  - [Setup](Setup): 0 types, 9 functions
+  - [SetupSetupnamespinner](SetupSetupnamespinner): 7 types, 0 functions
+  - [Variable](Variable): 0 types, 2 functions
+- Ovlgame
+  - [Confirming](Confirming): 0 types, 4 functions
+  - [ConfirmingController](ConfirmingController): 2 types, 0 functions
+  - [Dynlight](Dynlight): 0 types, 1 function
+  - [MenuControllerSelectionView](MenuControllerSelectionView): 1 type, 0 functions
+  - [MenuHandlesessionoptionpage](MenuHandlesessionoptionpage): 1 type, 0 functions
+  - [OvlgameInitializedynamiclightpool](OvlgameInitializedynamiclightpool): 1 type, 0 functions
+  - [OvlgameInitializeplayerpool](OvlgameInitializeplayerpool): 3 types, 0 functions
+  - [OvlgamePlayer](OvlgamePlayer): 2 types, 15 functions
+  - [RenderBufferResources](RenderBufferResources): 1 type, 0 functions
+  - [OvlgameScene](OvlgameScene): 2 types, 24 functions
+  - [SceneDispatchandrecyclequeuedtriggers](SceneDispatchandrecyclequeuedtriggers): 6 types, 1 function
+- Pakinterfacescreen
+  - [Ovl1J](Ovl1J): 1 type, 0 functions
+- Pickup
+  - [PickupApplyspecialpickupSymbols](PickupApplyspecialpickupSymbols): 1 type, 0 functions
+  - [PickupDefinitions](PickupDefinitions): 6 types, 0 functions
+  - [PickupTrailingText](PickupTrailingText): 2 types, 0 functions
+- Placeplayerlight
+  - [Placeplayerlight](Placeplayerlight): 1 type, 0 functions
+- Render
+  - [AnimationFrameAndRibbonViews](AnimationFrameAndRibbonViews): 2 types, 0 functions
+  - [MaterialColorAndFogViews](MaterialColorAndFogViews): 4 types, 0 functions
+  - [MaterialRecords](MaterialRecords): 1 type, 0 functions
+  - [RenderMovingai](RenderMovingai): 7 types, 0 functions
+  - [ParticleSpawninterpolatedtrail](ParticleSpawninterpolatedtrail): 2 types, 0 functions
+  - [PlayerControllerResetViews](PlayerControllerResetViews): 6 types, 0 functions
+  - [Rangenode](Rangenode): 10 types, 0 functions
+  - [ResidentTextureMenuViews](ResidentTextureMenuViews): 6 types, 0 functions
+  - [SequencePromptStateViews](SequencePromptStateViews): 3 types, 0 functions
+  - [SharedReactioninteraction](SharedReactioninteraction): 1 type, 0 functions
+  - [WeaponInitializechargeandstartupcuesData](WeaponInitializechargeandstartupcuesData): 11 types, 0 functions
+- Resmgr
+  - [ResmgrStringMemory](ResmgrStringMemory): 1 type, 0 functions
+- Scene
+  - [SceneUpdateanddrawworld](SceneUpdateanddrawworld): 7 types, 0 functions
+  - [Sceneprimaryactors](Sceneprimaryactors): 1 type, 0 functions
+  - [SimpleInstanceRecord](SimpleInstanceRecord): 1 type, 0 functions
+- Sched
+  - [SkyPostscreenmessage](SkyPostscreenmessage): 7 types, 0 functions
+- Sound
+  - [PlayerMovementScalarView](PlayerMovementScalarView): 1 type, 0 functions
+- System
+  - [ContactEffect](ContactEffect): 1 type, 0 functions
+  - [EngineDataSource](EngineDataSource): 9 types, 0 functions
+  - [Polytrak2DecodescalarsamplesData](Polytrak2DecodescalarsamplesData): 10 types, 0 functions
+  - [TimedEffectAndItemMenuViews](TimedEffectAndItemMenuViews): 2 types, 0 functions
+- Texture
+  - [ArchiveImageRecords](ArchiveImageRecords): 2 types, 0 functions
+  - [CacheRecycleloadrequest](CacheRecycleloadrequest): 3 types, 0 functions
+  - [CartridgeDmaAndAudioTimingViews](CartridgeDmaAndAudioTimingViews): 6 types, 0 functions
+  - [TextloadLoadtextureframe](TextloadLoadtextureframe): 1 type, 0 functions
+- Track
+  - [TrackDrawtrackoverlay](TrackDrawtrackoverlay): 1 type, 0 functions
+- Ui
+  - [UiN64Eng](UiN64Eng): 0 types, 3 functions
+  - [Smos](Smos): 0 types, 3 functions
+  - [SmosScreenEvents](SmosScreenEvents): 0 types, 2 functions
+  - [Smp](Smp): 0 types, 2 functions
+  - Quag
+    - [EsMem](EsMem): 0 types, 9 functions
+    - [UiQuagN64Eng](UiQuagN64Eng): 1 type, 21 functions
+  - Smos
+    - [UiSmosMenu](UiSmosMenu): 0 types, 24 functions
+    - [SmSMngr](SmSMngr): 1 type, 16 functions
+    - [SmXlate](SmXlate): 1 type, 1 function
+    - [UiSmosStream](UiSmosStream): 0 types, 6 functions
+    - Controller
+      - [MathControllerEvents](MathControllerEvents): 0 types, 13 functions
+  - Tsmos
+    - [Initfrontendmenus](Initfrontendmenus): 0 types, 1 function
+    - [PakinterfaceUpdatestartgroup](PakinterfaceUpdatestartgroup): 0 types, 1 function
+    - [Screens](Screens): 1 type, 55 functions
+    - [Tsmos](Tsmos): 1 type, 2 functions
+    - [TsmosActivatecontrollerstate](TsmosActivatecontrollerstate): 0 types, 6 functions
+    - [TsmosInitializeeuropeanfrontend](TsmosInitializeeuropeanfrontend): 0 types, 1 function
+    - [TsmosScalewidgettree](TsmosScalewidgettree): 0 types, 2 functions
+    - [TsmosSetidletimer](TsmosSetidletimer): 0 types, 1 function
+    - [TsmosSettimerstate](TsmosSettimerstate): 0 types, 1 function
+    - [TsmosUpdatefrontend](TsmosUpdatefrontend): 0 types, 2 functions
+    - Screens
+      - [MatchReason](MatchReason): 0 types, 12 functions
+      - [Pakinterfacescreen](Pakinterfacescreen): 18 types, 5 functions
+      - [Scenariosetupscreen](Scenariosetupscreen): 3 types, 48 functions
+    - Smp
+      - [Linked](Linked): 0 types, 9 functions
+      - [SmpButton](SmpButton): 0 types, 21 functions
+      - [SmpFade](SmpFade): 0 types, 3 functions
+      - [SmpFlicker](SmpFlicker): 0 types, 11 functions
+      - [SmpFrameanim](SmpFrameanim): 0 types, 15 functions
+      - [SmpList](SmpList): 0 types, 7 functions
+      - [SmpOverlay](SmpOverlay): 0 types, 21 functions
+      - [SmpSlider](SmpSlider): 0 types, 17 functions
+  - XFiles
+    - [XMath](XMath): 3 types, 109 functions
+    - [XPlus](XPlus): 0 types, 36 functions
+    - [XStdio](XStdio): 0 types, 36 functions
+- WeaponStateTables
+  - [WeaponStateTables](WeaponStateTables): 3 types, 0 functions
+- Weapons
+  - [AimTypes](AimTypes): 7 types, 0 functions
+  - [PlayerInventory](PlayerInventory): 2 types, 0 functions
+  - [WeaponChargeLatch](WeaponChargeLatch): 2 types, 0 functions
+  - [WeaponModeOrigin](WeaponModeOrigin): 2 types, 0 functions
+  - [WeaponSwitchActions](WeaponSwitchActions): 5 types, 0 functions
+- World
+  - [ActorMotionEvent](ActorMotionEvent): 1 type, 0 functions
+  - [CollisionRecords](CollisionRecords): 2 types, 0 functions
+
+### Findings
+
+- [Index](Index)
+- [PointerWidthHazards](PointerWidthHazards)
+- [PointerWidthHazardsDetached](PointerWidthHazardsDetached)
+- [PointerWidthHazardsNarrowingOne](PointerWidthHazardsNarrowingOne)
+- [PointerWidthHazardsNarrowingThree](PointerWidthHazardsNarrowingThree)
+- [PointerWidthHazardsNarrowingTwo](PointerWidthHazardsNarrowingTwo)
+- [PointerWidthHazardsOverlaysFive](PointerWidthHazardsOverlaysFive)
+- [PointerWidthHazardsOverlaysFour](PointerWidthHazardsOverlaysFour)
+- [PointerWidthHazardsOverlaysOne](PointerWidthHazardsOverlaysOne)
+- [PointerWidthHazardsOverlaysThree](PointerWidthHazardsOverlaysThree)
+- [PointerWidthHazardsOverlaysTwo](PointerWidthHazardsOverlaysTwo)
+- [PointerWidthHazardsStrides](PointerWidthHazardsStrides)
+<!-- cakeunbake:modules:end -->
