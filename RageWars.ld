@@ -92518,31 +92518,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B460 0x0045D460 (INFO) : AT(0x14B460) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_quagEngineInitialBounds) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineInitialBounds);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_quagEngineSourcePathString) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineSourcePathString);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_quagEngineAssertLeftText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertLeftText);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_quagEngineAssertTopText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertTopText);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_quagEngineAssertLeftRightText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertLeftRightText);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_quagEngineAssertTopBottomText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertTopBottomText);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_quagEngineFixedPointScale) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineFixedPointScale);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyViewportChecks .rdata.g_earlyViewportChecks);
     }
     .debug_symbols_and_assets_earlier_14B460.bss ADDR(.debug_symbols_and_assets_earlier_14B460) + SIZEOF(.debug_symbols_and_assets_earlier_14B460) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92554,26 +92534,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B4DC 0x0045D4DC (INFO) : AT(0x14B4DC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_quagEngineCellSize) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.data.g_quagEngineCellSize);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_quagEngineWidthLabel) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.data.g_quagEngineWidthLabel);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyBottomWidthLabels .rdata.g_earlyBottomWidthLabels);
     }
     .debug_symbols_and_assets_earlier_14B4DC.bss ADDR(.debug_symbols_and_assets_earlier_14B4DC) + SIZEOF(.debug_symbols_and_assets_earlier_14B4DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B4E8 0x0045D4E8 (INFO) : AT(0x14B4E8) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_text_height.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyHeightLabel .rdata.g_earlyHeightLabel);
     }
     .debug_symbols_and_assets_earlier_14B4E8.bss ADDR(.debug_symbols_and_assets_earlier_14B4E8) + SIZEOF(.debug_symbols_and_assets_earlier_14B4E8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_text_height.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92585,32 +92560,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B4F0 0x0045D4F0 (INFO) : AT(0x14B4F0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_tsmosSourcePath) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosSourcePath);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_tsmosAssertTextNotInitialized) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosAssertTextNotInitialized);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_tsmosCreditsDataExportPath) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosCreditsDataExportPath);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_tsmosAssertTextInitialized) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosAssertTextInitialized);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyTsmosChecks .rdata.g_earlyTsmosChecks);
     }
     .debug_symbols_and_assets_earlier_14B4F0.bss ADDR(.debug_symbols_and_assets_earlier_14B4F0) + SIZEOF(.debug_symbols_and_assets_earlier_14B4F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B578 0x0045D578 (INFO) : AT(0x14B578) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_floats.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyFovScales .rdata.g_earlyFovScales);
     }
     .debug_symbols_and_assets_earlier_14B578.bss ADDR(.debug_symbols_and_assets_earlier_14B578) + SIZEOF(.debug_symbols_and_assets_earlier_14B578) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92622,11 +92586,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B590 0x0045D590 (INFO) : AT(0x14B590) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_doubles.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyFovCheckFragment .rdata.g_earlyFovCheckFragment);
     }
     .debug_symbols_and_assets_earlier_14B590.bss ADDR(.debug_symbols_and_assets_earlier_14B590) + SIZEOF(.debug_symbols_and_assets_earlier_14B590) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_doubles.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92680,11 +92644,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B698 0x0045D698 (INFO) : AT(0x14B698) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_text_tail.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyPickupTextEnd .rdata.g_earlyPickupTextEnd);
     }
     .debug_symbols_and_assets_earlier_14B698.bss ADDR(.debug_symbols_and_assets_earlier_14B698) + SIZEOF(.debug_symbols_and_assets_earlier_14B698) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_text_tail.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -99147,31 +99111,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156460 0x0045D460 (INFO) : AT(0x156460) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_quagEngineInitialBounds) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineInitialBounds);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_quagEngineSourcePathString) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineSourcePathString);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_quagEngineAssertLeftText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertLeftText);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_quagEngineAssertTopText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertTopText);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_quagEngineAssertLeftRightText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertLeftRightText);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_quagEngineAssertTopBottomText) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineAssertTopBottomText);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_quagEngineFixedPointScale) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.data.g_quagEngineFixedPointScale);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyViewportChecks .rdata.g_earlyViewportChecks);
     }
     .debug_symbols_earlier_156460.bss ADDR(.debug_symbols_earlier_156460) + SIZEOF(.debug_symbols_earlier_156460) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_engine_bounds_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99193,11 +99137,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1564D4 0x0045D4D4 (INFO) : AT(0x1564D4) SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_text_letters_tr.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyTopRightLabels .rdata.g_earlyTopRightLabels);
     }
     .debug_symbols_earlier_1564D4.bss ADDR(.debug_symbols_earlier_1564D4) + SIZEOF(.debug_symbols_earlier_1564D4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_text_letters_tr.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99209,57 +99153,41 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1564DC 0x0045D4DC (INFO) : AT(0x1564DC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_quagEngineCellSize) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.data.g_quagEngineCellSize);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_quagEngineWidthLabel) ? ALIGN(8) : .;
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.data.g_quagEngineWidthLabel);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyBottomWidthLabels .rdata.g_earlyBottomWidthLabels);
     }
     .debug_symbols_earlier_1564DC.bss ADDR(.debug_symbols_earlier_1564DC) + SIZEOF(.debug_symbols_earlier_1564DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Quag/quag_engine_cell_size_and_labels.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1564E8 0x0045D4E8 (INFO) : AT(0x1564E8) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_text_height.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyHeightLabel .rdata.g_earlyHeightLabel);
     }
     .debug_symbols_earlier_1564E8.bss ADDR(.debug_symbols_earlier_1564E8) + SIZEOF(.debug_symbols_earlier_1564E8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_text_height.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1564F0 0x0045D4F0 (INFO) : AT(0x1564F0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_tsmosSourcePath) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosSourcePath);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_tsmosAssertTextNotInitialized) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosAssertTextNotInitialized);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_tsmosCreditsDataExportPath) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosCreditsDataExportPath);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_tsmosAssertTextInitialized) ? ALIGN(8) : .;
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.data.g_tsmosAssertTextInitialized);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyTsmosChecks .rdata.g_earlyTsmosChecks);
     }
     .debug_symbols_earlier_1564F0.bss ADDR(.debug_symbols_earlier_1564F0) + SIZEOF(.debug_symbols_earlier_1564F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/tsmos_source_path_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156578 0x0045D578 (INFO) : AT(0x156578) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_floats.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyFovScales .rdata.g_earlyFovScales);
     }
     .debug_symbols_earlier_156578.bss ADDR(.debug_symbols_earlier_156578) + SIZEOF(.debug_symbols_earlier_156578) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -99271,11 +99199,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156590 0x0045D590 (INFO) : AT(0x156590) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_doubles.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyFovCheckFragment .rdata.g_earlyFovCheckFragment);
     }
     .debug_symbols_earlier_156590.bss ADDR(.debug_symbols_earlier_156590) + SIZEOF(.debug_symbols_earlier_156590) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_packed_doubles.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -99323,21 +99251,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156694 0x0045D694 (INFO) : AT(0x156694) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_format_integer_space_e.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyNumberFormat .rdata.g_earlyNumberFormat);
     }
     .debug_symbols_earlier_156694.bss ADDR(.debug_symbols_earlier_156694) + SIZEOF(.debug_symbols_earlier_156694) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_format_integer_space_e.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156698 0x0045D698 (INFO) : AT(0x156698) SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_text_tail.c.o(.data);
+        Source/Ui/early_viewport.c.o(.rodata.g_earlyPickupTextEnd .rdata.g_earlyPickupTextEnd);
     }
     .debug_symbols_earlier_156698.bss ADDR(.debug_symbols_earlier_156698) + SIZEOF(.debug_symbols_earlier_156698) (INFO) : SUBALIGN(1)
     {
-        Leftover/Ui/Tsmos/Smp/hud_number_text_tail.c.o(.bss .sbss COMMON);
+        Source/Ui/early_viewport.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
