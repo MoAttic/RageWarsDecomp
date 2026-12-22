@@ -4,9 +4,9 @@
 
 /* Sets one heap usage stat {current, lowest, highest}: current = value clamped to +-1e8, then widens the range. */
 #define FRAMEHEAP_SET_STAT(stat, value) (stat)[0] = (value); if ((stat)[0] < -100000000.0f) (stat)[0] = -100000000.0f; if ((stat)[0] > 100000000.0f) (stat)[0] = 100000000.0f; if ((stat)[0] < (stat)[1]) (stat)[1] = (stat)[0]; if ((stat)[2] < (stat)[0]) (stat)[2] = (stat)[0];
-/* Points the frame heap at buffer g_frameHeapBuffers[g_frameHeapBufferIndex]: low end = base, high end = base + size, mark stack
- * [0] = base at depth 0; free space = size, low and high usage = 0. Called after the buffers are allocated and on
- * each buffer swap. */
+/**
+ * Points the frame heap at the current buffer, with the low cursor at its start and the high cursor at its end, and resets the mark depth and usage statistics.
+ */
 void ESmem_ResetFrameHeap(void) {
     f32 size;
     size = (f32)g_frameHeapBufferBytes;
@@ -19,6 +19,11 @@ void ESmem_ResetFrameHeap(void) {
     FRAMEHEAP_SET_STAT(g_frameHeapHighUsageStats, 0.0f);
 }
 
+/**
+ * Takes a block from the low end of the frame heap, rounded up to 8 bytes, and updates the clamped usage and free byte statistics.
+ * @param byteCount number of bytes wanted.
+ * @return the address of the block.
+ */
 s32 ESmem_AllocateFrameHeapLow(s32 byteCount) {
     s32 amount;
     s32 result;
@@ -59,6 +64,9 @@ s32 ESmem_AllocateFrameHeapLow(s32 byteCount) {
     return result;
 }
 
+/**
+ * Pops the last low end mark, moving the low cursor back to it and returning the released bytes to the usage and free byte statistics.
+ */
 void ESmem_RestoreFrameHeapMark(void) {
     s32 index;
     s32 value;
@@ -100,6 +108,11 @@ void ESmem_RestoreFrameHeapMark(void) {
     }
 }
 
+/**
+ * Takes a block from the high end of the frame heap, rounded up to 8 bytes, and updates the clamped usage and free byte statistics.
+ * @param byteCount number of bytes wanted.
+ * @return the address of the block.
+ */
 s32 ESmem_AllocateFrameHeapHigh(s32 byteCount) {
     s32 amount;
     s32 result;
@@ -137,6 +150,10 @@ s32 ESmem_AllocateFrameHeapHigh(s32 byteCount) {
     return result;
 }
 
+/**
+ * Allocates the two frame heap buffers of the given size rounded up to 8 bytes and resets the heap on the first one.
+ * @param heapBytes size of each buffer in bytes.
+ */
 void ESmem_InitializeFrameHeaps(s32 heapBytes) {
     s32 size;
 
@@ -149,6 +166,9 @@ void ESmem_InitializeFrameHeaps(s32 heapBytes) {
     g_frameHeapsAllocated = 1;
 }
 
+/**
+ * Frees the two frame heap buffers when they are allocated.
+ */
 void ESmem_FreeFrameHeaps(void) {
     if (g_frameHeapsAllocated != 0) {
         Cache_FreeMemory(g_frameHeapBuffers[0]);
@@ -159,12 +179,18 @@ void ESmem_FreeFrameHeaps(void) {
     }
 }
 
+/**
+ * Switches to the other frame heap buffer and resets it.
+ */
 void ESmem_SwapFrameHeap(void) {
     void ESmem_ResetFrameHeap(void);
     g_frameHeapBufferIndex = 1 - g_frameHeapBufferIndex;
     ESmem_ResetFrameHeap();
 }
 
+/**
+ * Pushes the current low cursor as a new mark.
+ */
 void ESmem_PushFrameHeapMark(void) {
     g_frameHeapLowMarks[++g_frameHeapMarkDepth] = g_frameHeapLowCursor;
 }
