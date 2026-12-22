@@ -91,28 +91,39 @@ unsigned int g_frontendApplyModeChoiceRecord[31] = {
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-#if defined(VERSION_US)
-ResidentEventHandlerEntry g_frontendApplyModeChoiceEventHandlers[1] = {
-    { 3592, 3, (ResidentEventHandler)(void *)&addrLow_Frontend_UpdatePlayModeMenu_FrontendApplymodechoiceData }
-};
-#endif
-#if defined(VERSION_US_REV1)
-ResidentEventHandlerEntry g_frontendApplyModeChoiceEventHandlers[1] = {
-    { 3592, 3, (ResidentEventHandler)(void *)&addrLow_Frontend_UpdatePlayModeMenu_FrontendApplymodechoiceData }
-};
-#endif
-#endif
+#include "Common/packed_callback.h"
+#include "Common/packed_callback_symbols.h"
 
+/* The eight links select the CTF, TBL, BL and FT label slots in mirrored order. */
+extern char *g_playModeAbbreviationSlots[4];
+enum { PLAY_MODE_CTF, PLAY_MODE_TBL, PLAY_MODE_BL, PLAY_MODE_FT };
+struct {
+    ResidentEventHandlerEntry handlers[7];
+    u32 retained[2];
+    char **labels[8];
+} g_frontendApplyModeChoiceRecord = {
+    {
+        { 3592, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_UpdatePlayModeMenu) },
+        { 3590, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_InitPlayModeMenu) },
+        { 3587, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_DestroyPlayModeMenu) },
+        { 2, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_ConsumePlayModeEvent) },
+        { 1, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_ApplyModeChoice) },
+        { 10, 3, (ResidentEventHandler)(void *)PACKED_CALLBACK_LOW(Frontend_HandlePlayModeShortcut) },
+        { 0, 0, (ResidentEventHandler)0 }
+    },
 #if defined(VERSION_US)
-unsigned int g_frontendApplyModeChoiceEventHandlerRecords[28] = {
-    0x00000E06, 0x00000003, 0x00423C20, 0x00000E03, 0x00000003, 0x0042436C, 0x00000002, 0x00000003,
-    0x00424508, 0x00000001, 0x00000003, 0x00424128, 0x0000000A, 0x00000003, 0x004244B4, 0x00000000,
-    0x00000000, 0x00000000, 0x00660000, 0x00040000, (unsigned int)&g_playerSettingsSlotNumberFormat + 0x4,
-    (unsigned int)&g_playerSettingsSlotNumberFormat + 0x10, (unsigned int)&g_playerSettingsSlotNumberFormat + 0xC,
-    (unsigned int)&g_playerSettingsSlotNumberFormat + 0x8,
-    (unsigned int)&g_playerSettingsSlotNumberFormat + 0xC, (unsigned int)&g_playerSettingsSlotNumberFormat + 0x8,
-    (unsigned int)&g_playerSettingsSlotNumberFormat + 0x10, (unsigned int)&g_playerSettingsSlotNumberFormat + 0x4,
+    { 0x00660000, 0x00040000 },
+#elif defined(VERSION_US_REV1)
+    { 3587, 32 },
+#endif
+    {
+        &g_playModeAbbreviationSlots[PLAY_MODE_CTF], &g_playModeAbbreviationSlots[PLAY_MODE_FT],
+        &g_playModeAbbreviationSlots[PLAY_MODE_BL], &g_playModeAbbreviationSlots[PLAY_MODE_TBL],
+        &g_playModeAbbreviationSlots[PLAY_MODE_BL], &g_playModeAbbreviationSlots[PLAY_MODE_TBL],
+        &g_playModeAbbreviationSlots[PLAY_MODE_FT], &g_playModeAbbreviationSlots[PLAY_MODE_CTF]
+    }
 };
+typedef char g_frontendApplyModeChoiceRecordSizeCheck[(sizeof(g_frontendApplyModeChoiceRecord) == 124) ? 1 : -1];
 #endif
 
 /* RESULTS_REFRESHTRIALCATALOGUEWIDGETS_DATA.CPP */
