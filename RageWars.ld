@@ -93141,23 +93141,23 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_insthdrStrMplacProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrMplacProjectsDmN64Source);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrMplacProjectsDmN64Source .rdata.g_insthdrStrMplacProjectsDmN64Source);
         . = MAX(., 0x3C);
         . = DEFINED(__align8_g_insthdrStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthis);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthis .rdata.g_insthdrStrPthis);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_insthdrStrPthisMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMPi);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMPi .rdata.g_insthdrStrPthisMPi);
         . = MAX(., 0x50);
         . = DEFINED(__align8_g_insthdrStrPthisMTypeITypes) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMTypeITypes);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMTypeITypes .rdata.g_insthdrStrPthisMTypeITypes);
         . = MAX(., 0x68);
         . = DEFINED(__align8_g_insthdrStrPthisMTypeIAnimated) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMTypeIAnimated);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMTypeIAnimated .rdata.g_insthdrStrPthisMTypeIAnimated);
     }
     .debug_symbols_and_assets_earlier_14800C.bss ADDR(.debug_symbols_and_assets_earlier_14800C) + SIZEOF(.debug_symbols_and_assets_earlier_14800C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93176,15 +93176,15 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1480B4 0x0045A0B4 (INFO) : AT(0x1480B4) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_insthdrStrPplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.data.g_insthdrStrPplayer);
+        . = DEFINED(__align8_g_insthdrTextPplayer) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPplayer .rdata.g_insthdrTextPplayer);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_g_insthdrWords_eu_1530BC) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.data.g_insthdrWords_eu_1530BC);
+        . = DEFINED(__align8_g_insthdrPlayerTextAndWords) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrPlayerTextAndWords .rdata.g_insthdrPlayerTextAndWords);
     }
     .debug_symbols_and_assets_earlier_1480B4.bss ADDR(.debug_symbols_and_assets_earlier_1480B4) + SIZEOF(.debug_symbols_and_assets_earlier_1480B4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93202,11 +93202,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1480F4 0x0045A0F4 (INFO) : AT(0x1480F4) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrZeroWordFirst .rdata.g_insthdrZeroWordFirst);
     }
     .debug_symbols_and_assets_earlier_1480F4.bss ADDR(.debug_symbols_and_assets_earlier_1480F4) + SIZEOF(.debug_symbols_and_assets_earlier_1480F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93224,11 +93224,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148134 0x0045A134 (INFO) : AT(0x148134) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrZeroWordSecond .rdata.g_insthdrZeroWordSecond);
     }
     .debug_symbols_and_assets_earlier_148134.bss ADDR(.debug_symbols_and_assets_earlier_148134) + SIZEOF(.debug_symbols_and_assets_earlier_148134) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93247,8 +93247,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_148164 0x0045A164 (INFO) : AT(0x148164) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_148164) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_148164);
+        . = DEFINED(__align8_g_insthdrThreeFloatsFirst) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrThreeFloatsFirst .rdata.g_insthdrThreeFloatsFirst);
     }
     .debug_symbols_and_assets_earlier_148164.bss ADDR(.debug_symbols_and_assets_earlier_148164) + SIZEOF(.debug_symbols_and_assets_earlier_148164) (INFO) : SUBALIGN(1)
     {
@@ -93271,8 +93271,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1481AC 0x0045A1AC (INFO) : AT(0x1481AC) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1481AC) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1481AC);
+        . = DEFINED(__align8_g_insthdrThreeFloatsSecond) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrThreeFloatsSecond .rdata.g_insthdrThreeFloatsSecond);
     }
     .debug_symbols_and_assets_earlier_1481AC.bss ADDR(.debug_symbols_and_assets_earlier_1481AC) + SIZEOF(.debug_symbols_and_assets_earlier_1481AC) (INFO) : SUBALIGN(1)
     {
@@ -93295,27 +93295,27 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1481F4 0x0045A1F4 (INFO) : AT(0x1481F4) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_insthdrFloats_eu_1531F4) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrFloats_eu_1531F4);
+        . = DEFINED(__align8_g_insthdrAssertTextAndFloats) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrAssertTextAndFloats .rdata.g_insthdrAssertTextAndFloats);
         . = MAX(., 0x80);
-        . = DEFINED(__align8_g_insthdrStrPvoutpos) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPvoutpos);
+        . = DEFINED(__align8_g_insthdrTextPvoutpos) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPvoutpos .rdata.g_insthdrTextPvoutpos);
         . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_insthdrStrPpoutregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPpoutregion);
+        . = DEFINED(__align8_g_insthdrTextPpoutregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPpoutregion .rdata.g_insthdrTextPpoutregion);
         . = MAX(., 0x98);
-        . = DEFINED(__align8_g_insthdrStrCiNearregiontestDwflagsCollisionflag) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrCiNearregiontestDwflagsCollisionflag);
+        . = DEFINED(__align8_g_insthdrTextCiNearregiontestDwflagsCollisionflag) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextCiNearregiontestDwflagsCollisionflag .rdata.g_insthdrTextCiNearregiontestDwflagsCollisionflag);
         . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_insthdrStrPthisMPcurrentregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPthisMPcurrentregion);
+        . = DEFINED(__align8_g_insthdrTextPthisMPcurrentregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPthisMPcurrentregion .rdata.g_insthdrTextPthisMPcurrentregion);
         . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_insthdrStrCgameregionIscliffPthisMPcurrentregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrCgameregionIscliffPthisMPcurrentregion);
+        . = DEFINED(__align8_g_insthdrTextCgameregionIscliffPthisMPcurrentregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextCgameregionIscliffPthisMPcurrentregion .rdata.g_insthdrTextCgameregionIscliffPthisMPcurrentregion);
     }
     .debug_symbols_and_assets_earlier_1481F4.bss ADDR(.debug_symbols_and_assets_earlier_1481F4) + SIZEOF(.debug_symbols_and_assets_earlier_1481F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104567,23 +104567,23 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_insthdrStrMplacProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrMplacProjectsDmN64Source);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrMplacProjectsDmN64Source .rdata.g_insthdrStrMplacProjectsDmN64Source);
         . = MAX(., 0x3C);
         . = DEFINED(__align8_g_insthdrStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthis);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthis .rdata.g_insthdrStrPthis);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_insthdrStrPthisMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMPi);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMPi .rdata.g_insthdrStrPthisMPi);
         . = MAX(., 0x50);
         . = DEFINED(__align8_g_insthdrStrPthisMTypeITypes) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMTypeITypes);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMTypeITypes .rdata.g_insthdrStrPthisMTypeITypes);
         . = MAX(., 0x68);
         . = DEFINED(__align8_g_insthdrStrPthisMTypeIAnimated) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.data.g_insthdrStrPthisMTypeIAnimated);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrStrPthisMTypeIAnimated .rdata.g_insthdrStrPthisMTypeIAnimated);
     }
     .debug_symbols_earlier_15300C.bss ADDR(.debug_symbols_earlier_15300C) + SIZEOF(.debug_symbols_earlier_15300C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_15300c.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104602,15 +104602,15 @@ SECTIONS
     .debug_symbols_earlier_1530B4 0x0045A0B4 (INFO) : AT(0x1530B4) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_insthdrStrPplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.data.g_insthdrStrPplayer);
+        . = DEFINED(__align8_g_insthdrTextPplayer) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPplayer .rdata.g_insthdrTextPplayer);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_g_insthdrWords_eu_1530BC) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.data.g_insthdrWords_eu_1530BC);
+        . = DEFINED(__align8_g_insthdrPlayerTextAndWords) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrPlayerTextAndWords .rdata.g_insthdrPlayerTextAndWords);
     }
     .debug_symbols_earlier_1530B4.bss ADDR(.debug_symbols_earlier_1530B4) + SIZEOF(.debug_symbols_earlier_1530B4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530b4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104634,11 +104634,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1530F4 0x0045A0F4 (INFO) : AT(0x1530F4) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrZeroWordFirst .rdata.g_insthdrZeroWordFirst);
     }
     .debug_symbols_earlier_1530F4.bss ADDR(.debug_symbols_earlier_1530F4) + SIZEOF(.debug_symbols_earlier_1530F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1530f4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104656,11 +104656,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153134 0x0045A134 (INFO) : AT(0x153134) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrZeroWordSecond .rdata.g_insthdrZeroWordSecond);
     }
     .debug_symbols_earlier_153134.bss ADDR(.debug_symbols_earlier_153134) + SIZEOF(.debug_symbols_earlier_153134) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153134.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104678,11 +104678,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153164 0x0045A164 (INFO) : AT(0x153164) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153164.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrThreeFloatsFirst .rdata.g_insthdrThreeFloatsFirst);
     }
     .debug_symbols_earlier_153164.bss ADDR(.debug_symbols_earlier_153164) + SIZEOF(.debug_symbols_earlier_153164) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_153164.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104700,11 +104700,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1531AC 0x0045A1AC (INFO) : AT(0x1531AC) SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1531ac.c.o(.data);
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrThreeFloatsSecond .rdata.g_insthdrThreeFloatsSecond);
     }
     .debug_symbols_earlier_1531AC.bss ADDR(.debug_symbols_earlier_1531AC) + SIZEOF(.debug_symbols_earlier_1531AC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1531ac.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104723,27 +104723,27 @@ SECTIONS
     .debug_symbols_earlier_1531F4 0x0045A1F4 (INFO) : AT(0x1531F4) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_insthdrFloats_eu_1531F4) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrFloats_eu_1531F4);
+        . = DEFINED(__align8_g_insthdrAssertTextAndFloats) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrAssertTextAndFloats .rdata.g_insthdrAssertTextAndFloats);
         . = MAX(., 0x80);
-        . = DEFINED(__align8_g_insthdrStrPvoutpos) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPvoutpos);
+        . = DEFINED(__align8_g_insthdrTextPvoutpos) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPvoutpos .rdata.g_insthdrTextPvoutpos);
         . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_insthdrStrPpoutregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPpoutregion);
+        . = DEFINED(__align8_g_insthdrTextPpoutregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPpoutregion .rdata.g_insthdrTextPpoutregion);
         . = MAX(., 0x98);
-        . = DEFINED(__align8_g_insthdrStrCiNearregiontestDwflagsCollisionflag) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrCiNearregiontestDwflagsCollisionflag);
+        . = DEFINED(__align8_g_insthdrTextCiNearregiontestDwflagsCollisionflag) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextCiNearregiontestDwflagsCollisionflag .rdata.g_insthdrTextCiNearregiontestDwflagsCollisionflag);
         . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_insthdrStrPthisMPcurrentregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrPthisMPcurrentregion);
+        . = DEFINED(__align8_g_insthdrTextPthisMPcurrentregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextPthisMPcurrentregion .rdata.g_insthdrTextPthisMPcurrentregion);
         . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_insthdrStrCgameregionIscliffPthisMPcurrentregion) ? ALIGN(8) : .;
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.data.g_insthdrStrCgameregionIscliffPthisMPcurrentregion);
+        . = DEFINED(__align8_g_insthdrTextCgameregionIscliffPthisMPcurrentregion) ? ALIGN(8) : .;
+        Source/Engine/Instance/insthdr_literals.c.o(.rodata.g_insthdrTextCgameregionIscliffPthisMPcurrentregion .rdata.g_insthdrTextCgameregionIscliffPthisMPcurrentregion);
     }
     .debug_symbols_earlier_1531F4.bss ADDR(.debug_symbols_earlier_1531F4) + SIZEOF(.debug_symbols_earlier_1531F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Instance/insthdr_eu_1531f4.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/insthdr_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
