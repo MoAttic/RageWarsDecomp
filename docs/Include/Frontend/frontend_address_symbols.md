@@ -8,6 +8,14 @@ Source: `Include/Frontend/frontend_address_symbols.h`
 
 ## Data
 
+### struct RewardBudgetRow
+
+```c
+struct RewardBudgetRow
+```
+
+Score thresholds for one rank, indexed by the number of active entries minus one.
+
 ### struct EncodedCheatText
 
 ```c

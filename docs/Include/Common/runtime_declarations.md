@@ -8,6 +8,14 @@ Source: `Include/Common/runtime_declarations.h`
 
 ## Data
 
+### struct PackedGameOptions
+
+```c
+struct PackedGameOptions
+```
+
+The big endian option value is followed by its saturated HUD sprite mode.
+
 ### struct ALDelayAudioSetEffectParameter
 
 ```c

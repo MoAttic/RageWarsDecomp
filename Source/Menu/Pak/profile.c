@@ -503,9 +503,6 @@ s32 Pak_SelectOperationDescription(struct PakActionLabelView *field) {
 }
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-#if defined(VERSION_US)
-INCLUDE_RODATA("game_data", k_statusUpdateStatusTextJumpTableTrailingZeroWord);
-#endif
 
 s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
     char *text;

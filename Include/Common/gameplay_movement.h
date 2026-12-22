@@ -124,30 +124,10 @@ struct Shared_Voice {
 
 
 
-/* The per-character stride sound halfword has distinct auto symbols in each ROM. */
-#if defined(VERSION_DE)
-extern s16 g_strideSoundHalfwords_de[];
-#elif defined(VERSION_EU)
-extern s16 g_strideSoundHalfwords_eu[];
-#elif defined(VERSION_EU_X)
-extern s16 g_strideSoundHalfwords_eu_x[];
-#elif defined(VERSION_US)
-extern s16 g_strideSoundHalfwords_us[];
-#else
-extern s16 g_strideSoundHalfwords_us_rev1[];
-#endif
+/* Each version links the start of the word table. The sound occupies the low half. */
+extern const s32 k_Ovldat6EncodedWords[];
 static inline s32 strideSound(s32 index) {
-#if defined(VERSION_DE)
-    return (s16)((s32 *)((char *)g_strideSoundHalfwords_de - 2))[index];
-#elif defined(VERSION_EU)
-    return (s16)((s32 *)((char *)g_strideSoundHalfwords_eu - 2))[index];
-#elif defined(VERSION_EU_X)
-    return (s16)((s32 *)((char *)g_strideSoundHalfwords_eu_x - 2))[index];
-#elif defined(VERSION_US)
-    return (s16)((s32 *)((char *)g_strideSoundHalfwords_us - 2))[index];
-#else
-    return (s16)((s32 *)((char *)g_strideSoundHalfwords_us_rev1 - 2))[index];
-#endif
+    return (s16)k_Ovldat6EncodedWords[index];
 }
 
 #include "Common/scene_frame_and_effect_updates.h"

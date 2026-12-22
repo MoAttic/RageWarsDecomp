@@ -1656,7 +1656,18 @@ extern const char g_gameObjectAnimIndexText[];
 extern void *g_pickupNavigationGoalList;
 
 
-extern u16 g_gamePackedOptions;
+/** The big endian option value is followed by its saturated HUD sprite mode. */
+typedef struct PackedGameOptions {
+    union {
+        u16 value;
+        struct {
+            u8 high;
+            u8 low;
+        } bytes;
+    };
+    u8 spriteMode;
+} PackedGameOptions;
+extern PackedGameOptions g_gamePackedOptions;
 extern u8 g_playerHudSpriteMode;
 
 extern char g_actorBehaviorActionConfigs;

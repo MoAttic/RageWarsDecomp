@@ -260,7 +260,7 @@ s32 Join_GetJoinRequestRank(void) {
         return 0;
     }
     for (i = 0; i < 5; i++) {
-        if (g_rewardScoreBudgetRows[i].w[count - 1] >= score) {
+        if (g_rewardScoreBudgets[i].thresholds[count - 1] >= score) {
             rank = i;
             break;
         }
@@ -295,7 +295,7 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     if (count <= 0) {
         budget = 0;
     } else {
-        budget = g_rewardScoreBudgets[level * 5 + last];
+        budget = g_rewardScoreBudgets[level].thresholds[last];
     }
     for (i = 0; i < count; i++) {
         points[i] = 5;
@@ -339,7 +339,6 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
    20 points while the budget covers it; each entry then records mode 4 and its tier (points / 10)
    in g_joinRequestEntries's 0x1C-byte records and draws random tier items from the seventeen per tier in
    g_rewardItemTiers, copying the item's name, until it gets one that exists. */
-#include "Constants/g_rewarditemtiers.h"
 
 void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     s32 points[3];
@@ -362,7 +361,7 @@ void Join_RandomizeJoinRequestEntries(s32 count, s32 level) {
     if (count <= 0) {
         budget = 0;
     } else {
-        budget = g_rewardScoreBudgets[level * 5 + last];
+        budget = g_rewardScoreBudgets[level].thresholds[last];
     }
     for (i = 0; i < count; i++) {
         points[i] = 5;
@@ -453,7 +452,7 @@ s32 Join_GetJoinRankThreshold(s32 column, s32 row) {
     if (column <= 0) {
         return 0;
     }
-    return g_rewardScoreBudgets[row * 5 + previous];
+    return g_rewardScoreBudgets[row].thresholds[previous];
 }
 /* Returns the score of the three entries: 5, 10 or 20 points by kind for each active one, repeating the previous award for other kinds. */
 s32 Join_ScoreJoinRequestEntries(void) {

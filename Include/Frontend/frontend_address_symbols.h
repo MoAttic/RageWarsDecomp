@@ -107,7 +107,11 @@ extern char *g_syraNameLocalized[];
 extern char g_joinCharacterPreviewLabelText[];
 extern struct PlayerJoinRequestEntry g_joinRequestRanks[];
 extern unsigned char g_joinRequestRankBytes[];
-extern struct InstanceHdr g_rewardScoreBudgetRows[] asm("g_rewardScoreBudgets");
+/** Score thresholds for one rank, indexed by the number of active entries minus one. */
+typedef struct RewardBudgetRow {
+    s32 thresholds[5];
+} RewardBudgetRow;
+extern RewardBudgetRow g_rewardScoreBudgets[5];
 extern struct FrontendKeySlotEntry g_frontendKeyUnlockEntries[];
 extern struct CharacterData_t g_frontendKeyEntries[];
 extern struct MatchOptionsScreen *g_matchOptionsScreen;

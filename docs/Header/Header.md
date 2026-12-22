@@ -1900,6 +1900,7 @@ Page: [route_cursor](../Include/Common/route_cursor.md)
 
 Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 
+- [runtime_declarations struct PackedGameOptions](../Include/Common/runtime_declarations.md#struct-packedgameoptions): The big endian option value is followed by its saturated HUD sprite mode.
 - [runtime_declarations struct ALDelayAudioSetEffectParameter](../Include/Common/runtime_declarations.md#struct-aldelayaudioseteffectparameter): No docblock yet.
 - [runtime_declarations struct ALEnvMixer_s](../Include/Common/runtime_declarations.md#struct-alenvmixer_s): No docblock yet.
 - [runtime_declarations struct ALSeqPlayer88](../Include/Common/runtime_declarations.md#struct-alseqplayer88): No docblock yet.
@@ -3202,6 +3203,7 @@ Page: [Include/Frontend/frontend](../Include/Frontend/frontend.md)
 
 Page: [frontend_address_symbols](../Include/Frontend/frontend_address_symbols.md)
 
+- [frontend_address_symbols struct RewardBudgetRow](../Include/Frontend/frontend_address_symbols.md#struct-rewardbudgetrow): Score thresholds for one rank, indexed by the number of active entries minus one.
 - [frontend_address_symbols struct EncodedCheatText](../Include/Frontend/frontend_address_symbols.md#struct-encodedcheattext): No docblock yet.
 - [frontend_address_symbols struct TextEntry](../Include/Frontend/frontend_address_symbols.md#struct-textentry): No docblock yet.
 

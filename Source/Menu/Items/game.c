@@ -573,15 +573,15 @@ s32 Items_FormatPackedGameOption(LayeredText *field) {
 #endif
 
 s32 Items_AdjustPackedGameOption(void *first, void *second) {
-    u16 *option = &g_gamePackedOptions;
+    PackedGameOptions *option = &g_gamePackedOptions;
     u8 limited;
 
-    *option = Menu_AdjustValue(second, *option, 16, 0, 256, 0);
+    option->value = Menu_AdjustValue(second, option->value, 16, 0, 256, 0);
     limited = 0xFF;
-    if (*option < 0xFF) {
-        limited = ((u8 *) option)[1];
+    if (option->value < 0xFF) {
+        limited = option->bytes.low;
     }
-    ((u8 *) option)[2] = limited;
+    option->spriteMode = limited;
     return 0;
 }
 

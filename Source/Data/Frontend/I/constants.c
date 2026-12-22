@@ -1032,12 +1032,12 @@ RewardItemTierPairsUsRev1Layout g_rewardItemTierPairsUsRevision = {
     48,
 };
 
-s32 g_rewardScoreBudgets[25] = {
-    5, 10, 15, 20, 25, 5,
-    15, 20, 30, 35, 10, 20,
-    30, 40, 50, 10, 30, 45,
-    60, 75, 20, 40, 60, 80,
-    100,
+RewardBudgetRow g_rewardScoreBudgets[5] = {
+    { { 5, 10, 15, 20, 25 } },
+    { { 5, 15, 20, 30, 35 } },
+    { { 10, 20, 30, 40, 50 } },
+    { { 10, 30, 45, 60, 75 } },
+    { { 20, 40, 60, 80, 100 } },
 };
 #endif
 

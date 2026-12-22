@@ -1113,8 +1113,8 @@ s32 Pickup_ApplyPowerup(Player *player, PowerupIdEntry *pickup, LevelActor *effe
         break;
     case 7:
         ItemMenu_SetEntry(&player->itemMenu, 1, 0, 2045,
-                       0, 0, 0, (s32)((u8 *)Pickup_ToggleEffectAndFlash - 0x80000000u),
-                       (s32)((u8 *)Pickup_HandleItemUpdate - 0x80000000u));
+                       0, 0, 0, (s32)((u32)Pickup_ToggleEffectAndFlash - K0BASE),
+                       (s32)((u32)Pickup_HandleItemUpdate - K0BASE));
         break;
 
     default: break;
