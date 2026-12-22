@@ -6,7 +6,14 @@
 #include "Scene/cache_allocateresourceat.h"
 
 #if VERSION_US
-/* COMMENT */
+/**
+ * On a type 3 event, acknowledges the press and moves the user's panel to the next state for the screen mode, as the user's current state and key require.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word, low 16 bits the user and high 16 bits the event kind.
+ * @param selectionPressed key code that was pressed.
+ * @return always zero.
+ */
 s32 PAKInterface_OnButtonDebounce(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nUser = playerEntryId & 0xffff;
     s32 i;
@@ -136,7 +143,15 @@ s32 PAKInterface_OnButtonDebounce(s32 unusedWidget, s32 unusedEventId, s32 playe
 #endif
 
 #if VERSION_US
-/* COMMENT */
+/**
+ * Handles the down key for a user by panel state: steps a name character down, scrolls the management list or moves focus to the next enabled user control.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed event value, 1 for a press.
+ * @param fifthArgument repeat amount compared with the joystick threshold.
+ * @return always zero.
+ */
 s32 PAKInterface_OnDown(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifthArgument) {
     s32 nUser = playerEntryId & 0xffff;
     PAKUserWidget *pNode;
@@ -243,7 +258,15 @@ s32 PAKInterface_OnDown(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, 
 #endif
 
 #if VERSION_US
-/* COMMENT */
+/**
+ * Handles the up key for a user by panel state: steps a name character up, scrolls the management list or moves focus to the previous enabled user control.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed event value, 1 for a press.
+ * @param fifthArgument repeat amount compared with the joystick threshold.
+ * @return always zero.
+ */
 s32 PAKInterface_OnUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifthArgument) {
     s32 nUser = playerEntryId & 0xffff;
     PAKUserWidget *pNode;
@@ -350,7 +373,10 @@ s32 PAKInterface_OnUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s3
 #endif
 
 #if VERSION_US
-/* Shows the panel for the user's current state: finds its widget, makes it visible and focuses its control. */
+/**
+ * Shows the panel for the user's current state: finds its widget, fills its texts for the screen mode, makes it visible and focuses its control.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_InitPlayerMode(s32 anUser) {
     PAKUserWidget *pObject;
     PAKListTextItem *pTextObject;
@@ -674,7 +700,10 @@ void PAKInterface_InitPlayerMode(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Runs the per-frame update of all four users' panels: the start group, and the pulsing name-entry character with its auto-repeat. */
+/**
+ * Runs the per-frame update of all four users' panels: the start group, and the pulsing name entry character with its auto repeat or the pulsing list row.
+ * @param anTicks ticks added to each user's busy counter.
+ */
 void PAKInterface_UpdateGroups(s32 anTicks) {
     s32 i;
     s32 nSlot;
@@ -726,7 +755,10 @@ void PAKInterface_UpdateGroups(s32 anTicks) {
 #endif
 
 #if VERSION_US
-/* Marks the user as having pressed start and moves the user's panel on to state 2. */
+/**
+ * Marks the user as having pressed start and moves the user's panel on to state 2.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_PressedStart(s32 anUser) {
     PAKUpdateInfo *pInfo;
     PAK_ASSERT(4296, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
@@ -738,7 +770,10 @@ void PAKInterface_PressedStart(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Reads the Controller Pak status of one user and picks the panel state the screen mode continues with. */
+/**
+ * Reads the Controller Pak status of one user and picks the panel state the screen mode continues with.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_CheckPAK(s32 anUser) {
     s32 nStatus;
     s32 nNote;
@@ -829,7 +864,11 @@ void PAKInterface_CheckPAK(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Whether none of the user's four player data records holds a player. */
+/**
+ * Tells whether none of the user's four player data records holds a player.
+ * @param anUser user index from 0 to 3.
+ * @return 1 when all are empty, otherwise 0.
+ */
 s32 PAKInterface_IsPlayerDataListEmpty(s32 anUser) {
     s32 i;
     s32 nEmpty;
@@ -845,7 +884,11 @@ s32 PAKInterface_IsPlayerDataListEmpty(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* The first of the user's four player data records holding no player, or -1. */
+/**
+ * Finds the first of the user's four player data records that holds no player.
+ * @param anUser user index from 0 to 3.
+ * @return the record index, or -1 when none is empty.
+ */
 s32 PAKInterface_FindEmptyPlayerDataSlot(s32 anUser) {
     s32 i;
     s32 nSlot;
@@ -861,7 +904,10 @@ s32 PAKInterface_FindEmptyPlayerDataSlot(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Binds the four middle-list slot widgets of the user's name screen and focuses its first enabled row. */
+/**
+ * Binds the four middle list slot widgets of the user's name screen and focuses its first enabled row.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_InitNameManagement(s32 anUser) {
     s32 i;
     PAKUserWidget *pObject;
@@ -921,7 +967,12 @@ void PAKInterface_InitNameManagement(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Puts the player anIndex of user anUser into the first empty middle-list slot; 0 when no slot is empty. */
+/**
+ * Puts a player record of a user into the first empty middle list slot.
+ * @param anUser user index from 0 to 3.
+ * @param anIndex record index from 0 to 3.
+ * @return 1 when added, or 0 when no slot is empty.
+ */
 s32 PAKInterface_AddPlayerToMiddle(s32 anUser, s32 anIndex) {
     s32 nSlot;
     s32 nAdded;
@@ -943,7 +994,12 @@ s32 PAKInterface_AddPlayerToMiddle(s32 anUser, s32 anIndex) {
 #endif
 
 #if VERSION_US
-/* Puts the player anIndex of user anUser into the middle-list slot anSlot. */
+/**
+ * Puts a player record of a user into a given middle list slot.
+ * @param anUser user index from 0 to 3.
+ * @param anIndex record index from 0 to 3.
+ * @param anSlot middle list slot from 0 to 3.
+ */
 void PAKInterface_AddPlayerToSpecificMiddleSlot(s32 anUser, s32 anIndex, s32 anSlot) {
     PAK_ASSERT(4685, anUser >= 0 && anUser < 4, s_pakAssertUserRange);
     PAK_ASSERT(4686, anIndex >= 0 && anIndex < 4, s_pakAssertIndexRange);
@@ -955,7 +1011,12 @@ void PAKInterface_AddPlayerToSpecificMiddleSlot(s32 anUser, s32 anIndex, s32 anS
 #endif
 
 #if VERSION_US
-/* Empties the middle-list slot holding the player anIndex of user anUser; 0 when it holds none. */
+/**
+ * Empties the middle list slot holding a given player record of a user.
+ * @param anUser user index from 0 to 3.
+ * @param anIndex record index from 0 to 3.
+ * @return 1 when a slot was emptied, otherwise 0.
+ */
 s32 PAKInterface_RemovePlayerFromMiddle(s32 anUser, s32 anIndex) {
     s32 i;
     s32 nRemoved;
@@ -974,7 +1035,12 @@ s32 PAKInterface_RemovePlayerFromMiddle(s32 anUser, s32 anIndex) {
 #endif
 
 #if VERSION_US
-/* The middle-list slot holding the player anIndex of user anUser, or -1. */
+/**
+ * Finds the middle list slot holding a given player record of a user.
+ * @param anUser user index from 0 to 3.
+ * @param anIndex record index from 0 to 3.
+ * @return the slot index, or -1 when none holds it.
+ */
 s32 PAKInterface_GetPlayerInMiddleSlot(s32 anUser, s32 anIndex) {
     s32 i;
     s32 found;
@@ -991,7 +1057,10 @@ s32 PAKInterface_GetPlayerInMiddleSlot(s32 anUser, s32 anIndex) {
 #endif
 
 #if VERSION_US
-/* The first middle-list slot with no player, or -1. */
+/**
+ * Finds the first middle list slot with no player.
+ * @return the slot index, or -1 when none is empty.
+ */
 s32 PAKInterface_FindEmptyMiddleSlot(void) {
     s32 i;
     s32 slot;
@@ -1006,7 +1075,10 @@ s32 PAKInterface_FindEmptyMiddleSlot(void) {
 #endif
 
 #if VERSION_US
-/* Whether none of the four middle-list slots holds a player. */
+/**
+ * Tells whether none of the four middle list slots holds a player.
+ * @return 1 when all are empty, otherwise 0.
+ */
 s32 PAKInterface_IsMiddleListEmpty(void) {
     s32 i;
     s32 empty;
@@ -1021,7 +1093,10 @@ s32 PAKInterface_IsMiddleListEmpty(void) {
 #endif
 
 #if VERSION_US
-/* Points each of the four middle-list name widgets at the player it shows: the user's selected middle record for the control the user has active, else the global player of that slot. */
+/**
+ * Points each of the four middle list name widgets at the player it shows: the user's selected record for the focused control, otherwise the global player.
+ * @param anUser user whose control is focused, or -1 for none.
+ */
 void PAKInterface_RefreshMiddleNamesForPlayerName(s32 anUser) {
     s32 i;
     s32 nStringId;
@@ -1060,7 +1135,10 @@ void PAKInterface_RefreshMiddleNamesForPlayerName(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Enables the name widget of each connected controller and points the active user's widget at the user's selected middle record. */
+/**
+ * Enables the name widget of each connected controller and points the active user's widget at the user's selected middle record.
+ * @param anUser user whose control is focused, or -1 for none.
+ */
 void PAKInterface_RefreshMiddleNamesForCopy(s32 anUser) {
     s32 i;
     s32 nStringId;
@@ -1101,7 +1179,10 @@ void PAKInterface_RefreshMiddleNamesForCopy(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Reads the Controller Pak notes into the management list rows and shows the free pages and the pages a save takes. */
+/**
+ * Reads the Controller Pak notes into the management list rows, shows the free pages and the pages a save needs, and starts the list scrolled.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_InitPakManagement(s32 anUser) {
     s32 i;
     s32 bFound;
@@ -1179,7 +1260,11 @@ void PAKInterface_InitPakManagement(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Moves the management list cursor and window one row and points the three visible rows and the size label at their text. */
+/**
+ * Moves the management list cursor and window one row and points the three visible rows and the size label at their text.
+ * @param anUser user index from 0 to 3.
+ * @param anDirection 1 moves down, any other value moves up.
+ */
 void PAKInterface_ScrollManagementList(s32 anUser, s32 anDirection) {
     s32 i;
     s32 nCursor;
@@ -1221,7 +1306,12 @@ void PAKInterface_ScrollManagementList(s32 anUser, s32 anDirection) {
 #endif
 
 #if VERSION_US
-/* Sets *apResult when the user's Controller Pak has a free note and enough free pages for a save block; returns the pak error code. */
+/**
+ * Checks whether the user's Controller Pak has a free note and enough free pages for a save block.
+ * @param anUser user index from 0 to 3.
+ * @param apResult receives 1 when there is room, otherwise 0.
+ * @return the pak error code, 0 on success.
+ */
 s32 PAKInterface_CheckForRoomOnPak(s32 anUser, s32 *apResult) {
     s32 nNeeded;
     s32 nPages;
@@ -1248,7 +1338,10 @@ s32 PAKInterface_CheckForRoomOnPak(s32 anUser, s32 *apResult) {
 #endif
 
 #if VERSION_US
-/* The byte size of the pak save block. */
+/**
+ * Gives the byte size of the pak save block.
+ * @return the size, 1608 bytes.
+ */
 s32 PAKInterface_CalcSaveGameSize(void) {
     s32 size;
 
@@ -1258,7 +1351,10 @@ s32 PAKInterface_CalcSaveGameSize(void) {
 #endif
 
 #if VERSION_US
-/* Copies the user's four middle records into the save block and stamps its marker and checksum. */
+/**
+ * Copies the user's four middle records into the save block and stamps its marker and checksum.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_PrepareSaveBlockForSave(s32 anUser) {
     PAKGlobalPlayer *pSource;
     PAKSaveBlock *pBlock;
@@ -1274,7 +1370,10 @@ void PAKInterface_PrepareSaveBlockForSave(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Copies the loaded save block back into the user's four middle records and takes its marker. */
+/**
+ * Copies the loaded save block back into the user's four middle records and takes its marker.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_PrepareDataAfterLoad(s32 anUser) {
     PAKSaveBlock *pBlock;
     PAKGlobalPlayer *pDestination;
@@ -1289,7 +1388,9 @@ void PAKInterface_PrepareDataAfterLoad(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Copies each slot's middle record into its global player, or marks the global player unowned. */
+/**
+ * Copies each slot's middle record into its global player, or marks the global player unowned.
+ */
 void PAKInterface_CopyMiddlePlayersToGlobal(void) {
     PAKGlobalPlayer *pSource;
     PAKGlobalPlayer *pGlobal;
@@ -1314,7 +1415,10 @@ void PAKInterface_CopyMiddlePlayersToGlobal(void) {
 #endif
 
 #if VERSION_US
-/* Copies one slot's middle record into its global player and records which slot and user it came from, or marks the global player unowned. */
+/**
+ * Copies one slot's middle record into its global player and records its slot and user, or marks the global player unowned.
+ * @param anSlot middle list slot from 0 to 3.
+ */
 void PAKInterface_CopySpecificMiddlePlayerToGlobal(s32 anSlot) {
     PAKGlobalPlayer *pSource;
     PAKGlobalPlayer *pGlobal;
@@ -1337,7 +1441,11 @@ void PAKInterface_CopySpecificMiddlePlayerToGlobal(s32 anSlot) {
 #endif
 
 #if VERSION_US
-/* Writes the user's save block to a Controller Pak note (replacing the game's existing note when there is one); returns 1 when it was written. */
+/**
+ * Writes the user's save block to a Controller Pak note, replacing the game's existing note when there is one, and resets the panel on failure.
+ * @param anUser user index from 0 to 3.
+ * @return 1 when saved, otherwise 0.
+ */
 s32 PAKInterface_SaveGame(s32 anUser) {
     s32 nRoom;
     s32 nRet;
@@ -1390,7 +1498,12 @@ s32 PAKInterface_SaveGame(s32 anUser) {
 #endif
 
 #if VERSION_US
-/* Reads the user's save note into the screen's save block and keeps it when its checksum holds (else deletes the note); returns 1 when loaded. */
+/**
+ * Reads a save note into the screen's save block and keeps it when its checksum holds, otherwise deletes the note.
+ * @param anUser user index from 0 to 3.
+ * @param anNote note index to read.
+ * @return 1 when loaded, otherwise 0.
+ */
 s32 PAKInterface_LoadGame(s32 anUser, s32 anNote) {
     s32 nRet;
     s32 nSize;
@@ -1423,7 +1536,10 @@ s32 PAKInterface_LoadGame(s32 anUser, s32 anNote) {
 #endif
 
 #if VERSION_US
-/* Counts the player slots whose state is neither empty, staged nor released. */
+/**
+ * Counts the player slots whose state is neither empty, staged nor released.
+ * @return the count.
+ */
 s32 PAKInterface_GetNActive(void) {
     s32 i;
     s32 count;
@@ -1439,7 +1555,10 @@ s32 PAKInterface_GetNActive(void) {
 #endif
 
 #if VERSION_US
-/* Counts the player slots that are neither empty nor released. */
+/**
+ * Counts the player slots that are neither empty nor released.
+ * @return the count.
+ */
 s32 PAKInterface_GetNPlayerInfoActive(void) {
     s32 i;
     s32 count;
@@ -1455,7 +1574,10 @@ s32 PAKInterface_GetNPlayerInfoActive(void) {
 #endif
 
 #if VERSION_US
-/* Counts the player slots whose state is not empty. */
+/**
+ * Counts the player slots whose state is not empty.
+ * @return the count.
+ */
 s32 PAKInterface_GetNPlayersJoined(void) {
     s32 i;
     s32 count;
@@ -1471,7 +1593,10 @@ s32 PAKInterface_GetNPlayersJoined(void) {
 #endif
 
 #if VERSION_US
-/* Returns -1 when any slot is live; otherwise the index of the first staged slot, or -1 when none is. */
+/**
+ * Gives the first staged slot, or -1 when any slot is live or none is staged.
+ * @return the slot index, or -1.
+ */
 s32 PAKInterface_GetNextPlayerToChooseName(void) {
     s32 i;
 
@@ -1492,7 +1617,9 @@ s32 PAKInterface_GetNextPlayerToChooseName(void) {
 #endif
 
 #if VERSION_US
-/* Rebuilds the global player list in the order the users chose their records. */
+/**
+ * Rebuilds the global player list in the order the users chose their records.
+ */
 void PAKInterface_ReorderGlobalPlayersToSelected(void) {
     s32 i;
     s32 j;
@@ -1535,7 +1662,10 @@ void PAKInterface_ReorderGlobalPlayersToSelected(void) {
 
 #if VERSION_US
 
-/* Reports a slot number outside 0..3 through the assert hook, then writes through a null pointer. */
+/**
+ * Checks that a slot number is within 0 to 3 and reports a failed assert otherwise.
+ * @param anSlot slot number to check.
+ */
 void PAKInterface_InitPlayerInfo(s32 anSlot) {
     if (anSlot >= 0 && anSlot < 4) {
         return;
@@ -1547,7 +1677,10 @@ void PAKInterface_InitPlayerInfo(s32 anSlot) {
 #endif
 
 #if VERSION_US
-/* Starts leaving the screen: disables input and picks the target the frontend mode returns to when the caller passes -2. */
+/**
+ * Starts leaving the screen: disables input and picks the exit target, using the frontend mode's target when -2 is passed.
+ * @param anTarget target screen, or -2 to pick by the frontend mode.
+ */
 void PAKInterface_ExitScreen(s32 anTarget) {
     TSMOS_InputDisable();
     g_pakInterfaceScreen->m_ExitPhase = 5;
@@ -1579,7 +1712,11 @@ void PAKInterface_ExitScreen(s32 anTarget) {
 #endif
 
 #if VERSION_US
-/* Copies a user's quick-play record from the middle list into a free global slot and reports whether it was added. */
+/**
+ * Copies a user's quick play record from the middle list into a free global slot.
+ * @param anUser user index from 0 to 3.
+ * @return 1 when added, otherwise 0.
+ */
 s32 PAKInterface_AddQuickPlayerToGlobal(s32 anUser) {
     s32 nRecord;
     s32 nGlobal;
@@ -1607,6 +1744,10 @@ s32 PAKInterface_AddQuickPlayerToGlobal(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Clears the global player of a slot and refreshes the middle list when the slot is filled.
+ * @param anSlot slot index from 0 to 3.
+ */
 void PAKInterface_RemoveQuickPlayerFromGlobal(s32 anSlot) {
     PAK_ASSERT(5753, anSlot >= 0 && anSlot < 4, s_pakAssertSlotRange);
     if (g_pakInterfaceScreen->m_Slot[anSlot].m_State == 1) {
@@ -1618,6 +1759,12 @@ void PAKInterface_RemoveQuickPlayerFromGlobal(s32 anSlot) {
 #endif
 
 #if VERSION_US
+/**
+ * Finds the global player in a slot with a given marker.
+ * @param anMarker marker to match.
+ * @param anSlot slot value to match.
+ * @return the global player index, or -1 when none matches.
+ */
 s32 PAKInterface_GetGlobalPlayerByMarker(s32 anMarker, s32 anSlot) {
     s32 i;
     PAK_ASSERT(5770, anSlot >= 0 && anSlot < 4, s_pakAssertSlotRange);
@@ -1633,6 +1780,11 @@ s32 PAKInterface_GetGlobalPlayerByMarker(s32 anMarker, s32 anSlot) {
 #endif
 
 #if VERSION_US
+/**
+ * Checks that the global players owned by a user carry the user's pak marker.
+ * @param anUser user index from 0 to 3.
+ * @return 1 when all match, otherwise 0.
+ */
 s32 PAKInterface_ValidatePAKAgainstGlobal(s32 anUser) {
     s32 i;
     s32 nValid;
@@ -1649,6 +1801,10 @@ s32 PAKInterface_ValidatePAKAgainstGlobal(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Copies the global players of a user that are active and not pending back into the user's middle records.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_UpdatePAK(s32 anUser) {
     s32 i;
     s32 nSlot;
@@ -1666,6 +1822,10 @@ void PAKInterface_UpdatePAK(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Adds a list item for each active global player of a user to the user's panel widget.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_InitUpdateInfo(s32 anUser) {
     s32 i;
     s32 nCount;
@@ -1699,6 +1859,10 @@ void PAKInterface_InitUpdateInfo(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Returns control to the user that started the copy and reopens its panel.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_ResetControlBackToCopyPlayer(s32 anUser) {
     s32 nCopyUser;
     nCopyUser = g_pakInterfaceScreen->m_Slot[0].m_User;
@@ -1715,6 +1879,10 @@ void PAKInterface_ResetControlBackToCopyPlayer(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Steps the character under the name cursor up, wrapping from Z to space, and resets the user's busy counter.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_IncPlayerNameCharacter(s32 anUser) {
     u8 c;
     void *pUserObject;
@@ -1734,6 +1902,10 @@ void PAKInterface_IncPlayerNameCharacter(s32 anUser) {
 #endif
 
 #if VERSION_US
+/**
+ * Steps the character under the name cursor down, wrapping from space to Z, and resets the user's busy counter.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_DecPlayerNameCharacter(s32 anUser) {
     u8 c;
     void *pUserObject;
@@ -1757,8 +1929,14 @@ void PAKInterface_DecPlayerNameCharacter(s32 anUser) {
 
 /* US screen callbacks share the original unoptimized compiler unit. */
 #if VERSION_US
-/* This US body supplies the split SN object bytes in .game_data_DFC60.
- * Frontend_CreatePakProfileScreen handles event 3590 for actor kind 19. */
+/**
+ * Builds the pak interface screen: allocates its state, sets up the multi user lists, slides in the bars, binds each user's widgets and resets the slots for the screen mode.
+ * @param screenHandle root widget of the screen.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId unused event data.
+ * @param selectionPressed unused event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnCreate(s32 screenHandle, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nRem;
     s32 i;
@@ -1975,7 +2153,14 @@ s32 PAKInterface_OnCreate(s32 screenHandle, s32 unusedEventId, s32 playerEntryId
 #endif
 
 #if VERSION_US
-/* COMMENT */
+/**
+ * On the draw event, counts down each user's panel delay and checks its pak, then runs the wipe and continues to the next game screen when it ends.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId draw event, only 1 acts.
+ * @param selectionPressed unused event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnRender(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 i;
     if (playerEntryId == 1) {
@@ -2033,7 +2218,14 @@ typedef union PAKAcceptValue {
     PAKPlayerSetup *m_Setup;
 } PAKAcceptValue;
 
-/* Handles the selected memory-pak action for the active user and screen mode. */
+/**
+ * Handles the accept key for the active user by panel state, control and screen mode: moves to the next panel, saves, loads, copies or confirms names and records.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nIndex = 0;
     s32 nUser;
@@ -2808,15 +3000,28 @@ s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
 #endif
 
 #if VERSION_US
-/* The first update of the screen has nothing to do: ignores all four arguments and reports 0. */
+/**
+ * Handler for the first update of the screen, which has nothing to do.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId unused event data.
+ * @param selectionPressed unused event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnInitialUpdate(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     return 0;
 }
 #endif
 
 #if VERSION_US
-/* Releases the screen object through Cache_FreeMemory, clears g_pakInterfaceScreen, re-activates the controller state and
-   calls Tsmos_SetMenuModelFlag with 1. */
+/**
+ * Frees the pak interface screen, clears its pointer, reactivates the controller state and sets the menu model flag to 1.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId unused event data.
+ * @param selectionPressed unused event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnDestroy(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     Cache_FreeMemory(g_pakInterfaceScreen);
     g_pakInterfaceScreen = 0;
@@ -2827,8 +3032,14 @@ s32 PAKInterface_OnDestroy(s32 unusedWidget, s32 unusedEventId, s32 playerEntryI
 #endif
 
 #if VERSION_US
-/* Checks the user number in the low half of playerEntryId against PAKINTERFACE_MAX_USERS through the assert hook; when that user's panel is in
-   state 12, the high half of playerEntryId is 3 and selectionPressed is 4 or 5, sets the panel's two trailing words to 0 and 2. Returns 0 otherwise. */
+/**
+ * For a user in the name entry state on an event of type 3 with key 4 or 5, resets the repeat counters.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word, low 16 bits the user and high 16 bits the event kind.
+ * @param selectionPressed key code, 4 or 5 acts.
+ * @return always zero.
+ */
 s32 PAKInterface_OnButtonUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nUser = playerEntryId & 0xffff;
     if (!(nUser >= 0 && nUser <= PAKINTERFACE_MAX_USERS)) {
@@ -2850,9 +3061,14 @@ s32 PAKInterface_OnButtonUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntry
 #endif
 
 #if VERSION_US
-/* Checks the user number in the low half of playerEntryId through the assert hook; when that user's panel is in state 12 and selectionPressed is 1, looks up
-   the user's object (asserting it exists), resets the panel's two trailing words to 0 and 2, steps the name cursor forward while
-   it stays below 7, gives an empty name character the value 'A', makes the user's widget opaque and plays sound effect 3700. Returns 0. */
+/**
+ * In the name entry state, moves the name cursor right, fills an empty character with A, makes the widget opaque and plays a sound.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed event value, 1 for a press.
+ * @return always zero.
+ */
 s32 PAKInterface_OnRight(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nUser = playerEntryId & 0xffff;
     struct WidgetLayout *pUserObject;
@@ -2890,10 +3106,14 @@ s32 PAKInterface_OnRight(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId,
 #endif
 
 #if VERSION_US
-/* Checks the user number in the low half of playerEntryId through the assert hook; when that user's panel is in state 12 and selectionPressed is 1, looks up
-   the user's object (asserting it exists), resets the panel's two trailing words to 0 and 2, steps the name cursor back while it
-   is above 0, gives an empty name character the value 'A', makes the user's widget opaque and plays sound effect 3700. States 13,
-   19 and 20 do nothing. Returns 0. */
+/**
+ * In the name entry state, moves the name cursor left, fills an empty character with A, makes the widget opaque and plays a sound.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed event value, 1 for a press.
+ * @return always zero.
+ */
 s32 PAKInterface_OnLeft(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 nUser = playerEntryId & 0xffff;
     struct WidgetLayout *pUserObject;
@@ -2934,7 +3154,14 @@ s32 PAKInterface_OnLeft(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, 
 #endif
 
 #if VERSION_US
-/* Cancel the current dialog, name entry or profile transfer. */
+/**
+ * Cancels the current dialog, name entry or profile transfer for the user, returning to the previous panel or leaving the screen.
+ * @param unusedWidget unused widget.
+ * @param unusedEventId unused event identifier.
+ * @param playerEntryId event word whose low 16 bits give the user.
+ * @param selectionPressed unused event value.
+ * @return always zero.
+ */
 s32 PAKInterface_OnCancel(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed) {
     s32 user;
     SM_AcknowledgeMsg();
@@ -2976,7 +3203,15 @@ s32 PAKInterface_OnCancel(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
 #endif
 
 #if VERSION_US
-/* Dispatch matching screen messages until the handler-table sentinel. */
+/**
+ * Calls the pak interface handler whose message matches and whose control equals the dialog's control or the 30000 wildcard, until the table's end.
+ * @param a dialog message holding the control.
+ * @param b message identifier to match.
+ * @param c first argument passed to the handler.
+ * @param d second argument passed to the handler.
+ * @param e third argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 PAKInterfaceProc(PAKDialogMessage *a, s32 b, s32 c, s32 d, s32 e) {
     s32 i;
     for (i = 0; g_pakInterfaceHandlers[i].invoke; i++) {
@@ -2991,7 +3226,10 @@ s32 PAKInterfaceProc(PAKDialogMessage *a, s32 b, s32 c, s32 d, s32 e) {
 #endif
 
 #if VERSION_US
-/* Select the initial screen mode after checking the original enum range. */
+/**
+ * Stores the initial screen mode after checking that it is from 0 to 7.
+ * @param mode screen mode.
+ */
 void PAKInterface_SetInitialScreenMode(s32 mode) {
     if (!(mode >= 0 && mode < 8)) {
         if (AssertFailed(s_pakInterfaceScreenSourceFile, 3542, s_pakInterfaceInitialModeRange)) HaltAfterFailedAssert();

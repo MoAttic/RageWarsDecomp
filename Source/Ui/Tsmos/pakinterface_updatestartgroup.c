@@ -1,7 +1,10 @@
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 
 #if VERSION_US
-/* Pulses the alpha of the two start-button widgets of one user with the screen clock. */
+/**
+ * Pulses the alpha of the two start-button widgets of one user with the screen clock.
+ * @param anUser user index from 0 to 3.
+ */
 void PAKInterface_UpdateStartGroup(s32 anUser) {
     PAKUserWidget *pObject;
     u8 nAlpha;

@@ -86,6 +86,9 @@ enum { CONFIRM_MESSAGE = 573, FALLBACK_MESSAGE = 572 };
 enum { CONFIRM_MESSAGE = 568, FALLBACK_MESSAGE = 567 };
 #endif
 
+/**
+ * Initializes the frontend menus, deactivates the controller state and switches to screen 17.
+ */
 void Frontend_InitMatchResultsMenu(void) {
 
 #if defined(VERSION_EU)
@@ -98,6 +101,9 @@ InitFrontendMenus
     SmXlate_SwitchScreen(17);
 }
 
+/**
+ * Clears the capture the flag and frag tag switches, then starts the next cup stage when a cup is selected, otherwise switches to screen 20.
+ */
 void Frontend_ContinueCupOrOpenResults(void) {
     CGameStatus *state = &g_gameSettings.counters;
 
@@ -110,6 +116,9 @@ void Frontend_ContinueCupOrOpenResults(void) {
     }
 }
 
+/**
+ * Clears the capture the flag and frag tag switches and switches to screen 15.
+ */
 void Frontend_OpenControllerModeResults(void) {
     CGameStatus *state = &g_gameSettings.counters;
 
@@ -150,6 +159,9 @@ s32 Frontend_GetMatchEndReason(void) {
     return ((MatchResultsGameSettingsView *)&g_gameSession.match)->rules.lastStanding == 1;
 }
 
+/**
+ * Awards the match achievements and updates the unlock tiers of each player listed on the results screen.
+ */
 void Frontend_AwardResultAchievements(void)
 {
   s32 i;
@@ -178,6 +190,9 @@ void Frontend_AwardResultAchievements(void)
 
 }
 
+/**
+ * Awards the milestone completion of each listed player, stores the result as the selection and updates the unlock tiers.
+ */
 void Frontend_AwardResultMilestones(void) {
     s32 id;
     s32 i;
@@ -198,6 +213,9 @@ void Frontend_AwardResultMilestones(void) {
     }
 }
 
+/**
+ * When a selection exists and the preview is dirty, draws its model preview in fill mode at the badge alpha.
+ */
 void Frontend_DrawResultSelectionPreview(void) {
     MatchScoreScreen *state = g_matchResultBadgeScreen;
     f32 *level;
@@ -216,6 +234,12 @@ void Frontend_DrawResultSelectionPreview(void) {
     }
 }
 
+/**
+ * Shows the badge item for a player's rank in a group, picking the item id by badge kind and the frame by rank.
+ * @param player player index.
+ * @param kind badge kind from 0 to 3.
+ * @param group resource id of the group holding the badge items.
+ */
 void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     MenuWidget *item;
     MenuWidget *parent;
@@ -292,6 +316,10 @@ void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     item->value = frame;
 }
 
+/**
+ * Hides the four badge items of a result group.
+ * @param screenAddress resource id of the group, in its low 16 bits.
+ */
 void Frontend_HideResultBadgeGroup(s32 screenAddress) {
     MenuWidget *root;
     s32 badgeIndex;
@@ -312,12 +340,23 @@ void Frontend_HideResultBadgeGroup(s32 screenAddress) {
     } while (playerIndex < 4);
 }
 
+/**
+ * Frees the match results screen and clears the pointer to it.
+ * @return always zero.
+ */
 s32 Frontend_DestroyMatchResults(void) {
     Cache_FreeMemory(g_matchResultBadgeScreen);
     g_matchResultBadgeScreen = 0;
     return 0;
 }
 
+/**
+ * On event 1, advances the results screen transition and, when it ends, either reloads the level resources for the next match or switches to screen 15 or 20.
+ * @param window root widget of the screen.
+ * @param eventKind unused event identifier.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_UpdateMatchResultsTransition(void *window, void *eventKind, s32 event) {
     s32 state;
     char *object;
@@ -369,6 +408,11 @@ s32 Frontend_UpdateMatchResultsTransition(void *window, void *eventKind, s32 eve
     return 0;
 }
 
+/**
+ * Opens the confirmation prompt once and then waits for its reply, either leaving through the chosen screen or showing the screen buttons again.
+ * @param context widget tree holding the confirmation message.
+ * @return always zero.
+ */
 s32 Frontend_HandleResultsConfirmation(s32 context) {
     s32 *choice;
     s32 taken;

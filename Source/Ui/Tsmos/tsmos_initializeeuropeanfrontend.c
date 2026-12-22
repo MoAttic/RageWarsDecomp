@@ -16,6 +16,9 @@
 #include "Frontend/frontend_openresourcearchive.h"
 #include "Ui/ui_address_symbols.h"
 
+/**
+ * Starts the European frontend: waits for resource loads, creates the frame heaps and screen manager, opens the resource archive, registers the widget classes and sets the timers and controller state.
+ */
 void Tsmos_InitializeEuropeanFrontend(void) {
     s32 *selected;
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

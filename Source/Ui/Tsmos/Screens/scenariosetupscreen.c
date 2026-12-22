@@ -98,7 +98,11 @@ void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count);
 
 void SmXlate_SwitchScreen(s32);
 
-/* Resource ids of this screen are numbered per version (relative to us): eu-x 4. */
+/**
+ * Maps a resource id of the scenario setup screen to the id used by the current version.
+ * @param id resource id of the US layout.
+ * @return the id, shifted by 4 on EU-X.
+ */
 static inline s32 setupRes(s32 id) {
 #if defined(VERSION_EU_X)
     return id + 4;
@@ -107,6 +111,13 @@ static inline s32 setupRes(s32 id) {
 #endif
 }
 
+/**
+ * Runs the scenario setup screen state machine each frame: handles the options dialog reply, slides the side panels, activates the controller and pulses the selected item.
+ * @param root root widget of the screen.
+ * @param unusedEventId unused event identifier.
+ * @param phaseStep amount added to the pulse phase.
+ * @return always zero.
+ */
 s32 ScenarioSetup_UpdateSetupTransition(void *root, s32 unusedEventId, s32 phaseStep) {
     ListScreenScreen *countdown;
     f32 pulseAlpha;
@@ -257,6 +268,13 @@ block_7:
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Runs the German scenario setup screen state machine each frame: handles the options dialog reply, slides the side panels, activates the controller and pulses the selected item.
+ * @param root root widget of the screen.
+ * @param eventKind unused event identifier.
+ * @param delta amount added to the pulse phase.
+ * @return always zero.
+ */
 s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) {
     MenuWidget *item;
     f32 alpha;
@@ -373,6 +391,11 @@ s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta) 
    table g_scenarioCatalogueWidgetPairs (and each entry's optional second control), refreshes the list, hides five fixed
    widgets and restores the selection, starting from the first entry when nothing was selected. */
 
+/**
+ * Maps a game mode 0 to 3 to its catalogue category.
+ * @param mode game mode.
+ * @return the category, or 0 for an unknown mode.
+ */
 static inline int map_category(int mode) {
     int category;
 
@@ -395,6 +418,10 @@ static inline int map_category(int mode) {
     return category;
 }
 
+/**
+ * Shows or hides the catalogue widgets of every category and sets their alpha, showing them from alpha 12.
+ * @param alpha alpha applied to each catalogue widget.
+ */
 void ScenarioSetup_SetCatalogueAlpha(s32 alpha) {
     MenuWidget *item;
     s32 *table;
@@ -454,6 +481,9 @@ void ScenarioSetup_SetCatalogueAlpha(s32 alpha) {
     }
 }
 
+/**
+ * Finds the selected arena's widget and sets the label to its level name in upper case, or the cup title for the first entry.
+ */
 void ScenarioSetup_RefreshSelectedArenaLabel(void) {
     s32 *table;
     char buffer[64];
@@ -490,6 +520,9 @@ void ScenarioSetup_RefreshSelectedArenaLabel(void) {
     Cinema_ReleaseSequenceContext();
 }
 
+/**
+ * Hides the catalogue widgets, stores the selected arena as the chosen stage and starts a random cup stage for the first entry or records the stage count.
+ */
 void ScenarioSetup_StartSelectedScenario(void) {
     int category;
     int list;
@@ -521,6 +554,11 @@ void ScenarioSetup_StartSelectedScenario(void) {
     }
 }
 
+/**
+ * Gives the number of stages of a cup.
+ * @param cup cup index 0 to 3.
+ * @return the stage count, or 0 for an unknown cup.
+ */
 static inline s32 cup_stages(s32 cup) {
     switch (cup) {
     case 0:
@@ -535,6 +573,12 @@ static inline s32 cup_stages(s32 cup) {
     return 0;
 }
 
+/**
+ * Finds the arena value of a stage of a cup in the catalogue widget pairs.
+ * @param cup cup index 0 to 3.
+ * @param stage stage index, with 0 treated as 1.
+ * @return the arena value, or 0 when none matches.
+ */
 static inline s32 stage_arena(s32 cup, s32 stage) {
     s32 *table;
     s32 id;
@@ -575,6 +619,10 @@ static inline s32 stage_arena(s32 cup, s32 stage) {
     return value;
 }
 
+/**
+ * Draws a random unplayed stage of the selected cup, marks it played, counts it and stores it as the selected stage.
+ * @return 1 when a stage was started, or 0 when the cup is complete.
+ */
 s32 ScenarioSetup_StartRandomCupStage(void) {
     s32 started;
     s32 found;
@@ -608,10 +656,18 @@ s32 ScenarioSetup_StartRandomCupStage(void) {
 
 /* Returns whether g_scenarioCupProgress holds anything other than -1; ScenarioSetup_SetCupCategory stores it. */
 
+/**
+ * Tells whether a cup is selected.
+ * @return nonzero when the cup index is not -1.
+ */
 s32 ScenarioSetup_IsCupSelected(void) {
     return g_scenarioCupProgress.index != -1;
 }
 
+/**
+ * Tells whether the selected cup has run all its stages.
+ * @return 1 when no cup is selected or all stages were played, otherwise 0.
+ */
 s32 ScenarioSetup_IsCupComplete(void) {
     s32 complete = 1;
     if (g_scenarioCupProgress.index >= 0) {
@@ -635,21 +691,35 @@ s32 ScenarioSetup_IsCupComplete(void) {
 
 
 
-/* Returns one; ScenarioSetup_OpenResultsScreen calls it. */
+/**
+ * Gate placeholder for the results screen.
+ * @return always 1.
+ */
 s32 ScenarioSetup_ReturnResultsGateTrue(void) {
     return 1;
 }
 
 /* Stores its argument in g_scenarioCupProgress. */
 
+/**
+ * Stores the selected cup index.
+ * @param value cup index, or -1 for none.
+ */
 void ScenarioSetup_SetCupCategory(s32 value) {
     g_scenarioCupProgress.index = value;
 }
 
+/**
+ * Stores the number of stages played in the cup.
+ * @param value stage count.
+ */
 void ScenarioSetup_SetCupStageCount(s32 value) {
     g_scenarioCupProgress.stages = value;
 }
 
+/**
+ * Sets the label to the cup title for the first entry, otherwise to the selected arena's level name in upper case.
+ */
 void ScenarioSetup_LoadSetupArenaLabel(void) {
     char buffer[64];
 
@@ -669,12 +739,17 @@ g_matchOptionLabelSlots[0]
     g_setupScreen->label->text = g_setupScreen->text;
 }
 
+/**
+ * Hides the arena catalogue widgets and sets their alpha to zero.
+ */
 void ScenarioSetup_HideSetupCatalogue(void) {
     ScenarioSetup_HideArenaCatalogueWidgets();
     ScenarioSetup_SetCatalogueAlpha(0);
 }
 
-/* The catalogue stores word-valued widget identifiers; only the low 16 bits name a widget. */
+/**
+ * Hides every widget named by the 40 entries of the arena catalogue.
+ */
 void ScenarioSetup_HideArenaCatalogueWidgets(void) {
     s32 offset;
     s32 index;
@@ -689,8 +764,11 @@ void ScenarioSetup_HideArenaCatalogueWidgets(void) {
     } while (index < 40);
 }
 
-/* Returns the number of entries of a category: 0 gives 5, 1 gives 7, 2 gives 17, 3 gives 11 and anything else
-   0. */
+/**
+ * Gives the number of entries of a catalogue list.
+ * @param index list index 0 to 3.
+ * @return 5, 7, 17 or 11 for lists 0 to 3, otherwise 0.
+ */
 int ScenarioSetup_GetCategoryEntryCount(int index) {
     int r;
 
@@ -710,6 +788,12 @@ int ScenarioSetup_GetCategoryEntryCount(int index) {
     return r;
 }
 
+/**
+ * Looks up the arena value of a selected entry of a game mode's control table.
+ * @param gameMode game mode 0 to 3.
+ * @param arenaSelection entry index, with 0 treated as 1.
+ * @return the arena value, or 0 when none matches.
+ */
 s32 ScenarioSetup_ResolveArenaFromSelection(s32 gameMode, s32 arenaSelection) {
     s32 result = 0;
     s32 *table;
@@ -748,6 +832,11 @@ s32 ScenarioSetup_ResolveArenaFromSelection(s32 gameMode, s32 arenaSelection) {
     return result;
 }
 
+/**
+ * Maps a catalogue category to its list index.
+ * @param category category 0 to 3.
+ * @return the list index.
+ */
 s32 ScenarioSetup_CategoryToList(s32 category) {
     s32 list;
     switch (category) {
@@ -767,12 +856,17 @@ s32 ScenarioSetup_CategoryToList(s32 category) {
     return list;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 ScenarioSetup_ReturnSetupEventZero(void) {
     return 0;
 }
 
+/**
+ * Makes the two selection indicator widgets visible at full alpha and clears the pulse word.
+ */
 void ScenarioSetup_ResetSelectionIndicators(void) {
     g_setupScreen->widget308->alpha = 0xFF;
     g_setupScreen->widget2FE->alpha = 0xFF;
@@ -781,7 +875,9 @@ void ScenarioSetup_ResetSelectionIndicators(void) {
     g_setupScreen->reservedWord3 = 0;
 }
 
-/* Clears the first 0x28 bits of the bit set g_scenarioCupPlayedBits (bit i set to 0 through Defs_SetBitValue). */
+/**
+ * Clears the 40 played bits of the cup progress.
+ */
 void ScenarioSetup_ClearFlagBits(void) {
     s32 i;
 
@@ -790,8 +886,10 @@ void ScenarioSetup_ClearFlagBits(void) {
     }
 }
 
-/* Closes the setup screen g_setupScreen: releases it through Cache_FreeMemory, runs Tsmos_ActivateControllerState and
-   Menu_ReleaseOptionsScene, then clears the pointer. Returns zero. */
+/**
+ * Frees the setup screen, reactivates the controller state, releases the options scene and clears the pointer.
+ * @return always zero.
+ */
 s32 ScenarioSetup_CloseSetupScreen(void) {
     Cache_FreeMemory(g_setupScreen);
     Tsmos_ActivateControllerState();
@@ -800,13 +898,22 @@ s32 ScenarioSetup_CloseSetupScreen(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 ScenarioSetup_ReturnSetupEventZeroAlt(void) {
     return 0;
 }
 
-/** Begin setup confirmation when the pending state and input event permit it. */
+/**
+ * When the screen is in state 3, no reply is pending and the event is a type 3 release, dims the catalogue, hides the buttons and moves to the confirmation state.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventPayload event data whose high 16 bits give the event kind.
+ * @param eventValue event value, only 0 acts.
+ * @return always zero.
+ */
 s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayload, s32 eventValue)
 {
     s32 screenState = g_setupScreen->screenState;
@@ -841,6 +948,14 @@ s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayl
 }
 
 #define SCR4D4 ((struct ScreenScenarioSetupSelectPreviousCatalogueItem *)g_setupScreen)
+/**
+ * On event 1, moves the selection to the previous entry of the category, updating the label, indicators and preview.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventPayload unused event data.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 changed;
 
@@ -886,7 +1001,14 @@ s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void
 
 #undef SCR4D4
 
-/** Select the next setup item, reversing the displayed order on the second page. */
+/**
+ * On event 1, moves the selection to the next entry of the category, reversing the order on the second page, and updates the label and indicators.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventPayload unused event data.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 ScenarioSetup_SelectNextSetupItem(void *element, void *eventId, void *eventPayload, s32 event) {
     SetupScreen *screen;
     s32 changed;
@@ -942,6 +1064,14 @@ moved:
 }
 
 #define SCR78C ((struct ScreenScenarioSetupSelectPreviousCatalogueCategory *)g_setupScreen)
+/**
+ * On event 1, moves to the previous category, keeping the selection within its entries, and updates the label, indicators and preview.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventPayload unused event data.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 changed;
     s32 count;
@@ -986,6 +1116,14 @@ s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, 
 #undef SCR78C
 
 #define SCR904 ((struct ScreenScenarioSetupSelectPreviousCatalogueCategory *)g_setupScreen)
+/**
+ * On event 1, moves to the next category, keeping the selection within its entries, and updates the label, indicators and preview.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventPayload unused event data.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 ScenarioSetup_SelectNextCatalogueCategory(void *element, void *eventId, void *eventPayload, s32 event) {
     s32 changed;
     s32 count;
@@ -1032,6 +1170,10 @@ s32 ScenarioSetup_SelectNextCatalogueCategory(void *element, void *eventId, void
 
 #undef SCR904
 
+/**
+ * Marks the event handled and, in state 3, starts the exit by moving to state 5 with a countdown of 4.
+ * @return always zero.
+ */
 s32 ScenarioSetup_EndSetupInput(void) {
     MarkMenuEventHandled();
     if (g_setupScreen->screenState == 3) {
@@ -1042,7 +1184,10 @@ s32 ScenarioSetup_EndSetupInput(void) {
     return 0;
 }
 
-/* Calls ScenarioSetup_StartSelectedScenario while the setup screen g_setupScreen is in mode 3, and returns zero. */
+/**
+ * Starts the selected scenario while the setup screen is in state 3.
+ * @return always zero.
+ */
 s32 ScenarioSetup_RefreshSetupScreen(void) {
     if (g_setupScreen->screenState == 3) {
         ScenarioSetup_StartSelectedScenario();
@@ -1051,6 +1196,15 @@ s32 ScenarioSetup_RefreshSetupScreen(void) {
     return 0;
 }
 
+/**
+ * Calls the scenario catalogue handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param widget widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventData0 first event argument passed to the handler.
+ * @param eventData1 second event argument passed to the handler.
+ * @param eventData2 third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 ScenarioSetup_DispatchCatalogueEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     ScenarioCatalogueEventHandler *entry;
     s32 index;
@@ -1198,7 +1352,9 @@ s32 ScenarioSetup_OpenResultsScreen(void *root) {
     return 0;
 }
 
-/* Fill the four visible player rows of the match results screen. */
+/**
+ * Fills the four visible player rows of the match results screen with portrait, name, rank, kills, score and badges.
+ */
 void ScenarioSetup_FillResultRows(void) {
     s32 row, player, attempts, percent;
     SlotSelectionPlayerConfig *record;
@@ -1308,27 +1464,47 @@ void ScenarioSetup_FillResultRows(void) {
     }
 }
 
-/* The game settings record. */
+/**
+ * Gives the game settings record.
+ * @return the game settings.
+ */
 static inline Shared_Game *resultsGame(void) { return &g_gameSettings; }
 
+/**
+ * Gives the current result mode record.
+ * @return the level goal.
+ */
 static inline LevelGoal *levelGoal(void) { return &g_currentResultMode; }
 
+/**
+ * Gives the game status counters.
+ * @return the counters block.
+ */
 static inline CGameStatus *gameStatus(void) { return &resultsGame()->counters; }
 
+/**
+ * Gives a team's total for the current goal: its count in goal kind 0, otherwise its score.
+ * @param group team index.
+ * @return the team total.
+ */
 static inline s32 resultsTeamTotal(s32 group) {
     if (levelGoal()->kind == 0) return gameStatus()->counts[group];
     return gameStatus()->scores[group];
 }
 
+/**
+ * Gives the player settings array of the game settings.
+ * @return the first player settings record.
+ */
 static inline Shared_PlayerSettingsRecord *playerSettings(void) { return resultsGame()->playerSettings; }
 
 /* Swap two sort entries through the caller's temp. */
 #define RESULTS_SWAP(x, y) do { temp = x; x = y; y = temp; } while (0)
 /* Swap the joined players at slots n and n + 1. */
 #define RESULTS_SWAP_PLAYERS(n) do { RESULTS_SWAP(g_matchResultBadgeScreen->players[n], g_matchResultBadgeScreen->players[(n) + 1]); } while (0)
-/* Order the joined players for the results screen: in team games (goal kinds 0 and 3) teams by
- * total, players by their team's total, then players within each team by the mode's score; otherwise
- * players by the mode's score. Ties fall back to the kill score. */
+/**
+ * Orders the joined players for the results screen: in team games teams by total and players by their team, otherwise players by the mode's score, with ties falling back to kills.
+ */
 void ScenarioSetup_SortResultsPlayers(void) {
     s32 groups[5];
     s32 i, j, k, mode, temp, leftTotal, rightTotal, group, a, b, leftKills, rightKills, leftScore, rightScore, nextTotal;
@@ -1468,6 +1644,9 @@ void ScenarioSetup_HideResultCatalogueWidgets(void)
 #endif
 }
 
+/**
+ * Shows the result model item and sets up its model preview transform, rotation and speed when a model is selected.
+ */
 void ScenarioSetup_InitResultModelPreview(void) {
     struct MenuWidget *item;
     CVector3 scale;

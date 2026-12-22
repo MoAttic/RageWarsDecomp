@@ -7,7 +7,10 @@
 
 
 
-/** Store a scalar and clear its associated global state word. */
+/**
+ * Stores the idle timer value and clears the game session transition time.
+ * @param value idle timer value.
+ */
 void Tsmos_SetIdleTimer(f32 value) {
     g_frontendTimerState.value = value;
     g_gameSession.transitionTime = 0;

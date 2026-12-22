@@ -7,6 +7,9 @@
 #include "menu.h"
 #include "Ui/ui_address_symbols.h"
 
+/**
+ * Runs one frontend frame: swaps the frame heap, sends the tick event, draws the screen stack, advances timers, starts an attract match after idling on the title screens and shuts down on request.
+ */
 void Tsmos_UpdateFrontend(void) {
     s32 mode;
     s32 value;
@@ -61,6 +64,9 @@ void Tsmos_InitializeEuropeanFrontend(void);
 void InitFrontendMenus(void);
 #endif
 void Join_ResetJoinRequestEntries(void);
+/**
+ * Resets the join requests and starts the frontend when it is not yet active.
+ */
 void Tsmos_InitFrontendOnce(void) {
     if (g_frontendActiveState == 0) {
         Join_ResetJoinRequestEntries();

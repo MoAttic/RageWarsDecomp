@@ -2,7 +2,10 @@
 #include "Common/statepair.h"
 #include "Ui/Tsmos/TSMOS.h"
 
-/** Store the active value and reset its timer to sixty. */
+/**
+ * Stores the timer state and resets the transition countdown to 60.
+ * @param timerState state to store.
+ */
 void Tsmos_SetTimerState(int timerState) {
     g_frontendTimerState.state = timerState;
     g_frontendTransitionCountdown = 60;

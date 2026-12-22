@@ -19,16 +19,26 @@ void Tsmos_DeactivateControllerState(void) {
     g_frontendControllerState = 0;
 }
 
-/** Returns the controller state word: nonzero while the controller state is active. */
+/**
+ * Reads the controller state word.
+ * @return nonzero while the controller state is active.
+ */
 int Tsmos_IsControllerStateActive(void) {
     return g_frontendControllerState;
 }
 
-/** Reports the frontend as never active through this entry. */
+/**
+ * Reads the frontend active state word.
+ * @return the frontend active state.
+ */
 s32 Tsmos_IsFrontendActive(void) {
     return g_frontendActiveState;
 }
 
+/**
+ * Sets the menu model flag to 1 when the mode is 1, otherwise clears it.
+ * @param mode requested mode.
+ */
 void Tsmos_SetMenuModelFlag(s32 mode) {
     if (mode == 1) {
         g_frontendMenuModelFlag = mode;
@@ -37,6 +47,10 @@ void Tsmos_SetMenuModelFlag(s32 mode) {
     g_frontendMenuModelFlag = 0;
 }
 
+/**
+ * Reads the menu model flag.
+ * @return the flag.
+ */
 int Tsmos_GetMenuModelFlag(void) {
     return g_frontendMenuModelFlag;
 }

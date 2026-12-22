@@ -3,6 +3,9 @@
 #include "Menu/Gfx/rect.h"
 #include "Resmgr/frame_heap_lifetime.h"
 
+/**
+ * Shuts the frontend down: destroys the screen manager, closes the resource archive, frees the frame heaps and graphics services and deactivates the controller state.
+ */
 void Tsmos_ShutdownFrontend(void) {
     s32 *selected;
     Menu_DestroyScreenManager();
@@ -15,6 +18,11 @@ void Tsmos_ShutdownFrontend(void) {
     g_frontendShutdownState.x = 0;
 }
 
+/**
+ * Scales the position and size of every unscaled widget in a tree by the frontend scale factors, or sets the text scale for text widgets.
+ * @param widget first widget of the tree.
+ * @param parent parent of the widget.
+ */
 void Tsmos_ScaleWidgetTree(Widget *widget, Widget *parent) {
     if (widget != 0) {
         if (widget->next != 0) Tsmos_ScaleWidgetTree(widget->next, parent);

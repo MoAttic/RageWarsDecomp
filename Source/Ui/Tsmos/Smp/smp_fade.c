@@ -4,6 +4,11 @@
 #include "Ui/smp_slider.h"
 #include "Frontend/frontend.h"
 
+/**
+ * Steps a running fade widget's two progress values toward their targets by phase and moves it to the next phase when they arrive.
+ * @param object fade widget.
+ * @return always zero.
+ */
 s32 Smp_UpdateFadeProgress(MenuFadeWidget *object) {
     MenuFadeWidget *owner = object;
     f32 value, target, result;
@@ -78,6 +83,12 @@ const float g_fadeProgressConstants[8] = {
    SmpSlider_EnableTransition and SmpSlider_SetTransitionMode(1) and attaches it to the frame through Node_InsertWidgetBefore.
    Returns the widget. */
 
+/**
+ * Creates a fade widget of kind 2912 over a frame widget, copies the item's colours and fade steps and starts its transition.
+ * @param frameId resource id of the frame widget.
+ * @param itemId resource id of the item widget whose colours fade.
+ * @return the new fade widget.
+ */
 MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
     MenuFadeWidget *frame;
     s32 context;
@@ -110,6 +121,9 @@ MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
     return result;
 }
 
+/**
+ * Registers the event and draw handlers of the fade class, 2912, with the screen manager.
+ */
 void SmpFade_RegisterFadeClass(void) {
     SmSmngr_RegisterElementHandlers(2912, g_SmpSlider_DispatchTransitionEventAddress, g_SmpSlider_IgnoreFormattedMessageAddress, 3);
 }

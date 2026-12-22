@@ -6,9 +6,11 @@
 
 #if defined(VERSION_US)
 #include "Render/rangenode.h"
-/* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
-   starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
-   entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
+/**
+ * Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+ * @param flicker flicker state.
+ * @return always zero.
+ */
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
  s32 entry,timer,next;
  FlickerUpdateState *widgetOwner = flicker;
@@ -46,9 +48,11 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 #include "Render/rangenode.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Frontend/frontend.h"
-/* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
-   starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
-   entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
+/**
+ * Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+ * @param flicker flicker state.
+ * @return always zero.
+ */
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
  s32 entry,timer,next;
  FlickerUpdateState *widgetOwner = flicker;
@@ -84,9 +88,11 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 
 #if defined(VERSION_DE)
 #include "Render/rangenode.h"
-/* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
-   starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
-   entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
+/**
+ * Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+ * @param flicker flicker state.
+ * @return always zero.
+ */
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
  s32 entry,timer,next;
  FlickerUpdateState *widgetOwner = flicker;
@@ -123,9 +129,11 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 #include "Render/rangenode.h"
 #include "Resmgr/resmgr_string_memory.h"
-/* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
-   starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
-   entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
+/**
+ * Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+ * @param flicker flicker state.
+ * @return always zero.
+ */
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
  s32 entry,timer,next;
  FlickerUpdateState *widgetOwner = flicker;
@@ -167,7 +175,11 @@ void SmpFlicker_InitFlicker(FlickerUpdateState *flicker, s32 sampleCount);
 
 void SmpFlicker_EnableFlicker(struct StateBlock *object);
 
-/* Initializes a flicker effect and randomizes each element's intensity. */
+/**
+ * Initializes a flicker effect with a random or given number of entries, each with a random hold count and intensity.
+ * @param flicker flicker state.
+ * @param sampleCount number of entries, or a value below 1 for a random count.
+ */
 void SmpFlicker_InitFlicker(FlickerUpdateState *flicker, s32 sampleCount) {
     s32 i;
     s32 sampleValue;
@@ -187,10 +199,19 @@ void SmpFlicker_InitFlicker(FlickerUpdateState *flicker, s32 sampleCount) {
     }
 }
 
+/**
+ * Registers the event and draw handlers of the flicker class, 2914, with the screen manager.
+ */
 void SmpFlicker_RegisterFlickerClass(void) {
     SmSmngr_RegisterElementHandlers(2914, g_SmpFlicker_DispatchEventAddress, g_SmpFlicker_IgnoreEventAddress, 3);
 }
 
+/**
+ * Creates a flicker widget of kind 2914 over a resource widget, sets its restore value and enables it.
+ * @param widgetResourceId resource id of the widget that flickers.
+ * @param ownerValue value whose low byte is the restore value.
+ * @return the new flicker widget.
+ */
 MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue)
 {
   ResourceSmpFlickerCreateFlickerWidget *resourceWidget;
@@ -224,6 +245,10 @@ MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 own
 
 /* Marks the flicker as pending. */
 
+/**
+ * Arms a flicker so its update step may start it.
+ * @param object flicker state.
+ */
 void SmpFlicker_EnableFlicker(struct StateBlock *object) {
     object->flickerPending = 1;
 }
@@ -231,6 +256,10 @@ void SmpFlicker_EnableFlicker(struct StateBlock *object) {
 /* Copies the saved flicker value into the target widget and clears the pending flag
    that SmpFlicker_EnableFlicker sets and SmpFlicker_IsFlickerIdle tests. */
 
+/**
+ * Puts the widget back to its restore value and clears the pending flag.
+ * @param source flicker state.
+ */
 void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source) {
     struct ResourceSmpFlickerCreateFlickerWidget *target = source->target;
     u8 value = source->value;
@@ -242,6 +271,11 @@ void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source) {
 /* Returns one when nothing is pending, and otherwise whether the busy word
    is zero; SmpFlicker_EnableFlicker sets the pending word and SmpFlicker_RestoreFlickerValue clears it. */
 
+/**
+ * Tells whether a flicker has finished or is not pending.
+ * @param object flicker state.
+ * @return 1 when idle, otherwise 0.
+ */
 s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object) {
     if (object->pending == 0) {
         return 1;
@@ -249,12 +283,26 @@ s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object) {
     return object->busy == 0;
 }
 
+/**
+ * Initializes a flicker with the given entry count, starts it and shows its first entry.
+ * @param object flicker state.
+ * @param count number of entries.
+ */
 void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count) {
     SmpFlicker_InitFlicker(object, count);
     object->busy = 1;
     object->target->value = object->entries[object->index];
 }
 
+/**
+ * Calls the flicker handler whose event matches and whose actor kind equals the widget's resource or any kind.
+ * @param widget widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventData0 first event argument passed to the handler.
+ * @param eventData1 second event argument passed to the handler.
+ * @param eventData2 third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 SmpFlicker_DispatchEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     s32 i;
 
@@ -273,9 +321,19 @@ s32 SmpFlicker_DispatchEvent(void *widget, s32 eventId, s32 eventData0, s32 even
 
 /* Does nothing: an unreferenced empty stub that ignores its arguments. */
 
+/**
+ * Draw handler placeholder that does nothing.
+ * @param widget unused widget.
+ * @param eventData unused event data.
+ */
 void SmpFlicker_IgnoreEvent(s32 widget, struct Triple eventData) {
 }
 
+/**
+ * Frees a flicker controller allocation.
+ * @param allocation memory to free.
+ * @return always zero.
+ */
 s32 SmpFlicker_DestroyController(void *allocation) {
     Cache_FreeMemory(allocation);
     return 0;
