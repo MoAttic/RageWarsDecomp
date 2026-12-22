@@ -4324,7 +4324,7 @@ segments:
       - [0xCBAD0, data, game_data/k_decimalExponentScaleRadix]
       - [0xCBAD8, data, game_data/k_decimalPowerRadix]
       - [0xCBAE0, data, game_data/k_decimalOverflowExponentLimit]
-      - [0xCBAE8, data, game_data/s_studiosAustText]
+      - [0xCBAE8, data, game_data/g_stdioLineEnding]
       - [0xCBB00, rodata, game_data/literals_ESmem_ResetFrameHeap]
       - [0xCBB08, rodata, game_data/g_ESmem_AllocateFrameHeapLowConstants]
       - [0xCBB10, rodata, game_data/g_ESmem_RestoreFrameHeapMarkConstants]
@@ -4917,9 +4917,31 @@ segments:
       - [0xD3750, data, game_data/s_menuLastDrawTick]
       - [0xD3754, data, game_data/s_menuDrawClockTail]
       - [0xD3760, data, game_data/k_xmathAtanQuadrantOffsets]
-      - [0xD3770, data, game_data/g_XplusNextrandomintegerData]
-      - [0xD3778, data, game_data/g_TsmosRequestfrontendshutdownEnergyRTextWords_usrev1_D3778]
-      - [0xD3784, data, game_data/g_frontendShutdownRetainedMixedData]
+      - [0xD3770, data, game_data/g_xplusRandomState]
+      - [0xD3774, data, game_data/g_randomStateFill]
+      - [0xD3780, data, game_data/g_stdioResourceOpenCount]
+      - [0xD3784, data, game_data/g_stdioResourceReadyCookie]
+      - [0xD3788, data, game_data/g_stdioFormattedLength]
+      - [0xD378C, data, game_data/g_stdioScratchCallback]
+      - [0xD3790, data, game_data/g_stdioArgumentWriteCallback]
+      - [0xD3794, data, game_data/g_stdioOpenCallback]
+      - [0xD3798, data, game_data/g_stdioCloseCallback]
+      - [0xD379C, data, game_data/g_stdioReadCallback]
+      - [0xD37A0, data, game_data/g_stdioWriteCallback]
+      - [0xD37A4, data, game_data/g_stdioSeekCallback]
+      - [0xD37A8, data, game_data/g_stdioTellCallback]
+      - [0xD37AC, data, game_data/g_stdioEndCallback]
+      - [0xD37B0, data, game_data/g_stdioResourceStream]
+      - [0xD37C4, data, game_data/g_resourceStreamFill]
+      - [0xD37D0, data, game_data/g_frameHeapsAllocated]
+      - [0xD37D4, data, game_data/g_frameHeapBuffers]
+      - [0xD37DC, data, game_data/g_frameHeapFreeByteStats]
+      - [0xD37E8, data, game_data/g_frameHeapLowUsageStats]
+      - [0xD37F4, data, game_data/g_frameHeapHighUsageStats]
+      - [0xD3800, data, game_data/g_numericWidgetClipLeft]
+      - [0xD3804, data, game_data/g_numericWidgetClipTop]
+      - [0xD3808, data, game_data/g_numericWidgetClipRight]
+      - [0xD380C, data, game_data/g_numericWidgetClipBottom]
       - [0xD3810, rodata, game_data/literals_N64Eng_SetClipBounds]
       - [0xD3818, data, game_data/g_uiFrameCounter]
   - name: numeric_widget_event_ids__storage_words
@@ -5873,18 +5895,24 @@ segments:
       - [0xE2640, rodata, game_data/literals_Frontend_HandleMatchMenuMessage]
       - [0xE2654, data, game_data/g_matchOptionValues]
       - [0xE2660, rodata, game_data/literals_Frontend_StoreMatchOptionWidgets]
-  - name: frontend_small_word_pair
+  - name: setup_preview_start
     type: code
     start: 0xE2698
     vram: 0x800E1A98
     subsegments:
-      - [0xE2698, data, frontend_small_word_pair/g_frontendSmallWordPair]
+      - [0xE2698, data, game_data/g_setupPreviewPrefix]
   - name: game_data_E26A0
     type: code
     start: 0xE26A0
     vram: 0x800E1AA0
     subsegments:
-      - [0xE26A0, rodata, game_data/k_SetupEncodedWords]
+      - [0xE26A0, data, game_data/g_setupRowPreviewScale]
+      - [0xE26A4, data, game_data/g_setupRowPreviewYOffset]
+      - [0xE26A8, data, game_data/g_setupRowPreviewY]
+      - [0xE26AC, data, game_data/g_setupPreviewDepth]
+      - [0xE26B0, data, game_data/g_setupExtraPreviewScale]
+      - [0xE26B4, data, game_data/g_setupExtraPreviewX]
+      - [0xE26B8, data, game_data/g_setupExtraPreviewY]
       - [0xE26BC, rodata, game_data/literals_Frontend_DrawSetupResultPanels]
       - [0xE26D0, rodata, game_data/literals_ScenarioSetup_UpdateSetupTransition]
       - [0xE2714, data, game_data/g_scenarioSetupLabelRecord]
