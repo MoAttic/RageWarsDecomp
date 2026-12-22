@@ -9,6 +9,7 @@
 #endif
 #if defined(VERSION_US_REV1)
 #include "Engine/Cache/loader.h"
+#include "Engine/Cache/read_messages.h"
 #endif
 #if defined(VERSION_US_REV1)
 #include "Engine/textload.h"
@@ -137,9 +138,9 @@ void Cartridge_RunReadWorkerRev1(s32 cartridgeReadWorker) {
 
     for (;;) {
         osRecvMesg(&((struct CartridgeReadWorker *)(cartridgeReadWorker))->requestQueueStorage, &request, 1);
-        if (request == (struct CartridgeReadRequest *)0xBEEFDEAD) {
-            osSetTimer(&timer, 0, 3750000, &((struct CartridgeReadWorker *)(cartridgeReadWorker))->requestQueueStorage, (void *)0xDEADBEEF);
-        } else if (request == (struct CartridgeReadRequest *)0xDEADBEEF) {
+        if ((u32)request == CARTRIDGE_START_DEBUG_TIMER) {
+            osSetTimer(&timer, 0, 3750000, &((struct CartridgeReadWorker *)(cartridgeReadWorker))->requestQueueStorage, (OSMesg)CARTRIDGE_DEBUG_TICK);
+        } else if ((u32)request == CARTRIDGE_DEBUG_TICK) {
             if (TextLoad_IsArtsendTexturePreviewEnabled() != 0) {
                 Libultra_RunDebugLinkCommands();
             }

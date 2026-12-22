@@ -376,9 +376,9 @@ s32 ItemMenu_RestoreBootMemory(void) {
         SetN64_CopyString(g_systemBootMarker, name);
     }
     if (g_systemBootMarkerComparison == 0) {
-        src = (u32 *)0xB0001000;
-        dst = (u32 *)0x80000400;
-        piStatus = (u32 *)0xA4600010;
+        src = (u32 *)PHYS_TO_K1(PI_DOM1_ADDR2 + 0x1000);
+        dst = (u32 *)PHYS_TO_K0(0x400);
+        piStatus = (u32 *)PHYS_TO_K1(PI_STATUS_REG);
         count = 262143;
         do {
             status = *piStatus & 3;

@@ -518,6 +518,8 @@
     - J
       - [constants](Source/Data/Frontend/J/constants.md): 2 types, 0 functions
   - Overlays
+    - Actor
+      - [linktables](Source/Data/Overlays/Actor/linktables.md): 1 type, 0 functions
     - Controller
       - [resources](Source/Data/Overlays/Controller/resources.md): 1 type, 0 functions
 - Engine

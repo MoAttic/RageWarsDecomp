@@ -1,6 +1,7 @@
 #include "Gfxdata/audio_decodeframe_data.h"
 #include "LIBC.H"
 #include "Engine/session.h"
+#include "Engine/Cache/read_messages.h"
 #include "Render/material_color_and_fog_views.h"
 #include "World/barrel_spawnactoreffect_data.h"
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
@@ -1011,7 +1012,7 @@ void SetN64_RunGameLoop(GameSession *session) {
 #if defined(VERSION_US_REV1)
     /* the callback is passed as its physical address, without the KSEG0 bit */
     Libultra_SetDebugLinkCallback((int)addrLow_Tengine_QueryArtsendOverride);
-    osSendMesg((OSMesgQueue *)g_debugLinkNotificationQueue, (OSMesg)0xBEEFDEAD, 0);
+    osSendMesg((OSMesgQueue *)g_debugLinkNotificationQueue, (OSMesg)CARTRIDGE_START_DEBUG_TIMER, 0);
 #endif
     for (i = 0; i < g_renderFrameBufferCount; i++) {
         XPlus_FillMemory(g_colorImageBuffers[i], 0, g_hudReferenceViewportWidth * g_hudReferenceViewportHeight * 2);

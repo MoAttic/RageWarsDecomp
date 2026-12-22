@@ -4247,7 +4247,7 @@ EventHandlerRecord g_frontendSliderTransitionHandlerWords[7] = {
 #if defined(VERSION_US_REV1)
 extern unsigned int g_FrontendDispatchnodepairmenueventData[2];
 EventHandlerRecord g_menuNodePairEventHandlers[4] = {
-    { 3590, 33, (void *)0x00439F10 },
+    { 3590, 33, (void *)((u32)Frontend_WrapNodePairUsRev1 - K0BASE) },
     { 2, 33, g_frontend_CancelNodePairMenuEntry },
     { 1, 33, g_frontend_UpdateTimedTransitionEntry },
     { 0, 0, 0 },
