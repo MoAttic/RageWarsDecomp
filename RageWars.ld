@@ -96309,36 +96309,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150004 0x00462004 (INFO) : AT(0x150004) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b004.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyStunAndReset .rdata.g_earlyStunAndReset);
     }
     .debug_symbols_and_assets_earlier_150004.bss ADDR(.debug_symbols_and_assets_earlier_150004) + SIZEOF(.debug_symbols_and_assets_earlier_150004) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b004.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150030 0x00462030 (INFO) : AT(0x150030) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B030) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.data.g_pickupLeftover_eu_15B030);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B038) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.data.g_pickupLeftover_eu_15B038);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyRoundEndTargets .rdata.g_earlyRoundEndTargets);
     }
     .debug_symbols_and_assets_earlier_150030.bss ADDR(.debug_symbols_and_assets_earlier_150030) + SIZEOF(.debug_symbols_and_assets_earlier_150030) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_15003C 0x0046203C (INFO) : AT(0x15003C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b03c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyDeathStates .rdata.g_earlyDeathStates);
     }
     .debug_symbols_and_assets_earlier_15003C.bss ADDR(.debug_symbols_and_assets_earlier_15003C) + SIZEOF(.debug_symbols_and_assets_earlier_15003C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b03c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96350,11 +96345,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_15016C 0x0046216C (INFO) : AT(0x15016C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b16c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySequenceStates .rdata.g_earlySequenceStates);
     }
     .debug_symbols_and_assets_earlier_15016C.bss ADDR(.debug_symbols_and_assets_earlier_15016C) + SIZEOF(.debug_symbols_and_assets_earlier_15016C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b16c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96506,36 +96501,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_15046C 0x0046246C (INFO) : AT(0x15046C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b46c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondStunAndReset .rdata.g_earlySecondStunAndReset);
     }
     .debug_symbols_and_assets_earlier_15046C.bss ADDR(.debug_symbols_and_assets_earlier_15046C) + SIZEOF(.debug_symbols_and_assets_earlier_15046C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b46c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150498 0x00462498 (INFO) : AT(0x150498) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B498) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.data.g_pickupLeftover_eu_15B498);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B4A0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.data.g_pickupLeftover_eu_15B4A0);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondRoundEndTargets .rdata.g_earlySecondRoundEndTargets);
     }
     .debug_symbols_and_assets_earlier_150498.bss ADDR(.debug_symbols_and_assets_earlier_150498) + SIZEOF(.debug_symbols_and_assets_earlier_150498) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1504A4 0x004624A4 (INFO) : AT(0x1504A4) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b4a4.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondDeathStates .rdata.g_earlySecondDeathStates);
     }
     .debug_symbols_and_assets_earlier_1504A4.bss ADDR(.debug_symbols_and_assets_earlier_1504A4) + SIZEOF(.debug_symbols_and_assets_earlier_1504A4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b4a4.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -96569,28 +96559,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1505D4 0x004625D4 (INFO) : AT(0x1505D4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B5D4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B5D4);
-        . = MAX(., 0x14C);
-        . = DEFINED(__align8_g_pickupPackedThreeFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupPackedThreeFloats);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B75C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B75C);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_pickupMinusOneInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupMinusOneInts);
-        . = MAX(., 0x1B4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B788) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B788);
-        . = MAX(., 0x1C8);
-        . = DEFINED(__align8_g_pickupFourHundredPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupFourHundredPackedFloats);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondSequenceStates .rdata.g_earlySecondSequenceStates);
     }
     .debug_symbols_and_assets_earlier_1505D4.bss ADDR(.debug_symbols_and_assets_earlier_1505D4) + SIZEOF(.debug_symbols_and_assets_earlier_1505D4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104507,23 +104480,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B000 0x00462000 (INFO) : AT(0x15B000) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15B000) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15B000);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyStunEnter .rdata.g_earlyStunEnter);
     }
     .debug_symbols_earlier_15B000.bss ADDR(.debug_symbols_earlier_15B000) + SIZEOF(.debug_symbols_earlier_15B000) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B004 0x00462004 (INFO) : AT(0x15B004) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b004.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyStunAndReset .rdata.g_earlyStunAndReset);
     }
     .debug_symbols_earlier_15B004.bss ADDR(.debug_symbols_earlier_15B004) + SIZEOF(.debug_symbols_earlier_15B004) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b004.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104547,16 +104518,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B030 0x00462030 (INFO) : AT(0x15B030) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B030) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.data.g_pickupLeftover_eu_15B030);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B038) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.data.g_pickupLeftover_eu_15B038);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyRoundEndTargets .rdata.g_earlyRoundEndTargets);
     }
     .debug_symbols_earlier_15B030.bss ADDR(.debug_symbols_earlier_15B030) + SIZEOF(.debug_symbols_earlier_15B030) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b030.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104568,11 +104534,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B03C 0x0046203C (INFO) : AT(0x15B03C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b03c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyDeathStates .rdata.g_earlyDeathStates);
     }
     .debug_symbols_earlier_15B03C.bss ADDR(.debug_symbols_earlier_15B03C) + SIZEOF(.debug_symbols_earlier_15B03C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b03c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104722,23 +104688,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B168 0x00462168 (INFO) : AT(0x15B168) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15B168) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15B168);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlyRegenerationEnter .rdata.g_earlyRegenerationEnter);
     }
     .debug_symbols_earlier_15B168.bss ADDR(.debug_symbols_earlier_15B168) + SIZEOF(.debug_symbols_earlier_15B168) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B16C 0x0046216C (INFO) : AT(0x15B16C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b16c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySequenceStates .rdata.g_earlySequenceStates);
     }
     .debug_symbols_earlier_15B16C.bss ADDR(.debug_symbols_earlier_15B16C) + SIZEOF(.debug_symbols_earlier_15B16C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b16c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104992,48 +104956,41 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B468 0x00462468 (INFO) : AT(0x15B468) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15B468) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15B468);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondStunEnter .rdata.g_earlySecondStunEnter);
     }
     .debug_symbols_earlier_15B468.bss ADDR(.debug_symbols_earlier_15B468) + SIZEOF(.debug_symbols_earlier_15B468) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B46C 0x0046246C (INFO) : AT(0x15B46C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b46c.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondStunAndReset .rdata.g_earlySecondStunAndReset);
     }
     .debug_symbols_earlier_15B46C.bss ADDR(.debug_symbols_earlier_15B46C) + SIZEOF(.debug_symbols_earlier_15B46C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b46c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B498 0x00462498 (INFO) : AT(0x15B498) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B498) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.data.g_pickupLeftover_eu_15B498);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B4A0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.data.g_pickupLeftover_eu_15B4A0);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondRoundEndTargets .rdata.g_earlySecondRoundEndTargets);
     }
     .debug_symbols_earlier_15B498.bss ADDR(.debug_symbols_earlier_15B498) + SIZEOF(.debug_symbols_earlier_15B498) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b498.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B4A4 0x004624A4 (INFO) : AT(0x15B4A4) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b4a4.c.o(.data);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondDeathStates .rdata.g_earlySecondDeathStates);
     }
     .debug_symbols_earlier_15B4A4.bss ADDR(.debug_symbols_earlier_15B4A4) + SIZEOF(.debug_symbols_earlier_15B4A4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b4a4.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105045,40 +105002,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B5D0 0x004625D0 (INFO) : AT(0x15B5D0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15B5D0) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15B5D0);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondRegenerationEnter .rdata.g_earlySecondRegenerationEnter);
     }
     .debug_symbols_earlier_15B5D0.bss ADDR(.debug_symbols_earlier_15B5D0) + SIZEOF(.debug_symbols_earlier_15B5D0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B5D4 0x004625D4 (INFO) : AT(0x15B5D4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B5D4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B5D4);
-        . = MAX(., 0x14C);
-        . = DEFINED(__align8_g_pickupPackedThreeFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupPackedThreeFloats);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B75C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B75C);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_pickupMinusOneInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupMinusOneInts);
-        . = MAX(., 0x1B4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15B788) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupLeftover_eu_15B788);
-        . = MAX(., 0x1C8);
-        . = DEFINED(__align8_g_pickupFourHundredPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.data.g_pickupFourHundredPackedFloats);
+        Source/Ai/early_sequence_movement.c.o(.rodata.g_earlySecondSequenceStates .rdata.g_earlySecondSequenceStates);
     }
     .debug_symbols_earlier_15B5D4.bss ADDR(.debug_symbols_earlier_15B5D4) + SIZEOF(.debug_symbols_earlier_15B5D4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15b5d4.c.o(.bss .sbss COMMON);
+        Source/Ai/early_sequence_movement.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)

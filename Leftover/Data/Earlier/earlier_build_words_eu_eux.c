@@ -312,30 +312,6 @@ unsigned char g_earlierBuildBytes_eu_154358[40] = {
 #endif
 
 #if defined(VERSION_EU)
-unsigned char g_earlierBuildBytes_eu_15B000[4] = {
-    0x00, 0x22, 0x73, 0x28,
-};
-#endif
-
-#if defined(VERSION_EU)
-unsigned char g_earlierBuildBytes_eu_15B168[4] = {
-    0x00, 0x22, 0x70, 0x48,
-};
-#endif
-
-#if defined(VERSION_EU)
-unsigned char g_earlierBuildBytes_eu_15B468[4] = {
-    0x00, 0x22, 0x73, 0x28,
-};
-#endif
-
-#if defined(VERSION_EU)
-unsigned char g_earlierBuildBytes_eu_15B5D0[4] = {
-    0x00, 0x22, 0x70, 0x48,
-};
-#endif
-
-#if defined(VERSION_EU)
 unsigned char g_earlierBuildBytes_eu_15B950[4] = {
     0x00, 0x23, 0x51, 0x78,
 };
