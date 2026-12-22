@@ -2459,7 +2459,6 @@ Page: [numeric_widget_event_table](../Include/Data/Ui/numeric_widget_event_table
 Page: [ribbon_blend_resource_data](../Include/Data/Ui/ribbon_blend_resource_data.md)
 
 - [ribbon_blend_resource_data struct RibbonBlendKeyData](../Include/Data/Ui/ribbon_blend_resource_data.md#struct-ribbonblendkeydata): No docblock yet.
-- [ribbon_blend_resource_data struct FrontendRibbonResourceData](../Include/Data/Ui/ribbon_blend_resource_data.md#struct-frontendribbonresourcedata): No docblock yet.
 
 ## Include/Data/Ui/type_text_event_table.h
 
@@ -2620,7 +2619,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct CharacterKeyedReferences](../Include/Data/rest_source_records.md#struct-characterkeyedreferences): No docblock yet.
 - [rest_source_records struct CommonConstantWordsLayout](../Include/Data/rest_source_records.md#struct-commonconstantwordslayout): No docblock yet.
 - [rest_source_records struct CommonEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-commonencodedwordslayout): No docblock yet.
-- [rest_source_records struct CommonEncodedWordsBlock1Layout](../Include/Data/rest_source_records.md#struct-commonencodedwordsblock1layout): No docblock yet.
 - [rest_source_records struct RestaudioGlobalsLayout302](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout302): No docblock yet.
 - [rest_source_records struct RestaudioGlobalsLayout303](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout303): No docblock yet.
 - [rest_source_records struct FrontendShutdownWritableWordsLayout](../Include/Data/rest_source_records.md#struct-frontendshutdownwritablewordslayout): No docblock yet.

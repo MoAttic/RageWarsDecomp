@@ -1249,14 +1249,6 @@ typedef struct CommonEncodedWordsLayout {
     u32 libraryStateAndFill[27];
 } CommonEncodedWordsLayout;
 
-typedef struct CommonEncodedWordsBlock1Layout {
-    char text[8];
-    float constants[60];
-    void * references[21];
-    float constants2[19];
-} CommonEncodedWordsBlock1Layout;
-typedef char CommonEncodedWordsBlock1LayoutSizeCheck[sizeof(CommonEncodedWordsBlock1Layout) == 408 ? 1 : -1];
-extern CommonEncodedWordsBlock1Layout k_commonFragment;
 
 typedef struct RestaudioGlobalsLayout302 {
     void * audioGlobals;

@@ -10,20 +10,7 @@ typedef struct RibbonBlendKeyData {
     u32 retainedWords[2];
 } RibbonBlendKeyData;
 
-/* Five TSmos state aliases precede the ribbon resource header. The six
- * resource pointers select keys 0, 2, 4, 10, 16 and 18 at offset 32. */
-typedef struct FrontendRibbonResourceData {
-    s32 shutdown;
-    s32 controller;
-    s32 active;
-    s32 modeOne;
-    s32 timer;
-    u32 retainedHeaderWord;
-    u8 retainedHeaderBytes[8];
-    RibbonBlendKeyData keys[20];
-} FrontendRibbonResourceData;
-
 typedef char RibbonBlendKeyDataSize[(sizeof(RibbonBlendKeyData) == 20) ? 1 : -1];
-typedef char FrontendRibbonResourceDataSize[(sizeof(FrontendRibbonResourceData) == 432) ? 1 : -1];
+extern RibbonBlendKeyData g_ribbonBlendKeys[20];
 extern int g_ribbonBlendResourceTable[6];
 #endif

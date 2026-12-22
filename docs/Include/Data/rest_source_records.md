@@ -1032,14 +1032,6 @@ struct CommonEncodedWordsLayout
 
 No docblock yet.
 
-### struct CommonEncodedWordsBlock1Layout
-
-```c
-struct CommonEncodedWordsBlock1Layout
-```
-
-No docblock yet.
-
 ### struct RestaudioGlobalsLayout302
 
 ```c

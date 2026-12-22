@@ -66072,9 +66072,8 @@ SECTIONS
         . = MAX(., 0x378);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
-        . = MAX(., 0x380);
-        . = DEFINED(__align8_g_ribbonBlendResources) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_ribbonBlendResources);
+        . = MAX(., 0x37C);
+        Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x51C);
         Source/Data/tsmos_setmodeoneflag.c.o(.data);
     }
@@ -66302,9 +66301,8 @@ SECTIONS
         . = MAX(., 0x7C);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_ribbonBlendResources) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_ribbonBlendResources);
+        . = MAX(., 0x80);
+        Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x220);
         Source/Data/tsmos_setmodeoneflag.c.o(.data);
     }
@@ -66607,6 +66605,7 @@ SECTIONS
         . = MAX(., 0x644);
         . = DEFINED(__align8_g_tsmosFloatWordTable) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_tsmosFloatWordTable);
+        Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x7F4);
         Source/Data/tsmos_setmodeoneflag.c.o(.data);
         . = MAX(., 0x814);
@@ -66826,6 +66825,7 @@ SECTIONS
         . = MAX(., 0x36C);
         . = DEFINED(__align8_g_tsmosUpdateFrontendWritable) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_tsmosUpdateFrontendWritable);
+        Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x51C);
         Source/Data/tsmos_setmodeoneflag.c.o(.data);
     }
@@ -68151,11 +68151,7 @@ SECTIONS
         . = DEFINED(__align8_g_TsmosSetmodeoneflag) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_TsmosSetmodeoneflag);
         . = MAX(., 0x4);
-        . = DEFINED(__align8_g_TsmosUpdatefrontend) ? ALIGN(8) : .;
-        Source/Data/tsmos_setmodeoneflag.c.o(.data.g_TsmosUpdatefrontend);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_k_commonFragment) ? ALIGN(8) : .;
-        Source/Data/tsmos_setmodeoneflag.c.o(.data.k_commonFragment);
+        Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x1A4);
         . = DEFINED(__align8_g_ribbonBlendResourceTable) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_ribbonBlendResourceTable);

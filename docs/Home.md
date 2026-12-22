@@ -260,7 +260,7 @@
 - Data
   - [g_unlockgatedlistscreen](Include/Data/g_unlockgatedlistscreen.md): 1 type, 0 functions
   - [initialized_runtime_buffers](Include/Data/initialized_runtime_buffers.md): 2 types, 0 functions
-  - [rest_source_records](Include/Data/rest_source_records.md): 289 types, 0 functions
+  - [rest_source_records](Include/Data/rest_source_records.md): 288 types, 0 functions
   - [rom_callback_word](Include/Data/rom_callback_word.md): 1 type, 0 functions
   - [totals_panels](Include/Data/totals_panels.md): 5 types, 0 functions
   - CharacterPreview
@@ -273,7 +273,7 @@
   - Ui
     - [event_handler_record](Include/Data/Ui/event_handler_record.md): 1 type, 0 functions
     - [numeric_widget_event_table](Include/Data/Ui/numeric_widget_event_table.md): 1 type, 0 functions
-    - [ribbon_blend_resource_data](Include/Data/Ui/ribbon_blend_resource_data.md): 2 types, 0 functions
+    - [ribbon_blend_resource_data](Include/Data/Ui/ribbon_blend_resource_data.md): 1 type, 0 functions
     - [type_text_event_table](Include/Data/Ui/type_text_event_table.md): 1 type, 0 functions
   - WeaponCallbacks
     - [weapon_fire_state_table](Include/Data/WeaponCallbacks/weapon_fire_state_table.md): 3 types, 0 functions

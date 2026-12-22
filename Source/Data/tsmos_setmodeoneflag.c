@@ -88,31 +88,20 @@ s32 g_TsmosSetmodeoneflag[1] = {
     1,
 };
 
-s32 g_TsmosUpdatefrontend[2] = {
-    0, 1,
-};
-
-CommonEncodedWordsBlock1Layout k_commonFragment = {
-    "..\000\000Invi",
-    { 5.0f, 0.0f, 0.0f, 0.0f, 0.0f, -5.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 5.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.5450846f, 4.7552824f, 0.0f, 0.0f, 0.0f, -4.0450845f, 2.938926f, 0.0f, 0.0f, 0.0f, -4.0450845f, -2.938926f, 0.0f, 0.0f, 0.0f, 1.5450846f, -4.7552824f, 0.0f, 0.0f, 0.0f, 5.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-    { (void *)&g_tlbMissExceptionVector, 0, 0, 0, 0, (void *)&g_tlbMissExceptionVector, (void *)&g_tlbMissExceptionVector, 0, 0, 0, 0, (void *)&g_tlbMissExceptionVector, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
-};
-
 char g_evementSexysteveText[20] = "EVEMENT sexysteve";
 
 #endif
 
 
 /* The six key selections follow the resource header in every build. */
-extern char g_ribbonBlendResources[];
+#include "Data/Ui/ribbon_blend_resource_data.h"
 int g_ribbonBlendResourceTable[6] = {
-    (int)(g_ribbonBlendResources + 0x0C),
-    (int)(g_ribbonBlendResources + 0x34),
-    (int)(g_ribbonBlendResources + 0x5C),
-    (int)(g_ribbonBlendResources + 0xD4),
-    (int)(g_ribbonBlendResources + 0x14C),
-    (int)(g_ribbonBlendResources + 0x174),
+    (int)&g_ribbonBlendKeys[0],
+    (int)&g_ribbonBlendKeys[2],
+    (int)&g_ribbonBlendKeys[4],
+    (int)&g_ribbonBlendKeys[10],
+    (int)&g_ribbonBlendKeys[16],
+    (int)&g_ribbonBlendKeys[18],
 };
 
 int g_particleQuadDisplayListState = 0;

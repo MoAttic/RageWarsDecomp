@@ -16,14 +16,6 @@ struct RibbonBlendKeyData
 
 No docblock yet.
 
-### struct FrontendRibbonResourceData
-
-```c
-struct FrontendRibbonResourceData
-```
-
-No docblock yet.
-
 ## Functions
 
 None.
@@ -33,5 +25,5 @@ None.
 ## Related
 
 - Uses: [types](../../types.md)
-- Used By: [N64_Eng](../../../Source/Ui/Quag/N64_Eng.md)
+- Used By: [tsmos_setmodeoneflag](../../../Source/Data/tsmos_setmodeoneflag.md), [N64_Eng](../../../Source/Ui/Quag/N64_Eng.md)
 - Related Blobs: none
