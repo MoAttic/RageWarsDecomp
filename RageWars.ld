@@ -93621,28 +93621,11 @@ SECTIONS
     .french_legal_entertainment_inc 0x0045F3F4 : AT(0x14D3F4) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_frenchLegalEntertainmentInc) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalEntertainmentInc);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_frenchLegalCopyrightAcclaim) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalCopyrightAcclaim);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_frenchLegalDacclaimEntertainmentInc) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalDacclaimEntertainmentInc);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_frenchLegalAcclaimEstUneDivision) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalAcclaimEstUneDivision);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_creditsTextUnStudioAcclaimLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_creditsTextUnStudioAcclaimLowercase);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_frenchLegalIguanaEntertainment) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.data.g_frenchLegalIguanaEntertainment);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchStudioNotices .rdata.g_frenchStudioNotices);
     }
     .french_legal_entertainment_inc.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_legal_entertainment_inc.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93815,82 +93798,11 @@ SECTIONS
     .french_press_any_key 0x0045F704 : AT(0x14D704) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_frenchPressAnyKey) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchPressAnyKey);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_frenchCreditsLauraAlexEricTeresaChetCatEt) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsLauraAlexEricTeresaChetCatEt);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_frenchCreditsKtMikeSqueakDroopyBillRobDan) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsKtMikeSqueakDroopyBillRobDan);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_creditsTextMachelleEtVincentLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMachelleEtVincentLowercase);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_creditsTextMmmmmmmViperLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMmmmmmmViperLowercase);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_creditsTextMichaelSimmonsLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMichaelSimmonsLowercase);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_frenchCreditsBrettGow) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsBrettGow);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_creditsTextTomBassLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextTomBassLowercase);
-        . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_frenchCreditsDonJackson) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDonJackson);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_frenchCreditsCasperFieldFerHangin) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsCasperFieldFerHangin);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_frenchCreditsEchoFarmFerDaTunes) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsEchoFarmFerDaTunes);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_frenchCreditsGinaNomellini) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsGinaNomellini);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_creditsTextTheZachsterLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextTheZachsterLowercase);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_creditsTextMaxxbassParKsWavesLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMaxxbassParKsWavesLowercase);
-        . = MAX(., 0x16C);
-        . = DEFINED(__align8_g_frenchCreditsJefferyGreenDeSweetwater) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsJefferyGreenDeSweetwater);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_frenchCreditsCjDeEventide) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsCjDeEventide);
-        . = MAX(., 0x198);
-        . = DEFINED(__align8_g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc);
-        . = MAX(., 0x1C0);
-        . = DEFINED(__align8_g_creditsTextMikePruittDeActorsClearinghouseLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMikePruittDeActorsClearinghouseLowercase);
-        . = MAX(., 0x1E4);
-        . = DEFINED(__align8_g_frenchCreditsDaveEtMattDeSatelliteStudio) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDaveEtMattDeSatelliteStudio);
-        . = MAX(., 0x208);
-        . = DEFINED(__align8_g_creditsTextMariaParadisoLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextMariaParadisoLowercase);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_creditsTextSteveEtColleenDienstbierLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_creditsTextSteveEtColleenDienstbierLowercase);
-        . = MAX(., 0x234);
-        . = DEFINED(__align8_g_frenchCreditsDanEtBarbaraDienstbier) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsDanEtBarbaraDienstbier);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_frenchCreditsJaneBroumleyPourSaPatience) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.data.g_frenchCreditsJaneBroumleyPourSaPatience);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchDemoAcknowledgments .rdata.g_frenchDemoAcknowledgments);
     }
     .french_press_any_key.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_press_any_key.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94140,22 +94052,11 @@ SECTIONS
     .french_credits_ifs_james_craddock 0x0045FD94 : AT(0x14DD94) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_frenchCreditsIfsJamesCraddock) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsIfsJamesCraddock);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_creditsTextProducteurDouglasYellinLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextProducteurDouglasYellinLowercase);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_creditsTextPourAcclaimEntertainmentLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_creditsTextPourAcclaimEntertainmentLowercase);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_frenchCreditsDuSon) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.data.g_frenchCreditsDuSon);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchProducerLines .rdata.g_frenchProducerLines);
     }
     .french_credits_ifs_james_craddock.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_ifs_james_craddock.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94171,11 +94072,11 @@ SECTIONS
     .french_credits_des_graphismes 0x0045FE34 : AT(0x14DE34) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_des_graphismes.c.o(.data);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchGraphicsLine .rdata.g_frenchGraphicsLine);
     }
     .french_credits_des_graphismes.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_des_graphismes.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94191,11 +94092,11 @@ SECTIONS
     .french_credits_digital_productions 0x0045FE80 : AT(0x14DE80) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_digital_productions.c.o(.data);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchProductionLine .rdata.g_frenchProductionLine);
     }
     .french_credits_digital_productions.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_digital_productions.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94263,11 +94164,11 @@ SECTIONS
     .french_credits_loppement_et_de 0x0045FF70 : AT(0x14DF70) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_loppement_et_de.c.o(.data);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchDevelopmentFragment .rdata.g_frenchDevelopmentFragment);
     }
     .french_credits_loppement_et_de.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_loppement_et_de.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94395,31 +94296,11 @@ SECTIONS
     .french_credits_entaires 0x004601B8 : AT(0x14E1B8) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_frenchCreditsEntaires) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsEntaires);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_frenchCreditsDavidDienstbierEstOblivion) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsDavidDienstbierEstOblivion);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_creditsTextRyanWickerhamEstPrimagenLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextRyanWickerhamEstPrimagenLowercase);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_frenchCreditsBernadetteNasonEstAdon) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsBernadetteNasonEstAdon);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_frenchCreditsDeanSeltzerEstTurok) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_frenchCreditsDeanSeltzerEstTurok);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_creditsTextVoixLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextVoixLowercase);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_creditsTextRandyBuckLowercase) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.data.g_creditsTextRandyBuckLowercase);
+        Source/Frontend/french_demo_credits.c.o(.rodata.g_frenchVoiceCast .rdata.g_frenchVoiceCast);
     }
     .french_credits_entaires.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/Turok2Relics/french_credits_entaires.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_credits.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
