@@ -308,5 +308,15 @@ const u8 g_fontDigit3Row12[8] = { FONT_DIGIT3_ROW12 };
 const u8 g_fontDigit5Row0[8] = { FONT_DIGIT5_ROW0 };
 const u8 g_fontDigit5Row12[4] = { FONT_DIGIT5_ROW12 };
 const u8 g_fontDigit6Row4[12] = { FONT_DIGIT6_ROW4 };
+const u8 g_fontDigit7Row4[4] = { FONT_DIGIT7_ROW4 };
+const u8 g_fontDigit8Row4[4] = { FONT_DIGIT8_ROW4 };
+const u8 g_fontDigit8Row12[4] = { FONT_DIGIT8_ROW12 };
+const u8 g_fontDigit9Row4[4] = { FONT_DIGIT9_ROW4 };
+const u8 g_fontDigit9Row12[8] = { FONT_DIGIT9_ROW12 };
+const u8 g_fontColonRow8[4] = { FONT_COLON_ROW8 };
+const u8 g_fontSemicolonRow0[4] = { FONT_SEMICOLON_ROW0 };
+const u8 g_fontSemicolonRow8[64] = { FONT_SEMICOLON_ROW8 };
+const u8 g_fontAtRow4[4] = { FONT_AT_ROW4 };
+const u8 g_fontAtRow12[8] = { FONT_AT_ROW12 };
 #endif
 #endif
