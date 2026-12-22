@@ -93865,11 +93865,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D574 0x0045F574 (INFO) : AT(0x14D574) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedfirstinpickupfloatsfloats.c.o(.data);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchReleaseLabelEnd .rdata.g_frenchReleaseLabelEnd);
     }
     .debug_symbols_and_assets_earlier_14D574.bss ADDR(.debug_symbols_and_assets_earlier_14D574) + SIZEOF(.debug_symbols_and_assets_earlier_14D574) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedfirstinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93881,22 +93881,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D57C 0x0045F57C (INFO) : AT(0x14D57C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeDigitsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_pickupPackedBeforeDigitsFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupDigitText998) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_pickupDigitText998);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextTurok2SeedsOfEvilBeforePourUnMaximum) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_creditsTextTurok2SeedsOfEvilBeforePourUnMaximum);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_creditsTextPourUnMaximumDe4Joueurs) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_creditsTextPourUnMaximumDe4Joueurs);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchReleaseDetails .rdata.g_frenchReleaseDetails);
     }
     .debug_symbols_and_assets_earlier_14D57C.bss ADDR(.debug_symbols_and_assets_earlier_14D57C) + SIZEOF(.debug_symbols_and_assets_earlier_14D57C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93908,43 +93897,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D5C4 0x0045F5C4 (INFO) : AT(0x14D5C4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeMortFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedBeforeMortFloats);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_creditsTextMort) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_creditsTextMort);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_frenchBoxFeatureDesBossIncroyables) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureDesBossIncroyables);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_frenchBoxFeature30EnnemisTerrifiants) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature30EnnemisTerrifiants);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_frenchBoxFeature6MondesMassifs) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature6MondesMassifs);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_frenchBoxFeature24ArmesDeDestruction) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature24ArmesDeDestruction);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_pickupPackedBeforeComprendFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedBeforeComprendFloats);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_frenchBoxFeatureComprend) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureComprend);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_frenchBoxFeatureEstUnJeuPourAdultes) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureEstUnJeuPourAdultes);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_creditsTextTurok2SeedsOfEvil) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_creditsTextTurok2SeedsOfEvil);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_pickupPackedAfterTurokSeedsOfEvilFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedAfterTurokSeedsOfEvilFloats);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchFeatures .rdata.g_frenchFeatures);
     }
     .debug_symbols_and_assets_earlier_14D5C4.bss ADDR(.debug_symbols_and_assets_earlier_14D5C4) + SIZEOF(.debug_symbols_and_assets_earlier_14D5C4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93956,19 +93913,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D69C 0x0045F69C (INFO) : AT(0x14D69C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeNstrationFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.data.g_pickupPackedBeforeNstrationFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_creditsTextNstration) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.data.g_creditsTextNstration);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_pickupPackedAfterNstrationFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.data.g_pickupPackedAfterNstrationFloats);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchDemoNotice .rdata.g_frenchDemoNotice);
     }
     .debug_symbols_and_assets_earlier_14D69C.bss ADDR(.debug_symbols_and_assets_earlier_14D69C) + SIZEOF(.debug_symbols_and_assets_earlier_14D69C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93980,16 +93929,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D6BC 0x0045F6BC (INFO) : AT(0x14D6BC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeLesAspectsLesPlusViolentsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforelesaspectslesplusviolentsfloats.c.o(.data.g_pickupPackedBeforeLesAspectsLesPlusViolentsFloats);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_frenchBoxFeatureLesAspectsLesPlusViolents) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforelesaspectslesplusviolentsfloats.c.o(.data.g_frenchBoxFeatureLesAspectsLesPlusViolents);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchContentNotice .rdata.g_frenchContentNotice);
     }
     .debug_symbols_and_assets_earlier_14D6BC.bss ADDR(.debug_symbols_and_assets_earlier_14D6BC) + SIZEOF(.debug_symbols_and_assets_earlier_14D6BC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforelesaspectslesplusviolentsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102446,11 +102390,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1583B0 0x0045F3B0 (INFO) : AT(0x1583B0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuptextsinglespace.c.o(.data);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchCreditSpace .rdata.g_frenchCreditSpace);
     }
     .debug_symbols_earlier_1583B0.bss ADDR(.debug_symbols_earlier_1583B0) + SIZEOF(.debug_symbols_earlier_1583B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuptextsinglespace.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102507,11 +102451,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158574 0x0045F574 (INFO) : AT(0x158574) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedfirstinpickupfloatsfloats.c.o(.data);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchReleaseLabelEnd .rdata.g_frenchReleaseLabelEnd);
     }
     .debug_symbols_earlier_158574.bss ADDR(.debug_symbols_earlier_158574) + SIZEOF(.debug_symbols_earlier_158574) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedfirstinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102523,22 +102467,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15857C 0x0045F57C (INFO) : AT(0x15857C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeDigitsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_pickupPackedBeforeDigitsFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupDigitText998) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_pickupDigitText998);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextTurok2SeedsOfEvilBeforePourUnMaximum) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_creditsTextTurok2SeedsOfEvilBeforePourUnMaximum);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_creditsTextPourUnMaximumDe4Joueurs) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.data.g_creditsTextPourUnMaximumDe4Joueurs);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchReleaseDetails .rdata.g_frenchReleaseDetails);
     }
     .debug_symbols_earlier_15857C.bss ADDR(.debug_symbols_earlier_15857C) + SIZEOF(.debug_symbols_earlier_15857C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforedigitsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102550,43 +102483,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1585C4 0x0045F5C4 (INFO) : AT(0x1585C4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeMortFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedBeforeMortFloats);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_creditsTextMort) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_creditsTextMort);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_frenchBoxFeatureDesBossIncroyables) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureDesBossIncroyables);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_frenchBoxFeature30EnnemisTerrifiants) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature30EnnemisTerrifiants);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_frenchBoxFeature6MondesMassifs) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature6MondesMassifs);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_frenchBoxFeature24ArmesDeDestruction) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeature24ArmesDeDestruction);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_pickupPackedBeforeComprendFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedBeforeComprendFloats);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_frenchBoxFeatureComprend) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureComprend);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_frenchBoxFeatureEstUnJeuPourAdultes) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_frenchBoxFeatureEstUnJeuPourAdultes);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_creditsTextTurok2SeedsOfEvil) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_creditsTextTurok2SeedsOfEvil);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_pickupPackedAfterTurokSeedsOfEvilFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.data.g_pickupPackedAfterTurokSeedsOfEvilFloats);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchFeatures .rdata.g_frenchFeatures);
     }
     .debug_symbols_earlier_1585C4.bss ADDR(.debug_symbols_earlier_1585C4) + SIZEOF(.debug_symbols_earlier_1585C4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforemortfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102598,16 +102499,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15869C 0x0045F69C (INFO) : AT(0x15869C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupPackedBeforeNstrationFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.data.g_pickupPackedBeforeNstrationFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_creditsTextNstration) ? ALIGN(8) : .;
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.data.g_creditsTextNstration);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchDemoNotice .rdata.g_frenchDemoNotice);
     }
     .debug_symbols_earlier_15869C.bss ADDR(.debug_symbols_earlier_15869C) + SIZEOF(.debug_symbols_earlier_15869C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforenstrationfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102623,11 +102519,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1586C8 0x0045F6C8 (INFO) : AT(0x1586C8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforelesaspectslesplusviolentsfloats.c.o(.data);
+        Source/Frontend/french_demo_text.c.o(.rodata.g_frenchContentNotice .rdata.g_frenchContentNotice);
     }
     .debug_symbols_earlier_1586C8.bss ADDR(.debug_symbols_earlier_1586C8) + SIZEOF(.debug_symbols_earlier_1586C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedbeforelesaspectslesplusviolentsfloats.c.o(.bss .sbss COMMON);
+        Source/Frontend/french_demo_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
