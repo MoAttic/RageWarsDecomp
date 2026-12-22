@@ -1,3 +1,4 @@
+#include "Io/debug_memory.h"
 #include "Pr/os_internal_error.h"
 #include "Engine/session.h"
 #include "Engine/textload.h"
@@ -694,69 +695,46 @@ const float k_vhandlerConstantWords[4] = {
     1.0e-06f, 2.0f, 1.0e-06f, 2.0f,
 };
 
+/* Eight version specific bytes separate the weapon offsets
+ * from the first debugger boundary. Only the table below is enumerated. */
 #if defined(VERSION_DE)
-struct {
-    MemoryBoundary boundaries[10];
-    s32 lastMappedSlot;
-    u32 retainedLoadByteInstruction;
-} g_debugMemoryAddressSpaceBoundaries __attribute__((aligned(4))) = {
-    { { 0x807fffff, 0x3 }, { 0x9fffffff, 0x0 }, { 0xa07fffff, 0x3 }, { 0xa3ffffff, 0x0 }, { 0xa4001fff, 0xb }, { 0xa5ffffff, 0x0 }, { 0xa63fffff, 0x7 }, { 0xafffffff, 0x0 }, { 0xb1fdffff, 0x7 }, { 0xffffffff, 0x0 } },
-    -2054,
-    0x92060009
-};
+MemoryBoundary g_debugMemoryPrefix = { 0x807FFFFF, MEMORY_READ | MEMORY_WRITE };
+#elif defined(VERSION_US)
+u32 g_debugMemoryPrefix[2] = { 0x52000058, 0x06000010 };
+#elif defined(VERSION_EU)
+char g_debugMemoryPrefix[8] = "S MENCHA";
+#elif defined(VERSION_EU_X)
+f32 g_debugMemoryPrefix[2] = { 255.0f, 255.0f };
+#elif defined(VERSION_US_REV1)
+f32 g_debugMemoryPrefix[2] = { -512.0f, -131072.0f };
 #endif
 
-#if defined(VERSION_EU_X)
-GeometryDrawresourcemodelEncodedWordsLayout k_GeometryDrawresourcemodelEncodedWords = {
-    {
-        { 0x807FFFFF, 3 },
-        { 0x9FFFFFFF, 0 },
-        { 0xA07FFFFF, 3 },
-        { 0xA3FFFFFF, 0 },
-        { 0xA4001FFF, 11 },
-        { 0xA5FFFFFF, 0 },
-        { 0xA63FFFFF, 7 },
-        { 0xAFFFFFFF, 0 },
-        { 0xB1FDFFFF, 7 },
-        { -1, 0 },
-    },
-    -2054,
-    0x3FC80F9A
+/* Libsn_EnumerateMemoryRanges skips the user segment and stops at wraparound.
+ * Libsn_InitializeHostMemoryAccess updates the two RDRAM limits in place. */
+MemoryBoundary g_libsnDefaultMemoryRanges[11] = {
+    { 0x7FFFFFFF, 0 },
+    { 0x807FFFFF, MEMORY_READ | MEMORY_WRITE },
+    { 0x9FFFFFFF, 0 },
+    { 0xA07FFFFF, MEMORY_READ | MEMORY_WRITE },
+    { 0xA3FFFFFF, 0 },
+    { 0xA4001FFF, 11 },
+    { 0xA5FFFFFF, 0 },
+    { 0xA63FFFFF, 7 },
+    { 0xAFFFFFFF, 0 },
+    { 0xB1FDFFFF, 7 },
+    { 0xFFFFFFFF, 0 },
 };
-#endif
 
-#if defined(VERSION_US)
-struct {
-    MemoryBoundary boundaries[10];
-    s32 lastMappedSlot;
-    u32 retainedNeTwoText;
-} g_LinktablesEncodedWords __attribute__((aligned(4))) = {
-    { { 0x807fffff, 0x3 }, { 0x9fffffff, 0x0 }, { 0xa07fffff, 0x3 }, { 0xa3ffffff, 0x0 }, { 0xa4001fff, 0xb }, { 0xa5ffffff, 0x0 }, { 0xa63fffff, 0x7 }, { 0xafffffff, 0x0 }, { 0xb1fdffff, 0x7 }, { 0xffffffff, 0x0 } },
-    -2054,
-    0x4e455f32
-};
-#endif
+s32 g_pagerLastMappedSlot = -2054;
 
-#if defined(VERSION_US_REV1)
-struct {
-    MemoryBoundary boundaries[10];
-    s32 lastMappedSlot;
-    u32 retainedFloatWord;
-} g_vhandler __attribute__((aligned(4))) = {
-    { { 0x807fffff, 0x3 }, { 0x9fffffff, 0x0 }, { 0xa07fffff, 0x3 }, { 0xa3ffffff, 0x0 }, { 0xa4001fff, 0xb }, { 0xa5ffffff, 0x0 }, { 0xa63fffff, 0x7 }, { 0xafffffff, 0x0 }, { 0xb1fdffff, 0x7 }, { 0xffffffff, 0x0 } },
-    -2054,
-    0x3fc88fbb
-};
-#endif
-
-#if defined(VERSION_EU)
-struct {
-    MemoryBoundary boundaries[10];
-    s32 lastMappedSlot;
-    u32 retainedDashCText;
-} k_ResourcesEncodedWords __attribute__((aligned(4))) = {
-    { { 0x807fffff, 0x3 }, { 0x9fffffff, 0x0 }, { 0xa07fffff, 0x3 }, { 0xa3ffffff, 0x0 }, { 0xa4001fff, 0xb }, { 0xa5ffffff, 0x0 }, { 0xa63fffff, 0x7 }, { 0xafffffff, 0x0 }, { 0xb1fdffff, 0x7 }, { 0xffffffff, 0x0 } },
-    -2054,
-    0x202d2043
-};
+#if defined(VERSION_DE)
+u32 g_pagerSlotFill = 0x92060009;
+#elif defined(VERSION_US)
+char g_pagerSlotFill[4] = "NE_2";
+#elif defined(VERSION_EU)
+char g_pagerSlotFill[4] = " - C";
+#elif defined(VERSION_EU_X)
+f32 g_pagerSlotFill = 1.5629761f;
+#elif defined(VERSION_US_REV1)
+f32 g_pagerSlotFill = 1.5668863f;
 #endif

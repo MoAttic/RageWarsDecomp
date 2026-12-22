@@ -1,4 +1,5 @@
 #include "Io/externs.h"
+#include "Io/debug_memory.h"
 #include "Io/libsn_readportbufferwithdma.h"
 #include "Io/controller_request.h"
 #include "../../Include/Libultra/Io/io.H"

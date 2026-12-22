@@ -4,7 +4,6 @@
 #include "types.h"
 #include "WeaponStateTables/weapon_state_tables.h"
 #include "Data/Ui/event_handler_record.h"
-#include "Io/debug_memory.h"
 
 typedef struct WeaponStateRecordsUs {
     u32 words0[1021];
@@ -652,12 +651,6 @@ typedef struct RestlightVolumeConeDistanceLookupLayout312 {
 
 typedef struct RestAudioFourByteDoubleConstant { double value; } __attribute__((packed, aligned(4))) RestAudioFourByteDoubleConstant;
 
-typedef struct PlayerMovementTuningAndLookupUsRev1Layout {
-    float movementScales[3];
-    u32 stateMasks[9];
-    float movementLimits[3];
-} PlayerMovementTuningAndLookupUsRev1Layout;
-
 typedef struct RewardItemTierPairsUsRev1Layout {
     s32 item0;
     s32 tier0;
@@ -670,12 +663,6 @@ typedef struct RewardItemTierPairsUsRev1Layout {
     s32 item4;
     s32 tier4;
 } RewardItemTierPairsUsRev1Layout;
-
-typedef struct DecodeEncodedWordsBlock1Layout {
-    float movementScales[3];
-    u32 stateMasks[9];
-    float movementLimits[3];
-} DecodeEncodedWordsBlock1Layout;
 
 typedef struct LoadoutEquipmentItemsUsRev1Layout {
     s32 resourceIconAndWeapon0[3];
@@ -1112,32 +1099,11 @@ typedef struct SceneEffectLookupWordsEuEncodedHalfwordsLayout {
 } SceneEffectLookupWordsEuEncodedHalfwordsLayout;
 typedef char SceneEffectLookupWordsEuEncodedHalfwordsLayoutSizeCheck[sizeof(SceneEffectLookupWordsEuEncodedHalfwordsLayout) == 2384 ? 1 : -1];
 
-typedef struct SceneEffectTuningDeLayout {
-    float constants[3];
-    s32 id;
-} SceneEffectTuningDeLayout;
-typedef char SceneEffectTuningDeLayoutSizeCheck[sizeof(SceneEffectTuningDeLayout) == 16 ? 1 : -1];
-
 typedef struct GeometryDrawResourceModelWritableWords_euLayout {
     s32 ids[10];
     float constants[10];
 } GeometryDrawResourceModelWritableWords_euLayout;
 typedef char GeometryDrawResourceModelWritableWords_euLayoutSizeCheck[sizeof(GeometryDrawResourceModelWritableWords_euLayout) == 80 ? 1 : -1];
-
-typedef struct GeometryDrawresourcemodelEncodedWordsBlock2Layout {
-    float constants[2];
-    u32 packedValue;
-    s32 id;
-} GeometryDrawresourcemodelEncodedWordsBlock2Layout;
-typedef char GeometryDrawresourcemodelEncodedWordsBlock2LayoutSizeCheck[sizeof(GeometryDrawresourcemodelEncodedWordsBlock2Layout) == 16 ? 1 : -1];
-
-typedef struct GeometryDrawresourcemodelEncodedWordsLayout {
-    MemoryBoundary boundaries[10];
-    s32 lastMappedSlot;
-    u32 retainedInstructionWord;
-} GeometryDrawresourcemodelEncodedWordsLayout;
-typedef char GeometryDrawresourcemodelEncodedWordsLayoutSizeCheck[sizeof(GeometryDrawresourcemodelEncodedWordsLayout) == 88 ? 1 : -1];
-
 
 /* eu resource model colour masks: two 0xA0000000 words, then the two 0x00FF0000 red channel masks. */
 typedef struct ResourceModelColorMasksLayout {

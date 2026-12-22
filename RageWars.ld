@@ -63444,10 +63444,14 @@ SECTIONS
         . = MAX(., 0x10B0);
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata .rdata);
         . = MAX(., 0x10C0);
-        Source/Camera/g_linktablesencodedwords.c.o(.data);
-        . = MAX(., 0x10D0);
-        . = DEFINED(__align8_g_LinktablesEncodedWords) ? ALIGN(8) : .;
-        Source/Engine/Virtual/vhandler.c.o(.data.g_LinktablesEncodedWords);
+        . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
+        . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_libsnDefaultMemoryRanges);
+        . = DEFINED(__align8_g_pagerLastMappedSlot) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
+        . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
         . = MAX(., 0x1128);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
@@ -63465,7 +63469,6 @@ SECTIONS
         Source/Ai/weaponai_entry_variants.c.o(.bss .sbss COMMON);
         Source/Camera/playerai_initializeplayerhealth_data.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
-        Source/Camera/g_linktablesencodedwords.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
     }
@@ -63487,10 +63490,14 @@ SECTIONS
         . = MAX(., 0x10B0);
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata .rdata);
         . = MAX(., 0x10C0);
-        Source/Camera/ccollision_intersectsegmentbox_data.c.o(.data);
-        . = MAX(., 0x10D0);
-        . = DEFINED(__align8_g_debugMemoryAddressSpaceBoundaries) ? ALIGN(8) : .;
-        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryAddressSpaceBoundaries);
+        . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
+        . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_libsnDefaultMemoryRanges);
+        . = DEFINED(__align8_g_pagerLastMappedSlot) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
+        . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
         . = MAX(., 0x1128);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
@@ -63543,7 +63550,6 @@ SECTIONS
         Source/Ai/weaponai_entry_variants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
-        Source/Camera/ccollision_intersectsegmentbox_data.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
@@ -63725,10 +63731,14 @@ SECTIONS
         . = MAX(., 0x10B0);
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata .rdata);
         . = MAX(., 0x10C0);
-        Leftover/Camera/k_resourcesencodedwordsblock_eu_ccb78.c.o(.data);
-        . = MAX(., 0x10D0);
-        . = DEFINED(__align8_k_ResourcesEncodedWords) ? ALIGN(8) : .;
-        Source/Engine/Virtual/vhandler.c.o(.data.k_ResourcesEncodedWords);
+        . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
+        . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_libsnDefaultMemoryRanges);
+        . = DEFINED(__align8_g_pagerLastMappedSlot) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
+        . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
         . = MAX(., 0x1128);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
@@ -63830,7 +63840,6 @@ SECTIONS
         Source/Ai/weaponai_entry_variants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/linktables.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
-        Leftover/Camera/k_resourcesencodedwordsblock_eu_ccb78.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
@@ -64813,10 +64822,14 @@ SECTIONS
         . = MAX(., 0x10B0);
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata .rdata);
         . = MAX(., 0x10C0);
-        Source/Camera/geometry_drawresourcemodel_data.c.o(.data);
-        . = MAX(., 0x10D0);
-        . = DEFINED(__align8_k_GeometryDrawresourcemodelEncodedWords) ? ALIGN(8) : .;
-        Source/Engine/Virtual/vhandler.c.o(.data.k_GeometryDrawresourcemodelEncodedWords);
+        . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
+        . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_libsnDefaultMemoryRanges);
+        . = DEFINED(__align8_g_pagerLastMappedSlot) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
+        . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
         . = MAX(., 0x1128);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
@@ -64834,7 +64847,6 @@ SECTIONS
         Source/Ai/weaponai_entry_variants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/linktables.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
-        Source/Camera/geometry_drawresourcemodel_data.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
     }
@@ -66776,10 +66788,14 @@ SECTIONS
         . = DEFINED(__align8_g_weaponSlotXOffsetVector) ? ALIGN(8) : .;
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata.g_weaponSlotXOffsetVector .rdata.g_weaponSlotXOffsetVector);
         . = MAX(., 0x270);
-        Leftover/Camera/g_overlayssevenconstantsretainedwords_usrev1_d11d8.c.o(.data);
-        . = MAX(., 0x280);
-        . = DEFINED(__align8_g_vhandler) ? ALIGN(8) : .;
-        Source/Engine/Virtual/vhandler.c.o(.data.g_vhandler);
+        . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
+        . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_libsnDefaultMemoryRanges);
+        . = DEFINED(__align8_g_pagerLastMappedSlot) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
+        . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
+        Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
         . = MAX(., 0x2D8);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
@@ -66793,7 +66809,6 @@ SECTIONS
     .game_data_D0F68.bss (NOLOAD) :
     {
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
-        Leftover/Camera/g_overlayssevenconstantsretainedwords_usrev1_d11d8.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
     }
