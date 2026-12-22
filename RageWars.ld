@@ -93506,59 +93506,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C170 0x0045E170 (INFO) : AT(0x14C170) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupSourcePath) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupSourcePath);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_pickupAssertTextPThis) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPThis);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_pickupAssertTextPPickup) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPPickup);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_pickupAssertTextWeaponTypeInRange) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextWeaponTypeInRange);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_pickupOneHundredFiveOneHundredNinetyFiveFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupOneHundredFiveOneHundredNinetyFiveFloats);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_pickupAssertTextPickupIsIntel) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPickupIsIntel);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_pickupLeftover_eu_1572A4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupLeftover_eu_1572A4);
+        Source/Pickup/early_pickup.c.o(.rodata.g_pickupChecks .rdata.g_pickupChecks);
     }
     .debug_symbols_and_assets_earlier_14C170.bss ADDR(.debug_symbols_and_assets_earlier_14C170) + SIZEOF(.debug_symbols_and_assets_earlier_14C170) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C2A8 0x0045E2A8 (INFO) : AT(0x14C2A8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572a8.c.o(.data);
+        Source/Pickup/early_pickup.c.o(.rodata.g_specialPickupTargets .rdata.g_specialPickupTargets);
     }
     .debug_symbols_and_assets_earlier_14C2A8.bss ADDR(.debug_symbols_and_assets_earlier_14C2A8) + SIZEOF(.debug_symbols_and_assets_earlier_14C2A8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572a8.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C2C8 0x0045E2C8 (INFO) : AT(0x14C2C8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupOneHundredTwentyFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_pickupOneHundredTwentyFloats);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextN64V100) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_creditsTextN64V100);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_1572DC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_pickupLeftover_eu_1572DC);
+        Source/Pickup/early_pickup.c.o(.rodata.g_pickupVersionInfo .rdata.g_pickupVersionInfo);
     }
     .debug_symbols_and_assets_earlier_14C2C8.bss ADDR(.debug_symbols_and_assets_earlier_14C2C8) + SIZEOF(.debug_symbols_and_assets_earlier_14C2C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -103376,59 +103348,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_157170 0x0045E170 (INFO) : AT(0x157170) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupSourcePath) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupSourcePath);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_pickupAssertTextPThis) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPThis);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_pickupAssertTextPPickup) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPPickup);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_pickupAssertTextWeaponTypeInRange) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextWeaponTypeInRange);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_pickupOneHundredFiveOneHundredNinetyFiveFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupOneHundredFiveOneHundredNinetyFiveFloats);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_pickupAssertTextPickupIsIntel) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupAssertTextPickupIsIntel);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_pickupLeftover_eu_1572A4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.data.g_pickupLeftover_eu_1572A4);
+        Source/Pickup/early_pickup.c.o(.rodata.g_pickupChecks .rdata.g_pickupChecks);
     }
     .debug_symbols_earlier_157170.bss ADDR(.debug_symbols_earlier_157170) + SIZEOF(.debug_symbols_earlier_157170) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_157170.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1572A8 0x0045E2A8 (INFO) : AT(0x1572A8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572a8.c.o(.data);
+        Source/Pickup/early_pickup.c.o(.rodata.g_specialPickupTargets .rdata.g_specialPickupTargets);
     }
     .debug_symbols_earlier_1572A8.bss ADDR(.debug_symbols_earlier_1572A8) + SIZEOF(.debug_symbols_earlier_1572A8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572a8.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1572C8 0x0045E2C8 (INFO) : AT(0x1572C8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupOneHundredTwentyFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_pickupOneHundredTwentyFloats);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextN64V100) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_creditsTextN64V100);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_1572DC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.data.g_pickupLeftover_eu_1572DC);
+        Source/Pickup/early_pickup.c.o(.rodata.g_pickupVersionInfo .rdata.g_pickupVersionInfo);
     }
     .debug_symbols_earlier_1572C8.bss ADDR(.debug_symbols_earlier_1572C8) + SIZEOF(.debug_symbols_earlier_1572C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1572c8.c.o(.bss .sbss COMMON);
+        Source/Pickup/early_pickup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
