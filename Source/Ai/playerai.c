@@ -63,6 +63,10 @@
    (mode 1) wraps and a ping-pong clip (mode 0) reverses direction. */
 
 
+/**
+ * Steps a route cursor one frame forward or backward along its clip, wrapping a looping clip and reversing a ping pong clip at the ends.
+ * @param cursor Route cursor with the clip, frame and state.
+ */
 void Playerai_AdvanceRouteCursor(Cursor *cursor) {
     Clip *clip;
     s32 frames;
@@ -110,6 +114,12 @@ void Playerai_AdvanceRouteCursor(Cursor *cursor) {
 }
 
 
+/**
+ * Starts a route cursor at the clip frame nearest to a position.
+ * @param cursorState Route cursor state to initialize.
+ * @param initialState Clip index.
+ * @param position Position to find the nearest frame to.
+ */
 void Playerai_InitializeRouteCursor(RouteCursorState *cursorState, s32 initialState, void *position) {
     cursorState->state = 1;
     cursorState->clip = initialState;
@@ -118,15 +128,28 @@ void Playerai_InitializeRouteCursor(RouteCursorState *cursorState, s32 initialSt
 }
 
 
+/**
+ * Returns the route point at the cursor's current frame.
+ * @param cursor Route cursor.
+ * @return The route point.
+ */
 ApproachLocation *Playerai_GetRouteCursorPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->frame);
 }
 
+/**
+ * Returns the route point at the cursor's previous frame.
+ * @param cursor Route cursor.
+ * @return The route point at the previous frame.
+ */
 void *Playerai_GetRouteCursorNextPoint(Cursor *cursor) {
     return Scene_GetPlatformRoutePoint(&g_world, cursor->clip, cursor->previous);
 }
 
-/** Initialize the compact state record to its default values. */
+/**
+ * Sets a compact animation state record to its defaults.
+ * @param record Record to initialize.
+ */
 void Playerai_InitializeCompactAnimationState(CompactAnimationState *record) {
     record->active = 1;
     record->state = 0;
@@ -135,11 +158,21 @@ void Playerai_InitializeCompactAnimationState(CompactAnimationState *record) {
     record->clip = -1;
 }
 
+/**
+ * Empty weapon effect hook that reserves the original stack frame.
+ * @param effect Effect, unused.
+ * @param player Player, unused.
+ */
 void Playerai_EmptyWeaponEffectHook(void *effect, void *player) {
     char unusedStackPadding[0x10]; /* reserves the original stack frame size */
 }
 
 
+/**
+ * Draws an animated sprite model in front of the camera view with its own matrix and lighting.
+ * @param object Animated sprite with the model, scale and position.
+ * @param camera Gameplay camera whose view rectangle is cleared and drawn into.
+ */
 void Playerai_DrawAnimatedSprite(char *object, char *camera) {
     f32 first[16];
     f32 second[16];
@@ -200,17 +233,39 @@ void Playerai_DrawAnimatedSprite(char *object, char *camera) {
 }
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
+/**
+ * Returns the text for the current language from a text table, or the single text outside the European builds.
+ * @param text Text or table of texts.
+ * @param settings Menu settings with the language.
+ * @return The selected text.
+ */
 static inline char *reactionText(void *text, MenuSettings *settings) { return ((char **)text)[settings->language]; }
 #else
+/**
+ * Returns the text for the current language from a text table, or the single text outside the European builds.
+ * @param text Text or table of texts.
+ * @param settings Menu settings with the language.
+ * @return The selected text.
+ */
 static inline char *reactionText(void *text, MenuSettings *settings) { return *(char **)text; }
 #endif
 
 
+/**
+ * Advances a message index through four slots.
+ * @param next Index to advance in place.
+ */
 static inline void nextMessage(s32 *next) {
     (*next)++;
     *next %= 4;
 }
 
+/**
+ * Posts the kill and death messages of frag tag and capture the flag kills to the killer and victim views.
+ * @param killer Player that scored the kill.
+ * @param victim Player that died.
+ * @param interaction Interaction, unused.
+ */
 void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlayer *victim, Shared_ReactionInteraction *interaction) {
     MenuSettings *settings = &g_frontendScreenStatus.settings;
     MatchModes *modes;
@@ -254,6 +309,12 @@ void Player_PostKillMessages(Shared_ReactionPlayer *killer, Shared_ReactionPlaye
 
 
 
+/**
+ * Applies a damage packet to the damaged player: handles special sources, stun and healing, credits the attacker and records scores and statistics.
+ * @param attacker Reaction actor that holds the damaged player.
+ * @param damageState Damage state, unused.
+ * @param packet Interaction packet with the damage and source.
+ */
 void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *attacker, void *damageState, struct Shared_ReactionInteraction *packet) {
     f32 facingSine;
     f32 sourceForwardProjection;
@@ -651,6 +712,12 @@ reaction_statistics_done:
 }
 
 
+/**
+ * Draws a player's body, with a ghost or tint effect when active, and its held weapon model.
+ * @param actor Level actor with the controller and matrices.
+ * @param animationContext Animation context passed to the tinted draw.
+ * @param context Draw context with the model.
+ */
 void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Draw *context)
 {
     PlayerControllerView *player;
@@ -730,6 +797,10 @@ weapon:
     }
 }
 
+/**
+ * Clears a player's movement, aim and bob state, initializes its controller input and sets player state 2.
+ * @param playerObject Player to initialize.
+ */
 void Playerai_InitializeMovementAndAim(void *playerObject) {
     char *object = playerObject;
     void *attributes;
@@ -836,6 +907,12 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
 }
 
 
+/**
+ * Searches up to three weapon class entries for one that holds the effect.
+ * @param entries Weapon class entry table.
+ * @param effect Effect id to find.
+ * @return 1 when found, otherwise 0.
+ */
 static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  s32 i = 0; s16 **p = entries;
  search:
@@ -845,6 +922,11 @@ static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  if (i<3) goto search;
  return 0;
 }
+/**
+ * Spawns the effect group of a weapon fire effect, consuming ammo, advancing the fire animation and counting the shot.
+ * @param aimPlayer Player that fires.
+ * @param effect Fire effect id.
+ */
 void Playerai_DispatchWeaponFireEffect(AimPlayer *aimPlayer, s32 effect) {
 
     AimView *weapon;
@@ -951,6 +1033,10 @@ spawn:
    action marked 1) before loading the weapon's animation table and count. */
 
 
+/**
+ * Resets a player's ammo and weapon actions for a round and chooses the starting weapon and its animation table.
+ * @param player Player to reset.
+ */
 void Player_ResetPlayerWeapons(struct Player *player) {
     Shared_Game *game;
     s32 i;
@@ -1050,11 +1136,13 @@ extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
 
 
-/* Places the player at the matching level spawn. In multiplayer, choose the last
- * point tied for the greatest distance to its nearest player. Fall back when no
- * point is available, then update the controller's current cell. The single-player arm opens with a dead
- * conditional store: its join label ends cse's path, so the mismatch call keeps passing world (s1) instead
- * of being cross-jumped into the fallback's &g_world_AchieveUpdateresultsscreen call; flow and jump2 remove it. */
+/**
+ * Places the player at a level spawn point, choosing the one farthest from other players in multiplayer, and updates its navigation cell.
+ * @param player Player to place.
+ * @param model Spawn key to look up.
+ * @param scale Scale value passed to the selection fallback.
+ * @param reset Nonzero to clear the reserved words.
+ */
 void Player_PlacePlayerAtSpawnPoint(struct Player *player, s32 model, s32 scale, s32 reset) {
     Shared_World *world;
     Shared_Placed single;
@@ -1154,6 +1242,10 @@ typedef struct FragTagAssignmentProfileView FragTagPreviousProfileView;
    scheduling g_ctfMode = 3 otherwise) or moves to state 2, and ends the round through Playerai_EndRound
    when Player_CheckTeamPointWin_PlayerUpdatefragtagselection reports it over. */
 
+/**
+ * Advances an elimination round: counts the players still in, revives the first waiting player by the round state and ends the round on a team point win.
+ * @param world World state block that holds the round and players.
+ */
 void Player_UpdateFragTagSelection(s8 *world) {
     CGameStatus *initial_rules;
     CGameStatus *select_rules;
@@ -1618,9 +1710,18 @@ state_end:;
     }
 }
 
+/**
+ * Increments a counter.
+ * @param counter Counter to increment.
+ */
 static inline void Weapons_CountRelease(s16 *counter) {
     (*counter)++;
 }
+/**
+ * Counts the players of a round whose wait state is 0.
+ * @param round Round with the player list.
+ * @return The number of players in.
+ */
 static inline s32 Weapons_CountPlayersIn(Round *round) {
     ActorNode *node;
     s32 count = 0;
@@ -1631,6 +1732,11 @@ static inline s32 Weapons_CountPlayersIn(Round *round) {
     }
     return count;
 }
+/**
+ * Finds the first player of a round that is waiting or has a waiting request.
+ * @param round Round with the player list.
+ * @return The waiting player, or null when none.
+ */
 static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
     ActorNode *node;
     for (node = round->players; node != 0; node = node->next) {
@@ -1640,6 +1746,10 @@ static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
     }
     return node;
 }
+/**
+ * Releases the first waiting player in a capture the flag round by its mode and ends the round on a team point win.
+ * @param round Round whose players are released.
+ */
 void Player_ReleaseWaitingPlayer(Round *round) {
     s32 count;
     ActorNode *node;
@@ -1686,10 +1796,17 @@ void Player_ReleaseWaitingPlayer(Round *round) {
     }
 }
 
-/* The round settings and counters, read through fresh getters so each block rebuilds the address. */
+/**
+ * Returns the shared game settings.
+ * @return Pointer to g_gameSettings.
+ */
 static inline Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }
+/**
+ * Returns the game status counters.
+ * @return Pointer to the counters of g_gameSettings.
+ */
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
@@ -1785,6 +1902,12 @@ s32 Player_CheckScoreLimit(Round *round) {
    reaches 3, marking humanWon. */
 
 
+/**
+ * Returns the player at an index of the world's player list, or null past its end.
+ * @param world World with the player list.
+ * @param index Player index below 8.
+ * @return The player, or null when not found.
+ */
 static inline SharedPlayer *player_at(PlayerWorldActorTables *world, u32 index) {
     SharedPlayer *player;
     s32 count;
@@ -1809,6 +1932,11 @@ static inline SharedPlayer *player_at(PlayerWorldActorTables *world, u32 index) 
 
 
 
+/**
+ * Reports a win when, for some player, the scores earned against the other seven players reach the total score target.
+ * @param root Root with the player list.
+ * @return 1 when the target is reached, otherwise 0.
+ */
 s32 Player_CheckTotalScoreWin(Root *root) {
     GameRules *initial = g_gameSession.match.rules; GameRules *state;
  Settings580 *settings;
@@ -1836,6 +1964,11 @@ s32 Player_CheckTotalScoreWin(Root *root) {
  return 0;
 }
 
+/**
+ * Reports whether a team's points reached the point target, recording in humanWon whether it is the human side.
+ * @param world World, unused.
+ * @return 1 when a team won, otherwise 0.
+ */
 s32 Player_CheckTeamPointWin(struct Shared_World *world) {
     GameRules *target;
     GameRules *rules;
@@ -1876,6 +2009,10 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
     return 0;
 }
 
+/**
+ * Counts the time limit down, ends the round on expiry, a reached score limit or all players out, unless paused or locked.
+ * @param world World with the players.
+ */
 void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
     SharedPlayer *player;
     GameRules *rules;
@@ -1942,6 +2079,10 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
     }
 }
 
+/**
+ * Stops the sounds of inactive players and updates the actor state of players that are active and not shielded.
+ * @param game Menu data block with the transient player list.
+ */
 void Playerai_StopInactivePlayerSounds(char *game) {
     char *actor;
 
@@ -2000,6 +2141,11 @@ void Playerai_StopInactivePlayerSounds(char *game) {
     }
 }
 
+/**
+ * Updates the model bounds of each transient player for a view, with a blob shadow for the view's own player.
+ * @param game Menu data block with the transient player list.
+ * @param view View being drawn.
+ */
 void Playerai_UpdateViewModelBounds(void *game, void *view) {
     void *node;
 
@@ -2068,6 +2214,11 @@ generic:
     }
 }
 
+/**
+ * Draws the zoom models, the red marker quads and the team aim markers of the players for a view.
+ * @param game Menu data block with the transient player list.
+ * @param view View being drawn.
+ */
 void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
     char *player;
     GameRules *match;
@@ -2110,6 +2261,11 @@ void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
     Geometry_FlushModelBatch();
 }
 
+/**
+ * Draws the match countdown digits and label over a view while the timer runs, blinking in its last seconds.
+ * @param unusedPlayer Player, unused.
+ * @param viewState View state with the width and height.
+ */
 void Player_DrawMatchCountdown(void *unusedPlayer, ViewState *viewState) {
     f32 x;
     f32 y;
@@ -2172,6 +2328,12 @@ void Player_DrawMatchCountdown(void *unusedPlayer, ViewState *viewState) {
 
 
 
+/**
+ * Builds the force marker transform from a surface normal and stores it in the player.
+ * @param player Player that receives the transform.
+ * @param attract Attract flag, unused.
+ * @param normal Surface normal of the marker.
+ */
 static inline void buildForceMarkerTransform(Player *player, s32 attract, CVector3 *normal) {
     Matrix matrix;
     CVector3 offset;
@@ -2183,6 +2345,11 @@ static inline void buildForceMarkerTransform(Player *player, s32 attract, CVecto
     Graphu64_ConvertMatrixToFixed(&matrix, player->transform1600);
 }
 extern const float g_forceMarkerDurationEuropean;
+/**
+ * Removes the force marker or places it at the aim point as attract or repulse and posts the localized notice.
+ * @param player Player whose marker is toggled.
+ * @param attract Nonzero for attract, zero for repulse.
+ */
 void Playerai_ToggleForceMarkerEuropean(Player *player, s32 attract) {
     void *screen;
     if (player->aimTarget != 0) {
@@ -2210,7 +2377,18 @@ void Playerai_ToggleForceMarkerEuropean(Player *player, s32 attract) {
 }
 #endif
 
+/**
+ * Reports whether the player's force strength is above zero.
+ * @param player Force player to test.
+ * @param zero Zero value to compare with.
+ * @return 1 when the strength is positive, otherwise 0.
+ */
 static inline s32 playerHasForce(ForcePlayer *player, f32 zero) { s32 value = 0; if (zero < player->strength) value = 1; return value; }
+/**
+ * Adds the pull or push of every active force marker to the body's velocity and refreshes its direction.
+ * @param listObject List of force players.
+ * @param bodyObject Body whose velocity and direction are updated.
+ */
 void Playerai_ApplyPlayerForces(void *listObject, void *bodyObject) {
     ForcePlayerList *list = listObject;
     ForceBody *body = bodyObject;
