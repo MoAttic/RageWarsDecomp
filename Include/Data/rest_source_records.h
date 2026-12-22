@@ -1908,7 +1908,6 @@ typedef struct RestsmpEventHandlerTablesLayout881 {
 } RestsmpEventHandlerTablesLayout881;
 typedef char RestsmpEventHandlerTablesLayout881SizeCheck[sizeof(RestsmpEventHandlerTablesLayout881) == 528 ? 1 : -1];
 
-typedef struct RestTrigConstantPool3 { s32 zero; s32 precision[2]; double one; } __attribute__((packed)) RestTrigConstantPool3;
 
 typedef struct RestDecimalPowersPool5 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool5;
 
@@ -1922,9 +1921,7 @@ typedef struct RestBytes2 {
 
 typedef struct RestDecimalPowersPool621 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool621;
 
-typedef struct RestTrigConstantPool624 { s32 zero; s32 precision[2]; double one; } __attribute__((packed)) RestTrigConstantPool624;
 
-typedef struct RestTrigConstantPool790 { float unsignedBias; float frameRate; u32 zero; double one; } __attribute__((packed)) RestTrigConstantPool790;
 
 typedef struct RestDecimalPowersPool793 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool793;
 

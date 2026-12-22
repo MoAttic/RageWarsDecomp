@@ -55434,9 +55434,9 @@ SECTIONS
         . = DEFINED(__align8_g_audioSaveText) ? ALIGN(8) : .;
         Sdk/Libultra/Audio/save.c.o(.rodata.g_audioSaveText .rdata.g_audioSaveText);
         . = MAX(., 0x2884);
-        Sdk/Math/ACTOR_BEHAVIOR_TABLES.c.o(.data);
-        . = MAX(., 0x2898);
-        Sdk/Math/Mathdata/MATHDATA.c.o(.rodata .rdata);
+        Sdk/Math/cosine_constants.c.o(.data);
+        . = MAX(., 0x2890);
+        Sdk/Math/cosine_constants.c.o(.rodata .rdata);
         . = MAX(., 0x28D8);
         . = DEFINED(__align8_g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1) ? ALIGN(8) : .;
         Sdk/Math/LOOKAT.c.o(.rodata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1 .rdata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1);
@@ -55609,7 +55609,6 @@ SECTIONS
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/save.c.o(.bss .sbss COMMON);
-        Sdk/Math/ACTOR_BEHAVIOR_TABLES.c.o(.bss .sbss COMMON);
         Sdk/Math/Mathdata/MATHDATA.c.o(.bss .sbss COMMON);
         Sdk/Math/LOOKAT.c.o(.bss .sbss COMMON);
         Sdk/Math/MTXUTIL.c.o(.bss .sbss COMMON);
@@ -56903,9 +56902,9 @@ SECTIONS
         . = DEFINED(__align8_g_audioSaveText) ? ALIGN(8) : .;
         Sdk/Libultra/Audio/save.c.o(.rodata.g_audioSaveText .rdata.g_audioSaveText);
         . = MAX(., 0x514);
-        Leftover/Data/Overlays/One/Linktables/g_linktablesencodedwordsblock_de_c8404.c.o(.data);
-        . = MAX(., 0x528);
-        Sdk/Math/Mathdata/MATHDATA.c.o(.rodata .rdata);
+        Sdk/Math/cosine_constants.c.o(.data);
+        . = MAX(., 0x520);
+        Sdk/Math/cosine_constants.c.o(.rodata .rdata);
         . = MAX(., 0x568);
         . = DEFINED(__align8_g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1) ? ALIGN(8) : .;
         Sdk/Math/LOOKAT.c.o(.rodata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1 .rdata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1);
@@ -57090,7 +57089,6 @@ SECTIONS
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/save.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/One/Linktables/g_linktablesencodedwordsblock_de_c8404.c.o(.bss .sbss COMMON);
         Sdk/Math/Mathdata/MATHDATA.c.o(.bss .sbss COMMON);
         Sdk/Math/LOOKAT.c.o(.bss .sbss COMMON);
         Sdk/Math/MTXUTIL.c.o(.bss .sbss COMMON);
@@ -57196,10 +57194,10 @@ SECTIONS
         Sdk/Libultra/Audio/reverb_game_data.c.o(.rodata .rdata);
         . = MAX(., 0x1FC);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.data);
-        . = MAX(., 0x230);
-        Sdk/Math/reverb.c.o(.rodata .rdata);
-        . = MAX(., 0x26C);
-        Sdk/Math/reverb.c.o(.data);
+        . = MAX(., 0x21C);
+        Sdk/Math/cosine_constants.c.o(.data);
+        . = MAX(., 0x228);
+        Sdk/Math/cosine_constants.c.o(.rodata .rdata);
         . = MAX(., 0x270);
         Sdk/Math/LOOKAT.c.o(.rodata .rdata);
         . = MAX(., 0x288);
@@ -58727,9 +58725,9 @@ SECTIONS
         . = DEFINED(__align8_g_audioSaveText) ? ALIGN(8) : .;
         Sdk/Libultra/Audio/save.c.o(.rodata.g_audioSaveText .rdata.g_audioSaveText);
         . = MAX(., 0x514);
-        Sdk/Math/OVLTBL.c.o(.data);
-        . = MAX(., 0x528);
-        Sdk/Math/Mathdata/MATHDATA.c.o(.rodata .rdata);
+        Sdk/Math/cosine_constants.c.o(.data);
+        . = MAX(., 0x520);
+        Sdk/Math/cosine_constants.c.o(.rodata .rdata);
         . = MAX(., 0x568);
         . = DEFINED(__align8_g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1) ? ALIGN(8) : .;
         Sdk/Math/LOOKAT.c.o(.rodata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1 .rdata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1);
@@ -58957,7 +58955,6 @@ SECTIONS
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/save.c.o(.bss .sbss COMMON);
-        Sdk/Math/OVLTBL.c.o(.bss .sbss COMMON);
         Sdk/Math/Mathdata/MATHDATA.c.o(.bss .sbss COMMON);
         Sdk/Math/LOOKAT.c.o(.bss .sbss COMMON);
         Sdk/Math/MTXUTIL.c.o(.bss .sbss COMMON);
@@ -64433,9 +64430,9 @@ SECTIONS
         . = DEFINED(__align8_g_audioSaveText) ? ALIGN(8) : .;
         Sdk/Libultra/Audio/save.c.o(.rodata.g_audioSaveText .rdata.g_audioSaveText);
         . = MAX(., 0x19F4);
-        Source/Data/ovl1_c.c.o(.data);
-        . = MAX(., 0x1A08);
-        Sdk/Libultra/Gu/Cosf/cosf.c.o(.rodata .rdata);
+        Sdk/Math/cosine_constants.c.o(.data);
+        . = MAX(., 0x1A00);
+        Sdk/Math/cosine_constants.c.o(.rodata .rdata);
         . = MAX(., 0x1A48);
         . = DEFINED(__align8_g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1) ? ALIGN(8) : .;
         Sdk/Math/LOOKAT.c.o(.rodata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1 .rdata.g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1);
@@ -64654,7 +64651,6 @@ SECTIONS
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/save.c.o(.bss .sbss COMMON);
-        Sdk/Libultra/Gu/Cosf/cosf.c.o(.bss .sbss COMMON);
         Sdk/Math/LOOKAT.c.o(.bss .sbss COMMON);
         Sdk/Math/MTXUTIL.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Gu/perspective.c.o(.bss .sbss COMMON);
