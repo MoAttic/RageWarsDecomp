@@ -45514,14 +45514,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Particle_ReturnZero) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_ReturnZero .rdata.literals_Particle_ReturnZero);
         . = MAX(., 0x77C);
-        . = DEFINED(__align8_g_particleUpdatesystemData_us_C597C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_particleUpdatesystemData_us_C597C .rdata.g_particleUpdatesystemData_us_C597C);
-        . = MAX(., 0x784);
-        . = DEFINED(__align8_g_drawRenderListSqrtTwoAndHalf_us_C5984) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_drawRenderListSqrtTwoAndHalf_us_C5984 .rdata.g_drawRenderListSqrtTwoAndHalf_us_C5984);
-        . = MAX(., 0x78C);
-        . = DEFINED(__align8_g_particleOwnerImpactConstants) ? ALIGN(8) : .;
-        Source/Engine/particle.c.o(.rodata.g_particleOwnerImpactConstants .rdata.g_particleOwnerImpactConstants);
+        Source/Engine/Particle/particle_tuning.c.o(.rodata .rdata);
+        Source/Engine/Particle/particle_tuning.c.o(.data);
         . = MAX(., 0x798);
         . = DEFINED(__align8_literals_Particle_CameraScale) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_CameraScale .rdata.literals_Particle_CameraScale);
@@ -47009,7 +47003,7 @@ SECTIONS
         Source/Engine/lighting.c.o(.bss .sbss COMMON);
         Source/Engine/link.c.o(.bss .sbss COMMON);
         Source/Engine/particle.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_tuning.c.o(.bss .sbss COMMON);
         Source/Engine/mattable.c.o(.bss .sbss COMMON);
         Source/Engine/rumble.c.o(.bss .sbss COMMON);
         Source/Ovlgame/scene.c.o(.bss .sbss COMMON);
@@ -47650,14 +47644,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Particle_ReturnZero) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_ReturnZero .rdata.literals_Particle_ReturnZero);
         . = MAX(., 0x77C);
-        . = DEFINED(__align8_g_particleUpdatesystemData_us_C597C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_particleUpdatesystemData_us_C597C .rdata.g_particleUpdatesystemData_us_C597C);
-        . = MAX(., 0x784);
-        . = DEFINED(__align8_g_drawRenderListSqrtTwoAndHalf_us_C5984) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_drawRenderListSqrtTwoAndHalf_us_C5984 .rdata.g_drawRenderListSqrtTwoAndHalf_us_C5984);
-        . = MAX(., 0x78C);
-        . = DEFINED(__align8_g_particleOwnerImpactConstants) ? ALIGN(8) : .;
-        Source/Engine/particle.c.o(.rodata.g_particleOwnerImpactConstants .rdata.g_particleOwnerImpactConstants);
+        Source/Engine/Particle/particle_tuning.c.o(.rodata .rdata);
+        Source/Engine/Particle/particle_tuning.c.o(.data);
         . = MAX(., 0x798);
         . = DEFINED(__align8_literals_Particle_CameraScale) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_CameraScale .rdata.literals_Particle_CameraScale);
@@ -48942,7 +48930,7 @@ SECTIONS
         Source/Engine/lighting.c.o(.bss .sbss COMMON);
         Source/Engine/link.c.o(.bss .sbss COMMON);
         Source/Engine/particle.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_tuning.c.o(.bss .sbss COMMON);
         Source/Engine/mattable.c.o(.bss .sbss COMMON);
         Source/Engine/rumble.c.o(.bss .sbss COMMON);
         Source/Ovlgame/scene.c.o(.bss .sbss COMMON);
@@ -49574,14 +49562,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Particle_ReturnZero) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_ReturnZero .rdata.literals_Particle_ReturnZero);
         . = MAX(., 0x77C);
-        . = DEFINED(__align8_g_particleUpdatesystemData_us_C597C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_particleUpdatesystemData_us_C597C .rdata.g_particleUpdatesystemData_us_C597C);
-        . = MAX(., 0x784);
-        . = DEFINED(__align8_g_drawRenderListSqrtTwoAndHalf_us_C5984) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_drawRenderListSqrtTwoAndHalf_us_C5984 .rdata.g_drawRenderListSqrtTwoAndHalf_us_C5984);
-        . = MAX(., 0x78C);
-        . = DEFINED(__align8_g_particleOwnerImpactConstants) ? ALIGN(8) : .;
-        Source/Engine/particle.c.o(.rodata.g_particleOwnerImpactConstants .rdata.g_particleOwnerImpactConstants);
+        Source/Engine/Particle/particle_tuning.c.o(.rodata .rdata);
+        Source/Engine/Particle/particle_tuning.c.o(.data);
         . = MAX(., 0x798);
         . = DEFINED(__align8_literals_Particle_CameraScale) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_CameraScale .rdata.literals_Particle_CameraScale);
@@ -51055,7 +51037,7 @@ SECTIONS
         Source/Engine/lighting.c.o(.bss .sbss COMMON);
         Source/Engine/link.c.o(.bss .sbss COMMON);
         Source/Engine/particle.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_tuning.c.o(.bss .sbss COMMON);
         Source/Engine/mattable.c.o(.bss .sbss COMMON);
         Source/Engine/rumble.c.o(.bss .sbss COMMON);
         Source/Ovlgame/scene.c.o(.bss .sbss COMMON);
@@ -51696,14 +51678,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Particle_ReturnZero) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_ReturnZero .rdata.literals_Particle_ReturnZero);
         . = MAX(., 0x77C);
-        . = DEFINED(__align8_g_particleUpdatesystemData_us_C597C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_particleUpdatesystemData_us_C597C .rdata.g_particleUpdatesystemData_us_C597C);
-        . = MAX(., 0x784);
-        . = DEFINED(__align8_g_drawRenderListSqrtTwoAndHalf_us_C5984) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_drawRenderListSqrtTwoAndHalf_us_C5984 .rdata.g_drawRenderListSqrtTwoAndHalf_us_C5984);
-        . = MAX(., 0x78C);
-        . = DEFINED(__align8_g_particleOwnerImpactConstants) ? ALIGN(8) : .;
-        Source/Engine/particle.c.o(.rodata.g_particleOwnerImpactConstants .rdata.g_particleOwnerImpactConstants);
+        Source/Engine/Particle/particle_tuning.c.o(.rodata .rdata);
+        Source/Engine/Particle/particle_tuning.c.o(.data);
         . = MAX(., 0x798);
         . = DEFINED(__align8_literals_Particle_CameraScale) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_CameraScale .rdata.literals_Particle_CameraScale);
@@ -53153,7 +53129,7 @@ SECTIONS
         Source/Engine/lighting.c.o(.bss .sbss COMMON);
         Source/Engine/link.c.o(.bss .sbss COMMON);
         Source/Engine/particle.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_tuning.c.o(.bss .sbss COMMON);
         Source/Engine/mattable.c.o(.bss .sbss COMMON);
         Source/Engine/rumble.c.o(.bss .sbss COMMON);
         Source/Ovlgame/scene.c.o(.bss .sbss COMMON);
@@ -62084,14 +62060,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Particle_ReturnZero) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_ReturnZero .rdata.literals_Particle_ReturnZero);
         . = MAX(., 0x30C);
-        . = DEFINED(__align8_g_particleUpdatesystemData_us_C597C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_particleUpdatesystemData_us_C597C .rdata.g_particleUpdatesystemData_us_C597C);
-        . = MAX(., 0x314);
-        . = DEFINED(__align8_g_drawRenderListSqrtTwoAndHalf_us_C5984) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.rodata.g_drawRenderListSqrtTwoAndHalf_us_C5984 .rdata.g_drawRenderListSqrtTwoAndHalf_us_C5984);
-        . = MAX(., 0x31C);
-        . = DEFINED(__align8_g_particleOwnerImpactConstants) ? ALIGN(8) : .;
-        Source/Engine/particle.c.o(.rodata.g_particleOwnerImpactConstants .rdata.g_particleOwnerImpactConstants);
+        Source/Engine/Particle/particle_tuning.c.o(.rodata .rdata);
+        Source/Engine/Particle/particle_tuning.c.o(.data);
         . = MAX(., 0x328);
         . = DEFINED(__align8_literals_Particle_CameraScale) ? ALIGN(8) : .;
         Source/Engine/particle.c.o(.rodata.literals_Particle_CameraScale .rdata.literals_Particle_CameraScale);
@@ -63354,7 +63324,7 @@ SECTIONS
     .game_data_CA830.bss (NOLOAD) :
     {
         Source/Engine/particle.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Particle/particle_updatesystem_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_tuning.c.o(.bss .sbss COMMON);
         Source/Engine/mattable.c.o(.bss .sbss COMMON);
         Source/Engine/rumble.c.o(.bss .sbss COMMON);
         Source/Ovlgame/scene.c.o(.bss .sbss COMMON);
@@ -90418,124 +90388,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_143974 0x00455974 (INFO) : AT(0x143974) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleStrAiObjectPcProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrAiObjectPcProjectsDmN);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_particleStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthis);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_particleStrPthisMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisMPeffect);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_particleStrPtextureloader) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtextureloader);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_particleStrPtextureloaderRptextureset) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtextureloaderRptextureset);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_particleStrPplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPplayer);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_particleStrPplayerWaMAiMBoomerangammotypestolen) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPplayerWaMAiMBoomerangammotypestolen);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_particleStrPsystem) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPsystem);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPwallcollisionregion) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPwallcollisionregion);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNgroundcollisiontype) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNgroundcollisiontype);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNgroundcollisiontype2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNgroundcollisiontype2);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPwatercollisionregion) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPwatercollisionregion);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EB24) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EB24);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_particleStrPtargetMTypeIAnimated) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtargetMTypeIAnimated);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_particleFloats_eu_14EB50) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EB50);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_particleStrPthisAhIhMNobjtypeParticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisAhIhMNobjtypeParticle);
-        . = MAX(., 0x278);
-        . = DEFINED(__align8_g_particleStrPthisMPsourceMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisMPsourceMTypeI);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EC14) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EC14);
-        . = MAX(., 0x2D8);
-        . = DEFINED(__align8_g_particleStrPthisAhIhMNobjtypeParticle2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisAhIhMNobjtypeParticle2);
-        . = MAX(., 0x354);
-        . = DEFINED(__align8_g_particleFloats_eu_14ECC8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ECC8);
-        . = MAX(., 0x358);
-        . = DEFINED(__align8_g_particleStrPtarget) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtarget);
-        . = MAX(., 0x360);
-        . = DEFINED(__align8_g_particleFloats_eu_14ECD4) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ECD4);
-        . = MAX(., 0x39C);
-        . = DEFINED(__align8_g_particleStr_eu_14ED10) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStr_eu_14ED10);
-        . = MAX(., 0x3A4);
-        . = DEFINED(__align8_g_particleFloats_eu_14ED18) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ED18);
-        . = MAX(., 0x3B0);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollision) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollision);
-        . = MAX(., 0x3D8);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollisionMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollisionMTypeI);
-        . = MAX(., 0x414);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollisionMTypeI2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollisionMTypeI2);
-        . = MAX(., 0x450);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNinstancecollisionnode1) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNinstancecollisionnode1);
-        . = MAX(., 0x480);
-        . = DEFINED(__align8_g_particleStrPparticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPparticle);
-        . = MAX(., 0x48C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EE00) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EE00);
-        . = MAX(., 0x494);
-        . = DEFINED(__align8_g_particleStrPanim) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanim);
-        . = MAX(., 0x49C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EE10) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EE10);
-        . = MAX(., 0x514);
-        . = DEFINED(__align8_g_particleStrPins) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPins);
-        . = MAX(., 0x51C);
-        . = DEFINED(__align8_g_particleStrPanimAhIhMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimAhIhMPi);
-        . = MAX(., 0x530);
-        . = DEFINED(__align8_g_particleStrPanimAhIhMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimAhIhMTypeI);
-        . = MAX(., 0x554);
-        . = DEFINED(__align8_g_particleStrPanimMPmtlastframedrawmtxs) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimMPmtlastframedrawmtxs);
-        . = MAX(., 0x574);
-        . = DEFINED(__align8_g_particleStrGetappMOptionsMBmultiplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrGetappMOptionsMBmultiplayer);
-        . = MAX(., 0x598);
-        . = DEFINED(__align8_g_particleStrPinsMTypeIStatic) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPinsMTypeIStatic);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleCollisionLiterals .rdata.g_particleCollisionLiterals);
     }
     .debug_symbols_and_assets_earlier_143974.bss ADDR(.debug_symbols_and_assets_earlier_143974) + SIZEOF(.debug_symbols_and_assets_earlier_143974) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90553,37 +90410,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_143F54 0x00455F54 (INFO) : AT(0x143F54) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EF54) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EF54);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_particleStrDistfromcamera00F) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrDistfromcamera00F);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_particleStrPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPeffect);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_particleStrPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPcamera);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EF80) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EF80);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_particleStrPthisMPsource) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPthisMPsource);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_particleStrPplayerMPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPplayerMPcamera);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_particleStrPmorient) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPmorient);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_particleFloats_eu_14EFF8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EFF8);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleCameraLiterals .rdata.g_particleCameraLiterals);
     }
     .debug_symbols_and_assets_earlier_143F54.bss ADDR(.debug_symbols_and_assets_earlier_143F54) + SIZEOF(.debug_symbols_and_assets_earlier_143F54) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90601,37 +90432,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144044 0x00456044 (INFO) : AT(0x144044) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F044) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleFloats_eu_14F044);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_particleStrPthisMDwflagsParticleOrientMtx) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPthisMDwflagsParticleOrientMtx);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_particleStrSimpPartObjectIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartObjectIndex);
-        . = MAX(., 0x104);
-        . = DEFINED(__align8_g_particleStrSimpPartModelsIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartModelsIndex);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_particleStrSimpPartModel) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartModel);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_particleStrPcameraMIndex0) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPcameraMIndex0);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrPcameraMIndex3) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPcameraMIndex3);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_particleStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrFalse);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_particleFloats_eu_14F1A8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleFloats_eu_14F1A8);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleModelLiterals .rdata.g_particleModelLiterals);
     }
     .debug_symbols_and_assets_earlier_144044.bss ADDR(.debug_symbols_and_assets_earlier_144044) + SIZEOF(.debug_symbols_and_assets_earlier_144044) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90649,58 +90454,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144230 0x00456230 (INFO) : AT(0x144230) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F230) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleFloats_eu_14F230);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_particleStrParticlesMaxCount1) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrParticlesMaxCount1);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_particleStrPriorityParticlePriorityCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPriorityParticlePriorityCount);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelistNull) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelistNull);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleAllocated);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleDrawList) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleDrawList);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleAllocated2);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelist);
-        . = MAX(., 0x160);
-        . = DEFINED(__align8_g_particleStrPparticleMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPeffect);
-        . = MAX(., 0x178);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelistPthisMActivelist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelistPthisMActivelist);
-        . = MAX(., 0x36C);
-        . = DEFINED(__align8_g_particleStrDwsourceid) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrDwsourceid);
-        . = MAX(., 0x378);
-        . = DEFINED(__align8_g_particleStrPriority0PriorityParticlePriorityCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPriority0PriorityParticlePriorityCount);
-        . = MAX(., 0x3B0);
-        . = DEFINED(__align8_g_particleStrPparent) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparent);
-        . = MAX(., 0x3B8);
-        . = DEFINED(__align8_g_particleStrNeffectsCusetGetblockcountPusparticles) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrNeffectsCusetGetblockcountPusparticles);
-        . = MAX(., 0x3E8);
-        . = DEFINED(__align8_g_particleStrCinstancehdrIsplayerPparent) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrCinstancehdrIsplayerPparent);
-        . = MAX(., 0x408);
-        . = DEFINED(__align8_g_particleFloats_eu_14F638) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleFloats_eu_14F638);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particlePriorityLiterals .rdata.g_particlePriorityLiterals);
     }
     .debug_symbols_and_assets_earlier_144230.bss ADDR(.debug_symbols_and_assets_earlier_144230) + SIZEOF(.debug_symbols_and_assets_earlier_144230) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90718,49 +90476,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14465C 0x0045665C (INFO) : AT(0x14465C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F65C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F65C);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_particleStrPpfmAhIhMNobjtypeParticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPpfmAhIhMNobjtypeParticle);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_particleFloats_eu_14F6C4) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F6C4);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_particleStrNactiveparticlesParticlesMaxCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrNactiveparticlesParticlesMaxCount);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_particleStrNpfmparticlesParticlesMaxCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrNpfmparticlesParticlesMaxCount);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_particleFloats_eu_14F714) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F714);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_particleStrPihplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPihplayer);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_particleStrPpos) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPpos);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_particleStrPparticlesystem) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticlesystem);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_particleStrPdist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPdist);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_particleFloats_eu_14F75C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F75C);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_particleStrPparticleMPsource) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticleMPsource);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_particleStrPparticleMPsourceMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticleMPsourceMTypeI);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleSourceLiterals .rdata.g_particleSourceLiterals);
     }
     .debug_symbols_and_assets_earlier_14465C.bss ADDR(.debug_symbols_and_assets_earlier_14465C) + SIZEOF(.debug_symbols_and_assets_earlier_14465C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98747,124 +98467,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14E974 0x00455974 (INFO) : AT(0x14E974) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleStrAiObjectPcProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrAiObjectPcProjectsDmN);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_particleStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthis);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_particleStrPthisMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisMPeffect);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_particleStrPtextureloader) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtextureloader);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_particleStrPtextureloaderRptextureset) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtextureloaderRptextureset);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_particleStrPplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPplayer);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_particleStrPplayerWaMAiMBoomerangammotypestolen) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPplayerWaMAiMBoomerangammotypestolen);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_particleStrPsystem) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPsystem);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPwallcollisionregion) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPwallcollisionregion);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNgroundcollisiontype) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNgroundcollisiontype);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNgroundcollisiontype2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNgroundcollisiontype2);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPwatercollisionregion) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPwatercollisionregion);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EB24) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EB24);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_particleStrPtargetMTypeIAnimated) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtargetMTypeIAnimated);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_particleFloats_eu_14EB50) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EB50);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_particleStrPthisAhIhMNobjtypeParticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisAhIhMNobjtypeParticle);
-        . = MAX(., 0x278);
-        . = DEFINED(__align8_g_particleStrPthisMPsourceMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisMPsourceMTypeI);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EC14) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EC14);
-        . = MAX(., 0x2D8);
-        . = DEFINED(__align8_g_particleStrPthisAhIhMNobjtypeParticle2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPthisAhIhMNobjtypeParticle2);
-        . = MAX(., 0x354);
-        . = DEFINED(__align8_g_particleFloats_eu_14ECC8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ECC8);
-        . = MAX(., 0x358);
-        . = DEFINED(__align8_g_particleStrPtarget) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPtarget);
-        . = MAX(., 0x360);
-        . = DEFINED(__align8_g_particleFloats_eu_14ECD4) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ECD4);
-        . = MAX(., 0x39C);
-        . = DEFINED(__align8_g_particleStr_eu_14ED10) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStr_eu_14ED10);
-        . = MAX(., 0x3A4);
-        . = DEFINED(__align8_g_particleFloats_eu_14ED18) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14ED18);
-        . = MAX(., 0x3B0);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollision) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollision);
-        . = MAX(., 0x3D8);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollisionMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollisionMTypeI);
-        . = MAX(., 0x414);
-        . = DEFINED(__align8_g_particleStrCollisionResultsPinstancecollisionMTypeI2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsPinstancecollisionMTypeI2);
-        . = MAX(., 0x450);
-        . = DEFINED(__align8_g_particleStrCollisionResultsNinstancecollisionnode1) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrCollisionResultsNinstancecollisionnode1);
-        . = MAX(., 0x480);
-        . = DEFINED(__align8_g_particleStrPparticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPparticle);
-        . = MAX(., 0x48C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EE00) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EE00);
-        . = MAX(., 0x494);
-        . = DEFINED(__align8_g_particleStrPanim) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanim);
-        . = MAX(., 0x49C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EE10) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleFloats_eu_14EE10);
-        . = MAX(., 0x514);
-        . = DEFINED(__align8_g_particleStrPins) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPins);
-        . = MAX(., 0x51C);
-        . = DEFINED(__align8_g_particleStrPanimAhIhMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimAhIhMPi);
-        . = MAX(., 0x530);
-        . = DEFINED(__align8_g_particleStrPanimAhIhMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimAhIhMTypeI);
-        . = MAX(., 0x554);
-        . = DEFINED(__align8_g_particleStrPanimMPmtlastframedrawmtxs) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPanimMPmtlastframedrawmtxs);
-        . = MAX(., 0x574);
-        . = DEFINED(__align8_g_particleStrGetappMOptionsMBmultiplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrGetappMOptionsMBmultiplayer);
-        . = MAX(., 0x598);
-        . = DEFINED(__align8_g_particleStrPinsMTypeIStatic) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.data.g_particleStrPinsMTypeIStatic);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleCollisionLiterals .rdata.g_particleCollisionLiterals);
     }
     .debug_symbols_earlier_14E974.bss ADDR(.debug_symbols_earlier_14E974) + SIZEOF(.debug_symbols_earlier_14E974) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14e974.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99369,37 +98976,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14EF54 0x00455F54 (INFO) : AT(0x14EF54) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14EF54) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EF54);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_particleStrDistfromcamera00F) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrDistfromcamera00F);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_particleStrPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPeffect);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_particleStrPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPcamera);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_particleFloats_eu_14EF80) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EF80);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_particleStrPthisMPsource) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPthisMPsource);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_particleStrPplayerMPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPplayerMPcamera);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_particleStrPmorient) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleStrPmorient);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_particleFloats_eu_14EFF8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.data.g_particleFloats_eu_14EFF8);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleCameraLiterals .rdata.g_particleCameraLiterals);
     }
     .debug_symbols_earlier_14EF54.bss ADDR(.debug_symbols_earlier_14EF54) + SIZEOF(.debug_symbols_earlier_14EF54) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14ef54.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99427,37 +99008,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14F044 0x00456044 (INFO) : AT(0x14F044) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F044) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleFloats_eu_14F044);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_particleStrPthisMDwflagsParticleOrientMtx) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPthisMDwflagsParticleOrientMtx);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_particleStrSimpPartObjectIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartObjectIndex);
-        . = MAX(., 0x104);
-        . = DEFINED(__align8_g_particleStrSimpPartModelsIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartModelsIndex);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_particleStrSimpPartModel) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrSimpPartModel);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_particleStrPcameraMIndex0) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPcameraMIndex0);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrPcameraMIndex3) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrPcameraMIndex3);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_particleStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleStrFalse);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_particleFloats_eu_14F1A8) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.data.g_particleFloats_eu_14F1A8);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleModelLiterals .rdata.g_particleModelLiterals);
     }
     .debug_symbols_earlier_14F044.bss ADDR(.debug_symbols_earlier_14F044) + SIZEOF(.debug_symbols_earlier_14F044) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f044.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99517,58 +99072,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14F230 0x00456230 (INFO) : AT(0x14F230) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F230) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleFloats_eu_14F230);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_particleStrParticlesMaxCount1) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrParticlesMaxCount1);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_particleStrPriorityParticlePriorityCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPriorityParticlePriorityCount);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelistNull) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelistNull);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleAllocated);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleDrawList) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleDrawList);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_particleStrPparticleMDwflagsParticleAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMDwflagsParticleAllocated2);
-        . = MAX(., 0x144);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelist);
-        . = MAX(., 0x160);
-        . = DEFINED(__align8_g_particleStrPparticleMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPeffect);
-        . = MAX(., 0x178);
-        . = DEFINED(__align8_g_particleStrPparticleMPactivelistPthisMActivelist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparticleMPactivelistPthisMActivelist);
-        . = MAX(., 0x36C);
-        . = DEFINED(__align8_g_particleStrDwsourceid) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrDwsourceid);
-        . = MAX(., 0x378);
-        . = DEFINED(__align8_g_particleStrPriority0PriorityParticlePriorityCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPriority0PriorityParticlePriorityCount);
-        . = MAX(., 0x3B0);
-        . = DEFINED(__align8_g_particleStrPparent) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrPparent);
-        . = MAX(., 0x3B8);
-        . = DEFINED(__align8_g_particleStrNeffectsCusetGetblockcountPusparticles) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrNeffectsCusetGetblockcountPusparticles);
-        . = MAX(., 0x3E8);
-        . = DEFINED(__align8_g_particleStrCinstancehdrIsplayerPparent) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleStrCinstancehdrIsplayerPparent);
-        . = MAX(., 0x408);
-        . = DEFINED(__align8_g_particleFloats_eu_14F638) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.data.g_particleFloats_eu_14F638);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particlePriorityLiterals .rdata.g_particlePriorityLiterals);
     }
     .debug_symbols_earlier_14F230.bss ADDR(.debug_symbols_earlier_14F230) + SIZEOF(.debug_symbols_earlier_14F230) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f230.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99664,49 +99172,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14F65C 0x0045665C (INFO) : AT(0x14F65C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_particleFloats_eu_14F65C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F65C);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_particleStrPpfmAhIhMNobjtypeParticle) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPpfmAhIhMNobjtypeParticle);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_particleFloats_eu_14F6C4) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F6C4);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_particleStrNactiveparticlesParticlesMaxCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrNactiveparticlesParticlesMaxCount);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_particleStrNpfmparticlesParticlesMaxCount) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrNpfmparticlesParticlesMaxCount);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_particleFloats_eu_14F714) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F714);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_particleStrPihplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPihplayer);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_particleStrPpos) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPpos);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_particleStrPparticlesystem) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticlesystem);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_particleStrPdist) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPdist);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_particleFloats_eu_14F75C) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleFloats_eu_14F75C);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_particleStrPparticleMPsource) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticleMPsource);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_particleStrPparticleMPsourceMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.data.g_particleStrPparticleMPsourceMTypeI);
+        Source/Engine/Particle/particle_literals.c.o(.rodata.g_particleSourceLiterals .rdata.g_particleSourceLiterals);
     }
     .debug_symbols_earlier_14F65C.bss ADDR(.debug_symbols_earlier_14F65C) + SIZEOF(.debug_symbols_earlier_14F65C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Particle/particle_eu_14f65c.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/particle_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)

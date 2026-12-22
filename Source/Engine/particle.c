@@ -3526,6 +3526,7 @@ void Particle_UpdateSystem(EffectSystem *world) {
 extern GlobalsMenuSetOptionsSceneSelection g_gameplayCameraList;
 extern s32 g_playerWeaponClassMode, g_lightingBufferIndex;
 extern float g_particleRibbonHeightScale;
+extern f32 g_particleOwnerImpactGlow;
 extern void Geometry_SetColorDither(s32 ditherMode);
 
 extern void Particle_DrawSprite(Shared_Particle *particle, GameplayCamera *view);
@@ -3885,7 +3886,7 @@ void Particle_HandlePlayerContact(Shared_Particle *particle, Player *player) {
         Playerai_StartDamageTimer(player, 30.0f, 3.0f,
                      (particle)->owner, 0);
         CScene_StartEventClips(&g_world, &((ControllerProfile *)((Player *)player)->weaponAnimation)->effectPool, 20, *(Triple *)&scratch, g_particleOwnerImpactRadiusAndStrength[1], g_particleOwnerImpactDuration);;
-        ((Player *)player)->glow = (&g_particleOwnerImpactDuration)[1];
+        ((Player *)player)->glow = g_particleOwnerImpactGlow;
     }
 
     particleDescription = (particle)->desc;
@@ -5058,10 +5059,6 @@ const char s_particleSimplePartModelsIndexUsRev1[23] =
 
 const float g_particleFullTurnConstant[1] = {
     6.2831855f,
-};
-
-const float g_particleOwnerImpactConstants[3] = {
-    10.24f, 1.0f, 45.0f,
 };
 
 const float g_particleEventUnitConstant[1] = {
