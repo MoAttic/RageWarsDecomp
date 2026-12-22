@@ -1567,9 +1567,9 @@ void CopyMatrix(float *destinationMatrix, float *sourceMatrix) {
 }
 
 void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source) {
-    char *a0;
-    char *a2;
-    char *v1;
+    char *destinationRow;
+    char *destinationCell;
+    char *sourceRow;
     s32 col;
     s32 row;
     s32 coloff;
@@ -1594,20 +1594,20 @@ void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source) {
     col = 0;
     destination[15] = last;
 
-    a0 = (char *)destination;
+    destinationRow = (char *)destination;
     do {
         row = 0;
         coloff = col * 4;
-        a2 = a0;
-        v1 = (char *)source;
+        destinationCell = destinationRow;
+        sourceRow = (char *)source;
         do {
-            *(f32 *)a2 = *(f32 *)(coloff + (s32)v1);
-            v1 += sizeof(CQuatern);
+            *(f32 *)destinationCell = *(f32 *)(coloff + (s32)sourceRow);
+            sourceRow += sizeof(CQuatern);
             row += 1;
-            a2 += 4;
+            destinationCell += 4;
         } while (row < 3);
         col += 1;
-        a0 += sizeof(CQuatern);
+        destinationRow += sizeof(CQuatern);
     } while (col < 3);
 }
 

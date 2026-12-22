@@ -856,17 +856,17 @@ void *Pickup_FindAmmoEntry(s32 pickupId) {
 
 /* Returns the record of g_pickupHealthDefinitions whose id is pickupId, or null when none matches. */
 void *Pickup_FindHealthEntry(s32 pickupId) {
-    char *v1;
+    char *definitionCursor;
     s32 i;
 
-    v1 = &g_pickupHealthDefinitions;
+    definitionCursor = &g_pickupHealthDefinitions;
     i = 7;
     do {
         i -= 1;
-        if (((struct PowerupIdEntry *)(v1))->id != pickupId) {
-            v1 += sizeof(PickupDefinition24);
+        if (((struct PowerupIdEntry *)(definitionCursor))->id != pickupId) {
+            definitionCursor += sizeof(PickupDefinition24);
         } else {
-            return v1;
+            return definitionCursor;
         }
     } while (i != -1);
     return 0;
@@ -874,17 +874,17 @@ void *Pickup_FindHealthEntry(s32 pickupId) {
 
 /* Returns the record of g_pickupSpecialDefinitions whose id is pickupId, or null when none matches. */
 void *Pickup_FindSpecialEntry(s32 pickupId) {
-    char *v1;
+    char *definitionCursor;
     s32 i;
 
-    v1 = &g_pickupSpecialDefinitions;
+    definitionCursor = &g_pickupSpecialDefinitions;
     i = 2;
     do {
         i -= 1;
-        if (((struct PowerupIdEntry *)(v1))->id != pickupId) {
-            v1 += sizeof(PowerupIdEntry);
+        if (((struct PowerupIdEntry *)(definitionCursor))->id != pickupId) {
+            definitionCursor += sizeof(PowerupIdEntry);
         } else {
-            return v1;
+            return definitionCursor;
         }
     } while (i != -1);
     return 0;
@@ -892,17 +892,17 @@ void *Pickup_FindSpecialEntry(s32 pickupId) {
 
 /* Walks the 2 records of g_pickupSingleDefinitions; returns the one whose id is pickupId, or null. */
 void *Pickup_FindSingleEntry(s32 pickupId) {
-    char *v1;
+    char *definitionCursor;
     s32 i;
 
-    v1 = (char *)g_pickupSingleDefinitions;
+    definitionCursor = (char *)g_pickupSingleDefinitions;
     i = 1;
     do {
         i -= 1;
-        if (((struct PowerupIdEntry *)(v1))->id != pickupId) {
-            v1 += sizeof(AmmoPickupDefinition);
+        if (((struct PowerupIdEntry *)(definitionCursor))->id != pickupId) {
+            definitionCursor += sizeof(AmmoPickupDefinition);
         } else {
-            return v1;
+            return definitionCursor;
         }
     } while (i != -1);
     return 0;
@@ -910,17 +910,17 @@ void *Pickup_FindSingleEntry(s32 pickupId) {
 
 /* Walks the 16 records of g_pickupTargetedDefinitions; returns the one whose id is pickupId, or null. */
 void *Pickup_FindTargetedEntry(s32 pickupId) {
-    char *v1;
+    char *definitionCursor;
     s32 i;
 
-    v1 = (char *)g_pickupTargetedDefinitions;
+    definitionCursor = (char *)g_pickupTargetedDefinitions;
     i = 15;
     do {
         i -= 1;
-        if (((struct PowerupIdEntry *)(v1))->id != pickupId) {
-            v1 += sizeof(PowerupIdEntry);
+        if (((struct PowerupIdEntry *)(definitionCursor))->id != pickupId) {
+            definitionCursor += sizeof(PowerupIdEntry);
         } else {
-            return v1;
+            return definitionCursor;
         }
     } while (i != -1);
     return 0;
@@ -1180,19 +1180,19 @@ s32 Pickup_ApplyAmmoBundle(Player *player, AmmoBundleDefinition *ammoBundle) {
 }
 
 void *Pickup_FindBonusEntry(s32 bonusId) {
-    char *v1;
+    char *definitionCursor;
     s32 i;
     AmmoBundleDefinition *record;
 
-    v1 = (char *)g_pickupAmmoDefinitions;
+    definitionCursor = (char *)g_pickupAmmoDefinitions;
     i = 15;
     do {
-        record = (AmmoBundleDefinition *)v1;
+        record = (AmmoBundleDefinition *)definitionCursor;
         i -= 1;
         if (record->effect.id != bonusId) {
-            v1 += sizeof(AmmoBundleDefinition);
+            definitionCursor += sizeof(AmmoBundleDefinition);
         } else {
-            return v1;
+            return definitionCursor;
         }
     } while (i != -1);
     return 0;

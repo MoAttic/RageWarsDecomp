@@ -1926,23 +1926,23 @@ InitFrontendMenus
 
 
 void SetN64_AdvanceGameClock(GameSession *world) {
-    f32 t1;
-    f32 t2;
-    f32 t3;
+    f32 elapsedTicks;
+    f32 elapsedSeconds;
+    f32 elapsedMinutes;
 
     if (world->clockPaused == 0) {
-        t1 = g_gameSettings.counters.m_GameTimeFifteenth + g_frameElapsedTime;
-        g_gameSettings.counters.m_GameTimeFifteenth = t1;
-        if (g_gameClockTickRate <= t1) {
-            t2 = g_gameSettings.counters.m_GameTimeSeconds + g_gameClockUnitIncrement;
-            g_gameSettings.counters.m_GameTimeFifteenth = t1 - g_gameClockTickRate;
-            g_gameSettings.counters.m_GameTimeSeconds = t2;
-            if (g_gameClockSecondsPerMinute <= t2) {
-                t3 = g_gameSettings.counters.m_GameTimeMinutes + g_gameClockUnitIncrement;
-                g_gameSettings.counters.m_GameTimeSeconds = t2 - g_gameClockSecondsPerMinute;
-                g_gameSettings.counters.m_GameTimeMinutes = t3;
-                if (g_gameClockSecondsPerMinute <= t3) {
-                    g_gameSettings.counters.m_GameTimeMinutes = t3 - g_gameClockSecondsPerMinute;
+        elapsedTicks = g_gameSettings.counters.m_GameTimeFifteenth + g_frameElapsedTime;
+        g_gameSettings.counters.m_GameTimeFifteenth = elapsedTicks;
+        if (g_gameClockTickRate <= elapsedTicks) {
+            elapsedSeconds = g_gameSettings.counters.m_GameTimeSeconds + g_gameClockUnitIncrement;
+            g_gameSettings.counters.m_GameTimeFifteenth = elapsedTicks - g_gameClockTickRate;
+            g_gameSettings.counters.m_GameTimeSeconds = elapsedSeconds;
+            if (g_gameClockSecondsPerMinute <= elapsedSeconds) {
+                elapsedMinutes = g_gameSettings.counters.m_GameTimeMinutes + g_gameClockUnitIncrement;
+                g_gameSettings.counters.m_GameTimeSeconds = elapsedSeconds - g_gameClockSecondsPerMinute;
+                g_gameSettings.counters.m_GameTimeMinutes = elapsedMinutes;
+                if (g_gameClockSecondsPerMinute <= elapsedMinutes) {
+                    g_gameSettings.counters.m_GameTimeMinutes = elapsedMinutes - g_gameClockSecondsPerMinute;
                     g_gameSettings.counters.m_GameTimeHours = g_gameSettings.counters.m_GameTimeHours + g_gameClockUnitIncrement;
                 }
             }

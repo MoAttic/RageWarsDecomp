@@ -571,23 +571,23 @@ void Audio_TransformFft(f32 *data, FftTables *tables, s32 sign) {
 }
 
 s16 Audio_QuantizeSampleS16(f32 sample) {
-    f32 f0;
-    f32 f12;
+    f32 sampleLimit;
+    f32 roundedSample;
 
     if (sample >= 0.0f) {
-        f12 = sample + g_audioSamplePositiveRoundingBias;
-        f0 = g_audioSampleMaximum;
-        if (f0 < f12) {
-            f12 = f0;
+        roundedSample = sample + g_audioSamplePositiveRoundingBias;
+        sampleLimit = g_audioSampleMaximum;
+        if (sampleLimit < roundedSample) {
+            roundedSample = sampleLimit;
         }
     } else {
-        f12 = sample - g_audioSampleNegativeRoundingBias;
-        f0 = g_audioSampleMinimum;
-        if (f12 < f0) {
-            f12 = f0;
+        roundedSample = sample - g_audioSampleNegativeRoundingBias;
+        sampleLimit = g_audioSampleMinimum;
+        if (roundedSample < sampleLimit) {
+            roundedSample = sampleLimit;
         }
     }
-    return (s16)(s32)f12;
+    return (s16)(s32)roundedSample;
 }
 
 /** Initialize the global decoder state and return its scaled period. */

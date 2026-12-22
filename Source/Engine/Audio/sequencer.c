@@ -315,10 +315,10 @@ void *Sequencer_SelectTrackSequence(Track *state, s32 index) {
 
 void Sequencer_SetTrackVolume(void *trackState, f32 volume) {
     Track *track = trackState;
-    f32 f20 = volume;
-    f32 f0 = f20 * g_sequencerVolumeScale;
-    alCSPSetVol(track->sequencePlayer, (s16)(s32) f0);
-    track->currentVolume = f20;
+    f32 requestedVolume = volume;
+    f32 scaledVolume = requestedVolume * g_sequencerVolumeScale;
+    alCSPSetVol(track->sequencePlayer, (s16)(s32) scaledVolume);
+    track->currentVolume = requestedVolume;
 }
 
 void Sequencer_UpdateTrackVolume(void *trackState) {

@@ -88,17 +88,17 @@ void Gsky_SetGameplayMode(void *gameplayCamera, s16 requestedMode) {
 
 void Gsky_ResetHeadBob(GameplayCamera *camera) {
     if (camera != 0) {
-        f32 f0 = k_cameraInitialBobAmplitudeX;
-        f32 f1 = k_cameraInitialBobAmplitudeY;
-        f32 f2 = k_cameraInitialBobRateX;
-        f32 f3 = k_cameraInitialBobRateY[0];
+        f32 initialAmplitudeX = k_cameraInitialBobAmplitudeX;
+        f32 initialAmplitudeY = k_cameraInitialBobAmplitudeY;
+        f32 initialRateX = k_cameraInitialBobRateX;
+        f32 initialRateY = k_cameraInitialBobRateY[0];
 
         camera->bobPhaseX = 0;
         camera->bobPhaseY = 0;
-        camera->bobAmplitudeX = f0;
-        camera->bobAmplitudeY = f1;
-        camera->bobRateX = f2;
-        camera->bobRateY = f3;
+        camera->bobAmplitudeX = initialAmplitudeX;
+        camera->bobAmplitudeY = initialAmplitudeY;
+        camera->bobRateX = initialRateX;
+        camera->bobRateY = initialRateY;
     }
 }
 

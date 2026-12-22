@@ -954,19 +954,19 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
     f32 p;
     s32 off;
     AudioVoiceRecordView *rec;
-    f32 k1;
-    f32 k2;
-    f32 k3;
+    f32 inputScale;
+    f32 outputScale;
+    f32 initialScale;
     s32 negone;
     s32 one;
 
     i = 0;
-    k1 = g_voiceAttenuationInputScale;
-    k2 = g_voiceAttenuationOutputScale;
+    inputScale = g_voiceAttenuationInputScale;
+    outputScale = g_voiceAttenuationOutputScale;
     *voicePool = ownerAddress;
     do {
-        t = (f32)i * k1;
-        p = t * t * t * t * t * k2;
+        t = (f32)i * inputScale;
+        p = t * t * t * t * t * outputScale;
         idx = 90 - i;
         i += 1;
         g_voiceAttenuationTable[idx] = (s16)(s32)p;
@@ -974,7 +974,7 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
 
     negone = -1;
     i = 0;
-    k3 = g_voicePoolInitialUnitScale;
+    initialScale = g_voicePoolInitialUnitScale;
     one = 1;
     off = i;
     do {
@@ -989,14 +989,14 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
         rec->f38 = 0;
         rec->f40 = negone;
         rec->f14 = 0;
-        rec->f2C = k3;
+        rec->f2C = initialScale;
         rec->f58 = 0;
         rec->f5C = 0;
-        rec->f34 = k3;
+        rec->f34 = initialScale;
         rec->fA4 = 0;
         rec->fAC = 0;
         rec->fB4 = negone;
-        rec->fB8 = k3;
+        rec->fB8 = initialScale;
         rec->fBC = 0;
         rec->fC0 = 0;
         rec->fC4 = one;
@@ -1064,21 +1064,21 @@ s32 Audio_HasVoiceWithKey(VoiceKeyTable *record, s32 value) {
 /* Marks one voice slot of the pool finished and, when its key no longer matches the owner's, stops that sound. */
 void Audio_StopVoiceSlot(s32 voicePoolAddress, s16 slotIndex) {
     s32 base;
-    s32 a0;
-    void *s1;
+    s32 contextAddress;
+    void *soundPlayer;
 
     base = (slotIndex * 204) + voicePoolAddress;
     base = base + 4;
-    a0 = ((struct IntegerStateB4 *) base)->context;
+    contextAddress = ((struct IntegerStateB4 *) base)->context;
     ((struct IntegerStateB4 *) base)->done = 1;
     ((struct IntegerStateB4 *) base)->tracked = 0;
-    s1 = (void *)(a0 + 132);
-    if (((struct IntegerStateB4 *) base)->frame != ((struct VoiceMatchingKeyView *) a0)->voiceKey) {
+    soundPlayer = (void *)(contextAddress + 132);
+    if (((struct IntegerStateB4 *) base)->frame != ((struct VoiceMatchingKeyView *) contextAddress)->voiceKey) {
         s32 idx = ((struct IntegerStateB4 *) base)->slotIndex;
-        s32 addr = a0 + idx * 2;
-        alSndpSetSound(s1, ((struct SoundSlotHandleView *) addr)->soundId);
-        if (alSndpGetState(s1) != 0) {
-            alSndpStop(s1);
+        s32 addr = contextAddress + idx * 2;
+        alSndpSetSound(soundPlayer, ((struct SoundSlotHandleView *) addr)->soundId);
+        if (alSndpGetState(soundPlayer) != 0) {
+            alSndpStop(soundPlayer);
         }
         ((struct IntegerStateB4 *) base)->handle = -1;
     }

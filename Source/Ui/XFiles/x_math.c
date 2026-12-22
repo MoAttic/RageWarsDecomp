@@ -462,7 +462,7 @@ void XMath_EvaluateSineCosine(f32 angle, f32 *sinOut, f32 *cosOut) {
     f32 zero;
     f32 s;
     f32 c;
-    f32 s2;
+    f32 sSquared;
     f32 c2;
     f32 ps;
     f32 pc;
@@ -511,9 +511,9 @@ void XMath_EvaluateSineCosine(f32 angle, f32 *sinOut, f32 *cosOut) {
         s = angle;
         c = (1.5707964897155762f) - angle;
     }
-    s2 = s * s;
+    sSquared = s * s;
     c2 = c * c;
-    ps = ((((((((s2 * (2.7557318844628753e-06f)) - (0.00019841270113829523f)) * s2) + (0.008333333767950535f)) * s2) - (0.1666666716337204f)) * s2) + (1.0f)) * s;
+    ps = ((((((((sSquared * (2.7557318844628753e-06f)) - (0.00019841270113829523f)) * sSquared) + (0.008333333767950535f)) * sSquared) - (0.1666666716337204f)) * sSquared) + (1.0f)) * s;
     pc = ((((((((c2 * (2.7557318844628753e-06f)) - (0.00019841270113829523f)) * c2) + (0.008333333767950535f)) * c2) - (0.1666666716337204f)) * c2) + (1.0f)) * c;
     *sinOut = ps;
     *cosOut = pc;
@@ -579,7 +579,7 @@ f32 XMath_EvaluateArcTangentTwo(f32 y, f32 x) {
     f32 ratio;
     f32 magnitude;
     f32 t;
-    f32 t2;
+    f32 tSquared;
     f32 angle;
 
     if (-1e-6f < x && x < 1e-6f) {
@@ -623,9 +623,9 @@ f32 XMath_EvaluateArcTangentTwo(f32 y, f32 x) {
         magnitude = -ratio;
     }
     t = (magnitude - 1.0f) / (magnitude + 1.0f);
-    t2 = t * t;
-    angle = (((((((-0.004054058f * t2 + 0.021861229f) * t2 - 0.055909887f) * t2 + 0.09642004f) * t2
-                 - 0.13908534f) * t2 + 0.19946536f) * t2 - 0.33329856f) * t2 + 0.99999934f) * t
+    tSquared = t * t;
+    angle = (((((((-0.004054058f * tSquared + 0.021861229f) * tSquared - 0.055909887f) * tSquared + 0.09642004f) * tSquared
+                 - 0.13908534f) * tSquared + 0.19946536f) * tSquared - 0.33329856f) * tSquared + 0.99999934f) * t
             + 0.7853982f;
     if (ratio < 0.0f) {
         angle = -angle;
