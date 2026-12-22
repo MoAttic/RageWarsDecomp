@@ -81,23 +81,9 @@ void Nav_UpdatePatrolRoute(PatrolActor *actor)
 }
 
 
-/* Reset the two bot state words reached through the actor and player records. */
-void Nav_ResetPatrolRouteSelection(void *object) {
-    RouteChaseActor *actor = object;
+/** Clear the close attack state and reset the patrol selection for this actor's bot. */
+void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor) {
     RouteChaseBot *bot = actor->player->bot;
     bot->closeAttackState = 0;
     bot->resetWord224 = -1;
 }
-
-#if defined(VERSION_DE)
-/* Retained instructions after the return from Nav_ResetPatrolRouteSelection. */
-__asm__(
-    ".text\n"
-    ".set push\n"
-    ".set noreorder\n"
-    "andi $a1, $s3, 0xff\n"
-    "addiu $s0, $s0, -1\n"
-    "bne $s0, $zero, . - 24\n"
-    ".set pop\n"
-);
-#endif

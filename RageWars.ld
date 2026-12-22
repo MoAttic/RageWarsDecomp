@@ -22480,6 +22480,8 @@ SECTIONS
         . = 0x10B24; BYTE(0x3C); BYTE(0x02); BYTE(0x80); BYTE(0x0D); BYTE(0x8C); BYTE(0x42); BYTE(0x81); BYTE(0x30); BYTE(0x27); BYTE(0xBD); BYTE(0xFF); BYTE(0xB8);
         . = MAX(., 0x10B30);
         Source/Ai/Nav/patrol.c.o(.text);
+        /* fill_13BD4 retains three unused words after the return delay slot. */
+        . = 0x10CF4; BYTE(0x32); BYTE(0x65); BYTE(0x00); BYTE(0xFF); BYTE(0x26); BYTE(0x10); BYTE(0xFF); BYTE(0xFF); BYTE(0x16); BYTE(0x00); BYTE(0xFF); BYTE(0xF9);
         . = MAX(., 0x10D00);
         Source/Ai/nav.c.o(.text.Nav_UpdateObjectArrivalChase);
         . = MAX(., 0x10ECC);

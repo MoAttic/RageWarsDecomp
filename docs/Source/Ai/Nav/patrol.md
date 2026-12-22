@@ -23,10 +23,10 @@ No docblock yet.
 ### Nav_ResetPatrolRouteSelection
 
 ```c
-void Nav_ResetPatrolRouteSelection(void *object);
+void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor);
 ```
 
-No docblock yet.
+Clear the close attack state and reset the patrol selection for this actor's bot.
 
 ---
 

@@ -386,6 +386,7 @@ segments:
       - [0x13A04, data, game_code/fill_13A04]
       - [0x13A10, c, game_code]
       - [0x13BBC, c, game_code]
+      - [0x13BD4, data, game_code/fill_13BD4]
       - [0x13BE0, c, game_code]
       - [0x13DAC, c, game_code]
       - [0x13DD8, data, game_code/fill_13DD8]

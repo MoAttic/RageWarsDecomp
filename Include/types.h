@@ -55,7 +55,8 @@ struct AiController;
 
 extern s32 Nav_SelectStationaryObjectGoal(struct AiController *controller);
 
-extern void Nav_ResetPatrolRouteSelection(void *object);
+struct RouteChaseActor;
+extern void Nav_ResetPatrolRouteSelection(struct RouteChaseActor *actor);
 
 extern void Nav_SelectFlaggedRoamingGoal(void *actor);
 
