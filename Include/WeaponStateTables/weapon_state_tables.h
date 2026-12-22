@@ -4,43 +4,23 @@ struct WeaponEventSource;
 struct WeaponFireState;
 struct LevelActor;
 struct Shared_Actor;
-/* One state of a weapon fire-state script: the state number, its enter
-   handler, the selector callback that drives it and its animation. */
-typedef struct WeaponStateStep {
-    int state;
-    unsigned int enterAddress;
-    unsigned int selectorAddress;
-    unsigned int selectorFlags;
-    int animation;
-    float speed;
-    int threshold;
-    unsigned int animationFlags;
-} WeaponStateStep;
+#include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 
-/* Fire-state header of the charged alternate script: state ids, its spin
-   rate and the callback references (callback table first). */
-typedef struct WeaponChargedAlternateFireState {
-    int stateIds[7];
-    float spinRate;
-    void * callbacks[8];
-} WeaponChargedAlternateFireState;
-
-/* us-rev1 rom 0xD04C4-0xD070C: the weapon fire-state scripts, each a
-   fire-state header (callback table at word 7), its states and a -1 end. */
+/* Each weapon tries its own entries before walking the next table. */
 typedef struct WeaponStateScriptTable {
-    void * alternateAmmoFireState[15];
-    WeaponStateStep alternateAmmoSteps[3];
-    int alternateAmmoEnd;
-    void * alternateTriggerFireState[15];
-    WeaponStateStep alternateTriggerSteps[1];
-    int alternateTriggerEnd;
-    WeaponChargedAlternateFireState chargedAlternateFireState;
-    WeaponStateStep chargedAlternateSteps[3];
-    int chargedAlternateEnd;
-    void * forceMarkerFireState[15];
-    WeaponStateStep forceMarkerSteps[2];
-    int forceMarkerEnd;
-    void * fireStateInitializer[9];
+    WEAPON_STATE_TABLE(4) toggleFire;
+    WEAPON_STATE_TABLE(3) animatedFire;
+    WEAPON_STATE_TABLE(2) heldFire;
+    WEAPON_STATE_TABLE(4) ammoCost;
+    WEAPON_STATE_TABLE(3) alternateFire;
+    WEAPON_STATE_TABLE(3) specialFire;
+    WEAPON_STATE_TABLE(4) alternateAmmo;
+    WEAPON_STATE_TABLE(2) alternateTrigger;
+    float releaseSpinRate;
+    WEAPON_STATE_TABLE(4) chargedAlternate;
+    WEAPON_STATE_TABLE(3) forceMarker;
+    void *initialize;
+    void *reserved;
 } WeaponStateScriptTable;
 extern WeaponStateScriptTable g_weaponStateScripts;
 extern void Weapon_ApproachSpinPhaseAndRelease(void *actor, struct WeaponFireState *fireState);

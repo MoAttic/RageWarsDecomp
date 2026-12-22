@@ -29,7 +29,7 @@ struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((
     {
         { 0, g_weaponAmmoRequirementPairs[30], g_weaponAmmoRequirementPairs[32], 0, g_weaponAmmoRequirementPairs[88], g_weaponAmmoRequirementPairs[90], 0 },
         { 6.0f, 7.0f, 10.0f },
-        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)(&g_weaponChargeSpinTarget + 73), 0, 0 } },
+        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.heldFire, 0, 0 } },
         { ((unsigned int)&g_weaponLockedNoticeText[13]), { 0x04CD, 0x0BC2 } },
         { 0x0000, 0xFFFF },
         { { 0xFFFF, 0xFFFF, 0xFFFF, 0x0000 }, 0x00000003 },
@@ -39,7 +39,7 @@ struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((
     {
         { 0, g_weaponAmmoRequirementPairs[34], g_weaponAmmoRequirementPairs[36], 0, g_weaponAmmoRequirementPairs[92], g_weaponAmmoRequirementPairs[94], 0 },
         { 6.0f, 7.0f, 10.0f },
-        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)(&g_weaponChargeSpinTarget + 137), 0, 0 } },
+        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.alternateFire, 0, 0 } },
         { ((unsigned int)&g_weaponLockedNoticeText[14]), { 0x04CE, 0x0BC3 } },
         { 0x0000, 0xFFFF },
         { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000007 },
@@ -49,7 +49,7 @@ struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((
     {
         { 0, g_weaponAmmoRequirementPairs[38], 0, 0, g_weaponAmmoRequirementPairs[96], 0, 0 },
         { 6.0f, 7.0f, 10.0f },
-        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.forceMarkerFireState[7], 0, 0 } },
+        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.forceMarker, 0, 0 } },
         { ((unsigned int)&g_weaponLockedNoticeText[15]), { 0x04CF, 0x0BC4 } },
         { 0x0000, 0xFFFF },
         { { 0xFFFF, 0xFFFF, 0xFFFF, 0x0000 }, 0x00000003 },
@@ -59,7 +59,7 @@ struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((
     {
         { 0, g_weaponAmmoRequirementPairs[40], 0, 0, g_weaponAmmoRequirementPairs[98], 0, 0 },
         { 6.0f, 7.0f, 10.0f },
-        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)(&g_weaponChargeSpinTarget + 169), 0, 0 } },
+        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.specialFire, 0, 0 } },
         { ((unsigned int)&g_weaponLockedNoticeText[16]), { 0x04D0, 0x0BC5 } },
         { 0x0000, 0xFFFF },
         { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000003 },
@@ -69,7 +69,7 @@ struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8] __attribute__((
     {
         { 0, g_weaponAmmoRequirementPairs[42], g_weaponAmmoRequirementPairs[44], 0, g_weaponAmmoRequirementPairs[100], g_weaponAmmoRequirementPairs[102], 0 },
         { 6.0f, 7.0f, 10.0f },
-        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)(&g_weaponChargeSpinTarget + 1), (void *)&g_weapon_ApplySideDependentYawEntry, (void *)&g_weaponSettleSpinToAnimationSectorEntry } },
+        { { 0, 0 }, { 1.0f, 1.0f }, { (void *)&g_weaponStateScripts.toggleFire, (void *)&g_weapon_ApplySideDependentYawEntry, (void *)&g_weaponSettleSpinToAnimationSectorEntry } },
         { ((unsigned int)&g_weaponLockedNoticeText[17]), { 0x04D1, 0x0BC6 } },
         { 0x0000, 0xFFFF },
         { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000003 },

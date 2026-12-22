@@ -40,7 +40,7 @@ struct {
     0,
     1.0f,
     1.0f,
-    &g_weaponStateScripts.alternateTriggerFireState[7],
+    &g_weaponStateScripts.alternateTrigger,
     0,
     (void *)&g_weapon_EaseSpinAndUpdateFeedbackEntry
 };

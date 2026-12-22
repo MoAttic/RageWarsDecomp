@@ -1,6 +1,6 @@
 #include "Gfxdata/audio_decodeframe_data.h"
 #include "Data/Gfxdata/audio_decodeframe_data.h"
-#include "Data/Ovl1F/ovl1_f.h"
+#include "WeaponStateTables/weapon_state_tables.h"
 #include "Data/WeaponSpinCallbacks/weapon_no_operation_callback_address.h"
 #include "Resources/weapon_slot_behavior_words.h"
 #include "Data/WeaponSpinCallbacks/weapon_spin_and_side_yaw_callback_addresses.h"
@@ -37,7 +37,7 @@ WeaponSlotRecordTable g_weaponSlotRecords __attribute__((aligned(4))) = {
         {
             { 6.0f, 7.0f, 10.0f },
             {
-                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponSlotUpdateSpinAndRepeatCueFireStateSlots[7], 0, (void *)&g_weaponNoOperationCallbackAddress },
+                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponStateScripts.animatedFire, 0, (void *)&g_weaponNoOperationCallbackAddress },
                 { (unsigned int)&g_backdropTextLines[148], { 0x04C5, 0x0BBA } },
                 { 3203, -1 },
                 { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000023 },
@@ -61,7 +61,7 @@ WeaponSlotRecordTable g_weaponSlotRecords __attribute__((aligned(4))) = {
         {
             { 6.0f, 7.0f, 10.0f },
             {
-                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponDelayedFireStateSlots[7], 0, 0 },
+                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponStateScripts.ammoCost, 0, 0 },
                 { (unsigned int)&g_backdropTextLines[156], { 0x04C7, 0x0BBC } },
                 { 0, -1 },
                 { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000007 },
@@ -73,7 +73,7 @@ WeaponSlotRecordTable g_weaponSlotRecords __attribute__((aligned(4))) = {
         {
             { 6.0f, 7.0f, 10.0f },
             {
-                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponStateScripts.alternateAmmoFireState[7], 0, 0 },
+                { { 0, 0 }, { 1.0f, 1.0f }, &g_weaponStateScripts.alternateAmmo, 0, 0 },
                 { (unsigned int)&g_backdropTextLines[160], { 0x04C8, 0x0BBD } },
                 { 0, -1 },
                 { { 0xFFFF, 0x02DA, 0x02DA, 0x0000 }, 0x00000003 },

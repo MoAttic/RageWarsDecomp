@@ -2,8 +2,6 @@
 #define DATA_OVL1_F_OVL1_F_H
 struct Shared_Actor;
 struct WeaponFireState;
-extern void * g_weaponSlotUpdateSpinAndRepeatCueFireStateSlots[];
-extern void * g_weaponDelayedFireStateSlots[];
 extern void Weapon_EnterChargeStateWithCues(struct Player *actor, struct WeaponFireState *fireState);
 extern void Weapon_SetDelayAndRequestAlternateFireState(void *actor, struct Shared_Particle *particle);
 extern void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack);

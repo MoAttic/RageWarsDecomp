@@ -40,7 +40,7 @@ WeaponSlotBlock g_weaponSlotBlock __attribute__((aligned(4))) = {
     {
         {
             { 6.0f, 7.0f, 1.0e+01f },
-            { 0, 0, 1.0f, 1.0f, (void *)&g_weaponStateScripts.chargedAlternateFireState.callbacks[0],
+            { 0, 0, 1.0f, 1.0f, (void *)&g_weaponStateScripts.chargedAlternate,
               (void *)addrLow_Weapon_TranslateEventSixByPitch, 0 },
             { (unsigned int)&g_backdropTextLines[204], { 0x04D5, 0x0BC8 } },
             { 0, -1 },
