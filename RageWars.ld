@@ -94269,21 +94269,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D388 0x0045F388 (INFO) : AT(0x14D388) SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsaulowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchCreditsOpeningEnd .rdata.g_frenchCreditsOpeningEnd);
     }
     .debug_symbols_and_assets_earlier_14D388.bss ADDR(.debug_symbols_and_assets_earlier_14D388) + SIZEOF(.debug_symbols_and_assets_earlier_14D388) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsaulowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .french_credits_licence_text 0x80155790 (INFO) : AT(0x14D390) SUBALIGN(1)
     {
-        Leftover/Pickup/creditsfrenchlicencetext.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchCreditsLicenceText .rdata.g_frenchCreditsLicenceText);
     }
     .french_credits_licence_text.bss ADDR(.french_credits_licence_text) + SIZEOF(.french_credits_licence_text) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditsfrenchlicencetext.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94295,16 +94295,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D3B4 0x0045F3B4 (INFO) : AT(0x14D3B4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextDacclaimTousDroitsReservesLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.data.g_creditsTextDacclaimTousDroitsReservesLowercase);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_creditsTextAcclaimEstUneMarqueDeposeeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.data.g_creditsTextAcclaimEstUneMarqueDeposeeLowercase);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchPublisherCredits .rdata.g_frenchPublisherCredits);
     }
     .debug_symbols_and_assets_earlier_14D3B4.bss ADDR(.debug_symbols_and_assets_earlier_14D3B4) + SIZEOF(.debug_symbols_and_assets_earlier_14D3B4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94351,7 +94346,7 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D484 0x0045F484 (INFO) : AT(0x14D484) SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdeveloppeparlowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchDevelopedBy .rdata.g_frenchDevelopedBy);
         . = MAX(., 0x10);
         . = DEFINED(__align8_g_frenchLegalAcclaimComicsInc) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_frenchLegalAcclaimComicsInc);
@@ -94368,7 +94363,7 @@ SECTIONS
         . = DEFINED(__align8_g_creditsTextTurok1998GbpcIncLowercase) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_creditsTextTurok1998GbpcIncLowercase);
         . = MAX(., 0x94);
-        Leftover/Pickup/creditstexttousdroitsreserveslowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchRightsNotice .rdata.g_frenchRightsNotice);
         . = MAX(., 0xAC);
         . = DEFINED(__align8_g_frenchLegalCopyrightAcclaimEntertainmentInc) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_frenchLegalCopyrightAcclaimEntertainmentInc);
@@ -94378,9 +94373,9 @@ SECTIONS
     }
     .debug_symbols_and_assets_earlier_14D484.bss ADDR(.debug_symbols_and_assets_earlier_14D484) + SIZEOF(.debug_symbols_and_assets_earlier_14D484) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdeveloppeparlowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/creditstexttousdroitsreserveslowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94747,34 +94742,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14D98C 0x0045F98C (INFO) : AT(0x14D98C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextUlisesBatallaLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextUlisesBatallaLowercase);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_creditsTextRobertCoffeyLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextRobertCoffeyLowercase);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_frenchCreditsLeighBusch) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsLeighBusch);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_frenchCreditsChrisMaher) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsChrisMaher);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_frenchCreditsChrisFrisone) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsChrisFrisone);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_creditsTextTechniciensAndySkalkaLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextTechniciensAndySkalkaLowercase);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_frenchCreditsCoordinateurRotationBrianLauther) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsCoordinateurRotationBrianLauther);
-        . = MAX(., 0x10C);
-        . = DEFINED(__align8_g_frenchCreditsJohnZigmont) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsJohnZigmont);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchTechnicianCredits .rdata.g_frenchTechnicianCredits);
     }
     .debug_symbols_and_assets_earlier_14D98C.bss ADDR(.debug_symbols_and_assets_earlier_14D98C) + SIZEOF(.debug_symbols_and_assets_earlier_14D98C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94852,67 +94824,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14DACC 0x0045FACC (INFO) : AT(0x14DACC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextUtifsDavePollickLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextUtifsDavePollickLowercase);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_frenchCreditsAndrewFullaytor) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAndrewFullaytor);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_creditsTextSuperviseursKevinDenehyLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextSuperviseursKevinDenehyLowercase);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_frenchCreditsDirecteurTsgHarryReimer) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDirecteurTsgHarryReimer);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_frenchCreditsKristianTelschow) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsKristianTelschow);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_frenchCreditsDaveWolowitz) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDaveWolowitz);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_creditsTextWChrisPopeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextWChrisPopeLowercase);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_frenchCreditsDianaWu) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDianaWu);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_frenchCreditsDanBadilla) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDanBadilla);
-        . = MAX(., 0x140);
-        . = DEFINED(__align8_g_creditsTextSeanSharpeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextSeanSharpeLowercase);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_frenchCreditsChrisRappo) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsChrisRappo);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_frenchCreditsJeremyPope) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsJeremyPope);
-        . = MAX(., 0x1AC);
-        . = DEFINED(__align8_g_creditsTextPaulDicarloLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextPaulDicarloLowercase);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_creditsTextTesteursAqDavidCampbell) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextTesteursAqDavidCampbell);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_creditsTextMikeSterzelLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMikeSterzelLowercase);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_frenchCreditsAnalystesDeJeuRayYeomans) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAnalystesDeJeuRayYeomans);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_creditsTextMattCanonicoLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMattCanonicoLowercase);
-        . = MAX(., 0x268);
-        . = DEFINED(__align8_g_frenchCreditsAnalystesEnChefBrianRegan) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAnalystesEnChefBrianRegan);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_creditsTextMichaelPattersonLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMichaelPattersonLowercase);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchSupervisionCredits .rdata.g_frenchSupervisionCredits);
     }
     .debug_symbols_and_assets_earlier_14DACC.bss ADDR(.debug_symbols_and_assets_earlier_14DACC) + SIZEOF(.debug_symbols_and_assets_earlier_14DACC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -95045,16 +94961,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14DEC4 0x0045FEC4 (INFO) : AT(0x14DEC4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextSidentLowercaseBeforeDeLaTechnique) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.data.g_creditsTextSidentLowercaseBeforeDeLaTechnique);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_frenchCreditsDeLaTechnique) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.data.g_frenchCreditsDeLaTechnique);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchTechnologyCredits .rdata.g_frenchTechnologyCredits);
     }
     .debug_symbols_and_assets_earlier_14DEC4.bss ADDR(.debug_symbols_and_assets_earlier_14DEC4) + SIZEOF(.debug_symbols_and_assets_earlier_14DEC4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95066,19 +94977,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14DF0C 0x0045FF0C (INFO) : AT(0x14DF0C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextSidentLowercaseBeforeProduit) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_creditsTextSidentLowercaseBeforeProduit);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextProduitLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_creditsTextProduitLowercase);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_frenchCreditsLaConceptionDu) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_frenchCreditsLaConceptionDu);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchDesignCredits .rdata.g_frenchDesignCredits);
     }
     .debug_symbols_and_assets_earlier_14DF0C.bss ADDR(.debug_symbols_and_assets_earlier_14DF0C) + SIZEOF(.debug_symbols_and_assets_earlier_14DF0C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104261,21 +104164,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158388 0x0045F388 (INFO) : AT(0x158388) SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsaulowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchCreditsOpeningEnd .rdata.g_frenchCreditsOpeningEnd);
     }
     .debug_symbols_earlier_158388.bss ADDR(.debug_symbols_earlier_158388) + SIZEOF(.debug_symbols_earlier_158388) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsaulowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .french_credits_licence_text 0x80155790 (INFO) : AT(0x158390) SUBALIGN(1)
     {
-        Leftover/Pickup/creditsfrenchlicencetext.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchCreditsLicenceText .rdata.g_frenchCreditsLicenceText);
     }
     .french_credits_licence_text.bss ADDR(.french_credits_licence_text) + SIZEOF(.french_credits_licence_text) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditsfrenchlicencetext.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104291,22 +104194,17 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1583B4 0x0045F3B4 (INFO) : AT(0x1583B4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextDacclaimTousDroitsReservesLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.data.g_creditsTextDacclaimTousDroitsReservesLowercase);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_creditsTextAcclaimEstUneMarqueDeposeeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.data.g_creditsTextAcclaimEstUneMarqueDeposeeLowercase);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchPublisherCredits .rdata.g_frenchPublisherCredits);
     }
     .debug_symbols_earlier_1583B4.bss ADDR(.debug_symbols_earlier_1583B4) + SIZEOF(.debug_symbols_earlier_1583B4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdacclaimtousdroitsreserveslowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158484 0x0045F484 (INFO) : AT(0x158484) SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdeveloppeparlowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchDevelopedBy .rdata.g_frenchDevelopedBy);
         . = MAX(., 0x10);
         . = DEFINED(__align8_g_frenchLegalAcclaimComicsInc) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_frenchLegalAcclaimComicsInc);
@@ -104323,7 +104221,7 @@ SECTIONS
         . = DEFINED(__align8_g_creditsTextTurok1998GbpcIncLowercase) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_creditsTextTurok1998GbpcIncLowercase);
         . = MAX(., 0x94);
-        Leftover/Pickup/creditstexttousdroitsreserveslowercase.c.o(.data);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchRightsNotice .rdata.g_frenchRightsNotice);
         . = MAX(., 0xAC);
         . = DEFINED(__align8_g_frenchLegalCopyrightAcclaimEntertainmentInc) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_frenchLegalCopyrightAcclaimEntertainmentInc);
@@ -104333,9 +104231,9 @@ SECTIONS
     }
     .debug_symbols_earlier_158484.bss ADDR(.debug_symbols_earlier_158484) + SIZEOF(.debug_symbols_earlier_158484) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextdeveloppeparlowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/creditstexttousdroitsreserveslowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104485,34 +104383,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15898C 0x0045F98C (INFO) : AT(0x15898C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextUlisesBatallaLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextUlisesBatallaLowercase);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_creditsTextRobertCoffeyLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextRobertCoffeyLowercase);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_frenchCreditsLeighBusch) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsLeighBusch);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_frenchCreditsChrisMaher) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsChrisMaher);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_frenchCreditsChrisFrisone) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsChrisFrisone);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_creditsTextTechniciensAndySkalkaLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_creditsTextTechniciensAndySkalkaLowercase);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_frenchCreditsCoordinateurRotationBrianLauther) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsCoordinateurRotationBrianLauther);
-        . = MAX(., 0x10C);
-        . = DEFINED(__align8_g_frenchCreditsJohnZigmont) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.data.g_frenchCreditsJohnZigmont);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchTechnicianCredits .rdata.g_frenchTechnicianCredits);
     }
     .debug_symbols_earlier_15898C.bss ADDR(.debug_symbols_earlier_15898C) + SIZEOF(.debug_symbols_earlier_15898C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextulisesbatallalowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104524,67 +104399,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158ACC 0x0045FACC (INFO) : AT(0x158ACC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextUtifsDavePollickLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextUtifsDavePollickLowercase);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_frenchCreditsAndrewFullaytor) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAndrewFullaytor);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_creditsTextSuperviseursKevinDenehyLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextSuperviseursKevinDenehyLowercase);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_frenchCreditsDirecteurTsgHarryReimer) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDirecteurTsgHarryReimer);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_frenchCreditsKristianTelschow) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsKristianTelschow);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_frenchCreditsDaveWolowitz) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDaveWolowitz);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_creditsTextWChrisPopeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextWChrisPopeLowercase);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_frenchCreditsDianaWu) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDianaWu);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_frenchCreditsDanBadilla) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsDanBadilla);
-        . = MAX(., 0x140);
-        . = DEFINED(__align8_g_creditsTextSeanSharpeLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextSeanSharpeLowercase);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_frenchCreditsChrisRappo) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsChrisRappo);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_frenchCreditsJeremyPope) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsJeremyPope);
-        . = MAX(., 0x1AC);
-        . = DEFINED(__align8_g_creditsTextPaulDicarloLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextPaulDicarloLowercase);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_creditsTextTesteursAqDavidCampbell) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextTesteursAqDavidCampbell);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_creditsTextMikeSterzelLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMikeSterzelLowercase);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_frenchCreditsAnalystesDeJeuRayYeomans) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAnalystesDeJeuRayYeomans);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_creditsTextMattCanonicoLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMattCanonicoLowercase);
-        . = MAX(., 0x268);
-        . = DEFINED(__align8_g_frenchCreditsAnalystesEnChefBrianRegan) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_frenchCreditsAnalystesEnChefBrianRegan);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_creditsTextMichaelPattersonLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.data.g_creditsTextMichaelPattersonLowercase);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchSupervisionCredits .rdata.g_frenchSupervisionCredits);
     }
     .debug_symbols_earlier_158ACC.bss ADDR(.debug_symbols_earlier_158ACC) + SIZEOF(.debug_symbols_earlier_158ACC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextutifsdavepollicklowercase.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104614,16 +104433,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158EC4 0x0045FEC4 (INFO) : AT(0x158EC4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextSidentLowercaseBeforeDeLaTechnique) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.data.g_creditsTextSidentLowercaseBeforeDeLaTechnique);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_frenchCreditsDeLaTechnique) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.data.g_frenchCreditsDeLaTechnique);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchTechnologyCredits .rdata.g_frenchTechnologyCredits);
     }
     .debug_symbols_earlier_158EC4.bss ADDR(.debug_symbols_earlier_158EC4) + SIZEOF(.debug_symbols_earlier_158EC4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsidentlowercasebeforedelatechnique.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104635,19 +104449,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_158F0C 0x0045FF0C (INFO) : AT(0x158F0C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_creditsTextSidentLowercaseBeforeProduit) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_creditsTextSidentLowercaseBeforeProduit);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_creditsTextProduitLowercase) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_creditsTextProduitLowercase);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_frenchCreditsLaConceptionDu) ? ALIGN(8) : .;
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.data.g_frenchCreditsLaConceptionDu);
+        Source/Frontend/credits_french_production.c.o(.rodata.g_frenchDesignCredits .rdata.g_frenchDesignCredits);
     }
     .debug_symbols_earlier_158F0C.bss ADDR(.debug_symbols_earlier_158F0C) + SIZEOF(.debug_symbols_earlier_158F0C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/creditstextsidentlowercasebeforeproduit.c.o(.bss .sbss COMMON);
+        Source/Frontend/credits_french_production.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
