@@ -93266,11 +93266,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BC90 0x0045DC90 (INFO) : AT(0x14BC90) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_size_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyFontWidthTable .rdata.g_earlyFontWidthTable);
     }
     .debug_symbols_and_assets_earlier_14BC90.bss ADDR(.debug_symbols_and_assets_earlier_14BC90) + SIZEOF(.debug_symbols_and_assets_earlier_14BC90) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_size_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93286,31 +93286,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BFC0 0x0045DFC0 (INFO) : AT(0x14BFC0) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyShadowTable .rdata.g_earlyShadowTable);
     }
     .debug_symbols_and_assets_earlier_14BFC0.bss ADDR(.debug_symbols_and_assets_earlier_14BFC0) + SIZEOF(.debug_symbols_and_assets_earlier_14BFC0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BFDC 0x0045DFDC (INFO) : AT(0x14BFDC) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_padding.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyShadowPaddingTable .rdata.g_earlyShadowPaddingTable);
     }
     .debug_symbols_and_assets_earlier_14BFDC.bss ADDR(.debug_symbols_and_assets_earlier_14BFDC) + SIZEOF(.debug_symbols_and_assets_earlier_14BFDC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_padding.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BFE0 0x0045DFE0 (INFO) : AT(0x14BFE0) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyCompassTable .rdata.g_earlyCompassTable);
     }
     .debug_symbols_and_assets_earlier_14BFE0.bss ADDR(.debug_symbols_and_assets_earlier_14BFE0) + SIZEOF(.debug_symbols_and_assets_earlier_14BFE0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93326,31 +93326,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C040 0x0045E040 (INFO) : AT(0x14C040) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyFontResourceTable .rdata.g_earlyFontResourceTable);
     }
     .debug_symbols_and_assets_earlier_14C040.bss ADDR(.debug_symbols_and_assets_earlier_14C040) + SIZEOF(.debug_symbols_and_assets_earlier_14C040) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C05C 0x0045E05C (INFO) : AT(0x14C05C) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_padding.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyResourcePaddingTable .rdata.g_earlyResourcePaddingTable);
     }
     .debug_symbols_and_assets_earlier_14C05C.bss ADDR(.debug_symbols_and_assets_earlier_14C05C) + SIZEOF(.debug_symbols_and_assets_earlier_14C05C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_padding.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C060 0x0045E060 (INFO) : AT(0x14C060) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_tail_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyGlyphTable .rdata.g_earlyGlyphTable);
     }
     .debug_symbols_and_assets_earlier_14C060.bss ADDR(.debug_symbols_and_assets_earlier_14C060) + SIZEOF(.debug_symbols_and_assets_earlier_14C060) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_tail_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101656,11 +101656,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156C90 0x0045DC90 (INFO) : AT(0x156C90) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_size_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyFontWidthTable .rdata.g_earlyFontWidthTable);
     }
     .debug_symbols_earlier_156C90.bss ADDR(.debug_symbols_earlier_156C90) + SIZEOF(.debug_symbols_earlier_156C90) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_size_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101676,31 +101676,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156FC0 0x0045DFC0 (INFO) : AT(0x156FC0) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyShadowTable .rdata.g_earlyShadowTable);
     }
     .debug_symbols_earlier_156FC0.bss ADDR(.debug_symbols_earlier_156FC0) + SIZEOF(.debug_symbols_earlier_156FC0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156FDC 0x0045DFDC (INFO) : AT(0x156FDC) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_padding.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyShadowPaddingTable .rdata.g_earlyShadowPaddingTable);
     }
     .debug_symbols_earlier_156FDC.bss ADDR(.debug_symbols_earlier_156FDC) + SIZEOF(.debug_symbols_earlier_156FDC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_shadow_jump_padding.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156FE0 0x0045DFE0 (INFO) : AT(0x156FE0) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyCompassTable .rdata.g_earlyCompassTable);
     }
     .debug_symbols_earlier_156FE0.bss ADDR(.debug_symbols_earlier_156FE0) + SIZEOF(.debug_symbols_earlier_156FE0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101716,31 +101716,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_157040 0x0045E040 (INFO) : AT(0x157040) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyFontResourceTable .rdata.g_earlyFontResourceTable);
     }
     .debug_symbols_earlier_157040.bss ADDR(.debug_symbols_earlier_157040) + SIZEOF(.debug_symbols_earlier_157040) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15705C 0x0045E05C (INFO) : AT(0x15705C) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_padding.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyResourcePaddingTable .rdata.g_earlyResourcePaddingTable);
     }
     .debug_symbols_earlier_15705C.bss ADDR(.debug_symbols_earlier_15705C) + SIZEOF(.debug_symbols_earlier_15705C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_jump_padding.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_157060 0x0045E060 (INFO) : AT(0x157060) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_tail_jump_targets.c.o(.data);
+        Source/Onscrn/early_text_dispatch.c.o(.rodata.g_earlyGlyphTable .rdata.g_earlyGlyphTable);
     }
     .debug_symbols_earlier_157060.bss ADDR(.debug_symbols_earlier_157060) + SIZEOF(.debug_symbols_earlier_157060) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_tail_jump_targets.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_text_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
