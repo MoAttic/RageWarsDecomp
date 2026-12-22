@@ -8,6 +8,7 @@
 #include "Menu/menu_advancefademeter.h"
 #include "Common/menuselectionmessage.h"
 #include "Data/g_titlebuttonscreen.h"
+#include "Menu/unlocklist.h"
 #if ((defined(VERSION_EU_X)))
 #endif
 

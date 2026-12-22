@@ -1,5 +1,6 @@
 #include "Data/rest_source_records.h"
 #include "Menu/Build/earlier_menu.h"
+#include "Engine/engine_address_symbols.h"
 
 /* Surviving portions of symbol names and records from the earlier image.
  * The two isolated words after return delay slots have no known consumer. */
@@ -46,7 +47,6 @@ struct { char tag[4]; unsigned short fields[2]; } g_earlierEquA = { "equA", { 0x
 /* Each entry selects a pair of five float rows. The repeated radius
  * of five describes the opposing points and the five sided pattern. */
 typedef float EarlierPatternPair[2][5];
-extern EarlierPatternPair g_earlierPatterns[];
 EarlierPatternPair *g_earlierPatternPairs[6] = {
     &g_earlierPatterns[0], &g_earlierPatterns[1], &g_earlierPatterns[2],
     &g_earlierPatterns[5], &g_earlierPatterns[8], &g_earlierPatterns[9]
@@ -55,7 +55,6 @@ EarlierPatternPair *g_earlierPatternPairs[6] = {
 struct { char tag[4]; unsigned short fields[2]; } g_earlierPatternEqu = { "equ\374", { 0x0300, 0x0094 } };
 
 typedef unsigned int ObjectTailEntry[4];
-extern ObjectTailEntry g_objectTailEntries[];
 struct { char suffix[8]; ObjectTailEntry *entry; } g_earlierAirTail = {
     "R_TO_AIR", &g_objectTailEntries[18]
 };
@@ -63,14 +62,12 @@ struct { char suffix[8]; ObjectTailEntry *entry; } g_earlierAirTail = {
 char g_earlierSlowSuffix[8] = "_SLOW2\004";
 
 /* This copy of the option records uses an older label pool. */
-extern EarlierMenuLabel g_earlierPriorOptionName;
 EarlierMenuLabel *g_earlierOptionName = &g_earlierPriorOptionName;
 
 unsigned int g_earlierCodeEntryFlags = 0x00010201;
 
 unsigned int g_earlierGameOverFlags = 0x00010041;
 
-extern char addrLow_Setup_SetupNameSpinner_Objectdata[];
 char *g_earlierNameSpinner = addrLow_Setup_SetupNameSpinner_Objectdata;
 
 unsigned int g_earlierFirstFunctionGap = 0x000485D8;

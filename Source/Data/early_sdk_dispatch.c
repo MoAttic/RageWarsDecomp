@@ -1,40 +1,8 @@
 #include "types.h"
+#include "Data/data_address_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Instruction labels in the earlier SDK switches. */
-extern const u32 g_earlyFxSmallRoom[];
-extern const u32 g_earlyFxBigRoom[];
-extern const u32 g_earlyFxChorus[];
-extern const u32 g_earlyFxFlange[];
-extern const u32 g_earlyFxEcho[];
-extern const u32 g_earlyFxCustom[];
-extern const u32 g_earlyVoiceFree[];
-extern const u32 g_earlyVoiceOther[];
-extern const u32 g_earlyVoiceUpdate[];
-extern const u32 g_earlyVoiceAlternateStart[];
-extern const u32 g_earlyVoiceStart[];
-extern const u32 g_earlyVoiceStop[];
-extern const u32 g_earlyResampleSource[];
-extern const u32 g_earlyResampleIgnore[];
-extern const u32 g_earlyResampleReset[];
-extern const u32 g_earlyResampleRatio[];
-extern const u32 g_earlyResampleUnity[];
-extern const u32 g_earlyResampleMotion[];
-extern const u32 g_earlyDeviceLoopback[];
-extern const u32 g_earlyDeviceRead[];
-extern const u32 g_earlyDeviceWrite[];
-extern const u32 g_earlyDeviceOther[];
-extern const u32 g_earlyDeviceExtendedRead[];
-extern const u32 g_earlyDeviceExtendedWrite[];
-extern const u32 g_earlyPrintfPercent[];
-extern const u32 g_earlyPrintfOther[];
-extern const u32 g_earlyPrintfFloat[];
-extern const u32 g_earlyPrintfUnsigned[];
-extern const u32 g_earlyPrintfChar[];
-extern const u32 g_earlyPrintfSigned[];
-extern const u32 g_earlyPrintfCount[];
-extern const u32 g_earlyPrintfPointer[];
-extern const u32 g_earlyPrintfString[];
 
 /* Effect types 1 through 6 in drvrnew.c. */
 const u32 *const g_earlyFxTypes[6] = {

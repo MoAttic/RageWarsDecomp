@@ -2,6 +2,7 @@
 #include "Engine/Instance/Statinst/statinst.h"
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Engine/Instance/Statinst/statinst_drawgeometryvariant.h"
+#include "Common/propgeometry.h"
 
 /* STATINST_INITIALIZEPLACEDPROP.CPP */
 
@@ -650,9 +651,6 @@ const char g_statObjectIndexText[] = "stat object index"
 
 /* S_STATMODELSINDEXTEXT.CPP */
 
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
-extern const char s_statModelsIndexText[18];
-#endif
 
 #if defined(VERSION_US_REV1)
 
@@ -664,9 +662,6 @@ extern const char s_statModelsIndexText[18];
 
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const char s_statModelText[11];
-#endif
 
 /* Retained data for this translation unit. */
 

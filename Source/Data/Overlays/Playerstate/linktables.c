@@ -1,3 +1,4 @@
+#include "Data/data_address_symbols.h"
 #if defined(VERSION_US_REV1)
 #include "Data/rest_source_records.h"
 #include "types.h"
@@ -12,8 +13,6 @@ struct BodyPlayerUpdateStandingState;
 struct BodyPlayerUpdateWadingState;
 struct BodyPlayerUpdateFloatingState;
 struct PlayerRespawnBodyView;
-extern char g_defaultActorCollisionInfo[];
-extern s32 g_globalGameplayFlags[];
 
 void Player_UpdateFlyMode(void *player, void *bodyActor);
 void Player_UpdateStandingState(struct SharedPlayer *player, struct BodyPlayerUpdateStandingState *body);

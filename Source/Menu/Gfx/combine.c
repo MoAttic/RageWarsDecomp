@@ -7,6 +7,7 @@
 #include "Ui/ui_address_symbols.h"
 #include "Frontend/frontend_configureimageconversion.h"
 #include "Menu/Gfx/Combine/gfx_drawclippedgradientquad_symbols.h"
+#include "Menu/Gfx/combine.h"
 
 /* Sets vertex index's screen position, colour and texture coordinates. */
 static inline void putVertex_gfxDrawclippedgradientquad(s32 index, s32 x, s32 y, u32 color) {

@@ -70,5 +70,5 @@ typedef struct MenuPakConfirmProfileOrDeleteNote MenuPakConfirmProfileOrDeleteNo
 struct PakRecord;
 typedef struct PakRecord PakRecord;
 
-extern int Note_AllocateRenderBuffers(struct RenderBufferResources * record);
+#include "Menu/Pak/note.h"
 #endif

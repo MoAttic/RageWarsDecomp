@@ -1,4 +1,5 @@
 #include "Common/texture.h"
+#include "Menu/Gfx/video.h"
 
 /* Spins forever unless bypass is 5, calling osViBlack with bit 20 of a running counter each pass. */
 void Gfx_BlinkVideoUnlessBypassed(s32 bypass) {

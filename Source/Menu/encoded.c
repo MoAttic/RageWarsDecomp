@@ -1,4 +1,6 @@
 #include "Menu/levelselect_types.h"
+#include "Menu/encoded.h"
+#include "Menu/menu_address_symbols.h"
 /* The unlock bit of a level: an inlined switch whose default (level 0 and level >= 11) is 0x10000; levels 6 and 7 hold swapped bits. */
 static inline s32 levelBit(s32 level) {
     s32 bit;
@@ -58,9 +60,6 @@ static inline s32 levelBit(s32 level) {
 #include "Menu/menu_item_views.h"
 #include "Menu/Pak/pak_menu_entries.h"
 
-#if defined(VERSION_DE)
-extern char g_encodedCheatTextWords[180];
-#endif
 
 /* Minimal callback views established by Encoded_UpdateLevelSelectionAvailability_MenuHandleunlockedlevelselection..C85C: the owner at+12
    supplies the descriptor whose option flags are at+728. */
@@ -225,8 +224,6 @@ const float g_Encoded_UpdateTextEntryCursorConstantWords[1] = {
 
 
 
-extern u32 g_encodedCheatCharacterIndex;
-extern MenuPointerEntry g_encodedCheatLabelTable[];
 
 
 s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem) {
@@ -342,13 +339,7 @@ s32 Level_GetSelectedResourceIdGerman(void) {
 }
 #endif
 
-#if defined(VERSION_EU)
-extern unsigned int g_encodedLevelHandlersAndCheatTextEu[1];
-#endif
 
-#if defined(VERSION_US)
-extern unsigned int g_encodedLevelHandlersAndCheatTextUs[1];
-#endif
 
 #if defined(VERSION_EU_X)
 struct {

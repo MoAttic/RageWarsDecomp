@@ -5,6 +5,7 @@
 #include "Engine/Cache/loader.h"
 #include "Common/packed_callback_symbols.h"
 #include "Engine/Audio/Audiomgr/audiomgr_worker_dma_and_frame.h"
+#include "Engine/Audio/AUDIOMGR.h"
 
 /* AUDIOMGR.CPP */
 

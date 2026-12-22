@@ -8,6 +8,8 @@
 #include "Menu/menu.h"
 #include "Common/playerprofiles.h"
 #include "World/playerprofile.h"
+#include "Menu/character_unlocks.h"
+#include "Data/data_address_symbols.h"
 
 #define g_gameSettingsView ((HudStatusShared_Settings *)&g_gameSettings)
 
@@ -274,26 +276,11 @@ s32 Menu_CountPendingCharacterSelections(void) {
     return count;
 }
 
-#if defined(VERSION_US)
-extern char k_CharacterUnlocksEncodedWords[4];
-#endif
 
-#if defined(VERSION_EU_X)
-extern unsigned int k_characterUnlocksFragment[1];
-#endif
 
-#if defined(VERSION_EU)
-extern unsigned int k_characterUnlocksFragment[1];
-#endif
 
-#if defined(VERSION_DE)
-extern unsigned int k_characterUnlocksFragment[1];
-#endif
 #undef g_gameSettingsView
 
-#if defined(VERSION_US_REV1)
-extern unsigned int g_characterUnlocksRetainedWord[1];
-#endif
 
 #if !(defined(VERSION_DE))
 #if defined(VERSION_US_REV1)

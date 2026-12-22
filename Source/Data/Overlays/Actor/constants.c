@@ -5,51 +5,7 @@
 #include "Render/movingai.h"
 #include "Render/triggered_updatetriggeredmotion.h"
 #include "Data/Overlays/Debug/constants.h"
-extern char addrLow_PlayerMatrix_ClearUnsupportedOpenFlag[];
-extern char addrLow_PlayerMatrix_UpdateOpeningDelay[];
-extern char addrLow_MovingAI_GetDeviceHealth[];
-extern char addrLow_MovingAI_ClearActorStateActive[];
-extern char addrLow_MovingAI_DisableTriggerActor[];
-extern char addrLow_MovingAI_EnableTriggerActor[];
-extern char addrLow_MovingAI_SetActorStateActive[];
-extern char addrLow_SpawnAI_InitializeActionDelay[];
-extern char addrLow_SpawnAI_InitializeActorDispatch[];
-extern char addrLow_MovingAI_RequestInactiveOnEvent[];
-extern char addrLow_SpawnAI_DispatchSpawnChoice[];
-extern char addrLow_MovingAI_ChooseTriggerDelay[];
-extern char addrLow_MovingAI_UpdateTriggerDelay[];
-extern char addrLow_DamageAI_InitializeDispatch[];
-extern char addrLow_DamageAI_RequestCurrentActorState[];
-extern char addrLow_Device_EnableTriggerActor[];
-extern char addrLow_Device_RequestAndSetActiveState[];
-extern char addrLow_Link_CaptureActorTransform[];
-extern char addrLow_Link_ClearActorFlagMask[];
-extern char addrLow_Link_ClearActorStateBit[];
-extern char addrLow_Link_DeactivateActorState[];
-extern char addrLow_Link_SetActorFlagMask[];
-extern char addrLow_Link_SetActorStateBit[];
-extern char addrLow_DamageAI_GetDefinitionValue[];
-extern char addrLow_Device_ClearCollisionFlagsOnHit[];
-extern char addrLow_Device_RespondToActivation[];
-extern char addrLow_DamageAI_ActivateActor[];
-extern char addrLow_DamageAI_ClearCollisionFlagsOnHit[];
-extern char addrLow_DamageAI_GetActivationMode[];
-extern char addrLow_DamageAI_GetActivationSound[];
-extern char addrLow_Action_DisableTriggerActor[];
-extern char addrLow_Action_EnableTriggerActor[];
-extern char addrLow_Action_RequestActiveState[];
-extern char addrLow_Action_RequestInactiveState[];
-extern char addrLow_Action_SetEnterHandler[];
-extern char addrLow_Action_ToggleActorState[];
-extern char addrLow_Action_DeactivateBreakable[];
-extern char addrLow_Action_ResolveBreakableHit[];
-extern char addrLow_Action_UpdateBreakableHit[];
-extern char addrLow_Actionai_ClearMotionFlags[];
-extern char addrLow_Actionai_SetDrawHandler[];
-extern char addrLow_Action_UpdateBreakableProximity[];
-extern char addrLow_Actionai_UpdateHealthFlag[];
-extern char addrLow_Action_SetBreakableState[];
-extern char addrLow_Actionai_UpdateTriggerFlag[];
+#include "Data/data_address_symbols.h"
 
 /* G_ACTIONAIUPDATETRIGGERFLAGCALLBACK.CPP */
 #if defined(VERSION_US_REV1)

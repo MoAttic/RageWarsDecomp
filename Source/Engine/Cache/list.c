@@ -1,5 +1,6 @@
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/Cache/list.h"
 
 /* LIST.CPP */
 

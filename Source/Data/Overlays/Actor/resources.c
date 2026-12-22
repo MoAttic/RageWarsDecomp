@@ -1,7 +1,5 @@
 #include "Engine/link.h"
-extern char addrLow_Link_DispatchTriggerAudio[];
-extern char addrLow_Link_PlayTriggerSound[];
-extern char addrLow_Link_PlayTriggerSoundCallback[];
+#include "Data/data_address_symbols.h"
 
 /* ALCSEQSECTOTICKS_DATA.CPP */
 #if defined(VERSION_DE)

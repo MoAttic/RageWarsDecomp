@@ -3,6 +3,7 @@
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/session.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
+#include "Engine/scene.h"
 
 #if !(defined(VERSION_US_REV1))
 #if defined(VERSION_DE)

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "Pickup/pickup_address_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Pickup diagnostics from the earlier European builds. */
@@ -41,11 +42,6 @@ const struct {
 
 /* The earlier switch indexes pickup IDs 1800 through 1807. These targets
  * are instruction labels within the switch, not function entry points. */
-extern const u32 g_earlyPickupShield[];
-extern const u32 g_earlyPickupEffect[];
-extern const u32 g_earlyPickupRange[];
-extern const u32 g_earlyPickupContinue[];
-extern const u32 g_earlyPickupItemMenu[];
 
 const u32 *const g_specialPickupTargets[8] = {
     g_earlyPickupShield,

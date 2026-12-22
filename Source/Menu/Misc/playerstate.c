@@ -1,6 +1,5 @@
 #include "Ai/Nav/Patrol/patrol.h"
 #include "Engine/events.h"
-extern s32 g_profileBlueBloodScoreLabel;
 #include "Common/pakqueuestate.h"
 #include "Menu/Misc/cmenuprofile_activatefirstconfirmingplayer.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
@@ -17,6 +16,8 @@ extern s32 g_profileBlueBloodScoreLabel;
 #include "Menu/teammenu.h"
 #include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Control/control.h"
+#include "Menu/menu_address_symbols.h"
+#include "Menu/Misc/playerstate.h"
 
 /* Advances the frame timer g_profileConfirmationElapsedTime by g_frameElapsedTime and, once it reaches
    threshold g_profileGameSpeedPreview, clears a flag at g_gameSettings.counters+0x24 and reports the

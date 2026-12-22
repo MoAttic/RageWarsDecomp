@@ -1,8 +1,8 @@
+#include "Data/data_address_symbols.h"
 
 /* SKY_POSTSCALEDSCREENMESSAGE_DATA.CPP */
 #if defined(VERSION_US_REV1)
 #include "Common/aiprofile.h"
-extern void *g_skyPostscaledscreenmessageDataAddressWords[3];
 #endif
 
 /* ALFXNEW_DATA.CPP */

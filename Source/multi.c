@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "Ovlgame/match.h"
+#include "multi.h"
 
 /* When the timer m_GameOverTimer has run out, calls Match_ResetMatchControllerState on g_gameSession and returns one;
    otherwise returns zero. */

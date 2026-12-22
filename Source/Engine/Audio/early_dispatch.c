@@ -1,4 +1,5 @@
 #include "types.h"
+#include "Engine/engine_address_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The earlier audio tables contain instruction labels inside the SDK event handlers. */
@@ -15,63 +16,6 @@ const struct {
     0,
 };
 
-extern const u32 g_earlyCompactReference[];
-extern const u32 g_earlyCompactSequence[];
-extern const u32 g_earlyCompactMidi[];
-extern const u32 g_earlyCompactNoteEnd[];
-extern const u32 g_earlyCompactEnvelope[];
-extern const u32 g_earlyCompactMeta[];
-extern const u32 g_earlyCompactIgnore[];
-extern const u32 g_earlyCompactApi[];
-extern const u32 g_earlyCompactVolume[];
-extern const u32 g_earlyCompactPriority[];
-extern const u32 g_earlyCompactSequenceData[];
-extern const u32 g_earlyCompactBank[];
-extern const u32 g_earlyCompactPlay[];
-extern const u32 g_earlyCompactStop[];
-extern const u32 g_earlyCompactStopping[];
-extern const u32 g_earlyCompactTremolo[];
-extern const u32 g_earlyCompactVibrato[];
-extern const u32 g_earlyCompactMessageMidi[];
-extern const u32 g_earlyCompactMessageIgnore[];
-extern const u32 g_earlyCompactMessageMeta[];
-extern const u32 g_earlyCompactMessageStop[];
-extern const u32 g_earlyCompactMessageExtended[];
-extern const u32 g_earlySequenceReference[];
-extern const u32 g_earlySequenceSequence[];
-extern const u32 g_earlySequenceMidi[];
-extern const u32 g_earlySequenceNoteEnd[];
-extern const u32 g_earlySequenceEnvelope[];
-extern const u32 g_earlySequenceMeta[];
-extern const u32 g_earlySequenceIgnore[];
-extern const u32 g_earlySequenceApi[];
-extern const u32 g_earlySequenceVolume[];
-extern const u32 g_earlySequenceLoop[];
-extern const u32 g_earlySequencePriority[];
-extern const u32 g_earlySequenceSequenceData[];
-extern const u32 g_earlySequenceBank[];
-extern const u32 g_earlySequencePlay[];
-extern const u32 g_earlySequenceStop[];
-extern const u32 g_earlySequenceStopping[];
-extern const u32 g_earlySequenceTremolo[];
-extern const u32 g_earlySequenceVibrato[];
-extern const u32 g_earlySoundPlay[];
-extern const u32 g_earlySoundStop[];
-extern const u32 g_earlySoundPan[];
-extern const u32 g_earlySoundVolume[];
-extern const u32 g_earlySoundPitch[];
-extern const u32 g_earlySoundApi[];
-extern const u32 g_earlySoundDecay[];
-extern const u32 g_earlySoundEnd[];
-extern const u32 g_earlySoundEffects[];
-extern const u32 g_earlyReverbInput[];
-extern const u32 g_earlyReverbOutput[];
-extern const u32 g_earlyReverbFeedback[];
-extern const u32 g_earlyReverbFeedforward[];
-extern const u32 g_earlyReverbGain[];
-extern const u32 g_earlyReverbRate[];
-extern const u32 g_earlyReverbDepth[];
-extern const u32 g_earlyReverbCutoff[];
 
 /* The compact player dispatches 24 events followed by 20 sequence messages.
  * Its MIDI and note off events share a target. */

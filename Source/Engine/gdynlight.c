@@ -1,5 +1,6 @@
 #include "Render/rangenode.h"
 #include "Engine/Cache/list.h"
+#include "Engine/gdynlight.h"
 
 /* GDYNLIGHT.CPP */
 

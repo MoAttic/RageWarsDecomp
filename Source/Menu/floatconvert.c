@@ -1,3 +1,4 @@
+#include "Menu/floatconvert.h"
 #if ((defined(VERSION_EU)))
 #include "types.h"
 #endif

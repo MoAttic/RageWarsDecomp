@@ -1,6 +1,5 @@
+#include "Data/data_address_symbols.h"
 #if defined(VERSION_US_REV1)
-extern char addrLow_Playerai_InitializeActorModelEffect[];
-extern char addrLow_Playerai_OffsetActorForForceMarker[];
 
 
 

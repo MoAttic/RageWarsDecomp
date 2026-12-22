@@ -3,6 +3,7 @@
 #include "Common/resident_event_handler.h"
 #include "Data/Gfxdata/event_handler_code_targets.h"
 #include "Data/PixelFormat/g_pixelformatdescriptors.h"
+#include "Data/Overlays/Menu/hud_reference_viewport_width.h"
 
 /* The eu-x ROM slot holds only the format buffer below; these two words exist in the other four versions. */
 
@@ -241,13 +242,6 @@ char g_GfxFormatargumentlistBytes[36] __attribute__((aligned(1))) = "           
 #endif
 
 /* MENU_MEASUREMENUTEXT_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern s32 g_hudReferenceViewportWidth;
-
-extern s32 g_hudReferenceViewportHeight;
-
-extern s32 g_frontendCurrentVideoModeIndex;
-#endif
 
 #if defined(VERSION_EU)
 struct {

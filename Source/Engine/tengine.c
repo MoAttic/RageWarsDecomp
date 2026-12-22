@@ -49,6 +49,7 @@
 #if defined(VERSION_US_REV1)
 #endif
 #include "Common/texture_request.h"
+#include "Common/residentstate.h"
 
 /* TENGINE.CPP */
 
@@ -351,15 +352,9 @@ zero:
 
 /* S_ARTSENDACTIVATEDTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern const char s_artsendActivatedText[18];
-#endif
 
 /* S_ARTSENDDEACTIVATEDTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern const char s_artsendDeactivatedText[20];
-#endif
 
 /* TENGINE_UPDATEARTSENDTEXTUREPREVIEW_DATA.CPP */
 

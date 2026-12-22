@@ -5,6 +5,8 @@
 #include "Game/builddirectionmatrix.h"
 #include "Engine/Instance/statinst.h"
 #include "Common/cache_allocateresource.h"
+#include "Engine/lighting.h"
+#include "Data/Engine/breakable_motion_zeros.h"
 
 /* LIGHTING.CPP */
 
@@ -770,13 +772,11 @@ s32 Lighting_BuildLitModel(s32 modelResource, void *lightResource, Bounds *bound
 #if defined(VERSION_DE)
 const char s_litVerticesAllocationText[16] =
     "Lit Vertices\000\006\064\003";
-extern const unsigned int k_litVerticesTrailingWord;
 #endif
 
 #if defined(VERSION_EU)
 const char s_litVerticesAllocationText[16] =
     "Lit Vertices\000\343\030\043";
-extern const unsigned int k_litVerticesTrailingWord;
 #endif
 
 #if defined(VERSION_EU_X)
@@ -802,7 +802,6 @@ const char s_litVerticesAllocationText[16] =
 /* action_initbreakablemotion_data.CPP */
 
 #if defined(VERSION_DE) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
-extern unsigned int g_breakableMotionZeros[8];
 #else
 unsigned int g_breakableMotionZeros[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -817,9 +816,6 @@ extern struct {
 } g_actionInitBreakableMotionRecordTable_us;
 #endif
 
-#if defined(VERSION_EU_X)
-extern unsigned short g_actionInitBreakableMotionRecordTable_eu_x[678];
-#endif
 
 #if defined(VERSION_EU)
 unsigned short g_actionInitBreakableMotionRecordTable_eu[678] = {
@@ -883,9 +879,6 @@ unsigned short g_actionInitBreakableMotionRecordTable_eu[678] = {
 };
 #endif
 
-#if defined(VERSION_DE)
-extern unsigned int g_actionInitBreakableMotionRecordTable_de[339];
-#endif
 
 /* Retained data for this translation unit. */
 

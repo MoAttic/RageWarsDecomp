@@ -1,9 +1,7 @@
 #include "Data/Ovltbl/menu_drawoptionsimagetransition_data.h"
 #include "Common/runtime_declarations.h"
-#if defined(VERSION_DE)
-extern char *g_resultTrialsCompleteTranslations[];
-#endif
 #include "data_overlay_sn_records.h"
+#include "Data/data_address_symbols.h"
 
 /* G_CTRIALCATALOGUECLOSETRIALOPTIONSSCREENCALLBACKS.CPP */
 #if defined(VERSION_DE)

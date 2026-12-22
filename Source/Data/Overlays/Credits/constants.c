@@ -6,13 +6,7 @@
 #include "Weapons/pitch_translation_and_spin_actions.h"
 #include "Weapon/weapon.h"
 #include "Data/Overlays/Debug/constants.h"
-extern char addrLow_Gsky_FloorSurfaceNoOp_de[];
-extern char addrLow_Weapon_ApplyScaledSideYaw_de[];
-extern char addrLow_Weapon_ApplySideDependentYaw_de[];
-extern char addrLow_Weapon_EaseSpinAndUpdateFeedback_de[];
-extern char addrLow_Weapon_TranslateEventSixByPitch_de[];
-extern char addrLow_Weaponai_DecaySpinAndActivateEffect_de_eu[];
-extern char addrLow_Weapon_UpdateHeldAlternateFire[];
+#include "Data/data_address_symbols.h"
 
 /* OVLSCENE_LOADSCENERESOURCES_DATA.CPP */
 #if !(defined(VERSION_US_REV1))

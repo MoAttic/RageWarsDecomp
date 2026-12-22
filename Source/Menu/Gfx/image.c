@@ -2,6 +2,7 @@
 #include "Menu/image_and_display_command_views.h"
 #include "Frontend/frontend_configureimageconversion.h"
 #include "Frontend/text_render.h"
+#include "Menu/Gfx/image.h"
 
 /**
  * Converts a floating point matrix to the RSP fixed point layout in a 64 byte frame heap block and appends a G_MTX

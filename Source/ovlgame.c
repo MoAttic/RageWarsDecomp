@@ -1,9 +1,6 @@
 #include "Common/packed_callback_symbols.h"
 #include "Common/rg.h"
 
-extern char g_encodedCheatTextWords[180];
-extern char addrLow_Pak_SelectProfilePrompt[];
-extern char addrLow_Pak_SelectProfilePromptWithSavePending[];
 #include "Engine/Cache/list.h"
 #include "Common/runtime_declarations.h"
 #include "Pfs/CONTROLLER.H"
@@ -19,6 +16,9 @@ extern char addrLow_Pak_SelectProfilePromptWithSavePending[];
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Engine/lists.h"
 #include "types.h"
+#include "Menu/encoded.h"
+#include "address_symbols.h"
+#include "Source/ovlgame.h"
 
 void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
     SceneEffect *sceneEffect;

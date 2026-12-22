@@ -13,6 +13,7 @@
 #include "Data/Ovltbl/menu_event_handlers3_us_rev1_data.h"
 #include "Data/Ovltbl/frontend_dispatchcompactoptionsevent_data.h"
 #include "Data/Ovltbl/frontend_dispatchtaboptionsevent_data.h"
+#include "Data/data_address_symbols.h"
 
 /* MENU_CREATEPAKACTIONMENU_DATA.CPP */
 #if defined(VERSION_DE)
@@ -289,8 +290,6 @@ extern struct {
     unsigned char b9[3828];
     unsigned int w10[266];
 } k_SkyPostscaledscreenmessageEncodedWords;
-extern s32 g_artsendNextTextureHoldCount;
-extern s32 g_artsendPreviousTextureHoldCount;
 
 struct {
     char text0[328];

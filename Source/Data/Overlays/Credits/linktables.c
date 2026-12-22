@@ -6,10 +6,9 @@
 #include "Data/Overlays/Credits/linktables_addresses.h"
 #include "Ai/weaponai.h"
 #include "Weapons/charge_and_linked_actor_handles.h"
+#include "Data/data_address_symbols.h"
 /* G_WEAPONSTATECALLBACKRECORDWORDS_EU.CPP */
 #if defined(VERSION_EU)
-extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
-extern char addrLow_Weaponai_DecaySpinAndActivateEffect_de_eu[];
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
 struct {
@@ -708,9 +707,6 @@ u32 g_weaponStateCallbackRecordWords_eu_x[1026] = {
 #endif
 
 /* S_JUSTINTEXT.CPP */
-#if defined(VERSION_US_REV1)
-extern char s_justinText[8];
-#endif
 
 /* S_COONERTEXT.CPP */
 #if defined(VERSION_US_REV1)

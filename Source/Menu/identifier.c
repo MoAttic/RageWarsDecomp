@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "Menu/identifier.h"
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 void Menu_EmptyResourceRangeHookEuX(void) { }

@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "Data/data_address_symbols.h"
 
 /* NAV_UPDATEPATROLROUTE_DATA.CPP */
 #if !(defined(VERSION_US))
@@ -39,7 +40,6 @@ const float k_barrelSpawneffectsfrommaskDataFloatConstantWords[2] = {
 
 #if defined(VERSION_US)
 #if defined(VERSION_US)
-extern char s_BarrelSpawneffectsfrommaskCBHoleTTText[12];
 #else
 char s_BarrelSpawneffectsfrommaskCBHoleTTText[12] =
     "CBHole_tT\000\000\000";
@@ -74,7 +74,6 @@ struct {
 #if defined(VERSION_DE) || defined(VERSION_US)
 #if defined(VERSION_US)
 #if defined(VERSION_US)
-extern unsigned int k_OverlaysLinkGapConstantsZeroWords[1];
 #else
 unsigned int k_OverlaysLinkGapConstantsZeroWords[1] = {
     0x00000000,

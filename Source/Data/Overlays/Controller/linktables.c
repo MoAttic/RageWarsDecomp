@@ -4,7 +4,7 @@
 #include "Common/player_sequence_state.h"
 #include "types.h"
 #include "Data/PlayerStun/player_resetstunflags.h"
-extern char addrLow_Playerai_BeginRoundEndWait[];
+#include "Data/data_address_symbols.h"
 
 /* PLAYER_NORMAL_STATE_17_CALLBACKS.CPP */
 #if defined(VERSION_US_REV1)

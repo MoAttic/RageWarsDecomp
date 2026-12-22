@@ -1,4 +1,5 @@
 #include "Common/runtime_declarations.h"
+#include "Engine/bit_reader.h"
 
 /* ANIMPOOL_READSIGNEDBITS.CPP */
 

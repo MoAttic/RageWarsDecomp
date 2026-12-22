@@ -11,7 +11,7 @@ s16 Channel_ComputeListenerRelativePan(struct CVector3_t *position, struct Gamep
 struct ChannelPitchMotionView;
 struct SoundDescriptor;
 void Channel_InitializeVoicePitchMotion(struct ChannelPitchMotionView *view, struct SoundDescriptor *controller, s32 flags);
-extern unsigned short Menu_GetFloatHighWord(f32);
 extern s32 SoundInfo_GetY(struct SoundDescriptor *);
 extern float g_voiceDefaultGain;
+#include "Menu/floatconvert.h"
 #endif

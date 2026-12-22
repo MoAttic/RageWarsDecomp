@@ -4,6 +4,7 @@
 #include "Menu/Gfx/Printf/gfxdata_symbols.h"
 #include "Common/triple.h"
 #include "Math/xmath_evaluateexponentialdouble.h"
+#include "Menu/Gfx/printf.h"
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
 const double g_gfx_FormatFloatingPointConstantWords[28] = {
@@ -12,13 +13,7 @@ const double g_gfx_FormatFloatingPointConstantWords[28] = {
 };
 #endif
 
-#if !(defined(VERSION_US_REV1))
-extern const char g_printfLowercaseHexDigits[17];
-#endif
 
-#if defined(VERSION_US_REV1)
-extern const char g_printfLowercaseHexDigits[17];
-#endif
 
 #if defined(VERSION_DE)
 unsigned int k_PrintfEncodedWords[2] = {

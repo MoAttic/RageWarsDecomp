@@ -1,4 +1,5 @@
 #include "data_overlay_sn_records.h"
+#include "Data/Overlays/Playerai/playerai_trystartplayersequence_encoded_words.h"
 
 /* PLAYERAI_TRYSTARTPLAYERSEQUENCE_DATA.CPP */
 #if defined(VERSION_DE)
@@ -21,13 +22,9 @@ extern struct {
     u8 retainedRecordWords[4];
 } k_playeraiResourceLeadBytes __attribute__((aligned(4)));
 
-extern unsigned int k_playeraiResourcePackedHeader[5];
 #endif
 
 /* VHANDLER_RECYCLETLBSLOT_DATA.CPP */
-#if defined(VERSION_DE)
-extern unsigned int k_VhandlerRecycletlbslotEncodedWords[12];
-#endif
 
 /* K_RESOURCESENCODEDWORDSBLOCK4.CPP */
 #if defined(VERSION_DE)

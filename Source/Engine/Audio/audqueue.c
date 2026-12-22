@@ -1,4 +1,5 @@
 #include "Engine/lists.h"
+#include "Engine/Audio/audqueue.h"
 
 /* AUDQUEUE.CPP */
 

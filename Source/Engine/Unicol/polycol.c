@@ -2,6 +2,7 @@
 #include "Engine/Unicol/Polycol/polycol_tracegeometry.h"
 #include "Collide/ccollision_intersectsegmentbox.h"
 #include "Engine/Unicol/Instcol/instcol.h"
+#include "Engine/Unicol/polycol.h"
 
 /* POLYCOL_TRACEGEOMETRY.CPP */
 

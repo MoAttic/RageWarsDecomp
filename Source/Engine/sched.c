@@ -1,4 +1,5 @@
 #include "Common/aiprofile.h"
+#include "Engine/sched.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)

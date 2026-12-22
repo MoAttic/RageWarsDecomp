@@ -1,16 +1,6 @@
-#if defined(VERSION_US_REV1)
-extern char g_residentTextStorageA[44];
-#endif
+#include "Menu/Level/level_getscreeneventtable.h"
 
-#if defined(VERSION_US_REV1)
-extern char g_residentTextFragmentA[32];
 
-extern char g_residentTextStorageB[44];
-#endif
-
-#if defined(VERSION_US_REV1)
-extern char g_residentTextFragmentB[48];
-#endif
 
 /* Retained data for this translation unit. */
 #if defined(VERSION_US_REV1)

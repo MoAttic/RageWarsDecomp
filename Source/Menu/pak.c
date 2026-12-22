@@ -25,6 +25,14 @@
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
 #include "Menu/pak_load.h"
 #include "Control/control_cycleactorsnapshotmode.h"
+#include "Menu/menu_address_symbols.h"
+#include "Menu/pak.h"
+#include "Ui/XFiles/x_plus.h"
+#include "Gobjinst/gobjinst_findnearestbonebounds.h"
+#include "Common/globals.h"
+#include "Common/shared_menureply.h"
+#include "Engine/scene_drawopaqueactors.h"
+#include "Frontend/player.h"
 
 float g_menuTextDefaultScale = 1.0f;
 
@@ -187,7 +195,6 @@ const unsigned int k_MenuMeasuremenutextEncodedWords[6] = {
 
 
 
-extern CMenuFontInfo g_menuFontStyles[];
 
 void Onscrn_SetupSpriteMode(s32);
 
@@ -356,9 +363,6 @@ const float k_menuDrawMenuOptionSpriteByteMax[1] = {
     255.0f,
 };
 
-extern void Menu_MeasureMenuText(struct TextBoundsText *text, struct CItemInfo_t *metrics);
-extern void Menu_DrawMenuOptionSprite(struct MenuOption *option, struct MenuOptionBox *box, s32 dir, struct MenuOptionFade *fadeState);
-extern void Menu_DrawStyledMenuText(struct MenuBuildEntry *option, struct StyledMenuTextEntryView *entry, s32 unusedDirection, struct StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
 
 #if !(defined(VERSION_DE) || defined(VERSION_US_REV1))
 void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
@@ -462,17 +466,8 @@ typedef struct PakModelContext {
     u8 reserved38[8];
     MenuModelScreen *screen;
 } PakModelContext;
-extern Gfx *g_displayListCursor;
-extern s32 g_lightingBufferIndex, g_hudReferenceViewportWidth, g_gameLoopFrameCount;
-extern void *XPlus_FillMemory(void *destination, int fillValue, u32 byteCount);
 
 
-extern void Gobjinst_DispatchActorTypeUpdate(char *actor);
-extern s32 Cache_GetResourceActivityState(void);
-extern void Cache_SetResourceActivityState(unsigned int);
-extern void Scene_ChangeInstanceModel(struct Shared_World *modelBank,struct ObjectSceneChangeInstanceModel *draw,s32 modelId,s32 extra);
-extern void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
-extern void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
 
 static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(PakModelEntry *entry, s32 id, s32 variant) {
     MenuCharacterPreviewState *owner = entry->state;
@@ -1075,8 +1070,11 @@ void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreati
     return 0;
 }
 
-extern u8 *Menu_GetDynamicItemText(struct TextBoundsText *);
-extern void Menu_DrawStyledMenuText(struct MenuBuildEntry *option, struct StyledMenuTextEntryView *entry, s32 unusedDirection, struct StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
+/**
+ * Counts the characters of a layered text item up to its first newline or terminator.
+ * @param item The layered text item, read from its dynamic text or its language text.
+ * @return The number of characters before the line ends.
+ */
 int Menu_CountLineChars(LayeredText *item) {
     u8 *p;
     int len;

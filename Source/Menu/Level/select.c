@@ -1,4 +1,5 @@
 #include "Common/effectrender.h"
+#include "Menu/Level/select.h"
 
 #if defined(VERSION_US_REV1)
 

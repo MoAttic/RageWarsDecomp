@@ -38,6 +38,16 @@
 #include "Particle/particle_spawninterpolatedtrail.h"
 #include "Libultra/ACTOR_STATE_TABLE_END_DATA.H"
 #include "Common/frustum.h"
+#include "Engine/engine_address_symbols.h"
+#include "Engine/graphics_math.h"
+#include "Common/runtime_declarations.h"
+#include "Common/objb.h"
+#include "Engine/geometry.h"
+#include "Engine/particle.h"
+#include "Engine/Particle/particle_tuning.h"
+#include "Geometry/geometry_drawblendparts.h"
+#include "Fx/fx_drawboundedparticlequads.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* PARTICLE_SPAWNCHILDEFFECT.CPP */
 
@@ -977,7 +987,6 @@ struct EffectSystem; struct Shared_Particle; extern void Particle_Release(struct
 
 
 
-extern CVector3 g_particleTertiaryContactPosition;
 
 
 struct Triangle; extern s32 Region_TestPolygonSlopeFlag(struct Triangle *polygon);
@@ -1520,11 +1529,9 @@ void Particle_HandleMaterialContact(Shared_Particle *particle) {
 }
 
 struct CGameDynamicLight_t;
-extern s32 Barrel_GetImpactSlot(void *);
 
 
 
-extern Shared_Particle *g_particleLinkedAttachmentEffect;
 
 int InstHdr_UsesDefaultDefinitionHandling(struct LevelActor *source);
 
@@ -2199,7 +2206,6 @@ void Particle_BuildMatrix(Shared_Particle *particle, FixedPointMatrix *out, Game
 
 
 
-extern void MatrixFromQuaternion(f32 *q, f32 *m);
 
 
 
@@ -2209,13 +2215,6 @@ extern void MatrixFromQuaternion(f32 *q, f32 *m);
 
 
 
-extern s32 g_playerWeaponClassMode;
-
-
-
-extern const char g_simpPartModelsIndexText[];
-
-extern const char s_simpPartModelText[];
 
 
 
@@ -2224,11 +2223,13 @@ extern const char s_simpPartModelText[];
 
 
 
-extern void **Cache_RequestWordCountedResource(s32,void **,s32,void *,s32);
 
 
 
-extern void Geometry_QueueModelInstance(void **, void *, s32, void *, void *, s32);
+
+
+
+
 
 
 
@@ -2762,7 +2763,6 @@ void Particle_RecycleReleasedEffects(EffectSystem *recycleSystem) {
 
 
 
-extern void Particle_Release(EffectSystem *, Shared_Particle *);
 
 
 
@@ -3365,7 +3365,6 @@ void Particle_MarkCrowdedActor(s32 particleContext, Shared_Particle *actor, Shar
     }
 }
 
-extern const f32 g_particleLightColorFadeScale,g_particleLightMovementDistanceSquared;
 
 
 /* Frees a particle: runs its end hook (and its swoosh teardown when it has swooshes), hands its dynamic light back to
@@ -3521,14 +3520,13 @@ void Particle_UpdateSystem(EffectSystem *world) {
     g_frameElapsedTime = savedStep;
 }
 
-extern GlobalsMenuSetOptionsSceneSelection g_gameplayCameraList;
-extern s32 g_playerWeaponClassMode, g_lightingBufferIndex;
-extern float g_particleRibbonHeightScale;
-extern f32 g_particleOwnerImpactGlow;
-extern void Geometry_SetColorDither(s32 ditherMode);
 
-extern void Particle_DrawSprite(Shared_Particle *particle, GameplayCamera *view);
-extern void Fx_AddParticleRibbonSamples(RibbonWorld *effectWorld, Shared_Particle *particle, FixedPointMatrix *matrix);
+/**
+ * Draws every particle in the world's group list: culls each against the view clip bounds and
+ * frustum, builds missing matrices, draws the model or sprite plus ground shadow and queues ribbon samples.
+ * @param world The effect system whose group list is drawn.
+ * @param view The gameplay camera that supplies the clip bounds and planes.
+ */
 void Particle_DrawRenderList(EffectSystem *world, GameplayCamera *view) {
     Box box;
     CVector3 transformed;
@@ -3768,7 +3766,6 @@ void Particle_RetireOwnedActors(EffectSystem *world, void *owner) {
 
 
 
-extern ParticleKindEntrySets *g_weaponInfoByType[];
 
 s32 Particle_HasKindOneEntry(Shared_ParticleInstance *obj) {
     s32 i;
@@ -3846,7 +3843,6 @@ s32 Particle_HasKindTwoEntry(Shared_ParticleInstance *obj) {
 
 
 
-extern s32 SoundElement_PlaySoundAtPosition(s16, CVector3, s32, s32);
 
 
 
@@ -4109,7 +4105,12 @@ void Particle_ReleaseObjectAndSound(void *object) {
 
 
 
-extern s32 SoundElement_PlaySoundAtPosition(s16, CVector3, s32, s32);
+/**
+ * Spawns an effect group at the shared primary contact point, facing along the source velocity
+ * or the zero vector when the source description sets flag 0x10.
+ * @param source The particle that owns the spawned effect.
+ * @param kind The effect kind to spawn.
+ */
 void Particle_SpawnAtSharedContactPoint(Shared_Particle *source, s32 kind) {
     CQuatern q;
     CVector3 pos;
@@ -4969,9 +4970,6 @@ void Particle_FindNearestForeignEffectDistance(EffectSystem *effectSystem, Level
 
 /* PARTICLE_DRAWGROUNDSHADOW_DATA.CPP */
 
-#if !(defined(VERSION_US_REV1))
-extern const char g_simpPartModelsIndexText[23];
-#endif
 
 #if defined(VERSION_US_REV1)
 
@@ -4979,7 +4977,6 @@ extern const char g_simpPartModelsIndexText[23];
 
 /* S_SIMPPARTMODELTEXT.CPP */
 
-extern const char s_simpPartModelText[16];
 
 /* PARTICLE_FULL_TURN_CONSTANT.CPP */
 
@@ -4997,18 +4994,12 @@ extern const char s_simpPartModelText[16];
 
 
 
-#if defined(VERSION_EU_X)
-extern float g_foreignEffectDistanceScales[3];
-#endif
 
 /* ENEMY_UNIT_FLOAT_WORD.CPP */
 
 
 
 /* SCENE_LOADLEVELRESOURCES_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern float g_levelParticleScale[3];
-#endif
 
 /* G_MINIGUNTEXT.CPP */
 

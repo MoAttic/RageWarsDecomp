@@ -269,10 +269,8 @@ typedef struct {
     s32 flags;
 } Obj5324;
 struct Shared_World;
-extern void Rumble_SetActorStateBit(struct Shared_World *world, struct LevelActor *actor, s32 enabled);
 
 extern void Barrel_SpawnActorEffect(void *, s32, Triple, s32);
-extern s32 SoundElement_PlaySoundAtPosition(s16, CVector3, s32, s32);
 struct Player;
 
 struct Shared_World;
@@ -337,4 +335,6 @@ extern s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType);
 extern int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId);
 
 #endif
+#include "Engine/actor_state_bits.h"
+#include "Engine/Audio/T2SoundElement.h"
 #endif

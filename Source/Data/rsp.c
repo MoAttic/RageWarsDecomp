@@ -1,4 +1,8 @@
 #include "Data/Rsp/scenariosetup_hidearenacataloguewidgets_data.h"
+#include "Data/data_address_symbols.h"
+#include "Common/runtime_declarations.h"
+#include "common.h"
+#include "Pr/os_vi.h"
 
 /* TRACK_DRAWTRACKOVERLAY_DATA.CPP */
 const TrackDrawtrackoverlayEncodedWordsBlock1Layout k_trackDrawTrackOverlayScales = {
@@ -139,7 +143,6 @@ ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867 g_ScenariosetupHidea
 #endif
 
 #if defined(VERSION_US)
-extern char addrLow_ScenarioSetup_EndSetupInput[];
 ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869 g_ScenariosetupHidearenacataloguewidgets = {
     { 815, 2, 0, 786, 816, 2, 1, 785, 860, 2, 2, 787, 835, 2, 3, 799, 801, 2, 4, 804, 788, 2, 5, 844, 841, 1, 6, 853, 858, 0, 7, 824, 827, 3, 8, 800, 817, 2, 9, 831, 829, 3, 10, 803, 859, 2, 11, 793, 798, 2, 12, 820, 834, 3, 13, 802, 805, 2, 14, 843, 846, 1, 15, 852, 855, 0, 16, 794, 796, 2, 17, 809, 806, 2, 18, 808, 811, 2, 19, 830, 832, 3, 20, 836, 839, 1, 21, 795, 797, 2, 22, 851, 854, 0, 23, 807, 810, 2, 24, 819, 822, 3, 25, 837, 840, 1, 26, 814, 812, 2, 27, 818, 821, 3, 28, 842, 845, 1, 29, 848, 833, 3, 30, 847, 849, 3, 31, 826, 823, 3, 32, 857, 856, 0, 33, 838, 850, 1, 34, 825, 828, 3, 35, 790, -1, 2, 0, 792, -1, 3, 0, 791, -1, 1, 0, 789, -1, 0, 0, 789, 853, 852, 851, 857, 791, 838, 837, 836, 844, 843, 842, 792, 820, 819, 818, 826, 825, 824, 831, 830, 848, 847, 790, 787, 804, 803, 802, 809, 808, 807, 814, 813, 786, 785, 799, 800, 793, 794, 795, 3592, 20 },
     { { (void *)addrLow_ScenarioSetup_UpdateSetupTransition, { 3591, 20 } }, { (void *)addrLow_ScenarioSetup_ReturnSetupEventZeroAlt, { 10, 20 } }, { (void *)addrLow_ScenarioSetup_BeginSetupConfirmation, { 3590, 20 } }, { (void *)addrLow_CScenarioSetup_OpenScenarioSetupScreen, { 3587, 20 } }, { (void *)addrLow_ScenarioSetup_CloseSetupScreen, { 3594, 20 } }, { (void *)&g_frontend_DrawSetupResultPanelsEntry, { 2, 20 } }, { (void *)addrLow_ScenarioSetup_EndSetupInput, { 1, 20 } }, { (void *)addrLow_ScenarioSetup_RefreshSetupScreen, { 5, 20 } }, { (void *)addrLow_ScenarioSetup_SelectPreviousCatalogueItem, { 6, 20 } }, { (void *)addrLow_ScenarioSetup_SelectNextSetupItem, { 8, 20 } }, { (void *)addrLow_ScenarioSetup_SelectNextCatalogueCategory, { 7, 20 } } },
@@ -149,16 +152,8 @@ ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869 g_ScenariosetupHidea
 #endif
 
 /* G_BOSSACTIVTEXT.CPP */
-#if defined(VERSION_EU)
-extern BossActivTextLayout g_bossActivText;
-#endif
 
 /* VIMGR_DATA.CPP */
-#if defined(VERSION_EU_X)
-extern VideoDeviceManager g_videoDeviceManager;
-extern u32 g_videoDeviceManagerNextWord;
-extern OSViMode osViModeTable[45];
-#endif
 
 /* G_CHARACTERSELECTIONSCREENWIDGETTABLE.CPP */
 #if defined(VERSION_US)

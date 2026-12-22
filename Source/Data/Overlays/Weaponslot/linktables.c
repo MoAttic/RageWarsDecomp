@@ -1,5 +1,7 @@
 #include "Common/runtime_declarations.h"
 #include "Data/Overlays/Weaponslot/linktables_addresses.h"
+#include "Data/Overlays/Weaponslot/gamecore_writeperipheralhandleword_record.h"
+#include "Data/data_address_symbols.h"
 
 /* GAMECORE_WRITEPERIPHERALHANDLEWORD_DATA.CPP */
 #if !(defined(VERSION_US_REV1))
@@ -44,25 +46,10 @@ void * g_gamecoreWriteperipheralhandlewordDataAddressWords[2] = {
 #endif
 
 /* CREATE_DATA.CPP */
-#if defined(VERSION_DE)
-extern s32 g_peripheralAccessQueueInitialized;
-#endif
-#if defined(VERSION_EU)
-extern s32 g_peripheralAccessQueueInitialized;
-#endif
-#if defined(VERSION_EU_X)
-extern s32 g_peripheralAccessQueueInitialized;
-#endif
-#if defined(VERSION_US)
-extern s32 g_peripheralAccessQueueInitialized;
-#endif
 #if defined(VERSION_US_REV1)
 s32 g_peripheralAccessQueueInitialized = 0;
 #endif
 
-#if defined(VERSION_US)
-extern char g_createDataTextFragment_us[28];
-#endif
 
 #if defined(VERSION_EU_X)
 extern struct {
@@ -73,27 +60,9 @@ extern struct {
 typedef char g_createDataOffsetTable_eu_xSizeCheck[(sizeof(g_createDataOffsetTable_eu_x) == 28) ? 1 : -1];
 #endif
 
-#if defined(VERSION_EU)
-extern char g_createDataTextFragment_eu[28];
-#endif
 
-#if defined(VERSION_DE)
-extern float g_createDataUnitRangeWords_de[7];
-#endif
 
 /* VI_DATA.CPP */
-#if defined(VERSION_DE)
-extern __OSViContext g_viDataZeroWords[2];
-#endif
-#if defined(VERSION_EU)
-extern __OSViContext g_viDataZeroWords[2];
-#endif
-#if defined(VERSION_EU_X)
-extern __OSViContext g_viDataZeroWords[2];
-#endif
-#if defined(VERSION_US)
-extern __OSViContext g_viDataZeroWords[2];
-#endif
 #if defined(VERSION_US_REV1)
 __OSViContext g_viDataZeroWords[2] = {
     { 0 }, { 0 }
@@ -102,9 +71,6 @@ __OSViContext g_viDataZeroWords[2] = {
 
 /* OSVIGETCURRENTFRAMEBUFFER_DATA.CPP */
 #if !(defined(VERSION_US_REV1))
-#if defined(VERSION_DE)
-extern __OSViContext * g_osViGetCurrentFramebufferPointers[4];
-#endif
 #if defined(VERSION_EU)
 extern struct {
     __OSViContext * __osViCurr;
@@ -176,9 +142,6 @@ s32 g_audioClockRate = 48681812;
 #if defined(VERSION_EU_X)
 s32 g_audioClockRate = 48681812;
 #endif
-#if defined(VERSION_US)
-extern s32 g_audioClockRate;
-#endif
 #if defined(VERSION_US_REV1)
 s32 g_audioClockRate = 48681812;
 #endif
@@ -193,16 +156,10 @@ s32 g_audioAbortdisktransferDataConstantWords = 4194049;
 #if defined(VERSION_EU_X)
 s32 g_audioAbortdisktransferDataConstantWords = 4194049;
 #endif
-#if defined(VERSION_US)
-extern s32 g_audioAbortdisktransferDataConstantWords;
-#endif
 #if defined(VERSION_US_REV1)
 s32 g_audioAbortdisktransferDataConstantWords = 4194049;
 #endif
 
-#if defined(VERSION_US)
-extern char s_audioRetainedTextFragment_us[4] __attribute__((aligned(4)));
-#endif
 
 #if defined(VERSION_EU)
 void * g_audioDiskTransferLinkTableEntryPointer_eu[1] = {
@@ -260,9 +217,6 @@ typedef char g_createmesgqueueRecordSizeCheck[(sizeof(g_createmesgqueueRecord) =
 #endif
 #endif
 
-#if defined(VERSION_US)
-extern void * __osActiveQueue_CreatemesgqueueData[1];
-#endif
 
 #if defined(VERSION_US_REV1)
 struct {

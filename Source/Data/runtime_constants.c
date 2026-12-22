@@ -1,4 +1,5 @@
 #include "types.h"
+#include "Data/data_address_symbols.h"
 
 f32 g_barrelApproachClearance = 51.199997f;
 s32 g_multiplayerItemRenderState = -1;
@@ -69,9 +70,6 @@ const u8 g_formatUppercaseHexDigits[20] = "0123456789ABCDEF";
 f32 k_damageOverlayDistanceAndAngle[] = { 384.0f, 1.5707965f };
 f32 k_barrelOverlayScales[] = { 1024.0f, 0.5f, 0.5f };
 /* Low addresses of the three return sequences in Level_GetScreenEventTable. */
-extern char addrLow_Level_GetScreenEventTablePlayerCountCase[];
-extern char addrLow_Level_GetScreenEventTablePakActionCase[];
-extern char addrLow_Level_GetScreenEventTableExtraOptionsCase[];
 char *g_levelScreenEventCases[] = {
     addrLow_Level_GetScreenEventTablePlayerCountCase,
     addrLow_Level_GetScreenEventTablePakActionCase,

@@ -5,6 +5,7 @@
 #ifdef VERSION_DE
 #endif
 #include "Data/Decode/decode.h"
+#include "Engine/Audio/decoder.h"
 
 /* AUDIO_LOADDECODEDSAMPLES.CPP */
 
@@ -1361,23 +1362,18 @@ u8 g_rspBootTextImage[208] = {
 
 /* Alternate graphics microcode text used by the SetN64 task (ucode). */
 
-extern u8 g_alternateGraphicsMicrocodeText[4496];
 
 /* Audio microcode text used by the audio manager task (ucode). */
 
-extern u8 g_audioMicrocodeText[3616];
 
 /* Graphics microcode data used by the SetN64 task (ucode_data). */
 
-extern u8 g_graphicsMicrocodeData[1056];
 
 /* Alternate graphics microcode data used by the SetN64 task (ucode_data). */
 
-extern u8 g_alternateGraphicsMicrocodeData[1008];
 
 /* Audio microcode data used by the audio manager task (ucode_data). */
 
-extern u8 g_audioMicrocodeData[704];
 #endif
 #ifdef VERSION_EU
 struct {
@@ -4313,15 +4309,9 @@ struct {
 
 /* AUDIO_DEQUANTIZETRANSFORMCOEFFICIENTS_DATA.CPP */
 
-#if defined(VERSION_US_REV1)
-extern u16 g_audioTransformBandEnds[16];
-#endif
 
 /* AUDIO_DECODETRANSFORMBLOCK_DATA.CPP */
 
-#if defined(VERSION_US_REV1)
-extern float g_audioTransformBandSteps[64];
-#endif
 
 /* DECODE.CPP */
 

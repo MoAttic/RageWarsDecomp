@@ -1,5 +1,6 @@
 #include "Common/rg.h"
 #include "Menu/Items/Option/option_symbols.h"
+#include "Menu/Items/option.h"
 
 /* Updates the option item's flag bit and selects its associated text pointer. */
 s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem) {

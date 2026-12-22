@@ -68,7 +68,6 @@ extern float g_audioSampleMinimum;
 
 extern float g_audioTransformPrimaryScale;
 
-extern Acmd *Audio_LoadDecodedSamples(struct ALLoadFilter48_2 *filter, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 
 extern float g_audioTransformOutputGain;
 
@@ -144,4 +143,5 @@ typedef struct DecodeBlock {
 } DecodeBlock;
 extern struct DecodeBlock g_audioDecodeBlock[]; /* Audio_DecodeFrame block list, ends at kind 0 */
 extern u16 g_audioDecodeScaleTable[16];        /* Audio_DecodeFrame per-coefficient history */
+#include "Engine/Audio/decoder.h"
 #endif

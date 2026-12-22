@@ -4,15 +4,12 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
-extern void Menu_ApplyExtraOptionFlags(void);
 
 
 extern float k_menuFadeInConstants;
 
-extern void Menu_ReleaseOptionsScene(void);
 
 
-extern void Menu_ShowExtraOptionsPanel(void);
 
 
 
@@ -24,7 +21,6 @@ struct NumberPadScreen;
 typedef struct NumberPadScreen NumberPadScreen;
 
 
-extern void Menu_OpenOptionsKeypad(void);
 
 struct ResourceSmpFlickerCreateFlickerWidget;
 typedef struct Meter {
@@ -58,4 +54,6 @@ struct NumberPadScreen {
 
 struct Triple;
 
+#include "Menu/extraoptions.h"
+#include "Menu/optionscene.h"
 #endif

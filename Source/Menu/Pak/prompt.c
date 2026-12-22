@@ -1,5 +1,4 @@
 #include "Common/gameplay_camera.h"
-extern s32 g_pakProfileSavePending;
 #include "Common/packed_callback_symbols.h"
 #include "Common/pakqueuestate.h"
 #include "Menu/Pak/prompt_operations.h"
@@ -15,6 +14,8 @@ extern s32 g_pakProfileSavePending;
 #include "Menu/note_readnotedata.h"
 #include "Menu/snapshot_savecontrollerrecord.h"
 #include "Menu/Pak/profile.h"
+#include "Menu/menu_address_symbols.h"
+#include "Menu/Pak/prompt.h"
 
 /* Closes the current pak menu prompt by its kind g_controllerPakPromptKind: kind 8 is refused (returns 0); kinds
    9 and 5 release the slot's controller through Control_ResetControllerPakDe and Control_SetProfileModeDe; kind 9 then either

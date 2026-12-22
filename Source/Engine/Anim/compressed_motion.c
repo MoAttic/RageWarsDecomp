@@ -13,6 +13,7 @@
 #include "Engine/session.h"
 #include "Engine/cache.h"
 #include "Engine/Cinema/cinema.h"
+#include "Engine/folded_constants.h"
 
 /* POLYTRAK2_SAMPLEROTATIONTRACK.CPP */
 
@@ -1707,49 +1708,25 @@ char *Polytrak2_AppendOutputPackSection(Pack *pack, const void *source, s32 size
 
 /* SAMPLE_TRACK_UNSIGNED_CONVERSION_BIAS_DATA.CPP */
 
-extern const float g_sampleTrackUnsignedConversionBias[4];
 
 /* POLYTRAK2_REBUILDEXPANDEDANIMATIONRESOURCE_DATA.CPP */
 
-extern const float g_motionQuantizedRateZero[4];
 
-extern const float g_expandedAnimationInitialFrameStep[5];
 
 /* POLYTRAK2.CPP */
 
-extern const float g_packedFloatQuantizationRoundBias[1];
 
-extern const float g_jointInterpolationAngleScale[1];
 
 /* POLYTRAK2_DECODESCALARSAMPLES_DATA_DATA.CPP */
 
-extern const double g_packedScalarUnsignedBias[1];
 
 /* POLYTRAK2_READQUANTIZEDSTREAMVALUE_DATA.CPP */
 
-#if !(defined(VERSION_US_REV1))
-extern const double g_packedArrayUnsignedBias[1];
-#endif
 
-#if defined(VERSION_US_REV1)
-extern const double g_packedArrayUnsignedBias[1];
-#endif
 
-#if !(defined(VERSION_US_REV1))
-extern const double g_packedRangeUnsignedBias[1];
-#endif
 
-#if defined(VERSION_US_REV1)
-extern const double g_packedRangeUnsignedBias[1];
-#endif
 
-#if !(defined(VERSION_US_REV1))
-extern const double g_packedStreamUnsignedBias[1];
-#endif
 
-#if defined(VERSION_US_REV1)
-extern const double g_packedStreamUnsignedBias[1];
-#endif
 
 /* G_AUDIOPITCHRATIOCURVE.CPP */
 #if defined(VERSION_DE)

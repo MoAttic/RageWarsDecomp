@@ -112,7 +112,6 @@ extern f32 g_resultBadgeDrawParameters[];
 extern f32 g_resultBadgeDefaultAlpha;
 extern void Frontend_DrawResultSelectionPreview(void);
 
-extern void Menu_SetOptionsSceneSelection(s32);
 
 
 extern char g_resultsBestTimeFormat[];
@@ -121,4 +120,5 @@ extern void Random_ReplaceTextOccurrences(char *, char *, char *);
 
 
 extern s32 Control_IsControllerConnected(s32);
+#include "Menu/optionscene.h"
 #endif

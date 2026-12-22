@@ -1,5 +1,5 @@
 #include "Menu2/g_selectionstateandfirstkind_symbols.h"
-extern char addrLow_Character_CreateSelectionMenuGerman[];
+#include "address_symbols.h"
 
 #if !(defined(VERSION_US_REV1))
 #if defined(VERSION_DE)

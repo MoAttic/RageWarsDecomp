@@ -6,6 +6,8 @@
 #include "Geometry/geometry_drawblendparts.h"
 #include "Engine/Instance/simpinst.h"
 #include "World/barrel_spawnactoreffect_data.h"
+#include "Common/runtime_declarations.h"
+#include "Common/propgeometry.h"
 
 /* SIMPLE_DRAWCACHEDMODEL.CPP */
 
@@ -422,21 +424,15 @@ const float g_simpleObjectAlternateScaleTransitionConstants[4] = {
 
 /* G_SIMPOBJECTINDEXTEXT.CPP */
 
-extern const char g_simpObjectIndexText[18];
 
 /* G_SIMPMODELSINDEXTEXT.CPP */
 
-extern const char g_simpModelsIndexText[18];
 
 /* G_SIMPMODELTEXT.CPP */
 
-extern const char g_simpModelText[11];
 
 /* S_LITVERTICESTEXT.CPP */
 
-#if !(defined(VERSION_US_REV1))
-extern const char s_litVerticesText[13];
-#endif
 
 #if defined(VERSION_US_REV1)
 

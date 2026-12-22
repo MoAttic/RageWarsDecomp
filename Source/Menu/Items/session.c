@@ -1,3 +1,4 @@
+#include "Engine/session.h"
 #if ((defined(VERSION_EU)))
 #include "Ovlgame/confirming_controller.h"
 #endif

@@ -6,6 +6,7 @@
 #include "Ai/ai_shared_symbols.h"
 #include "Ai/player_g18_symbols.h"
 #include "Ai/ai_address_labels.h"
+#include "Data/ovlgame_initializeplayerpool_data.h"
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 float g_playerAlternateMovementTuningPrimary[8] = {
@@ -14,9 +15,6 @@ float g_playerAlternateMovementTuningPrimary[8] = {
 };
 #endif
 
-#if defined(VERSION_US)
-extern PlayerPoolInitWords k_OvlgameInitializeplayerpoolData;
-#endif
 
 #if defined(VERSION_US_REV1)
 s32 g_playerAlternateMovementTuningPrimaryFlag = 1; /* trailing word of the row above */
@@ -28,7 +26,6 @@ s32 g_playerAlternateMovementTuningPrimaryFlag = 1; /* trailing word of the row 
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 #if defined(VERSION_US)
-extern float g_playerAlternateMovementTuningSecondary[8];
 #else
 float g_playerAlternateMovementTuningSecondary[8] = {
     2.048f, 15.36f, 1.024f, 20.48f,

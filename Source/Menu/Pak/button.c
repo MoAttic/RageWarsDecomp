@@ -3,6 +3,7 @@
 #include "Menu/menu_createmenufromparameters.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Menu/Pak/profile.h"
+#include "Menu/Pak/button.h"
 
 /* Replaces a field of the option block g_gameSettings with what Menu_AdjustValue returns
    for the second argument, that word, 0x10, 0, 0x80 and 0, and returns zero. */

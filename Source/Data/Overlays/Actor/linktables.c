@@ -14,12 +14,7 @@
 #include "Fx/target.h"
 #include "Attack/attack.h"
 #include "pickup.h"
-extern char addrLow_Nav_SelectPlayerState[];
-extern char addrLow_Nav_RebuildRequestedGoalRoute[];
-extern char addrLow_Nav_CollectEnemyTargets[];
-extern char addrLow_Nav_RefineBallisticAim[];
-extern char addrLow_Target_UpdateTargetSelection[];
-extern char addrLow_Wheel_AdvanceWheelProbe[];
+#include "Data/data_address_symbols.h"
 
 /* ITEMMENU_RESTOREBOOTMEMORY_DATA.CPP */
 #if defined(VERSION_DE)

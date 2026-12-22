@@ -11,6 +11,8 @@
 #include "System/engine_data_source.h"
 #include "Common/packed_callback_symbols.h"
 #include "Render/setn64_updatefadetransition.h"
+#include "address_symbols.h"
+#include "Ai/ai_functions.h"
 
 /* The advance and kerning scale follow the currently selected font. */
 static inline f32 fontGlyphWidth(void)
@@ -111,8 +113,6 @@ void OnScreen_DrawTextGlyphs(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 
 /* 802A8A94_3.CPP */
 /* Draws a text string in the current font style g_gameSession.hud: when centring, measures it through Menu_MeasureLine at the style size scaled by the language-dependent factors for g_creditsTextDrawingEnabled, shrinks the scale so it fits 44 pixels inside the screen width g_hudReferenceViewportWidth and shifts x left by half the width; then sets the environment colour from the style with the given alpha and the primitive colour from the style, and draws the string through OnScreen_DrawTextGlyphs, first as a shadow when requested. */
 
-extern Gfx *g_displayListCursor;
-extern f32 Menu_MeasureLine(u8 *text, f32 size, f32 spacing);
 
 void Onscrn_DrawText(void * text, s32 x, s32 y, s32 alpha, s32 centred, s32 shadow, f32 scaleX, f32 scaleY) {
     Hud *style;
@@ -271,7 +271,6 @@ void OnScreen_DrawScaledIntensityTexture(void *pTexture, f32 XPos, f32 YPos, int
     { Gfx *g=g_displayListCursor++; { Gfx *_g = (Gfx *)(g); _g->words.w0 = (_SHIFTL(G_TEXRECT,24,8) | _SHIFTL(xh,12,12) | _SHIFTL(yh,0,12)); _g->words.w1 = (_SHIFTL(0,24,3) | _SHIFTL(xl,12,12) | _SHIFTL(yl,0,12)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_1,24,8)); _g->words.w1 = ((unsigned int)(0)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_2,24,8)); _g->words.w1 = ((unsigned int)((((u32)((dsdx)) & 0xFFFF) << ((16)))|(((u32)((dtdy)) & 0xFFFF) << ((0))))); }; }
 }
 
-extern const float g_maskedImageTextureCoordinateScale;
 
 void Text_DrawTileGrid(void *handle, s32 index, s32 initialX, s16 initialY, f32 scaleX, f32 scaleY, s32 scaled) {
     void *resource;
@@ -655,7 +654,6 @@ s32 OnScreen_DrawSpriteResource(s32 resourceId, s32 index, s16 x, s16 y, f32 sca
     return 1;
 }
 
-extern u8 g_onScreenFontTextureStorage[144];
 
 void OnScreen_LoadFontTexture(void) {
     LoadedImageTable **handle;

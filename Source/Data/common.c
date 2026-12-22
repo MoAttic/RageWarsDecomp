@@ -1,12 +1,12 @@
 #include "MenuLabelSlots/menu_label_slots.h"
 #include "Data/Common/common_resource_link_words.h"
 #include "Common/gameplay_transition.h"
-extern char addrLow_Pickup_ApplyLifePoints[];
+#include "Data/data_address_symbols.h"
+#include "Common/runtime_declarations.h"
+#include "Common/frontend_video_mode.h"
+#include "Data/tsmos_setmodeoneflag.h"
 
 /* COMMON_RESOURCE_LINK_WORDS.CPP */
-#if defined(VERSION_DE)
-extern CommonConstantWordsLayout g_commonConstant;
-#endif
 
 /* K_COMMONENCODEDWORDS.CPP */
 #if defined(VERSION_DE)
@@ -20,21 +20,18 @@ CommonEncodedWordsLayout k_Common = {
 
 /* G_SELECTIONMESSAGESTAGE.CPP */
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-extern int g_selectionMessageStage;
 #else
 int g_selectionMessageStage = 0;
 #endif
 
 /* G_FRONTENDKEEPCURRENTVIDEOMODEONCE.CPP */
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-extern int g_frontendKeepCurrentVideoModeOnce;
 #else
 int g_frontendKeepCurrentVideoModeOnce = 0;
 #endif
 
 /* G_FRONTENDVIDITHERFILTERENABLED.CPP */
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-extern int g_frontendViDitherFilterEnabled;
 #else
 int g_frontendViDitherFilterEnabled = 0;
 #endif
@@ -50,9 +47,6 @@ void * g_titleButtonScreen = 0;
 #endif
 
 /* FX_DRAWBOUNDEDPARTICLEQUADS_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern Gfx g_FxDrawboundedparticlequads[11];
-#endif
 
 /* FX_DRAWREDPARTICLEQUAD_DATA.CPP */
 #if defined(VERSION_US)
@@ -67,9 +61,6 @@ char s_FxDrawredparticlequadMPACTequText[8] =
     "MPACTequ";
 #endif
 
-#if defined(VERSION_US_REV1)
-extern Gfx g_fxDrawredparticlequadDataConstant[12];
-#endif
 
 /* VIMGR_DATA.CPP */
 #if defined(VERSION_US)
@@ -260,23 +251,14 @@ OSViMode osViModeTable[45] = {
 #endif
 
 /* TSMOS_SETMODEONEFLAG_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern s32 g_TsmosSetmodeoneflag[1];
-#endif
 
 /* TSMOS_UPDATEFRONTEND_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern s32 g_TsmosUpdatefrontend[2];
-#endif
 
 /* G_TLBMISSEXCEPTIONVECTOR.CPP */
 #if defined(VERSION_US_REV1)
 #endif
 
 /* G_EVEMENTSEXYSTEVETEXT.CPP */
-#if defined(VERSION_US_REV1)
-extern char g_evementSexysteveText[20];
-#endif
 
 /* OVLGAME_RESETHUDCHARTABLES_DATA.CPP */
 #if defined(VERSION_US_REV1)

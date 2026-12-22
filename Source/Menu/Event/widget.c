@@ -4,6 +4,7 @@
 #include "Frontend/widget_drawtextwidget.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "menu.h"
+#include "Menu/Event/widget.h"
 
 #if defined(VERSION_US)
 

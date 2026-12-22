@@ -20,8 +20,7 @@ extern s32 g_combineTextureRenderMode;
 extern s32 g_combineRectangleColor;
 extern s32 g_combineTexturedRectangleState;
 
-void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 width, f32 height, u32 c0, u32 c1, u32 c2, u32 c3);
 
-void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width, f32 height, f32 startU, f32 startV, f32 endU, f32 endV, u32 color);
-void Rect_DrawRect(f32 x, f32 y, f32 z, f32 width, f32 height, u32 color);
+#include "Menu/Gfx/combine.h"
+#include "Menu/gfx.h"
 #endif

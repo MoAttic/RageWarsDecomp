@@ -2,6 +2,7 @@
 #include "Game/builddirectionmatrix.h"
 #include "Playerai/playerai__playerai.h"
 #include "Common/runtime_declarations.h"
+#include "Batch/batch.h"
 
 typedef struct EntryBlock {
     s32 *entries;

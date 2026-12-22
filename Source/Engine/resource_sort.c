@@ -1,5 +1,6 @@
 #include "Engine/ppdecom.h"
 #include "Engine/Cache/cache_allocresourceblock.h"
+#include "Engine/resource_sort.h"
 
 /* PPDECOM_QUICKSORTRECORDS.CPP */
 

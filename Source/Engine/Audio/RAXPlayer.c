@@ -5,6 +5,7 @@
 #include "Engine/Audio/RAXPlayer.h"
 #include "Common/self.h"
 #include "Engine/defs.h"
+#include "Data/Engine/Audio/audio_tables.h"
 
 /* AUDIO.CPP */
 
@@ -237,9 +238,6 @@ const float g_audio_LoadDialogMetadataConstant[3] = {
     3.0e+01f, 0.0f, 0.01f,
 };
 
-#if defined(VERSION_DE)
-extern float k_Raxplayer[3];
-#endif
 
 /* AUDIO_UPDATEDIALOGPLAYER.CPP */
 
@@ -249,9 +247,6 @@ const float g_audio_StartDialogGroupConstant[1] = {
 
 /* G_AUDIOPITCHRATIOCURVE.CPP */
 
-#if defined(VERSION_DE)
-extern unsigned short k_GAudiopitchratiocurveEncodedHalfwords[12];
-#endif
 
 #if defined(VERSION_EU)
 unsigned short k_GAudiopitchratiocurveEncodedHalfwords[12] = {
@@ -259,23 +254,10 @@ unsigned short k_GAudiopitchratiocurveEncodedHalfwords[12] = {
 };
 #endif
 
-#if defined(VERSION_EU_X)
-extern unsigned short k_GAudiopitchratiocurveEncodedHalfwords[12];
-#endif
 
-#if defined(VERSION_US)
-extern unsigned short k_GAudiopitchratiocurveEncodedHalfwords[12];
-#endif
 
-#if defined(VERSION_US_REV1)
-extern unsigned int g_audiopitchratiocurve[6];
-#endif
 
 /* CONTROL_RESTOREACTORSNAPSHOT.CPP */
-#if defined(VERSION_EU_X)
-
-extern char g_ControlRestoreactorsnapshotEncodedBytes[12];
-#endif
 
 /* NAVIGATION_CONSTANT_STORAGE_RETAINED_WORDS_EU_EU_X_US.CPP */
 
@@ -287,6 +269,3 @@ extern struct {
 
 /* S_BINARIESTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern char s_binariesText[12];
-#endif

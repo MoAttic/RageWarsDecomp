@@ -3,6 +3,7 @@
 #include "Engine/Cache/list.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Ai/Nav/Patrol/patrol.h"
+#include "Engine/rumble.h"
 
 /* RUMBLE.CPP */
 

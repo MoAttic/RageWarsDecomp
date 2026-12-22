@@ -1,5 +1,4 @@
 #include "Menu/menu_event_handlers.h"
-extern s32 g_pakProfileSavePending;
 #include "Common/pak_preview_selection.h"
 #include "Common/packed_callback_symbols.h"
 #include "Menu/pak_load.h"
@@ -9,6 +8,7 @@ extern s32 g_pakProfileSavePending;
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Snapshot/snapshot_checkstatusprompt.h"
 #include "Menu/Pak/Profile/profile_symbols.h"
+#include "Menu/menu_address_symbols.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

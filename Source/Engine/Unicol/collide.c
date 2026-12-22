@@ -3,6 +3,8 @@
 #include "Polycol/cpolycollision_traceceilingtriangle.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Sched/sky_postscreenmessage.h"
+#include "Collide/ccollision_testsegmentdisk.h"
+#include "Engine/Unicol/collide.h"
 
 /* CCOLLISION_TRACEACTORMOTION.CPP */
 
@@ -667,9 +669,7 @@ void CCollision_SetUniformSweepExtent(void *actorMotion, float extent) {
 
 
 
-extern s32 CCollision_IntersectFrontPlaneFraction(void *poly, void *start, void *segmentEnd, f32 *outputFraction);
 
-extern void Graphu64_InterpolateVector(CVector3 *, f32, CVector3 *, CVector3 *);
 
 struct Polygon;
 

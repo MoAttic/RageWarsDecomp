@@ -5,10 +5,8 @@
 
 
 
-extern void Menu_InitializeOptionsScene(void);
 
 
-extern void Menu_ConfigureOptionsCamera(void);
 
 struct ScreenMenuFinishTabOptionsTransition;
 struct ScreenMenuFinishTabOptionsTransition {
@@ -20,4 +18,5 @@ struct ScreenMenuFinishTabOptionsTransition {
 };
 
 struct LevelActor;
+#include "Menu/optionscene.h"
 #endif

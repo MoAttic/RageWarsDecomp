@@ -1,4 +1,5 @@
 #include "Common/screen.h"
+#include "Menu/Event/slider.h"
 #if ((defined(VERSION_US)))
 #endif
 #if ((defined(VERSION_US)))

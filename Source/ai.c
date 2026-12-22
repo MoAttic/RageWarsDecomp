@@ -25,6 +25,10 @@
 #include "Ui/XFiles/x_stdio.h"
 #include "Ai/playerai_updatedelayeddamage__player.h"
 #include "XFiles/x_plus.h"
+#include "Data/ammo_pickup_message_separator.h"
+#include "Data/player_target_facing_ease_rate.h"
+#include "Data/data_address_symbols.h"
+#include "ai.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const float g_forceMarkerDurationEuropean = 150.0f;
@@ -219,8 +223,6 @@ void Player_GiveAmmoWithMessage(SharedPlayer *player, s32 type, s32 amount) {
     }
 }
 
-extern char s_ammoPickupMessageSeparator[4];
-extern char s_ammoPickupPluralSuffix[4];
 
 /* Decreases a float field0 by the given amount, clamps it from below at a floor, and when it reaches the floor
  * builds and dispatches an event. Adapted from Playerai_AddReactionReserve, with the add, the clamp direction,
@@ -1134,9 +1136,7 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
 
 /* Mirror flags read by Player_BuildWeaponHandTransform, followed by two unread zero words. */
 /* Unused zero words after the mirror flags; no instruction reads it. */
-extern s32 g_weaponHandMirrorZeroTail[2];
 
-extern f32 k_PlayeraiInitializeplayerhealthNegativeOffset;
 
 /* Base state table of the weapon fire state machine (Weapon_InitializeFireStateCallbacks installs it). */
 
@@ -1248,27 +1248,18 @@ const float k_PlayeraiFindnearestliveplayerMaxFiniteFloatWords[1] = {
     3.4028235e+38f,
 };
 
-#if !defined(VERSION_US_REV1)
-extern float g_aiDistanceBounds[2];
-#endif
 
 
 
 #if defined(VERSION_US_REV1)
 
 /* Rates read by Playerai_UpdateTargetFacing and Playerai_UpdateReactionReserve. */
-extern f32 g_playerTargetFacingEaseRate;
 
 /* Linker fill between the rate and the next constant: no instruction reads it and the other builds hold other words here. */
-extern u32 g_playerReactionReserveApproachRateLinkerFill[2];
 
-extern f32 k_PlayeraiInitializeplayerhealthUnit;
 
-extern struct WeaponAnimationChoice g_weaponAnimationChoicesA[5];
 
-extern struct WeaponAnimationChoice g_weaponAnimationChoicesB[5];
 
-extern struct WeaponAnimationChoice g_weaponAnimationChoicesC[5];
 
 /* Mirror flags read by Player_BuildWeaponHandTransform, followed by two unread zero words. */
 

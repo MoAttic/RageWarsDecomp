@@ -1,5 +1,6 @@
 #include "Menu/scene_resource_preview_and_collision_views.h"
 #include "Engine/Cache/list.h"
+#include "Pool/pool.h"
 
 /* Initialises the pool's active and free object lists, moves the pool's four entries onto the free
    list and clears the pool's effect mask. */

@@ -9,6 +9,7 @@
 #include "Ai/Nav/objectchase.h"
 #include "Ai/Nav/carrier.h"
 #include "Ai/Nav/jumproute.h"
+#include "Data/data_address_symbols.h"
 
 /* G_NAVREFINEBALLISTICAIMCALLBACKREFINEBALLISTICAIM.CPP */
 
@@ -96,8 +97,6 @@
 
 /* Each navigation state stores both handlers and their tuning. */
 #if defined(VERSION_US_REV1)
-extern char addrLow_Nav_InitVisiblePursuit[];
-extern char addrLow_Nav_UpdateVisiblePursuit[];
 typedef struct NavControllerStateRecord {
     s32 id;
     void * enter;

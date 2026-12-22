@@ -50,13 +50,11 @@ s32 Timer_UpdateOwnerChannelLabel(struct LayeredText *field, struct Shared_PakMe
 
 extern s32 Control_PeekPakChange(s32);
 
-extern void Note_ProbeStatus(s32);
-void Note_ProbeStatus(s32);
-s32 Note_GetStatus(s32);
 
 extern char g_pakPreviewValueFormat[];
 
 
 
 
+#include "Menu/Pak/note.h"
 #endif

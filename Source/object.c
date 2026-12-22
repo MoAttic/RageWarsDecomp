@@ -1,3 +1,4 @@
+#include "address_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
@@ -5,9 +6,6 @@
  * Sixty link pairs end at the first object. Tail entries have a four word stride. */
 typedef unsigned int ObjectLinkPair[2];
 typedef unsigned int ObjectTailEntry[4];
-extern unsigned int g_objectTemplateWords[];
-extern ObjectLinkPair g_objectLinkPairs[60];
-extern ObjectTailEntry g_objectTailEntries[];
 
 typedef struct ObjectRecord {
     ObjectTailEntry *tail;

@@ -4,6 +4,7 @@
 #include "Engine/defs.h"
 #include "Audio/sprintf.H"
 #include "Scene/cache_allocateresourceat.h"
+#include "Engine/engine_address_symbols.h"
 
 /* DEFS.CPP */
 
@@ -16,10 +17,8 @@
    The resource's ROM address is each cartridge's own, because the data before it differs in size. */
 
 /* Loads the scene's point lights into the display list: with no light in g_dynamicLightPool it clears geometry mode bit 0x80, otherwise it sets it and fills eight light slots from the light list, transforming each active light's position into the view, storing its negated view direction, its colour scaled by its intensity, its falloff and a fixed range, marking leftover slots off, and emits the light-move command for each slot, then advances the light buffer. The first direction component is truncated into a local before negating. */
-extern Gfx *g_displayListCursor;
 
 
-extern UnitLight g_pointLightBuffer[];
 
 struct CGameDynamicLight_t;
 

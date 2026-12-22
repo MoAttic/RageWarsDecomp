@@ -1,5 +1,6 @@
 #include "Menu/menu.h"
 #include "Common/runtime_declarations.h"
+#include "Menu/Items/items_preparemenureturneux.h"
 
 #if defined(VERSION_EU_X)
 void Items_PrepareMenuReturnEuX(void) {

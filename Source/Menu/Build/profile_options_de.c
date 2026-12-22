@@ -1,112 +1,10 @@
+#include "Menu/menu_address_symbols.h"
+#include "Menu/Build/earlier_options_eu.h"
 #if defined(VERSION_DE)
 #include "Menu/Build/earlier_menu.h"
 
 /* Paged targets of the earlier image. The field names describe the
  * same menu positions in the two retained builds. */
-extern char g_earlierCMenuProfile_AdjustControllerSelection[];
-extern char g_earlierCMenuProfile_BindSelectedDebugField[];
-extern char g_earlierCMenuProfile_EnableControllerPakAndClearStateVariant2[];
-extern char g_earlierCMenuProfile_EnableOwnerControllerPak[];
-extern char g_earlierCMenuProfile_FormatProfileQuantityLabel[];
-extern char g_earlierCMenuProfile_GameSpeedReturnZero[];
-extern char g_earlierCMenuProfile_HasDialogRoundProgress[];
-extern char g_earlierCMenuProfile_HasProfileRoundProgress[];
-extern char g_earlierCMenuProfile_HasRoundProgress[];
-extern char g_earlierCMenuProfile_HasSavedRoundProgress[];
-extern char g_earlierCMenuProfile_OpenAlternatePlayerDialog[];
-extern char g_earlierCMenuProfile_OpenPrimaryPlayerDialog[];
-extern char g_earlierCMenuProfile_OpenPrimaryProfileMenu[];
-extern char g_earlierCMenuProfile_OpenSecondaryProfileMenu[];
-extern char g_earlierCMenuProfile_OpenTimedPlayerDialog[];
-extern char g_earlierCMenuProfile_ProfileModeReturnZero[];
-extern char g_earlierCMenuProfile_ToggleProfileMode[];
-extern char g_earlierCMenuProfile_UpdatePlayerAnimationChoice[];
-extern char g_earlierCMenuProfile_UpdateProfileModeLabel[];
-extern char g_earlierControllerProfileSelectItem9[];
-extern char g_earlierControllerReturnInitializeScreen1[];
-extern char g_earlierInitial_EnableMenuControllerPak[];
-extern char g_earlierInitial_OpenDialogAfterTimerReset[];
-extern char g_earlierInitial_OpenDialogBottomRow_eu[];
-extern char g_earlierInitial_OpenDialogMiddleRow_eu[];
-extern char g_earlierInitial_OpenDialogTopRow_eu[];
-extern char g_earlierInitial_OpenDialogWithControllerPak[];
-extern char g_earlierInitial_OpenLocalPlayerSetup[];
-extern char g_earlierInitial_OpenMatchSetupMenu[];
-extern char g_earlierInitial_OpenTrackPreviewMenu[];
-extern char g_earlierInitial_ProbeMenuControllerPak[];
-extern char g_earlierInitial_RequestTransitionWithPakDisabled[];
-extern char g_earlierInitial_ResetPlayerGameOverTimer[];
-extern char g_earlierInitial_SelectInitialController[];
-extern char g_earlierInitial_ToggleMenuRowOption[];
-extern char g_earlierInitial_UpdateMultiplayerAvailability[];
-extern char g_earlierItems_ForwardRulesLock[];
-extern char g_earlierItems_HandleSessionOptionPage[];
-extern char g_earlierItems_PrepareControllerReturn[];
-extern char g_earlierItems_ResetScreenModeFadeCooldown[];
-extern char g_earlierItems_SelectOptionRowLabel[];
-extern char g_earlierMenu_DrawMenuEntries[];
-extern char g_earlierMenu_DrawMenuItemLabel[];
-extern char g_earlierMenu_DrawMenuModel[];
-extern char g_earlierMenu_DrawMenuOptionSprite[];
-extern char g_earlierMenu_TryCreateMenu[];
-extern char g_earlierMulti_CompleteGameOverDelay[];
-extern char g_earlierMulti_CreateMenuWithDefaultMusicGain[];
-extern char g_earlierMulti_DecreaseGameOverTimer[];
-extern char g_earlierMulti_EmptyItemHook[];
-extern char g_earlierMultiplayerDrawItem4[];
-extern char g_earlierPak_AdjustMusicVolume[];
-extern char g_earlierPak_AdjustSfxVolume[];
-extern char g_earlierPak_AdjustThirdVolume[];
-extern char g_earlierPak_EnterPlayerOptions[];
-extern char g_earlierPak_FormatMusicPreview[];
-extern char g_earlierPak_FormatSfxVolume[];
-extern char g_earlierPak_RenderMenuEntryCallback[];
-extern char g_earlierPak_RestoreAudioAndCloseMenu[];
-extern char g_earlierPak_RestoreControllerSetup[];
-extern char g_earlierPak_SelectMusicPreview[];
-extern char g_earlierPak_SetRecordTypeFour[];
-extern char g_earlierPak_StopMusicAndResetMatch[];
-extern char g_earlierPak_UpdateMusicVolumeLabel[];
-extern char g_earlierPak_UpdateSpeechVolumeLabel[];
-extern char g_earlierPlayerOptionsSelectItem10[];
-extern char g_earlierPlayerOptionsSelectItem3[];
-extern char g_earlierPlayerOptionsSelectItem4[];
-extern char g_earlierPlayerOptionsSelectItem5[];
-extern char g_earlierPlayerOptionsSelectItem6[];
-extern char g_earlierPlayerOptionsSelectItem7[];
-extern char g_earlierPlayerOptionsSelectItem8[];
-extern char g_earlierPlayerOptionsSelectItem9[];
-extern char g_earlierPlayer_ConfigureAndProbeControllerPak[];
-extern char g_earlierPlayer_ConfigureControllerPakMenu[];
-extern char g_earlierPlayer_ConfigurePlayerMenuFlags[];
-extern char g_earlierPlayer_DrawPulsingMenuSprite[];
-extern char g_earlierPlayer_FormatPlayerPartnerStatus[];
-extern char g_earlierPlayer_RespawnItemPlayer[];
-extern char g_earlierPlayer_UpdatePlayerRespawnDelay[];
-extern char g_earlierSceneMaskSelectItem10[];
-extern char g_earlierSceneMaskSelectItem11[];
-extern char g_earlierSceneMaskSelectItem12[];
-extern char g_earlierSceneMaskSelectItem13[];
-extern char g_earlierSceneMaskSelectItem14[];
-extern char g_earlierSceneMaskSelectItem3[];
-extern char g_earlierSceneMaskSelectItem4[];
-extern char g_earlierSceneMaskSelectItem5[];
-extern char g_earlierSceneMaskSelectItem6[];
-extern char g_earlierSceneMaskSelectItem7[];
-extern char g_earlierSceneMaskSelectItem8[];
-extern char g_earlierSceneMaskSelectItem9[];
-extern char g_earlierSceneMaskUpdateItem10[];
-extern char g_earlierSceneMaskUpdateItem11[];
-extern char g_earlierSceneMaskUpdateItem12[];
-extern char g_earlierSceneMaskUpdateItem13[];
-extern char g_earlierSceneMaskUpdateItem14[];
-extern char g_earlierSceneMaskUpdateItem3[];
-extern char g_earlierSceneMaskUpdateItem4[];
-extern char g_earlierSceneMaskUpdateItem5[];
-extern char g_earlierSceneMaskUpdateItem6[];
-extern char g_earlierSceneMaskUpdateItem7[];
-extern char g_earlierSceneMaskUpdateItem8[];
-extern char g_earlierSceneMaskUpdateItem9[];
 
 struct {
     unsigned int resource;
@@ -127,12 +25,6 @@ float g_menuTenthStepRamp[16] = {
     0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.9f, 1.0f
 };
 
-extern EarlierMenuScreen g_earlierSavedProfileScreens[1];
-extern EarlierMenuScreen g_earlierOwnerPakScreens[2];
-extern EarlierMenuScreen g_earlierMatchSetupScreens[1];
-extern EarlierMenuScreen g_earlierInitialPlayersScreens[1];
-extern EarlierMenuScreen g_earlierPlayerOptionsScreens[1];
-extern EarlierMenuScreen g_earlierSceneMaskScreens[1];
 
 EarlierMenuItem g_earlierRulesItems[3] = {
     { 0, 0, 0x21, 0, 0, { 0, 0, 255, 1 }, (int)&g_earlierMenuLabels[313], g_earlierMenu_DrawMenuItemLabel, 0, 0, 0 },

@@ -11,5 +11,5 @@ extern void Track_SolveSplineSecondDerivatives(s32 n, f32 *ys, f32 *xs, f32 *out
 
 
 
-extern void CCinema_DrawMessages(void);
+#include "Engine/Cinema/sequence.h"
 #endif

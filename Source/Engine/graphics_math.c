@@ -3,6 +3,8 @@
 #include "Common/aiprofile.h"
 
 #include "Engine/gregion.h"
+#include "Data/data_address_symbols.h"
+#include "Engine/graphics_math.h"
 
 /* GRAPHU64_PACKFIXEDMATRIX.CPP */
 
@@ -2805,7 +2807,6 @@ f32 Graphu64_GetTrianglePlaneHeight(Node75 *node, f32 x, f32 z) {
 
 /* DIRECTION_MATRIX_DEFAULT_UP_WORDS_DATA.CPP */
 
-extern float g_directionMatrixDefaultUp[3];
 
 /* GRAPHU64.CPP */
 
@@ -3038,9 +3039,6 @@ const float g_affineMatrixFixedConversionPairs[12][2] = {
 
 /* G_PICKUPTRAILINGRODATAEUX.CPP */
 
-#if defined(VERSION_EU_X)
-extern void * k_enemyFragment[1];
-#endif
 
 /* GRAPHU64_PACKFIXEDMATRIX_DATA.CPP */
 

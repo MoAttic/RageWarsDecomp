@@ -3,6 +3,8 @@
 #include "Render/rangenode.h"
 #include "Common/trigger_and_float_value_operations.h"
 #include "Common/gameplay_sound_table.h"
+#include "Data/data_address_symbols.h"
+#include "Data/Engine/g_miniguntext_words.h"
 
 /* LINK.CPP */
 
@@ -154,15 +156,6 @@ char g_controlThreadLabelsEuropeanXBytes[12] = "wport_tR";
 
 /* G_ENGINELINKUNITSCALEFLOATS.CPP */
 
-#if defined(VERSION_US_REV1)
-extern float g_engineLinkUnitScaleFloats[3];
-#endif
 
 /* G_MINIGUNTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-
-extern s32 g_GMiniguntextWords[1];
-
-extern u16 g_colorJitterSignedBytePairs[46];
-#endif

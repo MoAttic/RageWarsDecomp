@@ -2,6 +2,7 @@
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
+#include "Engine/folded_constants.h"
 
 /* GREGION.CPP */
 
@@ -639,13 +640,9 @@ const float g_regionUnitHalfPair[2] = {
 
 
 
-extern const float g_regionEdgeCrossDefaultUp[1];
 
-extern const float g_regionNormalDefaultUp[2];
 
-extern const float g_regionMissingPolygonHeight[2];
 
-extern const float g_regionCeilingDefaultUp[1];
 
 #if defined(VERSION_EU_X)
 float g_regionEpsilonPair[2] = {

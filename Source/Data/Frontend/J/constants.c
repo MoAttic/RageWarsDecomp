@@ -8,56 +8,11 @@
 #include "Menu/menu_box.h"
 #include "Ai/weaponai.h"
 #include "Data/initialized_runtime_buffers.h"
-extern char addrLow_CMenuProfile_ControllerSelectionReturnZero[];
-extern char addrLow_CMenuProfile_SetFirstResultLabel[];
-extern char addrLow_CMenuProfile_SetSecondResultLabel[];
-extern char addrLow_Frontend_CancelEquipmentSelection[];
-extern char addrLow_Frontend_ConfirmEquipmentSelection[];
-extern char addrLow_Frontend_FreeEquipmentScreen[];
-extern char addrLow_Frontend_RestoreEquipmentSelections[];
-extern char addrLow_Frontend_SelectNextEquipmentChoice[];
-extern char addrLow_Frontend_SelectNextEquipmentColumn[];
-extern char addrLow_Frontend_SelectPreviousEquipmentChoice[];
-extern char addrLow_Frontend_SelectPreviousEquipmentColumn[];
-extern char addrLow_Frontend_AcknowledgeProfileResetEvent[];
-extern char addrLow_Frontend_CancelNodePairMenu[];
-extern char addrLow_Frontend_FreeProfileResetScreen[];
-extern char addrLow_Frontend_PulseProfileResetWidget[];
-extern char addrLow_Frontend_UpdateTimedTransition[];
-extern char addrLow_ProfileReset_ReturnUnhandledEvent[];
-extern char addrLow_Menu_SoundOptionsReturnZero[];
-extern char addrLow_Menu_UpdateSoundOptionsScreen[];
-extern char addrLow_Achieve_AcknowledgeResultsEvent[];
-extern char addrLow_Achieve_CreateResultsScreen[];
-extern char addrLow_Achieve_HandleResultsMenuChoice[];
-extern char addrLow_Achieve_ResultScreenReturnZero[];
-extern char addrLow_Achieve_UpdateResultSelectionMessage[];
-extern char addrLow_Achieve_UpdateResultsScreen[];
-extern char addrLow_CPlayerPreview_CloseSelectionMessageScreen[];
-extern char addrLow_Menu_ApplySoundSliders[];
-extern char addrLow_Menu_CancelSoundSliderPopup[];
-extern char addrLow_Menu_ConfirmSoundSliderPopup[];
-extern char addrLow_Menu_CreateSoundSliders[];
-extern char addrLow_Menu_FreeSoundSliders[];
-extern char addrLow_Menu_SoundSliderReturnZero[];
+#include "Data/data_address_symbols.h"
 
 /* PLAYER_DISPATCHPLAYERSETTINGSEVENT_DATA.CPP */
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_DE)
-extern char addrLow_Player_CancelAlternatePlayerSettingsEntry[];
-extern char addrLow_Player_CancelPlayerSettingsEntry[];
-extern char addrLow_Player_ConfirmAlternatePlayerSettingsEntry[];
-extern char addrLow_Player_ConfirmPlayerSettingsEntry[];
-extern char addrLow_Player_EmptyAlternateSettingsEntryHook[];
-extern char addrLow_Player_EmptyAlternateSettingsExitHook[];
-extern char addrLow_Player_EmptySettingsConfirmHook[];
-extern char addrLow_Player_FreeAlternatePlayerSettingsScreen[];
-extern char addrLow_Player_FreePlayerSettingsScreen[];
-extern char addrLow_Player_InitPlayerSettingsScreen[];
-extern char addrLow_Player_SelectNextAlternatePlayerSettingsEntry[];
-extern char addrLow_Player_SelectNextPlayerSettingsEntry[];
-extern char addrLow_Player_SelectPreviousAlternatePlayerSettingsEntry[];
-extern char addrLow_Player_SelectPreviousPlayerSettingsEntry[];
 RestPlayerDispatchPlayerSettingsEventData g_playerDispatchPlayerSettingsEventData = {
     { { 3591, 5, (void *)addrLow_Player_EmptySettingsEntryHook }, { 3592, 5, (void *)addrLow_Player_UpdatePlayerSettingsExit }, { 3590, 5, (void *)addrLow_Player_InitPlayerSettingsScreen }, { 3587, 5, (void *)addrLow_Player_FreePlayerSettingsScreen }, { 10, 5, (void *)addrLow_Player_EmptySettingsConfirmHook }, { 2, 5, (void *)addrLow_Player_CancelPlayerSettingsEntry }, { 1, 5, (void *)addrLow_Player_ConfirmPlayerSettingsEntry }, { 8, 92, (void *)addrLow_Player_SelectNextPlayerSettingsEntry }, { 7, 92, (void *)addrLow_Player_SelectPreviousPlayerSettingsEntry }, { 0, 0, 0 } },
     { { 3591, 12, (void *)addrLow_Player_EmptyAlternateSettingsEntryHook }, { 3592, 12, (void *)addrLow_Player_EmptyAlternateSettingsExitHook }, { 3590, 12, (void *)((u32)Player_BuildItemLabelList - 0x80000000u) }, { 3587, 12, (void *)addrLow_Player_FreeAlternatePlayerSettingsScreen }, { 2, 12, (void *)addrLow_Player_CancelAlternatePlayerSettingsEntry }, { 1, 12, (void *)addrLow_Player_ConfirmAlternatePlayerSettingsEntry }, { 8, 450, (void *)addrLow_Player_SelectNextAlternatePlayerSettingsEntry }, { 7, 450, (void *)addrLow_Player_SelectPreviousAlternatePlayerSettingsEntry }, { 0, 0, 0 } }, 9
@@ -282,9 +237,6 @@ MenuCreatesoundoptionsscreenPointerWordsTailUsLayout g_MenuCreatesoundoptionsscr
 
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
 #if defined(VERSION_DE)
-extern char addrLow_Frontend_CreateProfileResetScreenGerman[];
-extern char addrLow_Frontend_DispatchProfileResetEvent_case0[];
-extern char addrLow_Frontend_WrapNodePairGerman[];
 RestFrontendPulseProfileResetWidgetData g_frontendPulseProfileResetWidgetData = {
     {
         { 3592, 24, (void *)addrLow_Frontend_PulseProfileResetWidget },
@@ -767,7 +719,6 @@ struct {
 /* MENU_DISPATCHSETTINGSTABLEEVENT_DATA.CPP */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #if defined(VERSION_EU)
-extern char addrLow_Menu_CreateUnlockGatedListScreen[];
 RestMenuDispatchSettingsTableEventData g_menuDispatchSettingsTableEventData = { { { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
          { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen }, { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
          { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen }, { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
@@ -777,18 +728,6 @@ RestMenuDispatchSettingsTableEventData g_menuDispatchSettingsTableEventData = { 
          { 2, 30, (void *)addrLow_Menu_CancelTitleButtonScreen }, { 0, 0, 0 } } };
 #endif
 #if defined(VERSION_EU_X)
-extern char addrLow_Menu_UpdateScrollingChoiceScreen[];
-extern char addrLow_Menu_CreateUnlockGatedListScreen[];
-extern char addrLow_Menu_WrapScrollingChoiceNodes[];
-extern char addrLow_Menu_FreeScrollingChoiceScreen[];
-extern char addrLow_Menu_HandleScrollingChoice[];
-extern char addrLow_Menu_CancelScrollingChoiceScreen[];
-extern char addrLow_Menu_UpdateTitleButtonScreen[];
-extern char addrLow_Menu_CreateTitleButtonScreen[];
-extern char addrLow_Frontend_WrapNodePairGerman[];
-extern char addrLow_Menu_FreeTitleButtonScreen[];
-extern char addrLow_Menu_HandleTitleButtonChoice[];
-extern char addrLow_Menu_CancelTitleButtonScreen[];
 RestMenuDispatchSettingsTableEventDataVariant2 g_menuDispatchSettingsTableEventData = { { { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
          { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen }, { 3591, 9, (void *)addrLow_Menu_WrapScrollingChoiceNodes },
          { 3587, 9, (void *)addrLow_Menu_FreeScrollingChoiceScreen }, { 1, 9, (void *)addrLow_Menu_HandleScrollingChoice },
@@ -2483,23 +2422,6 @@ u64 g_schedulerThreadStack[240] = {
 };
 #endif
 
-extern char g_Frontend_CancelEquipmentSelectionAddress[];
-extern char g_Frontend_ConfirmEquipmentSelectionAddress[];
-extern char g_Frontend_FreeEquipmentScreenAddress[];
-extern char g_Frontend_RestoreEquipmentSelectionsAddress[];
-extern char g_Frontend_SelectNextEquipmentChoiceAddress[];
-extern char g_Frontend_SelectNextEquipmentColumnAddress[];
-extern char g_Frontend_SelectPreviousEquipmentChoiceAddress[];
-extern char addrLow_Frontend_SelectPreviousEquipmentChoice2[];
-extern char addrLow_Player_CreateFourPlayerResults[];
-extern char addrLow_Player_DrawFourPlayerResults[];
-extern char addrLow_Player_StartFourPlayerResults[];
-extern char addrLow_Player_UpdateFourPlayerResults[];
-extern char g_cMenuProfile_ResetRoundEndDelayEntry[];
-extern char g_menuPaged_Menu_DrawMenuEntries[];
-extern char g_menuPaged_Menu_DrawMenuItemLabel[];
-extern char g_menuPaged_Menu_DrawMenuOptionSprite[];
-extern char g_firstPlayerName[];
 
 #if defined(VERSION_US_REV1)
 /* Resource ids are the low halfword of each four-byte slot, read by Player_CreateFourPlayerResults.
@@ -2698,18 +2620,6 @@ EquipmentAndResultsMenuRecords g_equipmentAndPlayerSettingsMenuDataEu = {
 #endif
 
 #if defined(VERSION_DE)
-extern char addrLow_Menu_CancelScrollingChoiceScreen[];
-extern char addrLow_Menu_CancelTitleButtonScreen[];
-extern char addrLow_Menu_CreateTitleButtonScreen[];
-extern char addrLow_Menu_CreateUnlockGatedListScreen[];
-extern char addrLow_Menu_FreeScrollingChoiceScreen[];
-extern char addrLow_Menu_FreeTitleButtonScreen[];
-extern char addrLow_Menu_HandleScrollingChoice[];
-extern char addrLow_Menu_HandleTitleButtonChoice[];
-extern char addrLow_Menu_UpdateScrollingChoiceScreen[];
-extern char addrLow_Menu_UpdateTitleButtonScreen[];
-extern char addrLow_Menu_WrapScrollingChoiceNodes[];
-extern char addrLow_Menu_WrapSettingsNodePair[];
 RestMenuDispatchSettingsTableEventData g_menuDispatchSettingsTableEventData = { {
         { 3592, 9, (void *)addrLow_Menu_UpdateScrollingChoiceScreen },
         { 3590, 9, (void *)addrLow_Menu_CreateUnlockGatedListScreen },

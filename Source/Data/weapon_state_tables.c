@@ -1,27 +1,8 @@
 #include "WeaponStateTables/weapon_state_tables.h"
 #include "Ai/player_reaction_rate_data.h"
+#include "Data/data_address_symbols.h"
 
 #if defined(VERSION_US_REV1)
-extern char addrLow_Weapon_ApproachSpinPhaseAndRelease[];
-extern char addrLow_Weapon_EmptyAlternateFireHook[];
-extern char addrLow_Weapon_EnterChargeStateWithCues[];
-extern char addrLow_Weapon_InitializeFireStateCallbacks[];
-extern char addrLow_Weapon_PlayStartupCue80C[];
-extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
-extern char addrLow_Weapon_RequestReleaseOnEnabledEvent[];
-extern char addrLow_Weapon_SetDelayAndRequestAlternateFireState[];
-extern char addrLow_Weapon_UpdateAlternateTriggerCompletion[];
-extern char addrLow_Weapon_UpdateHeldAlternateFire_Ovl1F[];
-extern char addrLow_Weapon_UpdateSpecialFireAndAmmo[];
-extern char addrLow_Weaponai_ToggleFiringModeWithAmmoCheck[];
-extern char addrLow_Weaponai_TryEnterAlternateAmmoMode[];
-extern char addrLow_Weaponai_TryEnterAlternateFireState[];
-extern char addrLow_Weaponai_TryEnterAmmoCostState[];
-extern char addrLow_Weaponai_TryEnterChargedAlternateMode[];
-extern char addrLow_Weaponai_UpdateAnimatedFiringMode[];
-extern char addrLow_Weaponai_UpdateForceMarkerTrigger[];
-extern char addrLow_Weaponai_UpdateHeldFire[];
-extern char addrLow_Weaponai_UpdateSpinAndRepeatCue[];
 
 WeaponStateScriptTable g_weaponStateScripts = {
     { /* toggleFire */

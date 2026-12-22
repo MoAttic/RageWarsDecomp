@@ -1,7 +1,6 @@
 #include "Menu/Build/definition_data.h"
 #include "Common/runtime_declarations.h"
-extern char addrLow_Timer_UpdateOperationChoiceLabel[];
-extern char addrLow_Timer_UpdateOwnerChannelLabel[];
+#include "Data/data_address_symbols.h"
 
 /* Callback columns store the recovered function address with the high bit cleared. */
 /* G_MENUPAKPROFILECHOICEITEMS.CPP */

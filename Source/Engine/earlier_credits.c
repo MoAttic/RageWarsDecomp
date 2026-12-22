@@ -1,48 +1,8 @@
+#include "Engine/engine_address_symbols.h"
 /* Retained French credit lines and localized prompts. A blank string
  * and a single space occupy distinct entries in the earlier text pool. */
 
 #if defined(VERSION_EU)
-extern const char g_earlyTextControllerPak[];
-extern const char g_earlyTextEmpty[];
-extern const char g_earlyTextSpace[];
-extern const char g_earlyTextFrenchPlayers[];
-extern const char g_earlyTextFrenchDeathmatch[];
-extern const char g_earlyTextFrenchBosses[];
-extern const char g_earlyTextFrenchEnemies[];
-extern const char g_earlyTextFrenchWorlds[];
-extern const char g_earlyTextFrenchWeapons[];
-extern const char g_earlyTextWebsite[];
-extern const char g_earlyTextFrenchSpecialThanks[];
-extern const char g_earlyTextFrenchForAcclaim[];
-extern const char g_earlyTextFrenchSound[];
-extern const char g_earlyTextRickFox[];
-extern const char g_earlyTextFrenchGraphics[];
-extern const char g_earlyTextMattStubbington[];
-extern const char g_earlyTextFrenchDigitalProductions[];
-extern const char g_earlyTextCyrusLum[];
-extern const char g_earlyTextFrenchEngineering[];
-extern const char g_earlyTextCraigGalley[];
-extern const char g_earlyTextFrenchStudios[];
-extern const char g_earlyTextFrenchTesters[];
-extern const char g_earlyTextFrenchCreatureEffects[];
-extern const char g_earlyTextFrenchExtraVoices[];
-extern const char g_earlyTextFrenchVoices[];
-extern const char g_earlyTextRandyBuck[];
-extern const char g_earlyTextFrenchSoundDesign[];
-extern const char g_earlyTextFrenchDesign[];
-extern const char g_earlyTextFrenchProgramming[];
-extern const char g_earlyTextFrenchTeam[];
-extern const char g_earlyTextItalianAccess[];
-extern const char g_earlyTextItalianExpansion[];
-extern const char g_earlyTextItalianStart[];
-extern const char g_earlyTextSpanishAccess[];
-extern const char g_earlyTextSpanishExpansion[];
-extern const char g_earlyTextSpanishStart[];
-extern const char g_poolStr_eu_1614B0[];
-extern const char g_earlyTextFrenchNone[];
-extern const char g_earlyTextItalianNone[];
-extern const char g_earlyTextSpanishNone[];
-extern const char g_earlyTextNullLabel[];
 
 typedef struct EarlierStatsText {
     char channels[28];

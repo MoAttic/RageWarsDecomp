@@ -92,4 +92,7 @@ extern char s_litVerticesAllocationTag[13];
 extern s32 g_vertexLightingMode;
 extern CVector3 g_vertexLightAccumulation[];
 extern char g_primaryCollisionContext[];
+#if defined(VERSION_DE)
+extern const unsigned int k_litVerticesTrailingWord;
+#endif
 #endif

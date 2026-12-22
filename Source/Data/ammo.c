@@ -1,8 +1,8 @@
 #include "Data/Ammo/slider_dim_event_record.h"
+#include "Data/data_address_symbols.h"
 
 /* CINEMA_SETPLAYBACKFLAG_DATA.CPP */
 #if defined(VERSION_DE)
-extern s32 g_CinemaSetplaybackflag[4];
 #else
 s32 g_CinemaSetplaybackflag[4] = {
     1, 0, 0, 0,
@@ -2263,6 +2263,3 @@ const char g_germanStringPoolTrailer_de[12] =
 #endif
 
 /* SLIDER_DIM_EVENT_RECORD.CPP */
-#if defined(VERSION_US_REV1)
-extern SliderDimEventRecordUsRev1Layout g_sliderDimEventRecordUsRevision;
-#endif

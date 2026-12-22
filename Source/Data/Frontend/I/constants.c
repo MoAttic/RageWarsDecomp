@@ -1,6 +1,6 @@
 #include "Frontend/frontend_data_address_symbols.h"
+#include "Data/data_address_symbols.h"
 
-extern char g_videoModeDefaultLabel[];
 
 /* FRONTEND_ANIMATESLOTSELECTIONMENU_DATA.CPP */
 s32 g_slotSelectionMenuInitialWord[1] = {

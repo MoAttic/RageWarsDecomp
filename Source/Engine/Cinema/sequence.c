@@ -7,6 +7,7 @@
 #include "Menu/Items/Scene/ovlscene_findplacedobjectsbykey.h"
 #include "Engine/Cinema/cinema.h"
 #include "Common/game_session.h"
+#include "Engine/Cinema/sequence.h"
 
 /* CCINEMA_RESETSEQUENCECONTEXT.CPP */
 

@@ -20,6 +20,7 @@
 #include "Common/effectcontribution.h"
 #include "Engine/events.h"
 #include "System/contact_effect.h"
+#include "Engine/geometry.h"
 
 /* GEOMETRY_SETUPMATERIAL.CPP */
 

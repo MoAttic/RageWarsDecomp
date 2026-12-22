@@ -10,6 +10,7 @@
 #include "Engine/Unicol/collide.h"
 #include "Engine/Unicol/plane.h"
 #include "Scene/cache_allocatememory.h"
+#include "Engine/Unicol/unicol.h"
 
 /* UNICOL.CPP */
 

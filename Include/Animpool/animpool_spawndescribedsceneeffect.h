@@ -3,5 +3,5 @@
 struct SceneEffect;
 s32 Animpool_ReleaseSceneEffect(struct SceneEffect *node);
 
-void AnimPool_InitializeBitReader(s32 *value, s32 word);
+#include "Engine/bit_reader.h"
 #endif

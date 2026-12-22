@@ -1,4 +1,5 @@
 #include "Common/measured_storage.h"
+#include "Menu/Items/language.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

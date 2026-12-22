@@ -4,6 +4,7 @@
 #include "LibgultraInferred/RNC_UNPACKMETHOD2.H"
 #include "Libgultra/RNC_UNPACKMETHOD1.H"
 #include "Engine/Cache/cache_allocresourceblock.h"
+#include "Engine/ppdecom.h"
 
 /* CRESOURCE_UNPACKREQUEST.CPP */
 

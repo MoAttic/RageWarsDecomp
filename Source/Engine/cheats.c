@@ -2,6 +2,7 @@
 #include "System/engine_data_source.h"
 #include "Menu/Build/definition_data.h"
 #include "Engine/cheats.h"
+#include "Engine/engine_address_symbols.h"
 
 /* G_MENUCHEATCODEDATA.CPP */
 
@@ -11,9 +12,6 @@
 #define MENU_DATA_ADDRESS(block, byteOffset) ((unsigned int)&(block) + (byteOffset))
 
 /* EU addresses of three option texts that the US-REV1 cheat table still holds. */
-extern char g_playerOptionControlTypeExpertTextEu[];
-extern char g_playerOptionControlSideLeftTextEu[];
-extern char g_playerOptionAutoAimOnTextEu[];
 
 struct {
     unsigned int parameter1;

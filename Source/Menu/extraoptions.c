@@ -13,6 +13,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Menu/menu_advancefademeter.h"
 #include "Menu/state.h"
+#include "Menu/extraoptions.h"
 
 #if defined(VERSION_DE)
 enum { k_extraOptionHighTierLockId = 935, k_extraOptionTopTierLockId = 937, k_extraOptionLowTierLockId = 939, k_extraOptionLowestTierLockId = 942 };

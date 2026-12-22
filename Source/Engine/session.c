@@ -154,6 +154,8 @@
 #include "Weapons/weapon_switch_actions.h"
 #endif
 #include "Engine/scene_grid_and_geometry_operations.h"
+#include "Engine/Instance/simpinst.h"
+#include "Engine/engine_address_symbols.h"
 
 /* SETN64.CPP */
 
@@ -436,7 +438,6 @@ void SetN64_InitializeEffectSlot(struct EffectSlot *effectSlot) {
 
 
 
-extern void Simpinst_UpdateModelAndScale(void *staticObject);
 
 
 void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect)
@@ -956,11 +957,11 @@ static inline Shared_Game *currentGame(void) {
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
-/* Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and
-   player state, then serves the scheduler's messages forever. */
-#if defined(VERSION_US_REV1)
-extern char addrLow_Tengine_QueryArtsendOverride[];
-#endif
+/**
+ * Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and
+ * player state, then serves the scheduler's messages forever.
+ * @param session The game session the main loop drives.
+ */
 void SetN64_RunGameLoop(GameSession *session) {
     u32 i;
     s16 *msg;

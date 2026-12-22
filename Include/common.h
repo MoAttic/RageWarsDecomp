@@ -10,4 +10,7 @@ extern f32 Menu_ExpandFloatHighWord(s32);
 #else
 #define RW_BITS_TO_FLOAT Menu_ExpandFloatHighWord
 #endif
+#if defined(VERSION_EU_X)
+extern u32 g_videoDeviceManagerNextWord;
+#endif
 #endif

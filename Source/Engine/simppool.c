@@ -1,6 +1,7 @@
 #include "Render/resident_texture_menu_views.h"
 #include "Engine/session.h"
 #include "Ai/player.h"
+#include "Engine/simppool.h"
 
 /* SIMPPOOL.CPP */
 

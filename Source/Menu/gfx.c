@@ -2,6 +2,7 @@
 #include "Menu/Gfx/rect_symbols.h"
 #include "Common/sitype.h"
 #include "Menu/Gfx/rect.h"
+#include "Menu/gfx.h"
 
 static inline void sync_rect(void) {
     Gfx *cmd;

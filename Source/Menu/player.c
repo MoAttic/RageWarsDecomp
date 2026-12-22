@@ -10,6 +10,7 @@
 #include "Ui/XFiles/x_stdio.h"
 #include "Common/player_join_requests.h"
 #include "Menu/Player/player_selectnextalternateplayersettingsentry_symbols.h"
+#include "Ai/player.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 

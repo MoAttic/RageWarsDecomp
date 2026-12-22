@@ -13,6 +13,7 @@
 #include "LIBC.H"
 #include "Frontend/frontend_updateslidergeometry.h"
 #include "menu.h"
+#include "Data/data_address_symbols.h"
 
 /* unit SLOT.CPP */
 #if defined(VERSION_US_REV1) || defined(VERSION_US) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)
@@ -686,9 +687,6 @@ void Stage_PlaceStageOpponents(void) {
 }
 
 /* unit K_FRONTENDENCODEDWORDS.CPP */
-#if defined(VERSION_US)
-extern unsigned int k_FrontendEncodedWords[3];
-#endif
 
 /* unit SCREEN.CPP */
 #include "Common/packed_callback_symbols.h"
@@ -1154,7 +1152,6 @@ s32 Frontend_DispatchPakProfileEventUs(ActorDefinitionHeader *actor, s32 event, 
 
 #if defined(VERSION_US)
 /* Stale tag text "gHdrR"; no instruction reads it. */
-extern char g_frontendStaleTagText[8];
 #endif
 
 /* unit FRONTEND.CPP */

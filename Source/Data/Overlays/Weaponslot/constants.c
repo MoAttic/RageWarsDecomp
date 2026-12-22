@@ -1,4 +1,5 @@
 #include "types.h"
+#include "Data/data_address_symbols.h"
 
 const float g_weaponSlotXOffsetVector[4] __attribute__((aligned(4))) = { 3.0f, 0.0f, 0.0f, 0.0f };
 
@@ -16,7 +17,6 @@ const float g_weaponSlotXOffsetVector[4] __attribute__((aligned(4))) = { 3.0f, 0
 #include "MenuLabelSlots/menu_label_slots.h"
 #include "Data/Overlays/Debug/constants.h"
 
-extern char addrLow_Weapon_TranslateEventSixByPitch[];
 
 /* Pickup and weapon code use WeaponInfo. The particle search walks
  * the same records as two lists of three ammo requirements. */

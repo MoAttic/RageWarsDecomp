@@ -21,6 +21,10 @@
 #include "Common/trigger_and_float_value_operations.h"
 #include "types.h"
 #include "Fx/sky_postscaledscreenmessage_data.h"
+#include "System/engine_data_source.h"
+#include "address_symbols.h"
+#include "Data/data_address_symbols.h"
+#include "Data/fx_impact_color_constants.h"
 
 /* Detaches an entity from linked effects while preserving their transforms and lifetimes; the unsigned offset-to-pointer cast preserves matrix-address scheduling and addition operand order. */
 
@@ -292,7 +296,6 @@ void Fx_AttachActorRibbon(RibbonWorld *world, Shared_Particle *actor, s32 resour
     }
 }
 
-extern void TextLoad_ResetTextureCache(void);
 
 /* Updates one ribbon's linked transforms and points, then draws it once it has at least two points. */
 static inline void Render_DrawLinkedRibbon(RibbonWorld *pool, RibbonActor *ribbon, GameplayCamera *camera) {
@@ -368,7 +371,6 @@ void Fx_DrawLinkedGeometry(RibbonWorld *pool, GameplayCamera *camera) {
 
 
 
-extern s32 g_lightingBufferIndex;
 
 
 
@@ -5614,9 +5616,6 @@ struct {
     },
 };
 #endif
-#ifdef VERSION_EU
-extern ScreenMessageSetupDataEU k_SkyPostscaledscreenmessageEncodedWords;
-#endif
 #endif
 #if defined(VERSION_EU_X)
 EuXScreenMessageTextData s_SkyPostscaledscreenmessageScreenMessageTextEuX = {
@@ -7299,9 +7298,6 @@ EuXScreenMessageTextData s_SkyPostscaledscreenmessageScreenMessageTextEuX = {
     { 0x800CF980, 0x800D334C, 0x800D8D4C },
 };
 #endif
-#if defined(VERSION_EU)
-extern EuScreenMessageTextData s_SkyPostscaledscreenmessageScreenMessageTextEu;
-#endif
 #if !(defined(VERSION_US_REV1))
 const char s_fadeOutCinemaTextHint[36] =
     "<use this to fade out cinema text>\000\000";
@@ -7895,8 +7891,6 @@ PakAdjustownernotificationoptionDataConstantWordsLayout g_pakAdjustownernotifica
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Older build's rodata of C:/Projects/DM/n64/Source/fx.cpp. */
-extern float g_fxImpactColorConstants[11];
-extern char g_fxAssertImpactMaterialInRange[44];
 #endif
 
 /* Retained data for this translation unit. */

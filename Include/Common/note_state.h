@@ -59,7 +59,6 @@ struct PakDirectory;
 
 
 
-extern void Note_FreeScratchBuffer(void);
 
-void Note_AllocateScratchBuffer(void);
+#include "Menu/Pak/note.h"
 #endif

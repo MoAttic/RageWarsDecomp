@@ -11,6 +11,8 @@
 #include "Track/track_drawtrackoverlay.h"
 #include "Menu/menu.h"
 #include "Menu/Items/Scene/scene_buildcachedgeometry.h"
+#include "Menu/menu_item_views.h"
+#include "Common/track_spline.h"
 
 /* Computes the second derivatives of a natural cubic spline through n points (ys over xs) into out: builds the tridiagonal diagonal, interval widths and right-hand side in three scratch arrays from Cache_AllocateMemory, eliminates forward, zeroes out and back-substitutes unless a zero diagonal or width was replaced by one, then frees the arrays through Cache_FreeMemory. */
 void Track_SolveSplineSecondDerivatives(s32 n, f32 *ys, f32 *xs, f32 *out) {
@@ -140,11 +142,7 @@ void Track_BuildWeightedSpline(s32 count, CVector3 *points, f32 *weights, Spline
     Cache_FreeMemory(d2);
 }
 
-extern const char g_cinemaDirectoryText[17];
 
-#if !(defined(VERSION_US_REV1))
-extern const char s_cinemaText[7];
-#endif
 
 #if defined(VERSION_US_REV1)
 

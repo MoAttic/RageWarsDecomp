@@ -2,6 +2,7 @@
 #include "Menu/Gfx/rect.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "Menu/Gfx/Debug/debug_symbols.h"
+#include "Menu/Gfx/debug.h"
 
 s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {
     va_list arguments;

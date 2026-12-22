@@ -1,4 +1,5 @@
 #include "Common/weapon_marker_and_profile_views.h"
+#include "Engine/map.h"
 
 /* MAP.CPP */
 

@@ -8,6 +8,7 @@
 #include "Menu/event.h"
 #include "Ui/pakinterface_handlenextpanelselection.h"
 #include "Menu/Optiontransition/optiontransition_symbols.h"
+#include "Menu/optiontransition.h"
 
 s32 Menu_CreateOptionsImageTransition(void) {
     s32 *record = Cache_AllocateMemory(36);

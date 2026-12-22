@@ -1,4 +1,5 @@
 #include "Ovlgame/menu_handlesessionoptionpage.h"
+#include "Menu/sessionoptions.h"
 #if ((!(defined(VERSION_EU))))
 #endif
 #if ((!(defined(VERSION_EU))))

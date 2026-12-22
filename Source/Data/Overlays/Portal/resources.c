@@ -27,12 +27,14 @@
 #include "pause.h"
 #include "Data/ScenarioSetup/g_arenacompatibilitytable.h"
 #include "Data/ScenarioSetup/frontend_dispatchresidentactorevent_data.h"
+#include "Data/data_address_symbols.h"
+#include "Frontend/pakprofile.h"
+#include "Ui/pakinterface_handlenextpanelselection.h"
 
 /* FRONTEND_APPLYMODECHOICE_DATA.CPP */
 
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_DE)
-extern char addrLow_ScenarioSetup_EndSetupInput[];
 struct {
     ResidentEventHandlerEntry eventHandlers0[7];
     void * links84[10];
@@ -82,7 +84,6 @@ unsigned int g_frontendApplyModeChoiceRecord[31] = {
 #include "Common/packed_callback_symbols.h"
 
 /* The eight links select the CTF, TBL, BL and FT label slots in mirrored order. */
-extern char *g_playModeAbbreviationSlots[4];
 enum { PLAY_MODE_CTF, PLAY_MODE_TBL, PLAY_MODE_BL, PLAY_MODE_FT };
 struct {
     ResidentEventHandlerEntry handlers[7];
@@ -1002,7 +1003,6 @@ s32 g_cupArenaControls[40] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-extern char addrLow_ScenarioSetup_EndSetupInput[];
 ScenarioSetupMenuEventHandlerWords g_scenarioSetupMenuEventHandlerWords = {
     3592,
     20,
@@ -1059,18 +1059,6 @@ s32 k_scenarioSetupCatalogueTextIds[40] = {
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The pak profile screen's resident event handlers (event, actor kind 19, handler), read by
    Frontend_DispatchPakProfileEvent; a zero handler ends the table. */
-extern s32 Frontend_ReturnProfileEventZero();
-extern s32 Frontend_UpdatePakScreenExit();
-extern s32 Frontend_UpdatePakScreenPanels();
-extern s32 Frontend_DestroyPakProfileScreen();
-extern s32 PAKInterface_HandlePlayerPanelBack();
-extern s32 PAKInterface_ActivatePlayerPanelAction();
-extern s32 Frontend_HandlePakProfileInput();
-extern int Frontend_ResetNameRepeatOnEvent();
-extern s32 PAKInterface_HandlePakMenuConfirm();
-extern s32 PAKInterface_HandleNextPanelSelection();
-extern s32 PAKInterface_MoveNameCursorForward();
-extern s32 PAKInterface_MoveNameCursorBackward();
 ResidentEventHandlerEntry g_pakProfileEventHandlers[14] = {
     { 3591, 19, RESIDENT_HANDLER_PACKED(Frontend_ReturnProfileEventZero) },
     { 3594, 19, RESIDENT_HANDLER_PACKED(Frontend_UpdatePakScreenExit) },

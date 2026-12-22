@@ -1,5 +1,6 @@
 #include "Menu/menu.h"
-extern u32 g_gameSettingsOptionFlags; /* the option word at the start of g_gameSettings */
+#include "Menu/menu_address_symbols.h"
+#include "Common/level.h"
 
 #if defined(VERSION_US_REV1)
 

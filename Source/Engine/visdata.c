@@ -1,3 +1,4 @@
+#include "Engine/visdata.h"
 
 /* VISDATA.CPP */
 

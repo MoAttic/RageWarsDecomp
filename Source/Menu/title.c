@@ -11,6 +11,8 @@
 #if ((defined(VERSION_EU)))
 #endif
 #include "Menu/Title/menu_dispatchtitlebuttoncolumnevent_symbols.h"
+#include "Menu/menu_address_symbols.h"
+#include "Menu/title.h"
 
 /* Advances a menu selection on its countdown and dispatches the exit action. */
 
@@ -182,9 +184,7 @@ s32 Menu_DispatchTitleButtonColumnEvent(void *widget, s32 eventId, s32 eventData
 typedef s32 (*TitleButtonColumnEventHandler)(void *, s32, s32, s32, s32);
 
 
-extern FieldRow g_titleButtonEventActorKinds[];
 
-extern TitleButtonColumnEventHandler g_titleButtonEventHandlers;
 
 
 s32 Menu_DispatchTitleButtonEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {

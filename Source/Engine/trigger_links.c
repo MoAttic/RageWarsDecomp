@@ -12,6 +12,7 @@
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 #include "Track/track_drawtrackoverlay.h"
 #include "Render/timed_session_transitions.h"
+#include "Engine/trigger_links.h"
 
 /* LINK_DISPATCHMATCHINGTRIGGERS.CPP */
 

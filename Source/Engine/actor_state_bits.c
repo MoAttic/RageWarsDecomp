@@ -1,4 +1,5 @@
 #include "Engine/session.h"
+#include "Engine/actor_state_bits.h"
 
 /* RUMBLE_SETACTORSTATEBIT.CPP */
 

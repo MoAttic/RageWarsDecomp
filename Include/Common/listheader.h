@@ -47,7 +47,6 @@ struct LinkTriggerMessageView {
     u8 messageState;
 };
 
-extern void Link_SetActorStateBit(struct Shared_Actor *object);
 
 struct Trigger;
 typedef struct Trigger Trigger;
@@ -63,7 +62,6 @@ struct Lists18 {
 };
 
 
-extern void Link_ClearActorStateBit(struct Shared_Actor *actor);
 
 struct WeightedTable;
 struct WeightedTable {
@@ -116,8 +114,9 @@ struct ActorMotionState;
 struct Player;
 
 
-extern void SoundElement_StopAudioBySecondaryValue(s32);
 extern CVector3 g_particleZeroVector;
 
 #endif
+#include "Engine/trigger_links.h"
+#include "Engine/Audio/T2SoundElement.h"
 #endif

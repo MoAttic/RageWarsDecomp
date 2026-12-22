@@ -1,4 +1,5 @@
 #include "Common/player_join_requests.h"
+#include "Menu/course.h"
 
 #if defined(VERSION_DE)
 typedef struct { s32 owner; void *list; void *w8[3]; void *w14; s32 sel; s32 joinedSlotCount; } CourseSelectionState;

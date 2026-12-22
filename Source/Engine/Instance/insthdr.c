@@ -8,6 +8,7 @@
 #include "Cbarrel/barrel_spawnactoreffect.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
+#include "Engine/engine_address_symbols.h"
 
 /* INSTHDR.CPP */
 
@@ -34,7 +35,6 @@ static inline s32 is_held(char *obj) {
 
 
 
-extern CNavData g_navigationGraph;
 
 
 struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);

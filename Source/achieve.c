@@ -4,6 +4,7 @@
 #include "World/playerprofile.h"
 #include "Engine/defs.h"
 #include "Menu/event.h"
+#include "Achieve/achieve.h"
 
 /* Upgrades the thirteen weapon levels of player record g_localPlayerProfiles[index] from the number of its 50
    achievement flags Defs_TestBit reports set: every two achievements from 2 raise one more weapon

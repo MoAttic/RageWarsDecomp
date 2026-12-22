@@ -42,4 +42,24 @@ extern u8 g_savedPlayerModelLighting[];
 extern u8 g_savedSecondaryMenuByteOptions[];
 extern u8 g_secondaryMenuByteOptions[];
 extern s32 Pak_ToggleTextChoice(void);
+#if defined(VERSION_DE)
+extern float g_musicPreviewScaleTriple[3];
+#endif
+#if defined(VERSION_EU_X)
+extern unsigned int k_pakFormatMusicPreviewLayout[3];
+#endif
+#if defined(VERSION_EU)
+extern unsigned int k_pakFormatMusicPreviewPackedWords[3];
+#endif
+#if defined(VERSION_US_REV1)
+extern unsigned int g_PakEncodedWords[1];
+extern float g_menuBoxCameraOffset[3];
+extern char g_artsendModeOnText[28];
+extern char s_artsendModeOffText[24];
+extern char s_weaponVisText[24];
+extern char s_editFogText[12];
+extern char s_ambGreenText[16];
+extern char s_dirGreenText[16];
+extern char s_allRegionsText[12];
+#endif
 #endif

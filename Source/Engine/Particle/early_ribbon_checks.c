@@ -1,4 +1,5 @@
 #include "types.h"
+#include "Engine/engine_address_symbols.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The earlier ribbon and particle renderer retains diagnostics beside its two mode switches. */
@@ -101,12 +102,6 @@ const struct {
     { 255.0f, 1.0f, 1.0f },
 };
 
-extern const u32 g_earlyFrameClampEndpoint[];
-extern const u32 g_earlyFrameClampLast[];
-extern const u32 g_earlyFrameLoop[];
-extern const u32 g_earlyFramePingPong[];
-extern const u32 g_earlyFrameRandom[];
-extern const u32 g_earlyFrameCachedRandom[];
 
 const u32 *const g_earlyFrameDispatch[6] = {
     g_earlyFrameClampEndpoint, g_earlyFrameClampLast,
@@ -114,15 +109,6 @@ const u32 *const g_earlyFrameDispatch[6] = {
     g_earlyFrameRandom, g_earlyFrameCachedRandom,
 };
 
-extern const u32 g_earlyAnimatorStop[];
-extern const u32 g_earlyAnimatorWait[];
-extern const u32 g_earlyAnimatorRandomWait[];
-extern const u32 g_earlyAnimatorSetValue[];
-extern const u32 g_earlyAnimatorBlendValue[];
-extern const u32 g_earlyAnimatorSetColor[];
-extern const u32 g_earlyAnimatorBlendColor[];
-extern const u32 g_earlyAnimatorSkip[];
-extern const u32 g_earlyAnimatorLoop[];
 
 const u32 *const g_earlyAnimatorDispatch[9] = {
     g_earlyAnimatorStop, g_earlyAnimatorWait,

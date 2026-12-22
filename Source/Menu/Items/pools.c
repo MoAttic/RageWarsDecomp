@@ -9,6 +9,7 @@
 #include "Common/resourcelockstate.h"
 #include "Common/cache_allocateresource.h"
 #include "Engine/Cinema/cinema.h"
+#include "Pools/pools.h"
 
 /* Initializes camera transforms, viewport state, clipping records, and resource lists. */
 

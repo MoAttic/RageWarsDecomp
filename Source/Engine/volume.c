@@ -63,6 +63,7 @@
 #include "Audio/voice.h"
 #include "Menu/menu_event_handlers.h"
 #include "Ovlgame/menu_handlesessionoptionpage.h"
+#include "Engine/volume.h"
 
 /* G_PAKFORMATSPACEDINT2DIGITS.CPP */
 
@@ -87,9 +88,6 @@ const char g_musicPreviewValueFormat_de[4] = "%2d";
 const char g_musicPreviewPaddedIntFormatText[4] = "%2d\000";
 #endif
 
-#if defined(VERSION_DE)
-extern float g_musicPreviewScaleTriple[3];
-#endif
 
 #if defined(VERSION_US_REV1)
 const unsigned char g_musicPreviewPaddedIntFormat[4] = {
@@ -117,13 +115,7 @@ const char k_pakFormatmusicpreviewDataConstantWords[4] =
     "%2d";
 #endif
 
-#if defined(VERSION_EU_X)
-extern unsigned int k_pakFormatMusicPreviewLayout[3];
-#endif
 
-#if defined(VERSION_EU)
-extern unsigned int k_pakFormatMusicPreviewPackedWords[3];
-#endif
 
 /* G_PAKFORMATINTZEROPADDEDSIXDIGITS.CPP */
 
@@ -264,18 +256,12 @@ void Pak_AdjustDebugFieldOfView(void *first, void *second, void *third) {
 
 /* G_PAKENCODEDWORDS.CPP */
 
-#if defined(VERSION_US_REV1)
-extern unsigned int g_PakEncodedWords[1];
-#endif
 
 /* G_MENUBOXCORNERS.CPP */
 #if defined(VERSION_US_REV1)
-extern float g_menuBoxCameraOffset[3];
-extern char g_artsendModeOnText[28];
 unsigned int g_artsendModeOnTextPointer[1] = {
     (unsigned int)&g_artsendModeOnText[4],
 };
-extern char s_artsendModeOffText[24];
 #endif
 
 /* S_PERSONTEXT.CPP */
@@ -310,7 +296,6 @@ void * s_weaponHiddenText_PointerWord[1] = {
     (void *)&s_weaponHiddenText,
 };
 
-extern char s_weaponVisText[24];
 #endif
 
 /* S_SHADOWSTEXT.CPP */
@@ -337,7 +322,6 @@ void * s_shadowsOffText_PointerWord[1] = {
     (void *)&s_shadowsOffText,
 };
 
-extern char s_editFogText[12];
 #endif
 
 /* G_EDITFOGTEXTPOINTER.CPP */
@@ -453,9 +437,6 @@ DebugColorLabel g_debugAmbientColorLabel = {
 
 /* S_AMBGREENTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern char s_ambGreenText[16];
-#endif
 
 /* G_AMBGREENTEXTPOINTER.CPP */
 #if defined(VERSION_US_REV1)
@@ -483,9 +464,6 @@ DebugColorLabel g_debugDirectionalColorLabel = {
 
 /* S_DIRGREENTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern char s_dirGreenText[16];
-#endif
 
 /* G_DIRGREENANDBLUELABELTEXT.CPP */
 #if defined(VERSION_US_REV1)
@@ -502,7 +480,6 @@ void * g_SAllregionstextEncodedWords[1] = {
     (void *)&g_dirBlueLabelText,
 };
 
-extern char s_allRegionsText[12];
 #endif
 
 /* PAK_UPDATECHOICETEXT_DATA.CPP */
