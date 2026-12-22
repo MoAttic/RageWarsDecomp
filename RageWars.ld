@@ -93204,37 +93204,11 @@ SECTIONS
     .itemmenu_float_pair 0x0045DB04 : AT(0x14BB04) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_itemmenuFloatPair) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuFloatPair);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_itemmenuTextLayecProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextLayecProjectsDmN64Source);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_itemmenuTextPthisNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthisNull);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_itemmenuTextPplayerNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayerNull);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_itemmenuTextDirectionCitemmenuDirectionPrev) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextDirectionCitemmenuDirectionPrev);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_itemmenuTextPthis) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPthis);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_itemmenuTextPplayer) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPplayer);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_itemmenuTextPcamera) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.data.g_itemmenuTextPcamera);
+        Source/Data/early_item_checks.c.o(.rodata.g_earlyItemMenuChecks .rdata.g_earlyItemMenuChecks);
     }
     .itemmenu_float_pair.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/itemmenu_float_pair.c.o(.bss .sbss COMMON);
+        Source/Data/early_item_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94885,11 +94859,11 @@ SECTIONS
     .pickup_kind_name_tail_ai_objeex 0x00460DA8 : AT(0x14EDA8) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_ai_objeex.c.o(.data);
+        Source/Data/early_item_checks.c.o(.rodata.g_earlyObjectTag .rdata.g_earlyObjectTag);
     }
     .pickup_kind_name_tail_ai_objeex.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_ai_objeex.c.o(.bss .sbss COMMON);
+        Source/Data/early_item_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94921,11 +94895,11 @@ SECTIONS
     .pickup_kind_name_tail_cial_pickup_ex 0x00460DE4 : AT(0x14EDE4) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_cial_pickup_ex.c.o(.data);
+        Source/Data/early_item_checks.c.o(.rodata.g_earlyPickupTag .rdata.g_earlyPickupTag);
     }
     .pickup_kind_name_tail_cial_pickup_ex.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/pickup_kind_name_tail_cial_pickup_ex.c.o(.bss .sbss COMMON);
+        Source/Data/early_item_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102482,11 +102456,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .libultra_assert_path_io_pi_raw_read_with_trailing_words 0x00460DB4 : AT(0x159DB4) SUBALIGN(1)
     {
-        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.data);
+        Source/Data/early_item_checks.c.o(.rodata.g_earlyPiReadPath .rdata.g_earlyPiReadPath);
     }
     .libultra_assert_path_io_pi_raw_read_with_trailing_words.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_pi_raw_read_with_trailing_words.c.o(.bss .sbss COMMON);
+        Source/Data/early_item_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102508,11 +102482,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag 0x00460DF4 : AT(0x159DF4) SUBALIGN(1)
     {
-        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.data);
+        Source/Data/early_item_checks.c.o(.rodata.g_earlySpDmaPath .rdata.g_earlySpDmaPath);
     }
     .libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/libultra_assert_path_io_sp_raw_dma_then_ai_object_sp_tag.c.o(.bss .sbss COMMON);
+        Source/Data/early_item_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
