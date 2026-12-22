@@ -10,7 +10,11 @@
 #include "Textload/textload_readtextureanimationinfo.h"
 #include "Cache/cache_allocateresourceat.h"
 
-/* Clip and draw a textured translucent fan at the object's depth. */
+/**
+ * Clips a five point fan against the view plane and draws it as a textured translucent fan at the effect object's depth.
+ * @param object Sky effect object with the texture, descriptor and vertex buffers.
+ * @param view Clip view giving the fan points and the clip plane.
+ */
 void Sky_DrawClippedEffectFan(SkyLayerRuntimeView *object, ClipView *view) {
     AnimationInfo animation;
     CVector3 points[5];
@@ -176,9 +180,11 @@ draw_face:
     }
 }
 
-/* Updates the scene's effect objects for one host: spawns an object for every enabled effect
- * descriptor bit that has none yet, then fades each active object up or down, advances its phase and
- * texture scroll, sets its depth from the host, and returns objects that have faded out to the free list. */
+/**
+ * Takes the first free effect object of the scene and moves it to the active list.
+ * @param scene Scene that owns the free and active effect lists.
+ * @return The allocated effect object, or null when none is free.
+ */
 static inline SkyLayerRuntimeView *allocateSceneEffect(Scene *scene) {
     SkyLayerRuntimeView *object = (SkyLayerRuntimeView *)scene->freeObjects.head;
     if (object != 0) {
@@ -188,6 +194,16 @@ static inline SkyLayerRuntimeView *allocateSceneEffect(Scene *scene) {
     return object;
 }
 
+/**
+ * Fades one effect object up or down by its mask, advances its phase and scroll and sets its depth from the host.
+ * @param object Effect object to update.
+ * @param host Camera the effect follows.
+ * @param mask Active effect mask of the current floor.
+ * @param below Nonzero when the host is below the effect height.
+ * @param hostDepth Depth offset used when the host is below the effect height.
+ * @param limit Floor height used by effects with flag 2.
+ * @return 1 once the effect has faded out, otherwise 0.
+ */
 static inline s32 updateSceneEffect(SkyLayerRuntimeView *object, GameplayCamera *host, u16 mask, s32 below, f32 hostDepth, f32 limit) {
     CROMSkyLayer *descriptor = object->descriptor;
     f32 value, step, depth, wrapPeriod, fadeStep;
@@ -233,6 +249,11 @@ static inline s32 updateSceneEffect(SkyLayerRuntimeView *object, GameplayCamera 
     return 0;
 }
 
+/**
+ * Spawns an effect object for every enabled effect bit that has none, updates the active ones and frees those that faded out.
+ * @param scene Scene that owns the effect lists and the active effect mask.
+ * @param host Camera whose floor polygon selects the enabled effects.
+ */
 void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
     CVector3 anchor;
     CVector3 probe;
@@ -324,11 +345,11 @@ void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
 
 /* Sorts and draws scene translucent objects in two groups around the view depth. */
 
-/* Updates a rotor: while the control mask bit is held its throttle rises by the descriptor rate up
- * to g_skyRotorMaximumThrottle, otherwise it falls to zero (returning 1 once idle); the value phase advances, the two wrap
- * angles advance and wrap at g_skyRotorAngleWrap, and the speed becomes the descriptor
- * base plus trim, plus the boost when requested and the host is not stalled, or else the host's speed
- * scaled by the descriptor (flag 1) or the fallback speed (flag 2). Returns 0 while active. */
+/**
+ * Sets the display list state for sky effects, then draws the active effects sorted into a near and a far group around the view depth.
+ * @param scene Scene that owns the active effect objects.
+ * @param view Clip view giving the depth and the hidden flag.
+ */
 void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
     SkyLayerRuntimeView *near[4];
     SkyLayerRuntimeView *far[4];
@@ -372,6 +393,16 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
     }
 }
 
+/**
+ * Initializes an effect from its definition, locating its texture and clearing its angles, timer and velocity.
+ * @param effect Effect record to initialize.
+ * @param definition Definition whose first value is the texture id.
+ * @param mask Effect mask bit.
+ * @param scale Scale of the effect.
+ * @param offset0 First offset.
+ * @param offset1 Second offset.
+ * @param offset2 Third offset.
+ */
 void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
                    f32 offset0, f32 offset1, f32 offset2) {
     effect->definition = definition;
@@ -387,6 +418,16 @@ void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
     effect->offset2 = offset2;
 }
 
+/**
+ * Updates a rotor: its throttle rises or falls by the descriptor rate, its phase and angles advance and its speed is set from the descriptor and the host.
+ * @param rotor Rotor to update.
+ * @param mask Control mask, the throttle rises while the rotor mask bit is held.
+ * @param fallback Speed used by descriptors with flag 2.
+ * @param boosting Nonzero to add the boost while the host is not stalled.
+ * @param boost Speed added when boosting.
+ * @param host Host whose speed and stalled flag are read.
+ * @return 1 once the throttle has fallen to zero, otherwise 0 while active.
+ */
 s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boost, Host *host) {
     CROMSkyLayer *descriptor;
     f32 throttle;
@@ -441,6 +482,11 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
     return 0;
 }
 
+/**
+ * Takes the head of the scene's free effect list and appends it to the active list.
+ * @param sceneOwner Scene that owns the free and active lists.
+ * @return The allocated node, or null when none is free.
+ */
 void *Sky_AllocateEffectNode(struct Scene *sceneOwner) {
     void *head;
 
@@ -452,12 +498,21 @@ void *Sky_AllocateEffectNode(struct Scene *sceneOwner) {
     return head;
 }
 
+/**
+ * Moves an effect node from the active list back to the front of the free list.
+ * @param sceneAddress Address of the scene that owns the lists.
+ * @param effectNode Effect node to release.
+ */
 void Sky_ReleaseEffectNode(s32 sceneAddress, s32 effectNode) {
     List_RemoveIntrusive(&((struct Scene *)sceneAddress)->activeObjects, effectNode);
     List_PrependIntrusive(&((struct Scene *)sceneAddress)->freeObjects, effectNode);
 }
 
-/** Swap the two words pointed to by leftEntry and rightEntry. */
+/**
+ * Swaps the two words pointed to by the entries.
+ * @param leftEntry First word.
+ * @param rightEntry Second word.
+ */
 void Sky_SwapEntries(int *leftEntry, int *rightEntry) {
     int savedEntry;
 
@@ -466,6 +521,12 @@ void Sky_SwapEntries(int *leftEntry, int *rightEntry) {
     *rightEntry = savedEntry;
 }
 
+/**
+ * Compares two effect entries by their sort value for a descending sort.
+ * @param leftEntry Pointer to the first entry pointer.
+ * @param rightEntry Pointer to the second entry pointer.
+ * @return -1 when the right value is lower than the left, otherwise 1.
+ */
 s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
 {
   f32 leftSortValue;
@@ -481,7 +542,12 @@ s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
   return comparisonResult;
 }
 
-/** Compares two rotor pointers by their speed, ordering ascending. */
+/**
+ * Compares two rotor pointers by their speed for an ascending sort.
+ * @param first Pointer to the first rotor pointer.
+ * @param second Pointer to the second rotor pointer.
+ * @return -1 when the first speed is lower, otherwise 1.
+ */
 int Sky_CompareRotorSpeeds(void *first, void *second) {
     Rotor *left = *(void **)first;
     Rotor *right = *(void **)second;

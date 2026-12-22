@@ -16,6 +16,23 @@
 
 /* Stores its parameters into the camera's view-input fields, then refreshes the camera's ground reference and picks its surface value from the ground under it. */
 
+/**
+ * Stores the view inputs in the camera, then refreshes its floor polygon and picks its floor surface type from the ground under it.
+ * @param camera Gameplay camera whose view inputs are set.
+ * @param bobSuppression Nonzero to suppress head bob.
+ * @param lensFlareInputOne First lens flare input.
+ * @param lensFlareInputTwo Second lens flare input.
+ * @param lensFlareInputThree Third lens flare input.
+ * @param lensFlareInputFour Fourth lens flare input.
+ * @param floorSampleX Floor sample x position.
+ * @param floorSampleY Floor sample y position.
+ * @param floorSampleZ Floor sample z position.
+ * @param floorHeightOffset Height offset above the floor sample.
+ * @param floorSampleData Floor sample quaternion data.
+ * @param floorPolygon Floor polygon under the camera.
+ * @param requestedZoomBlend Zoom blend amount.
+ * @param requestedZoomFov Zoom field of view.
+ */
 void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 lensFlareInputOne, f32 lensFlareInputTwo, f32 lensFlareInputThree, f32 lensFlareInputFour, f32 floorSampleX,
                    f32 floorSampleY, f32 floorSampleZ, f32 floorHeightOffset, Shared_Quad floorSampleData, s32 floorPolygon, f32 requestedZoomBlend,
                    f32 requestedZoomFov) {
@@ -62,7 +79,12 @@ void Gsky_SetPlayerViewInputs(GameplayCamera *camera, s32 bobSuppression, f32 le
     }
 }
 
-/** Copy the three-word vector at source offset 0x260. */
+/**
+ * Copies the camera's first corner vector into the destination.
+ * @param destination Vector that receives the copy.
+ * @param source Gameplay camera to read.
+ * @return The destination pointer.
+ */
 void *Gsky_CopyObjectPosition(void *destination, void *source) {
     GameplayCamera *camera = source;
 
@@ -73,6 +95,11 @@ void *Gsky_CopyObjectPosition(void *destination, void *source) {
 }
 
 
+/**
+ * Sets the camera mode, clears its timers and calls the mode's init callback when present.
+ * @param gameplayCamera Gameplay camera to change.
+ * @param requestedMode Mode index to select.
+ */
 void Gsky_SetGameplayMode(void *gameplayCamera, s16 requestedMode) {
     FuncPtr fn;
 
@@ -86,6 +113,10 @@ void Gsky_SetGameplayMode(void *gameplayCamera, s16 requestedMode) {
     }
 }
 
+/**
+ * Resets the camera's head bob phases, amplitudes and rates to their initial values.
+ * @param camera Gameplay camera to reset, ignored when null.
+ */
 void Gsky_ResetHeadBob(GameplayCamera *camera) {
     if (camera != 0) {
         f32 initialAmplitudeX = k_cameraInitialBobAmplitudeX;
@@ -102,12 +133,24 @@ void Gsky_ResetHeadBob(GameplayCamera *camera) {
     }
 }
 
+/**
+ * Empty head bob initialize hook.
+ */
 void Gsky_HeadBobInitializeNoOp(void) {
 }
 
+/**
+ * Empty head bob update hook.
+ */
 void Gsky_HeadBobUpdateNoOp(void) {
 }
 
+/**
+ * Stores the damage effect mode and delay on the camera.
+ * @param racer Gameplay camera to change, ignored when null.
+ * @param effectMode Damage effect mode.
+ * @param delay Damage effect delay.
+ */
 void Gsky_SetDamageEffect(GameplayCamera *racer, signed char effectMode, signed char delay) {
     if (racer != 0) {
         racer->damageEffectMode = effectMode;
@@ -115,14 +158,30 @@ void Gsky_SetDamageEffect(GameplayCamera *racer, signed char effectMode, signed 
     }
 }
 
-/* The native ABI receives full words. Narrowing happens at the byte stores,
- * so callers may pass values such as 0x80 and 0xFF without sign extension. */
+/**
+ * Starts a screen fade on the camera with the given mode, range, step and color.
+ * @param camera Gameplay camera to fade, ignored when null.
+ * @param requestedFadeMode Fade mode.
+ * @param startValue Fade start value.
+ * @param endValue Fade end value.
+ * @param stepAmount Fade step, narrowed to a byte.
+ * @param redChannel Fade red channel, narrowed to a byte.
+ * @param greenChannel Fade green channel, narrowed to a byte.
+ * @param blueChannel Fade blue channel, narrowed to a byte.
+ */
 void Gsky_StartFade(void *camera, s32 requestedFadeMode, s32 startValue, s32 endValue, s32 stepAmount, s32 redChannel, s32 greenChannel, s32 blueChannel)
 {
  do { if (camera != 0) { ((GameplayCamera *)camera)->fadeStep = (s8) stepAmount; ((GameplayCamera *)camera)->fadeMode = requestedFadeMode; ((GameplayCamera *)camera)->fadeStart = startValue; ((GameplayCamera *)camera)->fadeEnd = endValue; ((GameplayCamera *)camera)->fadeState = 0; ((GameplayCamera *)camera)->fadeRed = (s8) redChannel; ((GameplayCamera *)camera)->fadeGreen = (s8) greenChannel; ((GameplayCamera *)camera)->fadeBlue = (s8) blueChannel; ((GameplayCamera *)camera)->fadeCounter = 0; ((GameplayCamera *)camera)->fadeEnabled = 1; } } while (0);
 }
 
 
+/**
+ * Returns the effect color channels masked to 0xF8, or black when the monochrome option flag is set.
+ * @param threeChannels Source color channels.
+ * @param red Receives the red channel.
+ * @param green Receives the green channel.
+ * @param blue Receives the blue channel.
+ */
 void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green, s8 *blue) {
     if (g_gameSettings.flags & 0x4000) {
         *red = 0;
@@ -135,6 +194,13 @@ void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green,
     *blue = threeChannels->third & 0xF8;
 }
 
+/**
+ * Projects a world point through the view matrix to screen pixel coordinates.
+ * @param view Address of the view holding the projection.
+ * @param point World point to project.
+ * @param screenX Receives the screen x pixel.
+ * @param screenY Receives the screen y pixel.
+ */
 void Gsky_ProjectToScreen(s32 view, s32 point, f32 *screenX, f32 *screenY) {
     CVector3 value;
     f32 half;
@@ -146,6 +212,11 @@ void Gsky_ProjectToScreen(s32 view, s32 point, f32 *screenX, f32 *screenY) {
             (f32)(g_hudReferenceViewportHeight / 2);
 }
 
+/**
+ * Finds the player in the transient player list whose camera matches the id.
+ * @param messageId Camera address to look up.
+ * @return The matching player, or null when none matches.
+ */
 void *Gsky_FindScreenMessage(int messageId) {
     Player *node = g_transientPlayerList.actorList;
     if (node != 0) {
@@ -162,6 +233,16 @@ void *Gsky_FindScreenMessage(int messageId) {
 /* Configures an emitter: stores a position vector, a shared value in three channels, a scale, and three rates converted by the constant in k_cameraInitialBobRateY. */
 
 
+/**
+ * Fills an emitter with a position, scale and a shared value for each of its three channels with their rates.
+ * @param obj Emitter to fill.
+ * @param a First channel rate.
+ * @param b Second channel rate.
+ * @param c Third channel rate.
+ * @param scale Emitter scale.
+ * @param value Value stored in all three channels.
+ * @param pos Emitter position.
+ */
 static inline void Camera_InitShakeEmitter(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
     obj->position = pos;
@@ -174,6 +255,16 @@ static inline void Camera_InitShakeEmitter(ShakeEmitterChannelView *obj, f32 a, 
     obj->thirdRate = c;
 }
 
+/**
+ * Configures an emitter with its position, scale, value and three rates converted by the shake rate constant.
+ * @param obj Emitter to configure, ignored when null.
+ * @param a First channel rate.
+ * @param b Second channel rate.
+ * @param c Third channel rate.
+ * @param scale Emitter scale.
+ * @param value Value stored in all three channels.
+ * @param pos Emitter position.
+ */
 void Gsky_StartScaledShake(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
     if (obj != 0) {
@@ -182,11 +273,20 @@ void Gsky_StartScaledShake(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f3
     }
 }
 
+/**
+ * Tests whether a point lies inside the camera's clip planes.
+ * @param cameraAddress Address of the gameplay camera.
+ * @param testPoint Point to test.
+ * @return Nonzero when the point is visible, otherwise 0.
+ */
 s32 Gsky_ContainsVisiblePoint(s32 cameraAddress, Triple testPoint) {
     return Visdata_ContainsPoint((char *)&((GameplayCamera *)cameraAddress)->clipPlanes, &testPoint);
 }
 
-/** Resets every fade parameter of the camera. */
+/**
+ * Resets every fade parameter of the camera.
+ * @param cameraStorage Gameplay camera whose fade parameters are cleared.
+ */
 void Gsky_ResetFadeState(void *cameraStorage) {
     GameplayCamera *state = cameraStorage;
     float value = k_cameraFadeResetValue[0];
@@ -204,13 +304,21 @@ void Gsky_ResetFadeState(void *cameraStorage) {
 void Gsky_ViewportUpdateNoOp(void) {
 }
 
-/** Clears the contact value and enables the fade-mode flag. */
+/**
+ * Clears the contact value and sets the fade mode flag to 1.
+ * @param object Collision result record to change.
+ */
 void Gsky_StartFadeModeOne(char *object) {
     struct CCollisionResults *output = (void *)object;
     output->contactValue = 0;
     output->typeFC = 1;
 }
 
+/**
+ * Clears the contact value and sets the fade mode flag to 2.
+ * @param outputStorage Collision result record to change.
+ * @return Always 2.
+ */
 int Gsky_StartFadeModeTwo(void *outputStorage) {
     struct CCollisionResults *output = (void *)outputStorage;
     output->contactValue = 0;
@@ -218,12 +326,21 @@ int Gsky_StartFadeModeTwo(void *outputStorage) {
     return 2;
 }
 
-/* Loads the camera's double-buffered HUD projection matrix for the current frame buffer. */
+/**
+ * Loads the camera's double buffered HUD projection matrix for the current frame buffer.
+ * @param cameraAddress Address of the gameplay camera.
+ */
 void Gsky_LoadProjectionMatrix(u32 cameraAddress) {
     GameplayCamera *camera = (GameplayCamera *)cameraAddress;
     gSPMatrix(g_displayListCursor++, (u32)camera->hudProjection[g_lightingBufferIndex], G_MTX_LOAD | G_MTX_PROJECTION);
 }
 
+/**
+ * Computes the distance from the camera position to a target position.
+ * @param gameplayCamera Gameplay camera whose position is used.
+ * @param targetPosition Position to measure to.
+ * @return The distance.
+ */
 f32 Gsky_GetDistanceTo(void *gameplayCamera, CVector3 *targetPosition) {
     CVector3 delta;
     GameplayCamera *camera = gameplayCamera;
@@ -231,13 +348,26 @@ f32 Gsky_GetDistanceTo(void *gameplayCamera, CVector3 *targetPosition) {
     return Gu_Sqrtf((delta.x * delta.x) + (delta.y * delta.y) + (delta.z * delta.z));
 }
 
-/* The attract and round-timeout draws pass the session's players field to this empty hook. */
+/**
+ * Empty hook that the attract and round timeout draws pass the session players to.
+ * @param players Players field of the session, unused.
+ */
 void Gsky_DrawPlayerListNoOp(void *players) {
 }
 
 /* Spawns an emitter record: takes the head of the free emitter list into the active emitter list (or reuses the spare record when none is free) and fills its position, scale, shared value and three rates converted by k_cameraFadeResetValue. */
 
 
+/**
+ * Fills a shake node with a position, radius and a shared mode and value for each of its three axes.
+ * @param node Shake node to fill.
+ * @param a X axis value.
+ * @param b Y axis value.
+ * @param c Z axis value.
+ * @param scale Shake radius.
+ * @param value Mode stored on all three axes.
+ * @param pos Shake position.
+ */
 static inline void Camera_InitShakeNode(CShake *node, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
     node->m_vPos = pos;
@@ -258,6 +388,12 @@ static inline void Camera_InitShakeNode(CShake *node, f32 a, f32 b, f32 c, f32 s
 
 
 
+/**
+ * Clears the oldest active message and moves it to the pool's object list.
+ * @param owner Screen message owner with the active message list.
+ * @param pool Gameplay camera whose object list receives the message.
+ * @return The recycled message, or null when none is available.
+ */
 static inline CCameraText *Camera_RecycleOldestMessage(void *owner, void *pool) {
     CCameraText *oldest;
 
@@ -270,6 +406,16 @@ static inline CCameraText *Camera_RecycleOldestMessage(void *owner, void *pool) 
     return oldest;
 }
 
+/**
+ * Splits a text at newlines and posts each non empty line as a message centered 80 pixels above the screen bottom.
+ * @param owner Screen message owner that supplies recycled nodes.
+ * @param pool Gameplay camera whose object list receives the messages, ignored when null.
+ * @param text Message text, replaced by its substitution when matching the source.
+ * @param kind Message kind assigned to the new messages.
+ * @param size Display time scale in seconds.
+ * @param target Target value stored in each message.
+ * @return The last message posted, or null when none.
+ */
 static inline CCameraText *Camera_PostMessageLines(void *owner, void *pool, u8 *text, s32 kind, f32 size, s32 target) {
     CCameraText *message;
     s32 height;
@@ -314,6 +460,16 @@ static inline CCameraText *Camera_PostMessageLines(void *owner, void *pool, u8 *
     return message;
 }
 
+/**
+ * Spawns a shake emitter from the free list, reusing the oldest active one when none is free, and configures it.
+ * @param obj Screen message owner with the free and active effect lists.
+ * @param a First channel rate.
+ * @param b Second channel rate.
+ * @param c Third channel rate.
+ * @param scale Emitter radius.
+ * @param value Value stored on all three axes.
+ * @param pos Emitter position.
+ */
 void Gsky_StartEmitter(char *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
     ScreenMessageOwner *state = (void *)obj;
@@ -330,6 +486,12 @@ void Gsky_StartEmitter(char *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVe
     Camera_InitShakeNode(node, a * k, b * k, c * k, scale, value, pos);
 }
 
+/**
+ * Finds the camera nearest to a position, falling back to the fallback camera.
+ * @param menuMatchGlobals Match globals with the camera list and fallback camera.
+ * @param zero Position to measure from, limited to 20000 in length.
+ * @return The nearest camera, or the fallback camera when none is found or it is forced.
+ */
 void *Gsky_FindNearestCamera(MenuMatchGlobals *menuMatchGlobals, CVector3 *zero) {
     CVector3 position;
     GameplayCamera *node;
@@ -363,6 +525,12 @@ void *Gsky_FindNearestCamera(MenuMatchGlobals *menuMatchGlobals, CVector3 *zero)
     return bestNode;
 }
 
+/**
+ * Computes the mean distance from the owner's views to a target position.
+ * @param viewOwner Screen message owner with the view list.
+ * @param targetPosition Position to measure to.
+ * @return The mean distance, or 0 when there are no views.
+ */
 f32 Gsky_GetMeanViewDistance(ScreenMessageOwner *viewOwner, void *targetPosition) {
     CVector3 position;
     f32 sum;
@@ -393,6 +561,13 @@ f32 Gsky_GetMeanViewDistance(ScreenMessageOwner *viewOwner, void *targetPosition
     return sum / (f32)divisor;
 }
 
+/**
+ * Posts a screen message and marks it to use scaled text.
+ * @param owner Screen message owner that supplies recycled nodes.
+ * @param pool Gameplay camera whose object list receives the message.
+ * @param text Message text to post.
+ * @return The posted message, or null when none.
+ */
 void *Gsky_PostFlaggedScreenMessage(struct ScreenMessageOwner *owner, struct GameplayCamera *pool, u8 *text) {
     struct CCameraText_t *message = Camera_PostScreenMessage(owner, pool, text);
     if (message != 0) {
@@ -401,6 +576,14 @@ void *Gsky_PostFlaggedScreenMessage(struct ScreenMessageOwner *owner, struct Gam
     return message;
 }
 
+/**
+ * Posts a kind 2 screen message with the given size.
+ * @param owner Screen message owner that supplies recycled nodes.
+ * @param pool Gameplay camera whose object list receives the messages.
+ * @param text Message text to post.
+ * @param size Display time scale in seconds.
+ * @return The last message posted, or null when none.
+ */
 CCameraText *Gsky_PostScaledScreenMessage(void *owner, void *pool, u8 *text, f32 size) {
     return Camera_PostMessageLines(owner, pool, text, 2, size, -1);
 }
@@ -414,6 +597,16 @@ CCameraText *Gsky_PostScaledScreenMessage(void *owner, void *pool, u8 *text, f32
 
 
 
+/**
+ * Splits a text at newlines and posts each non empty line as a message for the target, centered 80 pixels above the screen bottom.
+ * @param owner Screen message owner that supplies recycled nodes.
+ * @param pool Gameplay camera whose object list receives the messages, ignored when null.
+ * @param text Message text, replaced by its substitution when matching the source.
+ * @param kind Message kind assigned to the new messages.
+ * @param size Display time scale in seconds.
+ * @param target Target value stored in each message.
+ * @return The last message posted, or null when none.
+ */
 static inline CCameraText *Camera_PostTargetedMessageLines(void *owner, void *pool, u8 *text, s32 kind, f32 size, s32 target) {
     CCameraText *message;
     s32 height;
@@ -457,6 +650,15 @@ static inline CCameraText *Camera_PostTargetedMessageLines(void *owner, void *po
     return message;
 }
 
+/**
+ * Returns the target's pending messages to the owner, then posts the text as new kind 2 messages for the target.
+ * @param owner Screen message owner that takes back and supplies message nodes.
+ * @param pool Gameplay camera whose object list is searched and filled.
+ * @param text Message text to post.
+ * @param target Target whose old messages are retired.
+ * @param size Display time scale in seconds.
+ * @return The last message posted, or null when none or no pool.
+ */
 CCameraText *Gsky_PostTargetedScreenMessage(void *owner, void *pool, u8 *text, s32 target, f32 size) {
     CCameraText *pending;
     CCameraText *next;
@@ -475,7 +677,11 @@ CCameraText *Gsky_PostTargetedScreenMessage(void *owner, void *pool, u8 *text, s
     return pending;
 }
 
-/* Starting at the tail follows prev (+0), preserving order when prepending. */
+/**
+ * Moves every message of the pool to the owner's active list, from the tail so that order is preserved.
+ * @param owner Screen message owner whose active list receives the messages.
+ * @param pool Gameplay camera whose object list is emptied, ignored when null.
+ */
 void Gsky_ActivateMessagePool(struct ScreenMessageOwner *owner, struct GameplayCamera *pool) {
     CCameraText *message;
     CCameraText *nextMessage;
@@ -496,6 +702,10 @@ void Gsky_ActivateMessagePool(struct ScreenMessageOwner *owner, struct GameplayC
     }
 }
 
+/**
+ * Moves the messages of the owner's embedded pool and of every camera in the camera list to the owner's active list.
+ * @param messageOwner Address of the screen message owner.
+ */
 void Gsky_ActivateAllMessagePools(s32 messageOwner) {
     CCameraText *next;
     CCameraText *nextPooledMessage;
@@ -534,11 +744,20 @@ void Gsky_ActivateAllMessagePools(s32 messageOwner) {
     }
 }
 
-/** Initializes the screen message entry pool held in the scene effects of the gameplay camera at the given address. */
+/**
+ * Initializes the screen message entry pool held in the scene effects of the gameplay camera.
+ * @param viewAddress Address of the gameplay camera.
+ */
 void Gsky_InitializeMessageEntryPool(int viewAddress) {
     Pool_InitEntryPool((char *)&((GameplayCamera *)viewAddress)->sceneEffects);
 }
 
+/**
+ * Clears the first active message of the owner and moves it to the pool's object list.
+ * @param screenMessageOwner Screen message owner with the active message list.
+ * @param screenMessagePool Gameplay camera whose object list receives the message.
+ * @return The recycled message, or null when none.
+ */
 void *Gsky_RecycleFirstScreenMessage(void *screenMessageOwner, struct GameplayCamera *screenMessagePool) {
     struct ScreenMessageOwner *owner = screenMessageOwner;
     struct GameplayCamera *pool = screenMessagePool;
@@ -553,18 +772,31 @@ void *Gsky_RecycleFirstScreenMessage(void *screenMessageOwner, struct GameplayCa
     return message;
 }
 
+/**
+ * Moves a message node from a camera's object list to the owner's active list.
+ * @param destinationOwner Address of the screen message owner.
+ * @param sourcePool Address of the gameplay camera holding the message.
+ * @param messageNode Message node to move.
+ */
 void Gsky_ActivateScreenMessage(s32 destinationOwner, s32 sourcePool, s32 messageNode) {
     List_RemoveIntrusive(&((GameplayCamera *)sourcePool)->objects, messageNode);
     List_PrependIntrusive(&((ScreenMessageOwner *)destinationOwner)->activeMessages, messageNode);
 }
 
+/**
+ * Clears a message's kind and target so that it is retired.
+ * @param screenMessage Message to clear.
+ */
 void Gsky_ClearScreenMessage(void *screenMessage) {
     struct CCameraText_t *message = screenMessage;
     message->kind = 0;
     message->target = 0;
 }
 
-/** Clears the level and the three state words of a shake channel. */
+/**
+ * Clears the level and the three state words of a shake channel.
+ * @param channelStorage Shake channel to clear.
+ */
 void Gsky_InitializeShakeChannel(void *channelStorage) {
     struct Channel *channel = channelStorage;
     channel->level = 0.0f;
@@ -573,15 +805,22 @@ void Gsky_InitializeShakeChannel(void *channelStorage) {
     channel->state[2] = 0;
 }
 
-/** Stores the float argument scaled by k_screenMessageWaveLevelScale as the channel's level and the int argument as its mode. */
+/**
+ * Stores the scaled level and the wave mode of a shake channel.
+ * @param channel Shake channel to change.
+ * @param inputLevel Level before scaling.
+ * @param waveMode Wave mode to store.
+ */
 void Gsky_SetShakeChannel(struct Channel *channel, float inputLevel, int waveMode) {
     channel->level = inputLevel * (k_screenMessageWaveLevelScale);
     channel->mode = waveMode;
 }
 
-/* Evaluates a wave: kind 1 returns Gu_Sinf_SkyPosttargetedscreenmessage of the wave phase scaled by k_screenMessageWavePhaseScale, times
-   the wave amplitude; kind 0 returns Graphu64_RandomBetween over minus to plus the amplitude; any other
-   kind returns zero. */
+/**
+ * Evaluates a wave: a scaled sine of its phase for kind 1, a random value within the amplitude for kind 0, otherwise zero.
+ * @param wave Wave with the kind, phase and amplitude.
+ * @return The sampled value.
+ */
 f32 Gsky_SampleShakeWave(struct Wave *wave) {
     switch (wave->kind) {
     case 1:
@@ -592,7 +831,10 @@ f32 Gsky_SampleShakeWave(struct Wave *wave) {
     return 0.0f;
 }
 
-/** Zero the object's vector fields and reset the scale field to the default. */
+/**
+ * Zeroes a shake record's vector and its three channels and resets its value to the default.
+ * @param channelRecord Shake record to initialize.
+ */
 void Gsky_InitializeShakeRecord(void *channelRecord) {
     struct CameraShakeRecordView *o = channelRecord;
     struct Channel *channel0;
@@ -625,6 +867,16 @@ void Gsky_InitializeShakeRecord(void *channelRecord) {
 /* Configures a shake record: stores the triple and the value, and gives each of its three channels the same
    mode and a level scaled by k_screenMessageChannelLevelScale. */
 
+/**
+ * Configures a shake record with its triple and value, and gives its three channels the same mode and a scaled level.
+ * @param record Shake record to configure.
+ * @param first Level of the first channel.
+ * @param second Level of the second channel.
+ * @param third Level of the third channel.
+ * @param value Record value.
+ * @param mode Wave mode of all three channels.
+ * @param triple Record triple.
+ */
 void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 second, f32 third, f32 value, s32 mode,
                    Triple triple) {
     record->triple = triple;
@@ -637,6 +889,11 @@ void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 se
     record->channels[2].level = third * k_screenMessageChannelLevelScale;
 }
 
+/**
+ * Updates the three channels of a shake record and reports whether all have finished.
+ * @param waveRecord Address of the shake record.
+ * @return 1 when all three channels are done, otherwise 0.
+ */
 s32 Gsky_UpdateShakeRecord(s32 waveRecord) {
     s32 result;
     u32 secondChannelDone;
@@ -653,10 +910,11 @@ s32 Gsky_UpdateShakeRecord(s32 waveRecord) {
     return result;
 }
 
-/* Produces a random shake offset for an object: looks up the object's model entry in g_world_AchieveUpdateresultsscreen and
- * zeroes the offset when there is none; otherwise eases the horizontal and vertical shake amplitudes
- * toward the pair k_floorShakeTargetHorizontal when the entry is flagged as shaking (toward zero when not)
- * and draws each offset component at random within the scaled amplitudes. */
+/**
+ * Eases the horizontal and vertical shake amplitudes toward the floor's shake target and draws a random offset within them.
+ * @param gameplayCamera Gameplay camera whose floor polygon and shake state are used.
+ * @param out Receives the shake offset, zero when the floor has no record.
+ */
 void Gsky_GetFloorSurfaceShake(void *gameplayCamera, CVector3 *out) {
     GameplayCamera *o = gameplayCamera;
     f32 value;
@@ -692,10 +950,18 @@ void Gsky_GetFloorSurfaceShake(void *gameplayCamera, CVector3 *out) {
 void Gsky_FloorSurfaceNoOp(void) {
 }
 
-/* The monochrome draw branch passes the current camera and its effectArgument to this empty hook. */
+/**
+ * Empty hook that the monochrome draw branch calls with the camera and its effect argument.
+ * @param camera Gameplay camera, unused.
+ * @param effect Effect argument, unused.
+ */
 void Gsky_DrawViewportEffectNoOp(struct GameplayCamera *camera, s32 effect) {
 }
 
+/**
+ * Refreshes the camera's floor polygon and sets its floor surface type from the ground under it.
+ * @param gameplayCamera Gameplay camera whose floor surface is updated.
+ */
 void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     s32 object;
     GameplayCamera *camera = gameplayCamera;
@@ -729,6 +995,11 @@ void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     }
 }
 
+/**
+ * Allocates and clears a message buffer of 3800 bytes per entry.
+ * @param messageBuffer Buffer record that receives the allocation.
+ * @param count Number of entries to allocate.
+ */
 void Gsky_AllocateMessageBuffer(void *messageBuffer, s32 count) {
     MessageBuffer *buffer = messageBuffer;
     struct CacheResourceNode *allocation;
@@ -744,6 +1015,11 @@ void Gsky_AllocateMessageBuffer(void *messageBuffer, s32 count) {
     XPlus_FillMemory(firstBlock, 0, bytes);
 }
 
+/**
+ * Allocates and clears the owner's screen message storage of 64 bytes per entry.
+ * @param screenMessageOwner Screen message owner that receives the storage.
+ * @param count Number of entries to allocate.
+ */
 void Gsky_AllocateScreenMessageStorage(void *screenMessageOwner, int count) {
     struct ScreenMessageOwner *owner = screenMessageOwner;
     struct CacheResourceNode *allocation;
@@ -758,6 +1034,10 @@ void Gsky_AllocateScreenMessageStorage(void *screenMessageOwner, int count) {
     XPlus_FillMemory(firstBlock, 0, bytes);
 }
 
+/**
+ * Sets the owner's state to 1, resets the listener camera and releases its header allocation.
+ * @param owner Screen message owner whose header allocation is released.
+ */
 void Gsky_ReleaseScreenMessageRendering(struct ScreenMessageOwner *owner) {
     s32 allocation;
 
@@ -773,6 +1053,10 @@ void Gsky_ReleaseScreenMessageRendering(struct ScreenMessageOwner *owner) {
     }
 }
 
+/**
+ * Releases the owner's message storage allocation and clears its fields.
+ * @param bufferOwner Screen message owner whose storage is released.
+ */
 void Gsky_ReleaseMessageBuffer(void *bufferOwner) {
     s32 allocationHandle;
     Cache_DrainAndCompactResources(0);
@@ -787,6 +1071,14 @@ void Gsky_ReleaseMessageBuffer(void *bufferOwner) {
 
 
 
+/**
+ * Steps a value toward its target, snapping on a cut and marking the framing timer when it moves.
+ * @param stepContext Step context, unused.
+ * @param value Current value.
+ * @param target Target value.
+ * @param step Maximum change per call.
+ * @return The new value.
+ */
 f32 Gsky_StepValueTowardTarget(s32 stepContext, f32 value, f32 target, f32 step) {
     if (Control_IsSnapshotActive() != 0) {
         value = target;
@@ -815,6 +1107,12 @@ f32 Gsky_StepValueTowardTarget(s32 stepContext, f32 value, f32 target, f32 step)
 
 
 
+/**
+ * Clears the oldest active message and moves it to the pool's object list.
+ * @param owner Screen message owner with the active message list.
+ * @param pool Gameplay camera whose object list receives the message.
+ * @return The recycled message, or null when none is available.
+ */
 static inline CCameraText *Camera_RecycleOldestScreenMessage(void *owner, void *pool) {
     struct ScreenMessageOwner *messageOwner = owner;
     struct GameplayCamera *messagePool = pool;
@@ -829,6 +1127,16 @@ static inline CCameraText *Camera_RecycleOldestScreenMessage(void *owner, void *
     return oldest;
 }
 
+/**
+ * Splits a text at newlines and posts each non empty line as a message with the given kind, target and size.
+ * @param owner Screen message owner that supplies recycled nodes.
+ * @param pool Gameplay camera whose object list receives the messages, ignored when null.
+ * @param text Message text, replaced by its substitution when matching the source.
+ * @param kind Message kind assigned to the new messages.
+ * @param size Display time scale in seconds.
+ * @param target Target value stored in each message.
+ * @return The last message posted, or null when none.
+ */
 CCameraText *Sky_PostScreenMessage(void *owner, void *pool, u8 *text, s32 kind, f32 size, s32 target) {
     CCameraText *message;
     u8 *line;
@@ -872,7 +1180,10 @@ CCameraText *Sky_PostScreenMessage(void *owner, void *pool, u8 *text, s32 kind, 
     return message;
 }
 
-/* Clears effect state and initializes its scalar, vector and resource defaults. */
+/**
+ * Clears the lens flare state and sets its scalar, vector and resource defaults.
+ * @param effectState Lens flare state to initialize.
+ */
 void Sky_InitializeLensFlareState(LensFlareEffectState *effectState) {
     f32 zeroValue;
     CVector3 *vectorDefaults;
@@ -902,6 +1213,15 @@ void Sky_InitializeLensFlareState(LensFlareEffectState *effectState) {
 extern s32 g_hudReferenceViewportWidth;
 extern Gfx *g_displayListCursor;
 extern f32 Gu_Sqrtf(f32);
+/**
+ * Draws a chain of up to seven flare sprites from a screen position toward the screen center, fading with the distance from the edge.
+ * @param actor Clip view that supplies the hidden flag.
+ * @param x Screen x of the light source.
+ * @param y Screen y of the light source.
+ * @param intensity Flare intensity from 0 to 1.
+ * @param special Nonzero for the bright edge fading flare.
+ * @param flareFlags Flare flags, unused.
+ */
 void Sky_DrawLensFlare(ClipView *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags) {
     FlareRadii radii = k_lensFlareRadii;
     FlareAlphas alphas = k_lensFlareAlphas;
@@ -977,7 +1297,13 @@ extern void Onscrn_SetupSpriteMode(s32);
 extern s32 Geometry_SetModePreset(s32);
 
 
-/* Same body as Gsky_ProjectToScreen: project a world point through the view matrix to screen pixels. */
+/**
+ * Projects a world point through the view projection to screen pixel coordinates.
+ * @param view Clip view holding the view projection.
+ * @param point World point to project.
+ * @param screenX Receives the screen x pixel.
+ * @param screenY Receives the screen y pixel.
+ */
 static inline void ProjectToScreen(ClipView *view, CVector3 *point, f32 *screenX, f32 *screenY) {
     CVector3 value;
     f32 half;
@@ -987,7 +1313,10 @@ static inline void ProjectToScreen(ClipView *view, CVector3 *point, f32 *screenX
     *screenY = value.y * (f32)(-g_hudReferenceViewportHeight / 2) + (f32)(g_hudReferenceViewportHeight / 2);
 }
 
-/* Draws the lens flares of every lit flare source the view can see. */
+/**
+ * Draws the lens flares of every lit flare source the view can see.
+ * @param view Clip view whose index selects the visibility mask.
+ */
 void Gsky_DrawObjectFlares(ClipView *view) {
     Gfx **gfx = &g_displayListCursor;
     Gfx *g;
