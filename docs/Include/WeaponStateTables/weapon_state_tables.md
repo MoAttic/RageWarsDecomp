@@ -8,22 +8,6 @@ Source: `Include/WeaponStateTables/weapon_state_tables.h`
 
 ## Data
 
-### struct WeaponStateStep
-
-```c
-struct WeaponStateStep
-```
-
-No docblock yet.
-
-### struct WeaponChargedAlternateFireState
-
-```c
-struct WeaponChargedAlternateFireState
-```
-
-No docblock yet.
-
 ### struct WeaponStateScriptTable
 
 ```c
@@ -40,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: none
+- Uses: [weapon_fire_state_table](../Data/WeaponCallbacks/weapon_fire_state_table.md)
 - Used By: [rest_source_records](../Data/rest_source_records.md)
 - Related Blobs: none

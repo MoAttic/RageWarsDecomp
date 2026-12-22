@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [types](../../types.md)
-- Used By: [runtime_declarations](../../Common/runtime_declarations.md)
+- Used By: [runtime_declarations](../../Common/runtime_declarations.md), [weapon_state_tables](../../WeaponStateTables/weapon_state_tables.md)
 - Related Blobs: none
