@@ -3310,6 +3310,15 @@ Page: [definition_data](../Include/Menu/Build/definition_data.md)
 - [definition_data struct MenuBuildDefinitionData](../Include/Menu/Build/definition_data.md#struct-menubuilddefinitiondata): No docblock yet.
 - [definition_data struct MenuCheatCodeData](../Include/Menu/Build/definition_data.md#struct-menucheatcodedata): No docblock yet.
 
+## Include/Menu/Build/earlier_menu.h
+
+Page: [earlier_menu](../Include/Menu/Build/earlier_menu.md)
+
+- [earlier_menu struct EarlierMenuItem](../Include/Menu/Build/earlier_menu.md#struct-earliermenuitem): No docblock yet.
+- [earlier_menu struct EarlierMenuScreen](../Include/Menu/Build/earlier_menu.md#struct-earliermenuscreen): No docblock yet.
+- [earlier_menu struct EarlierMenuKey](../Include/Menu/Build/earlier_menu.md#struct-earliermenukey): No docblock yet.
+- [earlier_menu struct EarlierOptionFlag](../Include/Menu/Build/earlier_menu.md#struct-earlieroptionflag): No docblock yet.
+
 ## Include/Menu/Items/Batch/batch_symbols.h
 
 Page: [batch_symbols](../Include/Menu/Items/Batch/batch_symbols.md)

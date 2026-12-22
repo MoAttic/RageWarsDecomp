@@ -359,6 +359,7 @@
   - [widget_records](Include/Menu/widget_records.md): 7 types, 0 functions
   - Build
     - [definition_data](Include/Menu/Build/definition_data.md): 3 types, 0 functions
+    - [earlier_menu](Include/Menu/Build/earlier_menu.md): 4 types, 0 functions
   - Items
     - [game_and_player_options](Include/Menu/Items/game_and_player_options.md): 2 types, 1 function
     - Batch
