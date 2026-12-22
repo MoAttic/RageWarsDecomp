@@ -63615,7 +63615,7 @@ SECTIONS
         . = DEFINED(__align8_g_overlayssevenscalefactorwordsUs) ? ALIGN(8) : .;
         Source/Engine/Audio/audioworld.c.o(.data.g_overlayssevenscalefactorwordsUs);
         . = MAX(., 0x1514);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.data);
+        Source/Engine/Audio/channel.c.o(.data.g_voiceScalePrefix .data.g_soundVolumeScales);
         . = MAX(., 0x1610);
         . = DEFINED(__align8_g_voicePitchTableBase) ? ALIGN(8) : .;
         Source/Engine/Audio/channel.c.o(.data.g_voicePitchTableBase);
@@ -63645,7 +63645,6 @@ SECTIONS
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -63865,7 +63864,7 @@ SECTIONS
         . = DEFINED(__align8_g_overlayssevenscalefactorwordsUs) ? ALIGN(8) : .;
         Source/Engine/Audio/audioworld.c.o(.data.g_overlayssevenscalefactorwordsUs);
         . = MAX(., 0x1514);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.data);
+        Source/Engine/Audio/channel.c.o(.data.g_voiceScalePrefix .data.g_soundVolumeScales);
         . = MAX(., 0x1610);
         . = DEFINED(__align8_g_voicePitchTableBase) ? ALIGN(8) : .;
         Source/Engine/Audio/channel.c.o(.data.g_voicePitchTableBase);
@@ -63944,7 +63943,6 @@ SECTIONS
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -64851,7 +64849,7 @@ SECTIONS
         . = DEFINED(__align8_g_overlayssevenscalefactorwordsUs) ? ALIGN(8) : .;
         Source/Engine/Audio/audioworld.c.o(.data.g_overlayssevenscalefactorwordsUs);
         . = MAX(., 0x3BC);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.data);
+        Source/Engine/Audio/channel.c.o(.data.g_voiceScalePrefix .data.g_soundVolumeScales);
         . = MAX(., 0x4B8);
         . = DEFINED(__align8_g_voicePitchTableBase) ? ALIGN(8) : .;
         Source/Engine/Audio/channel.c.o(.data.g_voicePitchTableBase);
@@ -64875,7 +64873,6 @@ SECTIONS
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -65155,7 +65152,7 @@ SECTIONS
         . = DEFINED(__align8_g_overlayssevenscalefactorwordsUs) ? ALIGN(8) : .;
         Source/Engine/Audio/audioworld.c.o(.data.g_overlayssevenscalefactorwordsUs);
         . = MAX(., 0x3BC);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.data);
+        Source/Engine/Audio/channel.c.o(.data.g_voiceScalePrefix .data.g_soundVolumeScales);
         . = MAX(., 0x4B8);
         . = DEFINED(__align8_g_voicePitchTableBase) ? ALIGN(8) : .;
         Source/Engine/Audio/channel.c.o(.data.g_voicePitchTableBase);
@@ -65178,7 +65175,6 @@ SECTIONS
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Audio/Channel/g_overlayssevenscalefactorwords_us.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
     }
 #endif

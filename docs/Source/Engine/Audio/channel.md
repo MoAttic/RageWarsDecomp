@@ -48,14 +48,6 @@ struct SoundEnvelopeControl
 
 No docblock yet.
 
-### struct VoiceScaleEntry
-
-```c
-struct VoiceScaleEntry
-```
-
-No docblock yet.
-
 ### struct AudioVolumeControl
 
 ```c

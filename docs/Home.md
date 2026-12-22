@@ -569,7 +569,7 @@
     - [T2SoundElement](Source/Engine/Audio/T2SoundElement.md): 0 types, 32 functions
     - [audioworld](Source/Engine/Audio/audioworld.md): 6 types, 73 functions
     - [audqueue](Source/Engine/Audio/audqueue.md): 0 types, 1 function
-    - [channel](Source/Engine/Audio/channel.md): 17 types, 60 functions
+    - [channel](Source/Engine/Audio/channel.md): 16 types, 60 functions
     - [decoder](Source/Engine/Audio/decoder.md): 1 type, 25 functions
     - [sequencer](Source/Engine/Audio/sequencer.md): 4 types, 13 functions
     - [soundinfo](Source/Engine/Audio/soundinfo.md): 0 types, 14 functions

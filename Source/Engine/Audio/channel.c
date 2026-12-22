@@ -129,7 +129,6 @@ typedef struct SoundEnvelopeControl {
 } SoundEnvelopeControl;
 
 
-typedef struct VoiceScaleEntry { f32 soundId, scale; } VoiceScaleEntry;
 
 static inline s32 lookupPanValue(s32 panAngle) {
     if ((f32)panAngle < 0.0f) return g_voiceAttenuationTable[-panAngle];
@@ -1886,8 +1885,16 @@ unsigned int g_audioPitchRatioCurveZeroWords[15] = {
 };
 #endif
 
-/* LOOKUPPANVALUE.CPP */
-#if defined(VERSION_US_REV1)
+/* The four bytes before the table belong to the previous record. */
+#if defined(VERSION_US)
+char g_voiceScalePrefix[4] = "UNRE";
+#elif defined(VERSION_EU)
+char g_voiceScalePrefix[4] = "IGIT";
+#elif defined(VERSION_EU_X)
+float g_voiceScalePrefix = 1.313823f;
+#elif defined(VERSION_DE)
+float g_voiceScalePrefix = 0.85f;
+#endif
 
 EngineVoiceScaleEntry g_soundVolumeScales[31] = {
     { 1.0f, 0.85f }, { 1.0f, 0.85f }, { 1.0f, 0.85f }, { 1.0f, 0.9f }, { 1.0f, 1.0f }, { 1.0f, 1.0f },
@@ -1897,7 +1904,6 @@ EngineVoiceScaleEntry g_soundVolumeScales[31] = {
     { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 1.0f },
     { 1.0f, 1.0f },
 };
-#endif
 
 /* Retained data for this translation unit. */
 #if !(defined(VERSION_US_REV1))
