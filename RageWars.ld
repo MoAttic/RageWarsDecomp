@@ -68156,8 +68156,8 @@ SECTIONS
         . = DEFINED(__align8_g_ribbonBlendResourceTable) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_ribbonBlendResourceTable);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_particleQuadDisplayListState) ? ALIGN(8) : .;
-        Source/Data/tsmos_setmodeoneflag.c.o(.data.g_particleQuadDisplayListState);
+        . = DEFINED(__align8_g_impactMarkFrameSlot) ? ALIGN(8) : .;
+        Source/Data/tsmos_setmodeoneflag.c.o(.data.g_impactMarkFrameSlot);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_FxDrawboundedparticlequadsBlock) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_FxDrawboundedparticlequadsBlock);

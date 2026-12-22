@@ -187,7 +187,6 @@ extern float g_unreferencedFloatTable_eu[];
 
 extern s32 alResamplePull_Address;
 
-extern char g_ribbonBlendResources[];
 
 
 extern char g_menuOptionBigHeadModeDisabledText[];
@@ -2057,6 +2056,7 @@ extern char g_profileMenuLabelWords[];
 
 extern float g_reverbUnityRatio;
 
+/* Fx_SpawnImpactMark reads the first word of g_impactMarkFrameSlot. */
 extern s32 g_particleQuadDisplayListState;
 
 

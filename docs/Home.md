@@ -503,7 +503,7 @@
   - [particle_quad_render_setup](Source/Data/particle_quad_render_setup.md): 2 types, 0 functions
   - [selection_message_stage](Source/Data/selection_message_stage.md): 1 type, 0 functions
   - [sky_postscaledscreenmessage_encoded_words](Source/Data/sky_postscaledscreenmessage_encoded_words.md): 1 type, 0 functions
-  - [tsmos_setmodeoneflag](Source/Data/tsmos_setmodeoneflag.md): 1 type, 0 functions
+  - [tsmos_setmodeoneflag](Source/Data/tsmos_setmodeoneflag.md): 2 types, 0 functions
   - Ai
     - [ai_tables](Source/Data/Ai/ai_tables.md): 3 types, 0 functions
   - Engine

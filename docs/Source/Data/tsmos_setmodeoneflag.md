@@ -16,6 +16,14 @@ struct PickupLifeDefinition
 
 No docblock yet.
 
+### struct ImpactMarkFrameSlot
+
+```c
+struct ImpactMarkFrameSlot
+```
+
+No docblock yet.
+
 ## Functions
 
 None.

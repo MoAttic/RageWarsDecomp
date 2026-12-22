@@ -104,4 +104,10 @@ int g_ribbonBlendResourceTable[6] = {
     (int)&g_ribbonBlendKeys[18],
 };
 
-int g_particleQuadDisplayListState = 0;
+/* The scalar g_particleQuadDisplayListState occupies the first word.
+ * The particle setup display list follows on an eight byte boundary. */
+struct ImpactMarkFrameSlot {
+    s32 attempted;
+} __attribute__((aligned(8)));
+
+struct ImpactMarkFrameSlot g_impactMarkFrameSlot = { 0 };
