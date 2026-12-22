@@ -6,6 +6,15 @@
 
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value);
 
+/**
+ * Replaces a widget with a numeric widget of kind 2917 that shows its value in a child text widget, within a minimum and maximum, optionally wrapping.
+ * @param sourceResourceId resource id of the widget replaced.
+ * @param childResourceId resource id of the child widget that shows the value.
+ * @param minimumValue lowest value.
+ * @param maximumValue highest value.
+ * @param wrapEnabled nonzero wraps at the ends.
+ * @return the new numeric widget.
+ */
 RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId, s32 childResourceId, s32 minimumValue, s32 maximumValue, s32 wrapEnabled) {
     RecordN64EngCreateNumericWidget *source;
     s32 context;
@@ -35,13 +44,21 @@ RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId
     return result;
 }
 
-/** Return the current value of a numeric widget. */
+/**
+ * Returns the current value of a numeric widget.
+ * @param object numeric widget.
+ * @return the value.
+ */
 int N64Eng_GetNumericWidgetValue(void *object) {
     RecordN64EngCreateNumericWidget *record = object;
     return record->value;
 }
 
-/* Format the stream count into its existing inline state buffer. */
+/**
+ * Stores a numeric widget's value and formats it into its text buffer.
+ * @param widget numeric widget.
+ * @param value value to store.
+ */
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value) {
     widget->value = value;
     XStdio_FormatBuffer(widget->valueText, g_numericWidgetValueFormat, value);

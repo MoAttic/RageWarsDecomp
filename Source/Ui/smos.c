@@ -1,5 +1,11 @@
 #include "Math/shared_widgetide.h"
 
+/**
+ * Calls the draw handler registered for a widget's kind.
+ * @param widget widget to draw.
+ * @param event draw context passed to the handler.
+ * @return 1 when a handler ran, otherwise 0.
+ */
 s32 Smos_InvokeWidgetCallback(struct Shared_WidgetIdE *widget, sm_dldc event) {
     WidgetCallback cb = Menu_FindKindDrawHandler(widget->id);
 
@@ -10,11 +16,18 @@ s32 Smos_InvokeWidgetCallback(struct Shared_WidgetIdE *widget, sm_dldc event) {
     return 0;
 }
 
+/**
+ * Sets the control repeat limit of the screen manager.
+ * @param threshold new limit.
+ */
 void Smos_SetAxisThreshold(int threshold) {
     g_screenManager->limit = threshold;
 }
 
-/** Return how many control repeats the screen manager allows. */
+/**
+ * Returns how many control repeats the screen manager allows.
+ * @return the repeat limit.
+ */
 s32 Smos_GetControlRepeatLimit(void) {
     return g_screenManager->limit;
 }

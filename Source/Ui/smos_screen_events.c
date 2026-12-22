@@ -1,6 +1,15 @@
 #include "Common/menu_screen_elements.h"
 #include "menu.h"
 
+/**
+ * Sends an event to the descendants of a screen tree node, left then right, and then to the node itself when it is a valid element, restoring the handled flag.
+ * @param node tree node to start from.
+ * @param event event code.
+ * @param source first event argument.
+ * @param control second event argument.
+ * @param extra third event argument.
+ * @param depth depth of the node in the tree.
+ */
 void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s32 source, s32 control, s32 extra,
                    s32 depth) {
     ScreenManager *context;
@@ -37,6 +46,10 @@ void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s3
     }
 }
 
+/**
+ * Returns the screen manager.
+ * @return the screen manager.
+ */
 void *Smos_GetScreenManager(void) {
     return g_screenManager;
 }
