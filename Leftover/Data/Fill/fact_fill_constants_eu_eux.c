@@ -3,12 +3,6 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 unsigned char g_actorApproachRadiusMargin[4] = { 0x42, 0x4C, 0xCC, 0xCC };
 #endif
-#if defined(VERSION_EU_X)
-unsigned char g_audioEnvelopeFallbackRate[4] = { 0x3F, 0x80, 0x00, 0x00 };
-#endif
-#if defined(VERSION_EU_X)
-unsigned char g_audioEnvelopeRateScale[4] = { 0x37, 0x80, 0x00, 0x00 };
-#endif
 #if defined(VERSION_EU)
 unsigned char g_audioEnvelopeSourceAssertText[4] = { 0x45, 0x58, 0x00, 0x00 };
 #endif

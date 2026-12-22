@@ -3,12 +3,6 @@
 #if defined(VERSION_DE) || defined(VERSION_US)
 unsigned char g_actorApproachRadiusMargin[4] = { 0x42, 0x4C, 0xCC, 0xCC };
 #endif
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-unsigned char g_audioEnvelopeFallbackRate[4] = { 0x3F, 0x80, 0x00, 0x00 };
-#endif
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-unsigned char g_audioEnvelopeRateScale[4] = { 0x37, 0x80, 0x00, 0x00 };
-#endif
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 unsigned char g_audioEnvelopeSourceAssertText[4] = { 0x45, 0x58, 0x00, 0x00 };
 #endif
@@ -146,20 +140,6 @@ unsigned char g_sinePolynomialCoefficients[8] = { 0x3F, 0xF0, 0x00, 0x00, 0x00, 
 #endif
 #if defined(VERSION_DE) || defined(VERSION_US)
 unsigned char g_frontendMenuModelFlag[4] = { 0x00, 0x00, 0x00, 0x01 };
-#endif
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-unsigned char g_audioFrexpUpperLimit[8] = { 0x3F, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
-#endif
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-unsigned char g_audioFrexpHalvingScale[8] = { 0x3F, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
-#endif
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-unsigned char g_audioFrexpLowerLimit[8] = { 0x3F, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
-#endif
-#if defined(VERSION_DE)
-unsigned char g_audioFrexpRestoreSignThreshold[16] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
 #endif
 #if defined(VERSION_DE)
 unsigned char k_hudSpriteHorizontalOffsetsTrailingFloatWords[12] = { 0x42, 0x94, 0x00, 0x00, 0x42, 0x94, 0x00, 0x00, 0xC2, 0xEC, 0x00, 0x00 };
