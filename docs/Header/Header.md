@@ -2790,6 +2790,23 @@ Page: [rom_callback_word](../Include/Data/rom_callback_word.md)
 
 - [rom_callback_word struct RomCallbackWord](../Include/Data/rom_callback_word.md#struct-romcallbackword): No docblock yet.
 
+## Include/Data/sn_link_records.h
+
+Page: [sn_link_records](../Include/Data/sn_link_records.md)
+
+- [sn_link_records struct SnLinkMark](../Include/Data/sn_link_records.md#struct-snlinkmark): No docblock yet.
+- [sn_link_records struct SnLinkDelta](../Include/Data/sn_link_records.md#struct-snlinkdelta): No docblock yet.
+- [sn_link_records struct SnLinkLine](../Include/Data/sn_link_records.md#struct-snlinkline): No docblock yet.
+- [sn_link_records struct SnLinkFileLine](../Include/Data/sn_link_records.md#struct-snlinkfileline): No docblock yet.
+- [sn_link_records struct SnLinkSection](../Include/Data/sn_link_records.md#struct-snlinksection): No docblock yet.
+- [sn_link_records struct SnLinkCode](../Include/Data/sn_link_records.md#struct-snlinkcode): No docblock yet.
+- [sn_link_records struct SnLinkRelocation](../Include/Data/sn_link_records.md#struct-snlinkrelocation): No docblock yet.
+- [sn_link_records struct SnLinkReference](../Include/Data/sn_link_records.md#struct-snlinkreference): No docblock yet.
+- [sn_link_records struct SnLinkConstant](../Include/Data/sn_link_records.md#struct-snlinkconstant): No docblock yet.
+- [sn_link_records struct SnLinkPatch](../Include/Data/sn_link_records.md#struct-snlinkpatch): No docblock yet.
+- [sn_link_records struct SnLinkSectionOffset](../Include/Data/sn_link_records.md#struct-snlinksectionoffset): No docblock yet.
+- [sn_link_records struct SnLinkSymbolOffset](../Include/Data/sn_link_records.md#struct-snlinksymboloffset): No docblock yet.
+
 ## Include/Data/totals_panels.h
 
 Page: [totals_panels](../Include/Data/totals_panels.md)
