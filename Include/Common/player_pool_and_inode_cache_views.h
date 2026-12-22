@@ -4,6 +4,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 #include "Pfs/INODE.H"
+#include "Ovlgame/ovlgame_initializeplayerpool.h"
 
 
 struct ControllerInitStatusBytes;
@@ -29,7 +30,6 @@ struct CPlayerPool_t {
 extern void __osContGetInitData_pfs(u8 *valid, struct ControllerInitStatusBytes *data);
 
 struct PlayerPoolModeStateView;
-typedef struct PlayerPoolModeStateView PlayerPoolModeStateView;
 
 
 struct __OSPackId;

@@ -5,6 +5,7 @@ struct MenuValueStepView {
     char pad0[0x20];
     int flags;
 };
+typedef struct MenuValueStepView MenuValueStepView;
 typedef struct MenuOption {
     u8 unobserved0[8];
     s32 flags;
@@ -24,6 +25,7 @@ struct TextLayerMetrics {
     int height;
     int rest[7];
 };
+typedef struct TextLayerMetrics TextLayerMetrics;
 struct ParamsPakAllocateMenu {
     char pad[0x14];
     s32 a;
@@ -63,6 +65,7 @@ struct MenuPreviewSelectionView {
     char reserved0C[0x14];
     struct MenuCharacterPreviewState *state;
 };
+typedef struct MenuPreviewSelectionView MenuPreviewSelectionView;
 struct MenuCallbackListOwner {
     char pad[4];
     struct PakMenuVirtualNode *head;
@@ -85,6 +88,7 @@ struct StyledMenuTextEntryView {
     char pad14[0x4];
     s32 y;
 };
+typedef struct StyledMenuTextEntryView StyledMenuTextEntryView;
 struct TextBoundsData {
     char pad0[0x29C];
     f32 width;
@@ -92,15 +96,18 @@ struct TextBoundsData {
     f32 x; /* 0x2A4 */
     f32 y; /* 0x2A8 */
 };
+typedef struct TextBoundsData TextBoundsData;
 struct TextBoundsFont {
     s32 kind;
     f32 width;
     f32 height;
     s32 rest[4];
 };
+typedef struct TextBoundsFont TextBoundsFont;
 struct TextBoundsBox {
     char pad0[0x24];
     s32 width;
     s32 height;
 };
+typedef struct TextBoundsBox TextBoundsBox;
 #endif

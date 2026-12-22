@@ -6,5 +6,6 @@ struct SequenceTicksPerQuarterView {
     char pad18[0x18];
     s16 ticksPerQuarter;
 };
+typedef struct SequenceTicksPerQuarterView SequenceTicksPerQuarterView;
 
 #endif

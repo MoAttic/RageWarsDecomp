@@ -6,6 +6,7 @@ struct AudioInstrumentPackView {
     unsigned char padding_0[11084];
     void *instrumentPack;
 };
+typedef struct AudioInstrumentPackView AudioInstrumentPackView;
 s32 Audio_PlayPositionedSoundWithScale(struct GameAudioContext *context, s32 track, CVector3 position, s32 spatialMode, s32 owner, f32 volumeScale);
 extern s32 Audio_GetVoiceMixValue(struct GameAudioContext *context);
 extern void Audio_SetVoiceMixValue(struct GameAudioContext *context, s32 mixValue);

@@ -4,6 +4,7 @@
 #include "Menu/built_menu.h"
 #include "Common/session_state.h"
 #include "Common/level_actor.h"
+#include "Menu/option_and_text_layer_views.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern const char g_playerMenuValueFormat[];
 #endif
@@ -19,7 +20,6 @@ typedef struct StyledMenuTextPanel StyledMenuTextPanel;
 struct TextLayerMetrics;
 
 struct TextLayerMetrics;
-typedef struct TextLayerMetrics TextLayerMetrics;
 
 struct MenuCharacterPreviewState;
 typedef struct MenuCharacterPreviewState MenuCharacterPreviewState;
@@ -124,14 +124,12 @@ struct PakMenuVirtualNode {
 };
 
 struct MenuPreviewSelectionView;
-typedef struct MenuPreviewSelectionView MenuPreviewSelectionView;
 
 
 struct PakMenuVirtualNode;
 struct MenuCallbackListOwner;
 
 struct StyledMenuTextEntryView;
-typedef struct StyledMenuTextEntryView StyledMenuTextEntryView;
 
 struct ObjectPakDrawMenuCharacter;
 

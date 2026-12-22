@@ -7,7 +7,6 @@
 #include "Common/resident_event_handler.h"
 #include "Common/menu_model_preview.h"
 struct Label;
-typedef struct Label Label;
 
 
 

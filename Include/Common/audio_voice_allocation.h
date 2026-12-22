@@ -2,6 +2,7 @@
 #define COMMON_AUDIO_VOICE_ALLOCATION_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
+#include "Audio/synth_player_and_voice_records.h"
 typedef void ( *SharedRecV4)(void *, signed int, void *);
 
 struct AudioPhysicalVoiceStealView;
@@ -33,7 +34,6 @@ typedef struct AudioPitchControlUpdate AudioPitchControlUpdate;
 typedef void ( *SharedRecV7)(void *, signed int, void *);
 
 struct AudioAllocatedPhysicalVoiceView;
-typedef struct AudioAllocatedPhysicalVoiceView AudioAllocatedPhysicalVoiceView;
 
 struct AudioVoiceAllocationUpdate;
 struct AudioVoiceAllocationUpdate {
@@ -103,5 +103,6 @@ struct Limit {
     char pad[0x16];
     s16 limit;
 };
+typedef struct Limit Limit;
 
 #endif

@@ -49,6 +49,7 @@ struct PlayerLoadoutInfo {
     char pad79[0x18];
     unsigned char locked;
 };
+typedef struct PlayerLoadoutInfo PlayerLoadoutInfo;
 struct PlayerLoadoutInfo;
 struct PlayerLoadoutSelectionView;
 

@@ -8,4 +8,5 @@ struct Shared_ReactionInteraction {
     s32 damageFlags;
     s32 shield;
 };
+typedef struct Shared_ReactionInteraction Shared_ReactionInteraction;
 #endif

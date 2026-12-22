@@ -20,5 +20,6 @@ struct ImageHeader {
     unsigned char format;
     char data[1];
 };
+typedef struct ImageHeader ImageHeader;
 
 #endif

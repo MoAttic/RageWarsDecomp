@@ -15,6 +15,7 @@ struct TriggerActorTransformView {
     unsigned char padding_70[144];
     s32 flags;
 };
+typedef struct TriggerActorTransformView TriggerActorTransformView;
 struct TriggerTargetTransformView {
     unsigned char padding_0[72];
     f32 capturedPositionX;
@@ -23,10 +24,12 @@ struct TriggerTargetTransformView {
     unsigned char padding_54[12];
     f32 capturedYaw;
 };
+typedef struct TriggerTargetTransformView TriggerTargetTransformView;
 struct TriggerActivationView {
     char pad0[0xE];
     char enabled;
 };
+typedef struct TriggerActivationView TriggerActivationView;
 typedef struct Vertex38 { s16 px, py, pz; u16 flags; s16 s, t; s8 x, y, z; u8 alpha; } Vertex38;
 typedef struct Vertices38 { s32 stride, count; Vertex38 vertices[1]; } Vertices38;
 typedef struct Light38 { u8 pad0[0x11]; s8 x,y,z; } Light38;

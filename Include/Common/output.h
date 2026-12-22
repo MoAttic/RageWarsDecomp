@@ -4,6 +4,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 #include "World/collision_records.h"
+#include "Sched/sky_postscreenmessage.h"
 struct CollisionSegmentLimit;
 struct CCollisionResults;
 typedef struct CCollisionResults CCollisionResults;
@@ -204,7 +205,6 @@ struct CollisionPolygonNormalView;
 typedef struct CollisionPolygonNormalView CollisionPolygonNormalView;
 
 struct Reusable;
-typedef struct Reusable Reusable;
 
 struct CollisionPolygonNormalView;
 struct CollisionPolygonNormalView {

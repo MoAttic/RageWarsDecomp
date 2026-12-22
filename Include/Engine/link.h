@@ -9,6 +9,7 @@
 #include "Common/world.h"
 #include "Common/listheader.h"
 #include "Engine/trigger_links.h"
+#include "Actors/vertex_light_and_actor_views.h"
 
 struct WorldTrigger;
 struct SceneLightVolume;
@@ -20,11 +21,8 @@ struct VertexColorMeshView {
 };
 typedef struct VertexColorMeshView VertexColorMeshView;
 struct TriggerActivationView;
-typedef struct TriggerActivationView TriggerActivationView;
 struct TriggerActorTransformView;
-typedef struct TriggerActorTransformView TriggerActorTransformView;
 struct TriggerTargetTransformView;
-typedef struct TriggerTargetTransformView TriggerTargetTransformView;
 
 extern s32 Link_SumWorldSectionCounts(void);
 

@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
+#include "Audio/audio_chooseweightedsoundvariant.h"
 
 struct ListNode;
 struct ListNode {
@@ -179,7 +180,6 @@ struct AudioInstanceLimitOwner {
 
 
 struct AudioInstrumentPackView;
-typedef struct AudioInstrumentPackView AudioInstrumentPackView;
 
 struct AudioSoundCell;
 

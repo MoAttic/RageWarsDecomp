@@ -75,7 +75,6 @@ struct Obj {
 };
 
 struct TurretRiderTargetView;
-typedef struct TurretRiderTargetView TurretRiderTargetView;
 
 struct TurretPlayerRelation;
 struct TurretPlayerRelation {
@@ -156,7 +155,6 @@ struct TurretAimOwnerView;
 typedef struct TurretAimOwnerView TurretAimOwnerView;
 
 struct Rider;
-typedef struct Rider Rider;
 
 extern void Libsn_InstallDebuggerExceptionHooks(void);
 extern int Libgultra_TrwGetSr(void);

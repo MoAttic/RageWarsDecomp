@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Common/results.h"
 #include "Common/sessionhandlerrow.h"
+#include "Common/audio_voice_allocation.h"
 struct EventCounterActorView;
 struct LevelActor;
 struct Player;
@@ -41,7 +42,6 @@ struct EventCounterActorView {
 };
 
 struct Limit;
-typedef struct Limit Limit;
 
 extern void Events_IgnoreEvent(int unusedActor, int unusedEvent, int unusedValue, int unusedContext, ...);
 

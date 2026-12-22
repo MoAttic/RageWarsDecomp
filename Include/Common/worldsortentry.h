@@ -15,6 +15,7 @@ struct Def {
     char pad8[0x20];
     s16 id;
 };
+typedef struct Def Def;
 struct Def;
 
 struct LevelActorArrayView;

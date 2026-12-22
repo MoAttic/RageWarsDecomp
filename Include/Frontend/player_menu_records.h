@@ -11,6 +11,7 @@ struct ControllerPortView {
     u8 pad0[4];
     s8 controllerPort;
 };
+typedef struct ControllerPortView ControllerPortView;
 
 struct ControllerInitStatusBytes {
     u16 id;
@@ -46,5 +47,6 @@ struct OwnerCMenuProfileUpdateProfileModeLabel {
     char pad[0x5D8];
     struct RecordCMenuProfileUpdateProfileModeLabel *record;
 };
+typedef struct OwnerCMenuProfileUpdateProfileModeLabel OwnerCMenuProfileUpdateProfileModeLabel;
 
 #endif

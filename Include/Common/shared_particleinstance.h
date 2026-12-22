@@ -25,6 +25,7 @@ struct EffectMotion {
     u16 acceleration; /* 0x10: encoded, Menu_ExpandFloatHighWord_RuntimeDeclarations */
     u16 speedLimit; /* 0x12: encoded, Menu_ExpandFloatHighWord_RuntimeDeclarations */
 };
+typedef struct EffectMotion EffectMotion;
 struct Shared_ParticleColors {
     u8 initialPrim[3];
     u8 initialEnv[3];
@@ -34,6 +35,7 @@ struct Shared_ParticleColors {
     s8 randomizeSaturation;
     s8 randomizeValue;
 };
+typedef struct Shared_ParticleColors Shared_ParticleColors;
 struct Shared_ParticleFade {
     s16 lifeBase;
     s16 lifeRange;
@@ -49,6 +51,7 @@ struct Shared_ParticleFade {
     s8 emitSpread;
     s8 modeSelector;
 };
+typedef struct Shared_ParticleFade Shared_ParticleFade;
 struct Shared_ParticleSineWave {
     CharacterScreenCell ranges[6];
     s8 fadeInFrames; /* 0x18: m_nSineWaveFadeIn */
@@ -90,11 +93,13 @@ struct Shared_ParticleDesc {
     struct Shared_ParticleColors *colors;
     struct Shared_ParticleFade *fade;
 };
+typedef struct Shared_ParticleDesc Shared_ParticleDesc;
 struct EffectBlock {
     s32 reservedWord;
     s32 count;
     struct Shared_ParticleDesc entries[1];
 };
+typedef struct EffectBlock EffectBlock;
 
 
 struct Shared_ParticleInstance;
@@ -302,6 +307,7 @@ struct EffectSystem {
     s32 resource;
     struct Shared_Particle *last;
 };
+typedef struct EffectSystem EffectSystem;
 
 
 /* Shared_Particle flags (CParticle_t m_dwFlags). */

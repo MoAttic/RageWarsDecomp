@@ -5,6 +5,7 @@
 #include "Common/aiprofile.h"
 #include "Common/vector4f.h"
 #include "Common/resident_event_handler.h"
+#include "Ai/player_updateplayercamera.h"
 struct ThrowActor;
 struct ThrowDefinition;
 struct LinkedWorldFlagsView;
@@ -330,7 +331,6 @@ struct PlayerViewSavedBytes {
 };
 
 struct Desc;
-typedef struct Desc Desc;
 
 
 

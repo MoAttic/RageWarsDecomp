@@ -121,6 +121,7 @@ struct ProfileModeSelectionPlayer {
     u8 pad0[0x5D8];
     struct ProfileOptions *characterKindView;
 };
+typedef struct ProfileModeSelectionPlayer ProfileModeSelectionPlayer;
 struct ProfileModeSelectionPlayer;
 struct ProfileModeMenuContext;
 struct ProfileModeMenuContext {

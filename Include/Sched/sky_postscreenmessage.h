@@ -37,6 +37,7 @@ struct Reusable {
     char padB8[0xC];
     s32 reservedWord6;
 };
+typedef struct Reusable Reusable;
 struct BlockVirtualFreeVirtualRegion {
     s16 type;
     s16 pad;

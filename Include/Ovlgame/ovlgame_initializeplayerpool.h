@@ -7,6 +7,7 @@ struct PlayerPoolModeStateView {
     char pad74[0x84 - 0x74 - sizeof(s32)];
     s32 ctfMode;
 };
+typedef struct PlayerPoolModeStateView PlayerPoolModeStateView;
 struct PlayerSpawnActivationActor {
     char pad[0x2E8];
     char firstEffect[368]; /* 0x2E8 */

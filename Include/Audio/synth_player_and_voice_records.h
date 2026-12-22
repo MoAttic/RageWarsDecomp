@@ -30,5 +30,6 @@ struct AudioAllocatedPhysicalVoiceView {
     char pad10[0xD8 - 0x10];
     s32 offset;
 };
+typedef struct AudioAllocatedPhysicalVoiceView AudioAllocatedPhysicalVoiceView;
 
 #endif

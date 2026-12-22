@@ -8,6 +8,7 @@ struct Desc {
     char pad[0x108];
     s32 caps[4];
 };
+typedef struct Desc Desc;
 
 #include "types.h"
 struct PlayerGroundContactView;

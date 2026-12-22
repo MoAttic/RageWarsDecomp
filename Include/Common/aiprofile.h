@@ -2,6 +2,7 @@
 #define COMMON_AIPROFILE_H
 #include "Ai/ai_shared_symbols.h"
 #include "types.h"
+#include "Menu/option_and_text_layer_views.h"
 struct AiProfile;
 struct GameplayCamera;
 #include <platform_sdk.h>
@@ -479,7 +480,6 @@ struct ResourceKeyView {
 extern int g_characterModelIds[];
 
 struct MenuValueStepView;
-typedef struct MenuValueStepView MenuValueStepView;
 
 struct PlayerProfileStatusView;
 typedef struct PlayerProfileStatusView PlayerProfileStatusView;

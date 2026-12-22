@@ -2,6 +2,7 @@
 #define COMMON_PLAYER_ITEM_INVENTORY_H
 #include "types.h"
 #include "Common/aiprofile.h"
+#include "Frontend/player_menu_records.h"
 
 
 struct PlayerItemInventoryView;
@@ -42,7 +43,6 @@ typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 struct PlayerFrontendCountOpenPlayerSlots;
 
 struct ControllerPortView;
-typedef struct ControllerPortView ControllerPortView;
 
 struct ControllerPakDialogContext;
 

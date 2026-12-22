@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/vector.h"
+#include "Render/shared_reactioninteraction.h"
 
 struct Shared_ReactionActor;
 struct Shared_ReactionInteraction;
@@ -15,7 +16,6 @@ struct Shield;
 typedef struct Shared_ReactionActor Shared_ReactionActor;
 typedef struct Shared_ReactionPlayer Shared_ReactionPlayer;
 typedef struct Shared_ReactionFlags Shared_ReactionFlags;
-typedef struct Shared_ReactionInteraction Shared_ReactionInteraction;
 typedef struct Shared_ReactionObjectKind Shared_ReactionObjectKind;
 typedef struct Shared_ReactionSource Shared_ReactionSource;
 typedef struct Shared_ReactionAttribution Shared_ReactionAttribution;

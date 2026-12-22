@@ -2,6 +2,7 @@
 #define COMMON_PLAYER_MESSAGE_MENU_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Menu/pak_profile_prompt_views.h"
 extern s32 g_pakScanActive;
 
 extern char g_pakNoteDeleteSucceededDialogResource[];
@@ -10,7 +11,6 @@ extern char *g_pakRankScoreTitles[12];
 
 
 struct PakPromptContext;
-typedef struct PakPromptContext PakPromptContext;
 
 
 extern s32 g_pakProfileLoadActive;
@@ -21,6 +21,7 @@ struct Messages {
     char pad0[0x554];
     char text[1];
 };
+typedef struct Messages Messages;
 struct Messages;
 struct PlayerMessageMenuView;
 struct PlayerMessageMenuView {
@@ -44,7 +45,6 @@ struct PlayerMessageMenuView;
 struct PakPromptContext;
 
 struct PakNoteTextEntry;
-typedef struct PakNoteTextEntry PakNoteTextEntry;
 
 struct PakNoteBrowserContext;
 
@@ -63,7 +63,6 @@ struct PakPromptContext;
 extern s32 g_pakProfileLoadMode_de;
 
 struct PakNoteBrowserContext;
-typedef struct PakNoteBrowserContext PakNoteBrowserContext;
 
 
 extern int g_pakAlternatePromptEnabled;
@@ -85,7 +84,6 @@ extern char g_pakNoteDeleteFailedDialogResource[];
 extern s32 g_introSelectedItem;
 
 struct PlayerPakTimerView;
-typedef struct PlayerPakTimerView PlayerPakTimerView;
 
 
 struct PlayerPakTimerView;

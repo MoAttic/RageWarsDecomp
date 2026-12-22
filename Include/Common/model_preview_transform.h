@@ -25,5 +25,6 @@ struct PreviewRotationView {
     char pad0[0x1C];
     Triple rotation;
 };
+typedef struct PreviewRotationView PreviewRotationView;
 typedef struct StateFrontendInitModelPreviewTransform StateFrontendInitModelPreviewTransform;
 #endif

@@ -37,7 +37,6 @@ typedef struct HudStatusShared_MatchRules HudStatusShared_MatchRules;
 typedef struct ListScreenRecord ListScreenRecord;
 typedef struct GlyphBuffer GlyphBuffer;
 typedef struct TextSpriteGlyphKey TextSpriteGlyphKey;
-typedef struct PreviewRotationView PreviewRotationView;
 typedef struct FrontendArchiveHandleView FrontendArchiveHandleView;
 typedef struct Header Header;
 typedef struct HudStatusShared_Settings HudStatusShared_Settings;
@@ -151,6 +150,7 @@ struct Label {
     char pad0[0x38];
     char *text;
 };
+typedef struct Label Label;
 
 struct RecordFrontendSetPreviewModel {
     s32 count;

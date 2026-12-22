@@ -1529,6 +1529,7 @@ struct TurretRiderTargetView {
         };
     };
 };
+typedef struct TurretRiderTargetView TurretRiderTargetView;
 
 struct WeaponFireState;
 struct WeaponFireState {

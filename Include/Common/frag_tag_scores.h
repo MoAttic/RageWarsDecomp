@@ -118,7 +118,6 @@ struct TransientDamagePlayerView {
 };
 
 struct Held;
-typedef struct Held Held;
 
 struct Rules;
 

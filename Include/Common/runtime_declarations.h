@@ -3,6 +3,14 @@
 #ifndef COMMON_RUNTIME_DECLARATIONS_H
 #define COMMON_RUNTIME_DECLARATIONS_H
 #include "platform_sdk.h"
+#include "Menu/pak_profile_prompt_views.h"
+#include "Texture/archive_image_records.h"
+#include "Menu/bound.h"
+#include "Common/player_message_menu.h"
+#include "Frontend/player_menu_records.h"
+#include "Menu/playersettings.h"
+#include "Render/material_color_and_fog_views.h"
+#include "Menu/option_and_text_layer_views.h"
 extern OSDevMgr __osPiDevMgr;
 #include "Engine/folded_constants.h"
 #include "Common/small_records.h"
@@ -2509,13 +2517,11 @@ typedef struct SoundDescriptor SoundDescriptor;
 
 
 struct Def;
-typedef struct Def Def;
 
 struct Dest;
 typedef struct Dest Dest;
 
 struct Digits;
-typedef struct Digits Digits;
 
 
 
@@ -2533,18 +2539,15 @@ typedef struct Digits Digits;
 
 
 struct EffectBlock;
-typedef struct EffectBlock EffectBlock;
 
 
 
 
 struct EffectMotion;
-typedef struct EffectMotion EffectMotion;
 
 
 
 struct EffectSystem;
-typedef struct EffectSystem EffectSystem;
 
 struct EffectTarget;
 typedef struct EffectTarget EffectTarget;
@@ -2553,7 +2556,6 @@ struct EffectEventsSpawnAttachedEffect;
 typedef struct EffectEventsSpawnAttachedEffect EffectEventsSpawnAttachedEffect;
 
 struct Shared_ParticleDesc;
-typedef struct Shared_ParticleDesc Shared_ParticleDesc;
 struct Shared_Particle;
 
 struct Ent;
@@ -2620,7 +2622,6 @@ struct HudCue;
 typedef struct HudCue HudCue;
 
 struct PlayerLoadoutInfo;
-typedef struct PlayerLoadoutInfo PlayerLoadoutInfo;
 
 struct Init;
 typedef struct Init Init;
@@ -2635,7 +2636,6 @@ typedef struct Init Init;
 
 
 struct MenuBindingItemView;
-typedef struct MenuBindingItemView MenuBindingItemView;
 
 
 
@@ -2760,7 +2760,6 @@ typedef struct PickupGoalAvailabilityNode PickupGoalAvailabilityNode;
 
 
 struct ObjectItemsDrawActorWithRedMenuEffect;
-typedef struct ObjectItemsDrawActorWithRedMenuEffect ObjectItemsDrawActorWithRedMenuEffect;
 
 struct OptionsOpenItem;
 typedef struct OptionsOpenItem OptionsOpenItem;
@@ -2985,19 +2984,16 @@ typedef struct TargetSelectionObj TargetSelectionObj;
 
 
 struct TextBoundsData;
-typedef struct TextBoundsData TextBoundsData;
 
 struct TextBoundsDescriptor;
 typedef struct TextBoundsDescriptor TextBoundsDescriptor;
 
 struct TextBoundsFont;
-typedef struct TextBoundsFont TextBoundsFont;
 
 struct CItemInfo_t;
 typedef struct CItemInfo_t CItemInfo;
 
 struct TextBoundsBox;
-typedef struct TextBoundsBox TextBoundsBox;
 
 
 
@@ -3091,7 +3087,6 @@ typedef union fu fu;
 
 
 struct QueuedModelInstance;
-typedef struct QueuedModelInstance QueuedModelInstance;
 
 
 
@@ -4172,11 +4167,8 @@ typedef struct ActorPakEnterPlayerOptions ActorPakEnterPlayerOptions;
 struct Behaviour;
 typedef struct Behaviour Behaviour;
 struct Body;
-typedef struct Body Body;
 struct Controller;
-typedef struct Controller Controller;
 struct Ctrl;
-typedef struct Ctrl Ctrl;
 struct Descriptor;
 typedef struct Descriptor Descriptor;
 struct ActorActionDescriptor;
@@ -4188,7 +4180,6 @@ typedef struct Flagged Flagged;
 struct Font;
 typedef struct Font Font;
 struct ImageHeader;
-typedef struct ImageHeader ImageHeader;
 struct Inner;
 typedef struct Inner Inner;
 struct Instance;
@@ -4199,17 +4190,13 @@ struct CROMLevel_t;
 struct LinkTable;
 typedef struct LinkTable LinkTable;
 struct Messages;
-typedef struct Messages Messages;
 struct Mode;
-typedef struct Mode Mode;
 struct ObjMenuUpdatePakActionMenu;
 typedef struct ObjMenuUpdatePakActionMenu ObjMenuUpdatePakActionMenu;
 struct ProfileModeSelectionPlayer;
-typedef struct ProfileModeSelectionPlayer ProfileModeSelectionPlayer;
 struct OwnerPakBeginProfileLoad;
 typedef struct OwnerPakBeginProfileLoad OwnerPakBeginProfileLoad;
 struct OwnerCMenuProfileUpdateProfileModeLabel;
-typedef struct OwnerCMenuProfileUpdateProfileModeLabel OwnerCMenuProfileUpdateProfileModeLabel;
 struct PlayerProfileView;
 typedef struct PlayerProfileView PlayerProfileView;
 struct AudioScene;
@@ -4219,14 +4206,11 @@ typedef struct ScoreTable ScoreTable;
 struct Scores;
 typedef struct Scores Scores;
 struct Shared_ParticleColors;
-typedef struct Shared_ParticleColors Shared_ParticleColors;
 struct Shared_ParticleDesc;
 struct Shared_ParticleFade;
-typedef struct Shared_ParticleFade Shared_ParticleFade;
 struct SourceWeaponApplyScaledSideYaw;
 typedef struct SourceWeaponApplyScaledSideYaw SourceWeaponApplyScaledSideYaw;
 struct StateInfo;
-typedef struct StateInfo StateInfo;
 struct TablePakUpdateDialogList;
 typedef struct TablePakUpdateDialogList TablePakUpdateDialogList;
 struct CROMSwoosh_t;

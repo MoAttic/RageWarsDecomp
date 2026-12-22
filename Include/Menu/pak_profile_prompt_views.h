@@ -13,20 +13,24 @@ struct PakPromptContext {
     struct PakMenuSlot *slot;
     char *prompt;
 };
+typedef struct PakPromptContext PakPromptContext;
 struct PakNoteBrowserContext {
     char pad0[0x1C];
     struct SharedPlayer *player;
     struct PakMenuSlot *slot;
 };
+typedef struct PakNoteBrowserContext PakNoteBrowserContext;
 struct PlayerPakTimerView {
     unsigned char padding_0[1548];
     s32 trailerValue;
 };
+typedef struct PlayerPakTimerView PlayerPakTimerView;
 struct PakNoteTextEntry {
     s32 id;
     char pad4[0x10];
     u8 **text;
 };
+typedef struct PakNoteTextEntry PakNoteTextEntry;
 struct MenuPakBeginProfileLoad {
     s16 state;
     char pad2[0xA];
@@ -47,4 +51,5 @@ struct MenuPakConfirmProfileOrDeleteNote {
 struct Digits {
     char c[4];
 };
+typedef struct Digits Digits;
 #endif

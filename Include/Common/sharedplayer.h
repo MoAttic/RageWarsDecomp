@@ -46,6 +46,7 @@ struct Held {
     char pad104[0x122C - 0x104];
     s32 options;
 };
+typedef struct Held Held;
 
 struct Model;
 struct Model {
@@ -82,6 +83,7 @@ struct Rider {
     char padAC[0x7C];
     f32 change;
 };
+typedef struct Rider Rider;
 
 struct Shared_Effect;
 typedef struct Shared_Effect Shared_Effect;
@@ -248,6 +250,7 @@ struct Body {
     u8 pad[0x24];
     f32 speed;
 };
+typedef struct Body Body;
 struct Controller;
 
 struct Controller {
@@ -262,11 +265,13 @@ struct Controller {
     u8 pad78C[8];
     struct LevelActor *owner;
 };
+typedef struct Controller Controller;
 struct Ctrl;
 struct Ctrl {
     u8 pad[0x8F];
     u8 flag;
 };
+typedef struct Ctrl Ctrl;
 struct RibbonSegment;
 
 /* Action-resource physics is independent of allocated ribbon segments. */
@@ -280,6 +285,7 @@ struct Mode {
     struct PlayerActionPhysics *physics;
     char padC[12];
 };
+typedef struct Mode Mode;
 struct StateInfo;
 struct StateInfo {
     void (*enter)(void *, void *);
@@ -289,6 +295,7 @@ struct StateInfo {
     s32 parameter;
     s32 pad14;
 };
+typedef struct StateInfo StateInfo;
 struct Body;
 struct Character {
     char pad0[0x108];
