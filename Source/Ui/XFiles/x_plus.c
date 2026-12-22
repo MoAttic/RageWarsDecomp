@@ -500,7 +500,7 @@ s32 XPlus_StringLength(const char *string) {
     const u8 *cursor;
     u8 c;
 
-    cursor = (const u8 *)string + 1;
+    cursor = (const u8 *)&string[1];
     if (*(const u8 *)string != 0) {
         do {
             c = *cursor;

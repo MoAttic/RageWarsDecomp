@@ -605,9 +605,9 @@ void Node_LoadLanguageStrings(s32 languageIndex) {
     g_frontendResourceState.StringTable = Cache_AllocateMemory(stringCount << 2);
     g_frontendResourceState.StringTable[0] = g_frontendResourceState.StringBuffer;
     stringIndex = 1;
-    for (character = (u8 *)g_frontendResourceState.StringBuffer + 1; character < (u8 *)g_frontendResourceState.StringBuffer + bufferSize && stringIndex < stringCount; character++) {
+    for (character = (u8 *)&g_frontendResourceState.StringBuffer[1]; character < (u8 *)&g_frontendResourceState.StringBuffer[bufferSize] && stringIndex < stringCount; character++) {
         if (*character == 0) {
-            g_frontendResourceState.StringTable[stringIndex] = (char *)character + 1;
+            g_frontendResourceState.StringTable[stringIndex] = (char *)(character + 1);
             stringIndex++;
         }
     }

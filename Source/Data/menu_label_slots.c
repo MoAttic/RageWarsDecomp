@@ -7,8 +7,8 @@
 #if defined(VERSION_US_REV1)
 #include "Constants/k_menulabeltextpointers.h"
 void *k_menuLabelTextDirectory[6] = {
-    g_SkyPostscaledscreenmessageEncodedBytes, k_menuLabelTextPointers, (void *)((char *)k_menuLabelTextPointers + 16), (void *)((char *)k_menuLabelTextPointers + 20),
-    (void *)((char *)k_menuLabelTextPointers + 24), (void *)((char *)k_menuLabelTextPointers + 32),
+    g_SkyPostscaledscreenmessageEncodedBytes, k_menuLabelTextPointers, &k_menuLabelTextPointers[4], &k_menuLabelTextPointers[5],
+    &k_menuLabelTextPointers[6], &k_menuLabelTextPointers[8],
 };
 #endif
 
