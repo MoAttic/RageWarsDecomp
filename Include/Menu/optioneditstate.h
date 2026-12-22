@@ -4,9 +4,9 @@
 #include "types.h"
 #include "Common/textlayermetrics.h"
 #include "Common/sharedplayer.h"
-#include "Volume/g_pakformatspacedint2digits.h"
-#include "Volume/g_pakformatspacedint3digits.h"
-#include "Volume/pak_formatmusicpreview_data.h"
+extern const char g_volumePositiveStepPaddedFormat[];
+extern const char g_volumeNegativeStepPaddedFormat[];
+extern const char g_musicPreviewValueFormat_de[];
 
 struct Shared_Effect;
 struct OptionsPakAdjustPackedButtonOption;

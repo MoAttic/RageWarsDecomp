@@ -70,7 +70,12 @@ struct ParticleKindEntrySets;
 #include "Common/shared_particleinstance.h"
 #include "Common/gameplay_camera.h"
 #include "types.h"
-#include "Common/assert.h"
+/* The engine's ASSERT(expr). In the developers' debug build it tested expr and, on failure, stopped with
+ * "ASSERTION FAILED!!", the source file, the line and the expression text (the eu and eu-x ROMs still carry that
+ * build's read-only data: the message, the ZLR/BLR/ALR prompt, the C:/Projects/DM/n64/Source/Engine/... file names
+ * and hundreds of expression strings such as "DistFromCamera >= 0.0f"). The release build, which every shipped ROM
+ * is, compiles it out: no release function calls the failure handler, and expr is not evaluated. */
+#define ASSERT(expr) ((void)0)
 #include "Common/math_helpers.h"
 #include "Common/packed_callback_symbols.h"
 
@@ -262,5 +267,4 @@ typedef struct ParticleContactState {
     CVector3 normal;
 } ParticleContactState;
 extern struct ParticleContactState g_particleContactState;
-
 #endif

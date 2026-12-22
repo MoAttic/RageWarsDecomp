@@ -27,7 +27,7 @@
 #include "Engine/defs.h"
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Render/weapon_initializechargeandstartupcues_data.h"
-#include "engine.h"
+#include "Engine/mattable.h"
 #if defined(VERSION_EU)
 #endif
 #if defined(VERSION_EU)

@@ -7,7 +7,9 @@
 #include "Ai/player_updateplayercamera_symbols.h"
 #include "Engine/control.h"
 #include "Data/Overlays/Menu/linktables_addresses.h"
-#include "itemmenu_symbols.h"
+#include "Data/Overlays/Debug/constants_addresses.h"
+#include "types.h"
+extern char g_sceneCollisionStorage;
 #include "Engine/scene.h"
 #include "Engine/volume.h"
 #include "Ai/ai_shared_symbols.h"

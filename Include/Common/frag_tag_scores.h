@@ -24,7 +24,7 @@ extern float g_playerTargetFacingBodyYawPeriod;
 struct Rules;
 #include "Game/player_rules.h"
 #include "Ai/Player/playerai_entermovingsequencestate_data.h"
-#include "Playerai/g_playerstext.h"
+extern const char s_playersText[];
 #include "Engine/Cache/mutex.h"
 
 struct Scores;

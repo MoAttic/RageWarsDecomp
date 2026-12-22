@@ -2,7 +2,7 @@
 #define COMMON_PAK_ENTER_PLAYER_OPTIONS_H
 #include "types.h"
 #include "Common/aiprofile.h"
-#include "Setup/setup_name_cursor_constant_words.h"
+extern const float g_multiplayerNameEntryTimingLimits;
 
 
 struct NameSpinnerMenu;

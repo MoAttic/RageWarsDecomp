@@ -2,7 +2,7 @@
 #include "System/sound_context_music_and_voice_control.h"
 #include "../../../Sdk/Include/Audio/sprintf.H"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
-#include "Engine/voice.h"
+#include "Ai/player.h"
 #include "Menu/player_status_text.h"
 #include "Menu/bound.h"
 #include "Render/material_color_and_fog_views.h"

@@ -7,6 +7,9 @@ struct Context;
 
 extern void Player_SetPlayerResetPosition(void *actorObject, CVector3 *newResetPosition);
 extern void Playerai_ResetPlayerControllers(struct Context *);
+#include "Engine/Audio/voice.h"
+#include "types.h"
+extern void SoundVoicePool_Resume(struct SoundVoicePool *);
 #endif
 
 extern void Playerai_UpdateRoundEndWait(struct Player *player);

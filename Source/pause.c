@@ -2,7 +2,7 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Common/game_session.h"
 #include "Scene/cache_allocateresourceat.h"
-#include "pause_symbols.h"
+#include "pause.h"
 
 /* Calls InitFrontendMenus and then SmXlate_SwitchScreen with 1. */
 void Frontend_OpenGameplayFrontend(void) {

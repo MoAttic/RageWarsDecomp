@@ -296,4 +296,8 @@ extern unsigned char g_cResource_UnpackRequestEntry[];
 struct SceneActorCategoryListsView; struct ObjectSceneRegisterActorInSceneLists;
 struct WorldTrigger;
 extern s32 Scene_QueueTriggerTimer(struct Shared_World *world, struct WorldTrigger *trigger);
+extern const char g_gridBoundsAndSectionsIndexText[];
+extern const unsigned char s_skyLayersText[];
+extern const unsigned char s_visibilityText[];
+extern const char g_loadSavePersistentData[];
 #endif

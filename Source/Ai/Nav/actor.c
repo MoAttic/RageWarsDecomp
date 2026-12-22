@@ -1,5 +1,5 @@
 #include "Ai/source.h"
-#include "Ai/actor_setup_versions.h"
+#include "Actor/actor.h"
 extern u8 ACTOR_TABLE_B[];
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/gregion.h"

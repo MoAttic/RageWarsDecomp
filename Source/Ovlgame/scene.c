@@ -21,7 +21,7 @@
 #include "Gobjinst/gobjinst_findnearestbonebounds.h"
 #include "Menu/Items/Scene/ovlscene_findplacedobjectsbykey.h"
 #include "Menu/Items/Scene/scene_buildplacedactors.h"
-#include "Ovlscene/ovlscene.h"
+#include "Engine/scene.h"
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Simpinst/simpinst_drawgroundshadow.h"
 #include "Engine/defs.h"

@@ -10,4 +10,6 @@ s32 Frontend_InitModelPreviewTransform(struct StateFrontendInitModelPreviewTrans
 #include "Common/virtual_pager.h"
 #include "Common/sharedplayer.h"
 struct MenuModelItem;
+#include "types.h"
+int N64Eng_GetFrameCounter(void);
 #endif

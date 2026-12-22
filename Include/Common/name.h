@@ -6,7 +6,16 @@
 #include "Common/sharedplayer.h"
 #include "Achieve/weapon_unlock_records.h"
 #include "Common/runtime_declarations.h"
-#include "Common/menu_abbdc_versions.h"
+#include "Common/packed_callback_symbols.h"
+/* PAL menu text tables select the current language; constant and table bases follow each cartridge. */
+#if defined(VERSION_EU)
+#elif defined(VERSION_EU_X)
+#endif
+#if defined(VERSION_EU) || defined(VERSION_EU_X)
+#define MENU_LANGUAGE g_languageIndex
+#else
+#define MENU_LANGUAGE 0
+#endif
 
 struct MenuWidget;
 struct ResourceSmpFlickerCreateFlickerWidget;

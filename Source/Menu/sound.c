@@ -5,7 +5,7 @@
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Menu/menu_advancefademeter.h"
-#include "Menu/menu_dispatchsoundoptionsevent.h"
+#include "Sound/sound.h"
 #include "Menu/Sound/menu_applysoundsliders_symbols.h"
 #include "Common/player_join_requests.h"
 #include "Menu/Sound/menu_dispatchsoundsliderevent_symbols.h"

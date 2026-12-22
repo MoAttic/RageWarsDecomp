@@ -24,7 +24,6 @@
 #include "Weaponshake/weaponshake.h"
 #include "Geometry/geometry_drawblendparts.h"
 #include "Pak/menu_createmenufromparameters.h"
-#include "Setn64/setn64_updatefadetransition.h"
 #include "Fx/fx_drawboundedparticlequads.h"
 #include "Gsky/gsky_getfloorsurfaceshake.h"
 

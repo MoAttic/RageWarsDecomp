@@ -49,7 +49,6 @@
 #include "Libultra/libultra_exchangedebuglinkwords.H"
 #include "Engine/Unicol/collide.h"
 #include "Engine/defs.h"
-#include "ovlgame.h"
 #include "Common/pakqueuestate.h"
 #include "Camera/ccinema_updatesequence.h"
 #include "Scene/cache_allocateresourceat.h"

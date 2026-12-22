@@ -12,4 +12,6 @@ extern s32 g_audioWorkerThreadPriority;
 extern s32 g_audioFxConfigParams;
 
 extern float g_playerSequenceWaitLimit;
+#include "Common/menuselectionmessage.h"
+extern s32 Menu_DispatchSoundOptionsEvent(void *actor, s32 event, s32 itemId, s32 value, s32 context);
 #endif
