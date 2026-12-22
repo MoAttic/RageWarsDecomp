@@ -92375,76 +92375,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AAA0 0x0045CAA0 (INFO) : AT(0x14AAA0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155AA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155AA0);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_xmathFloats_eu_155AB0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155AB0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_xmathTextRange_eu_155B08) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextRange_eu_155B08);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_xmathTextX0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextX0);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xmathTextX02) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextX02);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_xmathFloats_eu_155B24) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155B24);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_xmathTextRotations) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextRotations);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xmathFloats_eu_155B34) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155B34);
-        . = MAX(., 0x130);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155BD0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155BD0);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_xmathFloats_eu_155BD8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155BD8);
-        . = MAX(., 0x178);
-        . = DEFINED(__align8_g_xmathTextSC) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextSC);
-        . = MAX(., 0x180);
-        . = DEFINED(__align8_g_xmathFloats_eu_155C20) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155C20);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155C98) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155C98);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CA0);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CB8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CB8);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CC0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CC0);
-        . = MAX(., 0x228);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CC8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CC8);
-        . = MAX(., 0x230);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CD0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CD0);
-        . = MAX(., 0x238);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CD8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CD8);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CE0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CE0);
-        . = MAX(., 0x248);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CE8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CE8);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CF0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CF0);
+        Source/Ui/XFiles/early_angles.c.o(.rodata.g_earlyAngleMath .rdata.g_earlyAngleMath);
     }
     .debug_symbols_and_assets_earlier_14AAA0.bss ADDR(.debug_symbols_and_assets_earlier_14AAA0) + SIZEOF(.debug_symbols_and_assets_earlier_14AAA0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_angles.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92496,67 +92431,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AD84 0x0045CD84 (INFO) : AT(0x14AD84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathFloats_eu_155D84) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155D84);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_xmathTextNverts_eu_155D94) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNverts_eu_155D94);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_xmathTextDestSrc_eu_155DA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestSrc_eu_155DA0);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DAC) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DAC);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_xmathTextCvV0V1) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextCvV0V1);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DC0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DC0);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_xmathTextNdest) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNdest);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DD4) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DD4);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_xmathTextRotation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextRotation);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xmathFloats_eu_155E00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155E00);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xmathTextMVaVbVc) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextMVaVbVc);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xmathTextDestRotation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestRotation);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155E2C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155E2C);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_xmathTextTranslation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextTranslation);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_xmathTextLeft) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextLeft);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_xmathTextRight) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextRight);
-        . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_xmathTextScale) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextScale);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_xmathTextDestScaleRotationTranslation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestScaleRotationTranslation);
-        . = MAX(., 0x124);
-        . = DEFINED(__align8_g_xmathTextNormal) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNormal);
+        Source/Ui/XFiles/early_angles.c.o(.rodata.g_earlyPolygonChecks .rdata.g_earlyPolygonChecks);
     }
     .debug_symbols_and_assets_earlier_14AD84.bss ADDR(.debug_symbols_and_assets_earlier_14AD84) + SIZEOF(.debug_symbols_and_assets_earlier_14AD84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_angles.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99209,76 +99088,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155AA0 0x0045CAA0 (INFO) : AT(0x155AA0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155AA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155AA0);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_xmathFloats_eu_155AB0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155AB0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_xmathTextRange_eu_155B08) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextRange_eu_155B08);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_xmathTextX0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextX0);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xmathTextX02) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextX02);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_xmathFloats_eu_155B24) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155B24);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_xmathTextRotations) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextRotations);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xmathFloats_eu_155B34) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155B34);
-        . = MAX(., 0x130);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155BD0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155BD0);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_xmathFloats_eu_155BD8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155BD8);
-        . = MAX(., 0x178);
-        . = DEFINED(__align8_g_xmathTextSC) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathTextSC);
-        . = MAX(., 0x180);
-        . = DEFINED(__align8_g_xmathFloats_eu_155C20) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155C20);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155C98) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155C98);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CA0);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CB8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CB8);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CC0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CC0);
-        . = MAX(., 0x228);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CC8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CC8);
-        . = MAX(., 0x230);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CD0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CD0);
-        . = MAX(., 0x238);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CD8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CD8);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CE0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CE0);
-        . = MAX(., 0x248);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155CE8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathDoubles_eu_155CE8);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_xmathFloats_eu_155CF0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.data.g_xmathFloats_eu_155CF0);
+        Source/Ui/XFiles/early_angles.c.o(.rodata.g_earlyAngleMath .rdata.g_earlyAngleMath);
     }
     .debug_symbols_earlier_155AA0.bss ADDR(.debug_symbols_earlier_155AA0) + SIZEOF(.debug_symbols_earlier_155AA0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_epsilon_constants.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_angles.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99348,67 +99162,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155D84 0x0045CD84 (INFO) : AT(0x155D84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathFloats_eu_155D84) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155D84);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_xmathTextNverts_eu_155D94) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNverts_eu_155D94);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_xmathTextDestSrc_eu_155DA0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestSrc_eu_155DA0);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DAC) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DAC);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_xmathTextCvV0V1) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextCvV0V1);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DC0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DC0);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_xmathTextNdest) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNdest);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xmathFloats_eu_155DD4) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155DD4);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_xmathTextRotation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextRotation);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xmathFloats_eu_155E00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155E00);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xmathTextMVaVbVc) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextMVaVbVc);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xmathTextDestRotation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestRotation);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155E2C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathFloats_eu_155E2C);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_xmathTextTranslation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextTranslation);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_xmathTextLeft) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextLeft);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_xmathTextRight) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextRight);
-        . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_xmathTextScale) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextScale);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_xmathTextDestScaleRotationTranslation) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextDestScaleRotationTranslation);
-        . = MAX(., 0x124);
-        . = DEFINED(__align8_g_xmathTextNormal) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.data.g_xmathTextNormal);
+        Source/Ui/XFiles/early_angles.c.o(.rodata.g_earlyPolygonChecks .rdata.g_earlyPolygonChecks);
     }
     .debug_symbols_earlier_155D84.bss ADDR(.debug_symbols_earlier_155D84) + SIZEOF(.debug_symbols_earlier_155D84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_polygon_constants.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_angles.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
