@@ -27,6 +27,8 @@
 #include "Menu/pak_load.h"
 #include "Control/control_cycleactorsnapshotmode.h"
 
+float g_menuTextDefaultScale = 1.0f;
+
 static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text) {
     s32 style = 0;
     switch ((u32)text->flags & 0x3FE0) {

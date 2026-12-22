@@ -71988,7 +71988,8 @@ SECTIONS
         . = DEFINED(__align8_g_debugVariableValueFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableValueFormat .rdata.g_debugVariableValueFormat);
         . = MAX(., 0x8FC);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_debugVariableNamedFormat) ? ALIGN(8) : .;
+        Source/Multi/variable.c.o(.data.g_debugVariableNamedFormat);
         . = MAX(., 0x904);
         . = DEFINED(__align8_g_debugVariableUnnamedFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableUnnamedFormat .rdata.g_debugVariableUnnamedFormat);
@@ -71998,7 +71999,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Multi_AdjustTypedMenuVariable) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.literals_Multi_AdjustTypedMenuVariable .rdata.literals_Multi_AdjustTypedMenuVariable);
         . = MAX(., 0x99C);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_menuTextDefaultScale) ? ALIGN(8) : .;
+        Source/Menu/pak.c.o(.data.g_menuTextDefaultScale);
         . = MAX(., 0x9A4);
         . = DEFINED(__align8_literals_Menu_MeasureMenuText) ? ALIGN(8) : .;
         Source/Menu/pak.c.o(.rodata.literals_Menu_MeasureMenuText .rdata.literals_Menu_MeasureMenuText);
@@ -72377,8 +72379,6 @@ SECTIONS
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/items.c.o(.bss .sbss COMMON);
         Source/Menu/Items/return.c.o(.bss .sbss COMMON);
@@ -72952,7 +72952,8 @@ SECTIONS
         . = DEFINED(__align8_g_debugVariableValueFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableValueFormat .rdata.g_debugVariableValueFormat);
         . = MAX(., 0x918);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_debugVariableNamedFormat) ? ALIGN(8) : .;
+        Source/Multi/variable.c.o(.data.g_debugVariableNamedFormat);
         . = MAX(., 0x920);
         . = DEFINED(__align8_g_debugVariableUnnamedFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableUnnamedFormat .rdata.g_debugVariableUnnamedFormat);
@@ -72962,7 +72963,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Multi_AdjustTypedMenuVariable) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.literals_Multi_AdjustTypedMenuVariable .rdata.literals_Multi_AdjustTypedMenuVariable);
         . = MAX(., 0x9B8);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_menuTextDefaultScale) ? ALIGN(8) : .;
+        Source/Menu/pak.c.o(.data.g_menuTextDefaultScale);
         . = MAX(., 0x9C0);
         . = DEFINED(__align8_literals_Menu_MeasureMenuText) ? ALIGN(8) : .;
         Source/Menu/pak.c.o(.rodata.literals_Menu_MeasureMenuText .rdata.literals_Menu_MeasureMenuText);
@@ -73281,8 +73283,6 @@ SECTIONS
         Source/Multi/initial.c.o(.bss .sbss COMMON);
         Source/Menu/Items/gameover.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/items.c.o(.bss .sbss COMMON);
         Source/Menu/Items/return.c.o(.bss .sbss COMMON);
@@ -76607,7 +76607,8 @@ SECTIONS
         . = DEFINED(__align8_g_debugVariableValueFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableValueFormat .rdata.g_debugVariableValueFormat);
         . = MAX(., 0x18);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_debugVariableNamedFormat) ? ALIGN(8) : .;
+        Source/Multi/variable.c.o(.data.g_debugVariableNamedFormat);
         . = MAX(., 0x20);
         . = DEFINED(__align8_g_debugVariableUnnamedFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableUnnamedFormat .rdata.g_debugVariableUnnamedFormat);
@@ -76617,7 +76618,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Multi_AdjustTypedMenuVariable) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.literals_Multi_AdjustTypedMenuVariable .rdata.literals_Multi_AdjustTypedMenuVariable);
         . = MAX(., 0xB8);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_menuTextDefaultScale) ? ALIGN(8) : .;
+        Source/Menu/pak.c.o(.data.g_menuTextDefaultScale);
         . = MAX(., 0xC0);
         . = DEFINED(__align8_literals_Menu_MeasureMenuText) ? ALIGN(8) : .;
         Source/Menu/pak.c.o(.rodata.literals_Menu_MeasureMenuText .rdata.literals_Menu_MeasureMenuText);
@@ -77035,8 +77037,6 @@ SECTIONS
     {
         Source/Multi/initial.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/Items/player.c.o(.bss .sbss COMMON);
         Source/Menu/Items/bound.c.o(.bss .sbss COMMON);
@@ -78833,7 +78833,8 @@ SECTIONS
         . = DEFINED(__align8_g_debugVariableValueFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableValueFormat .rdata.g_debugVariableValueFormat);
         . = MAX(., 0x918);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_debugVariableNamedFormat) ? ALIGN(8) : .;
+        Source/Multi/variable.c.o(.data.g_debugVariableNamedFormat);
         . = MAX(., 0x920);
         . = DEFINED(__align8_g_debugVariableUnnamedFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableUnnamedFormat .rdata.g_debugVariableUnnamedFormat);
@@ -78843,7 +78844,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Multi_AdjustTypedMenuVariable) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.literals_Multi_AdjustTypedMenuVariable .rdata.literals_Multi_AdjustTypedMenuVariable);
         . = MAX(., 0x9B8);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_menuTextDefaultScale) ? ALIGN(8) : .;
+        Source/Menu/pak.c.o(.data.g_menuTextDefaultScale);
         . = MAX(., 0x9C0);
         . = DEFINED(__align8_literals_Menu_MeasureMenuText) ? ALIGN(8) : .;
         Source/Menu/pak.c.o(.rodata.literals_Menu_MeasureMenuText .rdata.literals_Menu_MeasureMenuText);
@@ -79180,8 +79182,6 @@ SECTIONS
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/Items/player.c.o(.bss .sbss COMMON);
         Source/Menu/Items/game.c.o(.bss .sbss COMMON);
@@ -80420,7 +80420,8 @@ SECTIONS
         . = DEFINED(__align8_g_debugVariableValueFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableValueFormat .rdata.g_debugVariableValueFormat);
         . = MAX(., 0x918);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_debugVariableNamedFormat) ? ALIGN(8) : .;
+        Source/Multi/variable.c.o(.data.g_debugVariableNamedFormat);
         . = MAX(., 0x920);
         . = DEFINED(__align8_g_debugVariableUnnamedFormat) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.g_debugVariableUnnamedFormat .rdata.g_debugVariableUnnamedFormat);
@@ -80430,7 +80431,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Multi_AdjustTypedMenuVariable) ? ALIGN(8) : .;
         Source/Multi/variable.c.o(.rodata.literals_Multi_AdjustTypedMenuVariable .rdata.literals_Multi_AdjustTypedMenuVariable);
         . = MAX(., 0x9B8);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_menuTextDefaultScale) ? ALIGN(8) : .;
+        Source/Menu/pak.c.o(.data.g_menuTextDefaultScale);
         . = MAX(., 0x9C0);
         . = DEFINED(__align8_literals_Menu_MeasureMenuText) ? ALIGN(8) : .;
         Source/Menu/pak.c.o(.rodata.literals_Menu_MeasureMenuText .rdata.literals_Menu_MeasureMenuText);
@@ -80768,8 +80770,6 @@ SECTIONS
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/g_multivariableretainedhalfwords_us_ddc38.c.o(.bss .sbss COMMON);
-        Leftover/Multi/Variable/menu_measuremenutext_data.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/Items/player.c.o(.bss .sbss COMMON);
         Source/Menu/Items/game.c.o(.bss .sbss COMMON);

@@ -94,29 +94,10 @@ s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInpu
     return 0;
 }
 
-/* printf format for the numeric value of a typed menu variable, formatted in MULTI_ADJUSTTYPEDMENUVARIABLE.CPP. */
-
-/* "%s" format for an unnamed typed menu variable, formatted in MULTI_ADJUSTTYPEDMENUVARIABLE.CPP. */
-#if defined(VERSION_DE) || defined(VERSION_EU_X)
-extern const char g_debugVariableUnnamedFormat[];
-#endif
-#if defined(VERSION_EU) || defined(VERSION_US)
-extern const char g_debugVariableUnnamedFormat[4];
-#endif
-
-#if defined(VERSION_US_REV1)
-extern const char g_debugVariableUnnamedFormat[];
-#endif
-
-/* Retained data for this translation unit. */
-
 const char g_debugVariableValueFormat[] = "%3.2f";
-#if defined(VERSION_DE) || defined(VERSION_EU_X)
-const char g_debugVariableUnnamedFormat[] = "%s";
-#endif
+char g_debugVariableNamedFormat[] = "%s %s";
 #if defined(VERSION_EU) || defined(VERSION_US)
 const char g_debugVariableUnnamedFormat[4] = "%s";
-#endif
-#if defined(VERSION_US_REV1)
+#else
 const char g_debugVariableUnnamedFormat[] = "%s";
 #endif
