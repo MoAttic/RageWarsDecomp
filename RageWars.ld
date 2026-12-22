@@ -63704,6 +63704,8 @@ SECTIONS
 #if defined(VERSION_US)
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/ovldat6_encoded_words.c.o(.data.g_playerSequenceAxisSigns);
+        . = MAX(., 0x44);
+        Source/Data/ai_sequence_link_records.c.o(.data);
         . = MAX(., 0x48);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRideBumpThreshold);
@@ -63746,6 +63748,8 @@ SECTIONS
         . = MAX(., 0x20);
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/weapon_trigger_state_records.c.o(.data.g_playerSequenceAxisSigns);
+        . = MAX(., 0x5C);
+        Source/Data/ai_sequence_link_records.c.o(.data);
         . = MAX(., 0x60);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRideBumpThreshold);
@@ -66108,6 +66112,10 @@ SECTIONS
         . = MAX(., 0x2FC);
         . = DEFINED(__align8_g_engDispatchNumericWidgetEventWords) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_engDispatchNumericWidgetEventWords);
+        . = MAX(., 0x36C);
+        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.data);
+        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.data);
+        Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
         . = MAX(., 0x378);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
@@ -66334,6 +66342,10 @@ SECTIONS
     .n64_eng_dispatch_numeric_widget_event_words 0x800CD9B0 : AT(0xCE5B0) SUBALIGN(1)
     {
         Source/Data/Ui/Quag/n64_eng_dispatch_numeric_widget_event_words.c.o(.data);
+        . = MAX(., 0x70);
+        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.data);
+        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.data);
+        Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
         . = MAX(., 0x7C);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
