@@ -1,0 +1,29 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](playerai_updatedelayeddamage__player.md) | [Up](../../Home.md) | [Next](source.md)
+
+# shared_pickupgoalnode
+
+Source: `Include/Ai/shared_pickupgoalnode.h`
+
+## Data
+
+### struct Shared_PickupGoalNode
+
+```c
+struct Shared_PickupGoalNode
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [navigation_graph](../Common/navigation_graph.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
+- Used By: [attacktarget](../../Source/Ai/Nav/attacktarget.md), [Source/Ai/Nav/patrol](../../Source/Ai/Nav/patrol.md), [nav](../../Source/Ai/nav.md), [player_updateplayercamera](../../Source/Ai/player_updateplayercamera.md)
+- Related Blobs: none

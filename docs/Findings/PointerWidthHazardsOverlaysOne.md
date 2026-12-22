@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsOverlaysFour) | [Up](Home) | [Next](PointerWidthHazardsOverlaysThree)
+[Prev](PointerWidthHazardsOverlaysFour.md) | [Up](../Home.md) | [Next](PointerWidthHazardsOverlaysThree.md)
 <!-- cakeunbake:nav:end -->
 
 # Fixed offsets and padded overlay views, part 1 of 5
@@ -95,6 +95,6 @@ Areas: Achieve, Ai.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

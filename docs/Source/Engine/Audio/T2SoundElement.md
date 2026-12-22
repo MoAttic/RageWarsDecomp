@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](EngineAudioSoundinfo) | [Up](Home) | [Next](EngineCacheCache)
+[Prev](RAXPlayer.md) | [Up](../../../Home.md) | [Next](audioworld.md)
 
 # T2SoundElement
 
@@ -272,6 +272,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [GameSession](GameSession)
+- Uses: [game_session](../../../Include/Common/game_session.md)
 - Used By: none
 - Related Blobs: none

@@ -1,0 +1,37 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](movingai.md) | [Up](../../Home.md) | [Next](player_controller_reset_views.md)
+
+# particle_spawninterpolatedtrail
+
+Source: `Include/Render/particle_spawninterpolatedtrail.h`
+
+## Data
+
+### struct ResourcePayloadSizeView
+
+```c
+struct ResourcePayloadSizeView
+```
+
+No docblock yet.
+
+### struct RncCompressedResourceHeaderView
+
+```c
+struct RncCompressedResourceHeaderView
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [packedmeshmaterial](../Common/packedmeshmaterial.md), [sharedplayer](../Common/sharedplayer.md)
+- Used By: [portal](../../Source/Ai/Nav/portal.md), [ppdecom](../../Source/Engine/ppdecom.md)
+- Related Blobs: none

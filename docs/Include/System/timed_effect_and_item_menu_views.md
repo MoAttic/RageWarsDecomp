@@ -1,0 +1,37 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](polytrak2_decodescalarsamples_data.md) | [Up](../../Home.md) | [Next](../Texture/archive_image_records.md)
+
+# timed_effect_and_item_menu_views
+
+Source: `Include/System/timed_effect_and_item_menu_views.h`
+
+## Data
+
+### struct EffectColorContribution
+
+```c
+struct EffectColorContribution
+```
+
+No docblock yet.
+
+### struct GameSprite
+
+```c
+struct GameSprite
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [hud_effects](../Common/hud_effects.md), [runtime_declarations](../Common/runtime_declarations.md)
+- Used By: [fx](../../Source/fx.md)
+- Related Blobs: none

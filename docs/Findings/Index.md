@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](CollisionPolygonStructLayout) | [Up](Home) | [Next](PointerWidthHazards)
+[Prev](CollisionPolygonStructLayout.md) | [Up](../Home.md) | [Next](PointerWidthHazards.md)
 <!-- cakeunbake:nav:end -->
 
 # Findings Index
@@ -30,6 +30,6 @@ Hand authored findings of the reverse engineering work.
 ## Related
 
 - Uses: none
-- Used By: [PointerWidthHazards](PointerWidthHazards)
+- Used By: [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

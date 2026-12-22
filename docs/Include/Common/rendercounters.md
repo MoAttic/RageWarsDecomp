@@ -1,0 +1,29 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](rectangle_draw.md) | [Up](../../Home.md) | [Next](rendersettings.md)
+
+# rendercounters
+
+Source: `Include/Common/rendercounters.h`
+
+## Data
+
+### struct CGameStatus_t
+
+```c
+struct CGameStatus_t (typedef CGameStatus)
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [types](../types.md)
+- Used By: [shared_gameslot](shared_gameslot.md), [geometry](../../Source/Engine/geometry.md)
+- Related Blobs: none

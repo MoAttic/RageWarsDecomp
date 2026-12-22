@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](Volume) | [Up](Home) | [Next](CompressedMotion)
+[Prev](../volume.md) | [Up](../../../Home.md) | [Next](GAState.md)
 
 # BitArray
 
@@ -88,6 +88,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [CompressedMotion](CompressedMotion)
+- Uses: [compressed_motion](compressed_motion.md)
 - Used By: none
 - Related Blobs: none

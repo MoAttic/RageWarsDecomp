@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](Index) | [Up](Home) | [Next](PointerWidthHazardsDetached)
+[Prev](Index.md) | [Up](../Home.md) | [Next](PointerWidthHazardsDetached.md)
 <!-- cakeunbake:nav:end -->
 
 # Pointer Width Hazards
@@ -74,6 +74,6 @@ A struct view hard codes byte offsets or padding from the 32 bit layout. Native 
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazardsDetached](PointerWidthHazardsDetached), [PointerWidthHazardsNarrowingOne](PointerWidthHazardsNarrowingOne), [PointerWidthHazardsNarrowingThree](PointerWidthHazardsNarrowingThree), [PointerWidthHazardsNarrowingTwo](PointerWidthHazardsNarrowingTwo), [PointerWidthHazardsOverlaysFive](PointerWidthHazardsOverlaysFive), [PointerWidthHazardsOverlaysFour](PointerWidthHazardsOverlaysFour), [PointerWidthHazardsOverlaysOne](PointerWidthHazardsOverlaysOne), [PointerWidthHazardsOverlaysThree](PointerWidthHazardsOverlaysThree), [PointerWidthHazardsOverlaysTwo](PointerWidthHazardsOverlaysTwo), [PointerWidthHazardsStrides](PointerWidthHazardsStrides)
+- Used By: [Index](Index.md), [PointerWidthHazardsDetached](PointerWidthHazardsDetached.md), [PointerWidthHazardsNarrowingOne](PointerWidthHazardsNarrowingOne.md), [PointerWidthHazardsNarrowingThree](PointerWidthHazardsNarrowingThree.md), [PointerWidthHazardsNarrowingTwo](PointerWidthHazardsNarrowingTwo.md), [PointerWidthHazardsOverlaysFive](PointerWidthHazardsOverlaysFive.md), [PointerWidthHazardsOverlaysFour](PointerWidthHazardsOverlaysFour.md), [PointerWidthHazardsOverlaysOne](PointerWidthHazardsOverlaysOne.md), [PointerWidthHazardsOverlaysThree](PointerWidthHazardsOverlaysThree.md), [PointerWidthHazardsOverlaysTwo](PointerWidthHazardsOverlaysTwo.md), [PointerWidthHazardsStrides](PointerWidthHazardsStrides.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

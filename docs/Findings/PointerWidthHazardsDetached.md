@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazards) | [Up](Home) | [Next](PointerWidthHazardsNarrowingOne)
+[Prev](PointerWidthHazards.md) | [Up](../Home.md) | [Next](PointerWidthHazardsNarrowingOne.md)
 <!-- cakeunbake:nav:end -->
 
 # Detached globals and aliases
@@ -95,6 +95,6 @@ Areas: Ai, Camera, Engine, Frontend, Fx, Menu, Ovlgame, Tests, Ui.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

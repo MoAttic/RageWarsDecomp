@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsOverlaysTwo) | [Up](Home) | Next
+[Prev](PointerWidthHazardsOverlaysTwo.md) | [Up](../Home.md) | Next
 <!-- cakeunbake:nav:end -->
 
 # Fixed strides and record sizes
@@ -98,6 +98,6 @@ Areas: Ai, Data, Engine, Frontend, Include, Ui.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

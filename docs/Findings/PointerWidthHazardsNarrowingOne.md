@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsDetached) | [Up](Home) | [Next](PointerWidthHazardsNarrowingThree)
+[Prev](PointerWidthHazardsDetached.md) | [Up](../Home.md) | [Next](PointerWidthHazardsNarrowingThree.md)
 <!-- cakeunbake:nav:end -->
 
 # Integer narrowing of pointers, part 1 of 3
@@ -105,6 +105,6 @@ Areas: Ai, Audio, Camera, Engine.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

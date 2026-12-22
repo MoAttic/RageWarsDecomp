@@ -1,0 +1,29 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](pakqueuestate.md) | [Up](../../Home.md) | [Next](pickup_entry_tables.md)
+
+# particle_lighting
+
+Source: `Include/Common/particle_lighting.h`
+
+## Data
+
+### struct Shared_ParticleLighting
+
+```c
+struct Shared_ParticleLighting
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [types](../types.md)
+- Used By: [frag_tag_scores](frag_tag_scores.md), [level_actor](level_actor.md), [lldivresult](lldivresult.md), [objb](objb.md), [runtime_declarations](runtime_declarations.md), [shared_particleinstance](shared_particleinstance.md), [bound](../Menu/bound.md), [volume](../../Source/Engine/volume.md)
+- Related Blobs: none

@@ -1,0 +1,131 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](pak_directory_views.md) | [Up](../../Home.md) | [Next](pak_preview_views.md)
+
+# pak_load
+
+Source: `Include/Menu/pak_load.h`
+
+## Data
+
+### struct Dialog
+
+```c
+struct Dialog
+```
+
+No docblock yet.
+
+## Functions
+
+### rw_pak_profile_name
+
+```c
+static __inline__ char *rw_pak_profile_name(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_block_name
+
+```c
+static __inline__ char *rw_pak_block_name(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_company
+
+```c
+static __inline__ char *rw_pak_company(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_game_code
+
+```c
+static __inline__ char *rw_pak_game_code(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_invalid_name
+
+```c
+static __inline__ char *rw_pak_invalid_name(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_note_text
+
+```c
+static __inline__ u8 *rw_pak_note_text(struct Shared_Game *settings);
+```
+
+No docblock yet.
+
+### rw_pak_loaded_block_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_loaded_block_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_selected_block_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_selected_block_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_loaded_profile_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_loaded_profile_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_selected_profile_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_selected_profile_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_other_note_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_other_note_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_load_error_dialog
+
+```c
+static __inline__ struct Dialog *rw_pak_load_error_dialog(void);
+```
+
+No docblock yet.
+
+### rw_pak_loaded_profile
+
+```c
+static __inline__ struct Saved *rw_pak_loaded_profile(void);
+```
+
+No docblock yet.
+
+---
+
+## Related
+
+- Uses: [pak_menu](../Common/pak_menu.md), [pak_profile_load](../Common/pak_profile_load.md), [player_message_menu](../Common/player_message_menu.md), [shared_optionsscreen](../Common/shared_optionsscreen.md)
+- Used By: [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md), [cbarrel](../../Source/Ai/cbarrel.md), [Source/Ai/player](../../Source/Ai/player.md), [weaponai](../../Source/Ai/weaponai.md), [Source/Frontend/match](../../Source/Frontend/match.md), [profile](../../Source/Menu/Pak/profile.md), [prompt](../../Source/Menu/Pak/prompt.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md), [Source/Ovlgame/player](../../Source/Ovlgame/player.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
+- Related Blobs: none

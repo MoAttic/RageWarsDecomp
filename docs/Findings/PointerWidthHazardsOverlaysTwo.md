@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsOverlaysThree) | [Up](Home) | [Next](PointerWidthHazardsStrides)
+[Prev](PointerWidthHazardsOverlaysThree.md) | [Up](../Home.md) | [Next](PointerWidthHazardsStrides.md)
 <!-- cakeunbake:nav:end -->
 
 # Fixed offsets and padded overlay views, part 2 of 5
@@ -75,6 +75,6 @@ Areas: Ai, Camera.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

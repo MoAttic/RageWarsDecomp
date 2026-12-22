@@ -1,0 +1,37 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](../System/timed_effect_and_item_menu_views.md) | [Up](../../Home.md) | [Next](cache_recycleloadrequest.md)
+
+# archive_image_records
+
+Source: `Include/Texture/archive_image_records.h`
+
+## Data
+
+### struct ArchiveTextureDataEntryView
+
+```c
+struct ArchiveTextureDataEntryView
+```
+
+No docblock yet.
+
+### struct ImageHeader
+
+```c
+struct ImageHeader
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [types](../types.md)
+- Used By: [fx](../../Source/fx.md)
+- Related Blobs: none

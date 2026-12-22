@@ -1,0 +1,29 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](achieve.md) | [Up](../../Home.md) | [Next](achieve_match_setup.md)
+
+# achieve_advanceresultmodelpreview
+
+Source: `Include/Achieve/achieve_advanceresultmodelpreview.h`
+
+## Data
+
+### struct SelectionMessageScreen
+
+```c
+struct SelectionMessageScreen
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [menulistscreen](../Common/menulistscreen.md), [resident_event_handler](../Common/resident_event_handler.md), [types](../types.md)
+- Used By: [Source/Achieve/results](../../Source/Achieve/results.md)
+- Related Blobs: none

@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-Prev | [Up](Home) | [Next](Index)
+Prev | [Up](../Home.md) | [Next](Index.md)
 <!-- cakeunbake:nav:end -->
 
 # Collision Polygon Struct Layout
@@ -38,14 +38,14 @@ _Static_assert(offsetof(Node75, prev) == offsetof(CollisionBuildTriangle, fields
 _Static_assert(offsetof(Node75, mask) == offsetof(CollisionBuildTriangle, fields.mask), "the surface mask is at one place");
 ```
 
-See [Objb](Objb) and [EngineGregion](EngineGregion) for the source declarations.
+See [objb](../Include/Common/objb.md) and [gregion](../Source/Engine/gregion.md) for the source declarations.
 
 <!-- cakeunbake:related:begin -->
 ---
 
 ## Related
 
-- Uses: [Objb](Objb)
-- Used By: [Index](Index)
+- Uses: [objb](../Include/Common/objb.md), [gregion](../Source/Engine/gregion.md)
+- Used By: [Index](Index.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

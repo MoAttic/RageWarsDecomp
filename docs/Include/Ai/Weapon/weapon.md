@@ -1,0 +1,29 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](../Playerai/playerai_playerai.md) | [Up](../../../Home.md) | [Next](../../Anim/animation_frame.md)
+
+# weapon
+
+Source: `Include/Ai/Weapon/weapon.h`
+
+## Data
+
+### struct WeaponInfo
+
+```c
+struct WeaponInfo
+```
+
+No docblock yet.
+
+## Functions
+
+None.
+
+---
+
+## Related
+
+- Uses: [small_records](../../Common/small_records.md), [types](../../types.md)
+- Used By: [cteamselect](../../../Source/Ai/cteamselect.md), [nav](../../../Source/Ai/nav.md), [Source/Ai/player](../../../Source/Ai/player.md), [player_updateplayercamera](../../../Source/Ai/player_updateplayercamera.md), [playerai](../../../Source/Ai/playerai.md), [Source/Ai/weapon](../../../Source/Ai/weapon.md), [weaponai](../../../Source/Ai/weaponai.md), [ai_tables](../../../Source/Data/Ai/ai_tables.md), [ai](../../../Source/ai.md)
+- Related Blobs: none

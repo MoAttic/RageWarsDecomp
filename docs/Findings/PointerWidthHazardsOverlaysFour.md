@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsOverlaysFive) | [Up](Home) | [Next](PointerWidthHazardsOverlaysOne)
+[Prev](PointerWidthHazardsOverlaysFive.md) | [Up](../Home.md) | [Next](PointerWidthHazardsOverlaysOne.md)
 <!-- cakeunbake:nav:end -->
 
 # Fixed offsets and padded overlay views, part 4 of 5
@@ -109,6 +109,6 @@ Areas: Frontend, Fx, Include, Menu, Ovlgame.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](PointerWidthHazardsNarrowingOne) | [Up](Home) | [Next](PointerWidthHazardsNarrowingTwo)
+[Prev](PointerWidthHazardsNarrowingOne.md) | [Up](../Home.md) | [Next](PointerWidthHazardsNarrowingTwo.md)
 <!-- cakeunbake:nav:end -->
 
 # Integer narrowing of pointers, part 3 of 3
@@ -59,6 +59,6 @@ Areas: Include, Menu, Onscrn, Tests, Ui.
 ## Related
 
 - Uses: none
-- Used By: [Index](Index), [PointerWidthHazards](PointerWidthHazards)
+- Used By: [Index](Index.md), [PointerWidthHazards](PointerWidthHazards.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->
