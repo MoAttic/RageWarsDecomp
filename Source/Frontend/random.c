@@ -6,7 +6,11 @@
 #include "Rsp/random_direction_and_affine_math.h"
 
 /* unit RANDOM_SETUPRANDOMTEAMS.CPP */
-/* Seats a joining player (request: kind+1, team, rank) in the highest free player slot, filling its index, kind (random for 20), team (random for 3, at most 2), rank and name (per language on the European cartridges); returns the slot or -1 when all are taken. */
+/**
+ * Seats a joining opponent in the highest free player slot, choosing a random character for kind 20 and a random team for team 3, and copies its name.
+ * @param request three bytes: character kind plus one, team and rank.
+ * @return the slot used, or -1 when no slot is free.
+ */
 s32 Random_AddStageOpponent(u8 *request) {
     s32 i;
     s32 kind;
@@ -62,9 +66,9 @@ s32 Random_AddStageOpponent(u8 *request) {
     return result;
 }
 
-/* Sets up the attract-mode demo match: shuffles the character/level tables, seats 2-4 random players (the first group of
- * 1-2 as unlocked, the rest locked) with random costumes and names, and picks the level goal in g_currentResultMode.
- * The last loop looks for the last enabled seat and discards the answer; it is kept only to leave the same seat counter state. */
+/**
+ * Sets up the attract mode match: shuffles characters, seats two to four random players with random costumes and names, and picks the level goal.
+ */
 void Random_SetupRandomTeams(void) {
     s32 characters[4];
     s32 arenas[4];
@@ -141,8 +145,10 @@ void Random_SetupRandomTeams(void) {
    g_selectedLevelId in g_world_AchieveUpdateresultsscreen, when the option byte g_gameControllerMode is one, or g_selectedLevelId itself. */
 
 /* unit RANDOM_REPLACETEXTOCCURRENCES.CPP */
-/* Marks the pair ending at g_selectionMessageReply.ready as set by storing one there, and stores its argument in the
-   word before it; Random_SetSelectedStage fills the pair ending at g_selectedLevelId. */
+/**
+ * Stores a menu choice value and marks the reply as ready.
+ * @param value choice value to store.
+ */
 void Random_SetMenuChoiceResult(s32 value) {
     s32 *pair = &g_selectionMessageReply.ready;
 
@@ -150,8 +156,11 @@ void Random_SetMenuChoiceResult(s32 value) {
     pair[-1] = value;
 }
 
-/* Stores a pair of words: the second argument in g_selectedLevelId and the first in the word before
-   it; Random_SetMenuChoiceResult does the same for the pair ending at g_selectionMessageReply.ready. */
+/**
+ * Stores a pair of values, the second as the selected level id and the first in the word before it.
+ * @param first value stored before the level id.
+ * @param second selected level id.
+ */
 void Random_SetSelectedStage(s32 first, s32 second) {
     s32 *pair = &g_selectedLevelId;
 
@@ -159,10 +168,12 @@ void Random_SetSelectedStage(s32 first, s32 second) {
     pair[-1] = first;
 }
 
-/* Replaces every occurrence of the second string in the first with the third, in place: while
-   XPlus_FindPatternEnd finds a match (returning the position just past it), it copies the text before
-   the match into a 200-byte buffer, appends the replacement through XPlus_AppendString, appends the
-   rest of the text, copies the buffer back and searches again. */
+/**
+ * Replaces every occurrence of one string in a text with another, in place, through a 200-byte buffer.
+ * @param text text to edit.
+ * @param find string to search for.
+ * @param replacement string written in place of each match.
+ */
 void Random_ReplaceTextOccurrences(char *text, char *find, char *replacement) {
     char buffer[200];
     char *match;
@@ -218,6 +229,9 @@ void Random_ReplaceTextOccurrences(char *text, char *find, char *replacement) {
 #include "Random/random_chooserandomcharacter.h"
 #include "Ovlgame/match.h"
 #include "Common/stagepreset.h"
+/**
+ * Starts the match status for a frag tag game from the stage preset or the menu settings and begins the match transition.
+ */
 void Random_StartFragTagMatch(void) {
  Shared_Game *g=&g_gameSettings;
  if(g->controllerMode != 0) Random_InitGameStatus((f32)g_currentStagePreset->time,0,g_currentStagePreset->score,g_currentStagePreset->other,1,0,0);
@@ -225,7 +239,9 @@ void Random_StartFragTagMatch(void) {
  Match_StartMatchTransition(&g_gameSession,Random_GetStageTransitionResource());
 }
 
-/* Applies the selected rule settings and refreshes the menu state. */
+/**
+ * Starts the match status for a capture the flag game from the stage preset or the menu settings and begins the match transition.
+ */
 void Random_StartCaptureTheFlagMatch(void) {
  Shared_Game *g=&g_gameSettings;
  if(g->controllerMode != 0) Random_InitGameStatus((f32)g_currentStagePreset->time,0,g_currentStagePreset->score,g_currentStagePreset->other,0,1,1);
@@ -233,7 +249,9 @@ void Random_StartCaptureTheFlagMatch(void) {
  Match_StartMatchTransition(&g_gameSession,Random_GetStageTransitionResource());
 }
 
-/* Applies the selected rule settings and refreshes the menu state. */
+/**
+ * Starts the match status for a team game from the stage preset or the menu settings and begins the match transition.
+ */
 void Random_StartTeamMatch(void) {
  Shared_Game *g=&g_gameSettings;
  if(g->controllerMode != 0) Random_InitGameStatus((f32)g_currentStagePreset->time,g_currentStagePreset->limit,g_currentStagePreset->score,g_currentStagePreset->other,0,1,0);
@@ -241,7 +259,9 @@ void Random_StartTeamMatch(void) {
  Match_StartMatchTransition(&g_gameSession,Random_GetStageTransitionResource());
 }
 
-/* Applies the selected rule settings and refreshes the menu state. */
+/**
+ * Starts the match status for an individual game from the stage preset or the menu settings and begins the match transition.
+ */
 void Random_StartIndividualMatch(void) {
  Shared_Game *g=&g_gameSettings;
  if(g->controllerMode != 0) Random_InitGameStatus((f32)g_currentStagePreset->time,g_currentStagePreset->score,g_currentStagePreset->score,g_currentStagePreset->other,0,0,0);
@@ -249,10 +269,21 @@ void Random_StartIndividualMatch(void) {
  Match_StartMatchTransition(&g_gameSession,Random_GetStageTransitionResource());
 }
 
-/* Starts the match status block: the frag tag limit, the second score limit, the frag tag, team and
- * capture-the-flag switches and the mode, the time limit scaled by 900 (15 in controller modes 2 and 3,
- * -1 when there is no limit), then clears the score and count rows. */
+/**
+ * Gives the game status counters held in the game settings.
+ * @return the counters block.
+ */
 static inline CGameStatus *GameCounters(void) { return &g_gameSettings.counters; }
+/**
+ * Starts the match status block with the limits and mode switches given, scales the time limit by 900 (15 in controller modes 2 and 3, -1 when zero) and clears the score and count rows.
+ * @param duration time limit before scaling.
+ * @param mode mode value stored in the status.
+ * @param fragTagLimit frag tag limit.
+ * @param otherLimit second score limit.
+ * @param fragTagOn nonzero switches frag tag on.
+ * @param teams nonzero switches team play on.
+ * @param ctfOn nonzero switches capture the flag on.
+ */
 void Random_InitGameStatus(f32 duration, s32 mode, s32 fragTagLimit, s32 otherLimit,
                      s32 fragTagOn, s32 teams, s32 ctfOn) {
     s32 i;
@@ -280,12 +311,22 @@ void Random_InitGameStatus(f32 duration, s32 mode, s32 fragTagLimit, s32 otherLi
     }
 }
 
+/**
+ * Gives the resource used for the stage transition: the level data's second value in controller mode 1, otherwise the selected level id.
+ * @return the transition resource id.
+ */
 s32 Random_GetStageTransitionResource(void) {
     return (g_gameSettings.controllerMode == 1 ? ((u16 *)Scene_GetBlLevelData(&g_world, g_selectedLevelId))[1] : g_selectedLevelId) * 10 + 3010;
 }
 
 
-/* Characters 0 and 5 may appear only once among the eight enabled players. */
+/**
+ * Tells whether a character may still be picked: the two unique characters are refused when an enabled player already uses them.
+ * @param character character to test.
+ * @param firstUniqueCharacter first character that may appear only once.
+ * @param secondUniqueCharacter second character that may appear only once.
+ * @return 1 when the character is available, otherwise 0.
+ */
 static inline s32 characterAvailable(s32 character, s32 firstUniqueCharacter, s32 secondUniqueCharacter) {
     s32 available;
     s32 i;
@@ -302,6 +343,10 @@ static inline s32 characterAvailable(s32 character, s32 firstUniqueCharacter, s3
     return available;
 }
 
+/**
+ * Picks a random character from 0 to 10 that is still available.
+ * @return the chosen character.
+ */
 s32 Random_ChooseRandomCharacter(void) {
     s32 character;
     do {

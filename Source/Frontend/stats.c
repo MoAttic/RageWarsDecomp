@@ -1,7 +1,9 @@
 #include "Frontend/frontend_address_symbols.h"
 
 /* unit STATS.CPP */
-/* Adds the current record's deltas to both running totals of each player still in play, capping each at 99999. */
+/**
+ * Adds the match kills and deaths of each player who owns a profile slot to the running totals, capping each at 99999.
+ */
 void Frontend_AccumulatePlayerStatistics(void) {
     s32 playerIndex;
     s32 accumulatedCount;

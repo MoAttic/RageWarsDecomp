@@ -3,7 +3,11 @@
 #include "Defs/defs.h"
 
 /* unit ACHIEVEMENT.CPP */
-/* Awards earned end-of-match unlocks and lists the first two new rewards. */
+/**
+ * Awards the end-of-match achievements a player has newly earned and records the first two of them.
+ * @param player index of the player whose profile is checked.
+ * @param awarded two-entry output array that receives the achievement indices unlocked this match, -1 for an empty entry.
+ */
 void Frontend_AwardMatchAchievements(s32 player, s32 *awarded) {
     SlotSelectionPlayerConfig *status;
     Shared_Game *globals;

@@ -5,11 +5,19 @@
 #include "Ui/XFiles/x_stdio.h"
 
 /* unit FOCUS.CPP */
+/**
+ * Views the shared profile statistics screen block as a focus label screen.
+ * @return the screen block pointer retyped for the focus label fields.
+ */
 static __inline__ MenuFrontendRefreshUnlockedFocusLabel *Focus_GetStatisticsScreen(void) {
     void *block = g_profileStatisticsScreen;
     return block;
 }
 
+/**
+ * Gives the record area inside the profile statistics screen block.
+ * @return address of the screen's record member.
+ */
 static __inline__ void *Focus_GetStatisticsRecord(void) { return &g_profileStatisticsScreen->record; }
 
 #if defined(VERSION_DE)
@@ -27,6 +35,9 @@ enum { PROFILE_RESOURCE_498 = 498, PROFILE_RESOURCE_499 = 499, PROFILE_RESOURCE_
 #include "Achieve/modelpreviewscreen.h"
 #endif
 
+/**
+ * Sets the preview model caption for the focused node when the current player has unlocked its entry, otherwise clears it.
+ */
 void Focus_UpdateFocusCaption(void) {
     s32 index;
     s32 count;
@@ -68,11 +79,9 @@ void Focus_UpdateFocusCaption(void) {
     }
 }
 
-/* Fills the player record screen for the selected record g_localPlayerProfiles[index]: shows the record's
-   name in item 0x1F3 and its rank text from Match_UpdateRankText in item 0x1F2, and formats into the
-   screen's text buffers the record's counters at 0x70, 0x6C and 0x74, the value Achieve_CountEarnedAchievements
-   reports and the byte at 0x17 for items 0x1FD, 0x1F4, 0x1F6, 0x1F9 and 0x1FA, making each item
-   visible through Widget_SetWidgetFlag08_EquipActivateequipmentpanel. */
+/**
+ * Fills the player record screen for the selected profile with its name, rank text, kill, win, death, achievement and count values and makes each item visible.
+ */
 void Focus_RefreshProfileStatistics(void) {
     SlotSelectionWidget *item;
     s32 score;
@@ -106,9 +115,9 @@ void Focus_RefreshProfileStatistics(void) {
     ((Label *) item)->text = ((ProfileStatisticsScreen *) g_profileStatisticsScreen)->count;
 }
 
-/* Sets the label text for the focused node: the text of its entry in the 50-entry id table when the
-   current player's unlock bit for that entry is set, otherwise the default text; the European
-   cartridges hold each entry's text per language and pick the current language's. */
+/**
+ * Sets the focus label text to the focused entry's text when its unlock bit is set, otherwise to the default text; European builds pick the entry text by current language.
+ */
 void Focus_RefreshUnlockedFocusLabel(void) {
     s32 i;
     if (((MenuFrontendRefreshUnlockedFocusLabel *) g_profileStatisticsScreen)->focus == 0) {
@@ -131,6 +140,10 @@ void Focus_RefreshUnlockedFocusLabel(void) {
     }
 }
 
+/**
+ * Shows the node of each of the 50 unlock entries the active slot has unlocked, giving it the requested alpha, and hides the rest.
+ * @param style alpha value stored on each visible node.
+ */
 void Focus_ShowUnlockedEntries(s32 style) {
     MenuWidget *node;
     s32 i;
@@ -145,8 +158,10 @@ void Focus_ShowUnlockedEntries(s32 style) {
     }
 }
 
-/* Advances a cursor over four 400-byte entries, wrapping to 0, until it reaches one whose flag byte in
-   g_profileSlotIndices is not negative; after six steps without one it sets the cursor to -1. */
+/**
+ * Advances a slot cursor over four entries, wrapping to 0, until it reaches one whose flag byte is not negative, or sets it to -1 after six steps.
+ * @param cursor slot cursor that is stepped in place.
+ */
 void Focus_AdvanceActiveSlot(int *cursor) {
     int steps;
 
@@ -164,7 +179,10 @@ void Focus_AdvanceActiveSlot(int *cursor) {
     } while (g_profileSlotIndices[*cursor][0] < 0);
 }
 
-/* Releases the object g_profileStatisticsScreen holds through Cache_FreeMemory, clears g_profileStatisticsScreen and returns zero. */
+/**
+ * Releases the profile statistics screen block and clears the pointer to it.
+ * @return always zero.
+ */
 s32 Focus_FreeMenuBlock(void) {
     Cache_FreeMemory(g_profileStatisticsScreen);
     g_profileStatisticsScreen = 0;

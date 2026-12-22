@@ -12,9 +12,9 @@
 #include "Widget/widget_findwidgetatpoint.h"
 
 /* unit FRONTEND_ACTIVATEMATCHOPTIONACTION.CPP */
-/* Refreshes the option block g_gameSettings from the widgets of the menu g_matchOptionsScreen points to: the four option bytes
-   from the values N64Eng_GetNumericWidgetValue reports for its numeric widgets, and the selection byte from the
-   selection SmpButton_GetListSelection reports for its list widget. */
+/**
+ * Copies the numeric widget values and the list selection of the match options screen into the game settings.
+ */
 void Frontend_StoreMatchOptionWidgets(void) {
     Shared_Game *options;
     s32 value;
@@ -28,11 +28,9 @@ void Frontend_StoreMatchOptionWidgets(void) {
     options->multiplayerRuleBytes[0] = SmpButton_GetListSelection(g_matchOptionsScreen->selectWidget);
 }
 
-/* Synchronizes screen g_matchOptionsScreen's option widgets and player-count widget with the stored option
- * block g_gameSettings and the live player count: pushes the four stored option bytes back into their
- * checkbox widgets, sets the player-count widget to the lesser of the screen's cap and the live
- * player count (or the screen's default when that count is zero), and sets the selection and
- * cursor widgets from the stored selection byte and the current cursor value. */
+/**
+ * Loads the stored game settings into the match option widgets, limiting the player count widget to the open slot cap and selecting the stored rule and current rank.
+ */
 void Frontend_LoadMatchOptionWidgets(void) {
     Shared_Game *opts;
     s32 count;
@@ -56,11 +54,10 @@ void Frontend_LoadMatchOptionWidgets(void) {
     SmpButton_SelectListEntry(g_matchOptionsScreen->cursorWidget, Join_GetJoinRequestRank());
 }
 
-/* Refreshes the entry list of screen g_matchOptionsScreen: reads the selection of its cursor widget through
-   SmpButton_GetListSelection and the entry count of its entry-list widget through N64Eng_GetNumericWidgetValue. With no entries it
-   clears the list through Join_ResetJoinRequestEntries; otherwise, when the count differs from what
-   Join_CountUsedSlots_FrontendActivatematchoptionaction shows or force is 1, it clears the list and rebuilds it for the count and
-   selection through Join_RandomizeJoinRequestEntries. */
+/**
+ * Clears the join request list when no entries are wanted, otherwise rebuilds it for the chosen count and rank when the count changed or a rebuild is forced.
+ * @param force 1 rebuilds the list even when the count is unchanged.
+ */
 void Frontend_SyncMatchJoinSlots(s32 force) {
     s32 selection;
     s32 count;
@@ -77,18 +74,32 @@ void Frontend_SyncMatchJoinSlots(s32 force) {
     }
 }
 
-/* Releases the object g_matchOptionsScreen holds through Cache_FreeMemory, clears g_matchOptionsScreen and returns zero. */
+/**
+ * Frees the match options screen and clears the pointer to it.
+ * @return always zero.
+ */
 s32 Frontend_DestroyMatchOptions(void) {
     Cache_FreeMemory(g_matchOptionsScreen);
     g_matchOptionsScreen = 0;
     return 0;
 }
 
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnMatchOptionsEventZero(void) {
     return 0;
 }
 
+/**
+ * On a type 3 event with value 2, sets the numeric widget the focused element belongs to back to zero, or to its default for the count widget.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param eventData event data whose high 16 bits give the event kind.
+ * @param eventValue event value, only 2 acts.
+ * @return always zero.
+ */
 s32 Frontend_ResetMatchOptionOnEvent(s32 element, s32 eventId, u32 eventData, s32 eventValue) {
     u32 kind;
     void *widget;
@@ -158,11 +169,10 @@ s32 Frontend_ResetMatchOptionOnEvent(s32 element, s32 eventId, u32 eventData, s3
     return 0;
 }
 
-/* Handles the menu message Menu_GetFocusedElementId reports after MarkMenuEventHandled unless Frontend_GetMenuImageState reports
-   screen g_matchOptionsScreen busy: 0x36B closes the menu through Frontend_StoreMatchOptionWidgets, sends code -1 to
-   Random_SetMenuChoiceResult and calls Menu_ReturnToPreviousScreen; 0x369 does the same with page reset Frontend_SyncMatchJoinSlots(0)
-   and code 0x17 when N64Eng_GetNumericWidgetValue reports the screen's entry-list widget non-empty; 0x36A always does
-   it with Join_SeatJoinRequests and code 0x19, then calls Tsmos_DeactivateControllerState. Returns zero. */
+/**
+ * Handles the focused match options element unless the screen image is busy: closes with -1, continues with 23 when entries exist, or seats the join requests and sends 25.
+ * @return always zero.
+ */
 s32 Frontend_ActivateMatchOptionAction(void) {
     MarkMenuEventHandled();
     if (Frontend_GetMenuImageState(g_matchOptionsScreen) == 1) {
@@ -212,8 +222,10 @@ s32 Frontend_ActivateMatchOptionAction(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, unless Frontend_GetMenuImageState reports one for the object g_matchOptionsScreen holds, calls
-   Frontend_StoreMatchOptionWidgets, Random_SetMenuChoiceResult with -1 and Menu_ReturnToPreviousScreen. Returns zero. */
+/**
+ * Stores the option widgets, sends menu choice result -1 and returns to the previous screen unless the screen image is busy.
+ * @return always zero.
+ */
 s32 Frontend_ExitMatchOptions(void) {
     MarkMenuEventHandled();
     if (Frontend_GetMenuImageState(g_matchOptionsScreen) == 1) {
@@ -225,6 +237,14 @@ s32 Frontend_ExitMatchOptions(void) {
     return 0;
 }
 
+/**
+ * Rebuilds the join slots when the event value is zero.
+ * @param first unused.
+ * @param second unused.
+ * @param third unused.
+ * @param fourth event value, only 0 acts.
+ * @return always zero.
+ */
 s32 Frontend_RefreshMatchSlotsOnZeroEvent(void *first, void *second, void *third, s32 fourth) {
     if (fourth == 0) {
         Frontend_SyncMatchJoinSlots(1);
@@ -233,6 +253,14 @@ s32 Frontend_RefreshMatchSlotsOnZeroEvent(void *first, void *second, void *third
     return 0;
 }
 
+/**
+ * Rebuilds the join slots when the event value is zero, through the alternate event binding.
+ * @param first unused.
+ * @param second unused.
+ * @param third unused.
+ * @param fourth event value, only 0 acts.
+ * @return always zero.
+ */
 s32 Frontend_RefreshMatchSlotsOnZeroEventAlt(void *first, void *second, void *third, s32 fourth) {
     if (fourth == 0) {
         Frontend_SyncMatchJoinSlots(1);
@@ -241,7 +269,15 @@ s32 Frontend_RefreshMatchSlotsOnZeroEventAlt(void *first, void *second, void *th
     return 0;
 }
 
-/* Calls the handler registered for event (tables g_matchOptionsEventCodes, g_matchOptionsActorKinds, g_matchOptionsEventCallbacks). A row matches when its event equals event and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the match options handler whose event code matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param object widget the event targets.
+ * @param event event identifier to match.
+ * @param eventData first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param eventContext third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchMatchOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     MatchOptionsEventCallback *entry;
     s32 index;
@@ -272,12 +308,20 @@ s32 Frontend_DispatchMatchOptionsEvent(void *object, s32 event, s32 eventData, s
 
 #if defined(VERSION_EU_X)
 
+/**
+ * Wraps the two loading hint buttons of the EU-X screen.
+ * @return always zero.
+ */
 int Frontend_ClearEuxLoadingHints(void) { SmpButton_WrapButtonWidget(477); SmpButton_WrapButtonWidget(478); return 0; }
 #endif
 
 #if defined(VERSION_EU)
 /* Marks two loading-screen hint slots (0x1D9 and 0x1DA) blank. */
 
+/**
+ * Wraps the two loading hint buttons of the European screen.
+ * @return always zero.
+ */
 s32 Frontend_ClearEuLoadingHints(void) {
     SmpButton_WrapButtonWidget(473);
     SmpButton_WrapButtonWidget(474);
@@ -286,7 +330,10 @@ s32 Frontend_ClearEuLoadingHints(void) {
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Marks two loading-screen hint slots (0x1D9 and 0x1DA) blank. */
+/**
+ * Wraps the two loading hint buttons.
+ * @return always zero.
+ */
 s32 Frontend_ClearLoadingHints(void) {
     SmpButton_WrapButtonWidget(473);
     SmpButton_WrapButtonWidget(474);
@@ -398,6 +445,11 @@ enum { OPTIONS_TEXT = 863 };
 #endif
 #endif
 
+/**
+ * Builds the match options screen: the numeric widgets for the rule values and player count, the select and rank lists, wrapped buttons, then loads and syncs the widgets.
+ * @param root root widget of the match options menu.
+ * @return always zero.
+ */
 s32 Frontend_CreateMatchOptions(void *root) {
     struct MatchOptionsScreen *screen;
     Shared_Game *settings;

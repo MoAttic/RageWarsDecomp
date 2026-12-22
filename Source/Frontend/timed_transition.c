@@ -3,6 +3,10 @@
 /* unit TIMED_TRANSITION.CPP */
 #if defined(VERSION_EU_X)
 
+/**
+ * Wraps the two button widgets 990 and 991.
+ * @return always zero.
+ */
 int Frontend_WrapNodePairExtended(void) { SmpButton_WrapButtonWidget(990); SmpButton_WrapButtonWidget(991); return 0; }
 #endif
 
@@ -19,6 +23,10 @@ enum { MENU_TIMED_TRANSITION_SWITCH_SCREEN = 990, MENU_TIMED_TRANSITION_RETURN =
 enum { MENU_TIMED_TRANSITION_SWITCH_SCREEN = 986, MENU_TIMED_TRANSITION_RETURN = 987 };
 #endif
 
+/**
+ * Handles the focused element: switches to a screen chosen by controller mode, or sends menu choice result -1 and returns to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_UpdateTimedTransition(void) {
     s32 time;
 
@@ -51,7 +59,10 @@ s32 Frontend_UpdateTimedTransition(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled, then Random_SetMenuChoiceResult with -1, then Menu_ReturnToPreviousScreen, and returns zero. */
+/**
+ * Sends menu choice result -1 and returns to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_CancelNodePairMenu(void) {
     MarkMenuEventHandled();
     Random_SetMenuChoiceResult(-1);
@@ -62,6 +73,15 @@ s32 Frontend_CancelNodePairMenu(void) {
 /* Calls the handler registered for eventId (tables g_nodePairMenuEventIds, g_nodePairMenuEventActorKinds, g_nodePairMenuEventHandlers). A row matches when its event equals eventId and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
 
+/**
+ * Calls the node pair menu handler whose event matches and whose actor kind equals the target's id or the 30000 wildcard.
+ * @param eventTarget tree node the event targets.
+ * @param eventId event identifier to match.
+ * @param eventCode first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param repeatCount third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchNodePairMenuEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     char *entry;
     s32 index;

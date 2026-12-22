@@ -5,6 +5,10 @@
 /* unit MENU.CPP */
 /* Enables mode 1 through Tsmos_SetMenuModelFlag, places the menu model at (17, -10, -50) with uniform scale 0.14, zero rotation and a (0, 5, 0) offset, then issues request 0xE78 through SoundElement_PlayFlatSound; returns zero. */
 
+/**
+ * Sets the scale, position, rotation and speed of the selection menu model preview and plays a sound.
+ * @return always zero.
+ */
 s32 Menu_PositionSelectionMenuModel(void) {
     SetupModelVector scale;
     SetupModelVector position;
@@ -34,9 +38,13 @@ s32 Menu_PositionSelectionMenuModel(void) {
 #include "types.h"
 #include "Preview/preview.h"
 #include "menu.h"
-/* Draw callback of the menu block: on draw event 1 in state 3 it clears the fill mode g_menuModelFillEnabled, sets the fill
- * colour g_menuModelFillColor to opaque white, scissors the display list to the full screen and, when the block record at
- * +0x08 holds a model, draws it once in fill mode 1 at alpha 210, then restores the fill state. Returns zero. */
+/**
+ * On draw event 1 in phase 3, draws the screen's model once in fill mode at alpha 210 with a full screen scissor, then restores the fill state.
+ * @param window unused window.
+ * @param item unused item.
+ * @param event draw event, only 1 acts.
+ * @return always zero.
+ */
 s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
     if (event == 1 && g_profileStatisticsScreen->menuPhase == 3) {
         g_menuModelFillEnabled = 0;
@@ -56,9 +64,14 @@ s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
     return 0;
 }
 
-/* On event 3 with value 0, calls MarkMenuEventHandled, hands Focus_AdvanceActiveSlot_Menu the menu block's active slot
-   (from g_profileStatisticsScreen), calls Focus_ShowUnlockedEntries with 0x6E,
-   Focus_RefreshProfileStatistics and Focus_RefreshUnlockedFocusLabel, and clears the menu block's focus word. Returns zero. */
+/**
+ * On event 3 with value 0, advances the active slot, shows its unlocked entries, refreshes the statistics and focus label and clears the focus.
+ * @param first unused.
+ * @param second unused.
+ * @param event event word whose high 16 bits give the event kind.
+ * @param value event value, only 0 acts.
+ * @return always zero.
+ */
 s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3 && value == 0) {
         MarkMenuEventHandled();
@@ -71,6 +84,10 @@ s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value)
     return 0;
 }
 
+/**
+ * Marks the event handled and puts the selection menu into its exit phase.
+ * @return always zero.
+ */
 s32 Menu_BeginSelectionMenuExit(void) {
     MarkMenuEventHandled();
     g_profileStatisticsScreen->menuPhase = 5;
@@ -78,13 +95,24 @@ s32 Menu_BeginSelectionMenuExit(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled with the arguments it was given and returns zero. */
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Menu_ConsumeSelectionMenuEvent(void) {
     MarkMenuEventHandled();
     return 0;
 }
 
-/* Calls the handler registered for event (tables g_selectionMenuHandlerEvents, g_selectionMenuHandlerKinds, g_selectionMenuHandlers). A row matches when its event equals event and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the selection menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param actor widget the event targets.
+ * @param event event identifier to match.
+ * @param eventValue first event argument passed to the handler.
+ * @param eventData second event argument passed to the handler.
+ * @param eventContext third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Menu_DispatchSelectionMenuEvent(void *actor, s32 event, s32 eventValue, s32 eventData, s32 eventContext) {
     char *entry;
     s32 offset;

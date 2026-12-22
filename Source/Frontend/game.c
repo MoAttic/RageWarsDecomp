@@ -17,8 +17,11 @@
 #include "Widget/widget_findwidgetatpoint.h"
 #include "Defs/defs.h"
 /* Localized label pointers for the memory-mode list (rev1 g_optionsResolutionLoRezChoiceLabels..g_optionsResolutionLetterboxChoiceLabels). */
-/* German Options_OpenOptionsScreen: the same options screen without the first (blood) list; the
-   widget resource ids are 6..0x14 lower and settings is first taken after the memory-mode labels. */
+/**
+ * Builds the German options screen: allocates its state, slides in the tabs, wraps the buttons, creates the resolution list and gamma slider, and locks widgets by controller mode.
+ * @param node root widget of the options menu.
+ * @return always zero.
+ */
 s32 Menu_OpenGameOptionsScreen(void *node) {
     Shared_Game *settings;
     MenuWidget *handle;
@@ -126,8 +129,10 @@ s32 Menu_OpenGameOptionsScreen(void *node) {
 
 /* unit FRONTEND_CLOSESETTINGSPAGE.CPP */
 #if defined(VERSION_DE)
-/* German Menu_DestroyOptionsPage: releases the object g_optionsPage holds through Cache_FreeMemory, clears
-   g_optionsPage, reloads the default language strings and returns zero. */
+/**
+ * Frees the German options page, clears its pointer and reloads the default language strings.
+ * @return always zero.
+ */
 s32 Frontend_CloseSettingsPage(void) {
     Cache_FreeMemory(g_optionsPage);
     g_optionsPage = 0;
@@ -150,7 +155,10 @@ enum { SHORTCUT_RESET = 80, SHORTCUT_SIX = 87, SHORTCUT_FIVE = 88 };
 enum { SHORTCUT_RESET = 92, SHORTCUT_SIX = 82, SHORTCUT_FIVE = 85 };
 #endif
 
-/* Handles the menu shortcut codes by selecting an entry and refreshing the screen. */
+/**
+ * Leaves the options page once its menu transition reaches mode 4, either switching to the stored screen or returning to the previous one.
+ * @return always zero.
+ */
 s32 Frontend_UpdateOptionsPageExit(void) {
     switch (SmpSlider_GetTransitionMode(g_optionsPage->menu)) {
     case 3:
@@ -167,6 +175,10 @@ s32 Frontend_UpdateOptionsPageExit(void) {
     return 0;
 }
 
+/**
+ * Maps the focused element to an exit value (reset, 6 or 5), then commits the options page and starts its closing transition.
+ * @return always zero.
+ */
 s32 Frontend_HandleOptionsPageShortcut(void) {
     s32 focusedElementIdResult;
     s32 shortcutHandled;
@@ -187,8 +199,10 @@ s32 Frontend_HandleOptionsPageShortcut(void) {
 }
 
 /* unit FRONTEND_CLOSEOPTIONSPAGE.CPP */
-/* Calls MarkMenuEventHandled, sets the exit value of the options page g_optionsPage points to to -1,
-   calls SmpSlider_SetTransitionMode on the page's menu with 2 and then Menu_CommitOptionsPage, returning zero. */
+/**
+ * Closes the options page with exit value -1, starting the transition and committing the page.
+ * @return always zero.
+ */
 s32 Frontend_CloseOptionsPage(void) {
     struct StateFrontendUpdateOptionsPageExit *state;
 
@@ -201,12 +215,18 @@ s32 Frontend_CloseOptionsPage(void) {
 }
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-/* Returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnOptionsEventZeroA(void) {
     return 0;
 }
 
-/* Returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnOptionsEventZeroB(void) {
     return 0;
 }
@@ -214,12 +234,18 @@ s32 Frontend_ReturnOptionsEventZeroB(void) {
 
 /* unit FRONTEND_RETURNGERMANOPTIONSEVENTZEROA.CPP */
 #if defined(VERSION_DE)
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * German event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnGermanOptionsEventZeroA(void) {
     return 0;
 }
 
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * German event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnGermanOptionsEventZeroB(void) {
     return 0;
 }
@@ -227,11 +253,18 @@ s32 Frontend_ReturnGermanOptionsEventZeroB(void) {
 
 /* unit FRONTEND_RETURNEUOPTIONSEVENTZEROA.CPP */
 #if defined(VERSION_EU)
+/**
+ * European event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnEuOptionsEventZeroA(void) {
     return 0;
 }
 
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * European event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnEuOptionsEventZeroB(void) {
     return 0;
 }
@@ -241,6 +274,15 @@ s32 Frontend_ReturnEuOptionsEventZeroB(void) {
 /* Calls the handler registered for eventKind (tables g_gameOptionsEventKinds, g_gameOptionsActorKinds, g_gameOptionsEventHandlers). A row matches when its event equals eventKind and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
 
+/**
+ * Calls the options page handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param menuActor widget the event targets.
+ * @param eventKind event identifier to match.
+ * @param eventDataOne first event argument passed to the handler.
+ * @param eventDataTwo second event argument passed to the handler.
+ * @param eventDataThree third event argument passed to the handler.
+ * @return the handler's result, or zero when no row matches.
+ */
 s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     GameOptionsEventHandler *entry;
     s32 index;
@@ -273,13 +315,10 @@ s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventD
 #include "Frontend/game_options_labels.h"
 #include "Defs/defs.h"
 
-/* Builds screen state g_gameOptionsScreenState: allocates its 0x10 bytes, registers resources (0x1BD - OPTIONS_RESOURCE_SHIFT) and (0x1C2 - OPTIONS_RESOURCE_SHIFT),
-   creates list 0x1BB/0x1BC at 0x4 with the three texts gameOptionsLabel(0), gameOptionsLabel(1) and gameOptionsLabel(2) and
-   selects byte 0x1B of the settings g_gameSettings, creates list (0x1BE - OPTIONS_RESOURCE_SHIFT)/(0x1BF - OPTIONS_RESOURCE_SHIFT) at 0x8 with gameOptionsLabel(3),
-   plus gameOptionsLabel(4) and gameOptionsLabel(5) unless Defs_GetMemorySize reports 0x400000, and selects settings byte
-   0x580, creates the 0x80-step slider (0x1C0 - OPTIONS_RESOURCE_SHIFT)/(0x1C1 - OPTIONS_RESOURCE_SHIFT) at 0x0 set to the settings word at 0x10,
-   registers (0x1C3 - OPTIONS_RESOURCE_SHIFT) and (0x1C4 - OPTIONS_RESOURCE_SHIFT), clears the word at 0xC, resets through Tsmos_DeactivateControllerState and returns
-   zero. */
+/**
+ * Builds the compact game options screen: the blood mode list when present, the resolution list limited by memory size, the gamma slider and wrapped buttons.
+ * @return always zero.
+ */
 s32 Frontend_CreateGameOptionsScreen(void) {
 
     Shared_Game *settings;
@@ -328,8 +367,10 @@ s32 Frontend_CreateGameOptionsScreen(void) {
 /* The message screen g_gameOptionsScreenState; its handled flag marks the message handled. */
 
 
-/* Releases the object g_gameOptionsScreenState holds through Cache_FreeMemory, calls Tsmos_ActivateControllerState, clears
-   g_gameOptionsScreenState and returns zero. */
+/**
+ * Frees the compact options screen state, reactivates the controller state and clears the pointer.
+ * @return always zero.
+ */
 s32 Frontend_DestroyCompactOptionsPage(void) {
     Cache_FreeMemory(g_gameOptionsScreenState);
     Tsmos_ActivateControllerState();
@@ -337,8 +378,10 @@ s32 Frontend_DestroyCompactOptionsPage(void) {
     return 0;
 }
 
-/* Marks the compact options page as activated and calls Tsmos_ActivateControllerState, once:
-   nothing happens when it is already activated. Returns zero. */
+/**
+ * Reactivates the controller state the first time it is called for the compact options page.
+ * @return always zero.
+ */
 s32 Frontend_ActivateCompactOptionsPage(void) {
     struct CompactOptionsPageView *state = g_gameOptionsScreenState;
 
@@ -349,9 +392,10 @@ s32 Frontend_ActivateCompactOptionsPage(void) {
     return 0;
 }
 
-/* Handles the menu message Menu_GetFocusedElementId reports after MarkMenuEventHandled: 0x1C3, 0x1BD, 0x1C2 and
-   0x1C4 send codes -1, 13, 12 and 14 to Random_SetMenuChoiceResult; a handled message then runs Menu_CommitCompactOptionsPage
-   and Menu_ReturnToPreviousScreen. Returns zero. */
+/**
+ * Maps the focused element to a menu choice result (-1, 13, 12 or 14), then commits the compact options and returns to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_HandleCompactOptionsShortcut(void) {
     s32 handled;
     MarkMenuEventHandled();
@@ -404,7 +448,10 @@ s32 Frontend_HandleCompactOptionsShortcut(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled, Random_SetMenuChoiceResult with -1, Menu_CommitCompactOptionsPage and Menu_ReturnToPreviousScreen, and returns zero. */
+/**
+ * Closes the compact options page with choice result -1, committing it and returning to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_CloseCompactOptionsPage(void) {
     MarkMenuEventHandled();
     Random_SetMenuChoiceResult(-1);
@@ -413,6 +460,15 @@ s32 Frontend_CloseCompactOptionsPage(void) {
     return 0;
 }
 
+/**
+ * Calls the compact options handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param menuActor widget the event targets.
+ * @param eventKind event identifier to match.
+ * @param eventDataOne first event argument passed to the handler.
+ * @param eventDataTwo second event argument passed to the handler.
+ * @param eventDataThree third event argument passed to the handler.
+ * @return the handler's result, or zero when no row matches.
+ */
 s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     CompactOptionsEventHandler *entry;
     MenuWidget *actor;
@@ -441,8 +497,10 @@ s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eve
     return 0;
 }
 
-/* Releases the object g_optionsShortcutScreen holds through Cache_FreeMemory, calls Tsmos_ActivateControllerState, clears g_optionsShortcutScreen, calls
-   Cinema_ReleaseSequenceContext_FrontendHandletaboptionsshortcut and returns zero. */
+/**
+ * Frees the tab options screen, reactivates the controller state and releases the cinema sequence context.
+ * @return always zero.
+ */
 s32 Frontend_DestroyTabOptionsPage(void) {
     Cache_FreeMemory(g_optionsShortcutScreen);
     Tsmos_ActivateControllerState();
@@ -451,7 +509,9 @@ s32 Frontend_DestroyTabOptionsPage(void) {
     return 0;
 }
 
-/* Deactivates the controller state and brings the shortcut menu image back on screen. */
+/**
+ * Deactivates the controller state and brings the shortcut menu image and its windows back on screen.
+ */
 static inline void Frontend_ReopenTabOptionsShortcut(void) {
     Tsmos_DeactivateControllerState();
     Frontend_StartMenuImageTransition(g_optionsShortcutScreen);
@@ -462,7 +522,9 @@ static inline void Frontend_ReopenTabOptionsShortcut(void) {
     Cinema_ReleaseSequenceContext();
 }
 
-/* Starts a random cup stage; when none can start, shows a message for 20 ticks instead of leaving the menu. */
+/**
+ * Starts a random cup stage, or shows a message for 20 ticks when none can start.
+ */
 static inline void Frontend_RetryTabOptionsShortcut(void) {
     Tsmos_DeactivateControllerState();
     if (ScenarioSetup_StartRandomCupStage() == 0) {
@@ -476,9 +538,10 @@ static inline void Frontend_RetryTabOptionsShortcut(void) {
     }
 }
 
-/* Handles the focused menu element of the tab options shortcut screen: one element reopens the screen, one retries
-   with a random cup stage, and the others pick menu choice results 12, 13, 14 or 23. A handled element then commits
-   the options page. Returns zero. */
+/**
+ * Maps the focused element of the tab options screen to reopening, retrying a random cup stage or a menu choice result, and commits the page when handled.
+ * @return always zero.
+ */
 s32 Frontend_HandleTabOptionsShortcut(void) {
     s32 handled;
     u32 message;
@@ -545,12 +608,24 @@ s32 Frontend_HandleTabOptionsShortcut(void) {
     return 0;
 }
 
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Frontend_ConsumeTabOptionsEvent(void) {
     MarkMenuEventHandled();
     return 0;
 }
 
-/* Calls the handler registered for eventKind (tables g_tabOptionsEventKinds, g_tabOptionsActorKinds, g_tabOptionsEventHandlers). A row matches when its event equals eventKind and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the tab options handler whose event kind matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param menuActor widget the event targets.
+ * @param eventKind event identifier to match.
+ * @param eventDataOne first event argument passed to the handler.
+ * @param eventDataTwo second event argument passed to the handler.
+ * @param eventDataThree third event argument passed to the handler.
+ * @return the handler's result, or zero when no row matches.
+ */
 s32 Frontend_DispatchTabOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     TabOptionsEventHandler *entry;
     s32 index;
@@ -590,8 +665,11 @@ unsigned int k_FrontendHandletaboptionsshortcutEncodedWords[2] = {
 #include "Ui/Tsmos/Smp/smp_fade.h"
 /* Per-language label pointer tables, indexed by the settings language byte (0x581). */
 
-/* eu-x Options_CreateOptionsPage: the PAL options page with its own resource ids, plus the caption widget
-   0x5E whose text is set from the per-language table g_optionsLocalizedShortcutText. */
+/**
+ * Builds the European options page: fade widget, per-language blood, screen layout and resolution lists, gamma slider, buttons and caption text.
+ * @param node root widget used to find the caption item.
+ * @return always zero.
+ */
 s32 Menu_CreateLocalizedSettingsPage(void *node) {
     Shared_Game *settings;
     void *firstList;
@@ -641,6 +719,10 @@ s32 Menu_CreateLocalizedSettingsPage(void *node) {
 
 /* unit MENU_DRAWCLIPPEDWIDGETSIBLINGS.CPP */
 #if defined(VERSION_EU_X)
+/**
+ * Frees the options page, clears its pointer and reloads the strings of the current language.
+ * @return always zero.
+ */
 int Menu_DestroyEuxOptionsAndReloadLanguage(void) {
     Cache_FreeMemory(g_optionsPage);
     g_optionsPage = 0;
@@ -652,8 +734,14 @@ int Menu_DestroyEuxOptionsAndReloadLanguage(void) {
 /* unit GAME.CPP */
 #if defined(VERSION_EU_X)
 #include "Game/game.h"
-/* Language selector, previous entry: on the confirm press (press == 1) steps the language byte down (0 wraps to 2), shows the
-   new language's label in item 0x5E and plays sound 0xE81. */
+/**
+ * On a confirm press steps the language setting down with wrap, shows its label and plays a sound.
+ * @param window widget tree holding the label item.
+ * @param b unused.
+ * @param c unused.
+ * @param press press state, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press) {
     MarkMenuEventHandled();
     if (press != 1) {
@@ -670,7 +758,14 @@ s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press) {
 #endif
 
 #if defined(VERSION_EU_X)
-/* Language selector, next entry: as Frontend_SelectPreviousLanguage but steps the language byte up (2 wraps to 0). */
+/**
+ * On a confirm press steps the language setting up with wrap, shows its label and plays a sound.
+ * @param window widget tree holding the label item.
+ * @param b unused.
+ * @param c unused.
+ * @param press press state, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectNextLanguage(void *window, s32 b, s32 c, s32 press) {
     MarkMenuEventHandled();
     if (press != 1) {

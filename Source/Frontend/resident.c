@@ -9,8 +9,10 @@
 #include "Game/game.h"
 
 /* unit FRONTEND_FREEPAGE67SCREEN.CPP */
-/* Releases the object g_residentChoiceScreen holds through Cache_FreeMemory, clears g_residentChoiceScreen, calls Tsmos_SetMenuModelFlag with 2
-   and returns zero. */
+/**
+ * Frees the resident choice screen, clears its pointer and sets the menu model flag to 2.
+ * @return always zero.
+ */
 s32 Frontend_FreePage67Screen(void) {
     Cache_FreeMemory(g_residentChoiceScreen);
     g_residentChoiceScreen = 0;
@@ -19,18 +21,22 @@ s32 Frontend_FreePage67Screen(void) {
 }
 
 /* unit FRONTEND_UPDATEPAGE67EXIT.CPP */
-/* Calls Tsmos_SetMenuModelFlag with 2 and returns zero. */
+/**
+ * Sets the menu model flag to 2.
+ * @return always zero.
+ */
 s32 Frontend_ClearPage67ModeFlag(void) {
     Tsmos_SetMenuModelFlag(2);
     return 0;
 }
 
-/* Event callback for screen g_residentChoiceScreen: on event 1 while Frontend_GetMenuImageState reports the screen in state
-   1 it advances the screen through Frontend_DrawMenuImage and Frontend_AdvanceMenuImageTransition, and when that leaves it in
-   state 2 it calls MarkMenuEventHandled, clears the pause word g_simpleObjectPauseState (0x180C past the match objects
-   at g_frontendScreenStatus), stops those objects and the ones 0x48 bytes before them, releases resource 0x24
-   of g_world_AchieveUpdateresultsscreen, restarts Cache_SetResourceActivityState when Cache_GetResourceActivityState reports it idle, and calls
-   SoundElement_DisableMusicGainOverride and Stage_StartConfiguredMatch. Returns zero. */
+/**
+ * On event 1, advances the menu image transition and, when it completes, resets the pools, loads the level resources and starts the configured match.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_UpdatePage67Exit(s32 element, s32 eventId, s32 event) {
     s32 *pause;
     if (event == 1) {
@@ -58,12 +64,18 @@ s32 Frontend_UpdatePage67Exit(s32 element, s32 eventId, s32 event) {
 }
 
 /* unit FRONTEND_HANDLEPAGE67CHOICE.CPP */
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_IgnorePage67Event(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled with the arguments it was given and returns zero. */
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Frontend_AcknowledgePage67Event(void) {
     MarkMenuEventHandled();
     return 0;
@@ -79,6 +91,10 @@ enum { MENU_PAGE67_START_RANDOM_CUP_STAGE = 988, MENU_PAGE67_SWITCH_SCREEN = 989
 enum { MENU_PAGE67_START_RANDOM_CUP_STAGE = 984, MENU_PAGE67_SWITCH_SCREEN = 985 };
 #endif
 
+/**
+ * Handles the focused element: switches to screen 1, or tries a random cup stage and falls back to screen 20 when none starts.
+ * @return always zero.
+ */
 s32 Frontend_HandlePage67Choice(void) {
     MarkMenuEventHandled();
     switch (Menu_GetFocusedElementId()) {
@@ -103,6 +119,15 @@ s32 Frontend_HandlePage67Choice(void) {
 /* Calls the handler registered for eventKind (tables g_residentEventEntries, g_residentActorEventKinds, g_residentActorEventHandlers). A row matches when its event equals eventKind and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
 
+/**
+ * Calls the resident actor handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param menuActor widget the event targets.
+ * @param eventKind event identifier to match.
+ * @param eventDataOne first event argument passed to the handler.
+ * @param eventDataTwo second event argument passed to the handler.
+ * @param eventDataThree third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchResidentActorEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     ResidentActorEventHandler *entry;
     s32 index;
@@ -135,6 +160,15 @@ s32 Frontend_DispatchResidentActorEvent(void *menuActor, s32 eventKind, s32 even
 /* unit FRONTEND_DISPATCHRESIDENTACTORTABLEEVENT.CPP */
 #if defined(VERSION_US)
 
+/**
+ * Calls the resident table handler whose event matches and whose actor kind equals the actor's character or the 30000 wildcard.
+ * @param actor actor the event targets.
+ * @param event event identifier to match.
+ * @param eventArg2 first event argument passed to the handler.
+ * @param eventArg3 second event argument passed to the handler.
+ * @param eventArg4 third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchResidentActorTableEvent(ActorDefinitionHeader *actor, s32 event, s32 eventArg2, s32 eventArg3, s32 eventArg4) {
     s32 index;
     index = 0;

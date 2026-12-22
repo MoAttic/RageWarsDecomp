@@ -41,10 +41,11 @@
 #define WID_48 72
 #define WID_49 73
 #endif
-/* Builds the options screen: clears the per-player settings, retires bots that are no longer wanted, allocates
- * the screen record in g_playModeMenuState and picks the button layout. The layout is 3 when any human is on a pad
- * that Defs_TestBit reports in group 0 (or the game flag 0x20000000 is set), 2 for group 1, else the
- * default; it positions the first widget and shows or hides the sibling widgets. */
+/**
+ * Builds the play mode menu: clears the player settings, resets profiles, allocates the menu state and picks the button layout from the unlock groups of the active profiles.
+ * @param menu root widget of the play mode menu.
+ * @return always zero.
+ */
 s32 Frontend_InitPlayModeMenu(void *menu) {
     CGameStatus *counters = &g_gameSettings.counters;
     MenuWidget *title;
@@ -154,8 +155,10 @@ s32 Frontend_InitPlayModeMenu(void *menu) {
     return 0;
 }
 
-/* Applies the play mode picked on the front-end menu: sets the next screen, the controller mode and which players
- * join, then hands the screen record on. */
+/**
+ * Applies the play mode picked on the menu: sets the next screen, the controller mode and which players join, then starts the exit transition.
+ * @return always zero.
+ */
 s32 Frontend_ApplyModeChoice(void) {
     Shared_PlayerSettingsRecord *status;
     Shared_Game *settings;
@@ -262,6 +265,10 @@ s32 Frontend_ApplyModeChoice(void) {
     return 0;
 }
 
+/**
+ * Frees the play mode menu state and clears the pointer to it.
+ * @return always zero.
+ */
 s32 Frontend_DestroyPlayModeMenu(void) {
     Cache_FreeMemory(g_playModeMenuState);
     g_playModeMenuState = 0;
@@ -279,6 +286,10 @@ s32 Frontend_DestroyPlayModeMenu(void) {
    target test removed. */
 
 
+/**
+ * Runs the play mode menu each frame: counts down the opening delay, scrolls the title while the menu is shown and switches to the chosen screen when the exit transition ends.
+ * @return always zero.
+ */
 s32 Frontend_UpdatePlayModeMenu(void) {
     s32 result;
 
@@ -315,7 +326,14 @@ s32 Frontend_UpdatePlayModeMenu(void) {
 }
 
 /* unit FRONTEND_DISPATCHPLAYMODEEVENT.CPP */
-/* On event 3 with value 0xA, marks the menu event handled, sets the play-mode menu state value to 0x1C and starts the menu's exit transition. Returns zero. */
+/**
+ * On event 3 with value 10, marks the event handled, selects screen 28 and starts the exit transition.
+ * @param first unused.
+ * @param second unused.
+ * @param event event word whose high 16 bits give the event kind.
+ * @param value event value, only 10 acts.
+ * @return always zero.
+ */
 s32 Frontend_HandlePlayModeShortcut(void *first, void *second, u32 event, s32 value) {
     PlayModeMenuState *state;
 
@@ -328,13 +346,24 @@ s32 Frontend_HandlePlayModeShortcut(void *first, void *second, u32 event, s32 va
     return 0;
 }
 
-/* Marks the menu event handled and does nothing else. Returns zero. */
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Frontend_ConsumePlayModeEvent(void) {
     MarkMenuEventHandled();
     return 0;
 }
 
-/* Calls the handler registered for event (tables g_playModeEventIds, g_playModeEventKinds, g_playModeEventHandlers). A row matches when its event equals event and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the play mode handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventTarget widget the event targets.
+ * @param event event identifier to match.
+ * @param itemId first event argument passed to the handler.
+ * @param value second event argument passed to the handler.
+ * @param context third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchPlayModeEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context) {
     PlayModeEventHandler *entry;
     s32 index;

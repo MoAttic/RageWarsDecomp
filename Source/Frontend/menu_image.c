@@ -6,8 +6,9 @@
 #include "Scene/cache_allocateresourceat.h"
 
 /* unit MENU_IMAGE.CPP */
-/* Clears the 22 owned-equipment flags of each of the 4 player records in
-   g_playerSettings_Achieve; for each active player it looks up the player's model kind through Scene_FindActorDefinition and marks each of its 8 slot ids at least 1219 as owned (the owned flag indexed by the id less 1219), then refreshes the player's loadout columns through Equip_LoadEquipmentSelections. */
+/**
+ * Clears the owned weapon flags of the four players and, for each enabled player, marks the weapons their character model carries and loads their selections.
+ */
 void Frontend_ResetEquipmentFromCharacter(void) {
     Shared_PlayerSettingsRecord *record;
     struct Model *model;
@@ -33,7 +34,10 @@ void Frontend_ResetEquipmentFromCharacter(void) {
     }
 }
 
-/* Counts how many of the four panel entries g_equipmentAndResultsScreen points to have their active word equal to one. */
+/**
+ * Counts the equipment panels that are in state 1.
+ * @return the number of active panels.
+ */
 s32 Frontend_CountActiveEquipmentPanels(void) {
     s32 count = 0;
     s32 i;
@@ -46,10 +50,11 @@ s32 Frontend_CountActiveEquipmentPanels(void) {
     return count;
 }
 
-/* Moves the cursor of player p's entry of g_equipmentAndResultsScreen to column c: unless c is 5 it
-   hides the item whose id g_equipmentPrimaryWidgetIds[p][c] names in the screen window, shows the item
-   g_equipmentSecondaryWidgetIds[p][c] names with alpha 0x96, stores c as the entry's selection and redraws that
-   column through Equip_ShowEquipChoice with the entry's value for it. */
+/**
+ * Moves a player's cursor to a column: shows its widgets, highlights its label, stores the selection and redraws the column's choice.
+ * @param player index of the player whose cursor moves.
+ * @param column column to select, 5 skips the primary widget.
+ */
 void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
     struct ResourceSmpFlickerCreateFlickerWidget *item;
 
@@ -64,8 +69,10 @@ void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
     Equip_ShowEquipChoice(player, column, g_equipmentAndResultsScreen->panels[player].values[column]);
 }
 
-/* Releases the object g_equipmentAndResultsScreen holds through Cache_FreeMemory, clears g_equipmentAndResultsScreen, calls
-   Tsmos_ActivateControllerState and Tsmos_SetMenuModelFlag with 2, and returns zero. */
+/**
+ * Frees the equipment screen, reactivates the controller state and sets the menu model flag to 2.
+ * @return always zero.
+ */
 s32 Frontend_FreeEquipmentScreen(void) {
     Cache_FreeMemory(g_equipmentAndResultsScreen);
     g_equipmentAndResultsScreen = 0;
@@ -74,12 +81,14 @@ s32 Frontend_FreeEquipmentScreen(void) {
     return 0;
 }
 
-/* Handles an input event for the entry of g_equipmentAndResultsScreen the low half of the third argument
-   selects: when that entry is active, the high half is 3 and the fourth argument is zero, it calls
-   MarkMenuEventHandled, resets the entry through Equip_LoadEquipmentSelections, redraws its six columns and then its
-   selected column through Equip_ShowEquipChoice, and plays sound 0xE7C; it always returns zero. Written
-   from the assembly; the entries are an array member of the screen so each column offset is
-   summed before the base is added. */
+/**
+ * For an active panel on event type 3 with value 0, reloads the player's owned selections, redraws all six columns and plays a sound.
+ * @param first unused.
+ * @param second unused.
+ * @param event event word, low 16 bits the player index and high 16 bits the event kind.
+ * @param held event value, only 0 acts.
+ * @return always zero.
+ */
 s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s32 held) {
     s32 index;
     s32 i;
@@ -105,7 +114,14 @@ s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s3
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, when the fourth argument is one and the entry of g_equipmentAndResultsScreen the third argument selects has a nonzero state word with its active word equal to one, plays sound 0xE7B through SoundElement_PlayFlatSound and calls Equip_MoveEquipmentColumn with the entry index and 1, returning zero. */
+/**
+ * When the event value is 1 and the panel has a mode and is active, plays a sound and moves its column cursor back.
+ * @param first unused.
+ * @param second unused.
+ * @param slot player index.
+ * @param active event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
 
@@ -121,7 +137,14 @@ s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, 
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, when the fourth argument is one and the entry of g_equipmentAndResultsScreen the third argument selects has a nonzero state word with its active word equal to one, plays sound 0xE7B through SoundElement_PlayFlatSound and calls Equip_MoveEquipmentColumn with the entry index and -1, returning zero. */
+/**
+ * When the event value is 1 and the panel has a mode and is active, plays a sound and moves its column cursor forward.
+ * @param first unused.
+ * @param second unused.
+ * @param slot player index.
+ * @param active event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
 
@@ -137,7 +160,14 @@ s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, when the fourth argument is one and the entry of g_equipmentAndResultsScreen the third argument selects is in mode two (its state word) with its word at 0x4B0 equal to one, plays sound 0xE7B through SoundElement_PlayFlatSound and calls Equip_CycleEquipmentChoice with the entry index and -1, returning zero. */
+/**
+ * When the event value is 1 and the panel is active in mode 2, plays a sound and steps its choice back.
+ * @param first unused.
+ * @param second unused.
+ * @param slot player index.
+ * @param active event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
 
@@ -153,7 +183,14 @@ s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, 
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, when the fourth argument is one and the entry of g_equipmentAndResultsScreen the third argument selects is in mode two (its state word) with its word at 0x4B0 equal to one, plays sound 0xE7B through SoundElement_PlayFlatSound and calls Equip_CycleEquipmentChoice with the entry index and 1, returning zero. */
+/**
+ * When the event value is 1 and the panel is active in mode 2, plays a sound and steps its choice forward.
+ * @param first unused.
+ * @param second unused.
+ * @param slot player index.
+ * @param active event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
 
@@ -169,7 +206,13 @@ s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 
     return 0;
 }
 
-/* Cancels a player's selection or schedules the menu transition according to the current selection state. */
+/**
+ * Cancels a player's equipment step: from the active state it schedules the screen exit, from the confirmed state it reopens the player's panel.
+ * @param a unused.
+ * @param b unused.
+ * @param player event word whose low 16 bits give the player index.
+ * @return always zero.
+ */
 int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
  MarkMenuEventHandled();player &= 0xFFFF;
  switch(g_equipmentAndResultsScreen->panels[player].state) {
@@ -179,7 +222,15 @@ int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
  return 0;
 }
 
-/* Calls the handler registered for eventId (tables g_equipmentEventIds, g_equipmentEventActorKinds, g_equipmentEventHandlers). A row matches when its event equals eventId and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the equipment handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventTarget widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventCode first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param repeatCount third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     EquipmentEventHandler *entry;
     s32 index;
@@ -210,7 +261,10 @@ s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCod
 
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Common/weapon_marker_and_profile_views.h"
-/* A menu's title image: image id, RGB tint words, animation frame and a shown flag. */
+/**
+ * Draws a menu's title sprite at its animation frame with the menu's tint, scaled for the current video mode, while the menu image state is 1.
+ * @param menu menu image state to draw.
+ */
 void Frontend_DrawMenuImage(MenuImageState *menu) {
     s32 frame;
     float b, a;

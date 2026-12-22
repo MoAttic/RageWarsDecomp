@@ -2,8 +2,14 @@
 #include "Render/rangenode.h"
 
 /* unit MENUIMAGE.CPP */
-/* Clears the step, frame and state of a menu image, then stores the first value through
-   Frontend_SetMenuImageResource and the next three through Frontend_SetMenuImageColor. */
+/**
+ * Clears the step, frame and state of a menu image and stores its resource and three colour values.
+ * @param record menu image record.
+ * @param first resource value.
+ * @param second first colour value.
+ * @param third second colour value.
+ * @param fourth third colour value.
+ */
 void Frontend_InitMenuImage(s32 *record, s32 first, s32 second, s32 third, s32 fourth) {
     ((MenuImageState *)record)->step = 0;
     ((MenuImageState *)record)->frame = 0;
@@ -12,8 +18,10 @@ void Frontend_InitMenuImage(s32 *record, s32 first, s32 second, s32 third, s32 f
     Frontend_SetMenuImageColor(record, second, third, fourth);
 }
 
-/* Sets a menu image's step to one, frame to zero and state to one, then calls
-   SoundElement_PlayFlatSound with 0xE83. */
+/**
+ * Starts a menu image transition: step 1, frame 0, state 1, and plays a sound.
+ * @param record menu image record.
+ */
 void Frontend_StartMenuImageTransition(s32 *record) {
     ((MenuImageState *)record)->step = 1;
     ((MenuImageState *)record)->frame = 0;
@@ -21,8 +29,10 @@ void Frontend_StartMenuImageTransition(s32 *record) {
     SoundElement_PlayFlatSound(3715);
 }
 
-/* Advances the transition frame by the step; once the frame reaches 13 both are cleared and the
-   state becomes 2. */
+/**
+ * Advances the transition frame by the step and, at frame 13, clears frame and step and sets state 2.
+ * @param record menu image record.
+ */
 void Frontend_AdvanceMenuImageTransition(s32 *record) {
     ((MenuImageState *)record)->frame += ((MenuImageState *)record)->step;
     if (((MenuImageState *)record)->frame >= 13) {
@@ -32,30 +42,51 @@ void Frontend_AdvanceMenuImageTransition(s32 *record) {
     }
 }
 
-/* Returns the frame field of the record. */
+/**
+ * Reads the transition frame of a menu image.
+ * @param record menu image record.
+ * @return the frame field.
+ */
 s32 Frontend_GetMenuImageFrame(s32 *record) {
     return ((MenuImageState *)record)->frame;
 }
 
-/* Returns whether the menu image state equals 2, the transition-complete state. */
+/**
+ * Tests whether the menu image has reached the transition complete state.
+ * @param record menu image record.
+ * @return nonzero when the state is 2.
+ */
 s32 Frontend_IsMenuImageTransitionComplete(s32 *record) {
     return ((MenuImageState *)record)->state == 2;
 }
 
-/* Stores a value into the first word of a record; Frontend_SetMenuImageColor, which follows it, fills the
-   words after it. */
+/**
+ * Stores the resource value of a menu image.
+ * @param record menu image record.
+ * @param value resource value.
+ */
 void Frontend_SetMenuImageResource(s32 *record, s32 value) {
     ((MenuImageState *)record)->resource = value;
 }
 
-/* Stores three values into words 1 to 3 of a record; Frontend_SetMenuImageResource stores word 0. */
+/**
+ * Stores the three colour values of a menu image.
+ * @param record menu image record.
+ * @param first first colour value.
+ * @param second second colour value.
+ * @param third third colour value.
+ */
 void Frontend_SetMenuImageColor(s32 *record, s32 first, s32 second, s32 third) {
     ((MenuImageState *)record)->color[0] = first;
     ((MenuImageState *)record)->color[1] = second;
     ((MenuImageState *)record)->color[2] = third;
 }
 
-/* Returns the state field of the record. */
+/**
+ * Reads the state of a menu image.
+ * @param record menu image record.
+ * @return the state field.
+ */
 s32 Frontend_GetMenuImageState(s32 *record) {
     return ((MenuImageState *)record)->state;
 }

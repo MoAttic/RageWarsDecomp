@@ -22,8 +22,14 @@ unsigned int k_timedSubtractInstructionWords[3] = {
 #endif
 
 /* unit FRONTEND_RESUMEMATCHONINPUT.CPP */
-/* On event 3 with value 0xD, clears g_simpleObjectPauseState and calls Tsmos_RequestFrontendShutdown and SoundElement_DisableMusicGainOverride. Returns
-   zero. */
+/**
+ * On event type 3 with value 13, unpauses the game clock, requests the frontend shutdown and releases the music gain override.
+ * @param first unused.
+ * @param second unused.
+ * @param event event word whose high 16 bits give the event kind.
+ * @param value event value, only 13 acts.
+ * @return always zero.
+ */
 s32 Frontend_ResumeMatchOnInput(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3) {
         if (value != 13) {
@@ -36,7 +42,10 @@ s32 Frontend_ResumeMatchOnInput(void *first, void *second, u32 event, s32 value)
     return 0;
 }
 
-/* Calls MarkMenuEventHandled with the arguments it was given and returns zero. */
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Frontend_ConsumePauseMenuEvent(void) {
     MarkMenuEventHandled();
     return 0;
@@ -49,9 +58,10 @@ enum { START_MATCH = 67, RETURN_MENU = 62, WAIT_SHORT = 66, WAIT_LONG = 64 };
 enum { START_MATCH = 64, RETURN_MENU = 60, WAIT_SHORT = 65, WAIT_LONG = 62 };
 #endif
 
-/* Handles the menu message Menu_GetFocusedElementId reports after MarkMenuEventHandled: 0x40 clears g_simpleObjectPauseState and
-   calls Tsmos_RequestFrontendShutdown and SoundElement_DisableMusicGainOverride; 0x3C clears g_simpleObjectPauseState and calls Menu_SwitchToOptionsScreen; 0x41 and
-   0x3E wait 0x1F and 0x20 through SmXlate_SwitchScreen. Returns zero. */
+/**
+ * Handles the focused pause menu element: resumes the match, returns to the options screen, or switches to screen 31 or 32.
+ * @return always zero.
+ */
 s32 Frontend_ActivatePauseMenuAction(void) {
     s32 time;
 
@@ -81,6 +91,15 @@ s32 Frontend_ActivatePauseMenuAction(void) {
 /* Calls the handler registered for eventId (tables g_pauseMenuEventIds, g_pauseMenuEventActorKinds, g_pauseMenuEventHandlers). A row matches when its event equals eventId and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
 
+/**
+ * Calls the pause menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventTarget widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventCode first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param repeatCount third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     PauseMenuEventHandler *entry;
     s32 index;
@@ -109,10 +128,11 @@ s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCod
     return 0;
 }
 
-/* Builds screen state g_pauseTimedMenu as Frontend_CreateTimedMenu builds g_residentChoiceScreen: allocates its 0x20 bytes,
-   resets through Tsmos_ActivateControllerState, sets its selection at 0x1C to -1 and opens it as page 0x67 through
-   Frontend_InitMenuImage; then places the given window at 0x62, 0x45 in mode 1 of Frontend_GetCurrentVideoModeIndex_de, or at x
-   0x69 in mode 2. Returns zero. */
+/**
+ * Builds the pause confirmation state: allocates it, reactivates the controller state, opens its menu image and positions the window for the current screen mode.
+ * @param window window position pair to adjust.
+ * @return always zero.
+ */
 s32 Frontend_CreatePauseConfirmation(struct Pair14 *window) {
     g_pauseTimedMenu = Cache_AllocateMemory(32);
     Tsmos_ActivateControllerState();
@@ -128,8 +148,10 @@ s32 Frontend_CreatePauseConfirmation(struct Pair14 *window) {
 }
 
 /* unit TIMED_DESTROYPAUSECONFIRMATION.CPP */
-/* Releases the object g_pauseTimedMenu holds through Cache_FreeMemory, clears g_pauseTimedMenu, calls Tsmos_SetMenuModelFlag with 2
-   and returns zero. */
+/**
+ * Frees the pause confirmation state, clears its pointer and sets the menu model flag to 2.
+ * @return always zero.
+ */
 s32 Timed_DestroyPauseConfirmation(void) {
     Cache_FreeMemory(g_pauseTimedMenu);
     g_pauseTimedMenu = 0;
@@ -138,14 +160,23 @@ s32 Timed_DestroyPauseConfirmation(void) {
 }
 
 /* unit TIMED_SETCONFIRMATIONINPUTMODE.CPP */
-/* Calls Tsmos_SetMenuModelFlag with 2 and returns zero. */
+/**
+ * Sets the menu model flag to 2.
+ * @return always zero.
+ */
 s32 Timed_SetConfirmationInputMode(void) {
     Tsmos_SetMenuModelFlag(2);
     return 0;
 }
 
 /* unit TIMED_FINISHPAUSECONFIRMATIONTRANSITION.CPP */
-/* Event callback for screen g_pauseTimedMenu: on event 1 while Frontend_GetMenuImageState reports the screen in state 1 it advances the screen through Frontend_DrawMenuImage and Frontend_AdvanceMenuImageTransition, and when that leaves it in state 2 it calls Frontend_RequestScreenMode_AchieveUpdateresultsscreen(0) and MarkMenuEventHandled, clears the pause word g_simpleObjectPauseState (0x180C past the match objects at g_frontendScreenStatus), stops those objects and the ones 0x48 bytes before them, releases resource 0x24 of g_world_AchieveUpdateresultsscreen, restarts Cache_SetResourceActivityState when Cache_GetResourceActivityState reports it idle, stores 8 at 0x17F0 past the match objects, passes the screen's word at 0x1C to SmXlate_SwitchScreen and calls SoundElement_DisableMusicGainOverride, returning zero. */
+/**
+ * On event 1, advances the confirmation image transition and, when it completes, resets the pools, loads the level resources and switches to the stored screen.
+ * @param element unused menu element.
+ * @param eventId unused event identifier.
+ * @param event event value, only 1 acts.
+ * @return always zero.
+ */
 s32 Timed_FinishPauseConfirmationTransition(s32 element, s32 eventId, s32 event) {
     s32 *pause;
     if (event == 1) {
@@ -175,12 +206,18 @@ s32 Timed_FinishPauseConfirmationTransition(s32 element, s32 eventId, s32 event)
 }
 
 /* unit FRONTEND_CONSUMECONFIRMATIONEVENT.CPP */
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return always zero.
+ */
 s32 Frontend_ReturnConfirmationEventZero(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled with the arguments it was given and returns zero. */
+/**
+ * Marks the menu event as handled.
+ * @return always zero.
+ */
 s32 Frontend_ConsumeConfirmationEvent(void) {
     MarkMenuEventHandled();
     return 0;
@@ -200,6 +237,10 @@ enum { TIMED_MENU_ELEMENT_START_TRANSITION = 983, TIMED_MENU_ELEMENT_SWITCH_SCRE
 enum { TIMED_MENU_ELEMENT_START_TRANSITION = 979, TIMED_MENU_ELEMENT_SWITCH_SCREEN = 981 };
 #endif
 
+/**
+ * Handles the focused timed menu element: switches to screen 1, or sets the transition delay by controller mode and starts the menu image transition.
+ * @return always zero.
+ */
 s32 Timed_UpdateTimedScreen(void) {
     MarkMenuEventHandled();
     switch (Menu_GetFocusedElementId()) {
@@ -237,6 +278,15 @@ s32 Timed_UpdateTimedScreen(void) {
 /* Calls the handler registered for eventId (tables g_confirmationMenuEventIds, g_confirmationMenuEventActorKinds, g_confirmationMenuEventHandlers). A row matches when its event equals eventId and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
 
+/**
+ * Calls the confirmation menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventTarget widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventCode first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param repeatCount third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     ConfirmationMenuEventHandler *entry;
     s32 index;
@@ -265,9 +315,11 @@ s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 event
     return 0;
 }
 
-/* Builds screen state g_residentChoiceScreen: allocates its 0x1C bytes, resets through Tsmos_ActivateControllerState and opens
-   it as page 0x67 through Frontend_InitMenuImage; then places the given window at 0x62, 0x45 in mode 1 of
-   Frontend_GetCurrentVideoModeIndex_de, or at x 0x69 in mode 2. Returns zero. */
+/**
+ * Builds the resident choice screen state: allocates it, reactivates the controller state, opens its menu image and positions the window for the current screen mode.
+ * @param window window position pair to adjust.
+ * @return always zero.
+ */
 s32 Frontend_CreateTimedMenu(struct Pair14 *window) {
     g_residentChoiceScreen = Cache_AllocateMemory(28);
     Tsmos_ActivateControllerState();

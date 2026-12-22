@@ -12,6 +12,10 @@ unsigned int g_matchPackedCodeAddresses_de[3] = {
 
 #if defined(VERSION_DE)
 
+/**
+ * Wraps the two German loading hint buttons.
+ * @return always zero.
+ */
 s32 Match_ClearGermanLoadingHints(void) {
     SmpButton_WrapButtonWidget(469);
     SmpButton_WrapButtonWidget(470);
@@ -22,12 +26,10 @@ s32 Match_ClearGermanLoadingHints(void) {
 #if defined(VERSION_DE)
 #include "Menu/pak_load.h"
 
-/* Handles the menu message Menu_GetFocusedElementId reports after MarkMenuEventHandled. 0x1D5: when
-   Menu_GetPreviousScreenOwner(0) reports 0x16 it stops the menu object and the menu data g_playerViewRenderContext, releases
-   g_world_AchieveUpdateresultsscreen, restarts Cache_SetResourceActivityState when Cache_GetResourceActivityState reports it idle, sets the menu stage to 8
-   and sends Random_SetMenuChoiceResult 20, 10, 15 or 10 by the controller mode (3 for any other mode); otherwise
-   it sends 3. 0x1D6 sends 11 when Menu_GetPreviousScreenOwner(0) reports 11 and -1 otherwise. Either then calls
-   Menu_ReturnToPreviousScreen. Returns zero. */
+/**
+ * Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
+ * @return always zero.
+ */
 s32 Match_HandleMatchMessage(void) {
     MarkMenuEventHandled();
     switch (Menu_GetFocusedElementId()) {
@@ -88,6 +90,10 @@ s32 Match_HandleMatchMessage(void) {
    Menu_ReturnToPreviousScreen. Returns zero. */
 #include "Menu/pak_load.h"
 
+/**
+ * Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_HandleMatchMenuMessage(void) {
     MarkMenuEventHandled();
     switch (Menu_GetFocusedElementId()) {
@@ -137,8 +143,10 @@ s32 Frontend_HandleMatchMenuMessage(void) {
 }
 #endif
 
-/* Calls MarkMenuEventHandled, then passes 0xB to Random_SetMenuChoiceResult when Menu_GetPreviousScreenOwner reports 0xB for zero
-   and -1 otherwise, then calls Menu_ReturnToPreviousScreen. Returns zero. */
+/**
+ * Sends menu choice result 11 when the previous screen owner is 11, otherwise -1, and returns to the previous screen.
+ * @return always zero.
+ */
 s32 Frontend_CloseMatchMenu(void) {
     MarkMenuEventHandled();
     Random_SetMenuChoiceResult(Menu_GetPreviousScreenOwner(0) == 11 ? 11 : -1);
@@ -148,7 +156,15 @@ s32 Frontend_CloseMatchMenu(void) {
 
 /* unit MATCH_SPLIT.CPP */
 #if defined(VERSION_EU_X)
-/* Calls the handler of the first row of g_matchMenuEventIds whose event equals eventId and whose kind equals the actor's kind or is the any-kind wildcard 30000. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventObject widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventPayload first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param eventExtra third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Match_DispatchEuxMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
     for (i = 0; g_matchMenuEventIds[i].handler != 0; i++) {
@@ -168,7 +184,15 @@ typedef s32 (*MatchMenuEventHandler)(void *, s32, s32, s32, s32);
 
 
 
-/* Calls the handler of the first row of g_matchMenuEventIds whose event equals eventId and whose kind equals the actor's kind or is the any-kind wildcard 30000. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventObject widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventPayload first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param eventExtra third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Frontend_DispatchMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
     for (i = 0; g_matchMenuEventIds[i].handler != 0; i++) {
@@ -183,7 +207,15 @@ s32 Frontend_DispatchMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPay
 
 /* unit MATCH.CPP */
 #if defined(VERSION_DE)
-/* Calls the handler of the first row of g_germanMatchMenuEventIds whose event equals eventId and whose kind equals the actor's kind or is the any-kind wildcard 30000. Returns the handler's result, or zero when no row matches. */
+/**
+ * Calls the handler of the first German match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param eventObject widget the event targets.
+ * @param eventId event identifier to match.
+ * @param eventPayload first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param eventExtra third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Menu_DispatchGermanMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
     for (i = 0; g_germanMatchMenuEventIds[i].handler != 0; i++) {
@@ -199,6 +231,15 @@ s32 Menu_DispatchGermanMatchMenuEvent(void *eventObject, s32 eventId, s32 eventP
 /* unit MATCH_DISPATCHEUMATCHMENUEVENT.CPP */
 #if defined(VERSION_EU)
 
+/**
+ * Calls the handler of the first match menu row whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+ * @param pThis widget the event targets.
+ * @param event event identifier to match.
+ * @param eventPayload first event argument passed to the handler.
+ * @param eventValue second event argument passed to the handler.
+ * @param eventExtra third event argument passed to the handler.
+ * @return the handler's result, or zero when none matches.
+ */
 s32 Match_DispatchEuMatchMenuEvent(MenuWidget *pThis, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
     for (i = 0; g_matchMenuEventIds[i].handler != 0; i++) {

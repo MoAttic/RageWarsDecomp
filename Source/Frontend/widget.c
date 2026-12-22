@@ -12,16 +12,19 @@
 void Widget_DrawVisibleSiblings(Widget *node, sm_dldc event);
 
 /* unit WIDGET_DRAWTEXTWIDGET.CPP */
-/* Flushes the queued text sprite batches: when any are queued it selects render mode 0x53333 if
-   not already active, saves the clip rectangle and applies the queue's own, then walks the texture
-   pages from the lowest first page to the highest last page among the batches, loading each page
-   once through Node_GetBankTileTexture and Combine_BindImageTexture (stopping the page when it cannot load) and drawing
-   every batch's run of sprites on that page at depth 10 through Rect_DrawRect; finally it restores
-   the clip rectangle and empties the queue. */
+/**
+ * Sets the engine clip rectangle back to the given rectangle.
+ * @param clip rectangle to restore.
+ */
 static inline void Widget_RestoreClipBounds(struct WidgetRect *clip) {
     N64Eng_SetClipBounds(clip->left, clip->top, clip->right, clip->bottom);
 }
 
+/**
+ * Tests whether an area overlaps the area of any queued text batch, before an image is drawn.
+ * @param area screen rectangle to test.
+ * @return 1 when it overlaps a batch, otherwise 0.
+ */
 static inline s32 Widget_OverlapsTextBatchForClear(struct WidgetRect *area) {
     BatchRec *batch;
     s32 i;
@@ -37,6 +40,11 @@ static inline s32 Widget_OverlapsTextBatchForClear(struct WidgetRect *area) {
     return 0;
 }
 
+/**
+ * Tests whether an area overlaps the area of any queued text batch, before a gradient is drawn.
+ * @param area screen rectangle to test.
+ * @return 1 when it overlaps a batch, otherwise 0.
+ */
 static inline s32 Widget_OverlapsTextBatchForDraw(struct WidgetRect *area) {
     BatchRec *batch;
     s32 i;
@@ -54,6 +62,11 @@ static inline s32 Widget_OverlapsTextBatchForDraw(struct WidgetRect *area) {
 
 GlyphBuffer *Node_GetGlyphBuffer(s32);
 
+/**
+ * Starts a text batch for a font and style: saves the current clip bounds and loads the font's glyph buffer, spacing, line height and vertical offset.
+ * @param font font index.
+ * @param style style index.
+ */
 static inline void textBegin(u8 font, u8 style) {
     N64Eng_GetClipBounds(&g_frontendClipBounds.left, &g_frontendClipBounds.top,
                    &g_frontendClipBounds.right, &g_frontendClipBounds.bottom);
@@ -65,6 +78,11 @@ static inline void textBegin(u8 font, u8 style) {
     g_textVerticalOffset = Node_GetFontVerticalOffset((s8)font);
 }
 
+/**
+ * Tests whether the area of a new batch overlaps any queued text batch.
+ * @param next batch whose area is tested.
+ * @return 1 when it overlaps a queued batch, otherwise 0.
+ */
 static inline s32 textOverlaps(BatchRec *next) {
     s32 i;
     BatchRec *batch;
@@ -77,6 +95,11 @@ static inline s32 textOverlaps(BatchRec *next) {
     return 0;
 }
 
+/**
+ * Tests whether the current clip rectangle differs from the one the queued text batches use.
+ * @param current clip rectangle to compare.
+ * @return 1 when any edge differs, otherwise 0.
+ */
 static inline s32 textClipChanged(struct WidgetRect *current) {
     if (current->left != g_frontendClipBounds.left) return 1;
     if (current->top != g_textClipTop) return 1;
@@ -84,6 +107,9 @@ static inline s32 textClipChanged(struct WidgetRect *current) {
     return current->bottom != g_textClipBottom;
 }
 
+/**
+ * Draws the queued text sprite batches page by page, loading each glyph texture once and restoring the clip rectangle, then empties the queue.
+ */
 void Widget_FlushTextBatches(void) {
     u16 first;
     u16 last;
@@ -146,6 +172,11 @@ void Widget_FlushTextBatches(void) {
     g_textBatchCount = 0;
 }
 
+/**
+ * Draws an image widget as a textured rectangle at its alpha, with optional clipping, flushing overlapping text first.
+ * @param widget image widget to draw.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Widget_DrawImageWidget(WidgetFrontendDrawImageWidget *widget, sm_dldc args) {
     struct WidgetRect box;
     struct WidgetRect area;
@@ -185,6 +216,11 @@ void Widget_DrawImageWidget(WidgetFrontendDrawImageWidget *widget, sm_dldc args)
     }
 }
 
+/**
+ * Draws a gradient widget as a four-colour rectangle scaled by the context alpha, skipping it when every corner is transparent.
+ * @param widget gradient widget to draw.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Widget_DrawGradientWidget(WidgetLayout *widget, sm_dldc args) {
     struct WidgetRect box;
     struct WidgetRect area;
@@ -228,6 +264,11 @@ void Widget_DrawGradientWidget(WidgetLayout *widget, sm_dldc args) {
     }
 }
 
+/**
+ * Lays out a text widget's string by alignment, queues its glyph sprites as a text batch in the current font and flushes when 16 batches are queued.
+ * @param widget text widget to draw.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Widget_DrawTextWidget(TextWidget *widget, sm_dldc args) {
     struct WidgetRect box, saved, clip, area, current;
     s32 clipped, length, width, mismatch, count, i, tempX, tempY;
@@ -322,6 +363,11 @@ void Widget_DrawTextWidget(TextWidget *widget, sm_dldc args) {
 #include "Frontend/widget_layouts.h"
 
 void Widget_DrawWidget(DraftWidget *, sm_dldc);
+/**
+ * Draws the child of a choice widget that matches the context flags: disabled, selected or normal.
+ * @param widget choice widget.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 static inline void drawWidgetChoice(DraftWidget *widget, sm_dldc args) {
         struct WidgetRect area;
         struct WidgetRect box;
@@ -338,6 +384,11 @@ static inline void drawWidgetChoice(DraftWidget *widget, sm_dldc args) {
         }
 }
 
+/**
+ * Resets the render state, then draws the visible children of a group widget inside its clip rectangle.
+ * @param widget group widget.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 static inline void drawWidgetResetGroup(DraftWidget *widget, sm_dldc args) {
         struct WidgetRect box;
         struct WidgetRect saved;
@@ -360,6 +411,11 @@ static inline void drawWidgetResetGroup(DraftWidget *widget, sm_dldc args) {
         }
 }
 
+/**
+ * Draws the visible children of a group widget inside its clip rectangle.
+ * @param widget group widget.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 static inline void drawWidgetGroup(DraftWidget *widget, sm_dldc args) {
         struct WidgetRect box;
         struct WidgetRect area;
@@ -386,6 +442,11 @@ const unsigned int k_widgetConstantWords[1] = {
     0x10000B00,
 };
 #endif
+/**
+ * Draws a widget by its type: image, text, gradient, choice or group, or the registered callback for other types.
+ * @param widget widget to draw.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Widget_DrawWidget(DraftWidget *widget, sm_dldc args) {
     switch (widget->type) {
     case 3:
@@ -422,10 +483,14 @@ void Widget_DrawWidget(DraftWidget *widget, sm_dldc args) {
     }
 }
 
-/* Applies a widget's flags, opacity and scale to the draw context, computes its draw rectangle
-   (scaled about its centre when any scale is not 1) and its hit box, and clips the hit box to the
-   screen. Returns 1 when the widget is visible, and then moves the context origin and clip to the
-   draw rectangle. */
+/**
+ * Applies a widget's flags, opacity and scale to the draw context and computes its draw rectangle and clipped hit box.
+ * @param draw receives the draw rectangle.
+ * @param hit receives the hit box, clipped to the screen.
+ * @param widget widget to measure.
+ * @param ctx draw context that is updated.
+ * @return 1 when the widget is visible, and the context origin then moves to the draw rectangle, otherwise 0.
+ */
 s32 Widget_ComputeWidgetBounds(struct WidgetRect *draw, struct WidgetRect *hit, WidgetLayout *widget, sm_dldc *ctx) {
     u16 flags = widget->flags;
     s32 parentFlags = ctx->flags;
@@ -545,7 +610,11 @@ s32 Widget_ComputeWidgetBounds(struct WidgetRect *draw, struct WidgetRect *hit, 
    Node_ClampRectToClip_FrontendOpenresourcearchive (skipping the draw when nothing is left) and applies it with N64Eng_SetClipBounds; it then
    draws the widget through Widget_DrawWidget and restores the saved scissor if it was narrowed. */
 
-/* Resets the state and copies the two configured values after initialization. */
+/**
+ * Draws a visible widget inside its clip rectangle and restores the previous clip.
+ * @param widget widget to draw.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Widget_DrawVisibleWidgetClipped(Widget *widget, sm_dldc args) {
     struct WidgetRect box;
     struct WidgetRect area;
@@ -576,7 +645,11 @@ void Widget_DrawVisibleWidgetClipped(Widget *widget, sm_dldc args) {
     }
 }
 
-/* Walks a sibling node list and dispatches the by-value event to every node whose flag bit 3 is set. */
+/**
+ * Draws every node of a sibling list whose visible flag is set.
+ * @param node first node of the list.
+ * @param event draw context passed to each draw.
+ */
 void Widget_DrawVisibleSiblings(Widget *node, sm_dldc event) {
     for (; node != 0; node = node->next) {
         if (node->flags & 8) {
@@ -585,6 +658,9 @@ void Widget_DrawVisibleSiblings(Widget *node, sm_dldc event) {
     }
 }
 
+/**
+ * Flushes the queued text and resets the text clip bounds to the full viewport.
+ */
 void Widget_ResetTextClipBounds(void) {
 
     struct WidgetRect *state;
@@ -597,6 +673,11 @@ void Widget_ResetTextClipBounds(void) {
     state->bottom = g_frontendViewportHeight;
 }
 
+/**
+ * Sets or clears the visible flag, bit 3, of a widget.
+ * @param object widget to change.
+ * @param enabled nonzero sets the flag, zero clears it.
+ */
 void Widget_SetWidgetFlag08(void *object, int enabled) {
     u16 *flags = &((Widget *)(object))->flags;
     if (enabled) {
@@ -606,8 +687,11 @@ void Widget_SetWidgetFlag08(void *object, int enabled) {
     }
 }
 
-/* Sets or clears bit 1 of the flag halfword of a record according to the second
-   argument. */
+/**
+ * Sets or clears bit 0 of a widget's flags.
+ * @param record widget to change.
+ * @param enable nonzero sets the flag, zero clears it.
+ */
 void Widget_SetWidgetFlag01(struct Widget *record, int enable) {
     if (enable) {
         record->flags |= 1;
@@ -616,6 +700,11 @@ void Widget_SetWidgetFlag01(struct Widget *record, int enable) {
     }
 }
 
+/**
+ * Sets or clears bit 6 of a widget's flags.
+ * @param object widget to change.
+ * @param enabled nonzero sets the flag, zero clears it.
+ */
 void Widget_SetWidgetFlag40(void *object, int enabled) {
     u16 *flags = &((Widget *)(object))->flags;
     if (enabled) {
@@ -625,8 +714,11 @@ void Widget_SetWidgetFlag40(void *object, int enabled) {
     }
 }
 
-/* Sets or clears bit 0x100 of the flag halfword of a record according to the second
-   argument. */
+/**
+ * Sets or clears bit 8 of a widget's flags.
+ * @param object widget to change.
+ * @param enable nonzero sets the flag, zero clears it.
+ */
 void Widget_SetWidgetFlag100(void *object, int enable) {
     struct Widget *record = object;
     if (enable) {
@@ -636,16 +728,25 @@ void Widget_SetWidgetFlag100(void *object, int enable) {
     }
 }
 
-/* Stores two halfwords at offsets 0x14 and 0x16 of a record, a pair set together. */
+/**
+ * Stores two halfwords in a record.
+ * @param record record to change.
+ * @param first value stored in the first field.
+ * @param second value stored in the second field.
+ */
 void Widget_SetPairValues(struct Pair14 *record, s16 first, s16 second) {
     record->first = first;
     record->second = second;
 }
 
-/* Hit-tests a widget tree at point (px, py): unless a hit is already recorded it searches the
-   node's later siblings first, then offsets the origin by the node's position and searches its
-   children, and finally records the node itself when it has an id, its rectangle contains the
-   point and FindKindHandler accepts its selector. */
+/**
+ * Hit-tests a widget tree at a point, searching later siblings, then children, then the node itself, and records the first accepted node.
+ * @param hit receives the found node, and a set value stops the search.
+ * @param node node to search from.
+ * @param args draw context whose origin is offset down the tree.
+ * @param px point x.
+ * @param py point y.
+ */
 void Widget_FindWidgetAtPoint(WidgetPointHitView **hit, WidgetPointHitView *node, sm_dldc args, s32 px, s32 py) {
     if (*hit != 0) {
         return;
@@ -676,7 +777,11 @@ void Widget_FindWidgetAtPoint(WidgetPointHitView **hit, WidgetPointHitView *node
     }
 }
 
-/* Returns the union of the flag halfwords of every node in a linked list. */
+/**
+ * Combines the flags of every node in a sibling list.
+ * @param node first node of the list.
+ * @return the union of the flag halfwords.
+ */
 s32 Widget_CollectSiblingFlags(struct WidgetNode *node) {
     s32 flags = 0;
 
@@ -687,7 +792,11 @@ s32 Widget_CollectSiblingFlags(struct WidgetNode *node) {
     return flags;
 }
 
-/* Returns whether any node in a linked list has bit 3 set in its flag halfword. */
+/**
+ * Tests whether any node in a sibling list has the visible flag, bit 3.
+ * @param node first node of the list.
+ * @return 1 when one does, otherwise 0.
+ */
 s32 Widget_AnyVisibleSibling(struct WidgetNode *node) {
     u32 flags = 0;
 
@@ -698,7 +807,11 @@ s32 Widget_AnyVisibleSibling(struct WidgetNode *node) {
     return (flags >> 3) & 1;
 }
 
-/* Returns whether any node in a linked list has bit 0 set in its flag halfword. */
+/**
+ * Tests whether any node in a sibling list has bit 0 set.
+ * @param node first node of the list.
+ * @return 1 when one does, otherwise 0.
+ */
 s32 Widget_AnySiblingFlag01(struct WidgetNode *node) {
     s32 flags = 0;
 
@@ -709,7 +822,11 @@ s32 Widget_AnySiblingFlag01(struct WidgetNode *node) {
     return flags & 1;
 }
 
-/* Returns whether any node in a linked list has bit 6 set in its flag halfword. */
+/**
+ * Tests whether any node in a sibling list has bit 6 set.
+ * @param node first node of the list.
+ * @return 1 when one does, otherwise 0.
+ */
 s32 Widget_AnySiblingFlag40(struct WidgetNode *node) {
     u32 flags = 0;
 
@@ -720,7 +837,11 @@ s32 Widget_AnySiblingFlag40(struct WidgetNode *node) {
     return (flags >> 6) & 1;
 }
 
-/* Returns whether any node in a linked list has bit 8 set in its flag halfword. */
+/**
+ * Tests whether any node in a sibling list has bit 8 set.
+ * @param node first node of the list.
+ * @return 1 when one does, otherwise 0.
+ */
 s32 Widget_ListHasFlag100(struct WidgetNode *node) {
     u32 flags = 0;
 
@@ -731,8 +852,12 @@ s32 Widget_ListHasFlag100(struct WidgetNode *node) {
     return (flags >> 8) & 1;
 }
 
-/* Sums the halfword positions at offsets 0x14 and 0x16 along a linked list starting at a node and
-   reports the totals through the two pointers. */
+/**
+ * Sums the x and y offsets along a linked list starting at a node.
+ * @param node first node of the list.
+ * @param x receives the x total.
+ * @param y receives the y total.
+ */
 void Widget_SumNodeOffsets(struct WidgetAncestorOffsetView *node, s32 *x, s32 *y) {
     s32 sumX = node->x;
     s32 sumY = node->y;
@@ -748,11 +873,20 @@ void Widget_SumNodeOffsets(struct WidgetAncestorOffsetView *node, s32 *x, s32 *y
 
 /* unit FRONTEND_DRAWEUROPEANCLIPPEDCHILDREN.CPP */
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Callback placeholder that does nothing.
+ * @return always zero.
+ */
 s32 Frontend_ReturnZeroCallback(void) {
     return 0;
 }
 
 #if defined(VERSION_EU_X)
+/**
+ * Draws the visible children of a widget inside its clip rectangle and restores the previous clip.
+ * @param widget parent widget.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Frontend_DrawEuropeanClippedChildren(MenuWidget *widget, sm_dldc args) {
     Shared_Quad area;
     Shared_Quad basis;
@@ -777,6 +911,11 @@ void Frontend_DrawEuropeanClippedChildren(MenuWidget *widget, sm_dldc args) {
 }
 #endif
 #if defined(VERSION_US_REV1)
+/**
+ * Draws the visible children of a widget inside its clip rectangle and restores the previous clip.
+ * @param widget parent widget.
+ * @param args draw context holding the origin, scale, flags and alpha.
+ */
 void Frontend_DrawChildListWithClip(MenuWidget *widget, sm_dldc args) {
     Shared_Quad area;
     Shared_Quad basis;

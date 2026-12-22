@@ -9,9 +9,13 @@ typedef struct FrontendModelHeader {
     u8 prefix[28];
     u16 definitionIndex;
 } FrontendModelHeader;
-/* Scans the world's preview model id table for entries equal to id. For each one it loads the model's index and info
- * resources; when the model's actor definition has the expected character and the preview's kind, it binds model i to
- * the preview (Gobjinst_LoadModel with extra) and stops. */
+/**
+ * Scans the world's model id table for the given id and binds the first model whose actor definition has the expected character and the preview's kind.
+ * @param preview preview that receives the model.
+ * @param id model id to look for.
+ * @param extra extra value passed to the model loader.
+ * @param expected character the actor definition must have.
+ */
 void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
     ModelPreviewActor *previewState = &preview->sub190;
     Shared_World *scene = &g_world;
@@ -56,6 +60,10 @@ void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
 
 void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
 
+/**
+ * Draws a loaded preview model with fog off: sets the projection and render state, poses the actor at its transformed position and angle and draws it.
+ * @param self preview to draw.
+ */
 void Preview_DrawModelPreview(ModelPreview *self) {
     CVector3 local10;
     CVector3 local20;
@@ -107,8 +115,19 @@ void Preview_DrawModelPreview(ModelPreview *self) {
 
 #include "Ui/XFiles/x_plus.h"
 #include "Gobjinst/gobjinst_findnearestbonebounds.h"
-/* Starts a menu model preview: loads the projection, spawns the model through Scene_FindActorDefinition, keeps a copy
- * of its record, places it scaled to the screen and runs its first update. Returns the copy, or 0 when no model. */
+/**
+ * Starts a menu model preview: spawns its actor from the definition, keeps a copy of the record, scales and places it for the screen and runs its first update.
+ * @param self preview to initialize.
+ * @param id actor kind to look up.
+ * @param modelKind model kind used for the lookup.
+ * @param previewModelId model id the actor is created with.
+ * @param extra extra value passed to the model selection.
+ * @param position preview position.
+ * @param facing preview facing vector.
+ * @param scale angle value stored as the preview angle, in degrees.
+ * @param pitchDegrees pitch applied to the pose, in degrees.
+ * @return the stored copy of the actor definition, or 0 when no definition exists.
+ */
 void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 previewModelId, s32 extra, CVector3 position, CVector3 facing,
                        f32 scale, s32 pitchDegrees) {
     CVector3 scales;
@@ -160,28 +179,49 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
     return &self->copy4;
 }
 
-/* Copies the three-word vector passed by value into the preview's position. */
+/**
+ * Copies a vector into the preview's position.
+ * @param preview preview to update.
+ * @param v position vector.
+ */
 void Preview_SetPreviewPosition(PreviewPositionView *preview, CVector3 v) {
     preview->position = v;
 }
 
-/* Copies the three-word vector passed by value into the preview's facing. */
+/**
+ * Copies a vector into the preview's facing.
+ * @param preview preview to update.
+ * @param v facing vector.
+ */
 void Preview_SetPreviewFacing(PreviewFacingView *preview, CVector3 v) {
     preview->facing = v;
 }
 
-/* Stores angle as the preview's angle. */
+/**
+ * Stores the preview's angle.
+ * @param preview preview to update.
+ * @param angle angle value.
+ */
 void Preview_SetPreviewAngle(PreviewAngleView *preview, s32 angle) {
     preview->angle = angle;
 }
 
-/* Stores the transform-update flag of the preview object; Menu_ApplySlotValueGfx_FrontendDrawmodelpreview and Frontend_ConfirmEquipmentSelection call
-   it with zero, Preview_InitModelPreview writes the same flag directly and Preview_DrawModelPreview reads it. */
+/**
+ * Stores the transform update flag of a preview object.
+ * @param object preview object.
+ * @param value flag value, zero stops pose updates.
+ */
 void Preview_SetPreviewTransformUpdate(struct Object49C *object, s32 value) {
     object->value = value;
 }
 
-/* Clears the preview model type (sub190.type = 0xFFFF), then selects the matching preview model. */
+/**
+ * Clears the preview model type, then selects the matching preview model.
+ * @param preview preview that receives the model.
+ * @param id model id to look for.
+ * @param extra extra value passed to the model loader.
+ * @param expected character the actor definition must have.
+ */
 void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
     preview->sub190.type = 0xFFFF;
     Preview_SelectMatchingPreviewModel(preview, id, extra, expected);
@@ -197,6 +237,10 @@ void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 ex
 #if !(defined(VERSION_US_REV1))
 
 #endif
+/**
+ * Draws a menu model item with fog off: builds its matrix from position, speed-driven and fixed rotation and screen-scaled size, then queues and flushes the model.
+ * @param item menu model item to draw.
+ */
 void Preview_DrawMenuModelItem(MenuModelItem *item) {
  Matrix matrix;
  CVector3 position, transformed, scale;
@@ -275,6 +319,14 @@ unsigned int k_previewPointerPair[2] = {
 /* Initializes the six object parameters and clears its transient state. */
 s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
 
+/**
+ * Sets the two vectors of a model preview, clears its rotation and rotation speed and sets its model.
+ * @param preview preview to initialize.
+ * @param modelId model identifier to show.
+ * @param first first vector, the scale.
+ * @param second second vector, the position.
+ * @return the model handle the preview ends up with.
+ */
 s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *preview, s32 modelId, Triple first, Triple second) {
     preview->second = second;
     preview->first = first;
@@ -289,22 +341,38 @@ s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *p
     return preview->modelId;
 }
 
-/* Stores the preview rotation vector of the object. */
+/**
+ * Stores the rotation vector of a preview object.
+ * @param object preview object.
+ * @param vector rotation vector.
+ */
 void Frontend_SetPreviewRotation(struct PreviewRotationView *object, struct Triple vector) {
     object->rotation = vector;
 }
 
-/* Returns the preview rotation vector of the object by value. */
+/**
+ * Reads the rotation vector of a preview object.
+ * @param object preview object.
+ * @return the rotation vector by value.
+ */
 struct Triple Frontend_GetPreviewRotation(struct PreviewRotationView *object) {
     return object->rotation;
 }
 
-/* Stores the preview rotation speed vector of the object. */
+/**
+ * Stores the rotation speed vector of a preview object.
+ * @param object preview object.
+ * @param vector rotation speed vector.
+ */
 void Frontend_SetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object, struct Triple vector) {
     object->vector = vector;
 }
 
-/* Returns the preview rotation speed vector of the object by value. */
+/**
+ * Reads the rotation speed vector of a preview object.
+ * @param object preview object.
+ * @return the rotation speed vector by value.
+ */
 struct Triple Frontend_GetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object) {
     return object->vector;
 }

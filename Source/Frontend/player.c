@@ -26,7 +26,11 @@ const float g_playerResultsRodataFloats[7] = {
 
 
 
-/* Construct the four-player results/loadout menu and animate its panels into view. */
+/**
+ * Builds the four-player equipment and results screen, creating each player's panel and badge preview and sliding the side arrows into view.
+ * @param window root widget of the screen.
+ * @return always zero.
+ */
 s32 Player_CreateFourPlayerResults(void *window) {
 #if defined(VERSION_DE)
     enum { slotResource = 198, leftResource = 204, rightResource = 244,
@@ -121,7 +125,10 @@ s32 Player_CreateFourPlayerResults(void *window) {
     return 0;
 }
 
-/* Initialize four rotating result badges and reveal enabled player cards. */
+/**
+ * Initializes the four rotating result badges and reveals the panels of the enabled players.
+ * @return always zero.
+ */
 s32 Player_StartFourPlayerResults(void) {
     SetupModelVector scale;
     SetupModelVector position;
@@ -207,7 +214,10 @@ s32 Player_StartFourPlayerResults(void) {
     return 0;
 }
 
-/* Advance the four-player results screen one frame: slide the arrows, count the timer down, step the state. */
+/**
+ * Advances the four-player results screen one frame: slides the arrows, counts the timer down and steps the screen state.
+ * @return always zero.
+ */
 s32 Player_UpdateFourPlayerResults(void) {
     s32 i;
     s32 player;
@@ -277,9 +287,13 @@ s32 Player_UpdateFourPlayerResults(void) {
     return 0;
 }
 
-/* Draw callback of the four-player results screen: on draw event 1 in state 3 it resets the fill colour g_menuModelFillEnabled
-   and the colour table g_menuModelFillColor, scissors the display list to each active panel rectangle in g_menuPlayerScissorRects and draws
-   the panel, then clips to the full screen and draws the badge of every panel whose state is 1. Returns zero. */
+/**
+ * On draw event 1 in state 3, draws each active panel's preview inside its scissor rectangle, then draws the badge of every panel in state 1.
+ * @param window unused window.
+ * @param item unused item.
+ * @param event draw event, only 1 acts.
+ * @return always zero.
+ */
 s32 Player_DrawFourPlayerResults(void *window, void *item, s32 event) {
     s32 i;
     if (event == 1 && g_equipmentAndResultsScreen->state == 3) {
