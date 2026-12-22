@@ -14,7 +14,7 @@ docs_dir = "docs/Artifacts"
 
 [guard.budget]
 "style.javadoc" = 4215
-"header.owner-include" = 2422
+"header.owner-include" = 1927
 "header.unit-extern" = 2238
 "header.duplicate" = 331
 "header.duplicate-type" = 249

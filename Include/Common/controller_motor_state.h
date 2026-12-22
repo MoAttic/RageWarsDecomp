@@ -2,7 +2,7 @@
 #define COMMON_CONTROLLER_MOTOR_STATE_H
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
-#include "../../Sdk/Include/Libultra/Io/crc.h"
+u8 __osContDataCrc(u8 *data);
 
 
 
