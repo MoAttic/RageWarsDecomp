@@ -107876,11 +107876,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_and_assets_earlier_1C9F2C 0x00489F2C (INFO) : AT(0x1C9F2C) SUBALIGN(1)
     {
-        Leftover/Engine/codepointer_eu_1c9f2c.c.o(.data);
+        Source/Engine/retained_function_tails.c.o(.rodata.g_retainedMenuLabelAddress .rdata.g_retainedMenuLabelAddress);
     }
     .debug_symbols_and_assets_earlier_1C9F2C.bss ADDR(.debug_symbols_and_assets_earlier_1C9F2C) + SIZEOF(.debug_symbols_and_assets_earlier_1C9F2C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/codepointer_eu_1c9f2c.c.o(.bss .sbss COMMON);
+        Source/Engine/retained_function_tails.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -115728,11 +115728,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_and_assets_earlier_1E205C 0x004A205C (INFO) : AT(0x1E205C) SUBALIGN(1)
     {
-        Leftover/Engine/stringanno_eu_1e205c.c.o(.data);
+        Source/Engine/retained_function_tails.c.o(.rodata.g_retainedAnnoTag .rdata.g_retainedAnnoTag);
     }
     .debug_symbols_and_assets_earlier_1E205C.bss ADDR(.debug_symbols_and_assets_earlier_1E205C) + SIZEOF(.debug_symbols_and_assets_earlier_1E205C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/stringanno_eu_1e205c.c.o(.bss .sbss COMMON);
+        Source/Engine/retained_function_tails.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
