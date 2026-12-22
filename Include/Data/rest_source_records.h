@@ -1551,18 +1551,6 @@ typedef struct PlayerControllerStateAndTuningWordsUsLayout {
 } PlayerControllerStateAndTuningWordsUsLayout;
 typedef char PlayerControllerStateAndTuningWordsUsLayoutSizeCheck[sizeof(PlayerControllerStateAndTuningWordsUsLayout) == 76 ? 1 : -1];
 
-typedef struct PlayerControllerStateHeaderUsRev1Layout {
-    s32 ids[2];
-    float constant;
-    s32 ids2[2];
-} PlayerControllerStateHeaderUsRev1Layout;
-
-typedef struct PlayerControllerStateHeaderAlternateUsRev1Layout {
-    s32 ids[2];
-    float constant;
-    s32 ids2[2];
-} PlayerControllerStateHeaderAlternateUsRev1Layout;
-
 typedef struct WeaponControllerAndMovementTuningUsRev1Layout {
     s32 ids[2];
     void * reference;
@@ -2438,14 +2426,6 @@ typedef struct RestDecimalPowersPool5 { u32 prefix[2]; double powers[9]; char ta
 typedef struct PlayerPoolInitWords {
     s32 state;
 } PlayerPoolInitWords;
-
-typedef struct PlayerControllerStateThirteenWords {
-    s32 state;
-} PlayerControllerStateThirteenWords;
-
-typedef struct PlayerControllerStateEndWords {
-    s32 endState;
-} PlayerControllerStateEndWords;
 
 typedef struct RestBytes2 {
     u8 bytes[2];

@@ -96,8 +96,10 @@
 /* K_ACTORHANDLERANDNAVGOALPOINTERS.CPP */
 
 
-/* CONTROLLER_STATES.CPP: nav controller states 1-11 in id order, each its enter and update handlers then its tuning words. */
+/* Each navigation state stores both handlers and their tuning. */
 #if defined(VERSION_US_REV1)
+extern char addrLow_Nav_InitVisiblePursuit[];
+extern char addrLow_Nav_UpdateVisiblePursuit[];
 typedef struct NavControllerStateRecord {
     s32 id;
     void * enter;
@@ -108,7 +110,7 @@ typedef struct NavControllerStateRecord {
     u32 flags;
 } NavControllerStateRecord;
 
-NavControllerStateRecord g_navControllerStateRecords[11] __attribute__((aligned(4))) = {
+NavControllerStateRecord g_navControllerStateRecords[13] __attribute__((aligned(4))) = {
     { 1, (void *)((unsigned int)Nav_InitTargetFollowing - 0x80000000U), (void *)((unsigned int)Nav_UpdateTargetRouteFollow - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
     { 2, (void *)((unsigned int)Nav_InitRoamingWithJumps - 0x80000000U), (void *)((unsigned int)Nav_UpdateRoamingWithJumps - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
     { 3, (void *)((unsigned int)Nav_InitPursuitStrafe - 0x80000000U), (void *)((unsigned int)Nav_UpdatePursuitStrafe - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
@@ -120,13 +122,10 @@ NavControllerStateRecord g_navControllerStateRecords[11] __attribute__((aligned(
     { 9, (void *)((unsigned int)Nav_InitUnclaimedMarkerSearch - 0x80000000U), (void *)((unsigned int)Nav_SeekUnclaimedMarker - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
     { 10, (void *)((unsigned int)Nav_InitCarrierRoute - 0x80000000U), (void *)((unsigned int)Nav_FollowMarkerCarrierRoute - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
     { 11, (void *)((unsigned int)Nav_InitTimedJumpRoute - 0x80000000U), (void *)((unsigned int)Nav_UpdateTransientJumpRoute - 0x80000000U), { 0x00000000, 0x00000000 }, 1.0f, 5, 0x00000000 },
+    { 12, addrLow_Nav_InitNearbyUnrestrictedGoal, addrLow_Nav_SeekNearbyUnrestrictedGoal, { 0, 0 }, 1.0f, 5, 0 },
+    { 13, addrLow_Nav_InitVisiblePursuit, addrLow_Nav_UpdateVisiblePursuit, { 0, 0 }, 1.0f, 5, 0 },
 };
-typedef char g_navControllerStateRecordsSizeCheck[(sizeof(g_navControllerStateRecords) == 0x160) ? 1 : -1];
+typedef char g_navControllerStateRecordsSizeCheck[(sizeof(g_navControllerStateRecords) == 0x1A0) ? 1 : -1];
 
-/* Nav controller state 12, seek a nearby unrestricted goal; its tuning words open the player controller block that follows. */
-struct {
-    s32 id;
-    void * enter;
-    void * update;
-} g_navNearbyGoalStateHandlers __attribute__((aligned(4))) = { 12, (void *)addrLow_Nav_InitNearbyUnrestrictedGoal, (void *)addrLow_Nav_SeekNearbyUnrestrictedGoal };
+s32 g_navControllerEnd = -1;
 #endif

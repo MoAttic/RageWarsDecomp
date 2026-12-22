@@ -1659,10 +1659,31 @@ const float g_Weaponai_UpdateHeldFireConstantWords[1] = {
     1.0f,
 };
 
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
+float g_weaponChargeCooldownLimit = 0.1f;
+float g_weaponChargeSpinScale = 0.017453294f;
+float g_weaponChargeCueInterval = 2.5f;
+
+float g_weaponAnimatedFiringSpinDecay = 0.013613569f;
+float g_weaponAnimatedFiringSpinPeriod = 6.2831855f;
+float g_weaponSpinEaseToZeroLimit = 1.0471976f;
+float g_weaponSpinEaseToMiddleSectorLimit = 3.1415927f;
+float g_weaponSpinEaseToLastSectorLimit = 5.2359877f;
+float g_weaponNegativeSpinSpeedScale = 1.7904929f;
+float g_weaponNegativeSpinSpeedLimit = 1.0f;
+float g_weaponPositiveSpinSpeedScale = 1.7904929f;
+float g_weaponPositiveSpinSpeedLimit = 1.0f;
+float g_weaponReverseAnimationSpinScale = 1.7904929f;
+float g_weaponForwardAnimationSpinScale = 1.7904929f;
+float g_weaponStoppedAnimationSpeed = 1.0f;
+
+float g_ammoCostScreenMessageDuration = 1.0f;
+float g_ammoCostPlayerViewMessageDuration = 1.0f;
+float g_alternateFireLockedNoticeDuration = 1.0f;
+float g_alternateAmmoScreenMessageDuration = 1.0f;
+float g_alternateAmmoPlayerViewMessageDuration = 1.0f;
+
 float g_weaponTriggerCooldownLimit = 0.100000001f;
 float g_alternateFireMessageDuration = 1.0f;
-#endif
 
 /* The charge spin target weaponai.cpp reads; the reference holds it at the fact address (v7). */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)

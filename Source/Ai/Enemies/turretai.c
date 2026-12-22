@@ -673,18 +673,13 @@ const unsigned int g_turretUpDirectionLinkerFill[2] = {
 const CVector3 k_turretUpDirection = { 0.0f, 1.0f, 0.0f };
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_EU_X)
-#if defined(VERSION_DE)
-/* Two unread padding words between the aim jitter table and the behaviour literals; nothing reads them. */
-#endif
-#if defined(VERSION_EU_X)
-/* two stale words (8.0f, 23.0f as bit patterns) ahead of the up vector: linker fill, read by nothing */
+#if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/* Both versions retain 8.0f and 23.0f immediately before world up. */
 unsigned int g_turretUpDirectionLinkerFill[2] = {
     0x41000000, 0x41B80000,
 };
 /* world up, copied to the stack by CVector3_GetDirectionRotation2 */
 CVector3 k_turretUpDirection = { 0.0f, 1.0f, 0.0f };
-#endif
 #endif
 
 float k_turretVerticalAimUpperLimit = 0.999989986f;
