@@ -4327,7 +4327,7 @@ segments:
       - [0xC70FC, data, game_data/fill_C70FC]
       - [0xC7100, rodata, game_data/literals_Pickup_ApplySpecialPickup]
       - [0xC7178, rodata, game_data/g_specialPickupShieldDurationEu]
-      - [0xC7180, rodata, game_data/g_PickupToggleeffectandflashWords_us_C6E10]
+      - [0xC7180, rodata, game_data/k_pickupBonusSelectionConstants]
   - name: audio_disk_transfer_link_table
     type: code
     start: 0xC7188

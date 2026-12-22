@@ -4335,7 +4335,7 @@ segments:
       - [0xC6E5C, data, game_data/k_pickupMaximumColorComponentWord]
       - [0xC6E60, rodata, game_data/literals_Pickup_ApplySpecialPickup]
       - [0xC6EB8, rodata, game_data/literals_Pickup_ApplyPowerup]
-      - [0xC6EE0, rodata, game_data/g_PickupToggleeffectandflashWords_us_C6E10]
+      - [0xC6EE0, rodata, game_data/k_pickupBonusSelectionConstants]
   - name: controllerPakMessageDe_ErPak
     type: code
     start: 0xC6EE8

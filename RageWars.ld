@@ -53425,7 +53425,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Pickup_HandleItemUpdate) ? ALIGN(8) : .;
         Source/pickup.c.o(.rodata.literals_Pickup_HandleItemUpdate .rdata.literals_Pickup_HandleItemUpdate);
         . = MAX(., 0x410);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.rodata .rdata);
+        Source/Pickup/flash_constants.c.o(.rodata .rdata);
         . = MAX(., 0x418);
         . = DEFINED(__align8_s_controllerPakMessageUs_PActivecontrollerPak) ? ALIGN(8) : .;
         Source/Data/Frontend/A/constants.c.o(.data.s_controllerPakMessageUs_PActivecontrollerPak);
@@ -54137,7 +54137,7 @@ SECTIONS
         Source/onscrn.c.o(.bss .sbss COMMON);
         Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.bss .sbss COMMON);
+        Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/A/constants.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/cseq.c.o(.bss .sbss COMMON);
         Source/Data/AudioSequenceData/compact_sequence_constants.c.o(.bss .sbss COMMON);
@@ -54329,7 +54329,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Pickup_ClassifyMenuCode) ? ALIGN(8) : .;
         Source/pickup.c.o(.rodata.literals_Pickup_ClassifyMenuCode .rdata.literals_Pickup_ClassifyMenuCode);
         . = MAX(., 0x410);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.rodata .rdata);
+        Source/Pickup/flash_constants.c.o(.rodata .rdata);
     }
     .game_data_C6AD0.bss (NOLOAD) :
     {
@@ -54337,7 +54337,7 @@ SECTIONS
         Source/onscrn.c.o(.bss .sbss COMMON);
         Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.bss .sbss COMMON);
+        Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -54561,14 +54561,14 @@ SECTIONS
         . = DEFINED(__align8_g_specialPickupShieldDurationEu) ? ALIGN(8) : .;
         Source/pickup.c.o(.rodata.g_specialPickupShieldDurationEu .rdata.g_specialPickupShieldDurationEu);
         . = MAX(., 0x3C0);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.rodata .rdata);
+        Source/Pickup/flash_constants.c.o(.rodata .rdata);
     }
     .game_data_C6DC0.bss (NOLOAD) :
     {
         Source/onscrn.c.o(.bss .sbss COMMON);
         Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.bss .sbss COMMON);
+        Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -55284,7 +55284,7 @@ SECTIONS
         . = DEFINED(__align8_g_specialPickupShieldDurationEu) ? ALIGN(8) : .;
         Source/pickup.c.o(.rodata.g_specialPickupShieldDurationEu .rdata.g_specialPickupShieldDurationEu);
         . = MAX(., 0x80);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.rodata .rdata);
+        Source/Pickup/flash_constants.c.o(.rodata .rdata);
         . = MAX(., 0x88);
         . = DEFINED(__align8_g_pickupTrailingRodataEuX) ? ALIGN(8) : .;
         Source/pickup.c.o(.data.g_pickupTrailingRodataEuX);
@@ -55664,7 +55664,7 @@ SECTIONS
     .game_data_C7140.bss (NOLOAD) :
     {
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.bss .sbss COMMON);
+        Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/cseq.c.o(.bss .sbss COMMON);
         Source/Data/AudioSequenceData/compact_sequence_constants.c.o(.bss .sbss COMMON);
         Source/Data/AudioSequenceData/compact_sequence_ticks_to_seconds.c.o(.bss .sbss COMMON);
@@ -64277,7 +64277,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Pickup_HandleItemUpdate) ? ALIGN(8) : .;
         Source/pickup.c.o(.rodata.literals_Pickup_HandleItemUpdate .rdata.literals_Pickup_HandleItemUpdate);
         . = MAX(., 0x410);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.rodata .rdata);
+        Source/Pickup/flash_constants.c.o(.rodata .rdata);
         . = MAX(., 0x418);
         . = DEFINED(__align8_s_coonerText) ? ALIGN(8) : .;
         Source/Data/Overlays/Credits/linktables.c.o(.data.s_coonerText);
@@ -64740,7 +64740,7 @@ SECTIONS
         Source/onscrn.c.o(.bss .sbss COMMON);
         Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
-        Leftover/Pickup/pickup_toggleeffectandflash_data.c.o(.bss .sbss COMMON);
+        Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/linktables.c.o(.bss .sbss COMMON);
         Sdk/Libultra/libultra_exchangedebuglinkwords.c.o(.bss .sbss COMMON);
         Source/data.c.o(.bss .sbss COMMON);

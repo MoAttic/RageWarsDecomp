@@ -3409,7 +3409,6 @@ k_deviceUpdateTriggeredMotionUnit = 0x800C1E80;
 g_geometryModelPartDistanceConstant = 0x800C4998;
 g_Gobjinst_SampleInterpolatedBoneRotationConstants = 0x800C3E6C;
 g_FxWords_us_C69B8 = 0x800C6168;
-g_PickupToggleeffectandflashWords_us_C6E10 = 0x800C65C0;
 g_Gobjinst_BuildActorDirectionTiltConstants = 0x800C3F88;
 g_projectPointConstants = 0x800C4BBC;
 g_weaponChargeEntryCueAndRate_StorageWords = 0x800C3338;

@@ -4078,7 +4078,6 @@ g_FxWords_us_C69B8 = 0x800C5DB8;
 g_FxWords_us_C69C0 = 0x800C5DC0;
 g_FxWords_us_C69C4 = 0x800C5DC4;
 g_MenuMeasuremenutextWords_us_DDCD8 = 0x800DD0D8;
-g_PickupToggleeffectandflashWords_us_C6E10 = 0x800C6210;
 g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 = 0x800C2248;
 g_Weaponai_TryEnterAlternateAmmoModeConstantWords_de_eu_eu_x_us_us_C3AEC = 0x800C2EEC;
 g_Weaponai_TryEnterAlternateFireStateConstantWords_us_C3AE8 = 0x800C2EE8;

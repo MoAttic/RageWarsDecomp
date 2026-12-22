@@ -1234,7 +1234,7 @@ s32 Pickup_ToggleEffectAndFlash(Player *actorView) {
         input = k_pickupBonusSelectionConstants;
         ((GameplayCamera *)actorView->camera)->kickStep = 0;
         value = Graphu64_RandomFloat(input);
-        threshold = (&k_pickupBonusSelectionConstants)[1];
+        threshold = k_pickupFlashUnsignedThreshold;
         if (!(threshold <= value)) {
             converted = (s32)value;
         } else {

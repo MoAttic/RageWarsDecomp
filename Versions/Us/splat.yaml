@@ -4339,7 +4339,7 @@ segments:
       - [0xC6D8C, data, game_data/fill_C6D8C]
       - [0xC6D90, rodata, game_data/literals_Pickup_ApplySpecialPickup]
       - [0xC6DE8, rodata, game_data/literals_Pickup_ApplyPowerup]
-      - [0xC6E10, rodata, game_data/g_PickupToggleeffectandflashWords_us_C6E10]
+      - [0xC6E10, rodata, game_data/k_pickupBonusSelectionConstants]
       - [0xC6E18, data, game_data/s_controllerPakMessageUs_PActivecontrollerPak]
       - [0xC6E34, data, game_data/s_controllerPakMessageUs_AccessingThe]
       - [0xC6E44, data, game_data/s_controllerPakMessageUs_ExpansionPakFound]

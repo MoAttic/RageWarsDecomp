@@ -4389,7 +4389,7 @@ segments:
       - [0xCBFEC, data, game_data/s_mattText]
       - [0xCBFF0, rodata, game_data/literals_Pickup_ApplySpecialPickup]
       - [0xCC048, rodata, game_data/literals_Pickup_ApplyPowerup]
-      - [0xCC070, rodata, game_data/g_PickupToggleeffectandflashWords_us_C6E10]
+      - [0xCC070, rodata, game_data/k_pickupBonusSelectionConstants]
       - [0xCC078, data, game_data/s_coonerText]
       - [0xCC080, rodata, game_data/g_debugLinkIdentificationText]
       - [0xCC090, rodata, game_data/literals_Libultra_RunDebugLinkCommands]

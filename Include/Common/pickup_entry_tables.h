@@ -62,7 +62,8 @@ struct PowerupIdEntry {
 
 
 
-extern float k_pickupBonusSelectionConstants;
+extern const float k_pickupBonusSelectionConstants;
+extern const float k_pickupFlashUnsignedThreshold;
 
 /* The five 0x14-byte ammunition definitions searched at g_pickupWeaponDefinitions. */
 typedef struct AmmoPickupDefinition {

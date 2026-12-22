@@ -4360,7 +4360,7 @@ segments:
     subsegments:
       - [0xC7140, rodata, game_data/literals_Pickup_ApplySpecialPickup]
       - [0xC71B8, rodata, game_data/g_specialPickupShieldDurationEu]
-      - [0xC71C0, rodata, game_data/g_PickupToggleeffectandflashWords_us_C6E10]
+      - [0xC71C0, rodata, game_data/k_pickupBonusSelectionConstants]
       - [0xC71C8, data, game_data/g_pickupTrailingRodataEuX]
       - [0xC94B0, rodata, game_data/k_CseqEncodedWords]
       - [0xC94B8, rodata, game_data/g_alCSeqNewMarkerConstantWords]
