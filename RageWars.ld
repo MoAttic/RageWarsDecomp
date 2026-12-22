@@ -63514,8 +63514,10 @@ SECTIONS
         . = DEFINED(__align8_g_gameObjectMoveToXzKeepHeightConstants) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.rodata.g_gameObjectMoveToXzKeepHeightConstants .rdata.g_gameObjectMoveToXzKeepHeightConstants);
         . = MAX(., 0x1160);
-        . = DEFINED(__align8_k_breakableMotionRecordPointers_de) ? ALIGN(8) : .;
-        Source/Engine/Instance/gobjinst.c.o(.data.k_breakableMotionRecordPointers_de);
+        . = DEFINED(__align8_g_actorTypePrefix) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypePrefix);
+        . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x11A4);
         Source/Engine/Instance/root_motion_count.c.o(.data);
         . = MAX(., 0x11A8);
@@ -63756,8 +63758,10 @@ SECTIONS
         . = DEFINED(__align8_g_gameObjectMoveToXzKeepHeightConstants) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.rodata.g_gameObjectMoveToXzKeepHeightConstants .rdata.g_gameObjectMoveToXzKeepHeightConstants);
         . = MAX(., 0x1160);
-        . = DEFINED(__align8_s_robertsoText) ? ALIGN(8) : .;
-        Source/Engine/Instance/gobjinst.c.o(.data.s_robertsoText);
+        . = DEFINED(__align8_g_actorTypePrefix) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypePrefix);
+        . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x11A4);
         Source/Engine/Instance/root_motion_count.c.o(.data);
         . = MAX(., 0x11A8);
@@ -64739,7 +64743,10 @@ SECTIONS
         . = DEFINED(__align8_g_gameObjectMoveToXzKeepHeightConstants) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.rodata.g_gameObjectMoveToXzKeepHeightConstants .rdata.g_gameObjectMoveToXzKeepHeightConstants);
         . = MAX(., 0x8);
-        Leftover/Data/Overlays/Seven/Constants/g_overlayssevenconstantsretainedwords_us_cbf48.c.o(.data);
+        . = DEFINED(__align8_g_actorTypePrefix) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypePrefix);
+        . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
         Source/Engine/Instance/root_motion_count.c.o(.data);
         . = MAX(., 0x50);
@@ -64771,7 +64778,6 @@ SECTIONS
     .game_data_CBF40.bss (NOLOAD) :
     {
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/Seven/Constants/g_overlayssevenconstantsretainedwords_us_cbf48.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
@@ -65042,8 +65048,10 @@ SECTIONS
         . = DEFINED(__align8_g_gameObjectMoveToXzKeepHeightConstants) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.rodata.g_gameObjectMoveToXzKeepHeightConstants .rdata.g_gameObjectMoveToXzKeepHeightConstants);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_k_Sndplayer) ? ALIGN(8) : .;
-        Source/Engine/Instance/gobjinst.c.o(.data.k_Sndplayer);
+        . = DEFINED(__align8_g_actorTypePrefix) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypePrefix);
+        . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
         Source/Engine/Instance/root_motion_count.c.o(.data);
         . = MAX(., 0x50);
@@ -66835,7 +66843,10 @@ SECTIONS
         . = DEFINED(__align8_g_gameObjectMoveToXzKeepHeightConstants) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.rodata.g_gameObjectMoveToXzKeepHeightConstants .rdata.g_gameObjectMoveToXzKeepHeightConstants);
         . = MAX(., 0x8);
-        Leftover/Data/Overlays/Seven/Constants/g_overlayssevenconstantsretainedwords_usrev1_d1278.c.o(.data);
+        . = DEFINED(__align8_g_actorTypePrefix) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypePrefix);
+        . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
         Source/Engine/Instance/root_motion_count.c.o(.data);
         . = MAX(., 0x50);
@@ -66878,7 +66889,6 @@ SECTIONS
     .game_data_D1270.bss (NOLOAD) :
     {
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/Seven/Constants/g_overlayssevenconstantsretainedwords_usrev1_d1278.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);

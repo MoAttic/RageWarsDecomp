@@ -2750,12 +2750,6 @@ struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSyste
 
 
 
-
-
-
-extern void *g_actorTypeOperations[];
-
-
 /* Applies a blast from a source to a body when an owner is given: the strength comes from the falloff table
  * g_boneTwistImpulseCurve indexed by the source's remaining charges, times 0.5 and 0.3 and the kind (-2 for kind 5);
  * the body's reversed velocity is placed in its offset transform, an impulse at the source position is
@@ -3624,58 +3618,46 @@ const float g_gameObjectMoveToXzKeepHeightConstants[2] = {
 };
 #endif
 
-/* K_BREAKABLEMOTIONRECORDPOINTERS_DE.CPP */
-
+/* Eight bytes preceding the 15 actor kinds are outside the dispatch table. */
 #if defined(VERSION_DE)
-unsigned int k_breakableMotionRecordPointers_de[17] = {
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[311],
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[202], 0x00000000, 0x00000000,
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[315],
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[206], (unsigned int)&g_turretDispatchTriggerPairs_de[96], 0x00000000,
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[91],
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[139], 0x00000000,
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[239],
-    (unsigned int)&g_actionInitBreakableMotionRecordTable_de[32], 0x00000000, 0x00000000, 0x00000000,
-    0x00000000,
+void *g_actorTypePrefix[2] = {
+    &g_actionInitBreakableMotionRecordTable_de[311],
+    &g_actionInitBreakableMotionRecordTable_de[202],
 };
+#elif defined(VERSION_US)
+char g_actorTypePrefix[8] = "HequR\0\0Y";
+#elif defined(VERSION_EU)
+char g_actorTypePrefix[8] = "ROBERTSO";
+#elif defined(VERSION_EU_X)
+f32 g_actorTypePrefix[2] = { 1.5483116f, 1.5473337f };
+#elif defined(VERSION_US_REV1)
+f32 g_actorTypePrefix[2] = { 1.5522225f, 1.5512447f };
 #endif
 
-/* ACTOR_POSE_TUNING_CONSTANT_TAIL.CPP */
+/* Each operation record begins with the initializer and the callback used
+ * by Gobjinst_DispatchActorTypeUpdate. The same seven kinds have records
+ * in all five builds. */
+extern TypeEntry g_triggeredActorOperations;
+extern TypeEntry g_spawnActorOperations;
+extern TypeEntry g_turretActorOperations;
+extern TypeEntry g_actionActorOperations;
+extern TypeEntry g_damageActorOperations;
+extern TypeEntry g_movingActorOperations;
+extern TypeEntry g_breakableActorOperations;
 
-#if defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
-
-#endif
-
-/* S_ROBERTSOTEXT.CPP */
-#if defined(VERSION_EU)
-
-struct {
-    char text0[8];
-    unsigned int words1[15];
-} s_robertsoText = {
-    "ROBERTSO",
-    {
-        0x00000000, 0x00000000, 0x800C9370, 0x800C91BC, 0x800C8E40, 0x00000000, 0x800C8FF0, 0x800C90B0,
-        0x00000000, 0x800C9240, 0x800C8F04, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    },
+void *g_actorTypeOperations[15] = {
+    0, 0,
+    &g_triggeredActorOperations,
+    &g_spawnActorOperations,
+    &g_turretActorOperations,
+    0,
+    &g_actionActorOperations,
+    &g_damageActorOperations,
+    0,
+    &g_movingActorOperations,
+    &g_breakableActorOperations,
+    0, 0, 0, 0,
 };
-#endif
-
-
-
-/* GAMEOBJECT_BUILDTARGETAIMORIENTATION.CPP */
-
-#if defined(VERSION_EU_X)
-
-#endif
-
-/* SNDPLAYER.CPP */
-#if defined(VERSION_EU_X)
-SndplayerEncodedWordsLayout k_Sndplayer = {
-    { 1.5483116f, 1.5473337f, 0.0f, 0.0f },
-    { &g_triggeredMotionDispatchTable[224], &g_spawnActorDispatchTable[128], &g_turretDispatchTriggerPairs_eu_x[92], 0, &g_actionEnterDispatchTriggerPairs_eu_x[16], &g_damageDispatchTriggerPairs_eu_x[72], 0, &g_movingMotionDispatchTable[96], &g_actionMotionDispatchTriggerPairs_eu_x[12], 0, 0, 0, 0 }
-};
-#endif
 
 /* Retained data for this translation unit. */
 
