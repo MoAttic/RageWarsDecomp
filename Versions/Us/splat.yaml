@@ -4327,7 +4327,7 @@ segments:
       - [0xC6A40, rodata, game_data/g_systembootdoneText]
       - [0xC6A50, rodata, game_data/literals_OnScreen_DrawStatusBar]
       - [0xC6A78, rodata, game_data/literals_OnScreen_UpdateMoverScript]
-      - [0xC6AE0, rodata, game_data/g_Onscrn1Words_us_C6AE0]
+      - [0xC6AE0, rodata, game_data/g_onscreenDefaultTextScale]
       - [0xC6AE8, rodata, game_data/literals_OnScreen_DrawTextGlyphs]
       - [0xC6C78, rodata, game_data/literals_Onscrn_DrawText]
       - [0xC6CE8, rodata, game_data/g_maskedImageTextureCoordinateScale]

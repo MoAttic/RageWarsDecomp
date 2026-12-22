@@ -53306,7 +53306,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.rodata .rdata);
+        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54135,7 +54135,7 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
+        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/A/constants.c.o(.bss .sbss COMMON);
@@ -54204,7 +54204,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.rodata .rdata);
+        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54335,7 +54335,7 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
+        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
@@ -54440,7 +54440,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0x90);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.rodata .rdata);
+        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
         . = MAX(., 0x98);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54566,7 +54566,7 @@ SECTIONS
     .game_data_C6DC0.bss (NOLOAD) :
     {
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
+        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
@@ -54601,7 +54601,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0x90);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.rodata .rdata);
+        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
         . = MAX(., 0x98);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54684,7 +54684,7 @@ SECTIONS
     .game_data_C6E00.bss (NOLOAD) :
     {
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
+        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -64156,7 +64156,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.rodata .rdata);
+        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -64738,7 +64738,7 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Leftover/Onscrn/g_onscrn1words_us_c6ae0.c.o(.bss .sbss COMMON);
+        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/linktables.c.o(.bss .sbss COMMON);

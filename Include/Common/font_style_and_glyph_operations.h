@@ -38,7 +38,7 @@ extern float g_hudStatusBarTextScale;
 
 
 
-extern float g_onscreenDefaultTextScale;
+extern const float g_onscreenDefaultTextScale;
 
 
 

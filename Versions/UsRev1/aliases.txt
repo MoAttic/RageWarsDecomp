@@ -3359,7 +3359,6 @@ g_fx_ClampScalarRangeConstantWords2 = 0x800CB034;
 k_fxSpawnimpactmarkDataFloatConstantWords = 0x800CB038;
 k_fxAppendattachedtransformDataFloatConstantWords = 0x800CB050;
 s_systembootdoneText = 0x800CB0A0;
-g_Onscrn1Words_us_C6AE0 = 0x800CB140;
 k_intensityTextureScale = 0x800CB34C;
 g_OnScreen_DrawStatusBarsConstantWords = 0x800CB380;
 D_blob_7f6f23e1e4231c22ead7 = 0x800CB468;

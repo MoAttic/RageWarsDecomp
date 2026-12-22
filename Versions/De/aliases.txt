@@ -2529,7 +2529,6 @@ k_PlayeraiBuildforcemarkertransformEncodedWordsBlock4 = 0x800C2D1C;
 g_teamWheelChoiceScale_StorageWords = 0x800C22C4;
 g_buildTranslationMatrixConstants = 0x800C48D0;
 g_controllerStatesQuarter = 0x800C42F0;
-g_Onscrn1Words_us_C6AE0 = 0x800C5FB0;
 literals_SetN64_BeginModeTransition = 0x800C5498;
 literals_SetN64_InitializeFrontendScreenState = 0x800C54C0;
 k_PlayeraiUpdatecrouchclearanceEncodedWordsBlock7 = 0x800C2DDC;
