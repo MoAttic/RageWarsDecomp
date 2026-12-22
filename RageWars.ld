@@ -95034,11 +95034,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EC20 0x00460C20 (INFO) : AT(0x14EC20) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159c20.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlySaveTail .rdata.g_earlySaveTail);
     }
     .debug_symbols_and_assets_earlier_14EC20.bss ADDR(.debug_symbols_and_assets_earlier_14EC20) + SIZEOF(.debug_symbols_and_assets_earlier_14EC20) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159c20.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95222,11 +95222,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EE70 0x00460E70 (INFO) : AT(0x14EE70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159e70.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyBitLengthTimesFour .rdata.g_earlyBitLengthTimesFour);
     }
     .debug_symbols_and_assets_earlier_14EE70.bss ADDR(.debug_symbols_and_assets_earlier_14EE70) + SIZEOF(.debug_symbols_and_assets_earlier_14EE70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159e70.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95446,31 +95446,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14F540 0x00461540 (INFO) : AT(0x14F540) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupThirtyZeroPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupThirtyZeroPackedFloats);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A578) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A578);
-        . = MAX(., 0x160);
-        . = DEFINED(__align8_g_pickupTwoFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupTwoFloats);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A6A4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A6A4);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_pickupPackedSeventhInPickupfloatsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupPackedSeventhInPickupfloatsFloats);
-        . = MAX(., 0x18C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A6CC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A6CC);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfFloats);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyNavigationFlags .rdata.g_earlyNavigationFlags);
     }
     .debug_symbols_and_assets_earlier_14F540.bss ADDR(.debug_symbols_and_assets_earlier_14F540) + SIZEOF(.debug_symbols_and_assets_earlier_14F540) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -95504,16 +95484,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14F710 0x00461710 (INFO) : AT(0x14F710) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A710) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.data.g_pickupLeftover_eu_15A710);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.data.g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfPackedFloats);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyMovementLookup .rdata.g_earlyMovementLookup);
     }
     .debug_symbols_and_assets_earlier_14F710.bss ADDR(.debug_symbols_and_assets_earlier_14F710) + SIZEOF(.debug_symbols_and_assets_earlier_14F710) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102751,11 +102726,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159928 0x00460928 (INFO) : AT(0x159928) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159928.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlySequenceSymbolEnd .rdata.g_earlySequenceSymbolEnd);
     }
     .debug_symbols_earlier_159928.bss ADDR(.debug_symbols_earlier_159928) + SIZEOF(.debug_symbols_earlier_159928) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159928.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102873,11 +102848,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159B5C 0x00460B5C (INFO) : AT(0x159B5C) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b5c.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyEnvelopeSymbolEnd .rdata.g_earlyEnvelopeSymbolEnd);
     }
     .debug_symbols_earlier_159B5C.bss ADDR(.debug_symbols_earlier_159B5C) + SIZEOF(.debug_symbols_earlier_159B5C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b5c.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102939,11 +102914,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159C20 0x00460C20 (INFO) : AT(0x159C20) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159c20.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlySaveTail .rdata.g_earlySaveTail);
     }
     .debug_symbols_earlier_159C20.bss ADDR(.debug_symbols_earlier_159C20) + SIZEOF(.debug_symbols_earlier_159C20) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159c20.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103027,11 +103002,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159DA4 0x00460DA4 (INFO) : AT(0x159DA4) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159da4.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyEpiReadRecord .rdata.g_earlyEpiReadRecord);
     }
     .debug_symbols_earlier_159DA4.bss ADDR(.debug_symbols_earlier_159DA4) + SIZEOF(.debug_symbols_earlier_159DA4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159da4.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103089,11 +103064,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159E70 0x00460E70 (INFO) : AT(0x159E70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159e70.c.o(.data);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyBitLengthTimesFour .rdata.g_earlyBitLengthTimesFour);
     }
     .debug_symbols_earlier_159E70.bss ADDR(.debug_symbols_earlier_159E70) + SIZEOF(.debug_symbols_earlier_159E70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159e70.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103251,31 +103226,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15A540 0x00461540 (INFO) : AT(0x15A540) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupThirtyZeroPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupThirtyZeroPackedFloats);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A578) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A578);
-        . = MAX(., 0x160);
-        . = DEFINED(__align8_g_pickupTwoFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupTwoFloats);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A6A4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A6A4);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_pickupPackedSeventhInPickupfloatsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupPackedSeventhInPickupfloatsFloats);
-        . = MAX(., 0x18C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A6CC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupLeftover_eu_15A6CC);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.data.g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfFloats);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyNavigationFlags .rdata.g_earlyNavigationFlags);
     }
     .debug_symbols_earlier_15A540.bss ADDR(.debug_symbols_earlier_15A540) + SIZEOF(.debug_symbols_earlier_15A540) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15a540.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103291,16 +103246,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15A710 0x00461710 (INFO) : AT(0x15A710) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15A710) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.data.g_pickupLeftover_eu_15A710);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfPackedFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.data.g_pickupThirtyFortyEightOneHundredThirtyQuarterPackedHalfPackedFloats);
+        Source/Data/early_navigation_literals.c.o(.rodata.g_earlyMovementLookup .rdata.g_earlyMovementLookup);
     }
     .debug_symbols_earlier_15A710.bss ADDR(.debug_symbols_earlier_15A710) + SIZEOF(.debug_symbols_earlier_15A710) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15a710.c.o(.bss .sbss COMMON);
+        Source/Data/early_navigation_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
