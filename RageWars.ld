@@ -96837,22 +96837,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150C84 0x00462C84 (INFO) : AT(0x150C84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupOneFourthInPickupfloatsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupOneFourthInPickupfloatsFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BC88) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupLeftover_eu_15BC88);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_pickupMinusOneZeroSecondInPickupfloatsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupMinusOneZeroSecondInPickupfloatsInts);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCB0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupLeftover_eu_15BCB0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyHeldAndAmmo .rdata.g_earlyHeldAndAmmo);
     }
     .debug_symbols_and_assets_earlier_150C84.bss ADDR(.debug_symbols_and_assets_earlier_150C84) + SIZEOF(.debug_symbols_and_assets_earlier_150C84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96864,19 +96853,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150CDC 0x00462CDC (INFO) : AT(0x150CDC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCDC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupLeftover_eu_15BCDC);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFirstInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupOneZeroFirstInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCF0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupLeftover_eu_15BCF0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoIdleSettings .rdata.g_earlyAmmoIdleSettings);
     }
     .debug_symbols_and_assets_earlier_150CDC.bss ADDR(.debug_symbols_and_assets_earlier_150CDC) + SIZEOF(.debug_symbols_and_assets_earlier_150CDC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96888,28 +96869,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150CFC 0x00462CFC (INFO) : AT(0x150CFC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCFC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BCFC);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroSecondInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupOneZeroSecondInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD10) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BD10);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_pickupOneZeroThirdInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupOneZeroThirdInPickupwordsFloats);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_pickupMinusOneZeroFirstInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupMinusOneZeroFirstInPickupwordsInts);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD50) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BD50);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoCostStates .rdata.g_earlyAmmoCostStates);
     }
     .debug_symbols_and_assets_earlier_150CFC.bss ADDR(.debug_symbols_and_assets_earlier_150CFC) + SIZEOF(.debug_symbols_and_assets_earlier_150CFC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96921,19 +96885,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150D7C 0x00462D7C (INFO) : AT(0x150D7C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD7C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupLeftover_eu_15BD7C);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFourthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupOneZeroFourthInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD90) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupLeftover_eu_15BD90);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateIdleSettings .rdata.g_earlyAlternateIdleSettings);
     }
     .debug_symbols_and_assets_earlier_150D7C.bss ADDR(.debug_symbols_and_assets_earlier_150D7C) + SIZEOF(.debug_symbols_and_assets_earlier_150D7C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96945,83 +96901,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150D9C 0x00462D9C (INFO) : AT(0x150D9C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD9C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BD9C);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFifthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroFifthInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupMinusOneZeroSecondInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroSecondInPickupwordsInts);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BDD0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BDD0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_pickupOneZeroSixthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroSixthInPickupwordsFloats);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE10) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE10);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_pickupOneZeroSeventhInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroSeventhInPickupwordsFloats);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_pickupMinusOneZeroThirdInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroThirdInPickupwordsInts);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE50) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE50);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_pickupOneZeroEighthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroEighthInPickupwordsFloats);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE90) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE90);
-        . = MAX(., 0x108);
-        . = DEFINED(__align8_g_pickupOneZeroNinthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroNinthInPickupwordsFloats);
-        . = MAX(., 0x114);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEB0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEB0);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_pickupOneFirstInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneFirstInPickupwordsFloats);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEC8) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEC8);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_pickupMinusOneZeroFourthInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroFourthInPickupwordsInts);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEF0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEF0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlySpecialFireStates .rdata.g_earlySpecialFireStates);
     }
     .debug_symbols_and_assets_earlier_150D9C.bss ADDR(.debug_symbols_and_assets_earlier_150D9C) + SIZEOF(.debug_symbols_and_assets_earlier_150D9C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150F14 0x00462F14 (INFO) : AT(0x150F14) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bf14.c.o(.data);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateCallbacks .rdata.g_earlyAlternateCallbacks);
     }
     .debug_symbols_and_assets_earlier_150F14.bss ADDR(.debug_symbols_and_assets_earlier_150F14) + SIZEOF(.debug_symbols_and_assets_earlier_150F14) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bf14.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_150F1C 0x00462F1C (INFO) : AT(0x150F1C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_150F1C) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_150F1C);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateEnd .rdata.g_earlyAlternateEnd);
     }
     .debug_symbols_and_assets_earlier_150F1C.bss ADDR(.debug_symbols_and_assets_earlier_150F1C) + SIZEOF(.debug_symbols_and_assets_earlier_150F1C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105109,225 +105013,121 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BC80 0x00462C80 (INFO) : AT(0x15BC80) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bc80.c.o(.data);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyHeldChoices .rdata.g_earlyHeldChoices);
     }
     .debug_symbols_earlier_15BC80.bss ADDR(.debug_symbols_earlier_15BC80) + SIZEOF(.debug_symbols_earlier_15BC80) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bc80.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BC84 0x00462C84 (INFO) : AT(0x15BC84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupOneFourthInPickupfloatsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupOneFourthInPickupfloatsFloats);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BC88) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupLeftover_eu_15BC88);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_pickupMinusOneZeroSecondInPickupfloatsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupMinusOneZeroSecondInPickupfloatsInts);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCB0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.data.g_pickupLeftover_eu_15BCB0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyHeldAndAmmo .rdata.g_earlyHeldAndAmmo);
     }
     .debug_symbols_earlier_15BC84.bss ADDR(.debug_symbols_earlier_15BC84) + SIZEOF(.debug_symbols_earlier_15BC84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bc84.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BCD8 0x00462CD8 (INFO) : AT(0x15BCD8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15BCD8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15BCD8);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoCostIdle .rdata.g_earlyAmmoCostIdle);
     }
     .debug_symbols_earlier_15BCD8.bss ADDR(.debug_symbols_earlier_15BCD8) + SIZEOF(.debug_symbols_earlier_15BCD8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BCDC 0x00462CDC (INFO) : AT(0x15BCDC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCDC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupLeftover_eu_15BCDC);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFirstInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupOneZeroFirstInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCF0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.data.g_pickupLeftover_eu_15BCF0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoIdleSettings .rdata.g_earlyAmmoIdleSettings);
     }
     .debug_symbols_earlier_15BCDC.bss ADDR(.debug_symbols_earlier_15BCDC) + SIZEOF(.debug_symbols_earlier_15BCDC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bcdc.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BCF8 0x00462CF8 (INFO) : AT(0x15BCF8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15BCF8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15BCF8);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoCostFire .rdata.g_earlyAmmoCostFire);
     }
     .debug_symbols_earlier_15BCF8.bss ADDR(.debug_symbols_earlier_15BCF8) + SIZEOF(.debug_symbols_earlier_15BCF8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BCFC 0x00462CFC (INFO) : AT(0x15BCFC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BCFC) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BCFC);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroSecondInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupOneZeroSecondInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD10) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BD10);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_pickupOneZeroThirdInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupOneZeroThirdInPickupwordsFloats);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_pickupMinusOneZeroFirstInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupMinusOneZeroFirstInPickupwordsInts);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD50) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.data.g_pickupLeftover_eu_15BD50);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAmmoCostStates .rdata.g_earlyAmmoCostStates);
     }
     .debug_symbols_earlier_15BCFC.bss ADDR(.debug_symbols_earlier_15BCFC) + SIZEOF(.debug_symbols_earlier_15BCFC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bcfc.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BD78 0x00462D78 (INFO) : AT(0x15BD78) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15BD78) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15BD78);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateIdle .rdata.g_earlyAlternateIdle);
     }
     .debug_symbols_earlier_15BD78.bss ADDR(.debug_symbols_earlier_15BD78) + SIZEOF(.debug_symbols_earlier_15BD78) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BD7C 0x00462D7C (INFO) : AT(0x15BD7C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD7C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupLeftover_eu_15BD7C);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFourthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupOneZeroFourthInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD90) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.data.g_pickupLeftover_eu_15BD90);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateIdleSettings .rdata.g_earlyAlternateIdleSettings);
     }
     .debug_symbols_earlier_15BD7C.bss ADDR(.debug_symbols_earlier_15BD7C) + SIZEOF(.debug_symbols_earlier_15BD7C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bd7c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BD98 0x00462D98 (INFO) : AT(0x15BD98) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15BD98) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15BD98);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateFireUpdate .rdata.g_earlyAlternateFireUpdate);
     }
     .debug_symbols_earlier_15BD98.bss ADDR(.debug_symbols_earlier_15BD98) + SIZEOF(.debug_symbols_earlier_15BD98) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BD9C 0x00462D9C (INFO) : AT(0x15BD9C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BD9C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BD9C);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_pickupOneZeroFifthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroFifthInPickupwordsFloats);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_pickupMinusOneZeroSecondInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroSecondInPickupwordsInts);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BDD0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BDD0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_pickupOneZeroSixthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroSixthInPickupwordsFloats);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE10) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE10);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_pickupOneZeroSeventhInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroSeventhInPickupwordsFloats);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_pickupMinusOneZeroThirdInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroThirdInPickupwordsInts);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE50) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE50);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_pickupOneZeroEighthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroEighthInPickupwordsFloats);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BE90) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BE90);
-        . = MAX(., 0x108);
-        . = DEFINED(__align8_g_pickupOneZeroNinthInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneZeroNinthInPickupwordsFloats);
-        . = MAX(., 0x114);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEB0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEB0);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_pickupOneFirstInPickupwordsFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupOneFirstInPickupwordsFloats);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEC8) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEC8);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_pickupMinusOneZeroFourthInPickupwordsInts) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupMinusOneZeroFourthInPickupwordsInts);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_pickupLeftover_eu_15BEF0) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.data.g_pickupLeftover_eu_15BEF0);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlySpecialFireStates .rdata.g_earlySpecialFireStates);
     }
     .debug_symbols_earlier_15BD9C.bss ADDR(.debug_symbols_earlier_15BD9C) + SIZEOF(.debug_symbols_earlier_15BD9C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bd9c.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BF14 0x00462F14 (INFO) : AT(0x15BF14) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bf14.c.o(.data);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateCallbacks .rdata.g_earlyAlternateCallbacks);
     }
     .debug_symbols_earlier_15BF14.bss ADDR(.debug_symbols_earlier_15BF14) + SIZEOF(.debug_symbols_earlier_15BF14) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_15bf14.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15BF1C 0x00462F1C (INFO) : AT(0x15BF1C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_15BF1C) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_15BF1C);
+        Source/Ai/early_ammo_states.c.o(.rodata.g_earlyAlternateEnd .rdata.g_earlyAlternateEnd);
     }
     .debug_symbols_earlier_15BF1C.bss ADDR(.debug_symbols_earlier_15BF1C) + SIZEOF(.debug_symbols_earlier_15BF1C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Ai/early_ammo_states.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
