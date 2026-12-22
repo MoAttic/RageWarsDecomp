@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [ccollisionsetup_t](../../../Include/Common/ccollisionsetup_t.md), [frontend_address_symbols](../../../Include/Frontend/frontend_address_symbols.md)
+- Uses: [frontend_address_symbols](../../../Include/Frontend/frontend_address_symbols.md)
 - Used By: none
 - Related Blobs: none

@@ -84850,7 +84850,7 @@ SECTIONS
         Source/Menu/Items/pool.c.o(.text);
         . = 0x4BB18; BYTE(0x90); BYTE(0x85); BYTE(0x00); BYTE(0x00); BYTE(0x24); BYTE(0x84); BYTE(0x00); BYTE(0x01);
         . = MAX(., 0x4BB20);
-        Source/Frontend/Node/node_resource_and_collision_link_data.c.o(.data);
+        Source/Engine/Unicol/g_collisionsetuptable.c.o(.data);
         . = MAX(., 0x4C0C0);
         Source/ovlgame.c.o(.text.Ovlgame_InitializeSceneEffectPool);
         . = 0x4C134; BYTE(0x8F); BYTE(0xBF); BYTE(0x00); BYTE(0x24); BYTE(0x8F); BYTE(0xB4); BYTE(0x00); BYTE(0x20); BYTE(0x8F); BYTE(0xB3); BYTE(0x00); BYTE(0x1C);
@@ -89253,7 +89253,7 @@ SECTIONS
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
         Source/Menu/Items/pools.c.o(.bss .sbss COMMON);
         Source/Menu/Items/pool.c.o(.bss .sbss COMMON);
-        Source/Frontend/Node/node_resource_and_collision_link_data.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/g_collisionsetuptable.c.o(.bss .sbss COMMON);
         Source/ovlgame.c.o(.bss .sbss COMMON);
         Source/Ovlgame/dynlight.c.o(.bss .sbss COMMON);
         Source/Menu/Items/batch.c.o(.bss .sbss COMMON);
@@ -109460,8 +109460,8 @@ SECTIONS
     .debug_symbols_earlier_15716C 0x0045E16C (INFO) : AT(0x15716C) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenCodePointer) ? ALIGN(8) : .;
-        Source/onscrn.c.o(.data.g_onscreenCodePointer);
+        . = DEFINED(__align8_g_onscreenTrailingWord) ? ALIGN(8) : .;
+        Source/onscrn.c.o(.data.g_onscreenTrailingWord);
     }
     .debug_symbols_earlier_15716C.bss ADDR(.debug_symbols_earlier_15716C) + SIZEOF(.debug_symbols_earlier_15716C) (INFO) : SUBALIGN(1)
     {

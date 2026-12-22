@@ -1257,8 +1257,9 @@ unsigned char * g_onScreenFontTexture = 0;
 #endif
 
 #if defined(VERSION_EU)
-/* Older build's code pointer: offsets of its code, relocated at load. */
-void *g_onscreenCodePointer[1] = { (void *)0x00294149 };
+/* The word between the earlier build's assertion and pickup source path has an odd value.
+ * No code reference is known for this value. */
+u32 g_onscreenTrailingWord = 0x00294149;
 #endif
 
 /* Retained data for this translation unit. */

@@ -8274,7 +8274,7 @@ segments:
     vram: 0x0045E16C
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x15716C, data, debug_symbols_earlier_15716C/g_onscreenCodePointer]
+      - [0x15716C, data, debug_symbols_earlier_15716C/g_onscreenTrailingWord]
   - name: debug_symbols_earlier_157170
     type: code
     start: 0x157170

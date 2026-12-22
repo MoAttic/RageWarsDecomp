@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [ccollisioninfo2_t](ccollisioninfo2_t.md), [types](../types.md)
-- Used By: [node_resource_and_collision_link_data](../../Source/Frontend/Node/node_resource_and_collision_link_data.md)
+- Used By: none
 - Related Blobs: none
