@@ -2,7 +2,11 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/selectionscreenstate.h"
 
-/** Copy the same global float to two destinations. */
+/**
+ * Stores -1.0 into both outputs.
+ * @param first receives -1.0.
+ * @param second receives -1.0.
+ */
 void Stream_SetFloatPairToNegativeOne(float *first, float *second) {
     float value = -1.0f;
     *first = value;
@@ -11,6 +15,12 @@ void Stream_SetFloatPairToNegativeOne(float *first, float *second) {
 
 struct Record;
 
+/**
+ * Appends bytes to a stream buffer, allocating it at the first write.
+ * @param streamBuffer buffer to extend.
+ * @param sourceData bytes to copy.
+ * @param byteCount number of bytes to copy.
+ */
 void StreamBufferAppend(StreamBuffer *streamBuffer, const void *sourceData, s32 byteCount) {
     if ((streamBuffer->data) == 0) {
         void *allocation = Cache_AllocateMemory(byteCount);
@@ -30,6 +40,12 @@ void Cache_DrainAndCompactResources(s32);
 
 s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
 
+/**
+ * Copies bytes from the stream buffer's read position and advances it.
+ * @param readStream buffer to read.
+ * @param destination receives the bytes.
+ * @param byteCount number of bytes to copy.
+ */
 void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount)
 {
   const u8 *sourceBytes;
@@ -41,6 +57,11 @@ void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount
   readStream->readPosition = readStream->readPosition + byteCount;
 }
 
+/**
+ * Allocates the stream buffer's storage when it has none.
+ * @param streamBuffer buffer to prepare.
+ * @param capacityBytes size of the storage in bytes.
+ */
 void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
     if (streamBuffer->data == 0) {
         void *allocation = Cache_AllocateMemory(capacityBytes);
@@ -50,6 +71,10 @@ void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
     }
 }
 
+/**
+ * Frees the stream buffer's storage and clears its positions and capacity.
+ * @param streamBuffer buffer to release.
+ */
 void StreamBufferFree(StreamBuffer *streamBuffer) {
     void *bufferData;
     bufferData = streamBuffer->data;
@@ -62,6 +87,9 @@ void StreamBufferFree(StreamBuffer *streamBuffer) {
     streamBuffer->capacity = 0;
 }
 
+/**
+ * Waits for the pending resource loads and compacts the resource cache.
+ */
 void Stream_DrainResourceWork(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);
     Cache_DrainAndCompactResources(0);

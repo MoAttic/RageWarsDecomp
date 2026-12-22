@@ -18,6 +18,10 @@ const float k_SmSmngrEncodedWords[2] = {
 
 /* Moves the focus of the current screen's selected widget in a direction (5 to 8 following its first, second, third or fourth link) past linked widgets flagged 0x100, and selects the first unflagged one through Menu_SetFocusedElement. */
 
+/**
+ * Moves the focus of the current screen to the nearest enabled linked widget in the given direction.
+ * @param direction event code 5 to 8 selecting which link to follow.
+ */
 void MoveMenuFocus(s32 direction) {
     Widget *widget;
     Widget **links;
@@ -75,6 +79,11 @@ void MoveMenuFocus(s32 direction) {
     }
 }
 
+/**
+ * Classifies an event code into category 0 to 3 by its numeric range.
+ * @param event event code.
+ * @return the category.
+ */
 static inline s32 eventCategory(u32 event) {
     if (event < 3584) return 0;
     if (event - 4096 < 4096) return 1;
@@ -83,7 +92,13 @@ static inline s32 eventCategory(u32 event) {
     return 0;
 }
 
-/* Unhandled default events return zero, regardless of previous callback results. */
+/**
+ * Runs the default action for an unhandled element event: focus moves, link following, going back, or setting the highlight flag.
+ * @param element element receiving the event.
+ * @param event event code.
+ * @param argument event argument.
+ * @return always zero.
+ */
 static inline s32 defaultElementEvent(Element *element, s32 event, s32 argument) {
     s32 result;
     s32 fallbackCategory;
@@ -123,8 +138,15 @@ static inline s32 defaultElementEvent(Element *element, s32 event, s32 argument)
     }    return result;
 }
 
-/* Sends an event to element id (-1: the screen owner itself) through the owner, the element and its kind handler;
- * the first that sets the handled flag wins, otherwise the default actions run. */
+/**
+ * Sends an event to a menu element through its kind handler and the owner screen, restoring the handled flag, and runs the default action when nothing handles it.
+ * @param id element identifier, or -1 to target the screen owner.
+ * @param event event code.
+ * @param value first event argument.
+ * @param argument second event argument.
+ * @param context third event argument.
+ * @return the handler's result.
+ */
 s32 DispatchElementEvent(s32 id, s32 event, s32 value, s32 argument, s32 context)
 {
     Element *element, *owner, *current;
@@ -209,6 +231,11 @@ s32 DispatchElementEvent(s32 id, s32 event, s32 value, s32 argument, s32 context
     return result;
 }
 
+/**
+ * Classifies an event code into category 0 to 3 by its numeric range.
+ * @param code event code.
+ * @return the category.
+ */
 static inline s32 Menu_GetDispatchCategory(u32 code) {
     if (code < 3584) return 0;
     if (code - 4096 < 4096) return 1;
@@ -216,6 +243,13 @@ static inline s32 Menu_GetDispatchCategory(u32 code) {
     if (code - 16384 < 16384) return 3;
     return 0;
 }
+/**
+ * Runs the default action for an unhandled screen event: focus moves, link following, going back, or setting the highlight flag.
+ * @param element primary element of the screen.
+ * @param event event code.
+ * @param argument event argument.
+ * @return always zero.
+ */
 static inline s32 Menu_DispatchDefaultEvent(Element *element, s32 event, s32 argument) {
     s32 result = 0;
     switch (Menu_GetDispatchCategory(event)) {
@@ -251,6 +285,14 @@ static inline s32 Menu_DispatchDefaultEvent(Element *element, s32 event, s32 arg
     }
     return result;
 }
+/**
+ * Sends an event to the left and then the right child trees of an element, restoring the handled flag.
+ * @param element element whose children receive the event.
+ * @param event event code.
+ * @param value first event argument.
+ * @param argument second event argument.
+ * @param context third event argument.
+ */
 static inline void Menu_DispatchChildEvents(Element *element, s32 event, s32 value, s32 argument, s32 context) {
     ScreenManager *tree;
     s32 treeSaved;
@@ -265,8 +307,15 @@ static inline void Menu_DispatchChildEvents(Element *element, s32 event, s32 val
         *treeHandled = treeSaved;
     }
 }
-/* Sends an event through the menu callback, the current screen's primary element and (recurse) its child
- * trees, restoring each dispatcher's handled flag; unhandled events get the default actions. */
+/**
+ * Sends an event through the menu callback, the current screen's primary element and optionally its child trees, then the default actions when nothing handles it.
+ * @param recurse nonzero also sends it to the child trees.
+ * @param event event code.
+ * @param value first event argument.
+ * @param argument second event argument.
+ * @param context third event argument.
+ * @return the last handler's result.
+ */
 s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 argument, s32 context)
 {
     ScreenManager *table = g_screenManager;
@@ -308,8 +357,15 @@ s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 argument, 
     return result;
 }
 
-/* Sends an event to every screen from lowIndex to the current one: the menu callback first, then each screen's
- * primary element handler, its child trees (recurse) and the default actions, restoring the handled flags. */
+/**
+ * Sends an event to every screen from the lowest to the current one: the menu callback first, then each screen's primary handler, child trees and default actions.
+ * @param recurse nonzero also sends it to the child trees.
+ * @param event event code.
+ * @param value first event argument.
+ * @param argument second event argument.
+ * @param context third event argument.
+ * @return the last handler's result.
+ */
 s32 DispatchScreenRangeEvent(s32 recurse, s32 event, s32 value, void *argument, s32 context) {
     ScreenManager *table = g_screenManager;
     s32 *handledFlag = &table->handled;
@@ -366,6 +422,11 @@ s32 DispatchScreenRangeEvent(s32 recurse, s32 event, s32 value, void *argument, 
     return result;
 }
 
+/**
+ * Classifies an event code into category 0 to 3 by its numeric range.
+ * @param event event code.
+ * @return the category.
+ */
 static inline s32 menuCategory(s32 event) {
     s32 category;
     if ((u32)event < 3584) category=0;
@@ -375,6 +436,14 @@ static inline s32 menuCategory(s32 event) {
     else category=0;
     return category;
 }
+/**
+ * Routes an event by category: to the focused element, to every screen in range, or to the primary handler with default actions, restoring the handled flag.
+ * @param event event code.
+ * @param value first event argument.
+ * @param amount second event argument.
+ * @param context third event argument.
+ * @return the handler's result.
+ */
 s32 SmSmngr_DispatchPrimaryScreenEvent(s32 event,s32 value,s32 amount,s32 context) {
     s32 *handled;
     Element *element;
@@ -484,6 +553,9 @@ void Stream_DrainResourceWork(void);
 
 /* Returns the object loaded for an identifier in the current context: reuses a cached entry whose context and identifier match and whose object still carries that identifier, and otherwise loads it through Node_FindWidgetByResourceId, counts the load in g_menuElementLoadCount with its high-water mark in g_menuElementLoadPeak, and records it while the cache holds fewer than 75 entries. */
 
+/**
+ * Prepares the current screen: runs the screen callback, sends the setup events and frees its stream buffer after the load event.
+ */
 void SmSmngr_InitializeCurrentScreen(void) {
     s32 (*callback2Value)(s32);
     s32 current;
@@ -502,6 +574,11 @@ void SmSmngr_InitializeCurrentScreen(void) {
     StreamBufferFree(&g_screenManager->screens[current].data);
 }
 
+/**
+ * When a screen change is pending, sends the deactivate event through the callback and the current screen, then clears the pending flag.
+ * @param screenOwner owner id passed as the event value.
+ * @return always 1.
+ */
 int SmSmngr_DeactivateCurrentScreen(int screenOwner) {
  int index,event,result; MenuWidget *item; int (*callback)(int,int,int,int);
  index=g_screenManager->current;
@@ -528,6 +605,11 @@ int SmSmngr_DeactivateCurrentScreen(int screenOwner) {
  return 1;
 }
 
+/**
+ * Allocates and clears the screen manager, its handler table, element cache and screen stack, and registers the handlers for kinds 9 and 11.
+ * @param screenCount number of screen stack entries.
+ * @param value callback stored as the second manager callback.
+ */
 void SmSmngr_InitializeScreenManager(s32 screenCount, s32 value) {
     s32 i;
     f64 frames;
@@ -570,6 +652,11 @@ void SmSmngr_InitializeScreenManager(s32 screenCount, s32 value) {
     SmSmngr_RegisterElementHandlers(11, Menu_KindElevenDrawHandlerAddress, Menu_KindElevenEventHandlerAddress, 1);
 }
 
+/**
+ * Finds an element by id in the current screen, using the element cache and adding new lookups to it.
+ * @param id element identifier.
+ * @return the element, or 0 when it is not found.
+ */
 Element *FindMenuElement(s32 id) {
     Element *object;
     s32 context;
@@ -596,7 +683,13 @@ Element *FindMenuElement(s32 id) {
     return object;
 }
 
-/* Registers a widget handler under an identifier, reusing its slot or the first free one, or clears that slot when no handler is given. */
+/**
+ * Registers a widget handler pair under an identifier, reusing its slot or the first free one, or clears that slot when no handler is given.
+ * @param id widget kind identifier.
+ * @param eventHandler event handler, or 0 to clear the slot.
+ * @param draw_handler draw handler.
+ * @param flags handler flags.
+ */
 void SmSmngr_RegisterElementHandlers(s32 id, MenuElementHandler eventHandler, MenuDrawHandler draw_handler, s32 flags) {
     s32 slot = -1;
     s32 i;

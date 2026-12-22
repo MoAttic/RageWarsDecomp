@@ -4,16 +4,24 @@
 #include "Resmgr/resmgr_string_memory.h"
 #include "Common/menu_screen_elements.h"
 
-/* Turns one control event into manager events. Controls 4..7 and 11..12 first send their own event on a
- * press (controls 4..7 send it twice with amount 10000 when the control was not already held); then every control
- * sends event 10 (first press only) and 9 on a press, or 11 on a release. The per-device held-flag bit for the
- * control is set on a press and cleared otherwise. A control of -1 is ignored. */
+/**
+ * Tests the held flag bit of a control on a device.
+ * @param device device index.
+ * @param control control index.
+ * @return nonzero when the control's held bit is set.
+ */
 static inline s32 ControllerButtonIsHeld(s16 device, s16 control) {
     s32 index = control / 8;
     s32 bit = 1 << (control - index * 8);
     return (s8)g_controllerEventState->flags[index + device * 4] & bit;
 }
 
+/**
+ * Sets the held flag bit of a control on a device on a press and clears it otherwise.
+ * @param device device index.
+ * @param control control index.
+ * @param pressed 1 for a press.
+ */
 static inline void ControllerButtonSetHeld(s16 device, s16 control, s16 pressed) {
     s32 index = control / 8;
     s32 bit = 1 << (control - index * 8);
@@ -24,6 +32,10 @@ static inline void ControllerButtonSetHeld(s16 device, s16 control, s16 pressed)
     }
 }
 
+/**
+ * Turns one control event into screen manager events: directional controls send their own event, then every control sends 10 on a first press and 9 on a press, or 11 on a release, and its held flag is updated.
+ * @param event control event to turn into menu events.
+ */
 void DispatchControllerButtonEvent(input_event *event) {
     s32 manager;
     s32 source;
@@ -80,10 +92,20 @@ void DispatchControllerButtonEvent(input_event *event) {
     ControllerButtonSetHeld((u16)event->device, control, pressed);
 }
 
+/**
+ * Finds the stored axis state of a control on a device.
+ * @param device device index.
+ * @param control axis control index.
+ * @return the axis state.
+ */
 static inline ControllerAxisState *Controller_FindAxisState(s32 device, s16 control) {
     return &g_controllerEventState->axes[device][control];
 }
 
+/**
+ * Updates a device's stored axis position from the event and sends direction events for each axis that moved, flagging crossings of the repeat threshold.
+ * @param event axis event.
+ */
 void DispatchControllerAxisEvents(input_event *event) {
     s32 id, threshold, yValue, xValue, yCode, xCode, yCross, xCross;
     s16 dimensions;
@@ -129,6 +151,10 @@ void DispatchControllerAxisEvents(input_event *event) {
     state->oldY = state->y;
 }
 
+/**
+ * Runs the controller filter, then routes a control event by kind to the button or axis dispatcher, or as a plain menu event.
+ * @param event control event to dispatch.
+ */
 void Controller_DispatchControllerEvent(input_event *event) {
 
     s32 source;
@@ -208,10 +234,17 @@ void Controller_DispatchControllerProfileChanges(char *controllerProfile) {
     if (!(current & (4))) goto release_c_down; if (previous & (4)) goto select_c_down; Controller_SendControllerButtonEvent(((struct ControllerProfile *)(controllerProfile))->port, (1), 1); return; release_c_down: if (!(previous & (4))) goto next_c_down; select_c_down: if (current & (4)) goto next_c_down; Controller_SendControllerButtonEvent(((struct ControllerProfile *)(controllerProfile))->port, (1), 0); return; next_c_down: /* C-Down */
 }
 
+/**
+ * Sets the callback that may consume controller events before dispatch.
+ * @param filter callback returning 1 to consume an event.
+ */
 void Controller_SetControllerEventFilter(s32 (*filter)(void)) {
     g_controllerEventState->callback = filter;
 }
 
+/**
+ * Clears the held flags of all 16 devices.
+ */
 void Controller_ClearControllerFlags(void) {
     s32 idx;
     s32 i;
@@ -235,6 +268,9 @@ void Controller_ClearControllerFlags(void) {
 
 struct Record *Cache_AllocateMemory(s32 size);
 
+/**
+ * Allocates and clears the controller event state.
+ */
 void Controller_AllocateControllerContext(void) {
     Callback *callback;
     callback = Cache_AllocateMemory(3140);
@@ -242,11 +278,20 @@ void Controller_AllocateControllerContext(void) {
     XPlus_FillBytes(callback, 0, 3140);
 }
 
+/**
+ * Frees the controller event state and clears its pointer.
+ */
 void Controller_FreeControllerContext(void) {
     Cache_FreeMemory(g_controllerEventState);
     g_controllerEventState = 0;
 }
 
+/**
+ * Builds a button event for a device and control and dispatches it.
+ * @param device device index.
+ * @param control control index.
+ * @param pressed nonzero for a press.
+ */
 void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed) {
     input_event event;
 
@@ -262,6 +307,12 @@ void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed) 
     Controller_DispatchControllerEvent(&event);
 }
 
+/**
+ * Builds a stick event from scaled stick values and dispatches it.
+ * @param device device index.
+ * @param stickX stick x value, scaled by 100.
+ * @param stickY stick y value, scaled by 100.
+ */
 void Controller_SendControllerStickEvent(s16 device, s32 stickX, s32 stickY) {
     input_event m;
 

@@ -14,6 +14,15 @@
 
 /* Moves menu focus and sends leave and enter events through menu and element callbacks. */
 
+/**
+ * Sends an event to an element of the current screen through the menu callback, then the primary screen handler or the element dispatcher, unless the screen is blocked or invalid.
+ * @param value element or screen identifier.
+ * @param event event code.
+ * @param source first event argument.
+ * @param amount second event argument.
+ * @param context third event argument.
+ * @return the handler's result, or zero when the event is not delivered.
+ */
 static inline s32 send_event(s32 value, s32 event, s32 source, s32 amount, s32 context) {
     ScreenManager *manager;
     s32 locked;
@@ -56,6 +65,9 @@ typedef s32 (*MenuEventCallback)(s32, s32, s32, s32);
 
 void SmXlate_SwitchScreen(s32);
 
+/**
+ * Pops the current screen off the stack: deactivates it, frees its stream buffer and archive entry and clears its slot.
+ */
 void Menu_PopScreen(void) {
     s32 index;
 
@@ -77,6 +89,9 @@ void Menu_PopScreen(void) {
     }
 }
 
+/**
+ * Draws every screen from the lowest to the current one with the stored origin, sending the draw events before and after and tracking the frame tick.
+ */
 void Menu_DrawScreenStack(void) {
     MenuDrawEventArgs args;
     struct WidgetRect first;
@@ -127,6 +142,10 @@ void Menu_DrawScreenStack(void) {
     g_menuElementLoadCount = 0;
 }
 
+/**
+ * Moves the current screen's focus to an element, sending the lose focus event to the old one and the gain focus event to the new one.
+ * @param id identifier of the element to focus.
+ */
 void Menu_SetFocusedElement(s32 id) {
     Element *previous;
 
@@ -141,6 +160,9 @@ void Menu_SetFocusedElement(s32 id) {
     send_event(id, 15,0,0,0);
 }
 
+/**
+ * Pops every screen, sends the destroy event, frees the screen manager and its buffers and frees the controller context.
+ */
 void Menu_DestroyScreenManager(void) {
     ScreenManager *manager;
     s32 lowIndex;
@@ -170,6 +192,10 @@ void Menu_DestroyScreenManager(void) {
     Node_ClearResourceInitializationFlag();
 }
 
+/**
+ * Sets the menu event callback and sends it the install event.
+ * @param callback callback to install, or 0 to remove it.
+ */
 void Menu_SetEventCallback(MenuEventCallback callback) {
     g_screenManager->callback = callback;
     if (callback != 0) {
@@ -177,6 +203,10 @@ void Menu_SetEventCallback(MenuEventCallback callback) {
     }
 }
 
+/**
+ * Turns the paging bit of the screen manager on or off.
+ * @param enabled nonzero turns paging on.
+ */
 void Menu_SetPagingEnabled(s32 enabled) {
     if (enabled != 0) {
         g_screenManager->paging = (s32) (g_screenManager->paging | 1);
@@ -185,10 +215,23 @@ void Menu_SetPagingEnabled(s32 enabled) {
     g_screenManager->paging = (s32) (g_screenManager->paging & ~1);
 }
 
+/**
+ * Stores an override for the screen owner.
+ * @param screenOwner owner id to use.
+ */
 void Menu_SetScreenOwnerOverride(int screenOwner) {
     g_menuScreenOwnerOverride = screenOwner;
 }
 
+/**
+ * Routes an event to an element of the current screen through the menu callback, then the primary screen handler or the element dispatcher, unless the screen is blocked or invalid.
+ * @param value element or screen identifier.
+ * @param event event code.
+ * @param source first event argument.
+ * @param control second event argument.
+ * @param extra third event argument.
+ * @return the handler's result, or zero when the event is not delivered.
+ */
 s32 Menu_RouteElementEvent(s32 value, s32 event, s32 source, s32 control, s32 extra) {
     ScreenManager *manager;
     s32 blockedValue;
@@ -229,15 +272,29 @@ s32 Menu_RouteElementEvent(s32 value, s32 event, s32 source, s32 control, s32 ex
     return result;
 }
 
+/**
+ * Sets the screen manager's handled flag, stopping further handlers for the current event.
+ */
 void MarkMenuEventHandled(void) {
     ScreenManager *object = g_screenManager;
     object->handled = 1;
 }
 
+/**
+ * Stores a user value on an element.
+ * @param elementId element identifier.
+ * @param userData value to store.
+ */
 void Menu_SetElementUserData(s32 elementId, s32 userData) {
     ((ObjRecAt40V1 *)FindMenuElement(elementId))->value = userData;
 }
 
+/**
+ * Sets the default or override event handler of a widget kind.
+ * @param id widget kind identifier.
+ * @param mode 1 sets the default handler and clears the override, any other value sets the override.
+ * @param handler handler to store.
+ */
 void Menu_SetKindEventHandler(s32 id, s32 mode, MenuElementHandler handler)
 {
     s32 index = -1;
@@ -259,8 +316,11 @@ void Menu_SetKindEventHandler(s32 id, s32 mode, MenuElementHandler handler)
     entry->override_handler = handler;
 }
 
-/* The twenty-byte table owns callable values at +4 and +8. The override
- * takes precedence; an absent identifier yields no handler. */
+/**
+ * Finds the event handler of a widget kind, preferring the override over the default.
+ * @param id widget kind identifier.
+ * @return the handler, or 0 when the kind is not registered.
+ */
 MenuElementHandler FindKindHandler(s32 id)
 {
     s32 i;
@@ -282,6 +342,11 @@ MenuElementHandler FindKindHandler(s32 id)
     return 0;
 }
 
+/**
+ * Reads the flags registered for a widget kind.
+ * @param kind widget kind identifier.
+ * @return the flags, or 0 when the kind is not registered.
+ */
 s32 Menu_GetElementHandlerFlags(s32 kind)
 {
   s32 count;
@@ -313,6 +378,11 @@ s32 Menu_GetElementHandlerFlags(s32 kind)
   return 0;
 }
 
+/**
+ * Sets the flags registered for a widget kind.
+ * @param kind widget kind identifier.
+ * @param flags flags to store.
+ */
 void Menu_SetKindHandlerFlags(s32 kind, s32 flags) {
     s32 i;
     struct MenuHandlerEntry *handler;
@@ -327,12 +397,24 @@ void Menu_SetKindHandlerFlags(s32 kind, s32 flags) {
     } while (i < 64);
 }
 
+/**
+ * Switches back to the previous screen when the stack holds more than one.
+ */
 void Menu_ReturnToPreviousScreen(void) {
     if (g_screenManager->current > 0) {
         SmXlate_SwitchScreen(Menu_GetPreviousScreenOwner(0));
     }
 }
 
+/**
+ * Calls the event handler of an element's kind, when one is registered.
+ * @param elementStorage element receiving the event.
+ * @param event event code.
+ * @param source first event argument.
+ * @param parameter second event argument.
+ * @param value third event argument.
+ * @return the handler's result, or zero when the kind has none.
+ */
 s32 Menu_InvokeKindEventHandler(void *elementStorage, s32 event, s32 source, s32 parameter, s32 value)
 {
     Element *element = elementStorage;
@@ -345,6 +427,10 @@ s32 Menu_InvokeKindEventHandler(void *elementStorage, s32 event, s32 source, s32
     return 0;
 }
 
+/**
+ * Gives the owner id of the screen being dispatched, or of the current screen otherwise.
+ * @return the owner id, or -1 when there is no screen.
+ */
 s32 GetMenuScreenOwner(void) {
     s32 result;
     s32 screenIndex;
@@ -359,6 +445,11 @@ s32 GetMenuScreenOwner(void) {
     return result;
 }
 
+/**
+ * Gives the owner id of a screen below the current one.
+ * @param screenOwner how many entries below the previous screen to look.
+ * @return the owner id, or -1 when there is no such screen.
+ */
 s32 Menu_GetPreviousScreenOwner(s32 screenOwner) {
     s32 idx;
     s32 countMinus1;
@@ -370,16 +461,26 @@ s32 Menu_GetPreviousScreenOwner(s32 screenOwner) {
     return -1;
 }
 
-/** Return the number of screens on the screen stack (the current index plus one). */
+/**
+ * Returns the number of screens on the screen stack, the current index plus one.
+ * @return the stack depth.
+ */
 unsigned int Menu_GetScreenStackDepth(void) {
     return g_screenManager->current + 1;
 }
 
-/** Return the screen that currently holds the input focus. */
+/**
+ * Returns the screen that currently holds the input focus.
+ * @return the focused screen owner id.
+ */
 unsigned int Menu_GetBlockedScreenOwner(void) {
     return g_screenManager->focus;
 }
 
+/**
+ * Gives the identifier of the element focused on the current screen.
+ * @return the element id, or -1 when none is focused.
+ */
 s32 Menu_GetFocusedElementId(void) {
     Element *ptr;
     ptr = g_screenManager->screens[g_screenManager->current].focus;
@@ -389,11 +490,21 @@ s32 Menu_GetFocusedElementId(void) {
     return -1;
 }
 
+/**
+ * Stores the origin used when drawing the screen stack.
+ * @param x origin x.
+ * @param y origin y.
+ */
 void Menu_SetScreenDrawOrigin(int x, int y) {
     g_screenManager->eventArgument0 = x;
     g_screenManager->eventArgument1 = y;
 }
 
+/**
+ * Reads the origin used when drawing the screen stack.
+ * @param xOut receives origin x.
+ * @param yOut receives origin y.
+ */
 void Menu_GetScreenDrawOrigin(s32 *xOut, s32 *yOut) {
     *xOut = g_screenManager->eventArgument0;
     *yOut = g_screenManager->eventArgument1;

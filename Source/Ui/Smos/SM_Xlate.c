@@ -10,6 +10,10 @@ void Stream_DrainResourceWork(void);
 void Node_AcquireArchiveEntry(s32);
 void Node_ReleaseReferencedBuffer(s32);
 
+/**
+ * Switches the screen manager to the screen with the given owner id: pops back to it when it is on the stack, otherwise pushes it, running the load, ready and focus callbacks and events.
+ * @param index owner id of the target screen.
+ */
 void SmXlate_SwitchScreen(s32 index) {
     s32 (*pushBeginCallback)(s32, s32, s32, s32);
     s32 (*pushOwnerCallback)(s32, s32, s32, s32);
