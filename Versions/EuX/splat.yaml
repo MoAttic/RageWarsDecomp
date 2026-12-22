@@ -6554,7 +6554,7 @@ segments:
     vram: 0x004550BC
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x1430BC, data, debug_symbols_and_assets_earlier_1430BC/g_earlierBuildBytes_eux_1430BC]
+      - [0x1430BC, data, debug_symbols_and_assets_earlier_1430BC/g_gregionFloats]
   - name: debug_symbols_and_assets_14318C
     type: bin
     start: 0x14318C
@@ -6577,7 +6577,7 @@ segments:
     vram: 0x00455284
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x143284, data, debug_symbols_and_assets_earlier_143284/g_earlierBuildBytes_eux_143284]
+      - [0x143284, data, debug_symbols_and_assets_earlier_143284/g_lightingFloats]
   - name: debug_symbols_and_assets_143294
     type: bin
     start: 0x143294
@@ -6600,7 +6600,6 @@ segments:
       - [0x14347C, data, debug_symbols_and_assets_earlier_1432A0/g_lightingStrMag10F]
       - [0x143488, data, debug_symbols_and_assets_earlier_1432A0/g_lightingFloats_eu_14E488]
       - [0x1434BC, data, debug_symbols_and_assets_earlier_1432A0/g_lightingStrPvoutcolor]
-      - [0x1434C8, data, debug_symbols_and_assets_earlier_1432A0/g_earlierBuildBytes_eux_1434C8]
       - [0x1434D0, data, debug_symbols_and_assets_earlier_1432A0/g_lightingStrPlight]
       - [0x1434D8, data, debug_symbols_and_assets_earlier_1432A0/g_lightingFloats_eu_14E4D8]
       - [0x1434FC, data, debug_symbols_and_assets_earlier_1432A0/g_lightingStrNoverlappinggridsMaxGrid]
@@ -7380,7 +7379,7 @@ segments:
     vram: 0x00458618
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x146618, data, debug_symbols_and_assets_earlier_146618/g_earlierBuildBytes_eux_146618]
+      - [0x146618, data, debug_symbols_and_assets_earlier_146618/g_earlyGetBlockPrefix]
   - name: debug_symbols_and_assets_14661C
     type: bin
     start: 0x14661C
@@ -7464,7 +7463,7 @@ segments:
     vram: 0x00458B14
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x146B14, data, debug_symbols_and_assets_earlier_146B14/g_earlierBuildBytes_eux_146B14]
+      - [0x146B14, data, debug_symbols_and_assets_earlier_146B14/g_textloadFloats]
   - name: debug_symbols_and_assets_earlier_146B28
     type: code
     start: 0x146B28
@@ -7911,7 +7910,7 @@ segments:
     vram: 0x0045A164
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x148164, data, debug_symbols_and_assets_earlier_148164/g_earlierBuildBytes_eux_148164]
+      - [0x148164, data, debug_symbols_and_assets_earlier_148164/g_insthdrThreeFloatsFirst]
   - name: debug_symbols_and_assets_earlier_148170
     type: code
     start: 0x148170
@@ -7925,7 +7924,7 @@ segments:
     vram: 0x0045A1AC
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x1481AC, data, debug_symbols_and_assets_earlier_1481AC/g_earlierBuildBytes_eux_1481AC]
+      - [0x1481AC, data, debug_symbols_and_assets_earlier_1481AC/g_insthdrThreeFloatsSecond]
   - name: debug_symbols_and_assets_earlier_1481B8
     type: code
     start: 0x1481B8
@@ -8108,7 +8107,7 @@ segments:
     vram: 0x0045B070
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x149070, data, debug_symbols_and_assets_earlier_149070/g_earlierBuildBytes_eux_149070]
+      - [0x149070, data, debug_symbols_and_assets_earlier_149070/g_earlyFreeHeadLabel]
   - name: debug_symbols_and_assets_149078
     type: bin
     start: 0x149078
@@ -8118,7 +8117,7 @@ segments:
     vram: 0x0045B084
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x149084, data, debug_symbols_and_assets_earlier_149084/g_earlierBuildBytes_eux_149084]
+      - [0x149084, data, debug_symbols_and_assets_earlier_149084/g_listUnlockFragment]
   - name: debug_symbols_and_assets_14908C
     type: bin
     start: 0x14908C
@@ -8164,7 +8163,7 @@ segments:
     vram: 0x0045B308
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x149308, data, debug_symbols_and_assets_earlier_149308/g_earlierBuildBytes_eux_149308]
+      - [0x149308, data, debug_symbols_and_assets_earlier_149308/g_mutexPowerFragment]
   - name: debug_symbols_and_assets_14930C
     type: bin
     start: 0x14930C
@@ -8297,7 +8296,7 @@ segments:
     vram: 0x0045B9A4
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x1499A4, data, debug_symbols_and_assets_earlier_1499A4/g_earlierBuildBytes_eux_1499A4]
+      - [0x1499A4, data, debug_symbols_and_assets_earlier_1499A4/g_raxSymbolFragment]
   - name: debug_symbols_and_assets_1499A8
     type: bin
     start: 0x1499A8
@@ -8391,7 +8390,7 @@ segments:
     vram: 0x0045BF34
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x149F34, data, debug_symbols_and_assets_earlier_149F34/g_earlierBuildBytes_eux_149F34]
+      - [0x149F34, data, debug_symbols_and_assets_earlier_149F34/g_signedArrayIndexCheck]
   - name: debug_symbols_and_assets_149F38
     type: bin
     start: 0x149F38
@@ -10832,14 +10831,14 @@ segments:
     vram: 0x00462F1C
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x150F1C, data, debug_symbols_and_assets_earlier_150F1C/g_earlierBuildBytes_eux_150F1C]
+      - [0x150F1C, data, debug_symbols_and_assets_earlier_150F1C/g_earlyAlternateEnd]
   - name: debug_symbols_and_assets_earlier_150F50
     type: code
     start: 0x150F50
     vram: 0x00462F50
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x150F50, data, debug_symbols_and_assets_earlier_150F50/g_earlierBuildBytes_eux_150F50]
+      - [0x150F50, data, debug_symbols_and_assets_earlier_150F50/g_earlyWeaponScriptTail]
   - name: debug_symbols_and_assets_earlier_15125C
     type: code
     start: 0x15125C
