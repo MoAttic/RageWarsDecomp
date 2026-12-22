@@ -28351,14 +28351,14 @@ SECTIONS
         . = ALIGN(8) /* Source/Ovlgame/player.c.o */;
         Source/Ovlgame/player.c.o(.rodata .rdata);
         . = MAX(., 0x958);
-        . = DEFINED(__align8_g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 .rdata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48);
+        . = DEFINED(__align8_g_playerWeaponFireDurations) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerWeaponFireDurations);
         . = MAX(., 0x978);
-        . = DEFINED(__align8_k_actorData2FloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_actorData2FloatConstants .rdata.k_actorData2FloatConstants);
+        . = DEFINED(__align8_g_respawnPlayerInitialFade) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_respawnPlayerInitialFade .data.g_respawnPlayerInitialBob);
         . = MAX(., 0x980);
-        . = DEFINED(__align8_k_overlaysOneConstantsFloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_overlaysOneConstantsFloatConstants .rdata.k_overlaysOneConstantsFloatConstants);
+        . = DEFINED(__align8_k_spawnNearestPlayerInitialDistance) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_spawnNearestPlayerInitialDistance .data.g_spawnDistancePadding);
         . = MAX(., 0x988);
         . = DEFINED(__align8_literals_Playerai_HandlePlayerDeath) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_HandlePlayerDeath .rdata.literals_Playerai_HandlePlayerDeath);
@@ -28418,7 +28418,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_UpdateAimAndLockMarker) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateAimAndLockMarker .rdata.literals_Playerai_UpdateAimAndLockMarker);
         . = MAX(., 0x9F4);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.rodata.g_playerAimSpringAcceleration .rdata.g_playerAimSpringAcceleration .rodata.g_playerAimSpringDamping .rdata.g_playerAimSpringDamping .rodata.g_playerAimProbeDistance .rdata.g_playerAimProbeDistance .rodata.g_playerAimLockProbeDistance .rdata.g_playerAimLockProbeDistance .rodata.g_playerAimLockDelay .rdata.g_playerAimLockDelay .rodata.g_playerAimProbeRadius .rdata.g_playerAimProbeRadius .rodata.g_playerAimTargetSpringScale .rdata.g_playerAimTargetSpringScale .rodata.g_playerAimTargetHeightScale .rdata.g_playerAimTargetHeightScale);
         . = MAX(., 0xA14);
         . = DEFINED(__align8_literals_Playerai_DrawProjectedAimIcon) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawProjectedAimIcon .rdata.literals_Playerai_DrawProjectedAimIcon);
@@ -28430,14 +28430,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_DrawAmmoCounters) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawAmmoCounters .rdata.literals_Playerai_DrawAmmoCounters);
         . = MAX(., 0xBDC);
-        . = DEFINED(__align8_g_playerEffectLightConstantWords_us_C30CC) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerEffectLightConstantWords_us_C30CC .rdata.g_playerEffectLightConstantWords_us_C30CC);
+        . = DEFINED(__align8_g_playerPrimaryLightForwardOffset) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerPrimaryLightForwardOffset .data.g_playerPrimaryLightHeight .data.g_playerPrimaryLightRadius .data.g_playerSecondaryLightForwardOffset .data.g_playerSecondaryLightHeight .data.g_playerSecondaryLightRadius .data.g_playerRangeLightFlickerInterval .data.g_playerRangeLightRapidFlickerInterval .data.g_playerRangeLightHeight .data.g_playerRangeLightRadius);
         . = MAX(., 0xC04);
-        . = DEFINED(__align8_g_playerAmmoCounterConstantWords_us_C30F4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerAmmoCounterConstantWords_us_C30F4 .rdata.g_playerAmmoCounterConstantWords_us_C30F4);
+        . = DEFINED(__align8_g_playerAmmoNumberScaleStandard) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerAmmoNumberScaleStandard .data.g_playerAmmoNumberOffsetStandard .data.g_playerAmmoNumberScaleAlternate .data.g_playerAmmoNumberOffsetAlternate .data.g_playerAmmoIconHalfWidth .data.g_playerAmmoCounterAIconYOffset .data.g_playerAmmoCounterANumberXOffset .data.g_playerAmmoCounterANumberYOffset .data.g_playerAmmoCounterBIconYOffset .data.g_playerAmmoCounterBNumberXOffset .data.g_playerAmmoCounterBNumberYOffset .data.g_playerAmmoCounterCIconYOffset .data.g_playerAmmoCounterCNumberXOffset .data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0xC3C);
-        . = DEFINED(__align8_k_overlaysOneConstantsTextBytes) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.k_overlaysOneConstantsTextBytes .rdata.k_overlaysOneConstantsTextBytes);
+        . = DEFINED(__align8_s_hudPlayerNameFormat) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0xC40);
         . = DEFINED(__align8_literals_Player_DrawHeadsUpDisplay) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.literals_Player_DrawHeadsUpDisplay .rdata.literals_Player_DrawHeadsUpDisplay);
@@ -28495,11 +28495,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerOwnerHeightEffectConstants) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.g_playerOwnerHeightEffectConstants .rdata.g_playerOwnerHeightEffectConstants);
         . = MAX(., 0xF90);
-        . = DEFINED(__align8_g_flyModeOffText_us_C3480) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_flyModeOffText_us_C3480 .rdata.g_flyModeOffText_us_C3480);
+        . = DEFINED(__align8_s_flyModeOffText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
         . = MAX(., 0xFA0);
-        . = DEFINED(__align8_g_playerFlyModeConstantWords_us_C3490) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_playerFlyModeConstantWords_us_C3490 .rdata.g_playerFlyModeConstantWords_us_C3490);
+        . = DEFINED(__align8_g_playerFlyYawInputScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerFlyYawInputScale .data.g_playerFlyAimEaseRate .data.g_playerFlyPitchInputScale .data.g_playerFlyLateralAcceleration .data.g_playerFlyReverseSpeedScale .data.g_playerFlyForwardSpeedScale .data.g_playerFlyForwardSpeedDecay .data.g_playerFlyStrafeAcceleration .data.g_playerFlyLeftSpeedScale .data.g_playerFlyRightSpeedScale .data.g_playerFlyStrafeSpeedDecay .data.g_playerFlyRiseAcceleration .data.g_playerFlyFallAcceleration .data.g_playerFlyVerticalSpeedDecay .data.g_playerFlyPositiveYawPeriod .data.g_playerFlyNegativeYawPeriod);
         . = MAX(., 0xFE0);
         . = DEFINED(__align8_literals_Player_UpdateFlyMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_UpdateFlyMode .rdata.literals_Player_UpdateFlyMode);
@@ -28568,11 +28568,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerTargetFacingDistanceLimits) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.data.g_playerTargetFacingDistanceLimits);
         . = MAX(., 0x118C);
-        . = DEFINED(__align8_g_playerTargetFacingConstantWords_us_C367C) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playerTargetFacingConstantWords_us_C367C .rdata.g_playerTargetFacingConstantWords_us_C367C);
+        . = DEFINED(__align8_g_playerTargetFacingDistanceLimit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerTargetFacingDistanceLimit .data.g_playerTargetFacingPositiveWrapThreshold .data.g_playerTargetFacingNegativeWrapThreshold .data.g_playerTargetFacingYawPeriod .data.g_playerTargetFacingTurnThreshold .data.g_playerTargetFacingBodyYawThreshold .data.g_playerTargetFacingBodyYawPeriod);
         . = MAX(., 0x11A8);
-        . = DEFINED(__align8_g_playersText_us_C3698) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playersText_us_C3698 .rdata.g_playersText_us_C3698);
+        . = DEFINED(__align8_s_playersText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_playersText .rdata.s_playersText);
         . = MAX(., 0x11B0);
         . = DEFINED(__align8_literals_Player_BuildPlayerOrientation) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_BuildPlayerOrientation .rdata.literals_Player_BuildPlayerOrientation);
@@ -30410,13 +30410,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c2e48.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c30f4.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c3480.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/g_playerstext.c.o(.bss .sbss COMMON);
 #endif
 #if defined(VERSION_EU)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
@@ -32072,14 +32067,14 @@ SECTIONS
         . = ALIGN(8) /* Source/Ovlgame/player.c.o */;
         Source/Ovlgame/player.c.o(.rodata .rdata);
         . = MAX(., 0x118);
-        . = DEFINED(__align8_g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 .rdata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48);
+        . = DEFINED(__align8_g_playerWeaponFireDurations) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerWeaponFireDurations);
         . = MAX(., 0x138);
-        . = DEFINED(__align8_k_actorData2FloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_actorData2FloatConstants .rdata.k_actorData2FloatConstants);
+        . = DEFINED(__align8_g_respawnPlayerInitialFade) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_respawnPlayerInitialFade .data.g_respawnPlayerInitialBob);
         . = MAX(., 0x140);
-        . = DEFINED(__align8_k_overlaysOneConstantsFloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_overlaysOneConstantsFloatConstants .rdata.k_overlaysOneConstantsFloatConstants);
+        . = DEFINED(__align8_k_spawnNearestPlayerInitialDistance) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_spawnNearestPlayerInitialDistance .data.g_spawnDistancePadding);
         . = MAX(., 0x148);
         . = DEFINED(__align8_literals_Playerai_HandlePlayerDeath) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_HandlePlayerDeath .rdata.literals_Playerai_HandlePlayerDeath);
@@ -32139,7 +32134,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_UpdateAimAndLockMarker) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateAimAndLockMarker .rdata.literals_Playerai_UpdateAimAndLockMarker);
         . = MAX(., 0x1B4);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.rodata.g_playerAimSpringAcceleration .rdata.g_playerAimSpringAcceleration .rodata.g_playerAimSpringDamping .rdata.g_playerAimSpringDamping .rodata.g_playerAimProbeDistance .rdata.g_playerAimProbeDistance .rodata.g_playerAimLockProbeDistance .rdata.g_playerAimLockProbeDistance .rodata.g_playerAimLockDelay .rdata.g_playerAimLockDelay .rodata.g_playerAimProbeRadius .rdata.g_playerAimProbeRadius .rodata.g_playerAimTargetSpringScale .rdata.g_playerAimTargetSpringScale .rodata.g_playerAimTargetHeightScale .rdata.g_playerAimTargetHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_literals_Playerai_DrawProjectedAimIcon) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawProjectedAimIcon .rdata.literals_Playerai_DrawProjectedAimIcon);
@@ -32223,7 +32218,7 @@ SECTIONS
         . = DEFINED(__align8_g_playerAmmoCounterCNumberYOffset) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0x3FC);
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0x400);
         . = DEFINED(__align8_literals_Player_DrawHeadsUpDisplay) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.literals_Player_DrawHeadsUpDisplay .rdata.literals_Player_DrawHeadsUpDisplay);
@@ -32281,11 +32276,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerOwnerHeightEffectConstants) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.g_playerOwnerHeightEffectConstants .rdata.g_playerOwnerHeightEffectConstants);
         . = MAX(., 0x750);
-        . = DEFINED(__align8_g_flyModeOffText_us_C3480) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_flyModeOffText_us_C3480 .rdata.g_flyModeOffText_us_C3480);
+        . = DEFINED(__align8_s_flyModeOffText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
         . = MAX(., 0x760);
-        . = DEFINED(__align8_g_playerFlyModeConstantWords_us_C3490) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_playerFlyModeConstantWords_us_C3490 .rdata.g_playerFlyModeConstantWords_us_C3490);
+        . = DEFINED(__align8_g_playerFlyYawInputScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerFlyYawInputScale .data.g_playerFlyAimEaseRate .data.g_playerFlyPitchInputScale .data.g_playerFlyLateralAcceleration .data.g_playerFlyReverseSpeedScale .data.g_playerFlyForwardSpeedScale .data.g_playerFlyForwardSpeedDecay .data.g_playerFlyStrafeAcceleration .data.g_playerFlyLeftSpeedScale .data.g_playerFlyRightSpeedScale .data.g_playerFlyStrafeSpeedDecay .data.g_playerFlyRiseAcceleration .data.g_playerFlyFallAcceleration .data.g_playerFlyVerticalSpeedDecay .data.g_playerFlyPositiveYawPeriod .data.g_playerFlyNegativeYawPeriod);
         . = MAX(., 0x7A0);
         . = DEFINED(__align8_literals_Player_UpdateFlyMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_UpdateFlyMode .rdata.literals_Player_UpdateFlyMode);
@@ -32354,11 +32349,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerTargetFacingDistanceLimits) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.data.g_playerTargetFacingDistanceLimits);
         . = MAX(., 0x94C);
-        . = DEFINED(__align8_g_playerTargetFacingConstantWords_us_C367C) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playerTargetFacingConstantWords_us_C367C .rdata.g_playerTargetFacingConstantWords_us_C367C);
+        . = DEFINED(__align8_g_playerTargetFacingDistanceLimit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerTargetFacingDistanceLimit .data.g_playerTargetFacingPositiveWrapThreshold .data.g_playerTargetFacingNegativeWrapThreshold .data.g_playerTargetFacingYawPeriod .data.g_playerTargetFacingTurnThreshold .data.g_playerTargetFacingBodyYawThreshold .data.g_playerTargetFacingBodyYawPeriod);
         . = MAX(., 0x968);
-        . = DEFINED(__align8_g_playersText_us_C3698) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playersText_us_C3698 .rdata.g_playersText_us_C3698);
+        . = DEFINED(__align8_s_playersText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_playersText .rdata.s_playersText);
         . = MAX(., 0x970);
         . = DEFINED(__align8_literals_Player_BuildPlayerOrientation) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_BuildPlayerOrientation .rdata.literals_Player_BuildPlayerOrientation);
@@ -32654,14 +32649,9 @@ SECTIONS
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c2e48.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c30f4.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c3480.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/g_playerstext.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -32742,14 +32732,14 @@ SECTIONS
         . = ALIGN(8) /* Source/Ovlgame/player.c.o */;
         Source/Ovlgame/player.c.o(.rodata .rdata);
         . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 .rdata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48);
+        . = DEFINED(__align8_g_playerWeaponFireDurations) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerWeaponFireDurations);
         . = MAX(., 0xD8);
-        . = DEFINED(__align8_k_actorData2FloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_actorData2FloatConstants .rdata.k_actorData2FloatConstants);
+        . = DEFINED(__align8_g_respawnPlayerInitialFade) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_respawnPlayerInitialFade .data.g_respawnPlayerInitialBob);
         . = MAX(., 0xE0);
-        . = DEFINED(__align8_k_overlaysOneConstantsFloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_overlaysOneConstantsFloatConstants .rdata.k_overlaysOneConstantsFloatConstants);
+        . = DEFINED(__align8_k_spawnNearestPlayerInitialDistance) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_spawnNearestPlayerInitialDistance .data.g_spawnDistancePadding);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_Playerai_HandlePlayerDeath) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_HandlePlayerDeath .rdata.literals_Playerai_HandlePlayerDeath);
@@ -32809,7 +32799,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_UpdateAimAndLockMarker) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateAimAndLockMarker .rdata.literals_Playerai_UpdateAimAndLockMarker);
         . = MAX(., 0x154);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.rodata.g_playerAimSpringAcceleration .rdata.g_playerAimSpringAcceleration .rodata.g_playerAimSpringDamping .rdata.g_playerAimSpringDamping .rodata.g_playerAimProbeDistance .rdata.g_playerAimProbeDistance .rodata.g_playerAimLockProbeDistance .rdata.g_playerAimLockProbeDistance .rodata.g_playerAimLockDelay .rdata.g_playerAimLockDelay .rodata.g_playerAimProbeRadius .rdata.g_playerAimProbeRadius .rodata.g_playerAimTargetSpringScale .rdata.g_playerAimTargetSpringScale .rodata.g_playerAimTargetHeightScale .rdata.g_playerAimTargetHeightScale);
         . = MAX(., 0x174);
         . = DEFINED(__align8_literals_Playerai_DrawProjectedAimIcon) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawProjectedAimIcon .rdata.literals_Playerai_DrawProjectedAimIcon);
@@ -32821,14 +32811,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_DrawAmmoCounters) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawAmmoCounters .rdata.literals_Playerai_DrawAmmoCounters);
         . = MAX(., 0x33C);
-        . = DEFINED(__align8_g_playerEffectLightConstantWords_us_C30CC) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerEffectLightConstantWords_us_C30CC .rdata.g_playerEffectLightConstantWords_us_C30CC);
+        . = DEFINED(__align8_g_playerPrimaryLightForwardOffset) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerPrimaryLightForwardOffset .data.g_playerPrimaryLightHeight .data.g_playerPrimaryLightRadius .data.g_playerSecondaryLightForwardOffset .data.g_playerSecondaryLightHeight .data.g_playerSecondaryLightRadius .data.g_playerRangeLightFlickerInterval .data.g_playerRangeLightRapidFlickerInterval .data.g_playerRangeLightHeight .data.g_playerRangeLightRadius);
         . = MAX(., 0x364);
-        . = DEFINED(__align8_g_playerAmmoCounterConstantWords_us_C30F4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerAmmoCounterConstantWords_us_C30F4 .rdata.g_playerAmmoCounterConstantWords_us_C30F4);
+        . = DEFINED(__align8_g_playerAmmoNumberScaleStandard) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerAmmoNumberScaleStandard .data.g_playerAmmoNumberOffsetStandard .data.g_playerAmmoNumberScaleAlternate .data.g_playerAmmoNumberOffsetAlternate .data.g_playerAmmoIconHalfWidth .data.g_playerAmmoCounterAIconYOffset .data.g_playerAmmoCounterANumberXOffset .data.g_playerAmmoCounterANumberYOffset .data.g_playerAmmoCounterBIconYOffset .data.g_playerAmmoCounterBNumberXOffset .data.g_playerAmmoCounterBNumberYOffset .data.g_playerAmmoCounterCIconYOffset .data.g_playerAmmoCounterCNumberXOffset .data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0x39C);
-        . = DEFINED(__align8_k_overlaysOneConstantsTextBytes) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.k_overlaysOneConstantsTextBytes .rdata.k_overlaysOneConstantsTextBytes);
+        . = DEFINED(__align8_s_hudPlayerNameFormat) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0x3A0);
         . = DEFINED(__align8_literals_Player_DrawHeadsUpDisplay) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.literals_Player_DrawHeadsUpDisplay .rdata.literals_Player_DrawHeadsUpDisplay);
@@ -32886,11 +32876,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerOwnerHeightEffectConstants) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.g_playerOwnerHeightEffectConstants .rdata.g_playerOwnerHeightEffectConstants);
         . = MAX(., 0x6F0);
-        . = DEFINED(__align8_g_flyModeOffText_us_C3480) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_flyModeOffText_us_C3480 .rdata.g_flyModeOffText_us_C3480);
+        . = DEFINED(__align8_s_flyModeOffText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
         . = MAX(., 0x700);
-        . = DEFINED(__align8_g_playerFlyModeConstantWords_us_C3490) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_playerFlyModeConstantWords_us_C3490 .rdata.g_playerFlyModeConstantWords_us_C3490);
+        . = DEFINED(__align8_g_playerFlyYawInputScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerFlyYawInputScale .data.g_playerFlyAimEaseRate .data.g_playerFlyPitchInputScale .data.g_playerFlyLateralAcceleration .data.g_playerFlyReverseSpeedScale .data.g_playerFlyForwardSpeedScale .data.g_playerFlyForwardSpeedDecay .data.g_playerFlyStrafeAcceleration .data.g_playerFlyLeftSpeedScale .data.g_playerFlyRightSpeedScale .data.g_playerFlyStrafeSpeedDecay .data.g_playerFlyRiseAcceleration .data.g_playerFlyFallAcceleration .data.g_playerFlyVerticalSpeedDecay .data.g_playerFlyPositiveYawPeriod .data.g_playerFlyNegativeYawPeriod);
         . = MAX(., 0x740);
         . = DEFINED(__align8_literals_Player_UpdateFlyMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_UpdateFlyMode .rdata.literals_Player_UpdateFlyMode);
@@ -32959,11 +32949,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerTargetFacingDistanceLimits) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.data.g_playerTargetFacingDistanceLimits);
         . = MAX(., 0x8EC);
-        . = DEFINED(__align8_g_playerTargetFacingConstantWords_us_C367C) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playerTargetFacingConstantWords_us_C367C .rdata.g_playerTargetFacingConstantWords_us_C367C);
+        . = DEFINED(__align8_g_playerTargetFacingDistanceLimit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerTargetFacingDistanceLimit .data.g_playerTargetFacingPositiveWrapThreshold .data.g_playerTargetFacingNegativeWrapThreshold .data.g_playerTargetFacingYawPeriod .data.g_playerTargetFacingTurnThreshold .data.g_playerTargetFacingBodyYawThreshold .data.g_playerTargetFacingBodyYawPeriod);
         . = MAX(., 0x908);
-        . = DEFINED(__align8_g_playersText_us_C3698) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playersText_us_C3698 .rdata.g_playersText_us_C3698);
+        . = DEFINED(__align8_s_playersText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_playersText .rdata.s_playersText);
         . = MAX(., 0x910);
         . = DEFINED(__align8_literals_Player_BuildPlayerOrientation) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_BuildPlayerOrientation .rdata.literals_Player_BuildPlayerOrientation);
@@ -33263,13 +33253,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c2e48.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c30f4.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c3480.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/g_playerstext.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -33350,14 +33335,14 @@ SECTIONS
         . = ALIGN(8) /* Source/Ovlgame/player.c.o */;
         Source/Ovlgame/player.c.o(.rodata .rdata);
         . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 .rdata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48);
+        . = DEFINED(__align8_g_playerWeaponFireDurations) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerWeaponFireDurations);
         . = MAX(., 0xD8);
-        . = DEFINED(__align8_k_actorData2FloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_actorData2FloatConstants .rdata.k_actorData2FloatConstants);
+        . = DEFINED(__align8_g_respawnPlayerInitialFade) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_respawnPlayerInitialFade .data.g_respawnPlayerInitialBob);
         . = MAX(., 0xE0);
-        . = DEFINED(__align8_k_overlaysOneConstantsFloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_overlaysOneConstantsFloatConstants .rdata.k_overlaysOneConstantsFloatConstants);
+        . = DEFINED(__align8_k_spawnNearestPlayerInitialDistance) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_spawnNearestPlayerInitialDistance .data.g_spawnDistancePadding);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_Playerai_HandlePlayerDeath) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_HandlePlayerDeath .rdata.literals_Playerai_HandlePlayerDeath);
@@ -33417,7 +33402,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_UpdateAimAndLockMarker) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateAimAndLockMarker .rdata.literals_Playerai_UpdateAimAndLockMarker);
         . = MAX(., 0x154);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.rodata.g_playerAimSpringAcceleration .rdata.g_playerAimSpringAcceleration .rodata.g_playerAimSpringDamping .rdata.g_playerAimSpringDamping .rodata.g_playerAimProbeDistance .rdata.g_playerAimProbeDistance .rodata.g_playerAimLockProbeDistance .rdata.g_playerAimLockProbeDistance .rodata.g_playerAimLockDelay .rdata.g_playerAimLockDelay .rodata.g_playerAimProbeRadius .rdata.g_playerAimProbeRadius .rodata.g_playerAimTargetSpringScale .rdata.g_playerAimTargetSpringScale .rodata.g_playerAimTargetHeightScale .rdata.g_playerAimTargetHeightScale);
         . = MAX(., 0x174);
         . = DEFINED(__align8_literals_Playerai_DrawProjectedAimIcon) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawProjectedAimIcon .rdata.literals_Playerai_DrawProjectedAimIcon);
@@ -33429,14 +33414,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_DrawAmmoCounters) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawAmmoCounters .rdata.literals_Playerai_DrawAmmoCounters);
         . = MAX(., 0x33C);
-        . = DEFINED(__align8_g_playerEffectLightConstantWords_us_C30CC) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerEffectLightConstantWords_us_C30CC .rdata.g_playerEffectLightConstantWords_us_C30CC);
+        . = DEFINED(__align8_g_playerPrimaryLightForwardOffset) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerPrimaryLightForwardOffset .data.g_playerPrimaryLightHeight .data.g_playerPrimaryLightRadius .data.g_playerSecondaryLightForwardOffset .data.g_playerSecondaryLightHeight .data.g_playerSecondaryLightRadius .data.g_playerRangeLightFlickerInterval .data.g_playerRangeLightRapidFlickerInterval .data.g_playerRangeLightHeight .data.g_playerRangeLightRadius);
         . = MAX(., 0x364);
-        . = DEFINED(__align8_g_playerAmmoCounterConstantWords_us_C30F4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerAmmoCounterConstantWords_us_C30F4 .rdata.g_playerAmmoCounterConstantWords_us_C30F4);
+        . = DEFINED(__align8_g_playerAmmoNumberScaleStandard) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerAmmoNumberScaleStandard .data.g_playerAmmoNumberOffsetStandard .data.g_playerAmmoNumberScaleAlternate .data.g_playerAmmoNumberOffsetAlternate .data.g_playerAmmoIconHalfWidth .data.g_playerAmmoCounterAIconYOffset .data.g_playerAmmoCounterANumberXOffset .data.g_playerAmmoCounterANumberYOffset .data.g_playerAmmoCounterBIconYOffset .data.g_playerAmmoCounterBNumberXOffset .data.g_playerAmmoCounterBNumberYOffset .data.g_playerAmmoCounterCIconYOffset .data.g_playerAmmoCounterCNumberXOffset .data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0x39C);
-        . = DEFINED(__align8_k_overlaysOneConstantsTextBytes) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.k_overlaysOneConstantsTextBytes .rdata.k_overlaysOneConstantsTextBytes);
+        . = DEFINED(__align8_s_hudPlayerNameFormat) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0x3A0);
         . = DEFINED(__align8_literals_Player_DrawHeadsUpDisplay) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.literals_Player_DrawHeadsUpDisplay .rdata.literals_Player_DrawHeadsUpDisplay);
@@ -33494,11 +33479,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerOwnerHeightEffectConstants) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.g_playerOwnerHeightEffectConstants .rdata.g_playerOwnerHeightEffectConstants);
         . = MAX(., 0x6F0);
-        . = DEFINED(__align8_g_flyModeOffText_us_C3480) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_flyModeOffText_us_C3480 .rdata.g_flyModeOffText_us_C3480);
+        . = DEFINED(__align8_s_flyModeOffText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
         . = MAX(., 0x700);
-        . = DEFINED(__align8_g_playerFlyModeConstantWords_us_C3490) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_playerFlyModeConstantWords_us_C3490 .rdata.g_playerFlyModeConstantWords_us_C3490);
+        . = DEFINED(__align8_g_playerFlyYawInputScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerFlyYawInputScale .data.g_playerFlyAimEaseRate .data.g_playerFlyPitchInputScale .data.g_playerFlyLateralAcceleration .data.g_playerFlyReverseSpeedScale .data.g_playerFlyForwardSpeedScale .data.g_playerFlyForwardSpeedDecay .data.g_playerFlyStrafeAcceleration .data.g_playerFlyLeftSpeedScale .data.g_playerFlyRightSpeedScale .data.g_playerFlyStrafeSpeedDecay .data.g_playerFlyRiseAcceleration .data.g_playerFlyFallAcceleration .data.g_playerFlyVerticalSpeedDecay .data.g_playerFlyPositiveYawPeriod .data.g_playerFlyNegativeYawPeriod);
         . = MAX(., 0x740);
         . = DEFINED(__align8_literals_Player_UpdateFlyMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_UpdateFlyMode .rdata.literals_Player_UpdateFlyMode);
@@ -33567,11 +33552,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerTargetFacingDistanceLimits) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.data.g_playerTargetFacingDistanceLimits);
         . = MAX(., 0x8EC);
-        . = DEFINED(__align8_g_playerTargetFacingConstantWords_us_C367C) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playerTargetFacingConstantWords_us_C367C .rdata.g_playerTargetFacingConstantWords_us_C367C);
+        . = DEFINED(__align8_g_playerTargetFacingDistanceLimit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerTargetFacingDistanceLimit .data.g_playerTargetFacingPositiveWrapThreshold .data.g_playerTargetFacingNegativeWrapThreshold .data.g_playerTargetFacingYawPeriod .data.g_playerTargetFacingTurnThreshold .data.g_playerTargetFacingBodyYawThreshold .data.g_playerTargetFacingBodyYawPeriod);
         . = MAX(., 0x908);
-        . = DEFINED(__align8_g_playersText_us_C3698) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playersText_us_C3698 .rdata.g_playersText_us_C3698);
+        . = DEFINED(__align8_s_playersText) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.rodata.s_playersText .rdata.s_playersText);
         . = MAX(., 0x910);
         . = DEFINED(__align8_literals_Player_BuildPlayerOrientation) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_BuildPlayerOrientation .rdata.literals_Player_BuildPlayerOrientation);
@@ -33871,13 +33856,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c2e48.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c30f4.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c3480.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/g_playerstext.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -34278,8 +34258,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerEyeMarkerYawAndHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerEyeMarkerYawAndHeight .rdata.g_playerEyeMarkerYawAndHeight);
         . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_playerRecordDefaultsConstantWords_us_C3878) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerRecordDefaultsConstantWords_us_C3878 .rdata.g_playerRecordDefaultsConstantWords_us_C3878);
+        . = DEFINED(__align8_k_playerRecordDefaultPair) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_playerRecordDefaultPair .data.k_playerRecordDefaultSecond .data.k_playerRecordDefaultVectorValues .data.k_playerRecordDefaultVectorSecond .data.k_playerRecordDefaultScalar);
         . = MAX(., 0x104);
         . = DEFINED(__align8_g_playerJumpInputDelayLimit) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInputDelayLimit);
@@ -34290,8 +34270,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerJumpInitialSpeedScaleSpecial) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInitialSpeedScaleSpecial);
         . = MAX(., 0x110);
-        . = DEFINED(__align8_g_playerJumpAscentConstantWords_us_C3898) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerJumpAscentConstantWords_us_C3898 .rdata.g_playerJumpAscentConstantWords_us_C3898);
+        . = DEFINED(__align8_g_playerJumpAscentSpeedScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerJumpAscentSpeedScale .data.g_playerJumpAscentSpeedScaleSpecial .data.g_playerBotJumpAscentLimit .data.g_playerHumanJumpAscentLimit);
         . = MAX(., 0x120);
         . = DEFINED(__align8_g_playerJumpLandingHeightLimits) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpLandingHeightLimits);
@@ -34320,8 +34300,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerImpactMinimumVerticalSpeed) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerImpactMinimumVerticalSpeed .rdata.g_playerImpactMinimumVerticalSpeed);
         . = MAX(., 0x148);
-        . = DEFINED(__align8_k_PlayerHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayerHalfWords .rdata.k_PlayerHalfWords);
+        . = DEFINED(__align8_g_playerMotionDamping) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionDamping);
         . = MAX(., 0x14C);
         . = DEFINED(__align8_g_playerFloatForwardAnimationThreshold) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerFloatForwardAnimationThreshold);
@@ -34356,8 +34336,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerForceMarkerBasisScale) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerForceMarkerBasisScale);
         . = MAX(., 0x17C);
-        . = DEFINED(__align8_k_PlayeraiUpdatecrouchclearanceOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdatecrouchclearanceOneWords .rdata.k_PlayeraiUpdatecrouchclearanceOneWords);
+        . = DEFINED(__align8_g_playerCubicComplementUnit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerCubicComplementUnit);
         . = MAX(., 0x180);
         . = DEFINED(__align8_g_playerStateBlendTarget) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerStateBlendTarget);
@@ -34392,17 +34372,17 @@ SECTIONS
         . = DEFINED(__align8_g_playerBodyFlagStatePitchOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerBodyFlagStatePitchOffset);
         . = MAX(., 0x1B8);
-        . = DEFINED(__align8_k_PlayeraiUpdateactiontransitionblendOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdateactiontransitionblendOneWords .rdata.k_PlayeraiUpdateactiontransitionblendOneWords);
+        . = DEFINED(__align8_g_playerMotionResetAndProbeScales) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionResetAndProbeScales);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_k_PlayeraiRecoveroutofboundsactorHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiRecoveroutofboundsactorHalfWords .rdata.k_PlayeraiRecoveroutofboundsactorHalfWords);
+        . = DEFINED(__align8_g_playerMotionProbeHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_playerImpactSoundConstantWords_us_C394C) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerImpactSoundConstantWords_us_C394C .rdata.g_playerImpactSoundConstantWords_us_C394C);
+        . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
@@ -34656,7 +34636,6 @@ SECTIONS
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c394c.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Leftover/Ai/Weaponai/weaponai_updatespinandrepeatcue_data.c.o(.bss .sbss COMMON);
@@ -35039,8 +35018,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerEyeMarkerYawAndHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerEyeMarkerYawAndHeight .rdata.g_playerEyeMarkerYawAndHeight);
         . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_playerRecordDefaultsConstantWords_us_C3878) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerRecordDefaultsConstantWords_us_C3878 .rdata.g_playerRecordDefaultsConstantWords_us_C3878);
+        . = DEFINED(__align8_k_playerRecordDefaultPair) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_playerRecordDefaultPair .data.k_playerRecordDefaultSecond .data.k_playerRecordDefaultVectorValues .data.k_playerRecordDefaultVectorSecond .data.k_playerRecordDefaultScalar);
         . = MAX(., 0x104);
         . = DEFINED(__align8_g_playerJumpInputDelayLimit) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInputDelayLimit);
@@ -35051,8 +35030,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerJumpInitialSpeedScaleSpecial) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInitialSpeedScaleSpecial);
         . = MAX(., 0x110);
-        . = DEFINED(__align8_g_playerJumpAscentConstantWords_us_C3898) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerJumpAscentConstantWords_us_C3898 .rdata.g_playerJumpAscentConstantWords_us_C3898);
+        . = DEFINED(__align8_g_playerJumpAscentSpeedScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerJumpAscentSpeedScale .data.g_playerJumpAscentSpeedScaleSpecial .data.g_playerBotJumpAscentLimit .data.g_playerHumanJumpAscentLimit);
         . = MAX(., 0x120);
         . = DEFINED(__align8_g_playerJumpLandingHeightLimits) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpLandingHeightLimits);
@@ -35081,8 +35060,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerImpactMinimumVerticalSpeed) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerImpactMinimumVerticalSpeed .rdata.g_playerImpactMinimumVerticalSpeed);
         . = MAX(., 0x148);
-        . = DEFINED(__align8_k_PlayerHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayerHalfWords .rdata.k_PlayerHalfWords);
+        . = DEFINED(__align8_g_playerMotionDamping) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionDamping);
         . = MAX(., 0x14C);
         . = DEFINED(__align8_g_playerFloatForwardAnimationThreshold) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerFloatForwardAnimationThreshold);
@@ -35117,8 +35096,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerForceMarkerBasisScale) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerForceMarkerBasisScale);
         . = MAX(., 0x17C);
-        . = DEFINED(__align8_k_PlayeraiUpdatecrouchclearanceOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdatecrouchclearanceOneWords .rdata.k_PlayeraiUpdatecrouchclearanceOneWords);
+        . = DEFINED(__align8_g_playerCubicComplementUnit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerCubicComplementUnit);
         . = MAX(., 0x180);
         . = DEFINED(__align8_g_playerStateBlendTarget) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerStateBlendTarget);
@@ -35153,17 +35132,17 @@ SECTIONS
         . = DEFINED(__align8_g_playerBodyFlagStatePitchOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerBodyFlagStatePitchOffset);
         . = MAX(., 0x1B8);
-        . = DEFINED(__align8_k_PlayeraiUpdateactiontransitionblendOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdateactiontransitionblendOneWords .rdata.k_PlayeraiUpdateactiontransitionblendOneWords);
+        . = DEFINED(__align8_g_playerMotionResetAndProbeScales) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionResetAndProbeScales);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_k_PlayeraiRecoveroutofboundsactorHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiRecoveroutofboundsactorHalfWords .rdata.k_PlayeraiRecoveroutofboundsactorHalfWords);
+        . = DEFINED(__align8_g_playerMotionProbeHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_playerImpactSoundConstantWords_us_C394C) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerImpactSoundConstantWords_us_C394C .rdata.g_playerImpactSoundConstantWords_us_C394C);
+        . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
@@ -36705,7 +36684,6 @@ SECTIONS
     {
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c394c.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Leftover/Ai/Weaponai/weaponai_updatespinandrepeatcue_data.c.o(.bss .sbss COMMON);
@@ -37104,8 +37082,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerEyeMarkerYawAndHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerEyeMarkerYawAndHeight .rdata.g_playerEyeMarkerYawAndHeight);
         . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_playerRecordDefaultsConstantWords_us_C3878) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerRecordDefaultsConstantWords_us_C3878 .rdata.g_playerRecordDefaultsConstantWords_us_C3878);
+        . = DEFINED(__align8_k_playerRecordDefaultPair) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_playerRecordDefaultPair .data.k_playerRecordDefaultSecond .data.k_playerRecordDefaultVectorValues .data.k_playerRecordDefaultVectorSecond .data.k_playerRecordDefaultScalar);
         . = MAX(., 0x104);
         . = DEFINED(__align8_g_playerJumpInputDelayLimit) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInputDelayLimit);
@@ -37116,8 +37094,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerJumpInitialSpeedScaleSpecial) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInitialSpeedScaleSpecial);
         . = MAX(., 0x110);
-        . = DEFINED(__align8_g_playerJumpAscentConstantWords_us_C3898) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerJumpAscentConstantWords_us_C3898 .rdata.g_playerJumpAscentConstantWords_us_C3898);
+        . = DEFINED(__align8_g_playerJumpAscentSpeedScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerJumpAscentSpeedScale .data.g_playerJumpAscentSpeedScaleSpecial .data.g_playerBotJumpAscentLimit .data.g_playerHumanJumpAscentLimit);
         . = MAX(., 0x120);
         . = DEFINED(__align8_g_playerJumpLandingHeightLimits) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpLandingHeightLimits);
@@ -37146,8 +37124,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerImpactMinimumVerticalSpeed) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerImpactMinimumVerticalSpeed .rdata.g_playerImpactMinimumVerticalSpeed);
         . = MAX(., 0x148);
-        . = DEFINED(__align8_k_PlayerHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayerHalfWords .rdata.k_PlayerHalfWords);
+        . = DEFINED(__align8_g_playerMotionDamping) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionDamping);
         . = MAX(., 0x14C);
         . = DEFINED(__align8_g_playerFloatForwardAnimationThreshold) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerFloatForwardAnimationThreshold);
@@ -37182,8 +37160,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerForceMarkerBasisScale) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerForceMarkerBasisScale);
         . = MAX(., 0x17C);
-        . = DEFINED(__align8_k_PlayeraiUpdatecrouchclearanceOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdatecrouchclearanceOneWords .rdata.k_PlayeraiUpdatecrouchclearanceOneWords);
+        . = DEFINED(__align8_g_playerCubicComplementUnit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerCubicComplementUnit);
         . = MAX(., 0x180);
         . = DEFINED(__align8_g_playerStateBlendTarget) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerStateBlendTarget);
@@ -37218,17 +37196,17 @@ SECTIONS
         . = DEFINED(__align8_g_playerBodyFlagStatePitchOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerBodyFlagStatePitchOffset);
         . = MAX(., 0x1B8);
-        . = DEFINED(__align8_k_PlayeraiUpdateactiontransitionblendOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdateactiontransitionblendOneWords .rdata.k_PlayeraiUpdateactiontransitionblendOneWords);
+        . = DEFINED(__align8_g_playerMotionResetAndProbeScales) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionResetAndProbeScales);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_k_PlayeraiRecoveroutofboundsactorHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiRecoveroutofboundsactorHalfWords .rdata.k_PlayeraiRecoveroutofboundsactorHalfWords);
+        . = DEFINED(__align8_g_playerMotionProbeHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_playerImpactSoundConstantWords_us_C394C) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerImpactSoundConstantWords_us_C394C .rdata.g_playerImpactSoundConstantWords_us_C394C);
+        . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightThreshold);
@@ -37491,7 +37469,6 @@ SECTIONS
         Source/ai.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c394c.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Leftover/Ai/Weaponai/weaponai_updatespinandrepeatcue_data.c.o(.bss .sbss COMMON);
@@ -37865,8 +37842,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerEyeMarkerYawAndHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerEyeMarkerYawAndHeight .rdata.g_playerEyeMarkerYawAndHeight);
         . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_playerRecordDefaultsConstantWords_us_C3878) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerRecordDefaultsConstantWords_us_C3878 .rdata.g_playerRecordDefaultsConstantWords_us_C3878);
+        . = DEFINED(__align8_k_playerRecordDefaultPair) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_playerRecordDefaultPair .data.k_playerRecordDefaultSecond .data.k_playerRecordDefaultVectorValues .data.k_playerRecordDefaultVectorSecond .data.k_playerRecordDefaultScalar);
         . = MAX(., 0x104);
         . = DEFINED(__align8_g_playerJumpInputDelayLimit) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInputDelayLimit);
@@ -37877,8 +37854,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerJumpInitialSpeedScaleSpecial) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInitialSpeedScaleSpecial);
         . = MAX(., 0x110);
-        . = DEFINED(__align8_g_playerJumpAscentConstantWords_us_C3898) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerJumpAscentConstantWords_us_C3898 .rdata.g_playerJumpAscentConstantWords_us_C3898);
+        . = DEFINED(__align8_g_playerJumpAscentSpeedScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerJumpAscentSpeedScale .data.g_playerJumpAscentSpeedScaleSpecial .data.g_playerBotJumpAscentLimit .data.g_playerHumanJumpAscentLimit);
         . = MAX(., 0x120);
         . = DEFINED(__align8_g_playerJumpLandingHeightLimits) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpLandingHeightLimits);
@@ -37907,8 +37884,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerImpactMinimumVerticalSpeed) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerImpactMinimumVerticalSpeed .rdata.g_playerImpactMinimumVerticalSpeed);
         . = MAX(., 0x148);
-        . = DEFINED(__align8_k_PlayerHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayerHalfWords .rdata.k_PlayerHalfWords);
+        . = DEFINED(__align8_g_playerMotionDamping) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionDamping);
         . = MAX(., 0x14C);
         . = DEFINED(__align8_g_playerFloatForwardAnimationThreshold) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerFloatForwardAnimationThreshold);
@@ -37943,8 +37920,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerForceMarkerBasisScale) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerForceMarkerBasisScale);
         . = MAX(., 0x17C);
-        . = DEFINED(__align8_k_PlayeraiUpdatecrouchclearanceOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdatecrouchclearanceOneWords .rdata.k_PlayeraiUpdatecrouchclearanceOneWords);
+        . = DEFINED(__align8_g_playerCubicComplementUnit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerCubicComplementUnit);
         . = MAX(., 0x180);
         . = DEFINED(__align8_g_playerStateBlendTarget) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerStateBlendTarget);
@@ -37979,17 +37956,17 @@ SECTIONS
         . = DEFINED(__align8_g_playerBodyFlagStatePitchOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerBodyFlagStatePitchOffset);
         . = MAX(., 0x1B8);
-        . = DEFINED(__align8_k_PlayeraiUpdateactiontransitionblendOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdateactiontransitionblendOneWords .rdata.k_PlayeraiUpdateactiontransitionblendOneWords);
+        . = DEFINED(__align8_g_playerMotionResetAndProbeScales) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionResetAndProbeScales);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_k_PlayeraiRecoveroutofboundsactorHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiRecoveroutofboundsactorHalfWords .rdata.k_PlayeraiRecoveroutofboundsactorHalfWords);
+        . = DEFINED(__align8_g_playerMotionProbeHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_playerImpactSoundConstantWords_us_C394C) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerImpactSoundConstantWords_us_C394C .rdata.g_playerImpactSoundConstantWords_us_C394C);
+        . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightThreshold);
@@ -38960,7 +38937,6 @@ SECTIONS
         Source/ai.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c394c.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Leftover/Ai/Weaponai/weaponai_updatespinandrepeatcue_data.c.o(.bss .sbss COMMON);
@@ -56222,14 +56198,14 @@ SECTIONS
         . = ALIGN(8) /* Source/Ovlgame/player.c.o */;
         Source/Ovlgame/player.c.o(.rodata .rdata);
         . = MAX(., 0x568);
-        . = DEFINED(__align8_g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48 .rdata.g_PlayeraiDispatchWeaponFireEffectConstantWords_us_C2E48);
+        . = DEFINED(__align8_g_playerWeaponFireDurations) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerWeaponFireDurations);
         . = MAX(., 0x588);
-        . = DEFINED(__align8_k_actorData2FloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_actorData2FloatConstants .rdata.k_actorData2FloatConstants);
+        . = DEFINED(__align8_g_respawnPlayerInitialFade) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_respawnPlayerInitialFade .data.g_respawnPlayerInitialBob);
         . = MAX(., 0x590);
-        . = DEFINED(__align8_k_overlaysOneConstantsFloatConstants) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c2e48.c.o(.rodata.k_overlaysOneConstantsFloatConstants .rdata.k_overlaysOneConstantsFloatConstants);
+        . = DEFINED(__align8_k_spawnNearestPlayerInitialDistance) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_spawnNearestPlayerInitialDistance .data.g_spawnDistancePadding);
         . = MAX(., 0x598);
         . = DEFINED(__align8_literals_Playerai_HandlePlayerDeath) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_HandlePlayerDeath .rdata.literals_Playerai_HandlePlayerDeath);
@@ -56289,7 +56265,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_UpdateAimAndLockMarker) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateAimAndLockMarker .rdata.literals_Playerai_UpdateAimAndLockMarker);
         . = MAX(., 0x604);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.rodata .rdata);
+        Source/Ai/player_constants.c.o(.rodata.g_playerAimSpringAcceleration .rdata.g_playerAimSpringAcceleration .rodata.g_playerAimSpringDamping .rdata.g_playerAimSpringDamping .rodata.g_playerAimProbeDistance .rdata.g_playerAimProbeDistance .rodata.g_playerAimLockProbeDistance .rdata.g_playerAimLockProbeDistance .rodata.g_playerAimLockDelay .rdata.g_playerAimLockDelay .rodata.g_playerAimProbeRadius .rdata.g_playerAimProbeRadius .rodata.g_playerAimTargetSpringScale .rdata.g_playerAimTargetSpringScale .rodata.g_playerAimTargetHeightScale .rdata.g_playerAimTargetHeightScale);
         . = MAX(., 0x624);
         . = DEFINED(__align8_literals_Playerai_DrawProjectedAimIcon) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawProjectedAimIcon .rdata.literals_Playerai_DrawProjectedAimIcon);
@@ -56301,14 +56277,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Playerai_DrawAmmoCounters) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawAmmoCounters .rdata.literals_Playerai_DrawAmmoCounters);
         . = MAX(., 0x7EC);
-        . = DEFINED(__align8_g_playerEffectLightConstantWords_us_C30CC) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerEffectLightConstantWords_us_C30CC .rdata.g_playerEffectLightConstantWords_us_C30CC);
+        . = DEFINED(__align8_g_playerPrimaryLightForwardOffset) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerPrimaryLightForwardOffset .data.g_playerPrimaryLightHeight .data.g_playerPrimaryLightRadius .data.g_playerSecondaryLightForwardOffset .data.g_playerSecondaryLightHeight .data.g_playerSecondaryLightRadius .data.g_playerRangeLightFlickerInterval .data.g_playerRangeLightRapidFlickerInterval .data.g_playerRangeLightHeight .data.g_playerRangeLightRadius);
         . = MAX(., 0x814);
-        . = DEFINED(__align8_g_playerAmmoCounterConstantWords_us_C30F4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.g_playerAmmoCounterConstantWords_us_C30F4 .rdata.g_playerAmmoCounterConstantWords_us_C30F4);
+        . = DEFINED(__align8_g_playerAmmoNumberScaleStandard) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerAmmoNumberScaleStandard .data.g_playerAmmoNumberOffsetStandard .data.g_playerAmmoNumberScaleAlternate .data.g_playerAmmoNumberOffsetAlternate .data.g_playerAmmoIconHalfWidth .data.g_playerAmmoCounterAIconYOffset .data.g_playerAmmoCounterANumberXOffset .data.g_playerAmmoCounterANumberYOffset .data.g_playerAmmoCounterBIconYOffset .data.g_playerAmmoCounterBNumberXOffset .data.g_playerAmmoCounterBNumberYOffset .data.g_playerAmmoCounterCIconYOffset .data.g_playerAmmoCounterCNumberXOffset .data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0x84C);
-        . = DEFINED(__align8_k_overlaysOneConstantsTextBytes) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c30f4.c.o(.rodata.k_overlaysOneConstantsTextBytes .rdata.k_overlaysOneConstantsTextBytes);
+        . = DEFINED(__align8_s_hudPlayerNameFormat) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0x850);
         . = DEFINED(__align8_literals_Player_DrawHeadsUpDisplay) ? ALIGN(8) : .;
         Source/Ai/player_updateplayercamera.c.o(.rodata.literals_Player_DrawHeadsUpDisplay .rdata.literals_Player_DrawHeadsUpDisplay);
@@ -56367,10 +56343,10 @@ SECTIONS
         Source/Ai/player_updateplayercamera.c.o(.rodata.g_playerOwnerHeightEffectConstantsUsRevision .rdata.g_playerOwnerHeightEffectConstantsUsRevision);
         . = MAX(., 0xBA0);
         . = DEFINED(__align8_s_flyModeOffText) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
+        Source/Ai/player_constants.c.o(.rodata.s_flyModeOffText .rdata.s_flyModeOffText);
         . = MAX(., 0xBB0);
-        . = DEFINED(__align8_g_playerFlyModeConstantWords_us_C3490) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c3480.c.o(.rodata.g_playerFlyModeConstantWords_us_C3490 .rdata.g_playerFlyModeConstantWords_us_C3490);
+        . = DEFINED(__align8_g_playerFlyYawInputScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerFlyYawInputScale .data.g_playerFlyAimEaseRate .data.g_playerFlyPitchInputScale .data.g_playerFlyLateralAcceleration .data.g_playerFlyReverseSpeedScale .data.g_playerFlyForwardSpeedScale .data.g_playerFlyForwardSpeedDecay .data.g_playerFlyStrafeAcceleration .data.g_playerFlyLeftSpeedScale .data.g_playerFlyRightSpeedScale .data.g_playerFlyStrafeSpeedDecay .data.g_playerFlyRiseAcceleration .data.g_playerFlyFallAcceleration .data.g_playerFlyVerticalSpeedDecay .data.g_playerFlyPositiveYawPeriod .data.g_playerFlyNegativeYawPeriod);
         . = MAX(., 0xBF0);
         . = DEFINED(__align8_literals_Player_UpdateFlyMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_UpdateFlyMode .rdata.literals_Player_UpdateFlyMode);
@@ -56439,11 +56415,11 @@ SECTIONS
         . = DEFINED(__align8_g_playerTargetFacingDistanceLimits) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.data.g_playerTargetFacingDistanceLimits);
         . = MAX(., 0xD9C);
-        . = DEFINED(__align8_g_playerTargetFacingConstantWords_us_C367C) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.g_playerTargetFacingConstantWords_us_C367C .rdata.g_playerTargetFacingConstantWords_us_C367C);
+        . = DEFINED(__align8_g_playerTargetFacingDistanceLimit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerTargetFacingDistanceLimit .data.g_playerTargetFacingPositiveWrapThreshold .data.g_playerTargetFacingNegativeWrapThreshold .data.g_playerTargetFacingYawPeriod .data.g_playerTargetFacingTurnThreshold .data.g_playerTargetFacingBodyYawThreshold .data.g_playerTargetFacingBodyYawPeriod);
         . = MAX(., 0xDB8);
         . = DEFINED(__align8_s_playersText) ? ALIGN(8) : .;
-        Leftover/Ai/Playerai/g_playerstext.c.o(.rodata.s_playersText .rdata.s_playersText);
+        Source/Ai/player_constants.c.o(.rodata.s_playersText .rdata.s_playersText);
         . = MAX(., 0xDC0);
         . = DEFINED(__align8_literals_Player_BuildPlayerOrientation) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_BuildPlayerOrientation .rdata.literals_Player_BuildPlayerOrientation);
@@ -56747,13 +56723,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c2e48.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/player_aim_lock_constant_words.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c30f4.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c3480.c.o(.bss .sbss COMMON);
-        Leftover/Ai/Playerai/g_playerstext.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -57848,8 +57819,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerEyeMarkerYawAndHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerEyeMarkerYawAndHeight .rdata.g_playerEyeMarkerYawAndHeight);
         . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_playerRecordDefaultsConstantWords_us_C3878) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerRecordDefaultsConstantWords_us_C3878 .rdata.g_playerRecordDefaultsConstantWords_us_C3878);
+        . = DEFINED(__align8_k_playerRecordDefaultPair) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.k_playerRecordDefaultPair .data.k_playerRecordDefaultSecond .data.k_playerRecordDefaultVectorValues .data.k_playerRecordDefaultVectorSecond .data.k_playerRecordDefaultScalar);
         . = MAX(., 0x104);
         . = DEFINED(__align8_g_playerJumpInputDelayLimit) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInputDelayLimit);
@@ -57860,8 +57831,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerJumpInitialSpeedScaleSpecial) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpInitialSpeedScaleSpecial);
         . = MAX(., 0x110);
-        . = DEFINED(__align8_g_playerJumpAscentConstantWords_us_C3898) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerJumpAscentConstantWords_us_C3898 .rdata.g_playerJumpAscentConstantWords_us_C3898);
+        . = DEFINED(__align8_g_playerJumpAscentSpeedScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerJumpAscentSpeedScale .data.g_playerJumpAscentSpeedScaleSpecial .data.g_playerBotJumpAscentLimit .data.g_playerHumanJumpAscentLimit);
         . = MAX(., 0x120);
         . = DEFINED(__align8_g_playerJumpLandingHeightLimits) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerJumpLandingHeightLimits);
@@ -57890,8 +57861,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerImpactMinimumVerticalSpeed) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.g_playerImpactMinimumVerticalSpeed .rdata.g_playerImpactMinimumVerticalSpeed);
         . = MAX(., 0x148);
-        . = DEFINED(__align8_k_PlayerHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayerHalfWords .rdata.k_PlayerHalfWords);
+        . = DEFINED(__align8_g_playerMotionDamping) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionDamping);
         . = MAX(., 0x14C);
         . = DEFINED(__align8_g_playerFloatForwardAnimationThreshold) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerFloatForwardAnimationThreshold);
@@ -57926,8 +57897,8 @@ SECTIONS
         . = DEFINED(__align8_g_playerForceMarkerBasisScale) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerForceMarkerBasisScale);
         . = MAX(., 0x17C);
-        . = DEFINED(__align8_k_PlayeraiUpdatecrouchclearanceOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdatecrouchclearanceOneWords .rdata.k_PlayeraiUpdatecrouchclearanceOneWords);
+        . = DEFINED(__align8_g_playerCubicComplementUnit) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerCubicComplementUnit);
         . = MAX(., 0x180);
         . = DEFINED(__align8_g_playerStateBlendTarget) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerStateBlendTarget);
@@ -57962,17 +57933,17 @@ SECTIONS
         . = DEFINED(__align8_g_playerBodyFlagStatePitchOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerBodyFlagStatePitchOffset);
         . = MAX(., 0x1B8);
-        . = DEFINED(__align8_k_PlayeraiUpdateactiontransitionblendOneWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiUpdateactiontransitionblendOneWords .rdata.k_PlayeraiUpdateactiontransitionblendOneWords);
+        . = DEFINED(__align8_g_playerMotionResetAndProbeScales) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionResetAndProbeScales);
         . = MAX(., 0x1BC);
-        . = DEFINED(__align8_k_PlayeraiRecoveroutofboundsactorHalfWords) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.k_PlayeraiRecoveroutofboundsactorHalfWords .rdata.k_PlayeraiRecoveroutofboundsactorHalfWords);
+        . = DEFINED(__align8_g_playerMotionProbeHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_playerImpactSoundConstantWords_us_C394C) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c394c.c.o(.rodata.g_playerImpactSoundConstantWords_us_C394C .rdata.g_playerImpactSoundConstantWords_us_C394C);
+        . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
@@ -58564,7 +58535,6 @@ SECTIONS
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c394c.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Leftover/Ai/Weaponai/weaponai_updatespinandrepeatcue_data.c.o(.bss .sbss COMMON);
@@ -60277,17 +60247,15 @@ SECTIONS
     .game_data_C9CB0 0x800C90B0 : AT(0xC9CB0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_tintedPlayerScaleConstant_us_C9CB0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerScaleConstant_us_C9CB0 .rdata.g_tintedPlayerScaleConstant_us_C9CB0);
+        . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
         . = MAX(., 0x4);
-        . = DEFINED(__align8_g_tintedPlayerHalfIntensityConstant_us_C9CB4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerHalfIntensityConstant_us_C9CB4 .rdata.g_tintedPlayerHalfIntensityConstant_us_C9CB4);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_g_overlayOneBConstantWords_us_C9CB8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBConstantWords_us_C9CB8);
+        . = DEFINED(__align8_g_baseAmmoCapacities) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_baseAmmoCapacities);
         . = MAX(., 0x28);
-        . = DEFINED(__align8_g_overlayOneBZeroWords_us_C9CD8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBZeroWords_us_C9CD8);
+        . = DEFINED(__align8_g_pickupSavedMusicPlaybackEnabled) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_pickupSavedMusicPlaybackEnabled .data.g_pickupPlaybackReserved);
         . = MAX(., 0x30);
         . = DEFINED(__align8_g_playerEffectLightPatternUs) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerEffectLightPatternUs);
@@ -60396,7 +60364,6 @@ SECTIONS
     }
     .game_data_C9CB0.bss (NOLOAD) :
     {
-        Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -61091,17 +61058,15 @@ SECTIONS
     .game_data_C9D90 0x800C9190 : AT(0xC9D90) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_tintedPlayerScaleConstant_us_C9CB0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerScaleConstant_us_C9CB0 .rdata.g_tintedPlayerScaleConstant_us_C9CB0);
+        . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
         . = MAX(., 0x4);
-        . = DEFINED(__align8_g_tintedPlayerHalfIntensityConstant_us_C9CB4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerHalfIntensityConstant_us_C9CB4 .rdata.g_tintedPlayerHalfIntensityConstant_us_C9CB4);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_g_overlayOneBConstantWords_us_C9CB8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBConstantWords_us_C9CB8);
+        . = DEFINED(__align8_g_baseAmmoCapacities) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_baseAmmoCapacities);
         . = MAX(., 0x28);
-        . = DEFINED(__align8_g_overlayOneBZeroWords_us_C9CD8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBZeroWords_us_C9CD8);
+        . = DEFINED(__align8_g_pickupSavedMusicPlaybackEnabled) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_pickupSavedMusicPlaybackEnabled .data.g_pickupPlaybackReserved);
         . = MAX(., 0x30);
         . = DEFINED(__align8_g_playerEffectLightPatternGerman) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerEffectLightPatternGerman);
@@ -61227,7 +61192,6 @@ SECTIONS
     }
     .game_data_C9D90.bss (NOLOAD) :
     {
-        Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/B/constants.c.o(.bss .sbss COMMON);
@@ -63210,17 +63174,15 @@ SECTIONS
         . = DEFINED(__align8_g_sceneEffectTuningEu) ? ALIGN(8) : .;
         Source/Ai/cteamselect.c.o(.data.g_sceneEffectTuningEu);
         . = MAX(., 0x14);
-        . = DEFINED(__align8_g_tintedPlayerScaleConstant_us_C9CB0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerScaleConstant_us_C9CB0 .rdata.g_tintedPlayerScaleConstant_us_C9CB0);
+        . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
         . = MAX(., 0x18);
-        . = DEFINED(__align8_g_tintedPlayerHalfIntensityConstant_us_C9CB4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerHalfIntensityConstant_us_C9CB4 .rdata.g_tintedPlayerHalfIntensityConstant_us_C9CB4);
         . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_overlayOneBConstantWords_us_C9CB8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBConstantWords_us_C9CB8);
+        . = DEFINED(__align8_g_baseAmmoCapacities) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_baseAmmoCapacities);
         . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_overlayOneBZeroWords_us_C9CD8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBZeroWords_us_C9CD8);
+        . = DEFINED(__align8_g_pickupSavedMusicPlaybackEnabled) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_pickupSavedMusicPlaybackEnabled .data.g_pickupPlaybackReserved);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_playerEffectLightPatternEuropean) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerEffectLightPatternEuropean);
@@ -63349,7 +63311,6 @@ SECTIONS
     {
         Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
         Source/Ai/cteamselect.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
@@ -63662,17 +63623,15 @@ SECTIONS
     .game_data_CB350 0x800CA750 : AT(0xCB350) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_tintedPlayerScaleConstant_us_C9CB0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerScaleConstant_us_C9CB0 .rdata.g_tintedPlayerScaleConstant_us_C9CB0);
+        . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
         . = MAX(., 0x4);
-        . = DEFINED(__align8_g_tintedPlayerHalfIntensityConstant_us_C9CB4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerHalfIntensityConstant_us_C9CB4 .rdata.g_tintedPlayerHalfIntensityConstant_us_C9CB4);
         . = MAX(., 0x8);
-        . = DEFINED(__align8_g_overlayOneBConstantWords_us_C9CB8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBConstantWords_us_C9CB8);
+        . = DEFINED(__align8_g_baseAmmoCapacities) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_baseAmmoCapacities);
         . = MAX(., 0x28);
-        . = DEFINED(__align8_g_overlayOneBZeroWords_us_C9CD8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBZeroWords_us_C9CD8);
+        . = DEFINED(__align8_g_pickupSavedMusicPlaybackEnabled) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_pickupSavedMusicPlaybackEnabled .data.g_pickupPlaybackReserved);
         . = MAX(., 0x30);
         . = DEFINED(__align8_g_playerEffectLightPatternWords) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerEffectLightPatternWords);
@@ -63796,7 +63755,6 @@ SECTIONS
     }
     .game_data_CB350.bss (NOLOAD) :
     {
-        Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
@@ -65530,17 +65488,15 @@ SECTIONS
         . = DEFINED(__align8_g_playerMovementScaleConstantsUsRevision) ? ALIGN(8) : .;
         Source/Data/Frontend/D/constants.c.o(.data.g_playerMovementScaleConstantsUsRevision);
         . = MAX(., 0xEFC);
-        . = DEFINED(__align8_g_tintedPlayerScaleConstant_us_C9CB0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerScaleConstant_us_C9CB0 .rdata.g_tintedPlayerScaleConstant_us_C9CB0);
+        . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
         . = MAX(., 0xF00);
-        . = DEFINED(__align8_g_tintedPlayerHalfIntensityConstant_us_C9CB4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.rodata.g_tintedPlayerHalfIntensityConstant_us_C9CB4 .rdata.g_tintedPlayerHalfIntensityConstant_us_C9CB4);
         . = MAX(., 0xF04);
-        . = DEFINED(__align8_g_overlayOneBConstantWords_us_C9CB8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBConstantWords_us_C9CB8);
+        . = DEFINED(__align8_g_baseAmmoCapacities) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_baseAmmoCapacities);
         . = MAX(., 0xF24);
-        . = DEFINED(__align8_g_overlayOneBZeroWords_us_C9CD8) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_c9cb8.c.o(.data.g_overlayOneBZeroWords_us_C9CD8);
+        . = DEFINED(__align8_g_pickupSavedMusicPlaybackEnabled) ? ALIGN(8) : .;
+        Source/Ai/player_constants.c.o(.data.g_pickupSavedMusicPlaybackEnabled .data.g_pickupPlaybackReserved);
         . = MAX(., 0xF2C);
         . = DEFINED(__align8_g_playerEffectLightPattern) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerEffectLightPattern);
@@ -65702,7 +65658,6 @@ SECTIONS
         Leftover/Ai/Nav/Wheel/player_controller_state_records.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/movement_profiles.c.o(.bss .sbss COMMON);
         Source/Data/player_movement_and_state_records.c.o(.bss .sbss COMMON);
