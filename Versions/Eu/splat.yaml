@@ -3274,7 +3274,7 @@ segments:
     vram: 0x800C1F68
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC2B68, data, player_data_block16/k_playerBranchInstructionWords]
+      - [0xC2B68, rodata, player_data_block16/g_aimJitterLeoFill]
   - name: game_data_C2B70
     type: code
     start: 0xC2B70
@@ -3377,7 +3377,7 @@ segments:
     vram: 0x800C24F8
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC30F8, data, cteamselect_data_block1/k_cteamselectFragment]
+      - [0xC30F8, rodata, cteamselect_data_block1/g_teamLabelTlbFill]
   - name: game_data_C3100
     type: code
     start: 0xC3100
@@ -3619,7 +3619,7 @@ segments:
     vram: 0x800C332C
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC3F2C, data, weapon_data_block3/k_weaponRegisterMoveInstruction]
+      - [0xC3F2C, rodata, weapon_data_block3/g_weaponShakeDivisionFill]
       - [0xC3F30, data, weapon_data_block3/g_weaponShakeInitialAngle]
       - [0xC3F34, data, weapon_data_block3/g_weaponShakeAngleRate]
       - [0xC3F38, data, weapon_data_block3/g_weaponShakeActiveDecay]
@@ -4478,21 +4478,25 @@ segments:
     exclusive_ram_id: "main"
     subsegments:
       - [0xCA92C, rodata, game_data/k_NavQuarterWords]
-  - name: decode_data_block1
+  - name: team_wheel_order
     type: code
     start: 0xCA930
     vram: 0x800C9D30
     exclusive_ram_id: "main"
     subsegments:
-      - [0xCA930, data, decode_data_block1/k_decodeFragment]
+      - [0xCA930, rodata, team_wheel_order/g_teamWheelTuningFloats]
+      - [0xCA93C, rodata, team_wheel_order/g_teamWheelTuningStaleWord]
+      - [0xCA940, rodata, team_wheel_order/g_teamWheelSlotOrder]
+      - [0xCA960, rodata, team_wheel_order/g_teamWheelScaleLiterals]
   - name: game_data_CA96C
     type: code
     start: 0xCA96C
     vram: 0x800C9D6C
     exclusive_ram_id: "main"
     subsegments:
-      - [0xCA96C, rodata, game_data/g_roundResetQuarterScaleConstant]
-      - [0xCA970, data, game_data/g_sceneEffectTuningEu]
+      - [0xCA96C, data, game_data/g_teamWheelInitialSlotScale]
+      - [0xCA970, rodata, game_data/g_teamWheelTrailingFractions]
+      - [0xCA97C, rodata, game_data/g_teamWheelTrailingWord]
       - [0xCA980, rodata, game_data/g_tintedPlayerScaleConstant_us_C9CB0]
       - [0xCA984, rodata, game_data/g_tintedPlayerHalfIntensityConstant_us_C9CB4]
       - [0xCA988, data, game_data/g_overlayOneBConstantWords_us_C9CB8]

@@ -2482,7 +2482,6 @@ k_TurretConstructDataEncodedWords = 0x800C9730;
 k_ActionActivatebreakablestateDataZeroWords = 0x800C9830;
 g_breakableMotionZeros = 0x800C9834;
 k_NavQuarterWords = 0x800CA6FC;
-g_roundResetQuarterScaleConstant = 0x800CA73C;
 g_tintedPlayerScaleConstant_us_C9CB0 = 0x800CA750;
 g_tintedPlayerHalfIntensityConstant_us_C9CB4 = 0x800CA754;
 g_overlayOneBConstantWords_us_C9CB8 = 0x800CA758;

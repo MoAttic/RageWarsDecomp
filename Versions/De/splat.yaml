@@ -4669,14 +4669,15 @@ segments:
       - [0xC9D4C, rodata, game_data/g_teamWheelTuningStaleWord]
       - [0xC9D50, rodata, game_data/g_teamWheelSlotOrder]
       - [0xC9D70, rodata, game_data/g_teamWheelScaleLiterals]
-      - [0xC9D7C, rodata, game_data/g_roundResetQuarterScaleConstant]
-  - name: scene_effect_tuning_de
+      - [0xC9D7C, data, game_data/g_teamWheelInitialSlotScale]
+  - name: team_wheel_tail
     type: code
     start: 0xC9D80
     vram: 0x800C9180
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC9D80, data, scene_effect_tuning_de/g_sceneEffectTuningDe]
+      - [0xC9D80, rodata, team_wheel_tail/g_teamWheelTrailingFractions]
+      - [0xC9D8C, rodata, team_wheel_tail/g_teamWheelTrailingWord]
   - name: game_data_C9D90
     type: code
     start: 0xC9D90

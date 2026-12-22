@@ -3464,7 +3464,6 @@ g_actorRadialDirections = 0x800CDAF0;
 g_LinktablesEncodedWordsBlock23 = 0x800CDCA8;
 g_flaggedActorEffectStateWords = 0x800CE348;
 k_NavQuarterWords = 0x800CE38C;
-g_roundResetQuarterScaleConstant = 0x800CE3CC;
 g_tintedPlayerScaleConstant_us_C9CB0 = 0x800CE3E0;
 g_tintedPlayerHalfIntensityConstant_us_C9CB4 = 0x800CE3E4;
 g_overlayOneBConstantWords_us_C9CB8 = 0x800CE3E8;

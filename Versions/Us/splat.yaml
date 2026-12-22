@@ -3281,7 +3281,7 @@ segments:
     start: 0xC27F8
     vram: 0x800C1BF8
     subsegments:
-      - [0xC27F8, data, player_data_block15/k_playerPackedHalfwordPairs]
+      - [0xC27F8, rodata, player_data_block15/g_aimJitterMemberFill]
   - name: game_data_C2800
     type: code
     start: 0xC2800
@@ -3633,7 +3633,7 @@ segments:
     start: 0xC3BAC
     vram: 0x800C2FAC
     subsegments:
-      - [0xC3BAC, data, weapon_data_block1/k_weaponPackedHalfwords]
+      - [0xC3BAC, rodata, weapon_data_block1/g_weaponShakeHalfwordFill]
       - [0xC3BB0, data, weapon_data_block1/g_weaponShakeInitialAngle]
       - [0xC3BB4, data, weapon_data_block1/g_weaponShakeAngleRate]
       - [0xC3BB8, data, weapon_data_block1/g_weaponShakeActiveDecay]
@@ -4672,14 +4672,18 @@ segments:
       - [0xC9B10, data, game_data/g_barrelPrimaryFlagSoundTable]
       - [0xC9C10, data, game_data/g_playerControllerStateAndTuningWordsUs]
       - [0xC9C5C, rodata, game_data/k_NavQuarterWords]
-      - [0xC9C60, rodata, game_data/k_ResourcesData]
-      - [0xC9C9C, rodata, game_data/g_roundResetQuarterScaleConstant]
-  - name: teamSelectionText
+      - [0xC9C60, rodata, game_data/g_teamWheelTuningFloats]
+      - [0xC9C6C, rodata, game_data/g_teamWheelTuningStaleWord]
+      - [0xC9C70, rodata, game_data/g_teamWheelSlotOrder]
+      - [0xC9C90, rodata, game_data/g_teamWheelScaleLiterals]
+      - [0xC9C9C, data, game_data/g_teamWheelInitialSlotScale]
+  - name: team_wheel_tail
     type: code
     start: 0xC9CA0
     vram: 0x800C90A0
     subsegments:
-      - [0xC9CA0, rodata, teamSelectionText/s_gartText]
+      - [0xC9CA0, rodata, team_wheel_tail/g_teamWheelTrailingFractions]
+      - [0xC9CAC, rodata, team_wheel_tail/g_teamWheelTrailingWord]
   - name: game_data_C9CB0
     type: code
     start: 0xC9CB0

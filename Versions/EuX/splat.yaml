@@ -3302,7 +3302,7 @@ segments:
     vram: 0x800C2084
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC2C84, data, nav_checkcloseattackroute_data_block2/k_navCheckcloseattackrouteFragment]
+      - [0xC2C84, rodata, nav_checkcloseattackroute_data_block2/g_routeFloatPoseFill]
   - name: game_data_C2C90
     type: code
     start: 0xC2C90
@@ -3386,7 +3386,7 @@ segments:
     vram: 0x800C2538
     exclusive_ram_id: "main"
     subsegments:
-      - [0xC3138, data, cteamselect_data_block2/k_cteamselectFragment]
+      - [0xC3138, rodata, cteamselect_data_block2/g_teamLabelCameraFill]
   - name: game_data_C3140
     type: code
     start: 0xC3140
@@ -4490,15 +4490,19 @@ segments:
       - [0xCA9A0, rodata, game_data/literals_Scaled_UpdateTargetPitch]
       - [0xCA9AC, data, game_data/k_navBehaviorDispatchWords]
       - [0xCB2FC, rodata, game_data/k_NavQuarterWords]
-      - [0xCB300, data, game_data/k_LibultraEncodedWords]
-      - [0xCB33C, rodata, game_data/g_roundResetQuarterScaleConstant]
-  - name: scene_loadlevelresources_data_block1
+      - [0xCB300, rodata, game_data/g_teamWheelTuningFloats]
+      - [0xCB30C, rodata, game_data/g_teamWheelTuningStaleWord]
+      - [0xCB310, rodata, game_data/g_teamWheelSlotOrder]
+      - [0xCB330, rodata, game_data/g_teamWheelScaleLiterals]
+      - [0xCB33C, data, game_data/g_teamWheelInitialSlotScale]
+  - name: team_wheel_tail
     type: code
     start: 0xCB340
     vram: 0x800CA740
     exclusive_ram_id: "main"
     subsegments:
-      - [0xCB340, data, scene_loadlevelresources_data_block1/k_SceneLoadlevelresourcesFractions]
+      - [0xCB340, rodata, team_wheel_tail/g_teamWheelTrailingFractions]
+      - [0xCB34C, rodata, team_wheel_tail/g_teamWheelTrailingWord]
   - name: game_data_CB350
     type: code
     start: 0xCB350
