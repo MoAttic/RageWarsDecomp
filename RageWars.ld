@@ -92291,11 +92291,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A8EC 0x0045C8EC (INFO) : AT(0x14A8EC) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_leading_zero_word.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyMathPadding .rdata.g_earlyMathPadding);
     }
     .debug_symbols_and_assets_earlier_14A8EC.bss ADDR(.debug_symbols_and_assets_earlier_14A8EC) + SIZEOF(.debug_symbols_and_assets_earlier_14A8EC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_leading_zero_word.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92307,22 +92307,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A8F4 0x0045C8F4 (INFO) : AT(0x14A8F4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathFloats_eu_1558F4) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathFloats_eu_1558F4);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_xmathTextPathX_math) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathTextPathX_math);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_xmathTextEptr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathTextEptr);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_rXmath_eu_155940) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_rXmath_eu_155940);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyExponentChecks .rdata.g_earlyExponentChecks);
     }
     .debug_symbols_and_assets_earlier_14A8F4.bss ADDR(.debug_symbols_and_assets_earlier_14A8F4) + SIZEOF(.debug_symbols_and_assets_earlier_14A8F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92334,65 +92323,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A954 0x0045C954 (INFO) : AT(0x14A954) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_zero_triple.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyLogZeroWords .rdata.g_earlyLogZeroWords);
     }
     .debug_symbols_and_assets_earlier_14A954.bss ADDR(.debug_symbols_and_assets_earlier_14A954) + SIZEOF(.debug_symbols_and_assets_earlier_14A954) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_zero_triple.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A960 0x0045C960 (INFO) : AT(0x14A960) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155960) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155960);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155968) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155968);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_xmathText0Bj) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathText0Bj);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559B0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559B0);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559B8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559B8);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559C8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559C8);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559D8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559D8);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559E0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559E0);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559F8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559F8);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A00);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A08) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A08);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A18) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A18);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A30) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A30);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A38) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A38);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A48) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A48);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyLogAndExp .rdata.g_earlyLogAndExp);
     }
     .debug_symbols_and_assets_earlier_14A960.bss ADDR(.debug_symbols_and_assets_earlier_14A960) + SIZEOF(.debug_symbols_and_assets_earlier_14A960) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92404,11 +92349,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AA5C 0x0045CA5C (INFO) : AT(0x14AA5C) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_trailing_zero_word.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyPositiveInfinityLow .rdata.g_earlyPositiveInfinityLow);
     }
     .debug_symbols_and_assets_earlier_14AA5C.bss ADDR(.debug_symbols_and_assets_earlier_14AA5C) + SIZEOF(.debug_symbols_and_assets_earlier_14AA5C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_trailing_zero_word.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92420,11 +92365,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AA64 0x0045CA64 (INFO) : AT(0x14AA64) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_floats.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyPowerSpecialCases .rdata.g_earlyPowerSpecialCases);
     }
     .debug_symbols_and_assets_earlier_14AA64.bss ADDR(.debug_symbols_and_assets_earlier_14AA64) + SIZEOF(.debug_symbols_and_assets_earlier_14AA64) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99066,11 +99011,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1558EC 0x0045C8EC (INFO) : AT(0x1558EC) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_leading_zero_word.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyMathPadding .rdata.g_earlyMathPadding);
     }
     .debug_symbols_earlier_1558EC.bss ADDR(.debug_symbols_earlier_1558EC) + SIZEOF(.debug_symbols_earlier_1558EC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_leading_zero_word.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -99082,22 +99027,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1558F4 0x0045C8F4 (INFO) : AT(0x1558F4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathFloats_eu_1558F4) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathFloats_eu_1558F4);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_xmathTextPathX_math) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathTextPathX_math);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_xmathTextEptr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_xmathTextEptr);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_rXmath_eu_155940) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_path_strings.c.o(.data.g_rXmath_eu_155940);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyExponentChecks .rdata.g_earlyExponentChecks);
     }
     .debug_symbols_earlier_1558F4.bss ADDR(.debug_symbols_earlier_1558F4) + SIZEOF(.debug_symbols_earlier_1558F4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -99109,65 +99043,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155954 0x0045C954 (INFO) : AT(0x155954) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_zero_triple.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyLogZeroWords .rdata.g_earlyLogZeroWords);
     }
     .debug_symbols_earlier_155954.bss ADDR(.debug_symbols_earlier_155954) + SIZEOF(.debug_symbols_earlier_155954) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_zero_triple.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155960 0x0045C960 (INFO) : AT(0x155960) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155960) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155960);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155968) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155968);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_xmathText0Bj) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathText0Bj);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559B0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559B0);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559B8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559B8);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559C8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559C8);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559D8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559D8);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xmathDoubles_eu_1559E0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_1559E0);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xmathFloats_eu_1559F8) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_1559F8);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A00);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A08) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A08);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A18) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A18);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A30) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A30);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_xmathDoubles_eu_155A38) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathDoubles_eu_155A38);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_xmathFloats_eu_155A48) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.data.g_xmathFloats_eu_155A48);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyLogAndExp .rdata.g_earlyLogAndExp);
     }
     .debug_symbols_earlier_155960.bss ADDR(.debug_symbols_earlier_155960) + SIZEOF(.debug_symbols_earlier_155960) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_sqrt_half.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99253,41 +99143,41 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155A58 0x0045CA58 (INFO) : AT(0x155A58) SUBALIGN(1)
     {
-        Leftover/Xfiles/positive_infinity_bytes.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyPositiveInfinityHigh .rdata.g_earlyPositiveInfinityHigh);
     }
     .debug_symbols_earlier_155A58.bss ADDR(.debug_symbols_earlier_155A58) + SIZEOF(.debug_symbols_earlier_155A58) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/positive_infinity_bytes.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155A5C 0x0045CA5C (INFO) : AT(0x155A5C) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_trailing_zero_word.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyPositiveInfinityLow .rdata.g_earlyPositiveInfinityLow);
     }
     .debug_symbols_earlier_155A5C.bss ADDR(.debug_symbols_earlier_155A5C) + SIZEOF(.debug_symbols_earlier_155A5C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_trailing_zero_word.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155A60 0x0045CA60 (INFO) : AT(0x155A60) SUBALIGN(1)
     {
-        Leftover/Xfiles/negative_infinity_bytes.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyNegativeInfinityHigh .rdata.g_earlyNegativeInfinityHigh);
     }
     .debug_symbols_earlier_155A60.bss ADDR(.debug_symbols_earlier_155A60) + SIZEOF(.debug_symbols_earlier_155A60) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/negative_infinity_bytes.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155A64 0x0045CA64 (INFO) : AT(0x155A64) SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_floats.c.o(.data);
+        Source/Ui/XFiles/early_logarithms.c.o(.rodata.g_earlyPowerSpecialCases .rdata.g_earlyPowerSpecialCases);
     }
     .debug_symbols_earlier_155A64.bss ADDR(.debug_symbols_earlier_155A64) + SIZEOF(.debug_symbols_earlier_155A64) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_math_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_logarithms.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
