@@ -6059,9 +6059,6 @@ extern char s_PlayeraiSelectmovementanimationElsIndeText[8];
 extern unsigned int k_playeraiSelectMovementAnimationInstructionWords[2];
 #endif
 
-#if defined(VERSION_US)
-extern float k_SceneLoadlevelresourcesData[6];
-#endif
 /* The packed state tables store selected callbacks without the KSEG0 base. */
 #define ENCODE_MOVEMENT_CALLBACK(callback) ((unsigned int)(callback) - 0x80000000U)
 
@@ -6291,9 +6288,6 @@ struct {
 };
 #endif
 
-#if defined(VERSION_EU)
-extern float k_overlayLinkRecordOffsetPairs[6];
-#endif
 
 #if defined(VERSION_EU_X)
 extern char addrLow_Playerai_InitializeActorModelEffect[];
@@ -6547,13 +6541,6 @@ unsigned int k_playeraiSelectMovementAnimationInstructionWords[2] = {
     0x2694FFFF, 0x8EA20024,
 };
 #endif
-#if defined(VERSION_EU)
-float k_overlayLinkRecordOffsetPairs[6] = {
-    -132.0f, 64.0f, 64.0f, 24.0f,
-    -12.0f, -48.0f,
-};
-#endif
-
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /* Damage scaling: 8.8 fixed-point amount to float, base and difficulty scales, the primary and secondary attack-mode scales, and the final damage multiplier. */
 float g_playerDamageFixedPointScale = 0.00390625f;

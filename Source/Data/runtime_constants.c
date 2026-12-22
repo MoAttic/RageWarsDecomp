@@ -55,10 +55,13 @@ f64 g_menuTimeTickScale = 1000.0;
 /* The remaining four coefficients follow in the SDK sine table. */
 const f64 g_sinePolynomialCoefficients[] = { 1.0 };
 
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
-f32 g_hudSpriteHorizontalOffsets[] = { -118.0f, 74.0f, 74.0f, -118.0f };
 f32 g_playerAimMarkerDepth = 3.0f;
-#endif
+/* The camera selects the second set of four sprite corners. */
+f32 g_hudSpriteHorizontalOffsets[8] = {
+    -118.0f, 74.0f, 74.0f, -118.0f,
+    -132.0f, -132.0f, 64.0f, 64.0f,
+};
+f32 g_hudPlayerMarkerHorizontalOffsets[3] = { 24.0f, -12.0f, -48.0f };
 
 #if defined(VERSION_US_REV1)
 const u8 g_formatUppercaseHexDigits[20] = "0123456789ABCDEF";

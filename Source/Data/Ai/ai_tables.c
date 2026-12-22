@@ -46,13 +46,6 @@ float k_DecodeData[16] = {
 #endif
 
 #if defined(VERSION_US)
-/** Six floats of scene level loading data. */
-float k_SceneLoadlevelresourcesData[6] = {
-    -132.0f, 64.0f, 64.0f, 24.0f, -12.0f, -48.0f,
-};
-#endif
-
-#if defined(VERSION_US)
 #include "Ai/weaponai.h"
 
 /** Weapon switch state words of the US cartridge, kept as one 4 byte aligned struct. */

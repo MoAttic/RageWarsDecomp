@@ -61170,12 +61170,10 @@ SECTIONS
         . = MAX(., 0xDE0);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
-        . = MAX(., 0xDE4);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
-        . = MAX(., 0xDF4);
-        . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
-        Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
+        . = DEFINED(__align8_g_hudPlayerMarkerHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudPlayerMarkerHorizontalOffsets);
     }
     .game_data_C9D90.bss (NOLOAD) :
     {
@@ -63281,15 +63279,10 @@ SECTIONS
         . = MAX(., 0xDE8);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
-        . = MAX(., 0xDEC);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
-        . = MAX(., 0xDFC);
-        . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
-        Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
-        . = MAX(., 0xE00);
-        . = DEFINED(__align8_k_overlayLinkRecordOffsetPairs) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.data.k_overlayLinkRecordOffsetPairs);
+        . = DEFINED(__align8_g_hudPlayerMarkerHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudPlayerMarkerHorizontalOffsets);
     }
     .game_data_CA96C.bss (NOLOAD) :
     {
@@ -63366,27 +63359,18 @@ SECTIONS
 #if defined(VERSION_US)
     .game_data_CAA84 0x800C9E84 : AT(0xCAA84) SUBALIGN(1)
     {
-        Leftover/Data/overlay_five_link_records.c.o(.rodata .rdata);
-        . = MAX(., 0x8);
-        Leftover/Data/overlay_five_link_records.c.o(.data);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
-        Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
+        . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
+        . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
+        . = DEFINED(__align8_g_hudPlayerMarkerHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudPlayerMarkerHorizontalOffsets);
     }
     .game_data_CAA84.bss (NOLOAD) :
     {
-        Leftover/Data/overlay_five_link_records.c.o(.bss .sbss COMMON);
-        Source/ai.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US)
-    .scene_loadlevelresources_data 0x800C9E9C : AT(0xCAA9C) SUBALIGN(1)
-    {
-        Source/Data/Ai/ai_tables.c.o(.data.k_SceneLoadlevelresourcesData);
-    }
-    .scene_loadlevelresources_data.bss (NOLOAD) :
-    {
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/Ai/ai_tables.c.o(.bss .sbss COMMON);
+        Source/ai.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_US)
@@ -63444,23 +63428,19 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_DE)
-    .constants_data_block2 0x800C9F88 : AT(0xCAB88) SUBALIGN(1)
+    .constants_data_block2 0x800C9FA0 : AT(0xCABA0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_k_constantsFragment) ? ALIGN(8) : .;
-        Source/Data/weapon_trigger_state_records.c.o(.data.k_constantsFragment);
-        . = MAX(., 0x18);
         . = DEFINED(__align8_g_aiDistanceBounds) ? ALIGN(8) : .;
         Source/Data/weapon_trigger_state_records.c.o(.data.g_aiDistanceBounds);
-        . = MAX(., 0x20);
+        . = MAX(., 0x8);
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/weapon_trigger_state_records.c.o(.data.g_playerSequenceAxisSigns);
-        . = MAX(., 0x5C);
+        . = MAX(., 0x44);
         Source/Data/ai_sequence_link_records.c.o(.data);
-        . = MAX(., 0x60);
+        . = MAX(., 0x48);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_playerRideBumpThreshold);
-        . = MAX(., 0x64);
+        . = MAX(., 0x4C);
         . = DEFINED(__align8_g_weaponSwitchStateWordsDe) ? ALIGN(8) : .;
         Source/Data/weapon_trigger_state_records.c.o(.data.g_weaponSwitchStateWordsDe);
     }
@@ -63729,12 +63709,10 @@ SECTIONS
         . = MAX(., 0xDD4);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
-        . = MAX(., 0xDD8);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
-        . = MAX(., 0xDE8);
-        . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
-        Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
+        . = DEFINED(__align8_g_hudPlayerMarkerHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudPlayerMarkerHorizontalOffsets);
     }
     .game_data_CB350.bss (NOLOAD) :
     {
@@ -64816,15 +64794,11 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_EU_X)
-    .linktables_data_block3 0x800CB53C : AT(0xCC13C) SUBALIGN(1)
+    .linktables_data_block3 0x800CB554 : AT(0xCC154) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_k_linktablesFragment) ? ALIGN(8) : .;
-        Source/Data/player_sequence_link_records.c.o(.data.k_linktablesFragment);
-        . = MAX(., 0x18);
         . = DEFINED(__align8_g_aiDistanceBounds) ? ALIGN(8) : .;
         Source/Data/player_sequence_link_records.c.o(.data.g_aiDistanceBounds);
-        . = MAX(., 0x20);
+        . = MAX(., 0x8);
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/ai_sequence_link_records.c.o(.data.g_playerSequenceAxisSigns);
         . = DEFINED(__align8_g_playerSequenceCompletionPending) ? ALIGN(8) : .;
@@ -66544,17 +66518,17 @@ SECTIONS
         . = DEFINED(__align8_g_hudDialogSpriteOffset) ? ALIGN(8) : .;
         Source/Data/Overlays/Playerstate/linktables.c.o(.data.g_hudDialogSpriteOffset);
         . = MAX(., 0x488);
-        Leftover/Data/overlay_five_link_records.c.o(.rodata .rdata);
-        . = MAX(., 0x490);
-        Leftover/Data/overlay_five_link_records.c.o(.data);
-        . = MAX(., 0x49C);
-        . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
-        Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
+        . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
+        . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
+        . = DEFINED(__align8_g_hudPlayerMarkerHorizontalOffsets) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_hudPlayerMarkerHorizontalOffsets);
     }
     .game_data_CF92C.bss (NOLOAD) :
     {
         Source/Data/Overlays/Playerstate/linktables.c.o(.bss .sbss COMMON);
-        Leftover/Data/overlay_five_link_records.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -66569,18 +66543,14 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US_REV1)
-    .aiSequenceLinkRecords 0x800CF1CC : AT(0xCFDCC) SUBALIGN(1)
+    .aiSequenceLinkRecords 0x800CF1E4 : AT(0xCFDE4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_k_ResourcesLayoutOffsets) ? ALIGN(8) : .;
-        Source/Data/ai_sequence_link_records.c.o(.data.k_ResourcesLayoutOffsets);
-        . = MAX(., 0x18);
         . = DEFINED(__align8_g_aiDistanceBounds) ? ALIGN(8) : .;
         Source/Data/ai_sequence_link_records.c.o(.data.g_aiDistanceBounds);
-        . = MAX(., 0x20);
+        . = MAX(., 0x8);
         . = DEFINED(__align8_g_playerSequenceAxisSigns) ? ALIGN(8) : .;
         Source/Data/ai_sequence_link_records.c.o(.data.g_playerSequenceAxisSigns);
-        . = MAX(., 0x5C);
+        . = MAX(., 0x44);
         . = DEFINED(__align8_g_playerSequenceCompletionPending) ? ALIGN(8) : .;
         Source/Data/ai_sequence_link_records.c.o(.data.g_playerSequenceCompletionPending);
     }
@@ -212097,8 +212067,8 @@ SECTIONS
     ASSERT(SIZEOF(.breakable_motion_zeros) <= 0x56C, "ROM extent: breakable_motion_zeros")
     ASSERT(SIZEOF(.game_data_C93E0) <= 0x9A0, "ROM extent: game_data_C93E0")
     ASSERT(SIZEOF(.scene_effect_tuning_de) <= 0x10, "ROM extent: scene_effect_tuning_de")
-    ASSERT(SIZEOF(.game_data_C9D90) <= 0xDF8, "ROM extent: game_data_C9D90")
-    ASSERT(SIZEOF(.constants_data_block2) <= 0x350, "ROM extent: constants_data_block2")
+    ASSERT(SIZEOF(.game_data_C9D90) <= 0xE10, "ROM extent: game_data_C9D90")
+    ASSERT(SIZEOF(.constants_data_block2) <= 0x338, "ROM extent: constants_data_block2")
     ASSERT(SIZEOF(.game_data_CAED8) <= 0x1860, "ROM extent: game_data_CAED8")
     ASSERT(SIZEOF(.g_audiopitchratiocurve_encoded_halfwords) <= 0x18, "ROM extent: g_audiopitchratiocurve_encoded_halfwords")
     ASSERT(SIZEOF(.game_data_CC750) <= 0x880, "ROM extent: game_data_CC750")
@@ -342939,8 +342909,8 @@ SECTIONS
     ASSERT(SIZEOF(.breakable_motion_zeros) <= 0x56C, "ROM extent: breakable_motion_zeros")
     ASSERT(SIZEOF(.game_data_CA9A0) <= 0x9A0, "ROM extent: game_data_CA9A0")
     ASSERT(SIZEOF(.scene_loadlevelresources_data_block1) <= 0x10, "ROM extent: scene_loadlevelresources_data_block1")
-    ASSERT(SIZEOF(.game_data_CB350) <= 0xDEC, "ROM extent: game_data_CB350")
-    ASSERT(SIZEOF(.linktables_data_block3) <= 0x64, "ROM extent: linktables_data_block3")
+    ASSERT(SIZEOF(.game_data_CB350) <= 0xE04, "ROM extent: game_data_CB350")
+    ASSERT(SIZEOF(.linktables_data_block3) <= 0x4C, "ROM extent: linktables_data_block3")
     ASSERT(SIZEOF(.playerai_initializeplayerhealth_data_block1) <= 0x2E8, "ROM extent: playerai_initializeplayerhealth_data_block1")
     ASSERT(SIZEOF(.game_data_CC488) <= 0x1138, "ROM extent: game_data_CC488")
     ASSERT(SIZEOF(.game_object_move_to_xz_keep_height_retained_words) <= 0x20, "ROM extent: game_object_move_to_xz_keep_height_retained_words")

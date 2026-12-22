@@ -1248,46 +1248,6 @@ const float k_PlayeraiFindnearestliveplayerMaxFiniteFloatWords[1] = {
     3.4028235e+38f,
 };
 
-
-#if defined(VERSION_DE)
-#if defined(VERSION_DE)
-const f32 k_hudSpriteLeadHorizontalOffset = -132.0f;
-#endif
-#endif
-
-#if defined(VERSION_DE)
-extern float k_constantsFragment[6];
-#endif
-
-#if defined(VERSION_EU)
-#if defined(VERSION_EU)
-const f32 k_hudSpriteLeadHorizontalOffset = -132.0f;
-#endif
-#endif
-
-#if defined(VERSION_EU_X)
-#if defined(VERSION_EU_X)
-const f32 k_hudSpriteLeadHorizontalOffset = -132.0f;
-#endif
-#endif
-
-#if defined(VERSION_EU_X)
-extern float k_linktablesFragment[6];
-#endif
-
-#if defined(VERSION_US)
-#if defined(VERSION_US)
-const f32 k_hudSpriteLeadHorizontalOffset = -132.0f;
-#endif
-#endif
-
-#if defined(VERSION_US_REV1)
-#if defined(VERSION_US_REV1)
-const f32 k_hudSpriteLeadHorizontalOffset = -132.0f;
-#endif
-#endif
-
-
 #if !defined(VERSION_US_REV1)
 extern float g_aiDistanceBounds[2];
 #endif

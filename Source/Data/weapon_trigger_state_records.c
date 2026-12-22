@@ -198,10 +198,6 @@
 
 
 
-float k_constantsFragment[6] = {
-    -132.0f, 64.0f, 64.0f, 24.0f, -12.0f, -48.0f,
-};
-
 float g_aiDistanceBounds[2] = {
     0.0f, 102.399994f,
 };
