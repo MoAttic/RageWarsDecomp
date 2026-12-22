@@ -8,6 +8,7 @@ typedef struct AttachmentEffectBinding AttachmentEffectBinding;
 
 
 extern float g_randomDirectionZRangeConstants;
+extern float k_randomDirectionZRangeConstantsTail;
 
 extern float g_matrixUnpackHomogeneousScale;
 
@@ -32,8 +33,9 @@ extern float g_quaternionMatrixUnitScale;
 
 
 extern float g_quaternionInterpolationThresholdConstants;
+extern float k_quaternionInterpolationThresholdConstantsTail;
 
-extern float g_matrixAndSlerpUnitConstants;
+extern float g_matrixAndSlerpUnitConstants[2];
 
 extern void Geometry_SwitchRenderMicrocode(void);
 
@@ -46,7 +48,7 @@ extern unsigned char g_primitiveColorOverrideBlue;
 
 extern float g_quaternionParallelDirectionThreshold;
 
-extern float g_quaternionNormalizeConstants;
+extern float g_quaternionNormalizeConstants[2];
 
 extern unsigned char g_primitiveColorOverrideEnabled;
 
@@ -60,7 +62,7 @@ extern unsigned char g_primitiveColorOverrideGreen;
 
 
 
-extern float g_randomDirectionRotationNormalizeConstants;
+extern float g_randomDirectionRotationNormalizeConstants[2];
 
 extern void Geometry_ClearMaterialGroups(void);
 
@@ -72,13 +74,14 @@ struct MaterialTreeNode {
     struct MaterialTreeNode *right;
 };
 
-extern float g_randomDirectionPairNormalizeConstants;
+extern float g_randomDirectionPairNormalizeConstants[2];
 
 
 struct TreeNode;
 typedef struct TreeNode TreeNode;
 
 extern float g_randomDirectionYRangeConstants;
+extern float k_randomDirectionYRangeConstantsTail;
 
 extern void *Geometry_FindMaterialNodeOrParent(struct MaterialTreeNode **root, u32 materialKey);
 
@@ -117,7 +120,7 @@ extern unsigned char g_primitiveColorOverrideRed;
 extern float g_quaternionIdentityW;
 
 
-extern float g_inputDirectionNormalizeScale;
+extern float g_inputDirectionNormalizeScale[2];
 
 
 

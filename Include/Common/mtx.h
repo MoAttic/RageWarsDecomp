@@ -22,7 +22,7 @@ typedef struct CMatrix4 CMatrix4;
 
 extern float g_planeProjectionAndDirectionConstants;
 
-extern float g_boundedApproachStepConstants;
+extern float g_boundedApproachStepConstants[2];
 
 extern float g_axisAngleMatrixHomogeneousScale;
 

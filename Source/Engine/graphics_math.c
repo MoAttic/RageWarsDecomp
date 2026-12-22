@@ -533,7 +533,7 @@ void Graphu64_UnpackFixedMatrix(f32 *dst, FixedPointMatrix *src) {
     dst[(7) * 2 + 1] = (f32)(s32)((upper << 16) | (lower & 0xFFFF)) * scale;
 }
 
-/* Unpacks a fixed-point 4x4 matrix held as separate integer and fraction halves into floats scaled by g_quaternionInterpolationUnitScale, zeroing the fourth column and setting the last element to g_matrixAndSlerpUnitConstants. */
+/* Unpacks a fixed-point 4x4 matrix held as separate integer and fraction halves into floats scaled by g_quaternionInterpolationUnitScale, zeroing the fourth column and setting the last element to g_matrixAndSlerpUnitConstants[0]. */
 
 void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src) {
     u32 upper;
@@ -572,7 +572,7 @@ void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src) {
         upper = src->upper[7];
         lower = src->lower[7];
         last = (f32)(s32)((upper & 0xFFFF0000) | (lower >> 16)) * scale;
-        dst[15] = g_matrixAndSlerpUnitConstants;
+        dst[15] = g_matrixAndSlerpUnitConstants[0];
         dst[14] = last;
     }
 }
@@ -610,8 +610,8 @@ void Graphu64_InterpolateQuaternionArc(CQuatern *out, f32 amount, CQuatern *a, C
         return;
     }
 
-    inverseSine = *(&g_matrixAndSlerpUnitConstants + 1) / sine;
-    scaleA = Gu_Sinf((*(&g_matrixAndSlerpUnitConstants + 1) - amount) * angle) * inverseSine;
+    inverseSine = g_matrixAndSlerpUnitConstants[1] / sine;
+    scaleA = Gu_Sinf((g_matrixAndSlerpUnitConstants[1] - amount) * angle) * inverseSine;
     scaleB = Gu_Sinf(amount * angle) * inverseSine;
     if (dot < negativeDot) {
         other = &negative;
@@ -660,7 +660,7 @@ void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *out, f32 amount,
         magnitude = Gu_Sqrtf((out->x * out->x) + (out->y * out->y) +
                                   (out->z * out->z) + (out->w * out->w));
         if (magnitude != 0.0f) {
-            scale = *(&g_quaternionInterpolationThresholdConstants + 1) / magnitude;
+            scale = k_quaternionInterpolationThresholdConstantsTail / magnitude;
             out->x *= scale;
             out->y *= scale;
             out->z *= scale;
@@ -716,7 +716,7 @@ CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount) {
                                    (in->y * in->y) +
                                    (in->z * in->z));
     if (inputMagnitude != 0.0f) {
-        inputScale = g_inputDirectionNormalizeScale / inputMagnitude;
+        inputScale = g_inputDirectionNormalizeScale[0] / inputMagnitude;
         in->x *= inputScale;
         in->y *= inputScale;
         in->z *= inputScale;
@@ -738,7 +738,7 @@ CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
     f32 inputScale;
 
     random.x = (f32)((Graphu64_NextRandom() % 20000) - 10000) *
-               *(&g_inputDirectionNormalizeScale + 1);
+               g_inputDirectionNormalizeScale[1];
     random.y = in->y;
     random.z = in->z;
     randomPtr = &random;
@@ -747,7 +747,7 @@ CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
                                     (randomPtr->y * randomPtr->y) +
                                     (randomPtr->z * randomPtr->z));
     if (randomMagnitude != 0.0f) {
-        randomScale = g_randomDirectionPairNormalizeConstants / randomMagnitude;
+        randomScale = g_randomDirectionPairNormalizeConstants[0] / randomMagnitude;
         randomPtr->x *= randomScale;
         randomPtr->y *= randomScale;
         randomPtr->z *= randomScale;
@@ -757,7 +757,7 @@ CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
                                    (in->y * in->y) +
                                    (in->z * in->z));
     if (inputMagnitude != 0.0f) {
-        inputScale = *(&g_randomDirectionPairNormalizeConstants + 1) / inputMagnitude;
+        inputScale = g_randomDirectionPairNormalizeConstants[1] / inputMagnitude;
         in->x *= inputScale;
         in->y *= inputScale;
         in->z *= inputScale;
@@ -779,7 +779,7 @@ CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
     f32 inputScale;
 
     random.x = in->x;
-    random.y = ((f32)(Graphu64_NextRandom() % 20000) - g_randomDirectionYRangeConstants) * *(&g_randomDirectionYRangeConstants + 1);
+    random.y = ((f32)(Graphu64_NextRandom() % 20000) - g_randomDirectionYRangeConstants) * k_randomDirectionYRangeConstantsTail;
     random.z = in->z;
     randomPtr = &random;
 
@@ -787,7 +787,7 @@ CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
                                     (randomPtr->y * randomPtr->y) +
                                     (randomPtr->z * randomPtr->z));
     if (randomMagnitude != 0.0f) {
-        randomScale = g_randomDirectionRotationNormalizeConstants / randomMagnitude;
+        randomScale = g_randomDirectionRotationNormalizeConstants[0] / randomMagnitude;
         randomPtr->x *= randomScale;
         randomPtr->y *= randomScale;
         randomPtr->z *= randomScale;
@@ -797,7 +797,7 @@ CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
                                    (in->y * in->y) +
                                    (in->z * in->z));
     if (inputMagnitude != 0.0f) {
-        inputScale = *(&g_randomDirectionRotationNormalizeConstants + 1) / inputMagnitude;
+        inputScale = g_randomDirectionRotationNormalizeConstants[1] / inputMagnitude;
         in->x *= inputScale;
         in->y *= inputScale;
         in->z *= inputScale;
@@ -817,7 +817,7 @@ CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount
     random.x = in->x;
     random.y = in->y;
     random.z = ((f32)(Graphu64_NextRandom() % 20000) - g_randomDirectionZRangeConstants) *
-               *(&g_randomDirectionZRangeConstants + 1);
+               k_randomDirectionZRangeConstantsTail;
 
     randomPtr = &random;
     {
@@ -828,7 +828,7 @@ CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount
                                   (randomPtr->y * randomPtr->y) +
                                   (randomPtr->z * randomPtr->z));
         if (magnitude != 0.0f) {
-            scale = g_quaternionNormalizeConstants / magnitude;
+            scale = g_quaternionNormalizeConstants[0] / magnitude;
             randomPtr->x *= scale;
             randomPtr->y *= scale;
             randomPtr->z *= scale;
@@ -842,7 +842,7 @@ CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount
                                   (in->y * in->y) +
                                   (in->z * in->z));
         if (magnitude != 0.0f) {
-            scale = *(&g_quaternionNormalizeConstants + 1) / magnitude;
+            scale = g_quaternionNormalizeConstants[1] / magnitude;
             in->x *= scale;
             in->y *= scale;
             in->z *= scale;
@@ -2117,7 +2117,7 @@ void Graphu64_WrapPeriodicValue(f32 *value)
         wrappedValue = *value;
         limit = g_wrappedDifferenceAndApproachConstants[1];
         if (wrappedValue < limit) {
-            step = g_boundedApproachStepConstants;
+            step = g_boundedApproachStepConstants[0];
             do {
                 wrappedValue += step;
                 *value = wrappedValue;
@@ -2130,7 +2130,7 @@ void Graphu64_WrapPeriodicValue(f32 *value)
         f32 step;
 
         wrappedValue = *value;
-        limit = *(&g_boundedApproachStepConstants + 1);
+        limit = g_boundedApproachStepConstants[1];
         if (limit <= wrappedValue) {
             step = g_wrappedApproachStep;
             do {
@@ -3132,10 +3132,6 @@ const float g_copySwappedMatrixCoordinatesConstants[1] = {
 };
 
 const float g_interpolateWrappedValueConstants[2] = {
-    6.2831855f, 6.2831855f,
-};
-
-const float g_getWrappedDifferenceConstants[2] = {
     6.2831855f, 6.2831855f,
 };
 
