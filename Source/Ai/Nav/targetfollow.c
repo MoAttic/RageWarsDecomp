@@ -6,6 +6,10 @@
 #endif
 
 #if !(defined(VERSION_DE) || defined(VERSION_EU))
+/**
+ * Resets the brain's handler index, behavior state and reset flag for target following.
+ * @param actor Level actor whose controller owns the brain.
+ */
 void Nav_InitTargetFollowing(struct LevelActor *actor) {
     AiController *brain = (AiController *)((Player *)actor->controller)->controller;
 
@@ -17,6 +21,10 @@ void Nav_InitTargetFollowing(struct LevelActor *actor) {
 
 #if defined(VERSION_DE)
 
+/**
+ * Resets the brain's state and behavior and clears its reset word.
+ * @param object Actor whose brain is reset.
+ */
 void Nav_ResetTargetFollowStateDe(void *object) {
     CloseAttackActor *actor = object;
     CloseAttackBrain *brain = actor->self->brain;
@@ -29,6 +37,10 @@ void Nav_ResetTargetFollowStateDe(void *object) {
 #if !(defined(VERSION_EU))
 struct AiController;
 
+/**
+ * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
+ * @param actorObject Actor whose controller follows its target.
+ */
 void Nav_UpdateTargetRouteFollow(void *actorObject)
 {
     AiTarget *actor = actorObject;
@@ -57,6 +69,10 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
 
 #if defined(VERSION_EU)
 
+/**
+ * Resets the controller's handler index, behavior state and reset flag.
+ * @param pThis Target whose controller is reset.
+ */
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;
     controller->handlerIndex = 0;
@@ -67,6 +83,10 @@ void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
 
 #if defined(VERSION_EU)
 
+/**
+ * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
+ * @param pThis Target whose controller follows its target.
+ */
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;
     s32 current;

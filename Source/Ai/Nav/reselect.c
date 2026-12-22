@@ -3,7 +3,10 @@
 #include "Game/attack_selectweightedattackbehavior.h"
 #include "Reselect/reselect.h"
 
-/* Reconsider an existing attack on one of four signed random remainders. */
+/**
+ * Reconsiders the close attack on one in four calls by choosing a new weighted behavior.
+ * @param brainAddress AI controller whose attack behavior may change.
+ */
 void ReselectCloseAttack(void *brainAddress) {
     CloseAttackBrain *brain = brainAddress;
     WeightSource *weights;
@@ -16,6 +19,11 @@ void ReselectCloseAttack(void *brainAddress) {
     }
 }
 
+/**
+ * Picks behavior 3, 4 or 5 at random by the three attack weights.
+ * @param weights Weight source holding the three weights.
+ * @return The chosen behavior, 3 when the weights sum to zero.
+ */
 s32 Reselect_ChooseWeightedAttackBehavior(WeightSource *weights) {
     s32 first;
     s32 second;

@@ -11,6 +11,11 @@
  * scaled by 1/sqrt 2, components tested against the zeroed y), or the full ray length on a miss. */
 
 
+/**
+ * Probes one of a vehicle's eight wheel rays and stores the reach as the horizontal distance to the hit, or the full ray length on a miss.
+ * @param player Player whose controller stores the reach.
+ * @param wheel Index of the wheel ray.
+ */
 void Wheel_MeasureWheelReach(Player *player, s32 wheel) {
     CVector3 from;
     CVector3 to;
@@ -50,14 +55,21 @@ void Wheel_MeasureWheelReach(Player *player, s32 wheel) {
     }
 }
 
-/* Stores the clearance reached before the given step: (stepIndex - 1) x reach, never below 0. */
+/**
+ * Stores the clearance reached before the given step, never below 0.
+ * @param player Player whose controller stores the clearance.
+ * @param wheel Index of the wheel ray.
+ * @param stepIndex Step at which the probe stopped.
+ * @param reach Reach of one step.
+ */
 static inline void storeClearance(Player *player, s32 wheel, s32 stepIndex, f32 reach) {
     player->controller->clearance[wheel] = (stepIndex - 1 >= 0 ? stepIndex - 1 : 0) * reach;
 }
-/* Walks wheel ray WHEEL outward from the vehicle in steps of 2.25 x its reach, probing the ground under
- * each step (Unicol_SweepActorMotion), and stores in the clearance table the distance covered before a probe
- * misses, lands on a kind 5/6 surface or drops more than 100; it stays 100 when the ray is shorter
- * than the reach. */
+/**
+ * Walks a wheel ray outward in steps probing the ground and stores the distance covered before a miss, a kind 5 or 6 surface or a drop.
+ * @param player Player whose controller stores the clearance.
+ * @param wheel Index of the wheel ray.
+ */
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
     CVector3 position;
     CVector3 below;
@@ -116,9 +128,10 @@ void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
 }
 
 
-/* Builds the eight radial probe segments around the player at two heights (reach at 180, clearance at
- * 140) from its position through Scaled_GetControllerPosition, after turning its heading into a sector in [0, 8].
- * The segments stay on the stack: the debug draw that used them (and the sector) is compiled out. */
+/**
+ * Builds the eight radial probe segments around the player at two heights from its reach and clearance, after turning its heading into a sector.
+ * @param controller AI controller whose player heading, reach and clearance are used.
+ */
 void Wheel_PrepareProbeSegments(AiController *controller) {
     CVector3 probeEnd, probeStart;
     f32 angle, zero, yA, yB;
@@ -162,6 +175,11 @@ void Wheel_PrepareProbeSegments(AiController *controller) {
 void Wheel_MeasureWheelReach(Player *player, s32 wheel);
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel);
 
+/**
+ * Measures reach and clearance for the next wheel and advances the frame, wrapping after wheel 7.
+ * @param probe Probe state with the clip and frame.
+ * @return 1 when there is no probe or after wrapping, otherwise 0.
+ */
 int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     if (probe == 0) {
         return 1;
@@ -179,6 +197,11 @@ int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     return 1;
 }
 
+/**
+ * Converts an angle to one of eight direction sectors.
+ * @param angle Angle in radians.
+ * @return The sector from 0 to 7.
+ */
 s32 Wheel_GetDirectionSector(f32 angle) {
     f32 zeroBound;
 
@@ -212,6 +235,11 @@ s32 Wheel_GetDirectionSector(f32 angle) {
     return (s32)angle;
 }
 
+/**
+ * Returns the next direction sector, wrapping from 7 to 0.
+ * @param sector Current sector.
+ * @return The next sector.
+ */
 int Wheel_NextDirectionSector(int sector) {
     int result = sector + 1;
     if (result == 8) {
@@ -220,6 +248,11 @@ int Wheel_NextDirectionSector(int sector) {
     return result;
 }
 
+/**
+ * Returns the previous direction sector, wrapping from 0 to 7.
+ * @param sector Current sector.
+ * @return The previous sector.
+ */
 int Wheel_PreviousDirectionSector(int sector) {
     int result = sector - 1;
     if (sector == 0) {

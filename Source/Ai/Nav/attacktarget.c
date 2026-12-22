@@ -5,8 +5,11 @@
 
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index);
 
-/* Fills the brain's candidate list with every other living player that is an enemy (any player when teams are off,
-   else one on a different team), with its distance and attack cost. */
+/**
+ * Fills the brain's candidate list with every other living enemy player, with its distance and attack acceptance.
+ * @param brain AI controller whose candidate arrays are filled.
+ * @return Always 1.
+ */
 s32 Nav_CollectEnemyTargets(AiController *brain) {
     s32 i;
     s32 count;
@@ -41,11 +44,12 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
 
 
 
-/* Scores one attack candidate of a computer player. Its weighted distance (candidateDistances) is compared
-   with a near, middle or far cutoff picked by the angle off the heading (cutoffs scale with the difficulty
-   attack range); an accepted candidate is weighted by the bonus and human-target factors and kept when a
-   route links the two. A candidate that hit this player in the last 50 frames is accepted again, its
-   distance weighted by the angle band and the aggression. */
+/**
+ * Scores one attack candidate against distance cutoffs by the angle off the heading and decides whether to accept it.
+ * @param brain AI controller that owns the candidate list.
+ * @param index Index of the candidate to evaluate.
+ * @return 1 when the candidate is accepted, otherwise 0.
+ */
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index) {
     Player *target = brain->candidates[index]->player;
     s32 accept = 0;

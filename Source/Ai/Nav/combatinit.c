@@ -2,6 +2,10 @@
 
 #if defined(VERSION_DE)
 
+/**
+ * Resets the brain's behavior state and rolls a random timer and strafe pattern for a pursuit.
+ * @param actor Actor whose brain is reset.
+ */
 void Nav_InitPursuitStrafe(CloseAttackActor *actor) {
     CloseAttackBrain *brain = actor->self->brain;
     brain->state = 0;
@@ -12,6 +16,10 @@ void Nav_InitPursuitStrafe(CloseAttackActor *actor) {
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Resets the brain's behavior state and rolls a timer, pattern and distance for ranged combat.
+ * @param actor Actor whose brain is reset.
+ */
 void Nav_InitRangedCombat(CloseAttackActor *actor) {
     CloseAttackBrain *brain = actor->self->brain;
     brain->state = 0;
@@ -26,6 +34,10 @@ void Nav_InitRangedCombat(CloseAttackActor *actor) {
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Rolls a timer, pattern and distance and resets the behavior state for close combat.
+ * @param actor Actor whose brain is reset.
+ */
 void Nav_InitCloseCombat(CloseAttackActor *actor) {
     CloseAttackBrain *brain = actor->self->brain;
     brain->state = 0;
@@ -40,6 +52,10 @@ void Nav_InitCloseCombat(CloseAttackActor *actor) {
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Resets the brain's behavior state and rolls a random timer and pattern for a visible pursuit.
+ * @param actor Actor whose brain is reset.
+ */
 void Nav_InitVisiblePursuit(CloseAttackActor *actor) {
     CloseAttackActor *level1 = actor->self;
     CloseAttackBrain *inner = level1->brain;

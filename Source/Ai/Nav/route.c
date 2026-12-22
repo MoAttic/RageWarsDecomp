@@ -9,6 +9,12 @@ extern void Route_SearchPathByKey(void *graph, s32 startKey);
 
 struct CNavData_t; struct NavigationSearchNode; extern void Portal_SearchPath(struct CNavData_t *graph, struct NavigationSearchNode *start);
 
+/**
+ * Resets the search state and goal list, adds the goal node and searches a path from the start key.
+ * @param graph Navigation graph to search.
+ * @param startKey Key of the start node.
+ * @param goalKey Key of the goal node.
+ */
 void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
     Portal_ResetSearchState(graph);
     Route_ClearGoalList((s32) graph);
@@ -16,7 +22,11 @@ void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
     Route_SearchPathByKey(graph, startKey);
 }
 
-/** Find a keyed node in the object's list and pass it to Portal_SearchPath. */
+/**
+ * Finds the search node with the key in the graph's list and starts the portal path search from it.
+ * @param graph Navigation graph whose search node list is read.
+ * @param key Key of the node to start from.
+ */
 void Route_SearchPathByKey(void *graph, s32 key) {
     NavigationSearchNode *node = ((CNavData *)graph)->searchNodes.head;
 
@@ -37,6 +47,12 @@ found:
     Portal_SearchPath(graph, node);
 }
 
+/**
+ * Rebuilds the found path into the output array by following the parent links back from the result node.
+ * @param owner Navigation graph holding the search nodes and result key.
+ * @param output Array that receives the path keys, filled with -1 first.
+ * @param count Capacity of the output array.
+ */
 void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count) {
     s32 i;
     s32 done;
@@ -80,6 +96,13 @@ found:
     }
 }
 
+/**
+ * Reads the link table byte for the pair of nodes.
+ * @param relationTable Navigation graph with the link table.
+ * @param sourceNode Index of the source node.
+ * @param destinationNode Index of the destination node.
+ * @return The relation byte.
+ */
 s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationNode) {
     CNavData *table = relationTable;
     NavigationBuffer *bytes = table->links;
@@ -87,6 +110,10 @@ s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationN
     return *(index + bytes->data);
 }
 
+/**
+ * Sets all 64 goal list entries of the navigation graph to -1.
+ * @param cNavData Address of the navigation graph.
+ */
 void Route_ClearGoalList(s32 cNavData) {
     CNavData *graph = (CNavData *)cNavData;
     s32 i;

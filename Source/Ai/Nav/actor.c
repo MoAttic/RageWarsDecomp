@@ -9,11 +9,13 @@ extern u8 ACTOR_TABLE_B[];
 #include "Engine/defs.h"
 #include "Gobjinst/gobjinst_buildactortransform.h"
 
-/* Seeds an actor record from its definition: clears the sound handle, pending flag and channel, copies the
-   definition's first, second and send bytes into the source object, and takes the health from the
-   definition (unsigned for kinds 1 and 4, with kind 1's two levels; signed short for kind 7). For kinds 1
-   and 4 the scene mask scales it: 8 by g_actorSceneMaskHealthLimits with a floor and no second level, 0x20 by
-   g_actorSceneMaskHealthScale with second level g_actorSceneMaskSecondaryLevel. The health is kept as 24.8 fixed point. */
+/**
+ * Seeds an actor record from its definition: clears its handles, copies the definition bytes into the source actor and sets the health scaled by the scene mask.
+ * @param actor Actor record whose handles, health and levels are set.
+ * @param def Actor definition, null for defaults.
+ * @param position Spawn position, unused.
+ * @param source Level actor that receives the render pass, team and spawn byte.
+ */
 void Actor_ApplyActorDefinition(Dest *actor, void *def, CVector3 position, LevelActor *source) {
     s32 send;
     s32 first;
@@ -96,6 +98,12 @@ typedef struct ActorSpawnCallbacks {
     void (*onSpawn)(LevelActor *, Dest *);
 } ActorSpawnCallbacks;
 
+/**
+ * Builds an actor record from its source level actor: clears it, applies the definition, installs the behaviour tables and seeds positions, scales and indices.
+ * @param source Level actor the record is built from.
+ * @param actor Actor record to initialize.
+ * @param callbacks Optional callbacks, its spawn hook runs after the record is built.
+ */
 void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks *callbacks) {
     void *saved;
     void *surface;
@@ -181,6 +189,11 @@ struct CollisionInfo;
 
 
 
+/**
+ * Moves an actor with the platform it stands on by rotating its offset around the platform and applying the move with collision.
+ * @param player Level actor standing on the platform.
+ * @param motionContext Motion context, unused.
+ */
 void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext) {
     CVector3 saved_velocity;
     CVector3 position;
@@ -216,6 +229,11 @@ void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext
     }
 }
 
+/**
+ * Advances an actor's state entry: runs the state callback on a change, picks the animation, scales the frame time and counts finished cycles.
+ * @param src Source actor whose animation state is read and set.
+ * @param dst Actor state record with the current entry and counters.
+ */
 void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
     StateEntry *entry;
     StateCallback callback;
@@ -294,6 +312,13 @@ void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
 
 
 
+/**
+ * Switches an actor to a state by looking up its entry in the state tables and running the entry's enter callback.
+ * @param actor Source actor whose flags and velocity are updated.
+ * @param stateController Actor state record that stores the state and entry.
+ * @param action State id to switch to.
+ * @return 1 when the state is now set, otherwise 0 when no entry matches.
+ */
 s32 Actor_RequestActorState(void *actor, void *stateController, s32 action) {
     struct ActorStateTable *node;
     StateEntry *entry;

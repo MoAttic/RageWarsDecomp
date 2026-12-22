@@ -1,6 +1,10 @@
 #include "Common/ai_behaviour_types.h"
 #include "Common/self.h"
 
+/**
+ * Runs the current behavior handler of the brain's state table and advances its handler index when it finishes.
+ * @param aiController AI controller whose state selects the handler table.
+ */
 void Nav_RunBehaviorHandler(void *aiController) {
     s32 originalState;
     s32 stateIndex;
@@ -42,6 +46,10 @@ void Nav_RunBehaviorHandler(void *aiController) {
   , sets 0x288 and loads 0x210 with g_behaviorInitialPlayerLevel, when the player exists and is active. */
 
 
+/**
+ * Resets the probe distance pairs, timer and level of an active wheel probe state.
+ * @param player Wheel probe state, ignored when null or inactive.
+ */
 void Nav_ResetWheelProbeState(struct WheelProbeState *player) {
     u32 i;
 
