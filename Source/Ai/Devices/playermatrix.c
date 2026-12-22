@@ -7,6 +7,11 @@
 s32 Rumble_TestActorStateBit(void *, void *);
 
 
+/**
+ * Builds the player's matrix from the roll, pitch and yaw, scales it by the player's scale, translates it to the position and swaps the up and forward axes.
+ * @param object Player whose matrix is built.
+ * @param state Motion state with the pitch and yaw.
+ */
 void Device_BuildPlayerMatrix(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
@@ -24,6 +29,11 @@ void Device_BuildPlayerMatrix(void *object, void *state) {
     SwapMatrixUpForward(matrix);
 }
 
+/**
+ * Advances a triggered mover while its world state bit is set, running its step hook and motion update and positioning its rider.
+ * @param mover Player moved by the motion.
+ * @param rider Motion state with the hooks and progress.
+ */
 void PlayerMatrix_UpdateTriggeredMotion(Player *mover, ActorMotionState *rider) {
     ActorMotionResource *resource = mover->definition;
     ActorMotionDefinition *body = &resource->motion;
@@ -44,6 +54,11 @@ void PlayerMatrix_UpdateTriggeredMotion(Player *mover, ActorMotionState *rider) 
     }
 }
 
+/**
+ * Clears flag 0x10000 of the state word unless the actor's motion supports the open flag 0x40.
+ * @param actor Level actor whose definition is read.
+ * @param stateFlags State flag word to change.
+ */
 void PlayerMatrix_ClearUnsupportedOpenFlag(void *actor, s32 *stateFlags) {
     if (!(((ActorMotionResource *)((LevelActor *)actor)->definition)->motion.transitionFlags & 0x40)) {
         *stateFlags &= 0xFFFEFFFF;
@@ -51,6 +66,11 @@ void PlayerMatrix_ClearUnsupportedOpenFlag(void *actor, s32 *stateFlags) {
 }
 
 
+/**
+ * Requests the open state once the timer passes the open threshold and the transition flags allow it, otherwise resets the timer.
+ * @param object Player whose definition and movement flags are read.
+ * @param state Motion state with the timer and flags.
+ */
 void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
@@ -83,6 +103,11 @@ void PlayerMatrix_UpdateOpeningDelay(void *object, void *state) {
     }
 }
 
+/**
+ * Dispatches the open links of the player and clears flag 0x10000 of the state unless the motion supports it.
+ * @param object Player whose definition is read.
+ * @param stateFlags State flag word to change.
+ */
 void PlayerMatrix_DispatchOpenLinks(void *object, u32 *stateFlags) {
     Player *player = object;
     ActorMotionResource *resource;
@@ -96,6 +121,11 @@ void PlayerMatrix_DispatchOpenLinks(void *object, u32 *stateFlags) {
     }
 }
 
+/**
+ * Advances the opening speed by the frame time over the transition time when allowed and requests state 2 when it is complete.
+ * @param object Player whose definition and movement flags are read.
+ * @param state Motion state whose speed is advanced.
+ */
 void PlayerMatrix_AdvanceOpening(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
@@ -125,12 +155,22 @@ void PlayerMatrix_AdvanceOpening(void *object, void *state) {
     }
 }
 
+/**
+ * Clears flag 0x20000 of the state word unless the actor's motion supports the close flag 0x80.
+ * @param actor Level actor whose definition is read.
+ * @param stateFlags State flag word to change.
+ */
 void PlayerMatrix_ClearUnsupportedCloseFlag(void *actor, s32 *stateFlags) {
     if (!(((ActorMotionResource *)((LevelActor *)actor)->definition)->motion.transitionFlags & 0x80)) {
         *stateFlags &= 0xFFFDFFFF;
     }
 }
 
+/**
+ * Requests the close state once the timer passes the close threshold and the transition flags allow it, otherwise resets the timer.
+ * @param object Player whose definition and movement flags are read.
+ * @param state Motion state with the timer and flags.
+ */
 void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
@@ -163,6 +203,11 @@ void PlayerMatrix_UpdateClosingDelay(void *object, void *state) {
     }
 }
 
+/**
+ * Dispatches the close links of the player and clears flag 0x20000 of the state unless the motion supports it.
+ * @param object Player whose definition is read.
+ * @param stateFlags State flag word to change.
+ */
 void PlayerMatrix_DispatchCloseLinks(void *object, u32 *stateFlags) {
     Player *player = object;
     ActorMotionResource *resource;
@@ -176,6 +221,11 @@ void PlayerMatrix_DispatchCloseLinks(void *object, u32 *stateFlags) {
     }
 }
 
+/**
+ * Lowers the closing speed by the frame time over the transition time when allowed and requests state 0 when it reaches zero.
+ * @param object Player whose definition and movement flags are read.
+ * @param state Motion state whose speed is lowered.
+ */
 void PlayerMatrix_AdvanceClosing(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;
@@ -205,51 +255,89 @@ void PlayerMatrix_AdvanceClosing(void *object, void *state) {
     }
 }
 
+/**
+ * Sets the collision flags and the open request flag and requests state 1.
+ * @param actor Actor to open.
+ * @param motionFlags Motion flag word that receives the open request.
+ */
 void PlayerMatrix_RequestOpen(struct Shared_Actor *actor, int *motionFlags) {
     actor->weaponFlags |= 0x2100;
     *motionFlags |= 0x10000;
     Actor_RequestActorState(actor, motionFlags, 1);
 }
 
+/**
+ * Sets the collision flags and the close request flag and requests state 3.
+ * @param actor Actor to close.
+ * @param motionFlags Motion flag word that receives the close request.
+ */
 void PlayerMatrix_RequestClose(struct Shared_Actor *actor, int *motionFlags) {
     actor->weaponFlags |= 0x2100;
     *motionFlags |= 0x20000;
     Actor_RequestActorState(actor, motionFlags, 3);
 }
 
+/**
+ * Sets the actor's world state bit and flag 0x100.
+ * @param actor Actor to activate.
+ */
 void PlayerMatrix_ActivateMotion(struct Shared_Actor *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 1);
     actor->weaponFlags |= 0x100;
 }
 
+/**
+ * Sets the world state bit of the event's actor.
+ * @param event Actor motion event with the id and key.
+ */
 void PlayerMatrix_EnableEventActor(void *event) {
     ActorMotionEvent *actorMotionEvent = event;
     Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->id, actorMotionEvent->key, 1);
 }
 
+/**
+ * Clears the actor's world state bit and flag 0x100.
+ * @param actor Actor to deactivate.
+ */
 void PlayerMatrix_DeactivateMotion(struct Shared_Actor *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 0);
     actor->weaponFlags &= ~0x100;
 }
 
+/**
+ * Clears the world state bit of the event's actor.
+ * @param event Actor motion event with the id and key.
+ */
 void PlayerMatrix_DisableEventActor(void *event) {
     ActorMotionEvent *actorMotionEvent = event;
     Scene_SetLevelActorStateBit(&g_world, actorMotionEvent->id, actorMotionEvent->key, 0);
 }
 
-/** Set the two matrix state flags in the word. */
+/**
+ * Sets the matrix state flags 0x2100 of the player.
+ * @param object Player to change.
+ */
 void PlayerMatrix_EnableCollisionFlags(void *object) {
     Player *player = object;
     player->weaponFlags |= 0x2100;
 }
 
+/**
+ * Sets the open flag of the motion state and the collision flags of the actor and resets the open timer.
+ * @param actor Level actor whose flags are set.
+ * @param motionState Motion state whose flag is set and timer reset.
+ */
 void PlayerMatrix_MarkOpenAndResetTimer(LevelActor *actor, ActorMotionState *motionState) {
     motionState->flags = (s32) (motionState->flags | 0x10000);
     actor->flags = (s32) (actor->flags | 0x2100);
     motionState->openTimer = 0;
 }
 
-/** Set the fixed flags on the supplied object and word. */
+/**
+ * Sets the close request flag in the word and the collision flags of the actor.
+ * @param object Player to change.
+ * @param flags Flag word that receives the close request.
+ */
 void PlayerMatrix_MarkCloseRequested(char *object, unsigned int *flags) {
     Player *actor = (void *)object;
     *flags |= 0x20000;
@@ -257,6 +345,11 @@ void PlayerMatrix_MarkCloseRequested(char *object, unsigned int *flags) {
 }
 
 
+/**
+ * Clears the collision flag 0x2000 of the player.
+ * @param player Player to change.
+ * @return The updated weapon flags.
+ */
 s32 PlayerMatrix_ClearCollisionBit(void *player) {
     Player *actor = player;
     s32 updatedFlags;

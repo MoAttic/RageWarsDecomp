@@ -15,6 +15,12 @@
    descriptor has flag 0x40, else 1) once the health reaches zero. */
 
 
+/**
+ * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
+ * @param damageable Damageable object with its damage descriptor and stage.
+ * @param health Health record that is lowered and given the model and time.
+ * @param hit Hit with the damage and flags.
+ */
 void DamageAI_ApplyHitEuropeanExtended(Damageable *damageable, Health *health, Hit *hit)
 {
     s32 canHit = 0;
@@ -79,6 +85,12 @@ unsigned int k_damageaiFragment[2] = {
    descriptor has flag 0x40, else 1) once the health reaches zero. */
 
 
+/**
+ * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
+ * @param damageable Damageable object with its damage descriptor and stage.
+ * @param health Health record that is lowered and given the model and time.
+ * @param hit Hit with the damage and flags.
+ */
 void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
 {
     s32 canHit = 0;
@@ -130,6 +142,12 @@ void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Applies a hit to a damageable object, lowering its health and picking the damage stage, and requests the destroyed state at zero health.
+ * @param damageable Damageable object with its damage descriptor and stage.
+ * @param health Health record that is lowered and given the model and time.
+ * @param hit Hit with the damage and flags.
+ */
 void DamageAI_ApplyHitGerman(Damageable *damageable, Health *health, Hit *hit)
 {
     s32 canHit = 0;
@@ -189,7 +207,11 @@ void *k_DamageaiData[2] = {
 
 struct Owner;
 
-/** Initialize the dest record's vtable-like fields from source's flag byte. */
+/**
+ * Installs the damage callbacks, update, draw and hit entries in the dispatch owner and copies the actor's render pass.
+ * @param source Level actor whose render pass is copied.
+ * @param dest Spawn dispatch owner to initialize.
+ */
 void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
     ((SpawnDispatchOwner *)dest)->callbacks = &g_damageDispatchTable;
     ((SpawnDispatchOwner *)dest)->update = &g_damageUpdateRomEntry;
@@ -199,6 +221,11 @@ void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
     ((SpawnDispatchOwner *)dest)->remaining = source->renderPass;
 }
 
+/**
+ * Requests actor state 1 when its world state bit is set, otherwise state 0 and sets flag 0x10000.
+ * @param actor Actor to change.
+ * @param requestContext State controller passed to the state request.
+ */
 void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) {
     if (Rumble_TestActorStateBit(&g_world, actor) == 1) {
         Actor_RequestActorState(actor, requestContext, 1);
@@ -208,6 +235,11 @@ void DamageAI_RequestCurrentActorState(LevelActor *actor, void *requestContext) 
     }
 }
 
+/**
+ * Calls the owner hook's callback when one is set.
+ * @param callbackContext Context passed to the callback.
+ * @param callbackOwner Callback owner holding the hook.
+ */
 void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
     void *callbackHook = callbackOwner->hook;
     if (callbackHook != 0) {
@@ -218,7 +250,11 @@ void DamageAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *c
     }
 }
 
-/** Return the nested record's field, or a fallback constant when zero. */
+/**
+ * Returns the activation sound of the owner's track record, or 21300 when it is zero.
+ * @param owner Owner whose track record is read.
+ * @return The activation sound id.
+ */
 int DamageAI_GetActivationSound(void *owner) {
     int activationSound = ((Hold5324 *)((struct Owner *)owner)->track)->r.sound;
     if (activationSound != 0) {
@@ -227,10 +263,20 @@ int DamageAI_GetActivationSound(void *owner) {
     return 21300;
 }
 
+/**
+ * Returns the activation mode of the actor's holder record.
+ * @param actor Actor whose holder record is read.
+ * @return The activation mode.
+ */
 int DamageAI_GetActivationMode(void *actor) {
     return ((Obj5324 *)actor)->holder->r.activationMode;
 }
 
+/**
+ * Activates an actor: sets its world state bit, dispatches its links and, in play mode, plays its sound and spawns its effects.
+ * @param actor Actor to activate.
+ * @param activationContext Activation context, its second word clears flag 0x10000 when zero.
+ */
 void DamageAI_ActivateActor(Obj5324 *actor, s32 *activationContext) {
     s32 mode;
     Rec5324 *activationRecord;
@@ -268,7 +314,11 @@ block_10:
     }
 }
 
-/** Clear two flags when the controlling byte and nested flag are set. */
+/**
+ * Clears the collision flags 0x2000 and 0x100 when the hit state is active and the descriptor damage flag 4 is set.
+ * @param breakableHitContext Breakable context with the descriptor and flags.
+ * @param hitState Breakable hit state view.
+ */
 void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, BreakableHitStateView *hitState) {
     char *nested = breakableHitContext->descriptor;
     if (hitState->active != 0 &&
@@ -280,7 +330,11 @@ void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext,
     }
 }
 
-/** Return the word through the pointer stored. */
+/**
+ * Returns the field of the owner's track record.
+ * @param object Owner whose track record is read.
+ * @return The field value.
+ */
 int DamageAI_GetDefinitionValue(void *object) {
     return ((struct Access_s32_40 *) ((struct Owner *) object)->track)->field;
 }

@@ -18,6 +18,11 @@
 #include "Track/track_drawtrackoverlay.h"
 #include "Ai/Devices/Movingai/movingai.h"
 
+/**
+ * Picks a random trigger delay between the definition's minimum and maximum, shortened by the session option in local play.
+ * @param levelActor Level actor whose trigger definition is read.
+ * @param actorMotionState Motion state that receives the delay in its speed.
+ */
 void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
     LevelActor *actor = levelActor;
     ActorMotionState *motion = actorMotionState;
@@ -50,6 +55,11 @@ void MovingAI_ChooseTriggerDelay(void *levelActor, void *actorMotionState) {
     }
 }
 
+/**
+ * Requests state 1 once the trigger timer reaches the delay, resetting the timer while the trigger is disabled, blocked or already playing.
+ * @param actor Level actor with the trigger definition.
+ * @param motionState Motion state with the timer and delay.
+ */
 void MovingAI_UpdateTriggerDelay(LevelActor *actor, ActorMotionState *motionState) {
     AnimationTriggerResource *definition;
     AnimationTriggerDefinition *triggerDefinition;
@@ -90,16 +100,30 @@ void MovingAI_UpdateTriggerDelay(LevelActor *actor, ActorMotionState *motionStat
     }
 }
 
+/**
+ * Requests state 0 when the event source is enabled.
+ * @param actor Actor to change.
+ * @param eventSource Weapon event source whose enabled flag is read.
+ */
 void MovingAI_RequestInactiveOnEvent(void *actor, struct WeaponEventSource *eventSource) {
     if (eventSource->eventEnabled != 0) {
         Actor_RequestActorState(actor, eventSource, 0);
     }
 }
 
+/**
+ * Reports whether the actor's world state bit is set.
+ * @param actor Actor to test.
+ * @return 1 when the bit is set, otherwise 0.
+ */
 int MovingAI_IsActorStateActive(int actor) {
     return Rumble_TestActorStateBit(&g_world, actor) == 1;
 }
 
+/**
+ * Sets the actor's world state bit.
+ * @param actor Actor to change.
+ */
 void MovingAI_SetActorStateActive(void *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 1);
 }
@@ -118,18 +142,37 @@ struct Context;
 
 
 
+/**
+ * Sets the world state bit of the trigger's actor.
+ * @param trigger Trigger with the owner and actor.
+ */
 void MovingAI_EnableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
 }
 
+/**
+ * Clears the actor's world state bit.
+ * @param actor Actor to change.
+ */
 void MovingAI_ClearActorStateActive(void *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 0);
 }
 
+/**
+ * Clears the world state bit of the trigger's actor.
+ * @param trigger Trigger with the owner and actor.
+ */
 void MovingAI_DisableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 0);
 }
 
+/**
+ * Spawns a model effect of a kind at the actor, skipping a blocked flag kind and mapping kind 5000 to the stage reward, and lowers the remaining count.
+ * @param actor Level actor that supplies the position.
+ * @param owner Motion state whose remaining count is lowered.
+ * @param params Spawn parameters with the vector and value.
+ * @param kind Effect kind to spawn.
+ */
 void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *owner, Params params, s32 kind) {
     SpawnDispatchActor *node;
     CGameStatus *settings;
@@ -155,6 +198,16 @@ void MovingAI_SpawnConfiguredModelEffect(LevelActor *actor, ActorMotionState *ow
     }
 }
 
+/**
+ * Spawns a scene effect and lowers the remaining count on success.
+ * @param actor Level actor that supplies the yaw and position.
+ * @param spawnState Motion state whose remaining count is lowered.
+ * @param spawnPosition Spawn position.
+ * @param spawnColor Spawn color or velocity vector.
+ * @param spawnOwner Owner passed to the spawn.
+ * @param spawnId Effect id.
+ * @param spawnCount Effect count.
+ */
 void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *spawnState, Triple spawnPosition, Triple spawnColor,
                    s32 spawnOwner, s32 spawnId, s32 spawnCount) {
     if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, spawnId, 0, spawnCount,
@@ -166,6 +219,14 @@ void MovingAI_SpawnConfiguredSceneEffect(LevelActor *actor, ActorMotionState *sp
     }
 }
 
+/**
+ * Spawns a particle effect group at a position and lowers the remaining count by the number spawned.
+ * @param actor Actor that supplies the position and rotation.
+ * @param spawnState Motion state whose remaining count is lowered.
+ * @param effectPosition Spawn position.
+ * @param spawnFlags Spawn flags, unused.
+ * @param effectKind Effect group kind.
+ */
 void MovingAI_SpawnSceneEffectAtPosition(void *actor, ActorMotionState *spawnState, Triple effectPosition,
                    s32 spawnFlags, s32 effectKind) {
     s32 result;
@@ -178,6 +239,11 @@ void MovingAI_SpawnSceneEffectAtPosition(void *actor, ActorMotionState *spawnSta
     spawnState->remainingCount -= result;
 }
 
+/**
+ * Reports whether an actor kind may be spawned, where kind 2127 needs no existing kind 4 actor and no local active player.
+ * @param actorKind Actor kind to test.
+ * @return 1 when it may be spawned, otherwise 0.
+ */
 s32 MovingAI_CanSpawnActorKind(s32 actorKind) {
     SpawnDispatchActor *node;
 
@@ -194,6 +260,12 @@ s32 MovingAI_CanSpawnActorKind(s32 actorKind) {
     return 1;
 }
 
+/**
+ * Resets the motion action, stores the animation, requests it and advances the actor's root motion.
+ * @param actor Actor to animate.
+ * @param motionState Motion state that receives the animation.
+ * @param animation Animation id.
+ */
 void MovingAI_RequestMotionAnimation(void *actor, ActorMotionState *motionState, s32 animation) {
     motionState->action = -1;
     motionState->actionPending = 0;
@@ -202,6 +274,11 @@ void MovingAI_RequestMotionAnimation(void *actor, ActorMotionState *motionState,
     Gobjinst_AdvanceActorRootMotion(actor);
 }
 
+/**
+ * Installs the motion dispatch table and update entry and sets the actor flags, with a secondary update for type 1107 in sequence 111.
+ * @param actor Level actor whose flags are set.
+ * @param motionState Motion state to initialize.
+ */
 void MovingAI_InitializeMotionDispatch(LevelActor *actor, ActorMotionState *motionState) {
     s32 flags;
     s32 flags2;
@@ -221,6 +298,11 @@ void MovingAI_InitializeMotionDispatch(LevelActor *actor, ActorMotionState *moti
     }
 }
 
+/**
+ * Stores the definition health in the device state, requests state 0, sets the initial charge and clears the actor flags when it is active.
+ * @param actor Level actor whose definition is read.
+ * @param deviceState Device state that receives the health and charge.
+ */
 void MovingAI_InitializeDeviceHealth(LevelActor *actor, Dest *deviceState) {
     deviceState->definitionHealth = ((ActorHealthDefinition *)actor->definition)->health;
     Actor_RequestActorState(actor, deviceState, 0);
@@ -232,6 +314,11 @@ void MovingAI_InitializeDeviceHealth(LevelActor *actor, Dest *deviceState) {
     }
 }
 
+/**
+ * Calls the owner hook's callback when one is set.
+ * @param callbackContext Context passed to the callback.
+ * @param callbackOwner Callback owner holding the hook.
+ */
 void MovingAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *callbackOwner) {
     Shared_CallbackHook *obj = callbackOwner->hook;
     if (obj != 0) {
@@ -242,10 +329,19 @@ void MovingAI_InvokeOwnerCallback(void *callbackContext, Shared_CallbackOwner *c
     }
 }
 
+/**
+ * Returns the definition health stored in the device state.
+ * @param ownerActor Owner actor, unused.
+ * @param deviceState Device state to read.
+ * @return The stored health.
+ */
 int MovingAI_GetDeviceHealth(void *ownerActor, Dest *deviceState) {
     return deviceState->definitionHealth;
 }
 
+/**
+ * Empty device health hook.
+ */
 void MovingAI_DeviceHealthNoOp(void) {
 }
 
@@ -279,6 +375,12 @@ const unsigned int k_movingaiConstants[3] = {
 /** For each of the object's child slots, attach the child to the record and spawn its effect. */
 
 
+/**
+ * Requests the trigger's animation, sets the collision flags, advances the root motion and clears the actor's world state bit.
+ * @param actor Actor to animate.
+ * @param motionState Motion state that receives the animation.
+ * @param trigger Trigger with the track argument.
+ */
 void Triggered_StartTriggerAnimation(void *actor, void *motionState, Trigger *trigger) {
     MovingAI_RequestMotionAnimation(actor, motionState, trigger->trackArgument);
     ((LevelActor *)actor)->flags = ((LevelActor *)actor)->flags | 0x2100;
@@ -286,6 +388,10 @@ void Triggered_StartTriggerAnimation(void *actor, void *motionState, Trigger *tr
     Rumble_SetActorStateBit(&g_world, actor, 0);
 }
 
+/**
+ * Clears the actor's collision flags 0x2000 and 0x100 and sets its world state bit.
+ * @param actor Actor to change.
+ */
 void Triggered_ClearCollisionAndActivate(Shared_Actor *actor) {
     s32 clearedFlags = actor->weaponFlags;
     clearedFlags &= ~0x2000;
@@ -294,10 +400,19 @@ void Triggered_ClearCollisionAndActivate(Shared_Actor *actor) {
     Rumble_SetActorStateBit(&g_world, actor, 1);
 }
 
+/**
+ * Sets the world state bit of the trigger's actor.
+ * @param trigger Trigger with the owner and actor.
+ */
 void Triggered_EnableTriggeredActorState(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
 }
 
+/**
+ * Sets the collision flags, marks the state flag in a sequence, advances the root motion and clears the world state bit.
+ * @param actor Actor to change.
+ * @param sequenceFlags Flag word that receives 0x200 during a sequence.
+ */
 void Triggered_DeactivateForSequence(Shared_Actor *actor, s32 *sequenceFlags) {
     actor->weaponFlags |= 0x2100;
     if (Cinema_IsSequenceInWindow() != 0) {
@@ -307,21 +422,40 @@ void Triggered_DeactivateForSequence(Shared_Actor *actor, s32 *sequenceFlags) {
     Rumble_SetActorStateBit(&g_world, actor, 0);
 }
 
+/**
+ * Clears the world state bit of the trigger's actor.
+ * @param trigger Trigger with the owner and actor.
+ */
 void Triggered_DisableTriggeredActorState(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 0);
 }
 
+/**
+ * Requests a track for the actor, sets its collision flags and clears its world state bit.
+ * @param actor Actor to change.
+ * @param unusedContext Context, unused.
+ * @param trackRequest Track request passed on.
+ */
 void Triggered_RequestTrackAndDeactivate(struct Shared_Actor *actor, s32 unusedContext, s32 trackRequest) {
     Track_RequestTrackByIds((s32)actor, (void *)trackRequest);
     actor->weaponFlags |= 0x2100;
     Rumble_SetActorStateBit(&g_world, actor, 0);
 }
 
+/**
+ * Requests a track by id with no actor.
+ * @param trackRequest Track request passed on.
+ */
 void Triggered_RequestTrackById(s32 trackRequest) {
     Track_RequestTrackByIds(0, (void *)trackRequest);
 }
 
-/** Copy the source byte into two fields. */
+/**
+ * Copies the trigger's track argument byte into the first and second bytes of the actor definition.
+ * @param actor Level actor whose definition is changed.
+ * @param unusedContext Context, unused.
+ * @param triggerRecord Trigger with the track argument.
+ */
 void Triggered_SetPairedDefinitionBytes(LevelActor *actor, int unusedContext, Trigger *triggerRecord) {
     void *inner = actor->definition;
     ((ActorDefinitionHeader *)inner)->first = (s8)triggerRecord->trackArgument;
@@ -329,6 +463,12 @@ void Triggered_SetPairedDefinitionBytes(LevelActor *actor, int unusedContext, Tr
     ((ActorDefinitionHeader *)inner)->second = (s8)triggerRecord->trackArgument;
 }
 
+/**
+ * Draws the shadow and model of each of the actor's animated variants.
+ * @param actor Actor whose variants are drawn.
+ * @param renderContext Render context passed to the shadow draw.
+ * @param info Draw info that holds the current variant.
+ */
 void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info) {
     int i;
     int linkedStateCount;
@@ -349,7 +489,11 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
 
 
 /* Advance triggered shaking and vertical motion, invalidating animation on a state change. */
-/* A hold segment keeps the motion until the input is held. */
+/**
+ * Advances triggered shaking and vertical motion through its states, invalidating the animation on a state change.
+ * @param actor Moving platform actor with the track segment and input flags.
+ * @param motion Motion state with the state, timers and shake.
+ */
 void Triggered_UpdateTriggeredMotion(MovingPlatformActorView *actor, MovingPlatformMotionStateView *motion) {
     CPlatformIntelligence *segment;
     s32 oldState;
@@ -503,6 +647,11 @@ void Triggered_UpdateTriggeredMotion(MovingPlatformActorView *actor, MovingPlatf
 
 
 
+/**
+ * Places the platform along its path for the frame, applying the rise, bob, shake and yaw of its segment.
+ * @param actor Moving platform actor whose yaw and model height are set.
+ * @param rider Motion state with the throttle, base and position.
+ */
 void Triggered_PositionPlatformRider(MovingPlatformActorView *actor, MovingPlatformMotionStateView *rider) {
     CVector3 point;
     CPlatformIntelligence *segment;
@@ -567,7 +716,11 @@ struct Cursor;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x68, 0x6c], gap at: 0x5c. */
-/* Steers an actor along path nodes, blending direction, speed and orientation as it advances waypoints. */
+/**
+ * Steers an actor along path nodes, blending direction, speed and orientation as it advances waypoints.
+ * @param actor Path motion actor to move.
+ * @param pathState Path interpolation state with the nodes and blend values.
+ */
 void Triggered_AdvancePathMotion(PathMotionActorView *actor, PathMotionInterpolationState *pathState) {
     Triple initial;
     CVector3 vec0;
@@ -733,10 +886,20 @@ void Triggered_AdvancePathMotion(PathMotionActorView *actor, PathMotionInterpola
     }
 }
 
-/** Empty supporting-platform hook. Both the platform and player parameters are unused. */
+/**
+ * Empty supporting platform hook.
+ * @param platform Platform, unused.
+ * @param player Player, unused.
+ */
 void Triggered_PathMotionNoOp(u8 *platform, void *player) {
 }
 
+/**
+ * Chooses the motion sound id from the option's kind and variant.
+ * @param context Caller context, unused.
+ * @param option Sound option with the kind and variant.
+ * @return The sound id.
+ */
 s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption *option) {
     s32 result;
     switch (option->kind) {
@@ -764,10 +927,19 @@ s32 Triggered_SelectMotionSound(void *context, struct TriggeredMotionSoundOption
     return result;
 }
 
+/**
+ * Tests the actor's world state bit and discards the result.
+ * @param actorHandle Actor to test.
+ */
 void Triggered_TestActorStateCallback(int actorHandle) {
     Rumble_TestActorStateBit(&g_world, (void *)actorHandle);
 }
 
+/**
+ * Installs the triggered motion tables and initializes the motion state from the definition's speed.
+ * @param object Player whose definition is read.
+ * @param state Motion state to initialize.
+ */
 void Triggered_InitializeMotionState(void *object, void *state)
 {
     Player *actor = object;
@@ -806,6 +978,11 @@ void Triggered_InitializeMotionState(void *object, void *state)
     }
 }
 
+/**
+ * Resets the motion state to 0, requests state 0 and, for a route mode of 1, requests state 4 toward the start.
+ * @param object Player to reset.
+ * @param state Motion state to reset.
+ */
 void Triggered_ResetMotionState(void *object, void *state) {
     Player *player = object;
     ActorMotionState *motionState = state;

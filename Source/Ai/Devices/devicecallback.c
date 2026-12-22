@@ -2,6 +2,11 @@
 #include "Common/breakable_hits.h"
 #include "Common/listheader.h"
 
+/**
+ * Dispatches the actor's activation links and, in play mode, plays its activation sound and spawns its effects.
+ * @param actor Activated device actor.
+ * @param responseContext Context passed to the flagged effect spawn.
+ */
 void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
     Rec54E0 *activationRecord;
 
@@ -23,7 +28,11 @@ void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
     }
 }
 
-/** Clear two flags when the controlling byte and nested flag are set. */
+/**
+ * Clears the actor's collision flags 0x2000 and 0x100 when the hit state is active and the definition flag 0x20 is set.
+ * @param levelActor Level actor to change.
+ * @param hitState Breakable hit state view.
+ */
 void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
     LevelActor *object = levelActor;
     BreakableDefinition *nested = (void *)object->definition;
@@ -37,8 +46,12 @@ void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
     }
 }
 
-/* Draw callback installed by DamageAI_InitializeDispatch; the animation lookup is
- * the same third callback argument consumed by Gobjinst_DrawActorModelWithViewEffects. */
+/**
+ * Sets the actor's draw mask from the owner's spawn index and queues its model instance when the lookup allows drawing.
+ * @param levelActor Level actor being drawn.
+ * @param spawnDispatchOwner Spawn dispatch owner with the spawn index and remaining count.
+ * @param modelLookup Lookup with the draw flag and the model.
+ */
 void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup) {
     LevelActor *actor = levelActor;
     SpawnDispatchOwner *owner = spawnDispatchOwner;
@@ -51,21 +64,39 @@ void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *m
     }
 }
 
+/**
+ * Requests actor state 1 and sets the actor's world state bit.
+ * @param actor Actor to change.
+ * @param requestContext State controller passed to the state request.
+ */
 void Device_RequestAndSetActiveState(void *actor, void *requestContext) {
     Actor_RequestActorState(actor, requestContext, 1);
     Rumble_SetActorStateBit(&g_world, actor, 1);
 }
 
+/**
+ * Sets the world state bit of the trigger's actor.
+ * @param trigger Trigger with the owner and actor.
+ */
 void Device_EnableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
 }
 
-/** Return the object's status bit that marks it active. */
+/**
+ * Returns the hit flag bit 0x200 that marks the object active.
+ * @param object Hit record to read.
+ * @return The masked bit, nonzero when set.
+ */
 unsigned int Device_GetHitStateBit(void *object) {
     struct Hit *hit = object;
     return hit->flags & 0x200;
 }
 
+/**
+ * Reports whether the hit flag bit 0x200 is clear.
+ * @param hitRecord Hit record to read.
+ * @return 1 when the bit is clear, otherwise 0.
+ */
 int Device_IsHitStateBitClear(Hit *hitRecord) {
     return ((hitRecord->flags >> 9) ^ 1) & 1;
 }
