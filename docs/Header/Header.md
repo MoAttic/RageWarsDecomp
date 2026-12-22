@@ -2674,8 +2674,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct CharacterPreviewDefinitionsDataLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionsdatalayout): No docblock yet.
 - [rest_source_records struct CharacterPreviewDefinitionsEuXLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseuxlayout): No docblock yet.
 - [rest_source_records struct CharacterPreviewDefinitionsEuLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseulayout): No docblock yet.
-- [rest_source_records struct CharacterPreviewEntryKeysUsRev1Layout](../Include/Data/rest_source_records.md#struct-characterpreviewentrykeysusrev1layout): No docblock yet.
-- [rest_source_records struct CharacterPreviewEntryStateUsRev1Layout](../Include/Data/rest_source_records.md#struct-characterpreviewentrystateusrev1layout): No docblock yet.
 - [rest_source_records struct RestFrontendAnimateslotselectionmenuData](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudata): No docblock yet.
 - [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant2](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant2): No docblock yet.
 - [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant3](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant3): No docblock yet.
@@ -2683,9 +2681,7 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct SlotSelectionLabelIdPointerPairsUsRev1Layout](../Include/Data/rest_source_records.md#struct-slotselectionlabelidpointerpairsusrev1layout): No docblock yet.
 - [rest_source_records struct SlotSelectionLabel](../Include/Data/rest_source_records.md#struct-slotselectionlabel): No docblock yet.
 - [rest_source_records struct SlotSelectionLabelTable](../Include/Data/rest_source_records.md#struct-slotselectionlabeltable): No docblock yet.
-- [rest_source_records struct JoinOptionsTrailingWordsLayout](../Include/Data/rest_source_records.md#struct-joinoptionstrailingwordslayout): No docblock yet.
-- [rest_source_records struct JoinOptionsTrailingWords_eu_xLayout](../Include/Data/rest_source_records.md#struct-joinoptionstrailingwords_eu_xlayout): No docblock yet.
-- [rest_source_records struct JoinOptionsTrailingWords_deLayout](../Include/Data/rest_source_records.md#struct-joinoptionstrailingwords_delayout): No docblock yet.
+- [rest_source_records struct CharacterPreviewHeader](../Include/Data/rest_source_records.md#struct-characterpreviewheader): No docblock yet.
 - [rest_source_records struct ButtonWidgetHandlerTailUsRev1Layout](../Include/Data/rest_source_records.md#struct-buttonwidgethandlertailusrev1layout): No docblock yet.
 - [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout455](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout455): No docblock yet.
 - [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout456](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout456): No docblock yet.

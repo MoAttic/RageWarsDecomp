@@ -1472,22 +1472,6 @@ struct CharacterPreviewDefinitionsEuLayout
 
 No docblock yet.
 
-### struct CharacterPreviewEntryKeysUsRev1Layout
-
-```c
-struct CharacterPreviewEntryKeysUsRev1Layout
-```
-
-No docblock yet.
-
-### struct CharacterPreviewEntryStateUsRev1Layout
-
-```c
-struct CharacterPreviewEntryStateUsRev1Layout
-```
-
-No docblock yet.
-
 ### struct RestFrontendAnimateslotselectionmenuData
 
 ```c
@@ -1544,26 +1528,10 @@ struct SlotSelectionLabelTable
 
 No docblock yet.
 
-### struct JoinOptionsTrailingWordsLayout
+### struct CharacterPreviewHeader
 
 ```c
-struct JoinOptionsTrailingWordsLayout
-```
-
-No docblock yet.
-
-### struct JoinOptionsTrailingWords_eu_xLayout
-
-```c
-struct JoinOptionsTrailingWords_eu_xLayout
-```
-
-No docblock yet.
-
-### struct JoinOptionsTrailingWords_deLayout
-
-```c
-struct JoinOptionsTrailingWords_deLayout
+struct CharacterPreviewHeader
 ```
 
 No docblock yet.

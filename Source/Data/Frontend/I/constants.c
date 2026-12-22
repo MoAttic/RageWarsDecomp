@@ -909,19 +909,17 @@ RestJoinOptionsEventHandlerRecordsRecordVariant5 g_joinOptionsEventHandlerRecord
 };
 #endif
 
-#if defined(VERSION_EU) || defined(VERSION_US)
-JoinOptionsTrailingWordsLayout g_joinOptionsTrailingWords = {
-    { 146, 0, 35 },
-    { 0.14f, 0.14f, 0.14f, 0.14f }
-};
+/* First character selection row, through the four preview scales. */
+CharacterPreviewHeader g_firstCharacterPreview = {
+#if defined(VERSION_DE)
+    144,
+#elif defined(VERSION_EU_X)
+    150,
+#elif defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
+    146,
 #endif
-
-#if defined(VERSION_EU_X)
-JoinOptionsTrailingWords_eu_xLayout g_joinOptionsTrailingWordsEuX = {
-    { 150, 0, 35 },
-    { 0.14f, 0.14f, 0.14f, 0.14f }
+    0, 35, { 0.14f, 0.14f, 0.14f, 0.14f }
 };
-#endif
 
 
 /* CHARACTER_PREVIEW_DISTANCE_FRAGMENTS.CPP */
@@ -1169,24 +1167,6 @@ void *g_rewardItemLabelPointerTailUsRevision[3] = {
 };
 #endif
 
-/* CHARACTER_UNLOCKS_DATA.CPP */
-#if defined(VERSION_US_REV1)
-CharacterPreviewEntryKeysUsRev1Layout g_characterUnlockPreviewEntryKey = {
-    { 146, 0 }
-};
-#endif
-
-#if defined(VERSION_US_REV1)
-CharacterPreviewEntryStateUsRev1Layout g_characterUnlockPreviewEntryState = {
-    35
-};
-#endif
-
-#if defined(VERSION_US_REV1)
-float g_characterUnlockPreviewModelScales[4] = {
-    0.14f, 0.14f, 0.14f, 0.14f,
-};
-#endif
 
 /* CHARACTER_PREVIEW_DISTANCE_TAIL.CPP */
 #if defined(VERSION_US_REV1)

@@ -1680,16 +1680,6 @@ typedef struct CharacterPreviewDefinitionsEuLayout {
 } CharacterPreviewDefinitionsEuLayout;
 typedef char CharacterPreviewDefinitionsEuLayoutSizeCheck[sizeof(CharacterPreviewDefinitionsEuLayout) == 2084 ? 1 : -1];
 
-typedef struct CharacterPreviewEntryKeysUsRev1Layout {
-    s32 ids[2];
-} CharacterPreviewEntryKeysUsRev1Layout;
-typedef char CharacterPreviewEntryKeysUsRev1LayoutSizeCheck[sizeof(CharacterPreviewEntryKeysUsRev1Layout) == 8 ? 1 : -1];
-
-typedef struct CharacterPreviewEntryStateUsRev1Layout {
-    s32 id;
-} CharacterPreviewEntryStateUsRev1Layout;
-typedef char CharacterPreviewEntryStateUsRev1LayoutSizeCheck[sizeof(CharacterPreviewEntryStateUsRev1Layout) == 4 ? 1 : -1];
-
 typedef struct RestFrontendAnimateslotselectionmenuData {
     struct { s32 textId; void * text; } textEntries[50];
     s32 ids[62];
@@ -1749,23 +1739,13 @@ typedef struct SlotSelectionLabelTable {
 } SlotSelectionLabelTable;
 typedef char SlotSelectionLabelTableSizeCheck[sizeof(SlotSelectionLabelTable) == 0x42C ? 1 : -1];
 
-typedef struct JoinOptionsTrailingWordsLayout {
-    s32 ids[3];
-    float constants[4];
-} JoinOptionsTrailingWordsLayout;
-typedef char JoinOptionsTrailingWordsLayoutSizeCheck[sizeof(JoinOptionsTrailingWordsLayout) == 28 ? 1 : -1];
-
-typedef struct JoinOptionsTrailingWords_eu_xLayout {
-    s32 ids[3];
-    float constants[4];
-} JoinOptionsTrailingWords_eu_xLayout;
-typedef char JoinOptionsTrailingWords_eu_xLayoutSizeCheck[sizeof(JoinOptionsTrailingWords_eu_xLayout) == 28 ? 1 : -1];
-
-typedef struct JoinOptionsTrailingWords_deLayout {
-    s32 ids[3];
-    float constants[4];
-} JoinOptionsTrailingWords_deLayout;
-typedef char JoinOptionsTrailingWords_deLayoutSizeCheck[sizeof(JoinOptionsTrailingWords_deLayout) == 28 ? 1 : -1];
+typedef struct CharacterPreviewHeader {
+    s32 widgetId;
+    s32 unlockKey;
+    s32 portrait;
+    f32 scale[4];
+} CharacterPreviewHeader;
+typedef char CharacterPreviewHeaderSizeCheck[sizeof(CharacterPreviewHeader) == 28 ? 1 : -1];
 
 typedef struct ButtonWidgetHandlerTailUsRev1Layout {
     struct { void * reference; s32 ids[2]; } rows[8];

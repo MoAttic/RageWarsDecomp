@@ -73186,7 +73186,7 @@ SECTIONS
         . = MAX(., 0x1EE8);
         Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsEventHandlerRecords);
         . = MAX(., 0x1F74);
-        Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsTrailingWords);
+        Source/Data/Frontend/I/constants.c.o(.data.g_firstCharacterPreview);
         . = MAX(., 0x1F90);
         Source/Data/Frontend/I/constants.c.o(.rodata.g_characterPreviewDistanceFragmentsBytes .rdata.g_characterPreviewDistanceFragmentsBytes);
         . = MAX(., 0x1F93);
@@ -74813,11 +74813,7 @@ SECTIONS
         . = DEFINED(__align8_g_joinOptionsEventHandlerRecords) ? ALIGN(8) : .;
         Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsEventHandlerRecords);
         . = MAX(., 0x750);
-        . = DEFINED(__align8_g_frontendKeyEntries) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendKeyEntries);
-        . = MAX(., 0x758);
-        . = DEFINED(__align8_g_characterPortraitRecords) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_characterPortraitRecords);
+        Source/Data/Frontend/I/constants.c.o(.data.g_firstCharacterPreview);
         . = MAX(., 0x76C);
         . = DEFINED(__align8_g_characterPreviewDistanceDe) ? ALIGN(8) : .;
         Source/Data/Frontend/I/constants.c.o(.rodata.g_characterPreviewDistanceDe .rdata.g_characterPreviewDistanceDe);
@@ -78100,14 +78096,7 @@ SECTIONS
         . = DEFINED(__align8_g_joinOptionsEventHandlerRecords) ? ALIGN(8) : .;
         Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsEventHandlerRecords);
         . = MAX(., 0x7AC);
-        . = DEFINED(__align8_g_characterUnlockPreviewEntryKey) ? ALIGN(8) : .;
-        Source/Data/Frontend/I/constants.c.o(.data.g_characterUnlockPreviewEntryKey);
-        . = MAX(., 0x7B4);
-        . = DEFINED(__align8_g_characterUnlockPreviewEntryState) ? ALIGN(8) : .;
-        Source/Data/Frontend/I/constants.c.o(.data.g_characterUnlockPreviewEntryState);
-        . = MAX(., 0x7B8);
-        . = DEFINED(__align8_g_characterUnlockPreviewModelScales) ? ALIGN(8) : .;
-        Source/Data/Frontend/I/constants.c.o(.data.g_characterUnlockPreviewModelScales);
+        Source/Data/Frontend/I/constants.c.o(.data.g_firstCharacterPreview);
         . = MAX(., 0x7C8);
         . = DEFINED(__align8_g_characterPreviewDistance) ? ALIGN(8) : .;
         Source/Data/Frontend/I/constants.c.o(.rodata.g_characterPreviewDistance .rdata.g_characterPreviewDistance);
@@ -80115,7 +80104,7 @@ SECTIONS
         . = MAX(., 0x720);
         Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsEventHandlerRecords);
         . = MAX(., 0x7AC);
-        Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsTrailingWordsEuX);
+        Source/Data/Frontend/I/constants.c.o(.data.g_firstCharacterPreview);
         . = MAX(., 0x7C8);
         Source/Data/Frontend/I/constants.c.o(.rodata.g_characterPreviewDistanceFragmentsBytes .rdata.g_characterPreviewDistanceFragmentsBytes);
         . = MAX(., 0x7CB);
@@ -81673,7 +81662,7 @@ SECTIONS
         . = MAX(., 0x10CC);
         Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsEventHandlerRecords);
         . = MAX(., 0x1158);
-        Source/Data/Frontend/I/constants.c.o(.data.g_joinOptionsTrailingWords);
+        Source/Data/Frontend/I/constants.c.o(.data.g_firstCharacterPreview);
         . = MAX(., 0x1174);
         Source/Data/Frontend/I/constants.c.o(.rodata.g_characterPreviewDistanceFragmentsBytes .rdata.g_characterPreviewDistanceFragmentsBytes);
         . = MAX(., 0x1177);
