@@ -70643,7 +70643,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Frontend_DispatchResultsEvent) ? ALIGN(8) : .;
         Source/Frontend/results.c.o(.rodata.literals_Frontend_DispatchResultsEvent .rdata.literals_Frontend_DispatchResultsEvent);
         . = MAX(., 0x87C4);
-        Leftover/Frontend/k_frontendencodedwordsblock_de_de604.c.o(.data);
+        Source/Data/Frontend/trial_fill.c.o(.data);
         . = MAX(., 0x87D0);
         . = ALIGN(8) /* Source/Frontend/match.c.o */;
         Source/Frontend/match.c.o(.rodata .rdata);
@@ -70724,7 +70724,6 @@ SECTIONS
         Source/Achieve/match.c.o(.bss .sbss COMMON);
         Source/achieve.c.o(.bss .sbss COMMON);
         Source/Frontend/results.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/k_frontendencodedwordsblock_de_de604.c.o(.bss .sbss COMMON);
         Source/Frontend/match.c.o(.bss .sbss COMMON);
         Source/Frontend/match_options.c.o(.bss .sbss COMMON);
     }
@@ -71424,7 +71423,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/match.c.o */;
         Source/Frontend/match.c.o(.rodata .rdata);
         . = MAX(., 0x14);
-        Leftover/Frontend/Match/frontend.c.o(.data);
+        Source/Data/Frontend/match_fill.c.o(.data);
         . = MAX(., 0x20);
         . = DEFINED(__align8_literals_Frontend_StoreMatchOptionWidgets) ? ALIGN(8) : .;
         Source/Frontend/match_options.c.o(.rodata.literals_Frontend_StoreMatchOptionWidgets .rdata.literals_Frontend_StoreMatchOptionWidgets);
@@ -71452,7 +71451,6 @@ SECTIONS
     .game_data_DD2C0.bss (NOLOAD) :
     {
         Source/Frontend/match.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Match/frontend.c.o(.bss .sbss COMMON);
         Source/Frontend/match_options.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -72738,7 +72736,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed_transition.c.o */;
         Source/Frontend/timed_transition.c.o(.rodata .rdata);
         . = MAX(., 0x514);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_de_deb84.c.o(.data);
+        Source/Data/Frontend/transition_fill.c.o(.data);
         . = MAX(., 0x520);
         . = DEFINED(__align8_g_playerResultsRodataUnitFloat) ? ALIGN(8) : .;
         Source/Frontend/player.c.o(.rodata.g_playerResultsRodataUnitFloat .rdata.g_playerResultsRodataUnitFloat);
@@ -72771,7 +72769,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/menu_image.c.o */;
         Source/Frontend/menu_image.c.o(.rodata .rdata);
         . = MAX(., 0x5DC);
-        Leftover/Frontend/MenuImage/frontend.c.o(.data);
+        Source/Data/Frontend/image_fill.c.o(.data);
         . = MAX(., 0x5E0);
         . = ALIGN(8) /* Source/Menu/Level/event.c.o */;
         Source/Menu/Level/event.c.o(.rodata .rdata);
@@ -73262,11 +73260,9 @@ SECTIONS
         Source/Frontend/profilereset.c.o(.bss .sbss COMMON);
         Source/Frontend/preview.c.o(.bss .sbss COMMON);
         Source/Frontend/timed_transition.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_de_deb84.c.o(.bss .sbss COMMON);
         Source/Frontend/player.c.o(.bss .sbss COMMON);
         Source/Frontend/equip.c.o(.bss .sbss COMMON);
         Source/Frontend/menu_image.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/MenuImage/frontend.c.o(.bss .sbss COMMON);
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
@@ -75022,7 +75018,7 @@ SECTIONS
         . = DEFINED(__align8_literals_Frontend_DispatchResultsEvent) ? ALIGN(8) : .;
         Source/Frontend/results.c.o(.rodata.literals_Frontend_DispatchResultsEvent .rdata.literals_Frontend_DispatchResultsEvent);
         . = MAX(., 0x87B0);
-        Leftover/Frontend/k_frontendencodedwordsblock_eux_e9e44.c.o(.data);
+        Source/Data/Frontend/trial_fill.c.o(.data);
         . = MAX(., 0x87BC);
         . = ALIGN(8) /* Source/Frontend/match.c.o */;
         Source/Frontend/match.c.o(.rodata .rdata);
@@ -75102,7 +75098,6 @@ SECTIONS
         Source/Achieve/match.c.o(.bss .sbss COMMON);
         Source/achieve.c.o(.bss .sbss COMMON);
         Source/Frontend/results.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/k_frontendencodedwordsblock_eux_e9e44.c.o(.bss .sbss COMMON);
         Source/Frontend/match.c.o(.bss .sbss COMMON);
         Source/Frontend/match_options.c.o(.bss .sbss COMMON);
     }
@@ -76322,7 +76317,7 @@ SECTIONS
         . = DEFINED(__align8_g_menuModelPreviewDegreesToRadians) ? ALIGN(8) : .;
         Source/Frontend/preview.c.o(.rodata.g_menuModelPreviewDegreesToRadians .rdata.g_menuModelPreviewDegreesToRadians);
         . = MAX(., 0x4F8);
-        Leftover/Frontend/g_frontendencodedwordsblock_usrev1_e2b98.c.o(.data);
+        Source/Data/Frontend/transition_fill.c.o(.data);
         . = MAX(., 0x500);
         . = ALIGN(8) /* Source/Frontend/timed_transition.c.o */;
         Source/Frontend/timed_transition.c.o(.rodata .rdata);
@@ -76361,7 +76356,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/menu_image.c.o */;
         Source/Frontend/menu_image.c.o(.rodata .rdata);
         . = MAX(., 0x5DC);
-        Leftover/Frontend/MenuImage/frontend.c.o(.data);
+        Source/Data/Frontend/image_fill.c.o(.data);
         . = MAX(., 0x5E0);
         . = ALIGN(8) /* Source/Menu/Level/event.c.o */;
         Source/Menu/Level/event.c.o(.rodata .rdata);
@@ -76556,12 +76551,10 @@ SECTIONS
         Source/Achieve/results.c.o(.bss .sbss COMMON);
         Source/Frontend/profilereset.c.o(.bss .sbss COMMON);
         Source/Frontend/preview.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/g_frontendencodedwordsblock_usrev1_e2b98.c.o(.bss .sbss COMMON);
         Source/Frontend/timed_transition.c.o(.bss .sbss COMMON);
         Source/Frontend/player.c.o(.bss .sbss COMMON);
         Source/Frontend/equip.c.o(.bss .sbss COMMON);
         Source/Frontend/menu_image.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/MenuImage/frontend.c.o(.bss .sbss COMMON);
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/Level/level_getscreeneventtable.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
@@ -78609,7 +78602,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed_transition.c.o */;
         Source/Frontend/timed_transition.c.o(.rodata .rdata);
         . = MAX(., 0x514);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_eux_ea3c4.c.o(.data);
+        Source/Data/Frontend/transition_fill.c.o(.data);
         . = MAX(., 0x520);
         . = DEFINED(__align8_g_playerResultsRodataUnitFloat) ? ALIGN(8) : .;
         Source/Frontend/player.c.o(.rodata.g_playerResultsRodataUnitFloat .rdata.g_playerResultsRodataUnitFloat);
@@ -78642,7 +78635,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/menu_image.c.o */;
         Source/Frontend/menu_image.c.o(.rodata .rdata);
         . = MAX(., 0x5DC);
-        Leftover/Frontend/MenuImage/frontend.c.o(.data);
+        Source/Data/Frontend/image_fill.c.o(.data);
         . = MAX(., 0x5E0);
         . = ALIGN(8) /* Source/Menu/Level/event.c.o */;
         Source/Menu/Level/event.c.o(.rodata .rdata);
@@ -79159,11 +79152,9 @@ SECTIONS
         Source/Frontend/profilereset.c.o(.bss .sbss COMMON);
         Source/Frontend/preview.c.o(.bss .sbss COMMON);
         Source/Frontend/timed_transition.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_eux_ea3c4.c.o(.bss .sbss COMMON);
         Source/Frontend/player.c.o(.bss .sbss COMMON);
         Source/Frontend/equip.c.o(.bss .sbss COMMON);
         Source/Frontend/menu_image.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/MenuImage/frontend.c.o(.bss .sbss COMMON);
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
@@ -79784,12 +79775,12 @@ SECTIONS
         . = DEFINED(__align8_literals_Frontend_DispatchResultsEvent) ? ALIGN(8) : .;
         Source/Frontend/results.c.o(.rodata.literals_Frontend_DispatchResultsEvent .rdata.literals_Frontend_DispatchResultsEvent);
         . = MAX(., 0x944);
-        Leftover/Frontend/k_frontendencodedwordsblock_eu_eec84.c.o(.rodata .rdata);
+        Source/Data/Frontend/trial_fill.c.o(.rodata .rdata);
         . = MAX(., 0x950);
         . = ALIGN(8) /* Source/Frontend/match.c.o */;
         Source/Frontend/match.c.o(.rodata .rdata);
         . = MAX(., 0x964);
-        Leftover/Frontend/Match/frontend.c.o(.rodata .rdata);
+        Source/Data/Frontend/match_fill.c.o(.rodata .rdata);
         . = MAX(., 0x970);
         . = DEFINED(__align8_literals_Frontend_StoreMatchOptionWidgets) ? ALIGN(8) : .;
         Source/Frontend/match_options.c.o(.rodata.literals_Frontend_StoreMatchOptionWidgets .rdata.literals_Frontend_StoreMatchOptionWidgets);
@@ -79841,9 +79832,7 @@ SECTIONS
         Source/Achieve/match.c.o(.bss .sbss COMMON);
         Source/achieve.c.o(.bss .sbss COMMON);
         Source/Frontend/results.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/k_frontendencodedwordsblock_eu_eec84.c.o(.bss .sbss COMMON);
         Source/Frontend/match.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Match/frontend.c.o(.bss .sbss COMMON);
         Source/Frontend/match_options.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -80194,7 +80183,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed_transition.c.o */;
         Source/Frontend/timed_transition.c.o(.rodata .rdata);
         . = MAX(., 0x514);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_eu_ef204.c.o(.data);
+        Source/Data/Frontend/transition_fill.c.o(.data);
         . = MAX(., 0x520);
         . = DEFINED(__align8_g_playerResultsRodataUnitFloat) ? ALIGN(8) : .;
         Source/Frontend/player.c.o(.rodata.g_playerResultsRodataUnitFloat .rdata.g_playerResultsRodataUnitFloat);
@@ -80747,7 +80736,6 @@ SECTIONS
         Source/Frontend/profilereset.c.o(.bss .sbss COMMON);
         Source/Frontend/preview.c.o(.bss .sbss COMMON);
         Source/Frontend/timed_transition.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/TimedTransition/k_frontendencodedwordsblock_eu_ef204.c.o(.bss .sbss COMMON);
         Source/Frontend/player.c.o(.bss .sbss COMMON);
         Source/Frontend/equip.c.o(.bss .sbss COMMON);
         Source/Frontend/menu_image.c.o(.bss .sbss COMMON);
