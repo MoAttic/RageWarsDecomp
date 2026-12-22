@@ -13,3 +13,6 @@ extern void SoundVoicePool_Resume(struct SoundVoicePool *);
 #endif
 
 extern void Playerai_UpdateRoundEndWait(struct Player *player);
+extern void Playerai_LoadActorModel(void *actor);
+extern void Playerai_UpdateCharacterModel(void *actor);
+extern void Playerai_UpdateModelBlend(void *actorView, void *bodyActor);

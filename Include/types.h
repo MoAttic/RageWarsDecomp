@@ -203,6 +203,7 @@ extern s32 XPlus_ParseDecimalInteger(u8 *s);
 extern void N64Eng_GetScreenSize(int *widthOut, int *heightOut);
 
 extern void Tsmos_SetMenuModelFlag(s32 enabled);
+extern int Tsmos_GetMenuModelFlag(void);
 
 extern void OnScreen_DrawTextGlyphs(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 shadow, s32 alpha, s32 language);
 

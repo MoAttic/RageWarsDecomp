@@ -459,7 +459,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
 /* Unknown data types are explicit unresolved contracts, never guessed s32. */
 
 
-struct CNavData_t; extern void Portal_AssignPlatformEndpoints(struct CNavData_t *graph);
+#include "Portal/portal__player.h"
 struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
 
 

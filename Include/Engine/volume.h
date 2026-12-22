@@ -41,4 +41,5 @@ extern struct Shared_ParticleLighting g_playerModelLighting[];
 extern u8 g_savedPlayerModelLighting[];
 extern u8 g_savedSecondaryMenuByteOptions[];
 extern u8 g_secondaryMenuByteOptions[];
+extern s32 Pak_ToggleTextChoice(void);
 #endif

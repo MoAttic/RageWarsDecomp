@@ -31,4 +31,7 @@ typedef struct GameImage {
     s32 flags;
 } GameImage;
 
+struct RibbonActor;
+struct CROMSwoosh_t;
+extern s32 Fx_SelectAnimationFrame(struct RibbonActor *state, struct CROMSwoosh_t *definition, s32 *frame_count);
 #endif

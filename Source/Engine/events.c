@@ -261,8 +261,7 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
 /* Published contiguous pool of damage scaling constants, read by index. */
 /* Forwards the actor, event value and three-component input with a zero final flag. */
 extern void Graphu64_InterpolateVector(CVector3 *, f32, CVector3 *, CVector3 *);
-extern f32 Gobjinst_GetRootMeanSquareScale(void *);
-struct CVector3_t; struct Box70; extern s32 Gobjinst_FindNearestBoneBounds(char *obj, struct CVector3_t point, struct Box70 *out);
+#include "Engine/Instance/gobjinst.h"
 extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 extern f32 Events_GetActorSizeScale(u8 *);
 

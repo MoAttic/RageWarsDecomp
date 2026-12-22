@@ -29,4 +29,7 @@ void Gsky_ProjectToScreen(s32 view, s32 point, f32 *screenX, f32 *screenY);
 void Gsky_SetGameplayMode(void *gameplayCamera, s16 requestedMode);
 
 void PpDecom_QuickSortRecords(char *base, u32 num, u32 width, s32 (*compare)(char *, char *), void (*swap)(char *, char *));
+struct Scene;
+struct GameplayCamera;
+extern void Sky_UpdateSceneEffects(struct Scene *scene, struct GameplayCamera *host);
 #endif

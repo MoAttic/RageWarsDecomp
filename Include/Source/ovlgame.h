@@ -6,4 +6,6 @@ struct CAnimPool;
 void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool);
 
 void ItemMenu_ResetEntries(CItemMenu *rec);
+#include "Common/rendersettings.h"
+extern void Ovlgame_InitializeRenderDirection(RenderSettings *state);
 #endif

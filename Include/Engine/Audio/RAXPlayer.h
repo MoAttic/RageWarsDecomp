@@ -28,4 +28,6 @@ extern s32 Audio_StartDialogGroup(struct DialogGroupPlayer *player, s32 group, f
 struct DialogPlayerState;
 void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource);
 extern struct ResourceKeyView *g_dialogDefaultSample;
+struct DialogPlaybackPlayer;
+extern void Audio_UpdateDialogPlayer(struct DialogPlaybackPlayer *player);
 #endif

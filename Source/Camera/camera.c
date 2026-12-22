@@ -602,7 +602,6 @@ int Tsmos_GetMenuModelFlag(void);
 
 f32 Gu_Sqrtf(f32);
 void Menu_UpdateDialogList(struct MessageList *list);
-void Sky_UpdateSceneEffects(void *scene, void *host);
 
 typedef struct SharedCameraOwnerView CameraOwnerView;
 typedef struct CameraRuntimeMode CameraRuntimeModeView;

@@ -165,4 +165,9 @@ extern s32 Gobjinst_ChooseAvailableAnimationKind(void *actor, s16 *callback, s32
 extern void Gobjinst_ReadActorMotionIndex(void *record);
 struct SceneObject;
 extern void Gobjinst_DrawVisibleCachedActor(struct SceneObject *object, struct GameplayCamera *camera);
+#include "Common/actorresourceheader.h"
+struct Box70;
+extern void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState, char *boneMatrix, CVector3 impactPosition, CVector3 impactDirection, s32 hitBoneIndex);
+extern s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, struct Box70 *out);
+extern f32 Gobjinst_GetRootMeanSquareScale(void *target);
 #endif

@@ -8,4 +8,5 @@ extern void Stream_SetFloatPairToNegativeOne(float *firstValue, float *secondVal
 extern void StreamBufferFree(struct StreamBuffer *streamBuffer);
 
 extern void Tsmos_SetIdleTimer(f32);
+extern void Stream_DrainResourceWork(void);
 #endif

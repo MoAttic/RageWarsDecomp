@@ -108,5 +108,7 @@ extern const f32 g_expandedTranslationRangeEnd;
 extern const f32 g_expandedTranslationRangeStart;
 extern s32 g_motionTrackDecodeRotation;
 extern s32 g_motionTrackDecodeTranslation;
-struct AnimRef; struct CVector3_t; extern void Polytrak2_SampleVectorTrack(struct AnimRef *anim, s32 index, f32 time, struct CVector3_t *out);
+struct AnimRef;
+struct CVector3_t;
+extern void Polytrak2_SampleVectorTrack(struct AnimRef *anim, s32 index, f32 time, struct CVector3_t *out);
 #endif

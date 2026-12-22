@@ -54,4 +54,5 @@ extern char g_pagerPendingQueue[];
 
 extern void *Virtual_FindRegionForPage(u32 virtualPage);
 extern void Virtual_FinishPageJob(ResourcePageJob *req);
+extern void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 regionLabel);
 #endif

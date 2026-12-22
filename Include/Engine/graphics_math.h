@@ -69,5 +69,6 @@ extern f32 g_planeProjectionNormalScale;
 extern f32 g_wrappedApproachStep;
 extern u32 g_secondaryRandomSeed;
 extern CVector3 g_directionMatrixUnitConstants_de[2];
-struct FixedPointMatrix; extern void Graphu64_UnpackFixedMatrix(f32 *dst, struct FixedPointMatrix *src);
+struct FixedPointMatrix;
+extern void Graphu64_UnpackFixedMatrix(f32 *dst, struct FixedPointMatrix *src);
 #endif

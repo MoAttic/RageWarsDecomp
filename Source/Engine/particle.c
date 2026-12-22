@@ -1528,7 +1528,7 @@ extern Shared_Particle *g_particleLinkedAttachmentEffect;
 
 int InstHdr_UsesDefaultDefinitionHandling(struct LevelActor *source);
 
-struct CVector3_t; void Gobjinst_ApplyImpactBoneTwist(char *actor, char *twistState, char *boneMatrix, struct CVector3_t impactPosition, struct CVector3_t impactDirection, s32 hitBoneIndex);
+#include "Engine/Instance/gobjinst.h"
 
 
 static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform, s32 action) {

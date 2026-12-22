@@ -100,4 +100,6 @@ extern s16 SoundInfo_GetFlags(void *);
 extern void Sound_LoadSoundAndSequenceTables(struct GameAudioContext *ctx);
 
 extern void Audio_StopMusic(s32 a);
+struct AudioLevelSettingView;
+extern void Audio_SetClampedAudioLevel(struct AudioLevelSettingView *obj, float value);
 #endif
