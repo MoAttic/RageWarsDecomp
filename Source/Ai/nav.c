@@ -3479,7 +3479,7 @@ store_c:
 struct AiController;
 
 /**
- * Chooses a new roaming goal when the current one is reached, then runs steering and the behavior handler.
+ * Chooses a new roaming goal when the current one is reached, jumps on a random timer, then runs the behavior handler and steering.
  * @param actorContext Actor whose controller roams.
  */
 void Nav_UpdateRoamingWithJumps(Shared_Actor *actorContext) {
