@@ -320,26 +320,10 @@ struct RestAudioFourByteDoubleConstant (typedef __attribute__)
 
 No docblock yet.
 
-### struct PlayerMovementTuningAndLookupUsRev1Layout
-
-```c
-struct PlayerMovementTuningAndLookupUsRev1Layout
-```
-
-No docblock yet.
-
 ### struct RewardItemTierPairsUsRev1Layout
 
 ```c
 struct RewardItemTierPairsUsRev1Layout
-```
-
-No docblock yet.
-
-### struct DecodeEncodedWordsBlock1Layout
-
-```c
-struct DecodeEncodedWordsBlock1Layout
 ```
 
 No docblock yet.
@@ -680,34 +664,10 @@ struct SceneEffectLookupWordsEuEncodedHalfwordsLayout
 
 No docblock yet.
 
-### struct SceneEffectTuningDeLayout
-
-```c
-struct SceneEffectTuningDeLayout
-```
-
-No docblock yet.
-
 ### struct GeometryDrawResourceModelWritableWords_euLayout
 
 ```c
 struct GeometryDrawResourceModelWritableWords_euLayout
-```
-
-No docblock yet.
-
-### struct GeometryDrawresourcemodelEncodedWordsBlock2Layout
-
-```c
-struct GeometryDrawresourcemodelEncodedWordsBlock2Layout
-```
-
-No docblock yet.
-
-### struct GeometryDrawresourcemodelEncodedWordsLayout
-
-```c
-struct GeometryDrawresourcemodelEncodedWordsLayout
 ```
 
 No docblock yet.
@@ -1592,6 +1552,6 @@ None.
 
 ## Related
 
-- Uses: [event_handler_record](Ui/event_handler_record.md), [rom_callback_word](rom_callback_word.md), [debug_memory](../Io/debug_memory.md), [weapon_state_tables](../WeaponStateTables/weapon_state_tables.md), [types](../types.md)
+- Uses: [event_handler_record](Ui/event_handler_record.md), [rom_callback_word](rom_callback_word.md), [weapon_state_tables](../WeaponStateTables/weapon_state_tables.md), [types](../types.md)
 - Used By: [decode](Decode/decode.md), [lighting](../../Source/Engine/lighting.md), [x_plus](../../Source/Ui/XFiles/x_plus.md)
 - Related Blobs: none
