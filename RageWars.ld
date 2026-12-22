@@ -71728,7 +71728,7 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed.c.o */;
         Source/Frontend/timed.c.o(.rodata .rdata);
         . = MAX(., 0x478);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.data);
+        Source/Menu/PlayerPreview/achieve.c.o(.data);
         . = MAX(., 0x488);
         Source/Menu/PlayerPreview/achieve.c.o(.rodata .rdata);
         . = MAX(., 0x48C);
@@ -72362,7 +72362,6 @@ SECTIONS
         Source/Frontend/pakprofile.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.bss .sbss COMMON);
         Source/Frontend/timed.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.bss .sbss COMMON);
         Source/Menu/PlayerPreview/achieve.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Portal/constants.c.o(.bss .sbss COMMON);
         Source/Achieve/results.c.o(.bss .sbss COMMON);
@@ -72696,13 +72695,9 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed.c.o */;
         Source/Frontend/timed.c.o(.rodata .rdata);
         . = MAX(., 0x494);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.data);
-        . = MAX(., 0x4A0);
-        . = DEFINED(__align8_k_achieveFrameStep) ? ALIGN(8) : .;
-        Source/Menu/PlayerPreview/achieve.c.o(.rodata.k_achieveFrameStep .rdata.k_achieveFrameStep);
+        Source/Menu/PlayerPreview/achieve.c.o(.data);
         . = MAX(., 0x4A4);
-        . = DEFINED(__align8_k_AchieveEncodedBytes) ? ALIGN(8) : .;
-        Source/Menu/PlayerPreview/achieve.c.o(.rodata.k_AchieveEncodedBytes .rdata.k_AchieveEncodedBytes);
+        Source/Menu/PlayerPreview/achieve.c.o(.rodata .rdata);
         . = MAX(., 0x4A8);
         Source/Data/Overlays/Portal/constants.c.o(.rodata .rdata);
         . = MAX(., 0x4B0);
@@ -73261,7 +73256,6 @@ SECTIONS
         Source/Frontend/pakprofile.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.bss .sbss COMMON);
         Source/Frontend/timed.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.bss .sbss COMMON);
         Source/Menu/PlayerPreview/achieve.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Portal/constants.c.o(.bss .sbss COMMON);
         Source/Achieve/results.c.o(.bss .sbss COMMON);
@@ -76307,13 +76301,9 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/timed.c.o */;
         Source/Frontend/timed.c.o(.rodata .rdata);
         . = MAX(., 0x494);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.data);
-        . = MAX(., 0x4A0);
-        . = DEFINED(__align8_k_achieveFrameStep) ? ALIGN(8) : .;
-        Source/Menu/PlayerPreview/achieve.c.o(.rodata.k_achieveFrameStep .rdata.k_achieveFrameStep);
+        Source/Menu/PlayerPreview/achieve.c.o(.data);
         . = MAX(., 0x4A4);
-        . = DEFINED(__align8_k_AchieveEncodedBytes) ? ALIGN(8) : .;
-        Source/Menu/PlayerPreview/achieve.c.o(.rodata.k_AchieveEncodedBytes .rdata.k_AchieveEncodedBytes);
+        Source/Menu/PlayerPreview/achieve.c.o(.rodata .rdata);
         . = MAX(., 0x4A8);
         Source/Data/Overlays/Portal/constants.c.o(.rodata .rdata);
         . = MAX(., 0x4B0);
@@ -76562,7 +76552,6 @@ SECTIONS
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Screens/Pakinterfacescreen/pakinterface_beginscreenexit.c.o(.bss .sbss COMMON);
         Source/Frontend/timed.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Timed/FrontendUpdatetimedscreen/frontend_updatetimedscreen.c.o(.bss .sbss COMMON);
         Source/Menu/PlayerPreview/achieve.c.o(.bss .sbss COMMON);
         Source/Achieve/results.c.o(.bss .sbss COMMON);
         Source/Frontend/profilereset.c.o(.bss .sbss COMMON);

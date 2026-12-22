@@ -225,19 +225,6 @@ completion_reward_done:
     return 0;
 }
 
-
-#if defined(VERSION_DE)
-#define PREVIEW_NUMBER_FORMAT g_resultPreviewNumberFormatDe
-#elif defined(VERSION_US)
-#define PREVIEW_NUMBER_FORMAT g_resultPreviewNumberFormatUs
-#elif defined(VERSION_US_REV1)
-#define PREVIEW_NUMBER_FORMAT k_AchieveEncodedBytes
-#elif defined(VERSION_EU)
-#define PREVIEW_NUMBER_FORMAT g_resultPreviewNumberFormatEu
-#elif defined(VERSION_EU_X)
-#define PREVIEW_NUMBER_FORMAT g_resultPreviewNumberFormatEuX
-#endif
-
 /* Fill the selected player's preview statistics and optional rank badge. */
 void Achieve_UpdatePlayerPreviewStats(void) {
     MenuWidget *item, *lastItem;
@@ -265,12 +252,12 @@ void Achieve_UpdatePlayerPreviewStats(void) {
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (632 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 175;
-    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText, PREVIEW_NUMBER_FORMAT, record->kills);
+    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText, g_resultPreviewNumberFormat, record->kills);
     item->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->killsText;
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (633 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
     item->alpha = 175;
-    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText, PREVIEW_NUMBER_FORMAT, record->score + record->total);
+    XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText, g_resultPreviewNumberFormat, record->score + record->total);
     item->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->scoreText;
     item = Node_FindWidgetByResourceId(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->window, (634 + PREVIEW_ID_SHIFT));
     Widget_SetWidgetFlag08(item, 1);
@@ -287,9 +274,9 @@ void Achieve_UpdatePlayerPreviewStats(void) {
     item->alpha = 175;
     lastItem=item;
     switch (g_currentResultMode.kind) {
-    case 0: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, PREVIEW_NUMBER_FORMAT, record->other); break;
-    case 1: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, PREVIEW_NUMBER_FORMAT, record->selected); break;
-    default: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, PREVIEW_NUMBER_FORMAT, 0); break;
+    case 0: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->other); break;
+    case 1: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, record->selected); break;
+    default: XStdio_FormatBuffer(((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText, g_resultPreviewNumberFormat, 0); break;
     }
     lastItem->text = ((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->otherText;
     if (((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->badge != -1) {
@@ -299,8 +286,6 @@ void Achieve_UpdatePlayerPreviewStats(void) {
         item->value = g_resultAchievementBadgeImages[((union ModelPreviewScreen *)g_resultsModelPreviewScreen)->badge];
     }
 }
-
-#undef PREVIEW_NUMBER_FORMAT
 
 /* This function's literal pool (retained rodata): 0.3, 0.009, 3.0, -5.0, -100.0, -30.0. */
 /* Shows the selected preview row's model: sets its image widget, scales the model (0.3 for the listed models,

@@ -21,5 +21,4 @@ extern f32 g_resultPreviewDefaultAlpha;
 extern ResultsActorEventHandler g_resultsActorEventHandlers;
 extern struct SelectionMessageScreen *g_resultsModelPreviewScreen;
 extern f32 g_resultTimeToSeconds;
-extern char g_resultPreviewNumberFormatDe[];
 #endif

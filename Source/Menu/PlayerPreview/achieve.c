@@ -1,30 +1,17 @@
+#include "Menu/PlayerPreview/Achieve/achieve.h"
 
+/* The three releases with a separate tick conversion constant retain
+ * twelve bytes from other records immediately before it. */
 #if defined(VERSION_US)
-const unsigned char g_resultPreviewNumberFormatUs[3] = {
-    0x25, 0x64, 0x00,
-};
+char g_resultTimePrefix[12] = "RAX_VICTORY_";
+#elif defined(VERSION_DE)
+char g_resultTimePrefix[12] = "%d\0\0%d%%";
+#elif defined(VERSION_US_REV1)
+unsigned int g_resultTimePrefix[3] = { 1, 4, 16 };
 #endif
 
-#if defined(VERSION_EU_X)
-const unsigned char g_resultPreviewNumberFormatEuX[3] = {
-    0x25, 0x64, 0x00,
-};
+#if defined(VERSION_US) || defined(VERSION_DE) || defined(VERSION_US_REV1)
+float g_resultTimeToSeconds = 0.06666667f;
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-const float k_achieveFrameStep[1] = {
-    0.06666667f,
-};
-#endif
-
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
-const unsigned char k_AchieveEncodedBytes[3] = {
-    0x25, 0x64, 0x00,
-};
-#endif
-
-#if defined(VERSION_EU)
-const unsigned char g_resultPreviewNumberFormatEu[3] = {
-    0x25, 0x64, 0x00,
-};
-#endif
+const char g_resultPreviewNumberFormat[] = "%d";
