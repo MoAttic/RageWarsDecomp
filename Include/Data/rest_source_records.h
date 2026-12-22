@@ -1122,12 +1122,6 @@ typedef struct ConstantsEncodedWordsBlock21Layout {
     void * references[3];
 } ConstantsEncodedWordsBlock21Layout;
 
-typedef struct ConstantsEncodedWordsBlock7Layout {
-    s32 ids[2];
-    float constants[2];
-    void * references[3];
-} ConstantsEncodedWordsBlock7Layout;
-
 typedef struct ConstantsEncodedWordsBlock9Layout {
     s32 ids[2];
     float constants[2];
@@ -3250,25 +3244,6 @@ typedef struct DebugColorThicknessLabels {
     unsigned int thicknessTextPointer;
 } DebugColorThicknessLabels;
 extern DebugColorThicknessLabels g_debugColorThicknessLabels;
-
-/* One us-rev1 weapon slot presentation row (Source/Data/Frontend/G/constants.cpp). */
-struct WeaponSlotPresentationRow {
-    void *ammoCapacityPointers[7];
-    float viewOffset[3];
-    ConstantsEncodedWordsBlock7Layout stateBinding;
-    struct {
-        unsigned int text;
-        unsigned short ids[2];
-    } presentation;
-    unsigned short markers[2];
-    struct {
-        unsigned short limits[4];
-        unsigned int flags;
-    } trailer;
-    unsigned int padding;
-};
-
-extern struct WeaponSlotPresentationRow g_weaponSlotPresentationRows[8];
 
 #endif
 

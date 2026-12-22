@@ -66691,81 +66691,22 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US_REV1)
-    .weapon_secondary_presentation_label 0x800CFCEC : AT(0xD08EC) SUBALIGN(1)
+    .weapon_definitions 0x800CFCEC : AT(0xD08EC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_weaponSecondaryPresentationLabel) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/weapon_secondary_presentation_label.c.o(.data.g_weaponSecondaryPresentationLabel);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_weaponSecondaryPresentationLabelRecord) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/weapon_secondary_presentation_label.c.o(.data.g_weaponSecondaryPresentationLabelRecord);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_weaponAmmoEmptyLinkRecord) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/weapon_secondary_presentation_label.c.o(.data.g_weaponAmmoEmptyLinkRecord);
+        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponDefinitions);
     }
-    .weapon_secondary_presentation_label.bss (NOLOAD) :
+    ASSERT(SIZEOF(.weapon_definitions) == 22 * 96, "weapon definition table size")
+    .game_data_D112C 0x800D052C : AT(0xD112C) SUBALIGN(1)
     {
-        Source/Data/Overlays/Weapon/weapon_secondary_presentation_label.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .game_data_D0924 0x800CFD24 : AT(0xD0924) SUBALIGN(1)
-    {
-        Leftover/Data/Overlays/Six/Linktables/g_linktablesencodedwordsblock_usrev1_d0924.c.o(.data);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_k_weaponEaseSpinActionStateRecord) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/linktables.c.o(.data.k_weaponEaseSpinActionStateRecord);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_weaponPrimaryPresentationLabel) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/linktables.c.o(.data.g_weaponPrimaryPresentationLabel);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_weaponPrimaryPresentationLabelRecord) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/linktables.c.o(.data.g_weaponPrimaryPresentationLabelRecord);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_weaponAmmoPairedLinkRecord) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weapon/linktables.c.o(.data.g_weaponAmmoPairedLinkRecord);
-        . = MAX(., 0x60);
-        Source/Data/Overlays/Weaponslot/weapon_slot_records.c.o(.data);
-    }
-    .game_data_D0924.bss (NOLOAD) :
-    {
-        Leftover/Data/Overlays/Six/Linktables/g_linktablesencodedwordsblock_usrev1_d0924.c.o(.bss .sbss COMMON);
-        Source/Data/Overlays/Weapon/linktables.c.o(.bss .sbss COMMON);
-        Source/Data/Overlays/Weaponslot/weapon_slot_records.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .weapon_slot_presentation_rows 0x800D0068 : AT(0xD0C68) SUBALIGN(1)
-    {
-        Source/Data/Frontend/G/weapon_slot_presentation_rows.c.o(.data);
-    }
-    .weapon_slot_presentation_rows.bss (NOLOAD) :
-    {
-        Source/Data/Frontend/G/weapon_slot_presentation_rows.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_US_REV1)
-    .game_data_D0F68 0x800D0368 : AT(0xD0F68) SUBALIGN(1)
-    {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_weaponAmmoRequirementPairPointers) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponAmmoRequirementPairPointers);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_weaponSlotBlock) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponSlotBlock);
-        . = MAX(., 0x1A8);
-        . = DEFINED(__align8_g_weaponaiInitializeSwitchAndRequestIdleData) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponaiInitializeSwitchAndRequestIdleData);
-        . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_weaponResourceDirectory) ? ALIGN(8) : .;
-        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponResourceDirectory);
-        . = MAX(., 0x21C);
+        . = DEFINED(__align8_g_weaponInfoByType) ? ALIGN(8) : .;
+        Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponInfoByType);
+        . = MAX(., 0x58);
         . = DEFINED(__align8_g_weaponAmmoClassIconAndCameraModeRecord) ? ALIGN(8) : .;
         Source/Data/Overlays/Weaponslot/constants.c.o(.data.g_weaponAmmoClassIconAndCameraModeRecord);
-        . = MAX(., 0x260);
+        . = MAX(., 0x9C);
         . = DEFINED(__align8_g_weaponSlotXOffsetVector) ? ALIGN(8) : .;
         Source/Data/Overlays/Weaponslot/constants.c.o(.rodata.g_weaponSlotXOffsetVector .rdata.g_weaponSlotXOffsetVector);
-        . = MAX(., 0x270);
+        . = MAX(., 0xAC);
         . = DEFINED(__align8_g_debugMemoryPrefix) ? ALIGN(8) : .;
         Source/Engine/Virtual/vhandler.c.o(.data.g_debugMemoryPrefix);
         . = DEFINED(__align8_g_libsnDefaultMemoryRanges) ? ALIGN(8) : .;
@@ -66774,17 +66715,17 @@ SECTIONS
         Source/Engine/Virtual/vhandler.c.o(.data.g_pagerLastMappedSlot);
         . = DEFINED(__align8_g_pagerSlotFill) ? ALIGN(8) : .;
         Source/Engine/Virtual/vhandler.c.o(.data.g_pagerSlotFill);
-        . = MAX(., 0x2D8);
+        . = MAX(., 0x114);
         . = DEFINED(__align8_g_collisionSegmentBoxLeadingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxLeadingTolerance .rdata.g_collisionSegmentBoxLeadingTolerance);
-        . = MAX(., 0x2DC);
+        . = MAX(., 0x118);
         . = DEFINED(__align8_g_collisionSegmentBoxTrailingTolerance) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.g_collisionSegmentBoxTrailingTolerance .rdata.g_collisionSegmentBoxTrailingTolerance);
-        . = MAX(., 0x2E0);
+        . = MAX(., 0x11C);
         . = DEFINED(__align8_k_CcollisionTestsegmentpolygon) ? ALIGN(8) : .;
         Source/Engine/Unicol/collide.c.o(.rodata.k_CcollisionTestsegmentpolygon .rdata.k_CcollisionTestsegmentpolygon);
     }
-    .game_data_D0F68.bss (NOLOAD) :
+    .game_data_D112C.bss (NOLOAD) :
     {
         Source/Data/Overlays/Weaponslot/constants.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);

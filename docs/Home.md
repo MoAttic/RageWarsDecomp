@@ -261,7 +261,7 @@
 - Data
   - [g_unlockgatedlistscreen](Include/Data/g_unlockgatedlistscreen.md): 1 type, 0 functions
   - [initialized_runtime_buffers](Include/Data/initialized_runtime_buffers.md): 2 types, 0 functions
-  - [rest_source_records](Include/Data/rest_source_records.md): 183 types, 0 functions
+  - [rest_source_records](Include/Data/rest_source_records.md): 181 types, 0 functions
   - [rom_callback_word](Include/Data/rom_callback_word.md): 1 type, 0 functions
   - [sn_link_records](Include/Data/sn_link_records.md): 12 types, 0 functions
   - [totals_panels](Include/Data/totals_panels.md): 5 types, 0 functions
@@ -269,9 +269,6 @@
     - [character_preview](Include/Data/CharacterPreview/character_preview.md): 1 type, 0 functions
   - Decode
     - [decode](Include/Data/Decode/decode.md): 3 types, 0 functions
-  - Overlays
-    - Weaponslot
-      - [weapon_slot_block](Include/Data/Overlays/Weaponslot/weapon_slot_block.md): 8 types, 0 functions
   - Ui
     - [event_handler_record](Include/Data/Ui/event_handler_record.md): 1 type, 0 functions
     - [numeric_widget_event_table](Include/Data/Ui/numeric_widget_event_table.md): 1 type, 0 functions
@@ -525,6 +522,8 @@
       - [linktables](Source/Data/Overlays/Actor/linktables.md): 1 type, 0 functions
     - Controller
       - [resources](Source/Data/Overlays/Controller/resources.md): 1 type, 0 functions
+    - Weaponslot
+      - [constants](Source/Data/Overlays/Weaponslot/constants.md): 1 type, 0 functions
 - Engine
   - [actor_state_bits](Source/Engine/actor_state_bits.md): 0 types, 2 functions
   - [animpool](Source/Engine/animpool.md): 0 types, 13 functions
