@@ -516,7 +516,7 @@ s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerE
             node = (Shared_Item *)Node_FindWidgetByResourceId((void*)g_pakProfileScreenState->players[playerIndex].menu, 755);
 #endif
             for (j = 0; node->flags & 0x10; j++) {
-                g_pakProfileScreenState->players[playerIndex].records[slot].name[j] = ((u8 *)node->label->text)[0];
+                g_pakProfileScreenState->players[playerIndex].records[slot].name[j] = *(const u8 *)node->label->text;
                 if (node->next == 0) {
                     break;
                 }

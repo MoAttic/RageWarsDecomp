@@ -696,7 +696,7 @@ void PAKInterface_UpdateGroups(s32 anTicks) {
             PAK_ASSERT(4200, pObject != 0, s_pakAssertListObject);
             PAK_ASSERT(4202, pObject->m_pItem->m_WidgetType == 4, s_pakAssertListObjectType);
             pItem = (PAKListTextItem *)pObject->m_pItem;
-            PAK_ASSERT(4206, ((const u8 *)pItem->m_pText)[0] != 0, s_pakAssertTextString);
+            PAK_ASSERT(4206, *(const u8 *)pItem->m_pText != 0, s_pakAssertTextString);
             pObject->m_Alpha = (u8)(cosf((f32)i + (f32)g_pakInterfaceScreen->m_UserBusy[i] / 300.0f) * 100.0f + 150.0f);
             switch (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB48) {
             case 0:

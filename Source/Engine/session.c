@@ -910,7 +910,7 @@ void SetN64_InitFrameRing(RenderState *state) {
     Frame *view;
     osCreateMesgQueue(&g_gameSchedulerMessageQueue, (s32)g_gameSchedulerMessages, 4096);
     XPlus_FillMemory((char *)g_schedulerThreadStack, 7, 0x2000);
-    Sched_InitializeSchedulerThread((void *)&g_systemScheduler, (s32)((char *)g_schedulerThreadStack + 0x2000), g_schedulerThreadPriority, 0, 1);
+    Sched_InitializeSchedulerThread((void *)&g_systemScheduler, (s32)&g_schedulerThreadStack[0x2000 / sizeof(u64)], g_schedulerThreadPriority, 0, 1);
     osScAddClient(&g_systemScheduler, &g_gameSchedulerClient, &g_gameSchedulerMessageQueue);
     state->handle = -1;
     SetN64_BeginSessionFadeIn(state);
@@ -1520,7 +1520,7 @@ void SetN64_StartSessionThreads(void) {
 
 void SetN64_StartBootstrapThread(s32 *session) {
     XPlus_FillMemory((s32)g_bootstrapThreadStack, 0, 128);
-    osCreateThread((s32)g_bootstrapThread, 0, addrLow_SetN64_RunBootstrapThread, 0, (s32)((char *)g_bootstrapThreadStack + 0x80), g_bootstrapThreadPriority);
+    osCreateThread((s32)g_bootstrapThread, 0, addrLow_SetN64_RunBootstrapThread, 0, (s32)&g_bootstrapThreadStack[0x80 / sizeof(u64)], g_bootstrapThreadPriority);
     osStartThread(g_bootstrapThread);
 }
 

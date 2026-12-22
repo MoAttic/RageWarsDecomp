@@ -467,7 +467,7 @@ struct {
     },
     "janes cheat activated\000\000\000",
     {
-        (unsigned int)&g_encodedCheatCode[0x24], 0xD0543EBB, (unsigned int)g_playerViewRenderContextPlayerNamesDe, (unsigned int)((char *)g_profileAchievementProgressRows + 0x89), (unsigned int)((char *)g_profileAchievementProgressRows + 0x11F), (unsigned int)((char *)g_profileAchievementProgressRows + 0x1B5),
+        (unsigned int)&g_encodedCheatCode[0x24], 0xD0543EBB, (unsigned int)g_playerViewRenderContextPlayerNamesDe, (unsigned int)&g_profileAchievementProgressRows[0][0x89], (unsigned int)&g_profileAchievementProgressRows[1][0x89], (unsigned int)&g_profileAchievementProgressRows[2][0x89],
     },
 };
 #endif

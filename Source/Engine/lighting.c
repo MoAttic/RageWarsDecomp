@@ -735,7 +735,7 @@ s32 Lighting_BuildLitModel(s32 modelResource, void *lightResource, Bounds *bound
             return 0;
         }
         ((s32 *)allocation->data)[0] = 0;
-        copiedModel = (Vertices38 *)((u8 *)allocation->data + 8);
+        copiedModel = (Vertices38 *)&((s32 *)allocation->data)[2];
         Libc_CopyBytes(copiedModel, model, modelBytes);
     }
     table = SetN64_GetPackSection((void *)modelResource, 1);

@@ -435,7 +435,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
             if (g_currentStagePreset != 0 && (unsigned)(descriptor->kind - 3380) < 4) {
                 switch (descriptor->model) {
                 case 3371:
-                    if (((u8 *)g_currentStagePreset)[1] == 0) {
+                    if (g_currentStagePreset->reservedAfterRecorded[0] == 0) {
                         descriptor->flags |= 4;
                     } else {
                         descriptor->flags &= ~4;
@@ -444,7 +444,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
                 case 3372:
                 case 3373:
                 case 3374:
-                    if (((u8 *)g_currentStagePreset)[((SceneSwitchDescriptor *)object->definition)->model - 3370] == 0) {
+                    if (g_currentStagePreset->reservedAfterRecorded[((SceneSwitchDescriptor *)object->definition)->model - 3371] == 0) {
                         ((SceneSwitchDescriptor *)object->definition)->flags |= 4;
                         break;
                     }
@@ -1164,7 +1164,7 @@ void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
     CROMSimpleInstance *simpleRecords;
     LightVolumeRecord *volumeRecords;
     SceneLightVolume *volumes;
-    void *objects;
+    RecordSet *objects;
 
     if (Ppdecom_UnpackResource(handle, 1) != 0) {
         source = **handle;
@@ -1198,7 +1198,7 @@ void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
             statics = (PlacedPropRecord *)(staticSet + 1);
             props = (ObjA *)(dst + 8);
             base = (char *)blocks;
-            segments = (char *)objects + 8;
+            segments = (char *)(objects + 1);
             for (i = 0; i < efficientCount; i++) {
                 Statinst_InitializePlacedProp(&props[i], &efficient[i],
                                  SetN64_GetDirectoryEntry(world->indexedDirectory, world->indexedBank, efficient[i].id),

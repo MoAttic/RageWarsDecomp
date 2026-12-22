@@ -6010,17 +6010,17 @@ void Playerai_RespawnFragTagPlayer(void *player) {
     case 0:
         SoundElement_PlaySoundAtPosition(6305,
                       ((Player *)player)->pos,
-                      (s32)((char *)player + 8), -1);
+                      (s32)&((Player *)player)->pos, -1);
         break;
     case 1:
         SoundElement_PlaySoundAtPosition(6505,
                       ((Player *)player)->pos,
-                      (s32)((char *)player + 8), -1);
+                      (s32)&((Player *)player)->pos, -1);
         break;
     case 2:
         SoundElement_PlaySoundAtPosition(6405,
                       ((Player *)player)->pos,
-                      (s32)((char *)player + 8), -1);
+                      (s32)&((Player *)player)->pos, -1);
         break;
     }
     TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);

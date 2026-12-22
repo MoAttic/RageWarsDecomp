@@ -246,7 +246,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
  * zeroes the two score fields and the panel, and copies the following camera's orientation. */
 void Player_InitActorHudState(SharedPlayer *actor) {
     char *widget;
-    char *hud;
+    PlayerHudEffect *hud;
     s32 enabled;
     struct Shared_Game *settings = &g_gameSettings;
     if (settings->local != 0) {
@@ -256,27 +256,27 @@ void Player_InitActorHudState(SharedPlayer *actor) {
             Achieve_ApplyProfileWeaponUnlocks(actor);
         }
     }
-    hud = (char *)&actor->views5E8.view878_158.effect;
-    (*(s32 *)((char *)hud + 180)) = 0;
-    (*(s32 *)((char *)hud + 8)) = 0;
-    (*(s32 *)((char *)hud + 184)) = 0;
-    (*(s32 *)((char *)hud + 4)) = -1;
-    (*(s32 *)((char *)actor + 2168)) = -1;
-    (*(s32 *)((char *)hud + 168)) = 0;
-    (*(s32 *)((char *)hud + 156)) = 0;
-    (*(s32 *)((char *)hud + 164)) = 0;
-    (*(f32 *)((char *)hud + 172)) = 437.5f;
-    (*(f32 *)((char *)hud + 176)) = (-675.0f);
-    (*(f32 *)((char *)hud + 144)) = 0.25f;
-    (*(f32 *)((char *)hud + 148)) = 0.1875f;
-    (*(f32 *)((char *)hud + 152)) = 0.25f;
-    (*(f32 *)((char *)hud + 160)) = 1.5707965f;
-    (*(s32 *)((char *)actor + 4528)) = 0;
-    Control_SetProfileMode((void *)(*(s32 *)((char *)actor + 1688)), 1);
-    (*(s32 *)((char *)actor + 1656)) = 0;
-    (*(s32 *)((char *)actor + 1660)) = 0;
-    (*(s32 *)((char *)actor + 1664)) = 0;
-    (*(s32 *)((char *)actor + 1668)) = 0;
+    hud = &((Player *)actor)->hud;
+    hud->flags = 0;
+    hud->state = 0;
+    hud->count = 0;
+    hud->owner = -1;
+    ((Player *)actor)->hud.slot = -1;
+    hud->mode = 0;
+    hud->frame = 0;
+    hud->phase = 0;
+    hud->positionX = 437.5f;
+    hud->positionY = (-675.0f);
+    hud->scaleX = 0.25f;
+    hud->scaleY = 0.1875f;
+    hud->scaleZ = 0.25f;
+    hud->angle = 1.5707965f;
+    ((Player *)actor)->deathCount = 0;
+    Control_SetProfileMode(((Player *)actor)->weaponAnimation, 1);
+    ((Player *)actor)->rangeTimer = 0;
+    ((Player *)actor)->rangeNodes[0] = 0;
+    ((Player *)actor)->rangeNodes[1] = 0;
+    ((Player *)actor)->rangeNodes[2] = 0;
     widget = (char *)&((Player *)actor)->hudMovers[0];
     OnScreen_InitMover(widget, 120, 96);
     OnScreen_StartMoverScript(widget, g_hudStatusWidgetLeftMoverScript);
@@ -299,7 +299,7 @@ void Player_InitActorHudState(SharedPlayer *actor) {
     OnScreen_InitMover(widget, -82, 16);
     OnScreen_StartMoverScript(widget, g_hudScoreInitialMoverScript);
     widget = (char *)&((Player *)actor)->hudMovers[10];
-    (*(f32 *)((char *)actor + 4220)) = 255.0f;
+    ((Player *)actor)->hudMovers[9].alpha = 255.0f;
     OnScreen_InitMover(widget, -82, 68);
     OnScreen_StartMoverScript(widget, g_hudCountInitialMoverScript);
     widget = (char *)&((Player *)actor)->hudMovers[11];
@@ -308,11 +308,11 @@ void Player_InitActorHudState(SharedPlayer *actor) {
     OnScreen_InitMover((char *)&((Player *)actor)->hudMovers[7], 24, (s16)((u16)g_hudReferenceViewportHeight + 96));
     OnScreen_InitMover((char *)&((Player *)actor)->hudMovers[8], 24, (s16)((u16)g_hudReferenceViewportHeight + 96));
     OnScreen_InitMover((char *)&((Player *)actor)->hudMovers[12], 100, 100);
-    (*(s32 *)((char *)actor + 4548)) = 0;
-    (*(s32 *)((char *)actor + 1980)) = 0;
-    (*(s32 *)((char *)actor + 4404)) = (*(s32 *)((char *)actor + 1508));
-    if ((*(void * *)((char *)actor + 1500)) != 0) {
-        *(CQuatern *)(&((Player *)actor)->cameraOrientation) = *(CQuatern *)(&((GameplayCamera *)(*(void * *)((char *)actor + 1500)))->orientation);
+    ((Player *)actor)->killCount = 0;
+    ((Player *)actor)->cinemaTimer = 0;
+    ((Player *)actor)->hudMovers[12].fill = ((Player *)actor)->health;
+    if (((Player *)actor)->camera != 0) {
+        ((Player *)actor)->cameraOrientation = ((Player *)actor)->camera->orientation;
     }
     Playerai_InitializeMovementAndAim(actor);
     enabled = 0;
