@@ -126,6 +126,11 @@ struct Shared_Voice {
 
 /* Each version links the start of the word table. The sound occupies the low half. */
 extern const s32 k_Ovldat6EncodedWords[];
+/**
+ * Reads the sound value of a word table entry: the low half of the encoded word, sign extended.
+ * @param index Entry index in the word table.
+ * @return The sound value of the entry.
+ */
 static inline s32 strideSound(s32 index) {
     return (s16)k_Ovldat6EncodedWords[index];
 }

@@ -14,6 +14,13 @@ extern void *__builtin_next_arg();
 #else
 #define STDARG_INLINE inline
 #endif
+/**
+ * Takes the next variadic argument slot: aligns the cursor, advances it past the argument rounded to 4 bytes and returns the slot.
+ * @param ap Argument cursor to advance.
+ * @param size Size of the argument in bytes.
+ * @param alignment Alignment of the argument in bytes.
+ * @return Pointer to the argument slot.
+ */
 static STDARG_INLINE char *StdargTake(va_list *ap, unsigned int size,
                                                      unsigned int alignment)
 {
@@ -46,6 +53,14 @@ typedef char StdargTargetLayout[
 /* The native compiler tags saved FP argument cursors. */
 #define STDARG_ALIGN(type) __builtin_alignof(*(type *)0)
 #define STDARG_FP(type) (__builtin_classof(*(type *)0) == 1)
+/**
+ * Takes the next variadic argument slot of the native compiler layout, including the saved floating point cursor cases, and advances the cursor.
+ * @param ap Argument cursor to advance.
+ * @param size Size of the argument in bytes.
+ * @param alignment Alignment of the argument in bytes.
+ * @param floating Nonzero when the argument is floating point.
+ * @return Pointer to the argument slot.
+ */
 static char *StdargTake(va_list *ap, unsigned int size,
                                  unsigned int alignment, int floating)
 {

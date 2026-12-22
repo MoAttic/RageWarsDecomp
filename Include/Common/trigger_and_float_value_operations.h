@@ -10,6 +10,11 @@ struct Trigger;
 #if defined(VERSION_EU)
 #else
 #endif
+/**
+ * Expands a float stored as a high word menu value.
+ * @param id Menu value id to expand.
+ * @return The expanded float.
+ */
 static inline f32 recordValue(s32 id) {
 #if defined(VERSION_EU)
     return Menu_ExpandFloatHighWord(id);

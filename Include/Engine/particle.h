@@ -120,11 +120,10 @@ typedef union ParticleActionPair {
 #define PARTICLE_DEPTH_RAMP_LENGTH (PARTICLE_DEPTH_RAMP_END - PARTICLE_DEPTH_RAMP_START)
 
 /**
- * Returns the size scale of a particle seen through a camera. A descriptor with
- * flag 4 scales with distance, ramping from its near scale to its far scale
- * between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1),
- * then the result is corrected for the camera's vertical field of view against
- * the 47.5 degree default.
+ * Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales
+ * with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others
+ * use 1), then the result is corrected for the camera's vertical field of view against the
+ * 47.5 degree default.
  *
  * @note Retail dead code: the second farness assignment is never read, and the
  *       release build deletes it.

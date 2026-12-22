@@ -16,6 +16,11 @@ struct Shared_WidgetIdE { u8 pad0[0xE]; u16 id; };
 
 
 
+/**
+ * Looks up the draw handler registered for a widget id among the 64 screen manager handler entries.
+ * @param id Widget id to find.
+ * @return The draw handler, or 0 when no entry has the id.
+ */
 static inline WidgetCallback Menu_FindKindDrawHandler(s32 id) {
     struct MenuHandlerEntry *h = g_screenManager->handlers;
     s32 i;

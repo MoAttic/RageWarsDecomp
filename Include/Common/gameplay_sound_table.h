@@ -16,6 +16,11 @@ extern f32 k_gameplaySoundWeight_de, k_triggerSoundWeight_de;
 #else
 #define gameplaySoundValue(index) (*g_gameplaySoundTable[index].sound)
 #endif
+/**
+ * Returns the hook value of a gameplay sound entry, from the message table in the PAL builds and the sound table elsewhere.
+ * @param index Sound entry index.
+ * @return The hook value of the entry.
+ */
 static inline s32 gameplaySoundHook(s32 index) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_gameplayEventMessageTable[index].hook;
@@ -23,6 +28,10 @@ static inline s32 gameplaySoundHook(s32 index) {
     return g_gameplaySoundTable[index].hook;
 #endif
 }
+/**
+ * Returns the gameplay sound weight, a table value in the PAL builds and a fixed constant elsewhere.
+ * @return The gameplay sound weight.
+ */
 static inline f32 gameplaySoundWeight(void) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_gameplaySoundTable;
@@ -30,6 +39,10 @@ static inline f32 gameplaySoundWeight(void) {
     return k_gameplaySoundWeight_de;
 #endif
 }
+/**
+ * Returns the trigger sound weight, a PAL table value or the fixed constant of the other builds.
+ * @return The trigger sound weight.
+ */
 static inline f32 triggerSoundWeight(void) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_triggerSoundWeightEu;

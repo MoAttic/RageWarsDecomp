@@ -20,6 +20,10 @@ extern struct ResourceBank g_scenarioResultRowWidgetIds[];
 
 typedef struct { s32 selection; s32 trigger; } MenuTransitionSignal;
 
+/**
+ * Returns the image word of the cooperative talisman acquired item text, localized by language in the PAL builds.
+ * @return The image word.
+ */
 static inline s32 previewModelImage(void) {
 #if defined(VERSION_EU)
 return (s32)g_acquiredItemTextsEu[ACQUIRED_TEXT_COOPERATIVE_TALISMAN][g_languageIndex];
@@ -33,14 +37,40 @@ return (s32)g_acquiredItemTexts[ACQUIRED_TEXT_COOPERATIVE_TALISMAN];
 /* PAL resources provide a string per selected language. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern const char g_resultsNumberFormat[], g_resultsPercentFormat[];
+/**
+ * Returns the format string for a result number.
+ * @return The format string.
+ */
 static inline const char *resultsNumberFormat(void) { return g_resultsNumberFormat; }
+/**
+ * Returns the format string for a result percentage.
+ * @return The format string.
+ */
 static inline const char *resultsPercentFormat(void) { return g_resultsPercentFormat; }
+/**
+ * Returns the rank text of a result row.
+ * @param rank Rank index.
+ * @return The rank text, per language in the PAL builds.
+ */
 static inline char *resultsRankText(s32 rank) { return g_resultsRankTexts[rank][g_languageIndex]; }
 #else
 extern const unsigned char g_resultRowIntFormat[];
 extern const char g_resultRowPercentFormat[];
+/**
+ * Returns the format string for a result number.
+ * @return The format string.
+ */
 static inline const char *resultsNumberFormat(void) { return g_resultRowIntFormat; }
+/**
+ * Returns the format string for a result percentage.
+ * @return The format string.
+ */
 static inline const char *resultsPercentFormat(void) { return g_resultRowPercentFormat; }
+/**
+ * Returns the rank text of a result row.
+ * @param rank Rank index.
+ * @return The rank text, per language in the PAL builds.
+ */
 static inline char *resultsRankText(s32 rank) { return g_resultsRankTexts[rank][0]; }
 #endif
 

@@ -6,7 +6,10 @@ struct Shared_Game;
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/shared_gameslot.h"
-/* The game settings record. */
+/**
+ * Returns the game settings record.
+ * @return Pointer to the global game settings.
+ */
 static inline struct Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }

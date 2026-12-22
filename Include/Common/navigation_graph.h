@@ -60,20 +60,44 @@ typedef struct CNavData_t {
     s32 m_nGoalList[64]; /* 0x38 */
 } CNavData;
 
-/* Resource tables store records with a runtime stride. */
+/**
+ * Returns a record of a navigation buffer: the data base plus the index times the runtime stride.
+ * @param table Navigation buffer that holds the records.
+ * @param index Record index.
+ * @return Pointer to the record.
+ */
 static __inline__ void *navigationRecord(struct NavigationBuffer *table, s32 index) { return table->data + index * table->stride; }
-/* The point's flags and object id read as the one ROM attribute word (tests that span both halves). */
+/**
+ * Reads the flags and object id of a point as one 32 bit attribute word.
+ * @param point Navigation point to read.
+ * @return The packed attribute word.
+ */
 static __inline__ u32 navigation_attributes(const struct NavigationPoint *point) {
     u32 value;
     __builtin_memcpy(&value, &point->position + 1, sizeof(value));
     return value;
 }
+/**
+ * Reads the flags of a navigation point.
+ * @param point Navigation point to read.
+ * @return The flag bits of the point.
+ */
 static __inline__ u16 navigation_point_flags(const struct NavigationPoint *point) {
     return point->flags;
 }
+/**
+ * Reads the object id of a navigation point.
+ * @param point Navigation point to read.
+ * @return The object id of the point.
+ */
 static __inline__ u16 navigation_point_object_id(const struct NavigationPoint *point) {
     return point->objectId;
 }
+/**
+ * Clears the given flag bits of a navigation point.
+ * @param point Navigation point to change.
+ * @param flags Flag bits to clear.
+ */
 static __inline__ void navigation_point_clear_flags(struct NavigationPoint *point, u16 flags) {
     point->flags = (u16)(point->flags & ~flags);
 }

@@ -6,17 +6,10 @@
 #include "Engine/Audio/RAXPlayer.h"
 struct AudioSoundPlayerOwnerView;
 struct SlotCC;
-/* Finds and releases the first occupied nonlocal sound slot with matching value, identifier and flag 0x40, returning its index or -1. */
-
-
-
-
-
-
-
-
-
-
+/**
+ * Releases a sound slot: marks it active and clears its flag, then when its key differs from the owner's key stops the owner's sound for that slot's sample and marks the slot state -1.
+ * @param slot Sound slot to release.
+ */
 static __inline__ void release(struct SlotCC *slot) {
     struct AudioSoundPlayerOwnerView *owner = slot->owner;
     void *sound;

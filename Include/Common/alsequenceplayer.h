@@ -19,6 +19,10 @@ extern void Seqplayer_HandleSequenceMidiEvent(ALSeqPlayer *, ALEvent *);        
 /* alEvtqPostEvent */
                 /* __assert */
 
+/**
+ * Posts the next sequence reference event of a sequence player: reads the next delta, wraps the sequence back to the loop start when the loop end is reached, and queues the event delayed by delta ticks scaled by microseconds per tick.
+ * @param seqp Sequence player to advance.
+ */
 static inline void postNextSeqEvent(ALSeqPlayer *seqp)
 {
     ALEvent evt;

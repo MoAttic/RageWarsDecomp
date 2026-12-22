@@ -8,17 +8,59 @@ struct Shared_Game;
 extern struct ResultsHeadingCharacter g_resultCharacterHeadingTranslations[];
 extern char *g_resultCharacterUnlockTranslations[], *g_resultPreviouslyCompletedTranslations[], *g_resultCampaignCompleteTranslations[], *g_resultTrialsCompleteTranslations[];
 extern char *g_resultUnavailableTranslations[], *g_resultTeamHeadingTranslations[], *g_resultModeHeadingTranslations[], *g_resultTrialModeTranslations[], *g_resultChallengeModeTranslations[];
+/**
+ * Returns the unavailable text of the results screen for the language of the game settings.
+ * @param game Game settings record whose language picks the text.
+ * @return The unavailable text.
+ */
 static inline char *resultsUnavailable(struct Shared_Game *game) { return g_resultUnavailableTranslations[game->language]; }
+/**
+ * Returns the team heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsFirstHeading(void) { return g_resultTeamHeadingTranslations[g_languageIndex]; }
+/**
+ * Returns the mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsSecondHeading(void) { return g_resultModeHeadingTranslations[g_languageIndex]; }
+/**
+ * Returns the trial mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsThirdHeading(void) { return g_resultTrialModeTranslations[g_languageIndex]; }
+/**
+ * Returns the challenge mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsFourthHeading(void) { return g_resultChallengeModeTranslations[g_languageIndex]; }
 #else
 extern char *g_resultUnavailableText, *g_resultTeamHeadingText, *g_resultModeHeadingText, *g_resultTrialModeText, *g_resultChallengeModeText;
+/**
+ * Returns the single unavailable text of the results screen.
+ * @param game Game settings record, unused here.
+ * @return The unavailable text.
+ */
 static inline char *resultsUnavailable(struct Shared_Game *game) { return g_resultUnavailableText; }
+/**
+ * Returns the team heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsFirstHeading(void) { return g_resultTeamHeadingText; }
+/**
+ * Returns the mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsSecondHeading(void) { return g_resultModeHeadingText; }
+/**
+ * Returns the trial mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsThirdHeading(void) { return g_resultTrialModeText; }
+/**
+ * Returns the challenge mode heading text of the results screen.
+ * @return The heading text.
+ */
 static inline char *resultsFourthHeading(void) { return g_resultChallengeModeText; }
 #endif
 #if defined(VERSION_DE)

@@ -32,6 +32,14 @@ extern void Graphu64_AddVec3(CVector3 *,CVector3 *,CVector3 *);
 extern void Graphu64_SubtractVectors(CVector3 *,CVector3 *,CVector3 *);
 extern void Graphu64_ScaleVector(void *scaledVector, void *inputVector, f32 scaleFactor);
 
+/**
+ * Finds a position beside a target actor: offsets from the target along the direction away from the reference actor by both actor radii plus the approach margin, then copies the model position at that point.
+ * @param actor Actor that approaches.
+ * @param target Actor being approached.
+ * @param referenceActor Actor that defines the approach direction, or null for a zero direction.
+ * @param posp Receives the resulting position.
+ * @param roomp Receives the room of the resulting position.
+ */
 static inline void approach(struct LevelActor *actor,struct LevelActor *target,struct LevelActor *referenceActor,CVector3 *posp,s32 *roomp) {
  CVector3 delta,offset; f32 targetRadius;
         if (referenceActor != 0) {

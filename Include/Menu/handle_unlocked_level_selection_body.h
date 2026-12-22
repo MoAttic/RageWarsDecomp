@@ -13,6 +13,12 @@ extern void SetN64_SelectSpawnAndStartSession(struct GameSession *menu, s32 targ
 
 
 
+/**
+ * Steps through the 11 levels from a level by step with wraparound and returns the first one unlocked in the game settings.
+ * @param level Level index to start from.
+ * @param step Direction, 1 or -1.
+ * @return The unlocked level index, or -1 when none is unlocked.
+ */
 static inline s32 findUnlocked(s32 level, s32 step) {
     s32 i;
 
@@ -30,6 +36,12 @@ static inline s32 findUnlocked(s32 level, s32 step) {
     return -1;
 }
 
+/**
+ * Handles the unlocked level selection screen: on the A button starts the selected level or the final stage and returns 1, on left or right moves the selection to the neighbouring unlocked level.
+ * @param levelId Level id of the screen, unused.
+ * @param pad Menu input state that carries the buttons.
+ * @return 1 when a session was started, else 0.
+ */
 s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *pad) {
     s32 target;
     struct Shared_Game *rules;

@@ -12,6 +12,10 @@ extern struct JoinNameEntry g_joinPlayerNamesLocalized[];
 extern struct JoinNameEntry g_joinPlayerNamesDefault[];
 extern char g_playerNamesSymbiontToClaw[];
 #endif
+/**
+ * Returns the name text of join slot 15, localized by language in the PAL builds.
+ * @return The name text.
+ */
 static inline u8 *joinName15(void) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_characterNamesLocalized[g_languageIndex];
@@ -19,6 +23,10 @@ static inline u8 *joinName15(void) {
     return *(u8 **)g_characterNames;
 #endif
 }
+/**
+ * Returns the name text of join slot 16, localized by language in the PAL builds.
+ * @return The name text.
+ */
 static inline u8 *joinName16(void) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_slotRankNamePointers_Symbiont[g_languageIndex];
@@ -26,6 +34,11 @@ static inline u8 *joinName16(void) {
     return *(u8 **)g_playerNamesSymbiontToClaw;
 #endif
 }
+/**
+ * Returns the name of a join team entry, picked by language in the PAL builds.
+ * @param index Join team entry index.
+ * @return The team name text.
+ */
 static inline u8 *joinTeamName(s32 index) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     return g_joinPlayerNamesLocalized[index].names[g_languageIndex];

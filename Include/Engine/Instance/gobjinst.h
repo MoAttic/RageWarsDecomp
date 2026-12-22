@@ -148,12 +148,20 @@ typedef struct LitModelResourceHeader {
     s32 vertexColorOffset;
 } LitModelResourceHeader;
 
-/* The model object of a layout-1 lit-model resource. */
+/**
+ * Returns the model object of a layout 1 lit model resource.
+ * @param header Lit model resource header.
+ * @return Pointer to the model object.
+ */
 static inline char *LitModel_Object(struct LitModelResourceHeader *header) {
     return (char *)header + header->objectOffset;
 }
 
-/* The vertex colour block of a layout-1 lit-model resource. */
+/**
+ * Returns the vertex colour block of a layout 1 lit model resource.
+ * @param header Lit model resource header.
+ * @return Pointer to the vertex colour block.
+ */
 static inline char *LitModel_VertexColors(struct LitModelResourceHeader *header) {
     return (char *)header + header->vertexColorOffset;
 }

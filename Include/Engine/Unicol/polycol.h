@@ -51,19 +51,35 @@ extern void PolyCol_TraceMeshTriangle(struct ContextB0 *, struct CollisionVertex
 /* Clip bits compare IEEE-754 bit patterns: for non-negative floats the integer order is the float
  * order, so `limit - |value|` goes negative exactly when |value| exceeds the limit. */
 
-/* Two bits per axis: bit `shift` when value > limit, bit `shift + 1` when value < -limit. */
+/**
+ * Computes the two clip bits of one axis: bit shift when value is above limit and bit shift plus 1 when value is below minus limit.
+ * @param value Coordinate to test.
+ * @param limit Positive clip limit.
+ * @param shift Bit position of the first clip bit.
+ * @return The clip bits, shifted into place.
+ */
 static inline u32 Clip_AxisOutside(f32 *value, f32 *limit, s32 shift) {
     u32 coordinate = *(u32 *)value;
     return ((*(u32 *)limit - (coordinate & 0x7FFFFFFF)) >> 31) << (shift + (coordinate >> 31));
 }
 
-/* 1 when value is non-negative and beyond limit. */
+/**
+ * Tests whether a non-negative value is beyond the limit.
+ * @param value Coordinate to test.
+ * @param limit Positive clip limit.
+ * @return 1 when the value is non-negative and beyond the limit, else 0.
+ */
 static inline u32 Clip_BeyondPositive(f32 *value, f32 *limit) {
     u32 coordinate = *(u32 *)value;
     return ~(coordinate >> 31) & ((*(u32 *)limit - coordinate) >> 31);
 }
 
-/* 1 when value is negative and beyond -limit. */
+/**
+ * Tests whether a negative value is beyond minus the limit.
+ * @param value Coordinate to test.
+ * @param limit Positive clip limit.
+ * @return 1 when the value is negative and beyond minus the limit, else 0.
+ */
 static inline u32 Clip_BeyondNegative(f32 *value, f32 *limit) {
     u32 coordinate = *(u32 *)value;
     return (coordinate >> 31) & ((*(u32 *)limit - (coordinate & 0x7FFFFFFF)) >> 31);

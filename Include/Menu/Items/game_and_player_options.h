@@ -93,8 +93,11 @@ extern void Items_ResetPlayerSettings(struct CPlayerOptions *player, s8 controll
 
 #define PLAYER_SET_DEFAULT_NAME(p) Items_SetDefaultPlayerName(p)
 #endif
-/* CPlayerOptions_t's reset (Items_ResetPlayerSettings is its out-of-line copy): controls back to
-   their defaults, the controller index kept, the default name set. */
+/**
+ * Resets a player's options to defaults: controls back to their default values, the controller index kept, and the default name set.
+ * @param player Player options record to reset.
+ * @param controller Controller index to keep.
+ */
 static __inline__ void PlayerOptions_Reset(struct CPlayerOptions *player, s8 controller) {
     player->active = 0;
     player->horizAnalog = 134;

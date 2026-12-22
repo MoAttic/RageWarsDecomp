@@ -12,7 +12,13 @@ extern char addrLow_Textload_PrepareTextureVariation_us_rev1;
 extern char addrLow_Textload_PrepareTextureVariation;
 extern char s_textureText_TextureRequest[];
 #endif
-/* Request the texture resource for this bank and variation. */
+/**
+ * Requests the texture resource of a bank and variation from the cache, optionally waiting for it. The us-rev1 build skips the palette offset when the variation bypass is on.
+ * @param resource Bank resource pair of id and size.
+ * @param variation Texture variation index.
+ * @param wait Nonzero to wait for the load.
+ * @return The requested resource pointer.
+ */
 static __inline__ void *rw_request_texture(s32 *resource, s32 variation, s32 wait)
 {
 #if defined(VERSION_US_REV1)
@@ -30,7 +36,12 @@ static __inline__ void *rw_request_texture(s32 *resource, s32 variation, s32 wai
 #endif
 }
 
-/* Request and wait for this texture resource. */
+/**
+ * Requests a texture resource of a bank and variation and waits for the load.
+ * @param resource Bank resource pair of id and size.
+ * @param variation Texture variation index.
+ * @return The loaded resource pointer.
+ */
 static __inline__ void **rw_request_texture_sync(s32 *resource, s32 variation)
 {
 #if defined(VERSION_US_REV1)
