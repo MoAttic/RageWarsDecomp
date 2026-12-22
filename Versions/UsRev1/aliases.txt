@@ -3492,7 +3492,6 @@ g_playerAlternateViewTuningSecondary = 0x800CE88C;
 g_playerAlternateMovementTuningSecondaryHalf = 0x800CE8A4;
 g_playerMovementProfileFiveStateFlag_usrev1_CF4C8 = 0x800CE8C8;
 g_PlayerStateNormalTiming00TrailWords_usrev1_CF4DC = 0x800CE8DC;
-g_playerSpecialZeroVelocityFlyModeCallbacks = 0x800CED30;
 k_overlayFiveLinkRecordFloatConstantWordsBlock1 = 0x800CF1B4;
 k_overlayFiveLinkRecordFloatConstantWordsBlock2 = 0x800CF1B8;
 k_overlayFiveLinkRecordFloatConstantWordsBlock6 = 0x800CF1C8;
