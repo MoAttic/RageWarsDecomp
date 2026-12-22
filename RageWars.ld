@@ -90934,50 +90934,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144ABC 0x00456ABC (INFO) : AT(0x144ABC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FABC) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomFloats_eu_14FABC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_ppdecomStrIm1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm1);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_ppdecomStrIm2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm2);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_ppdecomStrIm3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm3);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_ppdecomStrIm4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm4);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_ppdecomStrIm5) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm5);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_ppdecomStrIm6) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm6);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_ppdecomStrIm7) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm7);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_ppdecomStrIm8) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm8);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FAE0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomFloats_eu_14FAE0);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultMaskLabels .rdata.g_faultMaskLabels);
     }
     .debug_symbols_and_assets_earlier_144ABC.bss ADDR(.debug_symbols_and_assets_earlier_144ABC) + SIZEOF(.debug_symbols_and_assets_earlier_144ABC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144AE8 0x00456AE8 (INFO) : AT(0x144AE8) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fae8.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultCacheAndReset .rdata.g_faultCacheAndReset);
     }
     .debug_symbols_and_assets_earlier_144AE8.bss ADDR(.debug_symbols_and_assets_earlier_144AE8) + SIZEOF(.debug_symbols_and_assets_earlier_144AE8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fae8.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90989,11 +90960,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144AF4 0x00456AF4 (INFO) : AT(0x144AF4) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14faf4.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultBootVectors .rdata.g_faultBootVectors);
     }
     .debug_symbols_and_assets_earlier_144AF4.bss ADDR(.debug_symbols_and_assets_earlier_144AF4) + SIZEOF(.debug_symbols_and_assets_earlier_144AF4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14faf4.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91005,11 +90976,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144AFC 0x00456AFC (INFO) : AT(0x144AFC) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fafc.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultRegisterMode .rdata.g_faultRegisterMode);
     }
     .debug_symbols_and_assets_earlier_144AFC.bss ADDR(.debug_symbols_and_assets_earlier_144AFC) + SIZEOF(.debug_symbols_and_assets_earlier_144AFC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fafc.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91021,22 +90992,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144B04 0x00456B04 (INFO) : AT(0x144B04) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomStrCu0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu0);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_ppdecomStrCu1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu1);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_ppdecomStrCu2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu2);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_ppdecomStrCu3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu3);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultCoprocessors .rdata.g_faultCoprocessors);
     }
     .debug_symbols_and_assets_earlier_144B04.bss ADDR(.debug_symbols_and_assets_earlier_144B04) + SIZEOF(.debug_symbols_and_assets_earlier_144B04) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91048,37 +91008,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144B20 0x00456B20 (INFO) : AT(0x144B20) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FB20) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomFloats_eu_14FB20);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_ppdecomStrInexactOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrInexactOperation);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_ppdecomStrUnderflow) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrUnderflow);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_ppdecomStrOverflow) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrOverflow);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_ppdecomStrDivisionByZero) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrDivisionByZero);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_ppdecomStrInvalidOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrInvalidOperation);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_ppdecomStrUnimplementedOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrUnimplementedOperation);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FBB4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomFloats_eu_14FBB4);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_ppdecomDoubles_eu_14FBC0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomDoubles_eu_14FBC0);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultFloatDiagnostics .rdata.g_faultFloatDiagnostics);
     }
     .debug_symbols_and_assets_earlier_144B20.bss ADDR(.debug_symbols_and_assets_earlier_144B20) + SIZEOF(.debug_symbols_and_assets_earlier_144B20) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -100256,177 +100190,111 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAB4 0x00456AB4 (INFO) : AT(0x14FAB4) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringsuxsx_eu_14fab4.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultExtendedModes .rdata.g_faultExtendedModes);
     }
     .debug_symbols_earlier_14FAB4.bss ADDR(.debug_symbols_earlier_14FAB4) + SIZEOF(.debug_symbols_earlier_14FAB4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringsuxsx_eu_14fab4.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FABC 0x00456ABC (INFO) : AT(0x14FABC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FABC) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomFloats_eu_14FABC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_ppdecomStrIm1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm1);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_ppdecomStrIm2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm2);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_ppdecomStrIm3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm3);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_ppdecomStrIm4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm4);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_ppdecomStrIm5) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm5);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_ppdecomStrIm6) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm6);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_ppdecomStrIm7) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm7);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_ppdecomStrIm8) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomStrIm8);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FAE0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.data.g_ppdecomFloats_eu_14FAE0);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultMaskLabels .rdata.g_faultMaskLabels);
     }
     .debug_symbols_earlier_14FABC.bss ADDR(.debug_symbols_earlier_14FABC) + SIZEOF(.debug_symbols_earlier_14FABC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fabc.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAE8 0x00456AE8 (INFO) : AT(0x14FAE8) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fae8.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultCacheAndReset .rdata.g_faultCacheAndReset);
     }
     .debug_symbols_earlier_14FAE8.bss ADDR(.debug_symbols_earlier_14FAE8) + SIZEOF(.debug_symbols_earlier_14FAE8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fae8.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAF0 0x00456AF0 (INFO) : AT(0x14FAF0) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringts_eu_14faf0.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultTlbShutdown .rdata.g_faultTlbShutdown);
     }
     .debug_symbols_earlier_14FAF0.bss ADDR(.debug_symbols_earlier_14FAF0) + SIZEOF(.debug_symbols_earlier_14FAF0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringts_eu_14faf0.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAF4 0x00456AF4 (INFO) : AT(0x14FAF4) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14faf4.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultBootVectors .rdata.g_faultBootVectors);
     }
     .debug_symbols_earlier_14FAF4.bss ADDR(.debug_symbols_earlier_14FAF4) + SIZEOF(.debug_symbols_earlier_14FAF4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14faf4.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAF8 0x00456AF8 (INFO) : AT(0x14FAF8) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringre_eu_14faf8.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultReverseEndian .rdata.g_faultReverseEndian);
     }
     .debug_symbols_earlier_14FAF8.bss ADDR(.debug_symbols_earlier_14FAF8) + SIZEOF(.debug_symbols_earlier_14FAF8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringre_eu_14faf8.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FAFC 0x00456AFC (INFO) : AT(0x14FAFC) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fafc.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultRegisterMode .rdata.g_faultRegisterMode);
     }
     .debug_symbols_earlier_14FAFC.bss ADDR(.debug_symbols_earlier_14FAFC) + SIZEOF(.debug_symbols_earlier_14FAFC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fafc.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FB00 0x00456B00 (INFO) : AT(0x14FB00) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringrp_eu_14fb00.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultReducedPower .rdata.g_faultReducedPower);
     }
     .debug_symbols_earlier_14FB00.bss ADDR(.debug_symbols_earlier_14FB00) + SIZEOF(.debug_symbols_earlier_14FB00) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringrp_eu_14fb00.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FB04 0x00456B04 (INFO) : AT(0x14FB04) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomStrCu0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu0);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_ppdecomStrCu1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu1);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_ppdecomStrCu2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu2);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_ppdecomStrCu3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.data.g_ppdecomStrCu3);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultCoprocessors .rdata.g_faultCoprocessors);
     }
     .debug_symbols_earlier_14FB04.bss ADDR(.debug_symbols_earlier_14FB04) + SIZEOF(.debug_symbols_earlier_14FB04) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb04.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FB14 0x00456B14 (INFO) : AT(0x14FB14) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringsrmrzrn_eu_14fb14.c.o(.data);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultRoundingModes .rdata.g_faultRoundingModes);
     }
     .debug_symbols_earlier_14FB14.bss ADDR(.debug_symbols_earlier_14FB14) + SIZEOF(.debug_symbols_earlier_14FB14) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/stringsrmrzrn_eu_14fb14.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FB20 0x00456B20 (INFO) : AT(0x14FB20) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FB20) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomFloats_eu_14FB20);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_ppdecomStrInexactOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrInexactOperation);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_ppdecomStrUnderflow) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrUnderflow);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_ppdecomStrOverflow) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrOverflow);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_ppdecomStrDivisionByZero) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrDivisionByZero);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_ppdecomStrInvalidOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrInvalidOperation);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_ppdecomStrUnimplementedOperation) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomStrUnimplementedOperation);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FBB4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomFloats_eu_14FBB4);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_ppdecomDoubles_eu_14FBC0) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.data.g_ppdecomDoubles_eu_14FBC0);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.rodata.g_faultFloatDiagnostics .rdata.g_faultFloatDiagnostics);
     }
     .debug_symbols_earlier_14FB20.bss ADDR(.debug_symbols_earlier_14FB20) + SIZEOF(.debug_symbols_earlier_14FB20) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14fb20.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/fault_register_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
