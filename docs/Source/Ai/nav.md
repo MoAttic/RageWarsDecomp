@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](cteamselect.md) | [Up](../../Home.md) | [Next](player.md)
+[Prev](early_actor_states.md) | [Up](../../Home.md) | [Next](player.md)
 
 # nav
 
