@@ -90766,11 +90766,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1447B0 0x004567B0 (INFO) : AT(0x1447B0) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_1447b0.c.o(.data);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_particlePlayerCheck .rdata.g_particlePlayerCheck);
     }
     .debug_symbols_and_assets_earlier_1447B0.bss ADDR(.debug_symbols_and_assets_earlier_1447B0) + SIZEOF(.debug_symbols_and_assets_earlier_1447B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_1447b0.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/exception_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90782,11 +90782,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1447C0 0x004567C0 (INFO) : AT(0x1447C0) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eux_1447c0.c.o(.data);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_playerCheckPredicate .rdata.g_playerCheckPredicate);
     }
     .debug_symbols_and_assets_earlier_1447C0.bss ADDR(.debug_symbols_and_assets_earlier_1447C0) + SIZEOF(.debug_symbols_and_assets_earlier_1447C0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eux_1447c0.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/exception_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90798,11 +90798,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1447C8 0x004567C8 (INFO) : AT(0x1447C8) SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eux_1447c8.c.o(.data);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_playerCheckCast .rdata.g_playerCheckCast);
     }
     .debug_symbols_and_assets_earlier_1447C8.bss ADDR(.debug_symbols_and_assets_earlier_1447C8) + SIZEOF(.debug_symbols_and_assets_earlier_1447C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eux_1447c8.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/exception_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90814,115 +90814,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1447F0 0x004567F0 (INFO) : AT(0x1447F0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomStrPathPpdecomCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrPathPpdecomCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14F820) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomFloats_eu_14F820);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_ppdecomStrMplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrMplayer);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_ppdecomStrVirtualCoherencyExceptionOnDataReference) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrVirtualCoherencyExceptionOnDataReference);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_ppdecomStrWatchpointException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrWatchpointException);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_ppdecomStrFloatingPointExceptionSeeFpcsr) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrFloatingPointExceptionSeeFpcsr);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_ppdecomStrVirtualCoherencyExceptionOnIntruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrVirtualCoherencyExceptionOnIntruction);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_ppdecomStrTrapException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTrapException);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_ppdecomStrArithmeticOverflowException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrArithmeticOverflowException);
-        . = MAX(., 0x114);
-        . = DEFINED(__align8_g_ppdecomStrCoprocessorUnusableException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrCoprocessorUnusableException);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_ppdecomStrReservedInstructionException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrReservedInstructionException);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_ppdecomStrBreakpointException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBreakpointException);
-        . = MAX(., 0x16C);
-        . = DEFINED(__align8_g_ppdecomStrSystemCallException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrSystemCallException);
-        . = MAX(., 0x184);
-        . = DEFINED(__align8_g_ppdecomStrBusErrorExceptionOnDataReference) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBusErrorExceptionOnDataReference);
-        . = MAX(., 0x1AC);
-        . = DEFINED(__align8_g_ppdecomStrBusErrorExceptionOnInstructionFetch) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBusErrorExceptionOnInstructionFetch);
-        . = MAX(., 0x1D8);
-        . = DEFINED(__align8_g_ppdecomStrAddressErrorOnStore) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrAddressErrorOnStore);
-        . = MAX(., 0x1F0);
-        . = DEFINED(__align8_g_ppdecomStrAddressErrorOnLoadOrInstruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrAddressErrorOnLoadOrInstruction);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_ppdecomStrTlbExceptionOnStore) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbExceptionOnStore);
-        . = MAX(., 0x234);
-        . = DEFINED(__align8_g_ppdecomStrTlbExceptionOnLoadOrInstruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbExceptionOnLoadOrInstruction);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_ppdecomStrTlbModificationException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbModificationException);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_ppdecomStrInterrupt) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrInterrupt);
-        . = MAX(., 0x288);
-        . = DEFINED(__align8_g_ppdecomStrIp1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp1);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_ppdecomStrIp2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp2);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_ppdecomStrIp3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp3);
-        . = MAX(., 0x294);
-        . = DEFINED(__align8_g_ppdecomStrIp4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp4);
-        . = MAX(., 0x298);
-        . = DEFINED(__align8_g_ppdecomStrIp5) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp5);
-        . = MAX(., 0x29C);
-        . = DEFINED(__align8_g_ppdecomStrIp6) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp6);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_ppdecomStrIp7) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp7);
-        . = MAX(., 0x2A4);
-        . = DEFINED(__align8_g_ppdecomStrIp8) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp8);
-        . = MAX(., 0x2A8);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FA98) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomFloats_eu_14FA98);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_ppdecomStrExl) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrExl);
-        . = MAX(., 0x2B4);
-        . = DEFINED(__align8_g_ppdecomStrErl) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrErl);
-        . = MAX(., 0x2B8);
-        . = DEFINED(__align8_g_ppdecomStrKer) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrKer);
-        . = MAX(., 0x2BC);
-        . = DEFINED(__align8_g_ppdecomStrSup) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrSup);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_ppdecomStrUsr) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrUsr);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_cpuExceptionText .rdata.g_cpuExceptionText);
     }
     .debug_symbols_and_assets_earlier_1447F0.bss ADDR(.debug_symbols_and_assets_earlier_1447F0) + SIZEOF(.debug_symbols_and_assets_earlier_1447F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/exception_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99844,8 +99740,7 @@ SECTIONS
     .debug_symbols_earlier_14F7B0 0x004567B0 (INFO) : AT(0x14F7B0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14F7B0) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14F7B0);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_particlePlayerCheck .rdata.g_particlePlayerCheck);
     }
     .debug_symbols_earlier_14F7B0.bss ADDR(.debug_symbols_earlier_14F7B0) + SIZEOF(.debug_symbols_earlier_14F7B0) (INFO) : SUBALIGN(1)
     {
@@ -99855,115 +99750,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14F7F0 0x004567F0 (INFO) : AT(0x14F7F0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_ppdecomStrPathPpdecomCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrPathPpdecomCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14F820) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomFloats_eu_14F820);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_ppdecomStrMplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrMplayer);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_ppdecomStrVirtualCoherencyExceptionOnDataReference) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrVirtualCoherencyExceptionOnDataReference);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_ppdecomStrWatchpointException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrWatchpointException);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_ppdecomStrFloatingPointExceptionSeeFpcsr) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrFloatingPointExceptionSeeFpcsr);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_ppdecomStrVirtualCoherencyExceptionOnIntruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrVirtualCoherencyExceptionOnIntruction);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_ppdecomStrTrapException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTrapException);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_ppdecomStrArithmeticOverflowException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrArithmeticOverflowException);
-        . = MAX(., 0x114);
-        . = DEFINED(__align8_g_ppdecomStrCoprocessorUnusableException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrCoprocessorUnusableException);
-        . = MAX(., 0x134);
-        . = DEFINED(__align8_g_ppdecomStrReservedInstructionException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrReservedInstructionException);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_ppdecomStrBreakpointException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBreakpointException);
-        . = MAX(., 0x16C);
-        . = DEFINED(__align8_g_ppdecomStrSystemCallException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrSystemCallException);
-        . = MAX(., 0x184);
-        . = DEFINED(__align8_g_ppdecomStrBusErrorExceptionOnDataReference) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBusErrorExceptionOnDataReference);
-        . = MAX(., 0x1AC);
-        . = DEFINED(__align8_g_ppdecomStrBusErrorExceptionOnInstructionFetch) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrBusErrorExceptionOnInstructionFetch);
-        . = MAX(., 0x1D8);
-        . = DEFINED(__align8_g_ppdecomStrAddressErrorOnStore) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrAddressErrorOnStore);
-        . = MAX(., 0x1F0);
-        . = DEFINED(__align8_g_ppdecomStrAddressErrorOnLoadOrInstruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrAddressErrorOnLoadOrInstruction);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_ppdecomStrTlbExceptionOnStore) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbExceptionOnStore);
-        . = MAX(., 0x234);
-        . = DEFINED(__align8_g_ppdecomStrTlbExceptionOnLoadOrInstruction) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbExceptionOnLoadOrInstruction);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_ppdecomStrTlbModificationException) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrTlbModificationException);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_ppdecomStrInterrupt) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrInterrupt);
-        . = MAX(., 0x288);
-        . = DEFINED(__align8_g_ppdecomStrIp1) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp1);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_ppdecomStrIp2) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp2);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_ppdecomStrIp3) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp3);
-        . = MAX(., 0x294);
-        . = DEFINED(__align8_g_ppdecomStrIp4) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp4);
-        . = MAX(., 0x298);
-        . = DEFINED(__align8_g_ppdecomStrIp5) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp5);
-        . = MAX(., 0x29C);
-        . = DEFINED(__align8_g_ppdecomStrIp6) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp6);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_ppdecomStrIp7) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp7);
-        . = MAX(., 0x2A4);
-        . = DEFINED(__align8_g_ppdecomStrIp8) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrIp8);
-        . = MAX(., 0x2A8);
-        . = DEFINED(__align8_g_ppdecomFloats_eu_14FA98) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomFloats_eu_14FA98);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_ppdecomStrExl) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrExl);
-        . = MAX(., 0x2B4);
-        . = DEFINED(__align8_g_ppdecomStrErl) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrErl);
-        . = MAX(., 0x2B8);
-        . = DEFINED(__align8_g_ppdecomStrKer) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrKer);
-        . = MAX(., 0x2BC);
-        . = DEFINED(__align8_g_ppdecomStrSup) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrSup);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_ppdecomStrUsr) ? ALIGN(8) : .;
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.data.g_ppdecomStrUsr);
+        Source/Engine/Ppdecom/exception_text.c.o(.rodata.g_cpuExceptionText .rdata.g_cpuExceptionText);
     }
     .debug_symbols_earlier_14F7F0.bss ADDR(.debug_symbols_earlier_14F7F0) + SIZEOF(.debug_symbols_earlier_14F7F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Ppdecom/ppdecom_eu_14f7f0.c.o(.bss .sbss COMMON);
+        Source/Engine/Ppdecom/exception_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
