@@ -70321,7 +70321,8 @@ SECTIONS
         . = DEFINED(__align8_g_printfLowercaseHexDigits) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.g_printfLowercaseHexDigits .rdata.g_printfLowercaseHexDigits);
         . = MAX(., 0x7F9C);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_formatUppercaseHexDigits) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_formatUppercaseHexDigits .rdata.g_formatUppercaseHexDigits);
         . = MAX(., 0x7FB0);
         . = DEFINED(__align8_k_PrintfEncodedWords) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.data.k_PrintfEncodedWords);
@@ -70706,7 +70707,6 @@ SECTIONS
         Source/Frontend/node.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/debug.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/put.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
@@ -71052,7 +71052,8 @@ SECTIONS
         . = DEFINED(__align8_g_printfLowercaseHexDigits) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.g_printfLowercaseHexDigits .rdata.g_printfLowercaseHexDigits);
         . = MAX(., 0x11C);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_formatUppercaseHexDigits) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_formatUppercaseHexDigits .rdata.g_formatUppercaseHexDigits);
         . = MAX(., 0x130);
         . = DEFINED(__align8_k_PrintfEncodedWords) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.k_PrintfEncodedWords .rdata.k_PrintfEncodedWords);
@@ -71386,7 +71387,6 @@ SECTIONS
     {
         Source/Menu/Gfx/debug.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/Rect/sync.c.o(.bss .sbss COMMON);
@@ -71843,11 +71843,11 @@ SECTIONS
         . = DEFINED(__align8_literals_Level_GetSelectedResourceIdGerman) ? ALIGN(8) : .;
         Source/Menu/encoded.c.o(.rodata.literals_Level_GetSelectedResourceIdGerman .rdata.literals_Level_GetSelectedResourceIdGerman);
         . = MAX(., 0x858);
-        . = DEFINED(__align8_s_CmenuprofileFormatprofilequantitylabelEquEosRText) ? ALIGN(8) : .;
-        Leftover/Data/Ammo/cmenuprofile_formatprofilequantitylabel_data.c.o(.rodata.s_CmenuprofileFormatprofilequantitylabelEquEosRText .rdata.s_CmenuprofileFormatprofilequantitylabelEquEosRText);
+        . = DEFINED(__align8_g_profileEquateEndFragment) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_profileEquateEndFragment .rdata.g_profileEquateEndFragment);
         . = MAX(., 0x864);
-        . = DEFINED(__align8_g_profileQuantityTwoDigitFormat) ? ALIGN(8) : .;
-        Leftover/Data/Ammo/cmenuprofile_formatprofilequantitylabel_data.c.o(.rodata.g_profileQuantityTwoDigitFormat .rdata.g_profileQuantityTwoDigitFormat);
+        . = DEFINED(__align8_g_profileQuantityFormat) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_profileQuantityFormat);
         . = MAX(., 0x86C);
         . = DEFINED(__align8_k_cmenuprofileUpdategamespeedlabelDataConstantWords) ? ALIGN(8) : .;
         Source/Menu/Items/session.c.o(.rodata.k_cmenuprofileUpdategamespeedlabelDataConstantWords .rdata.k_cmenuprofileUpdategamespeedlabelDataConstantWords);
@@ -72260,7 +72260,12 @@ SECTIONS
         . = DEFINED(__align8_g_controllerPakFilenameAlphabetTrailingWords) ? ALIGN(8) : .;
         Source/Menu/Pak/note.c.o(.data.g_controllerPakFilenameAlphabetTrailingWords);
         . = MAX(., 0xDF4);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
+        . = DEFINED(__align8_g_hudReferenceViewportWidth) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportWidth);
+        . = DEFINED(__align8_g_hudReferenceViewportHeight) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportHeight);
+        . = DEFINED(__align8_g_frontendCurrentVideoModeIndex) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_frontendCurrentVideoModeIndex);
         . = MAX(., 0xE00);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
@@ -72362,7 +72367,6 @@ SECTIONS
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
-        Leftover/Data/Ammo/cmenuprofile_formatprofilequantitylabel_data.c.o(.bss .sbss COMMON);
         Source/Menu/Items/session.c.o(.bss .sbss COMMON);
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
@@ -72379,7 +72383,7 @@ SECTIONS
         Source/Multi/Setup/multi_drawnamecursor.c.o(.bss .sbss COMMON);
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Menu/resources.c.o(.bss .sbss COMMON);
@@ -73313,7 +73317,12 @@ SECTIONS
         . = DEFINED(__align8_g_controllerPakFilenameAlphabetTrailingWords) ? ALIGN(8) : .;
         Source/Menu/Pak/note.c.o(.data.g_controllerPakFilenameAlphabetTrailingWords);
         . = MAX(., 0x88);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
+        . = DEFINED(__align8_g_hudReferenceViewportWidth) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportWidth);
+        . = DEFINED(__align8_g_hudReferenceViewportHeight) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportHeight);
+        . = DEFINED(__align8_g_frontendCurrentVideoModeIndex) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_frontendCurrentVideoModeIndex);
         . = MAX(., 0x94);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
@@ -73346,7 +73355,7 @@ SECTIONS
     {
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Source/frontend.c.o(.bss .sbss COMMON);
@@ -74653,7 +74662,8 @@ SECTIONS
         . = DEFINED(__align8_g_printfLowercaseHexDigits) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.g_printfLowercaseHexDigits .rdata.g_printfLowercaseHexDigits);
         . = MAX(., 0x7F88);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_formatUppercaseHexDigits) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_formatUppercaseHexDigits .rdata.g_formatUppercaseHexDigits);
         . = MAX(., 0x7F9C);
         . = DEFINED(__align8_k_PrintfEncodedWords) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.k_PrintfEncodedWords .rdata.k_PrintfEncodedWords);
@@ -75061,7 +75071,6 @@ SECTIONS
         Source/Frontend/node.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/debug.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/smp_fade.c.o(.bss .sbss COMMON);
@@ -79099,7 +79108,12 @@ SECTIONS
         . = DEFINED(__align8_g_controllerPakFilenameAlphabetTrailingWords) ? ALIGN(8) : .;
         Source/Menu/Pak/note.c.o(.data.g_controllerPakFilenameAlphabetTrailingWords);
         . = MAX(., 0xE00);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
+        . = DEFINED(__align8_g_hudReferenceViewportWidth) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportWidth);
+        . = DEFINED(__align8_g_hudReferenceViewportHeight) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportHeight);
+        . = DEFINED(__align8_g_frontendCurrentVideoModeIndex) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_frontendCurrentVideoModeIndex);
         . = MAX(., 0xE0C);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
@@ -79143,7 +79157,7 @@ SECTIONS
         Source/Multi/Setup/multi_drawnamecursor.c.o(.bss .sbss COMMON);
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -79412,7 +79426,8 @@ SECTIONS
         . = DEFINED(__align8_g_printfLowercaseHexDigits) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.g_printfLowercaseHexDigits .rdata.g_printfLowercaseHexDigits);
         . = MAX(., 0x11C);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_formatUppercaseHexDigits) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_formatUppercaseHexDigits .rdata.g_formatUppercaseHexDigits);
         . = MAX(., 0x130);
         . = DEFINED(__align8_k_PrintfEncodedWords) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.k_PrintfEncodedWords .rdata.k_PrintfEncodedWords);
@@ -79781,7 +79796,6 @@ SECTIONS
     {
         Source/Menu/Gfx/debug.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Gfx/Printf/uppercase_hex_digits_text.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/put.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
@@ -80672,7 +80686,12 @@ SECTIONS
         . = DEFINED(__align8_g_controllerPakFilenameAlphabetTrailingWords) ? ALIGN(8) : .;
         Source/Menu/Pak/note.c.o(.data.g_controllerPakFilenameAlphabetTrailingWords);
         . = MAX(., 0xE00);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
+        . = DEFINED(__align8_g_hudReferenceViewportWidth) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportWidth);
+        . = DEFINED(__align8_g_hudReferenceViewportHeight) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_hudReferenceViewportHeight);
+        . = DEFINED(__align8_g_frontendCurrentVideoModeIndex) ? ALIGN(8) : .;
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_frontendCurrentVideoModeIndex);
         . = MAX(., 0xE0C);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
@@ -80717,7 +80736,7 @@ SECTIONS
         Source/Multi/Setup/multi_drawnamecursor.c.o(.bss .sbss COMMON);
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
+        Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)

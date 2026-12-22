@@ -63,8 +63,9 @@ f32 g_hudSpriteHorizontalOffsets[8] = {
 };
 f32 g_hudPlayerMarkerHorizontalOffsets[3] = { 24.0f, -12.0f, -48.0f };
 
-#if defined(VERSION_US_REV1)
 const u8 g_formatUppercaseHexDigits[20] = "0123456789ABCDEF";
+
+#if defined(VERSION_US_REV1)
 f32 k_damageOverlayDistanceAndAngle[] = { 384.0f, 1.5707965f };
 f32 k_barrelOverlayScales[] = { 1024.0f, 0.5f, 0.5f };
 /* Low addresses of the three return sequences in Level_GetScreenEventTable. */
@@ -110,7 +111,10 @@ f32 g_playerRangeLightRapidFlickerInterval = 20.0f;
 f32 g_playerSecondaryLightForwardOffset = 614.39996f;
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_US_REV1)
+#if defined(VERSION_US)
+const char g_profileEquateEndFragment[12] = "equ\004.eosR";
+#endif
+#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 char g_profileQuantityFormat[8] = "%02d";
 #endif
 
