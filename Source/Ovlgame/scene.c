@@ -40,6 +40,11 @@ extern void Cache_DrainAndCompactResources(s32 unusedHeap);
 
 
 extern char g_sceneCollisionStorage;
+/**
+ * Resets the scene state, then requests every pack section and directory of the cartridge bank into the scene and loads the level resources.
+ * @param sceneToLoad World whose resource handles and counters are filled.
+ * @param cartridgeBankKey Cartridge bank key that selects the level data.
+ */
 void Scene_LoadSceneResources(struct Shared_World *sceneToLoad, s32 cartridgeBankKey) {
     s32 *cartridgeDirectory;
     s32 *bloodlustLevelDirectory;
@@ -150,6 +155,10 @@ void Scene_LoadSceneResources(struct Shared_World *sceneToLoad, s32 cartridgeBan
     Scene_LoadLevelResources(sceneToLoad, 0, 0);
 }
 
+/**
+ * Copies the level's ambient and directional light into the player model lighting and normalizes the light direction.
+ * @param scene World whose level info supplies the lighting.
+ */
 void Scene_LoadSceneLight(Shared_World *scene) {
     s32 i;
     u8 c;
@@ -182,7 +191,10 @@ void SoundVoicePool_StopAll(void *);
 s32 * SoundVoicePool_GetGlobalState(void);
 void Scene_ReleaseCachedGeometry(struct Shared_World *);
 
-/* Shut down the subsystem, free its owned resources, and unlink its list. */
+/**
+ * Stops the voices, releases every scene resource handle and frees the navigation search nodes.
+ * @param sceneToFree World whose resources are released.
+ */
 void Scene_FreeSceneResources(Shared_World *sceneToFree) {
     s32 firstPlayer;
     void *firstOptionalResource;
@@ -233,10 +245,12 @@ void Scene_FreeSceneResources(Shared_World *sceneToFree) {
     }
     Cache_FreeMemory(allocationBase);
 }
-/* Binds a loaded collision mesh to the world: records the vertex, face and edge lists from the
-   node's four chunks with their counts, resets the two bucket lists and files the 48 buckets into
-   the second, then for every record of both lists clears the solid bit when its kind is nonzero (a trigger) and marks it
-   0xF0 when its visibilityGroup bit is set in the current group's bitmap. */
+/**
+ * Tests a bit of the current level's visibility group bitmap.
+ * @param world World whose current level selects the bitmap.
+ * @param n Bit index to test.
+ * @return Nonzero when the bit is set, otherwise 0.
+ */
 static inline s32 groupHas(Shared_World *world, s32 n) {
     s32 index;
     void *g;
@@ -250,6 +264,11 @@ static inline s32 groupHas(Shared_World *world, s32 n) {
     mask = 1 << (n & 7);
     return bits[n / 8] & mask;
 }
+/**
+ * Binds a loaded collision mesh to the world: records the vertex and face lists, files the 48 trigger timers and sets the flags of each record by its visibility group.
+ * @param world World that receives the record arrays and trigger timers.
+ * @param handle Resource handle of the unpacked mesh.
+ */
 void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
     void *node;
     struct IntPair *l0;
@@ -309,12 +328,23 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle) {
    bit, callback or neighbours mark them with the default surface mask. */
 struct CacheResourceNode;
 
+/**
+ * Tests a bit in a byte array.
+ * @param n Bit index to test.
+ * @param bits Byte array holding the bits.
+ * @return Nonzero when the bit is set, otherwise 0.
+ */
 static inline s32 testBit(s32 n, u8 *bits) {
     s32 mask = 1 << (n & 7);
 
     return bits[n / 8] & mask;
 }
 
+/**
+ * Packs a collision mesh into one allocated block, building a triangle record per face and flagging triangles by group bit, callback and neighbours.
+ * @param world World whose minimum collision height is lowered to the vertices.
+ * @param handle Resource handle of the unpacked mesh, replaced by the built block.
+ */
 void Scene_BuildCollisionGeometry(Shared_World *world, CollisionBuildMeshHandle **handle) {
     s32 size0;
     s32 size1;
@@ -448,6 +478,11 @@ void Scene_BuildCollisionGeometry(Shared_World *world, CollisionBuildMeshHandle 
 
 
 
+/**
+ * Builds the placed actor array from the resource, assigns spawn points to the players and links each actor to its nearest peer.
+ * @param world World that receives the actor array and counts.
+ * @param handle Resource handle of the placed actor records.
+ */
 void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **handle) {
     Shared_Placed spawns[8];
     Shared_Placed extra;
@@ -602,6 +637,10 @@ void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **han
         world->kind1Cursor = 0;
     }
 }
+/**
+ * Loads every empty cell of the level tile grid, registers the geometry and model variants of its objects and releases the temporary handles.
+ * @param level World whose grid bounds and sections are scanned.
+ */
 void Scene_LoadGridCells(Shared_World *level) {
     s32 size;
     s32 width;
@@ -678,6 +717,11 @@ void Scene_LoadGridCells(Shared_World *level) {
         }
     }
 }
+/**
+ * Loads both preview buffers and resets the preview state and timer.
+ * @param world World whose preview state is reset.
+ * @param level Level number, unused.
+ */
 void Scene_InitPreview(Shared_World *world, s32 level) {
     Scene_LoadPreviewBufferA((Shared_World *)world);
     Scene_LoadPreviewBufferB((char *)world);
@@ -691,6 +735,10 @@ struct Shared_World;
 extern s32 Control_IsSnapshotActive(void); /* extern */
 
 
+/**
+ * Loads the persistent preview resource into the shared note buffer when no snapshot is active.
+ * @param previewToLoad World that supplies the preview resource keys.
+ */
 void Scene_LoadPreviewBufferA(Shared_World *previewToLoad) {
     s32 *persistentDataResource;
     s32 bufferSize;
@@ -706,6 +754,10 @@ void Scene_LoadPreviewBufferA(Shared_World *previewToLoad) {
 /* Loads the preview resource into the sound buffer when idle, while the adjacent helper resets a changed selection. */
 
 
+/**
+ * Loads the second preview resource into the scene collision storage when no snapshot is active.
+ * @param state World that supplies the preview resource keys.
+ */
 void Scene_LoadPreviewBufferB(Shared_World *state) {
  int *resource;
  int id;
@@ -717,14 +769,21 @@ void Scene_LoadPreviewBufferB(Shared_World *state) {
 }
 /* Loads the preview resource into the sound buffer when idle, while the adjacent helper resets a changed selection. */
 
+/**
+ * Resets the selection and starts the selection change when the level differs from the current one.
+ * @param state World whose selection is reset.
+ * @param selection Level selection to switch to.
+ */
 void Scene_ChangePreviewSelection(Shared_World *state,int selection) {
  if(selection!=state->level) {
   state->selectionFlags=0;
   Scene_SetSelection(state,~selection,0);
  }
 }
-/* Resets part of a large state block: sets its word at offset 0x1B410 to 2 and clears the words
-   at 0x1B414 to 0x1B41C and 0x1B434 to 0x1B440. */
+/**
+ * Resets the selection state to 2 and clears the frozen flag, timer, flags and values.
+ * @param state World state block to reset.
+ */
 void Scene_ResetSelectionState(char *state) {
     ((Shared_World *)state)->selectionState = 2;
     ((Shared_World *)state)->frozen = 0;
@@ -735,7 +794,15 @@ void Scene_ResetSelectionState(char *state) {
     ((Shared_World *)state)->selectionValues[2] = 0;
     ((Shared_World *)state)->selectionValues[3] = 0;
 }
-/* Copies up to max of a track's placed objects whose key matches into out: finds the key's index range in the track's sorted key table through Defs_FindSortedGroupRange, queues each object in that range of the given kind (any kind for -1) on a local list through List_InitializeIntrusive and List_PrependIntrusive, then takes them back off through List_CountIntrusiveNodes and List_RemoveIntrusive, copying each 20-byte object, and returns how many were copied. */
+/**
+ * Copies up to max placed objects of the given kind whose key matches into the output array.
+ * @param world World whose placed object table is searched.
+ * @param kind Object kind to match, or -1 for any kind.
+ * @param key Key to look up in the sorted key table.
+ * @param out Output array that receives the matching objects.
+ * @param max Maximum number of objects to copy.
+ * @return Number of objects copied.
+ */
 s32 Scene_FindPlacedObjectsByKey(void *world, s32 kind, s32 key, Shared_Placed *out, s32 max) {
     Shared_World *track = world;
     ListRec list;
@@ -793,8 +860,14 @@ typedef struct PlacedObjectList {
     s32 count;
     Shared_Placed objects[1];
 } PlacedObjectList;
-/* Finds the placed object of the given kind nearest to position, copies it to out and returns its key; returns 0
-   when none is found or the nearest is object 0 (index 0 doubles as "none"). */
+/**
+ * Finds the placed object of the given kind nearest to a position and copies it to the output.
+ * @param world World whose placed object table is searched.
+ * @param position Position to measure from.
+ * @param kind Object kind to match.
+ * @param out Output that receives the nearest object.
+ * @return The key of the nearest object, or 0 when none is found or the nearest is object 0.
+ */
 s32 Scene_FindNearestPlacedObject(Shared_World *world, f32 *position, s32 kind, Shared_Placed *out) {
     s32 i;
     s32 nearest;
@@ -834,12 +907,22 @@ s32 Scene_FindNearestPlacedObject(Shared_World *world, f32 *position, s32 kind, 
 
 
 
+/**
+ * Freezes the scene, stores the selection state and value and plays the selection sound for mode 2.
+ * @param state World whose selection is set.
+ * @param selection Selection value to store.
+ * @param mode Selection state, 2 plays the sound unless the selection is 999.
+ */
 void Scene_SetSelection(Shared_World *state,int selection,int mode) {
  state->frozen=1;
  state->selectionState=mode;
  state->selectionValues[1]=selection;
  if(mode==2 && selection!=999)SoundElement_PlayFlatSound(540);
 }
+/**
+ * Loads the scene light and sets the fog effect flag from the level lighting flags.
+ * @param state World whose level info supplies the lighting.
+ */
 void Scene_LoadSelectionLighting(Shared_World *state) {
  Scene_LoadSceneLight(state);
  g_geometryFogEffectEnabled=(state->levelInfo->lightingFlags>>2)&1;
@@ -850,6 +933,10 @@ void Scene_LoadSelectionLighting(Shared_World *state) {
 void Cinema_SetPlaybackFlag(void);
 void Cinema_ClearPlaybackFlag(void);
 
+/**
+ * Dispatches the enabled trigger of every record in both record lists between the playback flag changes.
+ * @param pendingWorld World whose record arrays are processed.
+ */
 void Scene_UpdatePendingObjects(Shared_World *pendingWorld) {
  s32 i,n;
  Cinema_ClearPlaybackFlag();
@@ -860,7 +947,10 @@ void Scene_UpdatePendingObjects(Shared_World *pendingWorld) {
  Cinema_SetPlaybackFlag();
 }
 
-/* Spawns the pickups of a level: between Cinema_ClearPlaybackFlag and Cinema_SetPlaybackFlag it passes every item of both item tables whose kind is 1, 2, 4 or 10 to Scene_DispatchEnabledEntityTrigger. */
+/**
+ * Dispatches the enabled trigger of every item of kind 1, 2, 4 or 10 in both item tables.
+ * @param level Level whose item tables are walked.
+ */
 void Scene_DispatchSelectedEntityKinds(Level *level) {
     s32 i;
     s32 n;
@@ -883,6 +973,10 @@ void Scene_DispatchSelectedEntityKinds(Level *level) {
     }
     Cinema_SetPlaybackFlag();
 }
+/**
+ * Dispatches each queued trigger link and moves its entry from the active list to the spare list.
+ * @param scene Trigger queue owner with the active and spare lists.
+ */
 void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene) {
     EntryOvlSceneDispatchAndRecycleQueuedTriggers *entry;
     EntryOvlSceneDispatchAndRecycleQueuedTriggers *next;
@@ -896,6 +990,11 @@ void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene) {
         entry = next;
     }
 }
+/**
+ * Resolves the model tags and section offsets of every particle effect piece after unpacking.
+ * @param world World address used to look up the indexed model resources.
+ * @param handle Resource handle of the unpacked particle effect data.
+ */
 void Scene_RelocateParticleEffectData(s32 world, void ***handle) {
     void *obj;
     PieceGroup *group;
@@ -932,6 +1031,11 @@ void Scene_RelocateParticleEffectData(s32 world, void ***handle) {
         }
     }
 }
+/**
+ * Scales the value fields of kind 1 and kind 11 definition entries by the definition scale.
+ * @param requestOwner Request owner, unused.
+ * @param handle Resource handle of the unpacked definition data.
+ */
 void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle) {
     f32 scale;
     void *obj;
@@ -973,6 +1077,11 @@ void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle) {
         }
     }
 }
+/**
+ * Replaces each frame slot's item index with a pointer into the model bank item table, or null.
+ * @param scene Trigger queue owner whose model bank is read and that stores the frame data.
+ * @param handle Resource handle of the unpacked frame data.
+ */
 void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***handle) {
     void *obj;
     ParticleEffectRelocationFrame *frame;

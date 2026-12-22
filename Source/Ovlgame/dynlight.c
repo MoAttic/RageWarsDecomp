@@ -2,7 +2,10 @@
 #include "Ovlgame/ovlgame_initializedynamiclightpool.h"
 #include "Engine/Cache/list.h"
 
-/* Initializes a list and its eight records with default state. */
+/**
+ * Initializes the active and free lists and puts the eight dynamic lights on the free list with default state.
+ * @param lightPool Dynamic light pool whose lists and light records are initialized.
+ */
 void Ovlgame_InitializeDynamicLightPool(struct CGameDynamicLight_t *lightPool) {
     f32 initialFade;
     s32 lightByteOffset;

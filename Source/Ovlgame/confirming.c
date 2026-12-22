@@ -13,6 +13,11 @@ unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
 /* Selects a field's text according to its type and option byte. */
 
 
+/**
+ * Selects a toggle row's enabled or disabled weapon text from the matching menu toggle.
+ * @param row Toggle row view whose text pointer is set from its row index.
+ * @return Always 0.
+ */
 s32 Confirming_SelectToggleRowText(ToggleRowTextView *row) {
     s32 optionType;
 
@@ -84,6 +89,10 @@ s32 Confirming_SelectToggleRowText(ToggleRowTextView *row) {
 void SoundElement_DisableMusicGainOverride(void);
 unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
 
+/**
+ * Clears the eight confirmed flags and records the first controller whose A button is pressed.
+ * @param menuOwner Controller selection view that receives the selected controller profile.
+ */
 void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner) {
     ConfirmingControllerSettingsView *settings;
     s8 *status;
@@ -110,7 +119,11 @@ void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *m
     SoundElement_DisableMusicGainOverride();
 }
 
-/** Dispatches to Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog or Control_DisableControllerPakDe with a byte read from menuStorage->widget->controllerPort, chosen by enabled. */
+/**
+ * Enables or disables the controller pak of the menu widget's controller port.
+ * @param menuStorage Profile menu context whose widget holds the controller port.
+ * @param enabled Nonzero to enable the pak, zero to disable it.
+ */
 void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
     s32 val;
     PlayerProfileMenuContext *menu = menuStorage;
@@ -124,6 +137,14 @@ void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
 }
 
 
+/**
+ * Initializes the match counters from the match setup, with a default time limit when none is given.
+ * @param duration Match length scaled into the time limit.
+ * @param mode Match mode stored in the counters.
+ * @param option Frag tag flag.
+ * @param teams Team setting.
+ * @param last Capture the flag flag.
+ */
 void Confirming_InitMatchCounters(f32 duration, s32 mode, s32 option, s32 teams, s32 last) {
     s32 i;
     CGameStatus *state = &g_gameSettings.counters;
