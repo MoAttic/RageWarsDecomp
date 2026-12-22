@@ -9,9 +9,9 @@ void alSndpSetPitch(ALSndPlayer *soundPlayer, f32 pitchBits) {
     s32 acc;
 
     acc = ((SoundPlayerEventStateView *)soundPlayer)->eventTime;
-    p.f0 = 4;
+    p.type = 4;
     acc += ((SoundPlayerEventStateView *)soundPlayer)->frameSampleCount * 0x30;
-    p.f8 = pitchBits;
-    p.f4 = acc;
+    p.value = pitchBits;
+    p.eventTime = acc;
     alEvtqPostEvent(&((SoundPlayerEventStateView *)soundPlayer)->events, (s16 *)&p, 0);
 }

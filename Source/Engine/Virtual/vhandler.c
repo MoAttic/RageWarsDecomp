@@ -71,8 +71,8 @@ void Vhandler_InitializePagerEuroExtended(void) {
     for (i = 0; i < 8; i++) {
         osSendMesg(&g_resourcePager.jobs, &g_resourcePager.channels[i], 1);
     }
-    g_resourcePager.f20 = 0;
-    osSetEventMesg(12, &g_resourcePager.completion, &g_resourcePager.f20);
+    g_resourcePager.eventMessage = 0;
+    osSetEventMesg(12, &g_resourcePager.completion, &g_resourcePager.eventMessage);
     XPlus_FillMemory(g_resourcePager.pool, 99, 0x200);
     osCreateThread(g_resourcePager.queue, 99, g_pagerWorkerRomEntry, 0, g_resourcePager.queueData, 147);
     osStartThread(g_resourcePager.queue);
@@ -382,18 +382,18 @@ void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 
   if (1)
   {
     osCreateMesgQueue(completionQueueStorage, (s32) (&completionMessage), 1);
-    blk.f28 = 3;
-    blk.f2C = sourceAddress;
-    blk.f34 = (void **) completionQueueStorage;
+    blk.operation = 3;
+    blk.sourceAddress = sourceAddress;
+    blk.completionQueue = (void **) completionQueueStorage;
     pageTableBytes = pageCount * 4;
     rounded = evenPageCount + 24;
     resourceResult = Cache_AllocateResource(0, pageTableBytes + rounded, 3, &s_virtualRegionText);
     regionAllocation = resourceResult->data;
-    blk.f30 = regionAllocation;
+    blk.region = regionAllocation;
     regionAllocation->model = (void **)resourceResult;
   }
-  ((struct Draw *)blk.f30)->allocationMode = regionLabel;
-  osSendMesg(&g_resourcePager.completion, &blk.f28, 1);
+  ((struct Draw *)blk.region)->allocationMode = regionLabel;
+  osSendMesg(&g_resourcePager.completion, &blk.operation, 1);
   osRecvMesg(completionQueueStorage, &unusedPointer, 1);
   return unusedPointer;
 }
@@ -529,8 +529,8 @@ void *Virtual_FindRegionForPage(u32 virtualPage) {
     region = (NodeVirtualFindRegionForPage *)&g_pagerRegionHead;
     if (&g_pagerRegionHead != 0) {
     loop_1:
-        firstPage = region->f4;
-        if ((virtualPage < firstPage) || (virtualPage >= (u32)(firstPage + region->f6))) {
+        firstPage = region->firstPage;
+        if ((virtualPage < firstPage) || (virtualPage >= (u32)(firstPage + region->pageCount))) {
             region = region->next;
             if (region != 0) {
                 goto loop_1;

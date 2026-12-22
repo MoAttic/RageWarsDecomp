@@ -114,8 +114,8 @@ typedef struct NodeVirtualFindRegionForPage NodeVirtualFindRegionForPage;
 struct NodeVirtualFindRegionForPage;
 struct NodeVirtualFindRegionForPage {
     struct NodeVirtualFindRegionForPage *next;
-    u16 f4;
-    u16 f6;
+    u16 firstPage;
+    u16 pageCount;
 };
 
 struct Region;

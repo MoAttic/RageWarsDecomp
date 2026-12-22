@@ -9,9 +9,9 @@ void alSndpSetPan(ALSndPlayer *soundPlayer, ALPan pan) {
     s32 acc;
 
     acc = ((SoundPlayerEventStateView *)soundPlayer)->eventTime;
-    p.f0 = 2;
-    p.f8 = pan;
+    p.type = 2;
+    p.value = pan;
     acc += ((SoundPlayerEventStateView *)soundPlayer)->frameSampleCount * 0x30;
-    p.f4 = acc;
+    p.eventTime = acc;
     alEvtqPostEvent(&((SoundPlayerEventStateView *)soundPlayer)->events, (s16 *)&p, 0);
 }

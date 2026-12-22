@@ -24,9 +24,9 @@ void alSndpSetFXMix(ALSndPlayer *soundPlayer, u8 effectMix) {
     s32 acc;
 
     acc = (s32)soundPlayer->sndState;
-    p.f0 = 8;
+    p.type = 8;
     acc += soundPlayer->target * 0x30;
-    p.f8 = effectMix;
-    p.f4 = acc;
+    p.value = effectMix;
+    p.eventTime = acc;
     alEvtqPostEvent(&soundPlayer->evtq, (s16 *)&p, 0);
 }

@@ -10,34 +10,15 @@ typedef struct OSThreadContext OSThreadContext;
 struct OSThreadContext;
 struct OSThreadContext {
     u64 at;
-    u64 v0;
-    u64 v1;
-    u64 a0;
-    u64 a1;
-    u64 a2;
-    u64 a3;
-    u64 t0;
-    u64 t1;
-    u64 t2;
-    u64 t3;
-    u64 t4;
-    u64 t5;
-    u64 t6;
-    u64 t7;
-    u64 s0;
-    u64 s1;
-    u64 s2;
-    u64 s3;
-    u64 s4;
-    u64 s5;
-    u64 s6;
-    u64 s7;
-    u64 t8;
-    u64 t9;
-    u64 gp;
-    u64 sp;
-    u64 s8;
-    u64 ra;
+    u64 returnValues[2]; /* v0, v1 */
+    u64 arguments[4]; /* a0 through a3 */
+    u64 temporaries[8]; /* t0 through t7 */
+    u64 savedRegisters[8]; /* s0 through s7 */
+    u64 extraTemporaries[2]; /* t8, t9 */
+    u64 globalPointer;
+    u64 stackPointer;
+    u64 framePointer; /* s8 */
+    u64 returnAddress;
     u64 lo;
     u64 hi;
     u32 sr;

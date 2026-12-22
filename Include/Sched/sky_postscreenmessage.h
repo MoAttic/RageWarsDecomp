@@ -45,7 +45,7 @@ struct BlockVirtualFreeVirtualRegion {
 };
 struct PagerState {
     struct PagerCounters counters;
-    s16 f20;
+    s16 eventMessage;
     char pad22[2];
     OSMesgQueue completion; /* pager completion queue, 0x18 bytes at +0x24 (g_resourcePagerCompletionQueue) */
     char list0Data[0xC0 - 0x3C];
@@ -70,11 +70,11 @@ struct PagerState {
 };
 extern struct PagerState g_resourcePager;
 struct Block10 {
-    s16 f28;
+    s16 operation;
     s16 pad;
-    s32 f2C;
-    void *f30;
-    void **f34;
+    s32 sourceAddress;
+    void *region;
+    void **completionQueue;
 };
 struct AnimationInfo {
     s32 frameCount;

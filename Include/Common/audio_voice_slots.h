@@ -18,7 +18,7 @@ struct AudioVoiceRecordView {
     s32 f08;
     s32 f0C;
     char pad10[4];
-    s32 f14;
+    s32 resetWord14;
     char pad18[0x14];
     f32 f2C;
     char pad30[4];

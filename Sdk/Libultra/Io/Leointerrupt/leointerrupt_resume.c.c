@@ -44,7 +44,7 @@ void __osLeoResume(void) {
         if (validCountValue < v1) {
             v0 = node->first + validCountValue;
             rem = v0 % v1;
-            node->msg[rem] = g_piInterruptManager.f4;
+            node->msg[rem] = g_piInterruptManager.message;
             node->validCount = node->validCount + 1;
             if (node->mtqueue->next != 0) {
                 __osEnqueueThread(&__osRunQueue, __osPopThread(&node->mtqueue));

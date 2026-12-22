@@ -934,7 +934,7 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->owner = owner;
     slot->index = slotIndex;
     slot->f38 = 0;
-    slot->f14 = 0;
+    slot->resetWord14 = 0;
     slot->f58 = 0;
     slot->f5C = 0;
     slot->fA4 = 0;
@@ -988,7 +988,7 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
         rec->f3A = (s16)negone;
         rec->f38 = 0;
         rec->f40 = negone;
-        rec->f14 = 0;
+        rec->resetWord14 = 0;
         rec->f2C = initialScale;
         rec->f58 = 0;
         rec->f5C = 0;

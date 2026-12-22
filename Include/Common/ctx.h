@@ -21,7 +21,7 @@ typedef struct Ctx Ctx;
 struct Ctx;
 struct Ctx {
     OSMesgQueue *cur;
-    s32 f4;
+    s32 message;
 };
 
 

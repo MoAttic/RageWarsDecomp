@@ -5,9 +5,9 @@
 
 struct SoundPlayerWordParameterEvent;
 struct SoundPlayerWordParameterEvent {
-    s16 f0;
-    s32 f4;
-    f32 f8;
+    s16 type;
+    s32 eventTime;
+    f32 value;
 };
 
 union ALSndpEvent;
@@ -38,9 +38,9 @@ typedef union ALSndpEvent ALSndpEvent;
 
 struct SoundPlayerByteParameterEvent;
 struct SoundPlayerByteParameterEvent {
-    s16 f0;
-    s32 f4;
-    s8 f8;
+    s16 type;
+    s32 eventTime;
+    s8 value;
 };
 
 struct SoundPlayerWordParameterEvent;
