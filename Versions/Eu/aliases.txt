@@ -4346,7 +4346,6 @@ k_InitfrontendmenusData = 0x800C6040; // rom:0xC6C40 size:0x17
 g_envFixedPointScaleFloats = 0x800C82F8; // rom:0xC8EF8 size:0x30
 k_OvldatZero = 0x800F1580; // rom:0xF2180 size:0x8
 g_slotSelectionLabelTable = 0x800EFBB4; // rom:0xF07B4 size:0x42C
-k_ResourcesEncodedWords = 0x800CBF88;
 k_yxzExtractionClampMinimum = 0x800C5D4C;
 k_yxzExtractionPolynomialCoefficientsHighAddend = 0x800C5D54;
 k_yxzExtractionPolynomialCoefficientsMiddleAddend = 0x800C5D5C;

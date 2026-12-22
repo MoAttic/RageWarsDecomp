@@ -1381,7 +1381,6 @@ g_aiDistanceBounds = 0x800C9FA0;
 k_PlayeraiTrystartplayersequenceZeroWords = 0x800C9FE4;
 g_weaponSwitchStateWordsDe = 0x800C9FEC;
 k_WeaponaiUpdatechargeandrepeatcueEncodedWords = 0x800CA2D8;
-g_debugMemoryAddressSpaceBoundaries = 0x800CB3A8;
 g_collisionSegmentBoxTrailingTolerance = 0x800CB404;
 k_CcollisionTestsegmentpolygon = 0x800CB408;
 g_gameObjectMoveToXzKeepHeightRetainedWords = 0x800CB410;
