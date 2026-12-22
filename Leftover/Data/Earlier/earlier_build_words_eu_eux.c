@@ -976,18 +976,6 @@ unsigned char g_earlierBuildBytes_eux_149070[8] = {
 #endif
 
 #if defined(VERSION_EU_X)
-unsigned char g_earlierBuildBytes_eux_149084[8] = {
-    0x4E, 0x4C, 0x4F, 0x43, 0x4B, 0x65, 0x71, 0x75,
-};
-#endif
-
-#if defined(VERSION_EU_X)
-unsigned char g_earlierBuildBytes_eux_149308[4] = {
-    0x4F, 0x57, 0x45, 0x52,
-};
-#endif
-
-#if defined(VERSION_EU_X)
 unsigned char g_earlierBuildBytes_eux_1499A4[4] = {
     0x4B, 0x65, 0x71, 0x75,
 };
