@@ -310,4 +310,49 @@ const struct {
     { 1.22173047f, 0.87266463f, 0.52359879f },
     0x0A000400,
 };
+
+/* One directory selects the first handler pair, the other selects
+ * the remaining handlers. Unused entries share the empty pair. */
+const struct {
+    const u32 *empty[2];
+    const u32 *const *handlers[15];
+    u32 reserved;
+    char animationTag[8];
+    f32 parameters[9];
+} g_earlyActorActions = {
+    { 0, 0 },
+    {
+        g_earlyActorActions.empty,
+        g_earlyActorActions.empty,
+        &g_earlyTriggeredStates.motionHandlers[2],
+        &g_earlySpawnHandlers[2],
+        &g_earlyBreakableStates.turretHandlers[2],
+        g_earlyActorActions.empty,
+        &g_earlyDeviceStates.actionHandlers[2],
+        &g_earlyDeviceStates.handlers[2],
+        g_earlyActorActions.empty,
+        &g_earlyTriggeredStates.healthHandlers[2],
+        &g_earlyBreakableStates.handlers[2],
+        g_earlyActorActions.empty,
+        g_earlyActorActions.empty,
+        g_earlyActorActions.empty,
+        g_earlyActorActions.empty,
+    },
+    0,
+    "NIM_GROU",
+    { 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1024.0f, 204.799988f, 0.899999976f, 0.0399999991f },
+};
+
+const u32 *const *const g_earlyActorInitializers[11] = {
+    0, 0,
+    g_earlyTriggeredStates.motionHandlers,
+    g_earlySpawnHandlers,
+    g_earlyBreakableStates.turretHandlers,
+    0,
+    g_earlyDeviceStates.actionHandlers,
+    g_earlyDeviceStates.handlers,
+    0,
+    g_earlyTriggeredStates.healthHandlers,
+    g_earlyBreakableStates.handlers,
+};
 #endif
