@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player.md) | [Up](../../Home.md) | [Next](../Ui/n64eng.md)
+[Prev](player.md) | [Up](../../Home.md) | [Next](../Pickup/early_definitions.md)
 
 # scene
 

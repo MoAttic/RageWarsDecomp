@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Ovlgame/scene.md) | [Up](../../Home.md) | [Next](smos.md)
+[Prev](../Pickup/early_definitions.md) | [Up](../../Home.md) | [Next](smos.md)
 
 # n64eng
 

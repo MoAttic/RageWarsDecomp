@@ -704,6 +704,8 @@
   - [dynlight](Source/Ovlgame/dynlight.md): 0 types, 1 function
   - [player](Source/Ovlgame/player.md): 2 types, 15 functions
   - [scene](Source/Ovlgame/scene.md): 2 types, 24 functions
+- Pickup
+  - [early_definitions](Source/Pickup/early_definitions.md): 3 types, 0 functions
 - Ui
   - [n64eng](Source/Ui/n64eng.md): 0 types, 3 functions
   - [smos](Source/Ui/smos.md): 0 types, 3 functions
