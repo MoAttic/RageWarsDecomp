@@ -92192,172 +92192,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148698 0x0045A698 (INFO) : AT(0x148698) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_cacheStrPlayerIcProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPlayerIcProjectsDmN64);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_cacheStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthis);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_cacheStrPthisNlocks0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisNlocks0);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_cacheStrPthisDwflagsMemAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisDwflagsMemAllocated);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_cacheStrPthisNlocks0PthisDwflagsMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisNlocks0PthisDwflagsMem);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_cacheStrGCacheCurrentdisplaylist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheCurrentdisplaylist1);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_cacheStrGCacheCurrentdisplaylist12) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheCurrentdisplaylist12);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_cacheStrPentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentry);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemAllocated);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemPersistantMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemPersistantMask);
-        . = MAX(., 0x148);
-        . = DEFINED(__align8_g_cacheStrGCacheDlistblockingDl) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheDlistblockingDl);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_cacheStrGCacheDlistvalidDl) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheDlistvalidDl);
-        . = MAX(., 0x17C);
-        . = DEFINED(__align8_g_cacheStrNdlist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlist1);
-        . = MAX(., 0x18C);
-        . = DEFINED(__align8_g_cacheStrCmutexIsmutexedGCacheMutex) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrCmutexIsmutexedGCacheMutex);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_cacheStrDwflagsMemUserFlagMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrDwflagsMemUserFlagMask);
-        . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_cacheStrPentryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryPdata);
-        . = MAX(., 0x1E4);
-        . = DEFINED(__align8_g_cacheStrPentryGCacheMementries0Pentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryGCacheMementries0Pentry);
-        . = MAX(., 0x23C);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemAllocated2);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_cacheStrGCacheAgecountPentryAgeMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheAgecountPentryAgeMem);
-        . = MAX(., 0x29C);
-        . = DEFINED(__align8_g_cacheStrPposentryDwflagsMemMemposList) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPposentryDwflagsMemMemposList);
-        . = MAX(., 0x2C4);
-        . = DEFINED(__align8_g_cacheStrPnewaddress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPnewaddress);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_cacheStrPnewaddressPposentryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPnewaddressPposentryPdata);
-        . = MAX(., 0x2F0);
-        . = DEFINED(__align8_g_cacheStrPsearchentryDwmemflagsDwflags) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPsearchentryDwmemflagsDwflags);
-        . = MAX(., 0x314);
-        . = DEFINED(__align8_g_cacheStrU32Paddress0X1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrU32Paddress0X1);
-        . = MAX(., 0x330);
-        . = DEFINED(__align8_g_cacheStrLength0X1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrLength0X1);
-        . = MAX(., 0x340);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingDecompress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingDecompress);
-        . = MAX(., 0x370);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryPcacheentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryPcacheentry);
-        . = MAX(., 0x398);
-        . = DEFINED(__align8_g_cacheStrProcesscallback) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrProcesscallback);
-        . = MAX(., 0x3A8);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryPcacheentry2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryPcacheentry2);
-        . = MAX(., 0x3DC);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPreferencedmementry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPreferencedmementry);
-        . = MAX(., 0x41C);
-        . = DEFINED(__align8_g_cacheStrPpisdest) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPpisdest);
-        . = MAX(., 0x428);
-        . = DEFINED(__align8_g_cacheStrHeader) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrHeader);
-        . = MAX(., 0x430);
-        . = DEFINED(__align8_g_cacheStrPcacheentryGCacheCacheentries0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryGCacheCacheentries0);
-        . = MAX(., 0x494);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingMask);
-        . = MAX(., 0x4BC);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementry);
-        . = MAX(., 0x4D4);
-        . = DEFINED(__align8_g_cacheStrNdlist0Ndlist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlist0Ndlist1);
-        . = MAX(., 0x4F4);
-        . = DEFINED(__align8_g_cacheStrNdlistGCacheCurrentdisplaylist) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlistGCacheCurrentdisplaylist);
-        . = MAX(., 0x51C);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingMask2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingMask2);
-        . = MAX(., 0x548);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryDwflagsMemLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryDwflagsMemLocked);
-        . = MAX(., 0x578);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsCeAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsCeAllocated);
-        . = MAX(., 0x59C);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsCeAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsCeAllocated2);
-        . = MAX(., 0x5BC);
-        . = DEFINED(__align8_g_cacheStrPmementryPcacheentryDwflagsCePendingMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPmementryPcacheentryDwflagsCePendingMask);
-        . = MAX(., 0x5F4);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryDwflagsMemUserFlag) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryDwflagsMemUserFlag);
-        . = MAX(., 0x674);
-        . = DEFINED(__align8_g_cacheStrCCacheinfo) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrCCacheinfo);
-        . = MAX(., 0x684);
-        . = DEFINED(__align8_g_cacheStrFixed) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrFixed);
-        . = MAX(., 0x694);
-        . = DEFINED(__align8_g_cacheStrLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrLocked);
-        . = MAX(., 0x6A4);
-        . = DEFINED(__align8_g_cacheStrDlistLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrDlistLocked);
-        . = MAX(., 0x6B4);
-        . = DEFINED(__align8_g_cacheStrNormal) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNormal);
-        . = MAX(., 0x6C4);
-        . = DEFINED(__align8_g_cacheStrFileSLineDSizeD) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrFileSLineDSizeD);
-        . = MAX(., 0x6E4);
-        . = DEFINED(__align8_g_cacheStrSSizeD) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrSSizeD);
-        . = MAX(., 0x6F4);
-        . = DEFINED(__align8_g_cacheStrSize0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrSize0);
-        . = MAX(., 0x700);
-        . = DEFINED(__align8_g_cacheStrAlloc) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrAlloc);
-        . = MAX(., 0x708);
-        . = DEFINED(__align8_g_cacheStrPmementryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPmementryPdata);
-        . = MAX(., 0x71C);
-        . = DEFINED(__align8_g_cacheStrMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrMem);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_cacheChecks .rdata.g_cacheChecks);
     }
     .debug_symbols_and_assets_earlier_148698.bss ADDR(.debug_symbols_and_assets_earlier_148698) + SIZEOF(.debug_symbols_and_assets_earlier_148698) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92369,11 +92208,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148DBC 0x0045ADBC (INFO) : AT(0x148DBC) SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eux_148dbc.c.o(.data);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_decompressorEntryFragment .rdata.g_decompressorEntryFragment);
     }
     .debug_symbols_and_assets_earlier_148DBC.bss ADDR(.debug_symbols_and_assets_earlier_148DBC) + SIZEOF(.debug_symbols_and_assets_earlier_148DBC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eux_148dbc.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92385,25 +92224,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148DC4 0x0045ADC4 (INFO) : AT(0x148DC4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_decmprsrStr0PowerupequcProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStr0PowerupequcProjectsDmN64);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_decmprsrStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPthis);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_decmprsrStrPentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPentry);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_decmprsrStrPreplyqueue) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPreplyqueue);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_decmprsrStrPentryDecompresscallback) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPentryDecompresscallback);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_decompressorChecks .rdata.g_decompressorChecks);
     }
     .debug_symbols_and_assets_earlier_148DC4.bss ADDR(.debug_symbols_and_assets_earlier_148DC4) + SIZEOF(.debug_symbols_and_assets_earlier_148DC4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92415,49 +92240,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_148E5C 0x0045AE5C (INFO) : AT(0x148E5C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_heapStrEctCProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrEctCProjectsDmN64);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_heapStrHeapAlignment4) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrHeapAlignment4);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_heapStrLengthSizeofCheapblock) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrLengthSizeofCheapblock);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_heapStrU32PaddressHeapAlignment1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrU32PaddressHeapAlignment1);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_heapStrPaddress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPaddress);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_heapStrPblockPusedlast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusedlast);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_heapStrPblockPthisPusedhead) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPthisPusedhead);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_heapStrPblockPfreelastPblockPfreelastPfreenext) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPfreelastPblockPfreelastPfreenext);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_heapStrPblockPfreenextPblockPfreenextPfreelast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPfreenextPblockPfreenextPfreelast);
-        . = MAX(., 0x150);
-        . = DEFINED(__align8_g_heapStrPblockPusedlastPblockPusedlastPusednext) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusedlastPblockPusedlastPusednext);
-        . = MAX(., 0x190);
-        . = DEFINED(__align8_g_heapStrPblockPusednextPblockPusednextPusedlast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusednextPblockPusednextPusedlast);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_heapStrPblockUsedHeapHeaderSize) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockUsedHeapHeaderSize);
-        . = MAX(., 0x1F4);
-        . = DEFINED(__align8_g_heapStrPusedlastPfreelast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPusedlastPfreelast);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_heapChecks .rdata.g_heapChecks);
     }
     .debug_symbols_and_assets_earlier_148E5C.bss ADDR(.debug_symbols_and_assets_earlier_148E5C) + SIZEOF(.debug_symbols_and_assets_earlier_148E5C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101574,264 +101361,51 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153698 0x0045A698 (INFO) : AT(0x153698) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_cacheStrPlayerIcProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPlayerIcProjectsDmN64);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_cacheStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthis);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_cacheStrPthisNlocks0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisNlocks0);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_cacheStrPthisDwflagsMemAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisDwflagsMemAllocated);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_cacheStrPthisNlocks0PthisDwflagsMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPthisNlocks0PthisDwflagsMem);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_cacheStrGCacheCurrentdisplaylist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheCurrentdisplaylist1);
-        . = MAX(., 0xD4);
-        . = DEFINED(__align8_g_cacheStrGCacheCurrentdisplaylist12) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheCurrentdisplaylist12);
-        . = MAX(., 0xF8);
-        . = DEFINED(__align8_g_cacheStrPentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentry);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemAllocated);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemPersistantMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemPersistantMask);
-        . = MAX(., 0x148);
-        . = DEFINED(__align8_g_cacheStrGCacheDlistblockingDl) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheDlistblockingDl);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_cacheStrGCacheDlistvalidDl) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheDlistvalidDl);
-        . = MAX(., 0x17C);
-        . = DEFINED(__align8_g_cacheStrNdlist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlist1);
-        . = MAX(., 0x18C);
-        . = DEFINED(__align8_g_cacheStrCmutexIsmutexedGCacheMutex) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrCmutexIsmutexedGCacheMutex);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_cacheStrDwflagsMemUserFlagMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrDwflagsMemUserFlagMask);
-        . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_cacheStrPentryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryPdata);
-        . = MAX(., 0x1E4);
-        . = DEFINED(__align8_g_cacheStrPentryGCacheMementries0Pentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryGCacheMementries0Pentry);
-        . = MAX(., 0x23C);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsMemAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsMemAllocated2);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_cacheStrGCacheAgecountPentryAgeMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrGCacheAgecountPentryAgeMem);
-        . = MAX(., 0x29C);
-        . = DEFINED(__align8_g_cacheStrPposentryDwflagsMemMemposList) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPposentryDwflagsMemMemposList);
-        . = MAX(., 0x2C4);
-        . = DEFINED(__align8_g_cacheStrPnewaddress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPnewaddress);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_cacheStrPnewaddressPposentryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPnewaddressPposentryPdata);
-        . = MAX(., 0x2F0);
-        . = DEFINED(__align8_g_cacheStrPsearchentryDwmemflagsDwflags) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPsearchentryDwmemflagsDwflags);
-        . = MAX(., 0x314);
-        . = DEFINED(__align8_g_cacheStrU32Paddress0X1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrU32Paddress0X1);
-        . = MAX(., 0x330);
-        . = DEFINED(__align8_g_cacheStrLength0X1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrLength0X1);
-        . = MAX(., 0x340);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingDecompress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingDecompress);
-        . = MAX(., 0x370);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryPcacheentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryPcacheentry);
-        . = MAX(., 0x398);
-        . = DEFINED(__align8_g_cacheStrProcesscallback) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrProcesscallback);
-        . = MAX(., 0x3A8);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryPcacheentry2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryPcacheentry2);
-        . = MAX(., 0x3DC);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPreferencedmementry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPreferencedmementry);
-        . = MAX(., 0x41C);
-        . = DEFINED(__align8_g_cacheStrPpisdest) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPpisdest);
-        . = MAX(., 0x428);
-        . = DEFINED(__align8_g_cacheStrHeader) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrHeader);
-        . = MAX(., 0x430);
-        . = DEFINED(__align8_g_cacheStrPcacheentryGCacheCacheentries0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryGCacheCacheentries0);
-        . = MAX(., 0x494);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingMask);
-        . = MAX(., 0x4BC);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementry);
-        . = MAX(., 0x4D4);
-        . = DEFINED(__align8_g_cacheStrNdlist0Ndlist1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlist0Ndlist1);
-        . = MAX(., 0x4F4);
-        . = DEFINED(__align8_g_cacheStrNdlistGCacheCurrentdisplaylist) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNdlistGCacheCurrentdisplaylist);
-        . = MAX(., 0x51C);
-        . = DEFINED(__align8_g_cacheStrPcacheentryDwflagsCePendingMask2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryDwflagsCePendingMask2);
-        . = MAX(., 0x548);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryDwflagsMemLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryDwflagsMemLocked);
-        . = MAX(., 0x578);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsCeAllocated) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsCeAllocated);
-        . = MAX(., 0x59C);
-        . = DEFINED(__align8_g_cacheStrPentryDwflagsCeAllocated2) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPentryDwflagsCeAllocated2);
-        . = MAX(., 0x5BC);
-        . = DEFINED(__align8_g_cacheStrPmementryPcacheentryDwflagsCePendingMask) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPmementryPcacheentryDwflagsCePendingMask);
-        . = MAX(., 0x5F4);
-        . = DEFINED(__align8_g_cacheStrPcacheentryPmementryDwflagsMemUserFlag) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPcacheentryPmementryDwflagsMemUserFlag);
-        . = MAX(., 0x674);
-        . = DEFINED(__align8_g_cacheStrCCacheinfo) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrCCacheinfo);
-        . = MAX(., 0x684);
-        . = DEFINED(__align8_g_cacheStrFixed) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrFixed);
-        . = MAX(., 0x694);
-        . = DEFINED(__align8_g_cacheStrLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrLocked);
-        . = MAX(., 0x6A4);
-        . = DEFINED(__align8_g_cacheStrDlistLocked) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrDlistLocked);
-        . = MAX(., 0x6B4);
-        . = DEFINED(__align8_g_cacheStrNormal) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrNormal);
-        . = MAX(., 0x6C4);
-        . = DEFINED(__align8_g_cacheStrFileSLineDSizeD) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrFileSLineDSizeD);
-        . = MAX(., 0x6E4);
-        . = DEFINED(__align8_g_cacheStrSSizeD) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrSSizeD);
-        . = MAX(., 0x6F4);
-        . = DEFINED(__align8_g_cacheStrSize0) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrSize0);
-        . = MAX(., 0x700);
-        . = DEFINED(__align8_g_cacheStrAlloc) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrAlloc);
-        . = MAX(., 0x708);
-        . = DEFINED(__align8_g_cacheStrPmementryPdata) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrPmementryPdata);
-        . = MAX(., 0x71C);
-        . = DEFINED(__align8_g_cacheStrMem) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.data.g_cacheStrMem);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_cacheChecks .rdata.g_cacheChecks);
     }
     .debug_symbols_earlier_153698.bss ADDR(.debug_symbols_earlier_153698) + SIZEOF(.debug_symbols_earlier_153698) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/cache_eu_153698.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153DB8 0x0045ADB8 (INFO) : AT(0x153DB8) SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsrstrpmementryg_eu_153db8.c.o(.data);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_decompressorMemoryEntry .rdata.g_decompressorMemoryEntry);
     }
     .debug_symbols_earlier_153DB8.bss ADDR(.debug_symbols_earlier_153DB8) + SIZEOF(.debug_symbols_earlier_153DB8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsrstrpmementryg_eu_153db8.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153DC4 0x0045ADC4 (INFO) : AT(0x153DC4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_decmprsrStr0PowerupequcProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStr0PowerupequcProjectsDmN64);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_decmprsrStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPthis);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_decmprsrStrPentry) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPentry);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_decmprsrStrPreplyqueue) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPreplyqueue);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_decmprsrStrPentryDecompresscallback) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.data.g_decmprsrStrPentryDecompresscallback);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_decompressorChecks .rdata.g_decompressorChecks);
     }
     .debug_symbols_earlier_153DC4.bss ADDR(.debug_symbols_earlier_153DC4) + SIZEOF(.debug_symbols_earlier_153DC4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eu_153dc4.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153E3C 0x0045AE3C (INFO) : AT(0x153E3C) SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eu_153e3c.c.o(.data);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_decompressorReplyQueue .rdata.g_decompressorReplyQueue);
     }
     .debug_symbols_earlier_153E3C.bss ADDR(.debug_symbols_earlier_153E3C) + SIZEOF(.debug_symbols_earlier_153E3C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/decmprsr_eu_153e3c.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_153E5C 0x0045AE5C (INFO) : AT(0x153E5C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_heapStrEctCProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrEctCProjectsDmN64);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_heapStrHeapAlignment4) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrHeapAlignment4);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_heapStrLengthSizeofCheapblock) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrLengthSizeofCheapblock);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_heapStrU32PaddressHeapAlignment1) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrU32PaddressHeapAlignment1);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_heapStrPaddress) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPaddress);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_heapStrPblockPusedlast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusedlast);
-        . = MAX(., 0xB4);
-        . = DEFINED(__align8_g_heapStrPblockPthisPusedhead) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPthisPusedhead);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_heapStrPblockPfreelastPblockPfreelastPfreenext) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPfreelastPblockPfreelastPfreenext);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_heapStrPblockPfreenextPblockPfreenextPfreelast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPfreenextPblockPfreenextPfreelast);
-        . = MAX(., 0x150);
-        . = DEFINED(__align8_g_heapStrPblockPusedlastPblockPusedlastPusednext) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusedlastPblockPusedlastPusednext);
-        . = MAX(., 0x190);
-        . = DEFINED(__align8_g_heapStrPblockPusednextPblockPusednextPusedlast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockPusednextPblockPusednextPusedlast);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_heapStrPblockUsedHeapHeaderSize) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPblockUsedHeapHeaderSize);
-        . = MAX(., 0x1F4);
-        . = DEFINED(__align8_g_heapStrPusedlastPfreelast) ? ALIGN(8) : .;
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.data.g_heapStrPusedlastPfreelast);
+        Source/Engine/Cache/cache_literals.c.o(.rodata.g_heapChecks .rdata.g_heapChecks);
     }
     .debug_symbols_earlier_153E5C.bss ADDR(.debug_symbols_earlier_153E5C) + SIZEOF(.debug_symbols_earlier_153E5C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Cache/heap_eu_153e5c.c.o(.bss .sbss COMMON);
+        Source/Engine/Cache/cache_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
