@@ -136,6 +136,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [level_goal](../../Include/Common/level_goal.md), [menulistscreen](../../Include/Common/menulistscreen.md), [menuimage](menuimage.md)
+- Uses: [level_goal](../../Include/Common/level_goal.md), [menulistscreen](../../Include/Common/menulistscreen.md), [archivedata](../../Include/Frontend/archivedata.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

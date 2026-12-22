@@ -15,9 +15,29 @@
 #include "types.h"
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Engine/Instance/simpinst.h"
-#include "Scene/cache_requestresource.h"
-#include "Render/setn64_getpacksection.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Render/rangenode.h"
+#include "Simpinst/simpinst_drawgroundshadow.h"
+#include "Common/actor_definition.h"
+#include "Common/model_render.h"
+#include "Scene/simple_instance_record.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Common/geometry_blend_and_instance_views.h"
+#include "Common/frustum.h"
+#include <Pr/gbi.h>
+#include "Common/sessionhandlerrow.h"
+#include "Game/builddirectionmatrix.h"
+#include "System/engine_data_source.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Common/ballisticparams.h"
+#include "Common/world.h"
+#include "Common/triple.h"
+#include "Engine/scene_drawtransitioncoloroverlay.h"
+#include "Particle/graphu64_matrixfromeulerxyz.h"
 extern char g_actorParticleEffectSystem[];
 extern CQuatern Insthdr_BuildActorGroundRotation(char *obj);
 extern void MatrixFromQuaternion(f32 *, f32 *);
+
+
 #endif

@@ -3,6 +3,8 @@
 #include "Menu/player_settings_text.h"
 #include "Common/gameplay_settings.h"
 #include "Game/game.h"
+#include "types.h"
+#include "Menu/menu_item_views.h"
 struct COptions;
 struct CPlayerOptions;
 /* The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player
@@ -110,4 +112,18 @@ static __inline__ void PlayerOptions_Reset(struct CPlayerOptions *player, s8 con
     player->talsetPosse = 0;
     PLAYER_SET_DEFAULT_NAME((u8 *)player);
 }
+
+#if (defined(VERSION_EU) || defined(VERSION_EU_X))
+extern s16 g_playerResultScoreFields[];
+#endif
+
+#if (defined(VERSION_EU) || defined(VERSION_EU_X))
+extern s16 g_playerRewardScoreFields[];
+#endif
+
+extern const char g_gamePersistentData[];
+
+extern void Items_PrepareControllerReturn(void);
+
+extern s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder);
 #endif

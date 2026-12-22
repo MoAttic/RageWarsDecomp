@@ -1,7 +1,7 @@
 #ifndef COMMON_AUDIO_INITIALIZE_H
 #define COMMON_AUDIO_INITIALIZE_H
 #include "types.h"
-#include "Common/audio_queues.h"
+#include "Common/packed_callback_symbols.h"
 typedef struct AudioTask {
     u32 type, flags;
     void *boot; u32 bootSize;

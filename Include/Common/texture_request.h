@@ -2,8 +2,8 @@
 #define COMMON_TEXTURE_REQUEST_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
-#include "Scene/cache_requestresource.h"
-#include "Textload/s_texturetext.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 #if defined(VERSION_US_REV1)
 extern s32 g_textureVariationBypassEnabled;
 extern char addrLow_Textload_PrepareTextureVariation_us_rev1;

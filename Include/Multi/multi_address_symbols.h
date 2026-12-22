@@ -9,7 +9,7 @@
 /* Symbols that exist only at a fixed ROM address; each is referenced through its address. */
 extern char g_playerSettingsSlotNumberFormat[];
 extern char g_playerViewRenderContextPlayerNamesDe[];
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 extern struct List g_controllerPakEnabledDialogResource;
 extern char g_menuResidentRegionStart;
 extern char Player_FreeAlternatePlayerSettingsScreen_Address[];

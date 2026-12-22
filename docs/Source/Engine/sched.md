@@ -64,6 +64,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [sky_postscreenmessage](../../Include/Sched/sky_postscreenmessage.md)
 - Used By: none
 - Related Blobs: none

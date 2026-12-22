@@ -3,6 +3,13 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/weapon_marker_and_profile_views.h"
+#include "Common/effectrender.h"
+#include "Common/lens_flare.h"
+#include "Common/approachlocation.h"
+#include "Common/globals.h"
+#include "Common/shared_debugfield.h"
+#include "Ui/Tsmos/Screens/pakinterfacescreen.h"
+#include "Common/menu_ui_providers.h"
 struct WeaponPlayerPermissionView;
 typedef struct WeaponPlayerPermissionView WeaponPlayerPermissionView;
 
@@ -131,4 +138,8 @@ extern void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFir
 extern void YawMatrixLocal(void *, float);
 extern void Playerai_StartPrimaryAttachedSound(struct Player *actor, s32 soundId);
 extern void YawMatrixLocal(void *, f32);
+
+extern float g_playerSwimConstants;
+
+extern void Weaponai_DrawRedMarkerQuad(void *, void *);
 #endif

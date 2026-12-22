@@ -10,4 +10,6 @@ extern float g_soundContextVolumePercentScale, g_soundContextInitialPlaybackScal
 extern void Audiomgr_InitializeAudioWorker(ALSynConfig *, s32, struct AudioInitializeTiming *);
 extern s32 g_audioWorkerThreadPriority;
 extern s32 g_audioFxConfigParams;
+
+extern float g_playerSequenceWaitLimit;
 #endif

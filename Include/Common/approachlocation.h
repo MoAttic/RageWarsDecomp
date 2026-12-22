@@ -8,7 +8,7 @@ extern f32 Gobjinst_GetActorRadius(Actor_u1 *actor);
 
 #include "Common/small_records.h"
 #include "Ai/Playerai/playerai_playerai.h"
-#include "Ai/Cbarrel/barrel_getsignedangletopoint.h"
+#include "Ai/player_symbols.h"
 #include "Common/level_actor.h"
 struct LevelActor;
 struct LevelActor;
@@ -17,7 +17,7 @@ struct LevelActor;
 #include "Common/runtime_declarations.h"
 #include "Common/rendersortrecord.h"
 #include "Common/probe.h"
-#include "Fx/normalize_vector.h"
+#include "Fx/sky_postscaledscreenmessage_data.h"
 #include "Graphu64/graphu64_getangledistance.h"
 
 extern f32 k_barrelTargetAimOffsets[],g_actorApproachRadiusMargin;

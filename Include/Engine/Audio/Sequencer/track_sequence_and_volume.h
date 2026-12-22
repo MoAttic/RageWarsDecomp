@@ -12,7 +12,7 @@
 #include "Engine/Audio/sequencer.h"
 #include "../../../../Sdk/Include/LibgultraInferred/cseq.H"
 #include <platform_sdk.h>
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "Engine/defs.h"
 extern f32 g_sequencerContextVolumeScale;
 extern f32 g_sequencerFallbackDuration;

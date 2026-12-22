@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [small_records](../../Common/small_records.md), [types](../../types.md)
-- Used By: [cteamselect](../../../Source/Ai/cteamselect.md), [nav](../../../Source/Ai/nav.md), [Source/Ai/player](../../../Source/Ai/player.md), [player_updateplayercamera](../../../Source/Ai/player_updateplayercamera.md), [playerai](../../../Source/Ai/playerai.md), [Source/Ai/weapon](../../../Source/Ai/weapon.md), [weaponai](../../../Source/Ai/weaponai.md), [ai_tables](../../../Source/Data/Ai/ai_tables.md), [Source/Data/Overlays/Weaponslot/constants](../../../Source/Data/Overlays/Weaponslot/constants.md), [ai](../../../Source/ai.md)
+- Used By: [pickup_definitions](../../Pickup/pickup_definitions.md), [cteamselect](../../../Source/Ai/cteamselect.md), [nav](../../../Source/Ai/nav.md), [Source/Ai/player](../../../Source/Ai/player.md), [player_updateplayercamera](../../../Source/Ai/player_updateplayercamera.md), [playerai](../../../Source/Ai/playerai.md), [Source/Ai/weapon](../../../Source/Ai/weapon.md), [weaponai](../../../Source/Ai/weaponai.md), [ai_tables](../../../Source/Data/Ai/ai_tables.md), [Source/Data/Overlays/Weaponslot/constants](../../../Source/Data/Overlays/Weaponslot/constants.md), [ai](../../../Source/ai.md)
 - Related Blobs: none

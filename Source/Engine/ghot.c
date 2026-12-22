@@ -1,7 +1,7 @@
 #include "Engine/ghot.h"
 #include "Fx/externs.h"
 #include "Common/animationtriggerdefinition.h"
-#include "System/events_delivercontacteffect.h"
+#include "System/engine_data_source.h"
 #include "Particle/particle_spawneffectgroup.h"
 
 /* GHOT.CPP */

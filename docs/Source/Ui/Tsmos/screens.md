@@ -462,6 +462,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [pakinterfacescreen](Screens/pakinterfacescreen.md)
+- Uses: [pakinterfacescreen](Screens/pakinterfacescreen.md), [scenariosetupscreen](Screens/scenariosetupscreen.md)
 - Used By: none
 - Related Blobs: none

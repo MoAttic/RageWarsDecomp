@@ -152,6 +152,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [approachlocation](../../Include/Common/approachlocation.md), [visdata](visdata.md)
+- Uses: [approachlocation](../../Include/Common/approachlocation.md), [rangenode](../../Include/Render/rangenode.md), [visdata](visdata.md)
 - Used By: none
 - Related Blobs: none

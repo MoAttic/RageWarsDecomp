@@ -1,6 +1,8 @@
 #ifndef PICKUP_PICKUP_DEFINITIONS_H
 #define PICKUP_PICKUP_DEFINITIONS_H
 #include "types.h"
+#include "Ai/Weapon/weapon.h"
+#include "Common/gameplay_transition.h"
 
 struct PickupHealthDefinition;
 struct PickupPowerupDefinition;
@@ -57,4 +59,7 @@ extern struct PickupPowerupDefinition g_pickupPowerupDefinitions[4];
 extern struct PickupWeaponDefinition g_pickupWeaponDefinitions[6];
 extern struct PickupHealthDefinition g_pickupHealthDefinitions[8];
 extern struct PickupSpecialDefinition g_pickupSpecialDefinitions[3];
+
+struct Shared_PickupAmmoDefinition;
+/* Returns the ammo definition record whose id is bonusId, or null when none matches. */
 #endif

@@ -2,4 +2,6 @@
 #define DATA_PLAYER_CALLBACKS_PLAYER_SEQUENCE_CALLBACK_ADDRESSES_H
 extern char g_playerStateLinkRecordRomLinkTarget_ResetPlayerWeaponLock[];
 extern char g_playerStateLinkRecordRomLinkTarget_EnterStoppedSequenceState[];
+
+extern char g_playerLateStateLinkRecordLeadingTarget[];
 #endif

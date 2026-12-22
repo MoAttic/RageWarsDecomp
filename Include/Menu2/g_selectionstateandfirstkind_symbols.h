@@ -1,6 +1,7 @@
 #ifndef MENU2_G_SELECTIONSTATEANDFIRSTKIND_SYMBOLS_H
 #define MENU2_G_SELECTIONSTATEANDFIRSTKIND_SYMBOLS_H
 #include "types.h"
+#include "Frontend/frontend_address_symbols.h"
 #if (defined(VERSION_DE))
 extern char addrLow_Character_CreateSelectionMenuGerman[];
 extern char g_character_UpdateCharacterPreviewEntry[];
@@ -15,4 +16,6 @@ extern char g_selection_ReturnCharacterEventZeroDEntry[];
 extern char g_selection_CancelCharacterConfirmationEntry[];
 extern char g_selection_ReadSelectionSlotEntry[];
 #endif
+
+
 #endif

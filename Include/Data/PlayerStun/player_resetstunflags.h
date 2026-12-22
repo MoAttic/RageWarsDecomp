@@ -2,4 +2,6 @@
 #define DATA_PLAYER_STUN_PLAYER_RESETSTUNFLAGS_H
 extern char addrLow_Player_ResetStunFlags[];
 extern char g_playerUntimedStateTrailingCallbackTarget[];
+
+extern char addrLow_Player_ResetStunAndReleaseHandles[];
 #endif

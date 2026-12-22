@@ -240,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [integerstate2c](../../../Include/Common/integerstate2c.md), [output](../../../Include/Common/output.md), [contpad](../../Engine/contpad.md)
+- Uses: [farthest](../../../Include/Ai/Nav/farthest.md), [game_session](../../../Include/Common/game_session.md), [integerstate2c](../../../Include/Common/integerstate2c.md), [output](../../../Include/Common/output.md), [contpad](../../Engine/contpad.md)
 - Used By: none
 - Related Blobs: none

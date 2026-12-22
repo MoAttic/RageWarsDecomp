@@ -1,4 +1,4 @@
-#include "Menu/Level/level_symbols.h"
+#include "Menu/menu.h"
 extern u32 g_gameSettingsOptionFlags; /* the option word at the start of g_gameSettings */
 
 #if defined(VERSION_US_REV1)

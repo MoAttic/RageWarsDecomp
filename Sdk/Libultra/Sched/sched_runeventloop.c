@@ -1,8 +1,6 @@
 #include "Frontend/screen_video_mode.h"
 #include "System/sound_context_music_and_voice_control.h"
-#include "Sched/sched_handleretrace.h"
-#include "Sched/sched_handlerspcompletion.h"
-#include "Sched/sched_handletaskcommands.h"
+#include "Sched/sky_postscreenmessage.h"
 
 #if !(defined(VERSION_EU) || defined(VERSION_US))
 

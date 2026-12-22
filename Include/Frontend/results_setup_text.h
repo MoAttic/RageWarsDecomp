@@ -1,7 +1,7 @@
 #ifndef FRONTEND_RESULTS_SETUP_TEXT_H
 #define FRONTEND_RESULTS_SETUP_TEXT_H
 #include "Common/shared_gameslot.h"
-#include "Common/Lone/g_languageindex.h"
+#include "Common/packed_callback_symbols.h"
 struct ResultsHeadingCharacter;
 struct Shared_Game;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

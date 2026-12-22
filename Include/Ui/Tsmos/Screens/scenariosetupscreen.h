@@ -8,12 +8,13 @@ typedef struct ArenaCatalogueEntry {
     s32 value;
 } ArenaCatalogueEntry;
 typedef s32 (*ScenarioCatalogueEventHandler)(void *, s32, s32, s32, s32);
-#include "Menu/Extraoptions/menu_refreshextraoptionlocks_symbols.h"
+#include "Menu/Extraoptions/menu_openoptionskeypad_data_symbols.h"
 #include "Common/runtime_declarations.h"
 #include "Achieve/match_getresulttext.h"
 #include "types.h"
-#include "Common/Lone/g_languageindex.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/effectrender.h"
+#include "Multi/player_slots.h"
 struct ResourceBank;
 extern struct ResourceBank g_scenarioResultRowWidgetIds[];
 
@@ -77,4 +78,6 @@ s32 ScenarioSetup_OpenResultsScreen(void *root);
 /* Catalogue widget pairs, catalogue event handlers and the per-profile-slot tables the scenario setup screen reads. */
 extern ArenaCatalogueEntry g_scenarioCatalogueWidgetPairs[];
 extern ScenarioCatalogueEventHandler g_scenarioCatalogueEventHandlers;
+
+extern s32 PAKInterface_GetNextPlayerToChooseName(void);
 #endif

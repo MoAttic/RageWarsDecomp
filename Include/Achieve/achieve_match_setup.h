@@ -30,4 +30,8 @@ struct PlayerLoadoutSelectionView;
 void Achieve_ApplyPlayerOptionOverrides(struct PlayerLoadoutSelectionView *p);
 struct WeaponPlayer;
 void Achieve_EnableLevelWeapons(struct WeaponPlayer *player);
+
+extern void Achieve_OpenResultsFrontend(void);
+
+extern void CPlayerPreview_ResetSelectionMessageState(void);
 #endif

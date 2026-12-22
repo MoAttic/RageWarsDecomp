@@ -20,12 +20,12 @@
 #include "Common/playerprofiles.h"
 #include "Menu/Items/game_and_player_options.h"
 #include "Common/game_session.h"
-#include "Ai/Nav/scaled_initplayerstate.h"
+#include "Ai/Nav/farthest.h"
 #include "Fx/contpad_initcontrollerinput.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/list.h"
 #include "Cache/cache_allocateresourceat.h"
-#include "Source/itemmenu.h"
+#include "Source/ovlgame.h"
 #include "Common/pakqueuestate.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Voice/voice.h"
@@ -68,7 +68,7 @@
 #define ACTORPART_PART1_T28C g_Player_BuildWeaponHandTransformAddressEuX
 #endif
 
-#include "Menu/initview.h"
+#include "Menu/menu.h"
 #include "Achieve/achieve.h"
 /* Initialises an actor and its embedded part at 0x2E8: sets the shared table pointers and flag bits (one flag
  * depends on g_frontendScreenStatus.settings.local), runs the part setup calls, then copies the view's position into the actor. */
@@ -333,7 +333,6 @@ void Player_InitActorHudState(SharedPlayer *actor) {
     }
     Cinema_SetPlaybackFlag();
 }
-#include "Player/playerai_initializeplayerhealth.h"
 #include "Ai/Devices/Movingai/movingai.h"
 /* Phase1 source candidate; contract holds and immutable inputs in per-function JSON. */
 /** Reset a player for a new life: restore health, clear status timers and effects, and drop any carried object. */

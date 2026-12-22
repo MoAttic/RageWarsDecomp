@@ -1,7 +1,7 @@
 #include "Common/approachlocation.h"
 #include "Engine/Unicol/Instcol/instcol.h"
-#include "Engine/Unicol/Instcol/instcol_processentitycontacts.h"
-#include "System/events_delivercontacteffect.h"
+#include "Engine/Unicol/instcol.h"
+#include "System/engine_data_source.h"
 #include "Collide/ccollision_intersectsegmentbox.h"
 #include "Scene/cache_allocateresourceat.h"
 

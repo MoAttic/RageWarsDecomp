@@ -1,6 +1,6 @@
 #ifndef ENGINE_INSTANCE_GOBJINST_GETACTOROFFSETPOSITIONANDMODEL_H
 #define ENGINE_INSTANCE_GOBJINST_GETACTOROFFSETPOSITIONANDMODEL_H
-#include "Engine/Instance/Gobjinst/gastate_advancerootmotion_data.h"
+#include "Engine/Instance/Gobjinst/gobjinst_drawteammaskedmodel.h"
 #include "Engine/map.h"
 #include "Common/actorresourceheader.h"
 extern CVector3 *Gobjinst_TransformVectorByActorAim(CVector3 *out, void *actor, CVector3 localVector);

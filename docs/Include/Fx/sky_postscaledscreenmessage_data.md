@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [sky_postscaledscreenmessage_encoded_words](../../Source/Data/sky_postscaledscreenmessage_encoded_words.md), [fx](../../Source/fx.md)
+- Used By: [approachlocation](../Common/approachlocation.md), [sky_postscaledscreenmessage_encoded_words](../../Source/Data/sky_postscaledscreenmessage_encoded_words.md), [fx](../../Source/fx.md)
 - Related Blobs: none

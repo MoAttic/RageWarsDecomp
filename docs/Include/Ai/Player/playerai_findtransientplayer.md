@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [small_records](../../Common/small_records.md), [types](../../types.md)
-- Used By: [actionai](../../../Source/Ai/Devices/actionai.md), [spawnai](../../../Source/Ai/Devices/spawnai.md), [Source/Ai/player](../../../Source/Ai/player.md), [playerai](../../../Source/Ai/playerai.md), [camera](../../../Source/Camera/camera.md), [control](../../../Source/Engine/control.md), [geometry](../../../Source/Engine/geometry.md), [Source/Engine/scene](../../../Source/Engine/scene.md), [Source/Engine/session](../../../Source/Engine/session.md), [Source/Ovlgame/scene](../../../Source/Ovlgame/scene.md)
+- Used By: [player_controller_reset_views](../../Render/player_controller_reset_views.md), [actionai](../../../Source/Ai/Devices/actionai.md), [spawnai](../../../Source/Ai/Devices/spawnai.md), [Source/Ai/player](../../../Source/Ai/player.md), [playerai](../../../Source/Ai/playerai.md), [camera](../../../Source/Camera/camera.md), [control](../../../Source/Engine/control.md), [geometry](../../../Source/Engine/geometry.md), [Source/Engine/scene](../../../Source/Engine/scene.md), [Source/Engine/session](../../../Source/Engine/session.md), [Source/Ovlgame/scene](../../../Source/Ovlgame/scene.md)
 - Related Blobs: none

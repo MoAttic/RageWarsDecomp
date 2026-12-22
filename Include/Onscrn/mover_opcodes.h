@@ -1,5 +1,6 @@
 #ifndef ONSCRN_MOVER_OPCODES_H
 #define ONSCRN_MOVER_OPCODES_H
+#include "types.h"
 
 /* Opcodes of the HUD mover scripts run by OnScreen_UpdateMoverScript. */
 enum {
@@ -11,4 +12,6 @@ enum {
     MOVER_STOP = 6   /* mover off */
 };
 
+
+extern void Text_DrawTileGrid(void *handle, s32 index, s32 initialX, s16 initialY, f32 scaleX, f32 scaleY, s32 scaled);
 #endif

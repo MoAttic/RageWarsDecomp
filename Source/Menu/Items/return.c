@@ -1,6 +1,6 @@
-#include "Menu/Items/items_preparecontrollerreturn.h"
-#include "Menu/identifier.h"
-#include "Pickup/pickup.h"
+#include "Menu/Items/game_and_player_options.h"
+#include "Menu/menu.h"
+#include "Pickup/pickup_cancollect.h"
 
 #if defined(VERSION_EU) || defined(VERSION_US_REV1)
 /* Stores what Menu_ClassifyResourceRange returns for g_activeActorKind in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1. */

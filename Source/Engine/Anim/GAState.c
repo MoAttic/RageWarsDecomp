@@ -1,5 +1,5 @@
 #include "Game/builddirectionmatrix.h"
-#include "Scene/cache_requestresource.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "System/polytrak2_interpolatejointquaternion.h"
 #include "Engine/Anim/BitArray.h"
 #include "Engine/session.h"
@@ -7,7 +7,6 @@
 #include "Engine/Anim/compressed_motion.h"
 #include "Scene/cache_allocatememory.h"
 #include "Common/animation_pool.h"
-#include "Scene/cache_allocateresourceat.h"
 #include "Game/soundinfo.h"
 
 /* GASTATE.CPP */

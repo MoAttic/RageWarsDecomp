@@ -1,6 +1,7 @@
 #ifndef FRONTEND_CONTROLLERPAK_MESSAGE_POOL_H
 #define FRONTEND_CONTROLLERPAK_MESSAGE_POOL_H
 #include "Data/totals_panels.h"
+#include "types.h"
 
 /* Declarations of the text strings split out of the controller pak message pool and the menu text pools, per version. */
 
@@ -998,4 +999,6 @@ extern char g_usRev1Text_loadSaveLoadMenu[8];
 extern char g_saveLoadHealthAmmoMenuTextPool[8];
 #endif
 
+
+extern void Preview_DrawMenuModelItem(struct MenuModelItem *item);
 #endif

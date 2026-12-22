@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
+- Uses: [teammenu](../../../Include/Menu/teammenu.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
 - Used By: none
 - Related Blobs: none

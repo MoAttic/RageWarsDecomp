@@ -5,7 +5,7 @@
 #include "Menu/options_types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
-#include "Results/results_updateresultsheading_data.h"
+#include "Results/frontend_activateresultsaction.h"
 struct PlayerStatisticsCountView;
 typedef struct PlayerStatisticsCountView PlayerStatisticsCountView;
 

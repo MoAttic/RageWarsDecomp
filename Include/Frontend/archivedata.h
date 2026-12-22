@@ -7,6 +7,12 @@
 #include "Common/menu_screen_elements.h"
 #include "Common/runtime_declarations.h"
 #include "Frontend/layout.h"
+#include "Frontend/results_player_panels.h"
+#include "Common/menu_options_and_results.h"
+#include "Common/pak_player_panel.h"
+#include "Common/archive_chunk_images.h"
+#include "Common/name.h"
+#include "Common/resultsoptionsscreen.h"
 struct ArchiveFontRecord;
 struct ArchiveMapEntry;
 struct ArchiveTextIndexEntry;
@@ -133,4 +139,33 @@ typedef struct t_resource {
 } t_resource;
 
 extern struct t_resource g_frontendResourceState;
+
+extern void Equip_LoadEquipmentSelections(s32);
+
+extern void Frontend_AccumulatePlayerStatistics(void);
+
+extern s32 Frontend_CheckOwnedProfileIds(s32 player);
+
+extern void Frontend_SetPlayerProfileLink(s32 first, s32 second, s32 index);
+
+extern s32 Join_GetJoinRequestRank(void);
+
+extern void Node_ReleaseChunkImages(s32 index);
+
+extern int PAKInterface_FindReadyTransferPlayer(void);
+
+extern void PAKInterface_SetScreenPhase(s32 value);
+
+extern void PAKInterface_UpdatePlayerPanelAnimations(s32 event);
+
+/* The pak and name-entry menu block, allocated from Scene memory while the menu runs. */
+extern struct PakMenuController *g_pakProfileScreenState;
+
+extern int Results_GetWeaponIconValue(int id);
+
+extern void Results_LoadTrialCompletionFlags(void);
+
+extern void Results_MarkLinkedTrialsAvailable(void *);
+
+extern void Results_UpdateResultsHeading(void);
 #endif

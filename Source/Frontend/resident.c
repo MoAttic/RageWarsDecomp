@@ -1,5 +1,5 @@
-#include "Common/Lone/resident_choice_screen.h"
-#include "Scene/cache_freememory.h"
+#include "Common/packed_callback_symbols.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/menu_match_globals.h"
 #include "Frontend/menuimage.h"
 #include "Frontend/menu_image.h"

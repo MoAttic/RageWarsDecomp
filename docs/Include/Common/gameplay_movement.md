@@ -111,5 +111,5 @@ No docblock yet.
 ## Related
 
 - Uses: [level_placement](level_placement.md), [shared_scratch](shared_scratch.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: none
+- Used By: [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md)
 - Related Blobs: none

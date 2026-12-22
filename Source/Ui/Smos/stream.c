@@ -1,5 +1,5 @@
 #include "Resmgr/resmgr_string_memory.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/selectionscreenstate.h"
 
 /** Copy the same global float to two destinations. */

@@ -4,6 +4,7 @@ extern int g_difficulty;
 extern int g_playerCount;
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/vector.h"
 /* Globals and functions placed by the symbol map; no C definition exists. */
 extern char g_PlayerEnterRunEndWaitCallbackAddressUs[];
 extern char g_PlayerInterpolateTravelTargetCallbackAddressUs[];
@@ -87,4 +88,26 @@ extern void *g_playerSourceEffectFinalMessage[];
 extern void *g_playerSourceEffectOwnerFormatEuropean[];
 extern void *g_playerSourceEffectOwnerFormat[];
 extern void *g_playerSourceEffectStartMessage[];
+
+extern f32 Barrel_GetSignedAngleToPoint(void *actor, CVector3 point);
+
+extern s32 g_actorBehaviorDispatchModes[];
+
+#if defined(VERSION_DE)
+extern const f32 g_Nav_ResetPatrolRouteSelectionConstants[2];
+#endif
+
+extern void Link_DispatchObjectLinks(s32 triggerKey, s32 triggerFlags, void *actor);
+
+extern void Player_StartSourceEffect(void *actor, void *effectSource);
+
+extern void Playerai_UpdateSequenceWait(void *);
+
+/* The relation lookup multiplies row*columns+column by the stored byte stride.
+ * The ROM lookup reads that byte after this eight-byte buffer header. */
+
+/* The result is transported as a complete integer register; entries are bytes. */
+s32 Route_GetRouteRelation(void *table, s32 row, s32 column);
+
+extern s32 Weaponai_TryRequestFiringState(void *, void *);
 #endif

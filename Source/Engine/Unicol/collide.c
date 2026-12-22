@@ -1,9 +1,6 @@
-#include "Engine/Unicol/Collide/ccollision_traceactormotion.h"
+#include "Engine/Unicol/Collide/ccollision_testoffsetpolygon.h"
 #include "Polycol/polycol_tracegeometry.h"
 #include "Polycol/cpolycollision_traceceilingtriangle.h"
-#include "Engine/Unicol/Collide/ccollision_testoffsetpolygon.h"
-#include "Engine/Unicol/Collide/ccollision_testraycylinder.h"
-#include "Engine/Unicol/Collide/ccollision_testsegmentpolygon.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Sched/sky_postscreenmessage.h"
 

@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: none
+- Used By: [weapon_switch_actions](../Weapons/weapon_switch_actions.md)
 - Related Blobs: none

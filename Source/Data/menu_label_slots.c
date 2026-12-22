@@ -1,11 +1,10 @@
 #include "Data/rest_source_records.h"
-#include "Constants/credits_lines_data.h"
-#include "Constants/pak_ok_label_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 #include "MenuLabelSlots/menu_label_slots.h"
 
 /* MENU_LABEL_SLOTS.CPP */
 #if defined(VERSION_US_REV1)
-#include "Constants/k_menulabeltextpointers.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *k_menuLabelTextDirectory[6] = {
     g_SkyPostscaledscreenmessageEncodedBytes, k_menuLabelTextPointers, &k_menuLabelTextPointers[4], &k_menuLabelTextPointers[5],
     &k_menuLabelTextPointers[6], &k_menuLabelTextPointers[8],
@@ -46,8 +45,8 @@ void *g_pickupLabelDirectory[103] = {
 
 #if defined(VERSION_US_REV1)
 
-#include "Constants/menu_on_label_data.h"
-#include "Constants/menu_no_label_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_itemLabelSlots[187] = {
     g_usRev1Text_bullet, g_usRev1Text_energyRound, g_usRev1Text_explosiveRound, g_usRev1Text_cerebralBoreItemLabel,
     g_usRev1Text_pfmMine, g_usRev1Text_sentryTurret, g_usRev1Text_ironClaw, s_itemMultiplayerAchievement_TeleportMineCopy,
@@ -100,7 +99,7 @@ void *g_itemLabelSlots[187] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/menu_abbreviations_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_menuAbbreviationAndFtLabelSlots[2] = {
     g_MenuAbbreviationsStorage, g_usRev1Text_ft,
 };
@@ -161,7 +160,7 @@ void *g_inventoryLabelSlot[17] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/menu_okay_label_word_eu_x_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_menuOkayLabelSlot[1] = {
     g_menuOkayLabelWordEuX,
 };
@@ -174,14 +173,14 @@ void *g_gameTitleLabelSlots[2] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/menu_label_number_text.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_menuNumberLabelSlot[1] = {
     g_menuNumberLabelText,
 };
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/s_nrwetext.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_nrweLabelSlot[1] = {
     s_nrweText,
 };
@@ -198,7 +197,7 @@ void * g_nrweBlankLabelSlots[29] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/s_othergametext.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_otherGameLabelSlot[1] = {
     s_otherGameText,
 };
@@ -269,14 +268,14 @@ void *g_confirmationLabelSlot[10] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/menu_no_label_word_eu_x_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_menuNoLabelSlot[1] = {
     g_menuNoLabelWordEuX,
 };
 #endif
 
 #if defined(VERSION_US_REV1)
-#include "Constants/menu_digit_labels_data.h"
+#include "Constants/setup_updatenamecursor_data.h"
 void *g_optionLabelSlots[224] = {
     s_cheatOptions_Cheats, g_usRev1Text_loadInGameMenuOptionLabel, g_usRev1Text_save, g_usRev1Text_enterCheat,
     g_usRev1Text_joinNow, g_usRev1Text_waiting, g_usRev1Text_connect, g_usRev1Text_goBackInGameMenuOptionLabel,

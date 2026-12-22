@@ -2,7 +2,7 @@
 #define COMMON_CONTROLLER_MOTOR_STATE_H
 #include "types.h"
 #include "Common/Lone/controller_motor_start_data.h"
-#include "Common/boot_memory_and_thread_boundaries.h"
+#include "Common/packed_callback_symbols.h"
 #include "../../Sdk/Include/Libultra/Io/crc.h"
 
 

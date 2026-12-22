@@ -9,6 +9,8 @@
 #include "Menu/Items/Scene/scene_buildcachedgeometry.h"
 #include "Common/gameplay_camera.h"
 #include "Common/aiprofile.h"
+#include "Common/group.h"
+#include "types.h"
 struct ViewFlags;
 struct Overlay;
 struct View;
@@ -36,4 +38,10 @@ void Camera_UpdateViewportLayoutAndBounds(struct ScreenMessageOwner *state);
 extern const char g_camerasText[];
 extern CCameraText * Camera_PostScreenMessage(struct ScreenMessageOwner *owner, struct GameplayCamera *pool, u8 *text);
 
+
+extern void CCinema_ResetSequenceContext(void);
+
+extern void Gsky_GetFloorSurfaceShake(void*,CVector3*);
+
+extern void Gsky_SetDamageEffect(void *, s32, s32);
 #endif

@@ -8,7 +8,7 @@ extern int g_gameModeTransitionFrames;
 extern float g_creditsScrollPosition;
 #include "Common/timing_world.h"
 #include "Frontend/frontend_address_symbols.h"
-#include "Common/Lone/screen_image_resources_enabled.h"
+#include "Common/packed_callback_symbols.h"
 #include "Engine/Instance/insthdr.h"
 #include "Common/gameplay_camera.h"
 #include "Common/menu_model_preview.h"

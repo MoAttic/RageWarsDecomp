@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [mtx](../Common/mtx.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
-- Used By: [Source/Ai/player](../../Source/Ai/player.md)
+- Used By: [Source/Ai/player](../../Source/Ai/player.md), [Source/Frontend/widget](../../Source/Frontend/widget.md)
 - Related Blobs: none

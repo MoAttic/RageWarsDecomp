@@ -1,4 +1,4 @@
-#include "Scene/cache_requestresource.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/cache_releaseresource.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/session.h"

@@ -208,6 +208,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [player_join_requests](../../../Include/Common/player_join_requests.md), [widget_texture_retention](../../../Include/Common/widget_texture_retention.md), [N64_Eng](../Quag/N64_Eng.md), [SM_SMngr](SM_SMngr.md), [Source/menu](../../menu.md)
+- Uses: [player_join_requests](../../../Include/Common/player_join_requests.md), [widget_texture_retention](../../../Include/Common/widget_texture_retention.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [N64_Eng](../Quag/N64_Eng.md), [SM_SMngr](SM_SMngr.md)
 - Used By: none
 - Related Blobs: none

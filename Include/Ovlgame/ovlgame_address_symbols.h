@@ -13,7 +13,7 @@
 #include "Ai/ai_shared_symbols.h"
 #include "Engine/geometry.h"
 #include "Common/ballisticparams.h"
-#include "Common/Lone/controller_rumble_pool.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/effectrender.h"
 #include "Data/Overlays/Credits/objectdata_addresses.h"
 #include "Engine/cheats.h"

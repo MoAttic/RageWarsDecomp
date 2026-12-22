@@ -3,7 +3,7 @@
 extern int g_controllerPakState[];
 #include "Frontend/frontend.h"
 #include "Ai/player_symbols.h"
-#include "Common/Lone/controller_rumble_pool.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/contreadformat.h"
 #include "types.h"
 #include "Common/runtime_declarations.h"

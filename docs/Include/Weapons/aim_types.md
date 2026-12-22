@@ -72,6 +72,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md)
-- Used By: [multiplayeroptions](../Common/multiplayeroptions.md)
+- Uses: [objb](../Common/objb.md), [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md)
+- Used By: [multiplayeroptions](../Common/multiplayeroptions.md), [Source/Ovlgame/scene](../../Source/Ovlgame/scene.md)
 - Related Blobs: none

@@ -240,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menulistscreen](../../Include/Common/menulistscreen.md), [player_join_requests](../../Include/Common/player_join_requests.md)
+- Uses: [menulistscreen](../../Include/Common/menulistscreen.md), [player_join_requests](../../Include/Common/player_join_requests.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 #include "Common/game_session.h"
 #include "Ui/Tsmos/TSMOS.h"
-#include "Resmgr/tsmos_setidletimer.h"
+#include "Resmgr/stream.h"
 
 /** Return the global word at g_frontendActiveState. */
 

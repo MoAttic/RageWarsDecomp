@@ -1,6 +1,6 @@
 #include "Common/gameplay_camera.h"
 extern s32 g_pakProfileSavePending;
-#include "Common/Lone/g_controllerpakreadydialogresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/pakqueuestate.h"
 #include "Menu/Pak/prompt_operations.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
@@ -8,13 +8,13 @@ extern s32 g_pakProfileSavePending;
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
 #include "Render/control_cycleactorsnapshotmode.h"
 #include "Menu/pak_load.h"
-#include "Ovlgame/player_startplayeranimation.h"
-#include "Menu/note_readnoteinfo.h"
+#include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
+#include "Menu/menu.h"
 #include "Ovlgame/match.h"
 #include "Common/pak_preview_selection.h"
 #include "Menu/note_readnotedata.h"
 #include "Menu/snapshot_savecontrollerrecord.h"
-#include "Menu/Pak/Prompt/pak_closepromptbykind_symbols.h"
+#include "Menu/Pak/profile.h"
 
 /* Closes the current pak menu prompt by its kind g_controllerPakPromptKind: kind 8 is refused (returns 0); kinds
    9 and 5 release the slot's controller through Control_ResetControllerPakDe and Control_SetProfileModeDe; kind 9 then either

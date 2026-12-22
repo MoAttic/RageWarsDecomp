@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Source/menu](../../menu.md)
+- Uses: [Include/Menu/menu](../../../Include/Menu/menu.md)
 - Used By: none
 - Related Blobs: none

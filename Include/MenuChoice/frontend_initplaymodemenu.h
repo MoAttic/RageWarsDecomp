@@ -3,4 +3,6 @@
 s32 Frontend_ApplyModeChoice(void);
 s32 Frontend_DestroyPlayModeMenu(void);
 s32 Frontend_InitPlayModeMenu(void *menu);
+
+s32 Frontend_UpdatePlayModeMenu(void);
 #endif

@@ -3,7 +3,7 @@
 #include "Engine/Cache/list.h"
 #include "Camera/camera.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
-#include "Gsky/gsky_setgameplaymode.h"
+#include "Gsky/sky.h"
 #include "Gsky/sky_drawlensflare.h"
 #include "Gsky/sky_posttargetedscreenmessage.h"
 #include "Common/resourcelockstate.h"

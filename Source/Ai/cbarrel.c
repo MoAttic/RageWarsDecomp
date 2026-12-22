@@ -1,5 +1,5 @@
 #include "Common/output.h"
-#include "Game/ccollision_copypositionandgetmodelflags.h"
+#include "Game/game.h"
 #include "Ai/Player/player_getammocapacity.h"
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
@@ -13,7 +13,7 @@
 #include "World/barrel_spawnactoreffect_data.h"
 #include "Engine/lists.h"
 #include "Audio/voice.h"
-#include "Engine/Audio/Voice/voice.h"
+#include "Engine/Audio/audio.h"
 #include "Gobjinst/gameobject_loadmodel.h"
 
 typedef struct CAIMovementInfo {

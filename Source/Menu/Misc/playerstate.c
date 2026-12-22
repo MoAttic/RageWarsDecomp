@@ -11,11 +11,11 @@ extern s32 g_profileBlueBloodScoreLabel;
 #include "Menu/Misc/Playerstate/cmenuprofile_formatprofilequantitylabel_symbols.h"
 #include "Menu/cmenuprofile_opentimedplayerdialog.h"
 #include "Menu/Misc/cmenuprofile_opentimedplayerdialog.h"
-#include "Common/Lone/g_pakprofileactiondialogresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "Menu/Pak/timer_cancelpendingoperation.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Menu/menu_createmenufromtemplate.h"
-#include "Ovlgame/player_startplayeranimation.h"
+#include "Render/rangenode.h"
+#include "Menu/teammenu.h"
+#include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Control/control.h"
 
 /* Advances the frame timer g_profileConfirmationElapsedTime by g_frameElapsedTime and, once it reaches

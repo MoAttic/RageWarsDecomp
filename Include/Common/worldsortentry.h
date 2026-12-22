@@ -1,6 +1,6 @@
 #ifndef COMMON_WORLDSORTENTRY_H
 #define COMMON_WORLDSORTENTRY_H
-#include "Common/boot_memory_and_thread_boundaries.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include <platform_sdk.h>
 #include <Pr/sched.h>

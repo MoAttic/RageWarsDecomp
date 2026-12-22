@@ -1,15 +1,15 @@
 #include "Common/game_session.h"
 #include "Common/font_style_and_glyph_operations.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
-#include "Onscrn/text_drawtilegrid.h"
+#include "Onscrn/mover_opcodes.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Common/tile_grid_bytes.h"
 #include "../Sdk/Include/LIBC.H"
 #include "Resmgr/tsmos_updatefrontend.h"
-#include "System/textload_resettexturecache.h"
-#include "Common/Lone/screen_image_resources_enabled.h"
+#include "System/engine_data_source.h"
+#include "Common/packed_callback_symbols.h"
 #include "Render/setn64_updatefadetransition.h"
 
 /* The advance and kerning scale follow the currently selected font. */

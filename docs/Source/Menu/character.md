@@ -64,6 +64,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md)
+- Uses: [frontend_drawmodelpreview](../../Include/Frontend/frontend_drawmodelpreview.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 #include "Audio/audio_nextdecodedsampleblock.h"
 #include "Texture/sound_updateaudiocontext.h"
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "Audio/audio_initbitreverseorder.h"
 #include "Engine/Audio/RAXPlayer.h"
 #include "Common/self.h"

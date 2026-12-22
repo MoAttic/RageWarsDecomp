@@ -1,5 +1,5 @@
 #include "../../../Include/thread_queue.h"
-#include "Common/Lone/os_runnable_thread_queue.h"
+#include "Common/packed_callback_symbols.h"
 #include "../../../Include/Libultra/Io/leointerrupt_resume.h"
 
 /* leointerrupt_resume.c */

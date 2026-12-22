@@ -1,5 +1,5 @@
 #include "stdarg.h"
-#include "Menu/Gfx/gfx_formatargumentlist.h"
+#include "Menu/Gfx/rect.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "Menu/Gfx/Debug/debug_symbols.h"
 

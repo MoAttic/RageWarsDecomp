@@ -13,6 +13,8 @@ extern float k_eventEmitterAngleConstants;
 #include "types.h"
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
+#include "Common/particle_lighting.h"
+#include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 
 
 
@@ -317,4 +319,6 @@ extern struct CCollisionResults *g_collisionCurrentActor;
 extern f32 k_playerEventClipScale[2];
 struct EventMaskActorView;
 extern void Events_PlayTeamClip(struct EventMaskActorView *, struct EventMaskActorView *, s32, CVector3, struct EventCounterParameters);
+
+struct Shared_World;
 #endif

@@ -54,7 +54,7 @@ static inline s32 levelBit(s32 level) {
 #endif
 #if ((!(defined(VERSION_DE))))
 #endif
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Menu/menu_item_views.h"
 #include "Menu/Pak/pak_menu_entries.h"
 

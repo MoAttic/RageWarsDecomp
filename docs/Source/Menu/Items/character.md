@@ -38,6 +38,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [rg](../../../Include/Common/rg.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md)
+- Uses: [rg](../../../Include/Common/rg.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [teammenu](../../../Include/Menu/teammenu.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
 - Used By: none
 - Related Blobs: none

@@ -28,4 +28,8 @@ extern void Scaled_SetBehaviorTable(struct AiController *object, struct AiBehavi
 extern void Scaled_HandlePlayerTimeout(struct SharedPlayer **brain);
 
 extern void Nav_UpdatePlayerSteering(struct AiController *controller);
+
+void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 statusArg, void *projectileEvent);
+
+void Playerai_SetInheritedMotionFlags(void *player, void *source, s32 enabled);
 #endif

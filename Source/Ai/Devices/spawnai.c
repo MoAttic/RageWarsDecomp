@@ -1,4 +1,4 @@
-#include "Common/Lone/g_currentstagepreset.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/breakable_hits.h"
 #include "Engine/lists.h"
 #include "Ai/Player/playerai_findtransientplayer.h"

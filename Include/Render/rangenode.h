@@ -1,5 +1,9 @@
 #ifndef RENDER_RANGENODE_H
 #define RENDER_RANGENODE_H
+#include "Common/geometry_blend_and_instance_views.h"
+#include "types.h"
+#include "Common/results.h"
+#include "Common/sessionhandlerrow.h"
 struct EventCounterActorView;
 struct LevelActor;
 struct Player;
@@ -145,4 +149,14 @@ extern struct SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene
                       CVector3 color, s32 *ref);
 
 #endif
+
+extern void Rumble_ExpandMeshMaterial(struct MeshMaterial *, struct CROMSection *);
+
+void *SetN64_GetPackSection(void *table, s32 index);
+
+extern void SetN64_OnWorldViewDraw(void);
+
+extern void SetN64_StartSessionThreads(void);
+
+s32 SoundElement_PlayFlatSound(s32 track);
 #endif

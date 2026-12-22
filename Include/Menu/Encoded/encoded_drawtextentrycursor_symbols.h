@@ -4,6 +4,6 @@
 #include "types.h"
 struct EncodedTextEntry;
 extern struct EncodedTextEntry g_encodedTextEntryState;
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 extern u32 g_encodedCheatCharacterIndex;
 #endif

@@ -1,4 +1,0 @@
-#ifndef DATA_COMMON_K_COMMONENCODEDWORDSBLOCK1_H
-#define DATA_COMMON_K_COMMONENCODEDWORDSBLOCK1_H
-extern char g_tlbMissExceptionVector[];
-#endif

@@ -3,14 +3,14 @@
 #define CAMERA_ADDRESS_SYMBOLS_H
 #include "Ai/player_symbols.h"
 #include "Common/globals.h"
-#include "Common/Lone/g_defaultcamerasurfacetype.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/ballisticparams.h"
 #include "Ai/ai_shared_symbols.h"
 #include "Common/menu_model_preview.h"
-#include "Common/funcptr.h"
+#include "Common/packed_callback_symbols.h"
 typedef struct Shared_CameraModeCallback CameraModeCallbackEntry;
 /* Symbols that exist only at a fixed ROM address; each is referenced through its address. */
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 #include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 extern u8 g_playerSequenceSavedViewBytes[4];
 extern struct MenuModelScreen g_fallbackScreenMessageEmitter[];

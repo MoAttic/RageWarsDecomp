@@ -112,6 +112,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [menuimage](menuimage.md)
+- Uses: [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [archivedata](../../Include/Frontend/archivedata.md), [rangenode](../../Include/Render/rangenode.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

@@ -2,4 +2,6 @@
 #define DATA_OVL1_G_WEAPON_UPDATE_CALLBACK_ADDRESSES_H
 extern char g_weaponSettleSpinToAnimationSectorEntry[];
 extern char g_weapon_ApplySideDependentYawEntry[];
+
+extern char g_weapon_EaseSpinAndUpdateFeedbackEntry[];
 #endif

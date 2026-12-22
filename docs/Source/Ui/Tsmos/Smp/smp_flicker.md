@@ -104,6 +104,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md)
 - Used By: none
 - Related Blobs: none

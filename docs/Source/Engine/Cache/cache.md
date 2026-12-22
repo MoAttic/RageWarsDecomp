@@ -358,6 +358,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [manager](../../../Include/Common/manager.md), [osthread_s](../../../Include/Common/osthread_s.md), [small_records](../../../Include/Common/small_records.md), [weapon_marker_and_profile_views](../../../Include/Common/weapon_marker_and_profile_views.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [types](../../../Include/types.md), [heap](heap.md), [defs](../defs.md), [Source/Engine/session](../session.md)
+- Uses: [controller_motor_state](../../../Include/Common/controller_motor_state.md), [manager](../../../Include/Common/manager.md), [osthread_s](../../../Include/Common/osthread_s.md), [small_records](../../../Include/Common/small_records.md), [weapon_marker_and_profile_views](../../../Include/Common/weapon_marker_and_profile_views.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [types](../../../Include/types.md), [heap](heap.md), [defs](../defs.md), [Source/Engine/session](../session.md)
 - Used By: [game_object_move_to_xz_keep_height_retained_words](../../Data/Engine/Instance/game_object_move_to_xz_keep_height_retained_words.md), [gobjinst_packaffinematrixwords_encoded_bytes](../../Data/Engine/Instance/gobjinst_packaffinematrixwords_encoded_bytes.md), [Source/Ovlgame/scene](../../Ovlgame/scene.md)
 - Related Blobs: none

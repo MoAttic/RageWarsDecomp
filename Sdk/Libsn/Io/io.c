@@ -1,5 +1,5 @@
 #include "Io/libsn_readportbufferwithdma.h"
-#include "Io/libsn_writememorybyte.h"
+#include "Io/controller_request.h"
 #include "Io/libsn_disableinterrupts.h"
 
 /* 80200B14.CPP */

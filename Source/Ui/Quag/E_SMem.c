@@ -1,5 +1,5 @@
 #include "Common/runtime_declarations.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/frame_heap_marks.h"
 
 /* Sets one heap usage stat {current, lowest, highest}: current = value clamped to +-1e8, then widens the range. */

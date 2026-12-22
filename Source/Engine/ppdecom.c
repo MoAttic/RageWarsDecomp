@@ -1,4 +1,4 @@
-#include "Common/ppdecom_unpackresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "LIBC.H"
 #include "Render/particle_spawninterpolatedtrail.h"
 #include "LibgultraInferred/RNC_UNPACKMETHOD2.H"

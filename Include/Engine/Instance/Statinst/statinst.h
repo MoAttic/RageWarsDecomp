@@ -10,14 +10,14 @@
 #include "Common/runtime_declarations.h"
 #include "Common/gameplay_camera.h"
 #include "types.h"
-#include "Scene/cache_requestresource.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Particle/graphu64_matrixfromeulerxyz.h"
 #include "Engine/link.h"
 #include "Engine/session.h"
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Common/approachlocation.h"
-#include "System/events_delivercontacteffect.h"
+#include "System/engine_data_source.h"
 extern s32 g_gameFrameCounter;
 extern f32 g_staticObjectFadeThresholdAndAlpha[];
 extern void Geometry_QueueModelInstance(void **, void *, s32, void *, void *, s32);

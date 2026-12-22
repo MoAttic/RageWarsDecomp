@@ -266,6 +266,15 @@ extern char addrLow_Player_EmptyAlternateSettingsEntryHook_eu[];
 extern char addrLow_Player_EmptyAlternateSettingsExitHook_eu[];
 extern char addrLow_Player_EmptySettingsConfirmHook_eu[];
 #include "Data/Ovl1J/player_dispatchplayersettingsevent_data.h"
+#include "types.h"
+#include "Common/stagepreset.h"
+#include <platform_sdk.h>
+#include <Pr/os_internal_reg.h>
+#include <Pr/os_internal_si.h>
+#include "Common/osthread_s.h"
+#include <Pr/abi.h>
+#include "Common/sharedplayer.h"
+#include "Common/measured_storage.h"
 extern char g_Player_FreeAlternatePlayerSettingsScreenPackedAddress[];
 extern char g_Player_FreePlayerSettingsScreenPackedAddress[];
 extern char g_Player_InitPlayerSettingsScreenPackedAddress[];
@@ -757,4 +766,103 @@ extern char addrLow_Weaponai_UpdateHeldFire_us[];
 extern char addrLow_Weaponai_UpdateSpinAndRepeatCue_us[];
 extern char addrLow_Playerai_StartSequence12_us[];
 extern char addrLow_Playerai_StartSequence50_us[];
+
+extern s32 g_audioClockRate;
+
+extern s32 g_controllerRumblePool;
+
+extern s32 g_frontendViewportWidth;
+
+extern const char g_audioSeqplayerText[18];
+
+extern unsigned char g_controllerPakReadyDialogResource[];
+
+
+
+extern s32 g_defaultCameraSurfaceType;
+
+extern u8 g_languageIndex;
+
+extern u8 *g_pakDefaultPreviewTypeLabel;
+
+extern char g_pakDialogPromptScannedChannel[];
+
+extern char g_pakProfileActionDialogResource[];
+
+extern s32 g_textLineHeight;
+
+extern s32 g_textVerticalOffset;
+
+extern s32 g_hudReferenceViewportHeight;
+
+extern s32 g_menuTintAlpha;
+
+extern f32 g_motionTrackDecodeRangeEnd;
+
+extern s32 __osRunQueue;
+
+extern f32 g_particlePitchMatrixScratch[16];
+
+extern f32 g_profileConfirmationElapsedTime;
+
+extern s32 g_residentChoiceScreen;
+
+extern s32 g_resourceCacheWorker;
+
+extern char g_runtimeHeap;
+
+extern s32 g_screenImageResourcesEnabled;
+
+extern char g_screenMessageAllocationLabel[];
+
+extern char g_sequencePlayerAssertText[];
+
+/* The initializer creates these as queues of 10, 10 and 60 messages. */
+extern OSMesgQueue g_audioTaskCompletionQueue, g_audioWorkerEventQueue, g_audioDmaCompletionQueue;
+
+/* ALGlobals (COMMON/ALAUXBUS_S.H) owns its embedded synth driver.
+ * 802B24A0 installs this address as the shared driver; storage spans 0x4C. */
+extern ALGlobals g_audioSynthGlobals;
+
+extern char g_serialDmaAssertionCondition[];
+
+extern s32 g_consoleTvType;
+
+extern u32 g_frontendResourceLoadStage;
+
+typedef void (*FuncPtr)(void);
+
+extern float g_matrixLongToFloatScale;
+
+extern OSPiHandle g_diskPiHandle;
+
+extern float g_particleAveragePositionConstants;
+
+s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed);
+
+
+
+/* Measured 4-byte access at 0x14; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x18; storage view, complete object unknown. */
+/* Measured 4-byte access at 0xC; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x10; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x14; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x14; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x18; storage view, complete object unknown. */
+/* Measured 4-byte access at 0xC; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x10; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x14; storage view, complete object unknown. */
+
+/* Measured 4-byte access at 0x14; storage view, complete object unknown. */
+
+/* ROM normalized unsigned division: O32 a0:a1 and a2:a3 operands,
+ * v0:v1 quotient. The divisor must be nonzero. */
+u64 __udivdi3(u64 numerator, u64 divisor);
 #endif

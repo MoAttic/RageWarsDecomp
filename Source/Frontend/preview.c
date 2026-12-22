@@ -51,7 +51,7 @@ void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra
         }
     }
 }
-#include "Menu/Gfx/combine_configureprimitiverenderflags.h"
+#include "Menu/Gfx/rect.h"
 void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
 
 void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
@@ -190,7 +190,7 @@ void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 ex
 /* unit PREVIEW.CPP */
 #include "Geometry/geometry_drawblendparts.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
-#include "Graphu64/builddirectionmatrix.h"
+#include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "N64Eng/N64_Eng.h"
 
 /* Draws a menu model with screen-scaled translation, animated and fixed rotations, restoring the render-state flag afterward; the unsigned offset-to-pointer cast preserves matrix-address scheduling. */

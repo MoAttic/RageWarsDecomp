@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [widget_texture_retention](../../../Include/Common/widget_texture_retention.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
+- Uses: [widget_texture_retention](../../../Include/Common/widget_texture_retention.md), [teammenu](../../../Include/Menu/teammenu.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
 - Used By: none
 - Related Blobs: none

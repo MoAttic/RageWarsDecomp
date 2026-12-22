@@ -1,7 +1,7 @@
 #include "Common/playerprofiles.h"
 #include "Frontend/frontend_dispatchprofileresetevent.h"
-#include "Scene/cache_freememory.h"
-#include "Resmgr/tsmos_setidletimer.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Resmgr/stream.h"
 
 #if defined(VERSION_EU_X)
 #include "Ai/playerprofile.h"

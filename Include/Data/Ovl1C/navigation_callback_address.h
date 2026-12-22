@@ -3,4 +3,6 @@
 extern char addrLow_Nav_RebuildRequestedGoalRoute[];
 extern char addrLow_Target_UpdateTargetSelection[];
 extern char addrLow_Nav_CollectEnemyTargets[];
+
+extern const char s_audioEnvText[];
 #endif

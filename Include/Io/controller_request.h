@@ -1,7 +1,9 @@
 #ifndef IO_CONTROLLER_REQUEST_H
 #define IO_CONTROLLER_REQUEST_H
-#include "Common/boot_memory_and_thread_boundaries.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/runtime_declarations.h"
+#include "types.h"
+#include "Common/resident_event_handler.h"
 /* Queue protocol used by the controller filesystem wrappers. */
 typedef struct ControllerRequest {
     u32 header;
@@ -18,4 +20,6 @@ typedef union ControllerResponse {
     void *message;
     s32 status;
 } ControllerResponse;
+
+extern void Libsn_WriteMemoryByte(s32 address, s32 value);
 #endif

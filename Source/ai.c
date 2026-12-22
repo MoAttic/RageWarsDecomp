@@ -15,7 +15,7 @@
 #include "Sound/playerai_sequence_waits.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
-#include "Ai/playerai_offsetactorforforcemarker_data.h"
+#include "Ai/player_symbols.h"
 #include "Ai/cteamselect.h"
 #include "Engine/Unicol/PLTFMCOL.h"
 #include "Common/Lone/collision_current_actor.h"

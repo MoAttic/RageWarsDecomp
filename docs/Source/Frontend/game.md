@@ -240,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [menulistscreen](../../Include/Common/menulistscreen.md), [game_options_labels](../../Include/Frontend/game_options_labels.md), [menuimage](menuimage.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [menulistscreen](../../Include/Common/menulistscreen.md), [game_options_labels](../../Include/Frontend/game_options_labels.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menuimage](menuimage.md)
 - Used By: none
 - Related Blobs: none

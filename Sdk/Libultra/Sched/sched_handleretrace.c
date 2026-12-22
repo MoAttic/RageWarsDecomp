@@ -1,9 +1,9 @@
 #include "Common/pakqueuestate.h"
 
 #if defined(VERSION_EU)
-#include "Sched/sched_handleretrace.h"
-#include "Sched/sched_handlerspcompletion.h"
-#include "Sched/sched_handletaskcommands.h"
+#include "Sched/sky_postscreenmessage.h"
+#include "Sched/sky_postscreenmessage.h"
+#include "Sched/sky_postscreenmessage.h"
 extern s32 g_schedulerFrameCountdown, g_frontendCurrentVideoModeIndex;
 extern OSViMode g_schedulerAlternateVideoMode;
 extern OSViMode g_videoModeLabels[];

@@ -1,7 +1,7 @@
 #include "Common/frustum.h"
 #include "Engine/visdata.h"
-#include "Render/setn64_getpacksection.h"
-#include "Animpool/animpool_readsignedbits.h"
+#include "Render/rangenode.h"
+#include "Animpool/animpool_spawndescribedsceneeffect.h"
 #include "Common/approachlocation.h"
 #include "Engine/animpool.h"
 

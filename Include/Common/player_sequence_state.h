@@ -7,7 +7,7 @@ struct SharedPlayer;
 #include "Common/sharedplayer.h"
 #include "Common/gameplay_transition.h"
 #include "Common/libsn_and_resident_callbacks.h"
-#include "Ai/Player/player_death__playerai.h"
+#include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Ai/Player/player_placeplayerforround.h"
 struct PlayerSequenceRunEndStateView;
 typedef struct PlayerSequenceRunEndStateView PlayerSequenceRunEndStateView;

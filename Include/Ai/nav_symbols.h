@@ -24,7 +24,7 @@ extern RomCallbackWord *g_aiCharacterBehaviorTables[];
 #endif
 extern char ACTOR_TABLE_A;
 extern char ACTOR_TABLE_B;
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 extern f32 g_navigationRetreatDistanceLimit;
 extern f32 g_playerSteeringAirForward;
 extern f32 g_playerSteeringAscendingPoseForward;

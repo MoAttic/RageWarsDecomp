@@ -11,4 +11,8 @@ void OnScreen_SetSecondBarTarget(void *object, int value);
 struct OverlayScriptSecondaryRangeView;
 struct Hud;
 void OnScreen_StartSecondStatusBar(struct Hud *hud, s32 owner, s32 target);
+
+extern int Player_ReturnZeroStub(void *player, void *actor, s32 *stateFlags);
+
+extern void Playerai_NoopDamageSourceCallback_de(void *player, void *damageSource);
 #endif

@@ -2,6 +2,26 @@
 #define ENGINE_UNICOL_INSTCOL_H
 #include "Common/rendersortrecord.h"
 #include "Common/box_contact.h"
+#include "Common/sharedplayer.h"
+#include "Common/resident_event_handler.h"
+#include "Common/approachlocation.h"
+#include "Common/output.h"
+#include "Common/objb.h"
+#include "types.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/texture_request.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Render/rangenode.h"
+#include "Common/world.h"
+#include "Common/level_actor.h"
+#include "Common/shared_gameslot.h"
+#include "Ai/Player/player_startplayeranimation.h"
+#include "Game/builddirectionmatrix.h"
+#include "Gobjinst/gobjinst_requestanimatedmodelvariant.h"
+#include "Graphu64/graphu64_packfixedmatrix.h"
+#include "Ppdecom/ppdecom_quicksortrecords.h"
+#include "Particle/graphu64_matrixfromeulerxyz.h"
+#include "Common/Lone/collision_current_actor.h"
 
 struct Query {
     f32 radius;
@@ -35,4 +55,6 @@ extern s32 CInstanceCollision_TestBoxFaces(struct BoxContactRay *ray, void *boun
 extern void CInstanceCollision_TraceActorBounds(struct BoxContactRay *ray, struct BoxContactActor *actor, CVector3 *origin, struct Box *bounds);
 
 void Player_AddImpulse(void *, f32);
+
+extern char CInstanceCollision_SwapSortedContacts[], CInstanceCollision_CompareSortedContacts[];
 #endif

@@ -52,7 +52,7 @@
 
 
 
-#include "Data/Enemy/g_pickuptrailingrodataeux.h"
+#include "Data/Enemy/curve_decodethreebitsamples_data.h"
 
 
 

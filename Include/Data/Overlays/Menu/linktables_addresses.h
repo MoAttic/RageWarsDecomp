@@ -2,7 +2,7 @@
 #define DATA_OVERLAYS_MENU_LINKTABLES_ADDRESSES_H
 #include "types.h"
 #include "Common/audio_loaddecodedsamples.h"
-#include "Common/Lone/audio_clock_rate.h"
+#include "Common/packed_callback_symbols.h"
 /* Overlay symbols known only by address in the version symbol maps. */
 extern char g_Frontend_ActivateCompactOptionsPagePackedAddress[];
 extern char g_Frontend_CloseCompactOptionsPagePackedAddress[];
@@ -121,6 +121,6 @@ extern char g_smp_UpdateFadeProgressEntry[];
 #if !defined(VERSION_US) && !defined(VERSION_US_REV1)
 extern unsigned int g_audioInitdecodestreamDataConstantWords[];
 #endif
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 extern char g_unlockedLevelResultLabel[];
 #endif

@@ -1,5 +1,5 @@
 #include "include_asm.h"
-#include "Common/boot_tv_type.h"
+#include "Common/packed_callback_symbols.h"
 #include "../../../Include/Audio/__OSVISWAPCONTEXT.H"
 #include "Ui/XFiles/x_plus.h"
 #include "../../../Include/Libultra/Audio/vi.h"

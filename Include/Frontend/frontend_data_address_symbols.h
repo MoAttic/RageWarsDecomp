@@ -656,7 +656,7 @@ extern void *g_slotSelectionMenuText[];
 extern char g_playerNamesSymbiontToClaw[];
 extern char g_slotAchievementTextPointers_DurchgefbhrtWarehouse[];
 extern char g_techniciansCreditsText[];
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
 extern char g_turnoverCreditsTextPool[];
 extern char s_controllerPakText[];
 extern char s_producerText[];

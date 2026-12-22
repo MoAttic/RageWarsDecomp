@@ -1,6 +1,6 @@
-#include "Ui/g_frontendshutdownstate.h"
+#include "Ui/ui_address_symbols.h"
 #include "Frontend/node_getimagetexture.h"
-#include "Menu/Gfx/gfx_shutdownfrontendservices.h"
+#include "Menu/Gfx/rect.h"
 #include "Resmgr/frame_heap_lifetime.h"
 
 void Tsmos_ShutdownFrontend(void) {

@@ -17,4 +17,14 @@ extern int Sky_CompareRotorSpeeds(void *first, void *second);
 struct Scene;
 struct ClipView;
 void Sky_DrawDepthSortedSceneEffects(struct Scene *scene, struct ClipView *view);
+
+void *Gsky_CopyObjectPosition(void *destination, void *source);
+
+void *Gsky_FindScreenMessage(int messageId);
+
+void Gsky_LoadProjectionMatrix(u32 cameraAddress);
+
+void Gsky_ProjectToScreen(s32 view, s32 point, f32 *screenX, f32 *screenY);
+
+void Gsky_SetGameplayMode(void *gameplayCamera, s16 requestedMode);
 #endif

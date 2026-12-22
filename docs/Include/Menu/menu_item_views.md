@@ -161,5 +161,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
-- Used By: [encoded](../../Source/Menu/encoded.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
+- Used By: [game_and_player_options](Items/game_and_player_options.md), [encoded](../../Source/Menu/encoded.md), [track_angles](../../Source/Menu/track_angles.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 - Related Blobs: none

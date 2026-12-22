@@ -56,6 +56,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/menu](../../../Include/Menu/menu.md)
 - Used By: none
 - Related Blobs: none

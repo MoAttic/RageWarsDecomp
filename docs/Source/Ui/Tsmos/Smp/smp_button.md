@@ -184,6 +184,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [scroll](../../../../Include/Menu/scroll.md), [N64_Eng](../../Quag/N64_Eng.md)
+- Uses: [scroll](../../../../Include/Menu/scroll.md), [rangenode](../../../../Include/Render/rangenode.md), [N64_Eng](../../Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

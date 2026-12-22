@@ -3,8 +3,6 @@
 #include "Ai/Nav/combatinit.h"
 #include "Ai/Nav/farthest.h"
 #include "Ai/Nav/jumproute.h"
-#include "Ai/Nav/nav_initpursuitstrafe.h"
-#include "Ai/Nav/nav_resetobjectarrivalchase.h"
 #include "Ai/Nav/nav_selectpickupgoal.h"
 #include "Ai/Nav/nav_updateclosecombat.h"
 #include "Ai/Nav/nav_updaterangedcombat.h"

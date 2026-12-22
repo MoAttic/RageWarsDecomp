@@ -1,6 +1,6 @@
 #include "Common/menulistscreen.h"
 #include "Frontend/menu_commitoptionspage.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menuimage.h"
 #include "Scenariosetupscreen/scenariosetupscreen.h"
 #include "Frontend/options_list_declarations.h"
@@ -138,7 +138,7 @@ s32 Frontend_CloseSettingsPage(void) {
 
 /* unit FRONTEND_HANDLEOPTIONSPAGESHORTCUT.CPP */
 #include "Smp/smp_slider.h"
-#include "Menu/menu_commitoptionspage.h"
+#include "Menu/menu.h"
 
 /* Acts on the mode of the menu held first in the block g_optionsPage points to: in mode 4 it calls
    MarkMenuEventHandled and then either SmXlate_SwitchScreen with the block's word at 0x20, when that is not -1,

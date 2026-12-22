@@ -1,9 +1,9 @@
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Ui/Tsmos/Screens/scenariosetupscreen.h"
 #include "Render/material_color_and_fog_views.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Common/level_goal.h"
-#include "Frontend/stage_placestageopponents.h"
+#include "Frontend/frontend.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Achieve/achieve.h"
 #include "Ui/Tsmos/TSMOS.h"
@@ -692,7 +692,7 @@ extern unsigned int k_FrontendEncodedWords[3];
 #endif
 
 /* unit SCREEN.CPP */
-#include "Common/boot_tv_type.h"
+#include "Common/packed_callback_symbols.h"
 #include "Resources/frontend_applyvideomode_data.h"
 #include "Defs/defs.h"
 

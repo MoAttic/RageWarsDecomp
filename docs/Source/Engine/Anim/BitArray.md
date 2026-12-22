@@ -88,6 +88,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [compressed_motion](compressed_motion.md)
+- Uses: [rangenode](../../../Include/Render/rangenode.md), [compressed_motion](compressed_motion.md)
 - Used By: none
 - Related Blobs: none

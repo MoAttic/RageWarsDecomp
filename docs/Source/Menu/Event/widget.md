@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_overlay](../../../Include/Common/menu_overlay.md), [N64_Eng](../../Ui/Quag/N64_Eng.md), [Source/menu](../../menu.md)
+- Uses: [menu_overlay](../../../Include/Common/menu_overlay.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [N64_Eng](../../Ui/Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

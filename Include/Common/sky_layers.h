@@ -5,7 +5,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
 #include "Common/resident_event_handler.h"
-#include "Textload/textload_locatetextureresource.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 #include "Textload/textload_readtextureanimationinfo.h"
 
 struct CROMSkyLayer;

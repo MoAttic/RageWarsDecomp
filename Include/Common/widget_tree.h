@@ -3,8 +3,8 @@
 typedef signed int ( *WidgetEventHandler)(void *, signed int, signed int, signed int, signed int);
 #include "Frontend/frontend.h"
 #include "types.h"
-#include "Common/Lone/g_textverticaloffset.h"
-#include "Common/Lone/g_textlineheight.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/menu_screen_elements.h"
 #include "Common/sharedplayer.h"
 #include "Common/resident_event_handler.h"

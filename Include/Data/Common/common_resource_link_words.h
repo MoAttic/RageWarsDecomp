@@ -5,6 +5,7 @@
 extern DynLightPattern g_playerModeLightPattern;
 #include "Common/screenmessagesubstitution.h"
 #include "Data/totals_panels.h"
+#include "Ai/player_symbols.h"
 extern char g_screenMessageSubstitutionSource[];
 extern char g_deText_2Gesundheit[]; /* "2 Gesundheit" */
 extern char g_deText_10Gesundheit[]; /* "10 Gesundheit" */
@@ -581,4 +582,18 @@ extern char g_deText_3[]; /* "3" */
 extern char g_deText_4[]; /* "4" */
 /* Runs of empty 4-byte text cells. */
 extern char g_screenMessageTextCells[][4];
+
+extern char g_pickup_ApplyAmmoBundleEntry[];
+
+extern char g_Pickup_ApplyHealthAddress[];
+
+extern char Pickup_HandlePowerWeaponPickup_Address[];
+
+extern char Pickup_ApplySpecialPickupEntryVariant4[];
+
+extern char Pickup_ApplyAmmoEntryVariant4[];
+
+extern char g_tlbMissExceptionVector[];
+
+extern char s_menuTimesTextFragmentUsRev1[];
 #endif

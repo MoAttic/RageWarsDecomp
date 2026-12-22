@@ -153,7 +153,7 @@ typedef struct CacheEntry CacheEntry;
 
 
 
-#include "Common/audio_queues.h"
-#include "Common/audio_synth.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 extern u32 g_audioWorkerEventCount;
 #endif

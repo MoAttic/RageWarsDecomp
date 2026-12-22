@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [equip](../../Source/Frontend/equip.md), [Source/Frontend/results](../../Source/Frontend/results.md)
+- Used By: [equip](../../Source/Frontend/equip.md), [menu_choice](../../Source/Frontend/menu_choice.md), [pakprofile](../../Source/Frontend/pakprofile.md), [Source/Frontend/results](../../Source/Frontend/results.md)
 - Related Blobs: none

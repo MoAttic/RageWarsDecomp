@@ -124,6 +124,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_screen_elements](../../../../Include/Common/menu_screen_elements.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [Source/menu](../../../menu.md)
+- Uses: [menu_screen_elements](../../../../Include/Common/menu_screen_elements.md), [Include/Menu/menu](../../../../Include/Menu/menu.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md)
 - Used By: none
 - Related Blobs: none

@@ -1,5 +1,5 @@
 #include "System/polytrak2_interpolatejointquaternion.h"
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "Engine/Anim/BitArray.h"
 #include "Polytrak2/polytrak2_evaluateanimationcurve.h"
 #include "Engine/Anim/compressed_motion.h"

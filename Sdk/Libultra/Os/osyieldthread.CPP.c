@@ -1,4 +1,4 @@
-#include "Common/Lone/os_runnable_thread_queue.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/os_timer_nodes.h"
 
 /* osyieldthread.CPP */

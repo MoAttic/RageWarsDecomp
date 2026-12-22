@@ -1,7 +1,7 @@
 #include "Common/menulistscreen.h"
 #include "Common/player_join_requests.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Scene/cache_freememory.h"
+#include "Render/rangenode.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "XFiles/x_plus.h"
 #include "Rsp/random_direction_and_affine_math.h"
 

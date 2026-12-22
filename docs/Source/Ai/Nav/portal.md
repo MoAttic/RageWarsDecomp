@@ -304,6 +304,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [farthest](../../../Include/Ai/Nav/farthest.md), [listheader](../../../Include/Common/listheader.md), [particle_spawninterpolatedtrail](../../../Include/Render/particle_spawninterpolatedtrail.md)
+- Uses: [farthest](../../../Include/Ai/Nav/farthest.md), [listheader](../../../Include/Common/listheader.md), [particle_spawninterpolatedtrail](../../../Include/Render/particle_spawninterpolatedtrail.md), [rangenode](../../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

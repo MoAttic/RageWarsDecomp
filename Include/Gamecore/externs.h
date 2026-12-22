@@ -4,7 +4,7 @@
 #include "Common/vector4f.h"
 #include "Common/resident_event_handler.h"
 
-#include "Common/ospihandle_s.h"
+#include "Common/packed_callback_symbols.h"
 
 extern s32 g_extendedPeripheralReadAssertText;
 extern const char s_epirawreadText[16];

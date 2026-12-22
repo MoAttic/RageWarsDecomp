@@ -38,6 +38,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_action_prompt](../../../Include/Menu/pak_action_prompt.md)
+- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_action_prompt](../../../Include/Menu/pak_action_prompt.md), [teammenu](../../../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none

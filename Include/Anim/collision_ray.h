@@ -6,6 +6,7 @@
 #include "Common/resident_event_handler.h"
 #include "Common/output.h"
 #include "Ai/cbarrel.h"
+#include "Common/rendersortrecord.h"
 struct ContextB0;
 struct ElementE8;
 struct MatrixF;
@@ -400,4 +401,6 @@ extern void PolyCol_TraceMeshDisplayList(struct ContextB0 *context, void *resour
 extern void CPolyCollision_SwapSortedHits();
 extern void CPolyCollision_CompareSortedHits();
 extern void Graphu64_ComputeViewMatrix(struct MatrixF *, CVector3 *, CVector3 *, CVector3 *);
+
+extern void CPlane_ResetContact(void *contactStorage);
 #endif

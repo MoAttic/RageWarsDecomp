@@ -1,6 +1,6 @@
 #include "include_asm.h"
 #include "Common/audio_effect_chain.h"
-#include "Common/gumtxl2f.h"
+#include "Common/packed_callback_symbols.h"
 
 /* mtxutil.CPP */
 void guMtxIdent(Mtx *m) {

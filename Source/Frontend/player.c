@@ -1,18 +1,18 @@
 #include "Common/screen.h"
 #include "Common/video_dimensions.h"
 #include "Render/material_color_and_fog_views.h"
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Frontend/menu_image.h"
 #include "Frontend/equip_activateequipmentpanel.h"
 #include "Frontend/player.h"
 
 /* unit PLAYER.CPP */
 #include "Widget/widget_findwidgetatpoint.h"
-#include "Frontend/key.h"
+#include "Frontend/frontend.h"
 #include "Preview/preview.h"
 #include "Preview/frontend_drawmodelpreview.h"
 #include "Model/model.h"
-#include "Menu/g_menuplayerscissorrects.h"
+#include "Menu/menu.h"
 #include "Common/self.h"
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)

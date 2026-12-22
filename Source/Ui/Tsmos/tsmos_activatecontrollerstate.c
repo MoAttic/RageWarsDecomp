@@ -1,5 +1,5 @@
 #include "Common/menu_screen_elements.h"
-#include "Ui/math_controller_events.h"
+#include "Ui/ui_address_symbols.h"
 
 /** Marks the controller state active and clears the controller flags when it was not active yet. */
 void Tsmos_ActivateControllerState(void) {

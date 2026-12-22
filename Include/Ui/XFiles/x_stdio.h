@@ -1,7 +1,7 @@
 #ifndef UI_X_FILES_X_STDIO_H
 #define UI_X_FILES_X_STDIO_H
 #include "types.h"
-#include "Common/funcptr.h"
+#include "Common/packed_callback_symbols.h"
 #include "Resmgr/resmgr_stream_io.h"
 #include "Resmgr/resmgr_stream_callbacks.h"
 extern u8 g_stdioFormatBuffer[];

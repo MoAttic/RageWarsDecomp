@@ -10,7 +10,7 @@
 #include "Common/runtime_declarations.h"
 #include "types.h"
 #include "Common/heap_arena_entry.h"
-#include "Common/boot_memory_and_thread_boundaries.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include "Engine/Cache/cache.h"
 #include <platform_sdk.h>

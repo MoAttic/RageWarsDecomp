@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: none
+- Uses: [types](../types.md)
 - Used By: [pickup](../../Source/pickup.md)
 - Related Blobs: none

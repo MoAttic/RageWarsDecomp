@@ -1,6 +1,7 @@
 #ifndef IO_DEBUG_MEMORY_H
 #define IO_DEBUG_MEMORY_H
 #include "types.h"
+#include "Io/libsn_disableinterrupts.h"
 struct MemoryBoundary;
 struct MemoryRange;
 struct TlbEntry;
@@ -27,4 +28,6 @@ extern struct TlbEntry g_libsnPageTableEntries[32];
 extern u32 Libgultra_TrwReadTlbEntry(void);
 /* PageMask of each supported page size (4 KB, 16 KB, ... 16 MB), ended by 0x80000000. */
 extern u32 g_libsnSupportedPageMasks[8];
+
+extern void Libsn_SpinDelay(int iterationCount);
 #endif

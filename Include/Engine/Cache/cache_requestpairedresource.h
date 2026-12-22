@@ -2,10 +2,10 @@
 #define ENGINE_CACHE_CACHE_REQUESTPAIREDRESOURCE_H
 #include "Audio/hashtable.h"
 #include "Common/manager.h"
-#include "Common/Lone/resource_request_queue.h"
-#include "Common/Lone/runtime_heap.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/heap_arena_entry.h"
-#include "Common/boot_memory_and_thread_boundaries.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include "Engine/Cache/cache.h"
 #include <platform_sdk.h>

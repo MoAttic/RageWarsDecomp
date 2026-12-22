@@ -48,6 +48,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [self](../../Include/Common/self.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md)
+- Uses: [self](../../Include/Common/self.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [Include/Menu/menu](../../Include/Menu/menu.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

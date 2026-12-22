@@ -1,6 +1,6 @@
 #include "Frontend/frontend_configureimageconversion.h"
 #include "Frontend/frontend_configureownedimage.h"
-#include "Menu/image.h"
+#include "Menu/teammenu.h"
 #include "fx.h"
 
 /**

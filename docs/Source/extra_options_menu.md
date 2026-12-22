@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [state](../Include/Menu/state.md)
+- Uses: [state](../Include/Menu/state.md), [teammenu](../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none

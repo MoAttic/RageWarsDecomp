@@ -15,7 +15,7 @@ struct Shared_World;
 struct LevelActor;
 
 #include "Common/small_records.h"
-#include "Common/Lone/resource_request_queue.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/triple.h"
 #include "Frontend/frontend_address_symbols.h"
 #include "Data/CharacterPreview/character_preview.h"

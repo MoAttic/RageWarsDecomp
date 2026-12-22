@@ -34,16 +34,15 @@
 #include "Common/animationtriggerdefinition.h"
 #include "Common/self.h"
 #include "Common/viewflags.h"
-#include "Weapons/weaponai_drawredmarkerquad.h"
-#include "Scene/cache_requestresource.h"
+#include "Weapons/weapon_switch_actions.h"
 #include "Ai/Player/playerai_findtransientplayer.h"
 #include "Audio/voice.h"
 #include "Engine/Instance/gobjinst_getactoroffsetpositionandmodel.h"
-#include "Gsky/gsky_findscreenmessage.h"
+#include "Gsky/sky.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #endif

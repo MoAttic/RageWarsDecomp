@@ -3,7 +3,7 @@
 #include "Engine/Cache/decmprsr.h"
 #include "Engine/Cache/heap.h"
 #include "Engine/Cache/loader.h"
-#include "Common/Lone/runtime_heap.h"
+#include "Common/packed_callback_symbols.h"
 #include "Engine/Audio/Audiomgr/audiomgr_worker_dma_and_frame.h"
 
 /* AUDIOMGR.CPP */

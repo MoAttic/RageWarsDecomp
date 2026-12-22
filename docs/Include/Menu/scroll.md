@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](../Common/runtime_declarations.md), [smp_records](smp_records.md), [types](../types.md)
-- Used By: [smp_button](../../Source/Ui/Tsmos/Smp/smp_button.md), [Source/menu](../../Source/menu.md), [options](../../Source/options.md)
+- Used By: [teammenu](teammenu.md), [smp_button](../../Source/Ui/Tsmos/Smp/smp_button.md), [Source/menu](../../Source/menu.md), [options](../../Source/options.md)
 - Related Blobs: none

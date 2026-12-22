@@ -105,6 +105,9 @@ void **Cache_RequestPackSection(s32 unusedCache, void *handle, s32 sectionSelect
 extern struct Manager g_resourceRequestManager;
 extern void Cache_DetachResourceRequest(void *cacheContext, void *resourceCacheEntry);
 #include "Engine/Cache/heap.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/controller_motor_state.h"
+#include "Common/os_timer_interrupt_internals.h"
 extern void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress);
 extern s32 g_resourceRecencyList;
 extern s32 g_resourceCacheFrameStamp;
@@ -119,4 +122,6 @@ extern int g_resourceSlotProtected[];
 extern void Cache_WaitForResourceSlotRelease(s32 slot);
 extern struct CacheResourceNode *Cache_AllocateResourceNodeStorage(s32 pool, s32 byteCount, u32 allocationFlags, const void *evicted);
 extern void Cache_ReplaceResourcePairFirst(s32 unusedCache, struct ResourceNodePair *resourcePair, struct CacheResourceNode *replacementResource);
+
+extern OSMesgQueue g_resourceHeapLockQueue;
 #endif

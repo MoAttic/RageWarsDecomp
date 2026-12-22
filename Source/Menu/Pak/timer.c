@@ -17,7 +17,7 @@
 #include "Menu/pak_load.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
-#include "Common/Lone/g_pakdialogpromptscannedchannel.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/pakqueuestate.h"
 #include "Engine/defs.h"
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
@@ -27,9 +27,8 @@
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 #include "Menu/Pak/timer.h"
-#include "Common/Lone/g_controllerpakreadydialogresource.h"
-#include "Menu/identifier.h"
-#include "Pickup/pickup.h"
+#include "Menu/menu.h"
+#include "Pickup/pickup_cancollect.h"
 #include "Menu/Pak/profile_preview_and_line_text.h"
 #include "Menu/menu_event_handlers.h"
 

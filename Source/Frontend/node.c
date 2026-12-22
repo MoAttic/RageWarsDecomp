@@ -4,16 +4,14 @@
 #include "Menu/Gfx/image.h"
 #include "Resmgr/resmgr_stream_callbacks.h"
 #include "Frontend/frontend_openresourcearchive.h"
-#include "Frontend/node_releasechunkimages.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Frontend/frontend_configureimageconversion.h"
-#include "Image/image.h"
+#include "Image/frontend_configureownedimage.h"
 #include "Ui/smp.h"
 #include "XStdio/x_stdio.h"
 #include "Common/widget_texture_retention.h"
 #include "Node/node_configurescrolledtablecell.h"
-#include "Node/node_acquirearchiveentry.h"
 #include "Frontend/widget_drawtextwidget.h"
 
 struct DraftWidget;

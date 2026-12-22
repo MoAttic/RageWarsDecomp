@@ -104,6 +104,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [frontend_dispatchplayercountevent](../../Include/Frontend/frontend_dispatchplayercountevent.md)
+- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [frontend_dispatchplayercountevent](../../Include/Frontend/frontend_dispatchplayercountevent.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

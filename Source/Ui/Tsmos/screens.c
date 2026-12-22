@@ -1,15 +1,9 @@
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
-#include "Ui/Tsmos/Screens/pakinterface_getnextplayertochoosename.h"
+#include "Ui/Tsmos/Screens/scenariosetupscreen.h"
 #include "Ui/ui_address_symbols.h"
-#include "Ui/pakinterface_decplayernamecharacter.h"
-#include "Ui/pakinterface_incplayernamecharacter.h"
 #include "Ui/pakinterface_exitscreen.h"
-#include "Ui/pakinterface_initnamemanagement.h"
-#include "Ui/pakinterface_initupdateinfo.h"
-#include "Ui/pakinterface_initpakmanagement.h"
 #include "Ui/pakinterface_refreshmiddlenamesforplayername.h"
-#include "Ui/pakinterface_updatestartgroup.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 
 #if VERSION_US
 /* COMMENT */

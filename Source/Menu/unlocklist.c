@@ -3,7 +3,7 @@
 #include "Engine/defs.h"
 #include "Data/g_unlockgatedlistscreen.h"
 #include "Frontend/widget_findwidgetatpoint.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/playerprofiles.h"
 #include "Menu/menu_advancefademeter.h"
 #include "Common/menuselectionmessage.h"

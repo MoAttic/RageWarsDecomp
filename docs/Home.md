@@ -329,8 +329,8 @@
   - [frame_sequence](Include/Menu/frame_sequence.md): 1 type, 0 functions
   - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md): 0 types, 2 functions
   - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md): 3 types, 0 functions
-  - [initview](Include/Menu/initview.md): 1 type, 0 functions
   - [levelselect_types](Include/Menu/levelselect_types.md): 2 types, 0 functions
+  - [menu](Include/Menu/menu.md): 1 type, 0 functions
   - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md): 2 types, 0 functions
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions

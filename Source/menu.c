@@ -14,7 +14,7 @@
 #endif
 #if ((defined(VERSION_EU)))
 #endif
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Common/game_session.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Frontend/options_list_declarations.h"
@@ -40,14 +40,14 @@
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X))) || ((defined(VERSION_DE)))
 #include "Ui/Tsmos/Smp/smp_fade.h"
 #endif
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Menu/character_unlocks.h"
 #include "Frontend/frontend_drawmodelpreview.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Frontend/menu_image.h"
 #include "Ui/Tsmos/TSMOS.h"
 #include "Common/statepair.h"
-#include "Ui/smp_button.h"
+#include "Ui/ui_address_symbols.h"
 #include "menu.h"
 #if ((defined(VERSION_DE)))
 #endif

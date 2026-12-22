@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [types](../../types.md)
-- Used By: [decoder](../../../Source/Engine/Audio/decoder.md)
+- Used By: [cbarrel](../../../Source/Ai/cbarrel.md), [Source/Ai/player](../../../Source/Ai/player.md), [decoder](../../../Source/Engine/Audio/decoder.md)
 - Related Blobs: none

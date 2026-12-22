@@ -11,7 +11,7 @@
 #include "Common/propgeometry.h"
 #include "types.h"
 #include "Actors/lighting_buildlitmodel.h"
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "Engine/link.h"
 #include "Geometry/geometry_drawblendparts.h"
 #include "Statinst/statinst_acquiregeometry.h"

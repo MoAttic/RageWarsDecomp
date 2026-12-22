@@ -1,7 +1,7 @@
 #ifndef COMMON_ALSEQUENCEPLAYER_H
 #define COMMON_ALSEQUENCEPLAYER_H
-#include "Common/Lone/sequence_player_assert_text.h"
-#include "Common/Lone/g_audioseqplayertext.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 #ifndef COMMON_SEQUENCE_PLAYER_EVENT_HELPERS_H
 #define COMMON_SEQUENCE_PLAYER_EVENT_HELPERS_H
 #include "types.h"

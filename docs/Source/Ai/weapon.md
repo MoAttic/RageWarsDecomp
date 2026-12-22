@@ -317,6 +317,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [weapon_charge_latch](../../Include/Weapons/weapon_charge_latch.md), [weaponai](weaponai.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [rangenode](../../Include/Render/rangenode.md), [weapon_charge_latch](../../Include/Weapons/weapon_charge_latch.md), [weaponai](weaponai.md)
 - Used By: none
 - Related Blobs: none

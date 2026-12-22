@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [ccollisioninfo2_t](ccollisioninfo2_t.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [collision_sweep_views](../Camera/collision_sweep_views.md)
+- Used By: [collision_sweep_views](../Camera/collision_sweep_views.md), [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md)
 - Related Blobs: none

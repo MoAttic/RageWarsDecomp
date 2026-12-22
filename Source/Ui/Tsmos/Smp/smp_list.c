@@ -1,9 +1,9 @@
 #include "Common/menu_screen_elements.h"
 #include "Common/statepair.h"
 #include "Math/smsmngr_initializescreenmanager.h"
-#include "Menu/smplist_registerlistclass.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Scene/cache_freememory.h"
+#include "Menu/teammenu.h"
+#include "Render/rangenode.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Ui/smp_slider.h"
 
 /* Marks the command list menu as dimmed, plays the menu click sound, dims every child of the list except the kind-8 ones, and returns zero. */

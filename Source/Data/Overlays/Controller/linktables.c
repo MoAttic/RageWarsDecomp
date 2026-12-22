@@ -4,7 +4,6 @@
 #include "Common/player_sequence_state.h"
 #include "Data/Overlays/encoded_callback.h"
 #include "Data/PlayerStun/player_resetstunflags.h"
-#include "Data/PlayerStun/player_stun_reset_address.h"
 extern char addrLow_Playerai_BeginRoundEndWait[];
 
 /* PLAYER_NORMAL_STATE_17_CALLBACKS.CPP */

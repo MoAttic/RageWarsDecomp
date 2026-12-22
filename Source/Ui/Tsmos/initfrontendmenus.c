@@ -2,21 +2,20 @@
 #include "Math/smsmngr_initializescreenmanager.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Menu/smpframeanim_registerframeanimclass.h"
-#include "Menu/smpfade_registerfadeclass.h"
+#include "Menu/teammenu.h"
 #include "Menu/smp_slider.h"
-#include "Menu/smplist_registerlistclass.h"
 #include "Resmgr/frame_heap_lifetime.h"
 #include "Ui/Tsmos/Smp/smp_flicker.h"
 #include "Ui/Tsmos/TSMOS.h"
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_DE) || defined(VERSION_EU_X)
-#include "Resmgr/tsmos_setidletimer.h"
+#include "Resmgr/stream.h"
 #include "Common/widget_texture_retention.h"
 #include "Common/resourcelockstate.h"
-#include "Ui/g_frontendshutdownstate.h"
+#include "Ui/ui_address_symbols.h"
 #include "Engine/decmprsr.h"
 #include "Frontend/frontend_openresourcearchive.h"
-#include "Ui/tsmos_settimerstate.h"
+#include "Ui/ui_address_symbols.h"
 
 void InitFrontendMenus(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

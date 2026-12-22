@@ -49,5 +49,5 @@ None.
 ## Related
 
 - Uses: [aiprofile](aiprofile.md), [gameplay_camera](gameplay_camera.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [sky_postscreenmessage](../Sched/sky_postscreenmessage.md), [textload_loadtextureframe](../Texture/textload_loadtextureframe.md), [vhandler](../../Source/Engine/Virtual/vhandler.md)
+- Used By: [sky_postscreenmessage](../Sched/sky_postscreenmessage.md), [cartridge_dma_and_audio_timing_views](../Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../Texture/textload_loadtextureframe.md), [vhandler](../../Source/Engine/Virtual/vhandler.md)
 - Related Blobs: none

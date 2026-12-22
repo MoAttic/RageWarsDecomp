@@ -1,5 +1,5 @@
 #include "Common/pakqueuestate.h"
-#include "Menu/Misc/confirming_setmenucontrollerpakenabled.h"
+#include "Menu/Misc/cmenuprofile_activatefirstconfirmingplayer.h"
 #include "Common/rg.h"
 #include "Menu/player_settings_text.h"
 

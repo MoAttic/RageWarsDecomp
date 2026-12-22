@@ -4,7 +4,7 @@
 #include "Common/format.h"
 #include "Data/Overlays/Portal/linktables_addresses.h"
 #include "Menu/Unlocklist/menu_updatescrollingchoicescreen_symbols.h"
-#include "Common/frontend_resource_load_state.h"
+#include "Common/packed_callback_symbols.h"
 #include "Data/Overlays/Menu/linktables_addresses.h"
 #include "Engine/lighting.h"
 #include "frontend_symbols.h"

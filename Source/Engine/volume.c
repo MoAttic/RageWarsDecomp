@@ -1,7 +1,7 @@
 #include "Ai/cteamselect.h"
 #include "Engine/defs.h"
 #include "Audio/sprintf.H"
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Menu/menu_createmenufromparameters.h"
@@ -10,7 +10,7 @@
 #if defined(VERSION_US_REV1)
 #endif
 #if defined(VERSION_US_REV1)
-#include "Data/Overlays/Debug/Constants/s_persontext.h"
+#include "Data/Overlays/Debug/constants_addresses.h"
 #endif
 #include "Data/Overlays/Debug/constants.h"
 #if defined(VERSION_US_REV1)
@@ -24,7 +24,7 @@
 #if defined(VERSION_US_REV1)
 #endif
 #if defined(VERSION_US_REV1)
-#include "Data/Overlays/Debug/Constants/pak_updatechoicetext_data.h"
+#include "Data/Overlays/Debug/constants_addresses.h"
 #endif
 #include "Common/volume_menu_resources.h"
 #include "Engine/Audio/voice.h"

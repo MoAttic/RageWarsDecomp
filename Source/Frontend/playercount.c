@@ -4,8 +4,8 @@
 #include "Smp/smp_slider.h"
 #include "Common/pakqueuestate.h"
 #include "Frontend/frontend_dispatchplayercountevent.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Scene/cache_freememory.h"
+#include "Render/rangenode.h"
+#include "Scene/cache_allocateresourceat.h"
 
 /* unit FRONTEND_INCREASEPLAYERCOUNT_DATA.CPP */
 const unsigned char s_playerCountFormatStorage[] = {

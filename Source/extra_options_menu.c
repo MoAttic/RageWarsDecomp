@@ -1,6 +1,6 @@
 #include "menu2_symbols.h"
 #include "Menu/state.h"
-#include "Menu/menu_dispatchextraoptionsevent.h"
+#include "Menu/teammenu.h"
 
 #if defined(VERSION_EU_X)
 #endif

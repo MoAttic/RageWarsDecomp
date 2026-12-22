@@ -72,6 +72,6 @@ None.
 
 ## Related
 
-- Uses: [scene_switch](../Common/scene_switch.md), [world](../Common/world.md), [gregion](../../Source/Engine/gregion.md), [Source/Engine/scene](../../Source/Engine/scene.md)
+- Uses: [scene_switch](../Common/scene_switch.md), [world](../Common/world.md), [worldsortentry](../Common/worldsortentry.md), [gregion](../../Source/Engine/gregion.md), [Source/Engine/scene](../../Source/Engine/scene.md)
 - Used By: none
 - Related Blobs: none

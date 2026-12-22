@@ -38,6 +38,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [gameplay_settings](../../Common/gameplay_settings.md), [player_settings_text](../player_settings_text.md)
-- Used By: [Source/Menu/Items/game](../../../Source/Menu/Items/game.md), [Source/Menu/Items/player](../../../Source/Menu/Items/player.md), [Source/Ovlgame/player](../../../Source/Ovlgame/player.md)
+- Uses: [gameplay_settings](../../Common/gameplay_settings.md), [menu_item_views](../menu_item_views.md), [player_settings_text](../player_settings_text.md), [types](../../types.md)
+- Used By: [Source/Menu/Items/game](../../../Source/Menu/Items/game.md), [Source/Menu/Items/player](../../../Source/Menu/Items/player.md), [return](../../../Source/Menu/Items/return.md), [Source/Ovlgame/player](../../../Source/Ovlgame/player.md), [Source/Ovlgame/scene](../../../Source/Ovlgame/scene.md)
 - Related Blobs: none

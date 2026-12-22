@@ -1,7 +1,7 @@
 #ifndef COMMON_SHAREDTRACKOBJECTPREFIX_H
 #define COMMON_SHAREDTRACKOBJECTPREFIX_H
 #include "Common/shared_optionsscreen.h"
-#include "Common/Lone/hud_reference_viewport_height.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include "Common/sharedplayer.h"
 

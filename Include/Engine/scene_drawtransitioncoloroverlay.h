@@ -1,6 +1,6 @@
 #ifndef ENGINE_SCENE_DRAWTRANSITIONCOLOROVERLAY_H
 #define ENGINE_SCENE_DRAWTRANSITIONCOLOROVERLAY_H
-#include "Scene/scene_drawtransitioncoloroverlay.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/colorentry.h"
 #include "Engine/scene.h"
 #include "Common/world.h"

@@ -3,10 +3,10 @@
 #include "Frontend/menuimage.h"
 #include "Common/game_session.h"
 #include "Ui/Tsmos/TSMOS.h"
-#include "Menu/menu_switchtooptionsscreen.h"
-#include "Scene/cache_freememory.h"
+#include "Menu/menu.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menu_image.h"
-#include "Common/Lone/resident_choice_screen.h"
+#include "Common/packed_callback_symbols.h"
 
 /* unit TIMED.CPP */
 #if defined(VERSION_EU_X)

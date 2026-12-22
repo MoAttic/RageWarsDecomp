@@ -11,7 +11,7 @@
 #include "Render/playerai_toggleforcemarker.h"
 #include "Ai/portal_isnodemovementblocked.h"
 #include "Common/Lone/collision_current_actor.h"
-#include "Ai/Nav/Portal/portal_updatealternatingactionbursts.h"
+#include "Ai/Nav/farthest.h"
 
 /* Resets a player controller: marks the active, requested and committed selections empty, sets the
    request kind to 0xB, clears the four link words to -1, resets the stage counters

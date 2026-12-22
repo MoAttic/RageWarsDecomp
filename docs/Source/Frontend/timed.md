@@ -120,6 +120,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [menuimage](menuimage.md), [TSMOS](../Ui/Tsmos/TSMOS.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menuimage](menuimage.md), [TSMOS](../Ui/Tsmos/TSMOS.md)
 - Used By: none
 - Related Blobs: none

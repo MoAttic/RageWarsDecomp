@@ -1,9 +1,9 @@
 #include "Frontend/menuimage.h"
-#include "Frontend/equip_loadequipmentselections.h"
+#include "Frontend/archivedata.h"
 #include "Frontend/equip_activateequipmentpanel.h"
 #include "Frontend/widget_findwidgetatpoint.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Scene/cache_freememory.h"
+#include "Render/rangenode.h"
+#include "Scene/cache_allocateresourceat.h"
 
 /* unit MENU_IMAGE.CPP */
 /* Clears the 22 owned-equipment flags of each of the 4 player records in

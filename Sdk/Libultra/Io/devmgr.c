@@ -1,5 +1,5 @@
 #include "include_asm.h"
-#include "Common/ospihandle_s.h"
+#include "Common/packed_callback_symbols.h"
 #include "../../Include/Libultra/Io/pirawread.H"
 #include <Pr/os_internal_reg.h>
 #include "Ui/XFiles/x_plus.h"

@@ -1,6 +1,9 @@
 #ifndef MENU_PAK_PROFILE_H
 #define MENU_PAK_PROFILE_H
 #include "Menu/pak_action_prompt.h"
+#include "types.h"
+#include "Frontend/frontend_address_symbols.h"
+#include "Menu/menu_item_views.h"
 
 struct PakActionPromptItemView;
 extern void Pak_SelectPromptKindFive(void);
@@ -24,4 +27,14 @@ extern void Pak_SelectPromptKindTen(void);
 extern void Pak_SelectPromptKindFourteen(void);
 extern void Pak_SelectPromptKindThirteen(void);
 extern u16 g_pakProfileRankScore;
+
+#if defined(VERSION_EU) || defined(VERSION_EU_X)
+extern u8 *g_packedButtonOptionZeroTextTableEu[];
+#endif
+
+extern s32 g_controllerPakPromptKind;
+
+extern void Menu_InitializeMenu(struct MenuBuildState *menu, void **allocation, struct MenuBuildDefinition *definition, s32 value18, s32 value1C, struct PakMenuInputStateView *input, s32 value24, struct MessageList *owner);
+
+s32 Note_FindNoteByName(void *name, s32 channel, s32 *noteIndex);
 #endif

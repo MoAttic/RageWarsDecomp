@@ -2,8 +2,8 @@
 #define ENGINE_CACHE_CACHE_REQUESTRESOURCE_H
 #include "Engine/Cache/cache.h"
 #include "Audio/hashtable.h"
-#include "Common/boot_memory_and_thread_boundaries.h"
-#include "Common/Lone/resource_request_queue.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/manager.h"
 #include "Common/cartridgereadworker.h"
 #include "Common/trigger_and_float_value_operations.h"

@@ -1,5 +1,5 @@
 #include "LIBC.H"
-#include "Common/ppdecom_unpackresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "Engine/session.h"
 #include "Texture/textload_loadtextureframe.h"
 #include "Engine/textload.h"

@@ -1,4 +1,4 @@
-#include "Common/Lone/g_currentstagepreset.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/shared_voidcallback.h"
 #include "Common/listheader.h"
 #include "Render/movingai.h"

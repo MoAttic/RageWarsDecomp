@@ -38,6 +38,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [packedmeshmaterial](../../Include/Common/packedmeshmaterial.md)
+- Uses: [packedmeshmaterial](../../Include/Common/packedmeshmaterial.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

@@ -6,7 +6,7 @@
 #include "Frontend/frontend_address_symbols.h"
 #include "Common/round_state_variants.h"
 #include "Placeplayerlight/placeplayerlight.h"
-#include "Common/Lone/g_pakdefaultpreviewtypelabel.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/sharedplayer.h"
 #include "Common/effectrender.h"
 #include "Common/lens_flare.h"

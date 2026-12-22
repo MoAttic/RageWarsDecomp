@@ -128,6 +128,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [level_goal](../../Include/Common/level_goal.md), [player_join_requests](../../Include/Common/player_join_requests.md), [stagepreset](../../Include/Common/stagepreset.md)
+- Uses: [level_goal](../../Include/Common/level_goal.md), [player_join_requests](../../Include/Common/player_join_requests.md), [stagepreset](../../Include/Common/stagepreset.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md)
 - Used By: none
 - Related Blobs: none

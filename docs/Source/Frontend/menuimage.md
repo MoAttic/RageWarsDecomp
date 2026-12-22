@@ -86,6 +86,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [results_player_panels](../../Include/Frontend/results_player_panels.md)
+- Uses: [results_player_panels](../../Include/Frontend/results_player_panels.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: [Source/Achieve/results](../Achieve/results.md), [Source/Frontend/game](game.md), [match_options](match_options.md), [menu_image](menu_image.md), [resident](resident.md), [Source/Frontend/results](results.md), [timed](timed.md), [optiontransition](../Menu/optiontransition.md), [match_reason](../Ui/Tsmos/Screens/match_reason.md), [scenariosetupscreen](../Ui/Tsmos/Screens/scenariosetupscreen.md), [Source/menu](../menu.md), [options](../options.md)
 - Related Blobs: none

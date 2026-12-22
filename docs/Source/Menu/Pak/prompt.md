@@ -40,6 +40,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [gameplay_camera](../../../Include/Common/gameplay_camera.md), [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_load](../../../Include/Menu/pak_load.md)
+- Uses: [gameplay_camera](../../../Include/Common/gameplay_camera.md), [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_load](../../../Include/Menu/pak_load.md), [scene_dispatchandrecyclequeuedtriggers](../../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
 - Used By: none
 - Related Blobs: none

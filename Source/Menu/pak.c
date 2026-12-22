@@ -13,7 +13,7 @@
 #include "Menu/Pak/pak_menu_entries.h"
 #include "Menu/bound.h"
 #include "Menu/Items/menu_drawanimatedmenusprite.h"
-#include "Menu/g_menucenterfraction.h"
+#include "Menu/menu.h"
 #include "Menu/Pak/pak_menu_entries_symbols.h"
 #include "Common/video_dimensions.h"
 #include "Menu/menu_createmenufromparameters.h"

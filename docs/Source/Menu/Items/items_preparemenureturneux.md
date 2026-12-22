@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md)
+- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md), [Include/Menu/menu](../../../Include/Menu/menu.md)
 - Used By: none
 - Related Blobs: none

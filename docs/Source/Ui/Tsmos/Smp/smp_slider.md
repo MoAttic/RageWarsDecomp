@@ -152,6 +152,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sequence_timing_records](../../../../Include/Audio/sequence_timing_records.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
+- Uses: [sequence_timing_records](../../../../Include/Audio/sequence_timing_records.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

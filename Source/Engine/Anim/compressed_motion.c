@@ -1,6 +1,6 @@
 #include "Engine/Anim/BitArray.h"
 #include "Game/soundinfo.h"
-#include "Common/ppdecom_unpackresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "System/polytrak2_interpolatejointquaternion.h"
 #include "Engine/Anim/compressed_motion.h"
 #if defined(VERSION_US_REV1)

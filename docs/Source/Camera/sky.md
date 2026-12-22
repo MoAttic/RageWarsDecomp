@@ -112,6 +112,6 @@ Compares two rotor pointers by their speed, ordering ascending.
 
 ## Related
 
-- Uses: [residentstate](../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [gregion](../Engine/gregion.md)
+- Uses: [residentstate](../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [gregion](../Engine/gregion.md)
 - Used By: none
 - Related Blobs: none

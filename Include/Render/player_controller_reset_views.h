@@ -244,7 +244,7 @@ typedef struct AnimationSprite {
 } AnimationSprite;
 
 
-#include "Ai/Player/player_death_playerai.h"
+#include "Ai/Player/playerai_findtransientplayer.h"
 extern s32 g_teamScores[];
 
 struct Player;

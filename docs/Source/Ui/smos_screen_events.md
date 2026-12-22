@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_screen_elements](../../Include/Common/menu_screen_elements.md), [Source/menu](../menu.md)
+- Uses: [menu_screen_elements](../../Include/Common/menu_screen_elements.md), [Include/Menu/menu](../../Include/Menu/menu.md)
 - Used By: none
 - Related Blobs: none

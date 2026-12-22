@@ -4,7 +4,13 @@
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
-#include "Cteamselect/s_selectteamtext.h"
+#include "Cteamselect/player_resetplayerforround_data.h"
+#include "Ai/ai_shared_symbols.h"
+#include "Ovlgame/ovlgame_address_symbols.h"
+#include "Common/numberpadscreen.h"
+#include "Common/track_spline.h"
+#include "Common/animation.h"
+#include "Menu/scroll.h"
 struct TeamMenu;
 typedef struct TeamMenu TeamMenu;
 
@@ -244,4 +250,24 @@ struct Player;
 extern void TeamSelect_InitWeaponChoices(CBarrel *barrel, s32 buttonAWheel, struct Player *player);
 
 extern void SoundElement_StopAudioBySecondaryValue(s32);
+
+extern f32 g_trackCameraScaleAndYawOffset[];
+
+extern void Image_SwizzleImage(struct SwizzledImageView *image);
+
+extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
+
+extern s32 Menu_StepValue(struct MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
+
+extern s32 Menu_DispatchExtraOptionsEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount);
+
+extern void Menu_ProcessTrackItemEvents(void);
+
+extern void Menu_RefreshExtraOptionLocks(void);
+
+extern void SmpFade_RegisterFadeClass(void);
+
+extern void SmpList_RegisterListClass(void);
+
+extern f32 Track_EvaluateTrackOpacity(f32);
 #endif

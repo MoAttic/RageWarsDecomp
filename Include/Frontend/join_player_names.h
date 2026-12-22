@@ -2,7 +2,7 @@
 #define FRONTEND_JOIN_PLAYER_NAMES_H
 #include "Data/CharacterPreview/character_preview.h"
 #include "types.h"
-#include "Common/Lone/g_languageindex.h"
+#include "Common/packed_callback_symbols.h"
 struct JoinNameEntry;
 typedef struct JoinNameEntry { u8 **names; s32 pad; } JoinNameEntry;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

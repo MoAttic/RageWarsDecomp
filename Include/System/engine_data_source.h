@@ -3,6 +3,12 @@
 
 #include "types.h"
 #include "Common/memory_stream_buffer.h"
+#include "Common/lightdata.h"
+#include "Common/runtime_declarations.h"
+#include "Common/box_contact.h"
+#include "Common/vector.h"
+#include "Common/frustum.h"
+#include "Common/osviscale.h"
 
 /* Records behind the engine's public per-mode callback views. */
 typedef void (*EngineSessionCallback)(void *);
@@ -94,4 +100,14 @@ typedef struct EngineMenuModelDefinition {
     f32 rotationSpeed;
 } EngineMenuModelDefinition;
 
+
+extern void Defs_ToggleSavedFlag(void);
+
+/* Spawns the effect `effect` for the pair (source, target) at `position`. The final eight bytes are an opaque
+ * payload: the function only copies them to its frame and forwards them by value to the per-effect handler. */
+extern void Events_DeliverContactEffect(void *source, void *target, s32 effect, s32 delay, CVector3 position, ContactEffectStyle payload);
+
+extern void TextLoad_ResetTextureCache(void);
+
+extern void System_CreateVideoManager(s32 pri);
 #endif

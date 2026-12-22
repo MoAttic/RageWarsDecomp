@@ -116,6 +116,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../../../Include/Achieve/achieve.md), [level_goal](../../../../Include/Common/level_goal.md), [statepair](../../../../Include/Common/statepair.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [menuimage](../../../Frontend/menuimage.md)
+- Uses: [Include/Achieve/achieve](../../../../Include/Achieve/achieve.md), [level_goal](../../../../Include/Common/level_goal.md), [statepair](../../../../Include/Common/statepair.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [menuimage](../../../Frontend/menuimage.md)
 - Used By: none
 - Related Blobs: none

@@ -1,4 +1,4 @@
-#include "System/video_context_views.h"
+#include "System/sound_context_music_and_voice_control.h"
 #include <Pr/os_internal_reg.h>
 
 /** Returns __osViCurr. */

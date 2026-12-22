@@ -7,9 +7,9 @@
 #include "Fx/fx_drawboundedparticlequads.h"
 #include "Fx/fx_spawnimpactmark.h"
 #include "Game/builddirectionmatrix.h"
-#include "Textload/textload_requesttexturevariationsync.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 #include "Texture/textload_loadtextureframe.h"
-#include "Texture/textload_loadtextureframetiles.h"
+#include "Texture/cartridge_dma_and_audio_timing_views.h"
 
 /* Interpolates morph vertex positions and shades between two key frames. */
 

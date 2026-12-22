@@ -13,7 +13,7 @@
 #include "Game/builddirectionmatrix.h"
 #include "Particle/particle_haskindzeroentry.h"
 #include "Render/linked_drawtexturedribbon.h"
-#include "Textload/textload_locatetextureresource.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/Cache/list.h"
 #include "Fx/fx_spawnimpactmark.h"

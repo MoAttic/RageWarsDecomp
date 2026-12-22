@@ -2,14 +2,13 @@
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Common/frustum.h"
 #include "Texture/textload_loadtextureframe.h"
-#include "Texture/textload_loadtextureframetiles.h"
+#include "Texture/cartridge_dma_and_audio_timing_views.h"
 #include "Engine/Cache/list.h"
 #include "Gsky/sky.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
-#include "Gsky/gsky_copyobjectposition.h"
 #include "Ppdecom/ppdecom_quicksortrecords.h"
-#include "Textload/textload_requesttexturevariationsync.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 #include "Cache/cache_allocateresourceat.h"
 
 /* Clip and draw a textured translucent fan at the object's depth. */

@@ -13,4 +13,6 @@ extern s32 CCollision_IsPointInsideDisk(void *poly, void *point, f32 radius, voi
 void CCollision_ClearResultFlags(void *collisionWork);
 
 void CCollision_UpdateModelSurfaceFlags(void *, u16 *);
+
+void CCollision_ResetContactNormal(void *);
 #endif

@@ -2,10 +2,10 @@
 #include "Common/frustum.h"
 #include "Math/smsmngr_initializescreenmanager.h"
 #include "Ui/Tsmos/Smp/smp_flicker.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 
 #if defined(VERSION_US)
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 /* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
    starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
    entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
@@ -43,9 +43,9 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 #endif
 
 #if defined(VERSION_EU)
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Resmgr/resmgr_string_memory.h"
-#include "Frontend/node_insertwidgetbefore.h"
+#include "Frontend/frontend.h"
 /* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
    starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
    entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
@@ -83,7 +83,7 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 #endif
 
 #if defined(VERSION_DE)
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 /* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
    starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current
    entry and moves on to the next entry; after the last one the effect is re-rolled and the timer rewinds to 50. Returns 0. */
@@ -121,7 +121,7 @@ s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker) {
 #endif
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Resmgr/resmgr_string_memory.h"
 /* Per-frame step of a menu widget flicker: while the effect is armed the timer counts down to 0 (capped at 50); at 0 a roll below 2 in 100
    starts the flicker (flag set, current entry shown on the widget, flicker sound). While flickering each frame spends one hold count of the current

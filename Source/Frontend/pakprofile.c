@@ -1,9 +1,7 @@
 #include "Common/playerprofiles.h"
-#include "Frontend/pakmenu.h"
-#include "Frontend/pakinterface_updateplayerpanelanimations.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Frontend/pakinterface_findreadytransferplayer.h"
-#include "Scene/cache_freememory.h"
+#include "Frontend/archivedata.h"
+#include "Render/rangenode.h"
+#include "Scene/cache_allocateresourceat.h"
 
 /* unit FRONTEND_CREATEPAKPROFILESCREENDE.CPP */
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)
@@ -129,10 +127,10 @@
 #endif
 #include "Frontend/menu_image.h"
 #include "Note/pak_probestatus.h"
-#include "Pakinterfacescreen/pakinterface_resolveplayerpakstate.h"
+#include "Pakinterfacescreen/ovl1_j.h"
 #include "Menuimage/menuimage.h"
-#include "Results/achieve_selectpostresultscreen.h"
-#include "Pakinterfacescreen/pakinterface_refreshplayerpanel.h"
+#include "Results/frontend_activateresultsaction.h"
+#include "Pakinterfacescreen/ovl1_j.h"
 #include "Ai/playerprofile.h"
 #include "Tsmos/tsmos_settimerstate.h"
 

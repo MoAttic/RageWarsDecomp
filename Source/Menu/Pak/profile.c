@@ -1,13 +1,12 @@
 #include "Menu/menu_event_handlers.h"
 extern s32 g_pakProfileSavePending;
 #include "Common/pak_preview_selection.h"
-#include "Common/Lone/g_pakprofileactiondialogresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "Menu/pak_load.h"
 #include "Menu/Pak/profile.h"
 #include "Engine/defs.h"
 #include "Menu/menu_createmenufromparameters.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
-#include "Snapshot/g_digitdotformat.h"
 #include "Snapshot/snapshot_checkstatusprompt.h"
 #include "Menu/Pak/Profile/profile_symbols.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

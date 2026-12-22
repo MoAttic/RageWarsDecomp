@@ -1,24 +1,16 @@
-#include "Frontend/pakmenu.h"
-#include "Render/soundelement_playflatsound.h"
-#include "Ui/pakinterface_incrementnamecharacter.h"
-#include "Ui/pakinterface_refreshplayerpanel.h"
-#include "Frontend/pakinterface_findreadytransferplayer.h"
-#include "Frontend/frontend_findprofileowner.h"
-#include "Frontend/frontend_setplayerprofilelink.h"
+#include "Frontend/archivedata.h"
+#include "Render/rangenode.h"
+#include "Ui/ui_address_symbols.h"
+#include "Frontend/frontend.h"
 #include "Ai/playerprofile.h"
 #include "Menu/note_readnotedata.h"
-#include "Menu/note_readnoteinfo.h"
-#include "Ui/pakinterface_checkrecordsnotecapacity.h"
-#include "Ui/pakinterface_resolveplayerpakstate.h"
+#include "Menu/menu.h"
 #include "Ui/pakinterface_saveplayerrecords.h"
 #include "Common/pak_preview_selection.h"
 #include "Rsp/random_direction_and_affine_math.h"
-#include "Frontend/frontend_checkownedprofileids.h"
-#include "Ui/pakinterface_readrecordsnote.h"
-#include "Menu/Pak/pak_note_search.h"
+#include "Menu/Pak/profile.h"
 #include "Note/note_readnoteinfo.h"
 #include "Menu/pak_allocaterenderbuffers.h"
-#include "Ui/ui_address_symbols.h"
 #include "Menu/pak_load.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Ui/XFiles/x_stdio.h"
@@ -5184,7 +5176,7 @@ s32 Pak_ToggleTextChoice(void) {
 #endif
 
 #if defined(VERSION_EU)
-#include "Resmgr/tsmos_setidletimer.h"
+#include "Resmgr/stream.h"
 s32 Frontend_CreateProfileResetScreenEuropean(MenuWidget *tree) {
     s32 i;
     Shared_Game *settings;

@@ -1,7 +1,7 @@
 #ifndef LIBULTRA_OS_PI_DEVICE_MANAGER_OPERATIONS_H
 #define LIBULTRA_OS_PI_DEVICE_MANAGER_OPERATIONS_H
 #include "Common/runtime_declarations.h"
-#include "Common/ospihandle_s.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 extern void System_PeripheralManagerThreadEntry(void*);
 extern s32 System_PeripheralExtendedDmaEntry(struct OSPiHandle_s*, s32, u32, void*, u32);

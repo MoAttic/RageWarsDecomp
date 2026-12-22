@@ -1,6 +1,6 @@
 #ifndef CONTROL_CONTROL_CYCLEACTORSNAPSHOTMODE_H
 #define CONTROL_CONTROL_CYCLEACTORSNAPSHOTMODE_H
-#include "Common/Lone/controller_rumble_pool.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/snapshot_actor.h"
 struct SampledEffectCurveState;
 struct ControllerProfile;

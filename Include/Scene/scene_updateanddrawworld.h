@@ -5,6 +5,7 @@
 #include "Engine/scene.h"
 #include "Common/world.h"
 #include "Common/scene_switch.h"
+#include "Common/worldsortentry.h"
 struct CacheResourceNode;
 typedef struct FloorGrid {
     s32 stride;
@@ -42,4 +43,6 @@ typedef struct ScenePropSection {
     ObjA props[0];
 } ScenePropSection;
 extern void Scene_UpdateAndDrawWorld(void *sceneState);
+
+extern void Cache_SendCompletionMessage(s32,s32);
 #endif

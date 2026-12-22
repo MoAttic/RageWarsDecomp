@@ -6,9 +6,9 @@
 #include "Common/playerprofiles.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Achieve/achieve_advanceresultmodelpreview.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menu_image.h"
-#include "Frontend/pakinterface_setscreenphase.h"
+#include "Frontend/archivedata.h"
 
 
 
@@ -19,10 +19,10 @@
 #include "Frontend/menuimage.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Achieve/achieve_createresultsscreen.h"
-#include "Achieve/cplayerpreview_resetselectionmessagestate.h"
+#include "Achieve/achieve_match_setup.h"
 #include "Common/player_join_requests.h"
 #include "Ui/XFiles/x_stdio.h"
-#include "Menu/PlayerPreview/Achieve/achieve.h"
+#include "Menu/menu.h"
 /* Opens the level results screen: allocates the preview state, records the finished level for the winning
    player, unlocks the level-end achievements and fills the level name and status lines. */
 static inline Shared_Game *Results_CurrentGame(void) { return &g_gameSettings; }

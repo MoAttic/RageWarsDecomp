@@ -6,10 +6,10 @@
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Common/Lone/collision_current_actor.h"
 #include "Common/player_sequence_state.h"
-#include "Collide/ccollision_testsegmentpolygon.h"
+#include "Collide/ccollision_testsegmentdisk.h"
 #include "Engine/Unicol/collide.h"
 #include "Engine/Unicol/plane.h"
-#include "Scene/scene_findactortriggerrange.h"
+#include "Scene/cache_allocatememory.h"
 
 /* UNICOL.CPP */
 

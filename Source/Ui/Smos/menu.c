@@ -6,9 +6,9 @@
 #include "Ui/Smos/SM_SMngr.h"
 #include "Resmgr/stream.h"
 #include "Math/math_controller_events.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "menu.h"
-#include "Frontend/node_configurescrolledtablecell.h"
+#include "Frontend/frontend.h"
 #include "Ui/smsmngr_initializescreenmanager.h"
 #include "Frontend/widget_drawtextwidget.h"
 

@@ -4,7 +4,7 @@
 
 
 #if defined(VERSION_US_REV1)
-#include "Data/Common/menu_times_text_fragment_us_rev1_data.h"
+#include "Data/Common/common_resource_link_words.h"
 #endif
 
 #if defined(VERSION_US_REV1)

@@ -1,5 +1,5 @@
 #include "Common/alfxparam.h"
-#include "Common/boot_tv_type.h"
+#include "Common/packed_callback_symbols.h"
 #include "../../Include/Libultra/Io/pirawread.H"
 #include "../../Include/Libultra/Io/si.h"
 #include "Engine/Virtual/virtual_region_and_pager_operations.h"

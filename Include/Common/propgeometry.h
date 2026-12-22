@@ -7,7 +7,7 @@
 #include "Common/manager.h"
 #include "Common/runtime_declarations.h"
 #include "Common/probe.h"
-#include "Simpinst/g_simpobjectindextext.h"
+#include "Simpinst/simpinst_drawgroundshadow.h"
 
 
 

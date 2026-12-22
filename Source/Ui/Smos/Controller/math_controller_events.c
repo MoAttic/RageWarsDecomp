@@ -1,6 +1,6 @@
 #include "menu.h"
 #include "Math/math_controller_events.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Common/menu_screen_elements.h"
 

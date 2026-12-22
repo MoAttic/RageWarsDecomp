@@ -1,6 +1,6 @@
 #include "Common/packedmeshmaterial.h"
-#include "Render/rumble_expandmeshmaterial.h"
-#include "Textload/textload_locatetextureresource.h"
+#include "Render/rangenode.h"
+#include "Textload/textload_readtextureanimationinfo.h"
 
 /* MATTABLE.CPP */
 

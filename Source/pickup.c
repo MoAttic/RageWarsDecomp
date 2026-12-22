@@ -1,6 +1,5 @@
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Pickup/pickup_definitions.h"
-#include "Pickup/pickup_applyammobundle.h"
 #include "Pickup/pickup_trailing_text.h"
 #include "PlayerUpdateplayercamera/player_updateplayercamera.h"
 #include "Common/animationtriggerdefinition.h"
@@ -15,12 +14,8 @@
 #include "Pickup/pickup_applyspecialpickup_symbols.h"
 #include "pickup.h"
 #include "Engine/session.h"
-#include "Data/Common/g_pickuppowerupdefinitions.h"
+#include "Data/Common/common_resource_link_words.h"
 #include "Common/Lone/weapon_locked_notice_text.h"
-#include "Data/Common/g_pickupweapondefinitions.h"
-#include "Data/Common/g_pickuphealthdefinitions.h"
-#include "Pickup/g_pickuphealthdefinitions_symbols.h"
-#include "Data/Common/g_pickupspecialdefinitions.h"
 
 /* Each lookup returns the record of its pickup definition table whose id matches, or null when none does. */
 static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32 id) {

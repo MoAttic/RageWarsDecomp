@@ -1,6 +1,6 @@
 #include "Common/runtime_declarations.h"
 #include "Engine/link.h"
-#include "Render/setn64_getpacksection.h"
+#include "Render/rangenode.h"
 #include "Common/trigger_and_float_value_operations.h"
 #include "Common/gameplay_sound_table.h"
 

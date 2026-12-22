@@ -8,7 +8,6 @@
 #include "Render/material_color_and_fog_views.h"
 #include "Gobjinst/gobjinst_buildactortransform.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
-#include "Menu/Items/player_openplayerdialog.h"
 #include "Menu/Pak/timer_cancelpendingoperation.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Ovlgame/match.h"
@@ -17,10 +16,10 @@
 #include "Menu/menu_createmenufromparameters.h"
 #include "Common/player_getplayerindex.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
-#include "Menu/Items/Player/items_formatplayerresultscore_symbols.h"
+#include "Menu/Items/game_and_player_options.h"
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
-#include "Menu/Items/Player/player_formatplayerrewardscore_symbols.h"
+#include "Menu/Items/game_and_player_options.h"
 #endif
 #include "Common/pak_preview_selection.h"
 #include "../../../Sdk/Include/Pfs/PLAYER_CONFIGUREANDPROBECONTROLLERPAK.H"

@@ -45,6 +45,6 @@ Parameters:
 
 ## Related
 
-- Uses: [fx](../fx.md)
+- Uses: [teammenu](../../Include/Menu/teammenu.md), [fx](../fx.md)
 - Used By: none
 - Related Blobs: none

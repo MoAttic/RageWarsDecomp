@@ -88,6 +88,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [propgeometry](../../../../Include/Common/propgeometry.md), [residentstate](../../../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../../../Include/Common/weapon_marker_and_profile_views.md), [animation_frame_and_ribbon_views](../../../../Include/Render/animation_frame_and_ribbon_views.md), [textload_loadtextureframe](../../../../Include/Texture/textload_loadtextureframe.md)
+- Uses: [propgeometry](../../../../Include/Common/propgeometry.md), [residentstate](../../../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../../../Include/Common/weapon_marker_and_profile_views.md), [animation_frame_and_ribbon_views](../../../../Include/Render/animation_frame_and_ribbon_views.md), [cartridge_dma_and_audio_timing_views](../../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../../../Include/Texture/textload_loadtextureframe.md)
 - Used By: none
 - Related Blobs: none

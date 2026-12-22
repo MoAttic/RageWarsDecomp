@@ -1,4 +1,4 @@
-#include "Data/Ovltbl/ctrialcatalogue_closetrialoptionsscreen_address.h"
+#include "Data/Ovltbl/menu_drawoptionsimagetransition_data.h"
 #include "Common/runtime_declarations.h"
 #if defined(VERSION_DE)
 extern char *g_resultTrialsCompleteTranslations[];

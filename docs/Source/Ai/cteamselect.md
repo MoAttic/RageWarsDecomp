@@ -270,6 +270,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [navigation_actor_search_views](../../Include/Common/navigation_actor_search_views.md), [player_record_and_fragtag_views](../../Include/Common/player_record_and_fragtag_views.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [small_records](../../Include/Common/small_records.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [navigation_actor_search_views](../../Include/Common/navigation_actor_search_views.md), [player_record_and_fragtag_views](../../Include/Common/player_record_and_fragtag_views.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [small_records](../../Include/Common/small_records.md), [teammenu](../../Include/Menu/teammenu.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
 - Used By: [Source/Ai/player](player.md), [player_updateplayercamera](player_updateplayercamera.md), [playerai](playerai.md), [volume](../Engine/volume.md), [timer](../Menu/Pak/timer.md), [Source/Ovlgame/player](../Ovlgame/player.md), [smp_overlay](../Ui/Tsmos/Smp/smp_overlay.md), [ai](../ai.md)
 - Related Blobs: none

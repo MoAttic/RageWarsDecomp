@@ -5,7 +5,7 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Frontend/frontend_drawmodelpreview.h"
 #include "Engine/defs.h"
-#include "Menu/g_menuplayerscissorrects.h"
+#include "Menu/menu.h"
 #include "Common/playerprofiles.h"
 #include "World/playerprofile.h"
 

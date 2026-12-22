@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](../Common/runtime_declarations.md)
+- Uses: [resident_event_handler](../Common/resident_event_handler.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md)
 - Used By: none
 - Related Blobs: none

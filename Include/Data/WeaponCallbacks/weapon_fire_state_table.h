@@ -39,4 +39,12 @@ struct WeaponStateTable {
 /* Base state table of the weapon fire state machine: eight entries. */
 typedef WEAPON_STATE_TABLE(8) WeaponFireStateCallbackTable;
 extern WeaponFireStateCallbackTable g_weaponFireStateCallbackTable;
+
+extern char g_Weapon_ResetControllerAndSpinEncodedCallback[];
+
+extern char Weapon_InitializeChargeAndStartupCues_Address[];
+
+extern char Weapon_UpdateNormalFireAction_Address[];
+
+extern char Weaponai_UpdateChargeAndRepeatCue_Address[];
 #endif

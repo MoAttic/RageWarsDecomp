@@ -3,6 +3,12 @@
 #include "Common/model_preview_transform.h"
 #include "types.h"
 #include "Common/small_records.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/active.h"
+struct MenuModelItem;
+struct Tree;
+struct Scroll;
+struct MenuValueStepView;
 
 struct Pool;
 struct FrontendArchiveHandleView;
@@ -225,4 +231,26 @@ struct HudStatusShared_Settings {
 
 int Frontend_ClearEuxLoadingHints(void);
 s32 Frontend_ClearLoadingHints(void);
+
+extern int Menu_DestroyEuxOptionsAndReloadLanguage(void);
+
+extern s32 Frontend_ActivateResultsAction(void);
+
+extern void Frontend_AwardMatchAchievements(s32 player, s32 *awarded);
+
+extern s32 Frontend_FindProfileOwner(s32 id, s32 kind);
+
+extern void Frontend_OpenGameplayFrontend(void);
+
+extern s32 Key_FindKeyIndex(s32);
+
+extern void Node_ReleaseReferencedBuffer(s32 bufferId);
+
+extern void Node_InsertWidgetBefore(struct Tree *node, struct Tree *added);
+
+extern s32 Random_ChooseRandomCharacter(void);
+
+extern void Random_SetupRandomTeams(void);
+
+extern void Stage_PlaceStageOpponents(void);
 #endif

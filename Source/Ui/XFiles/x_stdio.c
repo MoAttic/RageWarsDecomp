@@ -1,8 +1,8 @@
 #include "Engine/Cache/cache_requestresource.h"
 #include "stdarg.h"
-#include "Menu/Gfx/gfx_formatargumentlist.h"
+#include "Menu/Gfx/rect.h"
 #include "Ui/XFiles/x_stdio.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "System/engine_data_source.h"
 

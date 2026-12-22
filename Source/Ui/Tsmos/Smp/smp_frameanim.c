@@ -3,8 +3,8 @@
 #include "Menu/smpframeanim_registerframeanimclass.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Menu/smp_frameanim.h"
-#include "Scene/cache_freememory.h"
-#include "Frontend/node_insertwidgetbefore.h"
+#include "Scene/cache_allocateresourceat.h"
+#include "Frontend/frontend.h"
 extern char addrLow_SmpFlicker_DestroyController[];
 extern char addrLow_SmpFlicker_UpdateFlicker[];
 extern char addrLow_SmpSlider_DestroyController[];

@@ -21,4 +21,8 @@ extern s32 g_pakSnapshotNoPakPromptEuX, g_pakSnapshotNoControllerPromptEuX, g_pa
 #if (defined(VERSION_EU) || defined(VERSION_EU_X))
 extern char *g_pakSnapshotGameNames[];
 #endif
+
+#if (defined(VERSION_DE))
+extern char *g_pakRankThresholdTexts[12];
+#endif
 #endif

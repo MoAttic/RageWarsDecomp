@@ -320,6 +320,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [defs](../../Engine/defs.md)
+- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

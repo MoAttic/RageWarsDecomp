@@ -1,11 +1,10 @@
 #include "Common/argb_color.h"
 #include "Menu/image_and_display_command_views.h"
-#include "Menu/Gfx/combine_configureprimitiverenderflags.h"
 #include "Menu/Gfx/rect.h"
 #include "Menu/Gfx/image.h"
 #include "Menu/Gfx/gfx_drawtexturerectanglechunks.h"
 #include "Frontend/text_render.h"
-#include "Ui/xmath_buildaxisanglematrix.h"
+#include "Ui/ui_address_symbols.h"
 #include "Frontend/frontend_configureimageconversion.h"
 #include "Menu/Gfx/Combine/gfx_drawclippedgradientquad_symbols.h"
 

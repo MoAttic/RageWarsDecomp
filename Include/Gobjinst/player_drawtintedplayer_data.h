@@ -18,4 +18,6 @@ extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info)
 extern void Geometry_DrawBlendParts(void **resource, s32 drawView, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass);
 
 void Gobjinst_DrawActorModelWithViewEffects(struct LevelActor *actor, void *context, struct Lookup *lookup);
+
+extern const char g_lookupAIAnimTypeAnimObjectInfoText[56];
 #endif

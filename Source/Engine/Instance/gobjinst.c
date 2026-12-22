@@ -9,7 +9,7 @@
 #include "Engine/scene_drawopaqueactors.h"
 #include "Gobjinst/gameobject_loadmodel.h"
 #include "Common/game_player_and_menu_state.h"
-#include "Gobjinst/gobjinst_data.h"
+#include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Engine/session.h"
 #include "Link/link_dispatchmatchingtriggers.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
@@ -25,9 +25,8 @@
 #include "Gobjinst/gobjinst_buildactorpose.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
-#include "System/textload_resettexturecache.h"
+#include "System/engine_data_source.h"
 #include "Render/material_color_and_fog_views.h"
-#include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Engine/Instance/Gobjinst/gobjinst_drawteammaskedmodel.h"
 #include "Engine/Instance/gobjinst_getactoroffsetpositionandmodel.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"
@@ -35,9 +34,8 @@
 #include "Gobjinst/gobjinst_buildtargetaimorientation.h"
 #include "Gobjinst/gobjinst_packaffinematrixwords.h"
 #include "Cbarrel/barrel_spawnactoreffect.h"
-#include "Engine/Instance/Gobjinst/actor_animation_root_and_event_operations.h"
 #include "Actors/lighting_buildlitmodel.h"
-#include "Engine/Instance/Gobjinst/gobjinst_buildtargetaimorientation.h"
+#include "Engine/Instance/statinst.h"
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */
 

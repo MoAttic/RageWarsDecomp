@@ -64,6 +64,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [game_session](../../../Include/Common/game_session.md)
+- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [game_session](../../../Include/Common/game_session.md), [teammenu](../../../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none

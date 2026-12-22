@@ -64,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [Include/Ai/Weapon/weapon](../Ai/Weapon/weapon.md), [gameplay_transition](../Common/gameplay_transition.md), [types](../types.md)
 - Used By: [pickup](../../Source/pickup.md)
 - Related Blobs: none

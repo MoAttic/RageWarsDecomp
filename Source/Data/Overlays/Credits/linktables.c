@@ -11,7 +11,7 @@
 extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
 extern char addrLow_Weaponai_DecaySpinAndActivateEffect_de_eu[];
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
-#include "Data/Ovl1G/weapon_spin_feedback_callback_address.h"
+#include "Data/Ovl1G/weapon_update_callback_addresses.h"
 struct {
     u32 words0[1021];
     char textSCHAEFGEN[12];
@@ -436,7 +436,7 @@ typedef char k_playeraiHealthStateRecordsSizeCheck[
 /* G_WEAPONSTATECALLBACKRECORDWORDS_EU_X.CPP */
 #if defined(VERSION_EU_X)
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
-#include "Data/Ovl1G/weapon_spin_feedback_callback_address.h"
+#include "Data/Ovl1G/weapon_update_callback_addresses.h"
 u32 g_weaponStateCallbackRecordWords_eu_x[1026] = {
     (unsigned int)&g_weaponFireStateCallbackTable, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000002, ENCODED_CALLBACK_ADDRESS(Weapon_ReleaseLinkedActorHandles),

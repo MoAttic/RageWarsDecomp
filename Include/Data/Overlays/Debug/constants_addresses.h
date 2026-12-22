@@ -12,4 +12,8 @@ extern char s_farClipText[20];
 extern char s_musicNoneText[24];
 extern char s_sendAllLinksText[16];
 extern u8 g_runtimeHeapStart[];
+
+extern char g_singleRegionText[16];
+
+extern char s_personText[24];
 #endif

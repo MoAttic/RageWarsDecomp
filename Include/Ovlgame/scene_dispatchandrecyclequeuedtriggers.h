@@ -56,4 +56,10 @@ struct SceneTriggerQueueOwner {
 };
 /** Release every active entry of owner and move it onto the spare list. */
 void Scene_DispatchAndRecycleQueuedTriggers(struct SceneTriggerQueueOwner *owner);
+
+extern const f32 g_defaultEffectDirectionY;
+
+extern s32 Match_InitParticleQuad(void);
+
+extern void Player_StartPlayerAnimation(struct Player *animatedPlayer, s32 animationState);
 #endif

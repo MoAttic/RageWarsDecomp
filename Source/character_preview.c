@@ -1,4 +1,3 @@
-#include "Menu2/character_preview_definitions_symbols.h"
 #include "Menu2/g_selectionstateandfirstkind_symbols.h"
 extern char addrLow_Character_CreateSelectionMenuGerman[];
 

@@ -120,7 +120,7 @@
 
 
 
-#include "Menu/g_menuplayerscissorrects.h"
+#include "Menu/menu.h"
 
 
 typedef struct FillFade {
@@ -255,7 +255,7 @@ char g_fxAssertImpactMaterialInRange[44] = "nMaterial < PARTICLE_IMPACT_MATERIAL
 
 
 
-#include "Menu/g_menuplayerscissorrects.h"
+#include "Menu/menu.h"
 
 
 typedef struct FillFade {

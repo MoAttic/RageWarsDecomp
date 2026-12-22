@@ -2,13 +2,13 @@
 #include "Render/material_color_and_fog_views.h"
 #include "Common/frontend_clock_state.h"
 #include "Achieve/achieve.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menuimage.h"
 #include "Frontend/menu_image.h"
-#include "Frontend/achievement.h"
+#include "Frontend/frontend.h"
 #include "Ui/scenariosetupscreen.h"
 #include "Common/statepair.h"
-#include "Frontend/preview.h"
+#include "Frontend/controllerpak_message_pool.h"
 
 /* Calls InitFrontendMenus and Tsmos_DeactivateControllerState, then SmXlate_SwitchScreen with 0x11. */
 

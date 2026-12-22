@@ -18,7 +18,7 @@ typedef struct AnimationSampleTable {
     s32 offsets[1];
 } AnimationSampleTable;
 #include "Common/small_records.h"
-#include "Common/Lone/motion_track_decode_range_end.h"
+#include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include "Common/stream.h"
 #include "Common/localdecoderange.h"

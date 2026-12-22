@@ -3405,18 +3405,18 @@ Page: [image_and_display_command_views](../Include/Menu/image_and_display_comman
 - [image_and_display_command_views struct Command](../Include/Menu/image_and_display_command_views.md#struct-command): No docblock yet.
 - [image_and_display_command_views struct Vtx10](../Include/Menu/image_and_display_command_views.md#struct-vtx10): No docblock yet.
 
-## Include/Menu/initview.h
-
-Page: [initview](../Include/Menu/initview.md)
-
-- [initview struct InitView](../Include/Menu/initview.md#struct-initview): No docblock yet.
-
 ## Include/Menu/levelselect_types.h
 
 Page: [levelselect_types](../Include/Menu/levelselect_types.md)
 
 - [levelselect_types struct LevelSelectDescriptor](../Include/Menu/levelselect_types.md#struct-levelselectdescriptor): No docblock yet.
 - [levelselect_types struct LevelSelectOwner](../Include/Menu/levelselect_types.md#struct-levelselectowner): No docblock yet.
+
+## Include/Menu/menu.h
+
+Page: [Include/Menu/menu](../Include/Menu/menu.md)
+
+- [Include/Menu/menu struct InitView](../Include/Menu/menu.md#struct-initview): No docblock yet.
 
 ## Include/Menu/menu_advancefademeter.h
 

@@ -2,7 +2,7 @@
 #include "Math/smsmngr_initializescreenmanager.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Ui/smp_slider.h"
-#include "Frontend/node_insertwidgetbefore.h"
+#include "Frontend/frontend.h"
 
 s32 Smp_UpdateFadeProgress(MenuFadeWidget *object) {
     MenuFadeWidget *owner = object;

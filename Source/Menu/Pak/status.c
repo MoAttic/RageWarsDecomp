@@ -1,5 +1,5 @@
 #include "Menu/pak_action_prompt.h"
-#include "Menu/menu_action_text_tables.h"
+#include "Menu/teammenu.h"
 #if ((!defined(VERSION_DE)))
 #endif
 #if ((!defined(VERSION_DE)))

@@ -6,4 +6,8 @@ s32 Frontend_DecreasePlayerCount(void *first, void *second, void *third, s32 fou
 s32 Frontend_DestroyPlayerCountScreen(void);
 s32 Frontend_IncreasePlayerCount(void *menuObject, void *unusedEvent, void *unusedContext, s32 press);
 s32 Frontend_UpdatePlayerCountScreen(void);
+
+s32 Frontend_CreatePlayerCountScreenEux(void *window);
+
+s32 Frontend_CreatePlayerCountScreenDe(s32 root);
 #endif

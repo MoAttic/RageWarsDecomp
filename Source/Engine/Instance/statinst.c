@@ -1,8 +1,7 @@
 #include "Engine/Instance/Statinst/statinst_initplacedprop.h"
 #include "Engine/Instance/Statinst/statinst.h"
-#include "Statinst/g_statobjectindextext.h"
+#include "Statinst/statinst_acquiregeometry.h"
 #include "Engine/Instance/Statinst/statinst_drawgeometryvariant.h"
-#include "Statinst/statinst.h"
 
 /* STATINST_INITIALIZEPLACEDPROP.CPP */
 

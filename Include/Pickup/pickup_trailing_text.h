@@ -1,5 +1,6 @@
 #ifndef PICKUP_PICKUP_TRAILING_TEXT_H
 #define PICKUP_PICKUP_TRAILING_TEXT_H
+#include "types.h"
 /* Folded trailing text of Source/pickup.cpp, split at its strings. */
 #if defined(VERSION_EU)
 typedef struct PickupTrailingTextEu {
@@ -622,4 +623,6 @@ typedef struct PickupTrailingTextEuX {
 } PickupTrailingTextEuX;
 extern PickupTrailingTextEuX g_pickupTrailingRodataEuX;
 #endif
+
+extern char g_pickupLabelDirectory[];
 #endif

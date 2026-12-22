@@ -4,7 +4,7 @@
 #include "types.h"
 #include "Common/vector4f.h"
 #include "Common/resident_event_handler.h"
-#include "Common/ospihandle_s.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/level_actor.h"
 #include "Common/world.h"
 #include "Common/listheader.h"

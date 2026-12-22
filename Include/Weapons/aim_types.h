@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+#include "Common/objb.h"
 
 struct AimActor;
 struct AimController;
@@ -50,4 +51,6 @@ typedef struct AimPlayer {
     char pad1454[4]; CVector3 aim; CVector3 aim2; CVector3 normal; struct AimActor *target;
 } AimPlayer;
 
+
+extern f32 Barrel_GetEyeDistanceSquared(void *obj, CVector3 pos);
 #endif

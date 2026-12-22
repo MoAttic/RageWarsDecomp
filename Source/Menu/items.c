@@ -2,12 +2,12 @@
 #include "Menu/bound.h"
 #include "Render/material_color_and_fog_views.h"
 #include "Common/cache_releaseresource.h"
-#include "Menu/Pak/menu_initializemenu.h"
+#include "Menu/Pak/profile.h"
 #include "Engine/Cache/list.h"
 #include "Gobjinst/gobjinst_buildactortransform.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Common/cache_allocateresource.h"
-#include "Menu/g_menutext.h"
+#include "Menu/menu.h"
 #include "Menu/pak_load.h"
 
 #if defined(VERSION_DE) || defined(VERSION_US)

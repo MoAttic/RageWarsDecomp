@@ -1,5 +1,5 @@
 #include "Frontend/frontend_configureimageconversion.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Image/frontend_configureownedimage.h"
 

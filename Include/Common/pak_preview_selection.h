@@ -3,8 +3,8 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/textlayermetrics.h"
-#include "Snapshot/g_pakformatdottedtriple.h"
-#include "Snapshot/pak_profile_rank_score_format.h"
+#include "Snapshot/snapshot_checkstatusprompt.h"
+#include "Snapshot/snapshot_checkstatusprompt.h"
 
 
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](handle_unlocked_level_selection_body.md) | [Up](../../Home.md) | [Next](initview.md)
+[Prev](handle_unlocked_level_selection_body.md) | [Up](../../Home.md) | [Next](levelselect_types.md)
 
 # image_and_display_command_views
 

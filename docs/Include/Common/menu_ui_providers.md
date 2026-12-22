@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [menu_match_globals](menu_match_globals.md), [runtime_declarations](runtime_declarations.md), [shared_gameslot](shared_gameslot.md), [types](../types.md)
-- Used By: [playerai](../../Source/Ai/playerai.md)
+- Used By: [weapon_switch_actions](../Weapons/weapon_switch_actions.md), [playerai](../../Source/Ai/playerai.md)
 - Related Blobs: none

@@ -72,6 +72,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_screen_elements](../../../../Include/Common/menu_screen_elements.md), [statepair](../../../../Include/Common/statepair.md)
+- Uses: [menu_screen_elements](../../../../Include/Common/menu_screen_elements.md), [statepair](../../../../Include/Common/statepair.md), [teammenu](../../../../Include/Menu/teammenu.md), [rangenode](../../../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

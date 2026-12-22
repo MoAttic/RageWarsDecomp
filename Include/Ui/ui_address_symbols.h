@@ -1,6 +1,6 @@
 #ifndef UI_UI_ADDRESS_SYMBOLS_H
 #define UI_UI_ADDRESS_SYMBOLS_H
-#include "Menu/Extraoptions/menu_refreshextraoptionlocks_symbols.h"
+#include "Menu/Extraoptions/menu_openoptionskeypad_data_symbols.h"
 #include "Common/playerprofiles.h"
 
 /* Addresses of code and data that exist only in the symbol map; each name is
@@ -69,7 +69,8 @@ extern char g_menuPaged_Menu_DrawMenuItemLabel[];
 extern char g_menuPaged_Menu_DrawMenuOptionSprite[];
 extern char g_playerSettingsUnhandledEventCallbackAddress[];
 extern char g_selection_HandleCharacterVariantCycleEntry[];
-#include "Data/Common/g_tlbmissexceptionvector.h"
+#include "Data/Common/common_resource_link_words.h"
+#include "types.h"
 extern char g_weaponLockedNoticeText[];
 extern u8 *g_weaponLockedNoticeTextEuX[];
 extern char s_pakAssertTextObject[];
@@ -110,4 +111,40 @@ extern f32 g_scenarioPreviewScale;
 extern const unsigned char g_noteCountIntFormat[];
 extern u8 g_controllerPakFrontendState;
 extern struct CartridgeReadWorker g_cartridgeReadWorker;
+
+extern struct Triple g_frontendShutdownState;
+
+extern void Controller_ClearControllerFlags(s32 *controller);
+
+extern void N64Eng_SetNumericWidgetValue(struct RecordN64EngCreateNumericWidget *widget, s32 value);
+
+extern s32 PAKInterface_CheckRecordsNoteCapacity(void *slot, s32 *out);
+
+extern void PAKInterface_DecPlayerNameCharacter(s32 anUser);
+
+extern void PAKInterface_IncPlayerNameCharacter(s32 anUser);
+
+extern void PAKInterface_IncrementNameCharacter(s32);
+
+extern void PAKInterface_InitNameManagement(s32 anUser);
+
+extern void PAKInterface_InitPakManagement(s32 anUser);
+
+extern void PAKInterface_InitUpdateInfo(s32 anUser);
+
+extern s32 PAKInterface_ReadRecordsNote(s32, s32);
+
+extern void PAKInterface_RefreshPlayerPanel(s32);
+
+extern void PAKInterface_ResolvePlayerPakState(s32);
+
+extern void PAKInterface_UpdateStartGroup(s32 anUser);
+
+extern s32 SmpButton_GetListSelection(s32 *record);
+
+extern void Tsmos_SetTimerState(s32);
+
+extern int XPlus_UppercaseCharacter(int c);
+
+extern void XMath_SetIdentityMatrix(s32 matrixAddress);
 #endif

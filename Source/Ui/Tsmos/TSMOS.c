@@ -1,5 +1,5 @@
 #include "Common/statepair.h"
-#include "Ui/g_frontendshutdownstate.h"
+#include "Ui/ui_address_symbols.h"
 #include "Common/record.h"
 
 /** Set g_frontendShutdownState to one. */

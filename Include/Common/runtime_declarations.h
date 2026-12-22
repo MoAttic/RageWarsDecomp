@@ -15,10 +15,10 @@ extern OSDevMgr __osPiDevMgr;
 #include "Common/gameplay_camera.h"
 #include <platform_sdk.h>
 #include "Engine/sched.h"
-#include "Common/Lone/particle_pitch_matrix_scratch.h"
-#include "Common/Lone/screen_message_allocation_label.h"
-#include "Common/Lone/frontend_viewport_width.h"
-#include "Common/Lone/audio_clock_rate.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/particle_lighting.h"
 #include "Common/level_actor.h"
 #include "types.h"
@@ -27,7 +27,7 @@ extern OSDevMgr __osPiDevMgr;
 
 
 #include "Common/widget_tree.h"
-#include "Common/ospihandle_s.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
 #include "Common/aiprofile.h"
@@ -44,7 +44,7 @@ extern OSDevMgr __osPiDevMgr;
 #include "Common/lightdata.h"
 #include "Common/geometry_blend_and_instance_views.h"
 #include "Common/mtx.h"
-#include "Common/particle_attachment_and_owner_views.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/colorentry.h"
 #include "Common/worldsortentry.h"
 #include "Common/results.h"
@@ -550,9 +550,9 @@ extern u8 g_debugLinkAuxiliaryControl;
 
 extern char g_menuOptionPenAndInkModeEnabledText[];
 
-#include "Common/audio_queues.h"
+#include "Common/packed_callback_symbols.h"
 #include "Actor/actor.h"
-#include "Ai/Nav/portal_dispatchactorbehavior_data.h"
+#include "Ai/player_symbols.h"
 #include "Constants/setup_updatenamecursor_data.h"
 
 extern char g_playerMenuDialogRomResource[];

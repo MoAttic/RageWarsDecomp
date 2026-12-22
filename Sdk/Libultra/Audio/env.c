@@ -2,7 +2,7 @@
 #include "../../Include/al_globals.h"
 #include "../../Include/VOICE_START_AND_PARAMETER_UPDATE_VIEWS.H"
 #include "../../Include/Libultra/Audio/synthesizer.h"
-#include "Data/Ovl1C/env.h"
+#include "Data/Ovl1C/navigation_callback_address.h"
 
 /* libultra audio/env.c, built with -fforce-addr (config.toml): the eqpower base stays in a register. */
 extern s16 g_audioEqualPowerPanTable[128]; /* eqpower */

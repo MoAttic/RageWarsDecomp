@@ -286,6 +286,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [widget_texture_retention](../../Include/Common/widget_texture_retention.md)
+- Uses: [widget_texture_retention](../../Include/Common/widget_texture_retention.md), [player_updatefragtagselection_data](../../Include/Gfx/player_updatefragtagselection_data.md)
 - Used By: none
 - Related Blobs: none

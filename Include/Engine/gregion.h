@@ -1,6 +1,7 @@
 #ifndef ENGINE_GREGION_H
 #define ENGINE_GREGION_H
 #include "Engine/folded_constants.h"
+#include "Common/vector4f.h"
 
 
 

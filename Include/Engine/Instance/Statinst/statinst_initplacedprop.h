@@ -4,7 +4,7 @@
 #include "Engine/graphics_math.h"
 #include "Common/objb.h"
 #include "Common/world.h"
-#include "Common/Lone/g_defaultcamerasurfacetype.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/propgeometry.h"
 #include "types.h"
 #include "common.h"

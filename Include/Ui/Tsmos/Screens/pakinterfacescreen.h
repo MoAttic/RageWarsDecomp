@@ -1,7 +1,7 @@
 #ifndef UI_TSMOS_SCREENS_PAKINTERFACESCREEN_H
 #define UI_TSMOS_SCREENS_PAKINTERFACESCREEN_H
 #include "Frontend/frontend.h"
-#include "Ui/smos.h"
+#include "Ui/smsmngr_initializescreenmanager.h"
 #include "types.h"
 struct EngineApp;
 struct PAKDialogHandler;

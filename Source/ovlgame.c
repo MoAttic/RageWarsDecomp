@@ -10,7 +10,7 @@ extern char addrLow_Pak_SelectProfilePromptWithSavePending[];
 #include "Common/pakqueuestate.h"
 #include "Render/effect_pool_operations.h"
 #include "Playerai/playerai__playerai.h"
-#include "Ovlgame/direction.h"
+#include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Common/effectcontribution.h"
 #include "Ovlgame/match.h"
 #include "Player/player_getammocapacity.h"

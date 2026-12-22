@@ -4,7 +4,7 @@ struct ResultsHeadingCharacter;
 struct Shared_Game;
 /* Results-screen texts: one per language in PAL builds, chosen by the game settings. */
 #include "types.h"
-#include "Common/Lone/g_languageindex.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/shared_gameslot.h"
 #include "Common/menu_text.h"
 /* The game settings record. */

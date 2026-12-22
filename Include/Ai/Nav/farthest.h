@@ -12,6 +12,10 @@ struct Link {
 typedef struct Link Link;
 
 #include "Common/self.h"
+#include "Ai/source.h"
+#include "Common/ai_behaviour_types.h"
+#include "Common/navigation_node_and_route_views.h"
+#include "Common/objb.h"
 struct CloseAttackActor;
 struct ObjNavComputeScaledPointCentroid;
 struct ObjNavFindSpecialLinkedCandidate;
@@ -30,4 +34,18 @@ extern s32 Nav_ComputeScaledPointCentroid(struct ObjNavComputeScaledPointCentroi
 extern int Nav_FindSpecialLinkedCandidate(struct ObjNavFindSpecialLinkedCandidate *request);
 extern void Nav_RequestRandomArmedWeapon(void *brain);
 extern void Nav_SetLinkedActorNodeCosts(char *actor);
+
+extern void Portal_DispatchActorBehavior(void *controller);
+
+extern void Nav_InitPursuitStrafe(void *closeAttackActor);
+
+extern void Nav_ResetObjectArrivalChase(void *actor);
+
+extern void Nav_SetPickupGoalWeights(void *);
+
+extern void Portal_InitSearchNode(void *searchNode, s32 nodeKey);
+
+extern void Portal_LoadCollisionTable(void *);
+
+extern void Scaled_InitPlayerState(int *state, int player);
 #endif

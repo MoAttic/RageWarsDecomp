@@ -3,7 +3,7 @@
 #include "Multi/initial.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
-#include "Common/Lone/g_controllerpakreadydialogresource.h"
+#include "Common/packed_callback_symbols.h"
 #include "Menu/player_settings_text.h"
 #include "Common/pakqueuestate.h"
 

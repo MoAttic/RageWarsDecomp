@@ -1,13 +1,11 @@
 #include "Common/video_dimensions.h"
 #include "Render/material_color_and_fog_views.h"
-#include "Frontend/results_getweaponiconvalue.h"
+#include "Frontend/archivedata.h"
 #include "Pakinterfacescreen/ovl1_j.h"
-#include "Frontend/results_updateresultsheading.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "XFiles/x_plus.h"
 #include "Frontend/scenario_result_rows.h"
-#include "Frontend/pakinterface_setscreenphase.h"
 #include "Frontend/menuimage.h"
 
 /* unit RESULTS_ANIMATERESULTSOPTIONSSCREEN.CPP */
@@ -15,8 +13,7 @@
 #include "Common/menulistscreen.h"
 #include "Frontend/results_refreshtrialcataloguewidgets.h"
 #include "Frontend/results_fillprofileweaponrows.h"
-#include "Frontend/results_loadtrialcompletionflags.h"
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Frontend/resultsoptionsscreen.h"
 
 
@@ -109,7 +106,7 @@ s32 Results_AnimateResultsOptionsScreen(void *element, void *eventId, s32 delta)
 
 /* unit RESULTS_RENDERRESULTSOPTIONSPREVIEW.CPP */
 #include "Frontend/results.h"
-#include "Menu/g_menuplayerscissorrects.h"
+#include "Menu/menu.h"
 #include "Preview/frontend_drawmodelpreview.h"
 #include "Defs/defs.h"
 #include "Common/playerprofiles.h"
@@ -854,7 +851,6 @@ done:
 }
 
 /* unit RESULTS_REFRESHTRIALCATALOGUEWIDGETS.CPP */
-#include "Frontend/results_marklinkedtrialsavailable.h"
 #include "Achieve/achieve.h"
 
 /* Hides every model named by the sixty-four 12-byte entries of g_arenaCompatibilityTable: for each entry it looks
@@ -980,7 +976,7 @@ void Results_RefreshTrialCatalogueWidgets(void) {
 }
 
 /* Updates the selected player's appearance and creates its results-screen model. */
-#include "Results/results_fillprofileweaponrows.h"
+#include "Results/frontend_activateresultsaction.h"
 
 typedef struct PreviewRecord { char pad[4]; u8 kind; } PreviewRecord;
 

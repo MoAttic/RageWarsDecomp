@@ -8,4 +8,6 @@ struct ViewChannelUpdateVoicePlayback;
 void Channel_UpdateVoicePlayback(struct ViewChannelUpdateVoicePlayback *view);
 extern s32 g_noteVoicePrimaryKeyTable[];
 extern s32 g_noteVoiceSecondaryKeyTable[];
+
+extern struct EngineVoiceScaleEntry g_soundVolumeScales[];
 #endif

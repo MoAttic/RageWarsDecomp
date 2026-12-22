@@ -4440,4 +4440,6 @@ typedef struct {
 typedef char EuXScreenMessageTextDataSizeCheck[(sizeof(EuXScreenMessageTextData) == 33904) ? 1 : -1];
 extern EuXScreenMessageTextData s_SkyPostscaledscreenmessageScreenMessageTextEuX;
 #endif
+
+extern void Graphu64_NormalizeVec3(f32 *vectorComponents);
 #endif

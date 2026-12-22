@@ -5,7 +5,7 @@
 #include "Data/ActionCallbacks/actor_state_callback_address.h"
 #include "Render/triggered_updatetriggeredmotion.h"
 #include "Data/Ovltbl/actor_motion_callback_addresses.h"
-#include "Data/Ovltbl/actor_state_entry4_us_rev1_data.h"
+#include "Data/Ovltbl/menu_drawoptionsimagetransition_data.h"
 #include "Ai/Devices/Movingai/movingai.h"
 #include "Ai/Devices/Playermatrix/playermatrix.h"
 #include "Engine/link.h"

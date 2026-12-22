@@ -1,6 +1,7 @@
 #ifndef ENGINE_AUDIO_AUDIO_H
 #define ENGINE_AUDIO_AUDIO_H
 #include "types.h"
+#include "Engine/Audio/voice.h"
 
 struct FftTables {
     f32 *sines;
@@ -12,4 +13,6 @@ typedef struct FftTables FftTables;
 
 struct ResourceKeyView;
 extern struct ResourceKeyView *g_dialogDefaultSample;
+
+
 #endif

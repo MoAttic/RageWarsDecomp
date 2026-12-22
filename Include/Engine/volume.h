@@ -1,7 +1,7 @@
 #ifndef ENGINE_VOLUME_H
 #define ENGINE_VOLUME_H
 extern int g_modelEditorApplyToAllRecords;
-#include "Common/Lone/g_languageindex.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/particle_lighting.h"
 #include "Data/Overlays/Credits/objectdata_addresses.h"
 #include "Common/pak_enter_player_options.h"

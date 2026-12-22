@@ -110,6 +110,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md)
+- Uses: [archivedata](../../Include/Frontend/archivedata.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md)
 - Used By: none
 - Related Blobs: none

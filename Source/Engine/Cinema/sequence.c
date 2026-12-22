@@ -2,7 +2,7 @@
 #include "Camera/collision_sweep_views.h"
 #include "Camera/ccinema_updatesequence.h"
 #include "Menu/track_loadtracksequence.h"
-#include "Menu/menu_processtrackitemevents.h"
+#include "Menu/teammenu.h"
 #include "Gsky/sky_posttargetedscreenmessage.h"
 #include "Menu/Items/Scene/ovlscene_findplacedobjectsbykey.h"
 #include "Common/cache_releaseresource.h"

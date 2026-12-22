@@ -85,4 +85,10 @@ struct AnimationInfo {
 };
 extern f32 Gsky_StepValueTowardTarget(s32 stepContext, f32 value, f32 target, f32 step);
 extern CCameraText *Sky_PostScreenMessage(void *owner, void *pool, u8 *text, s32 kind, f32 size, s32 target);
+
+void Sched_HandleRetrace(OSSched *sc);
+
+void Sched_HandleRdpCompletion(OSSched *sc);
+
+void Sched_HandleTaskCommands(void *scheduler);
 #endif

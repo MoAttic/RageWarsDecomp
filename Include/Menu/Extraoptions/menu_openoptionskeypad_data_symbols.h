@@ -11,4 +11,6 @@ extern char addrLow_Menu_DestroyExtraOptionsMenu[];
 extern char addrLow_Menu_HandleExtraOptionsChoice[];
 extern char addrLow_Menu_OpenRuleToggleScreen[];
 extern char addrLow_Menu_UpdateExtraOptionsMenu[];
+
+extern s8 g_profileSlotIndices[][400]; /* first byte of each 400-byte profile slot record */
 #endif

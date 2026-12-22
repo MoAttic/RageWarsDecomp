@@ -1,5 +1,5 @@
 #include "Engine/defs.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "Common/playerprofiles.h"
 #include "Common/runtime_declarations.h"
 #include "Ui/XFiles/x_stdio.h"

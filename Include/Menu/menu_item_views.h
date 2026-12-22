@@ -1,7 +1,7 @@
 #ifndef MENU_MENU_ITEM_VIEWS_H
 #define MENU_MENU_ITEM_VIEWS_H
 #include "types.h"
-#include "Common/Lone/menu_tint_alpha.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/runtime_declarations.h"
 struct MenuItemTrailingPairView;
 struct MenuItemTrailingPairView {
@@ -176,4 +176,6 @@ typedef struct TextEntryBufferView {
     u8 **textBuffer;
 } TextEntryBufferView;
 
+
+extern const char g_cinemaDirectoryText[];
 #endif

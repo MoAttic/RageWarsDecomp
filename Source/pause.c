@@ -1,7 +1,7 @@
 #include "Common/shared_menureply.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Common/game_session.h"
-#include "Scene/cache_freememory.h"
+#include "Scene/cache_allocateresourceat.h"
 #include "pause_symbols.h"
 
 /* Calls InitFrontendMenus and then SmXlate_SwitchScreen with 1. */

@@ -72,7 +72,7 @@ struct ParticleKindEntrySets;
 #include "types.h"
 #include "Common/assert.h"
 #include "Common/math_helpers.h"
-#include "Common/particle_attachment_and_owner_views.h"
+#include "Common/packed_callback_symbols.h"
 
 /* Attachment view of the existing collision state: ROM pointer at0,
  * draw-frame selector at0x14; the scene vector begins at0x08. */

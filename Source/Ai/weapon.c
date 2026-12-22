@@ -1,5 +1,5 @@
 #include "Common/ai_behaviour_types.h"
-#include "Render/soundelement_playflatsound.h"
+#include "Render/rangenode.h"
 #include "Common/playerprofiles.h"
 #include "Common/model_render.h"
 #include "Common/player_sequence_state.h"
@@ -16,7 +16,7 @@
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Weaponai/weaponai_drawredmarkerquad__weaponai.h"
 #include "World/playerprofile.h"
-#include "Ai/weapon_updatealternatefire__weaponai.h"
+#include "Ai/player_symbols.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

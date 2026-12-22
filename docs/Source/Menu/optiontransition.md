@@ -80,6 +80,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [statepair](../../Include/Common/statepair.md), [menuimage](../Frontend/menuimage.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [statepair](../../Include/Common/statepair.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menuimage](../Frontend/menuimage.md)
 - Used By: none
 - Related Blobs: none

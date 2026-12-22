@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [loadout](loadout.md), [match_settings](match_settings.md), [archivedata](../Frontend/archivedata.md)
+- Used By: [loadout](loadout.md), [match_settings](match_settings.md), [archivedata](../Frontend/archivedata.md), [Include/Frontend/frontend](../Frontend/frontend.md)
 - Related Blobs: none

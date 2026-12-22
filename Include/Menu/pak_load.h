@@ -3,7 +3,7 @@
 #include "Common/player_message_menu.h"
 #include "Common/ballisticparams.h"
 #include "Common/pak_profile_load.h"
-#include "Common/Lone/g_pakdefaultpreviewtypelabel.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/pak_menu.h"
 #include "Common/shared_optionsscreen.h"
 struct Shared_Game;

@@ -1,6 +1,7 @@
 #ifndef UI_SMOS_SM_SMNGR_H
 #define UI_SMOS_SM_SMNGR_H
 #include "Common/menu_screen_elements.h"
+#include "types.h"
 extern void MoveMenuFocus(s32 direction);
 extern s32 DispatchScreenRangeEvent(s32,s32,s32,void *,s32);
 extern s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 argument, s32 context);
@@ -22,4 +23,6 @@ typedef struct MenuDrawClockTail {
 } MenuDrawClockTail;
 typedef char MenuDrawClockTailSizeCheck[sizeof(MenuDrawClockTail) == 12 ? 1 : -1];
 extern MenuDrawClockTail s_menuDrawClockTail;
+
+extern void Controller_DispatchControllerProfileChanges(char *controllerProfile);
 #endif

@@ -1,11 +1,11 @@
 #include "Ui/Tsmos/TSMOS.h"
 #include "Frontend/node_getimagetexture.h"
-#include "Frontend/random_setuprandomteams.h"
-#include "Resmgr/tsmos_setidletimer.h"
+#include "Frontend/frontend.h"
+#include "Resmgr/stream.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Resmgr/frame_heap_marks.h"
 #include "menu.h"
-#include "Ui/g_frontendshutdownstate.h"
+#include "Ui/ui_address_symbols.h"
 
 void Tsmos_UpdateFrontend(void) {
     s32 mode;

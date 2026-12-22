@@ -1,5 +1,4 @@
 #include "Common/animation_pool.h"
-#include "Scene/cache_requestresource.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"

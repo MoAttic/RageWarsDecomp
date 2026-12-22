@@ -2,6 +2,8 @@
 #define TEXTURE_CARTRIDGE_DMA_AND_AUDIO_TIMING_VIEWS_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
+#include "Common/cartridgereadworker.h"
+#include "Common/sky_layers.h"
 
 typedef struct AudioInitializeTiming { u32 frequency, frameTime, samples; } AudioInitializeTiming;
 struct Chunk {
@@ -37,4 +39,8 @@ struct AudioDmaState {
 };
 extern struct AudioDmaState g_audioDmaState;
 typedef struct CacheCountdownEntry { struct CacheCountdownEntry *next; char pad4[4]; u16 state; } CacheCountdownEntry;
+
+extern void Audiomgr_InitHeap(void);
+
+void Textload_LoadTextureFrameTiles(s32 *output, void **resource, s32 frame, s32 secondary, s32 scaleS, s32 scaleT, s32 wrapS, s32 wrapT, s32 mode);
 #endif
