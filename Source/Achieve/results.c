@@ -23,9 +23,16 @@
 #include "Common/player_join_requests.h"
 #include "Ui/XFiles/x_stdio.h"
 #include "Menu/menu.h"
-/* Opens the level results screen: allocates the preview state, records the finished level for the winning
-   player, unlocks the level-end achievements and fills the level name and status lines. */
+/**
+ * Returns the shared game settings record.
+ * @return Pointer to g_gameSettings.
+ */
 static inline Shared_Game *Results_CurrentGame(void) { return &g_gameSettings; }
+/**
+ * Opens the level results screen: allocates the preview state, records the finished level, unlocks level end achievements and fills the level name and status lines.
+ * @param menu Menu widget that hosts the results screen.
+ * @return Always 0.
+ */
 s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     char levelName[64];
     MenuWidget *item;
@@ -225,7 +232,9 @@ completion_reward_done:
     return 0;
 }
 
-/* Fill the selected player's preview statistics and optional rank badge. */
+/**
+ * Fills the selected player's preview portrait, name, rank, kills, score, accuracy, mode value and optional badge.
+ */
 void Achieve_UpdatePlayerPreviewStats(void) {
     MenuWidget *item, *lastItem;
     SlotSelectionPlayerConfig *record;
@@ -288,8 +297,9 @@ void Achieve_UpdatePlayerPreviewStats(void) {
 }
 
 /* This function's literal pool (retained rodata): 0.3, 0.009, 3.0, -5.0, -100.0, -30.0. */
-/* Shows the selected preview row's model: sets its image widget, scales the model (0.3 for the listed models,
-   0.009 otherwise; 0.3 with a lower camera for 0x1390/0x1392), places it and resets the row's fade. */
+/**
+ * Shows the selected preview row's model by setting its image widget, scale, offset and rotation, and resets the row's fade.
+ */
 void Achieve_ConfigureResultModelPreview(void) {
  SetupModelVector scale,offset,angle,position;
  s32 index, displacement, model;
@@ -329,9 +339,9 @@ void Preview_DrawMenuModelItem(MenuModelItem *item);
 #endif
 void Achieve_ConfigureResultModelPreview(void);
 
-/* Advances the selected row's model preview animation one step: the preview scale (fade) ramps up by 2
-   toward 0x96 in state 0, holds in state 2 while the countdown (holdTicks) runs, and ramps back down to 10 in
-   state 1, then moves the selection on. */
+/**
+ * Draws the selected row's model preview and steps its fade in, hold and fade out states, then moves the selection on.
+ */
 void Achieve_AdvanceResultModelPreview(void) {
     s32 selected;
     s32 nextFadeScale;
@@ -388,7 +398,9 @@ void Achieve_AdvanceResultModelPreview(void) {
     }
 }
 
-/* Calls InitFrontendMenus and Tsmos_DeactivateControllerState, then SmXlate_SwitchScreen with 0x12. */
+/**
+ * Initializes the frontend menus, deactivates the controller state and switches to screen 18.
+ */
 void Achieve_OpenResultsFrontend(void) {
 
 #if defined(VERSION_EU)
@@ -401,6 +413,9 @@ InitFrontendMenus
     SmXlate_SwitchScreen(18);
 }
 
+/**
+ * Clears the capture flags and switches to the screen that follows the results by mode and level.
+ */
 void Achieve_SelectPostResultScreen(void) {
     s32 next;
     CGameStatus *layout = &g_gameSettings.counters;
@@ -427,7 +442,9 @@ void Achieve_SelectPostResultScreen(void) {
     SmXlate_SwitchScreen(next);
 }
 
-/* Resets the selection message state of g_resultsModelPreviewScreen: sets its first and second fields to -1 and its third field to zero. */
+/**
+ * Resets the selection message state of the results preview screen to -1, -1 and 0.
+ */
 void CPlayerPreview_ResetSelectionMessageState(void) {
     struct SelectionMessageScreen *state = g_resultsModelPreviewScreen;
 
@@ -436,26 +453,31 @@ void CPlayerPreview_ResetSelectionMessageState(void) {
     state->third = 0;
 }
 
-/* Releases the object g_resultsModelPreviewScreen holds through Cache_FreeMemory, clears g_resultsModelPreviewScreen and returns zero. */
+/**
+ * Frees the results preview screen object and clears its pointer.
+ * @return Always 0.
+ */
 s32 CPlayerPreview_CloseSelectionMessageScreen(void) {
     Cache_FreeMemory(g_resultsModelPreviewScreen);
     g_resultsModelPreviewScreen = 0;
     return 0;
 }
 
-/* Event handler placeholder: ignores the event and returns zero. */
+/**
+ * Event handler placeholder that ignores the event.
+ * @return Always 0.
+ */
 s32 Achieve_ResultScreenReturnZero(void) {
     return 0;
 }
 
-/* Handles event 1 on the screen g_resultsModelPreviewScreen: unless Frontend_GetMenuImageState reports its menu in state 1 it
-   calls Achieve_AdvanceResultModelPreview; otherwise it advances the menu with Frontend_DrawMenuImage and Frontend_AdvanceMenuImageTransition and,
-   once Frontend_GetMenuImageState reports 2, acts on the choice at 0x1C: choice 0 calls MarkMenuEventHandled, clears
-   g_resultReplayPending and g_resultExitPending and leaves through SmXlate_SwitchScreen for screen 0xA unless g_campaignCompletionMenuEnabled is 1
-   and g_selectedLevelId is at least 35, in which case it leaves for screen 7 when option g_gameControllerMode is 1
-   and screen 3 otherwise; choice 1 calls Frontend_RequestScreenMode_AchieveUpdateresultsscreen(0), shows the window argument, stops the
-   objects at g_frontendScreenStatus and 0x48 before it, releases g_world_AchieveUpdateresultsscreen through Scene_LoadLevelResources and sets the
-   word at 0x17F0 of g_frontendScreenStatus to 8. Returns zero. */
+/**
+ * Handles event 1 for the results preview: advances the preview, then runs the menu image transition and acts on the final choice.
+ * @param window Menu window the screen runs in.
+ * @param callbackContext Callback context, unused.
+ * @param event Event code, only event 1 is handled.
+ * @return Always 0.
+ */
 s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) {
     s32 state;
     char *object;
@@ -513,13 +535,11 @@ s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) 
     return 0;
 }
 
-/* Runs the screen g_resultsModelPreviewScreen each frame until stage 1 of g_selectionMessageStage: on its first frame it marks
-   the word at 0x90, passes 0x272 to Menu_SetFocusedElement, or 0x273 when Widget_ListHasFlag100_AchieveUpdateresultsscreen
-   reports zero for item 0x273 of the window argument, also 0x272 when g_campaignCompletionMenuEnabled is clear, and calls Tsmos_ActivateControllerState; then, once the
-   reply pair ending at g_selectionMessageReply.ready is marked, it clears the mark and either hides the item at 0x24,
-   clears the word at 0x1C0, calls MarkMenuEventHandled and leaves through SmXlate_SwitchScreen with the reply,
-   or for a reply of -1 shows the item again and sets 0x1C0 to one. Returns zero. Written from the
-   assembly; the conditional tests the zero case first. */
+/**
+ * Runs the results selection message each frame, focusing the first control and handling the selection reply.
+ * @param window Menu window holding the result screen controls.
+ * @return Always 0.
+ */
 s32 Achieve_UpdateResultSelectionMessage(void *window) {
     s32 *pair;
     s32 marked;
@@ -571,6 +591,10 @@ enum { MSG_BACK = 627, MSG_HIDE = 626, MSG_LEAVE = 631 };
 enum { MSG_BACK = 632, MSG_HIDE = 631, MSG_LEAVE = 636 };
 #endif
 
+/**
+ * Handles a results menu choice by restarting the transition, going back or leaving by the focused element.
+ * @return Always 0.
+ */
 s32 Achieve_HandleResultsMenuChoice(void) {
     MarkMenuEventHandled();
     if (Frontend_GetMenuImageState((Shared_OptionsScreen *)&g_resultsModelPreviewScreen->rules) != 1) {
@@ -595,7 +619,10 @@ s32 Achieve_HandleResultsMenuChoice(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled with the arguments it was given and returns zero. */
+/**
+ * Marks the current menu event as handled.
+ * @return Always 0.
+ */
 s32 Achieve_AcknowledgeResultsEvent(void) {
     MarkMenuEventHandled();
     return 0;
@@ -603,6 +630,15 @@ s32 Achieve_AcknowledgeResultsEvent(void) {
 
 /* Calls the handler registered for event (tables g_resultsActorEventIds, g_resultsActorEventKinds, g_resultsActorEventHandlers). A row matches when its event equals event and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
 
+/**
+ * Calls the handler whose event id and kind match the event, where kind 30000 matches any actor kind.
+ * @param actor Actor definition header whose character is the kind to match.
+ * @param event Event id to look up.
+ * @param itemId Item id passed to the handler.
+ * @param value Value passed to the handler.
+ * @param context Context passed to the handler.
+ * @return The handler's result, or 0 when no row matches.
+ */
 s32 Achieve_DispatchResultsActorEvent(ActorDefinitionHeader *actor, s32 event, s32 itemId, s32 value, s32 context) {
     ResultsActorEventHandler *entry;
     s32 index;

@@ -4,7 +4,11 @@
 #include "Achieve/match_getresulttext.h"
 #include "World/playerprofile.h"
 
-/* Increment the capped player match count and eligible level count. */
+/**
+ * Increments the capped player match count and, for a qualifying match, the eligible level counter.
+ * @param playerIndex Index of the player whose profile rows are updated.
+ * @param counterIndex Index of the level counter slot to advance, capped at 5.
+ */
 void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
     s32 count;
     s32 i;
@@ -55,7 +59,11 @@ void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
     }
 }
 
-/* Count achievements, store the rank, and select its version-specific title. */
+/**
+ * Counts the player's unlocked achievements, stores the rank and returns its version specific title.
+ * @param index Index of the local player profile, 4 or above selects the lowest title.
+ * @return The rank title text for the achievement count.
+ */
 char *Match_UpdateRankText(s32 index) {
     s32 count;
     s32 i;
@@ -282,9 +290,11 @@ char *Match_UpdateRankText(s32 index) {
    the table marks unknown. The dispatch and return sit in a one-pass loop; that weighting gives
    the result its saved register ahead of the key pointer, as the cartridge has it. */
 
-/* Applies the reward for the first completion of the selected level by the player at index: the stage preset picks
-   which level-progress counter or achievement flag is advanced. Returns 5000 plus the stage preset as the result code
-   (5001 for stage preset 2 when its progress counter is even after the update), or -1 when the level was already rewarded or the stage has no reward. */
+/**
+ * Applies the reward for the first completion of the selected level and returns its result code.
+ * @param index Index of the local player profile receiving the reward.
+ * @return 5000 plus the stage preset (5001 for preset 2 on an even counter), or -1 when already rewarded or no reward exists.
+ */
 s32 Match_ApplyLevelCompletionReward(s32 index) {
     s32 result = -1;
     Profile *player = &g_localPlayerProfiles[index];
@@ -480,6 +490,11 @@ s32 Match_ApplyLevelCompletionReward(s32 index) {
     } while (0);
 }
 
+/**
+ * Maps a reward result code to its localized acquired item text.
+ * @param result Reward result code from Match_ApplyLevelCompletionReward, negative for none.
+ * @return The text for the reward, or null when the code has no text.
+ */
 char *Match_GetResultText(s32 result) {
     Profile *player = g_localPlayerProfiles;
     char *text = 0;

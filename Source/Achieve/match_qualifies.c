@@ -1,9 +1,10 @@
 #include "Achieve/achieve_match_setup.h"
 
 
-/* Copies a player's enabled options into its option list: unless the player's info is
-   locked or absent, each of the 22 enabled option flags that is 1 is recorded in the player's option list
-   as the pair (flag, matching value). */
+/**
+ * Copies the player's enabled option flags and values into the loadout option list.
+ * @param p Loadout selection view whose info and options are read and written.
+ */
 void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p) {
     int i;
 
@@ -17,6 +18,10 @@ void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p) {
     }
 }
 
+/**
+ * Grants the weapons listed in the level data to the player's weapon table.
+ * @param player Weapon player whose weapons table is filled from the level data.
+ */
 void Achieve_EnableLevelWeapons(WeaponPlayer *player) {
     WeaponStatus *status = player->status;
     s32 i;
@@ -43,6 +48,10 @@ void Achieve_EnableLevelWeapons(WeaponPlayer *player) {
 }
 
 
+/**
+ * Checks whether the current match counts, needing a lap or player limit and two shooters with 76 shots.
+ * @return 1 when the match qualifies, otherwise 0.
+ */
 s32 Achieve_MatchQualifies(void) {
     struct Shared_Game *match;
     s32 i;
