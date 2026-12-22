@@ -91940,264 +91940,41 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A06C 0x0045C06C (INFO) : AT(0x14A06C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_15506C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrFloats_eu_15506C);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_smsmngrTextCkupPlacProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextCkupPlacProjectsDmN64);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_smsmngrTextSmos) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmos);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktopSmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosScreenstacktopSmosMaxscreens);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop_eu_155160) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosScreenstacktop_eu_155160);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstack) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstack);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_smsmngrTextSmosRenderstart_eu_15518C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosRenderstart_eu_15518C);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_smsmngrTextSmosRenderstartSmosScreenstacktop) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosRenderstartSmosScreenstacktop);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen);
-        . = MAX(., 0x194);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackICurscreenIdSmos) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackICurscreenIdSmos);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_smsmngrTextSmAccept) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmAccept);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_smsmngrTextSmCancel) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmCancel);
-        . = MAX(., 0x1E8);
-        . = DEFINED(__align8_g_smsmngrTextSmStart) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmStart);
-        . = MAX(., 0x1F4);
-        . = DEFINED(__align8_g_smsmngrTextSmBackup) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmBackup);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_smsmngrTextSmUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmUp);
-        . = MAX(., 0x208);
-        . = DEFINED(__align8_g_smsmngrTextSmDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmDown);
-        . = MAX(., 0x210);
-        . = DEFINED(__align8_g_smsmngrTextSmLeft) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmLeft);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_smsmngrTextSmRight) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmRight);
-        . = MAX(., 0x224);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonDown);
-        . = MAX(., 0x234);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonDebounce) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonDebounce);
-        . = MAX(., 0x248);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonUp);
-        . = MAX(., 0x258);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyDown);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyDebounce) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyDebounce);
-        . = MAX(., 0x274);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyUp);
-        . = MAX(., 0x280);
-        . = DEFINED(__align8_g_smsmngrTextSmMouseMove) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmMouseMove);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_smsmngrTextSmGotFocus) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmGotFocus);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_smsmngrTextSmLostFocus) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmLostFocus);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_smsmngrTextSmSysmessage) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSysmessage);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_smsmngrTextSmSaveData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSaveData);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_smsmngrTextSmRestoreData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmRestoreData);
-        . = MAX(., 0x2E0);
-        . = DEFINED(__align8_g_smsmngrTextSmDestroy) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmDestroy);
-        . = MAX(., 0x2EC);
-        . = DEFINED(__align8_g_smsmngrTextSmInitSystem) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmInitSystem);
-        . = MAX(., 0x2FC);
-        . = DEFINED(__align8_g_smsmngrTextSmKillSystem) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKillSystem);
-        . = MAX(., 0x30C);
-        . = DEFINED(__align8_g_smsmngrTextSmCreate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmCreate);
-        . = MAX(., 0x318);
-        . = DEFINED(__align8_g_smsmngrTextSmInitialUpdate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmInitialUpdate);
-        . = MAX(., 0x32C);
-        . = DEFINED(__align8_g_smsmngrTextSmSync) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSync);
-        . = MAX(., 0x334);
-        . = DEFINED(__align8_g_smsmngrTextLd) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextLd);
-        . = MAX(., 0x338);
-        . = DEFINED(__align8_g_smsmngrTextId_eu_1553A4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextId_eu_1553A4);
-        . = MAX(., 0x340);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen_eu_1553AC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen_eu_1553AC);
-        . = MAX(., 0x378);
-        . = DEFINED(__align8_g_smsmngrTextScreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextScreen);
-        . = MAX(., 0x380);
-        . = DEFINED(__align8_g_smsmngrTextFalse) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextFalse);
-        . = MAX(., 0x388);
-        . = DEFINED(__align8_g_smsmngrTextSanitycheckErrSuccess) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSanitycheckErrSuccess);
-        . = MAX(., 0x3A8);
-        . = DEFINED(__align8_g_rSmsmngr_eu_155414) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_rSmsmngr_eu_155414);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyEventNames .rdata.g_earlyEventNames);
     }
     .debug_symbols_and_assets_earlier_14A06C.bss ADDR(.debug_symbols_and_assets_earlier_14A06C) + SIZEOF(.debug_symbols_and_assets_earlier_14A06C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A418 0x0045C418 (INFO) : AT(0x14A418) SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_jump_table.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyScreenDispatch .rdata.g_earlyScreenDispatch);
     }
     .debug_symbols_and_assets_earlier_14A418.bss ADDR(.debug_symbols_and_assets_earlier_14A418) + SIZEOF(.debug_symbols_and_assets_earlier_14A418) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_jump_table.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A458 0x0045C458 (INFO) : AT(0x14A458) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smsmngrTextMsgcounterMaxSafeMessages) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextMsgcounterMaxSafeMessages);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_smsmngrTextCurscreenidSmGetcurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCurscreenidSmGetcurscreen);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_smsmngrTextParam_eu_15549C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextParam_eu_15549C);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackICurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosPstackICurscreen);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1554C4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1554C4);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_smsmngrTextMaxscreendepth_eu_1554D8) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextMaxscreendepth_eu_1554D8);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_smsmngrTextSmosNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosNull);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_smsmngrTextSmosControllookup) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosControllookup);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_155510) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_155510);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_smsmngrTextCtl) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCtl);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_smsmngrTextControltype_eu_15551C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextControltype_eu_15551C);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_smsmngrTextScopeSmThisScreenScopeSm) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextScopeSmThisScreenScopeSm);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_smsmngrTextCallback) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCallback);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_smsmngrTextSlot_eu_155574) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSlot_eu_155574);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_smsmngrTextCtrltype_eu_155580) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCtrltype_eu_155580);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop1SmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosScreenstacktop1SmosMaxscreens);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_smsmngrTextSmGetcurscreenScreenid) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmGetcurscreenScreenid);
-        . = MAX(., 0x184);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop_eu_1555DC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosScreenstacktop_eu_1555DC);
-        . = MAX(., 0x19C);
-        . = DEFINED(__align8_g_smsmngrTextThis) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThis);
-        . = MAX(., 0x1A4);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1555FC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1555FC);
-        . = MAX(., 0x1B8);
-        . = DEFINED(__align8_g_smsmngrTextThreshold_eu_155610) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThreshold_eu_155610);
-        . = MAX(., 0x1C8);
-        . = DEFINED(__align8_g_smsmngrTextThresholdMaxMovementRange) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThresholdMaxMovementRange);
-        . = MAX(., 0x1E8);
-        . = DEFINED(__align8_g_smsmngrTextSmosJoythreshold_eu_155640) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosJoythreshold_eu_155640);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_smsmngrTextSmosJoythresholdMaxMovementRange) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosJoythresholdMaxMovementRange);
-        . = MAX(., 0x22C);
-        . = DEFINED(__align8_g_smsmngrTextHowfarback_eu_155684) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextHowfarback_eu_155684);
-        . = MAX(., 0x23C);
-        . = DEFINED(__align8_g_smsmngrTextHowfarbackSmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextHowfarbackSmosMaxscreens);
-        . = MAX(., 0x25C);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1556B4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1556B4);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_smsmngrTextStream) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStream);
-        . = MAX(., 0x26C);
-        . = DEFINED(__align8_g_smsmngrTextData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextData);
-        . = MAX(., 0x274);
-        . = DEFINED(__align8_g_smsmngrTextSize_eu_1556CC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSize_eu_1556CC);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_smsmngrTextStreamWriteptrStreamSize) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStreamWriteptrStreamSize);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_smsmngrTextStreamDataNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStreamDataNull);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyScreenChecks .rdata.g_earlyScreenChecks);
     }
     .debug_symbols_and_assets_earlier_14A458.bss ADDR(.debug_symbols_and_assets_earlier_14A458) + SIZEOF(.debug_symbols_and_assets_earlier_14A458) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A710 0x0045C710 (INFO) : AT(0x14A710) SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_bytes_to_add_string.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyStreamCheck .rdata.g_earlyStreamCheck);
     }
     .debug_symbols_and_assets_earlier_14A710.bss ADDR(.debug_symbols_and_assets_earlier_14A710) + SIZEOF(.debug_symbols_and_assets_earlier_14A710) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_bytes_to_add_string.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92209,83 +91986,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A720 0x0045C720 (INFO) : AT(0x14A720) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smxlateTextPathSm_xlate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextPathSm_xlate);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_smxlateTextTransdata) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextTransdata);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_smxlateTextDevicenum_eu_15575C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextDevicenum_eu_15575C);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_smxlateTextDevicenumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextDevicenumMaxJoysticks);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_smxlateTextButtonMaxJoystickButtonsButton_eu_155788) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButtonMaxJoystickButtonsButton_eu_155788);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_smxlateTextTransdataNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextTransdataNull);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_smxlateTextButtonMaxJoystickButtonsButton_eu_1557D0) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButtonMaxJoystickButtonsButton_eu_1557D0);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_smxlateTextEventDevicenum_eu_155804) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextEventDevicenum_eu_155804);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_smxlateTextEventDevicenumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextEventDevicenumMaxJoysticks);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_smxlateTextButid_eu_155840) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButid_eu_155840);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_smxlateTextButidMaxJoystickButtons) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButidMaxJoystickButtons);
-        . = MAX(., 0x14C);
-        . = DEFINED(__align8_g_rSmxlate_eu_15586C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_rSmxlate_eu_15586C);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyTranslationChecks .rdata.g_earlyTranslationChecks);
     }
     .debug_symbols_and_assets_earlier_14A720.bss ADDR(.debug_symbols_and_assets_earlier_14A720) + SIZEOF(.debug_symbols_and_assets_earlier_14A720) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A870 0x0045C870 (INFO) : AT(0x14A870) SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_jump_table.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyButtonDispatch .rdata.g_earlyButtonDispatch);
     }
     .debug_symbols_and_assets_earlier_14A870.bss ADDR(.debug_symbols_and_assets_earlier_14A870) + SIZEOF(.debug_symbols_and_assets_earlier_14A870) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_jump_table.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14A894 0x0045C894 (INFO) : AT(0x14A894) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smxlateTextFalse) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextFalse);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_smxlateTextEvent) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextEvent);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_smxlateTextNum_eu_1558A4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextNum_eu_1558A4);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_smxlateTextNumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextNumMaxJoysticks);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_smxlateTextId_eu_1558C8) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextId_eu_1558C8);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_smxlateTextIdMaxJoystickLocators) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextIdMaxJoystickLocators);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyLocatorChecks .rdata.g_earlyLocatorChecks);
     }
     .debug_symbols_and_assets_earlier_14A894.bss ADDR(.debug_symbols_and_assets_earlier_14A894) + SIZEOF(.debug_symbols_and_assets_earlier_14A894) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_event_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98255,139 +97980,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15506C 0x0045C06C (INFO) : AT(0x15506C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_15506C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrFloats_eu_15506C);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_smsmngrTextCkupPlacProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextCkupPlacProjectsDmN64);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_smsmngrTextSmos) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmos);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktopSmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosScreenstacktopSmosMaxscreens);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop_eu_155160) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosScreenstacktop_eu_155160);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstack) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstack);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_smsmngrTextSmosRenderstart_eu_15518C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosRenderstart_eu_15518C);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_smsmngrTextSmosRenderstartSmosScreenstacktop) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosRenderstartSmosScreenstacktop);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen);
-        . = MAX(., 0x194);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackICurscreenIdSmos) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackICurscreenIdSmos);
-        . = MAX(., 0x1D0);
-        . = DEFINED(__align8_g_smsmngrTextSmAccept) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmAccept);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_smsmngrTextSmCancel) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmCancel);
-        . = MAX(., 0x1E8);
-        . = DEFINED(__align8_g_smsmngrTextSmStart) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmStart);
-        . = MAX(., 0x1F4);
-        . = DEFINED(__align8_g_smsmngrTextSmBackup) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmBackup);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_smsmngrTextSmUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmUp);
-        . = MAX(., 0x208);
-        . = DEFINED(__align8_g_smsmngrTextSmDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmDown);
-        . = MAX(., 0x210);
-        . = DEFINED(__align8_g_smsmngrTextSmLeft) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmLeft);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_smsmngrTextSmRight) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmRight);
-        . = MAX(., 0x224);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonDown);
-        . = MAX(., 0x234);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonDebounce) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonDebounce);
-        . = MAX(., 0x248);
-        . = DEFINED(__align8_g_smsmngrTextSmButtonUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmButtonUp);
-        . = MAX(., 0x258);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyDown) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyDown);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyDebounce) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyDebounce);
-        . = MAX(., 0x274);
-        . = DEFINED(__align8_g_smsmngrTextSmKeyUp) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKeyUp);
-        . = MAX(., 0x280);
-        . = DEFINED(__align8_g_smsmngrTextSmMouseMove) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmMouseMove);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_smsmngrTextSmGotFocus) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmGotFocus);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_smsmngrTextSmLostFocus) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmLostFocus);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_smsmngrTextSmSysmessage) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSysmessage);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_smsmngrTextSmSaveData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSaveData);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_smsmngrTextSmRestoreData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmRestoreData);
-        . = MAX(., 0x2E0);
-        . = DEFINED(__align8_g_smsmngrTextSmDestroy) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmDestroy);
-        . = MAX(., 0x2EC);
-        . = DEFINED(__align8_g_smsmngrTextSmInitSystem) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmInitSystem);
-        . = MAX(., 0x2FC);
-        . = DEFINED(__align8_g_smsmngrTextSmKillSystem) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmKillSystem);
-        . = MAX(., 0x30C);
-        . = DEFINED(__align8_g_smsmngrTextSmCreate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmCreate);
-        . = MAX(., 0x318);
-        . = DEFINED(__align8_g_smsmngrTextSmInitialUpdate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmInitialUpdate);
-        . = MAX(., 0x32C);
-        . = DEFINED(__align8_g_smsmngrTextSmSync) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmSync);
-        . = MAX(., 0x334);
-        . = DEFINED(__align8_g_smsmngrTextLd) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextLd);
-        . = MAX(., 0x338);
-        . = DEFINED(__align8_g_smsmngrTextId_eu_1553A4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextId_eu_1553A4);
-        . = MAX(., 0x340);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen_eu_1553AC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSmosPstackSmosScreenstacktopCurscreen_eu_1553AC);
-        . = MAX(., 0x378);
-        . = DEFINED(__align8_g_smsmngrTextScreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextScreen);
-        . = MAX(., 0x380);
-        . = DEFINED(__align8_g_smsmngrTextFalse) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextFalse);
-        . = MAX(., 0x388);
-        . = DEFINED(__align8_g_smsmngrTextSanitycheckErrSuccess) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_smsmngrTextSanitycheckErrSuccess);
-        . = MAX(., 0x3A8);
-        . = DEFINED(__align8_g_rSmsmngr_eu_155414) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_floats.c.o(.data.g_rSmsmngr_eu_155414);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyEventNames .rdata.g_earlyEventNames);
     }
     .debug_symbols_earlier_15506C.bss ADDR(.debug_symbols_earlier_15506C) + SIZEOF(.debug_symbols_earlier_15506C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98463,116 +98060,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155418 0x0045C418 (INFO) : AT(0x155418) SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_jump_table.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyScreenDispatch .rdata.g_earlyScreenDispatch);
     }
     .debug_symbols_earlier_155418.bss ADDR(.debug_symbols_earlier_155418) + SIZEOF(.debug_symbols_earlier_155418) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_jump_table.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155458 0x0045C458 (INFO) : AT(0x155458) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smsmngrTextMsgcounterMaxSafeMessages) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextMsgcounterMaxSafeMessages);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_smsmngrTextCurscreenidSmGetcurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCurscreenidSmGetcurscreen);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_smsmngrTextParam_eu_15549C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextParam_eu_15549C);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_smsmngrTextSmosPstackICurscreen) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosPstackICurscreen);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1554C4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1554C4);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_smsmngrTextMaxscreendepth_eu_1554D8) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextMaxscreendepth_eu_1554D8);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_smsmngrTextSmosNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosNull);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_smsmngrTextSmosControllookup) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosControllookup);
-        . = MAX(., 0xB8);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_155510) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_155510);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_smsmngrTextCtl) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCtl);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_smsmngrTextControltype_eu_15551C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextControltype_eu_15551C);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_smsmngrTextScopeSmThisScreenScopeSm) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextScopeSmThisScreenScopeSm);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_smsmngrTextCallback) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCallback);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_smsmngrTextSlot_eu_155574) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSlot_eu_155574);
-        . = MAX(., 0x128);
-        . = DEFINED(__align8_g_smsmngrTextCtrltype_eu_155580) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextCtrltype_eu_155580);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop1SmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosScreenstacktop1SmosMaxscreens);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_smsmngrTextSmGetcurscreenScreenid) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmGetcurscreenScreenid);
-        . = MAX(., 0x184);
-        . = DEFINED(__align8_g_smsmngrTextSmosScreenstacktop_eu_1555DC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosScreenstacktop_eu_1555DC);
-        . = MAX(., 0x19C);
-        . = DEFINED(__align8_g_smsmngrTextThis) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThis);
-        . = MAX(., 0x1A4);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1555FC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1555FC);
-        . = MAX(., 0x1B8);
-        . = DEFINED(__align8_g_smsmngrTextThreshold_eu_155610) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThreshold_eu_155610);
-        . = MAX(., 0x1C8);
-        . = DEFINED(__align8_g_smsmngrTextThresholdMaxMovementRange) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextThresholdMaxMovementRange);
-        . = MAX(., 0x1E8);
-        . = DEFINED(__align8_g_smsmngrTextSmosJoythreshold_eu_155640) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosJoythreshold_eu_155640);
-        . = MAX(., 0x200);
-        . = DEFINED(__align8_g_smsmngrTextSmosJoythresholdMaxMovementRange) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSmosJoythresholdMaxMovementRange);
-        . = MAX(., 0x22C);
-        . = DEFINED(__align8_g_smsmngrTextHowfarback_eu_155684) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextHowfarback_eu_155684);
-        . = MAX(., 0x23C);
-        . = DEFINED(__align8_g_smsmngrTextHowfarbackSmosMaxscreens) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextHowfarbackSmosMaxscreens);
-        . = MAX(., 0x25C);
-        . = DEFINED(__align8_g_smsmngrFloats_eu_1556B4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrFloats_eu_1556B4);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_smsmngrTextStream) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStream);
-        . = MAX(., 0x26C);
-        . = DEFINED(__align8_g_smsmngrTextData) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextData);
-        . = MAX(., 0x274);
-        . = DEFINED(__align8_g_smsmngrTextSize_eu_1556CC) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextSize_eu_1556CC);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_smsmngrTextStreamWriteptrStreamSize) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStreamWriteptrStreamSize);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_smsmngrTextStreamDataNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.data.g_smsmngrTextStreamDataNull);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyScreenChecks .rdata.g_earlyScreenChecks);
     }
     .debug_symbols_earlier_155458.bss ADDR(.debug_symbols_earlier_155458) + SIZEOF(.debug_symbols_earlier_155458) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_smngr_assert_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -98626,93 +98128,41 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155710 0x0045C710 (INFO) : AT(0x155710) SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_bytes_to_add_string.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyStreamCheck .rdata.g_earlyStreamCheck);
     }
     .debug_symbols_earlier_155710.bss ADDR(.debug_symbols_earlier_155710) + SIZEOF(.debug_symbols_earlier_155710) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_bytes_to_add_string.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155720 0x0045C720 (INFO) : AT(0x155720) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smxlateTextPathSm_xlate) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextPathSm_xlate);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_smxlateTextTransdata) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextTransdata);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_smxlateTextDevicenum_eu_15575C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextDevicenum_eu_15575C);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_smxlateTextDevicenumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextDevicenumMaxJoysticks);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_smxlateTextButtonMaxJoystickButtonsButton_eu_155788) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButtonMaxJoystickButtonsButton_eu_155788);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_smxlateTextTransdataNull) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextTransdataNull);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_smxlateTextButtonMaxJoystickButtonsButton_eu_1557D0) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButtonMaxJoystickButtonsButton_eu_1557D0);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_smxlateTextEventDevicenum_eu_155804) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextEventDevicenum_eu_155804);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_smxlateTextEventDevicenumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextEventDevicenumMaxJoysticks);
-        . = MAX(., 0x120);
-        . = DEFINED(__align8_g_smxlateTextButid_eu_155840) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButid_eu_155840);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_smxlateTextButidMaxJoystickButtons) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_smxlateTextButidMaxJoystickButtons);
-        . = MAX(., 0x14C);
-        . = DEFINED(__align8_g_rSmxlate_eu_15586C) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_path_strings.c.o(.data.g_rSmxlate_eu_15586C);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyTranslationChecks .rdata.g_earlyTranslationChecks);
     }
     .debug_symbols_earlier_155720.bss ADDR(.debug_symbols_earlier_155720) + SIZEOF(.debug_symbols_earlier_155720) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155870 0x0045C870 (INFO) : AT(0x155870) SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_jump_table.c.o(.data);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyButtonDispatch .rdata.g_earlyButtonDispatch);
     }
     .debug_symbols_earlier_155870.bss ADDR(.debug_symbols_earlier_155870) + SIZEOF(.debug_symbols_earlier_155870) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_jump_table.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155894 0x0045C894 (INFO) : AT(0x155894) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_smxlateTextFalse) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextFalse);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_smxlateTextEvent) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextEvent);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_smxlateTextNum_eu_1558A4) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextNum_eu_1558A4);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_smxlateTextNumMaxJoysticks) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextNumMaxJoysticks);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_smxlateTextId_eu_1558C8) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextId_eu_1558C8);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_smxlateTextIdMaxJoystickLocators) ? ALIGN(8) : .;
-        Leftover/Smos/sm_xlate_event_strings.c.o(.data.g_smxlateTextIdMaxJoystickLocators);
+        Source/Ui/Smos/early_screen_data.c.o(.rodata.g_earlyLocatorChecks .rdata.g_earlyLocatorChecks);
     }
     .debug_symbols_earlier_155894.bss ADDR(.debug_symbols_earlier_155894) + SIZEOF(.debug_symbols_earlier_155894) (INFO) : SUBALIGN(1)
     {
-        Leftover/Smos/sm_xlate_event_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/Smos/early_screen_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
