@@ -1203,13 +1203,29 @@ CCollisionSetup_t g_collisionSetupTable[36] = {
 };
 #endif
 
-/* Retained data for this translation unit. */
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-const float k_SetupEncodedWords[7] = {
-    0.018f, 5.0f, 13.0f, -5.0e+01f, 0.04f, 17.0f,
-    -1.0e+01f,
-};
+/* Eight bytes before the row preview values vary by release. */
+#if defined(VERSION_DE)
+f32 g_setupPreviewPrefix[2] = { 13.0f, -50.0f };
+#elif defined(VERSION_EU)
+u16 g_setupPreviewPrefix[4] = { 2048, 39, 2048, 40 };
+#elif defined(VERSION_EU_X)
+struct {
+    s32 index;
+    f32 scale;
+} g_setupPreviewPrefix = { 22, 0.11f };
+#elif defined(VERSION_US)
+char g_setupPreviewPrefix[8] = "_3T\0\0\004";
+#elif defined(VERSION_US_REV1)
+s32 g_setupPreviewPrefix[2] = { 31, 36 };
 #endif
+
+f32 g_setupRowPreviewScale = 0.018f;
+f32 g_setupRowPreviewYOffset = 5.0f;
+f32 g_setupRowPreviewY = 13.0f;
+f32 g_setupPreviewDepth = -50.0f;
+f32 g_setupExtraPreviewScale = 0.04f;
+f32 g_setupExtraPreviewX = 17.0f;
+f32 g_setupExtraPreviewY = -10.0f;
 
 /* Video modes per region, read by the video mode toggle; the reference holds them at the fact address (v7). */
 int g_frontendVideoModeCounts[2] = { 3, 3 };

@@ -270,11 +270,6 @@ s32 Frontend_DispatchMatchOptionsEvent(void *object, s32 event, s32 eventData, s
     return 0;
 }
 
-/* unit FRONTEND.CPP */
-#if defined(VERSION_DE)
-extern float k_frontendFragment[2];
-#endif
-
 #if defined(VERSION_EU_X)
 
 int Frontend_ClearEuxLoadingHints(void) { SmpButton_WrapButtonWidget(477); SmpButton_WrapButtonWidget(478); return 0; }
@@ -297,22 +292,6 @@ s32 Frontend_ClearLoadingHints(void) {
     SmpButton_WrapButtonWidget(474);
     return 0;
 }
-#endif
-
-#if defined(VERSION_US)
-extern unsigned int k_frontendFragment[9];
-#endif
-
-#if defined(VERSION_EU_X)
-extern unsigned int k_frontendFragment[2];
-#endif
-
-#if defined(VERSION_US_REV1)
-extern unsigned int g_frontendSmallWordPair[2];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_frontendFragment[2];
 #endif
 
 /* unit FRONTEND_CREATEMATCHOPTIONS_DATA.CPP */

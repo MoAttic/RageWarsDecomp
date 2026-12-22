@@ -71457,13 +71457,24 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US)
-    .frontend_encoded_words_block2 0x800DC718 : AT(0xDD318) SUBALIGN(1)
+    .setup_preview_start 0x800DC718 : AT(0xDD318) SUBALIGN(1)
     {
-        Leftover/Data/Frontend/frontend_encoded_words_block2.c.o(.data);
-    }
-    .frontend_encoded_words_block2.bss (NOLOAD) :
-    {
-        Leftover/Data/Frontend/frontend_encoded_words_block2.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_setupPreviewPrefix) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewPrefix);
+        . = DEFINED(__align8_g_setupRowPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewScale);
+        . = DEFINED(__align8_g_setupRowPreviewYOffset) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewYOffset);
+        . = DEFINED(__align8_g_setupRowPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewY);
+        . = DEFINED(__align8_g_setupPreviewDepth) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewDepth);
+        . = DEFINED(__align8_g_setupExtraPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewScale);
+        . = DEFINED(__align8_g_setupExtraPreviewX) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewX);
+        . = DEFINED(__align8_g_setupExtraPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewY);
     }
 #endif
 #if defined(VERSION_US)
@@ -72416,21 +72427,30 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_DE)
-    .frontend_encoded_words_block9 0x800DDA68 : AT(0xDE668) SUBALIGN(1)
+    .setup_preview_start 0x800DDA68 : AT(0xDE668) SUBALIGN(1)
     {
-        Leftover/Data/Frontend/frontend_encoded_words_block9.c.o(.data);
-    }
-    .frontend_encoded_words_block9.bss (NOLOAD) :
-    {
-        Leftover/Data/Frontend/frontend_encoded_words_block9.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_setupPreviewPrefix) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewPrefix);
     }
 #endif
 #if defined(VERSION_DE)
     .game_data_DE670 0x800DDA70 : AT(0xDE670) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_k_SetupEncodedWords) ? ALIGN(8) : .;
-        Source/frontend.c.o(.rodata.k_SetupEncodedWords .rdata.k_SetupEncodedWords);
+        . = DEFINED(__align8_g_setupRowPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewScale);
+        . = DEFINED(__align8_g_setupRowPreviewYOffset) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewYOffset);
+        . = DEFINED(__align8_g_setupRowPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewY);
+        . = DEFINED(__align8_g_setupPreviewDepth) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewDepth);
+        . = DEFINED(__align8_g_setupExtraPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewScale);
+        . = DEFINED(__align8_g_setupExtraPreviewX) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewX);
+        . = DEFINED(__align8_g_setupExtraPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewY);
         . = MAX(., 0x1C);
         . = DEFINED(__align8_literals_Frontend_DrawSetupResultPanels) ? ALIGN(8) : .;
         Source/frontend.c.o(.rodata.literals_Frontend_DrawSetupResultPanels .rdata.literals_Frontend_DrawSetupResultPanels);
@@ -76019,21 +76039,30 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US_REV1)
-    .frontend_small_word_pair 0x800E1A98 : AT(0xE2698) SUBALIGN(1)
+    .setup_preview_start 0x800E1A98 : AT(0xE2698) SUBALIGN(1)
     {
-        Source/Data/Frontend/frontend_small_word_pair.c.o(.data);
-    }
-    .frontend_small_word_pair.bss (NOLOAD) :
-    {
-        Source/Data/Frontend/frontend_small_word_pair.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_setupPreviewPrefix) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewPrefix);
     }
 #endif
 #if defined(VERSION_US_REV1)
     .game_data_E26A0 0x800E1AA0 : AT(0xE26A0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_k_SetupEncodedWords) ? ALIGN(8) : .;
-        Source/frontend.c.o(.rodata.k_SetupEncodedWords .rdata.k_SetupEncodedWords);
+        . = DEFINED(__align8_g_setupRowPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewScale);
+        . = DEFINED(__align8_g_setupRowPreviewYOffset) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewYOffset);
+        . = DEFINED(__align8_g_setupRowPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewY);
+        . = DEFINED(__align8_g_setupPreviewDepth) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewDepth);
+        . = DEFINED(__align8_g_setupExtraPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewScale);
+        . = DEFINED(__align8_g_setupExtraPreviewX) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewX);
+        . = DEFINED(__align8_g_setupExtraPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewY);
         . = MAX(., 0x1C);
         . = DEFINED(__align8_literals_Frontend_DrawSetupResultPanels) ? ALIGN(8) : .;
         Source/frontend.c.o(.rodata.literals_Frontend_DrawSetupResultPanels .rdata.literals_Frontend_DrawSetupResultPanels);
@@ -78252,21 +78281,30 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_EU_X)
-    .frontend_encoded_words_block13 0x800E92A8 : AT(0xE9EA8) SUBALIGN(1)
+    .setup_preview_start 0x800E92A8 : AT(0xE9EA8) SUBALIGN(1)
     {
-        Leftover/Data/Frontend/frontend_encoded_words_block13.c.o(.data);
-    }
-    .frontend_encoded_words_block13.bss (NOLOAD) :
-    {
-        Leftover/Data/Frontend/frontend_encoded_words_block13.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_setupPreviewPrefix) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewPrefix);
     }
 #endif
 #if defined(VERSION_EU_X)
     .game_data_E9EB0 0x800E92B0 : AT(0xE9EB0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_k_SetupEncodedWords) ? ALIGN(8) : .;
-        Source/frontend.c.o(.rodata.k_SetupEncodedWords .rdata.k_SetupEncodedWords);
+        . = DEFINED(__align8_g_setupRowPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewScale);
+        . = DEFINED(__align8_g_setupRowPreviewYOffset) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewYOffset);
+        . = DEFINED(__align8_g_setupRowPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewY);
+        . = DEFINED(__align8_g_setupPreviewDepth) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewDepth);
+        . = DEFINED(__align8_g_setupExtraPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewScale);
+        . = DEFINED(__align8_g_setupExtraPreviewX) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewX);
+        . = DEFINED(__align8_g_setupExtraPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewY);
         . = MAX(., 0x1C);
         . = DEFINED(__align8_literals_Frontend_DrawSetupResultPanels) ? ALIGN(8) : .;
         Source/frontend.c.o(.rodata.literals_Frontend_DrawSetupResultPanels .rdata.literals_Frontend_DrawSetupResultPanels);
@@ -79821,21 +79859,30 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_EU)
-    .frontend_encoded_words_block16 0x800EE0E8 : AT(0xEECE8) SUBALIGN(1)
+    .setup_preview_start 0x800EE0E8 : AT(0xEECE8) SUBALIGN(1)
     {
-        Leftover/Data/Frontend/frontend_encoded_words_block16.c.o(.data);
-    }
-    .frontend_encoded_words_block16.bss (NOLOAD) :
-    {
-        Leftover/Data/Frontend/frontend_encoded_words_block16.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_setupPreviewPrefix) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewPrefix);
     }
 #endif
 #if defined(VERSION_EU)
     .game_data_EECF0 0x800EE0F0 : AT(0xEECF0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_k_SetupEncodedWords) ? ALIGN(8) : .;
-        Source/frontend.c.o(.rodata.k_SetupEncodedWords .rdata.k_SetupEncodedWords);
+        . = DEFINED(__align8_g_setupRowPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewScale);
+        . = DEFINED(__align8_g_setupRowPreviewYOffset) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewYOffset);
+        . = DEFINED(__align8_g_setupRowPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupRowPreviewY);
+        . = DEFINED(__align8_g_setupPreviewDepth) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupPreviewDepth);
+        . = DEFINED(__align8_g_setupExtraPreviewScale) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewScale);
+        . = DEFINED(__align8_g_setupExtraPreviewX) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewX);
+        . = DEFINED(__align8_g_setupExtraPreviewY) ? ALIGN(8) : .;
+        Source/frontend.c.o(.data.g_setupExtraPreviewY);
         . = MAX(., 0x1C);
         . = DEFINED(__align8_literals_Frontend_DrawSetupResultPanels) ? ALIGN(8) : .;
         Source/frontend.c.o(.rodata.literals_Frontend_DrawSetupResultPanels .rdata.literals_Frontend_DrawSetupResultPanels);
@@ -212090,7 +212137,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_D4B70) <= 0x410, "ROM extent: game_data_D4B70")
     ASSERT(SIZEOF(.gamecore_writeperipheralhandleword_record) <= 0xEC0, "ROM extent: gamecore_writeperipheralhandleword_record")
     ASSERT(SIZEOF(.game_data_D5E40) <= 0x8828, "ROM extent: game_data_D5E40")
-    ASSERT(SIZEOF(.frontend_encoded_words_block9) <= 0x8, "ROM extent: frontend_encoded_words_block9")
+    ASSERT(SIZEOF(.setup_preview_start) <= 0x8, "ROM extent: setup_preview_start")
     ASSERT(SIZEOF(.game_data_DE670) <= 0xD78, "ROM extent: game_data_DE670")
     ASSERT(SIZEOF(.cinema_setplaybackflag) <= 0x10, "ROM extent: cinema_setplaybackflag")
     ASSERT(SIZEOF(.game_data_DF3F8) <= 0xA5C, "ROM extent: game_data_DF3F8")
@@ -215511,7 +215558,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_E56A0) <= 0x8C94, "ROM extent: game_data_E56A0")
     ASSERT(SIZEOF(.portal_link_retained_record_bytes) <= 0xC, "ROM extent: portal_link_retained_record_bytes")
     ASSERT(SIZEOF(.game_data_EE340) <= 0x9A8, "ROM extent: game_data_EE340")
-    ASSERT(SIZEOF(.frontend_encoded_words_block16) <= 0x8, "ROM extent: frontend_encoded_words_block16")
+    ASSERT(SIZEOF(.setup_preview_start) <= 0x8, "ROM extent: setup_preview_start")
     ASSERT(SIZEOF(.game_data_EECF0) <= 0xE10, "ROM extent: game_data_EECF0")
     ASSERT(SIZEOF(.selection_message_stage) <= 0x18, "ROM extent: selection_message_stage")
     ASSERT(SIZEOF(.game_data_EFB18) <= 0x1B58, "ROM extent: game_data_EFB18")
@@ -342934,7 +342981,7 @@ SECTIONS
     ASSERT(SIZEOF(.gamecore_writeperipheralhandleword_record) <= 0xA0, "ROM extent: gamecore_writeperipheralhandleword_record")
     ASSERT(SIZEOF(.video_device_manager) <= 0xE34, "ROM extent: video_device_manager")
     ASSERT(SIZEOF(.game_data_E1694) <= 0x8814, "ROM extent: game_data_E1694")
-    ASSERT(SIZEOF(.frontend_encoded_words_block13) <= 0x8, "ROM extent: frontend_encoded_words_block13")
+    ASSERT(SIZEOF(.setup_preview_start) <= 0x8, "ROM extent: setup_preview_start")
     ASSERT(SIZEOF(.game_data_E9EB0) <= 0xE10, "ROM extent: game_data_E9EB0")
     ASSERT(SIZEOF(.selection_message_stage) <= 0x18, "ROM extent: selection_message_stage")
     ASSERT(SIZEOF(.frontend_advance_video_mode_words_eu) <= 0x1D8, "ROM extent: frontend_advance_video_mode_words_eu")
