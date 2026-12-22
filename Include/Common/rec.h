@@ -12,8 +12,8 @@
 struct ActorMotionHooks;
 union TriggeredPathActorPositionWords;
 union TriggeredPathActorPositionWords {
-    u8 v0;
-    f32 v1;
+    u8 firstByte;
+    f32 coordinate;
 };
 
 struct Dest;

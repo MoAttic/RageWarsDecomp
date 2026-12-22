@@ -25,8 +25,8 @@ typedef struct WeaponHandOffsetView WeaponHandOffsetView;
 
 union PlayerProfileOwnerReference;
 union PlayerProfileOwnerReference {
-    s32 v0;
-    char * v1;
+    s32 address;
+    char * pointer;
 };
 
 union PlayerProfileOwnerReference;

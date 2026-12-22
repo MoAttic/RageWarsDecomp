@@ -789,8 +789,8 @@ void Playerai_InitializeMovementAndAim(void *playerObject) {
     ((PlayerControllerReleaseView *)(object))->stride = 0;
     ((PlayerControllerReleaseView *)(object))->reservedWord668 = 0;
     ((PlayerControllerReleaseView *)(object))->reservedWord66C = 0;
-    if (((PlayerControllerReleaseView *)(object))->model.v0 != 0) {
-        ((PlayerControllerReleaseView *)(object))->heightDelta.value = ((struct ModelBlend *) ((PlayerControllerReleaseView *) object)->model.v1)->height;
+    if (((PlayerControllerReleaseView *)(object))->model.pointer != 0) {
+        ((PlayerControllerReleaseView *)(object))->heightDelta.value = ((struct ModelBlend *) ((PlayerControllerReleaseView *) object)->model.bytes)->height;
     } else {
         ((PlayerControllerReleaseView *)(object))->heightDelta.word = 0;
     }
@@ -1955,11 +1955,11 @@ void Playerai_StopInactivePlayerSounds(char *game) {
             void *work;
 
             work = SoundVoicePool_GetGlobalState();
-            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->firstResourceHandle.v0);
-            ((ObjRecV5 *)(actor))->firstResourceHandle.v1 = 0;
+            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->firstResourceHandle.pointer);
+            ((ObjRecV5 *)(actor))->firstResourceHandle.handle = 0;
             work = SoundVoicePool_GetGlobalState();
-            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->secondResourceHandle.v0);
-            ((ObjRecV5 *)(actor))->secondResourceHandle.v1 = 0;
+            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->secondResourceHandle.pointer);
+            ((ObjRecV5 *)(actor))->secondResourceHandle.handle = 0;
         } else if (g_frontendScreenStatus.status[7] == 0) {
             void *owner = ((ObjRecV5 *)(actor))->view;
             s32 blocked;

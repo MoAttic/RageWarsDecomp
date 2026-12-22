@@ -528,14 +528,14 @@ f32 Region_SetMatchingVertexHeights(u16 *modelTreeNode, f32 height, u16 modelId)
             ((struct PaddedFloatView *) ((RegionTriangleVertexView *) node)->secondVertex)->value = height;
             ((struct PaddedFloatView *) ((RegionTriangleVertexView *) node)->thirdVertex)->value = height;
 
-            if (((RegionTriangleVertexView *)(node))->firstBranch.v0 != 0) {
-                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->firstBranch.v1, height, id);
+            if (((RegionTriangleVertexView *)(node))->firstBranch.pointer != 0) {
+                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->firstBranch.modelTreeNode, height, id);
             }
-            if (((RegionTriangleVertexView *)(node))->secondBranch.v0 != 0) {
-                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->secondBranch.v1, height, id);
+            if (((RegionTriangleVertexView *)(node))->secondBranch.pointer != 0) {
+                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->secondBranch.modelTreeNode, height, id);
             }
-            if (((RegionTriangleVertexView *)(node))->thirdBranch.v0 != 0) {
-                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->thirdBranch.v1, height, id);
+            if (((RegionTriangleVertexView *)(node))->thirdBranch.pointer != 0) {
+                Region_SetMatchingVertexHeights(((RegionTriangleVertexView *)(node))->thirdBranch.modelTreeNode, height, id);
             }
         }
     }

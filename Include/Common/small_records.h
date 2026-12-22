@@ -64,8 +64,8 @@ struct FixedPointMatrix {
 };
 typedef struct FixedPointMatrix FixedPointMatrix;
 union ObjectLinks4_3 {
-    void * v0;
-    char * v1;
+    void * pointer;
+    char * bytes;
 };
 typedef union ObjectLinks4_3 ObjectLinks4_3;
 

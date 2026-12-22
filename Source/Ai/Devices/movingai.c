@@ -701,7 +701,7 @@ void Triggered_AdvancePathMotion(PathMotionActorView *actor, PathMotionInterpola
         movementSpeed = 0.0f;
     }
     pathState->movementSpeed = movementSpeed;
-    pathState->nextPositionX = (f32) (actor->positionX.v1 + vec1.x * movementSpeed * g_frameElapsedTime);
+    pathState->nextPositionX = (f32) (actor->positionX.coordinate + vec1.x * movementSpeed * g_frameElapsedTime);
     pathState->nextPositionY = (f32) (actor->positionY + vec1.y * movementSpeed * g_frameElapsedTime);
     pauseOrDirectionZ = vec1.z;
     pathState->nextPositionZ = (f32) (actor->positionZ + pauseOrDirectionZ * movementSpeed * g_frameElapsedTime);

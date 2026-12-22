@@ -990,7 +990,7 @@ s32 Portal_SearchRelatedGoalPath(CNavData *obj, s32 key, s32 requested, void *ow
                 if (*((product + requested) * obj->links->stride + obj->links->data) != 0) {
                     record = (char *)obj->points +
                              (i * obj->points->stride + 8);
-                    if (record != 0 && (((NavigationNodeFlagsView *)(record))->flags.v0 & mask) == 0) {
+                    if (record != 0 && (((NavigationNodeFlagsView *)(record))->flags.word & mask) == 0) {
                         Nav_AddGoalNode((CNavData *)obj, i);
                         found++;
                     }
@@ -1011,7 +1011,7 @@ s32 Portal_SearchRelatedGoalPath(CNavData *obj, s32 key, s32 requested, void *ow
                     if (*((product + requested) * obj->links->stride + obj->links->data) != 0) {
                         record = (char *)obj->points +
                                  (i * obj->points->stride + 8);
-                        if (record != 0 && (((NavigationNodeFlagsView *)(record))->flags.v1 & 0x400) == 0) {
+                        if (record != 0 && (((NavigationNodeFlagsView *)(record))->flags.highHalf & 0x400) == 0) {
                             Nav_AddGoalNode((CNavData *)obj, i);
                         }
                     }

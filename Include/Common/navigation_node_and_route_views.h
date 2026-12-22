@@ -26,8 +26,8 @@ typedef union NavigationPackedFlags NavigationPackedFlags;
 
 union NavigationPackedFlags;
 union NavigationPackedFlags {
-    u32 v0;
-    u16 v1;
+    u32 word;
+    u16 highHalf;
 };
 
 struct NavigationNodeFlagsView;

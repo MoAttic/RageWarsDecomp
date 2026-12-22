@@ -40,8 +40,8 @@ extern float g_lightVolumeUnitIntensity;
 
 union RegionVertexReference;
 union RegionVertexReference {
-    void * v0;
-    u16 * v1;
+    void * pointer;
+    u16 * modelTreeNode;
 };
 
 struct RegionTriangleVertexView;

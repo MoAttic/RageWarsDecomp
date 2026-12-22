@@ -492,8 +492,8 @@ typedef union PlayerResourceHandle PlayerResourceHandle;
 
 union PlayerResourceHandle;
 union PlayerResourceHandle {
-    void * v0;
-    s32 v1;
+    void * pointer;
+    s32 handle;
 };
 
 struct CacheResourceNode;
