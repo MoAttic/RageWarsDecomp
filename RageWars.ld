@@ -92348,11 +92348,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149368 0x0045B368 (INFO) : AT(0x149368) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audiomgr_eux_149368.c.o(.data);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_threadComparison .rdata.g_threadComparison);
     }
     .debug_symbols_and_assets_earlier_149368.bss ADDR(.debug_symbols_and_assets_earlier_149368) + SIZEOF(.debug_symbols_and_assets_earlier_149368) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audiomgr_eux_149368.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92364,40 +92364,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14937C 0x0045B37C (INFO) : AT(0x14937C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audiomgrFloats_eux_14937C) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrFloats_eux_14937C);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_audiomgrStrPathAudiomgrCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrPathAudiomgrCpp);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_audiomgrStrDmabuffsIPtr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrDmabuffsIPtr);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_audiomgrStrAmAcmdlistI) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrAmAcmdlistI);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_audiomgrFloats_eu_1543D8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrFloats_eu_1543D8);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_audiomgrStrCmdlenMaxrspcmds) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrCmdlenMaxrspcmds);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_audiomgrStrDmaptr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrDmaptr);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_audiomgrStrNextdmaNumDmaMessages) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrNextdmaNumDmaMessages);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_audiomgrStrLengthCodebookEntrySize) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrLengthCodebookEntrySize);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_audiomgrStrPavailable) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrPavailable);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioManagerChecks .rdata.g_audioManagerChecks);
     }
     .debug_symbols_and_assets_earlier_14937C.bss ADDR(.debug_symbols_and_assets_earlier_14937C) + SIZEOF(.debug_symbols_and_assets_earlier_14937C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92409,100 +92380,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149458 0x0045B458 (INFO) : AT(0x149458) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audioworldStrObjectCProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrObjectCProjectsDmN64);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_audioworldStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPthis);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_audioworldStrBankdata) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrBankdata);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_audioworldStrBankdata02) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrBankdata02);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_audioworldStrU32PthisSequencerSeqbankptrU) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrU32PthisSequencerSeqbankptrU);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154508) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154508);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_audioworldStrVpfsd) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrVpfsd);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154520) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154520);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_audioworldStrSfxindexPthisNumberofsounds) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrSfxindexPthisNumberofsounds);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumvolumeenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumvolumeenvelopes);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumpitchenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumpitchenvelopes);
-        . = MAX(., 0x13C);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumpanenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumpanenvelopes);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_audioworldStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPelement);
-        . = MAX(., 0x168);
-        . = DEFINED(__align8_g_audioworldStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrVpos);
-        . = MAX(., 0x170);
-        . = DEFINED(__align8_g_audioworldStrPthisPcurrentclosestcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPthisPcurrentclosestcamera);
-        . = MAX(., 0x190);
-        . = DEFINED(__align8_g_audioworldFloats_eu_1545E8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_1545E8);
-        . = MAX(., 0x1A0);
-        . = DEFINED(__align8_g_audioworldDoubles_eu_1545F8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldDoubles_eu_1545F8);
-        . = MAX(., 0x1A8);
-        . = DEFINED(__align8_g_audioworldStr0F10F) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStr0F10F);
-        . = MAX(., 0x1C0);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154618) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154618);
-        . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_audioworldStrPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPcamera);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioWorldChecks .rdata.g_audioWorldChecks);
     }
     .debug_symbols_and_assets_earlier_149458.bss ADDR(.debug_symbols_and_assets_earlier_149458) + SIZEOF(.debug_symbols_and_assets_earlier_149458) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149634 0x0045B634 (INFO) : AT(0x149634) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audqueueFloats_eu_154634) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueFloats_eu_154634);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_audqueueStrRonecProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrRonecProjectsDmN64Source);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_audqueueStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPthis);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_audqueueFloats_eu_15468C) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueFloats_eu_15468C);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_audqueueStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPelement);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_audqueueStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrVpos);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_audqueueStrPque) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPque);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioQueueChecks .rdata.g_audioQueueChecks);
     }
     .debug_symbols_and_assets_earlier_149634.bss ADDR(.debug_symbols_and_assets_earlier_149634) + SIZEOF(.debug_symbols_and_assets_earlier_149634) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92514,85 +92406,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1496C0 0x0045B6C0 (INFO) : AT(0x1496C0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_channelFloats_eu_1546C0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1546C0);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_channelStrPathChannelCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPathChannelCpp);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_channelStrRandminRandmax) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrRandminRandmax);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_channelStrMinpercentMaxpercent) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrMinpercentMaxpercent);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_channelFloats_eu_15472C) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_15472C);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_channelStrPvsoundpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPvsoundpos);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_channelFloats_eu_154748) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154748);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_channelStrPvearspos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPvearspos);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_channelFloats_eu_154764) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154764);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_channelStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPthis);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_channelStrPclosestcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPclosestcamera);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_channelStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrFalse);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_channelFloats_eu_154788) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154788);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_channelStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrVpos);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_channelStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPelement);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_channelFloats_eu_1547AC) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1547AC);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_channelStrPsoundparms) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPsoundparms);
-        . = MAX(., 0x108);
-        . = DEFINED(__align8_g_channelFloats_eu_1547C8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1547C8);
-        . = MAX(., 0x16C);
-        . = DEFINED(__align8_g_channelStrPthisChannelnum0PthisChannelnumMax) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPthisChannelnum0PthisChannelnumMax);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_channelStrSndplayerIdlistPthisChannelnum1) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrSndplayerIdlistPthisChannelnum1);
-        . = MAX(., 0x1E0);
-        . = DEFINED(__align8_g_channelFloats_eu_1548A0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1548A0);
-        . = MAX(., 0x1EC);
-        . = DEFINED(__align8_g_channelStrChannel0ChannelMaxVoicesAll) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrChannel0ChannelMaxVoicesAll);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_channelStrChannel0ChannelMaxVoicesAll2) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrChannel0ChannelMaxVoicesAll2);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_channelStrPriority100) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPriority100);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_channelStrFinalpriority127) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrFinalpriority127);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioChannelChecks .rdata.g_audioChannelChecks);
     }
     .debug_symbols_and_assets_earlier_1496C0.bss ADDR(.debug_symbols_and_assets_earlier_1496C0) + SIZEOF(.debug_symbols_and_assets_earlier_1496C0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101441,116 +101259,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154380 0x0045B380 (INFO) : AT(0x154380) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audiomgrStrPathAudiomgrCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrPathAudiomgrCpp);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_audiomgrStrDmabuffsIPtr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrDmabuffsIPtr);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_audiomgrStrAmAcmdlistI) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrAmAcmdlistI);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_audiomgrFloats_eu_1543D8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrFloats_eu_1543D8);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_audiomgrStrCmdlenMaxrspcmds) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrCmdlenMaxrspcmds);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_audiomgrStrDmaptr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrDmaptr);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_audiomgrStrNextdmaNumDmaMessages) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrNextdmaNumDmaMessages);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_audiomgrStrLengthCodebookEntrySize) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrLengthCodebookEntrySize);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_audiomgrStrPavailable) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.data.g_audiomgrStrPavailable);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioManagerChecks .rdata.g_audioManagerChecks);
     }
     .debug_symbols_earlier_154380.bss ADDR(.debug_symbols_earlier_154380) + SIZEOF(.debug_symbols_earlier_154380) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audiomgr_eu_14937c.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154454 0x0045B454 (INFO) : AT(0x154454) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/codepointer_eu_154454.c.o(.data);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioWorldPathPrefix .rdata.g_audioWorldPathPrefix);
     }
     .debug_symbols_earlier_154454.bss ADDR(.debug_symbols_earlier_154454) + SIZEOF(.debug_symbols_earlier_154454) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/codepointer_eu_154454.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154458 0x0045B458 (INFO) : AT(0x154458) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audioworldStrObjectCProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrObjectCProjectsDmN64);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_audioworldStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPthis);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_audioworldStrBankdata) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrBankdata);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_audioworldStrBankdata02) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrBankdata02);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_audioworldStrU32PthisSequencerSeqbankptrU) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrU32PthisSequencerSeqbankptrU);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154508) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154508);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_audioworldStrVpfsd) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrVpfsd);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154520) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154520);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_audioworldStrSfxindexPthisNumberofsounds) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrSfxindexPthisNumberofsounds);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumvolumeenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumvolumeenvelopes);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumpitchenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumpitchenvelopes);
-        . = MAX(., 0x13C);
-        . = DEFINED(__align8_g_audioworldStrIndexPthisNumpanenvelopes) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrIndexPthisNumpanenvelopes);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_audioworldStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPelement);
-        . = MAX(., 0x168);
-        . = DEFINED(__align8_g_audioworldStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrVpos);
-        . = MAX(., 0x170);
-        . = DEFINED(__align8_g_audioworldStrPthisPcurrentclosestcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPthisPcurrentclosestcamera);
-        . = MAX(., 0x190);
-        . = DEFINED(__align8_g_audioworldFloats_eu_1545E8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_1545E8);
-        . = MAX(., 0x1A0);
-        . = DEFINED(__align8_g_audioworldDoubles_eu_1545F8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldDoubles_eu_1545F8);
-        . = MAX(., 0x1A8);
-        . = DEFINED(__align8_g_audioworldStr0F10F) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStr0F10F);
-        . = MAX(., 0x1C0);
-        . = DEFINED(__align8_g_audioworldFloats_eu_154618) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldFloats_eu_154618);
-        . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_audioworldStrPcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.data.g_audioworldStrPcamera);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioWorldChecks .rdata.g_audioWorldChecks);
     }
     .debug_symbols_earlier_154458.bss ADDR(.debug_symbols_earlier_154458) + SIZEOF(.debug_symbols_earlier_154458) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audioworld_eu_154458.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101677,31 +101410,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154634 0x0045B634 (INFO) : AT(0x154634) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_audqueueFloats_eu_154634) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueFloats_eu_154634);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_audqueueStrRonecProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrRonecProjectsDmN64Source);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_audqueueStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPthis);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_audqueueFloats_eu_15468C) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueFloats_eu_15468C);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_audqueueStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPelement);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_audqueueStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrVpos);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_audqueueStrPque) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.data.g_audqueueStrPque);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioQueueChecks .rdata.g_audioQueueChecks);
     }
     .debug_symbols_earlier_154634.bss ADDR(.debug_symbols_earlier_154634) + SIZEOF(.debug_symbols_earlier_154634) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audqueue_eu_154634.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101787,11 +101500,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1546AC 0x0045B6AC (INFO) : AT(0x1546AC) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audqueue_eu_1546ac.c.o(.data);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioQueueFull .rdata.g_audioQueueFull);
     }
     .debug_symbols_earlier_1546AC.bss ADDR(.debug_symbols_earlier_1546AC) + SIZEOF(.debug_symbols_earlier_1546AC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/audqueue_eu_1546ac.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101834,85 +101547,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1546C0 0x0045B6C0 (INFO) : AT(0x1546C0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_channelFloats_eu_1546C0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1546C0);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_channelStrPathChannelCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPathChannelCpp);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_channelStrRandminRandmax) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrRandminRandmax);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_channelStrMinpercentMaxpercent) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrMinpercentMaxpercent);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_channelFloats_eu_15472C) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_15472C);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_channelStrPvsoundpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPvsoundpos);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_channelFloats_eu_154748) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154748);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_channelStrPvearspos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPvearspos);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_channelFloats_eu_154764) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154764);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_channelStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPthis);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_channelStrPclosestcamera) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPclosestcamera);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_channelStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrFalse);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_channelFloats_eu_154788) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_154788);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_channelStrVpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrVpos);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_channelStrPelement) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPelement);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_channelFloats_eu_1547AC) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1547AC);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_channelStrPsoundparms) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPsoundparms);
-        . = MAX(., 0x108);
-        . = DEFINED(__align8_g_channelFloats_eu_1547C8) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1547C8);
-        . = MAX(., 0x16C);
-        . = DEFINED(__align8_g_channelStrPthisChannelnum0PthisChannelnumMax) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPthisChannelnum0PthisChannelnumMax);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_channelStrSndplayerIdlistPthisChannelnum1) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrSndplayerIdlistPthisChannelnum1);
-        . = MAX(., 0x1E0);
-        . = DEFINED(__align8_g_channelFloats_eu_1548A0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelFloats_eu_1548A0);
-        . = MAX(., 0x1EC);
-        . = DEFINED(__align8_g_channelStrChannel0ChannelMaxVoicesAll) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrChannel0ChannelMaxVoicesAll);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_channelStrChannel0ChannelMaxVoicesAll2) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrChannel0ChannelMaxVoicesAll2);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_channelStrPriority100) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrPriority100);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_channelStrFinalpriority127) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.data.g_channelStrFinalpriority127);
+        Source/Engine/Audio/manager_literals.c.o(.rodata.g_audioChannelChecks .rdata.g_audioChannelChecks);
     }
     .debug_symbols_earlier_1546C0.bss ADDR(.debug_symbols_earlier_1546C0) + SIZEOF(.debug_symbols_earlier_1546C0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/channel_eu_1546c0.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/manager_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
