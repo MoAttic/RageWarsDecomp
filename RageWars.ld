@@ -95038,11 +95038,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14E9C0 0x004609C0 (INFO) : AT(0x14E9C0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1599c0.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyFxTypes .rdata.g_earlyFxTypes);
     }
     .debug_symbols_and_assets_earlier_14E9C0.bss ADDR(.debug_symbols_and_assets_earlier_14E9C0) + SIZEOF(.debug_symbols_and_assets_earlier_14E9C0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1599c0.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95066,11 +95066,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EA30 0x00460A30 (INFO) : AT(0x14EA30) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159a30.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyVoiceUpdates .rdata.g_earlyVoiceUpdates);
     }
     .debug_symbols_and_assets_earlier_14EA30.bss ADDR(.debug_symbols_and_assets_earlier_14EA30) + SIZEOF(.debug_symbols_and_assets_earlier_14EA30) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159a30.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95123,11 +95123,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EB70 0x00460B70 (INFO) : AT(0x14EB70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b70.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyResampler .rdata.g_earlyResampler);
     }
     .debug_symbols_and_assets_earlier_14EB70.bss ADDR(.debug_symbols_and_assets_earlier_14EB70) + SIZEOF(.debug_symbols_and_assets_earlier_14EB70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b70.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95264,11 +95264,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14ED70 0x00460D70 (INFO) : AT(0x14ED70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159d70.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyDeviceRequests .rdata.g_earlyDeviceRequests);
     }
     .debug_symbols_and_assets_earlier_14ED70.bss ADDR(.debug_symbols_and_assets_earlier_14ED70) + SIZEOF(.debug_symbols_and_assets_earlier_14ED70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159d70.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95473,11 +95473,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EF58 0x00460F58 (INFO) : AT(0x14EF58) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159f58.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyPrintfConversions .rdata.g_earlyPrintfConversions);
     }
     .debug_symbols_and_assets_earlier_14EF58.bss ADDR(.debug_symbols_and_assets_earlier_14EF58) + SIZEOF(.debug_symbols_and_assets_earlier_14EF58) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159f58.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103461,11 +103461,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1599C0 0x004609C0 (INFO) : AT(0x1599C0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1599c0.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyFxTypes .rdata.g_earlyFxTypes);
     }
     .debug_symbols_earlier_1599C0.bss ADDR(.debug_symbols_earlier_1599C0) + SIZEOF(.debug_symbols_earlier_1599C0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_1599c0.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -103495,11 +103495,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159A30 0x00460A30 (INFO) : AT(0x159A30) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159a30.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyVoiceUpdates .rdata.g_earlyVoiceUpdates);
     }
     .debug_symbols_earlier_159A30.bss ADDR(.debug_symbols_earlier_159A30) + SIZEOF(.debug_symbols_earlier_159A30) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159a30.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103556,11 +103556,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159B70 0x00460B70 (INFO) : AT(0x159B70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b70.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyResampler .rdata.g_earlyResampler);
     }
     .debug_symbols_earlier_159B70.bss ADDR(.debug_symbols_earlier_159B70) + SIZEOF(.debug_symbols_earlier_159B70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b70.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103691,11 +103691,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159D70 0x00460D70 (INFO) : AT(0x159D70) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159d70.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyDeviceRequests .rdata.g_earlyDeviceRequests);
     }
     .debug_symbols_earlier_159D70.bss ADDR(.debug_symbols_earlier_159D70) + SIZEOF(.debug_symbols_earlier_159D70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159d70.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103850,11 +103850,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159F58 0x00460F58 (INFO) : AT(0x159F58) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159f58.c.o(.data);
+        Source/Data/early_sdk_dispatch.c.o(.rodata.g_earlyPrintfConversions .rdata.g_earlyPrintfConversions);
     }
     .debug_symbols_earlier_159F58.bss ADDR(.debug_symbols_earlier_159F58) + SIZEOF(.debug_symbols_earlier_159F58) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159f58.c.o(.bss .sbss COMMON);
+        Source/Data/early_sdk_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
