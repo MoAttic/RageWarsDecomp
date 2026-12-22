@@ -69,11 +69,11 @@ unsigned int g_frontendApplyModeChoiceRecord[31] = {
     0x00000E08, 0x00000003, 0x0042495C, 0x00000E06, 0x00000003, 0x004241E0, 0x00000E03, 0x00000003,
     0x0042492C, 0x00000002, 0x00000003, 0x00424AC8, 0x00000001, 0x00000003, 0x004246E8, 0x0000000A,
     0x00000003, 0x00424A74, 0x00000000, 0x00000000, 0x00000000, 0x97150000, 0x4A19CE6C,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x10,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x40, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x30,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x20, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x30,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x20, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x40,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x10,
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[4],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[16], (unsigned int)&g_playerSettingsSlotNumberTranslations[12],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[8], (unsigned int)&g_playerSettingsSlotNumberTranslations[12],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[8], (unsigned int)&g_playerSettingsSlotNumberTranslations[16],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[4],
 };
 #endif
 #if defined(VERSION_EU_X)
@@ -81,11 +81,11 @@ unsigned int g_frontendApplyModeChoiceRecord[31] = {
     0x00000E08, 0x00000003, 0x00424AAC, 0x00000E06, 0x00000003, 0x00424330, 0x00000E03, 0x00000003,
     0x00424A7C, 0x00000002, 0x00000003, 0x00424C18, 0x00000001, 0x00000003, 0x00424838, 0x0000000A,
     0x00000003, 0x00424BC4, 0x00000000, 0x00000000, 0x00000000, 0x00000E03, 0x00000020,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0xC,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x30, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x24,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x18, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x24,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0x18, (unsigned int)g_playerSettingsSlotNumberTranslations + 0x30,
-    (unsigned int)g_playerSettingsSlotNumberTranslations + 0xC,
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[3],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[12], (unsigned int)&g_playerSettingsSlotNumberTranslations[9],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[6], (unsigned int)&g_playerSettingsSlotNumberTranslations[9],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[6], (unsigned int)&g_playerSettingsSlotNumberTranslations[12],
+    (unsigned int)&g_playerSettingsSlotNumberTranslations[3],
 };
 #endif
 #endif

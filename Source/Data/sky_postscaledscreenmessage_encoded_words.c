@@ -137,9 +137,9 @@ ScreenMessageSetupDataEU k_SkyPostscaledscreenmessageEncodedWords = {
     {
         0x00000003, 0x00000000, 0x00000000, 0x00000002, 0x00000000, 0x00000003, 0x00000000, 0x00000000,
         0x00000002, 0x00000000, 0x00000003, 0x00000000, 0xFFFFFFD8, 0x00000002, 0x00000000, 0x00000005,
-        0x00000000, (unsigned int)g_weaponLockedNoticeTextEu + 0x130, 0x084B0E0C, 0xFFFF0000, 0x00120003, 0x00010000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2),
-        (unsigned int)g_weaponLockedNoticeTextEu + 0x140, 0x084C0E0C, 0xFFFF0000, 0x00130004, 0x00030000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2), (unsigned int)g_weaponLockedNoticeTextEu + 0x150,
-        0x084D0E0C, 0xFFFF0000, 0x00140006, 0x00010000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2), (unsigned int)g_weaponLockedNoticeTextEu + 0x170, 0x084F0E0C,
+        0x00000000, (unsigned int)&g_weaponLockedNoticeTextEu[76], 0x084B0E0C, 0xFFFF0000, 0x00120003, 0x00010000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2),
+        (unsigned int)&g_weaponLockedNoticeTextEu[80], 0x084C0E0C, 0xFFFF0000, 0x00130004, 0x00030000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2), (unsigned int)&g_weaponLockedNoticeTextEu[84],
+        0x084D0E0C, 0xFFFF0000, 0x00140006, 0x00010000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2), (unsigned int)&g_weaponLockedNoticeTextEu[92], 0x084F0E0C,
         0xFFFF0000, 0x00150005, 0x00010000, PACKED_CALLBACK_LOW(Pickup_HandlePowerWeaponPickupEntryVariant2), (unsigned int)&g_bossActivText.energyRoundsTextLinks, 0x0BC40DB6, 0x00000000,
         0x00010064, PACKED_CALLBACK_LOW(Pickup_ApplyAmmoEntryVariant2), (unsigned int)&g_bossActivText.energyRounds2TextLinks, 0x0BC50DB6, 0x00000000, 0x00010064,
         PACKED_CALLBACK_LOW(Pickup_ApplyAmmoEntryVariant2), (unsigned int)&g_bossActivText.bulletRoundsTextLinks, 0x0BC60DAC, 0x00000000, 0x00000032, PACKED_CALLBACK_LOW(Pickup_ApplyAmmoEntryVariant2),
