@@ -74454,7 +74454,7 @@ SECTIONS
         . = DEFINED(__align8_g_VhandlerHandleresourcepagerequestEncodedWordsTriple) ? ALIGN(8) : .;
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.data.g_VhandlerHandleresourcepagerequestEncodedWordsTriple);
         . = MAX(., 0x1EDCC);
-        Leftover/DebugSym/UsRev1/portal_sn_records.c.o(.data.g_portalSnLinkRecords);
+        Source/Ui/Tsmos/Screens/pak_player_records.c.o(.data.g_portalSnLinkRecords);
         . = MAX(., 0x1EF38);
         Source/Ui/Tsmos/screens.c.o(.text.textpiece1_PAKInterface_CopySpecificMiddlePlayerToGlobal);
         . = MAX(., 0x1EFFC);
@@ -78913,15 +78913,15 @@ SECTIONS
         . = MAX(., 0x10);
         Source/Data/Overlays/Debug/constants.c.o(.data.k_DebugMenuRetainedStorageEncodedHalfwords);
         . = MAX(., 0x12);
-        Leftover/DebugSym/UsRev1/sfx_equates.c.o(.data.g_snDebugSymbolRecordsSfxEquates);
+        Source/Data/Overlays/Debug/symbol_records.c.o(.data.g_snDebugSymbolRecordsSfxEquates);
         . = MAX(., 0xF800);
         Sdk/Libsn/libsn_spindelay_data.c.o(.data);
         . = MAX(., 0x11D83);
-        Leftover/DebugSym/UsRev1/portal_sn_records.c.o(.data.g_intelligenceTypeRecords);
+        Source/Data/Overlays/Debug/symbol_records.c.o(.data.g_intelligenceTypeRecords);
         . = MAX(., 0x16D70);
         Source/Data/Overlays/Portal/linktables.c.o(.rodata.s_ItemmenuRestorebootmemoryPressorTCDecompressorText .rdata.s_ItemmenuRestorebootmemoryPressorTCDecompressorText);
         . = MAX(., 0x16D88);
-        Leftover/DebugSym/UsRev1/portal_sn_records.c.o(.data.g_runtimeTypeRecords);
+        Source/Data/Overlays/Debug/symbol_records.c.o(.data.g_runtimeTypeRecords);
     }
     .game_data_E7080.bss (NOLOAD) :
     {
