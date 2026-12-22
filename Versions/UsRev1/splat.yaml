@@ -4468,8 +4468,12 @@ segments:
       - [0xCD634, data, game_data/fill_CD634]
       - [0xCD640, rodata, game_data/g_saveAssertExpressionText]
       - [0xCD644, rodata, game_data/g_audioSaveText]
-      - [0xCD654, data, game_data/g_Cosf]
-      - [0xCD668, rodata, game_data/k_CosfEncodedWords]
+      - [0xCD654, data, game_data/g_cosinePrefix]
+      - [0xCD660, rodata, game_data/g_cosinePolynomialCoefficients]
+      - [0xCD688, rodata, game_data/g_cosineInversePi]
+      - [0xCD690, rodata, game_data/g_cosinePiHigh]
+      - [0xCD698, rodata, game_data/g_cosinePiLow]
+      - [0xCD6A0, rodata, game_data/g_cosineLargeAngleZero]
       - [0xCD6A8, rodata, game_data/g_Math_CosfConstantWords_de_eu_eu_x_us_us_rev1]
       - [0xCD6C0, rodata, game_data/k_LookatSignedUnitBoundsWords]
       - [0xCD6C8, rodata, game_data/k_lookatFloatConstantWords]
@@ -4753,40 +4757,18 @@ segments:
       - [0xD01BC, data, game_data/g_weaponChargeSpinTarget]
       - [0xD01C0, data, game_data/g_weaponStateScripts]
       - [0xD070C, data, game_data/g_weaponAmmoRequirementPairs]
-  - name: weapon_secondary_presentation_label
+  - name: weapon_definitions
     type: code
     start: 0xD08EC
     vram: 0x800CFCEC
     subsegments:
-      - [0xD08EC, data, weapon_secondary_presentation_label/g_weaponSecondaryPresentationLabel]
-      - [0xD08F4, data, weapon_secondary_presentation_label/g_weaponSecondaryPresentationLabelRecord]
-      - [0xD08F8, data, weapon_secondary_presentation_label/g_weaponAmmoEmptyLinkRecord]
-  - name: game_data_D0924
+      - [0xD08EC, data, weapon_definitions/g_weaponDefinitions]
+  - name: game_data_D112C
     type: code
-    start: 0xD0924
-    vram: 0x800CFD24
+    start: 0xD112C
+    vram: 0x800D052C
     subsegments:
-      - [0xD0924, data, game_data/g_LinktablesEncodedWordsBlock_usrev1_D0924]
-      - [0xD0930, data, game_data/k_weaponEaseSpinActionStateRecord]
-      - [0xD094C, data, game_data/g_weaponPrimaryPresentationLabel]
-      - [0xD0954, data, game_data/g_weaponPrimaryPresentationLabelRecord]
-      - [0xD0958, data, game_data/g_weaponAmmoPairedLinkRecord]
-      - [0xD0984, data, game_data/g_weaponSlotRecords]
-  - name: weapon_slot_presentation_rows
-    type: code
-    start: 0xD0C68
-    vram: 0x800D0068
-    subsegments:
-      - [0xD0C68, data, weapon_slot_presentation_rows/g_weaponSlotPresentationRows]
-  - name: game_data_D0F68
-    type: code
-    start: 0xD0F68
-    vram: 0x800D0368
-    subsegments:
-      - [0xD0F68, data, game_data/g_weaponAmmoRequirementPairPointers]
-      - [0xD0F84, data, game_data/g_weaponSlotBlock]
-      - [0xD1110, data, game_data/g_weaponaiInitializeSwitchAndRequestIdleData]
-      - [0xD112C, data, game_data/g_weaponResourceDirectory]
+      - [0xD112C, data, game_data/g_weaponInfoByType]
       - [0xD1184, data, game_data/g_weaponAmmoClassIconAndCameraModeRecord]
       - [0xD11C8, rodata, game_data/g_weaponSlotXOffsetVector]
       - [0xD11D8, data, game_data/g_debugMemoryPrefix]
