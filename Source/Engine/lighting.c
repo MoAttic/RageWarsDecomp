@@ -394,21 +394,7 @@ typedef struct Bounds {
     f32 maxZ;
 } Bounds;
 
-typedef struct HitBox {
-    u8 pad0[0x60];
-    u32 signature[16];
-    f32 minX;
-    f32 minY;
-    f32 minZ;
-    f32 maxX;
-    f32 maxY;
-    f32 maxZ;
-    u8 padB8[2];
-    u8 flagBA;
-    u8 padBB[2];
-    u8 flagBD;
-    u8 padBE[2];
-} HitBox;
+#include "Engine/lighting_layouts.h"
 
 typedef struct HitBoxTable {
     s32 reservedWord;

@@ -250,15 +250,12 @@ void AI_DynTurretGetTargetInfo(SharedPlayer *player, TurretRiderTargetView *ride
     }
 }
 
-typedef union NavRider { TurretRiderTargetView target; Rider rider; struct { char pad0[0x9C]; f32 heading; char padA0[0x124-0xA0]; f32 speed; char pad128[8];
-    CVector3 aim; } nav; } NavRider;
+#include "Ai/Enemies/turretai_layouts.h"
 
 /* Callers reserve a 136-byte result workspace shared by both target searches. */
 static inline void navRotation(CQuatern *rotation, CVector3 *aim) {
     ((void (*)(CQuatern *, CVector3 *))CVector3_GetDirectionRotation2)(rotation, aim);
 }
-typedef union NavResult { Result result; struct { s32 kind; void *target; f32 projection; char padC[0x88-0xC]; } workspace;
-    } NavResult;
 
 static inline void navProject(f32 *matrix, CVector3 *local, CVector3 *out, CVector3 *to, CVector3 *from) {
     Graphu64_SubtractVectors(local, to, from);

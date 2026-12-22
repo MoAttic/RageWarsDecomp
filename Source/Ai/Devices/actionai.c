@@ -167,10 +167,7 @@ extern void Fx_RecycleOwnerParticles(struct RibbonWorld *, s32);
 
 /* Supplies the nonnegative blend remaining after the incoming strength is
  * scaled, then applies the actor animation using the original lookup. */
-struct ActionFadeInput {
-    char pad0[0x40];
-    f32 strength;
-};
+#include "Ai/Devices/actionai_layouts.h"
 
 
 /** Run the object's optional update hook, then copy one of two byte pairs into the record header. */

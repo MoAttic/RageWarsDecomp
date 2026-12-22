@@ -498,12 +498,7 @@ void Triggered_UpdateTriggeredMotion(MovingPlatformActorView *actor, MovingPlatf
 
 /* Chooses the option label from the signed kind byte and, for the default
  * kind, the paired variant byte. The caller's context is never read. */
-struct TriggeredMotionSoundOption {
-    char pad0[0x34];
-    s8 variant;
-    char pad35[2];
-    s8 kind;
-};
+#include "Ai/Devices/movingai_layouts.h"
 
 
 

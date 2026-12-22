@@ -368,11 +368,7 @@ found:
 /* The camera position is passed as a three-word CVector3 value. */
 
 /* Actor transform and camera-effect subobjects. */
-typedef struct TransformWorld {
-    s32 identifier;
-    char pad4[0x11AC-4];
-    CShake *effects;
-} TransformWorld;
+#include "Camera/camera_layouts.h"
 
 void Camera_BuildShakenViewTransform(void *cameraTransform) {
     GameplayCamera *actor=cameraTransform;

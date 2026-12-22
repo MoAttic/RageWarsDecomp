@@ -57,13 +57,7 @@ extern float g_scenarioPreviewOffsetY;
    preview view of the screen through Frontend_InitModelPreviewTransform with mode 0, a uniform g_scenarioPreviewScale scale and the
    offset (0, g_scenarioPreviewOffsetY, g_resultBadgeDrawParameters), through Frontend_SetPreviewRotation with a zero vector, through
    Frontend_SetPreviewRotationSpeed with (0, g_scenarioPreviewPositionY, 0), and loads the model through Model_SetPreviewModel. */
-typedef struct PreviewScreen {
-    char pad0[0x20];
-    char view[0xE0 - 0x20];
-    void *window;
-    char padE4[0x32C - 0xE4];
-    s32 model;
-} PreviewScreen;
+#include "Ui/Tsmos/Screens/scenariosetupscreen_layouts.h"
 
 #define PREVIEW_SCREEN ((PreviewScreen *)g_matchResultBadgeScreen)
 

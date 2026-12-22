@@ -87,20 +87,9 @@ s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
 
 
 /* Formats a player's status line into a menu field's text through Libc_FormatString (sprintf): one message when the player is its own partner, otherwise a message chosen by the player's mode (0 to 6), naming the partner's character when there is a partner. */
-typedef struct {
-    char pad0[0x10];
-    char **text;
-} PartnerStatusDescriptor;
+#include "Menu/Items/player_layouts.h"
 
-typedef struct {
-    char pad0[0x18];
-    PartnerStatusDescriptor *field;
-} PartnerStatusItem;
 
-typedef struct {
-    char pad0[0x1C];
-    Player *player;
-} PartnerStatusMenuContext;
 
 s32 Player_FormatPlayerPartnerStatus(PartnerStatusItem *item, PartnerStatusMenuContext *owner) {
     Player *player = owner->player;

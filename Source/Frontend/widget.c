@@ -319,23 +319,7 @@ void Widget_DrawTextWidget(TextWidget *widget, sm_dldc args) {
 }
 
 
-typedef struct DraftWidget {
-    struct DraftWidget *parent;
-    struct DraftWidget *next;
-    struct DraftWidget *child;
-    s16 id;
-    u16 type;
-    u16 reservedHalfword;
-    u16 flags;
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-    char pad1C[0x10];
-    struct DraftWidget *normal;
-    struct DraftWidget *selected;
-    struct DraftWidget *disabled;
-} DraftWidget;
+#include "Frontend/widget_layouts.h"
 
 void Widget_DrawWidget(DraftWidget *, sm_dldc);
 static inline void drawWidgetChoice(DraftWidget *widget, sm_dldc args) {

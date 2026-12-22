@@ -296,11 +296,7 @@ typedef struct CWeapon_t {
     s8 m_bHolding;
     s8 m_nWeaponSlot;
 } CWeapon;
-struct TeamWeaponPlayer {
-    u8 pad0[((char *)&((Player *)0)->weaponSlots - (char *)0)];
-    CWeapon m_WeaponList[22];
-    s16 m_CurrentWeapon;
-};
+#include "Ai/cteamselect_layouts.h"
 /* Fills the first eight weapons of the barrel: a slot shows the weapon the player put in it when m_DisplaySlot
    allows that slot (-1 every slot, 3, 7 or 4 only that slot, else that slot and the next), with its g_weaponInfoByType
    record, whether the player has ammo for it and a rotation of 45 degrees per slot, and m_Selected lands on the

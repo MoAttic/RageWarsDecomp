@@ -288,23 +288,7 @@ void Geometry_DrawIntensityMask(void *matrix, s32 pass, u32 alpha) {
     TextLoad_ResetTextureCache();
 }
 
-struct Shared_GfxMaterial {
-    u32 flags;
-    u8 pad4[3];
-    u8 cachedTextureIndex;
-    s32 textureResource;
-    u8 padC[4];
-    u8 primitiveRed;
-    u8 primitiveGreen;
-    u8 primitiveBlue;
-    u8 primitiveAlpha;
-    u8 environmentRed;
-    u8 environmentGreen;
-    u8 environmentBlue;
-    u8 environmentAlpha;
-    u16 textureMaskS;
-    u16 textureMaskT;
-};
+#include "Engine/geometry_layouts.h"
 
 void Geometry_SetCombineMode(u32);
 s32 Geometry_SetModePreset(s32);

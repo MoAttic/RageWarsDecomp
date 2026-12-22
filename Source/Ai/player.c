@@ -2558,7 +2558,7 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
 
 typedef struct { f32 x, y, z; } Position;
 /* A travel waypoint: where the player ends up, the arc height of the trip, and its duration in 15-frame units. */
-struct TravelTarget { u8 pad0[0x34]; Position pos; f32 height; u8 pad44[0x1A]; u8 duration; };
+#include "Ai/player_layouts.h"
 
 
 void Playerai_UpdateTravelSequence(Player *player, void *body) {

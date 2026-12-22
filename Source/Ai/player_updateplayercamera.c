@@ -1841,10 +1841,7 @@ typedef struct ViewTuning {
     f32 upScale;
 } ViewTuning;
 /* The ground model's surface word: bits 0x6000 == 0x2000 mark ground that stops the view turning. */
-typedef struct SurfaceView {
-    u8 pad0[0x50];
-    u32 flags;
-} SurfaceView;
+#include "Ai/player_updateplayercamera_layouts.h"
 /* Smooths a player's view: the turn and look rates are the tuning table's rates damped by the state
    and scaled by the profile's yaw and pitch sensitivities (128 = centre); control mode 1
    locks the look rate at 0.5 and mode 0 without the pitch option at 0.8. Unless the body stands on

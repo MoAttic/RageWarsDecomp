@@ -978,7 +978,7 @@ void Results_RefreshTrialCatalogueWidgets(void) {
 /* Updates the selected player's appearance and creates its results-screen model. */
 #include "Results/frontend_activateresultsaction.h"
 
-typedef struct PreviewRecord { char pad[4]; u8 kind; } PreviewRecord;
+#include "Frontend/results_layouts.h"
 
 
 

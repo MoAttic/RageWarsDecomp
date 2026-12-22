@@ -3,10 +3,7 @@
 /* MUTEX.CPP */
 
 /* Steps an object's nesting count up and back down while it is nonzero, each step bracketed by __osDisableInt_Mutex and __osRestoreInt: going up past one calls osRecvMesg_Mutex, and coming down to anything but zero calls osSendMesg_Mutex. */
-typedef struct Object {
-    char pad0[0x1C];
-    s32 depth;
-} Object;
+#include "Engine/Cache/mutex_layouts.h"
 
 void Mutex_WaitUntilReleased(Object *obj) {
     s32 mask;
