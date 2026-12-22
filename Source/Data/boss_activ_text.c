@@ -118,7 +118,7 @@ BossActivTextLayout g_bossActivText = {
         { 0x03000000, { &g_bossActivText.formatCodes[1].value, &g_bossActivText.formatCodes[1].value, &g_bossActivText.formatCodes[1].value, &g_bossActivText.formatCodes[1].value } },
         { 0x04000000, { &g_bossActivText.formatCodes[2].value, &g_bossActivText.formatCodes[2].value, &g_bossActivText.formatCodes[2].value, &g_bossActivText.formatCodes[2].value } },
     },
-    { 0, &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], (void *)0x800E0AD0, 0, 0, 0 },
+    { 0, &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], &g_bossActivText.trailingLinks[0], &g_screenMessageSubstitutionReplacement[5], 0, 0, 0 },
     "n boss activ",
 };
 #endif

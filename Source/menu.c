@@ -871,5 +871,5 @@ s32 Menu_DestroyOptionsPage(void) {
 
 #if defined(VERSION_EU)
 /* Older build's code pointer: offsets of its code, relocated at load. */
-void *g_menuCodePointer[1] = { (void *)0x00442F6C };
+void *g_menuCodePointer[1] = { addrLow_Menu_DrawMenuItemLabel };
 #endif
