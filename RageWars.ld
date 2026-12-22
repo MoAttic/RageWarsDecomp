@@ -105367,87 +105367,80 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C7780 0x0044F780 (INFO) : AT(0x1C7780) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7780) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7780);
+        . = DEFINED(__align8_g_earlierRulesItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierRulesItems);
         . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C77EC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C77EC);
+        . = DEFINED(__align8_g_earlierRulesScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierRulesScreens);
         . = MAX(., 0x90);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7810) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7810);
+        . = DEFINED(__align8_g_earlierControllerProfileItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierControllerProfileItems);
         . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7954) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7954);
+        . = DEFINED(__align8_g_earlierControllerProfileScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierControllerProfileScreens);
         . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7978) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7978);
+        . = DEFINED(__align8_g_earlierSavedProfileItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSavedProfileItems);
         . = MAX(., 0x2AC);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7A2C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7A2C);
+        . = DEFINED(__align8_g_earlierSavedProfileScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSavedProfileScreens);
         . = MAX(., 0x2D0);
         . = DEFINED(__align8_g_menuSpinningModelView) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuSpinningModelView);
+        Source/Menu/Build/profile_options_de.c.o(.data.g_menuSpinningModelView);
         . = MAX(., 0x300);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7A80) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7A80);
+        . = DEFINED(__align8_g_earlierOwnerPakItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierOwnerPakItems);
         . = MAX(., 0x36C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7AEC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7AEC);
-        . = MAX(., 0x390);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7B10) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7B10);
+        . = DEFINED(__align8_g_earlierOwnerPakScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierOwnerPakScreens);
         . = MAX(., 0x3B4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7B34) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7B34);
+        . = DEFINED(__align8_g_earlierProfileDialogItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierProfileDialogItems);
         . = MAX(., 0x444);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7BC4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7BC4);
+        . = DEFINED(__align8_g_earlierProfileDialogScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierProfileDialogScreens);
         . = MAX(., 0x468);
         . = DEFINED(__align8_g_menuTenthStepRamp) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuTenthStepRamp);
+        Source/Menu/Build/profile_options_de.c.o(.data.g_menuTenthStepRamp);
         . = MAX(., 0x4A8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7C28) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7C28);
+        . = DEFINED(__align8_g_earlierSessionOptionsItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSessionOptionsItems);
         . = MAX(., 0x634);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7DB4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7DB4);
+        . = DEFINED(__align8_g_earlierSessionOptionsScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSessionOptionsScreens);
         . = MAX(., 0x658);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7DD8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7DD8);
+        . = DEFINED(__align8_g_earlierMatchSetupItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierMatchSetupItems);
         . = MAX(., 0x6E8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7E68) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7E68);
+        . = DEFINED(__align8_g_earlierMatchSetupScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierMatchSetupScreens);
         . = MAX(., 0x70C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7E8C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7E8C);
+        . = DEFINED(__align8_g_earlierInitialPakItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialPakItems);
         . = MAX(., 0x7C0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7F40) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7F40);
-        . = MAX(., 0x7E4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7F64) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7F64);
+        . = DEFINED(__align8_g_earlierInitialPakScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialPakScreens);
         . = MAX(., 0x808);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7F88) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7F88);
+        . = DEFINED(__align8_g_earlierInitialBackdropItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialBackdropItems);
         . = MAX(., 0x82C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7FAC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7FAC);
+        . = DEFINED(__align8_g_earlierInitialBackdropScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialBackdropScreens);
         . = MAX(., 0x850);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7FD0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C7FD0);
+        . = DEFINED(__align8_g_earlierInitialPlayersItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialPlayersItems);
         . = MAX(., 0x94C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C80CC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C80CC);
+        . = DEFINED(__align8_g_earlierInitialPlayersScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierInitialPlayersScreens);
         . = MAX(., 0x970);
-        . = DEFINED(__align8_g_menuLeftover_de_1C80F0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C80F0);
+        . = DEFINED(__align8_g_earlierGameOverItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierGameOverItems);
         . = MAX(., 0x9B8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8138) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.data.g_menuLeftover_de_1C8138);
+        . = DEFINED(__align8_g_earlierGameOverScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierGameOverScreens);
     }
     .debug_symbols_and_assets_earlier_1C7780.bss ADDR(.debug_symbols_and_assets_earlier_1C7780) + SIZEOF(.debug_symbols_and_assets_earlier_1C7780) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c7780.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105496,15 +105489,14 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C8160 0x00450160 (INFO) : AT(0x1C8160) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8160) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c8160.c.o(.data.g_menuLeftover_de_1C8160);
+        . = DEFINED(__align8_g_earlierMultiplayerItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierMultiplayerItems);
         . = MAX(., 0x6E4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8844) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c8160.c.o(.data.g_menuLeftover_de_1C8844);
+        . = DEFINED(__align8_g_earlierMultiplayerScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierMultiplayerScreens);
     }
     .debug_symbols_and_assets_earlier_1C8160.bss ADDR(.debug_symbols_and_assets_earlier_1C8160) + SIZEOF(.debug_symbols_and_assets_earlier_1C8160) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c8160.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105529,18 +105521,14 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C8870 0x00450870 (INFO) : AT(0x1C8870) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8870) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c8870.c.o(.data.g_menuLeftover_de_1C8870);
+        . = DEFINED(__align8_g_earlierControllerReturnItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierControllerReturnItems);
         . = MAX(., 0x24);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8894) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c8870.c.o(.data.g_menuLeftover_de_1C8894);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_menuLeftover_de_1C88B8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c8870.c.o(.data.g_menuLeftover_de_1C88B8);
+        . = DEFINED(__align8_g_earlierControllerReturnScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierControllerReturnScreens);
     }
     .debug_symbols_and_assets_earlier_1C8870.bss ADDR(.debug_symbols_and_assets_earlier_1C8870) + SIZEOF(.debug_symbols_and_assets_earlier_1C8870) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c8870.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -105553,81 +105541,47 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C88E0 0x004508E0 (INFO) : AT(0x1C88E0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C88E0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C88E0);
+        . = DEFINED(__align8_g_earlierPlayerOneItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerOneItems);
         . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C894C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C894C);
+        . = DEFINED(__align8_g_earlierPlayerTwoItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerTwoItems);
         . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C89B8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C89B8);
+        . = DEFINED(__align8_g_earlierPlayerThreeItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerThreeItems);
         . = MAX(., 0x144);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8A24) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8A24);
+        . = DEFINED(__align8_g_earlierPlayerFourItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerFourItems);
         . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8A90) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8A90);
-        . = MAX(., 0x1D4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8AB4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8AB4);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8AD8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8AD8);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8AFC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8AFC);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8B20) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8B20);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8B44) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8B44);
-        . = MAX(., 0x288);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8B68) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8B68);
-        . = MAX(., 0x2AC);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8B8C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8B8C);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8BB0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8BB0);
-        . = MAX(., 0x2F4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8BD4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8BD4);
-        . = MAX(., 0x318);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8BF8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8BF8);
-        . = MAX(., 0x33C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8C1C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8C1C);
+        . = DEFINED(__align8_g_earlierPlayerScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerScreens);
         . = MAX(., 0x360);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8C40) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8C40);
+        . = DEFINED(__align8_g_earlierSceneMaskItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSceneMaskItems);
         . = MAX(., 0x57C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8E5C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8E5C);
+        . = DEFINED(__align8_g_earlierSceneMaskScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierSceneMaskScreens);
         . = MAX(., 0x5A0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8E80) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8E80);
+        . = DEFINED(__align8_g_earlierRecordTypeItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierRecordTypeItems);
         . = MAX(., 0x654);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8F34) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8F34);
+        . = DEFINED(__align8_g_earlierRecordTypeScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierRecordTypeScreens);
         . = MAX(., 0x678);
-        . = DEFINED(__align8_g_menuLeftover_de_1C8F58) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C8F58);
+        . = DEFINED(__align8_g_earlierVolumeItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierVolumeItems);
         . = MAX(., 0x774);
-        . = DEFINED(__align8_g_menuLeftover_de_1C9054) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C9054);
+        . = DEFINED(__align8_g_earlierVolumeScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierVolumeScreens);
         . = MAX(., 0x798);
-        . = DEFINED(__align8_g_menuLeftover_de_1C9078) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C9078);
+        . = DEFINED(__align8_g_earlierPlayerOptionsItems) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerOptionsItems);
         . = MAX(., 0x900);
-        . = DEFINED(__align8_g_menuLeftover_de_1C91E0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.data.g_menuLeftover_de_1C91E0);
+        . = DEFINED(__align8_g_earlierPlayerOptionsScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/profile_options_de.c.o(.data.g_earlierPlayerOptionsScreens);
     }
     .debug_symbols_and_assets_earlier_1C88E0.bss ADDR(.debug_symbols_and_assets_earlier_1C88E0) + SIZEOF(.debug_symbols_and_assets_earlier_1C88E0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c88e0.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
