@@ -56,4 +56,39 @@ const struct {
     },
 };
 
+
+/* The second table shares callbacks and collision data but selects different animations. */
+const EarlyMovementTargets g_earlySecondWadingTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
+
+const EarlyMovementSettings g_earlySecondWadingSettings = { 0x80, 2210, 2, 0 };
+
+const EarlyMovementTargets g_earlySecondAlternateWadeTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
+
+const struct {
+    EarlyMovementSettings settings;
+    EarlyMovementRow following[6];
+} g_earlySecondWaterMovement = {
+    { 0x80, 2210, 3, 0 },
+    {
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 2, 0 } },
+        { { g_earlyAbsorbImpact, g_earlyUpdateFloatingState, g_earlyFloatingCollision }, { 0x40, 2210, 3, 0 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2, 0 } },
+        { { g_earlyDampMotion, g_earlyResetMovementInput, g_earlyTravelCollision }, { 0, 24105, 2, 0 } },
+        { { g_earlyEnterSwimming, g_earlyUpdateSwimmingState, g_earlySwimmingCollision }, { 0x100, 24104, 2, 0 } },
+        { { g_earlyResetObjectVelocity, g_earlyResetStunAndMotion, g_earlyGroundCollision }, { 1u << 19, 24100, 2, 0 } },
+    },
+};
+
+const EarlyMovementTargets g_earlySecondResetViewTargets = { g_earlyStartAimPreviousPositionAtReset, g_earlyAimPreviousPositionAtReset, g_earlyFlyCollision };
+
+const struct {
+    EarlyMovementSettings settings;
+    EarlyMovementRow following[1];
+} g_earlySecondResetViewSettings = {
+    { 1u << 20, 24100, 2, 0 },
+    {
+        { { g_earlyResetPlayerAfterDeath, g_earlyUpdateAfterReset, g_earlyDeathCollision }, { 0, 0, 1, 0 } },
+    },
+};
+
 #endif
