@@ -66060,8 +66060,7 @@ SECTIONS
         . = DEFINED(__align8_literals_N64Eng_FreeNumericWidget) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_FreeNumericWidget .rdata.literals_N64Eng_FreeNumericWidget);
         . = MAX(., 0x2F4);
-        . = DEFINED(__align8_g_uiFrameCounter) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_uiFrameCounter);
+        Source/Ui/Quag/frame_counter.c.o(.data);
         . = MAX(., 0x2FC);
         . = DEFINED(__align8_g_engDispatchNumericWidgetEventWords) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_engDispatchNumericWidgetEventWords);
@@ -66247,8 +66246,7 @@ SECTIONS
         . = DEFINED(__align8_literals_N64Eng_FreeNumericWidget) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_FreeNumericWidget .rdata.literals_N64Eng_FreeNumericWidget);
         . = MAX(., 0x2F4);
-        . = DEFINED(__align8_g_uiFrameCounter) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_uiFrameCounter);
+        Source/Ui/Quag/frame_counter.c.o(.data);
     }
     .game_data_CE2B4.bss (NOLOAD) :
     {
@@ -66599,6 +66597,8 @@ SECTIONS
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_TickSelectionRepeat .rdata.literals_TickSelectionRepeat);
         . = DEFINED(__align8_literals_N64Eng_FreeNumericWidget) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_FreeNumericWidget .rdata.literals_N64Eng_FreeNumericWidget);
+        . = MAX(., 0x5CC);
+        Source/Ui/Quag/frame_counter.c.o(.data);
         . = MAX(., 0x5D4);
         . = DEFINED(__align8_g_engDispatchNumericWidgetEventWords) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_engDispatchNumericWidgetEventWords);
@@ -66817,8 +66817,7 @@ SECTIONS
         . = DEFINED(__align8_literals_N64Eng_FreeNumericWidget) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_FreeNumericWidget .rdata.literals_N64Eng_FreeNumericWidget);
         . = MAX(., 0x2F4);
-        . = DEFINED(__align8_g_fillBytes_eux_0CFB58) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0CFB58);
+        Source/Ui/Quag/frame_counter.c.o(.data);
         . = MAX(., 0x2FC);
         . = DEFINED(__align8_g_engDispatchNumericWidgetEventWords) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_engDispatchNumericWidgetEventWords);
@@ -68097,8 +68096,7 @@ SECTIONS
         . = DEFINED(__align8_literals_N64Eng_FreeNumericWidget) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_FreeNumericWidget .rdata.literals_N64Eng_FreeNumericWidget);
         . = MAX(., 0x368);
-        . = DEFINED(__align8_g_uiFrameCounter) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_uiFrameCounter);
+        Source/Ui/Quag/frame_counter.c.o(.data);
     }
     .game_data_D34B0.bss (NOLOAD) :
     {

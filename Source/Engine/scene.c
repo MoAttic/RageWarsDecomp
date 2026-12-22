@@ -1405,7 +1405,7 @@ void Scene_UpdateActorVisibility(Shared_World *world) {
     }
 }
 
-const char s_gridSectionText[] = "grid section";
+const char s_gridSectionText[16] = "grid section";
 const char s_sceneVisibilityResourceText[12] = "Vis Info";
 const char s_sceneMultiplayerResourceText[20] = "Multi player data";
 #undef ACTOR_OVERLAPS

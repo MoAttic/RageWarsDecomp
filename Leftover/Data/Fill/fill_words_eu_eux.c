@@ -151,9 +151,3 @@ unsigned char g_fillBytes_eux_0CC52C[4] = {
     0x00, 0x00, 0x00, 0x08,
 };
 #endif
-
-#if defined(VERSION_EU_X)
-unsigned char g_fillBytes_eux_0CFB58[8] = {
-    0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0x00, 0x00,
-};
-#endif
