@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](curve.md) | [Up](../../Home.md) | [Next](events.md)
+[Prev](curve.md) | [Up](../../Home.md) | [Next](early_math_literals.md)
 
 # defs
 

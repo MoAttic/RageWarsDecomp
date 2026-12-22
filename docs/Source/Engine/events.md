@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](defs.md) | [Up](../../Home.md) | [Next](gdynlight.md)
+[Prev](early_math_literals.md) | [Up](../../Home.md) | [Next](gdynlight.md)
 
 # events
 
