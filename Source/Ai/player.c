@@ -6591,9 +6591,7 @@ float g_playerMovementForwardAnimationThreshold = 1.02400005f;
 float g_playerMovementReverseAnimationThreshold = -1.02400005f;
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
 f32 g_playerRideInitialSpeedHalf = 34.5599976f;
-#endif
 
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 float g_playerDefaultOwnerHeight = 82.9439926f;

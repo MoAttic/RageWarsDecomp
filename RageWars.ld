@@ -60551,13 +60551,13 @@ SECTIONS
         . = DEFINED(__align8_g_playerRideMovementParameters) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerRideMovementParameters);
         . = MAX(., 0x378);
-        Leftover/Ai/player_g_us_ca028.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_playerRideInitialSpeedHalf) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.data.g_playerRideInitialSpeedHalf);
     }
     .game_data_C9CB0.bss (NOLOAD) :
     {
         Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_ca028.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -61418,19 +61418,13 @@ SECTIONS
 #if defined(VERSION_US)
     .game_data_CA06C 0x800C946C : AT(0xCA06C) SUBALIGN(1)
     {
-        Leftover/Ai/player_g_us_ca028.c.o(.data);
-        . = MAX(., 0x24);
-        Leftover/Ai/player_g_us_ca090.c.o(.data);
-        . = MAX(., 0x44);
-        Source/Data/Frontend/D/constants.c.o(.data);
+        Source/Ai/Playerai/movement_profiles.c.o(.data);
         . = MAX(., 0x90);
         Source/Data/player_movement_and_state_records.c.o(.data);
     }
     .game_data_CA06C.bss (NOLOAD) :
     {
-        Leftover/Ai/player_g_us_ca028.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_ca090.c.o(.bss .sbss COMMON);
-        Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
+        Source/Ai/Playerai/movement_profiles.c.o(.bss .sbss COMMON);
         Source/Data/player_movement_and_state_records.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -65854,29 +65848,13 @@ SECTIONS
         . = DEFINED(__align8_g_playerRideMovementParameters) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerRideMovementParameters);
         . = MAX(., 0x1274);
-        . = DEFINED(__align8_g_playerMountedMovementSpeedConstantsUsRevisionOne) ? ALIGN(8) : .;
-        Source/Ai/Playerai/placeplayerlight.c.o(.rodata.g_playerMountedMovementSpeedConstantsUsRevisionOne .rdata.g_playerMountedMovementSpeedConstantsUsRevisionOne);
+        . = DEFINED(__align8_g_playerRideInitialSpeedHalf) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.data.g_playerRideInitialSpeedHalf);
         . = MAX(., 0x1278);
         . = DEFINED(__align8_g_playerTuningFloatTriplesUsRevisionOne) ? ALIGN(8) : .;
         Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerTuningFloatTriplesUsRevisionOne);
         . = MAX(., 0x12B8);
-        . = DEFINED(__align8_g_playerMovementTuningProfileOneUsRevisionOne) ? ALIGN(8) : .;
-        Source/Ai/Playerai/placeplayerlight.c.o(.data.g_playerMovementTuningProfileOneUsRevisionOne);
-        . = MAX(., 0x12DC);
-        . = DEFINED(__align8_g_playerMovementTuningProfileTwo_us_CA090) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_ca090.c.o(.data.g_playerMovementTuningProfileTwo_us_CA090);
-        . = MAX(., 0x12FC);
-        . = DEFINED(__align8_g_playerMovementTuningZeroHalfwordsAlternate_usrev1_CF3E0) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_ca090.c.o(.data.g_playerMovementTuningZeroHalfwordsAlternate_usrev1_CF3E0);
-        . = MAX(., 0x1300);
-        . = DEFINED(__align8_g_playerViewTuningProfileOne_usrev1_CF3E4) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_ca090.c.o(.data.g_playerViewTuningProfileOne_usrev1_CF3E4);
-        . = MAX(., 0x1318);
-        . = DEFINED(__align8_g_playerViewTuningProfileTwo_usrev1_CF3FC) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_ca090.c.o(.data.g_playerViewTuningProfileTwo_usrev1_CF3FC);
-        . = MAX(., 0x1330);
-        . = DEFINED(__align8_g_playerViewTuningTail_usrev1_CF414) ? ALIGN(8) : .;
-        Leftover/Ai/player_g_us_ca090.c.o(.data.g_playerViewTuningTail_usrev1_CF414);
+        Source/Ai/Playerai/movement_profiles.c.o(.data);
         . = MAX(., 0x1348);
         . = DEFINED(__align8_g_playerAlternateMovementTuningPrimary) ? ALIGN(8) : .;
         Source/Data/player_movement_and_state_records.c.o(.data.g_playerAlternateMovementTuningPrimary);
@@ -65930,7 +65908,7 @@ SECTIONS
         Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
         Leftover/Ai/player_g_us_c9cb8.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
-        Leftover/Ai/player_g_us_ca090.c.o(.bss .sbss COMMON);
+        Source/Ai/Playerai/movement_profiles.c.o(.bss .sbss COMMON);
         Source/Data/player_movement_and_state_records.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Controller/linktables.c.o(.bss .sbss COMMON);
     }
