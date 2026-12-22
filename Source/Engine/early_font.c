@@ -318,5 +318,15 @@ const u8 g_fontSemicolonRow0[4] = { FONT_SEMICOLON_ROW0 };
 const u8 g_fontSemicolonRow8[64] = { FONT_SEMICOLON_ROW8 };
 const u8 g_fontAtRow4[4] = { FONT_AT_ROW4 };
 const u8 g_fontAtRow12[8] = { FONT_AT_ROW12 };
+const u8 g_fontUpperBRow12[4] = { FONT_UPPER_BROW12 };
+const u8 g_fontUpperCRow4[4] = { FONT_UPPER_CROW4 };
+const u8 g_fontUpperCRow8[8] = { FONT_UPPER_CROW8 };
+const u8 g_fontUpperDRow12[20] = { FONT_UPPER_DROW12 };
+const u8 g_fontUpperFRow4[12] = { FONT_UPPER_FROW4 };
+const u8 g_fontUpperGRow4[4] = { FONT_UPPER_GROW4 };
+const u8 g_fontUpperGRow8[8] = { FONT_UPPER_GROW8 };
+const u8 g_fontUpperHRow12[24] = { FONT_UPPER_HROW12 };
+const u8 g_fontUpperKRow12[20] = { FONT_UPPER_KROW12 };
+const u8 g_fontUpperNRow12[4] = { FONT_UPPER_NROW12 };
 #endif
 #endif
