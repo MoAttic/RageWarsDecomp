@@ -91541,37 +91541,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146630 0x00458630 (INFO) : AT(0x146630) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_simppoolStrPathSimppoolCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPathSimppoolCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_simppoolStrSimplesMaxCount1) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrSimplesMaxCount1);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_simppoolFloats_eu_151678) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolFloats_eu_151678);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_simppoolStrPthisMPactivetail) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPthisMPactivetail);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_simppoolStrPthisMPfreehead) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPthisMPfreehead);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_simppoolStrCdynamicsimpleIsallocatedPdyn) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrCdynamicsimpleIsallocatedPdyn);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_simppoolStrPdyn) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPdyn);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_simppoolStrCdynamicsimpleIsallocatedPdyn2) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrCdynamicsimpleIsallocatedPdyn2);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_simppoolFloats_eu_1516FC) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolFloats_eu_1516FC);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolChecks .rdata.g_simplePoolChecks);
     }
     .debug_symbols_and_assets_earlier_146630.bss ADDR(.debug_symbols_and_assets_earlier_146630) + SIZEOF(.debug_symbols_and_assets_earlier_146630) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91583,16 +91557,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14674C 0x0045874C (INFO) : AT(0x14674C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_simppoolFloats_eu_15174C) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.data.g_simppoolFloats_eu_15174C);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_simppoolStr_eu_151784) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.data.g_simppoolStr_eu_151784);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolConstants .rdata.g_simplePoolConstants);
     }
     .debug_symbols_and_assets_earlier_14674C.bss ADDR(.debug_symbols_and_assets_earlier_14674C) + SIZEOF(.debug_symbols_and_assets_earlier_14674C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96225,65 +96194,51 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14CF70 0x00453F70 (INFO) : AT(0x14CF70) SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14cf70.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_skyLayerLimitText .rdata.g_skyLayerLimitText);
     }
     .debug_symbols_earlier_14CF70.bss ADDR(.debug_symbols_earlier_14CF70) + SIZEOF(.debug_symbols_earlier_14CF70) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14cf70.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14CF90 0x00453F90 (INFO) : AT(0x14CF90) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_animpoolStrPathAnimpoolCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.data.g_animpoolStrPathAnimpoolCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_animpoolStrPdynanimAhIhMTypeI) ? ALIGN(8) : .;
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.data.g_animpoolStrPdynanimAhIhMTypeI);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_animpoolStrPdynanimMDwflagsAnimInstanceDynamic) ? ALIGN(8) : .;
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.data.g_animpoolStrPdynanimMDwflagsAnimInstanceDynamic);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_animpoolStrAnimObjectIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.data.g_animpoolStrAnimObjectIndex);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_animpoolStrAnimObjectInfo) ? ALIGN(8) : .;
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.data.g_animpoolStrAnimObjectInfo);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_dynamicAnimationChecks .rdata.g_dynamicAnimationChecks);
     }
     .debug_symbols_earlier_14CF90.bss ADDR(.debug_symbols_earlier_14CF90) + SIZEOF(.debug_symbols_earlier_14CF90) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14cf90.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D040 0x00454040 (INFO) : AT(0x14D040) SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/stringpi_eu_14d040.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_animationInstanceLabel .rdata.g_animationInstanceLabel);
     }
     .debug_symbols_earlier_14D040.bss ADDR(.debug_symbols_earlier_14D040) + SIZEOF(.debug_symbols_earlier_14D040) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/stringpi_eu_14d040.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D044 0x00454044 (INFO) : AT(0x14D044) SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14d044.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_animationTypeCheck .rdata.g_animationTypeCheck);
     }
     .debug_symbols_earlier_14D044.bss ADDR(.debug_symbols_earlier_14D044) + SIZEOF(.debug_symbols_earlier_14D044) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14d044.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D068 0x00454068 (INFO) : AT(0x14D068) SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14d068.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_animationFlagCheck .rdata.g_animationFlagCheck);
     }
     .debug_symbols_earlier_14D068.bss ADDR(.debug_symbols_earlier_14D068) + SIZEOF(.debug_symbols_earlier_14D068) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Animpool/animpool_eu_14d068.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101547,72 +101502,41 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151608 0x00458608 (INFO) : AT(0x151608) SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_151608.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolDestinationCheck .rdata.g_simplePoolDestinationCheck);
     }
     .debug_symbols_earlier_151608.bss ADDR(.debug_symbols_earlier_151608) + SIZEOF(.debug_symbols_earlier_151608) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_151608.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151630 0x00458630 (INFO) : AT(0x151630) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_simppoolStrPathSimppoolCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPathSimppoolCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_simppoolStrSimplesMaxCount1) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrSimplesMaxCount1);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_simppoolFloats_eu_151678) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolFloats_eu_151678);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_simppoolStrPthisMPactivetail) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPthisMPactivetail);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_simppoolStrPthisMPfreehead) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPthisMPfreehead);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_simppoolStrCdynamicsimpleIsallocatedPdyn) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrCdynamicsimpleIsallocatedPdyn);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_simppoolStrPdyn) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrPdyn);
-        . = MAX(., 0xA8);
-        . = DEFINED(__align8_g_simppoolStrCdynamicsimpleIsallocatedPdyn2) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolStrCdynamicsimpleIsallocatedPdyn2);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_simppoolFloats_eu_1516FC) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.data.g_simppoolFloats_eu_1516FC);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolChecks .rdata.g_simplePoolChecks);
     }
     .debug_symbols_earlier_151630.bss ADDR(.debug_symbols_earlier_151630) + SIZEOF(.debug_symbols_earlier_151630) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_151630.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151748 0x00458748 (INFO) : AT(0x151748) SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/stringpartpic_eu_151748.c.o(.data);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolTextFragment .rdata.g_simplePoolTextFragment);
     }
     .debug_symbols_earlier_151748.bss ADDR(.debug_symbols_earlier_151748) + SIZEOF(.debug_symbols_earlier_151748) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/stringpartpic_eu_151748.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15174C 0x0045874C (INFO) : AT(0x15174C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_simppoolFloats_eu_15174C) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.data.g_simppoolFloats_eu_15174C);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_simppoolStr_eu_151784) ? ALIGN(8) : .;
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.data.g_simppoolStr_eu_151784);
+        Source/Engine/Instance/object_pool_literals.c.o(.rodata.g_simplePoolConstants .rdata.g_simplePoolConstants);
     }
     .debug_symbols_earlier_15174C.bss ADDR(.debug_symbols_earlier_15174C) + SIZEOF(.debug_symbols_earlier_15174C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Simppool/simppool_eu_15174c.c.o(.bss .sbss COMMON);
+        Source/Engine/Instance/object_pool_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
