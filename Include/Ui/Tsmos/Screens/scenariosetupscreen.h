@@ -60,7 +60,7 @@ extern s32 ScenarioSetup_ReturnSetupEventZero(void);
 extern void ScenarioSetup_ClearFlagBits(void);
 extern s32 ScenarioSetup_CloseSetupScreen(void);
 extern s32 ScenarioSetup_ReturnSetupEventZeroAlt(void);
-extern s32 ScenarioSetup_BeginSetupConfirmation(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayload, s32 eventValue);
 extern s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void *eventPayload, s32 event);
 extern s32 ScenarioSetup_SelectNextSetupItem(void *element, void *eventId, void *eventPayload, s32 event);
 extern s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, void *eventPayload, s32 event);

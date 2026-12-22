@@ -186,7 +186,7 @@ No docblock yet.
 ### Combine_DrawTextureRectangleChunks
 
 ```c
-void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, f32 v0, f32 u1, f32 v1);
+void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 startU, f32 startV, f32 endU, f32 endV);
 ```
 
 Draws the bound image as a screen rectangle in horizontal strips, loading each strip into texture memory with G_LOADBLOCK before its texture rectangle command.
@@ -197,10 +197,10 @@ Parameters:
 - `y0`: the top edge in screen pixels
 - `x1`: the right edge in screen pixels
 - `y1`: the bottom edge in screen pixels
-- `u0`: the left texture coordinate as a fraction of the image width
-- `v0`: the top texture coordinate as a fraction of the image height
-- `u1`: the right texture coordinate as a fraction of the image width
-- `v1`: the bottom texture coordinate as a fraction of the image height
+- `startU`: the left texture coordinate as a fraction of the image width
+- `startV`: the top texture coordinate as a fraction of the image height
+- `endU`: the right texture coordinate as a fraction of the image width
+- `endV`: the bottom texture coordinate as a fraction of the image height
 
 Note: Each strip loads at most 2047 as its texel count, the largest value of the 11 bit field. When g_combineImageRequiresChunks is zero the dxt value is computed from the stride in 64 bit words, and when it is set the dxt value is zero, so no odd row swap happens for the strips.
 Note: The function returns without drawing when the image has no width or height or when x0 equals x1 or y0 equals y1.

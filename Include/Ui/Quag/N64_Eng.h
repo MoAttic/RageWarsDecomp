@@ -15,7 +15,7 @@ extern u32 g_numericWidgetClipLeft;
 extern u32 g_numericWidgetClipTop;
 extern u32 g_numericWidgetClipRight;
 extern u32 g_numericWidgetClipBottom;
-extern void N64Eng_SetClipBounds(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3);
+extern void N64Eng_SetClipBounds(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 /* Elapsed game time in seconds; callers must preserve the floating return ABI. */
 extern f64 N64Eng_GetTimeSeconds(void);
 

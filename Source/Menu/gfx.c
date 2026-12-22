@@ -139,7 +139,7 @@ void Rect_SetPackedColor(u32 color) {
     gDPSetPrimColor(gfx, 0, 0, color >> 16, (color & 0xFF00) >> 8, color, color >> 24);
 }
 
-void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 u0, f32 v0, f32 u1, f32 v1) {
+void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 startU, f32 startV, f32 endU, f32 endV) {
     f32 scaleU;
     f32 scaleV;
     s32 dsdx;
@@ -151,11 +151,11 @@ void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 u0, f32 
         return;
     }
     scaleU = g_combineBoundImage->width << 10;
-    dsdx = (s32)((u1 - u0) * scaleU) / (right - left + 1);
+    dsdx = (s32)((endU - startU) * scaleU) / (right - left + 1);
     scaleV = g_combineBoundImage->height << 10;
-    dtdy = (s32)((v1 - v0) * scaleV) / (bottom - top + 1);
-    startS = u0 * scaleU;
-    startT = v0 * scaleV;
+    dtdy = (s32)((endV - startV) * scaleV) / (bottom - top + 1);
+    startS = startU * scaleU;
+    startT = startV * scaleV;
     gSPTextureRectangle(g_displayListCursor++, left * 4, top * 4, (right + 1) * 4, (bottom + 1) * 4, 0, startS >> 5, startT >> 5, dsdx, dtdy);
 }
 

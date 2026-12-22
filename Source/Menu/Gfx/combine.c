@@ -584,16 +584,16 @@ void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width,
  * @param y0 the top edge in screen pixels
  * @param x1 the right edge in screen pixels
  * @param y1 the bottom edge in screen pixels
- * @param u0 the left texture coordinate as a fraction of the image width
- * @param v0 the top texture coordinate as a fraction of the image height
- * @param u1 the right texture coordinate as a fraction of the image width
- * @param v1 the bottom texture coordinate as a fraction of the image height
+ * @param startU the left texture coordinate as a fraction of the image width
+ * @param startV the top texture coordinate as a fraction of the image height
+ * @param endU the right texture coordinate as a fraction of the image width
+ * @param endV the bottom texture coordinate as a fraction of the image height
  * @note Each strip loads at most 2047 as its texel count, the largest value of the 11 bit field. When
  * g_combineImageRequiresChunks is zero the dxt value is computed from the stride in 64 bit words, and when it is set
  * the dxt value is zero, so no odd row swap happens for the strips.
  * @note The function returns without drawing when the image has no width or height or when x0 equals x1 or y0 equals y1.
  */
-void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, f32 v0, f32 u1, f32 v1) {
+void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 startU, f32 startV, f32 endU, f32 endV) {
     s32 scale;
     s32 dsdx;
     s32 dtdy;
@@ -634,9 +634,9 @@ void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, 
     }
     w = g_combineBoundImage->width;
     dx = x1 - x0 + 1;
-    dsdx = (s32)((u1 - u0) * (f32)w * g_textureRectangleDerivativeScale) / dx;
+    dsdx = (s32)((endU - startU) * (f32)w * g_textureRectangleDerivativeScale) / dx;
     h = g_combineBoundImage->height;
-    fh = (v1 - v0) * (f32)h;
+    fh = (endV - startV) * (f32)h;
     dy = y1 - y0 + 1;
     intH = (s32)fh;
     dtdy = (s32)(fh * g_textureRectangleDerivativeScale) / dy;
@@ -652,7 +652,7 @@ void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, 
     y0 = y0 << 10;
     y1 = y1 << 10;
     x1 = x1 << 10;
-    vOff = (s32)(v0 * (f32)h * g_textureRectangleCoordinateScales[0]);
+    vOff = (s32)(startV * (f32)h * g_textureRectangleCoordinateScales[0]);
     switch (bpp) {
     case 4:
         st4 = (s16)(u16)g_combineBoundImage->stride;
@@ -680,7 +680,7 @@ void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 u0, 
         chunk = g_combineBoundImage->height;
     }
     rows = g_combineBoundImage->height;
-    sStart = (s32)(u0 * (f32)w * g_textureRectangleCoordinateScales[1]);
+    sStart = (s32)(startU * (f32)w * g_textureRectangleCoordinateScales[1]);
     y = 0;
     if (rows >= 0) {
         do {
