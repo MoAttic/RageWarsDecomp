@@ -1,4 +1,4 @@
-#include "../../Include/Libgultra/ai.h"
+#include "../../Include/libgultra.h"
 
 /* Returns whether the audio interface status register at 0xA450000C has its top bit (FIFO full)
    set. */

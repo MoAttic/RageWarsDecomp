@@ -1,4 +1,4 @@
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 
 /* 802BFD80.CPP */
 

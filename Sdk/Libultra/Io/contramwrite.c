@@ -1,7 +1,7 @@
 #include "Common/controller_motor_state.h"
 #include "../../Include/Os/__OSPACKRAMWRITEDATA.H"
 #include "../../Include/os_pif.h"
-#include "../../Include/Libultra/Pfs/pfs_decodechannelstatus.CPP.h"
+#include "../../Include/Libultra.h"
 
 /* 802BD950.CPP */
 /* Writes a 32-byte block to a controller pak address through the PIF RAM, re-reading the reply up to three times until the data CRC matches, and returns 0, 1 for no pak, 4 for a CRC failure or the pak status error (libultra __osContRamWrite). Adapted from __osContRamRead with the read command 2 changed to the write command 3 packed by __osPackRamWriteData, a guard returning 0 for label-area addresses below 7 unless forced, the CRC taken over the caller's buffer with no copy back, and the DMA results assigned to the result as libultra does. */

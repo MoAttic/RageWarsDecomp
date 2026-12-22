@@ -3,8 +3,7 @@
 #include "../../Include/Pfs/PFS_READWRITEINODE.H"
 #include "../../Include/Pfs/__OSCHECKID.H"
 #include "../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
-#include "../../Include/Libultra/Io/contramread.h"
-#include "../../Include/Libultra/Io/contramwrite.h"
+#include "../../Include/Libultra.h"
 
 /* ospfsallocatefile.CPP */
 /* osPfsAllocateFile, drafted from ultralib src/io/pfsallocatefile.c (2.0I branch): create a

@@ -1,5 +1,5 @@
 #include "Common/__osdispatchthread.h"
-#include "../../Include/Libultra/Os/thread.h"
+#include "../../Include/Libultra.h"
 
 extern OsThreadQueueNode *__osActiveQueue;
 extern void *__osRunningThread;

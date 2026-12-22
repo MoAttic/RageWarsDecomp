@@ -1,9 +1,8 @@
 #include "../../Include/LibgultraInferred/cseq.H"
 #include "../../Include/Libgultra/__INITCHANSTATE.H"
-#include "../../Include/Libgultra/seqplayer.h"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/libgultra.h"
+#include "../../Include/Libultra.h"
 #include "../../Include/al_globals.h"
-#include "../../Include/Libultra/Audio/seqplayer.h"
 
 extern s16 __vsVol(ALVoiceState *, ALSeqPlayer *);
 

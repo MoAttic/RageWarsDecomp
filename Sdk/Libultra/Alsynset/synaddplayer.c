@@ -1,6 +1,6 @@
 #include "Common/audio_voice_allocation.h"
 #include "../../Include/Libultra/Audio/synthesizer.h"
-#include "../../Include/Libultra/Audio/synallocvoice.h"
+#include "../../Include/Libultra.h"
 
 
 /* alSynAllocVoice, drafted from ultralib src/audio/synallocvoice.c: initialises a virtual voice from

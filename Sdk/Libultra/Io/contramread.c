@@ -1,7 +1,7 @@
 #include "Common/controller_motor_state.h"
 #include "../../Include/Os/__OSPACKRAMREADDATA.H"
 #include "../../Include/os_pif.h"
-#include "../../Include/Libultra/Pfs/pfs_decodechannelstatus.CPP.h"
+#include "../../Include/Libultra.h"
 
 /* 802B83EC.CPP */
 

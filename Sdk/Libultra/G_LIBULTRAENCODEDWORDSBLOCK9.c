@@ -1,4 +1,4 @@
-#include "../Include/Libultra/TURRET_ACTIVATE_CALLBACK_ADDRESS.h"
+#include "../Include/Libultra.h"
 
 #if defined(VERSION_US_REV1)
 /* ROM-grounded data: rodata/unresolved/800CD3C0_unclaimed_CDFEC_unclaimed_CE000_unclaimed_CE00C */

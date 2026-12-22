@@ -1,6 +1,6 @@
 #include "../../Include/Libgultra/_DIVS32BYF32.H"
 #include "../../Include/EXTERNS.H"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 
 /* sndplayer.c */
 extern int _sndpVoiceHandler_Address(void *soundPlayer);

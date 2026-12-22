@@ -1,6 +1,6 @@
 #include "Common/runtime_declarations.h"
 #include "Gamecore/externs.h"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 
 /* epirawread.c */
 extern OSPiHandle *g_peripheralDomainHandles[];

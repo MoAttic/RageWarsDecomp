@@ -1,7 +1,6 @@
 #include <os_pif.h>
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
-#include "../../../Include/Libultra/Io/contramread.h"
-#include "../../../Include/Libultra/Io/contramwrite.h"
+#include "../../../Include/Libultra.h"
 
 /* osMotorInit, drafted from ultralib src/io/motor.c (the branch before 2.0J) with its static
    _MakeMotorData, which this library inlines: _MotorStartData, _motorstartbuf, _MotorStopData and _motorstopbuf are

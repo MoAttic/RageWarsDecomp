@@ -2,7 +2,7 @@
 #include "../../Include/Pfs/PFS_READWRITEINODE.H"
 #include "../../Include/Pfs/__OSCHECKID.H"
 #include "../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
-#include "../../Include/Libultra/Io/contramread.h"
+#include "../../Include/Libultra.h"
 
 /* osPfsFileState, drafted from ultralib src/io/pfsfilestate.c (2.0I branch): read a controller pak
    file's directory entry, count the pages of its chain across banks, and report its size, codes and

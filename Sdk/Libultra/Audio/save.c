@@ -1,6 +1,6 @@
 #include "Common/alsequenceplayer.h"
 #include "../../Include/Libultra/Audio/save.H"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 #include "Common/alauxbus_s.h"
 
 /* ALSAVEPULL.CPP */

@@ -43,5 +43,13 @@ extern int __osDpDeviceBusy(void);
 
 extern s32 g_serialDmaAssertText;
 extern const char s_sirawdmaText[14];
+#include "types.h"
+#include "Common/cartridgereadworker.h"
+extern s32 __osAiDeviceBusy(void);
+struct ListLink;
+#include <Pr/libaudio.h>
+extern void Seqplayer_ReleaseSequenceVoice(ALSeqPlayer *voicePool, void *voice);
+#include <platform_sdk.h>
+extern int __osSpDeviceBusy(void);
 
 #endif

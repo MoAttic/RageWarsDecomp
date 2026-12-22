@@ -1,6 +1,5 @@
 #include "../../Include/libgultra.h"
-#include "../../Include/Libultra/Io/si.h"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 #include "Data/Ovl1C/navigation_callback_address.h"
 
 extern void osWritebackDCache(void *addr, s32 size);

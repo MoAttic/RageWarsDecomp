@@ -2,8 +2,7 @@
 #include "../../Include/Pfs/PFS_READWRITEINODE.H"
 #include "../../Include/Pfs/__OSCHECKID.H"
 #include "../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
-#include "../../Include/Libultra/Io/contramread.h"
-#include "../../Include/Libultra/Io/contramwrite.h"
+#include "../../Include/Libultra.h"
 
 /* pfs_readwritefile.CPP */
 /* Reads or writes Controller Pak file blocks while validating and following its inode chain, based on the 2.0I public reference. */

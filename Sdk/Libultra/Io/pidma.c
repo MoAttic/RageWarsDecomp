@@ -1,5 +1,5 @@
 #include "Common/runtime_declarations.h"
-#include "../../Include/Libultra/Io/pigetcmdq.h"
+#include "../../Include/Libultra.h"
 
 typedef struct Queue Queue;
 

@@ -1,4 +1,4 @@
-#include "../Include/Libultra/ACTION_CLEARBREAKABLESTATE_ADDRESS.h"
+#include "../Include/Libultra.h"
 
 #if defined(VERSION_US_REV1)
 /* ROM-grounded data: src/rw_actor_state_entry_CE0E4_us_rev1.c */

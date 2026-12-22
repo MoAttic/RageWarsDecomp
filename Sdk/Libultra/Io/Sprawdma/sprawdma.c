@@ -1,7 +1,7 @@
 #include "Common/runtime_declarations.h"
 #include "Common/alfxparam.h"
-#include "../../../Include/Libgultra/sp.h"
-#include "../../../Include/Libultra/Debug/assert.h"
+#include "../../../Include/libgultra.h"
+#include "../../../Include/Libultra.h"
 
 /* sprawdma_text.c */
 #if defined(VERSION_US)

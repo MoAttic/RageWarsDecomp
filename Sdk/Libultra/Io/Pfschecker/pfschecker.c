@@ -5,10 +5,7 @@
 #include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
 #include "../../../Include/Libultra/Pfs/PFS_COUNTPAGEREFERENCES.H"
 #include "../../../Include/Libultra/Pfs/PFS.H"
-#include "../../../Include/Libultra/Pfs/ospfschecker.h"
-#include "../../../Include/Libultra/Io/contramread.h"
-#include "../../../Include/Libultra/Io/contramwrite.h"
-#include "../../../Include/Libultra/Pfs/pfs_decodechannelstatus.CPP.h"
+#include "../../../Include/Libultra.h"
 
 /* ospfschecker.CPP */
 /* osPfsInitPak, drafted from ultralib src/io/pfsinitpak.c (2.0I branch): confirm a controller pak is

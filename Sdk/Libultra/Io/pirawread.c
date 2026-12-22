@@ -1,6 +1,6 @@
 #include "Common/runtime_declarations.h"
 #include "Common/alfxparam.h"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 
 /* pirawread.c */
 s32 osPiRawReadIo(s32 deviceOffset, s32 *outputWord) {

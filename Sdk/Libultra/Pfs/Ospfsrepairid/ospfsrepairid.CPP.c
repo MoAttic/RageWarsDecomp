@@ -1,7 +1,7 @@
 #include "../../../Include/Pfs/__OSCHECKID.H"
 #include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
 #include "../../../Include/Libultra/Pfs/PFS.H"
-#include "../../../Include/Libultra/Io/contramread.h"
+#include "../../../Include/Libultra.h"
 
 /* ospfsrepairid.CPP */
 /* 80447BB0_15.CPP */

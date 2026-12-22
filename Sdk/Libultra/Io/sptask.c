@@ -1,7 +1,7 @@
 #include "../../Include/LIBC.H"
 #include "Common/runtime_declarations.h"
 #include <Pr/os_internal_rsp.h>
-#include "../../Include/Libgultra/sp.h"
+#include "../../Include/libgultra.h"
 
 /* _VirtualToPhysicalTask, drafted from ultralib src/io/sptask.c; this library's bcopy is the
    destination-first copy Libc_CopyBytes. */

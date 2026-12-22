@@ -1,7 +1,6 @@
 #include "Common/player_pool_and_inode_cache_views.h"
 #include "../../../Include/Pfs/PFS_SELECTACTIVEBANK.H"
-#include "../../../Include/Libultra/Io/contramread.h"
-#include "../../../Include/Libultra/Io/contramwrite.h"
+#include "../../../Include/Libultra.h"
 
 /* PFS.CPP */
 /* 80447BB0_17.CPP */

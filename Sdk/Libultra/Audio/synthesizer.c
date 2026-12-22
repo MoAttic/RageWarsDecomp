@@ -2,7 +2,7 @@
 #include "../../Include/Libultra/Audio/synthesizer.h"
 #include "../../Include/LibgultraInferred/__NEXTSAMPLETIME.H"
 #include "../../Include/al_globals.h"
-#include "../../Include/Libultra/Debug/assert.h"
+#include "../../Include/Libultra.h"
 #include "Reverb/reverb.c.h"
 #include "Synthesizer/synthesizer_data.h"
 #include "../../Include/Libultra/Audio/auxbus.h"

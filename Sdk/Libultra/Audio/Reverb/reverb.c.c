@@ -3,7 +3,7 @@
 #include "../../../Include/Libultra/Audio/reverb.H"
 #include "Common/alauxbus_s.h"
 #include "Common/alsequenceplayer.h"
-#include "../../../Include/Libultra/Debug/assert.h"
+#include "../../../Include/Libultra.h"
 
 /* reverb_Reverb.CPP */
 
