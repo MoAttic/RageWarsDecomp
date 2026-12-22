@@ -10,9 +10,10 @@
 
 #if defined(VERSION_DE)
 
-/* Highlights the name slot Player_GetPlayerIndexDe finds for the menu (display flags 0x1800000 on its model part,
-   cleared on the other three), resets that spinner's timer and copies the slot's name (trailing blanks
-   dropped, none when it starts like the default name) into the spinner; value and max = its length. */
+/**
+ * Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
+ * @param menu Name spinner menu whose model parts and entry state are updated.
+ */
 void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
     s32 index;
     s32 trailing;
@@ -92,9 +93,10 @@ void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #endif
-/* Highlights the name slot Player_GetPlayerIndexDe finds for the menu (display flags 0x1800000 on its model part,
-   cleared on the other three), resets that spinner's timer and copies the slot's name (trailing blanks
-   dropped, none when it starts like the default name) into the spinner; value and max = its length. */
+/**
+ * Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
+ * @param menu Name spinner menu whose model parts and entry state are updated.
+ */
 void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
     s32 index;
     s32 trailing;
@@ -176,6 +178,12 @@ void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 /* Steps a menu spinner for the entry Player_GetPlayerIndexDe finds in g_playerViewRenderContext: advances its repeat timer by g_frameElapsedTime, wrapping at g_multiplayerNameEntryTimingLimits, and while the menu is active (state 1) decrements its value above zero when Control_IsLeftPressed reports the decrease input, or else increments it below its maximum when Control_IsRightPressed reports the increase input, restarting the timer on a change. Returns zero. */
 
+/**
+ * Advances the name cursor blink timer and moves the cursor left or right while the menu is active.
+ * @param owner Menu owner, unused.
+ * @param menu Name spinner menu with the input and player id.
+ * @return Always 0.
+ */
 s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
     s32 i;
     f32 t;
@@ -201,6 +209,12 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
 }
 #endif
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
+/**
+ * Advances the name cursor blink timer and moves the cursor left or right while the menu is active.
+ * @param owner Menu owner, unused.
+ * @param menu Name spinner menu with the input and player id.
+ * @return Always 0.
+ */
 s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
     s32 i;
     f32 t;
@@ -226,7 +240,12 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
 }
 #endif
 
-/* Append one selected character to an eight-character entry buffer. */
+/**
+ * Appends the selected character to the player's eight character name entry.
+ * @param textEntry Text entry buffer holding the selected character.
+ * @param menuRules Menu rules whose locked field identifies the player.
+ * @return Always 0.
+ */
 s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRules) {
  s32 value; s32 count; s32 index=Player_GetPlayerIndex(&g_playerViewRenderContext,menuRules->locked);
  g_multiplayerNameEntryStates[index].timer=0;
@@ -247,9 +266,13 @@ s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRul
  return 0;
 }
 
-/* Compares two strings byte by byte and returns whether the last pair compared is equal. It stops
-   at the first difference or terminator, and keeps going only while the count, decremented once
-   per byte, is exactly zero, so a count of one compares a single byte. */
+/**
+ * Compares two byte strings and reports whether the last pair compared is equal, stopping at a difference, a terminator or a nonzero count.
+ * @param a First byte string.
+ * @param b Second byte string.
+ * @param count Number of bytes to compare, where the loop continues only while the decremented count is zero.
+ * @return 1 when the last pair compared is equal, otherwise 0.
+ */
 s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
     u8 c;
     u8 d;
@@ -265,6 +288,13 @@ s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
 /* Draws a menu spinner: during the first half of its blink period (the timer of its g_multiplayerNameEntryStates entry up to the float after g_multiplayerNameEntryTimingLimits) it fills a two-pixel white bar under the digit its value selects, placed from the item's x at 0x14 by the character width Menu_GetWidgetStyle_EncodedDrawtextentrycursor reports scaled to the screen, with the style's alpha at 0x30 and 0x34, through OnScreen_SetupFillMode and OnScreen_DrawBevelBox; then draws the item through Menu_DrawLocalizedMenuItemText. */
 
 
+/**
+ * Draws the blinking name cursor bar under the selected character, then draws the item text.
+ * @param menu Menu that owns the item.
+ * @param item Localized text item being drawn.
+ * @param third Third argument passed on to the item text draw.
+ * @param style Draw style with the player id, alpha and fade.
+ */
 void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *third, StyleMultiDrawNameCursor *style) {
     s32 i;
     f32 width;
@@ -290,7 +320,12 @@ void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *thi
 
 /* Copies a player label with spaces for empty characters and refreshes the entry. */
 
-/* Returns 1 when any of the words at 0x28, 0x1C or 0x20 of g_gameSettings.counters is nonzero, else 0. */
+/**
+ * Deletes the last character of the player's name entry and resets its cursor timer.
+ * @param owner Menu owner, unused.
+ * @param menuEntry Name edit context identifying the player.
+ * @return Always 0.
+ */
 s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry) {
     s32 i;
     s32 count;
@@ -307,6 +342,13 @@ s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry) {
     return 0;
 }
 
+/**
+ * Copies the saved name into the player's settings with blanks for empty characters, restores the default name when empty, and creates the menu.
+ * @param first First argument passed to Menu_TryCreateMenu.
+ * @param second Name edit context holding the player.
+ * @param third Third argument passed to Menu_TryCreateMenu.
+ * @return Always 1.
+ */
 s32 Setup_CommitPlayerName(s32 first, NameEditMenuContext *second, s32 third) {
     s32 playerIndexResult;
     s32 characterIndex;
@@ -348,6 +390,10 @@ Items_SetDefaultPlayerName
     return 1;
 }
 
+/**
+ * Reports whether the game counters show a match in progress.
+ * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ */
 s32 Setup_HasActiveGameCounters(void) {
     CGameStatus *s = &g_gameSettings.counters;
     s32 ret;

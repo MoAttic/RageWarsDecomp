@@ -1,7 +1,11 @@
 #include "Multi/initial.h"
 #include "../../Sdk/Include/Audio/sprintf.H"
 
-/* Read the descriptor's runtime value type and format the scaled value. */
+/**
+ * Reads the variable's value by its runtime type, scales it and formats it with the optional name.
+ * @param widget Debug widget whose field supplies the getter, type, scale and name.
+ * @return The shared label buffer holding the formatted text.
+ */
 char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
     Shared_DebugField *field = widget->field;
     void *value = field->get();
@@ -28,6 +32,12 @@ char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
     return g_debugVariableLabelBuffer;
 }
 
+/**
+ * Steps the variable by its step on left or right input, clamps it to its range and stores it back by type.
+ * @param widget Menu variable view holding the variable descriptor.
+ * @param menuInput Menu input whose buttons select the direction.
+ * @return Always 0.
+ */
 s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInput *menuInput) {
     void *writeValue;
     void *readValue;

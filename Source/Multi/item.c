@@ -3,7 +3,13 @@
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 
-/* Reports whether the player holds the item: type 4350 indices 0-2 against count64D, 3-5 against count64E, type 4500 by its flag. */
+/**
+ * Reports whether the player holds the item, checking type 4350 indices 0-2 against count64D, 3-5 against count64E and type 4500 by its flag.
+ * @param player Player inventory view with the item counts and flags.
+ * @param type Item type, 4350 or 4500.
+ * @param index Item index within the type.
+ * @return 1 when the player holds the item, otherwise 0.
+ */
 static inline s32 Multi_HasItemSlot(struct PlayerItemInventoryView *player, s32 type, s32 index) {
     switch (type) {
     case 4350:
@@ -22,6 +28,13 @@ static inline s32 Multi_HasItemSlot(struct PlayerItemInventoryView *player, s32 
     return 0;
 }
 
+/**
+ * Draws an item sprite in the player item list, full white when the player holds it and dimmed when not.
+ * @param item Item view carrying the definition and the sprite resource.
+ * @param box Option box giving the sprite position and scale.
+ * @param direction Draw direction, unused.
+ * @param context Holder with the player and the fade and alpha scales.
+ */
 void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context) {
     struct ItemDef *def = item->def;
     s32 type = def->type;
@@ -60,13 +73,20 @@ void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *it
     OnScreen_DrawSpriteResource(item->resource, 0, box->left, box->top, box->scaleX, box->scaleY, 1);
 }
 
-/* Empty item hook. */
+/**
+ * Does nothing, an empty item hook.
+ */
 void Multi_EmptyItemHook(void) {
 }
 
 /* Reports whether an item is available to the player: for item type 0x10FE its index 0-2 must be below the player's count at 0x64D and 3-5 (less three) below the count at 0x64E, and for type 0x1194 the player's flag byte at 0x644 for the index must be set; any other type or index gives zero. */
 
-/* Reports whether an item is available to the player: indices 0-2 and 3-5 of type 0x10FE are checked against the player's two counts, type 0x1194 against its flag table. */
+/**
+ * Reports whether an item is available to the player: type 4350 indices 0-5 against the player's two counts, type 4500 against its flag table.
+ * @param item Item view carrying the definition to test.
+ * @param holder Holder with the player whose inventory is read.
+ * @return 1 when the item is available, otherwise 0.
+ */
 s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, struct HolderMultiIsPlayerItemAvailable *holder) {
     struct ItemDef *def = item->def;
     s32 type = def->type;
@@ -100,7 +120,13 @@ s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, st
     return result;
 }
 
-/* Calls SoundElement_DisableMusicGainOverride and then returns what Menu_TryCreateMenu gives for the same three arguments. */
+/**
+ * Clears the music gain override and then creates the menu.
+ * @param first First argument passed to Menu_TryCreateMenu.
+ * @param second Second argument passed to Menu_TryCreateMenu.
+ * @param third Third argument passed to Menu_TryCreateMenu.
+ * @return The result of Menu_TryCreateMenu.
+ */
 s32 Multi_CreateMenuWithDefaultMusicGain(void *first, void *second, void *third) {
     SoundElement_DisableMusicGainOverride();
     return Menu_TryCreateMenu(first, second, third);
