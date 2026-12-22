@@ -12488,7 +12488,7 @@ segments = [
   { name = "game_data", rom = 0xcdeec, vram = 0x800cd2ec },
   { name = "graphu64_getcachedsurfacenormal", rom = 0xcdef0, vram = 0x800cd2f0 },
   { name = "game_data", rom = 0xce1c4, vram = 0x800cd5c4 },
-  { name = "fx_draw_bounded_particle_quads_halfwords", rom = 0xce700, vram = 0x800cdb00 },
+  { name = "particle_quad_render_setup", rom = 0xce700, vram = 0x800cdb00 },
   { name = "game_data", rom = 0xce760, vram = 0x800cdb60 },
   { name = "gamecore_writeperipheralhandleword_record", rom = 0xd3c30, vram = 0x800d3030 },
   { name = "game_data", rom = 0xd4b20, vram = 0x800d3f20 },

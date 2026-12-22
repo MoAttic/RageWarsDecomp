@@ -4901,12 +4901,12 @@ segments:
       - [0xCE53C, data, game_data/g_frontendMenuModelFlag]
       - [0xCE544, data, game_data/g_ribbonBlendResources]
       - [0xCE6E0, data, game_data/g_ribbonBlendResourceTable]
-  - name: fx_draw_bounded_particle_quads_halfwords
+  - name: particle_quad_render_setup
     type: code
     start: 0xCE700
     vram: 0x800CDB00
     subsegments:
-      - [0xCE700, data, fx_draw_bounded_particle_quads_halfwords/g_fxDrawBoundedParticleQuadsHalfwords]
+      - [0xCE700, data, particle_quad_render_setup/g_particleQuadRenderSetup]
   - name: game_data_CE760
     type: code
     start: 0xCE760

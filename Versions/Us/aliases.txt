@@ -1749,7 +1749,6 @@ g_emacText = 0x800CD5F4;
 g_trackedActorScaleTriple = 0x800CD64C;
 g_smackFormatTable = 0x800CD7B0;
 g_engDispatchNumericWidgetEventWords = 0x800CD8C0;
-g_fxDrawBoundedParticleQuadsHalfwords = 0x800CDB00;
 g_fxDrawRedParticleQuadHalfwords = 0x800CDBB8;
 s_sexySteveText = 0x800CDC20;
 s_SkyPostscaledscreenmessageFREEZEKLMOFormatText = 0x800CDE2C;

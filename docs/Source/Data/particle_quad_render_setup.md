@@ -8,18 +8,18 @@ Source: `Source/Data/particle_quad_render_setup.c`
 
 ## Data
 
-### struct FillFade
-
-```c
-struct FillFade
-```
-
-No docblock yet.
-
 ### struct ParticleQuadRenderSetup
 
 ```c
 struct ParticleQuadRenderSetup
+```
+
+No docblock yet.
+
+### struct FillFade
+
+```c
+struct FillFade
 ```
 
 No docblock yet.
@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: none
+- Uses: [effectcontribution](../../Include/Common/effectcontribution.md)
 - Used By: none
 - Related Blobs: none

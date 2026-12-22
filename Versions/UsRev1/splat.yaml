@@ -5127,7 +5127,7 @@ segments:
       - [0xD38A0, data, tsmos_setmodeoneflag/g_TsmosUpdatefrontend]
       - [0xD38A8, data, tsmos_setmodeoneflag/k_commonFragment]
       - [0xD3A40, data, tsmos_setmodeoneflag/g_ribbonBlendResourceTable]
-      - [0xD3A60, data, tsmos_setmodeoneflag/g_FxDrawboundedparticlequadsBlock]
+      - [0xD3A60, data, tsmos_setmodeoneflag/g_particleQuadRenderSetup]
       - [0xD3AC0, data, tsmos_setmodeoneflag/g_FxDrawboundedparticlequads]
       - [0xD3B18, data, tsmos_setmodeoneflag/g_fxDrawredparticlequadDataConstant]
       - [0xD3B78, data, tsmos_setmodeoneflag/g_evementSexysteveText]

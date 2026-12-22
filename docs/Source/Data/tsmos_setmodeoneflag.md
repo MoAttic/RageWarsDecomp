@@ -8,14 +8,6 @@ Source: `Source/Data/tsmos_setmodeoneflag.c`
 
 ## Data
 
-### struct PickupLifeDefinition
-
-```c
-struct PickupLifeDefinition
-```
-
-No docblock yet.
-
 ### struct ImpactMarkFrameSlot
 
 ```c

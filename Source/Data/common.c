@@ -50,13 +50,7 @@ void * g_titleButtonScreen = 0;
 #endif
 
 /* FX_DRAWBOUNDEDPARTICLEQUADS_DATA.CPP */
-#if defined(VERSION_US)
-extern unsigned short g_fxDrawBoundedParticleQuadsHalfwords[48];
-#endif
-
 #if defined(VERSION_US_REV1)
-extern Gfx g_FxDrawboundedparticlequadsBlock[12];
-
 extern Gfx g_FxDrawboundedparticlequads[11];
 #endif
 

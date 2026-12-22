@@ -1,59 +1,5 @@
 #if defined(VERSION_US_REV1)
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "Common/effectcontribution.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#if defined(VERSION_US_REV1)
-struct PickupLifeDefinition {
-    unsigned int labelSlot;
-    unsigned short id;
-    unsigned short sharedFlag;
-    unsigned short reserved8[2];
-    unsigned short lifePoints;
-    unsigned short reserved14;
-    unsigned int applyEntry;
-};
-#endif
-
-Gfx g_FxDrawboundedparticlequadsBlock[12] = {
-    gsSPSetOtherMode(G_SETOTHERMODE_H, 14, 2, 0x00000000),
-    gsSPTexture(0x8000, 0x8000, 0, 0, 1),
-    gsSPGeometryMode(0x060400, 0x00000000),
-    gsSPGeometryMode(0x000000, 0x00210004),
-    gsDPSetCombineLERP(0, 0, 0, 0, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED),
-    gsSPSetOtherMode(G_SETOTHERMODE_L, 3, 29, 0xC8104B50),
-    gsMoveWd(4, 0x0004, 0x00000001),
-    gsMoveWd(4, 0x000C, 0x00000001),
-    gsMoveWd(4, 0x0014, 0x0000FFFF),
-    gsMoveWd(4, 0x001C, 0x0000FFFF),
-    gsSPVertex(g_particleQuadVertices, 4, 0),
-    gsSPEndDisplayList(),
-};
 
 Gfx g_FxDrawboundedparticlequads[11] = {
     gsSPSetOtherMode(G_SETOTHERMODE_H, 14, 2, 0x00000000),

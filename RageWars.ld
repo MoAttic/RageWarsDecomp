@@ -66087,13 +66087,13 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US)
-    .fx_draw_bounded_particle_quads_halfwords 0x800CDB00 : AT(0xCE700) SUBALIGN(1)
+    .particle_quad_render_setup 0x800CDB00 : AT(0xCE700) SUBALIGN(1)
     {
-        Leftover/EarlierBuild/DebugRodata/fx_draw_bounded_particle_quads_halfwords.c.o(.data);
+        Source/Data/particle_quad_render_setup.c.o(.data);
     }
-    .fx_draw_bounded_particle_quads_halfwords.bss (NOLOAD) :
+    .particle_quad_render_setup.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/fx_draw_bounded_particle_quads_halfwords.c.o(.bss .sbss COMMON);
+        Source/Data/particle_quad_render_setup.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -67931,8 +67931,7 @@ SECTIONS
         . = DEFINED(__align8_g_impactMarkFrameSlot) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_impactMarkFrameSlot);
         . = MAX(., 0x1C4);
-        . = DEFINED(__align8_g_FxDrawboundedparticlequadsBlock) ? ALIGN(8) : .;
-        Source/Data/tsmos_setmodeoneflag.c.o(.data.g_FxDrawboundedparticlequadsBlock);
+        Source/Data/particle_quad_render_setup.c.o(.data);
         . = MAX(., 0x224);
         . = DEFINED(__align8_g_FxDrawboundedparticlequads) ? ALIGN(8) : .;
         Source/Data/tsmos_setmodeoneflag.c.o(.data.g_FxDrawboundedparticlequads);

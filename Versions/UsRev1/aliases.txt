@@ -3579,7 +3579,6 @@ g_numericWidgetEventIds_StorageWords = 0x800D2C20;
 g_TsmosSetmodeoneflag = 0x800D2C9C;
 g_TsmosUpdatefrontend = 0x800D2CA0;
 g_FxSpawnimpactmarkEncodedWords = 0x800D2E58;
-g_FxDrawboundedparticlequadsBlock = 0x800D2E60;
 g_fxDrawredparticlequadDataConstant = 0x800D2F18;
 g_evementSexysteveText = 0x800D2F78;
 g_onScreenFontTexture = 0x800D2F90;
