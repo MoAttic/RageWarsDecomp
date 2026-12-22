@@ -328,5 +328,15 @@ const u8 g_fontUpperGRow8[8] = { FONT_UPPER_GROW8 };
 const u8 g_fontUpperHRow12[24] = { FONT_UPPER_HROW12 };
 const u8 g_fontUpperKRow12[20] = { FONT_UPPER_KROW12 };
 const u8 g_fontUpperNRow12[4] = { FONT_UPPER_NROW12 };
+const u8 g_fontUpperORow4[4] = { FONT_UPPER_OROW4 };
+const u8 g_fontUpperORow8[8] = { FONT_UPPER_OROW8 };
+const u8 g_fontUpperPRow12[4] = { FONT_UPPER_PROW12 };
+const u8 g_fontUpperQRow4[4] = { FONT_UPPER_QROW4 };
+const u8 g_fontUpperQRow8[8] = { FONT_UPPER_QROW8 };
+const u8 g_fontUpperRRow12[4] = { FONT_UPPER_RROW12 };
+const u8 g_fontUpperSRow4[4] = { FONT_UPPER_SROW4 };
+const u8 g_fontUpperURow4[4] = { FONT_UPPER_UROW4 };
+const u8 g_fontUpperURow8[8] = { FONT_UPPER_UROW8 };
+const u8 g_fontUpperVRow4[4] = { FONT_UPPER_VROW4 };
 #endif
 #endif
