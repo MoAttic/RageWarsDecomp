@@ -18,9 +18,6 @@ struct MenuPointerEntry {
 typedef signed int ( *MenuChoiceEventHandler)(void *, signed int, signed int, signed int, signed int);
 
 
-struct Shared_Entry;
-typedef struct Shared_Entry Shared_Entry;
-
 struct CheatMenuInputView;
 struct CheatMenuInputView {
     s16 state;
@@ -31,12 +28,12 @@ struct CheatMenuInputView {
 extern int g_persistedOptionUnlockFlags[];
 
 
-struct Shared_Entry;
-struct Shared_Entry {
+struct EncodedTextEntry {
     s32 value;
     f32 timer; /* blink period timer of the spinner, cleared by the digit editors */
     s32 count;
-    u8 text[24];
+    /* The following table starts with the 24 byte g_encodedCheatCode buffer. */
+    u8 text[0];
 };
 
 struct MenuPointerEntry;

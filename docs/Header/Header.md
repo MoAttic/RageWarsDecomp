@@ -720,7 +720,7 @@ Page: [cheatcode](../Include/Common/cheatcode.md)
 - [cheatcode struct CheatCode](../Include/Common/cheatcode.md#struct-cheatcode): No docblock yet.
 - [cheatcode struct MenuPointerEntry](../Include/Common/cheatcode.md#struct-menupointerentry): No docblock yet.
 - [cheatcode struct CheatMenuInputView](../Include/Common/cheatcode.md#struct-cheatmenuinputview): No docblock yet.
-- [cheatcode struct Shared_Entry](../Include/Common/cheatcode.md#struct-shared_entry): No docblock yet.
+- [cheatcode struct EncodedTextEntry](../Include/Common/cheatcode.md#struct-encodedtextentry): No docblock yet.
 
 ## Include/Common/colorentry.h
 

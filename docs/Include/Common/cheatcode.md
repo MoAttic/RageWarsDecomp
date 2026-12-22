@@ -32,10 +32,10 @@ struct CheatMenuInputView
 
 No docblock yet.
 
-### struct Shared_Entry
+### struct EncodedTextEntry
 
 ```c
-struct Shared_Entry
+struct EncodedTextEntry
 ```
 
 No docblock yet.

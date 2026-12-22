@@ -74443,6 +74443,8 @@ SECTIONS
         . = MAX(., 0x15E8);
         . = DEFINED(__align8_g_equipmentAndPlayerSettingsMenuDataEuX) ? ALIGN(8) : .;
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.data.g_equipmentAndPlayerSettingsMenuDataEuX);
+        . = MAX(., 0x18A0);
+        Source/Data/Frontend/encoded_text_entry.c.o(.data);
         . = MAX(., 0x18AC);
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x1A48);
@@ -75077,6 +75079,8 @@ SECTIONS
         . = MAX(., 0x1548);
         . = DEFINED(__align8_g_equipmentPanelItemTable) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentPanelItemTable);
+        . = MAX(., 0x1800);
+        Source/Data/Frontend/encoded_text_entry.c.o(.data);
         . = MAX(., 0x180C);
         . = DEFINED(__align8_k_EncodedInserttextentrycharacterEncodedHalfwords) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
@@ -78464,6 +78468,8 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.g_playerResultsCreateHandler);
         . = MAX(., 0x1A78);
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentScreenEventHandlers);
+        . = MAX(., 0x1AE4);
+        Source/Data/Frontend/encoded_text_entry.c.o(.data);
         . = MAX(., 0x1AF0);
         Source/Data/Frontend/J/constants.c.o(.data.g_insertTextEntryCharacterSelfLinkedWords);
         . = MAX(., 0x1B0C);
@@ -80322,6 +80328,8 @@ SECTIONS
         . = MAX(., 0x1568);
         . = DEFINED(__align8_g_equipmentAndPlayerSettingsMenuDataEu) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentAndPlayerSettingsMenuDataEu);
+        . = MAX(., 0x1820);
+        Source/Data/Frontend/encoded_text_entry.c.o(.data);
         . = MAX(., 0x182C);
         . = DEFINED(__align8_k_EncodedInserttextentrycharacterEncodedHalfwords) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
@@ -89727,6 +89735,8 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentPanelLeadItemId);
         . = MAX(., 0x1548);
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentPanelItemTable);
+        . = MAX(., 0x1800);
+        Source/Data/Frontend/encoded_text_entry.c.o(.data);
         . = MAX(., 0x180C);
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x19F8);
