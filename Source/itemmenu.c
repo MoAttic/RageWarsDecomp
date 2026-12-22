@@ -451,16 +451,3 @@ MarkerItemMenuRestoreBootMemory s_systembootdoneText = {
     "systembootdone",
 };
 #endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* String and constant data used by the itemmenu module. */
-extern float g_itemmenuFloatPair[2];
-extern char g_itemmenuTextLayecProjectsDmN64Source[44];
-extern char g_itemmenuTextPthisNull[16];
-extern char g_itemmenuTextPplayerNull[16];
-extern char g_itemmenuTextCitemmenuCheckforuseditemslotsPthisTrue[48];
-extern char g_itemmenuTextDirectionCitemmenuDirectionPrev[40];
-extern char g_itemmenuTextPthis[8];
-extern char g_itemmenuTextPplayer[8];
-extern char g_itemmenuTextPcamera[8];
-#endif

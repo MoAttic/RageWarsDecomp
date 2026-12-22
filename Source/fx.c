@@ -7895,64 +7895,6 @@ PakAdjustownernotificationoptionDataConstantWordsLayout g_pakAdjustownernotifica
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Older build's rodata of C:/Projects/DM/n64/Source/fx.cpp. */
-extern char g_fxSourcePath[36];
-extern char g_fxAssertThisNotNull[8];
-extern char g_fxAssertInfoNotNull[8];
-extern char g_fxAssertInfoPointsNotNull[16];
-extern char g_fxAssertInfoPointCountNonZero[16];
-extern char g_fxAssertInfoStartHotPointsNotNull[24];
-extern char g_fxAssertInfoEndHotPointsNotNull[20];
-extern float g_fxSwooshHotPointConstants[7];
-extern char g_fxAssertStartHotPointNotNull[16];
-extern char g_fxAssertStartHotPointOnSwooshNode[56];
-extern char g_fxAssertEndHotPointNotNull[16];
-extern char g_fxAssertEndHotPointOnSwooshNode[56];
-extern float g_fxSwooshEdgeConstants[28];
-extern char g_fxAssertEdgeANotNull[8];
-extern char g_fxAssertEdgeBNotNull[8];
-extern char g_fxAssertCameraNotNull[8];
-extern char g_fxAssertEdgesApart[68];
-extern float g_fxEdgeSideSigns[3];
-extern char g_fxAssertPrevEdgeNotNull[12];
-extern char g_fxAssertEdgeNotNull[8];
-extern float g_fxSwooshStretchConstants[2];
-extern char g_fxAssertSwooshTextureStretched[68];
-extern char g_fxAssertRomSwooshNotNull[12];
-extern char g_fxAssertSwooshTextureSetValid[28];
-extern char g_fxAssertSwooshHasEdgePair[40];
-extern char g_fxAssertUnreachable[8];
-extern char g_fxAssertEdge1NotNull[8];
-extern char g_fxAssertEdge2NotNull[8];
-extern char g_fxAssertMeTextureNotNull[12];
-extern float g_fxTextureUnitScale[1];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata pool. */
-extern unsigned int g_fxTextureSwitchCases[6];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/fx.cpp. */
-extern char g_fxAssertFreeVertsNonNegative[24];
-extern char g_fxAssertSwooshNodeSet[40];
-extern float g_fxSwooshNodeConstants[3];
-extern char g_fxAssertParticleType[40];
-extern char g_fxAssertParticleNotNull[12];
-extern char g_fxAssertRomHotPointNotNull[16];
-extern char g_fxAssertRomEndHotPointNotNull[16];
-extern char g_fxAssertSeveralCamerasActive[40];
-extern char g_fxAssertDisplayListGrows[28];
-extern float g_fxDisplayListColorScale[3];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata pool. */
-extern unsigned int g_fxDisplayListSwitchCases[9];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/fx.cpp. */
 extern float g_fxImpactColorConstants[11];
 extern char g_fxAssertImpactMaterialInRange[44];
 #endif

@@ -93011,100 +93011,11 @@ SECTIONS
     .fx_source_path 0x0045D6A4 : AT(0x14B6A4) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_fxSourcePath) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSourcePath);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_fxAssertThisNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertThisNotNull);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_fxAssertInfoNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoNotNull);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_fxAssertInfoPointsNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoPointsNotNull);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_fxAssertInfoPointCountNonZero) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoPointCountNonZero);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_fxAssertInfoStartHotPointsNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoStartHotPointsNotNull);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_fxAssertInfoEndHotPointsNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertInfoEndHotPointsNotNull);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_fxSwooshHotPointConstants) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshHotPointConstants);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_fxAssertStartHotPointNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertStartHotPointNotNull);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_fxAssertStartHotPointOnSwooshNode) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertStartHotPointOnSwooshNode);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_fxAssertEndHotPointNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEndHotPointNotNull);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_fxAssertEndHotPointOnSwooshNode) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEndHotPointOnSwooshNode);
-        . = MAX(., 0x12C);
-        . = DEFINED(__align8_g_fxSwooshEdgeConstants) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshEdgeConstants);
-        . = MAX(., 0x19C);
-        . = DEFINED(__align8_g_fxAssertEdgeANotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeANotNull);
-        . = MAX(., 0x1A4);
-        . = DEFINED(__align8_g_fxAssertEdgeBNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeBNotNull);
-        . = MAX(., 0x1AC);
-        . = DEFINED(__align8_g_fxAssertCameraNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertCameraNotNull);
-        . = MAX(., 0x1B4);
-        . = DEFINED(__align8_g_fxAssertEdgesApart) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgesApart);
-        . = MAX(., 0x1F8);
-        . = DEFINED(__align8_g_fxEdgeSideSigns) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxEdgeSideSigns);
-        . = MAX(., 0x204);
-        . = DEFINED(__align8_g_fxAssertPrevEdgeNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertPrevEdgeNotNull);
-        . = MAX(., 0x210);
-        . = DEFINED(__align8_g_fxAssertEdgeNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdgeNotNull);
-        . = MAX(., 0x218);
-        . = DEFINED(__align8_g_fxSwooshStretchConstants) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxSwooshStretchConstants);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_fxAssertSwooshTextureStretched) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshTextureStretched);
-        . = MAX(., 0x264);
-        . = DEFINED(__align8_g_fxAssertRomSwooshNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertRomSwooshNotNull);
-        . = MAX(., 0x270);
-        . = DEFINED(__align8_g_fxAssertSwooshTextureSetValid) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshTextureSetValid);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_fxAssertSwooshHasEdgePair) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertSwooshHasEdgePair);
-        . = MAX(., 0x2B4);
-        . = DEFINED(__align8_g_fxAssertUnreachable) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertUnreachable);
-        . = MAX(., 0x2BC);
-        . = DEFINED(__align8_g_fxAssertEdge1NotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdge1NotNull);
-        . = MAX(., 0x2C4);
-        . = DEFINED(__align8_g_fxAssertEdge2NotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertEdge2NotNull);
-        . = MAX(., 0x2CC);
-        . = DEFINED(__align8_g_fxAssertMeTextureNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxAssertMeTextureNotNull);
-        . = MAX(., 0x2D8);
-        . = DEFINED(__align8_g_fxTextureUnitScale) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.data.g_fxTextureUnitScale);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.rodata.g_earlyRibbonChecks .rdata.g_earlyRibbonChecks);
     }
     .fx_source_path.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/fx_source_path.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -93114,11 +93025,11 @@ SECTIONS
     .fx_texture_switch_cases 0x0045D980 : AT(0x14B980) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/DebugRodata/fx_texture_switch_cases.c.o(.data);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.rodata.g_earlyFrameDispatch .rdata.g_earlyFrameDispatch);
     }
     .fx_texture_switch_cases.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/fx_texture_switch_cases.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -93128,40 +93039,11 @@ SECTIONS
     .fx_assert_free_verts_non_negative 0x0045D998 : AT(0x14B998) SUBALIGN(1)
 #endif
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_fxAssertFreeVertsNonNegative) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertFreeVertsNonNegative);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_fxAssertSwooshNodeSet) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSwooshNodeSet);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_fxSwooshNodeConstants) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxSwooshNodeConstants);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_fxAssertParticleType) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleType);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_fxAssertParticleNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertParticleNotNull);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_fxAssertRomHotPointNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomHotPointNotNull);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_fxAssertRomEndHotPointNotNull) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertRomEndHotPointNotNull);
-        . = MAX(., 0xA0);
-        . = DEFINED(__align8_g_fxAssertSeveralCamerasActive) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertSeveralCamerasActive);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_fxAssertDisplayListGrows) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxAssertDisplayListGrows);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_fxDisplayListColorScale) ? ALIGN(8) : .;
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.data.g_fxDisplayListColorScale);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.rodata.g_earlyParticleChecks .rdata.g_earlyParticleChecks);
     }
     .fx_assert_free_verts_non_negative.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/fx_assert_free_verts_non_negative.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -93171,11 +93053,11 @@ SECTIONS
     .fx_display_list_switch_cases 0x0045DA88 : AT(0x14BA88) SUBALIGN(1)
 #endif
     {
-        Leftover/EarlierBuild/DebugRodata/fx_display_list_switch_cases.c.o(.data);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.rodata.g_earlyAnimatorDispatch .rdata.g_earlyAnimatorDispatch);
     }
     .fx_display_list_switch_cases.bss (NOLOAD) :
     {
-        Leftover/EarlierBuild/DebugRodata/fx_display_list_switch_cases.c.o(.bss .sbss COMMON);
+        Source/Engine/Particle/early_ribbon_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

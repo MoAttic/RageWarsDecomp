@@ -2724,16 +2724,6 @@ PickupSpecialDefinition g_pickupSpecialDefinitions[3] = {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchLegalEntertainmentInc[20];
-extern char g_frenchLegalCopyrightAcclaim[20];
-extern char g_frenchLegalDacclaimEntertainmentInc[32];
-extern char g_frenchLegalAcclaimEstUneDivision[28];
-extern char g_creditsTextUnStudioAcclaimLowercase[20];
-extern char g_frenchLegalIguanaEntertainment[24];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
 char g_frenchLegalAcclaimComicsInc[24] = "acclaim comics, inc.";
 char g_creditsTextSontDesMarquesDeLowercase[20] = "sont des marques de";
 char g_frenchLegalEtPersonnagesSimilaires[28] = "et personnages similaires";
@@ -2745,88 +2735,6 @@ char g_creditsTextTurok1998GbpcIncLowercase[32] = "turok :  $ & ~ 1998, gbpc, in
 /* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
 char g_frenchLegalCopyrightAcclaimEntertainmentInc[36] = "~ 1998 acclaim entertainment, inc.";
 char g_creditsTextTurok2SeedsOfEvilTmLowercase[28] = "turok2 $ seeds of evil tm";
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchPressAnyKey[36];
-extern char g_creditsTextVisitOurWebsiteAtWwwAcclaimNetLowercase[40];
-extern char g_frenchCreditsLauraAlexEricTeresaChetCatEt[44];
-extern char g_frenchCreditsKtMikeSqueakDroopyBillRobDan[44];
-extern char g_creditsTextMachelleEtVincentLowercase[20];
-extern char g_creditsTextMmmmmmmViperLowercase[16];
-extern char g_creditsTextMichaelSimmonsLowercase[16];
-extern char g_frenchCreditsBrettGow[12];
-extern char g_creditsTextTomBassLowercase[12];
-extern char g_frenchCreditsDonJackson[12];
-extern char g_frenchCreditsCasperFieldFerHangin[28];
-extern char g_frenchCreditsEchoFarmFerDaTunes[28];
-extern char g_frenchCreditsGinaNomellini[16];
-extern char g_creditsTextTheZachsterLowercase[16];
-extern char g_creditsTextMaxxbassParKsWavesLowercase[24];
-extern char g_frenchCreditsJefferyGreenDeSweetwater[28];
-extern char g_frenchCreditsCjDeEventide[16];
-extern char g_frenchCreditsDeniseAdamsDeAcclaimPartnersInc[40];
-extern char g_creditsTextMikePruittDeActorsClearinghouseLowercase[36];
-extern char g_frenchCreditsDaveEtMattDeSatelliteStudio[36];
-extern char g_creditsTextMariaParadisoLowercase[16];
-extern char g_creditsTextSteveEtColleenDienstbierLowercase[28];
-extern char g_frenchCreditsDanEtBarbaraDienstbier[28];
-extern char g_frenchCreditsJaneBroumleyPourSaPatience[32];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchCreditsIfsJamesCraddock[24];
-extern char g_creditsTextProducteurDouglasYellinLowercase[40];
-extern char g_creditsTextPourAcclaimEntertainmentLowercase[28];
-extern char g_frenchCreditsDuSon[28];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchCreditsDesGraphismes[36];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchCreditsDigitalProductions[40];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchCreditsLoppementEtDe[16];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_frenchCreditsEntaires[12];
-extern char g_frenchCreditsDavidDienstbierEstOblivion[32];
-extern char g_creditsTextRyanWickerhamEstPrimagenLowercase[28];
-extern char g_frenchCreditsBernadetteNasonEstAdon[28];
-extern char g_frenchCreditsDeanSeltzerEstTurok[24];
-extern char g_creditsTextVoixLowercase[8];
-extern char g_creditsTextRandyBuckLowercase[12];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_pickupKindNameTailAiObjeex[12];
-#endif
-
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_pickupKindNameTailCialPickupEx[16];
-#endif
-
-#if defined(VERSION_EU)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp. */
-extern char g_libultraAssertPathIoPiRawReadWithTrailingWords[28];
-#endif
-
-#if defined(VERSION_EU)
-/* Older build's rodata of C:/Projects/DM/n64/Source/pickup.cpp: the io/sprawdma.c path, its NUL and space pad bytes and the AI_OBJECT_SP string (typed as two floats and a 4-char part). */
-extern char g_libultraAssertPathIoSpRawDmaThenAiObjectSpTag[28];
 #endif
 
 #if defined(VERSION_EU)
