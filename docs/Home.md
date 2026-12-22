@@ -459,6 +459,7 @@
 - Ai
   - [cbarrel](Source/Ai/cbarrel.md): 11 types, 38 functions
   - [cteamselect](Source/Ai/cteamselect.md): 11 types, 21 functions
+  - [earlier_weapon_requirements](Source/Ai/earlier_weapon_requirements.md): 2 types, 0 functions
   - [early_actor_states](Source/Ai/early_actor_states.md): 1 type, 0 functions
   - [nav](Source/Ai/nav.md): 0 types, 76 functions
   - [player](Source/Ai/player.md): 3 types, 204 functions
@@ -533,6 +534,7 @@
   - [control](Source/Engine/control.md): 12 types, 51 functions
   - [curve](Source/Engine/curve.md): 0 types, 5 functions
   - [defs](Source/Engine/defs.md): 1 type, 21 functions
+  - [earlier_credits](Source/Engine/earlier_credits.md): 1 type, 0 functions
   - [early_math_literals](Source/Engine/early_math_literals.md): 1 type, 0 functions
   - [events](Source/Engine/events.md): 27 types, 27 functions
   - [gdynlight](Source/Engine/gdynlight.md): 0 types, 6 functions

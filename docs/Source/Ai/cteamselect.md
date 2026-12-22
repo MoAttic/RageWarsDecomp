@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](cbarrel.md) | [Up](../../Home.md) | [Next](early_actor_states.md)
+[Prev](cbarrel.md) | [Up](../../Home.md) | [Next](earlier_weapon_requirements.md)
 
 # cteamselect
 

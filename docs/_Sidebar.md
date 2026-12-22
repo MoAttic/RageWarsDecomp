@@ -452,6 +452,7 @@
   - Ai
     - [cbarrel](Source/Ai/cbarrel.md)
     - [cteamselect](Source/Ai/cteamselect.md)
+    - [earlier_weapon_requirements](Source/Ai/earlier_weapon_requirements.md)
     - [early_actor_states](Source/Ai/early_actor_states.md)
     - [nav](Source/Ai/nav.md)
     - [player](Source/Ai/player.md)
@@ -526,6 +527,7 @@
     - [control](Source/Engine/control.md)
     - [curve](Source/Engine/curve.md)
     - [defs](Source/Engine/defs.md)
+    - [earlier_credits](Source/Engine/earlier_credits.md)
     - [early_math_literals](Source/Engine/early_math_literals.md)
     - [events](Source/Engine/events.md)
     - [gdynlight](Source/Engine/gdynlight.md)

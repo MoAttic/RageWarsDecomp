@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](cteamselect.md) | [Up](../../Home.md) | [Next](nav.md)
+[Prev](earlier_weapon_requirements.md) | [Up](../../Home.md) | [Next](nav.md)
 
 # early_actor_states
 

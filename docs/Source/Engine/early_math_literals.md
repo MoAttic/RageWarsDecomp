@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](defs.md) | [Up](../../Home.md) | [Next](events.md)
+[Prev](earlier_credits.md) | [Up](../../Home.md) | [Next](events.md)
 
 # early_math_literals
 
