@@ -433,21 +433,12 @@ s32 ItemMenu_IsRestorableAddress(u32 address) {
 void ItemMenu_IsRestorableAddressNoOp(void) {
 }
 
-#if !(defined(VERSION_US_REV1))
-const char g_systembootdoneText[15] =
-    "systembootdone\000";
-#endif
-
-#if defined(VERSION_EU_X)
-extern unsigned char k_gSystembootdonetextFragment[1];
-#endif
+/* RestoreBootMemory copies only the marker and its terminator. It clears
+ * byte 15 of its local buffer instead of copying the next ROM byte. */
+MarkerItemMenuRestoreBootMemory s_systembootdoneText = { "systembootdone" };
 
 #if defined(VERSION_EU)
-extern unsigned char k_GSystembootdonetextEncodedBytes[1];
-#endif
-
-#if defined(VERSION_US_REV1)
-MarkerItemMenuRestoreBootMemory s_systembootdoneText = {
-    "systembootdone",
-};
+unsigned char g_bootMarkerFill = 0xFF;
+#elif defined(VERSION_EU_X)
+unsigned char g_bootMarkerFill = ' ';
 #endif

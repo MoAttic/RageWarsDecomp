@@ -53220,8 +53220,9 @@ SECTIONS
         . = DEFINED(__align8_literals_ItemMenu_IsRestorableAddressNoOp) ? ALIGN(8) : .;
         Source/itemmenu.c.o(.rodata.literals_ItemMenu_IsRestorableAddressNoOp .rdata.literals_ItemMenu_IsRestorableAddressNoOp);
         . = MAX(., 0x40);
-        . = DEFINED(__align8_g_systembootdoneText) ? ALIGN(8) : .;
-        Source/itemmenu.c.o(.rodata.g_systembootdoneText .rdata.g_systembootdoneText);
+        . = DEFINED(__align8_s_systembootdoneText) ? ALIGN(8) : .;
+        Source/itemmenu.c.o(.data.s_systembootdoneText);
+        Source/itemmenu.c.o(.data.g_bootMarkerFill);
         . = MAX(., 0x50);
         . = DEFINED(__align8_literals_OnScreen_DrawStatusBar) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawStatusBar .rdata.literals_OnScreen_DrawStatusBar);
@@ -54118,8 +54119,9 @@ SECTIONS
         . = DEFINED(__align8_literals_ItemMenu_IsRestorableAddressNoOp) ? ALIGN(8) : .;
         Source/itemmenu.c.o(.rodata.literals_ItemMenu_IsRestorableAddressNoOp .rdata.literals_ItemMenu_IsRestorableAddressNoOp);
         . = MAX(., 0x40);
-        . = DEFINED(__align8_g_systembootdoneText) ? ALIGN(8) : .;
-        Source/itemmenu.c.o(.rodata.g_systembootdoneText .rdata.g_systembootdoneText);
+        . = DEFINED(__align8_s_systembootdoneText) ? ALIGN(8) : .;
+        Source/itemmenu.c.o(.data.s_systembootdoneText);
+        Source/itemmenu.c.o(.data.g_bootMarkerFill);
         . = MAX(., 0x50);
         . = DEFINED(__align8_literals_OnScreen_DrawStatusBar) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawStatusBar .rdata.literals_OnScreen_DrawStatusBar);
@@ -54300,8 +54302,9 @@ SECTIONS
         . = DEFINED(__align8_literals_ItemMenu_IsRestorableAddressNoOp) ? ALIGN(8) : .;
         Source/itemmenu.c.o(.rodata.literals_ItemMenu_IsRestorableAddressNoOp .rdata.literals_ItemMenu_IsRestorableAddressNoOp);
         . = MAX(., 0x40);
-        . = DEFINED(__align8_g_systembootdoneText) ? ALIGN(8) : .;
-        Source/itemmenu.c.o(.rodata.g_systembootdoneText .rdata.g_systembootdoneText);
+        . = DEFINED(__align8_s_systembootdoneText) ? ALIGN(8) : .;
+        Source/itemmenu.c.o(.data.s_systembootdoneText);
+        Source/itemmenu.c.o(.data.g_bootMarkerFill);
     }
     .game_data_C6D70.bss (NOLOAD) :
     {
@@ -54335,22 +54338,13 @@ SECTIONS
         . = DEFINED(__align8_literals_ItemMenu_IsRestorableAddressNoOp) ? ALIGN(8) : .;
         Source/itemmenu.c.o(.rodata.literals_ItemMenu_IsRestorableAddressNoOp .rdata.literals_ItemMenu_IsRestorableAddressNoOp);
         . = MAX(., 0x40);
-        . = DEFINED(__align8_g_systembootdoneText) ? ALIGN(8) : .;
-        Source/itemmenu.c.o(.rodata.g_systembootdoneText .rdata.g_systembootdoneText);
+        . = DEFINED(__align8_s_systembootdoneText) ? ALIGN(8) : .;
+        Source/itemmenu.c.o(.data.s_systembootdoneText);
+        Source/itemmenu.c.o(.data.g_bootMarkerFill);
     }
     .game_data_C6DB0.bss (NOLOAD) :
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_EU)
-    .g_systembootdonetext_encoded_bytes 0x800C61BF : AT(0xC6DBF) SUBALIGN(1)
-    {
-        Source/Data/g_systembootdonetext_encoded_bytes.c.o(.data);
-    }
-    .g_systembootdonetext_encoded_bytes.bss (NOLOAD) :
-    {
-        Source/Data/g_systembootdonetext_encoded_bytes.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -54502,16 +54496,6 @@ SECTIONS
         Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
-    }
-#endif
-#if defined(VERSION_EU_X)
-    .g_systembootdonetext_encoded_bytes_block1 0x800C61FF : AT(0xC6DFF) SUBALIGN(1)
-    {
-        Leftover/Data/g_systembootdonetext_encoded_bytes_block1.c.o(.data);
-    }
-    .g_systembootdonetext_encoded_bytes_block1.bss (NOLOAD) :
-    {
-        Leftover/Data/g_systembootdonetext_encoded_bytes_block1.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -215513,8 +215497,7 @@ SECTIONS
     ASSERT(SIZEOF(.direction_matrix_default_up) <= 0xC, "ROM extent: direction_matrix_default_up")
     ASSERT(SIZEOF(.game_data_C5580) <= 0x17E8, "ROM extent: game_data_C5580")
     ASSERT(SIZEOF(.attachedTransformData) <= 0x8, "ROM extent: attachedTransformData")
-    ASSERT(SIZEOF(.game_data_C6D70) <= 0x4F, "ROM extent: game_data_C6D70")
-    ASSERT(SIZEOF(.g_systembootdonetext_encoded_bytes) <= 0x1, "ROM extent: g_systembootdonetext_encoded_bytes")
+    ASSERT(SIZEOF(.game_data_C6D70) <= 0x50, "ROM extent: game_data_C6D70")
     ASSERT(SIZEOF(.game_data_C6DC0) <= 0x3C8, "ROM extent: game_data_C6DC0")
     ASSERT(SIZEOF(.audio_disk_transfer_link_table) <= 0x1958, "ROM extent: audio_disk_transfer_link_table")
     ASSERT(SIZEOF(.game_data_C8AE0) <= 0x14FC, "ROM extent: game_data_C8AE0")
@@ -342935,8 +342918,7 @@ SECTIONS
     ASSERT(SIZEOF(.direction_matrix_default_up) <= 0xC, "ROM extent: direction_matrix_default_up")
     ASSERT(SIZEOF(.game_data_C55C0) <= 0x17E8, "ROM extent: game_data_C55C0")
     ASSERT(SIZEOF(.attachedTransformData) <= 0x8, "ROM extent: attachedTransformData")
-    ASSERT(SIZEOF(.game_data_C6DB0) <= 0x4F, "ROM extent: game_data_C6DB0")
-    ASSERT(SIZEOF(.g_systembootdonetext_encoded_bytes_block1) <= 0x1, "ROM extent: g_systembootdonetext_encoded_bytes_block1")
+    ASSERT(SIZEOF(.game_data_C6DB0) <= 0x50, "ROM extent: game_data_C6DB0")
     ASSERT(SIZEOF(.game_data_C6E00) <= 0x33C, "ROM extent: game_data_C6E00")
     ASSERT(SIZEOF(.ovlscene_loadsceneresources_encoded_words) <= 0x4, "ROM extent: ovlscene_loadsceneresources_encoded_words")
     ASSERT(SIZEOF(.game_data_C7140) <= 0x32F4, "ROM extent: game_data_C7140")
