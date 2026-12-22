@@ -808,13 +808,7 @@ typedef char g_audioInitdecodestreamDataConstantWordsSizeCheck[
 #endif
 
 /* Initialized Huffman/runtime data and RSP program images. */
-#ifdef VERSION_DE
-/* DE ROM 0xD6164..0xDD6F0. Player Huffman blocks and retained CPU
- * buffer images precede the RSP images. All RSP images are C byte arrays,
- * matching the byte counts passed to OSTask while preserving their exact
- * original four-byte-relative placement and eight-byte-linked alignment. */
-
-/* The four 20-byte decode block records (kind, start, length, offset, table) used by Audio_DecodeFrame. */
+#if defined(VERSION_DE) || defined(VERSION_US_REV1)
 
 DecodeBlock g_audioDecodeBlock[4] = {
     { 1, 0, 16, 0, &g_audioDecodeTables[3] },
@@ -822,6 +816,13 @@ DecodeBlock g_audioDecodeBlock[4] = {
     { 0, 35, 89, 0, &g_audioDecodeTables[1] },
     { 0, 124, 132, 0, &g_audioDecodeTables[2] },
 };
+#endif
+
+#ifdef VERSION_DE
+/* DE ROM 0xD6164..0xDD6F0. Player Huffman blocks and retained CPU
+ * buffer images precede the RSP images. All RSP images are C byte arrays,
+ * matching the byte counts passed to OSTask while preserving their exact
+ * original four-byte-relative placement and eight-byte-linked alignment. */
 
 /* ROM 0xD61B4..0xD7C68; +80, 6836 bytes. Image that follows the four decode block records, up to the backdrop text. */
 
@@ -4289,7 +4290,8 @@ struct {
 };
 #endif
 #ifdef VERSION_US_REV1
-AudioDecodeframeEncodedWordsLayout g_AudioDecodeframe = { { 1, 0, 16, 0 }, { (void *)&g_audioDecodeTables[3], 0, 0 }, { 35, 0 }, { { { (void *)&g_audioDecodeTables, 0 }, { 35, 89, 0 } }, { { (void *)&g_audioDecodeTables[1], 0 }, { 124, 132, 0 } } }, (void *)&g_audioDecodeTables[2] };
+/* The block count follows the four dictionaries and precedes the blocks. */
+s32 g_audioDecodeBlockCount = sizeof(g_audioDecodeBlock) / sizeof(g_audioDecodeBlock[0]);
 #endif
 
 /* AUDIO_READPACKEDSAMPLES_DATA.CPP */
@@ -6466,12 +6468,15 @@ u16 g_audioTransformBandEnds[16] = {
 };
 #endif
 #if defined(VERSION_US_REV1)
+/* The gap after the VI pointers repeats band steps 24 and 25. */
+#define AUDIO_STEPS_24_25 0.0011613352f, 0.0013810679f
+float g_videoBandStepFill[2] = { AUDIO_STEPS_24_25 };
 float g_audioTransformBandSteps[64] = {
     1.8145862e-05f, 2.1579186e-05f, 2.5662122e-05f, 3.0517578e-05f, 3.629172e-05f, 4.3158372e-05f,
     5.1324245e-05f, 6.1035156e-05f, 7.258344e-05f, 8.6316744e-05f, 0.00010264849f, 0.00012207031f,
     0.00017263349f, 0.00014516688f, 0.00020529698f, 0.00024414062f, 0.00029033376f, 0.00034526698f,
     0.00041059396f, 0.00048828125f, 0.0005806675f, 0.00069053395f, 0.0008211879f, 0.0009765625f,
-    0.0011613352f, 0.0013810679f, 0.0016423758f, 0.001953125f, 0.00232267f, 0.0027621358f,
+    AUDIO_STEPS_24_25, 0.0016423758f, 0.001953125f, 0.00232267f, 0.0027621358f,
     0.0032847517f, 0.00390625f, 0.00464534f, 0.0055242716f, 0.0065695033f, 0.0078125f,
     0.00929068f, 0.011048543f, 0.013139006f, 0.015625f, 0.01858136f, 0.022097087f,
     0.026278013f, 0.03125f, 0.03716272f, 0.044194173f, 0.052556027f, 0.0625f,

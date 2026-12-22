@@ -1665,15 +1665,6 @@ typedef struct PlayerSettingsEventHandlersUsLayout {
 } PlayerSettingsEventHandlersUsLayout;
 typedef char PlayerSettingsEventHandlersUsLayoutSizeCheck[sizeof(PlayerSettingsEventHandlersUsLayout) == 384 ? 1 : -1];
 
-typedef struct AudioDecodeframeEncodedWordsLayout {
-    s32 ids2[4];
-    void * references2[3];
-    s32 ids3[2];
-    struct { void * references[2]; s32 ids[3]; } rows[2];
-    void * reference;
-} AudioDecodeframeEncodedWordsLayout;
-typedef char AudioDecodeframeEncodedWordsLayoutSizeCheck[sizeof(AudioDecodeframeEncodedWordsLayout) == 80 ? 1 : -1];
-
 typedef struct EncodedConstantRow {
     float constant;
     void * references[4];

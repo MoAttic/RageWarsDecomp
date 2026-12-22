@@ -70826,7 +70826,8 @@ SECTIONS
         . = DEFINED(__align8_g_osvigetcurrentframebufferDataAddressWords) ? ALIGN(8) : .;
         Source/Data/Overlays/Weaponslot/linktables.c.o(.data.g_osvigetcurrentframebufferDataAddressWords);
         . = MAX(., 0x108);
-        Leftover/Data/Overlays/Seven/Linktables/g_overlayssevenlinktablesfloatconstantwords.c.o(.data);
+        . = DEFINED(__align8_g_videoBandStepFill) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_videoBandStepFill);
         . = MAX(., 0x110);
         . = DEFINED(__align8_g_videoDeviceManager) ? ALIGN(8) : .;
         Source/Data/common.c.o(.data.g_videoDeviceManager);
@@ -70888,10 +70889,11 @@ SECTIONS
         . = DEFINED(__align8_g_audioDecodeTables) ? ALIGN(8) : .;
         Source/Engine/Audio/decoder.c.o(.data.g_audioDecodeTables);
         . = MAX(., 0x1250);
-        Leftover/Data/Overlays/Seven/Linktables/g_overlayssevenlinktablesconstantwordsblock_usrev1_da190.c.o(.data);
+        . = DEFINED(__align8_g_audioDecodeBlockCount) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_audioDecodeBlockCount);
         . = MAX(., 0x1254);
-        . = DEFINED(__align8_g_AudioDecodeframe) ? ALIGN(8) : .;
-        Source/Engine/Audio/decoder.c.o(.data.g_AudioDecodeframe);
+        . = DEFINED(__align8_g_audioDecodeBlock) ? ALIGN(8) : .;
+        Source/Engine/Audio/decoder.c.o(.data.g_audioDecodeBlock);
         . = MAX(., 0x12A4);
         . = DEFINED(__align8_g_huffmanSingleZeroRuns) ? ALIGN(8) : .;
         Source/Engine/Audio/decoder.c.o(.data.g_huffmanSingleZeroRuns);
@@ -70922,7 +70924,6 @@ SECTIONS
         Sdk/Libultra/G_PERIPHERALHANDLELIST.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Weaponslot/linktables.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Io/siacs.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/Seven/Linktables/g_overlayssevenlinktablesfloatconstantwords.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Io/vitbl.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Os/exceptasm.s.o(.bss .sbss COMMON);
@@ -70935,7 +70936,6 @@ SECTIONS
         Sdk/Libultra/Libc/XprintfRodata/xprintf_data.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Load/AUDIO_LOADDECODEDSAMPLES_DATA.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/decoder.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/Seven/Linktables/g_overlayssevenlinktablesconstantwordsblock_usrev1_da190.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)

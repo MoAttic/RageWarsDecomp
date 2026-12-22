@@ -3633,7 +3633,6 @@ g_decodeDataConstantWords = 0x800D93A4;
 g_audioDequantizetransformcoefficientsDataConstantWords = 0x800D93C8;
 g_audioDecodetransformblockDataFloatConstantWords = 0x800D93E8;
 g_audioInitdecodestreamDataConstantWords = 0x800D94E8;
-g_AudioDecodeframe = 0x800D9594;
 g_huffmanSingleZeroRuns = 0x800D95E4;
 g_huffmanDeltaSingleZeroRunNodes = 0x800D979C;
 g_huffmanShortZeroRuns = 0x800D9FA8;

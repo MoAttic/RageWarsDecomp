@@ -1144,14 +1144,6 @@ struct PlayerSettingsEventHandlersUsLayout
 
 No docblock yet.
 
-### struct AudioDecodeframeEncodedWordsLayout
-
-```c
-struct AudioDecodeframeEncodedWordsLayout
-```
-
-No docblock yet.
-
 ### struct EncodedConstantRow
 
 ```c
