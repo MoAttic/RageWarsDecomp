@@ -9,7 +9,7 @@
 #include "World/static_model_instance_views.h"
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
-#include "Common/math_helpers.h"
+#include "types.h"
 #include "Common/legacy_collision_actor.h"
 #include "Common/material_tree.h"
 #include "types.h"

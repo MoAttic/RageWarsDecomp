@@ -76,7 +76,7 @@ struct ParticleKindEntrySets;
  * and hundreds of expression strings such as "DistFromCamera >= 0.0f"). The release build, which every shipped ROM
  * is, compiles it out: no release function calls the failure handler, and expr is not evaluated. */
 #define ASSERT(expr) ((void)0)
-#include "Common/math_helpers.h"
+#include "types.h"
 #include "Common/packed_callback_symbols.h"
 
 /* Attachment view of the existing collision state: ROM pointer at0,

@@ -15,7 +15,7 @@
 #include "Common/packedmeshmaterial.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/textload.h"
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 #include "Data/Overlays/Actor/resources_addresses.h"
 #include "Common/effectcontribution.h"
 #include "Engine/events.h"

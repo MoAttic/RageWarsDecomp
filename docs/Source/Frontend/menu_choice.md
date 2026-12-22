@@ -72,6 +72,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [rg](../../Include/Common/rg.md), [stagepreset](../../Include/Common/stagepreset.md), [playmodemenu_state](../../Include/Frontend/playmodemenu_state.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [defs](../Engine/defs.md)
+- Uses: [rg](../../Include/Common/rg.md), [stagepreset](../../Include/Common/stagepreset.md), [playmodemenu_state](../../Include/Frontend/playmodemenu_state.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [types](../../Include/types.md), [defs](../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

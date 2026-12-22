@@ -78,7 +78,7 @@ unsigned int g_frontendApplyModeChoiceRecord[31] = {
 #endif
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
-#include "Common/packed_callback.h"
+#include "types.h"
 #include "Common/packed_callback_symbols.h"
 
 /* The eight links select the CTF, TBL, BL and FT label slots in mirrored order. */

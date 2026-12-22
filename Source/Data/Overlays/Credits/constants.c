@@ -1,6 +1,6 @@
 #include "Data/Ovl1F/ovl1_f.h"
 #include "Weapons/charge_and_linked_actor_handles.h"
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 #include "Data/Overlays/Credits/constants_addresses.h"
 #include "Ai/weaponai.h"
 #include "Weapons/pitch_translation_and_spin_actions.h"

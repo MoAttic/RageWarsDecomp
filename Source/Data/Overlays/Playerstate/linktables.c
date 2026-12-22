@@ -1,6 +1,6 @@
 #if defined(VERSION_US_REV1)
 #include "Data/rest_source_records.h"
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 #include "Common/ccollisionsetup_t.h"
 #include "Common/player_sequence_state.h"
 #include "Common/player_action_and_pose_views.h"

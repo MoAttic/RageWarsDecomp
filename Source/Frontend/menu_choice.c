@@ -13,7 +13,7 @@
 #include "Smp/smp_slider.h"
 #include "Common/stagepreset.h"
 #include "Frontend/playmodemenu_state.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 
 /* unit FRONTEND_INITPLAYMODEMENU.CPP */
 #if defined(VERSION_EU_X)

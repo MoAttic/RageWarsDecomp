@@ -1,5 +1,5 @@
 #include "Frontend/frontend_data_address_symbols.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 #include "Common/packed_callback_symbols.h"
 #include "Data/Ovl1J/frontend_pulseprofileresetwidget_data.h"
 #include "Weapon/weapon.h"

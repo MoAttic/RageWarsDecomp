@@ -70,6 +70,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: none
+- Uses: [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

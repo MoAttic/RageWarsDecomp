@@ -18,7 +18,7 @@ extern char addrLow_Pak_SelectProfilePromptWithSavePending[];
 #include "Onscrn/onscreen_drawscaledmaskedtilegrid.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Engine/lists.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 
 void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
     SceneEffect *sceneEffect;

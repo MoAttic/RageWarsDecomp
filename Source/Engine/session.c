@@ -6,7 +6,7 @@
 #include "World/barrel_spawnactoreffect_data.h"
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
-#include "Common/video_dimensions.h"
+#include "types.h"
 #if defined(VERSION_DE)
 #endif
 #if defined(VERSION_DE)

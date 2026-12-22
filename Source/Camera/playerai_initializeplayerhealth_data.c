@@ -2,7 +2,7 @@
 #include "Weapon/weapon.h"
 #include "Ai/weapon_fire_state_table_row.h"
 #include "Camera/camera_address_symbols.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 
 #if defined(VERSION_US)
 WeaponStateRecordsUs k_weaponStateRecordsUs = {

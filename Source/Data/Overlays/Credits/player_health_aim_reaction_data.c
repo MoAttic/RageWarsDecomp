@@ -18,7 +18,7 @@
 
 
 
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 
 
 #include "Data/Overlays/Credits/linktables_addresses.h"

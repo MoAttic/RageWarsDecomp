@@ -291,4 +291,36 @@ typedef struct PackedFloatRange {
     u16 range;
 } PackedFloatRange;
 
+#define RW_CLAMP(value, low, high) ((value) < (low) ? (low) : (value) > (high) ? (high) : (value))
+#define RW_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define RW_MIN_F32(a, b) ({ f32 _m = (a); if (!(_m <= (b))) _m = (b); _m; })
+
+#define RW_MIN_LT(a, b) ((a) < (b) ? (a) : (b))
+#define RW_MAX_GT(a, b) ((a) > (b) ? (a) : (b))
+#define RW_ABS(value) ((value) < 0.0f ? -(value) : (value))
+/* pi to six decimals: the spelling some modules folded their angle literals from (3.141593f, not 3.1415927f) */
+#define RW_PI_F6 3.141593f
+
+/* Byte distance from the start of a structure to one of its members (the compilers here predate
+ * __builtin_offsetof, so the address-of-null form is spelled once, here). */
+#define MEMBER_OFFSET(type, member) ((int)((char *)&((type *)0)->member - (char *)0))
+
+/*
+ * Menu and overlay tables store a callback as a packed 32-bit word: the low 24 bits of the
+ * function's address. PACKED_CALLBACK_LOW names the function and yields that word through the
+ * linker symbol addrLow_<function>; PACKED_CALLBACK_HIGH yields the upper half the same way.
+ */
+#define PACKED_CALLBACK_LOW(fn) ((unsigned int)addrLow_##fn)
+#define PACKED_CALLBACK_HIGH(fn) ((unsigned int)addrHigh_##fn)
+
+#define SCREEN_WD g_hudReferenceViewportWidth
+#define SCREEN_HT g_hudReferenceViewportHeight
+
+/* Overlay callback tables store a function address with the KSEG0 bit (0x80000000) cleared. */
+#define ENCODED_CALLBACK_ADDRESS(function) ((unsigned int)(function) - 0x80000000u)
+
+/* Historical GNU va_arg expansions over a plain byte-pointer cursor. */
+#define VA(ap, T) (((T *)(void *)((ap) = (u8 *)((((s32)(ap) + 3) & -4) + 4)))[-1])
+#define VA8(ap, T) (((T *)(void *)((ap) = (u8 *)((((s32)(ap) + 7) & -8) + 8)))[-1])
+
 #endif

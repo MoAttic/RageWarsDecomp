@@ -1,5 +1,5 @@
 #include "Common/packed_callback_symbols.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 #include "Achieve/match_getresulttext.h"
 extern u8 g_menuResidentRegionStart[];
 

@@ -2,7 +2,7 @@
 #include "Ai/player.h"
 #include "Data/Overlays/Controller/linktables_addresses.h"
 #include "Common/player_sequence_state.h"
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 #include "Data/PlayerStun/player_resetstunflags.h"
 extern char addrLow_Playerai_BeginRoundEndWait[];
 

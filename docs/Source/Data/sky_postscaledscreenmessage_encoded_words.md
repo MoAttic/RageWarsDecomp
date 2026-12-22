@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [eu_screen_message_setup](../../Include/Fx/eu_screen_message_setup.md), [sky_postscaledscreenmessage_data](../../Include/Fx/sky_postscaledscreenmessage_data.md), [weaponai](../Ai/weaponai.md)
+- Uses: [eu_screen_message_setup](../../Include/Fx/eu_screen_message_setup.md), [sky_postscaledscreenmessage_data](../../Include/Fx/sky_postscaledscreenmessage_data.md), [types](../../Include/types.md), [weaponai](../Ai/weaponai.md)
 - Used By: none
 - Related Blobs: none

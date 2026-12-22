@@ -1,5 +1,5 @@
 #include "Common/screen.h"
-#include "Common/video_dimensions.h"
+#include "types.h"
 #include "Render/material_color_and_fog_views.h"
 #include "Render/rangenode.h"
 #include "Frontend/menu_image.h"

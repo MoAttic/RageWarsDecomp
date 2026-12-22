@@ -1,5 +1,5 @@
 #include "Weapons/charge_and_linked_actor_handles.h"
-#include "Data/Overlays/encoded_callback.h"
+#include "types.h"
 #include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 
 /* WEAPON_FIRE_AND_CHARGE_RESOURCES.CPP */

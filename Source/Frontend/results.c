@@ -1,4 +1,4 @@
-#include "Common/video_dimensions.h"
+#include "types.h"
 #include "Render/material_color_and_fog_views.h"
 #include "Frontend/archivedata.h"
 #include "Pakinterfacescreen/ovl1_j.h"

@@ -4,7 +4,7 @@
 #include "Common/player_sequence_state.h"
 #include "Common/weapon_marker_and_profile_views.h"
 #include "System/engine_data_source.h"
-#include "Common/video_dimensions.h"
+#include "types.h"
 #include "Render/rangenode.h"
 #include "Common/trigger_and_float_value_operations.h"
 #include "Engine/Cache/list.h"

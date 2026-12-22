@@ -19,7 +19,7 @@
 #include "Fx/fx_spawnimpactmark.h"
 #include "Fx/fx_address_symbols.h"
 #include "Common/trigger_and_float_value_operations.h"
-#include "Common/packed_callback.h"
+#include "types.h"
 #include "Fx/sky_postscaledscreenmessage_data.h"
 
 /* Detaches an entity from linked effects while preserving their transforms and lifetimes; the unsigned offset-to-pointer cast preserves matrix-address scheduling and addition operand order. */

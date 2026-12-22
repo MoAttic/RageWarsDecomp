@@ -64,6 +64,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [menu_screen_setup](../../Include/Common/menu_screen_setup.md), [Include/Menu/menu](../../Include/Menu/menu.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [menu_screen_setup](../../Include/Common/menu_screen_setup.md), [Include/Menu/menu](../../Include/Menu/menu.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

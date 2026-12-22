@@ -1,4 +1,4 @@
-#include "Menu/gnu_va_arg.h"
+#include "types.h"
 #include "Menu/Gfx/rect.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Menu/Gfx/Printf/gfxdata_symbols.h"
