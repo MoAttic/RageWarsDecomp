@@ -94910,11 +94910,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D4AC 0x004544AC (INFO) : AT(0x14D4AC) SUBALIGN(1)
     {
-        Leftover/Engine/dlightfloats_eu_14d4ac.c.o(.data);
+        Source/Engine/dynamic_light_literals.c.o(.rodata.g_lightLookupFragment .rdata.g_lightLookupFragment);
     }
     .debug_symbols_earlier_14D4AC.bss ADDR(.debug_symbols_earlier_14D4AC) + SIZEOF(.debug_symbols_earlier_14D4AC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/dlightfloats_eu_14d4ac.c.o(.bss .sbss COMMON);
+        Source/Engine/dynamic_light_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94926,22 +94926,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D4BC 0x004544BC (INFO) : AT(0x14D4BC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_dlightFloats_eu_14D4BC) ? ALIGN(8) : .;
-        Leftover/Engine/dlightfloats_eu_14d4bc.c.o(.data.g_dlightFloats_eu_14D4BC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_dlightWords_eu_14D4C0) ? ALIGN(8) : .;
-        Leftover/Engine/dlightfloats_eu_14d4bc.c.o(.data.g_dlightWords_eu_14D4C0);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_dlightStrAiCProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/dlightfloats_eu_14d4bc.c.o(.data.g_dlightStrAiCProjectsDmN64);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_dlightStrPromlight) ? ALIGN(8) : .;
-        Leftover/Engine/dlightfloats_eu_14d4bc.c.o(.data.g_dlightStrPromlight);
+        Source/Engine/dynamic_light_literals.c.o(.rodata.g_lightChecks .rdata.g_lightChecks);
     }
     .debug_symbols_earlier_14D4BC.bss ADDR(.debug_symbols_earlier_14D4BC) + SIZEOF(.debug_symbols_earlier_14D4BC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/dlightfloats_eu_14d4bc.c.o(.bss .sbss COMMON);
+        Source/Engine/dynamic_light_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -95273,21 +95262,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D7E4 0x004547E4 (INFO) : AT(0x14D7E4) SUBALIGN(1)
     {
-        Leftover/Engine/gdynlight_eu_14d7e4.c.o(.data);
+        Source/Engine/dynamic_light_literals.c.o(.rodata.g_dynamicLightScales .rdata.g_dynamicLightScales);
     }
     .debug_symbols_earlier_14D7E4.bss ADDR(.debug_symbols_earlier_14D7E4) + SIZEOF(.debug_symbols_earlier_14D7E4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/gdynlight_eu_14d7e4.c.o(.bss .sbss COMMON);
+        Source/Engine/dynamic_light_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D7F0 0x004547F0 (INFO) : AT(0x14D7F0) SUBALIGN(1)
     {
-        Leftover/Engine/gdynlight_eu_14d7f0.c.o(.data);
+        Source/Engine/dynamic_light_literals.c.o(.rodata.g_dynamicLightRecordPrefix .rdata.g_dynamicLightRecordPrefix);
     }
     .debug_symbols_earlier_14D7F0.bss ADDR(.debug_symbols_earlier_14D7F0) + SIZEOF(.debug_symbols_earlier_14D7F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/gdynlight_eu_14d7f0.c.o(.bss .sbss COMMON);
+        Source/Engine/dynamic_light_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -95303,40 +95292,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D7FC 0x004547FC (INFO) : AT(0x14D7FC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_gdynlightWords_eu_14D7FC) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightWords_eu_14D7FC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_gdynlightStrPathGdynlightCpp) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPathGdynlightCpp);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_gdynlightStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPthis);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_gdynlightStrPlight) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPlight);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_gdynlightFloats_eu_14D840) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightFloats_eu_14D840);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_gdynlightStrPromdynamiclight) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPromdynamiclight);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_gdynlightStrClistEntryinlistPthisMActivelistVoid) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrClistEntryinlistPthisMActivelistVoid);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_gdynlightStrPvaccumdir) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPvaccumdir);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_gdynlightStrPaccumalpha) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPaccumalpha);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_gdynlightStrPromlight) ? ALIGN(8) : .;
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.data.g_gdynlightStrPromlight);
+        Source/Engine/dynamic_light_literals.c.o(.rodata.g_dynamicLightChecks .rdata.g_dynamicLightChecks);
     }
     .debug_symbols_earlier_14D7FC.bss ADDR(.debug_symbols_earlier_14D7FC) + SIZEOF(.debug_symbols_earlier_14D7FC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/gdynlight_eu_14d7fc.c.o(.bss .sbss COMMON);
+        Source/Engine/dynamic_light_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
