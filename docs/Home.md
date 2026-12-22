@@ -588,6 +588,8 @@
     - [insthdr](Source/Engine/Instance/insthdr.md): 10 types, 58 functions
     - [simpinst](Source/Engine/Instance/simpinst.md): 0 types, 15 functions
     - [statinst](Source/Engine/Instance/statinst.md): 0 types, 22 functions
+  - Ppdecom
+    - [early_register_tables](Source/Engine/Ppdecom/early_register_tables.md): 1 type, 0 functions
   - Unicol
     - [PLTFMCOL](Source/Engine/Unicol/PLTFMCOL.md): 1 type, 8 functions
     - [accepts](Source/Engine/Unicol/accepts.md): 0 types, 3 functions

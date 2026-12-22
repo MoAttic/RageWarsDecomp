@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Instance/statinst.md) | [Up](../../../Home.md) | [Next](accepts.md)
+[Prev](../Ppdecom/early_register_tables.md) | [Up](../../../Home.md) | [Next](accepts.md)
 
 # PLTFMCOL
 

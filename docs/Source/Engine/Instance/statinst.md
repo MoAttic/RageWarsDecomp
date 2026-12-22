@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](simpinst.md) | [Up](../../../Home.md) | [Next](../Unicol/PLTFMCOL.md)
+[Prev](simpinst.md) | [Up](../../../Home.md) | [Next](../Ppdecom/early_register_tables.md)
 
 # statinst
 
