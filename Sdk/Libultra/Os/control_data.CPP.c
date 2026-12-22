@@ -1,4 +1,4 @@
-#include "Common/Lone/controller_motor_stop_data.h"
+#include "Common/packed_callback_symbols.h"
 #include "Common/runtime_declarations.h"
 #include "Common/controller_motor_state.h"
 #include "../../Include/os_pif.h"

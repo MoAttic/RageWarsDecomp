@@ -16,4 +16,6 @@ extern void Node_LoadLanguageStringsIfAny(int);
 void Node_ReleaseUnprotectedBuffers(s32 force);
 
 extern void Node_AcquireArchiveEntry(s32 index);
+
+void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass);
 #endif

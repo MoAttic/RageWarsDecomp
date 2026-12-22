@@ -8,7 +8,7 @@
 #if ((!defined(VERSION_DE)))
 #endif
 #if ((!defined(VERSION_DE)))
-#include "Menu/Pak/Status/status_symbols.h"
+#include "Menu/Pak/profile.h"
 #endif
 
 #if defined(VERSION_EU)

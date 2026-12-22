@@ -865,4 +865,6 @@ s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed);
 /* ROM normalized unsigned division: O32 a0:a1 and a2:a3 operands,
  * v0:v1 quotient. The divisor must be nonzero. */
 u64 __udivdi3(u64 numerator, u64 divisor);
+
+extern u8 g_controllerMotorStopData[32];
 #endif

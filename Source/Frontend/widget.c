@@ -5,7 +5,7 @@
 #include "Math/smos_invokewidgetcallback.h"
 #include "Frontend/node_getimagetexture.h"
 #include "Menu/Gfx/gfx_drawclippedgradientquad.h"
-#include "Node/node_getbanktiletexture.h"
+#include "Node/node_configurescrolledtablecell.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Widget/widget_drawtextwidget.h"
 

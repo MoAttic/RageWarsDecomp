@@ -20,5 +20,5 @@ extern void __osSiGetAccess(void);
 
 extern void __osSiRelAccess(void);
 
-extern u8 g_controllerMotorStartData;
+extern u8 g_controllerMotorStartData[32];
 #endif
