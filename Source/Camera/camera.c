@@ -26,6 +26,7 @@
 #include "Pak/menu_createmenufromparameters.h"
 #include "Fx/fx_drawboundedparticlequads.h"
 #include "Gsky/gsky_getfloorsurfaceshake.h"
+#include "Common/font_style_and_glyph_operations.h"
 
 /**
  * Samples one shake axis: a random value within the amplitude for mode 0, a sine of the scaled angle for mode 1, otherwise zero.

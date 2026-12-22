@@ -18,7 +18,7 @@ unsigned short Menu_GetFloatHighWord(float value) {
 
 #if defined(VERSION_EU)
 
-f32 Menu_ExpandFloatHighWord(u32 value) {
+f32 Menu_ExpandFloatHighWord(s32 value) {
     u32 bits = value << 16;
     return *(f32 *)&bits;
 }

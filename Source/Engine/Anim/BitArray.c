@@ -3,6 +3,7 @@
 #include "Engine/Anim/BitArray.h"
 #include "Polytrak2/polytrak2_evaluateanimationcurve.h"
 #include "Engine/Anim/compressed_motion.h"
+#include "Engine/session.h"
 
 /* BITARRAY.CPP */
 

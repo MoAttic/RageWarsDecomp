@@ -5,6 +5,9 @@
 #include "Frontend/menu_image.h"
 #include "Frontend/equip_activateequipmentpanel.h"
 #include "Frontend/player.h"
+#include "Common/player_join_requests.h"
+#include "Frontend/controllerpak_message_pool.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit PLAYER.CPP */
 #include "Widget/widget_findwidgetatpoint.h"

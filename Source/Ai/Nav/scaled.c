@@ -14,6 +14,8 @@
 #include "Fx/target.h"
 #include "pickup.h"
 #include "Ai/nav_behavior_callback_rows.h"
+#include "Ai/Nav/combat.h"
+#include "Ai/Nav/Patrol/patrol.h"
 
 #if defined(VERSION_DE)
 #define NAV_CALLBACK_ADDRESS_LOW(callback) ((unsigned int)(callback) - 0x80000000U)

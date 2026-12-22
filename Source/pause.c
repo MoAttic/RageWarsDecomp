@@ -3,6 +3,7 @@
 #include "Common/game_session.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "pause.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* Calls InitFrontendMenus and then SmXlate_SwitchScreen with 1. */
 void Frontend_OpenGameplayFrontend(void) {

@@ -13,6 +13,7 @@
 #include "Common/widget_texture_retention.h"
 #include "Node/node_configurescrolledtablecell.h"
 #include "Frontend/widget_drawtextwidget.h"
+#include "Preview/preview.h"
 
 struct DraftWidget;
 void Widget_DrawWidget(struct DraftWidget *widget, sm_dldc args);

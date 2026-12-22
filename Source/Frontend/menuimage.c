@@ -1,5 +1,6 @@
 #include "Frontend/menuimage.h"
 #include "Render/rangenode.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit MENUIMAGE.CPP */
 /**

@@ -15,6 +15,7 @@
 #include "Attack/attack.h"
 #include "pickup.h"
 #include "Data/data_address_symbols.h"
+#include "Ai/Nav/Patrol/patrol.h"
 
 /* ITEMMENU_RESTOREBOOTMEMORY_DATA.CPP */
 #if defined(VERSION_DE)

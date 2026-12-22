@@ -10,6 +10,7 @@
 #include "Common/level_goal.h"
 #include "Frontend/menuimage.h"
 #include "Widget/widget_findwidgetatpoint.h"
+#include "Frontend/options_list_declarations.h"
 
 /* unit FRONTEND_ACTIVATEMATCHOPTIONACTION.CPP */
 /**

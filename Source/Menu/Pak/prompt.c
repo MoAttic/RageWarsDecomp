@@ -16,6 +16,7 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/menu_address_symbols.h"
 #include "Menu/Pak/prompt.h"
+#include "Control/control.h"
 
 /* Closes the current pak menu prompt by its kind g_controllerPakPromptKind: kind 8 is refused (returns 0); kinds
    9 and 5 release the slot's controller through Control_ResetControllerPakDe and Control_SetProfileModeDe; kind 9 then either

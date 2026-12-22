@@ -36,6 +36,9 @@
 #include "Cbarrel/barrel_spawnactoreffect.h"
 #include "Engine/Instance/simpinst.h"
 #include "Engine/Instance/statinst.h"
+#include "Engine/trigger_links.h"
+#include "Engine/Instance/Simpinst/simpinst_drawgroundshadow.h"
+#include "Cache/cache.h"
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */
 

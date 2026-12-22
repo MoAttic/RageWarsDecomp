@@ -1,6 +1,5 @@
 #ifndef AI_PLAYER_SYMBOLS_H
 #define AI_PLAYER_SYMBOLS_H
-#include "Engine/trigger_links.h"
 extern int g_difficulty;
 extern int g_playerCount;
 #include "types.h"

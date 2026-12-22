@@ -1,6 +1,7 @@
 #include "Common/menu_match_globals.h"
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
 #include "Menu/optionscene.h"
+#include "Engine/Cinema/cinema.h"
 
 /* Sets up the match display: calls Menu_ConfigureOptionsCamera, starts the options-screen objects and the player pool
    through Pools_ResetActorPools and Player_InitializePlayerPool, loads the resource Track_RequestTrackByKey names for

@@ -112,7 +112,7 @@ void Menu_RefreshCharacterUnlocks(void) {
     }
 }
 
-void Menu_CyclePlayerCharacterVariant(s32 player) {
+void Menu_CyclePlayerCharacterVariant(s32 player, struct CharacterVariantSelectionEntry *entry) {
     MenuWidget *item;
     s32 choice;
     s32 count;

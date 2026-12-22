@@ -44,7 +44,8 @@ extern void Virtual_AppendPageChainNode(struct ListNodeNextView*pageChain, void*
 extern void Virtual_PrependPageChainNode(struct ListNodeNextView *pageChain, struct ListNodeNextView *pageNode);
 extern struct ResourcePageMapping *Virtual_AcquireRecycledPage(void);
 /* Pager state and entry points that exist only at their map addresses (no C definition). */
-extern char g_cartridgeReadWorker[];
+struct CartridgeReadWorker;
+extern struct CartridgeReadWorker g_cartridgeReadWorker;
 extern struct ResourcePageMapping *g_pagerLruHead;
 extern struct Region g_pagerRegionHead;
 extern char g_pagerDispatcherRomEntry[];

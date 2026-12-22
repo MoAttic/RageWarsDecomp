@@ -5,6 +5,8 @@
 #include "Ai/shared_pickupgoalnode.h"
 #include "pickup.h"
 #include "Ai/ai_functions.h"
+#include "Ai/Nav/Route/route.h"
+#include "Engine/session.h"
 #if defined(VERSION_DE)
 #endif
 #include "Common/output.h"

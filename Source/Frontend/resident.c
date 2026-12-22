@@ -7,6 +7,7 @@
 #include "Common/statepair.h"
 #include "Common/game_session.h"
 #include "Game/game.h"
+#include "Common/frontend_clock_state.h"
 
 /* unit FRONTEND_FREEPAGE67SCREEN.CPP */
 /**

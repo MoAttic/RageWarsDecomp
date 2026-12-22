@@ -2,6 +2,8 @@
 #include "Menu/Pak/Snapshot/snapshot_checkeuropeansaveavailability_symbols.h"
 #include "Menu/pak_profile_prompt_views.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
+#include "Control/control.h"
+#include "Resmgr/resmgr_string_memory.h"
 #if ((defined(VERSION_EU)))
 #endif
 #if ((defined(VERSION_EU)))

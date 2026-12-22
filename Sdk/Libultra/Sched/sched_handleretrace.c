@@ -1,4 +1,5 @@
 #include "Common/pakqueuestate.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 #if defined(VERSION_EU)
 #include "Sched/sky_postscreenmessage.h"
@@ -11,7 +12,7 @@ extern OSViMode g_videoModeLabels[];
 extern void Frontend_UpdateScreenMode(void);
 
 extern void SoundElement_FadeOutMusic(void);
-extern void *SoundVoicePool_GetGlobalState(void);
+#include "Engine/Audio/voice.h"
 extern void SoundVoicePool_StopAll(void *);
 
 

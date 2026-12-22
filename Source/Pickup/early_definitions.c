@@ -4,7 +4,6 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* The earlier directory has four translations for each pickup label.
  * The first power weapon's label is in the preceding segment. */
-typedef const char *EarlyPickupLabel[4];
 
 typedef struct {
     const EarlyPickupLabel *label;

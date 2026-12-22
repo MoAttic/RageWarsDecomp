@@ -4,6 +4,7 @@
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Ai/Nav/Patrol/patrol.h"
 #include "Engine/rumble.h"
+#include "Control/control_cycleactorsnapshotmode.h"
 
 /* RUMBLE.CPP */
 

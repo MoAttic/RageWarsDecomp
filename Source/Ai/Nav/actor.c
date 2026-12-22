@@ -1,5 +1,6 @@
 #include "Ai/source.h"
 #include "Actor/actor.h"
+#include "Gobjinst/gameobject_loadmodel.h"
 extern u8 ACTOR_TABLE_B[];
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/gregion.h"

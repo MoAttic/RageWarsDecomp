@@ -18,6 +18,7 @@
 #include "Sequencer/audio_loadmusicsequence.h"
 #include "Voice/voice.h"
 #include "Common/soundinfo.h"
+#include "Common/externs.h"
 
 /* SOUND.CPP */
 

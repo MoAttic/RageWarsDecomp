@@ -26,6 +26,11 @@
 #include "Data/Ovl1J/g_frontendupdateslidergeometryencodedwords_frontendupdateslidergeometry.h"
 #include "Data/Ovl1J/g_frontendslidertransitionhandlerwords_frontendupdateslidergeometry.h"
 #include "Data/Ovl1J/frontend_dispatchnodepairmenuevent_data.h"
+#include "Pakinterfacescreen/ovl1_j.h"
+#include "Resmgr/resmgr_string_memory.h"
+#include "Frontend/widget_findwidgetatpoint.h"
+#include "Engine/Audio/T2SoundElement.h"
+#include "Common/frontend_clock_state.h"
 
 /* Cancels the pickup of the player in playerEntryId when that player's panel is in state 12 and selectionPressed is 1:
    sets the panel phase to 2, clears its timer, moves its name cursor back by one, writes 'A' into the name slot under

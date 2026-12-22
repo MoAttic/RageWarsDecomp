@@ -13,6 +13,7 @@
 #include "Cache/cache_allocateresourceat.h"
 #include "Sched/sky_postscreenmessage.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
+#include "Camera/camera_postscreenmessage.h"
 
 /* Stores its parameters into the camera's view-input fields, then refreshes the camera's ground reference and picks its surface value from the ground under it. */
 

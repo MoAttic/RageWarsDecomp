@@ -29,6 +29,7 @@
 #include "Data/player_target_facing_ease_rate.h"
 #include "Data/data_address_symbols.h"
 #include "ai.h"
+#include "Resmgr/resmgr_string_memory.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const float g_forceMarkerDurationEuropean = 150.0f;

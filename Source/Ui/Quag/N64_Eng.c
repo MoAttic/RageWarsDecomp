@@ -12,6 +12,8 @@
 #include "Data/Ui/numeric_widget_event_table.h"
 #include "Data/Ui/ribbon_blend_resource_data.h"
 #include "System/engine_data_source.h"
+#include "N64eng/n64eng.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /**
  * Sets the clip rectangle of numeric widgets.

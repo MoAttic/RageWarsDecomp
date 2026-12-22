@@ -25,10 +25,8 @@ extern unsigned int Audio_GetDecodeFramesRemaining(void);
 extern void Audio_ClearDecodeFramesRemaining(void);
 #if defined(VERSION_DE)
 extern u8 g_alternateGraphicsMicrocodeText[4496];
-extern u8 g_audioMicrocodeText[3616];
 extern u8 g_graphicsMicrocodeData[1056];
 extern u8 g_alternateGraphicsMicrocodeData[1008];
-extern u8 g_audioMicrocodeData[704];
 #endif
 #if defined(VERSION_US_REV1)
 extern u16 g_audioTransformBandEnds[16];

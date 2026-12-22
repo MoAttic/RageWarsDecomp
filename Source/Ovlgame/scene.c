@@ -31,6 +31,8 @@
 #include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Engine/scene_loadlevelresources.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
+#include "Cbarrel/barrel_spawnflaggedeffects.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 
 extern void Cache_DrainAndCompactResources(s32 unusedHeap);
 

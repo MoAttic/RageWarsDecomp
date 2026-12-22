@@ -16,6 +16,8 @@
 #include "Menu/Pak/profile.h"
 #include "Frontend/frontend.h"
 #include "Frontend/widget_drawtextwidget.h"
+#include "Common/frontend_clock_state.h"
+#include "Engine/session.h"
 
 /* Allocates and zeroes an overlay node, copies the header of the owner's tree root into it, tags it as an overlay node, links it to its owner and the given value, inserts it under the root through Node_InsertWidgetBefore and records it as the owner's overlay. */
 

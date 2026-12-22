@@ -15,6 +15,7 @@
 #include "Engine/defs.h"
 #include "Menu/menu_createmenufromparameters.h"
 #include "Common/player_getplayerindex.h"
+#include "Control/control.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #include "Menu/Items/game_and_player_options.h"
 #endif

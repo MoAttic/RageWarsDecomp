@@ -1,6 +1,7 @@
 #ifndef PICKUP_PICKUP_ADDRESS_SYMBOLS_H
 #define PICKUP_PICKUP_ADDRESS_SYMBOLS_H
 #include "types.h"
+#include "Common/earlier_record_types.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern const EarlyPickupLabel g_earlyPickupLabels[103];
 extern const u32 g_earlyPickupHandlePowerWeaponPickup[];

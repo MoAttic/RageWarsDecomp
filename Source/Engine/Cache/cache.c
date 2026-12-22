@@ -6,6 +6,7 @@
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/session.h"
+#include "Scene/cache_allocatememory.h"
 
 /* CACHE_INITIALIZERESOURCECACHE.CPP */
 

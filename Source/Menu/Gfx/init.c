@@ -1,6 +1,7 @@
 #include "Math/xmath_evaluateexponentialdouble.h"
 #include "Resmgr/resmgr_stream_io.h"
 #include "Menu/Gfx/init.h"
+#include "Common/texture.h"
 
 void Gfx_InitializeFrontendServices(void) {
     XStdio_InitializeStreams();

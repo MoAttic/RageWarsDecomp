@@ -6,6 +6,9 @@
 #include "Common/packed_callback_symbols.h"
 #include "Menu/player_settings_text.h"
 #include "Common/pakqueuestate.h"
+#include "Control/control.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 struct ParamsPakAllocateMenu;
 struct Dialog;

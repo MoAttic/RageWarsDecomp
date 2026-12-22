@@ -1,6 +1,9 @@
 #include "Menu/levelselect_types.h"
 #include "Menu/encoded.h"
 #include "Menu/menu_address_symbols.h"
+#include "Control/control.h"
+#include "Render/setn64_updatefadetransition.h"
+#include "Engine/Audio/T2SoundElement.h"
 /* The unlock bit of a level: an inlined switch whose default (level 0 and level >= 11) is 0x10000; levels 6 and 7 hold swapped bits. */
 static inline s32 levelBit(s32 level) {
     s32 bit;

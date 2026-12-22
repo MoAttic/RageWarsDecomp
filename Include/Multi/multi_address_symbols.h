@@ -7,11 +7,10 @@
 #include "Common/triple.h"
 #include "Frontend/frontend_address_symbols.h"
 /* Symbols that exist only at a fixed ROM address; each is referenced through its address. */
-extern char g_playerSettingsSlotNumberFormat[];
 extern char g_playerViewRenderContextPlayerNamesDe[];
 #include "Data/Common/common_resource_link_words.h"
 extern struct List g_controllerPakEnabledDialogResource;
-extern char g_menuResidentRegionStart;
+extern u8 g_menuResidentRegionStart[];
 extern char Player_FreeAlternatePlayerSettingsScreen_Address[];
 extern char Frontend_HandleProfileResetConfirm_Address[];
 extern char addrLow_Frontend_FreeEquipmentScreen[];

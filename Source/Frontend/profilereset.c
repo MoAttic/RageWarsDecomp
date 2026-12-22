@@ -2,6 +2,7 @@
 #include "Frontend/frontend_dispatchprofileresetevent.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/stream.h"
+#include "Common/frontend_clock_state.h"
 
 #if defined(VERSION_EU_X)
 #include "Ai/playerprofile.h"

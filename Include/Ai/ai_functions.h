@@ -70,7 +70,8 @@ struct TransientDamagePlayerView;
 struct TransientPlayerDamagePacket;
 void Playerai_CreditDamageSource(struct TransientDamagePlayerView *damagedPlayer, struct TransientPlayerDamagePacket *damagePacket);
 void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
-f32 Rumble_SamplePackedFloatRange(s32 packedRange);
+/* Takes a PackedFloatRange by value; one caller passes the packed word. */
+f32 Rumble_SamplePackedFloatRange();
 void Triggered_PositionPlatformRider(struct MovingPlatformActorView *, struct MovingPlatformMotionStateView *);
 void Turret_Move(struct Owner *owner, struct Rider *rider, s32 mode, struct SharedPlayer *target);
 s32 XPlus_NextRandomInteger(void);

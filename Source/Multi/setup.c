@@ -7,6 +7,7 @@
 #include "Game/game.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Data/Ovltbl/items_copylocalizedplayernamesuffix.h"
+#include "Menu/menu_createmenufromparameters.h"
 
 #if defined(VERSION_DE)
 

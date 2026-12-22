@@ -64,6 +64,8 @@
 #include "Engine/gregion.h"
 #include "Sound/playerai_sequence_waits.h"
 #include "Ai/ai_address_labels.h"
+#include "Control/control_cycleactorsnapshotmode.h"
+#include "Camera/gsky.h"
 #if ((defined(VERSION_EU))) || ((defined(VERSION_EU_X)))
 #endif
 #include "Ai/cbarrel.h"
@@ -72,6 +74,7 @@
 #include "Camera/ccinema_updatesequence.h"
 #include "Common/cache_allocateresource.h"
 #include "Frontend/player.h"
+#include "Engine/trigger_links.h"
 
 /* Player state, projectiles, effects and linked-actor transitions. */
 /* Apply player transitions, regional control gates, and localized linked-actor notifications. */

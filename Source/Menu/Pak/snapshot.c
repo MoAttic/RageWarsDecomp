@@ -19,6 +19,7 @@
 #include "Common/game_session.h"
 #include "Menu/Pak/snapshot_payload.h"
 #include "Engine/defs.h"
+#include "Resmgr/resmgr_string_memory.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

@@ -5,6 +5,8 @@
 
 extern struct ResidentEventHandlerEntry g_titleButtonEventTable[];
 extern struct FieldRow g_titleButtonEventActorKinds[];
+#if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 extern WidgetEventHandler g_titleButtonEventHandlers;
+#endif
 
 #endif

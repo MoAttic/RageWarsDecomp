@@ -2,6 +2,7 @@
 #include "Menu/Misc/cmenuprofile_activatefirstconfirmingplayer.h"
 #include "Common/rg.h"
 #include "Menu/player_settings_text.h"
+#include "Control/control.h"
 
 #if defined(VERSION_EU)
 unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {

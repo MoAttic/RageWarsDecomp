@@ -5,6 +5,7 @@
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Ui/smp_slider.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* Marks the command list menu as dimmed, plays the menu click sound, dims every child of the list except the kind-8 ones, and returns zero. */
 

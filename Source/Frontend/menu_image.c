@@ -4,6 +4,7 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit MENU_IMAGE.CPP */
 /**

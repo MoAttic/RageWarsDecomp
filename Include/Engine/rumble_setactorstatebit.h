@@ -3,8 +3,7 @@
 #include "Common/animationtriggerdefinition.h"
 #include "types.h"
 #include "Common/world.h"
-extern s32 Rumble_TestActorStateBit(void *, void *);
-extern s32 Rumble_TestActorStateBit(void *worldState, void *actorPointer);
+#include "Engine/actor_state_bits.h"
 
 
 #endif

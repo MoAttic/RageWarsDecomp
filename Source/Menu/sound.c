@@ -9,6 +9,9 @@
 #include "Menu/Sound/menu_applysoundsliders_symbols.h"
 #include "Common/player_join_requests.h"
 #include "Menu/Sound/menu_dispatchsoundsliderevent_symbols.h"
+#include "Smp/smp_slider.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
 

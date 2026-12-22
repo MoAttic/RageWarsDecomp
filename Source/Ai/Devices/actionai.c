@@ -11,6 +11,7 @@
 #include "Gsky/sky_posttargetedscreenmessage.h"
 #include "Engine/rumble_setactorstatebit.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Camera/camera.h"
 
 
 #if defined(VERSION_EU_X)

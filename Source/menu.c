@@ -2,6 +2,11 @@
 #include "Frontend/frontend_openresourcearchive.h"
 #include "Frontend/widget_drawtextwidget.h"
 #include "Menu/localized_game_option_choices.h"
+#include "Common/frontend_clock_state.h"
+#include "Smp/smp_button.h"
+#include "Smp/smp_slider.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 #if ((defined(VERSION_EU_X))) || ((defined(VERSION_EU) || defined(VERSION_EU_X))) || ((defined(VERSION_DE)))
 #include "Menu/scroll.h"
 #endif

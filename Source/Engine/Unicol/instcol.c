@@ -4,6 +4,7 @@
 #include "System/engine_data_source.h"
 #include "Collide/ccollision_intersectsegmentbox.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Engine/session.h"
 
 /* INSTCOL.CPP */
 

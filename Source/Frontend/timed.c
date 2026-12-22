@@ -7,6 +7,8 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menu_image.h"
 #include "Common/packed_callback_symbols.h"
+#include "Common/frontend_clock_state.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 
 /* unit TIMED.CPP */
 #if defined(VERSION_EU_X)

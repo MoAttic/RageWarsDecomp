@@ -2,6 +2,9 @@
 #include "Frontend/archivedata.h"
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Control/control.h"
+#include "Common/frontend_clock_state.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit FRONTEND_CREATEPAKPROFILESCREENDE.CPP */
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)

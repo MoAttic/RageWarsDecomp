@@ -4,6 +4,7 @@
 #include "Common/listheader.h"
 #include "Level/actionhit.h"
 #include "Engine/rumble_setactorstatebit.h"
+#include "Engine/events.h"
 
 typedef struct BreakableContactRule {
     u32 flags;

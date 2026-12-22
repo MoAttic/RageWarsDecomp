@@ -5,6 +5,7 @@
 #include "Ui/smp_slider.h"
 #include "Menu/Choice/menu_advancefademeter_symbols.h"
 #include "Menu/choice.h"
+#include "Smp/smp_slider.h"
 
 #if defined(VERSION_DE)
 #define ID_SCREEN 920

@@ -9,6 +9,8 @@
 #include "Ui/scenariosetupscreen.h"
 #include "Common/statepair.h"
 #include "Frontend/controllerpak_message_pool.h"
+#include "Game/game.h"
+#include "Frontend/widget_findwidgetatpoint.h"
 
 /* Calls InitFrontendMenus and Tsmos_DeactivateControllerState, then SmXlate_SwitchScreen with 0x11. */
 

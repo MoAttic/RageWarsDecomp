@@ -3,6 +3,8 @@
 #include "Render/rangenode.h"
 #include "Menu/Character/character_symbols.h"
 #include "Menu/Items/character.h"
+#include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/widget_findwidgetatpoint.h"
 #if ((defined(VERSION_DE)))
 #endif
 

@@ -62,7 +62,7 @@ void Vhandler_InitializePagerEuroExtended(void) {
     g_resourcePager.regions.source = (u8 (*)[4096])((u32) g_pagerCartridgeData | 0xB0000000);
     g_resourcePager.fD72 = 0;
     if (Defs_GetMemorySize() > 5242879) {
-        Cartridge_ReadChunksAndWait(g_cartridgeReadWorker, g_pagerCartridgeData, g_pagerExpansionDataSize, extra);
+        Cartridge_ReadChunksAndWait(&g_cartridgeReadWorker, g_pagerCartridgeData, g_pagerExpansionDataSize, extra);
     }
     if (extra != 0) {
         osMapTLB(0, 0x1FE000, 0x400000, extra + K0BASE, -1, 7);
@@ -461,7 +461,7 @@ void Vhandler_RunPageLoadWorker(void *threadArg) {
     for (;;) {
         osRecvMesg(&g_resourcePager.pending, &message, 1);
         if (*((ResourcePageJob *)message)->slot == 0xFF) {
-            Cartridge_ReadChunksAndWait(g_cartridgeReadWorker, ((ResourcePageJob *)message)->source, (void *)((((ResourcePageJob *)message)->size + 1) & ~1),
+            Cartridge_ReadChunksAndWait(&g_cartridgeReadWorker, ((ResourcePageJob *)message)->source, (void *)((((ResourcePageJob *)message)->size + 1) & ~1),
                              (uintptr_t)&g_pagerPageStorage + (((ResourcePageJob *)message)->mapping->index << 12));
             osInvalDCache(&g_pagerPageStorage + (((ResourcePageJob *)message)->mapping->index << 12), 0x1000);
             osInvalICache(&g_pagerPageStorage + (((ResourcePageJob *)message)->mapping->index << 12), 0x1000);

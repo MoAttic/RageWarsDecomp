@@ -2,6 +2,8 @@
 #include "Common/pakqueuestate.h"
 #include "Render/resident_texture_menu_views.h"
 #include "Engine/tengine.h"
+#include "Camera/camera.h"
+#include "Common/font_style_and_glyph_operations.h"
 #if defined(VERSION_US_REV1)
 #include "Engine/textload.h"
 #endif

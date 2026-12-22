@@ -7,6 +7,10 @@
 #include "Common/game_session.h"
 #include "Menu/localized_game_option_choices.h"
 #include "Node/node_configurescrolledtablecell.h"
+#include "Common/widget_texture_retention.h"
+#include "Menu/menu_advancefademeter.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit OPTIONS.CPP */
 #if defined(VERSION_US) || defined(VERSION_US_REV1)

@@ -6,6 +6,7 @@
 #include "Common/self.h"
 #include "Engine/defs.h"
 #include "Data/Engine/Audio/audio_tables.h"
+#include "Engine/session.h"
 
 /* AUDIO.CPP */
 

@@ -36,7 +36,7 @@ void Camera_UpdateViewProjectionAndEffects(struct GameplayCamera *camera);
 struct ScreenMessageOwner;
 void Camera_UpdateViewportLayoutAndBounds(struct ScreenMessageOwner *state);
 extern const char g_camerasText[];
-extern CCameraText * Camera_PostScreenMessage(struct ScreenMessageOwner *owner, struct GameplayCamera *pool, u8 *text);
+#include "Camera/camera_postscreenmessage.h"
 
 
 

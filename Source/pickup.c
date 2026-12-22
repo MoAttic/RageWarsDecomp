@@ -16,6 +16,9 @@
 #include "Engine/session.h"
 #include "Data/Common/common_resource_link_words.h"
 #include "Weapon/weapon.h"
+#include "Engine/trigger_links.h"
+#include "Camera/camera.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 
 /* Each lookup returns the record of its pickup definition table whose id matches, or null when none does. */
 static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32 id) {

@@ -13,6 +13,7 @@
 #include "Track/track_drawtrackoverlay.h"
 #include "Render/timed_session_transitions.h"
 #include "Engine/trigger_links.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 
 /* LINK_DISPATCHMATCHINGTRIGGERS.CPP */
 

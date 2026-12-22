@@ -1,3 +1,4 @@
+#include "Common/menulistscreen.h"
 #if defined(VERSION_DE)
 
 
@@ -153,7 +154,7 @@ unsigned int k_LibsnEnumeratememoryrangesEncodedWords[1055] = {
     0x00000E08, 0x00000003, 0x0042417C, 0x00000E06, 0x00000003, 0x00423A00, 0x00000E03, 0x00000003,
     0x0042414C, 0x00000002, 0x00000003, 0x004242E8, 0x00000001, 0x00000003, 0x00423F08, 0x0000000A,
     0x00000003, 0x00424294, 0x00000000, 0x00000000, 0x00000000, 0x11413313, 0x00130BCA, (unsigned int)g_playerSettingsTapText,
-    (unsigned int)&g_playerSettingsSlotNumberFormat[4], (unsigned int)g_playerSettingsSlotNumberFormat, (unsigned int)g_playerSettingsMixedText, (unsigned int)g_playerSettingsSlotNumberFormat, (unsigned int)g_playerSettingsMixedText, (unsigned int)&g_playerSettingsSlotNumberFormat[4], (unsigned int)g_playerSettingsTapText, 0x00000000,
+    ((unsigned int)&g_playerSettingsSlotNumberFormat + 4), (unsigned int)&g_playerSettingsSlotNumberFormat, (unsigned int)g_playerSettingsMixedText, (unsigned int)&g_playerSettingsSlotNumberFormat, (unsigned int)g_playerSettingsMixedText, ((unsigned int)&g_playerSettingsSlotNumberFormat + 4), (unsigned int)g_playerSettingsTapText, 0x00000000,
     0xEDBDE133, 0x62041300, 0xF001FFCB, 0x00000000, 0x000001A4, 0x00000002, 0x00000000, 0x00000001,
     0xFFFFFFFF, 0x00000002, 0xFFFFFFFF, 0x00000156, 0x00000002, 0x00000001, 0xFFFFFFFF, 0x00000002,
     0xFFFFFFFF, 0x00000000, 0x00000155, 0x00000002, 0x00000002, 0x00000001, 0x00000003, 0x00000004,

@@ -3,6 +3,7 @@
 #include "Collide/ccollision_intersectsegmentbox.h"
 #include "Engine/Unicol/Instcol/instcol.h"
 #include "Engine/Unicol/polycol.h"
+#include "Engine/session.h"
 
 /* POLYCOL_TRACEGEOMETRY.CPP */
 

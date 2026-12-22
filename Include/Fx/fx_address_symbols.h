@@ -12,14 +12,12 @@ extern f32 g_cameraVolumeBoundsMinZ;
 struct ParticleQuadRenderSetup;
 extern struct ParticleQuadRenderSetup g_particleQuadRenderSetup;
 extern s32 g_menuModelFillEnabled;
-extern char g_artsendNextTextureHoldCount[];
 extern char g_artsendToggleButtonHeld[];
 extern char g_pakNoteTypeTelsetLabelCell[];
 extern char g_pakNoteTypeTelsetLabelText[];
 extern char g_pickupAmmoDefinitions[];
 #include "Common/screenmessagesubstitution.h"
 extern char g_artsendPreviousPageHoldCount[];
-extern char g_artsendPreviousTextureHoldCount[];
 extern char addrLow_Pickup_ApplySpecialPickupEntryVariant1[];
 extern char addrLow_Pickup_HandlePowerWeaponPickupEntryVariant1[];
 extern char addrLow_Pickup_ApplyAmmoEntryVariant1[];

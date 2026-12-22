@@ -6,6 +6,7 @@
 #include "Common/packed_callback_symbols.h"
 #include "Engine/Audio/Audiomgr/audiomgr_worker_dma_and_frame.h"
 #include "Engine/Audio/AUDIOMGR.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 
 /* AUDIOMGR.CPP */
 
@@ -27,7 +28,7 @@ void Audiomgr_InitHeap(void) {
     XPlus_FillMemory(heapStart, 0, size);
     Heap_InitializeArena(&g_runtimeHeap, heapStart, size);
     Cache_StartResourceLoadWorker(&g_resourceCacheWorker, 3);
-    Cartridge_StartReadWorker(g_cartridgeReadWorker, 4);
+    Cartridge_StartReadWorker(&g_cartridgeReadWorker, 4);
 
 #if defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
 Vhandler_InitializePagerEuroExtended

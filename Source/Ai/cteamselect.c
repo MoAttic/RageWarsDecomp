@@ -12,6 +12,9 @@
 #include "Cteamselect/cteamselect_drawteamwheel.h"
 #include "Ai/Weapon/weapon.h"
 #include "Common/navigation_actor_search_views.h"
+#include "Camera/camera.h"
+#include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /**
  * Draws the weapon wheel icons at their view positions, highlighting the selected slot and dimming weapons without ammo.

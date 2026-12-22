@@ -4,6 +4,8 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "XFiles/x_plus.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Engine/Audio/T2SoundElement.h"
+#include "Ui/XFiles/x_plus.h"
 
 /* unit JOIN_CYCLEJOINREQUESTRANK.CPP */
 #if defined(VERSION_DE)

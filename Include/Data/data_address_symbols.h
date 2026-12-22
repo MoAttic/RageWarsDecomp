@@ -53,7 +53,7 @@ extern char addrLow_Player_SelectNextPlayerSettingsEntry[];
 extern char addrLow_Player_SelectPreviousAlternatePlayerSettingsEntry[];
 extern char addrLow_Player_SelectPreviousPlayerSettingsEntry[];
 #endif
-#if (defined(VERSION_DE) || defined(VERSION_EU_X)) && defined(VERSION_DE)
+#if defined(VERSION_DE) || defined(VERSION_EU_X)
 extern char addrLow_Frontend_CreateProfileResetScreenGerman[];
 extern char addrLow_Frontend_DispatchProfileResetEvent_case0[];
 extern char addrLow_Frontend_WrapNodePairGerman[];
@@ -160,9 +160,7 @@ extern char addrLow_Weapon_EaseSpinAndUpdateFeedback_de[];
 extern char addrLow_Weapon_TranslateEventSixByPitch_de[];
 extern char addrLow_Weaponai_DecaySpinAndActivateEffect_de_eu[];
 extern char addrLow_Weapon_UpdateHeldAlternateFire[];
-#if defined(VERSION_EU)
 extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
-#endif
 #if defined(VERSION_US_REV1)
 extern char s_justinText[8];
 #endif
@@ -190,9 +188,7 @@ extern char addrLow_Playerai_OffsetActorForForceMarker[];
 #if defined(VERSION_DE)
 extern char *g_resultTrialsCompleteTranslations[];
 #endif
-#if !(defined(VERSION_US) || defined(VERSION_US_REV1)) && defined(VERSION_DE)
 extern char addrLow_ScenarioSetup_EndSetupInput[];
-#endif
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 extern char *g_playModeAbbreviationSlots[4];
 #endif

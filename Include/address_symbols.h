@@ -2,6 +2,7 @@
 #define ADDRESS_SYMBOLS_H
 #include "types.h"
 #include "Pr/gbi.h"
+#include "Common/earlier_record_types.h"
 extern char addrLow_Character_CreateSelectionMenuGerman[];
 extern s32 g_lightingBufferIndex;
 #if defined(VERSION_DE)

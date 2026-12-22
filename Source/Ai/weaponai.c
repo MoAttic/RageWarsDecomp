@@ -17,6 +17,7 @@
 #include "Render/playerai_toggleforcemarker.h"
 #include "Ai/player_alternate_fire.h"
 #include "Weapons/player_updatefragtagselection.h"
+#include "Camera/camera.h"
 
 /**
  * Draws a red marker quad at the node's matrix and an optional red particle quad.

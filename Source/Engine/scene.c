@@ -53,6 +53,7 @@
 #include "Common/animationtriggerdefinition.h"
 #include "Setn64/setn64_updateframetiming.h"
 #include "Scene/scene_findtrackedactors.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)

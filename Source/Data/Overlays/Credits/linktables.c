@@ -7,6 +7,7 @@
 #include "Ai/weaponai.h"
 #include "Weapons/charge_and_linked_actor_handles.h"
 #include "Data/data_address_symbols.h"
+#include "Ai/ai_functions.h"
 /* G_WEAPONSTATECALLBACKRECORDWORDS_EU.CPP */
 #if defined(VERSION_EU)
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"

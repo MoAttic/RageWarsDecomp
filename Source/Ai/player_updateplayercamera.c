@@ -43,6 +43,8 @@
 #include "Ai/Weapon/weapon.h"
 #include "Ai/weaponselect.h"
 #include "Frontend/player.h"
+#include "Engine/trigger_links.h"
+#include "Ai/ai_functions.h"
 
 /* Draws a player's HUD for one frame unless the game state is 8 or 11: ticks the HUD animations,
    draws the health counter and its hurt flash (four corner sprites in an environment colour that

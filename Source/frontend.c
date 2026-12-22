@@ -14,6 +14,11 @@
 #include "Frontend/frontend_updateslidergeometry.h"
 #include "menu.h"
 #include "Data/data_address_symbols.h"
+#include "Common/frontend_clock_state.h"
+#include "Frontend/scenario_result_rows.h"
+#include "Frontend/scenario_cup_catalogue.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit SLOT.CPP */
 #if defined(VERSION_US_REV1) || defined(VERSION_US) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)

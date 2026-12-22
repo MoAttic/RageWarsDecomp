@@ -7,6 +7,8 @@
 #include "Resmgr/frame_heap_lifetime.h"
 #include "Ui/Tsmos/Smp/smp_flicker.h"
 #include "Ui/Tsmos/TSMOS.h"
+#include "Engine/Cache/decmprsr.h"
+#include "Frontend/pakprofile.h"
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_DE) || defined(VERSION_EU_X)
 #include "Resmgr/stream.h"

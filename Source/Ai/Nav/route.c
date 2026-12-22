@@ -1,4 +1,5 @@
 #include "Ai/portal_isnodemovementblocked.h"
+#include "Ai/Nav/Route/route.h"
 
 extern void Portal_ResetSearchState(struct CNavData_t *graph);
 

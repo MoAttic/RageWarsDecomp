@@ -4,8 +4,6 @@
 #include <Pr/os_internal_reg.h>
 #include "Ui/XFiles/x_plus.h"
 
-extern OSPiHandle *g_peripheralHandleList;
-
 OSPiHandle *osCartRomInit(void)
 {
     u32 domain = 0;

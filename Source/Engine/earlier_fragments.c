@@ -46,7 +46,6 @@ struct { char tag[4]; unsigned short fields[2]; } g_earlierEquA = { "equA", { 0x
 
 /* Each entry selects a pair of five float rows. The repeated radius
  * of five describes the opposing points and the five sided pattern. */
-typedef float EarlierPatternPair[2][5];
 EarlierPatternPair *g_earlierPatternPairs[6] = {
     &g_earlierPatterns[0], &g_earlierPatterns[1], &g_earlierPatterns[2],
     &g_earlierPatterns[5], &g_earlierPatterns[8], &g_earlierPatterns[9]
@@ -54,7 +53,6 @@ EarlierPatternPair *g_earlierPatternPairs[6] = {
 
 struct { char tag[4]; unsigned short fields[2]; } g_earlierPatternEqu = { "equ\374", { 0x0300, 0x0094 } };
 
-typedef unsigned int ObjectTailEntry[4];
 struct { char suffix[8]; ObjectTailEntry *entry; } g_earlierAirTail = {
     "R_TO_AIR", &g_objectTailEntries[18]
 };

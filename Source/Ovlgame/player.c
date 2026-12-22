@@ -29,6 +29,9 @@
 #include "Common/pakqueuestate.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Voice/voice.h"
+#include "Engine/trigger_links.h"
+#include "Engine/contpad.h"
+#include "Control/control_cycleactorsnapshotmode.h"
 
 #if defined(VERSION_US_REV1)
 /* ROM offsets of the actor part tables: each version names its own copies. */

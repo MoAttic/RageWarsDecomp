@@ -11,6 +11,7 @@
 #include "Engine/Scene/scene_findtrackedactors.h"
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Scene/scene_findtrackedactors.h"
+#include "Engine/session.h"
 
 /* Runs a computer player's engagement timer: while the countdown is positive it rerolls the
    wait as the config's base at 8 plus a random share (scale g_timedActionWaitRandomScale) of its spread

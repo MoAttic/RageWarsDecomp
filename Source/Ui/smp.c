@@ -2,6 +2,7 @@
 #include "Frontend/frontend_configureownedimage.h"
 #include "Menu/teammenu.h"
 #include "fx.h"
+#include "Image/frontend_configureownedimage.h"
 
 /**
  * Copies image src into dst when they differ, then fixes the pixel rows of dst through Image_SwizzleImage when the

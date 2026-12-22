@@ -7,6 +7,10 @@
 #include "Menu/menu_createmenufromparameters.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
 #include "Ovlgame/match.h"
+#include "Engine/session.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
+#include "Ai/player.h"
 #if defined(VERSION_US_REV1)
 #endif
 #if defined(VERSION_US_REV1)

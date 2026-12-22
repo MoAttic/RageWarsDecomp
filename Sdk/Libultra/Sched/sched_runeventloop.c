@@ -1,6 +1,8 @@
 #include "Frontend/screen_video_mode.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Sched/sky_postscreenmessage.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 #if !(defined(VERSION_EU) || defined(VERSION_US))
 
@@ -9,7 +11,7 @@
 
 
 
-extern void *SoundVoicePool_GetGlobalState(void);
+#include "Engine/Audio/voice.h"
 extern void SoundVoicePool_StopAll(void *soundVoicePool);
 
 

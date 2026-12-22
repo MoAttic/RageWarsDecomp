@@ -14,6 +14,9 @@
 #include "Common/stagepreset.h"
 #include "Frontend/playmodemenu_state.h"
 #include "types.h"
+#include "Common/frontend_clock_state.h"
+#include "Frontend/archivedata.h"
+#include "Menu/menu_advancefademeter.h"
 
 /* unit FRONTEND_INITPLAYMODEMENU.CPP */
 #if defined(VERSION_EU_X)

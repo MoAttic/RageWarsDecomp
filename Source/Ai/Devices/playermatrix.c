@@ -4,8 +4,6 @@
 #include "Render/triggered_updatetriggeredmotion.h"
 #include "Engine/rumble_setactorstatebit.h"
 
-s32 Rumble_TestActorStateBit(void *, void *);
-
 
 /**
  * Builds the player's matrix from the roll, pitch and yaw, scales it by the player's scale, translates it to the position and swaps the up and forward axes.

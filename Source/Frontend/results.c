@@ -7,6 +7,8 @@
 #include "XFiles/x_plus.h"
 #include "Frontend/scenario_result_rows.h"
 #include "Frontend/menuimage.h"
+#include "Engine/Audio/T2SoundElement.h"
+#include "Ui/XFiles/x_plus.h"
 
 /* unit RESULTS_ANIMATERESULTSOPTIONSSCREEN.CPP */
 #include "Common/player_join_requests.h"

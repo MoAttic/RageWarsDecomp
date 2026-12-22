@@ -7,6 +7,7 @@
 #include "Weapon/weapon.h"
 #include "Data/Overlays/Debug/constants.h"
 #include "Data/data_address_symbols.h"
+#include "Ai/ai_functions.h"
 
 /* OVLSCENE_LOADSCENERESOURCES_DATA.CPP */
 #if !(defined(VERSION_US_REV1))

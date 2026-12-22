@@ -1,3 +1,4 @@
+#include "Engine/Audio/T2SoundElement.h"
 extern float g_scenarioPreviewOffsetY;
 #include "Ui/Tsmos/Screens/scenariosetupscreen.h"
 #include "Common/menulistscreen.h"

@@ -2,6 +2,7 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Image/frontend_configureownedimage.h"
+#include "Frontend/frontend_configureownedimage.h"
 
 /* unit SMP_CONTROLLER_EVENTS.CPP */
 #if defined(VERSION_DE)

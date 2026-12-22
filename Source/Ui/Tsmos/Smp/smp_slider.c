@@ -9,6 +9,7 @@
 #include "Ui/ui_address_symbols.h"
 #include "Frontend/widget_drawtextwidget.h"
 #include "Frontend/widget_findwidgetatpoint.h"
+#include "Engine/Audio/T2SoundElement.h"
 extern char addrLow_SmpList_DestroyController[];
 extern char addrLow_SmpList_HandleDecrementInput[];
 extern char addrLow_SmpList_HandleIncrementInput[];

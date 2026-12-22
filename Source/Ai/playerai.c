@@ -41,6 +41,9 @@
 #include "Gsky/sky.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
+#include "Camera/camera.h"
+#include "Engine/contpad.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #include "Render/rangenode.h"
 #endif

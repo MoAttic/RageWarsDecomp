@@ -4,8 +4,7 @@
 
 /* Earlier build addresses share a layout in both European releases.
  * Sixty link pairs end at the first object. Tail entries have a four word stride. */
-typedef unsigned int ObjectLinkPair[2];
-typedef unsigned int ObjectTailEntry[4];
+#include "Common/earlier_record_types.h"
 
 typedef struct ObjectRecord {
     ObjectTailEntry *tail;

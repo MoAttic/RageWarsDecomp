@@ -5,6 +5,7 @@
 #include "Common/gameplay_sound_table.h"
 #include "Data/data_address_symbols.h"
 #include "Data/Engine/g_miniguntext_words.h"
+#include "Engine/session.h"
 
 /* LINK.CPP */
 

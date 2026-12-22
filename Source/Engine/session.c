@@ -7,6 +7,8 @@
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 #include "types.h"
+#include "Control/control_cycleactorsnapshotmode.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
 #if defined(VERSION_DE)
 #endif
 #if defined(VERSION_DE)

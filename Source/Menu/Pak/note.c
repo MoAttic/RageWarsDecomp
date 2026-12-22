@@ -14,6 +14,7 @@
 #include "Menu/Pak/Note/pak_allocaterenderbuffers_symbols.h"
 #include "Ovlgame/note_releaserenderbuffers.h"
 #include "Menu/Pak/note.h"
+#include "Resmgr/resmgr_string_memory.h"
 
 /* Refreshes the cached directory of the Controller Pak on channel ch: when the directory buffer
    exists it reads the state of each of the 16 notes through osPfsFileState (osPfsFileState),

@@ -2,6 +2,7 @@
 #include "Sequencer/audio_loadmusicsequence.h"
 #include "Engine/Audio/Sequencer/track_sequence_and_volume.h"
 #include "Engine/Audio/sequencer.h"
+#include "Engine/session.h"
 
 /* FADE.CPP */
 

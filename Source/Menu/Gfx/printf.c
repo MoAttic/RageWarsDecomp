@@ -5,6 +5,7 @@
 #include "Common/triple.h"
 #include "Math/xmath_evaluateexponentialdouble.h"
 #include "Menu/Gfx/printf.h"
+#include "Resmgr/resmgr_string_memory.h"
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
 const double g_gfx_FormatFloatingPointConstantWords[28] = {

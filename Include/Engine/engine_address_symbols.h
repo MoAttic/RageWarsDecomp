@@ -9,6 +9,7 @@
 #include "Common/vector.h"
 #include "Menu/Build/earlier_menu.h"
 #include "Pr/gbi.h"
+#include "Common/earlier_record_types.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern const u32 g_earlyCompactReference[];
 extern const u32 g_earlyCompactSequence[];
@@ -93,7 +94,7 @@ extern char g_playerOptionAutoAimOnTextEu[];
 #endif
 extern Gfx *g_displayListCursor;
 extern UnitLight g_pointLightBuffer[];
-#if defined(VERSION_EU)
+#if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern const char g_earlyTextControllerPak[];
 extern const char g_earlyTextEmpty[];
 extern const char g_earlyTextSpace[];

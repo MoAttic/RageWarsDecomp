@@ -6,6 +6,8 @@
 #include "Frontend/frontend_dispatchplayercountevent.h"
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Menu/menu_advancefademeter.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 /* unit FRONTEND_INCREASEPLAYERCOUNT_DATA.CPP */
 const unsigned char s_playerCountFormatStorage[] = {

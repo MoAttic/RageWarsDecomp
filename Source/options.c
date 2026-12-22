@@ -1,6 +1,9 @@
 #include "Common/game_session.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "options.h"
+#include "Smp/smp_slider.h"
+#include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Engine/Audio/T2SoundElement.h"
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 #include "Menu/scroll.h"

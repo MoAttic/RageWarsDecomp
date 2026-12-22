@@ -3,6 +3,8 @@
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Engine/Instance/Statinst/statinst_drawgeometryvariant.h"
 #include "Common/propgeometry.h"
+#include "Engine/cache.h"
+#include "Cache/cache.h"
 
 /* STATINST_INITIALIZEPLACEDPROP.CPP */
 

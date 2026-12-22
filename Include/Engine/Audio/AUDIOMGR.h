@@ -19,7 +19,8 @@ struct AudioFrameTask;
 extern s32 * Audiomgr_InitializeDmaState(s32 * * dmaState);
 
 extern s32 Audiomgr_RenderAudioFrame(struct AudioFrameTask *audioTask, u32 workerArgument);
-extern u8 g_cartridgeReadWorker[];
+struct CartridgeReadWorker;
+extern struct CartridgeReadWorker g_cartridgeReadWorker;
 #if defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
 extern void Vhandler_InitializePagerEuroExtended(s32, s32);
 #endif

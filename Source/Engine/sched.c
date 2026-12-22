@@ -1,5 +1,6 @@
 #include "Common/aiprofile.h"
 #include "Engine/sched.h"
+#include "Engine/Audio/T2SoundElement.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)

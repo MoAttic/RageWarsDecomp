@@ -19,6 +19,10 @@
 #include "Menu/encoded.h"
 #include "address_symbols.h"
 #include "Source/ovlgame.h"
+#include "Control/control.h"
+#include "Control/control_cycleactorsnapshotmode.h"
+#include "Ai/player.h"
+#include "Engine/session.h"
 
 void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
     SceneEffect *sceneEffect;

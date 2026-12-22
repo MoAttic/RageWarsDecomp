@@ -3,6 +3,7 @@
 #include "Resmgr/resmgr_string_memory.h"
 #include "Ui/smp_slider.h"
 #include "Frontend/frontend.h"
+#include "Smp/smp_slider.h"
 
 /**
  * Steps a running fade widget's two progress values toward their targets by phase and moves it to the next phase when they arrive.

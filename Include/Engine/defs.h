@@ -33,7 +33,7 @@ void Defs_SetupPointLights(struct GameplayCamera *view);
 s32 Defs_TestBit(void *bitArray, s32 index);
 
 extern char g_menuResidentRegionEnd;
-extern char g_menuResidentRegionStart;
+extern u8 g_menuResidentRegionStart[];
 extern char g_resourceWordRequestLabel;
 extern u32 osMemSize;
 extern int Defs_IsAddressInStaticRanges(u32 callback);

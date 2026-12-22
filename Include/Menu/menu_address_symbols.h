@@ -7,7 +7,7 @@
 #include "Menu/Title/menu_dispatchtitlebuttoncolumnevent_symbols.h"
 #include "Pr/gbi.h"
 struct TextBoundsText;
-#if defined(VERSION_EU)
+#if defined(VERSION_EU) || defined(VERSION_DE)
 extern char addrLow_CItemValue_BindItemValueField[];
 extern char addrLow_CMenuProfile_AdjustControllerSelection_Objectdata[];
 extern char addrLow_CMenuProfile_BindSelectedDebugField_Objectdata[];
@@ -241,7 +241,6 @@ extern char addrLow_Timer_UpdateManagerStatus[];
 extern char addrLow_Timer_UpdateOperationChoiceLabel[];
 extern char addrLow_Timer_UpdateOwnerChannelLabel[];
 extern char addrLow_Timer_UpdatePreviewDepthLabel[];
-extern char addrLow_pakAllocateMenuSlotHandlers_[];
 extern char g_earlierCMenuProfile_EnableControllerPakAndClearState[];
 extern char g_earlierControllerReturnInitializeScreen1[];
 extern char g_earlierMultiplayerDrawItem4[];

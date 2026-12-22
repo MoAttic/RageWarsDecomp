@@ -12,6 +12,7 @@
 #include "Render/rangenode.h"
 #include "Engine/session.h"
 #include "Ai/Nav/Patrol/patrol.h"
+#include "Camera/camera.h"
 
 /* EVENTS_DELIVERCONTACTEFFECT.CPP */
 

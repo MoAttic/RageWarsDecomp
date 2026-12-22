@@ -8,6 +8,7 @@
 #include "World/barrel_spawnactoreffect_data.h"
 #include "Common/runtime_declarations.h"
 #include "Common/propgeometry.h"
+#include "Cache/cache.h"
 
 /* SIMPLE_DRAWCACHEDMODEL.CPP */
 

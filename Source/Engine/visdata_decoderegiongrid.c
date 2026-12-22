@@ -5,6 +5,7 @@
 #include "Common/approachlocation.h"
 #include "Engine/animpool.h"
 #include "Engine/visdata_decoderegiongrid.h"
+#include "Engine/session.h"
 
 /* VISDATA_DECODEREGIONGRID.CPP */
 
