@@ -3,8 +3,6 @@
 #include "types.h"
 #include "Common/resident_event_handler.h"
 #include "Common/runtime_declarations.h"
-#include "Tengine/s_artsendactivatedtext.h"
-#include "Tengine/s_artsenddeactivatedtext.h"
 struct ResidentState;
 struct ResidentState;
 struct ResidentState {
@@ -82,4 +80,8 @@ extern s32 g_textureFrameCacheFrame;
 extern s32 g_textureFrameCacheVariation;
 extern s32 g_textureFrameCacheWrapS;
 extern s32 g_textureFrameCacheWrapT;
+
+extern const char s_artsendActivatedText[];
+
+extern const char s_artsendDeactivatedText[];
 #endif

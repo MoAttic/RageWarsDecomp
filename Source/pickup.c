@@ -15,7 +15,7 @@
 #include "pickup.h"
 #include "Engine/session.h"
 #include "Data/Common/common_resource_link_words.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 
 /* Each lookup returns the record of its pickup definition table whose id matches, or null when none does. */
 static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32 id) {

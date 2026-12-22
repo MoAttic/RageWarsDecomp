@@ -253,4 +253,8 @@ extern s32 Random_ChooseRandomCharacter(void);
 extern void Random_SetupRandomTeams(void);
 
 extern void Stage_PlaceStageOpponents(void);
+
+extern s32 Random_AddStageOpponent(u8 *);
+
+extern unsigned int VideoModeIds[3][8];
 #endif

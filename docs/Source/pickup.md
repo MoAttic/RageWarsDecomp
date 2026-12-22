@@ -294,6 +294,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [Source/Engine/session](Engine/session.md)
+- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [Source/Engine/session](Engine/session.md)
 - Used By: none
 - Related Blobs: none

@@ -1,7 +1,7 @@
 #include "Menu/pak_records.h"
 #include "Menu/bound.h"
 #include "Render/material_color_and_fog_views.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Menu/Pak/profile.h"
 #include "Engine/Cache/list.h"
 #include "Gobjinst/gobjinst_buildactortransform.h"

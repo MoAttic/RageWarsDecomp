@@ -6,7 +6,6 @@ struct Shared_Game;
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/shared_gameslot.h"
-#include "Common/menu_text.h"
 /* The game settings record. */
 static inline struct Shared_Game *currentGame(void) {
     return &g_gameSettings;
@@ -50,4 +49,13 @@ extern char *g_slotAchievementTextPointers_EveryManForThemselves[];
 #endif
 /* A results text in the language the game settings select. */
 #define RESULTS_TEXT(fixed, table) RW_LOCALIZED_TEXT(fixed, table, table, RESULTS_LANGUAGE)
+
+#if defined(VERSION_EU_X)
+#define RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, language) ((eu_x_table)[language])
+#elif defined(VERSION_EU)
+#define RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, language) ((eu_table)[language])
+#else
+#define RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, language) (fixed)
+#endif
+#define RW_MENU_TEXT(fixed, eu_table, eu_x_table, settings) RW_LOCALIZED_TEXT(fixed, eu_table, eu_x_table, (settings)[0x581])
 #endif

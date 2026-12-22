@@ -7,6 +7,7 @@ extern int g_audioContextInitialized;
 #include "Common/listnode.h"
 #include "Audio/list_and_channel_views.h"
 #include "Audio/audio_chooseweightedsoundvariant.h"
+#include "Common/music_track_volume.h"
 
 
 
@@ -97,4 +98,6 @@ void AudioWorld_RecyclePendingSoundsExceptKey(struct AudioPendingSoundListOwner 
 extern s8 SoundInfo_GetPriority(void *);
 extern s16 SoundInfo_GetFlags(void *);
 extern void Sound_LoadSoundAndSequenceTables(struct GameAudioContext *ctx);
+
+extern void Audio_StopMusic(s32 a);
 #endif

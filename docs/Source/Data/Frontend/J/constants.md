@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: [initialized_runtime_buffers](../../../../Include/Data/initialized_runtime_buffers.md), [menu_box](../../../../Include/Menu/menu_box.md), [weaponai](../../../Ai/weaponai.md)
+- Uses: [Include/Ai/Weapon/weapon](../../../../Include/Ai/Weapon/weapon.md), [initialized_runtime_buffers](../../../../Include/Data/initialized_runtime_buffers.md), [menu_box](../../../../Include/Menu/menu_box.md), [weaponai](../../../Ai/weaponai.md)
 - Used By: none
 - Related Blobs: none

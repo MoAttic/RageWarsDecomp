@@ -10,7 +10,7 @@
 #include "Common/level_spawn.h"
 #include "Common/propgeometry.h"
 #include "types.h"
-#include "Actors/lighting_buildlitmodel.h"
+#include "Engine/Instance/simpinst.h"
 #include "Render/rangenode.h"
 #include "Engine/link.h"
 #include "Geometry/geometry_drawblendparts.h"

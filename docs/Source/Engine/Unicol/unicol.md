@@ -56,6 +56,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [player_sequence_state](../../../Include/Common/player_sequence_state.md), [plane](plane.md), [gregion](../gregion.md)
+- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [player_sequence_state](../../../Include/Common/player_sequence_state.md), [instcol](instcol.md), [plane](plane.md), [gregion](../gregion.md)
 - Used By: none
 - Related Blobs: none

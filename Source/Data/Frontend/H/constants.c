@@ -1,5 +1,5 @@
 #include "Frontend/frontend_data_address_symbols.h"
-#include "CreditsBlankLabel/debuglink.h"
+#include "Data/Overlays/Debug/constants.h"
 #include "Frontend/controllerpak_message_pool.h"
 
 /* G_CONSTANTSENCODEDWORDS.CPP */

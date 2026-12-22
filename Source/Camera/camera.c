@@ -7,7 +7,7 @@
 #include "Common/video_dimensions.h"
 #include "Render/rangenode.h"
 #include "Common/trigger_and_float_value_operations.h"
-#include "Common/heap_arena_entry.h"
+#include "Engine/Cache/list.h"
 #include "Engine/Cinema/cinema.h"
 #include "Engine/session.h"
 #include "Ai/Player/playerai_findtransientplayer.h"

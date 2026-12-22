@@ -5,7 +5,6 @@
 #include "Menu/teammenu.h"
 #include "Gsky/sky_posttargetedscreenmessage.h"
 #include "Menu/Items/Scene/ovlscene_findplacedobjectsbykey.h"
-#include "Common/cache_releaseresource.h"
 #include "Engine/Cinema/cinema.h"
 #include "Common/game_session.h"
 

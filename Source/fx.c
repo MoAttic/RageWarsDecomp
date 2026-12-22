@@ -3,7 +3,7 @@
 #include "Frontend/controllerpak_message_pool.h"
 #include "Fx/eu_screen_message_setup.h"
 #include "Fx/us_screen_message_data.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 #include "Texture/archive_image_records.h"
 #include "Common/game_session.h"
 #include "Common/weapon_marker_and_profile_views.h"

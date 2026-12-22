@@ -1,7 +1,7 @@
 #include "Menu/Pak/Snapshot/snapshot_handlemenuaction_symbols.h"
 #include "../../../Sdk/Include/LIBC.H"
 #include "Common/packed_callback_symbols.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Common/resourcelockstate.h"
 #include "Common/cache_allocateresource.h"
 #include "Common/pak_save_text.h"

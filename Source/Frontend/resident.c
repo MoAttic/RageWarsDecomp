@@ -6,7 +6,7 @@
 #include "System/sound_context_music_and_voice_control.h"
 #include "Common/statepair.h"
 #include "Common/game_session.h"
-#include "Scenariosetupscreen/scenariosetupscreen.h"
+#include "Game/game.h"
 
 /* unit FRONTEND_FREEPAGE67SCREEN.CPP */
 /* Releases the object g_residentChoiceScreen holds through Cache_FreeMemory, clears g_residentChoiceScreen, calls Tsmos_SetMenuModelFlag with 2

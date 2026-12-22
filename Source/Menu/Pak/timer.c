@@ -8,7 +8,7 @@
 #endif
 #include "Menu/Pak/snapshot_payload.h"
 #include "Ui/XFiles/x_plus.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Common/resourcelockstate.h"
 #include "Common/cache_allocateresource.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

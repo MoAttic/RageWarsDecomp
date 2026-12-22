@@ -3,7 +3,6 @@
 #include "types.h"
 
 #include "Common/osthread_s.h"
-#include "Sirawread/sirawread.h"
 
 #if defined(VERSION_US_REV1)
 extern const unsigned char g_audioResamplerSourceText[];
@@ -23,4 +22,6 @@ extern const char s_pirawreadText[15];
 
 extern s32 g_signalProcessorDmaAssertText;
 extern const char s_sprawdmaText[14];
+
+extern const char s_sirawreadText[];
 #endif

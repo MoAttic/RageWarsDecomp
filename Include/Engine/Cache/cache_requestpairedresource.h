@@ -4,7 +4,7 @@
 #include "Common/manager.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/packed_callback_symbols.h"
-#include "Common/heap_arena_entry.h"
+#include "Engine/Cache/list.h"
 #include "Common/packed_callback_symbols.h"
 #include "types.h"
 #include "Engine/Cache/cache.h"

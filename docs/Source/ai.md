@@ -712,6 +712,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [playerai_updatedelayeddamage__player](../Include/Ai/playerai_updatedelayeddamage__player.md), [player_action_and_pose_views](../Include/Common/player_action_and_pose_views.md), [player_sequence_state](../Include/Common/player_sequence_state.md), [material_color_and_fog_views](../Include/Render/material_color_and_fog_views.md), [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md), [cteamselect](Ai/cteamselect.md), [PLTFMCOL](Engine/Unicol/PLTFMCOL.md), [defs](Engine/defs.md), [Source/Engine/session](Engine/session.md)
+- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [playerai_updatedelayeddamage__player](../Include/Ai/playerai_updatedelayeddamage__player.md), [player_action_and_pose_views](../Include/Common/player_action_and_pose_views.md), [player_sequence_state](../Include/Common/player_sequence_state.md), [material_color_and_fog_views](../Include/Render/material_color_and_fog_views.md), [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md), [cteamselect](Ai/cteamselect.md), [PLTFMCOL](Engine/Unicol/PLTFMCOL.md), [instcol](Engine/Unicol/instcol.md), [defs](Engine/defs.md), [Source/Engine/session](Engine/session.md)
 - Used By: none
 - Related Blobs: none

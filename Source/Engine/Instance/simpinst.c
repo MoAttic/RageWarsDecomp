@@ -4,7 +4,7 @@
 #include "Particle/ghot_dispatchattachmenteffects_data.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Geometry/geometry_drawblendparts.h"
-#include "Actors/lighting_buildlitmodel.h"
+#include "Engine/Instance/simpinst.h"
 #include "World/barrel_spawnactoreffect_data.h"
 
 /* SIMPLE_DRAWCACHEDMODEL.CPP */

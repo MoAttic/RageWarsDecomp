@@ -1,7 +1,7 @@
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
 #include "Engine/Unicol/PLTFMCOL.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Ai/ai_functions.h"
 #if defined(VERSION_US_REV1)
 #endif

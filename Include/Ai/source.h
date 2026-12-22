@@ -51,11 +51,11 @@
 #include "Common/player_item_inventory.h"
 #include "Common/objb.h"
 #include "types.h"
-#include "Common/measured.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/sharedplayer.h"
 #include "Actor/actor.h"
+#include "Common/obj.h"
 extern float g_actorDefaultLevelPair;
 
 extern double g_actorMovementKindUnsignedHealthBias;
@@ -101,4 +101,9 @@ typedef struct Source Source;
 
 
 extern f32 InstHdr_GetActorTargetHeight(u8 *player);
+
+/* Measured 1-byte access at 0x1D9; storage view, complete object unknown. */
+/* Measured 4-byte access at 0x138; storage view, complete object unknown. */
+/* Measured 4-byte access at 0x130; storage view, complete object unknown. */
+/* Measured 4-byte access at 0x1E4; storage view, complete object unknown. */
 #endif

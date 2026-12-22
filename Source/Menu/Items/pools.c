@@ -8,7 +8,7 @@
 #include "Gsky/sky_posttargetedscreenmessage.h"
 #include "Common/resourcelockstate.h"
 #include "Common/cache_allocateresource.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 
 /* Initializes camera transforms, viewport state, clipping records, and resource lists. */
 

@@ -38,11 +38,11 @@
 #include "Engine/Instance/Gobjinst/gobjinst_drawteammaskedmodel.h"
 #include "Engine/Unicol/PLTFMCOL.h"
 #include "Ai/shared_pickupgoalnode.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Ai/player_updateplayercamera.h"
 #include "Ai/Weapon/weapon.h"
 #include "Ai/weaponselect.h"
-#include "Engine/gameobject_loadmodel.h"
+#include "Frontend/player.h"
 
 /* Draws a player's HUD for one frame unless the game state is 8 or 11: ticks the HUD animations,
    draws the health counter and its hurt flash (four corner sprites in an environment colour that

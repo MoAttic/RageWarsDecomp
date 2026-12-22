@@ -9,7 +9,7 @@
 #include "Common/trigger_and_float_value_operations.h"
 #include "Common/controller_motor_state.h"
 #include "Common/os_timer_interrupt_internals.h"
-#include "Common/heap_arena_entry.h"
+#include "Engine/Cache/list.h"
 #include <platform_sdk.h>
 #include <Pr/os_internal_reg.h>
 #include <Pr/os_internal_si.h>

@@ -1,7 +1,6 @@
 #ifndef ENGINE_CACHE_LIST_H
 #define ENGINE_CACHE_LIST_H
 #include "types.h"
-#include "Common/heap_arena_entry.h"
 
 struct IntrusiveList;
 void List_PrependIntrusive(void *list, void *node);
@@ -18,4 +17,12 @@ void *List_CountIntrusiveNodes(void *intrusiveList);
 void List_InitializeIntrusive(struct IntrusiveList *list, s32 prevOffset, s32 nextOffset);
 void List_InsertBeforeIntrusive(void *list, s32 anchorNode, s32 insertedNode);
 void List_MoveIntrusiveToHead(void *list, s32 nodeToMove);
+
+/* Initializes an empty list whose nodes keep their links at the given offsets. */
+
+
+/* Appends node at the tail and returns the new count. */
+
+
+struct HeapArenaBlockList;
 #endif

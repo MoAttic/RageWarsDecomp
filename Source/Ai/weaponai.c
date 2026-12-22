@@ -3,7 +3,7 @@
 #include "Engine/Audio/channel.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "Ai/weaponai.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 #include "Common/playerprofiles.h"
 #include "Common/ai_behaviour_types.h"
 #include "Ai/Player/player_getammocapacity.h"

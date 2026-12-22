@@ -7,7 +7,6 @@
 #include "Gsky/sky.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
-#include "Ppdecom/ppdecom_quicksortrecords.h"
 #include "Textload/textload_readtextureanimationinfo.h"
 #include "Cache/cache_allocateresourceat.h"
 

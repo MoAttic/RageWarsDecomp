@@ -14,7 +14,7 @@
 #include "Audio/AUDIO.H"
 #include "Fade/fade.h"
 #include "Render/setn64_updatefadetransition.h"
-#include "Os/audio_stopmusic.h"
+#include "Engine/Audio/audioworld.h"
 #include "Sequencer/audio_loadmusicsequence.h"
 #include "Voice/voice.h"
 #include "Common/soundinfo.h"

@@ -3,7 +3,7 @@
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Engine/session.h"
-#include "Engine/gobjinst_findnearestbonebounds.h"
+#include "Engine/animpool.h"
 
 /* ANIMPOOL.CPP */
 

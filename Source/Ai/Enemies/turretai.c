@@ -3,7 +3,7 @@
 #include "Ai/Enemies/turretai.h"
 #include "Game/builddirectionmatrix.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Engine/rumble_setactorstatebit.h"
 #include "Animpool/animpool_spawndescribedsceneeffect.h"
 #include "Common/breakable_hits.h"

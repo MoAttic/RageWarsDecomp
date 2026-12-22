@@ -8,7 +8,7 @@
 #include "Common/resourcelockstate.h"
 #include "Menu/Pak/Note/note_readnoteinfo_symbols.h"
 #include "Ui/XFiles/x_plus.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Menu/pak_allocaterenderbuffers.h"
 #include "Engine/cache_allocateresourceat.h"
 #include "Menu/Pak/Note/pak_allocaterenderbuffers_symbols.h"

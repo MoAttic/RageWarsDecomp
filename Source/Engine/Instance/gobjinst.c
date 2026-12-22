@@ -34,7 +34,7 @@
 #include "Gobjinst/gobjinst_buildtargetaimorientation.h"
 #include "Gobjinst/gobjinst_packaffinematrixwords.h"
 #include "Cbarrel/barrel_spawnactoreffect.h"
-#include "Actors/lighting_buildlitmodel.h"
+#include "Engine/Instance/simpinst.h"
 #include "Engine/Instance/statinst.h"
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */

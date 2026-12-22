@@ -12,7 +12,7 @@
 #include "Render/rangenode.h"
 #include "Collide/ccollision_testsegmentdisk.h"
 #include "Engine/Unicol/plane.h"
-#include "Ppdecom/ppdecom_quicksortrecords.h"
+#include "Gsky/sky.h"
 struct WorldCollisionElementTable;
 extern void CPolyCollision_TraceElementMesh(void *contextAddress);
 #include "Anim/collision_ray.h"

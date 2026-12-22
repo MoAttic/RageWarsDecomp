@@ -51,7 +51,7 @@
 #include "Common/player_item_inventory.h"
 #include "Common/objb.h"
 #include "types.h"
-#include "Common/measured.h"
+#include "Ai/source.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/measured_storage.h"

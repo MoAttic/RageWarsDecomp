@@ -5,16 +5,16 @@ const float g_weaponSlotXOffsetVector[4] __attribute__((aligned(4))) = { 3.0f, 0
 #if defined(VERSION_US_REV1)
 #include "Ai/Weapon/weapon.h"
 #include "Common/shared_particleinstance.h"
-#include "Gfxdata/audio_decodeframe_data.h"
+#include "Data/Overlays/Debug/constants.h"
 #include "WeaponStateTables/weapon_state_tables.h"
 #include "Data/WeaponSpinCallbacks/weapon_spin_and_side_yaw_callback_addresses.h"
-#include "Resources/weapon_slot_behavior_words.h"
+#include "Data/Overlays/Debug/constants.h"
 #include "Data/WeaponSpinCallbacks/weapon_spin_and_side_yaw_callback_addresses.h"
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
 #include "Data/Ovl1G/weapon_update_callback_addresses.h"
 #include "Frontend/frontend_data_address_symbols.h"
 #include "MenuLabelSlots/menu_label_slots.h"
-#include "Data/WeaponEventTranslation/weaponai_initializeswitchandrequestidle_data.h"
+#include "Data/Overlays/Debug/constants.h"
 
 extern char addrLow_Weapon_TranslateEventSixByPitch[];
 

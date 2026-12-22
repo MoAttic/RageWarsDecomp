@@ -10,7 +10,7 @@
 #include "Common/integerstate2c.h"
 #include "Render/playerai_toggleforcemarker.h"
 #include "Ai/portal_isnodemovementblocked.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Ai/Nav/farthest.h"
 
 /* Resets a player controller: marks the active, requested and committed selections empty, sets the

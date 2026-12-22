@@ -6,7 +6,7 @@
 #include "Sched/sky_postscreenmessage.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/Virtual/vhandler.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Common/cache_allocateresource.h"
 #include "Engine/Cache/loader.h"
 #include "Engine/defs.h"

@@ -2,7 +2,7 @@
 #include "Common/packed_callback.h"
 #include "Common/packed_callback_symbols.h"
 #include "Data/Ovl1J/frontend_pulseprofileresetwidget_data.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 #include "Menu/localized_game_option_choices.h"
 #include "Multi/setup.h"
 #include "Menu/menu_box.h"

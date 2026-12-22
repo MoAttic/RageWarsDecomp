@@ -254,6 +254,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md)
+- Uses: [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md), [instcol](../../Engine/Unicol/instcol.md)
 - Used By: none
 - Related Blobs: none

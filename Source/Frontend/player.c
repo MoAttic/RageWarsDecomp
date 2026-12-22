@@ -11,7 +11,7 @@
 #include "Frontend/frontend.h"
 #include "Preview/preview.h"
 #include "Preview/frontend_drawmodelpreview.h"
-#include "Model/model.h"
+#include "menu.h"
 #include "Menu/menu.h"
 #include "Common/self.h"
 

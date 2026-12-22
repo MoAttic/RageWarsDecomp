@@ -4,7 +4,7 @@
 #include "Engine/gregion.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Common/player_sequence_state.h"
 #include "Collide/ccollision_testsegmentdisk.h"
 #include "Engine/Unicol/collide.h"

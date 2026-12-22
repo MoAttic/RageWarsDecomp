@@ -29,4 +29,6 @@ typedef struct NumericWidgetChildView {
     u16 flags;
 } NumericWidgetChildView;
 
+
+extern s32 Model_GetModelRecordCount(s32 *record);
 #endif

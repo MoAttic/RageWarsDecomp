@@ -18,7 +18,7 @@
 #include "Ai/player_symbols.h"
 #include "Ai/cteamselect.h"
 #include "Engine/Unicol/PLTFMCOL.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "World/playerprofile.h"
 #include "Game/builddirectionmatrix.h"
 #include "Engine/defs.h"

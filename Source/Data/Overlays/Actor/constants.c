@@ -4,7 +4,7 @@
 #include "Ai/Devices/Movingai/movingai.h"
 #include "Render/movingai.h"
 #include "Render/triggered_updatetriggeredmotion.h"
-#include "Data/ActionCallbacks/actor_state_callback_address.h"
+#include "Data/Overlays/Debug/constants.h"
 extern char addrLow_PlayerMatrix_ClearUnsupportedOpenFlag[];
 extern char addrLow_PlayerMatrix_UpdateOpeningDelay[];
 extern char addrLow_MovingAI_GetDeviceHealth[];

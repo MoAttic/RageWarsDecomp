@@ -80,6 +80,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [PLTFMCOL](../../Engine/Unicol/PLTFMCOL.md)
+- Uses: [PLTFMCOL](../../Engine/Unicol/PLTFMCOL.md), [instcol](../../Engine/Unicol/instcol.md)
 - Used By: none
 - Related Blobs: none

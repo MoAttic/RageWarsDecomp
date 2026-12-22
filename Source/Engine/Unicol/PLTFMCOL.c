@@ -1,5 +1,5 @@
 #include "Common/obj.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Engine/Unicol/plane.h"
 #include "Engine/Unicol/PLTFMCOL.h"
 #include "Game/builddirectionmatrix.h"

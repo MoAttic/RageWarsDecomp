@@ -1,5 +1,5 @@
 #include "Scene/cache_allocateresourceat.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Engine/session.h"
 #include "Menu/Items/Scene/scene_findactortriggerrange.h"

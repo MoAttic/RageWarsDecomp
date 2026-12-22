@@ -8,7 +8,6 @@
 #include "Achieve/achieve.h"
 #include "Ui/Tsmos/TSMOS.h"
 #include "Ui/XFiles/x_plus.h"
-#include "Random/random_setuprandomteams.h"
 #include "Common/stagepreset.h"
 #include "Common/playerprofiles.h"
 #include "LIBC.H"
@@ -693,7 +692,6 @@ extern unsigned int k_FrontendEncodedWords[3];
 
 /* unit SCREEN.CPP */
 #include "Common/packed_callback_symbols.h"
-#include "Resources/frontend_applyvideomode_data.h"
 #include "Defs/defs.h"
 
 /* Selects the video mode and applies framebuffer and display configuration; the mode-to-word-array cast preserves configuration-store and mode-load scheduling. */

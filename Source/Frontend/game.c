@@ -2,7 +2,7 @@
 #include "Frontend/menu_commitoptionspage.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/menuimage.h"
-#include "Scenariosetupscreen/scenariosetupscreen.h"
+#include "Game/game.h"
 #include "Frontend/options_list_declarations.h"
 #include "Common/game_session.h"
 #include "Menu/localized_game_option_choices.h"
@@ -651,7 +651,7 @@ int Menu_DestroyEuxOptionsAndReloadLanguage(void) {
 
 /* unit GAME.CPP */
 #if defined(VERSION_EU_X)
-#include "T2soundelement/T2SoundElement.h"
+#include "Game/game.h"
 /* Language selector, previous entry: on the confirm press (press == 1) steps the language byte down (0 wraps to 2), shows the
    new language's label in item 0x5E and plays sound 0xE81. */
 s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press) {

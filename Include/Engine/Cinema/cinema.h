@@ -2,6 +2,8 @@
 #define ENGINE_CINEMA_CINEMA_H
 #include "Common/shared_menureply.h"
 #include "Common/group.h"
+#include "Common/shared_optionsscreen.h"
+#include "Common/sharedtrackobjectprefix.h"
 struct ScreenRectangle;
 extern void Cinema_EndSequence(void);
 extern void Cinema_RequestSequenceFade(void);
@@ -29,4 +31,19 @@ extern int Cinema_GetSequenceActiveState(void);
 void Cinema_DrawSequenceOverlay(struct ScreenRectangle *view);
 extern void Cinema_AddMessage(int goal);
 extern s32 Cinema_IsSequenceIdle(void);
+
+/* The copied prefix is exactly 0x50 bytes. */
+
+
+
+
+
+
+/* The two adjacent track constants are consumed at base and base+4. */
+
+
+
+
+
+extern void Cache_ReleaseResource(void *cacheContext, void *resource);
 #endif

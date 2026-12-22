@@ -19,9 +19,9 @@
 #include "Game/builddirectionmatrix.h"
 #include "Gobjinst/gobjinst_requestanimatedmodelvariant.h"
 #include "Graphu64/graphu64_packfixedmatrix.h"
-#include "Ppdecom/ppdecom_quicksortrecords.h"
+#include "Gsky/sky.h"
 #include "Particle/graphu64_matrixfromeulerxyz.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/events.h"
 
 struct Query {
     f32 radius;
@@ -57,4 +57,6 @@ extern void CInstanceCollision_TraceActorBounds(struct BoxContactRay *ray, struc
 void Player_AddImpulse(void *, f32);
 
 extern char CInstanceCollision_SwapSortedContacts[], CInstanceCollision_CompareSortedContacts[];
+
+
 #endif

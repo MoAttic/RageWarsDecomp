@@ -1,5 +1,5 @@
 #include "Common/effectcontribution.h"
-#include "Data/Ovl1D/weapon_charge_and_loop_sound_callback_address.h"
+#include "Data/Overlays/Debug/constants.h"
 
 /* FX_DRAWBOUNDEDPARTICLEQUADS_DATA.CPP */
 #if defined(VERSION_EU)

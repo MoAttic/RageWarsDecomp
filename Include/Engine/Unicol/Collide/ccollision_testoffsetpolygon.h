@@ -10,7 +10,7 @@
 #include "Common/sky_layers.h"
 #include "Common/motion_step.h"
 #include "Common/ballisticparams.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Common/runtime_declarations.h"
 #include "Engine/Unicol/collide.h"
 #include "Plane/ccollision_intersectfrontplanepoint.h"

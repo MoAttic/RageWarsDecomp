@@ -33,7 +33,7 @@ s32 Menu_PositionSelectionMenuModel(void) {
 
 #include "Common/video_dimensions.h"
 #include "Preview/preview.h"
-#include "Model/model.h"
+#include "menu.h"
 /* Draw callback of the menu block: on draw event 1 in state 3 it clears the fill mode g_menuModelFillEnabled, sets the fill
  * colour g_menuModelFillColor to opaque white, scissors the display list to the full screen and, when the block record at
  * +0x08 holds a model, draws it once in fill mode 1 at alpha 210, then restores the fill state. Returns zero. */

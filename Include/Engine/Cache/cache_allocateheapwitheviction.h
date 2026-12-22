@@ -8,7 +8,7 @@
 #include "Common/runtime_declarations.h"
 #include "types.h"
 #include "Common/resourcelockstate.h"
-#include "Common/heap_arena_entry.h"
+#include "Engine/Cache/list.h"
 #include "types.h"
 #include "Engine/Cache/list.h"
 #include "Engine/Cache/list.h"

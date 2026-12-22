@@ -4,8 +4,8 @@
 #include "Data/Overlays/Credits/constants_addresses.h"
 #include "Ai/weaponai.h"
 #include "Weapons/pitch_translation_and_spin_actions.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
-#include "Data/WeaponEventCallbacks/resource_callback_labels.h"
+#include "Weapon/weapon.h"
+#include "Data/Overlays/Debug/constants.h"
 extern char addrLow_Gsky_FloorSurfaceNoOp_de[];
 extern char addrLow_Weapon_ApplyScaledSideYaw_de[];
 extern char addrLow_Weapon_ApplySideDependentYaw_de[];

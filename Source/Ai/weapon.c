@@ -25,7 +25,7 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #endif
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 #endif
 #include "Ai/weaponai.h"
 #include "Ai/ai_functions.h"

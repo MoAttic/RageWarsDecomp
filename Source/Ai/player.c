@@ -22,7 +22,7 @@
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 #include "Ai/ai_functions.h"
 #include "Game/builddirectionmatrix.h"
-#include "Common/Lone/collision_current_actor.h"
+#include "Engine/Unicol/instcol.h"
 #include "Gsky/sky.h"
 #include "Weapons/player_movement_interfaces.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
@@ -71,8 +71,7 @@
 #include "Ai/Weapon/weapon.h"
 #include "Camera/ccinema_updatesequence.h"
 #include "Common/cache_allocateresource.h"
-#include "Engine/gameobject_loadmodel.h"
-#include "Engine/gobjinst_buildactortransform.h"
+#include "Frontend/player.h"
 
 /* Player state, projectiles, effects and linked-actor transitions. */
 /* Apply player transitions, regional control gates, and localized linked-actor notifications. */

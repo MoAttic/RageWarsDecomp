@@ -12,7 +12,7 @@
 #include "LIBC.H"
 #include "Engine/session.h"
 #include "Engine/cache.h"
-#include "Common/cache_releaseresource.h"
+#include "Engine/Cinema/cinema.h"
 
 /* POLYTRAK2_SAMPLEROTATIONTRACK.CPP */
 

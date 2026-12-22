@@ -1,4 +1,4 @@
-#include "Engine/gobjinst_buildactortransform.h"
+#include "Frontend/player.h"
 #include "Common/packed_callback.h"
 #include "Common/cache_allocateresource.h"
 #include "Achieve/achieve_match_setup.h"
@@ -10,7 +10,6 @@
 #include "Engine/Instance/gobjinst_getactoroffsetpositionandmodel.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Gsky/sky.h"
-#include "Ppdecom/ppdecom_quicksortrecords.h"
 #include "Engine/Instance/simpinst.h"
 #include "LIBC.H"
 #include "Common/packed_callback_symbols.h"
@@ -23,7 +22,6 @@
 #include "Camera/camera.h"
 #include "Engine/session.h"
 #include "Engine/visdata_decoderegiongrid.h"
-#include "Frontend/player.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Menu/Items/Scene/grid_index_and_visibility_text.h"
 #include "Menu/Items/Scene/scene_relocateparticleeffectdata.h"
@@ -80,7 +78,7 @@
 #endif
 #if defined(VERSION_US)
 #include "Engine/Instance/Statinst/statinst.h"
-#include "Engine/gobjinst_findnearestbonebounds.h"
+#include "Engine/animpool.h"
 #endif
 
 /* SCENE_DRAWTRANSPARENTOBJECTS.CPP */

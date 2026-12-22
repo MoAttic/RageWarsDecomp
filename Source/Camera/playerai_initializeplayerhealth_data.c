@@ -1,5 +1,5 @@
 #include "Common/packed_callback_symbols.h"
-#include "Common/Lone/weapon_locked_notice_text.h"
+#include "Weapon/weapon.h"
 #include "Ai/weapon_fire_state_table_row.h"
 #include "Camera/camera_address_symbols.h"
 #include "Common/packed_callback.h"

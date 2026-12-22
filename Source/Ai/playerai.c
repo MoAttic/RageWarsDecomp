@@ -52,7 +52,7 @@
 #include "Common/player_sequence_state.h"
 #include "Data/WeaponCallbacks/playerai_initializeplayerhealth.h"
 #include "Engine/Audio/voice.h"
-#include "Engine/gameobject_loadmodel.h"
+#include "Frontend/player.h"
 #include "Player/player_getammocapacity.h"
 #include "Scene/scene_findtrackedactors.h"
 #include "Ui/XFiles/x_plus.h"

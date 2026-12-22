@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/heap_arena.h"
-#include "Common/heap_arena_entry.h"
+#include "Engine/Cache/list.h"
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/music_track_volume.h"
