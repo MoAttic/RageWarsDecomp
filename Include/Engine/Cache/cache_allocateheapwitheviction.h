@@ -13,7 +13,5 @@
 #include "Engine/Cache/list.h"
 #include "Engine/Cache/list.h"
 #include "Engine/Cache/heap.h"
-extern void Cache_DetachResourceRequest(void *cacheContext, void *resourceCacheEntry);
-extern void Cache_ReleasePendingResourceEntry(s32 unusedCache, s32 entryAddress);
 extern s32 g_resourceRecencyList;
 #endif

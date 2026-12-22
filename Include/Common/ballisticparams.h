@@ -42,7 +42,6 @@ void MatrixFromQuaternion(f32 *, f32 *);
 
 
 void Particle_UpdateSineMotion(struct Shared_Particle *particle, f32 amplitudeScale);
-f32 Gu_Sqrtf(f32);
             /* extern */
 extern struct Shared_MenuData g_playerViewRenderContext;
 extern struct Shared_GlobalRuntimeState g_transientPlayerList;

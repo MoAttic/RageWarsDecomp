@@ -13,10 +13,6 @@ struct RncCompressedResourceHeaderView {
     char pad8[0x6];
     s8 payloadStart;
 };
-extern float Particle_GetConditionalFirstValue(struct Shared_Particle *effect);
-extern s32 Particle_RandomInclusiveCount(s32 maximumCount);
-extern f32 Particle_GetConditionalSecondValue(struct Shared_Particle *effect);
-extern void Particle_AdvanceRandomWhenNonzero(f32 value);
 struct EffectSystem;
 struct CVector3_t;
 void Particle_AverageOwnerEffectPositions(struct EffectSystem *effectSystem, s32 ownerId, CVector3 *averagePositionOut);

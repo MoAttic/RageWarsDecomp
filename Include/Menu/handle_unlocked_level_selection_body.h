@@ -7,11 +7,9 @@ struct Shared_Game;
 #include "Ovlgame/confirming_controller.h"
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
 
-extern unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
 
 struct GameSession;
 extern void SetN64_SelectSpawnAndStartSession(struct GameSession *menu, s32 target);
-extern s32 SetN64_IsModeThirteen(void);
 
 
 

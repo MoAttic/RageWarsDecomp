@@ -41,7 +41,6 @@ extern void Fx_UpdateEffectLists(s32 owner);
 extern void Scene_UpdateActorsAndRoundState(struct Shared_World *);
 extern void Scene_UpdateTriggerTimers(struct Shared_World *);
 extern void Particle_UpdateSystem(struct EffectSystem *world);
-extern void Camera_DrawActiveViews(struct ScreenMessageOwner *race, s32 world);
 extern void Scene_UpdateStaticEventInstances(struct Shared_World *);
 extern void Scene_UnlockActiveSectionResources(struct Shared_World *owner);
 extern void Scene_DrawTransitionColorOverlay(struct Shared_World *);

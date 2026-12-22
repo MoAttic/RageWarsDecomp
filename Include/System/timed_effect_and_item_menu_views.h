@@ -28,7 +28,4 @@ struct GameSprite {
     f32 step;
 };
 typedef struct GameSprite GameSprite;
-extern void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution);
-extern void Fx_AddTimedCallback(s32 ownerAddress, s32 callback, s32 callbackData, s32 remainingCalls, f32 interval);
-extern void Fx_ClampScalarRange(f32 *scalarPointer);
 #endif

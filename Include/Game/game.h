@@ -23,5 +23,4 @@ s32 Menu_CreateLocalizedSettingsPage(void *node);
 
 extern s32 ScenarioSetup_StartRandomCupStage(void);
 
-extern s32 SoundElement_PlayFlatSound(s32);
 #endif

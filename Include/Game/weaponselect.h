@@ -9,5 +9,4 @@ struct WeaponSelectBrain {
     s32 switchTimer;
 };
 struct AiController;
-extern s32 Nav_SelectPlayerState(struct AiController *controller);
 #endif

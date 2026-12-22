@@ -13,7 +13,6 @@ extern f32 CCollision_GetContactYaw(f32 *contactRecord);
 struct Measured { unsigned char padding[76]; f32 value; };
 
 extern s32 Plane_TestPointNearPolygon(struct Polygon*polygon, CVector3*point, f32 radius);
-extern void CPlane_ResetContact(void *contactStorage);
 extern s32 CPlane_IsPointBehind(void *plane, CVector3 *testPoint);
 struct Quad;
 struct CVector3_t;

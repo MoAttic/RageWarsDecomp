@@ -133,7 +133,6 @@ typedef struct PlayerRecordDefaultsView {
 
 extern void Playerai_ApplyDamageOverTime(struct Player *player, void *source);
 
-extern s32 Playerai_IsRoundEndState(void *);
 
 extern int g_playerEyeMarkerAngle;
 

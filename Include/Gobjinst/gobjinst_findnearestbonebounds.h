@@ -5,5 +5,4 @@ void Gobjinst_InitializePlacedActor(void *actorStorage, struct LevelPlacedActorR
 extern void *g_actorTypeOperations[];
 extern s32 Rumble_TestActorStateBit(void *, void *);
 
-extern void Gobjinst_DispatchActorTypeUpdate(char *actor);
 #endif

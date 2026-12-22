@@ -9,6 +9,5 @@ extern void Weaponai_ToggleFiringModeWithAmmoCheck(struct Shared_Actor *actor, s
 extern void Weaponai_TryEnterAlternateFireState(struct Shared_Actor *actor, void *attack);
 extern void Weaponai_TryEnterAmmoCostState(struct Shared_Actor *actor, struct WeaponFireState *fireState);
 extern void Weaponai_UpdateAnimatedFiringMode(struct Shared_Actor *actor, struct WeaponFireState *fireState);
-extern void Weaponai_UpdateHeldFire(struct Shared_Actor *actor, struct WeaponFireState *attack);
 extern void Weaponai_UpdateSpinAndRepeatCue(struct Shared_Actor *actor, struct WeaponFireState *attack);
 #endif

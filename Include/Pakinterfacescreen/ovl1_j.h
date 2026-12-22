@@ -14,5 +14,4 @@ extern void PAKInterface_RefreshPlayerPanel(s32 player);
 
 extern void PAKInterface_ResolvePlayerPakState(s32);
 
-extern void PAKInterface_SetScreenPhase(s32);
 #endif

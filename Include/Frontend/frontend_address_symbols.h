@@ -629,7 +629,6 @@ extern char addrLow_Frontend_ConsumePlayModeEvent2[];
 extern s32 g_pakProfileControllerPort;
 extern s32 g_pakProfileOperationPhase;
 extern PakProfileEventHandler g_pakProfileHandlers;
-extern void Frontend_DrawResultModelPreviewDe(char *);
 extern struct PlayerCountScreenState *g_playerCountScreen;
 extern float g_menuModelPreviewPitchSpeedScale;
 extern float g_menuModelPreviewRollAndRotationScales[4]; /* roll speed, pitch, yaw and roll rotation scales */

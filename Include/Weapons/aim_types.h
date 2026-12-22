@@ -52,5 +52,4 @@ typedef struct AimPlayer {
 } AimPlayer;
 
 
-extern f32 Barrel_GetEyeDistanceSquared(void *obj, CVector3 pos);
 #endif

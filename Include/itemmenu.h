@@ -3,7 +3,6 @@
 #include "Common/hud_effects.h"
 #include "System/timed_effect_and_item_menu_views.h"
 struct CItem;
-extern void ItemMenu_ResetEntries(CItemMenu *rec);
 
 extern s32 ItemMenu_IsSelectedEntryActive(void *);
 extern s32 ItemMenu_AdvanceSelection(CItemMenu *menu, s32 backward);

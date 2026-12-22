@@ -21,7 +21,6 @@
 #include "Common/rendersortrecord.h"
 #include "Anim/collision_ray.h"
 extern f32 g_collisionSlackThresholdFactors_de[];
-extern s32 CCollision_IntersectFrontPlaneFraction(void *poly, void *start, void *segmentEnd, f32 *outputFraction);
 
 extern f32 g_collisionSlackThresholdFactors_de[];
 

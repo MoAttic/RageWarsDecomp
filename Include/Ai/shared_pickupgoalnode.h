@@ -22,10 +22,7 @@ struct Shared_PickupGoalNode {
 extern CNavData g_navigationGraph;
 
 extern void Portal_ResetSearchState(struct CNavData_t *graph);
-extern void Route_ClearGoalList(s32 cNavData);
 extern s32 Nav_AddPickupGoalsByObjectIds(s32 *ids);
-extern void Route_SearchPathByKey(void *graph, s32 key);
-extern void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count);
 
 
 #endif

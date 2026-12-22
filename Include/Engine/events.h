@@ -169,8 +169,6 @@ extern float k_weaponHitHeightScale;
 
 typedef struct Target Target;
 
-extern s32 SoundElement_PlayPositionedSoundWithScale(s32 trackId, CVector3 soundPosition, s32 spatialMode, s32 ownerId,
-                         f32 playbackScale);
 
 extern void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect);
 

@@ -11,8 +11,5 @@
 
 extern struct NumberPadScreen *g_extraOptionsScreen;
 extern void MarkMenuEventHandled(void);
-extern void Menu_ShowExtraOptionsPanel(void);
 extern void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode);
-extern void Menu_ApplyExtraOptionFlags(void);
-extern void Menu_OpenOptionsKeypad(void);
 #endif

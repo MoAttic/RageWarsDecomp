@@ -6,12 +6,9 @@
 #include "Common/probe.h"
 #include "Common/sharedplayer.h"
 struct LevelActor;
-extern f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor);
 extern f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor);
 extern float InstHdr_GetTypeOneResourceValue50(void *object);
 extern void InstHdr_ProjectPositionToActorGround(void *actor, void *, void *);
-extern int InstHdr_GetTypeOneItemValue(void *actorStorage);
-extern f32 InstHdr_GetActorTargetHeight(u8 *);
 extern int InstHdr_GetActorMotionFlags(void *levelActor);
 extern float InstHdr_ReturnUnusedActorFloat(void);
 extern f32 InstHdr_GetActorTriangleTopOffset(void *);
@@ -20,10 +17,6 @@ extern s32 InstHdr_HasTypeOneFlagOne(void *actorStorage);
 extern int InstHdr_ReturnUnusedActorStatus(void *owner);
 extern int InstHdr_ReturnUnusedActorStatusAlternate(void);
 extern int InstHdr_ReturnUnusedActorQuery(void);
-extern s32 InstHdr_CanActorCastShadow(void *);
-extern s32 InstHdr_IsActorControllerActive(char *actor);
-extern int InstHdr_IsDefinitionKindOne(struct LevelActor *actor);
-extern int InstHdr_UsesDefaultDefinitionHandling(struct LevelActor *source);
 int InstHdr_FindActorModelEntry(void *actorStorage);
 struct MeasureObject;
 f32 InstHdr_GetActorReach(struct MeasureObject *object);

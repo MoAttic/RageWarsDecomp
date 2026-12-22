@@ -7,7 +7,6 @@ extern CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32
 
 extern f32 g_turretAimSine;
 extern f32 Gu_Sqrtf(f32 value);
-extern s32 Graphu64_NextRandom(void);
 extern f32 k_matrixAndSlerpUnitConstantsTail;
 extern f32 k_quaternionInterpolationThresholdConstantsTail;
 #endif

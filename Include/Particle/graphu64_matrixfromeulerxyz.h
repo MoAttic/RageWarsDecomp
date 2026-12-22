@@ -17,7 +17,5 @@ void Graphu64_ProjectPoint(struct Matrix *matrix, void *inputPoint, CVector3 *lo
 void Graphu64_TransformDirection(struct Matrix *matrix, void *inputDirection, void *transformedDirection);
 void Graphu64_TransformDirectionTranspose(struct Matrix *matrix, void *inputDirection, void *outputDirection);
 void Graphu64_TransformPoints(f32 *m, f32 *in, f32 *out, u32 count);
-extern f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b);
-extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 
 #endif

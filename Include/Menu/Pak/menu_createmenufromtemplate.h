@@ -15,6 +15,5 @@ struct MenuBuildDefinition;
 struct MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, struct MenuBuildDefinition *list);
 struct MenuBuildState *Menu_OpenDialog(void *parent, struct MenuBuildDefinition *list, s32 player, s32 controller, s32 d);
 s32 Menu_TryCreateMenu(void *first, void *second, void *third);
-extern int Menu_CountLiveNodes(struct CMenu_t **head);
 
 #endif

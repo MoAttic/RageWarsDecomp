@@ -24,7 +24,6 @@ extern void N64Eng_ResetRenderState(void);
 
 extern void N64Eng_AdvanceFrameCounter(void);
 extern void N64Eng_RegisterNumericWidgetClass(void);
-extern int N64Eng_GetFrameCounter(void);
 
 
 extern double Gfx_GetConvertedCounterRatio(void);

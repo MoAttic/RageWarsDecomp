@@ -174,6 +174,5 @@ struct Shared_ReactionPlayerRecord {
     struct Shared_ReactionPlayer *lastAttacker;
 };
 extern f32 gReactionReserveMaximum;
-extern void Playerai_ApplyDamagePacket(struct Shared_ReactionActor *, void *, struct Shared_ReactionInteraction *);
 extern void Player_PostKillMessages(struct Shared_ReactionPlayer *, struct Shared_ReactionPlayer *, struct Shared_ReactionInteraction *);
 #endif

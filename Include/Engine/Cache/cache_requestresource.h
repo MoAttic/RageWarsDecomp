@@ -23,9 +23,4 @@ struct ResourceLoadRequest;
 extern struct Manager g_resourceRequestManager;
 extern s32 g_resourceRecencyList;
 extern struct CartridgeReadWorker g_cartridgeReadWorker;
-extern void *Cache_AcquireLoadRequestWithEviction(s32, s32);
-extern void *Cache_AcquireResourceNodeWithEviction(s32, s32);
-extern void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress);
-extern void Cache_InsertResourceByAddress(s32 cacheContext, void *object);
-extern struct ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, struct ResourceLoadRequest *request, s32 dropReference);
 #endif

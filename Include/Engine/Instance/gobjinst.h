@@ -135,7 +135,6 @@ extern struct CCollisionResults g_currentActorInstance;
 extern int InstHdr_GetActorMotionIndex(void *record);
 extern void *g_actorTypeOperations[];
 extern void g_Gobjinst_DrawTeamMaskedModelAddress();
-extern CQuatern Insthdr_BuildActorGroundRotation(char *);
 extern void Gastate_ResetAnimationReference(void *record);
 extern void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIndex);
 

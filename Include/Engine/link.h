@@ -60,9 +60,7 @@ extern void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct 
 
 extern void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger);
 
-extern void Link_ClearActorStateBit(struct Shared_Actor *actor);
 
-extern void Link_SetActorStateBit(struct Shared_Actor *object);
 
 extern void Link_DispatchMatchingTriggers(struct Trigger *triggers, s32 count, s32 require, s32 enter, s32 exclude, s32 group, struct Player *arg);
 

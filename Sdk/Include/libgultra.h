@@ -8,7 +8,6 @@ extern s32 Libultra_ReceiveDebugLinkMemory(void);
 
 extern s32 Libultra_SendDebugLinkMemory(void);
 
-extern void Libultra_RunDebugLinkCommands(void);
 
 extern u32 Libultra_ExchangeDebugLinkStrings(u8 *firstString, u8 *secondString);
 

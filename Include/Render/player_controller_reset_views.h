@@ -251,7 +251,6 @@ struct Player;
 s32 Playerai_SelectCharacterSound(struct Player *, s32);
 void Playerai_ResetDamageTimers(s32);
 
-extern void Geometry_SetColorDither(s32 ditherMode);
 extern void Geometry_SetPrimitiveAlphaOverride(s32 enabled, s32 alpha);
 
 #endif

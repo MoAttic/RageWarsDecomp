@@ -21,7 +21,6 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "System/engine_data_source.h"
 #include "Common/vector4f.h"
-extern void Cache_MarkResourceInUse(s32 heap, struct CacheResourceNode *resource);
 extern char g_GameObject_BuildLitActorResourceAddress;
 extern char s_actorLitModelResourceTag;
 extern char g_actorParticleEffectSystem[];

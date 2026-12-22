@@ -9,6 +9,5 @@ extern void * Portal_GetGraphPoint(void *table, int index);
 
 extern void * Portal_FindSearchNode(char *object, s32 current);
 struct CNavData_t;
-extern int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
 
 #endif

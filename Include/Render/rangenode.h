@@ -91,7 +91,6 @@ struct EventCounterParameters {
     s32 team;
 };
 
-extern void Events_SetActorEventBit(void *sourceActor, s32 targetActor, s32 eventKind, s32 eventPositionBase, s32 eventPositionY, s32 eventPositionZ, s32 eventParams);
 
 struct Kind;
 struct Kind {
@@ -152,11 +151,9 @@ extern struct SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene
 
 extern void Rumble_ExpandMeshMaterial(struct MeshMaterial *, struct CROMSection *);
 
-void *SetN64_GetPackSection(void *table, s32 index);
 
 extern void SetN64_OnWorldViewDraw(void);
 
 extern void SetN64_StartSessionThreads(void);
 
-s32 SoundElement_PlayFlatSound(s32 track);
 #endif

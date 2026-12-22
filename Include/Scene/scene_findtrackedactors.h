@@ -15,9 +15,7 @@ struct CVector3_t;
 struct SceneLightVolume;
 struct Shared_ParticleLighting;
 extern void Scene_ReleaseCachedGeometry(struct Shared_World *);
-extern void Scene_CollectVisibleEffects(s32);
 extern void Scene_ClearTransparentInstanceCount(void *object);
-extern void Scene_UpdateStaticEventInstances(struct Shared_World *);
 extern s32 Scene_GetLevelActorIndex(void *container, void *);
 extern void Scene_FindSelectedTriggerRange(struct Shared_World *world, s32, s32, s32 *, s32 *);
 extern void Scene_CacheBlLevelData(struct Shared_World *world, s32);
@@ -35,7 +33,6 @@ extern s32 Scene_CompareDistanceDescending(struct WorldSortEntry *, struct World
 extern void Scene_CollectTypeFourteenActors(struct Shared_World *world);
 extern void Scene_FindTrackedActors(struct Shared_World *world);
 #include "Common/world.h"
-extern void Scene_CopyLevelName(struct Shared_World *world, s32 type, void *levelName, s32 maximumBytes);
 extern char *Scene_GetPlatformRoute(void *world, s32 index);
 extern void Scene_SampleVolumeLighting(struct SceneLightVolume **volumes, s32 count, struct CVector3_t *position, struct Shared_ParticleLighting *lighting);
 #endif

@@ -65,9 +65,7 @@ extern float g_defaultActorShadowRadius;
 extern void Insthdr_PlayActorGraphSound(void *actor, CVector3 position, s32 sound, f32 volume);
 extern s32 Insthdr_GetModelPropertyFlag1(void *obj);
 extern s32 Insthdr_GetModelPropertyFlag2(void *obj);
-extern void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *, f32, CQuatern *, CQuatern *);
 
 
-extern int InstHdr_GetActorMotionIndex(void *record);
 extern s32 InstHdr_HasEnabledMotionHooks(void *actor);
 #endif

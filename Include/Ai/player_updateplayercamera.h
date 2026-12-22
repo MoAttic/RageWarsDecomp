@@ -10,7 +10,6 @@ struct Desc {
 };
 
 #include "types.h"
-extern f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy);
 struct PlayerGroundContactView;
 struct SharedPlayer;
 struct Player;

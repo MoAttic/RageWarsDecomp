@@ -4,5 +4,4 @@
 
 struct SoundVoicePool;
 extern s32 *SoundVoicePool_GetGlobalState(void);
-extern void SoundVoicePool_Resume(struct SoundVoicePool *soundVoicePool);
 #endif

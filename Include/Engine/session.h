@@ -253,13 +253,11 @@ extern s32 SetN64_GetPackSectionOffsetAndSize(s32 directoryAddress, s32 sectionI
 
 extern void SetN64_GetPackBaseAndSize(int *directory, int * *packBaseOut, int *packSizeOut);
 
-extern int SetN64_GetRecordBlockSize(int *recordHeader);
 
 extern void SetN64_GetChunkStorage(struct ActorAnimationEventTable *chunk, void **storageOut, s32 *sizeOut);
 
 extern void *SetN64_GetChunkPayload(int *, int *);
 
-extern void SetN64_TransposeRecords(void *sourceBlock, void *destinationBlock, s32 copyBack);
 
 extern void SetN64_UpdateEffectPool(struct EffectSlotPool *world);
 

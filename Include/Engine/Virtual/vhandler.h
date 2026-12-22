@@ -43,8 +43,6 @@ extern void Vhandler_UnmapResourcePage(struct ResourcePageMapping *mapping);
 extern void Virtual_AppendPageChainNode(struct ListNodeNextView*pageChain, void*pageNode);
 extern void Virtual_PrependPageChainNode(struct ListNodeNextView *pageChain, struct ListNodeNextView *pageNode);
 extern struct ResourcePageMapping *Virtual_AcquireRecycledPage(void);
-extern void Virtual_ReleaseVirtualRegion(struct VirtualRegionOwnerState *);
-extern void Virtual_AssignVirtualRegion(struct RegionDesc *desc);
 /* Pager state and entry points that exist only at their map addresses (no C definition). */
 extern char g_cartridgeReadWorker[];
 extern struct ResourcePageMapping *g_pagerLruHead;

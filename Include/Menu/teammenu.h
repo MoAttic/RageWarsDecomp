@@ -253,7 +253,6 @@ extern void SoundElement_StopAudioBySecondaryValue(s32);
 
 extern f32 g_trackCameraScaleAndYawOffset[];
 
-extern void Image_SwizzleImage(struct SwizzledImageView *image);
 
 extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
 

@@ -135,7 +135,6 @@ extern float g_chargedAlternatePlayerViewMessageDuration;
 extern void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState);
 
 
-extern void YawMatrixLocal(void *, float);
 extern void Playerai_StartPrimaryAttachedSound(struct Player *actor, s32 soundId);
 extern void YawMatrixLocal(void *, f32);
 

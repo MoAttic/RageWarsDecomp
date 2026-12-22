@@ -5,7 +5,6 @@
 #include "Common/menu_initializeoptionsscene.h"
 struct SwizzledImageView;
 struct MenuValueStepView;
-extern void MarkMenuEventHandled(void);
 extern s32 Menu_GetElementHandlerFlags(s32);
 extern u32 Menu_GetBlockedScreenOwner(void);
 s32 Menu_GetFocusedElementId(void);

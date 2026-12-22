@@ -5,7 +5,6 @@
 #include "Common/runtime_declarations.h"
 struct ControllerInput;
 struct Player;
-extern void ContPad_BuildControllerState(struct ControllerInput *input, struct Player *player);
 
 
 extern f32 g_attachmentParticleEmissionThresholdDe;

@@ -19,8 +19,6 @@ extern void Fx_SetAnimatorScript(void *animator, int scriptAddress);
 
 void Linked_BuildColoredRibbonVertices(struct RibbonActor *actor, struct RibbonSegment *clock, Vtx *vertices, struct Morph *morph);
 
-extern void Fx_UpdateChildTransform(struct RibbonActor *node, void *parentTransform);
-extern void Fx_UpdateNodeFractions(void *node);
 extern void Fx_ConfigureSpriteImage(struct GameImage * image, struct GameImage * texture, struct GameSprite * GameSprite);
 typedef struct GameImage {
     char pad0[8];

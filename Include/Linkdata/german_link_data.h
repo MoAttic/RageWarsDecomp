@@ -74,7 +74,6 @@ extern char g_smpSlider_DimSliderItemsEntry[];
 extern char g_smpSlider_HighlightSliderItemsEntry[];
 extern char g_smp_UpdateFadeProgressEntry[];
 #endif
-extern s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u32 event, s32 value);
 extern s32 SmpOverlay_ReturnUnhandledPakDialogEvent(void);
 /* Runs of empty 4-byte text cells. */
 

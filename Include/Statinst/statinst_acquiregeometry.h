@@ -6,11 +6,9 @@
 struct CacheResourceNode;
 struct ResourceOwner;
 void *Statinst_AcquireGeometry(struct ResourceOwner *owner,s32 index);
-extern void Cache_LockResource(void *,struct CacheResourceNode *);
 
 extern const char g_statObjectIndexText[];
 
 
 
-void Statinst_RegisterGeometryResources(void *owner, void *camera);
 #endif

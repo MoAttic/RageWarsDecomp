@@ -18,8 +18,5 @@
 #include "Common/runtime_declarations.h"
 #include "Scene/cache_allocateresourceat.h"
 extern s32 g_gameFrameCounter;
-extern void Cache_TouchResourceByKey(s32 cache, s32 resourceKey);
 extern s32 *Geometry_CollectMaterialResources(void **modelResource, s32 variation, s32 *resourcesOut);
-extern void Cache_MarkResourceInUse(s32, struct CacheResourceNode *);
-extern void Geometry_QueueModelInstance(void **, void *, s32, void *, void *, s32);
 #endif

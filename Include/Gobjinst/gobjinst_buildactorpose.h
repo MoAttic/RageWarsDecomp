@@ -7,7 +7,6 @@
 #include "Common/shared_menureply.h"
 struct SceneObject;
 struct GameplayCamera;
-void Gobjinst_DrawVisibleCachedActor(struct SceneObject *object, struct GameplayCamera *camera);
 extern s32 g_gameFrameCounter;
 extern struct Shared_FrameProfile g_actorPoseTiming;
 extern void Gobjinst_ApplyTimedMatrixWobble(s32 time, s32 flags, f32 *matrix);

@@ -116,7 +116,6 @@ extern struct Triple g_frontendShutdownState;
 
 extern void Controller_ClearControllerFlags(s32 *controller);
 
-extern void N64Eng_SetNumericWidgetValue(struct RecordN64EngCreateNumericWidget *widget, s32 value);
 
 extern s32 PAKInterface_CheckRecordsNoteCapacity(void *slot, s32 *out);
 
@@ -134,15 +133,11 @@ extern void PAKInterface_InitUpdateInfo(s32 anUser);
 
 extern s32 PAKInterface_ReadRecordsNote(s32, s32);
 
-extern void PAKInterface_RefreshPlayerPanel(s32);
 
-extern void PAKInterface_ResolvePlayerPakState(s32);
 
 extern void PAKInterface_UpdateStartGroup(s32 anUser);
 
-extern s32 SmpButton_GetListSelection(s32 *record);
 
-extern void Tsmos_SetTimerState(s32);
 
 extern int XPlus_UppercaseCharacter(int c);
 

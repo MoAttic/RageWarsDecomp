@@ -197,8 +197,6 @@ extern s32 g_cupArenaControls[40];
 struct ControllerRumbleView;
 void Control_UpdateControllerRumble(struct ControllerRumbleView *profile);
 extern s32 Control_TakePakChange(s32 ch);
-extern void Control_EnableControllerPak(s32 kind);
-extern void Control_DisableControllerPak(int controllerPort);
 extern s32 Control_AnyControllerConnected(void);
 
 extern char g_controllerSiMessageQueue[];

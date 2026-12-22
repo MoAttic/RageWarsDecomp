@@ -242,7 +242,6 @@ extern s32 Frontend_FindProfileOwner(s32 id, s32 kind);
 
 extern void Frontend_OpenGameplayFrontend(void);
 
-extern s32 Key_FindKeyIndex(s32);
 
 extern void Node_ReleaseReferencedBuffer(s32 bufferId);
 

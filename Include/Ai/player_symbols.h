@@ -107,7 +107,6 @@ extern void Playerai_UpdateSequenceWait(void *);
  * The ROM lookup reads that byte after this eight-byte buffer header. */
 
 /* The result is transported as a complete integer register; entries are bytes. */
-s32 Route_GetRouteRelation(void *table, s32 row, s32 column);
 
 extern s32 Weaponai_TryRequestFiringState(void *, void *);
 #endif

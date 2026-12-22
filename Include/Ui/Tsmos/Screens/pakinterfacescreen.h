@@ -209,7 +209,6 @@ extern s32 PAK_GetPagesFree(s32 anUser, s32 *apPages);
 extern s32 PAK_GetNotesFree(s32 anUser, s32 *apNotes);
 extern s32 PAK_PagesForBytes(s32 anBytes);
 extern s32 Chksum(void *apData, s32 anSize, s32 anSeed);
-extern void *memcpy(void *apDst, const void *apSrc, u32 anSize);
 extern void *memset(void *apDst, s32 anValue, u32 anSize);
 extern void CPersistentPlayerData_Initialize(struct PAKGlobalPlayer *apPlayer);
 extern void PAKInterface_RefreshMiddleList(s32 anUser);
@@ -669,7 +668,6 @@ extern s32 x_abs(s32 anValue);
 /* Panel row and note list services used by the panel selection handlers. */
 struct WidgetNode;
 struct MenuWidget;
-extern s32 Widget_ListHasFlag100(struct WidgetNode *node);
 #include "SmpOverlay/smp_overlay.h"
 extern void PAKInterface_RelabelSlotRows(s32);
 extern void PAKInterface_UpdatePlayerControlRows(s32);

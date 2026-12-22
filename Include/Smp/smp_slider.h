@@ -4,7 +4,6 @@
 #include "Common/runtime_declarations.h"
 #include "Menu/smp_records.h"
 struct MenuSliderWidget;
-extern s32 SmpSlider_GetTransitionMode(s32 *record);
 extern void SmpSlider_DisableTransition(struct Access_s32_5C *object);
 extern void SmpSlider_EnableTransition(struct Access_s32_5C *object);
 #include "Menu/scroll.h"

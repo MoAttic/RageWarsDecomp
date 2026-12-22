@@ -37,7 +37,6 @@ extern const char s_simpObjectIndexText[18];
 extern const char s_simpModelsIndexText[18];
 extern const char s_simpModelText[11];
 extern void Geometry_DrawIntensityMask(void *matrix, s32 pass, u32 alpha);
-extern void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f);
 extern char g_applyDirectDamageAddress[];
 extern char g_Events_ApplyDirectDamagePackedAddress_us_rev1[];
 extern char addrLow_Events_ApplyFlag100RadialDamage_eu[];

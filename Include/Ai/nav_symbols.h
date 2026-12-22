@@ -50,7 +50,6 @@ extern void Nav_SteerAlongRoute(struct AiController *controller);
 extern f32 Nav_SteerTowardPoint(struct PlayerAimBrainView *brain, struct CVector3_t *target, f32 rate, f32 offset);
 extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
 extern void Portal_UpdateActorCurrentNode(struct CNavData_t *graph, struct Player *actor);
-extern s32 Scaled_HasLineOfSight(struct Player **fromRef, struct Player *target);
 extern f32 Scaled_ScaleCharacterSettingByDifficulty(struct AiController *controller);
 extern s32 Scaled_SetBehaviourState(struct AiController *controller, s32 behaviourId);
 extern void Wheel_MeasureWheelClearance(struct Player *player, s32 wheel);

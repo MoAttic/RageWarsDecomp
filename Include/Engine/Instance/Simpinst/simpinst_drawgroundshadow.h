@@ -37,7 +37,6 @@
 #include "Particle/graphu64_matrixfromeulerxyz.h"
 extern char g_actorParticleEffectSystem[];
 extern CQuatern Insthdr_BuildActorGroundRotation(char *obj);
-extern void MatrixFromQuaternion(f32 *, f32 *);
 
 
 #endif

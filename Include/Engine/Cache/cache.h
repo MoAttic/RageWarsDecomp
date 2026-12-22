@@ -121,7 +121,6 @@ extern int g_resourceHeapLockUsers;
 extern int g_resourceSlotProtected[];
 extern void Cache_WaitForResourceSlotRelease(s32 slot);
 extern struct CacheResourceNode *Cache_AllocateResourceNodeStorage(s32 pool, s32 byteCount, u32 allocationFlags, const void *evicted);
-extern void Cache_ReplaceResourcePairFirst(s32 unusedCache, struct ResourceNodePair *resourcePair, struct CacheResourceNode *replacementResource);
 
 extern OSMesgQueue g_resourceHeapLockQueue;
 #endif

@@ -21,5 +21,4 @@ extern struct GlobalsMenuSetOptionsSceneSelection g_gameplayCameraList;
 
 
 
-extern int Cache_GetResourceActivityState(void);
 #endif

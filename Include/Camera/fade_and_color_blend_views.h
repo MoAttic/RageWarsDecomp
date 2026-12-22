@@ -71,6 +71,4 @@ struct ThreeChannels {
 };
 typedef union Rotation { f32 f[4]; u32 word[4]; } Rotation;
 typedef union TransformVector { CVector3 value; u32 word[3]; } TransformVector;
-extern void Camera_AdvanceOverlayFade(struct Overlay *overlay);
-extern void Camera_AccumulateDistanceScaledShake(CShake *shake, CVector3 position, CVector3 *out);
 #endif

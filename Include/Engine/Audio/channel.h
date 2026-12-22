@@ -142,7 +142,6 @@ extern void Gsky_ViewportUpdateNoOp(void);
 
 
 struct CCameraText_t;
-extern CCameraText *Camera_PostScreenMessage(struct ScreenMessageOwner *owner, struct GameplayCamera *pool, u8 *text);
 
 #endif
 #endif

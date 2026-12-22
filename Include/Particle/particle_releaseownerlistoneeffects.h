@@ -7,5 +7,4 @@ void Particle_ReleaseOwnerListTwoEffects(struct EffectSystem *effectSystem, s32 
 struct EffectSystem;
 int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem);
 
-s32 Particle_GetEffectResource(void *);
 #endif

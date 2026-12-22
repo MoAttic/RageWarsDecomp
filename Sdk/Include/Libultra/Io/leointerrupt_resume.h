@@ -12,6 +12,4 @@ typedef struct DiskTransferInfo {
     u32 deviceAddress;
     u32 bmControl;
 } DiskTransferInfo;
-extern void __osLeoAbnormalResume(void);
-extern void __osLeoResume(void);
 #endif

@@ -15,7 +15,6 @@ struct Query;
 #include "Common/approachlocation.h"
 struct ActorMotion;
 struct LevelActor;
-extern f32 InstHdr_GetActorBaseOffset(void *);
 extern s32 CCollision_TestRayCylinder(void *, CVector3 *, f32, f32, f32, s32, void *, s32);
 extern void Instcol_TestEntityContact(struct ActorMotion *, struct Query *, struct LevelActor *);
 #endif

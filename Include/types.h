@@ -86,13 +86,9 @@ extern void Player_ResetObjectVelocity(void *ownerActor, void *object);
 
 extern void Player_InitializeProfileSlot(s32 profileIndex);
 
-extern void Cinema_SetResponse(float responseValue);
 
-extern void Cinema_SetLoopMode(int loopMode);
 
-extern void Cinema_SetViewport(int viewportWidth, int viewportHeight, int viewportLeft, int viewportTop);
 
-extern void Cinema_InitializeSequenceOnce(s32 sequenceMode);
 
 extern s32 Gobjinst_RequestAnimationIndex(void *levelActor, s32 animationIndex, s32 allowDuringBlend);
 
@@ -106,17 +102,11 @@ extern void List_DropIntrusiveHead(struct IntrusiveList *list);
 
 struct RecordD90;
 
-extern s32 Audio_ReleaseMatchingExclusiveVoice(struct RecordD90 *record, s16 value, s16 id);
 
-extern void Audio_SetVoiceTrackId(void *voice, int newTrackId);
 
-extern void SoundElement_PlayDialogGroup(s32 callback);
 
-extern void SoundElement_StopAudioExceptKey(s32 retainedKey);
 
-extern void SoundElement_SetMusicPlaybackEnabled(s32 a);
 
-extern void SoundElement_SetClampedAudioLevel(f32 level);
 
 extern int Control_IsLeftPressed(struct ControllerProfile *object);
 
@@ -126,7 +116,6 @@ extern s32 Control_AcquireControllerLock(s32 block);
 
 extern int Control_IsControllerPakEnabled(int controllerPort);
 
-extern void Control_SetControllerMode(s32 a);
 struct CDLight_t;
 extern void Gdynlight_ReleaseLight(void *a, struct CDLight_t *b);
 
@@ -198,7 +187,6 @@ extern void XMath_EvaluateCosine(f32 angle);
 
 extern f32 XMath_EvaluateArcSine(f32 x);
 
-extern s32 XPlus_ParseDecimalInteger(u8 *s);
 
 extern void N64Eng_GetScreenSize(int *widthOut, int *heightOut);
 
