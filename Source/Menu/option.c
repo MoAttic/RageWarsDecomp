@@ -1,5 +1,6 @@
 #include "Menu/Option/menu_setselectedlevellabel_symbols.h"
 #include "Common/rg.h"
+#include "Menu/option_layouts.h"
 
 s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText) {
     if (g_menuOptionAvailabilityFlags & optionMask) label->flags |= 0x01000000;
@@ -60,8 +61,12 @@ s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
 }
 
 #if defined(VERSION_EU_X)
-/* Picks the label of option row 2..9 from its on/off flag (the eu-x twin of Items_SelectOptionRowLabel, without the language table). */
-typedef struct { s32 id; u8 pad4[0x10]; char **text; } OptionRowEux;
+/**
+ * Picks the label of option row 2..9 from its on/off flag (the eu-x twin of Items_SelectOptionRowLabel, without the
+ * language table).
+ * @param row Option row whose id selects the toggle and that receives the label text.
+ * @return Always 0.
+ */
 s32 Menu_UpdateOptionToggleLabel(OptionRowEux *row) {
     switch (row->id) {
     case 2:

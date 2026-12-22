@@ -49,6 +49,7 @@
 #include "Common/statepair.h"
 #include "Ui/ui_address_symbols.h"
 #include "menu.h"
+#include "menu_layouts.h"
 #if ((defined(VERSION_DE)))
 #endif
 #if ((defined(VERSION_DE)))
@@ -57,7 +58,12 @@
 #if defined(VERSION_EU_X)
 #endif
 #if defined(VERSION_DE)
-typedef struct { char pad0[0x14]; char *text; } PakOperationLabelItem;
+/**
+ * Picks the label text of a Controller Pak operation item by the frontend resource load stage: the alternate field
+ * text for stages 1 and 2, the default field text otherwise.
+ * @param labelItem Label item that receives the text.
+ * @return Always 0.
+ */
 s32 Menu_SelectPakOperationActionLabel(PakOperationLabelItem *labelItem) {
     switch (g_frontendResourceLoadStage) {
     case 0:

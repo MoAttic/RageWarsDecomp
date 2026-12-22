@@ -9,9 +9,9 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/menu_event_handlers.h"
 #endif
+#include "Menu/paktext_layouts.h"
 
 #if defined(VERSION_DE)
-typedef struct { char pad0[0x14]; char **text; } RightAlignedNameLabelView;
 /* Shows the eight-character name g_pakDisplayNameBytes in the field 0xC bytes into the text (right aligned, blank padded after trimming trailing blanks), or points the text at g_pakDefaultPreviewNameLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
 s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
     u8 *last;
@@ -58,7 +58,6 @@ s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
 typedef struct { s8 value; } PakModeByte;
 
 #if defined(VERSION_DE)
-typedef struct { char pad0[0x14]; char **text; } NoteTypeLabelView;
 /* Copies the 14-byte label chosen by g_pakPreviewNoteType (default g_pakNoteTypeDefaultLabel) into the label's text after its fixed prefix, or points the text at g_pakDefaultPreviewTypeLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
 s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget) {
     char *src;
@@ -188,7 +187,6 @@ const unsigned int k_widgetPackedHalfwords[1] = {
 #endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-typedef struct { u8 pad0[0x14]; char **text; } PakRangeTextEu;
 
 /* Pak size line: picks the 11-character text for the value range g_pakProfileRankScore falls in (the bands end at 0x32, 0x96, 0x12C, 0x1F4,
    0x320, 0x514, 0x7D0, 0xBB8, 0x1194, 0x1964, 0x270F) in the current language and copies it onto the entry's line. */

@@ -13,6 +13,7 @@ struct Dialog;
 void Timer_ClearTimerFlag(void);
 
 #include "Common/game_session.h"
+#include "Multi/initial_layouts.h"
 
 s32 Initial_ToggleMenuRowOption(s32 *optionValue) {
     Shared_Game *base;
@@ -241,15 +242,7 @@ s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
-typedef struct FlagOwnerMultiResetPlayerGameOverTimer {
-    char pad0[0x30];
-    u32 flags;
-} FlagOwnerMultiResetPlayerGameOverTimer;
 
-typedef struct HolderMultiResetPlayerGameOverTimer {
-    char pad0[0xC];
-    FlagOwnerMultiResetPlayerGameOverTimer *owner;
-} HolderMultiResetPlayerGameOverTimer;
 
 void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;

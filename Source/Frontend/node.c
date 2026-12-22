@@ -1076,56 +1076,28 @@ void Node_UpdateImageReleaseTimers(s32 mode) {
     }
 }
 
-typedef struct {
-    char pad0[0x20];
-} Texture;
-typedef struct {
-    char pad0[4];
-    s32 stamp;
-    u16 flags;
-    char pad0A[2];
-    Texture texture;
-} TextureSlot;
-typedef struct {
-    s32 offset;
-    s8 fmt;
-    s8 siz;
-    s8 wid;
-    char pad7[1];
-} Tile;
-typedef struct {
-    s32 headerWords[2];
-    s16 depth;
-    s16 reservedHalfword;
-    s32 metadata[3];
-    s32 base;
-    s32 size;
-} BankImage;
-typedef struct {
-    s32 loaded;
-    Tile tiles[96];
-    u8 *offsets[96];
-    TextureSlot **slotsByPass;
-    s32 **listsByPass;
-    BankImage *image;
-    u8 loads;
-    char pad491[3];
-    s32 stamp;
-    s16 held;
-    char pad49A[2];
-} Bank;
+#include "Frontend/node_layouts.h"
 
+/**
+ * Returns the texture of one tile of a font bank for a render pass. A tile whose slot is already loaded only has its
+ * stamp refreshed (ten frames ahead), otherwise the tile image is read from the bank stream into the slot and a
+ * texture built from it, and the bank's load counter is raised.
+ * @param which Tile index inside the bank.
+ * @param group Bank index in the font table.
+ * @param pass Render pass whose slot list is used.
+ * @return The slot texture, or 0 when the tile has no format or size.
+ */
 void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     s32 sizes[96];
-    Texture scratch;
-    Texture *texture;
-    Texture *into;
+    NodeTexture scratch;
+    NodeTexture *texture;
+    NodeTexture *into;
     BankImage *image;
     s32 kind;
     Tile *tile;
     TextureSlot *slot;
     s32 threshold;
-    Bank *bank;
+    NodeBank *bank;
     TextureSlot *slots;
     s32 index;
     s32 code;
@@ -1134,14 +1106,14 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     s32 bytes;
     s32 i;
 
-    slots = ((Bank *)g_frontendResourceState.Font)[group].slotsByPass[pass];
+    slots = ((NodeBank *)g_frontendResourceState.Font)[group].slotsByPass[pass];
     index = which;
     {
     if (slots[index].flags & 1) {
-        Bank *cachedBank;
+        NodeBank *cachedBank;
         stamp = N64Eng_GetFrameCounter() + 10;
         slots[index].stamp = stamp;
-        cachedBank = &((Bank *)g_frontendResourceState.Font)[group];
+        cachedBank = &((NodeBank *)g_frontendResourceState.Font)[group];
         if (cachedBank->held == 0 && cachedBank->stamp != -1) {
             cachedBank->stamp = stamp;
         }
@@ -1150,8 +1122,8 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     }
     kind = 0;
     N64Eng_GetTimeSeconds();
-    image = ((Bank *)g_frontendResourceState.Font)[group].image;
-    tile = &((Bank *)g_frontendResourceState.Font)[group].tiles[index];
+    image = ((NodeBank *)g_frontendResourceState.Font)[group].image;
+    tile = &((NodeBank *)g_frontendResourceState.Font)[group].tiles[index];
     slot = &slots[index];
     code = 0;
     if (tile->fmt == 0 || tile->siz == 0) {
@@ -1179,10 +1151,10 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     } else if (code == 32) {
         kind = 12;
     }
-    if (((Bank *)g_frontendResourceState.Font)[group].loaded == 0) {
+    if (((NodeBank *)g_frontendResourceState.Font)[group].loaded == 0) {
         s32 *tables = &g_frontendResourceState.Header.FontData;
 
-        bank = &((Bank *)*(struct _sm_font **)((char *)tables +
+        bank = &((NodeBank *)*(struct _sm_font **)((char *)tables +
             ((char *)&g_frontendResourceState.Font -
              (char *)&g_frontendResourceState.Header.FontData)))[group];
         g_frontendResourceState.In = XStdio_OpenStream(&g_frontendResourceState.Name, &s_frontendResourceOpenMode);
@@ -1190,7 +1162,7 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
         i = 0;
         bank->offsets[0] = Cache_AllocateMemory(size);
         XStdio_SeekStream(g_frontendResourceState.In, g_frontendResourceState.Header.CharData + bank->image->base, 0);
-        XStdio_ReadStream(((Bank *)g_frontendResourceState.Font)[group].offsets[0], size, 1, g_frontendResourceState.In);
+        XStdio_ReadStream(((NodeBank *)g_frontendResourceState.Font)[group].offsets[0], size, 1, g_frontendResourceState.In);
         do {
             sizes[i] = bank->tiles[i].wid * bank->tiles[i].siz;
             sizes[i] = sizes[i] * code / 8;
@@ -1204,12 +1176,12 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
         i = 0;
         do {
             if (threshold < sizes[i]) {
-                Tile *big = &((Bank *)g_frontendResourceState.Font)[group].tiles[i];
+                Tile *big = &((NodeBank *)g_frontendResourceState.Font)[group].tiles[i];
 
                 Frontend_ClearOwnedImage(&scratch);
                 Frontend_ConfigureOwnedImage((struct Config *)&scratch, kind, big->fmt, big->siz, big->wid, big->siz, 0, sizes[i],
-                              (int)((Bank *)g_frontendResourceState.Font)[group].offsets[i], 0, image->depth * 2,
-                              (int)((Bank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
+                              (int)((NodeBank *)g_frontendResourceState.Font)[group].offsets[i], 0, image->depth * 2,
+                              (int)((NodeBank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
                 Image_SwizzleImage(&scratch);
                 Frontend_ReleaseOwnedImageBuffers(&scratch);
             }
@@ -1221,14 +1193,14 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     }
     bytes = tile->wid * tile->siz * code >> 3;
     Frontend_ConfigureOwnedImage((struct Config *)texture, kind, tile->fmt, tile->siz, tile->wid, tile->siz, 0,
-                  bytes, (int)((Bank *)g_frontendResourceState.Font)[group].offsets[which], 0,
-                  image->depth * 2, (int)((Bank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
+                  bytes, (int)((NodeBank *)g_frontendResourceState.Font)[group].offsets[which], 0,
+                  image->depth * 2, (int)((NodeBank *)g_frontendResourceState.Font)[group].listsByPass[pass], image->depth);
     Smp_SetImageStateWord(0);
     Smp_CopyAndSwizzleImage(into, texture);
     Smp_SetImageStateWord(1);
     N64Eng_GetTimeSeconds();
     slot->stamp = N64Eng_GetFrameCounter() + 10;
-    ((Bank *)g_frontendResourceState.Font)[group].loads += 1;
+    ((NodeBank *)g_frontendResourceState.Font)[group].loads += 1;
     slot->flags |= 1;
     return &slot->texture;
 }

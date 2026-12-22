@@ -7,6 +7,7 @@
 #if ((defined(VERSION_EU_X)))
 #include "Common/player_join_requests.h"
 #endif
+#include "Menu/join_layouts.h"
 #if ((defined(VERSION_EU_X)))
 #endif
 #if ((defined(VERSION_EU_X)))
@@ -15,7 +16,6 @@
 #endif
 
 #if defined(VERSION_EU_X)
-typedef struct { u8 pad0[0x10]; u8 alpha; } EuxDrawItem;
 
 /* Builds the pak-draw selection screen: allocates its 0x20-byte state, creates the four rows, hides the pointer item
    when the pad answer is 0x16, collects the three root items and hides their cursors, then shows the cursor of the

@@ -1092,17 +1092,7 @@ struct Shared_PoseFlags {
     s32 mode;
 };
 typedef struct Shared_FrameProfile Shared_FrameProfile;
-struct Shared_FrameProfile {
-    u64 start;
-    u32 unknown08[2];
-    s32 frame;
-    s32 prevCount;
-    s32 count;
-    u32 reservedWord;
-    f32 prev;
-    f32 cur;
-    f32 avg;
-};
+#include "Engine/Instance/gobjinst_layouts.h"
 
 typedef f32 PoseMatrix[4][4];
 typedef void (*PoseCallback)(PoseMatrix, Shared_PoseContext *);
@@ -1593,10 +1583,6 @@ s32 Gobjinst_BuildActorPose(Shared_PoseActor *actor, void *modelPack, s32 model)
     return ret;
 }
 
-typedef struct SceneModelRef {
-    u8 pad0[0x1C];
-    u32 viewMask;
-} SceneModelRef;
 typedef struct SceneObject SceneObject;
 typedef struct DrawContext {
     s32 visible;
@@ -1607,29 +1593,6 @@ typedef struct DrawContext {
     f32 *offset;
     s32 reserved;
 } DrawContext;
-struct SceneObject {
-    u8 pad0;
-    s8 firstKey;
-    s8 secondKey;
-    u8 pad3[0x11];
-    SceneModelRef *model;
-    u8 pad18[0x5C];
-    f32 transform[16];
-    u8 padB4[0xC];
-    Gfx *cached;
-    s32 resource;
-    u8 padC8[8];
-    s32 resourceFlags;
-    u8 padD4[0x14];
-    Box bounds;
-    u32 flags;
-    u8 pad104[0x6C];
-    s32 behaviorFlags;
-    u8 pad174[0x108];
-    void (*draw)(SceneObject *, void *, DrawContext *);
-    u8 pad280[0xC];
-    void (*update)(SceneObject *, void *);
-};
 
 /* Draws one scene object: loads its model, culls its bounding box against the camera's clip box and plane test,
  * then records the object's draw callback into a display list cached on the object (a branch placeholder is
@@ -3172,13 +3135,12 @@ void GameObject_BuildLitActorResource(void *levelActor, int **resourcePair) {
     Cache_ReplaceResourcePairFirst(0, resourcePair, ret);
 }
 
-typedef struct InteractionDescriptor { s32 kind; char pad4[0x10]; s32 flags; } InteractionDescriptor;
-typedef struct InteractionLink { char pad0[0x1C]; s32 flags; char pad20[0x83C]; s32 linked; } InteractionLink;
-typedef struct InteractionActor {
-    u8 kind; char pad1[0x17]; InteractionDescriptor *descriptor;
-    char pad1C[0xE4]; s32 flags; char pad104[0x9C]; InteractionLink *attached;
-    char pad1A4[0x34]; InteractionLink *player;
-} InteractionActor;
+/**
+ * Tells whether an actor can take part in an interaction, by the kind of its descriptor: some kinds always can, others
+ * test the descriptor flags, the actor flags or the flags of the attached link, and local play can refuse kind 11.
+ * @param actor Actor whose interaction descriptor is read.
+ * @return Nonzero when the interaction is allowed, else 0.
+ */
 s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor) {
     s32 flags;
     InteractionLink *link;

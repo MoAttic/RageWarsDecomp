@@ -29,6 +29,7 @@
 #include "Menu/Pak/profile.h"
 #include "Menu/Pak/Snapshot/snapshot_restoresaveblock_symbols.h"
 #include "Menu/Pak/Snapshot/snapshot_checkeuropeansaveavailability_symbols.h"
+#include "Menu/Pak/snapshot_layouts.h"
 
 const char g_pakSingleSaveBlockName[18] = "Single Save Block";
 
@@ -1574,7 +1575,6 @@ s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
 #endif
 
 #if defined(VERSION_DE)
-typedef struct { char pad0[0x14]; char **text; } PakThresholdLabel;
 /* Copies the 12-byte rank label chosen by the value g_pakProfileRankScore (banded 0, 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999) into the label's text after its fixed prefix; returns zero. */
 s32 Snapshot_UpdateThresholdLabel(PakThresholdLabel *label) {
     u32 v = g_pakLoadedProfile.values[2];

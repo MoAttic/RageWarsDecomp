@@ -16,10 +16,7 @@
 /* EVENTS_DELIVERCONTACTEFFECT.CPP */
 
 typedef struct ContactNode ContactNode;
-struct ContactNode {
-    u8 pad0[0x16E0];
-    ContactNode *next;
-};
+#include "Engine/events_layouts.h"
 static inline void dispatchEffect(void *object, void *source, s32 effect, CVector3 position, ContactEffectStyle style) {
     if (g_effectCallbackFlags[effect].handler != 0) {
         g_effectCallbackFlags[effect].handler(object, source, effect, position, style);
@@ -78,16 +75,6 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
 }
 
 /* EVENTS_APPLYDAMAGEEVENT.CPP */
-
-typedef struct DamageDefinition { s32 kind; } DamageDefinition;
-typedef struct DamageActor {
-    u8 category; char pad01[3]; u16 kind; char pad06[0x12];
-    DamageDefinition *definition;
-    char pad1C[0xC8]; u16 team; char padE6[0x1A]; u32 flags;
-    char pad104[0x14]; u32 *properties;
-    char pad11C[0x10]; struct DamageActor *owner;
-    char pad130[0xA8]; struct ReactionPlayer *player;
-} DamageActor;
 
 
 /* Whether source may hurt target: never itself, nor when source is a player whose hit InstHdr_CanActorReceiveInteraction refuses;
@@ -148,38 +135,7 @@ s32 Events_CanDamageActor(DamageActor *source, DamageActor *target) {
 
 
 
-typedef struct ReactionDisplay {
-    char pad000[0x128];
-    CVector3 origin;
-} ReactionDisplay;
-typedef struct ReactionPlayer {
-    char pad000[0x5DC];
-    ReactionDisplay *display;
-    char pad5E0[0xB8];
-    s32 sound;
-} ReactionPlayer;
-typedef struct ReactionActor {
-    u8 category; char pad01[7];
-    CVector3 position;
-    char pad14[4];
-    DamageDefinition *definition;
-    CVector3 velocity;
-    char pad28[0x44];
-    f32 turn;
-    char pad70[0x90];
-    u32 flags;
-    char pad104[0x6C];
-    u32 eventFlags;
-    char pad174[0x38];
-    u32 effectFlags;
-    char pad1B0[0x28];
-    ReactionPlayer *player;
-} ReactionActor;
 
-typedef struct ReactionShield {
-    char pad00[0x66];
-    u8 effectKind; /* impact response variant (4 or 5) */
-} ReactionShield;
 
 static inline s32 isReflectShield(ReactionShield *shield) {
     if (shield->effectKind == 4 || shield->effectKind == 5) {
@@ -686,7 +642,15 @@ s32 Events_CanAffectActor(LevelActor *actor, LevelActor *target)
 }
 
 typedef struct PushStrength { u16 value; u16 pad; } PushStrength;
-typedef struct PushScale { s8 value; u8 pad[3]; } PushScale;
+/**
+ * Computes the push of a radial effect on another actor: zero unless the other is kind 2, otherwise the direction
+ * from the source to the other, scaled by the falloff of its distance inside the radius.
+ * @param actor Source of the effect.
+ * @param other Actor that is pushed.
+ * @param strength Push strength that sets the radius.
+ * @param scale Push scale applied to the falloff.
+ * @param out Receives the impulse vector.
+ */
 void Events_ComputeRadialImpulse(struct Player *actor, Player *other, PushStrength strength, PushScale scale, CVector3 *out) {
     char frame[16];
     CVector3 offset;

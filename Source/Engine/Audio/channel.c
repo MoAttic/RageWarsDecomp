@@ -698,66 +698,7 @@ s16 Channel_SelectVoiceSlot(RecordD90 *record, s32 variant, s32 count, s16 prior
     return 16;
 }
 
-typedef struct SoundBankState {
-    ALBank *bank;
-    char pad4[4];
-    char pool[88];
-    s16 slots[16];
-    u16 allocated;
-    char pad82[4];
-    s16 current;
-} SoundBankState;
-typedef struct SoundEngine {
-    char pad0[0x7C];
-    SoundBankState state;
-    s32 effect;
-    s32 serial;
-    char pad10C[0x2B8C - 0x10C];
-    s16 priorityTable;
-    char pad2B8E[2];
-    s32 f2B90;
-    char pad2B94[0x2BAC - 0x2B94];
-    s32 f2BAC;
-    char pad2BB0[0x2BBC - 0x2BB0];
-    f32 f2BBC;
-} SoundEngine;
-typedef struct SoundVoiceParameters {
-    s32 effect;
-    char pad4[4];
-    s32 reach;
-    s32 reachCopy;
-    s16 pitchOffset;
-    char pad12[2];
-    s32 zero24;
-    s16 pan;
-    char pad1A[0xA];
-    f32 gain;
-    s16 priority;
-    s16 note;
-    s16 variant;
-    char pad2E[0x12];
-    s32 zero50;
-    u8 mode;
-} SoundVoiceParameters;
-typedef struct SoundVoice {
-    char pad0[4];
-    s32 userData;
-    s32 slot;
-    s32 serial;
-    SoundVoiceParameters parameters;
-    char pad58[0x48];
-    s32 noteLength;
-    s32 noteWord;
-    s32 f_A8;
-    s32 zeroAC;
-    char padB0[4];
-    s32 f_B4;
-    f32 f_B8;
-    s32 flagBC;
-    s32 f_C0;
-    s32 flagC4;
-    char padC8[4];
-} SoundVoice;
+#include "Engine/Audio/channel_layouts.h"
 typedef struct SoundPlayer {
     SoundEngine *engine;
     SoundVoice voices[1];
@@ -1452,51 +1393,16 @@ void Audio_DeallocateVoiceSlot(AudioVoiceControlSlotView *voiceRecord) {
     voiceRecord->releaseMarkerB = -1;
 }
 
-typedef struct {
-    u16 key;
-    u16 start;
-    u16 end;
-    s16 duration;
-    u16 reserved[2];
-} VoiceEnvelopeBlock;
-
 struct GameAudioContext;
 struct GameplayCamera;
 
-typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
-typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
-typedef struct VoicePanContextView VoicePanContextView;
-struct VoicePanEnvelopeState {
-    char pad0[0x28];
-    s16 pan;
-    char pad28[0x44 - 0x28 - sizeof(s16)];
-    char position;
-    char pad44[0x88 - 0x44 - sizeof(char)];
-    s32 sweeping;
-    char pad88[0x8C - 0x88 - sizeof(s32)];
-    VoiceEnvelopeBlock envelope;
-    char pad8C[0x98 - 0x8C - sizeof(VoiceEnvelopeBlock)];
-    f32 envelopeValue;
-    char pad98[0x9C - 0x98 - sizeof(f32)];
-    f32 envelopeStep;
-    char pad9C[0xA8 - 0x9C - sizeof(f32)];
-    s32 trackId;
-    char padA8[0xB0 - 0xA8 - sizeof(s32)];
-    VoicePanContextView *context;
-    char padB0[0xC0 - 0xB0 - sizeof(void*)];
-    s32 fixedPan;
-};
-struct SoundPanEnvelopeDescriptor {
-    char pad0[0xC];
-    s16 panEnvelopeIndex;
-};
-struct VoicePanContextView {
-    char pad0[0x2B94];
-    s8 randomPan;
-    char pad2B94[0x2B98 - 0x2B94 - sizeof(s8)];
-    s32 listenerCameraAddress;
-};
-
+/**
+ * Sets up the pan of a voice: starts at the center (64), then either loads the pan envelope selected by the sound
+ * descriptor and starts it sweeping from its start value, or takes the context's random pan or the pan relative to
+ * the listener camera when the voice has no fixed pan.
+ * @param voiceRecord Voice whose pan and envelope fields are set.
+ * @param soundDescriptor Sound descriptor that holds the pan envelope index, or -1 for none.
+ */
 void Audio_InitVoiceVolume(VoicePanEnvelopeState *voiceRecord, SoundPanEnvelopeDescriptor *soundDescriptor) {
     f32 first;
     s16 index;
