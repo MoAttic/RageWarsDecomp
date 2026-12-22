@@ -15,9 +15,6 @@ unsigned char g_barrelInitialBestTargetDistance[4] = { 0x7F, 0x7F, 0xFF, 0xFF };
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 unsigned char g_effectContributionInitialScale[4] = { 0x43, 0x7F, 0x00, 0x00 };
 #endif
-#if defined(VERSION_EU)
-unsigned char g_geometryMaterialLightDirection[16] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x2A, 0xF3, 0xA0, 0x00, 0x2A, 0xF3, 0xA0 };
-#endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 unsigned char g_hudSpriteHorizontalOffsets[4] = { 0xC2, 0xEC, 0x00, 0x00 };
 #endif

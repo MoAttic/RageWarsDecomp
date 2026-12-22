@@ -64131,8 +64131,7 @@ SECTIONS
         . = DEFINED(__align8_g_resourceModelColorMasks) ? ALIGN(8) : .;
         Source/Engine/geometry.c.o(.data.g_resourceModelColorMasks);
         . = MAX(., 0x20E8);
-        . = DEFINED(__align8_g_geometryMaterialLightDirection) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_geometryMaterialLightDirection);
+        Source/Engine/Geometry/material_light.c.o(.data);
         . = MAX(., 0x20F8);
         . = DEFINED(__align8_g_collisionTraceViewUpVector) ? ALIGN(8) : .;
         Source/Data/Engine/arc_cos_endpoint.c.o(.data.g_collisionTraceViewUpVector);
@@ -65236,7 +65235,7 @@ SECTIONS
         . = DEFINED(__align8_g_robertsoTextColorMasks) ? ALIGN(8) : .;
         Source/Engine/geometry.c.o(.data.g_robertsoTextColorMasks);
         . = MAX(., 0x870);
-        Leftover/Engine/Geometry/ovl1_c.c.o(.data);
+        Source/Engine/Geometry/material_light.c.o(.data);
     }
     .game_data_CC660.bss (NOLOAD) :
     {
@@ -65245,7 +65244,7 @@ SECTIONS
         Source/Engine/contpad.c.o(.bss .sbss COMMON);
         Source/Engine/curve.c.o(.bss .sbss COMMON);
         Source/Engine/geometry.c.o(.bss .sbss COMMON);
-        Leftover/Engine/Geometry/ovl1_c.c.o(.bss .sbss COMMON);
+        Source/Engine/Geometry/material_light.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -65290,8 +65289,7 @@ SECTIONS
         . = DEFINED(__align8_k_GeometryDrawresourcemodelEncodedHalfwords) ? ALIGN(8) : .;
         Source/Engine/geometry.c.o(.data.k_GeometryDrawresourcemodelEncodedHalfwords);
         . = MAX(., 0x870);
-        . = DEFINED(__align8_g_geometryMaterialLightDirection) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_geometryMaterialLightDirection);
+        Source/Engine/Geometry/material_light.c.o(.data);
     }
     .game_data_CC750.bss (NOLOAD) :
     {
@@ -65433,9 +65431,8 @@ SECTIONS
         . = MAX(., 0x860);
         . = DEFINED(__align8_k_geometryDrawresourcemodelFragment) ? ALIGN(8) : .;
         Source/Engine/geometry.c.o(.data.k_geometryDrawresourcemodelFragment);
-        . = MAX(., 0x878);
-        . = DEFINED(__align8_g_tailBytes_eux_0CE578) ? ALIGN(8) : .;
-        Leftover/Data/Fill/tail_words_eu_eux.c.o(.data.g_tailBytes_eux_0CE578);
+        . = MAX(., 0x870);
+        Source/Engine/Geometry/material_light.c.o(.data);
     }
     .game_data_CDD00.bss (NOLOAD) :
     {
@@ -67872,8 +67869,7 @@ SECTIONS
         . = DEFINED(__align8_g_xPlusData) ? ALIGN(8) : .;
         Source/Engine/geometry.c.o(.data.g_xPlusData);
         . = MAX(., 0x880);
-        . = DEFINED(__align8_g_geometryMaterialLightDirection) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_geometryMaterialLightDirection);
+        Source/Engine/Geometry/material_light.c.o(.data);
     }
     .game_data_D1990.bss (NOLOAD) :
     {

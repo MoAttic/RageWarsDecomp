@@ -32,11 +32,6 @@ unsigned char g_tailBytes_eux_0CC15C[68] = {
 };
 #endif
 
-#if defined(VERSION_EU_X)
-unsigned char g_tailBytes_eux_0CE578[8] = {
-    0x3D, 0xB5, 0x2A, 0xB7, 0x3D, 0x9C, 0xE1, 0xDE,
-};
-#endif
 
 #if defined(VERSION_EU_X)
 unsigned char g_tailBytes_eux_0EACBC[4] = {
