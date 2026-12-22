@@ -89,5 +89,5 @@ None.
 ## Related
 
 - Uses: [format](../Common/format.md), [runtime_declarations](../Common/runtime_declarations.md), [Include/Frontend/frontend](frontend.md), [types](../types.md)
-- Used By: [archivedata](archivedata.md), [frontend_openresourcearchive_e_l_i_n_t_r_o4equ_text](../../Source/Data/Frontend/frontend_openresourcearchive_e_l_i_n_t_r_o4equ_text.md)
+- Used By: [archivedata](archivedata.md)
 - Related Blobs: none

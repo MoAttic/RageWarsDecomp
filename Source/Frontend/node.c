@@ -1096,13 +1096,10 @@ typedef struct {
     char pad7[1];
 } Tile;
 typedef struct {
-    s32 f0;
-    s32 f4;
+    s32 headerWords[2];
     s16 depth;
-    s16 f0A;
-    s32 f0C;
-    s32 f10;
-    s32 f14;
+    s16 reservedHalfword;
+    s32 metadata[3];
     s32 base;
     s32 size;
 } BankImage;

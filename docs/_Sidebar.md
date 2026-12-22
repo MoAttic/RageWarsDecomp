@@ -508,7 +508,6 @@
         - [game_object_move_to_xz_keep_height_retained_words](Source/Data/Engine/Instance/game_object_move_to_xz_keep_height_retained_words.md)
         - [gobjinst_packaffinematrixwords_encoded_bytes](Source/Data/Engine/Instance/gobjinst_packaffinematrixwords_encoded_bytes.md)
     - Frontend
-      - [frontend_openresourcearchive_e_l_i_n_t_r_o4equ_text](Source/Data/Frontend/frontend_openresourcearchive_e_l_i_n_t_r_o4equ_text.md)
       - J
         - [constants](Source/Data/Frontend/J/constants.md)
     - Overlays
