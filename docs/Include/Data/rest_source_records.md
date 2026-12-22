@@ -576,22 +576,6 @@ struct SmackFormatTableAltLayout
 
 No docblock yet.
 
-### struct XplusNextrandomintegerEncodedWordsLayout
-
-```c
-struct XplusNextrandomintegerEncodedWordsLayout
-```
-
-No docblock yet.
-
-### struct XplusSeedRandomGeneratorWordsDeLayout
-
-```c
-struct XplusSeedRandomGeneratorWordsDeLayout
-```
-
-No docblock yet.
-
 ### struct XPlusWritableWords_us_rev1Layout
 
 ```c
@@ -600,34 +584,10 @@ struct XPlusWritableWords_us_rev1Layout
 
 No docblock yet.
 
-### struct XPlusWritableWords_usLayout
-
-```c
-struct XPlusWritableWords_usLayout
-```
-
-No docblock yet.
-
 ### struct MaterialPlusModeConstantsUsRev1Layout
 
 ```c
 struct MaterialPlusModeConstantsUsRev1Layout
-```
-
-No docblock yet.
-
-### struct RestConstantsData
-
-```c
-struct RestConstantsData
-```
-
-No docblock yet.
-
-### struct ConstantsEncodedWordsBlock1Layout
-
-```c
-struct ConstantsEncodedWordsBlock1Layout
 ```
 
 No docblock yet.
@@ -1276,14 +1236,6 @@ No docblock yet.
 
 ```c
 struct EventHandlerAddressTable_euLayout
-```
-
-No docblock yet.
-
-### struct SndplayerEncodedWordsLayout
-
-```c
-struct SndplayerEncodedWordsLayout
 ```
 
 No docblock yet.

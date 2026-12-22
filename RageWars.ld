@@ -50690,7 +50690,7 @@ SECTIONS
         . = DEFINED(__align8_k_decimalOverflowExponentLimit) ? ALIGN(8) : .;
         Source/Ui/XFiles/x_math.c.o(.data.k_decimalOverflowExponentLimit);
         . = MAX(., 0x1678);
-        Leftover/Ui/XFiles/XStdio/g_enginesetn64retainedwords_eu_c6bf8.c.o(.data);
+        Source/Ui/XFiles/x_stdio.c.o(.data);
         . = MAX(., 0x1690);
         . = DEFINED(__align8_literals_ESmem_ResetFrameHeap) ? ALIGN(8) : .;
         Source/Ui/Quag/E_SMem.c.o(.rodata.literals_ESmem_ResetFrameHeap .rdata.literals_ESmem_ResetFrameHeap);
@@ -50895,7 +50895,6 @@ SECTIONS
         Source/Ui/Smos/stream.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/Controller/math_controller_events.c.o(.bss .sbss COMMON);
         Source/Ui/XFiles/x_math.c.o(.bss .sbss COMMON);
-        Leftover/Ui/XFiles/XStdio/g_enginesetn64retainedwords_eu_c6bf8.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/E_SMem.c.o(.bss .sbss COMMON);
         Source/Ui/n64eng.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
@@ -52967,13 +52966,9 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_DE)
-    .worldExtentConstantsDe 0x800C5D58 : AT(0xC6958) SUBALIGN(1)
+    .stdio_line_ending 0x800C5D58 : AT(0xC6958) SUBALIGN(1)
     {
-        Source/Data/Frontend/A/worldExtentConstantsDe.c.o(.data);
-    }
-    .worldExtentConstantsDe.bss (NOLOAD) :
-    {
-        Source/Data/Frontend/A/worldExtentConstantsDe.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/x_stdio.c.o(.data);
     }
 #endif
 #if defined(VERSION_DE)
@@ -63034,8 +63029,7 @@ SECTIONS
         . = DEFINED(__align8_k_decimalOverflowExponentLimit) ? ALIGN(8) : .;
         Source/Ui/XFiles/x_math.c.o(.data.k_decimalOverflowExponentLimit);
         . = MAX(., 0x12B8);
-        . = DEFINED(__align8_s_studiosAustText) ? ALIGN(8) : .;
-        Source/Data/Overlays/Credits/constants.c.o(.data.s_studiosAustText);
+        Source/Ui/XFiles/x_stdio.c.o(.data);
         . = MAX(., 0x12D0);
         . = DEFINED(__align8_literals_ESmem_ResetFrameHeap) ? ALIGN(8) : .;
         Source/Ui/Quag/E_SMem.c.o(.rodata.literals_ESmem_ResetFrameHeap .rdata.literals_ESmem_ResetFrameHeap);
@@ -212072,7 +212066,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_C4BD0) <= 0x6F4, "ROM extent: game_data_C4BD0")
     ASSERT(SIZEOF(.direction_matrix_default_up) <= 0xC, "ROM extent: direction_matrix_default_up")
     ASSERT(SIZEOF(.game_data_C52D0) <= 0x1688, "ROM extent: game_data_C52D0")
-    ASSERT(SIZEOF(.worldExtentConstantsDe) <= 0x18, "ROM extent: worldExtentConstantsDe")
+    ASSERT(SIZEOF(.stdio_line_ending) <= 0x18, "ROM extent: stdio_line_ending")
     ASSERT(SIZEOF(.game_data_C6970) <= 0x24, "ROM extent: game_data_C6970")
     ASSERT(SIZEOF(.n64eng_data) <= 0xC, "ROM extent: n64eng_data")
     ASSERT(SIZEOF(.game_data_C69A0) <= 0x128, "ROM extent: game_data_C69A0")

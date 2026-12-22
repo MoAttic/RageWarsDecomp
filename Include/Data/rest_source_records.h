@@ -992,62 +992,16 @@ typedef struct SmackFormatTableAltLayout {
 } SmackFormatTableAltLayout;
 typedef char SmackFormatTableAltLayoutSizeCheck[sizeof(SmackFormatTableAltLayout) == 64 ? 1 : -1];
 
-typedef struct XplusNextrandomintegerEncodedWordsLayout {
-    s32 id;
-    char text[4];
-} XplusNextrandomintegerEncodedWordsLayout;
-typedef char XplusNextrandomintegerEncodedWordsLayoutSizeCheck[sizeof(XplusNextrandomintegerEncodedWordsLayout) == 8 ? 1 : -1];
-
-typedef struct XplusSeedRandomGeneratorWordsDeLayout {
-    s32 id;
-    u32 packedValue;
-    s32 ids[3];
-    u32 packedValue2;
-    s32 ids2[22];
-    float constants[10];
-    s32 ids3[2];
-} XplusSeedRandomGeneratorWordsDeLayout;
-typedef char XplusSeedRandomGeneratorWordsDeLayoutSizeCheck[sizeof(XplusSeedRandomGeneratorWordsDeLayout) == 160 ? 1 : -1];
-
 typedef struct XPlusWritableWords_us_rev1Layout {
     s32 ids[10];
     float constants[10];
 } XPlusWritableWords_us_rev1Layout;
 typedef char XPlusWritableWords_us_rev1LayoutSizeCheck[sizeof(XPlusWritableWords_us_rev1Layout) == 80 ? 1 : -1];
 
-typedef struct XPlusWritableWords_usLayout {
-    s32 id;
-    char text[8];
-    u32 packedValue;
-    s32 id2;
-    u32 packedValue2;
-    s32 ids[15];
-    char text2[28];
-    float constants[10];
-    s32 ids2[2];
-} XPlusWritableWords_usLayout;
-typedef char XPlusWritableWords_usLayoutSizeCheck[sizeof(XPlusWritableWords_usLayout) == 160 ? 1 : -1];
-
 typedef struct MaterialPlusModeConstantsUsRev1Layout {
     u32 colorMasks[4];
 } MaterialPlusModeConstantsUsRev1Layout;
 typedef char MaterialPlusModeConstantsUsRev1LayoutSizeCheck[sizeof(MaterialPlusModeConstantsUsRev1Layout) == 16 ? 1 : -1];
-
-typedef struct RestConstantsData {
-    s32 id;
-    char text[4];
-    u32 packedValue;
-    s32 ids[3];
-} RestConstantsData;
-typedef char RestConstantsDataSizeCheck[sizeof(RestConstantsData) == 24 ? 1 : -1];
-
-typedef struct ConstantsEncodedWordsBlock1Layout {
-    u32 packedValue;
-    s32 id;
-    u32 packedValue2;
-    float constants[3];
-} ConstantsEncodedWordsBlock1Layout;
-typedef char ConstantsEncodedWordsBlock1LayoutSizeCheck[sizeof(ConstantsEncodedWordsBlock1Layout) == 24 ? 1 : -1];
 
 typedef struct PlayerActionStateRecord {
     void * enterCallback;
@@ -1798,12 +1752,6 @@ typedef struct EventHandlerAddressTable_euLayout {
     u8 materialIntensityMaskTexture[16][16];
 } EventHandlerAddressTable_euLayout;
 typedef char EventHandlerAddressTable_euLayoutSizeCheck[sizeof(EventHandlerAddressTable_euLayout) == 1712 ? 1 : -1];
-
-typedef struct SndplayerEncodedWordsLayout {
-    float constants[4];
-    void * references[13];
-} SndplayerEncodedWordsLayout;
-typedef char SndplayerEncodedWordsLayoutSizeCheck[sizeof(SndplayerEncodedWordsLayout) == 68 ? 1 : -1];
 
 typedef struct CharacterPreviewRecordWordsUsLayout {
     struct { void * name; s32 resource; s32 character; s32 animation; float scaleDistance[8]; float positions[12]; s32 lightOffsets[4]; } profiles[16]; /* CharacterPreviewProfile */

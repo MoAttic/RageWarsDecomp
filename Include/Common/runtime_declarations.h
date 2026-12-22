@@ -191,10 +191,6 @@ extern s32 alResamplePull_Address;
 
 extern char g_menuOptionBigHeadModeDisabledText[];
 
-extern char k_stdioCarriageReturn;
-
-
-
 /* Profile rank titles, one row of language pointers per rank 0-19 (eu: 4 languages, eu-x: 3). */
 #if defined(VERSION_EU_X)
 extern char *g_profileRankLocalizedTitles[20][3];

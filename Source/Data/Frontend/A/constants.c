@@ -1,18 +1,4 @@
 
-/* G_WORLDEXTENTCONSTANTSDE.CPP */
-#if defined(VERSION_DE)
-#if defined(VERSION_DE)
-extern ConstantsEncodedWordsBlock1Layout g_worldExtentConstantsDe;
-#else
-ConstantsEncodedWordsBlock1Layout g_worldExtentConstantsDe = {
-    0x8E230020,
-    4395043,
-    0x0D00BC20,
-    { 1e+08f, -1e+08f, 1e+08f }
-};
-#endif
-#endif
-
 /* G_CONTROLLERPAKMESSAGEPOOL_DE.CPP */
 #if defined(VERSION_DE)
 #if defined(VERSION_DE)

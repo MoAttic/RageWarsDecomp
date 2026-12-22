@@ -292,8 +292,3 @@ u32 g_weaponActionStateTable_de[1026] = {
     (unsigned int)addrLow_Gsky_FloorSurfaceNoOp_de,
 };
 #endif
-
-/* S_STUDIOSAUSTTEXT.CPP */
-#if defined(VERSION_US_REV1)
-char s_studiosAustText[24] = "    ACCL\r\000M STUDIOS AUST";
-#endif

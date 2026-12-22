@@ -80,38 +80,10 @@ typedef struct EngineGeometryState {
     u8 alignmentPad[2];
 } EngineGeometryState;
 
-typedef struct EngineRuntimeIoState {
-    s32 randomState;
-    u8 randomStaleBytes[12];
-    s32 resourceOpenCount;
-    u32 resourceReadyCookie;
-    s32 formattedLength;
-    s32 scratchCallback;
-    s32 argumentWriteCallback;
-    void *openCallback;
-    void *closeCallback;
-    void *readCallback;
-    void *writeCallback;
-    void *seekCallback;
-    void *tellCallback;
-    void *endCallback;
-    MemoryStreamBuffer resourceStream;
-    u8 streamStaleBytes[12];
-    s32 frameHeapsAllocated;
-    s32 frameHeapBuffers[2];
-    f32 frameHeapFreeByteStats[3];
-    f32 frameHeapLowUsageStats[3];
-    f32 frameHeapHighUsageStats[3];
-    u32 numericWidgetClipLeft;
-    u32 numericWidgetClipTop;
-    u32 numericWidgetClipRight;
-    u32 numericWidgetClipBottom;
-} EngineRuntimeIoState;
-
 typedef struct EngineStdioCarriageReturn {
     u8 leadingStaleBytes[8];
-    char carriageReturn;
-    u8 trailingStaleBytes[15];
+    u8 carriageReturn[2];
+    u8 trailingStaleBytes[14];
 } EngineStdioCarriageReturn;
 
 /* PakModelDefinition consumed by Menu_DrawMenuModel. */

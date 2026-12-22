@@ -4,6 +4,35 @@
 #include "Ui/XFiles/x_stdio.h"
 #include "Scene/cache_freememory.h"
 #include "Resmgr/resmgr_string_memory.h"
+#include "System/engine_data_source.h"
+
+/* PrintStream inserts the same carriage return before each newline. The bytes
+ * around the two byte string come from other records in each image. */
+EngineStdioCarriageReturn g_stdioLineEnding = {
+#if defined(VERSION_DE)
+    { 0x8E, 0x23, 0, 0x20, 0, 0x43, 0x10, 0x23 },
+#elif defined(VERSION_EU)
+    { 0, 0, 0, 0, 0x8F, 0xA2, 0, 0 },
+#elif defined(VERSION_EU_X)
+    " - FIREB",
+#elif defined(VERSION_US)
+    "\0\010Functi",
+#elif defined(VERSION_US_REV1)
+    "    ACCL",
+#endif
+    "\r",
+#if defined(VERSION_DE)
+    { 0xBC, 0x20, 0x4C, 0xBE, 0xBC, 0x20, 0xCC, 0xBE, 0xBC, 0x20, 0x4C, 0xBE, 0xBC, 0x20 }
+#elif defined(VERSION_EU)
+    { 0, 4, 0, 3, 0x88, 0x23, 0, 2, 0x10, 0x23, 0, 0x11, 0x20, 0x2B }
+#elif defined(VERSION_EU_X)
+    "N / DINOSOIDS"
+#elif defined(VERSION_US)
+    { 'T', 0, 0, 8, 0, 0, 0, 'f', 0, 0, 0, 8, 0, 0 }
+#elif defined(VERSION_US_REV1)
+    "M STUDIOS AUST"
+#endif
+};
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1) || defined(VERSION_US)
 
@@ -46,14 +75,6 @@ s32 XStdio_PrintTextWithArguments(s32 stream, s32 writeContext, s32 fmt0, ...) {
     ((s32 (*)(u8 *, s32, s32)) g_stdioArgumentWriteCallback)(g_stdioFormatBuffer, stream, writeContext);
     return g_stdioFormattedLength;
 }
-
-/* Formats its arguments into the shared buffer g_stdioFormatBuffer and writes the text to the stream through XStdio_WriteStreamNoop in runs, emitting the one-byte k_stdioCarriageReturn before every newline, returning the number of bytes written. */
-
-/* Initializes and dispatches the resource on the first guarded call. */
-
-/* Callable open entry in the low-address resource callback table. */
-
-/* Callable seek entry in the low-address resource callback table. */
 
 inline static s32 *guard_address(void) {
     return &g_stdioResourceOpenCount;
@@ -116,7 +137,7 @@ s32 XStdio_PrintStream(void *stream, const char *format, ...) {
                 length = 0;
                 run = p;
             }
-            XStdio_WriteStreamNoop(&k_stdioCarriageReturn, 1, 1, stream);
+            XStdio_WriteStreamNoop(g_stdioLineEnding.carriageReturn, 1, 1, stream);
             total++;
         }
     }
@@ -322,16 +343,3 @@ void XStdio_SetTextOutputCallbacks(int first, int second) {
     g_stdioScratchCallback = first;
     g_stdioArgumentWriteCallback = second;
 }
-
-#if defined(VERSION_EU_X)
-char s_dinosoidsText[24] = " - FIREB\r\000N / DINOSOIDS";
-#endif
-
-#if defined(VERSION_US)
-RestConstantsData k_ConstantsData = {
-    542325,
-    "ncti",
-    0x0D005400,
-    { 524288, 6684672, 524288 }
-};
-#endif
