@@ -143,9 +143,9 @@ struct CNavData_t; extern s32 Portal_SearchRelatedGoalPath(struct CNavData_t *ob
 extern float g_FindData[3];
 #endif
 
-
 #if defined(VERSION_EU_X)
-extern float k_navCheckcloseattackrouteFragment[3];
+/* One page ahead, the player pool holds the same half and both float pose thresholds. */
+const f32 g_routeFloatPoseFill[3] = { 0.5f, 1.024f, -1.024f };
 #endif
 
 /* Advances a committed selection's stage against the node list g_navigationGraph: finishes through

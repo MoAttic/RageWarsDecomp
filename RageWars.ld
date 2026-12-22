@@ -30466,11 +30466,8 @@ SECTIONS
 #if defined(VERSION_US)
     .player_data_block15 0x800C1BF8 : AT(0xC27F8) SUBALIGN(1)
     {
-        Leftover/Data/Ai/Nav/player_data_block15.c.o(.data);
-    }
-    .player_data_block15.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/Nav/player_data_block15.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_aimJitterMemberFill) ? ALIGN(8) : .;
+        Source/Ai/Nav/player.c.o(.rodata.g_aimJitterMemberFill .rdata.g_aimJitterMemberFill);
     }
 #endif
 #if defined(VERSION_US)
@@ -30967,11 +30964,8 @@ SECTIONS
 #if defined(VERSION_EU)
     .player_data_block16 0x800C1F68 : AT(0xC2B68) SUBALIGN(1)
     {
-        Leftover/Data/Ai/Nav/player_data_block16.c.o(.data);
-    }
-    .player_data_block16.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/Nav/player_data_block16.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_aimJitterLeoFill) ? ALIGN(8) : .;
+        Source/Ai/Nav/player.c.o(.rodata.g_aimJitterLeoFill .rdata.g_aimJitterLeoFill);
     }
 #endif
 #if defined(VERSION_EU)
@@ -31522,11 +31516,8 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .nav_checkcloseattackroute_data_block2 0x800C2084 : AT(0xC2C84) SUBALIGN(1)
     {
-        Leftover/Data/Ai/nav_checkcloseattackroute_data_block2.c.o(.data);
-    }
-    .nav_checkcloseattackroute_data_block2.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/nav_checkcloseattackroute_data_block2.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_routeFloatPoseFill) ? ALIGN(8) : .;
+        Source/Ai/nav.c.o(.rodata.g_routeFloatPoseFill .rdata.g_routeFloatPoseFill);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -32646,11 +32637,8 @@ SECTIONS
 #if defined(VERSION_EU)
     .cteamselect_data_block1 0x800C24F8 : AT(0xC30F8) SUBALIGN(1)
     {
-        Leftover/Data/Ai/cteamselect_data_block1.c.o(.data);
-    }
-    .cteamselect_data_block1.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/cteamselect_data_block1.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamLabelTlbFill) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamLabelTlbFill .rdata.g_teamLabelTlbFill);
     }
 #endif
 #if defined(VERSION_EU)
@@ -33249,11 +33237,8 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .cteamselect_data_block2 0x800C2538 : AT(0xC3138) SUBALIGN(1)
     {
-        Leftover/Data/Ai/cteamselect_data_block2.c.o(.data);
-    }
-    .cteamselect_data_block2.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/cteamselect_data_block2.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamLabelCameraFill) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamLabelCameraFill .rdata.g_teamLabelCameraFill);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -38949,7 +38934,8 @@ SECTIONS
 #if defined(VERSION_US)
     .weapon_data_block1 0x800C2FAC : AT(0xC3BAC) SUBALIGN(1)
     {
-        Leftover/Data/Ai/weapon_data_block1.c.o(.data);
+        . = DEFINED(__align8_g_weaponShakeHalfwordFill) ? ALIGN(8) : .;
+        Source/Ai/weapon.c.o(.rodata.g_weaponShakeHalfwordFill .rdata.g_weaponShakeHalfwordFill);
         . = MAX(., 0x4);
         . = DEFINED(__align8_g_weaponShakeInitialAngle) ? ALIGN(8) : .;
         Source/Camera/weaponshake.c.o(.data.g_weaponShakeInitialAngle);
@@ -38965,7 +38951,6 @@ SECTIONS
     }
     .weapon_data_block1.bss (NOLOAD) :
     {
-        Leftover/Data/Ai/weapon_data_block1.c.o(.bss .sbss COMMON);
         Source/Camera/weaponshake.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -40268,7 +40253,8 @@ SECTIONS
 #if defined(VERSION_EU)
     .weapon_data_block3 0x800C332C : AT(0xC3F2C) SUBALIGN(1)
     {
-        Leftover/Data/Ai/weapon_data_block3.c.o(.data);
+        . = DEFINED(__align8_g_weaponShakeDivisionFill) ? ALIGN(8) : .;
+        Source/Ai/weapon.c.o(.rodata.g_weaponShakeDivisionFill .rdata.g_weaponShakeDivisionFill);
         . = MAX(., 0x4);
         . = DEFINED(__align8_g_weaponShakeInitialAngle) ? ALIGN(8) : .;
         Source/Camera/weaponshake.c.o(.data.g_weaponShakeInitialAngle);
@@ -40284,7 +40270,6 @@ SECTIONS
     }
     .weapon_data_block3.bss (NOLOAD) :
     {
-        Leftover/Data/Ai/weapon_data_block3.c.o(.bss .sbss COMMON);
         Source/Camera/weaponshake.c.o(.bss .sbss COMMON);
     }
 #endif

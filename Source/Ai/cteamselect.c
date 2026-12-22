@@ -431,17 +431,13 @@ clamp:
     return angleStep;
 }
 
-
-
-
-
-
+/* Fill before "Select Team" comes from different pools in each build. */
 #if defined(VERSION_EU_X)
-extern unsigned int k_cteamselectFragment[2];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_cteamselectFragment[2];
+/* Matches the two degree bob blend rate and unit in Camera_UpdateViewProjectionAndEffects. */
+const f32 g_teamLabelCameraFill[2] = { 0.03490659f, 1.0f };
+#elif defined(VERSION_EU)
+/* Copy of osUnmapTLBAll + 0x28, five 4 KiB pages earlier. */
+const u32 g_teamLabelTlbFill[2] = { 0, 0x2129FFFF };
 #endif
 
 #if defined(VERSION_DE)

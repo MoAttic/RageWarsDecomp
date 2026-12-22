@@ -775,12 +775,12 @@ const float g_weaponReleaseSpinTarget_StorageWords[1] = {
     6e+02f,
 };
 
+/* One word separates the release spin target from the camera shake angles. */
 #if defined(VERSION_US)
-extern unsigned int k_weaponPackedHalfwords[1];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_weaponRegisterMoveInstruction[1];
+const u16 g_weaponShakeHalfwordFill[2] = { 11, 0 };
+#elif defined(VERSION_EU)
+/* Copy of lldiv + 0x5C, five 4 KiB pages earlier. */
+const u32 g_weaponShakeDivisionFill = 0x02603821;
 #endif
 
 #if defined(VERSION_DE)

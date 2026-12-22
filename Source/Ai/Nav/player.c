@@ -615,66 +615,18 @@ f32 Nav_SteerTowardPoint(PlayerAimBrainView *brain, CVector3 *target, f32 rate, 
     return angle;
 }
 
-
-
-
-
-
-
-
-#if !(defined(VERSION_US_REV1))
-
-#endif
-
-#if defined(VERSION_US_REV1)
-
-#endif
-
-#if !(defined(VERSION_US_REV1))
-
-#endif
-
-#if defined(VERSION_US_REV1)
-
-#endif
-
-#if !(defined(VERSION_US_REV1))
-
-#endif
-
-#if defined(VERSION_US_REV1)
-
-#endif
-
-#if !(defined(VERSION_US_REV1))
-
-#endif
-
-#if defined(VERSION_US_REV1)
-
-#endif
-
-
-
+/* The gap after the aim jitter constants varies by image. The US halfwords
+ * also occur in the m_Speed member record in the debug data. */
 #if defined(VERSION_US)
-extern unsigned int k_playerPackedHalfwordPairs[2];
-#endif
-
-#if defined(VERSION_EU_X)
+const u16 g_aimJitterMemberFill[4] = { 28, 0, 8, 8 };
+#elif defined(VERSION_EU)
+/* Copy of __osLeoAbnormalResume + 0x38, five 4 KiB pages earlier. */
+const u32 g_aimJitterLeoFill[2] = { 0x1440FFFD, 0 };
+#elif defined(VERSION_EU_X)
 unsigned int k_playerPointerAndByteScale[2] = {
     0x00229F54, 0x3B800000,
 };
 #endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_playerBranchInstructionWords[2];
-#endif
-
-/* Revives a player whose down timer has run past its limit (30 ticks, or 900 in
-   control modes 12 and 15 while g_selectedProfileHealthOptionEnabled asks): clears the timer and calls Player_PlacePlayerForRound
-   unless the session is running and the player's team membership and control
-   mode disagree, or it is teamless and active outside session mode 3. */
-
 
 void Scaled_UpdateTargetPitch(Brain *object) {
     void *memory = object;
