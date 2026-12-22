@@ -36,19 +36,15 @@ f32 g_barrelInitialBestTargetDistance = 3.4028235e+38f;
 f32 k_barrelTargetAimOffsets[] = { 51.199997f, 3.1415927f };
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
 char g_audioEnvelopeSourceAssertText[4] = "EX";
-#endif
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-f32 g_effectContributionInitialScale[] = { 255.0f };
+const f32 g_barrelFlaggedEffectRandomRanges[] = { 450.0f };
 f32 k_barrelPrimarySoundRandomMaximum = 600.0f;
 f32 k_barrelSecondarySoundRandomMaximum = 600.0f;
 f32 k_barrelSecondarySoundRandomMinimum = 450.0f;
-f32 k_turretInitialSpeeds[] = { -1.5707965f };
 #endif
 
-#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 f32 g_effectContributionInitialScale[] = { 255.0f, 255.0f };
 f32 k_turretInitialSpeeds[] = { -1.5707965f, -1.5707965f };
 s32 g_frontendActiveVideoModeIndex = -1;
@@ -58,7 +54,6 @@ f32 g_menuDefaultEventWord = 1.0f;
 f64 g_menuTimeTickScale = 1000.0;
 /* The remaining four coefficients follow in the SDK sine table. */
 const f64 g_sinePolynomialCoefficients[] = { 1.0 };
-#endif
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X)
 f32 g_hudSpriteHorizontalOffsets[] = { -118.0f, 74.0f, 74.0f, -118.0f };
@@ -79,7 +74,6 @@ char *g_levelScreenEventCases[] = {
     addrLow_Level_GetScreenEventTablePakActionCase,
     addrLow_Level_GetScreenEventTableExtraOptionsCase
 };
-s32 g_matchOptionValues[] = { 2, 3, 8 };
 f32 k_trackCameraInterpolationUnit = 1.0f;
 f32 k_initialDialogScale = 120.0f;
 #endif
@@ -125,4 +119,11 @@ s32 g_frontendMenuModelFlag = 1;
 
 #if defined(VERSION_DE)
 char g_profilePaddedQuantityFormat[8] = "\0\0\0\0%3d";
+#endif
+
+#if defined(VERSION_EU_X)
+const f32 k_lensFlareFinalRadius = 48.0f;
+s32 g_matchOptionValues[] = { 24, 25, 28 };
+#elif defined(VERSION_US_REV1)
+s32 g_matchOptionValues[] = { 2, 3, 8 };
 #endif

@@ -8,12 +8,13 @@ float k_ResourcesLayoutOffsets[6] = {
 float g_aiDistanceBounds[2] = {
     0.0f, 102.399994f,
 };
+#endif
+
+#if defined(VERSION_US_REV1) || defined(VERSION_EU) || defined(VERSION_EU_X)
 s32 g_playerSequenceAxisSigns[15] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1,
 };
 
 #endif
 
-#if defined(VERSION_US_REV1) || defined(VERSION_US) || defined(VERSION_DE)
 s32 g_playerSequenceCompletionPending = 0;
-#endif

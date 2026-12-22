@@ -384,6 +384,4 @@ unsigned int g_actionFloatConstants[2] = {
 #endif
 
 /* The fade ceiling actionai.cpp reads; the reference holds it at the fact address (v7). */
-#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 float k_actionFadeMaximum = 255.0f;
-#endif

@@ -1212,6 +1212,4 @@ const float k_SetupEncodedWords[7] = {
 #endif
 
 /* Video modes per region, read by the video mode toggle; the reference holds them at the fact address (v7). */
-#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 int g_frontendVideoModeCounts[2] = { 3, 3 };
-#endif

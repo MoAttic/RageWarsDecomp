@@ -1686,6 +1686,4 @@ float g_weaponTriggerCooldownLimit = 0.100000001f;
 float g_alternateFireMessageDuration = 1.0f;
 
 /* The charge spin target weaponai.cpp reads; the reference holds it at the fact address (v7). */
-#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 s32 g_weaponChargeSpinTarget = 8;
-#endif
