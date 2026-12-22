@@ -94844,11 +94844,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14E790 0x00460790 (INFO) : AT(0x14E790) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159790.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyCompactDispatch .rdata.g_earlyCompactDispatch);
     }
     .debug_symbols_and_assets_earlier_14E790.bss ADDR(.debug_symbols_and_assets_earlier_14E790) + SIZEOF(.debug_symbols_and_assets_earlier_14E790) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159790.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -94929,11 +94929,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14E880 0x00460880 (INFO) : AT(0x14E880) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159880.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlySequenceDispatch .rdata.g_earlySequenceDispatch);
     }
     .debug_symbols_and_assets_earlier_14E880.bss ADDR(.debug_symbols_and_assets_earlier_14E880) + SIZEOF(.debug_symbols_and_assets_earlier_14E880) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159880.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94976,11 +94976,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14E940 0x00460940 (INFO) : AT(0x14E940) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159940.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlySoundDispatch .rdata.g_earlySoundDispatch);
     }
     .debug_symbols_and_assets_earlier_14E940.bss ADDR(.debug_symbols_and_assets_earlier_14E940) + SIZEOF(.debug_symbols_and_assets_earlier_14E940) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159940.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -95133,32 +95133,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EB9C 0x00460B9C (INFO) : AT(0x14EB9C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_159B9C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupLeftover_eu_159B9C);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupThreeThousandFourHundredFiftySixBeforeAudioReverbCFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupThreeThousandFourHundredFiftySixBeforeAudioReverbCFloats);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_libultraAssertPathAudioReverb) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_libultraAssertPathAudioReverb);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_pickupLeftover_eu_159BB4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupLeftover_eu_159BB4);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyReverbLiterals .rdata.g_earlyReverbLiterals);
     }
     .debug_symbols_and_assets_earlier_14EB9C.bss ADDR(.debug_symbols_and_assets_earlier_14EB9C) + SIZEOF(.debug_symbols_and_assets_earlier_14EB9C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14EBB8 0x00460BB8 (INFO) : AT(0x14EBB8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159bb8.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyReverbDispatch .rdata.g_earlyReverbDispatch);
     }
     .debug_symbols_and_assets_earlier_14EBB8.bss ADDR(.debug_symbols_and_assets_earlier_14EBB8) + SIZEOF(.debug_symbols_and_assets_earlier_14EBB8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159bb8.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -103369,11 +103358,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159790 0x00460790 (INFO) : AT(0x159790) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159790.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyCompactDispatch .rdata.g_earlyCompactDispatch);
     }
     .debug_symbols_earlier_159790.bss ADDR(.debug_symbols_earlier_159790) + SIZEOF(.debug_symbols_earlier_159790) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159790.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103400,11 +103389,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159880 0x00460880 (INFO) : AT(0x159880) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159880.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlySequenceDispatch .rdata.g_earlySequenceDispatch);
     }
     .debug_symbols_earlier_159880.bss ADDR(.debug_symbols_earlier_159880) + SIZEOF(.debug_symbols_earlier_159880) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159880.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103451,11 +103440,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159940 0x00460940 (INFO) : AT(0x159940) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159940.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlySoundDispatch .rdata.g_earlySoundDispatch);
     }
     .debug_symbols_earlier_159940.bss ADDR(.debug_symbols_earlier_159940) + SIZEOF(.debug_symbols_earlier_159940) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159940.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -103618,32 +103607,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159B9C 0x00460B9C (INFO) : AT(0x159B9C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_pickupLeftover_eu_159B9C) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupLeftover_eu_159B9C);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_pickupThreeThousandFourHundredFiftySixBeforeAudioReverbCFloats) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupThreeThousandFourHundredFiftySixBeforeAudioReverbCFloats);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_libultraAssertPathAudioReverb) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_libultraAssertPathAudioReverb);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_pickupLeftover_eu_159BB4) ? ALIGN(8) : .;
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.data.g_pickupLeftover_eu_159BB4);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyReverbLiterals .rdata.g_earlyReverbLiterals);
     }
     .debug_symbols_earlier_159B9C.bss ADDR(.debug_symbols_earlier_159B9C) + SIZEOF(.debug_symbols_earlier_159B9C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159b9c.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_159BB8 0x00460BB8 (INFO) : AT(0x159BB8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159bb8.c.o(.data);
+        Source/Engine/Audio/early_dispatch.c.o(.rodata.g_earlyReverbDispatch .rdata.g_earlyReverbDispatch);
     }
     .debug_symbols_earlier_159BB8.bss ADDR(.debug_symbols_earlier_159BB8) + SIZEOF(.debug_symbols_earlier_159BB8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickup_leftover_eu_159bb8.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/early_dispatch.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
