@@ -27535,10 +27535,10 @@ SECTIONS
         Source/Ai/Enemies/turretai.c.o(.data.k_turretInitialRange);
         . = MAX(., 0x80);
         . = DEFINED(__align8_k_turretInitialSpeeds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretInitialSpeeds);
+        Source/Data/runtime_constants.c.o(.data.k_turretInitialSpeeds);
         . = MAX(., 0x88);
         . = DEFINED(__align8_k_turretStateTimeout) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretStateTimeout);
+        Source/Data/runtime_constants.c.o(.data.k_turretStateTimeout);
         . = MAX(., 0x8C);
         . = DEFINED(__align8_literals_Turret_LinkEffect_Activate) ? ALIGN(8) : .;
         Source/Ai/Enemies/turretai.c.o(.rodata.literals_Turret_LinkEffect_Activate .rdata.literals_Turret_LinkEffect_Activate);
@@ -27595,7 +27595,7 @@ SECTIONS
         Source/Ai/Devices/actionai.c.o(.rodata.k_actionClearMotionFlagsLiteral .rdata.k_actionClearMotionFlagsLiteral);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_k_actionFadeStrengthScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_actionFadeStrengthScale);
+        Source/Data/runtime_constants.c.o(.data.k_actionFadeStrengthScale);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_k_actionFadeMaximum) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_actionFadeMaximum);
@@ -27605,7 +27605,7 @@ SECTIONS
         Source/Ai/Devices/actionhit.c.o(.rodata .rdata);
         . = MAX(., 0xC4);
         . = DEFINED(__align8_k_breakableDamageScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_breakableDamageScale);
+        Source/Data/runtime_constants.c.o(.data.k_breakableDamageScale);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_k_ActionResolvebreakablehitData) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_ActionResolvebreakablehitData);
@@ -28149,13 +28149,13 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.literals_Cbarrel_ResolveTrackGoal .rdata.literals_Cbarrel_ResolveTrackGoal);
         . = MAX(., 0x79C);
         . = DEFINED(__align8_g_actorApproachRadiusMargin) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_actorApproachRadiusMargin);
+        Source/Data/runtime_constants.c.o(.data.g_actorApproachRadiusMargin);
         . = MAX(., 0x7A0);
         . = DEFINED(__align8_k_barrelTargetAimOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_barrelTargetAimOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_barrelTargetAimOffsets);
         . = MAX(., 0x7A8);
         . = DEFINED(__align8_g_barrelInitialBestTargetDistance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_barrelInitialBestTargetDistance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelInitialBestTargetDistance);
         . = MAX(., 0x7AC);
         . = DEFINED(__align8_g_goalBesideActorClearance) ? ALIGN(8) : .;
         Source/Ai/cbarrel.c.o(.rodata.g_goalBesideActorClearance .rdata.g_goalBesideActorClearance);
@@ -28245,7 +28245,7 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.g_barrelFlaggedEffectRandomRanges .rdata.g_barrelFlaggedEffectRandomRanges);
         . = MAX(., 0x828);
         . = DEFINED(__align8_g_barrelApproachClearance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_barrelApproachClearance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelApproachClearance);
         . = MAX(., 0x82C);
         . = DEFINED(__align8_k_barrelSpawneffectsfrommaskDataFloatConstantWords) ? ALIGN(8) : .;
         Source/Data/Overlays/Patrol/constants.c.o(.rodata.k_barrelSpawneffectsfrommaskDataFloatConstantWords .rdata.k_barrelSpawneffectsfrommaskDataFloatConstantWords);
@@ -28943,13 +28943,13 @@ SECTIONS
         Source/Ai/Enemies/turretai.c.o(.data.k_turretInitialRange);
         . = MAX(., 0x80);
         . = DEFINED(__align8_k_turretInitialSpeeds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_turretInitialSpeeds);
+        Source/Data/runtime_constants.c.o(.data.k_turretInitialSpeeds);
         . = MAX(., 0x84);
         . = DEFINED(__align8_g_fillBytes_eu_0C28E4) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0C28E4);
         . = MAX(., 0x88);
         . = DEFINED(__align8_k_turretStateTimeout) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_turretStateTimeout);
+        Source/Data/runtime_constants.c.o(.data.k_turretStateTimeout);
         . = MAX(., 0x8C);
         . = DEFINED(__align8_literals_Turret_LinkEffect_Activate) ? ALIGN(8) : .;
         Source/Ai/Enemies/turretai.c.o(.rodata.literals_Turret_LinkEffect_Activate .rdata.literals_Turret_LinkEffect_Activate);
@@ -29006,7 +29006,7 @@ SECTIONS
         Source/Ai/Devices/actionai.c.o(.rodata.k_actionClearMotionFlagsLiteral .rdata.k_actionClearMotionFlagsLiteral);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_k_actionFadeStrengthScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_actionFadeStrengthScale);
+        Source/Data/runtime_constants.c.o(.data.k_actionFadeStrengthScale);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_g_fillBytes_eu_0C2918) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0C2918);
@@ -29016,7 +29016,7 @@ SECTIONS
         Source/Ai/Devices/actionhit.c.o(.rodata .rdata);
         . = MAX(., 0xC4);
         . = DEFINED(__align8_k_breakableDamageScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_breakableDamageScale);
+        Source/Data/runtime_constants.c.o(.data.k_breakableDamageScale);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_k_actionResolvebreakablehitFragment) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_actionResolvebreakablehitFragment);
@@ -29255,13 +29255,13 @@ SECTIONS
         Source/Ai/Enemies/turretai.c.o(.data.k_turretInitialRange);
         . = MAX(., 0x80);
         . = DEFINED(__align8_k_turretInitialSpeeds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_turretInitialSpeeds);
+        Source/Data/runtime_constants.c.o(.data.k_turretInitialSpeeds);
         . = MAX(., 0x84);
         . = DEFINED(__align8_g_fillBytes_eux_0C2924) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0C2924);
         . = MAX(., 0x88);
         . = DEFINED(__align8_k_turretStateTimeout) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_turretStateTimeout);
+        Source/Data/runtime_constants.c.o(.data.k_turretStateTimeout);
         . = MAX(., 0x8C);
         . = DEFINED(__align8_literals_Turret_LinkEffect_Activate) ? ALIGN(8) : .;
         Source/Ai/Enemies/turretai.c.o(.rodata.literals_Turret_LinkEffect_Activate .rdata.literals_Turret_LinkEffect_Activate);
@@ -29318,7 +29318,7 @@ SECTIONS
         Source/Ai/Devices/actionai.c.o(.rodata.k_actionClearMotionFlagsLiteral .rdata.k_actionClearMotionFlagsLiteral);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_k_actionFadeStrengthScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_actionFadeStrengthScale);
+        Source/Data/runtime_constants.c.o(.data.k_actionFadeStrengthScale);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_g_fillBytes_eux_0C2958) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0C2958);
@@ -29328,7 +29328,7 @@ SECTIONS
         Source/Ai/Devices/actionhit.c.o(.rodata .rdata);
         . = MAX(., 0xC4);
         . = DEFINED(__align8_k_breakableDamageScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_breakableDamageScale);
+        Source/Data/runtime_constants.c.o(.data.k_breakableDamageScale);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_k_actionResolvebreakablehitFragment) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_actionResolvebreakablehitFragment);
@@ -29695,10 +29695,10 @@ SECTIONS
         Source/Ai/Enemies/turretai.c.o(.data.k_turretInitialRange);
         . = MAX(., 0x80);
         . = DEFINED(__align8_k_turretInitialSpeeds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretInitialSpeeds);
+        Source/Data/runtime_constants.c.o(.data.k_turretInitialSpeeds);
         . = MAX(., 0x88);
         . = DEFINED(__align8_k_turretStateTimeout) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretStateTimeout);
+        Source/Data/runtime_constants.c.o(.data.k_turretStateTimeout);
         . = MAX(., 0x8C);
         . = DEFINED(__align8_literals_Turret_LinkEffect_Activate) ? ALIGN(8) : .;
         Source/Ai/Enemies/turretai.c.o(.rodata.literals_Turret_LinkEffect_Activate .rdata.literals_Turret_LinkEffect_Activate);
@@ -29755,7 +29755,7 @@ SECTIONS
         Source/Ai/Devices/actionai.c.o(.rodata.k_actionClearMotionFlagsLiteral .rdata.k_actionClearMotionFlagsLiteral);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_k_actionFadeStrengthScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_actionFadeStrengthScale);
+        Source/Data/runtime_constants.c.o(.data.k_actionFadeStrengthScale);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_k_actionFadeMaximum) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_actionFadeMaximum);
@@ -29795,7 +29795,7 @@ SECTIONS
         Source/Ai/Devices/actionhit.c.o(.rodata.literals_Action_TestScaledTriggerRange .rdata.literals_Action_TestScaledTriggerRange);
         . = MAX(., 0xC4);
         . = DEFINED(__align8_k_breakableDamageScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_breakableDamageScale);
+        Source/Data/runtime_constants.c.o(.data.k_breakableDamageScale);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_s_PolycolOshVerteText) ? ALIGN(8) : .;
         Source/Ai/Devices/actionhit.c.o(.rodata.s_PolycolOshVerteText .rdata.s_PolycolOshVerteText);
@@ -30028,10 +30028,10 @@ SECTIONS
         Source/Ai/Enemies/turretai.c.o(.data.k_turretInitialRange);
         . = MAX(., 0x80);
         . = DEFINED(__align8_k_turretInitialSpeeds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretInitialSpeeds);
+        Source/Data/runtime_constants.c.o(.data.k_turretInitialSpeeds);
         . = MAX(., 0x88);
         . = DEFINED(__align8_k_turretStateTimeout) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_turretStateTimeout);
+        Source/Data/runtime_constants.c.o(.data.k_turretStateTimeout);
         . = MAX(., 0x8C);
         . = DEFINED(__align8_literals_Turret_LinkEffect_Activate) ? ALIGN(8) : .;
         Source/Ai/Enemies/turretai.c.o(.rodata.literals_Turret_LinkEffect_Activate .rdata.literals_Turret_LinkEffect_Activate);
@@ -30088,7 +30088,7 @@ SECTIONS
         Source/Ai/Devices/actionai.c.o(.rodata.k_actionClearMotionFlagsLiteral .rdata.k_actionClearMotionFlagsLiteral);
         . = MAX(., 0xB4);
         . = DEFINED(__align8_k_actionFadeStrengthScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_actionFadeStrengthScale);
+        Source/Data/runtime_constants.c.o(.data.k_actionFadeStrengthScale);
         . = MAX(., 0xB8);
         . = DEFINED(__align8_k_actionFadeMaximum) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.k_actionFadeMaximum);
@@ -30098,7 +30098,7 @@ SECTIONS
         Source/Ai/Devices/actionhit.c.o(.rodata .rdata);
         . = MAX(., 0xC4);
         . = DEFINED(__align8_k_breakableDamageScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_breakableDamageScale);
+        Source/Data/runtime_constants.c.o(.data.k_breakableDamageScale);
         . = MAX(., 0xC8);
         . = DEFINED(__align8_g_actionFloatConstants) ? ALIGN(8) : .;
         Source/Ai/Devices/actionai.c.o(.data.g_actionFloatConstants);
@@ -30106,8 +30106,8 @@ SECTIONS
         . = ALIGN(8) /* Source/Ai/Devices/damageai.c.o */;
         Source/Ai/Devices/damageai.c.o(.rodata .rdata);
         . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_overlaysOneConstantsFloatConstantWords_usrev1_C7788) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_overlaysOneConstantsFloatConstantWords_usrev1_C7788);
+        . = DEFINED(__align8_k_damageOverlayDistanceAndAngle) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.k_damageOverlayDistanceAndAngle);
         . = MAX(., 0xE0);
         . = DEFINED(__align8_literals_SpawnAI_DispatchSpawnChoice) ? ALIGN(8) : .;
         Source/Ai/Devices/spawnai.c.o(.rodata.literals_SpawnAI_DispatchSpawnChoice .rdata.literals_SpawnAI_DispatchSpawnChoice);
@@ -30388,7 +30388,7 @@ SECTIONS
 #if defined(VERSION_DE)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
         Source/Ai/Enemies/turretai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionai.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionhit.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/damageai.c.o(.bss .sbss COMMON);
@@ -30416,7 +30416,7 @@ SECTIONS
 #if defined(VERSION_EU)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
         Source/Ai/Enemies/turretai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionai.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionhit.c.o(.bss .sbss COMMON);
@@ -30429,7 +30429,7 @@ SECTIONS
 #if defined(VERSION_EU_X)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
         Source/Ai/Enemies/turretai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionai.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionhit.c.o(.bss .sbss COMMON);
@@ -30444,7 +30444,7 @@ SECTIONS
 #if defined(VERSION_US)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
         Source/Ai/Enemies/turretai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionai.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionhit.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/damageai.c.o(.bss .sbss COMMON);
@@ -30457,7 +30457,7 @@ SECTIONS
 #if defined(VERSION_US_REV1)
         Sdk/Libsn/IoHostmemory/io_hostmemory.c.o(.bss .sbss COMMON);
         Source/Ai/Enemies/turretai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionai.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/actionhit.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/damageai.c.o(.bss .sbss COMMON);
@@ -30858,13 +30858,13 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.literals_Cbarrel_ResolveTrackGoal .rdata.literals_Cbarrel_ResolveTrackGoal);
         . = MAX(., 0x48C);
         . = DEFINED(__align8_g_actorApproachRadiusMargin) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_actorApproachRadiusMargin);
+        Source/Data/runtime_constants.c.o(.data.g_actorApproachRadiusMargin);
         . = MAX(., 0x490);
         . = DEFINED(__align8_k_barrelTargetAimOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_barrelTargetAimOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_barrelTargetAimOffsets);
         . = MAX(., 0x498);
         . = DEFINED(__align8_g_barrelInitialBestTargetDistance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_barrelInitialBestTargetDistance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelInitialBestTargetDistance);
         . = MAX(., 0x49C);
         . = DEFINED(__align8_g_goalBesideActorClearance) ? ALIGN(8) : .;
         Source/Ai/cbarrel.c.o(.rodata.g_goalBesideActorClearance .rdata.g_goalBesideActorClearance);
@@ -30954,7 +30954,7 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.g_barrelFlaggedEffectRandomRanges .rdata.g_barrelFlaggedEffectRandomRanges);
         . = MAX(., 0x518);
         . = DEFINED(__align8_g_barrelApproachClearance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_barrelApproachClearance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelApproachClearance);
         . = MAX(., 0x51C);
         Source/Data/Overlays/Patrol/constants.c.o(.rodata .rdata);
     }
@@ -30968,7 +30968,7 @@ SECTIONS
         Source/Ai/Nav/nav_checkcloseattackroute.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/actor.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Patrol/constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -31366,13 +31366,13 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.literals_Cbarrel_ResolveTrackGoal .rdata.literals_Cbarrel_ResolveTrackGoal);
         . = MAX(., 0x48C);
         . = DEFINED(__align8_g_actorApproachRadiusMargin) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_actorApproachRadiusMargin);
+        Source/Data/runtime_constants.c.o(.data.g_actorApproachRadiusMargin);
         . = MAX(., 0x490);
         . = DEFINED(__align8_k_barrelTargetAimOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelTargetAimOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_barrelTargetAimOffsets);
         . = MAX(., 0x498);
         . = DEFINED(__align8_g_barrelInitialBestTargetDistance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_barrelInitialBestTargetDistance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelInitialBestTargetDistance);
         . = MAX(., 0x49C);
         . = DEFINED(__align8_g_goalBesideActorClearance) ? ALIGN(8) : .;
         Source/Ai/cbarrel.c.o(.rodata.g_goalBesideActorClearance .rdata.g_goalBesideActorClearance);
@@ -31462,16 +31462,16 @@ SECTIONS
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0C3078);
         . = MAX(., 0x50C);
         . = DEFINED(__align8_k_barrelPrimarySoundRandomMaximum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelPrimarySoundRandomMaximum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelPrimarySoundRandomMaximum);
         . = MAX(., 0x510);
         . = DEFINED(__align8_k_barrelSecondarySoundRandomMinimum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelSecondarySoundRandomMinimum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelSecondarySoundRandomMinimum);
         . = MAX(., 0x514);
         . = DEFINED(__align8_k_barrelSecondarySoundRandomMaximum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelSecondarySoundRandomMaximum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelSecondarySoundRandomMaximum);
         . = MAX(., 0x518);
         . = DEFINED(__align8_g_barrelApproachClearance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_barrelApproachClearance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelApproachClearance);
         . = MAX(., 0x51C);
         . = DEFINED(__align8_k_barrelSpawneffectsfrommaskDataFloatConstantWords) ? ALIGN(8) : .;
         Source/Data/Overlays/Patrol/constants.c.o(.rodata.k_barrelSpawneffectsfrommaskDataFloatConstantWords .rdata.k_barrelSpawneffectsfrommaskDataFloatConstantWords);
@@ -31523,7 +31523,7 @@ SECTIONS
         Source/Data/Overlays/Patrol/constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Patrol/resources.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/cteamselect.c.o(.bss .sbss COMMON);
     }
@@ -31799,13 +31799,13 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.literals_Cbarrel_ResolveTrackGoal .rdata.literals_Cbarrel_ResolveTrackGoal);
         . = MAX(., 0x3AC);
         . = DEFINED(__align8_g_actorApproachRadiusMargin) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_actorApproachRadiusMargin);
+        Source/Data/runtime_constants.c.o(.data.g_actorApproachRadiusMargin);
         . = MAX(., 0x3B0);
         . = DEFINED(__align8_k_barrelTargetAimOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelTargetAimOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_barrelTargetAimOffsets);
         . = MAX(., 0x3B8);
         . = DEFINED(__align8_g_barrelInitialBestTargetDistance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_barrelInitialBestTargetDistance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelInitialBestTargetDistance);
         . = MAX(., 0x3BC);
         . = DEFINED(__align8_g_goalBesideActorClearance) ? ALIGN(8) : .;
         Source/Ai/cbarrel.c.o(.rodata.g_goalBesideActorClearance .rdata.g_goalBesideActorClearance);
@@ -31895,16 +31895,16 @@ SECTIONS
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0C30B8);
         . = MAX(., 0x42C);
         . = DEFINED(__align8_k_barrelPrimarySoundRandomMaximum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelPrimarySoundRandomMaximum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelPrimarySoundRandomMaximum);
         . = MAX(., 0x430);
         . = DEFINED(__align8_k_barrelSecondarySoundRandomMinimum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelSecondarySoundRandomMinimum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelSecondarySoundRandomMinimum);
         . = MAX(., 0x434);
         . = DEFINED(__align8_k_barrelSecondarySoundRandomMaximum) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_barrelSecondarySoundRandomMaximum);
+        Source/Data/runtime_constants.c.o(.data.k_barrelSecondarySoundRandomMaximum);
         . = MAX(., 0x438);
         . = DEFINED(__align8_g_barrelApproachClearance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_barrelApproachClearance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelApproachClearance);
         . = MAX(., 0x43C);
         . = DEFINED(__align8_k_barrelSpawneffectsfrommaskDataFloatConstantWords) ? ALIGN(8) : .;
         Source/Data/Overlays/Patrol/constants.c.o(.rodata.k_barrelSpawneffectsfrommaskDataFloatConstantWords .rdata.k_barrelSpawneffectsfrommaskDataFloatConstantWords);
@@ -31953,7 +31953,7 @@ SECTIONS
         Source/Ai/Nav/wheel.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Patrol/constants.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/cteamselect.c.o(.bss .sbss COMMON);
     }
@@ -32146,16 +32146,16 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawAmmoCounters .rdata.literals_Playerai_DrawAmmoCounters);
         . = MAX(., 0x39C);
         . = DEFINED(__align8_g_playerPrimaryLightForwardOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerPrimaryLightForwardOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerPrimaryLightForwardOffset);
         . = MAX(., 0x3A0);
         . = DEFINED(__align8_g_playerPrimaryLightHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerPrimaryLightHeight);
         . = MAX(., 0x3A4);
         . = DEFINED(__align8_g_playerPrimaryLightRadius) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerPrimaryLightRadius);
+        Source/Data/runtime_constants.c.o(.data.g_playerPrimaryLightRadius);
         . = MAX(., 0x3A8);
         . = DEFINED(__align8_g_playerSecondaryLightForwardOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSecondaryLightForwardOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerSecondaryLightForwardOffset);
         . = MAX(., 0x3AC);
         . = DEFINED(__align8_g_playerSecondaryLightHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerSecondaryLightHeight);
@@ -32164,28 +32164,28 @@ SECTIONS
         Source/Ai/player.c.o(.data.g_playerSecondaryLightRadiusUs);
         . = MAX(., 0x3B4);
         . = DEFINED(__align8_g_playerRangeLightFlickerInterval) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRangeLightFlickerInterval);
+        Source/Data/runtime_constants.c.o(.data.g_playerRangeLightFlickerInterval);
         . = MAX(., 0x3B8);
         . = DEFINED(__align8_g_playerRangeLightRapidFlickerInterval) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRangeLightRapidFlickerInterval);
+        Source/Data/runtime_constants.c.o(.data.g_playerRangeLightRapidFlickerInterval);
         . = MAX(., 0x3BC);
         . = DEFINED(__align8_g_playerRangeLightHeight) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerRangeLightHeight);
         . = MAX(., 0x3C0);
         . = DEFINED(__align8_g_playerRangeLightRadius) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRangeLightRadius);
+        Source/Data/runtime_constants.c.o(.data.g_playerRangeLightRadius);
         . = MAX(., 0x3C4);
         . = DEFINED(__align8_g_playerAmmoNumberScaleStandard) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoNumberScaleStandard);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoNumberScaleStandard);
         . = MAX(., 0x3C8);
         . = DEFINED(__align8_g_playerAmmoNumberOffsetStandard) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoNumberOffsetStandard);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoNumberOffsetStandard);
         . = MAX(., 0x3CC);
         . = DEFINED(__align8_g_playerAmmoNumberScaleAlternate) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoNumberScaleAlternate);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoNumberScaleAlternate);
         . = MAX(., 0x3D0);
         . = DEFINED(__align8_g_playerAmmoNumberOffsetAlternate) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoNumberOffsetAlternate);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoNumberOffsetAlternate);
         . = MAX(., 0x3D4);
         . = DEFINED(__align8_g_playerAmmoIconHalfWidth) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerAmmoIconHalfWidth);
@@ -32194,28 +32194,28 @@ SECTIONS
         Source/Ai/player.c.o(.data.g_playerAmmoCounterAIconYOffset);
         . = MAX(., 0x3DC);
         . = DEFINED(__align8_g_playerAmmoCounterANumberXOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterANumberXOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterANumberXOffset);
         . = MAX(., 0x3E0);
         . = DEFINED(__align8_g_playerAmmoCounterANumberYOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterANumberYOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterANumberYOffset);
         . = MAX(., 0x3E4);
         . = DEFINED(__align8_g_playerAmmoCounterBIconYOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerAmmoCounterBIconYOffset);
         . = MAX(., 0x3E8);
         . = DEFINED(__align8_g_playerAmmoCounterBNumberXOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterBNumberXOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterBNumberXOffset);
         . = MAX(., 0x3EC);
         . = DEFINED(__align8_g_playerAmmoCounterBNumberYOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterBNumberYOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterBNumberYOffset);
         . = MAX(., 0x3F0);
         . = DEFINED(__align8_g_playerAmmoCounterCIconYOffset) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.data.g_playerAmmoCounterCIconYOffset);
         . = MAX(., 0x3F4);
         . = DEFINED(__align8_g_playerAmmoCounterCNumberXOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterCNumberXOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterCNumberXOffset);
         . = MAX(., 0x3F8);
         . = DEFINED(__align8_g_playerAmmoCounterCNumberYOffset) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAmmoCounterCNumberYOffset);
+        Source/Data/runtime_constants.c.o(.data.g_playerAmmoCounterCNumberYOffset);
         . = MAX(., 0x3FC);
         Source/Ai/player_constants.c.o(.data.s_hudPlayerNameFormat);
         . = MAX(., 0x400);
@@ -32649,7 +32649,7 @@ SECTIONS
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ovlgame/player.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/player_updateplayercamera.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -34378,19 +34378,19 @@ SECTIONS
         Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
+        Source/Data/runtime_constants.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightThreshold);
         . = MAX(., 0x1D0);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightScale);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_g_playerSurfaceAudioBaseLevel) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioBaseLevel);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioBaseLevel);
         . = MAX(., 0x1D8);
         . = DEFINED(__align8_literals_Playerai_ToggleActionFlagMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_ToggleActionFlagMode .rdata.literals_Playerai_ToggleActionFlagMode);
@@ -34635,7 +34635,7 @@ SECTIONS
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Source/Ai/weapon.c.o(.bss .sbss COMMON);
     }
@@ -35136,19 +35136,19 @@ SECTIONS
         Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
+        Source/Data/runtime_constants.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightThreshold);
         . = MAX(., 0x1D0);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightScale);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_g_playerSurfaceAudioBaseLevel) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioBaseLevel);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioBaseLevel);
         . = MAX(., 0x1D8);
         . = DEFINED(__align8_literals_Playerai_ToggleActionFlagMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_ToggleActionFlagMode .rdata.literals_Playerai_ToggleActionFlagMode);
@@ -36681,7 +36681,7 @@ SECTIONS
     {
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Source/Ai/weapon.c.o(.bss .sbss COMMON);
         Source/Camera/weaponshake.c.o(.bss .sbss COMMON);
@@ -37198,16 +37198,16 @@ SECTIONS
         Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
+        Source/Data/runtime_constants.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightThreshold);
         . = MAX(., 0x1D0);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightScale);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_g_fillBytes_eu_0C3CD0) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0C3CD0);
@@ -37464,7 +37464,7 @@ SECTIONS
         Source/ai.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Source/Ai/weapon.c.o(.bss .sbss COMMON);
     }
@@ -37956,16 +37956,16 @@ SECTIONS
         Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
+        Source/Data/runtime_constants.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightThreshold);
         . = MAX(., 0x1D0);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerSurfaceAudioHeightScale);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_g_fillBytes_eux_0C3D10) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0C3D10);
@@ -38930,7 +38930,7 @@ SECTIONS
         Source/ai.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Source/Ai/weapon.c.o(.bss .sbss COMMON);
         Source/Camera/weaponshake.c.o(.bss .sbss COMMON);
@@ -46129,10 +46129,10 @@ SECTIONS
         Source/Ui/Smos/SM_Xlate.c.o(.rodata .rdata);
         . = MAX(., 0xFA8);
         . = DEFINED(__align8_g_menuDefaultEventWord) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuDefaultEventWord);
+        Source/Data/runtime_constants.c.o(.data.g_menuDefaultEventWord);
         . = MAX(., 0xFB0);
         . = DEFINED(__align8_g_menuTimeTickScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuTimeTickScale);
+        Source/Data/runtime_constants.c.o(.data.g_menuTimeTickScale);
         . = MAX(., 0xFB8);
         . = DEFINED(__align8_literals_Stream_SetFloatPairToNegativeOne) ? ALIGN(8) : .;
         Source/Ui/Smos/stream.c.o(.rodata.literals_Stream_SetFloatPairToNegativeOne .rdata.literals_Stream_SetFloatPairToNegativeOne);
@@ -46918,7 +46918,7 @@ SECTIONS
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
         . = MAX(., 0x17D0);
         . = DEFINED(__align8_g_effectContributionInitialScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_effectContributionInitialScale);
+        Source/Data/runtime_constants.c.o(.data.g_effectContributionInitialScale);
         . = MAX(., 0x17D8);
         . = DEFINED(__align8_k_fxSpawnimpactmarkDataFloatConstantWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.k_fxSpawnimpactmarkDataFloatConstantWords .rdata.k_fxSpawnimpactmarkDataFloatConstantWords);
@@ -46955,7 +46955,7 @@ SECTIONS
         Source/Engine/visdata_decoderegiongrid.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_Xlate.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/stream.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/Controller/math_controller_events.c.o(.bss .sbss COMMON);
         Source/Ui/XFiles/x_math.c.o(.bss .sbss COMMON);
@@ -48227,10 +48227,10 @@ SECTIONS
         Source/Ui/Smos/SM_Xlate.c.o(.rodata .rdata);
         . = MAX(., 0xFA8);
         . = DEFINED(__align8_g_menuDefaultEventWord) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuDefaultEventWord);
+        Source/Data/runtime_constants.c.o(.data.g_menuDefaultEventWord);
         . = MAX(., 0xFB0);
         . = DEFINED(__align8_g_menuTimeTickScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuTimeTickScale);
+        Source/Data/runtime_constants.c.o(.data.g_menuTimeTickScale);
         . = MAX(., 0xFB8);
         . = ALIGN(8) /* Source/Ui/Smos/stream.c.o */;
         Source/Ui/Smos/stream.c.o(.rodata .rdata);
@@ -48849,7 +48849,7 @@ SECTIONS
         Source/Engine/visdata_decoderegiongrid.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_Xlate.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/stream.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/Controller/math_controller_events.c.o(.bss .sbss COMMON);
         Source/Ui/XFiles/x_math.c.o(.bss .sbss COMMON);
@@ -50882,7 +50882,7 @@ SECTIONS
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
         . = MAX(., 0x17C0);
         . = DEFINED(__align8_g_effectContributionInitialScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_effectContributionInitialScale);
+        Source/Data/runtime_constants.c.o(.data.g_effectContributionInitialScale);
         . = MAX(., 0x17C4);
         . = DEFINED(__align8_g_fillBytes_eu_0C6D44) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0C6D44);
@@ -50932,7 +50932,7 @@ SECTIONS
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
         Leftover/Fx/fx.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -52940,7 +52940,7 @@ SECTIONS
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
         . = MAX(., 0x17C0);
         . = DEFINED(__align8_g_effectContributionInitialScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_effectContributionInitialScale);
+        Source/Data/runtime_constants.c.o(.data.g_effectContributionInitialScale);
         . = MAX(., 0x17C4);
         . = DEFINED(__align8_g_fillBytes_eux_0C6D84) ? ALIGN(8) : .;
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0C6D84);
@@ -52991,7 +52991,7 @@ SECTIONS
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
         Leftover/Fx/fx.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -53191,7 +53191,7 @@ SECTIONS
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
         . = MAX(., 0x100);
         . = DEFINED(__align8_g_effectContributionInitialScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_effectContributionInitialScale);
+        Source/Data/runtime_constants.c.o(.data.g_effectContributionInitialScale);
         . = MAX(., 0x108);
         . = DEFINED(__align8_k_fxSpawnimpactmarkDataFloatConstantWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.k_fxSpawnimpactmarkDataFloatConstantWords .rdata.k_fxSpawnimpactmarkDataFloatConstantWords);
@@ -53206,7 +53206,7 @@ SECTIONS
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
         Leftover/Fx/fx.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
@@ -55654,7 +55654,7 @@ SECTIONS
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb_game_data.c.o(.bss .sbss COMMON);
@@ -56083,13 +56083,13 @@ SECTIONS
         Source/Ai/cbarrel.c.o(.rodata.g_barrelFlaggedEffectRandomRanges .rdata.g_barrelFlaggedEffectRandomRanges);
         . = MAX(., 0x438);
         . = DEFINED(__align8_g_barrelApproachClearance) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_barrelApproachClearance);
+        Source/Data/runtime_constants.c.o(.data.g_barrelApproachClearance);
         . = MAX(., 0x43C);
         . = DEFINED(__align8_k_barrelSpawneffectsfrommaskDataFloatConstantWords) ? ALIGN(8) : .;
         Source/Data/Overlays/Patrol/constants.c.o(.rodata.k_barrelSpawneffectsfrommaskDataFloatConstantWords .rdata.k_barrelSpawneffectsfrommaskDataFloatConstantWords);
         . = MAX(., 0x444);
-        . = DEFINED(__align8_g_overlayOneHalfScaleFloats_usrev1_C7EE4) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_overlayOneHalfScaleFloats_usrev1_C7EE4);
+        . = DEFINED(__align8_k_barrelOverlayScales) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.k_barrelOverlayScales);
         . = MAX(., 0x450);
         . = DEFINED(__align8_literals_TeamSelect_DrawWeaponIcons) ? ALIGN(8) : .;
         Source/Ai/cteamselect.c.o(.rodata.literals_TeamSelect_DrawWeaponIcons .rdata.literals_TeamSelect_DrawWeaponIcons);
@@ -56709,7 +56709,7 @@ SECTIONS
         Leftover/Data/Overlays/One/Constants/g_overlaysoneconstantsfloatconstantwordsblock_usrev1_c7dc4.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/actor.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/cteamselect.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
@@ -56896,7 +56896,7 @@ SECTIONS
         Source/Data/Ovl1C/drvrnew.c.o(.data.k_DrvrnewEncodedBytes);
         . = MAX(., 0x310);
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_audioEnvelopeSourceAssertText);
+        Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x314);
         Source/Data/ovl1_c.c.o(.rodata .rdata);
         . = MAX(., 0x320);
@@ -56982,7 +56982,7 @@ SECTIONS
         Sdk/Libultra/Gu/perspective.c.o(.rodata.g_guMtxF2LConstantWords .rdata.g_guMtxF2LConstantWords);
         . = MAX(., 0x5E0);
         . = DEFINED(__align8_g_sinePolynomialCoefficients) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_sinePolynomialCoefficients);
+        Source/Data/runtime_constants.c.o(.rodata.g_sinePolynomialCoefficients .rdata.g_sinePolynomialCoefficients);
         . = MAX(., 0x5E8);
         Sdk/Libultra/Gu/sinf.c.o(.rodata .rdata);
         . = MAX(., 0x62C);
@@ -57132,7 +57132,7 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_fractional_constant.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
@@ -57195,7 +57195,7 @@ SECTIONS
         . = 0x10; BYTE(0xC8); BYTE(0x6D); BYTE(0x02); BYTE(0x00); BYTE(0x08); BYTE(0x00); BYTE(0x0C); BYTE(0x00);
         . = MAX(., 0x18);
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_audioEnvelopeSourceAssertText);
+        Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x1C);
         Source/Data/ovl1_c.c.o(.rodata .rdata);
         . = MAX(., 0x28);
@@ -57269,7 +57269,7 @@ SECTIONS
         Sdk/Libultra/Gu/perspective.c.o(.rodata.g_guMtxF2LConstantWords .rdata.g_guMtxF2LConstantWords);
         . = MAX(., 0x2E8);
         . = DEFINED(__align8_g_sinePolynomialCoefficients) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_sinePolynomialCoefficients);
+        Source/Data/runtime_constants.c.o(.rodata.g_sinePolynomialCoefficients .rdata.g_sinePolynomialCoefficients);
         . = MAX(., 0x2F0);
         Sdk/Math/Mathdata/MATHDATA.c.o(.rodata .rdata);
         . = MAX(., 0x334);
@@ -57398,7 +57398,7 @@ SECTIONS
     .game_data_C8108.bss (NOLOAD) :
     {
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
@@ -57931,19 +57931,19 @@ SECTIONS
         Source/Ai/player_constants.c.o(.data.g_playerMotionProbeHeightScale);
         . = MAX(., 0x1C0);
         . = DEFINED(__align8_g_playerOutOfBoundsAndMarkerHeightConstants) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
+        Source/Data/runtime_constants.c.o(.data.g_playerOutOfBoundsAndMarkerHeightConstants);
         . = MAX(., 0x1C4);
         . = DEFINED(__align8_g_playerOffsetMarkerHeightScale) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerOffsetMarkerHeightScale .data.g_playerOffsetMarkerScale);
         . = MAX(., 0x1CC);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightThreshold);
         . = MAX(., 0x1D0);
         . = DEFINED(__align8_g_playerSurfaceAudioHeightScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioHeightScale);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioHeightScale);
         . = MAX(., 0x1D4);
         . = DEFINED(__align8_g_playerSurfaceAudioBaseLevel) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerSurfaceAudioBaseLevel);
+        Source/Data/runtime_constants.c.o(.data.g_playerSurfaceAudioBaseLevel);
         . = MAX(., 0x1D8);
         . = DEFINED(__align8_literals_Playerai_ToggleActionFlagMode) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_ToggleActionFlagMode .rdata.literals_Playerai_ToggleActionFlagMode);
@@ -58526,7 +58526,7 @@ SECTIONS
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
         Source/Ai/playerai.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ai/weaponai.c.o(.bss .sbss COMMON);
         Source/Ai/weapon.c.o(.bss .sbss COMMON);
         Source/Camera/weaponshake.c.o(.bss .sbss COMMON);
@@ -58723,7 +58723,7 @@ SECTIONS
         Source/Data/Ovl1C/drvrnew.c.o(.data.k_drvrnewFragment);
         . = MAX(., 0x310);
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_audioEnvelopeSourceAssertText);
+        Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x314);
         Source/Data/ovl1_c.c.o(.rodata .rdata);
         . = MAX(., 0x320);
@@ -59003,7 +59003,7 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_fractional_constant.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
@@ -61168,13 +61168,11 @@ SECTIONS
         Source/Data/Frontend/B/constants.c.o(.data);
         . = MAX(., 0xDE0);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerAimMarkerDepth);
+        Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
         . = MAX(., 0xDE4);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_hudSpriteHorizontalOffsets);
+        Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
         . = MAX(., 0xDE8);
-        . = DEFINED(__align8_k_hudSpriteHorizontalOffsetsTrailingFloatWords) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_hudSpriteHorizontalOffsetsTrailingFloatWords);
         . = MAX(., 0xDF4);
         . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
         Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
@@ -61184,7 +61182,7 @@ SECTIONS
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/B/constants.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -62563,10 +62561,10 @@ SECTIONS
         Source/Ui/Smos/SM_Xlate.c.o(.rodata .rdata);
         . = MAX(., 0xBD8);
         . = DEFINED(__align8_g_menuDefaultEventWord) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuDefaultEventWord);
+        Source/Data/runtime_constants.c.o(.data.g_menuDefaultEventWord);
         . = MAX(., 0xBE0);
         . = DEFINED(__align8_g_menuTimeTickScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuTimeTickScale);
+        Source/Data/runtime_constants.c.o(.data.g_menuTimeTickScale);
         . = MAX(., 0xBE8);
         . = ALIGN(8) /* Source/Ui/Smos/stream.c.o */;
         Source/Ui/Smos/stream.c.o(.rodata .rdata);
@@ -63126,7 +63124,7 @@ SECTIONS
         Source/Engine/visdata_decoderegiongrid.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_Xlate.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/stream.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/Menu/send.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/Controller/math_controller_events.c.o(.bss .sbss COMMON);
@@ -63282,13 +63280,11 @@ SECTIONS
         Source/Ai/player.c.o(.data.g_playerMovementStateWordsDe);
         . = MAX(., 0xDE8);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerAimMarkerDepth);
+        Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
         . = MAX(., 0xDEC);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_hudSpriteHorizontalOffsets);
+        Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
         . = MAX(., 0xDF0);
-        . = DEFINED(__align8_g_fillBytes_eu_0CB75C) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eu_0CB75C);
         . = MAX(., 0xDFC);
         . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
         Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
@@ -63302,7 +63298,7 @@ SECTIONS
         Source/Ai/cteamselect.c.o(.bss .sbss COMMON);
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
     }
@@ -63418,7 +63414,7 @@ SECTIONS
         Source/Data/ai_sequence_link_records.c.o(.data);
         . = MAX(., 0x48);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRideBumpThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerRideBumpThreshold);
 #endif
 #if defined(VERSION_EU)
         . = DEFINED(__align8_g_tailBytes_eu_0CB78C) ? ALIGN(8) : .;
@@ -63429,7 +63425,7 @@ SECTIONS
     {
         Source/Data/ovldat6_encoded_words.c.o(.bss .sbss COMMON);
 #if defined(VERSION_US)
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
 #endif
 #if defined(VERSION_EU)
         Leftover/Data/Fill/tail_words_eu_eux.c.o(.bss .sbss COMMON);
@@ -63462,7 +63458,7 @@ SECTIONS
         Source/Data/ai_sequence_link_records.c.o(.data);
         . = MAX(., 0x60);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRideBumpThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerRideBumpThreshold);
         . = MAX(., 0x64);
         . = DEFINED(__align8_g_weaponSwitchStateWordsDe) ? ALIGN(8) : .;
         Source/Data/weapon_trigger_state_records.c.o(.data.g_weaponSwitchStateWordsDe);
@@ -63470,7 +63466,7 @@ SECTIONS
     .constants_data_block2.bss (NOLOAD) :
     {
         Source/Data/weapon_trigger_state_records.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -63731,13 +63727,11 @@ SECTIONS
         Source/Ai/player.c.o(.data.g_playerMovementStateWordsUs);
         . = MAX(., 0xDD4);
         . = DEFINED(__align8_g_playerAimMarkerDepth) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_playerAimMarkerDepth);
+        Source/Data/runtime_constants.c.o(.data.g_playerAimMarkerDepth);
         . = MAX(., 0xDD8);
         . = DEFINED(__align8_g_hudSpriteHorizontalOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_hudSpriteHorizontalOffsets);
+        Source/Data/runtime_constants.c.o(.data.g_hudSpriteHorizontalOffsets);
         . = MAX(., 0xDDC);
-        . = DEFINED(__align8_g_fillBytes_eux_0CC12C) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fill_words_eu_eux.c.o(.data.g_fillBytes_eux_0CC12C);
         . = MAX(., 0xDE8);
         . = DEFINED(__align8_k_hudSpriteLeadHorizontalOffset) ? ALIGN(8) : .;
         Source/ai.c.o(.rodata.k_hudSpriteLeadHorizontalOffset .rdata.k_hudSpriteLeadHorizontalOffset);
@@ -63746,7 +63740,7 @@ SECTIONS
     {
         Source/Ai/Playerai/placeplayerlight.c.o(.bss .sbss COMMON);
         Source/Ai/player.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/ai.c.o(.bss .sbss COMMON);
     }
@@ -63897,7 +63891,7 @@ SECTIONS
         Source/Engine/contpad.c.o(.bss .sbss COMMON);
         Source/Engine/curve.c.o(.bss .sbss COMMON);
         Source/Engine/geometry.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/Engine/arc_cos_endpoint.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -64050,7 +64044,7 @@ SECTIONS
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_g_effectContributionInitialScale) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_effectContributionInitialScale);
+        Source/Data/runtime_constants.c.o(.data.g_effectContributionInitialScale);
         . = MAX(., 0xF0);
         . = DEFINED(__align8_k_fxSpawnimpactmarkDataFloatConstantWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.k_fxSpawnimpactmarkDataFloatConstantWords .rdata.k_fxSpawnimpactmarkDataFloatConstantWords);
@@ -64064,7 +64058,7 @@ SECTIONS
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
         Leftover/Fx/fx.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -64435,7 +64429,7 @@ SECTIONS
         Sdk/Libultra/Audio/DrvrnewLowpassScale/drvrnew.c.o(.rodata .rdata);
         . = MAX(., 0x17F0);
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_audioEnvelopeSourceAssertText);
+        Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x17F4);
         Source/Data/ovl1_c.c.o(.rodata .rdata);
         . = MAX(., 0x1800);
@@ -64520,7 +64514,7 @@ SECTIONS
         Sdk/Libultra/Gu/perspective.c.o(.rodata.g_guMtxF2LConstantWords .rdata.g_guMtxF2LConstantWords);
         . = MAX(., 0x1AC0);
         . = DEFINED(__align8_g_sinePolynomialCoefficients) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_sinePolynomialCoefficients);
+        Source/Data/runtime_constants.c.o(.rodata.g_sinePolynomialCoefficients .rdata.g_sinePolynomialCoefficients);
         . = MAX(., 0x1AC8);
         Sdk/Libultra/Gu/sinf.c.o(.rodata .rdata);
         . = MAX(., 0x1B10);
@@ -64710,7 +64704,7 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/DrvrnewLowpassScale/drvrnew.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
@@ -65036,7 +65030,7 @@ SECTIONS
         Source/Engine/contpad.c.o(.bss .sbss COMMON);
         Source/Engine/curve.c.o(.bss .sbss COMMON);
         Source/Engine/geometry.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US)
@@ -65707,7 +65701,7 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.data.s_menuDrawClockTail);
         . = MAX(., 0x23C);
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_xmathAtanQuadrantOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
         . = DEFINED(__align8_g_xPlusWritableWordsUs) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_xPlusWritableWordsUs);
@@ -65765,7 +65759,7 @@ SECTIONS
         Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
         . = MAX(., 0x378);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
+        Source/Data/runtime_constants.c.o(.data.g_frontendMenuModelFlag);
         . = MAX(., 0x37C);
         Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x51C);
@@ -65777,7 +65771,7 @@ SECTIONS
         Source/Engine/scene.c.o(.bss .sbss COMMON);
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
         Source/Data/tsmos_setmodeoneflag.c.o(.bss .sbss COMMON);
     }
@@ -65894,7 +65888,7 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.data.s_menuDrawClockTail);
         . = MAX(., 0x23C);
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_xmathAtanQuadrantOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
         Source/Data/enemy.c.o(.data);
         . = MAX(., 0x2EC);
@@ -65950,7 +65944,7 @@ SECTIONS
         Source/Engine/session.c.o(.bss .sbss COMMON);
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/enemy.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
     }
@@ -65993,7 +65987,7 @@ SECTIONS
         Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
         . = MAX(., 0x7C);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendMenuModelFlag);
+        Source/Data/runtime_constants.c.o(.data.g_frontendMenuModelFlag);
         . = MAX(., 0x80);
         Source/Data/Frontend/ribbon_keys.c.o(.data);
         . = MAX(., 0x220);
@@ -66002,7 +65996,7 @@ SECTIONS
     .n64_eng_dispatch_numeric_widget_event_words.bss (NOLOAD) :
     {
         Source/Data/Ui/Quag/n64_eng_dispatch_numeric_widget_event_words.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/tsmos_setmodeoneflag.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -66245,7 +66239,7 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.data.s_menuDrawClockTail);
         . = MAX(., 0x514);
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_xmathAtanQuadrantOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x524);
         . = DEFINED(__align8_g_xplusRandomStateBlockEu) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_xplusRandomStateBlockEu);
@@ -66320,7 +66314,7 @@ SECTIONS
         Source/Engine/session.c.o(.bss .sbss COMMON);
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
         Source/Data/tsmos_setmodeoneflag.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
@@ -66464,7 +66458,7 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.data.s_menuDrawClockTail);
         . = MAX(., 0x23C);
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.k_xmathAtanQuadrantOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
         . = DEFINED(__align8_g_xplusRandomStateBlockEuX) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_xplusRandomStateBlockEuX);
@@ -66530,7 +66524,7 @@ SECTIONS
         Source/Engine/session.c.o(.bss .sbss COMMON);
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
         Leftover/Data/Fill/fill_words_eu_eux.c.o(.bss .sbss COMMON);
         Source/Data/tsmos_setmodeoneflag.c.o(.bss .sbss COMMON);
@@ -66996,11 +66990,11 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_playerRideBumpThreshold) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_playerRideBumpThreshold);
+        Source/Data/runtime_constants.c.o(.data.g_playerRideBumpThreshold);
     }
     .game_data_CFE2C.bss (NOLOAD) :
     {
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -67576,7 +67570,7 @@ SECTIONS
         Source/Engine/contpad.c.o(.bss .sbss COMMON);
         Source/Engine/curve.c.o(.bss .sbss COMMON);
         Source/Engine/geometry.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -67737,7 +67731,7 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.data.s_menuDrawClockTail);
         . = MAX(., 0x2B0);
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_xmathAtanQuadrantOffsets);
+        Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x2C0);
         Source/Ui/XFiles/x_plus.c.o(.data);
         . = MAX(., 0x2C8);
@@ -67799,7 +67793,7 @@ SECTIONS
         Source/Engine/session.c.o(.bss .sbss COMMON);
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/XFiles/x_plus.c.o(.bss .sbss COMMON);
         Leftover/Ui/XFiles/XStdio/tsmos_requestfrontendshutdown_data.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
@@ -72852,7 +72846,7 @@ SECTIONS
         Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
         . = MAX(., 0xE00);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendActiveVideoModeIndex);
+        Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
         . = MAX(., 0xE04);
         . = DEFINED(__align8_g_selectionMessageStage) ? ALIGN(8) : .;
         Source/Data/common.c.o(.data.g_selectionMessageStage);
@@ -72895,7 +72889,7 @@ SECTIONS
         Source/Data/gfxdata.c.o(.data.g_pakDialogEventHandlerRecordsUs);
         . = MAX(., 0x1A94);
         . = DEFINED(__align8_g_menuModelPreviewLighting) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_menuModelPreviewLighting);
+        Source/Data/runtime_constants.c.o(.data.g_menuModelPreviewLighting);
         . = MAX(., 0x1AB4);
         Source/Data/Frontend/I/constants.c.o(.data.g_slotSelectionMenuInitialWord);
         . = MAX(., 0x1AB8);
@@ -72969,7 +72963,7 @@ SECTIONS
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
         Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Menu/resources.c.o(.bss .sbss COMMON);
         Source/Frontend/node.c.o(.bss .sbss COMMON);
@@ -73391,11 +73385,11 @@ SECTIONS
         . = DEFINED(__align8_literals_Level_GetSelectedResourceIdGerman) ? ALIGN(8) : .;
         Source/Menu/encoded.c.o(.rodata.literals_Level_GetSelectedResourceIdGerman .rdata.literals_Level_GetSelectedResourceIdGerman);
         . = MAX(., 0x874);
-        . = DEFINED(__align8_g_profileQuantityStaleFormatText_de_DEEE4) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_profileQuantityStaleFormatText_de_DEEE4);
+        . = DEFINED(__align8_g_profilePaddedQuantityFormat) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_profilePaddedQuantityFormat);
         . = MAX(., 0x880);
         . = DEFINED(__align8_g_profileQuantityFormat) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_profileQuantityFormat);
+        Source/Data/runtime_constants.c.o(.data.g_profileQuantityFormat);
         . = MAX(., 0x888);
         . = DEFINED(__align8_k_cmenuprofileUpdategamespeedlabelDataConstantWords) ? ALIGN(8) : .;
         Source/Menu/Items/session.c.o(.rodata.k_cmenuprofileUpdategamespeedlabelDataConstantWords .rdata.k_cmenuprofileUpdategamespeedlabelDataConstantWords);
@@ -73844,7 +73838,7 @@ SECTIONS
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Menu/Items/session.c.o(.bss .sbss COMMON);
         Source/Menu/Items/character.c.o(.bss .sbss COMMON);
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
@@ -73905,7 +73899,7 @@ SECTIONS
         Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.data);
         . = MAX(., 0x94);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendActiveVideoModeIndex);
+        Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
         . = MAX(., 0x98);
         . = DEFINED(__align8_g_selectionMessageStage) ? ALIGN(8) : .;
         Source/Data/common.c.o(.data.g_selectionMessageStage);
@@ -73936,7 +73930,7 @@ SECTIONS
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
         Leftover/Frontend/Screen/g_controllerpakfilenamealphabet.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Source/frontend.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Menu/resources.c.o(.bss .sbss COMMON);
@@ -74089,13 +74083,13 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x1A48);
         . = DEFINED(__align8_g_profileGameSpeedSelection) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelection);
         . = MAX(., 0x1A4C);
         . = DEFINED(__align8_g_profileGameSpeedSelectionTail) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelectionTail);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelectionTail);
         . = MAX(., 0x1A70);
         . = DEFINED(__align8_g_multiplayerItemRenderState) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_multiplayerItemRenderState);
+        Source/Data/runtime_constants.c.o(.data.g_multiplayerItemRenderState);
         . = MAX(., 0x1A74);
         Source/Data/Frontend/J/constants.c.o(.data.g_menuBoxCornersData);
         . = MAX(., 0x1B70);
@@ -74451,7 +74445,7 @@ SECTIONS
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/J/constants.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/screens.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Portal/linktables.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/pakinterface_updatestartgroup.c.o(.bss .sbss COMMON);
@@ -74546,7 +74540,7 @@ SECTIONS
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Frontend/screen.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/I/constants.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/character_preview.c.o(.bss .sbss COMMON);
         Source/extra_options_menu.c.o(.bss .sbss COMMON);
     }
@@ -74705,13 +74699,13 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x19A8);
         . = DEFINED(__align8_g_profileGameSpeedSelection) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelection);
         . = MAX(., 0x19AC);
         . = DEFINED(__align8_g_profileGameSpeedSelectionTail) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelectionTail);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelectionTail);
         . = MAX(., 0x19D0);
         . = DEFINED(__align8_g_multiplayerItemRenderState) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_multiplayerItemRenderState);
+        Source/Data/runtime_constants.c.o(.data.g_multiplayerItemRenderState);
         . = MAX(., 0x19D4);
         . = DEFINED(__align8_g_menuBoxCornersData) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_menuBoxCornersData);
@@ -74748,7 +74742,7 @@ SECTIONS
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/J/constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/ammo.c.o(.bss .sbss COMMON);
         Source/linkdata.c.o(.bss .sbss COMMON);
         Sdk/Libsn/G_LIBSNDELAYITERATION.c.o(.bss .sbss COMMON);
@@ -75741,11 +75735,11 @@ SECTIONS
         . = DEFINED(__align8_literals_Track_UpdateTrackCamera) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_trackCameraInterpolationUnitConstants_usrev1_E175C) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_trackCameraInterpolationUnitConstants_usrev1_E175C);
+        . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.k_trackCameraInterpolationUnit);
         . = MAX(., 0x40);
         . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_trackSplineOutputBounds);
+        Source/Data/runtime_constants.c.o(.data.g_trackSplineOutputBounds);
         . = MAX(., 0x44);
         . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
         Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
@@ -76132,8 +76126,8 @@ SECTIONS
         . = MAX(., 0x5C0);
         Source/Frontend/node.c.o(.rodata .rdata);
         . = MAX(., 0x5C4);
-        . = DEFINED(__align8_g_overlaysNineConstantsConstantWords_usrev1_E1CE4) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_overlaysNineConstantsConstantWords_usrev1_E1CE4);
+        . = DEFINED(__align8_g_levelScreenEventCases) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_levelScreenEventCases);
         . = MAX(., 0x5D0);
         . = DEFINED(__align8_k_DebugEncodedBytes) ? ALIGN(8) : .;
         Source/Menu/Gfx/debug.c.o(.rodata.k_DebugEncodedBytes .rdata.k_DebugEncodedBytes);
@@ -76151,7 +76145,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.rodata.g_printfLowercaseHexDigits .rdata.g_printfLowercaseHexDigits);
         . = MAX(., 0x6EC);
         . = DEFINED(__align8_g_formatUppercaseHexDigits) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_formatUppercaseHexDigits);
+        Source/Data/runtime_constants.c.o(.rodata.g_formatUppercaseHexDigits .rdata.g_formatUppercaseHexDigits);
         . = MAX(., 0x700);
         . = DEFINED(__align8_k_PrintfEncodedWords) ? ALIGN(8) : .;
         Source/Menu/Gfx/printf.c.o(.rodata.k_PrintfEncodedWords .rdata.k_PrintfEncodedWords);
@@ -76338,7 +76332,7 @@ SECTIONS
     .game_data_E1720.bss (NOLOAD) :
     {
         Source/Menu/track.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);
@@ -76564,8 +76558,8 @@ SECTIONS
         . = ALIGN(8) /* Source/Frontend/match.c.o */;
         Source/Frontend/match.c.o(.rodata .rdata);
         . = MAX(., 0x494);
-        . = DEFINED(__align8_g_FrontendEncodedWordsBlock_usrev1_E2654) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_FrontendEncodedWordsBlock_usrev1_E2654);
+        . = DEFINED(__align8_g_matchOptionValues) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.g_matchOptionValues);
         . = MAX(., 0x4A0);
         . = DEFINED(__align8_literals_Frontend_StoreMatchOptionWidgets) ? ALIGN(8) : .;
         Source/Frontend/match_options.c.o(.rodata.literals_Frontend_StoreMatchOptionWidgets .rdata.literals_Frontend_StoreMatchOptionWidgets);
@@ -76604,7 +76598,7 @@ SECTIONS
         Source/Achieve/count.c.o(.bss .sbss COMMON);
         Source/Frontend/results.c.o(.bss .sbss COMMON);
         Source/Frontend/match.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Frontend/match_options.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -76992,7 +76986,7 @@ SECTIONS
         Source/Menu/Level/level_getselectedresourceid.c.o(.data);
         . = MAX(., 0x880);
         . = DEFINED(__align8_g_profileQuantityFormat) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_profileQuantityFormat);
+        Source/Data/runtime_constants.c.o(.data.g_profileQuantityFormat);
         . = MAX(., 0x888);
         . = DEFINED(__align8_k_cmenuprofileUpdategamespeedlabelDataTextBytes) ? ALIGN(8) : .;
         Source/Menu/Items/session.c.o(.rodata.k_cmenuprofileUpdategamespeedlabelDataTextBytes .rdata.k_cmenuprofileUpdategamespeedlabelDataTextBytes);
@@ -77106,8 +77100,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Initial_OpenInitialDialog) ? ALIGN(8) : .;
         Source/Multi/initial.c.o(.rodata.literals_Initial_OpenInitialDialog .rdata.literals_Initial_OpenInitialDialog);
         . = MAX(., 0x8F0);
-        . = DEFINED(__align8_k_initialDataFloatConstantWords) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.k_initialDataFloatConstantWords);
+        . = DEFINED(__align8_k_initialDialogScale) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.data.k_initialDialogScale);
     }
     .game_data_E26A0.bss (NOLOAD) :
     {
@@ -77140,7 +77134,7 @@ SECTIONS
         Source/Menu/option.c.o(.bss .sbss COMMON);
         Source/Menu/Level/select.c.o(.bss .sbss COMMON);
         Source/Menu/Level/level_getselectedresourceid.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Menu/Items/session.c.o(.bss .sbss COMMON);
         Source/Ovlgame/confirming.c.o(.bss .sbss COMMON);
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
@@ -77624,12 +77618,12 @@ SECTIONS
         Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.data.g_frontendCurrentVideoModeIndex);
         . = MAX(., 0xC);
         . = DEFINED(__align8_g_frontendActiveVideoModeIndex) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.data.g_frontendActiveVideoModeIndex);
+        Source/Data/runtime_constants.c.o(.data.g_frontendActiveVideoModeIndex);
     }
     .hud_reference_viewport_width.bss (NOLOAD) :
     {
         Source/Data/Overlays/Menu/hud_reference_viewport_width.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_us_de_usrev1.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
@@ -78094,13 +78088,13 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.k_GfxGetnormalizedcounterData);
         . = MAX(., 0x1C8C);
         . = DEFINED(__align8_g_profileGameSpeedSelection) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelection);
         . = MAX(., 0x1C90);
         . = DEFINED(__align8_g_profileGameSpeedSelectionTail) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_profileGameSpeedSelectionTail);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelectionTail);
         . = MAX(., 0x1CB4);
         . = DEFINED(__align8_g_multiplayerItemRenderState) ? ALIGN(8) : .;
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.data.g_multiplayerItemRenderState);
+        Source/Data/runtime_constants.c.o(.data.g_multiplayerItemRenderState);
         . = MAX(., 0x1CB8);
         Source/Data/Frontend/J/constants.c.o(.data.g_debugMenuMixedRows);
         . = MAX(., 0x1DB4);
@@ -78282,7 +78276,7 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
-        Leftover/Frontend/Profile/profile_game_speed_selection_data.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Engine/volume.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -79947,10 +79941,11 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x1A18);
         . = DEFINED(__align8_g_profileGameSpeedSelection) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelectionTail);
         . = MAX(., 0x1A40);
         . = DEFINED(__align8_g_multiplayerItemRenderState) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_multiplayerItemRenderState);
+        Source/Data/runtime_constants.c.o(.data.g_multiplayerItemRenderState);
         . = MAX(., 0x1A44);
         . = DEFINED(__align8_g_menuBoxCornersData) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_menuBoxCornersData);
@@ -79986,7 +79981,7 @@ SECTIONS
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/J/constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Portal/linktables.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -89353,10 +89348,11 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x19F8);
         . = DEFINED(__align8_g_profileGameSpeedSelection) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelection);
+        Source/Data/runtime_constants.c.o(.data.g_profileGameSpeedSelectionTail);
         . = MAX(., 0x1A20);
         . = DEFINED(__align8_g_multiplayerItemRenderState) ? ALIGN(8) : .;
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.data.g_multiplayerItemRenderState);
+        Source/Data/runtime_constants.c.o(.data.g_multiplayerItemRenderState);
         . = MAX(., 0x1A24);
         Source/Data/Frontend/J/constants.c.o(.data.g_menuBoxCornersData);
         . = MAX(., 0x1B20);
@@ -89379,7 +89375,7 @@ SECTIONS
         Source/Data/Frontend/J/constants.c.o(.bss .sbss COMMON);
         Source/Data/common.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Portal/linktables.c.o(.bss .sbss COMMON);
-        Leftover/Data/Fill/fact_fill_constants_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)

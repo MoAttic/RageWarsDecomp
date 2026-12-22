@@ -13,11 +13,6 @@ unsigned char g_fillBytes_eu_0C6560[24] = {
 };
 #endif
 
-#if defined(VERSION_EU)
-unsigned char g_fillBytes_eu_0CB75C[12] = {
-    0x42, 0x94, 0x00, 0x00, 0x42, 0x94, 0x00, 0x00, 0xC2, 0xEC, 0x00, 0x00,
-};
-#endif
 
 #if defined(VERSION_EU)
 unsigned char g_fillBytes_eu_0C6518[16] = {
@@ -80,11 +75,6 @@ unsigned char g_fillBytes_eux_0C65A0[24] = {
 };
 #endif
 
-#if defined(VERSION_EU_X)
-unsigned char g_fillBytes_eux_0CC12C[12] = {
-    0x42, 0x94, 0x00, 0x00, 0x42, 0x94, 0x00, 0x00, 0xC2, 0xEC, 0x00, 0x00,
-};
-#endif
 
 #if defined(VERSION_EU_X)
 unsigned char g_fillBytes_eux_0C6558[16] = {

@@ -261,7 +261,7 @@
 - Data
   - [g_unlockgatedlistscreen](Include/Data/g_unlockgatedlistscreen.md): 1 type, 0 functions
   - [initialized_runtime_buffers](Include/Data/initialized_runtime_buffers.md): 2 types, 0 functions
-  - [rest_source_records](Include/Data/rest_source_records.md): 284 types, 0 functions
+  - [rest_source_records](Include/Data/rest_source_records.md): 280 types, 0 functions
   - [rom_callback_word](Include/Data/rom_callback_word.md): 1 type, 0 functions
   - [sn_link_records](Include/Data/sn_link_records.md): 12 types, 0 functions
   - [totals_panels](Include/Data/totals_panels.md): 5 types, 0 functions

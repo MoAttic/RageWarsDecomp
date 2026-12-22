@@ -1336,22 +1336,6 @@ struct PlayerControllerStateAndTuningWordsUsLayout
 
 No docblock yet.
 
-### struct PlayerControllerStateHeaderUsRev1Layout
-
-```c
-struct PlayerControllerStateHeaderUsRev1Layout
-```
-
-No docblock yet.
-
-### struct PlayerControllerStateHeaderAlternateUsRev1Layout
-
-```c
-struct PlayerControllerStateHeaderAlternateUsRev1Layout
-```
-
-No docblock yet.
-
 ### struct WeaponControllerAndMovementTuningUsRev1Layout
 
 ```c
@@ -2148,22 +2132,6 @@ No docblock yet.
 
 ```c
 struct PlayerPoolInitWords
-```
-
-No docblock yet.
-
-### struct PlayerControllerStateThirteenWords
-
-```c
-struct PlayerControllerStateThirteenWords
-```
-
-No docblock yet.
-
-### struct PlayerControllerStateEndWords
-
-```c
-struct PlayerControllerStateEndWords
 ```
 
 No docblock yet.

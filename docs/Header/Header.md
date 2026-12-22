@@ -2665,8 +2665,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct ResourceModelColorMasksLayout](../Include/Data/rest_source_records.md#struct-resourcemodelcolormaskslayout): No docblock yet.
 - [rest_source_records struct VideoScaleUnsignedBias_StorageWordsLayout](../Include/Data/rest_source_records.md#struct-videoscaleunsignedbias_storagewordslayout): No docblock yet.
 - [rest_source_records struct PlayerControllerStateAndTuningWordsUsLayout](../Include/Data/rest_source_records.md#struct-playercontrollerstateandtuningwordsuslayout): No docblock yet.
-- [rest_source_records struct PlayerControllerStateHeaderUsRev1Layout](../Include/Data/rest_source_records.md#struct-playercontrollerstateheaderusrev1layout): No docblock yet.
-- [rest_source_records struct PlayerControllerStateHeaderAlternateUsRev1Layout](../Include/Data/rest_source_records.md#struct-playercontrollerstateheaderalternateusrev1layout): No docblock yet.
 - [rest_source_records struct WeaponControllerAndMovementTuningUsRev1Layout](../Include/Data/rest_source_records.md#struct-weaponcontrollerandmovementtuningusrev1layout): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock11Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock11layout): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock13Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock13layout): No docblock yet.
@@ -2767,8 +2765,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct RestTrigConstantPool3](../Include/Data/rest_source_records.md#struct-resttrigconstantpool3): No docblock yet.
 - [rest_source_records struct RestDecimalPowersPool5](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool5): No docblock yet.
 - [rest_source_records struct PlayerPoolInitWords](../Include/Data/rest_source_records.md#struct-playerpoolinitwords): No docblock yet.
-- [rest_source_records struct PlayerControllerStateThirteenWords](../Include/Data/rest_source_records.md#struct-playercontrollerstatethirteenwords): No docblock yet.
-- [rest_source_records struct PlayerControllerStateEndWords](../Include/Data/rest_source_records.md#struct-playercontrollerstateendwords): No docblock yet.
 - [rest_source_records struct RestBytes2](../Include/Data/rest_source_records.md#struct-restbytes2): No docblock yet.
 - [rest_source_records struct RestDecimalPowersPool621](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool621): No docblock yet.
 - [rest_source_records struct RestTrigConstantPool624](../Include/Data/rest_source_records.md#struct-resttrigconstantpool624): No docblock yet.
