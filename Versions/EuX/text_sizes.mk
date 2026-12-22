@@ -395,6 +395,8 @@ build/eu-x/Leftover/Data/g_systembootdonetext_encoded_bytes_block1.c.o: NOALIGN 
 build/eu-x/Sdk/Libultra/Io/sirawdma.c.o: NOALIGN := 1
 build/eu-x/Sdk/Libultra/Io/Sprawdma/sprawdma.c.o: NOALIGN := 1
 build/eu-x/Sdk/Libultra/Libc/libc_formattocallback_data.c.o: NOALIGN := 1
+build/eu-x/Source/Data/Frontend/menu_screen_state.c.o: FSPLIT := fsplit
+build/eu-x/Source/Data/Frontend/menu_screen_state.c.o: POOLPHASE := g_playModeMenuState:0 g_matchResultBadgeScreen:0 g_playerCountScreen:0 g_pakProfileRequestedPhase:0 g_pakProfileScreenState:4 g_pauseMenuState:0 g_pauseTimedMenu:4 g_residentChoiceScreen:0 g_playerSettingsScreen:0 g_alternatePlayerSettingsScreen:4 g_resultsModelPreviewScreen:0 g_soundOptionsScreen:0 g_soundOptionSliders:4 g_profileResetScreen:0
 build/eu-x/Source/Achieve/match.c.o: FSPLIT := fsplit
 build/eu-x/Source/Achieve/results.c.o: FSPLIT := fsplit
 build/eu-x/Source/Ai/Devices/actionai.c.o: FSPLIT := fsplit
