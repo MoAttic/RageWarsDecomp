@@ -1059,12 +1059,3 @@ unsigned int g_xPlusReleaseSemaphoreZeroTail[1] = {
     0x00000000,
 };
 #endif
-
-#if defined(VERSION_US_REV1)
-XplusNextrandomintegerEncodedWordsLayout g_XplusNextrandomintegerData = {
-    1,
-    "re\000\000"
-};
-#endif
-
-

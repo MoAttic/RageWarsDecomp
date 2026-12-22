@@ -65678,8 +65678,7 @@ SECTIONS
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
-        . = DEFINED(__align8_g_xPlusWritableWordsUs) ? ALIGN(8) : .;
-        Source/Ui/Quag/N64_Eng.c.o(.data.g_xPlusWritableWordsUs);
+        Source/Ui/XFiles/runtime_state.c.o(.data);
         . = MAX(., 0x2EC);
         . = DEFINED(__align8_literals_N64Eng_SetClipBounds) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_SetClipBounds .rdata.literals_N64Eng_SetClipBounds);
@@ -65865,7 +65864,7 @@ SECTIONS
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
-        Source/Data/enemy.c.o(.data);
+        Source/Ui/XFiles/runtime_state.c.o(.data);
         . = MAX(., 0x2EC);
         . = DEFINED(__align8_literals_N64Eng_SetClipBounds) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_SetClipBounds .rdata.literals_N64Eng_SetClipBounds);
@@ -65920,7 +65919,6 @@ SECTIONS
         Source/Engine/scheduler_state_data.c.o(.bss .sbss COMMON);
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Source/Data/enemy.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -66216,8 +66214,7 @@ SECTIONS
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x524);
-        . = DEFINED(__align8_g_xplusRandomStateBlockEu) ? ALIGN(8) : .;
-        Source/Ui/Quag/N64_Eng.c.o(.data.g_xplusRandomStateBlockEu);
+        Source/Ui/XFiles/runtime_state.c.o(.data);
         . = MAX(., 0x5C4);
         . = DEFINED(__align8_literals_N64Eng_SetClipBounds) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_SetClipBounds .rdata.literals_N64Eng_SetClipBounds);
@@ -66435,8 +66432,7 @@ SECTIONS
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x24C);
-        . = DEFINED(__align8_g_xplusRandomStateBlockEuX) ? ALIGN(8) : .;
-        Source/Ui/Quag/N64_Eng.c.o(.data.g_xplusRandomStateBlockEuX);
+        Source/Ui/XFiles/runtime_state.c.o(.data);
         . = MAX(., 0x2EC);
         . = DEFINED(__align8_literals_N64Eng_SetClipBounds) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_SetClipBounds .rdata.literals_N64Eng_SetClipBounds);
@@ -67160,13 +67156,7 @@ SECTIONS
         . = DEFINED(__align8_k_xmathAtanQuadrantOffsets) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.k_xmathAtanQuadrantOffsets);
         . = MAX(., 0x2C0);
-        Source/Ui/XFiles/x_plus.c.o(.data);
-        . = MAX(., 0x2C8);
-        . = DEFINED(__align8_g_TsmosRequestfrontendshutdownEnergyRTextWords_usrev1_D3778) ? ALIGN(8) : .;
-        Leftover/Ui/XFiles/XStdio/tsmos_requestfrontendshutdown_data.c.o(.data.g_TsmosRequestfrontendshutdownEnergyRTextWords_usrev1_D3778);
-        . = MAX(., 0x2D4);
-        . = DEFINED(__align8_g_frontendShutdownRetainedMixedData) ? ALIGN(8) : .;
-        Leftover/Ui/XFiles/XStdio/tsmos_requestfrontendshutdown_data.c.o(.data.g_frontendShutdownRetainedMixedData);
+        Source/Ui/XFiles/runtime_state.c.o(.data);
         . = MAX(., 0x360);
         . = DEFINED(__align8_literals_N64Eng_SetClipBounds) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.rodata.literals_N64Eng_SetClipBounds .rdata.literals_N64Eng_SetClipBounds);
@@ -67222,7 +67212,6 @@ SECTIONS
         Source/Ui/Smos/SM_SMngr.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Ui/XFiles/x_plus.c.o(.bss .sbss COMMON);
-        Leftover/Ui/XFiles/XStdio/tsmos_requestfrontendshutdown_data.c.o(.bss .sbss COMMON);
         Source/Ui/Quag/N64_Eng.c.o(.bss .sbss COMMON);
     }
 #endif

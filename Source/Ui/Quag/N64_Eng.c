@@ -385,46 +385,11 @@ const char k_InitfrontendmenusData[23] =
 #endif
 
 #if defined(VERSION_EU)
-EngineRuntimeIoState g_xplusRandomStateBlockEu = {
-    1, "\2775\004\363\000\000\000\000?5\004\363", 0, 0x12345678, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    { 0, 0, 0, 0, 0 }, "\000\000\000\000\000\000\000\000\000\000\000\000",
-    0, { 0, 0 }, { 0.0f, 100000000.0f, -100000000.0f }, { 0.0f, 100000000.0f, -100000000.0f }, { 0.0f, 100000000.0f, -100000000.0f },
-    0, 0, 480, 360
-};
-#endif
-#if defined(VERSION_EU_X)
-EngineRuntimeIoState g_xplusRandomStateBlockEuX = {
-    1, "s\000\000\000Bullet r", 0, 0x12345678, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    { 0, 0, 0, 0, 0 }, " pack\000\000\000bull",
-    0, { 0, 0 }, { 0.0f, 100000000.0f, -100000000.0f }, { 0.0f, 100000000.0f, -100000000.0f }, { 0.0f, 100000000.0f, -100000000.0f },
-    0, 0, 480, 360
-};
-#endif
-
-#if defined(VERSION_EU)
 s32 g_tsmosFloatWordTable[4] = { 0, 0, 0, 1 };
 #endif
 
 #if defined(VERSION_EU_X)
 s32 g_tsmosUpdateFrontendWritable[4] = { 0, 0, 0, 1 };
-#endif
-
-#if defined(VERSION_US)
-XPlusWritableWords_usLayout g_xPlusWritableWordsUs = {
-    1,
-    "ECOILT\000\000",
-    0x04000000,
-    0,
-    0x12345678,
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    "MPACT_FLESHe\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000",
-    { 1e+08f, -1e+08f, 0.0f, 1e+08f, -1e+08f, 0.0f, 1e+08f, -1e+08f, 0.0f, 0.0f },
-    { 480, 360 }
-};
-#endif
-
-#if defined(VERSION_US_REV1)
-/* bytes live in the preceding array */
 #endif
 
 #if defined(VERSION_US_REV1)
