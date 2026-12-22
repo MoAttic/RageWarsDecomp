@@ -96575,11 +96575,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1507B0 0x004627B0 (INFO) : AT(0x1507B0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuponepackedfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyChargeAnimations .rdata.g_earlyChargeAnimations);
     }
     .debug_symbols_and_assets_earlier_1507B0.bss ADDR(.debug_symbols_and_assets_earlier_1507B0) + SIZEOF(.debug_symbols_and_assets_earlier_1507B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuponepackedfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96591,11 +96591,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1507C8 0x004627C8 (INFO) : AT(0x1507C8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedeighthinpickupfloatsfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyLoopAnimations .rdata.g_earlyLoopAnimations);
     }
     .debug_symbols_and_assets_earlier_1507C8.bss ADDR(.debug_symbols_and_assets_earlier_1507C8) + SIZEOF(.debug_symbols_and_assets_earlier_1507C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedeighthinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96607,11 +96607,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1507DC 0x004627DC (INFO) : AT(0x1507DC) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedninthinpickupfloatsfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyAlternateAnimations .rdata.g_earlyAlternateAnimations);
     }
     .debug_symbols_and_assets_earlier_1507DC.bss ADDR(.debug_symbols_and_assets_earlier_1507DC) + SIZEOF(.debug_symbols_and_assets_earlier_1507DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedninthinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96623,11 +96623,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1507F0 0x004627F0 (INFO) : AT(0x1507F0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickupzerominusthreefloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyWeaponStateHeader .rdata.g_earlyWeaponStateHeader);
     }
     .debug_symbols_and_assets_earlier_1507F0.bss ADDR(.debug_symbols_and_assets_earlier_1507F0) + SIZEOF(.debug_symbols_and_assets_earlier_1507F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickupzerominusthreefloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -104755,11 +104755,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B7B0 0x004627B0 (INFO) : AT(0x15B7B0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuponepackedfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyChargeAnimations .rdata.g_earlyChargeAnimations);
     }
     .debug_symbols_earlier_15B7B0.bss ADDR(.debug_symbols_earlier_15B7B0) + SIZEOF(.debug_symbols_earlier_15B7B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuponepackedfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104771,11 +104771,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B7C8 0x004627C8 (INFO) : AT(0x15B7C8) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedeighthinpickupfloatsfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyLoopAnimations .rdata.g_earlyLoopAnimations);
     }
     .debug_symbols_earlier_15B7C8.bss ADDR(.debug_symbols_earlier_15B7C8) + SIZEOF(.debug_symbols_earlier_15B7C8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedeighthinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104787,11 +104787,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B7DC 0x004627DC (INFO) : AT(0x15B7DC) SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedninthinpickupfloatsfloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyAlternateAnimations .rdata.g_earlyAlternateAnimations);
     }
     .debug_symbols_earlier_15B7DC.bss ADDR(.debug_symbols_earlier_15B7DC) + SIZEOF(.debug_symbols_earlier_15B7DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickuppackedninthinpickupfloatsfloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -104803,11 +104803,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15B7F0 0x004627F0 (INFO) : AT(0x15B7F0) SUBALIGN(1)
     {
-        Leftover/Pickup/pickupzerominusthreefloats.c.o(.data);
+        Source/Ai/early_weapon_choices.c.o(.rodata.g_earlyWeaponStateHeader .rdata.g_earlyWeaponStateHeader);
     }
     .debug_symbols_earlier_15B7F0.bss ADDR(.debug_symbols_earlier_15B7F0) + SIZEOF(.debug_symbols_earlier_15B7F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Pickup/pickupzerominusthreefloats.c.o(.bss .sbss COMMON);
+        Source/Ai/early_weapon_choices.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
