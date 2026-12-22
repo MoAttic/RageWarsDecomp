@@ -4596,7 +4596,7 @@ segments:
       - [0xC83B4, data, game_data/k_perspectiveProjectionDataWordsUs]
       - [0xC83D4, rodata, game_data/literals_guPerspective]
       - [0xC83D8, rodata, game_data/g_guMtxF2LConstantWords]
-      - [0xC83F0, data, game_data/g_sinePolynomialCoefficients]
+      - [0xC83F0, rodata, game_data/g_sinePolynomialCoefficients]
       - [0xC83F8, rodata, game_data/g_Gu_SinfConstantWords]
       - [0xC843C, data, game_data/k_MathdataEncodedWords]
       - [0xC8440, rodata, game_data/g_osAiSetFrequencyConstantWords]
@@ -4756,15 +4756,9 @@ segments:
     start: 0xCAA84
     vram: 0x800C9E84
     subsegments:
-      - [0xCAA84, rodata, game_data/k_overlayFiveLinkRecordFloatConstantsBlock1]
-      - [0xCAA8C, data, game_data/k_OverlayFiveLinkRecordFloatConstantsC9F74Data]
-      - [0xCAA98, rodata, game_data/k_hudSpriteLeadHorizontalOffset]
-  - name: scene_loadlevelresources_data
-    type: code
-    start: 0xCAA9C
-    vram: 0x800C9E9C
-    subsegments:
-      - [0xCAA9C, data, scene_loadlevelresources_data/k_SceneLoadlevelresourcesData]
+      - [0xCAA84, data, game_data/g_playerAimMarkerDepth]
+      - [0xCAA88, data, game_data/g_hudSpriteHorizontalOffsets]
+      - [0xCAAA8, data, game_data/g_hudPlayerMarkerHorizontalOffsets]
   - name: ovldat6_encoded_words
     type: code
     start: 0xCAAB4

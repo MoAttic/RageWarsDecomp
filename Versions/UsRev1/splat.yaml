@@ -3321,7 +3321,7 @@ segments:
       - [0xC7774, data, game_data/k_breakableDamageScale]
       - [0xC7778, data, game_data/g_actionFloatConstants]
       - [0xC7780, rodata, game_data/literals_DamageAI_ApplyHitEuropeanExtended]
-      - [0xC7788, data, game_data/g_overlaysOneConstantsFloatConstantWords_usrev1_C7788]
+      - [0xC7788, data, game_data/k_damageOverlayDistanceAndAngle]
       - [0xC7790, rodata, game_data/literals_SpawnAI_DispatchSpawnChoice]
       - [0xC77B8, rodata, game_data/k_spawnaiFloatConstants]
       - [0xC77C0, data, game_data/k_triggerDelayPercentScale]
@@ -3444,7 +3444,7 @@ segments:
       - [0xC7EC8, rodata, game_data/g_barrelFlaggedEffectRandomRanges]
       - [0xC7ED8, data, game_data/g_barrelApproachClearance]
       - [0xC7EDC, rodata, game_data/k_barrelSpawneffectsfrommaskDataFloatConstantWords]
-      - [0xC7EE4, data, game_data/g_overlayOneHalfScaleFloats_usrev1_C7EE4]
+      - [0xC7EE4, data, game_data/k_barrelOverlayScales]
       - [0xC7EF0, rodata, game_data/literals_TeamSelect_DrawWeaponIcons]
       - [0xC7F24, rodata, game_data/literals_TeamSelect_UpdateDraftPanel]
       - [0xC7F38, rodata, game_data/literals_TeamSelect_InitWeaponChoices]
@@ -4476,7 +4476,7 @@ segments:
       - [0xCD6F0, rodata, game_data/k_perspectiveProjectionConstantWordsUsRev1]
       - [0xCD704, rodata, game_data/literals_guPerspective]
       - [0xCD708, rodata, game_data/g_guMtxF2LConstantWords]
-      - [0xCD720, data, game_data/g_sinePolynomialCoefficients]
+      - [0xCD720, rodata, game_data/g_sinePolynomialCoefficients]
       - [0xCD728, rodata, game_data/k_SinfEncodedWords]
       - [0xCD770, rodata, game_data/g_osAiSetFrequencyConstantWords]
       - [0xCD780, rodata, game_data/literals___osDevMgrMain]
@@ -4693,15 +4693,14 @@ segments:
       - [0xCF930, data, game_data/g_playerSpecialActionStates]
       - [0xCFD98, data, game_data/g_playerStateDialogGroups]
       - [0xCFDB0, data, game_data/g_hudDialogSpriteOffset]
-      - [0xCFDB4, rodata, game_data/k_overlayFiveLinkRecordFloatConstantsBlock1]
-      - [0xCFDBC, data, game_data/g_overlayFiveLinkRecordFloatConstants_usrev1_CFDBC]
-      - [0xCFDC8, rodata, game_data/k_hudSpriteLeadHorizontalOffset]
+      - [0xCFDB4, data, game_data/g_playerAimMarkerDepth]
+      - [0xCFDB8, data, game_data/g_hudSpriteHorizontalOffsets]
+      - [0xCFDD8, data, game_data/g_hudPlayerMarkerHorizontalOffsets]
   - name: aiSequenceLinkRecords
     type: code
-    start: 0xCFDCC
-    vram: 0x800CF1CC
+    start: 0xCFDE4
+    vram: 0x800CF1E4
     subsegments:
-      - [0xCFDCC, data, aiSequenceLinkRecords/k_ResourcesLayoutOffsets]
       - [0xCFDE4, data, aiSequenceLinkRecords/g_aiDistanceBounds]
       - [0xCFDEC, data, aiSequenceLinkRecords/g_playerSequenceAxisSigns]
   - name: game_data_CFE2C
@@ -5749,7 +5748,7 @@ segments:
       - [0xE1748, data, game_data/g_trackInitialYawOffset]
       - [0xE174C, rodata, game_data/literals_Track_BuildTrackResourceSplines]
       - [0xE1758, rodata, game_data/literals_Track_EvaluateTrackColor]
-      - [0xE175C, data, game_data/g_trackCameraInterpolationUnitConstants_usrev1_E175C]
+      - [0xE175C, data, game_data/k_trackCameraInterpolationUnit]
       - [0xE1760, data, game_data/g_trackSplineOutputBounds]
       - [0xE1764, rodata, game_data/g_trackCameraTargetConstants_us_DC3E4]
       - [0xE1770, rodata, game_data/g_trackCameraUpdateConstants_us_DC3F0]
@@ -5796,13 +5795,13 @@ segments:
       - [0xE1CB0, rodata, game_data/literals_Widget_DrawWidget]
       - [0xE1CD0, rodata, game_data/literals_Widget_ComputeWidgetBounds]
       - [0xE1CE0, rodata, game_data/s_frontendResourceBinaryReadModeStorage]
-      - [0xE1CE4, data, game_data/g_overlaysNineConstantsConstantWords_usrev1_E1CE4]
+      - [0xE1CE4, data, game_data/g_levelScreenEventCases]
       - [0xE1CF0, rodata, game_data/k_DebugEncodedBytes]
       - [0xE1D00, rodata, game_data/s_gfxDebugUNKNOWNLabelRev1]
       - [0xE1D08, data, game_data/g_debugInfNanTextWords]
       - [0xE1D18, rodata, game_data/g_formatFloatingPointDoubleConstants]
       - [0xE1DF8, rodata, game_data/g_printfLowercaseHexDigits]
-      - [0xE1E0C, data, game_data/g_formatUppercaseHexDigits]
+      - [0xE1E0C, rodata, game_data/g_formatUppercaseHexDigits]
       - [0xE1E20, rodata, game_data/k_PrintfEncodedWords]
       - [0xE1E28, rodata, game_data/literals_Gfx_FormatArgumentList]
       - [0xE1F8C, rodata, game_data/k_PutEncodedWordUsRevision]
@@ -5864,7 +5863,7 @@ segments:
       - [0xE2608, rodata, game_data/literals_Results_SetTrialWeaponRow]
       - [0xE2620, rodata, game_data/literals_CTrialCatalogue_ShowTrialOptionChildren]
       - [0xE2640, rodata, game_data/literals_Frontend_HandleMatchMenuMessage]
-      - [0xE2654, data, game_data/g_FrontendEncodedWordsBlock_usrev1_E2654]
+      - [0xE2654, data, game_data/g_matchOptionValues]
       - [0xE2660, rodata, game_data/literals_Frontend_StoreMatchOptionWidgets]
   - name: frontend_small_word_pair
     type: code
@@ -5953,7 +5952,7 @@ segments:
       - [0xE2F64, rodata, game_data/literals_CMenuProfile_GameSpeedReturnZero]
       - [0xE2F68, rodata, game_data/k_cmenuProfileAdjustGameSpeedFactorUnit]
       - [0xE2F70, rodata, game_data/literals_Initial_ToggleMenuRowOption]
-      - [0xE2F90, data, game_data/k_initialDataFloatConstantWords]
+      - [0xE2F90, data, game_data/k_initialDialogScale]
   - name: slider_dim_event_record_us_revision
     type: code
     start: 0xE2F94

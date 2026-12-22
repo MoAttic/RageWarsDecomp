@@ -3231,14 +3231,13 @@ segments:
       - [0xC28D8, data, game_data/k_turretPositiveAimTolerance]
       - [0xC28DC, data, game_data/k_turretInitialRange]
       - [0xC28E0, data, game_data/k_turretInitialSpeeds]
-      - [0xC28E4, data, game_data/g_fillBytes_eu_0C28E4]
       - [0xC28E8, data, game_data/k_turretStateTimeout]
       - [0xC28EC, rodata, game_data/literals_Turret_LinkEffect_Activate]
       - [0xC28F0, rodata, game_data/literals_Action_UpdateBreakableProximityEuropean]
       - [0xC290C, rodata, game_data/k_actionUpdateBreakableProximityLiteral]
       - [0xC2910, rodata, game_data/k_actionClearMotionFlagsLiteral]
       - [0xC2914, data, game_data/k_actionFadeStrengthScale]
-      - [0xC2918, data, game_data/g_fillBytes_eu_0C2918]
+      - [0xC2918, data, game_data/k_actionFadeMaximum]
       - [0xC291C, data, game_data/fill_C291C]
       - [0xC2920, rodata, game_data/literals_Action_UpdateBreakableHit]
       - [0xC2924, data, game_data/k_breakableDamageScale]
@@ -3360,7 +3359,7 @@ segments:
       - [0xC3068, rodata, game_data/k_BarrelGetfacingsideData]
       - [0xC306C, rodata, game_data/k_barrelGetFacingSideThreshold]
       - [0xC3070, rodata, game_data/literals_Barrel_GetSignedAngleToPoint]
-      - [0xC3078, data, game_data/g_fillBytes_eu_0C3078]
+      - [0xC3078, rodata, game_data/g_barrelFlaggedEffectRandomRanges]
       - [0xC307C, data, game_data/k_barrelPrimarySoundRandomMaximum]
       - [0xC3080, data, game_data/k_barrelSecondarySoundRandomMinimum]
       - [0xC3084, data, game_data/k_barrelSecondarySoundRandomMaximum]
@@ -3514,7 +3513,9 @@ segments:
       - [0xC3B8C, rodata, game_data/k_PlayeraiFindtransientplayerMaxFiniteFloatWords]
       - [0xC3B90, rodata, game_data/k_PlayeraiFindnearestliveplayerMaxFiniteFloatWords]
       - [0xC3B94, rodata, game_data/literals_Playerai_FindNearestPlayer]
-      - [0xC3BA8, data, game_data/g_fillBytes_eu_0C3BA8]
+      - [0xC3BA8, data, game_data/g_playerDefaultOwnerHeight]
+      - [0xC3BAC, data, game_data/g_playerOwnerHeightScale]
+      - [0xC3BB0, data, game_data/g_playerUndefinedActorHeight]
       - [0xC3BB4, data, game_data/g_playerDamageTimerDurationScale]
       - [0xC3BB8, rodata, game_data/k_PlayeraiBuildforcemarkertransformUnit]
       - [0xC3BBC, data, game_data/g_playerImpulseScale]
@@ -3571,7 +3572,7 @@ segments:
       - [0xC3CC0, rodata, game_data/g_playerImpactSoundConstantWords_us_C394C]
       - [0xC3CC8, data, game_data/g_playerSurfaceAudioHeightThreshold]
       - [0xC3CCC, data, game_data/g_playerSurfaceAudioHeightScale]
-      - [0xC3CD0, data, game_data/g_fillBytes_eu_0C3CD0]
+      - [0xC3CD0, data, game_data/g_playerSurfaceAudioBaseLevel]
       - [0xC3CD8, rodata, game_data/literals_Playerai_ToggleActionFlagMode]
       - [0xC3D30, data, game_data/g_playerMovementForwardAnimationThreshold]
       - [0xC3D34, data, game_data/g_playerMovementReverseAnimationThreshold]
@@ -4116,12 +4117,15 @@ segments:
       - [0xC64C8, rodata, game_data/literals_SmSmngr_DispatchPrimaryScreenEvent]
       - [0xC6508, data, game_data/g_screenManagerFrameScale]
       - [0xC6510, rodata, game_data/literals_SmXlate_SwitchScreen]
-      - [0xC6518, data, game_data/g_fillBytes_eu_0C6518]
+      - [0xC6518, data, game_data/g_menuDefaultEventWord]
+      - [0xC6520, data, game_data/g_menuTimeTickScale]
       - [0xC6528, rodata, game_data/literals_Stream_SetFloatPairToNegativeOne]
       - [0xC652C, rodata, game_data/g_controllerButtonDispatchTableEu]
       - [0xC6530, rodata, game_data/literals_DispatchControllerButtonEvent]
       - [0xC6554, rodata, game_data/k_dispatchControllerButtonEventJumpTableTrailingWords]
-      - [0xC6560, data, game_data/g_fillBytes_eu_0C6560]
+      - [0xC6560, rodata, game_data/k_xmathScaleExponentOverflow]
+      - [0xC6568, rodata, game_data/k_xmathScaleExponentUnit]
+      - [0xC6570, rodata, game_data/k_xmathScaleExponentDenormalUnit]
       - [0xC6578, rodata, game_data/literals_NaturalLogDouble]
       - [0xC65E0, rodata, game_data/literals_XMath_PowerDouble]
       - [0xC66E8, rodata, game_data/literals_FloatModulo]
@@ -4282,7 +4286,6 @@ segments:
       - [0xC6D34, rodata, game_data/g_FxWords_us_C69C4]
       - [0xC6D38, rodata, game_data/g_FxAddparticleribbonsamplesWords]
       - [0xC6D40, data, game_data/g_effectContributionInitialScale]
-      - [0xC6D44, data, game_data/g_fillBytes_eu_0C6D44]
       - [0xC6D48, rodata, game_data/k_fxSpawnimpactmarkDataFloatConstantWords]
       - [0xC6D60, rodata, game_data/k_fxAppendattachedtransformDataFloatConstantWords]
   - name: attachedTransformData
@@ -4409,7 +4412,7 @@ segments:
       - [0xC9090, rodata, game_data/k_perspectiveProjectionConstantWordsUsRev1]
       - [0xC90A4, rodata, game_data/literals_guPerspective]
       - [0xC90A8, rodata, game_data/g_guMtxF2LConstantWords]
-      - [0xC90C0, data, game_data/g_fillBytes_eu_0C90C0]
+      - [0xC90C0, rodata, game_data/g_sinePolynomialCoefficients]
       - [0xC90C8, rodata, game_data/k_SinfEncodedWords]
       - [0xC910C, data, game_data/k_sinfIntegerLimit]
       - [0xC9110, rodata, game_data/g_osAiSetFrequencyConstantWords]
@@ -4531,9 +4534,7 @@ segments:
       - [0xCACFC, data, game_data/g_playerMovementStateWordsDe]
       - [0xCB754, data, game_data/g_playerAimMarkerDepth]
       - [0xCB758, data, game_data/g_hudSpriteHorizontalOffsets]
-      - [0xCB75C, data, game_data/g_fillBytes_eu_0CB75C]
-      - [0xCB768, rodata, game_data/k_hudSpriteLeadHorizontalOffset]
-      - [0xCB76C, data, game_data/k_overlayLinkRecordOffsetPairs]
+      - [0xCB778, data, game_data/g_hudPlayerMarkerHorizontalOffsets]
   - name: ovldat6_encoded_words
     type: code
     start: 0xCB784
@@ -4541,7 +4542,9 @@ segments:
     exclusive_ram_id: "main"
     subsegments:
       - [0xCB784, data, ovldat6_encoded_words/g_aiDistanceBounds]
-      - [0xCB78C, data, ovldat6_encoded_words/g_tailBytes_eu_0CB78C]
+      - [0xCB78C, data, ovldat6_encoded_words/g_playerSequenceAxisSigns]
+      - [0xCB7C8, data, ovldat6_encoded_words/g_playerSequenceCompletionPending]
+      - [0xCB7CC, data, ovldat6_encoded_words/g_playerRideBumpThreshold]
   - name: playerai_initializeplayerhealth_data
     type: code
     start: 0xCB7D0
@@ -4557,7 +4560,7 @@ segments:
     subsegments:
       - [0xCBAB8, rodata, game_data/g_weaponEasedSpinSpinTarget]
       - [0xCBABC, data, game_data/k_weaponFireStateTable]
-      - [0xCBB5C, data, game_data/g_fillBytes_eu_0CBB5C]
+      - [0xCBB5C, data, game_data/g_weaponChargeSpinTarget]
       - [0xCBB60, data, game_data/g_weaponStateCallbackRecordWords_eu]
       - [0xCCB68, rodata, game_data/g_weaponSlotXOffsetVector]
       - [0xCCB78, data, game_data/g_ResourcesEncodedWordsBlock_eu_CCB78]
@@ -4973,7 +4976,7 @@ segments:
       - [0xEFAC4, data, game_data/k_gControllerpakfilenamealphabetFragment]
       - [0xEFAD0, data, game_data/g_controllerPakFilenameAlphabetTrailingWords]
       - [0xEFAF0, data, game_data/g_width320Height240MinusOneWords_us_DE130]
-      - [0xEFAFC, data, game_data/g_tailBytes_eu_0EFAFC]
+      - [0xEFAFC, data, game_data/g_frontendActiveVideoModeIndex]
   - name: selection_message_stage
     type: code
     start: 0xEFB00
@@ -4983,7 +4986,7 @@ segments:
       - [0xEFB00, data, selection_message_stage/g_selectionMessageStage]
       - [0xEFB04, data, selection_message_stage/g_frontendKeepCurrentVideoModeOnce]
       - [0xEFB08, data, selection_message_stage/g_frontendViDitherFilterEnabled]
-      - [0xEFB10, data, selection_message_stage/g_tailBytes_eu_0EFB10]
+      - [0xEFB10, data, selection_message_stage/g_frontendVideoModeCounts]
   - name: game_data_EFB18
     type: code
     start: 0xEFB18

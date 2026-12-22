@@ -4599,7 +4599,7 @@ segments:
       - [0xC84A0, rodata, game_data/k_perspectiveProjectionConstantWordsUsRev1]
       - [0xC84B4, rodata, game_data/literals_guPerspective]
       - [0xC84B8, rodata, game_data/g_guMtxF2LConstantWords]
-      - [0xC84D0, data, game_data/g_sinePolynomialCoefficients]
+      - [0xC84D0, rodata, game_data/g_sinePolynomialCoefficients]
       - [0xC84D8, rodata, game_data/k_SinfEncodedWords]
       - [0xC851C, data, game_data/k_sinfIntegerLimit]
       - [0xC8520, rodata, game_data/g_osAiSetFrequencyConstantWords]
@@ -4725,15 +4725,13 @@ segments:
       - [0xCA118, data, game_data/g_sceneEffectTuningUsRevision]
       - [0xCAB70, data, game_data/g_playerAimMarkerDepth]
       - [0xCAB74, data, game_data/g_hudSpriteHorizontalOffsets]
-      - [0xCAB78, data, game_data/k_hudSpriteHorizontalOffsetsTrailingFloatWords]
-      - [0xCAB84, rodata, game_data/k_hudSpriteLeadHorizontalOffset]
+      - [0xCAB94, data, game_data/g_hudPlayerMarkerHorizontalOffsets]
   - name: constants_data_block2
     type: code
-    start: 0xCAB88
-    vram: 0x800C9F88
+    start: 0xCABA0
+    vram: 0x800C9FA0
     exclusive_ram_id: "main"
     subsegments:
-      - [0xCAB88, data, constants_data_block2/k_constantsFragment]
       - [0xCABA0, data, constants_data_block2/g_aiDistanceBounds]
       - [0xCABA8, data, constants_data_block2/g_playerSequenceAxisSigns]
       - [0xCABE8, data, constants_data_block2/g_playerRideBumpThreshold]
@@ -5109,7 +5107,7 @@ segments:
       - [0xDEE58, rodata, game_data/literals_Encoded_SetTextEntryResultLabel]
       - [0xDEE88, rodata, game_data/literals_Menu_ToggleGameOptionBits]
       - [0xDEEB8, rodata, game_data/literals_Level_GetSelectedResourceIdGerman]
-      - [0xDEEE4, data, game_data/g_profileQuantityStaleFormatText_de_DEEE4]
+      - [0xDEEE4, data, game_data/g_profilePaddedQuantityFormat]
       - [0xDEEF0, data, game_data/g_profileQuantityFormat]
       - [0xDEEF8, rodata, game_data/k_cmenuprofileUpdategamespeedlabelDataConstantWords]
       - [0xDEF00, rodata, game_data/literals_Items_SelectToggleRowTextGerman]
