@@ -325,9 +325,6 @@ extern char g_pakAlternateReadyDialogResource[];
 
 extern char g_sceneUnpackRequestSpare[];
 
-
-extern f32 g_teamWheelScalePoolPrefix;
-
 extern u32 g_cartridgeRomBaseAddress;
 
 extern u8 g_savedPlayerModelLighting[];

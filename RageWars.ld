@@ -30248,7 +30248,8 @@ SECTIONS
         . = DEFINED(__align8_g_Scaled_UpdateDifficultyAimJitterConstantWords) ? ALIGN(8) : .;
         Source/Ai/Nav/player.c.o(.rodata.g_Scaled_UpdateDifficultyAimJitterConstantWords .rdata.g_Scaled_UpdateDifficultyAimJitterConstantWords);
         . = MAX(., 0x308);
-        Leftover/Data/Overlays/One/Constants/g_overlaysoneconstantsfloatconstantwordsblock_usrev1_c79b8.c.o(.data);
+        . = DEFINED(__align8_g_aimJitterDamageScaleFill) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_aimJitterDamageScaleFill .rdata.g_aimJitterDamageScaleFill);
         . = MAX(., 0x310);
         . = DEFINED(__align8_literals_Portal_DispatchActorBehavior) ? ALIGN(8) : .;
         Source/Ai/Nav/portal.c.o(.rodata.literals_Portal_DispatchActorBehavior .rdata.literals_Portal_DispatchActorBehavior);
@@ -30458,7 +30459,6 @@ SECTIONS
         Source/Ai/Devices/g_aidevicesfloatconstantwords.c.o(.bss .sbss COMMON);
         Source/Ai/Devices/Triggered/device_updatetriggeredmotion.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/player.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/One/Constants/g_overlaysoneconstantsfloatconstantwordsblock_usrev1_c79b8.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/portal.c.o(.bss .sbss COMMON);
         Source/Ai/nav.c.o(.bss .sbss COMMON);
 #endif
@@ -35461,8 +35461,6 @@ SECTIONS
         . = MAX(., 0x7F4);
         . = DEFINED(__align8_k_lensFlareRadii) ? ALIGN(8) : .;
         Source/Camera/gsky.c.o(.data.k_lensFlareRadii);
-        . = MAX(., 0x80C);
-        Source/Camera/k_camerarodatabytes.c.o(.rodata .rdata);
         . = MAX(., 0x810);
         . = DEFINED(__align8_k_lensFlareAlphas) ? ALIGN(8) : .;
         Source/Camera/lens_flare_palette.c.o(.data.k_lensFlareAlphas);
@@ -36663,7 +36661,6 @@ SECTIONS
         Source/Menu/Items/pools.c.o(.bss .sbss COMMON);
         Source/Camera/camera.c.o(.bss .sbss COMMON);
         Source/Camera/gsky.c.o(.bss .sbss COMMON);
-        Source/Camera/k_camerarodatabytes.c.o(.bss .sbss COMMON);
         Source/Camera/lens_flare_palette.c.o(.bss .sbss COMMON);
         Source/Camera/sky_message_data.c.o(.bss .sbss COMMON);
         Source/Camera/sky.c.o(.bss .sbss COMMON);
@@ -38281,9 +38278,6 @@ SECTIONS
         . = MAX(., 0x800);
         . = DEFINED(__align8_k_lensFlareRadii) ? ALIGN(8) : .;
         Source/Camera/gsky.c.o(.data.k_lensFlareRadii);
-        . = MAX(., 0x818);
-        . = DEFINED(__align8_k_lensFlareFinalRadius) ? ALIGN(8) : .;
-        Source/Data/runtime_constants.c.o(.rodata.k_lensFlareFinalRadius .rdata.k_lensFlareFinalRadius);
         . = MAX(., 0x81C);
         . = DEFINED(__align8_k_lensFlareAlphas) ? ALIGN(8) : .;
         Source/Camera/lens_flare_palette.c.o(.data.k_lensFlareAlphas);
@@ -39032,9 +39026,6 @@ SECTIONS
         . = MAX(., 0x3BC);
         . = DEFINED(__align8_k_lensFlareRadii) ? ALIGN(8) : .;
         Source/Camera/gsky.c.o(.data.k_lensFlareRadii);
-        . = MAX(., 0x3D4);
-        . = DEFINED(__align8_k_lensFlareFinalRadiusBytesUs) ? ALIGN(8) : .;
-        Source/Camera/gsky.c.o(.rodata.k_lensFlareFinalRadiusBytesUs .rdata.k_lensFlareFinalRadiusBytesUs);
         . = MAX(., 0x3D8);
         . = DEFINED(__align8_k_lensFlareAlphas) ? ALIGN(8) : .;
         Source/Camera/lens_flare_palette.c.o(.data.k_lensFlareAlphas);
@@ -40351,9 +40342,6 @@ SECTIONS
         . = MAX(., 0x3BC);
         . = DEFINED(__align8_k_lensFlareRadii) ? ALIGN(8) : .;
         Source/Camera/gsky.c.o(.data.k_lensFlareRadii);
-        . = MAX(., 0x3D4);
-        . = DEFINED(__align8_k_linkTablesStringBytesEu) ? ALIGN(8) : .;
-        Source/Camera/gsky.c.o(.rodata.k_linkTablesStringBytesEu .rdata.k_linkTablesStringBytesEu);
         . = MAX(., 0x3D8);
         . = DEFINED(__align8_k_lensFlareAlphas) ? ALIGN(8) : .;
         Source/Camera/lens_flare_palette.c.o(.data.k_lensFlareAlphas);
@@ -55934,7 +55922,8 @@ SECTIONS
         . = DEFINED(__align8_g_patrolGoalArrivalDistance) ? ALIGN(8) : .;
         Source/Data/Overlays/Patrol/constants.c.o(.rodata.g_patrolGoalArrivalDistance .rdata.g_patrolGoalArrivalDistance);
         . = MAX(., 0x324);
-        Leftover/Data/Overlays/One/Constants/g_overlaysoneconstantsfloatconstantwordsblock_usrev1_c7dc4.c.o(.data);
+        . = DEFINED(__align8_g_patrolCameraColorFill) ? ALIGN(8) : .;
+        Source/Data/runtime_constants.c.o(.rodata.g_patrolCameraColorFill .rdata.g_patrolCameraColorFill);
         . = MAX(., 0x330);
         . = DEFINED(__align8_k_navUpdateobjectarrivalchaseDataFloatConstants) ? ALIGN(8) : .;
         Source/Ai/nav.c.o(.rodata.k_navUpdateobjectarrivalchaseDataFloatConstants .rdata.k_navUpdateobjectarrivalchaseDataFloatConstants);
@@ -56689,7 +56678,6 @@ SECTIONS
         Source/Ai/Nav/attack_target.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/wheel.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Patrol/constants.c.o(.bss .sbss COMMON);
-        Leftover/Data/Overlays/One/Constants/g_overlaysoneconstantsfloatconstantwordsblock_usrev1_c7dc4.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/actor.c.o(.bss .sbss COMMON);
         Source/Ai/cbarrel.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
@@ -58252,8 +58240,6 @@ SECTIONS
         . = MAX(., 0x7F4);
         . = DEFINED(__align8_k_lensFlareRadii) ? ALIGN(8) : .;
         Source/Camera/gsky.c.o(.data.k_lensFlareRadii);
-        . = MAX(., 0x80C);
-        Leftover/Camera/Gsky/ovltbl.c.o(.rodata .rdata);
         . = MAX(., 0x810);
         . = DEFINED(__align8_k_lensFlareAlphas) ? ALIGN(8) : .;
         Source/Camera/lens_flare_palette.c.o(.data.k_lensFlareAlphas);
@@ -58516,7 +58502,6 @@ SECTIONS
         Source/Menu/Items/pools.c.o(.bss .sbss COMMON);
         Source/Camera/camera.c.o(.bss .sbss COMMON);
         Source/Camera/gsky.c.o(.bss .sbss COMMON);
-        Leftover/Camera/Gsky/ovltbl.c.o(.bss .sbss COMMON);
         Source/Camera/lens_flare_palette.c.o(.bss .sbss COMMON);
         Source/Camera/sky_message_data.c.o(.bss .sbss COMMON);
         Source/Camera/sky.c.o(.bss .sbss COMMON);
@@ -91973,50 +91958,49 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_skyLayerSetupConstants) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyLayerSetupConstants);
+        Source/Camera/gsky.c.o(.data.g_skyLayerSetupConstants);
         . = MAX(., 0x18C);
         . = DEFINED(__align8_g_skyLayerColorComponents) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyLayerColorComponents);
+        Source/Camera/lens_flare_palette.c.o(.data.g_skyLayerColorComponents);
         . = MAX(., 0x1FC);
         . = DEFINED(__align8_g_skyScrollConstants) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyScrollConstants);
+        Source/Camera/gsky.c.o(.data.g_skyScrollConstants);
         . = MAX(., 0x25C);
         . = DEFINED(__align8_g_skySourcePathString) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skySourcePathString);
+        Source/Camera/gsky.c.o(.data.g_skySourcePathString);
         . = MAX(., 0x294);
         . = DEFINED(__align8_g_skyAssertThisText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertThisText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertThisText);
         . = MAX(., 0x29C);
         . = DEFINED(__align8_g_skyAssertRomLayerText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertRomLayerText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertRomLayerText);
         . = MAX(., 0x2AC);
         . = DEFINED(__align8_g_skyAssertLayerTextureSetText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertLayerTextureSetText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertLayerTextureSetText);
         . = MAX(., 0x2D0);
         . = DEFINED(__align8_g_skyDistanceConstants) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyDistanceConstants);
+        Source/Camera/gsky.c.o(.data.g_skyDistanceConstants);
         . = MAX(., 0x2E4);
         . = DEFINED(__align8_g_skyAssertCameraText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertCameraText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertCameraText);
         . = MAX(., 0x2EC);
         . = DEFINED(__align8_g_skyAssertScrollUText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertScrollUText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertScrollUText);
         . = MAX(., 0x2FC);
         . = DEFINED(__align8_g_skyAssertScrollVText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertScrollVText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertScrollVText);
         . = MAX(., 0x30C);
         . = DEFINED(__align8_g_skyAssertFalseText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertFalseText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertFalseText);
         . = MAX(., 0x314);
         . = DEFINED(__align8_g_skyTextureScaleConstants) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyTextureScaleConstants);
+        Source/Camera/gsky.c.o(.data.g_skyTextureScaleConstants);
         . = MAX(., 0x368);
         . = DEFINED(__align8_g_skyAssertLayerCountText) ? ALIGN(8) : .;
-        Leftover/Camera/gsky_rodata.c.o(.data.g_skyAssertLayerCountText);
+        Source/Camera/gsky.c.o(.data.g_skyAssertLayerCountText);
     }
     .debug_symbols_earlier_14CBE8.bss ADDR(.debug_symbols_earlier_14CBE8) + SIZEOF(.debug_symbols_earlier_14CBE8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Camera/gsky_rodata.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)

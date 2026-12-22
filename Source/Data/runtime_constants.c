@@ -127,8 +127,11 @@ char g_profilePaddedQuantityFormat[8] = "\0\0\0\0%3d";
 #endif
 
 #if defined(VERSION_EU_X)
-const f32 k_lensFlareFinalRadius = 48.0f;
 s32 g_matchOptionValues[] = { 24, 25, 28 };
 #elif defined(VERSION_US_REV1)
+/* These gaps duplicate literals one 4 KiB page later, from player damage and
+ * Camera_AnimateViewColorsAndLight respectively. */
+const f32 g_aimJitterDamageScaleFill[2] = { 0.25f, 256.0f };
+const f32 g_patrolCameraColorFill[3] = { 64.0f, 48.0f, 255.0f };
 s32 g_matchOptionValues[] = { 2, 3, 8 };
 #endif

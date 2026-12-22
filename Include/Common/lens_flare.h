@@ -6,7 +6,7 @@
 typedef struct FlareRadii { f32 value[7]; } FlareRadii;
 typedef struct FlareAlphas { s32 value[7]; } FlareAlphas;
 typedef struct FlareColors { s32 value[21]; } FlareColors;
-extern f32 k_lensFlareRadii[6];
-extern s32 k_lensFlareAlphas[7];
-extern s32 k_lensFlareColors[21];
+extern FlareRadii k_lensFlareRadii;
+extern FlareAlphas k_lensFlareAlphas;
+extern FlareColors k_lensFlareColors;
 #endif

@@ -903,9 +903,9 @@ extern s32 g_hudReferenceViewportWidth;
 extern Gfx *g_displayListCursor;
 extern f32 Gu_Sqrtf(f32);
 void Sky_DrawLensFlare(ClipView *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags) {
-    FlareRadii radii = *(const FlareRadii *)k_lensFlareRadii;
-    FlareAlphas alphas = *(const FlareAlphas *)k_lensFlareAlphas;
-    FlareColors colors = *(const FlareColors *)k_lensFlareColors;
+    FlareRadii radii = k_lensFlareRadii;
+    FlareAlphas alphas = k_lensFlareAlphas;
+    FlareColors colors = k_lensFlareColors;
     f32 dx, dy, distance, nx, ny;
     f32 bottom, right, left, top, edge, width, half, alpha;
     Gfx *gfx;
@@ -1008,74 +1008,75 @@ void Gsky_DrawObjectFlares(ClipView *view) {
     }
 }
 
-/* First six of the seven lens flare radii (FlareRadii in COMMON/LENS_FLARE.H); the seventh follows in its own file. */
-float k_lensFlareRadii[6] = {
-    16.0f, 16.0f, 24.0f, 32.0f, 16.0f, 32.0f,
-};
+#define FLARE_RADII { { 16.0f, 16.0f, 24.0f, 32.0f, 16.0f, 32.0f, 48.0f } }
 
-/* Lens flare tables read by Sky_DrawLensFlare (FlareAlphas / FlareColors in COMMON/LENS_FLARE.H). */
-
-
-/* seven R,G,B triples */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#if !(defined(VERSION_US_REV1))
-const float k_gskySetShakeChannelLeadDecay[1] = {
-    0.1f,
-};
-#endif
-
-#if defined(VERSION_US_REV1)
-const float k_gskySetShakeChannelLeadDecay[1] = {
-    0.1f,
-};
-#endif
-
-
-
-
-
-#if !(defined(VERSION_US_REV1))
-const float k_gskySetShakeChannelTailDecay[1] = {
-    0.1f,
-};
-#endif
-
-#if defined(VERSION_US_REV1)
-const float k_gskySetShakeChannelTailDecay[1] = {
-    0.1f,
-};
-#endif
-
-
-
-
-
-
+FlareRadii k_lensFlareRadii = FLARE_RADII;
 
 #if defined(VERSION_EU)
-const char k_linkTablesStringBytesEu[3] __attribute__((aligned(1))) = "B@\000";
+/* The earlier image places the camera and sky literals together. Its last
+ * seven floats match the active flare radii. The palette follows in ROM. */
+struct {
+    f32 viewLimits[52];
+    f32 distanceAndEmitter[7];
+    f32 skyTuning[33];
+    FlareRadii radii;
+} g_skyLayerSetupConstants = {
+    {
+        30.0f, 4.0f, 4.0f, 1.0f, 2.14748365e+09f, 2.0f,
+        2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 1.0f, 2.14748365e+09f, 1.0f,
+        2.14748365e+09f, 2.14748365e+09f, 2.0f, 2.14748365e+09f, 2.0f, 2.14748365e+09f,
+        1.0f, 2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 1.0f, 2.14748365e+09f,
+        1.0f, 2.14748365e+09f, 2.0f, 2.14748365e+09f, 2.14748365e+09f, 1.0f,
+        2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 1.0f, 2.14748365e+09f,
+        1.0f, 2.14748365e+09f, 2.14748365e+09f, 1.0f, 2.14748365e+09f, 2.14748365e+09f,
+        1.0f, 2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 1.0f,
+        2.14748365e+09f, 1.0f, 2.14748365e+09f, 2.14748365e+09f,
+    },
+    {
+        3.40282347e+38f, 0.0f, 30.0f, 0.0f, 1.0f, 15.0f,
+        1.0f,
+    },
+    {
+        1.0f, 1.0f, 0.810000002f, 9.0f, 1.0f, 1.0f,
+        0.0666666701f, 3.14159274f, 2.0f, 255.0f, 1.0f, 3.14159274f,
+        2.0f, 255.0f, 1.0f, 1.0f, 1.0f, 1.0f,
+        2.0f, 0.800000012f, 18.0f, 0.5f, 0.600000024f, 0.800000012f,
+        0.400000006f, 1.57079637f, 255.0f, 1.0f, 3.14159274f, 255.0f,
+        255.0f, 3.0f, 9.0f,
+    },
+    FLARE_RADII,
+};
+
+f32 g_skyScrollConstants[24] = {
+    4.0f, 4.0f, 1.0f, 1.0f, 0.400000006f, 1.0f,
+    -1.0f, 1.0f, -1.0f, 2.20000005f, 32.0f, 2.0f,
+    1.0f, 1.0f, 1.0f, 2.0f, 32.0f, 0.550000012f,
+    32.0f, 2.0f, 255.0f, 2.14748365e+09f, 2.14748365e+09f, 255.0f,
+};
+char g_skySourcePathString[56] = "I_OBJECT_DEVC:/Projects/DM/n64/Source/Camera/gsky.cpp";
+char g_skyAssertThisText[8] = "pThis";
+char g_skyAssertRomLayerText[16] = "pROMSkyLayer";
+char g_skyAssertLayerTextureSetText[36] = "pROMSkyLayer->m_nTextureSet != -1";
+f32 g_skyDistanceConstants[5] = {
+    1.0f, 1.0f, 5120.0f, 1.53600001f, 3.07200003f,
+};
+char g_skyAssertCameraText[8] = "pCamera";
+char g_skyAssertScrollUText[16] = "multU <= 0xFFFF";
+char g_skyAssertScrollVText[16] = "multV <= 0xFFFF";
+char g_skyAssertFalseText[8] = "FALSE";
+f32 g_skyTextureScaleConstants[21] = {
+    5120.0f, 768.0f, 0.25f, 0.75f, 0.25f, 0.25f,
+    1.0f, 0.5f, 0.5f, 16384.0f, 16384.0f, 2.14748365e+09f,
+    2.14748365e+09f, 2.14748365e+09f, 2.14748365e+09f, 2.0f, 20.4799995f, 20.4799995f,
+    2.0f, 1.0f, 1.0f,
+};
+char g_skyAssertLayerCountText[32] = "nAbove < MAX_ACTIVE_SKY_LAYERS";
 #endif
 
+#undef FLARE_RADII
 
-#if defined(VERSION_US)
-/* Seventh and last element of k_lensFlareRadii (the first six are in K_LENSFLARERADII.CPP). */
-
-#endif
+const float k_gskySetShakeChannelLeadDecay[1] = { 0.1f };
+const float k_gskySetShakeChannelTailDecay[1] = { 0.1f };
 
 /* Retained data for this translation unit. */
 
@@ -1127,6 +1128,3 @@ const float k_gskyFloatConstantsTail[3] = {
 const float k_skyPostscreenmessageDataFloatConstantWords[2] = {
     3e+01f, 3e+01f,
 };
-#if defined(VERSION_US)
-const float k_lensFlareFinalRadiusBytesUs = 48.0f;
-#endif
