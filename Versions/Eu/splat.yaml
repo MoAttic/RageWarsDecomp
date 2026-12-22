@@ -4302,14 +4302,8 @@ segments:
     exclusive_ram_id: "main"
     subsegments:
       - [0xC6D70, rodata, game_data/literals_ItemMenu_DrawEntries]
-      - [0xC6DB0, rodata, game_data/g_systembootdoneText]
-  - name: g_systembootdonetext_encoded_bytes
-    type: code
-    start: 0xC6DBF
-    vram: 0x800C61BF
-    exclusive_ram_id: "main"
-    subsegments:
-      - [0xC6DBF, data, g_systembootdonetext_encoded_bytes/k_GSystembootdonetextEncodedBytes]
+      - [0xC6DB0, data, game_data/s_systembootdoneText]
+      - [0xC6DBF, data, game_data/g_bootMarkerFill]
   - name: game_data_C6DC0
     type: code
     start: 0xC6DC0
@@ -4863,9 +4857,9 @@ segments:
       - [0xEEC3C, rodata, game_data/g_characterAndTimeFormatText]
       - [0xEEC58, rodata, game_data/literals_Results_SetTrialWeaponRow]
       - [0xEEC70, rodata, game_data/literals_CTrialCatalogue_ShowTrialOptionChildren]
-      - [0xEEC84, rodata, game_data/k_FrontendEncodedWordsBlock_eu_EEC84]
+      - [0xEEC84, rodata, game_data/g_trialCatalogueFill]
       - [0xEEC90, rodata, game_data/literals_Frontend_HandleMatchMenuMessage]
-      - [0xEECA4, rodata, game_data/k_FrontendEncodedWordsBlock5]
+      - [0xEECA4, rodata, game_data/g_matchMessageFill]
       - [0xEECB0, rodata, game_data/literals_Frontend_StoreMatchOptionWidgets]
   - name: setup_preview_start
     type: code
@@ -4920,7 +4914,7 @@ segments:
       - [0xEF170, rodata, game_data/literals_Timed_UpdateTimedScreen]
       - [0xEF184, data, game_data/k_timedSubtractInstructionWords]
       - [0xEF190, rodata, game_data/literals_Achieve_CreateResultsScreen]
-      - [0xEF194, rodata, game_data/g_resultPreviewNumberFormatEu]
+      - [0xEF194, rodata, game_data/g_resultPreviewNumberFormat]
       - [0xEF198, rodata, game_data/k_achieveUpdateplayerpreviewstatsDataTextBytes]
       - [0xEF1A0, rodata, game_data/g_resultPreviewTransformConstants]
       - [0xEF1B8, rodata, game_data/g_resultPreviewLowerCameraScale]
@@ -4931,7 +4925,7 @@ segments:
       - [0xEF1D8, rodata, game_data/k_PreviewEncodedWords]
       - [0xEF1E8, data, game_data/k_previewInstructionWords]
       - [0xEF1F0, rodata, game_data/literals_Frontend_UpdateTimedTransition]
-      - [0xEF204, data, game_data/k_FrontendEncodedWordsBlock_eu_EF204]
+      - [0xEF204, data, game_data/g_timedTransitionFill]
       - [0xEF210, rodata, game_data/g_playerResultsRodataUnitFloat]
       - [0xEF214, rodata, game_data/g_playerResultsRodataFloats]
       - [0xEF230, rodata, game_data/literals_Player_UpdateFourPlayerResults]
@@ -4966,10 +4960,10 @@ segments:
       - [0xEF5F0, rodata, game_data/k_ItemEncodedWords]
       - [0xEF5FC, data, game_data/k_itemFragment]
       - [0xEF600, rodata, game_data/g_debugVariableValueFormat]
-      - [0xEF608, rodata, game_data/g_MultiVariableRetainedHalfwords_us_DDC38]
+      - [0xEF608, data, game_data/g_debugVariableNamedFormat]
       - [0xEF610, rodata, game_data/g_debugVariableUnnamedFormat]
       - [0xEF618, rodata, game_data/literals_Multi_FormatTypedMenuVariable]
-      - [0xEF6A8, rodata, game_data/g_MenuMeasuremenutextWords_us_DDCD8]
+      - [0xEF6A8, data, game_data/g_menuTextDefaultScale]
       - [0xEF6B0, rodata, game_data/literals_Menu_MeasureMenuText]
       - [0xEF6C8, rodata, game_data/k_MenuMeasuremenutextEncodedWords]
       - [0xEF6E0, rodata, game_data/literals_Menu_DrawStyledMenuText]

@@ -4323,14 +4323,8 @@ segments:
     exclusive_ram_id: "main"
     subsegments:
       - [0xC6DB0, rodata, game_data/literals_ItemMenu_DrawEntries]
-      - [0xC6DF0, rodata, game_data/g_systembootdoneText]
-  - name: g_systembootdonetext_encoded_bytes_block1
-    type: code
-    start: 0xC6DFF
-    vram: 0x800C61FF
-    exclusive_ram_id: "main"
-    subsegments:
-      - [0xC6DFF, data, g_systembootdonetext_encoded_bytes_block1/k_gSystembootdonetextFragment]
+      - [0xC6DF0, data, game_data/s_systembootdoneText]
+      - [0xC6DFF, data, game_data/g_bootMarkerFill]
   - name: game_data_C6E00
     type: code
     start: 0xC6E00
@@ -4879,7 +4873,7 @@ segments:
       - [0xE9DFC, rodata, game_data/g_characterAndTimeFormatText]
       - [0xE9E18, rodata, game_data/literals_Results_SetTrialWeaponRow]
       - [0xE9E30, rodata, game_data/literals_CTrialCatalogue_ShowTrialOptionChildren]
-      - [0xE9E44, data, game_data/k_FrontendEncodedWordsBlock_eux_E9E44]
+      - [0xE9E44, data, game_data/g_trialCatalogueFill]
       - [0xE9E50, rodata, game_data/literals_Frontend_HandleMatchMenuMessage]
       - [0xE9E64, data, game_data/g_matchOptionValues]
       - [0xE9E70, rodata, game_data/literals_Frontend_StoreMatchOptionWidgets]
@@ -4934,7 +4928,7 @@ segments:
       - [0xEA330, rodata, game_data/literals_Timed_UpdateTimedScreen]
       - [0xEA344, data, game_data/k_TimedEncodedWords]
       - [0xEA350, rodata, game_data/literals_Achieve_CreateResultsScreen]
-      - [0xEA354, rodata, game_data/g_resultPreviewNumberFormatEuX]
+      - [0xEA354, rodata, game_data/g_resultPreviewNumberFormat]
       - [0xEA358, rodata, game_data/k_achieveUpdateplayerpreviewstatsDataTextBytes]
       - [0xEA360, rodata, game_data/g_resultPreviewTransformConstants]
       - [0xEA378, rodata, game_data/g_resultPreviewLowerCameraScale]
@@ -4945,7 +4939,7 @@ segments:
       - [0xEA398, rodata, game_data/k_PreviewEncodedWords]
       - [0xEA3A8, data, game_data/k_previewAlignMaskAndLimit]
       - [0xEA3B0, rodata, game_data/literals_Frontend_UpdateTimedTransition]
-      - [0xEA3C4, data, game_data/k_FrontendEncodedWordsBlock_eux_EA3C4]
+      - [0xEA3C4, data, game_data/g_timedTransitionFill]
       - [0xEA3D0, rodata, game_data/g_playerResultsRodataUnitFloat]
       - [0xEA3D4, rodata, game_data/g_playerResultsRodataFloats]
       - [0xEA3F0, rodata, game_data/literals_Player_UpdateFourPlayerResults]
@@ -4954,7 +4948,7 @@ segments:
       - [0xEA450, rodata, game_data/literals_Equip_ApplySelectedPlayerLoadouts]
       - [0xEA464, data, game_data/k_menuImageFragment]
       - [0xEA470, rodata, game_data/literals_Frontend_DrawMenuImage]
-      - [0xEA48C, data, game_data/k_FrontendEncodedWordsBlock15]
+      - [0xEA48C, data, game_data/g_menuImageFill]
       - [0xEA490, rodata, game_data/literals_Level_GetScreenEventTable]
       - [0xEA514, data, game_data/g_encodedCheatTextAndHeaderEuX]
       - [0xEA5C8, rodata, game_data/literals_Encoded_UpdateLevelSelectionAvailability]
@@ -4979,10 +4973,10 @@ segments:
       - [0xEA7B0, rodata, game_data/k_ItemEncodedWords]
       - [0xEA7BC, data, game_data/k_itemFragment]
       - [0xEA7C0, rodata, game_data/g_debugVariableValueFormat]
-      - [0xEA7C8, rodata, game_data/g_MultiVariableRetainedHalfwords_us_DDC38]
+      - [0xEA7C8, data, game_data/g_debugVariableNamedFormat]
       - [0xEA7D0, rodata, game_data/g_debugVariableUnnamedFormat]
       - [0xEA7D8, rodata, game_data/literals_Multi_FormatTypedMenuVariable]
-      - [0xEA868, rodata, game_data/g_MenuMeasuremenutextWords_us_DDCD8]
+      - [0xEA868, data, game_data/g_menuTextDefaultScale]
       - [0xEA870, rodata, game_data/literals_Menu_MeasureMenuText]
       - [0xEA888, rodata, game_data/k_MenuMeasuremenutextEncodedWords]
       - [0xEA8A0, rodata, game_data/literals_Menu_DrawStyledMenuText]

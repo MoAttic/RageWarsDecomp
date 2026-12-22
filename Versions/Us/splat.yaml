@@ -4324,7 +4324,7 @@ segments:
     vram: 0x800C5E00
     subsegments:
       - [0xC6A00, rodata, game_data/literals_ItemMenu_DrawEntries]
-      - [0xC6A40, rodata, game_data/g_systembootdoneText]
+      - [0xC6A40, data, game_data/s_systembootdoneText]
       - [0xC6A50, rodata, game_data/literals_OnScreen_DrawStatusBar]
       - [0xC6A78, rodata, game_data/literals_OnScreen_UpdateMoverScript]
       - [0xC6AE0, rodata, game_data/g_onscreenDefaultTextScale]
@@ -5123,7 +5123,7 @@ segments:
     vram: 0x800DC6C0
     subsegments:
       - [0xDD2C0, rodata, game_data/literals_Frontend_HandleMatchMenuMessage]
-      - [0xDD2D4, data, game_data/k_FrontendEncodedWordsBlock1]
+      - [0xDD2D4, data, game_data/g_matchMessageFill]
       - [0xDD2E0, rodata, game_data/literals_Frontend_StoreMatchOptionWidgets]
   - name: setup_preview_start
     type: code
@@ -5174,8 +5174,9 @@ segments:
       - [0xDD788, rodata, game_data/literals_PAKInterface_BeginScreenExit]
       - [0xDD79C, data, game_data/k_PakinterfaceBeginscreenexitData]
       - [0xDD7A0, rodata, game_data/literals_Timed_UpdateTimedScreen]
-      - [0xDD7B4, data, game_data/g_FrontendUpdatetimedscreenEncodedWords]
-      - [0xDD7C4, rodata, game_data/g_resultPreviewNumberFormatUs]
+      - [0xDD7B4, data, game_data/g_resultTimePrefix]
+      - [0xDD7C0, data, game_data/g_resultTimeToSeconds]
+      - [0xDD7C4, rodata, game_data/g_resultPreviewNumberFormat]
       - [0xDD7C8, rodata, game_data/k_achieveUpdateplayerpreviewstatsDataTextBytes]
       - [0xDD7D0, rodata, game_data/g_resultPreviewTransformConstants]
       - [0xDD7E8, rodata, game_data/g_resultPreviewLowerCameraScale]
@@ -5221,10 +5222,10 @@ segments:
       - [0xDDC28, rodata, game_data/g_playerItemDisabledAlphaScale]
       - [0xDDC2C, rodata, game_data/k_initialStaleTagAfter]
       - [0xDDC30, rodata, game_data/g_debugVariableValueFormat]
-      - [0xDDC38, rodata, game_data/g_MultiVariableRetainedHalfwords_us_DDC38]
+      - [0xDDC38, data, game_data/g_debugVariableNamedFormat]
       - [0xDDC40, rodata, game_data/g_debugVariableUnnamedFormat]
       - [0xDDC48, rodata, game_data/literals_Multi_FormatTypedMenuVariable]
-      - [0xDDCD8, rodata, game_data/g_MenuMeasuremenutextWords_us_DDCD8]
+      - [0xDDCD8, data, game_data/g_menuTextDefaultScale]
       - [0xDDCE0, rodata, game_data/literals_Menu_MeasureMenuText]
       - [0xDDCF8, rodata, game_data/k_MenuMeasuremenutextEncodedWords]
       - [0xDDD10, rodata, game_data/literals_Menu_DrawStyledMenuText]
