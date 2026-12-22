@@ -90452,11 +90452,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144D48 0x00456D48 (INFO) : AT(0x144D48) SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fd48.c.o(.data);
+        Source/Engine/controller_literals.c.o(.rodata.g_rumbleScale .rdata.g_rumbleScale);
     }
     .debug_symbols_and_assets_earlier_144D48.bss ADDR(.debug_symbols_and_assets_earlier_144D48) + SIZEOF(.debug_symbols_and_assets_earlier_144D48) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fd48.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90468,22 +90468,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144D50 0x00456D50 (INFO) : AT(0x144D50) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_rumbleFloats_eu_14FD50) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleFloats_eu_14FD50);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_rumbleDoubles_eu_14FD58) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleDoubles_eu_14FD58);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_rumbleFloats_eu_14FD60) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleFloats_eu_14FD60);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_rumbleStrPathRumbleCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleStrPathRumbleCpp);
+        Source/Engine/controller_literals.c.o(.rodata.g_rumbleLiterals .rdata.g_rumbleLiterals);
     }
     .debug_symbols_and_assets_earlier_144D50.bss ADDR(.debug_symbols_and_assets_earlier_144D50) + SIZEOF(.debug_symbols_and_assets_earlier_144D50) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90495,19 +90484,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_144DA8 0x00456DA8 (INFO) : AT(0x144DA8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_rumbleStrIObjectcsceneConstructmapObjectIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrIObjectcsceneConstructmapObjectIndex);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_rumbleStrCsceneConstructmapSimpModelsIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrCsceneConstructmapSimpModelsIndex);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_rumbleStrCsceneConstructmapSimpleModel) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrCsceneConstructmapSimpleModel);
+        Source/Engine/controller_literals.c.o(.rodata.g_sceneConstructionMessages .rdata.g_sceneConstructionMessages);
     }
     .debug_symbols_and_assets_earlier_144DA8.bss ADDR(.debug_symbols_and_assets_earlier_144DA8) + SIZEOF(.debug_symbols_and_assets_earlier_144DA8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -94572,64 +94553,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D094 0x00454094 (INFO) : AT(0x14D094) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_contpadStrEctDeviceAcProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Contpad/contpad_eu_14d094.c.o(.data.g_contpadStrEctDeviceAcProjectsDmN);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_contpadStrPcontstate) ? ALIGN(8) : .;
-        Leftover/Engine/Contpad/contpad_eu_14d094.c.o(.data.g_contpadStrPcontstate);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_contpadStrPplayer) ? ALIGN(8) : .;
-        Leftover/Engine/Contpad/contpad_eu_14d094.c.o(.data.g_contpadStrPplayer);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_contpadStrPoptions) ? ALIGN(8) : .;
-        Leftover/Engine/Contpad/contpad_eu_14d094.c.o(.data.g_contpadStrPoptions);
+        Source/Engine/controller_literals.c.o(.rodata.g_controllerPadChecks .rdata.g_controllerPadChecks);
     }
     .debug_symbols_earlier_14D094.bss ADDR(.debug_symbols_earlier_14D094) + SIZEOF(.debug_symbols_earlier_14D094) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Contpad/contpad_eu_14d094.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14D0F0 0x004540F0 (INFO) : AT(0x14D0F0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_controlFloats_eu_14D0F0) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlFloats_eu_14D0F0);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_controlStrEctDeviceAcProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrEctDeviceAcProjectsDmN);
-        . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_controlStrThreadholdinglockOsgetthreadidNull) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrThreadholdinglockOsgetthreadidNull);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_controlStrThreadholdinglock1) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrThreadholdinglock1);
-        . = MAX(., 0x104);
-        . = DEFINED(__align8_g_controlStrThreadholdinglockOsgetthreadidNull2) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrThreadholdinglockOsgetthreadidNull2);
-        . = MAX(., 0x130);
-        . = DEFINED(__align8_g_controlStrStatus0) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrStatus0);
-        . = MAX(., 0x13C);
-        . = DEFINED(__align8_g_controlStrMqEmptyContlockq) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrMqEmptyContlockq);
-        . = MAX(., 0x154);
-        . = DEFINED(__align8_g_controlFloats_eu_14D244) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlFloats_eu_14D244);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_controlStrDwordNnumberMaxcontrollers) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrDwordNnumberMaxcontrollers);
-        . = MAX(., 0x188);
-        . = DEFINED(__align8_g_controlFloats_eu_14D278) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlFloats_eu_14D278);
-        . = MAX(., 0x1C0);
-        . = DEFINED(__align8_g_controlStrNcontroller0NcontrollerMaxcontrollers) ? ALIGN(8) : .;
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.data.g_controlStrNcontroller0NcontrollerMaxcontrollers);
+        Source/Engine/controller_literals.c.o(.rodata.g_controllerLockChecks .rdata.g_controllerLockChecks);
     }
     .debug_symbols_earlier_14D0F0.bss ADDR(.debug_symbols_earlier_14D0F0) + SIZEOF(.debug_symbols_earlier_14D0F0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Control/control_eu_14d0f0.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -97682,32 +97620,21 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FD4C 0x00456D4C (INFO) : AT(0x14FD4C) SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/stringpartunch_eu_14fd4c.c.o(.data);
+        Source/Engine/controller_literals.c.o(.rodata.g_rumbleSymbolFragment .rdata.g_rumbleSymbolFragment);
     }
     .debug_symbols_earlier_14FD4C.bss ADDR(.debug_symbols_earlier_14FD4C) + SIZEOF(.debug_symbols_earlier_14FD4C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/stringpartunch_eu_14fd4c.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FD50 0x00456D50 (INFO) : AT(0x14FD50) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_rumbleFloats_eu_14FD50) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleFloats_eu_14FD50);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_rumbleDoubles_eu_14FD58) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleDoubles_eu_14FD58);
-        . = MAX(., 0x10);
-        . = DEFINED(__align8_g_rumbleFloats_eu_14FD60) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleFloats_eu_14FD60);
-        . = MAX(., 0x24);
-        . = DEFINED(__align8_g_rumbleStrPathRumbleCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.data.g_rumbleStrPathRumbleCpp);
+        Source/Engine/controller_literals.c.o(.rodata.g_rumbleLiterals .rdata.g_rumbleLiterals);
     }
     .debug_symbols_earlier_14FD50.bss ADDR(.debug_symbols_earlier_14FD50) + SIZEOF(.debug_symbols_earlier_14FD50) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fd50.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -97725,19 +97652,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14FDA8 0x00456DA8 (INFO) : AT(0x14FDA8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_rumbleStrIObjectcsceneConstructmapObjectIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrIObjectcsceneConstructmapObjectIndex);
-        . = MAX(., 0x2C);
-        . = DEFINED(__align8_g_rumbleStrCsceneConstructmapSimpModelsIndex) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrCsceneConstructmapSimpModelsIndex);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_rumbleStrCsceneConstructmapSimpleModel) ? ALIGN(8) : .;
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.data.g_rumbleStrCsceneConstructmapSimpleModel);
+        Source/Engine/controller_literals.c.o(.rodata.g_sceneConstructionMessages .rdata.g_sceneConstructionMessages);
     }
     .debug_symbols_earlier_14FDA8.bss ADDR(.debug_symbols_earlier_14FDA8) + SIZEOF(.debug_symbols_earlier_14FDA8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Rumble/rumble_eu_14fda8.c.o(.bss .sbss COMMON);
+        Source/Engine/controller_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
