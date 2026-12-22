@@ -36,6 +36,11 @@ EngineStdioCarriageReturn g_stdioLineEnding = {
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1) || defined(VERSION_US)
 
+/**
+ * Formats a variable argument list into the shared scratch buffer and records its length.
+ * @param fmt0 format string.
+ * @return the scratch buffer.
+ */
 u8 *XStdio_FormatScratchBuffer(u8 *fmt0, ...) {
     va_list args;
     va_start(args, fmt0);
@@ -47,6 +52,11 @@ u8 *XStdio_FormatScratchBuffer(u8 *fmt0, ...) {
 
 #if defined(VERSION_DE) || defined(VERSION_EU)
 
+/**
+ * Formats a variable argument list into the shared scratch buffer and records its length.
+ * @param format format string.
+ * @return the scratch buffer.
+ */
 int *XStdio_FormatGermanScratchBuffer(int format, ...) {
     va_list args;
     va_start(args, format);
@@ -56,6 +66,11 @@ int *XStdio_FormatGermanScratchBuffer(int format, ...) {
 }
 #endif
 
+/**
+ * Formats a variable argument list into the scratch buffer and passes it to the text output callback.
+ * @param fmt0 format string.
+ * @return the formatted length.
+ */
 s32 XStdio_PrintText(s32 fmt0, ...) {
     char *args;
 
@@ -67,6 +82,13 @@ s32 XStdio_PrintText(s32 fmt0, ...) {
     return g_stdioFormattedLength;
 }
 
+/**
+ * Formats a variable argument list into the scratch buffer and passes it to the argument write callback with the stream and context.
+ * @param stream stream passed to the callback.
+ * @param writeContext context passed to the callback.
+ * @param fmt0 format string.
+ * @return the formatted length.
+ */
 s32 XStdio_PrintTextWithArguments(s32 stream, s32 writeContext, s32 fmt0, ...) {
     char *args;
 
@@ -76,10 +98,19 @@ s32 XStdio_PrintTextWithArguments(s32 stream, s32 writeContext, s32 fmt0, ...) {
     return g_stdioFormattedLength;
 }
 
+/**
+ * Gives the address of the stream open counter.
+ * @return the counter address.
+ */
 inline static s32 *guard_address(void) {
     return &g_stdioResourceOpenCount;
 }
 
+/**
+ * Increments a counter and gives its previous value.
+ * @param counter counter to increment.
+ * @return the value before the increment.
+ */
 inline static s32 increment_guard(s32 *counter) {
     s32 current = *counter;
     s32 previous = current;
@@ -88,18 +119,36 @@ inline static s32 increment_guard(s32 *counter) {
     return previous;
 }
 
+/**
+ * Reads a word of the resource stream state.
+ * @param word word to read.
+ * @return the value.
+ */
 static inline s32 read_resource_word(s32 *word) {
     return *word;
 }
 
+/**
+ * Writes a word of the resource stream state.
+ * @param word word to write.
+ * @param value value to store.
+ */
 static inline void write_resource_word(s32 *word, s32 value) {
     *word = value;
 }
 
+/**
+ * Stores a buffer pointer in the resource stream state.
+ * @param buffer location that receives the pointer.
+ * @param allocation buffer to store.
+ */
 static inline void write_resource_buffer(u8 **buffer, void *allocation) {
     *buffer = allocation;
 }
 
+/**
+ * Clears the data pointer, opened flag and ready flag of the resource stream.
+ */
 static inline void clear_resource_state(void) {
     g_stdioResourceStream.data = 0;
     g_stdioResourceStream.opened = 0;
@@ -107,7 +156,12 @@ static inline void clear_resource_state(void) {
 }
 
 
-/** Pass the variadic tail address to the formatter and retain its result. */
+/**
+ * Formats a variable argument list into a caller buffer and records the length.
+ * @param goal buffer that receives the text.
+ * @param fmt0 format string.
+ * @return the formatted length.
+ */
 s32 XStdio_FormatBuffer(void *goal, s32 fmt0, ...) {
     s32 result;
     char *args;
@@ -118,6 +172,12 @@ s32 XStdio_FormatBuffer(void *goal, s32 fmt0, ...) {
     return result;
 }
 
+/**
+ * Formats a variable argument list and writes it to a stream, inserting a carriage return before each newline.
+ * @param stream stream to write to.
+ * @param format format string.
+ * @return the number of characters written.
+ */
 s32 XStdio_PrintStream(void *stream, const char *format, ...) {
     unsigned char *run;
     unsigned char *p;
@@ -148,6 +208,9 @@ s32 XStdio_PrintStream(void *stream, const char *format, ...) {
     return total;
 }
 
+/**
+ * On the first call, loads the resource stream from the cartridge and installs the memory stream callbacks.
+ */
 void XStdio_InitializeStreams(void) {
     void *resourceBuffer;
     s32 one;
@@ -174,6 +237,9 @@ void XStdio_InitializeStreams(void) {
     XStdio_SetStreamCallbacks((ResourceOpenCallback)&g_stdioResourceOpenRomEntry, (intptr_t) &g_stdioResourceCloseRomEntry, (ResourceReadCallback)&g_stdioResourceReadRomEntry, (intptr_t) &g_stdioResourceWriteRomEntry, (ResourceSeekCallback)&g_stdioResourceSeekRomEntry, (intptr_t) &g_stdioResourceTellRomEntry, (intptr_t) &g_stdioResourceEndRomEntry);
 }
 
+/**
+ * Releases one open count and frees and clears the resource stream.
+ */
 void XStdio_ShutdownStreams(void) {
     g_stdioResourceOpenCount--;
     if (g_stdioResourceStream.data != 0) {
@@ -182,15 +248,32 @@ void XStdio_ShutdownStreams(void) {
     clear_resource_state();
 }
 
-/* Forward both open arguments and return the callback's stream handle. */
+/**
+ * Opens a stream through the open callback.
+ * @param name stream name.
+ * @param mode open mode.
+ * @return the stream handle.
+ */
 s32 XStdio_OpenStream(const void *name, const void *mode) {
     return g_stdioOpenCallback(name, mode);
 }
 
+/**
+ * Closes a stream through the close callback.
+ * @param handle stream handle.
+ */
 void XStdio_CloseStream(s32 handle) {
     g_stdioCloseCallback(handle);
 }
 
+/**
+ * Reads count elements of a given size through the read callback.
+ * @param destination buffer that receives the data.
+ * @param elementSize size of one element.
+ * @param count number of elements.
+ * @param handle stream handle.
+ * @return the number of elements read, or 0 when nothing is requested.
+ */
 s32 XStdio_ReadStream(void *destination, s32 elementSize, s32 count, s32 handle) {
     s32 totalBytes;
     s32 result;
@@ -205,29 +288,56 @@ s32 XStdio_ReadStream(void *destination, s32 elementSize, s32 count, s32 handle)
 
 /* Allocates the resource once and marks its five-word state ready. */
 
-/** Return the constant false result used by callers. */
+/**
+ * Write placeholder that writes nothing.
+ * @param data unused data.
+ * @param size unused element size.
+ * @param count unused element count.
+ * @param stream unused stream.
+ * @return always zero.
+ */
 s32 XStdio_WriteStreamNoop(const unsigned char *data, s32 size, s32 count, void *stream) {
     return 0;
 }
 
-/** Return the zero status used by callers. */
+/**
+ * Read placeholder that reports nothing.
+ * @return always zero.
+ */
 int XStdio_ReadUnavailable(void) {
     return 0;
 }
 
-/* Forward every seek argument and return the configured callback status. */
+/**
+ * Seeks a stream through the seek callback.
+ * @param handle stream handle.
+ * @param offset seek offset.
+ * @param origin seek origin.
+ * @return the callback's status.
+ */
 s32 XStdio_SeekStream(s32 handle, s32 offset, s32 origin) {
     return g_stdioSeekCallback(handle, offset, origin);
 }
 
+/**
+ * Queries the stream position through the tell callback.
+ */
 void XStdio_QueryStreamPosition(void) {
     g_stdioTellCallback();
 }
 
+/**
+ * Queries the stream end through the end callback.
+ */
 void XStdio_QueryStreamEnd(void) {
     g_stdioEndCallback();
 }
 
+/**
+ * Reads one byte from a stream.
+ * @param stream stream handle.
+ * @return the byte, or -1 when nothing was read.
+ */
 s32 XStdio_ReadCharacter(s32 stream) {
     u8 readByte;
     s32 result;
@@ -240,15 +350,35 @@ s32 XStdio_ReadCharacter(s32 stream) {
     return result;
 }
 
+/**
+ * Write placeholder that reports nothing.
+ * @return always zero.
+ */
 int XStdio_WriteUnavailable(void) {
     return 0;
 }
 
+/**
+ * Formats an argument list into the shared scratch buffer and records its length.
+ * @param fmt0 format string.
+ * @param argumentList argument list address.
+ * @return the scratch buffer.
+ */
 s32 *XStdio_FormatScratchArgumentList(s32 fmt0, s32 argumentList) {
     g_stdioFormattedLength = Gfx_FormatArgumentList(g_stdioFormatBuffer, fmt0, argumentList);
     return g_stdioFormatBuffer;
 }
 
+/**
+ * Installs the open, close, read, write, seek, tell and end callbacks.
+ * @param openCallback open callback.
+ * @param closeCallback close callback.
+ * @param readCallback read callback.
+ * @param writeCallback write callback.
+ * @param seekCallback seek callback.
+ * @param tellCallback tell callback.
+ * @param endCallback end callback.
+ */
 void XStdio_SetStreamCallbacks(ResourceOpenCallback openCallback, s32 closeCallback, ResourceReadCallback readCallback, s32 writeCallback, ResourceSeekCallback seekCallback, FuncPtr tellCallback, FuncPtr endCallback) {
     g_stdioOpenCallback = openCallback;
     g_stdioCloseCallback = (ResourceCloseCallback)closeCallback;
@@ -259,6 +389,9 @@ void XStdio_SetStreamCallbacks(ResourceOpenCallback openCallback, s32 closeCallb
     g_stdioEndCallback = endCallback;
 }
 
+/**
+ * Loads the resource stream from the cartridge into memory when it is not ready, by version size.
+ */
 void XStdio_LoadMemoryStream(void) {
     void *buffer;
     MemoryStreamBuffer *stream;
@@ -281,6 +414,9 @@ void XStdio_LoadMemoryStream(void) {
     }
 }
 
+/**
+ * Frees the resource stream data and clears its opened and ready flags.
+ */
 void XStdio_FreeMemoryStream(void) {
     if (g_stdioResourceStream.data != 0) {
         Cache_FreeMemory(g_stdioResourceStream.data);
@@ -290,7 +426,12 @@ void XStdio_FreeMemoryStream(void) {
     g_stdioResourceStream.ready = 0;
 }
 
-/* Reset the memory stream and return its single valid handle. */
+/**
+ * Resets the memory stream cursor and marks it opened.
+ * @param name unused stream name.
+ * @param mode open mode string.
+ * @return always 1, the only valid handle.
+ */
 s32 XStdio_OpenMemoryStream(const void *name, const void *mode) {
     const u8 *modeCursor = mode;
     while (*modeCursor != 0) {
@@ -308,6 +449,13 @@ void XStdio_CloseMemoryStream(void) {
     g_stdioResourceStream.opened = 0;
 }
 
+/**
+ * Copies bytes from the memory stream at its cursor and advances the cursor.
+ * @param handle unused stream handle.
+ * @param destination buffer that receives the data.
+ * @param bytes number of bytes to copy.
+ * @return always 1.
+ */
 s32 XStdio_ReadMemoryStream(s32 handle, void *destination, s32 bytes) {
     MemoryStreamBuffer *stream = &g_stdioResourceStream;
     XPlus_CopyBytes(destination, stream->data + stream->cursor, bytes);
@@ -315,11 +463,21 @@ s32 XStdio_ReadMemoryStream(s32 handle, void *destination, s32 bytes) {
     return 1;
 }
 
-/** Return the false result used by callers. */
+/**
+ * Write placeholder for the memory stream.
+ * @return always zero.
+ */
 int XStdio_WriteMemoryStreamNoop(void) {
     return 0;
 }
 
+/**
+ * Moves the memory stream cursor by an offset, from the start when the origin is 0.
+ * @param handle unused stream handle.
+ * @param offset seek offset.
+ * @param origin seek origin, 0 resets the cursor first.
+ * @return always zero.
+ */
 s32 XStdio_SeekMemoryStream(s32 handle, s32 offset, s32 origin) {
 
     if (origin == 0) {
@@ -329,16 +487,27 @@ s32 XStdio_SeekMemoryStream(s32 handle, s32 offset, s32 origin) {
     return 0;
 }
 
-/** Return the first global state word. */
+/**
+ * Returns the memory stream cursor.
+ * @return the cursor.
+ */
 unsigned int XStdio_TellMemoryStream(void) {
     return g_stdioResourceStream.cursor;
 }
 
+/**
+ * Tells whether the memory stream cursor has reached its size.
+ * @return nonzero at the end.
+ */
 int XStdio_IsMemoryStreamAtEnd(void) {
     return g_stdioResourceStream.cursor == g_stdioResourceStream.size;
 }
 
-/** Store two values in the paired global words. */
+/**
+ * Stores the scratch text output callback and the argument write callback.
+ * @param first scratch text callback.
+ * @param second argument write callback.
+ */
 void XStdio_SetTextOutputCallbacks(int first, int second) {
     g_stdioScratchCallback = first;
     g_stdioArgumentWriteCallback = second;
