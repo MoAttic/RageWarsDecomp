@@ -128,26 +128,6 @@ const float k_NavQuarterWords[1] = {
     0.25f,
 };
 
-#if defined(VERSION_DE)
-/* DE-only constant block after k_NavQuarterWords; nothing reads these words, so their types follow the values. */
-const float g_teamWheelTuningFloats[3] = {
-    0.09f, 0.05f, 0.5f,
-};
-
-/* stale word completing the 16-byte literal group (0x000C0000 here, 0x2E656F73 in the US image); read by nothing */
-const u32 g_teamWheelTuningStaleWord = 0x000C0000;
-
-/* eight (id, 0) halfword pairs */
-const u16 g_teamWheelSlotOrder[8][2] = {
-    { 1, 0 }, { 5, 0 }, { 4, 0 }, { 12, 0 }, { 8, 0 }, { 10, 0 }, { 2, 0 }, { 3, 0 },
-};
-
-/* the last word is g_teamWheelScalePoolPrefix; g_teamWheelInitialSlotScale (0.25f) follows */
-const float g_teamWheelScaleLiterals[3] = {
-    30.0f, 48.0f, 130.0f,
-};
-#endif
-
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 /* behavior kind (0-8) per actor type, two weapon gears each: indexed [selectedAction * 2 + gear - 1] and switched on by Portal_DispatchActorBehavior */
 s32 g_actorBehaviorDispatchModes[40] = {
@@ -230,14 +210,5 @@ Ovldat2ConstantWordsLayout k_playerNavDirectionAndHandlerTable = {
     { { 0x002125F0 }, { 0x00212088 }, { 0 }, { 0 } },
     1.0f,
     { 5, 0, -1, 0, 0, 0, 0, 0, 0, 0 }
-};
-#endif
-
-#if defined(VERSION_US)
-/* Movement tuning shared with the decode block: scales, nine state masks, then limits. */
-const DecodeEncodedWordsBlock1Layout k_ResourcesData = {
-    { 0.09f, 0.05f, 0.5f },
-    { 0x2E656F73, 0x00010000, 0x00050000, 0x00040000, 0x000C0000, 0x00080000, 0x000A0000, 0x00020000, 0x00030000 },
-    { 30.0f, 48.0f, 130.0f },
 };
 #endif

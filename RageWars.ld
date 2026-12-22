@@ -59161,10 +59161,16 @@ SECTIONS
         . = DEFINED(__align8_k_NavQuarterWords) ? ALIGN(8) : .;
         Source/Ai/Nav/scaled.c.o(.rodata.k_NavQuarterWords .rdata.k_NavQuarterWords);
         . = MAX(., 0x950);
-        . = DEFINED(__align8_k_ResourcesData) ? ALIGN(8) : .;
-        Source/Ai/Nav/scaled.c.o(.rodata.k_ResourcesData .rdata.k_ResourcesData);
-        . = MAX(., 0x98C);
-        Source/Data/Frontend/D/constants.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_teamWheelTuningFloats) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
+        . = DEFINED(__align8_g_teamWheelTuningStaleWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
+        . = DEFINED(__align8_g_teamWheelSlotOrder) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
+        . = DEFINED(__align8_g_teamWheelScaleLiterals) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
+        . = DEFINED(__align8_g_teamWheelInitialSlotScale) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.data.g_teamWheelInitialSlotScale);
     }
     .game_data_C9310.bss (NOLOAD) :
     {
@@ -60199,18 +60205,15 @@ SECTIONS
         Source/Ai/Nav/scaled.c.o(.rodata.k_NavQuarterWords .rdata.k_NavQuarterWords);
         . = MAX(., 0x960);
         . = DEFINED(__align8_g_teamWheelTuningFloats) ? ALIGN(8) : .;
-        Source/Ai/Nav/scaled.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
-        . = MAX(., 0x96C);
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
         . = DEFINED(__align8_g_teamWheelTuningStaleWord) ? ALIGN(8) : .;
-        Source/Ai/Nav/scaled.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
-        . = MAX(., 0x970);
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
         . = DEFINED(__align8_g_teamWheelSlotOrder) ? ALIGN(8) : .;
-        Source/Ai/Nav/scaled.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
-        . = MAX(., 0x990);
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
         . = DEFINED(__align8_g_teamWheelScaleLiterals) ? ALIGN(8) : .;
-        Source/Ai/Nav/scaled.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
-        . = MAX(., 0x99C);
-        Source/Data/Frontend/D/constants.c.o(.rodata .rdata);
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
+        . = DEFINED(__align8_g_teamWheelInitialSlotScale) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.data.g_teamWheelInitialSlotScale);
     }
     .game_data_C93E0.bss (NOLOAD) :
     {
@@ -60220,13 +60223,12 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_US)
-    .teamSelectionText 0x800C90A0 : AT(0xC9CA0) SUBALIGN(1)
+    .team_wheel_tail 0x800C90A0 : AT(0xC9CA0) SUBALIGN(1)
     {
-        Source/Data/Frontend/D/team_selection_text.c.o(.rodata .rdata);
-    }
-    .teamSelectionText.bss (NOLOAD) :
-    {
-        Source/Data/Frontend/D/team_selection_text.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamWheelTrailingFractions) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingFractions .rdata.g_teamWheelTrailingFractions);
+        . = DEFINED(__align8_g_teamWheelTrailingWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingWord .rdata.g_teamWheelTrailingWord);
     }
 #endif
 #if defined(VERSION_US)
@@ -61031,13 +61033,12 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_DE)
-    .scene_effect_tuning_de 0x800C9180 : AT(0xC9D80) SUBALIGN(1)
+    .team_wheel_tail 0x800C9180 : AT(0xC9D80) SUBALIGN(1)
     {
-        Source/Data/Frontend/B/scene_effect_tuning_de.c.o(.data);
-    }
-    .scene_effect_tuning_de.bss (NOLOAD) :
-    {
-        Source/Data/Frontend/B/scene_effect_tuning_de.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamWheelTrailingFractions) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingFractions .rdata.g_teamWheelTrailingFractions);
+        . = DEFINED(__align8_g_teamWheelTrailingWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingWord .rdata.g_teamWheelTrailingWord);
     }
 #endif
 #if defined(VERSION_DE)
@@ -63138,22 +63139,27 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_EU)
-    .decode_data_block1 0x800C9D30 : AT(0xCA930) SUBALIGN(1)
+    .team_wheel_order 0x800C9D30 : AT(0xCA930) SUBALIGN(1)
     {
-        Leftover/Data/Ai/decode_data_block1.c.o(.data);
-    }
-    .decode_data_block1.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/decode_data_block1.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamWheelTuningFloats) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
+        . = DEFINED(__align8_g_teamWheelTuningStaleWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
+        . = DEFINED(__align8_g_teamWheelSlotOrder) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
+        . = DEFINED(__align8_g_teamWheelScaleLiterals) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
     }
 #endif
 #if defined(VERSION_EU)
     .game_data_CA96C 0x800C9D6C : AT(0xCA96C) SUBALIGN(1)
     {
-        Source/Data/Frontend/D/constants.c.o(.rodata .rdata);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_sceneEffectTuningEu) ? ALIGN(8) : .;
-        Source/Ai/cteamselect.c.o(.data.g_sceneEffectTuningEu);
+        . = DEFINED(__align8_g_teamWheelInitialSlotScale) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.data.g_teamWheelInitialSlotScale);
+        . = DEFINED(__align8_g_teamWheelTrailingFractions) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingFractions .rdata.g_teamWheelTrailingFractions);
+        . = DEFINED(__align8_g_teamWheelTrailingWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingWord .rdata.g_teamWheelTrailingWord);
         . = MAX(., 0x14);
         . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
@@ -63339,16 +63345,22 @@ SECTIONS
         . = MAX(., 0x95C);
         Source/Ai/Nav/scaled.c.o(.rodata .rdata);
         . = MAX(., 0x960);
-        Sdk/Libultra/K_LIBULTRAENCODEDWORDS.c.o(.data);
-        . = MAX(., 0x99C);
-        Source/Data/Frontend/D/constants.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_teamWheelTuningFloats) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
+        . = DEFINED(__align8_g_teamWheelTuningStaleWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
+        . = DEFINED(__align8_g_teamWheelSlotOrder) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
+        . = DEFINED(__align8_g_teamWheelScaleLiterals) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
+        . = DEFINED(__align8_g_teamWheelInitialSlotScale) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.data.g_teamWheelInitialSlotScale);
     }
     .game_data_CA9A0.bss (NOLOAD) :
     {
         Source/Ai/Nav/player.c.o(.bss .sbss COMMON);
         Sdk/Libultra/nav.c.o(.bss .sbss COMMON);
         Source/Ai/Nav/scaled.c.o(.bss .sbss COMMON);
-        Sdk/Libultra/K_LIBULTRAENCODEDWORDS.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/D/constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -63572,13 +63584,12 @@ SECTIONS
     }
 #endif
 #if defined(VERSION_EU_X)
-    .scene_loadlevelresources_data_block1 0x800CA740 : AT(0xCB340) SUBALIGN(1)
+    .team_wheel_tail 0x800CA740 : AT(0xCB340) SUBALIGN(1)
     {
-        Leftover/Data/Ai/scene_loadlevelresources_data_block1.c.o(.data);
-    }
-    .scene_loadlevelresources_data_block1.bss (NOLOAD) :
-    {
-        Leftover/Data/Ai/scene_loadlevelresources_data_block1.c.o(.bss .sbss COMMON);
+        . = DEFINED(__align8_g_teamWheelTrailingFractions) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingFractions .rdata.g_teamWheelTrailingFractions);
+        . = DEFINED(__align8_g_teamWheelTrailingWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingWord .rdata.g_teamWheelTrailingWord);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -65411,14 +65422,20 @@ SECTIONS
         . = DEFINED(__align8_k_NavQuarterWords) ? ALIGN(8) : .;
         Source/Ai/Nav/scaled.c.o(.rodata.k_NavQuarterWords .rdata.k_NavQuarterWords);
         . = MAX(., 0xEAC);
-        . = DEFINED(__align8_g_playerMovementTuningAndLookupUsRevision) ? ALIGN(8) : .;
-        Source/Data/Frontend/D/constants.c.o(.data.g_playerMovementTuningAndLookupUsRevision);
-        . = MAX(., 0xEE8);
-        . = DEFINED(__align8_g_roundResetQuarterScaleConstant) ? ALIGN(8) : .;
-        Source/Data/Frontend/D/constants.c.o(.rodata.g_roundResetQuarterScaleConstant .rdata.g_roundResetQuarterScaleConstant);
-        . = MAX(., 0xEEC);
-        . = DEFINED(__align8_g_playerMovementScaleConstantsUsRevision) ? ALIGN(8) : .;
-        Source/Data/Frontend/D/constants.c.o(.data.g_playerMovementScaleConstantsUsRevision);
+        . = DEFINED(__align8_g_teamWheelTuningFloats) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningFloats .rdata.g_teamWheelTuningFloats);
+        . = DEFINED(__align8_g_teamWheelTuningStaleWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTuningStaleWord .rdata.g_teamWheelTuningStaleWord);
+        . = DEFINED(__align8_g_teamWheelSlotOrder) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelSlotOrder .rdata.g_teamWheelSlotOrder);
+        . = DEFINED(__align8_g_teamWheelScaleLiterals) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelScaleLiterals .rdata.g_teamWheelScaleLiterals);
+        . = DEFINED(__align8_g_teamWheelInitialSlotScale) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.data.g_teamWheelInitialSlotScale);
+        . = DEFINED(__align8_g_teamWheelTrailingFractions) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingFractions .rdata.g_teamWheelTrailingFractions);
+        . = DEFINED(__align8_g_teamWheelTrailingWord) ? ALIGN(8) : .;
+        Source/Ai/cteamselect.c.o(.rodata.g_teamWheelTrailingWord .rdata.g_teamWheelTrailingWord);
         . = MAX(., 0xEFC);
         . = DEFINED(__align8_g_playerReserveBounds_de) ? ALIGN(8) : .;
         Source/Ai/player_constants.c.o(.data.g_playerReserveBounds_de);
@@ -212082,7 +212099,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_C7EF0) <= 0xF84, "ROM extent: game_data_C7EF0")
     ASSERT(SIZEOF(.breakable_motion_zeros) <= 0x56C, "ROM extent: breakable_motion_zeros")
     ASSERT(SIZEOF(.game_data_C93E0) <= 0x9A0, "ROM extent: game_data_C93E0")
-    ASSERT(SIZEOF(.scene_effect_tuning_de) <= 0x10, "ROM extent: scene_effect_tuning_de")
+    ASSERT(SIZEOF(.team_wheel_tail) <= 0x10, "ROM extent: team_wheel_tail")
     ASSERT(SIZEOF(.game_data_C9D90) <= 0xE10, "ROM extent: game_data_C9D90")
     ASSERT(SIZEOF(.constants_data_block2) <= 0x338, "ROM extent: constants_data_block2")
     ASSERT(SIZEOF(.game_data_CAED8) <= 0x1860, "ROM extent: game_data_CAED8")
@@ -215502,7 +215519,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_C8AE0) <= 0x14FC, "ROM extent: game_data_C8AE0")
     ASSERT(SIZEOF(.scene_effect_lookup_words_eu_encoded_halfwords) <= 0x950, "ROM extent: scene_effect_lookup_words_eu_encoded_halfwords")
     ASSERT(SIZEOF(.game_data_CA92C) <= 0x4, "ROM extent: game_data_CA92C")
-    ASSERT(SIZEOF(.decode_data_block1) <= 0x3C, "ROM extent: decode_data_block1")
+    ASSERT(SIZEOF(.team_wheel_order) <= 0x3C, "ROM extent: team_wheel_order")
     ASSERT(SIZEOF(.game_data_CA96C) <= 0xE18, "ROM extent: game_data_CA96C")
     ASSERT(SIZEOF(.ovldat6_encoded_words) <= 0x4C, "ROM extent: ovldat6_encoded_words")
     ASSERT(SIZEOF(.playerai_initializeplayerhealth_data) <= 0x2E8, "ROM extent: playerai_initializeplayerhealth_data")
@@ -342924,7 +342941,7 @@ SECTIONS
     ASSERT(SIZEOF(.game_data_C7140) <= 0x32F4, "ROM extent: game_data_C7140")
     ASSERT(SIZEOF(.breakable_motion_zeros) <= 0x56C, "ROM extent: breakable_motion_zeros")
     ASSERT(SIZEOF(.game_data_CA9A0) <= 0x9A0, "ROM extent: game_data_CA9A0")
-    ASSERT(SIZEOF(.scene_loadlevelresources_data_block1) <= 0x10, "ROM extent: scene_loadlevelresources_data_block1")
+    ASSERT(SIZEOF(.team_wheel_tail) <= 0x10, "ROM extent: team_wheel_tail")
     ASSERT(SIZEOF(.game_data_CB350) <= 0xE04, "ROM extent: game_data_CB350")
     ASSERT(SIZEOF(.linktables_data_block3) <= 0x4C, "ROM extent: linktables_data_block3")
     ASSERT(SIZEOF(.playerai_initializeplayerhealth_data_block1) <= 0x2E8, "ROM extent: playerai_initializeplayerhealth_data_block1")

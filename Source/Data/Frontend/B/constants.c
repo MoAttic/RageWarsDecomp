@@ -8,11 +8,6 @@ const unsigned char s_sceneResourceIndexTagsDe[29] = {
 };
 #endif
 
-/* SCENE_EFFECT_TUNING_DE.CPP */
-#if defined(VERSION_DE)
-extern SceneEffectTuningDeLayout g_sceneEffectTuningDe;
-#endif
-
 /* PLAYER_ACTION_TABLE_DE.CPP */
 #if defined(VERSION_DE)
 SceneEffectTuningUsRev1Layout g_sceneEffectTuningUsRevision = {

@@ -725,11 +725,11 @@ void Cteamselect_DrawTeamWheel(MenuCteamselectDrawTeamWheel *menu, s32 viewConte
         for (i = 0; i < 4; i++) {
             slot = &menu->slots[i];
             if (i == menu->cursor) {
-                target = *(&g_teamWheelScalePoolPrefix + 1) * 1.3f;
+                target = g_teamWheelInitialSlotScale * 1.3f;
             } else {
-                target = *(&g_teamWheelScalePoolPrefix + 1);
+                target = g_teamWheelInitialSlotScale;
             }
-            slot->scale = Graphu64_ApproachValue(slot->scale, target, *(&g_teamWheelScalePoolPrefix + 1) * 0.1f);
+            slot->scale = Graphu64_ApproachValue(slot->scale, target, g_teamWheelInitialSlotScale * 0.1f);
             Graphu64_IdentityMatrix(&matrix);
             RollMatrix(&matrix, slot->angle);
             Graphu64_TransformPoint(&matrix, &offset, &position);
@@ -813,36 +813,35 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
 
 extern const char s_selectTeamText[12];
 
-
-
-
-
-
-
-#if defined(VERSION_EU_X)
-
-#endif
-
-#if defined(VERSION_EU)
-
-#endif
-
+/* Both copies of these fractions flank the selected slot scale and its table.
+ * The fourth word varies with the image and is outside the three floats. */
+const f32 g_teamWheelTuningFloats[3] = { 0.09f, 0.05f, 0.5f };
 #if defined(VERSION_DE)
-
+const u32 g_teamWheelTuningStaleWord = 0x000C0000;
+#elif defined(VERSION_US)
+const char g_teamWheelTuningStaleWord[4] = ".eos";
+#elif defined(VERSION_EU)
+const char g_teamWheelTuningStaleWord[4] = "0";
+#elif defined(VERSION_US_REV1) || defined(VERSION_EU_X)
+const u32 g_teamWheelTuningStaleWord = 0;
 #endif
 
-#if defined(VERSION_EU)
-extern DecodeEncodedWordsBlock1Layout k_decodeFragment;
-#endif
-
-#if defined(VERSION_EU)
-float g_sceneEffectTuningEu[4] = {
-    0.09f, 0.05f, 0.5f, 64.0f,
+const u16 g_teamWheelSlotOrder[8][2] = {
+    { 1, 0 }, { 5, 0 }, { 4, 0 }, { 12, 0 },
+    { 8, 0 }, { 10, 0 }, { 2, 0 }, { 3, 0 },
 };
-#endif
+const f32 g_teamWheelScaleLiterals[3] = { 30.0f, 48.0f, 130.0f };
+f32 g_teamWheelInitialSlotScale = 0.25f;
 
-#if defined(VERSION_EU_X)
-extern float k_SceneLoadlevelresourcesFractions[4];
+const f32 g_teamWheelTrailingFractions[3] = { 0.09f, 0.05f, 0.5f };
+#if defined(VERSION_DE)
+const u32 g_teamWheelTrailingWord = 50;
+#elif defined(VERSION_US)
+const char g_teamWheelTrailingWord[4] = "GART";
+#elif defined(VERSION_EU)
+const f32 g_teamWheelTrailingWord = 64.0f;
+#elif defined(VERSION_US_REV1) || defined(VERSION_EU_X)
+const u32 g_teamWheelTrailingWord = 0;
 #endif
 
 #if defined(VERSION_US)
@@ -854,18 +853,10 @@ PlayerControllerStateAndTuningWordsUsLayout g_playerControllerStateAndTuningWord
 };
 #endif
 
-
-
-#if defined(VERSION_US)
-
-#endif
-
-#if defined(VERSION_US_REV1)
 #if defined(VERSION_US_REV1)
 f32 g_teamSelectFloatLimits[2] = {
     1.0f, 2.14748365e+09f
 };
-#endif
 #endif
 
 /* Retained data for this translation unit. */

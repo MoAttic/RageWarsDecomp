@@ -1,11 +1,6 @@
 #include "Common/effectcontribution.h"
 #include "Data/Ovl1D/weapon_charge_and_loop_sound_callback_address.h"
 
-/* PLAYER_RESETPLAYERFORROUND_DATA_DATA.CPP */
-const float g_roundResetQuarterScaleConstant[1] = {
-    0.25f,
-};
-
 /* FX_DRAWBOUNDEDPARTICLEQUADS_DATA.CPP */
 #if defined(VERSION_EU)
 Gfx g_boundedParticleQuadDisplayListsEu[36] = {
@@ -64,21 +59,5 @@ WeaponControllerAndMovementTuningUsRev1Layout g_weaponControllerAndMovementTunin
     (void *)addrLow_Weapon_InitializeChargeAndLoopSound,
     { 65536, 327680, 262144, 786432, 524288, 655360, 131072, 196608 },
     { 3e+01f, 48.0f, 1.3e+02f }
-};
-#endif
-
-/* PLAYER_MOVEMENT_TUNING_AND_LOOKUP.CPP */
-#if defined(VERSION_US_REV1)
-PlayerMovementTuningAndLookupUsRev1Layout g_playerMovementTuningAndLookupUsRevision = {
-    { 0.09f, 0.05f, 0.5f },
-    { 0x00000000, 0x00010000, 0x00050000, 0x00040000, 0x000C0000, 0x00080000, 0x000A0000, 0x00020000, 0x00030000 },
-    { 3e+01f, 48.0f, 1.3e+02f },
-};
-#endif
-
-/* PLAYER_MOVEMENT_SCALE_CONSTANTS.CPP */
-#if defined(VERSION_US_REV1)
-float g_playerMovementScaleConstantsUsRevision[4] = {
-    0.09f, 0.05f, 0.5f, 0.0f,
 };
 #endif
