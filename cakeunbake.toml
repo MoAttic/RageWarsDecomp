@@ -1,0 +1,193 @@
+[project]
+name = "RageWars"
+title = "Turok: Rage Wars"
+plugin = "n64"
+src = "Source"
+include = ["Include", "Leftover/Include", "Sdk/Include"]
+asm = "asm"
+build = "build"
+
+[report]
+map_version = "us-rev1"
+map_link = "https://itsmo.me/attic/cake-unbake/nrw/"
+docs_dir = "docs/Artifacts"
+
+[guard.budget]
+"style.javadoc" = 4215
+"header.owner-include" = 2422
+"header.unit-extern" = 2238
+"header.duplicate" = 331
+"header.duplicate-type" = 249
+"style.local-pad-struct" = 131
+"header.owner" = 32
+"style.pad-access" = 11
+
+[[version]]
+name = "us"
+dump = "roms/baserom.us.z64"
+hash = "9f8cb190831945f6f707aa8c2b20e04fa4276795"
+cartridge_id = "NUS-NRWE-0"
+region = "North America"
+description = "First NTSC release (black cartridge)."
+
+[[version.segment]]
+name = "game_code"
+rom = 0x1000
+end = 0xc24f0
+vram = 0x80200400
+
+[[version.segment]]
+name = "game_data"
+rom = 0xc24f0
+end = 0x101834
+vram = 0x800c18f0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu"
+rom = 0x164000
+end = 0x1b22b4
+vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenuData"
+rom = 0x1b22b4
+end = 0x1b5a50
+vram = 0x8014d46c
+code = false
+
+[[version]]
+name = "us-rev1"
+dump = "roms/baserom.us-rev1.z64"
+hash = "037fb397cee2669048ed6b762a64698de4a4d88a"
+cartridge_id = "NUS-NRWE-1"
+region = "North America"
+description = "Revised NTSC release (grey cartridge)."
+
+[[version.segment]]
+name = "game_code"
+rom = 0x1000
+end = 0xc76b0
+vram = 0x80200400
+
+[[version.segment]]
+name = "game_data"
+rom = 0xc76b0
+end = 0xdd834
+vram = 0x800c6ab0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu"
+rom = 0x16e000
+end = 0x1bcd94
+vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenuData"
+rom = 0x1bcd94
+end = 0x1c0860
+vram = 0x80153f4c
+code = false
+
+[[version]]
+name = "eu"
+dump = "roms/baserom.eu.z64"
+hash = "46b474fac79a4b21535bb6c78ce3039a2c202359"
+cartridge_id = "NUS-NRWP-0"
+region = "Europe"
+description = "PAL release."
+
+[[version.segment]]
+name = "game_code"
+rom = 0x1000
+end = 0xc2860
+vram = 0x80200400
+
+[[version.segment]]
+name = "game_data"
+rom = 0xc2860
+end = 0x101000
+vram = 0x800c1c60
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu"
+rom = 0x176000
+end = 0x1c5414
+vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenuData"
+rom = 0x1c5414
+end = 0x1c8bf0
+vram = 0x801605cc
+code = false
+
+[[version]]
+name = "eu-x"
+dump = "roms/baserom.eu-x.z64"
+hash = "0b54615930a55675955eef8d8a22f1dfc34d2b44"
+cartridge_id = "NUS-NRWX-0"
+region = "Europe"
+description = "PAL multi-language release."
+
+[[version.segment]]
+name = "game_code"
+rom = 0x1000
+end = 0xc28a0
+vram = 0x80200400
+
+[[version.segment]]
+name = "game_data"
+rom = 0xc28a0
+end = 0xf0000
+vram = 0x800c1ca0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu"
+rom = 0xf0000
+end = 0x13f544
+vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenuData"
+rom = 0x13f544
+end = 0x142d20
+vram = 0x8015a6fc
+code = false
+
+[[version]]
+name = "de"
+dump = "roms/baserom.de.z64"
+hash = "a6daacbd0e7f77c73208cf494aefc24703060b17"
+cartridge_id = "NUS-NRWD-0"
+region = "Germany"
+description = "Censored German release."
+
+[[version.segment]]
+name = "game_code"
+rom = 0x1000
+end = 0xc25c0
+vram = 0x80200400
+
+[[version.segment]]
+name = "game_data"
+rom = 0xc25c0
+end = 0x101000
+vram = 0x800c19c0
+code = false
+
+[[version.segment]]
+name = "ovl_frontendMenu"
+rom = 0x166000
+end = 0x1b4144
+vram = 0x80400000
+
+[[version.segment]]
+name = "ovl_frontendMenuData"
+rom = 0x1b4144
+end = 0x1b78d0
+vram = 0x8014f2fc
+code = false

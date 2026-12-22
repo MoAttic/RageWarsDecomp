@@ -62,7 +62,7 @@ typedef struct {
 typedef struct {
 	float	col[3];
 	float	pos[3];
-	float	a1, a2;		/* actual color = col/(a1*dist + a2) */
+	float	attenLinear, attenConstant;	/* actual color = col/(attenLinear*dist + attenConstant) */
 } PositionalLight;
 
 

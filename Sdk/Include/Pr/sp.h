@@ -178,13 +178,13 @@ typedef struct sprite Sprite;
  * Function prototypes
  */
 
-void spSetAttribute (Sprite *sp, s32 attr);
-void spClearAttribute (Sprite *sp, s32 attr);
-void spMove (Sprite *sp, s32 x, s32 y);
-void spScale (Sprite *sp, f32 sx, f32 sy);
-void spSetZ  (Sprite *sp, s32 z );
-void spColor (Sprite *sp, u8 red, u8 green, u8 blue, u8 alpha);
-Gfx *spDraw (Sprite *sp);
+void spSetAttribute (Sprite *sprite, s32 attr);
+void spClearAttribute (Sprite *sprite, s32 attr);
+void spMove (Sprite *sprite, s32 x, s32 y);
+void spScale (Sprite *sprite, f32 sx, f32 sy);
+void spSetZ  (Sprite *sprite, s32 z );
+void spColor (Sprite *sprite, u8 red, u8 green, u8 blue, u8 alpha);
+Gfx *spDraw (Sprite *sprite);
 void spInit( Gfx **glistp );
 void spScissor( s32 xmin, s32 xmax, s32 ymin, s32 ymax );
 void spFinish( Gfx **glistp );

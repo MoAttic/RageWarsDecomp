@@ -57,10 +57,10 @@ typedef union {
 
 typedef struct {
     u64 at, v0, v1, a0, a1, a2, a3;
-    u64 t0, t1, t2, t3, t4, t5, t6, t7;
-    u64 s0, s1, s2, s3, s4, s5, s6, s7;
-    u64 t8, t9;
-    u64 gp, sp, s8, ra;
+    u64 temp0, temp1, temp2, temp3, temp4, temp5, temp6, temp7;
+    u64 saved0, saved1, saved2, saved3, saved4, saved5, saved6, saved7;
+    u64 temp8, temp9;
+    u64 globalPointer, sp, s8, ra;
     u64 lo, hi;
     u32 sr, pc, cause, badvaddr, rcp;
     u32 fpcsr;

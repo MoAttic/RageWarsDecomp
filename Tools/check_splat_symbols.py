@@ -59,9 +59,9 @@ def find_interiors(files):
 
 
 def check(tree):
-    versions = tomllib.loads((tree / "config.toml").read_text())["version"]
+    versions = tomllib.loads((tree / "recipes" / "config.toml").read_text())["version"]
     for version in sorted(versions):
-        folder = tree / "Versions" / "".join(part.capitalize() for part in version.split("-"))
+        folder = tree / "versions" / version
         files = [folder / "symbol_addrs.txt"]
         earlier = folder / "earlier_build_symbols.txt"
         if earlier.exists():

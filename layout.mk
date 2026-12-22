@@ -6,14 +6,14 @@ LAYOUT_LEFTOVER := Leftover
 LAYOUT_SDK := Sdk
 LAYOUT_SDK_HEADER := Sdk/Include
 LAYOUT_ASM := asm
-LAYOUT_VERSIONS := Versions
+LAYOUT_VERSIONS := versions
 LAYOUT_ROMS := roms
 LAYOUT_BUILD := build
 LAYOUT_ASSETS := assets
 LAYOUT_SOURCE_LIST := Source,Sdk,Include,Leftover
-# The folder of each version under $(LAYOUT_VERSIONS): PascalCase, the version name with its dashes dropped.
-VDIR_de := De
-VDIR_eu := Eu
-VDIR_eu-x := EuX
-VDIR_us := Us
-VDIR_us-rev1 := UsRev1
+# The folder of each version under $(LAYOUT_VERSIONS): the version name.
+VDIR_de := de
+VDIR_eu := eu
+VDIR_eu-x := eu-x
+VDIR_us := us
+VDIR_us-rev1 := us-rev1

@@ -39,7 +39,7 @@ typedef unsigned short      u16;    /* unsigned 16-bit */
 typedef unsigned int        u32;    /* unsigned 32-bit */
 typedef unsigned long long  u64;    /* unsigned 64-bit */
 
-typedef signed char         s8;     /* signed  8-bit */
+typedef signed char         (s8);   /* signed  8-bit */
 typedef short               s16;    /* signed 16-bit */
 typedef int                 s32;    /* signed 32-bit */
 typedef long long           s64;    /* signed 64-bit */
