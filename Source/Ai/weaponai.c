@@ -18,6 +18,11 @@
 #include "Ai/player_alternate_fire.h"
 #include "Weapons/player_updatefragtagselection.h"
 
+/**
+ * Draws a red marker quad at the node's matrix and an optional red particle quad.
+ * @param object Marker actor with the node.
+ * @param drawContext Draw context, unused.
+ */
 void Weaponai_DrawRedMarkerQuad(void *object, void *drawContext) {
     MarkerActor *actor = object;
     MarkerNode *node;
@@ -79,6 +84,11 @@ void Weaponai_DrawRedMarkerQuad(void *object, void *drawContext) {
     }
 }
 
+/**
+ * Finds the next weapon category with ammo, searching upward then downward from the selected weapon.
+ * @param player Player whose weapon slots and ammo are searched.
+ * @return The weapon index found, or 0 when none.
+ */
 s32 Weaponai_FindNextUsableWeapon(void *player)
 {
     s32 slot;
@@ -147,6 +157,11 @@ s32 Weaponai_FindNextUsableWeapon(void *player)
     return 0;
 }
 
+/**
+ * Finds the next weapon with ammo by slot category after the selected one, or plays the refusal sound and keeps the selection.
+ * @param player Player view with the weapon category table and selection.
+ * @return The weapon index.
+ */
 s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
     s32 value;
     s32 number;
@@ -188,6 +203,11 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
     return result;
 }
 
+/**
+ * Counts down the weapon timers, requests state 1 on a weapon change and runs the owner and weapon callbacks, scaling the frame time by the reaction flag.
+ * @param actorStorage Weapon marker actor with its owner.
+ * @param stateController Controller with the timers and callback owner.
+ */
 void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController) {
     void *actor;
     s16 index;
@@ -255,6 +275,11 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 
 
+/**
+ * Applies a pending weapon switch to the owner, sets the animation and posts the weapon name, then requests state 0.
+ * @param actor Weapon actor whose controller is the owner.
+ * @param weaponFireState Fire state that receives the animation and cleared spin.
+ */
 void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState) {
     s16 index;
     u16 unsigned_index;
@@ -288,6 +313,11 @@ void Weaponai_InitializeSwitchAndRequestIdle(void *actor, void *weaponFireState)
     Actor_RequestActorState(actor, weaponFireState, 0);
 }
 
+/**
+ * Applies a pending weapon switch to the owner, sets the animation and posts the weapon name, then sets mode 1 with one round.
+ * @param actor Weapon actor whose controller is the owner.
+ * @param fireState Fire state that receives the animation, mode and rounds.
+ */
 void Weaponai_InitializeSwitchForSingleRound(void *actor, WeaponFireState *fireState) {
     s16 nextWeapon;
     u16 nextWeaponUnsigned;
@@ -327,6 +357,12 @@ void Weaponai_InitializeSwitchForSingleRound(void *actor, WeaponFireState *fireS
 #if defined(VERSION_EU)
 const unsigned int k_weaponIdleSelectionPad[1] = { 0x00000000 };
 #endif
+/**
+ * Reports whether the weapon may start firing, by its charge, ammo, recoil and weapon specific conditions.
+ * @param owner Weapon actor whose part controller is the player.
+ * @param slot Fire state with the charge, mode and rounds.
+ * @return 1 when firing may start, otherwise 0.
+ */
 s32 Weaponai_CanStartFiring(void *owner, void *slot) {
     WeaponFireState *weaponSlot = (WeaponFireState *)slot;
     WeaponPlayer *player = (WeaponPlayer *)((Player *)owner)->actorParts[0].controller;
@@ -364,6 +400,11 @@ s32 Weaponai_CanStartFiring(void *owner, void *slot) {
 /* The weapon actor links to its Player and AiController; attack is its WeaponFireState. */
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_TryRequestFiringState(char *player) {
     s32 ammo;
 
@@ -427,8 +468,11 @@ s32 Weaponai_TryRequestFiringState(void *actor, void *attack) {
 /* Updates alternate fire, falling back to another weapon when neither mode has
  * ammunition. Reports unavailable modes, preserves the selected action captured
  * on entry, then processes the attack trigger. */
-/* The adjacent exact can_fire supplies the same readiness check; this call site
- * owns its distinct message-duration literal and localized European strings. */
+/**
+ * Reports whether the player may toggle the fire mode, playing a refusal sound and posting a locked notice when the weapon is not unlocked.
+ * @param player Player to test.
+ * @return 1 when allowed, otherwise 0.
+ */
 static inline s32 can_toggle_mode(Player *player) {
     s32 allowed;
     if (player->cooldown > 0.0f) return 0;
@@ -445,6 +489,11 @@ static inline s32 can_toggle_mode(Player *player) {
     }
     return allowed;
 }
+/**
+ * Updates alternate fire: switches weapon when out of ammo, toggles the fire mode on input and then processes the fire trigger.
+ * @param actor Weapon actor whose controller is the player.
+ * @param attack Fire state with the mode.
+ */
 void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
     Player *player = (Player *)((LevelActor *)actor)->controller;
     s32 action = g_weaponActionRecords[player->pose].action;
@@ -496,6 +545,11 @@ void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 
 
+/**
+ * Handles the idle weapon: drops the alternate mode and switches weapon when out of ammo, ends held fire and plays the flag carrier sound or requests idle.
+ * @param levelActor Weapon actor whose controller is the player.
+ * @param weaponFireState Fire state with the count and fire mode.
+ */
 void Weapon_UpdateIdleWeaponSelection(LevelActor *levelActor, void *weaponFireState) {
     s32 state;
     void *actor;
@@ -562,6 +616,11 @@ void Weapon_UpdateIdleWeaponSelection(LevelActor *levelActor, void *weaponFireSt
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_UpdateSpinAndAlternateFire(char *player) {
     s32 ammo;
     if (((SharedPlayer *)(player))->views5E8.view11D8_147.jumpCooldown > 0.0f) {
@@ -597,6 +656,12 @@ static inline s32 can_fire_Weaponai_UpdateSpinAndAlternateFire(char *player) {
  * Adapted from Weaponai_UpdateSpinAndRepeatCue. */
 
 
+/**
+ * Reports whether the trigger counts as released by stun, the AI fire latch, the input flag, a lock or missing ammo.
+ * @param actor Weapon actor.
+ * @param player Owning player.
+ * @return 1 when released, otherwise 0.
+ */
 static inline s32 released_Weaponai_UpdateSpinAndAlternateFire(void *actor, char *player) {
     char *control;
     s32 latch;
@@ -619,6 +684,11 @@ static inline s32 released_Weaponai_UpdateSpinAndAlternateFire(void *actor, char
     return Player_HasAmmoForMode(player, ((Player *)player)->selectedAction) == 0;
 }
 
+/**
+ * Runs a charge weapon's fire: enters state 5 once charged to 50, otherwise grows the barrel spin and drives the model animation speed.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fire Fire state with the mode and spin.
+ */
 void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *fire) {
     char *player;
     s32 action;
@@ -667,6 +737,11 @@ void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *f
     }
 }
 
+/**
+ * Chooses the next fire state of a released trigger from the weapon class, fire mode and ammo.
+ * @param actor Weapon actor state view.
+ * @param stateController Fire state controller.
+ */
 void Weaponai_SelectReleasedFireState(struct WeaponActorStateView *actor, void *stateController) {
     s16 weaponMode;
     s32 fireMode;
@@ -708,6 +783,11 @@ done:
     }
 }
 
+/**
+ * Ends the charge on release with a sound and effect, otherwise eases the charge and repeats the charge cue on a timer.
+ * @param actor Weapon actor whose controller is the player.
+ * @param attack Fire state with the charge and cue timer.
+ */
 void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack) {
     char *player;
     CVector3 *position;
@@ -751,6 +831,11 @@ void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack) {
    helper shared with Weaponai_TryEnterAlternateFireState. */
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_DecaySpinAndActivateEffect(char *player) {
     s32 ammo;
     if (((SharedPlayer *)(player))->views5E8.view11D8_147.jumpCooldown > 0.0f) {
@@ -775,6 +860,11 @@ static inline s32 can_fire_Weaponai_DecaySpinAndActivateEffect(char *player) {
     }
     return ammo;
 }
+/**
+ * Decays the barrel spin, drives the animation speed from it and sets the firing flags while the fire input is held with charge.
+ * @param actor Weapon actor whose entity is the player.
+ * @param weapon Fire state with the spin values.
+ */
 void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *weapon) {
     char *player;
     char *model;
@@ -815,6 +905,11 @@ void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *w
    mode from g_weaponActionRecords. */
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_ToggleFiringModeWithAmmoCheck(char *player) {
     s32 ammo;
     if (((SharedPlayer *)(player))->views5E8.view11D8_147.jumpCooldown > 0.0f) {
@@ -839,6 +934,11 @@ static inline s32 can_fire_Weaponai_ToggleFiringModeWithAmmoCheck(char *player) 
     }
     return ammo;
 }
+/**
+ * Toggles between fire modes 1 and 2 on the alternate input with an ammo check, then fires the state's action unless the fire request handles it.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fireState Fire state with the mode.
+ */
 void Weaponai_ToggleFiringModeWithAmmoCheck(Shared_Actor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
@@ -888,6 +988,12 @@ void Weaponai_ToggleFiringModeWithAmmoCheck(Shared_Actor *actor, WeaponFireState
 
 
 
+/**
+ * Reports whether the trigger counts as released by stun, the AI fire latch, the input flag, a lock or missing ammo.
+ * @param actor Weapon actor.
+ * @param player Owning player.
+ * @return 1 when released, otherwise 0.
+ */
 static inline s32 released_Weaponai_UpdateSpinAndRepeatCue(void *actor, Player *player) {
     AiController *control;
     s32 latch;
@@ -910,6 +1016,11 @@ static inline s32 released_Weaponai_UpdateSpinAndRepeatCue(void *actor, Player *
     return Player_HasAmmoForMode(player, player->selectedAction) == 0;
 }
 
+/**
+ * Ends the charge on release with a sound, otherwise eases the spin and repeats the charge cue on a timer.
+ * @param actor Weapon actor whose entity is the player.
+ * @param attack Fire state with the spin and cue timer.
+ */
 void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attack) {
     Player *player;
     CVector3 *position;
@@ -942,6 +1053,11 @@ void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attac
 }
 
 
+/**
+ * Decays the spin and settles its step angle to one of the third turn positions, then sets the animation speed from the spin.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fireState Fire state with the spin and spin step.
+ */
 void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireState) {
     f32 spin;
     f32 remainingSpin;
@@ -1002,6 +1118,11 @@ void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireSt
  * or the actor is flagged 0x400. Adapted from Weaponai_TryEnterAlternateFireState with the same static fire check. */
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_UpdateSpinAndRepeatCue(Player *player) {
     s32 ammo;
     if (player->cooldown > 0.0f) {
@@ -1103,6 +1224,11 @@ spin:
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_TryEnterAmmoCostState(char *player) {
     s32 ammo;
 
@@ -1129,6 +1255,11 @@ static inline s32 can_fire_Weaponai_TryEnterAmmoCostState(char *player) {
     return ammo;
 }
 
+/**
+ * Enters state 11 when the fire input is held and the player has at least 25 ammo, otherwise reports the shortage or starts the state's action.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fireState Fire state whose mode is set to 1.
+ */
 void Weaponai_TryEnterAmmoCostState(Shared_Actor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
@@ -1172,6 +1303,11 @@ void Weaponai_TryEnterAmmoCostState(Shared_Actor *actor, WeaponFireState *fireSt
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_TryEnterAlternateFireState(char *player) {
     s32 ammo;
 
@@ -1205,6 +1341,11 @@ static inline s32 can_fire_Weaponai_TryEnterAlternateFireState(char *player) {
     return ammo;
 }
 
+/**
+ * Enters state 8 when the fire input is held and the weapon may fire, otherwise starts the state's action unless the fire request handles it.
+ * @param actor Weapon actor whose entity is the player.
+ * @param attack Fire state.
+ */
 void Weaponai_TryEnterAlternateFireState(Shared_Actor *actor, void *attack) {
     char *player;
     s32 action;
@@ -1234,6 +1375,11 @@ void Weaponai_TryEnterAlternateFireState(Shared_Actor *actor, void *attack) {
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_TryEnterAlternateAmmoMode(char *player) {
     s32 ammo;
 
@@ -1260,6 +1406,11 @@ static inline s32 can_fire_Weaponai_TryEnterAlternateAmmoMode(char *player) {
     return ammo;
 }
 
+/**
+ * Enters state 5 and fire mode 2 on the alternate input when the ammo allows, otherwise reports the shortage or starts the state's action.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fireState Fire state with the mode.
+ */
 void Weaponai_TryEnterAlternateAmmoMode(Shared_Actor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
@@ -1306,6 +1457,11 @@ void Weaponai_TryEnterAlternateAmmoMode(Shared_Actor *actor, WeaponFireState *fi
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice when it is not unlocked.
+ * @param player Player to test.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_TryEnterChargedAlternateMode(char *player) {
     s32 ammo;
 
@@ -1332,6 +1488,11 @@ static inline s32 can_fire_Weaponai_TryEnterChargedAlternateMode(char *player) {
     return ammo;
 }
 
+/**
+ * Enters state 5 and fire mode 2 once the charge reaches 50, otherwise reports the shortage or starts the state's action.
+ * @param actor Weapon actor whose entity is the player.
+ * @param fireState Fire state with the mode and spin step.
+ */
 void Weaponai_TryEnterChargedAlternateMode(Shared_Actor *actor, WeaponFireState *fireState) {
     char *player;
     s32 action;
@@ -1386,6 +1547,12 @@ void Weaponai_TryEnterChargedAlternateMode(Shared_Actor *actor, WeaponFireState 
 
 
 
+/**
+ * Reports whether the player may fire the selected weapon, playing a refusal sound and posting a locked notice of the given duration when it is not unlocked.
+ * @param player Player to test.
+ * @param scale Display duration of the locked notice.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 static inline s32 can_fire_Weaponai_UpdateForceMarkerTrigger(char *player, f32 *scale) {
     s32 ammo;
 
@@ -1419,6 +1586,11 @@ static inline s32 can_fire_Weaponai_UpdateForceMarkerTrigger(char *player, f32 *
     return ammo;
 }
 
+/**
+ * Tracks the aim trigger: sets it on the fire input and toggles the force marker on release, then starts the state's action unless the fire request handles it.
+ * @param actor Weapon actor whose entity is the player.
+ * @param attack Fire state with the trigger flags.
+ */
 void Weaponai_UpdateForceMarkerTrigger(Shared_Actor *actor, WeaponFireState *attack) {
     char *player;
     s32 action;
@@ -1458,7 +1630,11 @@ void Weaponai_UpdateForceMarkerTrigger(Shared_Actor *actor, WeaponFireState *att
         Actor_RequestActorState(actor, attack, action);
     }
 }
-/* k_forceMarkerLockedNoticeScale and k_heldFireLockedNoticeScale are the two message-duration floats of this unit's literal pool. */
+/**
+ * Resolves a held trigger: tries the firing state or ends it with weapon specific sounds and state requests, then resets the controller mode.
+ * @param actor Weapon actor whose entity is the player.
+ * @param attack Fire state with the trigger mode.
+ */
 void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack) {
     Player *state;
     s32 finished;
@@ -1504,11 +1680,21 @@ void Weaponai_UpdateHeldFire(Shared_Actor *actor, WeaponFireState *attack) {
     }
 }
 
-/** Thin wrapper around Actor_RequestActorState_Damageai. */
+/**
+ * Forwards a state request to Actor_RequestActorState.
+ * @param actor Actor to change.
+ * @param stateController State controller passed on.
+ * @param action State to request.
+ */
 void Weaponai_ForwardActorStateRequest(void *actor, void *stateController, s32 action) {
     Actor_RequestActorState(actor, stateController, action);
 }
 
+/**
+ * Applies a pending weapon switch to the owner, sets the animation and posts the weapon name.
+ * @param part Weapon part whose controller is the owner.
+ * @param body Fire state that receives the animation and cleared spin.
+ */
 void Weaponai_ApplyWeaponSwitch(void *part, void *body) {
     s16 index;
     u16 unsigned_index;
@@ -1561,7 +1747,11 @@ void Weaponai_ApplyWeaponSwitch(void *part, void *body) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 
-/* The PAL copy of Weapon_UpdateIdleWeaponSelection: the weapon switch and the idle request are two calls here. */
+/**
+ * Handles the idle weapon after an ammo mode change: switches weapon when out of ammo, ends held fire and plays the flag carrier sound or applies the switch.
+ * @param levelActor Weapon actor whose controller is the player.
+ * @param weaponSlot Fire state with the count and fire mode.
+ */
 void Weaponai_UpdateAfterAmmoModeChange(LevelActor *levelActor, void *weaponSlot) {
     s32 state;
     void *actor;

@@ -1,6 +1,11 @@
 #include "Common/weapon_special_fire.h"
 #include "Common/weapon_screen_message_operations.h"
 
+/**
+ * Advances one shake axis: tracks the peak, decays the values, and advances or decays its angle and amplitude by mode.
+ * @param state Shake axis to update.
+ * @return 1 when the amplitude has reached zero, otherwise 0.
+ */
 u32 Weapon_UpdateShakeAxis(CShakeAxis *state) {
     f32 scale;
     f32 step;

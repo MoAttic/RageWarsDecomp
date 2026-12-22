@@ -31,16 +31,31 @@
 #include "Ai/ai_functions.h"
 #include "Ai/Weapon/weapon.h"
 
+/**
+ * Dispatches a weapon fire effect for the target's player.
+ * @param aiTarget AI target whose player fires the effect.
+ * @param behaviorFlags Behavior flags, unused.
+ * @param effect Fire effect id.
+ */
 void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect) {
     AiTarget *target = aiTarget;
     Playerai_DispatchWeaponFireEffect(target->player, effect);
 }
 
-/** Return the value pointed to by the indexed pointer table entry. */
+/**
+ * Returns the value pointed to by the indexed entry of the weapon value table.
+ * @param tableIndex Index into the table.
+ * @return The value read through the entry.
+ */
 int Weapon_GetIndexedTableValue(int tableIndex) {
     return *g_weaponIndexedValueTable[tableIndex];
 }
 
+/**
+ * Reports whether a weapon type is in the primary switch group, types 3 to 6.
+ * @param weaponType Weapon type to test.
+ * @return 1 when in the group, otherwise 0.
+ */
 s32 Weapon_IsPrimarySwitchGroup(s32 weaponType) {
     if (weaponType < 7) {
         if (weaponType >= 3) {
@@ -50,7 +65,11 @@ s32 Weapon_IsPrimarySwitchGroup(s32 weaponType) {
     return 0;
 }
 
-/** Return whether the encoded type belongs to this caller's accepted set. */
+/**
+ * Reports whether a weapon type is in the secondary switch group, types 2, 7 to 9 and 13 to 15.
+ * @param weaponType Weapon type to test.
+ * @return 1 when in the group, otherwise 0.
+ */
 s32 Weapon_IsSecondarySwitchGroup(s32 weaponType) {
     {
         weaponType -= 2;
@@ -86,6 +105,11 @@ case_default:
     return 0;
 }
 
+/**
+ * Reports whether a weapon type is in the special switch group, types 10 to 12.
+ * @param weaponType Weapon type to test.
+ * @return 1 when in the group, otherwise 0.
+ */
 s32 Weapon_IsSpecialSwitchGroup(s32 weaponType) {
     if (weaponType < 13) {
         if (weaponType >= 10) {
@@ -98,6 +122,11 @@ s32 Weapon_IsSpecialSwitchGroup(s32 weaponType) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 
+/**
+ * Checks whether the player may fire the weapon in a profile controlled game, playing a refusal sound and posting a notice when it is locked.
+ * @param pThis Player permission view with the shield, bot flag, character and weapon.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 s32 Weapon_CheckProfileFirePermission(WeaponPlayerPermissionView *pThis) {
     s32 result;
     Shared_Game *settings;
@@ -132,6 +161,11 @@ s32 Weapon_CheckProfileFirePermission(WeaponPlayerPermissionView *pThis) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
+/**
+ * Applies the weapon switch and requests actor state 0.
+ * @param actor Weapon actor.
+ * @param fireState Fire state passed to the requests.
+ */
 void Weapon_ApplySwitchAndRequestIdle(void *actor, void *fireState) {
     Weaponai_ApplyWeaponSwitch(actor, fireState);
     Actor_RequestActorState(actor, fireState, 0);
@@ -143,6 +177,11 @@ void Weapon_ApplySwitchAndRequestIdle(void *actor, void *fireState) {
 
 
 
+/**
+ * Checks whether a single human player may fire the weapon, playing a refusal sound and posting a notice when it is locked.
+ * @param player Player permission view with the shield, bot flag, character and weapon.
+ * @return 1 when firing is allowed, otherwise 0.
+ */
 int Weapon_CheckSinglePlayerFirePermission(WeaponPlayerPermissionView *player) {
     SettingsE *rules;
     int result;
@@ -172,6 +211,11 @@ int Weapon_CheckSinglePlayerFirePermission(WeaponPlayerPermissionView *player) {
 /* 80231F5C_7.CPP */
 extern void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId);
 
+/**
+ * Sets the fire state's charge from the weapon's charge rate and starts the looping sound for weapon 5.
+ * @param actorView Weapon part whose controller is the owning player.
+ * @param fireState Fire state whose charge is set.
+ */
 void Weapon_InitializeChargeAndLoopSound(Player *actorView, WeaponFireState *fireState) {
     Player *weaponOwner;
     s16 idx;
@@ -185,6 +229,12 @@ void Weapon_InitializeChargeAndLoopSound(Player *actorView, WeaponFireState *fir
 }
 
 
+/**
+ * Draws the weapon's model for the player's camera unless a menu is open or the weapon is out of ammo.
+ * @param actorStorage Weapon actor with the matrices and lighting.
+ * @param weaponState Weapon fire state with the fire enabled flag.
+ * @param lookup Lookup holding the model resource.
+ */
 void Weapon_DrawWeaponLookupModel(void *actorStorage, Dest *weaponState, Lookup *lookup) {
     void *actor;
     void *resource;
@@ -221,6 +271,11 @@ void Weapon_DrawWeaponLookupModel(void *actorStorage, Dest *weaponState, Lookup 
 }
 
 
+/**
+ * Installs the fire state callbacks and default values and requests the idle state.
+ * @param actor Weapon actor whose team is cleared.
+ * @param fireState Fire state to initialize.
+ */
 void Weapon_InitializeFireStateCallbacks(void *actor, void *fireState) {
     f32 initialCharge = g_weaponFireInitialValue;
 
@@ -248,6 +303,11 @@ Weaponai_InitializeSwitchAndRequestIdle
 }
 
 
+/**
+ * Steps through the weapons from the current one a random number of armed steps and returns the weapon reached.
+ * @param player Player whose weapons are walked.
+ * @return The chosen weapon index.
+ */
 s32 Weapon_PickRandomArmedWeapon(void *player) {
     s32 weapon;
     s32 remainingArmedSteps;
@@ -269,6 +329,11 @@ s32 Weapon_PickRandomArmedWeapon(void *player) {
 }
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
+/**
+ * Applies the weapon switch and sets both single round flags.
+ * @param part Weapon part passed to the switch.
+ * @param body Switch action view whose single round flags are set.
+ */
 void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponSwitchActionView *body) {
     Weaponai_ApplyWeaponSwitch(part, body);
     body->singleRoundFlag = 1;
@@ -277,6 +342,11 @@ void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponSwitchActionView *bod
 #endif
 
 
+/**
+ * Resets the owner's controller state and the spin, then requests state 2 when the trigger is held and no firing state starts.
+ * @param actor Weapon actor whose controller is reset.
+ * @param fireState Fire state whose spin is cleared.
+ */
 void Weapon_ResetControllerAndSpin(LevelActor *actor, WeaponFireState *fireState) {
     void *controller;
 
@@ -291,6 +361,13 @@ void Weapon_ResetControllerAndSpin(LevelActor *actor, WeaponFireState *fireState
     }
 }
 
+/**
+ * Reports whether the trigger counts as released or firing is blocked by a stun, a missing ammo supply or an input flag.
+ * @param actor Weapon actor.
+ * @param unusedFireState Fire state, unused.
+ * @param actorView Weapon owner player.
+ * @return 1 when released or blocked, otherwise 0.
+ */
 s32 Weapon_IsTriggerReleasedOrBlocked(LevelActor *actor, void *unusedFireState, Player *actorView) {
     s32 wasActionReady;
     void *owner;
@@ -316,10 +393,19 @@ s32 Weapon_IsTriggerReleasedOrBlocked(LevelActor *actor, void *unusedFireState, 
     return 1;
 }
 
+/**
+ * Releases the sound handles of the weapon actor's controller.
+ * @param weaponActor Weapon actor whose controller is released.
+ */
 void Weapon_ReleaseLinkedActorHandles(void *weaponActor) {
     Player_ReleaseObjectHandles((s32) ((LevelActor *) weaponActor)->controller);
 }
 
+/**
+ * Sets the fire state's charge from the weapon's charge rate and starts the looping sound for weapon 8.
+ * @param actorView Weapon part whose controller is the owning player.
+ * @param fireState Fire state whose charge is set.
+ */
 void Weapon_InitializeChargeForWeaponEight(Player *actorView, WeaponFireState *fireState) {
     void *weaponOwner;
     s16 idx;
@@ -332,6 +418,11 @@ void Weapon_InitializeChargeForWeaponEight(Player *actorView, WeaponFireState *f
     }
 }
 
+/**
+ * On trigger release, tries the firing state or requests state 2 with weapon specific sounds, and resets the controller mode.
+ * @param actor Weapon actor with its owning entity.
+ * @param attack Fire state with the trigger mode.
+ */
 void Weapon_UpdateTriggerReleaseState(void *actor, void *attack) {
     Player *state;
 
@@ -370,6 +461,10 @@ void Weapon_UpdateTriggerReleaseState(void *actor, void *attack) {
 
 
 
+/**
+ * Releases the owner's handles and returns it to state 2 when it is in state 39.
+ * @param weaponActor Weapon actor whose controller is released.
+ */
 void Weapon_ReleaseHandlesAndExitState39(void *weaponActor) {
     s32 weaponOwner;
     weaponOwner = (s32) ((LevelActor *) weaponActor)->controller;
@@ -379,6 +474,10 @@ void Weapon_ReleaseHandlesAndExitState39(void *weaponActor) {
     }
 }
 
+/**
+ * Starts the startup sound 2530 when the owner has none playing.
+ * @param weaponActor Weapon actor whose controller is the owner.
+ */
 void Weapon_PlayStartupCue9E2(void *weaponActor) {
     void *weaponOwner;
     weaponOwner = (((struct LevelActor *) ((s8 *) weaponActor))->controller);
@@ -387,6 +486,11 @@ void Weapon_PlayStartupCue9E2(void *weaponActor) {
     }
 }
 
+/**
+ * Advances the spin charge, sets the spin feedback rate on the controller and, when the trigger is latched, tries the firing state.
+ * @param actor Weapon actor state view.
+ * @param attack Fire state with the spin and trigger values.
+ */
 void Weapon_AdvanceSpinAndTriggerMode(struct WeaponActorStateView *actor, void *attack) {
     f32 spinStep;
     f32 feedbackSpinStep;
@@ -419,6 +523,11 @@ void Weapon_AdvanceSpinAndTriggerMode(struct WeaponActorStateView *actor, void *
     }
 }
 
+/**
+ * Applies a yaw by the negated scaled event speed when the event side matches the weapon class mode.
+ * @param obj Matrix to turn.
+ * @param event Event with the source speed and side.
+ */
 void Weapon_ApplyScaledSideYaw(void *obj, Event *event) {
     float v = event->source->speed * g_weaponSideYawSpeedScale;
 
@@ -459,6 +568,11 @@ void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *atta
     }
 }
 
+/**
+ * Dispatches the startup fire effect and sounds and sets the fire state's charge from the weapon's charge rate.
+ * @param actorView Weapon part whose controller is the owning player.
+ * @param fireState Fire state whose charge and cue timer are set.
+ */
 void Weapon_InitializeChargeAndStartupCues(Player *actorView, WeaponFireState *fireState) {
     Player *cueOwner;
     Player *weaponOwner;
@@ -486,6 +600,11 @@ void Weapon_InitializeChargeAndStartupCues(Player *actorView, WeaponFireState *f
     }
 }
 
+/**
+ * Applies a yaw by the event speed, the scale depending on the event side and the weapon class mode.
+ * @param object Matrix to turn.
+ * @param event Event with the source speed and side.
+ */
 void Weapon_ApplySideDependentYaw(void *object, Event *event) {
     f32 speed;
     s32 mode;
@@ -507,6 +626,11 @@ void Weapon_ApplySideDependentYaw(void *object, Event *event) {
 }
 
 
+/**
+ * Enters the charge state with its effect and sounds, or returns the owner to state 2 when the mode is 2.
+ * @param actor Weapon part whose controller is the owning player.
+ * @param fireState Fire state whose cue timer and charge are set.
+ */
 void Weapon_EnterChargeStateWithCues(Player *actor, WeaponFireState *fireState) {
     void *player;
     void *weaponOwner;
@@ -539,9 +663,17 @@ void Weapon_EnterChargeStateWithCues(Player *actor, WeaponFireState *fireState) 
     }
 }
 
+/**
+ * Empty charge state hook.
+ */
 void Weapon_EmptyChargeStateHook(void) {
 }
 
+/**
+ * Sets the particle lifetime and requests actor state 8.
+ * @param actor Weapon actor.
+ * @param particle Particle whose lifetime is set.
+ */
 void Weapon_SetDelayAndRequestAlternateFireState(void *actor, struct Shared_Particle *particle) {
     particle->lifetime = g_weaponDelayStateLifetime;
     Actor_RequestActorState(actor, particle, 8);
@@ -551,6 +683,11 @@ void Weapon_SetDelayAndRequestAlternateFireState(void *actor, struct Shared_Part
 void Weapon_EmptyAlternateFireHook(void) {
 }
 
+/**
+ * Runs held alternate fire: switches weapon when out of ammo, begins and ends the held fire by the animation time and input, and tries the firing state.
+ * @param weaponActor Weapon actor whose controller is the owner.
+ * @param attack Fire state whose mode is set.
+ */
 void Weapon_UpdateHeldAlternateFire(void *weaponActor, void *attack) {
     void *actor;
 
@@ -579,6 +716,11 @@ void Weapon_UpdateHeldAlternateFire(void *weaponActor, void *attack) {
     }
 }
 
+/**
+ * Releases the owner's particle emitters when the special fire ends, then picks the next weapon when out of ammo or requests the fire action state.
+ * @param weaponActor Weapon actor with the owner.
+ * @param attack Fire state.
+ */
 void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
     void *actor;
     s16 idx;
@@ -606,12 +748,21 @@ void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
     }
 }
 
+/**
+ * Requests actor state 2 when the event source is enabled.
+ * @param actor Weapon actor.
+ * @param eventSource Event source whose enabled flag is read.
+ */
 void Weapon_RequestReleaseOnEnabledEvent(void *actor, struct WeaponEventSource *eventSource) {
     if (eventSource->eventEnabled != 0) {
         Actor_RequestActorState(actor, eventSource, 2);
     }
 }
 
+/**
+ * Starts the startup sound 2060 when the owner has none playing.
+ * @param weaponActor Weapon actor whose controller is the owner.
+ */
 void Weapon_PlayStartupCue80C(void *weaponActor) {
     void *weaponOwner;
     weaponOwner = (((struct LevelActor *) ((s8 *) weaponActor))->controller);
@@ -620,6 +771,11 @@ void Weapon_PlayStartupCue80C(void *weaponActor) {
     }
 }
 
+/**
+ * Sets mode 2 while the trigger is held and stops the secondary sound when the firing state is entered.
+ * @param actor Weapon actor whose controller is the owner.
+ * @param fireState Fire state with the trigger mode.
+ */
 void Weapon_UpdateAlternateTriggerCompletion(LevelActor *actor, WeaponFireState *fireState) {
     void *controller;
 
@@ -633,6 +789,11 @@ void Weapon_UpdateAlternateTriggerCompletion(LevelActor *actor, WeaponFireState 
     }
 }
 
+/**
+ * Eases the spin toward its target by mode and sets the controller's spin feedback rate.
+ * @param actor Weapon actor state view.
+ * @param fireState Fire state with the mode, spin and spin step.
+ */
 void Weapon_EaseSpinAndUpdateFeedback(struct WeaponActorStateView *actor, void *fireState) {
     f32 spinStep;
     f32 feedbackSpinStep;
@@ -661,6 +822,11 @@ void Weapon_EaseSpinAndUpdateFeedback(struct WeaponActorStateView *actor, void *
     ((struct WeaponSpinRateView *)(controller))->value = (f32) g_weaponEasedSpinClampedFeedback;
 }
 
+/**
+ * Approaches the release spin target and requests state 2 once it is reached.
+ * @param actor Weapon actor.
+ * @param fireState Fire state whose spin step is advanced.
+ */
 void Weapon_ApproachSpinPhaseAndRelease(void *actor, struct WeaponFireState *fireState) {
     f32 nextSpinStep;
     f32 target;
@@ -673,6 +839,11 @@ void Weapon_ApproachSpinPhaseAndRelease(void *actor, struct WeaponFireState *fir
     }
 }
 
+/**
+ * Translates the matrix by the actor's pitch for effect event 6.
+ * @param matrix Matrix to translate.
+ * @param eventStorage Effect event with the index and actor.
+ */
 void Weapon_TranslateEventSixByPitch(void *matrix, void *eventStorage) {
     ActorEffectEventView *event = eventStorage;
     if (event->eventIndex == 6) {
