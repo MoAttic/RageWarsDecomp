@@ -91029,22 +91029,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146DB4 0x00458DB4 (INFO) : AT(0x146DB4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_collideFloats_eu_151DB4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideFloats_eu_151DB4);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_collideStrPathCollideCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideStrPathCollideCpp);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_collideStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideStrFalse);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_collideFloats_eu_151E2C) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideFloats_eu_151E2C);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_collisionChecks .rdata.g_collisionChecks);
     }
     .debug_symbols_and_assets_earlier_146DB4.bss ADDR(.debug_symbols_and_assets_earlier_146DB4) + SIZEOF(.debug_symbols_and_assets_earlier_146DB4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91062,11 +91051,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146E68 0x00458E68 (INFO) : AT(0x146E68) SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151e68.c.o(.data);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_collisionScales .rdata.g_collisionScales);
     }
     .debug_symbols_and_assets_earlier_146E68.bss ADDR(.debug_symbols_and_assets_earlier_146E68) + SIZEOF(.debug_symbols_and_assets_earlier_146E68) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151e68.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91084,22 +91073,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146ECC 0x00458ECC (INFO) : AT(0x146ECC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_collideStrPplaneMDwmaterialflagsMaterialClimbable) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMDwmaterialflagsMaterialClimbable);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_collideStrPplaneMTypePlaneCliffType) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMTypePlaneCliffType);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_collideStrPplaneMTypePlaneWaterType) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMTypePlaneWaterType);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_collideStrPregion) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPregion);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_surfaceChecks .rdata.g_surfaceChecks);
     }
     .debug_symbols_and_assets_earlier_146ECC.bss ADDR(.debug_symbols_and_assets_earlier_146ECC) + SIZEOF(.debug_symbols_and_assets_earlier_146ECC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91111,11 +91089,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146F88 0x00458F88 (INFO) : AT(0x146F88) SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f88.c.o(.data);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_regionFlagsFragment .rdata.g_regionFlagsFragment);
     }
     .debug_symbols_and_assets_earlier_146F88.bss ADDR(.debug_symbols_and_assets_earlier_146F88) + SIZEOF(.debug_symbols_and_assets_earlier_146F88) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f88.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91127,40 +91105,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146F98 0x00458F98 (INFO) : AT(0x146F98) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_instcolFloats_eu_151F98) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolFloats_eu_151F98);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_instcolWords_eu_151FA4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolWords_eu_151FA4);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_instcolFloats_eu_151FB0) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolFloats_eu_151FB0);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_instcolStrPathInstcolCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolStrPathInstcolCpp);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_instanceChecks .rdata.g_instanceChecks);
     }
     .debug_symbols_and_assets_earlier_146F98.bss ADDR(.debug_symbols_and_assets_earlier_146F98) + SIZEOF(.debug_symbols_and_assets_earlier_146F98) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146FEC 0x00458FEC (INFO) : AT(0x146FEC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_jointcolFloats_eux_146FEC) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolFloats_eux_146FEC);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_jointcolStrJectPickupCProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolStrJectPickupCProjectsDmN);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_jointcolStrPplayerboomerangsource) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolStrPplayerboomerangsource);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_jointCollisionSource .rdata.g_jointCollisionSource);
     }
     .debug_symbols_and_assets_earlier_146FEC.bss ADDR(.debug_symbols_and_assets_earlier_146FEC) + SIZEOF(.debug_symbols_and_assets_earlier_146FEC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -91178,43 +91137,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_147068 0x00459068 (INFO) : AT(0x147068) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_jointcolStrPcollide) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPcollide);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_jointcolStrPinst) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPinst);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_jointcolStrPvstart) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPvstart);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_jointcolStrPmovebounds) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPmovebounds);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_jointcolStrPinstMPmtlastframedrawmtxs) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPinstMPmtlastframedrawmtxs);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_jointcolStrAnimObjectInfo) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrAnimObjectInfo);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_jointcolFloats_eu_1520C4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolFloats_eu_1520C4);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_jointcolStrPci) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPci);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_jointcolStrPaniminst) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPaniminst);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_jointcolStrPparticleMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPparticleMPeffect);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_jointcolStrPaniminstAhIhMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPaniminstAhIhMPi);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_jointCollisionChecks .rdata.g_jointCollisionChecks);
     }
     .debug_symbols_and_assets_earlier_147068.bss ADDR(.debug_symbols_and_assets_earlier_147068) + SIZEOF(.debug_symbols_and_assets_earlier_147068) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99817,22 +99744,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151DB4 0x00458DB4 (INFO) : AT(0x151DB4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_collideFloats_eu_151DB4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideFloats_eu_151DB4);
-        . = MAX(., 0x3C);
-        . = DEFINED(__align8_g_collideStrPathCollideCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideStrPathCollideCpp);
-        . = MAX(., 0x70);
-        . = DEFINED(__align8_g_collideStrFalse) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideStrFalse);
-        . = MAX(., 0x78);
-        . = DEFINED(__align8_g_collideFloats_eu_151E2C) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.data.g_collideFloats_eu_151E2C);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_collisionChecks .rdata.g_collisionChecks);
     }
     .debug_symbols_earlier_151DB4.bss ADDR(.debug_symbols_earlier_151DB4) + SIZEOF(.debug_symbols_earlier_151DB4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151db4.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99901,11 +99817,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151E68 0x00458E68 (INFO) : AT(0x151E68) SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151e68.c.o(.data);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_collisionScales .rdata.g_collisionScales);
     }
     .debug_symbols_earlier_151E68.bss ADDR(.debug_symbols_earlier_151E68) + SIZEOF(.debug_symbols_earlier_151E68) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151e68.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -99939,22 +99855,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151ECC 0x00458ECC (INFO) : AT(0x151ECC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_collideStrPplaneMDwmaterialflagsMaterialClimbable) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMDwmaterialflagsMaterialClimbable);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_collideStrPplaneMTypePlaneCliffType) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMTypePlaneCliffType);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_collideStrPplaneMTypePlaneWaterType) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPplaneMTypePlaneWaterType);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_collideStrPregion) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.data.g_collideStrPregion);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_surfaceChecks .rdata.g_surfaceChecks);
     }
     .debug_symbols_earlier_151ECC.bss ADDR(.debug_symbols_earlier_151ECC) + SIZEOF(.debug_symbols_earlier_151ECC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/collide_eu_151ecc.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99996,11 +99901,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151F88 0x00458F88 (INFO) : AT(0x151F88) SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f88.c.o(.data);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_regionFlagsFragment .rdata.g_regionFlagsFragment);
     }
     .debug_symbols_earlier_151F88.bss ADDR(.debug_symbols_earlier_151F88) + SIZEOF(.debug_symbols_earlier_151F88) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f88.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -100022,22 +99927,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151F98 0x00458F98 (INFO) : AT(0x151F98) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_instcolFloats_eu_151F98) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolFloats_eu_151F98);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_instcolWords_eu_151FA4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolWords_eu_151FA4);
-        . = MAX(., 0x18);
-        . = DEFINED(__align8_g_instcolFloats_eu_151FB0) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolFloats_eu_151FB0);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_instcolStrPathInstcolCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.data.g_instcolStrPathInstcolCpp);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_instanceChecks .rdata.g_instanceChecks);
     }
     .debug_symbols_earlier_151F98.bss ADDR(.debug_symbols_earlier_151F98) + SIZEOF(.debug_symbols_earlier_151F98) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/instcol_eu_151f98.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -100145,19 +100039,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151FEC 0x00458FEC (INFO) : AT(0x151FEC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_jointcolStrFalseOb) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolStrFalseOb);
-        . = MAX(., 0x8);
-        . = DEFINED(__align8_g_jointcolStrJectPickupCProjectsDmN) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolStrJectPickupCProjectsDmN);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_jointcolStrPplayerboomerangsource) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.data.g_jointcolStrPplayerboomerangsource);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_jointCollisionSource .rdata.g_jointCollisionSource);
     }
     .debug_symbols_earlier_151FEC.bss ADDR(.debug_symbols_earlier_151FEC) + SIZEOF(.debug_symbols_earlier_151FEC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/jointcol_eu_146fec.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -100175,43 +100061,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_152068 0x00459068 (INFO) : AT(0x152068) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_jointcolStrPcollide) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPcollide);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_jointcolStrPinst) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPinst);
-        . = MAX(., 0x14);
-        . = DEFINED(__align8_g_jointcolStrPvstart) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPvstart);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_jointcolStrPmovebounds) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPmovebounds);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_jointcolStrPinstMPmtlastframedrawmtxs) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPinstMPmtlastframedrawmtxs);
-        . = MAX(., 0x48);
-        . = DEFINED(__align8_g_jointcolStrAnimObjectInfo) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrAnimObjectInfo);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_jointcolFloats_eu_1520C4) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolFloats_eu_1520C4);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_jointcolStrPci) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPci);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_jointcolStrPaniminst) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPaniminst);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_jointcolStrPparticleMPeffect) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPparticleMPeffect);
-        . = MAX(., 0x8C);
-        . = DEFINED(__align8_g_jointcolStrPaniminstAhIhMPi) ? ALIGN(8) : .;
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.data.g_jointcolStrPaniminstAhIhMPi);
+        Source/Engine/Unicol/collision_literals.c.o(.rodata.g_jointCollisionChecks .rdata.g_jointCollisionChecks);
     }
     .debug_symbols_earlier_152068.bss ADDR(.debug_symbols_earlier_152068) + SIZEOF(.debug_symbols_earlier_152068) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Unicol/jointcol_eu_152068.c.o(.bss .sbss COMMON);
+        Source/Engine/Unicol/collision_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
