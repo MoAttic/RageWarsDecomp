@@ -89224,8 +89224,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1437F8 0x004557F8 (INFO) : AT(0x1437F8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1437F8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1437F8);
+        . = DEFINED(__align8_g_earlyMaterialFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyMaterialFirstDispatch);
     }
     .debug_symbols_and_assets_earlier_1437F8.bss ADDR(.debug_symbols_and_assets_earlier_1437F8) + SIZEOF(.debug_symbols_and_assets_earlier_1437F8) (INFO) : SUBALIGN(1)
     {
@@ -89246,8 +89246,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_143830 0x00455830 (INFO) : AT(0x143830) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_143830) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_143830);
+        . = DEFINED(__align8_g_earlyMaterialSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyMaterialSecondDispatch);
     }
     .debug_symbols_and_assets_earlier_143830.bss ADDR(.debug_symbols_and_assets_earlier_143830) + SIZEOF(.debug_symbols_and_assets_earlier_143830) (INFO) : SUBALIGN(1)
     {
@@ -89278,8 +89278,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_143F28 0x00455F28 (INFO) : AT(0x143F28) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_143F28) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_143F28);
+        . = DEFINED(__align8_g_particleElevenCaseJumpTableFirst) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_particleElevenCaseJumpTableFirst);
     }
     .debug_symbols_and_assets_earlier_143F28.bss ADDR(.debug_symbols_and_assets_earlier_143F28) + SIZEOF(.debug_symbols_and_assets_earlier_143F28) (INFO) : SUBALIGN(1)
     {
@@ -89300,8 +89300,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_144018 0x00456018 (INFO) : AT(0x144018) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_144018) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_144018);
+        . = DEFINED(__align8_g_particleElevenCaseJumpTableSecond) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_particleElevenCaseJumpTableSecond);
     }
     .debug_symbols_and_assets_earlier_144018.bss ADDR(.debug_symbols_and_assets_earlier_144018) + SIZEOF(.debug_symbols_and_assets_earlier_144018) (INFO) : SUBALIGN(1)
     {
@@ -89322,8 +89322,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_144218 0x00456218 (INFO) : AT(0x144218) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_144218) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_144218);
+        . = DEFINED(__align8_g_earlyParticleSixWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyParticleSixWayDispatch);
     }
     .debug_symbols_and_assets_earlier_144218.bss ADDR(.debug_symbols_and_assets_earlier_144218) + SIZEOF(.debug_symbols_and_assets_earlier_144218) (INFO) : SUBALIGN(1)
     {
@@ -89344,8 +89344,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_144640 0x00456640 (INFO) : AT(0x144640) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_144640) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_144640);
+        . = DEFINED(__align8_g_earlyParticleSevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyParticleSevenWayDispatch);
     }
     .debug_symbols_and_assets_earlier_144640.bss ADDR(.debug_symbols_and_assets_earlier_144640) + SIZEOF(.debug_symbols_and_assets_earlier_144640) (INFO) : SUBALIGN(1)
     {
@@ -89662,8 +89662,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_145558 0x00457558 (INFO) : AT(0x145558) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_145558) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_145558);
+        . = DEFINED(__align8_g_earlySceneDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlySceneDispatch);
     }
     .debug_symbols_and_assets_earlier_145558.bss ADDR(.debug_symbols_and_assets_earlier_145558) + SIZEOF(.debug_symbols_and_assets_earlier_145558) (INFO) : SUBALIGN(1)
     {
@@ -89684,8 +89684,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_145C50 0x00457C50 (INFO) : AT(0x145C50) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_145C50) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_145C50);
+        . = DEFINED(__align8_g_earlySceneResourcesDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlySceneResourcesDispatch);
     }
     .debug_symbols_and_assets_earlier_145C50.bss ADDR(.debug_symbols_and_assets_earlier_145C50) + SIZEOF(.debug_symbols_and_assets_earlier_145C50) (INFO) : SUBALIGN(1)
     {
@@ -89722,8 +89722,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_146548 0x00458548 (INFO) : AT(0x146548) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_146548) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_146548);
+        . = DEFINED(__align8_g_schedJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_schedJumpTable);
     }
     .debug_symbols_and_assets_earlier_146548.bss ADDR(.debug_symbols_and_assets_earlier_146548) + SIZEOF(.debug_symbols_and_assets_earlier_146548) (INFO) : SUBALIGN(1)
     {
@@ -89832,8 +89832,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_146B28 0x00458B28 (INFO) : AT(0x146B28) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_146B28) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_146B28);
+        . = DEFINED(__align8_g_textloadTwelveCaseJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_textloadTwelveCaseJumpTable);
     }
     .debug_symbols_and_assets_earlier_146B28.bss ADDR(.debug_symbols_and_assets_earlier_146B28) + SIZEOF(.debug_symbols_and_assets_earlier_146B28) (INFO) : SUBALIGN(1)
     {
@@ -89854,8 +89854,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_146C78 0x00458C78 (INFO) : AT(0x146C78) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_146C78) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_146C78);
+        . = DEFINED(__align8_g_textloadSixCaseJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_textloadSixCaseJumpTable);
     }
     .debug_symbols_and_assets_earlier_146C78.bss ADDR(.debug_symbols_and_assets_earlier_146C78) + SIZEOF(.debug_symbols_and_assets_earlier_146C78) (INFO) : SUBALIGN(1)
     {
@@ -89918,8 +89918,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_146E48 0x00458E48 (INFO) : AT(0x146E48) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_146E48) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_146E48);
+        . = DEFINED(__align8_g_earlyCollisionFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyCollisionFirstDispatch);
     }
     .debug_symbols_and_assets_earlier_146E48.bss ADDR(.debug_symbols_and_assets_earlier_146E48) + SIZEOF(.debug_symbols_and_assets_earlier_146E48) (INFO) : SUBALIGN(1)
     {
@@ -89940,8 +89940,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_146EA8 0x00458EA8 (INFO) : AT(0x146EA8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_146EA8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_146EA8);
+        . = DEFINED(__align8_g_earlyCollisionSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyCollisionSecondDispatch);
     }
     .debug_symbols_and_assets_earlier_146EA8.bss ADDR(.debug_symbols_and_assets_earlier_146EA8) + SIZEOF(.debug_symbols_and_assets_earlier_146EA8) (INFO) : SUBALIGN(1)
     {
@@ -90004,8 +90004,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_147050 0x00459050 (INFO) : AT(0x147050) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_147050) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_147050);
+        . = DEFINED(__align8_g_earlyJointCollisionDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyJointCollisionDispatch);
     }
     .debug_symbols_and_assets_earlier_147050.bss ADDR(.debug_symbols_and_assets_earlier_147050) + SIZEOF(.debug_symbols_and_assets_earlier_147050) (INFO) : SUBALIGN(1)
     {
@@ -90240,8 +90240,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_148090 0x0045A090 (INFO) : AT(0x148090) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_148090) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_148090);
+        . = DEFINED(__align8_g_earlyInstanceNineWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceNineWayDispatch);
     }
     .debug_symbols_and_assets_earlier_148090.bss ADDR(.debug_symbols_and_assets_earlier_148090) + SIZEOF(.debug_symbols_and_assets_earlier_148090) (INFO) : SUBALIGN(1)
     {
@@ -90267,8 +90267,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1480C0 0x0045A0C0 (INFO) : AT(0x1480C0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1480C0) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1480C0);
+        . = DEFINED(__align8_g_earlyInstanceThirteenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceThirteenWayDispatch);
     }
     .debug_symbols_and_assets_earlier_1480C0.bss ADDR(.debug_symbols_and_assets_earlier_1480C0) + SIZEOF(.debug_symbols_and_assets_earlier_1480C0) (INFO) : SUBALIGN(1)
     {
@@ -90289,8 +90289,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1480F8 0x0045A0F8 (INFO) : AT(0x1480F8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1480F8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1480F8);
+        . = DEFINED(__align8_g_earlyInstanceBinaryDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceBinaryDispatch);
     }
     .debug_symbols_and_assets_earlier_1480F8.bss ADDR(.debug_symbols_and_assets_earlier_1480F8) + SIZEOF(.debug_symbols_and_assets_earlier_1480F8) (INFO) : SUBALIGN(1)
     {
@@ -90311,8 +90311,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_148138 0x0045A138 (INFO) : AT(0x148138) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_148138) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_148138);
+        . = DEFINED(__align8_g_earlyInstanceElevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceElevenWayDispatch);
     }
     .debug_symbols_and_assets_earlier_148138.bss ADDR(.debug_symbols_and_assets_earlier_148138) + SIZEOF(.debug_symbols_and_assets_earlier_148138) (INFO) : SUBALIGN(1)
     {
@@ -90335,8 +90335,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_148170 0x0045A170 (INFO) : AT(0x148170) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_148170) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_148170);
+        . = DEFINED(__align8_g_earlyInstanceFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceFirstDispatch);
     }
     .debug_symbols_and_assets_earlier_148170.bss ADDR(.debug_symbols_and_assets_earlier_148170) + SIZEOF(.debug_symbols_and_assets_earlier_148170) (INFO) : SUBALIGN(1)
     {
@@ -90359,8 +90359,8 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1481B8 0x0045A1B8 (INFO) : AT(0x1481B8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1481B8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1481B8);
+        . = DEFINED(__align8_g_earlyInstanceSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceSecondDispatch);
     }
     .debug_symbols_and_assets_earlier_1481B8.bss ADDR(.debug_symbols_and_assets_earlier_1481B8) + SIZEOF(.debug_symbols_and_assets_earlier_1481B8) (INFO) : SUBALIGN(1)
     {
@@ -92209,8 +92209,8 @@ SECTIONS
     .debug_symbols_earlier_14D918 0x00454918 (INFO) : AT(0x14D918) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14D918) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14D918);
+        . = DEFINED(__align8_g_earlyGeometryDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyGeometryDispatch);
     }
     .debug_symbols_earlier_14D918.bss ADDR(.debug_symbols_earlier_14D918) + SIZEOF(.debug_symbols_earlier_14D918) (INFO) : SUBALIGN(1)
     {
@@ -92247,8 +92247,8 @@ SECTIONS
     .debug_symbols_earlier_14DA60 0x00454A60 (INFO) : AT(0x14DA60) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14DA60) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14DA60);
+        . = DEFINED(__align8_g_earlyGeometryFirstSevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyGeometryFirstSevenWayDispatch);
     }
     .debug_symbols_earlier_14DA60.bss ADDR(.debug_symbols_earlier_14DA60) + SIZEOF(.debug_symbols_earlier_14DA60) (INFO) : SUBALIGN(1)
     {
@@ -92269,8 +92269,8 @@ SECTIONS
     .debug_symbols_earlier_14DA90 0x00454A90 (INFO) : AT(0x14DA90) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14DA90) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14DA90);
+        . = DEFINED(__align8_g_earlyGeometrySecondSevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyGeometrySecondSevenWayDispatch);
     }
     .debug_symbols_earlier_14DA90.bss ADDR(.debug_symbols_earlier_14DA90) + SIZEOF(.debug_symbols_earlier_14DA90) (INFO) : SUBALIGN(1)
     {
@@ -92297,8 +92297,8 @@ SECTIONS
     .debug_symbols_earlier_14DAC0 0x00454AC0 (INFO) : AT(0x14DAC0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14DAC0) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14DAC0);
+        . = DEFINED(__align8_g_earlyGeometryThirdSevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyGeometryThirdSevenWayDispatch);
     }
     .debug_symbols_earlier_14DAC0.bss ADDR(.debug_symbols_earlier_14DAC0) + SIZEOF(.debug_symbols_earlier_14DAC0) (INFO) : SUBALIGN(1)
     {
@@ -92860,8 +92860,8 @@ SECTIONS
     .debug_symbols_earlier_14E7F8 0x004557F8 (INFO) : AT(0x14E7F8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14E7F8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14E7F8);
+        . = DEFINED(__align8_g_earlyMaterialFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyMaterialFirstDispatch);
     }
     .debug_symbols_earlier_14E7F8.bss ADDR(.debug_symbols_earlier_14E7F8) + SIZEOF(.debug_symbols_earlier_14E7F8) (INFO) : SUBALIGN(1)
     {
@@ -92882,8 +92882,8 @@ SECTIONS
     .debug_symbols_earlier_14E830 0x00455830 (INFO) : AT(0x14E830) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14E830) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14E830);
+        . = DEFINED(__align8_g_earlyMaterialSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyMaterialSecondDispatch);
     }
     .debug_symbols_earlier_14E830.bss ADDR(.debug_symbols_earlier_14E830) + SIZEOF(.debug_symbols_earlier_14E830) (INFO) : SUBALIGN(1)
     {
@@ -93354,8 +93354,8 @@ SECTIONS
     .debug_symbols_earlier_14EF28 0x00455F28 (INFO) : AT(0x14EF28) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14EF28) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14EF28);
+        . = DEFINED(__align8_g_particleElevenCaseJumpTableFirst) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_particleElevenCaseJumpTableFirst);
     }
     .debug_symbols_earlier_14EF28.bss ADDR(.debug_symbols_earlier_14EF28) + SIZEOF(.debug_symbols_earlier_14EF28) (INFO) : SUBALIGN(1)
     {
@@ -93396,8 +93396,8 @@ SECTIONS
     .debug_symbols_earlier_14F018 0x00456018 (INFO) : AT(0x14F018) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14F018) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14F018);
+        . = DEFINED(__align8_g_particleElevenCaseJumpTableSecond) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_particleElevenCaseJumpTableSecond);
     }
     .debug_symbols_earlier_14F018.bss ADDR(.debug_symbols_earlier_14F018) + SIZEOF(.debug_symbols_earlier_14F018) (INFO) : SUBALIGN(1)
     {
@@ -93450,8 +93450,8 @@ SECTIONS
     .debug_symbols_earlier_14F218 0x00456218 (INFO) : AT(0x14F218) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14F218) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14F218);
+        . = DEFINED(__align8_g_earlyParticleSixWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyParticleSixWayDispatch);
     }
     .debug_symbols_earlier_14F218.bss ADDR(.debug_symbols_earlier_14F218) + SIZEOF(.debug_symbols_earlier_14F218) (INFO) : SUBALIGN(1)
     {
@@ -93530,8 +93530,8 @@ SECTIONS
     .debug_symbols_earlier_14F640 0x00456640 (INFO) : AT(0x14F640) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_14F640) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_14F640);
+        . = DEFINED(__align8_g_earlyParticleSevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyParticleSevenWayDispatch);
     }
     .debug_symbols_earlier_14F640.bss ADDR(.debug_symbols_earlier_14F640) + SIZEOF(.debug_symbols_earlier_14F640) (INFO) : SUBALIGN(1)
     {
@@ -94271,8 +94271,8 @@ SECTIONS
     .debug_symbols_earlier_150558 0x00457558 (INFO) : AT(0x150558) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_150558) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_150558);
+        . = DEFINED(__align8_g_earlySceneDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlySceneDispatch);
     }
     .debug_symbols_earlier_150558.bss ADDR(.debug_symbols_earlier_150558) + SIZEOF(.debug_symbols_earlier_150558) (INFO) : SUBALIGN(1)
     {
@@ -94549,8 +94549,8 @@ SECTIONS
     .debug_symbols_earlier_150C50 0x00457C50 (INFO) : AT(0x150C50) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_150C50) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_150C50);
+        . = DEFINED(__align8_g_earlySceneResourcesDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlySceneResourcesDispatch);
     }
     .debug_symbols_earlier_150C50.bss ADDR(.debug_symbols_earlier_150C50) + SIZEOF(.debug_symbols_earlier_150C50) (INFO) : SUBALIGN(1)
     {
@@ -94724,8 +94724,8 @@ SECTIONS
     .debug_symbols_earlier_151548 0x00458548 (INFO) : AT(0x151548) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_151548) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_151548);
+        . = DEFINED(__align8_g_schedJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_schedJumpTable);
     }
     .debug_symbols_earlier_151548.bss ADDR(.debug_symbols_earlier_151548) + SIZEOF(.debug_symbols_earlier_151548) (INFO) : SUBALIGN(1)
     {
@@ -94830,8 +94830,8 @@ SECTIONS
     .debug_symbols_earlier_151B28 0x00458B28 (INFO) : AT(0x151B28) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_151B28) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_151B28);
+        . = DEFINED(__align8_g_textloadTwelveCaseJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_textloadTwelveCaseJumpTable);
     }
     .debug_symbols_earlier_151B28.bss ADDR(.debug_symbols_earlier_151B28) + SIZEOF(.debug_symbols_earlier_151B28) (INFO) : SUBALIGN(1)
     {
@@ -94878,8 +94878,8 @@ SECTIONS
     .debug_symbols_earlier_151C78 0x00458C78 (INFO) : AT(0x151C78) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_151C78) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_151C78);
+        . = DEFINED(__align8_g_textloadSixCaseJumpTable) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_textloadSixCaseJumpTable);
     }
     .debug_symbols_earlier_151C78.bss ADDR(.debug_symbols_earlier_151C78) + SIZEOF(.debug_symbols_earlier_151C78) (INFO) : SUBALIGN(1)
     {
@@ -94979,8 +94979,8 @@ SECTIONS
     .debug_symbols_earlier_151E48 0x00458E48 (INFO) : AT(0x151E48) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_151E48) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_151E48);
+        . = DEFINED(__align8_g_earlyCollisionFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyCollisionFirstDispatch);
     }
     .debug_symbols_earlier_151E48.bss ADDR(.debug_symbols_earlier_151E48) + SIZEOF(.debug_symbols_earlier_151E48) (INFO) : SUBALIGN(1)
     {
@@ -95001,8 +95001,8 @@ SECTIONS
     .debug_symbols_earlier_151EA8 0x00458EA8 (INFO) : AT(0x151EA8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_151EA8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_151EA8);
+        . = DEFINED(__align8_g_earlyCollisionSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyCollisionSecondDispatch);
     }
     .debug_symbols_earlier_151EA8.bss ADDR(.debug_symbols_earlier_151EA8) + SIZEOF(.debug_symbols_earlier_151EA8) (INFO) : SUBALIGN(1)
     {
@@ -95129,8 +95129,8 @@ SECTIONS
     .debug_symbols_earlier_152050 0x00459050 (INFO) : AT(0x152050) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_152050) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_152050);
+        . = DEFINED(__align8_g_earlyJointCollisionDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyJointCollisionDispatch);
     }
     .debug_symbols_earlier_152050.bss ADDR(.debug_symbols_earlier_152050) + SIZEOF(.debug_symbols_earlier_152050) (INFO) : SUBALIGN(1)
     {
@@ -95495,8 +95495,8 @@ SECTIONS
     .debug_symbols_earlier_153090 0x0045A090 (INFO) : AT(0x153090) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_153090) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_153090);
+        . = DEFINED(__align8_g_earlyInstanceNineWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceNineWayDispatch);
     }
     .debug_symbols_earlier_153090.bss ADDR(.debug_symbols_earlier_153090) + SIZEOF(.debug_symbols_earlier_153090) (INFO) : SUBALIGN(1)
     {
@@ -95522,8 +95522,8 @@ SECTIONS
     .debug_symbols_earlier_1530C0 0x0045A0C0 (INFO) : AT(0x1530C0) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_1530C0) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_1530C0);
+        . = DEFINED(__align8_g_earlyInstanceThirteenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceThirteenWayDispatch);
     }
     .debug_symbols_earlier_1530C0.bss ADDR(.debug_symbols_earlier_1530C0) + SIZEOF(.debug_symbols_earlier_1530C0) (INFO) : SUBALIGN(1)
     {
@@ -95550,8 +95550,8 @@ SECTIONS
     .debug_symbols_earlier_1530F8 0x0045A0F8 (INFO) : AT(0x1530F8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_1530F8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_1530F8);
+        . = DEFINED(__align8_g_earlyInstanceBinaryDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceBinaryDispatch);
     }
     .debug_symbols_earlier_1530F8.bss ADDR(.debug_symbols_earlier_1530F8) + SIZEOF(.debug_symbols_earlier_1530F8) (INFO) : SUBALIGN(1)
     {
@@ -95572,8 +95572,8 @@ SECTIONS
     .debug_symbols_earlier_153138 0x0045A138 (INFO) : AT(0x153138) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_153138) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_153138);
+        . = DEFINED(__align8_g_earlyInstanceElevenWayDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceElevenWayDispatch);
     }
     .debug_symbols_earlier_153138.bss ADDR(.debug_symbols_earlier_153138) + SIZEOF(.debug_symbols_earlier_153138) (INFO) : SUBALIGN(1)
     {
@@ -95594,8 +95594,8 @@ SECTIONS
     .debug_symbols_earlier_153170 0x0045A170 (INFO) : AT(0x153170) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_153170) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_153170);
+        . = DEFINED(__align8_g_earlyInstanceFirstDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceFirstDispatch);
     }
     .debug_symbols_earlier_153170.bss ADDR(.debug_symbols_earlier_153170) + SIZEOF(.debug_symbols_earlier_153170) (INFO) : SUBALIGN(1)
     {
@@ -95616,8 +95616,8 @@ SECTIONS
     .debug_symbols_earlier_1531B8 0x0045A1B8 (INFO) : AT(0x1531B8) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eu_1531B8) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eu_1531B8);
+        . = DEFINED(__align8_g_earlyInstanceSecondDispatch) ? ALIGN(8) : .;
+        Source/Engine/earlier_dispatch.c.o(.data.g_earlyInstanceSecondDispatch);
     }
     .debug_symbols_earlier_1531B8.bss ADDR(.debug_symbols_earlier_1531B8) + SIZEOF(.debug_symbols_earlier_1531B8) (INFO) : SUBALIGN(1)
     {
