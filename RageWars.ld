@@ -69398,6 +69398,8 @@ SECTIONS
         . = MAX(., 0x2208);
         . = DEFINED(__align8_g_usRev1Text_goBack) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.g_usRev1Text_goBack);
+        . = MAX(., 0x2210);
+        Source/Data/menu_label_slots.c.o(.data.g_usRev1Text_displayOptionsCells);
         . = MAX(., 0x2268);
         . = DEFINED(__align8_s_bloodScoreMenu_Choose) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.s_bloodScoreMenu_Choose);
@@ -69533,6 +69535,8 @@ SECTIONS
         . = MAX(., 0x258C);
         . = DEFINED(__align8_g_PakOkLabelStorage) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.g_PakOkLabelStorage);
+        . = MAX(., 0x2590);
+        Source/Data/menu_label_slots.c.o(.data.g_usRev1Text_pakMenuCells);
         . = MAX(., 0x2778);
         . = DEFINED(__align8_g_saveLoadHealthAmmoMenuTextPool) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.g_saveLoadHealthAmmoMenuTextPool);
@@ -69548,6 +69552,8 @@ SECTIONS
         . = MAX(., 0x2798);
         . = DEFINED(__align8_g_usRev1Text_goBackSaveLoadMenu) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.g_usRev1Text_goBackSaveLoadMenu);
+        . = MAX(., 0x27A0);
+        Source/Data/menu_label_slots.c.o(.data.g_usRev1Text_saveLoadMenuCells);
         . = MAX(., 0x27C8);
         . = DEFINED(__align8_g_hitLocationMessageText) ? ALIGN(8) : .;
         Source/Data/Frontend/H/constants.c.o(.data.g_hitLocationMessageText);

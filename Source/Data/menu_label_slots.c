@@ -135,6 +135,11 @@ void *g_matchOptionLabelSlots[88] = {
 
 #if defined(VERSION_US_REV1)
 
+/* Each directory entry points to its own four byte empty string. */
+char g_usRev1Text_displayOptionsCells[22][4] = { { 0 } };
+char g_usRev1Text_pakMenuCells[122][4] = { { 0 } };
+char g_usRev1Text_saveLoadMenuCells[10][4] = { { 0 } };
+
 void *k_cheatMenuTextCells[22] = {
     g_usRev1Text_displayOptionsCells[0], g_usRev1Text_displayOptionsCells[1], g_usRev1Text_displayOptionsCells[2], g_usRev1Text_displayOptionsCells[3],
     g_usRev1Text_displayOptionsCells[4], g_usRev1Text_displayOptionsCells[5], g_usRev1Text_displayOptionsCells[6], g_usRev1Text_displayOptionsCells[7],

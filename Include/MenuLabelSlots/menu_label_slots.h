@@ -564,7 +564,7 @@ extern char g_usRev1Text_playerSpeedDefault[]; /* "player speed : default" */
 extern char g_usRev1Text_default[]; /* "default" */
 extern char g_usRev1Text_lowHealth[]; /* "low health" */
 /* Runs of empty 4-byte text cells. */
-extern char g_usRev1Text_displayOptionsCells[][4];
-extern char g_usRev1Text_pakMenuCells[][4];
-extern char g_usRev1Text_saveLoadMenuCells[][4];
+extern char g_usRev1Text_displayOptionsCells[22][4];
+extern char g_usRev1Text_pakMenuCells[122][4];
+extern char g_usRev1Text_saveLoadMenuCells[10][4];
 #endif
