@@ -90046,38 +90046,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1436DC 0x004556DC (INFO) : AT(0x1436DC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_mapWords_eu_14E6DC) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapWords_eu_14E6DC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_mapFloats_eu_14E6E0) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapFloats_eu_14E6E0);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_mapStrPathMapCpp) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrPathMapCpp);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_mapStrCregionCusetGetblockcountPusregions) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrCregionCusetGetblockcountPusregions);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_mapStrConnectionsICvertex0) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrConnectionsICvertex0);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_mapStrConnectionsICvertexNload) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrConnectionsICvertexNload);
+        Source/Engine/map_literals.c.o(.rodata.g_mapChecks .rdata.g_mapChecks);
     }
     .debug_symbols_and_assets_earlier_1436DC.bss ADDR(.debug_symbols_and_assets_earlier_1436DC) + SIZEOF(.debug_symbols_and_assets_earlier_1436DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/map_eu_14e6dc.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1437A0 0x004557A0 (INFO) : AT(0x1437A0) SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e7a0.c.o(.data);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableLimits .rdata.g_matrixTableLimits);
     }
     .debug_symbols_and_assets_earlier_1437A0.bss ADDR(.debug_symbols_and_assets_earlier_1437A0) + SIZEOF(.debug_symbols_and_assets_earlier_1437A0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e7a0.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90095,11 +90078,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_143824 0x00455824 (INFO) : AT(0x143824) SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e824.c.o(.data);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableScales .rdata.g_matrixTableScales);
     }
     .debug_symbols_and_assets_earlier_143824.bss ADDR(.debug_symbols_and_assets_earlier_143824) + SIZEOF(.debug_symbols_and_assets_earlier_143824) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e824.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90117,34 +90100,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14385C 0x0045585C (INFO) : AT(0x14385C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_mattableFloats_eu_14E85C) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableFloats_eu_14E85C);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_mattableStrPathMattableCpp) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrPathMattableCpp);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_mattableStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrPthis);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_mattableStrMatrices) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrMatrices);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_mattableStrNtotal) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_mattableStrNtotal10) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal10);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_mattableStrNtotal0) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal0);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_mattableStrMaxAllocatedMatrices) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrMaxAllocatedMatrices);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableChecks .rdata.g_matrixTableChecks);
     }
     .debug_symbols_and_assets_earlier_14385C.bss ADDR(.debug_symbols_and_assets_earlier_14385C) + SIZEOF(.debug_symbols_and_assets_earlier_14385C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e85c.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -90963,19 +90923,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_146C90 0x00458C90 (INFO) : AT(0x146C90) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_visdataStrPathVisdataCpp) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrPathVisdataCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_visdataStrDwblockcount0) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrDwblockcount0);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_visdataStrInstancenumDwbitdata) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrInstancenumDwbitdata);
+        Source/Engine/map_literals.c.o(.rodata.g_visibilityChecks .rdata.g_visibilityChecks);
     }
     .debug_symbols_and_assets_earlier_146C90.bss ADDR(.debug_symbols_and_assets_earlier_146C90) + SIZEOF(.debug_symbols_and_assets_earlier_146C90) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/visdata_eu_151c90.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96347,28 +96299,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14E6DC 0x004556DC (INFO) : AT(0x14E6DC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_mapWords_eu_14E6DC) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapWords_eu_14E6DC);
-        . = MAX(., 0x4);
-        . = DEFINED(__align8_g_mapFloats_eu_14E6E0) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapFloats_eu_14E6E0);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_mapStrPathMapCpp) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrPathMapCpp);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_mapStrCregionCusetGetblockcountPusregions) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrCregionCusetGetblockcountPusregions);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_mapStrConnectionsICvertex0) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrConnectionsICvertex0);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_mapStrConnectionsICvertexNload) ? ALIGN(8) : .;
-        Leftover/Engine/map_eu_14e6dc.c.o(.data.g_mapStrConnectionsICvertexNload);
+        Source/Engine/map_literals.c.o(.rodata.g_mapChecks .rdata.g_mapChecks);
     }
     .debug_symbols_earlier_14E6DC.bss ADDR(.debug_symbols_earlier_14E6DC) + SIZEOF(.debug_symbols_earlier_14E6DC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/map_eu_14e6dc.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -96438,11 +96373,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14E7A0 0x004557A0 (INFO) : AT(0x14E7A0) SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e7a0.c.o(.data);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableLimits .rdata.g_matrixTableLimits);
     }
     .debug_symbols_earlier_14E7A0.bss ADDR(.debug_symbols_earlier_14E7A0) + SIZEOF(.debug_symbols_earlier_14E7A0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e7a0.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -96460,11 +96395,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14E824 0x00455824 (INFO) : AT(0x14E824) SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e824.c.o(.data);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableScales .rdata.g_matrixTableScales);
     }
     .debug_symbols_earlier_14E824.bss ADDR(.debug_symbols_earlier_14E824) + SIZEOF(.debug_symbols_earlier_14E824) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e824.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -96503,34 +96438,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_14E85C 0x0045585C (INFO) : AT(0x14E85C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_mattableFloats_eu_14E85C) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableFloats_eu_14E85C);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_mattableStrPathMattableCpp) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrPathMattableCpp);
-        . = MAX(., 0xC4);
-        . = DEFINED(__align8_g_mattableStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrPthis);
-        . = MAX(., 0xCC);
-        . = DEFINED(__align8_g_mattableStrMatrices) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrMatrices);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_mattableStrNtotal) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal);
-        . = MAX(., 0xE0);
-        . = DEFINED(__align8_g_mattableStrNtotal10) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal10);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_mattableStrNtotal0) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrNtotal0);
-        . = MAX(., 0x100);
-        . = DEFINED(__align8_g_mattableStrMaxAllocatedMatrices) ? ALIGN(8) : .;
-        Leftover/Engine/mattable_eu_14e85c.c.o(.data.g_mattableStrMaxAllocatedMatrices);
+        Source/Engine/map_literals.c.o(.rodata.g_matrixTableChecks .rdata.g_matrixTableChecks);
     }
     .debug_symbols_earlier_14E85C.bss ADDR(.debug_symbols_earlier_14E85C) + SIZEOF(.debug_symbols_earlier_14E85C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/mattable_eu_14e85c.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99476,19 +99388,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_151C90 0x00458C90 (INFO) : AT(0x151C90) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_visdataStrPathVisdataCpp) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrPathVisdataCpp);
-        . = MAX(., 0x30);
-        . = DEFINED(__align8_g_visdataStrDwblockcount0) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrDwblockcount0);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_visdataStrInstancenumDwbitdata) ? ALIGN(8) : .;
-        Leftover/Engine/visdata_eu_151c90.c.o(.data.g_visdataStrInstancenumDwbitdata);
+        Source/Engine/map_literals.c.o(.rodata.g_visibilityChecks .rdata.g_visibilityChecks);
     }
     .debug_symbols_earlier_151C90.bss ADDR(.debug_symbols_earlier_151C90) + SIZEOF(.debug_symbols_earlier_151C90) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/visdata_eu_151c90.c.o(.bss .sbss COMMON);
+        Source/Engine/map_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
