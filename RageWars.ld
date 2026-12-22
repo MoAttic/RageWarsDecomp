@@ -105168,129 +105168,44 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C6110 0x0044E110 (INFO) : AT(0x1C6110) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6110) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6110);
+        . = DEFINED(__align8_g_earlierSnapshotItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierSnapshotItems);
         . = MAX(., 0x318);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6428) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6428);
-        . = MAX(., 0x33C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C644C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C644C);
-        . = MAX(., 0x360);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6470) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6470);
-        . = MAX(., 0x384);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6494) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6494);
-        . = MAX(., 0x3A8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C64B8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C64B8);
+        . = DEFINED(__align8_g_earlierSnapshotScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierSnapshotScreens);
         . = MAX(., 0x3CC);
-        . = DEFINED(__align8_g_menuLeftover_de_1C64DC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C64DC);
+        . = DEFINED(__align8_g_earlierTimerPromptItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierTimerPromptItems);
         . = MAX(., 0x534);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6644) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6644);
-        . = MAX(., 0x558);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6668) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6668);
+        . = DEFINED(__align8_g_earlierTimerPromptScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierTimerPromptScreens);
         . = MAX(., 0x57C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C668C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C668C);
+        . = DEFINED(__align8_g_earlierProfilePreviewItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierProfilePreviewItems);
         . = MAX(., 0x6C0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C67D0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C67D0);
-        . = MAX(., 0x6E4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C67F4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C67F4);
-        . = MAX(., 0x708);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6818) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6818);
+        . = DEFINED(__align8_g_earlierProfilePreviewScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierProfilePreviewScreens);
         . = MAX(., 0x72C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C683C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C683C);
+        . = DEFINED(__align8_g_earlierPakPromptItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakPromptItems);
         . = MAX(., 0x84C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C695C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C695C);
-        . = MAX(., 0x870);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6980) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6980);
-        . = MAX(., 0x894);
-        . = DEFINED(__align8_g_menuLeftover_de_1C69A4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C69A4);
-        . = MAX(., 0x8B8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C69C8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C69C8);
-        . = MAX(., 0x8DC);
-        . = DEFINED(__align8_g_menuLeftover_de_1C69EC) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C69EC);
-        . = MAX(., 0x900);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6A10) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6A10);
-        . = MAX(., 0x924);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6A34) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6A34);
-        . = MAX(., 0x948);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6A58) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6A58);
-        . = MAX(., 0x96C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6A7C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6A7C);
-        . = MAX(., 0x990);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6AA0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6AA0);
-        . = MAX(., 0x9B4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6AC4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6AC4);
-        . = MAX(., 0x9D8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6AE8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6AE8);
-        . = MAX(., 0x9FC);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6B0C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6B0C);
-        . = MAX(., 0xA20);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6B30) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6B30);
-        . = MAX(., 0xA44);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6B54) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6B54);
-        . = MAX(., 0xA68);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6B78) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6B78);
-        . = MAX(., 0xA8C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6B9C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6B9C);
+        . = DEFINED(__align8_g_earlierPakPromptScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakPromptScreens);
         . = MAX(., 0xAB0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6BC0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6BC0);
+        . = DEFINED(__align8_g_earlierPakHeadingItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakHeadingItems);
         . = MAX(., 0xBD0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6CE0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6CE0);
-        . = MAX(., 0xBF4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6D04) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6D04);
+        . = DEFINED(__align8_g_earlierPakHeadingScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakHeadingScreens);
         . = MAX(., 0xC18);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6D28) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6D28);
+        . = DEFINED(__align8_g_earlierPakOperationItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakOperationItems);
         . = MAX(., 0xD38);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6E48) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6E48);
-        . = MAX(., 0xD5C);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6E6C) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6E6C);
-        . = MAX(., 0xD80);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6E90) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6E90);
-        . = MAX(., 0xDA4);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6EB4) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6EB4);
-        . = MAX(., 0xDC8);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6ED8) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.data.g_menuLeftover_de_1C6ED8);
+        . = DEFINED(__align8_g_earlierPakOperationScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierPakOperationScreens);
     }
     .debug_symbols_and_assets_earlier_1C6110.bss ADDR(.debug_symbols_and_assets_earlier_1C6110) + SIZEOF(.debug_symbols_and_assets_earlier_1C6110) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c6110.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105352,23 +105267,22 @@ SECTIONS
     {
         . = MAX(., 0x0);
         . = DEFINED(__align8_g_optionFlagRows) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.data.g_optionFlagRows);
+        Source/Menu/Build/pak_options_de.c.o(.data.g_optionFlagRows);
         . = MAX(., 0xC0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C6FC0) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.data.g_menuLeftover_de_1C6FC0);
+        . = DEFINED(__align8_g_earlierCodeEntryItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierCodeEntryItems);
         . = MAX(., 0x564);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7464) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.data.g_menuLeftover_de_1C7464);
+        . = DEFINED(__align8_g_earlierCodeEntryScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierCodeEntryScreens);
         . = MAX(., 0x588);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7488) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.data.g_menuLeftover_de_1C7488);
+        . = DEFINED(__align8_g_earlierOptionBitsItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierOptionBitsItems);
         . = MAX(., 0x858);
-        . = DEFINED(__align8_g_menuLeftover_de_1C7758) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.data.g_menuLeftover_de_1C7758);
+        . = DEFINED(__align8_g_earlierOptionBitsScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierOptionBitsScreens);
     }
     .debug_symbols_and_assets_earlier_1C6F00.bss ADDR(.debug_symbols_and_assets_earlier_1C6F00) + SIZEOF(.debug_symbols_and_assets_earlier_1C6F00) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c6fc0.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -105762,15 +105676,14 @@ SECTIONS
     .debug_symbols_and_assets_earlier_1C9210 0x00451210 (INFO) : AT(0x1C9210) SUBALIGN(1)
     {
         . = MAX(., 0x0);
-        . = DEFINED(__align8_g_menuLeftover_de_1C9210) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c9210.c.o(.data.g_menuLeftover_de_1C9210);
+        . = DEFINED(__align8_g_earlierNameSpinnerItems) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierNameSpinnerItems);
         . = MAX(., 0x654);
-        . = DEFINED(__align8_g_menuLeftover_de_1C9864) ? ALIGN(8) : .;
-        Leftover/Menu/menu_leftover_de_1c9210.c.o(.data.g_menuLeftover_de_1C9864);
+        . = DEFINED(__align8_g_earlierNameSpinnerScreens) ? ALIGN(8) : .;
+        Source/Menu/Build/pak_options_de.c.o(.data.g_earlierNameSpinnerScreens);
     }
     .debug_symbols_and_assets_earlier_1C9210.bss ADDR(.debug_symbols_and_assets_earlier_1C9210) + SIZEOF(.debug_symbols_and_assets_earlier_1C9210) (INFO) : SUBALIGN(1)
     {
-        Leftover/Menu/menu_leftover_de_1c9210.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)

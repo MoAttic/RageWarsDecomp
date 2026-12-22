@@ -1852,7 +1852,6 @@ g_pakNoteLabelSlots = 0x800D37A0; // rom:0xD43A0
 g_pakAlternatePromptDefaultLabel = 0x800D37A4; // rom:0xD43A4
 g_pakPreviewDifficultyEasyLabel = 0x800D37A8; // rom:0xD43A8
 g_pakPreviewDifficultyNormalLabel = 0x800D37AC; // rom:0xD43AC
-g_menuLeftover_de_800D37B4 = 0x800D37B4; // rom:0xD43B4
 g_difficultyHardText = 0x800D37B0; // rom:0xD43B0
 g_pakPreviewKindLabelProfile = 0x800D37C0; // rom:0xD43C0
 g_pakPreviewKindLabelSelected = 0x800D37C4; // rom:0xD43C4

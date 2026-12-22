@@ -6772,46 +6772,18 @@ segments:
     vram: 0x0044E110
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x1C6110, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6110]
-      - [0x1C6428, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6428]
-      - [0x1C644C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C644C]
-      - [0x1C6470, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6470]
-      - [0x1C6494, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6494]
-      - [0x1C64B8, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C64B8]
-      - [0x1C64DC, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C64DC]
-      - [0x1C6644, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6644]
-      - [0x1C6668, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6668]
-      - [0x1C668C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C668C]
-      - [0x1C67D0, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C67D0]
-      - [0x1C67F4, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C67F4]
-      - [0x1C6818, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6818]
-      - [0x1C683C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C683C]
-      - [0x1C695C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C695C]
-      - [0x1C6980, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6980]
-      - [0x1C69A4, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C69A4]
-      - [0x1C69C8, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C69C8]
-      - [0x1C69EC, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C69EC]
-      - [0x1C6A10, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6A10]
-      - [0x1C6A34, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6A34]
-      - [0x1C6A58, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6A58]
-      - [0x1C6A7C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6A7C]
-      - [0x1C6AA0, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6AA0]
-      - [0x1C6AC4, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6AC4]
-      - [0x1C6AE8, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6AE8]
-      - [0x1C6B0C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6B0C]
-      - [0x1C6B30, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6B30]
-      - [0x1C6B54, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6B54]
-      - [0x1C6B78, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6B78]
-      - [0x1C6B9C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6B9C]
-      - [0x1C6BC0, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6BC0]
-      - [0x1C6CE0, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6CE0]
-      - [0x1C6D04, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6D04]
-      - [0x1C6D28, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6D28]
-      - [0x1C6E48, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6E48]
-      - [0x1C6E6C, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6E6C]
-      - [0x1C6E90, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6E90]
-      - [0x1C6EB4, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6EB4]
-      - [0x1C6ED8, data, debug_symbols_and_assets_earlier_1C6110/g_menuLeftover_de_1C6ED8]
+      - [0x1C6110, data, debug_symbols_and_assets_earlier_1C6110/g_earlierSnapshotItems]
+      - [0x1C6428, data, debug_symbols_and_assets_earlier_1C6110/g_earlierSnapshotScreens]
+      - [0x1C64DC, data, debug_symbols_and_assets_earlier_1C6110/g_earlierTimerPromptItems]
+      - [0x1C6644, data, debug_symbols_and_assets_earlier_1C6110/g_earlierTimerPromptScreens]
+      - [0x1C668C, data, debug_symbols_and_assets_earlier_1C6110/g_earlierProfilePreviewItems]
+      - [0x1C67D0, data, debug_symbols_and_assets_earlier_1C6110/g_earlierProfilePreviewScreens]
+      - [0x1C683C, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakPromptItems]
+      - [0x1C695C, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakPromptScreens]
+      - [0x1C6BC0, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakHeadingItems]
+      - [0x1C6CE0, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakHeadingScreens]
+      - [0x1C6D28, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakOperationItems]
+      - [0x1C6E48, data, debug_symbols_and_assets_earlier_1C6110/g_earlierPakOperationScreens]
   - name: debug_symbols_and_assets_1C6EFC
     type: bin
     start: 0x1C6EFC
@@ -6822,10 +6794,10 @@ segments:
     exclusive_ram_id: "earlier_build"
     subsegments:
       - [0x1C6F00, data, debug_symbols_and_assets_earlier_1C6F00/g_optionFlagRows]
-      - [0x1C6FC0, data, debug_symbols_and_assets_earlier_1C6F00/g_menuLeftover_de_1C6FC0]
-      - [0x1C7464, data, debug_symbols_and_assets_earlier_1C6F00/g_menuLeftover_de_1C7464]
-      - [0x1C7488, data, debug_symbols_and_assets_earlier_1C6F00/g_menuLeftover_de_1C7488]
-      - [0x1C7758, data, debug_symbols_and_assets_earlier_1C6F00/g_menuLeftover_de_1C7758]
+      - [0x1C6FC0, data, debug_symbols_and_assets_earlier_1C6F00/g_earlierCodeEntryItems]
+      - [0x1C7464, data, debug_symbols_and_assets_earlier_1C6F00/g_earlierCodeEntryScreens]
+      - [0x1C7488, data, debug_symbols_and_assets_earlier_1C6F00/g_earlierOptionBitsItems]
+      - [0x1C7758, data, debug_symbols_and_assets_earlier_1C6F00/g_earlierOptionBitsScreens]
   - name: debug_symbols_and_assets_1C777C
     type: bin
     start: 0x1C777C
@@ -6926,8 +6898,8 @@ segments:
     vram: 0x00451210
     exclusive_ram_id: "earlier_build"
     subsegments:
-      - [0x1C9210, data, debug_symbols_and_assets_earlier_1C9210/g_menuLeftover_de_1C9210]
-      - [0x1C9864, data, debug_symbols_and_assets_earlier_1C9210/g_menuLeftover_de_1C9864]
+      - [0x1C9210, data, debug_symbols_and_assets_earlier_1C9210/g_earlierNameSpinnerItems]
+      - [0x1C9864, data, debug_symbols_and_assets_earlier_1C9210/g_earlierNameSpinnerScreens]
   - name: tail_de_model_de_model_136_1c9888
     type: bin
     start: 0x1C9888
