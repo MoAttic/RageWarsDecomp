@@ -92441,97 +92441,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AEB0 0x0045CEB0 (INFO) : AT(0x14AEB0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xplusFloats_eu_155EB0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusFloats_eu_155EB0);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_xplusTextLdercProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextLdercProjectsDmN64Source);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xplusTextDest) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDest);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_xplusTextSource) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSource);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_xplusTextCount1024Count0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount1024Count0);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xplusTextMainstr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextMainstr);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_xplusTextSubstr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSubstr);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_xplusTextStr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextStr);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xplusTextDst) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDst);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xplusTextSrc) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_xplusTextFront) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextFront);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_xplusTextBack) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBack);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_xplusTextCount0Count1024) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount0Count1024);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_xplusTextSrc_eu_155F78) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc_eu_155F78);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_xplusTextSrc_eu_155F80) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc_eu_155F80);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_xplusTextCount_eu_155F88) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount_eu_155F88);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_xplusTextU32Dest0X00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextU32Dest0X00);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_xplusTextCount210241024) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount210241024);
-        . = MAX(., 0x124);
-        . = DEFINED(__align8_g_xplusTextU32Dest0X002) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextU32Dest0X002);
-        . = MAX(., 0x158);
-        . = DEFINED(__align8_g_xplusTextDestSrcByteDestCountByte) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDestSrcByteDestCountByte);
-        . = MAX(., 0x1D8);
-        . = DEFINED(__align8_g_xplusTextStr_eu_156088) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextStr_eu_156088);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_xplusFloats_eu_15608C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusFloats_eu_15608C);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_xplusTextBuf_eu_156110) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBuf_eu_156110);
-        . = MAX(., 0x268);
-        . = DEFINED(__align8_g_xplusTextBuf_eu_156118) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBuf_eu_156118);
-        . = MAX(., 0x270);
-        . = DEFINED(__align8_g_xplusTextCount_eu_156120) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount_eu_156120);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_xplusTextItemsize_eu_15612C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextItemsize_eu_15612C);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_xplusTextFirstitem) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextFirstitem);
-        . = MAX(., 0x298);
-        . = DEFINED(__align8_g_xplusTextDesireditem) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDesireditem);
-        . = MAX(., 0x2A4);
-        . = DEFINED(__align8_g_xplusTextCompare) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCompare);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyStringChecks .rdata.g_earlyStringChecks);
     }
     .debug_symbols_and_assets_earlier_14AEB0.bss ADDR(.debug_symbols_and_assets_earlier_14AEB0) + SIZEOF(.debug_symbols_and_assets_earlier_14AEB0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_plus_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92543,61 +92457,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14B160 0x0045D160 (INFO) : AT(0x14B160) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xstdioTextPathX_stdio) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextPathX_stdio);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_xstdioTextSmosioMPfilebuffer) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMPfilebuffer);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_xstdioTextWriteFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextWriteFalse);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_xstdioTextAppendFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextAppendFalse);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_xstdioTextReadTrue) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextReadTrue);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMBfileopenFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMBfileopenFalse);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposBytesSmosioM) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposBytesSmosioM);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_xstdioTextSmosioMBfileopenTrue) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMBfileopenTrue);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_xstdioTextFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextFalse);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposOffsetSmosioM) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposOffsetSmosioM);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposOffset_eu_15627C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposOffset_eu_15627C);
-        . = MAX(., 0x13C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposSmosioMNfilelen) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposSmosioMNfilelen);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_xstdioTextReadWrite) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextReadWrite);
-        . = MAX(., 0x174);
-        . = DEFINED(__align8_g_xstdioTextSafetyMagicSafetyNumber) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSafetyMagicSafetyNumber);
-        . = MAX(., 0x194);
-        . = DEFINED(__align8_g_xstdioTextStrlenStaticBufSize) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextStrlenStaticBufSize);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_xstdioTextInitialized) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextInitialized);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_xstdioTextPrintat) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextPrintat);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyFileChecks .rdata.g_earlyFileChecks);
     }
     .debug_symbols_and_assets_earlier_14B160.bss ADDR(.debug_symbols_and_assets_earlier_14B160) + SIZEOF(.debug_symbols_and_assets_earlier_14B160) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99188,97 +99052,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155EB0 0x0045CEB0 (INFO) : AT(0x155EB0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xplusFloats_eu_155EB0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusFloats_eu_155EB0);
-        . = MAX(., 0x1C);
-        . = DEFINED(__align8_g_xplusTextLdercProjectsDmN64Source) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextLdercProjectsDmN64Source);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_xplusTextDest) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDest);
-        . = MAX(., 0x58);
-        . = DEFINED(__align8_g_xplusTextSource) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSource);
-        . = MAX(., 0x60);
-        . = DEFINED(__align8_g_xplusTextCount1024Count0) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount1024Count0);
-        . = MAX(., 0x80);
-        . = DEFINED(__align8_g_xplusTextMainstr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextMainstr);
-        . = MAX(., 0x88);
-        . = DEFINED(__align8_g_xplusTextSubstr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSubstr);
-        . = MAX(., 0x90);
-        . = DEFINED(__align8_g_xplusTextStr) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextStr);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_xplusTextDst) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDst);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xplusTextSrc) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_xplusTextFront) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextFront);
-        . = MAX(., 0xA4);
-        . = DEFINED(__align8_g_xplusTextBack) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBack);
-        . = MAX(., 0xAC);
-        . = DEFINED(__align8_g_xplusTextCount0Count1024) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount0Count1024);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_xplusTextSrc_eu_155F78) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc_eu_155F78);
-        . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_xplusTextSrc_eu_155F80) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextSrc_eu_155F80);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_xplusTextCount_eu_155F88) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount_eu_155F88);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_xplusTextU32Dest0X00) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextU32Dest0X00);
-        . = MAX(., 0x110);
-        . = DEFINED(__align8_g_xplusTextCount210241024) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount210241024);
-        . = MAX(., 0x124);
-        . = DEFINED(__align8_g_xplusTextU32Dest0X002) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextU32Dest0X002);
-        . = MAX(., 0x158);
-        . = DEFINED(__align8_g_xplusTextDestSrcByteDestCountByte) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDestSrcByteDestCountByte);
-        . = MAX(., 0x1D8);
-        . = DEFINED(__align8_g_xplusTextStr_eu_156088) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextStr_eu_156088);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_xplusFloats_eu_15608C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusFloats_eu_15608C);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_xplusTextBuf_eu_156110) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBuf_eu_156110);
-        . = MAX(., 0x268);
-        . = DEFINED(__align8_g_xplusTextBuf_eu_156118) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextBuf_eu_156118);
-        . = MAX(., 0x270);
-        . = DEFINED(__align8_g_xplusTextCount_eu_156120) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCount_eu_156120);
-        . = MAX(., 0x27C);
-        . = DEFINED(__align8_g_xplusTextItemsize_eu_15612C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextItemsize_eu_15612C);
-        . = MAX(., 0x28C);
-        . = DEFINED(__align8_g_xplusTextFirstitem) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextFirstitem);
-        . = MAX(., 0x298);
-        . = DEFINED(__align8_g_xplusTextDesireditem) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextDesireditem);
-        . = MAX(., 0x2A4);
-        . = DEFINED(__align8_g_xplusTextCompare) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_plus_floats.c.o(.data.g_xplusTextCompare);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyStringChecks .rdata.g_earlyStringChecks);
     }
     .debug_symbols_earlier_155EB0.bss ADDR(.debug_symbols_earlier_155EB0) + SIZEOF(.debug_symbols_earlier_155EB0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_plus_floats.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -99294,81 +99072,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15615C 0x0045D15C (INFO) : AT(0x15615C) SUBALIGN(1)
     {
-        Leftover/Xfiles/debug_record_flags.c.o(.data);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyFileRecordFlags .rdata.g_earlyFileRecordFlags);
     }
     .debug_symbols_earlier_15615C.bss ADDR(.debug_symbols_earlier_15615C) + SIZEOF(.debug_symbols_earlier_15615C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/debug_record_flags.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156160 0x0045D160 (INFO) : AT(0x156160) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_xstdioTextPathX_stdio) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextPathX_stdio);
-        . = MAX(., 0x34);
-        . = DEFINED(__align8_g_xstdioTextSmosioMPfilebuffer) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMPfilebuffer);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_xstdioTextWriteFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextWriteFalse);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_xstdioTextAppendFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextAppendFalse);
-        . = MAX(., 0x6C);
-        . = DEFINED(__align8_g_xstdioTextReadTrue) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextReadTrue);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMBfileopenFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMBfileopenFalse);
-        . = MAX(., 0x98);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposBytesSmosioM) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposBytesSmosioM);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_xstdioTextSmosioMBfileopenTrue) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMBfileopenTrue);
-        . = MAX(., 0xE4);
-        . = DEFINED(__align8_g_xstdioTextFalse) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextFalse);
-        . = MAX(., 0xEC);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposOffsetSmosioM) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposOffsetSmosioM);
-        . = MAX(., 0x11C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposOffset_eu_15627C) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposOffset_eu_15627C);
-        . = MAX(., 0x13C);
-        . = DEFINED(__align8_g_xstdioTextSmosioMNfileposSmosioMNfilelen) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSmosioMNfileposSmosioMNfilelen);
-        . = MAX(., 0x164);
-        . = DEFINED(__align8_g_xstdioTextReadWrite) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextReadWrite);
-        . = MAX(., 0x174);
-        . = DEFINED(__align8_g_xstdioTextSafetyMagicSafetyNumber) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextSafetyMagicSafetyNumber);
-        . = MAX(., 0x194);
-        . = DEFINED(__align8_g_xstdioTextStrlenStaticBufSize) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextStrlenStaticBufSize);
-        . = MAX(., 0x1B0);
-        . = DEFINED(__align8_g_xstdioTextInitialized) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextInitialized);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_xstdioTextPrintat) ? ALIGN(8) : .;
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.data.g_xstdioTextPrintat);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyFileChecks .rdata.g_earlyFileChecks);
     }
     .debug_symbols_earlier_156160.bss ADDR(.debug_symbols_earlier_156160) + SIZEOF(.debug_symbols_earlier_156160) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/x_stdio_path_strings.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156324 0x0045D324 (INFO) : AT(0x156324) SUBALIGN(1)
     {
-        Leftover/Xfiles/debug_record_tag.c.o(.data);
+        Source/Ui/XFiles/early_io_checks.c.o(.rodata.g_earlyFileRecordTag .rdata.g_earlyFileRecordTag);
     }
     .debug_symbols_earlier_156324.bss ADDR(.debug_symbols_earlier_156324) + SIZEOF(.debug_symbols_earlier_156324) (INFO) : SUBALIGN(1)
     {
-        Leftover/Xfiles/debug_record_tag.c.o(.bss .sbss COMMON);
+        Source/Ui/XFiles/early_io_checks.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
