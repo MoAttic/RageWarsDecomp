@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [constants](../../Source/Data/Frontend/J/constants.md)
+- Used By: [Source/Data/Frontend/J/constants](../../Source/Data/Frontend/J/constants.md)
 - Related Blobs: none

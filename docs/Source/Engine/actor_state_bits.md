@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Data/Overlays/Controller/resources.md) | [Up](../../Home.md) | [Next](animpool.md)
+[Prev](../Data/Overlays/Weaponslot/constants.md) | [Up](../../Home.md) | [Next](animpool.md)
 
 # actor_state_bits
 

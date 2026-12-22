@@ -363,5 +363,5 @@ No docblock yet.
 ## Related
 
 - Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [gameplay_round_rules](../../Include/Common/gameplay_round_rules.md), [measured_storage](../../Include/Common/measured_storage.md), [player_record_and_fragtag_views](../../Include/Common/player_record_and_fragtag_views.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
-- Used By: [Source/Ai/weapon](weapon.md), [ai_tables](../Data/Ai/ai_tables.md), [constants](../Data/Frontend/J/constants.md), [sky_postscaledscreenmessage_encoded_words](../Data/sky_postscaledscreenmessage_encoded_words.md)
+- Used By: [Source/Ai/weapon](weapon.md), [ai_tables](../Data/Ai/ai_tables.md), [Source/Data/Frontend/J/constants](../Data/Frontend/J/constants.md), [sky_postscaledscreenmessage_encoded_words](../Data/sky_postscaledscreenmessage_encoded_words.md)
 - Related Blobs: none

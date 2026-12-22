@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Overlays/Weaponslot/weapon_slot_block.md) | [Up](../../../Home.md) | [Next](numeric_widget_event_table.md)
+[Prev](../Decode/decode.md) | [Up](../../../Home.md) | [Next](numeric_widget_event_table.md)
 
 # event_handler_record
 

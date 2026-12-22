@@ -712,14 +712,6 @@ struct ConstantsEncodedWordsBlock21Layout
 
 No docblock yet.
 
-### struct ConstantsEncodedWordsBlock7Layout
-
-```c
-struct ConstantsEncodedWordsBlock7Layout
-```
-
-No docblock yet.
-
 ### struct ConstantsEncodedWordsBlock9Layout
 
 ```c
@@ -1460,14 +1452,6 @@ No docblock yet.
 
 ```c
 struct DebugColorThicknessLabels
-```
-
-No docblock yet.
-
-### struct WeaponSlotPresentationRow
-
-```c
-struct WeaponSlotPresentationRow
 ```
 
 No docblock yet.

@@ -185,5 +185,5 @@ None.
 ## Related
 
 - Uses: [actor_definition](actor_definition.md), [ccollisioninfo2_t](ccollisioninfo2_t.md), [characterselectionroot](characterselectionroot.md), [particle_lighting](particle_lighting.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [vector4f](vector4f.md), [types](../types.md)
-- Used By: [runtime_declarations](runtime_declarations.md), [world](world.md), [particle](../../Source/Engine/particle.md)
+- Used By: [runtime_declarations](runtime_declarations.md), [world](world.md), [Source/Data/Overlays/Weaponslot/constants](../../Source/Data/Overlays/Weaponslot/constants.md), [particle](../../Source/Engine/particle.md)
 - Related Blobs: none

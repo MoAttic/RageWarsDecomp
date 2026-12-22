@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Actor/linktables.md) | [Up](../../../../Home.md) | [Next](../../../Engine/actor_state_bits.md)
+[Prev](../Actor/linktables.md) | [Up](../../../../Home.md) | [Next](../Weaponslot/constants.md)
 
 # resources
 

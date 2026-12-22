@@ -2437,19 +2437,6 @@ Page: [decode](../Include/Data/Decode/decode.md)
 - [decode struct Huffman9ZeroRuns](../Include/Data/Decode/decode.md#struct-huffman9zeroruns): No docblock yet.
 - [decode struct HuffmanSingleZeroRuns](../Include/Data/Decode/decode.md#struct-huffmansinglezeroruns): No docblock yet.
 
-## Include/Data/Overlays/Weaponslot/weapon_slot_block.h
-
-Page: [weapon_slot_block](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md)
-
-- [weapon_slot_block struct WeaponSlot](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslot): No docblock yet.
-- [weapon_slot_block struct WeaponSlotBlock](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotblock): No docblock yet.
-- [weapon_slot_block struct WeaponSlotBehavior](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotbehavior): No docblock yet.
-- [weapon_slot_block struct WeaponSlotHead](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslothead): No docblock yet.
-- [weapon_slot_block struct WeaponSlotAmmoLinks](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotammolinks): No docblock yet.
-- [weapon_slot_block struct WeaponSlotLinkedRecord](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotlinkedrecord): No docblock yet.
-- [weapon_slot_block struct WeaponSlotLastRecord](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotlastrecord): No docblock yet.
-- [weapon_slot_block struct WeaponSlotRecordTable](../Include/Data/Overlays/Weaponslot/weapon_slot_block.md#struct-weaponslotrecordtable): No docblock yet.
-
 ## Include/Data/Ui/event_handler_record.h
 
 Page: [event_handler_record](../Include/Data/Ui/event_handler_record.md)
@@ -2587,7 +2574,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct ConstantsEncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock17layout): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock19Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock19layout): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock21Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock21layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock7Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock7layout): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock9Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock9layout): No docblock yet.
 - [rest_source_records struct RestConstantsDataVariant2](../Include/Data/rest_source_records.md#struct-restconstantsdatavariant2): No docblock yet.
 - [rest_source_records struct ConstantsEncodedWordsBlock14Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock14layout): No docblock yet.
@@ -2681,7 +2667,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct Ovldat10EncodedWordsBlock8Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock8layout): No docblock yet.
 - [rest_source_records struct Ovldat10EncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17layout): No docblock yet.
 - [rest_source_records struct DebugColorThicknessLabels](../Include/Data/rest_source_records.md#struct-debugcolorthicknesslabels): No docblock yet.
-- [rest_source_records struct WeaponSlotPresentationRow](../Include/Data/rest_source_records.md#struct-weaponslotpresentationrow): No docblock yet.
 
 ## Include/Data/rom_callback_word.h
 
