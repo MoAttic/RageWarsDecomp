@@ -338,5 +338,15 @@ const u8 g_fontUpperSRow4[4] = { FONT_UPPER_SROW4 };
 const u8 g_fontUpperURow4[4] = { FONT_UPPER_UROW4 };
 const u8 g_fontUpperURow8[8] = { FONT_UPPER_UROW8 };
 const u8 g_fontUpperVRow4[4] = { FONT_UPPER_VROW4 };
+const u8 g_fontUpperXRow8[8] = { FONT_UPPER_XROW8 };
+const u8 g_fontUpperZRow12[4] = { FONT_UPPER_ZROW12 };
+const u8 g_fontRightBracketRow0[68] = { FONT_RIGHT_BRACKET_ROW0 };
+const u8 g_fontLowerARow12[8] = { FONT_LOWER_AROW12 };
+const u8 g_fontLowerCRow0[4] = { FONT_LOWER_CROW0 };
+const u8 g_fontLowerCRow8[28] = { FONT_LOWER_CROW8 };
+const u8 g_fontLowerERow8[28] = { FONT_LOWER_EROW8 };
+const u8 g_fontLowerGRow8[12] = { FONT_LOWER_GROW8 };
+const u8 g_fontLowerHRow12[28] = { FONT_LOWER_HROW12 };
+const u8 g_fontLowerKRow12[24] = { FONT_LOWER_KROW12 };
 #endif
 #endif
