@@ -5,12 +5,12 @@
 
 const struct {
     u32 recordWord;
-    f32 precedingValue;
+    char tag[4];
     char sourcePath[16];
     u32 padding;
 } g_earlyReverbLiterals = {
     0x1D41,
-    3456.0f,
+    "EX",
     "audio/reverb.c",
     0,
 };
