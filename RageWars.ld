@@ -92416,34 +92416,21 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149938 0x0045B938 (INFO) : AT(0x149938) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_loopsoundpoolFloats_eu_154938) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolFloats_eu_154938);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_loopsoundpoolStrIckupMplayecProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrIckupMplayecProjectsDmN64);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_loopsoundpoolStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrPthis);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_loopsoundpoolStrVpsndinitialpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrVpsndinitialpos);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_loopPoolChecks .rdata.g_loopPoolChecks);
     }
     .debug_symbols_and_assets_earlier_149938.bss ADDR(.debug_symbols_and_assets_earlier_149938) + SIZEOF(.debug_symbols_and_assets_earlier_149938) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1499A4 0x0045B9A4 (INFO) : AT(0x1499A4) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_earlierBuildBytes_eux_1499A4) ? ALIGN(8) : .;
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.data.g_earlierBuildBytes_eux_1499A4);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_raxSymbolFragment .rdata.g_raxSymbolFragment);
     }
     .debug_symbols_and_assets_earlier_1499A4.bss ADDR(.debug_symbols_and_assets_earlier_1499A4) + SIZEOF(.debug_symbols_and_assets_earlier_1499A4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Data/Earlier/earlier_build_words_eu_eux.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -92455,82 +92442,31 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_1499B0 0x0045B9B0 (INFO) : AT(0x1499B0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_raxplayerStrPathRaxplayerCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPathRaxplayerCpp);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_raxplayerStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthis);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_raxplayerFloats_eu_1549F0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerFloats_eu_1549F0);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_raxplayerStrPlayerptr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPlayerptr);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_raxplayerStrPthisRaxsoundid0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisRaxsoundid0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_raxplayerStrPthisAudioworld) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisAudioworld);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_raxplayerStrSampleindexPthisAudioworld) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrSampleindexPthisAudioworld);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_raxplayerFloats_eu_154A60) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerFloats_eu_154A60);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_raxplayerStrPthisRaxsoundid1) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisRaxsoundid1);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_raxPlayerChecks .rdata.g_raxPlayerChecks);
     }
     .debug_symbols_and_assets_earlier_1499B0.bss ADDR(.debug_symbols_and_assets_earlier_1499B0) + SIZEOF(.debug_symbols_and_assets_earlier_1499B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149A84 0x0045BA84 (INFO) : AT(0x149A84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_sequencerFloats_eu_154A84) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerFloats_eu_154A84);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_sequencerStrPathSequencerCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPathSequencerCpp);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_sequencerStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthis);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_sequencerFloats_eu_154AD0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerFloats_eu_154AD0);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_sequencerStrPthisSeqp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthisSeqp);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_sequencerStrPthisSeq) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthisSeq);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_sequencerChecks .rdata.g_sequencerChecks);
     }
     .debug_symbols_and_assets_earlier_149A84.bss ADDR(.debug_symbols_and_assets_earlier_149A84) + SIZEOF(.debug_symbols_and_assets_earlier_149A84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_149AEC 0x0045BAEC (INFO) : AT(0x149AEC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_t2soundelementFloats_eu_154AEC) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementFloats_eu_154AEC);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_t2soundelementWords_eu_154B48) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementWords_eu_154B48);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_t2soundelementStrPathT2soundelementCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementStrPathT2soundelementCpp);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_soundElementChecks .rdata.g_soundElementChecks);
     }
     .debug_symbols_and_assets_earlier_149AEC.bss ADDR(.debug_symbols_and_assets_earlier_149AEC) + SIZEOF(.debug_symbols_and_assets_earlier_149AEC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102110,22 +102046,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154938 0x0045B938 (INFO) : AT(0x154938) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_loopsoundpoolFloats_eu_154938) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolFloats_eu_154938);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_loopsoundpoolStrIckupMplayecProjectsDmN64) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrIckupMplayecProjectsDmN64);
-        . = MAX(., 0x54);
-        . = DEFINED(__align8_g_loopsoundpoolStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrPthis);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_loopsoundpoolStrVpsndinitialpos) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.data.g_loopsoundpoolStrVpsndinitialpos);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_loopPoolChecks .rdata.g_loopPoolChecks);
     }
     .debug_symbols_earlier_154938.bss ADDR(.debug_symbols_earlier_154938) + SIZEOF(.debug_symbols_earlier_154938) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/loopsoundpool_eu_154938.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102195,57 +102120,31 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1549A4 0x0045B9A4 (INFO) : AT(0x1549A4) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/raxplayer_eu_1549a4.c.o(.data);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_raxSymbolFragment .rdata.g_raxSymbolFragment);
     }
     .debug_symbols_earlier_1549A4.bss ADDR(.debug_symbols_earlier_1549A4) + SIZEOF(.debug_symbols_earlier_1549A4) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/raxplayer_eu_1549a4.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1549A8 0x0045B9A8 (INFO) : AT(0x1549A8) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/recordbytes_eu_1549a8.c.o(.data);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_raxSymbolEnd .rdata.g_raxSymbolEnd);
     }
     .debug_symbols_earlier_1549A8.bss ADDR(.debug_symbols_earlier_1549A8) + SIZEOF(.debug_symbols_earlier_1549A8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/recordbytes_eu_1549a8.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_1549B0 0x0045B9B0 (INFO) : AT(0x1549B0) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_raxplayerStrPathRaxplayerCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPathRaxplayerCpp);
-        . = MAX(., 0x38);
-        . = DEFINED(__align8_g_raxplayerStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthis);
-        . = MAX(., 0x40);
-        . = DEFINED(__align8_g_raxplayerFloats_eu_1549F0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerFloats_eu_1549F0);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_raxplayerStrPlayerptr) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPlayerptr);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_raxplayerStrPthisRaxsoundid0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisRaxsoundid0);
-        . = MAX(., 0x68);
-        . = DEFINED(__align8_g_raxplayerStrPthisAudioworld) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisAudioworld);
-        . = MAX(., 0x7C);
-        . = DEFINED(__align8_g_raxplayerStrSampleindexPthisAudioworld) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrSampleindexPthisAudioworld);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_raxplayerFloats_eu_154A60) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerFloats_eu_154A60);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_raxplayerStrPthisRaxsoundid1) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.data.g_raxplayerStrPthisRaxsoundid1);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_raxPlayerChecks .rdata.g_raxPlayerChecks);
     }
     .debug_symbols_earlier_1549B0.bss ADDR(.debug_symbols_earlier_1549B0) + SIZEOF(.debug_symbols_earlier_1549B0) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/raxplayer_eu_1549b0.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102415,28 +102314,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154A84 0x0045BA84 (INFO) : AT(0x154A84) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_sequencerFloats_eu_154A84) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerFloats_eu_154A84);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_sequencerStrPathSequencerCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPathSequencerCpp);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_sequencerStrPthis) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthis);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_sequencerFloats_eu_154AD0) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerFloats_eu_154AD0);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_sequencerStrPthisSeqp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthisSeqp);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_sequencerStrPthisSeq) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.data.g_sequencerStrPthisSeq);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_sequencerChecks .rdata.g_sequencerChecks);
     }
     .debug_symbols_earlier_154A84.bss ADDR(.debug_symbols_earlier_154A84) + SIZEOF(.debug_symbols_earlier_154A84) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/sequencer_eu_154a84.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102541,19 +102423,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154AEC 0x0045BAEC (INFO) : AT(0x154AEC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_t2soundelementFloats_eu_154AEC) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementFloats_eu_154AEC);
-        . = MAX(., 0x5C);
-        . = DEFINED(__align8_g_t2soundelementWords_eu_154B48) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementWords_eu_154B48);
-        . = MAX(., 0x64);
-        . = DEFINED(__align8_g_t2soundelementStrPathT2soundelementCpp) ? ALIGN(8) : .;
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.data.g_t2soundelementStrPathT2soundelementCpp);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_soundElementChecks .rdata.g_soundElementChecks);
     }
     .debug_symbols_earlier_154AEC.bss ADDR(.debug_symbols_earlier_154AEC) + SIZEOF(.debug_symbols_earlier_154AEC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/t2soundelement_eu_154aec.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -102748,11 +102622,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_154B8C 0x0045BB8C (INFO) : AT(0x154B8C) SUBALIGN(1)
     {
-        Leftover/Engine/Audio/recordbytes_eu_154b8c.c.o(.data);
+        Source/Engine/Audio/player_literals.c.o(.rodata.g_soundElementSelf .rdata.g_soundElementSelf);
     }
     .debug_symbols_earlier_154B8C.bss ADDR(.debug_symbols_earlier_154B8C) + SIZEOF(.debug_symbols_earlier_154B8C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Engine/Audio/recordbytes_eu_154b8c.c.o(.bss .sbss COMMON);
+        Source/Engine/Audio/player_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
