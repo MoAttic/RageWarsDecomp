@@ -2,6 +2,7 @@
 #define WORLD_PLAYERPROFILE_H
 #include "Common/resourceloadstate.h"
 #include "World/playerai_respawnfragtagplayer.h"
+#include "Ai/playerprofile.h"
 extern unsigned char Player_GetProfileValue16(struct Profile *object);
 extern unsigned char Player_GetProfileValue14(struct Profile *player);
 extern unsigned int Player_GetProfileProgress(struct Profile *object);

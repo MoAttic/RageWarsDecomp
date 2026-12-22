@@ -1,6 +1,7 @@
 #ifndef UI_X_FILES_X_PLUS_H
 #define UI_X_FILES_X_PLUS_H
 #include "Common/messagesemaphore.h"
+#include "Ai/ai_functions.h"
 extern void XPlus_PartitionSortRange(char *base, char *max);
 
 extern void XPlus_SplitPath(u8 *path, u8 *drive, u8 *dir, u8 *name, u8 *ext);

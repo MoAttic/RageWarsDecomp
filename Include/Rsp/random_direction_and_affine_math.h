@@ -2,6 +2,7 @@
 #define RSP_RANDOM_DIRECTION_AND_AFFINE_MATH_H
 #include "Engine/graphics_math.h"
 #include "Common/material_tree.h"
+#include "Common/self.h"
 #include "Graphu64/graphu64_packfixedmatrix.h"
 extern CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount);
 
