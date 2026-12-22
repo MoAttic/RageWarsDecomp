@@ -93240,16 +93240,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BBC8 0x0045DBC8 (INFO) : AT(0x14BBC8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenScreenConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.data.g_onscreenScreenConstants);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_onscreenBackgroundColor) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.data.g_onscreenBackgroundColor);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyScreenLayout .rdata.g_earlyScreenLayout);
     }
     .debug_symbols_and_assets_earlier_14BBC8.bss ADDR(.debug_symbols_and_assets_earlier_14BBC8) + SIZEOF(.debug_symbols_and_assets_earlier_14BBC8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93261,16 +93256,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BC60 0x0045DC60 (INFO) : AT(0x14BC60) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenSourcePathString) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.data.g_onscreenSourcePathString);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_onscreenAssertFalseText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.data.g_onscreenAssertFalseText);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyScreenDiagnostics .rdata.g_earlyScreenDiagnostics);
     }
     .debug_symbols_and_assets_earlier_14BC60.bss ADDR(.debug_symbols_and_assets_earlier_14BC60) + SIZEOF(.debug_symbols_and_assets_earlier_14BC60) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93286,112 +93276,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BCAC 0x0045DCAC (INFO) : AT(0x14BCAC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenFontSizes) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenFontSizes);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_onscreenAssertAsciiRangeText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertAsciiRangeText);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_onscreenAssertPositionRangeText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPositionRangeText);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_onscreenAssertPercentMinText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPercentMinText);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_onscreenAssertPercentMaxText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPercentMaxText);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_onscreenAssertCameraText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertCameraText);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_onscreenTextLayoutConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenTextLayoutConstants);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_onscreenPolyVertexCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPolyVertexCountFormat);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_onscreenCollisionMemoryFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenCollisionMemoryFormat);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_onscreenGridLightCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenGridLightCountFormat);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_onscreenVisibilityHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenVisibilityHeaderText);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_onscreenVisibilityTotalFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenVisibilityTotalFormat);
-        . = MAX(., 0x17C);
-        . = DEFINED(__align8_g_onscreenOutsideViewFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenOutsideViewFormat);
-        . = MAX(., 0x19C);
-        . = DEFINED(__align8_g_onscreenOutsideViewCulledFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenOutsideViewCulledFormat);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_onscreenInsideViewFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInsideViewFormat);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_onscreenInsideViewCulledFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInsideViewCulledFormat);
-        . = MAX(., 0x1FC);
-        . = DEFINED(__align8_g_onscreenDrawnTotalFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDrawnTotalFormat);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_onscreenAiHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAiHeaderText);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_onscreenStaticCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenStaticCountFormat);
-        . = MAX(., 0x230);
-        . = DEFINED(__align8_g_onscreenEnemyCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenEnemyCountFormat);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_onscreenPlatformCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPlatformCountFormat);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_onscreenGeneratorCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenGeneratorCountFormat);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_onscreenTurretCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenTurretCountFormat);
-        . = MAX(., 0x270);
-        . = DEFINED(__align8_g_onscreenThrowableCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenThrowableCountFormat);
-        . = MAX(., 0x280);
-        . = DEFINED(__align8_g_onscreenDoorCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDoorCountFormat);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_onscreenDestructibleCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDestructibleCountFormat);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_onscreenPickupCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPickupCountFormat);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_onscreenInteractiveCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInteractiveCountFormat);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_onscreenActionCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenActionCountFormat);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_onscreenPlayerCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPlayerCountFormat);
-        . = MAX(., 0x2E0);
-        . = DEFINED(__align8_g_onscreenSoundHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenSoundHeaderText);
-        . = MAX(., 0x2E4);
-        . = DEFINED(__align8_g_onscreenSoundChannelCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenSoundChannelCountFormat);
-        . = MAX(., 0x2F8);
-        . = DEFINED(__align8_g_onscreenAudioHeapFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAudioHeapFormat);
-        . = MAX(., 0x308);
-        . = DEFINED(__align8_g_onscreenShadowTint) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenShadowTint);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyFontDiagnostics .rdata.g_earlyFontDiagnostics);
     }
     .debug_symbols_and_assets_earlier_14BCAC.bss ADDR(.debug_symbols_and_assets_earlier_14BCAC) + SIZEOF(.debug_symbols_and_assets_earlier_14BCAC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93427,11 +93316,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14BFF8 0x0045DFF8 (INFO) : AT(0x14BFF8) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_constants.c.o(.data);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyCompassLayout .rdata.g_earlyCompassLayout);
     }
     .debug_symbols_and_assets_earlier_14BFF8.bss ADDR(.debug_symbols_and_assets_earlier_14BFF8) + SIZEOF(.debug_symbols_and_assets_earlier_14BFF8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_constants.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -93467,34 +93356,11 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14C07C 0x0045E07C (INFO) : AT(0x14C07C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenCentreConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenCentreConstants);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_onscreenAssertTextureAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertTextureAlignedText);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_onscreenAssertOpacityAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertOpacityAlignedText);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_onscreenGlyphSpacing) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenGlyphSpacing);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_onscreenAssertDataAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertDataAlignedText);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_onscreenAssertGraphicSetText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertGraphicSetText);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_onscreenAssertFrameInfoText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertFrameInfoText);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_onscreenAssertFontRampTextureText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertFontRampTextureText);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyGlyphChecks .rdata.g_earlyGlyphChecks);
     }
     .debug_symbols_and_assets_earlier_14C07C.bss ADDR(.debug_symbols_and_assets_earlier_14C07C) + SIZEOF(.debug_symbols_and_assets_earlier_14C07C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -101764,16 +101630,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156BC8 0x0045DBC8 (INFO) : AT(0x156BC8) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenScreenConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.data.g_onscreenScreenConstants);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_onscreenBackgroundColor) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.data.g_onscreenBackgroundColor);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyScreenLayout .rdata.g_earlyScreenLayout);
     }
     .debug_symbols_earlier_156BC8.bss ADDR(.debug_symbols_earlier_156BC8) + SIZEOF(.debug_symbols_earlier_156BC8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_screen_constants.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101785,16 +101646,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156C60 0x0045DC60 (INFO) : AT(0x156C60) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenSourcePathString) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.data.g_onscreenSourcePathString);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_onscreenAssertFalseText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.data.g_onscreenAssertFalseText);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyScreenDiagnostics .rdata.g_earlyScreenDiagnostics);
     }
     .debug_symbols_earlier_156C60.bss ADDR(.debug_symbols_earlier_156C60) + SIZEOF(.debug_symbols_earlier_156C60) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_source_path_string.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101810,112 +101666,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156CAC 0x0045DCAC (INFO) : AT(0x156CAC) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenFontSizes) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenFontSizes);
-        . = MAX(., 0x20);
-        . = DEFINED(__align8_g_onscreenAssertAsciiRangeText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertAsciiRangeText);
-        . = MAX(., 0x4C);
-        . = DEFINED(__align8_g_onscreenAssertPositionRangeText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPositionRangeText);
-        . = MAX(., 0x74);
-        . = DEFINED(__align8_g_onscreenAssertPercentMinText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPercentMinText);
-        . = MAX(., 0x84);
-        . = DEFINED(__align8_g_onscreenAssertPercentMaxText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertPercentMaxText);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_onscreenAssertCameraText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAssertCameraText);
-        . = MAX(., 0x9C);
-        . = DEFINED(__align8_g_onscreenTextLayoutConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenTextLayoutConstants);
-        . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_onscreenPolyVertexCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPolyVertexCountFormat);
-        . = MAX(., 0xFC);
-        . = DEFINED(__align8_g_onscreenCollisionMemoryFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenCollisionMemoryFormat);
-        . = MAX(., 0x118);
-        . = DEFINED(__align8_g_onscreenGridLightCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenGridLightCountFormat);
-        . = MAX(., 0x138);
-        . = DEFINED(__align8_g_onscreenVisibilityHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenVisibilityHeaderText);
-        . = MAX(., 0x15C);
-        . = DEFINED(__align8_g_onscreenVisibilityTotalFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenVisibilityTotalFormat);
-        . = MAX(., 0x17C);
-        . = DEFINED(__align8_g_onscreenOutsideViewFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenOutsideViewFormat);
-        . = MAX(., 0x19C);
-        . = DEFINED(__align8_g_onscreenOutsideViewCulledFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenOutsideViewCulledFormat);
-        . = MAX(., 0x1BC);
-        . = DEFINED(__align8_g_onscreenInsideViewFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInsideViewFormat);
-        . = MAX(., 0x1DC);
-        . = DEFINED(__align8_g_onscreenInsideViewCulledFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInsideViewCulledFormat);
-        . = MAX(., 0x1FC);
-        . = DEFINED(__align8_g_onscreenDrawnTotalFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDrawnTotalFormat);
-        . = MAX(., 0x21C);
-        . = DEFINED(__align8_g_onscreenAiHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAiHeaderText);
-        . = MAX(., 0x220);
-        . = DEFINED(__align8_g_onscreenStaticCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenStaticCountFormat);
-        . = MAX(., 0x230);
-        . = DEFINED(__align8_g_onscreenEnemyCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenEnemyCountFormat);
-        . = MAX(., 0x240);
-        . = DEFINED(__align8_g_onscreenPlatformCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPlatformCountFormat);
-        . = MAX(., 0x250);
-        . = DEFINED(__align8_g_onscreenGeneratorCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenGeneratorCountFormat);
-        . = MAX(., 0x260);
-        . = DEFINED(__align8_g_onscreenTurretCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenTurretCountFormat);
-        . = MAX(., 0x270);
-        . = DEFINED(__align8_g_onscreenThrowableCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenThrowableCountFormat);
-        . = MAX(., 0x280);
-        . = DEFINED(__align8_g_onscreenDoorCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDoorCountFormat);
-        . = MAX(., 0x290);
-        . = DEFINED(__align8_g_onscreenDestructibleCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenDestructibleCountFormat);
-        . = MAX(., 0x2A0);
-        . = DEFINED(__align8_g_onscreenPickupCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPickupCountFormat);
-        . = MAX(., 0x2B0);
-        . = DEFINED(__align8_g_onscreenInteractiveCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenInteractiveCountFormat);
-        . = MAX(., 0x2C0);
-        . = DEFINED(__align8_g_onscreenActionCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenActionCountFormat);
-        . = MAX(., 0x2D0);
-        . = DEFINED(__align8_g_onscreenPlayerCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenPlayerCountFormat);
-        . = MAX(., 0x2E0);
-        . = DEFINED(__align8_g_onscreenSoundHeaderText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenSoundHeaderText);
-        . = MAX(., 0x2E4);
-        . = DEFINED(__align8_g_onscreenSoundChannelCountFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenSoundChannelCountFormat);
-        . = MAX(., 0x2F8);
-        . = DEFINED(__align8_g_onscreenAudioHeapFormat) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenAudioHeapFormat);
-        . = MAX(., 0x308);
-        . = DEFINED(__align8_g_onscreenShadowTint) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.data.g_onscreenShadowTint);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyFontDiagnostics .rdata.g_earlyFontDiagnostics);
     }
     .debug_symbols_earlier_156CAC.bss ADDR(.debug_symbols_earlier_156CAC) + SIZEOF(.debug_symbols_earlier_156CAC) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_font_sizes_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101951,11 +101706,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_156FF8 0x0045DFF8 (INFO) : AT(0x156FF8) SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_constants.c.o(.data);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyCompassLayout .rdata.g_earlyCompassLayout);
     }
     .debug_symbols_earlier_156FF8.bss ADDR(.debug_symbols_earlier_156FF8) + SIZEOF(.debug_symbols_earlier_156FF8) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_compass_constants.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -101991,34 +101746,11 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_15707C 0x0045E07C (INFO) : AT(0x15707C) SUBALIGN(1)
     {
-        . = MAX(., 0x0);
-        . = DEFINED(__align8_g_onscreenCentreConstants) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenCentreConstants);
-        . = MAX(., 0xC);
-        . = DEFINED(__align8_g_onscreenAssertTextureAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertTextureAlignedText);
-        . = MAX(., 0x28);
-        . = DEFINED(__align8_g_onscreenAssertOpacityAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertOpacityAlignedText);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_onscreenGlyphSpacing) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenGlyphSpacing);
-        . = MAX(., 0x94);
-        . = DEFINED(__align8_g_onscreenAssertDataAlignedText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertDataAlignedText);
-        . = MAX(., 0xB0);
-        . = DEFINED(__align8_g_onscreenAssertGraphicSetText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertGraphicSetText);
-        . = MAX(., 0xBC);
-        . = DEFINED(__align8_g_onscreenAssertFrameInfoText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertFrameInfoText);
-        . = MAX(., 0xC8);
-        . = DEFINED(__align8_g_onscreenAssertFontRampTextureText) ? ALIGN(8) : .;
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.data.g_onscreenAssertFontRampTextureText);
+        Source/Onscrn/early_screen_literals.c.o(.rodata.g_earlyGlyphChecks .rdata.g_earlyGlyphChecks);
     }
     .debug_symbols_earlier_15707C.bss ADDR(.debug_symbols_earlier_15707C) + SIZEOF(.debug_symbols_earlier_15707C) (INFO) : SUBALIGN(1)
     {
-        Leftover/Onscrn/onscrn_centre_constants_and_assert_text.c.o(.bss .sbss COMMON);
+        Source/Onscrn/early_screen_literals.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
