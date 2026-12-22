@@ -1,17 +1,7 @@
 #include "Common/multiplayeroptions.h"
+#include "Onscrn/mover_opcodes.h"
 
 /* Player light patterns, model ids, HUD mover scripts and the ride/jump tuning, laid out in link order. */
-
-
-/* Opcodes of the HUD mover scripts run by OnScreen_UpdateMoverScript. */
-enum {
-    MOVER_END = 0,   /* unknown opcode: the mover goes idle */
-    MOVER_SET = 1,   /* x, y: jump to position */
-    MOVER_WAIT = 2,  /* frames */
-    MOVER_SLIDE = 3, /* x, y, frames: ease toward target */
-    MOVER_FALL = 4,  /* 16.16 acceleration: accelerate down the screen until off it */
-    MOVER_STOP = 6   /* mover off */
-};
 
 DynLightPattern PLAYER_EFFECT_LIGHT_PATTERN = { 1023, 64, { 0xFF, 0xFF, 0x80, 0xFF } };
 DynLightPattern g_playerSecondaryLightPattern = { 511, 128, { 0xFF, 0xFF, 0x80, 0xFF } };
