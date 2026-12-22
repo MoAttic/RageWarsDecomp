@@ -11,6 +11,7 @@
 #include "Common/track_spline.h"
 #include "Common/animation.h"
 #include "Menu/scroll.h"
+#include "Menu/extraoptions.h"
 struct TeamMenu;
 typedef struct TeamMenu TeamMenu;
 
@@ -258,11 +259,9 @@ extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
 
 extern s32 Menu_StepValue(struct MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
 
-extern s32 Menu_DispatchExtraOptionsEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount);
 
 extern void Menu_ProcessTrackItemEvents(void);
 
-extern void Menu_RefreshExtraOptionLocks(void);
 
 extern void SmpFade_RegisterFadeClass(void);
 

@@ -267,4 +267,8 @@ typedef struct ParticleContactState {
     CVector3 normal;
 } ParticleContactState;
 extern struct ParticleContactState g_particleContactState;
+extern const char g_simpPartModelsIndexText[23];
+extern const char s_simpPartModelText[16];
+extern float g_foreignEffectDistanceScales[3];
+extern float g_levelParticleScale[3];
 #endif

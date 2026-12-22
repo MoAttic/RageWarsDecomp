@@ -8,6 +8,7 @@
 #include "Common/level_actor.h"
 #include "Common/world.h"
 #include "Common/listheader.h"
+#include "Engine/trigger_links.h"
 
 struct WorldTrigger;
 struct SceneLightVolume;
@@ -27,19 +28,12 @@ typedef struct TriggerTargetTransformView TriggerTargetTransformView;
 
 extern s32 Link_SumWorldSectionCounts(void);
 
-extern void Link_ClearActorFlagMask(struct LevelActor *object);
 
-extern void Link_SetActorFlagMask(struct LevelActor *actor);
 
-extern void Link_RequestOwnerTrack(s32, s32 triggerEvent, s32);
 
-extern void Link_RequestGlobalTrack(s32);
 
-extern void Link_CaptureActorTransform(struct TriggerActorTransformView *actor, struct TriggerTargetTransformView *transform);
 
-extern void Link_DispatchTriggerAudio(s32, s32, struct Trigger *trigger);
 
-extern void Link_DeactivateActorState(struct Shared_Actor *actor, s32 *stateFlags);
 
 /* A trigger record as the sound triggers read it: six bytes of header, then the sound id (play) or the track/music resource id. */
 typedef struct LinkTriggerRecord {
@@ -50,25 +44,17 @@ typedef struct LinkTriggerRecord {
     };
 } LinkTriggerRecord;
 
-extern void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger);
-
-extern void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger);
-
-extern void Link_PlayTriggerSound(struct LinkTriggerRecord *trigger);
-
-extern void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger);
-
-extern void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger);
 
 
 
-extern void Link_DispatchMatchingTriggers(struct Trigger *triggers, s32 count, s32 require, s32 enter, s32 exclude, s32 group, struct Player *arg);
 
-extern s32 Link_CheckTriggerMessage(struct LinkTriggerMessageView *trigger, struct Player *player);
+
+
+
+
 
 struct VertexColorMeshView;
 void Link_AnimateVertexColors(struct VertexColorMeshView *object, u8 *colors);
-extern void Link_DispatchTriggerExit(struct WorldTrigger *trigger);
 extern f32 Link_GetLightAnimationOffset(struct SceneLightVolume *link);
 extern s32 g_gameFrameCounter;
 #endif

@@ -90,6 +90,8 @@ extern struct NodeGeometryGroupModelInstances *g_translucentMaterialGroupTree;
 extern Gfx g_geometryDefaultMaterialDisplayList[], g_geometryAlternateMaterialDisplayList[];
 struct Shared_GfxMaterial; extern s32 Geometry_SetupMaterial(struct Shared_GfxMaterial *mat, s32 pass);
 struct CacheResourceNode; extern void Geometry_ExpandModelCommands(s32 cacheContext, struct CacheResourceNode **res, s32 extra, s32 sentinel);
+extern void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f);
+extern void Geometry_SetColorDither(s32 ditherMode);
 #endif
 
 /* Absolute packed callback words supplied by the regional linker aliases. */

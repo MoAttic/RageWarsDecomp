@@ -48,4 +48,5 @@ typedef struct ResourceView {
 
 /* Moves the tile pointer past an image of the given byte size, keeping the pointer type. */
 #define TILE_GRID_ADVANCE(type, tile, bytes) ((tile) = (type)((char *)(tile) + (bytes)))
+extern const float g_maskedImageTextureCoordinateScale;
 #endif

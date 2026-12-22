@@ -2,6 +2,7 @@
 #define UI_QUAG_N64_ENG_H
 #include "types.h"
 #include "Common/record.h"
+#include "Menu/gfx.h"
 
 typedef struct CommandListController {
     u8 padding000[8];
@@ -26,7 +27,6 @@ extern void N64Eng_AdvanceFrameCounter(void);
 extern void N64Eng_RegisterNumericWidgetClass(void);
 
 
-extern double Gfx_GetConvertedCounterRatio(void);
 
 extern s32 N64Eng_DispatchNumericWidgetEvent(struct Tree *widget, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 extern void N64Eng_DecrementNumericWidget(void *widget);

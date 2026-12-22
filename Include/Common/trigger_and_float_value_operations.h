@@ -3,10 +3,10 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "common.h"
+#include "Engine/trigger_links.h"
 
 
 struct Trigger;
-extern void Link_DispatchTrigger(struct Trigger *);
 #if defined(VERSION_EU)
 #else
 #endif

@@ -3,10 +3,10 @@
 #include "Common/round_session.h"
 #include "Render/sequence_prompt_state_views.h"
 #include "Common/residentstate.h"
+#include "Engine/simppool.h"
 
 struct FrontendInputSelector;
 struct SequencePromptRequestView;
-extern s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView *request);
 
 struct ResidentSlot {
     s32 overridesDisabled;
@@ -62,5 +62,4 @@ struct ArtsendTextureSelection {
     s32 value; /* +0x4 */
     s32 changed; /* +0x8: == g_artsendTextureSelectionChanged */
 };
-extern void Simppool_ResetEffectsAndControllers(void);
 #endif

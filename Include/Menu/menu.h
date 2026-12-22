@@ -3,6 +3,10 @@
 #include "types.h"
 #include "data_overlay_layouts.h"
 #include "Common/menu_initializeoptionsscene.h"
+#include "Menu/Pak/note.h"
+#include "Menu/extraoptions.h"
+#include "Menu/gfx.h"
+#include "Menu/identifier.h"
 struct SwizzledImageView;
 struct MenuValueStepView;
 extern s32 Menu_GetElementHandlerFlags(s32);
@@ -28,13 +32,10 @@ extern OverlayScissorRect g_menuPlayerScissorRects[4];
 
 extern const char g_menuText[];
 
-extern f64 Gfx_GetNormalizedCounter(void);
 
-extern s32 Menu_ClassifyResourceRange(s32);
 
 typedef struct InitView { char pad0[4]; u32 flags; char pad8[0xF4]; f32 x, y, z; } InitView;
 
-extern void Menu_AdvanceTextRows(void);
 
 s32 Menu_AnimateTabOptionsMenu(void);
 
@@ -46,9 +47,7 @@ s32 Menu_FinishTabOptionsTransition(void *item, s32 eventId, s32 event);
 
 extern void Menu_SwitchToOptionsScreen(void);
 
-extern s32 Note_DeleteNote(s32 ch, s32 index);
 
 extern s32*g_optionsImageTransition;
 
-extern s32 Note_IsChannelReady(s32 ch);
 #endif

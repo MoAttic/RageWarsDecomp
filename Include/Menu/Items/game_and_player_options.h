@@ -5,6 +5,7 @@
 #include "Game/game.h"
 #include "types.h"
 #include "Menu/menu_item_views.h"
+#include "Menu/Items/return.h"
 struct COptions;
 struct CPlayerOptions;
 /* The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player
@@ -122,7 +123,6 @@ extern s16 g_playerRewardScoreFields[];
 
 extern const char g_gamePersistentData[];
 
-extern void Items_PrepareControllerReturn(void);
 
 extern s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder);
 #endif

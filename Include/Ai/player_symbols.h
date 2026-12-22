@@ -1,5 +1,6 @@
 #ifndef AI_PLAYER_SYMBOLS_H
 #define AI_PLAYER_SYMBOLS_H
+#include "Engine/trigger_links.h"
 extern int g_difficulty;
 extern int g_playerCount;
 #include "types.h"
@@ -97,7 +98,6 @@ extern s32 g_actorBehaviorDispatchModes[];
 extern const f32 g_Nav_ResetPatrolRouteSelectionConstants[2];
 #endif
 
-extern void Link_DispatchObjectLinks(s32 triggerKey, s32 triggerFlags, void *actor);
 
 extern void Player_StartSourceEffect(void *actor, void *effectSource);
 

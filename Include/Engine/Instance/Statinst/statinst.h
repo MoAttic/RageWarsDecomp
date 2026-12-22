@@ -1,6 +1,7 @@
 #ifndef ENGINE_INSTANCE_STATINST_STATINST_H
 #define ENGINE_INSTANCE_STATINST_STATINST_H
 #include "Common/objb.h"
+#include "Engine/geometry.h"
 #include "Menu/scene_resource_preview_and_collision_views.h"
 #include "Common/model_render.h"
 #include "Render/material_color_and_fog_views.h"
@@ -20,7 +21,6 @@
 #include "System/engine_data_source.h"
 extern s32 g_gameFrameCounter;
 extern f32 g_staticObjectFadeThresholdAndAlpha[];
-extern void Geometry_QueueModelInstance(void **, void *, s32, void *, void *, s32);
 /* The resource tag string every static placed object reads; each version names the same text differently. */
 #if defined(VERSION_EU)
 extern char s_staticInstanceResourceTag[];

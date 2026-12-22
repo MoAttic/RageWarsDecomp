@@ -169,4 +169,8 @@ struct Box70;
 extern void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState, char *boneMatrix, CVector3 impactPosition, CVector3 impactDirection, s32 hitBoneIndex);
 extern s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, struct Box70 *out);
 extern f32 Gobjinst_GetRootMeanSquareScale(void *target);
+struct Actor36;
+extern void Gobjinst_DispatchActorTypeUpdate(char *actor);
+extern void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState);
+extern void Gobjinst_UpdateActorRootDisplacement(struct Actor36 *actor);
 #endif
