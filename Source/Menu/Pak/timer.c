@@ -294,9 +294,9 @@ void Timer_CapturePlayerProfile(struct PlayerSavedProfileOwner *owner) {
     g_pakControllerRecord.values[1] = settings->words[1];
     g_pakControllerRecord.values[2] = settings->words[2];
     g_pakControllerRecord.values[3] = settings->words[3];
-    g_pakControllerRecord.pad[0] = 0;
-    g_pakControllerRecord.pad[1] = 0;
-    g_pakControllerRecord.pad[2] = 0;
+    g_pakControllerRecord.reserved[0] = 0;
+    g_pakControllerRecord.reserved[1] = 0;
+    g_pakControllerRecord.reserved[2] = 0;
     for (i = 0; i < 8; i++) {
         g_pakControllerRecord.bytes[i] = settings->name[i];
     }

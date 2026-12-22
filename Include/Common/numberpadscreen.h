@@ -45,7 +45,7 @@ struct NumberPadScreen {
     void *window;
     void *buttons[4];
     char pad1C[4];
-    struct MenuWidget *pad;
+    struct MenuWidget *keypadWidget;
     char pad24[4];
     s32 length;
     s32 mode;

@@ -20,7 +20,7 @@ docs_dir = "docs/Artifacts"
 "header.duplicate-type" = 249
 "style.local-pad-struct" = 131
 "header.owner" = 32
-"style.pad-access" = 11
+"style.pad-access" = 0
 
 [[version]]
 name = "us"

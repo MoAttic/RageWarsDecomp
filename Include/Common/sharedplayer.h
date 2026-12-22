@@ -399,7 +399,7 @@ struct Saved;
 struct Saved {
     u16 values[4];
     u8 flag;
-    u8 pad[3];
+    u8 reserved[3];
     u8 bytes[8];
     u32 checksum; /* 0x14: checksum over the preceding 20 bytes. */
 };

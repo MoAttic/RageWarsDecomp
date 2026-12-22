@@ -1605,7 +1605,7 @@ typedef struct DrawContext {
     void *first;
     void *second;
     f32 *offset;
-    s32 pad;
+    s32 reserved;
 } DrawContext;
 struct SceneObject {
     u8 pad0;
@@ -1713,7 +1713,7 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
     context.first = first;
     context.second = second;
     context.offset = offset;
-    context.pad = 0;
+    context.reserved = 0;
     object->cached = g_displayListCursor;
     gSPBranchList(g_displayListCursor++, 0);
     object->draw(object, &object->behaviorFlags, &context);

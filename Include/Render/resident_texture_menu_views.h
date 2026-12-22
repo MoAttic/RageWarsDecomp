@@ -10,7 +10,8 @@ extern s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView 
 
 struct ResidentSlot {
     s32 overridesDisabled;
-    char pad4[0x21A0 - 0x4];
+    s32 selectedResourceWord;
+    char filler8[0x21A0 - 0x8];
     s32 reservedWord;
 };
 struct ResidentEntry {

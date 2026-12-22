@@ -75,7 +75,7 @@ void Tengine_LoadSelectedTexture(void) {
         Cache_UnlockResource(NULL, (void *)g_artsendSelectedTextureResource.resource);
     }
     /* The selected-resource word immediately follows the overrides-off flag. */
-    *(s32 *)g_artsendTextureViewerOverridesOff.pad4 = 0;
+    g_artsendTextureViewerOverridesOff.selectedResourceWord = 0;
     g_artsendTextureResetWordA = 0;
     g_artsendTextureResetWordB = 0;
     g_artsendActionMappingSelection = 0;

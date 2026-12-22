@@ -114,7 +114,7 @@ void Menu_OpenOptionsKeypad(void) {
     MenuWidget *item;
     s32 key;
 
-    Widget_SetWidgetFlag08(g_extraOptionsScreen->pad, 1);
+    Widget_SetWidgetFlag08(g_extraOptionsScreen->keypadWidget, 1);
     Widget_SetWidgetFlag08(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, k_keypadHiddenWidget), 0);
     g_extraOptionsScreen->mode = 1;
     g_extraOptionsScreen->length = 8;
@@ -232,7 +232,7 @@ void Menu_AdvanceTextRows(void) {
             g_extraOptionsScreen->value++;
         }
     } else {
-        Widget_SetWidgetFlag08(g_extraOptionsScreen->pad, 0);
+        Widget_SetWidgetFlag08(g_extraOptionsScreen->keypadWidget, 0);
         Widget_SetWidgetFlag08(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, ID_CLOSE), 1);
         g_extraOptionsScreen->cursor = 1;
     }
@@ -400,7 +400,7 @@ s32 Menu_OpenRuleToggleScreen(void *window) {
     }
 
     SmpButton_WrapButtonWidget(ID(940));
-    g_extraOptionsScreen->pad = Node_FindWidgetByResourceId(window, ID(951));
+    g_extraOptionsScreen->keypadWidget = Node_FindWidgetByResourceId(window, ID(951));
     g_extraOptionsScreen->length = 0;
     g_extraOptionsScreen->mode = 0;
     g_extraOptionsScreen->open = 1;
@@ -425,7 +425,7 @@ s32 Menu_OpenRuleToggleScreen(void *window) {
    screen confirmed at 0x38 and calls Menu_RefreshExtraOptionLocks; state 4 calls MarkMenuEventHandled and waits 3
    through SmXlate_SwitchScreen. Returns zero. */
 void Menu_ShowExtraOptionsPanel(void) {
-    Widget_SetWidgetFlag08(g_extraOptionsScreen->pad, 0);
+    Widget_SetWidgetFlag08(g_extraOptionsScreen->keypadWidget, 0);
 #if defined(VERSION_DE)
     Widget_SetWidgetFlag08(Node_FindWidgetByResourceId(g_extraOptionsScreen->window, 933), 1);
 #elif defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
@@ -451,9 +451,9 @@ void Menu_ScrollOptionsKeypad(void) {
 #elif defined(VERSION_EU_X)
         textRow = Node_FindWidgetByResourceId(g_extraOptionsScreen->window, 956);
 #endif
-        scrollingPad = g_extraOptionsScreen->pad;
+        scrollingPad = g_extraOptionsScreen->keypadWidget;
         scrollingPad->y = (u16) (scrollingPad->y - 1);
-        wrappedPad = g_extraOptionsScreen->pad;
+        wrappedPad = g_extraOptionsScreen->keypadWidget;
         if (((s16) wrappedPad->y + textRow->height) < 0) {
             wrappedPad->y = 2U;
             Menu_AdvanceTextRows();
