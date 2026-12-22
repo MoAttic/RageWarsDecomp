@@ -46901,14 +46901,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Fx_DrawEffectPasses) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.literals_Fx_DrawEffectPasses .rdata.literals_Fx_DrawEffectPasses);
         . = MAX(., 0x17B8);
-        . = DEFINED(__align8_g_FxWords_us_C69B8) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69B8 .rdata.g_FxWords_us_C69B8);
-        . = MAX(., 0x17C0);
-        . = DEFINED(__align8_g_FxWords_us_C69C0) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C0 .rdata.g_FxWords_us_C69C0);
-        . = MAX(., 0x17C4);
-        . = DEFINED(__align8_g_FxWords_us_C69C4) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C4 .rdata.g_FxWords_us_C69C4);
+        . = DEFINED(__align8_g_effectUpAxisY) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectUpAxisY);
+        . = DEFINED(__align8_g_effectHalfAngleScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectHalfAngleScale);
+        . = DEFINED(__align8_g_particleQuadMatrixAxisScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixAxisScale);
+        . = DEFINED(__align8_g_particleQuadMatrixScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixScale);
         . = MAX(., 0x17C8);
         . = DEFINED(__align8_g_FxAddparticleribbonsamplesWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
@@ -46962,7 +46962,6 @@ SECTIONS
         Source/Ui/Tsmos/tsmos_scalewidgettree_data.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
-        Leftover/Fx/fx.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -50872,14 +50871,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Fx_DrawEffectPasses) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.literals_Fx_DrawEffectPasses .rdata.literals_Fx_DrawEffectPasses);
         . = MAX(., 0x17A8);
-        . = DEFINED(__align8_g_FxWords_us_C69B8) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69B8 .rdata.g_FxWords_us_C69B8);
-        . = MAX(., 0x17B0);
-        . = DEFINED(__align8_g_FxWords_us_C69C0) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C0 .rdata.g_FxWords_us_C69C0);
-        . = MAX(., 0x17B4);
-        . = DEFINED(__align8_g_FxWords_us_C69C4) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C4 .rdata.g_FxWords_us_C69C4);
+        . = DEFINED(__align8_g_effectUpAxisY) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectUpAxisY);
+        . = DEFINED(__align8_g_effectHalfAngleScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectHalfAngleScale);
+        . = DEFINED(__align8_g_particleQuadMatrixAxisScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixAxisScale);
+        . = DEFINED(__align8_g_particleQuadMatrixScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixScale);
         . = MAX(., 0x17B8);
         . = DEFINED(__align8_g_FxAddparticleribbonsamplesWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
@@ -50930,7 +50929,6 @@ SECTIONS
         Source/Ui/Tsmos/tsmos_scalewidgettree_data.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
-        Leftover/Fx/fx.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -52933,14 +52931,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Fx_DrawEffectPasses) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.literals_Fx_DrawEffectPasses .rdata.literals_Fx_DrawEffectPasses);
         . = MAX(., 0x17A8);
-        . = DEFINED(__align8_g_FxWords_us_C69B8) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69B8 .rdata.g_FxWords_us_C69B8);
-        . = MAX(., 0x17B0);
-        . = DEFINED(__align8_g_FxWords_us_C69C0) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C0 .rdata.g_FxWords_us_C69C0);
-        . = MAX(., 0x17B4);
-        . = DEFINED(__align8_g_FxWords_us_C69C4) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C4 .rdata.g_FxWords_us_C69C4);
+        . = DEFINED(__align8_g_effectUpAxisY) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectUpAxisY);
+        . = DEFINED(__align8_g_effectHalfAngleScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectHalfAngleScale);
+        . = DEFINED(__align8_g_particleQuadMatrixAxisScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixAxisScale);
+        . = DEFINED(__align8_g_particleQuadMatrixScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixScale);
         . = MAX(., 0x17B8);
         . = DEFINED(__align8_g_FxAddparticleribbonsamplesWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
@@ -52992,7 +52990,6 @@ SECTIONS
         Source/Ui/Tsmos/tsmos_scalewidgettree_data.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
-        Leftover/Fx/fx.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -53180,14 +53177,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Fx_DrawEffectPasses) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.literals_Fx_DrawEffectPasses .rdata.literals_Fx_DrawEffectPasses);
         . = MAX(., 0xE8);
-        . = DEFINED(__align8_g_FxWords_us_C69B8) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69B8 .rdata.g_FxWords_us_C69B8);
-        . = MAX(., 0xF0);
-        . = DEFINED(__align8_g_FxWords_us_C69C0) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C0 .rdata.g_FxWords_us_C69C0);
-        . = MAX(., 0xF4);
-        . = DEFINED(__align8_g_FxWords_us_C69C4) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C4 .rdata.g_FxWords_us_C69C4);
+        . = DEFINED(__align8_g_effectUpAxisY) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectUpAxisY);
+        . = DEFINED(__align8_g_effectHalfAngleScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectHalfAngleScale);
+        . = DEFINED(__align8_g_particleQuadMatrixAxisScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixAxisScale);
+        . = DEFINED(__align8_g_particleQuadMatrixScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixScale);
         . = MAX(., 0xF8);
         . = DEFINED(__align8_g_FxAddparticleribbonsamplesWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
@@ -53207,7 +53204,6 @@ SECTIONS
         Source/Ui/Tsmos/tsmos_scalewidgettree_data.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
-        Leftover/Fx/fx.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -64007,14 +64003,14 @@ SECTIONS
         . = DEFINED(__align8_literals_Fx_DrawEffectPasses) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.literals_Fx_DrawEffectPasses .rdata.literals_Fx_DrawEffectPasses);
         . = MAX(., 0xD0);
-        . = DEFINED(__align8_g_FxWords_us_C69B8) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69B8 .rdata.g_FxWords_us_C69B8);
-        . = MAX(., 0xD8);
-        . = DEFINED(__align8_g_FxWords_us_C69C0) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C0 .rdata.g_FxWords_us_C69C0);
-        . = MAX(., 0xDC);
-        . = DEFINED(__align8_g_FxWords_us_C69C4) ? ALIGN(8) : .;
-        Leftover/Fx/fx.c.o(.rodata.g_FxWords_us_C69C4 .rdata.g_FxWords_us_C69C4);
+        . = DEFINED(__align8_g_effectUpAxisY) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectUpAxisY);
+        . = DEFINED(__align8_g_effectHalfAngleScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_effectHalfAngleScale);
+        . = DEFINED(__align8_g_particleQuadMatrixAxisScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixAxisScale);
+        . = DEFINED(__align8_g_particleQuadMatrixScale) ? ALIGN(8) : .;
+        Source/fx.c.o(.data.g_particleQuadMatrixScale);
         . = MAX(., 0xE0);
         . = DEFINED(__align8_g_FxAddparticleribbonsamplesWords) ? ALIGN(8) : .;
         Source/fx.c.o(.rodata.g_FxAddparticleribbonsamplesWords .rdata.g_FxAddparticleribbonsamplesWords);
@@ -64033,7 +64029,6 @@ SECTIONS
         Source/Ui/Tsmos/tsmos_scalewidgettree_data.c.o(.bss .sbss COMMON);
         Source/Ui/Tsmos/Smp/linked.c.o(.bss .sbss COMMON);
         Source/fx.c.o(.bss .sbss COMMON);
-        Leftover/Fx/fx.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
     }
 #endif
@@ -69391,7 +69386,8 @@ SECTIONS
         . = DEFINED(__align8_s_cinemaText) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.s_cinemaText .rdata.s_cinemaText);
         . = MAX(., 0x78A8);
-        Leftover/Menu/Track/track_loadtracksequence_data.c.o(.rodata .rdata);
+        . = DEFINED(__align8_g_trackInitialYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackInitialYawOffset);
         . = MAX(., 0x78AC);
         . = DEFINED(__align8_literals_Track_BuildTrackResourceSplines) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_BuildTrackResourceSplines .rdata.literals_Track_BuildTrackResourceSplines);
@@ -69413,14 +69409,16 @@ SECTIONS
         . = DEFINED(__align8_literals_Track_UpdateTrackCamera) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x78BC);
-        . = DEFINED(__align8_g_trackCameraInterpolationUnitConstantsDe) ? ALIGN(8) : .;
-        Source/Menu/track.c.o(.rodata.g_trackCameraInterpolationUnitConstantsDe .rdata.g_trackCameraInterpolationUnitConstantsDe);
-        . = MAX(., 0x78C4);
-        . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
-        . = MAX(., 0x78D0);
-        . = DEFINED(__align8_g_trackCameraUpdateConstants_us_DC3F0) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraUpdateConstants_us_DC3F0 .rdata.g_trackCameraUpdateConstants_us_DC3F0);
+        . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.k_trackCameraInterpolationUnit);
+        . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSplineOutputBounds);
+        . = DEFINED(__align8_g_trackSmoothQuadraticCoefficient) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothQuadraticCoefficient);
+        . = DEFINED(__align8_g_trackSmoothWeightUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothWeightUnit);
+        . = DEFINED(__align8_g_trackCameraScaleAndYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackCameraScaleAndYawOffset);
         . = MAX(., 0x78D8);
         . = DEFINED(__align8_literals_Track_DrawLetterboxBorder) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_DrawLetterboxBorder .rdata.literals_Track_DrawLetterboxBorder);
@@ -69818,8 +69816,6 @@ SECTIONS
         Source/Data/Frontend/H/constants.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/decoder.c.o(.bss .sbss COMMON);
         Source/Menu/track.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_loadtracksequence_data.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Menu/track_overlay_literals.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);
@@ -69972,14 +69968,16 @@ SECTIONS
         . = DEFINED(__align8_literals_Track_UpdateTrackCamera) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x78EC);
-        . = DEFINED(__align8_g_trackCameraInterpolationUnitConstantsDe) ? ALIGN(8) : .;
-        Source/Menu/track.c.o(.rodata.g_trackCameraInterpolationUnitConstantsDe .rdata.g_trackCameraInterpolationUnitConstantsDe);
-        . = MAX(., 0x78F4);
-        . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
-        . = MAX(., 0x7900);
-        . = DEFINED(__align8_g_trackCameraUpdateConstants_us_DC3F0) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraUpdateConstants_us_DC3F0 .rdata.g_trackCameraUpdateConstants_us_DC3F0);
+        . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.k_trackCameraInterpolationUnit);
+        . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSplineOutputBounds);
+        . = DEFINED(__align8_g_trackSmoothQuadraticCoefficient) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothQuadraticCoefficient);
+        . = DEFINED(__align8_g_trackSmoothWeightUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothWeightUnit);
+        . = DEFINED(__align8_g_trackCameraScaleAndYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackCameraScaleAndYawOffset);
         . = MAX(., 0x7908);
         . = DEFINED(__align8_literals_Track_DrawLetterboxBorder) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_DrawLetterboxBorder .rdata.literals_Track_DrawLetterboxBorder);
@@ -70693,7 +70691,6 @@ SECTIONS
         Sdk/Libultra/Audio/Load/AUDIO_LOADDECODEDSAMPLES_DATA.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/decoder.c.o(.bss .sbss COMMON);
         Source/Menu/track.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Menu/track_overlay_literals.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);
@@ -74247,14 +74244,16 @@ SECTIONS
         . = DEFINED(__align8_literals_Track_UpdateTrackCamera) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x78D8);
-        . = DEFINED(__align8_g_trackCameraInterpolationUnitConstantsDe) ? ALIGN(8) : .;
-        Source/Menu/track.c.o(.rodata.g_trackCameraInterpolationUnitConstantsDe .rdata.g_trackCameraInterpolationUnitConstantsDe);
-        . = MAX(., 0x78E0);
-        . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
-        . = MAX(., 0x78EC);
-        . = DEFINED(__align8_g_trackCameraUpdateConstants_us_DC3F0) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraUpdateConstants_us_DC3F0 .rdata.g_trackCameraUpdateConstants_us_DC3F0);
+        . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.k_trackCameraInterpolationUnit);
+        . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSplineOutputBounds);
+        . = DEFINED(__align8_g_trackSmoothQuadraticCoefficient) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothQuadraticCoefficient);
+        . = DEFINED(__align8_g_trackSmoothWeightUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothWeightUnit);
+        . = DEFINED(__align8_g_trackCameraScaleAndYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackCameraScaleAndYawOffset);
         . = MAX(., 0x78F4);
         . = DEFINED(__align8_literals_Track_DrawLetterboxBorder) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_DrawLetterboxBorder .rdata.literals_Track_DrawLetterboxBorder);
@@ -75048,7 +75047,6 @@ SECTIONS
         Sdk/Libultra/Audio/Load/AUDIO_LOADDECODEDSAMPLES_DATA.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/decoder.c.o(.bss .sbss COMMON);
         Source/Menu/track.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Menu/track_overlay_literals.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);
@@ -75152,16 +75150,15 @@ SECTIONS
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x3C);
         . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
-        Source/Data/runtime_constants.c.o(.data.k_trackCameraInterpolationUnit);
-        . = MAX(., 0x40);
+        Source/Menu/track.c.o(.data.k_trackCameraInterpolationUnit);
         . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
-        Source/Data/runtime_constants.c.o(.data.g_trackSplineOutputBounds);
-        . = MAX(., 0x44);
-        . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
-        . = MAX(., 0x50);
-        . = DEFINED(__align8_g_trackCameraUpdateConstants_us_DC3F0) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraUpdateConstants_us_DC3F0 .rdata.g_trackCameraUpdateConstants_us_DC3F0);
+        Source/Menu/track.c.o(.data.g_trackSplineOutputBounds);
+        . = DEFINED(__align8_g_trackSmoothQuadraticCoefficient) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothQuadraticCoefficient);
+        . = DEFINED(__align8_g_trackSmoothWeightUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothWeightUnit);
+        . = DEFINED(__align8_g_trackCameraScaleAndYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackCameraScaleAndYawOffset);
         . = MAX(., 0x58);
         . = DEFINED(__align8_literals_Track_DrawLetterboxBorder) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_DrawLetterboxBorder .rdata.literals_Track_DrawLetterboxBorder);
@@ -75749,7 +75746,6 @@ SECTIONS
     {
         Source/Menu/track.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/note.c.o(.bss .sbss COMMON);
@@ -77786,14 +77782,16 @@ SECTIONS
         . = DEFINED(__align8_literals_Track_UpdateTrackCamera) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_UpdateTrackCamera .rdata.literals_Track_UpdateTrackCamera);
         . = MAX(., 0x870C);
-        . = DEFINED(__align8_g_trackCameraInterpolationUnitConstantsDe) ? ALIGN(8) : .;
-        Source/Menu/track.c.o(.rodata.g_trackCameraInterpolationUnitConstantsDe .rdata.g_trackCameraInterpolationUnitConstantsDe);
-        . = MAX(., 0x8714);
-        . = DEFINED(__align8_g_trackCameraTargetConstants_us_DC3E4) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraTargetConstants_us_DC3E4 .rdata.g_trackCameraTargetConstants_us_DC3E4);
-        . = MAX(., 0x8720);
-        . = DEFINED(__align8_g_trackCameraUpdateConstants_us_DC3F0) ? ALIGN(8) : .;
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.rodata.g_trackCameraUpdateConstants_us_DC3F0 .rdata.g_trackCameraUpdateConstants_us_DC3F0);
+        . = DEFINED(__align8_k_trackCameraInterpolationUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.k_trackCameraInterpolationUnit);
+        . = DEFINED(__align8_g_trackSplineOutputBounds) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSplineOutputBounds);
+        . = DEFINED(__align8_g_trackSmoothQuadraticCoefficient) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothQuadraticCoefficient);
+        . = DEFINED(__align8_g_trackSmoothWeightUnit) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackSmoothWeightUnit);
+        . = DEFINED(__align8_g_trackCameraScaleAndYawOffset) ? ALIGN(8) : .;
+        Source/Menu/track.c.o(.data.g_trackCameraScaleAndYawOffset);
         . = MAX(., 0x8728);
         . = DEFINED(__align8_literals_Track_DrawLetterboxBorder) ? ALIGN(8) : .;
         Source/Menu/track.c.o(.rodata.literals_Track_DrawLetterboxBorder .rdata.literals_Track_DrawLetterboxBorder);
@@ -78195,7 +78193,6 @@ SECTIONS
         Sdk/Libultra/Audio/Load/AUDIO_LOADDECODEDSAMPLES_DATA.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/decoder.c.o(.bss .sbss COMMON);
         Source/Menu/track.c.o(.bss .sbss COMMON);
-        Leftover/Menu/Track/track_updatetrackcamera_data.c.o(.bss .sbss COMMON);
         Source/Menu/Pak/status.c.o(.bss .sbss COMMON);
         Source/Data/rsp.c.o(.bss .sbss COMMON);
         Source/Menu/track_angles.c.o(.bss .sbss COMMON);

@@ -1542,7 +1542,8 @@ extern const float g_perspectiveFloatDepthAndRangeLimits;
 
 extern u32 g_destinationGreenMask;
 
-extern float g_trackSmoothInterpolationConstants;
+extern float g_trackSmoothQuadraticCoefficient;
+extern float g_trackSmoothWeightUnit;
 
 extern s32 g_lifeRegenerationTrackRequest;
 

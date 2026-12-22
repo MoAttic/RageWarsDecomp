@@ -178,7 +178,8 @@ extern Vtx g_particleQuadVertices[4];
 
 
 
-extern float g_effectUpQuaternionConstants;
+extern float g_effectUpAxisY;
+extern float g_effectHalfAngleScale;
 
 
 

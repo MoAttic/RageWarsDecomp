@@ -948,8 +948,8 @@ f32 Track_EvaluateTrackScalar(f32 t) {
         key++;
     }
     u = (t - key[-1].second) / (key->second - key[-1].second);
-    u = u * (u * g_trackSmoothInterpolationConstants) - 2.0f * u * u * u;
-    return key[-1].first * ((*(&g_trackSmoothInterpolationConstants + 1)) - u) + key->first * u;
+    u = u * (u * g_trackSmoothQuadraticCoefficient) - 2.0f * u * u * u;
+    return key[-1].first * (g_trackSmoothWeightUnit - u) + key->first * u;
 }
 
 
@@ -1036,11 +1036,11 @@ void Track_UpdateTrackCamera(SharedTrackCamera *camera) {
 const char s_cinemaResourceTagUsRev1[7] =
     "Cinema";
 #endif
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
-const float g_trackCameraInterpolationUnitConstantsDe[2] = {
-    1.0f, 1.0f,
-};
-#endif
+f32 k_trackCameraInterpolationUnit = 1.0f;
+f32 g_trackSplineOutputBounds[2] = { 1.0f, 47.5f };
+f32 g_trackSmoothQuadraticCoefficient = 3.0f;
+f32 g_trackSmoothWeightUnit = 1.0f;
+f32 g_trackCameraScaleAndYawOffset[2] = { 10.24f, 1.57079637f };
 #if defined(VERSION_US_REV1)
 const float g_trackOverlayUnsignedThresholdsUsRev1[2] = {
     2147483648.0f, 2147483648.0f,
@@ -1054,6 +1054,4 @@ const char s_cinemaText[7] =
     "Cinema";
 #endif
 
-#if !defined(VERSION_US)
 float g_trackInitialYawOffset = 1.57079637f;
-#endif

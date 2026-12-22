@@ -391,7 +391,7 @@ CQuatern *Fx_BuildUpAxisQuaternion(CQuatern *out, u32 bx, u32 by, u32 bz) {
     f32 angle;
     f32 trig;
 
-    one = g_effectUpQuaternionConstants;
+    one = g_effectUpAxisY;
     axis.x = 0.0f;
     axis.y = one;
     axis.z = 0.0f;
@@ -410,7 +410,7 @@ CQuatern *Fx_BuildUpAxisQuaternion(CQuatern *out, u32 bx, u32 by, u32 bz) {
         angle = Graphu64_ArcCos((axis.x * *(f32 *)&bx) +
                               (axis.y * *(f32 *)&by) +
                               (axis.z * *(f32 *)&bz));
-        angle *= ((struct PaddedFloatView *) ((f32 *) (&g_effectUpQuaternionConstants)))->value;
+        angle *= g_effectHalfAngleScale;
         trig = Gu_Sinf(angle);
         result.x = cross.x * trig;
         result.y = cross.y * trig;
@@ -7932,6 +7932,11 @@ const float g_FxAddparticleribbonsamplesWords[2] = {
 const float k_fxSpawnimpactmarkDataFloatConstantWords[6] = {
     6.144f, 3.125f, 32.0f, 1.0f, 0.01f, 0.29257143f,
 };
+
+f32 g_effectUpAxisY = 1.0f;
+f32 g_effectHalfAngleScale = 0.5f;
+f32 g_particleQuadMatrixAxisScale = 1.0f;
+f32 g_particleQuadMatrixScale = 1.5258789e-07f;
 
 const float k_fxAppendattachedtransformDataFloatConstantWords[2] = {
     0.01f, 0.29257143f,
