@@ -17,6 +17,12 @@ static inline void toggle(CItemMenu *menu, CItem *item) {
     }
 }
 
+/**
+ * Runs one frame of the toggle item menu.
+ * @param menu Item menu to update.
+ * @param input Player whose input drives the menu.
+ * @behavior Holding the toggle button opens the menu, releasing it applies the toggle of the selected entry, and entry fades step each frame.
+ */
 void ItemMenu_UpdateToggleMenu(CItemMenu *menu, Player *input) {
     s16 bounce;
     s32 i;
@@ -114,8 +120,12 @@ static inline s32 isRestorable(u32 address) {
     return 1;
 }
 
-/* Draw active toggle-menu items in activation order, then draw the open menu
-* with a pulsing highlight on its selected item. */
+/**
+ * Draw active toggle-menu items in activation order, then draw the open menu with a pulsing highlight on its selected item.
+ * @param panel Item menu to draw.
+ * @param player Player the menu belongs to.
+ * @behavior Active items draw in the order they were activated, and an open menu shows a pulsing highlight on the selected item.
+ */
 void ItemMenu_DrawEntries(CItemMenu *panel, Player *player) {
     CItem *sorted[4];
     s32 width;
@@ -242,6 +252,11 @@ void ItemMenu_DrawEntries(CItemMenu *panel, Player *player) {
     }
 }
 
+/**
+ * Clears all entries of an item menu.
+ * @param rec Item menu to reset.
+ * @behavior All four entries are cleared and the menu is closed with its counters reset.
+ */
 void ItemMenu_ResetEntries(CItemMenu *rec) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -254,7 +269,20 @@ void ItemMenu_ResetEntries(CItemMenu *rec) {
     rec->m_FrameCount = 0;
 }
 
-/* Finds or allocates one of four records and updates its parameters. */
+/**
+ * Finds or allocates one of four records and updates its parameters.
+ * @param menu Item menu.
+ * @param entryValue Value stored in the entry.
+ * @param entryKey Key that identifies the entry.
+ * @param imageResource Image resource of the entry.
+ * @param imageFrame Frame of the image.
+ * @param restoreValue Value restored when the entry is enabled.
+ * @param restoreExtra Extra word restored when the entry is enabled.
+ * @param selectCallbackAddress Callback run when the entry is selected.
+ * @param updateCallbackAddress Callback run every frame the entry updates.
+ * @return 0 when all four entries are taken by other keys, otherwise the entry was set.
+ * @behavior The entry with this key, or a free one, takes the new parameters and becomes the selected one.
+ */
 s32 ItemMenu_SetEntry(char *menu, s32 entryValue, s32 entryKey, s32 imageResource, s32 imageFrame, f32 restoreValue, s32 restoreExtra, s32 selectCallbackAddress, s32 updateCallbackAddress) {
     s32 entryIndex;
     u32 key;
@@ -294,6 +322,12 @@ s32 ItemMenu_SetEntry(char *menu, s32 entryValue, s32 entryKey, s32 imageResourc
     return 1;
 }
 
+/**
+ * Tells whether the menu holds an active entry.
+ * @param menu Item menu to test.
+ * @return 1 when an entry of the menu is active, else 0.
+ * @behavior The result says whether the menu has anything to show.
+ */
 s32 ItemMenu_IsSelectedEntryActive(void *menu)
 {
   s32 remainingEntries;
@@ -314,7 +348,13 @@ s32 ItemMenu_IsSelectedEntryActive(void *menu)
   return activeEntryCount != 0;
 }
 
-/* Moves a menu's cursor at 0xE4 over its four 0x38-byte entries, forward when backward is zero and backward otherwise, wrapping around and skipping entries whose word at 0x4 is zero; returns the entry landed on. */
+/**
+ * Moves a menu's cursor at 0xE4 over its four 0x38-byte entries, forward when backward is zero and backward otherwise, wrapping around and skipping entries whose word at 0x4 is zero; returns the entry landed on.
+ * @param menu Item menu whose cursor moves.
+ * @param backward 0 to move forward, otherwise backward.
+ * @return The entry landed on.
+ * @behavior The cursor wraps through the four entries and stops on the next active one.
+ */
 s32 ItemMenu_AdvanceSelection(CItemMenu *menu, s32 backward) {
     u16 cursor;
     if (backward == 0) {
@@ -334,6 +374,11 @@ s32 ItemMenu_AdvanceSelection(CItemMenu *menu, s32 backward) {
     return cursor;
 }
 
+/**
+ * Clears one item entry.
+ * @param entry Entry to clear.
+ * @behavior The entry is switched off and loses its state and transition.
+ */
 void ItemMenu_ClearEntry(CItem *entry) {
     entry->state = 0;
     entry->active = 0;
@@ -342,8 +387,12 @@ void ItemMenu_ClearEntry(CItem *entry) {
     entry->transitionFrame = 0;
 }
 
-/* Flips an entry between enabled and disabled. Enabling starts a fade-in from the menu's current
-   count and restores the saved value and extra; disabling starts the fade-out. */
+/**
+ * Flips an entry between enabled and disabled. Enabling starts a fade-in from the menu's current count and restores the saved value and extra; disabling starts the fade-out.
+ * @param entryAddress Entry to flip.
+ * @param menuAddress Menu that owns it.
+ * @behavior A disabled entry fades in with its saved values restored, and an enabled one starts fading out.
+ */
 void ItemMenu_ToggleEntry(void *entryAddress, void *menuAddress) {
     struct ItemMenuToggleStateView *entry = (struct ItemMenuToggleStateView *)entryAddress;
     struct StateFrontendScrollResultsBackward *menu = (struct StateFrontendScrollResultsBackward *)menuAddress;
@@ -360,6 +409,11 @@ void ItemMenu_ToggleEntry(void *entryAddress, void *menuAddress) {
     (((CItem *) ((s8 *) entry))->transitionStep) = -5;
 }
 
+/**
+ * Restores the memory kept across a warm boot.
+ * @return Result of the restore pass.
+ * @behavior When the boot marker already matches, restorable memory is copied back from cartridge space, and otherwise the marker is written.
+ */
 s32 ItemMenu_RestoreBootMemory(void) {
     u32 *src;
     u32 *dst;
@@ -401,9 +455,19 @@ s32 ItemMenu_RestoreBootMemory(void) {
     return 0;
 }
 
+/**
+ * Does nothing.
+ * @behavior Calling it has no effect.
+ */
 void ItemMenu_RestoreBootMemoryNoOp(void) {
 }
 
+/**
+ * Tells whether an address may be restored on a warm boot.
+ * @param address Address to test.
+ * @return 1 when the address may be restored, else 0.
+ * @behavior The boot marker words are never restored, and on a fresh boot everything else is. On a marked boot the controller snapshot, game settings, world snapshot and collision regions are kept too.
+ */
 s32 ItemMenu_IsRestorableAddress(u32 address) {
     address |= 0x80000000;
     if (((address) >= (u32)&(g_systemBootMarker) && (address) < (u32)&(g_systemBootMarker) + (16)) || address == (uintptr_t)&g_systemBootMarkerComparison) {
@@ -430,6 +494,10 @@ s32 ItemMenu_IsRestorableAddress(u32 address) {
     return 1;
 }
 
+/**
+ * Does nothing.
+ * @behavior Calling it has no effect.
+ */
 void ItemMenu_IsRestorableAddressNoOp(void) {
 }
 

@@ -5,6 +5,7 @@
 /**
  * Initializes the active and free lists and puts the eight dynamic lights on the free list with default state.
  * @param lightPool Dynamic light pool whose lists and light records are initialized.
+ * @behavior All eight dynamic lights start free, disabled and at full fade.
  */
 void Ovlgame_InitializeDynamicLightPool(struct CGameDynamicLight_t *lightPool) {
     f32 initialFade;

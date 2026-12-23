@@ -54,7 +54,10 @@ struct SceneTriggerQueueOwner {
     char pad11DC[0x10];
     struct EntryOvlSceneDispatchAndRecycleQueuedTriggers *spare;
 };
-/** Release every active entry of owner and move it onto the spare list. */
+/**
+ * Release every active entry of owner and move it onto the spare list.
+ * @behavior Every queued trigger of the owner is run, and its entries go back to the spare list for reuse.
+ */
 void Scene_DispatchAndRecycleQueuedTriggers(struct SceneTriggerQueueOwner *owner);
 
 extern const f32 g_defaultEffectDirectionY;

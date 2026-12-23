@@ -18,6 +18,7 @@ unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
  * Selects a toggle row's enabled or disabled weapon text from the matching menu toggle.
  * @param row Toggle row view whose text pointer is set from its row index.
  * @return Always 0.
+ * @behavior A weapon toggle row shows its enabled or disabled text by the setting of the menu toggle.
  */
 s32 Confirming_SelectToggleRowText(ToggleRowTextView *row) {
     s32 optionType;
@@ -93,6 +94,7 @@ unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
 /**
  * Clears the eight confirmed flags and records the first controller whose A button is pressed.
  * @param menuOwner Controller selection view that receives the selected controller profile.
+ * @behavior All players start unconfirmed and the first controller that presses A becomes the confirming one.
  */
 void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner) {
     ConfirmingControllerSettingsView *settings;
@@ -124,6 +126,7 @@ void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *m
  * Enables or disables the controller pak of the menu widget's controller port.
  * @param menuStorage Profile menu context whose widget holds the controller port.
  * @param enabled Nonzero to enable the pak, zero to disable it.
+ * @behavior The pak of the widget's port is switched on or off.
  */
 void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
     s32 val;
@@ -145,6 +148,7 @@ void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled) {
  * @param option Frag tag flag.
  * @param teams Team setting.
  * @param last Capture the flag flag.
+ * @behavior The match counters start for a new match with its mode, teams and flags, and a default time limit when none is given.
  */
 void Confirming_InitMatchCounters(f32 duration, s32 mode, s32 option, s32 teams, s32 last) {
     s32 i;

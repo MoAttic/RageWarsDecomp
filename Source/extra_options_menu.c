@@ -7,9 +7,11 @@
 #endif
 #if defined(VERSION_DE)
 enum { menuId3ac = 934, menuId3b6 = 944 };
-/* Calls MarkMenuEventHandled, then Menu_ShowExtraOptionsPanel when a field of the object g_extraOptionsScreen
-   points to is clear, or SmpSlider_SetTransitionMode on its first word with 2 and Menu_ApplyExtraOptionFlags otherwise.
-   Returns zero. */
+/**
+ * Calls MarkMenuEventHandled, then Menu_ShowExtraOptionsPanel when a field of the object g_extraOptionsScreen points to is clear, or SmpSlider_SetTransitionMode on its first word with 2 and Menu_ApplyExtraOptionFlags otherwise. Returns zero.
+ * @return Always 0.
+ * @behavior Confirming the extra options either opens the options panel or starts the leave transition and applies the chosen flags, once the screen is ready.
+ */
 s32 Menu_ConfirmGermanExtraOptions(void) {
     struct StateMenuConfirmGermanExtraOptions *state;
 
@@ -29,7 +31,16 @@ s32 Menu_ConfirmGermanExtraOptions(void) {
 #endif
 
 #if defined(VERSION_DE)
-/* Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_extraOptionsEventCodes, an actor kind at g_extraOptionsActorKinds and a handler at g_extraOptionsEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
+/**
+ * Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_extraOptionsEventCodes, an actor kind at g_extraOptionsActorKinds and a handler at g_extraOptionsEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero.
+ * @param object Widget that received the event.
+ * @param event Event code.
+ * @param eventData First event argument.
+ * @param eventValue Second event argument.
+ * @param eventContext Third event argument.
+ * @return The handler's result, or 0 when no row matches.
+ * @behavior An event reaches the first handler whose event code and actor kind match, or whose kind is the wildcard.
+ */
 s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext) {
     /* The ROM walks the handler column by pointer and reads the event and kind columns by byte offset from their own symbols. */
     WidgetEventHandler *handler;

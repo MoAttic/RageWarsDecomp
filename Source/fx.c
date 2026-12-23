@@ -29,6 +29,13 @@
 /* Detaches an entity from linked effects while preserving their transforms and lifetimes; the unsigned offset-to-pointer cast preserves matrix-address scheduling and addition operand order. */
 
 
+/**
+ * Draws a colored ribbon as strips between consecutive segments.
+ * @param pool Ribbon world with the vertex pool.
+ * @param actor Ribbon actor to draw.
+ * @param camera Camera used for the draw.
+ * @behavior A ribbon is drawn as vertex batches from each live segment to the next, until a segment is dead or the vertex pool is full.
+ */
 void Fx_DrawColoredRibbon(RibbonWorld *pool, RibbonActor *actor, GameplayCamera *camera) {
     Morph storage;
     Morph *morph = &storage;
@@ -80,7 +87,14 @@ void Fx_DrawColoredRibbon(RibbonWorld *pool, RibbonActor *actor, GameplayCamera 
 /* Partial storage views: the named fields are the ones this routine accesses.
    The prefix and intervening bytes retain the observed node and descriptor layout. */
 
-/* Selects a frame using clamping, looping, ping-pong or random playback. */
+/**
+ * Selects a frame using clamping, looping, ping-pong or random playback.
+ * @param state Ribbon actor whose frame is wrapped.
+ * @param definition Ribbon definition holding the playback mode.
+ * @param frame_count Number of frames in the animation.
+ * @return The frame to show.
+ * @behavior The frame is held, clamped, looped, ping-ponged or randomised, as the definition's playback mode says.
+ */
 s32 Fx_SelectAnimationFrame(RibbonActor *state,
                      struct CROMSwoosh_t *definition, s32 *frame_count) {
     s32 frame = (s32)state->frame;
@@ -130,6 +144,12 @@ s32 Fx_SelectAnimationFrame(RibbonActor *state,
     return frame;
 }
 
+/**
+ * Releases the ribbon segments attached to an entity so they stop following it.
+ * @param effectWorld Ribbon world to search.
+ * @param detachedEntity Entity being detached, or -1 to detach by buffer swap.
+ * @behavior Ribbons that followed the entity keep their last matrix and stop following it.
+ */
 void Fx_DetachParticleSwooshes(RibbonWorld *effectWorld, void *detachedEntity) {
     f32 localMatrix[16];
     f32 minimumLifetime;
@@ -242,6 +262,13 @@ static inline RibbonActor *FX_FIND_NODE(RibbonWorld *world, Shared_Particle *act
     }
     return 0;
 }
+/**
+ * Starts or reuses a ribbon on an actor.
+ * @param world Ribbon world.
+ * @param actor Particle owner that receives the ribbon.
+ * @param resourceId Linked resource that names the ribbon track.
+ * @behavior An actor gets a ribbon for its resource, taken from the inactive list when it has none yet.
+ */
 void Fx_AttachActorRibbon(RibbonWorld *world, Shared_Particle *actor, s32 resourceId) {
     RibbonActor *node;
     struct CROMSwoosh_t *resource;
@@ -313,9 +340,12 @@ static inline void Render_DrawLinkedRibbon(RibbonWorld *pool, RibbonActor *ribbo
         }
     }
 }
-/* Builds the arena's ribbon display list once and replays it afterwards: the first call opens a branch list
- * (patched at the end to jump over the body), sets the fixed render state, then updates and draws every ribbon,
- * those with a negative layer first and positive layers second. */
+/**
+ * Builds the arena's ribbon display list once and replays it afterwards: the first call opens a branch list (patched at the end to jump over the body), sets the fixed render state, then updates and draws every ribbon, those with a negative layer first and positive layers second.
+ * @param pool Ribbon world that holds the ribbons and the cached display list.
+ * @param camera Camera used for the draw.
+ * @behavior The ribbon display list is built on the first call and replayed afterwards, with negative layers drawn before positive ones.
+ */
 void Fx_DrawLinkedGeometry(RibbonWorld *pool, GameplayCamera *camera) {
     RibbonActor *ribbon;
     Geometry_InvalidateMaterialKeys();
@@ -384,6 +414,15 @@ void Fx_DrawLinkedGeometry(RibbonWorld *pool, GameplayCamera *camera) {
 
 
 
+/**
+ * Builds the quaternion that turns the up axis onto a direction.
+ * @param out Receives the quaternion.
+ * @param bx X of the target direction.
+ * @param by Y of the target direction.
+ * @param bz Z of the target direction.
+ * @return out.
+ * @behavior The result rotates the world up axis onto the given direction, and is the identity when they are parallel.
+ */
 CQuatern *Fx_BuildUpAxisQuaternion(CQuatern *out, u32 bx, u32 by, u32 bz) {
     CVector3 axis;
     CVector3 cross;
@@ -423,7 +462,12 @@ CQuatern *Fx_BuildUpAxisQuaternion(CQuatern *out, u32 bx, u32 by, u32 bz) {
     *out = result;
     return out;
 }
-/* Particle bounds come from g_cameraVolumeBounds. The view parameter is unused. */
+/**
+ * Particle bounds come from g_cameraVolumeBounds. The view parameter is unused.
+ * @param scene Ribbon world that holds the projected marks.
+ * @param view Unused view argument.
+ * @behavior Projected marks within the camera volume bounds are drawn as textured quads, unless the mark pool is full.
+ */
 void Fx_DrawBoundedParticleQuads(RibbonWorld *scene, char *view) {
     ProjectedMark *particle;
     ProjectedMark *next;
@@ -473,6 +517,11 @@ void Fx_DrawBoundedParticleQuads(RibbonWorld *scene, char *view) {
     TextLoad_ResetTextureCache();
 }
 
+/**
+ * Emits the display list that draws one red textured particle quad.
+ * @param matrixAddress Address of the matrix the quad uses.
+ * @behavior The quad is drawn with the intensity mask texture under the given matrix.
+ */
 void Fx_DrawRedParticleQuad(u32 matrixAddress) {
     DrawMatrixScratch local;
     Gfx *cmd;
@@ -517,6 +566,11 @@ void Fx_DrawRedParticleQuad(u32 matrixAddress) {
     TextLoad_ResetTextureCache();
 }
 
+/**
+ * Runs the per frame update of the effect lists.
+ * @param owner Owner whose effects are updated.
+ * @behavior Attached effects and timed callbacks advance every frame the game clock is not paused.
+ */
 void Fx_UpdateEffectLists(s32 owner) {
     g_particleQuadDisplayListState = 0;
     if (g_gameSession.clockPaused == 0) {
@@ -525,6 +579,13 @@ void Fx_UpdateEffectLists(s32 owner) {
     }
 }
 
+/**
+ * Takes a run of vertices from the ribbon vertex pool.
+ * @param pool Ribbon world with the pool.
+ * @param vertexCount Number of vertices wanted.
+ * @return Start of the run, or 0 when the pool has too few left.
+ * @behavior A caller gets a fresh vertex run, and the pool shrinks by that many.
+ */
 Vtx *Fx_AllocateRibbonVertices(RibbonWorld *pool, s32 vertexCount)
 {
     s32 avail;
@@ -540,7 +601,10 @@ Vtx *Fx_AllocateRibbonVertices(RibbonWorld *pool, s32 vertexCount)
     return (Vtx *)head;
 }
 
-/** Reset the object and compute its trailing-data end pointer. */
+/**
+ * Reset the object and compute its trailing-data end pointer.
+ * @behavior The vertex pool of the current buffer starts empty with 300 vertices free and no display list.
+ */
 void Fx_ResetRibbonVertexPool(void *object) {
     struct RibbonWorld *pool = object;
     u32 index = g_lightingBufferIndex;
@@ -549,6 +613,13 @@ void Fx_ResetRibbonVertexPool(void *object) {
     pool->next = pool->vertices[index];
 }
 
+/**
+ * Moves one free segment onto a ribbon.
+ * @param ribbonWorld Ribbon world with the free list.
+ * @param ribbon Ribbon that gets the segment.
+ * @return The segment, or 0 when none is free.
+ * @behavior A ribbon gains a segment from the world's free list.
+ */
 s32 Fx_AllocateRibbonSegment(struct RibbonWorld *ribbonWorld, s32 ribbon) {
     s32 actors;
     actors = (s32)ribbonWorld->actorList.head;
@@ -559,15 +630,33 @@ s32 Fx_AllocateRibbonSegment(struct RibbonWorld *ribbonWorld, s32 ribbon) {
     return actors;
 }
 
+/**
+ * Returns a segment of a ribbon to the free list.
+ * @param ribbonWorld Ribbon world.
+ * @param ribbon Ribbon that loses the segment.
+ * @param actors Segment to free.
+ * @behavior The ribbon gets shorter by the segment's length, and the segment is free for reuse.
+ */
 void Fx_FreeRibbonSegment(s32 ribbonWorld, struct RibbonActor *ribbon, struct RibbonSegment *actors) {
     ribbon->length = (f32) (ribbon->length - actors->length);
     Lists_Remove(&ribbon->tail, actors);
     Lists_Append(ribbonWorld + 27280, actors);
 }
 
+/**
+ * Does nothing.
+ * @behavior Calling it has no effect.
+ */
 void Fx_RibbonNoop(void) {
 }
 
+/**
+ * Adds a bone sample to every live ribbon of an actor.
+ * @param ribbonWorld Ribbon world.
+ * @param actor Actor that owns the ribbons.
+ * @param boneMatrices Bone matrices of the actor.
+ * @behavior Each live ribbon of the actor grows by one scaled, range clamped segment taken from its bone.
+ */
 void Fx_AddActorRibbonSamples(RibbonWorld *ribbonWorld, s32 actor, char *boneMatrices) {
     f32 quadMatrix[16];
     f32 quadScale;
@@ -590,6 +679,13 @@ void Fx_AddActorRibbonSamples(RibbonWorld *ribbonWorld, s32 actor, char *boneMat
     }
 }
 
+/**
+ * Adds a sample to every live ribbon of a particle.
+ * @param ribbonWorld Ribbon world.
+ * @param particle Particle that owns the ribbons.
+ * @param packedMatrixWords Packed matrix of the particle.
+ * @behavior Each live ribbon of the particle grows by one scaled, range clamped segment, with a different scale for particles that have a render model.
+ */
 void Fx_AddParticleRibbonSamples(RibbonWorld *ribbonWorld, Shared_Particle *particle, FixedPointMatrix *packedMatrixWords) {
     f32 local[16];
     f32 scale;
@@ -617,6 +713,12 @@ void Fx_AddParticleRibbonSamples(RibbonWorld *ribbonWorld, Shared_Particle *part
     }
 }
 
+/**
+ * Detaches every ribbon of an owner.
+ * @param owner Ribbon world.
+ * @param object Owner being detached.
+ * @behavior Ribbons owned by the object release their reference counts and lose the owner so they can fade out.
+ */
 void Fx_DetachEffectOwner(RibbonWorld *owner, int object) {
     float minimumValue;
     u8 effectReferenceCount;
@@ -656,6 +758,12 @@ void Fx_DetachEffectOwner(RibbonWorld *owner, int object) {
     }
 }
 
+/**
+ * Resets an effect contribution record.
+ * @param contribution Record to reset.
+ * @param effectId Effect the record is for.
+ * @behavior The record starts with the initial scale, the effect id and no weight or color.
+ */
 void Fx_ResetEffectContribution(EffectContribution *contribution, s32 effectId)
 {
   contribution->scale = (f32) g_effectContributionInitialScale[0];
@@ -669,6 +777,12 @@ void Fx_ResetEffectContribution(EffectContribution *contribution, s32 effectId)
   contribution->z = 0;
 }
 
+/**
+ * Points an animator at a script.
+ * @param animator Animator to set.
+ * @param scriptAddress Address of the script.
+ * @behavior The animator restarts at the beginning of the script, and loops back to it.
+ */
 void Fx_SetAnimatorScript(void *animator, int scriptAddress) {
     Animator *animation = animator;
     animation->mode = 0;
@@ -676,6 +790,11 @@ void Fx_SetAnimatorScript(void *animator, int scriptAddress) {
     animation->script = (f32 *)scriptAddress;
 }
 
+/**
+ * Copies an effect contribution into the menu model fill color.
+ * @param effectContribution Contribution to apply.
+ * @behavior The menu model fill takes the contribution's color when it has weight, and black otherwise, plus its weight and scale.
+ */
 void Fx_ApplyEffectContribution(EffectContribution *effectContribution) {
     if (effectContribution->weight != 0.0f) {
         g_menuModelFillColor[0] = effectContribution->x;
@@ -690,6 +809,11 @@ void Fx_ApplyEffectContribution(EffectContribution *effectContribution) {
     g_menuModelFillColor[4] = effectContribution->scale;
 }
 
+/**
+ * Adds a color contribution onto the menu model fill color.
+ * @param contribution Contribution to add.
+ * @behavior The fill color gains the contribution's channels when it has alpha, and the auxiliary alpha is always added.
+ */
 void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution) {
     if (contribution->alpha != 0.0f) {
         g_menuModelFillColor[0] += contribution->red;
@@ -701,6 +825,11 @@ void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution)
 }
 
 
+/**
+ * Clamps a scalar to the range from zero to the contribution scale limit.
+ * @param scalarPointer Scalar to clamp in place.
+ * @behavior A negative scalar becomes zero, and one above the limit becomes the limit.
+ */
 void Fx_ClampScalarRange(f32 *scalarPointer) {
     f32 maximum;
     f32 contributionScale;
@@ -716,6 +845,15 @@ void Fx_ClampScalarRange(f32 *scalarPointer) {
     }
 }
 
+/**
+ * Schedules a repeating callback on an effect owner.
+ * @param ownerAddress Ribbon world that holds the timers.
+ * @param callbackContextAddress Function that is called.
+ * @param callbackAddress Data the callback receives.
+ * @param remainingCalls Number of times it is called.
+ * @param interval Seconds between calls.
+ * @behavior A timer is taken from the owner's free timers and set to call the function repeatedly, and nothing happens when none is free.
+ */
 void Fx_AddTimedCallback(s32 ownerAddress, s32 callbackContextAddress, s32 callbackAddress, s32 remainingCalls, f32 interval) {
     void *node;
 
@@ -731,6 +869,16 @@ void Fx_AddTimedCallback(s32 ownerAddress, s32 callbackContextAddress, s32 callb
 
 
 
+/**
+ * Places an impact mark on a surface cell.
+ * @param scene Ribbon world that holds the mark pools.
+ * @param position Position of the impact.
+ * @param normal Surface normal at the impact.
+ * @param surface Index of the surface cell list that takes the mark.
+ * @param owner Owner id stored on the mark.
+ * @return The mark, or 0 when the frame's mark limit was already used.
+ * @behavior One mark per frame is placed, oriented to the normal and nudged off the surface, reusing the oldest mark when the free list is empty.
+ */
 ProjectedMark *Fx_SpawnImpactMark(RibbonWorld *scene, CVector3 position, CVector3 normal, s32 surface, s32 owner) {
     f32 matrix[16];
     CQuatern rotation;
@@ -795,6 +943,12 @@ done:
 
 
 
+/**
+ * Frees every projected mark of an owner.
+ * @param particlePool Ribbon world that holds the mark pools.
+ * @param ownerId Owner whose marks are freed.
+ * @behavior Marks owned by the id move back to the free list from all ten surface cells.
+ */
 void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, s32 ownerId) {
     s32 count;
     s32 offset;
@@ -824,6 +978,11 @@ void Fx_RecycleOwnerParticles(RibbonWorld *particlePool, s32 ownerId) {
     }
 }
 
+/**
+ * Advances every attached ribbon effect by one frame.
+ * @param owner Ribbon world to update.
+ * @behavior Ribbons whose lifetime ended release their owner reference and are retired, and the rest keep running.
+ */
 void Fx_UpdateAttachedEffects(RibbonWorld *owner) {
     RibbonActor *state;
     RibbonActor *next;
@@ -859,6 +1018,11 @@ void Fx_UpdateAttachedEffects(RibbonWorld *owner) {
     }
 }
 
+/**
+ * Counts down the timed callbacks of an effect owner and fires the due ones.
+ * @param owner Ribbon world that holds the timers.
+ * @behavior A timer calls its function whenever its countdown runs out, restarts by its interval, and is retired once its calls are used up.
+ */
 void Fx_UpdateTimedCallbacks(void *owner)
 {
   void *node;
@@ -895,6 +1059,13 @@ void Fx_UpdateTimedCallbacks(void *owner)
   }
 }
 
+/**
+ * Looks up the texture resource of a menu item entry.
+ * @param callbackContext Context of the callback, unused.
+ * @param itemEntry Item entry whose resource id is resolved.
+ * @param actor Actor that takes the render layer, or 0.
+ * @behavior An entry with a resource id has its texture located, and the actor's render layer follows it.
+ */
 void Fx_ResolveEntryResource(void *callbackContext, void *itemEntry, void *actor) {
     CItem *entry = itemEntry;
     s32 resourceId;
@@ -910,6 +1081,11 @@ void Fx_ResolveEntryResource(void *callbackContext, void *itemEntry, void *actor
     }
 }
 
+/**
+ * Detaches an effect from the object it follows.
+ * @param state Ribbon actor to detach.
+ * @behavior The owner's ribbon reference count goes down, the ribbon forgets its owner and lives at least its minimum lifetime.
+ */
 void Fx_DetachEffectObject(RibbonActor *state) {
     u8 *object;
 
@@ -933,7 +1109,13 @@ void Fx_DetachEffectObject(RibbonActor *state) {
     }
 }
 
-/* Fills a GameSprite descriptor from an image: its pixel data and format, its two palette or data words, its scaled width and height, and when a second image is given the texture extents from its size shifts and the derived scale and step. */
+/**
+ * Fills a GameSprite descriptor from an image: its pixel data and format, its two palette or data words, its scaled width and height, and when a second image is given the texture extents from its size shifts and the derived scale and step.
+ * @param image Image that supplies pixels and format.
+ * @param texture Second image that supplies texture extents, or 0.
+ * @param GameSprite Sprite descriptor that is filled.
+ * @behavior A sprite gets its pixel data, size and, when a texture is given, its extents and step.
+ */
 void Fx_ConfigureSpriteImage(GameImage *image, GameImage *texture, GameSprite *GameSprite) {
     f32 scale;
     s32 height;
@@ -961,6 +1143,12 @@ void Fx_ConfigureSpriteImage(GameImage *image, GameImage *texture, GameSprite *G
     }
 }
 
+/**
+ * Updates one ribbon segment from the particle it follows.
+ * @param parentNode Ribbon the segment belongs to.
+ * @param childNode Segment to update.
+ * @behavior A segment follows its entity's scaled and range clamped matrix, and is released when the entity is gone.
+ */
 void Fx_UpdateChildTransform(RibbonActor *parentNode, void *childNode) {
     f32 local[16];
     f32 scale;
@@ -992,6 +1180,11 @@ void Fx_UpdateChildTransform(RibbonActor *parentNode, void *childNode) {
     }
 }
 
+/**
+ * Sets the length fraction of each segment of a ribbon.
+ * @param ribbonState Ribbon whose segments are updated.
+ * @behavior Each segment records how far along the ribbon it starts, as a share of the total length.
+ */
 void Fx_UpdateNodeFractions(void *ribbonState) {
     RibbonActor *state = ribbonState;
     f32 accum;
@@ -1012,6 +1205,13 @@ void Fx_UpdateNodeFractions(void *ribbonState) {
     }
 }
 
+/**
+ * Updates and draws one ribbon.
+ * @param pool Ribbon world.
+ * @param ribbon Ribbon to draw.
+ * @param camera Camera used for the draw.
+ * @behavior A ribbon with two points or more is drawn textured or colored by its layer, after its linked nodes and matrices are refreshed.
+ */
 void Fx_DrawEffectGeometry(s32 pool, void *ribbon, s32 camera) {
     RibbonActor *state = ribbon;
     if (state->flags & 8) {
@@ -1029,6 +1229,14 @@ void Fx_DrawEffectGeometry(s32 pool, void *ribbon, s32 camera) {
     }
 }
 
+/**
+ * Adds a transform sample to a ribbon that follows a particle.
+ * @param ribbonOwner Ribbon world.
+ * @param attachmentState Ribbon to extend.
+ * @param particle Particle the ribbon must follow.
+ * @param sourceMatrix Packed matrix of the particle.
+ * @behavior A ribbon that follows this particle and is still alive grows by one scaled, clamped segment.
+ */
 void Fx_AppendAttachedTransform(void *ribbonOwner, void *attachmentState, void *particle, s32 sourceMatrix) {
     RibbonActor *state = attachmentState;
     f32 local[16];
@@ -1048,6 +1256,14 @@ void Fx_AppendAttachedTransform(void *ribbonOwner, void *attachmentState, void *
     }
 }
 
+/**
+ * Finds the ribbon of a particle and context.
+ * @param owner Ribbon world to search.
+ * @param particleAddress Object the ribbon follows.
+ * @param contextId Context id of the ribbon.
+ * @return The ribbon, or 0 when none matches.
+ * @behavior A caller gets the active ribbon that follows the particle for that context.
+ */
 void *Fx_FindAttachedEffect(RibbonWorld *owner, s32 particleAddress, s32 contextId) {
     RibbonActor *node;
 
@@ -1065,6 +1281,12 @@ void *Fx_FindAttachedEffect(RibbonWorld *owner, s32 particleAddress, s32 context
     return 0;
 }
 
+/**
+ * Draws every ribbon of a world in layer order.
+ * @param pool Ribbon world.
+ * @param camera Camera used for the draw.
+ * @behavior Ribbons on negative layers draw first and those on positive layers after, each after its transforms are updated.
+ */
 void Fx_DrawEffectPasses(void *pool, void *camera) {
     RibbonActor *node;
 
@@ -1109,6 +1331,11 @@ void Fx_DrawEffectPasses(void *pool, void *camera) {
     }
 }
 
+/**
+ * Steps an animator through its script.
+ * @param a Animator to advance.
+ * @behavior The animator waits, interpolates or jumps by its current mode and reads the next script command when its time is up.
+ */
 void Fx_UpdateAnimatorScript(Animator *a) {
     s32 next;
     f32 op0;
@@ -1234,6 +1461,10 @@ typedef struct FillFade {
 } FillFade;
 #define FILL_FADE ((FillFade *)&g_menuModelFillAlpha)
 
+/**
+ * Clamps the menu model fill values and picks its blend mode.
+ * @behavior Fill channels stay between 0 and 255, and the fill mode follows whether the fade target and alpha are set.
+ */
 void Fx_UpdateFillMode(void) {
     f32 target;
     f32 alpha;

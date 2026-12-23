@@ -13,7 +13,11 @@
 #include "Ui/smp_slider.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Frontend/menuimage.h"
-/* Localized label pointers supplied to each option list. */
+/**
+ * Builds the options page with its lists and sliders.
+ * @return Result of the page creation.
+ * @behavior The page shows the blood mode, split screen and other lists and sliders at the values held in the game settings.
+ */
 s32 Options_CreateOptionsPage(void) {
     Shared_Game *settings;
     void *firstList;
@@ -57,6 +61,12 @@ s32 Options_CreateOptionsPage(void) {
     g_optionsPage->value = -1;
     return 0;
 }
+/**
+ * Opens the options screen on its first page.
+ * @param node Root of the menu tree.
+ * @return Result of the open.
+ * @behavior The screen state is allocated, music playback is switched and other audio stopped, and the tabs are placed for page one of four.
+ */
 s32 Options_OpenOptionsScreen(void *node) {
     Shared_Game *settings;
     MenuWidget *handle;

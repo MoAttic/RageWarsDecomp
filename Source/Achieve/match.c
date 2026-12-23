@@ -8,6 +8,7 @@
  * Increments the capped player match count and, for a qualifying match, the eligible level counter.
  * @param playerIndex Index of the player whose profile rows are updated.
  * @param counterIndex Index of the level counter slot to advance, capped at 5.
+ * @behavior A player's match count rises up to 99999 and a qualifying match raises the level counter once.
  */
 void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
     s32 count;
@@ -63,6 +64,7 @@ void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex) {
  * Counts the player's unlocked achievements, stores the rank and returns its version specific title.
  * @param index Index of the local player profile, 4 or above selects the lowest title.
  * @return The rank title text for the achievement count.
+ * @behavior The caller gets the rank title that fits the number of achievements the player has unlocked.
  */
 char *Match_UpdateRankText(s32 index) {
     s32 count;
@@ -294,6 +296,7 @@ char *Match_UpdateRankText(s32 index) {
  * Applies the reward for the first completion of the selected level and returns its result code.
  * @param index Index of the local player profile receiving the reward.
  * @return 5000 plus the stage preset (5001 for preset 2 on an even counter), or -1 when already rewarded or no reward exists.
+ * @behavior The first completion of a level sets its done flag and gives the reward of the level's preset, and later ones give nothing.
  */
 s32 Match_ApplyLevelCompletionReward(s32 index) {
     s32 result = -1;
@@ -494,6 +497,7 @@ s32 Match_ApplyLevelCompletionReward(s32 index) {
  * Maps a reward result code to its localized acquired item text.
  * @param result Reward result code from Match_ApplyLevelCompletionReward, negative for none.
  * @return The text for the reward, or null when the code has no text.
+ * @behavior A reward code shows its localized acquired item text, and a negative or unknown code shows nothing.
  */
 char *Match_GetResultText(s32 result) {
     Profile *player = g_localPlayerProfiles;

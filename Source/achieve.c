@@ -28,9 +28,12 @@ static inline s32 Achieve_CountPlayerAchievements(s32 index) {
 /* Counts the enabled entries in a fifty-entry player table. */
 
 /* Marks available inventory entries with their slot indices. */
-/* Awards player p the character completion unlock (flag 0x31): when the player's record in g_playerSettings_Achieve is
-   active and not locked, and the player's profile in g_localPlayerProfiles lacks that flag while its milestone set
-   holds bits 0 to 3, it sets the flag through Defs_SetBitValue and stores 0x31 through the second argument. */
+/**
+ * Marks the character completion achievement of the current arena for a player and reports which one was newly earned.
+ * @param p Index of the player whose profile is updated.
+ * @return The achievement index newly set, or -1 when nothing was earned.
+ * @behavior After a human win in mode 1 on stage 35 or later, the player's character slot sets its own completion flag once, and the three combo flags set when their three member flags are all held.
+ */
 s32 Achieve_AwardCharacterCompletionUnlock(s32 p) {
     Profile *record;
     Shared_Game *settings;
@@ -125,6 +128,11 @@ s32 Achieve_AwardCharacterCompletionUnlock(s32 p) {
     return given;
 }
 
+/**
+ * Raises the weapon tier flags of a player profile from the number of achievements it holds.
+ * @param index Index of the local player profile.
+ * @behavior Every two achievements raise one more weapon to tier 2, and from 28 achievements the same weapons rise to tier 3 in the same order.
+ */
 void Achieve_UpdateUnlockTiers(s32 index) {
     Profile *record;
     s32 count;
@@ -208,6 +216,14 @@ void Achieve_UpdateUnlockTiers(s32 index) {
     }
 }
 
+/**
+ * Copies one preset out of the level's preset table into a shared buffer.
+ * @param key Level data key of the preset table.
+ * @param row Row of the table.
+ * @param column Preset column inside the row.
+ * @return The shared copy of the preset, or 0 when the level has no preset table.
+ * @behavior A caller gets a stable copy of the chosen preset, or nothing when the table is missing.
+ */
 Preset *Achieve_CopyPreset(s32 key, s32 row, s32 column) {
     PresetTable *table;
 
@@ -219,9 +235,11 @@ Preset *Achieve_CopyPreset(s32 key, s32 row, s32 column) {
     return &g_achievementPresetCopy;
 }
 
-/* Announces the current arena's entry for a slot: selects one of four five-byte name tables from the
-   mode byte g_gameControllerMode, indexes it by the argument times 400 and hands that entry to Defs_SetBitValue
-   together with the current handle g_selectedLevelId and flag 1; an unrecognised mode does nothing. */
+/**
+ * Records the selected level as played in the profile table of the current game mode.
+ * @param slot Index of the profile slot.
+ * @behavior The selected level's played bit is set for this profile under the current mode, and an unknown mode records nothing.
+ */
 void Achieve_MarkLevelPlayed(s32 slot) {
     switch (g_gameSettings.controllerMode) {
     case 1:
@@ -239,10 +257,12 @@ void Achieve_MarkLevelPlayed(s32 slot) {
     }
 }
 
-/* Starts the ambient track for the current stage g_selectedLevelId (stage 4, 9, 22 and 35 select tracks
-   0 to 3): returns -1 when the stage has no track or when Defs_TestBit reports the slot busy,
-   otherwise starts it on profileIndex's 400-byte slot of g_profileMilestoneCompletionBits through Defs_SetBitValue and returns
-   0x13BC. */
+/**
+ * Awards the milestone of the current stage once per profile.
+ * @param profileIndex Index of the profile slot.
+ * @return 5052 when the milestone was newly completed, otherwise -1.
+ * @behavior Stages 4, 9, 22 and 35 each own one milestone bit, and the first completion of one sets it and reports the award.
+ */
 s32 Achieve_AwardMilestoneCompletion(s32 profileIndex) {
     s32 result;
     s32 track;
@@ -276,6 +296,12 @@ s32 Achieve_AwardMilestoneCompletion(s32 profileIndex) {
     return result;
 }
 
+/**
+ * Awards the all milestones achievement when a player holds every track flag.
+ * @param player Index of the player.
+ * @param award Receives 49 when the achievement was newly granted.
+ * @behavior An enabled, unlocked player who has all four track flags and no achievement 49 yet gets it set and reported.
+ */
 void Achieve_AwardAllMilestoneAchievement(s32 player, s32 *award) {
     Shared_PlayerSettingsRecord *record;
     s32 all;
@@ -301,6 +327,12 @@ void Achieve_AwardAllMilestoneAchievement(s32 player, s32 *award) {
     }
 }
 
+/**
+ * Counts the achievements a profile has earned.
+ * @param index Index of the profile.
+ * @return The number of set unlock flags among the fifty.
+ * @behavior The result is how many of the fifty unlock flags of the profile are set.
+ */
 s32 Achieve_CountEarnedAchievements(s32 index) {
     s32 slot;
     s32 count;
@@ -315,6 +347,11 @@ s32 Achieve_CountEarnedAchievements(s32 index) {
     return count;
 }
 
+/**
+ * Marks which of the player's weapon slots the profile has unlocked.
+ * @param player Player view with its profile and model.
+ * @behavior Each of the eight model slots that holds an unlockable weapon the profile has the flag for is marked available with its slot index, unless the profile is locked.
+ */
 void Achieve_ApplyProfileWeaponUnlocks(WeaponUnlockPlayerView *player) {
     s32 item;
     s32 unlockAvailable;

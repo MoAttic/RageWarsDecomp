@@ -32,6 +32,7 @@ static inline Shared_Game *Results_CurrentGame(void) { return &g_gameSettings; }
  * Opens the level results screen: allocates the preview state, records the finished level, unlocks level end achievements and fills the level name and status lines.
  * @param menu Menu widget that hosts the results screen.
  * @return Always 0.
+ * @behavior The results screen shows the finished level with its name, status lines and the achievements the level unlocked.
  */
 s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     char levelName[64];
@@ -234,6 +235,7 @@ completion_reward_done:
 
 /**
  * Fills the selected player's preview portrait, name, rank, kills, score, accuracy, mode value and optional badge.
+ * @behavior The results preview shows the selected player's portrait, name, rank, kills, score, accuracy and mode value.
  */
 void Achieve_UpdatePlayerPreviewStats(void) {
     MenuWidget *item, *lastItem;
@@ -299,6 +301,7 @@ void Achieve_UpdatePlayerPreviewStats(void) {
 /* This function's literal pool (retained rodata): 0.3, 0.009, 3.0, -5.0, -100.0, -30.0. */
 /**
  * Shows the selected preview row's model by setting its image widget, scale, offset and rotation, and resets the row's fade.
+ * @behavior The preview shows the selected reward's model at a scale and camera offset that fit it, and its fade starts over.
  */
 void Achieve_ConfigureResultModelPreview(void) {
  SetupModelVector scale,offset,angle,position;
@@ -341,6 +344,7 @@ void Achieve_ConfigureResultModelPreview(void);
 
 /**
  * Draws the selected row's model preview and steps its fade in, hold and fade out states, then moves the selection on.
+ * @behavior The selected reward model is drawn each frame, fading in, holding, fading out and then handing the preview to the next reward.
  */
 void Achieve_AdvanceResultModelPreview(void) {
     s32 selected;
@@ -400,6 +404,7 @@ void Achieve_AdvanceResultModelPreview(void) {
 
 /**
  * Initializes the frontend menus, deactivates the controller state and switches to screen 18.
+ * @behavior The results screen opens with the controller state off.
  */
 void Achieve_OpenResultsFrontend(void) {
 
@@ -415,6 +420,7 @@ InitFrontendMenus
 
 /**
  * Clears the capture flags and switches to the screen that follows the results by mode and level.
+ * @behavior After the results the game goes to the screen that matches the game mode and whether a human won a late level.
  */
 void Achieve_SelectPostResultScreen(void) {
     s32 next;
@@ -444,6 +450,7 @@ void Achieve_SelectPostResultScreen(void) {
 
 /**
  * Resets the selection message state of the results preview screen to -1, -1 and 0.
+ * @behavior The selection message of the results preview starts over.
  */
 void CPlayerPreview_ResetSelectionMessageState(void) {
     struct SelectionMessageScreen *state = g_resultsModelPreviewScreen;
@@ -456,6 +463,7 @@ void CPlayerPreview_ResetSelectionMessageState(void) {
 /**
  * Frees the results preview screen object and clears its pointer.
  * @return Always 0.
+ * @behavior The results preview is released and no longer available.
  */
 s32 CPlayerPreview_CloseSelectionMessageScreen(void) {
     Cache_FreeMemory(g_resultsModelPreviewScreen);
@@ -466,6 +474,7 @@ s32 CPlayerPreview_CloseSelectionMessageScreen(void) {
 /**
  * Event handler placeholder that ignores the event.
  * @return Always 0.
+ * @behavior The results screen ignores the event.
  */
 s32 Achieve_ResultScreenReturnZero(void) {
     return 0;
@@ -477,6 +486,7 @@ s32 Achieve_ResultScreenReturnZero(void) {
  * @param callbackContext Callback context, unused.
  * @param event Event code, only event 1 is handled.
  * @return Always 0.
+ * @behavior The results screen runs its preview and menu image each frame, and a finished transition sends the game on by the player's choice.
  */
 s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) {
     s32 state;
@@ -539,6 +549,7 @@ s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) 
  * Runs the results selection message each frame, focusing the first control and handling the selection reply.
  * @param window Menu window holding the result screen controls.
  * @return Always 0.
+ * @behavior The results screen focuses a choice once, depending on version and whether the human won, and then reacts to the reply.
  */
 s32 Achieve_UpdateResultSelectionMessage(void *window) {
     s32 *pair;
@@ -594,6 +605,7 @@ enum { MSG_BACK = 632, MSG_HIDE = 631, MSG_LEAVE = 636 };
 /**
  * Handles a results menu choice by restarting the transition, going back or leaving by the focused element.
  * @return Always 0.
+ * @behavior Hiding restarts the transition, going back returns to the previous screen and leaving ends the results.
  */
 s32 Achieve_HandleResultsMenuChoice(void) {
     MarkMenuEventHandled();
@@ -622,6 +634,7 @@ s32 Achieve_HandleResultsMenuChoice(void) {
 /**
  * Marks the current menu event as handled.
  * @return Always 0.
+ * @behavior The menu event counts as handled and nothing else changes.
  */
 s32 Achieve_AcknowledgeResultsEvent(void) {
     MarkMenuEventHandled();
@@ -638,6 +651,7 @@ s32 Achieve_AcknowledgeResultsEvent(void) {
  * @param value Value passed to the handler.
  * @param context Context passed to the handler.
  * @return The handler's result, or 0 when no row matches.
+ * @behavior An event reaches the first results handler whose event id and actor kind match, or whose kind is the wildcard.
  */
 s32 Achieve_DispatchResultsActorEvent(ActorDefinitionHeader *actor, s32 event, s32 itemId, s32 value, s32 context) {
     ResultsActorEventHandler *entry;

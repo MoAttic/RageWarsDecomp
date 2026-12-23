@@ -5,6 +5,7 @@
  * Reads the variable's value by its runtime type, scales it and formats it with the optional name.
  * @param widget Debug widget whose field supplies the getter, type, scale and name.
  * @return The shared label buffer holding the formatted text.
+ * @behavior The label of a debug variable shows its current value, scaled, with its name when it has one.
  */
 char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
     Shared_DebugField *field = widget->field;
@@ -37,6 +38,7 @@ char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
  * @param widget Menu variable view holding the variable descriptor.
  * @param menuInput Menu input whose buttons select the direction.
  * @return Always 0.
+ * @behavior Left and right presses change the debug variable by its step within its limits.
  */
 s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInput *menuInput) {
     void *writeValue;

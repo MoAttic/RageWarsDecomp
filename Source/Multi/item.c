@@ -34,6 +34,7 @@ static inline s32 Multi_HasItemSlot(struct PlayerItemInventoryView *player, s32 
  * @param box Option box giving the sprite position and scale.
  * @param direction Draw direction, unused.
  * @param context Holder with the player and the fade and alpha scales.
+ * @behavior The player's item list shows each item bright when the player holds it and dim when not.
  */
 void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context) {
     struct ItemDef *def = item->def;
@@ -75,6 +76,7 @@ void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *it
 
 /**
  * Does nothing, an empty item hook.
+ * @behavior Calling it has no effect.
  */
 void Multi_EmptyItemHook(void) {
 }
@@ -86,6 +88,7 @@ void Multi_EmptyItemHook(void) {
  * @param item Item view carrying the definition to test.
  * @param holder Holder with the player whose inventory is read.
  * @return 1 when the item is available, otherwise 0.
+ * @behavior A caller learns whether the player holds an item of the two item kinds, by count or by flag.
  */
 s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, struct HolderMultiIsPlayerItemAvailable *holder) {
     struct ItemDef *def = item->def;
@@ -126,6 +129,7 @@ s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, st
  * @param second Second argument passed to Menu_TryCreateMenu.
  * @param third Third argument passed to Menu_TryCreateMenu.
  * @return The result of Menu_TryCreateMenu.
+ * @behavior The menu is created with the music gain at its default.
  */
 s32 Multi_CreateMenuWithDefaultMusicGain(void *first, void *second, void *third) {
     SoundElement_DisableMusicGainOverride();

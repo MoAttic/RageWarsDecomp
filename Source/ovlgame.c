@@ -24,6 +24,11 @@
 #include "Ai/player.h"
 #include "Engine/session.h"
 
+/**
+ * Fills the free list of the scene effect pool.
+ * @param animationPool Pool to initialize.
+ * @behavior Both lists start empty, and all 32 effects are free for use.
+ */
 void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
     SceneEffect *sceneEffect;
     s32 i;
@@ -39,7 +44,11 @@ void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
     } while (i < 32);
 }
 
-/* Resets the controller and profile state for a new session: reinitialises the input buffers and stream through Rumble_InitPoolNodes_Controller, osCreateMesgQueue, osSetEventMesg_Controller, osContInit, osGetThreadId and osSendMesg_Mutex, then for slots 3 down to 0 clears the slot's three state words, refreshes its pad through Control_DisableControllerPakDe and counts the profiles Ovlgame_ResetControllerProfile accepts in g_connectedControllerProfileCount, remembering the lowest accepted slot in g_firstConnectedControllerPort; finally checks the profile just below slot 0 with mode 4, marks the session reset and returns the remembered slot. */
+/**
+ * Resets the controller and profile state for a new session: reinitialises the input buffers and stream through Rumble_InitPoolNodes_Controller, osCreateMesgQueue, osSetEventMesg_Controller, osContInit, osGetThreadId and osSendMesg_Mutex, then for slots 3 down to 0 clears the slot's three state words, refreshes its pad through Control_DisableControllerPakDe and counts the profiles Ovlgame_ResetControllerProfile accepts in g_connectedControllerProfileCount, remembering the lowest accepted slot in g_firstConnectedControllerPort; finally checks the profile just below slot 0 with mode 4, marks the session reset and returns the remembered slot.
+ * @return The lowest connected controller port, or -1.
+ * @behavior Controller queues are set up and every port is reset, so the session knows which pads are connected.
+ */
 s16 Ovlgame_InitializeControllerSession(void) {
     s32 i;
 
@@ -69,6 +78,13 @@ s16 Ovlgame_InitializeControllerSession(void) {
     return g_firstConnectedControllerPort;
 }
 
+/**
+ * Resets a controller profile for a port.
+ * @param profile Profile to reset.
+ * @param port Port number of the pad.
+ * @return Whether a controller is connected on the port.
+ * @behavior All input state of the profile is cleared and the button histories start fresh.
+ */
 s32 Ovlgame_ResetControllerProfile(ControllerProfile *profile, s32 port) {
     s32 i;
     s32 connected;
@@ -104,9 +120,10 @@ s32 Ovlgame_ResetControllerProfile(ControllerProfile *profile, s32 port) {
     return profile->connected;
 }
 
-/* Initialises the pool of 32 effect slots in a world record: threads them into a free list (slot 0 has no
- * predecessor, slot 31 no successor), empties the live list, sets up the two shared effect definitions
- * and points every slot at the default definition through SetN64_InitializeEffectSlot. */
+/**
+ * Initialises the pool of 32 effect slots in a world record: threads them into a free list (slot 0 has no predecessor, slot 31 no successor), empties the live list, sets up the two shared effect definitions and points every slot at the default definition through SetN64_InitializeEffectSlot.
+ * @behavior The 32 effect slots are linked into the free list and the default and bounded effect definitions are prepared.
+ */
 void Effect_InitEffectPool(EffectSlotPool *world) {
     s32 i;
 
@@ -134,6 +151,11 @@ void Effect_InitEffectPool(EffectSlotPool *world) {
     }
 }
 
+/**
+ * Sets the default light direction of the render settings.
+ * @param state Render settings to fill.
+ * @behavior The render direction is the normalised default effect direction, and the settings are marked ready.
+ */
 void Ovlgame_InitializeRenderDirection(RenderSettings *state) {
     state->direction.x = g_defaultEffectDirectionX;
     state->direction.y = g_defaultEffectDirectionY;
@@ -155,6 +177,11 @@ unsigned int k_OvlgameInitializerenderdirectionZeroWords[1] = {
 };
 #endif
 
+/**
+ * Builds the unit quad that particles are drawn with.
+ * @return Result of the build.
+ * @behavior Four vertices form a white square facing the camera with texture coordinates over the whole texture.
+ */
 s32 Match_InitParticleQuad(void) {
     Vtx *vertices = (Vtx *)&g_particleQuadVertices;
     s32 i = 0;
@@ -195,6 +222,11 @@ s32 Match_InitParticleQuad(void) {
 
 struct Context;
 
+/**
+ * Resets the controller and team state of a match.
+ * @param match Game session to reset.
+ * @behavior Rumble and player controllers are freed, team modes are switched off, and the session targets phase 2.
+ */
 void Match_ResetMatchControllerState(char *match) {
     CGameStatus *state;
 
@@ -211,7 +243,11 @@ void Match_ResetMatchControllerState(char *match) {
     ((GameSession *)match)->target = 1;
 }
 
-/* Asks Scene_FindPlacedObjectsByKey_Match about g_world_AchieveUpdateresultsscreen with a minus-one selector, clears the words of g_gameSettings.counters and puts the object at gameSession into state 0xC with byte 0x26DC1 set to two and the selector, or zero when the lookup failed, stored at 0x26DD8. */
+/**
+ * Asks Scene_FindPlacedObjectsByKey_Match about g_world_AchieveUpdateresultsscreen with a minus-one selector, clears the words of g_gameSettings.counters and puts the object at gameSession into state 0xC with byte 0x26DC1 set to two and the selector, or zero when the lookup failed, stored at 0x26DD8.
+ * @param gameSession Session to update.
+ * @behavior The game clock restarts at zero and the session targets state 12 with the placed object found for the spawn.
+ */
 void Match_ResetGameClockAndSelectSpawn(GameSession *gameSession) {
     Shared_Placed spawn;
     s32 spawnSelector;
@@ -231,9 +267,12 @@ void Match_ResetGameClockAndSelectSpawn(GameSession *gameSession) {
     gameSession->target = 12;
 }
 
-/* Starts the fade out of the session into the match: keeps key as the session selector when
-   Scene_FindPlacedObjectsByKey finds a placed object for it (else 0), restarts the game clock and targets mode 13
-   when the local player has a transition pending, otherwise mode 12. */
+/**
+ * Starts the fade out of the session into the match: keeps key as the session selector when Scene_FindPlacedObjectsByKey finds a placed object for it (else 0), restarts the game clock and targets mode 13 when the local player has a transition pending, otherwise mode 12.
+ * @param session Session to update.
+ * @param key Placed object key for the spawn.
+ * @behavior The match clock restarts and the session fades out toward the match, to mode 13 when a transition is pending and otherwise to mode 12.
+ */
 void Match_StartMatchTransition(GameSession *session, s32 key) {
     Shared_Placed spawn;
     if (Scene_FindPlacedObjectsByKey(&g_world, -1, key, &spawn, 1) == 0) {
@@ -260,9 +299,11 @@ void Match_StartMatchTransition(GameSession *session, s32 key) {
     }
 }
 
-/* Initialises the actor world: builds the two list pools (0x20 shapes of 0x54 bytes, 3 tails of 0x1C), links the
- * 96 actors of 0xB8 bytes into the actor list, empties the record list and its 10 cells, links the 100 records of
- * 0x50 bytes into it, clears the mode and cursor words and finishes through Fx_UpdateEffectLists. */
+/**
+ * Initialises the actor world: builds the two list pools (0x20 shapes of 0x54 bytes, 3 tails of 0x1C), links the 96 actors of 0xB8 bytes into the actor list, empties the record list and its 10 cells, links the 100 records of 0x50 bytes into it, clears the mode and cursor words and finishes through Fx_UpdateEffectLists.
+ * @param world Ribbon world to initialize.
+ * @behavior The ribbon pools, the 96 actors and the 100 projected mark records start free and ready, and the effect lists are updated once.
+ */
 void Hud_InitializeWorldActorPools(RibbonWorld *world) {
     s32 i;
 
@@ -284,8 +325,11 @@ void Hud_InitializeWorldActorPools(RibbonWorld *world) {
     Fx_UpdateEffectLists(world);
 }
 
-/* Resets the hud: clears the four words at 0x90, runs Hud_EmptyCallback and OnScreen_LoadFontTexture, then fills the two
- * 0x100-byte tables at 0xC8 and 0x1C8 from the pair lists g_hudPrimaryByteLookupSource and g_hudSecondaryByteLookupSource (0x75 pairs each, 0x5C in de). */
+/**
+ * Resets the hud: clears the four words at 0x90, runs Hud_EmptyCallback and OnScreen_LoadFontTexture, then fills the two 0x100-byte tables at 0xC8 and 0x1C8 from the pair lists g_hudPrimaryByteLookupSource and g_hudSecondaryByteLookupSource (0x75 pairs each, 0x5C in de).
+ * @param hud Hud to reset.
+ * @behavior The hud words are cleared, the font texture is loaded and both glyph lookup tables are rebuilt.
+ */
 void Hud_ResetHudCharTables(Hud *hud) {
 #if defined(VERSION_DE)
     s32 pairs = 92;
@@ -302,11 +346,18 @@ void Hud_ResetHudCharTables(Hud *hud) {
     Pickup_BuildByteLookup((int)hud, g_hudSecondaryByteLookupSource, pairs, hud->alternateGlyphLookup);
 }
 
+/**
+ * Does nothing.
+ * @behavior Calling it has no effect.
+ */
 void Hud_EmptyCallback(void) {
 }
 
-/* Starts the HUD's two movers: each is reset to (0, -0x28) and (0, -0x14) with its enable word cleared, and
- * given its frame table (g_hudUpperPanelMoverScript, g_hudLowerPanelMoverScript) through OnScreen_StartMoverScript. */
+/**
+ * Starts the HUD's two movers: each is reset to (0, -0x28) and (0, -0x14) with its enable word cleared, and given its frame table (g_hudUpperPanelMoverScript, g_hudLowerPanelMoverScript) through OnScreen_StartMoverScript.
+ * @param panel Hud whose two panel bars start moving.
+ * @behavior Both panel bars start disabled at their off screen positions and begin their slide scripts.
+ */
 void Hud_StartPanelMovers(Hud *panel) {
     panel->bars[0].enabled = 0;
     OnScreen_InitMover(&panel->bars[0].mover, 0, -40);

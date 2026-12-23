@@ -14,6 +14,7 @@
 /**
  * Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
  * @param menu Name spinner menu whose model parts and entry state are updated.
+ * @behavior The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
  */
 void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
     s32 index;
@@ -97,6 +98,7 @@ void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu) {
 /**
  * Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
  * @param menu Name spinner menu whose model parts and entry state are updated.
+ * @behavior The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
  */
 void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
     s32 index;
@@ -184,6 +186,7 @@ void Setup_SetupNameSpinner(NameSpinnerMenu *menu) {
  * @param owner Menu owner, unused.
  * @param menu Name spinner menu with the input and player id.
  * @return Always 0.
+ * @behavior The cursor blinks and a left or right press moves it within the entered name.
  */
 s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
     s32 i;
@@ -246,6 +249,7 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
  * @param textEntry Text entry buffer holding the selected character.
  * @param menuRules Menu rules whose locked field identifies the player.
  * @return Always 0.
+ * @behavior The chosen character joins the name until it holds eight, and the cursor stops blinking.
  */
 s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRules) {
  s32 value; s32 count; s32 index=Player_GetPlayerIndex(&g_playerViewRenderContext,menuRules->locked);
@@ -273,6 +277,7 @@ s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRul
  * @param b Second byte string.
  * @param count Number of bytes to compare, where the loop continues only while the decremented count is zero.
  * @return 1 when the last pair compared is equal, otherwise 0.
+ * @behavior The caller learns whether the last compared bytes of two strings match.
  */
 s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
     u8 c;
@@ -295,6 +300,7 @@ s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
  * @param item Localized text item being drawn.
  * @param third Third argument passed on to the item text draw.
  * @param style Draw style with the player id, alpha and fade.
+ * @behavior A bar blinks under the selected character of the name, followed by the item text.
  */
 void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *third, StyleMultiDrawNameCursor *style) {
     s32 i;
@@ -326,6 +332,7 @@ void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *thi
  * @param owner Menu owner, unused.
  * @param menuEntry Name edit context identifying the player.
  * @return Always 0.
+ * @behavior The last character of the player's name is removed, and the cursor stops blinking.
  */
 s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry) {
     s32 i;
@@ -349,6 +356,7 @@ s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry) {
  * @param second Name edit context holding the player.
  * @param third Third argument passed to Menu_TryCreateMenu.
  * @return Always 1.
+ * @behavior The edited name becomes the player's name with blanks for empty places, or the default name when it is empty.
  */
 s32 Setup_CommitPlayerName(s32 first, NameEditMenuContext *second, s32 third) {
     s32 playerIndexResult;
@@ -394,6 +402,7 @@ Items_SetDefaultPlayerName
 /**
  * Reports whether the game counters show a match in progress.
  * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ * @behavior A caller learns whether a match is in progress.
  */
 s32 Setup_HasActiveGameCounters(void) {
     CGameStatus *s = &g_gameSettings.counters;

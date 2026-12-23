@@ -79,6 +79,7 @@
  * @param rec Placed actor record both parts are built from.
  * @param mode Mode value passed to the part initializer.
  * @param index Slot index, unused.
+ * @behavior A player and its weapon part start with their callbacks and flags and the placed scale.
  */
 void Player_InitActorParts(SharedPlayer *player, LevelPlacedActorRecord *rec, s32 mode, s32 index) {
     char *actor = (char *)player;
@@ -138,6 +139,7 @@ struct RespawnPlayer;
  * @param actor Player record to reset.
  * @param character Character stored in the player state.
  * @param force_active Retained argument, actorState is set to 1 regardless.
+ * @behavior A player starts a round active with a fresh camera, cleared weapons, counters and round statistics.
  */
 void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
     s32 i;
@@ -254,6 +256,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
 /**
  * Prepares a player's per run HUD state: resets the HUD effect, sets up the on screen movers, zeroes the counters and copies the camera orientation.
  * @param actor Shared player whose HUD, movers and links are initialized.
+ * @behavior A player's hud, movers and counters start fresh, and a local player gets its model and profile weapon unlocks.
  */
 void Player_InitActorHudState(SharedPlayer *actor) {
     char *widget;
@@ -374,6 +377,7 @@ static inline void releaseState(LevelActor *carried, s32 *state) {
 /**
  * Resets a player for a new life: restores health, clears timers, effects and the carried object.
  * @param player Respawn player view to reset.
+ * @behavior A respawned player gets full health, cleared timers and effects and drops what it carried.
  */
 void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
     int i;
@@ -439,6 +443,7 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
 /**
  * Starts a player's round by choosing its laps and run type, resetting it and placing it at its spawn point.
  * @param player Shared player to place.
+ * @behavior A player begins its round with its laps and run type, reset and placed at its spawn point.
  */
 void Player_PlacePlayerForRound(SharedPlayer *player) {
     s32 scale;
@@ -468,6 +473,7 @@ void Player_PlacePlayerForRound(SharedPlayer *player) {
 /**
  * Ends a human player's run, counting down the remaining tries, then respawns the player or settles the run through its state.
  * @param player Player whose countdown and respawn state are updated.
+ * @behavior A human player's run ends by counting down its tries, and then it respawns or the run is settled.
  */
 void Player_UpdateRunEndPlayer(struct Player *player)
 {
@@ -517,6 +523,7 @@ s32 SetN64_IsModeThirteen(void);
  * @param pool Player pool whose lists and players are initialized.
  * @param count Number of players to allocate, zero only frees the pool.
  * @param force_active Force the active state for the single player case.
+ * @behavior The player pool is rebuilt with the requested number of players, each set up from the game settings and ready for the round.
  */
 void Player_InitializePlayerPool(CPlayerPool *pool, s32 count, s32 force_active) {
     s32 i;
@@ -686,6 +693,7 @@ initialized:
 /**
  * Clears a menu player pool record and re-initializes its free and active lists.
  * @param record Menu player pool record to reset.
+ * @behavior The menu player pool is emptied and its lists and counters start fresh.
  */
 void Player_ResetMenuPool(struct MenuPlayerPoolRecord *record) {
     XPlus_FillMemory(record, 0, 68);
@@ -703,6 +711,7 @@ void Player_ResetMenuPool(struct MenuPlayerPoolRecord *record) {
 /**
  * Refreshes the HUD, floor polygon and camera of every active player and clears the definition flag bit 4.
  * @param pool Player pool whose active list is walked.
+ * @behavior Every active player gets a fresh hud, floor polygon and camera for the scene.
  */
 void Player_RefreshActivePlayerSceneState(CPlayerPool *pool) {
     void *message;
@@ -739,6 +748,7 @@ void Player_RefreshActivePlayerSceneState(CPlayerPool *pool) {
  * @param player Player record to initialize.
  * @param slot Controller slot used for a human player.
  * @param record Settings record that supplies the bot flag, slot and team.
+ * @behavior A player is bound to its controller or bot profile and its settings record, with its state cleared.
  */
 void Player_InitializePlayerFromRecord(char *player, s32 slot, PlayerSettingsRecordView *record) {
     s32 i;
@@ -792,6 +802,7 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, PlayerSettingsRec
  * Marks the player part active, resets the player for a round and places it at the session spawn selector.
  * @param actor Player spawn activation view.
  * @param character Character used for the round reset.
+ * @behavior A player becomes active, is reset for the round and appears at the session's spawn point.
  */
 void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 character) {
     actor->part->active = 1;
@@ -803,6 +814,7 @@ void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 
 /**
  * Stops the two sound voice handles of an object and clears them.
  * @param object Handle owner whose first and second handles are released.
+ * @behavior The two sounds an object was playing are stopped and forgotten.
  */
 void Player_ReleaseObjectHandles(struct ItemsHandleOwner *object) {
     SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), object->first);
@@ -815,6 +827,7 @@ void Player_ReleaseObjectHandles(struct ItemsHandleOwner *object) {
  * Starts a player animation state: resets health and weapons and switches the instance model by mode.
  * @param animatedPlayer Player whose state and model are changed.
  * @param animationState State stored in the player.
+ * @behavior A player enters the animation state with full health and fresh weapons, wearing the model that fits the game mode.
  */
 void Player_StartPlayerAnimation(Player *animatedPlayer, s32 animationState) {
     s32 modelResource;

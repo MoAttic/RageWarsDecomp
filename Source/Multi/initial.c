@@ -18,6 +18,12 @@ void Timer_ClearTimerFlag(void);
 #include "Common/game_session.h"
 #include "Multi/initial_layouts.h"
 
+/**
+ * Flips the multiplayer rule that belongs to a menu row.
+ * @param optionValue Row record whose first word names the rule row.
+ * @return Always 0.
+ * @behavior Choosing a rule row switches its on or off rule byte in the game settings.
+ */
 s32 Initial_ToggleMenuRowOption(s32 *optionValue) {
     Shared_Game *base;
 
@@ -58,13 +64,20 @@ s32 Initial_ToggleMenuRowOption(s32 *optionValue) {
     return 0;
 }
 
-/** Forwards menuOwner through and menuContext as the first parameter, adding the g_matchSetupMenuResource_Initial record. */
+/**
+ * Forwards menuOwner through and menuContext as the first parameter, adding the g_matchSetupMenuResource_Initial record.
+ * @behavior The match setup menu opens.
+ */
 s32 Initial_OpenMatchSetupMenu(void *owner, void *menuOwner, void *menuContext) {
     Menu_AllocateMenu(menuContext, menuOwner, &g_matchSetupMenuResource);
     return 1;
 }
 
-/* Reads an object's sub-record kind byte and forwards it to two per-kind setup routines. */
+/**
+ * Enables the controller pak of the menu owner's port and probes it.
+ * @param menu Pak menu whose owner names the port.
+ * @behavior The pak of the owner's port is switched on and its status is read.
+ */
 void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
 {
     s32 kind = menu->owner->controllerPort;
@@ -73,7 +86,11 @@ void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
     Note_ProbeStatus(kind);
 }
 
-/* Marks the selected record's byte tag and clears the active menu state. */
+/**
+ * Enables the controller pak of the dialog's port.
+ * @param menu Dialog context that names the controller.
+ * @behavior The pak of that port is switched on and no pak message is pending.
+ */
 void Initial_EnableMenuControllerPak(void *menu) {
     ControllerPakDialogContext *item = menu;
 
@@ -83,24 +100,33 @@ void Initial_EnableMenuControllerPak(void *menu) {
 
 struct List;
 
-/** Marks dialog's inner record's byte tag via Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog, then hands the record and dialog's fields to Menu_OpenDialog; ignores owner. */
+/**
+ * Marks dialog's inner record's byte tag via Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog, then hands the record and dialog's fields to Menu_OpenDialog; ignores owner.
+ * @behavior The pak of the dialog's port is switched on, and the pak enabled dialog opens for that player.
+ */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
     Control_EnableControllerPak(dialog->controller->controllerPort);
     Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakEnabledDialogResource, dialog->player, (s32) dialog->controller, 0);
     return 1;
 }
 
-/* Restarts a round for the player passed in dialog: clears the world timer flag g_pakPlayerMessagePending via
-   Timer_ClearTimerFlag, then reallocates a fresh scoreboard entry via Menu_OpenDialog using two of dialog's fields
-   against the g_controllerPakReadyDialogResource_PakClosepromptbykind list, and always reports success. Sibling of
-   CMenuProfile_OpenTimedPlayerDialog, which also fires SoundElement_StopAudioExceptKey(-1) and uses the g_profileDialogFixedLabel list instead. */
+/**
+ * Clears the pak message timer flag and opens the pak ready dialog.
+ * @param owner Menu owner, unused.
+ * @param dialog Dialog context with the player and controller.
+ * @return Always 1.
+ * @behavior The pending pak message is cleared and the pak ready dialog opens for the player.
+ */
 s32 Initial_OpenDialogAfterTimerReset(void *owner, Arg1Struct *dialog) {
     Timer_ClearTimerFlag();
     Menu_OpenDialog(&g_matchEndingTeamWheelClose, &g_controllerPakReadyDialogResource, dialog->player, dialog->controller, 0);
     return 1;
 }
 
-/** Clears the g_gameSession record and g_initialMatchStartPending, then re-registers the target through Control_DisableControllerPakDe. */
+/**
+ * Clears the g_gameSession record and g_initialMatchStartPending, then re-registers the target through Control_DisableControllerPakDe.
+ * @behavior The session is asked to change state, the pending match start is cleared and the pak of the dialog's port is switched off.
+ */
 s32 Initial_RequestTransitionWithPakDisabled(void *owner, ControllerPortOwnerView *dialog) {
     SetN64_SetTransitionTarget(&g_gameSession, 8);
     g_initialMatchStartPending = 0;
@@ -148,6 +174,12 @@ struct Dialog;
 /* Calls Menu_AllocateMenu with the third argument, the second argument and the resource g_initialOpenDialogMenuResource,
    and returns one. */
 
+/**
+ * Starts a match with the controller that pressed A.
+ * @param owner Menu owner, unused.
+ * @param menu Menu build state that receives the selected controller.
+ * @behavior The match becomes a non local game with all players disabled, the first pad that presses A is remembered, and the match transition begins.
+ */
 void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
     Shared_Game *globals;
     struct Part *settings;
@@ -176,7 +208,10 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
     g_initialMatchStartPending = 1;
 }
 
-/** Clears or sets bit 24 of item's record's flags depending on how many of Control_CountConnectedControllers_FrontendUpdateplayercountscreen's four slots are active, and demotes item->availability from state 2 to 1 in the low-count case. */
+/**
+ * Clears or sets bit 24 of item's record's flags depending on how many of Control_CountConnectedControllers_FrontendUpdateplayercountscreen's four slots are active, and demotes item->availability from state 2 to 1 in the low-count case.
+ * @behavior Multiplayer is greyed out when fewer than two controllers are connected, and offered when two or more are.
+ */
 s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item) {
     if (Control_CountConnectedControllers() < 2) {
         item->widget->flags &= 0xFEFFFFFF;
@@ -189,6 +224,14 @@ s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityIt
     return 0;
 }
 
+/**
+ * Opens the local player setup menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The game becomes a local game with all players disabled, and the local player setup menu opens.
+ */
 s32 Initial_OpenLocalPlayerSetup(void *first, void *second, void *third) {
     Shared_Game *options = &g_gameSettings;
     s32 i;
@@ -202,21 +245,53 @@ s32 Initial_OpenLocalPlayerSetup(void *first, void *second, void *third) {
     return 1;
 }
 
+/**
+ * Opens the bottom row dialog menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The bottom row dialog menu opens.
+ */
 s32 Initial_OpenDialogBottomRow(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogBottomRowResource);
     return 1;
 }
 
+/**
+ * Opens the top row dialog menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The top row dialog menu opens.
+ */
 s32 Initial_OpenDialogTopRow(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogTopRowResource);
     return 1;
 }
 
+/**
+ * Opens the middle row dialog menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The middle row dialog menu opens.
+ */
 s32 Initial_OpenDialogMiddleRow(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialDialogMiddleRowResource);
     return 1;
 }
 
+/**
+ * Opens the music preview menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The current audio stops, the music setting is saved and switched to the preview choice, and the preview menu opens.
+ */
 s32 Initial_OpenTrackPreviewMenu(void *first, void *second, void *third) {
     SoundElement_StopAudioExceptKey(-1);
     g_menuSavedAudioSelection = SoundElement_GetMusicPlaybackEnabled();
@@ -228,16 +303,33 @@ s32 Initial_OpenTrackPreviewMenu(void *first, void *second, void *third) {
     return 1;
 }
 
-/* Placeholder that reports success by returning one. */
+/**
+ * Placeholder that reports success by returning one.
+ * @return Always 1.
+ * @behavior The caller is told the step succeeded.
+ */
 s32 Initial_ReturnSuccess(void) {
     return 1;
 }
 
+/**
+ * Asks the session to change state.
+ * @return Always 1.
+ * @behavior The session is asked to move to its transition target.
+ */
 s32 Initial_RequestSessionTransition(void) {
     SetN64_SetTransitionTarget(&g_gameSession, 8);
     return 1;
 }
 
+/**
+ * Opens the first dialog menu.
+ * @param first Unused menu argument.
+ * @param second Menu owner passed to the menu.
+ * @param third Menu context passed to the menu.
+ * @return Always 1.
+ * @behavior The first dialog menu opens.
+ */
 s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
     Menu_AllocateMenu(third, second, g_initialOpenDialogMenuResource);
     return 1;
@@ -247,6 +339,11 @@ s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
 
 
 
+/**
+ * Restarts the game over timer.
+ * @param holder Holder whose owner widget loses its flag.
+ * @behavior The game over timer goes back to 120 and the owner widget loses its flag bit.
+ */
 void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;
     holder->owner->flags &= 0xFBFFFFFF;
