@@ -36,6 +36,9 @@ extern void Playerai_DrawHudSprite1FB(void *unusedPlayer, struct ScreenRectangle
 
 
 struct FragTagMatchRulesView;
+/**
+ * @behavior Overlays the match rules record to expose the frag tag mode byte and the started flag.
+ */
 struct FragTagMatchRulesView {
     char pad0[0xD];
     unsigned char mode;
@@ -51,6 +54,9 @@ typedef struct PlayerDamageOverTimeView PlayerDamageOverTimeView;
 
 
 struct PlayerTimedPowerupView;
+/**
+ * @behavior Overlays a player record to expose the countdown in seconds of its timed powerup at offset 1656.
+ */
 struct PlayerTimedPowerupView {
     unsigned char padding_0[1656];
     f32 countdownSeconds;
@@ -74,6 +80,9 @@ struct PlayerTimedPowerupView;
 typedef struct PlayerTimedPowerupView PlayerTimedPowerupView;
 
 struct PlayerDamageOverTimeView;
+/**
+ * @behavior Overlays a player record to expose the effect timer at offset 0x840 that drives damage over time.
+ */
 struct PlayerDamageOverTimeView {
     char pad0[0x840];
     s32 effectTimer;
@@ -85,6 +94,9 @@ typedef struct PlayerFragTagSelectionView PlayerFragTagSelectionView;
 
 
 struct PlayerFragTagSelectionView;
+/**
+ * @behavior Overlays a player record to expose its character, AI profile, state, lives, timer and bot flag during frag tag selection.
+ */
 struct PlayerFragTagSelectionView {
     char pad0[0x5D4];
     int character;
@@ -113,6 +125,9 @@ extern void Playerai_InitializeLivesAndRespawn(struct PlayerFragTagSelectionView
 
 extern void Player_InitRecordDefaults(void * record);
 
+/**
+ * @behavior Lays out the fields that Player_InitRecordDefaults resets on a player record, including keys, initial vector, scalar value and default floats.
+ */
 typedef struct PlayerRecordDefaultsView {
     int firstKey;
     int secondKey;

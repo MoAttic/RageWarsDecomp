@@ -6,6 +6,9 @@
 
 
 typedef struct FragTagPlayerStateView FragTagPlayerStateView;
+/**
+ * @behavior Player view for the frag tag selection, holding position, model, health, body and weapon state, animation state, profile link and computer control flag.
+ */
 struct FragTagPlayerStateView {
     char pad0[0x8];
     CVector3 position; /* +0x8: actor position, shared player provider and sound CVector3 argument. */
@@ -34,6 +37,9 @@ struct FragTagPlayerStateView {
 
 
 typedef struct FragTagSelectionProfileView FragTagSelectionProfileView;
+/**
+ * @behavior Profile view used when picking frag tag players, exposing the team, assigned flag and selected flag.
+ */
 struct FragTagSelectionProfileView {
     char pad0[0x80];
     s8 team; /* +0x80: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -45,6 +51,9 @@ struct FragTagSelectionProfileView {
 
 
 typedef struct PlayerCameraTargetView PlayerCameraTargetView;
+/**
+ * @behavior Camera view of a player used as a target, holding position, orientation, transform matrix, viewport rectangle and a disabled flag.
+ */
 struct PlayerCameraTargetView {
     u8 pad0[0x128];
     CVector3 position; /* 0x128 */
@@ -64,6 +73,9 @@ struct PlayerCameraTargetView {
 
 
 typedef struct FragTagActiveProfileView FragTagActiveProfileView;
+/**
+ * @behavior Profile view that exposes the signed frag tag enabled flag of the active player.
+ */
 struct FragTagActiveProfileView {
     char pad0[0x8F];
     s8 fragTagEnabled; /* +0x8F: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -71,6 +83,9 @@ struct FragTagActiveProfileView {
 
 
 typedef struct FragTagActorModelView FragTagActorModelView;
+/**
+ * @behavior Model view of a frag tag actor that exposes the model identifier.
+ */
 struct FragTagActorModelView {
     char pad0[0x18];
     s32 modelId; /* +0x18: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -78,6 +93,9 @@ struct FragTagActorModelView {
 
 
 typedef struct FragTagPlayerInputView FragTagPlayerInputView;
+/**
+ * @behavior Player view for frag tag input handling, with the same layout as the player state view but a profile pointer typed for the enable flag.
+ */
 struct FragTagPlayerInputView {
     char pad0[0x8];
     CVector3 position; /* +0x8: actor position, shared player provider and sound CVector3 argument. */
@@ -106,6 +124,9 @@ struct FragTagPlayerInputView {
 
 
 typedef struct FragTagCameraStateView FragTagCameraStateView;
+/**
+ * @behavior Camera view for the frag tag selection, exposing the viewport rectangle and the disabled flag.
+ */
 struct FragTagCameraStateView {
     char pad0[0x29C];
     f32 viewportWidth; /* +0x29C: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -118,6 +139,9 @@ struct FragTagCameraStateView {
 
 
 typedef struct FragTagEnableProfileView FragTagEnableProfileView;
+/**
+ * @behavior Profile view that exposes the unsigned frag tag enabled flag of a player.
+ */
 struct FragTagEnableProfileView {
     char pad0[0x8F];
     u8 fragTagEnabled; /* +0x8F: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -125,6 +149,9 @@ struct FragTagEnableProfileView {
 
 
 typedef struct FragTagTeamProfileView FragTagTeamProfileView;
+/**
+ * @behavior Profile view used when balancing frag tag teams, exposing the team, enabled flag and selected flag.
+ */
 struct FragTagTeamProfileView {
     char pad0[0x80];
     s8 team; /* +0x80: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
@@ -136,6 +163,9 @@ struct FragTagTeamProfileView {
 
 
 typedef struct FragTagAssignmentProfileView FragTagAssignmentProfileView;
+/**
+ * @behavior Profile view used when assigning frag tag players, exposing the enabled flag and the assigned flag.
+ */
 struct FragTagAssignmentProfileView {
     char pad0[0x8F];
     u8 fragTagEnabled; /* +0x8F: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */

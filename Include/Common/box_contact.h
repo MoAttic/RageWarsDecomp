@@ -7,11 +7,16 @@ struct BoxContactBone;
 struct BoxContactMaterial;
 struct ContactProjectile;
 struct ItemsHandleOwner;
-/* A fixed point bone matrix: integer halves, then fraction halves. */
+/**
+ * @behavior Stores a fixed point 4x4 bone matrix as a table of integer halves followed by a table of fraction halves.
+ */
 typedef struct BoxContactBone {
     s16 whole[4][4];
     u16 fraction[4][4];
 } BoxContactBone;
+/**
+ * @behavior Views the parts of an actor that box contact tests read, including its scale, transform, bones, bounding box and part mask.
+ */
 typedef struct BoxContactActor {
     u8 reserved0;
     s8 animation;
@@ -34,6 +39,9 @@ typedef struct BoxContactActor {
     u8 reserved180[0x58];
     struct ItemsHandleOwner *widget;
 } BoxContactActor;
+/**
+ * @behavior Views a projectile for contact tests, holding its type, position, color, owning actor, remaining ticks and last actor hit.
+ */
 typedef struct ContactProjectile {
     u8 type;
     u8 reserved1[3];
@@ -51,13 +59,18 @@ typedef struct ContactProjectile {
     u8 reserved140[12];
     u16 contactState;
 } ContactProjectile;
+/**
+ * @behavior Describes the surface material a contact ray can strike, with its flags, primary and alternate kind and response factor.
+ */
 typedef struct BoxContactMaterial {
     u32 flags;
     s8 kind, alternateKind;
     u8 reserved6[10];
     f32 response;
 } BoxContactMaterial;
-/* A collision part: its eight box corners, a sphere radius, flags and the part mask it belongs to. */
+/**
+ * @behavior Describes one collision part with its eight box corners, a sphere radius, flags and the part mask it belongs to.
+ */
 typedef struct BoxContactTransform {
     CVector3 corners[8];
     f32 radius;
@@ -66,6 +79,9 @@ typedef struct BoxContactTransform {
     u8 reserved66[6];
     u32 mask;
 } BoxContactTransform;
+/**
+ * @behavior Records one contact result with its surface type, response, hit point, normal, struck actor and the part transform that was hit.
+ */
 typedef struct BoxContactPolygon {
     s32 type;
     f32 response;
@@ -82,12 +98,17 @@ typedef struct BoxContactPolygon {
     f32 t;
     CVector3 hit;
 } BoxContactPolygon;
-/* The parts of an animated shape: the byte stride of each part, then the part count; parts follow. */
+/**
+ * @behavior Heads the part list of an animated shape with the byte stride of each part and the part count, followed by the part records.
+ */
 typedef struct BoxContactPartTable {
     s32 stride;
     s32 count;
     u8 records[0]; /* Variable-stride transform records follow the two-word header. */
 } BoxContactPartTable;
+/**
+ * @behavior Holds a contact ray with its start, end, direction, bounds and slack, plus the nearest polygon hit found so far.
+ */
 typedef struct BoxContactRay {
     struct ContactProjectile *projectile;
     u8 reserved4[0x3C];
@@ -99,6 +120,9 @@ typedef struct BoxContactRay {
     u8 reserved9C[0x14];
     BoxContactPolygon nearest;
 } BoxContactRay;
+/**
+ * @behavior Selects the visual effect spawned on contact with a kind, flags, a mode and a red, green and blue tint.
+ */
 typedef struct ContactEffectStyle {
     s16 kind, flags;
     s8 mode, red, green, blue;

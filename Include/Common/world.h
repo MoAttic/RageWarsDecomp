@@ -13,15 +13,20 @@ typedef struct BitReader BitReader;
 
 
 struct BitReader;
+/**
+ * @behavior Bit stream reader holding a data pointer and the current bit position.
+ */
 struct BitReader {
     u8 *data;
     s32 bitPos;
 };
 
-/* The 0x25C-byte region-grid state (Visdata_DecodeRegionGrid fills it): the bit reader on the stream, the grid's origin,
- * the last cell lookup, and one signed code (or stream offset) per cell of the 17x17 grid. */
 struct ResourceBitGrid;
 typedef struct ResourceBitGrid ResourceBitGrid;
+/**
+ * @behavior Region grid state of 0x25C bytes filled by Visdata_DecodeRegionGrid.
+ * It holds a bit reader, the grid origin, the last cell lookup and one signed code per cell of a 17x17 grid.
+ */
 struct ResourceBitGrid {
     BitReader reader;
     s32 originX;
@@ -44,6 +49,9 @@ struct ResourceBitGrid {
 #include "Common/shared_particleinstance.h"
 struct Shared_Pickup;
 struct WorldTrigger;
+/**
+ * @behavior World trigger record with coordinates, lifetime, flags, kind, state, mode and the visibility group bit index.
+ */
 struct WorldTrigger {
     u32 coordinates[3];
     u16 lifetime;
@@ -56,6 +64,9 @@ struct WorldTrigger {
 };
 typedef struct WorldTrigger WorldTrigger;
 struct LevelActor;
+/**
+ * @behavior Scene grid configuration record with an x and z origin, an x and z cell size and column and row counts.
+ */
 typedef struct SceneResourceSixWordRecord {
     f32 originX; /* +0x0 */
     f32 originZ; /* +0x4 */
@@ -66,7 +77,9 @@ typedef struct SceneResourceSixWordRecord {
 } SceneResourceSixWordRecord;
 typedef char SceneResourceSixWordRecordSizeCheck[(sizeof(SceneResourceSixWordRecord) == 0x18) ? 1 : -1];
 
-/* A world sector's x/z extent. */
+/**
+ * @behavior World sector extent holding minimum and maximum x and z bounds and a flag that the streamed cell exists.
+ */
 typedef struct WorldSectorExtent {
     f32 minX;
     f32 minZ;
@@ -74,23 +87,34 @@ typedef struct WorldSectorExtent {
     f32 maxZ;
     s32 occupied; /* +0x10: streamed cell exists; 20-byte source record */
 } WorldSectorExtent;
+/**
+ * @behavior World sector entry with a cache resource node, a pointer to its extent and streamed cell grid coordinates.
+ */
 typedef struct WorldSector {
     struct CacheResourceNode *resource;
     struct WorldSectorExtent *bounds;
     s16 gridX, gridZ; /* +0x8: streamed cell coordinates */
 } WorldSector;
-/* The seven words copied from a simple-model pack header by Scene_CopySimpleModelHeader. */
+/**
+ * @behavior Seven words copied from a simple model pack header by Scene_CopySimpleModelHeader.
+ */
 typedef struct SimpleModelHeader { u32 words[7]; } SimpleModelHeader;
-/* One trigger timer slot: Scene_QueueTriggerTimer moves it from the world's free list to its
-   active list with the trigger and its remaining lifetime. */
 struct CActiveLink;
 typedef struct CActiveLink CActiveLink;
+/**
+ * @behavior One trigger timer slot holding the trigger and its remaining lifetime.
+ * Scene_QueueTriggerTimer moves it from the world free list to the active list.
+ */
 struct CActiveLink {
     struct CActiveLink *prev;
     struct CActiveLink *next;
     struct WorldTrigger *object;
     f32 remaining;
 };
+/**
+ * @behavior Global world state holding scene resources, actor lists, trigger timers, sectors, particles and lighting.
+ * It also tracks level selection, preview and visibility data.
+ */
 typedef struct Shared_World {
     s32 mode;
     s32 previewLoaded; /* +0x4: set after Scene_LoadPreviewBufferA copies the resource */

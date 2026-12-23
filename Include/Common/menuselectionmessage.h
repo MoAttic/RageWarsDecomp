@@ -9,6 +9,9 @@
 struct SelectionMessageScreen;
 
 struct SoundOptionsScreen;
+/**
+ * @behavior State of the sound options screen, holding its menu pointer, music and effects sliders and a target value.
+ */
 struct SoundOptionsScreen {
     void *menu;
     char pad4[0x8 - 0x4];

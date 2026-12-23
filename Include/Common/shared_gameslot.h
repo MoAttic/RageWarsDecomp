@@ -5,6 +5,9 @@
 #include "Common/rendercounters.h"
 struct Shared_Game;
 typedef struct Shared_GameSlot Shared_GameSlot;
+/**
+ * @behavior Per-slot player setup that stores the enabled flag, slot index, kind, controller, team, bot skill and escort settings.
+ */
 struct Shared_GameSlot {
     u8 enabled;
     u8 controlOptionBytes[6];
@@ -19,6 +22,9 @@ struct Shared_GameSlot {
     u8 slotStridePadding[119];
 };
 typedef struct Shared_Game Shared_Game;
+/**
+ * @behavior The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
+ */
 struct Shared_Game {
     u32 flags;
     s32 unlockedLevels; /* 0x04: one bit per level, tested with levelBit() */

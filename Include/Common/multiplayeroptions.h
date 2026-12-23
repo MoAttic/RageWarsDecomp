@@ -12,6 +12,9 @@ struct LinkedWorldFlagsView;
 struct SharedPlayer;
 
 struct PlayerBodyMotionView;
+/**
+ * @behavior Player body view exposing its position, vertical speed and input flags.
+ */
 struct PlayerBodyMotionView {
     char pad0[0x8];
     CVector3 position;
@@ -25,6 +28,9 @@ extern float g_movementHealthRegenerationSpeedScale;
 
 
 struct BodyPlayerUpdateStandingState;
+/**
+ * @behavior Player body view read while standing, exposing the position, surface pointer, stroke, flags and heading.
+ */
 struct BodyPlayerUpdateStandingState {
     char pad0[8];
     s32 x;
@@ -41,6 +47,9 @@ struct BodyPlayerUpdateStandingState {
 };
 
 struct PlayerSequenceActorView;
+/**
+ * @behavior Player actor view used by sequences, exposing the model record index pointer, scale, view pointer, state flags and sequence enable flag.
+ */
 struct PlayerSequenceActorView {
     char pad0[0x14];
     u16 * modelRecordIndexPointer;
@@ -59,6 +68,9 @@ struct PlayerSequenceActorView {
 };
 
 struct BodyPlayerUpdateWadingState;
+/**
+ * @behavior Player body view read while wading, exposing the position, surface pointer, stroke and flags.
+ */
 struct BodyPlayerUpdateWadingState {
     char pad0[8];
     s32 x;
@@ -121,6 +133,9 @@ struct View;
 /* This transition uses the canonical player record; its original fields have identical offsets. */
 
 struct PlayerRespawnBodyView;
+/**
+ * @behavior Player body view used on respawn, exposing the three motion words at offset 0x1C.
+ */
 struct PlayerRespawnBodyView {
     char pad0[0x1C];
     s32 motion[3];
@@ -148,6 +163,9 @@ struct StateInfo;
 struct TeamInfo;
 
 struct TargetLockAttackerView;
+/**
+ * @behavior Attacker view used for target locking, exposing the target probe state and the id of the attacker's weapon.
+ */
 struct TargetLockAttackerView {
     char pad0[0x170];
     s8 targetProbeState;
@@ -185,6 +203,9 @@ struct View;
 /* Movement and transition share the canonical player record. */
 
 struct BodyPlayerUpdateFloatingState;
+/**
+ * @behavior Player body view read while floating, exposing the position, stroke and flags.
+ */
 struct BodyPlayerUpdateFloatingState {
     char pad0[8];
     s32 x;
@@ -221,6 +242,9 @@ struct View;
 
 
 struct PlayerGroundContactView;
+/**
+ * @behavior Ground contact view of a player, exposing the surface speed factor at offset 0x30 and the contact flags.
+ */
 struct PlayerGroundContactView {
     char pad0[0x30];
     f32 speedFactor;
@@ -233,6 +257,9 @@ extern float g_playerDebugThrowHeadingOffset;
 extern float g_playerFlyVerticalSpeedDecay;
 
 struct Tuning;
+/**
+ * @behavior Tuning record exposing the stroke sound id at offset 0x22.
+ */
 struct Tuning {
     char pad0[0x22];
     s16 strokeSound;
@@ -245,16 +272,24 @@ extern float g_playerFlyNegativeYawPeriod;
 
 
 struct MovementDescriptor;
-/* The definition kind selects the word-health or halfword-health payload. */
 #include "Common/actor_definition.h"
+/**
+ * @behavior Actor definition with a header followed by a 32-bit health word, selected by the definition kind.
+ */
 typedef struct ActorHealthDefinition {
     ActorDefinitionHeader header;
     s32 health;
 } ActorHealthDefinition;
+/**
+ * @behavior Pickup actor definition with a header followed by a 16-bit health halfword, selected by the definition kind.
+ */
 typedef struct PickupHealthActorDefinition {
     ActorDefinitionHeader header;
     s16 health;
 } PickupHealthActorDefinition;
+/**
+ * @behavior Movement descriptor with a health definition body, a speed, a secondary level and a level.
+ */
 struct MovementDescriptor {
     ActorHealthDefinition body;
     f32 speed;
@@ -264,6 +299,9 @@ struct MovementDescriptor {
 };
 
 struct PlayerWeaponsUpdatePlayerCamera;
+/**
+ * @behavior Player view read when the camera updates, with camera mode, input, pitch base, crouch, duck, angles, sway, eye position and zoom.
+ */
 struct PlayerWeaponsUpdatePlayerCamera {
     char pad0[0x5D0];
     s32 cameraMode;
@@ -287,6 +325,9 @@ struct PlayerWeaponsUpdatePlayerCamera {
 };
 
 struct BodyWeaponsUpdatePlayerCamera;
+/**
+ * @behavior Player body view read when the camera updates, with its position, room, rotation quaternion and heading.
+ */
 struct BodyWeaponsUpdatePlayerCamera {
     char pad0[8];
     f32 x;
@@ -325,6 +366,9 @@ struct Shared_HudPlayer;
 typedef struct Shared_HudPlayer Shared_HudPlayer;
 
 struct PlayerViewSavedBytes;
+/**
+ * @behavior Player view exposing a single saved byte at offset 1312.
+ */
 struct PlayerViewSavedBytes {
     unsigned char padding_0[1312];
     u8 savedByte;
@@ -335,6 +379,9 @@ struct Desc;
 
 
 struct PlayerSequenceResourceView;
+/**
+ * @behavior Sequence resource view exposing the resource flag bits at offset 0x44 and the X, Y and Z scale.
+ */
 struct PlayerSequenceResourceView {
     char pad0[0x44];
     u32 resourceFlagBits;
@@ -395,6 +442,9 @@ struct TeamInfo;
 struct View;
 
 struct Shared_HudOwner;
+/**
+ * @behavior HUD owner record holding a score, count, name, active flag and team of the player that owns a HUD.
+ */
 struct Shared_HudOwner {
     char pad0[0x4];
     s16 score;
@@ -407,6 +457,9 @@ struct Shared_HudOwner {
 };
 struct Shared_HudOwner;
 struct Shared_HudPlayer;
+/**
+ * @behavior Player view read by the HUD, with health, lives, ammo, weapon, score and count animation state, name fades and effect buffers.
+ */
 struct Shared_HudPlayer {
     char pad0[0xE4];
     u16 kind;
@@ -544,6 +597,9 @@ struct BodyWeaponsUpdatePlayerCamera;
 typedef struct BodyWeaponsUpdatePlayerCamera BodyWeaponsUpdatePlayerCamera;
 
 struct SharedMovement;
+/**
+ * @behavior Movement tuning with acceleration, speed limit, decay, strafe, boost and lift values, plus the boost sound id.
+ */
 struct SharedMovement {
     f32 acceleration;
     f32 speedLimit;
@@ -613,6 +669,9 @@ struct TeamInfo;
 struct View;
 
 struct PlayerFlyModeView;
+/**
+ * @behavior Player view used in fly mode, exposing the controller, action, forward and lateral input and speed, motion flags and previous position.
+ */
 struct PlayerFlyModeView {
     char pad0[0x5DC];
     void *view;
@@ -641,6 +700,9 @@ struct PlayerFlyModeView {
 
 struct TargetLockTargetView;
 struct ActorDefinitionHeader;
+/**
+ * @behavior Target view used for target locking, exposing the actor definition, render flags, health, lock state and view pointer.
+ */
 struct TargetLockTargetView {
     char pad0[0x18];
     struct ActorDefinitionHeader * definition;
@@ -657,6 +719,9 @@ struct TargetLockTargetView {
 extern float g_playerFlyStrafeAcceleration;
 
 struct PlayerFlyBodyView;
+/**
+ * @behavior Player body view used in fly mode, exposing the position, model, vertical speed and yaw.
+ */
 struct PlayerFlyBodyView {
     char pad0[8];
     char position;
@@ -705,6 +770,9 @@ extern float g_playerFlyFallAcceleration;
 extern const f32 g_playerAimSpringAcceleration;
 extern const f32 g_playerAimSpringDamping;
 
+/**
+ * @behavior Player view used for aim assist, exposing the position, height, special aim vector, weapon and next player pointer.
+ */
 typedef struct DraftAimPlayer {
     char pad0[8]; CVector3 position;
     char pad14[0x5C]; f32 height;
@@ -712,21 +780,39 @@ typedef struct DraftAimPlayer {
     char pad254[0x3DA]; s16 weapon;
     char pad630[0x10B0]; struct DraftAimPlayer *next;
 } DraftAimPlayer;
+/**
+ * @behavior Weapon view used for aim assist, exposing the weapon angle at offset 0x1C.
+ */
 typedef struct DraftAimWeapon { char pad0[0x1C]; f32 angle; } DraftAimWeapon;
 extern f32 Playerai_GetObjectOwnerHeight(void *);
 
+/**
+ * @behavior Definition of a throwable actor holding its kind.
+ */
 typedef struct ThrowDefinition { s32 kind; } ThrowDefinition;
+/**
+ * @behavior Throw state of an actor holding its flags, active flag, throw kind and timer.
+ */
 typedef struct ThrowState { u32 flags; s32 active; char pad08[0x2C]; s8 kind, timer; } ThrowState;
+/**
+ * @behavior Thrown actor with its category, definition pointer, velocity vector and embedded throw state.
+ */
 typedef struct ThrowActor {
     u8 category; char pad01[0x17]; struct ThrowDefinition *definition;
     f32 vx, vy, vz; char pad28[0x148]; ThrowState state;
 } ThrowActor;
+/**
+ * @behavior Player view used when throwing, exposing the effect pointer, flags, speed and the selected throw actor.
+ */
 typedef struct ThrowPlayer {
     char pad00[0x5DC]; void *effect;
     char pad5E0[0x84]; u32 flags;
     char pad668[0x58]; f32 speed;
     char pad6C4[0x148]; struct ThrowActor *selected;
 } ThrowPlayer;
+/**
+ * @behavior Position view used when throwing, exposing the position vector and the throw angle.
+ */
 typedef struct ThrowPosition {
     char pad00[8]; CVector3 pos; char pad14[0x58]; f32 angle;
 } ThrowPosition;
@@ -735,10 +821,16 @@ extern f32 g_playerLightThrowShakeStrength;
 struct ShakeEmitterChannelView;
 extern void Gsky_StartScaledShake(struct ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, struct CVector3_t pos);
 
+/**
+ * @behavior Animation state of one power HUD counter, holding its object pointer, state, screen position and last shown value.
+ */
 typedef struct PowerHudAnimation {
     void *object; s32 pad4, state; f32 padC, x, y;
     char pad18[0x20]; s32 last;
 } PowerHudAnimation;
+/**
+ * @behavior Player view read by the power HUD, with three ammo values, the weapon, three counter animations and their refresh flags.
+ */
 typedef struct PowerHudPlayer {
     char pad0[0x5F4]; s16 first, second, third;
     char pad5FA[0x34]; s16 weapon;

@@ -12,6 +12,9 @@ extern float k_breakableDamageScale;
 
 
 struct BreakableHitContext;
+/**
+ * @behavior Views the fields of a breakable actor that hit handling reads, including its position, descriptor, flags, team ids and hit counters and limits.
+ */
 struct BreakableHitContext {
     char pad0[0x8];
     CVector3 position;
@@ -43,6 +46,9 @@ struct BreakableHitContext {
 
 
 struct BreakableHitStateView;
+/**
+ * @behavior Views the team and active byte of a breakable actor so hit handling can test ownership and liveness.
+ */
 struct BreakableHitStateView {
     char pad0[0xCA];
     s8 team;
@@ -76,6 +82,9 @@ typedef struct TurretTargetVisibilityView TurretTargetVisibilityView;
 
 
 struct TurretTargetVisibilityView;
+/**
+ * @behavior Views the aim vector of a turret target so visibility checks can read where the target is aimed.
+ */
 struct TurretTargetVisibilityView {
     char pad0[0x130];
     CVector3 aim;
@@ -90,7 +99,9 @@ struct LevelActor;
 struct ActionFadeInput;
 struct Lookup;
 
-/* Definition fields used by breakable-actor flag setup. */
+/**
+ * @behavior Holds the definition fields that breakable actor flag setup reads, namely flags, a state callback trigger value and health.
+ */
 typedef struct BreakableDefinition {
     u8 reserved0[0x14];
     s32 flags;

@@ -2,6 +2,9 @@
 #define COMMON_GAMEPLAY_REACTION_RULES_H
 #include "types.h"
 typedef struct Shared_MatchRules Shared_MatchRules;
+/**
+ * @behavior Match rule fields read by the HUD, holding team and squad scores, the count rule, team and squad flags, markers and the team colour.
+ */
 struct Shared_MatchRules {
     char pad0[0x20];
     s32 hideHud;        /* +0x20: src/Player_DrawHeadsUpDisplay_GameplayReactionRules.c */

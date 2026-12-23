@@ -13,6 +13,9 @@ typedef struct Box Box;
 #include "Ai/Player/player_placeplayerforround.h"
 
 struct Box;
+/**
+ * @behavior Axis-aligned bounding box stored as minimum and maximum corner vectors.
+ */
 struct Box {
     CVector3 min;
     CVector3 max;
@@ -25,12 +28,18 @@ struct Shared_Input;
 typedef struct Shared_Input Shared_Input;
 
 struct MemoryUsageStats;
+/**
+ * @behavior Single integer counter reporting a memory usage value.
+ */
 struct MemoryUsageStats {
     int value;
 };
 
 
 struct Settings;
+/**
+ * @behavior Partial view of the settings block exposing the two option flags at offsets 0x78 and 0x80.
+ */
 struct Settings {
     char pad0[0x78];
     s32 flag78;
@@ -39,6 +48,9 @@ struct Settings {
 };
 
 struct Held;
+/**
+ * @behavior Partial view of a held actor exposing its type byte, flag word at 0x100 and option word at 0x122C.
+ */
 struct Held {
     u8 type;
     char pad1[0x100 - 0x1];
@@ -49,6 +61,9 @@ struct Held {
 typedef struct Held Held;
 
 struct Model;
+/**
+ * @behavior Partial view of a model definition exposing its class, flag word, eight slot entries and weapon height.
+ */
 struct Model {
     s32 kind; /* 0x00: definition class */
     char pad4[0x10];
@@ -60,11 +75,16 @@ struct Model {
 };
 
 struct Shared_Quad;
+/**
+ * @behavior Four-word value read either as integer transport words or as quaternion float coefficients.
+ */
 struct Shared_Quad {
     union { s32 w[4]; f32 f[4]; }; /* Integer transport or quaternion coefficients. */
 };
 
-/* A mount's embedded animation record and current animation selector. */
+/**
+ * @behavior Holds a mount's embedded animation record and its current animation selector.
+ */
 struct Mount {
     char pad0[0x170];
     char animation[52];
@@ -72,6 +92,9 @@ struct Mount {
 };
 
 struct Rider;
+/**
+ * @behavior Rider state with facing direction, frame record, throttle, base position and change value.
+ */
 struct Rider {
     char pad0[0x37];
     s8 direction;
@@ -95,6 +118,9 @@ struct Matrix;
 typedef struct Matrix Matrix;
 
 struct Profile;
+/**
+ * @behavior Saved player profile record holding name, progress, unlock and achievement flags, best times and per-slot level bits.
+ */
 struct Profile {
     union {
         struct {
@@ -135,11 +161,17 @@ struct Shared_Emitter;
 typedef struct Shared_Emitter Shared_Emitter;
 
 struct Matrix;
+/**
+ * @behavior Sixteen-float transform matrix stored as a flat array.
+ */
 struct Matrix {
     f32 m[16];
 };
 
 struct Controls;
+/**
+ * @behavior Partial view of a player control record exposing the control mode, team and active flag.
+ */
 struct Controls {
     char pad0[0x80];
     s8 mode;
@@ -153,6 +185,9 @@ typedef struct Shared_Quad Shared_Quad;
 
 struct Shared_Emitter;
 struct Shared_Model;
+/**
+ * @behavior Emitter record with a world position, owning model pointer, quaternion rotation and yaw angle.
+ */
 struct Shared_Emitter {
     char pad0[0x8];
     CVector3 pos;
@@ -165,12 +200,18 @@ struct Shared_Emitter {
 };
 
 struct Shared_Effect;
+/**
+ * @behavior Partial view of an effect record exposing its state word at offset 0xB4.
+ */
 struct Shared_Effect {
     char pad0[0xB4];
     s32 state;
 };
 
 struct Record;
+/**
+ * @behavior Per-player match record exposing character id, frag tag enable, team, difficulty and display fields.
+ */
 struct Record {
     char pad0[0x80];
     s8 characterId; /* Player_PlacePlayerForRound passes it to Player_GetLevelProgress_MatchGetresulttext */
@@ -184,6 +225,9 @@ struct Record {
 
 struct View;
 typedef struct View View;
+/**
+ * @behavior Camera view state with key pointer, viewport rectangle, position, plane normal, blend values and colors.
+ */
 struct View {
     char pad0[0x58];
     u16 *key; /* 0x58 */
@@ -213,6 +257,9 @@ struct View {
 };
 
 struct Shared_Body;
+/**
+ * @behavior Partial view of a physics body exposing its kind code and ceiling height.
+ */
 struct Shared_Body {
     char pad0[0xC];
     s16 kind;
@@ -222,6 +269,9 @@ struct Shared_Body {
 
 struct Shared_Input;
 struct Shared_Shadow;
+/**
+ * @behavior Input record with transport words, a shadow pointer and the held and pressed button masks.
+ */
 struct Shared_Input {
     s32 word0;
     s32 word4;
@@ -240,12 +290,18 @@ struct Shared_Input {
 };
 
 struct Shared_Slot;
+/**
+ * @behavior Powerup slot with an owned flag and an action id where -1 marks the slot free.
+ */
 struct Shared_Slot {
     s8 owned;
     s8 action; /* Shared_Slot: -1 is free; 3 and 7 are mutually exclusive powerups. */
 };
 
 struct Body;
+/**
+ * @behavior Partial view of a body record exposing its speed value at offset 0x24.
+ */
 struct Body {
     u8 pad[0x24];
     f32 speed;
@@ -253,6 +309,9 @@ struct Body {
 typedef struct Body Body;
 struct Controller;
 
+/**
+ * @behavior Player controller state with raw buttons, current weapon, button mask, state code and owning actor.
+ */
 struct Controller {
     u8 pad0[0xB0];
     s32 rawButtons;
@@ -267,6 +326,9 @@ struct Controller {
 };
 typedef struct Controller Controller;
 struct Ctrl;
+/**
+ * @behavior Partial view of a control record exposing one flag byte at offset 0x8F.
+ */
 struct Ctrl {
     u8 pad[0x8F];
     u8 flag;
@@ -274,12 +336,17 @@ struct Ctrl {
 typedef struct Ctrl Ctrl;
 struct RibbonSegment;
 
-/* Action-resource physics is independent of allocated ribbon segments. */
+/**
+ * @behavior Action-resource physics header carrying the player movement gravity, independent of allocated ribbon segments.
+ */
 struct PlayerActionPhysics {
     u8 header[8];
     f32 gravity; /* +0x8: vertical acceleration in player movement */
 };
 struct Mode;
+/**
+ * @behavior Movement mode record that points to the action physics used by the player.
+ */
 struct Mode {
     char pad0[8];
     struct PlayerActionPhysics *physics;
@@ -287,6 +354,9 @@ struct Mode {
 };
 typedef struct Mode Mode;
 struct StateInfo;
+/**
+ * @behavior State table entry with an enter callback, a timer and a state parameter.
+ */
 struct StateInfo {
     void (*enter)(void *, void *);
     s32 pad4;
@@ -297,6 +367,9 @@ struct StateInfo {
 };
 typedef struct StateInfo StateInfo;
 struct Body;
+/**
+ * @behavior Partial view of a character definition exposing the per ammo type maximum counts at offset 0x108.
+ */
 struct Character {
     char pad0[0x108];
     s32 caps[4]; /* 0x108: per ammo type maximum */
@@ -324,6 +397,9 @@ struct View;
 
 
 struct PakStatusProfile;
+/**
+ * @behavior Controller Pak status profile with four word values, a flag byte and an eight byte name.
+ */
 struct PakStatusProfile {
     u16 words[4];
     char pad8[0x78];
@@ -333,6 +409,9 @@ struct PakStatusProfile {
 };
 
 struct PlayerDamageFlagsView;
+/**
+ * @behavior Partial view of a player exposing the damage flag word at offset 0x122C.
+ */
 struct PlayerDamageFlagsView {
     char pad0[0x122C];
     s32 flags;
@@ -341,6 +420,9 @@ struct PlayerDamageFlagsView {
 
 
 struct ActorEmitterSource;
+/**
+ * @behavior Partial view of an actor used as an emitter source exposing its kind byte and flag word.
+ */
 struct ActorEmitterSource {
     u8 actorKind;
     char pad0[0x100 - 0x0 - sizeof(u8)];
@@ -361,6 +443,9 @@ struct LinkedWorldFlagsView;
 typedef struct LinkedWorldFlagsView LinkedWorldFlagsView;
 
 struct LinkedWorldFlagsView;
+/**
+ * @behavior Partial view of a linked world record exposing its flag word at offset 0x14.
+ */
 struct LinkedWorldFlagsView {
     char pad0[0x14];
     int flags;
@@ -368,6 +453,9 @@ struct LinkedWorldFlagsView {
 
 
 struct PakMenuSlot;
+/**
+ * @behavior Controller Pak menu slot with its controller port and the input flags used for selection.
+ */
 struct PakMenuSlot {
     char pad0[0x4];
     s8 controllerPort;
@@ -380,6 +468,9 @@ struct PakMenuSlot;
 typedef struct PakMenuSlot PakMenuSlot;
 
 struct NavigationNodeOwnerView;
+/**
+ * @behavior Partial view of a navigation node owner exposing its active flag at offset 0x294.
+ */
 struct NavigationNodeOwnerView {
     char pad[0x294];
     s32 active;
@@ -387,6 +478,9 @@ struct NavigationNodeOwnerView {
 
 
 struct FragTagProfileFlagView;
+/**
+ * @behavior Partial view of a player profile exposing the frag tag enable byte at offset 0x8F.
+ */
 struct FragTagProfileFlagView {
     char pad0[0x8F];
     u8 fragTagEnabled;
@@ -403,6 +497,9 @@ struct AttackBehaviorDefinitionView;
 
 
 struct Saved;
+/**
+ * @behavior Saved status record with four word values, a flag, eight bytes and a checksum over the preceding 20 bytes.
+ */
 struct Saved {
     u16 values[4];
     u8 flag;
@@ -417,6 +514,9 @@ typedef struct PlayerDamageFlagsView PlayerDamageFlagsView;
 
 struct PlayerSavedProfileOwner;
 struct PakStatusProfile;
+/**
+ * @behavior Partial view of a player owning a saved Controller Pak status profile pointer at offset 0x5D8.
+ */
 struct PlayerSavedProfileOwner {
     char pad[0x5D8];
     struct PakStatusProfile *settings;

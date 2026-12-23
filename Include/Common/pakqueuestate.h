@@ -6,7 +6,9 @@ struct ControllerProfile;
 #define COMMON_PAKQUEUESTATE_TYPES_H
 #include "types.h"
 
-/* Status and message queue for controller-pak operations. */
+/**
+ * @behavior Holds the status byte and the message queue for controller pak operations.
+ */
 typedef struct PakQueueState {
     s8 status;
     char reserved1[7];
@@ -29,6 +31,9 @@ extern struct ControllerProfile g_combinedControllerProfile;
 
 
 struct ControllerRumbleView;
+/**
+ * @behavior Views a controller profile and exposes its rumble flags, enabled byte, position, active state, rumble amount and timer.
+ */
 struct ControllerRumbleView {
     s32 flags;
     s8 enabled;

@@ -2,6 +2,9 @@
 #define COMMON_LEVEL_INPUT_H
 #include "Common/sharedplayer.h"
 typedef struct LevelPlacedActorRecord LevelPlacedActorRecord;
+/**
+ * @behavior Placement record for one actor in a level file, holding its id, two vectors, kind, variant, resources, amount, spawn flags and owner index.
+ */
 struct LevelPlacedActorRecord {
     s32 actorId;
     f32 vec4[3];

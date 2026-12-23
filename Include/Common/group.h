@@ -55,6 +55,9 @@ extern s32 Cinema_HasSequenceEnded(void);
 
 
 struct GameState;
+/**
+ * @behavior Partial view of the game state exposing the busy flag at its start and the paused flag.
+ */
 struct GameState {
     s32 busy;
     char pad4[0x18B0];

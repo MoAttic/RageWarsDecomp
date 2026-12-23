@@ -5,6 +5,9 @@
 /* Actor kind in a handler entry that matches every actor. */
 #define ANY_ACTOR_KIND 30000
 typedef s32 (*ResidentEventHandler)(void *, s32, s32, s32, s32);
+/**
+ * @behavior Pairs an event id and an actor kind with the resident handler function that services that combination.
+ */
 typedef struct ResidentEventHandlerEntry {
     s32 event;
     s32 actorKind;

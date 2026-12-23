@@ -15,6 +15,9 @@ struct Shared_PickupAmmoDefinition;
 #include "Common/aiprofile.h"
 
 typedef struct Shared_ProjectileView Shared_ProjectileView;
+/**
+ * @behavior Partial view of a projectile, exposing its source, flag half word and state flags.
+ */
 struct Shared_ProjectileView {
     char pad0[0x14];
     s32 source; /* 0x14 */
@@ -25,6 +28,9 @@ struct Shared_ProjectileView {
 };
 
 typedef struct Shared_PlayerSettingsView Shared_PlayerSettingsView;
+/**
+ * @behavior Partial view of a player record used during round transitions, exposing character, active flag, effect and state.
+ */
 struct Shared_PlayerSettingsView {
     char pad0[0x80];
     s8 character; /* 0x80 */
@@ -42,12 +48,18 @@ struct Shared_PlayerSettingsView {
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 
 typedef struct Shared_ModelView Shared_ModelView;
+/**
+ * @behavior Minimal model view holding an unused word and the model flags.
+ */
 struct Shared_ModelView {
     s32 unused; /* 0x0 */
     s32 flags; /* 0x4 */
 };
 
 typedef struct Shared_SpecialObjectView Shared_SpecialObjectView;
+/**
+ * @behavior Partial view of a special object, exposing its 100 byte segment buffer and the reset flag.
+ */
 struct Shared_SpecialObjectView {
     char pad0[0x170];
     char segment[100]; /* 0x170 */
@@ -55,6 +67,9 @@ struct Shared_SpecialObjectView {
 };
 
 typedef struct Shared_GlobalPlayers Shared_GlobalPlayers;
+/**
+ * @behavior Global player list header holding the player array pointer, the player count, controller bytes and the effects byte.
+ */
 struct Shared_GlobalPlayers {
     s32 unused; /* 0x0 */
     char *players; /* 0x4 */
@@ -65,6 +80,9 @@ struct Shared_GlobalPlayers {
 };
 
 typedef struct Shared_PickupAmmoDefinition Shared_PickupAmmoDefinition;
+/**
+ * @behavior Ammo pickup definition holding a lookup id, the label slot naming the item, a message id, three ammo drop amounts and the apply entry.
+ */
 struct Shared_PickupAmmoDefinition {
     void **labelSlot; /* entry of g_pickupLabelDirectory naming the ammo item */
     s16 id; /* lookup key */
@@ -79,6 +97,9 @@ struct Shared_PickupAmmoDefinition {
 extern struct Shared_PickupAmmoDefinition g_pickupAmmoDefinitions[16]; /* item records, looked up by id */
 
 typedef struct Shared_HeightBonuses Shared_HeightBonuses;
+/**
+ * @behavior Height bonus pair holding the spawn height and the projectile height.
+ */
 struct Shared_HeightBonuses {
     f32 spawn; /* 0x0 */
     f32 projectile; /* 0x4 */

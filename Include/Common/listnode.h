@@ -8,6 +8,9 @@
 #include "Audio/audio_chooseweightedsoundvariant.h"
 
 struct ListNode;
+/**
+ * @behavior Doubly linked list node with prev and next links and a trailing value word at offset 0xBC.
+ */
 struct ListNode {
     struct ListNode *prev;
     struct ListNode *next;
@@ -24,6 +27,9 @@ struct AudioPendingFlagsNode;
 typedef struct AudioPendingFlagsNode AudioPendingFlagsNode;
 
 struct AudioPendingFlagsNode;
+/**
+ * @behavior Pending sound list node with prev and next links and the flag word of the pending sound.
+ */
 struct AudioPendingFlagsNode {
     struct AudioPendingFlagsNode *prev;
     struct AudioPendingFlagsNode *next;
@@ -53,6 +59,9 @@ struct AudioPendingSoundLinks;
 typedef struct AudioPendingSoundLinks AudioPendingSoundLinks;
 
 struct AudioPrioritizedSoundNode;
+/**
+ * @behavior List node of a sound waiting by priority, holding a copied sound descriptor start, timer, priority, owner and world position.
+ */
 struct AudioPrioritizedSoundNode {
     struct AudioPrioritizedSoundNode *prev;
     struct AudioPrioritizedSoundNode *next;
@@ -67,6 +76,9 @@ struct AudioPrioritizedSoundNode {
 
 struct AudioPendingSoundLinks;
 struct AudioPrioritizedSoundNode;
+/**
+ * @behavior Link pair holding the prev and next pointers of the prioritized pending sound list.
+ */
 struct AudioPendingSoundLinks {
     struct AudioPrioritizedSoundNode *prev;
     struct AudioPrioritizedSoundNode *next;
@@ -76,6 +88,9 @@ struct AudioDispatchBusySlot;
 typedef struct AudioDispatchBusySlot AudioDispatchBusySlot;
 
 struct AudioDispatchBusySlot;
+/**
+ * @behavior Sound dispatch slot of 0xD0 bytes that exposes a busy flag marking whether the slot is in use.
+ */
 struct AudioDispatchBusySlot {
     char pad0[0xAC];
     s32 busy;
@@ -83,6 +98,9 @@ struct AudioDispatchBusySlot {
 };
 
 struct AudioScene;
+/**
+ * @behavior Audio scene state holding the dispatch busy slots and the current and previous selection values with the active and pending selections.
+ */
 struct AudioScene {
     char pad0[0x1DBC];
     AudioDispatchBusySlot entries[1];
@@ -103,6 +121,9 @@ struct AudioVoiceListLinks;
 extern float g_listenerPanCenterAndRange;
 
 struct NodeAudioWorldRecyclePendingSoundsExceptKey;
+/**
+ * @behavior Pending sound list node with prev and next links and the key that decides whether the sound is recycled.
+ */
 struct NodeAudioWorldRecyclePendingSoundsExceptKey {
     struct NodeAudioWorldRecyclePendingSoundsExceptKey *prev;
     struct NodeAudioWorldRecyclePendingSoundsExceptKey *next;
@@ -112,6 +133,9 @@ struct NodeAudioWorldRecyclePendingSoundsExceptKey {
 
 struct NodeAudioWorldRecyclePendingSoundsExceptKey;
 struct AudioPendingSoundListOwner;
+/**
+ * @behavior Owner of the pending sound lists, holding the active list links and the links of the other list.
+ */
 struct AudioPendingSoundListOwner {
     s32 reservedWord;
     struct NodeAudioWorldRecyclePendingSoundsExceptKey *activePrev;
@@ -121,6 +145,9 @@ struct AudioPendingSoundListOwner {
 };
 
 struct Glyphs;
+/**
+ * @behavior Glyph set header that precedes the array of glyph bitmap handles.
+ */
 struct Glyphs {
     char pad0[0x10];
     s32 bitmaps[1];
@@ -128,12 +155,18 @@ struct Glyphs {
 
 struct Font;
 struct Glyphs;
+/**
+ * @behavior Font record that holds a pointer to its glyph set.
+ */
 struct Font {
     char pad0[0xC];
     struct Glyphs *glyphs;
 };
 struct SoundContext;
 struct Font;
+/**
+ * @behavior Sound and text context holding the font, texture block, sixteen slots, frame and sequence counters and the sound cell array.
+ */
 struct SoundContext {
     char pad0[0x7C];
     struct Font *font;
@@ -148,6 +181,9 @@ struct SoundContext {
 };
 
 struct SlotAudioIsSoundInstanceLimitReached;
+/**
+ * @behavior Sound instance slot of 0xCC bytes that starts with the sound identifier counted against the instance limit.
+ */
 struct SlotAudioIsSoundInstanceLimitReached {
     int id;
     char pad[0xC8];
@@ -159,6 +195,9 @@ typedef struct Cache Cache;
 extern float g_listenerPanCenterRadiusConstants;
 
 struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
+/**
+ * @behavior Pending sound list node with prev and next links and the identifier value used to select sounds to recycle.
+ */
 struct NodeAudioWorldRecyclePendingSoundsByIdentifier {
     struct NodeAudioWorldRecyclePendingSoundsByIdentifier *prev;
     struct NodeAudioWorldRecyclePendingSoundsByIdentifier *next;
@@ -171,6 +210,9 @@ struct SlotAudioIsSoundInstanceLimitReached;
 typedef struct SlotAudioIsSoundInstanceLimitReached SlotAudioIsSoundInstanceLimitReached;
 
 struct AudioInstanceLimitOwner;
+/**
+ * @behavior Owner record holding an owner id and the 17 sound instance slots used to enforce the per sound instance limit.
+ */
 struct AudioInstanceLimitOwner {
     char pad[0x102];
     short owner;
@@ -190,6 +232,9 @@ struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
 
 
 struct EntryAudioWorldDispatchPendingSounds;
+/**
+ * @behavior Pending sound entry waiting for dispatch, holding prev and next links, frame, delay, glyph, font, style and sequence values.
+ */
 struct EntryAudioWorldDispatchPendingSounds {
     struct EntryAudioWorldDispatchPendingSounds *prev;
     struct EntryAudioWorldDispatchPendingSounds *next;
@@ -207,6 +252,9 @@ struct EntryAudioWorldDispatchPendingSounds {
 };
 
 struct AudioQueuedSoundNode;
+/**
+ * @behavior Queued sound voice node holding channel, volume, sample, gains, pitch, priority, group, position, pan, flags and mix values.
+ */
 struct AudioQueuedSoundNode {
     struct AudioQueuedSoundNode *prev;
     struct AudioQueuedSoundNode *next;
@@ -240,6 +288,9 @@ struct AudioQueuedSoundNode {
 
 struct LinkAudioWorldQueuePrioritizedSound;
 struct AudioQueuedSoundNode;
+/**
+ * @behavior Link pair holding the prev and next queued sound node pointers of the prioritized sound queue.
+ */
 struct LinkAudioWorldQueuePrioritizedSound {
     struct AudioQueuedSoundNode *prev;
     struct AudioQueuedSoundNode *next;
@@ -267,12 +318,18 @@ struct AudioPriorityQueueManagerView;
 typedef struct AudioPriorityQueueManagerView AudioPriorityQueueManagerView;
 
 struct AudioChannelVoiceNode;
+/**
+ * @behavior Voice node of a channel set, pairing a list link with the voice header.
+ */
 struct AudioChannelVoiceNode {
     ListLink link;
     Header header;
 };
 
 struct ChannelSet;
+/**
+ * @behavior Set of 32 channel voice nodes with an owner, split between a free list and an active list, each with its own header.
+ */
 struct ChannelSet {
     s32 owner;
     ListLink free;
@@ -289,6 +346,9 @@ typedef struct AudioQueuedSoundNode AudioQueuedSoundNode;
 
 struct EntryAudioWorldDispatchPendingSounds;
 struct ListHead;
+/**
+ * @behavior List head holding the prev and next pointers of pending sound entries.
+ */
 struct ListHead {
     struct EntryAudioWorldDispatchPendingSounds *prev;
     struct EntryAudioWorldDispatchPendingSounds *next;
@@ -299,6 +359,9 @@ typedef struct ListHead ListHead;
 
 struct Cache;
 struct SoundContext;
+/**
+ * @behavior Sound dispatch cache pointing to its sound context and holding the list heads of pending and done entries.
+ */
 struct Cache {
     struct SoundContext *context;
     ListHead pending;

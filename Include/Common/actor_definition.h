@@ -3,6 +3,9 @@
 #include "types.h"
 struct ActorDefinitionHeader;
 struct EffectDefinitionBounds;
+/**
+ * @behavior Common header of an actor definition. Holds the kind, gate, character, selector bytes and flag word.
+ */
 typedef struct ActorDefinitionHeader {
     s32 kind;
     s32 gate;
@@ -17,7 +20,9 @@ typedef struct ActorDefinitionHeader {
     s32 flags;
 } ActorDefinitionHeader;
 
-/* The bounded variant extends the common definition with two bound values. */
+/**
+ * @behavior Bounded variant of the effect definition. Extends the common actor definition header with two float bound values.
+ */
 typedef struct EffectDefinitionBounds {
     ActorDefinitionHeader header;
     f32 boundsA;

@@ -6,9 +6,15 @@
 #include <Pr/sched.h>
 #include "Common/sharedplayer.h"
 #include "Common/resident_event_handler.h"
+/**
+ * @behavior Sort entry pairing an item with its distance, used to order world draw items.
+ */
 typedef struct WorldSortEntry { s32 item; f32 distance; } WorldSortEntry;
 
 struct Def;
+/**
+ * @behavior Partial view of a definition record exposing its type, flags at offset 0x4 and id at 0x28.
+ */
 struct Def {
     s32 type;
     s32 flags; /* 0x4 */
@@ -33,6 +39,9 @@ struct Shared_World;
 
 
 struct Panel;
+/**
+ * @behavior Scheduler panel with active flag, mode, two label rows with slots, an element block and scheduler client and task list state.
+ */
 struct Panel {
     s16 active;
     char pad2[0x20 - 2];
@@ -61,6 +70,9 @@ extern int g_schedulerRdpBufferSetFlag;
 
 struct LevelActor;
 struct LevelActorArrayView;
+/**
+ * @behavior Partial view of the world exposing the level actor array pointer at offset 0x138 and its count.
+ */
 struct LevelActorArrayView {
     char pad[0x138];
     struct LevelActor *actors;
@@ -77,6 +89,9 @@ extern float g_sceneImageVectorTolerance;
 
 
 struct OSScClientWork;
+/**
+ * @behavior Scheduler client list node with a next link and the message queue that receives the client messages.
+ */
 struct OSScClientWork {
     struct OSScClientWork *next;
     OSMesgQueue *queue;
@@ -106,6 +121,9 @@ struct OSScClientWork;
 
 
 struct ImageSet;
+/**
+ * @behavior Image set descriptor with the column and row counts and the width and height of each image.
+ */
 struct ImageSet {
     u16 columns;
     u16 rows;

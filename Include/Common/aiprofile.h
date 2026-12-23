@@ -17,7 +17,9 @@ struct GameplayCamera;
 #include "Engine/gdynlight.h"
 struct Player;
 struct RangeNode;
-/* The reset record of the HUD effect block inside the player record. */
+/**
+ * @behavior Reset record of the HUD effect block inside the player record. Holds slot, owner, state, scale, frame, angle, phase, mode, position, flags and count.
+ */
 typedef struct PlayerHudEffect {
     s32 slot; /* 0x00 */
     s32 owner;
@@ -38,6 +40,9 @@ typedef struct PlayerHudEffect {
 
 
 struct CDLight_t;
+/**
+ * @behavior Saved profile of one player. Holds round totals and counts, control settings, character, name, round flags, team and difficulty.
+ */
 typedef struct AiProfile {
     s16 roundTotals[6]; /* +0x00: round-reset totals */
     s16 roundCounts[4][8]; /* +0x0C */
@@ -64,13 +69,18 @@ typedef struct AiProfile {
 } AiProfile;
 
 
-/* Handle and bookkeeping words cleared together when releasing this resource. */
+/**
+ * @behavior Load state of a resource. Holds the handle and two bookkeeping words that are cleared together on release.
+ */
 typedef struct ResourceLoadState {
     s32 handle;
     s32 state4;
     s32 state8;
 } ResourceLoadState;
 
+/**
+ * @behavior Runtime record of one player. Holds actor parts, position, orientation, movement and weapon flags, controller state, profile links and HUD data.
+ */
 struct Player {
     union {
         LevelActor actorParts[2]; /* +0x000, +0x2E8 */
@@ -333,6 +343,9 @@ extern struct Player *g_playerSequenceActor;
 struct MenuValueStepView;
 
 struct ScreenMessageTextView;
+/**
+ * @behavior View of a screen message exposing its text pointer.
+ */
 struct ScreenMessageTextView {
     u8 * text;
 };
@@ -344,6 +357,9 @@ typedef struct Player Player;
 
 
 struct Course;
+/**
+ * @behavior View of a race course exposing the lap count at offset 0x28.
+ */
 struct Course {
     char pad0[0x28];
     u8 laps;
@@ -356,6 +372,9 @@ typedef struct CollisionQuery CollisionQuery;
 
 
 
+/**
+ * @behavior Camera text message node in a doubly linked pool. Holds timing, alpha, kind, text pointer, position and scale.
+ */
 typedef struct CCameraText_t {
     struct CCameraText_t *prev; /* 0x00 */
     struct CCameraText_t *next; /* 0x04: traversal from the message pool head */
@@ -420,6 +439,9 @@ struct ScreenMessageTextView;
 typedef struct ScreenMessageTextView ScreenMessageTextView;
 
 struct ModelBlend;
+/**
+ * @behavior Model blend record of an actor. Holds the kind, model index, blend target, effect offset, collision flags and options, material flags and height.
+ */
 struct ModelBlend {
     s32 kind; /* 0x00 */
     char pad4[0x24];
@@ -465,6 +487,9 @@ typedef struct Course Course;
 
 
 struct ResourceKeyView;
+/**
+ * @behavior View of a resource entry exposing its key at offset 0x4.
+ */
 struct ResourceKeyView {
     char pad0[0x4];
     s32 key;
@@ -487,6 +512,9 @@ typedef struct PlayerProfileStatusView PlayerProfileStatusView;
 
 
 struct CollisionQuery;
+/**
+ * @behavior Collision query record made of seven 32 bit words.
+ */
 struct CollisionQuery {
     s32 w[7];
 };

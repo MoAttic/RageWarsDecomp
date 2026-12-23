@@ -4,7 +4,9 @@
 #include "Common/small_records.h"
 struct EffectContribution;
 struct RibbonWorld;
-/* Reset and accumulate the scale, weight and displacement of an effect. */
+/**
+ * @behavior Accumulates the scale, weight and displacement that one effect contributes, and is reset per effect id.
+ */
 typedef struct EffectContribution {
     s32 id;
     s32 state;
@@ -45,6 +47,9 @@ typedef struct Shade Shade;
 
 
 struct Transform;
+/**
+ * @behavior Views an actor transform as a fixed point matrix, whose translation is the three position halfwords at offset 0x18.
+ */
 struct Transform {
     union {
         FixedPointMatrix matrix;
@@ -78,6 +83,9 @@ typedef struct Morph Morph;
 
 
 struct Shade;
+/**
+ * @behavior Packs one color as alpha, blue, green and red bytes.
+ */
 struct Shade {
     u8 a;
     u8 b;
@@ -86,6 +94,9 @@ struct Shade {
 };
 
 struct Blend;
+/**
+ * @behavior Describes one swoosh color blend from a start shade to an end shade, with two extra halfword parameters.
+ */
 struct Blend {
     Shade from;
     Shade to;
@@ -98,6 +109,9 @@ struct Blend {
 
 
 struct CROMSwoosh_t;
+/**
+ * @behavior Defines a swoosh trail with its lifetimes, attached bone matrix, texture, primitive and environment colors, playback mode and a table of color blends.
+ */
 struct CROMSwoosh_t {
     f32 initialLifetime;
     f32 minimumLifetime;

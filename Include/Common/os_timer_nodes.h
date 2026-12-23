@@ -8,6 +8,9 @@ typedef struct OsTimerNode OsTimerNode;
 struct TimerInterruptNode;
 
 struct OsTimerNode;
+/**
+ * @behavior Holds one libultra timer queue node with next and previous links, interval, remaining value and the message queue and message to post.
+ */
 struct OsTimerNode {
     s32 next;
     s32 prev;
@@ -22,6 +25,9 @@ extern void __osTimerServicesInit(void);
 
 
 struct ThreadNode;
+/**
+ * @behavior Holds one libultra thread queue node with next link, priority, owning queue, thread list link and thread state.
+ */
 struct ThreadNode {
     struct ThreadNode *next;
     s32 priority;

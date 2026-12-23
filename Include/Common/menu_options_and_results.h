@@ -11,6 +11,9 @@ typedef struct PlayerStatisticsCountView PlayerStatisticsCountView;
 
 
 struct PlayerStatisticsCountView;
+/**
+ * @behavior Player statistics record exposing the total deaths and total kills counters.
+ */
 struct PlayerStatisticsCountView {
     char pad0[2];
     s16 totalDeaths;
@@ -25,6 +28,9 @@ typedef struct CompactOptionsCommitContext CompactOptionsCommitContext;
 
 
 struct OptionsCommitContext;
+/**
+ * @behavior Widgets and state read when the options menu commits, including the gamma slider and the blood mode, two player screen and resolution lists.
+ */
 struct OptionsCommitContext {
     void *menu;
     void *title;
@@ -46,6 +52,9 @@ struct OptionsCommitContext {
 struct MenuFrontendUpdatePlayModeMenu;
 
 struct StateFrontendUpdatePlayModeMenu;
+/**
+ * @behavior State of the play mode menu, holding its parent menu, option list widget, opening flag, input delay and target value.
+ */
 struct StateFrontendUpdatePlayModeMenu {
     struct MenuFrontendUpdatePlayModeMenu *menu;
     char pad4[0x8 - 0x4];
@@ -58,6 +67,9 @@ struct StateFrontendUpdatePlayModeMenu {
 
 
 struct TabOptionsCommitContext;
+/**
+ * @behavior Widgets read when the options tab commits, exposing the gamma slider and the blood mode and resolution lists.
+ */
 struct TabOptionsCommitContext {
     char pad0[0x50];
     void * gammaSlider;
@@ -69,6 +81,9 @@ struct TabOptionsCommitContext;
 typedef struct TabOptionsCommitContext TabOptionsCommitContext;
 
 struct MessageScreen;
+/**
+ * @behavior Message screen state with its shown flag, current and next mode, two window pointers and a timer.
+ */
 struct MessageScreen {
     char pad0[0x1C];
     s32 shown;
@@ -85,6 +100,9 @@ struct MessageScreen {
 
 
 struct CompactOptionsCommitContext;
+/**
+ * @behavior Compact set of widgets read when options commit, with the gamma slider, blood mode list, resolution list and a flag word.
+ */
 struct CompactOptionsCommitContext { void *gammaSlider; void *bloodModeList; void *resolutionList; union { s32 flagWord; s32 state; }; };
 
 

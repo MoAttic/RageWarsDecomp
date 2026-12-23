@@ -7,6 +7,9 @@ extern float g_transitionAlphaUnsignedConversionBase;
 
 
 struct ColorEntry;
+/**
+ * @behavior Holds a float value paired with a red, green and blue byte color.
+ */
 struct ColorEntry {
     f32 value;
     u8 red;
@@ -45,9 +48,9 @@ extern float g_nearestRouteFrameAbsentIndex;
 
 
 
-/* Clip section 1 has a stride/count header and 0x38-byte pose records.
- * Position is used to select the nearest frame; the remaining pose data is
- * consumed by the animation routines reached through Scene_GetPlatformRoutePoint. */
+/**
+ * @behavior Holds one 0x38-byte pose record of animation clip section 1, whose position selects the nearest frame and whose remaining pose data feeds the animation routines.
+ */
 typedef struct AnimationPoseFrame {
     CVector3 position;
     u8 poseData[0x38 - sizeof(CVector3)];

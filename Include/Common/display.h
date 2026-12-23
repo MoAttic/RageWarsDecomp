@@ -6,9 +6,10 @@
 #include <platform_sdk.h>
 #include <Pr/sched.h>
 struct Frame;
-/* One frame of the three-frame display ring, 0x140 bytes: its RSP task (and a second one when dual), the message
-   the scheduler sends back when the frame is done, its color image and its display lists. */
 typedef struct Frame Frame;
+/**
+ * @behavior Represents one 0x140-byte frame of the three-frame display ring, with its RSP tasks, completion message, color image and display lists.
+ */
 struct Frame {
     char pad0[0x14];
     CVector3 direction; /* 0x014: SetN64_SetFrameDirection */
@@ -26,8 +27,10 @@ struct Frame {
     struct Frame *next; /* 0x130 */
     char pad134[0xC];
 };
-/* The frame ring at the start of the game session g_gameSession. */
 typedef struct Display Display;
+/**
+ * @behavior Holds the ring of three display frames at the start of the game session, plus a pointer to the current frame.
+ */
 struct Display {
     Frame frames[3];
     struct Frame *current; /* 0x3C0 */

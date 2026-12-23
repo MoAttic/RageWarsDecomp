@@ -14,6 +14,9 @@ typedef struct Obj Obj;
 
 
 struct TurretSetupState;
+/**
+ * @behavior Views a turret during setup and exposes its state byte, threshold, speed, rate, range and the table and event pointers.
+ */
 struct TurretSetupState {
     char pad0[0x2C];
     void *table;
@@ -65,6 +68,9 @@ typedef struct TurretPlayerRelation TurretPlayerRelation;
 
 struct Hook;
 struct Obj;
+/**
+ * @behavior Views a game object and exposes its hook pointer, count and timer.
+ */
 struct Obj {
     char pad0[0x30];
     struct Hook *hook;
@@ -77,6 +83,9 @@ struct Obj {
 struct TurretRiderTargetView;
 
 struct TurretPlayerRelation;
+/**
+ * @behavior Views a turret's link to a player and exposes the linked relation, the info record and an active flag.
+ */
 struct TurretPlayerRelation {
     char pad[0x1D8];
     struct TurretPlayerRelation *linked;
@@ -88,6 +97,9 @@ struct TurretPlayerRelation {
 
 
 struct Segment;
+/**
+ * @behavior Views a turret segment and exposes its rise, radius, angle and length.
+ */
 struct Segment {
     char pad0[0x5C];
     f32 rise;
@@ -97,6 +109,9 @@ struct Segment {
 };
 
 struct Result;
+/**
+ * @behavior Holds a turret target search result with the target player and its distance.
+ */
 struct Result {
     char pad0[4];
     struct SharedPlayer *target;
@@ -105,6 +120,9 @@ struct Result {
 };
 
 struct CTurretIntelligence_t;
+/**
+ * @behavior Holds turret intelligence settings: gun and rotation nodes, turn rate, sight radius, fire angle and target motion types.
+ */
 struct CTurretIntelligence_t {
     char pad0[0x3C];
     s32 m_GunNode; /* 0x3C: rotation event selector */
@@ -120,6 +138,9 @@ struct CTurretIntelligence_t {
     u8 m_TargetNotVisibleMotionType;
 };
 
+/**
+ * @behavior Holds a navigation track record with a prefix, flags and an embedded turret intelligence segment.
+ */
 struct NavigationTrack {
     u8 prefix[4];
     u32 flags; /* 0x4 */
@@ -133,6 +154,9 @@ extern float k_turretStateTimeout;
 extern f32 g_turretAimSine;
 
 struct TurretAimOwnerView;
+/**
+ * @behavior Views the owner of a turret aim and exposes its definition pointer, heading, target heading and pitch.
+ */
 struct TurretAimOwnerView {
     char pad0[0x18];
     char * definition;
@@ -160,11 +184,19 @@ extern void Libsn_InstallDebuggerExceptionHooks(void);
 extern int Libgultra_TrwGetSr(void);
 extern void Libgultra_TrwSetSr(int sampleRate);
 
+/**
+ * @behavior Overlays a navigation actor as a shared player, a level actor or an owner record.
+ */
 typedef union NavActor { SharedPlayer player; LevelActor actor; struct Owner owner; } NavActor;
+/**
+ * @behavior Holds a navigation vector as a three component vector plus a fourth float.
+ */
 typedef struct NavVec { CVector3 v; f32 fourth; } NavVec;
 
 
-/* Shared object layout established by rotation consumers. */
+/**
+ * @behavior Views the shared object layout that rotation code uses and exposes its X, Y and Z angles at offset 0x130.
+ */
 struct RotationObject {
     u8 padding000[0x130];
     f32 angleX; /* 0x130 */
@@ -173,7 +205,9 @@ struct RotationObject {
 };
 
 
-/* Shared object layout established by weapon-events consumers. */
+/**
+ * @behavior Views the shared object layout that weapon event code uses and exposes its event enabled flag at offset 0xCB.
+ */
 struct WeaponEventSource {
     u8 padding000[0xCB];
     char eventEnabled; /* 0xCB */

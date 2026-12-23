@@ -3,13 +3,15 @@
 #include "types.h"
 
 struct MemoryStreamBuffer;
-/* Memory stream buffer, byte cursor, size, open state, and ready flag. */
 
 
 struct MemoryStreamBuffer;
 typedef struct MemoryStreamBuffer MemoryStreamBuffer;
 
 
+/**
+ * @behavior In-memory stream buffer with a data pointer, byte cursor, size, open state and ready flag.
+ */
 struct MemoryStreamBuffer {
     u8 *data;
     s32 cursor;

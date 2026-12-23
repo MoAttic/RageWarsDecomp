@@ -14,6 +14,9 @@ typedef struct NodeMenuCreateOverlayNode NodeMenuCreateOverlayNode;
 extern s32 SmpOverlay_DispatchSlotEvent(void *actor, s32 event, s32 itemId, s32 value, s32 context);
 
 struct RecordSmpButtonEnsureButtonWrapper;
+/**
+ * @behavior Record of a button widget being ensured, holding its resource, kind, width and surrounding word fields.
+ */
 struct RecordSmpButtonEnsureButtonWrapper {
     s32 words_00[3];
     s16 resource;
@@ -34,6 +37,9 @@ typedef struct sm_dlmultiuser_t sm_dlmultiuser;
 
 struct NodeMenuCreateOverlayNode;
 struct MenuOverlayOwnerView;
+/**
+ * @behavior Overlay node created for a menu, holding its tag, kind, alpha, flags, owner view and a value.
+ */
 struct NodeMenuCreateOverlayNode {
     s32 words_00[3];
     s16 tag;
@@ -48,6 +54,9 @@ struct NodeMenuCreateOverlayNode {
     s32 reservedWord;
 };
 
+/**
+ * @behavior Owner of a menu overlay exposing its root overlay node and its current overlay node.
+ */
 struct MenuOverlayOwnerView {
     s32 words_00[2];
     struct NodeMenuCreateOverlayNode *root;
@@ -56,6 +65,9 @@ struct MenuOverlayOwnerView {
 };
 
 struct MenuCountedSlotValueArrayView;
+/**
+ * @behavior Menu object exposing a slot count at offset 0x48 and the array of slot values that follows at offset 0x5C.
+ */
 struct MenuCountedSlotValueArrayView {
     char pad0[0x48];
     s32 count;
@@ -64,6 +76,9 @@ struct MenuCountedSlotValueArrayView {
 };
 
 struct MenuOverlayTargetView;
+/**
+ * @behavior Menu overlay object exposing its flags at offset 0x12 and its target pointer at offset 0x38.
+ */
 struct MenuOverlayTargetView {
     char pad[0x12];
     u16 flags;
@@ -76,6 +91,9 @@ struct MenuOverlayTargetView;
 extern void SmpButton_WrapButtonWidget(s32 widgetId);
 
 struct MenuSlotValueArrayView;
+/**
+ * @behavior Menu object exposing the array of slot values that starts at offset 0x5C.
+ */
 struct MenuSlotValueArrayView {
     char pad[0x5C];
     s32 values[1];
@@ -87,6 +105,9 @@ struct NodeMenuShowSlotById;
 typedef struct NodeMenuShowSlotById NodeMenuShowSlotById;
 
 struct Child;
+/**
+ * @behavior Child menu object exposing its flags at offset 0x12 and its target pointer at offset 0x34.
+ */
 struct Child {
     char pad[0x12];
     u16 flags;
@@ -101,12 +122,18 @@ struct MenuOverlayOwnerView;
 typedef struct MenuOverlayOwnerView MenuOverlayOwnerView;
 
 struct MenuObjectSlotArrayView;
+/**
+ * @behavior Menu object exposing the array of widget entries that starts at offset 0x4C.
+ */
 struct MenuObjectSlotArrayView {
     char pad[0x4C];
     struct MenuWidget *entries[1];
 };
 
 struct MenuListTargetView;
+/**
+ * @behavior Menu list object exposing its flags at offset 0x12 and its target pointer at offset 0x2C.
+ */
 struct MenuListTargetView {
     char pad[0x12];
     u16 flags;
@@ -115,12 +142,18 @@ struct MenuListTargetView {
 };
 
 struct NodeMenuShowSlotById;
+/**
+ * @behavior Overlay slot node identified by a 16-bit id, looked up when a slot is shown by id.
+ */
 struct NodeMenuShowSlotById {
     s32 words_00[3];
     s16 id;
 };
 
 struct sm_dlmultiuser_t;
+/**
+ * @behavior Multi user overlay context with a root pointer, user count, up to four shown slot nodes and their lock flags.
+ */
 struct sm_dlmultiuser_t {
     s32 words_00[17];
     void *root;
@@ -132,12 +165,18 @@ struct sm_dlmultiuser_t {
 
 struct sm_dlmultiuser_t;
 struct MenuMultiUserOwnerView;
+/**
+ * @behavior Owner of a multi user overlay exposing the multi user context pointer at offset 0x8.
+ */
 struct MenuMultiUserOwnerView {
     s32 words_00[2];
     struct sm_dlmultiuser_t *context;
 };
 
 struct RecordSmpButtonWrapButtonWidget;
+/**
+ * @behavior Record of a button widget being wrapped, holding its resource, kind, width and surrounding word fields.
+ */
 struct RecordSmpButtonWrapButtonWidget {
     s32 words_00[3];
     s16 resource;
@@ -160,6 +199,9 @@ typedef struct RecordSmpButtonWrapButtonWidget RecordSmpButtonWrapButtonWidget;
 extern void SmpOverlay_RegisterOverlayClass(void);
 
 struct Mixer;
+/**
+ * @behavior Audio mixer menu object with four handler widgets and a muted flag for each of them.
+ */
 struct Mixer {
     char pad[0x4C];
     struct MenuWidget *handlers[4];
@@ -174,6 +216,9 @@ typedef struct RecordSmpButtonEnsureButtonWrapper RecordSmpButtonEnsureButtonWra
 struct Key;
 struct MenuKeyListView;
 struct SmpButtonOwnerView;
+/**
+ * @behavior Menu object holding a list of key entries with an owner pointer, current index and entry count.
+ */
 struct MenuKeyListView {
     char pad0[0x44];
     struct SmpButtonOwnerView *owner;
@@ -183,6 +228,9 @@ struct MenuKeyListView {
 };
 
 struct MenuTextTargetView;
+/**
+ * @behavior Menu text object exposing its flags at offset 0x12 and its target pointer at offset 0x30.
+ */
 struct MenuTextTargetView {
     char pad[0x12];
     u16 flags;

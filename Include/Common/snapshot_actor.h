@@ -7,6 +7,9 @@
 struct Snapshot;
 struct SampledEffectCurveState;
 struct SnapshotActorView;
+/**
+ * @behavior Partial view of an actor captured in a snapshot with position, id, yaw and an embedded state block.
+ */
 struct SnapshotActorView {
     char pad0[8];
     Triple position;
@@ -22,6 +25,9 @@ struct ActorList;
 struct SnapshotActorView;
 
 struct Snapshot;
+/**
+ * @behavior Controller actor snapshot with active flag, mode, countdown, saved actor id and eight saved blocks, positions, values and handles.
+ */
 struct Snapshot {
     s32 active;
     s32 mode;
@@ -34,6 +40,9 @@ struct Snapshot {
 };
 
 struct SampledCurve;
+/**
+ * @behavior Sampled curve with a type code, sixteen byte samples and a total length.
+ */
 struct SampledCurve {
     int type;
     unsigned char samples[16];
@@ -43,6 +52,9 @@ struct SampledCurve {
 struct SampledCurve;
 
 struct SampledEffectCurveState;
+/**
+ * @behavior Playback state for an effect curve with the curve pointer, elapsed time and current value.
+ */
 struct SampledEffectCurveState {
     struct SampledCurve *curve;
     float time;

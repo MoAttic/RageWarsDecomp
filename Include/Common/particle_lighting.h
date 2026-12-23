@@ -4,6 +4,9 @@
 
 struct Shared_ParticleLighting;
 typedef struct Shared_ParticleLighting Shared_ParticleLighting;
+/**
+ * @behavior Holds particle lighting with ambient and diffuse colors, a copy of each, and a signed light direction.
+ */
 struct Shared_ParticleLighting {
     u8 ambient[3], reserved3;
     u8 ambientCopy[3], reserved7;

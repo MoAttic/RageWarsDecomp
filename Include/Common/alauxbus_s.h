@@ -12,6 +12,9 @@ struct ALLoadFilter;
 typedef struct ALLoadFilter ALLoadFilter;
 
 struct ALParam_s1C;
+/**
+ * @behavior Audio parameter update node of 0x1C bytes. Holds the next link, delta time, update type and up to four data words.
+ */
 struct ALParam_s1C {
     struct ALParam_s1C *next;
     s32 delta;
@@ -30,11 +33,17 @@ struct ALParam_s1C;
 typedef struct ALParam_s1C ALParam_s1C;
 
 struct ALLoadFilter;
+/**
+ * @behavior Audio filter that loads sample data. Occupies 0x48 bytes whose fields are not accessed by name.
+ */
 struct ALLoadFilter {
     char pad[0x48];
 };
 
 struct ALFilter_sC;
+/**
+ * @behavior Base audio filter node of 0xC bytes. Holds the upstream source filter, command handler and parameter setter.
+ */
 struct ALFilter_sC {
     struct ALFilter_sC *source;
     ALCmdHandler handler;
@@ -45,6 +54,9 @@ struct ALFilter_sC;
 typedef struct ALFilter_sC ALFilter_sC;
 
 struct ALSynth4C;
+/**
+ * @behavior Audio synthesizer driver state. Holds the free, allocated and lame voice lists, sample counters, DMA and heap pointers, bus pointers and the output rate.
+ */
 struct ALSynth4C {
     struct ALPlayer_s14 *head;
     ListLink pFreeList;
@@ -70,6 +82,9 @@ struct ALEnvMixer4C;
 
 
 struct ALAuxBus_s;
+/**
+ * @behavior Auxiliary audio bus. Holds its filter, the count and capacity of source filters, the source array and the effect storage.
+ */
 struct ALAuxBus_s {
     ALFilter_s14 filter;
     s32 sourceCount;
@@ -79,6 +94,9 @@ struct ALAuxBus_s {
 };
 
 struct ALResampler;
+/**
+ * @behavior Audio resampler filter. Occupies 0x34 bytes whose fields are not accessed by name.
+ */
 struct ALResampler {
     char pad[0x34];
 };
@@ -89,6 +107,9 @@ struct ALSave;
 typedef struct ALSave ALSave;
 
 struct ALMainBus_s;
+/**
+ * @behavior Main audio bus. Holds its filter, the count and capacity of source filters and the source array.
+ */
 struct ALMainBus_s {
     ALFilter_s14 filter;
     s32 sourceCount;
@@ -121,6 +142,9 @@ typedef struct AudioStopVoiceUpdate AudioStopVoiceUpdate;
 
 
 struct AudioStopVoiceUpdate;
+/**
+ * @behavior Parameter update that stops a voice. Holds the next link, the delta time and the update type.
+ */
 struct AudioStopVoiceUpdate {
     s32 next;
     char pad0[0x4 - 0x0 - sizeof(s32)];
@@ -132,6 +156,9 @@ struct AudioStopVoiceUpdate {
 
 
 struct ALSave;
+/**
+ * @behavior Audio save filter that writes mixed output to memory. Holds its filter, the DRAM output address and a first run flag.
+ */
 struct ALSave {
     ALFilter_s14 filter;
     s32 dramout;

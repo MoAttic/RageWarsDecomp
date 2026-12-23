@@ -39,12 +39,18 @@ extern float g_lightVolumeUnitIntensity;
 
 
 union RegionVertexReference;
+/**
+ * @behavior Reference to a region vertex that is read either as a plain pointer or as a pointer to a model tree node.
+ */
 union RegionVertexReference {
     void * pointer;
     u16 * modelTreeNode;
 };
 
 struct RegionTriangleVertexView;
+/**
+ * @behavior Region triangle exposing three vertex pointers and the three branch references that belong to those vertices.
+ */
 struct RegionTriangleVertexView {
     char pad0[0x4];
     char * firstVertex;
@@ -81,7 +87,9 @@ extern void Region_ExpandPointBounds(f32 *bounds, s32 pointCount, CVector3 *poin
 extern void Region_MarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 nodeId);
 
 
-/* Shared object layout established by model-tree consumers. */
+/**
+ * @behavior Node of a model tree with a model id, flags and three child branch pointers, shared by all model tree consumers.
+ */
 struct ModelTreeNode {
     u16 modelId; /* 0x00 */
     u16 flags; /* 0x02 */

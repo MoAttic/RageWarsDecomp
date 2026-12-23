@@ -11,6 +11,9 @@
 
 struct ActorMotionHooks;
 union TriggeredPathActorPositionWords;
+/**
+ * @behavior Reads the same position word of a triggered path actor either as a leading byte or as a float coordinate.
+ */
 union TriggeredPathActorPositionWords {
     u8 firstByte;
     f32 coordinate;
@@ -71,6 +74,9 @@ typedef struct MovingPlatformActorView MovingPlatformActorView;
 
 
 union WaypointFlags;
+/**
+ * @behavior Reads the flag value of a path waypoint either as a halfword or as a full word.
+ */
 union WaypointFlags {
     u16 half;
     s32 word;
@@ -98,6 +104,9 @@ typedef struct MovingPlatformMotionStateView MovingPlatformMotionStateView;
 
 
 struct CPlatformIntelligence;
+/**
+ * @behavior Holds the settings of a moving platform with its motion modes, rise, radius, angle, yaw, bob, trigger delay and duration.
+ */
 struct CPlatformIntelligence {
     char pad0[4];
     u16 moving;
@@ -136,6 +145,9 @@ typedef struct PathMotionInterpolationState PathMotionInterpolationState;
 
 struct TriggeredMotionSoundOption;
 
+/**
+ * @behavior Defines how an actor moves, with its event masks, sound settings, size, heading, speed and open and close thresholds.
+ */
 typedef struct ActorMotionDefinition {
     s32 flags; /* 0x0 */
     u16 radial; /* 0x4 */
@@ -162,12 +174,21 @@ typedef struct ActorMotionDefinition {
     u8 pad54[0x18];
     f32 eventThreshold; /* 0x6C */
 } ActorMotionDefinition;
+/**
+ * @behavior Wraps an actor motion definition behind a resource kind word so the definition can be loaded as a resource.
+ */
 typedef struct ActorMotionResource {
     s32 kind; /* 0x0 */
     u8 pad4[0x10];
     ActorMotionDefinition motion; /* 0x14 */
 } ActorMotionResource;
+/**
+ * @behavior Holds the per step callback and flag word that an actor motion state uses to run custom motion code.
+ */
 typedef struct ActorMotionHooks { void *reserved[2]; void (*onStep)(void *, void *); u8 padC[0x10]; s32 flags; } ActorMotionHooks;
+/**
+ * @behavior Tracks the runtime motion of an actor with its mode, action, timer, position, target, route, update callbacks, yaw, pitch and progress.
+ */
 typedef struct ActorMotionState {
     s32 flags; /* 0x0 */
     u8 pad4[0x28];

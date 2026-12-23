@@ -2,7 +2,9 @@
 #define COMMON_PACKEDMESHMATERIAL_H
 #include "types.h"
 #include "Common/sharedplayer.h"
-/* Section zero of packed and expanded mesh resources. */
+/**
+ * @behavior Holds section zero of packed and expanded mesh resources: texture id, flags, render mode, colors and texture size.
+ */
 typedef struct CROMSection {
     s32 textureId;
     s32 flags;
@@ -14,6 +16,9 @@ typedef struct CROMSection {
     u16 width;
     u16 height;
 } CROMSection;
+/**
+ * @behavior Holds one mesh material with its flags, render mode, texture pointer, primary and secondary colors and texture size.
+ */
 typedef struct MeshMaterial {
     s32 flags;
     s16 renderMode;

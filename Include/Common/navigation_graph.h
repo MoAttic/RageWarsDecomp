@@ -8,10 +8,15 @@ struct NavigationPoint;
 struct Player;
 struct NavigationPlatform;
 
+/**
+ * @behavior Holds a navigation record table with a runtime stride, a record count and the record bytes.
+ */
 typedef struct NavigationBuffer { s32 stride; s32 count; u8 data[1]; } NavigationBuffer;
 
-/* The ROM attribute word holds flags in its high half and the object id in its low half. Guest memory keeps the word
-   numeric, so a little-endian host finds the low half (object id) at the first halfword address. */
+/**
+ * @behavior Holds a navigation node position and its ROM attribute word, which has flags in the high half and the object id in the low half.
+ * A little-endian host finds the object id at the first halfword address.
+ */
 typedef struct NavigationPoint {
     CVector3 position;
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
@@ -23,8 +28,14 @@ typedef struct NavigationPoint {
 #endif
 } NavigationPoint;
 
+/**
+ * @behavior Holds a portal link between two navigation nodes with a kind byte.
+ */
 typedef struct NavigationPortal { u16 first, second; u8 kind; } NavigationPortal;
 
+/**
+ * @behavior Holds one open list entry of the route search with its cost, estimate and total, parent link, owning object and platform.
+ */
 typedef struct NavigationSearchNode {
     s32 key; /* 0x0 */
     f32 value; /* 0x4 */
@@ -46,6 +57,9 @@ typedef struct NavigationSearchNode {
     CVector3 endpoint; /* 0x44 */
 } NavigationSearchNode;
 
+/**
+ * @behavior Holds the loaded navigation data: node and link buffers, the search node list and a goal list of 64 entries.
+ */
 typedef struct CNavData_t {
     struct NavigationBuffer * points; /* 0x0 */
     s32 m_nNavNodes; /* 0x4 */

@@ -6,8 +6,10 @@ struct ActorDefinitionHeader;
 /* The world record opens with a pool of 32 effect slots of 0x1E0 bytes each (Effect_InitEffectPool). */
 #define EFFECT_SLOTS 32
 #define EFFECT_STRIDE 0x1E0
-/* One separately allocated 0x1E0-byte bounded effect with its free/live links. */
 typedef struct EffectSlot EffectSlot;
+/**
+ * @behavior Holds one 0x1E0-byte effect with its model, position, rotation, animation, collision bounds, visibility flags, lifetime and free or live list links.
+ */
 struct EffectSlot {
     s8 active;
     char pad1[3];
@@ -48,6 +50,9 @@ struct EffectSlot {
     struct EffectSlot *prev;
     struct EffectSlot *next;
 };
+/**
+ * @behavior Holds the fixed array of 32 effect slots together with the free list pointer and the head and tail of the live list.
+ */
 struct EffectSlotPool {
     struct EffectSlot slots[EFFECT_SLOTS];
     struct EffectSlot *free;

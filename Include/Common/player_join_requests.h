@@ -19,6 +19,9 @@ extern void Join_SeatJoinRequests(void);
 extern s32 Join_ScoreJoinRequestEntries(void);
 
 struct PlayerJoinRequestEntry;
+/**
+ * @behavior Holds one pending join request with its id, variant words and a short name string.
+ */
 struct PlayerJoinRequestEntry {
     s32 id;
     s32 variant;
@@ -33,6 +36,9 @@ extern struct PlayerJoinRequestEntry g_joinRequestEntries[3];
 
 
 
+/**
+ * @behavior Holds the join request draw screen with its three root nodes, the selected row, a timer and a row count.
+ */
 typedef struct RequestDrawScreen {
     char pad0[8];
     void *roots[3];
@@ -40,10 +46,16 @@ typedef struct RequestDrawScreen {
     s32 timer;
     s32 count;
 } RequestDrawScreen;
+/**
+ * @behavior Pairs two model indices that the join request draw code looks up together.
+ */
 typedef struct RequestDrawPair { s32 first, second; } RequestDrawPair;
 extern s32 Join_FindJoinModelIndex(s32, s32);
 extern struct RequestDrawPair g_joinRequestDrawPairs[];
 
+/**
+ * @behavior Holds the course options screen with its course tree handle, mode, three option rows, selected row, timer and step.
+ */
 struct CourseOptionsScreen {
     void *handle;        /* +0x00 the course-tree handle this screen was built for */
     s32 mode;            /* +0x04 what SmpOverlay_CreateOverlayNode_Slot reports for that handle */

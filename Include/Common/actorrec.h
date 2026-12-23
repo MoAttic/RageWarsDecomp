@@ -12,6 +12,9 @@ typedef struct ActorRec ActorRec;
 extern const float g_pointCentroidUnitScale;
 
 struct ObjNavComputeScaledPointCentroid;
+/**
+ * @behavior Scratch view for the scaled point centroid computation. Holds up to ten input points, their count and the resulting centroid.
+ */
 struct ObjNavComputeScaledPointCentroid {
     char pad0[0x38];
     s32 count;
@@ -25,6 +28,9 @@ struct ObjNavComputeScaledPointCentroid {
 extern float g_ballisticInverseDistanceScale;
 
 struct NavigationStage;
+/**
+ * @behavior One leg of a navigation route. Stores the source node, destination node and the distance between them.
+ */
 struct NavigationStage {
     s32 to;
     s32 from;
@@ -35,6 +41,9 @@ struct NavigationStage;
 typedef struct NavigationStage NavigationStage;
 
 struct SelectionNavAppendDirectionalRouteStage;
+/**
+ * @behavior Working state for appending a directional route stage. Holds candidate ids and objects, up to ten stages with directions, and the result vector.
+ */
 struct SelectionNavAppendDirectionalRouteStage {
     char pad0[0xC];
     s32 node;
@@ -53,7 +62,9 @@ struct SelectionNavAppendDirectionalRouteStage {
 };
 
 
-/* The trajectory mode belongs to the full instance, beyond its 20-byte header. */
+/**
+ * @behavior Full ballistic instance. Extends the 20 byte instance header with the trajectory mode stored at 0x62E.
+ */
 typedef struct BallisticInstance {
     InstanceHdr header;
     u8 pad014[0x62E - 0x14];
@@ -61,6 +72,9 @@ typedef struct BallisticInstance {
 } BallisticInstance;
 
 struct ActorRec;
+/**
+ * @behavior Ballistic aiming record of an actor. Holds the instance pointer, pitch history, destination, trajectory flags and the pitch search bounds.
+ */
 struct ActorRec {
     struct BallisticInstance *instance;
     u8 pad004[0x248 - 4];
@@ -99,6 +113,9 @@ extern float g_teamMarkerSeekRandomRange;
 extern float g_ballisticArcSampleRate;
 
 struct ObjNavFindSpecialLinkedCandidate;
+/**
+ * @behavior Working state for finding a special linked navigation candidate. Holds four node ids, a hit count, the chosen node and a pending count.
+ */
 struct ObjNavFindSpecialLinkedCandidate {
     char pad0[0x14];
     int nodes[4];
@@ -123,14 +140,19 @@ struct WeightSource;
 typedef struct WeightSource WeightSource;
 
 
-/* Resource sections returned by SetN64_GetPackSection, selectors 1 and 2. */
 #include "Common/ballisticparams.h"
 #include "Common/resident_event_handler.h"
+/**
+ * @behavior Ballistic resource section returned by SetN64_GetPackSection for selector 1. Holds a tag, a count and the array of resource keys.
+ */
 typedef struct BallisticResourceKeys {
     s32 tag;
     s32 count;
     u32 keys[1];
 } BallisticResourceKeys;
+/**
+ * @behavior Ballistic resource section returned by SetN64_GetPackSection for selector 2. Holds a tag, a count and the array of particle descriptors.
+ */
 typedef struct BallisticResourceRecords {
     s32 tag;
     s32 count;

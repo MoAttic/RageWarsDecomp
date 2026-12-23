@@ -6,6 +6,9 @@ struct TrackTransformKey;
 typedef struct TrackTransformKey TrackTransformKey;
 
 struct TrackTransformKey;
+/**
+ * @behavior Transform keyframe of a track exposing the key time at offset 0x1C.
+ */
 struct TrackTransformKey {
     char pad0[0x1C];
     f32 time;
@@ -16,6 +19,9 @@ struct PositionKey;
 typedef struct PositionKey PositionKey;
 
 struct PositionKey;
+/**
+ * @behavior Position keyframe with x, y and z coordinates, a padding float and a key time.
+ */
 struct PositionKey {
     f32 x;
     f32 y;
@@ -28,6 +34,9 @@ struct TrackResourceEntry;
 typedef struct TrackResourceEntry TrackResourceEntry;
 
 struct TrackResourceEntry;
+/**
+ * @behavior Track resource entry with ids, flags, a scale, an aspect ratio and two setting words copied into the track context.
+ */
 struct TrackResourceEntry {
     s32 id0;
     s32 id4;

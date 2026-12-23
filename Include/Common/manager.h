@@ -23,6 +23,9 @@ typedef struct GeometryVariantByteView GeometryVariantByteView;
 
 
 struct CMemEntry;
+/**
+ * @behavior Cache entry for a managed resource, recording its size, reference count, last use, owner, key and load callback.
+ */
 struct CMemEntry {
     s32 resource;
     s32 size;
@@ -38,6 +41,9 @@ struct CMemEntry {
 
 struct CachedResource;
 struct ResourceLoadRequest;
+/**
+ * @behavior Cached resource node holding the data pointer, data size, use count, flags, stamp and owning load request.
+ */
 struct CachedResource {
     void *data;
     s32 dataSize;
@@ -47,6 +53,9 @@ struct CachedResource {
     struct ResourceLoadRequest *owner;
 };
 
+/**
+ * @behavior Queued request to load a resource, with its node, optional companion resource, key, priority, owner bank and reply queue.
+ */
 struct ResourceLoadRequest {
     struct CachedResource *node;
     struct CachedResource *extra; /* 0x04: optional companion resource */
@@ -62,6 +71,9 @@ struct ResourceLoadRequest {
 
 struct ResourceHashEntry;
 struct ResourceLoadRequest;
+/**
+ * @behavior Chained hash table entry mapping a resource key to its load request.
+ */
 struct ResourceHashEntry {
     s32 key;
     struct ResourceLoadRequest *value;
@@ -85,6 +97,9 @@ struct GeometryVariantByteView;
 struct Manager;
 
 struct NodeCacheRunResourceCompletionWorker;
+/**
+ * @behavior Cache node view read when a resource load completes, exposing the data pointer, count and flags.
+ */
 struct NodeCacheRunResourceCompletionWorker {
     void *data;
     s32 pad4;
@@ -94,6 +109,9 @@ struct NodeCacheRunResourceCompletionWorker {
 
 struct NodeCacheRunResourceCompletionWorker;
 struct RequestCacheRunResourceCompletionWorker;
+/**
+ * @behavior Load request view read when a resource load completes, exposing the cache node pointer and request flags.
+ */
 struct RequestCacheRunResourceCompletionWorker {
     struct NodeCacheRunResourceCompletionWorker *node;
     s32 pad4[3];

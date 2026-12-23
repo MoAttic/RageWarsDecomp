@@ -26,6 +26,9 @@ extern float g_actorPartsViewEffectTuning;
 
 
 struct ActorAnimationResetState;
+/**
+ * @behavior Views an actor and exposes its flags, animation time and the pending and changed animation bytes that a reset clears.
+ */
 struct ActorAnimationResetState {
     unsigned char padding_0[256];
     s32 flags;
@@ -38,6 +41,9 @@ struct ActorAnimationResetState {
 extern int g_actorRootMotionSampleCount;
 
 struct SineTable;
+/**
+ * @behavior Holds a sine lookup table with an entry count and 120 sampled values.
+ */
 struct SineTable {
     f32 count;
     f32 value[120];
@@ -49,6 +55,9 @@ extern float g_actorRootMotionBlendCoefficients;
 
 
 struct Box70;
+/**
+ * @behavior Holds the eight corner points of a bounding box followed by a mask word, 0x70 bytes in total.
+ */
 struct Box70 {
     CVector3 corners[8];
     char pad60[0xC];
@@ -56,6 +65,9 @@ struct Box70 {
 };
 
 struct ActorModelResourceView;
+/**
+ * @behavior Views an actor's model resources and exposes its position, current and previous model, definition, flags, collision resource and type id.
+ */
 struct ActorModelResourceView {
     char pad0[0x8];
     CVector3 position0;
@@ -74,6 +86,9 @@ struct ActorModelResourceView {
 };
 
 struct ActorPoseBufferState;
+/**
+ * @behavior Views an actor and exposes its current and previous pose matrix buffers, two cleared words and its flags.
+ */
 struct ActorPoseBufferState {
     unsigned char padding_0[180];
     s32 poseMatrices;
@@ -85,6 +100,9 @@ struct ActorPoseBufferState {
 };
 
 struct ActorModelLoadState;
+/**
+ * @behavior Views an actor while its model loads and exposes the model header pointer, a four float rotation and the flags.
+ */
 struct ActorModelLoadState {
     char pad[0x14];
     struct PackedMaterialHalfwordView *modelHeader;
@@ -95,6 +113,9 @@ struct ActorModelLoadState {
 };
 
 struct Lookup;
+/**
+ * @behavior Holds the draw model and draw shadow switches of an actor lookup entry together with its resource pointer.
+ */
 struct Lookup {
     s32 drawModel;
     s32 drawShadow;
@@ -105,6 +126,9 @@ struct Lookup {
 
 
 struct BoneBoundsActorView;
+/**
+ * @behavior Views an actor for bone bounds and exposes its team, current and previous pose matrices, flags and bone mask.
+ */
 struct BoneBoundsActorView {
     unsigned char padding_0[1];
     s8 team;
@@ -129,6 +153,9 @@ struct Box70;
 typedef struct Box70 Box70;
 
 struct BlendPartBlockView;
+/**
+ * @behavior Holds one blend part block as six raw words.
+ */
 struct BlendPartBlockView {
     u32 words[6];
 };
@@ -155,6 +182,9 @@ extern float g_actorBlendedViewEffectScale;
 
 
 struct TypeEntry;
+/**
+ * @behavior Pairs a data pointer with the callback that is invoked for that actor type entry.
+ */
 struct TypeEntry {
     void *data;
     void (*callback)(void *, void *);
@@ -174,6 +204,9 @@ typedef struct BlendPartBlockView BlendPartBlockView;
 
 struct ActorModelCallbackView;
 struct CollisionInfo;
+/**
+ * @behavior Views an actor and exposes the model collision callback stored at offset 644.
+ */
 struct ActorModelCallbackView {
     unsigned char padding_0[644];
     void (*callback)(void *, void *, struct CollisionInfo *);
@@ -182,6 +215,9 @@ struct ActorModelCallbackView {
 
 
 struct ActorLightingBlockView;
+/**
+ * @behavior Views an actor and exposes its two lighting blocks at offset 0x140.
+ */
 struct ActorLightingBlockView {
     char pad[0x140];
     Block24 blocks[2];
@@ -203,6 +239,9 @@ typedef struct ActorCollisionResourceView ActorCollisionResourceView;
 
 
 struct RootMotionActorView;
+/**
+ * @behavior Views an actor for root motion and exposes its team, position, previous pose matrices, type, flags and bone mask.
+ */
 struct RootMotionActorView {
     unsigned char padding_0[1];
     s8 team;
@@ -224,6 +263,9 @@ typedef struct ActorModelCallbackView ActorModelCallbackView;
 
 struct CollisionInfo;
 struct ActorCollisionResourceView;
+/**
+ * @behavior Views an actor and exposes its collision info pointer at offset 0xC.
+ */
 struct ActorCollisionResourceView {
     char pad0[0xC];
     struct CollisionInfo * collisionInfo;
@@ -234,6 +276,9 @@ struct ActorModelResourceView;
 typedef struct ActorModelResourceView ActorModelResourceView;
 
 struct ActorCollisionDataView;
+/**
+ * @behavior Views actor collision data and exposes its collision parameter value at offset 0x8.
+ */
 struct ActorCollisionDataView {
     char pad0[0x8];
     FloatOrWord collisionParams;
@@ -242,6 +287,9 @@ struct ActorCollisionDataView {
 
 
 struct TintedPlayerRenderActor;
+/**
+ * @behavior Views a player actor drawn with a tint and exposes its render variant, positions, rotation, pose matrices and four blend part blocks.
+ */
 struct TintedPlayerRenderActor {
     char pad0[3];
     s8 renderVariant;
@@ -266,6 +314,9 @@ extern void Graphu64_TransformBoundingBox(f32 m[4][4], struct ModelBoundingBox *
 extern void Gobjinst_AdvanceActorRootMotion(void *);
 extern void Scene_UpdateMovementTriggers(struct Shared_World *, struct LevelActor *, CVector3 *, CVector3 *);
 extern u8 s_actorModelAllocationTag[];
+/**
+ * @behavior Views an actor and exposes its position, scale, heading, matrix, bounding box, current and previous animation tracks, blend values and update callback.
+ */
 typedef struct Actor36 {
     u8 pad0[8];
     CVector3 position;
@@ -306,7 +357,9 @@ typedef struct Actor36 {
 } Actor36;
 
 
-/* Options passed with an actor render submission. */
+/**
+ * @behavior Holds the options passed with an actor render submission: draw model and shadow switches, the view and the blob shadow offset.
+ */
 typedef struct ActorRenderSettings {
     s32 drawModel;
     s32 drawShadow;

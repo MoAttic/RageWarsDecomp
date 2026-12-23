@@ -2,6 +2,9 @@
 #define COMMON_RG_H
 #include "types.h"
 struct MenuOptionLabel;
+/**
+ * @behavior Menu option label that stores a flags word and a pointer to the text shown for the option.
+ */
 struct MenuOptionLabel {
     s8 pad0[8];
     s32 flags;

@@ -16,6 +16,9 @@ struct CallbackStateC;
 
 
 struct ALResampler_s28;
+/**
+ * @behavior Resampler filter of 0x28 bytes. Holds its filter, state pointer, ratio, unity pitch, delta and a first run flag.
+ */
 struct ALResampler_s28 {
     ALFilter_s14 filter;
     void *state;
@@ -29,6 +32,9 @@ struct ALFilter_s14_2;
 typedef struct ALFilter_s14_2 ALFilter_s14_2;
 
 struct ALFilter_s14_2;
+/**
+ * @behavior Base audio filter node of 0x14 bytes. Holds the source filter, command handler, parameter setter, input and output pointers and the filter type.
+ */
 struct ALFilter_s14_2 {
     struct ALFilter_s14_2 *source;
     ALCmdHandler handler;
@@ -39,6 +45,9 @@ struct ALFilter_s14_2 {
 };
 
 struct ALResampler_s;
+/**
+ * @behavior Resampler filter with a control update queue. Holds its filter, state, ratio, unity pitch, delta, first run flag, control list and tail, and motion value.
+ */
 struct ALResampler_s {
     ALFilter_s14_2 filter;
     void *state;
@@ -57,6 +66,9 @@ struct ALResampler_s28;
 typedef struct ALResampler_s28 ALResampler_s28;
 
 struct ALDelay28;
+/**
+ * @behavior One delay line of the effect chain. Holds input and output offsets, feed forward and feedback coefficients, gain, modulation resampler values and the low pass pointer.
+ */
 struct ALDelay28 {
     u32 input;
     u32 output;
@@ -101,6 +113,9 @@ struct CallbackStateC;
 typedef struct CallbackStateC CallbackStateC;
 
 struct ALFx;
+/**
+ * @behavior Effects filter such as reverb. Holds its filter, the delay buffer base and input, the buffer length, the delay array, section count and parameter handle.
+ */
 struct ALFx {
     ALFilter_s14 filter;
     s16 *base;
@@ -113,6 +128,9 @@ struct ALFx {
 
 extern float g_audioResamplerMaximumRatio;
 
+/**
+ * @behavior Untyped base audio filter node. Holds the source filter, command handler, parameter setter, input and output pointers and the filter type.
+ */
 typedef struct ALFilter_u1 {
     struct ALFilter_u1 *source;
     ALCmdHandler handler;

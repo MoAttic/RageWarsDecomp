@@ -6,12 +6,18 @@ struct Callback;
 typedef struct Callback Callback;
 
 
+/**
+ * @behavior Stores the previous and current x, y and z readings of one controller axis group.
+ */
 typedef struct ControllerAxisState {
     s16 oldX, oldY, oldZ;
     s16 x, y, z;
 } ControllerAxisState;
 
 struct Callback;
+/**
+ * @behavior Holds the controller event dispatch state, with a callback pointer, the per device axis table and sixteen groups of four dispatch flags.
+ */
 struct Callback {
     s32 (*callback)(void);
     /* 8029A324: base + 4 + device * 0xC0 + axis * 12. */
@@ -32,6 +38,9 @@ struct StreamBuffer;
 
 
 struct ScreenEventTreeNode;
+/**
+ * @behavior Forms one binary tree node of screen events, with a header word, left and right children, a value, a type, alpha and flags.
+ */
 struct ScreenEventTreeNode {
     s32 headerWord;
     struct ScreenEventTreeNode *left;
@@ -49,8 +58,9 @@ struct ScreenEventTreeNode {
 
 
 
-/* Sequential read/write buffer, allocated by StreamBufferAllocate and freed by
- * StreamBufferFree; read and append cursors are independent. */
+/**
+ * @behavior Holds a sequential read and write byte buffer with a capacity and independent read and append cursors, allocated by StreamBufferAllocate and freed by StreamBufferFree.
+ */
 typedef struct StreamBuffer {
     u8 *data;
     s32 capacity;

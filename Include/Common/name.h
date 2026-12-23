@@ -20,6 +20,9 @@
 struct MenuWidget;
 struct ResourceSmpFlickerCreateFlickerWidget;
 struct Name;
+/**
+ * @behavior Holds one saved name entry with two flag bytes, a 20 byte code string and the display text.
+ */
 struct Name {
     u8 flags[2];
     u8 code[20];
@@ -30,6 +33,9 @@ struct PakDisplayName;
 typedef struct PakDisplayName PakDisplayName;
 
 struct PakDisplayName;
+/**
+ * @behavior Holds a pak profile name as a 60 byte text string followed by its short code bytes.
+ */
 struct PakDisplayName {
     char text[60];
     char code[70 - 0x3C];
@@ -38,13 +44,18 @@ struct PakDisplayName {
 struct Name;
 typedef struct Name Name;
 
-/* One pak note line of the note list: its label, the note name and its size text. */
+/**
+ * @behavior Holds one pak note line of the note list: its label, the note name and its size text.
+ */
 typedef struct PakNoteText {
     char label[40];
     char name[20];
     char size[10];
 } PakNoteText;
 struct PakProfilePanelState;
+/**
+ * @behavior Holds the per player pak profile panel: menu state, four profile records, note and name lists, and name entry cursor.
+ */
 struct PakProfilePanelState {
     s32 state;
     s32 sub;
@@ -97,19 +108,25 @@ struct PakProfilePanelState;
 typedef struct PakProfilePanelState PakProfilePanelState;
 
 struct PakMenuController;
-/* One pak transfer link: a player's record slot picked as a copy source and its state. */
+/**
+ * @behavior Holds one pak transfer link: a player's record slot picked as a copy source and its state.
+ */
 typedef struct PakMenuLink {
     s32 player;
     s32 entry;
     s32 state;
 } PakMenuLink;
-/* The 0x648-byte save packet: four profile records, the chosen profile and a CRC over the records. */
+/**
+ * @behavior Holds the 0x648 byte save packet: four profile records, the chosen profile and a checksum over the records.
+ */
 typedef struct PakSavePacket {
     Profile saved[4];
     s32 savedProfile; /* 0x640 */
     u32 checksum; /* 0x644 */
 } PakSavePacket;
-/* The pak and name-entry menu block (Scene memory) g_pakProfileScreenState points to. */
+/**
+ * @behavior Holds the pak and name-entry menu block in Scene memory that g_pakProfileScreenState points to.
+ */
 struct PakMenuController {
     union {
         s32 windowAddress;
@@ -142,6 +159,9 @@ struct PakMenuController {
 };
 
 struct Char;
+/**
+ * @behavior Holds a single text character followed by one padding byte.
+ */
 struct Char {
     char c;
     char pad;
@@ -151,6 +171,9 @@ struct Char;
 
 
 struct RecordPAKInterfaceReassignLocalProfiles;
+/**
+ * @behavior Views a 400 byte profile record and exposes its owner byte, which the pak interface rewrites when local profiles are reassigned.
+ */
 struct RecordPAKInterfaceReassignLocalProfiles {
     char pad0[0xD];
     s8 owner;
@@ -164,6 +187,9 @@ extern char *g_pakProfileGameNames[];
 
 struct Shared_Item;
 struct WidgetLabelTextView;
+/**
+ * @behavior Represents one linked list menu item with a label widget, flags and a pointer to the next item.
+ */
 struct Shared_Item {
     char pad0[0x8];
     struct WidgetLabelTextView * label;
@@ -178,6 +204,9 @@ struct Shared_Item {
 
 
 struct MatchSetupGlobals;
+/**
+ * @behavior Holds the match setup globals, exposing an array of eight list screen records that track per slot status.
+ */
 struct MatchSetupGlobals {
     char pad0[0xD0];
     ListScreenRecord status[8];
@@ -200,6 +229,9 @@ struct Blk;
 typedef struct Blk Blk;
 
 struct PakPanelSelectionView;
+/**
+ * @behavior Views a pak panel and exposes its selection state, entry count, phase and timer.
+ */
 struct PakPanelSelectionView {
     char pad0[0x58];
     s32 state;
@@ -218,6 +250,9 @@ struct SmpOverlaySlotsView;
 
 struct ItemFrontendRelabelSlotRows;
 struct WidgetLabelTextView;
+/**
+ * @behavior Views one frontend item slot row and exposes the label widget that is relabeled.
+ */
 struct ItemFrontendRelabelSlotRows {
     char pad[0x8];
     struct WidgetLabelTextView *label;
@@ -227,6 +262,9 @@ struct ItemFrontendRelabelSlotRows {
 
 
 struct Blk;
+/**
+ * @behavior Views the pak note screen block and exposes its panel state, selected note, note scroll offset and name entry phase and timer.
+ */
 struct Blk {
     char p0[4];
     s32 reservedWord4;

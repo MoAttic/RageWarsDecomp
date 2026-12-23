@@ -9,7 +9,9 @@ typedef signed int ( *WidgetEventHandler)(void *, signed int, signed int, signed
 #include "Common/sharedplayer.h"
 #include "Common/resident_event_handler.h"
 
-/* A screen rectangle in pixels: the clip, widget and text-batch bounds. */
+/**
+ * @behavior Screen rectangle in pixels with left, right, top and bottom edges, used for clip, widget and text batch bounds.
+ */
 struct WidgetRect {
     s32 left;
     s32 right;
@@ -17,6 +19,9 @@ struct WidgetRect {
     s32 bottom;
 };
 struct WidgetPointHitView;
+/**
+ * @behavior Partial view of a widget used for point hit tests with next and child links, id, selector and bounding rectangle.
+ */
 struct WidgetPointHitView {
     char pad0[4];
     struct WidgetPointHitView *next;
@@ -37,6 +42,9 @@ struct WidgetTreePositionView;
 typedef struct WidgetTreePositionView WidgetTreePositionView;
 
 struct WidgetTreePositionView;
+/**
+ * @behavior Partial view of a widget tree node with parent, next and child links and a type code.
+ */
 struct WidgetTreePositionView {
     struct WidgetTreePositionView *parent;
     struct WidgetTreePositionView *next;
@@ -53,6 +61,9 @@ typedef struct t_dldc sm_dldc;
 extern int g_widgetTextBatchMode;
 
 struct NodeFrontendReplaceWidgetLinks;
+/**
+ * @behavior Widget link triple holding the parent, next sibling and first child pointers.
+ */
 struct NodeFrontendReplaceWidgetLinks {
     struct NodeFrontendReplaceWidgetLinks *parent;
     struct NodeFrontendReplaceWidgetLinks *nextSibling;
@@ -60,6 +71,9 @@ struct NodeFrontendReplaceWidgetLinks {
 };
 
 
+/**
+ * @behavior Widget node with a next link, a selected resource id, flags and an x and y position.
+ */
 typedef struct WidgetNode {
     struct WidgetNode *next;
     char pad4[0xC - 4];
@@ -77,6 +91,9 @@ struct WidgetReferenceNodeView;
 typedef struct WidgetReferenceNodeView WidgetReferenceNodeView;
 
 struct WidgetFrontendDrawImageWidget;
+/**
+ * @behavior Partial view of an image widget exposing its flags at offset 0x12 and its image handle at 0x2C.
+ */
 struct WidgetFrontendDrawImageWidget {
     char pad0[0x12];
     u16 flags;
@@ -101,6 +118,9 @@ struct NodeFrontendReplaceWidgetLinks;
 typedef struct NodeFrontendReplaceWidgetLinks NodeFrontendReplaceWidgetLinks;
 
 struct WidgetLayout;
+/**
+ * @behavior Widget layout with alpha, flags, position, size, offset, scale and four corner colors.
+ */
 struct WidgetLayout {
     char pad0[0x10];
     u8 alpha;
@@ -117,6 +137,9 @@ struct WidgetLayout {
 struct MenuWidget;
 
 struct Tree;
+/**
+ * @behavior Tree node with parent, next and child links and an id.
+ */
 struct Tree {
     struct Tree *parent;
     struct Tree *next;
@@ -130,6 +153,9 @@ typedef struct Tree Tree;
 
 
 struct WidgetAncestorOffsetView;
+/**
+ * @behavior Partial view of a widget with a link to the next ancestor and its x and y offsets at offset 0x14.
+ */
 struct WidgetAncestorOffsetView {
     struct WidgetAncestorOffsetView *next;
     char pad4[0x14 - 4];
@@ -140,6 +166,9 @@ struct WidgetAncestorOffsetView {
 struct WidgetAncestorOffsetView;
 
 struct t_dldc;
+/**
+ * @behavior Draw context with a position, flags, x and y scale, alpha and a clip region rectangle.
+ */
 struct t_dldc {
     s32 x;
     s32 y;
@@ -155,6 +184,9 @@ struct t_dldc {
 struct Pair14;
 
 struct WidgetFrontendUpdateSliderGeometry;
+/**
+ * @behavior Partial view of a slider part widget exposing its x, y, width and height at offset 0x14.
+ */
 struct WidgetFrontendUpdateSliderGeometry {
     char pad0[0x14];
     s16 x;
@@ -164,6 +196,9 @@ struct WidgetFrontendUpdateSliderGeometry {
 };
 struct Slider;
 struct WidgetFrontendUpdateSliderGeometry;
+/**
+ * @behavior Slider widget with parent id, minimum, maximum, step and value, track bounds, and thumb and fill part widgets.
+ */
 struct Slider {
     char pad0[0xC];
     s16 parentId;
@@ -189,6 +224,9 @@ struct WidgetLayout;
 typedef struct WidgetLayout WidgetLayout;
 
 struct WidgetReferenceNodeView;
+/**
+ * @behavior Partial view of a widget with left and right links, kind, flags and a set of reference pointers at offset 0x2C.
+ */
 struct WidgetReferenceNodeView {
     char pad0[4];
     struct WidgetReferenceNodeView *left;
@@ -222,6 +260,9 @@ struct MenuWidget;
 
 struct BatchRec;
 struct TextSprite;
+/**
+ * @behavior Text batch record with its bounding area, a cursor into the text sprite list and a sprite count.
+ */
 struct BatchRec {
     struct WidgetRect area;
     struct TextSprite *cursor;

@@ -4,6 +4,9 @@
 #include "Common/sharedplayer.h"
 
 struct CMatrix4;
+/**
+ * @behavior Four by four transform matrix stored as right, up and forward vectors with a homogeneous column and a translation row.
+ */
 struct CMatrix4 {
     CVector3 right;
     f32 m03;

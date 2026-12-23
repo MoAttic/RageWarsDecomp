@@ -26,6 +26,9 @@ struct PakCancelActionView;
 typedef struct PakCancelActionView PakCancelActionView;
 
 struct FrontendVideoModeParameters;
+/**
+ * @behavior Holds the parameters of one frontend video mode, namely its width, viewport height, horizontal and vertical offsets and border sizes.
+ */
 struct FrontendVideoModeParameters {
     int width;
     int viewportHeight;
@@ -40,6 +43,9 @@ extern int g_frontendVideoModeCounts[];
 
 
 struct FrontendVideoDimensions;
+/**
+ * @behavior Holds the width and height of a frontend video mode, followed by five further mode words.
+ */
 struct FrontendVideoDimensions {
     int width;
     int height;
@@ -51,6 +57,9 @@ extern int g_geometryTextureFilterOverride;
 struct Shared_PakMenu;
 
 struct FrontendScreenViewport;
+/**
+ * @behavior Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
+ */
 struct FrontendScreenViewport {
     int unused;
     struct FrontendScreenViewport *next;
@@ -62,6 +71,9 @@ struct FrontendScreenViewport {
 };
 
 struct PakCancelActionView;
+/**
+ * @behavior Views the pak menu state read when a pak action is cancelled, exposing the player, the controller index and the dialog list.
+ */
 struct PakCancelActionView {
     char a[28];
     struct Player *player;

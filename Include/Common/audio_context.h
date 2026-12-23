@@ -8,8 +8,13 @@
 struct AudioMetadataRecord;
 struct GameplayCamera;
 typedef struct GameAudioContext GameAudioContext;
-/* One 12-byte entry of a metadata section of the sound bank. */
+/**
+ * @behavior One 12 byte entry of a metadata section of the sound bank.
+ */
 typedef struct AudioMetadataRecord { u8 bytes[12]; } AudioMetadataRecord;
+/**
+ * @behavior Global audio context of the game. Holds the sound bank, player and voice pool, selected sound state, sequence and instrument data, metadata sections and mix settings.
+ */
 struct GameAudioContext {
     char pad0[0x24];
     s32 maximumSoundCount;

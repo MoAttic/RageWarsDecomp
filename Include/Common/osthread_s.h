@@ -8,6 +8,9 @@ typedef struct OSThreadContext OSThreadContext;
 
 
 struct OSThreadContext;
+/**
+ * @behavior Holds the saved CPU register context of a libultra thread, including general registers, hi and lo, status, program counter, cause and FPU control.
+ */
 struct OSThreadContext {
     u64 at;
     u64 returnValues[2]; /* v0, v1 */

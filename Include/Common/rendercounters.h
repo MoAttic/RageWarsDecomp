@@ -1,7 +1,9 @@
 #ifndef COMMON_RENDERCOUNTERS_H
 #define COMMON_RENDERCOUNTERS_H
 #include "types.h"
-/* The session clock and round counters, g_gameSettings.counters. */
+/**
+ * @behavior Holds the session clock, round counters and frag tag and capture the flag state, stored as g_gameSettings.counters.
+ */
 typedef struct CGameStatus_t {
     f32 m_GameTimeFifteenth, m_GameTimeSeconds, m_GameTimeMinutes, m_GameTimeHours; /* +0..+C: SetN64_AdvanceGameClock */
     f32 m_GameOverTimer; /* +0x10: Multi_DecreaseGameOverTimer counts it down by g_frameElapsedTime */

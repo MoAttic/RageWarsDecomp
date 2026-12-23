@@ -9,6 +9,9 @@
 
 struct ControllerInitStatusBytes;
 struct __OSInodeCache;
+/**
+ * @behavior Caches one Controller Pak inode page together with its bank number and a 256 byte block map.
+ */
 struct __OSInodeCache {
     __OSInode inode;
     u8 bank;
@@ -16,7 +19,9 @@ struct __OSInodeCache {
 };
 
 typedef struct CPlayerPool_t CPlayerPool;
-/* Player_ResetMenuPool_GameSession clears0x44 and initializes lists+C,+20. */
+/**
+ * @behavior Holds the player pool with its player array, a free list, an active list and the save location and team triangle state. Player_ResetMenuPool_GameSession clears the first 0x44 bytes and initializes both lists.
+ */
 struct CPlayerPool_t {
     void *m_pmePlayers;
     char *m_Players;
@@ -33,6 +38,9 @@ struct PlayerPoolModeStateView;
 
 
 struct __OSPackId;
+/**
+ * @behavior Stores the Controller Pak identification block with its serial numbers, device id, bank count, version and checksum pair.
+ */
 struct __OSPackId {
     u32 repaired;
     u32 random;
@@ -83,6 +91,9 @@ struct __OSPackId;
 typedef struct __OSPackId __OSPackId;
 
 struct PlayerSettingsRecordView;
+/**
+ * @behavior Overlays a player settings record to expose its slot, team and computer controlled flag.
+ */
 struct PlayerSettingsRecordView {
     char pad0[0x7F];
     signed char slot;

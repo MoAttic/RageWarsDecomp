@@ -5,7 +5,9 @@
 #include "Ui/Quag/N64_Eng.h"
 
 struct PrimitiveRenderSwitches;
-/* Five cached flag groups written together by Combine_ConfigurePrimitiveRenderFlags. */
+/**
+ * @behavior Caches the five primitive render switches for texturing, combine, translucency, coverage blend and depth buffer, written together by Combine_ConfigurePrimitiveRenderFlags.
+ */
 struct PrimitiveRenderSwitches {
     s32 texturingEnabled;
     s32 combineEnabled;

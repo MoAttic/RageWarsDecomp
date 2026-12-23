@@ -7,6 +7,9 @@ typedef struct ItemOvlSceneDispatchSelectedEntityKinds ItemOvlSceneDispatchSelec
 
 
 struct ItemOvlSceneDispatchSelectedEntityKinds;
+/**
+ * @behavior Partial view of a selected scene entity that exposes its kind byte.
+ */
 struct ItemOvlSceneDispatchSelectedEntityKinds {
     char pad0[0x11];
     u8 kind;

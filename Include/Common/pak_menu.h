@@ -5,13 +5,17 @@ struct PakMenuSlot;
 struct Player;
 #include "Common/runtime_declarations.h"
 #include "Common/sharedplayer.h"
-/* Controller Pak menu items are 0x28-byte records. */
+/**
+ * @behavior Holds one 0x28 byte Controller Pak menu item record with its flags word.
+ */
 struct PakNotesMenuItem {
     char pad0[8];
     u32 flags;
     char padC[0x1C];
 };
-/* Shared menu passed to note enumeration and note selection callbacks. */
+/**
+ * @behavior Holds the shared menu passed to note enumeration and note selection callbacks, with its state, items, dialog data, player and owner slot.
+ */
 typedef struct Shared_PakMenu {
     s16 state;
     char pad02[0xA];

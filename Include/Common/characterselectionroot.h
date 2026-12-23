@@ -3,6 +3,9 @@
 #include "Common/vector.h"
 
 #include "types.h"
+/**
+ * @behavior Holds the id of one cell on the character selection screen, padded to a word.
+ */
 struct CharacterScreenCell {
     u16 id;
     u16 pad;
@@ -13,6 +16,9 @@ typedef struct CharacterScreenCell CharacterScreenCell;
 
 
 struct CharacterSelectionRoot;
+/**
+ * @behavior Holds the root state of the character selection menu, with its screen pointer, the active panel, the current choice and the phase.
+ */
 struct CharacterSelectionRoot {
     void *screen;
     s32 panel;
@@ -24,6 +30,9 @@ struct CharacterSelectionRoot {
 extern void Menu_RefreshCharacterUnlocks(void);
 
 struct PanelRecord;
+/**
+ * @behavior Views one 0x4C8-byte menu panel record, exposing its mode and its target flag.
+ */
 struct PanelRecord {
     char pad[0x14];
     s32 mode;
@@ -37,6 +46,9 @@ struct RosterSlot;
 typedef struct RosterSlot RosterSlot;
 
 struct CharacterVariantSelectionEntry;
+/**
+ * @behavior Views one 0x4C8-byte character variant selection entry, exposing its target and active fields.
+ */
 struct CharacterVariantSelectionEntry {
     char pad[0x10];
     int target;
@@ -65,6 +77,9 @@ typedef struct CharacterData_t s_CharacterData;
 
 
 struct CharacterData_t;
+/**
+ * @behavior Holds the preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
+ */
 struct CharacterData_t {
     s32 id;
     s32 value; /* +0x4: second word of the slot, Key_GetCharacterPreviewModel */
@@ -100,6 +115,9 @@ struct CharacterScreenCell;
 
 
 struct RosterSlot;
+/**
+ * @behavior Views one match roster slot, exposing whether it is active, its player, kind and variant, and whether a bot fills it.
+ */
 struct RosterSlot {
     char pad00[0x78];
     unsigned char active;
@@ -117,6 +135,9 @@ struct RosterSlot {
 struct MatchMenuApplySlotValueGfx;
 
 struct StateMenuCancelCharacterConfirmation;
+/**
+ * @behavior Views the menu state used while the cancel character confirmation prompt is open, exposing its confirmation state word.
+ */
 struct StateMenuCancelCharacterConfirmation {
     s32 a;
     s32 reservedWordSecond;

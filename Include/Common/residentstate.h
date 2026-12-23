@@ -5,6 +5,9 @@
 #include "Common/runtime_declarations.h"
 struct ResidentState;
 struct ResidentState;
+/**
+ * @behavior Tracks the resident texture preview selection with its entry count, current index, frame and changed flag.
+ */
 struct ResidentState {
     s32 count;
     s32 index;

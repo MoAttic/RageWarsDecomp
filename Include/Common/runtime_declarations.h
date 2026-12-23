@@ -1657,7 +1657,9 @@ extern const char g_gameObjectAnimIndexText[];
 extern void *g_pickupNavigationGoalList;
 
 
-/** The big endian option value is followed by its saturated HUD sprite mode. */
+/**
+ * @behavior Packed game option value readable as a big endian halfword or as two bytes, followed by its saturated HUD sprite mode.
+ */
 typedef struct PackedGameOptions {
     union {
         u16 value;
@@ -3109,6 +3111,9 @@ struct ToggleRowTextView;
 
 
 struct ALDelayAudioSetEffectParameter;
+/**
+ * @behavior Delay effect state of the audio library that holds input and output offsets, feedforward and feedback coefficients, gain and resampler values.
+ */
 struct ALDelayAudioSetEffectParameter {
     u32 input;
     u32 output;
@@ -3123,6 +3128,9 @@ struct ALDelayAudioSetEffectParameter {
     void *rs;
 };
 struct ALEnvMixer_s;
+/**
+ * @behavior Envelope mixer filter of the audio library that holds pan, volume, dry and wet amounts and left and right volume ramps.
+ */
 struct ALEnvMixer_s {
     ALFilter_s14_2 filter;
     void *state;
@@ -3153,6 +3161,9 @@ struct EffectFilterState;
 struct Opaque_ALSeq_s;
 typedef struct Opaque_ALSeq_s Opaque_ALSeq;
 struct ALSeqPlayer88;
+/**
+ * @behavior Sequence player of the audio library that holds the target sequence, bank, tempo, playback state, channel mask, volume and event queue.
+ */
 struct ALSeqPlayer88 {
     char node[20];
     void *drvr;
@@ -3181,6 +3192,9 @@ struct ALSeqPlayer88 {
     s32 loopCount;
 };
 struct ALSoundStatehandleEvent;
+/**
+ * @behavior Per-sound state of the sound player that holds the voice, sound, priority, pitch, state, volume, pan and effects mix.
+ */
 struct ALSoundStatehandleEvent {
     ALVoice voice;
     ALSound *sound;
@@ -3192,6 +3206,9 @@ struct ALSoundStatehandleEvent {
     u8 fxMix;
 };
 union ALSndpEventhandleEvent;
+/**
+ * @behavior Sound player event message that is read as a generic event or as a typed event carrying a sound state and an optional value.
+ */
 union ALSndpEventhandleEvent {
     ALEvent msg;
     struct {
@@ -3224,6 +3241,9 @@ struct AiController;
 struct LevelActor;
 
 struct Angles;
+/**
+ * @behavior Turning state that stores a heading, a pitch, a target angle and the number of steps left to reach it.
+ */
 struct Angles {
     u16 heading;
     u16 pitch;
@@ -3231,6 +3251,9 @@ struct Angles {
     s16 steps;
 };
 struct VoicePitchAngles;
+/**
+ * @behavior Voice pitch turning state that stores a heading, a pitch, a target angle, the steps left and a start delay.
+ */
 struct VoicePitchAngles {
     u16 heading;
     u16 pitch;
@@ -3241,6 +3264,9 @@ struct VoicePitchAngles {
 };
 struct Animator;
 struct Attachment;
+/**
+ * @behavior Attachment record that stores a type, a position offset and the resource manager parameters of the attached item.
+ */
 struct Attachment {
     char pad0[2];
     u16 type;
@@ -3252,6 +3278,9 @@ struct Attachment {
 struct SceneFrameItemBank;
 struct SceneFrameItemReference;
 struct Binding;
+/**
+ * @behavior Menu binding that holds a value type and the storage accessor function of the bound setting.
+ */
 struct Binding {
     int pad0;
     int type;
@@ -3262,6 +3291,9 @@ struct Bytes12;
 struct ActorAnimationEventTable;
 struct Triple;
 struct ActorDamageHookView;
+/**
+ * @behavior Partial actor view that exposes the damage callback at offset 0x110.
+ */
 struct ActorDamageHookView {
     char pad0[0x110];
     void (*callback)(void);
@@ -3271,6 +3303,9 @@ struct CameraEventsSpawnAttachedEffect;
 struct GameAudioContext;
 
 struct VoicePitchChannelContext;
+/**
+ * @behavior Audio context view for voice pitch updates that exposes the channel array, sixteen slot ids and the current frame.
+ */
 struct VoicePitchChannelContext {
     char pad0[0x84];
     char channels[0xDC - 0x84];
@@ -3279,6 +3314,9 @@ struct VoicePitchChannelContext {
     s32 frame;
 };
 struct SoundDescriptor;
+/**
+ * @behavior Description of one sound that holds its group, sample, priority, mode, flags, pitch preset and a yaw, X and Y position.
+ */
 struct SoundDescriptor {
     s16 group; /* 0x00: sound description group */
     s16 sample; /* 0x02 */
@@ -3295,6 +3333,9 @@ struct SoundDescriptor {
     s16 y; /* 0x14 */
 };
 struct Source110;
+/**
+ * @behavior Actor state source view that exposes velocity, flags, limit, current and previous state, counter and the state change markers.
+ */
 struct Source110 {
     char pad0[0x1C];
     CVector3 velocity;
@@ -3314,6 +3355,9 @@ struct Source110 {
 struct Dest;
 struct Source110;
 struct StateEntry;
+/**
+ * @behavior Runtime state of a spawned actor that holds health, level, state machine fields, positions, timers, callbacks and fire controls.
+ */
 struct Dest {
     u32 flags;
     s32 health; /* 0x04 */
@@ -3383,6 +3427,9 @@ struct Dest {
     u8 reserved154[0x1C];
 };
 typedef void *( *StateCallback)(struct Source110 *, struct Dest *);
+/**
+ * @behavior Entry of an actor state table that holds the state id, enter and update callbacks, a scale, a threshold and flags.
+ */
 struct StateEntry {
     s32 id;
     RomCallbackWord enter;
@@ -3394,6 +3441,9 @@ struct StateEntry {
     u32 flags;
 };
 struct Digits;
+/**
+ * @behavior Linked table of actor StateEntry records that points at the next table in the chain.
+ */
 struct ActorStateTable {
     struct ActorStateTable *next;
     u8 pad4[0x1C];
@@ -3406,6 +3456,9 @@ struct EffectBlock;
 #include "Common/ccollisioninfo2_t.h"
 struct Shared_Particle;
 struct EffectTarget;
+/**
+ * @behavior Target of an effect that holds the actor pointer, a position, a matrix index and the victim team.
+ */
 struct EffectTarget {
     void *actor; /* kind 0: placed prop; kind 1: animated actor */
     char pad4[4];
@@ -3416,6 +3469,9 @@ struct EffectTarget {
     char pad7F[0x89];
 };
 struct EffectEventsSpawnAttachedEffect;
+/**
+ * @behavior Partial actor view used when spawning an attached effect that exposes scale, target, offset and a child link.
+ */
 struct EffectEventsSpawnAttachedEffect {
     char pad0[0x6C];
     f32 scale;
@@ -3428,6 +3484,9 @@ struct EffectEventsSpawnAttachedEffect {
 };
 struct Ent;
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
+/**
+ * @behavior Node of the queued scene trigger list that holds a link to the next node and a trigger handle.
+ */
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers {
     char pad0[4];
     struct EntryOvlSceneDispatchAndRecycleQueuedTriggers *next;
@@ -3438,6 +3497,9 @@ struct FrontendArchiveHandleView;
 
 #include "Menu/frame_sequence.h"
 struct ParticleEffectRelocationSlot;
+/**
+ * @behavior Slot of the particle effect relocation table that holds the item pointer to relocate.
+ */
 struct ParticleEffectRelocationSlot {
     s32 item;
     char pad4[0x34];
@@ -3446,12 +3508,18 @@ struct ParticleEffectRelocationFrame;
 
 
 struct GameLocalizationState;
+/**
+ * @behavior Partial game settings view that exposes the language byte at offset 0x581.
+ */
 struct GameLocalizationState {
     u8 reserved[0x581];
     u8 language;
 };
 struct GlobalsMenuSetOptionsSceneSelection;
 struct GameplayCamera;
+/**
+ * @behavior Scene selection view that holds the gameplay camera used for particle matrices and the view width and height.
+ */
 struct GlobalsMenuSetOptionsSceneSelection {
     struct GameplayCamera *camera; /* the camera particle matrices are built for once per frame */
     char pad4[0x88];
@@ -3459,6 +3527,9 @@ struct GlobalsMenuSetOptionsSceneSelection {
     float height;
 };
 struct Piece;
+/**
+ * @behavior Model piece record that holds a tag and the relocated offsets from 0x18 to 0x38.
+ */
 struct Piece {
     char pad0[0x14];
     s32 tag;
@@ -3476,6 +3547,9 @@ struct PieceGroup;
 struct PakMenuSlot;
 struct EffectEventsSpawnAttachedEffect;
 struct HudCue;
+/**
+ * @behavior HUD sound cue state that holds a handle, an ambient id, two cue ids and a state word.
+ */
 struct HudCue {
     s32 handle;
     s32 ambient;
@@ -3486,6 +3560,9 @@ struct HudCue {
     s32 state;
 };
 struct Init;
+/**
+ * @behavior Placement record that holds an id, a position, a radius, a kind, an index, flags, a model id and an angle.
+ */
 struct Init {
     s32 id;
     CVector3 position;
@@ -3500,12 +3577,18 @@ struct Init {
 struct Binding;
 struct MenuBindingItemView;
 struct TrackOpacityKey;
+/**
+ * @behavior Keyframe of a track opacity curve that holds an opacity value and its time.
+ */
 struct TrackOpacityKey {
     char pad0[0xC];
     f32 value;
     f32 time;
 };
 struct ListScreenItem;
+/**
+ * @behavior Partial list screen widget view that exposes its alpha, X position and width.
+ */
 struct ListScreenItem {
     char pad0[0x10];
     u8 alpha;
@@ -3515,10 +3598,16 @@ struct ListScreenItem {
     s16 width;
 };
 struct ListScreenModel;
+/**
+ * @behavior Opaque 192-byte model slot of the list screen.
+ */
 struct ListScreenModel {
     char data[192];
 };
 struct ListScreenScreen;
+/**
+ * @behavior State of the list screen that holds five model slots, left and right item lists, a countdown, a category and the current selection.
+ */
 struct ListScreenScreen {
     s32 window;
     char pad4[0x8 - 0x4];
@@ -3553,6 +3642,9 @@ struct ListScreenScreen {
 };
 struct PlayerCountSettingsSlotView;
 struct MatchRewardsRecord;
+/**
+ * @behavior Profile reward record that holds the play counts and unlock flags of 36 entries and two running totals.
+ */
 struct MatchRewardsRecord {
     char pad0[0x26];
     u8 plays[36];
@@ -3563,6 +3655,9 @@ struct MatchRewardsRecord {
     char pad78[0x190 - 0x78];
 };
 struct Variable;
+/**
+ * @behavior Typed menu variable that holds a value type, a minimum, a maximum, a step and the accessor function.
+ */
 struct Variable {
     int reservedWord;
     unsigned int valueType;
@@ -3575,12 +3670,21 @@ struct Variable {
 struct TypedMenuVariableView;
 struct Variable;
 union ModelPreviewScreen;
+/**
+ * @behavior Row of the model preview that holds a model id, a state, a fade value, hold ticks and an image id.
+ */
 typedef struct ModelPreviewRow { s32 model; s32 state; s32 fade; s32 holdTicks; s32 image; } ModelPreviewRow;
+/**
+ * @behavior Model preview screen state that is read either as the cursor, window and stat text fields or as the model workspace at offset 0xC8.
+ */
 union ModelPreviewScreen {
     struct { char pad0[0x1C]; s32 cursor; void *window; struct MenuWidget *item24; char killsText[10], scoreText[10], ratioText[10], otherText[10]; char nameText[64]; s32 started, player, badge; ModelPreviewRow rows[10]; char padAfter[0x188 - 0x9C - 10 * sizeof(ModelPreviewRow)]; s32 selected; char resultText[0x1C0 - 0x18C]; s32 ready; char pad1C4[0x1C8 - 0x1C4]; };
     struct { char padC8[0xC8]; char modelWorkspace; };
 };
 struct Motion;
+/**
+ * @behavior Partial actor motion view that exposes the heading and two rate values.
+ */
 struct Motion {
     char pad0[0x14];
     f32 heading;
@@ -3589,6 +3693,9 @@ struct Motion {
     f32 rate2;
 };
 struct VoicePitchMotion;
+/**
+ * @behavior Partial actor motion view for voice pitch updates that exposes the heading and a pitch factor.
+ */
 struct VoicePitchMotion {
     char pad0[0x14];
     f32 heading;
@@ -3596,6 +3703,9 @@ struct VoicePitchMotion {
     f32 factor;
 };
 struct CacheEvictionNode;
+/**
+ * @behavior Node of the cache eviction list that holds a start and end address, flags, the last use tick and a next link.
+ */
 struct CacheEvictionNode {
     u32 start;
     u32 end;
@@ -3606,6 +3716,9 @@ struct CacheEvictionNode {
     struct CacheEvictionNode *next;
 };
 struct PickupGoalAvailabilityNode;
+/**
+ * @behavior Pickup goal node that holds an id and a kind byte used to test availability.
+ */
 struct PickupGoalAvailabilityNode {
     u16 id;
     u8 pad2[2];
@@ -3615,12 +3728,18 @@ struct PickupGoalAvailabilityNode {
 struct CompactOptionsPageView;
 struct ObjectItemsDrawActorWithRedMenuEffect;
 struct OptionsOpenItem;
+/**
+ * @behavior Partial options menu item view that exposes its color halfword at offset 0x1A.
+ */
 struct OptionsOpenItem {
     char pad0[0x1A];
     s16 color;
 };
 struct OptionsOpenItem;
 struct OptionsOpenScreen;
+/**
+ * @behavior State of the options open screen that holds the title, list, window, four buttons, cursor item, mode and open and full flags.
+ */
 struct OptionsOpenScreen {
     void *title;
     void *list;
@@ -3637,6 +3756,9 @@ struct OptionsOpenScreen {
 };
 struct Label;
 struct AudioOwnerView;
+/**
+ * @behavior Partial audio owner view that exposes the sound block, twenty sample ids and the listener pointer.
+ */
 struct AudioOwnerView {
     char pad0[0x84];
     char sound[88];
@@ -3650,6 +3772,9 @@ struct PakNotesMenuItem;
 #include "Common/pak_menu.h"
 #include "Common/shared_particleinstance.h"
 struct PakNotesMenu;
+/**
+ * @behavior Controller Pak notes menu view that exposes the note item list and the owning Pak menu slot.
+ */
 struct PakNotesMenu {
     char pad0[0xC];
     struct PakNotesMenuItem *items;
@@ -3657,6 +3782,9 @@ struct PakNotesMenu {
     struct PakMenuSlot *owner;
 };
 struct PakStatusPakSaveMenu;
+/**
+ * @behavior Controller Pak save menu view that exposes the status text, the player and the Pak menu slot.
+ */
 struct PakStatusPakSaveMenu {
     char pad0[0x14];
     char *text;
@@ -3665,12 +3793,18 @@ struct PakStatusPakSaveMenu {
     struct PakMenuSlot *slot;
 };
 struct VoiceVolumeParameters;
+/**
+ * @behavior Partial voice parameter block that exposes the pan value at offset 0x18.
+ */
 struct VoiceVolumeParameters {
     char pad0[0x18];
     s16 pan;
     char pad1A[0x1A];
 };
 struct PatrolBot;
+/**
+ * @behavior Patrol view of a bot that exposes the current node, goal, route and position along the route.
+ */
 struct PatrolBot {
     u8 pad0[4];
     s32 node;
@@ -3681,21 +3815,33 @@ struct PatrolBot {
     s32 routePos;
 };
 struct PatrolPlayer;
+/**
+ * @behavior Patrol view of a player that reaches the controlling PatrolBot at offset 0x1454.
+ */
 struct PatrolPlayer {
     u8 pad0[0x1454];
     struct PatrolBot *bot;
 };
 struct PatrolActor;
+/**
+ * @behavior Patrol view of an actor that reaches its PatrolPlayer at offset 0x1D8.
+ */
 struct PatrolActor {
     u8 pad0[0x1D8];
     struct PatrolPlayer *player;
 };
 struct PatrolRouteSet;
+/**
+ * @behavior Patrol route set view that exposes the pointer to the route count at offset 0x7C.
+ */
 struct PatrolRouteSet {
     u8 pad0[0x7C];
     s32 *routeCount;
 };
 struct PickupGoalControllerView;
+/**
+ * @behavior Bot controller view for pickup goals that exposes the search key, selected node, node history, current goal and goal set.
+ */
 struct PickupGoalControllerView {
     u8 pad0[4];
     s32 searchKey;
@@ -3709,6 +3855,9 @@ struct PickupGoalControllerView {
     u32 goalSet;
 };
 struct Plan;
+/**
+ * @behavior Bot plan record that holds the aim target flag, current and approach targets, collision mask, aim yaw and height, route cursor and position.
+ */
 struct Plan {
     s32 p0;
     s32 aimTargetFlag;
@@ -3730,17 +3879,26 @@ struct Plan {
 struct Player1680;
 
 struct PlayerList;
+/**
+ * @behavior List of players that holds a handle array, the player array pointer and the player count.
+ */
 struct PlayerList {
     void **handle;
     struct SharedPlayer *players;
     int count;
 };
 struct PlayerRankInner;
+/**
+ * @behavior Rank display record that exposes the text array pointer at offset 0x10.
+ */
 struct PlayerRankInner {
     char pad[0x10];
     char **text;
 };
 struct PlayerFlashView;
+/**
+ * @behavior Partial player view that exposes the screen flash word at offset 0x544 and the level byte at offset 0x54D.
+ */
 struct PlayerFlashView {
     char pad0[0x544];
     s32 flash;
@@ -3749,6 +3907,9 @@ struct PlayerFlashView {
 };
 struct PlayerFlashView;
 struct SoundPlayerSlot;
+/**
+ * @behavior Slot of the sound player that holds its owner, state, value, timer, amount and flags.
+ */
 struct SoundPlayerSlot {
     char pad0[0x1C];
     void *owner;
@@ -3762,6 +3923,9 @@ struct SoundPlayerSlot {
 };
 struct SoundPlayerSlotPool;
 struct SoundPlayerSlot;
+/**
+ * @behavior Pool of sound player slots that exposes the slot array pointer and the slot count.
+ */
 struct SoundPlayerSlotPool {
     char pad0[0x40];
     struct SoundPlayerSlot *slots;
@@ -3769,6 +3933,9 @@ struct SoundPlayerSlotPool {
 };
 struct AudioSoundPlayerOwnerView;
 struct SlotCC;
+/**
+ * @behavior Voice slot of the audio player that holds its index, state, serial, key, priority, id, mode and active state.
+ */
 struct SlotCC {
     s32 index;
     s32 state;
@@ -3789,32 +3956,50 @@ struct SlotCC {
 };
 struct AudioSelectedHandleView;
 struct RecordD90;
+/**
+ * @behavior Audio voice table that holds a header pointer and seventeen voice slots.
+ */
 struct RecordD90 {
     struct AudioSelectedHandleView *header;
     SlotCC slots[17];
 };
 struct ResourceRequest;
 struct ResultsHeadingName;
+/**
+ * @behavior Name record of the results heading that holds a pointer to the name text.
+ */
 struct ResultsHeadingName {
     char *text;
 };
 struct ResultsHeadingCharacter;
 struct ResultsHeadingName;
+/**
+ * @behavior Character record of the results heading that points at the ResultsHeadingName shown for it.
+ */
 struct ResultsHeadingCharacter {
     struct ResultsHeadingName *name;
     char pad4[0x70 - 4];
 };
 struct ResultsHeadingRecord;
+/**
+ * @behavior Record of the results heading that exposes the array of best times starting at offset 0x94.
+ */
 struct ResultsHeadingRecord {
     char pad0[0x94];
     s32 times[(0x190 - 0x94) / 4];
 };
 struct ResultsHeadingStage;
+/**
+ * @behavior Stage record of the results heading that exposes the time byte at offset 0x24.
+ */
 struct ResultsHeadingStage {
     char pad0[0x24];
     u8 time;
 };
 struct Selection;
+/**
+ * @behavior Partial menu state view that exposes the selected stage, the current selection and the match count.
+ */
 struct Selection {
     u8 pad0[0x1BC];
     s32 stage;
@@ -3889,12 +4074,18 @@ struct TeamInfo;
 struct View;
 struct FragTagProfileFlagView;
 struct Shared_AnimState;
+/**
+ * @behavior Animation state view that exposes the active flag byte at offset 0xB.
+ */
 struct Shared_AnimState {
     char pad0[0xB];
     s8 activeFlag;
     char padC[0x8];
 };
 struct Shared_GlobalFlowState;
+/**
+ * @behavior Global flow state that holds the scene transition and reset words, an active flag and a count.
+ */
 struct Shared_GlobalFlowState {
     char pad0[0x78];
     s32 transition;
@@ -3905,6 +4096,9 @@ struct Shared_GlobalFlowState {
     s32 count;
 };
 struct Shared_GlobalRuntimeState;
+/**
+ * @behavior Global runtime state that exposes the actor list, message context, localization, frozen flag and flow state.
+ */
 struct Shared_GlobalRuntimeState {
     void * actorList;
     char pad4[0x28 - 0x4];
@@ -3917,6 +4111,9 @@ struct Shared_GlobalRuntimeState {
     Shared_GlobalFlowState flow;
 };
 struct Shared_PosePartEntry;
+/**
+ * @behavior Pose part table entry at offset 0x64 that packs the parent index, kind, phase, still and sway fields in one word.
+ */
 struct Shared_PosePartEntry {
     char pad0[0x64];
     union {
@@ -3934,18 +4131,27 @@ struct Shared_PosePartEntry {
     } u;
 };
 struct Shared_PosePartTable;
+/**
+ * @behavior Variable length table of pose parts that stores an entry stride and count followed by the entry data.
+ */
 struct Shared_PosePartTable {
     s32 stride;
     s32 count;
     u8 data[1];
 };
 struct Shared_PoseModel;
+/**
+ * @behavior Pose model view that exposes the model kind and its vertical offset.
+ */
 struct Shared_PoseModel {
     s32 kind;
     char pad4[0x34];
     f32 verticalOffset;
 };
 struct Shared_PosePart;
+/**
+ * @behavior Pose part state that holds the effect part mask, the twist step, four twist joints and the twist axis.
+ */
 struct Shared_PosePart {
     char pad0[0xC];
     s32 effectPartMask;
@@ -3957,6 +4163,9 @@ struct Shared_PosePart {
     char pad24[0x44];
 };
 struct Shared_PoseWorld;
+/**
+ * @behavior Pose world view that exposes the impact twist pending flag and the world scale.
+ */
 struct Shared_PoseWorld {
     char pad0[0x1218];
     s32 impactTwistPending;
@@ -3965,6 +4174,9 @@ struct Shared_PoseWorld {
 };
 struct Shared_PoseActor;
 struct Shared_PoseContext;
+/**
+ * @behavior Actor view used for posing that holds position, model, matrix, bone data, two animation states, pose part, world link and pose callback.
+ */
 struct Shared_PoseActor {
     char pad0[0x1];
     s8 partBitIndex;
@@ -3998,6 +4210,9 @@ struct Shared_PoseActor {
     char pad294[0x4C];
     s32 attachmentEffectsFlag;
 };
+/**
+ * @behavior Context passed to a pose callback that links the current part, actor, matrix, part table, model pack and both animation states.
+ */
 struct Shared_PoseContext {
     struct Shared_PosePartEntry *part;
     s32 index;
@@ -4012,6 +4227,9 @@ struct Shared_PoseContext {
 };
 struct PolytrakScalarSampleMetadata;
 struct SlotDialog;
+/**
+ * @behavior State of a slot dialog that holds its root and main widgets, prompt, elapsed time, state, ready flag and message text.
+ */
 struct SlotDialog {
     s32 root;
     s32 main;
@@ -4026,6 +4244,9 @@ struct SlotDialog {
 struct EffectSpawnSourceView;
 struct Spawn;
 struct StateMenuSetOptionsSceneSelection;
+/**
+ * @behavior Menu state view that exposes four option words starting at offset 0x108.
+ */
 struct StateMenuSetOptionsSceneSelection {
     char pad0[0x108];
     int a;
@@ -4034,6 +4255,9 @@ struct StateMenuSetOptionsSceneSelection {
     int d;
 };
 struct PlayerCountScreenState;
+/**
+ * @behavior State of the player count screen that holds the menu, button, window, delay, target, text and chosen value.
+ */
 struct PlayerCountScreenState {
     s32 menu;
     s32 button;
@@ -4044,6 +4268,9 @@ struct PlayerCountScreenState {
     s32 value;
 };
 struct StyleNextState;
+/**
+ * @behavior Style menu state that holds an item, a label pointer and the label text that follows.
+ */
 struct StyleNextState {
     char a[20];
     s32 item;
@@ -4051,6 +4278,9 @@ struct StyleNextState {
     char text[1];
 };
 struct TargetSelectionObj;
+/**
+ * @behavior Actor view used for target selection that exposes position, flags, owner, slot record, active flag and status.
+ */
 struct TargetSelectionObj {
     char pad0[8];
     CVector3 pos;
@@ -4067,12 +4297,18 @@ struct TargetSelectionObj {
 };
 struct TextBoundsData;
 struct TextBoundsDescriptor;
+/**
+ * @behavior Text descriptor view that exposes the list context key pointer at offset 0x44.
+ */
 struct TextBoundsDescriptor {
     char pad0[0x44];
     s8 * listContextKey;
 };
 struct TextBoundsFont;
 struct CItemInfo_t;
+/**
+ * @behavior Layout info of a text item that holds the entry index, size, X and Y scale and the left, right, top and bottom bounds.
+ */
 struct CItemInfo_t {
     s32 entryIndex;
     s32 width;
@@ -4086,10 +4322,16 @@ struct CItemInfo_t {
 };
 struct TextBoundsBox;
 struct TextBoundsText;
+/**
+ * @behavior Handler table of a text item that exposes the draw callback at offset 0x14.
+ */
 struct TextBoundsHandlers {
     char pad0[0x14];
     void (*draw)(struct TextBoundsText *, CItemInfo *, CItemInfo *, void *);
 };
+/**
+ * @behavior Text item whose value, mode, flags, screen position, string pointer, handlers, spacing and descriptor are used to measure its bounds.
+ */
 struct TextBoundsText {
     s32 value;
     s16 mode;
@@ -4119,6 +4361,9 @@ typedef signed int ( *WidgetCallback)(void *, struct t_dldc);
 struct EntrySmosSetFocusedElement;
 struct Slider;
 struct _Pft;
+/**
+ * @behavior Printf formatting state of the C library that holds the value, string pointer, digit and zero counters, precision, width and flags.
+ */
 struct _Pft {
     union {
         long long ll;
@@ -4138,6 +4383,9 @@ struct _Pft {
     unsigned char qual;
 };
 union du;
+/**
+ * @behavior Overlay that reads a double as its high and low 32-bit words.
+ */
 union du {
     struct {
         unsigned int hi;
@@ -4146,6 +4394,9 @@ union du {
     double d;
 };
 union fu;
+/**
+ * @behavior Overlay that reads a float as its raw 32-bit integer bits.
+ */
 union fu {
     unsigned int i;
     float f;
@@ -4154,6 +4405,9 @@ struct QueuedModelInstance;
 struct ScreenMenuFinishTabOptionsTransition;
 struct LevelActor;
 struct SelectedLevelLabelItem;
+/**
+ * @behavior Label item view that exposes the pointer to the selected level value at offset 0x14.
+ */
 struct SelectedLevelLabelItem {
     u8 pad0[0x14];
     s32 **value;

@@ -5,8 +5,9 @@
 #include "Common/sharedplayer.h"
 struct CCollisionInfo2_t;
 /* Contact positions and interpolation outputs used by the movement solver. */
-/* Contact result beginning at ActorMotion.collisionState; also passed separately
- * by the actor collision resolver to the contact flag helpers. */
+/**
+ * @behavior Contact result that begins at ActorMotion.collisionState, also passed by the collision resolver to the contact flag helpers.
+ */
 typedef struct MotionContactResult {
     s32 state;
     f32 damping;
@@ -14,6 +15,9 @@ typedef struct MotionContactResult {
     s32 material;
     s32 flags;
 } MotionContactResult;
+/**
+ * @behavior Movement solver state of one actor, with its sweep extents, start and end points, velocity, contacts, bounds and interpolated position.
+ */
 typedef struct ActorMotion {
     void *actor; /* 0x00 */
     s32 actorFlags; /* 0x04 */

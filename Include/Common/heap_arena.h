@@ -4,6 +4,9 @@
 #include "Common/manager.h"
 
 struct CacheEvictionEntry;
+/**
+ * @behavior Resource cache entry considered for eviction, holding flags, a usage stamp and the next entry link.
+ */
 struct CacheEvictionEntry {
     char pad0[0xC];
     s32 flags;
@@ -26,6 +29,9 @@ struct CacheHashEntry;
 typedef struct CacheHashEntry CacheHashEntry;
 
 struct HeapArenaBlock;
+/**
+ * @behavior Block header in the heap arena, holding free list links, physical neighbour links, an offset and a size.
+ */
 struct HeapArenaBlock {
     struct HeapArenaBlock *prev;
     struct HeapArenaBlock *next;
@@ -40,6 +46,9 @@ struct HeapArenaBlock;
 typedef struct HeapArenaBlock HeapArenaBlock;
 
 struct HeapArenaBlockList;
+/**
+ * @behavior List header of heap arena blocks holding the head and tail pointers.
+ */
 struct HeapArenaBlockList {
     s32 reservedWord0;
     s32 reservedWord4;
@@ -48,6 +57,9 @@ struct HeapArenaBlockList {
 };
 
 struct CacheHashEntry;
+/**
+ * @behavior Hash chain entry of the resource cache, mapping a key to its resource load request with an index and the next entry link.
+ */
 struct CacheHashEntry {
     u32 key;
     struct ResourceLoadRequest *value;
@@ -63,6 +75,9 @@ typedef struct HeapFreeBlockList HeapFreeBlockList;
 
 
 struct HeapAllocationBlock;
+/**
+ * @behavior Allocation header in the heap, holding free and used list links, the block size, a free flag and the payload that follows.
+ */
 struct HeapAllocationBlock {
     struct HeapAllocationBlock *prevFree;
     struct HeapAllocationBlock *nextFree;

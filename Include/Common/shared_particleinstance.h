@@ -13,6 +13,9 @@ struct ActorDefinitionHeader;
 struct CharacterScreenCell;
 struct FixedPointMatrix;
 struct ParticleKindIdEntry;
+/**
+ * @behavior Motion parameters of a particle effect that encode gravity, speed, bounce energy, friction values, acceleration and speed limit as halfwords.
+ */
 struct EffectMotion {
     u16 gravityHi;
     u16 gravityLo;
@@ -26,6 +29,9 @@ struct EffectMotion {
     u16 speedLimit; /* 0x12: encoded, Menu_ExpandFloatHighWord_RuntimeDeclarations */
 };
 typedef struct EffectMotion EffectMotion;
+/**
+ * @behavior Color settings of a particle effect that hold initial and final primitive and environment RGB values and hue, saturation and value randomization.
+ */
 struct Shared_ParticleColors {
     u8 initialPrim[3];
     u8 initialEnv[3];
@@ -36,6 +42,9 @@ struct Shared_ParticleColors {
     s8 randomizeValue;
 };
 typedef struct Shared_ParticleColors Shared_ParticleColors;
+/**
+ * @behavior Lifetime and emission settings of a particle effect that hold life range, spawn count, fade in and out, trail segments and spread.
+ */
 struct Shared_ParticleFade {
     s16 lifeBase;
     s16 lifeRange;
@@ -52,22 +61,34 @@ struct Shared_ParticleFade {
     s8 modeSelector;
 };
 typedef struct Shared_ParticleFade Shared_ParticleFade;
+/**
+ * @behavior Sine wobble settings of a particle effect that hold random X and Y amplitude, frequency and phase ranges and the fade in frames.
+ */
 struct Shared_ParticleSineWave {
     CharacterScreenCell ranges[6];
     s8 fadeInFrames; /* 0x18: m_nSineWaveFadeIn */
 };
+/**
+ * @behavior Scale settings of a particle effect that hold random X, Y and Z scale ranges plus shadow, near and far scale factors.
+ */
 struct Shared_ParticleScaling {
     CharacterScreenCell ranges[6];
     f32 shadowScale;
     f32 nearScale;
     f32 farScale;
 };
+/**
+ * @behavior Event table of a particle effect with fourteen slots that pair parameters with particle, effect and sound ids.
+ */
 struct Shared_ParticleEvents {
     struct IntPair parameters[14];
     u16 particles[14];
     u16 effects[14];
     u16 sounds[14];
 };
+/**
+ * @behavior ROM descriptor of one particle effect that holds flags, texture, behavior and sound ids and pointers to its events, scaling, motion, colors and fade data.
+ */
 struct Shared_ParticleDesc {
     u32 flags;
     s16 textureId;
@@ -94,6 +115,9 @@ struct Shared_ParticleDesc {
     struct Shared_ParticleFade *fade;
 };
 typedef struct Shared_ParticleDesc Shared_ParticleDesc;
+/**
+ * @behavior Variable length block of particle effect descriptors that is preceded by an entry count.
+ */
 struct EffectBlock {
     s32 reservedWord;
     s32 count;
@@ -103,6 +127,9 @@ typedef struct EffectBlock EffectBlock;
 
 
 struct Shared_ParticleInstance;
+/**
+ * @behavior Base object header of a particle that holds its kind, type, position, region, definition, velocity, motion angles and floor data.
+ */
 struct Shared_ParticleInstance {
     s8 kind; /* +0x0: Particle_InitializeObjectLinks sets particle actor kind 2 */
     char pad1[0x3];
@@ -121,6 +148,9 @@ struct Shared_ParticleInstance {
 
 
 struct ParticleKindIdEntry;
+/**
+ * @behavior Table entry that maps a particle kind to its id.
+ */
 struct ParticleKindIdEntry {
     s16 kind;
     char pad[2];
@@ -141,6 +171,9 @@ struct ParticleKindIdEntry;
 typedef struct ParticleKindIdEntry ParticleKindIdEntry;
 
 struct ParticleKindEntrySets;
+/**
+ * @behavior Pair of three-entry lists of ParticleKindIdEntry pointers that name the first and second particle kind sets.
+ */
 struct ParticleKindEntrySets {
     char pad[0x20];
     struct ParticleKindIdEntry *first[3];
@@ -163,6 +196,9 @@ struct Shared_Particle;
 
 
 struct Shared_ParticleTarget;
+/**
+ * @behavior Partial view of an actor that a particle attaches to, exposing kind, position, draw matrices, bones, flags, health and a hit callback.
+ */
 struct Shared_ParticleTarget {
     u8 kind;
     char reserved1[0x7];
@@ -243,6 +279,9 @@ struct EffectMotion;
 struct Shared_Particle;
 struct Shared_ParticleDesc;
 struct CLoopingSoundData_t;
+/**
+ * @behavior Live particle that holds its instance header, matrices, lighting, descriptor, owner and target links, lifetime, motion, colors and list links.
+ */
 struct Shared_Particle {
     Shared_ParticleInstance inst;
     CVector3 attachmentPosition;
@@ -299,6 +338,9 @@ struct Shared_Particle {
     struct Shared_Particle *groupPrevious;
     struct Shared_Particle *groupNext;
 };
+/**
+ * @behavior Particle system that owns 128 particles together with the free list, the group list and three active lists.
+ */
 struct EffectSystem {
     Shared_Particle particles[128];
     IntrusiveList free;
@@ -357,11 +399,29 @@ typedef struct ParticleKindEntrySets ParticleKindEntrySets;
 
 
 
+/**
+ * @behavior Sound view used by particle steering that holds a handle and an id.
+ */
 typedef struct SteeringSound {u32 header[2];s32 handle,id;} SteeringSound;
+/**
+ * @behavior Owner view used by particle steering that exposes the owning player pointer at offset 0x1D8.
+ */
 typedef struct SteeringOwner {u8 pad0[0x1D8];void *player;} SteeringOwner;
+/**
+ * @behavior Target view used by particle steering that exposes an anchor position and the current position.
+ */
 typedef struct SteeringTarget {u8 pad0[8];CVector3 anchor;u8 pad14[0x23C];CVector3 position;} SteeringTarget;
+/**
+ * @behavior Motion settings view used by particle steering that holds the acceleration and speed halfwords.
+ */
 typedef struct SteeringSettings {u8 pad0[0x10];u16 acceleration,speed;} SteeringSettings;
+/**
+ * @behavior Descriptor view used by particle steering that points at the motion settings at offset 0x30.
+ */
 typedef struct SteeringDescriptor {u8 pad0[0x30];SteeringSettings *motion;} SteeringDescriptor;
+/**
+ * @behavior Particle view used by steering that exposes position, velocity, flags, descriptor, owner, target, time, direction and sound.
+ */
 typedef struct SteeringParticle {u8 pad0[8];CVector3 position;u8 pad14[8];CVector3 velocity;u8 pad28[0x34];u32 flags;u8 pad60[0xB8];SteeringDescriptor *descriptor;u8 pad11C[0x10];SteeringOwner *owner;u8 pad130[4];SteeringTarget *target;u8 pad138[8];f32 time;u8 pad144[0x30];CVector3 direction;u8 pad180[0x39];s8 steeringFlagB9;s8 steeringFlagBA;u8 pad1BB[0x21];SteeringSound *sound;} SteeringParticle;
 extern void *SoundVoicePool_PlaySpatialSound(void *,s32,CVector3 *,void *,s32);
 

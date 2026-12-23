@@ -6,6 +6,9 @@
 
 
 struct PlayerItemInventoryView;
+/**
+ * @behavior Overlays a player record to expose the item availability flags and the two item counters stored at offset 0x644.
+ */
 struct PlayerItemInventoryView {
     char pad[0x644];
     u8 flags[9];
@@ -17,6 +20,9 @@ struct HolderMultiIsPlayerItemAvailable;
 struct PlayerItemInventoryView;
 
 struct Flagged;
+/**
+ * @behavior Overlays an object record to expose the 32 bit flag word at offset 0x58.
+ */
 struct Flagged {
     u8 pad0[0x58];
     u32 flags;
@@ -26,6 +32,9 @@ struct MultiplayerAvailabilityItem;
 
 
 struct ItemDef;
+/**
+ * @behavior Overlays an item definition to expose its type and index halfwords at offset 0x20.
+ */
 struct ItemDef {
     char pad[0x20];
     s16 type;

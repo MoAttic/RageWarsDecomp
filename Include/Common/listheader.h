@@ -13,6 +13,9 @@ struct NavigationPlatform;
 extern struct NavigationPlatform *g_navigationPlatformActors;
 
 struct ListLinkHeader;
+/**
+ * @behavior Header of a doubly linked list of list links, holding the head pointer, the tail pointer and an entry count.
+ */
 struct ListLinkHeader {
     struct ListLink *head;
     struct ListLink *tail;
@@ -23,6 +26,9 @@ struct ListHeader;
 typedef struct ListHeader ListHeader;
 
 struct ListHeader;
+/**
+ * @behavior Untyped list header holding the head pointer, the tail pointer and an entry count.
+ */
 struct ListHeader {
     void *head;
     void *tail;
@@ -36,6 +42,9 @@ typedef struct Lists18 Lists18;
 
 
 struct LinkTriggerMessageView;
+/**
+ * @behavior Partial view of a trigger message exposing the platform index, sequence identifier, message kind and message state.
+ */
 struct LinkTriggerMessageView {
     char pad0[0x4];
     u16 platformIndex;
@@ -56,6 +65,9 @@ struct ListLinkHeader;
 typedef struct ListLinkHeader ListLinkHeader;
 
 struct Lists18;
+/**
+ * @behavior Pair of list headers that separates active entries from inactive entries.
+ */
 struct Lists18 {
     ListLinkHeader active;
     ListLinkHeader inactive;
@@ -64,6 +76,9 @@ struct Lists18 {
 
 
 struct WeightedTable;
+/**
+ * @behavior Weighted choice table of 0x68 bytes holding an entry count and up to 24 weighted choices plus a terminating entry.
+ */
 struct WeightedTable {
     s16 count;
     s16 entries[25][2]; /* 24 choices and the terminating entry */
@@ -85,6 +100,9 @@ typedef struct LinkTriggerMessageView LinkTriggerMessageView;
 
 
 struct Trigger;
+/**
+ * @behavior Trigger record holding a mask, the actor, track argument, action and owner, a flag word with message state, and sound, table and entry bytes.
+ */
 struct Trigger {
     s32 mask;
     u16 actor;

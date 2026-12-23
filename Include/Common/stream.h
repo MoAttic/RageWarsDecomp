@@ -33,6 +33,9 @@ extern float g_motionQuantizedRateFallbackScale;
 struct PackedCurveSegment;
 
 struct Stream;
+/**
+ * @behavior Motion curve decoder state with coefficient bit width, segment bit address, four coefficients and segment sample range and index.
+ */
 struct Stream {
     s32 coefficientBitWidth;
     char pad4[8];

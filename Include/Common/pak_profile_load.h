@@ -34,6 +34,9 @@ struct RenderBufferResources;
 
 
 struct OwnerPakBeginProfileLoad;
+/**
+ * @behavior Views the owner of a profile load and exposes its flags word at offset 0x328.
+ */
 struct OwnerPakBeginProfileLoad {
     char pad0[0x328];
     s32 flags;
@@ -57,6 +60,9 @@ struct DialogPlayerState;
 struct DialogPlayerState;
 
 struct PakRecord;
+/**
+ * @behavior Holds one pak slot record with a present flag and a 104 byte pak status block.
+ */
 struct PakRecord {
     u8 present;
     char pad[7];

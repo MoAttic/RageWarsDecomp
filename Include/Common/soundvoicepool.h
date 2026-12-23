@@ -4,7 +4,9 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
-/* Sound voices move between the available and playing lists. */
+/**
+ * @behavior Pool of sound voices that move between an available list and a playing list, with a state word.
+ */
 typedef struct SoundVoicePool {
     IntrusiveList available;
     IntrusiveList playing;
@@ -26,6 +28,9 @@ extern int g_lastPausedPoolSoundHandle;
 
 
 struct CLoopingSoundData_t;
+/**
+ * @behavior Looping sound node linked to a next entry, with a state and a world position or position pointer for the source.
+ */
 struct CLoopingSoundData_t {
     s32 previous;
     struct CLoopingSoundData_t *next;
@@ -58,6 +63,9 @@ typedef struct Resource Resource;
 
 
 struct BankAudioStartDialogGroup;
+/**
+ * @behavior Partial view of an audio bank exposing the dialog group table and its entry count at offset 0x2B60.
+ */
 struct BankAudioStartDialogGroup {
     char pad0[0x2B60];
     s32 table;
@@ -87,6 +95,9 @@ struct SongHeader;
 typedef struct SongHeader SongHeader;
 
 struct Bank;
+/**
+ * @behavior Partial view of an audio bank exposing its song table pointer at offset 0x2B50.
+ */
 struct Bank {
     char pad0[0x2B50];
     void *songs;
@@ -97,6 +108,9 @@ struct DialogPlaybackPlayer;
 extern int g_lastStartedPoolSoundHandle;
 
 struct Resource;
+/**
+ * @behavior Audio resource entry holding a base volume and the high word of its duration.
+ */
 struct Resource {
     s32 baseVolume;
     u16 durationHighWord;
@@ -106,6 +120,9 @@ struct DialogGroupPlayer;
 typedef struct DialogGroupPlayer DialogGroupPlayer;
 
 struct AudioPlaybackContextView;
+/**
+ * @behavior Partial view of the audio playback context with song table, resource index table, volume percent and music attenuation flag.
+ */
 struct AudioPlaybackContextView {
     char pad[0x2B50];
     s32 songs;
@@ -127,6 +144,9 @@ struct CLoopingSoundData_t;
 typedef struct CLoopingSoundData_t CLoopingSoundData;
 
 struct QueueRec;
+/**
+ * @behavior Sequence queue record with a sequence pointer, a kind byte and head and tail positions.
+ */
 struct QueueRec {
     void *sequence;
     s32 head;
@@ -145,6 +165,9 @@ extern int g_lastResumedPoolSoundHandle;
 struct AudioPlaybackContextView;
 struct IntPair;
 struct Track;
+/**
+ * @behavior Music track state with its sequence and player, playback flags, base and current volume, and fade parameters.
+ */
 struct Track {
     struct AudioPlaybackContextView *context;
     s32 sequenceLoaded;
@@ -181,11 +204,17 @@ typedef struct DialogPlaybackPlayer DialogPlaybackPlayer;
 
 
 
+/**
+ * @behavior Audio heap bounds holding a start pointer, an allocation cursor and a total size.
+ */
 struct AudioHeapD844 {
     u8 *start;
     u8 *cursor;
     u32 size;
 };
+/**
+ * @behavior Partial view of the audio root exposing its heap descriptor at offset 0x1DA8.
+ */
 struct AudioRootD844 {
     char pad0[0x1DA8];
     struct AudioHeapD844 heap;

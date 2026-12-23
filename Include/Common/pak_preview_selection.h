@@ -10,6 +10,9 @@
 
 
 struct TargetPakDisablePreviewSelection;
+/**
+ * @behavior Views a pak preview target and exposes the two selection words at offsets 0xA8 and 0xD0 that disabling the preview clears.
+ */
 struct TargetPakDisablePreviewSelection {
     char pad0[0xA8];
     s32 first;

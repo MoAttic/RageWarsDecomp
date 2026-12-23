@@ -2,6 +2,9 @@
 #define COMMON_LEGACY_COLLISION_ACTOR_H
 #include "types.h"
 typedef struct Shared_CollisionActor Shared_CollisionActor;
+/**
+ * @behavior Actor record used by collision movement, holding type, position, room, vertical velocity, ground height, contact data, angle and status.
+ */
 struct Shared_CollisionActor {
     u8 type; /* +0x0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
     u8 pad1[7]; /* +0x1: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
@@ -34,6 +37,9 @@ typedef struct UnicolCurrentActorRoom UnicolCurrentActorRoom;
 
 
 typedef struct Shared_CollisionProbeState Shared_CollisionProbeState;
+/**
+ * @behavior Collision probe state holding a flag word and six result words filled by the collision sweep.
+ */
 struct Shared_CollisionProbeState {
     u32 flags; /* +0x0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
     s32 w1; /* +0x4: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
@@ -47,6 +53,9 @@ struct Shared_CollisionProbeState {
 
 
 typedef struct Shared_CollisionSurface Shared_CollisionSurface;
+/**
+ * @behavior Collision surface record holding the surface identifier and its flag half word.
+ */
 struct Shared_CollisionSurface {
     u16 id; /* +0x0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
     u16 flags; /* +0x2: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
@@ -55,6 +64,9 @@ struct Shared_CollisionSurface {
 
 
 typedef struct Shared_CollisionMoveFrame Shared_CollisionMoveFrame;
+/**
+ * @behavior Working frame of one collision move, holding the actor, sweep reach, start and target points, hit data, probe words and the resulting position.
+ */
 struct Shared_CollisionMoveFrame {
     void * actor; /* +0x0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
     s32 motionContinuation; /* +0x4: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */

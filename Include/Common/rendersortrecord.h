@@ -2,7 +2,9 @@
 #define COMMON_RENDERSORTRECORD_H
 #include "types.h"
 
-/* Sortable render item, moved as an eight-byte record. */
+/**
+ * @behavior Represents a sortable render item as an eight byte record of an item index and its depth.
+ */
 typedef struct RenderSortRecord {
     s32 index;
     f32 depth;
@@ -12,6 +14,9 @@ typedef struct RenderSortRecord {
 #include "Common/box_contact.h"
 
 struct PlaneContactStorageView;
+/**
+ * @behavior Overlays a plane contact record to expose the cleared words, the invalid contact index and the contact distance.
+ */
 struct PlaneContactStorageView {
     s32 clearedWordFirst;
     char pad0[0x54 - 0x0 - sizeof(s32)];
@@ -43,6 +48,9 @@ typedef struct PlaneContactStorageView PlaneContactStorageView;
 
 
 struct Quad;
+/**
+ * @behavior Describes a four cornered collision surface with its kind, corner positions and surface normal.
+ */
 struct Quad {
     char pad0[0x14];
     s32 kind;
@@ -55,6 +63,9 @@ struct Quad {
 struct IntPair;
 
 struct Plane;
+/**
+ * @behavior Describes a collision plane with a position on the plane and its surface normal.
+ */
 struct Plane {
     char pad[0x18];
     CVector3 pos;

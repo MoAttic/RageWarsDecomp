@@ -10,6 +10,9 @@ typedef struct LevelActor LevelActor;
 
 /* Set on an actor in LevelActor.flags while it is visible. */
 #define ACTOR_FLAG_VISIBLE 0x80000000
+/**
+ * @behavior Runtime record of one actor in the level, holding kind, team, position, rotation, model and resource keys, animation state, bounds, lighting, AI mode and update callbacks.
+ */
 struct LevelActor {
     u8 kind;
     s8 team;

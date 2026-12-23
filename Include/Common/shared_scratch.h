@@ -3,6 +3,9 @@
 #include "Common/sharedplayer.h"
 
 typedef struct Shared_Scratch Shared_Scratch;
+/**
+ * @behavior Scratch buffer used by player movement code that is read either as five damage values or as a target vector.
+ */
 struct Shared_Scratch {
     union {
         struct {

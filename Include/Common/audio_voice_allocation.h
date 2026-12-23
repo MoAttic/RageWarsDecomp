@@ -18,6 +18,9 @@ struct AudioIntegerControlUpdate;
 typedef struct AudioIntegerControlUpdate AudioIntegerControlUpdate;
 
 struct AudioFreeVoiceUpdateView;
+/**
+ * @behavior View of a free voice update. Exposes the delta time, update type and the physical voice pointer at offset 0xC.
+ */
 struct AudioFreeVoiceUpdateView {
     char pad0[0x4];
     s32 delta;
@@ -36,6 +39,9 @@ typedef void ( *SharedRecV7)(void *, signed int, void *);
 struct AudioAllocatedPhysicalVoiceView;
 
 struct AudioVoiceAllocationUpdate;
+/**
+ * @behavior Queued update used during voice allocation. Holds the next link, delta time, update type and two data unions of float or int.
+ */
 struct AudioVoiceAllocationUpdate {
     struct AudioVoiceAllocationUpdate *next;
     s32 delta;
@@ -53,6 +59,9 @@ struct AudioVoiceAllocationUpdate {
 typedef void ( *SharedRecV5)(void *, signed int, void *);
 
 struct SoundPlayerEventStateView;
+/**
+ * @behavior View of a sound player for event processing. Exposes the event queue at offset 0x14, the frame sample count and the event time.
+ */
 struct SoundPlayerEventStateView {
     u8 padding000[0x14];
     ALEventQueue events; /* 0x14 */
@@ -63,6 +72,9 @@ struct SoundPlayerEventStateView {
 
 
 struct AudioIntegerControlUpdate;
+/**
+ * @behavior Queued control update that carries an integer value. Holds the next link, delta time, update type and the value at offset 0xC.
+ */
 struct AudioIntegerControlUpdate {
     s32 next;
     char pad0[0x4 - 0x0 - sizeof(s32)];
@@ -75,6 +87,9 @@ struct AudioIntegerControlUpdate {
 
 struct Limit;
 struct AudioPhysicalVoiceStealView;
+/**
+ * @behavior View of a physical voice considered for stealing. Exposes the next link, the virtual voice limit pointer and the offset at 0xD4.
+ */
 struct AudioPhysicalVoiceStealView {
     struct AudioPhysicalVoiceStealView *next;
     char pad4[4];
@@ -86,6 +101,9 @@ struct AudioPhysicalVoiceStealView {
 typedef void ( *SharedRecV8)(void *, signed int, void *);
 
 struct AudioPitchControlUpdate;
+/**
+ * @behavior Queued control update that carries a pitch. Holds the next link, delta time, update type and the float pitch at offset 0xC.
+ */
 struct AudioPitchControlUpdate {
     s32 next;
     char pad0[0x4 - 0x0 - sizeof(s32)];
@@ -99,6 +117,9 @@ struct AudioPitchControlUpdate {
 struct SoundPlayerEventStateView;
 typedef struct SoundPlayerEventStateView SoundPlayerEventStateView;
 
+/**
+ * @behavior View of a virtual voice exposing its limit value at offset 0x16.
+ */
 struct Limit {
     char pad[0x16];
     s16 limit;

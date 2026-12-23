@@ -67,6 +67,9 @@ extern float g_randomDirectionRotationNormalizeConstants[2];
 extern void Geometry_ClearMaterialGroups(void);
 
 struct MaterialTreeNode;
+/**
+ * @behavior Binary search tree node keyed by a material key, with left and right child pointers.
+ */
 struct MaterialTreeNode {
     u32 key;
     char pad4[0x14];
@@ -108,6 +111,9 @@ extern float g_randomDirectionNormalizeScale;
 extern void Geometry_RefreshMaterialResources(void **resource);
 
 struct ModelBoundingBox;
+/**
+ * @behavior Axis aligned bounding box of a model given by its minimum and maximum corner vectors.
+ */
 struct ModelBoundingBox {
     f32 min[3];
     f32 max[3];
@@ -139,7 +145,9 @@ extern float g_quaternionHalfAngleScale;
 
 
 
-/* Reference stored in section zero of a resource entry. */
+/**
+ * @behavior Reference stored in section zero of a resource entry, holding two prefix words and the resource value.
+ */
 typedef struct ResourceSectionReference {
     s32 prefix[2];
     s32 resource;

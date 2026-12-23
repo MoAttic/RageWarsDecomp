@@ -8,6 +8,9 @@ extern const float g_multiplayerNameEntryTimingLimits;
 struct NameSpinnerMenu;
 
 struct ActorPakEnterPlayerOptions;
+/**
+ * @behavior Views an actor entering the player options screen and exposes the two option masks at offsets 0x80 and 0xA8.
+ */
 struct ActorPakEnterPlayerOptions {
     char pad0[0x80];
     s32 mask80;
@@ -39,6 +42,9 @@ struct NameSpinnerEntry;
 typedef struct NameSpinnerEntry NameSpinnerEntry;
 
 struct LocalizedInputState;
+/**
+ * @behavior Views the input state block and exposes the language byte at offset 0x1809.
+ */
 struct LocalizedInputState {
     u8 reserved[0x1809];
     u8 language;

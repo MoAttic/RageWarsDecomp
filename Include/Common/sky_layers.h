@@ -20,6 +20,9 @@ typedef struct ClipView ClipView;
 struct Scene;
 
 struct Host;
+/**
+ * @behavior Partial view of a sky host actor exposing its stalled flag at offset 0x24 and its speed.
+ */
 struct Host {
     char pad0[0x24];
     s32 stalled;
@@ -29,6 +32,9 @@ struct Host {
 
 
 struct CROMSkyLayer;
+/**
+ * @behavior Sky layer definition with texture id, tint and environment colors, spin, scale, phase and throttle rates, alpha and flags.
+ */
 struct CROMSkyLayer {
     s16 texture; /* +0: Sky_UpdateSceneEffects passes it to Textload_LocateTextureResource */
     u8 red, green, blue;
@@ -49,6 +55,9 @@ struct SkyEffectSortValueView;
 typedef struct SkyEffectSortValueView SkyEffectSortValueView;
 
 struct Effect;
+/**
+ * @behavior Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
+ */
 struct Effect {
     char pad00[0xC];
     s16 *definition;
@@ -78,6 +87,9 @@ extern float g_skyRotorSpinScale;
 
 
 struct ClipView;
+/**
+ * @behavior Camera clip view with index, hidden flag, depth, view projection matrix, five fan vectors and a clip plane.
+ */
 struct ClipView {
     char gap0[0x8];
     s32 index;

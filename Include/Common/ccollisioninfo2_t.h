@@ -2,9 +2,9 @@
 #define COMMON_CCOLLISIONINFO2_T_H
 #include "types.h"
 
-/* An object's collision response (SN debug type CCollisionInfo2_t, 28 bytes): the three
- * behaviours are signed bytes, the five response constants floats. The movement
- * solver and collision setup tables share this fixed-width record. */
+/**
+ * @behavior Describes an object's 28-byte collision response with signed byte instance, wall and ground behaviours and float gravity, bounce and friction constants.
+ */
 typedef struct CCollisionInfo2_t {
     u32 dwFlags;
     s8 InstanceBehavior;

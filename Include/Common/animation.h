@@ -5,6 +5,9 @@
 #include "Common/sharedplayer.h"
 struct MenuResourceWidget;
 struct FlickerUpdateState;
+/**
+ * @behavior Update state of a flicker widget. Holds up to five value and hold count entries, the current entry index, timer, restore value and armed flag.
+ */
 struct FlickerUpdateState {
     char pad0[0x4];
     u8 reservedByte;
@@ -21,6 +24,9 @@ struct FlickerUpdateState {
 };
 
 struct MenuFadeWidget;
+/**
+ * @behavior Menu widget that fades its colours. Holds kinds, flags, progress values, four colours with copies, frame and item links, scale, phase and step values.
+ */
 struct MenuFadeWidget {
     char pad0[0xC];
     s16 kindA;
@@ -51,6 +57,9 @@ typedef struct Animation Animation;
 
 struct FlickerStartView;
 struct ResourceSmpFlickerCreateFlickerWidget;
+/**
+ * @behavior View of a flicker widget used when starting a flicker. Exposes the busy flag, the entry list, the entry index and the target widget.
+ */
 struct FlickerStartView {
     char pad0[0x44];
     s32 busy;
@@ -69,6 +78,9 @@ struct FrameSequence;
 extern float g_fadeWidgetInitialProgress;
 
 struct Animation;
+/**
+ * @behavior Menu animation record. Holds kinds, flags, the widget, the frame array pointer and the frame count.
+ */
 struct Animation {
     char pad0[0xC];
     s16 kindA;
@@ -87,6 +99,9 @@ struct Animation {
 };
 
 struct FlickerActivityView;
+/**
+ * @behavior View of a flicker widget used to test activity. Exposes the busy flag at offset 0x44 and the pending flag at offset 0x84.
+ */
 struct FlickerActivityView {
     char pad0[0x44];
     s32 busy;
@@ -111,6 +126,9 @@ struct FrameSequence;
 
 struct ResourceSmpFlickerCreateFlickerWidget;
 struct FlickerRestoreView;
+/**
+ * @behavior View of a flicker widget used to restore its value. Exposes the target widget, the stored value byte and the pending flag.
+ */
 struct FlickerRestoreView {
     char pad[0x78];
     struct ResourceSmpFlickerCreateFlickerWidget *target;
@@ -135,6 +153,9 @@ struct FrameSequence;
 
 struct MenuResourceWidget;
 struct ResourceSmpFlickerCreateFlickerWidget;
+/**
+ * @behavior Menu widget that references a resource. Holds its size shorts, the resource pointer and an owner value readable as an int or as four bytes.
+ */
 struct MenuResourceWidget {
     char pad0[0xC];
     short a;

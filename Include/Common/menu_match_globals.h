@@ -9,7 +9,9 @@ struct GameplayCamera;
 /* The retained match-state consumers identify the same resident root:
  * US-rev1 g_frontendScreenStatus, input byte +0x125D, status word +0x180C.
  * These are persistent state fields, with the actual root storage between. */
-/* Match game-mode switches: the reaction messages pick their text from these. */
+/**
+ * @behavior Match game-mode switches for tag, capture the flag and remote session, which the reaction messages use to pick their text.
+ */
 typedef struct MatchModes {
     u8 unobserved0[84];
     s32 tag; /* +0x54: tag match (US-rev1 0x801468F4) */
@@ -18,6 +20,9 @@ typedef struct MatchModes {
     u8 unobserved7C[0xAC - 0x7C];
     s32 remoteSession; /* +0xAC: nonzero when the round runs for a remote player; Player_ResetPlayerForRound copies it to the actor */
 } MatchModes;
+/**
+ * @behavior Resident root of the frontend match state, with the camera list, fallback camera, menu settings, status words and match modes.
+ */
 typedef struct MenuMatchGlobals {
     u8 unobserved0[32];
     struct GameplayCamera *cameras; /* 0x20 */

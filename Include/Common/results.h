@@ -19,7 +19,9 @@ typedef struct SceneEffect SceneEffect;
 
 struct SceneEffect;
 struct ActorDefinitionHeader;
-/* CAnimPool allocates 32 full actors, each with its own list links and counted owner. */
+/**
+ * @behavior Pool entry that wraps a full level actor with previous and next list links and a counted owner reference.
+ */
 struct SceneEffect {
     LevelActor actor; /* +0x0, extent 0x2E8 */
     struct SceneEffect *previous; /* +0x2E8 */
@@ -28,7 +30,9 @@ struct SceneEffect {
     u8 unknown2F4[4];
 };
 
-/* Shared object layout established by effect-pool consumers. */
+/**
+ * @behavior Pool of 32 SceneEffect actors with an intrusive free list and used list, as shared by the effect pool consumers.
+ */
 struct CAnimPool {
     SceneEffect DynAnims[32]; /* 0x0000 */
     IntrusiveList FreeList; /* 0x5F00 */
@@ -62,7 +66,9 @@ struct EffectSlotPool;
 
 
 
-/* Resident resource chunks have two count/stride words followed by byte payload. */
+/**
+ * @behavior Resident resource chunk that begins with a width word and a count word and is followed by the byte payload.
+ */
 typedef struct ResidentDataChunk {
     s32 width;
     s32 count;

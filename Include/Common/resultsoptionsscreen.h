@@ -9,6 +9,9 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct ResultsOptionsScreen;
 struct WidgetLabelTextView;
+/**
+ * @behavior State of the results options screen that holds its two sliding panels, focus item, heading and time text and banner blink timers.
+ */
 struct ResultsOptionsScreen {
     char pad0[0x20];
     char panels[2][0x4A8];
@@ -44,6 +47,9 @@ struct ResultsOptionsScreen {
 };
 
 struct ProfileWeaponOwnedView;
+/**
+ * @behavior Partial view of a profile that exposes the owned weapon flags byte at offset 0x11C.
+ */
 struct ProfileWeaponOwnedView {
     char pad0[0x11C];
     u8 owned;
@@ -51,6 +57,9 @@ struct ProfileWeaponOwnedView {
 
 
 struct PlayerSettingsOptionRow;
+/**
+ * @behavior Row of the player settings options that stores a portrait image id and per-slot scale, distance, position and light values.
+ */
 struct PlayerSettingsOptionRow {
     s32 portrait; /* character portrait image id shown in result and selection rows */
     f32 scale[4];
@@ -69,6 +78,9 @@ struct PlayerSettingsOptionRow {
 
 
 struct ResultsPreviewProfile;
+/**
+ * @behavior Partial profile view for the results preview that exposes the single, versus, three and four player flag arrays of five bytes each.
+ */
 struct ResultsPreviewProfile {
     char pad0[0x7E];
     u8 single[5];
@@ -89,6 +101,9 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 
 struct Pair;
+/**
+ * @behavior Record of two 32-bit values followed by a third word that can be read as one id or as a high and low halfword pair.
+ */
 struct Pair {
     s32 a;
     s32 b;
@@ -104,6 +119,9 @@ struct Pair {
 
 
 struct EntryFrontendRefreshTrialCharacterPreview;
+/**
+ * @behavior Per-trial status entry of the frontend whose kind byte decides which character preview the refresh shows.
+ */
 struct EntryFrontendRefreshTrialCharacterPreview {
     char pad[0x80];
     s8 kind;
@@ -112,6 +130,9 @@ struct EntryFrontendRefreshTrialCharacterPreview {
 
 struct EntryFrontendRefreshTrialCharacterPreview;
 struct GameSettingsModeStatusView;
+/**
+ * @behavior Partial game settings view that exposes the mode byte and an array of eight trial status entries.
+ */
 struct GameSettingsModeStatusView {
     char pad0[0xD];
     u8 mode;
@@ -129,6 +150,9 @@ struct WidgetLabelTextView;
 
 
 struct ResultsOptionEntry;
+/**
+ * @behavior One 28-byte unlock node of the trial catalogue that stores an id and two linked values.
+ */
 struct ResultsOptionEntry {
     s32 id;
     s32 first;
@@ -143,6 +167,9 @@ extern struct ResultsOptionEntry g_trialCatalogueStages[36];
 struct WidgetFlagsView;
 
 struct TableFrontendMarkLinkedTrialsAvailable;
+/**
+ * @behavior Link table row that lists the first trial and up to three follow-up trials that become available together.
+ */
 struct TableFrontendMarkLinkedTrialsAvailable {
     u8 pad0;
     u8 first;
@@ -155,6 +182,9 @@ typedef struct ResultsOptionsScreen ResultsOptionsScreen;
 
 
 struct RecordFrontendFillTrialPresetWeaponRows;
+/**
+ * @behavior Trial preset record whose eight halfword items supply the weapon rows that the frontend fills in.
+ */
 struct RecordFrontendFillTrialPresetWeaponRows {
     char pad0[6];
     u16 items[8];

@@ -8,12 +8,18 @@ struct PlayerSequenceFadeView;
 struct Shared_Effect;
 struct TrackedRecordValueView;
 struct Loadout;
+/**
+ * @behavior Describes a weapon loadout and exposes the per-weapon ammo capacity table at offset 0x108.
+ */
 struct Loadout {
     char pad0[0x108];
     int capacity[1];
 };
 struct Loadout;
 struct PlayerWeaponsGetAmmoCapacity;
+/**
+ * @behavior Player view used when looking up ammo capacity, exposing the loadout pointer, character index and bot flag.
+ */
 struct PlayerWeaponsGetAmmoCapacity {
     char pad0[0x18];
     struct Loadout *loadout;
@@ -26,6 +32,9 @@ struct PlayerWeaponsGetAmmoCapacity {
 
 
 struct Entry190;
+/**
+ * @behavior Table entry of 0x190 bytes whose first word holds an integer value and whose remainder is opaque.
+ */
 struct Entry190 {
     s32 value;
     u8 pad[0x18C];
@@ -35,6 +44,9 @@ struct CacheResourceNode;
 
 
 struct PlayerViewRenderListNode;
+/**
+ * @behavior Linked list node for a player view, carrying the model kind, the view pointer and the next node.
+ */
 struct PlayerViewRenderListNode {
     char pad0[0xE4];
     u16 modelKind;
@@ -45,6 +57,9 @@ struct PlayerViewRenderListNode {
 };
 
 struct PlayerHealthDefinitionView;
+/**
+ * @behavior Player view exposing the health definition pointer, player index, options pointer and computer controlled flag.
+ */
 struct PlayerHealthDefinitionView {
     char pad0[0x18];
     void * definition;
@@ -67,6 +82,9 @@ struct PlayerSequenceFadeView;
 typedef struct PlayerSequenceFadeView PlayerSequenceFadeView;
 
 struct PlayerSequenceFadeView;
+/**
+ * @behavior Player view exposing the sequence fade value at offset 0x840 and its override flag.
+ */
 struct PlayerSequenceFadeView {
     char pad0[0x840];
     f32 value;
@@ -77,6 +95,9 @@ struct PlayerSequenceFadeView {
 extern f32 Playerai_GetSequenceFade(struct PlayerSequenceFadeView *rampState);
 
 struct PlayerViewListNode;
+/**
+ * @behavior Linked list node for a player, carrying the view pointer and the next node pointer.
+ */
 struct PlayerViewListNode {
     char pad0[0x5DC];
     void * view;
@@ -97,6 +118,9 @@ typedef struct PlayerWeaponsGetAmmoCapacity PlayerWeaponsGetAmmoCapacity;
 
 
 struct Node_Weapons_EndRound;
+/**
+ * @behavior Linked list node of a player used at round end, holding the weapon state pointer and the round end timer.
+ */
 struct Node_Weapons_EndRound {
     u8 pad0[0x5D8];
     u8 *state;
@@ -109,6 +133,9 @@ struct Node_Weapons_EndRound {
 
 
 struct IntegerStateD4;
+/**
+ * @behavior State block whose word at offset 0xD0 is cleared to reset an integer value.
+ */
 struct IntegerStateD4 {
     unsigned char padding_0[208];
     s32 clearedWord;
@@ -116,6 +143,9 @@ struct IntegerStateD4 {
 
 
 struct PlayerTimeScaleListNode;
+/**
+ * @behavior Linked list node of a player holding its time scale factor at offset 0x670 and the next node pointer.
+ */
 struct PlayerTimeScaleListNode {
     char pad0[0x670];
     f32 timeScale;
@@ -168,6 +198,9 @@ typedef struct PlayerPositionListNode PlayerPositionListNode;
 
 
 struct TrackedRecordValueView;
+/**
+ * @behavior Record view exposing a tracked integer value at offset 0x4 and its repeated copy at offset 0xB4.
+ */
 struct TrackedRecordValueView {
     char pad0[0x4];
     int value;
@@ -193,6 +226,9 @@ struct PlayerViewRenderListNode;
 typedef struct PlayerViewRenderListNode PlayerViewRenderListNode;
 
 struct GlobalState;
+/**
+ * @behavior Global weapon state holding the primary and alternate fire modes and the restriction flags.
+ */
 struct GlobalState {
     u8 pad0[0x1C];
     s32 reservedWordFirst;
@@ -211,6 +247,9 @@ struct PlayerTimeScaleListNode;
 typedef struct PlayerTimeScaleListNode PlayerTimeScaleListNode;
 
 struct PlayerPositionListNode;
+/**
+ * @behavior Linked list node of a player holding its X, Y and Z position and the next node pointer.
+ */
 struct PlayerPositionListNode {
     char pad0[0x8];
     f32 positionX;

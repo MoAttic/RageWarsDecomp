@@ -16,6 +16,9 @@ extern s32 Playerai_IsSpeedAboveThreshold(struct Player *actor);
 
 
 struct WeaponChargeAmmunitionView;
+/**
+ * @behavior Overlays the weapon charge record to expose its ammunition count at offset 8.
+ */
 struct WeaponChargeAmmunitionView {
     unsigned char padding_0[8];
     short ammunition;
@@ -26,6 +29,9 @@ struct WeaponChargeAmmunitionView {
 extern void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *player);
 
 struct EntryPlayerHasLinkedWorldFlagSix;
+/**
+ * @behavior Overlays a linked world object to expose the flag halfword at offset 0x52 that Playerai_HasLinkedWorldFlagSix tests.
+ */
 struct EntryPlayerHasLinkedWorldFlagSix {
     char pad[0x52];
     u16 flags;
@@ -73,6 +79,9 @@ extern void Playerai_ResetPlayerWeaponLock(void *lockedPlayerState);
 extern float g_playerOffsetMarkerScale;
 
 struct PlayerRangedPitchStateView;
+/**
+ * @behavior Overlays a player record to expose its current action at offset 0x650 and its ranged pitch at offset 0x724.
+ */
 struct PlayerRangedPitchStateView {
     char pad0[0x650];
     s16 action;
@@ -87,6 +96,9 @@ extern void Playerai_InitializeStateBlendToZero(struct Player *player);
 
 
 struct PlayerRangedPitchLimits;
+/**
+ * @behavior Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
+ */
 struct PlayerRangedPitchLimits {
     char pad0[0x18];
     s8 firstEventIndex;
@@ -97,6 +109,9 @@ struct PlayerRangedPitchLimits {
 };
 
 struct PlayerRangedPitchEventView;
+/**
+ * @behavior Overlays an event record to expose its event index, the actor pointer and the pointer to the pitch limits.
+ */
 struct PlayerRangedPitchEventView {
     char pad0[0x4];
     s32 eventIndex;
@@ -127,6 +142,9 @@ extern void Playerai_InitializeStateBlendTarget(struct Player *player);
 
 
 struct Actor126;
+/**
+ * @behavior Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
+ */
 struct Actor126 {
     u8 pad0[0x100];
     s32 flags;
@@ -146,6 +164,9 @@ typedef struct PlayerWeaponChargeEffectView PlayerWeaponChargeEffectView;
 extern float g_playerActionBlendMinimumRise;
 
 struct PlayerWeaponChargeEffectView;
+/**
+ * @behavior Overlays a player record to expose its weapon profile, charge request and enable flags, weapon type, charge blend values and effect byte.
+ */
 struct PlayerWeaponChargeEffectView {
     char pad0[0x5D8];
     char * profile;
@@ -173,6 +194,9 @@ extern s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player)
 extern void Playerai_ApplyLinkedProjectileStatus(void * linkedActor, int statusArg, int projectileEvent);
 
 struct Object126;
+/**
+ * @behavior Overlays a positioned object to expose its x and y coordinates and its angle.
+ */
 struct Object126 {
     u8 pad0[0x1C];
     f32 x;

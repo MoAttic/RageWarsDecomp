@@ -46,9 +46,10 @@ extern char g_pakNoSpaceDialog[], g_pakSaveSuccessDialog[], g_pakSaveErrorDialog
  * @return The note game name.
  */
 static __inline__ char *rw_pak_save_name(void) { return g_pakProfileGameNameFixed; }
-/* Controller Pak note header strings, four pointers in a row: "RAGE WARS", "TUROK 2", company "51",
- * game code "NRWE". The titles are read as members of this view; a member read through the getter is
- * a cheap reg+offset load that expand_call passes straight into its argument register. */
+/**
+ * @behavior Holds the Controller Pak note header strings as four pointers in a row: record title, snapshot title, company code and game code.
+ * The titles are read as members of this view so each read is a plain register plus offset load.
+ */
 typedef struct PakNoteHeader {
     char *recordTitle;   /* g_pakProfileGameNameFixed */
     char *snapshotTitle; /* g_pakSnapshotGameNameFixed */

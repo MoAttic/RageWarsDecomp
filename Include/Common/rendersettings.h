@@ -2,7 +2,9 @@
 #define COMMON_RENDERSETTINGS_H
 #include "types.h"
 #include "Common/sharedplayer.h"
-/* The session's render settings at +0x26D8C: Ovlgame_InitializeRenderDirection normalises the light direction and sets ready. */
+/**
+ * @behavior Holds the session render settings at offset 0x26D8C, with a light direction that Ovlgame_InitializeRenderDirection normalises before it sets the ready flag.
+ */
 typedef struct RenderSettings {
     u8 reserved0[0x14];
     CVector3 direction; /* +0x14 */

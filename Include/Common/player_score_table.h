@@ -31,12 +31,18 @@ struct Timer;
 typedef struct Timer Timer;
 
 struct ScoreTable;
+/**
+ * @behavior Holds the per player score values, eight shorts starting at offset 0x3C.
+ */
 struct ScoreTable {
     u8 pad00[0x3C];
     short value[8];
 };
 struct ScoredPlayerRecord;
 struct ScoreTable;
+/**
+ * @behavior Overlays a player record to expose its score table pointer and the link to the next scored player record.
+ */
 struct ScoredPlayerRecord {
     u8 pad0000[0x5D8];
     struct ScoreTable *scores;
@@ -51,6 +57,9 @@ struct PlayerForceMarkerHandleView;
 typedef struct PlayerForceMarkerHandleView PlayerForceMarkerHandleView;
 
 struct Timer;
+/**
+ * @behavior Tracks a damage effect that applies a per frame amount over the frames remaining, with its total and issued damage.
+ */
 struct Timer {
     float m_DamagePerFrame;
     float m_FramesRemaining;
@@ -91,6 +100,9 @@ struct PlayerForceMarkerOwnerView;
 
 struct Context;
 struct ScoredPlayerRecord;
+/**
+ * @behavior Holds the base and head pointers of the scored player record list that the highest scorer search walks.
+ */
 struct Context {
     u8 pad00[4];
     struct ScoredPlayerRecord *base;

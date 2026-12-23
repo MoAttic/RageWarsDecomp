@@ -46,6 +46,9 @@ extern short g_frontendResourceLanguageCount;
 extern short Node_GetFontLetterSpacing(int index);
 
 struct ManagerFrontendReleaseAllChunkImages;
+/**
+ * @behavior Partial view of the frontend image manager exposing its chunk image count and its mode word at offset 0x34.
+ */
 struct ManagerFrontendReleaseAllChunkImages {
     short count;
     char pad2[0x32];
@@ -55,6 +58,9 @@ struct ManagerFrontendReleaseAllChunkImages {
 extern signed char Node_GetFontCharacterHeight(int entry, int index);
 
 struct WidgetTextureRetentionView;
+/**
+ * @behavior Partial view of a widget with next and child links, a type and normal, highlighted and pressed state widgets.
+ */
 struct WidgetTextureRetentionView {
     char pad0[4];
     struct WidgetTextureRetentionView *next;

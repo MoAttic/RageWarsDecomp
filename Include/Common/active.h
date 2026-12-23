@@ -7,6 +7,9 @@ typedef struct Active Active;
 
 
 struct PlayerNameProfileRecord;
+/**
+ * @behavior Saved record of one player name together with its five profile bytes.
+ */
 struct PlayerNameProfileRecord {
     char name[393];
     u8 profile[5];
@@ -20,6 +23,9 @@ extern void Random_StartTeamMatch(void);
 
 
 struct Active;
+/**
+ * @behavior Per save slot match settings. Holds whether finishing the level is recorded, plus score, limit, other and time options.
+ */
 struct Active {
     u8 recorded; /* +0x00: nonzero when finishing the level is recorded per save slot */
     char pad1[0x21 - 1];
@@ -35,6 +41,9 @@ extern void Random_StartIndividualMatch(void);
 
 
 
+/**
+ * @behavior Per player match status. Holds the joined flag, profile bytes, name, computer and team assignment, lives and score.
+ */
 typedef struct MatchPlayerStatus {
     char pad0[0x78];
     u8 joined;

@@ -28,6 +28,9 @@ typedef struct PlayerAimActorView PlayerAimActorView;
 
 
 struct PlayerAimActorView;
+/**
+ * @behavior View of a player actor used for aiming. Exposes the current gear at offset 0x594 and the steering value.
+ */
 struct PlayerAimActorView {
     char pad0[0x594];
     s32 gear;
@@ -45,6 +48,9 @@ typedef struct PlayerAimBrainView PlayerAimBrainView;
 
 struct PlayerAimBrainView;
 struct PlayerAimActorView;
+/**
+ * @behavior View of an AI brain used for aiming. Exposes the controlled player pointer and four speed values.
+ */
 struct PlayerAimBrainView {
     struct PlayerAimActorView *player;
     char pad4[0x244];
@@ -83,6 +89,9 @@ struct TeamInfo;
 struct View;
 
 struct Behaviour;
+/**
+ * @behavior Behaviour object of a player. Holds the update callback word at offset 0x8.
+ */
 struct Behaviour {
     char pad0[8];
     RomCallbackWord update;
@@ -95,14 +104,29 @@ struct Behaviour;
 
 extern float g_difficultyAimHeightOffset;
 
+/**
+ * @behavior Profile view used when computing target pitch. Exposes the scaled flag byte at offset 0x8F.
+ */
 typedef struct PitchProfile { char pad00[0x8F]; u8 scaled; } PitchProfile;
+/**
+ * @behavior Model view used when computing target pitch. Exposes the model height at offset 0x12C.
+ */
 typedef struct PitchModel { char pad00[0x12C]; f32 height; } PitchModel;
+/**
+ * @behavior Player view used when computing target pitch. Exposes position, profile and model pointers and the transformed flag.
+ */
 typedef struct PitchPlayer {
     char pad00[8]; CVector3 position; char pad14[0x5C4];
     struct PitchProfile *profile; struct PitchModel *model;
     char pad5E0[0xE70]; s32 transformed;
 } PitchPlayer;
+/**
+ * @behavior Target view used when computing target pitch. Exposes the targeted player pointer at offset 0x1D8.
+ */
 typedef struct PitchTarget { char pad00[0x1D8]; PitchPlayer *player; } PitchTarget;
+/**
+ * @behavior Brain view used when computing target pitch. Holds the player and target pointers, current and previous angle, target position and distance.
+ */
 typedef struct PitchBrain {
     struct PitchPlayer *player; char pad04[0x60]; struct PitchTarget *target;
     char pad68[0x1E0]; f32 angle, previousAngle; char pad250[8];
@@ -113,6 +137,9 @@ extern f32 g_targetPitchUpAngle;
 
 
 #include "Common/aiprofile.h"
+/**
+ * @behavior Candidate target seen by an AI controller. Holds the position, a flag word where 0x300000 marks it targetable, and the player pointer.
+ */
 typedef struct AiTarget {
     u8 pad0[0x8];
     CVector3 position; /* 0x8 */
@@ -121,8 +148,17 @@ typedef struct AiTarget {
     u8 pad104[0xD4];
     struct Player * player; /* 0x1D8 */
 } AiTarget;
+/**
+ * @behavior One entry of an AI behaviour table. Holds the behaviour id and its enter and update callback words.
+ */
 typedef struct AiBehaviourEntry { s32 id; RomCallbackWord enter; RomCallbackWord update; u8 reserved[0x14]; } AiBehaviourEntry;
+/**
+ * @behavior Linked table of AI behaviours. Holds the next table pointer, a default animation and the array of behaviour entries.
+ */
 typedef struct AiBehaviourTable { struct AiBehaviourTable *next; u8 reserved[0xC]; s32 defaultAnimation; u8 pad14[0xC]; AiBehaviourEntry entries[1]; } AiBehaviourTable;
+/**
+ * @behavior State of one computer controlled player. Holds the current behaviour, route and target candidates, wheel ray measurements, aim and speed values, and action timers.
+ */
 typedef struct AiController {
     struct Player * player; /* 0x0 */
     s32 current; /* 0x4 */

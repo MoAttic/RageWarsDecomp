@@ -3,6 +3,9 @@
 #include "types.h"
 #include "Common/vector.h"
 struct MarkerItemMenuRestoreBootMemory;
+/**
+ * @behavior Fifteen character text buffer holding the marker item menu text kept for the boot memory restore.
+ */
 struct MarkerItemMenuRestoreBootMemory {
     char text[15];
 };
@@ -13,8 +16,13 @@ typedef struct MarkerItemMenuRestoreBootMemory MarkerItemMenuRestoreBootMemory;
 
 
 
-/* Fixed-link effect lists have a 12-byte header, unlike IntrusiveList. */
+/**
+ * @behavior Effect list header of 12 bytes holding head and tail pointers and an entry count, unlike the intrusive list.
+ */
 typedef struct EffectList { void *head, *tail; s32 count; } EffectList;
+/**
+ * @behavior Effect pool made of a free list and a used list of effect entries.
+ */
 typedef struct EffectPool { EffectList free, used; } EffectPool;
 
 
@@ -22,6 +30,9 @@ typedef struct EffectPool { EffectList free, used; } EffectPool;
 
 
 
+/**
+ * @behavior On screen overlay widget with a script, state, wait counter, position, target, velocity, acceleration, rate and alpha.
+ */
 struct COverlay {
     s32 active;
     s32 *script;
@@ -44,6 +55,9 @@ struct COverlay {
 };
 
 struct Bar;
+/**
+ * @behavior HUD status bar built on a moving overlay, with a label, an enabled word and a target value.
+ */
 struct Bar {
     struct COverlay mover;
     void *label;
@@ -54,6 +68,9 @@ struct Bar {
 struct Bar;
 typedef struct Bar Bar;
 
+/**
+ * @behavior Linked timer entry holding the remaining time or countdown, repeat interval, remaining call count and the callback with its data.
+ */
 typedef struct EffectTimer {
     struct EffectTimer *previous;
     struct EffectTimer *next;
@@ -64,9 +81,11 @@ typedef struct EffectTimer {
     void (*callback)(void *);
 } EffectTimer;
 
-/* RSP fixed matrices impose eight-byte alignment: stride 0xB8. */
 struct Shared_Particle;
 typedef struct RibbonSegment RibbonSegment;
+/**
+ * @behavior Ribbon trail segment of stride 0xB8, holding lifetime, position, scale, two double buffered matrices and the attached particle.
+ */
 struct RibbonSegment {
     struct RibbonSegment *previous;
     struct RibbonSegment *next;
@@ -80,10 +99,12 @@ struct RibbonSegment {
     struct Shared_Particle *attachedEntity; /* +0xB0 */
 };
 
-/* The 0x54-byte actors allocated by the HUD ribbon pool. */
 struct RibbonSegment;
 struct CROMSwoosh_t;
 struct Key;
+/**
+ * @behavior Ribbon actor of 0x54 bytes from the HUD ribbon pool, holding its swoosh track, keys, time, layer, point count and segment tail.
+ */
 struct RibbonActor {
     struct RibbonActor *previous;
     struct RibbonActor *next; /* 0x4 */
@@ -107,8 +128,10 @@ struct RibbonActor {
     s32 retries; /* 0x50: reset when a segment is appended */
 };
 
-/* Fixed projected matrices retain the RSP eight-byte alignment (slot 0x50). */
 typedef struct ProjectedMarkTransform ProjectedMarkTransform;
+/**
+ * @behavior Fixed point matrix of a projected mark that also exposes the integer position stored in its translation part.
+ */
 struct ProjectedMarkTransform {
     union {
         Mtx matrix;
@@ -120,6 +143,9 @@ struct ProjectedMarkTransform {
 };
 
 typedef struct ProjectedMark ProjectedMark;
+/**
+ * @behavior Projected mark entry in a linked list, holding its transform and the owner actor of the projected effect.
+ */
 struct ProjectedMark {
     struct ProjectedMark *previous;
     struct ProjectedMark *next;
@@ -127,6 +153,9 @@ struct ProjectedMark {
     s32 owner; /* 0x48: actor whose projected effect this is */
 };
 
+/**
+ * @behavior Storage for all HUD ribbon effects, holding the display list, vertex arena, segment and actor pools, timers and projected marks.
+ */
 typedef struct RibbonWorld {
     Gfx *displayList; /* +0x0: cached ribbon display list */
     s32 reserved4;
@@ -145,9 +174,10 @@ typedef struct RibbonWorld {
 } RibbonWorld;
 
 
-/* Session and tutorial HUD allocation; mover enable words are at +0x40/+0x88,
- * while the distinct bar target values are at +0x44/+0x8C. */
 struct Hud;
+/**
+ * @behavior HUD allocation shared by session and tutorial, holding two bars, environment and primary colors, glyph lookup tables and the ribbon world.
+ */
 struct Hud {
     Bar bars[2]; /* +0x0 */
     s32 words[4]; /* +0x90: reset by Hud_ResetHudCharTables */
@@ -190,6 +220,9 @@ extern float g_spriteExtentAndUnitConstants;
 
 
 struct CItem;
+/**
+ * @behavior Menu item slot holding its active flag, state, resource handles, transition progress, value with restore copies and callback addresses.
+ */
 struct CItem {
     int active;
     int state;
@@ -267,6 +300,9 @@ extern float g_childTransformDefaultScale;
 
 
 struct CItemMenu_t;
+/**
+ * @behavior Menu of four item slots with an active flag, mode position, last item position, item alpha fade and frame count.
+ */
 struct CItemMenu_t {
     unsigned char active;
     unsigned char m_ModePos;

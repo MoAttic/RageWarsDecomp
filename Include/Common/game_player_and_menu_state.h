@@ -6,6 +6,9 @@
 struct SharedPlayer;
 
 typedef struct SpecialPickupMatchModeView SpecialPickupMatchModeView;
+/**
+ * @behavior Overlay of the match mode block that the special pickup commands read, exposing team mode and the flag pickup, return, carried and dropped state.
+ */
 struct SpecialPickupMatchModeView {
     char pad0[0x24];
     s32 teamMode;
@@ -19,12 +22,18 @@ struct SpecialPickupMatchModeView {
 };
 
 typedef struct SpecialPickupLinkedPlayerOptions SpecialPickupLinkedPlayerOptions;
+/**
+ * @behavior Partial view of a player's option record that exposes only the team byte the special pickups compare.
+ */
 struct SpecialPickupLinkedPlayerOptions {
     char pad0[0x92];
     u8 team;
 };
 
 typedef struct SpecialPickupLinkedPlayerView SpecialPickupLinkedPlayerView;
+/**
+ * @behavior Partial view of a linked player record used by pickup effects, exposing options, message camera, bonus duration, reaction flags and the next player link.
+ */
 struct SpecialPickupLinkedPlayerView {
     char pad0[0x5D8];
     struct SpecialPickupLinkedPlayerOptions * options;
@@ -38,8 +47,9 @@ struct SpecialPickupLinkedPlayerView {
     char pad16E4[0x4];
 };
 
-/* g_gamePlayerAndMenuState is the game root: the player records, the list of active players, then the match globals
-   g_frontendScreenStatus, whose modes block g_gameSettings.counters the pickup commands write. */
+/**
+ * @behavior Game root holding the player records, the linked list of active players and the match globals. The match globals contain the modes block that pickup commands write.
+ */
 struct GamePlayerAndMenuState {
     struct SharedPlayer * entries; /* player records */
     s32 count;

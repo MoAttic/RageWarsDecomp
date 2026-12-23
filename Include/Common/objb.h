@@ -1,7 +1,9 @@
 #ifndef COMMON_OBJB_H
 #define COMMON_OBJB_H
 #include <Pr/ultratypes.h>
-/* One of the dynamic-light pool's eight 0x18-byte records, threaded through its lists by m_pPrev (+0) and m_pNext (+4). */
+/**
+ * @behavior Holds one of the eight 0x18 byte dynamic light pool records, linked into its lists by m_pPrev at +0 and m_pNext at +4.
+ */
 struct CDLight_t {
     struct CDLight_t *m_pPrev;
     struct CDLight_t *m_pNext;
@@ -35,6 +37,9 @@ struct Shared_World;
 
 
 struct CROMLevel_t;
+/**
+ * @behavior Holds the ROM level lighting header with grid distance, directional and ambient light colors, lighting flags and light direction.
+ */
 struct CROMLevel_t {
     f32 m_GridDistance;
     char pad4[0xA - 0x4];
@@ -117,6 +122,9 @@ struct Scene;
 
 
 struct Floats;
+/**
+ * @behavior Holds a block of six floats addressed by their byte offsets from 0x4 to 0x14.
+ */
 struct Floats {
     f32 reservedFloat;
     f32 floatAt4;
@@ -129,6 +137,9 @@ struct Floats {
 
 
 struct ItemsHandleOwner;
+/**
+ * @behavior Views the owner of a resource handle and exposes two words at offset 0x11BC.
+ */
 struct ItemsHandleOwner {
     char pad[0x11BC];
     s32 first;
@@ -138,6 +149,9 @@ typedef struct ItemsHandleOwner ResourceHandleOwner;
 
 
 struct ObjB;
+/**
+ * @behavior Holds a placed scene object with its state, type, id, position, placement matrices, bounds, render state, timer and distance fade.
+ */
 struct ObjA {
     s8 state;
     s8 type;
@@ -165,6 +179,9 @@ struct ObjA {
     char padE1[7];
 };
 
+/**
+ * @behavior Holds a placed model object with its room, definition, cached model resource, four matrices, bounds, scale, lighting and cached display list.
+ */
 struct ObjB {
     u8 state;
     s8 type;
@@ -228,12 +245,18 @@ extern const u8 g_constructMapObjectIndex[];
 extern const char g_constructMapSimpModelsIndex[];
 extern const u8 g_constructMapSimpleModel[];
 
+/**
+ * @behavior Holds one collision build vertex with its X, Y and Z coordinates and the ceiling height.
+ */
 typedef struct CollisionBuildVertex {
     f32 x;
     f32 y;
     f32 z;
     f32 ceiling;
 } CollisionBuildVertex;
+/**
+ * @behavior Holds one collision build triangle with its kind, flags, three vertices, three adjacent triangles and a mask, or the packed region form.
+ */
 typedef union CollisionBuildTriangle { struct {
     u16 kind;
     u16 flags;

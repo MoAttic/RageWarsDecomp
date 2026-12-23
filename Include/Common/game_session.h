@@ -10,6 +10,9 @@
 #include "Common/session_state.h"
 struct GameSession;
 typedef struct GameSession GameSession;
+/**
+ * @behavior Aggregate state of one running game session, holding the display ring, world, HUD, player pools, screen message owners, render settings and fade transition.
+ */
 struct GameSession {
     Display ring;
     s32 resource; /* +0x3C4 */

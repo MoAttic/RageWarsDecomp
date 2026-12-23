@@ -3,6 +3,9 @@
 #include "types.h"
 
 struct CMenu_t;
+/**
+ * @behavior Head of the on-screen message list that stores the first menu node, a flag and the list rotation.
+ */
 typedef struct MessageList {
     struct CMenu_t *head;
     char pad04[0x10 - 0x4];
@@ -10,6 +13,9 @@ typedef struct MessageList {
     s16 rotation; /* 0x14 */
 } MessageList;
 
+/**
+ * @behavior Roster record of one player slot that exposes the active flag at offset 0x78 and the team byte at offset 0x92.
+ */
 typedef struct RosterEntry {
     char pad0[0x78];
     u8 active;
@@ -18,6 +24,9 @@ typedef struct RosterEntry {
     char pad93[0x96 - 0x93];
 } RosterEntry;
 
+/**
+ * @behavior Session settings block that holds the trial kind, an allowed flag and a roster of eight player entries.
+ */
 typedef struct Settings580 {
     char pad0[0xD];
     u8 trialKind;
@@ -27,9 +36,11 @@ typedef struct Settings580 {
     RosterEntry roster[8];
 } Settings580;
 
-/* Rules and running match state inside the owning GameSession. */
 struct GameRules;
 typedef struct GameRules GameRules;
+/**
+ * @behavior Rules and running match state inside the owning GameSession, including time and score limits, team points, rounds and the human won flag.
+ */
 struct GameRules {
     char pad0[0x14];
     f32 timeLimit;
@@ -51,6 +62,9 @@ struct GameRules {
 };
 struct GameSessionState;
 typedef struct GameSessionState GameSessionState;
+/**
+ * @behavior Game session record that combines the message list, session settings and match rules at their measured offsets.
+ */
 struct GameSessionState {
     MessageList messages;
     char pad18[0xCAC - sizeof(MessageList)];

@@ -19,6 +19,9 @@ struct Command;
 
 extern int g_primitiveRenderFlagSelectHighGroup;
 
+/**
+ * @behavior Texture header with pixel format, width, height, stride, row count, size, flags, palette pointer and data address.
+ */
 struct Texture {
     u8 format;
     char pad1[3];

@@ -1,6 +1,9 @@
 #ifndef COMMON_ROUTE_CURSOR_H
 #define COMMON_ROUTE_CURSOR_H
 #include "types.h"
+/**
+ * @behavior Cursor over a route that stores the current state, the clip, the frame and the previous frame.
+ */
 struct RouteCursorState {
     s8 state;
     s8 clip;

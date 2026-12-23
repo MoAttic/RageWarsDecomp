@@ -5,6 +5,9 @@
 struct GeometryEdge;
 struct Packed;
 struct Packed;
+/**
+ * @behavior Holds a packed collision region record with its kind, flags, two sets of three halfword offsets and a mask.
+ */
 struct Packed {
     unsigned short kind;
     unsigned short flags;
@@ -20,6 +23,9 @@ extern CVector3 g_regionCachedEdgeCross;
 extern CVector3 g_regionCachedUnitNormal;
 
 struct CGameRegion_t;
+/**
+ * @behavior Holds a decoded game region with its kind, flags, two sets of three pointers and a mask.
+ */
 struct CGameRegion_t {
     short kind;
     short flags;
@@ -55,6 +61,9 @@ extern s32 Graphu64_NextRandomValue(void);
 extern float g_cachedSurfaceDefaultNormalY;
 
 struct GeometryEdgeDirectionView;
+/**
+ * @behavior Views a geometry edge and exposes its direction vector at offset 0x18 and its unit direction vector at offset 0x24.
+ */
 struct GeometryEdgeDirectionView {
     char pad0[0x18];
     f32 directionX;
@@ -81,6 +90,9 @@ extern float g_defaultCeilingNormalY;
 extern f32 Graphu64_GetNegatedWrappedDifference(f32 angleA, f32 angleB);
 
 struct Triangle;
+/**
+ * @behavior Holds a collision triangle with its flags and pointers to three vertices.
+ */
 struct Triangle {
     char pad0[2];
     u16 flags;
@@ -124,7 +136,9 @@ extern float g_wrappedDifferenceLowerConstants;
 
 extern s32 Graphu64_GetHorizontalIntersectionParameter(f32 *point, f32 *edgeStart, f32 *edgeEnd);
 
-/* Edge endpoints and the direction/normal derived by the edge helpers. */
+/**
+ * @behavior Holds the start and end points of an edge plus the direction, unit direction and normal that the edge helpers derive.
+ */
 typedef struct GeometryEdge {
     CVector3 start;
     CVector3 end;

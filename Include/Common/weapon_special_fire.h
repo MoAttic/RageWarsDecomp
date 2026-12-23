@@ -43,6 +43,9 @@ extern float g_weaponShakeIdleDecay;
 extern float g_weaponEasedSpinNegativeFeedbackScale;
 
 struct WeaponSpecialFirePlayerView;
+/**
+ * @behavior Partial view of a player used by special fire exposing controller, ammo mode, weapon action, action flags, next usable weapon and delay.
+ */
 struct WeaponSpecialFirePlayerView {
     char pad0[0x5D8];
     char * controller;

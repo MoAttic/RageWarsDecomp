@@ -6,6 +6,9 @@
 #include "Common/runtime_declarations.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 struct MatchTimeSettingView;
+/**
+ * @behavior Match settings view exposing the signed time setting byte at offset 0x24.
+ */
 struct MatchTimeSettingView {
     char pad0[0x24];
     s8 timeSetting;
@@ -18,6 +21,9 @@ struct MatchResultsRulesView;
 typedef struct MatchResultsRulesView MatchResultsRulesView;
 
 struct MatchResultsRulesView;
+/**
+ * @behavior Match rules view read by the results screen, exposing the time left and the last standing flag.
+ */
 struct MatchResultsRulesView {
     char pad0[0x14];
     f32 timeLeft;
@@ -26,6 +32,9 @@ struct MatchResultsRulesView {
 };
 
 struct MatchResultsGameSettingsView;
+/**
+ * @behavior Game settings view used by the results screen, embedding the match time setting and the match rules.
+ */
 struct MatchResultsGameSettingsView {
     char pad0[0xCAC];
     MatchTimeSettingView settings;
@@ -40,6 +49,9 @@ extern void ScenarioSetup_HideResultCatalogueWidgets(void);
 extern void Frontend_AwardResultMilestones(void);
 
 struct Shared_Rec3;
+/**
+ * @behavior Per-player record exposing an active flag at offset 0x91 and the player's rank byte.
+ */
 struct Shared_Rec3 {
     char pad0[0x91];
     u8 flag;
@@ -49,6 +61,9 @@ struct Shared_Rec3 {
 
 struct MenuFrontendUpdatePlayModeMenu;
 struct StateFrontendUpdatePlayerCountScreen;
+/**
+ * @behavior State of the player count screen, holding its parent menu, option list widget, input delay and target value.
+ */
 struct StateFrontendUpdatePlayerCountScreen {
     struct MenuFrontendUpdatePlayModeMenu *menu;
     char pad4[0x8 - 0x4];
@@ -73,11 +88,17 @@ struct ResourceBank;
 typedef struct ResourceBank ResourceBank;
 
 struct ResourceBank;
+/**
+ * @behavior Bank of twenty 16-bit resource identifiers.
+ */
 struct ResourceBank {
     u16 ids[20];
 };
 
 
+/**
+ * @behavior Match score screen state with its transition values, embedded model preview, player rows and kill, score and ratio text.
+ */
 struct MatchScoreScreen {
     s32 transition[7];
     s32 active;
@@ -116,6 +137,9 @@ extern void Frontend_HideResultBadgeGroup(s32 rootWidgetId);
 extern s32 Frontend_GetMatchEndReason(void);
 
 struct PlayerCountSettingsSlotView;
+/**
+ * @behavior Player count settings slot view exposing the active flag at offset 0x78 and the slot index at offset 0x7F.
+ */
 struct PlayerCountSettingsSlotView {
     char pad0[0x78];
     u8 active;

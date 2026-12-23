@@ -16,6 +16,9 @@ struct MenuFrontendRefreshUnlockedFocusLabel;
 typedef struct MenuFrontendRefreshUnlockedFocusLabel MenuFrontendRefreshUnlockedFocusLabel;
 
 struct PreviewPositionView;
+/**
+ * @behavior Partial view of a preview model exposing its world position vector.
+ */
 struct PreviewPositionView {
     char pad[0x480];
     CVector3 position;
@@ -29,12 +32,18 @@ extern void Focus_RefreshUnlockedFocusLabel(void);
 extern void Focus_RefreshProfileStatistics(void);
 
 struct Object49C;
+/**
+ * @behavior Partial view of an overlay object that exposes the value word at offset 0x49C.
+ */
 struct Object49C {
     char pad[0x49C];
     s32 value;
 };
 
 struct PreviewFacingView;
+/**
+ * @behavior Partial view of a preview model exposing its facing vector.
+ */
 struct PreviewFacingView {
     char pad[0x48C];
     CVector3 facing;
@@ -56,6 +65,9 @@ typedef struct PreviewPositionView PreviewPositionView;
 
 
 struct PreviewAngleView;
+/**
+ * @behavior Partial view of a preview model exposing its rotation angle.
+ */
 struct PreviewAngleView {
     char pad[0x498];
     s32 angle;
@@ -73,12 +85,18 @@ struct NodeFrontendAnimateSlotSelectionMenu;
 typedef struct NodeFrontendAnimateSlotSelectionMenu NodeFrontendAnimateSlotSelectionMenu;
 
 struct FrontendPreviewMenuView;
+/**
+ * @behavior Partial view of a frontend preview menu that exposes the start of its model data.
+ */
 struct FrontendPreviewMenuView {
     char pad0[8];
     char model[1];
 };
 
 struct ProfileStatisticsScreen;
+/**
+ * @behavior Profile statistics screen holding a handle, an index and the formatted kills, wins, deaths, score and count text buffers.
+ */
 struct ProfileStatisticsScreen {
     void *handle;
     char pad4[0x10C - 4];
@@ -93,6 +111,9 @@ struct ProfileStatisticsScreen {
 
 
 struct NodeFrontendAnimateSlotSelectionMenu;
+/**
+ * @behavior Slot selection menu node holding a style byte and the x and y screen position that the frontend animates.
+ */
 struct NodeFrontendAnimateSlotSelectionMenu {
     char pad0[0x10];
     u8 style;
@@ -103,6 +124,9 @@ struct NodeFrontendAnimateSlotSelectionMenu {
 
 struct Label;
 struct MenuFrontendRefreshUnlockedFocusLabel;
+/**
+ * @behavior Partial view of a menu used to refresh the unlocked focus label, exposing the focused widget, its label and the player index.
+ */
 struct MenuFrontendRefreshUnlockedFocusLabel {
     char pad0[0xEC];
     struct MenuWidget *focus;
@@ -119,6 +143,9 @@ typedef struct FrontendPreviewMenuView FrontendPreviewMenuView;
 
 
 struct OverlayWidgetListView;
+/**
+ * @behavior Partial view of an overlay widget list holding the item count followed by the item pointers.
+ */
 struct OverlayWidgetListView {
     char pad[0x48];
     int count;
@@ -130,6 +157,9 @@ struct OverlayWidgetListView {
 
 struct FrontendPanelTransitionView;
 struct NodeFrontendAnimateSlotSelectionMenu;
+/**
+ * @behavior Frontend panel transition state holding the left and right slot nodes with their steps, the state, timer, fade, group nodes and alpha step.
+ */
 struct FrontendPanelTransitionView {
     char pad0[4];
     void *handle;

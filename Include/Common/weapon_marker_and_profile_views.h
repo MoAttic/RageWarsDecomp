@@ -8,6 +8,9 @@
 #include "Common/resident_event_handler.h"
 struct WeaponFireState;
 struct WeaponMarkerControllerView;
+/**
+ * @behavior Partial view of a weapon marker controller with its callback owner and two remaining time counters.
+ */
 struct WeaponMarkerControllerView {
     char pad0[0x30];
     void * callback_owner;
@@ -24,6 +27,9 @@ typedef struct WeaponHandOffsetView WeaponHandOffsetView;
 
 
 union PlayerProfileOwnerReference;
+/**
+ * @behavior Owner reference stored as a raw address word or read as a character pointer.
+ */
 union PlayerProfileOwnerReference {
     s32 address;
     char * pointer;
@@ -33,6 +39,9 @@ union PlayerProfileOwnerReference;
 typedef union PlayerProfileOwnerReference PlayerProfileOwnerReference;
 
 struct PlayerProfileWeaponView;
+/**
+ * @behavior Partial view of a player profile exposing the camera owner reference at 0x5D8 and the selected action at 0x62E.
+ */
 struct PlayerProfileWeaponView {
     char pad0[0x5DC];
     PlayerProfileOwnerReference camera;
@@ -49,6 +58,9 @@ struct ObjectWeaponsNextAvailableWeapon;
 typedef struct ObjectWeaponsNextAvailableWeapon ObjectWeaponsNextAvailableWeapon;
 
 struct WeaponMarkerActorContext;
+/**
+ * @behavior Partial view of an actor context exposing a state flag byte and the owner pointer at offset 0x1D8.
+ */
 struct WeaponMarkerActorContext {
     char pad0[0x1];
     u8 stateFlag;
@@ -62,6 +74,9 @@ extern int g_weaponHandMirrorX;
 extern float g_weaponMarkerDeltaScale;
 
 struct WeaponMarkerCallbackView;
+/**
+ * @behavior Partial view of a weapon marker exposing its two argument callback pointer at offset 0x5C.
+ */
 struct WeaponMarkerCallbackView {
     unsigned char padding_0[92];
     void (*callback)(void *, void *);
@@ -71,6 +86,9 @@ extern void Weaponai_InitializeSwitchForSingleRound(void *actor, struct WeaponFi
 
 
 struct ObjectWeaponsNextAvailableWeapon;
+/**
+ * @behavior Partial view of a player weapon inventory with 43 weapon values at offset 0x603 and the selected weapon index.
+ */
 struct ObjectWeaponsNextAvailableWeapon {
     s8 pad603[0x603];
     s8 values[43];
@@ -79,6 +97,9 @@ struct ObjectWeaponsNextAvailableWeapon {
 
 
 struct WeaponHandOffsetView;
+/**
+ * @behavior Partial view of a weapon exposing its hand offset vector at offset 0x38.
+ */
 struct WeaponHandOffsetView {
     unsigned char padding_0[56];
     CVector3 handOffset;
@@ -96,6 +117,9 @@ typedef struct WeaponMarkerControllerView WeaponMarkerControllerView;
 
 
 struct WeaponMarkerActorView;
+/**
+ * @behavior Partial view of a player actor exposing selected action, pose, weapon, recenter suppression, cooldown and reaction flags.
+ */
 struct WeaponMarkerActorView {
     char pad0[0x62E];
     s16 selectedAction;
@@ -120,6 +144,9 @@ typedef struct WeaponMarkerActorContext WeaponMarkerActorContext;
 
 
 struct WeaponAnimationState;
+/**
+ * @behavior Partial view of a weapon animation exposing its playback speed at offset 0x168.
+ */
 struct WeaponAnimationState {
     char pad0[0x168];
     f32 speed;
@@ -159,6 +186,9 @@ typedef struct WeaponAnimationState WeaponAnimationState;
 extern int g_weaponHandMirrorY;
 
 struct PlayerProfileAttachmentView;
+/**
+ * @behavior Partial view of an attachment exposing its scale vector at offset 0x50 and its owner pointer at 0x1D8.
+ */
 struct PlayerProfileAttachmentView {
     char pad0[0x50];
     CVector3 scale;
@@ -172,7 +202,13 @@ extern float g_ammoCostScreenMessageDuration;
 
 
 
+/**
+ * @behavior Marker node with an active flag, an extra word and matrix sets used to draw weapon markers.
+ */
 typedef struct MarkerNode { u8 pad0[0x1214]; s32 active; u8 pad1218[0x264]; s32 extra; u32 matrices[4][16], extraMatrices[4][16]; } MarkerNode;
+/**
+ * @behavior Partial view of an actor exposing its marker node pointer at offset 0x1D8.
+ */
 typedef struct MarkerActor { u8 pad0[0x1D8]; MarkerNode *node; } MarkerActor;
 extern s32 g_lightingBufferIndex;
 extern struct UnitVtx g_weaponRedMarkerVertices[];

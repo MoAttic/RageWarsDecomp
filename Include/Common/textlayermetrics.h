@@ -28,6 +28,9 @@ struct LayeredText;
 typedef struct LayeredText LayeredText;
 
 struct LayeredText;
+/**
+ * @behavior Layered text entry with a mode, flags, spacing and a per language array of message strings.
+ */
 struct LayeredText {
     int value;
     short mode;
@@ -43,6 +46,9 @@ struct LayeredText {
 };
 
 struct StyledMenuTextPanel;
+/**
+ * @behavior Styled menu text panel with selected index, screen position, entry list and count, alpha and fade, shadow state and bounds data.
+ */
 struct StyledMenuTextPanel {
     s16 selectedIndex;
     s16 x; /* 0x02 */
@@ -59,6 +65,9 @@ struct StyledMenuTextPanel {
 };
 
 struct PakMenuInputStateView;
+/**
+ * @behavior Partial view of a Controller Pak menu exposing its held buttons, newly pressed buttons and first history word.
+ */
 struct PakMenuInputStateView {
     char pad00[0xB0];
     s32 buttons;
@@ -89,6 +98,9 @@ struct PreviewWidget;
 typedef struct PreviewWidget PreviewWidget;
 
 struct PreviewWidget;
+/**
+ * @behavior Menu preview widget with a position and depth, a direction vector and a size.
+ */
 struct PreviewWidget {
     float x;
     float y;
@@ -103,6 +115,9 @@ struct PreviewWidget {
 };
 
 struct MenuCharacterPreviewState;
+/**
+ * @behavior Character preview state in a menu holding the selection, a preview widget, an embedded actor, an active flag and a size.
+ */
 struct MenuCharacterPreviewState {
     int selection;
     PreviewWidget model;
@@ -116,6 +131,9 @@ struct MenuCharacterPreviewState;
 struct MenuPreviewSelectionView;
 
 struct PakMenuVirtualNode;
+/**
+ * @behavior Controller Pak menu node with a virtual function table pointer at offset 0x14 and a link to the next node.
+ */
 struct PakMenuVirtualNode {
     char pad0[0x14];
     void **vtable;

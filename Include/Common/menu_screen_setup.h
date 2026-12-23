@@ -10,16 +10,22 @@
 struct SetupScreen;
 struct MenuWidget;
 struct StateFrontendInitModelPreviewTransform;
-/* Native model calls copy three 32-bit words by value. The float view
- * preserves the actual coordinate bits through that owning word contract. */
+/**
+ * @behavior Model coordinate vector viewed either as three floats or as three 32-bit words, so native calls copy the exact bits.
+ */
 typedef union SetupModelVector { CVector3 value; Triple words; } SetupModelVector;
-/* Five retained model records start at +8, with native stride 0xC0. */
+/**
+ * @behavior One 192-byte model preview record of the setup screen, viewed as initial transform, rotation, rotation speed or raw bytes.
+ */
 typedef union SetupScreenModel {
     StateFrontendInitModelPreviewTransform initial;
     struct PreviewRotationView rotation;
     struct ModelPreviewRotationSpeedView offset;
     u8 record[192];
 } SetupScreenModel;
+/**
+ * @behavior Setup screen state with its window, five model preview records, widget lists, selection, category and pulse phase.
+ */
 typedef struct SetupScreen {
     void *window;
     s32 reservedWord;

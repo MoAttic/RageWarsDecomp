@@ -4,6 +4,9 @@
 
 typedef struct LldivResult LldivResult;
 
+/**
+ * @behavior Holds the 64-bit quotient and remainder produced by a signed long long division.
+ */
 struct LldivResult {
     s64 quot;
     s64 rem;

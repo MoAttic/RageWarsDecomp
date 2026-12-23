@@ -3,10 +3,10 @@
 #include "types.h"
 #include "MenuChoice/frontend_initplaymodemenu.h"
 struct Shared_PlayerSettingsRecord;
-/* Actual 0x96-byte player-settings records based at Game+0xD0.
- * ROM joining-player stores (+0x78/+0x7F) and exact transition caller
- * reads (+0x80/+0x95) corroborate the shared record. */
 typedef struct Shared_PlayerSettingsRecord Shared_PlayerSettingsRecord;
+/**
+ * @behavior Settings record of one player in the match, 0x96 bytes holding results scores, owned weapons, loadout levels, character, costume, name, team and control mode.
+ */
 struct Shared_PlayerSettingsRecord {
     char pad0[2];
     s16 unknown02; /* +0x02: results halfword, Player_FormatPlayerResultHalfword */

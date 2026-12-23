@@ -21,6 +21,9 @@ struct Probe;
 typedef struct Probe Probe;
 
 struct SoundRequest;
+/**
+ * @behavior Describes a positional sound request with its kind, world position, owner and flags.
+ */
 struct SoundRequest {
     s32 kind;
     CVector3 position;
@@ -41,6 +44,9 @@ struct ActorDirectionTiltInput;
 typedef struct ActorDirectionTiltInput ActorDirectionTiltInput;
 
 struct ActorDirectionTiltInput;
+/**
+ * @behavior Carries an actor state byte and its direction vector as the input for the direction tilt calculation.
+ */
 struct ActorDirectionTiltInput {
     u8 state;
     u8 pad[0x43];
@@ -49,6 +55,9 @@ struct ActorDirectionTiltInput {
 
 
 struct Probe;
+/**
+ * @behavior Describes a collision probe ray with its start position and direction vector.
+ */
 struct Probe {
     char pad0[0x18];
     CVector3 start;
@@ -61,6 +70,9 @@ struct SoundRequest;
 typedef struct SoundRequest SoundRequest;
 
 
+/**
+ * @behavior Describes an actor collision resource with its kind, flags, radius, class specific heights and collision extent.
+ */
 typedef struct {
     s32 kind;
     u8 pad4[0x10];
@@ -85,7 +97,9 @@ typedef struct {
     f32 valueF8; /* 0xF8 */
 } Resource_u1;
 
-/* Kind 2 uses a collision-mode halfword followed by three shape dimensions. */
+/**
+ * @behavior Describes a kind 2 collision resource with a collision mode halfword followed by the height, width and depth of its shape.
+ */
 typedef struct CollisionShapeResource {
     s32 kind;
     u8 pad4[0x14];
@@ -96,12 +110,18 @@ typedef struct CollisionShapeResource {
     u8 pad24[4];
     f32 depth; /* 0x28 */
 } CollisionShapeResource;
+/**
+ * @behavior Overlays an actor state record to expose the height delta at offset 0x6F4 and the active flag at offset 0x80C.
+ */
 typedef struct {
     u8 pad0[0x6F4];
     f32 heightDelta; /* 0x6F4: AiProfile.heightDelta */
     u8 pad6F8[0x80C - 0x6F8];
     s32 active; /* 0x80C */
 } State_u1;
+/**
+ * @behavior Overlays an actor record to expose its kind, position, yaw, flags, active flag, collision resource and state pointer.
+ */
 typedef struct {
     u8 kind;
     u8 pad1[7];

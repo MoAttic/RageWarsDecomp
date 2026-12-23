@@ -2,6 +2,9 @@
 #define COMMON_LOCALDECODERANGE_H
 #include "Engine/folded_constants.h"
 #include "types.h"
+/**
+ * @behavior Tracks playback of one animation, with the current and next frame, frame count, blend flag and resource pointer.
+ */
 struct Anim {
     s32 time;
     s16 current;
@@ -63,6 +66,9 @@ struct PolytrakWordAndTripleRecord;
 typedef struct PolytrakWordAndTripleRecord PolytrakWordAndTripleRecord;
 
 struct Pack;
+/**
+ * @behavior Header of a packed resource holding an entry count followed by the offset of each entry.
+ */
 struct Pack {
     s32 count;
     s32 offsets[1];
@@ -100,6 +106,9 @@ typedef struct TrackBitarrayExpandCurveSamples TrackBitarrayExpandCurveSamples;
 struct PolytrakWordAndTripleRecord;
 
 
+/**
+ * @behavior Playback state of a game animation with a float time, current and next frame, frame count and resource pointer.
+ */
 typedef struct CGameAnimateState_t {
     f32 time;
     s16 current,next,frames;

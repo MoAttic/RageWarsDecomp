@@ -7,6 +7,9 @@
 struct FieldRow;
 struct MenuFrontendUpdatePlayModeMenu;
 struct StateMenuUpdateScrollingChoiceScreen;
+/**
+ * @behavior State of a scrolling choice screen, holding its parent menu, list widget, input delay, target value and seen flag.
+ */
 struct StateMenuUpdateScrollingChoiceScreen {
     struct MenuFrontendUpdatePlayModeMenu *menu;
     char pad4[0x8 - 0x4];
@@ -18,6 +21,9 @@ struct StateMenuUpdateScrollingChoiceScreen {
 
 struct MenuMenuCreateTitleButtonScreen;
 struct ResourceSmpFlickerCreateFlickerWidget;
+/**
+ * @behavior State of a title button screen, holding its title and button pointers, flicker item, item count and selection.
+ */
 struct MenuMenuCreateTitleButtonScreen {
     void *title;
     void *button;
@@ -33,6 +39,9 @@ typedef struct MenuListScreen MenuListScreen;
 
 struct Label;
 struct MenuStepState;
+/**
+ * @behavior State of a menu step, holding the menu pointer, a value, the current item, its label and trailing text.
+ */
 struct MenuStepState {
     void *menu;
     char pad4[0x20 - 4];
@@ -44,6 +53,9 @@ struct MenuStepState {
 };
 
 struct MenuListScreen;
+/**
+ * @behavior List screen state holding two panels, three list widgets, the current selection and the window pointer.
+ */
 struct MenuListScreen {
     void *panels[2];
     void *listB;
@@ -53,6 +65,9 @@ struct MenuListScreen {
     void *window;
 };
 
+/**
+ * @behavior State of the player settings entry screen, holding the pointers to its five list and widget objects.
+ */
 typedef struct StateMenuSelectPlayerSettingsEntry {
     char pad0[8];
     void *c;

@@ -5,12 +5,16 @@
 struct RouteChaseBot;
 struct RouteChasePlayer;
 struct RouteChaseThing;
-/* Chase and patrol records retained by the legacy US revision C and its exact
- * native identity measurements. Named members preserve those measured offsets. */
+/**
+ * @behavior Chase target record from the legacy US revision C that exposes the world position at offset 0x8.
+ */
 typedef struct RouteChaseThing {
     u8 pad0[8];
     CVector3 pos;
 } RouteChaseThing;
+/**
+ * @behavior Chase bot record that tracks the current route node, goal, destination, target and arrival state at measured offsets.
+ */
 typedef struct RouteChaseBot {
     struct RouteChaseThing *self;
     s32 node;
@@ -30,10 +34,16 @@ typedef struct RouteChaseBot {
     u8 pad228[0x10];
     s32 arrived;
 } RouteChaseBot;
+/**
+ * @behavior Chase view of a player that reaches the controlling RouteChaseBot at offset 0x1454.
+ */
 typedef struct RouteChasePlayer {
     u8 pad0[0x1454];
     struct RouteChaseBot *bot;
 } RouteChasePlayer;
+/**
+ * @behavior Chase view of an actor that reaches its RouteChasePlayer at offset 0x1D8.
+ */
 typedef struct RouteChaseActor {
     u8 pad0[0x1D8];
     struct RouteChasePlayer *player;

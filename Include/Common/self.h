@@ -9,6 +9,9 @@ extern float g_wheelNegativeAngleWrap;
 
 struct Self;
 struct BrainNavUpdateVisiblePursuit;
+/**
+ * @behavior Partial player actor view that exposes position, flags, yaw, slot and strafe, plus the brain pointer used for navigation.
+ */
 struct Self {
     char pad0[8];
     CVector3 pos;
@@ -26,6 +29,9 @@ struct Self {
     struct BrainNavUpdateVisiblePursuit *brain;
 };
 
+/**
+ * @behavior Partial bot brain view for visible pursuit that holds the route, route nodes, target, clearance values and visibility counters.
+ */
 struct BrainNavUpdateVisiblePursuit {
     struct Self *player;
     s32 route;
@@ -64,6 +70,9 @@ typedef struct CloseAttackActor CloseAttackActor;
 
 struct CloseAttackActor;
 struct CloseAttackBrain;
+/**
+ * @behavior Partial player actor view for close attack logic that exposes position, yaw, slot, strafe, forward, buttons and brain.
+ */
 struct CloseAttackActor {
     char pad0[8];
     CVector3 pos;
@@ -84,6 +93,9 @@ struct CloseAttackActor {
     struct CloseAttackBrain *brain;
 };
 
+/**
+ * @behavior Partial bot brain view for close attack logic that holds route data, target, combat state, attack pattern and fire timer.
+ */
 struct CloseAttackBrain {
     struct CloseAttackActor *player;
     s32 route;
@@ -122,6 +134,9 @@ typedef struct BrainNavUpdateVisiblePursuit BrainNavUpdateVisiblePursuit;
 
 
 struct WheelProbeState;
+/**
+ * @behavior State of the wheel probe that holds an active flag, a timer, two sets of eight probe values, a level and a ready flag.
+ */
 struct WheelProbeState {
     s32 active;
     char pad4[0x1CC - 4];
@@ -134,6 +149,9 @@ struct WheelProbeState {
 };
 
 struct SweepHit;
+/**
+ * @behavior Result of a sweep test that exposes the hit position at offset 0xE4 and the kind of surface hit.
+ */
 struct SweepHit {
     char pad0[0xE4];
     CVector3 pos;
@@ -143,6 +161,9 @@ struct SweepHit {
 
 
 struct WheelProbeClipState;
+/**
+ * @behavior Clip playback state of the wheel probe that holds the clip pointer and the current frame.
+ */
 struct WheelProbeClipState {
     void *clip;
     char pad4[0x1C8];

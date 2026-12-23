@@ -63,6 +63,9 @@ extern float g_playerLateralLeapDuration;
 
 
 struct PlayerSequenceRunEndStateView;
+/**
+ * @behavior Overlays a player record to expose the burst request and the action flag frame counter used at the end of a run.
+ */
 struct PlayerSequenceRunEndStateView {
     unsigned char padding_0[572];
     s32 burstRequest;
@@ -110,6 +113,9 @@ extern void Player_ResetStunFlags(void *actorState);
 extern void Player_EmptyHandlerBeforeAimPreviousPositionAtReset_de(void);
 
 struct PlayerSequenceRunEndActorView;
+/**
+ * @behavior Overlays a player actor to expose its scale, pose timer, reaction flags, tint state, overkill value and controller pointer at the end of a run.
+ */
 struct PlayerSequenceRunEndActorView {
     char pad0[0x50];
     f32 scaleX;
@@ -136,6 +142,9 @@ extern float g_playerFloatReverseAnimationThreshold;
 
 
 struct PlayerStrafeVelocityView;
+/**
+ * @behavior Overlays a player record to expose its strafe velocity at offset 1700 and its lateral leap speed.
+ */
 struct PlayerStrafeVelocityView {
     unsigned char padding_0[1700];
     f32 strafe;

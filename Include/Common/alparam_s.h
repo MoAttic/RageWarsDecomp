@@ -13,6 +13,9 @@ struct ALFilter_s;
 typedef struct ALFilter_s ALFilter_s;
 
 struct ALFilter_s;
+/**
+ * @behavior Base audio filter node. Holds the upstream source, command handler, parameter setter, input and output pointers and the filter type.
+ */
 struct ALFilter_s {
     struct ALFilter_s *source;
     void *handler;
@@ -43,6 +46,9 @@ enum {
     AL_FILTER_SET_FXAMT = 16
 };
 struct ALParam_s;
+/**
+ * @behavior Audio parameter update node. Holds the next link, delta time, update type and two data unions of int, float or pointer.
+ */
 struct ALParam_s {
     struct ALParam_s *next;
     s32 delta;
@@ -58,9 +64,11 @@ struct ALParam_s {
         void *p;
     } moredata;
 };
-/* AL_FILTER_START_VOICE update: optional unity pitch, then the wavetable to start. */
 struct ALStartParam;
 typedef struct ALStartParam ALStartParam;
+/**
+ * @behavior Update for AL_FILTER_START_VOICE. Holds the optional unity pitch and the wavetable to start.
+ */
 struct ALStartParam {
     struct ALParam_s *next;
     s32 delta;
@@ -68,10 +76,12 @@ struct ALStartParam {
     s16 unity;
     void *wave;
 };
-/* AL_FILTER_FREE_VOICE update: the physical voice to return to the synth driver. */
 struct PVoice_s;
 struct ALFreeParam;
 typedef struct ALFreeParam ALFreeParam;
+/**
+ * @behavior Update for AL_FILTER_FREE_VOICE. Holds the physical voice to return to the synth driver.
+ */
 struct ALFreeParam {
     struct ALParam_s *next;
     s32 delta;
@@ -82,6 +92,9 @@ struct ALFreeParam {
 struct ALEnvMixer;
 struct ALFilter_s;
 struct ALParam_s;
+/**
+ * @behavior Envelope mixer filter. Holds pan, volume, left and right volume ramps, dry and wet amounts and the pending control update list.
+ */
 struct ALEnvMixer {
     ALFilter_s filter;
     void *state;
@@ -109,6 +122,9 @@ struct ALEnvMixer {
 typedef signed short AudioPoleFilterState[4];
 
 struct AudioLowPassFilter;
+/**
+ * @behavior Low pass filter settings. Holds the cutoff, gain, sixteen coefficient taps and a pointer to the pole filter state.
+ */
 struct AudioLowPassFilter {
     s16 cutoff;
     s16 gain;
@@ -129,6 +145,9 @@ struct LogTab;
 typedef struct LogTab LogTab;
 
 struct LogTab;
+/**
+ * @behavior Table of eight double precision values used for logarithm lookups.
+ */
 struct LogTab {
     f64 v[8];
 };

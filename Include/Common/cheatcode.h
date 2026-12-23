@@ -2,6 +2,9 @@
 #define COMMON_CHEATCODE_H
 #include "types.h"
 struct CheatCode;
+/**
+ * @behavior Describes one cheat code with a pointer to its code sequence, its flags and the sound played when it is entered.
+ */
 struct CheatCode {
     u8 *code;
     s32 reservedWord;
@@ -10,6 +13,9 @@ struct CheatCode {
 };
 
 struct MenuPointerEntry;
+/**
+ * @behavior Holds one menu table entry made of a pointer followed by three padding words.
+ */
 struct MenuPointerEntry {
     void *ptr;
     s32 pad[3];
@@ -19,6 +25,9 @@ typedef signed int ( *MenuChoiceEventHandler)(void *, signed int, signed int, si
 
 
 struct CheatMenuInputView;
+/**
+ * @behavior Views the cheat menu state and the input word that the cheat entry handler reads.
+ */
 struct CheatMenuInputView {
     s16 state;
     char pad2[0x1E];
@@ -28,6 +37,9 @@ struct CheatMenuInputView {
 extern int g_persistedOptionUnlockFlags[];
 
 
+/**
+ * @behavior Holds the header of an encoded text entry editor with a value, a blink timer and a count, followed by the text table.
+ */
 struct EncodedTextEntry {
     s32 value;
     f32 timer; /* blink period timer of the spinner, cleared by the digit editors */

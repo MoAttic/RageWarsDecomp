@@ -23,6 +23,9 @@ typedef struct NumberPadScreen NumberPadScreen;
 
 
 struct ResourceSmpFlickerCreateFlickerWidget;
+/**
+ * @behavior Holds a menu meter with its amount, done and falling state and the flicker widget that draws the bar.
+ */
 typedef struct Meter {
     s32 amount;
     s32 done;
@@ -35,6 +38,9 @@ typedef struct Meter {
 extern float k_menuFadeOutConstants;
 
 
+/**
+ * @behavior Holds the number pad dialog with its window, list, four buttons, keypad widget, entry length, mode, value and cursor.
+ */
 struct NumberPadScreen {
     union { s32 dialog; void *title; };
     void *list;

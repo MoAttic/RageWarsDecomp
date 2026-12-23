@@ -7,6 +7,9 @@
 #include "Engine/scene.h"
 #include "Common/level_input.h"
 struct SharedPlayer;
+/**
+ * @behavior Level section header holding its size, a record count and the array of placed actor records.
+ */
 typedef struct LevelNode {
     s32 size;
     s32 count;

@@ -8,12 +8,18 @@ struct ContReadFormat;
 typedef struct ContReadFormat ContReadFormat;
 
 struct ALSynthalSndpNew;
+/**
+ * @behavior Holds the synthesizer driver state used by the sound player, reduced to the head of its player list.
+ */
 struct ALSynthalSndpNew {
     struct ALPlayer_s14 *head;
 };
 
 struct ALSndPlayeralSndpNew;
 struct ALSynthalSndpNew;
+/**
+ * @behavior Holds a sound player with its player node, event queue, next event, synthesizer driver, sound state table and timing counters.
+ */
 struct ALSndPlayeralSndpNew {
     ALPlayer_s14 node;
     ALEventQueue evtq;
@@ -45,11 +51,17 @@ struct ALSynthalSndpNew;
 typedef struct ALSynthalSndpNew ALSynthalSndpNew;
 
 struct ALGlobalsalSndpNew;
+/**
+ * @behavior Holds the global audio state, reduced to the synthesizer driver that the sound player uses.
+ */
 struct ALGlobalsalSndpNew {
     ALSynthalSndpNew drvr;
 };
 
 struct ContReadFormat;
+/**
+ * @behavior Lays out one controller read command and reply, with transmit and receive sizes, a command byte, the button bits and stick axes.
+ */
 struct ContReadFormat {
     u8 dummy;
     u8 txsize;
@@ -61,6 +73,9 @@ struct ContReadFormat {
 };
 
 struct ContPad;
+/**
+ * @behavior Holds one decoded controller reading with its button bits, stick axes and an error byte.
+ */
 struct ContPad {
     u16 button;
     s8 stick_x;
@@ -70,6 +85,9 @@ struct ContPad {
 
 
 struct ALSoundState;
+/**
+ * @behavior Tracks one playing sound with its voice, sound pointer, priority, pitch, state, volume, pan and effects mix.
+ */
 struct ALSoundState {
     ALVoice voice;
     void *sound;

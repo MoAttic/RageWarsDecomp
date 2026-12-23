@@ -9,6 +9,9 @@ extern void SoundElement_StopAudioByKey(s32 matchingKey);
 
 
 struct MusicTrackVolumeView;
+/**
+ * @behavior Overlays one music sequence player and tracks its volume, applied volume, fade step and target gain.
+ */
 struct MusicTrackVolumeView {
     struct GameAudioContext *context;
     char pad4[0x10];

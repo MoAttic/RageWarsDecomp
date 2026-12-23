@@ -21,6 +21,9 @@ typedef struct EffectDesc EffectDesc;
 
 
 struct EffectDesc;
+/**
+ * @behavior Description of a scene effect to spawn. Holds the effect id, position, owner, count, direction, color, scale and variant.
+ */
 struct EffectDesc {
     u8 id;
     char pad1[7];
@@ -41,6 +44,9 @@ extern struct SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *
 extern void *Animpool_AcquireSceneEffect(s32 effectPool, s32 *referenceCount);
 
 struct RecordAnimPoolSpawnAnimationObject;
+/**
+ * @behavior Animation object view read when spawning from the animation pool. Exposes a count and an angle at offset 0x1C.
+ */
 struct RecordAnimPoolSpawnAnimationObject {
     char pad0[0x1C];
     u16 count;
@@ -54,6 +60,9 @@ typedef struct ResourceEntry ResourceEntry;
 
 
 struct Six;
+/**
+ * @behavior Record of six consecutive 32 bit integers.
+ */
 struct Six {
     int a;
     int b;
@@ -83,6 +92,9 @@ extern void Gastate_ReleaseAnimationResource(struct AnimationResourceHandleView 
 
 
 struct ResourceEntry;
+/**
+ * @behavior Resource table entry holding a span value and an element count as 16 bit fields.
+ */
 struct ResourceEntry {
     u16 reservedHalf;
     u16 span;
@@ -96,7 +108,9 @@ typedef struct Six Six;
 /* The list Animpool_ReleaseSceneEffect appends its record to. */
 
 
-/* Eight-byte easing parameters returned for a motion animation segment. */
+/**
+ * @behavior Eight byte easing parameters returned for a motion animation segment. Holds the frame count and the start and end values.
+ */
 typedef struct AnimationBlendEntry {
     u16 frames;
     u8 reserved2[3];

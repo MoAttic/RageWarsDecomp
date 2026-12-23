@@ -9,6 +9,9 @@ struct SessionInitializeHandler;
 struct RoundSessionItemStateView;
 typedef struct RoundSessionItemStateView RoundSessionItemStateView;
 
+/**
+ * @behavior Handler slot that holds the callback run with the session context when a round session initializes.
+ */
 struct SessionInitializeHandler {
     void (*callback)(void *sessionContext);
     s32 reservedWordFirst;

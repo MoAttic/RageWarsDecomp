@@ -9,6 +9,9 @@
 #include "Pools/pools.h"
 struct GameplayCamera;
 struct UnitVp;
+/**
+ * @behavior Viewport descriptor holding four signed 16 bit scale values and four translation values for the display list viewport command.
+ */
 struct UnitVp {
     s16 vscale[4];
     s16 vtrans[4];
@@ -22,6 +25,9 @@ typedef struct UnitVp UnitVp;
 
 typedef struct SkyLayerRuntimeView SkyLayerRuntimeView;
 struct SkyLayerRuntimeView;
+/**
+ * @behavior Packed vertex with 16 bit position, flag, texture coordinates and an RGBA color, laid out for the display list vertex command.
+ */
 typedef struct UnitVtx {
     s16 x;
     s16 y;
@@ -35,6 +41,9 @@ typedef struct UnitVtx {
     u8 a;
 } UnitVtx;
 
+/**
+ * @behavior Runtime state of one sky layer, holding its descriptor, texture scroll offsets, two vertex rows, throttle, phase, depth, scale and opacity.
+ */
 struct SkyLayerRuntimeView {
     char gap0[4];
     struct SkyLayerRuntimeView *next;
@@ -57,9 +66,10 @@ struct SkyLayerRuntimeView {
     u8 pad224[4]; /* Pool_InitEntryPool advances 0x228 bytes; scene readers end at opacity +0x220. */
 };
 
-/* Pool_InitEntryPool's four 0x228-byte entries and the scene updater's two
- * intrusive lists are the same embedded camera effect pool. */
 typedef struct Scene Scene;
+/**
+ * @behavior Embedded camera effect pool of four sky layer entries with free and active intrusive lists and an effect mask.
+ */
 struct Scene {
     SkyLayerRuntimeView entries[4];
     IntrusiveList freeObjects; /* 0x8A0 */
@@ -70,6 +80,9 @@ struct Scene {
 
 typedef struct GameplayCamera GameplayCamera;
 
+/**
+ * @behavior Header of a per player camera group, holding the camera allocation, camera array, active and view lists, last mode and layout timer.
+ */
 typedef struct RaceHeader {
     s32 allocation; /* +0x00: camera allocation handle, marked in use while drawing. */
     struct GameplayCamera *cameras; /* +0x04: allocation base used by Pools_InitGroupPools. */
@@ -81,14 +94,19 @@ typedef struct RaceHeader {
     char pad3C[4];
 } RaceHeader;
 
-/* Complete camera records and callback ABI from origin/legacy Camera_UpdateViewProjectionAndEffects_GameplayCamera.c. */
 typedef struct CameraRuntimeMode CameraRuntimeMode;
+/**
+ * @behavior Holds the current camera mode word that the camera update and callback dispatch read.
+ */
 struct CameraRuntimeMode {
     s32 mode; /* 0x0 */
 };
 
 
 typedef struct Lights Lights;
+/**
+ * @behavior Pair of directional lights, each with a color, a copy of that color and a direction vector in signed bytes.
+ */
 struct Lights {
     s8 light0R; /* 0x0 */
     s8 light0G; /* 0x1 */
@@ -118,6 +136,9 @@ struct Lights {
 
 
 typedef struct SharedCameraOwnerView SharedCameraOwnerView;
+/**
+ * @behavior Partial view of a camera owning actor, exposing its camera handle, movement flags, bob speed and next actor link.
+ */
 struct SharedCameraOwnerView {
     char pad0[0x5DC];
     s32 camera; /* 0x5DC */
@@ -130,6 +151,9 @@ struct SharedCameraOwnerView {
 };
 
 
+/**
+ * @behavior Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, fade, floor sampling, lights and effect pool state.
+ */
 struct GameplayCamera {
     char pad0[4];
     struct GameplayCamera *next; /* 0x04: camera list link */
@@ -250,6 +274,9 @@ struct GameplayCamera {
 
 
 typedef struct SharedCameraRenderView SharedCameraRenderView;
+/**
+ * @behavior Render view that embeds a gameplay camera after the render mode words and ends with the camera runtime mode.
+ */
 struct SharedCameraRenderView {
     s32 renderMode; /* 0x0 */
     s32 reservedWord; /* 0x4 */
@@ -266,6 +293,9 @@ struct SharedCameraRenderView {
 
 
 typedef struct CameraFloorSurfaceView CameraFloorSurfaceView;
+/**
+ * @behavior Partial view of a floor polygon that exposes the surface type the camera samples.
+ */
 struct CameraFloorSurfaceView {
     char pad0[0x1C];
     s32 surfaceType; /* 0x1C */
@@ -273,21 +303,27 @@ struct CameraFloorSurfaceView {
 
 
 typedef struct Shared_CameraModeCallback Shared_CameraModeCallback;
+/**
+ * @behavior Table entry holding the function pointer that the camera calls for a given camera mode.
+ */
 struct Shared_CameraModeCallback {
     s32 (*fn)(s8 *); /* 0x0 */
     s32 pad; /* 0x4 */
 };
 
 
-/* Message storage begins immediately after the owner's complete primary camera.
- * Pools_ResetPlayers and Gsky_ReleaseScreenMessageRendering operate on this
- * same 0x1208-byte object; Camera_DrawActiveViews reads its header and self. */
+/**
+ * @behavior Allocation handle with first index and count describing the message storage that follows an owner's primary camera.
+ */
 typedef struct MessageBuffer {
     s32 *allocation;
     s32 first;
     s32 count;
 } MessageBuffer;
 typedef struct ScreenMessageOwner ScreenMessageOwner;
+/**
+ * @behavior Per player screen message owner combining a camera group header, the primary camera, message storage and eight shake effects with free and active lists.
+ */
 struct ScreenMessageOwner {
     RaceHeader header;
     GameplayCamera self; /* +0x40..+0xF17 */

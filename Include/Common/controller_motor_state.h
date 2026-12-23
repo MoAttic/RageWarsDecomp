@@ -6,6 +6,9 @@ u8 __osContDataCrc(u8 *data);
 
 
 
+/**
+ * @behavior Views the controller pak handle fields that motor control reads, namely the status, the message queue address and the channel.
+ */
 typedef struct {
     s32 status;
     s32 messageQueueAddress;

@@ -4,6 +4,9 @@
 #include "Common/gameplay_camera.h"
 #include "Common/textlayermetrics.h"
 #include "Common/sessionhandlerrow.h"
+/**
+ * @behavior Frontend timing world holding the screen message viewport, elapsed time, mode transitions, fade state and menu node count.
+ */
 typedef struct TimingWorld {
  char pad0[0x255C8];
  ScreenMessageOwner viewport;
@@ -16,7 +19,9 @@ typedef struct TimingWorld {
  s32 transitionBlocked;
  s32 menuNodeCount;
 } TimingWorld;
-/* Drawing callback followed by the remaining two state-dispatch slots. */
+/**
+ * @behavior Frame callback table holding a draw callback followed by the remaining two state dispatch slots.
+ */
 typedef struct FrameCallback {
  void (*draw)(struct TimingWorld *);
  void (*auxiliary0)(struct TimingWorld *);

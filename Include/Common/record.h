@@ -22,6 +22,9 @@ extern int g_frameHeapLowMarks[16];
 extern int g_uiFrameCounter;
 
 struct RecordN64EngCreateNumericWidget;
+/**
+ * @behavior Holds a numeric menu widget with its class id, value range, wrap setting, current value and value text.
+ */
 struct RecordN64EngCreateNumericWidget {
     s32 words_00[3];
     s16 replacedMarker;

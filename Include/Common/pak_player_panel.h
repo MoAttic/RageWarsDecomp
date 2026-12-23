@@ -8,6 +8,9 @@
 
 
 struct PakPlayerPanelView;
+/**
+ * @behavior Views a 2920 byte pak player panel and exposes two state words at offsets 0x58 and 0x6C.
+ */
 struct PakPlayerPanelView {
     char pad0[0x58];
     s32 first;
@@ -18,6 +21,9 @@ struct PakPlayerPanelView {
 
 
 struct PakSavePacketView;
+/**
+ * @behavior Views a pak menu block and marks where the save packet starts at offset 0x70.
+ */
 struct PakSavePacketView {
     char pad0[0x70];
     char savePacketStart;
@@ -33,6 +39,9 @@ struct Triple;
 
 
 struct LinkedProfileOwnerRecord;
+/**
+ * @behavior Views a 400 byte profile record that is linked to an owner and exposes its id, kind, slot and place.
+ */
 struct LinkedProfileOwnerRecord {
     s32 id;
     signed char kind;
@@ -45,6 +54,9 @@ struct LinkedProfileOwnerRecord {
 
 
 struct EntryPAKInterfacePulseIdlePanelLabels;
+/**
+ * @behavior Views a pak player panel and exposes its label phase array and window pointer, which the idle pulse animation reads.
+ */
 struct EntryPAKInterfacePulseIdlePanelLabels {
     char pad0[0x2C];
     s32 phases[1];
@@ -54,6 +66,9 @@ struct EntryPAKInterfacePulseIdlePanelLabels {
 };
 
 struct PakNameRepeatView;
+/**
+ * @behavior Views a pak panel and exposes its state at offset 0x58 and its phase and timer at offset 0xBA0.
+ */
 struct PakNameRepeatView {
     char pad[0x58];
     int state;
@@ -90,6 +105,9 @@ extern int g_pakProfileRequestedPhase;
 
 
 struct IntegerStateBC0;
+/**
+ * @behavior Views a pak menu block and exposes the saved profile index at offset 3004.
+ */
 struct IntegerStateBC0 {
     unsigned char padding_0[3004];
     s32 savedProfile;
@@ -102,6 +120,9 @@ struct Triple;
 
 
 struct StatePAKInterfaceBeginLinkedProfileTransfer;
+/**
+ * @behavior Views a pak menu block and exposes the window, state, step, next, display, reset and selected fields used to begin a linked profile transfer.
+ */
 struct StatePAKInterfaceBeginLinkedProfileTransfer {
     char pad0[4];
     s32 window;

@@ -8,6 +8,9 @@ struct SharedModelTintMaterial;
 typedef struct SharedModelTintMaterial SharedModelTintMaterial;
 
 struct Mesh;
+/**
+ * @behavior Display list mesh segment holding the list, matrix, auxiliary and vertex addresses, texture scales, segmented flag and the next mesh link.
+ */
 struct Mesh {
     u32 list;
     u32 matrix;
@@ -24,6 +27,9 @@ struct Mesh;
 typedef struct Mesh Mesh;
 
 struct Material18;
+/**
+ * @behavior Partial material record exposing the flag word and the alpha byte used when blending a model group.
+ */
 struct Material18 {
     u32 flags;
     char pad4[0x13];
@@ -34,6 +40,9 @@ struct Material18;
 typedef struct Material18 Material18;
 
 struct Group18;
+/**
+ * @behavior Model geometry group holding a render mode, its material, the list of meshes and the next group link.
+ */
 struct Group18 {
     char pad0[3];
     s8 mode;
@@ -44,6 +53,9 @@ struct Group18 {
 };
 
 struct GeometryModelInstanceEntry;
+/**
+ * @behavior Queued model instance holding a data pointer, model parameters, two source half words and the next entry link.
+ */
 struct GeometryModelInstanceEntry {
     s32 *data;
     s32 modelParamFirst;
@@ -57,6 +69,9 @@ struct GeometryModelInstanceEntry {
 };
 
 struct ResourceSource;
+/**
+ * @behavior Resource source record holding flags, an identifier and two half words copied into model instance entries.
+ */
 struct ResourceSource {
     s32 flags;
     u16 id;
@@ -68,6 +83,9 @@ struct ResourceSource {
 struct GeometryModelInstanceEntry;
 struct NodeGeometryGroupModelInstances;
 struct ResourceSource;
+/**
+ * @behavior Tree node keyed by resource that holds the head and tail of its model instance list, with prev, next, left and right links.
+ */
 struct NodeGeometryGroupModelInstances {
     u32 key;
     struct ResourceSource *source;

@@ -15,6 +15,9 @@ struct Ray;
 typedef struct Ray Ray;
 
 struct PolygonCCollisionTestRayCylinder;
+/**
+ * @behavior Views a collision polygon during a ray cylinder test and exposes its type, kind, flag, hit point, normal and ray parameter.
+ */
 struct PolygonCCollisionTestRayCylinder {
     s32 type;
     s32 pad4;
@@ -33,6 +36,9 @@ struct Polygon;
 typedef struct Polygon Polygon;
 
 struct Ray;
+/**
+ * @behavior Views a collision ray and exposes its start, end and direction vectors and the nearest hit distance.
+ */
 struct Ray {
     char pad0[0x44];
     CVector3 start;
@@ -48,6 +54,9 @@ extern float g_collisionSegmentPolygonSlackFactor;
 
 
 struct Polygon;
+/**
+ * @behavior Holds a collision polygon with its type, response, kind, category, flags, up to four vertices, normal and hit result.
+ */
 struct Polygon {
     s32 type;
     f32 response; /* 0x04 */
@@ -70,6 +79,9 @@ struct MotionContactResult;
 
 
 struct CollisionContactVectorView;
+/**
+ * @behavior Views a collision record and exposes its contact vector at offset 0x18C.
+ */
 struct CollisionContactVectorView {
     char pad0[0x18C];
     Triple contactVector;
@@ -83,6 +95,9 @@ struct PolygonCCollisionTestRayCylinder;
 typedef struct PolygonCCollisionTestRayCylinder PolygonCCollisionTestRayCylinder;
 
 struct RayCCollisionTestRayCylinder;
+/**
+ * @behavior Views a ray for a cylinder test and exposes its start, end, direction, slack and the nearest polygon hit.
+ */
 struct RayCCollisionTestRayCylinder {
     char pad0[0x44];
     CVector3 start;
@@ -100,6 +115,9 @@ typedef struct Polygon PolygonCCollisionTestSegmentPolygon;
 
 struct CapsuleSweep;
 struct CCollisionInfo2_t;
+/**
+ * @behavior Holds a capsule sweep query with its radii, height, flags, surface, start and end points, slack and the nearest polygon hit.
+ */
 struct CapsuleSweep {
     char pad0[0x08];
     f32 radius; /* 0x08 */
@@ -118,12 +136,18 @@ struct CapsuleSweep {
 };
 
 struct Instance;
+/**
+ * @behavior Views a collision instance and exposes one value word at offset 0x14.
+ */
 struct Instance {
     u8 pad0[0x14];
     s32 value;
 };
 struct Input;
 struct Instance;
+/**
+ * @behavior Views the input record of a collision query and exposes its type, contact values, contact normal, instance pointer and block value.
+ */
 struct Input {
     u8 pad0[0xB0];
     s32 type;
@@ -158,6 +182,9 @@ struct CapsuleSweep;
 
 
 struct Range;
+/**
+ * @behavior Holds a collision range with a low and high bound, a count, an extra value and a limit.
+ */
 struct Range {
     char pad[8];
     f32 low;
@@ -174,6 +201,9 @@ struct Range {
 
 struct Instance;
 struct CCollisionResults;
+/**
+ * @behavior Holds the results of a collision test: hit instances, vectors, contact flags, contact values and the particle velocity.
+ */
 struct CCollisionResults {
     struct Instance *instance0;
     s32 instanceValue4;
@@ -207,6 +237,9 @@ typedef struct CollisionPolygonNormalView CollisionPolygonNormalView;
 struct Reusable;
 
 struct CollisionPolygonNormalView;
+/**
+ * @behavior Views a collision polygon and exposes its normal vector at offset 0x48.
+ */
 struct CollisionPolygonNormalView {
     char pad0[0x48];
     Triple normal;
@@ -217,6 +250,9 @@ typedef struct CollisionSegmentSurface CollisionSegmentSurface;
 
 
 struct CollisionSegmentSurface;
+/**
+ * @behavior Views a collision surface used by segment tests and exposes its limits pointer, corner coordinates and height.
+ */
 struct CollisionSegmentSurface {
     char pad0[0x40];
     struct CollisionSegmentLimit *limits;

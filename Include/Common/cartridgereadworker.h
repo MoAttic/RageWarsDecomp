@@ -2,6 +2,9 @@
 #define COMMON_CARTRIDGEREADWORKER_H
 #include "types.h"
 #include "Common/vector.h"
+/**
+ * @behavior Holds one playing sound voice with its sound handle and keys, stereo levels, attenuation, priority, position, envelope and release flags.
+ */
 struct Voice {
     s32 soundHandleIndex;
     s32 sound;
@@ -48,6 +51,9 @@ typedef struct Voice Voice;
 struct Chunk;
 
 struct CartridgeReadWorker;
+/**
+ * @behavior Holds the cartridge read thread with its request and completion message queues, its stack and the available and pending request lists.
+ */
 struct CartridgeReadWorker {
     u8 reserved[0x230];
     OSMesgQueue requestQueueStorage; /* +0x230 */
@@ -100,6 +106,9 @@ typedef struct Chunk Chunk;
 struct SoundVoiceGroupRecord;
 
 struct Window;
+/**
+ * @behavior Describes one audio sample DMA window as a linked list node with a ROM base address, the frame it was used and its buffer.
+ */
 struct Window {
     struct Window *next;
     struct Window *prev;
@@ -131,6 +140,9 @@ extern u32 g_audioDmaPendingReadCount;
 struct AudioDmaState;
 
 struct CacheEntry;
+/**
+ * @behavior Holds one audio cache entry as a linked list node with a lookup key, a state, a size and 128 bytes of cached data.
+ */
 struct CacheEntry {
     struct CacheEntry *next;
     void *key;

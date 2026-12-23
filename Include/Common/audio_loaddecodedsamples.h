@@ -45,6 +45,9 @@ struct CacheResourceNode;
 
 
 struct ALLoadFilter48_2;
+/**
+ * @behavior Sample loading filter of 0x48 bytes. Holds its filter, state, loop, wave table, DMA callback and state, and sample position counters.
+ */
 struct ALLoadFilter48_2 {
     ALFilter_s14 filter;
     void *state;
@@ -76,12 +79,18 @@ extern float g_audioTransformTertiaryScale;
 extern float g_audioSamplePositiveRoundingBias;
 
 
+/**
+ * @behavior Frame of transformed audio data. Holds sixteen band scales and 256 transform coefficients.
+ */
 typedef struct TransformAudioFrame {
     s16 bandScales[16];
     u8 reserved20[0xA0 - 0x20];
     s16 coefficients[256];
 } TransformAudioFrame;
 
+/**
+ * @behavior State of the sample decoder. Holds the source and cursor pointers, counters and a packed transport frame that is also read as a transform frame.
+ */
 typedef struct DecodeState {
     s32 first;
     s32 third;
@@ -101,17 +110,25 @@ extern unsigned short g_audioDecodeBitsLeft;
 extern s16 g_audioDecodeFrameHeaderRead;
 extern s16 g_audioTransformTablesInitialized;
 
-/* Dictionary decoder records, shared by the block and phrase streams. */
+/**
+ * @behavior Dictionary tree node shared by the block and phrase streams. Holds two 16 bit child values.
+ */
 typedef struct DecodeNode {
     u16 first;
     u16 second;
 } DecodeNode;
 
+/**
+ * @behavior Decoded dictionary sample. Holds a tag and a value as 16 bit fields.
+ */
 typedef struct DecodeSample {
     u16 tag;
     u16 value;
 } DecodeSample;
 
+/**
+ * @behavior Dictionary phrase of the decoder. Holds up to 64 decoded samples and their count at offset 0x1A0.
+ */
 typedef struct DecodePhrase {
     u8 pad0[0xA0];
     DecodeSample samples[64];
@@ -119,6 +136,9 @@ typedef struct DecodePhrase {
     u8 pad1A4[0x14];
 } DecodePhrase;
 
+/**
+ * @behavior Decode table for one block kind. Holds symbol range, escape and zero run settings, the code width, the phrase array and the tree pointer.
+ */
 typedef struct DecodeTable {
     s32 minimum;
     s32 maximum;
@@ -134,6 +154,9 @@ typedef struct DecodeTable {
 /* The four decode tables the decode block records point at. */
 extern struct DecodeTable g_audioDecodeTables[4];
 
+/**
+ * @behavior Record describing one block of the decoder. Holds the kind, start, length, offset and the decode table pointer.
+ */
 typedef struct DecodeBlock {
     s32 kind;
     s32 start;

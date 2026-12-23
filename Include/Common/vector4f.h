@@ -20,6 +20,9 @@ struct CQuatern_t;
 typedef struct CQuatern_t CQuatern;
 
 struct CQuatern_t;
+/**
+ * @behavior Quaternion with x, y, z and w float components.
+ */
 struct CQuatern_t {
     float x;
     float y;
@@ -28,18 +31,27 @@ struct CQuatern_t {
 };
 
 struct PlayerWeaponStateView;
+/**
+ * @behavior Partial view of a player exposing the current weapon action code at offset 0x650.
+ */
 struct PlayerWeaponStateView {
     char pad0[0x650];
     s16 action;
 };
 
 struct CompactOptionsPageView;
+/**
+ * @behavior Partial view of a compact options page exposing its flag word at offset 0xC.
+ */
 struct CompactOptionsPageView {
     char pad0[0xC];
     s32 flagWord;
 };
 
 struct Hook;
+/**
+ * @behavior Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
+ */
 struct Hook {
     char pad[8];
     void (*fn)(void *, void *);
@@ -52,6 +64,9 @@ typedef struct Hook Hook;
 
 
 struct WeaponGlobalRuntimeView;
+/**
+ * @behavior View of the global weapon runtime state exposing its class mode value.
+ */
 struct WeaponGlobalRuntimeView {
     int classMode;
 };
@@ -86,6 +101,10 @@ struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
 struct View;
+/**
+ * @behavior Player record read through overlapping unions that expose team, position, model, track and next player links.
+ * Player arrays use a 0x16E8 byte stride.
+ */
 struct SharedPlayer {
     union {
         struct {
@@ -1515,6 +1534,9 @@ struct SharedPlayer {
     u32 pad16E4; /* Player-array stride is 0x16E8. */
 };
 
+/**
+ * @behavior Turret rider view holding the targeted player, a heading angle and the aim or position vector.
+ */
 struct TurretRiderTargetView {
     char pad0[0x80];
     struct SharedPlayer *target;
@@ -1532,6 +1554,9 @@ struct TurretRiderTargetView {
 typedef struct TurretRiderTargetView TurretRiderTargetView;
 
 struct WeaponFireState;
+/**
+ * @behavior Weapon firing state with animation table, trigger mode, queued action, charge, spin, cooldown and remaining rounds.
+ */
 struct WeaponFireState {
     char pad0[0x2C];
     struct AiBehaviourTable *animation;
@@ -1562,6 +1587,9 @@ union FloatOrWord;
 typedef union FloatOrWord FloatOrWord;
 
 union FloatOrWord;
+/**
+ * @behavior Four byte value read either as a float or as a signed word.
+ */
 union FloatOrWord {
     f32 value;
     s32 word;
@@ -1581,6 +1609,9 @@ struct SliderTransitionView;
 typedef struct SliderTransitionView SliderTransitionView;
 
 struct SettingsE;
+/**
+ * @behavior Partial view of a settings block exposing the player count byte at offset 0xD.
+ */
 struct SettingsE {
     char pad0[0xD];
     u8 players;
@@ -1598,12 +1629,18 @@ typedef struct SoundPlayerStateTableView SoundPlayerStateTableView;
 
 
 struct NavigationNodeCostView;
+/**
+ * @behavior Partial view of a navigation node exposing its travel cost at offset 0x18.
+ */
 struct NavigationNodeCostView {
     char pad0[0x18];
     f32 cost;
 };
 
 struct SliderStepRecord;
+/**
+ * @behavior Partial view of a slider step record exposing its active state at offset 0x54.
+ */
 struct SliderStepRecord {
     char pad0[0x54];
     s32 activeState;
@@ -1616,6 +1653,9 @@ struct Info;
 typedef struct Info Info;
 
 struct Info;
+/**
+ * @behavior Twenty byte effect info record followed by a waypoint response scale at offset 0x14.
+ */
 struct Info {
     unsigned char raw[20];
     f32 scale; /* 0x14: waypoint response scale */
@@ -1624,6 +1664,9 @@ struct Info {
 struct Shared_Actor;
 struct Shared_Entity;
 struct Shared_Variant;
+/**
+ * @behavior Actor record with color, subtype, variant pointer, action, weapon flags, six effect infos and an entity pointer.
+ */
 struct Shared_Actor {
     u8 pad0;
     u8 color;
@@ -1648,6 +1691,9 @@ struct PaddedFloatView;
 typedef struct PaddedFloatView PaddedFloatView;
 
 struct PaddedFloatView;
+/**
+ * @behavior View of a record whose float value sits at offset 0x4.
+ */
 struct PaddedFloatView {
     char pad0[0x4];
     f32 value;
@@ -1661,6 +1707,9 @@ struct SliderStepRecord;
 typedef struct SliderStepRecord SliderStepRecord;
 
 struct WeaponActionRecord;
+/**
+ * @behavior Weapon action record holding a 16-bit action code and padding to 0x18 bytes.
+ */
 struct WeaponActionRecord {
     s16 action;
     char pad2[0x16];
@@ -1678,6 +1727,9 @@ struct WeaponActionRecord {
 
 
 struct SoundPlayerStateTableView;
+/**
+ * @behavior Partial view of a sound player exposing the selected sound index at 0x3C and the sound state table at 0x40.
+ */
 struct SoundPlayerStateTableView {
     char pad0[0x3C];
     s32 selectedSoundIndex;
@@ -1687,6 +1739,9 @@ struct SoundPlayerStateTableView {
 
 
 struct ActorEffectEventView;
+/**
+ * @behavior Actor effect event exposing an event index and the actor pointer it targets.
+ */
 struct ActorEffectEventView {
     char pad0[0x4];
     s32 eventIndex;
@@ -1706,6 +1761,9 @@ struct ActorEffectEventView {
 
 
 struct PlayerStartupSoundView;
+/**
+ * @behavior Partial view of a player exposing its startup sound node at offset 0x11C0.
+ */
 struct PlayerStartupSoundView {
     unsigned char padding_0[4544];
     s32 startupSoundNode;
@@ -1723,6 +1781,9 @@ typedef struct ActorEffectEventView ActorEffectEventView;
 
 
 struct SliderTransitionView;
+/**
+ * @behavior Partial view of a slider exposing its transition mode state at offset 0x58.
+ */
 struct SliderTransitionView {
     char pad0[0x58];
     s32 modeState;
@@ -1741,6 +1802,9 @@ typedef struct SettingsE SettingsE;
 
 struct Owner;
 struct NavigationTrack;
+/**
+ * @behavior Owner transform record with position, track pointer, scale, orientation quaternion, heading and a transform matrix.
+ */
 struct Owner {
     char pad0[8];
     CVector3 position;

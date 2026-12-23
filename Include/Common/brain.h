@@ -6,7 +6,9 @@ struct SharedPlayer;
 struct Actor;
 struct Behaviour;
 
-/* Computer-player state shared by the frame, pursuit and close-attack updates. */
+/**
+ * @behavior Holds computer-player state shared by the frame, pursuit and close-attack updates, including route nodes, goals, target and timers.
+ */
 typedef struct Brain {
     struct SharedPlayer *player;
     s32 start; /* 0x4 */

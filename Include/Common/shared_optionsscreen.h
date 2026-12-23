@@ -10,11 +10,17 @@
 
 struct Shared_MenuContext;
 typedef struct Shared_MenuReply Shared_MenuReply;
+/**
+ * @behavior Reply of a menu request that holds the returned value and a ready flag.
+ */
 struct Shared_MenuReply {
     s32 value;
     s32 ready;
 };
 typedef struct Shared_MenuObject Shared_MenuObject;
+/**
+ * @behavior Menu owned settings object that exposes eight player settings records and the language byte at fixed offsets.
+ */
 struct Shared_MenuObject {
     u8 reservedBeforePlayerSettings[0x1310];
     Shared_PlayerSettingsRecord playerSettings[8];
@@ -23,6 +29,9 @@ struct Shared_MenuObject {
     u8 reservedTail[0x2E];
 };
 typedef struct Shared_MenuData Shared_MenuData;
+/**
+ * @behavior Overlaid views of the menu data block that expose either the transient players, reset mode, stage and pause state or the dialog owner and game.
+ */
 struct Shared_MenuData {
     union {
         struct {
@@ -51,6 +60,9 @@ typedef void (*Shared_MenuVoidCallback)(void);
 struct SharedTrackObject;
 #include "Common/track_transform_keys.h"
 typedef struct Shared_MenuContext Shared_MenuContext;
+/**
+ * @behavior Context of the camera and menu sequence player that holds callbacks, timing, track requests, fade state and queued messages.
+ */
 struct Shared_MenuContext {
     void *owner;
     void *resource;

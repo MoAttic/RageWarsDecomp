@@ -15,6 +15,9 @@ typedef s32 (*MenuElementHandler)(void *element, s32 event, s32 eventPayload, s3
 
 struct Element;
 struct ScreenEventTreeNode;
+/**
+ * @behavior Menu element with left and right event tree links, an id, kind, flags, a linked id and an event handler.
+ */
 struct Element {
     char pad0[4];
     struct ScreenEventTreeNode *left; /* 0x4 */
@@ -46,6 +49,9 @@ extern void Menu_PopScreen(void);
  * stores these functions; this type does not prescribe a call signature. */
 typedef void (*MenuDrawHandler)();
 
+/**
+ * @behavior Handler registration for one menu kind, holding its id, default and override event handlers, draw handler and flags.
+ */
 typedef struct MenuHandlerEntry {
     s32 id;
     MenuElementHandler default_handler;
@@ -61,6 +67,9 @@ extern void Menu_SetKindEventHandler(s32 id, s32 mode, MenuElementHandler handle
 extern int g_dispatchingScreenOwner;
 
 struct MenuObjectContextEntry;
+/**
+ * @behavior Cache entry associating a menu object id with its element pointer and event context.
+ */
 struct MenuObjectContextEntry {
     s32 id;
     struct Element *object;
@@ -71,6 +80,9 @@ struct MenuObjectContextEntry;
 extern void Menu_DestroyScreenManager(void);
 
 struct Widget;
+/**
+ * @behavior Menu widget linked to its parent, next sibling and first child, with id, kind, flags, position, size, scale and four links.
+ */
 struct Widget {
     struct Widget *parent;
     struct Widget *next;
@@ -88,6 +100,9 @@ struct Widget {
 
 struct Screen;
 struct Widget;
+/**
+ * @behavior Menu screen record exposing the widget that currently has focus.
+ */
 struct Screen {
     char pad0[8];
     struct Widget *focus;
@@ -136,6 +151,9 @@ struct MenuDrawEventArgs;
 
 struct Element;
 struct EntrySmosSetFocusedElement;
+/**
+ * @behavior Screen stack entry holding its primary element, owner, focused element and a stream buffer of data.
+ */
 struct EntrySmosSetFocusedElement {
     struct Element *primary;
     s32 owner;
@@ -156,6 +174,9 @@ extern void Menu_SetKindHandlerFlags(s32 kind, s32 flags);
 extern void Menu_DrawScreenStack(void);
 
 struct ScreenManager;
+/**
+ * @behavior Manager of the menu screen stack with its screen entries, 64 kind handlers, focus, paging state and object context cache.
+ */
 struct ScreenManager {
     s32 (*callback)(s32 event, s32, s32, s32);
     s32 current;

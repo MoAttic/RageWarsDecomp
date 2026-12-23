@@ -4,13 +4,18 @@
 #include "types.h"
 
 struct __OSViScale;
+/**
+ * @behavior Holds one axis of the video interface scale as a float factor, an offset and the packed scale register value.
+ */
 struct __OSViScale {
     f32 factor;
     u16 offset;
     u32 scale;
 };
 
-/* libultra VI context: two 0x30-byte records, with 4-byte alignment. */
+/**
+ * @behavior Holds the libultra video interface context with state, retrace count, frame buffer, mode, control, message queue and X and Y scales.
+ */
 typedef struct __OSViContext {
     u16 state;
     u16 retraceCount;
@@ -26,6 +31,9 @@ typedef struct __OSViContext {
 extern float g_videoScaleSignedConversionLimit;
 
 struct VideoDeviceManager;
+/**
+ * @behavior Holds a libultra device manager with its active flag, thread, command, event and access queues and the DMA and extended DMA handlers.
+ */
 struct VideoDeviceManager {
     u32 active;
     OSThread *thread;

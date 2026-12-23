@@ -65,6 +65,9 @@ extern float g_sequenceInitialPitchBend;
 
 
 struct SeqplayerVoiceEvent;
+/**
+ * @behavior Voice event queued by the sequence player. Holds the event type and the object it applies to.
+ */
 struct SeqplayerVoiceEvent {
     s16 type;
     s16 pad;
@@ -97,6 +100,9 @@ typedef void ( *Lane_ALOscStop)(void *);
 
 
 struct SequencePlayerEventView;
+/**
+ * @behavior View of a sequence player for event handling. Exposes the sequence, tick length, state, event queue and loop start, end and count.
+ */
 struct SequencePlayerEventView {
     char pad0[0x18];
     void * sequence;

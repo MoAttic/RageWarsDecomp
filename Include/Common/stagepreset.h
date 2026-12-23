@@ -3,7 +3,10 @@
 #include "types.h"
 
 struct StagePreset;
-/* The stage entry of the match being set up; one record serves frontend, results and in-game readers. */
+/**
+ * @behavior Stage entry of the match being set up, holding recorded flag, seven opponent records, score, limit, time and laps.
+ * One record serves frontend, results and in-game readers.
+ */
 struct StagePreset {
     u8 recorded;           /* nonzero when finishing the level is recorded per save slot; also the variant code */
     u8 reservedAfterRecorded[4];

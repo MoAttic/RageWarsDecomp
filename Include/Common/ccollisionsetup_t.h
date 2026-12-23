@@ -4,9 +4,9 @@
 #include "Common/ccollisioninfo2_t.h"
 
 struct CCollisionInfo2_t;
-/* One row of a collision setup table (SN debug type CCollisionSetup_t, 40 bytes): the
- * collision info it fills and the values copied into it; the behaviours are ints here
- * and bytes in CCollisionInfo2_t. A row whose m_pCollInfo is 0 ends the table. */
+/**
+ * @behavior Holds one 40-byte row of a collision setup table, naming the collision info to fill and the values copied into it. A row with a null m_pCollInfo ends the table.
+ */
 typedef struct CCollisionSetup_t {
     struct CCollisionInfo2_t *m_pCollInfo;
     u32 m_dwFlags;
@@ -30,7 +30,9 @@ extern struct CCollisionInfo2_t g_lowGravityWaterDragCollisionInfo;
 extern struct CCollisionInfo2_t g_weightlessCollisionInfo;
 extern struct CCollisionInfo2_t g_bounceFrictionCollisionInfo;
 extern struct CCollisionInfo2_t g_bounceNoFrictionCollisionInfo;
-/* One collision info slot of the collision region: slots sit 0x20 apart, the info and a tail word nothing reads. */
+/**
+ * @behavior Holds one collision info slot of the collision region, made of the collision info and an unread tail word, with slots 0x20 bytes apart.
+ */
 typedef struct CollisionSlot {
     struct CCollisionInfo2_t info;
     u32 tail;

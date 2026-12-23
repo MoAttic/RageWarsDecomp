@@ -25,6 +25,9 @@ typedef struct Shared_ReactionObjectStatistics Shared_ReactionObjectStatistics;
 typedef struct Shared_ReactionPlayerRecord Shared_ReactionPlayerRecord;
 
 
+/**
+ * @behavior Damage request describing the target actor, hit count, damage radius, flags and the shield node involved.
+ */
 typedef struct CDamageInfo_t {
     struct Shared_ReactionActor *target;
     s32 m_Hits;
@@ -33,12 +36,18 @@ typedef struct CDamageInfo_t {
     struct Shield *m_pNode;
 } CDamageInfo;
 
+/**
+ * @behavior Object classification pair holding the category byte and the type half word of an actor.
+ */
 struct Shared_ReactionObjectKind {
     u8 category;
     char pad0[0x3];
     u16 type;
 };
 
+/**
+ * @behavior Actor view used for reaction selection, holding its object kind, position, heading, height, team, flags, owner, health and player link.
+ */
 struct Shared_ReactionActor {
     union {
         struct {
@@ -66,6 +75,9 @@ struct Shared_ReactionActor {
     struct Shared_ReactionPlayer *player;
 };
 
+/**
+ * @behavior Player view used for reactions, holding position, damage state, health, kill history, last killer, reaction timers, message slots and bot record link.
+ */
 struct Shared_ReactionPlayer {
     u8 category;
     char pad0[0x7];
@@ -122,6 +134,9 @@ struct Shared_ReactionPlayer {
     struct Shared_ReactionPlayerRecord * botRecord;
 };
 
+/**
+ * @behavior Partial view of a reaction record exposing its height, flag words and the mask of enabled effect objects.
+ */
 struct Shared_ReactionFlags {
     char pad0[0x20];
     f32 height; /* 0x20 */
@@ -139,12 +154,18 @@ struct Shared_ReactionFlags {
 
 
 
+/**
+ * @behavior Partial view of a player that exposes the profile index used to look up its statistics.
+ */
 struct Shared_ReactionPlayerIndex {
     char pad0[0x5D4];
     s32 profileIndex;
 };
 
 
+/**
+ * @behavior Per player match statistics holding deaths, score, special and normal kill and death counts, name, human flag and team.
+ */
 struct Shared_ReactionStatistics {
     u16 deaths_self;
     u16 deaths_other;
@@ -166,6 +187,9 @@ struct Shared_ReactionStatistics {
 };
 
 
+/**
+ * @behavior Bot record holding the search node key, the attacker memory countdown and a pointer to the last attacker.
+ */
 struct Shared_ReactionPlayerRecord {
     char pad0[0x4];
     s32 searchNodeKey;

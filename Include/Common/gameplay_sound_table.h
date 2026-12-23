@@ -3,6 +3,9 @@
 #include "types.h"
 #include "Common/menu_match_globals.h"
 struct GameplaySoundEntry;
+/**
+ * @behavior Sound table entry pairing a pointer to the sound value with a hook value for one gameplay event.
+ */
 typedef struct GameplaySoundEntry { s32 *sound; s32 hook; } GameplaySoundEntry;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern struct GameplaySoundEntry g_gameplayEventMessageTable[];

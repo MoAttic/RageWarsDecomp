@@ -12,6 +12,9 @@ struct AudioVoiceRecordView;
 typedef struct AudioVoiceRecordView AudioVoiceRecordView;
 
 struct AudioVoiceRecordView;
+/**
+ * @behavior View of one voice record. Holds the index, position, envelope values, sound id, owning audio context and the per slot volume scale at offset 0xC8.
+ */
 struct AudioVoiceRecordView {
     s32 index;
     char pad04[4];
@@ -57,6 +60,9 @@ typedef struct AudioVoiceStopKeySlotView AudioVoiceStopKeySlotView;
 
 
 struct AudioVoiceKeySlotView;
+/**
+ * @behavior View of a voice slot that carries a key. Exposes the used flag at offset 0x8 and the key value at offset 0xA8.
+ */
 struct AudioVoiceKeySlotView {
     char pad0[8];
     s32 used;
@@ -72,6 +78,9 @@ struct AudioVoiceKeySlotView;
 typedef struct AudioVoiceKeySlotView AudioVoiceKeySlotView;
 
 struct AudioSelectedHandleView;
+/**
+ * @behavior View of the audio context exposing the local selected handle at offset 0x102.
+ */
 struct AudioSelectedHandleView {
     char pad[0x102];
     s16 local;
@@ -89,6 +98,9 @@ typedef struct AudioSoundPlayerOwnerView AudioSoundPlayerOwnerView;
 
 
 struct AudioSoundPlayerOwnerView;
+/**
+ * @behavior View of the sound player that owns voices. Exposes the sound storage, a 20 entry sample array and the key at offset 0x104.
+ */
 struct AudioSoundPlayerOwnerView {
     char pad[0x84];
     char sound[88];
@@ -99,6 +111,9 @@ struct AudioSoundPlayerOwnerView {
 
 struct AudioSoundPlayerOwnerView;
 struct AudioVoiceStopKeySlotView;
+/**
+ * @behavior View of a voice slot used when stopping voices by key. Exposes index, state, used flag, key, flag, value, active flag and the owner pointer.
+ */
 struct AudioVoiceStopKeySlotView {
     s32 index;
     s32 state;
@@ -119,6 +134,9 @@ extern int g_peakActiveVoiceCount;
 struct IntegerStateB4;
 
 struct AudioVoiceSoundSlotView;
+/**
+ * @behavior View of a voice slot used for sound playback. Exposes the flag word at offset 0xA8 and the owner pointer at offset 0xB4.
+ */
 struct AudioVoiceSoundSlotView {
     char pad0[0xA8];
     s32 flags;
@@ -132,6 +150,9 @@ typedef struct AudioVoiceSecondarySlotView AudioVoiceSecondarySlotView;
 
 
 struct AudioVoiceKeyedSlotView;
+/**
+ * @behavior View of a voice slot with two keys. Exposes the slot id, the first key at offset 0xA0 and the second key at offset 0xAC.
+ */
 struct AudioVoiceKeyedSlotView {
     int id;
     char pad4[0x9C];
@@ -156,6 +177,9 @@ typedef struct VoiceKeyTable VoiceKeyTable;
 
 
 struct Slots;
+/**
+ * @behavior Table of sixteen 16 bit voice slot ids located at offset 0x60.
+ */
 struct Slots {
     char pad0[0x60];
     s16 ids[16];
@@ -163,6 +187,9 @@ struct Slots {
 
 
 struct AudioVoiceSecondarySlotView;
+/**
+ * @behavior View of a voice slot with a secondary value. Exposes index, state, used flag, key, flag, other and value words, the active flag and the owner pointer.
+ */
 struct AudioVoiceSecondarySlotView {
     s32 index;
     s32 state;
@@ -184,7 +211,9 @@ extern float g_voicePlaybackTimeThreshold;
 struct Slots;
 typedef struct Slots Slots;
 
-/* A voice waiting in the context queue; the queue head is a sentinel node inside the context. */
+/**
+ * @behavior Voice waiting in the context queue. Holds previous and next links and the priority, and the queue head is a sentinel node inside the context.
+ */
 typedef struct VoiceQueueNode {
     struct VoiceQueueNode *prev;
     struct VoiceQueueNode *next;
@@ -193,6 +222,9 @@ typedef struct VoiceQueueNode {
 } VoiceQueueNode;
 
 struct AudioVoiceContextView;
+/**
+ * @behavior View of the audio context for voice management. Exposes the slot id table, frame, track, the waiting voice queue sentinel and the result value.
+ */
 struct AudioVoiceContextView {
     char pad0[0x7C];
     Slots slots;
@@ -214,6 +246,9 @@ struct ViewChannelUpdateVoicePlayback;
 extern float g_voiceAttenuationOutputScale;
 
 struct AudioVoiceControlSlotView;
+/**
+ * @behavior View of a voice slot with control state. Exposes index, state, release markers, key, priority, channel, flag, mask, value and the owner pointer.
+ */
 struct AudioVoiceControlSlotView {
     s32 index;
     s32 state;
@@ -241,6 +276,9 @@ struct AudioVoiceControlSlotView;
 typedef struct AudioVoiceControlSlotView AudioVoiceControlSlotView;
 
 struct AudioVoiceFlagsPoolView;
+/**
+ * @behavior View of the voice pool. Holds the selected handle header pointer followed by 17 control slots.
+ */
 struct AudioVoiceFlagsPoolView {
     struct AudioSelectedHandleView *header;
     AudioVoiceControlSlotView slots[17];

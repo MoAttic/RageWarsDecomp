@@ -15,6 +15,9 @@ struct SlotSelectionMenuBlock;
 /* Selection items are menu widgets; w is the legacy width spelling. */
 typedef MenuWidget SlotSelectionWidget;
 
+/**
+ * @behavior Per-player entry of the selection screen that holds the highlight widget, selection state, current choice and tint timer.
+ */
 struct SelectionScreenPlayer {
     SlotSelectionWidget *highlight;
     s32 slotOverlay;
@@ -28,6 +31,9 @@ struct SelectionScreenPlayer {
 };
 typedef struct SelectionScreenPlayer SelectionScreenPlayer;
 
+/**
+ * @behavior State of the character selection screen that holds four player entries, header and footer widgets, phase, timer and result.
+ */
 struct SelectionScreenState {
     void *screen;
     struct SmpOverlaySlotsView *slotOverlay;
@@ -47,12 +53,18 @@ struct SelectionScreenState {
 };
 typedef struct SelectionScreenState SelectionScreenState;
 
+/**
+ * @behavior One cell of a slot selection layout that stores a 16-bit resource id.
+ */
 struct SlotSelectionLayoutCell {
     u16 pad;
     u16 id;
 };
 typedef struct SlotSelectionLayoutCell SlotSelectionLayoutCell;
 
+/**
+ * @behavior Layout of one slot selection page that holds the kind, cursor, title and three cell and three option ids.
+ */
 struct SlotSelectionLayout {
     s32 kind; /* the low half is the preview frame */
     u16 pad4;
@@ -65,6 +77,9 @@ struct SlotSelectionLayout {
 typedef struct SlotSelectionLayout SlotSelectionLayout;
 
 
+/**
+ * @behavior Player record shown on the slot selection screen with match score counters, active flag, kind, name and rank.
+ */
 struct SlotSelectionPlayerConfig {
     s16 total, score, kills, selected, other;
     s16 rewardStatistic; /* +0x0A: end-of-match reward statistic */
@@ -79,9 +94,9 @@ struct SlotSelectionPlayerConfig {
 };
 typedef struct SlotSelectionPlayerConfig SlotSelectionPlayerConfig;
 
-/* The 528-byte menu block at g_profileStatisticsScreen that Frontend_CreateSlotSelectionMenu allocates: its owner names each
-   slot it writes, and the neighbouring menu units keep their own view structs over the same block,
-   so consumers reach it through casts from this canonical spelling. */
+/**
+ * @behavior The 528-byte menu block at g_profileStatisticsScreen that Frontend_CreateSlotSelectionMenu allocates, with named widget slots, focus and active slot.
+ */
 struct SlotSelectionMenuBlock {
     void *root;
     s32 list;

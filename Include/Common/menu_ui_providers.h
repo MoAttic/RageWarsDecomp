@@ -3,6 +3,9 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/shared_gameslot.h"
+/**
+ * @behavior Rectangle of a menu option box with its width, height, horizontal and vertical scale and left, right and top edges.
+ */
 typedef struct MenuOptionBox {
     s32 reservedWord;
     s32 width;

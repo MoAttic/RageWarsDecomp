@@ -3,8 +3,10 @@
 #include "types.h"
 #include "Common/vector.h"
 
-/* One 0x14-byte waveform, embedded three times in each 0x54-byte shake. */
 typedef struct CShakeAxis_t CShakeAxis;
+/**
+ * @behavior Holds one 0x14-byte shake waveform with its mode, value, last shake, amplitude and angle, embedded once per axis in each shake.
+ */
 struct CShakeAxis_t {
     s32 mode;
     f32 value;
@@ -16,6 +18,9 @@ struct CShakeAxis_t {
 struct CShake_t;
 typedef struct CShake_t CShake;
 
+/**
+ * @behavior Represents one camera shake with a link to the next shake, a world position, a radius and an x, y and z waveform.
+ */
 struct CShake_t {
     s32 m_pLast;
     CShake *next;
