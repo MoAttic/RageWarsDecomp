@@ -20,18 +20,6 @@ Behavior:
 
 - Represents a sortable render item as an eight byte record of an item index and its depth.
 
-### struct PlaneContactStorageView
-
-```c
-struct PlaneContactStorageView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a plane contact record to expose the cleared words, the invalid contact index and the contact distance.
-
 ### struct Quad
 
 ```c

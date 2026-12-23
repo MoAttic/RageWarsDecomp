@@ -20,18 +20,6 @@ Behavior:
 
 - Sky code reads the descriptor, mask, angles, throttle, phase, speed and trim through this layout.
 
-### struct SkyEffectSortValueView
-
-```c
-struct SkyEffectSortValueView
-```
-
-Sort value of a sky effect.
-
-Behavior:
-
-- Sky code reads the sort value through this layout.
-
 ### struct Reusable
 
 ```c

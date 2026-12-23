@@ -204,15 +204,15 @@ f32 CPlane_GetSlopeAngle(Plane *plane, f32 x0, f32 z0, f32 x1, f32 z1) {
  */
 void CPlane_ResetContact(void *contactStorage)
 {
-    PlaneContactStorageView *contact = contactStorage;
+    struct Polygon *contact = contactStorage;
     int invalidContact;
     f32 initialContactDistance;
     initialContactDistance = (f32) g_planeInitialContactDistance;
-    contact->clearedWordFirst = 0;
-    contact->clearedWordSecond = 0;
+    contact->type = 0;
+    contact->input = 0;
     invalidContact = -1;
-    contact->invalidContactIndex = invalidContact;
-    contact->contactDistance = initialContactDistance;
+    contact->index = invalidContact;
+    contact->t = initialContactDistance;
 }
 
 /* Sets up one face of a box as a four-corner quad of kind 4, copying points 0, 1, 2 and 3 of the

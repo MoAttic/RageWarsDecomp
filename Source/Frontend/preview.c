@@ -208,8 +208,8 @@ void Preview_SetPreviewFacing(ModelPreview *preview, CVector3 v) {
  * @param angle angle value.
  * @behavior Sets the angle the preview model is posed at.
  */
-void Preview_SetPreviewAngle(PreviewAngleView *preview, s32 angle) {
-    preview->angle = angle;
+void Preview_SetPreviewAngle(ModelPreview *preview, s32 angle) {
+    preview->angleBits = angle;
 }
 
 /**

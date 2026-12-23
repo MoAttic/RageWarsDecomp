@@ -13,21 +13,6 @@ typedef struct RenderSortRecord {
 #include "Common/resident_event_handler.h"
 #include "Common/box_contact.h"
 
-struct PlaneContactStorageView;
-/**
- * @behavior Overlays a plane contact record to expose the cleared words, the invalid contact index and the contact distance.
- */
-struct PlaneContactStorageView {
-    s32 clearedWordFirst;
-    char pad0[0x54 - 0x0 - sizeof(s32)];
-    s32 clearedWordSecond;
-    char pad54[0x58 - 0x54 - sizeof(s32)];
-    s32 invalidContactIndex;
-    char pad58[0xCC - 0x58 - sizeof(s32)];
-    f32 contactDistance;
-};
-
-
 struct Plane;
 typedef struct Plane Plane;
 
@@ -41,9 +26,6 @@ struct Shape;
 
 extern float g_planeInitialContactDistance;
 
-
-struct PlaneContactStorageView;
-typedef struct PlaneContactStorageView PlaneContactStorageView;
 
 
 

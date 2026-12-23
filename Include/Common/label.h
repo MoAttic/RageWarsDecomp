@@ -46,20 +46,7 @@ struct ModelPreview;
 
 
 
-struct PreviewAngleView;
-/**
- * @behavior Partial view of a preview model exposing its rotation angle.
- */
-struct PreviewAngleView {
-    char pad[0x498];
-    s32 angle;
-};
 
-
-
-
-struct PreviewAngleView;
-typedef struct PreviewAngleView PreviewAngleView;
 
 
 

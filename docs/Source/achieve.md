@@ -146,7 +146,7 @@ Returns: The number of set unlock flags among the fifty.
 ### Achieve_ApplyProfileWeaponUnlocks
 
 ```c
-void Achieve_ApplyProfileWeaponUnlocks(WeaponUnlockPlayerView *player);
+void Achieve_ApplyProfileWeaponUnlocks(struct Player *player);
 ```
 
 Marks which of the player's weapon slots the profile has unlocked.

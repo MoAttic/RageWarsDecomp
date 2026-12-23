@@ -80,18 +80,6 @@ Behavior:
 
 - Hit record holding the damage amount at offset 0x4 and the hit flags at offset 0xC.
 
-### struct ActorTriggerRangeView
-
-```c
-struct ActorTriggerRangeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a trigger actor for range checks. Exposes the always flag, flags, range, x and y coordinates, level values and the alternate range.
-
 ### struct Action
 
 ```c

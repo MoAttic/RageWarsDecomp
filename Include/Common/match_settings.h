@@ -43,7 +43,6 @@ extern void Frontend_ContinueCupOrOpenResults(void);
 
 struct MatchScoreScreen;
 typedef struct MatchScoreScreen MatchScoreScreen;
-typedef struct MatchScoreScreen MatchScoreScreenView;
 
 
 struct ResourceBank;

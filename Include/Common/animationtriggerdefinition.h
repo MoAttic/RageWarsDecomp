@@ -52,9 +52,6 @@ struct ActionInfo {
     s16 duration;
 };
 
-struct ActorTriggerRangeView;
-typedef struct ActorTriggerRangeView ActorTriggerRangeView;
-
 struct Damage;
 typedef struct Damage Damage;
 
@@ -111,26 +108,6 @@ struct Hit {
     u8 pad8[4];
     u32 flags;
 };
-
-struct ActorTriggerRangeView;
-/**
- * @behavior View of a trigger actor for range checks. Exposes the always flag, flags, range, x and y coordinates, level values and the alternate range.
- */
-struct ActorTriggerRangeView {
-    char pad0[0xE6];
-    signed char always;
-    char padE7[0x100 - 0xE7];
-    int flags;
-    float range;
-    short x;
-    short y;
-    short level;
-    char pad10E[0x12C - 0x10E];
-    short altLevel;
-    char pad12E[0x134 - 0x12E];
-    float altRange;
-};
-
 
 struct Damageable;
 typedef struct Damageable Damageable;

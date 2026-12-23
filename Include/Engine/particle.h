@@ -236,8 +236,6 @@ extern const f32 g_particleLightMovementDistanceSquared;
 extern s32 g_lightingBufferIndex;
 extern CVector3 g_particlePrimaryContactPosition;
 extern CVector3 g_particleSecondaryContactPosition;
-struct ActorDamageHookView;
-
 struct ParticleKindListView;
 struct ParticleKindListView;
 struct ParticleKindListView;

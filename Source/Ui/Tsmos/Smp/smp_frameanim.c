@@ -28,7 +28,7 @@ extern char addrLow_SmpFrameAnim_UpdateFrameSequence[];
 s32 SmpFrameAnim_UpdateFrameSequence(struct FrameSequence *sequence, s32 eventId, s32 elapsed) {
     if (SmpFrameAnim_HasSequenceFlags(sequence, 4) == 0) {
         sequence->elapsed += elapsed;
-        sequence->target->archiveHandle = sequence->frames[sequence->frame];
+        sequence->target->value = sequence->frames[sequence->frame];
         if (sequence->elapsed > sequence->duration) {
             sequence->elapsed = 0;
             if (SmpFrameAnim_HasSequenceFlags(sequence, 1)) {

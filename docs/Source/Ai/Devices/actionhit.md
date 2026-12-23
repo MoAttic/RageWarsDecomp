@@ -273,7 +273,7 @@ Parameters:
 ### Action_TestScaledTriggerRange
 
 ```c
-int Action_TestScaledTriggerRange(ActorTriggerRangeView *actor, Cell *cell, float scale);
+int Action_TestScaledTriggerRange(BreakableHitContext *actor, Cell *cell, float scale);
 ```
 
 Reports whether the actor on the cell is within the scaled trigger range.

@@ -299,7 +299,20 @@ No docblock yet.
 static inline void reflectedProjectile(Shared_ReactionPlayer *player, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield);
 ```
 
-No docblock yet.
+Turns a reflected projectile back on the player who fired it, at twice its damage.
+
+Behavior:
+
+- Runs the player's damage hook when the scaled damage is above zero.
+
+Parameters:
+
+- `player`: Player who takes the reflected damage.
+- `target`: Actor named in the damage packet.
+- `damage`: Damage of the projectile before doubling.
+- `radius`: Radius of the damage packet.
+- `flags`: Flags of the damage packet.
+- `shield`: Shield slot passed to the damage packet.
 
 ### reflectedActor
 
@@ -307,7 +320,20 @@ No docblock yet.
 static inline void reflectedActor(Shared_ReactionPlayer *player, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield);
 ```
 
-No docblock yet.
+Turns a share of reflected actor damage back on the attacking player.
+
+Behavior:
+
+- Runs the player's damage hook when the scaled damage is above zero.
+
+Parameters:
+
+- `player`: Player who takes the reflected damage.
+- `target`: Actor named in the damage packet.
+- `damage`: Damage before the reflection scale.
+- `radius`: Radius of the damage packet.
+- `flags`: Flags of the damage packet.
+- `shield`: Shield slot passed to the damage packet.
 
 ### adjustHit
 

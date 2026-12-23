@@ -24,8 +24,8 @@
   - [achieve](Include/Achieve/achieve.md): 1 type, 0 functions
   - [achieve_advanceresultmodelpreview](Include/Achieve/achieve_advanceresultmodelpreview.md): 1 type, 0 functions
   - [match_getresulttext](Include/Achieve/match_getresulttext.md): 1 type, 0 functions
-  - [preset_and_weapon_unlock_views](Include/Achieve/preset_and_weapon_unlock_views.md): 2 types, 0 functions
-  - [weapon_unlock_records](Include/Achieve/weapon_unlock_records.md): 2 types, 0 functions
+  - [preset_and_weapon_unlock_views](Include/Achieve/preset_and_weapon_unlock_views.md): 1 type, 0 functions
+  - [weapon_unlock_records](Include/Achieve/weapon_unlock_records.md): 1 type, 0 functions
 - Actors
   - [vertex_light_and_actor_views](Include/Actors/vertex_light_and_actor_views.md): 4 types, 0 functions
 - Ai
@@ -58,7 +58,7 @@
     - [weapon](Include/Ai/Weapon/weapon.md): 1 type, 0 functions
 - Anim
   - [animation_frame](Include/Anim/animation_frame.md): 2 types, 0 functions
-  - [collision_ray](Include/Anim/collision_ray.md): 25 types, 0 functions
+  - [collision_ray](Include/Anim/collision_ray.md): 23 types, 0 functions
 - Audio
   - [externs](Include/Audio/externs.md): 0 types, 1 function
   - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 5 types, 0 functions
@@ -86,7 +86,7 @@
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
   - [animation](Include/Common/animation.md): 5 types, 0 functions
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
-  - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 33 types, 0 functions
+  - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 32 types, 0 functions
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function
   - [archive_chunk_images](Include/Common/archive_chunk_images.md): 12 types, 0 functions
   - [argb_color](Include/Common/argb_color.md): 1 type, 0 functions
@@ -115,7 +115,7 @@
   - [effect_slot_pool](Include/Common/effect_slot_pool.md): 2 types, 0 functions
   - [effectcontribution](Include/Common/effectcontribution.md): 4 types, 0 functions
   - [format](Include/Common/format.md): 2 types, 0 functions
-  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 29 types, 0 functions
+  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 28 types, 0 functions
   - [frontend_video_mode](Include/Common/frontend_video_mode.md): 3 types, 0 functions
   - [game_player_and_menu_state](Include/Common/game_player_and_menu_state.md): 1 type, 0 functions
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
@@ -131,7 +131,7 @@
   - [heap_arena](Include/Common/heap_arena.md): 5 types, 0 functions
   - [hud_effects](Include/Common/hud_effects.md): 14 types, 0 functions
   - [integerstate2c](Include/Common/integerstate2c.md): 8 types, 0 functions
-  - [label](Include/Common/label.md): 4 types, 0 functions
+  - [label](Include/Common/label.md): 3 types, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
   - [level](Include/Common/level.md): 1 type, 0 functions
@@ -153,7 +153,7 @@
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 4 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
-  - [menu_overlay](Include/Common/menu_overlay.md): 8 types, 0 functions
+  - [menu_overlay](Include/Common/menu_overlay.md): 7 types, 0 functions
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
   - [menu_screen_setup](Include/Common/menu_screen_setup.md): 3 types, 0 functions
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
@@ -177,19 +177,19 @@
   - [os_timer_nodes](Include/Common/os_timer_nodes.md): 2 types, 0 functions
   - [osthread_s](Include/Common/osthread_s.md): 1 type, 0 functions
   - [osviscale](Include/Common/osviscale.md): 3 types, 0 functions
-  - [output](Include/Common/output.md): 12 types, 0 functions
+  - [output](Include/Common/output.md): 10 types, 0 functions
   - [packed](Include/Common/packed.md): 4 types, 0 functions
   - [packedmeshmaterial](Include/Common/packedmeshmaterial.md): 2 types, 0 functions
   - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 2 types, 0 functions
   - [pak_menu](Include/Common/pak_menu.md): 2 types, 0 functions
-  - [pak_player_panel](Include/Common/pak_player_panel.md): 2 types, 0 functions
+  - [pak_player_panel](Include/Common/pak_player_panel.md): 1 type, 0 functions
   - [pak_profile_load](Include/Common/pak_profile_load.md): 2 types, 0 functions
   - [pak_save_text](Include/Common/pak_save_text.md): 1 type, 6 functions
   - [pakqueuestate](Include/Common/pakqueuestate.md): 1 type, 0 functions
   - [particle_lighting](Include/Common/particle_lighting.md): 1 type, 0 functions
   - [pickup_entry_tables](Include/Common/pickup_entry_tables.md): 8 types, 0 functions
   - [player_action_and_pose_views](Include/Common/player_action_and_pose_views.md): 5 types, 0 functions
-  - [player_item_inventory](Include/Common/player_item_inventory.md): 2 types, 0 functions
+  - [player_item_inventory](Include/Common/player_item_inventory.md): 1 type, 0 functions
   - [player_join_requests](Include/Common/player_join_requests.md): 4 types, 0 functions
   - [player_message_menu](Include/Common/player_message_menu.md): 2 types, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 3 types, 0 functions
@@ -202,7 +202,7 @@
   - [rectangle_draw](Include/Common/rectangle_draw.md): 1 type, 0 functions
   - [rendercounters](Include/Common/rendercounters.md): 1 type, 0 functions
   - [rendersettings](Include/Common/rendersettings.md): 1 type, 0 functions
-  - [rendersortrecord](Include/Common/rendersortrecord.md): 4 types, 0 functions
+  - [rendersortrecord](Include/Common/rendersortrecord.md): 3 types, 0 functions
   - [resident_event_handler](Include/Common/resident_event_handler.md): 1 type, 0 functions
   - [residentstate](Include/Common/residentstate.md): 1 type, 0 functions
   - [respawn_menu_actor](Include/Common/respawn_menu_actor.md): 10 types, 0 functions
@@ -215,7 +215,7 @@
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
   - [route_chase_records](Include/Common/route_chase_records.md): 4 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
-  - [runtime_declarations](Include/Common/runtime_declarations.md): 76 types, 0 functions
+  - [runtime_declarations](Include/Common/runtime_declarations.md): 75 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 6 types, 0 functions
@@ -248,7 +248,7 @@
   - [vector4f](Include/Common/vector4f.md): 12 types, 0 functions
   - [virtual_pager](Include/Common/virtual_pager.md): 8 types, 0 functions
   - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 5 types, 0 functions
-  - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 3 types, 0 functions
+  - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 2 types, 0 functions
   - [widget_texture_retention](Include/Common/widget_texture_retention.md): 1 type, 0 functions
   - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
   - [world](Include/Common/world.md): 9 types, 0 functions
@@ -295,7 +295,7 @@
       - [polycol_tracegeometry](Include/Engine/Unicol/Polycol/polycol_tracegeometry.md): 1 type, 0 functions
 - Frontend
   - [archivedata](Include/Frontend/archivedata.md): 8 types, 0 functions
-  - [frontend](Include/Frontend/frontend.md): 17 types, 0 functions
+  - [frontend](Include/Frontend/frontend.md): 16 types, 0 functions
   - [frontend_address_symbols](Include/Frontend/frontend_address_symbols.md): 3 types, 0 functions
   - [frontend_dispatchplayercountevent](Include/Frontend/frontend_dispatchplayercountevent.md): 1 type, 0 functions
   - [frontend_drawmodelpreview](Include/Frontend/frontend_drawmodelpreview.md): 3 types, 0 functions
@@ -341,7 +341,7 @@
   - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md): 2 types, 0 functions
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
-  - [menu_item_views](Include/Menu/menu_item_views.md): 4 types, 0 functions
+  - [menu_item_views](Include/Menu/menu_item_views.md): 3 types, 0 functions
   - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 13 types, 0 functions
   - [option_layouts](Include/Menu/option_layouts.md): 1 type, 0 functions
   - [optioneditstate](Include/Menu/optioneditstate.md): 4 types, 0 functions
@@ -402,7 +402,7 @@
   - [animation_frame_and_ribbon_views](Include/Render/animation_frame_and_ribbon_views.md): 2 types, 0 functions
   - [material_color_and_fog_views](Include/Render/material_color_and_fog_views.md): 4 types, 0 functions
   - [material_records](Include/Render/material_records.md): 1 type, 0 functions
-  - [movingai](Include/Render/movingai.md): 4 types, 0 functions
+  - [movingai](Include/Render/movingai.md): 3 types, 0 functions
   - [particle_spawninterpolatedtrail](Include/Render/particle_spawninterpolatedtrail.md): 2 types, 0 functions
   - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 3 types, 0 functions
   - [rangenode](Include/Render/rangenode.md): 6 types, 0 functions
@@ -417,7 +417,7 @@
   - [sceneprimaryactors](Include/Scene/sceneprimaryactors.md): 1 type, 0 functions
   - [simple_instance_record](Include/Scene/simple_instance_record.md): 1 type, 0 functions
 - Sched
-  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 7 types, 0 functions
+  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 6 types, 0 functions
 - System
   - [contact_effect](Include/System/contact_effect.md): 1 type, 0 functions
   - [engine_data_source](Include/System/engine_data_source.md): 8 types, 0 functions
@@ -572,7 +572,7 @@
   - [virtual](Source/Engine/virtual.md): 0 types, 1 function
   - [visdata](Source/Engine/visdata.md): 2 types, 6 functions
   - [visdata_decoderegiongrid](Source/Engine/visdata_decoderegiongrid.md): 0 types, 17 functions
-  - [volume](Source/Engine/volume.md): 1 type, 58 functions
+  - [volume](Source/Engine/volume.md): 0 types, 58 functions
   - Anim
     - [BitArray](Source/Engine/Anim/BitArray.md): 0 types, 9 functions
     - [GAState](Source/Engine/Anim/GAState.md): 0 types, 15 functions
@@ -709,7 +709,7 @@
     - [status](Source/Menu/Pak/status.md): 1 type, 2 functions
     - [timer](Source/Menu/Pak/timer.md): 0 types, 52 functions
 - Multi
-  - [initial](Source/Multi/initial.md): 5 types, 18 functions
+  - [initial](Source/Multi/initial.md): 4 types, 18 functions
   - [item](Source/Multi/item.md): 0 types, 5 functions
   - [setup](Source/Multi/setup.md): 0 types, 9 functions
   - [variable](Source/Multi/variable.md): 0 types, 2 functions

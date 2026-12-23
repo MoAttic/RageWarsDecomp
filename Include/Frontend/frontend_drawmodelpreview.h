@@ -2,14 +2,13 @@
 #define FRONTEND_FRONTEND_DRAWMODELPREVIEW_H
 #include "Common/label.h"
 struct ModelPreview;
-struct PreviewAngleView;
 struct ModelPreview;
 struct ModelPreview;
 extern void Preview_SetPreviewFacing(struct ModelPreview *preview, CVector3 v);
 struct ModelPreview;
 extern void Preview_SelectPreviewModel(struct ModelPreview *preview, s32 id, s32 extra, s32 expected);
 extern void Preview_SelectMatchingPreviewModel(struct ModelPreview *preview, s32 id, s32 extra, s32 expected);
-extern void Preview_SetPreviewAngle(struct PreviewAngleView *preview, s32 angle);
+extern void Preview_SetPreviewAngle(struct ModelPreview *preview, s32 angle);
 extern void Preview_SetPreviewPosition(struct ModelPreview *preview, CVector3 v);
 /**
  * The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
@@ -126,7 +125,10 @@ typedef struct ModelPreview {
     char pad47C[0x480 - 0x47C];
     CVector3 position;
     CVector3 facing;
-    f32 angleDegrees;
+    union {
+        f32 angleDegrees;
+        s32 angleBits;
+    };
     s32 updatePose;
     s32 pitchDegrees;
 } ModelPreview;

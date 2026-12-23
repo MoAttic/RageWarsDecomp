@@ -1062,7 +1062,7 @@ block_122:
         do {
             Gobjinst_DispatchActorTypeUpdate(levelActor);
             Gobjinst_DispatchActorTypeUpdate(((void *)((u8 *)levelActor + sizeof(LevelActor))));
-            (((struct ResourceKeyView *)(((struct Player *)(playerActor))->controller))->key) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
+            (((struct AiController *)(((struct Player *)(playerActor))->controller))->current) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
             playerActor = (((struct Player *)(playerActor))->next);
             if (playerActor == 0) {
                 break;
@@ -3850,7 +3850,7 @@ void Scene_ApplyDamageToTypeOneActors(Shared_World *world, s32 damage, s32 flags
     count = world->kind1Count;
     actors = world->kind1;
     for (i = 0; i < count; i++) {
-        Barrel_RunDamageHook(actors[i], &actors[i]->behaviorFlags, &event);
+        Barrel_RunDamageHook(actors[i], (struct ActorMotionState *)&actors[i]->behaviorFlags, &event);
     }
 }
 

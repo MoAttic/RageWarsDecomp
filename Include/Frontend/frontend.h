@@ -10,7 +10,6 @@ struct MenuModelItem;
 struct Tree;
 struct Scroll;
 
-struct FrontendArchiveHandleView;
 struct FieldRow;
 struct GlyphBuffer;
 struct MenuWidget;
@@ -34,17 +33,7 @@ typedef struct HudStatusShared_MatchRules HudStatusShared_MatchRules;
 typedef struct ListScreenRecord ListScreenRecord;
 typedef struct GlyphBuffer GlyphBuffer;
 typedef struct TextSpriteGlyphKey TextSpriteGlyphKey;
-typedef struct FrontendArchiveHandleView FrontendArchiveHandleView;
 typedef struct HudStatusShared_Settings HudStatusShared_Settings;
-
-/**
- * Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.
- * @behavior Lets frontend code read the open archive handle stored in a larger screen object.
- */
-struct FrontendArchiveHandleView {
-    char pad0[0x2C];
-    int archiveHandle;
-};
 
 /**
  * One 12 byte row of a frontend table that leads with a value word.
@@ -101,7 +90,10 @@ struct MenuWidget {
     s32 reservedWord;
     union { void *text; s32 image; s32 word38; struct Key *selectedKey; };
     char pad3C[0x8];
-    void *cells;
+    union {
+        void *cells;
+        struct NodeMenuCreateOverlayNode *overlay;
+    };
     u8 cellWidth;
     u8 cellHeight;
     u8 columnCount;

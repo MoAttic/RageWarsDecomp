@@ -20,18 +20,6 @@ Behavior:
 
 - Describes how a menu item widget should look when the menu creates it, which each created item keeps a pointer to.
 
-### struct MenuItemVisibilityFlagView
-
-```c
-struct MenuItemVisibilityFlagView
-```
-
-Partial view of a menu item whose visibility flag sits at offset 0x478.
-
-Behavior:
-
-- Lets menu code test or change whether an item is shown.
-
 ### struct CMenuItem_t
 
 ```c

@@ -78,19 +78,6 @@ struct ActorMotion;
 struct MotionContactResult;
 
 
-struct CollisionContactVectorView;
-/**
- * @behavior Views a collision record and exposes its contact vector at offset 0x18C.
- */
-struct CollisionContactVectorView {
-    char pad0[0x18C];
-    Triple contactVector;
-};
-
-
-struct CollisionContactVectorView;
-typedef struct CollisionContactVectorView CollisionContactVectorView;
-
 struct PolygonCCollisionTestRayCylinder;
 typedef struct PolygonCCollisionTestRayCylinder PolygonCCollisionTestRayCylinder;
 
@@ -231,19 +218,7 @@ struct RayCCollisionTestRayCylinder;
 typedef struct RayCCollisionTestRayCylinder RayCCollisionTestRayCylinder;
 
 
-struct CollisionPolygonNormalView;
-typedef struct CollisionPolygonNormalView CollisionPolygonNormalView;
-
 struct Reusable;
-
-struct CollisionPolygonNormalView;
-/**
- * @behavior Views a collision polygon and exposes its normal vector at offset 0x48.
- */
-struct CollisionPolygonNormalView {
-    char pad0[0x48];
-    Triple normal;
-};
 
 struct CollisionSegmentSurface;
 typedef struct CollisionSegmentSurface CollisionSegmentSurface;

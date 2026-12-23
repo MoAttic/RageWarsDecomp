@@ -17,7 +17,7 @@ struct RouteChaseActor;
 struct ActorRec;
 struct CloseAttackActor;
 struct LevelActor;
-struct MovingPlatformMotionStateView;
+struct ActorMotionState;
 struct AiController;
 struct PatrolActor;
 struct Result;
@@ -69,7 +69,7 @@ void Playerai_CreditDamageSource(struct Player *damagedPlayer, struct TransientP
 void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
 /* Takes a PackedFloatRange by value; one caller passes the packed word. */
 f32 Rumble_SamplePackedFloatRange();
-void Triggered_PositionPlatformRider(struct LevelActor *, struct MovingPlatformMotionStateView *);
+void Triggered_PositionPlatformRider(struct LevelActor *, struct ActorMotionState *);
 void Turret_Move(struct Owner *owner, struct Rider *rider, s32 mode, struct Player *target);
 s32 XPlus_NextRandomInteger(void);
 /* Navigation functions defined in the AI slice and called across its files. */

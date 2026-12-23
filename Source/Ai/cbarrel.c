@@ -1528,8 +1528,8 @@ s16 Barrel_ReadLoopingSequenceValue(BarrelSequenceCursor *sequence) {
  * @param damage Damage record passed to the hook.
  * @behavior An actor with a damage hook gets told about each hit, and an actor without one is unaffected.
  */
-void Barrel_RunDamageHook(void *actor, struct ActorDamageHookView *callbackState, void *damage) {
-    FuncPtr fn = callbackState->callback;
+void Barrel_RunDamageHook(void *actor, struct ActorMotionState *callbackState, void *damage) {
+    FuncPtr fn = (FuncPtr)callbackState->event;
     if (fn != 0) {
         ((void (*)(void *, void *, void *))fn)(actor, callbackState, damage);
     }

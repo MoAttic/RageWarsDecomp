@@ -1277,7 +1277,7 @@ s32 ScenarioSetup_DispatchCatalogueEvent(void *widget, s32 eventId, s32 eventDat
 s32 ScenarioSetup_OpenResultsScreen(void *root) {
     char buffer[64];
     MenuWidget *item;
-    MatchScoreScreenView *screen;
+    MatchScoreScreen *screen;
     Shared_Game *game;
     Shared_Game *slot;
     Shared_PlayerSettingsRecord *config;

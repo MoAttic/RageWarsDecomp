@@ -20,18 +20,6 @@ Behavior:
 
 - The preset reader finds the rows of presets behind the table header through this layout.
 
-### struct WeaponUnlockPlayerView
-
-```c
-struct WeaponUnlockPlayerView
-```
-
-Player fields used to apply weapon unlocks.
-
-Behavior:
-
-- Weapon unlock code reads the player's model and profile and marks the eight inventory slots through this layout.
-
 ## Functions
 
 None.

@@ -2484,9 +2484,6 @@ typedef struct Bytes12 Bytes12;
 
 
 
-struct ActorDamageHookView;
-typedef struct ActorDamageHookView ActorDamageHookView;
-
 
 
 
@@ -3250,14 +3247,6 @@ struct Binding {
 struct Bytes12;
 struct ActorAnimationEventTable;
 struct Triple;
-struct ActorDamageHookView;
-/**
- * @behavior Partial actor view that exposes the damage callback at offset 0x110.
- */
-struct ActorDamageHookView {
-    char pad0[0x110];
-    void (*callback)(void);
-};
 typedef void ( *ContextCallback)(void *);
 struct GameAudioContext;
 
@@ -3452,8 +3441,6 @@ struct EntryOvlSceneDispatchAndRecycleQueuedTriggers {
     s32 handle;
 };
 struct FrameSequence;
-struct FrontendArchiveHandleView;
-
 #include "Menu/frame_sequence.h"
 struct ParticleEffectRelocationSlot;
 /**
@@ -4193,7 +4180,6 @@ struct TextBoundsText {
     s32 reserved20;
     struct TextBoundsDescriptor *descriptor; /* 0x24 */
 };
-struct ItemDef;
 struct VoicePitchChannelContext;
 struct ViewChannelUpdateVoicePitch;
 struct VoiceChannelUpdateVoicePan;

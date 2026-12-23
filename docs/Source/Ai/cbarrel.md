@@ -632,7 +632,7 @@ Returns: The value read.
 ### Barrel_RunDamageHook
 
 ```c
-void Barrel_RunDamageHook(void *actor, struct ActorDamageHookView *callbackState, void *damage);
+void Barrel_RunDamageHook(void *actor, struct ActorMotionState *callbackState, void *damage);
 ```
 
 Calls the damage hook with the actor, the hook state and the damage record when one is set.

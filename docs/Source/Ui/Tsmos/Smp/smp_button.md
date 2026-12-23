@@ -358,7 +358,7 @@ Returns: always zero.
 ### SmpButton_DimButtonItemsWithSound
 
 ```c
-s32 SmpButton_DimButtonItemsWithSound(MenuOverlayOwnerView *button);
+s32 SmpButton_DimButtonItemsWithSound(struct MenuWidget *button);
 ```
 
 Plays a sound and sets the alpha of every button item not of kind 8 to 100.

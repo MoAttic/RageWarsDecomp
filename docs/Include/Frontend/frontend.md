@@ -8,18 +8,6 @@ Source: `Include/Frontend/frontend.h`
 
 ## Data
 
-### struct FrontendArchiveHandleView
-
-```c
-struct FrontendArchiveHandleView
-```
-
-Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.
-
-Behavior:
-
-- Lets frontend code read the open archive handle stored in a larger screen object.
-
 ### struct FieldRow
 
 ```c

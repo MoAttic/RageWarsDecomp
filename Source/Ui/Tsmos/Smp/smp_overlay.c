@@ -45,19 +45,19 @@ void SmpOverlay_RegisterOverlayClass(void) {
  * @return the new overlay node.
  * @behavior Adds an overlay node under the owner's root widget and records it on the owner so slots can be shown through it.
  */
-NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(MenuOverlayOwnerView *owner, s32 value) {
+NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuWidget *owner, s32 value) {
     NodeMenuCreateOverlayNode *node;
 
     node = (NodeMenuCreateOverlayNode *)Cache_AllocateMemory(112);
     XPlus_FillBytes(node, 0, 112);
-    *(Header44 *)node = *(Header44 *)owner->root;
+    *(Header44 *)node = *(Header44 *)owner->child;
     node->kind = 2005;
     node->flags = 8;
     node->value = value;
     node->owner = owner;
     node->tag = 31313;
     node->reservedWord = 0;
-    Node_InsertWidgetBefore(owner->root, node);
+    Node_InsertWidgetBefore(owner->child, node);
     return owner->overlay = node;
 }
 

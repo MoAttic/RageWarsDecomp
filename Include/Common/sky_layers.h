@@ -49,9 +49,6 @@ struct CROMSkyLayer {
     u8 flags;
 };
 
-struct SkyEffectSortValueView;
-typedef struct SkyEffectSortValueView SkyEffectSortValueView;
-
 struct Effect;
 /**
  * @behavior Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
@@ -101,8 +98,6 @@ extern float g_skyRotorAngleAScale;
 
 struct CROMSkyLayer;
 struct Rotor;
-
-struct SkyEffectSortValueView;
 
 struct SkyLayerRuntime;
 struct Scene;

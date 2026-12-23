@@ -430,11 +430,11 @@ s32 SmpButton_HighlightButtonItems(struct Widget *menu) {
  * @return always zero.
  * @behavior Fades the button items like the plain dim and plays the interface sound with it.
  */
-s32 SmpButton_DimButtonItemsWithSound(MenuOverlayOwnerView *button) {
+s32 SmpButton_DimButtonItemsWithSound(struct MenuWidget *button) {
     void *node;
 
     SoundElement_PlayFlatSound(3700);
-    node = button->root;
+    node = button->child;
     if (node != 0) {
         do {
             if ((u16)((NodeMenuCreateOverlayNode *)node)->kind != 8) {

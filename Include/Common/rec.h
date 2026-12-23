@@ -23,8 +23,6 @@ struct Dest;
 
 struct Trigger;
 
-struct MovingPlatformMotionStateView;
-
 
 
 
@@ -90,9 +88,6 @@ typedef union WaypointFlags WaypointFlags;
 struct PathMotionWaypoint;
 
 
-
-struct MovingPlatformMotionStateView;
-typedef struct MovingPlatformMotionStateView MovingPlatformMotionStateView;
 
 
 
@@ -192,11 +187,12 @@ typedef struct ActorMotionState {
     s8 action; /* 0x35 */
     s8 ownerTeam;
     s8 state; /* 0x37 */
-    u8 pad38[0x8];
+    u8 pad38[0x4];
+    s32 pathOptions; /* 0x3C */
     f32 timer; /* 0x40 */
-    u8 pad44[0x4];
+    f32 elapsed; /* 0x44 */
     CVector3 position; /* 0x48 */
-    u8 pad54[0xC];
+    CVector3 carried; /* 0x54 */
     f32 height; /* 0x60 */
     f32 speed; /* 0x64 */
     struct Player *target; /* 0x68 */
@@ -205,7 +201,8 @@ typedef struct ActorMotionState {
     u8 route; /* 0x95 */
     u16 start; /* 0x96 */
     u16 destination; /* 0x98 */
-    u8 pad9A[0x6];
+    u8 pad9A[0x2];
+    f32 baseYaw; /* 0x9C */
     CVector3 base; /* 0xA0 */
     u8 padAC[0x1E];
     s8 contactTeam;
@@ -217,10 +214,18 @@ typedef struct ActorMotionState {
     u8 pad114[8];
     void * transform; /* 0x11C */
     u8 pad120[0x4];
-    s32 animation; /* 0x124 */
-    s32 remainingCount; /* 0x128 */
-    s32 reservedWord12C; /* 0x12C */
-    s32 reservedWord130; /* 0x130 */
+    union {
+        s32 animation;
+        f32 triggerTime;
+    }; /* 0x124 */
+    union {
+        struct {
+            s32 remainingCount;
+            s32 reservedWord12C;
+            s32 reservedWord130;
+        };
+        CVector3 shake;
+    }; /* 0x128 */
     f32 yaw; /* 0x134 */
     f32 pitch; /* 0x138 */
     f32 progress; /* 0x13C */

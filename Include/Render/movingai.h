@@ -3,32 +3,6 @@
 #include "Common/rec.h"
 #include "Common/sharedplayer.h"
 /**
- * Motion state of a moving platform.
- * @behavior Platform motion reads and writes its animation, state, flags, timer, position, throttle, base, shake and phase through this layout.
- */
-struct MovingPlatformMotionStateView {
-    char pad0[0x35];
-    s8 animation;
-    char pad36;
-    s8 state;
-    char pad38[4];
-    s32 flags;
-    char pad40[4];
-    f32 timer;
-    char pad48[0xC];
-    CVector3 pos;
-    char pad60[4];
-    f32 throttle;
-    char pad68[0x34];
-    f32 baseYaw;
-    CVector3 base;
-    char padAC[0x78];
-    f32 triggerTime;
-    CVector3 shake;
-    char pad134[8];
-    f32 phase;
-};
-/**
  * Interpolation state of a path follower.
  * @behavior Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.
  */

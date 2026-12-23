@@ -1326,15 +1326,15 @@ s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third) {
  * @return Success value.
  */
 s32 Pak_ToggleOwnerMode(void *entry, struct Holder *holder) {
-    struct MusicPreviewOwnerView *owner = holder->owner;
+    struct Player *owner = holder->owner;
 
     if (owner == 0) {
         return 0;
     }
-    if (owner->value == 1) {
-        owner->value = 2;
-    } else if (owner->value == 2) {
-        owner->value = 1;
+    if (owner->actorState == 1) {
+        owner->actorState = 2;
+    } else if (owner->actorState == 2) {
+        owner->actorState = 1;
     }
     return 0;
 }
@@ -1355,7 +1355,7 @@ s32 Pak_UpdateOwnerModeText(struct MenuBuildEntry *field, struct Holder *holder)
     if (holder->owner == 0) {
         return 0;
     }
-    if (holder->owner->value == 1) {
+    if (holder->owner->actorState == 1) {
         field->text = g_ownerModePersonViewText;
     } else {
         field->text = g_ownerModeOtherText;

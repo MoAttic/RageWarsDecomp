@@ -3640,7 +3640,6 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
     int scale;
     s32 count1;
     s32 count2;
-    char *entry;
 
     node = playerPool->m_ActiveList.head;
     if (node != 0) {
@@ -3661,7 +3660,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
                 count1 = 2888;
                 count2 = ((IntegerStateB4C *)world)->itemCount2;
                 if (count2 != 128) {
-                    ((struct TransientWorldItemSlotView *) (entry = (char *) (((s32) world) + (count2 * 4))))->secondItemSlots = node;
+                    ((IntegerStateB4C *)world)->secondItemSlots[count2] = node;
                     ((IntegerStateB4C *)world)->itemCount2 = count2 + 1;
                 }
             }
@@ -3908,8 +3907,8 @@ void *Playerai_FindNearestLivePlayer(struct Context *context, CVector3 position,
  */
 s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
 {
-    ResourceKeyView *playerArrayRecord = world;
-  return (playerAddress - (playerArrayRecord->key)) / 5864;
+    struct CPlayerPool_t *playerPool = world;
+  return (playerAddress - (u32)playerPool->m_Players) / 5864;
 }
 
 /**

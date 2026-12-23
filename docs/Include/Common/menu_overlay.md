@@ -32,18 +32,6 @@ Behavior:
 
 - Overlay node created for a menu, holding its tag, kind, alpha, flags, owner view and a value.
 
-### struct MenuOverlayOwnerView
-
-```c
-struct MenuOverlayOwnerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Owner of a menu overlay exposing its root overlay node and its current overlay node.
-
 ### struct Child
 
 ```c

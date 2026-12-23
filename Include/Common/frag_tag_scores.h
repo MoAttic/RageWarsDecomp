@@ -238,7 +238,8 @@ struct IntegerStateB4C;
  * @behavior Views the world record count word at offset 0xB48 that tracks the second item count.
  */
 struct IntegerStateB4C {
-    char pad0[0xB48];
+    char pad0[0x948];
+    void *secondItemSlots[128]; /* 0x948 */
     s32 itemCount2;
 };
 
@@ -287,9 +288,6 @@ struct TransientPlayerWorldCounts {
     char pad0[0x944];
     s32 itemCount1;
 };
-
-struct TransientWorldItemSlotView;
-typedef struct TransientWorldItemSlotView TransientWorldItemSlotView;
 
 struct TransientPlayerWorldCounts;
 typedef struct TransientPlayerWorldCounts TransientPlayerWorldCounts;
@@ -429,16 +427,6 @@ struct Inventory {
 
 struct Inventory;
 typedef struct Inventory Inventory;
-
-
-struct TransientWorldItemSlotView;
-/**
- * @behavior Views the world record slot that holds the pointer to the second item slot table at offset 0x948.
- */
-struct TransientWorldItemSlotView {
-    unsigned char padding_0[2376];
-    void *secondItemSlots;
-};
 
 
 struct TransientPlayerDamagePacket;

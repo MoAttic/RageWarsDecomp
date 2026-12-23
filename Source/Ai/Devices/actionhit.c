@@ -302,21 +302,21 @@ void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
  * @return 1 when in range, otherwise 0.
  * @behavior A nonzero result means the actor is close enough to set off the trigger at the given range scale.
  */
-int Action_TestScaledTriggerRange(ActorTriggerRangeView *actor, Cell *cell, float scale) {
-    if (actor->always == 1) {
+int Action_TestScaledTriggerRange(BreakableHitContext *actor, Cell *cell, float scale) {
+    if (actor->forced == 1) {
         return 1;
     }
-    if (actor->x == (signed char)cell->pos && actor->y == (signed char)cell->pos) {
+    if (actor->teamIdFirst == (signed char)cell->pos && actor->teamIdSecond == (signed char)cell->pos) {
         if (cell->open != 0 && !(actor->flags & 0x400)) {
             return 1;
         }
-        if (actor->level < 3 && (actor->flags & 0x400)) {
-            if (actor->altLevel * scale <= actor->altRange) {
+        if (actor->hitCount < 3 && (actor->flags & 0x400)) {
+            if (actor->flaggedHitCount * scale <= actor->flaggedHitLimit) {
                 return 1;
             }
             return 0;
         }
-        if (actor->level * scale <= actor->range) {
+        if (actor->hitCount * scale <= actor->hitLimit) {
             return 1;
         }
     }

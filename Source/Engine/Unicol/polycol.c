@@ -70,10 +70,10 @@ s32 CPolyCollision_TraceCylinderFaces(void *ray, void *platform, void *corners, 
 
     hitFound = 0;
     point = platform + 8;
-    radius = ((struct PlatformHeightView *) ((struct LevelActor *) platform)->definition)->cylinderRadius + ((Ray180 *) ray)->secondaryRadius;
+    radius = ((EffectDefinitionBounds *) ((struct LevelActor *) platform)->definition)->boundsB + ((Ray180 *) ray)->secondaryRadius;
     if ((((Ray180 *) ray)->movement.x != 0.0f) || (((Ray180 *) ray)->movement.z != 0.0f)) {
         *contactPolygon = 3;
-        hitFound = CCollision_TestRayCylinder(ray, point, radius, ((struct PlatformActivityPhaseView *) corners)->top, ((struct PlatformActivityPhaseView *) corners)->bottom, 1, contactPolygon, 1);
+        hitFound = CCollision_TestRayCylinder(ray, point, radius, ((CVector3 *) corners)[0].y, ((CVector3 *) corners)[4].y, 1, contactPolygon, 1);
     }
     if (((Ray180 *) ray)->movement.y > 0.0f) {
         *contactPolygon = 2;

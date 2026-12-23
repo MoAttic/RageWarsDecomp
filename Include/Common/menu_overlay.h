@@ -34,7 +34,6 @@ struct sm_dlmultiuser_t;
 typedef struct sm_dlmultiuser_t sm_dlmultiuser;
 
 struct NodeMenuCreateOverlayNode;
-struct MenuOverlayOwnerView;
 /**
  * @behavior Overlay node created for a menu, holding its tag, kind, alpha, flags, owner view and a value.
  */
@@ -46,20 +45,10 @@ struct NodeMenuCreateOverlayNode {
     u8 reserved11;
     s16 flags;
     s32 words_14[12];
-    struct MenuOverlayOwnerView *owner;
+    struct MenuWidget *owner;
     s32 value;
     s32 words_4C[8];
     s32 reservedWord;
-};
-
-/**
- * @behavior Owner of a menu overlay exposing its root overlay node and its current overlay node.
- */
-struct MenuOverlayOwnerView {
-    s32 words_00[2];
-    struct NodeMenuCreateOverlayNode *root;
-    s32 words_0C[14];
-    struct NodeMenuCreateOverlayNode *overlay;
 };
 
 
@@ -87,9 +76,6 @@ struct Child {
 };
 
 extern s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object);
-
-struct MenuOverlayOwnerView;
-typedef struct MenuOverlayOwnerView MenuOverlayOwnerView;
 
 
 

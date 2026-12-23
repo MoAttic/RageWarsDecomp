@@ -24,14 +24,6 @@ struct Rotor {
     f32 trim;
 };
 /**
- * Sort value of a sky effect.
- * @behavior Sky code reads the sort value through this layout.
- */
-struct SkyEffectSortValueView {
-    char pad0[0x210];
-    float sortValue;
-};
-/**
  * Reusable object with its counters.
  * @behavior Sky code reads the collision counter and the reserved words through this layout.
  */

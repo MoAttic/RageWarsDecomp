@@ -31,7 +31,7 @@ Returns: 1 when the player holds the item, otherwise 0.
 ### Multi_DrawPlayerItemAvailability
 
 ```c
-void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context);
+void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context);
 ```
 
 Draws an item sprite in the player item list, full white when the player holds it and dimmed when not.
@@ -62,7 +62,7 @@ Behavior:
 ### Multi_IsPlayerItemAvailable
 
 ```c
-s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, struct HolderMultiIsPlayerItemAvailable *holder);
+s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiIsPlayerItemAvailable *holder);
 ```
 
 Reports whether an item is available to the player: type 4350 indices 0-5 against the player's two counts, type 4500 against its flag table.

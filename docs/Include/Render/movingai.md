@@ -8,18 +8,6 @@ Source: `Include/Render/movingai.h`
 
 ## Data
 
-### struct MovingPlatformMotionStateView
-
-```c
-struct MovingPlatformMotionStateView
-```
-
-Motion state of a moving platform.
-
-Behavior:
-
-- Platform motion reads and writes its animation, state, flags, timer, position, throttle, base, shake and phase through this layout.
-
 ### struct PathMotionInterpolationState
 
 ```c

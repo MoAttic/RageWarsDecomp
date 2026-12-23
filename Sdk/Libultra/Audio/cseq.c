@@ -341,10 +341,9 @@ s32 __readVarLen(ALCSeq *seq, s32 track) {
     return decodedValue;
 }
 
-/** Read the object word at offset 0x2C. */
+/** Read the play state of a compact sequence player. */
 s32 alCSPGetState(ALCSPlayer *object) {
-    FrontendArchiveHandleView *record = object;
-    return record->archiveHandle;
+    return object->state;
 }
 
 

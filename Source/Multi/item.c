@@ -36,10 +36,10 @@ static inline s32 Multi_HasItemSlot(struct Player *player, s32 type, s32 index) 
  * @param context Holder with the player and the fade and alpha scales.
  * @behavior The player's item list shows each item bright when the player holds it and dim when not.
  */
-void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context) {
-    struct ItemDef *def = item->def;
-    s32 type = def->type;
-    s32 index = def->index;
+void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context) {
+    struct MenuBuildItem *def = item->definition;
+    s32 type = def->availabilityKind;
+    s32 index = def->availabilitySlot;
     struct Player *player = context->player;
     s32 available = 0;
     switch (type) {
@@ -90,10 +90,10 @@ void Multi_EmptyItemHook(void) {
  * @return 1 when the item is available, otherwise 0.
  * @behavior A caller learns whether the player holds an item of the two item kinds, by count or by flag.
  */
-s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, struct HolderMultiIsPlayerItemAvailable *holder) {
-    struct ItemDef *def = item->def;
-    s32 type = def->type;
-    s32 index = def->index;
+s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiIsPlayerItemAvailable *holder) {
+    struct MenuBuildItem *def = item->definition;
+    s32 type = def->availabilityKind;
+    s32 index = def->availabilitySlot;
     struct Player *player = holder->player;
     s32 result = 0;
 

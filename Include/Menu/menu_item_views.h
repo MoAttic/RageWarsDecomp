@@ -22,18 +22,6 @@ struct WidgetDescriptor {
     int value;
 };
 
-struct MenuItemVisibilityFlagView;
-/**
- * Partial view of a menu item whose visibility flag sits at offset 0x478.
- * @behavior Lets menu code test or change whether an item is shown.
- */
-struct MenuItemVisibilityFlagView {
-    char pad[0x478];
-    s32 flag;
-};
-
-struct MenuItemVisibilityFlagView;
-
 
 struct WidgetDescriptor;
 struct CMenuItem_t;

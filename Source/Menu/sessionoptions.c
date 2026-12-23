@@ -51,7 +51,7 @@ s32 Menu_HandleSessionOptionPage(void *menuOwner, struct Holder *holder) {
     if (g_sessionOptionResetMode == 1) {
         Match_ResetMatchControllerState(&g_gameSession);
     } else {
-        holder->owner->value = 0;
+        holder->owner->actorState = 0;
     }
     return 1;
 }

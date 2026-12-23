@@ -8,7 +8,7 @@ struct Holder;
  */
 struct Holder {
     char pad[0x1C];
-    struct MusicPreviewOwnerView *owner;
+    struct Player *owner;
 };
 
 #include "Menu/sessionoptions.h"

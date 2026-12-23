@@ -8,18 +8,6 @@ Source: `Include/Common/weapon_unlock_presets.h`
 
 ## Data
 
-### struct WeaponUnlockProfileView
-
-```c
-struct WeaponUnlockProfileView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player profile exposing the present flag at 0x78, the profile index and the locked flag.
-
 ### struct Preset
 
 ```c

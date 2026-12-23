@@ -695,11 +695,11 @@ s32 Frontend_DestroyPakProfileScreen(void) {
  * @behavior Sends a player who is entering a name back to the earlier phase with a cleared timer when the matching control event arrives.
  */
 int Frontend_ResetNameRepeatOnEvent(int element, int eventId, unsigned int message, int arg) {
-    PakNameRepeatView *p = (PakNameRepeatView *)((char *)g_pakProfileScreenState + (message & 0xFFFF) * sizeof(PakProfilePanelState));
+    struct PakMenuController *p = PAK_PANEL_VIEW(struct PakMenuController, message & 0xFFFF);
 
-    if (p->state == 12 && (message >> 16) == 3 && arg < 6 && arg >= 4) {
-        p->timer = 0;
-        p->phase = 2;
+    if (p->players[0].state == 12 && (message >> 16) == 3 && arg < 6 && arg >= 4) {
+        p->players[0].nameTimer = 0;
+        p->players[0].namePhase = 2;
     }
     return 0;
 }

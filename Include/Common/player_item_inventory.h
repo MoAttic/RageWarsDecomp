@@ -19,20 +19,6 @@ struct Flagged;
 struct MultiplayerAvailabilityItem;
 
 
-struct ItemDef;
-/**
- * @behavior Overlays an item definition to expose its type and index halfwords at offset 0x20.
- */
-struct ItemDef {
-    char pad[0x20];
-    s16 type;
-    s16 index;
-};
-
-struct ItemDef;
-struct MultiplayerItemAvailabilityView;
-
-
 struct ControllerPakDialogContext;
 typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 

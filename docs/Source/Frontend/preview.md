@@ -116,7 +116,7 @@ Parameters:
 ### Preview_SetPreviewAngle
 
 ```c
-void Preview_SetPreviewAngle(PreviewAngleView *preview, s32 angle);
+void Preview_SetPreviewAngle(ModelPreview *preview, s32 angle);
 ```
 
 Stores the preview's angle.

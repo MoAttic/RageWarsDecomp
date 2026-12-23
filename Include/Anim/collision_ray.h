@@ -172,16 +172,6 @@ typedef struct Footprint Footprint;
 
 extern float g_frontPlaneIntersectionInitialFraction;
 
-struct PlatformHeightView;
-/**
- * Cylinder radius used for platform height.
- * @behavior Platform height tests read the cylinder radius through this layout.
- */
-struct PlatformHeightView {
-    unsigned char padding_0[28];
-    f32 cylinderRadius;
-};
-
 struct ModelF0;
 typedef struct ModelF0 ModelF0;
 
@@ -275,9 +265,6 @@ struct SurfaceHit {
 };
 
 struct ActorCPlatformCollisionPushActorFromBox;
-
-struct PlatformActivityPhaseView;
-typedef struct PlatformActivityPhaseView PlatformActivityPhaseView;
 
 struct CollisionKindRecord;
 /**
@@ -379,18 +366,6 @@ struct ActorCPlatformCollisionPushActorFromBox {
     SurfaceHit saved_query;
 };
 
-struct PlatformActivityPhaseView;
-/**
- * Top and bottom of a platform's activity range.
- * @behavior Platform code reads the top and the bottom of the range through this layout.
- */
-struct PlatformActivityPhaseView {
-    char pad0[0x4];
-    f32 top;
-    char pad4[0x34 - 0x4 - sizeof(f32)];
-    f32 bottom;
-};
-
 struct ActorCPlatformCollisionProcessRiderMotion;
 /**
  * Actor fields used to carry a rider with a platform.
@@ -430,9 +405,6 @@ struct InputCPlatformCollisionLiftActorToSurface {
     u8 pad3C[0xC4];
     s32 flags100;
 };
-
-struct PlatformHeightView;
-typedef struct PlatformHeightView PlatformHeightView;
 
 struct ActorCPlatformCollisionPushActorFromBox;
 typedef struct ActorCPlatformCollisionPushActorFromBox ActorCPlatformCollisionPushActorFromBox;

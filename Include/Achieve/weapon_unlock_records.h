@@ -13,15 +13,4 @@ struct InventorySlot {
 
 typedef struct InventorySlot InventorySlot;
 
-/**
- * Model field used by weapon unlocks.
- * @behavior Weapon unlock code reads a reserved word of the model through this layout.
- */
-struct WeaponUnlockModelView {
-    char pad0[0x4C];
-    int reservedWord;
-};
-
-typedef struct WeaponUnlockModelView WeaponUnlockModelView;
-
 #endif

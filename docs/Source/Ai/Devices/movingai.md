@@ -480,7 +480,7 @@ Parameters:
 ### Triggered_UpdateTriggeredMotion
 
 ```c
-void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStateView *motion);
+void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion);
 ```
 
 Advances triggered shaking and vertical motion through its states, invalidating the animation on a state change.
@@ -497,7 +497,7 @@ Parameters:
 ### Triggered_PositionPlatformRider
 
 ```c
-void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStateView *rider);
+void Triggered_PositionPlatformRider(LevelActor *actor, ActorMotionState *rider);
 ```
 
 Places the platform along its path for the frame, applying the rise, bob, shake and yaw of its segment.

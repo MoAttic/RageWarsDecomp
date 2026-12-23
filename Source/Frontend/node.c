@@ -403,8 +403,8 @@ void Node_SetRecordBytePair(struct Pair2C *record, u8 first, u8 second) {
  * @behavior The object refers to the given archive afterwards.
  */
 void Node_SetArchiveHandle(void *object, int value) {
-    FrontendArchiveHandleView *record = object;
-    record->archiveHandle = value;
+    struct MenuWidget *widget = object;
+    widget->value = value;
 }
 
 /**
@@ -414,8 +414,8 @@ void Node_SetArchiveHandle(void *object, int value) {
  * @behavior The object refers to the given archive afterwards.
  */
 void Node_AssignArchiveHandle(void *object, int value) {
-    FrontendArchiveHandleView *record = object;
-    record->archiveHandle = value;
+    struct MenuWidget *widget = object;
+    widget->value = value;
 }
 
 /**

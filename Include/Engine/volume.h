@@ -11,16 +11,6 @@ extern int g_modelEditorApplyToAllRecords;
 struct Field;
 struct MenuStyle;
 
-/**
- * View of the music preview menu owner.
- *
- * @behavior Exposes the owner's mode value at offset 0x5D0.
- */
-struct MusicPreviewOwnerView {
-    char pad[0x5D0];
-    s32 value;
-};
-
 
 struct PlayerOptionsEntry;
 extern s32 Pak_FormatSoundEffectsVolume(struct Field *field);

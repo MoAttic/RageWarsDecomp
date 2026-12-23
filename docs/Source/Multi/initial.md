@@ -32,18 +32,6 @@ Behavior:
 
 - The availability code reads the availability state and the item widget through this layout.
 
-### struct MultiplayerItemAvailabilityView
-
-```c
-struct MultiplayerItemAvailabilityView
-```
-
-Item view of the availability list.
-
-Behavior:
-
-- The availability list reads the resource and the item definition through this layout.
-
 ### struct ControllerPakDialogContext
 
 ```c

@@ -30,7 +30,13 @@ typedef struct MenuBuildItem {
     u32 resourceCallback; /* encoded cartridge callback */
     MenuBuildItemCallback update;
     MenuBuildItemCallback activate;
-    s32 parameter;
+    union {
+        s32 parameter;
+        struct {
+            s16 availabilityKind;
+            s16 availabilitySlot;
+        };
+    };
 } MenuBuildItem;
 /**
  * The definition a menu is built from: its item table and count, an optional setup callback and its

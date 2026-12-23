@@ -272,18 +272,6 @@ Behavior:
 
 - Views a player inventory, exposing the three item entries at offset 0x5F4.
 
-### struct TransientWorldItemSlotView
-
-```c
-struct TransientWorldItemSlotView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the world record slot that holds the pointer to the second item slot table at offset 0x948.
-
 ### struct PlayerResourceHandle
 
 ```c

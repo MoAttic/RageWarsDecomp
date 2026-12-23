@@ -20,18 +20,6 @@ Behavior:
 
 - Overlays an object record to expose the 32 bit flag word at offset 0x58.
 
-### struct ItemDef
-
-```c
-struct ItemDef
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays an item definition to expose its type and index halfwords at offset 0x20.
-
 ## Functions
 
 None.

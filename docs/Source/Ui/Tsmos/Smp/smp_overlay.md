@@ -27,7 +27,7 @@ Behavior:
 ### SmpOverlay_CreateOverlayNode
 
 ```c
-NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(MenuOverlayOwnerView *owner, s32 value);
+NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuWidget *owner, s32 value);
 ```
 
 Creates an overlay node of kind 2005 under an owner's root widget, copying the root's header, and stores it on the owner.

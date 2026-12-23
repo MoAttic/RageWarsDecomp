@@ -20,18 +20,6 @@ Behavior:
 
 - Partial view of an overlay object that exposes the value word at offset 0x49C.
 
-### struct PreviewAngleView
-
-```c
-struct PreviewAngleView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a preview model exposing its rotation angle.
-
 ### struct ProfileStatisticsScreen
 
 ```c

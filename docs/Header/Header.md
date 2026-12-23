@@ -29,14 +29,12 @@ Page: [match_getresulttext](../Include/Achieve/match_getresulttext.md)
 Page: [preset_and_weapon_unlock_views](../Include/Achieve/preset_and_weapon_unlock_views.md)
 
 - [preset_and_weapon_unlock_views struct PresetTable](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-presettable): Table of preset rows of a level.
-- [preset_and_weapon_unlock_views struct WeaponUnlockPlayerView](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-weaponunlockplayerview): Player fields used to apply weapon unlocks.
 
 ## Include/Achieve/weapon_unlock_records.h
 
 Page: [weapon_unlock_records](../Include/Achieve/weapon_unlock_records.md)
 
 - [weapon_unlock_records struct InventorySlot](../Include/Achieve/weapon_unlock_records.md#struct-inventoryslot): Availability of one inventory slot.
-- [weapon_unlock_records struct WeaponUnlockModelView](../Include/Achieve/weapon_unlock_records.md#struct-weaponunlockmodelview): Model field used by weapon unlocks.
 
 ## Include/Actors/vertex_light_and_actor_views.h
 
@@ -216,7 +214,6 @@ Page: [collision_ray](../Include/Anim/collision_ray.md)
 - [collision_ray struct EntryC](../Include/Anim/collision_ray.md#struct-entryc): Collision entry that names a resource and rectangle.
 - [collision_ray struct CollisionShapeDefinition](../Include/Anim/collision_ray.md#struct-collisionshapedefinition): Definition of a collision shape.
 - [collision_ray struct PlatformCollisionQuery](../Include/Anim/collision_ray.md#struct-platformcollisionquery): Query record of platform collision.
-- [collision_ray struct PlatformHeightView](../Include/Anim/collision_ray.md#struct-platformheightview): Cylinder radius used for platform height.
 - [collision_ray struct Footprint](../Include/Anim/collision_ray.md#struct-footprint): Four corner footprint of an object.
 - [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): Actor fields used by collision.
 - [collision_ray struct RayCornerBounds](../Include/Anim/collision_ray.md#struct-raycornerbounds): The eight corners of a bounding box.
@@ -228,7 +225,6 @@ Page: [collision_ray](../Include/Anim/collision_ray.md)
 - [collision_ray struct CollisionProbe](../Include/Anim/collision_ray.md#struct-collisionprobe): Probe record used for collision queries.
 - [collision_ray struct QueryE0](../Include/Anim/collision_ray.md#struct-querye0): Query record with four vectors and a result.
 - [collision_ray struct ActorCPlatformCollisionPushActorFromBox](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionpushactorfrombox): Actor fields used when a platform pushes an actor out of a box.
-- [collision_ray struct PlatformActivityPhaseView](../Include/Anim/collision_ray.md#struct-platformactivityphaseview): Top and bottom of a platform's activity range.
 - [collision_ray struct ActorCPlatformCollisionProcessRiderMotion](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionprocessridermotion): Actor fields used to carry a rider with a platform.
 - [collision_ray struct InputCPlatformCollisionLiftActorToSurface](../Include/Anim/collision_ray.md#struct-inputcplatformcollisionliftactortosurface): Input record of lifting an actor to a surface.
 - [collision_ray struct ModelF0](../Include/Anim/collision_ray.md#struct-modelf0): Model with its collision elements.
@@ -464,7 +460,6 @@ Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.
 - [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): No docblock yet.
 - [animationtriggerdefinition struct Health](../Include/Common/animationtriggerdefinition.md#struct-health): No docblock yet.
 - [animationtriggerdefinition struct Hit](../Include/Common/animationtriggerdefinition.md#struct-hit): No docblock yet.
-- [animationtriggerdefinition struct ActorTriggerRangeView](../Include/Common/animationtriggerdefinition.md#struct-actortriggerrangeview): No docblock yet.
 - [animationtriggerdefinition struct Action](../Include/Common/animationtriggerdefinition.md#struct-action): No docblock yet.
 - [animationtriggerdefinition struct CallbackHolder](../Include/Common/animationtriggerdefinition.md#struct-callbackholder): No docblock yet.
 - [animationtriggerdefinition struct ActorLinkCallbackEvent](../Include/Common/animationtriggerdefinition.md#struct-actorlinkcallbackevent): No docblock yet.
@@ -764,7 +759,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct HudState](../Include/Common/frag_tag_scores.md#struct-hudstate): No docblock yet.
 - [frag_tag_scores struct Player16C0](../Include/Common/frag_tag_scores.md#struct-player16c0): No docblock yet.
 - [frag_tag_scores struct Inventory](../Include/Common/frag_tag_scores.md#struct-inventory): No docblock yet.
-- [frag_tag_scores struct TransientWorldItemSlotView](../Include/Common/frag_tag_scores.md#struct-transientworlditemslotview): No docblock yet.
 - [frag_tag_scores struct PlayerResourceHandle](../Include/Common/frag_tag_scores.md#struct-playerresourcehandle): No docblock yet.
 - [frag_tag_scores struct ObjRecV5](../Include/Common/frag_tag_scores.md#struct-objrecv5): No docblock yet.
 - [frag_tag_scores struct Round](../Include/Common/frag_tag_scores.md#struct-round): No docblock yet.
@@ -932,7 +926,6 @@ Page: [integerstate2c](../Include/Common/integerstate2c.md)
 Page: [label](../Include/Common/label.md)
 
 - [label struct Object49C](../Include/Common/label.md#struct-object49c): No docblock yet.
-- [label struct PreviewAngleView](../Include/Common/label.md#struct-previewangleview): No docblock yet.
 - [label struct ProfileStatisticsScreen](../Include/Common/label.md#struct-profilestatisticsscreen): No docblock yet.
 - [label struct MenuFrontendRefreshUnlockedFocusLabel](../Include/Common/label.md#struct-menufrontendrefreshunlockedfocuslabel): No docblock yet.
 
@@ -1126,7 +1119,6 @@ Page: [menu_overlay](../Include/Common/menu_overlay.md)
 
 - [menu_overlay struct RecordSmpButtonEnsureButtonWrapper](../Include/Common/menu_overlay.md#struct-recordsmpbuttonensurebuttonwrapper): No docblock yet.
 - [menu_overlay struct NodeMenuCreateOverlayNode](../Include/Common/menu_overlay.md#struct-nodemenucreateoverlaynode): No docblock yet.
-- [menu_overlay struct MenuOverlayOwnerView](../Include/Common/menu_overlay.md#struct-menuoverlayownerview): No docblock yet.
 - [menu_overlay struct Child](../Include/Common/menu_overlay.md#struct-child): No docblock yet.
 - [menu_overlay struct NodeMenuShowSlotById](../Include/Common/menu_overlay.md#struct-nodemenushowslotbyid): No docblock yet.
 - [menu_overlay struct sm_dlmultiuser_t](../Include/Common/menu_overlay.md#struct-sm_dlmultiuser_t): No docblock yet.
@@ -1367,14 +1359,12 @@ Page: [output](../Include/Common/output.md)
 - [output struct PolygonCCollisionTestRayCylinder](../Include/Common/output.md#struct-polygonccollisiontestraycylinder): No docblock yet.
 - [output struct Ray](../Include/Common/output.md#struct-ray): No docblock yet.
 - [output struct Polygon](../Include/Common/output.md#struct-polygon): No docblock yet.
-- [output struct CollisionContactVectorView](../Include/Common/output.md#struct-collisioncontactvectorview): No docblock yet.
 - [output struct RayCCollisionTestRayCylinder](../Include/Common/output.md#struct-rayccollisiontestraycylinder): No docblock yet.
 - [output struct CapsuleSweep](../Include/Common/output.md#struct-capsulesweep): No docblock yet.
 - [output struct Instance](../Include/Common/output.md#struct-instance): No docblock yet.
 - [output struct Input](../Include/Common/output.md#struct-input): No docblock yet.
 - [output struct Range](../Include/Common/output.md#struct-range): No docblock yet.
 - [output struct CCollisionResults](../Include/Common/output.md#struct-ccollisionresults): No docblock yet.
-- [output struct CollisionPolygonNormalView](../Include/Common/output.md#struct-collisionpolygonnormalview): No docblock yet.
 - [output struct CollisionSegmentSurface](../Include/Common/output.md#struct-collisionsegmentsurface): No docblock yet.
 
 ## Include/Common/packed.h
@@ -1412,7 +1402,6 @@ Page: [pak_menu](../Include/Common/pak_menu.md)
 Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
 - [pak_player_panel struct LinkedProfileOwnerRecord](../Include/Common/pak_player_panel.md#struct-linkedprofileownerrecord): No docblock yet.
-- [pak_player_panel struct PakNameRepeatView](../Include/Common/pak_player_panel.md#struct-paknamerepeatview): No docblock yet.
 
 ## Include/Common/pak_profile_load.h
 
@@ -1473,7 +1462,6 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 Page: [player_item_inventory](../Include/Common/player_item_inventory.md)
 
 - [player_item_inventory struct Flagged](../Include/Common/player_item_inventory.md#struct-flagged): No docblock yet.
-- [player_item_inventory struct ItemDef](../Include/Common/player_item_inventory.md#struct-itemdef): No docblock yet.
 
 ## Include/Common/player_join_requests.h
 
@@ -1577,7 +1565,6 @@ Page: [rendersettings](../Include/Common/rendersettings.md)
 Page: [rendersortrecord](../Include/Common/rendersortrecord.md)
 
 - [rendersortrecord struct RenderSortRecord](../Include/Common/rendersortrecord.md#struct-rendersortrecord): No docblock yet.
-- [rendersortrecord struct PlaneContactStorageView](../Include/Common/rendersortrecord.md#struct-planecontactstorageview): No docblock yet.
 - [rendersortrecord struct Quad](../Include/Common/rendersortrecord.md#struct-quad): No docblock yet.
 - [rendersortrecord struct Plane](../Include/Common/rendersortrecord.md#struct-plane): No docblock yet.
 
@@ -1698,7 +1685,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct VoicePitchAngles](../Include/Common/runtime_declarations.md#struct-voicepitchangles): No docblock yet.
 - [runtime_declarations struct Attachment](../Include/Common/runtime_declarations.md#struct-attachment): No docblock yet.
 - [runtime_declarations struct Binding](../Include/Common/runtime_declarations.md#struct-binding): No docblock yet.
-- [runtime_declarations struct ActorDamageHookView](../Include/Common/runtime_declarations.md#struct-actordamagehookview): No docblock yet.
 - [runtime_declarations struct VoicePitchChannelContext](../Include/Common/runtime_declarations.md#struct-voicepitchchannelcontext): No docblock yet.
 - [runtime_declarations struct SoundDescriptor](../Include/Common/runtime_declarations.md#struct-sounddescriptor): No docblock yet.
 - [runtime_declarations struct Source110](../Include/Common/runtime_declarations.md#struct-source110): No docblock yet.
@@ -2098,7 +2084,6 @@ Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_prof
 
 Page: [weapon_unlock_presets](../Include/Common/weapon_unlock_presets.md)
 
-- [weapon_unlock_presets struct WeaponUnlockProfileView](../Include/Common/weapon_unlock_presets.md#struct-weaponunlockprofileview): No docblock yet.
 - [weapon_unlock_presets struct Preset](../Include/Common/weapon_unlock_presets.md#struct-preset): No docblock yet.
 - [weapon_unlock_presets struct PresetRow](../Include/Common/weapon_unlock_presets.md#struct-presetrow): No docblock yet.
 
@@ -2808,12 +2793,6 @@ Page: [visdata](../Source/Engine/visdata.md)
 - [visdata struct PlaneEquation](../Source/Engine/visdata.md#struct-planeequation): Equation of a plane.
 - [visdata struct Frustum](../Source/Engine/visdata.md#struct-frustum): Six clip planes of a view volume.
 
-## Include/Engine/volume.h
-
-Page: [volume](../Source/Engine/volume.md)
-
-- [volume struct MusicPreviewOwnerView](../Source/Engine/volume.md#struct-musicpreviewownerview): View of the music preview menu owner.
-
 ## Include/Frontend/archivedata.h
 
 Page: [archivedata](../Include/Frontend/archivedata.md)
@@ -2831,7 +2810,6 @@ Page: [archivedata](../Include/Frontend/archivedata.md)
 
 Page: [Include/Frontend/frontend](../Include/Frontend/frontend.md)
 
-- [Include/Frontend/frontend struct FrontendArchiveHandleView](../Include/Frontend/frontend.md#struct-frontendarchivehandleview): Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.
 - [Include/Frontend/frontend struct FieldRow](../Include/Frontend/frontend.md#struct-fieldrow): One 12 byte row of a frontend table that leads with a value word.
 - [Include/Frontend/frontend struct sm_font_char](../Include/Frontend/frontend.md#struct-sm_font_char): Font records contain a four-byte header and 147 eight-byte glyph records.
 - [Include/Frontend/frontend struct GlyphBuffer](../Include/Frontend/frontend.md#struct-glyphbuffer): A font glyph table: a header word followed by 147 glyph records.
@@ -3221,7 +3199,6 @@ Page: [menu_createmenufromparameters](../Include/Menu/menu_createmenufromparamet
 Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 
 - [menu_item_views struct WidgetDescriptor](../Include/Menu/menu_item_views.md#struct-widgetdescriptor): Descriptor of a widget's type, flags, position, colour and value.
-- [menu_item_views struct MenuItemVisibilityFlagView](../Include/Menu/menu_item_views.md#struct-menuitemvisibilityflagview): Partial view of a menu item whose visibility flag sits at offset 0x478.
 - [menu_item_views struct CMenuItem_t](../Include/Menu/menu_item_views.md#struct-cmenuitem_t): One menu item with its id, type, flags, position, colour, value, widget descriptor, index, extra data and owning menu.
 - [menu_item_views struct ListPakClearMenuItemList](../Include/Menu/menu_item_views.md#struct-listpakclearmenuitemlist): Head of the list of menu items the pak clear screen shows.
 
@@ -3436,7 +3413,6 @@ Page: [initial](../Source/Multi/initial.md)
 
 - [initial struct HolderMultiIsPlayerItemAvailable](../Source/Multi/initial.md#struct-holdermultiisplayeritemavailable): Holder of the player item availability.
 - [initial struct MultiplayerAvailabilityItem](../Source/Multi/initial.md#struct-multiplayeravailabilityitem): Menu item of multiplayer availability.
-- [initial struct MultiplayerItemAvailabilityView](../Source/Multi/initial.md#struct-multiplayeritemavailabilityview): Item view of the availability list.
 - [initial struct ControllerPakDialogContext](../Source/Multi/initial.md#struct-controllerpakdialogcontext): Context of the controller pak dialogs.
 - [initial struct Part](../Source/Multi/initial.md#struct-part): Part with an active flag.
 
@@ -3577,7 +3553,6 @@ Page: [material_records](../Include/Render/material_records.md)
 
 Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
-- [Include/Render/movingai struct MovingPlatformMotionStateView](../Include/Render/movingai.md#struct-movingplatformmotionstateview): Motion state of a moving platform.
 - [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): Interpolation state of a path follower.
 - [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): Record with two pointers.
 - [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.
@@ -3672,7 +3647,6 @@ Page: [simple_instance_record](../Include/Scene/simple_instance_record.md)
 Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 
 - [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): Rotor fields of a sky layer.
-- [sky_postscreenmessage struct SkyEffectSortValueView](../Include/Sched/sky_postscreenmessage.md#struct-skyeffectsortvalueview): Sort value of a sky effect.
 - [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): Reusable object with its counters.
 - [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): Request to free a virtual region.
 - [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.

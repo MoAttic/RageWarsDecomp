@@ -394,19 +394,19 @@ void ItemMenu_ClearEntry(CItem *entry) {
  * @behavior A disabled entry fades in with its saved values restored, and an enabled one starts fading out.
  */
 void ItemMenu_ToggleEntry(void *entryAddress, void *menuAddress) {
-    struct ItemMenuToggleStateView *entry = (struct ItemMenuToggleStateView *)entryAddress;
+    CItem *entry = (CItem *)entryAddress;
     struct StateFrontendScrollResultsBackward *menu = (struct StateFrontendScrollResultsBackward *)menuAddress;
     s32 enabled;
-    enabled = (((CItem *) ((s8 *) entry))->state) == 0;
-    (((CItem *) ((s8 *) entry))->state) = enabled;
+    enabled = (entry->state) == 0;
+    (entry->state) = enabled;
     if (enabled != 0) {
-        (((CItem *) ((s8 *) entry))->transitionStep) = 5;
-        (((CItem *) ((s8 *) entry))->transitionFrame) = (s32) (((CItemMenu *) ((s8 *) menu))->m_FrameCount);
-        (((CItem *) ((s8 *) entry))->value) = (f32) (((CItem *) ((s8 *) entry))->restoreValue);
-        (((CItem *) ((s8 *) entry))->extra) = (s32) (((CItem *) ((s8 *) entry))->restoreExtra);
+        (entry->transitionStep) = 5;
+        (entry->transitionFrame) = (s32) (((CItemMenu *) ((s8 *) menu))->m_FrameCount);
+        (entry->value) = (f32) (entry->restoreValue);
+        (entry->extra) = (s32) (entry->restoreExtra);
         return;
     }
-    (((CItem *) ((s8 *) entry))->transitionStep) = -5;
+    (entry->transitionStep) = -5;
 }
 
 /**

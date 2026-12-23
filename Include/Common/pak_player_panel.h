@@ -35,18 +35,6 @@ struct LinkedProfileOwnerRecord {
 
 
 
-struct PakNameRepeatView;
-/**
- * @behavior Views a pak panel and exposes its state at offset 0x58 and its phase and timer at offset 0xBA0.
- */
-struct PakNameRepeatView {
-    char pad[0x58];
-    int state;
-    char pad5C[0xBA0 - 0x5C];
-    int phase;
-    int timer;
-};
-
 struct Triple;
 
 
@@ -83,9 +71,6 @@ struct Triple;
 
 
 extern float g_pakPanelPulsePhaseScale;
-
-struct PakNameRepeatView;
-typedef struct PakNameRepeatView PakNameRepeatView;
 
 
 

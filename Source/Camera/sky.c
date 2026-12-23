@@ -542,8 +542,8 @@ s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
   int comparisonMagnitude;
   s32 comparisonResult;
   comparisonResult = 1;
-  leftSortValue = ((struct SkyEffectSortValueView *) ((s8 *) (*leftEntry)))->sortValue;
-  if ((((struct SkyEffectSortValueView *) ((s8 *) (*rightEntry)))->sortValue) < leftSortValue)
+  leftSortValue = ((Rotor *) (*leftEntry))->speed;
+  if ((((Rotor *) (*rightEntry))->speed) < leftSortValue)
   {
     comparisonMagnitude = 1;
     comparisonResult = -comparisonMagnitude;

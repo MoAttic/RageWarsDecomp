@@ -352,27 +352,27 @@ s32 Achieve_CountEarnedAchievements(s32 index) {
  * @param player Player view with its profile and model.
  * @behavior Each of the eight model slots that holds an unlockable weapon the profile has the flag for is marked available with its slot index, unless the profile is locked.
  */
-void Achieve_ApplyProfileWeaponUnlocks(WeaponUnlockPlayerView *player) {
+void Achieve_ApplyProfileWeaponUnlocks(struct Player *player) {
     s32 item;
     s32 unlockAvailable;
     s32 i;
-    WeaponUnlockProfileView *profile;
+    struct Shared_PlayerSettingsRecord *profile;
     struct Model *model;
     s32 profileByteOffset;
-    profile = player->profile;
+    profile = player->settingsRecord;
     if (profile->locked != 1) {
         i = 0;
-        if (profile->present != 0) {
-            model = (struct Model *)player->model;
-            profileByteOffset = profile->profileIndex * 400;
+        if (profile->enabled != 0) {
+            model = (struct Model *)player->definition;
+            profileByteOffset = (s8)profile->slot * 400;
                         do {
                 item = model->slots[i];
                 if (item >= 1219) {
                     item = item - 1219;
                     unlockAvailable = Player_HasProfileUnlockFlag(profileByteOffset + g_localPlayerProfiles->name, item);
                     if (unlockAvailable == 1) {
-                        player->slots[item].available = unlockAvailable;
-                        player->slots[item].slot = i;
+                        player->weaponSlots[item].owned = unlockAvailable;
+                        player->weaponSlots[item].action = i;
                     }
                 }
                 i += 1;

@@ -20,18 +20,6 @@ Behavior:
 
 - Each slot records whether its weapon is available and which model slot supplies it.
 
-### struct WeaponUnlockModelView
-
-```c
-struct WeaponUnlockModelView
-```
-
-Model field used by weapon unlocks.
-
-Behavior:
-
-- Weapon unlock code reads a reserved word of the model through this layout.
-
 ## Functions
 
 None.

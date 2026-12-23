@@ -526,7 +526,7 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
  * @param motion Motion state with the state, timers and shake.
  * @behavior A triggered platform shakes, rises and settles through its stages, and its animation restarts at each change.
  */
-void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStateView *motion) {
+void Triggered_UpdateTriggeredMotion(LevelActor *actor, ActorMotionState *motion) {
     CPlatformIntelligence *segment;
     s32 oldState;
     s32 release;
@@ -549,7 +549,7 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
                 motion->triggerTime += g_frameElapsedTime;
             }
             if (motion->triggerTime >= segment->triggerDelay) {
-                motion->timer = 0.0f;
+                motion->elapsed = 0.0f;
                 if (segment->flags & 0x01000000) {
                     motion->state = 3;
                 } else if (segment->flags & 0x400000) {
@@ -566,9 +566,9 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
         motion->shake.x = Graphu64_RandomBetween(shakeMin, shakeMax);
         motion->shake.y = Graphu64_RandomBetween(shakeMin, shakeMax);
         motion->shake.z = Graphu64_RandomBetween(shakeMin, shakeMax);
-        motion->timer += g_frameElapsedTime;
-        if (45.0f < motion->timer) {
-            motion->timer = 0.0f;
+        motion->elapsed += g_frameElapsedTime;
+        if (45.0f < motion->elapsed) {
+            motion->elapsed = 0.0f;
             if (segment->flags & 0x400000) {
                 motion->state = 1;
             } else if (segment->flags & 0x800000) {
@@ -577,12 +577,12 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
         }
         break;
     case 1:
-        if (motion->timer < segment->duration) {
-            motion->timer += g_frameElapsedTime;
+        if (motion->elapsed < segment->duration) {
+            motion->elapsed += g_frameElapsedTime;
         } else if (segment->flags & 0x02000000) {
             actor->flags &= ~0x2000;
         } else {
-            motion->timer = segment->duration;
+            motion->elapsed = segment->duration;
             if ((segment->flags & 0x08000000) && !(actor->motionState & 0x40)) {
                 release = 0;
             } else {
@@ -597,30 +597,30 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
             }
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->timer / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
         break;
     case 2:
-        if (motion->timer > 0.0f) {
-            motion->timer -= g_frameElapsedTime;
+        if (motion->elapsed > 0.0f) {
+            motion->elapsed -= g_frameElapsedTime;
         } else {
             motion->state = 0;
             motion->triggerTime = 0.0f;
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->timer / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
         break;
     case 4:
-        if (motion->timer < segment->duration) {
-            motion->timer += g_frameElapsedTime;
+        if (motion->elapsed < segment->duration) {
+            motion->elapsed += g_frameElapsedTime;
         }
         if (segment->duration > 0.0f) {
-            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->timer / segment->duration);
+            motion->shake.y = -segment->displacement * Defs_CosineEase(motion->elapsed / segment->duration);
         } else {
             motion->shake.y = -segment->displacement;
         }
@@ -630,7 +630,7 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
         break;
     }
     if (oldState != motion->state) {
-        motion->animation = -1;
+        motion->action = -1;
     }
 }
 
@@ -685,7 +685,7 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
  * @param rider Motion state with the throttle, base and position.
  * @behavior The platform sits at its place along the path for the frame, with the rise, bob, shake and turn of its segment, and carries its rider.
  */
-void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStateView *rider) {
+void Triggered_PositionPlatformRider(LevelActor *actor, ActorMotionState *rider) {
     CVector3 point;
     CPlatformIntelligence *segment;
     f32 t;
@@ -693,7 +693,7 @@ void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStat
     f32 amp;
     CVector3 *base;
     LevelActor *owner;
-    t = rider->throttle;
+    t = rider->speed;
     segment = (CPlatformIntelligence *)(&((struct NavigationTrack *)actor->definition)->segment);
     if (t < 0.0f) {
         t = 0.0f;
@@ -711,29 +711,29 @@ void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStat
         point.x += segment->radius * Gu_Sinf(segment->angle);
         point.z += segment->radius * Math_Cosf(segment->angle);
     }
-    Graphu64_InterpolateVector(&rider->pos, t, base, &point);
+    Graphu64_InterpolateVector(&rider->carried, t, base, &point);
     switch (segment->bobMode) {
     case 0:
-        rider->pos.y += segment->bob * Gu_Sinf(rider->phase);
+        rider->carried.y += segment->bob * Gu_Sinf(rider->progress);
         break;
     case 1:
-        phase = rider->phase;
+        phase = rider->progress;
         amp = 0.25f;
-        rider->pos.y += segment->bob * (Gu_Sinf(phase) * amp);
-        rider->pos.y += segment->bob * (Gu_Sinf(phase * 1.1f) * amp);
-        rider->pos.y += segment->bob * (Gu_Sinf(phase * 1.2f) * amp);
-        rider->pos.y += segment->bob * (Gu_Sinf(phase * 1.3f) * amp);
+        rider->carried.y += segment->bob * (Gu_Sinf(phase) * amp);
+        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.1f) * amp);
+        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.2f) * amp);
+        rider->carried.y += segment->bob * (Gu_Sinf(phase * 1.3f) * amp);
         break;
     }
-    rider->pos.x += rider->shake.x;
-    rider->pos.y += rider->shake.y;
-    rider->pos.z += rider->shake.z;
+    rider->carried.x += rider->shake.x;
+    rider->carried.y += rider->shake.y;
+    rider->carried.z += rider->shake.z;
     switch (segment->yawMode) {
     case 0:
         owner->yaw = rider->baseYaw + t * ((rider->baseYaw + segment->yaw) - rider->baseYaw);
         break;
     case 1:
-        if (rider->flags & 0x400) {
+        if (rider->pathOptions & 0x400) {
             break;
         }
     case 2:
@@ -741,7 +741,7 @@ void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStat
         break;
     }
     if (segment->moving == 0) {
-        Region_SetNodeGroupHeight(owner->model, Region_GetPolygonHeight(owner->model, owner->position0.x, owner->position0.z) + rider->pos.y - owner->position0.y);
+        Region_SetNodeGroupHeight(owner->model, Region_GetPolygonHeight(owner->model, owner->position0.x, owner->position0.z) + rider->carried.y - owner->position0.y);
     }
 }
 

@@ -898,9 +898,9 @@ s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegme
  * @param polygonStorage Polygon record.
  */
 void CCollision_CopyPolygonNormal(void *contactStorage, void *polygonStorage) {
-    CollisionPolygonNormalView *polygon = polygonStorage;
-    CollisionContactVectorView *contact = contactStorage;
-    contact->contactVector = polygon->normal;
+    struct Polygon *polygon = polygonStorage;
+    struct Input *contact = contactStorage;
+    contact->contactNormal = polygon->normal;
 }
 
 /**

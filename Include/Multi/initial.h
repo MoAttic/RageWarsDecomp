@@ -27,15 +27,6 @@ struct MultiplayerAvailabilityItem {
     struct Flagged *widget;
 };
 /**
- * Item view of the availability list.
- * @behavior The availability list reads the resource and the item definition through this layout.
- */
-struct MultiplayerItemAvailabilityView {
-    char pad[0x14];
-    s32 resource;
-    struct ItemDef *def;
-};
-/**
  * Context of the controller pak dialogs.
  * @behavior The pak dialogs read the player and the controller port through this layout.
  */

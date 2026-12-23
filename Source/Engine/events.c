@@ -244,7 +244,6 @@ extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 extern f32 Events_GetActorSizeScale(u8 *);
 
 extern s32 Player_GetMaxHealth(void *);
-struct ActorDamageHookView;
 
 
 
@@ -260,18 +259,38 @@ static inline void storePlayerHealth(Shared_ReactionPlayer *player, s32 value) {
 static inline void buildDamage(CDamageInfo *event, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield) {
     Barrel_FillDamagePacket(event, target, (s32)damage, radius, flags, *shield);
 }
+/**
+ * Turns a reflected projectile back on the player who fired it, at twice its damage.
+ * @param player Player who takes the reflected damage.
+ * @param target Actor named in the damage packet.
+ * @param damage Damage of the projectile before doubling.
+ * @param radius Radius of the damage packet.
+ * @param flags Flags of the damage packet.
+ * @param shield Shield slot passed to the damage packet.
+ * @behavior Runs the player's damage hook when the scaled damage is above zero.
+ */
 static inline void reflectedProjectile(Shared_ReactionPlayer *player, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield) {
     CDamageInfo event;
     CDamageInfo *damageInfo = &event;
     buildDamage(damageInfo, target, damage * 2.0f, radius, flags, shield);
-    if (damage * k_damageEventScaleConstants[9] > 0.0f) Barrel_RunDamageHook(player, &player->damageState, damageInfo);
+    if (damage * k_damageEventScaleConstants[9] > 0.0f) Barrel_RunDamageHook(player, (struct ActorMotionState *)&player->damageState, damageInfo);
 }
+/**
+ * Turns a share of reflected actor damage back on the attacking player.
+ * @param player Player who takes the reflected damage.
+ * @param target Actor named in the damage packet.
+ * @param damage Damage before the reflection scale.
+ * @param radius Radius of the damage packet.
+ * @param flags Flags of the damage packet.
+ * @param shield Shield slot passed to the damage packet.
+ * @behavior Runs the player's damage hook when the scaled damage is above zero.
+ */
 static inline void reflectedActor(Shared_ReactionPlayer *player, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield) {
     CDamageInfo event;
     CDamageInfo *damageInfo = &event;
     f32 value = damage * k_damageEventScaleConstants[13];
     buildDamage(damageInfo, target, value, radius, flags, shield);
-    if (value > 0.0f) Barrel_RunDamageHook(player, &player->damageState, damageInfo);
+    if (value > 0.0f) Barrel_RunDamageHook(player, (struct ActorMotionState *)&player->damageState, damageInfo);
 }
 static inline s32 adjustHit(Shared_ReactionActor *target, CVector3 *position) {
     s32 adjusted;
@@ -533,7 +552,7 @@ void Events_ApplyDamageEvent(Shared_ReactionActor *source, Shared_ReactionActor 
                 }
             }
             if (damage != 0.0f) {
-                Barrel_RunDamageHook(source, &source->damageState, &hit);
+                Barrel_RunDamageHook(source, (struct ActorMotionState *)&source->damageState, &hit);
                 Events_ApplyDamageReaction(source, target, adjusted, position, impulse, knockback, shield, flags);
             }
         }

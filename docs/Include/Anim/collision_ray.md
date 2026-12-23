@@ -104,18 +104,6 @@ Behavior:
 
 - A platform collision query carries its result words, the owner and the entry index.
 
-### struct PlatformHeightView
-
-```c
-struct PlatformHeightView
-```
-
-Cylinder radius used for platform height.
-
-Behavior:
-
-- Platform height tests read the cylinder radius through this layout.
-
 ### struct Footprint
 
 ```c
@@ -247,18 +235,6 @@ Actor fields used when a platform pushes an actor out of a box.
 Behavior:
 
 - Pushing reads the actor's flags and writes its movement and saved surface hit through this layout.
-
-### struct PlatformActivityPhaseView
-
-```c
-struct PlatformActivityPhaseView
-```
-
-Top and bottom of a platform's activity range.
-
-Behavior:
-
-- Platform code reads the top and the bottom of the range through this layout.
 
 ### struct ActorCPlatformCollisionProcessRiderMotion
 

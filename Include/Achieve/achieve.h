@@ -4,12 +4,12 @@
 #include "types.h"
 
 struct Preset;
-struct WeaponUnlockPlayerView;
+struct Player;
 extern void Achieve_UpdateUnlockTiers(s32 index);
 extern s32 Achieve_AwardMilestoneCompletion(s32);
 extern void Achieve_AwardAllMilestoneAchievement(s32, s32 *);
 extern struct Preset *Achieve_CopyPreset(s32 key, s32 row, s32 column);
-extern void Achieve_ApplyProfileWeaponUnlocks(struct WeaponUnlockPlayerView*player);
+extern void Achieve_ApplyProfileWeaponUnlocks(struct Player *player);
 extern s32 Achieve_AwardCharacterCompletionUnlock(s32 p);
 extern void Achieve_MarkLevelPlayed(s32 slot);
 extern s32 Achieve_CountEarnedAchievements(s32);

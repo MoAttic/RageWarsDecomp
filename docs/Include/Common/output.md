@@ -44,18 +44,6 @@ Behavior:
 
 - Holds a collision polygon with its type, response, kind, category, flags, up to four vertices, normal and hit result.
 
-### struct CollisionContactVectorView
-
-```c
-struct CollisionContactVectorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a collision record and exposes its contact vector at offset 0x18C.
-
 ### struct RayCCollisionTestRayCylinder
 
 ```c
@@ -127,18 +115,6 @@ No docblock yet.
 Behavior:
 
 - Holds the results of a collision test: hit instances, vectors, contact flags, contact values and the particle velocity.
-
-### struct CollisionPolygonNormalView
-
-```c
-struct CollisionPolygonNormalView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a collision polygon and exposes its normal vector at offset 0x48.
 
 ### struct CollisionSegmentSurface
 
