@@ -1714,8 +1714,8 @@ void *Menu_GetListContext(void *member) {
  * @behavior Removes each item in turn and frees its resources, leaving the list empty.
  */
 void Menu_ClearMenuItemList(struct ListPakClearMenuItemList *list) {
-    struct MenuResourceItemView *item;
-    struct MenuItemInputStateView *state;
+    struct MenuBuildState *item;
+    struct ControllerProfile *state;
 
 next_item:
     {
@@ -1723,15 +1723,15 @@ next_item:
         if (item == 0) {
             return;
         }
-        if (item->handlers->callback != 0) {
-            item->handlers->callback(item, list);
+        if (item->definition->finalize != 0) {
+            item->definition->finalize(item, (struct MessageList *)list);
         }
-        state = item->state;
-        state->a = 0;
-        state->b = 0;
-        state->c = 0;
+        state = item->input;
+        state->buttons = 0;
+        state->pressedButtons = 0;
+        state->history[1] = 0;
         List_RemoveIntrusive(list, item);
-        Cache_ReleaseResource(0, item->resource);
+        Cache_ReleaseResource(0, item->allocation);
         goto next_item;
     }
 }

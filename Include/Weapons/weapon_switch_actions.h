@@ -10,40 +10,6 @@
 #include "Common/shared_debugfield.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Common/menu_ui_providers.h"
-struct WeaponSwitchActionView;
-/**
- * Player fields used by the weapon switch actions.
- * @behavior The weapon switch reads and writes the single round flags and the reserved words and pointers of the player through this layout.
- */
-struct WeaponSwitchActionView {
-    char pad0[0x2C];
-    char * reservedPointerA;
-    char pad2C[0x108 - 0x2C - sizeof(char*)];
-    char * reservedPointerB;
-    char pad108[0x10C - 0x108 - sizeof(char*)];
-    char * reservedPointerC;
-    char pad10C[0x124 - 0x10C - sizeof(char*)];
-    s32 reservedWordB;
-    char pad124[0x128 - 0x124 - sizeof(s32)];
-    s32 reservedWordC;
-    char pad128[0x12C - 0x128 - sizeof(s32)];
-    f32 reservedFloat;
-    char pad12C[0x130 - 0x12C - sizeof(f32)];
-    s32 reservedWordD;
-    char pad130[0x138 - 0x130 - sizeof(s32)];
-    s32 reservedWord;
-    char pad138[0x13C - 0x138 - sizeof(s32)];
-    s32 singleRoundFlag;
-    char pad13C[0x144 - 0x13C - sizeof(s32)];
-    s32 singleRoundFlagSecondary;
-    char pad144[0x148 - 0x144 - sizeof(s32)];
-    s32 reservedWordE;
-    char pad148[0x14C - 0x148 - sizeof(s32)];
-    s32 reservedWordF;
-    char pad14C[0x150 - 0x14C - sizeof(s32)];
-    s32 reservedWordG;
-};
-
 extern float g_weaponSpinClampedFeedback;
 
 struct WeaponFireState;
@@ -90,9 +56,6 @@ extern void Weaponai_ApplyWeaponSwitch(void *part, void *body);
 struct Event;
 typedef struct Event Event;
 
-
-struct WeaponSwitchActionView;
-typedef struct WeaponSwitchActionView WeaponSwitchActionView;
 
 extern s32 Weapon_IsSpecialSwitchGroup(s32 weaponId);
 

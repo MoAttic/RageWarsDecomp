@@ -65,15 +65,15 @@ s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
 /**
  * Opens the prompt of the profile action row.
  * @param entry menu entry, not used.
- * @param item row that holds the prompt position and label.
+ * @param item menu that holds the player, the controller and the prompt dialog.
  * @return one.
  * @behavior Opens the profile action dialog when a profile is loaded and the row's own prompt otherwise.
  */
-int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItemView *item) {
+int Pak_OpenProfileActionPrompt(int entry, MenuBuildState *item) {
     if (g_pakProfileLoaded != 0) {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, item->x, item->y, 0);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, item->player, (s32)item->input, 0);
     } else {
-        Menu_OpenDialog(&g_matchEndingTeamWheelClose, item->label, item->x, item->y, 0);
+        Menu_OpenDialog(&g_matchEndingTeamWheelClose, (struct MenuBuildDefinition *)item->extraArgument, item->player, (s32)item->input, 0);
     }
     return 1;
 }

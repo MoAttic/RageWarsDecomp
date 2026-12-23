@@ -23,7 +23,6 @@ struct PatrolActor;
 struct Result;
 struct Rider;
 struct Shared_Actor;
-struct TurretRiderTargetView;
 struct WeaponFireState;
 /* AI functions referenced by address from dispatch tables in the AI slice. */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller);
@@ -48,7 +47,7 @@ void Playerai_UpdateRunEndTransition(void *runEndPlayer);
 void Weapon_AdvanceSpinAndTriggerMode(struct Player *actor, struct WeaponFireState *attack);
 void Weapon_InitializeChargeAndLoopSound(struct Player *actorView, struct WeaponFireState *fireState);
 void Weapon_ResetControllerAndSpin(struct LevelActor *actor, struct WeaponFireState *fireState);
-void Weapon_ApplySwitchAndSetSingleRound(void *part, struct WeaponSwitchActionView *body);
+void Weapon_ApplySwitchAndSetSingleRound(void *part, struct WeaponFireState *body);
 void Weapon_UpdateIdleWeaponSelection(struct LevelActor *levelActor, void *weaponFireState);
 void Weapon_UpdateTriggerReleaseState(void *actor, void *attack);
 void Weaponai_SelectReleasedFireState(struct Player *actor, void *stateController);
@@ -59,7 +58,7 @@ void Weaponai_UpdateSpinAndAlternateFire(struct Shared_Actor *actor, struct Weap
 /* Functions defined in other modules or placed by the symbol map, declared once for the AI slice. */
 struct AiController;
 struct Graph;
-void AI_DynTurretGetTargetInfo(struct Player *player, struct TurretRiderTargetView *rider, struct Result *result);
+void AI_DynTurretGetTargetInfo(struct Player *player, struct Rider *rider, struct Result *result);
 s32 Cbarrel_TestTargetEyeObstruction(void *, void *, void *);
 f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy);
 void Player_BuildAimMarkerMatrices(struct Player *, CVector3 *, CVector3 *);

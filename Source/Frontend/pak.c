@@ -79,7 +79,7 @@ s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
  * @return always 1.
  * @behavior Backs out of a pak action. A scan asks for a fresh check and any other action reopens its dialog.
  */
-s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action) {
+s32 Pak_CancelPakAction(s32 entry, MenuBuildState *action) {
     void *dialogOwner;
     Player *actionOwner;
     g_pakPlayerMessagePending = 1;
@@ -87,13 +87,13 @@ s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action) {
     if (g_pakUseScannedChannel != 0) {
         g_pakRecheckRequested = 1;
     } else {
-        actionOwner = action->player;
+        actionOwner = (Player *)action->player;
         if (actionOwner != NULL) {
             dialogOwner = (char *)&((GameplayCamera *)actionOwner->camera)->messageList;
         } else {
             dialogOwner = &g_matchEndingTeamWheelClose;
         }
-        Menu_OpenDialog(dialogOwner, (void *)action->dialogList, (void *)action->player, (void *)action->controller, 0);
+        Menu_OpenDialog(dialogOwner, (void *)action->extraArgument, (void *)action->player, (void *)action->input, 0);
     }
     return 1;
 }

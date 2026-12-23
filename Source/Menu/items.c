@@ -107,16 +107,16 @@ unsigned int k_boundFragment[1] = {
  * @param object menu item.
  * @behavior Calls the item callback when it has one and then clears the input state of the item.
  */
-void Items_InvokeHandlerAndClearItemState(struct MenuItemCallbackAndStateView *object) {
-    struct MenuItemInputStateView *state;
+void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
+    struct ControllerProfile *state;
 
-    if (object->handlers->callback != 0) {
-        ((void (*)(struct MenuItemCallbackAndStateView *))object->handlers->callback)(object);
+    if (object->definition->finalize != 0) {
+        ((void (*)(struct MenuBuildState *))object->definition->finalize)(object);
     }
-    state = object->state;
-    state->a = 0;
-    state->b = 0;
-    state->c = 0;
+    state = object->input;
+    state->buttons = 0;
+    state->pressedButtons = 0;
+    state->history[1] = 0;
 }
 
 /* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from four arguments, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. Adapted from Menu_AllocateMenu with the list and all four values passed as arguments instead of read from a parameter block changed. */
@@ -171,18 +171,18 @@ void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s3
  * @param item item to destroy.
  * @behavior Calls the item callback with the list when it has one and then clears the input state of the item.
  */
-void Items_DestroyMenu(void *list, struct MenuResourceItemView *item) {
-    struct MenuItemInputStateView *state;
+void Items_DestroyMenu(void *list, struct MenuBuildState *item) {
+    struct ControllerProfile *state;
 
-    if (item->handlers->callback != 0) {
-        item->handlers->callback(item, list);
+    if (item->definition->finalize != 0) {
+        item->definition->finalize(item, list);
     }
-    state = item->state;
-    state->a = 0;
-    state->b = 0;
-    state->c = 0;
+    state = item->input;
+    state->buttons = 0;
+    state->pressedButtons = 0;
+    state->history[1] = 0;
     List_RemoveIntrusive(list, item);
-    Cache_ReleaseResource(0, item->resource);
+    Cache_ReleaseResource(0, item->allocation);
 }
 
 #if defined(VERSION_US_REV1)

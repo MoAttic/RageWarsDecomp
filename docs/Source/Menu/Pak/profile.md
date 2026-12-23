@@ -59,7 +59,7 @@ Returns: zero.
 ### Pak_OpenProfileActionPrompt
 
 ```c
-int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItemView *item);
+int Pak_OpenProfileActionPrompt(int entry, MenuBuildState *item);
 ```
 
 Opens the prompt of the profile action row.
@@ -71,7 +71,7 @@ Behavior:
 Parameters:
 
 - `entry`: menu entry, not used.
-- `item`: row that holds the prompt position and label.
+- `item`: menu that holds the player, the controller and the prompt dialog.
 
 Returns: one.
 
@@ -529,6 +529,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md)
+- Uses: [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md)
 - Used By: none
 - Related Blobs: none

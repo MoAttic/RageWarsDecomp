@@ -56,18 +56,6 @@ Behavior:
 
 - Holds the ten kind tables, the primary actor tables and the table of the last kind, 0x40 bytes in all.
 
-### struct SceneResourceStateView
-
-```c
-struct SceneResourceStateView
-```
-
-Resource state that the level resource loader keeps in the scene.
-
-Behavior:
-
-- Holds the load stage, the level, scene and visibility directory keys, the directory and resource pointers, the scene index slot, and the grid bounds and collision data of the loaded level.
-
 ### struct SortEntry
 
 ```c
@@ -197,7 +185,7 @@ Parameters:
 ### Scene_LoadLevelResources
 
 ```c
-void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition);
+void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransition);
 ```
 
 Loads the resources of a level.

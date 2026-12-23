@@ -9,21 +9,6 @@
 
 
 
-struct TargetPakDisablePreviewSelection;
-/**
- * @behavior Views a pak preview target and exposes the two selection words at offsets 0xA8 and 0xD0 that disabling the preview clears.
- */
-struct TargetPakDisablePreviewSelection {
-    char pad0[0xA8];
-    s32 first;
-    char padAC[0xD0 - 0xAC];
-    s32 second;
-};
-struct PakPreviewSelectionView;
-struct TargetPakDisablePreviewSelection;
-
-struct PakPreviewSelectionView;
-
 struct PakPreview;
 typedef struct PakPreview PakPreview;
 
@@ -32,10 +17,6 @@ struct PakMenuSlot;
 
 struct PakPreview;
 
-
-struct PakSelectedPromptView;
-
-struct PakSelectedPromptView;
 
 struct PlayerSavedProfileOwner;
 

@@ -44,18 +44,6 @@ Behavior:
 
 - Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
 
-### struct TurretRiderTargetView
-
-```c
-struct TurretRiderTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Turret rider view holding the targeted player, a heading angle and the aim or position vector.
-
 ### struct WeaponFireState
 
 ```c

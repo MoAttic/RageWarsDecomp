@@ -8,18 +8,6 @@ Source: `Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.h`
 
 ## Data
 
-### struct ControllerPortOwnerView
-
-```c
-struct ControllerPortOwnerView
-```
-
-Partial view of a menu owner whose controller pointer sits at offset 0x20.
-
-Behavior:
-
-- Lets the profile menu reach the controller port of the owner when it enables the controller pak.
-
 ### struct Arg1Struct
 
 ```c

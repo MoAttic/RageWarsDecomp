@@ -20,9 +20,6 @@ struct Box {
     CVector3 max;
 };
 
-struct NavigationNodeOwnerView;
-typedef struct NavigationNodeOwnerView NavigationNodeOwnerView;
-
 struct Shared_Input;
 typedef struct Shared_Input Shared_Input;
 
@@ -92,7 +89,7 @@ struct Mount {
 
 struct Rider;
 /**
- * @behavior Rider state with facing direction, frame record, throttle, base position and change value.
+ * @behavior Rider state with facing direction, frame record, throttle, target player, heading, base position, speed, change value and aim direction.
  */
 struct Rider {
     char pad0[0x37];
@@ -100,10 +97,21 @@ struct Rider {
     char pad38[0x1C];
     char frame[16];
     f32 throttle;
-    char pad68[0x38];
+    char pad68[0x80 - 0x68];
+    struct Player *target;
+    char pad84[0x9C - 0x84];
+    f32 heading;
     CVector3 base;
-    char padAC[0x7C];
-    f32 change;
+    char padAC[0x124 - 0xAC];
+    f32 speed;
+    union {
+        CVector3 position;
+        struct {
+            f32 change;
+            char pad12C[0x130 - 0x12C];
+            CVector3 aim;
+        };
+    };
 };
 typedef struct Rider Rider;
 
@@ -436,19 +444,6 @@ typedef struct ActorEmitterSource ActorEmitterSource;
 
 struct Record;
 
-struct LinkedWorldFlagsView;
-typedef struct LinkedWorldFlagsView LinkedWorldFlagsView;
-
-struct LinkedWorldFlagsView;
-/**
- * @behavior Partial view of a linked world record exposing its flag word at offset 0x14.
- */
-struct LinkedWorldFlagsView {
-    char pad0[0x14];
-    int flags;
-};
-
-
 struct PakMenuSlot;
 /**
  * @behavior Controller Pak menu slot with its controller port and the input flags used for selection.
@@ -463,16 +458,6 @@ struct PakMenuSlot {
 
 struct PakMenuSlot;
 typedef struct PakMenuSlot PakMenuSlot;
-
-struct NavigationNodeOwnerView;
-/**
- * @behavior Partial view of a navigation node owner exposing its active flag at offset 0x294.
- */
-struct NavigationNodeOwnerView {
-    char pad[0x294];
-    s32 active;
-};
-
 
 struct Record;
 

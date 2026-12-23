@@ -55,7 +55,8 @@ struct GameRules {
     char pad5C[0x78 - 0x5C];
     s32 teamRule;
     s32 pointTarget;
-    char pad80[0x9C - 0x80];
+    char pad80[0x98 - 0x80];
+    s32 lastStanding;
     s32 rounds;
     char padA0[0xA8 - 0xA0];
     s32 humanWon;

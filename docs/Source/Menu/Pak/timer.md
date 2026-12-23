@@ -753,7 +753,7 @@ Returns: zero.
 ### Timer_OpenSelectedPrompt
 
 ```c
-s32 Timer_OpenSelectedPrompt(void *owner, struct PakSelectedPromptView *record);
+s32 Timer_OpenSelectedPrompt(void *owner, struct MenuBuildState *record);
 ```
 
 Opens the prompt of the selected row.
@@ -796,7 +796,7 @@ Behavior:
 ### Timer_DisablePreviewSelection
 
 ```c
-void Timer_DisablePreviewSelection(struct PakPreviewSelectionView *record);
+void Timer_DisablePreviewSelection(struct MenuBuildState *record);
 ```
 
 Disables the preview rows and shows the default labels.

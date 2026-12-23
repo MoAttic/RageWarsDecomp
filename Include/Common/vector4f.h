@@ -68,7 +68,6 @@ struct Model;
 struct Mount;
 struct Profile;
 struct Record;
-struct TurretRiderTargetView;
 struct Settings;
 struct Shared_Body;
 struct Shared_Hud;
@@ -79,25 +78,6 @@ struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
 struct View;
-
-/**
- * @behavior Turret rider view holding the targeted player, a heading angle and the aim or position vector.
- */
-struct TurretRiderTargetView {
-    char pad0[0x80];
-    struct Player *target;
-    char pad84[0x18];
-    f32 heading; /* 0x9C */
-    char padA0[0x88];
-    union {
-        CVector3 position;
-        struct {
-            char pad128[8];
-            CVector3 aim;
-        };
-    };
-};
-typedef struct TurretRiderTargetView TurretRiderTargetView;
 
 struct WeaponFireState;
 /**

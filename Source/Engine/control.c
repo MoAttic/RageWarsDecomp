@@ -1155,7 +1155,7 @@ void Control_DeactivateActorSnapshot(void) {
  */
 void Control_RestoreActorSnapshot(void) {
     s32 i;
-    SnapshotActorView *actor;
+    Player *actor;
     Snapshot *snapshot;
     ActorList *list;
 
@@ -1163,11 +1163,11 @@ void Control_RestoreActorSnapshot(void) {
     snapshot = &g_controllerActorSnapshot;
     for (i = 0; i < list->count; i++, list = (ActorList *)&g_playerViewRenderContext) {
         actor = &list->actors[i];
-        actor->block = snapshot->blocks[i];
+        *(Block70 *)&actor->state = snapshot->blocks[i];
         if (snapshot->mode == 1) {
-            actor->position = snapshot->positions[i];
-            actor->yaw = snapshot->values[i];
-            actor->id = Scene_GetModelSectionTwoRecord(&g_world, snapshot->handles[i]);
+            *(Triple *)&actor->pos = snapshot->positions[i];
+            actor->heading = snapshot->values[i];
+            actor->actorParts[0].model = Scene_GetModelSectionTwoRecord(&g_world, snapshot->handles[i]);
         }
     }
 }
@@ -1197,7 +1197,7 @@ void Control_TickSnapshotCountdown(void) {
  */
 void Control_SaveActorSnapshot(void) {
     s32 i;
-    SnapshotActorView *actor;
+    Player *actor;
     Snapshot *snapshot;
     ActorList *list;
 
@@ -1205,10 +1205,10 @@ void Control_SaveActorSnapshot(void) {
     snapshot = &g_controllerActorSnapshot;
     for (i = 0; i < list->count; i++) {
         actor = &list->actors[i];
-        snapshot->blocks[i] = actor->block;
-        snapshot->positions[i] = actor->position;
-        snapshot->values[i] = actor->yaw;
-        snapshot->handles[i] = Scene_GetModelSectionTwoIndex(&g_world, actor->id);
+        snapshot->blocks[i] = *(Block70 *)&actor->state;
+        snapshot->positions[i] = *(Triple *)&actor->pos;
+        snapshot->values[i] = actor->heading;
+        snapshot->handles[i] = Scene_GetModelSectionTwoIndex(&g_world, actor->actorParts[0].model);
         list = (ActorList *)&g_playerViewRenderContext;
     }
 }

@@ -5,7 +5,6 @@
 
 struct Arg1Struct;
 struct ControllerPakDialogContext;
-struct ControllerPortOwnerView;
 struct ControllerPortView;
 /**
  * Holder of the player item availability.
@@ -45,7 +44,7 @@ struct ControllerPakDialogContext {
     s32 player;
     struct ControllerPortView *controller;
 };
-extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct ControllerPortOwnerView *dialog);
+extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct MenuBuildState *dialog);
 extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);
 extern void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu);
 extern s32 Initial_OpenDialogWithControllerPak(void *owner, struct ControllerPakDialogContext *dialog);

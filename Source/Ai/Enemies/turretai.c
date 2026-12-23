@@ -19,7 +19,7 @@
  * @param matrix Matrix that receives the alignment.
  * @param rider Rider whose aim direction is used.
  */
-static inline void alignment_from_rider(f32 *matrix, TurretRiderTargetView *rider) {
+static inline void alignment_from_rider(f32 *matrix, Rider *rider) {
     CQuatern q;
     CVector3 aim;
     aim.x = rider->aim.x;
@@ -73,7 +73,7 @@ CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
  * @param rider Rider with the aim direction and heading.
  * @behavior The turret faces the way its rider aims, placed at the turret's position.
  */
-void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTargetView *rider) {
+void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider) {
     CQuatern rotation;
     CQuatern combined;
     f32 model[16];
@@ -223,7 +223,7 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
  * @param result Result that receives the target and distance.
  * @behavior A turret picks the nearest enemy player it can see within range and records where that player is.
  */
-void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result) {
+void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result) {
     f32 nearest;
     Player *best;
     CTurretIntelligence *segment;
@@ -336,7 +336,7 @@ struct Owner;
  * @return 1 when the target is inside the fire cone, otherwise 0.
  * @behavior A turret finds a target, turns toward it and moves its rider, and fires once the target is inside the fire cone.
  */
-s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
+s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
     NavWork work;
     Player *target;
     f32 heightScale;
@@ -353,7 +353,7 @@ s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
 
     inFireCone = 0;
     turret = &(*(struct NavigationTrack * *)&actor->player.definition)->segment;
-    work.heading = actor->player.heading - riderState->nav.heading;
+    work.heading = actor->player.heading - riderState->heading;
     Graphu64_WrapPeriodicValue(&work.heading);
     actorKind = actor->player.objectId;
     switch (actorKind) {                              /* irregular */
@@ -361,10 +361,10 @@ s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
         Barrel_UpdateTrackGoals(&actor->actor, riderState, (struct BarrelTargetInfo *)&work.result.workspace, 0, 1);
         break;
     case 1036:
-        AI_DynTurretGetTargetInfo(&actor->player, &riderState->target, &work.result.result);
+        AI_DynTurretGetTargetInfo(&actor->player, riderState, &work.result.result);
         break;
     }
-    target = riderState->target.target;
+    target = riderState->target;
     if ((target != NULL) && (work.result.result.distance <= turret->m_SightRadius)) {
         heightScale = k_turretAimHeightScale;
         work.origin.v = actor->player.pos;
@@ -373,9 +373,9 @@ s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
         work.destination.v = target->pos;
         desiredSpeed = Gobjinst_GetActorHeight(target);
         work.destination.v.y += desiredSpeed*heightScale;
-        work.aim.v.x = riderState->nav.aim.x;
-        work.aim.v.y = riderState->nav.aim.y;
-        work.aim.v.z = riderState->nav.aim.z;
+        work.aim.v.x = riderState->aim.x;
+        work.aim.v.y = riderState->aim.y;
+        work.aim.v.z = riderState->aim.z;
         /* SN64 struct-return ABI writes directly to the caller-supplied CQuatern. */
         navRotation(&work.rotation, &work.aim.v);
         MatrixFromQuaternion(&work.rotation.x, work.matrix);
@@ -411,24 +411,24 @@ block_12:
                 }
             }
         }
-        Turret_Move(&actor->owner, &riderState->rider, turret->m_TargetVisibleMotionType, target);
+        Turret_Move(&actor->owner, riderState, turret->m_TargetVisibleMotionType, target);
     } else {
         desiredSpeed = 0.0f;
 
         aimError = -work.heading;
-        Turret_Move(&actor->owner, &riderState->rider, turret->m_TargetNotVisibleMotionType, target);
+        Turret_Move(&actor->owner, riderState, turret->m_TargetNotVisibleMotionType, target);
     }
 
     if (aimError<0.0f) {
         if (k_turretNegativeAimTolerance < -aimError) goto changed;
     } else if (k_turretPositiveAimTolerance < aimError) goto changed;
-    if (riderState->nav.speed != desiredSpeed) {
+    if (riderState->speed != desiredSpeed) {
 changed:
         Barrel_SetLoopingSound(actor, riderState, 3135);
     } else Barrel_StopActorLoopingSound(actor, riderState);
     /* The second ABI word is the actual rider pointer, used as such by this callee. */
     ((void (*)(void *, void *, f32, f32))Barrel_ApplyClampedTurn)(actor, riderState, turret->rate, aimError);
-    riderState->nav.speed = Graphu64_ApproachValue(riderState->nav.speed, desiredSpeed, turret->rate);
+    riderState->speed = Graphu64_ApproachValue(riderState->speed, desiredSpeed, turret->rate);
     return inFireCone;
 }
 
@@ -778,7 +778,7 @@ int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, Tur
  * @return 1 when nothing or the target blocks the ray, otherwise 0.
  * @behavior A nonzero result means nothing blocks the line from one player's eyes to another's.
  */
-s32 AI_DynTurretCanSeePlayer(Player *player, NavRider *rider, Player *other) {
+s32 AI_DynTurretCanSeePlayer(Player *player, Rider *rider, Player *other) {
     CVector3 from;
     CVector3 to;
     f32 lift;
@@ -786,9 +786,9 @@ s32 AI_DynTurretCanSeePlayer(Player *player, NavRider *rider, Player *other) {
 
     Graphu64_SubtractVectors(&to, &other->pos, &player->pos);
     lift = 0.5f;
-    from.x = rider->nav.aim.x;
-    from.y = rider->nav.aim.y;
-    from.z = rider->nav.aim.z;
+    from.x = rider->aim.x;
+    from.y = rider->aim.y;
+    from.z = rider->aim.z;
     from = player->pos;
     from.y += Gobjinst_GetActorHeight(player) * lift;
     to = other->pos;

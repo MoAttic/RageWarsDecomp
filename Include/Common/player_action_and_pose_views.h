@@ -172,8 +172,8 @@ extern void Playerai_OffsetActorForForceMarker(struct Actor126 *actor, struct Ob
 
 
 
-struct LinkedWorldFlagsView;
-extern s32 Playerai_HasLinkedWorldFlagSix(struct LinkedWorldFlagsView *object);
+struct LevelActor;
+extern s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object);
 
 extern float g_playerStateBlendTarget;
 

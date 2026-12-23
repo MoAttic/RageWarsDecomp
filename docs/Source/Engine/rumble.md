@@ -32,18 +32,6 @@ Behavior:
 
 - Holds the free list, the active list and the base level that Rumble_InitPoolNodes initialises.
 
-### struct RumbleSpatialPoolView
-
-```c
-struct RumbleSpatialPoolView
-```
-
-Pool of spatial rumble effects.
-
-Behavior:
-
-- Holds the list of active effects and the base level that every position starts from.
-
 ### struct RumbleSpatialEffectNode
 
 ```c
@@ -69,7 +57,7 @@ No docblock yet.
 ### Rumble_GetSpatialEffectLevel
 
 ```c
-f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position);
+f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position);
 ```
 
 Sums the rumble strength of a pool at a position.
@@ -151,7 +139,7 @@ Parameters:
 ### Rumble_SetEffectOwnerSlot
 
 ```c
-void Rumble_SetEffectOwnerSlot(struct ActorFlagsWordView *effectNode, int ownerSlotAddress);
+void Rumble_SetEffectOwnerSlot(RumbleEffectNode *effectNode, int ownerSlotAddress);
 ```
 
 Sets the owner slot of a rumble effect node.

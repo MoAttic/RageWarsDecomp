@@ -570,8 +570,7 @@ extern const unsigned char s_matricesText[];                          /* unable 
  * @param target Level to load.
  * @param allowTransition Nonzero to allow the transition.
  */
-void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition) {
-    struct SceneResourceStateView *state = table;
+void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransition) {
     s32 actorType3, actorKindBd7, primarySlotByteOffset;
     s32 kindActor, kind654, kind653, kind655, kind656;
     s32 primaryDefinitionType;

@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [pak_action_prompt](pak_action_prompt.md), [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md)
+- Used By: [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md)
 - Related Blobs: none

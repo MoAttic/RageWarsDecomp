@@ -8,18 +8,6 @@ Source: `Include/Ai/Enemies/turretai_layouts.h`
 
 ## Data
 
-### struct NavRider
-
-```c
-struct NavRider
-```
-
-The rider of a turret seen as a target, a rider or a navigation state.
-
-Behavior:
-
-- A turret reads its rider's heading, speed and aim through whichever view suits the code.
-
 ### struct NavResult
 
 ```c

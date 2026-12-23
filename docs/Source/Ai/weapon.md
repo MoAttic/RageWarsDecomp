@@ -228,7 +228,7 @@ Returns: The chosen weapon index.
 ### Weapon_ApplySwitchAndSetSingleRound
 
 ```c
-void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponSwitchActionView *body);
+void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponFireState *body);
 ```
 
 Applies the weapon switch and sets both single round flags.
@@ -240,7 +240,7 @@ Behavior:
 Parameters:
 
 - `part`: Weapon part passed to the switch.
-- `body`: Switch action view whose single round flags are set.
+- `body`: Weapon fire state whose mode and round count are set.
 
 ### Weapon_ResetControllerAndSpin
 

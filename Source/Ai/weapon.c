@@ -343,13 +343,13 @@ s32 Weapon_PickRandomArmedWeapon(void *player) {
 /**
  * Applies the weapon switch and sets both single round flags.
  * @param part Weapon part passed to the switch.
- * @param body Switch action view whose single round flags are set.
+ * @param body Weapon fire state whose mode and round count are set.
  * @behavior The weapon swap takes effect and both single round flags are raised, so the next shot fires once.
  */
-void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponSwitchActionView *body) {
+void Weapon_ApplySwitchAndSetSingleRound(void *part, WeaponFireState *body) {
     Weaponai_ApplyWeaponSwitch(part, body);
-    body->singleRoundFlag = 1;
-    body->singleRoundFlagSecondary = 1;
+    body->mode = 1;
+    body->rounds = 1;
 }
 #endif
 

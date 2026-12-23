@@ -457,8 +457,8 @@ s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, struct MenuCM
 }
 
 /** Forwards the pointed-to inner byte field on to Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog. */
-void CMenuProfile_EnableOwnerControllerPak(ControllerPortOwnerView *menuOwner) {
-    Control_EnableControllerPak(menuOwner->controller->controllerPort);
+void CMenuProfile_EnableOwnerControllerPak(MenuBuildState *menuOwner) {
+    Control_EnableControllerPak(menuOwner->input->port);
 }
 
 void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu) {

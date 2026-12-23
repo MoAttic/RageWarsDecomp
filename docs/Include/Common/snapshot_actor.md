@@ -8,18 +8,6 @@ Source: `Include/Common/snapshot_actor.h`
 
 ## Data
 
-### struct SnapshotActorView
-
-```c
-struct SnapshotActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an actor captured in a snapshot with position, id, yaw and an embedded state block.
-
 ### struct Snapshot
 
 ```c

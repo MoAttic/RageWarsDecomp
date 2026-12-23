@@ -67,7 +67,7 @@ Returns: always 1.
 ### Pak_CancelPakAction
 
 ```c
-s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action);
+s32 Pak_CancelPakAction(s32 entry, MenuBuildState *action);
 ```
 
 Cancels a pak action: in scan mode requests a recheck, otherwise reopens the action's dialog in the player's camera message list or the shared list.
@@ -291,6 +291,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [pak_preview_selection](../../Include/Common/pak_preview_selection.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

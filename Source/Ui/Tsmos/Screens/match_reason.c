@@ -142,9 +142,9 @@ void Frontend_OpenControllerModeResults(void) {
  * @behavior Reports the cause that ended the last match, such as a score limit or a time limit, for the results screen to explain.
  */
 s32 Frontend_GetMatchEndReason(void) {
-    MatchTimeSettingView *settings;
-    settings = &((MatchResultsGameSettingsView *)&g_gameSession.match)->settings;
-    if (settings->timeSetting > 0 && ((MatchResultsGameSettingsView *)&g_gameSession.match)->rules.timeLeft == 0.0f) {
+    Shared_Game *settings;
+    settings = (Shared_Game *)&g_gameSession.match.settings;
+    if (settings->laps > 0 && g_gameSession.match.rules[0].timeLimit == 0.0f) {
         return MATCH_END_TIME_UP;
     }
     if (Player_CheckScoreLimit((struct Round *)&g_playerViewRenderContext) != 0) {
@@ -162,7 +162,7 @@ s32 Frontend_GetMatchEndReason(void) {
         }
         break;
     }
-    return ((MatchResultsGameSettingsView *)&g_gameSession.match)->rules.lastStanding == 1;
+    return g_gameSession.match.rules[0].lastStanding == 1;
 }
 
 /**

@@ -1040,11 +1040,11 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
  * @return 1 when the flag is set, otherwise 0.
  * @behavior A nonzero result means the linked world record carries the flag, and an unlinked object never does.
  */
-s32 Playerai_HasLinkedWorldFlagSix(struct LinkedWorldFlagsView *object) {
+s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object) {
     struct EntryPlayerHasLinkedWorldFlagSix *entry;
 
-    if (object->flags != 0) {
-        entry = Scene_GetModelRecordByIndexPointer(&g_world, object->flags);
+    if (object->model != 0) {
+        entry = Scene_GetModelRecordByIndexPointer(&g_world, object->modelIds);
         if (entry != 0 && (entry->flags & 0x40)) {
             return 1;
         }

@@ -1010,7 +1010,7 @@ Parameters:
 ### Playerai_HasLinkedWorldFlagSix
 
 ```c
-s32 Playerai_HasLinkedWorldFlagSix(struct LinkedWorldFlagsView *object);
+s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object);
 ```
 
 Reports whether the world record linked to an object has its sixth flag set.

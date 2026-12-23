@@ -8,7 +8,7 @@
 #include "Ai/player_updateplayercamera.h"
 struct ThrowActor;
 struct ThrowDefinition;
-struct LinkedWorldFlagsView;
+struct LevelActor;
 struct Player;
 
 
@@ -25,7 +25,7 @@ struct BodyPlayerUpdateStandingState {
     s32 y;
     s32 z;
     char pad14[0x18 - 0x14];
-    struct LinkedWorldFlagsView *surface;
+    struct LevelActor *surface;
     char pad1C[0x20 - 0x1C];
     s32 stroke;
     char pad24[0x38 - 0x24];
@@ -44,7 +44,7 @@ struct BodyPlayerUpdateWadingState {
     s32 y;
     s32 z;
     char pad14[0x18 - 0x14];
-    struct LinkedWorldFlagsView *surface;
+    struct LevelActor *surface;
     char pad1C[0x20 - 0x1C];
     s32 stroke;
     char pad24[0x38 - 0x24];

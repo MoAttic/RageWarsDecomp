@@ -1064,12 +1064,12 @@ s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field) {
  * @return one.
  * @behavior Opens the ready dialog while the alternate prompt is on and the row's own dialog otherwise.
  */
-s32 Timer_OpenSelectedPrompt(void *owner, struct PakSelectedPromptView *record) {
+s32 Timer_OpenSelectedPrompt(void *owner, struct MenuBuildState *record) {
     do {
         if (g_pakAlternateOptionEnabled != 0) {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, record->first, record->second, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_controllerPakReadyDialogResource, record->player, (s32)record->input, 0);
         } else {
-            Menu_OpenDialog(&g_matchEndingTeamWheelClose, record->resource, record->first, record->second, 0);
+            Menu_OpenDialog(&g_matchEndingTeamWheelClose, (struct MenuBuildDefinition *)record->extraArgument, record->player, (s32)record->input, 0);
         }
     } while (0);
     return 1;
@@ -1098,11 +1098,11 @@ void Timer_ClearProfilePreview(void) {
  * @param record preview selection rows.
  * @behavior Makes both target rows not selectable and marks no profile as loaded.
  */
-void Timer_DisablePreviewSelection(struct PakPreviewSelectionView *record) {
-    record->target->first &= ~0x01800000;
+void Timer_DisablePreviewSelection(struct MenuBuildState *record) {
+    record->entries[4].flags &= ~0x01800000;
     g_pakProfileLoaded = 0;
     g_pakUseDefaultPreviewLabels = 1;
-    record->target->second &= ~0x01800000;
+    record->entries[5].flags &= ~0x01800000;
 }
 
 /**

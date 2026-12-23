@@ -75,7 +75,6 @@ Page: [movingai_layouts](../Include/Ai/Devices/movingai_layouts.md)
 
 Page: [turretai_layouts](../Include/Ai/Enemies/turretai_layouts.md)
 
-- [turretai_layouts struct NavRider](../Include/Ai/Enemies/turretai_layouts.md#struct-navrider): The rider of a turret seen as a target, a rider or a navigation state.
 - [turretai_layouts struct NavResult](../Include/Ai/Enemies/turretai_layouts.md#struct-navresult): The result of a turret's target search.
 
 ## Include/Ai/Nav/Patrol/patrol.h
@@ -780,7 +779,6 @@ Page: [frontend_video_mode](../Include/Common/frontend_video_mode.md)
 - [frontend_video_mode struct FrontendVideoModeParameters](../Include/Common/frontend_video_mode.md#struct-frontendvideomodeparameters): No docblock yet.
 - [frontend_video_mode struct FrontendVideoDimensions](../Include/Common/frontend_video_mode.md#struct-frontendvideodimensions): No docblock yet.
 - [frontend_video_mode struct FrontendScreenViewport](../Include/Common/frontend_video_mode.md#struct-frontendscreenviewport): No docblock yet.
-- [frontend_video_mode struct PakCancelActionView](../Include/Common/frontend_video_mode.md#struct-pakcancelactionview): No docblock yet.
 
 ## Include/Common/game_player_and_menu_state.h
 
@@ -1079,9 +1077,6 @@ Page: [manager](../Include/Common/manager.md)
 
 Page: [match_settings](../Include/Common/match_settings.md)
 
-- [match_settings struct MatchTimeSettingView](../Include/Common/match_settings.md#struct-matchtimesettingview): No docblock yet.
-- [match_settings struct MatchResultsRulesView](../Include/Common/match_settings.md#struct-matchresultsrulesview): No docblock yet.
-- [match_settings struct MatchResultsGameSettingsView](../Include/Common/match_settings.md#struct-matchresultsgamesettingsview): No docblock yet.
 - [match_settings struct Shared_Rec3](../Include/Common/match_settings.md#struct-shared_rec3): No docblock yet.
 - [match_settings struct StateFrontendUpdatePlayerCountScreen](../Include/Common/match_settings.md#struct-statefrontendupdateplayercountscreen): No docblock yet.
 - [match_settings struct ResourceBank](../Include/Common/match_settings.md#struct-resourcebank): No docblock yet.
@@ -1282,8 +1277,6 @@ Page: [navigation_graph](../Include/Common/navigation_graph.md)
 
 Page: [navigation_node_and_route_views](../Include/Common/navigation_node_and_route_views.md)
 
-- [navigation_node_and_route_views struct NavigationPackedFlags](../Include/Common/navigation_node_and_route_views.md#struct-navigationpackedflags): No docblock yet.
-- [navigation_node_and_route_views struct NavigationNodeFlagsView](../Include/Common/navigation_node_and_route_views.md#struct-navigationnodeflagsview): No docblock yet.
 - [navigation_node_and_route_views struct NavigationPlatform](../Include/Common/navigation_node_and_route_views.md#struct-navigationplatform): No docblock yet.
 - [navigation_node_and_route_views struct PlatformRoute](../Include/Common/navigation_node_and_route_views.md#struct-platformroute): No docblock yet.
 
@@ -1420,12 +1413,6 @@ Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
 - [pak_player_panel struct LinkedProfileOwnerRecord](../Include/Common/pak_player_panel.md#struct-linkedprofileownerrecord): No docblock yet.
 - [pak_player_panel struct PakNameRepeatView](../Include/Common/pak_player_panel.md#struct-paknamerepeatview): No docblock yet.
-
-## Include/Common/pak_preview_selection.h
-
-Page: [pak_preview_selection](../Include/Common/pak_preview_selection.md)
-
-- [pak_preview_selection struct TargetPakDisablePreviewSelection](../Include/Common/pak_preview_selection.md#struct-targetpakdisablepreviewselection): No docblock yet.
 
 ## Include/Common/pak_profile_load.h
 
@@ -1914,9 +1901,7 @@ Page: [sharedplayer](../Include/Common/sharedplayer.md)
 - [sharedplayer struct Character](../Include/Common/sharedplayer.md#struct-character): No docblock yet.
 - [sharedplayer struct PakStatusProfile](../Include/Common/sharedplayer.md#struct-pakstatusprofile): No docblock yet.
 - [sharedplayer struct ActorEmitterSource](../Include/Common/sharedplayer.md#struct-actoremittersource): No docblock yet.
-- [sharedplayer struct LinkedWorldFlagsView](../Include/Common/sharedplayer.md#struct-linkedworldflagsview): No docblock yet.
 - [sharedplayer struct PakMenuSlot](../Include/Common/sharedplayer.md#struct-pakmenuslot): No docblock yet.
-- [sharedplayer struct NavigationNodeOwnerView](../Include/Common/sharedplayer.md#struct-navigationnodeownerview): No docblock yet.
 - [sharedplayer struct Saved](../Include/Common/sharedplayer.md#struct-saved): No docblock yet.
 - [sharedplayer struct PlayerSavedProfileOwner](../Include/Common/sharedplayer.md#struct-playersavedprofileowner): No docblock yet.
 
@@ -1954,7 +1939,6 @@ Page: [small_records](../Include/Common/small_records.md)
 
 Page: [snapshot_actor](../Include/Common/snapshot_actor.md)
 
-- [snapshot_actor struct SnapshotActorView](../Include/Common/snapshot_actor.md#struct-snapshotactorview): No docblock yet.
 - [snapshot_actor struct Snapshot](../Include/Common/snapshot_actor.md#struct-snapshot): No docblock yet.
 - [snapshot_actor struct SampledCurve](../Include/Common/snapshot_actor.md#struct-sampledcurve): No docblock yet.
 - [snapshot_actor struct SampledEffectCurveState](../Include/Common/snapshot_actor.md#struct-sampledeffectcurvestate): No docblock yet.
@@ -2077,7 +2061,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
 - [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
-- [vector4f struct TurretRiderTargetView](../Include/Common/vector4f.md#struct-turretridertargetview): No docblock yet.
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
 - [vector4f struct SettingsE](../Include/Common/vector4f.md#struct-settingse): No docblock yet.
@@ -2783,7 +2766,6 @@ Page: [rumble](../Source/Engine/rumble.md)
 
 - [rumble struct RumbleEffectNode](../Source/Engine/rumble.md#struct-rumbleeffectnode): One playing rumble effect.
 - [rumble struct RumbleNodePool](../Source/Engine/rumble.md#struct-rumblenodepool): Pool of rumble effect nodes.
-- [rumble struct RumbleSpatialPoolView](../Source/Engine/rumble.md#struct-rumblespatialpoolview): Pool of spatial rumble effects.
 - [rumble struct RumbleSpatialEffectNode](../Source/Engine/rumble.md#struct-rumblespatialeffectnode): One spatial rumble effect.
 
 ## Include/Engine/scene.h
@@ -2794,7 +2776,6 @@ Page: [Source/Engine/scene](../Source/Engine/scene.md)
 - [Source/Engine/scene struct FloorCell](../Source/Engine/scene.md#struct-floorcell): One cell of the floor grid.
 - [Source/Engine/scene struct AnimationPoseFrameSet](../Source/Engine/scene.md#struct-animationposeframeset): Set of animation pose frames.
 - [Source/Engine/scene struct Shared_SceneActorTables](../Source/Engine/scene.md#struct-shared_sceneactortables): Actor tables of a scene.
-- [Source/Engine/scene struct SceneResourceStateView](../Source/Engine/scene.md#struct-sceneresourcestateview): Resource state that the level resource loader keeps in the scene.
 
 ## Include/Engine/scene_emac_text.h
 
@@ -3131,7 +3112,6 @@ Page: [Include/Menu/Items/player_layouts](../Include/Menu/Items/player_layouts.m
 
 Page: [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
 
-- [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog struct ControllerPortOwnerView](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-controllerportownerview): Partial view of a menu owner whose controller pointer sits at offset 0x20.
 - [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
 
 ## Include/Menu/Pak/pak_menu_entries.h
@@ -3243,11 +3223,6 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 - [menu_item_views struct WidgetDescriptor](../Include/Menu/menu_item_views.md#struct-widgetdescriptor): Descriptor of a widget's type, flags, position, colour and value.
 - [menu_item_views struct MenuItemVisibilityFlagView](../Include/Menu/menu_item_views.md#struct-menuitemvisibilityflagview): Partial view of a menu item whose visibility flag sits at offset 0x478.
 - [menu_item_views struct CMenuItem_t](../Include/Menu/menu_item_views.md#struct-cmenuitem_t): One menu item with its id, type, flags, position, colour, value, widget descriptor, index, extra data and owning menu.
-- [menu_item_views struct MenuItemInputStateView](../Include/Menu/menu_item_views.md#struct-menuiteminputstateview): Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
-- [menu_item_views struct HandlersItemsInvokeHandlerAndClearItemState](../Include/Menu/menu_item_views.md#struct-handlersitemsinvokehandlerandclearitemstate): Partial view of a handler table whose callback sits at offset 0xC.
-- [menu_item_views struct MenuItemCallbackAndStateView](../Include/Menu/menu_item_views.md#struct-menuitemcallbackandstateview): Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
-- [menu_item_views struct Handlers](../Include/Menu/menu_item_views.md#struct-handlers): Partial view of a handler table whose two argument callback sits at offset 0xC.
-- [menu_item_views struct MenuResourceItemView](../Include/Menu/menu_item_views.md#struct-menuresourceitemview): Partial view of a menu item that carries a resource id, a handler table and an input state.
 - [menu_item_views struct ListPakClearMenuItemList](../Include/Menu/menu_item_views.md#struct-listpakclearmenuitemlist): Head of the list of menu items the pak clear screen shows.
 
 ## Include/Menu/option_and_text_layer_views.h
@@ -3289,12 +3264,6 @@ Page: [options_types](../Include/Menu/options_types.md)
 
 - [options_types struct Shared_OptionsScreen](../Include/Menu/options_types.md#struct-shared_optionsscreen): The options screen with its cursor, tabs, page, title, header, footer, icons, sliders, lists, state and prompt.
 
-## Include/Menu/pak_action_prompt.h
-
-Page: [pak_action_prompt](../Include/Menu/pak_action_prompt.md)
-
-- [pak_action_prompt struct PakActionPromptItemView](../Include/Menu/pak_action_prompt.md#struct-pakactionpromptitemview): Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.
-
 ## Include/Menu/pak_directory_views.h
 
 Page: [pak_directory_views](../Include/Menu/pak_directory_views.md)
@@ -3324,9 +3293,7 @@ Page: [pak_load](../Include/Menu/pak_load.md)
 
 Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
-- [pak_preview_views struct PakPreviewSelectionView](../Include/Menu/pak_preview_views.md#struct-pakpreviewselectionview): Partial view of a pak preview selection whose target pointer sits at offset 0xC.
 - [pak_preview_views struct PakPreview](../Include/Menu/pak_preview_views.md#struct-pakpreview): The pak preview block g_controllerPakSnapshotPayload: a position, a packed value and the colour depth.
-- [pak_preview_views struct PakSelectedPromptView](../Include/Menu/pak_preview_views.md#struct-pakselectedpromptview): Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.
 
 ## Include/Menu/pak_profile_prompt_views.h
 
@@ -3889,7 +3856,6 @@ Page: [player_inventory](../Include/Weapons/player_inventory.md)
 
 Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
 
-- [weapon_switch_actions struct WeaponSwitchActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponswitchactionview): Player fields used by the weapon switch actions.
 - [weapon_switch_actions struct SourceWeaponApplyScaledSideYaw](../Include/Weapons/weapon_switch_actions.md#struct-sourceweaponapplyscaledsideyaw): Source field of the side yaw.
 - [weapon_switch_actions struct Event](../Include/Weapons/weapon_switch_actions.md#struct-event): Side yaw event.
 

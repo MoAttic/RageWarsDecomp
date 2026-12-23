@@ -1889,7 +1889,7 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
  */
 static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body) {
     if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
-        && (body->surface->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+        && (body->surface->model & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2244,7 +2244,7 @@ forward:
  */
 static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body) {
     if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
-        && (body->surface->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+        && (body->surface->model & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }

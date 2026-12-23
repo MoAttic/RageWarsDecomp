@@ -166,7 +166,7 @@ Returns: Always 1.
 ### Initial_RequestTransitionWithPakDisabled
 
 ```c
-s32 Initial_RequestTransitionWithPakDisabled(void *owner, ControllerPortOwnerView *dialog);
+s32 Initial_RequestTransitionWithPakDisabled(void *owner, MenuBuildState *dialog);
 ```
 
 Clears the g_gameSession record and g_initialMatchStartPending, then re-registers the target through Control_DisableControllerPakDe.
@@ -174,6 +174,13 @@ Clears the g_gameSession record and g_initialMatchStartPending, then re-register
 Behavior:
 
 - The session is asked to change state, the pending match start is cleared and the pak of the dialog's port is switched off.
+
+Parameters:
+
+- `owner`: Menu owner, not used.
+- `dialog`: Menu whose input controller names the port to switch off.
+
+Returns: Always 1.
 
 ### Initial_SelectInitialController
 

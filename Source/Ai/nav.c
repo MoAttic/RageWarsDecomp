@@ -1428,7 +1428,7 @@ s32 Nav_AddPickupGoalsByObjectIds(s32 *ids) {
         if (navigation_point_flags((NavigationPoint *)record) & 1) {
             for (i = 0; i < 30; i++) {
                 if (navigation_point_object_id((NavigationPoint *)record) == ids[i] && node->object != 0
-                    && ((NavigationNodeOwnerView *)node->object)->active != 0) {
+                    && ((LevelActor *)node->object)->pitchActive != 0) {
                     Nav_AddGoalNode((CNavData *)base, node->key);
                     count++;
                 }

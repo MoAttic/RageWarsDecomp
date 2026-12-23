@@ -65,13 +65,6 @@ struct ActorMotionState;
 struct BreakableHitContext;
 typedef struct BreakableHitContext BreakableHitContext;
 
-union NavRider;
-
-
-
-
-union NavRider;
-
 
 struct LevelActor;
 

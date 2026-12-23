@@ -8,18 +8,6 @@ Source: `Include/Weapons/weapon_switch_actions.h`
 
 ## Data
 
-### struct WeaponSwitchActionView
-
-```c
-struct WeaponSwitchActionView
-```
-
-Player fields used by the weapon switch actions.
-
-Behavior:
-
-- The weapon switch reads and writes the single round flags and the reserved words and pointers of the player through this layout.
-
 ### struct SourceWeaponApplyScaledSideYaw
 
 ```c

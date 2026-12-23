@@ -8,30 +8,6 @@ Source: `Include/Common/navigation_node_and_route_views.h`
 
 ## Data
 
-### struct NavigationPackedFlags
-
-```c
-struct NavigationPackedFlags
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays the packed navigation attribute word as a full 32 bit value or as its high half.
-
-### struct NavigationNodeFlagsView
-
-```c
-struct NavigationNodeFlagsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a navigation node and exposes its packed flags at offset 0xC.
-
 ### struct NavigationPlatform
 
 ```c

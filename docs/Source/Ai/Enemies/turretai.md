@@ -21,7 +21,7 @@ No docblock yet.
 ### alignment_from_rider
 
 ```c
-static inline void alignment_from_rider(f32 *matrix, TurretRiderTargetView *rider);
+static inline void alignment_from_rider(f32 *matrix, Rider *rider);
 ```
 
 Builds an alignment matrix from the rider's aim direction.
@@ -52,7 +52,7 @@ Returns: The rotation quaternion.
 ### Turret_CalcOrientMtx
 
 ```c
-void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTargetView *rider);
+void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider);
 ```
 
 Builds the turret's orientation matrix from the rider's alignment and the heading rotation, scaled and moved to the turret position.
@@ -88,7 +88,7 @@ Parameters:
 ### AI_DynTurretGetTargetInfo
 
 ```c
-void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result);
+void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result);
 ```
 
 Picks the nearest enemy player in the segment's range with a clear line, and records it with its distance in the rider and result, or clears both.
@@ -135,7 +135,7 @@ Parameters:
 ### Turret_TrackTarget
 
 ```c
-s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState);
+s32 Turret_TrackTarget(NavActor *actor, Rider *riderState);
 ```
 
 Tracks the target for a turret: finds a target, computes the aim error and fire cone, moves the rider, turns toward the target and sets the looping sound.
@@ -469,7 +469,7 @@ Returns: 1 when the target may be attacked, otherwise 0.
 ### AI_DynTurretCanSeePlayer
 
 ```c
-s32 AI_DynTurretCanSeePlayer(Player *player, NavRider *rider, Player *other);
+s32 AI_DynTurretCanSeePlayer(Player *player, Rider *rider, Player *other);
 ```
 
 Tests whether a player can see another by casting a ray between their raised positions.

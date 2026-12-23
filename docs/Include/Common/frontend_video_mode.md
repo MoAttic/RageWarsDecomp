@@ -44,18 +44,6 @@ Behavior:
 
 - Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
 
-### struct PakCancelActionView
-
-```c
-struct PakCancelActionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the pak menu state read when a pak action is cancelled, exposing the player, the controller index and the dialog list.
-
 ## Functions
 
 None.

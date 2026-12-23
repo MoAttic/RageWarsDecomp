@@ -7,6 +7,5 @@ extern s32 CCollision_IsPointInsidePolygon(struct Polygon *poly, void *testPoint
 struct Polygon;
 
 f32 CCollision_GetSurfaceHeight(void *query, f32 x, f32 z);
-struct LinkedWorldFlagsView;
 
 #endif

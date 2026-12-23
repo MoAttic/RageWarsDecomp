@@ -22,7 +22,7 @@ static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
  * @param position Position to measure.
  * @return Rumble strength from 0 to 1.
  */
-f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position) {
+f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position) {
     f32 value = pool->baseLevel;
     s32 mask = __osDisableInt();
     RumbleSpatialEffectNode *node;
@@ -30,7 +30,7 @@ f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position)
     if (g_gameSettings.counters.transitionActive == 1 || Cinema_IsSequenceInWindow() != 0) {
         value = 0.0f;
     } else {
-        node = pool->activeEffects.head;
+        node = pool->active.head;
         while (node != 0) {
             distance = distanceToNode(node, position);
             if (distance == 0.0f || node->radius == 0.0f) {
@@ -128,7 +128,7 @@ void Rumble_ClearEffectOwnerSlot(char *object) {
  * @param effectNode Rumble effect node.
  * @param ownerSlotAddress Address of the owner slot.
  */
-void Rumble_SetEffectOwnerSlot(struct ActorFlagsWordView *effectNode, int ownerSlotAddress) {
+void Rumble_SetEffectOwnerSlot(RumbleEffectNode *effectNode, int ownerSlotAddress) {
     RumbleEffectNode *record = effectNode;
     record->owner = (RumbleEffectNode **)ownerSlotAddress;
 }
@@ -214,7 +214,7 @@ void Rumble_InitPoolNodes(RumbleNodePool *effectPool, void *nodeStorage, s32 nod
             p++;
         } while (i < nodeCount);
     }
-    (effectPool)->baseLevel = 0;
+    (effectPool)->baseLevelWord = 0;
     __osRestoreInt(saved);
 }
 
@@ -302,7 +302,7 @@ void Rumble_FreeAllPoolNodes(RumbleNodePool *effectPool) {
             node = next;
         } while (node != 0);
     }
-    ((RumbleNodePool *)effectPool)->baseLevel = 0;
+    ((RumbleNodePool *)effectPool)->baseLevelWord = 0;
     __osRestoreInt(saved);
 }
 

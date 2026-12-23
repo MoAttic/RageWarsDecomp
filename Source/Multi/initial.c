@@ -125,12 +125,15 @@ s32 Initial_OpenDialogAfterTimerReset(void *owner, Arg1Struct *dialog) {
 
 /**
  * Clears the g_gameSession record and g_initialMatchStartPending, then re-registers the target through Control_DisableControllerPakDe.
+ * @param owner Menu owner, not used.
+ * @param dialog Menu whose input controller names the port to switch off.
+ * @return Always 1.
  * @behavior The session is asked to change state, the pending match start is cleared and the pak of the dialog's port is switched off.
  */
-s32 Initial_RequestTransitionWithPakDisabled(void *owner, ControllerPortOwnerView *dialog) {
+s32 Initial_RequestTransitionWithPakDisabled(void *owner, MenuBuildState *dialog) {
     SetN64_SetTransitionTarget(&g_gameSession, 8);
     g_initialMatchStartPending = 0;
-    Control_DisableControllerPak(dialog->controller->controllerPort);
+    Control_DisableControllerPak(dialog->input->port);
     return 1;
 }
 

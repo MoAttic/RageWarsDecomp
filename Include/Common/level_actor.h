@@ -123,7 +123,7 @@ struct LevelActor {
     void (*projectileContactCallback)(struct LevelActor *, s32 *, void *); /* 0x288 */
     void (*controllerUpdate)(void *, void *); /* 0x28C */
     void *table290;
-    f32 pitch; /* 0x294 */
+    union { f32 pitch; s32 pitchActive; }; /* 0x294 */
     u8 pad298[0xC];
     f32 restPitch; /* 0x2A4 */
     u8 pad2A8[4];

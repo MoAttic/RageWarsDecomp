@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_action_prompt.md) | [Up](../../Home.md) | [Next](pak_load.md)
+[Prev](options_types.md) | [Up](../../Home.md) | [Next](pak_load.md)
 
 # pak_directory_views
 

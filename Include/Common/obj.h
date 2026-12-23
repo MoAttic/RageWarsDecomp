@@ -81,8 +81,6 @@ struct Obj {
     float timer;
 };
 
-struct TurretRiderTargetView;
-
 struct TurretPlayerRelation;
 /**
  * @behavior Views a turret's link to a player and exposes the linked relation, the info record and an active flag.

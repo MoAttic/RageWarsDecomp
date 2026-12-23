@@ -8,42 +8,6 @@ Source: `Include/Common/match_settings.h`
 
 ## Data
 
-### struct MatchTimeSettingView
-
-```c
-struct MatchTimeSettingView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Match settings view exposing the signed time setting byte at offset 0x24.
-
-### struct MatchResultsRulesView
-
-```c
-struct MatchResultsRulesView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Match rules view read by the results screen, exposing the time left and the last standing flag.
-
-### struct MatchResultsGameSettingsView
-
-```c
-struct MatchResultsGameSettingsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Game settings view used by the results screen, embedding the match time setting and the match rules.
-
 ### struct Shared_Rec3
 
 ```c

@@ -6,9 +6,6 @@
 
 
 struct ActorMotionResource;
-struct NavigationNodeFlagsView;
-typedef struct NavigationNodeFlagsView NavigationNodeFlagsView;
-
 
 extern float g_portalRelatedGoalDefaultValue;
 
@@ -17,30 +14,6 @@ extern float g_portalRelatedGoalDefaultValue;
 
 
 struct IntPair;
-
-
-
-
-union NavigationPackedFlags;
-typedef union NavigationPackedFlags NavigationPackedFlags;
-
-union NavigationPackedFlags;
-/**
- * @behavior Overlays the packed navigation attribute word as a full 32 bit value or as its high half.
- */
-union NavigationPackedFlags {
-    u32 word;
-    u16 highHalf;
-};
-
-struct NavigationNodeFlagsView;
-/**
- * @behavior Views a navigation node and exposes its packed flags at offset 0xC.
- */
-struct NavigationNodeFlagsView {
-    char pad0[0xC];
-    NavigationPackedFlags flags;
-};
 
 
 
