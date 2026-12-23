@@ -23,6 +23,7 @@
 /**
  * Resets a computer player's AI state: clears its route, node history, goals and targets, installs the default behavior table and sets behavior state 2.
  * @param state AI brain state to reset, indexed as a brain record.
+ * @behavior A computer player forgets its route, goals and targets and starts again with the default behavior set.
  */
 void Nav_ResetPlayerState(s32 *state) {
     s32 i;
@@ -93,6 +94,7 @@ extern void Scaled_UpdateTargetPitch(Brain *);
 /**
  * Updates a computer player's brain each frame: runs its pitch planner and behavior update, counts down its cooldown, drives the health meter and restarts a stalled player.
  * @param brain AI brain of the player.
+ * @behavior Each frame a computer player plans its aim, runs its current behavior, and handles its cooldown, health meter and respawn.
  */
 void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     s32 health;
@@ -181,6 +183,7 @@ s32 Scaled_AdvanceNodeQueue(AiController *);
 /**
  * Walks the controller along its route queue: handles jump and platform links by phase, advances the queue on arrival and sets the destination.
  * @param controller AI controller whose destination and link state are set.
+ * @behavior A computer player follows its queued route, jumps and rides platforms at the right links, and picks the next node on arrival.
  */
 void Nav_SteerAlongRoute(AiController *controller) {
     CNavData *graph = &g_navigationGraph;
@@ -400,6 +403,7 @@ static __inline__ void navigationTurnRight(CVector3 *direction) {
 /**
  * Sets the player's forward and strafe inputs from the route destination, with air pitch handling and a stop while movement is held.
  * @param controller AI controller whose player inputs are set.
+ * @behavior A computer player walks and strafes toward its route destination, and stands still while movement is held.
  */
 void Nav_UpdatePlayerSteering(AiController *controller) {
     CNavData *graph;
@@ -491,6 +495,7 @@ f32 Nav_SteerTowardPoint(PlayerAimBrainView *, CVector3 *, f32, f32);
 /**
  * Steers toward the target or destination, dispatches the actor behavior, and sets forward and strafe inputs from the route destination.
  * @param controller AI controller whose player inputs are set.
+ * @behavior A computer player heads for its target or destination, runs its attack behavior and steers its walk and strafe.
  */
 void Nav_UpdateTargetSteering(AiController *controller) {
     CNavData *graph;
@@ -613,6 +618,7 @@ void Nav_UpdateTargetSteering(AiController *controller) {
  * @param rate Turn rate threshold in degrees.
  * @param offset Angle offset added to the heading error.
  * @return The signed heading error wrapped to minus pi to pi.
+ * @behavior A computer player turns toward a point, faster when it is far off the heading, and tilts its aim to match.
  */
 f32 Nav_SteerTowardPoint(PlayerAimBrainView *brain, CVector3 *target, f32 rate, f32 offset) {
     f32 angle;
@@ -667,6 +673,7 @@ unsigned int k_playerPointerAndByteScale[2] = {
 /**
  * Computes the aim angle and distance to the brain's target from the view heights, or zero without a target.
  * @param object Pitch brain whose angle and distance are set.
+ * @behavior A computer player works out how far up or down its target is and how far away, or nothing without a target.
  */
 void Scaled_UpdateTargetPitch(Brain *object) {
     void *memory = object;
@@ -708,6 +715,7 @@ void Scaled_UpdateTargetPitch(Brain *object) {
  * Stores the player in the state and resets its AI state.
  * @param state AI state that receives the player.
  * @param player Player value to store.
+ * @behavior A computer player state is tied to its player and starts from a clean AI state.
  */
 void Scaled_InitPlayerState(int *state, int player) {
     *state = player;
@@ -717,6 +725,7 @@ void Scaled_InitPlayerState(int *state, int player) {
 /**
  * Sets the four node queue entries to -1.
  * @param controller AI controller whose queue is cleared.
+ * @behavior The computer player has no queued route nodes.
  */
 void Scaled_ClearNodeQueue(AiController *controller)
 {
@@ -737,6 +746,7 @@ void Scaled_ClearNodeQueue(AiController *controller)
  * Shifts the four entry node queue down by one and marks the last entry empty.
  * @param queue AI controller whose queue is advanced.
  * @return 1 when an entry remains at the front, otherwise 0.
+ * @behavior The route moves up by one node, so the next node becomes the current one.
  */
 s32 Scaled_AdvanceNodeQueue(AiController *queue) {
     s32 i;
@@ -752,6 +762,7 @@ s32 Scaled_AdvanceNodeQueue(AiController *queue) {
  * Stores the behavior table in the controller.
  * @param object AI controller to change.
  * @param value Behavior table to store.
+ * @behavior The computer player uses the given table to decide how each behavior state acts.
  */
 void Scaled_SetBehaviorTable(AiController *object, AiBehaviourTable *value) {
     object->table = value;
@@ -762,6 +773,7 @@ void Scaled_SetBehaviorTable(AiController *object, AiBehaviourTable *value) {
  * @param controller AI controller to change.
  * @param behaviourId Behavior id to select.
  * @return 1 when the behavior entry was found, otherwise 0.
+ * @behavior The computer player switches to the requested behavior, and the new behavior runs its start routine.
  */
 s32 Scaled_SetBehaviourState(AiController *controller, s32 behaviourId) {
     AiBehaviourTable *node;
@@ -798,6 +810,7 @@ s32 Scaled_SetBehaviourState(AiController *controller, s32 behaviourId) {
  * @param controller AI controller whose player pitch is set, ignored when null.
  * @param amount Pitch angle in radians.
  * @param rate Turn rate, unused.
+ * @behavior The computer player looks up or down toward its target, and a harder difficulty aims more exactly.
  */
 void Scaled_SetPitchFromAngle(AiController *controller, float amount, s32 rate) {
     float result = amount * g_difficultyAimAmountScale;
@@ -810,6 +823,7 @@ void Scaled_SetPitchFromAngle(AiController *controller, float amount, s32 rate) 
  * Returns the position of the controller's player.
  * @param controller AI controller to read.
  * @return Pointer to the player position.
+ * @behavior Callers read where the computer player stands.
  */
 CVector3 *Scaled_GetControllerPosition(AiController *controller) {
     return &controller->player->pos;
@@ -820,6 +834,7 @@ CVector3 *Scaled_GetControllerPosition(AiController *controller) {
  * @param controller AI controller to read.
  * @param nodeId Navigation node id.
  * @return The distance.
+ * @behavior Callers learn how far a navigation node is from the computer player.
  */
 f32 Scaled_DistanceToNode(AiController *controller, s32 nodeId) {
     return Graphu64_GetPointDistance(&controller->player->pos.x, Portal_GetGraphPoint(&g_navigationGraph, nodeId));
@@ -828,6 +843,7 @@ f32 Scaled_DistanceToNode(AiController *controller, s32 nodeId) {
 /**
  * Clears two behavior state words and sets the reset flag.
  * @param object AI controller to reset.
+ * @behavior The behavior starts over with its scratch values cleared and its reset flag raised.
  */
 void Scaled_ResetBehaviorState(void *object) {
     AiController *controller = object;
@@ -839,6 +855,7 @@ void Scaled_ResetBehaviorState(void *object) {
 /**
  * Clears the route complete, air pitch, jump link, kind four link and hold movement flags.
  * @param controller AI controller to clear.
+ * @behavior The computer player drops its leftover route, jump, link and hold flags, so the next behavior starts clean.
  */
 void Scaled_ClearAuxiliaryBehaviorState(AiController *controller) {
     controller->routeComplete = 0;
@@ -853,6 +870,7 @@ void Scaled_ClearAuxiliaryBehaviorState(AiController *controller) {
  * @param fromRef Pointer to the viewing player.
  * @param target Target player.
  * @return 1 when the sweep is clear or hits the target, otherwise 0.
+ * @behavior A nonzero result means nothing blocks the line from one player's eyes to another's.
  */
 s32 Scaled_HasLineOfSight(Player **fromRef, Player *target) {
     CVector3 first;
@@ -876,6 +894,7 @@ s32 Scaled_HasLineOfSight(Player **fromRef, Player *target) {
  * Reports whether the controller's behavior state is 1, 3 to 7 or 13.
  * @param controller AI controller to test.
  * @return 1 when the state matches, otherwise 0.
+ * @behavior A nonzero result means the computer player is in one of the fighting or pursuit behaviors.
  */
 s32 Scaled_MatchesBehaviorStateFilter(AiController *controller) {
     s32 state;
@@ -905,6 +924,7 @@ ret0:
  * Reports whether the controller is in the seek pickup state 8.
  * @param object AI controller to test.
  * @return 1 when seeking a pickup, otherwise 0.
+ * @behavior A nonzero result means the computer player is running to a pickup.
  */
 int Scaled_IsSeekingPickup(AiController *object) {
     return object->state == 8;
@@ -914,6 +934,7 @@ int Scaled_IsSeekingPickup(AiController *object) {
  * Returns the character's engagement value scaled by the player's difficulty.
  * @param controller AI controller whose player definition and difficulty are read.
  * @return The scaled engagement adjustment.
+ * @behavior A character's willingness to engage grows or shrinks with the difficulty setting.
  */
 f32 Scaled_GetDifficultyEngagementAdjustment(AiController *controller)
 {
@@ -955,6 +976,7 @@ f32 Scaled_GetDifficultyEngagementAdjustment(AiController *controller)
  * Returns the character's aggression scaled by the player's difficulty.
  * @param controller AI controller whose player definition and difficulty are read.
  * @return The scaled aggression.
+ * @behavior A character's aggression grows or shrinks with the difficulty setting.
  */
 f32 Scaled_GetScaledAggression(AiController *controller) {
     f32 value;
@@ -986,6 +1008,7 @@ f32 Scaled_GetScaledAggression(AiController *controller) {
  * Returns the character's setting value scaled by the player's difficulty.
  * @param controller AI controller whose player definition and difficulty are read.
  * @return The scaled setting.
+ * @behavior A character setting grows or shrinks with the difficulty setting.
  */
 f32 Scaled_ScaleCharacterSettingByDifficulty(AiController *controller) {
     f32 difficultyScale;
@@ -1020,6 +1043,7 @@ done:
  * Returns the character's attack range scaled by the player's difficulty.
  * @param controller AI controller whose player definition and difficulty are read.
  * @return The scaled attack range.
+ * @behavior A character's attack range grows or shrinks with the difficulty setting.
  */
 f32 Scaled_GetScaledAttackRange(AiController *controller) {
     f32 difficultyScale;
@@ -1053,6 +1077,7 @@ multiply:
 /**
  * Places the player again for the round once its stall timer passes the limit for the game mode.
  * @param brain Pointer to the shared player whose stall timer is read.
+ * @behavior A computer player stuck for too long is put back in the round, which frees it from dead ends.
  */
 void Scaled_HandlePlayerTimeout(SharedPlayer **brain) {
     s32 limit;
@@ -1097,6 +1122,7 @@ void Scaled_HandlePlayerTimeout(SharedPlayer **brain) {
  * Moves the brain's aim value up or down by a jitter step depending on a random draw within the difficulty's aim limit.
  * @param aiController AI controller whose aim value is updated.
  * @return The updated aim value.
+ * @behavior A computer player's aim wobbles a little each frame, within a limit that depends on the difficulty.
  */
 f32 Scaled_UpdateDifficultyAimJitter(void *aiController) {
     AiController *brain = aiController;
