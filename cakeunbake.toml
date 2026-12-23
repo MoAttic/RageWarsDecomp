@@ -7,7 +7,13 @@ include = ["Include", "Leftover/Include", "Sdk/Include"]
 asm = "asm"
 build = "build"
 
+[build]
+image = "RageWars.z64"
+
 [report]
+elf = "build/{version}/RageWars.elf"
+map = "build/{version}/RageWars.map"
+skip_objects = ["assets/"]
 map_version = "us-rev1"
 map_link = "https://itsmo.me/attic/cake-unbake/nrw/"
 docs_dir = "docs/Artifacts"

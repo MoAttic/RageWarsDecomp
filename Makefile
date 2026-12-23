@@ -42,18 +42,22 @@ CPPFLAGS_gcc_2_8_1_sn64 := -P -undef -nostdinc -D_LANGUAGE_C -D__GNUC__=2 -D__ST
 WERROR_gcc_2_8_1_sn64 := -Werror-implicit-function-declaration
 CFLAGS_gcc_2_8_1_sn64 := -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mgp32 -mfp64 -mno-fix4300
 STAMPS := Tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_sn64) $(TOOLCHAIN_gcc_2_8_1_sn64)
-# The program of each toolchain in use (PASS runs a helper of MKTOOLS).
-PASS = python3 -I $(MKTOOLS)/
+# The program of each toolchain in use. N64 runs a build pass of CakeUnbakeFramework.
+CAKEUNBAKE ?= cakeunbake
+N64 = $(CAKEUNBAKE) n64
+NOALIGN_START = $(firstword $(subst :, ,$(NOALIGN)))
+NOALIGN_SECTIONS = $(word 2,$(subst :, ,$(NOALIGN)))
+STRIP_ALIGN = $(N64) strip-align $(@:.o=.s) --start $(NOALIGN_START)$(if $(NOALIGN_SECTIONS), --sections $(NOALIGN_SECTIONS))
 define PREPROCESS_gcc_2_7_2_sn64
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
+$(Q)$(N64) preprocess --build $(LAYOUT_BUILD) --flags $(call shq,$(PP_FLAGS)) --hdrkey $(HDRKEY) --preprocessor $(CPP) $@ $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
 COMPILE_gcc_2_7_2_sn64 = $(PROGRAM_gcc_2_7_2_sn64)
-PROGRAM_gcc_2_7_2_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_7_2_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(PASS)strip_align.py $(@:.o=.s) $(NOALIGN)) $(if $(HILO),'&&' $(PASS)hilo_hazard.py $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ $(if $(UNRELOC),'&&' $(PASS)unreloc_pass.py $@) $(if $(TEXTCUT),'&&' $(PASS)textcut_pass.py $@ $(TEXTCUT))
+PROGRAM_gcc_2_7_2_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_7_2_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT))
 define PREPROCESS_gcc_2_8_1_sn64
-$(Q)$(PPUNIT) $@ $(call shq,$(PP_FLAGS)) $(HDRKEY) $(STAMPREC) $(CPP) $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
+$(Q)$(N64) preprocess --build $(LAYOUT_BUILD) --flags $(call shq,$(PP_FLAGS)) --hdrkey $(HDRKEY) --preprocessor $(CPP) $@ $(CPPFLAGS) -MMD -MP -MF $(@:.i.ok=.d) -MT $@ $(DEFINES) $(INCLUDES) $<
 endef
 COMPILE_gcc_2_8_1_sn64 = $(PROGRAM_gcc_2_8_1_sn64)
-PROGRAM_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(PASS)strip_align.py $(@:.o=.s) $(NOALIGN)) $(if $(HILO),'&&' $(PASS)hilo_hazard.py $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(PASS)fsplit_pass.py $(@:.o=.n.s) $(@:.o=.f.s) $(POOLPHASE) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(PASS)unreloc_pass.py $@) $(if $(TEXTCUT),'&&' $(PASS)textcut_pass.py $@ $(TEXTCUT))
+PROGRAM_gcc_2_8_1_sn64 = @rotate $(@:.o=.s) $(@:.o=.s.prev) '&&' $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(if $(FSPLIT),-ffunction-sections) $(@:.o=.i) -o $(@:.o=.s) '&&' @nonempty $(@:.o=.s) $(if $(NOALIGN),'&&' $(STRIP_ALIGN)) $(if $(HILO),'&&' $(N64) hilo-hazard $(@:.o=.s)) '&&' @jumptable $(@:.o=.s) 80000000 '&&' @settle $(@:.o=.s) $(@:.o=.s.prev) '&&' $(if $(FSPLIT),@out $(@:.o=.n.s) $(ABUMAS) asn64 $(@:.o=.s) '&&' $(N64) fsplit $(@:.o=.n.s) $(@:.o=.f.s) $(addprefix --phase ,$(POOLPHASE)) '&&' $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.f.s) -o $@,$(ABUMAS) asn64 --as $(AS_gcc_2_8_1_sn64) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@) '&&' $(OBJCOPY) --set-section-flags .rdata=alloc,load,readonly,data,contents $@ $(if $(UNRELOC),'&&' $(N64) unreloc $@) $(if $(TEXTCUT),'&&' $(N64) textcut $@ $(TEXTCUT))
 # The [file] rows of config.toml.
 FILE.Source/Ui/Tsmos/screens.c := gcc_2_8_1_sn64
 CFLAGS.Source/Ui/Tsmos/screens.c := -O0 -fno-builtin
@@ -140,7 +144,6 @@ MAKEFLAGS += -j$(JOBS)
 endif
 endif
 MKTOOLS := Tools/Build
-PPUNIT := python3 -I $(MKTOOLS)/preprocess.py
 HOSTCC ?= cc
 
 # ---------------------------------------------------------------- paths and facts
@@ -175,10 +178,14 @@ include $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/text_sizes.mk)
 text_size_changed = $(if $(filter x$(TEXTSIZE),x$(file <$@.textsize)),,text-size-changed)
 .PHONY: text-size-changed
 text-size-changed:
-TRIM_TEXT = $(PPUNIT) --trim
+TRIM_TEXT = $(N64) trim-text
 
-.PHONY: all check extract
+.PHONY: all check extract splat-check
 all: check
+# make splat-check fails when a symbol of a version starts inside another declared symbol.
+splat-check:
+	$(Q)$(N64) splat-check $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/symbol_addrs.txt)
+
 ifeq ($(CHECK),tree)
 check:
 	$(Q)for f in Makefile $(NAME).ld $(LAYOUT_HEADER)/include_asm.h $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml); do test -s $$f || { echo "$$f is missing" >&2; exit 1; }; done
@@ -225,21 +232,21 @@ extract-stamp-%:
 	$(Q)mkdir -p build && { $(EXTRACT_KEY); } > $(LAYOUT_BUILD)/.extract-key-$* && { $(SRC_KEY); } > $(LAYOUT_BUILD)/.extract-src-$*
 extract-%:
 	$(Q)mkdir -p build; flock $(LAYOUT_BUILD)/.extract-lock-$* $(MAKE) --no-print-directory extract-do-$*
-# keep_dates.py gives a file splat wrote again with the same bytes its old date back; fill_data.py rewrites each data
+# n64 keep-dates gives a file splat wrote again with the same bytes its old date back; n64 fill-data rewrites each data
 # file as its ROM slice (splat drops string padding, a partial last word and whole tiny pieces).
 extract-do-%:
 	$(Q)mkdir -p build; if test -f $(LAYOUT_ASM)/$*/.extracted && test "$$($(EXTRACT_KEY))" = "$$(cat $(LAYOUT_BUILD)/.extract-key-$* 2>/dev/null)"; then rm -f $(LAYOUT_BUILD)/.extract-run-$*; echo "extract-$*: inputs unchanged, not split again (make extract-force-$* splits)"; { $(SRC_KEY); } > $(LAYOUT_BUILD)/.extract-src-$*; else touch $(LAYOUT_BUILD)/.extract-run-$*; fi
-	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py $(LAYOUT_ASM) $(LAYOUT_BUILD) save $*
+	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(N64) keep-dates --asm-root $(LAYOUT_ASM) --build $(LAYOUT_BUILD) save $*
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(SPLAT) split $(LAYOUT_VERSIONS)/$(VDIR_$*)/splat.yaml
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; find $(LAYOUT_ASM)/$* \( -name '*.data.s' -o -name '*.rodata.s' \) | while read f; do \
 		case $$(grep -m1 -oE '^ */\* [0-9A-F]+ [0-9A-F]{8}' "$$f" | tail -c 2) in \
 		0*) c='';; 8*) c='s/^\.align [4-9]/.align 3/';; [4C]*) c='s/^\.align [3-9]/.align 2/';; \
 		[26AE]*) c='s/^\.align [2-9]/.align 1/';; *) c='s/^\.align [1-9]/.align 0/';; esac; \
 		sed -E $(DATA_SED) -e "$$c" "$$f" > "$${f%.*.s}.s" && rm "$$f"; done
-	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/fill_data.py $(LAYOUT_ASM) $(LAYOUT_ROMS) $(LAYOUT_VERSIONS)/$(VDIR_$*) $*
+	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(N64) fill-data --data $(LAYOUT_ASM)/$*/data --rom $(LAYOUT_ROMS)/baserom.$*.z64 --splat $(LAYOUT_VERSIONS)/$(VDIR_$*)/splat.yaml
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; find $(LAYOUT_ASM)/$*/nonmatchings -name '*.s' -exec sed -i -E $(CODE_SED) {} +
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; printf '%s\n' $(FACTS_NOW_$*) > $(LAYOUT_ASM)/$*/.extracted
-	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; python3 -I $(MKTOOLS)/keep_dates.py $(LAYOUT_ASM) $(LAYOUT_BUILD) restore $*
+	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; $(N64) keep-dates --asm-root $(LAYOUT_ASM) --build $(LAYOUT_BUILD) restore $*
 	$(Q)test -e $(LAYOUT_BUILD)/.extract-run-$* || exit 0; { $(EXTRACT_KEY); } > $(LAYOUT_BUILD)/.extract-key-$* && { $(SRC_KEY); } > $(LAYOUT_BUILD)/.extract-src-$* && rm -f $(LAYOUT_BUILD)/.extract-run-$*
 # An object assembles extracted files its source only names through a macro: every object follows the extraction.
 $(LAYOUT_ASM)/%/.extracted: | $(LAYOUT_ROMS)/baserom.%.z64
@@ -247,15 +254,15 @@ $(LAYOUT_ASM)/%/.extracted: | $(LAYOUT_ROMS)/baserom.%.z64
 
 # ---------------------------------------------------------------- what make reads before any date
 # Both run before make reads a directory of $(LAYOUT_BUILD)/: make keeps the listing it first read, so a stamp the sweep removes
-# later would still look present. asm_deps.py: every object depends on the extracted files its INCLUDE_ASM,
-# INCLUDE_RODATA and INCLUDE_DATA lines name ($(LAYOUT_BUILD)/asm.deps). stamp_sweep.py: a stamp or object whose inputs' bytes
+# later would still look present. n64 asm-deps: every object depends on the extracted files its INCLUDE_ASM,
+# INCLUDE_RODATA and INCLUDE_DATA lines name ($(LAYOUT_BUILD)/asm.deps). n64 stamp-sweep: a stamp or object whose inputs' bytes
 # changed while its date did not (a tree copied, rebased or fast-forwarded) is dated long ago or removed. Only the
 # top-level make sweeps: a recursive one (extract-<v> from a recipe) would drop an object its parent is about to link.
 ifeq ($(CHECK),rom)
 $(shell mkdir -p build)
-$(shell python3 -I $(MKTOOLS)/asm_deps.py $(LAYOUT_ASM) $(LAYOUT_BUILD) $(LAYOUT_SOURCE_LIST) $(LAYOUT_BUILD)/asm.deps $(VERSIONS))
+$(shell $(N64) asm-deps --asm-root $(LAYOUT_ASM) --build $(LAYOUT_BUILD) --sources $(LAYOUT_SOURCE_LIST) --out $(LAYOUT_BUILD)/asm.deps $(VERSIONS) >&2)
 -include $(LAYOUT_BUILD)/asm.deps
-$(if $(filter 0,$(MAKELEVEL)),$(shell python3 -I $(MKTOOLS)/stamp_sweep.py $(LAYOUT_BUILD) sweep $(VERSIONS) >&2))
+$(if $(filter 0,$(MAKELEVEL)),$(shell $(N64) stamp-sweep --build $(LAYOUT_BUILD) $(VERSIONS) >&2))
 endif
 # The link script names every object (a name ends at .o, so a section such as .text.osMotorInit names none), so no rule here lists a file: $(LAYOUT_BUILD)/<version>/objs.mk is its list, made again
 # (and make restarted) only when the script changes.
@@ -355,7 +362,7 @@ $(LAYOUT_BUILD)/%/$(NAME).z64: $(LAYOUT_BUILD)/%/$(NAME).bin $(LAYOUT_ROMS)/base
 # ---------------------------------------------------------------- NON_MATCHING
 # make NON_MATCHING=1 (or make nm): every draft compiles in (-D$(NM_DEFINE)) and one ROM per version links under
 # $(LAYOUT_BUILD)/nm/<version>/. The drafts compile into a second tree $(LAYOUT_BUILD)/nmraw/<version>/ with the matching build's rules
-# and flags. A unit whose NON_MATCHING object keeps the unit's size (nm_pick.py: the same sections, a text no longer
+# and flags. A unit whose NON_MATCHING object keeps the unit's size (n64 nm-pick: the same sections, a text no longer
 # than the ROM's, zero-filled to it) takes the matching object's place in the link; any other unit keeps its matching
 # object. The ROM so keeps its size and every unit's address, and matches no SHA-1, so nothing here checks one.
 # $(LAYOUT_BUILD)/nm/<version>/report.txt names the units whose draft is in (and how many symbols move in them) and the ones
@@ -377,7 +384,7 @@ $(shell cat $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/text_sizes.m
 endif
 $(LAYOUT_BUILD)/nm/%.o: $(LAYOUT_BUILD)/nmraw/%.o $(LAYOUT_BUILD)/%.o
 	$(Q)mkdir -p $(@D)
-	$(Q)python3 -I $(MKTOOLS)/nm_pick.py $^ $@ $(OBJCOPY) $(LD)
+	$(Q)$(N64) nm-pick $^ $@ --ld $(LD) >/dev/null
 # An assembly or binary piece is the matching build's.
 $(LAYOUT_BUILD)/nm/%.s.o: $(LAYOUT_BUILD)/%.s.o
 	$(Q)mkdir -p $(@D)
@@ -407,7 +414,3 @@ $(VERSIONS:%=$(LAYOUT_BUILD)/nm/%/$(NAME).z64): $(LAYOUT_BUILD)/nm/%/$(NAME).z64
 	echo "NM ROM $*: $$(grep -c '^draft' $(LAYOUT_BUILD)/nm/$*/report.txt) unit(s) with drafts in," \
 	"$$(grep -c '^left-out' $(LAYOUT_BUILD)/nm/$*/report.txt) left out ($(LAYOUT_BUILD)/nm/$*/report.txt)"
 endif
-
-
-
-
