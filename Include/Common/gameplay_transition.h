@@ -34,15 +34,6 @@ struct Shared_PlayerSettingsView {
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 
-typedef struct Shared_ModelView Shared_ModelView;
-/**
- * @behavior Minimal model view holding an unused word and the model flags.
- */
-struct Shared_ModelView {
-    s32 unused; /* 0x0 */
-    s32 flags; /* 0x4 */
-};
-
 typedef struct Shared_SpecialObjectView Shared_SpecialObjectView;
 /**
  * @behavior Partial view of a special object, exposing its 100 byte segment buffer and the reset flag.

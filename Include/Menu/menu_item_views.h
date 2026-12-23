@@ -143,30 +143,6 @@ struct MenuResourceItemView {
 };
 
 
-struct MenuItemControllerView;
-/**
- * Partial view of a menu item whose controller value sits at offset 0x698.
- * @behavior Lets menu code read which controller value an item belongs to.
- */
-struct MenuItemControllerView {
-    char pad[0x698];
-    s32 value;
-};
-
-struct MenuItemOwnerLinkView;
-struct MenuItemControllerView;
-/**
- * Partial view of a menu item whose owner pointer sits at offset 0x1C.
- * @behavior Lets menu code reach the controller view that owns an item.
- */
-struct MenuItemOwnerLinkView {
-    char pad[0x1C];
-    struct MenuItemControllerView *owner;
-};
-
-struct MenuItemOwnerLinkView;
-
-
 struct MenuItemFlagsView;
 typedef struct MenuItemFlagsView MenuItemFlagsView;
 

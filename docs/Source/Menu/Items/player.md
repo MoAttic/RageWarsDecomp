@@ -223,7 +223,7 @@ Parameters:
 ### Player_OpenPlayerDialog
 
 ```c
-s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder);
+s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder);
 ```
 
 Opens the player dialog for the player that a row belongs to.
@@ -461,7 +461,7 @@ Behavior:
 ### Player_SetFragTagItemFlag
 
 ```c
-void Player_SetFragTagItemFlag(struct MenuPromptKindView *record);
+void Player_SetFragTagItemFlag(struct MenuBuildState *record);
 ```
 
 Shows or hides the item that depends on frag tag mode.

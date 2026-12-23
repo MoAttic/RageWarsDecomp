@@ -777,8 +777,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct ObjRecV6](../Include/Common/frag_tag_scores.md#struct-objrecv6): No docblock yet.
 - [frag_tag_scores struct HudGlobals](../Include/Common/frag_tag_scores.md#struct-hudglobals): No docblock yet.
 - [frag_tag_scores struct SubActor](../Include/Common/frag_tag_scores.md#struct-subactor): No docblock yet.
-- [frag_tag_scores struct PlayerProfileView](../Include/Common/frag_tag_scores.md#struct-playerprofileview): No docblock yet.
-- [frag_tag_scores struct TransientDamagePlayerView](../Include/Common/frag_tag_scores.md#struct-transientdamageplayerview): No docblock yet.
 - [frag_tag_scores struct PlayerDamageVisualState](../Include/Common/frag_tag_scores.md#struct-playerdamagevisualstate): No docblock yet.
 - [frag_tag_scores struct WorldWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-worldweaponsupdateworldplayers): No docblock yet.
 - [frag_tag_scores struct Receiver](../Include/Common/frag_tag_scores.md#struct-receiver): No docblock yet.
@@ -789,7 +787,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct Game](../Include/Common/frag_tag_scores.md#struct-game): No docblock yet.
 - [frag_tag_scores struct ActorNode](../Include/Common/frag_tag_scores.md#struct-actornode): No docblock yet.
 - [frag_tag_scores struct TransientPlayerWorldCounts](../Include/Common/frag_tag_scores.md#struct-transientplayerworldcounts): No docblock yet.
-- [frag_tag_scores struct FadeEmitterView](../Include/Common/frag_tag_scores.md#struct-fadeemitterview): No docblock yet.
 - [frag_tag_scores struct MenuWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-menuweaponsupdateworldplayers): No docblock yet.
 - [frag_tag_scores struct TransientPlayerDamagePacket](../Include/Common/frag_tag_scores.md#struct-transientplayerdamagepacket): No docblock yet.
 - [frag_tag_scores struct Stats](../Include/Common/frag_tag_scores.md#struct-stats): No docblock yet.
@@ -817,9 +814,6 @@ Page: [frontend_video_mode](../Include/Common/frontend_video_mode.md)
 
 Page: [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md)
 
-- [game_player_and_menu_state struct SpecialPickupMatchModeView](../Include/Common/game_player_and_menu_state.md#struct-specialpickupmatchmodeview): No docblock yet.
-- [game_player_and_menu_state struct SpecialPickupLinkedPlayerOptions](../Include/Common/game_player_and_menu_state.md#struct-specialpickuplinkedplayeroptions): No docblock yet.
-- [game_player_and_menu_state struct SpecialPickupLinkedPlayerView](../Include/Common/game_player_and_menu_state.md#struct-specialpickuplinkedplayerview): No docblock yet.
 - [game_player_and_menu_state struct GamePlayerAndMenuState](../Include/Common/game_player_and_menu_state.md#struct-gameplayerandmenustate): No docblock yet.
 
 ## Include/Common/game_session.h
@@ -839,10 +833,8 @@ Page: [gameplay_camera](../Include/Common/gameplay_camera.md)
 - [gameplay_camera struct RaceHeader](../Include/Common/gameplay_camera.md#struct-raceheader): No docblock yet.
 - [gameplay_camera struct CameraRuntimeMode](../Include/Common/gameplay_camera.md#struct-cameraruntimemode): No docblock yet.
 - [gameplay_camera struct Lights](../Include/Common/gameplay_camera.md#struct-lights): No docblock yet.
-- [gameplay_camera struct SharedCameraOwnerView](../Include/Common/gameplay_camera.md#struct-sharedcameraownerview): No docblock yet.
 - [gameplay_camera struct GameplayCamera](../Include/Common/gameplay_camera.md#struct-gameplaycamera): No docblock yet.
-- [gameplay_camera struct SharedCameraRenderView](../Include/Common/gameplay_camera.md#struct-sharedcamerarenderview): No docblock yet.
-- [gameplay_camera struct CameraFloorSurfaceView](../Include/Common/gameplay_camera.md#struct-camerafloorsurfaceview): No docblock yet.
+- [gameplay_camera struct CameraRenderState](../Include/Common/gameplay_camera.md#struct-camerarenderstate): No docblock yet.
 - [gameplay_camera struct Shared_CameraModeCallback](../Include/Common/gameplay_camera.md#struct-shared_cameramodecallback): No docblock yet.
 - [gameplay_camera struct MessageBuffer](../Include/Common/gameplay_camera.md#struct-messagebuffer): No docblock yet.
 - [gameplay_camera struct ScreenMessageOwner](../Include/Common/gameplay_camera.md#struct-screenmessageowner): No docblock yet.
@@ -882,20 +874,6 @@ Page: [gameplay_reactions](../Include/Common/gameplay_reactions.md)
 - [gameplay_reactions struct Shared_ReactionStatistics](../Include/Common/gameplay_reactions.md#struct-shared_reactionstatistics): No docblock yet.
 - [gameplay_reactions struct Shared_ReactionPlayerRecord](../Include/Common/gameplay_reactions.md#struct-shared_reactionplayerrecord): No docblock yet.
 
-## Include/Common/gameplay_round_rules.h
-
-Page: [gameplay_round_rules](../Include/Common/gameplay_round_rules.md)
-
-- [gameplay_round_rules struct FragTagPlayerStateView](../Include/Common/gameplay_round_rules.md#struct-fragtagplayerstateview): No docblock yet.
-- [gameplay_round_rules struct FragTagSelectionProfileView](../Include/Common/gameplay_round_rules.md#struct-fragtagselectionprofileview): No docblock yet.
-- [gameplay_round_rules struct FragTagActiveProfileView](../Include/Common/gameplay_round_rules.md#struct-fragtagactiveprofileview): No docblock yet.
-- [gameplay_round_rules struct FragTagActorModelView](../Include/Common/gameplay_round_rules.md#struct-fragtagactormodelview): No docblock yet.
-- [gameplay_round_rules struct FragTagPlayerInputView](../Include/Common/gameplay_round_rules.md#struct-fragtagplayerinputview): No docblock yet.
-- [gameplay_round_rules struct FragTagCameraStateView](../Include/Common/gameplay_round_rules.md#struct-fragtagcamerastateview): No docblock yet.
-- [gameplay_round_rules struct FragTagEnableProfileView](../Include/Common/gameplay_round_rules.md#struct-fragtagenableprofileview): No docblock yet.
-- [gameplay_round_rules struct FragTagTeamProfileView](../Include/Common/gameplay_round_rules.md#struct-fragtagteamprofileview): No docblock yet.
-- [gameplay_round_rules struct FragTagAssignmentProfileView](../Include/Common/gameplay_round_rules.md#struct-fragtagassignmentprofileview): No docblock yet.
-
 ## Include/Common/gameplay_settings.h
 
 Page: [gameplay_settings](../Include/Common/gameplay_settings.md)
@@ -916,7 +894,6 @@ Page: [gameplay_sound_table](../Include/Common/gameplay_sound_table.md)
 Page: [gameplay_transition](../Include/Common/gameplay_transition.md)
 
 - [gameplay_transition struct Shared_PlayerSettingsView](../Include/Common/gameplay_transition.md#struct-shared_playersettingsview): No docblock yet.
-- [gameplay_transition struct Shared_ModelView](../Include/Common/gameplay_transition.md#struct-shared_modelview): No docblock yet.
 - [gameplay_transition struct Shared_SpecialObjectView](../Include/Common/gameplay_transition.md#struct-shared_specialobjectview): No docblock yet.
 - [gameplay_transition struct Shared_GlobalPlayers](../Include/Common/gameplay_transition.md#struct-shared_globalplayers): No docblock yet.
 - [gameplay_transition struct Shared_PickupAmmoDefinition](../Include/Common/gameplay_transition.md#struct-shared_pickupammodefinition): No docblock yet.
@@ -1286,7 +1263,6 @@ Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 
 - [multiplayeroptions struct BodyPlayerUpdateStandingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatestandingstate): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateWadingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatewadingstate): No docblock yet.
-- [multiplayeroptions struct TargetLockAttackerView](../Include/Common/multiplayeroptions.md#struct-targetlockattackerview): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateFloatingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatefloatingstate): No docblock yet.
 - [multiplayeroptions struct PlayerGroundContactView](../Include/Common/multiplayeroptions.md#struct-playergroundcontactview): No docblock yet.
 - [multiplayeroptions struct Tuning](../Include/Common/multiplayeroptions.md#struct-tuning): No docblock yet.
@@ -1594,7 +1570,6 @@ Page: [player_pool_and_inode_cache_views](../Include/Common/player_pool_and_inod
 
 Page: [player_record_and_fragtag_views](../Include/Common/player_record_and_fragtag_views.md)
 
-- [player_record_and_fragtag_views struct PlayerFragTagSelectionView](../Include/Common/player_record_and_fragtag_views.md#struct-playerfragtagselectionview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerRecordDefaultsView](../Include/Common/player_record_and_fragtag_views.md#struct-playerrecorddefaultsview): No docblock yet.
 
 ## Include/Common/player_score_table.h
@@ -1689,7 +1664,6 @@ Page: [residentstate](../Include/Common/residentstate.md)
 
 Page: [respawn_menu_actor](../Include/Common/respawn_menu_actor.md)
 
-- [respawn_menu_actor struct ControllerPakMenuActorView](../Include/Common/respawn_menu_actor.md#struct-controllerpakmenuactorview): No docblock yet.
 - [respawn_menu_actor struct ControllerPakMenuContext](../Include/Common/respawn_menu_actor.md#struct-controllerpakmenucontext): No docblock yet.
 - [respawn_menu_actor struct PlayerRespawnMenuActor](../Include/Common/respawn_menu_actor.md#struct-playerrespawnmenuactor): No docblock yet.
 - [respawn_menu_actor struct PlayerRespawnMenuContext](../Include/Common/respawn_menu_actor.md#struct-playerrespawnmenucontext): No docblock yet.
@@ -3358,8 +3332,6 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 - [menu_item_views struct MenuItemCallbackAndStateView](../Include/Menu/menu_item_views.md#struct-menuitemcallbackandstateview): Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
 - [menu_item_views struct Handlers](../Include/Menu/menu_item_views.md#struct-handlers): Partial view of a handler table whose two argument callback sits at offset 0xC.
 - [menu_item_views struct MenuResourceItemView](../Include/Menu/menu_item_views.md#struct-menuresourceitemview): Partial view of a menu item that carries a resource id, a handler table and an input state.
-- [menu_item_views struct MenuItemControllerView](../Include/Menu/menu_item_views.md#struct-menuitemcontrollerview): Partial view of a menu item whose controller value sits at offset 0x698.
-- [menu_item_views struct MenuItemOwnerLinkView](../Include/Menu/menu_item_views.md#struct-menuitemownerlinkview): Partial view of a menu item whose owner pointer sits at offset 0x1C.
 - [menu_item_views struct ListPakClearMenuItemList](../Include/Menu/menu_item_views.md#struct-listpakclearmenuitemlist): Head of the list of menu items the pak clear screen shows.
 - [menu_item_views struct MenuItemTargetView](../Include/Menu/menu_item_views.md#struct-menuitemtargetview): Partial view of a menu item with a kind halfword at offset 4 and a target pointer at 0x14.
 
@@ -3415,7 +3387,6 @@ Page: [options_types](../Include/Menu/options_types.md)
 Page: [pak_action_prompt](../Include/Menu/pak_action_prompt.md)
 
 - [pak_action_prompt struct PakActionPromptItemView](../Include/Menu/pak_action_prompt.md#struct-pakactionpromptitemview): Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.
-- [pak_action_prompt struct MenuPromptKindView](../Include/Menu/pak_action_prompt.md#struct-menupromptkindview): Partial view of a prompt menu whose target pointer sits at offset 0xC.
 
 ## Include/Menu/pak_directory_views.h
 
@@ -3475,7 +3446,6 @@ Page: [pak_prompt_lines](../Include/Menu/pak_prompt_lines.md)
 Page: [pak_records](../Include/Menu/pak_records.md)
 
 - [pak_records struct EntryPakCreateMenuFromParameters](../Include/Menu/pak_records.md#struct-entrypakcreatemenufromparameters): One 0x24 byte menu entry that leads with its type.
-- [pak_records struct TargetPakSelectPromptKindEight](../Include/Menu/pak_records.md#struct-targetpakselectpromptkindeight): Partial view of a prompt target whose flag word sits at offset 0x120.
 
 ## Include/Menu/paktext_layouts.h
 
@@ -4125,10 +4095,7 @@ Page: [options](../Source/options.md)
 
 Page: [pickup_layouts](../Include/pickup_layouts.md)
 
-- [pickup_layouts struct SpecialPickupRecipientView](../Include/pickup_layouts.md#struct-specialpickuprecipientview): Player fields a special pickup reads and changes.
 - [pickup_layouts struct SpecialPickupDefinition](../Include/pickup_layouts.md#struct-specialpickupdefinition): One row of the special pickup table.
-- [pickup_layouts struct SpecialPickupActorDefinitionView](../Include/pickup_layouts.md#struct-specialpickupactordefinitionview): Actor definition field used by special pickups.
-- [pickup_layouts struct SpecialPickupPlayerOptions](../Include/pickup_layouts.md#struct-specialpickupplayeroptions): Player option bytes used by special pickups.
 
 ## Include/stdarg.h
 

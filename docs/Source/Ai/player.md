@@ -152,7 +152,7 @@ Returns: 1 when shielded, otherwise 0.
 ### Playerai_CanLockTarget
 
 ```c
-s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target);
+s32 Playerai_CanLockTarget(Player *attacker, NavActor *target);
 ```
 
 Checks whether the attacker's current weapon can lock onto the target, by weapon, target kind, state and obstruction.
@@ -743,7 +743,7 @@ Parameters:
 ### Playerai_CreditDamageSource
 
 ```c
-void Playerai_CreditDamageSource(TransientDamagePlayerView *damagedPlayer, TransientPlayerDamagePacket *damagePacket);
+void Playerai_CreditDamageSource(Player *damagedPlayer, TransientPlayerDamagePacket *damagePacket);
 ```
 
 Finds the player credited with a damage packet through its source or projectile owner and updates the damaged player's records.
@@ -2051,7 +2051,7 @@ Parameters:
 ### Playerai_InitializeLivesAndRespawn
 
 ```c
-void Playerai_InitializeLivesAndRespawn(PlayerFragTagSelectionView *player);
+void Playerai_InitializeLivesAndRespawn(Player *player);
 ```
 
 Sets the player's lives from the profile progress or the stage preset and requests the starting respawn state.

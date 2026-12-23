@@ -1858,7 +1858,7 @@ void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera) {
     s32 viewMask;
     s32 shipModel;
     s32 showShip;
-    SharedCameraOwnerView *player;
+    Player *player;
     WorldSector *sector;
     WorldSector *sectors;
     ObjB *statics;
@@ -1891,7 +1891,7 @@ void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera) {
     scene = world;
     Geometry_BeginModelBatch();
     scene->drawableCount = 0;
-    if (player != NULL && (player->movementFlags & 0x100)) {
+    if (player != NULL && (player->sequenceFlags & 0x100)) {
         gMoveWd(g_displayListCursor++, G_MW_CLIP, G_MWO_CLIP_RNX, FRUSTRATIO_1);
         gMoveWd(g_displayListCursor++, G_MW_CLIP, G_MWO_CLIP_RNY, FRUSTRATIO_1);
         gMoveWd(g_displayListCursor++, G_MW_CLIP, G_MWO_CLIP_RPX, (u16)-FRUSTRATIO_1);

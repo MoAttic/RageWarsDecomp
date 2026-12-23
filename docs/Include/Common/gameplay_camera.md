@@ -92,18 +92,6 @@ Behavior:
 
 - Pair of directional lights, each with a color, a copy of that color and a direction vector in signed bytes.
 
-### struct SharedCameraOwnerView
-
-```c
-struct SharedCameraOwnerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a camera owning actor, exposing its camera handle, movement flags, bob speed and next actor link.
-
 ### struct GameplayCamera
 
 ```c
@@ -116,10 +104,10 @@ Behavior:
 
 - Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, fade, floor sampling, lights and effect pool state.
 
-### struct SharedCameraRenderView
+### struct CameraRenderState
 
 ```c
-struct SharedCameraRenderView
+struct CameraRenderState
 ```
 
 No docblock yet.
@@ -127,18 +115,6 @@ No docblock yet.
 Behavior:
 
 - Render view that embeds a gameplay camera after the render mode words and ends with the camera runtime mode.
-
-### struct CameraFloorSurfaceView
-
-```c
-struct CameraFloorSurfaceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a floor polygon that exposes the surface type the camera samples.
 
 ### struct Shared_CameraModeCallback
 

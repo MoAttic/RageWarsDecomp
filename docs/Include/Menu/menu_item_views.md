@@ -116,30 +116,6 @@ Behavior:
 
 - Lets menu code find the resource an item shows and call its handler with the input state.
 
-### struct MenuItemControllerView
-
-```c
-struct MenuItemControllerView
-```
-
-Partial view of a menu item whose controller value sits at offset 0x698.
-
-Behavior:
-
-- Lets menu code read which controller value an item belongs to.
-
-### struct MenuItemOwnerLinkView
-
-```c
-struct MenuItemOwnerLinkView
-```
-
-Partial view of a menu item whose owner pointer sits at offset 0x1C.
-
-Behavior:
-
-- Lets menu code reach the controller view that owns an item.
-
 ### struct ListPakClearMenuItemList
 
 ```c

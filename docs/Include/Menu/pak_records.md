@@ -20,18 +20,6 @@ Behavior:
 
 - Gives pak menu creation the type of each entry in a dialog.
 
-### struct TargetPakSelectPromptKindEight
-
-```c
-struct TargetPakSelectPromptKindEight
-```
-
-Partial view of a prompt target whose flag word sits at offset 0x120.
-
-Behavior:
-
-- Tells the prompt selection which flags the target carries.
-
 ## Functions
 
 None.

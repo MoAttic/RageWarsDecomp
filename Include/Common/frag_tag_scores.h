@@ -108,35 +108,6 @@ struct SubActor {
     u8 waitState;
 };
 
-struct PlayerProfileView;
-/**
- * @behavior Views a player profile, exposing the difficulty byte at offset 0x93.
- */
-struct PlayerProfileView {
-    char pad0[146];
-    u8 reservedByte;
-    u8 difficulty;
-};
-struct TransientDamagePlayerView;
-struct PlayerProfileView;
-/**
- * @behavior Views the player fields that damage handling reads, including actor kind, object id, flags, projectile owner, profile and computer control.
- */
-struct TransientDamagePlayerView {
-    u8 actorKind;
-    char pad1[227];
-    unsigned short objectId;
-    char pade6[26];
-    int flags;
-    char pad104[40];
-    struct TransientDamagePlayerView * projectileOwner;
-    char pad130[168];
-    struct TransientDamagePlayerView * player;
-    char pad1dc[1020];
-    struct PlayerProfileView * profile;
-    char pad5dc[3700];
-    int computerControlled;
-};
 
 struct Held;
 
@@ -285,8 +256,6 @@ struct Game {
 };
 
 
-struct FadeEmitterView;
-typedef struct FadeEmitterView FadeEmitterView;
 
 struct ActorNode;
 struct SubActor;
@@ -335,14 +304,6 @@ struct ControllerProfile;
 struct HudGlobals;
 typedef struct HudGlobals HudGlobals;
 
-struct FadeEmitterView;
-/**
- * @behavior Views a fade emitter record, exposing its world position at offset 0x128.
- */
-struct FadeEmitterView {
-    char pad0[0x128];
-    Triple position;
-};
 
 struct Body;
 struct Character;
@@ -365,7 +326,6 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct FadeEmitterView;
 
 struct Game;
 typedef struct Game Game;
@@ -384,12 +344,11 @@ struct MenuWeaponsUpdateWorldPlayers {
 };
 
 struct TransientPlayerDamagePacket;
-struct TransientDamagePlayerView;
 /**
  * @behavior Pairs the player that dealt a hit with the amount of damage it delivers.
  */
 struct TransientPlayerDamagePacket {
-    struct TransientDamagePlayerView *source;
+    struct Player *source;
     int amount;
 };
 
@@ -495,8 +454,6 @@ struct MenuWeaponsUpdateWorldPlayers;
 typedef struct MenuWeaponsUpdateWorldPlayers MenuWeaponsUpdateWorldPlayers;
 
 
-struct TransientDamagePlayerView;
-typedef struct TransientDamagePlayerView TransientDamagePlayerView;
 
 struct CPlayerPool_t;
 extern s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game);

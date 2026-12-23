@@ -15,7 +15,6 @@ struct AiController;
 
 struct Player1680;
 struct Player;
-struct TransientDamagePlayerView;
 struct TransientPlayerDamagePacket;
 extern void Playerai_NoopRoundEndViewAngles_de(void);
 

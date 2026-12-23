@@ -20,18 +20,6 @@ Behavior:
 
 - Partial view of a player record used during round transitions, exposing character, active flag, effect and state.
 
-### struct Shared_ModelView
-
-```c
-struct Shared_ModelView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Minimal model view holding an unused word and the model flags.
-
 ### struct Shared_SpecialObjectView
 
 ```c

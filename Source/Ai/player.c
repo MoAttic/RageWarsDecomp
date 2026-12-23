@@ -226,7 +226,7 @@ settings_loop:
                     ((struct Player *)roundPlayer)->actorState = (s32) ((struct Shared_PlayerSettingsView *)settingsBase)->state;
                     Player_ResetPlayerForRound(roundPlayer, playerSettingsRecord->character, 1);
                     roundPlayerModel = ((struct Player *)roundPlayer)->definition;
-                    ((struct Shared_ModelView *)roundPlayerModel)->flags = (s32) (((struct Shared_ModelView *)roundPlayerModel)->flags & ~4);
+                    ((struct ModelBlend *)roundPlayerModel)->flags = (s32) (((struct ModelBlend *)roundPlayerModel)->flags & ~4);
                     Actor_RequestActorState(&((struct Player *)roundPlayer)->actorParts[1], &((struct Player *)roundPlayer)->actorParts[1].behaviorFlags, 2);
                     Player_PlacePlayerAtSpawnPoint(roundPlayer, ((struct Shared_PlayerSettingsView *)settingsBase)->effect, 0, 0);
                     List_RemoveIntrusive(playersGlobal->controller, roundPlayer);
@@ -1029,12 +1029,12 @@ static inline s32 Weapons_TargetShielded(NavActor *target) {
  * @return 1 when the target can be locked, otherwise 0.
  * @behavior A target can be locked only when the weapon supports locking, the target kind and state allow it, and nothing blocks the line.
  */
-s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
+s32 Playerai_CanLockTarget(Player *attacker, NavActor *target) {
     s16 weapon;
     s8 mode;
     s32 canLock;
 
-    weapon = attacker->weaponId;
+    weapon = attacker->selectedAction;
     if (weapon == 18) {
         if (target->actor.flags & 0x300000) {
             if (!(target->actor.definition->flags & 0x20)) {
@@ -1045,7 +1045,7 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
                 return 0;
             }
             if (!Weapons_TargetShielded(target)) {
-                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->targetProbeState, target) == 0;
+                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
             }
             return 0;
         }
@@ -1058,7 +1058,7 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
                 return 0;
             }
             if (target->actor.active != 0) {
-                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->targetProbeState, target) == 0;
+                return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
             }
             return 0;
         }
@@ -1066,7 +1066,7 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
     switch (target->actor.definition->kind) {
     case 4:
         if (target->actor.active != 0) {
-            return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->targetProbeState, target) == 0;
+            return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->motionState, target) == 0;
         }
         return 0;
     case 0:
@@ -1083,7 +1083,6 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
     return 0;
 }
 
-struct TargetLockAttackerView;
 union NavActor;
 
 
@@ -2867,7 +2866,7 @@ void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *b
  */
 void Playerai_UpdateHazardDamage(Player *player) {
     Slot hit;
-    FadeEmitterView *view;
+    GameplayCamera *view;
     Held *owner;
     f32 alpha;
     s32 level;
@@ -2877,7 +2876,7 @@ void Playerai_UpdateHazardDamage(Player *player) {
         alpha = Graphu64_RandomFloat(7.5f);
         level = (u32) alpha;
         Gsky_StartFade(view, 0xFF, 0xFF, 0, 0, (u8) level, 3, 7);
-        Gsky_StartEmitter(&g_frontendScreenStatus, 0.0f, 204.79999f, 0.0f, 512.0f, 0, *(CVector3 *)&view->position);
+        Gsky_StartEmitter(&g_frontendScreenStatus, 0.0f, 204.79999f, 0.0f, 512.0f, 0, view->position);
     }
     player->actorParts[0].holdTime -= g_frameElapsedTime;
     if (player->actorParts[0].holdTime <= 0.0f || player->health == 0) {
@@ -3537,42 +3536,42 @@ void Playerai_DrawAimMarker(Player16C0 *player) {
  * @param damagePacket Damage packet with the source.
  * @behavior The player who caused a hit is found even through a projectile, and the damaged player remembers who hurt it.
  */
-void Playerai_CreditDamageSource(TransientDamagePlayerView *damagedPlayer, TransientPlayerDamagePacket *damagePacket) {
+void Playerai_CreditDamageSource(Player *damagedPlayer, TransientPlayerDamagePacket *damagePacket) {
     f32 damageScale;
     f32 scaledDamage;
     u8 sourceKind;
     u8 difficulty;
-    TransientDamagePlayerView *damageSource;
-    TransientDamagePlayerView *projectileOwner;
-    TransientDamagePlayerView *creditedPlayer;
+    Player *damageSource;
+    Player *projectileOwner;
+    Player *creditedPlayer;
 
     damageSource = damagePacket->source;
     creditedPlayer = 0;
     if (damageSource != 0) {
-        sourceKind = damageSource->actorKind;
+        sourceKind = damageSource->kind;
         if (sourceKind != 1) {
             if (sourceKind == 2) {
                 projectileOwner = damageSource->projectileOwner;
-                if ((projectileOwner != 0) && (projectileOwner->actorKind == 1)) {
-                    if (projectileOwner->flags & 0x300000) {
+                if ((projectileOwner != 0) && (projectileOwner->kind == 1)) {
+                    if (projectileOwner->weaponFlags & 0x300000) {
                         creditedPlayer = projectileOwner;
                         if (creditedPlayer == damagedPlayer) {
                             damagePacket->amount =
                                 (s32) ((f32) damagePacket->amount * g_playerDamageFixedPointScale * g_playerDamageBaseScale * g_playerDamageDifficultyScale);
                         }
                     } else if (projectileOwner->objectId == 1036) {
-                        creditedPlayer = projectileOwner->player;
+                        creditedPlayer = projectileOwner->linkedPlayer;
                     }
                 }
             }
-        } else if (damageSource->flags & 0x300000) {
-            creditedPlayer = damageSource->player;
+        } else if (damageSource->weaponFlags & 0x300000) {
+            creditedPlayer = damageSource->linkedPlayer;
         }
     } else {
         creditedPlayer = damagedPlayer;
     }
     if (creditedPlayer != 0) {
-        if (creditedPlayer->computerControlled != 0) {
+        if (creditedPlayer->computer != 0) {
             difficulty = creditedPlayer->profile->difficulty;
             switch (difficulty) { /* irregular */
             case 2:
@@ -3595,8 +3594,8 @@ void Playerai_CreditDamageSource(TransientDamagePlayerView *damagedPlayer, Trans
         { CGameStatus *state = (&g_gameSettings.counters);
         if ((state->teams != 0)
                 && (g_gameSettings.multiplayerRuleBytes[0] == 0)
-                && ((creditedPlayer->computerControlled == 0) || (damagedPlayer->computerControlled == 0))
-                && (damagedPlayer->profile->reservedByte == creditedPlayer->profile->reservedByte)) {
+                && ((creditedPlayer->computer == 0) || (damagedPlayer->computer == 0))
+                && (damagedPlayer->profile->team == creditedPlayer->profile->team)) {
             damagePacket->amount = 0;
         }}
     }
@@ -5340,22 +5339,22 @@ void Playerai_UpdateCountdown(void *player) {
  * @param player Player whose lives are set.
  * @behavior The player starts a match with the lives its profile or stage preset gives and asks for the first respawn.
  */
-void Playerai_InitializeLivesAndRespawn(PlayerFragTagSelectionView *player) {
+void Playerai_InitializeLivesAndRespawn(Player *player) {
     short state;
 
     if (g_gameSettings.local != 0) {
-        if (g_gameSettings.controllerMode == 1 && player->isBot == 0) {
-            player->lives = (unsigned char)Player_GetLevelProgress(&g_localPlayerProfiles[player->character], player->info->character) / 2 + 1;
+        if (g_gameSettings.controllerMode == 1 && player->computer == 0) {
+            player->countdown = (unsigned char)Player_GetLevelProgress(&g_localPlayerProfiles[player->slot], player->profile->character) / 2 + 1;
         }
-        if (g_gameSettings.controllerMode == 4 && player->isBot == 0 && g_currentStagePreset != 0) {
-            player->lives = g_currentStagePreset->laps;
+        if (g_gameSettings.controllerMode == 4 && player->computer == 0 && g_currentStagePreset != 0) {
+            player->countdown = g_currentStagePreset->laps;
         }
         state = 1;
     } else {
         state = 3;
     }
-    player->state = state;
-    player->timer = 0;
+    player->respawnHealth = state;
+    player->overkill = 0;
 }
 
 /**

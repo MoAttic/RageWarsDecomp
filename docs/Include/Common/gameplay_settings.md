@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](gameplay_round_rules.md) | [Up](../../Home.md) | [Next](gameplay_sound_table.md)
+[Prev](gameplay_reactions.md) | [Up](../../Home.md) | [Next](gameplay_sound_table.md)
 
 # gameplay_settings
 

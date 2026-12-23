@@ -11,13 +11,4 @@ struct EntryPakCreateMenuFromParameters {
     char pad[0x22];
 };
 
-/**
- * Partial view of a prompt target whose flag word sits at offset 0x120.
- * @behavior Tells the prompt selection which flags the target carries.
- */
-struct TargetPakSelectPromptKindEight {
-    char pad[0x120];
-    s32 flags;
-};
-
 #endif

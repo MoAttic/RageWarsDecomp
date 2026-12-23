@@ -633,10 +633,7 @@ int Tsmos_GetMenuModelFlag(void);
 f32 Gu_Sqrtf(f32);
 void Menu_UpdateDialogList(struct MessageList *list);
 
-typedef struct SharedCameraOwnerView CameraOwnerView;
-typedef struct CameraRuntimeMode CameraRuntimeModeView;
 typedef struct Lights CameraFrameLights;
-typedef struct CameraFloorSurfaceView CameraFloorPolygonView;
 
 /**
  * Updates the camera's view and projection matrices, applies the mode callback, head bob, zoom and light setup, and updates the frustum and sky effects.
@@ -645,7 +642,7 @@ typedef struct CameraFloorSurfaceView CameraFloorPolygonView;
  */
 void Camera_UpdateViewProjectionAndEffects(GameplayCamera *camera) {
     f32 ground_x;
-    CameraFloorPolygonView *floorPolygon;
+    Node75 *floorPolygon;
     f32 referenceViewMatrix[16];
     f32 composedViewMatrix[16];
     f32 halfTurnMatrix[16];
@@ -692,11 +689,11 @@ void Camera_UpdateViewProjectionAndEffects(GameplayCamera *camera) {
     u16 clampedKickStep;
 
     CameraFrameLights *frameLights;
-    CameraOwnerView *cameraOwner;
-    CameraOwnerView *actorCursor;
-    CameraRuntimeModeView *state;
+    Player *cameraOwner;
+    Player *actorCursor;
+    CameraRuntimeMode *state;
 
-    for (actorCursor = g_transientPlayerList.actorList; actorCursor != 0; actorCursor = actorCursor->nextActor) {
+    for (actorCursor = g_transientPlayerList.actorList; actorCursor != 0; actorCursor = actorCursor->next) {
         if (actorCursor->camera == camera) {
             cameraOwner = actorCursor;
             goto owner_found;
@@ -734,7 +731,7 @@ owner_found:
     Graphu64_InvertAffineMatrix(inverseRotatedView, composedViewMatrix);
     Graphu64_MultiplyAffineMatrices(worldToViewMatrix, inverseRotatedView, referenceViewMatrix);
     CopyMatrix(camera->worldToView, worldToViewMatrix);
-    if ((cameraOwner != 0) && (cameraOwner->movementFlags & 0x40) && (camera->bobSuppressed == 0) && (Cinema_IsSequenceInWindow() == 0)) {
+    if ((cameraOwner != 0) && (cameraOwner->sequenceFlags & 0x40) && (camera->bobSuppressed == 0) && (Cinema_IsSequenceInWindow() == 0)) {
         f32 inverseBobRateBlend;
         horizontalStretch = (((camera->bobAmplitudeX * 0.5f * (Gu_Sinf(camera->bobPhaseX) + 1.0f)) + 0.8f) > 1.0f) ? 1.0f : ((camera->bobAmplitudeX * 0.5f * (Gu_Sinf(camera->bobPhaseX) + 1.0f)) + 0.8f);
         camera->stretchX = horizontalStretch;
@@ -742,7 +739,7 @@ owner_found:
         camera->stretchY = verticalStretch;
         camera->bobPhaseX = (f32) (camera->bobPhaseX + (g_frameElapsedTime * camera->bobRateX));
         camera->bobPhaseY = (f32) (camera->bobPhaseY + (g_frameElapsedTime * camera->bobRateY));
-        bobRateBlend = cameraOwner->bobSpeed * 2.5f;
+        bobRateBlend = cameraOwner->cameraBobSpeed * 2.5f;
         bobBlendLimit = 0.0f;
         if ((bobRateBlend < 0.0f) || (bobBlendLimit = 1.0f, (bobRateBlend > 1.0f))) {
             bobRateBlend = bobBlendLimit;
@@ -790,9 +787,9 @@ owner_found:
     }
     if ((Cinema_IsSequenceInWindow() != 0) && (camera != &g_fallbackScreenMessageEmitter)) {
         aspect = camera->viewWidth / camera->viewHeight;
-    } else if (((SharedCameraRenderView *)&g_playerWeaponClassMode)->renderMode == 2) {
+    } else if (((CameraRenderState *)&g_playerWeaponClassMode)->renderMode == 2) {
         aspect = 0.6666667f;
-        if (((SharedCameraRenderView *)&g_playerWeaponClassMode)->sequenceViewReady == 0) {
+        if (((CameraRenderState *)&g_playerWeaponClassMode)->sequenceViewReady == 0) {
             aspect = 2.666666f;
         }
     } else {
@@ -828,7 +825,7 @@ owner_found:
     Graphu64_ClampMatrixToFixedRange((f32 *) viewProjectionMatrix);
     GraphU64_PackFixedMatrix((f32 *) viewProjectionMatrix, camera->projection[g_lightingBufferIndex]);
     CopyMatrix(matrix, worldToViewMatrix);
-    state = &((SharedCameraRenderView *)&g_playerWeaponClassMode)->state;
+    state = &((CameraRenderState *)&g_playerWeaponClassMode)->state;
     if (state->mode == 4) {
         PitchMatrix(matrix, camera->elapsed * 0.010908309f);
         YawMatrix(matrix, camera->elapsed * 0.008726647f);
@@ -883,7 +880,7 @@ owner_found:
     Camera_UpdateFrustumBounds(camera);
     MatrixFromQuaternion(&camera->billboardQuaternion, camera->faceScreen);
     BuildYawMatrix(camera->faceScreenUpright, camera->cachedYaw);
-    if (((SharedCameraRenderView *)&g_playerWeaponClassMode)->alternateViewEnabled != 0) {
+    if (((CameraRenderState *)&g_playerWeaponClassMode)->alternateViewEnabled != 0) {
         guPerspectiveF(right, &camera->hudPerspNorm, 47.5f, (f32) ((s32) g_hudReferenceViewportWidth / g_hudReferenceViewportHeight), 16.0f, 7168.0f, 1.0f);
         Graphu64_IdentityMatrix(worldToViewMatrix);
         Graphu64_MultiplyMatrices(composedViewMatrix, worldToViewMatrix, (f32 *) right);
@@ -993,7 +990,7 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
     gSPLookAtX((*gfx)++, &view->lights[frame].light0R);
     gSPLookAtY((*gfx)++, &view->lights[frame].light1R);
     Geometry_SetViewEffect(view->monochrome);
-    if (view != &((SharedCameraRenderView *)&g_playerWeaponClassMode)->view) {
+    if (view != &((CameraRenderState *)&g_playerWeaponClassMode)->view) {
         Textload_SetTextureEffect(view->monochrome);
     }
     Geometry_SelectEffectModes();
@@ -1003,7 +1000,7 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
     if (Tsmos_IsFrontendActive() != 0) {
         flag = GetMenuScreenOwner() != 2;
     }
-    if (view != &((SharedCameraRenderView *)&g_playerWeaponClassMode)->view || ((SharedCameraRenderView *)&g_playerWeaponClassMode)->renderMode == 0 || flag != 0) {
+    if (view != &((CameraRenderState *)&g_playerWeaponClassMode)->view || ((CameraRenderState *)&g_playerWeaponClassMode)->renderMode == 0 || flag != 0) {
         Geometry_SetModePreset(20);
         gDPPipeSync(g_displayListCursor++);
         SetN64_ClearDepthRect(&g_gameSession, ulx, lrx, uly, lry, view->monochrome);
@@ -1038,7 +1035,7 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
             gDPSetFillColor(g_displayListCursor++, (GPACK_RGBA5551(red, green, blue, 1) << 16) |
                                               GPACK_RGBA5551(red, green, blue, 1));
         }
-        if (view != &((SharedCameraRenderView *)&g_playerWeaponClassMode)->view || ((SharedCameraRenderView *)&g_playerWeaponClassMode)->state.mode == 3) {
+        if (view != &((CameraRenderState *)&g_playerWeaponClassMode)->view || ((CameraRenderState *)&g_playerWeaponClassMode)->state.mode == 3) {
             gDPFillRectangle(g_displayListCursor++, ulx, uly, lrx, lry);
         }
     }
@@ -1046,7 +1043,7 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
     Geometry_SetColorDither(0);
     gDPSetAlphaDither(g_displayListCursor++, G_AD_NOTPATTERN);
     gDPSetCycleType(g_displayListCursor++, G_CYC_2CYCLE);
-    if (view != &((SharedCameraRenderView *)&g_playerWeaponClassMode)->view) {
+    if (view != &((CameraRenderState *)&g_playerWeaponClassMode)->view) {
         Defs_SetupPointLights(view);
     }
     gDPPipeSync(g_displayListCursor++);

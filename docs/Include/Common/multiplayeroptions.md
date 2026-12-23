@@ -32,18 +32,6 @@ Behavior:
 
 - Player body view read while wading, exposing the position, surface pointer, stroke and flags.
 
-### struct TargetLockAttackerView
-
-```c
-struct TargetLockAttackerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Attacker view used for target locking, exposing the target probe state and the id of the attacker's weapon.
-
 ### struct BodyPlayerUpdateFloatingState
 
 ```c

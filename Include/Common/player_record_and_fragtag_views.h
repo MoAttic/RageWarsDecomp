@@ -1,6 +1,5 @@
 #ifndef COMMON_PLAYER_RECORD_AND_FRAGTAG_VIEWS_H
 #define COMMON_PLAYER_RECORD_AND_FRAGTAG_VIEWS_H
-struct PlayerFragTagSelectionView;
 struct ScreenRectangle;
 #ifndef PLAYERAI_RECORD_AND_HUD_DECLARATIONS_H
 #define PLAYERAI_RECORD_AND_HUD_DECLARATIONS_H
@@ -55,35 +54,12 @@ extern float g_playerModelBlendRate;
 
 
 
-struct PlayerFragTagSelectionView;
-typedef struct PlayerFragTagSelectionView PlayerFragTagSelectionView;
-
-
-struct PlayerFragTagSelectionView;
-/**
- * @behavior Overlays a player record to expose its character, AI profile, state, lives, timer and bot flag during frag tag selection.
- */
-struct PlayerFragTagSelectionView {
-    char pad0[0x5D4];
-    int character;
-    struct AiProfile *info;
-    char pad5DC[0x5EA - 0x5DC];
-    short state;
-    char pad5EC[0x133C - 0x5EC];
-    int lives;
-    char pad1340[0x13C8 - 0x1340];
-    int timer;
-    char pad13CC[0x1450 - 0x13CC];
-    int isBot;
-};
-
-
 struct Player;
 extern void Playerai_UpdateHeldWeaponModel(struct Player *actor);
 
 
 
-extern void Playerai_InitializeLivesAndRespawn(struct PlayerFragTagSelectionView *player);
+extern void Playerai_InitializeLivesAndRespawn(struct Player *player);
 
 
 

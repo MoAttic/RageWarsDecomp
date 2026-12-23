@@ -32,14 +32,6 @@ struct EffectAmount
 
 No docblock yet.
 
-### struct PickupPowerupPayloadView
-
-```c
-struct PickupPowerupPayloadView
-```
-
-No docblock yet.
-
 ## Functions
 
 ### find_handler
@@ -111,7 +103,7 @@ Returns: 1 when the pickup was taken, otherwise 0.
 ### Pickup_ApplySpecialPickup
 
 ```c
-s32 Pickup_ApplySpecialPickup(SpecialPickupRecipientView *recipient, SpecialPickupDefinition *pickup);
+s32 Pickup_ApplySpecialPickup(Player *recipient, SpecialPickupDefinition *pickup);
 ```
 
 Special pickup handler. The pickup id selects the effect: match-mode switches (0xBD6, 0xBD7), a random reaction (0xBD8), level progress (0x1389, 0x138A) and health or ammunition bonuses (0x1398..0x13C1). A handled pickup then flashes the view, posts the row text, plays its sound and raises its event.
@@ -366,6 +358,14 @@ Apply a scripted effect command and its optional sound callbacks.
 Behavior:
 
 - The scripted powerup of the pickup id starts a timer or an item menu entry on the player, then the feedback plays.
+
+Parameters:
+
+- `player`: Player that collects the powerup.
+- `pickup`: Powerup entry with the pickup id.
+- `effectActor`: Effect actor whose definition holds the amount.
+
+Returns: 1 when the powerup is applied.
 
 ### Pickup_ApplyAmmoBundle
 

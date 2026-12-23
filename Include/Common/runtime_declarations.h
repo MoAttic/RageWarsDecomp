@@ -4322,8 +4322,6 @@ struct ProfileModeSelectionPlayer;
 struct OwnerPakBeginProfileLoad;
 typedef struct OwnerPakBeginProfileLoad OwnerPakBeginProfileLoad;
 struct OwnerCMenuProfileUpdateProfileModeLabel;
-struct PlayerProfileView;
-typedef struct PlayerProfileView PlayerProfileView;
 struct AudioScene;
 typedef struct AudioScene AudioScene;
 struct ScoreTable;

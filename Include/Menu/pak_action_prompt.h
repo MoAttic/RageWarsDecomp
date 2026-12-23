@@ -32,14 +32,4 @@ extern unsigned char g_controllerPakPreviewNameLastCharacter;
 
 
 
-struct MenuPromptKindView;
-/**
- * Partial view of a prompt menu whose target pointer sits at offset 0xC.
- * @behavior Lets the prompt reach the target that carries the prompt kind flags.
- */
-struct MenuPromptKindView {
-    char pad[0xC];
-    struct TargetPakSelectPromptKindEight *target;
-};
-
 #endif

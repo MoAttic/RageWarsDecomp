@@ -135,22 +135,6 @@ struct Lights {
 };
 
 
-typedef struct SharedCameraOwnerView SharedCameraOwnerView;
-/**
- * @behavior Partial view of a camera owning actor, exposing its camera handle, movement flags, bob speed and next actor link.
- */
-struct SharedCameraOwnerView {
-    char pad0[0x5DC];
-    s32 camera; /* 0x5DC */
-    char pad5E0[0x84];
-    s32 movementFlags; /* 0x664 */
-    char pad668[0x60];
-    f32 bobSpeed; /* 0x6C8 */
-    char pad6CC[0x1014];
-    void * nextActor; /* 0x16E0 */
-};
-
-
 /**
  * @behavior Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, fade, floor sampling, lights and effect pool state.
  */
@@ -176,7 +160,7 @@ struct GameplayCamera {
     f32 floorSampleZ; /* 0x40 */
     f32 floorHeightOffset; /* 0x44 */
     Shared_Quad floorSampleData;
-    struct CameraFloorSurfaceView *floorPoly; /* 0x58 */
+    struct Node75 *floorPoly; /* 0x58 */
     f32 zoomBlend; /* 0x5C */
     f32 zoomFov; /* 0x60 */
     s32 floorSurface; /* 0x64 */
@@ -273,11 +257,11 @@ struct GameplayCamera {
 
 
 
-typedef struct SharedCameraRenderView SharedCameraRenderView;
+typedef struct CameraRenderState CameraRenderState;
 /**
  * @behavior Render view that embeds a gameplay camera after the render mode words and ends with the camera runtime mode.
  */
-struct SharedCameraRenderView {
+struct CameraRenderState {
     s32 renderMode; /* 0x0 */
     s32 reservedWord; /* 0x4 */
     s32 alternateViewEnabled; /* 0x8 */
@@ -290,16 +274,6 @@ struct SharedCameraRenderView {
 };
 /* The camera render view the player weapon class code embeds its gameplay camera in. */
 
-
-
-typedef struct CameraFloorSurfaceView CameraFloorSurfaceView;
-/**
- * @behavior Partial view of a floor polygon that exposes the surface type the camera samples.
- */
-struct CameraFloorSurfaceView {
-    char pad0[0x1C];
-    s32 surfaceType; /* 0x1C */
-};
 
 
 typedef struct Shared_CameraModeCallback Shared_CameraModeCallback;

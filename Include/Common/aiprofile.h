@@ -62,7 +62,7 @@ typedef struct AiProfile {
     char name[9]; /* +0x84: source-effect owner display name (unsure: one lane read 10 bytes, which overlaps roundFlags) */
     u8 roundFlags[2]; /* 0x8D: cleared on round reset; [1] is also the round-ended flag */
     u8 bonus; /* 0x8F: Geometry_DrawCharacterEffectParts, Player_UpdateRunEndPlayer */
-    s8 state90; /* 0x90 */
+    union { s8 state90; u8 assigned; }; /* 0x90: frag tag assigned flag */
     u8 sessionApplied; /* 0x91: profile unlocks applied this session; also the level-load navigation reset flag */
     u8 team; /* 0x92: Target_UpdateTargetSelection (team play) */
     u8 difficulty; /* 0x93 */
@@ -112,11 +112,14 @@ struct Player {
     s16 anim; /* +0x108 */
     u8 reservedBytes10A[0x4];
     s8 animationDone; /* 0x10E */
-    u8 pad10F[0x61];
-    union {
-        u8 motion[368]; /* +0x170: controller state; actorParts[0] owns its fields */
-        struct { s32 motionState; s32 actorHealth; }; /* +0x174: remaining health, 8 fractional bits */
-    };
+    u8 reservedBytes10F[0x1D];
+    struct Player *projectileOwner; /* 0x12C: the player that fired a projectile actor */
+    u8 reservedBytes130[0x40];
+    s32 motionState; /* +0x170: controller state; actorParts[0] owns its fields; its first byte is the target probe state */
+    s32 actorHealth; /* +0x174: remaining health, 8 fractional bits */
+    u8 reservedBytes178[0x60];
+    struct Player *linkedPlayer; /* +0x1D8: the player a damage source actor links to */
+    u8 reservedBytes1DC[0x104];
     u8 pad2E0[8];
     struct ObjectSceneChangeInstanceModel weaponModel; /* 0x2E8 */
     u8 reservedBytes3CE[0x8A];
@@ -155,7 +158,7 @@ struct Player {
     s16 respawnHealth; /* +0x5EA: sequence-actor state */
     s32 model; /* 0x5EC: Player_UpdateRunEndPlayer passes it to Player_PlacePlayerAtSpawnPoint */
     s32 reservedWord5F0; /* +0x5F0: cleared on pool initialization */
-    s16 ammo[7]; /* 0x5F4 */
+    union { s16 ammo[7]; u16 bonusCount[7]; }; /* 0x5F4: ammo per weapon; pickups add to the first three as unsigned bonus counts */
     union { s8 actions[22][2]; Shared_Slot weaponSlots[22]; }; /* +0x602 */
     s16 selectedAction; /* 0x62E */
     s16 queuedAction; /* 0x630 */
@@ -183,7 +186,7 @@ struct Player {
     f32 rangeTimer; /* 0x678: Player_UpdatePlayerEffectLights */
     struct CDLight_t *rangeNodes[3]; /* 0x67C: created by Gdynlight_AllocateLightNode */
     u8 tuning[16]; /* 0x688 */
-    union { void *weaponAnimation; struct Controller * controller698; char * emitter; char * title; }; /* 0x698 */
+    union { void *weaponAnimation; struct Controller * controller698; char * emitter; char * title; s32 menuValue; }; /* 0x698 */
     f32 steer; /* 0x69C */
     f32 pitch; /* 0x6A0 */
     f32 strafe; /* 0x6A4 */
@@ -195,7 +198,7 @@ struct Player {
     u8 reservedBytes6BC[0x4];
     f32 stick; /* 0x6C0 */
     f32 lateralSpeed; /* +0x6C4: leap direction and landing damping */
-    f32 landing; /* 0x6C8 */
+    union { f32 landing; f32 cameraBobSpeed; }; /* 0x6C8 */
     union { s32 landingLateral; f32 lastVelY; }; /* 0x6CC */
     s32 active; /* 0x6D0 */
     union { s32 activeElapsed; f32 forwardBoostSpeed; };
@@ -303,7 +306,7 @@ struct Player {
     s32 reservedWord11CC; /* +0x11CC: cleared on pool initialization */
     u8 pad11D0[8];
     f32 cooldown; /* 0x11D8 */
-    f32 impulse; /* +0x11DC: accumulated impulse */
+    union { f32 impulse; f32 bonusDuration; }; /* +0x11DC: accumulated impulse; a pickup reaction lengthens it */
     f32 timeScale; /* +0x11E0 */
     f32 pending; /* 0x11E4 */
     s32 reservedWord11E8; /* +0x11E8: cleared on pool initialization */
@@ -355,7 +358,7 @@ struct Player {
     union { s32 toggle; s32 toggleState; }; /* 0x13D4 */
     union { void *reactionOwner; struct Held * held; }; /* 0x13D8 */
     u8 pad13DC[4];
-    struct Player *effectSource; /* +0x13E0: Player_StartSourceEffect */
+    union { struct Player *effectSource; s32 pickupExpiryKind; }; /* +0x13E0: Player_StartSourceEffect; a special pickup clears the expiry kind */
     s32 attachedSpecialEffectCount; /* +0x13E4: limited type 298/306 contact attachment */
     union { s32 scoreResetFlag; s32 messageIndex13E8; }; /* 0x13E8 */
     u8 effectPayload[100]; /* +0x13EC: formatted source-effect message */
@@ -471,7 +474,10 @@ struct ModelBlend;
  */
 struct ModelBlend {
     s32 kind; /* 0x00 */
-    char pad4[0x24];
+    s32 flags; /* 0x04 */
+    u8 reservedBytes8[0x10];
+    s32 modelId; /* +0x18: frag tag health base */
+    u8 reservedBytes1C[0xC];
     s16 modelIndex; /* +0x28: kind-3 actor definition selects a model */
     u8 pad2A[2];
     f32 blend; /* 0x2C: model-specific player interpolation target */

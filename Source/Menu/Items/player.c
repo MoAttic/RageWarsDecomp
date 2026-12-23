@@ -315,12 +315,12 @@ void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *obj
  * @return one.
  * @behavior Finds the player index, clears the timer flag, and opens the dialog for that player.
  */
-s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder) {
-    struct MenuItemControllerView *owner = holder->owner;
+s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder) {
+    struct Player *owner = holder->player;
 
     Player_GetPlayerIndex(&g_playerViewRenderContext, owner);
     Timer_ClearTimerFlag();
-    Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_playerMenuDialogRomResource, owner, owner->value, 0);
+    Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_playerMenuDialogRomResource, owner, owner->menuValue, 0);
     return 1;
 }
 
@@ -617,11 +617,11 @@ void Player_MenuFlagsNoOp(void) {
  * @param record prompt record that points at the item.
  * @behavior Makes the item selectable while frag tag is on and not selectable while it is off.
  */
-void Player_SetFragTagItemFlag(struct MenuPromptKindView *record) {
+void Player_SetFragTagItemFlag(struct MenuBuildState *record) {
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
-        record->target->flags |= 0x01000000;
+        record->entries[7].flags |= 0x01000000;
     } else {
-        record->target->flags &= ~0x01000000;
+        record->entries[7].flags &= ~0x01000000;
     }
 }
 
@@ -632,14 +632,14 @@ void Player_SetFragTagItemFlag(struct MenuPromptKindView *record) {
  */
 void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object) {
  if(object->parent) object->parent->playerStateDirty=1;
- object->actor->flags1c0 |= 0x01800000;
- object->actor->flags1c0 &= 0xFEFFFFFF;
- object->actor->flags58 |= 0x01800000;
- object->actor->flags210 &= 0xFE7FFFFF;
- object->actor->flags238 &= 0xFE7FFFFF;
- object->actor->flags260 &= 0xFE7FFFFF;
- if(g_gameSettings.counters.m_bFragTagOn) {object->actor->flags120 |= 0x01000000; return;}
- object->actor->flags120 &= 0xFEFFFFFF;
+ object->actor[11].flags |= 0x01800000;
+ object->actor[11].flags &= 0xFEFFFFFF;
+ object->actor[2].flags |= 0x01800000;
+ object->actor[13].flags &= 0xFE7FFFFF;
+ object->actor[14].flags &= 0xFE7FFFFF;
+ object->actor[15].flags &= 0xFE7FFFFF;
+ if(g_gameSettings.counters.m_bFragTagOn) {object->actor[7].flags |= 0x01000000; return;}
+ object->actor[7].flags &= 0xFEFFFFFF;
 }
 
 /* Updates display flags and activates the selected resource. */
@@ -655,32 +655,32 @@ void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object) {
 void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;
-    ControllerPakMenuActorView *pakUnavailableWidgets;
-    ControllerPakMenuActorView *pakAvailableWidgets;
-    ControllerPakMenuActorView *profileWidgets;
-    ControllerPakMenuActorView *transferWidgets;
-    ControllerPakMenuActorView *secondaryWidgets;
-    ControllerPakMenuActorView *headerWidgets;
-    ControllerPakMenuActorView *statusWidgets;
+    MenuBuildEntry *pakUnavailableWidgets;
+    MenuBuildEntry *pakAvailableWidgets;
+    MenuBuildEntry *profileWidgets;
+    MenuBuildEntry *transferWidgets;
+    MenuBuildEntry *secondaryWidgets;
+    MenuBuildEntry *headerWidgets;
+    MenuBuildEntry *statusWidgets;
     profileWidgets = menuContext->actor;
-    profileWidgets->flags238 = (s32) (profileWidgets->flags238 | 0x01800000);
+    profileWidgets[14].flags = (s32) (profileWidgets[14].flags | 0x01800000);
     transferWidgets = menuContext->actor;
-    transferWidgets->flags260 = (s32) (transferWidgets->flags260 | 0x01800000);
+    transferWidgets[15].flags = (s32) (transferWidgets[15].flags | 0x01800000);
     secondaryWidgets = menuContext->actor;
-    secondaryWidgets->flags1c0 = (s32) (secondaryWidgets->flags1c0 & 0xFE7FFFFF);
+    secondaryWidgets[11].flags = (s32) (secondaryWidgets[11].flags & 0xFE7FFFFF);
     headerWidgets = menuContext->actor;
-    headerWidgets->flags58 = (s32) (headerWidgets->flags58 & 0xFE7FFFFF);
+    headerWidgets[2].flags = (s32) (headerWidgets[2].flags & 0xFE7FFFFF);
     statusWidgets = menuContext->actor;
-    statusWidgets->flags210 = (s32) (statusWidgets->flags210 & 0xFE7FFFFF);
+    statusWidgets[13].flags = (s32) (statusWidgets[13].flags & 0xFE7FFFFF);
     g_pakUseScannedChannel = 0;
     g_pakPlayerMessagePending = 0;
     controllerIndex = 0;
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
         pakAvailableWidgets = menuContext->actor;
-        pakAvailableWidgets->flags120 = (s32) (pakAvailableWidgets->flags120 | 0x01000000);
+        pakAvailableWidgets[7].flags = (s32) (pakAvailableWidgets[7].flags | 0x01000000);
     } else {
         pakUnavailableWidgets = menuContext->actor;
-        pakUnavailableWidgets->flags120 = (s32) (pakUnavailableWidgets->flags120 & 0xFEFFFFFF);
+        pakUnavailableWidgets[7].flags = (s32) (pakUnavailableWidgets[7].flags & 0xFEFFFFFF);
     }
     playerId = menuContext->playerAddress;
     if (playerId != 0) {
@@ -699,13 +699,13 @@ void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext
 void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;
-    ControllerPakMenuActorView *pakUnavailableWidgets;
-    ControllerPakMenuActorView *pakAvailableWidgets;
-    ControllerPakMenuActorView *profileWidgets;
-    ControllerPakMenuActorView *transferWidgets;
-    ControllerPakMenuActorView *secondaryWidgets;
-    ControllerPakMenuActorView *headerWidgets;
-    ControllerPakMenuActorView *statusWidgets;
+    MenuBuildEntry *pakUnavailableWidgets;
+    MenuBuildEntry *pakAvailableWidgets;
+    MenuBuildEntry *profileWidgets;
+    MenuBuildEntry *transferWidgets;
+    MenuBuildEntry *secondaryWidgets;
+    MenuBuildEntry *headerWidgets;
+    MenuBuildEntry *statusWidgets;
 
     playerId = menuContext->playerAddress;
     g_pakPlayerMessagePending = 0;
@@ -715,22 +715,22 @@ void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext) {
     }
     Control_EnableControllerPak(controllerIndex);
     profileWidgets = menuContext->actor;
-    profileWidgets->flags238 = (s32) (profileWidgets->flags238 | 0x01800000);
+    profileWidgets[14].flags = (s32) (profileWidgets[14].flags | 0x01800000);
     transferWidgets = menuContext->actor;
-    transferWidgets->flags260 = (s32) (transferWidgets->flags260 | 0x01800000);
+    transferWidgets[15].flags = (s32) (transferWidgets[15].flags | 0x01800000);
     secondaryWidgets = menuContext->actor;
-    secondaryWidgets->flags1c0 = (s32) (secondaryWidgets->flags1c0 & 0xFE7FFFFF);
+    secondaryWidgets[11].flags = (s32) (secondaryWidgets[11].flags & 0xFE7FFFFF);
     headerWidgets = menuContext->actor;
-    headerWidgets->flags58 = (s32) (headerWidgets->flags58 & 0xFE7FFFFF);
+    headerWidgets[2].flags = (s32) (headerWidgets[2].flags & 0xFE7FFFFF);
     statusWidgets = menuContext->actor;
-    statusWidgets->flags210 = (s32) (statusWidgets->flags210 & 0xFE7FFFFF);
+    statusWidgets[13].flags = (s32) (statusWidgets[13].flags & 0xFE7FFFFF);
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
         pakAvailableWidgets = menuContext->actor;
-        pakAvailableWidgets->flags120 = (s32) (pakAvailableWidgets->flags120 | 0x01000000);
+        pakAvailableWidgets[7].flags = (s32) (pakAvailableWidgets[7].flags | 0x01000000);
         return;
     }
     pakUnavailableWidgets = menuContext->actor;
-    pakUnavailableWidgets->flags120 = (s32) (pakUnavailableWidgets->flags120 & 0xFEFFFFFF);
+    pakUnavailableWidgets[7].flags = (s32) (pakUnavailableWidgets[7].flags & 0xFEFFFFFF);
 }
 
 #if defined(VERSION_US)

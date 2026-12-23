@@ -20,18 +20,6 @@ Behavior:
 
 - Lets the prompt place and label an item.
 
-### struct MenuPromptKindView
-
-```c
-struct MenuPromptKindView
-```
-
-Partial view of a prompt menu whose target pointer sits at offset 0xC.
-
-Behavior:
-
-- Lets the prompt reach the target that carries the prompt kind flags.
-
 ## Functions
 
 None.

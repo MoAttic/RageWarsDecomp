@@ -5,35 +5,14 @@
 #include "Common/textlayermetrics.h"
 
 struct Record;
-struct ControllerPakMenuActorView;
-typedef struct ControllerPakMenuActorView ControllerPakMenuActorView;
-
-struct ControllerPakMenuActorView;
-/**
- * @behavior Partial view of a menu actor that exposes the flag words read by the Controller Pak menu.
- */
-struct ControllerPakMenuActorView {
-    char pad[0x58];
-    int flags58;
-    char pad5c[0xC4];
-    int flags120;
-    char pad124[0x9C];
-    int flags1c0;
-    char pad1c4[0x4C];
-    int flags210;
-    char pad214[0x24];
-    int flags238;
-    char pad23c[0x24];
-    int flags260;
-};
-
+struct MenuBuildEntry;
 struct ControllerPakMenuContext;
 /**
- * @behavior Menu callback context that carries the Controller Pak menu actor view and the owning player address.
+ * @behavior Menu callback context that carries the Controller Pak menu entries and the owning player address.
  */
 struct ControllerPakMenuContext {
     char pad[12];
-    struct ControllerPakMenuActorView *actor;
+    struct MenuBuildEntry *actor; /* first of the menu entries */
     char pad2[12];
     int playerAddress;
 };
@@ -100,14 +79,14 @@ struct NestedPlayerMenuFlagContext {
 
 struct Player;
 
-struct ControllerPakMenuActorView;
+struct MenuBuildEntry;
 struct PlayerMenuFlagContext;
 /**
- * @behavior Menu callback context that carries the menu actor view and the parent Player used for flag lookups.
+ * @behavior Menu callback context that carries the menu entries and the parent Player used for flag lookups.
  */
 struct PlayerMenuFlagContext {
     char pad[0xC];
-    struct ControllerPakMenuActorView *actor;
+    struct MenuBuildEntry *actor; /* first of the menu entries */
     char pad10[0xC];
     struct Player *parent;
 };
@@ -136,8 +115,6 @@ struct PlayerMenuResumeContext {
 struct PlayerMenuResumeContext;
 typedef struct PlayerMenuResumeContext PlayerMenuResumeContext;
 
-
-struct MenuPromptKindView;
 
 struct CaptionEntry;
 /**

@@ -120,16 +120,6 @@ struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
 
-struct TargetLockAttackerView;
-/**
- * @behavior Attacker view used for target locking, exposing the target probe state and the id of the attacker's weapon.
- */
-struct TargetLockAttackerView {
-    char pad0[0x170];
-    s8 targetProbeState;
-    char pad170[0x4BD];
-    s16 weaponId;
-};
 
 
 struct MovementDescriptor;
@@ -330,8 +320,6 @@ struct Desc;
 
 
 
-struct TargetLockAttackerView;
-typedef struct TargetLockAttackerView TargetLockAttackerView;
 
 struct PlayerGroundContactView;
 typedef struct PlayerGroundContactView PlayerGroundContactView;

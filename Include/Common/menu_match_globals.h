@@ -3,6 +3,7 @@
 #include "Ai/Playerai/playerai_playerai.h"
 #include "types.h"
 #include "Common/gameplay_camera.h"
+#include "Common/rendercounters.h"
 
 struct MenuMatchGlobals;
 struct GameplayCamera;
@@ -37,7 +38,10 @@ typedef struct MenuMatchGlobals {
     u8 unobserved17C4[0x17F0 - 0x17C4];
     s32 status[8];
     u8 unobserved1810[0x1818 - 0x1810];
-    MatchModes modes; /* 0x1818 */
+    union {
+        MatchModes modes; /* 0x1818 */
+        CGameStatus counters; /* 0x1818: the same block as g_gameSettings.counters, read by the special pickups */
+    };
 } MenuMatchGlobals;
 extern struct MenuMatchGlobals g_frontendScreenStatus;
 #endif

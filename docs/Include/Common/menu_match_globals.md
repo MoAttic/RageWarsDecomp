@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [playerai_playerai](../Ai/Playerai/playerai_playerai.md), [gameplay_camera](gameplay_camera.md), [types](../types.md)
+- Uses: [playerai_playerai](../Ai/Playerai/playerai_playerai.md), [gameplay_camera](gameplay_camera.md), [rendercounters](rendercounters.md), [types](../types.md)
 - Used By: [game_player_and_menu_state](game_player_and_menu_state.md), [gameplay_sound_table](gameplay_sound_table.md), [menu_ui_providers](menu_ui_providers.md), [resident](../../Source/Frontend/resident.md), [optionscene](../../Source/Menu/optionscene.md)
 - Related Blobs: none

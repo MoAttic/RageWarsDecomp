@@ -1559,7 +1559,7 @@ s32 Nav_SelectStationaryObjectGoal(AiController *controller) {
             result = Portal_GetGraphPoint(scanbase, node->key);
             if ((navigation_point_flags(result) & 1) &&
                 navigation_point_object_id(result) == type &&
-                ((NavigationPlatform *)node->object->motion)->motion.mode == 0) {
+                ((NavigationPlatform *)node->object)->motion.mode == 0) {
                 Nav_AddGoalNode(scanbase, node->key);
                 count += 1;
             }

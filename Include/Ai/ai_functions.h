@@ -66,9 +66,9 @@ s32 Cbarrel_TestTargetEyeObstruction(void *, void *, void *);
 f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy);
 void Player_BuildAimMarkerMatrices(struct Player *, CVector3 *, CVector3 *);
 void Player_ResetPlayerForRound(void *, s32, s32);
-struct TransientDamagePlayerView;
+struct Player;
 struct TransientPlayerDamagePacket;
-void Playerai_CreditDamageSource(struct TransientDamagePlayerView *damagedPlayer, struct TransientPlayerDamagePacket *damagePacket);
+void Playerai_CreditDamageSource(struct Player *damagedPlayer, struct TransientPlayerDamagePacket *damagePacket);
 void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
 /* Takes a PackedFloatRange by value; one caller passes the packed word. */
 f32 Rumble_SamplePackedFloatRange();

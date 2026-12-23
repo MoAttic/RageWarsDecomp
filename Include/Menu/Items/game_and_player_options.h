@@ -134,5 +134,5 @@ extern s16 g_playerRewardScoreFields[];
 extern const char g_gamePersistentData[];
 
 
-extern s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder);
+extern s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder);
 #endif

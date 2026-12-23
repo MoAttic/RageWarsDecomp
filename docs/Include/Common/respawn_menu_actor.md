@@ -8,18 +8,6 @@ Source: `Include/Common/respawn_menu_actor.h`
 
 ## Data
 
-### struct ControllerPakMenuActorView
-
-```c
-struct ControllerPakMenuActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a menu actor that exposes the flag words read by the Controller Pak menu.
-
 ### struct ControllerPakMenuContext
 
 ```c
@@ -30,7 +18,7 @@ No docblock yet.
 
 Behavior:
 
-- Menu callback context that carries the Controller Pak menu actor view and the owning player address.
+- Menu callback context that carries the Controller Pak menu entries and the owning player address.
 
 ### struct PlayerRespawnMenuActor
 
@@ -102,7 +90,7 @@ No docblock yet.
 
 Behavior:
 
-- Menu callback context that carries the menu actor view and the parent Player used for flag lookups.
+- Menu callback context that carries the menu entries and the parent Player used for flag lookups.
 
 ### struct PlayerMenuResumeActor
 

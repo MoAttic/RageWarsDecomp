@@ -8,18 +8,6 @@ Source: `Include/Common/player_record_and_fragtag_views.h`
 
 ## Data
 
-### struct PlayerFragTagSelectionView
-
-```c
-struct PlayerFragTagSelectionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose its character, AI profile, state, lives, timer and bot flag during frag tag selection.
-
 ### struct PlayerRecordDefaultsView
 
 ```c

@@ -6,6 +6,7 @@ struct MenuBuildDefinition;
 struct MenuBuildItem;
 struct MenuBuildEntry;
 struct MenuBuildState;
+struct Player;
 struct Binding;
 struct MessageList;
 struct ControllerProfile;
@@ -65,7 +66,10 @@ struct MenuBuildEntry {
         struct Binding *binding; /* binding entries hold the control binding they edit here */
     };
     struct MenuBuildItem *definition;
-    s32 selection;
+    union {
+        s32 selection;
+        struct Player *player; /* the player dialog row links its player here */
+    };
     u8 *extra;
     struct MenuBuildState *menu;
 };

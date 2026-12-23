@@ -80,30 +80,6 @@ Behavior:
 
 - Views the fields of a player actor that hold its score, tested against the score limit, and its waiting request and wait state bytes.
 
-### struct PlayerProfileView
-
-```c
-struct PlayerProfileView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a player profile, exposing the difficulty byte at offset 0x93.
-
-### struct TransientDamagePlayerView
-
-```c
-struct TransientDamagePlayerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the player fields that damage handling reads, including actor kind, object id, flags, projectile owner, profile and computer control.
-
 ### struct PlayerDamageVisualState
 
 ```c
@@ -223,18 +199,6 @@ No docblock yet.
 Behavior:
 
 - Views the world record count word at offset 0x944 that tracks the first item count.
-
-### struct FadeEmitterView
-
-```c
-struct FadeEmitterView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a fade emitter record, exposing its world position at offset 0x128.
 
 ### struct MenuWeaponsUpdateWorldPlayers
 

@@ -1021,7 +1021,7 @@ void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     f32 w;
 
     if (Cinema_IsSequenceInWindow() != 0) {
-        camera->floorPoly = (CameraFloorSurfaceView *)Scene_FindFloorPolygon(&g_world, &camera->floorSampleX);
+        camera->floorPoly = (Node75 *)Scene_FindFloorPolygon(&g_world, &camera->floorSampleX);
     }
     object = (s32)camera->floorPoly;
     x = camera->floorSampleX;
@@ -1032,7 +1032,7 @@ void Gsky_UpdateFloorSurface(void *gameplayCamera) {
     if (object != 0 && Cinema_IsSequenceInWindow() == 0) {
         value = ((y + w) - Region_GetPolygonHeight(object, x, z)) * k_floorSurfaceDistanceScale;
         if (value < k_floorSurfaceUpperDistance && k_floorSurfaceLowerDistance < value) {
-            CameraFloorSurfaceView *surface = (CameraFloorSurfaceView *)object;
+            Node75 *surface = (Node75 *)object;
             camera->floorSurface = surface->surfaceType;
         }
     }

@@ -22,7 +22,8 @@ struct Node75 {
     CVector3 *prev;
     CVector3 *cur;
     CVector3 *next;
-    u8 reserved10[0x10]; /* ROM advances terrain records by0x20 */
+    u8 reserved10[0xC]; /* ROM advances terrain records by0x20 */
+    s32 surfaceType; /* +0x1C: surface type the camera samples */
 };
 typedef struct Node75 Node75;
 
