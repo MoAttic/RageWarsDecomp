@@ -849,7 +849,7 @@ s32 Sound_UpdateAudioContext(void *context) {
         zero.y = 0.0f;
         zero.x = 0.0f;
         result = Gsky_FindNearestCamera(&g_frontendScreenStatus, &zero);
-        vec = &((struct PlayerCameraTargetView *)(result))->position;
+        vec = &((GameplayCamera *)(result))->position;
         if ((audio->frame & 3) == 0) {
             Sound_PlaySoundAtPosition(audio, audio->track, *vec, 0, -1);
         }
@@ -1165,7 +1165,7 @@ void Audio_PlayPeriodicTrackSound(GameAudioContext *context) {
             zero.x = value;
         }
         result = Gsky_FindNearestCamera(&g_frontendScreenStatus, &zero);
-        vec = &((struct PlayerCameraTargetView *)(result))->position;
+        vec = &((GameplayCamera *)(result))->position;
         if ((context->frame & 3) == 0) {
             Sound_PlaySoundAtPosition(context, context->track, *vec, 0, -1);
         }
@@ -1645,7 +1645,7 @@ s32 Audio_ChooseWeightedSoundVariant(AudioWeightedVariantView *scene, s16 id, s1
  * @param index Instrument index.
  */
 void Audio_ResolveInstrumentSectionZero(void *audioContext, s16 index) {
-    SetN64_GetPackSection(SetN64_GetPackSection((((struct AudioInstrumentPackView *) ((s8 *) audioContext))->instrumentPack), (s32) index), 0);
+    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) ((s8 *) audioContext))->instrumentIndex), (s32) index), 0);
 }
 
 /**
@@ -1656,7 +1656,7 @@ void Audio_ResolveInstrumentSectionZero(void *audioContext, s16 index) {
  * @param index Instrument index.
  */
 void Audio_ResolveInstrumentSectionOne(void *audioContext, s16 index) {
-    SetN64_GetPackSection(SetN64_GetPackSection((((struct AudioInstrumentPackView *) ((s8 *) audioContext))->instrumentPack), (s32) index), 1);
+    SetN64_GetPackSection(SetN64_GetPackSection((((GameAudioContext *) ((s8 *) audioContext))->instrumentIndex), (s32) index), 1);
 }
 
 /* Returns 1 when the object's owner is set, or when the id is below 256 and at least six of

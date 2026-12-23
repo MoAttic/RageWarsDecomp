@@ -212,9 +212,11 @@ void Onscrn_SetupSpriteMode(s32);
  * @param entry text entry that holds the style.
  * @param unusedDirection direction, not used.
  * @param menu panel that holds the fade and alpha.
+ * @param text text pointer to draw.
+ * @param forceTileMode nonzero to draw the text in tile mode.
  * @behavior Draws the text with its shadow in the colors of the entry, scaled by the panel fade.
  */
-void Menu_DrawStyledMenuText(MenuBuildEntry *option, StyledMenuTextEntryView *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode) {
+void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode) {
     f32 colorScale;
     s32 scaledRed;
     s32 scaledGreen;
@@ -328,7 +330,7 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, StyledMenuTextEntryView *en
     if (shadowOffset != 0) {
         shadowOffset = fontInfo->shadowOffset;
     }
-    Onscrn_DrawText(text, entry->x, entry->y, (s32) (menu->alpha * (menu->fade * 255.0f)), 0, (s32) shadowOffset, 1.0f, 1.0f);
+    Onscrn_DrawText(text, entry->resource, entry->selection, (s32) (menu->alpha * (menu->fade * 255.0f)), 0, (s32) shadowOffset, 1.0f, 1.0f);
 }
 
 /**

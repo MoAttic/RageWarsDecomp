@@ -44,18 +44,6 @@ Behavior:
 
 - Holds an x float, a zero word for the height and a z float.
 
-### struct ActorSurfaceKeyView
-
-```c
-struct ActorSurfaceKeyView
-```
-
-View of an actor's surface key.
-
-Behavior:
-
-- Exposes the pointer to the state flags of the surface at offset 0x14.
-
 ### struct ActorTargetOffsetResult
 
 ```c
@@ -818,7 +806,7 @@ Returns: The model record address, or 0.
 ### InstHdr_GetModelRecordValue20
 
 ```c
-f32 InstHdr_GetModelRecordValue20(struct ActorSurfaceKeyView *object);
+f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object);
 ```
 
 Returns a scalar of the surface's model record.

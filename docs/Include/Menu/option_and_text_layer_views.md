@@ -152,18 +152,6 @@ Behavior:
 
 - Passes the dialog list and values that a menu is created from.
 
-### struct StyledMenuTextEntryView
-
-```c
-struct StyledMenuTextEntryView
-```
-
-Partial view of a styled text entry with its index and its x and y position.
-
-Behavior:
-
-- Lets menu code place a styled text entry on screen.
-
 ### struct TextBoundsData
 
 ```c

@@ -1515,7 +1515,7 @@ void Results_FillSelectedPlayerWeaponRows(void) {
     count = 0;
     base = g_trialCatalogueScreen->player * 150;
     for (weapon = 0; weapon < 22; weapon++) {
-        if (((ProfileWeaponOwnedView *)(weapon + base + (u8 *)&g_gameSettings))->owned == 1) {
+        if (((Ovldat10EncodedWordsBlock14RestLayout *)(weapon + base + (u8 *)&g_gameSettings))->record41_line_inc_opcode == 1) {
             if (weapon != 0) {
                 Results_SetTrialWeaponRow(count, weapon, 0);
                 count += 1;

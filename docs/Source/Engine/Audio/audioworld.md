@@ -1254,6 +1254,6 @@ Returns: 1 when found, otherwise 0.
 
 ## Related
 
-- Uses: [audio_chooseweightedsoundvariant](../../../Include/Audio/audio_chooseweightedsoundvariant.md), [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md)
+- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

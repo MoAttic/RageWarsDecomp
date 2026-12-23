@@ -424,7 +424,7 @@ Behavior:
 ### Menu_IsTrackRequestItem
 
 ```c
-int Menu_IsTrackRequestItem(PakDirectoryEntryKindView *rec);
+int Menu_IsTrackRequestItem(CMenuItem *rec);
 ```
 
 Tells whether a directory entry is a track request item.

@@ -31,9 +31,9 @@ s32 Menu_PositionSelectionMenuModel(void) {
     position.value.x = 17.0f;
     position.value.y = -10.0f;
     position.value.z = -50.0f;
-    Frontend_InitModelPreviewTransform(((FrontendPreviewMenuView *) g_profileStatisticsScreen)->model, 0, scale.words, position.words);
-    Frontend_SetPreviewRotation(((FrontendPreviewMenuView *) g_profileStatisticsScreen)->model, rotation.words);
-    Frontend_SetPreviewRotationSpeed(((FrontendPreviewMenuView *) g_profileStatisticsScreen)->model, offset.words);
+    Frontend_InitModelPreviewTransform(((StridedTable *) g_profileStatisticsScreen)->data, 0, scale.words, position.words);
+    Frontend_SetPreviewRotation(((StridedTable *) g_profileStatisticsScreen)->data, rotation.words);
+    Frontend_SetPreviewRotationSpeed(((StridedTable *) g_profileStatisticsScreen)->data, offset.words);
     SoundElement_PlayFlatSound(3704);
     return 0;
 }

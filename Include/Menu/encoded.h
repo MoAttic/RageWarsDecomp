@@ -7,10 +7,10 @@
 #include "Menu/levelselect_types.h"
 #include "Menu/menu_item_views.h"
 extern void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner);
-extern void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, void *third, MenuStyle *style);
-extern s32 Encoded_UpdateTextEntryCursor(void *entry, CheatMenuInputView *menu);
+extern void Encoded_DrawTextEntryCursor(void *menu, union SetupScreenModel *item, void *third, MenuStyle *style);
+extern s32 Encoded_UpdateTextEntryCursor(void *entry, struct NameSpinnerMenu *menu);
 extern s32 Encoded_TextEntryReturnZero(void);
-extern s32 Encoded_InsertTextEntryCharacter(TextEntryBufferView *textEntry);
+extern s32 Encoded_InsertTextEntryCharacter(struct PakNoteTextEntry *textEntry);
 extern s32 Encoded_DeletePreviousTextEntryCharacter(void);
 extern s32 Encoded_CheckEncodedText(u8 *input);
 extern s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem);

@@ -147,7 +147,7 @@ struct MenuPreviewSelectionView;
 struct PakMenuVirtualNode;
 struct MenuCallbackListOwner;
 
-struct StyledMenuTextEntryView;
+struct MenuBuildEntry;
 
 struct ObjectPakDrawMenuCharacter;
 
@@ -159,6 +159,6 @@ typedef struct CMenuFontInfo_t CMenuFontInfo;
 
 struct MenuCreationParameters;
 
-struct StyledMenuTextEntryView;
+struct MenuBuildEntry;
 
 #endif

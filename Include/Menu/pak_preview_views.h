@@ -7,7 +7,7 @@
  */
 struct PakControllerRequestView {
     char pad[0x20];
-    struct ControllerButtonFlagsView *inner;
+    struct ControllerProfile *inner;
 };
 /**
  * Partial view of a pak preview selection whose target pointer sits at offset 0xC.

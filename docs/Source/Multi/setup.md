@@ -66,7 +66,7 @@ Returns: Always 0.
 ### Setup_AppendNameCharacter
 
 ```c
-s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRules);
+s32 Setup_AppendNameCharacter(PakNoteTextEntry *textEntry, MenuRules *menuRules);
 ```
 
 Appends the selected character to the player's eight character name entry.
@@ -105,7 +105,7 @@ Returns: 1 when the last pair compared is equal, otherwise 0.
 ### Setup_DrawNameCursor
 
 ```c
-void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *third, StyleMultiDrawNameCursor *style);
+void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, StyleMultiDrawNameCursor *style);
 ```
 
 Draws the blinking name cursor bar under the selected character, then draws the item text.

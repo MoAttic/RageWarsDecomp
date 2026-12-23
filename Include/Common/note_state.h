@@ -15,8 +15,7 @@ struct SceneFrameItemReference {
 };
 
 
-struct PakDirectoryEntryKindView;
-typedef struct PakDirectoryEntryKindView PakDirectoryEntryKindView;
+struct CMenuItem_t;
 
 
 
@@ -51,7 +50,7 @@ typedef struct PakDirectory PakDirectory;
 struct Device;
 typedef struct Device Device;
 
-struct PakDirectoryEntryKindView;
+struct CMenuItem_t;
 
 struct Device;
 

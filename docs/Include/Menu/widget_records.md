@@ -68,18 +68,6 @@ Behavior:
 
 - Lets menu code read the opacity of a widget.
 
-### struct WidgetLabelTextView
-
-```c
-struct WidgetLabelTextView
-```
-
-Partial view of a label widget whose text pointer sits at offset 0x38.
-
-Behavior:
-
-- Lets menu code read or replace the text a label shows.
-
 ### struct ObjRecAt40V1
 
 ```c

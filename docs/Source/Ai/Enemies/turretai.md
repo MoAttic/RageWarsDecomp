@@ -414,7 +414,7 @@ Parameters:
 ### Turret_SpecialEffects
 
 ```c
-void Turret_SpecialEffects(void *actor, ActorEffectEventView *event);
+void Turret_SpecialEffects(void *actor, Shared_PoseContext *event);
 ```
 
 Applies the pitch to the gun node and the heading difference to the rotation node of the turret.
@@ -469,7 +469,7 @@ Returns: 1 when the target may be attacked, otherwise 0.
 ### AI_DynTurretCanSeePlayer
 
 ```c
-s32 AI_DynTurretCanSeePlayer(Player *player, TurretTargetVisibilityView *rider, Player *other);
+s32 AI_DynTurretCanSeePlayer(Player *player, NavRider *rider, Player *other);
 ```
 
 Tests whether a player can see another by casting a ray between their raised positions.

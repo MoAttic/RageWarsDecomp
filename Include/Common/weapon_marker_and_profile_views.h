@@ -22,8 +22,7 @@ struct WeaponMarkerControllerView {
 
 
 
-struct WeaponHandOffsetView;
-typedef struct WeaponHandOffsetView WeaponHandOffsetView;
+struct SharedTrackCamera;
 
 
 
@@ -74,14 +73,7 @@ struct ObjectWeaponsNextAvailableWeapon {
 };
 
 
-struct WeaponHandOffsetView;
-/**
- * @behavior Partial view of a weapon exposing its hand offset vector at offset 0x38.
- */
-struct WeaponHandOffsetView {
-    unsigned char padding_0[56];
-    CVector3 handOffset;
-};
+struct SharedTrackCamera;
 
 
 

@@ -24,8 +24,8 @@ void InstHdr_GetActorTargetOffset(u8 *player, void *vector);
 int InstHdr_GetActorType(void *prop);
 struct InstanceItemValueView;
 void *InstHdr_GetEnabledItemValue(struct InstanceItemValueView *item);
-struct ActorSurfaceKeyView;
-f32 InstHdr_GetModelRecordValue20(struct ActorSurfaceKeyView *object);
+struct Shared_PoseActor;
+f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object);
 struct Shared_CollisionActor;
 float InstHdr_GetShadowGroundHeight(struct Shared_CollisionActor *object, s32 mode);
 

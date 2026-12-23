@@ -38,8 +38,8 @@ void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
 void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
     LevelActor *object = levelActor;
     BreakableDefinition *nested = (void *)object->definition;
-    BreakableHitStateView *state = hitState;
-    if (state->active != 0 &&
+    ActorMotionState *state = hitState;
+    if (state->actionPending != 0 &&
         (nested->flags & 0x20) != 0) {
         unsigned int flags = object->flags;
         flags &= ~0x2000;

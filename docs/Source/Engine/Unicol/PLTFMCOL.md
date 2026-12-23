@@ -118,7 +118,7 @@ Parameters:
 ### CPlatformCollision_LiftActorToSurface
 
 ```c
-void CPlatformCollision_LiftActorToSurface(PlatformSavedCollisionQueryView *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query);
+void CPlatformCollision_LiftActorToSurface(ActorCPlatformCollisionPushActorFromBox *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query);
 ```
 
 Lifts an actor to the surface of a platform.

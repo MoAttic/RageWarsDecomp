@@ -56,18 +56,6 @@ Behavior:
 
 - Partial view of a player weapon inventory with 43 weapon values at offset 0x603 and the selected weapon index.
 
-### struct WeaponHandOffsetView
-
-```c
-struct WeaponHandOffsetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a weapon exposing its hand offset vector at offset 0x38.
-
 ### struct WeaponAnimationState
 
 ```c

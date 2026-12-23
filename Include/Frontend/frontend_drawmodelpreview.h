@@ -3,14 +3,14 @@
 #include "Common/label.h"
 struct ModelPreview;
 struct PreviewAngleView;
-struct PreviewFacingView;
-struct PreviewPositionView;
-extern void Preview_SetPreviewFacing(struct PreviewFacingView *preview, CVector3 v);
+struct ModelPreview;
+struct ModelPreview;
+extern void Preview_SetPreviewFacing(struct ModelPreview *preview, CVector3 v);
 struct ModelPreview;
 extern void Preview_SelectPreviewModel(struct ModelPreview *preview, s32 id, s32 extra, s32 expected);
 extern void Preview_SelectMatchingPreviewModel(struct ModelPreview *preview, s32 id, s32 extra, s32 expected);
 extern void Preview_SetPreviewAngle(struct PreviewAngleView *preview, s32 angle);
-extern void Preview_SetPreviewPosition(struct PreviewPositionView *preview, CVector3 v);
+extern void Preview_SetPreviewPosition(struct ModelPreview *preview, CVector3 v);
 /**
  * The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
  * @behavior Gives the preview its actor kind, flags and bounds, which the preview's embedded actor is built from.

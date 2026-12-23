@@ -229,7 +229,7 @@ Parameters:
 ### Node_SetRecordValueQuad
 
 ```c
-void Node_SetRecordValueQuad(struct WidgetRecordValueQuadView *record, s32 first, s32 second, s32 third, s32 fourth);
+void Node_SetRecordValueQuad(struct UiWidget *record, s32 first, s32 second, s32 third, s32 fourth);
 ```
 
 Stores four values in a record.

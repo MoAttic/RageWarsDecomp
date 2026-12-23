@@ -98,14 +98,7 @@ struct TextSpriteGlyphKey;
 
 
 
-struct WidgetRecordValueQuadView;
-/**
- * @behavior View of a widget record exposing four 32 bit values at offset 0x2C.
- */
-struct WidgetRecordValueQuadView {
-    char pad[0x2C];
-    s32 values[4];
-};
+struct UiWidget;
 
 extern s32 Node_GetFirstResourceScreen(void);
 
@@ -281,7 +274,7 @@ typedef struct PoolFrontendReleaseActiveChunkImages PoolFrontendReleaseActiveChu
 struct FileState;
 typedef struct FileState FileState;
 
-struct WidgetRecordValueQuadView;
+struct UiWidget;
 
 extern s32 Node_GetTextureChromaKey(s32 index);
 

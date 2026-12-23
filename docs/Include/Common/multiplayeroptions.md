@@ -212,18 +212,6 @@ Behavior:
 
 - Movement tuning with acceleration, speed limit, decay, strafe, boost and lift values, plus the boost sound id.
 
-### struct TargetLockTargetView
-
-```c
-struct TargetLockTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Target view used for target locking, exposing the actor definition, render flags, health, lock state and view pointer.
-
 ### struct DraftAimPlayer
 
 ```c
@@ -341,5 +329,5 @@ None.
 ## Related
 
 - Uses: [actor_definition](actor_definition.md), [aiprofile](aiprofile.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [aim_types](../Weapons/aim_types.md), [types](../types.md), [player_updateplayercamera](../../Source/Ai/player_updateplayercamera.md)
-- Used By: [source](../Ai/source.md), [frag_tag_scores](frag_tag_scores.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
+- Used By: [frag_tag_scores](frag_tag_scores.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
 - Related Blobs: none

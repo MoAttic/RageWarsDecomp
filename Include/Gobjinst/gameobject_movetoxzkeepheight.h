@@ -6,10 +6,10 @@ extern void Insthdr_ResetInstanceRenderIndices(signed char *prop);
 
 #include "Collide/ccollision_testsegmentdisk.h"
 #include "Engine/Instance/gobjinst.h"
-struct ActorHorizontalMovementView;
+union NavActor;
 struct HorizontalMovementSurfaceView;
 struct CVector3_t;
-void GameObject_ApplyMaterialCurrents(struct ActorHorizontalMovementView *actor, struct HorizontalMovementSurfaceView *material, struct CVector3_t *movement, s32 applyDirectionalCurrent);
+void GameObject_ApplyMaterialCurrents(union NavActor *actor, struct HorizontalMovementSurfaceView *material, struct CVector3_t *movement, s32 applyDirectionalCurrent);
 void GameObject_ResetActorMotion(void *levelActor);
 
 extern int InstHdr_GetActorMotionState(void *levelActor);

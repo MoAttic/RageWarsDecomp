@@ -72,7 +72,7 @@ typedef struct TeamMenuPlayerControllerView TeamMenuPlayerControllerView;
 struct MenuCteamselectDrawTeamWheel;
 typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
 
-struct ControllerAxesView;
+struct StickInput;
 struct TeamMenuPlayerControllerView;
 /**
  * Partial view of a player whose controller pointer sits at offset 0x698.
@@ -80,7 +80,7 @@ struct TeamMenuPlayerControllerView;
  */
 struct TeamMenuPlayerControllerView {
     char pad0[0x698];
-    struct ControllerAxesView *controller;
+    struct StickInput *controller;
 };
 
 
@@ -133,17 +133,7 @@ struct TeamMenu {
 };
 
 
-struct TeamMenuSelectionPairView;
-/**
- * Partial view of a team menu with its cursor at offset 0x6C and hover at 0x70.
- * @behavior Lets selection code read the cursor and hover slots of the menu.
- */
-struct TeamMenuSelectionPairView {
-    char pad0[0x6C];
-    s32 cursor;
-    char pad6C[0x70 - 0x6C - sizeof(s32)];
-    s32 hover;
-};
+struct TeamMenu;
 
 struct Entry34;
 /**
@@ -161,8 +151,7 @@ struct Entry34 {
 };
 
 
-struct TeamMenuSelectionPairView;
-typedef struct TeamMenuSelectionPairView TeamMenuSelectionPairView;
+struct TeamMenu;
 
 
 struct TeamMenuPlayerLinksView;
@@ -232,7 +221,7 @@ struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
 struct View;
-struct ControllerButtonFlagsView;
+struct ControllerProfile;
 
 extern float g_barrelApproachClearance;
 

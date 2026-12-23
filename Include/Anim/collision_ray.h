@@ -75,8 +75,7 @@ extern float g_frontPlaneIntersectionFallbackFraction;
 struct RayEntryBlock;
 typedef struct RayEntryBlock RayEntryBlock;
 
-struct PlatformSavedCollisionQueryView;
-typedef struct PlatformSavedCollisionQueryView PlatformSavedCollisionQueryView;
+struct ActorCPlatformCollisionPushActorFromBox;
 
 struct PlatformCollisionEntryOwner;
 typedef struct PlatformCollisionEntryOwner PlatformCollisionEntryOwner;
@@ -275,17 +274,7 @@ struct SurfaceHit {
     u8 pad5C[0x80];
 };
 
-struct PlatformSavedCollisionQueryView;
-/**
- * Platform fields that hold a saved collision query.
- * @behavior Platform code reads the flags and the saved surface hit through this layout.
- */
-struct PlatformSavedCollisionQueryView {
-    u8 pad00[0x3C];
-    s32 flags;
-    u8 pad40[0x70];
-    SurfaceHit saved_query;
-};
+struct ActorCPlatformCollisionPushActorFromBox;
 
 struct PlatformActivityPhaseView;
 typedef struct PlatformActivityPhaseView PlatformActivityPhaseView;

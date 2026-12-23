@@ -4387,7 +4387,7 @@ void PAKInterface_BuildProfileSlotList(s32 player) {
    own bytes show; us, us-rev1 and eu share 0x28B. */
 void PAKInterface_RelabelSlotRows(s32 player) {
     struct ItemFrontendRelabelSlotRows *item;
-    struct WidgetLabelTextView *label;
+    struct MenuWidget *label;
     s32 id;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -4445,7 +4445,7 @@ void PAKInterface_RelabelSlotRows(s32 player) {
 /* Updates the four player control rows, their visibility, and the selected player label. */
 void PAKInterface_UpdatePlayerControlRows(s32 player) {
     struct Shared_Item *item;
-    struct WidgetLabelTextView *label;
+    struct MenuWidget *label;
     u16 id;
     s32 i;
     i = 0;

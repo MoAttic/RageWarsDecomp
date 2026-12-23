@@ -251,16 +251,16 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu) {
  * @return Always 0.
  * @behavior The chosen character joins the name until it holds eight, and the cursor stops blinking.
  */
-s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRules) {
+s32 Setup_AppendNameCharacter(PakNoteTextEntry *textEntry, MenuRules *menuRules) {
  s32 value; s32 count; s32 index=Player_GetPlayerIndex(&g_playerViewRenderContext,menuRules->locked);
  g_multiplayerNameEntryStates[index].timer=0;
  if(g_multiplayerNameEntryStates[index].count == 8) return 0;
  {
  g_multiplayerNameEntryStates[index].text[g_multiplayerNameEntryStates[index].value]=
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-     **textEntry->textBuffer;
+     **textEntry->text;
 #elif defined(VERSION_EU) || defined(VERSION_EU_X)
-     *textEntry->textBuffer[g_playerViewRenderContext.object.language];
+     *textEntry->text[g_playerViewRenderContext.object.language];
 #endif
  value=g_multiplayerNameEntryStates[index].value+1;
  count=g_multiplayerNameEntryStates[index].count+1;
@@ -302,7 +302,7 @@ s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count) {
  * @param style Draw style with the player id, alpha and fade.
  * @behavior A bar blinks under the selected character of the name, followed by the item text.
  */
-void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *third, StyleMultiDrawNameCursor *style) {
+void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, StyleMultiDrawNameCursor *style) {
     s32 i;
     f32 width;
     f32 alpha;
@@ -312,11 +312,11 @@ void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *thi
     i = Player_GetPlayerIndex(&g_playerViewRenderContext, style->id);
     if (g_multiplayerNameEntryStates[i].timer <= *(&(*(float *)&g_multiplayerNameEntryTimingLimits) + 1)) {
         width = ((struct PaddedFloatView *)Menu_GetWidgetStyle((struct MenuItemFlagsView *)menu, 0))->value * (f32)g_hudReferenceViewportWidth * g_multiplayerNameCursorWidthScale;
-        x = (f32)item->x + (f32)g_multiplayerNameEntryStates[i].value * width;
+        x = (f32)item->initial.second.y + (f32)g_multiplayerNameEntryStates[i].value * width;
         g_multiplayerItemRenderState = -1;
         alpha = style->alpha * (style->fade * (64.0f));
         OnScreen_SetupFillMode();
-        OnScreen_DrawBevelBox(x, item->y - 2, (f32)x + width, item->y, 0, 0, 0xFF, 0xFF, 0xFF,
+        OnScreen_DrawBevelBox(x, item->rotation.rotation.y - 2, (f32)x + width, item->rotation.rotation.y, 0, 0, 0xFF, 0xFF, 0xFF,
                       (u8)(bits = !((2147483648.0f) <= alpha) ? (s32)alpha : (bits = (s32)(alpha - (2147483648.0f))) | 0x80000000U));
     }
     Menu_DrawLocalizedMenuItemText(menu, item, third, style);

@@ -3308,26 +3308,26 @@ void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void 
  * @behavior Divides the edge direction by its length in the x and z plane. A vertical edge gets a zero unit direction.
  * @param geometryEdge Edge, whose unit direction is written.
  */
-void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge)
+void Graphu64_NormalizeEdgeHorizontal(GeometryEdge *geometryEdge)
 {
     f32 magSq;
     f32 mag;
     f32 zOut;
 
-    magSq = (geometryEdge->directionX * geometryEdge->directionX) +
-            (geometryEdge->directionZ * geometryEdge->directionZ);
+    magSq = (geometryEdge->direction.x * geometryEdge->direction.x) +
+            (geometryEdge->direction.z * geometryEdge->direction.z);
     zOut = 0.0f;
     if (magSq != 0.0f) {
         mag = Gu_Sqrtf(magSq);
         magSq = *(f32 *)&g_horizontalEdgeNormalizeScale / mag;
-        geometryEdge->unitDirectionX = geometryEdge->directionX * magSq;
-        geometryEdge->unitDirectionY = geometryEdge->directionY * magSq;
-        zOut = geometryEdge->directionZ * magSq;
+        geometryEdge->unitDirection.x = geometryEdge->direction.x * magSq;
+        geometryEdge->unitDirection.y = geometryEdge->direction.y * magSq;
+        zOut = geometryEdge->direction.z * magSq;
     } else {
-        geometryEdge->unitDirectionX = 0.0f;
-        geometryEdge->unitDirectionY = 0.0f;
+        geometryEdge->unitDirection.x = 0.0f;
+        geometryEdge->unitDirection.y = 0.0f;
     }
-    geometryEdge->unitDirectionZ = zOut;
+    geometryEdge->unitDirection.z = zOut;
 }
 
 /**
@@ -3336,27 +3336,27 @@ void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge)
  * @behavior Divides the edge direction by its full length. A zero length edge gets a zero unit direction.
  * @param geometryEdge Edge, whose unit direction is written.
  */
-void Graphu64_NormalizeEdgeDirection(GeometryEdgeDirectionView *geometryEdge)
+void Graphu64_NormalizeEdgeDirection(GeometryEdge *geometryEdge)
 {
     f32 magSq;
     f32 mag;
     f32 zOut;
 
-    magSq = (geometryEdge->directionX * geometryEdge->directionX) +
-            (geometryEdge->directionY * geometryEdge->directionY) +
-            (geometryEdge->directionZ * geometryEdge->directionZ);
+    magSq = (geometryEdge->direction.x * geometryEdge->direction.x) +
+            (geometryEdge->direction.y * geometryEdge->direction.y) +
+            (geometryEdge->direction.z * geometryEdge->direction.z);
     zOut = 0.0f;
     if (magSq != 0.0f) {
         mag = Gu_Sqrtf(magSq);
         magSq = g_edgeDirectionNormalizeScale / mag;
-        geometryEdge->unitDirectionX = geometryEdge->directionX * magSq;
-        geometryEdge->unitDirectionY = geometryEdge->directionY * magSq;
-        zOut = geometryEdge->directionZ * magSq;
+        geometryEdge->unitDirection.x = geometryEdge->direction.x * magSq;
+        geometryEdge->unitDirection.y = geometryEdge->direction.y * magSq;
+        zOut = geometryEdge->direction.z * magSq;
     } else {
-        geometryEdge->unitDirectionX = 0.0f;
-        geometryEdge->unitDirectionY = 0.0f;
+        geometryEdge->unitDirection.x = 0.0f;
+        geometryEdge->unitDirection.y = 0.0f;
     }
-    geometryEdge->unitDirectionZ = zOut;
+    geometryEdge->unitDirection.z = zOut;
 }
 
 /**

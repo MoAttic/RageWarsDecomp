@@ -184,21 +184,12 @@ struct StatusStep {
 struct Obj1C;
 typedef struct Obj1C Obj1C;
 
-struct FlaggedRosterView;
-/**
- * Partial view of a roster entry whose flag byte sits at offset 0x148.
- * @behavior Lets the roster menu test the flag of an entry.
- */
-struct FlaggedRosterView {
-    char pad0[0x148];
-    u8 flag;
-};
+struct Ovldat10EncodedWordsBlock14RestLayout;
 
 
 
 
-struct FlaggedRosterView;
-typedef struct FlaggedRosterView FlaggedRosterView;
+struct Ovldat10EncodedWordsBlock14RestLayout;
 
 struct MenuCMenuProfileUpdatePlayerAnimationChoice;
 typedef struct MenuCMenuProfileUpdatePlayerAnimationChoice MenuCMenuProfileUpdatePlayerAnimationChoice;

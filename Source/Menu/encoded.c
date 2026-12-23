@@ -115,7 +115,7 @@ void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner) {
  * @param style menu style.
  * @behavior Draws the cursor bar after the entered text for the first part of each blink and hides it for the rest.
  */
-void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, void *third, MenuStyle *style) {
+void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuStyle *style) {
     f32 width;
     f32 alpha;
     s32 x;
@@ -123,11 +123,11 @@ void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, vo
 
     if (g_encodedTextEntryState.timer <= (6.0f)) {
         width = ((struct PaddedFloatView *)Menu_GetWidgetStyle((struct MenuItemFlagsView *)menu, 0))->value * (f32)g_hudReferenceViewportWidth * (0.0035211266949772835f);
-        x = (f32)item->x + (f32)g_encodedTextEntryState.value * width;
+        x = (f32)item->initial.second.y + (f32)g_encodedTextEntryState.value * width;
         g_multiplayerItemRenderState = -1;
         alpha = style->alpha * (style->fade * (128.0f));
         OnScreen_SetupFillMode();
-        OnScreen_DrawBevelBox(x, item->y, (f32)x + width, item->y + 2, 0, 0, 0xFF, 0xFF, 0xFF,
+        OnScreen_DrawBevelBox(x, item->rotation.rotation.y, (f32)x + width, item->rotation.rotation.y + 2, 0, 0, 0xFF, 0xFF, 0xFF,
                       (u8)(bits = !((2147483648.0f) <= alpha) ? (s32)alpha : (bits = (s32)(alpha - (2147483648.0f))) | 0x80000000U));
     }
     Menu_DrawLocalizedMenuItemText(menu, item, third, style);
@@ -140,7 +140,7 @@ void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, vo
  * @return zero.
  * @behavior Adds the frame time and restarts the blink once the period is over.
  */
-s32 Encoded_UpdateTextEntryCursor(void *entry, CheatMenuInputView *menu) {
+s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
     f32 t;
 
     t = g_encodedTextEntryState.timer + g_frameElapsedTime;
@@ -178,7 +178,7 @@ s32 Encoded_TextEntryReturnZero(void) {
  * @return zero.
  * @behavior Clears the last result and restarts the cursor blink. A full entry of 22 characters takes no more.
  */
-s32 Encoded_InsertTextEntryCharacter(TextEntryBufferView *textEntry) {
+s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry) {
     s32 index;
     s32 count;
 
@@ -196,9 +196,9 @@ s32 Encoded_InsertTextEntryCharacter(TextEntryBufferView *textEntry) {
     }
     g_encodedTextEntryState.text[g_encodedTextEntryState.value] =
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        *textEntry->textBuffer[g_languageIndex];
+        *textEntry->text[g_languageIndex];
 #else
-        **textEntry->textBuffer;
+        **textEntry->text;
 #endif
     count = g_encodedTextEntryState.count + 1;
     g_encodedTextEntryState.value++;

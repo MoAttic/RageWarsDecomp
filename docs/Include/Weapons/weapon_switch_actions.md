@@ -56,18 +56,6 @@ Behavior:
 
 - The permission check reads the player's character, hud, weapon, shield and bot flag through this layout.
 
-### struct WeaponNormalFireActionView
-
-```c
-struct WeaponNormalFireActionView
-```
-
-Player fields of the normal fire action.
-
-Behavior:
-
-- The normal fire action reads and writes the fire request flag through this layout.
-
 ## Functions
 
 None.

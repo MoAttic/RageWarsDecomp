@@ -8,30 +8,6 @@ Source: `Include/Ai/cteamselect.h`, `Source/Ai/cteamselect.c`
 
 ## Data
 
-### struct ControllerButtonFlagsView
-
-```c
-struct ControllerButtonFlagsView
-```
-
-The button word of a controller.
-
-Behavior:
-
-- Menus read which buttons are held through this layout.
-
-### struct ControllerAxesView
-
-```c
-struct ControllerAxesView
-```
-
-The stick position of a controller.
-
-Behavior:
-
-- Menus read how far the stick leans left, right, up or down through this layout.
-
 ### struct Object6C
 
 ```c

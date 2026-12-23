@@ -92,18 +92,6 @@ Behavior:
 
 - Holds the surface flags, the push strength and the push direction as three signed bytes.
 
-### struct ActorHorizontalMovementView
-
-```c
-struct ActorHorizontalMovementView
-```
-
-Actor fields that horizontal movement reads and writes.
-
-Behavior:
-
-- Holds the actor kind, vertical speed, current position, flag word and yaw.
-
 ### struct ActorInstanceHeader
 
 ```c
@@ -201,15 +189,25 @@ Returns: Pointer to the vertex colour block.
 ### currentEnabled
 
 ```c
-static inline s32 currentEnabled(ActorHorizontalMovementView *actor);
+static inline s32 currentEnabled(NavActor *actor);
 ```
 
-No docblock yet.
+Tells whether the actor lets material currents move it.
+
+Behavior:
+
+- Returns 1 for the always on flags, the motion state when the optional flag is set, and 0 otherwise.
+
+Parameters:
+
+- `actor`: actor whose motion flags are read.
+
+Returns: Nonzero when the current applies to the actor.
 
 ### GameObject_ApplyMaterialCurrents
 
 ```c
-void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent);
+void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent);
 ```
 
 Applies the push of the material under an actor to its movement.
@@ -1583,7 +1581,7 @@ Parameters:
 ### Gobjinst_SampleInterpolatedBoneRotation
 
 ```c
-void Gobjinst_SampleInterpolatedBoneRotation(BoneRotationTrackView *animation, s32 boneIndex, CQuatern *rotationOut);
+void Gobjinst_SampleInterpolatedBoneRotation(AnimInfo *animation, s32 boneIndex, CQuatern *rotationOut);
 ```
 
 Samples the rotation of a bone along the quaternion arc.

@@ -8,7 +8,7 @@
 struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct ResultsOptionsScreen;
-struct WidgetLabelTextView;
+struct MenuWidget;
 /**
  * @behavior State of the results options screen that holds its two sliding panels, focus item, heading and time text and banner blink timers.
  */
@@ -25,7 +25,7 @@ struct ResultsOptionsScreen {
     s32 slideFrames;
     void *resource;
     struct MenuWidget *focusItem;
-    struct WidgetLabelTextView *owner;
+    struct MenuWidget *owner;
     struct MenuWidget *item155;
     char heading[50]; /* +0x9A0: heading text of the results options header */
     char time[50]; /* +0x9D2: best time text */
@@ -46,14 +46,7 @@ struct ResultsOptionsScreen {
     u8 pending[5];
 };
 
-struct ProfileWeaponOwnedView;
-/**
- * @behavior Partial view of a profile that exposes the owned weapon flags byte at offset 0x11C.
- */
-struct ProfileWeaponOwnedView {
-    char pad0[0x11C];
-    u8 owned;
-};
+struct Ovldat10EncodedWordsBlock14RestLayout;
 
 
 struct PlayerSettingsOptionRow;
@@ -146,7 +139,7 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct MenuMarker;
 
-struct WidgetLabelTextView;
+struct MenuWidget;
 
 
 struct ResultsOptionEntry;
@@ -190,8 +183,7 @@ struct RecordFrontendFillTrialPresetWeaponRows {
     u16 items[8];
 };
 
-struct ProfileWeaponOwnedView;
-typedef struct ProfileWeaponOwnedView ProfileWeaponOwnedView;
+struct Ovldat10EncodedWordsBlock14RestLayout;
 
 struct RecordFrontendFillTrialPresetWeaponRows;
 typedef struct RecordFrontendFillTrialPresetWeaponRows RecordFrontendFillTrialPresetWeaponRows;

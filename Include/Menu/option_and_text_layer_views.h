@@ -130,18 +130,6 @@ struct MenuCreationParameters {
     s32 d;
 };
 /**
- * Partial view of a styled text entry with its index and its x and y position.
- * @behavior Lets menu code place a styled text entry on screen.
- */
-struct StyledMenuTextEntryView {
-    s32 index;
-    char pad0[0x10];
-    s32 x;
-    char pad14[0x4];
-    s32 y;
-};
-typedef struct StyledMenuTextEntryView StyledMenuTextEntryView;
-/**
  * Partial view of a text object whose measured width, height and position sit from offset 0x29C.
  * @behavior Reports the bounds of a text object after layout.
  */

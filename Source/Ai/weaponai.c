@@ -810,7 +810,7 @@ void Weaponai_UpdateChargeAndRepeatCue(LevelActor *actor, Dest *attack) {
     player = actor->controller;
     target = ((Player *)player)->camera;
     if (target != 0) {
-        position = &((PlayerCameraTargetView *)target)->position;
+        position = &((GameplayCamera *)target)->position;
     } else {
         position = &((Player *)player)->pos;
     }
@@ -1041,7 +1041,7 @@ static inline s32 released_Weaponai_UpdateSpinAndRepeatCue(void *actor, Player *
 void Weaponai_UpdateSpinAndRepeatCue(Shared_Actor *actor, WeaponFireState *attack) {
     Player *player;
     CVector3 *position;
-    PlayerCameraTargetView *target;
+    GameplayCamera *target;
 
     player = actor->entity;
     target = player->camera;

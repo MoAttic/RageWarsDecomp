@@ -431,7 +431,7 @@ struct CCollisionInfo2_t;
  * @param input Lift input.
  * @param query Surface query.
  */
-void CPlatformCollision_LiftActorToSurface(PlatformSavedCollisionQueryView *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query) {
+void CPlatformCollision_LiftActorToSurface(ActorCPlatformCollisionPushActorFromBox *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query) {
     u8 collision[264];
     CVector3 next;
     f32 hit_y;
@@ -481,7 +481,7 @@ void CPlatformCollision_LiftActorToSurface(PlatformSavedCollisionQueryView *acto
  * @param second Rider.
  */
 void CPlatformCollision_MarkBlocked(void *first, void *second) {
-    PlatformSavedCollisionQueryView *actor = first;
+    ActorCPlatformCollisionPushActorFromBox *actor = first;
     InputCPlatformCollisionLiftActorToSurface *input = second;
     actor->flags |= 8;
     input->flags38 |= 0x10;

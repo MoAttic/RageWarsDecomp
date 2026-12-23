@@ -34,17 +34,6 @@ struct Manager {
     s32 mask;
 };
 /**
- * Allocation node of the resource cache.
- *
- * @behavior Holds the payload word and three reserved words.
- */
-struct CacheAllocationNodeView {
-    int payload;
-    int reservedWord;
-    int reservedWord1;
-    int reservedWord2;
-};
-/**
  * Pair of cache resource nodes.
  *
  * @behavior Holds the first and the second node of a paired resource request.

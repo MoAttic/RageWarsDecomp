@@ -4,7 +4,7 @@
 #include "Common/active.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
-struct PlayerSequenceFadeView;
+struct Player;
 struct Shared_Effect;
 struct TrackedRecordValueView;
 struct Loadout;
@@ -64,21 +64,11 @@ typedef struct Entry190 Entry190;
 struct CacheResourceNode;
 
 
-struct PlayerSequenceFadeView;
-typedef struct PlayerSequenceFadeView PlayerSequenceFadeView;
+struct Player;
 
-struct PlayerSequenceFadeView;
-/**
- * @behavior Player view exposing the sequence fade value at offset 0x840 and its override flag.
- */
-struct PlayerSequenceFadeView {
-    char pad0[0x840];
-    f32 value;
-    char pad844[4];
-    s32 override;
-};
+struct Player;
 
-extern f32 Playerai_GetSequenceFade(struct PlayerSequenceFadeView *rampState);
+extern f32 Playerai_GetSequenceFade(struct Player *rampState);
 
 struct PlayerViewListNode;
 /**

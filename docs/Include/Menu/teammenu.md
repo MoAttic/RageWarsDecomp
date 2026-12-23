@@ -80,18 +80,6 @@ Behavior:
 
 - Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
 
-### struct TeamMenuSelectionPairView
-
-```c
-struct TeamMenuSelectionPairView
-```
-
-Partial view of a team menu with its cursor at offset 0x6C and hover at 0x70.
-
-Behavior:
-
-- Lets selection code read the cursor and hover slots of the menu.
-
 ### struct Entry34
 
 ```c

@@ -139,8 +139,8 @@ struct ActorLinkCallbackEvent;
 typedef struct ActorLinkCallbackEvent ActorLinkCallbackEvent;
 
 struct BreakableHitContext;
-struct BreakableHitStateView;
-extern void DamageAI_ClearCollisionFlagsOnHit(struct BreakableHitContext *breakableHitContext, struct BreakableHitStateView *hitState);
+struct ActorMotionState;
+extern void DamageAI_ClearCollisionFlagsOnHit(struct BreakableHitContext *breakableHitContext, struct ActorMotionState *hitState);
 
 
 

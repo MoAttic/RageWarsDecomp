@@ -1738,16 +1738,7 @@ struct SoundPlayerStateTableView {
 };
 
 
-struct ActorEffectEventView;
-/**
- * @behavior Actor effect event exposing an event index and the actor pointer it targets.
- */
-struct ActorEffectEventView {
-    char pad0[0x4];
-    s32 eventIndex;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
-    void * actor;
-};
+struct Shared_PoseContext;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #if defined(VERSION_EU_X)
@@ -1776,8 +1767,7 @@ struct PlayerStartupSoundView {
 
 
 
-struct ActorEffectEventView;
-typedef struct ActorEffectEventView ActorEffectEventView;
+struct Shared_PoseContext;
 
 
 struct SliderTransitionView;

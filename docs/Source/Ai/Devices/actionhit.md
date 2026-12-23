@@ -38,7 +38,7 @@ Parameters:
 ### Action_ResolveBreakableHit
 
 ```c
-void Action_ResolveBreakableHit(void *breakableHitContext, BreakableHitStateView *hitState);
+void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hitState);
 ```
 
 Destroys a breakable after a hit when it is forced or the scaled hit count reaches its limit for the hit's team, raising event 7.

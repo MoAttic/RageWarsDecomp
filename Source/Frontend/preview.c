@@ -188,7 +188,7 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
  * @param v position vector.
  * @behavior Moves the preview to the given position.
  */
-void Preview_SetPreviewPosition(PreviewPositionView *preview, CVector3 v) {
+void Preview_SetPreviewPosition(ModelPreview *preview, CVector3 v) {
     preview->position = v;
 }
 
@@ -198,7 +198,7 @@ void Preview_SetPreviewPosition(PreviewPositionView *preview, CVector3 v) {
  * @param v facing vector.
  * @behavior Turns the preview to face the given direction.
  */
-void Preview_SetPreviewFacing(PreviewFacingView *preview, CVector3 v) {
+void Preview_SetPreviewFacing(ModelPreview *preview, CVector3 v) {
     preview->facing = v;
 }
 

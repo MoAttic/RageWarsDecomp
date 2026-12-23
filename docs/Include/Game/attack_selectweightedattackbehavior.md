@@ -20,18 +20,6 @@ Behavior:
 
 - Attack selection reads the first, second and third weight from this layout.
 
-### struct WeightedAttackSelectionBrainView
-
-```c
-struct WeightedAttackSelectionBrainView
-```
-
-Brain fields used to select a weighted attack.
-
-Behavior:
-
-- Attack selection reads the actor and writes the selected behavior through this layout.
-
 ### struct AttackBehaviorDefinitionView
 
 ```c

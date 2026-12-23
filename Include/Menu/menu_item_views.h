@@ -229,24 +229,6 @@ struct MenuItemTargetView {
 };
 
 
-/**
- * Partial view of a localized text item whose x and y positions sit at offsets 0x14 and 0x20.
- * @behavior Lets menu code place a localized text item on screen.
- */
-typedef struct MenuLocalizedTextItemView {
-    char pad0[0x14];
-    s32 x;
-    char pad18[8];
-    s32 y;
-} MenuLocalizedTextItemView;
-/**
- * Partial view of a text entry item whose text buffer pointer sits at offset 0x14.
- * @behavior Lets name entry code read and edit the characters typed so far.
- */
-typedef struct TextEntryBufferView {
-    char pad[0x14];
-    u8 **textBuffer;
-} TextEntryBufferView;
 
 
 extern const char g_cinemaDirectoryText[];

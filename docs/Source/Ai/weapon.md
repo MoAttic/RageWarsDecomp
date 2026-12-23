@@ -398,7 +398,7 @@ Parameters:
 ### Weapon_UpdateNormalFireAction
 
 ```c
-void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *attack);
+void Weapon_UpdateNormalFireAction(void *actor, WeaponFireState *attack);
 ```
 
 Updates a weapon with the normal fire action: switches weapon when out of ammo, otherwise flags a fire request and requests the firing state or the pose's default action.

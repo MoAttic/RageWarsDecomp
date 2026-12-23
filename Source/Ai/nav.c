@@ -3392,9 +3392,9 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 void Nav_ResetObjectArrivalChase(void *actor) {
     void *brain;
     brain = (((struct Player *) ((s8 *) ((struct LevelActor *) ((s8 *) actor))->controller))->controller);
-    (((struct NavigationChaseResetView *) ((s8 *) brain))->target) = 0;
-    (((struct NavigationChaseResetView *) ((s8 *) brain))->arrived) = 0;
-    (((struct NavigationChaseResetView *) ((s8 *) brain))->closeAttackState) = 0;
+    (((Brain *) ((s8 *) brain))->targetAux) = 0;
+    (((Brain *) ((s8 *) brain))->arrived) = 0;
+    (((Brain *) ((s8 *) brain))->state) = 0;
     Scaled_ResetBehaviorState(brain);
 }
 

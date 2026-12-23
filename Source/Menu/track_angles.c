@@ -464,22 +464,22 @@ void CTrackResource_AccessResourceSection(void) {
  * @return one when the subtype is the one its kind requires, otherwise zero.
  * @behavior Expects subtype 5 for kind 1, 4 for kind 9 and 3 for kind 10, and answers zero for every other kind.
  */
-int Menu_IsTrackRequestItem(PakDirectoryEntryKindView *rec) {
+int Menu_IsTrackRequestItem(CMenuItem *rec) {
     int result = 0;
 
-    switch (rec->kind) {
+    switch (rec->g) {
     case 1:
-        if (rec->subtype == 5) {
+        if (rec->b == 5) {
             result = 1;
         }
         break;
     case 9:
-        if (rec->subtype == 4) {
+        if (rec->b == 4) {
             result = 1;
         }
         break;
     case 10:
-        if (rec->subtype == 3) {
+        if (rec->b == 3) {
             result = 1;
         }
         break;

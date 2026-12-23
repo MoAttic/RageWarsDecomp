@@ -47,7 +47,7 @@ Parameters:
 ### Encoded_DrawTextEntryCursor
 
 ```c
-void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, void *third, MenuStyle *style);
+void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuStyle *style);
 ```
 
 Draws the blinking cursor of the code entry field.
@@ -66,7 +66,7 @@ Parameters:
 ### Encoded_UpdateTextEntryCursor
 
 ```c
-s32 Encoded_UpdateTextEntryCursor(void *entry, CheatMenuInputView *menu);
+s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu);
 ```
 
 Advances the blink timer of the code entry cursor.
@@ -99,7 +99,7 @@ Returns: zero.
 ### Encoded_InsertTextEntryCharacter
 
 ```c
-s32 Encoded_InsertTextEntryCharacter(TextEntryBufferView *textEntry);
+s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry);
 ```
 
 Adds the selected character to the code entry.

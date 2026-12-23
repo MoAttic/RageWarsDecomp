@@ -56,18 +56,6 @@ Behavior:
 
 - Menu object exposing a slot count at offset 0x48 and the array of slot values that follows at offset 0x5C.
 
-### struct MenuOverlayTargetView
-
-```c
-struct MenuOverlayTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu overlay object exposing its flags at offset 0x12 and its target pointer at offset 0x38.
-
 ### struct MenuSlotValueArrayView
 
 ```c
@@ -175,30 +163,6 @@ No docblock yet.
 Behavior:
 
 - Audio mixer menu object with four handler widgets and a muted flag for each of them.
-
-### struct MenuKeyListView
-
-```c
-struct MenuKeyListView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu object holding a list of key entries with an owner pointer, current index and entry count.
-
-### struct MenuTextTargetView
-
-```c
-struct MenuTextTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu text object exposing its flags at offset 0x12 and its target pointer at offset 0x30.
 
 ## Functions
 

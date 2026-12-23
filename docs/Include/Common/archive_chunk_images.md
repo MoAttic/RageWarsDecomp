@@ -92,18 +92,6 @@ Behavior:
 
 - Pool of pending image releases. Holds a resource array with its count and a timer array with its count.
 
-### struct WidgetRecordValueQuadView
-
-```c
-struct WidgetRecordValueQuadView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a widget record exposing four 32 bit values at offset 0x2C.
-
 ### struct ArchiveOwnedImageEntry
 
 ```c
@@ -233,5 +221,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [archivedata](../Frontend/archivedata.md), [frontend_address_symbols](../Frontend/frontend_address_symbols.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [archivedata](../Frontend/archivedata.md), [frontend_address_symbols](../Frontend/frontend_address_symbols.md)
 - Related Blobs: none

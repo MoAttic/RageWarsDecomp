@@ -68,18 +68,6 @@ Behavior:
 
 - View of a body object used when applying a bone twist impulse. Exposes the velocity vector at offset 0x30.
 
-### struct ActorMatrixPackFlagsView
-
-```c
-struct ActorMatrixPackFlagsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of an actor exposing the matrix pack flag word at offset 0x17C.
-
 ### struct ObjectList
 
 ```c
@@ -139,18 +127,6 @@ No docblock yet.
 Behavior:
 
 - Minimal camera view. Exposes the matrices value at offset 0x8 and the style value at offset 0x10.
-
-### struct ActorAnimationResourceView
-
-```c
-struct ActorAnimationResourceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of an actor for animation playback. Exposes position, resource and flags, the animation time and the owner pointer.
 
 ### struct AnimInfo
 

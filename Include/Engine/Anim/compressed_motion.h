@@ -44,29 +44,6 @@ struct BoneRotationIndexPair {
 };
 typedef struct BoneRotationIndexPair BoneRotationIndexPair;
 
-/**
- * View of the frame selection that drives joint interpolation.
- *
- * @behavior Holds the bone index pairs, the initial orientations, the translation and rotation frame tables,
- *    the byte offsets of the first and next rotation and translation frames, and the blend fraction between
- *    them.
- */
-struct BoneRotationTrackView {
-    char * boneIndexPairs;
-    char pad0[0x4 - 0x0 - sizeof(char*)];
-    char * initialOrientations;
-    void * translationFrames;
-    void * rotationFrames;
-    char padC[0x10 - 0xC - sizeof(void*)];
-    s32 rotationFirst;
-    char pad10[0x14 - 0x10 - sizeof(s32)];
-    s32 rotationNext;
-    s32 translationFirst;
-    s32 translationNext;
-    f32 frameBlend;
-};
-typedef struct BoneRotationTrackView BoneRotationTrackView;
-
 
 struct Curve;
 struct LocalDecodeRange;

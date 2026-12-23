@@ -1320,7 +1320,7 @@ void Player_UpdateFragTagSelection(s8 *world) {
     s32 playerIndex;
     FragTagSelectedTeamProfileView *rotatingPlayerProfile;
     FragTagSelectedTeamProfileView *chosenPlayerProfile;
-    PlayerCameraTargetView *allPlayersView;
+    GameplayCamera *allPlayersView;
     FragTagCameraView *rotatingView;
     FragTagCameraView *chosenView;
     FragTagCameraView *flippedView;
@@ -1400,17 +1400,17 @@ void Player_UpdateFragTagSelection(s8 *world) {
                             playerProfile = player->profile;
                             if (playerProfile->assigned == 0) {
                                 allPlayersView = player->view;
-                                if ((allPlayersView != 0) && (allPlayersView->disabled == 0)) {
+                                if ((allPlayersView != 0) && (allPlayersView->messageList.flag == 0)) {
                                     Onscrn_SetupSpriteMode((s32) g_playerHudSpriteMode);
-                                    allPlayersViewWidth = allPlayersView->viewportWidth;
-                                    allPlayersViewHeight = allPlayersView->viewportHeight;
+                                    allPlayersViewWidth = allPlayersView->viewWidth;
+                                    allPlayersViewHeight = allPlayersView->viewHeight;
                                     scaled5x = allPlayersViewWidth * banner_half;
                                     scaled5y = allPlayersViewHeight * banner_half;
                                     allPlayersScaleX = allPlayersViewWidth / (f32) g_hudReferenceViewportWidth;
                                     allPlayersScaleY = allPlayersViewHeight / (f32) g_hudReferenceViewportHeight;
                                     OnScreen_DrawSpriteResource(507, 0,
-                                        (s16) (s32) ((allPlayersView->viewportX + scaled5x) - (allPlayersScaleX * banner_size)),
-                                        (s16) (s32) ((allPlayersView->viewportY + scaled5y) - (allPlayersScaleY * banner_size)),
+                                        (s16) (s32) ((allPlayersView->viewLeft + scaled5x) - (allPlayersScaleX * banner_size)),
+                                        (s16) (s32) ((allPlayersView->viewTop + scaled5y) - (allPlayersScaleY * banner_size)),
                                         allPlayersScaleX, allPlayersScaleY, 1);
                                 }
                                 player->profile->fragTagEnabled = 1;
@@ -2140,9 +2140,9 @@ void Playerai_StopInactivePlayerSounds(char *game) {
                 f32 saved_value;
 
                 base = &((ObjRecV5 *)(actor))->actorBlock;
-                old_value = ((FragTagSelectionActorView *)actor)->value86C;
+                old_value = ((ObjRecV5 *)actor)->controllerState;
                 saved_value = g_frameElapsedTime;
-                ((FragTagSelectionActorView *)actor)->flags |= 0x200;
+                ((ObjRecV5 *)actor)->actorBlock.flags |= 0x200;
                 base->value = 16;
                 base->flags &= 0xFFFDFFFF;
                 Gobjinst_UpdateActorController(base);

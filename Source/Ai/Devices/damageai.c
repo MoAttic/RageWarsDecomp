@@ -329,9 +329,9 @@ block_10:
  * @param hitState Breakable hit state view.
  * @behavior A hit that makes the actor active also makes it non solid and hidden.
  */
-void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, BreakableHitStateView *hitState) {
+void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, ActorMotionState *hitState) {
     char *nested = breakableHitContext->descriptor;
-    if (hitState->active != 0 &&
+    if (hitState->actionPending != 0 &&
         (((struct Descriptor *)nested)->damage.flags & 0x4) != 0) {
         unsigned int flags = breakableHitContext->flags;
         flags &= ~0x2000;

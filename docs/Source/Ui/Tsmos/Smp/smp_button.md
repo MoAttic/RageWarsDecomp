@@ -179,7 +179,7 @@ Returns: always zero.
 ### SmpButton_SelectNextListEntry
 
 ```c
-s32 SmpButton_SelectNextListEntry(struct MenuKeyListView *menu, void *second, void *third, s32 active);
+s32 SmpButton_SelectNextListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active);
 ```
 
 On a press, steps the list selection forward with wrap, points the item widget at it and plays a sound.
@@ -200,7 +200,7 @@ Returns: always zero.
 ### SmpButton_SelectPreviousListEntry
 
 ```c
-s32 SmpButton_SelectPreviousListEntry(struct MenuKeyListView *menu, void *second, void *third, s32 active);
+s32 SmpButton_SelectPreviousListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active);
 ```
 
 On a press, steps the list selection back with wrap, points the item widget at it and plays a sound.

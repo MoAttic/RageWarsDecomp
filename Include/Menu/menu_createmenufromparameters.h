@@ -6,9 +6,9 @@ struct LayeredText;
 int Menu_CountLineChars(struct LayeredText *item);
 struct MenuCreationParameters;
 struct MenuBuildEntry;
-struct StyledMenuTextEntryView;
+struct MenuBuildEntry;
 struct StyledMenuTextPanel;
-extern void Menu_DrawStyledMenuText(struct MenuBuildEntry *option, struct StyledMenuTextEntryView *entry, s32 unusedDirection, struct StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
+extern void Menu_DrawStyledMenuText(struct MenuBuildEntry *option, struct MenuBuildEntry *entry, s32 unusedDirection, struct StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
 extern void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32 third, s32 fourth);
 extern struct PreviewWidget *Menu_SelectPreviewModel(struct MenuPreviewSelectionView *widget,int selection,int kind);
 

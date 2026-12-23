@@ -9,8 +9,7 @@ struct SharedPlayer;
 #include "Common/libsn_and_resident_callbacks.h"
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Ai/Player/player_placeplayerforround.h"
-struct PlayerSequenceRunEndStateView;
-typedef struct PlayerSequenceRunEndStateView PlayerSequenceRunEndStateView;
+struct AiController;
 
 
 
@@ -60,15 +59,7 @@ extern float g_playerLateralLeapDuration;
 
 
 
-struct PlayerSequenceRunEndStateView;
-/**
- * @behavior Overlays a player record to expose the burst request and the action flag frame counter used at the end of a run.
- */
-struct PlayerSequenceRunEndStateView {
-    unsigned char padding_0[572];
-    s32 burstRequest;
-    s32 actionFlagFrames;
-};
+struct AiController;
 
 extern float g_playerLateralLeapNegativeInputSpeed;
 

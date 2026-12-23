@@ -143,8 +143,8 @@ void Playerai_UpdateDamageTimers(void *actor) {
             }
             damageSource = ((CPlayerDamageOverTime *)(damageEffect))->m_pDamageSource;
             if (damageSource != 0 && *(u8 *)damageSource == 1 &&
-                (((DamageSourceFlagsView *)(damageSource))->flags & 0x300000) &&
-                (((DamageSourceFlagsView *)(damageSource))->statusFlags & 0x200)) {
+                (((SharedPlayer *)(damageSource))->views1C.view100_8.flags & 0x300000) &&
+                (((SharedPlayer *)(damageSource))->views122C.view122C_2.options & 0x200)) {
                 frameDamage *= g_playerDamageTimerFrameScale.value;
             }
             if (((CPlayerDamageOverTime *)(damageEffect))->m_bIsInflator != 0) {
@@ -971,10 +971,10 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
 
     target = 0.0f;
     effect = (char *)&((Player *)(player))->hud;
-    if (((struct WeaponChargeAmmunitionView *)(g_weaponInfoByType[((Player *)(player))->selectedAction]))->ammunition <= 0
+    if (((Config *)(g_weaponInfoByType[((Player *)(player))->selectedAction]))->a <= 0
         || ((Player *)(player))->chargeEnabled == 0
         || (g_gameSettings.counters.m_bFragTagOn != 0
-                && ((struct FragTagProfileFlagView *) ((Player *) player)->profile)->fragTagEnabled != 0)) {
+                && ((struct Record *) ((Player *) player)->profile)->fragTagEnabled != 0)) {
         do {
             ((Player *)(player))->chargeEnabled = 0;
             state = ((Shared_Effect *)(effect))->state;
@@ -1003,7 +1003,7 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
  */
 void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
     PlayerRangedPitchLimits *range;
-    PlayerRangedPitchStateView *actor;
+    SharedPlayer *actor;
     s32 value;
     f32 amount;
 
@@ -1021,8 +1021,8 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
 
     object = event->actor;
     actor = object->controller;
-    amount = -actor->rangedPitch;
-    if (actor->action == 15) {
+    amount = -actor->views5E8.view724_71.pitch;
+    if (actor->views5E8.view650_17.action == 15) {
         amount += g_playerBodyFlagStatePitchOffset;
     }
     PitchMatrix(matrix, amount / (f32)range->pitchDivisor);
@@ -1554,7 +1554,7 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
     char *orientation;
 
     object = ((PlayerProfileAttachmentView *)(weaponActor))->owner;
-    handOffset = ((struct WeaponHandOffsetView *) g_weaponInfoByType[((Player *) object)->selectedAction])->handOffset;
+    handOffset = ((SharedTrackCamera *) g_weaponInfoByType[((Player *) object)->selectedAction])->position;
     if (g_weaponHandMirrorX != 0) {
         handOffset.x = -handOffset.x;
     }

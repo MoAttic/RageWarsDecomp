@@ -140,18 +140,6 @@ Behavior:
 
 - Reserves the space of one slot status so the menu can step through a table of them.
 
-### struct FlaggedRosterView
-
-```c
-struct FlaggedRosterView
-```
-
-Partial view of a roster entry whose flag byte sits at offset 0x148.
-
-Behavior:
-
-- Lets the roster menu test the flag of an entry.
-
 ## Functions
 
 None.

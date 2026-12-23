@@ -164,18 +164,6 @@ Behavior:
 
 - Holds the handler that Events_DispatchCallback calls for an event kind.
 
-### struct ClipEventTargetView
-
-```c
-struct ClipEventTargetView
-```
-
-Target fields the clip event reads.
-
-Behavior:
-
-- Holds the target type, the pointer to its kind and the stored value.
-
 ### struct ActorEventsSpawnRiderImpactEffect
 
 ```c
@@ -503,7 +491,7 @@ Returns: The size scale.
 ### Events_PlayClipEvent
 
 ```c
-void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s32 unusedEventKind, CVector3 soundPosition, Clip clipParams);
+void Events_PlayClipEvent(s32 unusedSource, BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition, Clip clipParams);
 ```
 
 Plays the positioned sound of a clip event.

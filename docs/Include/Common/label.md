@@ -8,18 +8,6 @@ Source: `Include/Common/label.h`
 
 ## Data
 
-### struct PreviewPositionView
-
-```c
-struct PreviewPositionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a preview model exposing its world position vector.
-
 ### struct Object49C
 
 ```c
@@ -32,18 +20,6 @@ Behavior:
 
 - Partial view of an overlay object that exposes the value word at offset 0x49C.
 
-### struct PreviewFacingView
-
-```c
-struct PreviewFacingView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a preview model exposing its facing vector.
-
 ### struct PreviewAngleView
 
 ```c
@@ -55,18 +31,6 @@ No docblock yet.
 Behavior:
 
 - Partial view of a preview model exposing its rotation angle.
-
-### struct FrontendPreviewMenuView
-
-```c
-struct FrontendPreviewMenuView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a frontend preview menu that exposes the start of its model data.
 
 ### struct ProfileStatisticsScreen
 
@@ -137,5 +101,5 @@ None.
 ## Related
 
 - Uses: [aiprofile](aiprofile.md), [menu_model_preview](menu_model_preview.md), [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [frontend_drawmodelpreview](../Frontend/frontend_drawmodelpreview.md), [results_player_panels](../Frontend/results_player_panels.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [frontend_drawmodelpreview](../Frontend/frontend_drawmodelpreview.md), [results_player_panels](../Frontend/results_player_panels.md)
 - Related Blobs: none

@@ -49,8 +49,7 @@ struct WeaponSwitchActionView {
 
 extern float g_weaponSpinClampedFeedback;
 
-struct WeaponNormalFireActionView;
-typedef struct WeaponNormalFireActionView WeaponNormalFireActionView;
+struct WeaponFireState;
 
 extern float g_weaponFireInitialValue;
 
@@ -130,19 +129,7 @@ extern float g_weaponPermissionNoticeDuration;
 
 extern float g_weaponSideYawSpeedScale;
 
-struct WeaponNormalFireActionView;
-/**
- * Player fields of the normal fire action.
- * @behavior The normal fire action reads and writes the fire request flag through this layout.
- */
-struct WeaponNormalFireActionView {
-    char pad0[0x64];
-    f32 reservedFloat;
-    char pad64[0x130 - 0x64 - sizeof(f32)];
-    f32 reservedFloatB;
-    char pad130[0x13C - 0x130 - sizeof(f32)];
-    s32 fireRequestFlag;
-};
+struct WeaponFireState;
 
 extern s32 Weapon_IsPrimarySwitchGroup(s32 weaponId);
 

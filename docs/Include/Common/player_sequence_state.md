@@ -8,18 +8,6 @@ Source: `Include/Common/player_sequence_state.h`
 
 ## Data
 
-### struct PlayerSequenceRunEndStateView
-
-```c
-struct PlayerSequenceRunEndStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose the burst request and the action flag frame counter used at the end of a run.
-
 ### struct PlayerStrafeVelocityView
 
 ```c

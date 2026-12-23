@@ -3,28 +3,9 @@
 #include "types.h"
 #include "Common/small_records.h"
 
-struct ControllerButtonFlagsView;
-/**
- * The button word of a controller.
- * @behavior Menus read which buttons are held through this layout.
- */
-struct ControllerButtonFlagsView {
-    char pad0[0xB0];
-    s32 buttons;
-};
-typedef struct ControllerButtonFlagsView ControllerButtonFlagsView;
+struct ControllerProfile;
 
-struct ControllerAxesView;
-/**
- * The stick position of a controller.
- * @behavior Menus read how far the stick leans left, right, up or down through this layout.
- */
-struct ControllerAxesView {
-    char pad0[0xC6];
-    s8 x;
-    s8 y;
-};
-typedef struct ControllerAxesView ControllerAxesView;
+struct StickInput;
 
 struct Object6C;
 /**

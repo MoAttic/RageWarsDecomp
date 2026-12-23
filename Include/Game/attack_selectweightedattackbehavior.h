@@ -16,15 +16,6 @@ struct WeightSource {
     f32 third;
 };
 /**
- * Brain fields used to select a weighted attack.
- * @behavior Attack selection reads the actor and writes the selected behavior through this layout.
- */
-struct WeightedAttackSelectionBrainView {
-    void * actor;
-    char pad0[0x230 - 0x0 - sizeof(void*)];
-    s32 selectedBehavior;
-};
-/**
  * Attack behavior definition field.
  * @behavior Attack selection reads the address of the attack definition through this layout.
  */

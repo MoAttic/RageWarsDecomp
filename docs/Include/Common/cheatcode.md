@@ -32,18 +32,6 @@ Behavior:
 
 - Holds one menu table entry made of a pointer followed by three padding words.
 
-### struct CheatMenuInputView
-
-```c
-struct CheatMenuInputView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the cheat menu state and the input word that the cheat entry handler reads.
-
 ### struct EncodedTextEntry
 
 ```c
@@ -65,5 +53,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
 - Related Blobs: none

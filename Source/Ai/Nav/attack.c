@@ -29,8 +29,8 @@ s32 UpdateCloseAttack(void *brainAddress) {
 void Attack_SelectWeightedAttackBehavior(void *brainAddress) {
     s32 selectedBehavior;
     ActorDefinitionHeader *attackDefinition =
-        (ActorDefinitionHeader *)(((struct AttackBehaviorDefinitionView *) (((struct WeightedAttackSelectionBrainView *) brainAddress)->actor))->attackDefinitionAddress);
+        (ActorDefinitionHeader *)(((struct AttackBehaviorDefinitionView *) (((Brain *) brainAddress)->player))->attackDefinitionAddress);
     selectedBehavior = Reselect_ChooseWeightedAttackBehavior((struct WeightSource *)&attackDefinition->flags);
-    (((struct WeightedAttackSelectionBrainView *) brainAddress)->selectedBehavior) = selectedBehavior;
+    (((Brain *) brainAddress)->combat) = selectedBehavior;
     Scaled_SetBehaviourState(brainAddress, selectedBehavior);
 }

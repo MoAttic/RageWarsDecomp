@@ -58,7 +58,7 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
         }
     }
     if (hit->speed != 0.0f && hit->speed <= hit->timer) {
-        Actor_RequestActorState(ctx, (BreakableHitStateView *)hit, 1);
+        Actor_RequestActorState(ctx, (ActorMotionState *)hit, 1);
     }
 }
 
@@ -77,7 +77,7 @@ void Action_UpdateBreakableHit(BreakableHitContext *ctx, ActorMotionState *hit) 
  * @param hitState Hit state with the team and active flag.
  * @behavior A breakable object is destroyed once forced or once enough hits land.
  */
-void Action_ResolveBreakableHit(void *breakableHitContext, BreakableHitStateView *hitState) {
+void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hitState) {
     ResourceManagerState local;
     s8 factor;
     f32 scale;
@@ -92,10 +92,10 @@ void Action_ResolveBreakableHit(void *breakableHitContext, BreakableHitStateView
     if (((BreakableHitContext *)(breakableHitContext))->forced == 1) {
         destroy = 1;
     } else {
-        team = hitState->team;
+        team = hitState->contactTeam;
         if (((BreakableHitContext *)(breakableHitContext))->teamIdFirst != team || ((BreakableHitContext *)(breakableHitContext))->teamIdSecond != team) {
             destroy = 0;
-        } else if (hitState->active != 0 && !(((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
+        } else if (hitState->actionPending != 0 && !(((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
             destroy = 1;
         } else if (((BreakableHitContext *)(breakableHitContext))->hitCount < 3 && (((BreakableHitContext *)(breakableHitContext))->flags & 0x400)) {
             destroy = ((BreakableHitContext *)(breakableHitContext))->flaggedHitCount

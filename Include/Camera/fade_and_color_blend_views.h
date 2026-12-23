@@ -41,28 +41,6 @@ struct Overlay {
     u8 alpha;
 };
 /**
- * A shake emitter with its position, scale and three channels.
- * @behavior An emitter shakes the camera along three channels, and each has its own value and rate.
- */
-struct ShakeEmitterChannelView {
-    char pad0[0xA8];
-    CVector3 position;
-    char padA8[0xB4 - 0xA8 - sizeof(CVector3)];
-    f32 scale;
-    char padB4[0xB8 - 0xB4 - sizeof(f32)];
-    s32 firstValue;
-    char padB8[0xBC - 0xB8 - sizeof(s32)];
-    f32 firstRate;
-    char padBC[0xCC - 0xBC - sizeof(f32)];
-    s32 secondValue;
-    char padCC[0xD0 - 0xCC - sizeof(s32)];
-    f32 secondRate;
-    char padD0[0xE0 - 0xD0 - sizeof(f32)];
-    s32 thirdValue;
-    char padE0[0xE4 - 0xE0 - sizeof(s32)];
-    f32 thirdRate;
-};
-/**
  * The state of a lens flare effect.
  * @behavior A lens flare is shown or hidden by its enabled word, and its scale and angle start from defaults.
  */

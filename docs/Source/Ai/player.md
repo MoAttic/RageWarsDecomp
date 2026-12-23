@@ -138,7 +138,7 @@ Parameters:
 ### Weapons_TargetShielded
 
 ```c
-static inline s32 Weapons_TargetShielded(TargetLockTargetView *target);
+static inline s32 Weapons_TargetShielded(NavActor *target);
 ```
 
 Reports whether the target's view has an active shield.
@@ -152,7 +152,7 @@ Returns: 1 when shielded, otherwise 0.
 ### Playerai_CanLockTarget
 
 ```c
-s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetView *target);
+s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target);
 ```
 
 Checks whether the attacker's current weapon can lock onto the target, by weapon, target kind, state and obstruction.
@@ -1164,7 +1164,7 @@ Parameters:
 ### Playerai_GetSequenceFade
 
 ```c
-f32 Playerai_GetSequenceFade(PlayerSequenceFadeView *rampState);
+f32 Playerai_GetSequenceFade(Player *rampState);
 ```
 
 Returns the sequence fade value ramped from the state value, 1 when overridden.

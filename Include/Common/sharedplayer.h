@@ -436,8 +436,7 @@ typedef struct ActorEmitterSource ActorEmitterSource;
 struct AttackBehaviorDefinitionView;
 typedef struct AttackBehaviorDefinitionView AttackBehaviorDefinitionView;
 
-struct FragTagProfileFlagView;
-typedef struct FragTagProfileFlagView FragTagProfileFlagView;
+struct Record;
 
 struct LinkedWorldFlagsView;
 typedef struct LinkedWorldFlagsView LinkedWorldFlagsView;
@@ -477,14 +476,7 @@ struct NavigationNodeOwnerView {
 };
 
 
-struct FragTagProfileFlagView;
-/**
- * @behavior Partial view of a player profile exposing the frag tag enable byte at offset 0x8F.
- */
-struct FragTagProfileFlagView {
-    char pad0[0x8F];
-    u8 fragTagEnabled;
-};
+struct Record;
 
 extern float g_particleSimulationTimeScale;
 

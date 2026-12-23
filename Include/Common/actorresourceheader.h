@@ -77,14 +77,7 @@ struct BodyGobjinstApplyBoneTwistImpulse {
 
 
 
-struct ActorMatrixPackFlagsView;
-/**
- * @behavior View of an actor exposing the matrix pack flag word at offset 0x17C.
- */
-struct ActorMatrixPackFlagsView {
-    char pad0[0x17C];
-    s32 matrixPackFlags;
-};
+struct LevelActor;
 
 struct ObjectList;
 /**
@@ -138,8 +131,7 @@ struct Scratch;
 typedef struct Scratch Scratch;
 
 
-struct ActorMatrixPackFlagsView;
-typedef struct ActorMatrixPackFlagsView ActorMatrixPackFlagsView;
+struct LevelActor;
 
 struct Camera;
 /**
@@ -162,26 +154,9 @@ extern const float g_actorDefaultOffsetValue;
 extern const float g_affinePackUnsignedThresholdPairs[6][2];
 
 
-struct ActorAnimationResourceView;
-typedef struct ActorAnimationResourceView ActorAnimationResourceView;
+union NavActor;
 
-struct ActorAnimationResourceView;
-/**
- * @behavior View of an actor for animation playback. Exposes position, resource and flags, the animation time and the owner pointer.
- */
-struct ActorAnimationResourceView {
-    char pad0[0x8];
-    CVector3 position;
-    char pad14[0xC4 - 0x14];
-    s32 resource;
-    char padC8[8];
-    s32 resourceFlags;
-    char padD4[0x100 - 0xD4];
-    s32 flags;
-    f32 animationTime;
-    char pad108[0x1D8 - 0x108];
-    char * owner;
-};
+union NavActor;
 
 struct ResourceLookupPointerView;
 typedef struct ResourceLookupPointerView ResourceLookupPointerView;

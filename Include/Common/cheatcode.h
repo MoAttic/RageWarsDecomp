@@ -24,15 +24,7 @@ struct MenuPointerEntry {
 typedef signed int ( *MenuChoiceEventHandler)(void *, signed int, signed int, signed int, signed int);
 
 
-struct CheatMenuInputView;
-/**
- * @behavior Views the cheat menu state and the input word that the cheat entry handler reads.
- */
-struct CheatMenuInputView {
-    s16 state;
-    char pad2[0x1E];
-    s32 input;
-};
+struct NameSpinnerMenu;
 
 extern int g_persistedOptionUnlockFlags[];
 
@@ -58,6 +50,5 @@ typedef struct CheatCode CheatCode;
 
 extern void Preview_DrawMenuModelItem_Setupresults(char *);
 
-struct CheatMenuInputView;
-typedef struct CheatMenuInputView CheatMenuInputView;
+struct NameSpinnerMenu;
 #endif

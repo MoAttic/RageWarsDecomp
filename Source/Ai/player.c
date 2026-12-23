@@ -290,13 +290,13 @@ case 7:
                 Scene_FindModelIdIndex(&g_world, ammoPickupType);
                 existingAmmoPickup = ((struct Player *)player)->projectiles[((struct Player *)player)->projectileIndex];
                 if (existingAmmoPickup != 0) {
-                    ((struct Shared_ProjectileView *)existingAmmoPickup)->flags = (u16) (((struct Shared_ProjectileView *)existingAmmoPickup)->flags | 1);
+                    ((EffectSlot *)existingAmmoPickup)->flags = (u16) (((EffectSlot *)existingAmmoPickup)->flags | 1);
                     retiredAmmoPickup = ((struct Player *)player)->projectiles[((struct Player *)player)->projectileIndex];
-                    if (((struct Shared_ProjectileView *)retiredAmmoPickup)->flags & 8) {
+                    if (((EffectSlot *)retiredAmmoPickup)->flags & 8) {
                         SetN64_RecycleGlobalEffectNode(retiredAmmoPickup);
                     } else {
                         Scene_SetLevelRecordStateBit(&g_world, retiredAmmoPickup, 1);
-                        Link_DispatchObjectLinks(((struct Shared_ProjectileView *)((struct Player *)player)->projectiles[((struct Player *)player)->projectileIndex])->source, 0x400, player);
+                        Link_DispatchObjectLinks(((EffectSlot *)((struct Player *)player)->projectiles[((struct Player *)player)->projectileIndex])->owner, 0x400, player);
                     }
                 }
                 ammoDropActorKind = ((struct Player *)player)->objectId;
@@ -1015,8 +1015,8 @@ void Player_DrawHeldWeapon(void *player, GameplayCamera *camera) {
  * @param target Target view to test.
  * @return 1 when shielded, otherwise 0.
  */
-static inline s32 Weapons_TargetShielded(TargetLockTargetView *target) {
-    View *view = target->view;
+static inline s32 Weapons_TargetShielded(NavActor *target) {
+    View *view = target->player.views5DC.view5DC_1.view;
     if (view == NULL) {
         return 0;
     }
@@ -1029,19 +1029,19 @@ static inline s32 Weapons_TargetShielded(TargetLockTargetView *target) {
  * @return 1 when the target can be locked, otherwise 0.
  * @behavior A target can be locked only when the weapon supports locking, the target kind and state allow it, and nothing blocks the line.
  */
-s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetView *target) {
+s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, NavActor *target) {
     s16 weapon;
     s8 mode;
     s32 canLock;
 
     weapon = attacker->weaponId;
     if (weapon == 18) {
-        if (target->renderFlags & 0x300000) {
-            if (!(target->definition->flags & 0x20)) {
+        if (target->actor.flags & 0x300000) {
+            if (!(target->actor.definition->flags & 0x20)) {
                 return 0;
             }
-            mode = target->targetLockState;
-            if (mode == 38 || mode == weapon || target->health == 0) {
+            mode = target->actor.animationMarker;
+            if (mode == 38 || mode == weapon || target->actor.active == 0) {
                 return 0;
             }
             if (!Weapons_TargetShielded(target)) {
@@ -1049,23 +1049,23 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetVie
             }
             return 0;
         }
-        if (target->definition->kind == 1) {
-            if (!(target->definition->flags & 0x2400)) {
+        if (target->actor.definition->kind == 1) {
+            if (!(target->actor.definition->flags & 0x2400)) {
                 return 0;
             }
-            mode = target->targetLockState;
+            mode = target->actor.animationMarker;
             if (mode == 33 || mode == 52 || mode == 60 || mode == 61) {
                 return 0;
             }
-            if (target->health != 0) {
+            if (target->actor.active != 0) {
                 return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->targetProbeState, target) == 0;
             }
             return 0;
         }
     }
-    switch (target->definition->kind) {
+    switch (target->actor.definition->kind) {
     case 4:
-        if (target->health != 0) {
+        if (target->actor.active != 0) {
             return Cbarrel_TestTargetEyeObstruction(attacker, &attacker->targetProbeState, target) == 0;
         }
         return 0;
@@ -1074,8 +1074,8 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetVie
         return 0;
     case 11:
         canLock = 0;
-        mode = target->targetLockState;
-        if (mode != 38 && mode != 18 && target->health != 0 && !Weapons_TargetShielded(target)) {
+        mode = target->actor.animationMarker;
+        if (mode != 38 && mode != 18 && target->actor.active != 0 && !Weapons_TargetShielded(target)) {
             canLock = 1;
         }
         return canLock;
@@ -1084,7 +1084,7 @@ s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetVie
 }
 
 struct TargetLockAttackerView;
-struct TargetLockTargetView;
+union NavActor;
 
 
 /**
@@ -1920,11 +1920,11 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     held = (&g_playerFlyYawInputScale)[1];
     Graphu64_EaseValueToward(&((LevelActor *)(bodyActor))->yaw,
                   ((LevelActor *)bodyActor)->yaw +
-                      (f32)((ControllerAxesView *)((Player *)player)->weaponAnimation)->x * g_playerFlyYawInputScale,
+                      (f32)((StickInput *)((Player *)player)->weaponAnimation)->x * g_playerFlyYawInputScale,
                   held);
     Graphu64_EaseValueToward(&((Player *)(player))->pitchOffset,
                   ((Player *)player)->pitchOffset +
-                      (f32)-((ControllerAxesView *)((Player *)player)->weaponAnimation)->y * g_playerFlyPitchInputScale,
+                      (f32)-((StickInput *)((Player *)player)->weaponAnimation)->y * g_playerFlyPitchInputScale,
                   held);
 
     value = ((Player *)player)->forward;
@@ -3656,7 +3656,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
                 }
                 if (count1 != 512) {
                     scale = 4;
-                    ((TransientWorldPlayerSlotView *)(((s32)world + count1 * scale)))->itemSlots = node;
+                    ((ControllerProfile *)(((s32)world + count1 * scale)))->effectPool.free.tail = node;
                     ((TransientPlayerWorldCounts *)(world))->itemCount1 = count1 + 1;
                 }
                 count1 = 2888;
@@ -4205,12 +4205,12 @@ void Playerai_UpdateHeldWeaponPose(void *player) {
  * @return The fade value up to 1.
  * @behavior The caller gets how far the sequence screen fade has ramped, which is full when something overrides it.
  */
-f32 Playerai_GetSequenceFade(PlayerSequenceFadeView *rampState) {
+f32 Playerai_GetSequenceFade(Player *rampState) {
     f32 value;
     f32 scaled;
     f32 initial;
-    initial = rampState->value - 285.0f;
-    if (rampState->override != 0) {
+    initial = rampState->recoveryTime - 285.0f;
+    if (rampState->collisionState != 0) {
         value = 1.0f;
     } else {
         scaled = initial * 0.06666667f;
@@ -5085,19 +5085,19 @@ void Playerai_DrawCachedModelAndShadow(void *actorIn, s32 shadowMode) {
     void *animationResource;
     Player *actor;
     GameplayCamera *message;
-    ActorAnimationResourceView *object = actorIn;
+    NavActor *object = actorIn;
 
-    if (object->flags & 0x40000) {
-        animationResource = Cache_RequestResource(0, object->resource, object->resource, object->resourceFlags, 4, 0, 0, g_playerModelResourceTag, 1);
+    if (object->actor.flags & 0x40000) {
+        animationResource = Cache_RequestResource(0, object->actor.resource, object->actor.resource, object->actor.resourceFlags, 4, 0, 0, g_playerModelResourceTag, 1);
         if (animationResource != 0) {
-            actor = (Player *)object->owner;
+            actor = (Player *)object->actor.controller;
             Gobjinst_UpdateModelBounds(actorIn, (s32)SetN64_GetPackSection(*(void **)animationResource, 0));
             if (shadowMode != 0) {
                 message = actor->camera;
                 if (message != 0) {
-                    viewOffset.x = message->position.x - object->position.x;
+                    viewOffset.x = message->position.x - object->owner.position.x;
                     viewOffset.y = 0.0f;
-                    viewOffset.z = actor->camera->position.z - object->position.z;
+                    viewOffset.z = actor->camera->position.z - object->owner.position.z;
                     GameObject_DrawBlobShadow(actorIn, &viewOffset, shadowMode);
                 }
             }
@@ -6414,8 +6414,8 @@ void Playerai_UpdateRunEndTransition(void *runEndPlayer)
     return;
   }
   ContPad_ClearControllerInput(((Player *)runEndPlayer)->tuning);
-  ((struct PlayerSequenceRunEndStateView *) ((char *) ((Player *) runEndPlayer)->controller))->burstRequest = 0;
-  ((struct PlayerSequenceRunEndStateView *) ((char *) ((Player *) runEndPlayer)->controller))->actionFlagFrames = 0;
+  ((AiController *) ((char *) ((Player *) runEndPlayer)->controller))->fireRequested = 0;
+  ((AiController *) ((char *) ((Player *) runEndPlayer)->controller))->actionFlagFrames = 0;
 }
 
 /**

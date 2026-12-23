@@ -427,11 +427,11 @@ void Node_AssignArchiveHandle(void *object, int value) {
  * @param fourth fourth value.
  * @behavior The record holds the four values in order afterwards.
  */
-void Node_SetRecordValueQuad(struct WidgetRecordValueQuadView *record, s32 first, s32 second, s32 third, s32 fourth) {
-    record->values[0] = first;
-    record->values[1] = second;
-    record->values[2] = third;
-    record->values[3] = fourth;
+void Node_SetRecordValueQuad(struct UiWidget *record, s32 first, s32 second, s32 third, s32 fourth) {
+    record->words[0] = first;
+    record->words[1] = second;
+    record->words[2] = third;
+    record->words[3] = fourth;
 }
 
 /* Draws a widget's variant image: when Widget_ComputeWidgetBounds accepts the widget at the position, picks the

@@ -221,7 +221,7 @@ struct AudioInstanceLimitOwner {
 };
 
 
-struct AudioInstrumentPackView;
+struct GameAudioContext;
 
 struct AudioSoundCell;
 
@@ -395,7 +395,7 @@ typedef struct SoundContext SoundContext;
 
 struct LinkPair;
 
-struct AudioInstrumentPackView;
+struct GameAudioContext;
 
 struct ChannelSet;
 typedef struct ChannelSet ChannelSet;

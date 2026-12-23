@@ -51,7 +51,7 @@ struct RenderBufferResources;
 
 struct RenderBufferResources;
 
-struct ControllerButtonFlagsView;
+struct ControllerProfile;
 
 
 struct DialogPlayerState;

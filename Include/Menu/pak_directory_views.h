@@ -3,15 +3,6 @@
 #include "types.h"
 #include "Common/note_state.h"
 /**
- * Partial view of a pak directory entry with its kind byte at offset 0x11 and its subtype after it.
- * @behavior Tells the pak browser what kind of note a directory entry holds.
- */
-struct PakDirectoryEntryKindView {
-    char pad[0x11];
-    unsigned char kind;
-    unsigned char subtype;
-};
-/**
  * An opaque 0x68 byte pak device record.
  * @behavior Reserves the space of one controller pak device that the pak code passes around as one block.
  */

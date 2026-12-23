@@ -710,7 +710,7 @@ void Turret_MoveTargetIntoTurretSpace(void *ownerActor, struct RotationObject *o
  * @param event Effect event with the node index and owner.
  * @behavior The turret's gun nods up and down and its base turns to follow the aim.
  */
-void Turret_SpecialEffects(void *actor, ActorEffectEventView *event) {
+void Turret_SpecialEffects(void *actor, Shared_PoseContext *event) {
     TurretAimOwnerView *eventOwner;
     CTurretIntelligence *turretInfo;
     TurretAimOwnerView *headingOwner;
@@ -720,10 +720,10 @@ void Turret_SpecialEffects(void *actor, ActorEffectEventView *event) {
     eventOwner = event->actor;
     track = (void *)eventOwner->definition;
     turretInfo = &track->segment;
-    if (event->eventIndex == turretInfo->m_GunNode) {
+    if (event->index == turretInfo->m_GunNode) {
         PitchMatrix(actor, eventOwner->pitch);
     }
-    if (event->eventIndex == turretInfo->m_RotNode) {
+    if (event->index == turretInfo->m_RotNode) {
         headingOwner = event->actor;
         RollMatrix(actor,
                       headingOwner->targetHeading -
@@ -775,7 +775,7 @@ int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, Tur
  * @return 1 when nothing or the target blocks the ray, otherwise 0.
  * @behavior A nonzero result means nothing blocks the line from one player's eyes to another's.
  */
-s32 AI_DynTurretCanSeePlayer(Player *player, TurretTargetVisibilityView *rider, Player *other) {
+s32 AI_DynTurretCanSeePlayer(Player *player, NavRider *rider, Player *other) {
     CVector3 from;
     CVector3 to;
     f32 lift;
@@ -783,9 +783,9 @@ s32 AI_DynTurretCanSeePlayer(Player *player, TurretTargetVisibilityView *rider, 
 
     Graphu64_SubtractVectors(&to, &other->pos, &player->pos);
     lift = 0.5f;
-    from.x = rider->aim.x;
-    from.y = rider->aim.y;
-    from.z = rider->aim.z;
+    from.x = rider->nav.aim.x;
+    from.y = rider->nav.aim.y;
+    from.z = rider->nav.aim.z;
     from = player->pos;
     from.y += Gobjinst_GetActorHeight(player) * lift;
     to = other->pos;

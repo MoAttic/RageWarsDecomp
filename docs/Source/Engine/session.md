@@ -112,18 +112,6 @@ Behavior:
 
 - Holds the word that records whether the backdrop pool was cleared.
 
-### struct RoundSessionItemStateView
-
-```c
-struct RoundSessionItemStateView
-```
-
-Round state fields of the game session.
-
-Behavior:
-
-- Holds a reserved word and the base of the selection key.
-
 ## Functions
 
 ### SetN64_GetPackSize

@@ -22,7 +22,7 @@ typedef struct Shape Shape;
 struct ActorCPlatformCollisionPushActorFromBox;
 struct CollisionProbe;
 struct InputCPlatformCollisionLiftActorToSurface;
-struct PlatformSavedCollisionQueryView;
+struct ActorCPlatformCollisionPushActorFromBox;
 struct RayCornerBounds;
 struct SurfaceHit;
 extern void CPlatformCollision_MarkBlocked(void *first, void *second);
@@ -34,7 +34,7 @@ extern void CPlatformCollision_PushActorFromBox(struct ActorCPlatformCollisionPu
 extern void CPlatformCollision_PushActorFromCylinder(struct ActorCPlatformCollisionPushActorFromBox *actor, struct PlatformCollisionEntryOwner *owner, struct RayCornerBounds *bounds, struct SurfaceHit *query, struct CollisionProbe *input);
 
 
-extern void CPlatformCollision_LiftActorToSurface(struct PlatformSavedCollisionQueryView *actor, void *owner, struct InputCPlatformCollisionLiftActorToSurface *input, struct SurfaceHit *query);
+extern void CPlatformCollision_LiftActorToSurface(struct ActorCPlatformCollisionPushActorFromBox *actor, void *owner, struct InputCPlatformCollisionLiftActorToSurface *input, struct SurfaceHit *query);
 struct ActorCPlatformCollisionProcessRiderMotion;
 struct SourceBarrelUpdateActorController;
 void CPlatformCollision_ProcessRiderMotion(struct ActorCPlatformCollisionProcessRiderMotion *actor, struct SourceBarrelUpdateActorController *input);

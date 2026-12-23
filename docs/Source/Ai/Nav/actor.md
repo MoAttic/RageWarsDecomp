@@ -113,6 +113,6 @@ Returns: 1 when the state is now set, otherwise 0 when no entry matches.
 
 ## Related
 
-- Uses: [source](../../../Include/Ai/source.md), [defs](../../Engine/defs.md), [gregion](../../Engine/gregion.md)
+- Uses: [defs](../../Engine/defs.md), [gregion](../../Engine/gregion.md)
 - Used By: none
 - Related Blobs: none

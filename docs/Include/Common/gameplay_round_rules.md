@@ -32,18 +32,6 @@ Behavior:
 
 - Profile view used when picking frag tag players, exposing the team, assigned flag and selected flag.
 
-### struct PlayerCameraTargetView
-
-```c
-struct PlayerCameraTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Camera view of a player used as a target, holding position, orientation, transform matrix, viewport rectangle and a disabled flag.
-
 ### struct FragTagActiveProfileView
 
 ```c

@@ -255,16 +255,16 @@ void *Gsky_FindScreenMessage(int messageId) {
  * @param value Value stored in all three channels.
  * @param pos Emitter position.
  */
-static inline void Camera_InitShakeEmitter(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
+static inline void Camera_InitShakeEmitter(GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
-    obj->position = pos;
-    obj->scale = scale;
-    obj->firstValue = value;
-    obj->firstRate = a;
-    obj->secondValue = value;
-    obj->secondRate = b;
-    obj->thirdValue = value;
-    obj->thirdRate = c;
+    obj->shake.m_vPos = pos;
+    obj->shake.m_Radius = scale;
+    obj->shake.x.mode = value;
+    obj->shake.x.value = a;
+    obj->shake.y.mode = value;
+    obj->shake.y.value = b;
+    obj->shake.z.mode = value;
+    obj->shake.z.value = c;
 }
 
 /**
@@ -278,7 +278,7 @@ static inline void Camera_InitShakeEmitter(ShakeEmitterChannelView *obj, f32 a, 
  * @param pos Emitter position.
  * @behavior A shake emitter starts at a position with three rates and a strength, and the camera shakes as the player nears it.
  */
-void Gsky_StartScaledShake(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
+void Gsky_StartScaledShake(GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos)
 {
     if (obj != 0) {
         f32 k = k_cameraInitialBobRateY[1];

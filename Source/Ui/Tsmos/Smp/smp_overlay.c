@@ -377,7 +377,7 @@ s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
  * @behavior Follows the link of the overlay shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
-    struct MenuOverlayTargetView *child;
+    struct MenuWidget *child;
 
     MarkMenuEventHandled();
     if (kind != 1) {
@@ -393,10 +393,10 @@ s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 event
     if (!(child->flags & 0x10)) {
         return 0;
     }
-    if (child->target == 0) {
+    if (child->text == 0) {
         return 0;
     }
-    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->target);
+    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->text);
     return 0;
 }
 
@@ -410,7 +410,7 @@ s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 event
  * @behavior Follows the link of the text widget shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
-    struct MenuTextTargetView *child;
+    struct MenuWidget *child;
 
     MarkMenuEventHandled();
     if (kind != 1) {
@@ -426,10 +426,10 @@ s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
     if (!(child->flags & 0x10)) {
         return 0;
     }
-    if (child->target == 0) {
+    if (child->next == 0) {
         return 0;
     }
-    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->target);
+    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->next);
     return 0;
 }
 

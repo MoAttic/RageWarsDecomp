@@ -76,26 +76,13 @@ extern int g_navigationNodeCount;
 
 extern float g_actorSceneMaskHealthScale;
 
-struct NavigationChaseResetView;
-/**
- * A bot's chase state with its target and arrival flag.
- * @behavior Resetting a chase reads and clears the bot's target, close attack state and arrival flag through this layout.
- */
-struct NavigationChaseResetView {
-    unsigned char padding_0[104];
-    s32 target;
-    unsigned char padding_6C[436];
-    s32 closeAttackState;
-    unsigned char padding_224[20];
-    s32 arrived;
-};
+struct Brain;
 
 extern float g_actorSceneMaskHealthLimits;
 
 
 
-struct NavigationChaseResetView;
-typedef struct NavigationChaseResetView NavigationChaseResetView;
+struct Brain;
 
 
 

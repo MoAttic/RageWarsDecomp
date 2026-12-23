@@ -16,9 +16,9 @@ typedef struct BreakableDamageScaleView BreakableDamageScaleView;
 
 struct ActorMotionState;
 struct BreakableHitContext;
-struct BreakableHitStateView;
+struct ActorMotionState;
 extern void Action_UpdateBreakableHit(struct BreakableHitContext *ctx, struct ActorMotionState *hit);
-extern void Action_ResolveBreakableHit(void *breakableHitContext, struct BreakableHitStateView *hitState);
+extern void Action_ResolveBreakableHit(void *breakableHitContext, struct ActorMotionState *hitState);
 extern void Action_ToggleActorState(void *actor, void *requestContext);
 extern void Action_DeactivateBreakable(struct BreakableHitContext *breakableHitContext);
 extern void Action_RequestInactiveState(void *a, void *b);

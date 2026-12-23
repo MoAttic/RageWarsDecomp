@@ -35,6 +35,6 @@ struct WeaponInfo {
 typedef struct WeaponInfo WeaponInfo;
 
 extern void Weapon_UpdateHeldAlternateFire(void *weaponActor, void *attack);
-struct WeaponNormalFireActionView;
-extern void Weapon_UpdateNormalFireAction(void *actor, struct WeaponNormalFireActionView *attack);
+struct WeaponFireState;
+extern void Weapon_UpdateNormalFireAction(void *actor, struct WeaponFireState *attack);
 #endif

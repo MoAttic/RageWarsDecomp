@@ -947,24 +947,24 @@ void *Pickup_FindTargetedEntry(s32 pickupId) {
 void Pickup_TryCollectActor(void *actor, void *pickup) {
     u16 collectedFlags;
 
-    if (((struct Shared_ProjectileView *)pickup)->flags & 8) {
-        if (!(((struct Shared_ProjectileView *)pickup)->stateFlags & 1)) {
+    if (((EffectSlot *)pickup)->flags & 8) {
+        if (!(((EffectSlot *)pickup)->state & 1)) {
             return;
         }
-    } else if (((struct Shared_ProjectileView *)pickup)->flags & 1) {
+    } else if (((EffectSlot *)pickup)->flags & 1) {
         return;
     }
     if (Pickup_DispatchHandler(actor, pickup, InstHdr_GetActorType(pickup)) == 0) {
         return;
     }
-    collectedFlags = ((struct Shared_ProjectileView *)pickup)->flags | 1;
-    ((struct Shared_ProjectileView *)pickup)->flags = collectedFlags;
+    collectedFlags = ((EffectSlot *)pickup)->flags | 1;
+    ((EffectSlot *)pickup)->flags = collectedFlags;
     if (collectedFlags & 8) {
         SetN64_RecycleGlobalEffectNode(pickup);
         return;
     }
     Scene_SetLevelRecordStateBit(&g_world, pickup, 1);
-    Link_DispatchObjectLinks(((struct Shared_ProjectileView *)pickup)->source, 0x400, actor);
+    Link_DispatchObjectLinks(((EffectSlot *)pickup)->owner, 0x400, actor);
 }
 
 

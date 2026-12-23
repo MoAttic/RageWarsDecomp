@@ -154,7 +154,7 @@ void TeamSelect_DrawWeaponWheel(CBarrel *menu, s32 unusedView, s32 viewPlayer) {
  * @behavior The caller learns which of eight directions the stick points to, or that it rests in the dead zone.
  */
 s32 TeamSelect_GetEightWayStickSlot(TeamMenuPlayerControllerView *player) {
-    ControllerAxesView *controller;
+    StickInput *controller;
     s8 x;
     s8 y;
     controller = player->controller;
@@ -208,12 +208,12 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
     s16 weapon;
     s16 alternate;
 
-    held = ((struct ControllerButtonFlagsView *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
+    held = ((ControllerProfile *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
     if (Playerai_IsRoundEndState(player) != 0) {
         held = 0;
     }
     if (g_gameSettings.counters.m_bFragTagOn != 0
-            && ((struct FragTagProfileFlagView *) ((Player *) player)->profile)->fragTagEnabled == 1) {
+            && ((struct Record *) ((Player *) player)->profile)->fragTagEnabled == 1) {
         held = 0;
         menu->m_Mode = 3;
     }
@@ -871,7 +871,7 @@ void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, voi
  * @behavior The player's team is confirmed when the confirm button is held, and the menu choice clears.
  */
 s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
-    if (((((struct ControllerButtonFlagsView *) (((struct TeamMenuPlayerLinksView *) player)->controller))->buttons) & 0x8000)
+    if (((((ControllerProfile *) (((struct TeamMenuPlayerLinksView *) player)->controller))->buttons) & 0x8000)
             && ((((struct Record *) (((struct TeamMenuPlayerLinksView *) player)->options))->team) != 0xFF)) {
         (((struct Object6C *) menu)->value) = -1;
         return 1;
@@ -890,7 +890,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     s32 result;
     s32 value;
     char *entry;
-    flags = ((struct ControllerButtonFlagsView *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
+    flags = ((ControllerProfile *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
     state = *(s32 *)menu;
     if ((state == 0) || (state == 3)) {
         if ((g_gameSettings.counters.teams != 0) &&
@@ -905,24 +905,24 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     ((Player *)(player))->locked = 1;
     ((Player *)(player))->lockState = 1;
     result = Cteamselect_GetFourWayStickSlot(player);
-    if (result != ((TeamMenuSelectionPairView *)(menu))->hover) {
+    if (result != ((TeamMenu *)(menu))->hover) {
         if (result != -1) {
             entry = (char *)menu + result * sizeof(TeamMenuSlotView);
             value = ((Entry *)(entry))->team;
             if (((Entry *)(entry))->enabled != 0) {
                 if ((s16)value < 0) {
-                    ((TeamMenuSelectionPairView *)(menu))->hover = -1;
+                    ((TeamMenu *)(menu))->hover = -1;
                     return;
                 }
-                if (result != ((TeamMenuSelectionPairView *)(menu))->cursor) {
-                    ((TeamMenuSelectionPairView *)(menu))->cursor = result;
+                if (result != ((TeamMenu *)(menu))->cursor) {
+                    ((TeamMenu *)(menu))->cursor = result;
                 }
                 ((struct Record *) ((Player *) player)->profile)->team = value;
             } else {
                 return;
             }
         }
-        ((TeamMenuSelectionPairView *)(menu))->hover = result;
+        ((TeamMenu *)(menu))->hover = result;
     }
 }
 

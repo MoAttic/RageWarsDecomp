@@ -75,18 +75,9 @@ struct MenuCountedSlotValueArrayView {
     s32 values[1];
 };
 
-struct MenuOverlayTargetView;
-/**
- * @behavior Menu overlay object exposing its flags at offset 0x12 and its target pointer at offset 0x38.
- */
-struct MenuOverlayTargetView {
-    char pad[0x12];
-    u16 flags;
-    char pad14[0x38 - 0x14];
-    void *target;
-};
+struct MenuWidget;
 
-struct MenuOverlayTargetView;
+struct MenuWidget;
 
 extern void SmpButton_WrapButtonWidget(s32 widgetId);
 
@@ -214,31 +205,12 @@ struct RecordSmpButtonEnsureButtonWrapper;
 typedef struct RecordSmpButtonEnsureButtonWrapper RecordSmpButtonEnsureButtonWrapper;
 
 struct Key;
-struct MenuKeyListView;
+struct MenuListWidget;
 struct SmpButtonOwnerView;
-/**
- * @behavior Menu object holding a list of key entries with an owner pointer, current index and entry count.
- */
-struct MenuKeyListView {
-    char pad0[0x44];
-    struct SmpButtonOwnerView *owner;
-    struct Key entries[(0x110 - 0x48) / 20];
-    s32 index;
-    s32 count;
-};
 
-struct MenuTextTargetView;
-/**
- * @behavior Menu text object exposing its flags at offset 0x12 and its target pointer at offset 0x30.
- */
-struct MenuTextTargetView {
-    char pad[0x12];
-    u16 flags;
-    char pad14[0x30 - 0x14];
-    void *target;
-};
+struct MenuWidget;
 
-struct MenuTextTargetView;
+struct MenuWidget;
 
 struct Child;
 #endif

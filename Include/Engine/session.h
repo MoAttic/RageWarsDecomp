@@ -253,17 +253,6 @@ extern void SetN64_EmptyFrameDirectionHookSecondUs(void);
 
 extern void SetN64_EmptySessionHookSecondEuX(void);
 
-/**
- * Round state fields of the game session.
- *
- * @behavior Holds a reserved word and the base of the selection key.
- */
-struct RoundSessionItemStateView {
-    char pad0[0x26DB8];
-    s32 reservedWord;
-    char padAfterReservedWord[0x1C];
-    s32 selectionKeyBase;
-};
 
 extern void SetN64_StartSkippablePreRoundCinema(s32 sessionAddress);
 

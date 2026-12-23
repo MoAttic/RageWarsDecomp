@@ -70,7 +70,7 @@ Parameters:
 ### Menu_DrawStyledMenuText
 
 ```c
-void Menu_DrawStyledMenuText(MenuBuildEntry *option, StyledMenuTextEntryView *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
+void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode);
 ```
 
 Draws one line of styled menu text.
@@ -85,6 +85,8 @@ Parameters:
 - `entry`: text entry that holds the style.
 - `unusedDirection`: direction, not used.
 - `menu`: panel that holds the fade and alpha.
+- `text`: text pointer to draw.
+- `forceTileMode`: nonzero to draw the text in tile mode.
 
 ### Menu_DrawMenuOptionSprite
 

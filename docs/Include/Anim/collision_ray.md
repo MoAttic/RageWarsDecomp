@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](animation_frame.md) | [Up](../../Home.md) | [Next](../Audio/audio_chooseweightedsoundvariant.md)
+[Prev](animation_frame.md) | [Up](../../Home.md) | [Next](../Audio/externs.md)
 
 # collision_ray
 
@@ -187,18 +187,6 @@ Result of a surface test.
 Behavior:
 
 - A surface test reports whether it hit, the hit point, the surface normal and the input and index it tested.
-
-### struct PlatformSavedCollisionQueryView
-
-```c
-struct PlatformSavedCollisionQueryView
-```
-
-Platform fields that hold a saved collision query.
-
-Behavior:
-
-- Platform code reads the flags and the saved surface hit through this layout.
 
 ### struct CollisionKindRecord
 

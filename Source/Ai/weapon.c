@@ -571,7 +571,7 @@ void Weapon_ApplyScaledSideYaw(void *obj, Event *event) {
  * @param attack Fire action state of the weapon.
  * @behavior A normal weapon fires while the trigger is held and switches to another weapon when its ammo runs out.
  */
-void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *attack) {
+void Weapon_UpdateNormalFireAction(void *actor, WeaponFireState *attack) {
     char *weaponActorView = (char *) actor;
     void *weaponOwner;
     s16 idx;
@@ -584,7 +584,7 @@ void Weapon_UpdateNormalFireAction(void *actor, WeaponNormalFireActionView *atta
     if (Player_HasAmmoForMode(weaponOwner, ((Player *)weaponOwner)->selectedAction) == 0) {
         ((Player *)weaponOwner)->weapon = Weaponai_FindNextUsableWeapon(weaponOwner);
     } else {
-        attack->fireRequestFlag = 1;
+        attack->mode = 1;
         if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((Player *)actor)->weaponFlags & WEAPON_FLAG_HOLD_ACTION)) {
             Actor_RequestActorState(actor, attack, action);
         }
@@ -760,7 +760,7 @@ void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
     s16 idx;
     s32 value;
 
-    actor = ((ActorAnimationResourceView *)weaponActor)->owner;
+    actor = ((NavActor *)weaponActor)->actor.controller;
     idx = ((Player *)(actor))->pose;
     value = g_weaponActionRecords[idx].action;
 
@@ -777,7 +777,7 @@ void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
             ((Player *)(actor))->weapon = Weaponai_FindNextUsableWeapon(actor);
         }
     } else if (Weaponai_TryRequestFiringState(weaponActor, attack) == 0 &&
-               !(((ActorAnimationResourceView *)weaponActor)->flags & 0x400)) {
+               !(((NavActor *)weaponActor)->actor.flags & 0x400)) {
         Actor_RequestActorState(weaponActor, attack, value);
     }
 }
@@ -885,8 +885,8 @@ void Weapon_ApproachSpinPhaseAndRelease(void *actor, struct WeaponFireState *fir
  * @behavior Effect event six lands shifted by the actor's pitch, so the effect follows where the weapon points.
  */
 void Weapon_TranslateEventSixByPitch(void *matrix, void *eventStorage) {
-    ActorEffectEventView *event = eventStorage;
-    if (event->eventIndex == 6) {
+    Shared_PoseContext *event = eventStorage;
+    if (event->index == 6) {
         LevelActor *actor = event->actor;
         TranslateMatrixLocal(matrix, 0.0f, actor->pitch, 0.0f);
     }

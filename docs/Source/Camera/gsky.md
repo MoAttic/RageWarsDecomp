@@ -217,7 +217,7 @@ Returns: The matching player, or null when none matches.
 ### Camera_InitShakeEmitter
 
 ```c
-static inline void Camera_InitShakeEmitter(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos);
+static inline void Camera_InitShakeEmitter(GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos);
 ```
 
 Fills an emitter with a position, scale and a shared value for each of its three channels with their rates.
@@ -235,7 +235,7 @@ Parameters:
 ### Gsky_StartScaledShake
 
 ```c
-void Gsky_StartScaledShake(ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos);
+void Gsky_StartScaledShake(GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, CVector3 pos);
 ```
 
 Configures an emitter with its position, scale, value and three rates converted by the shake rate constant.

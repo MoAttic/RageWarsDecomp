@@ -268,6 +268,6 @@ None.
 
 ## Related
 
-- Uses: [audio_chooseweightedsoundvariant](../Audio/audio_chooseweightedsoundvariant.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
+- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
 - Used By: [list_and_channel_views](../Audio/list_and_channel_views.md), [audioworld](../../Source/Engine/Audio/audioworld.md)
 - Related Blobs: none

@@ -56,18 +56,6 @@ Behavior:
 
 - Linked list node for a player view, carrying the model kind, the view pointer and the next node.
 
-### struct PlayerSequenceFadeView
-
-```c
-struct PlayerSequenceFadeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view exposing the sequence fade value at offset 0x840 and its override flag.
-
 ### struct PlayerViewListNode
 
 ```c
@@ -161,5 +149,5 @@ None.
 ## Related
 
 - Uses: [active](active.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md)
 - Related Blobs: none

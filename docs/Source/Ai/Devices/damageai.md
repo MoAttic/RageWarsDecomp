@@ -173,7 +173,7 @@ Parameters:
 ### DamageAI_ClearCollisionFlagsOnHit
 
 ```c
-void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, BreakableHitStateView *hitState);
+void DamageAI_ClearCollisionFlagsOnHit(BreakableHitContext *breakableHitContext, ActorMotionState *hitState);
 ```
 
 Clears the collision flags 0x2000 and 0x100 when the hit state is active and the descriptor damage flag 4 is set.

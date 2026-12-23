@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the request message queue with its 64 messages, the pending and active request lists, the lock and the interrupt mask.
 
-### struct CacheAllocationNodeView
-
-```c
-struct CacheAllocationNodeView
-```
-
-Allocation node of the resource cache.
-
-Behavior:
-
-- Holds the payload word and three reserved words.
-
 ### struct ResourceNodePair
 
 ```c

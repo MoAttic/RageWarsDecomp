@@ -20,18 +20,6 @@ Behavior:
 
 - State of the results options screen that holds its two sliding panels, focus item, heading and time text and banner blink timers.
 
-### struct ProfileWeaponOwnedView
-
-```c
-struct ProfileWeaponOwnedView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a profile that exposes the owned weapon flags byte at offset 0x11C.
-
 ### struct PlayerSettingsOptionRow
 
 ```c
@@ -137,5 +125,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [archivedata](../Frontend/archivedata.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [archivedata](../Frontend/archivedata.md)
 - Related Blobs: none

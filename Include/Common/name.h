@@ -186,13 +186,13 @@ struct RecordPAKInterfaceReassignLocalProfiles;
 extern char *g_pakProfileGameNames[];
 
 struct Shared_Item;
-struct WidgetLabelTextView;
+struct MenuWidget;
 /**
  * @behavior Represents one linked list menu item with a label widget, flags and a pointer to the next item.
  */
 struct Shared_Item {
     char pad0[0x8];
-    struct WidgetLabelTextView * label;
+    struct MenuWidget * label;
     char padC[0x6];
     u16 flags;
     char pad14[0x24];
@@ -249,13 +249,13 @@ struct SmpOverlaySlotsView;
 
 
 struct ItemFrontendRelabelSlotRows;
-struct WidgetLabelTextView;
+struct MenuWidget;
 /**
  * @behavior Views one frontend item slot row and exposes the label widget that is relabeled.
  */
 struct ItemFrontendRelabelSlotRows {
     char pad[0x8];
-    struct WidgetLabelTextView *label;
+    struct MenuWidget *label;
 };
 
 

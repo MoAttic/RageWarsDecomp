@@ -200,30 +200,6 @@ Behavior:
 
 - Lets menu code find the value an item edits through its target pointer.
 
-### struct MenuLocalizedTextItemView
-
-```c
-struct MenuLocalizedTextItemView
-```
-
-Partial view of a localized text item whose x and y positions sit at offsets 0x14 and 0x20.
-
-Behavior:
-
-- Lets menu code place a localized text item on screen.
-
-### struct TextEntryBufferView
-
-```c
-struct TextEntryBufferView
-```
-
-Partial view of a text entry item whose text buffer pointer sits at offset 0x14.
-
-Behavior:
-
-- Lets name entry code read and edit the characters typed so far.
-
 ## Functions
 
 None.

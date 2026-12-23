@@ -160,7 +160,7 @@ struct ResourceHashEntry;
 struct ResourceLoadRequest;
 typedef struct ResourceLoadRequest ResourceLoadRequest;
 
-struct CacheAllocationNodeView;
+struct FrontendVideoModeParameters;
 
 struct ResourceLoadRequest;
 

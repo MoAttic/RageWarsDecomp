@@ -109,22 +109,6 @@ struct HorizontalMovementSurfaceView {
     s8 z;
 };
 
-/**
- * Actor fields that horizontal movement reads and writes.
- *
- * @behavior Holds the actor kind, vertical speed, current position, flag word and yaw.
- */
-struct ActorHorizontalMovementView {
-    u8 kind;
-    char pad1[0x1f];
-    f32 vertical;
-    char pad24[4];
-    CVector3 current;
-    char pad34[4];
-    s32 flags;
-    char pad3c[0x30];
-    f32 yaw;
-};
 
 extern char g_actorDefinitionTable[];
 

@@ -2542,7 +2542,7 @@ void SetN64_DrawSkippablePreRoundCinema(void *session) { SetN64_DrawSessionWithA
 
 void SetN64_StartLevelIntroCinema(int sessionAddress) {
     Scene_ResetTransitionViewport();
-    SetN64_ResetPlayerItems(sessionAddress, ((RoundSessionItemStateView *)sessionAddress)->selectionKeyBase + 601);
+    SetN64_ResetPlayerItems(sessionAddress, ((GameSession *)sessionAddress)->selector + 601);
 }
 
 void SetN64_HandleLevelIntroCinemaInput(s32 session) {

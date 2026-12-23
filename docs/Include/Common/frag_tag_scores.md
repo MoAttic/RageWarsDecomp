@@ -320,18 +320,6 @@ Behavior:
 
 - Views a player record, exposing its alive flag and the pair of marker matrices at offset 0x1640.
 
-### struct TransientWorldPlayerSlotView
-
-```c
-struct TransientWorldPlayerSlotView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the world record slot that holds the pointer to the first item slot table at offset 0x144.
-
 ### struct Inventory
 
 ```c
@@ -392,18 +380,6 @@ Behavior:
 
 - Views the player fields that controller driven updates read, including controls, camera, health, selected weapon, tint state and visibility.
 
-### struct DamageSourceFlagsView
-
-```c
-struct DamageSourceFlagsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the flags word and the status flags word of a damage source.
-
 ### struct RulesWeaponsDrawTintedPlayer
 
 ```c
@@ -415,18 +391,6 @@ No docblock yet.
 Behavior:
 
 - Views the rules fields read when drawing a tinted player, namely the team setting at offset 0x54 and the color byte at offset 0x73.
-
-### struct FragTagSelectionActorView
-
-```c
-struct FragTagSelectionActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the actor fields read during frag tag selection, namely a flags word at offset 0x3E8 and a value word at offset 0x86C.
 
 ### struct Round
 

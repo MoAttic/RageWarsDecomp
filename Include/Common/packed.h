@@ -60,24 +60,7 @@ extern s32 Graphu64_NextRandomValue(void);
 
 extern float g_cachedSurfaceDefaultNormalY;
 
-struct GeometryEdgeDirectionView;
-/**
- * @behavior Views a geometry edge and exposes its direction vector at offset 0x18 and its unit direction vector at offset 0x24.
- */
-struct GeometryEdgeDirectionView {
-    char pad0[0x18];
-    f32 directionX;
-    char pad18[0x1C - 0x18 - sizeof(f32)];
-    f32 directionY;
-    char pad1C[0x20 - 0x1C - sizeof(f32)];
-    f32 directionZ;
-    char pad20[0x24 - 0x20 - sizeof(f32)];
-    f32 unitDirectionX;
-    char pad24[0x28 - 0x24 - sizeof(f32)];
-    f32 unitDirectionY;
-    char pad28[0x2C - 0x28 - sizeof(f32)];
-    f32 unitDirectionZ;
-};
+struct GeometryEdge;
 
 extern const float g_randomFloatRangeScale;
 
@@ -105,13 +88,12 @@ extern s32 Graphu64_IsPointOnPositiveEdgeSide(struct GeometryEdge *geometryEdge,
 struct Triangle;
 typedef struct Triangle Triangle;
 
-extern void Graphu64_NormalizeEdgeDirection(struct GeometryEdgeDirectionView *geometryEdge);
+extern void Graphu64_NormalizeEdgeDirection(struct GeometryEdge *geometryEdge);
 
 
-struct GeometryEdgeDirectionView;
-typedef struct GeometryEdgeDirectionView GeometryEdgeDirectionView;
+struct GeometryEdge;
 
-extern void Graphu64_NormalizeEdgeHorizontal(struct GeometryEdgeDirectionView *geometryEdge);
+extern void Graphu64_NormalizeEdgeHorizontal(struct GeometryEdge *geometryEdge);
 
 extern float g_cachedSurfaceCeilingAverageScale;
 

@@ -15,14 +15,7 @@ struct Player;
 extern s32 Playerai_IsSpeedAboveThreshold(struct Player *actor);
 
 
-struct WeaponChargeAmmunitionView;
-/**
- * @behavior Overlays the weapon charge record to expose its ammunition count at offset 8.
- */
-struct WeaponChargeAmmunitionView {
-    unsigned char padding_0[8];
-    short ammunition;
-};
+struct Config;
 
 
 
@@ -48,8 +41,7 @@ extern int Playerai_IsStateFifteen(struct SharedPlayer *player);
 
 extern float Playerai_SumActivePlayerDistances(void * roundContext, float * point);
 
-struct PlayerRangedPitchStateView;
-typedef struct PlayerRangedPitchStateView PlayerRangedPitchStateView;
+struct SharedPlayer;
 
 extern float g_playerBodyFlagStatePitchOffset;
 
@@ -78,16 +70,7 @@ extern void Playerai_ResetPlayerWeaponLock(void *lockedPlayerState);
 
 extern float g_playerOffsetMarkerScale;
 
-struct PlayerRangedPitchStateView;
-/**
- * @behavior Overlays a player record to expose its current action at offset 0x650 and its ranged pitch at offset 0x724.
- */
-struct PlayerRangedPitchStateView {
-    char pad0[0x650];
-    s16 action;
-    char pad650[0x724 - 0x650 - sizeof(s16)];
-    f32 rangedPitch;
-};
+struct SharedPlayer;
 
 
 

@@ -24,8 +24,7 @@ struct Def {
 typedef struct Def Def;
 struct Def;
 
-struct LevelActorArrayView;
-typedef struct LevelActorArrayView LevelActorArrayView;
+struct Shared_World;
 
 
 
@@ -69,16 +68,7 @@ extern int g_schedulerRdpBufferSetFlag;
 
 
 struct LevelActor;
-struct LevelActorArrayView;
-/**
- * @behavior Partial view of the world exposing the level actor array pointer at offset 0x138 and its count.
- */
-struct LevelActorArrayView {
-    char pad[0x138];
-    struct LevelActor *actors;
-    s32 pad13C;
-    s32 count;
-};
+struct Shared_World;
 
 extern float g_sceneImageVectorTolerance;
 

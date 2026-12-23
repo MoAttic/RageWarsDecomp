@@ -1043,11 +1043,11 @@ int InstHdr_FindActorModelEntry(void *actorStorage) {
  * @param object Surface key view.
  * @return The scalar, or 0.
  */
-f32 InstHdr_GetModelRecordValue20(struct ActorSurfaceKeyView *object) {
+f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object) {
     struct PlayerMovementScalarView *entry;
 
-    if (object->key != 0 && (object->key->flags & 1)) {
-        entry = Scene_GetModelRecordByIndexPointer(&g_world, object->key);
+    if (object->surface != 0 && (object->surface->flags & 1)) {
+        entry = Scene_GetModelRecordByIndexPointer(&g_world, object->surface);
         if (entry != 0) {
             return entry->scalar;
         }

@@ -25,8 +25,7 @@ extern float g_cameraShakeDistanceComplement;
 
 
 
-struct ShakeEmitterChannelView;
-typedef struct ShakeEmitterChannelView ShakeEmitterChannelView;
+struct GameplayCamera;
 
 
 
@@ -37,7 +36,7 @@ extern float k_cameraInitialBobAmplitudeY;
 struct Overlay;
 
 
-struct ShakeEmitterChannelView;
+struct GameplayCamera;
 
 
 

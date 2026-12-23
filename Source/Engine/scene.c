@@ -4622,18 +4622,18 @@ void Scene_FindTrackedActors(Shared_World *world) {
 
 /* Collects platform actors, records the special actor and selects one of three random states. */
 
-void Scene_CollectSecondarySpecialActors(LevelActorArrayView *scene) {
+void Scene_CollectSecondarySpecialActors(Shared_World *scene) {
  s32 count=0,i=9,offset=36;LevelActor *actor=scene->actors;
  g_sceneFlagReturnPickupActor=0;
  do {*(LevelActor **)((char *)g_sceneSpecialActorTables+offset)=0;i--;offset-=4;} while(i>=0);
  i=0;
- if(scene->count>0)do {
-  if(((struct Def *)actor->definition)->type==3) {if(((struct Def *)actor->definition)->id==3030){if(scene->count)g_sceneFlagReturnPickupActor=actor;else g_sceneFlagReturnPickupActor=actor;}}
+ if(scene->actorCapacity>0)do {
+  if(((struct Def *)actor->definition)->type==3) {if(((struct Def *)actor->definition)->id==3030){if(scene->actorCapacity)g_sceneFlagReturnPickupActor=actor;else g_sceneFlagReturnPickupActor=actor;}}
   else if(((struct Def *)actor->definition)->type==10) {if(actor->type==1614)g_sceneSpecialActorTables[count++]=actor;}
   if(count>=10)return;
   actor++;
 
- }while(++i<scene->count);
+ }while(++i<scene->actorCapacity);
  g_gameSettings.counters.m_nFragTagSkin=XPlus_NextRandomInteger()%3;
 }
 

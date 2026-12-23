@@ -59,17 +59,6 @@ struct WidgetFlagsView {
 };
 
 /**
- * Partial view of a label widget whose text pointer sits at offset 0x38.
- * @behavior Lets menu code read or replace the text a label shows.
- */
-struct WidgetLabelTextView {
-    char pad0[0x38];
-    void * text;
-};
-
-typedef struct WidgetLabelTextView WidgetLabelTextView;
-
-/**
  * Partial view of a record whose value word sits at offset 0x40.
  * @behavior Lets menu code read that value of the record.
  */

@@ -225,7 +225,7 @@ s32 SmpButton_DimListItemsWithSound(struct SmpControlItemListView *list) {
  * @return always zero.
  * @behavior Moves the selection to the next list entry on a press, wrapping from the last to the first, with a sound.
  */
-s32 SmpButton_SelectNextListEntry(struct MenuKeyListView *menu, void *second, void *third, s32 active) {
+s32 SmpButton_SelectNextListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active) {
     struct SmpButtonOwnerView *owner;
 
     if (active == 1) {
@@ -249,7 +249,7 @@ s32 SmpButton_SelectNextListEntry(struct MenuKeyListView *menu, void *second, vo
  * @return always zero.
  * @behavior Moves the selection to the previous list entry on a press, wrapping from the first to the last, with a sound.
  */
-s32 SmpButton_SelectPreviousListEntry(struct MenuKeyListView *menu, void *second, void *third, s32 active) {
+s32 SmpButton_SelectPreviousListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active) {
     struct SmpButtonOwnerView *owner;
 
     if (active == 1) {

@@ -1783,7 +1783,7 @@ Parameters:
 ### Graphu64_NormalizeEdgeHorizontal
 
 ```c
-void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge);
+void Graphu64_NormalizeEdgeHorizontal(GeometryEdge *geometryEdge);
 ```
 
 Stores the unit direction of an edge scaled by its horizontal length.
@@ -1799,7 +1799,7 @@ Parameters:
 ### Graphu64_NormalizeEdgeDirection
 
 ```c
-void Graphu64_NormalizeEdgeDirection(GeometryEdgeDirectionView *geometryEdge);
+void Graphu64_NormalizeEdgeDirection(GeometryEdge *geometryEdge);
 ```
 
 Stores the unit direction of an edge.

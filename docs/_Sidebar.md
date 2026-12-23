@@ -34,7 +34,6 @@
     - [player_updateplayercamera_layouts](Include/Ai/player_updateplayercamera_layouts.md)
     - [playerai_updatedelayeddamage__player](Include/Ai/playerai_updatedelayeddamage__player.md)
     - [shared_pickupgoalnode](Include/Ai/shared_pickupgoalnode.md)
-    - [source](Include/Ai/source.md)
     - [weapon_fire_state_table_row](Include/Ai/weapon_fire_state_table_row.md)
     - Devices
       - [actionai_layouts](Include/Ai/Devices/actionai_layouts.md)
@@ -62,7 +61,6 @@
     - [animation_frame](Include/Anim/animation_frame.md)
     - [collision_ray](Include/Anim/collision_ray.md)
   - Audio
-    - [audio_chooseweightedsoundvariant](Include/Audio/audio_chooseweightedsoundvariant.md)
     - [externs](Include/Audio/externs.md)
     - [list_and_channel_views](Include/Audio/list_and_channel_views.md)
     - [sequence_timing_records](Include/Audio/sequence_timing_records.md)

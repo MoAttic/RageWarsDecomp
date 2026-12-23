@@ -93,7 +93,7 @@ s32 CMenuProfile_CountReadyConnectedPlayers(void) {
 loop_1:
     if (*(s32 *) ((char *) g_controllerProfiles + controllerOffset) != 0) {
         connectedCount += 1;
-        if (((FlaggedRosterView *)rosterRecord)->flag == 0) {
+        if (((Ovldat10EncodedWordsBlock14RestLayout *)rosterRecord)->record49_patch_opcode == 0) {
             return 0;
         }
     }

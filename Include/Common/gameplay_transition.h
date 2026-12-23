@@ -14,19 +14,6 @@ struct Shared_PickupAmmoDefinition;
 
 #include "Common/aiprofile.h"
 
-typedef struct Shared_ProjectileView Shared_ProjectileView;
-/**
- * @behavior Partial view of a projectile, exposing its source, flag half word and state flags.
- */
-struct Shared_ProjectileView {
-    char pad0[0x14];
-    s32 source; /* 0x14 */
-    char pad18[0x184];
-    u16 flags; /* 0x19C */
-    char pad19E[0x32];
-    s32 stateFlags; /* 0x1D0 */
-};
-
 typedef struct Shared_PlayerSettingsView Shared_PlayerSettingsView;
 /**
  * @behavior Partial view of a player record used during round transitions, exposing character, active flag, effect and state.

@@ -82,7 +82,7 @@ Returns: the stored copy of the actor definition, or 0 when no definition exists
 ### Preview_SetPreviewPosition
 
 ```c
-void Preview_SetPreviewPosition(PreviewPositionView *preview, CVector3 v);
+void Preview_SetPreviewPosition(ModelPreview *preview, CVector3 v);
 ```
 
 Copies a vector into the preview's position.
@@ -99,7 +99,7 @@ Parameters:
 ### Preview_SetPreviewFacing
 
 ```c
-void Preview_SetPreviewFacing(PreviewFacingView *preview, CVector3 v);
+void Preview_SetPreviewFacing(ModelPreview *preview, CVector3 v);
 ```
 
 Copies a vector into the preview's facing.

@@ -32,18 +32,6 @@ Behavior:
 
 - Holds the translation track index and the rotation track index of one bone, with -1 meaning the bone uses its initial value.
 
-### struct BoneRotationTrackView
-
-```c
-struct BoneRotationTrackView
-```
-
-View of the frame selection that drives joint interpolation.
-
-Behavior:
-
-- Holds the bone index pairs, the initial orientations, the translation and rotation frame tables, the byte offsets of the first and next rotation and translation frames, and the blend fraction between them.
-
 ### struct PackedBitPair
 
 ```c
@@ -460,7 +448,7 @@ Returns: The resident resource data.
 ### Polytrak2_InterpolateJointTranslation
 
 ```c
-void Polytrak2_InterpolateJointTranslation(BoneRotationTrackView *animationLinks, s32 jointIndex, Triple *translationOut);
+void Polytrak2_InterpolateJointTranslation(AnimInfo *animationLinks, s32 jointIndex, Triple *translationOut);
 ```
 
 Computes the translation of one joint for the current frame pair.
@@ -478,7 +466,7 @@ Parameters:
 ### Polytrak2_InterpolateJointQuaternion
 
 ```c
-void Polytrak2_InterpolateJointQuaternion(BoneRotationTrackView *animationLinks, s32 jointIndex, CQuatern *cQuatern);
+void Polytrak2_InterpolateJointQuaternion(AnimInfo *animationLinks, s32 jointIndex, CQuatern *cQuatern);
 ```
 
 Computes the rotation of one joint for the current frame pair.

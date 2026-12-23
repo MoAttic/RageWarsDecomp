@@ -45,16 +45,7 @@ struct BreakableHitContext {
 
 
 
-struct BreakableHitStateView;
-/**
- * @behavior Views the team and active byte of a breakable actor so hit handling can test ownership and liveness.
- */
-struct BreakableHitStateView {
-    char pad0[0xCA];
-    s8 team;
-    char padCA[0xCB - 0xCA - sizeof(s8)];
-    s8 active;
-};
+struct ActorMotionState;
 
 struct Dest;
 
@@ -69,26 +60,17 @@ extern float k_actionMotionThreshold;
 
 
 
-struct BreakableHitStateView;
-typedef struct BreakableHitStateView BreakableHitStateView;
+struct ActorMotionState;
 
 struct BreakableHitContext;
 typedef struct BreakableHitContext BreakableHitContext;
 
-struct TurretTargetVisibilityView;
-typedef struct TurretTargetVisibilityView TurretTargetVisibilityView;
+union NavRider;
 
 
 
 
-struct TurretTargetVisibilityView;
-/**
- * @behavior Views the aim vector of a turret target so visibility checks can read where the target is aimed.
- */
-struct TurretTargetVisibilityView {
-    char pad0[0x130];
-    CVector3 aim;
-};
+union NavRider;
 
 
 struct LevelActor;

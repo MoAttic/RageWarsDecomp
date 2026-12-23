@@ -64,19 +64,10 @@ struct ActorSurfaceSampleVector {
     f32 c;
 };
 
-struct ActorSurfaceKeyView;
+struct Shared_PoseActor;
 
 struct StateFlags;
 
-/**
- * View of an actor's surface key.
- *
- * @behavior Exposes the pointer to the state flags of the surface at offset 0x14.
- */
-struct ActorSurfaceKeyView {
-    char pad[0x14];
-    struct StateFlags *key;
-};
 
 extern s32 InstHdr_IsActorControllerActive(char *actor);
 

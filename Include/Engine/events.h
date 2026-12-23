@@ -46,7 +46,7 @@ typedef struct Shield Shield;
 struct Shield;
 struct ActorEmitterSource;
 struct CameraEventsSpawnAttachedEffect;
-struct ClipEventTargetView;
+struct BoxContactActor;
 struct ContextEventsStartActorEmitter;
 struct EffectSpawnSourceView;
 struct Filter;
@@ -150,9 +150,7 @@ struct EventCallbackEntry;
 
 extern float k_clipEventDefaultScale;
 
-struct ClipEventTargetView;
-
-typedef struct ClipEventTargetView ClipEventTargetView;
+struct BoxContactActor;
 
 struct s_CEventValueFormat7a;
 
@@ -288,18 +286,6 @@ struct EventCallbackEntry {
     s32 unused;
 };
 
-/**
- * Target fields the clip event reads.
- *
- * @behavior Holds the target type, the pointer to its kind and the stored value.
- */
-struct ClipEventTargetView {
-    u8 type;
-    u8 pad1[0x17];
-    s32 *kind;
-    u8 pad1C[0xB4];
-    s32 value;
-};
 
 extern void Events_DispatchCallback(void *actor, void *source, s32 event, CVector3 position, struct ResourceManagerState state);
 
@@ -385,7 +371,7 @@ extern void Events_StartDisabledCameraEmitter(s32 sourceActor, s32 targetActor, 
 extern void Events_PostGameplayMessage(void *owner, struct LevelActor *actor, s32 event, Triple position, ResourceManagerState params);
 extern void Events_SpawnAttachedEffect(struct EffectSpawnSourceView *source, void *hostObject, s32 eventKind, Spawn spawn);
 extern s32 Events_SpawnPositionedEffect(s32 sourceActor, struct LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
-extern void Events_PlayClipEvent(s32 unusedSource, struct ClipEventTargetView *targetActor, s32 unusedEventKind, CVector3 soundPosition, struct Clip clipParams);
+extern void Events_PlayClipEvent(s32 unusedSource, struct BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition, struct Clip clipParams);
 extern void Events_RunActorNodeOperation(s32 actor, s32 unusedTarget, s32 unusedKind, CVector3 position);
 extern void Events_FireWithinHeightRange(struct LevelActor *sourceActor, s32 target, s32 kind, struct TripleEventsFireWithinHeightRange eventPosition, struct IntPair params);
 extern void Events_PlayTeamEffect(struct SoundActor *actor, struct SoundSource *source, s32 eventKind, CVector3 position, struct EventCounterParameters params);

@@ -1142,8 +1142,8 @@ void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 b
  * @return The payload address, or null when the allocation fails twice.
  */
 struct Record *Cache_AllocateMemory(s32 size) {
-    struct CacheAllocationNodeView *node;
-    struct CacheAllocationNodeView *current;
+    struct FrontendVideoModeParameters *node;
+    struct FrontendVideoModeParameters *current;
     s32 allocation_size;
     s32 counter;
     s32 counter2;
@@ -1224,9 +1224,9 @@ struct Record *Cache_AllocateMemory(s32 size) {
         }
     }
     if (current != 0) {
-        payload = current->payload;
+        payload = current->width;
         result = (struct Record *)(payload + 16);
-        *(struct CacheAllocationNodeView **)payload = current;
+        *(struct FrontendVideoModeParameters **)payload = current;
         return result;
     }
     return 0;

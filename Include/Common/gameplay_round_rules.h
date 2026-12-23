@@ -50,27 +50,6 @@ struct FragTagSelectionProfileView {
 };
 
 
-typedef struct PlayerCameraTargetView PlayerCameraTargetView;
-/**
- * @behavior Camera view of a player used as a target, holding position, orientation, transform matrix, viewport rectangle and a disabled flag.
- */
-struct PlayerCameraTargetView {
-    u8 pad0[0x128];
-    CVector3 position; /* 0x128 */
-    u8 pad134[0xC];
-    CQuatern orientation; /* 0x140 */
-    u8 pad150[0x10];
-    f32 transform[16]; /* 0x160 */
-    u8 pad1A0[0x29C - 0x1A0];
-    f32 viewportWidth; /* +0x29C: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
-    f32 viewportHeight; /* +0x2A0: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
-    f32 viewportX; /* +0x2A4: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
-    f32 viewportY; /* +0x2A8: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
-    char pad2AC[0x2B8];
-    s32 disabled; /* +0x564: src/Player_UpdateFragTagSelection_GameplayRoundRules.c */
-};
-
-
 
 typedef struct FragTagActiveProfileView FragTagActiveProfileView;
 /**

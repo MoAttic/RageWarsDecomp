@@ -44,18 +44,6 @@ Behavior:
 
 - An overlay fades in, holds and fades out by the timings stored here and never gets more opaque than its maximum.
 
-### struct ShakeEmitterChannelView
-
-```c
-struct ShakeEmitterChannelView
-```
-
-A shake emitter with its position, scale and three channels.
-
-Behavior:
-
-- An emitter shakes the camera along three channels, and each has its own value and rate.
-
 ### struct LensFlareEffectState
 
 ```c

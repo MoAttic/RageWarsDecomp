@@ -384,8 +384,7 @@ extern float g_playerFlyLeftSpeedScale;
 extern float g_movementHealthRegenerationSpeedThreshold;
 
 
-struct TargetLockTargetView;
-typedef struct TargetLockTargetView TargetLockTargetView;
+union NavActor;
 
 extern float g_playerFlyForwardSpeedDecay;
 
@@ -645,23 +644,8 @@ struct View;
 
 
 
-struct TargetLockTargetView;
+union NavActor;
 struct ActorDefinitionHeader;
-/**
- * @behavior Target view used for target locking, exposing the actor definition, render flags, health, lock state and view pointer.
- */
-struct TargetLockTargetView {
-    char pad0[0x18];
-    struct ActorDefinitionHeader * definition;
-    char pad18[0xE4];
-    s32 renderFlags;
-    char pad100[0x70];
-    s32 health;
-    char pad174[0x2C];
-    s8 targetLockState;
-    char pad1A4[0x437];
-    void * view;
-};
 
 extern float g_playerFlyStrafeAcceleration;
 
@@ -749,8 +733,8 @@ typedef struct ThrowPosition {
 } ThrowPosition;
 extern f32 g_playerHeavyThrowShakeStrength;
 extern f32 g_playerLightThrowShakeStrength;
-struct ShakeEmitterChannelView;
-extern void Gsky_StartScaledShake(struct ShakeEmitterChannelView *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, struct CVector3_t pos);
+struct GameplayCamera;
+extern void Gsky_StartScaledShake(struct GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, struct CVector3_t pos);
 
 /**
  * @behavior Animation state of one power HUD counter, holding its object pointer, state, screen position and last shown value.

@@ -58,8 +58,7 @@ extern void Cinema_ReleaseSequenceContext(void);
 
 
 
-struct ActorHorizontalMovementView;
-typedef struct ActorHorizontalMovementView ActorHorizontalMovementView;
+union NavActor;
 
 
 
@@ -100,7 +99,7 @@ struct CollisionState;
 typedef struct CollisionState CollisionState;
 
 
-struct ActorHorizontalMovementView;
+union NavActor;
 
 struct HorizontalMovementSurfaceView;
 typedef struct HorizontalMovementSurfaceView HorizontalMovementSurfaceView;

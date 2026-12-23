@@ -4005,7 +4005,7 @@ struct Selection {
     u8 pad1C4[4];
     s32 matches;
 };
-struct FragTagProfileFlagView;
+struct Record;
 struct Body;
 struct Character;
 struct Controller;
@@ -4070,7 +4070,7 @@ struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
 struct View;
-struct FragTagProfileFlagView;
+struct Record;
 struct Shared_AnimState;
 /**
  * @behavior Animation state view that exposes the active flag byte at offset 0xB.

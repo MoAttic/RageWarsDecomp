@@ -42,9 +42,15 @@
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */
 
-static inline s32 currentEnabled(ActorHorizontalMovementView *actor) {
-    if (actor->flags & 0x3000) return 1;
-    if (actor->flags & 0x4000) return InstHdr_GetActorMotionState(actor);
+/**
+ * Tells whether the actor lets material currents move it.
+ * @param actor actor whose motion flags are read.
+ * @return Nonzero when the current applies to the actor.
+ * @behavior Returns 1 for the always on flags, the motion state when the optional flag is set, and 0 otherwise.
+ */
+static inline s32 currentEnabled(NavActor *actor) {
+    if (actor->player.views1C.view38_2.flags & 0x3000) return 1;
+    if (actor->player.views1C.view38_2.flags & 0x4000) return InstHdr_GetActorMotionState(actor);
     return 0;
 }
 
@@ -59,8 +65,8 @@ static inline s32 currentEnabled(ActorHorizontalMovementView *actor) {
  * @param movement Movement vector that receives the push.
  * @param applyDirectionalCurrent Nonzero to add the directional current.
  */
-void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent) {
-    ActorHorizontalMovementView *rider;
+void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent) {
+    NavActor *rider;
     f32 speed;
     CVector3 v10,v20;
     f32 blendedYaw;
@@ -85,18 +91,18 @@ void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, Horizo
     u16 flags;
     CVector3 *actorCurrent;
 
-    if (actor->kind == 1) {
+    if (actor->actor.kind == 1) {
         rider=actor;
         actorCurrentEnabled=currentEnabled(actor);
-        riderMotionFlags = rider->flags & 3;
+        riderMotionFlags = rider->player.views1C.view38_2.flags & 3;
     } else {
         actorCurrentEnabled = 0;
         riderMotionFlags = 0;
     }
     if ((riderMotionFlags != 0) || ((actorCurrentEnabled == 0) && !(material->flags & 0x8000))) {
-        actor->current.x = 0.0f;
-        actor->current.y = 0.0f;
-        actor->current.z = 0.0f;
+        actor->actor.motionAngles.x = 0.0f;
+        actor->actor.motionAngles.y = 0.0f;
+        actor->actor.motionAngles.z = 0.0f;
         return;
     }
     if ((material->flags & 0x100) && (applyDirectionalCurrent != 0)) {
@@ -112,16 +118,16 @@ void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, Horizo
             if (flags & 0x400) {
                 currentYawStep = -currentYawStep;
             }
-            if (actor->kind == 1) {
-                actor->yaw = (f32) (actor->yaw + currentYawStep);
+            if (actor->actor.kind == 1) {
+                actor->actor.yaw = (f32) (actor->actor.yaw + currentYawStep);
             }
         }
-        if ((material->flags & 0x2000) && (actor->kind == 1)) {
+        if ((material->flags & 0x2000) && (actor->actor.kind == 1)) {
             rider=actor;
             v20=v10;
             v20.y = 0.0f;
             currentHeading = Graphu64_GetHorizontalAngle(&v20);
-            actorYaw = actor->yaw;
+            actorYaw = actor->actor.yaw;
             currentTargetYaw = currentHeading;
             blendedYaw = actorYaw;
             if (currentHeading != actorYaw) {
@@ -144,7 +150,7 @@ void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, Horizo
                 }
                 Graphu64_WrapPeriodicValue(&blendedYaw);
             }
-            rider->yaw = blendedYaw;
+            rider->actor.yaw = blendedYaw;
         }
     } else {
         v10.x = 0.0f;
@@ -153,21 +159,21 @@ void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, Horizo
     }
     currentBlend = (f32) material->strength * g_materialCurrentStrengthScales[0] * g_frameElapsedTime;
     currentBlend = ((currentBlend < 0.0f ? 0.0f : currentBlend) > 1.0f ? 1.0f : (currentBlend < 0.0f ? 0.0f : currentBlend));
-    actorCurrent=&actor->current;
+    actorCurrent=&actor->actor.motionAngles;
     Graphu64_InterpolateVector(actorCurrent, currentBlend, actorCurrent, &v10);
-    movement->x = (f32) (movement->x + actor->current.x);
-    movement->z = (f32) (movement->z + actor->current.z);
+    movement->x = (f32) (movement->x + actor->actor.motionAngles.x);
+    movement->z = (f32) (movement->z + actor->actor.motionAngles.z);
     if (material->flags & 0x100) {
         if (v10.y != 0.0f) {
-            actor->vertical = 0.0f;
+            actor->actor.position1.y = 0.0f;
         } else {
-            previousVerticalCurrent = actor->current.y;
-            actor->current.y = (f32) (previousVerticalCurrent + ((v10.y - previousVerticalCurrent) * 0.2f));
+            previousVerticalCurrent = actor->actor.motionAngles.y;
+            actor->actor.motionAngles.y = (f32) (previousVerticalCurrent + ((v10.y - previousVerticalCurrent) * 0.2f));
         }
-        actor->vertical = (f32) (actor->vertical + ((2.0f * (actor->current.y * 10.24f)) + 4.0f));
+        actor->actor.position1.y = (f32) (actor->actor.position1.y + ((2.0f * (actor->actor.motionAngles.y * 10.24f)) + 4.0f));
         return;
     }
-    actor->current.y += (v10.y-actor->current.y)*0.2f;
+    actor->actor.motionAngles.y += (v10.y-actor->actor.motionAngles.y)*0.2f;
 }
 
 /* Resets an object through Insthdr_ResetInstanceRenderIndices, then zeroes its position, motion angles,
@@ -990,7 +996,7 @@ CQuatern Gobjinst_BuildActorAimQuaternion(char *actor) {
             yaw.y = g_turretAimSine;
             yaw.z = 0.0f;
             yaw.w = Math_Cosf(angle);
-            MultiplyQuaternions(&result, &yaw, &((PlayerCameraTargetView *)weapon)->orientation);
+            MultiplyQuaternions(&result, &yaw, &((GameplayCamera *)weapon)->orientation);
         } else {
             angle = 1.5707964f;
             Player_BuildPlayerOrientation(player, &own);
@@ -2832,21 +2838,21 @@ void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void 
     CVector3 turned;
     CVector3 target;
 
-    if (((ActorAnimationResourceView *)(actor))->flags & 0x300000) {
+    if (((NavActor *)(actor))->actor.flags & 0x300000) {
         char *parent;
 
         offset.x = -offset.x;
         offset.z = -offset.z;
-        parent = ((Player *)((ActorAnimationResourceView *)actor)->owner)->camera;
+        parent = ((Player *)((NavActor *)actor)->actor.controller)->camera;
         if (parent != 0) {
             Graphu64_TransformPoint((char *)&((GameplayCamera *)parent)->viewOrient, &offset, &target);
         } else {
             Gobjinst_TransformVectorByActorAim(&turned, actor, offset);
-            Graphu64_AddVec3(&target, &((ActorAnimationResourceView *)(actor))->position, &turned);
+            Graphu64_AddVec3(&target, &((NavActor *)(actor))->owner.position, &turned);
         }
     } else {
         Gobjinst_TransformVectorByActorAim(&turned, actor, offset);
-        Graphu64_AddVec3(&target, &((ActorAnimationResourceView *)(actor))->position, &turned);
+        Graphu64_AddVec3(&target, &((NavActor *)(actor))->owner.position, &turned);
     }
     InstHdr_CopyActorPositionAndModel(actor, target, positionOut, modelOut, 1, 1);
 }
@@ -3337,12 +3343,12 @@ void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPoin
  */
 void Gobjinst_DispatchAttachmentEffects(void *actor, void *modelPack, s32 attachmentMaskIndex, s32 boneMatrices)
 {
-    ActorMatrixPackFlagsView *object = actor;
+    LevelActor *object = actor;
     AttachmentEventTableView *attachmentTable;
     s32 attachmentCount;
     s32 mask = 1 << attachmentMaskIndex;
     char *attachmentEntries;
-    if ((object->matrixPackFlags) & mask)
+    if ((object->mask) & mask)
     {
         attachmentTable = SetN64_GetPackSection(modelPack, 3);
         attachmentCount = attachmentTable->entryCount;
@@ -3570,8 +3576,8 @@ void Gobjinst_SampleBoneRotation(void *poseTrack, s32 boneIndex, CQuatern *outRo
  * @param boneIndex Bone to sample.
  * @param rotationOut Receives the rotation.
  */
-void Gobjinst_SampleInterpolatedBoneRotation(BoneRotationTrackView *animation, s32 boneIndex, CQuatern *rotationOut) {
-    BoneRotationTrackView *o = animation;
+void Gobjinst_SampleInterpolatedBoneRotation(AnimInfo *animation, s32 boneIndex, CQuatern *rotationOut) {
+    AnimInfo *o = animation;
     BoneRotationIndexPair *indices;
     s16 idx;
     CROMInitialOrientation_t *rec;

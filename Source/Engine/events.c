@@ -209,10 +209,10 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
         target->eventFlags |= 0x8000;
         if ((source->flags & 0x300000) && source->player->display) {
             if (target->effectFlags & 0x4000) {
-                Gsky_StartScaledShake((struct ShakeEmitterChannelView *)source->player->display, k_damagePrimaryShakeLevel,
+                Gsky_StartScaledShake((GameplayCamera *)source->player->display, k_damagePrimaryShakeLevel,
                                  100.0f, k_damagePrimaryShakeLevel, k_damagePrimaryShakeScale, 1, position);
             } else if (target->effectFlags & 0x2000) {
-                Gsky_StartScaledShake((struct ShakeEmitterChannelView *)source->player->display, k_damageSecondaryShakeLevel,
+                Gsky_StartScaledShake((GameplayCamera *)source->player->display, k_damageSecondaryShakeLevel,
                                  50.0f, k_damageSecondaryShakeLevel, k_damageSecondaryShakeScale, 1, position);
             }
         }
@@ -617,7 +617,7 @@ f32 Events_GetActorSizeScale(u8 *other) {
  * @param soundPosition Sound position.
  * @param clipParams Clip to play.
  */
-void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s32 unusedEventKind, CVector3 soundPosition,
+void Events_PlayClipEvent(s32 unusedSource, BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition,
                    Clip clipParams) {
     s32 *global = &g_gameSession.clockPaused;
     s32 selected;
@@ -630,9 +630,9 @@ void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s3
     }
 
     if (targetActor != 0) {
-        switch (targetActor->type) {
+        switch (targetActor->reserved0) {
         case 1:
-            if (*targetActor->kind == targetActor->type) {
+            if (*targetActor->kind == targetActor->reserved0) {
                 if (global[-371] & 0x40) {
                     scale = k_clipEventHighFlagScale;
                 } else if (global[-371] & 0x20) {
@@ -642,7 +642,7 @@ void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s3
             selected = (s32)targetActor;
             break;
         case 0:
-            selected = targetActor->value;
+            selected = targetActor->shapeBank;
             break;
         case 2:
             selected = (s32)targetActor;

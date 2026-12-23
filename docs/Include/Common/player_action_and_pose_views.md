@@ -8,18 +8,6 @@ Source: `Include/Common/player_action_and_pose_views.h`
 
 ## Data
 
-### struct WeaponChargeAmmunitionView
-
-```c
-struct WeaponChargeAmmunitionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays the weapon charge record to expose its ammunition count at offset 8.
-
 ### struct EntryPlayerHasLinkedWorldFlagSix
 
 ```c
@@ -31,18 +19,6 @@ No docblock yet.
 Behavior:
 
 - Overlays a linked world object to expose the flag halfword at offset 0x52 that Playerai_HasLinkedWorldFlagSix tests.
-
-### struct PlayerRangedPitchStateView
-
-```c
-struct PlayerRangedPitchStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose its current action at offset 0x650 and its ranged pitch at offset 0x724.
 
 ### struct PlayerRangedPitchLimits
 

@@ -4,7 +4,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/textlayermetrics.h"
 
-struct FragTagProfileFlagView;
+struct Record;
 struct ControllerPakMenuActorView;
 typedef struct ControllerPakMenuActorView ControllerPakMenuActorView;
 
@@ -121,7 +121,7 @@ struct PlayerMenuResumeActor {
     char pad[0x5D0];
     int waiting;
     char pad5D4[4];
-    struct FragTagProfileFlagView *info;
+    struct Record *info;
 };
 struct PlayerMenuResumeActor;
 struct PlayerMenuResumeContext;

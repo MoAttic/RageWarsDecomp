@@ -6,8 +6,7 @@ extern f32 g_roundTimerStep;
 #include "Common/runtime_declarations.h"
 
 struct SessionInitializeHandler;
-struct RoundSessionItemStateView;
-typedef struct RoundSessionItemStateView RoundSessionItemStateView;
+struct GameSession;
 
 /**
  * @behavior Handler slot that holds the callback run with the session context when a round session initializes.

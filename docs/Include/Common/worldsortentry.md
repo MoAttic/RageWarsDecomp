@@ -44,18 +44,6 @@ Behavior:
 
 - Scheduler panel with active flag, mode, two label rows with slots, an element block and scheduler client and task list state.
 
-### struct LevelActorArrayView
-
-```c
-struct LevelActorArrayView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of the world exposing the level actor array pointer at offset 0x138 and its count.
-
 ### struct OSScClientWork
 
 ```c
@@ -89,5 +77,5 @@ None.
 ## Related
 
 - Uses: [resident_event_handler](resident_event_handler.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [source](../Ai/source.md), [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [scene_updateanddrawworld](../Scene/scene_updateanddrawworld.md)
+- Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [scene_updateanddrawworld](../Scene/scene_updateanddrawworld.md)
 - Related Blobs: none

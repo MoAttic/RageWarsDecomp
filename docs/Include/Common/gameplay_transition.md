@@ -8,18 +8,6 @@ Source: `Include/Common/gameplay_transition.h`
 
 ## Data
 
-### struct Shared_ProjectileView
-
-```c
-struct Shared_ProjectileView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a projectile, exposing its source, flag half word and state flags.
-
 ### struct Shared_PlayerSettingsView
 
 ```c

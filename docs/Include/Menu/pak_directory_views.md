@@ -8,18 +8,6 @@ Source: `Include/Menu/pak_directory_views.h`
 
 ## Data
 
-### struct PakDirectoryEntryKindView
-
-```c
-struct PakDirectoryEntryKindView
-```
-
-Partial view of a pak directory entry with its kind byte at offset 0x11 and its subtype after it.
-
-Behavior:
-
-- Tells the pak browser what kind of note a directory entry holds.
-
 ### struct Device
 
 ```c

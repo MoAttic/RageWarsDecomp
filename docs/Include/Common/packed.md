@@ -32,18 +32,6 @@ Behavior:
 
 - Holds a decoded game region with its kind, flags, two sets of three pointers and a mask.
 
-### struct GeometryEdgeDirectionView
-
-```c
-struct GeometryEdgeDirectionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a geometry edge and exposes its direction vector at offset 0x18 and its unit direction vector at offset 0x24.
-
 ### struct Triangle
 
 ```c

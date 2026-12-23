@@ -15,14 +15,7 @@ struct Label;
 struct MenuFrontendRefreshUnlockedFocusLabel;
 typedef struct MenuFrontendRefreshUnlockedFocusLabel MenuFrontendRefreshUnlockedFocusLabel;
 
-struct PreviewPositionView;
-/**
- * @behavior Partial view of a preview model exposing its world position vector.
- */
-struct PreviewPositionView {
-    char pad[0x480];
-    CVector3 position;
-};
+struct ModelPreview;
 
 struct ProfileStatisticsScreen;
 typedef struct ProfileStatisticsScreen ProfileStatisticsScreen;
@@ -40,25 +33,16 @@ struct Object49C {
     s32 value;
 };
 
-struct PreviewFacingView;
-/**
- * @behavior Partial view of a preview model exposing its facing vector.
- */
-struct PreviewFacingView {
-    char pad[0x48C];
-    CVector3 facing;
-};
+struct ModelPreview;
 
-struct PreviewFacingView;
-typedef struct PreviewFacingView PreviewFacingView;
+struct ModelPreview;
 
 
 
 struct FrontendPanelTransitionView;
 typedef struct FrontendPanelTransitionView FrontendPanelTransitionView;
 
-struct PreviewPositionView;
-typedef struct PreviewPositionView PreviewPositionView;
+struct ModelPreview;
 
 
 
@@ -84,14 +68,7 @@ typedef struct PreviewAngleView PreviewAngleView;
 struct NodeFrontendAnimateSlotSelectionMenu;
 typedef struct NodeFrontendAnimateSlotSelectionMenu NodeFrontendAnimateSlotSelectionMenu;
 
-struct FrontendPreviewMenuView;
-/**
- * @behavior Partial view of a frontend preview menu that exposes the start of its model data.
- */
-struct FrontendPreviewMenuView {
-    char pad0[8];
-    char model[1];
-};
+struct StridedTable;
 
 struct ProfileStatisticsScreen;
 /**
@@ -138,8 +115,7 @@ struct MenuFrontendRefreshUnlockedFocusLabel {
 struct OverlayWidgetListView;
 typedef struct OverlayWidgetListView OverlayWidgetListView;
 
-struct FrontendPreviewMenuView;
-typedef struct FrontendPreviewMenuView FrontendPreviewMenuView;
+struct StridedTable;
 
 
 struct OverlayWidgetListView;

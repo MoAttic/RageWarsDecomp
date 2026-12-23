@@ -1252,7 +1252,7 @@ void *Polytrak2_GetResidentResource(AnimRef *object) {
  * @param jointIndex Joint to evaluate.
  * @param translationOut Receives the translation.
  */
-void Polytrak2_InterpolateJointTranslation(BoneRotationTrackView *animationLinks, s32 jointIndex, Triple *translationOut) {
+void Polytrak2_InterpolateJointTranslation(AnimInfo *animationLinks, s32 jointIndex, Triple *translationOut) {
     BoneRotationIndexPair *indices = (void *)animationLinks->boneIndexPairs;
     s16 idx;
     CROMInitialOrientation_t *recs;
@@ -1280,7 +1280,7 @@ void Polytrak2_InterpolateJointTranslation(BoneRotationTrackView *animationLinks
  * @param jointIndex Joint to evaluate.
  * @param cQuatern Receives the rotation.
  */
-void Polytrak2_InterpolateJointQuaternion(BoneRotationTrackView *animationLinks, s32 jointIndex, CQuatern *cQuatern) {
+void Polytrak2_InterpolateJointQuaternion(AnimInfo *animationLinks, s32 jointIndex, CQuatern *cQuatern) {
     BoneRotationIndexPair *indices = (void *)animationLinks->boneIndexPairs;
     s16 idx;
     CROMInitialOrientation_t *rec;

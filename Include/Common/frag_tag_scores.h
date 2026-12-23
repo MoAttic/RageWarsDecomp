@@ -10,7 +10,7 @@
 #include "Common/multiplayeroptions.h"
 struct SharedMovement;
 struct ForcePlayer;
-struct FragTagProfileFlagView;
+struct Record;
 struct SharedPlayer;
 struct ObjRecV5;
 typedef struct ObjRecV5 ObjRecV5;
@@ -321,8 +321,7 @@ struct ActorNode {
 struct Receiver;
 typedef struct Receiver Receiver;
 
-struct FragTagSelectionActorView;
-typedef struct FragTagSelectionActorView FragTagSelectionActorView;
+struct ObjRecV5;
 
 struct FragTagLinkedActorView;
 /**
@@ -345,8 +344,7 @@ struct FragTagLinkedActorView {
 
 extern float g_playerTargetFacingNegativeWrapThreshold;
 
-struct DamageSourceFlagsView;
-typedef struct DamageSourceFlagsView DamageSourceFlagsView;
+struct SharedPlayer;
 
 struct TransientPlayerWorldCounts;
 /**
@@ -366,8 +364,7 @@ typedef struct TransientPlayerWorldCounts TransientPlayerWorldCounts;
 extern float g_playerMatchCountdownCenterXScale;
 
 
-struct TransientWorldPlayerSlotView;
-typedef struct TransientWorldPlayerSlotView TransientWorldPlayerSlotView;
+struct ControllerProfile;
 
 
 
@@ -498,14 +495,7 @@ struct StateInfo;
 struct TeamInfo;
 struct View;
 
-struct TransientWorldPlayerSlotView;
-/**
- * @behavior Views the world record slot that holds the pointer to the first item slot table at offset 0x144.
- */
-struct TransientWorldPlayerSlotView {
-    char pad0[0x144];
-    void * itemSlots;
-};
+struct ControllerProfile;
 
 struct Inventory;
 /**
@@ -612,7 +602,7 @@ struct PlayerControllerView {
     char pad0[0xE4];
     u16 kind;
     char padE6[0x5D8 - 0xE6];
-    struct FragTagProfileFlagView *controls;
+    struct Record *controls;
     struct GameplayCamera *camera;
     s32 state;
     s32 health;
@@ -636,16 +626,7 @@ struct PlayerControllerView {
 struct FragTagPlayerListNode;
 typedef struct FragTagPlayerListNode FragTagPlayerListNode;
 
-struct DamageSourceFlagsView;
-/**
- * @behavior Views the flags word and the status flags word of a damage source.
- */
-struct DamageSourceFlagsView {
-    char pad0[0x100];
-    s32 flags;
-    char pad100[0x122C - 0x100 - sizeof(s32)];
-    s32 statusFlags;
-};
+struct SharedPlayer;
 
 struct RulesWeaponsDrawTintedPlayer;
 /**
@@ -664,16 +645,7 @@ extern float g_playerMatchCountdownFractionLimit;
 struct PlayerDamageVisualState;
 typedef struct PlayerDamageVisualState PlayerDamageVisualState;
 
-struct FragTagSelectionActorView;
-/**
- * @behavior Views the actor fields read during frag tag selection, namely a flags word at offset 0x3E8 and a value word at offset 0x86C.
- */
-struct FragTagSelectionActorView {
-    u8 pad000[0x3E8];
-    s32 flags;
-    u8 pad3EC[0x480];
-    s32 value86C;
-};
+struct ObjRecV5;
 
 struct ActorNode;
 struct Round;
