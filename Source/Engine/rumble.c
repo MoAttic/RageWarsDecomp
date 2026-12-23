@@ -56,11 +56,11 @@ f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position)
 }
 
 
-static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f32 value0, f32 value1, RumbleEffectNode **owner) {
+static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
     node->key = key;
     node->position = position;
-    node->value0 = value0;
-    node->value1 = value1;
+    node->radius = radius;
+    node->strength = strength;
     node->owner = owner;
     if (owner != 0) {
         *owner = node;
@@ -89,8 +89,8 @@ void Rumble_InitEffectNode(RumbleEffectNode *effectNode, Clip *effectClip, CVect
 
     effectNode->key = effectClip;
     effectNode->position = effectPosition;
-    effectNode->value0 = valueStart;
-    effectNode->value1 = valueEnd;
+    effectNode->radius = valueStart;
+    effectNode->strength = valueEnd;
     effectNode->owner = ownerSlot;
     if (ownerSlot != 0) {
         *ownerSlot = effectNode;
@@ -169,7 +169,7 @@ f32 Rumble_EvaluateSpatialEffectNode(RumbleEffectNode *effectNode, u32 positionX
     dy = *(f32 *)&positionYBits - effectNode->position.y;
     dz = *(f32 *)&positionZBits - effectNode->position.z;
     magnitude = Gu_Sqrtf((dx * dx) + (dy * dy) + (dz * dz));
-    if ((magnitude == 0.0f) || ((limit = effectNode->value0) == 0.0f)) {
+    if ((magnitude == 0.0f) || ((limit = effectNode->radius) == 0.0f)) {
         factor = g_spatialEffectCenterGain;
     } else {
         factor = 0.0f;
@@ -177,7 +177,7 @@ f32 Rumble_EvaluateSpatialEffectNode(RumbleEffectNode *effectNode, u32 positionX
             factor = g_spatialEffectFalloffUnitGain - (magnitude / limit);
         }
     }
-    factor *= effectNode->value1;
+    factor *= effectNode->strength;
     first = Control_SampleEffectCurve((SampledEffectCurveState *)&effectNode->amplitudeHandle);
     return factor * first * Control_SampleEffectCurve((SampledEffectCurveState *)&effectNode->lifetimeHandle);
 }
@@ -219,12 +219,12 @@ void Rumble_InitPoolNodes(RumbleNodePoolView *effectPool, void *nodeStorage, s32
  * @param pool Rumble effect pool.
  * @param key Clip that names the amplitude and lifetime curves.
  * @param position Effect position.
- * @param value0 Effect radius.
- * @param value1 Effect strength.
+ * @param radius Effect radius.
+ * @param strength Effect strength.
  * @param owner Slot that receives the node, or 0.
  * @return The node, or 0 when none is free.
  */
-RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePoolView *pool, Clip *key, CVector3 position, f32 value0, f32 value1, RumbleEffectNode **owner) {
+RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePoolView *pool, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
 
     s32 mask;
     RumbleEffectNode *node;
@@ -234,7 +234,7 @@ RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePoolView *pool, Clip *key, C
     if (node != 0) {
         List_RemoveIntrusive(&pool->free, node);
         List_AppendIntrusive(&pool->active, node);
-        init(node, key, position, value0, value1, owner);
+        init(node, key, position, radius, strength, owner);
     }
     __osRestoreInt(mask);
     return node;

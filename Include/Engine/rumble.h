@@ -10,8 +10,8 @@ struct RumbleEffectNode {
     struct RumbleEffectNode *next;
     struct Clip *key;
     CVector3 position;
-    f32 value0;
-    f32 value1;
+    f32 radius;
+    f32 strength;
     u32 amplitudeHandle; /* 0x20 */
     char pad24[8];
     u32 lifetimeHandle; /* 0x2C */
@@ -87,5 +87,5 @@ void Rumble_FreeAllPoolNodes(struct RumbleNodePoolView *effectPool);
 void Rumble_InitPoolNodes(struct RumbleNodePoolView *effectPool, void *nodeStorage, s32 nodeCount);
 struct ActorFlagsWordView;
 void Rumble_SetEffectOwnerSlot(struct ActorFlagsWordView *effectNode, int ownerSlotAddress);
-extern struct RumbleEffectNode *Rumble_AllocatePoolNode(struct RumbleNodePoolView *pool, struct Clip *key, CVector3 position, f32 value0, f32 value1, struct RumbleEffectNode **owner);
+extern struct RumbleEffectNode *Rumble_AllocatePoolNode(struct RumbleNodePoolView *pool, struct Clip *key, CVector3 position, f32 radius, f32 strength, struct RumbleEffectNode **owner);
 #endif
