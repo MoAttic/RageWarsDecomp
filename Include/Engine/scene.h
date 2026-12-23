@@ -39,6 +39,11 @@ struct SceneLightVolume;
 #include "Common/colorentry.h"
 #include "Scene/sceneprimaryactors.h"
 
+/**
+ * Table of fixed-size records.
+ *
+ * @behavior Holds the byte stride of one record, the number of records, and the first byte of the record data.
+ */
 struct StridedTable {
     s32 stride;
     s32 count;
@@ -47,13 +52,22 @@ struct StridedTable {
 typedef struct StridedTable StridedTable;
 
 
-/* One cell of the floor grid: the polygons of the cell lie in its x/z bounds. */
+/**
+ * One cell of the floor grid.
+ *
+ * @behavior Holds the x and z bounds of the cell and the number of floor polygons that lie inside them.
+ */
 typedef struct FloorCell {
     Bounds2D37 bounds;
     u32 count;
 } FloorCell;
 
 
+/**
+ * Set of animation pose frames.
+ *
+ * @behavior Holds the byte stride of one frame, the number of frames, and the first frame.
+ */
 typedef struct AnimationPoseFrameSet {
     s32 stride;
     s32 count;
@@ -63,6 +77,11 @@ typedef struct AnimationPoseFrameSet {
 
 typedef struct Shared_SceneActorTables Shared_SceneActorTables;
 
+/**
+ * Actor tables of a scene.
+ *
+ * @behavior Holds the ten kind tables, the primary actor tables and the table of the last kind, 0x40 bytes in all.
+ */
 struct Shared_SceneActorTables {
     void * kind64e[10];
     Shared_ScenePrimaryActors primary;
@@ -139,6 +158,11 @@ extern const unsigned char s_animatedInstancesText[19];
 extern const char s_animatedInstancesText[19];
 #endif
 extern void Scene_FindLightVolumes(struct Shared_World *world, CVector3 *point, struct SceneLightVolume **volumes, s32 *total);
+/**
+ * Resource state that the level resource loader keeps in the scene.
+ *
+ * @behavior Holds the load stage, the level, scene and visibility directory keys, the directory and resource pointers, the scene index slot, and the grid bounds and collision data of the loaded level.
+ */
 struct SceneResourceStateView {
     s32 loadStage; /* +0x0: src/Scene_LoadLevelResources_SceneResourceState.c */
     char pad4[0x18];

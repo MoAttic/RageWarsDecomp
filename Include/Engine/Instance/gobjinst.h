@@ -11,12 +11,22 @@
 #include "Common/level_actor.h"
 #include "Common/vector.h"
 
+/**
+ * Twist axis of a bone.
+ *
+ * @behavior Holds the twist axis vector at offset 0x18.
+ */
 struct BoneTwistAxis {
     char pad[0x18];
     CVector3 value;
 };
 typedef struct BoneTwistAxis BoneTwistAxis;
 
+/**
+ * Motion bounds of a spawned effect actor.
+ *
+ * @behavior Holds the collision radius and height of the effect at offset 0x150.
+ */
 struct SpawnedEffectMotionView {
     unsigned char pad0[0x150];
     f32 radius;
@@ -24,6 +34,11 @@ struct SpawnedEffectMotionView {
 };
 typedef struct SpawnedEffectMotionView SpawnedEffectMotionView;
 
+/**
+ * Root record of a menu panel.
+ *
+ * @behavior Holds the panel resource and its size, the selected entry and its resource, and the window.
+ */
 struct MenuPanelRoot {
     char pad0[0xCC];
     s32 resource;
@@ -35,6 +50,11 @@ struct MenuPanelRoot {
 };
 typedef struct MenuPanelRoot MenuPanelRoot;
 
+/**
+ * Table of attachment events.
+ *
+ * @behavior Holds the number of entries and the first byte of the entry data.
+ */
 struct AttachmentEventTableView {
     char pad0[0x4];
     s32 entryCount;
@@ -44,12 +64,22 @@ struct AttachmentEventTableView {
 typedef struct AttachmentEventTableView AttachmentEventTableView;
 
 typedef struct ActorAnimationEventTable ActorAnimationEventTable;
+/**
+ * Animation event table of an actor.
+ *
+ * @behavior Holds the byte size of one record and the number of records, followed by the variable-stride model and event records.
+ */
 struct ActorAnimationEventTable {
     int entrySize;
     int entryCount;
     u8 records[0]; /* Variable-stride model/event records follow the two-word header. */
 };
 
+/**
+ * Table of packed vertex deltas.
+ *
+ * @behavior Holds the delta count and the packed delta words that follow.
+ */
 struct Table {
     s32 reservedWord;
     s32 count;
@@ -63,6 +93,11 @@ struct CollisionState;
 struct LitModelResourceHeader;
 struct FixedPointMatrix;
 struct WeightedTable;
+/**
+ * Surface record that pushes an actor sideways.
+ *
+ * @behavior Holds the surface flags, the push strength and the push direction as three signed bytes.
+ */
 struct HorizontalMovementSurfaceView {
     char pad0[0x52];
     u16 flags;
@@ -74,6 +109,11 @@ struct HorizontalMovementSurfaceView {
     s8 z;
 };
 
+/**
+ * Actor fields that horizontal movement reads and writes.
+ *
+ * @behavior Holds the actor kind, vertical speed, current position, flag word and yaw.
+ */
 struct ActorHorizontalMovementView {
     u8 kind;
     char pad1[0x1f];
@@ -118,6 +158,11 @@ extern void Gobjinst_InterpolatePoseRotation(void *cQuatern, f32 t, void *a, voi
 struct LevelActor;
 struct CVector3_t;
 void GameObject_DrawBlobShadow(struct LevelActor *actor, struct CVector3_t *offset, s32 raised);
+/**
+ * Header of an actor instance.
+ *
+ * @behavior Holds two leading words, the actor position and the remaining words of the header.
+ */
 struct ActorInstanceHeader {
     s32 w[2];
     CVector3 position;
@@ -140,8 +185,11 @@ extern void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIn
 
 extern void Lists_ClearWeightedTable(struct WeightedTable *);
 void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, s32 owner, f32 heading, CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused);
-/* Head of a lit-model resource: layout 1 stores the model object and its vertex colour block elsewhere in the resource
- * (offsets measured from the head); any other layout stores the model object inline, starting at the second offset word. */
+/**
+ * Head of a lit-model resource.
+ *
+ * @behavior Layout 1 stores the model object and its vertex color block elsewhere in the resource, at offsets measured from the head. Any other layout stores the model object inline, starting at the second offset word.
+ */
 typedef struct LitModelResourceHeader {
     s32 layout;
     s32 objectOffset;

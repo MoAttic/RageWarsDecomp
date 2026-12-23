@@ -59,6 +59,11 @@ enum SessionMode {
 };
 struct IntrusiveList;
 
+/**
+ * Draw state of an object.
+ *
+ * @behavior Holds the draw model and animation update flags, the resource allocation mode, the model handle and the list of recycled models.
+ */
 struct Draw {
     s32 drawModel;
     s32 updateAnimation;
@@ -70,6 +75,11 @@ struct Draw {
 typedef struct Draw Draw;
 
 
+/**
+ * Record whose output fields SetN64_GetRecordOutputs reads.
+ *
+ * @behavior Holds the second, third and fourth scalar and the output word of the record.
+ */
 struct RecordOutputFieldsView {
     char pad0[0x8];
     float thirdScalar;
@@ -81,6 +91,11 @@ struct RecordOutputFieldsView {
     int outputWord;
 };
 
+/**
+ * Transition fields of the game session.
+ *
+ * @behavior Holds the transition timer, the transition target and the transition phase.
+ */
 typedef struct TimedSessionTransitionView {
     char pad0[0x26DB0];
     f32 transitionTimer;
@@ -90,12 +105,21 @@ typedef struct TimedSessionTransitionView {
     s8 transitionPhase;
 } TimedSessionTransitionView;
 
-/* One state-dispatch row in g_sessionUpdateHandlers, stride 0xC. */
+/**
+ * One state-dispatch row of the session update handlers.
+ *
+ * @behavior Holds the update function of one session mode. The row is 0xC bytes long.
+ */
 typedef struct SessionHandlerRow {
     void (*update)(void *);
     char reserved4[8];
 } SessionHandlerRow;
 
+/**
+ * Session fields the player item reset reads.
+ *
+ * @behavior Holds the first byte of the player pool and of the actor pools.
+ */
 struct SessionPlayerItemResetView {
     char pad0[0x25580];
     char playerPool;
@@ -103,6 +127,11 @@ struct SessionPlayerItemResetView {
     char actorPools;
 };
 
+/**
+ * Render state of the game session.
+ *
+ * @behavior Holds the display frame ring, the render settings, the session handle, mode and target, the fade flags and phase, the timer, and the enabled, transition blocked and clock paused flags.
+ */
 typedef struct RenderState {
     union { Frame views[4]; Display display; } ring; char pad500[0x2688C]; RenderSettings settings; char padAfterSettings[4]; s32 handle;
     s32 mode;
@@ -136,6 +165,11 @@ extern void SetN64_EmptyVideoModeHookUs(void);
 
 extern void SetN64_EmptyVideoModeHookSecondUs(void);
 
+/**
+ * Counter fields of a session record.
+ *
+ * @behavior Holds the first counter and the transition active flag.
+ */
 struct IntegerStateB0 {
     unsigned char padding_0[136];
     s32 first;
@@ -143,6 +177,11 @@ struct IntegerStateB0 {
     s32 transitionActive;
 };
 
+/**
+ * Intro backdrop state.
+ *
+ * @behavior Holds the word that records whether the backdrop pool was cleared.
+ */
 struct IntroBackdropStateView {
     char pad0[0x160];
     s32 poolClearedWord;
@@ -214,6 +253,11 @@ extern void SetN64_EmptyFrameDirectionHookSecondUs(void);
 
 extern void SetN64_EmptySessionHookSecondEuX(void);
 
+/**
+ * Round state fields of the game session.
+ *
+ * @behavior Holds a reserved word and the base of the selection key.
+ */
 struct RoundSessionItemStateView {
     char pad0[0x26DB8];
     s32 reservedWord;
