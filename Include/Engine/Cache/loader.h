@@ -16,6 +16,11 @@ extern void Cartridge_ReleaseReadRequest(s32, struct CartridgeReadRequest *);
 extern s32 __osPiRawStartDma(s32, u32, void *, u32);
 extern void Cartridge_ReleaseReadRequest(s32, struct CartridgeReadRequest *);
 #endif
+/**
+ * Message storage view for a cartridge read queue.
+ *
+ * @behavior Skips the 0x14 byte queue header and exposes four word slots holding the queued items.
+ */
 struct Queue {
     char pad[0x14];
     s32 items[4];

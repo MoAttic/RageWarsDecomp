@@ -27,6 +27,17 @@ static __inline__ f32 unsignedFloat(u32 value,const f64 *bias) {
 /* Fills a three-float sample for an animation track: either the stored constant vector or a linear blend
  * of the two keys around the time. */
 
+/**
+ * Samples a translation track of an animation at a time.
+ *
+ * @behavior Looks up the track key of the index. A key of -1 copies the constant vector stored for that index.
+ *    Otherwise it scales the time by the track rate, picks the two surrounding frames, wraps the upper frame
+ *    back to the loop span at the end, and linearly interpolates the three components.
+ * @param anim Animation reference holding the resource.
+ * @param index Track index.
+ * @param time Time in animation frames.
+ * @param out Receives the sampled vector.
+ */
 void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *out) {
     void *root;
     void *tracks;
@@ -96,6 +107,18 @@ void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *o
 
 /* Fills a four-float keyframe sample for an animation track: either the stored constant pose or an
  * interpolation between the two keys around the time. */
+/**
+ * Samples a rotation track of an animation at a time.
+ *
+ * @behavior Looks up the rotation key of the index. A key of -1 reads the constant quantized quaternion stored
+ *    for that index. Otherwise it scales the time by the track rate, picks the two surrounding frames, wraps
+ *    the upper frame to the loop span near the end, and interpolates along the quaternion arc by the fractional
+ *    part.
+ * @param anim Animation reference holding the resource.
+ * @param index Track index.
+ * @param time Time in animation frames.
+ * @param out Receives the sampled quaternion.
+ */
 void Polytrak2_SampleRotationTrack(AnimRef *anim, s32 index, f32 time, CQuatern *out) {
     void *root;
     void *tracks;
@@ -168,6 +191,16 @@ void Polytrak2_SampleRotationTrack(AnimRef *anim, s32 index, f32 time, CQuatern 
     }
 }
 
+/**
+ * Decodes a run of quantized scalar samples from a bit stream.
+ *
+ * @behavior Reads the range ends, as two raw floats in translation mode or as two six-bit values scaled into
+ *    the current decode range otherwise. It then reads the six-bit sample width and decodes count quantized
+ *    values into the output, spaced one record apart. The advanced cursor is written back.
+ * @param stream Bit cursor, advanced past the samples.
+ * @param out Output records that receive the decoded values.
+ * @param count Number of samples to decode.
+ */
 void Polytrak2_DecodeScalarSamples(u32 *stream, ScalarSampleOutput *out, s32 count) {
     ScalarSampleDecodeState decode;
     f32 first;
@@ -214,6 +247,20 @@ void Polytrak2_DecodeScalarSamples(u32 *stream, ScalarSampleOutput *out, s32 cou
 #if defined(VERSION_US)
 
 
+/**
+ * Decodes every track of an animation section into a sample buffer (US build).
+ *
+ * @behavior Lays out the buffer offsets, then for each track decodes the curve, scalar or raw float samples by
+ *    the encoding. Selected channel counts and the filter radius smooth the samples with a weighted window.
+ *    Four channel tracks are normalized to unit quaternions afterwards.
+ * @param source Address of the encoded section.
+ * @param buffer Output sample table.
+ * @param tracks Number of tracks.
+ * @param channels Floats per sample, 3 for translation or 4 for rotation.
+ * @param radius Smoothing window radius in frames.
+ * @param encoding Sample encoding, 0 curve, 1 scalar, 2 raw float.
+ * @return 1 on success.
+ */
 s32 Polytrak2_DecodeAndSmoothSampleTracks(s32 source, AnimationSampleTable *buffer, s32 tracks, s32 channels, s32 radius, s32 encoding) {
     void (*decode)(void *, void *, s32) = 0;
     s32 stream[2];
@@ -301,6 +348,19 @@ s32 Polytrak2_DecodeAndSmoothSampleTracks(s32 source, AnimationSampleTable *buff
 #if defined(VERSION_EU_X)
 
 
+/**
+ * Decodes every track of an animation section into a sample buffer (EU-X build).
+ *
+ * @behavior Does the same work as the US decoder with the EU-X decoder entry points. It lays out the buffer,
+ *    decodes each track by encoding, smooths with the radius window and normalizes four channel tracks.
+ * @param source Address of the encoded section.
+ * @param buffer Output sample table.
+ * @param tracks Number of tracks.
+ * @param channels Floats per sample, 3 or 4.
+ * @param radius Smoothing window radius in frames.
+ * @param encoding Sample encoding, 0 curve, 1 scalar, 2 raw float.
+ * @return 1 on success.
+ */
 s32 Polytrak2_DecodeTrackSectionsEuX(s32 source, AnimationSampleTable *buffer, s32 tracks, s32 channels, s32 radius, s32 encoding) {
     void (*decode)(void *, void *, s32) = 0;
     s32 stream[2];
@@ -388,6 +448,19 @@ s32 Polytrak2_DecodeTrackSectionsEuX(s32 source, AnimationSampleTable *buffer, s
 #if defined(VERSION_EU)
 
 
+/**
+ * Decodes every track of an animation section into a sample buffer (EU build).
+ *
+ * @behavior Does the same work as the US decoder with the EU decoder entry points. It lays out the buffer,
+ *    decodes each track by encoding, smooths with the radius window and normalizes four channel tracks.
+ * @param source Address of the encoded section.
+ * @param buffer Output sample table.
+ * @param tracks Number of tracks.
+ * @param channels Floats per sample, 3 or 4.
+ * @param radius Smoothing window radius in frames.
+ * @param encoding Sample encoding, 0 curve, 1 scalar, 2 raw float.
+ * @return 1 on success.
+ */
 s32 Polytrak2_DecodeTrackSectionsEu(s32 source, AnimationSampleTable *buffer, s32 tracks, s32 channels, s32 radius, s32 encoding) {
     void (*decode)(void *, void *, s32) = 0;
     s32 stream[2];
@@ -475,6 +548,19 @@ s32 Polytrak2_DecodeTrackSectionsEu(s32 source, AnimationSampleTable *buffer, s3
 #if defined(VERSION_DE)
 
 
+/**
+ * Decodes every track of an animation section into a sample buffer (DE build).
+ *
+ * @behavior Does the same work as the US decoder with the DE decoder entry points. It lays out the buffer,
+ *    decodes each track by encoding, smooths with the radius window and normalizes four channel tracks.
+ * @param source Address of the encoded section.
+ * @param buffer Output sample table.
+ * @param tracks Number of tracks.
+ * @param channels Floats per sample, 3 or 4.
+ * @param radius Smoothing window radius in frames.
+ * @param encoding Sample encoding, 0 curve, 1 scalar, 2 raw float.
+ * @return 1 on success.
+ */
 s32 Polytrak2_DecodeTrackSections(s32 source, AnimationSampleTable *buffer, s32 tracks, s32 channels, s32 radius, s32 encoding) {
     void (*decode)(void *, void *, s32) = 0;
     s32 stream[2];
@@ -566,6 +652,19 @@ s32 Polytrak2_DecodeTrackSections(s32 source, AnimationSampleTable *buffer, s32 
  * then normalize quaternion samples. */
 
 
+/**
+ * Decodes every track of an animation section into a sample buffer (US rev 1 build).
+ *
+ * @behavior Does the same work as the US decoder with the US rev 1 decoder entry points. It lays out the
+ *    buffer, decodes each track by encoding, smooths with the radius window and normalizes four channel tracks.
+ * @param source Address of the encoded section.
+ * @param buffer Output sample table.
+ * @param tracks Number of tracks.
+ * @param channels Floats per sample, 3 or 4.
+ * @param radius Smoothing window radius in frames.
+ * @param encoding Sample encoding, 0 curve, 1 scalar, 2 raw float.
+ * @return 1 on success.
+ */
 s32 Polytrak2_ExpandAnimationTracks(s32 source, AnimationSampleTable *buffer, s32 tracks, s32 channels, s32 radius, s32 encoding) {
     void (*decode)(void *, void *, s32) = 0;
     s32 stream[2];
@@ -674,6 +773,16 @@ static inline f32 round_up(f32 x, f32 floor) {
 
 
 
+/**
+ * Chooses the sample rate used to quantize a track.
+ *
+ * @behavior Returns zero for a zero amount or a period at or below the threshold. Otherwise it rounds amount
+ *    over period times a scale and returns it when it is below the minimum rate, tries a fallback scale the
+ *    same way, and finally returns the amount unchanged.
+ * @param amount Number of samples or duration to cover.
+ * @param period Length of the track.
+ * @return The chosen rate.
+ */
 f32 Polytrak2_ChooseQuantizedTrackRate(f32 amount, f32 period) {
     f32 rate;
 
@@ -761,6 +870,16 @@ static inline s32 motion_storage(s32 channels, s32 frames) {
 /* Reads a packed cubic segment and computes its scaled polynomial coefficients. */
 
 /* Rebuild the resource motion blocks, then replace the original handle. */
+/**
+ * Replaces a packed animation resource with an expanded copy that has its tracks decoded.
+ *
+ * @behavior Unpacks the source resource and reads its sections. It builds a new pack with the same sections,
+ *    decodes the translation and rotation tracks into the new pack with the animation duration as frame scale,
+ *    and swaps the new block into the handle. If a decode fails it releases the new block and clears the handle
+ *    instead.
+ * @param cacheContext Unused context word.
+ * @param handle Handle of the animation resource to rebuild.
+ */
 void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle **handle) {
     s32 bytes0, bytes1, bytes2, bytes3, bytes4, bytes5, bytes6;
     s32 fetchedRotationBytes, fetchedTranslationBytes;
@@ -855,6 +974,15 @@ replace_output:
     }
 }
 
+/**
+ * Loads the cubic coefficients of the current curve segment.
+ *
+ * @behavior Reads the sample count and four packed samples of the active segment from the bit stream. It
+ *    derives the constant, linear, quadratic and cubic coefficients from them, scales each by the inverse
+ *    sample span and the value range, adds the curve's base value to the constant term and stores them on the
+ *    curve.
+ * @param compressedCurve Curve whose active segment is decoded.
+ */
 void Polytrak2_DecodeCubicSegment(Curve *compressedCurve)
 {
   s32 bitCursor;
@@ -978,6 +1106,15 @@ static inline void seek(Stream *compressedCurve, u32 sampleIndex) {
 
 static inline float evaluate(Poly p,float t) { return p.a + p.b*t + p.c*t*t + p.d*t*t*t; }
 
+/**
+ * Starts reading a packed curve from a bit stream.
+ *
+ * @behavior Reads the segment count and the two range ends, as raw floats in translation mode or as six-bit
+ *    values scaled into the decode range. It reads the value bit width, resets to the first segment, decodes it
+ *    and writes the advanced bit cursor back.
+ * @param curve Curve record to fill.
+ * @param stream Bit cursor, advanced past the header.
+ */
 void Polytrak2_InitializePackedCurve(PackedCurveSegment *curve, u32 *stream) {
     u32 bits;
     u32 first;
@@ -1012,6 +1149,15 @@ void Polytrak2_InitializePackedCurve(PackedCurveSegment *curve, u32 *stream) {
     *stream = bits;
 }
 
+/**
+ * Evaluates a packed curve at a time.
+ *
+ * @behavior Seeks the segment holding the integer part of the time and evaluates its cubic at the time offset
+ *    into that segment.
+ * @param stream Packed curve stream.
+ * @param time Time in samples.
+ * @return The curve value.
+ */
 float Polytrak2_EvaluateAnimationCurve(Stream *stream, float time) {
     seek(stream, (u32)time);
     return evaluate(*(Poly *)&stream->coeff[0], time - stream->segmentStartSample);
@@ -1071,6 +1217,14 @@ static inline void writeQuantized(u32 bitAddress, Polytrak2QuantizationRange ran
     write_bits(quantized, bitAddress, range.value);
 }
 
+/**
+ * Writes a quantized float to a bit stream and advances the cursor.
+ *
+ * @behavior Writes the value at the cursor with the range's bit width, then moves the cursor by that width.
+ * @param stream Bit cursor to write at and advance.
+ * @param range Quantization range with start, delta and bit width.
+ * @param value Float to store.
+ */
 void Polytrak2_WriteQuantizedFloatAndAdvance(u32 *stream, Polytrak2QuantizationRange range, f32 value) {
     writeQuantized(*stream, range, value);
     *stream += range.value;
@@ -1078,11 +1232,26 @@ void Polytrak2_WriteQuantizedFloatAndAdvance(u32 *stream, Polytrak2QuantizationR
 
 /* POLYTRAK2_INTERPOLATEJOINTQUATERNION.CPP */
 
-/** Return the first word of the object referenced. */
+/**
+ * Return the first word of the object referenced.
+ *
+ * @behavior Dereferences the resource handle once.
+ * @param object Animation reference.
+ * @return The resident resource data.
+ */
 void *Polytrak2_GetResidentResource(AnimRef *object) {
     return *object->data;
 }
 
+/**
+ * Computes the translation of one joint for the current frame pair.
+ *
+ * @behavior A translation index of -1 copies the joint's initial position. Otherwise it interpolates between
+ *    the first and next translation frames of the joint's track by the frame blend.
+ * @param animationLinks Frame selection and track tables.
+ * @param jointIndex Joint to evaluate.
+ * @param translationOut Receives the translation.
+ */
 void Polytrak2_InterpolateJointTranslation(BoneRotationTrackView *animationLinks, s32 jointIndex, Triple *translationOut) {
     BoneRotationIndexPair *indices = (void *)animationLinks->boneIndexPairs;
     s16 idx;
@@ -1101,6 +1270,16 @@ void Polytrak2_InterpolateJointTranslation(BoneRotationTrackView *animationLinks
                   (s32 *)base + animationLinks->translationNext);
 }
 
+/**
+ * Computes the rotation of one joint for the current frame pair.
+ *
+ * @behavior A rotation index of -1 builds the quaternion from the joint's initial orientation scaled to floats.
+ *    Otherwise it interpolates along the arc between the first and next rotation frames of the joint's track by
+ *    the frame blend.
+ * @param animationLinks Frame selection and track tables.
+ * @param jointIndex Joint to evaluate.
+ * @param cQuatern Receives the rotation.
+ */
 void Polytrak2_InterpolateJointQuaternion(BoneRotationTrackView *animationLinks, s32 jointIndex, CQuatern *cQuatern) {
     BoneRotationIndexPair *indices = (void *)animationLinks->boneIndexPairs;
     s16 idx;
@@ -1124,31 +1303,76 @@ void Polytrak2_InterpolateJointQuaternion(BoneRotationTrackView *animationLinks,
                   (s32 *)base + animationLinks->rotationNext);
 }
 
-/** Scale a value by the maximum integer represented by a bit count. */
+/**
+ * Scale a value by the maximum integer represented by a bit count.
+ *
+ * @behavior Divides the value by the largest number the bit width holds.
+ * @param value Unsigned field value as a float.
+ * @param bits Width of the field in bits.
+ * @return The value in the range zero to one.
+ */
 float Polytrak2_UnpackUnitValue(float value, int bits) {
     return value / (float)((1 << bits) - 1);
 }
 
+/**
+ * Maps a unit value into a range.
+ *
+ * @behavior Returns value times the range width plus the lower bound.
+ * @param value Unit value.
+ * @param lower Range start.
+ * @param upper Range end.
+ * @return The mapped value.
+ */
 f32 Polytrak2_ScaleToRange(f32 value, f32 lower, f32 upper) {
     return value * (upper - lower) + lower;
 }
 
+/**
+ * Converts a byte address into a bit address.
+ *
+ * @behavior Keeps the top segment nibble and multiplies the low 28 bits by eight.
+ * @param byteAddress Byte address.
+ * @return The bit address.
+ */
 s32 Polytrak2_ByteAddressToBitAddress(s32 byteAddress) {
     return (byteAddress & 0xF0000000) | ((byteAddress & 0x0FFFFFFF) * 8);
 }
 
-/** Preserve the top nibble and shift the lower 28 bits right by three. */
+/**
+ * Preserve the top nibble and shift the lower 28 bits right by three.
+ *
+ * @behavior Keeps the top segment nibble and divides the low 28 bits by eight.
+ * @param value Bit address.
+ * @return The byte address.
+ */
 unsigned int Polytrak2_BitAddressToByteAddress(unsigned int value) {
     return (value & 0xF0000000) | ((value & 0x0FFFFFFF) >> 3);
 }
 
-/** Repack the low address bits while retaining the high nibble. */
+/**
+ * Repack the low address bits while retaining the high nibble.
+ *
+ * @behavior Keeps the top segment nibble and takes the low 28 bits with the five bit position cleared, divided
+ *    by eight.
+ * @param bitAddress Bit address.
+ * @return The word aligned byte address.
+ */
 unsigned int Polytrak2_BitAddressToWordAddress(unsigned int bitAddress) {
     return (bitAddress & 0xF0000000) | ((bitAddress & 0x0FFFFFE0) >> 3);
 }
 
 /* Reads a width-bit field starting at a packed bit address, returning it right-aligned. */
 
+/**
+ * Reads a bit field from a bit address without advancing.
+ *
+ * @behavior Fetches the word and the following word, shifts to the bit offset, and masks to the width unless it
+ *    is 32.
+ * @param bitAddress Address of the first bit.
+ * @param width Number of bits to read.
+ * @return The field value.
+ */
 int Polytrak2_ReadBitsAtAddress(int bitAddress, unsigned int width) {
     int shift;
     int *word;
@@ -1171,6 +1395,15 @@ int Polytrak2_ReadBitsAtAddress(int bitAddress, unsigned int width) {
     return value;
 }
 
+/**
+ * Writes a bit field at a bit address.
+ *
+ * @behavior Masks the value to the count, merges it into the word at the bit offset, and carries any overflow
+ *    bits into the next word.
+ * @param bitAddress Address of the first bit.
+ * @param bitCount Number of bits to write.
+ * @param fieldValue Value to store.
+ */
 void Polytrak2_WriteBitsAtAddress(u32 bitAddress, u32 bitCount, u32 fieldValue) {
     u32 wordAddress;
     s32 bitOffset;
@@ -1203,6 +1436,14 @@ void Polytrak2_WriteBitsAtAddress(u32 bitAddress, u32 bitCount, u32 fieldValue) 
     ((s32 *)wordAddress)[1] = (((s32 *)wordAddress)[1] & ~overflowMask) | overflowValue;
 }
 
+/**
+ * Reads a bit field from a cursor and advances it.
+ *
+ * @behavior Fetches the field at the cursor like Polytrak2_ReadBitsAtAddress and moves the cursor by the width.
+ * @param stream Bit cursor, advanced by width.
+ * @param width Number of bits to read.
+ * @return The field value.
+ */
 u32 Polytrak2_ReadBitsAndAdvance(u32 *stream, u32 width) {
     u32 bitAddress;
     u32 shift;
@@ -1228,6 +1469,15 @@ u32 Polytrak2_ReadBitsAndAdvance(u32 *stream, u32 width) {
     return value;
 }
 
+/**
+ * Writes a bit field at a cursor and advances it.
+ *
+ * @behavior Merges the masked value into the words at the cursor, carrying overflow into the next word, then
+ *    moves the cursor by the bit count.
+ * @param bitCursor Bit cursor, advanced by bitCount.
+ * @param bitCount Number of bits to write.
+ * @param fieldValue Value to store.
+ */
 void Polytrak2_WriteBitsAndAdvance(u32 *bitCursor, u32 bitCount, u32 fieldValue) {
     u32 wordAddress;
     s32 bitOffset;
@@ -1263,6 +1513,16 @@ void Polytrak2_WriteBitsAndAdvance(u32 *bitCursor, u32 bitCount, u32 fieldValue)
     *bitCursor += bitCount;
 }
 
+/**
+ * Chooses the bit width that quantizes a range within a maximum error.
+ *
+ * @behavior Stores the minimum as the start and the span as the delta. The span over twice the error, rounded
+ *    up plus one, gives the level count, and the bit width is the number of bits needed to hold it.
+ * @param minimumValue Lowest value of the range.
+ * @param maximumValue Highest value of the range.
+ * @param maximumError Largest allowed quantization error.
+ * @return The range with start, delta and bit width.
+ */
 Polytrak2QuantizationRange Polytrak2_ComputeQuantizationRange(f32 minimumValue, f32 maximumValue, f32 maximumError) {
     Polytrak2QuantizationRange result;
     f32 ratio;
@@ -1380,6 +1640,15 @@ static inline f32 decode(s32 bitAddress, Polytrak2QuantizationRange range) {
     return result;
 }
 
+/**
+ * Reads a quantized float at a bit address.
+ *
+ * @behavior Reads the field of the range's width, converts it to a fraction of the largest field value, then
+ *    scales by the delta and adds the start.
+ * @param bitAddress Address of the first bit.
+ * @param range Quantization range with start, delta and bit width.
+ * @return The decoded float.
+ */
 f32 Polytrak2_ReadQuantizedFloatAtAddress(s32 bitAddress, Polytrak2QuantizationRange range) {
     s32 shift;
     u32 *word;
@@ -1412,6 +1681,15 @@ f32 Polytrak2_ReadQuantizedFloatAtAddress(s32 bitAddress, Polytrak2QuantizationR
     return result;
 }
 
+/**
+ * Writes a float as a quantized field at a bit address.
+ *
+ * @behavior Maps the value into the range as a fraction of the delta, scales to the largest field value,
+ *    rounds, and writes the result with the range's bit width.
+ * @param bitAddress Address of the first bit.
+ * @param range Quantization range with start, delta and bit width.
+ * @param sourceValue Float to store.
+ */
 void Polytrak2_WriteQuantizedFloatAtAddress(s32 bitAddress, Polytrak2QuantizationRange range, f32 sourceValue)
 {
   f32 unscaledValue;
@@ -1444,6 +1722,15 @@ void Polytrak2_WriteQuantizedFloatAtAddress(s32 bitAddress, Polytrak2Quantizatio
   write_bits_polytrak2_decodescalarsamples_data(quantizedValue, bitAddress, range.value);
 }
 
+/**
+ * Reads a quantized float from a cursor and advances it.
+ *
+ * @behavior Decodes the field like Polytrak2_ReadQuantizedFloatAtAddress and moves the cursor by the range's
+ *    bit width.
+ * @param stream Bit cursor, advanced by the bit width.
+ * @param range Quantization range with start, delta and bit width.
+ * @return The decoded float.
+ */
 f32 Polytrak2_ReadQuantizedFloatAndAdvance(u32 *stream, Polytrak2QuantizationRange range) {
     u32 bitAddress;
     u32 *streamPtr;
@@ -1485,24 +1772,56 @@ f32 Polytrak2_ReadQuantizedFloatAndAdvance(u32 *stream, Polytrak2QuantizationRan
     return result;
 }
 
-/** Initialize a packed array and its decoding range. */
+/**
+ * Initialize a packed array and its decoding range.
+ *
+ * @behavior Stores the base bit address, the quantization range and the element count.
+ * @param decodeArray Array record to fill.
+ * @param baseBitAddress Bit address of the first element.
+ * @param valueRange Quantization range shared by the elements.
+ * @param elementCount Number of elements.
+ */
 void Polytrak2_InitializeQuantizedArray(DecodeArray *decodeArray, int baseBitAddress, Polytrak2QuantizationRange valueRange, int elementCount) {
     decodeArray->base = baseBitAddress;
     decodeArray->range = valueRange;
     decodeArray->count = elementCount;
 }
 
+/**
+ * Reads one element of a packed quantized float array.
+ *
+ * @behavior Decodes the field at the base plus the element index times the bit width.
+ * @param packedArray Array record.
+ * @param elementIndex Element to read.
+ * @return The decoded float.
+ */
 f32 Polytrak2_GetQuantizedArrayElement(DecodeArray *packedArray, s32 elementIndex) {
     return decode(packedArray->base + (packedArray->range.value * elementIndex), packedArray->range);
 }
 
-/** Initialize a packed array and its decoding range. */
+/**
+ * Initialize a packed array and its decoding range.
+ *
+ * @behavior Stores the base bit address, the range whose value is the bit width, and the element count.
+ * @param decodeArray Array record to fill.
+ * @param baseBitAddress Bit address of the first element.
+ * @param valueRange Range whose bit width is the element width.
+ * @param elementCount Number of elements.
+ */
 void Polytrak2_InitializeUnsignedArray(DecodeArray *decodeArray, int baseBitAddress, Polytrak2QuantizationRange valueRange, int elementCount) {
     decodeArray->base = baseBitAddress;
     decodeArray->range = valueRange;
     decodeArray->count = elementCount;
 }
 
+/**
+ * Reads one element of a packed unsigned integer array.
+ *
+ * @behavior Reads width bits at the base plus the element index times the width.
+ * @param packedArray Array record with base and width.
+ * @param elementIndex Element to read.
+ * @return The unsigned value.
+ */
 int Polytrak2_GetUnsignedArrayElement(BitFieldSource *packedArray, int elementIndex) {
     int bitAddress;
     int shift;
@@ -1529,13 +1848,30 @@ int Polytrak2_GetUnsignedArrayElement(BitFieldSource *packedArray, int elementIn
     return value;
 }
 
-/** Initialize a packed array and its decoding range. */
+/**
+ * Initialize a packed array and its decoding range.
+ *
+ * @behavior Stores the base bit address, the range whose value is the bit width, and the element count.
+ * @param decodeArray Array record to fill.
+ * @param baseBitAddress Bit address of the first element.
+ * @param valueRange Range whose bit width is the element width.
+ * @param elementCount Number of elements.
+ */
 void Polytrak2_InitializeHighBitsSetArray(DecodeArray *decodeArray, int baseBitAddress, Polytrak2QuantizationRange valueRange, int elementCount) {
     decodeArray->base = baseBitAddress;
     decodeArray->range = valueRange;
     decodeArray->count = elementCount;
 }
 
+/**
+ * Reads one element of a packed array and fills the bits above its width with ones.
+ *
+ * @behavior Reads width bits at the base plus the element index times the width and ORs in every bit above the
+ *    width.
+ * @param packedArray Array record with base and width.
+ * @param elementIndex Element to read.
+ * @return The element with its high bits set.
+ */
 int Polytrak2_GetPackedHighBitsSetElement(BitFieldSource *packedArray, int elementIndex) {
     int bitAddress;
     int shift;
@@ -1562,7 +1898,14 @@ int Polytrak2_GetPackedHighBitsSetElement(BitFieldSource *packedArray, int eleme
     return value | (-1 << width);
 }
 
-/** Store a scalar word plus a three-word record by value. */
+/**
+ * Store a scalar word plus a three-word record by value.
+ *
+ * @behavior Copies the word and the triple into the record fields.
+ * @param destination Record to fill.
+ * @param wordValue Word to store.
+ * @param tripleValue Vector to store.
+ */
 void Polytrak2_StoreWordAndTriple(PolytrakWordAndTripleRecord *destination, int wordValue, Triple tripleValue) {
     destination->wordValue = wordValue;
     destination->tripleValue = tripleValue;
@@ -1615,15 +1958,37 @@ static inline f32 decode_polytrak2_readquantizedstreamvalue(u32 *stream, Polytra
 
 /* Opens the next entry of a packed file: finds the last filled slot before the 0xDEADBEEF end marker in the offset table, records the following slot's offset as that slot's offset plus the given size, optionally copies the source bytes into the slot, and returns a pointer to it. */
 
+/**
+ * Reads the next quantized float of a decode stream.
+ *
+ * @behavior Decodes a float with the stream's range from its bit address and advances the address.
+ * @param valueStream Stream holding the bit address and range.
+ * @return The decoded float.
+ */
 f32 Polytrak2_ReadQuantizedStreamValue(LocalDecodeRange *valueStream) {
     return decode_polytrak2_readquantizedstreamvalue(&valueStream->bitAddress, valueStream->range);
 }
 
-/** Advance a record pointer by an indexed number of strides. */
+/**
+ * Advance a record pointer by an indexed number of strides.
+ *
+ * @behavior Adds the index times the stride held in the second word to the position held in the first word.
+ * @param record Cursor record, position then stride.
+ * @param index Element offset to advance by.
+ */
 void Polytrak2_SeekArrayElement(unsigned int *record, int index) {
     record[0] += index * record[1];
 }
 
+/**
+ * Reads a bit field from a bit cursor and advances it.
+ *
+ * @behavior Reads the field across two words, masks it to the count unless it is 32, and moves the cursor by
+ *    the count.
+ * @param bitCursor Bit cursor, advanced by bitCount.
+ * @param bitCount Number of bits to read.
+ * @return The field value.
+ */
 unsigned int Polytrak2_ReadCursorBits(unsigned int *bitCursor, unsigned int bitCount) {
     unsigned int bitAddress;
     unsigned int shift;
@@ -1649,15 +2014,39 @@ unsigned int Polytrak2_ReadCursorBits(unsigned int *bitCursor, unsigned int bitC
     return value;
 }
 
+/**
+ * Skips bits of a bit cursor.
+ *
+ * @behavior Adds the bit count to the cursor.
+ * @param bitCursor Bit cursor to advance.
+ * @param bitCount Number of bits to skip.
+ */
 void Polytrak2_SkipCursorBits(int *bitCursor, int bitCount) {
     *bitCursor = *bitCursor + bitCount;
 }
 
-/** Samples the parsed animation track at the supplied frame time. */
+/**
+ * Samples the parsed animation track at the supplied frame time.
+ *
+ * @behavior Forwards the time to Polytrak2_EvaluateAnimationCurve. The two trailing arguments are not used.
+ * @param track Packed curve track.
+ * @param time Time in samples.
+ * @param unusedFirst Unused.
+ * @param unusedSecond Unused.
+ * @return The curve value.
+ */
 f32 Polytrak2_SampleAnimationCurve(TrackBitarrayExpandCurveSamples *track, f32 time, s32 unusedFirst, s32 unusedSecond) {
     return Polytrak2_EvaluateAnimationCurve((Stream *)track, time);
 }
 
+/**
+ * Prepares an empty output pack with a section table.
+ *
+ * @behavior Stores the section count and the offset of the first section after the table, aligned to eight
+ *    bytes, and marks every following offset as unused with 0xDEADBEEF.
+ * @param packBuffer Pack buffer to initialize.
+ * @param sectionCount Number of sections the pack will hold.
+ */
 void Polytrak2_InitializeOutputPack(Pack *packBuffer, s32 sectionCount) {
     s32 count;
     s32 *ptr;
@@ -1677,6 +2066,16 @@ void Polytrak2_InitializeOutputPack(Pack *packBuffer, s32 sectionCount) {
     }
 }
 
+/**
+ * Appends a section to an output pack.
+ *
+ * @behavior Finds the first unused offset entry, sets the next offset past the new section, and copies the
+ *    source bytes into place when a source is given.
+ * @param pack Pack to append to.
+ * @param source Optional bytes to copy.
+ * @param size Size of the section in bytes.
+ * @return Address of the new section data.
+ */
 char *Polytrak2_AppendOutputPackSection(Pack *pack, const void *source, s32 size)
 {
     s32 i;

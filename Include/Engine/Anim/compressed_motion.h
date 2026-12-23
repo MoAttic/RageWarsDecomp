@@ -13,6 +13,12 @@
 
 
 #include "types.h"
+/**
+ * Offset table that heads a decoded sample buffer.
+ *
+ * @behavior Holds the number of tracks followed by the byte offset of each track's samples, in the layout of a
+ *    pack.
+ */
 typedef struct AnimationSampleTable {
     s32 count;
     s32 offsets[1];
@@ -26,12 +32,25 @@ typedef struct AnimationSampleTable {
 
 
 
+/**
+ * Per-bone track indices into an animation resource.
+ *
+ * @behavior Holds the translation track index and the rotation track index of one bone, with -1 meaning the
+ *    bone uses its initial value.
+ */
 struct BoneRotationIndexPair {
     s16 translation;
     short rotationIndex;
 };
 typedef struct BoneRotationIndexPair BoneRotationIndexPair;
 
+/**
+ * View of the frame selection that drives joint interpolation.
+ *
+ * @behavior Holds the bone index pairs, the initial orientations, the translation and rotation frame tables,
+ *    the byte offsets of the first and next rotation and translation frames, and the blend fraction between
+ *    them.
+ */
 struct BoneRotationTrackView {
     char * boneIndexPairs;
     char pad0[0x4 - 0x0 - sizeof(char*)];
@@ -54,6 +73,11 @@ struct LocalDecodeRange;
 struct Stream;
 struct TrackBitarrayExpandCurveSamples;
 /* Consecutive 32-bit storage words used by the scalar bit packer. */
+/**
+ * Two consecutive 32-bit storage words used by the bit packer.
+ *
+ * @behavior Names the low word and the high word that a bit field write may straddle.
+ */
 typedef struct { u32 low; u32 high; } PackedBitPair;
 
 extern f32 Polytrak2_ChooseQuantizedTrackRate(f32 amount, f32 period);

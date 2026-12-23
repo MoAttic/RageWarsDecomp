@@ -17,6 +17,16 @@ const float g_motionTranslationQuantizationScale[1] = {
 
 /* Seeks the containing frame in a variable-length stream and reloads it when the frame changes. */
 
+/**
+ * Decodes one packed animation curve into evenly strided float samples.
+ *
+ * @behavior Initializes a packed curve from the stream cursor and samples it at each frame index, writing every
+ *    fourth float of the output. Then advances the stream cursor past the curve's segment records, stride times
+ *    keys times four plus six bits each.
+ * @param stream Cursor to the packed curve, advanced past it on return.
+ * @param out Output float array, written with a stride of four floats.
+ * @param frames Number of frames to sample.
+ */
 void Bitarray_ExpandCurveSamples(char **stream, f32 *out, s32 frames)
 {
     TrackBitarrayExpandCurveSamples track;
@@ -34,6 +44,15 @@ void Bitarray_ExpandCurveSamples(char **stream, f32 *out, s32 frames)
 }
 
 /* Reads sampleCount 32-bit floats from the bit stream into the first float of each CQuatern-sized record. */
+/**
+ * Reads raw 32-bit floats from a bit cursor into quaternion records.
+ *
+ * @behavior Reads 32 bits per sample from the bit cursor and stores each as a float in the first component of
+ *    consecutive records.
+ * @param bitCursor Bit cursor to read from.
+ * @param sampleRecords Output records, one float written per record.
+ * @param sampleCount Number of samples to read.
+ */
 void Bitarray_ReadStridedFloatSamples(s32 bitCursor, CQuatern *sampleRecords, s32 sampleCount) {
     s32 rawSampleBits;
     s32 sampleIndex;
@@ -44,6 +63,17 @@ void Bitarray_ReadStridedFloatSamples(s32 bitCursor, CQuatern *sampleRecords, s3
     }
 }
 
+/**
+ * Expands the translation and rotation sections of a compressed motion pack.
+ *
+ * @behavior Locates the header and the translation and rotation sections of both packs. It decodes the
+ *    translation tracks with three channels and the quantization range of the translation scale, and stops with
+ *    zero if that fails. Then it decodes the rotation tracks with four channels and the rotation range and
+ *    returns whether that succeeded. The decoder routine is chosen per game version.
+ * @param sourceMotionPack Compressed motion pack to read.
+ * @param destinationMotionPack Pack whose sections receive the decoded samples.
+ * @return Nonzero when both sections decoded.
+ */
 s32 Bitarray_ExpandMotionPack(void *sourceMotionPack, void *destinationMotionPack) {
     MotionPackHeader *sourceHeader;
     void *sourceTranslationSection;
@@ -99,12 +129,28 @@ Polytrak2_DecodeTrackSections
 (sourceRotationSection, destinationRotationSection, sourceHeader->n10, 4, sourceHeader->x, sourceHeader->z) != 0;
 }
 
-/** Returns the bit address of the stream segment. */
+/**
+ * Returns the bit address of the stream segment.
+ *
+ * @behavior Reads the segment bit address field of the stream.
+ * @param object Stream record of a compressed curve.
+ * @return The segment bit address.
+ */
 int Bitarray_GetCurveBitAddress(char *object) {
     Stream *stream = (void *)object;
     return stream->segmentBitAddress;
 }
 
+/**
+ * Moves a compressed curve stream to the segment that contains a sample.
+ *
+ * @behavior Does nothing when the sample is inside the active segment. Otherwise it walks the six-bit sample
+ *    counts of the segment records, restarting from the first segment when the sample lies before the active
+ *    one. It stops at the segment holding the sample and decodes its cubic segment when the segment index
+ *    changed.
+ * @param compressedCurve Curve stream to reposition.
+ * @param sampleIndex Sample index that the curve must cover.
+ */
 void Bitarray_SeekCurveSegment(Stream *compressedCurve, u32 sampleIndex) {
     u32 segmentSampleCounts[64];
     s32 segmentSampleCount;
@@ -148,6 +194,15 @@ void Bitarray_SeekCurveSegment(Stream *compressedCurve, u32 sampleIndex) {
     }
 }
 
+/**
+ * Computes how many bits are needed to quantize a value within an error bound.
+ *
+ * @behavior Returns zero when the error is at or above the table limit. Otherwise it computes the number of
+ *    levels as the range over twice the error plus the range, and returns the smallest bit count whose power of
+ *    two reaches that level count.
+ * @param quantizationError Allowed quantization error.
+ * @return The bit count.
+ */
 s32 Bitarray_GetQuantizationBitCount(f32 quantizationError)
 {
   unsigned long long unitConstantIndex;
@@ -172,6 +227,19 @@ s32 Bitarray_GetQuantizationBitCount(f32 quantizationError)
   return bitCount;
 }
 
+/**
+ * Evaluates a cubic polynomial from four float coefficients passed as raw bits.
+ *
+ * @behavior Reinterprets each coefficient word as a float and returns constant plus linear times t plus
+ *    quadratic times t squared plus cubic times t cubed. The degree argument is not used.
+ * @param constantBits Constant coefficient as float bits.
+ * @param linearBits Linear coefficient as float bits.
+ * @param quadraticBits Quadratic coefficient as float bits.
+ * @param cubicBits Cubic coefficient as float bits.
+ * @param polynomialDegree Unused.
+ * @param sampleTime Time at which to evaluate.
+ * @return The polynomial value.
+ */
 f32 Bitarray_EvaluateCubicPolynomial(s32 constantBits, s32 linearBits, s32 quadraticBits, s32 cubicBits, s32 polynomialDegree, f32 sampleTime) {
     f32 bits = *(f32 *)&constantBits;
     f32 linearCoefficient = *(f32 *)&linearBits;
@@ -180,11 +248,25 @@ f32 Bitarray_EvaluateCubicPolynomial(s32 constantBits, s32 linearBits, s32 quadr
     return bits + (linearCoefficient * sampleTime) + (quadraticCoefficient * sampleTime * sampleTime) + (cubicCoefficient * sampleTime * sampleTime * sampleTime);
 }
 
-/** Return the low five bits of the supplied value. */
+/**
+ * Return the low five bits of the supplied value.
+ *
+ * @behavior Masks the value with 0x1F.
+ * @param value Absolute bit index.
+ * @return The low five bits.
+ */
 unsigned int Bitarray_GetWordBitOffset(unsigned int value) {
     return value & 0x1F;
 }
 
+/**
+ * Computes the number of bits needed to hold a value.
+ *
+ * @behavior Finds the highest set bit. A value with two or more set bits returns that index plus one, while a
+ *    value with a single bit or none returns the index of that bit, so a power of two returns its exponent.
+ * @param value Value to measure.
+ * @return The bit count.
+ */
 u32 Bitarray_GetRequiredBitCount(s32 value) {
     u32 setBitCount;
     u32 highestSetBit;

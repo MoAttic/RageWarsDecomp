@@ -14,6 +14,17 @@
 /* The resource manager record at g_resourceCacheManager: node array, free-slot stack, link records, lists and its lock queue.
  * count and stamp are the Pool fields used by Cache_AcquirePendingResourceEntry. */
 
+/**
+ * Builds the resource cache manager and starts its completion worker thread.
+ *
+ * @behavior Takes the heap lock, sizes the node pool at 1024 entries (doubled when the console has more than 4
+ *    MiB), and carves the node, slot and link arrays from the front of the runtime heap. It resets the lists,
+ *    fills the free slot stack with every node, links every request record into the free list, and initializes
+ *    the resource hash table and request queue. After releasing the lock it creates and starts the completion
+ *    worker thread. The US build starts with the activity flag clear and the other builds start with it set.
+ * @param cacheContext Unused context word.
+ * @param count Thread id given to the completion worker, also used as its stack fill value.
+ */
 void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
     u32 mask;
     u32 unlockMask;
@@ -139,6 +150,14 @@ static inline void *pool_alloc(s32 byteCount) {
  * Clear protection for the active slot selected by g_resourceSlotLockState.
  * If other slots are active, release the heap lock while waiting for their
  * completion messages, then reacquire it before returning. */
+/**
+ * Waits until every busy resource slot other than the locked one has been released.
+ *
+ * @behavior Scans both slots. The locked slot has its protection cleared. Each other active slot is flagged as
+ *    owned and counted. With the heap lock held it drops the lock while it receives one completion message per
+ *    counted slot, then takes the lock again.
+ * @param slot Unused slot argument.
+ */
 void Cache_WaitForResourceSlotRelease(s32 slot) {
     s32 lockReleaseCount;
     s32 lockClaimCount;
@@ -195,6 +214,18 @@ void Cache_WaitForResourceSlotRelease(s32 slot) {
     }
 }
 
+/**
+ * Frees the oldest reclaimable resource node and returns it to the free node stack.
+ *
+ * @behavior Picks the first unlocked node last used five or more frames ago, or falls back to the first
+ *    unlocked node when keep_recent is zero. The chosen node is detached, its heap block freed, and it is
+ *    removed from the recency and address lists and cleared. It is pushed on the free node stack. Returns zero
+ *    when no node qualified.
+ * @param cacheContext Unused context word.
+ * @param evictionMode Unused eviction mode.
+ * @param keep_recent Nonzero to refuse nodes used in the last five frames.
+ * @return The result of freeing the heap block, or 0 when nothing was evicted.
+ */
 s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent) {
     extern CMemEntry **g_resourceFreeNodeStack;
     CMemEntry *recent;
@@ -228,6 +259,15 @@ s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent) {
     return 0;
 }
 /* On an empty pool, try eviction once. Allocation flag 0x10 allows recent victims. Retry only if eviction returns nonzero. */
+/**
+ * Takes a free resource node, evicting one resource if the pool is empty.
+ *
+ * @behavior Tries the node pool first. If it is empty it evicts one resource, permitting recent victims only
+ *    when flag 0x10 is set, and retries once when the eviction freed something.
+ * @param cacheContext Unused context word.
+ * @param flags Allocation flags that become part of the node flags, with 0x10 allowing recent victims.
+ * @return The acquired node, or null when no node could be made available.
+ */
 void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags) {
     void *node;
 
@@ -251,6 +291,16 @@ typedef struct ResourceCompaction {
     IntrusiveList recent;
 } ResourceCompaction;
 
+/**
+ * Slides resource blocks down toward the start of the heap to close gaps.
+ *
+ * @behavior Walks the compaction cursor over the recent list, restarting it when compactAll is set or it is
+ *    empty. Each unlocked node above the heap floor has its block freed, reallocated from the front of the heap
+ *    and copied down if the new address is lower. Moved nodes are queued and, after the walk, reinserted in
+ *    address order into the by-address list with flag 0x1000 set. Without compactAll it moves at most one node.
+ * @param cacheContext Unused context word.
+ * @param compactAll Nonzero to process the whole list instead of a single node.
+ */
 void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll) {
     IntrusiveList queue;
     CacheEvictionNode *node;
@@ -311,6 +361,16 @@ void Cache_CompactResourceHeap(s32 cacheContext, s32 compactAll) {
     }
 }
 /* Under the heap lock, retain and stamp the resource for this key and move it to the head of the recency list. */
+/**
+ * Looks up a resource by key and takes a reference on it.
+ *
+ * @behavior Under the heap lock it hashes the key and walks the bucket chain. A found resource has its
+ *    reference count raised, its retained flag set, the frame stamp recorded and is moved to the head of the
+ *    recency list. The lock is released before returning.
+ * @param unusedCache Unused cache context.
+ * @param resourceKey Key of the resource to find.
+ * @return The retained resource node, or null when the key is not cached.
+ */
 void *Cache_RetainResourceByKey(s32 unusedCache, s32 resourceKey) {
     s32 lockClaimCount;
     s32 lockReleaseCount;
@@ -463,6 +523,25 @@ static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags) {
 /* Requests a resource by key. A resource already registered with enough priority is returned at once. Otherwise a node and
  * heap block are allocated and the data is read from the cartridge: synchronously when the request is direct, else queued
  * to the read worker with a null return. Returns the cached resource node, or 0 when it is not available yet. */
+/**
+ * Requests a resource by key, loading it from the cartridge when it is not cached.
+ *
+ * @behavior A cached resource with enough priority is returned at once with an added reference. Otherwise it
+ *    allocates a request, a node and a heap block, and registers the request as active. A direct request reads
+ *    the cartridge and finalizes before returning the node. A queued request hands the read to the cartridge
+ *    worker and returns null.
+ * @param cacheContext Unused context word.
+ * @param key Resource key to look up.
+ * @param source Cartridge address to read from.
+ * @param size Number of bytes to load.
+ * @param mode Allocation mode flags.
+ * @param owner Owner word stored on the request.
+ * @param tag Optional post-load work marker, nonzero adds the extra load step.
+ * @param spare Unused.
+ * @param direct Nonzero to load synchronously.
+ * @return The resource node when it is available now, or null when it is still loading or could not be
+ *    allocated.
+ */
 void *Cache_RequestResource(s32 cacheContext, u32 key, u32 source, u32 size,
     u32 mode, s32 owner, void *tag, const char *spare, u32 direct) {
     ResourceLoadRequest *request;
@@ -645,6 +724,24 @@ static inline void unlock(void) {
     }
 }
 
+/**
+ * Requests a resource that depends on two other resources and loads it asynchronously.
+ *
+ * @behavior Under the lock it looks the key up and returns an existing node with an added reference. Otherwise,
+ *    unless a request for the key is already active, it takes a fresh request and fills it from the arguments
+ *    with the two input nodes. It then runs the load either synchronously or by submitting it to the resource
+ *    worker. A failed submit gives back the references on both input nodes and recycles the request.
+ * @param cacheContext Unused context word.
+ * @param key Resource key to look up.
+ * @param first First input node, may be null.
+ * @param second Second input node, may be null.
+ * @param mode Allocation mode flags.
+ * @param owner Owner word stored on the request.
+ * @param tag Optional marker for post-load work.
+ * @param spare Unused.
+ * @param async Nonzero to load without waiting, combined with the manager's global mask.
+ * @return The resource node when it is available now, or null.
+ */
 CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, CachedResource *first, CachedResource *second, s32 mode, void *owner,
     void *tag, void *spare, s32 async) {
     ResourceHashEntry *node;
@@ -753,6 +850,15 @@ CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, CachedRes
     return 0;
 }
 
+/**
+ * Thread body that finishes resource loads as the cartridge reads complete.
+ *
+ * @behavior Loops forever receiving messages from the request manager queue. A message below 2 acknowledges a
+ *    released resource slot. Otherwise the request clears flag 2. Flag 8 retries the submit and, if it fails,
+ *    drops the node's references, frees an unreferenced node and recycles the request. Any other request is
+ *    finalized through Cache_FinalizeResourceLoad.
+ * @param arg Unused thread argument.
+ */
 void Cache_RunResourceCompletionWorker(void *arg) {
     RequestCacheRunResourceCompletionWorker *request;
     NodeCacheRunResourceCompletionWorker *node;
@@ -832,6 +938,18 @@ static inline void release_cache_drawmemoryusage(s32 node) {
     g_resourceCacheManager.count += 1;
 }
 
+/**
+ * Registers a loaded request under its key and resolves duplicate requests.
+ *
+ * @behavior Moves the request to the pending list. When it has a node and another request is already registered
+ *    for the same key, the one with the lower priority is dropped and its data freed. The winner is stored in
+ *    the hash table and owns its node. With dropReference set it also gives back one node reference. A request
+ *    without a node is recycled.
+ * @param cacheContext Unused context word.
+ * @param request The request that finished loading.
+ * @param dropReference Nonzero to release one reference on the request's node.
+ * @return The request now registered for the key, or null when the request had no node.
+ */
 ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, ResourceLoadRequest *request, s32 dropReference) {
     ResourceLoadRequest *existing;
     CachedResource *node;
@@ -913,6 +1031,19 @@ static inline void unlock_cache_drawmemoryusage(void) {
  * band (yellow, red, blue or green by its flags) with a darker bottom edge, entries outside the locked set in the
  * first pass and locked ones in the second; an entry that is not locked or loading and was untouched for 5+ frames
  * also gets a white inset band. Runs under the resource lock. */
+/**
+ * Draws a vertical bar chart of heap usage into a rectangle.
+ *
+ * @behavior Fills a bordered background, then paints the used part of the main heap and every cached resource
+ *    in address order. Flag 0x1 is yellow, a referenced resource red, a flag 0x600 resource blue and the rest
+ *    green, each with a darker edge. Unlocked resources that are five or more frames stale get a white marker.
+ *    The heap lock is held while it walks the lists.
+ * @param cacheContext Unused context word.
+ * @param left Left edge of the chart.
+ * @param top Top edge of the chart.
+ * @param right Right edge of the chart.
+ * @param bottom Bottom edge of the chart.
+ */
 void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 bottom) {
     struct HeapAllocationBlock *span;
     CacheEvictionNode *node;
@@ -1000,6 +1131,16 @@ void Cache_DrawMemoryUsage(s32 cacheContext, s32 left, s32 top, s32 right, s32 b
 /* Requests size plus 16 bytes from the runtime heap. If the attempt fails, waits for slot release,
  * evicts eligible resources, compacts the heap and retries. After releasing the heap lock, stores the node pointer
  * at the start of the payload and returns the address 16 bytes into it. */
+/**
+ * Allocates a block from the resource heap, compacting once if the first try fails.
+ *
+ * @behavior Adds 16 bytes for a header and tries to allocate a node under the heap lock. On failure it waits
+ *    for resource slots, runs allocation candidate selection until it returns zero, compacts the whole heap and
+ *    tries again. On success it stores the node pointer at the start of the block and returns the address 16
+ *    bytes in.
+ * @param size Payload size in bytes.
+ * @return The payload address, or null when the allocation fails twice.
+ */
 struct Record *Cache_AllocateMemory(s32 size) {
     struct CacheAllocationNodeView *node;
     struct CacheAllocationNodeView *current;
@@ -1091,15 +1232,34 @@ struct Record *Cache_AllocateMemory(s32 size) {
     return 0;
 }
 
+/**
+ * Tests whether a cached resource is referenced.
+ *
+ * @behavior Returns the retained bit 0x100 of the node flags.
+ * @param resource Resource node to test.
+ * @return Nonzero when the retained flag is set.
+ */
 int Cache_IsResourceRetained(void *resource) {
     return ((CacheResourceNode *)resource)->flags & 0x100;
 }
 
+/**
+ * Adds one reference to a cached resource.
+ *
+ * @behavior Raises the reference count by one and sets the retained flag 0x100.
+ * @param resource Resource node to retain.
+ */
 void Cache_RetainResource(CacheResourceNode *resource) {
     resource->references = resource->references + 1;
     resource->flags = resource->flags | 0x100;
 }
 
+/**
+ * Drops one reference from a cached resource.
+ *
+ * @behavior Lowers the reference count by one and clears the retained flag 0x100 when it reaches zero.
+ * @param resource Resource node to release.
+ */
 void Cache_ReleaseResourceReference(CacheResourceNode *resource) {
     s32 remainingReferences;
     remainingReferences = resource->references - 1;
@@ -1111,6 +1271,13 @@ void Cache_ReleaseResourceReference(CacheResourceNode *resource) {
 
 /* CACHE_RUNCOMPACTIONPASSES.CPP */
 
+/**
+ * Per-frame cache maintenance that advances the activity counters and compacts the heap.
+ *
+ * @behavior Decrements the activity counter on the US build, or sets it on the other builds, and advances the
+ *    frame counter. Under the heap lock it runs ten single-node compaction passes and then releases the lock.
+ * @param cacheContext Unused context word.
+ */
 void Cache_RunCompactionPasses(s32 cacheContext) {
     s32 pendingPasses;
     s32 remainingPasses;

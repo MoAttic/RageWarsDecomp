@@ -3,6 +3,12 @@
 #include "Cache/cache_allocresourceblock.h"
 #include "types.h"
 
+/**
+ * One entry of the resource hash table: a chained bucket node.
+ *
+ * @behavior Holds a lookup key and its value pointer, with a next link that chains colliding keys in the same
+ *    bucket.
+ */
 struct HashNode {
     s32 key;
     void *value;
