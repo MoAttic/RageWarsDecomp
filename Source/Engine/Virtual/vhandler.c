@@ -49,7 +49,7 @@ void Vhandler_InitializePagerEuroExtended(void) {
     for (i = 0; i < 24; i++) {
         g_resourcePager.slots[i].a = 0;
         g_resourcePager.slots[i].b = 0;
-        Virtual_AppendPageChainNode((ListNodeNextView *)&g_resourcePager.head, &g_resourcePager.slots[i]);
+        Virtual_AppendPageChainNode((ListHeader *)&g_resourcePager.head, &g_resourcePager.slots[i]);
         g_resourcePager.slots[i].index = i;
     }
     osCreateMesgQueue(&g_resourcePager.completion, g_resourcePager.list0Data, 33);
@@ -223,14 +223,14 @@ typedef struct PageList { ResourcePageMapping *head, *tail; } PageList;
 static __inline__ ResourcePageMapping *oldestPage(PageList *list) {
     return list->head;
 }
-static __inline__ void appendPage(ListNodeNextView *list, ListNodeNextView *node) {
-    void *tail;
-    *(void **)node = 0;
-    (node)->value = list->value;
-    tail = list->value;
-    if (tail) *(void **)tail = node;
-    list->value = node;
-    if (!*(void **)list) *(void **)list = node;
+static __inline__ void appendPage(ListHeader *list, ListLink *node) {
+    ListLink *tail;
+    node->next = 0;
+    node->prev = list->tail;
+    tail = list->tail;
+    if (tail) tail->next = node;
+    list->tail = node;
+    if (!list->head) list->head = node;
 }
 static __inline__ Region *findPageRegion(u32 page) {
     Region *region;
@@ -264,7 +264,7 @@ void Vhandler_HandleResourcePageRequest(void) {
                 if (mapping->slot == 0xFF) {
                     detachPage(mapping);
                     Vhandler_MapResourcePage(page, mapping, thread->slot, slot);
-                    appendPage((ListNodeNextView *)&g_pagerLruHead, mapping);
+                    appendPage((ListHeader *)&g_pagerLruHead, (ListLink *)mapping);
                 }
                 thread->state = 2;
                 osStartThread(thread);
@@ -493,33 +493,33 @@ void Vhandler_RemovePageChainNode(PageChain *list, ResourcePageMapping *node) {
 }
 
 
-void Virtual_AppendPageChainNode(ListNodeNextView *pageChain, void *nodeStorage) {
-    void *previousTail;
+void Virtual_AppendPageChainNode(ListHeader *pageChain, void *nodeStorage) {
+    ListLink *previousTail;
 
-    *(void **)nodeStorage = 0;
-    ((ListNodeNextView *)nodeStorage)->value = pageChain->value;
-    previousTail = pageChain->value;
+    ((ListLink *)nodeStorage)->next = 0;
+    ((ListLink *)nodeStorage)->prev = pageChain->tail;
+    previousTail = pageChain->tail;
     if (previousTail != 0) {
-        *(void **)previousTail = nodeStorage;
+        previousTail->next = nodeStorage;
     }
-    pageChain->value = nodeStorage;
-    if (*(void **)pageChain == 0) {
-        *(void **)pageChain = nodeStorage;
+    pageChain->tail = nodeStorage;
+    if (pageChain->head == 0) {
+        pageChain->head = nodeStorage;
     }
 }
 
-void Virtual_PrependPageChainNode(ListNodeNextView *pageChain, ListNodeNextView *pageNode) {
-    ListNodeNextView *previousHead;
+void Virtual_PrependPageChainNode(ListHeader *pageChain, ListLink *pageNode) {
+    ListLink *previousHead;
 
-    pageNode->value = 0;
-    *(void **)pageNode = *(void **)pageChain;
-    previousHead = *(void **)pageChain;
+    pageNode->prev = 0;
+    pageNode->next = pageChain->head;
+    previousHead = pageChain->head;
     if (previousHead != 0) {
-        (previousHead)->value = pageNode;
+        previousHead->prev = pageNode;
     }
-    *(void **)pageChain = pageNode;
-    if (pageChain->value == 0) {
-        pageChain->value = pageNode;
+    pageChain->head = pageNode;
+    if (pageChain->tail == 0) {
+        pageChain->tail = pageNode;
     }
 }
 

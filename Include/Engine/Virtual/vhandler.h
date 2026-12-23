@@ -5,7 +5,8 @@
 #include "types.h"
 
 struct ResourcePageThread;
-struct ListNodeNextView;
+struct ListHeader;
+struct ListLink;
 struct RegionDesc;
 struct ResourcePageMapping;
 struct VirtualRegionOwnerState;
@@ -40,8 +41,8 @@ extern int Vhandler_RecycleTlbSlot(void);
 extern void Vhandler_HandleResourcePageRequest(void);
 extern void Vhandler_MapResourcePage(s16 flags, struct ResourcePageMapping *item, s32 pageVirtualAddress, u8 *out);
 extern void Vhandler_UnmapResourcePage(struct ResourcePageMapping *mapping);
-extern void Virtual_AppendPageChainNode(struct ListNodeNextView*pageChain, void*pageNode);
-extern void Virtual_PrependPageChainNode(struct ListNodeNextView *pageChain, struct ListNodeNextView *pageNode);
+extern void Virtual_AppendPageChainNode(struct ListHeader *pageChain, void *pageNode);
+extern void Virtual_PrependPageChainNode(struct ListHeader *pageChain, struct ListLink *pageNode);
 extern struct ResourcePageMapping *Virtual_AcquireRecycledPage(void);
 /* Pager state and entry points that exist only at their map addresses (no C definition). */
 struct CartridgeReadWorker;

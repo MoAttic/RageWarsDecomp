@@ -23,6 +23,12 @@ typedef struct NavCallbackPair { NavPrimaryFn primary; NavSecondaryFn secondary;
 
 
 
+/**
+ * Runs the actions of a trigger.
+ *
+ * @behavior Looks up the dispatch table of the trigger. In world mode 4 it posts the trigger's message and plays its dialog group when its sound is set, and requests its track when the action is 2 or more. It then runs the primary callback of the table entry with the navigation platform when the trigger belongs to the active link sequence, and the secondary callback otherwise.
+ * @param trigger Trigger to run.
+ */
 void Link_DispatchTrigger(Trigger *trigger) {
     NavCallbackPair *table;
     void *fallback;
@@ -67,6 +73,14 @@ void Link_DispatchTrigger(Trigger *trigger) {
 }
 
 
+/**
+ * Dispatches the triggers placed on an actor.
+ *
+ * @behavior Does nothing for an actor flagged 0x80000. Otherwise it finds the actor's trigger range and, when it holds triggers, dispatches them with the event masked by 0x3FC1FF as enter mask and bit 0x400000 as exclude mask.
+ * @param actor Actor that owns the triggers.
+ * @param event Event mask.
+ * @param context Player or actor that caused the event.
+ */
 void Link_DispatchActorLinks(struct Shared_Actor *actor, s32 event, void *context) {
     s32 triggers;
     s32 triggerCount;
@@ -79,11 +93,15 @@ void Link_DispatchActorLinks(struct Shared_Actor *actor, s32 event, void *contex
     }
 }
 
-/* Port hazard (64-bit pointer truncation): actorAddress and triggers carry 32-bit guest object
- * and trigger pointers in s32 values across Scene_FindAlternateTriggerRange and
- * Link_DispatchMatchingTriggers. Callers passing native pointers on LP64/LLP64 hosts truncate
- * the upper 32 bits unless converted through a 32-bit guest handle. Kept verbatim to preserve
- * 100% ROM byte matching. */
+/**
+ * Dispatches the triggers placed on an object.
+ *
+ * @behavior Does nothing for a null actor address. Otherwise it finds the alternate trigger range of the object and, when it holds triggers, dispatches them with the low event bits as enter mask and bits 0x3800 as exclude mask.
+ * @hazard The actor address and the trigger range carry 32-bit guest pointers in s32 values, so native pointers on a 64-bit host lose their upper 32 bits unless converted through a 32-bit guest handle. The width is kept to match the ROM.
+ * @param actorAddress Address of the object.
+ * @param event Event mask.
+ * @param actor Player or actor that caused the event.
+ */
 void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor) {
     s32 triggers;
     s32 triggerCount;
@@ -96,6 +114,12 @@ void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor) {
     }
 }
 
+/**
+ * Fires a trigger.
+ *
+ * @behavior Flags the trigger enabled with 0x10 and records its state bit. In world mode 4 a trigger flagged 2 is queued on the trigger timer. Any other trigger is dispatched at once.
+ * @param trigger Trigger to fire.
+ */
 void Link_ActivateTrigger(TriggerActivationView *trigger) {
 
     trigger->enabled |= 0x10;
@@ -107,6 +131,12 @@ void Link_ActivateTrigger(TriggerActivationView *trigger) {
     Link_DispatchTrigger(trigger);
 }
 
+/**
+ * Runs the exit action of a trigger.
+ *
+ * @behavior Sets flag 0x20 on the trigger. An active trigger is copied with mode 2 and state 0 and the copy is dispatched.
+ * @param trigger Trigger that was left.
+ */
 void Link_DispatchTriggerExit(WorldTrigger *trigger) {
     WorldTrigger copy;
 
@@ -119,18 +149,36 @@ void Link_DispatchTriggerExit(WorldTrigger *trigger) {
     }
 }
 
-/* Clears bits 0x2000 and 0x100 of the flag word of an object. */
-
+/**
+ * Clears two flag bits of an actor.
+ *
+ * @behavior Clears flag bits 0x2000 and 0x100 of the actor flag word.
+ * @param object Actor to change.
+ */
 void Link_ClearActorFlagMask(struct LevelActor *object) {
     object->flags &= ~0x2000;
     object->flags &= ~0x100;
 }
 
+/**
+ * Advances an actor's root motion and sets its flags.
+ *
+ * @behavior Advances the actor's root motion, then sets flag bits 0x2000 and 0x100.
+ * @param actor Actor to change.
+ */
 void Link_SetActorFlagMask(LevelActor *actor) {
     Gobjinst_AdvanceActorRootMotion(actor);
     actor->flags = (s32) (actor->flags | 0x2100);
 }
 
+/**
+ * Requests a track for an owner.
+ *
+ * @behavior In world mode 4 it resets the transition viewport and requests the track for the owner. Other modes do nothing.
+ * @param owner Owner id.
+ * @param triggerEvent Event code, not used.
+ * @param trackId Track id.
+ */
 void Link_RequestOwnerTrack(s32 owner, s32 triggerEvent, s32 trackId) {
     if (g_world.mode == 4) {
         Scene_ResetTransitionViewport();
@@ -138,6 +186,12 @@ void Link_RequestOwnerTrack(s32 owner, s32 triggerEvent, s32 trackId) {
     }
 }
 
+/**
+ * Requests a track with no owner.
+ *
+ * @behavior In world mode 4 it resets the transition viewport and requests the track with owner 0. Other modes do nothing.
+ * @param trackId Track id.
+ */
 void Link_RequestGlobalTrack(s32 trackId) {
     if (g_world.mode == 4) {
         Scene_ResetTransitionViewport();
@@ -145,6 +199,13 @@ void Link_RequestGlobalTrack(s32 trackId) {
     }
 }
 
+/**
+ * Records an actor's position and yaw into a target transform.
+ *
+ * @behavior Sets flag 0x40000000 on the actor and copies its position and yaw into the transform as floats.
+ * @param actor Actor to read.
+ * @param transform Target that receives the captured values.
+ */
 void Link_CaptureActorTransform(TriggerActorTransformView *actor, TriggerTargetTransformView *transform) {
     ((actor)->flags) = (s32) (((actor)->flags) | 0x40000000);
     ((transform)->capturedPositionX) = (f32) ((actor)->positionX);
@@ -153,6 +214,14 @@ void Link_CaptureActorTransform(TriggerActorTransformView *actor, TriggerTargetT
     ((transform)->capturedYaw) = (f32) ((actor)->yaw);
 }
 
+/**
+ * Plays the audio a trigger names.
+ *
+ * @behavior A track argument of 256 or more plays that dialog group. A smaller argument sets music playback.
+ * @param actorAddress Actor address, not used.
+ * @param event Event code, not used.
+ * @param trigger Trigger record.
+ */
 void Link_DispatchTriggerAudio(s32 actorAddress, s32 event, Trigger *trigger) {
     if (trigger->trackArgument >= 256) {
         SoundElement_PlayDialogGroup(trigger->trackArgument);
@@ -161,6 +230,13 @@ void Link_DispatchTriggerAudio(s32 actorAddress, s32 event, Trigger *trigger) {
     SoundElement_SetMusicPlaybackEnabled(trigger->trackArgument);
 }
 
+/**
+ * Shuts down the link state of an actor.
+ *
+ * @behavior Stops the actor's looping sound, flags the state word with 0x20, clears the actor weapon flag bits 0x10000, 0x2000 and 0x100, and releases the actor's scene effect when flag 0x80000 is set.
+ * @param actor Actor to shut down.
+ * @param stateFlags State word that receives flag 0x20.
+ */
 void Link_DeactivateActorState(struct Shared_Actor *actor, s32 *stateFlags) {
     s32 flags;
 
@@ -175,38 +251,93 @@ void Link_DeactivateActorState(struct Shared_Actor *actor, s32 *stateFlags) {
     }
 }
 
+/**
+ * Trigger callback that plays the trigger's flat sound.
+ *
+ * @behavior Plays the trigger's sound id as a flat sound.
+ * @param platform Navigation platform, not used.
+ * @param triggerEvent Event code, not used.
+ * @param trigger Trigger record.
+ */
 void Link_PlayTriggerSoundCallback(int platform, int triggerEvent, LinkTriggerRecord *trigger) {
     SoundElement_PlayFlatSound(trigger->soundId);
 }
 
+/**
+ * Selects the music a trigger names.
+ *
+ * @behavior Sets music playback from the trigger's track argument.
+ * @param trigger Trigger record.
+ */
 void Link_SelectTriggerMusic(struct LinkTriggerRecord *trigger) {
     SoundElement_SetMusicPlaybackEnabled((s32) (((struct Trigger *) ((s8 *) trigger))->trackArgument));
 }
 
+/**
+ * Plays the flat sound of a trigger.
+ *
+ * @behavior Plays the trigger's sound id as a flat sound.
+ * @param trigger Trigger record.
+ */
 void Link_PlayTriggerSound(LinkTriggerRecord *trigger) {
     SoundElement_PlayFlatSound(trigger->soundId);
 }
 
-/* Updates a table of triggers against masks: for each trigger the world accepts (always in world mode 4, otherwise when Scene_TestTriggerStateBit refuses it), a trigger not yet entered whose mask meets the enter mask is marked entered and runs its enter action (the id's action through Scene_TestTriggerKindFlags and Scene_DispatchSecondaryTriggersOfKind, or Link_DispatchTriggerExit without an id); it then counts as active when its mask meets the require mask, meets the enter mask, passes the paired exclude masks, is not flagged 0x1000 without 0x100 and passes Link_CheckTriggerMessage, and an active trigger runs its fire action once (through Scene_SetTriggerStateBit, Scene_DecrementTriggerCounter, Scene_TestTriggerCounterZero and Scene_ActivateTriggersOfKind for an id, or Link_ActivateTrigger without one). */
-
+/**
+ * Trigger callback that starts a track with periodic playback.
+ *
+ * @behavior Sets the sound track and periodic playback from the trigger's track argument.
+ * @param platform Navigation platform, not used.
+ * @param triggerEvent Event code, not used.
+ * @param trigger Trigger record.
+ */
 void Link_SetTriggerTrackCallback(int platform, int triggerEvent, struct LinkTriggerRecord *trigger) {
     Trigger *triggerRecord = trigger;
     SoundElement_SetTrackAndPeriodicPlayback(triggerRecord->trackArgument);
 }
 
+/**
+ * Starts the track a trigger names, with periodic playback.
+ *
+ * @behavior Sets the sound track and periodic playback from the trigger's track argument.
+ * @param trigger Trigger record.
+ */
 void Link_SetTriggerTrack(struct LinkTriggerRecord *trigger) {
     SoundElement_SetTrackAndPeriodicPlayback((((struct Trigger *) ((s8 *) trigger))->trackArgument));
 }
 
+/**
+ * Clears the state bit of an actor.
+ *
+ * @behavior Clears flag 0x10000 in the actor's weapon flags.
+ * @param actor Actor to change.
+ */
 void Link_ClearActorStateBit(struct Shared_Actor *actor) {
     actor->weaponFlags &= ~0x10000;
 }
 
-/** Set flag 0x10000 in the word. */
+/**
+ * Sets the state bit of an actor.
+ *
+ * @behavior Sets flag 0x10000 in the actor's weapon flags.
+ * @param object Actor to change.
+ */
 void Link_SetActorStateBit(Shared_Actor *object) {
     object->weaponFlags |= 0x10000;
 }
 
+/**
+ * Updates a table of triggers against event masks.
+ *
+ * @behavior Skips a trigger the world refuses (outside mode 4 when its state bit is set). A trigger not yet entered whose mask meets the enter mask is marked entered and runs its enter action. It then counts as active when its mask meets the require mask and the enter mask, passes the paired exclude masks, is not flagged 0x1000 without 0x100, and passes Link_CheckTriggerMessage. An active trigger runs its fire action once: a trigger with an id sets its state bit, lowers the counter of its kind and activates the kind when the counter reaches zero, and a trigger without an id activates through Link_ActivateTrigger.
+ * @param triggers First trigger.
+ * @param count Number of triggers.
+ * @param require Mask a trigger must meet, or 0.
+ * @param enter Mask that marks a trigger entered, or 0.
+ * @param exclude Mask of excluded bits within the group.
+ * @param group Mask of the grouped bits.
+ * @param arg Player that caused the event, or 0.
+ */
 void Link_DispatchMatchingTriggers(Trigger *triggers, s32 count, s32 require, s32 enter, s32 exclude, s32 group, struct Player *arg) {
     s32 i;
     s32 active;
@@ -271,6 +402,14 @@ void Link_DispatchMatchingTriggers(Trigger *triggers, s32 count, s32 require, s3
     }
 }
 
+/**
+ * Checks whether a trigger's message condition allows it to fire.
+ *
+ * @behavior A trigger of the active link sequence with a player present and message kind 10 in state 1 asks the navigation platform to show its trigger message and returns that answer. Every other trigger passes.
+ * @param trigger Trigger with its message fields.
+ * @param player Player that caused the event, or 0.
+ * @return Nonzero when the trigger may fire.
+ */
 s32 Link_CheckTriggerMessage(LinkTriggerMessageView *trigger, struct Player *player) {
     LinkTriggerMessageView *object = trigger;
     NavigationPlatform *platform;

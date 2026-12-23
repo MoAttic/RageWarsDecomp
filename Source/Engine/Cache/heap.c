@@ -2,6 +2,15 @@
 
 /* HEAP.CPP */
 
+/**
+ * Claims an allocation at a requested address.
+ *
+ * @behavior Finds the free block whose free space holds the requested address and splits it: the bytes before the allocation stay with that block, the allocation gets its own header with the rest of the free space after it, and the physical chain is relinked. A block left with no free space leaves the free list. Fails when the free space is too small or none contains the address.
+ * @param arena Arena that holds the free list.
+ * @param requestedAddress Data address wanted.
+ * @param requestedBytes Number of data bytes wanted.
+ * @return The requested address, or 0 when it cannot be claimed.
+ */
 s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes) {
     s32 alignedBlockBytes;
     s32 leadingFreeBytes;
@@ -90,11 +99,12 @@ s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes
     return 0;
 }
 
-/* Coalesces every block that physically follows a pool's anchor block into its physical
-   predecessor: first puts an empty predecessor on the free list (after the next non-empty block, or
-   at the head), then grows it by the block's header and size, unlinks the block from the physical
-   chain and, when it was free, from the free list. Written like Heap_FreeAllocation, which absorbs one block. */
-
+/**
+ * Merges every block that physically follows an arena's anchor block into its predecessor.
+ *
+ * @behavior Works like Heap_FreeAllocation, which absorbs one block. For each following block it first puts an empty predecessor on the free list, then grows the predecessor by the block's header and size, unlinks the block from the physical chain and, when it was free, from the free list.
+ * @param arena Arena whose anchor block is followed by the blocks to merge.
+ */
 void Heap_CoalesceEmptyPhysicalBlocks(HeapArena_Heap *arena)
 {
     HeapArenaBlock *block;
@@ -166,10 +176,14 @@ void Heap_CoalesceEmptyPhysicalBlocks(HeapArena_Heap *arena)
     }
 }
 
-/* Initialises a heap over a memory range: records its start and unrounded end, places one free block at the
-   first 16-byte boundary covering the rest rounded down to 16 bytes, less a 0x20-byte header, and
-   points the free list at that block when it has room. */
-
+/**
+ * Initialises a heap over a memory range.
+ *
+ * @behavior Records the start and the unrounded end of the range, places one free block at the first 16-byte boundary covering the rest rounded down to 16 bytes less a 0x20-byte header, and points the free list at that block when it has room.
+ * @param heap Heap record to fill.
+ * @param start First byte of the range.
+ * @param size Size of the range in bytes.
+ */
 void Heap_InitializeArena(struct Heap *heap, char *start, s32 size) {
     struct HeapAllocationBlock *block;
 
@@ -199,11 +213,14 @@ static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s
     return (HeapAllocationBlock *)((char *)block + skipBytes);
 }
 
-/* Allocates from a heap with a first-fit search of its free list: the request plus the header is
- * rounded up to 16 bytes, a block after the found block's used part takes that size and inherits the
- * remaining free space in the free list (replacing the found block), the found block leaves the free list,
- * the new block is linked after it in address order, and its data pointer is returned (0 when nothing
- * fits). */
+/**
+ * Allocates from the bottom of a heap's free space.
+ *
+ * @behavior Searches the free list from its head for the first block with enough free space. The request plus the header is rounded up to 16 bytes, and a new block placed after the found block's used part takes that size and inherits the remaining free space in the free list, replacing the found block. The found block leaves the free list and the new block is linked after it in address order.
+ * @param heap Heap with a free list.
+ * @param request Number of data bytes wanted.
+ * @return The data pointer, or 0 when nothing fits.
+ */
 void *Heap_AllocateFromFront(HeapFreeBlockList *heap, s32 request) {
     HeapAllocationBlock *block;
     HeapAllocationBlock *split;
@@ -256,8 +273,14 @@ void *Heap_AllocateFromFront(HeapFreeBlockList *heap, s32 request) {
     return 0;
 }
 
-/* Allocates from the top of a heap's free space with a first-fit search of its free list: the request plus the header is rounded up to 16 bytes and carved from the end of the found block's free space; the found block leaves the free list once its free space is used up, the new block is linked after it in address order, and its data pointer is returned (0 when nothing fits). */
-
+/**
+ * Allocates from the top of a heap's free space.
+ *
+ * @behavior Searches the free list from its tail for the first block with enough free space. The request plus the header is rounded up to 16 bytes and carved from the end of that block's free space. The found block leaves the free list once its free space is used up, and the new block is linked after it in address order.
+ * @param heap Heap with a free list.
+ * @param request Number of data bytes wanted.
+ * @return The data pointer, or 0 when nothing fits.
+ */
 void *Heap_AllocateFromBack(HeapFreeBlockList *heap, s32 request)
 {
     HeapAllocationBlock *block;
@@ -301,6 +324,14 @@ void *Heap_AllocateFromBack(HeapFreeBlockList *heap, s32 request)
     return 0;
 }
 
+/**
+ * Frees an allocation of an arena.
+ *
+ * @behavior Joins the allocation's block to its physical predecessor. A predecessor with no free space is first put on the free list, after the nearest earlier block that has free space or at the head. The predecessor grows by the block's header and size, the block leaves the physical chain, and a block that had free space leaves the free list too.
+ * @param arena Arena that holds the allocation.
+ * @param dataToFree Data pointer returned by an allocation.
+ * @return The data size of the merged block.
+ */
 s32 Heap_FreeAllocation(HeapArenaBlockList *arena, char *dataToFree) {
     HeapArenaBlock *block;
     HeapArenaBlock *header;
@@ -370,6 +401,14 @@ s32 Heap_FreeAllocation(HeapArenaBlockList *arena, char *dataToFree) {
     return block->size - 32;
 }
 
+/**
+ * Totals the free list of an arena.
+ *
+ * @behavior Walks the free list from its head, adds up the size of every block and keeps the largest one.
+ * @param arena Arena that holds the free list.
+ * @param totalBytesOut Receives the sum of the block sizes.
+ * @param largestBlockBytesOut Receives the largest block size.
+ */
 void Heap_GetFreeByteCounts(HeapArenaBlockList *arena, s32 *totalBytesOut, u32 *largestBlockBytesOut) {
     u32 previousLargestBytes;
     u32 largestBytes;

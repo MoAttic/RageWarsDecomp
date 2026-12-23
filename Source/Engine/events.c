@@ -23,11 +23,17 @@ static inline void dispatchEffect(void *object, void *source, s32 effect, CVecto
         g_effectCallbackFlags[effect].handler(object, source, effect, position, style);
     }
 }
-/* Delivers a contact effect to objects: when the scene is in mode 4 or the effect's flags allow it, the effect's
- * handler (g_effectCallbackFlags table, flags in the second word: 2 = broadcast, 8 = scene object array) is called either
- * on the target alone or on every other object -- the scene's object array or its registered list
- * and then the scene's chained player list -- skipping the target.
- * */
+/**
+ * Delivers a contact effect to objects.
+ *
+ * @behavior Does nothing unless the world is in mode 4 or the effect's flags carry 0x10. The effect's handler from the callback table runs on the target alone, or, for a broadcast effect (flag 2), on every other object: the world's actor array when flag 8 is set or its registered list otherwise, then the chained player list, skipping the target.
+ * @param target Object that received the contact.
+ * @param source Object that caused the contact.
+ * @param effect Effect index into the callback table.
+ * @param contactArg Contact argument, not used.
+ * @param position Contact position.
+ * @param style Contact effect style.
+ */
 void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 contactArg, CVector3 position, ContactEffectStyle style) {
     s32 i;
     s32 count;
@@ -78,9 +84,6 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
 /* EVENTS_APPLYDAMAGEEVENT.CPP */
 
 
-/* Whether source may hurt target: never itself, nor when source is a player whose hit InstHdr_CanActorReceiveInteraction refuses;
- * a stand-in (category 2) is safe when its owner is a player canDamage protects, when source owns it and it has
- * property 0x40, or for source kind 1 on team 0xCA against kind 0x14; players (category 1) go through canDamage. */
 static inline s32 canDamage(DamageActor *source, DamageActor *actor) {
     if (g_gameSettings.local) {
         return 1;
@@ -103,6 +106,14 @@ static inline s32 canDamage(DamageActor *source, DamageActor *actor) {
     }
     return 0;
 }
+/**
+ * Tells whether one actor may damage another.
+ *
+ * @behavior Never itself, and not when the source is a player whose hit the interaction check refuses. A stand-in target (category 2) is safe when its owner is a player that the team check protects, when the source owns it and it has property 0x40, or for source kind 1 on team 0xCA against kind 0x14. Player targets (category 1) go through the team check.
+ * @param source Attacker.
+ * @param target Victim.
+ * @return 1 when the damage is allowed, otherwise 0.
+ */
 s32 Events_CanDamageActor(DamageActor *source, DamageActor *target) {
     DamageActor *owner;
     DamageActor *standIn;
@@ -174,9 +185,19 @@ static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *pl
     }
 }
 
-/* Applies a hit's reaction: a player victim gets its hit flag, the attacker's screen shake, and (when the hit is
- * absorbed) a reflect-shield spark plus sound with the impulse cancelled; walking/flying attackers then take the
- * impulse and optionally turn toward the target. */
+/**
+ * Applies the reaction of a hit.
+ *
+ * @behavior A player victim gets its hit flag set and the attacker's view shakes when the victim's effect flags ask for it. When the hit is absorbed by a reflect shield it spawns a spark and plays a sound with the impulse cancelled. Walking and flying attackers then take the impulse and optionally turn toward the target.
+ * @param sourceObject Attacker.
+ * @param targetObject Victim.
+ * @param absorbImpulse Nonzero when the hit is absorbed.
+ * @param position Hit position.
+ * @param impulse Hit impulse.
+ * @param applyTurn Nonzero turns the attacker toward the victim.
+ * @param shield Shield of the victim, or 0.
+ * @param hitFlags Flags of the hit.
+ */
 void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse,
                       s32 applyTurn, ReactionShield *shield, u32 hitFlags) {
     ReactionActor *source = (ReactionActor *)sourceObject;
@@ -366,6 +387,19 @@ have:
     return scale;
 }
 
+/**
+ * Applies the damage of a hit to a target.
+ *
+ * @behavior Does nothing when the source may not damage the target. Otherwise it scales the damage by the shield and the distance falloff, and fills a damage packet. Player flags then adjust it: reflected hits go back at the attacker, life-steal flags restore health, and the invulnerability flags zero the damage. Remaining damage runs the damage hook of the source and then applies the hit reaction.
+ * @param source Attacker.
+ * @param target Victim.
+ * @param kind Damage kind, not used.
+ * @param position Hit position.
+ * @param params Damage amount, radius and impulse.
+ * @param falloff Nonzero applies distance falloff.
+ * @param knockback Nonzero lets the hit turn the attacker toward the victim.
+ * @param flags Damage flags.
+ */
 void Events_ApplyDamageEvent(Shared_ReactionActor *source, Shared_ReactionActor *target, s32 kind, CVector3 position, Shared_DamageParameters params, s32 falloff, s32 knockback, s32 flags) {
     s32 restored2;
     s32 restored;
@@ -506,22 +540,46 @@ void Events_ApplyDamageEvent(Shared_ReactionActor *source, Shared_ReactionActor 
     }
 }
 
-/* Forwards the actor, event value and three-component input with a zero final flag. */
-
-/* Decides whether one actor may affect another: always when the override g_gameSettings.local is set; never for actors of the same kind or a target lacking flags 0x310000, nor, while visibilityEnabled_AnimpoolSpawnsceneeffect is set, when neither actor carries 0x300000; otherwise only when the target is in state 1, 4, 7 or 11. */
-
+/**
+ * Runs the handler of an event kind.
+ *
+ * @behavior Calls the handler registered for the event kind in the callback table with the two actors, the position and the parameters. A kind with no handler does nothing.
+ * @param sourceActor Actor causing the event.
+ * @param targetActor Actor receiving the event.
+ * @param eventKind Index into the callback table.
+ * @param eventPosition Event position.
+ * @param eventParams Event parameters, passed on as a contact effect style.
+ */
 void Events_DispatchCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams) {
     if (g_effectCallbackFlags[eventKind].handler != 0) {
         g_effectCallbackFlags[eventKind].handler(sourceActor, targetActor, eventKind, eventPosition, *(ContactEffectStyle *)&eventParams);
     }
 }
 
+/**
+ * Forwards an event to the handler of its kind.
+ *
+ * @behavior Calls the handler registered for the event kind in the callback table with the two actors, the position and the parameters. A kind with no handler does nothing.
+ * @param sourceActor Actor causing the event.
+ * @param targetActor Actor receiving the event.
+ * @param eventKind Index into the callback table.
+ * @param eventPosition Event position.
+ * @param eventParams Event parameters, passed on as a contact effect style.
+ */
 void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams) {
     if (g_effectCallbackFlags[eventKind].handler != 0) {
         g_effectCallbackFlags[eventKind].handler(sourceActor, targetActor, eventKind, eventPosition, *(ContactEffectStyle *)&eventParams);
     }
 }
 
+/**
+ * Sets or clears the group flag of the model node at a position.
+ *
+ * @behavior Finds the model node under the position through the actor and sets its group flag when enableNodeFlag is nonzero and clears it otherwise.
+ * @param actor Actor used to find the node.
+ * @param input Position to look at.
+ * @param enableNodeFlag Nonzero sets the flag.
+ */
 void Events_UpdateNodeAtPosition(void *actor, CVector3 input, s32 enableNodeFlag) {
     CVector3 output;
     s32 value;
@@ -534,6 +592,13 @@ void Events_UpdateNodeAtPosition(void *actor, CVector3 input, s32 enableNodeFlag
     }
 }
 
+/**
+ * Gives the size scale of an actor for radius tests.
+ *
+ * @behavior A player (first byte 1) gives its root mean square scale. Any other actor gives the default damage scale.
+ * @param other Actor whose first byte is its category.
+ * @return The size scale.
+ */
 f32 Events_GetActorSizeScale(u8 *other) {
     if (*other == 1) {
         return Gobjinst_GetRootMeanSquareScale(other);
@@ -542,6 +607,16 @@ f32 Events_GetActorSizeScale(u8 *other) {
     }
 }
 
+/**
+ * Plays the positioned sound of a clip event.
+ *
+ * @behavior Does nothing while the game clock is paused. A target of type 1 picks the volume scale from the session flags 0x40 and 0x20 and is the sound's attached object, type 2 attaches its own object and type 0 attaches its stored value. The clip frames play at the sound position with that scale.
+ * @param unusedSource Source actor, not used.
+ * @param targetActor Target the sound follows, or 0.
+ * @param unusedEventKind Event kind, not used.
+ * @param soundPosition Sound position.
+ * @param clipParams Clip to play.
+ */
 void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s32 unusedEventKind, CVector3 soundPosition,
                    Clip clipParams) {
     s32 *global = &g_gameSession.clockPaused;
@@ -578,15 +653,45 @@ void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s3
     SoundElement_PlayPositionedSoundWithScale(clipParams.frames, soundPosition, 0, selected, scale);
 }
 
+/**
+ * Plays the dialog group a clip event names.
+ *
+ * @behavior Plays the dialog group held in the fourth word of the event parameters.
+ * @param source Source actor, not used.
+ * @param target Target actor, not used.
+ * @param kind Event kind, not used.
+ * @param eventPositionWord First word of the event position and parameters.
+ * @param positionYWord Second word.
+ * @param positionZWord Third word.
+ * @param eventParams Fourth word, the dialog group.
+ */
 void Events_StopClipEvent(s32 source, s32 target, s32 kind, s32 eventPositionWord, s32 positionYWord, s32 positionZWord, s32 eventParams) {
     s32 *eventWords = &eventPositionWord;
     SoundElement_PlayDialogGroup(eventWords[3]);
 }
 
+/**
+ * Spawns an actor effect for a contact event.
+ *
+ * @behavior Spawns the effect numbered by event at the input position on the actor, with no flags.
+ * @param actor Actor that receives the effect.
+ * @param target Target actor, not used.
+ * @param kind Event kind, not used.
+ * @param input Effect position.
+ * @param event Effect number.
+ */
 void Events_SpawnActorEffect(void *actor,int target,int kind,Triple input,int event) {
  Barrel_SpawnActorEffect(actor,event,input,0);
 }
 
+/**
+ * Moves a hit on a player's weapon toward the player's body.
+ *
+ * @behavior Applies only to a player weapon part (kind 1, flags 0x300000) whose player is in action 0, 16 or 17. The hit position is pulled three quarters of the way toward the player position and raised by a share of the player's height.
+ * @param levelActor Actor that was hit.
+ * @param hitPosition Hit position, adjusted in place.
+ * @return 1 when the position was adjusted, otherwise 0.
+ */
 s32 Events_AdjustWeaponHitPosition(LevelActor *levelActor, CVector3 *hitPosition) {
     CVector3 first;
     CVector3 second;
@@ -613,6 +718,14 @@ s32 Events_AdjustWeaponHitPosition(LevelActor *levelActor, CVector3 *hitPosition
     return result;
 }
 
+/**
+ * Decides whether one actor may affect another.
+ *
+ * @behavior Always when the local override is set. Never for actors of the same type or a target lacking flags 0x310000, nor, while visibility is on, when neither actor carries 0x300000. Otherwise it allows the effect only when the target's definition kind is 1, 4, 7 or 11.
+ * @param actor Actor causing the effect.
+ * @param target Actor that would be affected.
+ * @return 1 when the target may be affected, otherwise 0.
+ */
 s32 Events_CanAffectActor(LevelActor *actor, LevelActor *target)
 {
     LevelActor *source = actor;
@@ -644,8 +757,9 @@ s32 Events_CanAffectActor(LevelActor *actor, LevelActor *target)
 
 typedef struct PushStrength { u16 value; u16 pad; } PushStrength;
 /**
- * Computes the push of a radial effect on another actor: zero unless the other is kind 2, otherwise the direction
- * from the source to the other, scaled by the falloff of its distance inside the radius.
+ * Computes the push of a radial effect on another actor.
+ *
+ * @behavior The push is zero unless the other actor is kind 2. Otherwise it is the direction from the source to the other, scaled by the falloff of its distance inside the radius, which is scaled by the other actor's size.
  * @param actor Source of the effect.
  * @param other Actor that is pushed.
  * @param strength Push strength that sets the radius.

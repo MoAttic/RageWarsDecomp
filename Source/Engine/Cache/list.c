@@ -7,7 +7,14 @@
 /* The link slot a list node keeps at the given byte offset; the offset is chosen per list at run time. */
 #define LinkAt(node, offset) (*(void **)((char *)(node) + (offset)))
 
-/** Initialize a five-word record. */
+/**
+ * Prepares an empty intrusive list.
+ *
+ * @behavior Stores the byte offsets of the prev and next links inside a node, and clears the tail, head and count.
+ * @param list Intrusive list record.
+ * @param prevOffset Byte offset of the prev link inside a node.
+ * @param nextOffset Byte offset of the next link inside a node.
+ */
 void List_InitializeIntrusive(IntrusiveList *list, s32 prevOffset, s32 nextOffset) {
     list->prevOffset = prevOffset;
     list->nextOffset = nextOffset;
@@ -16,6 +23,13 @@ void List_InitializeIntrusive(IntrusiveList *list, s32 prevOffset, s32 nextOffse
     list->count = 0;
 }
 
+/**
+ * Pushes a node onto the front of an intrusive list.
+ *
+ * @behavior Links the node before the current head, or as the only node of an empty list, and raises the count by one.
+ * @param list Intrusive list.
+ * @param node Node to push.
+ */
 void List_PrependIntrusive(void *list, void *node) {
     IntrusiveList *owner = list;
     char *head;
@@ -32,7 +46,14 @@ void List_PrependIntrusive(void *list, void *node) {
     owner->count = owner->count + 1;
 }
 
-/* Links node after the current tail and returns the new element count. */
+/**
+ * Appends a node to an intrusive list.
+ *
+ * @behavior Links the node after the current tail, or as the only node of an empty list, and raises the count by one.
+ * @param list Intrusive list.
+ * @param node Node to append.
+ * @return The new count.
+ */
 s32 List_AppendIntrusive(IntrusiveList *list, void *node) {
     void *tail = list->tail;
 
@@ -49,7 +70,14 @@ s32 List_AppendIntrusive(IntrusiveList *list, void *node) {
     return list->count;
 }
 
-/* Links insertedNode into the list directly before anchorNode, or at the head when the anchor has no predecessor. */
+/**
+ * Inserts a node directly before an anchor node.
+ *
+ * @behavior Links the inserted node before the anchor, or at the head when the anchor has no predecessor. The count rises by one.
+ * @param list Intrusive list.
+ * @param anchorNode Address of a node in the list.
+ * @param insertedNode Address of the node to insert.
+ */
 void List_InsertBeforeIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     IntrusiveList *owner = (IntrusiveList *)list;
     void *anchor = (void *)anchorNode;
@@ -81,7 +109,14 @@ void List_InsertBeforeIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     owner->count = count;
 }
 
-/* Links insertedNode into the list directly after anchorNode, or at the tail when the anchor has no successor. */
+/**
+ * Inserts a node directly after an anchor node.
+ *
+ * @behavior Links the inserted node after the anchor, or at the tail when the anchor has no successor. The count rises by one.
+ * @param list Intrusive list.
+ * @param anchorNode Address of a node in the list.
+ * @param insertedNode Address of the node to insert.
+ */
 void List_InsertAfterIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     IntrusiveList *owner = (IntrusiveList *)list;
     void *anchor = (void *)anchorNode;
@@ -113,6 +148,13 @@ void List_InsertAfterIntrusive(void *list, s32 anchorNode, s32 insertedNode) {
     owner->count = count;
 }
 
+/**
+ * Unlinks a node from an intrusive list.
+ *
+ * @behavior Joins the node's neighbours to each other, moves the head or tail off the node when it was one of them, and lowers the count by one.
+ * @param list Intrusive list.
+ * @param node Node to remove.
+ */
 void List_RemoveIntrusive(void *list, void *node) {
     IntrusiveList *owner = list;
     char *next;
@@ -136,13 +178,23 @@ void List_RemoveIntrusive(void *list, void *node) {
     owner->count = owner->count - 1;
 }
 
-/** Drops the head node: its successor becomes the head and the count falls by one. */
+/**
+ * Drops the head node of an intrusive list.
+ *
+ * @behavior The head's successor becomes the head and the count falls by one. The dropped node's links are left as they were.
+ * @param list Intrusive list.
+ */
 void List_DropIntrusiveHead(IntrusiveList *list) {
     list->head = LinkAt(list->head, list->nextOffset);
     list->count = list->count - 1;
 }
 
-/** Drops the tail node: its predecessor becomes the tail and the count falls by one. */
+/**
+ * Drops the tail node of an intrusive list.
+ *
+ * @behavior The tail's predecessor becomes the tail and the count falls by one. The dropped node's links are left as they were.
+ * @param list Intrusive list.
+ */
 void List_DropIntrusiveTail(IntrusiveList *list) {
     list->tail = LinkAt(list->tail, list->prevOffset);
     list->count = list->count - 1;
@@ -171,7 +223,13 @@ static inline void List_UnlinkIntrusiveNode(IntrusiveList *owner, void *node) {
     owner->count = owner->count - 1;
 }
 
-/* Moves a node already in the list to the head. */
+/**
+ * Moves a node of an intrusive list to the head.
+ *
+ * @behavior Unlinks the node and links it again before the old head. The count is unchanged.
+ * @param list Intrusive list.
+ * @param nodeToMove Address of a node already in the list.
+ */
 void List_MoveIntrusiveToHead(void *list, s32 nodeToMove) {
     IntrusiveList *owner = (IntrusiveList *)list;
     void *node = (void *)nodeToMove;
@@ -191,7 +249,13 @@ void List_MoveIntrusiveToHead(void *list, s32 nodeToMove) {
     owner->count = owner->count + 1;
 }
 
-/* Moves a node already in the list to the tail. */
+/**
+ * Moves a node of an intrusive list to the tail.
+ *
+ * @behavior Unlinks the node and links it again after the old tail. The count is unchanged.
+ * @param list Intrusive list.
+ * @param nodeToMove Address of a node already in the list.
+ */
 void List_MoveIntrusiveToTail(void *list, s32 nodeToMove) {
     IntrusiveList *owner = (IntrusiveList *)list;
     void *node = (void *)nodeToMove;
@@ -211,8 +275,13 @@ void List_MoveIntrusiveToTail(void *list, s32 nodeToMove) {
     owner->count = owner->count + 1;
 }
 
-/* Returns a pseudo-randomly chosen node of the list, or null when the list is empty
- * (the name is historical: it does not count anything). */
+/**
+ * Picks a node of an intrusive list at random.
+ *
+ * @behavior Draws a random number modulo the node count and walks that many next links from the head. The name is historical: it does not count anything.
+ * @param intrusiveList Intrusive list.
+ * @return The chosen node, or 0 when the list is empty.
+ */
 void *List_CountIntrusiveNodes(void *intrusiveList) {
     s32 index;
     s32 offset;
@@ -234,7 +303,12 @@ void *List_CountIntrusiveNodes(void *intrusiveList) {
     return node;
 }
 
-/* Walks the list from head to tail without acting on any node. */
+/**
+ * Walks an intrusive list from head to tail.
+ *
+ * @behavior Follows the next link of every node and acts on none, so it changes no state.
+ * @param list Intrusive list.
+ */
 void List_TraverseIntrusiveNodes(IntrusiveList *list) {
     void *node = list->head;
 
@@ -248,7 +322,14 @@ void List_TraverseIntrusiveNodes(IntrusiveList *list) {
     }
 }
 
-/* Returns 1 when wantedNode is linked into the list, else 0. */
+/**
+ * Tells whether a node is linked into an intrusive list.
+ *
+ * @behavior Walks the list from the head through the next links and compares each node address with the wanted one.
+ * @param list Intrusive list.
+ * @param wantedNode Address of the node to find.
+ * @return 1 when the node is in the list, otherwise 0.
+ */
 int List_ContainsIntrusiveNode(IntrusiveList *list, int wantedNode) {
     int node = list->head;
     if (node != 0) {

@@ -10,9 +10,9 @@
  * @param listHead Slot holding the first node of the list.
  * @param channelLink Channel node to insert.
  */
-void Audio_InsertChannelLink(void **listHead, ListNodeNextView *channelLink) {
-    *(void **)channelLink = *listHead;
-    channelLink->value = listHead;
-    ((ListNodeNextView *)((*listHead)))->value = channelLink;
+void Audio_InsertChannelLink(void **listHead, ListLink *channelLink) {
+    channelLink->next = *listHead;
+    channelLink->prev = (ListLink *)listHead;
+    ((ListLink *)(*listHead))->prev = channelLink;
     *listHead = channelLink;
 }

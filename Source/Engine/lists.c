@@ -3,30 +3,50 @@
 
 /* LISTS.CPP */
 
-/* Initializes an empty linked-list header by clearing its two links and count. */
+/**
+ * Empties a list header.
+ *
+ * @behavior Clears the head link, the tail link and the count.
+ * @param list List header to clear.
+ */
 void Lists_ClearHeader(ListHeader *list) {
     list->head = 0;
     list->tail = 0;
     list->count = 0;
 }
-/** Push a node onto the front of a doubly-linked list. */
+
+/**
+ * Pushes a node onto the front of a doubly linked list.
+ *
+ * @behavior An empty list takes the node as head and tail with both links cleared. Otherwise the node's prev link points at the old head, its next link is cleared, the old head's next link points at the node, and the node becomes the head. The count rises by one.
+ * @param listHeader List header.
+ * @param node Node to push.
+ */
 void Lists_PrependNode(void *listHeader, void *node) {
     ListHeader *list = listHeader;
+    ListLink *link = node;
     if (list->count == 0) {
         list->head = node;
         list->tail = node;
-        *(s32 *)node = 0;
-        ((ResourceKeyView *)node)->key = 0;
+        link->next = 0;
+        link->prev = 0;
     } else {
-        ((ListNodeNextView *)node)->value = list->head;
-        *(s32 *)node = 0;
-        ((ListPreviousLinkView *)list->head)->previous = node;
+        link->prev = list->head;
+        link->next = 0;
+        ((ListLink *)list->head)->next = node;
         list->head = node;
     }
     list->count = list->count + 1;
 }
 
-/** Push a node onto the tail of a doubly-linked list; returns new count. */
+/**
+ * Pushes a node onto the tail of a doubly linked list.
+ *
+ * @behavior An empty list takes the node as head and tail with both links cleared. Otherwise the node's next link points at the old tail, its prev link is cleared, the old tail's prev link points at the node, and the node becomes the tail. The count rises by one.
+ * @param listHeader List header.
+ * @param newNode Node to append.
+ * @return The new count.
+ */
 s32 Lists_Append(ListLinkHeader *listHeader, ListLink *newNode) {
     ListLinkHeader *list = listHeader;
     s32 count;
@@ -36,14 +56,23 @@ s32 Lists_Append(ListLinkHeader *listHeader, ListLink *newNode) {
         (((struct ListLink *) ((s8 *) newNode))->next) = 0;
         (((struct ListLink *) ((s8 *) newNode))->prev) = 0;
     } else {
-        (((struct ListPreviousLinkView *) ((s8 *) newNode))->previous) = (((struct ListHeader *) ((s8 *) listHeader))->tail);
+        (((struct ListLink *) ((s8 *) newNode))->next) = (((struct ListHeader *) ((s8 *) listHeader))->tail);
         (((struct ListLink *) ((s8 *) newNode))->prev) = 0;
-        (((struct ListNodeNextView *) ((s8 *) ((struct ListHeader *) ((s8 *) listHeader))->tail))->value) = newNode;
+        (((struct ListLink *) ((s8 *) ((struct ListHeader *) ((s8 *) listHeader))->tail))->prev) = newNode;
         (((struct ListHeader *) ((s8 *) listHeader))->tail) = newNode;
     }
     list->count = list->count + 1;
     return list->count;
 }
+
+/**
+ * Unlinks a node from a doubly linked list.
+ *
+ * @behavior Joins the node's prev and next neighbours to each other. The header head moves to the node's prev link when the node was the head, and the tail moves to its next link when it was the tail. The count drops by one.
+ * @param listHeader List header.
+ * @param listLink Node to unlink.
+ * @return The new count.
+ */
 int Lists_Remove(ListLinkHeader *listHeader, ListLink *listLink) {
     if (listLink->prev != 0) {
         listLink->prev->next = listLink->next;
@@ -84,7 +113,15 @@ static inline s32 append(ListHeader *list, ListLink *node) {
     list->count = count;
     return count;
 }
-/* Reset the free and active headers and link every fixed-size pool node. */
+/**
+ * Builds a free list from a pool of fixed-size nodes.
+ *
+ * @behavior Empties both list headers, then appends every node of the pool, stride bytes apart, to the first one.
+ * @param lists Pair of list headers, the free list followed by the active list.
+ * @param pool First node of the pool.
+ * @param stride Size of one node in bytes.
+ * @param count Number of nodes.
+ */
 void Lists_InitFromPool(ListHeader *lists, void *pool, s32 stride, s32 count) {
     s32 remaining;
     clear_list(lists);
@@ -94,6 +131,13 @@ void Lists_InitFromPool(ListHeader *lists, void *pool, s32 stride, s32 count) {
         pool = (char *)pool + stride;
     }
 }
+/**
+ * Moves the head of the active list to the inactive list.
+ *
+ * @behavior Unlinks the active head and appends it to the inactive list. An empty active list changes nothing.
+ * @param lists Active and inactive list pair.
+ * @return The node moved, or 0 when the active list is empty.
+ */
 ListLink *Lists_MoveHeadToInactiveList(Lists18 *lists) {
     ListLink *node;
     ListLink *tail;
@@ -130,6 +174,13 @@ ListLink *Lists_MoveHeadToInactiveList(Lists18 *lists) {
     }
     return node;
 }
+/**
+ * Moves a node from the inactive list to the active list.
+ *
+ * @behavior Unlinks the node from the inactive list and appends it to the active list.
+ * @param lists Active and inactive list pair.
+ * @param node Node on the inactive list.
+ */
 void Lists_MoveNodeToActiveList(Lists18 *lists, ListLink *node) {
     ListLinkHeader *inactive;
     ListLink *tail;
@@ -161,6 +212,13 @@ void Lists_MoveNodeToActiveList(Lists18 *lists, ListLink *node) {
     }
     lists->active.count += 1;
 }
+/**
+ * Picks one entry of a weighted table at random.
+ *
+ * @behavior Reads (value, weight) pairs up to a value of -1, draws a random number modulo the total weight, and returns the value of the first entry whose running weight reaches the draw.
+ * @param weightedEntries Pairs of s16 value and weight, ended by a value of -1.
+ * @return The chosen value.
+ */
 s16 Lists_ChooseWeightedEntry(s16 *weightedEntries) {
     s16 *entry;
     s16 *start;
@@ -189,10 +247,25 @@ s16 Lists_ChooseWeightedEntry(s16 *weightedEntries) {
     }
     return *entry;
 }
-/** Clear the leading halfword of the supplied object. */
+/**
+ * Empties a weighted table.
+ *
+ * @behavior Sets the entry count to 0.
+ * @param object Weighted table to clear.
+ */
 void Lists_ClearWeightedTable(WeightedTable *object) {
     object->count = 0;
 }
+
+/**
+ * Adds a value and weight to a weighted table.
+ *
+ * @behavior Fails when the table already holds 24 entries. Otherwise it stores the pair after the last entry and raises the count.
+ * @param table Weighted table.
+ * @param value Value to store.
+ * @param weight Weight of the value.
+ * @return 1 when the entry was added, 0 when the table is full.
+ */
 s32 Lists_AppendWeightedEntry(WeightedTable *table, s16 value, s16 weight)
 {
   s16 entryIndex;
@@ -206,6 +279,13 @@ s32 Lists_AppendWeightedEntry(WeightedTable *table, s16 value, s16 weight)
   table->count = ((u16) table->count) + 1;
   return 1;
 }
+/**
+ * Picks one entry of a weighted table structure at random.
+ *
+ * @behavior Returns -1 for an empty table. Otherwise it ends the entries with a -1 value and picks as Lists_ChooseWeightedEntry does.
+ * @param weightedTable Weighted table.
+ * @return The chosen value, or -1 for an empty table.
+ */
 s16 Lists_ChooseWeightedTableEntry(WeightedTable *weightedTable) {
     s16 *entry;
     s16 *start;

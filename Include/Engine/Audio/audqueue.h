@@ -2,5 +2,5 @@
 #define ENGINE_AUDIO_AUDQUEUE_H
 #include "types.h"
 #include "Engine/lists.h"
-extern void Audio_InsertChannelLink(void **listHead, ListNodeNextView *channelLink);
+extern void Audio_InsertChannelLink(void **listHead, struct ListLink *channelLink);
 #endif

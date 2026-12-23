@@ -122,14 +122,13 @@ void Tengine_LoadSelectedTexture(void) {
 #endif
 
 #if defined(VERSION_US_REV1)
+struct ArtsendTextureSelection;
+
 /**
  * Handles the texture viewer inputs and draws its display.
  *
  * @behavior Does nothing while the texture variation bypass is off. A button 0x10 press toggles the viewer title and posts an activated or deactivated message. With the 0x2000 button held, buttons 0x200 and 0x100 step the frame selection by one after a hold of 4 frames. Without it, buttons 0x200 and 0x100 step the texture index by one and buttons 0x400 and 0x800 step it by five, each wrapped by the texture count. A change reloads the viewer entry through Tengine_LoadSelectedTexture, and the viewer title is drawn at the lower left of the screen.
  */
-
-struct ArtsendTextureSelection;
-
 void Tengine_UpdateArtsendTexturePreview(void) {
     f32 scale;
     s32 wrappedSelection;

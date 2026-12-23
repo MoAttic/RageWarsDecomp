@@ -8,8 +8,14 @@
 
 /* GRAPHU64_PACKFIXEDMATRIX.CPP */
 
-/* Transforms an axis-aligned box by a matrix: starts the new minimum and maximum at the matrix translation and, for every matrix entry, adds the smaller of its products with the old minimum and maximum to the new minimum and the larger to the new maximum. */
-
+/**
+ * Transforms an axis-aligned box by a matrix.
+ *
+ * @behavior Starts the new minimum and maximum at the matrix translation and, for every matrix entry, adds the smaller of its products with the old minimum and maximum to the new minimum and the larger to the new maximum.
+ * @param m Transform matrix.
+ * @param box Source box.
+ * @param out Receives the bounds of the transformed box.
+ */
 void Graphu64_TransformBoundingBox(f32 m[4][4], ModelBoundingBox *box, ModelBoundingBox *out) {
     f32 min[3];
     f32 max[3];
@@ -67,6 +73,8 @@ void Graphu64_TransformBoundingBox(f32 m[4][4], ModelBoundingBox *box, ModelBoun
  * Game role: Callers invert model or camera transforms so positions can be
  * moved from world space into object-local or view space for spatial and
  * rendering calculations.
+ *
+ * @behavior Writes the inverse of the affine matrix, or a copy of the source when its linear block has a zero determinant.
  */
 void Graphu64_InvertAffineMatrix(f32 *out, f32 *m) {
     f32 determinant;
@@ -140,8 +148,15 @@ void Graphu64_InvertAffineMatrix(f32 *out, f32 *m) {
     out[15] = affineHomogeneousOne;
 }
 
-/* Builds a look-at view matrix from an eye position, a target and an up vector: the forward axis is the normalised direction from the target back to the eye, the right axis the normalised cross product of up and forward, the true up axis their normalised cross product, each written as a matrix column with the negated eye projections as the translation row, falling back to the x axis when forward or right degenerate. */
-
+/**
+ * Builds a look-at view matrix.
+ *
+ * @behavior The forward axis is the normalised direction from the target back to the eye, the right axis is the normalised cross product of up and forward, and the true up axis is their normalised cross product. Each is written as a matrix column with the negated eye projections as the translation row. A forward or right axis that is too short falls back to the x axis.
+ * @param mtx Receives the view matrix.
+ * @param eye Eye position.
+ * @param target Point looked at.
+ * @param up Up vector.
+ */
 void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, CVector3 *up) {
     CVector3 upward;
     CVector3 forward;
@@ -198,7 +213,14 @@ void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, C
     mtx->m[3][3] = 1.0f;
 }
 
-/** Multiply two affine 4x4 matrices into the output matrix. */
+/**
+ * Multiplies two affine 4x4 matrices.
+ *
+ * @behavior Writes the product of the upper 3x3 blocks, adds the left translation transformed by the right matrix to the right translation, and sets the last column to 0, 0, 0 and the homogeneous scale.
+ * @param out Receives the product.
+ * @param left Left matrix.
+ * @param right Right matrix.
+ */
 void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right)
 {
     out[(0) * 4 + (0)] = (left[(0) * 4] * right[(0)]) + (left[(0) * 4 + 1] * right[4 + (0)]) + (left[(0) * 4 + 2] * right[8 + (0)]);
@@ -219,7 +241,14 @@ void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right)
     out[3] = out[7] = out[11] = 0.0f;
     out[15] = g_matrixUnpackHomogeneousScale;
 }
-/** Multiply two column-addressed 4x4 matrices into the output matrix. */
+/**
+ * Multiplies two full 4x4 matrices.
+ *
+ * @behavior Writes all 16 entries of the product, each the sum of a row of the left matrix times a column of the right matrix.
+ * @param out Receives the product.
+ * @param left Left matrix.
+ * @param right Right matrix.
+ */
 void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right)
 {
     out[(0) * 4 + (0)] = (left[(0) * 4] * right[(0)]) + (left[(0) * 4 + 1] * right[4 + (0)]) + (left[(0) * 4 + 2] * right[8 + (0)]) + (left[(0) * 4 + 3] * right[12 + (0)]);
@@ -268,6 +297,14 @@ void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right)
 /* Port hazard (FPU conversion UB / FE_INVALID): direct float-to-fixed (s32) conversions can
  * trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
  * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
+/**
+ * Packs a float matrix into the split 16.16 fixed-point form.
+ *
+ * @behavior Converts the 16 matrix elements two at a time. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+ * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
+ * @param src Float matrix, 16 elements.
+ * @param dst Receives the packed matrix.
+ */
 void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;
@@ -391,6 +428,14 @@ void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst) {
 /* Port hazard (FPU conversion UB / FE_INVALID): scaled matrix float-to-fixed (s32) conversions
  * can trap on out-of-range or NaN inputs under unmasked guest FP exceptions on native targets;
  * ports guard these with bit-level IEEE-754 conversion. Kept verbatim for 100% ROM matching. */
+/**
+ * Converts an affine float matrix to the split 16.16 fixed-point form.
+ *
+ * @behavior Converts the matrix elements in pairs. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+ * @hazard Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
+ * @param src Float matrix.
+ * @param dst Receives the fixed-point matrix.
+ */
 void Graphu64_ConvertMatrixToFixed(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;
@@ -496,6 +541,13 @@ void Graphu64_ConvertMatrixToFixed(f32 *src, FixedPointMatrix *dst) {
     *lower = a << 16;
 }
 
+/**
+ * Unpacks a split 16.16 fixed-point matrix into floats.
+ *
+ * @behavior Joins the integer and fraction halves of each element pair and scales every element by the unpack scale.
+ * @param dst Receives the float matrix.
+ * @param src Packed fixed-point matrix.
+ */
 void Graphu64_UnpackFixedMatrix(f32 *dst, FixedPointMatrix *src) {
     u32 upper;
     u32 lower;
@@ -537,6 +589,13 @@ void Graphu64_UnpackFixedMatrix(f32 *dst, FixedPointMatrix *src) {
 
 /* Unpacks a fixed-point 4x4 matrix held as separate integer and fraction halves into floats scaled by g_quaternionInterpolationUnitScale, zeroing the fourth column and setting the last element to g_matrixAndSlerpUnitConstants[0]. */
 
+/**
+ * Unpacks a fixed-point matrix into floats for the lighting code.
+ *
+ * @behavior Joins the integer and fraction halves of each element pair, scales every element by the interpolation unit scale, and zeroes the fourth column.
+ * @param dst Receives the float matrix.
+ * @param src Packed fixed-point matrix.
+ */
 void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src) {
     u32 upper;
     u32 lower;
@@ -579,6 +638,15 @@ void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src) {
     }
 }
 
+/**
+ * Interpolates between two quaternions along the arc.
+ *
+ * @behavior Uses the second quaternion or its negation, whichever has the larger dot product with the first, so the shorter arc is taken. It then blends the two by the sines of the angle between them. Quaternions with a zero sine give a copy of the first.
+ * @param out Receives the interpolated quaternion.
+ * @param amount Blend from 0 (first) to 1 (second).
+ * @param a First quaternion.
+ * @param b Second quaternion.
+ */
 void Graphu64_InterpolateQuaternionArc(CQuatern *out, f32 amount, CQuatern *a, CQuatern *b) {
     CQuatern negative;
     CQuatern *other;
@@ -625,6 +693,15 @@ void Graphu64_InterpolateQuaternionArc(CQuatern *out, f32 amount, CQuatern *a, C
     out->w = (scaleA * a->w) + (scaleB * other->w);
 }
 
+/**
+ * Interpolates between two quaternions, falling back to a linear blend.
+ *
+ * @behavior Uses the second quaternion or its negation, whichever has the larger dot product with the first, so the shorter arc is taken. A dot product above the threshold blends linearly and renormalises. Otherwise it blends by the sines of the angle, and a zero sine gives a copy of the first.
+ * @param out Receives the interpolated quaternion.
+ * @param amount Blend from 0 (first) to 1 (second).
+ * @param a First quaternion.
+ * @param b Second quaternion.
+ */
 void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *out, f32 amount, CQuatern *a, CQuatern *b) {
     CQuatern negative;
     CQuatern *other;
@@ -690,6 +767,14 @@ void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *out, f32 amount,
     }
 }
 
+/**
+ * Blends a direction with a random direction.
+ *
+ * @behavior Draws a random vector with each component between -10000 and 9999 and normalises it. It normalises the input in place, then returns the input moved toward the random vector by the amount.
+ * @param in Direction to scatter.
+ * @param amount Weight of the random vector.
+ * @return The blended direction.
+ */
 CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount) {
     CVector3 random;
     CVector3 result;
@@ -730,6 +815,14 @@ CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount) {
     return result;
 }
 
+/**
+ * Blends a direction with a random value on the x axis.
+ *
+ * @behavior Draws a random x between -10000 and 9999, scaled, and keeps the input y and z as the random vector. It normalises the random vector and the input and returns the input moved toward the random vector by the amount.
+ * @param in Direction to scatter.
+ * @param amount Weight of the random vector.
+ * @return The blended direction.
+ */
 CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
     CVector3 random;
     CVector3 result;
@@ -771,6 +864,14 @@ CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount) {
     return result;
 }
 
+/**
+ * Blends a direction with a random value on the y axis.
+ *
+ * @behavior Draws a random y inside the y range and keeps the input x and z as the random vector. It normalises the random vector and the input and returns the input moved toward the random vector by the amount.
+ * @param in Direction to scatter.
+ * @param amount Weight of the random vector.
+ * @return The blended direction.
+ */
 CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
     CVector3 random;
     CVector3 result;
@@ -811,6 +912,15 @@ CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount) {
     return result;
 }
 
+/**
+ * Blends a direction with a random value on the z axis.
+ *
+ * @behavior Draws a random z inside the z range and keeps the input x and y as the random vector. It normalises the random vector and the input and writes the input moved toward the random vector by the amount.
+ * @param out Receives the blended direction.
+ * @param in Direction to scatter.
+ * @param amount Weight of the random vector.
+ * @return The out pointer.
+ */
 CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount) {
     CVector3 random;
     CVector3 result;
@@ -858,6 +968,13 @@ CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount
     return out;
 }
 
+/**
+ * Builds the quaternion that turns the forward axis onto a direction.
+ *
+ * @behavior A zero direction gives the identity. Otherwise it normalises the direction and builds the half-angle quaternion about the axis perpendicular to the +z axis and the direction. A direction nearly parallel or opposite to +z uses a zero angle and records the sine in the turret aim sine.
+ * @param input Direction to face.
+ * @return The rotation quaternion.
+ */
 CQuatern Graphu64_BuildDirectionQuaternion(CVector3 *input) {
     CQuatern result;
     CVector3 normalized;

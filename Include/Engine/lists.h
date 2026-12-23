@@ -8,17 +8,6 @@
 
 
 
-struct ListNodeNextView {
-    char pad[0x4];
-    void * value;
-};
-typedef struct ListNodeNextView ListNodeNextView;
-
-struct ListPreviousLinkView {
-    void * previous;
-};
-typedef struct ListPreviousLinkView ListPreviousLinkView;
-
 struct WeightedTable;
 struct ListLinkHeader;
 struct ListLink;

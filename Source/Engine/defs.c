@@ -9,23 +9,14 @@
 /* DEFS.CPP */
 
 
-/* Returns whether an address lies in either of two resident memory ranges. */
-
-/* Tests whether an address lies in either recognized resident range. */
-
-/* Returns the s32 at a byte offset into a resource loaded from the cartridge, then releases it.
-   The resource's ROM address is each cartridge's own, because the data before it differs in size. */
-
-/* Loads the scene's point lights into the display list: with no light in g_dynamicLightPool it clears geometry mode bit 0x80, otherwise it sets it and fills eight light slots from the light list, transforming each active light's position into the view, storing its negated view direction, its colour scaled by its intensity, its falloff and a fixed range, marking leftover slots off, and emits the light-move command for each slot, then advances the light buffer. The first direction component is truncated into a local before negating. */
-
-
-
 struct CGameDynamicLight_t;
 
-
-
-
-
+/**
+ * Reports the usable memory size.
+ *
+ * @behavior Returns the detected memory size, or 0x700000 when it exceeds 8388607 bytes.
+ * @return Memory size in bytes.
+ */
 u32 Defs_GetMemorySize(void) {
     if (osMemSize > 8388607U) {
         return 0x700000;
@@ -33,6 +24,14 @@ u32 Defs_GetMemorySize(void) {
     return osMemSize;
 }
 
+/**
+ * Copies a byte range that may overlap its destination.
+ *
+ * @behavior Copies word by word when the addresses and count are all 4-byte aligned, otherwise byte by byte. It copies forward when the destination is below the source and backward otherwise.
+ * @param split Destination.
+ * @param source Source.
+ * @param byteCount Number of bytes.
+ */
 void Defs_MoveMemory(u8 *split, u8 *source, s32 byteCount) {
     u8 *destinationCursor;
     u8 *sourceCursor;
@@ -84,6 +83,15 @@ void Defs_MoveMemory(u8 *split, u8 *source, s32 byteCount) {
     }
 }
 
+/**
+ * Compares two byte ranges.
+ *
+ * @behavior Compares word by word while both ranges are 4-byte aligned, then byte by byte, and stops at the first difference.
+ * @param leftBytes First range.
+ * @param rightBytes Second range.
+ * @param byteCount Number of bytes to compare.
+ * @return -1 when the first differing byte of the first range is smaller, 1 when larger, 0 when equal.
+ */
 s32 Defs_CompareMemory(u8 *leftBytes, u8 *rightBytes, s32 byteCount) {
     u8 *end = leftBytes + byteCount;
 
@@ -129,6 +137,15 @@ byte_loop:
     return 0;
 }
 
+/**
+ * Finds a value in a sorted table of words.
+ *
+ * @behavior Binary searches the table as unsigned words.
+ * @param entries Sorted table.
+ * @param entryCount Number of words.
+ * @param value Word to find.
+ * @return Index of the word, or -1 when absent.
+ */
 s32 Defs_FindSortedValue(void *entries, s32 entryCount, s32 value) {
     u32 middleIndex;
     u32 lowerIndex;
@@ -154,6 +171,17 @@ s32 Defs_FindSortedValue(void *entries, s32 entryCount, s32 value) {
     return -1;
 }
 
+/**
+ * Finds the run of equal keys of one group in a sorted key table.
+ *
+ * @behavior Binary searches for the group, then widens to the first and last entry that hold it. Writes the range only when the group is present.
+ * @param keys Sorted keys.
+ * @param entryCount Number of keys.
+ * @param group Key to find.
+ * @param firstOut Receives the index of the first entry of the group.
+ * @param last Receives the index of the last entry of the group.
+ * @return 1 when the group was found, otherwise 0.
+ */
 s32 Defs_FindSortedGroupRange(u32 *keys, s32 entryCount, u32 group, s32 *firstOut, s32 *last) {
     u32 middleIndex;
     u32 lowerIndex;
@@ -200,6 +228,13 @@ s32 Defs_FindSortedGroupRange(u32 *keys, s32 entryCount, u32 group, s32 *firstOu
     return 1;
 }
 
+/**
+ * Gives the byte size of a bit array.
+ *
+ * @behavior Rounds the bit count up to a whole number of bytes.
+ * @param bitCount Number of bits.
+ * @return Number of bytes.
+ */
 int Defs_GetBitArrayByteCount(int bitCount) {
     int result = bitCount + 7;
     if (result < 0) {
@@ -208,7 +243,14 @@ int Defs_GetBitArrayByteCount(int bitCount) {
     return result >> 3;
 }
 
-/* Reports whether bit index (counted from the low bit of byte 0) is set in the bit array. */
+/**
+ * Tests one bit of a bit array.
+ *
+ * @behavior Reads the bit at the index, counted from the low bit of byte 0.
+ * @param bitArray Bit array.
+ * @param index Bit index.
+ * @return 1 when the bit is set, otherwise 0.
+ */
 s32 Defs_TestBit(void *bitArray, s32 index) {
     u8 *bytes = bitArray;
     s32 byteIndex = index / 8;
@@ -217,6 +259,14 @@ s32 Defs_TestBit(void *bitArray, s32 index) {
     return (bytes[byteIndex] & bitMask) != 0;
 }
 
+/**
+ * Sets or clears one bit of a bit array.
+ *
+ * @behavior Sets the bit at the index when found is nonzero and clears it otherwise.
+ * @param bitArray Bit array.
+ * @param index Bit index, counted from the low bit of byte 0.
+ * @param found Nonzero sets the bit.
+ */
 void Defs_SetBitValue(u8 *bitArray, s32 index, s32 found) {
     s32 byteIdx;
     s32 mask;
@@ -230,7 +280,13 @@ void Defs_SetBitValue(u8 *bitArray, s32 index, s32 found) {
     bitArray[byteIdx] &= ~mask;
 }
 
-/* Flips bit index in the given bit array. */
+/**
+ * Flips one bit of a bit array.
+ *
+ * @behavior Inverts the bit at the index, counted from the low bit of byte 0.
+ * @param bytes Bit array.
+ * @param index Bit index.
+ */
 void Defs_ToggleBit(u8 *bytes, s32 index) {
     s32 byteIndex = index / 8;
     s32 bitMask = 1 << (index - byteIndex * 8);
@@ -238,6 +294,13 @@ void Defs_ToggleBit(u8 *bytes, s32 index) {
     bytes[byteIndex] ^= bitMask;
 }
 
+/**
+ * Eases a fraction along a cosine curve.
+ *
+ * @behavior Clamps the fraction to the range from 0 up to the upper bound, then returns the output scale times the output offset minus the cosine of the fraction scaled by the angle scale.
+ * @param fraction Position along the ease.
+ * @return The eased value.
+ */
 f32 Defs_CosineEase(f32 fraction)
 {
   f32 clampBound;
@@ -259,7 +322,13 @@ f32 Defs_CosineEase(f32 fraction)
   return (g_cosineEaseOutputConstants - Math_Cosf(clampedFraction * g_cosineEaseAngleScale)) * (&g_cosineEaseOutputConstants)[1];
 }
 
-/** Return whether an address lies within one of three recognized ranges. */
+/**
+ * Tells whether an address lies in the static data, jump table or cinema state region.
+ *
+ * @behavior Tests the three regions in turn, each given by its start symbol and byte count.
+ * @param callback Address to test.
+ * @return 1 when the address is in any of the three regions, otherwise 0.
+ */
 int Defs_IsAddressInStaticRanges(u32 callback) {
     if (callback >= (uintptr_t)&g_staticDataRegionStart &&
         callback < (uintptr_t)&g_staticDataRegionStart + (uintptr_t)&g_staticDataRegionByteCount) {
@@ -276,12 +345,26 @@ int Defs_IsAddressInStaticRanges(u32 callback) {
     return 0;
 }
 
+/**
+ * Tells whether an address lies in the graphics buffer region or the resident menu region.
+ *
+ * @behavior Tests the range from the graphics task yield buffer up to the runtime heap start, then the resident menu region.
+ * @param address Address to test.
+ * @return 1 when the address is in either range, otherwise 0.
+ */
 int Defs_IsAddressInBufferRanges(u32 address) {
     if (address >= (uintptr_t)&g_graphicsTaskYieldBuffer && address < (uintptr_t)&g_runtimeHeapStart) return 1;
     if (address >= (uintptr_t)&g_menuResidentRegionStart && address < (uintptr_t)&g_menuResidentRegionEnd) return 1;
     return 0;
 }
 
+/**
+ * Tells whether an address lies in the main or the overlay code range.
+ *
+ * @behavior Compares the address against the main code region and the overlay code region, each offset by its code base address.
+ * @param callback Address to test.
+ * @return 1 when the address is in a code range, otherwise 0.
+ */
 int Defs_IsAddressInCodeRanges(u32 callback) {
     if (callback >= ((uintptr_t)Libsn_DisableInterrupts - 0x80000000U) &&
         callback < ((uintptr_t)Libsn_DisableInterrupts - 0x80000000U) + (uintptr_t)&g_mainCodeRegionByteCount) {
@@ -294,26 +377,74 @@ int Defs_IsAddressInCodeRanges(u32 callback) {
     return 0;
 }
 
+/**
+ * Placeholder hook with no work to do.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Defs_NoOperation(void) {
 }
 
-/** Formats one value into buffer. */
+/**
+ * Formats one integer into a buffer.
+ *
+ * @behavior Passes the format and the value to Libc_FormatString.
+ * @param buffer Destination text.
+ * @param format Format string.
+ * @param value Value to format.
+ */
 void Defs_FormatIntegerValue(char *buffer, const char *format, s32 value) {
     Libc_FormatString(buffer, format, value);
 }
-/** Formats one value into buffer. */
+
+/**
+ * Formats one integer into a buffer.
+ *
+ * @behavior Passes the format and the value to Libc_FormatString.
+ * @param buffer Destination text.
+ * @param format Format string.
+ * @param value Value to format.
+ */
 void Defs_FormatSingleInteger(char *buffer, const char *format, s32 value) {
     Libc_FormatString(buffer, format, value);
 }
-/** Formats three values into buffer. */
+
+/**
+ * Formats three integers into a buffer.
+ *
+ * @behavior Passes the format and the three values to Libc_FormatString.
+ * @param buffer Destination text.
+ * @param format Format string.
+ * @param first First value.
+ * @param second Second value.
+ * @param third Third value.
+ */
 void Defs_FormatThreeIntegers(char *buffer, const char *format, s32 first, s32 second, s32 third) {
     Libc_FormatString(buffer, format, first, second, third);
 }
-/** Formats four values into buffer. */
+
+/**
+ * Formats four integers into a buffer.
+ *
+ * @behavior Passes the format and the four values to Libc_FormatString.
+ * @param buffer Destination text.
+ * @param format Format string.
+ * @param first First value.
+ * @param second Second value.
+ * @param third Third value.
+ * @param fourth Fourth value.
+ */
 void Defs_FormatFourIntegers(char *buffer, const char *format, s32 first, s32 second, s32 third, s32 fourth) {
     Libc_FormatString(buffer, format, first, second, third, fourth);
 }
 
+/**
+ * Reads one word from the ROM lookup table resource.
+ *
+ * @behavior Requests the resource at the cartridge's own lookup table address, because the data before it differs in size between versions. It reads the s32 at the byte offset and unlocks the resource.
+ * @param byteOffset Byte offset into the resource.
+ * @return The word read.
+ */
 s32 Defs_ReadResourceWord(s32 byteOffset) {
     void **resource;
     s32 result;
@@ -330,6 +461,12 @@ s32 Defs_ReadResourceWord(s32 byteOffset) {
     return result;
 }
 
+/**
+ * Loads the scene's point lights into the display list.
+ *
+ * @behavior With no light in the dynamic light pool it clears geometry mode bit 0x80. Otherwise it sets that bit and fills eight light slots from the light list. Each enabled light is moved into view space, stores its negated view direction, its color scaled by its fade, its falloff, near value and a fixed range, and a leftover slot is marked off with a falloff of -0x8000. A light-move command is emitted for each slot and the light buffer offset advances by eight.
+ * @param camera Gameplay camera that gives the world to view transform.
+ */
 void Defs_SetupPointLights(struct GameplayCamera *camera) {
     char *view = (char *)camera;
     CDLight *node;
@@ -398,6 +535,11 @@ float g_defsRange[2] = {
 
 /* DEFS_TOGGLESAVEDFLAG.CPP */
 
+/**
+ * Flips the point light buffer between its two halves.
+ *
+ * @behavior Makes the saved offset the current point light buffer offset, then sets the saved offset to 32 when it was 0 and to 0 otherwise.
+ */
 void Defs_ToggleSavedFlag(void) {
     g_pointLightBufferOffset = g_pointLightSavedBufferOffset;
     if (g_pointLightSavedBufferOffset == 0) {
