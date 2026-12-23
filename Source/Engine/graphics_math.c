@@ -1448,6 +1448,13 @@ s32 Graphu64_LimitVectorLength(f32 *vectorComponents, f32 maximumLength) {
 void Graphu64_NoOperation(void) {
 }
 
+/**
+ * Gives the elevation angle of a direction above the horizontal plane.
+ *
+ * @behavior Returns 0 when the vertical part or the length is 0, or when the vertical share is outside the table range. Otherwise it returns the arc cosine of the vertical share minus a quarter turn.
+ * @param delta Direction as x, y, z.
+ * @return Elevation angle in radians.
+ */
 f32 Graphu64_GetVerticalAngle(f32 *delta) {
     f32 y;
     f32 zero;
@@ -1792,6 +1799,16 @@ void Graphu64_BuildScaleMatrix(Matrix *matrix, f32 scaleX, f32 scaleY, f32 scale
     matrix->m[1] = zero;
 }
 
+/**
+ * Builds a rotation matrix about an axis.
+ *
+ * @behavior Fills the upper 3x3 block with the rotation of Theta radians about the axis (X, Y, Z), which must be a unit vector. The fourth column and the translation row are 0 and the homogeneous entry is 1.
+ * @param mfThis Receives the 4x4 matrix.
+ * @param Theta Rotation angle in radians.
+ * @param X Axis x.
+ * @param Y Axis y.
+ * @param Z Axis z.
+ */
 void Graphu64_BuildAxisAngleMatrix(f32 (*mfThis)[4], f32 Theta, f32 X, f32 Y, f32 Z) {
     f32 sine;
     f32 cosine;
@@ -1829,6 +1846,15 @@ void Graphu64_BuildAxisAngleMatrix(f32 (*mfThis)[4], f32 Theta, f32 X, f32 Y, f3
     mfThis[0][1] = ab + Z;
 }
 
+/**
+ * Builds a rotation matrix from three Euler angles.
+ *
+ * @behavior Fills the upper 3x3 block from the sines and cosines of the x, y and z angles and clears the translation row.
+ * @param m Receives the 4x4 matrix.
+ * @param x Rotation about x in radians.
+ * @param y Rotation about y in radians.
+ * @param z Rotation about z in radians.
+ */
 void Graphu64_MatrixFromEulerXYZ(f32 *m, f32 x, f32 y, f32 z)
 {
   f32 zero;
@@ -1909,6 +1935,13 @@ void CopyMatrix(float *destinationMatrix, float *sourceMatrix) {
     destinationMatrix[15] = sourceMatrix[15];
 }
 
+/**
+ * Copies a matrix with its upper 3x3 block transposed.
+ *
+ * @behavior Copies the 16 floats, then writes the rotation block back with its rows and columns exchanged.
+ * @param destination Receives the matrix.
+ * @param source Matrix to copy.
+ */
 void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source) {
     char *destinationRow;
     char *destinationCell;
@@ -2095,7 +2128,6 @@ void TranslateMatrix(char *object, float x, float y, float z) {
     matrix->m[14] += z;
 }
 
-/** Scale the first three rows of a matrix's basis columns by sx, sy, sz. */
 /**
  * Scales the axes of a matrix.
  *
@@ -2145,7 +2177,6 @@ void Graphu64_CopyScaledMatrix(f32 *destination, f32 *source, f32 sx, f32 sy, f3
     destination[15] = g_scaledMatrixHomogeneousScale;
 }
 
-/** Scale the xyz columns of a 4-row matrix by sx, sy, sz. */
 /**
  * Scales a matrix in world space.
  *
@@ -2171,6 +2202,13 @@ void Graphu64_ScaleMatrixWorld(Matrix *matrix, f32 sx, f32 sy, f32 sz) {
     matrix->m[14] = matrix->m[14] * sz;
 }
 
+/**
+ * Builds a rotation matrix about the x axis.
+ *
+ * @behavior Sets the upper 3x3 block to a rotation of pitchAngle radians about x and clears everything else, with the homogeneous entry at 1.
+ * @param rest Receives the matrix.
+ * @param pitchAngle Rotation angle in radians.
+ */
 void BuildPitchMatrix(struct CMatrix4 *rest, f32 pitchAngle) {
     f32 sinAngle;
     f32 cosAngle;
@@ -2199,6 +2237,13 @@ void BuildPitchMatrix(struct CMatrix4 *rest, f32 pitchAngle) {
     rest->up.y = cosAngle;
 }
 
+/**
+ * Builds a rotation matrix about the y axis.
+ *
+ * @behavior Sets the upper 3x3 block to a rotation of yawAngle radians about y and clears everything else, with the homogeneous entry at 1.
+ * @param matrixStorage Receives the matrix.
+ * @param yawAngle Rotation angle in radians.
+ */
 void BuildYawMatrix(CMatrix4 *matrixStorage, f32 yawAngle)
 {
   struct CMatrix4 *matrix = matrixStorage;
@@ -2228,6 +2273,13 @@ void BuildYawMatrix(CMatrix4 *matrixStorage, f32 yawAngle)
   matrix->right.x = cosAngle;
 }
 
+/**
+ * Builds a rotation matrix about the z axis.
+ *
+ * @behavior Sets the upper 3x3 block to a rotation of rollAngle radians about z and clears everything else, with the homogeneous entry at 1.
+ * @param matrix Receives the matrix.
+ * @param rollAngle Rotation angle in radians.
+ */
 void BuildRollMatrix(struct CMatrix4 *matrix, f32 rollAngle) {
     f32 sinAngle;
     f32 cosAngle;
@@ -2256,6 +2308,13 @@ void BuildRollMatrix(struct CMatrix4 *matrix, f32 rollAngle) {
     matrix->right.y = sinAngle;
 }
 
+/**
+ * Pitches a matrix about its own right axis.
+ *
+ * @behavior Rotates the up and forward axes of the matrix against each other by pitchAngle radians and leaves the right axis and the translation alone.
+ * @param matrixStorage Matrix, changed in place.
+ * @param pitchAngle Rotation angle in radians.
+ */
 void PitchMatrixLocal(CMatrix4 *matrixStorage, f32 pitchAngle) {
     struct CMatrix4 *matrix = matrixStorage;
     f32 sinAngle;
@@ -2280,6 +2339,13 @@ void PitchMatrixLocal(CMatrix4 *matrixStorage, f32 pitchAngle) {
     matrix->forward.z = (negatedSin * savedComponent) + (cosAngle * matrix->forward.z);
 }
 
+/**
+ * Pitches a matrix about the world x axis.
+ *
+ * @behavior Rotates the y and z components of every axis row and of the translation by pitchAngle radians.
+ * @param matrixStorage Matrix, changed in place.
+ * @param pitchAngle Rotation angle in radians.
+ */
 void PitchMatrix(CMatrix4 *matrixStorage, f32 pitchAngle) {
     struct CMatrix4 *matrix = matrixStorage;
     f32 sinAngle;
@@ -2308,6 +2374,13 @@ void PitchMatrix(CMatrix4 *matrixStorage, f32 pitchAngle) {
     matrix->m32 = (savedComponent * sinAngle) + (matrix->m32 * cosAngle);
 }
 
+/**
+ * Yaws a matrix about its own up axis.
+ *
+ * @behavior Rotates the right and forward axes of the matrix against each other by yawAngle radians and leaves the up axis and the translation alone.
+ * @param matrix Matrix, changed in place.
+ * @param yawAngle Rotation angle in radians.
+ */
 void YawMatrixLocal(CMatrix4 *matrix, f32 yawAngle) {
     struct CMatrix4 *matrixView = matrix;
     f32 sinAngle;
@@ -2332,6 +2405,13 @@ void YawMatrixLocal(CMatrix4 *matrix, f32 yawAngle) {
     matrixView->forward.z = (sinAngle * savedComponent) + (cosAngle * matrixView->forward.z);
 }
 
+/**
+ * Yaws a matrix about the world y axis.
+ *
+ * @behavior Rotates the x and z components of every axis row and of the translation by yawAngle radians.
+ * @param matrix Matrix, changed in place.
+ * @param yawAngle Rotation angle in radians.
+ */
 void YawMatrix(CMatrix4 *matrix, f32 yawAngle) {
     struct CMatrix4 *matrixView = matrix;
     f32 sinAngle;
@@ -2360,6 +2440,13 @@ void YawMatrix(CMatrix4 *matrix, f32 yawAngle) {
     matrixView->m32 = (savedComponent * negatedSin) + (matrixView->m32 * cosAngle);
 }
 
+/**
+ * Rolls a matrix about its own forward axis.
+ *
+ * @behavior Rotates the right and up axes of the matrix against each other by rollAngle radians and leaves the forward axis and the translation alone.
+ * @param matrix Matrix, changed in place.
+ * @param rollAngle Rotation angle in radians.
+ */
 void RollMatrixLocal(CMatrix4 *matrix, f32 rollAngle) {
     struct CMatrix4 *matrixView = matrix;
     f32 sinAngle;
@@ -2384,6 +2471,13 @@ void RollMatrixLocal(CMatrix4 *matrix, f32 rollAngle) {
     matrixView->up.z = (negatedSin * savedComponent) + (cosAngle * matrixView->up.z);
 }
 
+/**
+ * Rolls a matrix about the world z axis.
+ *
+ * @behavior Rotates the x and y components of every axis row and of the translation by rollAngle radians.
+ * @param matrixStorage Matrix, changed in place.
+ * @param rollAngle Rotation angle in radians.
+ */
 void RollMatrix(CMatrix4 *matrixStorage, f32 rollAngle) {
     struct CMatrix4 *matrix = matrixStorage;
     f32 sinAngle;
@@ -2412,7 +2506,12 @@ void RollMatrix(CMatrix4 *matrixStorage, f32 rollAngle) {
     matrix->m31 = (savedComponent * sinAngle) + (matrix->m31 * cosAngle);
 }
 
-/** Swap the two float-groups and 0x20 (three floats each). */
+/**
+ * Exchanges the up and forward axes of a matrix.
+ *
+ * @behavior Swaps the x, y and z of the up axis with those of the forward axis.
+ * @param object Matrix, changed in place.
+ */
 void SwapMatrixUpForward(struct CMatrix4 *object) {
     float t;
     t = object->up.x;
@@ -2428,6 +2527,13 @@ void SwapMatrixUpForward(struct CMatrix4 *object) {
     object->forward.z = t;
 }
 
+/**
+ * Copies a matrix with its up and forward axes exchanged.
+ *
+ * @behavior Copies the right axis and the translation as they are, writes the source forward axis as the up axis and the source up axis as the forward axis, and sets the fourth column to 0 and the homogeneous entry to 1.
+ * @param dst Receives the matrix.
+ * @param src Matrix to copy.
+ */
 void Graphu64_CopySwappedMatrixBasis(f32 *dst, f32 *src) {
     dst[0] = src[0];
     dst[1] = src[1];
@@ -2445,7 +2551,12 @@ void Graphu64_CopySwappedMatrixBasis(f32 *dst, f32 *src) {
     dst[15] = g_translationAndSwappedBasisUnitConstants[1];
 }
 
-/** Swap the two floats within each of the object's four 0x10-byte records. */
+/**
+ * Exchanges the y and z coordinates of a matrix.
+ *
+ * @behavior Swaps the y and z of each of the three axes and of the translation.
+ * @param object Matrix, changed in place.
+ */
 void Graphu64_SwapMatrixCoordinates(struct CMatrix4 *object) {
     float t;
     t = object->right.y;
@@ -2465,6 +2576,13 @@ void Graphu64_SwapMatrixCoordinates(struct CMatrix4 *object) {
     object->m32 = t;
 }
 
+/**
+ * Copies a matrix with its y and z coordinates exchanged.
+ *
+ * @behavior Writes the y and z of each axis and of the translation in swapped order, and sets the fourth column to 0 and the homogeneous entry to 1.
+ * @param dst Receives the matrix.
+ * @param src Matrix to copy.
+ */
 void Graphu64_CopySwappedMatrixCoordinates(f32 *dst, f32 *src) {
     dst[0] = src[0];
     dst[1] = src[2];
@@ -2482,6 +2600,15 @@ void Graphu64_CopySwappedMatrixCoordinates(f32 *dst, f32 *src) {
     dst[15] = g_swappedCoordinatesAndWrapConstants[0];
 }
 
+/**
+ * Interpolates between two values of a periodic quantity along the shorter way round.
+ *
+ * @behavior Wraps both values into one period, moves the second by one period when that makes the gap shorter, interpolates by the fraction and wraps the result.
+ * @param fraction Blend from 0 (first) to 1 (second).
+ * @param first First value.
+ * @param second Second value.
+ * @return The interpolated value inside one period.
+ */
 f32 Graphu64_InterpolateWrappedValue(f32 fraction, f32 first, f32 second) {
     f32 wrappedDifference;
     f32 result;
@@ -2504,6 +2631,14 @@ f32 Graphu64_InterpolateWrappedValue(f32 fraction, f32 first, f32 second) {
     return result;
 }
 
+/**
+ * Measures the signed gap between two values of a periodic quantity.
+ *
+ * @behavior Wraps both values into one period, moves the second by one period when that makes the gap shorter, and returns the first minus the second.
+ * @param firstValue First value.
+ * @param secondValue Second value.
+ * @return The signed difference by the shorter way round.
+ */
 f32 Graphu64_GetWrappedDifference(f32 firstValue, f32 secondValue) {
     f32 wrappedSecond;
 
@@ -2523,6 +2658,12 @@ f32 Graphu64_GetWrappedDifference(f32 firstValue, f32 secondValue) {
     return firstValue - secondValue;
 }
 
+/**
+ * Wraps a periodic value into one period.
+ *
+ * @behavior Adds the period step while the value is below the lower limit, then subtracts the wrap step while it is at or above the upper limit.
+ * @param value Value, wrapped in place.
+ */
 void Graphu64_WrapPeriodicValue(f32 *value)
 {
     {
@@ -2557,6 +2698,14 @@ void Graphu64_WrapPeriodicValue(f32 *value)
     }
 }
 
+/**
+ * Multiplies two quaternions.
+ *
+ * @behavior Writes the Hamilton product of the left and right quaternions, stored as x, y, z, w.
+ * @param productQuaternion Receives the product.
+ * @param leftQuaternion Left quaternion.
+ * @param rightQuaternion Right quaternion.
+ */
 void MultiplyQuaternions(void *productQuaternion, void *leftQuaternion, void *rightQuaternion) {
     f32 *out = (f32 *)productQuaternion;
     f32 *savedComponent = (f32 *)leftQuaternion;
@@ -2572,6 +2721,12 @@ void MultiplyQuaternions(void *productQuaternion, void *leftQuaternion, void *ri
              - (b[2] * savedComponent[2]) + (b[3] * savedComponent[3]);
 }
 
+/**
+ * Scales a quaternion to unit length in place.
+ *
+ * @behavior Divides each of the four components by the quaternion's length. A zero quaternion is left alone.
+ * @param rotation Quaternion as x, y, z, w.
+ */
 void Graphu64_NormalizeQuaternion(f32 *rotation) {
     f32 mag;
     f32 scale;
@@ -2588,6 +2743,13 @@ void Graphu64_NormalizeQuaternion(f32 *rotation) {
 
 /* Builds a rotation matrix from a quaternion with zero translation and a unit homogeneous corner. */
 
+/**
+ * Builds a rotation matrix from a quaternion.
+ *
+ * @behavior Fills the upper 3x3 block of the 4x4 matrix with the rotation the quaternion describes, sets the fourth column and the translation row to 0 and the homogeneous entry to 1.
+ * @param q Quaternion as x, y, z, w.
+ * @param m Receives the 4x4 matrix.
+ */
 void MatrixFromQuaternion(f32 *q, f32 *m)
 {
   f32 x = q[0];
@@ -2632,7 +2794,15 @@ void MatrixFromQuaternion(f32 *q, f32 *m)
   m[10] = r10;
 }
 
-/** Lerp a 4-component vector: out = a + t * (b - a). */
+/**
+ * Blends two quaternions component by component.
+ *
+ * @behavior Stores left plus t times (right minus left) for each component. The result is not renormalised.
+ * @param cQuatern Receives the blend.
+ * @param t Blend from 0 (left) to 1 (right).
+ * @param savedComponent Left quaternion.
+ * @param b Right quaternion.
+ */
 void Graphu64_InterpolateQuaternionComponents(CQuatern *cQuatern, f32 t, void *savedComponent, void *b) {
     CQuatern *left = savedComponent;
     CQuatern *right = b;
@@ -2643,6 +2813,13 @@ void Graphu64_InterpolateQuaternionComponents(CQuatern *cQuatern, f32 t, void *s
     cQuatern->w = left->w + (t * (right->w - left->w));
 }
 
+/**
+ * Turns a rotation toward a target rotation over time.
+ *
+ * @behavior Measures the angle between the two quaternions. A nonzero angle moves the rotation toward the target by a step that scales with the angle and the frame time, clamped to 0 through 1, using the linear fallback interpolation.
+ * @param rotation Rotation quaternion, changed in place.
+ * @param target Target quaternion.
+ */
 void Graphu64_ApproachQuaternion(CQuatern *rotation, CQuatern *target) {
     CQuatern result;
     f32 angle;
@@ -2712,16 +2889,30 @@ static inline CVector3 *cross_edges(CVector3 *out, Node75 *node) {
     return out;
 }
 
-/** Perform the no-op callback. */
+/**
+ * Placeholder with no work to do.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Graphu64_ReturnWithoutWork(void) {
 }
 
-/** Store a fill pattern into two paired global words. */
+/**
+ * Resets both random number seeds.
+ *
+ * @behavior Sets the primary and secondary seeds to 0xE3F635E3.
+ */
 void Graphu64_ResetRandomSeeds(void) {
     g_primaryRandomSeed = 0xE3F635E3;
     g_secondaryRandomSeed = 0xE3F635E3;
 }
 
+/**
+ * Draws a random number from the primary seed.
+ *
+ * @behavior Steps the primary seed with a linear congruential generator and returns its halves swapped, masked to the random value range.
+ * @return The random number.
+ */
 s32 Graphu64_NextRandom(void) {
     u32 seed;
 
@@ -2730,6 +2921,12 @@ s32 Graphu64_NextRandom(void) {
     return ((seed << 16) | (seed >> 16)) & RANDOM_VALUE_MASK;
 }
 
+/**
+ * Draws a random number from the secondary seed.
+ *
+ * @behavior Steps the secondary seed with the same generator as the primary seed and returns its halves swapped, masked to the random value range.
+ * @return The random number.
+ */
 s32 Graphu64_NextRandomValue(void) {
     u32 seed;
 
@@ -2738,7 +2935,13 @@ s32 Graphu64_NextRandomValue(void) {
     return ((seed << 16) | (seed >> 16)) & RANDOM_VALUE_MASK;
 }
 
-/** LCG PRNG step scaled into [0, range * g_randomFloatRangeScale) as a float. */
+/**
+ * Draws a random float scaled by a range.
+ *
+ * @behavior Steps the primary seed, takes 15 bits of it and returns that scaled to the range times a fixed factor.
+ * @param range Scale of the result.
+ * @return A random float from 0 up to about the range.
+ */
 f32 Graphu64_RandomFloat(f32 range) {
     f64 value;
     s32 randomBits;
@@ -2754,6 +2957,13 @@ f32 Graphu64_RandomFloat(f32 range) {
     return (f32)value * range * g_randomFloatRangeScale;
 }
 
+/**
+ * Computes an arc cosine from a lookup table.
+ *
+ * @behavior Scales the cosine into a table position and interpolates between the two nearest table samples. Negative inputs use the mirrored table and subtract the angle from the negative base angle.
+ * @param cosineValue Cosine from -1 to 1.
+ * @return Angle in radians.
+ */
 f32 Graphu64_ArcCos(f32 cosineValue) {
     f32 tableCoordinate;
     f32 interpolatedAngle;
@@ -2784,6 +2994,15 @@ f32 Graphu64_ArcCos(f32 cosineValue) {
     return g_arcCosEndpoint;
 }
 
+/**
+ * Moves a value by a velocity and keeps it inside a limit.
+ *
+ * @behavior Returns the value unchanged when the velocity pushes it further past the limit on either side. A velocity that works against the sign of the value is scaled up. Otherwise it adds the velocity times the frame time and clamps the result to the negative and positive limit.
+ * @param value Current value.
+ * @param velocity Change per tick.
+ * @param limit Largest allowed absolute value.
+ * @return The new value.
+ */
 f32 Graphu64_IntegrateBoundedValue(f32 value, f32 velocity, f32 limit) {
     if (velocity < 0.0f) {
         if (value <= -limit) {
@@ -2810,6 +3029,14 @@ f32 Graphu64_IntegrateBoundedValue(f32 value, f32 velocity, f32 limit) {
     return value;
 }
 
+/**
+ * Moves a value toward zero over time.
+ *
+ * @behavior Reduces the magnitude of the value by the rate times the frame time and stops at 0 instead of passing it.
+ * @param value Current value.
+ * @param rate Change per tick.
+ * @return The new value.
+ */
 f32 Graphu64_DecayToZero(f32 value, f32 rate) {
     f32 zero;
 
@@ -2828,6 +3055,15 @@ f32 Graphu64_DecayToZero(f32 value, f32 rate) {
     return value;
 }
 
+/**
+ * Moves a value toward a target over time.
+ *
+ * @behavior Changes the value by the rate times the frame time toward the target and stops at the target instead of passing it.
+ * @param current Current value.
+ * @param target Target value.
+ * @param rate Change per tick.
+ * @return The new value.
+ */
 f32 Graphu64_ApproachValue(f32 current, f32 target, f32 rate) {
     f32 value;
     value = current;
@@ -2846,6 +3082,14 @@ f32 Graphu64_ApproachValue(f32 current, f32 target, f32 rate) {
     return value;
 }
 
+/**
+ * Eases a value toward a target over time.
+ *
+ * @behavior A rate equal to the snap constant sets the value to the target at once. Otherwise it adds the remaining distance times the rate and the frame time and stops at the target instead of passing it.
+ * @param value Value, changed in place.
+ * @param target Target value.
+ * @param rate Easing rate.
+ */
 void Graphu64_EaseValueToward(f32 *value, f32 target, f32 rate) {
     f32 current;
     f32 next;
@@ -2867,6 +3111,15 @@ void Graphu64_EaseValueToward(f32 *value, f32 target, f32 rate) {
     }
 }
 
+/**
+ * Moves an integer by a velocity and keeps it inside a limit.
+ *
+ * @behavior Adds the velocity times the frame time, truncated, to the value. A negative velocity clamps to the negated limit and any other velocity clamps to the limit.
+ * @param value Current value.
+ * @param velocity Change per tick.
+ * @param limit Largest allowed absolute value.
+ * @return The new value.
+ */
 s32 Graphu64_IntegrateBoundedInteger(s32 value, s32 velocity, s32 limit)
 {
   f32 velocityFloat;
@@ -2900,6 +3153,13 @@ s32 Graphu64_IntegrateBoundedInteger(s32 value, s32 velocity, s32 limit)
   }
 }
 
+/**
+ * Wraps a periodic value into one period and negates it.
+ *
+ * @behavior Adds the lower period step while the value is below the lower limit, subtracts the upper period step while it is above the upper limit, and returns the negation.
+ * @param value Value to wrap.
+ * @return The wrapped value with its sign flipped.
+ */
 f32 Graphu64_NegateWrappedValue(f32 value)
 {
   unsigned char lowerBoundIndex;
@@ -2925,6 +3185,14 @@ f32 Graphu64_NegateWrappedValue(f32 value)
   return -val;
 }
 
+/**
+ * Measures the wrapped difference between two angles with its sign flipped.
+ *
+ * @behavior Wraps the second angle into one period, subtracts it from the first, wraps that difference into one period and returns the negation.
+ * @param angleA First angle.
+ * @param angleB Second angle.
+ * @return The negated wrapped difference.
+ */
 f32 Graphu64_GetNegatedWrappedDifference(f32 angleA, f32 angleB) {
     f32 difference;
     f32 wrappedB;
@@ -2954,6 +3222,14 @@ f32 Graphu64_GetNegatedWrappedDifference(f32 angleA, f32 angleB) {
     return -difference;
 }
 
+/**
+ * Draws a random value between two numbers.
+ *
+ * @behavior Steps the primary seed, reduces the draw to 10000 steps and mixes the two numbers by that share.
+ * @param shakeMin Number mixed in by the draw.
+ * @param shakeMax Number mixed in by the rest of the draw.
+ * @return A value between the two numbers.
+ */
 f32 Graphu64_RandomBetween(f32 shakeMin, f32 shakeMax) {
     f32 blend;
     u32 seed;
@@ -2967,6 +3243,13 @@ f32 Graphu64_RandomBetween(f32 shakeMin, f32 shakeMax) {
     return (blend * shakeMin) + ((g_randomBlendUnitScale - blend) * shakeMax);
 }
 
+/**
+ * Counts a timer down by the frame time.
+ *
+ * @behavior Subtracts the frame time from the countdown. A countdown that reaches 0 or below is set to 0 and reported as expired.
+ * @param countdown Timer in ticks, changed in place.
+ * @return 1 when the countdown expired, otherwise 0.
+ */
 s32 Graphu64_UpdateCountdown(f32 *countdown)
 {
   f32 *expiredCountdown;
@@ -2995,7 +3278,14 @@ s32 Graphu64_UpdateCountdown(f32 *countdown)
   return 1;
 }
 
-/** Copy two 3-vectors, then derive an edge vector, its z-component twice, and a negated x. */
+/**
+ * Builds a ground plane edge from two points.
+ *
+ * @behavior Stores both end points and the direction between them, and a horizontal normal perpendicular to the direction in the x and z plane.
+ * @param geometryEdge Receives the edge.
+ * @param startPoint Edge start.
+ * @param endPoint Edge end.
+ */
 void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void *endPoint) {
     CVector3 *a = startPoint;
     CVector3 *b = endPoint;
@@ -3012,6 +3302,12 @@ void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void 
     geometryEdge->normal.x = zdiff;
 }
 
+/**
+ * Stores the unit direction of an edge scaled by its horizontal length.
+ *
+ * @behavior Divides the edge direction by its length in the x and z plane. A vertical edge gets a zero unit direction.
+ * @param geometryEdge Edge, whose unit direction is written.
+ */
 void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge)
 {
     f32 magSq;
@@ -3034,6 +3330,12 @@ void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge)
     geometryEdge->unitDirectionZ = zOut;
 }
 
+/**
+ * Stores the unit direction of an edge.
+ *
+ * @behavior Divides the edge direction by its full length. A zero length edge gets a zero unit direction.
+ * @param geometryEdge Edge, whose unit direction is written.
+ */
 void Graphu64_NormalizeEdgeDirection(GeometryEdgeDirectionView *geometryEdge)
 {
     f32 magSq;
@@ -3057,6 +3359,15 @@ void Graphu64_NormalizeEdgeDirection(GeometryEdgeDirectionView *geometryEdge)
     geometryEdge->unitDirectionZ = zOut;
 }
 
+/**
+ * Finds where one edge crosses the line of another in the ground plane.
+ *
+ * @behavior Fails when the intersecting edge runs parallel to the edge plane's normal direction. Otherwise it writes the distance along the intersecting edge's direction at which the crossing happens.
+ * @param edgePlane Edge that gives the line, as a geometry edge record.
+ * @param intersectingEdge Edge that crosses it.
+ * @param parameterOutput Receives the distance parameter.
+ * @return 1 when a crossing exists, otherwise 0.
+ */
 s32 Graphu64_GetHorizontalIntersectionParameter(f32 *edgePlane, f32 *intersectingEdge, f32 *parameterOutput) {
     CVector3 delta;
     f32 directionDotNormal;
@@ -3073,7 +3384,14 @@ s32 Graphu64_GetHorizontalIntersectionParameter(f32 *edgePlane, f32 *intersectin
     return result;
 }
 
-/** Half-plane test: is pointPosition on the positive side of geometryEdge's normal? */
+/**
+ * Tells which side of an edge a point lies on in the ground plane.
+ *
+ * @behavior Dots the vector from the edge start to the point with the edge's horizontal normal.
+ * @param geometryEdge Edge.
+ * @param pointPosition Point to test.
+ * @return 1 when the point is on the positive side, otherwise 0.
+ */
 s32 Graphu64_IsPointOnPositiveEdgeSide(GeometryEdge *geometryEdge, void *pointPosition) {
     CVector3 *point = pointPosition;
     CVector3 normal;
@@ -3090,6 +3408,21 @@ s32 Graphu64_IsPointOnPositiveEdgeSide(GeometryEdge *geometryEdge, void *pointPo
     return result;
 }
 
+/**
+ * Builds a look-at matrix from an eye, a target and an up vector.
+ *
+ * @behavior Starts from the identity, takes the normalised look direction, builds the right axis from up cross look with a fallback when they are parallel, and builds the true up axis from look cross right. The axes and the negated eye projections fill the matrix.
+ * @param mf Receives the 4x4 matrix.
+ * @param xEye Eye x.
+ * @param yEye Eye y.
+ * @param zEye Eye z.
+ * @param xAt Target x.
+ * @param yAt Target y.
+ * @param zAt Target z.
+ * @param xUp Up x.
+ * @param yUp Up y.
+ * @param zUp Up z.
+ */
 void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zEye,
                    float xAt, float yAt, float zAt,
                    float xUp, float yUp, float zUp)
@@ -3148,6 +3481,14 @@ void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zE
     mf[3][3] = one;
 }
 
+/**
+ * Gives the unit surface normal of a path node.
+ *
+ * @behavior Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
+ * @param out Receives the unit normal.
+ * @param node Path node, or 0.
+ * @return The out pointer.
+ */
 CVector3 *Graphu64_GetCachedSurfaceNormal(CVector3 *out, Node75 *node) {
     if (node == 0) {
         ((CVector3 *)&g_cachedSurfaceNormal)->x = 0;
@@ -3162,6 +3503,15 @@ CVector3 *Graphu64_GetCachedSurfaceNormal(CVector3 *out, Node75 *node) {
     return out;
 }
 
+/**
+ * Gives the height of a path node's ceiling plane at a point.
+ *
+ * @behavior A null node gives 0. Otherwise it uses the cached cross product of the node's ceiling edges, recomputed for a new node, and solves the plane for the height at (x, z).
+ * @param node Path node, or 0.
+ * @param x World x.
+ * @param z World z.
+ * @return Plane height at the point.
+ */
 f32 Graphu64_GetTrianglePlaneHeight(Node75 *node, f32 x, f32 z) {
     CVector3 normal;
     CVector3 point;
