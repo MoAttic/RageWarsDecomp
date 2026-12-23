@@ -1064,7 +1064,13 @@ general:
 
 /* GRAPHU64_GETANGLEDISTANCE.CPP */
 
-/** Heading of a direction in the XZ plane: acos of the dominant axis, clamped to [-1, 1]. */
+/**
+ * Gives the heading of a direction in the horizontal plane.
+ *
+ * @behavior Returns 0 for a zero length horizontal direction. Otherwise it returns the arc cosine of the dominant horizontal axis over the horizontal length, clamped to -1 through 1.
+ * @param direction Direction vector.
+ * @return Heading angle in radians.
+ */
 f32 Graphu64_GetHorizontalAngle(CVector3 *direction) {
     f32 x = direction->x;
     f32 z = direction->z;
@@ -1112,33 +1118,68 @@ static inline f32 WrapAngle(f32 angle) {
     return angle;
 }
 #define ANGLE_ABS(arcCosAngle) (-(arcCosAngle) < 0.0f ? (arcCosAngle) : -(arcCosAngle))
-/** Absolute angle between two headings, each wrapped into [-pi, pi]. */
+/**
+ * Measures the angle between two headings.
+ *
+ * @behavior Wraps the current heading and the difference into -pi through pi and returns the absolute value.
+ * @param target Target heading.
+ * @param current Current heading.
+ * @return Absolute angle between the headings.
+ */
 f32 Graphu64_GetAngleDistance(f32 target, f32 current) {
     return ANGLE_ABS(WrapAngle(target - WrapAngle(current)));
 }
 
-/** Component-wise multiply two 3-vectors. */
+/**
+ * Multiplies two vectors component by component.
+ *
+ * @behavior Stores left.x times right.x, left.y times right.y and left.z times right.z in the result.
+ * @param result Receives the product.
+ * @param left Left vector.
+ * @param right Right vector.
+ */
 void Graphu64_MultiplyVectorComponents(CVector3 *result, CVector3 *left, CVector3 *right) {
     result->x = left->x * right->x;
     result->y = left->y * right->y;
     result->z = left->z * right->z;
 }
 
-/** Add two three-component vectors. */
+/**
+ * Adds two vectors.
+ *
+ * @behavior Stores the component-wise sum of the left and right vectors in the result.
+ * @param result Receives the sum.
+ * @param left Left vector.
+ * @param right Right vector.
+ */
 void Graphu64_AddVec3(CVector3 *result, CVector3 *left, CVector3 *right) {
     result->x = left->x + right->x;
     result->y = left->y + right->y;
     result->z = left->z + right->z;
 }
 
-/** Subtract the right vector from the left vector. */
+/**
+ * Subtracts one vector from another.
+ *
+ * @behavior Stores the left vector minus the right vector in the difference, component by component.
+ * @param difference Receives the difference.
+ * @param leftVector Vector subtracted from.
+ * @param rightVector Vector subtracted.
+ */
 void Graphu64_SubtractVectors(CVector3 *difference, CVector3 *leftVector, CVector3 *rightVector) {
     difference->x = leftVector->x - rightVector->x;
     difference->y = leftVector->y - rightVector->y;
     difference->z = leftVector->z - rightVector->z;
 }
 
-/** Scale a 3-vector (inputVector) by a scalar (scaleFactor), store into scaledVector. */
+/**
+ * Scales a vector by a number.
+ *
+ * @behavior Stores each component of the input times the scale factor in the output. The output may be the input.
+ * @param output Receives the scaled vector.
+ * @param input Vector to scale.
+ * @param scaleFactor Scale factor.
+ */
 void Graphu64_ScaleVector(void *output, void *input, f32 scaleFactor) {
     CVector3 *scaledVector = output;
     CVector3 *inputVector = input;
@@ -1147,20 +1188,41 @@ void Graphu64_ScaleVector(void *output, void *input, f32 scaleFactor) {
     (scaledVector)->z = (inputVector)->z * scaleFactor;
 }
 
-/** Lerp a 3-component vector: out = a + t * (b - a). */
+/**
+ * Interpolates linearly between two vectors.
+ *
+ * @behavior Stores start plus t times (end minus start) in the result, component by component.
+ * @param result Receives the interpolated vector.
+ * @param t Blend from 0 (start) to 1 (end).
+ * @param start Start vector.
+ * @param end End vector.
+ */
 void Graphu64_InterpolateVector(CVector3 *result, f32 t, CVector3 *start, CVector3 *end) {
     result->x = (start)->x + (t * ((end)->x - (start)->x));
     result->y = (start)->y + (t * ((end)->y - (start)->y));
     result->z = (start)->z + (t * ((end)->z - (start)->z));
 }
 
-/** Cross product of two vectors, written directly to the output (no aliasing guard). */
+/**
+ * Computes the cross product of two vectors.
+ *
+ * @behavior Writes left cross right straight into the output. The output must not be one of the inputs.
+ * @param out Receives the cross product.
+ * @param left Left vector.
+ * @param right Right vector.
+ */
 void Graphu64_CrossVectors(CVector3 *out, CVector3 *left, CVector3 *right) {
     out->x = (left->y * right->z) - (left->z * right->y);
     out->y = (left->z * right->x) - (left->x * right->z);
     out->z = (left->x * right->y) - (left->y * right->x);
 }
 
+/**
+ * Scales a vector to unit length in place.
+ *
+ * @behavior Divides the unit scale by the vector's length and multiplies each component by the result. A zero vector is left alone.
+ * @param vectorComponents Three floats, normalised in place.
+ */
 void Graphu64_NormalizeVec3(f32 *vectorComponents) {
     f32 mag;
     f32 scale;
@@ -1174,7 +1236,15 @@ void Graphu64_NormalizeVec3(f32 *vectorComponents) {
     }
 }
 
-/** Intersect a line segment with a horizontal plane and write the point. */
+/**
+ * Finds where a line crosses a horizontal plane.
+ *
+ * @behavior A line with no height change returns the start point. Otherwise it interpolates x and z at the fraction where the line reaches height y and stores that point.
+ * @param out Receives the crossing point.
+ * @param start Line start.
+ * @param end Line end.
+ * @param y Height of the plane.
+ */
 void Graphu64_InterpolateAtHeight(CVector3 *out, CVector3 *start, CVector3 *end, f32 y) {
     f32 dy = end->y - start->y;
 
@@ -1191,6 +1261,16 @@ void Graphu64_InterpolateAtHeight(CVector3 *out, CVector3 *start, CVector3 *end,
     }
 }
 
+/**
+ * Bounces a vector off a plane.
+ *
+ * @behavior Removes the part of the vector along the plane normal and removes the same part again scaled by the restitution, so a restitution of 1 mirrors the vector and 0 slides it along the plane.
+ * @param result Receives the bounced vector.
+ * @param remaining Incoming vector.
+ * @param planeNormal Unit normal of the plane.
+ * @param restitution Share of the normal part sent back.
+ * @return The result pointer.
+ */
 void *Graphu64_ReflectVector(CVector3 *result, CVector3 *remaining, CVector3 *planeNormal, f32 restitution) {
     CVector3 projectedVector;
     f32 normalScale;
@@ -1209,6 +1289,15 @@ void *Graphu64_ReflectVector(CVector3 *result, CVector3 *remaining, CVector3 *pl
     return result;
 }
 
+/**
+ * Slides a vector along a plane.
+ *
+ * @behavior Removes the part of the vector along the plane normal, leaving the part that lies in the plane.
+ * @param result Receives the projected vector.
+ * @param remaining Incoming vector.
+ * @param planeNormal Unit normal of the plane.
+ * @return The result pointer.
+ */
 void *Graphu64_ProjectVectorOntoPlane(CVector3 *result, CVector3 *remaining, CVector3 *planeNormal) {
     CVector3 projectedVector;
     f32 normalDot;
@@ -1254,6 +1343,16 @@ static inline void projectionScale(CVector3 *out, CVector3 *normal, f32 projecti
     out->z = normal->z * projection;
 }
 
+/**
+ * Projects a vector onto the normal of two other vectors.
+ *
+ * @behavior Takes the normalised cross product of a and b as a normal and returns that normal scaled by the dot product of the value with it.
+ * @param out Receives the projection.
+ * @param value Vector to project.
+ * @param a First edge vector.
+ * @param b Second edge vector.
+ * @return The out pointer.
+ */
 CVector3 *Graphu64_ProjectOntoCrossNormal(CVector3 *out, CVector3 *value, CVector3 *a, CVector3 *b) {
     CVector3 normal;
     CVector3 projected;
@@ -1282,6 +1381,14 @@ static __inline__ CVector3 project(CVector3 *vector, CVector3 *planeNormal) {
 }
 
 
+/**
+ * Slides a vector along a plane and keeps its length.
+ *
+ * @behavior Projects the vector onto the plane, then scales the result back to the length of the original. A projection of zero length stays zero.
+ * @param remaining Incoming vector.
+ * @param planeNormal Unit normal of the plane.
+ * @return The projected vector.
+ */
 CVector3 Graphu64_ProjectVectorPreservingLength(CVector3 *remaining, CVector3 *planeNormal) {
     CVector3 projected;
     f32 projectedMagnitude;
@@ -1305,6 +1412,14 @@ CVector3 Graphu64_ProjectVectorPreservingLength(CVector3 *remaining, CVector3 *p
     return projected;
 }
 
+/**
+ * Shortens a vector that is longer than a limit.
+ *
+ * @behavior When the vector is longer than the limit it is scaled down to the limit in place. A shorter or zero vector is left alone.
+ * @param vectorComponents Three floats, changed in place.
+ * @param maximumLength Longest allowed length.
+ * @return 1 when the vector was shortened, otherwise 0.
+ */
 s32 Graphu64_LimitVectorLength(f32 *vectorComponents, f32 maximumLength) {
     f32 magSq;
     f32 mag;
@@ -1325,6 +1440,11 @@ s32 Graphu64_LimitVectorLength(f32 *vectorComponents, f32 maximumLength) {
     return 0;
 }
 
+/**
+ * Placeholder with no work to do.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Graphu64_NoOperation(void) {
 }
 
@@ -1360,6 +1480,14 @@ return_zero:
     return zero;
 }
 
+/**
+ * Measures the squared distance between two points.
+ *
+ * @behavior Returns the sum of the squared x, y and z differences.
+ * @param a First point.
+ * @param b Second point.
+ * @return Squared distance.
+ */
 f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b) {
     f32 dx = a[0] - b[0];
     f32 dy = a[1] - b[1];
@@ -1367,6 +1495,14 @@ f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b) {
     return (dx * dx) + (dy * dy) + (dz * dz);
 }
 
+/**
+ * Measures the distance between two points.
+ *
+ * @behavior Returns the square root of the sum of the squared x, y and z differences.
+ * @param a First point.
+ * @param b Second point.
+ * @return Distance.
+ */
 f32 Graphu64_GetPointDistance(f32 *a, f32 *b) {
     f32 dx = a[0] - b[0];
     f32 dy = a[1] - b[1];
@@ -1374,6 +1510,13 @@ f32 Graphu64_GetPointDistance(f32 *a, f32 *b) {
     return Gu_Sqrtf((dx * dx) + (dy * dy) + (dz * dz));
 }
 
+/**
+ * Shortens a motion vector that is longer than a limit.
+ *
+ * @behavior When the motion is longer than the limit it is scaled down to the limit in place. A shorter motion is left alone.
+ * @param motion Motion vector, changed in place.
+ * @param maximumLength Longest allowed length.
+ */
 void Graphu64_ClampMotionLength(CVector3 *motion, f32 maximumLength) {
     f32 magSq;
     f32 mag;
@@ -1389,7 +1532,12 @@ void Graphu64_ClampMotionLength(CVector3 *motion, f32 maximumLength) {
     }
 }
 
-/** Reset the matrix to identity-diagonal * g_identityAndFixedMatrixConstants, zeroing the rest. */
+/**
+ * Resets a matrix to the identity.
+ *
+ * @behavior Sets the diagonal to the identity constant and every other entry to 0.
+ * @param matrixStorage Matrix to reset.
+ */
 void Graphu64_IdentityMatrix(Matrix *matrixStorage) {
     f32 zero = 0.0f;
 
@@ -1411,6 +1559,12 @@ void Graphu64_IdentityMatrix(Matrix *matrixStorage) {
     matrixStorage->m[1] = zero;
 }
 
+/**
+ * Clamps every matrix entry to the range a fixed-point matrix can hold.
+ *
+ * @behavior Replaces each of the 16 entries above the upper limit with the upper limit and each below the lower limit with the lower limit.
+ * @param matrixComponents Sixteen floats, changed in place.
+ */
 void Graphu64_ClampMatrixToFixedRange(f32 *matrixComponents) {
     f32 *rowCursor;
     f32 *elementCursor;
@@ -1442,6 +1596,14 @@ void Graphu64_ClampMatrixToFixedRange(f32 *matrixComponents) {
     } while (j < 4);
 }
 
+/**
+ * Transforms a point by a matrix.
+ *
+ * @behavior Multiplies the point by the upper 3x3 block and adds the translation row.
+ * @param matrix Transform matrix.
+ * @param inputPoint Point to transform.
+ * @param transformedPoint Receives the transformed point.
+ */
 void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformedPoint) {
     CVector3 *v = inputPoint;
     CVector3 *out = transformedPoint;
@@ -1461,6 +1623,15 @@ void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformed
 }
 
 /* Transforms a count of points by the affine part of a 4x4 matrix, writing each transformed point to an output array. */
+/**
+ * Transforms a list of points by a matrix.
+ *
+ * @behavior For each point, multiplies it by the upper 3x3 block and adds the translation row.
+ * @param m Transform matrix.
+ * @param in First input point, three floats each.
+ * @param out First output point.
+ * @param count Number of points.
+ */
 void Graphu64_TransformPoints(f32 *m, f32 *in, f32 *out, u32 count) {
     f32 vx, vy, vz;
 
@@ -1476,6 +1647,14 @@ void Graphu64_TransformPoints(f32 *m, f32 *in, f32 *out, u32 count) {
     }
 }
 
+/**
+ * Transforms a point by a full 4x4 matrix with a perspective divide.
+ *
+ * @behavior Multiplies the point by the matrix with its translation row, computes the homogeneous w, and divides the result by w when w is not zero.
+ * @param matrix Transform matrix.
+ * @param inputPoint Point to transform.
+ * @param localDirection Receives the projected point.
+ */
 void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDirection) {
     CVector3 *v = inputPoint;
     f32 w;
@@ -1505,6 +1684,14 @@ void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDire
     }
 }
 
+/**
+ * Transforms a direction by a matrix.
+ *
+ * @behavior Multiplies the direction by the upper 3x3 block and ignores the translation row.
+ * @param matrix Transform matrix.
+ * @param inputDirection Direction to transform.
+ * @param transformedDirection Receives the transformed direction.
+ */
 void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *transformedDirection) {
     CVector3 *v = inputDirection;
     CVector3 *out = transformedDirection;
@@ -1520,6 +1707,14 @@ void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *tra
                        + (matrix->m[10] * v->z);
 }
 
+/**
+ * Transforms a direction by the transpose of a matrix's upper 3x3 block.
+ *
+ * @behavior Multiplies the direction by the transposed rotation part and ignores the translation row.
+ * @param matrix Transform matrix.
+ * @param inputDirection Direction to transform.
+ * @param outputDirection Receives the transformed direction.
+ */
 void Graphu64_TransformDirectionTranspose(Matrix *matrix, void *inputDirection, void *outputDirection) {
     CVector3 *v = inputDirection;
     CVector3 *out = outputDirection;
@@ -1535,6 +1730,15 @@ void Graphu64_TransformDirectionTranspose(Matrix *matrix, void *inputDirection, 
                        + (matrix->m[10] * v->z);
 }
 
+/**
+ * Builds a translation matrix.
+ *
+ * @behavior Sets the matrix to the identity with the given offsets in the translation row.
+ * @param matrix Receives the matrix.
+ * @param translationX X offset.
+ * @param translationY Y offset.
+ * @param translationZ Z offset.
+ */
 void Graphu64_BuildTranslationMatrix(Matrix *matrix, f32 translationX, f32 translationY, f32 translationZ) {
     f32 val = g_translationAndScaleMatrixUnitConstants;
     f32 zero = 0.0f;
@@ -1557,6 +1761,15 @@ void Graphu64_BuildTranslationMatrix(Matrix *matrix, f32 translationX, f32 trans
     matrix->m[1] = zero;
 }
 
+/**
+ * Builds a scale matrix.
+ *
+ * @behavior Sets the diagonal to the three scale factors and the homogeneous entry to 1, and every other entry to 0.
+ * @param matrix Receives the matrix.
+ * @param scaleX X scale.
+ * @param scaleY Y scale.
+ * @param scaleZ Z scale.
+ */
 void Graphu64_BuildScaleMatrix(Matrix *matrix, f32 scaleX, f32 scaleY, f32 scaleZ) {
     f32 val = *(&g_translationAndScaleMatrixUnitConstants + 1);
     f32 zero = 0.0f;
@@ -1646,7 +1859,11 @@ void Graphu64_MatrixFromEulerXYZ(f32 *m, f32 x, f32 y, f32 z)
   m[15] = g_eulerMatrixHomogeneousScale;
 }
 
-/** Trivial busy-wait delay loop (no side effects). */
+/**
+ * Waits through a short delay loop.
+ *
+ * @behavior Counts down from 3 and has no other effect.
+ */
 void Graphu64_RunCountdown(void) {
     s32 count;
 
@@ -1666,6 +1883,13 @@ void Graphu64_RunCountdown(void) {
 
 /* Expands a 4x4 transform into an affine 4x4 matrix with its second and third columns swapped, a zero last column and the pooled corner g_swappedCoordinatesAndWrapConstants. */
 
+/**
+ * Copies a 4x4 matrix.
+ *
+ * @behavior Copies all 16 floats from the source to the destination.
+ * @param destinationMatrix Receives the copy.
+ * @param sourceMatrix Matrix to copy.
+ */
 void CopyMatrix(float *destinationMatrix, float *sourceMatrix) {
     destinationMatrix[0] = sourceMatrix[0];
     destinationMatrix[1] = sourceMatrix[1];
@@ -1730,6 +1954,14 @@ void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source) {
     } while (col < 3);
 }
 
+/**
+ * Builds the matrix that projects points along a direction onto a horizontal plane.
+ *
+ * @behavior Starts from the identity, drops the y row and adds the x and z slopes of the direction per unit of height, so each point slides along the direction until it reaches the plane height.
+ * @param projection Receives the matrix.
+ * @param projectionDirection Direction of the projection, with a nonzero y.
+ * @param plane Height of the plane.
+ */
 void Graphu64_BuildPlaneProjectionMatrix(void *projection, CVector3 *projectionDirection, f32 plane) {
     Matrix *o = projection;
     f32 zero = 0.0f;
@@ -1763,6 +1995,13 @@ void Graphu64_BuildPlaneProjectionMatrix(void *projection, CVector3 *projectionD
     o->m[14] = plane * slopeZ;
 }
 
+/**
+ * Builds a rotation matrix that faces a direction.
+ *
+ * @behavior Takes the direction as the forward axis. The right axis is up cross the direction, or the x axis when the direction is nearly vertical, and the up axis is right cross the direction. All three axes are normalised and the matrix has no translation.
+ * @param matrix Receives the matrix.
+ * @param direction Direction to face.
+ */
 void BuildDirectionMatrix(CMatrix4 *matrix, CVector3 *direction) {
     CVector3 up;
     CVector3 *upVector = (void *)&g_directionMatrixUnitConstants_de[0].y;
@@ -1784,7 +2023,13 @@ void BuildDirectionMatrix(CMatrix4 *matrix, CVector3 *direction) {
     matrix->m33 = g_directionMatrixHomogeneousScale;
 }
 
-/** Copy the three floating components. */
+/**
+ * Reads the translation of a matrix.
+ *
+ * @behavior Copies the three translation row floats of the matrix to the output.
+ * @param object Matrix.
+ * @param output Receives x, y and z.
+ */
 void Graphu64_GetMatrixTranslation(char *object, float *output) {
     Matrix *matrix = (void *)object;
     output[0] = matrix->m[12];
@@ -1792,6 +2037,13 @@ void Graphu64_GetMatrixTranslation(char *object, float *output) {
     output[2] = matrix->m[14];
 }
 
+/**
+ * Reads the scale of a matrix.
+ *
+ * @behavior Writes the length of each of the three axis rows as the x, y and z scale.
+ * @param matrix Matrix.
+ * @param scaleOutput Receives the three scales.
+ */
 void Graphu64_GetMatrixScale(Matrix *matrix, f32 *scaleOutput) {
     CVector3 axisVector;
 
@@ -1811,6 +2063,15 @@ void Graphu64_GetMatrixScale(Matrix *matrix, f32 *scaleOutput) {
     scaleOutput[2] = Gu_Sqrtf((axisVector.x * axisVector.x) + (axisVector.y * axisVector.y) + (axisVector.z * axisVector.z));
 }
 
+/**
+ * Moves a matrix along its own axes.
+ *
+ * @behavior Adds the offset, expressed in the matrix's own right, up and forward axes, to the translation row.
+ * @param matrix Matrix to move.
+ * @param tiltX Offset along the right axis.
+ * @param lift Offset along the up axis.
+ * @param translationZ Offset along the forward axis.
+ */
 void TranslateMatrixLocal(Matrix *matrix, f32 tiltX, f32 lift, f32 translationZ) {
 
     matrix->m[12] = matrix->m[12] + (tiltX * matrix->m[0] + lift * matrix->m[4] + translationZ * matrix->m[8]);
@@ -1818,7 +2079,15 @@ void TranslateMatrixLocal(Matrix *matrix, f32 tiltX, f32 lift, f32 translationZ)
     matrix->m[14] = matrix->m[14] + (tiltX * matrix->m[2] + lift * matrix->m[6] + translationZ * matrix->m[10]);
 }
 
-/** Add three floating arguments to the vector. */
+/**
+ * Moves a matrix in world space.
+ *
+ * @behavior Adds the offsets to the translation row.
+ * @param object Matrix to move.
+ * @param x X offset.
+ * @param y Y offset.
+ * @param z Z offset.
+ */
 void TranslateMatrix(char *object, float x, float y, float z) {
     Matrix *matrix = (void *)object;
     matrix->m[12] += x;
@@ -1827,6 +2096,15 @@ void TranslateMatrix(char *object, float x, float y, float z) {
 }
 
 /** Scale the first three rows of a matrix's basis columns by sx, sy, sz. */
+/**
+ * Scales the axes of a matrix.
+ *
+ * @behavior Multiplies the right, up and forward axis rows by sx, sy and sz and leaves the translation alone.
+ * @param matrix Matrix to scale.
+ * @param sx Scale of the right axis.
+ * @param sy Scale of the up axis.
+ * @param sz Scale of the forward axis.
+ */
 void ScaleMatrixLocal(Matrix *matrix, f32 sx, f32 sy, f32 sz) {
 
     matrix->m[0] = matrix->m[0] * sx;
@@ -1840,6 +2118,16 @@ void ScaleMatrixLocal(Matrix *matrix, f32 sx, f32 sy, f32 sz) {
     matrix->m[10] = matrix->m[10] * sz;
 }
 
+/**
+ * Copies a matrix and scales its axes.
+ *
+ * @behavior Copies the source with the right, up and forward axis rows multiplied by sx, sy and sz.
+ * @param destination Receives the scaled matrix.
+ * @param source Matrix to copy.
+ * @param sx Scale of the right axis.
+ * @param sy Scale of the up axis.
+ * @param sz Scale of the forward axis.
+ */
 void Graphu64_CopyScaledMatrix(f32 *destination, f32 *source, f32 sx, f32 sy, f32 sz) {
     destination[0] = source[0] * sx;
     destination[1] = source[1] * sx;
@@ -1858,6 +2146,15 @@ void Graphu64_CopyScaledMatrix(f32 *destination, f32 *source, f32 sx, f32 sy, f3
 }
 
 /** Scale the xyz columns of a 4-row matrix by sx, sy, sz. */
+/**
+ * Scales a matrix in world space.
+ *
+ * @behavior Multiplies the x, y and z columns of the whole matrix, translation row included, by sx, sy and sz.
+ * @param matrix Matrix to scale.
+ * @param sx Scale of x.
+ * @param sy Scale of y.
+ * @param sz Scale of z.
+ */
 void Graphu64_ScaleMatrixWorld(Matrix *matrix, f32 sx, f32 sy, f32 sz) {
 
     matrix->m[0] = matrix->m[0] * sx;
