@@ -7,6 +7,7 @@
 #include "Engine/Instance/simpinst.h"
 #include "World/barrel_spawnactoreffect_data.h"
 #include "Common/runtime_declarations.h"
+#include "Common/shared_particleinstance.h"
 #include "Common/propgeometry.h"
 #include "Cache/cache.h"
 
@@ -132,7 +133,7 @@ void Simple_DrawCachedModel(ObjB *obj) {
 void Simpinst_SpawnModelEffect(ObjB *actor, void **resource) {
     CVector3 position;
     CQuatern rotation;
-    SpawnedEffectMotionView *effect;
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
 
@@ -149,8 +150,8 @@ void Simpinst_SpawnModelEffect(ObjB *actor, void **resource) {
             effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
             if (effect != 0) {
                 scale = g_simpleObjectViewEffectScale;
-                effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
             }
         }
     }

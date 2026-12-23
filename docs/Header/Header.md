@@ -113,12 +113,6 @@ Page: [playerai_entermovingsequencestate_data](../Include/Ai/Player/playerai_ent
 
 - [playerai_entermovingsequencestate_data struct PlayerBodyPositionYawView](../Include/Ai/Player/playerai_entermovingsequencestate_data.md#struct-playerbodypositionyawview): A player body with its position, model and flags.
 
-## Include/Ai/Player/playerai_findtransientplayer.h
-
-Page: [playerai_findtransientplayer](../Include/Ai/Player/playerai_findtransientplayer.md)
-
-- [playerai_findtransientplayer struct PlayerViewModeView](../Include/Ai/Player/playerai_findtransientplayer.md#struct-playerviewmodeview): A player's view mode.
-
 ## Include/Ai/Playerai/playerai_playerai.h
 
 Page: [playerai_playerai](../Include/Ai/Playerai/playerai_playerai.md)
@@ -844,7 +838,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct TransientWorldItemSlotView](../Include/Common/frag_tag_scores.md#struct-transientworlditemslotview): No docblock yet.
 - [frag_tag_scores struct PlayerResourceHandle](../Include/Common/frag_tag_scores.md#struct-playerresourcehandle): No docblock yet.
 - [frag_tag_scores struct ObjRecV5](../Include/Common/frag_tag_scores.md#struct-objrecv5): No docblock yet.
-- [frag_tag_scores struct PlayerControllerView](../Include/Common/frag_tag_scores.md#struct-playercontrollerview): No docblock yet.
 - [frag_tag_scores struct RulesWeaponsDrawTintedPlayer](../Include/Common/frag_tag_scores.md#struct-rulesweaponsdrawtintedplayer): No docblock yet.
 - [frag_tag_scores struct Round](../Include/Common/frag_tag_scores.md#struct-round): No docblock yet.
 - [frag_tag_scores struct ForcePlayer](../Include/Common/frag_tag_scores.md#struct-forceplayer): No docblock yet.
@@ -881,7 +874,7 @@ Page: [gameplay_camera](../Include/Common/gameplay_camera.md)
 
 - [gameplay_camera struct UnitVp](../Include/Common/gameplay_camera.md#struct-unitvp): No docblock yet.
 - [gameplay_camera struct UnitVtx](../Include/Common/gameplay_camera.md#struct-unitvtx): No docblock yet.
-- [gameplay_camera struct SkyLayerRuntimeView](../Include/Common/gameplay_camera.md#struct-skylayerruntimeview): No docblock yet.
+- [gameplay_camera struct SkyLayerRuntime](../Include/Common/gameplay_camera.md#struct-skylayerruntime): No docblock yet.
 - [gameplay_camera struct Scene](../Include/Common/gameplay_camera.md#struct-scene): No docblock yet.
 - [gameplay_camera struct RaceHeader](../Include/Common/gameplay_camera.md#struct-raceheader): No docblock yet.
 - [gameplay_camera struct CameraRuntimeMode](../Include/Common/gameplay_camera.md#struct-cameraruntimemode): No docblock yet.
@@ -1066,6 +1059,8 @@ Page: [Include/Common/level](../Include/Common/level.md)
 
 Page: [level_actor](../Include/Common/level_actor.md)
 
+- [level_actor struct CollisionInfo](../Include/Common/level_actor.md#struct-collisioninfo): No docblock yet.
+- [level_actor struct ActorCollisionResource](../Include/Common/level_actor.md#struct-actorcollisionresource): No docblock yet.
 - [level_actor struct LevelActor](../Include/Common/level_actor.md#struct-levelactor): No docblock yet.
 
 ## Include/Common/level_goal.h
@@ -1357,7 +1352,6 @@ Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 - [multiplayeroptions struct PlayerWeaponsUpdatePlayerCamera](../Include/Common/multiplayeroptions.md#struct-playerweaponsupdateplayercamera): No docblock yet.
 - [multiplayeroptions struct BodyWeaponsUpdatePlayerCamera](../Include/Common/multiplayeroptions.md#struct-bodyweaponsupdateplayercamera): No docblock yet.
 - [multiplayeroptions struct PlayerViewSavedBytes](../Include/Common/multiplayeroptions.md#struct-playerviewsavedbytes): No docblock yet.
-- [multiplayeroptions struct PlayerSequenceResourceView](../Include/Common/multiplayeroptions.md#struct-playersequenceresourceview): No docblock yet.
 - [multiplayeroptions struct Shared_HudOwner](../Include/Common/multiplayeroptions.md#struct-shared_hudowner): No docblock yet.
 - [multiplayeroptions struct Shared_HudPlayer](../Include/Common/multiplayeroptions.md#struct-shared_hudplayer): No docblock yet.
 - [multiplayeroptions struct SharedMovement](../Include/Common/multiplayeroptions.md#struct-sharedmovement): No docblock yet.
@@ -1480,17 +1474,13 @@ Page: [object_instance_transform_and_render_views](../Include/Common/object_inst
 - [object_instance_transform_and_render_views struct ActorAnimationResetState](../Include/Common/object_instance_transform_and_render_views.md#struct-actoranimationresetstate): No docblock yet.
 - [object_instance_transform_and_render_views struct SineTable](../Include/Common/object_instance_transform_and_render_views.md#struct-sinetable): No docblock yet.
 - [object_instance_transform_and_render_views struct Box70](../Include/Common/object_instance_transform_and_render_views.md#struct-box70): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorModelResourceView](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelresourceview): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorPoseBufferState](../Include/Common/object_instance_transform_and_render_views.md#struct-actorposebufferstate): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorModelLoadState](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelloadstate): No docblock yet.
 - [object_instance_transform_and_render_views struct Lookup](../Include/Common/object_instance_transform_and_render_views.md#struct-lookup): No docblock yet.
 - [object_instance_transform_and_render_views struct BoneBoundsActorView](../Include/Common/object_instance_transform_and_render_views.md#struct-boneboundsactorview): No docblock yet.
 - [object_instance_transform_and_render_views struct BlendPartBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-blendpartblockview): No docblock yet.
 - [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorModelCallbackView](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelcallbackview): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorLightingBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorlightingblockview): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorCollisionResourceView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorcollisionresourceview): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorCollisionDataView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorcollisiondataview): No docblock yet.
 - [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): No docblock yet.
 - [object_instance_transform_and_render_views struct Actor36](../Include/Common/object_instance_transform_and_render_views.md#struct-actor36): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorRenderSettings](../Include/Common/object_instance_transform_and_render_views.md#struct-actorrendersettings): No docblock yet.
@@ -1639,7 +1629,6 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 
 Page: [player_item_inventory](../Include/Common/player_item_inventory.md)
 
-- [player_item_inventory struct PlayerItemInventoryView](../Include/Common/player_item_inventory.md#struct-playeriteminventoryview): No docblock yet.
 - [player_item_inventory struct Flagged](../Include/Common/player_item_inventory.md#struct-flagged): No docblock yet.
 - [player_item_inventory struct ItemDef](../Include/Common/player_item_inventory.md#struct-itemdef): No docblock yet.
 
@@ -2330,7 +2319,7 @@ Page: [widget_tree](../Include/Common/widget_tree.md)
 
 - [widget_tree struct WidgetRect](../Include/Common/widget_tree.md#struct-widgetrect): No docblock yet.
 - [widget_tree struct WidgetPointHitView](../Include/Common/widget_tree.md#struct-widgetpointhitview): No docblock yet.
-- [widget_tree struct WidgetTreePositionView](../Include/Common/widget_tree.md#struct-widgettreepositionview): No docblock yet.
+- [widget_tree struct WidgetTreeNode](../Include/Common/widget_tree.md#struct-widgettreenode): No docblock yet.
 - [widget_tree struct NodeFrontendReplaceWidgetLinks](../Include/Common/widget_tree.md#struct-nodefrontendreplacewidgetlinks): No docblock yet.
 - [widget_tree struct WidgetNode](../Include/Common/widget_tree.md#struct-widgetnode): No docblock yet.
 - [widget_tree struct WidgetFrontendDrawImageWidget](../Include/Common/widget_tree.md#struct-widgetfrontenddrawimagewidget): No docblock yet.
@@ -2760,7 +2749,6 @@ Page: [Include/Engine/Instance/Statinst/statinst](../Include/Engine/Instance/Sta
 Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)
 
 - [gobjinst struct BoneTwistAxis](../Source/Engine/Instance/gobjinst.md#struct-bonetwistaxis): Twist axis of a bone.
-- [gobjinst struct SpawnedEffectMotionView](../Source/Engine/Instance/gobjinst.md#struct-spawnedeffectmotionview): Motion bounds of a spawned effect actor.
 - [gobjinst struct MenuPanelRoot](../Source/Engine/Instance/gobjinst.md#struct-menupanelroot): Root record of a menu panel.
 - [gobjinst struct AttachmentEventTableView](../Source/Engine/Instance/gobjinst.md#struct-attachmenteventtableview): Table of attachment events.
 - [gobjinst struct ActorAnimationEventTable](../Source/Engine/Instance/gobjinst.md#struct-actoranimationeventtable): Animation event table of an actor.
@@ -3007,7 +2995,7 @@ Page: [particle](../Source/Engine/particle.md)
 Page: [rumble](../Source/Engine/rumble.md)
 
 - [rumble struct RumbleEffectNode](../Source/Engine/rumble.md#struct-rumbleeffectnode): One playing rumble effect.
-- [rumble struct RumbleNodePoolView](../Source/Engine/rumble.md#struct-rumblenodepoolview): Pool of rumble effect nodes.
+- [rumble struct RumbleNodePool](../Source/Engine/rumble.md#struct-rumblenodepool): Pool of rumble effect nodes.
 - [rumble struct RumbleSpatialPoolView](../Source/Engine/rumble.md#struct-rumblespatialpoolview): Pool of spatial rumble effects.
 - [rumble struct RumbleSpatialEffectNode](../Source/Engine/rumble.md#struct-rumblespatialeffectnode): One spatial rumble effect.
 
@@ -3034,7 +3022,6 @@ Page: [Source/Engine/session](../Source/Engine/session.md)
 - [Source/Engine/session enum SessionMode](../Source/Engine/session.md#enum-sessionmode): No docblock yet.
 - [Source/Engine/session struct Draw](../Source/Engine/session.md#struct-draw): Draw state of an object.
 - [Source/Engine/session struct RecordOutputFieldsView](../Source/Engine/session.md#struct-recordoutputfieldsview): Record whose output fields SetN64_GetRecordOutputs reads.
-- [Source/Engine/session struct TimedSessionTransitionView](../Source/Engine/session.md#struct-timedsessiontransitionview): Transition fields of the game session.
 - [Source/Engine/session struct SessionHandlerRow](../Source/Engine/session.md#struct-sessionhandlerrow): One state-dispatch row of the session update handlers.
 - [Source/Engine/session struct SessionPlayerItemResetView](../Source/Engine/session.md#struct-sessionplayeritemresetview): Session fields the player item reset reads.
 - [Source/Engine/session struct RenderState](../Source/Engine/session.md#struct-renderstate): Render state of the game session.
@@ -3796,7 +3783,6 @@ Page: [ovlgame_initializedynamiclightpool](../Include/Ovlgame/ovlgame_initialize
 
 Page: [ovlgame_initializeplayerpool](../Include/Ovlgame/ovlgame_initializeplayerpool.md)
 
-- [ovlgame_initializeplayerpool struct PlayerPoolModeStateView](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerpoolmodestateview): Mode flags of the player pool.
 - [ovlgame_initializeplayerpool struct PlayerSpawnActivationActor](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerspawnactivationactor): Player fields used to activate a spawn.
 - [ovlgame_initializeplayerpool struct MenuPlayerPoolRecord](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-menuplayerpoolrecord): A 0x44-byte record: three leading words, two lists of 0x16DC/0x16E0-linked nodes, four trailing words.
 

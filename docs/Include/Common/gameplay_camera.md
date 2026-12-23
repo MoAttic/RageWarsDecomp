@@ -32,10 +32,10 @@ Behavior:
 
 - Packed vertex with 16 bit position, flag, texture coordinates and an RGBA color, laid out for the display list vertex command.
 
-### struct SkyLayerRuntimeView
+### struct SkyLayerRuntime
 
 ```c
-struct SkyLayerRuntimeView
+struct SkyLayerRuntime
 ```
 
 No docblock yet.

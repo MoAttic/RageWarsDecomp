@@ -11,7 +11,7 @@
  */
 void Pool_InitEntryPool(Scene *pool) {
     s32 i;
-    struct SkyLayerRuntimeView *entry;
+    struct SkyLayerRuntime *entry;
 
     List_InitializeIntrusive(&pool->activeObjects, 0, 4);
     List_InitializeIntrusive(&pool->freeObjects, 0, 4);

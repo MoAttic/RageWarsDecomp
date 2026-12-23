@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Nav/Patrol/patrol.md) | [Up](../../../Home.md) | [Next](playerai_findtransientplayer.md)
+[Prev](../Nav/Patrol/patrol.md) | [Up](../../../Home.md) | [Next](../Playerai/playerai_playerai.md)
 
 # playerai_entermovingsequencestate_data
 

@@ -105,7 +105,7 @@ struct ClipView {
     f32 clipPlane[4];
 };
 
-struct SkyLayerRuntimeView;
+struct SkyLayerRuntime;
 
 struct Scene;
 
@@ -124,7 +124,7 @@ struct Rotor;
 
 struct SkyEffectSortValueView;
 
-struct SkyLayerRuntimeView;
+struct SkyLayerRuntime;
 struct Scene;
 
 struct Scene;

@@ -5,19 +5,7 @@
 #include "Frontend/player_menu_records.h"
 
 
-struct PlayerItemInventoryView;
-/**
- * @behavior Overlays a player record to expose the item availability flags and the two item counters stored at offset 0x644.
- */
-struct PlayerItemInventoryView {
-    char pad[0x644];
-    u8 flags[9];
-    u8 count64D;
-    u8 count64E;
-};
-
 struct HolderMultiIsPlayerItemAvailable;
-struct PlayerItemInventoryView;
 
 struct Flagged;
 /**

@@ -306,7 +306,7 @@ No docblock yet.
 
 Behavior:
 
-- Partial view of a character definition exposing the per ammo type maximum counts at offset 0x108.
+- Character definition record. Holds the resource flag bits, the model scale and the per ammo type maximum counts.
 
 ### struct PakStatusProfile
 

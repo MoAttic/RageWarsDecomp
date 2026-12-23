@@ -30,7 +30,7 @@ typedef struct RumbleEffectNode RumbleEffectNode;
  *
  * @behavior Holds the free list, the active list and the base level that Rumble_InitPoolNodes initialises.
  */
-struct RumbleNodePoolView {
+struct RumbleNodePool {
     IntrusiveList free;
     IntrusiveList active;
     s32 baseLevel;
@@ -61,7 +61,7 @@ struct RumbleSpatialPoolView {
 
 struct RumbleEffectNode;
 
-struct RumbleNodePoolView;
+struct RumbleNodePool;
 
 extern float g_spatialEffectFalloffUnitGain;
 
@@ -96,15 +96,15 @@ struct RumbleSpatialEffectNode {
 
 typedef struct RumbleSpatialEffectNode RumbleSpatialEffectNode;
 
-typedef struct RumbleNodePoolView RumbleNodePoolView;
+typedef struct RumbleNodePool RumbleNodePool;
 
 extern void Rumble_InitEffectNode(struct RumbleEffectNode *effectNode, struct Clip *effectClip, CVector3 effectPosition, f32 valueStart, f32 valueEnd, void **ownerSlot);
 extern s32 Rumble_TestEffectHandleCompletion(struct RumbleEffectNode *effectNode);
 extern void Rumble_ClearEffectOwnerSlot(char *object);
 extern f32 Rumble_EvaluateSpatialEffectNode(struct RumbleEffectNode *effectNode, u32 positionXBits, u32 positionYBits, u32 positionZBits);
-void Rumble_FreeAllPoolNodes(struct RumbleNodePoolView *effectPool);
-void Rumble_InitPoolNodes(struct RumbleNodePoolView *effectPool, void *nodeStorage, s32 nodeCount);
+void Rumble_FreeAllPoolNodes(struct RumbleNodePool *effectPool);
+void Rumble_InitPoolNodes(struct RumbleNodePool *effectPool, void *nodeStorage, s32 nodeCount);
 struct ActorFlagsWordView;
 void Rumble_SetEffectOwnerSlot(struct ActorFlagsWordView *effectNode, int ownerSlotAddress);
-extern struct RumbleEffectNode *Rumble_AllocatePoolNode(struct RumbleNodePoolView *pool, struct Clip *key, CVector3 position, f32 radius, f32 strength, struct RumbleEffectNode **owner);
+extern struct RumbleEffectNode *Rumble_AllocatePoolNode(struct RumbleNodePool *pool, struct Clip *key, CVector3 position, f32 radius, f32 strength, struct RumbleEffectNode **owner);
 #endif

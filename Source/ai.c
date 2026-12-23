@@ -52,7 +52,7 @@ const float g_forceMarkerDurationEuropean = 150.0f;
  * @behavior A tinted player flashes yellow and fades back to normal, and the tint never affects other models.
  */
 void Player_DrawTintedPlayer(LevelActor *actor, s32 animationContext, struct Draw *draw) {
-    PlayerControllerView *player;
+    Player *player;
     CGameStatus *counters;
     Gfx *gfx;
 
@@ -62,38 +62,38 @@ void Player_DrawTintedPlayer(LevelActor *actor, s32 animationContext, struct Dra
             gDPSetRenderMode(g_displayListCursor++, 0xC4404B50, 0);
             Geometry_SetCombineMode(2);
             counters = &g_gameSettings.counters;
-            if (counters->m_bFragTagOn != 0 && player->controls->fragTagEnabled != 0) {
+            if (counters->m_bFragTagOn != 0 && player->record->fragTagEnabled != 0) {
                 actor->team = (u8)counters->m_nFragTagSkin;
             } else {
                 actor->team = (u8)actor->definition->first;
             }
-            if (player->tintMode == 0) {
+            if (player->fxStage == 0) {
                 CQuatern *colour;
 
                 g_menuModelFillEnabled = 1;
                 colour = (CQuatern *)g_menuModelFillColor;
-                colour->x = ((255.0f - player->tintTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->tintTime * 17.0f));
-                colour->y = ((255.0f - player->tintTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->tintTime * 17.0f));
+                colour->x = ((255.0f - player->fxTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->fxTime * 17.0f));
+                colour->y = ((255.0f - player->fxTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->fxTime * 17.0f));
                 colour->z = 0.0f;
-                colour->w = ((255.0f - player->tintTime * 8.533334f) < 0.0f ? 0.0f : (255.0f - player->tintTime * 8.533334f));
+                colour->w = ((255.0f - player->fxTime * 8.533334f) < 0.0f ? 0.0f : (255.0f - player->fxTime * 8.533334f));
                 Gobjinst_DrawActorPartsWithViewEffects(actor, player, animationContext, draw);
                 colour->w = ((255.0f - colour->w * 2.0f) < 0.0f ? 0.0f : (255.0f - colour->w * 2.0f));
                 Geometry_DrawOwnerFilteredPass(draw->model, player, actor->animationMatrices, 1,
                               &actor->lighting[g_lightingBufferIndex], 0, -1);
-            } else if (player->tintMode == 1) {
+            } else if (player->fxStage == 1) {
                 CQuatern *colour;
 
                 g_menuModelFillEnabled = 1;
                 colour = (CQuatern *)g_menuModelFillColor;
-                colour->x = ((255.0f - player->tintTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->tintTime * 17.0f));
-                colour->y = ((255.0f - player->tintTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->tintTime * 17.0f));
+                colour->x = ((255.0f - player->fxTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->fxTime * 17.0f));
+                colour->y = ((255.0f - player->fxTime * 17.0f) < 0.0f ? 0.0f : (255.0f - player->fxTime * 17.0f));
                 colour->z = 0.0f;
-                colour->w = ((128.0f - player->tintTime * 8.533334f) < 0.0f ? 0.0f : (128.0f - player->tintTime * 8.533334f));
+                colour->w = ((128.0f - player->fxTime * 8.533334f) < 0.0f ? 0.0f : (128.0f - player->fxTime * 8.533334f));
                 Geometry_DrawOwnerFilteredPass(draw->model, player, actor->animationMatrices, 1,
                               &actor->lighting[g_lightingBufferIndex], 0, -1);
-            } else if (player->tintMode == 3) {
+            } else if (player->fxStage == 3) {
                 g_menuModelFillEnabled = 1;
-                g_menuModelFillColor[3] = ((player->tintTime * 0.425f) < 0.0f ? 0.0f : (player->tintTime * 0.425f));
+                g_menuModelFillColor[3] = ((player->fxTime * 0.425f) < 0.0f ? 0.0f : (player->fxTime * 0.425f));
                 Gobjinst_DrawActorPartsWithViewEffects(actor, player, animationContext, draw);
             }
             g_menuModelFillEnabled = 0;

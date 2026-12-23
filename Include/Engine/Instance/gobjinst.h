@@ -9,6 +9,7 @@
 #include "Common/actorresourceheader.h"
 #include "Common/probe.h"
 #include "Common/level_actor.h"
+#include "Common/shared_particleinstance.h"
 #include "Common/vector.h"
 
 /**
@@ -21,18 +22,6 @@ struct BoneTwistAxis {
     CVector3 value;
 };
 typedef struct BoneTwistAxis BoneTwistAxis;
-
-/**
- * Motion bounds of a spawned effect actor.
- *
- * @behavior Holds the collision radius and height of the effect at offset 0x150.
- */
-struct SpawnedEffectMotionView {
-    unsigned char pad0[0x150];
-    f32 radius;
-    f32 height;
-};
-typedef struct SpawnedEffectMotionView SpawnedEffectMotionView;
 
 /**
  * Root record of a menu panel.

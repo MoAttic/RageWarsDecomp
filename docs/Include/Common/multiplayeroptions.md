@@ -164,18 +164,6 @@ Behavior:
 
 - Player view exposing a single saved byte at offset 1312.
 
-### struct PlayerSequenceResourceView
-
-```c
-struct PlayerSequenceResourceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Sequence resource view exposing the resource flag bits at offset 0x44 and the X, Y and Z scale.
-
 ### struct Shared_HudOwner
 
 ```c

@@ -16,7 +16,7 @@
  * @param view Clip view giving the fan points and the clip plane.
  * @behavior A sky effect appears as a see through fan of one texture, cut off at the view plane so nothing draws behind the camera.
  */
-void Sky_DrawClippedEffectFan(SkyLayerRuntimeView *object, ClipView *view) {
+void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view) {
     AnimationInfo animation;
     CVector3 points[5];
     f32 red[5], green[5], blue[5], alpha[5];
@@ -186,8 +186,8 @@ draw_face:
  * @param scene Scene that owns the free and active effect lists.
  * @return The allocated effect object, or null when none is free.
  */
-static inline SkyLayerRuntimeView *allocateSceneEffect(Scene *scene) {
-    SkyLayerRuntimeView *object = (SkyLayerRuntimeView *)scene->freeObjects.head;
+static inline SkyLayerRuntime *allocateSceneEffect(Scene *scene) {
+    SkyLayerRuntime *object = (SkyLayerRuntime *)scene->freeObjects.head;
     if (object != 0) {
         List_RemoveIntrusive(&scene->freeObjects, object);
         List_AppendIntrusive(&scene->activeObjects, object);
@@ -205,7 +205,7 @@ static inline SkyLayerRuntimeView *allocateSceneEffect(Scene *scene) {
  * @param limit Floor height used by effects with flag 2.
  * @return 1 once the effect has faded out, otherwise 0.
  */
-static inline s32 updateSceneEffect(SkyLayerRuntimeView *object, GameplayCamera *host, u16 mask, s32 below, f32 hostDepth, f32 limit) {
+static inline s32 updateSceneEffect(SkyLayerRuntime *object, GameplayCamera *host, u16 mask, s32 below, f32 hostDepth, f32 limit) {
     CROMSkyLayer *descriptor = object->descriptor;
     f32 value, step, depth, wrapPeriod, fadeStep;
     if (object->mask & mask) {
@@ -261,8 +261,8 @@ void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
     CVector3 probe;
     Shared_ReactionFlags *entry;
     CROMSkyLayer *descriptor;
-    SkyLayerRuntimeView *object;
-    SkyLayerRuntimeView *next;
+    SkyLayerRuntime *object;
+    SkyLayerRuntime *next;
     void *resource;
     f32 hostDepth, limit, fadeLimit, value;
     s32 below;
@@ -354,9 +354,9 @@ void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
  * @behavior Sky effects are drawn from the far group to the near group around the view, so nearer ones cover farther ones.
  */
 void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
-    SkyLayerRuntimeView *near[4];
-    SkyLayerRuntimeView *far[4];
-    SkyLayerRuntimeView *object;
+    SkyLayerRuntime *near[4];
+    SkyLayerRuntime *far[4];
+    SkyLayerRuntime *object;
     s32 nearCount;
     s32 farCount;
     s32 i;

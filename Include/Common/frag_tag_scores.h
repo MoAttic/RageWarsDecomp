@@ -258,8 +258,6 @@ struct ViewState {
     f32 height;
 };
 
-struct PlayerControllerView;
-typedef struct PlayerControllerView PlayerControllerView;
 
 
 
@@ -558,35 +556,6 @@ struct ObjRecV5 {
 struct PlayerWorldActorTables;
 typedef struct PlayerWorldActorTables PlayerWorldActorTables;
 
-struct PlayerControllerView;
-/**
- * @behavior Views the player fields that controller driven updates read, including controls, camera, health, selected weapon, tint state and visibility.
- */
-struct PlayerControllerView {
-    char pad0[0xE4];
-    u16 kind;
-    char padE6[0x5D8 - 0xE6];
-    struct Record *controls;
-    struct GameplayCamera *camera;
-    s32 state;
-    s32 health;
-    char pad5E8[0x62E - 0x5E8];
-    s16 selectedWeapon;
-    char pad630[0x11D8 - 0x630];
-    f32 ghost;
-    char pad11DC[0x122C - 0x11DC];
-    u32 flags;
-    f32 tintTime;
-    char pad1234[4];
-    s32 tintMode;
-    u8 red, green, blue, reserved123F;
-    f32 opacity;
-    char pad1244[0x13C8 - 0x1244];
-    s32 hidden;
-    char pad13CC[0x1450 - 0x13CC];
-    s32 fixedAlpha;
-};
-
 struct FragTagPlayerListNode;
 typedef struct FragTagPlayerListNode FragTagPlayerListNode;
 
@@ -620,9 +589,6 @@ struct Round {
     char pad0[0x20];
     struct ActorNode *players;
 };
-
-struct PlayerControllerView;
-
 
 struct Player;
 

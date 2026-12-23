@@ -8,6 +8,22 @@
 struct ActorDefinitionHeader;
 typedef struct LevelActor LevelActor;
 
+/**
+ * @behavior Collision settings an actor moves with. Holds the collision parameter word that actor motion saves and restores.
+ */
+struct CollisionInfo {
+    u8 reservedBytes0[8];
+    FloatOrWord collisionParams; /* 0x8 */
+};
+
+/**
+ * @behavior Collision resource of an actor. Holds the collision settings the actor moves with.
+ */
+struct ActorCollisionResource {
+    u8 reservedBytes0[0xC];
+    struct CollisionInfo *collisionInfo; /* 0xC */
+};
+
 /* Set on an actor in LevelActor.flags while it is visible. */
 #define ACTOR_FLAG_VISIBLE 0x80000000
 /**
@@ -21,7 +37,7 @@ struct LevelActor {
     s16 modelIndex;
     u16 pad6;
     CVector3 position0;
-    s32 model; /* 0x14 */
+    union { s32 model; u16 *modelIds; }; /* 0x14 */
     struct ActorDefinitionHeader *definition; /* 0x18 */
     CVector3 position1;
     CVector3 motionAngles; /* 0x28 */
@@ -72,7 +88,7 @@ struct LevelActor {
     u8 pad178[4];
     s32 mask;
     u8 pad180[0x20];
-    s32 collisionEnabled; /* 0x1A0 */
+    union { s32 collisionEnabled; struct ActorCollisionResource *collisionResource; }; /* 0x1A0 */
     union { u8 aiMode; s8 animationMarker; };
     s8 animationState; /* 0x1A5 */
     u8 pad1A6[0xA];
@@ -85,10 +101,11 @@ struct LevelActor {
     void *controller; /* 0x1D8: linked actor */
     u8 pad1DC[0x14];
     char *lockOn; /* 0x1F0 */
-    u8 pad1F4[0x10];
+    u16 *previousModel; /* 0x1F4: the model the actor stood on before its last move */
+    u8 pad1F8[0xC];
     struct RouteCursorState routeCursor; /* 0x204: Playerai_InitializeRouteCursor */
     u8 pad20A[0x238 - 0x20A];
-    s16 animationType; /* +0x238: Barrel_GetFacingSide tests the active animation */
+    union { s16 animationType; u16 typeId; }; /* +0x238: Barrel_GetFacingSide tests the active animation */
     s8 lean; /* 0x23A */
     u8 updateCount; /* 0x23B */
     s32 actionReady; /* 0x23C */
@@ -101,7 +118,7 @@ struct LevelActor {
     u8 pad271[0xB];
     void *update; /* 0x27C */
     void *table280;
-    u8 pad284[4];
+    void (*contactCallback)(void *, void *, struct CollisionInfo *); /* 0x284 */
     void (*projectileContactCallback)(struct LevelActor *, s32 *, void *); /* 0x288 */
     void (*controllerUpdate)(void *, void *); /* 0x28C */
     void *table290;

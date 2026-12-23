@@ -140,7 +140,7 @@ Parameters:
 ### Node_SwapWidgetTreePositions
 
 ```c
-void Node_SwapWidgetTreePositions(WidgetTreePositionView *a, WidgetTreePositionView *b);
+void Node_SwapWidgetTreePositions(WidgetTreeNode *a, WidgetTreeNode *b);
 ```
 
 Swaps the places of two widgets in the widget tree.

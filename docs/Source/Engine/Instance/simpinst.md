@@ -269,6 +269,6 @@ Parameters:
 
 ## Related
 
-- Uses: [propgeometry](../../../Include/Common/propgeometry.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [Source/Engine/Cache/cache](../Cache/cache.md), [Source/Engine/session](../session.md)
+- Uses: [propgeometry](../../../Include/Common/propgeometry.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [shared_particleinstance](../../../Include/Common/shared_particleinstance.md), [Source/Engine/Cache/cache](../Cache/cache.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

@@ -372,10 +372,15 @@ struct StateInfo {
 typedef struct StateInfo StateInfo;
 struct Body;
 /**
- * @behavior Partial view of a character definition exposing the per ammo type maximum counts at offset 0x108.
+ * @behavior Character definition record. Holds the resource flag bits, the model scale and the per ammo type maximum counts.
  */
 struct Character {
-    char pad0[0x108];
+    u8 reservedBytes0[0x44];
+    u32 resourceFlagBits; /* 0x44 */
+    u8 reservedBytes48[0xB4];
+    f32 scaleX; /* 0xFC */
+    f32 scaleY; /* 0x100 */
+    f32 scaleZ; /* 0x104 */
     s32 caps[4]; /* 0x108: per ammo type maximum */
 };
 struct Controller;

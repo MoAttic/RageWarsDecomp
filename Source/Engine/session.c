@@ -1003,7 +1003,7 @@ void SetN64_EmptySessionHookDeB(void) {
  *    backdrop text lines.
  * @param state Session transition state.
  */
-void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
+void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
 
@@ -1017,7 +1017,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     if (handle != -1) {
         Camera_SetupViewportAndFog(&g_fallbackScreenMessageEmitter);
         Graphu64_BuildTranslationMatrix(matrix, 0.0f, -100.0f, -500.0f);
-        YawMatrixLocal(matrix, state->transitionTimer * g_backdropYawRate);
+        YawMatrixLocal(matrix, state->transitionTime * g_backdropYawRate);
         SwapMatrixUpForward(matrix);
         Graphu64_ConvertMatrixToFixed(matrix, VIEW_MATRICES + g_lightingBufferIndex * 64);
         h2 = Scene_GetIndexedModelResource(&g_world, handle);
@@ -2096,18 +2096,18 @@ void SetN64_UpdateGameMode(GameSession *session) {
     g_sessionUpdateCount += 1;
 }
 
-s32 SetN64_CheckTimedSessionTransition(TimedSessionTransitionView *session, f32 duration, s32 eight, s32 inputTargetMode) {
+s32 SetN64_CheckTimedSessionTransition(GameSession *session, f32 duration, s32 eight, s32 inputTargetMode) {
     s32 *flag = (s32 *)&g_combinedControllerProfile.pressedButtons;
 
     if ((*flag != 0) && (inputTargetMode != -1)) {
-        session->transitionPhase = 2;
-        session->transitionTarget = inputTargetMode;
+        session->phase = 2;
+        session->target = inputTargetMode;
         *flag = 0;
         return 1;
     }
-    if ((duration * g_timedTransitionDurationScale) < session->transitionTimer) {
-        session->transitionPhase = 2;
-        session->transitionTarget = eight;
+    if ((duration * g_timedTransitionDurationScale) < session->transitionTime) {
+        session->phase = 2;
+        session->target = eight;
         return 1;
     }
     return 0;
@@ -2902,7 +2902,7 @@ void Simppool_ResetEffectsAndControllers(void) {
  * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
-void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
+void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
 
@@ -2916,7 +2916,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     if (handle != -1) {
         Camera_SetupViewportAndFog(&g_fallbackScreenMessageEmitter);
         Graphu64_BuildTranslationMatrix(matrix, 0.0f, -100.0f, -500.0f);
-        YawMatrixLocal(matrix, state->transitionTimer * g_backdropYawRate);
+        YawMatrixLocal(matrix, state->transitionTime * g_backdropYawRate);
         SwapMatrixUpForward(matrix);
         Graphu64_ConvertMatrixToFixed(matrix, VIEW_MATRICES + g_lightingBufferIndex * 64);
         h2 = Scene_GetIndexedModelResource(&g_world, handle);
@@ -2995,7 +2995,7 @@ void SetN64_EmptySessionHookSecondEuX(void) {
  * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
-void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
+void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
 
@@ -3009,7 +3009,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     if (handle != -1) {
         Camera_SetupViewportAndFog(&g_fallbackScreenMessageEmitter);
         Graphu64_BuildTranslationMatrix(matrix, 0.0f, -100.0f, -500.0f);
-        YawMatrixLocal(matrix, state->transitionTimer * g_backdropYawRate);
+        YawMatrixLocal(matrix, state->transitionTime * g_backdropYawRate);
         SwapMatrixUpForward(matrix);
         Graphu64_ConvertMatrixToFixed(matrix, VIEW_MATRICES + g_lightingBufferIndex * 64);
         h2 = Scene_GetIndexedModelResource(&g_world, handle);
@@ -3041,7 +3041,7 @@ void SetN64_EmptyBackdropHookUs(void) {
  * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
-void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
+void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[0x40];
 
@@ -3055,7 +3055,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     if (handle != -1) {
         Camera_SetupViewportAndFog(&g_fallbackScreenMessageEmitter);
         Graphu64_BuildTranslationMatrix(matrix, 0.0f, -100.0f, -500.0f);
-        YawMatrixLocal(matrix, state->transitionTimer * g_backdropYawRate);
+        YawMatrixLocal(matrix, state->transitionTime * g_backdropYawRate);
         SwapMatrixUpForward(matrix);
         Graphu64_ConvertMatrixToFixed(matrix, VIEW_MATRICES + g_lightingBufferIndex * 64);
         h2 = Scene_GetIndexedModelResource(&g_world, handle);
@@ -3075,7 +3075,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
  * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
-void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
+void SetN64_SetupLoadingBackdrop(GameSession *state) {
     s32 handle, h2;
     u8 matrix[64];
 
@@ -3089,7 +3089,7 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     if (handle != -1) {
         Camera_SetupViewportAndFog(&g_fallbackScreenMessageEmitter);
         Graphu64_BuildTranslationMatrix(matrix, 0.0f, -100.0f, -500.0f);
-        YawMatrixLocal(matrix, state->transitionTimer * g_backdropYawRate);
+        YawMatrixLocal(matrix, state->transitionTime * g_backdropYawRate);
         SwapMatrixUpForward(matrix);
         Graphu64_ConvertMatrixToFixed(matrix, VIEW_MATRICES + g_lightingBufferIndex * 64);
         h2 = Scene_GetIndexedModelResource(&g_world, handle);

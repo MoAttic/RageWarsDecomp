@@ -3,8 +3,8 @@
 #include "Frontend/frontend.h"
 #include "Common/widget_tree.h"
 #include "Common/archive_chunk_images.h"
-struct WidgetTreePositionView;
-extern void Node_SwapWidgetTreePositions(struct WidgetTreePositionView *a, struct WidgetTreePositionView *b);
+struct WidgetTreeNode;
+extern void Node_SwapWidgetTreePositions(struct WidgetTreeNode *a, struct WidgetTreeNode *b);
 extern void Node_SetArchiveHandle(void *object, int value);
 extern void Node_AssignArchiveHandle(void *object, int value);
 extern int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSpriteGlyphKey *b);

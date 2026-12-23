@@ -8,18 +8,6 @@ Source: `Include/Ovlgame/ovlgame_initializeplayerpool.h`
 
 ## Data
 
-### struct PlayerPoolModeStateView
-
-```c
-struct PlayerPoolModeStateView
-```
-
-Mode flags of the player pool.
-
-Behavior:
-
-- Player pool setup reads the frag tag and capture the flag modes through this layout.
-
 ### struct PlayerSpawnActivationActor
 
 ```c

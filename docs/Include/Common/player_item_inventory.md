@@ -8,18 +8,6 @@ Source: `Include/Common/player_item_inventory.h`
 
 ## Data
 
-### struct PlayerItemInventoryView
-
-```c
-struct PlayerItemInventoryView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose the item availability flags and the two item counters stored at offset 0x644.
-
 ### struct Flagged
 
 ```c

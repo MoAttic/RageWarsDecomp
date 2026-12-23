@@ -8,6 +8,30 @@ Source: `Include/Common/level_actor.h`
 
 ## Data
 
+### struct CollisionInfo
+
+```c
+struct CollisionInfo
+```
+
+No docblock yet.
+
+Behavior:
+
+- Collision settings an actor moves with. Holds the collision parameter word that actor motion saves and restores.
+
+### struct ActorCollisionResource
+
+```c
+struct ActorCollisionResource
+```
+
+No docblock yet.
+
+Behavior:
+
+- Collision resource of an actor. Holds the collision settings the actor moves with.
+
 ### struct LevelActor
 
 ```c

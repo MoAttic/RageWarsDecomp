@@ -20,10 +20,10 @@ Behavior:
 
 - Holds the list links, the clip that names it, the effect position, radius and strength, the handles of its amplitude and lifetime curves, and the slot that points back at the node.
 
-### struct RumbleNodePoolView
+### struct RumbleNodePool
 
 ```c
-struct RumbleNodePoolView
+struct RumbleNodePool
 ```
 
 Pool of rumble effect nodes.
@@ -96,10 +96,20 @@ No docblock yet.
 ### active_list
 
 ```c
-static inline IntrusiveList *active_list(RumbleNodePoolView *pool);
+static inline IntrusiveList *active_list(RumbleNodePool *pool);
 ```
 
-No docblock yet.
+Returns the list of active nodes of a rumble pool.
+
+Behavior:
+
+- The active nodes of a pool are reached through this list.
+
+Parameters:
+
+- `pool`: Rumble node pool.
+
+Returns: The active node list of the pool.
 
 ### Rumble_InitEffectNode
 
@@ -197,7 +207,7 @@ Returns: The strength at the position.
 ### Rumble_InitPoolNodes
 
 ```c
-void Rumble_InitPoolNodes(RumbleNodePoolView *effectPool, void *nodeStorage, s32 nodeCount);
+void Rumble_InitPoolNodes(RumbleNodePool *effectPool, void *nodeStorage, s32 nodeCount);
 ```
 
 Builds a rumble effect pool from node storage.
@@ -215,7 +225,7 @@ Parameters:
 ### Rumble_AllocatePoolNode
 
 ```c
-RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePoolView *pool, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner);
+RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePool *pool, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner);
 ```
 
 Starts a rumble effect from the pool's free list.
@@ -254,7 +264,7 @@ Parameters:
 ### Rumble_FreeAllPoolNodes
 
 ```c
-void Rumble_FreeAllPoolNodes(RumbleNodePoolView *effectPool);
+void Rumble_FreeAllPoolNodes(RumbleNodePool *effectPool);
 ```
 
 Returns every active effect node of a pool to its free list.

@@ -351,24 +351,6 @@ struct Desc;
 
 
 
-struct PlayerSequenceResourceView;
-/**
- * @behavior Sequence resource view exposing the resource flag bits at offset 0x44 and the X, Y and Z scale.
- */
-struct PlayerSequenceResourceView {
-    char pad0[0x44];
-    u32 resourceFlagBits;
-    char pad44[0xFC - 0x44 - sizeof(u32)];
-    f32 scaleX;
-    char padFC[0x100 - 0xFC - sizeof(f32)];
-    f32 scaleY;
-    char pad100[0x104 - 0x100 - sizeof(f32)];
-    f32 scaleZ;
-};
-
-struct PlayerSequenceResourceView;
-typedef struct PlayerSequenceResourceView PlayerSequenceResourceView;
-
 struct TargetLockAttackerView;
 typedef struct TargetLockAttackerView TargetLockAttackerView;
 

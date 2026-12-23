@@ -15,7 +15,7 @@ None.
 ### Sky_DrawClippedEffectFan
 
 ```c
-void Sky_DrawClippedEffectFan(SkyLayerRuntimeView *object, ClipView *view);
+void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view);
 ```
 
 Clips a five point fan against the view plane and draws it as a textured translucent fan at the effect object's depth.
@@ -32,7 +32,7 @@ Parameters:
 ### allocateSceneEffect
 
 ```c
-static inline SkyLayerRuntimeView *allocateSceneEffect(Scene *scene);
+static inline SkyLayerRuntime *allocateSceneEffect(Scene *scene);
 ```
 
 Takes the first free effect object of the scene and moves it to the active list.
@@ -46,7 +46,7 @@ Returns: The allocated effect object, or null when none is free.
 ### updateSceneEffect
 
 ```c
-static inline s32 updateSceneEffect(SkyLayerRuntimeView *object, GameplayCamera *host, u16 mask, s32 below, f32 hostDepth, f32 limit);
+static inline s32 updateSceneEffect(SkyLayerRuntime *object, GameplayCamera *host, u16 mask, s32 below, f32 hostDepth, f32 limit);
 ```
 
 Fades one effect object up or down by its mask, advances its phase and scroll and sets its depth from the host.

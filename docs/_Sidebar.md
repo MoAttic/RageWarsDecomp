@@ -51,7 +51,6 @@
         - [patrol](Include/Ai/Nav/Patrol/patrol.md)
     - Player
       - [playerai_entermovingsequencestate_data](Include/Ai/Player/playerai_entermovingsequencestate_data.md)
-      - [playerai_findtransientplayer](Include/Ai/Player/playerai_findtransientplayer.md)
     - Playerai
       - [playerai_playerai](Include/Ai/Playerai/playerai_playerai.md)
     - Weapon

@@ -34,8 +34,6 @@ struct CPlayerPool_t {
 
 extern void __osContGetInitData_pfs(u8 *valid, struct ControllerInitStatusBytes *data);
 
-struct PlayerPoolModeStateView;
-
 
 struct __OSPackId;
 /**
@@ -128,8 +126,6 @@ struct StateInfo;
 struct TeamInfo;
 struct View;
 
-
-struct PlayerPoolModeStateView;
 
 struct CPlayerPool_t;
 

@@ -23,8 +23,8 @@ struct UnitVp;
 typedef struct UnitVp UnitVp;
 
 
-typedef struct SkyLayerRuntimeView SkyLayerRuntimeView;
-struct SkyLayerRuntimeView;
+typedef struct SkyLayerRuntime SkyLayerRuntime;
+struct SkyLayerRuntime;
 /**
  * @behavior Packed vertex with 16 bit position, flag, texture coordinates and an RGBA color, laid out for the display list vertex command.
  */
@@ -44,9 +44,9 @@ typedef struct UnitVtx {
 /**
  * @behavior Runtime state of one sky layer, holding its descriptor, texture scroll offsets, two vertex rows, throttle, phase, depth, scale and opacity.
  */
-struct SkyLayerRuntimeView {
+struct SkyLayerRuntime {
     char gap0[4];
-    struct SkyLayerRuntimeView *next;
+    struct SkyLayerRuntime *next;
     char gap8[4];
     struct CROMSkyLayer *descriptor;
     u16 mask;
@@ -71,7 +71,7 @@ typedef struct Scene Scene;
  * @behavior Embedded camera effect pool of four sky layer entries with free and active intrusive lists and an effect mask.
  */
 struct Scene {
-    SkyLayerRuntimeView entries[4];
+    SkyLayerRuntime entries[4];
     IntrusiveList freeObjects; /* 0x8A0 */
     IntrusiveList activeObjects; /* 0x8B4 */
     u16 effectMask; /* 0x8C8 */

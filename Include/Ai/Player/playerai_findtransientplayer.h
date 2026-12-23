@@ -2,17 +2,7 @@
 #define AI_PLAYER_PLAYERAI_FINDTRANSIENTPLAYER_H
 #include "types.h"
 #include "Common/small_records.h"
-
-struct PlayerViewModeView;
-/**
- * A player's view mode.
- * @behavior Callers learn from the view mode whether the player is in first or third person.
- */
-struct PlayerViewModeView {
-    char pad0[0x24];
-    s32 viewMode;
-};
-typedef struct PlayerViewModeView PlayerViewModeView;
+#include "Common/gameplay_camera.h"
 
 struct Player16C0;
 void Playerai_DrawAimMarker(struct Player16C0 *player);

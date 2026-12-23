@@ -4012,7 +4012,6 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct View;
-struct PlayerViewModeView;
 struct Body;
 struct Character;
 struct Controller;

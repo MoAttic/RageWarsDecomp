@@ -69,7 +69,13 @@ static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f3
     Control_InitializeCurvePlayer(&node->lifetimeHandle, Scene_GetEffectCurveRecord(&g_world, key->frames));
 }
 
-static inline IntrusiveList *active_list(RumbleNodePoolView *pool) {
+/**
+ * Returns the list of active nodes of a rumble pool.
+ * @param pool Rumble node pool.
+ * @return The active node list of the pool.
+ * @behavior The active nodes of a pool are reached through this list.
+ */
+static inline IntrusiveList *active_list(RumbleNodePool *pool) {
     return &pool->active;
 }
 
@@ -190,7 +196,7 @@ f32 Rumble_EvaluateSpatialEffectNode(RumbleEffectNode *effectNode, u32 positionX
  * @param nodeStorage First node of the storage.
  * @param nodeCount Number of nodes.
  */
-void Rumble_InitPoolNodes(RumbleNodePoolView *effectPool, void *nodeStorage, s32 nodeCount) {
+void Rumble_InitPoolNodes(RumbleNodePool *effectPool, void *nodeStorage, s32 nodeCount) {
 
     s32 i;
     RumbleEffectNode *p;
@@ -224,7 +230,7 @@ void Rumble_InitPoolNodes(RumbleNodePoolView *effectPool, void *nodeStorage, s32
  * @param owner Slot that receives the node, or 0.
  * @return The node, or 0 when none is free.
  */
-RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePoolView *pool, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
+RumbleEffectNode *Rumble_AllocatePoolNode(RumbleNodePool *pool, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
 
     s32 mask;
     RumbleEffectNode *node;
@@ -280,23 +286,23 @@ void Rumble_RecycleFinishedEffectNodes(void *pool) {
  * @behavior With interrupts disabled, it moves each node of the active list to the free list and resets the pool's base level to 0. The nodes' owner slots are not cleared.
  * @param effectPool Rumble effect pool.
  */
-void Rumble_FreeAllPoolNodes(RumbleNodePoolView *effectPool) {
+void Rumble_FreeAllPoolNodes(RumbleNodePool *effectPool) {
 
     void *node;
     void *next;
     s32 saved;
 
     saved = __osDisableInt();
-    node = ((RumbleNodePoolView *)effectPool)->active.head;
+    node = ((RumbleNodePool *)effectPool)->active.head;
     if (node != 0) {
         do {
             next = ((RumbleEffectNode *)node)->next;
-            List_RemoveIntrusive(&((RumbleNodePoolView *)effectPool)->active, node);
+            List_RemoveIntrusive(&((RumbleNodePool *)effectPool)->active, node);
             List_AppendIntrusive(effectPool, node);
             node = next;
         } while (node != 0);
     }
-    ((RumbleNodePoolView *)effectPool)->baseLevel = 0;
+    ((RumbleNodePool *)effectPool)->baseLevel = 0;
     __osRestoreInt(saved);
 }
 

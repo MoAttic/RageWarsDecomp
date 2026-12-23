@@ -32,10 +32,10 @@ Behavior:
 
 - Partial view of a widget used for point hit tests with next and child links, id, selector and bounding rectangle.
 
-### struct WidgetTreePositionView
+### struct WidgetTreeNode
 
 ```c
-struct WidgetTreePositionView
+struct WidgetTreeNode
 ```
 
 No docblock yet.

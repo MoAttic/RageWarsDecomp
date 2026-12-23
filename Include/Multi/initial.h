@@ -13,7 +13,7 @@ struct ControllerPortView;
  */
 struct HolderMultiIsPlayerItemAvailable {
     char pad[0x1C];
-    struct PlayerItemInventoryView *player;
+    struct Player *player;
     char pad20[0x30 - 0x20];
     f32 fade;
     f32 alpha;

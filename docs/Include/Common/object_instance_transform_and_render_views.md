@@ -44,18 +44,6 @@ Behavior:
 
 - Holds the eight corner points of a bounding box followed by a mask word, 0x70 bytes in total.
 
-### struct ActorModelResourceView
-
-```c
-struct ActorModelResourceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor's model resources and exposes its position, current and previous model, definition, flags, collision resource and type id.
-
 ### struct ActorPoseBufferState
 
 ```c
@@ -128,18 +116,6 @@ Behavior:
 
 - Pairs a data pointer with the callback that is invoked for that actor type entry.
 
-### struct ActorModelCallbackView
-
-```c
-struct ActorModelCallbackView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes the model collision callback stored at offset 644.
-
 ### struct ActorLightingBlockView
 
 ```c
@@ -151,30 +127,6 @@ No docblock yet.
 Behavior:
 
 - Views an actor and exposes its two lighting blocks at offset 0x140.
-
-### struct ActorCollisionResourceView
-
-```c
-struct ActorCollisionResourceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes its collision info pointer at offset 0xC.
-
-### struct ActorCollisionDataView
-
-```c
-struct ActorCollisionDataView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views actor collision data and exposes its collision parameter value at offset 0x8.
 
 ### struct TintedPlayerRenderActor
 

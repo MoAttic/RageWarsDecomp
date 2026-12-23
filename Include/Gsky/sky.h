@@ -5,8 +5,8 @@
 struct Effect;
 struct Host;
 struct Rotor;
-struct SkyLayerRuntimeView;
-extern void Sky_DrawClippedEffectFan(struct SkyLayerRuntimeView *object, struct ClipView *view);
+struct SkyLayerRuntime;
+extern void Sky_DrawClippedEffectFan(struct SkyLayerRuntime *object, struct ClipView *view);
 extern void Sky_InitializeEffect(struct Effect *effect, s16 *definition, s16 mask, f32 scale, f32 offset0, f32 offset1, f32 offset2);
 extern s32 Sky_UpdateRotor(struct Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boost, struct Host *host);
 extern void *Sky_AllocateEffectNode(struct Scene *sceneOwner);

@@ -686,8 +686,8 @@ initialize_object:
 
 initialized:
     state = &g_playerViewRenderContext.game.counters;
-    ((PlayerPoolModeStateView *)(state))->fragTagMode = 1;
-    ((PlayerPoolModeStateView *)(state))->ctfMode = 3;
+    ((CGameStatus *)(state))->m_FragTagMode = 1;
+    ((CGameStatus *)(state))->m_CTFMode = 3;
 }
 
 /**

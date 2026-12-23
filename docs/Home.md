@@ -56,7 +56,6 @@
       - [patrol](Include/Ai/Nav/Patrol/patrol.md): 1 type, 0 functions
   - Player
     - [playerai_entermovingsequencestate_data](Include/Ai/Player/playerai_entermovingsequencestate_data.md): 1 type, 0 functions
-    - [playerai_findtransientplayer](Include/Ai/Player/playerai_findtransientplayer.md): 1 type, 0 functions
   - Playerai
     - [playerai_playerai](Include/Ai/Playerai/playerai_playerai.md): 1 type, 0 functions
   - Weapon
@@ -120,7 +119,7 @@
   - [effect_slot_pool](Include/Common/effect_slot_pool.md): 2 types, 0 functions
   - [effectcontribution](Include/Common/effectcontribution.md): 5 types, 0 functions
   - [format](Include/Common/format.md): 2 types, 0 functions
-  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 34 types, 0 functions
+  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 33 types, 0 functions
   - [frontend_video_mode](Include/Common/frontend_video_mode.md): 4 types, 0 functions
   - [game_player_and_menu_state](Include/Common/game_player_and_menu_state.md): 4 types, 0 functions
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions
@@ -141,7 +140,7 @@
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
   - [level](Include/Common/level.md): 1 type, 0 functions
-  - [level_actor](Include/Common/level_actor.md): 1 type, 0 functions
+  - [level_actor](Include/Common/level_actor.md): 3 types, 0 functions
   - [level_goal](Include/Common/level_goal.md): 1 type, 0 functions
   - [level_input](Include/Common/level_input.md): 1 type, 0 functions
   - [level_placement](Include/Common/level_placement.md): 1 type, 0 functions
@@ -172,7 +171,7 @@
   - [model_tree_region_operations](Include/Common/model_tree_region_operations.md): 3 types, 0 functions
   - [motion_step](Include/Common/motion_step.md): 2 types, 0 functions
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
-  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 26 types, 0 functions
+  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 25 types, 0 functions
   - [music_track_volume](Include/Common/music_track_volume.md): 1 type, 0 functions
   - [name](Include/Common/name.md): 14 types, 0 functions
   - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 4 types, 0 functions
@@ -182,7 +181,7 @@
   - [numberpadscreen](Include/Common/numberpadscreen.md): 2 types, 0 functions
   - [obj](Include/Common/obj.md): 12 types, 0 functions
   - [objb](Include/Common/objb.md): 8 types, 0 functions
-  - [object_instance_transform_and_render_views](Include/Common/object_instance_transform_and_render_views.md): 17 types, 0 functions
+  - [object_instance_transform_and_render_views](Include/Common/object_instance_transform_and_render_views.md): 13 types, 0 functions
   - [os_timer_nodes](Include/Common/os_timer_nodes.md): 2 types, 0 functions
   - [osthread_s](Include/Common/osthread_s.md): 1 type, 0 functions
   - [osviscale](Include/Common/osviscale.md): 3 types, 0 functions
@@ -199,7 +198,7 @@
   - [particle_lighting](Include/Common/particle_lighting.md): 1 type, 0 functions
   - [pickup_entry_tables](Include/Common/pickup_entry_tables.md): 8 types, 0 functions
   - [player_action_and_pose_views](Include/Common/player_action_and_pose_views.md): 5 types, 0 functions
-  - [player_item_inventory](Include/Common/player_item_inventory.md): 3 types, 0 functions
+  - [player_item_inventory](Include/Common/player_item_inventory.md): 2 types, 0 functions
   - [player_join_requests](Include/Common/player_join_requests.md): 4 types, 0 functions
   - [player_message_menu](Include/Common/player_message_menu.md): 2 types, 0 functions
   - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md): 4 types, 0 functions
@@ -401,7 +400,7 @@
   - [menu_controller_selection_view](Include/Ovlgame/menu_controller_selection_view.md): 1 type, 0 functions
   - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md): 1 type, 0 functions
   - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md): 1 type, 0 functions
-  - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md): 3 types, 0 functions
+  - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md): 2 types, 0 functions
   - [player_layouts](Include/Ovlgame/player_layouts.md): 1 type, 0 functions
   - [render_buffer_resources](Include/Ovlgame/render_buffer_resources.md): 1 type, 0 functions
   - [scene_dispatchandrecyclequeuedtriggers](Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md): 6 types, 1 function
@@ -581,7 +580,7 @@
   - [rumble](Source/Engine/rumble.md): 4 types, 13 functions
   - [scene](Source/Engine/scene.md): 10 types, 15 functions
   - [sched](Source/Engine/sched.md): 0 types, 6 functions
-  - [session](Source/Engine/session.md): 9 types, 43 functions
+  - [session](Source/Engine/session.md): 8 types, 43 functions
   - [simppool](Source/Engine/simppool.md): 0 types, 2 functions
   - [tengine](Source/Engine/tengine.md): 0 types, 3 functions
   - [textload](Source/Engine/textload.md): 1 type, 28 functions
@@ -616,7 +615,7 @@
     - [cinema](Source/Engine/Cinema/cinema.md): 0 types, 36 functions
     - [sequence](Source/Engine/Cinema/sequence.md): 0 types, 6 functions
   - Instance
-    - [gobjinst](Source/Engine/Instance/gobjinst.md): 14 types, 97 functions
+    - [gobjinst](Source/Engine/Instance/gobjinst.md): 13 types, 97 functions
     - [insthdr](Source/Engine/Instance/insthdr.md): 4 types, 58 functions
     - [simpinst](Source/Engine/Instance/simpinst.md): 0 types, 15 functions
     - [statinst](Source/Engine/Instance/statinst.md): 0 types, 22 functions

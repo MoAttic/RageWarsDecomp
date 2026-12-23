@@ -10,20 +10,20 @@
  * @param index Item index within the type.
  * @return 1 when the player holds the item, otherwise 0.
  */
-static inline s32 Multi_HasItemSlot(struct PlayerItemInventoryView *player, s32 type, s32 index) {
+static inline s32 Multi_HasItemSlot(struct Player *player, s32 type, s32 index) {
     switch (type) {
     case 4350:
         if (index >= 0) {
             if (index < 3) {
-                return index < player->count64D;
+                return index < player->itemCount64D;
             }
             if (index < 6) {
-                return index - 3 < player->count64E;
+                return index - 3 < player->itemCount64E;
             }
         }
         break;
     case 4500:
-        return player->flags[index] != 0;
+        return player->itemFlags[index] != 0;
     }
     return 0;
 }
@@ -40,7 +40,7 @@ void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *it
     struct ItemDef *def = item->def;
     s32 type = def->type;
     s32 index = def->index;
-    struct PlayerItemInventoryView *player = context->player;
+    struct Player *player = context->player;
     s32 available = 0;
     switch (type) {
     case 4350:
@@ -49,15 +49,15 @@ void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *it
             if (index < 6) goto high;
             break;
         low:
-            available = index < player->count64D;
+            available = index < player->itemCount64D;
             break;
         high:
             available = index - 3;
-            available = available < player->count64E;
+            available = available < player->itemCount64E;
         }
         break;
     case 4500:
-        available = player->flags[index] != 0;
+        available = player->itemFlags[index] != 0;
         break;
     }
     if (g_multiplayerItemRenderState != 5) {
@@ -94,7 +94,7 @@ s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, st
     struct ItemDef *def = item->def;
     s32 type = def->type;
     s32 index = def->index;
-    struct PlayerItemInventoryView *player = holder->player;
+    struct Player *player = holder->player;
     s32 result = 0;
 
     switch (type) {
@@ -109,15 +109,15 @@ s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, st
             }
             break;
         first_bank:
-            result = index < player->count64D;
+            result = index < player->itemCount64D;
             break;
         second_bank:
             result = index - 3;
-            result = result < player->count64E;
+            result = result < player->itemCount64E;
         }
         break;
     case 4500:
-        result = player->flags[index] != 0;
+        result = player->itemFlags[index] != 0;
         break;
     }
     return result;

@@ -2,17 +2,6 @@
 #define OVLGAME_OVLGAME_INITIALIZEPLAYERPOOL_H
 #include "types.h"
 /**
- * Mode flags of the player pool.
- * @behavior Player pool setup reads the frag tag and capture the flag modes through this layout.
- */
-struct PlayerPoolModeStateView {
-    char pad0[0x74];
-    s32 fragTagMode;
-    char pad74[0x84 - 0x74 - sizeof(s32)];
-    s32 ctfMode;
-};
-typedef struct PlayerPoolModeStateView PlayerPoolModeStateView;
-/**
  * Player fields used to activate a spawn.
  * @behavior Spawn activation reads the part and the two effect blocks of the player through this layout.
  */

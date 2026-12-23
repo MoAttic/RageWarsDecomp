@@ -38,17 +38,17 @@ struct WidgetPointHitView {
 
 struct Widget;
 
-struct WidgetTreePositionView;
-typedef struct WidgetTreePositionView WidgetTreePositionView;
+struct WidgetTreeNode;
+typedef struct WidgetTreeNode WidgetTreeNode;
 
-struct WidgetTreePositionView;
+struct WidgetTreeNode;
 /**
  * @behavior Partial view of a widget tree node with parent, next and child links and a type code.
  */
-struct WidgetTreePositionView {
-    struct WidgetTreePositionView *parent;
-    struct WidgetTreePositionView *next;
-    struct WidgetTreePositionView *child;
+struct WidgetTreeNode {
+    struct WidgetTreeNode *parent;
+    struct WidgetTreeNode *next;
+    struct WidgetTreeNode *child;
     char padC[2];
     u16 type;
     char pad10[0x1C];

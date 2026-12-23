@@ -733,12 +733,12 @@ reaction_statistics_done:
  */
 void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Draw *context)
 {
-    PlayerControllerView *player;
+    Player *player;
     void **resource;
     s32 temporaryFlag, model;
 
     player = actor->controller;
-    if (0.0f < player->ghost) {
+    if (0.0f < player->cooldown) {
         temporaryFlag = 1;
         if (player->flags & 0x8000) temporaryFlag = 0;
         else player->flags |= 0x8000;
@@ -751,10 +751,10 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
             g_menuModelFillColor[1] = 0.0f;
             g_menuModelFillColor[2] = 150.0f;
         }
-        if (player->fixedAlpha) g_menuModelFillColor[3] = 70.0f;
+        if (player->computer) g_menuModelFillColor[3] = 70.0f;
         else g_menuModelFillColor[3] = (u8)player->camera->fadeState;
         g_menuModelFillColor[4] = 128.0f;
-        { CGameStatus *counters = &g_gameSettings.counters; if (counters->m_bFragTagOn && player->controls->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
+        { CGameStatus *counters = &g_gameSettings.counters; if (counters->m_bFragTagOn && player->record->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
         else actor->team = (u8)actor->definition->first; }
         Geometry_DrawActorModelParts(context->model, player, actor->animationMatrices, 1,
                        &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass);
@@ -762,43 +762,43 @@ void Player_DrawPlayerBodyAndWeapon(LevelActor *actor, s32 animationContext, Dra
         if (temporaryFlag) player->flags &= ~0x8000;
         if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->controls->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
+    if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
     if (player->health == 0) return;
-    if (player->kind == g_fragTagModelId) return;
+    if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
-    { s32 weaponModel = ((WeaponInfo *)g_weaponInfoByType[player->selectedWeapon])->model;
+    { s32 weaponModel = ((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->model;
     model = weaponModel - 1203;
-    if (player->selectedWeapon >= 16) model = weaponModel - 1205; }
+    if (player->selectedAction >= 16) model = weaponModel - 1205; }
         goto weapon;
     } else {
         if (g_frontendScreenStatus.settings.local) {
-            if (player->controls->fragTagEnabled && g_frontendScreenStatus.modes.tag && player->health == 0) return;
-            if (g_frontendScreenStatus.settings.local && (player->hidden || player->kind == g_playerDeathEffectModelIds[0]) &&
+            if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag && player->health == 0) return;
+            if (g_frontendScreenStatus.settings.local && (player->overkill || player->objectId == g_playerDeathEffectModelIds[0]) &&
                 player->health == 0) return;
         }
         if (player->flags & 0x20) Player_DrawTintedPlayer(actor, animationContext, context);
         else {
             { CGameStatus *counters = &g_gameSettings.counters;
-            if (counters->m_bFragTagOn && player->controls->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
+            if (counters->m_bFragTagOn && player->record->fragTagEnabled) actor->team = (u8)counters->m_nFragTagSkin;
             else actor->team = (u8)actor->definition->first; }
             Geometry_DrawActorModelParts(context->model, player, actor->animationMatrices, 1,
                            &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass);
             if (0.0f < player->opacity) {
                 Geometry_DrawTintedModelParts(context->model, player, actor->animationMatrices, 1,
-                    &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass, player->red,
-                    player->green, player->blue, (s32)player->opacity & 255);
+                    &actor->lighting[g_lightingBufferIndex], 0, actor->renderPass, player->color[0],
+                    player->color[1], player->color[2], (s32)player->opacity & 255);
             }
         }
     }
     if ((u32)(player->state - 17) < 2) return;
     if (player->state == 15) return;
-    if (player->controls->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
+    if (player->record->fragTagEnabled && g_frontendScreenStatus.modes.tag) return;
     if (player->health == 0) return;
-    if (player->kind == g_fragTagModelId) return;
+    if (player->objectId == g_fragTagModelId) return;
     if (player->flags & 0x20) return;
-    model = ((WeaponInfo *)g_weaponInfoByType[player->selectedWeapon])->model;
+    model = ((WeaponInfo *)g_weaponInfoByType[player->selectedAction])->model;
     model -= 1203;
-    if (player->selectedWeapon >= 16) model -= 2;
+    if (player->selectedAction >= 16) model -= 2;
 weapon:
     if (model >= 0) {
         resource = Gobjinst_RequestAnimatedModelVariant(actor, model);
@@ -2185,7 +2185,7 @@ void Playerai_UpdateViewModelBounds(void *game, void *view) {
                     void *actor;
 
                     actor = &((Player *)(node))->actorParts[1];
-                    if (((PlayerViewModeView *)(owner))->viewMode == 0) {
+                    if (((GameplayCamera *)(owner))->bobSuppressed == 0) {
                         if (((LevelActor *)(actor))->flags & 0x40000) {
                             void *resource;
 

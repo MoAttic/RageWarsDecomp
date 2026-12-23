@@ -721,38 +721,38 @@ void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
     f32 saved;
     void (*callback)(void *, void *, struct CollisionInfo *);
 
-    if ((((ActorModelResourceView *)(actor))->flags & 0x10000) && ((ActorModelResourceView *)(actor))->collisionResource != 0) {
-        collision = ((ActorCollisionResourceView *)(((ActorModelResourceView *)(actor))->collisionResource))->collisionInfo;
+    if ((((LevelActor *)(actor))->flags & 0x10000) && ((LevelActor *)(actor))->collisionResource != 0) {
+        collision = ((LevelActor *)(actor))->collisionResource->collisionInfo;
         if (collision == 0) {
             collision = &g_defaultActorCollisionInfo;
         }
-        saved = ((ActorCollisionDataView *)(collision))->collisionParams.value;
-        if ((u32)(((ActorModelResourceView *)(actor))->typeId - 11020) < 8) {
-            ((ActorCollisionDataView *)(collision))->collisionParams.word = 0;
+        saved = collision->collisionParams.value;
+        if ((u32)(((LevelActor *)(actor))->typeId - 11020) < 8) {
+            collision->collisionParams.word = 0;
         }
-        old_contact = ((ActorModelResourceView *)(actor))->model;
+        old_contact = ((LevelActor *)(actor))->modelIds;
         collided = Unicol_MoveActorWithCollision(actor, *destination, collision);
-        if (old_contact != ((ActorModelResourceView *)(actor))->model) {
-            ((ActorModelResourceView *)(actor))->previousModel = old_contact;
+        if (old_contact != ((LevelActor *)(actor))->modelIds) {
+            ((LevelActor *)(actor))->previousModel = old_contact;
         }
-        ((ActorCollisionDataView *)(collision))->collisionParams.value = saved;
-        if (old_contact != 0 && ((ActorModelResourceView *)(actor))->model != 0 &&
-            *old_contact != *((ActorModelResourceView *)(actor))->model &&
-            *((ActorModelResourceView *)(actor))->definition == 1) {
+        collision->collisionParams.value = saved;
+        if (old_contact != 0 && ((LevelActor *)(actor))->modelIds != 0 &&
+            *old_contact != *((LevelActor *)(actor))->modelIds &&
+            ((LevelActor *)(actor))->definition->kind == 1) {
             Link_DispatchObjectLinks((s32)old_contact, 128, actor);
-            Link_DispatchObjectLinks((s32)((ActorModelResourceView *)(actor))->model, 64, actor);
+            Link_DispatchObjectLinks((s32)((LevelActor *)(actor))->modelIds, 64, actor);
         }
-        if (collided != 0 && !(((ActorModelResourceView *)(actor))->flags & 0x300000) &&
-            *((ActorModelResourceView *)(actor))->definition == 1 && g_currentActorInstance.instance0 != 0 &&
+        if (collided != 0 && !(((LevelActor *)(actor))->flags & 0x300000) &&
+            ((LevelActor *)(actor))->definition->kind == 1 && g_currentActorInstance.instance0 != 0 &&
             *(u8 *)g_currentActorInstance.instance0 == 1) {
             Link_DispatchActorLinks(g_currentActorInstance.instance0, 32, actor);
         }
-        callback = ((struct ActorModelCallbackView *) ((char *) actor))->callback;
+        callback = ((LevelActor *)actor)->contactCallback;
         if (callback != 0) {
             callback(actor, &((LevelActor *)actor)->behaviorFlags, collision);
         }
     } else {
-        ((ActorModelResourceView *)(actor))->position0 = *destination;
+        ((LevelActor *)(actor))->position0 = *destination;
     }
 }
 
@@ -1934,9 +1934,15 @@ struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSyste
 
 
 
+/**
+ * Spawns the view effect of an actor and sizes it to the actor.
+ * @param actor Actor that gets the effect.
+ * @param lookup Lookup that names the model.
+ * @behavior A visible view effect appears on the actor with the actor's radius and height.
+ */
 static inline void Gobjinst_SpawnViewEffectForModel(LevelActor *actor, Lookup *lookup) {
     CVector3 position;
-    SpawnedEffectMotionView *effect;
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
 
@@ -1951,8 +1957,8 @@ static inline void Gobjinst_SpawnViewEffectForModel(LevelActor *actor, Lookup *l
             effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
             if (effect != 0) {
                 scale = g_actorPartsViewEffectTuning;
-                effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
             }
         }
     }
@@ -2003,8 +2009,8 @@ void Gobjinst_DrawActorModelWithViewEffects(LevelActor *actor, void *context, Lo
  * @param animationContext Shadow context.
  * @param params Draw settings with the model and draw flags.
  */
-void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, PlayerControllerView *player, s32 animationContext, Draw *params) {
-    SpawnedEffectMotionView *effect;
+void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, Player *player, s32 animationContext, Draw *params) {
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
 
@@ -2021,8 +2027,8 @@ void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, PlayerControllerV
                 effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
                 if (effect != 0) {
                     scale = g_actorBlendedViewEffectTuning;
-                    effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                    effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                    effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                    effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
                 }
             }
         }
@@ -2053,7 +2059,7 @@ static inline void spawn_blend_effect(TintedPlayerRenderActor *actor) {
  * @param params Draw settings with the model and draw flags.
  */
 void Gobjinst_DrawBlendPartsWithViewEffects(TintedPlayerRenderActor *actor, s32 drawView, s32 animationContext, Lookup *params) {
-    SpawnedEffectMotionView *effect;
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
 
@@ -2070,8 +2076,8 @@ void Gobjinst_DrawBlendPartsWithViewEffects(TintedPlayerRenderActor *actor, s32 
                 effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
                 if (effect != 0) {
                     scale = g_actorBlendedViewEffectScale;
-                    effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                    effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                    effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                    effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
                 }
             }
         }
@@ -2103,7 +2109,7 @@ static inline void spawn_gobjinst_drawteammaskedmodel(LevelActor *actor) {
  * @param params Draw settings with the model and draw flags.
  */
 void Gobjinst_DrawTeamMaskedModel(LevelActor *actor, s32 unusedShadowContext, Lookup *params) {
-    SpawnedEffectMotionView *effect;
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
     s32 resource;
@@ -2141,8 +2147,8 @@ void Gobjinst_DrawTeamMaskedModel(LevelActor *actor, s32 unusedShadowContext, Lo
             effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
             if (effect != 0) {
                 scale = g_actorModelViewEffectScale;
-                effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
             }
         }
     }
@@ -3313,7 +3319,7 @@ struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSyste
  */
 void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPointerView *lookup) {
     CVector3 position;
-    SpawnedEffectMotionView *effect;
+    Shared_Particle *effect;
     f32 scale;
     s32 *node;
 
@@ -3328,8 +3334,8 @@ void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPoin
             effect = Particle_GetLastSpawnedEffect(&g_actorParticleEffectSystem[0]);
             if (effect != 0) {
                 scale = 0.1f;
-                effect->radius = Gobjinst_GetActorRadius(actor) * scale;
-                effect->height = Gobjinst_GetActorHeight(actor) * scale;
+                effect->size.x = Gobjinst_GetActorRadius(actor) * scale;
+                effect->size.y = Gobjinst_GetActorHeight(actor) * scale;
             }
         }
     }

@@ -92,20 +92,6 @@ struct RecordOutputFieldsView {
 };
 
 /**
- * Transition fields of the game session.
- *
- * @behavior Holds the transition timer, the transition target and the transition phase.
- */
-typedef struct TimedSessionTransitionView {
-    char pad0[0x26DB0];
-    f32 transitionTimer;
-    char padAfterTransitionTimer[0x26DBC - 0x26DB4];
-    s32 transitionTarget;
-    char padAfterTransitionTarget[1];
-    s8 transitionPhase;
-} TimedSessionTransitionView;
-
-/**
  * One state-dispatch row of the session update handlers.
  *
  * @behavior Holds the update function of one session mode. The row is 0xC bytes long.
@@ -474,7 +460,7 @@ extern struct RenderBufferResources g_renderResourceRecord;
 extern void System_CreateVideoManagerEu(s32 managerPriority);
 struct GameSession; extern void SetN64_AdvanceIntroForMemorySize(struct GameSession *session);
 struct GameSession; extern void SetN64_ResumeSelectedSession(struct GameSession *session);
-struct TimedSessionTransitionView; extern void SetN64_SetupLoadingBackdrop(struct TimedSessionTransitionView *state);
+struct GameSession; extern void SetN64_SetupLoadingBackdrop(struct GameSession *state);
 struct GameSession; extern void SetN64_StartRound(struct GameSession *session);
 struct GameSession; extern void SetN64_HandleSessionTransitionInput(struct GameSession *session, s32 cancelTarget, s32 target);
 

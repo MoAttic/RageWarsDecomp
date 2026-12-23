@@ -2666,7 +2666,7 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
     if (playerActor->modelRecordIndexPointer != 0) {
         resource = Scene_GetModelRecordByIndexPointer(&g_world, playerActor->modelRecordIndexPointer);
         if (resource != 0) {
-            resource_flags = ((PlayerSequenceResourceView *)(resource))->resourceFlagBits;
+            resource_flags = ((struct Character *)(resource))->resourceFlagBits;
         }
     }
 
@@ -2716,9 +2716,9 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
 
     resource = Scene_FindActorDefinition(&g_world, -1, 3141);
     if (resource != 0) {
-        playerActor->scaleX = ((PlayerSequenceResourceView *)(resource))->scaleX;
-        playerActor->scaleY = ((PlayerSequenceResourceView *)(resource))->scaleY;
-        playerActor->scaleZ = ((PlayerSequenceResourceView *)(resource))->scaleZ;
+        playerActor->scaleX = ((struct Character *)(resource))->scaleX;
+        playerActor->scaleY = ((struct Character *)(resource))->scaleY;
+        playerActor->scaleZ = ((struct Character *)(resource))->scaleZ;
     }
 }
 
@@ -3679,7 +3679,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
  */
 void Playerai_DrawPlayersForView(void *world, void *view) {
     Shared_MenuData *object;
-    PlayerViewModeView *argument;
+    GameplayCamera *argument;
     PlayerViewListNode *cur;
 
     Geometry_BeginModelBatch();
@@ -3689,7 +3689,7 @@ void Playerai_DrawPlayersForView(void *world, void *view) {
         do {
             argument = view;
             if (cur->view != view ||
-                argument->viewMode == 1 ||
+                argument->bobSuppressed == 1 ||
                 Cinema_IsSequenceFlagTwoSet() != 0) {
                 Player_DrawPlayerModel(cur, view);
             }
@@ -3707,7 +3707,7 @@ void Playerai_DrawPlayersForView(void *world, void *view) {
  */
 void Playerai_DrawViewPlayer(void *world, void *view) {
     Shared_MenuData *object;
-    PlayerViewModeView *argument;
+    GameplayCamera *argument;
     PlayerViewRenderListNode *viewPlayer;
 
 #if defined(VERSION_US_REV1)
@@ -3719,7 +3719,7 @@ void Playerai_DrawViewPlayer(void *world, void *view) {
             do {
                 argument = view;
                 if (viewPlayer->view == view &&
-                    argument->viewMode == 0 &&
+                    argument->bobSuppressed == 0 &&
                     viewPlayer->modelKind != g_fragTagModelId) {
                     Player_DrawHeldWeapon(viewPlayer, view);
                 }
@@ -3734,7 +3734,7 @@ void Playerai_DrawViewPlayer(void *world, void *view) {
         do {
             argument = view;
             if (viewPlayer->view == view &&
-                argument->viewMode == 0 &&
+                argument->bobSuppressed == 0 &&
                 viewPlayer->modelKind != g_fragTagModelId) {
                 Player_DrawHeldWeapon(viewPlayer, view);
             }
@@ -5027,9 +5027,9 @@ void Playerai_LoadActorModel(void *actor) {
             ((Player *)actor)->definition = result;
         }
     }
-    ((LevelActor *)actor)->scale.x = ((PlayerSequenceResourceView *)result)->scaleX;
-    ((LevelActor *)actor)->scale.y = ((PlayerSequenceResourceView *)result)->scaleY;
-    ((LevelActor *)actor)->scale.z = ((PlayerSequenceResourceView *)result)->scaleZ;
+    ((LevelActor *)actor)->scale.x = ((struct Character *)result)->scaleX;
+    ((LevelActor *)actor)->scale.y = ((struct Character *)result)->scaleY;
+    ((LevelActor *)actor)->scale.z = ((struct Character *)result)->scaleZ;
 }
 
 /**

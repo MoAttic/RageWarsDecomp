@@ -344,18 +344,6 @@ Behavior:
 
 - Views a live player object record, exposing its position, source handle, resource block, yaw, actor block, controller state, resource handles and cooldown.
 
-### struct PlayerControllerView
-
-```c
-struct PlayerControllerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the player fields that controller driven updates read, including controls, camera, health, selected weapon, tint state and visibility.
-
 ### struct RulesWeaponsDrawTintedPlayer
 
 ```c

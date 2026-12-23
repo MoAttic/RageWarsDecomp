@@ -307,11 +307,11 @@ void Node_ReplaceNodeRefs(WidgetReferenceNodeView *node, void *from, void *to) {
  * @param b second widget.
  * @behavior Each widget ends up where the other was, with the parent and sibling links updated to match.
  */
-void Node_SwapWidgetTreePositions(WidgetTreePositionView *a, WidgetTreePositionView *b) {
-    WidgetTreePositionView *w;
-    WidgetTreePositionView *cursorA;
-    WidgetTreePositionView *cursorB;
-    WidgetTreePositionView saved;
+void Node_SwapWidgetTreePositions(WidgetTreeNode *a, WidgetTreeNode *b) {
+    WidgetTreeNode *w;
+    WidgetTreeNode *cursorA;
+    WidgetTreeNode *cursorB;
+    WidgetTreeNode saved;
 
     cursorA = a;
 root:

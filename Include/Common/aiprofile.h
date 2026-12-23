@@ -164,7 +164,10 @@ struct Player {
     u32 trackEventBits; /* +0x638: Menu_TriggerTrackEvent bit set; Player_ResetPlayerForRound zeroes it */
     s32 roundStateB; /* 0x63C */
     s32 roundStateC; /* 0x640 */
-    u8 eventCounters[2][6]; /* +0x644, +0x64A: round-reset counters */
+    union {
+        u8 eventCounters[2][6]; /* +0x644, +0x64A: round-reset counters */
+        struct { u8 itemFlags[9]; u8 itemCount64D; u8 itemCount64E; }; /* +0x644: multiplayer item availability flags and the two item counts */
+    };
     s16 pose; /* 0x650 */
     s16 previous; /* +0x652 */
     s16 prevState; /* +0x654 */

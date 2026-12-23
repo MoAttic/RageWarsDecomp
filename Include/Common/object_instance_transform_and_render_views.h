@@ -64,27 +64,6 @@ struct Box70 {
     s32 mask;
 };
 
-struct ActorModelResourceView;
-/**
- * @behavior Views an actor's model resources and exposes its position, current and previous model, definition, flags, collision resource and type id.
- */
-struct ActorModelResourceView {
-    char pad0[0x8];
-    CVector3 position0;
-    char pad8[0x14 - 0x8 - sizeof(CVector3)];
-    u16 * model;
-    char pad14[0x18 - 0x14 - sizeof(u16*)];
-    s32 * definition;
-    char pad18[0x100 - 0x18 - sizeof(s32*)];
-    s32 flags;
-    char pad100[0x1A0 - 0x100 - sizeof(s32)];
-    void * collisionResource;
-    char pad1A0[0x1F4 - 0x1A0 - sizeof(void*)];
-    u16 * previousModel;
-    char pad1F4[0x238 - 0x1F4 - sizeof(u16*)];
-    u16 typeId;
-};
-
 struct ActorPoseBufferState;
 /**
  * @behavior Views an actor and exposes its current and previous pose matrix buffers, two cleared words and its flags.
@@ -202,16 +181,6 @@ typedef struct BlendPartBlockView BlendPartBlockView;
 
 
 
-struct ActorModelCallbackView;
-struct CollisionInfo;
-/**
- * @behavior Views an actor and exposes the model collision callback stored at offset 644.
- */
-struct ActorModelCallbackView {
-    unsigned char padding_0[644];
-    void (*callback)(void *, void *, struct CollisionInfo *);
-};
-
 
 
 struct ActorLightingBlockView;
@@ -223,46 +192,10 @@ struct ActorLightingBlockView {
     Block24 blocks[2];
 };
 
-struct ActorCollisionDataView;
-typedef struct ActorCollisionDataView ActorCollisionDataView;
-
 extern const float g_actorGroundRotationUnitW;
 extern const float g_actorGroundRotationBlendRates[2];
 
 
-struct ActorCollisionResourceView;
-typedef struct ActorCollisionResourceView ActorCollisionResourceView;
-
-
-
-
-
-struct ActorModelCallbackView;
-typedef struct ActorModelCallbackView ActorModelCallbackView;
-
-
-struct CollisionInfo;
-struct ActorCollisionResourceView;
-/**
- * @behavior Views an actor and exposes its collision info pointer at offset 0xC.
- */
-struct ActorCollisionResourceView {
-    char pad0[0xC];
-    struct CollisionInfo * collisionInfo;
-};
-
-
-struct ActorModelResourceView;
-typedef struct ActorModelResourceView ActorModelResourceView;
-
-struct ActorCollisionDataView;
-/**
- * @behavior Views actor collision data and exposes its collision parameter value at offset 0x8.
- */
-struct ActorCollisionDataView {
-    char pad0[0x8];
-    FloatOrWord collisionParams;
-};
 
 
 
