@@ -18,12 +18,22 @@ extern float k_eventEmitterAngleConstants;
 
 
 
+/**
+ * Effect id and scale pair.
+ *
+ * @behavior Holds the id of an effect and the scale it plays at.
+ */
 struct Extra {
     s32 id;
     f32 scale;
 };
 typedef struct Extra Extra;
 
+/**
+ * Shield of an actor that scales and reflects incoming damage.
+ *
+ * @behavior The factor scales the damage the shield takes, and the effect kind selects the reflect response, 4 or 5.
+ */
 struct Shield {
     char pad0[0x66];
     char effectKind; /* 0x66: impact response variant (4 or 5) */
@@ -45,6 +55,11 @@ struct SharedPlayer;
 struct Shared_ReactionActor;
 struct Target;
 
+/**
+ * Head of an actor record that names its kind and type.
+ *
+ * @behavior Holds the actor category byte and its 16-bit object type.
+ */
 struct Target {
     u8 kind;
     char pad1[3];
@@ -67,6 +82,11 @@ struct ActorEventsComputeDamageScale;
 
 struct PlayerDamageFlagsView;
 
+/**
+ * Fields of an actor that the damage scale reads.
+ *
+ * @behavior Holds the actor position, height, flag word and its player pointer.
+ */
 struct ActorEventsComputeDamageScale {
     char pad0[8];
     CVector3 position;
@@ -154,6 +174,11 @@ extern float k_playerEventClipHeightAndAngle;
 
 struct NodeEventsStartCameraFadeAtPoint;
 
+/**
+ * Link of the camera list that the fade event walks.
+ *
+ * @behavior Holds the link to the next camera of the list.
+ */
 struct NodeEventsStartCameraFadeAtPoint {
     s32 unused;
     struct NodeEventsStartCameraFadeAtPoint *next;
@@ -172,23 +197,43 @@ typedef struct Target Target;
 
 extern void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect);
 
+/**
+ * Word of an actor record that holds its event bits.
+ *
+ * @behavior Holds the event bit word at offset 0x2E0.
+ */
 struct ActorEventBitWord {
     char pad[0x2E0];
     s32 value;
 };
 
+/**
+ * Event position as passed by the fire within height range event.
+ *
+ * @behavior Holds the x and z words and the height float of the event position.
+ */
 struct TripleEventsFireWithinHeightRange {
     s32 x;
     f32 y;
     s32 z;
 };
 
+/**
+ * Camera fields the attached effect event reads.
+ *
+ * @behavior Holds the camera position and the offset of the attached effect.
+ */
 struct CameraEventsSpawnAttachedEffect {
     char pad0[0xE4];
     CVector3 position;
     CVector3 offset;
 };
 
+/**
+ * Fields of the source object of a spawned effect.
+ *
+ * @behavior Holds the active flag, position, id and velocity of the source object.
+ */
 struct EffectSpawnSourceView {
     unsigned char active;
     char pad1[7];
@@ -198,18 +243,32 @@ struct EffectSpawnSourceView {
     CVector3 velocity;
 };
 
+/**
+ * Request to spawn an effect.
+ *
+ * @behavior Holds the spawn position, the effect kind and the effect size.
+ */
 struct Spawn {
     CVector3 position;
     s32 kind;
     f32 size;
 };
 
+/**
+ * Team byte of an effect spawn record.
+ *
+ * @behavior Holds the team of the effect at offset 1.
+ */
 struct EffectSpawnModeView {
     char pad0[0x1];
     s8 team;
 };
 
-/* Damage packet passed by value to the area-hit callbacks. */
+/**
+ * Damage packet passed by value to the area-hit callbacks.
+ *
+ * @behavior Holds the hit radius, the damage amount and a control word whose low byte is the impulse.
+ */
 typedef struct Shared_DamageParameters {
     u16 radius;
     u16 damage;
@@ -219,11 +278,21 @@ typedef struct Shared_DamageParameters {
     };
 } Shared_DamageParameters;
 
+/**
+ * Entry of the event callback table.
+ *
+ * @behavior Holds the handler that Events_DispatchCallback calls for an event kind.
+ */
 struct EventCallbackEntry {
     EventsDispatchCallbackCallback callback;
     s32 unused;
 };
 
+/**
+ * Target fields the clip event reads.
+ *
+ * @behavior Holds the target type, the pointer to its kind and the stored value.
+ */
 struct ClipEventTargetView {
     u8 type;
     u8 pad1[0x17];
@@ -236,11 +305,21 @@ extern void Events_DispatchCallback(void *actor, void *source, s32 event, CVecto
 
 extern void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams);
 
+/**
+ * Actor fields the rider impact effect reads.
+ *
+ * @behavior Holds the player pointer at offset 0x1D8.
+ */
 struct ActorEventsSpawnRiderImpactEffect {
     char pad0[0x1D8];
     struct SharedPlayer *player;
 };
 
+/**
+ * Carrier slot that holds an object together with its shield.
+ *
+ * @behavior Holds the owning actor, the slot index and the shield the carrier uses.
+ */
 struct Carrier {
     struct ActorEventsComputeDamageScale *owner;
     char pad4[0x10];
@@ -248,6 +327,11 @@ struct Carrier {
     Shield shield;
 };
 
+/**
+ * Four signed 16-bit values.
+ *
+ * @behavior Holds the x, y, z and w of an event value.
+ */
 struct Vec4s {
     s16 x;
     s16 y;
@@ -255,6 +339,11 @@ struct Vec4s {
     s16 w;
 };
 
+/**
+ * Event value that starts a camera fade.
+ *
+ * @behavior Holds the fade step, the fade red and the fade blue with four more bytes of fade settings.
+ */
 struct s_CEventValueFormat7a {
     u8 a;
     u8 b;

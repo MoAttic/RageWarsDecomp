@@ -10,7 +10,11 @@ extern int g_controllerPakState[];
 #include "Common/sharedplayer.h"
 #include "Engine/rumble.h"
 
-/* Per-button tap, age, repeat and hold counters consumed by the input update. */
+/**
+ * Counters of one controller button.
+ *
+ * @behavior Holds the tap, age, repeat and hold counters that the input update consumes.
+ */
 typedef struct ControllerButtonHistory {
     s8 taps;
     s8 age;
@@ -18,6 +22,11 @@ typedef struct ControllerButtonHistory {
     s8 held;
 } ControllerButtonHistory;
 
+/**
+ * State of one controller.
+ *
+ * @behavior Holds the connection flag and port, the button masks and per-button histories of the input update, the stick values, the controller pak state and effect pool, and the reset flag.
+ */
 struct ControllerProfile {
     s32 connected; /* 0x00 */
     s8 port; /* 0x04 */
@@ -52,13 +61,22 @@ typedef struct ControllerProfile ControllerProfile;
 
 
 struct ContPad;
+/**
+ * List of actors captured for a snapshot.
+ *
+ * @behavior Holds the pointer to the first actor record and the number of actors.
+ */
 struct ActorList {
     s32 pad0;
     struct SnapshotActorView *actors;
     s32 count;
 };
 
-/* Type 1 curves choose a new random value each period. */
+/**
+ * Curve that picks a random value.
+ *
+ * @behavior Holds the curve type, its period and the minimum and maximum of the value. A type 1 curve chooses a new random value each period.
+ */
 typedef struct RandomCurve {
     s32 type;
     f32 period;
@@ -70,6 +88,11 @@ struct ControllerProfile;
 
 void Control_UpdateControllerInput(struct ControllerProfile *state, s8 x, s8 y, u32 buttons);
 
+/**
+ * Marker widget of a menu.
+ *
+ * @behavior Holds the marker alpha and its x position.
+ */
 typedef struct MenuMarker {
     char pad[0x10];
     u8 alpha;
@@ -77,6 +100,11 @@ typedef struct MenuMarker {
     s16 x;
 } MenuMarker;
 struct ScreenScenarioSetupSelectPreviousCatalogueCategory;
+/**
+ * Scenario setup screen as the previous catalogue category step sees it.
+ *
+ * @behavior Holds the screen view, the current category and selection, and the item and marker widgets of the catalogue.
+ */
 struct ScreenScenarioSetupSelectPreviousCatalogueCategory {
     char pad0[0x308];
     char view[0x434 - 0x308];
@@ -97,6 +125,11 @@ struct Label;
 
 
 struct G;
+/**
+ * Scenario setup screen words that the flicker widget code reads.
+ *
+ * @behavior Holds the reserved words around offsets 0x3DC and 0x3EC and the flicker widget pointer at the end of the screen record.
+ */
 struct G {
     char pad0[0x3DC];
     s32 reservedWord3DC;
@@ -112,6 +145,11 @@ struct G {
 
 struct ResourceSmpFlickerCreateFlickerWidget;
 struct VersusResultsScreen;
+/**
+ * Versus results screen.
+ *
+ * @behavior Holds the four player panels, the tie area, the screen state, the winner slot and winner, the banner and its shadow, and the frame and blink counters of the banner.
+ */
 struct VersusResultsScreen {
     char pad0[0x8];
     char panels[4][0xC0];
@@ -133,6 +171,11 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct MenuMarker;
 struct ScreenScenarioSetupSelectPreviousCatalogueItem;
+/**
+ * Scenario setup screen as the previous catalogue item step sees it.
+ *
+ * @behavior Holds the screen view, the current category and selection, and the item, left, right and marker widgets of the catalogue.
+ */
 struct ScreenScenarioSetupSelectPreviousCatalogueItem {
     char pad0[0x308];
     char view[0x434 - 0x308];
@@ -149,6 +192,11 @@ struct ScreenScenarioSetupSelectPreviousCatalogueItem {
 };
 
 struct Cup;
+/**
+ * Progress through a cup.
+ *
+ * @behavior Holds the cup index, the number of stages and which of the four stages were played.
+ */
 struct Cup {
     s32 index;
     s32 stages;
@@ -169,6 +217,11 @@ struct ResourceSmpFlickerCreateFlickerWidget;
 
 struct Label;
 struct ScreenScenarioSetupRefreshSelectedArenaLabel;
+/**
+ * Scenario setup screen as the arena label refresh sees it.
+ *
+ * @behavior Holds the window, the arena label and its text, the current category and selection, and the item and companion widgets of the selected arena.
+ */
 struct ScreenScenarioSetupRefreshSelectedArenaLabel {
     void *window;
     char pad4[0x3EC - 0x4];
@@ -186,6 +239,11 @@ struct ScreenScenarioSetupRefreshSelectedArenaLabel {
 extern void ScenarioSetup_ResetSelectionIndicators(void);
 
 struct MenuRenderFill;
+/**
+ * Fill state of a menu element.
+ *
+ * @behavior Holds the fill mode and the four color floats the element draws with.
+ */
 struct MenuRenderFill {
     s32 mode;
     f32 color[4];
