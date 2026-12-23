@@ -11,6 +11,11 @@ struct ControllerProfile;
 
 /* One entry of the controller button remap table g_controllerButtonRemap: a controller
    button mask and the input bit it sets. A zero source ends the table. */
+/**
+ * One entry of the controller button remap table.
+ *
+ * @behavior Holds a controller button mask and the input bit it sets. A zero source ends the table.
+ */
 typedef struct ButtonRemap {
     s32 source;
     s32 mapped;
@@ -18,6 +23,12 @@ typedef struct ButtonRemap {
 
 /* The per-player input block at Player+0x688 that ContPad_BuildControllerState
    fills from the player's controller once per frame. */
+/**
+ * Per player input block filled from the player's controller each frame.
+ *
+ * @behavior Holds the raw turn, pitch, strafe and forward axes with their shaped values, the controller
+ *    profile, the button masks, a two entry history and the button state.
+ */
 struct ControllerInput {
     f32 turn; /* stick X */
     f32 pitch;

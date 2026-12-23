@@ -161,6 +161,13 @@
 
 /* SETN64.CPP */
 
+/**
+ * Returns the total size of a pack.
+ *
+ * @behavior Reads the pack base and size through SetN64_GetPackBaseAndSize and returns the size.
+ * @param bitSet Pack directory.
+ * @return The pack size in bytes.
+ */
 s32 SetN64_GetPackSize(s32 *bitSet) {
     s32 *packBase;
     s32 packSize;
@@ -168,12 +175,29 @@ s32 SetN64_GetPackSize(s32 *bitSet) {
     return packSize;
 }
 
-/** Return the byte address named by an indexed word offset from the base. */
+/**
+ * Return the byte address named by an indexed word offset from the base.
+ *
+ * @behavior Reads the offset in the directory entry at the index and adds it to the pack address.
+ * @param table Pack directory.
+ * @param index Section index.
+ * @return Address of the section.
+ */
 void *SetN64_GetPackSection(void *table, s32 index) {
     s32 *entry = (s32 *)table + index;
     return (char *)table + entry[1];
 }
 
+/**
+ * Returns a section of a pack and its size.
+ *
+ * @behavior Computes the size as the next entry offset minus the entry offset and returns the pack address plus
+ *    the entry offset.
+ * @param packAddress Pack address.
+ * @param sectionIndex Section index.
+ * @param sectionSizeOut Receives the section size.
+ * @return Address of the section.
+ */
 s32 SetN64_GetSizedPackSection(s32 packAddress, s32 sectionIndex, s32 *sectionSizeOut) {
 
     s32 *next = (s32 *)(packAddress + ((sectionIndex + 1) * 4));
@@ -182,6 +206,14 @@ s32 SetN64_GetSizedPackSection(s32 packAddress, s32 sectionIndex, s32 *sectionSi
     return packAddress + entry[1];
 }
 
+/**
+ * Returns the size of a pack section.
+ *
+ * @behavior Returns the next entry offset minus the entry offset of the section.
+ * @param table Pack directory.
+ * @param index Section index.
+ * @return The section size in bytes.
+ */
 s32 SetN64_GetPackSectionSize(s32 *table, s32 index) {
     s32 nextIndex = index + 1;
     s32 *next = &table[nextIndex];
@@ -192,12 +224,31 @@ s32 SetN64_GetPackSectionSize(s32 *table, s32 index) {
     return size;
 }
 
-/** Add an indexed word from the first argument to the second argument. */
+/**
+ * Add an indexed word from the first argument to the second argument.
+ *
+ * @behavior Adds the offset stored in the entry at the level to the bank offset.
+ * @param directory Directory.
+ * @param bankOffset Base offset.
+ * @param level Entry index.
+ * @return The resolved offset.
+ */
 int SetN64_GetDirectoryEntry(int *directory, int bankOffset, int level) {
     directory += level;
     return bankOffset + directory[1];
 }
 
+/**
+ * Locates a section of a pack in a bank and returns its size.
+ *
+ * @behavior Computes the size from the neighbouring entry offsets and returns the bank offset plus the entry
+ *    offset.
+ * @param directory Pack directory.
+ * @param bankOffset Base offset.
+ * @param sectionIndex Section index.
+ * @param sectionSizeOut Receives the section size.
+ * @return Offset of the section.
+ */
 s32 SetN64_LocatePackSection(void *directory, s32 bankOffset, s32 sectionIndex, s32 *sectionSizeOut) {
 
     s32 *next = (s32 *)(directory + ((sectionIndex + 1) * 4));
@@ -206,6 +257,15 @@ s32 SetN64_LocatePackSection(void *directory, s32 bankOffset, s32 sectionIndex, 
     return bankOffset + entry[1];
 }
 
+/**
+ * Returns the offset and size of a pack section.
+ *
+ * @behavior Computes the size from the neighbouring entry offsets and returns the entry offset.
+ * @param directoryAddress Directory address.
+ * @param sectionIndex Section index.
+ * @param sectionSizeOut Receives the section size.
+ * @return Offset of the section.
+ */
 s32 SetN64_GetPackSectionOffsetAndSize(s32 directoryAddress, s32 sectionIndex, s32 *sectionSizeOut) {
 
     s32 *next = (s32 *)(directoryAddress + ((sectionIndex + 1) * 4));
@@ -214,6 +274,14 @@ s32 SetN64_GetPackSectionOffsetAndSize(s32 directoryAddress, s32 sectionIndex, s
     return entry[1];
 }
 
+/**
+ * Returns the base and total size of a pack.
+ *
+ * @behavior Stores the directory address as the base and the offset of the last entry as the size.
+ * @param directory Pack directory.
+ * @param packBaseOut Receives the base address.
+ * @param packSizeOut Receives the size.
+ */
 void SetN64_GetPackBaseAndSize(int *directory, int **packBaseOut, int *packSizeOut) {
     int *p;
     *packBaseOut = directory;
@@ -221,15 +289,38 @@ void SetN64_GetPackBaseAndSize(int *directory, int **packBaseOut, int *packSizeO
     *packSizeOut = p[1];
 }
 
+/**
+ * Returns the byte size of a record block.
+ *
+ * @behavior Returns the record size times the record count plus the 8 byte header.
+ * @param recordHeader Block header with the count and size.
+ * @return The block size.
+ */
 int SetN64_GetRecordBlockSize(int *recordHeader) {
     return recordHeader[0] * recordHeader[1] + 8;
 }
 
+/**
+ * Returns the storage span of a chunk.
+ *
+ * @behavior Stores the chunk address and the entry size times the count plus 8.
+ * @param chunk Chunk header.
+ * @param storageOut Receives the chunk address.
+ * @param sizeOut Receives the byte size.
+ */
 void SetN64_GetChunkStorage(struct ActorAnimationEventTable *chunk, void **storageOut, s32 *sizeOut) {
     *storageOut = chunk;
     *sizeOut = (((chunk)->entrySize) * ((chunk)->entryCount)) + 8;
 }
 
+/**
+ * Returns the payload of a chunk and its size.
+ *
+ * @behavior Stores the first word times the second word as the size and returns the data after the header.
+ * @param chunk Chunk header.
+ * @param sizeOut Receives the payload size.
+ * @return Address of the payload.
+ */
 void *SetN64_GetChunkPayload(int *chunk, int *sizeOut) {
     *sizeOut = chunk[0] * chunk[1];
     return &((ResidentDataChunk *)(chunk))->data[0];
@@ -237,6 +328,15 @@ void *SetN64_GetChunkPayload(int *chunk, int *sizeOut) {
 
 /* Transposes the byte matrix after its eight-byte dimensions header and optionally copies the result back. */
 
+/**
+ * Transposes a block of fixed size records.
+ *
+ * @behavior Copies the 8 byte header to the destination, then writes the bytes of each column of the source
+ *    rows as the rows of the destination. With copyBack set it copies the result over the source.
+ * @param sourceBlock Source block.
+ * @param destinationBlock Destination block.
+ * @param copyBack Nonzero to copy the result back into the source.
+ */
 void SetN64_TransposeRecords(void *sourceBlock, void *destinationBlock, s32 copyBack)
 {
   struct IntPair *intPair = (struct IntPair *) sourceBlock;
@@ -293,6 +393,23 @@ struct EffectSlot; void SetN64_RecycleEffectNode(void *container, struct EffectS
 
 
 
+/**
+ * Spawns a short lived model effect in a pool.
+ *
+ * @behavior Returns without an effect when screen images are off or the model id is unknown. It recycles the
+ *    oldest effect when none is free, moves a free slot to the front of the active list and resets its motion.
+ *    The slot gets the model, the position raised by 10.24, the owner, the lifetime and a 81.92 bounding box.
+ *    It counts the reference counter, takes the definition from the local flag, samples the world lighting at
+ *    the center and returns the slot.
+ * @param container Effect pool.
+ * @param referenceCounter Optional counter that tracks live effects.
+ * @param modelId Model id of the effect.
+ * @param rotation Rotation of the effect.
+ * @param position Position of the effect.
+ * @param effectOwner Owner of the effect.
+ * @param initialLifetime Lifetime in seconds.
+ * @return The effect slot, or null.
+ */
 void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelId, CVector3 rotation, CVector3 position, s32 effectOwner, f32 initialLifetime)
 {
   CVector3 center;
@@ -376,6 +493,13 @@ void *SetN64_SpawnModelEffect(char *container, s32 *referenceCounter, s32 modelI
 
 
 /* Updates a world's active actors: counts each actor's lifetime down by the frame time and expires it when the lifetime runs out or when its bounds leave the world box g_cameraVolumeBounds (unless it is flagged 0x200); an expired active actor loses its active bit, decrements its owner's counter and moves from the active list to the free list, and every other actor is updated through SetN64_UpdateEffectMotionAndBounds. */
+/**
+ * Updates every active effect of a pool.
+ *
+ * @behavior Walks the active list, lowers each effect's lifetime by the frame time and recycles it when it
+ *    ends. Other effects update their motion and bounds.
+ * @param world Effect pool.
+ */
 void SetN64_UpdateEffectPool(EffectSlotPool *world) {
     EffectSlot *actor;
     EffectSlot *next;
@@ -432,6 +556,12 @@ void SetN64_UpdateEffectPool(EffectSlotPool *world) {
     } while (next != 0);
 }
 
+/**
+ * Initializes an effect slot.
+ *
+ * @behavior Points the slot at the default effect definition and sets its active value to 3 and its state to 0.
+ * @param effectSlot Slot to initialize.
+ */
 void SetN64_InitializeEffectSlot(struct EffectSlot *effectSlot) {
     effectSlot->definition = &g_defaultEffectDefinition;
     effectSlot->active = 3;
@@ -442,6 +572,14 @@ void SetN64_InitializeEffectSlot(struct EffectSlot *effectSlot) {
 
 
 
+/**
+ * Moves an effect for the frame and updates its bounds.
+ *
+ * @behavior Picks the collision context by the definition's gate flag, counts down the motion hold time and
+ *    moves the effect with collision when it is not held. It then rebuilds the bounding box from the position
+ *    and the radius.
+ * @param effect Effect to update.
+ */
 void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect)
 {
   void *collisionContext;
@@ -490,7 +628,13 @@ struct ObjB; extern void Simple_DrawCachedModel(struct ObjB *obj);
 
 
 
-/** Unlink an active node and return it to the global free list. */
+/**
+ * Unlink an active node and return it to the global free list.
+ *
+ * @behavior For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from
+ *    the active list and pushes it on the free list.
+ * @param node Effect to recycle.
+ */
 void SetN64_RecycleGlobalEffectNode(EffectSlot *node) {
     EffectSlot *oldHead;
 
@@ -518,6 +662,14 @@ void SetN64_RecycleGlobalEffectNode(EffectSlot *node) {
     }
 }
 
+/**
+ * Draws the visible effects of a pool.
+ *
+ * @behavior Begins a model batch, draws each active effect inside the view bounds as a cached model and flushes
+ *    the batch.
+ * @param effectPool Effect pool.
+ * @param view Camera used.
+ */
 void SetN64_DrawVisibleEffects(char *effectPool, char *view) {
     EffectSlotPool *world = (void *)effectPool;
     GameplayCamera *camera = (void *)view;
@@ -556,6 +708,14 @@ void SetN64_DrawVisibleEffects(char *effectPool, char *view) {
     Geometry_FlushModelBatch();
 }
 
+/**
+ * Collects the visible effects into the world's lists.
+ *
+ * @behavior Clears each effect's cached resource and adds the ones that pass the bounds and flag checks to the
+ *    interactive list, up to 512.
+ * @param effectPool Effect pool.
+ * @param results World that receives the lists.
+ */
 void SetN64_CollectVisibleEffectNodes(EffectSlotPool *effectPool, Shared_World *results) {
     f32 *bounds;
     s32 count;
@@ -598,6 +758,14 @@ void SetN64_CollectVisibleEffectNodes(EffectSlotPool *effectPool, Shared_World *
     }
 }
 
+/**
+ * Takes an actor from an effect pool.
+ *
+ * @behavior Recycles the oldest actor when none is free, moves the first free slot to the front of the active
+ *    list, sets its in-use flag, resets its motion and zeroes its lifetime.
+ * @param container Effect pool.
+ * @return The actor.
+ */
 void *SetN64_AllocateActorFromPool(EffectSlotPool *container)
 {
   void *actor;
@@ -634,7 +802,14 @@ void *SetN64_AllocateActorFromPool(EffectSlotPool *container)
 
 /* SETN64_RECYCLEEFFECTNODE.CPP */
 
-/** Unlink an active node and return it to the container's free list. */
+/**
+ * Unlink an active node and return it to the container's free list.
+ *
+ * @behavior For an effect still in use it clears the in-use flag, lowers its reference counter, unlinks it from
+ *    the pool's active list and pushes it on the free list.
+ * @param container Effect pool.
+ * @param actor Effect to recycle.
+ */
 void SetN64_RecycleEffectNode(void *container, EffectSlot *actor) {
     struct EffectSlot *freeNode;
 
@@ -664,26 +839,58 @@ void SetN64_RecycleEffectNode(void *container, EffectSlot *actor) {
 
 /* SETN64_ONWORLDVIEWDRAW.CPP */
 
-/** Perform the no-op callback. */
+/**
+ * Perform the no-op callback.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_OnWorldViewDraw(void) {
 }
 
 /* SETN64_SETFRAMEDIRECTION.CPP */
 
+/**
+ * Clears the direction of a frame.
+ *
+ * @behavior Sets the x and y of the frame direction to 0.
+ * @param frame Frame to clear.
+ */
 void SetN64_ClearFrameDirection(Frame *frame) {
     frame->direction.x = 0.0f;
     frame->direction.y = 0.0f;
 }
 
+/**
+ * Hook called when a frame completes.
+ *
+ * @behavior Does nothing.
+ * @param schedule Scheduler task.
+ */
 void SetN64_OnFrameComplete(void *schedule) {}
 
 
+/**
+ * Sets and normalizes the direction of a frame.
+ *
+ * @behavior Copies the vector into the frame and normalizes it.
+ * @param frame Frame to update.
+ * @param directionStorage Direction vector.
+ */
 void SetN64_SetFrameDirection(Frame *frame, CVector3 *directionStorage) {
     frame->direction = *directionStorage;
     Graphu64_NormalizeVec3(&frame->direction.x);
 }
 
-/** Copy four scalar fields from the source into output pointers. */
+/**
+ * Copy four scalar fields from the source into output pointers.
+ *
+ * @behavior Copies the output word and the second, third and fourth scalars to the outputs.
+ * @param source Record to read.
+ * @param word Receives the output word.
+ * @param third Receives the third scalar.
+ * @param fourth Receives the fourth scalar.
+ * @param second Receives the second scalar.
+ */
 void SetN64_GetRecordOutputs(RecordOutputFieldsView *source, int *word, float *third, float *fourth, float *second) {
     *word = source->outputWord;
     *second = source->secondScalar;
@@ -692,21 +899,37 @@ void SetN64_GetRecordOutputs(RecordOutputFieldsView *source, int *word, float *t
 }
 
 #if defined(VERSION_US)
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyFrameDirectionHookUs(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyFrameDirectionHookSecondUs(void) {
 }
 #endif
 
 #if defined(VERSION_EU)
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyFrameDirectionHookEu(void) {
 }
 
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptyFrameDirectionHookSecondEu(void) {
 }
 #endif
@@ -714,18 +937,38 @@ void SetN64_EmptyFrameDirectionHookSecondEu(void) {
 /* SETN64_EMPTYSESSIONHOOKDEA.CPP */
 
 #if defined(VERSION_US_REV1)
+/**
+ * First empty session hook of the US rev 1 build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookRev1A(void) {
 }
 
+/**
+ * Second empty session hook of the US rev 1 build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookRev1B(void) {
 }
 
+/**
+ * Third empty session hook of the US rev 1 build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookRev1C(void) {
 }
 
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * First empty session hook of the DE build.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookDeA(void) {
 
 }
@@ -735,7 +978,11 @@ void SetN64_EmptySessionHookDeA(void) {
 #endif
 
 #if defined(VERSION_DE)
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Does nothing.
+ */
 void SetN64_EmptySessionHookDeB(void) {
 }
 #endif
@@ -748,6 +995,14 @@ void SetN64_EmptySessionHookDeB(void) {
  * draws the backdrop through SetN64_DrawTextLines with half the video height. */
 
 
+/**
+ * Draws the loading backdrop.
+ *
+ * @behavior Turns off the fog and the model fill and looks up the backdrop model 3600. When it exists it sets
+ *    up the viewport, builds a view matrix turned by the transition timer, draws the model and draws the
+ *    backdrop text lines.
+ * @param state Session transition state.
+ */
 void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
     s32 handle, h2;
     u8 matrix[64];
@@ -778,6 +1033,13 @@ void SetN64_SetupLoadingBackdrop(TimedSessionTransitionView *state) {
 
 /* Clears the screen: clears the depth buffer over the whole screen through SetN64_ClearDepthRect, emits a full-screen scissor, the frame's colour image, fill cycle, combiner, no-op render mode, fill colour 0x10001 and a full-screen fill rectangle, then, when image 0x386 has a size, draws it stretched across the screen through OnScreen_DrawSpriteResource after Onscrn_SetupSpriteMode_Setn64Drawfullscreenbackdrop(255). Written with libultra-style display-list macros and the screen size read from g_hudReferenceViewportWidth and g_hudReferenceViewportHeight. */
 
+/**
+ * Draws the full screen backdrop image.
+ *
+ * @behavior Clears the depth rectangle, fills the frame with black and draws the sprite resource 902 scaled to
+ *    the screen when it has a size.
+ * @param session Game session.
+ */
 void SetN64_DrawFullscreenBackdrop(void *session) {
     Frame *frame = g_gameSession.ring.current;
     s32 width;
@@ -803,6 +1065,13 @@ void SetN64_DrawFullscreenBackdrop(void *session) {
 
 /* Draws the scrolling text lines from the current line index, fading each in with alpha sixteen times its distance below the top edge (capped at 255) and spacing lines ten 222ths of the screen height apart until past the bottom; the top edge is a zero-valued local, which keeps 0.0f in one saved register as the cartridge does. */
 /* Both credits modes forward the unused session word. Rendering uses global credits and viewport state. */
+/**
+ * Draws the visible lines of the credits.
+ *
+ * @behavior Sets up the text drawing, then draws each credit line from the current line down the screen from
+ *    the scroll position with a fade alpha, until the lines pass the bottom of the viewport.
+ * @param session Game session.
+ */
 void SetN64_DrawCreditsLines(s32 session) {
     s32 line;
     f32 y;
@@ -856,6 +1125,15 @@ void SetN64_DrawCreditsLines(s32 session) {
 
 
 
+/**
+ * Scrolls the credits by one frame.
+ *
+ * @behavior While the skip request is set it counts down the line timer and then leaves the credits, to the
+ *    selected spawn or the front end, and records that the credits were seen. Otherwise it moves the scroll up
+ *    by a step by the viewport height, advances to the next line when the scroll passes the boundary and
+ *    requests the skip at the last line.
+ * @param session Game session.
+ */
 void CCredits_UpdateScroll(void *session) {
     f32 remainingTime;
     f32 scrollBoundary;
@@ -901,6 +1179,15 @@ block_6:
 
 /* SETN64.CPP */
 
+/**
+ * Initializes the frame ring and the scheduler.
+ *
+ * @behavior Creates the scheduler message queue, starts the scheduler thread and registers the game as its
+ *    client. It starts the session fade in, resets the display list cursor and the sky matrix, resets the
+ *    options on a cold boot, initializes each frame of the ring and the display state, and initializes the
+ *    sound context.
+ * @param state Render state of the session.
+ */
 void SetN64_InitFrameRing(RenderState *state) {
     u32 i, count, previous, next;
     CGameStatus *counters;
@@ -960,8 +1247,14 @@ static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
 /**
- * Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and
- * player state, then serves the scheduler's messages forever.
+ * Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and player
+ * state, then serves the scheduler's messages forever.
+ *
+ * @behavior Starts the audio heap and the video manager and halts on an unsupported TV type. It allocates the
+ *    render buffers, sets the refresh rate by the TV type, resets the scheduler counters, builds the frame
+ *    ring, resets the player and actor pools and loads the scene resources and the front end. It then loops
+ *    forever on scheduler messages, running the game mode update, the frame timing and the display work of each
+ *    frame.
  * @param session The game session the main loop drives.
  */
 void SetN64_RunGameLoop(GameSession *session) {

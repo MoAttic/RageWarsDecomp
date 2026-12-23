@@ -8,6 +8,14 @@
 
 /* CCOLLISION_TRACEACTORMOTION.CPP */
 
+/**
+ * Applies gravity and air drag to a moving object for one frame.
+ *
+ * @behavior Does nothing unless the orientation is active and the frame time is not zero. It limits the drag by
+ *    the frame time, builds the acceleration from the gravity and drag, moves the end position by the half step
+ *    motion and adds the acceleration to the velocity.
+ * @param motion Moving object.
+ */
 void CCollision_IntegrateGravityAndDrag(ActorMotion *motion) {
     CVector3 acceleration;
     f32 limit;
@@ -51,6 +59,15 @@ void CCollision_IntegrateGravityAndDrag(ActorMotion *motion) {
     }
 }
 
+/**
+ * Traces an actor's motion through the collision world.
+ *
+ * @behavior Resets the contact state and computes the velocity and its length from the start and end points. By
+ *    the surface flags it traces the world collision elements, the ceiling triangle and the other collision
+ *    shapes and records the nearest hit. Returns whether a collision was found.
+ * @param object Moving object.
+ * @return Nonzero when a collision was found.
+ */
 s32 CCollision_TraceActorMotion(ActorMotion *object) {
     u32 *flags = &object->surface->dwFlags;
     f32 magnitude;
@@ -140,6 +157,15 @@ s32 CCollision_TraceActorMotion(ActorMotion *object) {
 /* CCOLLISION_INTERSECTSEGMENTBOX.CPP */
 
 /* Resolve contact response, updating translation and rotation along the contact normal. */
+/**
+ * Applies the response of a collision to a moving object.
+ *
+ * @behavior Does nothing without a collision. Otherwise it normalizes the contact normal, moves the position to
+ *    the end point, backs off the surface by a small step and resolves the response by the surface settings,
+ *    which slide, bounce or stop the object with the surface friction and bounce energy.
+ * @param actorStorage Moving object.
+ * @return Nonzero when the motion ended.
+ */
 s32 CCollision_ApplyMotionResponse(void *actorStorage) {
     ActorMotion *a = actorStorage;
     CVector3 remaining;
@@ -302,6 +328,16 @@ s32 CCollision_ApplyMotionResponse(void *actorStorage) {
  * approaches, and the first such hit nearer than the ray's current nearest hit whose point lies within the
  * face's other two extents is written out. Returns whether the box was hit. */
 
+/**
+ * Intersects a ray segment with a box.
+ *
+ * @behavior Returns 1 with a distance of 0 when the start is inside the box. Otherwise it finds the entry
+ *    parameter on each axis and returns the first one that lies on the box.
+ * @param ray Ray with start and end.
+ * @param box Box to test.
+ * @param out Receives the hit parameter.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
     CVector3 hit;
     CVector3 *start;
@@ -369,6 +405,16 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
  * the other axis's extent (using the ray's direction/0x64); the accepted parameter is stored and 1
  * is returned, 0 when the segment misses. */
 
+/**
+ * Intersects a ray segment with a rectangle in the horizontal plane.
+ *
+ * @behavior Returns 1 with a parameter of 0 when the start is inside the rectangle. Otherwise it finds the
+ *    parameter at the rectangle edges and returns the hit that lies on the rectangle.
+ * @param ray Ray with start and end.
+ * @param rect Rectangle given as x min, z min, x max and z max.
+ * @param t Receives the hit parameter.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t) {
     CVector3 *start;
     CVector3 *end;
@@ -449,6 +495,18 @@ static inline s32 accepts(CapsuleSweep *ray, Polygon *poly) {
     return 1;
 }
 
+/**
+ * Tests a swept ray against a polygon moved by an offset.
+ *
+ * @behavior Shifts the ray by the offset and the polygon normal scaled by the radius, tests the segment against
+ *    the polygon and stores the hit point. With keep set it records the polygon as the nearest hit.
+ * @param ray Sweep with start, end and nearest hit.
+ * @param offset Optional offset.
+ * @param radius Radius of the sweep.
+ * @param poly Polygon to test.
+ * @param keep Nonzero to record the hit.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_TestOffsetPolygon(CapsuleSweep *ray, CVector3 *offset, f32 radius, Polygon *poly, s32 keep) {
     CVector3 start;
     CVector3 end;
@@ -509,6 +567,21 @@ static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinde
     return 1;
 }
 
+/**
+ * Tests a ray against a vertical cylinder.
+ *
+ * @behavior Returns 0 when the cylinder is behind the ray. It finds where the ray passes the axis within the
+ *    radius and between the top and bottom, optionally clipped, and records the hit polygon with a horizontal
+ *    normal when it is the nearest.
+ * @param ray Ray to test.
+ * @param center Cylinder center.
+ * @param radius Cylinder radius.
+ * @param top Top height.
+ * @param bottom Bottom height.
+ * @param clip Nonzero to clip the hit.
+ * @param poly Polygon that receives the hit.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *center, f32 radius, f32 top, f32 bottom, s32 clip, PolygonCCollisionTestRayCylinder *poly, s32 keep) {
     CVector3 delta;
     CVector3 dir;
@@ -556,6 +629,13 @@ s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *cent
     return 0;
 }
 
+/**
+ * Stores a contact input into the current actor's result.
+ *
+ * @behavior Copies the contact details selected by the contact type into the current actor's result fields,
+ *    then stores the contact vectors, the type and the contact value.
+ * @param contactInput Contact input.
+ */
 void CCollision_StoreContactResult(Input *contactInput) {
     {
         s32 type = contactInput->type;
@@ -630,6 +710,17 @@ void CCollision_StoreContactResult(Input *contactInput) {
 /* Fills a sweep range: its count, low and high bounds and extra value, plus a limit that is the larger
    bound plus the pooled margin g_collisionCylinderRangeMargin. */
 
+/**
+ * Sets a sweep range.
+ *
+ * @behavior Stores the count, low, high and extra values and a limit of the larger of low and high plus a
+ *    margin.
+ * @param range Range to fill.
+ * @param low Low value.
+ * @param count Count.
+ * @param high High value.
+ * @param extra Extra value.
+ */
 void CCollision_SetSweepRange(struct Range *range, f32 low, s32 count, f32 high, f32 extra) {
     f32 larger;
 
@@ -644,6 +735,13 @@ void CCollision_SetSweepRange(struct Range *range, f32 low, s32 count, f32 high,
     range->limit = larger + g_collisionCylinderRangeMargin;
 }
 
+/**
+ * Sets all sweep extents of a moving object to one value.
+ *
+ * @behavior Sets the bottom to 0 and the first and last extents, radius and height to the extent.
+ * @param actorMotion Moving object.
+ * @param extent Extent value.
+ */
 void CCollision_SetUniformSweepExtent(void *actorMotion, float extent) {
     ActorMotion *motion = actorMotion;
     motion->bottom = 0.0f;
@@ -700,6 +798,14 @@ static inline s32 accepts_ccollision_testsegmentpolygon(CapsuleSweep *ray, Polyg
 
 struct Query;
 
+/**
+ * Projects a segment onto a surface.
+ *
+ * @behavior Samples the surface height at both ends of the segment and computes the rise between them. It then
+ *    scales the node vector by a fade of one minus the limit, or by zero when the limit is above one.
+ * @param segment Segment with its end points.
+ * @param query Surface query.
+ */
 void CCollision_ProjectSegmentOntoSurface(CollisionSegmentSurface *segment, struct Query *query) {
     f32 start;
     f32 span;
@@ -740,11 +846,22 @@ void CCollision_ProjectSegmentOntoSurface(CollisionSegmentSurface *segment, stru
     Graphu64_ScaleVector(target, node, fade);
 }
 
-/** Thin wrapper around CCollision_ClearContactNormal. */
+/**
+ * Thin wrapper around CCollision_ClearContactNormal.
+ *
+ * @behavior Calls CCollision_ClearContactNormal.
+ * @param contactInput Contact input.
+ */
 void CCollision_ResetContactNormal(void *contactInput) {
     CCollision_ClearContactNormal(contactInput);
 }
 
+/**
+ * Clears the contact normal.
+ *
+ * @behavior Sets the three components to 0.
+ * @param contactStorage Contact input.
+ */
 void CCollision_ClearContactNormal(void *contactStorage) {
     struct Input *input = contactStorage;
     input->contactNormal.x = 0.0f;
@@ -752,6 +869,14 @@ void CCollision_ClearContactNormal(void *contactStorage) {
     input->contactNormal.z = 0.0f;
 }
 
+/**
+ * Tests whether the contact normal equals a polygon normal.
+ *
+ * @behavior Compares the three components exactly.
+ * @param input Contact input.
+ * @param polygon Polygon.
+ * @return 1 when equal, otherwise 0.
+ */
 s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegmentPolygon *polygon) {
     s32 same;
 
@@ -764,13 +889,29 @@ s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegme
     return same;
 }
 
-/** Copy the polygon's normal into the contact's contact vector. */
+/**
+ * Copy the polygon's normal into the contact's contact vector.
+ *
+ * @behavior Copies the normal vector.
+ * @param contactStorage Contact record.
+ * @param polygonStorage Polygon record.
+ */
 void CCollision_CopyPolygonNormal(void *contactStorage, void *polygonStorage) {
     CollisionPolygonNormalView *polygon = polygonStorage;
     CollisionContactVectorView *contact = contactStorage;
     contact->contactVector = polygon->normal;
 }
 
+/**
+ * Tests a segment against a polygon.
+ *
+ * @behavior Finds where the segment crosses the front plane, checks the accept test and the point in polygon
+ *    test and stores the hit point. With keep set it records the polygon as the nearest hit.
+ * @param ray Sweep with start, end and nearest hit.
+ * @param poly Polygon to test.
+ * @param keep Nonzero to record the hit.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_TestSegmentPolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly, s32 keep) {
     if (CCollision_IntersectFrontPlaneFraction(poly, &ray->start, &ray->end, &poly->t) == 0) {
         return 0;
@@ -818,6 +959,18 @@ static inline s32 accepts_ccollision_testsegmentdisk(CapsuleSweep *ray, PolygonC
 
 
 
+/**
+ * Tests a segment against a disk.
+ *
+ * @behavior Finds where the segment crosses the front plane, checks the accept test and the point in disk test
+ *    and stores the hit point. With keep set it records the polygon as the nearest hit.
+ * @param ray Sweep with start, end and nearest hit.
+ * @param poly Polygon that holds the plane.
+ * @param point Disk center.
+ * @param radius Disk radius.
+ * @param keep Nonzero to record the hit.
+ * @return 1 when hit, otherwise 0.
+ */
 s32 CCollision_TestSegmentDisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly, CVector3 *point, f32 radius, s32 keep) {
     if (CCollision_IntersectFrontPlaneFraction(poly, &ray->start, &ray->end, &poly->t) == 0) {
         return 0;
@@ -835,11 +988,25 @@ s32 CCollision_TestSegmentDisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPo
     return 1;
 }
 
+/**
+ * Clears the result values of the current actor.
+ *
+ * @behavior Sets the contact value, the type and the instance value of the current actor to 0.
+ * @param collisionWork Unused.
+ */
 void CCollision_ClearResultFlags(void *collisionWork)
 {
   g_collisionCurrentActor->contactValue = (g_collisionCurrentActor->typeFC = (g_collisionCurrentActor->instanceValueC4 = (g_collisionCurrentActor->contactFlagsB0 = (g_collisionCurrentActor->contactFlags9C = (s32)(g_collisionCurrentActor->instance88 = (g_collisionCurrentActor->instance0 = 0))))));
 }
 
+/**
+ * Updates the surface response flags of a moving object.
+ *
+ * @behavior Clears the flags 0xE00 and sets 0x200, 0x400 or 0x800 by contact flag 0x20000000, 0x40000000 or the
+ *    sign bit.
+ * @param motion Moving object.
+ * @param contact Contact result.
+ */
 void CCollision_UpdateSurfaceResponseFlags(ActorMotion *motion, MotionContactResult *contact) {
     s32 contactFlags;
     s32 clearedFlags;
@@ -860,6 +1027,14 @@ void CCollision_UpdateSurfaceResponseFlags(ActorMotion *motion, MotionContactRes
     }
 }
 
+/**
+ * Updates the material flags of a moving object.
+ *
+ * @behavior Clears flag 0x2000 when 0x1000 is set and clears the material bits 0x38000. When flags 0x7000 are
+ *    set it sets 0x10000 or 0x8000 by the contact material.
+ * @param motion Moving object.
+ * @param contact Contact result.
+ */
 void CCollision_UpdateMaterialFlags(ActorMotion *motion, MotionContactResult *contact) {
     s32 material;
     s32 currentMotionFlags;
@@ -886,6 +1061,14 @@ void CCollision_UpdateMaterialFlags(ActorMotion *motion, MotionContactResult *co
     }
 }
 
+/**
+ * Updates the material flags of a moving object from a model surface.
+ *
+ * @behavior Clears flag 0x2000 when 0x1000 is set and the material bits, and sets 0x10000 when the surface
+ *    record has the material flag 0x80.
+ * @param motionStorage Moving object.
+ * @param surfaceKey Surface key.
+ */
 void CCollision_UpdateModelSurfaceFlags(void *motionStorage, u16 *surfaceKey)
 {
     char *o = (char *) motionStorage;
@@ -920,6 +1103,15 @@ void CCollision_UpdateModelSurfaceFlags(void *motionStorage, u16 *surfaceKey)
     }
 }
 
+/**
+ * Tests whether a polygon contact is nearer than the stored one.
+ *
+ * @behavior Rejects contacts behind the ray when they are of kind 7, of type 5 or 6 or beyond the slack.
+ *    Otherwise it returns whether the polygon's distance is below the nearest one.
+ * @param ray Ray with the nearest hit.
+ * @param polygon Candidate polygon.
+ * @return 1 when nearer, otherwise 0.
+ */
 s32 CCollision_IsNearerContact(BoxContactRay *ray, BoxContactPolygon *polygon) {
     f32 hitT;
     s32 isNearer;
@@ -951,12 +1143,21 @@ s32 CCollision_IsNearerContact(BoxContactRay *ray, BoxContactPolygon *polygon) {
 /* Points the active collision state at g_currentActorInstance and fills the collision infos from the setup table
  * g_collisionSetupTableResource (the KUSEG alias of g_collisionSetupTable). */
 
+/**
+ * Initializes the collision system.
+ *
+ * @behavior Points the current actor at the global actor instance and applies the setup table.
+ */
 void CCollision_Initialize(void) {
     g_collisionCurrentActor = &g_currentActorInstance;
     CCollision_ApplySetupTable(g_collisionSetupTableResource);
 }
 
-/** Reset the selected fields of the current global record. */
+/**
+ * Reset the selected fields of the current global record.
+ *
+ * @behavior Clears the reserved words and sets the collision counter to -1.
+ */
 void CCollision_ResetResult(void) {
     Reusable *record = g_collisionCurrentActor;
     record->reservedWord = 0;
@@ -970,6 +1171,13 @@ void CCollision_ResetResult(void) {
 
 /* Fills every collision info named by a collision setup table from its row, resetting the
  * active collision state g_collisionCurrentActor before each one; the table ends at a row without info. */
+/**
+ * Applies the collision setup table.
+ *
+ * @behavior For each setup entry up to the zero terminator it resets the result with a counter of -1 and copies
+ *    the entry's bounce, friction and other surface values into its collision info.
+ * @param setupTable Setup table.
+ */
 void CCollision_ApplySetupTable(CCollisionSetup_t *setupTable)
 {
     CCollisionSetup_t *setup = setupTable;

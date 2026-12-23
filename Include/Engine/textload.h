@@ -3,6 +3,11 @@
 #include <Pr/gbi.h>
 #include "Common/residentstate.h"
 
+/**
+ * Texture request record.
+ *
+ * @behavior Holds the request type in its first half word.
+ */
 struct Request {
     s16 type;
 };
