@@ -131,6 +131,7 @@ extern CNavData g_navigationGraph;
  * @param attacker Attacker that caused the death.
  * @param damageFlags Damage flags of the killing hit.
  * @param state State the player enters.
+ * @behavior A killed player drops its ammo, enters the death state and credits the attacker, and the round counters change.
  */
 void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damageFlags, s32 state) {
     CVector3 spawnPosition;
@@ -561,6 +562,7 @@ case 7:
  * @param amount Damage amount.
  * @param damageFlags Damage flags.
  * @param kind Damage kind.
+ * @behavior Damage lowers a player's health unless a sequence, shield, freeze or round end shields it, and zero health starts the death.
  */
 void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 damageFlags, s32 kind) {
     s32 oldHealth = ((struct Player *)player)->health;
@@ -717,6 +719,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
  * @param linkedActor Actor linked to the projectile.
  * @param statusArg Status argument.
  * @param projectileEvent Projectile particle event.
+ * @behavior A projectile that hits a living player outside its cooldown stuns it or sets status effect timers.
  */
 void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 statusArg, void *projectileEvent) {
     Player *actor = playerObject;
@@ -798,6 +801,7 @@ void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 s
  * Draws the red marker prism of a player with its buffered view matrix.
  * @param player Player view with the marker and matrices.
  * @param camera Camera, unused.
+ * @behavior A red prism shows above the player on screen.
  */
 void Player_DrawRedMarkerPrism(PlayerMarkerPrismView *player, void *camera) {
     s32 red;
@@ -914,6 +918,7 @@ void Player_DrawRedMarkerPrism(PlayerMarkerPrismView *player, void *camera) {
  * Samples the lighting at the player's position, picks its model and queues it for drawing.
  * @param player Player to draw.
  * @param camera Camera, unused.
+ * @behavior The player's body is drawn lit by the light at its position.
  */
 void Player_DrawPlayerModel(void *player, void *camera) {
     CVector3 pos;
@@ -965,6 +970,7 @@ void Player_DrawPlayerModel(void *player, void *camera) {
  * Draws the held weapon's scope overlay and model inside the camera view rectangle.
  * @param player Player whose selected weapon is drawn.
  * @param camera Camera whose view rectangle is used.
+ * @behavior The first person weapon and its scope overlay appear inside the viewing rectangle of the player's screen.
  */
 void Player_DrawHeldWeapon(void *player, GameplayCamera *camera) {
     WeaponInfo *entry;
@@ -1021,6 +1027,7 @@ static inline s32 Weapons_TargetShielded(TargetLockTargetView *target) {
  * @param attacker Attacker with the weapon id.
  * @param target Target to test.
  * @return 1 when the target can be locked, otherwise 0.
+ * @behavior A target can be locked only when the weapon supports locking, the target kind and state allow it, and nothing blocks the line.
  */
 s32 Playerai_CanLockTarget(TargetLockAttackerView *attacker, TargetLockTargetView *target) {
     s16 weapon;
@@ -1086,6 +1093,7 @@ struct TargetLockTargetView;
  * @param target Receives the chosen target.
  * @param targetPosition Receives the target position.
  * @return The aim rotation quaternion.
+ * @behavior Auto aim picks the best opponent in range and the caller gets the rotation that points at that opponent.
  */
 CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **target,
                             CVector3 *targetPosition)
@@ -1217,6 +1225,7 @@ static inline f32 aimAbs(f32 value) { return value < 0.0f ? -value : value; }
  * @param player Player whose marker matrices are built.
  * @param target Target point of the beam.
  * @param normal Surface normal at the target.
+ * @behavior The aim marker beam stretches from the player's eye to where the aim lands and lies flat on the hit surface.
  */
 void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVector3 *normal) {
     CVector3 to;
@@ -1290,6 +1299,7 @@ s32 CCollision_SweepPoint(char *, CVector3, CVector3, s32);
 /**
  * Updates a player's aim and lock marker: traces the aim ray, finds a lockable target, springs the aim toward it and builds the marker.
  * @param player Aiming player.
+ * @behavior Each frame the aim follows the stick, eases toward a lockable target and shows the marker where the shot would land.
  */
 void Playerai_UpdateAimAndLockMarker(AimPlayer *player) {
     AimOutput aimResult;
@@ -1531,6 +1541,7 @@ reset_position:
  * @param frame Icon frame.
  * @param scale Icon scale.
  * @param size Icon size.
+ * @behavior An aim icon appears over a world point on screen, or in the middle of the view for icons that never move.
  */
 void Playerai_DrawProjectedAimIcon(View *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size) {
     f32 x;
@@ -1564,6 +1575,7 @@ void Playerai_DrawProjectedAimIcon(View *view, CVector3 *point, s32 icon, f32 fr
  * Draws the aim HUD icons of a player: lock markers, crosshair and zoom, unless a mode or state hides them.
  * @param player Player whose aim state is drawn.
  * @param view View the HUD is drawn in.
+ * @behavior The player sees the lock markers, crosshair and zoom icons unless the current mode or state hides them.
  */
 void Playerai_DrawAimHud(SharedPlayer *player, void *view) {
     s32 icon;
@@ -1715,6 +1727,7 @@ static inline void placePlayerLight(struct Player *player, CDLight *light,
  * Keeps the timer and special mode lights in step with the player's state.
  * @param player Player whose lights are updated.
  * @param actor Actor, unused.
+ * @behavior Lights around the player appear and fade with the active timers and special modes.
  */
 void Player_UpdatePlayerEffectLights(struct Player *player, void *actor) {
     CDLight *light;
@@ -1794,6 +1807,7 @@ void Player_UpdatePlayerEffectLights(struct Player *player, void *actor) {
  * Draws the ammo counters of a power HUD player with animated movers and numbers.
  * @param player Power HUD player with the counters.
  * @param view HUD view with the viewport size.
+ * @behavior The ammo counters of the power HUD slide in and show the current counts as numbers.
  */
 void Playerai_DrawAmmoCounters(PowerHudPlayer *player, Shared_HudView *view) {
     f32 sx, sy, numberScale, offset, halfWidth, x, y;
@@ -1887,6 +1901,7 @@ static inline s32 try_jump_Player_UpdateFlyMode(SharedPlayer *player, BodyPlayer
  * Updates the fly mode: eases the yaw, pitch and lean from the controller, handles thrust and applies the motion.
  * @param player Player in fly mode.
  * @param bodyActor Body whose orientation is eased.
+ * @behavior A flying player turns, pitches and leans smoothly with the stick and thrusts through the air.
  */
 void Player_UpdateFlyMode(void *player, void *bodyActor) {
     CVector3 direction;
@@ -1996,6 +2011,7 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
  * Updates the standing state: sway, view angles, jump, thrust and the transitions to other movement states.
  * @param player Standing player.
  * @param body Body with the heading and flags.
+ * @behavior A standing player sways, turns, jumps and thrusts on the ground, and leaves the state for walking, wading or swimming when conditions change.
  */
 void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingState *body) {
     f32 heading;
@@ -2064,6 +2080,7 @@ void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingSt
  * Updates walking: eases the roll, view angles and thrust, handles crouch, jumping and the transitions to other movement states.
  * @param playerContext Player that walks.
  * @param bodyContext Body with the position and yaw.
+ * @behavior A walking player eases its turn and roll, crouches, jumps and thrusts forward, and switches state when the ground or input changes.
  */
 void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
     SharedPlayer *player = playerContext;
@@ -2239,6 +2256,7 @@ static inline s32 try_jump_Player_UpdateWadingState(SharedPlayer *player, BodyPl
  * Updates the wading state: picks the idle or moving mode, updates view angles and thrust and leaves the state on a flag change.
  * @param player Wading player.
  * @param body Body with the flags.
+ * @behavior A wading player moves through shallow water with its own idle and moving poses and leaves the state when the water flag changes.
  */
 void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState *body) {
     s32 idle;
@@ -2304,6 +2322,7 @@ void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState 
  * Updates the floating state: picks the idle or moving mode, sways the view and updates flying thrust.
  * @param player Floating player.
  * @param body Body with the flags.
+ * @behavior A floating player bobs in place or drifts with flying thrust, and the view sways with it.
  */
 void Player_UpdateFloatingState(SharedPlayer *player, BodyPlayerUpdateFloatingState *body) {
     s32 idle;
@@ -2357,6 +2376,7 @@ s32 InstHdr_GetActorMotionState(void *);
  * Updates swimming turn, pitch, stride motion, sounds and animation.
  * @param player Swimming player.
  * @param body Body of the player.
+ * @behavior A swimming player turns and pitches with the stick, strokes forward and makes swimming sounds and animation.
  */
 void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body) {
     Shared_Game *game;
@@ -2553,6 +2573,7 @@ block_25:
  * Resets a player after death: clears its motion, releases handles and opens the death dialog or starts the respawn by slot and mode.
  * @param player Player to reset.
  * @param body Body view with the motion.
+ * @behavior A dead player is cleared of motion and handles, then either sees the death dialog or respawns, depending on slot and mode.
  */
 void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, PlayerRespawnBodyView *body) {
     SharedPlayer *other;
@@ -2630,6 +2651,7 @@ void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, PlayerRespawnBodyView 
  * @param playerActor Player with the model record pointer.
  * @param bodyActor Body passed to the state change.
  * @param sequenceType Sequence type to start.
+ * @behavior A scripted sequence takes over the player only when its model and current state allow it, and otherwise nothing changes.
  */
 void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void *bodyActor, s32 sequenceType)
 {
@@ -2709,6 +2731,7 @@ typedef struct { f32 x, y, z; } Position;
  * Updates a travel sequence: adjusts the view angles, turns the player toward the travel target yaw and advances the travel time.
  * @param player Player on the travel sequence.
  * @param body Body passed to the view update.
+ * @behavior During a travel sequence the player turns toward the travel heading while the sequence timer runs.
  */
 void Playerai_UpdateTravelSequence(Player *player, void *body) {
     f32 yaw, targetYaw, distance, otherDistance, alternate, duration, t;
@@ -2756,6 +2779,7 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
  * Updates a mounted player's yaw and sway from the stick and a ride wave and moves the player with its mount.
  * @param player Mounted player.
  * @param body Body with the position and yaw.
+ * @behavior A mounted player turns with the stick and sways with the ride, and travels wherever its mount goes.
  */
 void Playerai_UpdateMountedMovement(SharedPlayer *player, PlayerBodyPositionYawView *body) {
     Matrix rotation;
@@ -2839,6 +2863,7 @@ void Playerai_UpdateMountedMovement(SharedPlayer *player, PlayerBodyPositionYawV
 /**
  * Applies periodic hazard damage to a player standing in a hazard surface.
  * @param player Player to damage.
+ * @behavior A player who stands on a hazard surface loses health at regular intervals.
  */
 void Playerai_UpdateHazardDamage(SharedPlayer *player) {
     Slot hit;
@@ -2879,6 +2904,7 @@ void Playerai_UpdateHazardDamage(SharedPlayer *player) {
  * Updates the view angles and turns the player toward the nearest aim target within the distance limit when line of sight allows.
  * @param player Player that faces its target.
  * @param body Body of the player.
+ * @behavior A player with a clear line to a nearby target turns to face it.
  */
 void Playerai_UpdateTargetFacing(void *player, void *body) {
     CQuatern aimRotation;
@@ -2968,6 +2994,7 @@ static inline s32 startHealth(Player *player) {
 /**
  * Looks up the player's model definition by state, copies its spawn scale and sets the starting health.
  * @param player Player to initialize.
+ * @behavior A new player gets the body scale and the starting health of its model definition.
  */
 void Playerai_InitializePlayerHealth(Player *player) {
     PlayerModelDefinition *model;
@@ -2999,6 +3026,7 @@ void Playerai_InitializePlayerHealth(Player *player) {
  * Allocates the player list with its AI states, clears them and links the players.
  * @param list Player list that receives the allocation.
  * @param count Number of players.
+ * @behavior The match gets one zeroed player and AI record per slot, chained into a list.
  */
 void Player_AllocPlayerList(PlayerList *list, int count) {
     int playerSize = count * sizeof(SharedPlayer);
@@ -3034,6 +3062,7 @@ void Player_AllocPlayerList(PlayerList *list, int count) {
 /**
  * Advances the world's player spin, builds each player's controller state and updates its team and model.
  * @param world World with the player list and spin.
+ * @behavior Each frame every player in the world gets its controller input, team and model brought up to date.
  */
 void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
     f32 frameTime;
@@ -3089,6 +3118,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
  * Builds the player's orientation quaternion from its pitch, yaw and roll with kick and sway.
  * @param player Player whose angles are read.
  * @param output Quaternion that receives the orientation.
+ * @behavior The caller gets the rotation the player's body faces, including weapon kick and sway.
  */
 void Player_BuildPlayerOrientation(Player *player, CQuatern *output)
 {
@@ -3134,6 +3164,7 @@ void Player_BuildPlayerOrientation(Player *player, CQuatern *output)
  * Builds a player view matrix from the eye height, the view angles with kick and sway and the player's position.
  * @param player Player whose view is built.
  * @param out Matrix that receives the transform.
+ * @behavior The caller gets the matrix that places the camera at the player's eye looking along the view angles.
  */
 void Player_BuildPlayerViewTransform(Player *player, f32 out[4][4])
 {
@@ -3198,6 +3229,7 @@ void Player_BuildPlayerViewTransform(Player *player, f32 out[4][4])
  * Adds stun to a player up to 75 unless it is shielded, protected by a mode or flagged against stun.
  * @param player Player to stun.
  * @param amount Stun amount, scaled by 15.
+ * @behavior Stun builds up on a player to a cap, and a shield, a protective mode or an anti stun flag blocks it.
  */
 void Playerai_ApplyStun(SharedPlayer *player, f32 amount) {
     CGameStatus *counters;
@@ -3254,6 +3286,7 @@ void Playerai_ApplyStun(SharedPlayer *player, f32 amount) {
  * Returns the leading team by adding each player's kills of the other players to its team total and picking the highest.
  * @param game Player pool with the active list.
  * @return The leading team index.
+ * @behavior The caller learns which team leads, judged by the kills its players scored against the other teams.
  */
 s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game) {
     s32 total0;
@@ -3332,6 +3365,7 @@ s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game) {
  * @param player Player whose model is read.
  * @param baseSoundId Base sound id.
  * @return The character specific sound id.
+ * @behavior Each character voices a sound with its own variant, so the same event sounds different per model and skin.
  */
 s32 Playerai_SelectCharacterSound(struct Player *player, s32 baseSoundId) {
     s32 *types = &g_fragTagModelId;
@@ -3419,6 +3453,7 @@ s32 Playerai_SelectCharacterSound(struct Player *player, s32 baseSoundId) {
 /**
  * Draws a player's aim marker triangle in its marker matrix while the player is alive.
  * @param player Player with the marker matrices.
+ * @behavior A living player shows a triangle marker where its aim lands.
  */
 void Playerai_DrawAimMarker(Player16C0 *player) {
     s32 green;
@@ -3500,6 +3535,7 @@ void Playerai_DrawAimMarker(Player16C0 *player) {
  * Finds the player credited with a damage packet through its source or projectile owner and updates the damaged player's records.
  * @param damagedPlayer Player that took the damage.
  * @param damagePacket Damage packet with the source.
+ * @behavior The player who caused a hit is found even through a projectile, and the damaged player remembers who hurt it.
  */
 void Playerai_CreditDamageSource(TransientDamagePlayerView *damagedPlayer, TransientPlayerDamagePacket *damagePacket) {
     f32 damageScale;
@@ -3569,6 +3605,7 @@ void Playerai_CreditDamageSource(TransientDamagePlayerView *damagedPlayer, Trans
 /**
  * Marks the pool in use and rotates the pose matrix buffers of each active player and its second part.
  * @param playerPool Player pool with the active list.
+ * @behavior Each frame every active player gets a fresh pose buffer, so drawing never reads a pose that is being rewritten.
  */
 void Playerai_RotatePlayerPoseBuffers(struct CPlayerPool_t *playerPool) {
     void *node;
@@ -3597,6 +3634,7 @@ void Playerai_RotatePlayerPoseBuffers(struct CPlayerPool_t *playerPool) {
  * Clears each active player's floor clearance and scan word and refreshes its render resources from the world counts.
  * @param playerPool Player pool with the active list.
  * @param world World with the item counts.
+ * @behavior Active players start each frame with no floor clearance and with render resources sized to the world.
  */
 void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void *world) {
     void *node;
@@ -3637,6 +3675,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
  * Draws the models of the transient players for a view, skipping the view's own player in first person.
  * @param world World with the transient player list.
  * @param view View being drawn.
+ * @behavior A view shows every other player's model but not its own player in first person.
  */
 void Playerai_DrawPlayersForView(void *world, void *view) {
     Shared_MenuData *object;
@@ -3664,6 +3703,7 @@ void Playerai_DrawPlayersForView(void *world, void *view) {
  * Draws the view's own player model in third person modes.
  * @param world World with the transient player list.
  * @param view View being drawn.
+ * @behavior In third person modes the view's own player model is drawn on screen.
  */
 void Playerai_DrawViewPlayer(void *world, void *view) {
     Shared_MenuData *object;
@@ -3708,6 +3748,7 @@ void Playerai_DrawViewPlayer(void *world, void *view) {
  * Loads the entity's projection matrix and draws the HUD of each player whose camera is the entity.
  * @param roundContext Round with the player list.
  * @param entity Camera entity being drawn.
+ * @behavior The view's projection is set and the HUD is drawn for each player whose camera this view shows.
  */
 void Playerai_UpdateViewPlayerProjection(void *roundContext, void *entity) {
     Round *round = roundContext;
@@ -3735,6 +3776,7 @@ void Playerai_UpdateViewPlayerProjection(void *roundContext, void *entity) {
  * Draws the match countdown for a view.
  * @param roundContext Round context passed on.
  * @param viewState View state passed on.
+ * @behavior The match countdown appears on the view.
  */
 void Playerai_DrawViewMatchCountdown(void *roundContext, void *viewState) { Player_DrawMatchCountdown(roundContext, viewState); }
 
@@ -3742,6 +3784,7 @@ void Playerai_DrawViewMatchCountdown(void *roundContext, void *viewState) { Play
  * Returns the head of the player list.
  * @param world Context holding the list.
  * @return The first player address.
+ * @behavior Callers walk the world's players starting from the one returned here.
  */
 int Playerai_GetFirstPlayer(void *world) {
     Context *context = world;
@@ -3752,6 +3795,7 @@ int Playerai_GetFirstPlayer(void *world) {
  * Returns the first player carrying the bonus marker, or null while a frag tag flip timer runs.
  * @param context Context with the player list head.
  * @return The marker carrier, or null.
+ * @behavior The caller gets the player holding the bonus marker, or nothing while a frag tag flip is counting down.
  */
 void *Playerai_FindTransientPlayer(struct Context *context) {
     CGameStatus *base = (&g_gameSettings.counters);
@@ -3785,6 +3829,7 @@ void *Playerai_FindTransientPlayer(struct Context *context) {
  * @param world World with the transient player list.
  * @param point Point to measure from.
  * @return The nearest player, or null.
+ * @behavior The caller gets the closest player to a point, or nothing when every player is beyond the distance limit.
  */
 void *Playerai_FindNearestPlayer(void *world, CVector3 point) {
     f32 nearestDistanceSquared;
@@ -3823,6 +3868,7 @@ void *Playerai_FindNearestPlayer(void *world, CVector3 point) {
  * @param position Position to measure from.
  * @param excludedPlayer Player to skip.
  * @return The nearest live player, or null.
+ * @behavior The caller gets the closest player that is still alive, never the excluded one.
  */
 void *Playerai_FindNearestLivePlayer(struct Context *context, CVector3 position, void *excludedPlayer) {
     f32 nearestDistanceSquared;
@@ -3859,6 +3905,7 @@ void *Playerai_FindNearestLivePlayer(struct Context *context, CVector3 position,
  * @param world Record with the array base address.
  * @param playerAddress Address of the player.
  * @return The player index.
+ * @behavior The caller turns a player record address into its slot number.
  */
 s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
 {
@@ -3871,6 +3918,7 @@ s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
  * @param object Round with the player list.
  * @param controllerAddress Controller address to find.
  * @return The player, or null.
+ * @behavior The caller gets the player that owns a given weapon animation controller, or nothing.
  */
 void *Playerai_FindPlayerByController(char *object, s32 controllerAddress) {
     Round *round = (Round *)object;
@@ -3891,6 +3939,7 @@ void *Playerai_FindPlayerByController(char *object, s32 controllerAddress) {
  * @param world Context with the player list head.
  * @param playerIndex Index below 8.
  * @return The player, or null.
+ * @behavior The caller gets the player in a slot below eight, or nothing for a larger index.
  */
 void *Playerai_GetPlayerByIndex(void *world, u32 playerIndex) {
     Player *actor;
@@ -3918,6 +3967,7 @@ void *Playerai_GetPlayerByIndex(void *world, u32 playerIndex) {
  * @param context Context with the player list head.
  * @param viewPlayerIndex Index below 8 among the players with views.
  * @return The player, or null.
+ * @behavior The caller gets the nth player that has a screen view, which keeps split screen order.
  */
 void *Playerai_GetPlayerByViewIndex(struct Context *context, u32 viewPlayerIndex) {
     void *result;
@@ -3948,6 +3998,7 @@ void *Playerai_GetPlayerByViewIndex(struct Context *context, u32 viewPlayerIndex
  * Tests whether the round may end and counts the players flagged to end it.
  * @param forcePlayerList Player list with the round flags.
  * @return Nonzero when the round end begins, otherwise 0.
+ * @behavior The caller learns whether the round can end now and how many players asked to end it.
  */
 int Playerai_BeginRoundEnd(char *forcePlayerList) {
     Player *p;
@@ -3980,6 +4031,7 @@ int Playerai_BeginRoundEnd(char *forcePlayerList) {
 /**
  * Ends a round when no round is active: resets the controller mode and records scores and winners by team or player.
  * @param roundContext Round with the player list.
+ * @behavior A running round ends and its scores and winners are recorded by team or by player.
  */
 void Playerai_EndRound(void *roundContext) {
     CGameStatus *state;
@@ -4023,6 +4075,7 @@ void Playerai_EndRound(void *roundContext) {
  * Returns the first player carrying a marker.
  * @param object Context with the player list head.
  * @return The carrier, or null.
+ * @behavior The caller gets the first player carrying a marker, or nothing.
  */
 void *Playerai_FindPlayerWithMarker(char *object) {
     Player *record = (void *)((struct Context *)object)->head;
@@ -4040,6 +4093,7 @@ void *Playerai_FindPlayerWithMarker(char *object) {
 /**
  * Frees the rumble pool nodes of each player's controller and clears its state word.
  * @param object Context with the player list head.
+ * @behavior Controller rumble stops and every player's controller state is cleared.
  */
 void Playerai_ResetPlayerControllers(struct Context *object) {
     Player *record = (void *)object->head;
@@ -4056,6 +4110,7 @@ void Playerai_ResetPlayerControllers(struct Context *object) {
  * Sets the time scale of every transient player.
  * @param object Menu data block with the transient player list.
  * @param timeScale Time scale to store.
+ * @behavior Every player's animation and motion run at the given speed, which slows or speeds the whole match.
  */
 void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale) {
     Shared_MenuData *object_record = (void *)object;
@@ -4072,6 +4127,7 @@ void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale) {
  * Counts the human players that have ammo in slot 5.
  * @param context Context with the player list head.
  * @return The number of players counted.
+ * @behavior The caller learns how many human players still hold ammo in the fifth slot.
  */
 s32 Playerai_CountLocalActivePlayers(struct Context *context) {
     Player *record = (void *)context->head;
@@ -4091,6 +4147,7 @@ s32 Playerai_CountLocalActivePlayers(struct Context *context) {
  * Stores a new value in a record and marks it as repeated when it equals the old value.
  * @param record Record to change.
  * @param newValue Value to store.
+ * @behavior A record keeps its value and notes when the same value arrives twice in a row.
  */
 void Playerai_SetTrackedRecordValue(TrackedRecordValueView *record, int newValue) {
     if (record->value == newValue) {
@@ -4102,6 +4159,7 @@ void Playerai_SetTrackedRecordValue(TrackedRecordValueView *record, int newValue
 /**
  * Sets an effect that is active to state 3 to stop it.
  * @param effect Effect to stop.
+ * @behavior An effect that is running moves to its ending state, and an idle effect stays untouched.
  */
 void Playerai_StopActiveEffect(Shared_Effect *effect) {
     s32 effectState = effect->state;
@@ -4113,6 +4171,7 @@ void Playerai_StopActiveEffect(Shared_Effect *effect) {
 /**
  * Updates the held weapon part's controller and root displacement each frame with the frame time saved and restored.
  * @param player Player whose weapon part is updated.
+ * @behavior The weapon in the player's hands plays its animation each frame, and the frame clock is left unchanged afterward.
  */
 void Playerai_UpdateHeldWeaponPose(void *player) {
     LevelActor *base;
@@ -4144,6 +4203,7 @@ void Playerai_UpdateHeldWeaponPose(void *player) {
  * Returns the sequence fade value ramped from the state value, 1 when overridden.
  * @param rampState Ramp state with the value and override.
  * @return The fade value up to 1.
+ * @behavior The caller gets how far the sequence screen fade has ramped, which is full when something overrides it.
  */
 f32 Playerai_GetSequenceFade(PlayerSequenceFadeView *rampState) {
     f32 value;
@@ -4168,6 +4228,7 @@ f32 Playerai_GetSequenceFade(PlayerSequenceFadeView *rampState) {
  * @param aimPlayer Player with the action mode.
  * @param weaponId Weapon index.
  * @return The fire mode record.
+ * @behavior The caller gets the fire mode record that matches whether the player is on primary or alternate fire.
  */
 s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId) {
     void *weaponInfo = g_weaponInfoByType[weaponId];
@@ -4182,6 +4243,7 @@ s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId) {
  * @param player Player with the gear.
  * @param weaponId Weapon index.
  * @return The ammo class id.
+ * @behavior The caller learns which ammo class a weapon draws on, which depends on the gear the player holds.
  */
 s32 Playerai_GetWeaponClassId(Player *player, s32 weaponId) {
     s16 *selectedClassEntry;
@@ -4204,6 +4266,7 @@ s32 Playerai_GetWeaponClassId(Player *player, s32 weaponId) {
  * @param actor Player whose ammo is read.
  * @param weaponId Weapon index.
  * @return The ammo count.
+ * @behavior The caller reads how much ammo a weapon has left, and the unlimited weapon reports no count.
  */
 s32 Playerai_GetWeaponAmmo(void *actor, s32 weaponId) {
     s16 *selectedClassEntry;
@@ -4234,6 +4297,7 @@ s32 Playerai_GetWeaponAmmo(void *actor, s32 weaponId) {
  * Returns the ammo icon of the player's selected weapon for its current gear.
  * @param player Player with the selected weapon.
  * @return The ammo icon id.
+ * @behavior The HUD icon follows the weapon the player has selected and the gear it is in.
  */
 s32 Playerai_GetSelectedAmmoIcon(void *player) {
     s16 *selectedClassEntry;
@@ -4261,6 +4325,7 @@ s32 Playerai_GetSelectedAmmoIcon(void *player) {
  * Returns the player's maximum health by character and mode.
  * @param player Player whose definition and profile are read.
  * @return The maximum health in 24.8 fixed point.
+ * @behavior Health caps differ by character and match mode, and the caller gets the cap that applies.
  */
 s32 Player_GetMaxHealth(void *player) {
     char *healthPlayer = (char *)player;
@@ -4294,6 +4359,7 @@ s32 Player_GetMaxHealth(void *player) {
  * @param player Player whose loadout and profile are read.
  * @param slot Ammo slot.
  * @return The ammo capacity.
+ * @behavior How much ammo of one kind a player may carry depends on the loadout and on profile bonuses.
  */
 int Player_GetAmmoCapacity(PlayerWeaponsGetAmmoCapacity *player, int slot) {
     int value;
@@ -4323,6 +4389,7 @@ int Player_GetAmmoCapacity(PlayerWeaponsGetAmmoCapacity *player, int slot) {
  * @param object Player to test.
  * @param choiceId Choice id, unused.
  * @return 1 when below the threshold, otherwise 0.
+ * @behavior A fixed health level separates healthy from weak players for menus and AI choices.
  */
 int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId) {
     return object->views5E4.view5E4_0.health < 25600;
@@ -4332,6 +4399,7 @@ int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId) {
  * Returns the owner's model height scaled, or a default without an owner.
  * @param actorObject Effect owner object.
  * @return The height value.
+ * @behavior Callers learn how tall an object's owner is, with a stock height when it has no owner.
  */
 f32 Playerai_GetObjectOwnerHeight(void *actorObject) {
     struct EffectOwnerObject *object = actorObject;
@@ -4348,6 +4416,7 @@ f32 Playerai_GetObjectOwnerHeight(void *actorObject) {
  * Returns the actor's height when it has a definition, otherwise a default.
  * @param actor Actor to measure.
  * @return The height.
+ * @behavior Callers learn how tall an actor is, with a stock height when it has no definition.
  */
 f32 Playerai_GetDefinedActorHeight(LevelActor *actor) {
     if (actor->definition != 0) {
@@ -4362,6 +4431,7 @@ f32 Playerai_GetDefinedActorHeight(LevelActor *actor) {
  * @param player Player to move.
  * @param newPosition New position.
  * @return 1 when a floor polygon was found, otherwise 0.
+ * @behavior The player jumps to a new spot with both body parts and lands on the floor polygon given there.
  */
 int Playerai_SetPositionAndFloor(void *player, void *newPosition) {
     int flag;
@@ -4379,6 +4449,7 @@ int Playerai_SetPositionAndFloor(void *player, void *newPosition) {
  * Starts a spatial sound at the player's camera or position, replacing its primary sound handle, unless the world is frozen or paused.
  * @param actor Player that plays the sound.
  * @param soundId Sound id.
+ * @behavior A sound plays from the player and follows it, and it replaces the previous primary sound of that player. A frozen or paused world stays silent.
  */
 void Playerai_StartPrimaryAttachedSound(Player *actor, s32 soundId) {
     s32 viewAddress;
@@ -4399,6 +4470,7 @@ void Playerai_StartPrimaryAttachedSound(Player *actor, s32 soundId) {
 /**
  * Stops the player's primary sound and clears its handle.
  * @param player Player whose sound is stopped.
+ * @behavior The player's primary sound stops and no longer follows it.
  */
 void Playerai_StopPrimaryAttachedSound(void *player) {
     SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), (void *)(((struct PlayerLoopingSoundHandleView *) player)->primarySoundHandle));
@@ -4409,6 +4481,7 @@ void Playerai_StopPrimaryAttachedSound(void *player) {
  * Starts a spatial sound at the player's camera or position, replacing its secondary sound handle, unless the world is frozen or paused.
  * @param actor Player that plays the sound.
  * @param soundId Sound id.
+ * @behavior A sound plays from the player and follows it, and it replaces the previous secondary sound of that player. A frozen or paused world stays silent.
  */
 void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId) {
     s32 viewAddress;
@@ -4429,6 +4502,7 @@ void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId) {
 /**
  * Stops the player's secondary sound and clears its handle.
  * @param player Player whose sound is stopped.
+ * @behavior The player's secondary sound stops and no longer follows it.
  */
 void Playerai_StopSecondaryAttachedSound(void *player) {
     SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), (void *)(((struct PlayerStartupSoundView *) player)->startupSoundNode));
@@ -4439,6 +4513,7 @@ void Playerai_StopSecondaryAttachedSound(void *player) {
  * Stores the transition parameter and switches the player to state 16.
  * @param player Player to change.
  * @param transitionParameter Transition parameter.
+ * @behavior The player enters the transition state and carries the given parameter into it.
  */
 void Playerai_StartTransitionState(void *player, s32 transitionParameter) {
     (((struct PlayerWeaponTransitionParameterView *) player)->transitionParameter) = transitionParameter;
@@ -4449,6 +4524,7 @@ void Playerai_StartTransitionState(void *player, s32 transitionParameter) {
  * Stores the reset position and switches the player to state 17.
  * @param actorObject Player to change.
  * @param newResetPosition Reset position to store.
+ * @behavior The player enters the reset state and will be moved to the given position.
  */
 void Player_SetPlayerResetPosition(void *actorObject, CVector3 *newResetPosition)
 {
@@ -4464,6 +4540,7 @@ void Player_SetPlayerResetPosition(void *actorObject, CVector3 *newResetPosition
  * Transforms a point by the player's owner matrix or its view transform.
  * @param player Player with the transform owner.
  * @param point Point transformed in place.
+ * @behavior A point in the player's local space becomes a world point through the owner's matrix when one exists, else through the view.
  */
 void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
     CVector3 input;
@@ -4492,6 +4569,7 @@ void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
  * Adds to the player's event counter and caps it at 100.
  * @param player Player whose counter is changed.
  * @param increment Amount to add.
+ * @behavior The player's event counter rises by the amount and never passes one hundred.
  */
 void Playerai_AddCappedEventCounter(void *player, s32 increment) {
     u16 wrappedSum;
@@ -4509,6 +4587,7 @@ void Playerai_AddCappedEventCounter(void *player, s32 increment) {
  * Builds the player's view transform and returns its translation.
  * @param player Player whose view is built.
  * @param origin Receives the view position.
+ * @behavior The caller gets the world position of the player's eye.
  */
 void Player_GetPlayerViewTranslation(void *player, f32 *origin) {
     MatrixF viewTransform;
@@ -4520,6 +4599,7 @@ void Player_GetPlayerViewTranslation(void *player, f32 *origin) {
  * Reports whether the player's health is zero.
  * @param player Player to test.
  * @return 1 when the health is zero, otherwise 0.
+ * @behavior A player with no health left counts as inactive.
  */
 int Playerai_IsPlayerInactive(struct SharedPlayer *player) {
     return player->views5E4.view5E4_0.health == 0;
@@ -4529,6 +4609,7 @@ int Playerai_IsPlayerInactive(struct SharedPlayer *player) {
  * Returns the marker word that shows alternate fire is held.
  * @param object Player to read.
  * @return The marker word.
+ * @behavior A nonzero result means the player is holding alternate fire.
  */
 int Playerai_IsAlternateFireHeld(struct SharedPlayer *object) {
     return object->views5E8.view1210_152.marker;
@@ -4537,6 +4618,7 @@ int Playerai_IsAlternateFireHeld(struct SharedPlayer *object) {
 /**
  * Releases the particle emitters owned by an actor.
  * @param actor Actor whose emitters are released.
+ * @behavior Particle effects tied to the actor end, so none outlive the actor.
  */
 void Player_ReleasePlayerParticleEmitters(s32 actor) {
     Particle_ReleaseOwnerEmitters(&g_actorParticleEffectSystem[0], actor);
@@ -4565,6 +4647,7 @@ static inline void buildForceMarkerTransform(Player *player, s32 attract, CVecto
  * Removes the player's force marker or places it at the aim point as attract or repulse, posting the matching notice.
  * @param player Player whose marker is toggled.
  * @param attract Nonzero for attract, zero for repulse.
+ * @behavior Using the force weapon again removes a placed marker, and otherwise the marker lands at the aim point as an attractor or repeller.
  */
 void Playerai_ToggleForceMarker(Player *player, s32 attract) {
     void *screen;
@@ -4597,6 +4680,7 @@ void Playerai_ToggleForceMarker(Player *player, s32 attract) {
  * @param forcePlayerList Player list to scan.
  * @param position Position to measure from.
  * @return The nearest player with a marker, or null.
+ * @behavior The caller gets the player whose force marker sits closest to a point, or nothing when no marker is active.
  */
 void *Playerai_FindNearestForceMarker(ForcePlayerList *forcePlayerList, void *position) {
     CVector3 markerDelta;
@@ -4630,6 +4714,7 @@ void *Playerai_FindNearestForceMarker(ForcePlayerList *forcePlayerList, void *po
  * @param actorView Player that receives the transform.
  * @param markerContext Marker context, unused.
  * @param direction Surface direction of the marker.
+ * @behavior The force marker is oriented along the given direction.
  */
 void Playerai_BuildForceMarkerTransform(char *actorView, s32 markerContext, CVector3 *direction) {
     Player *actor = (Player *)actorView;
@@ -4648,6 +4733,7 @@ void Playerai_BuildForceMarkerTransform(char *actorView, s32 markerContext, CVec
  * Reports whether the player has a force marker, a positive zoom.
  * @param object Player to test.
  * @return 1 when a marker exists, otherwise 0.
+ * @behavior A nonzero result means the player currently has a force marker placed.
  */
 int Playerai_HasForceMarker(char *object) {
     Player *actor = (void *)object;
@@ -4657,6 +4743,7 @@ int Playerai_HasForceMarker(char *object) {
 /**
  * Queues the force marker model, chosen by the player's selector, with its transform.
  * @param player Player with the marker transform.
+ * @behavior The player's force marker shows in the world in the style its selector picked.
  */
 void Playerai_DrawForceMarker(char *player) {
     PlayerForceMarkerHandleView *object = player;
@@ -4676,6 +4763,7 @@ void Playerai_DrawForceMarker(char *player) {
 /**
  * Clears the remaining time of the five damage timers.
  * @param player Address of the player.
+ * @behavior Every damage over time effect on the player ends at once.
  */
 void Playerai_ClearDamageTimers(s32 player) {
     s32 effectIndex;
@@ -4692,6 +4780,7 @@ void Playerai_ClearDamageTimers(s32 player) {
 /**
  * Clears the remaining time of the five damage timers.
  * @param playerAddress Address of the timer set.
+ * @behavior Every damage over time effect on the player ends at once, as on respawn.
  */
 void Playerai_ResetDamageTimers(s32 playerAddress) {
     s32 effectIndex;
@@ -4717,6 +4806,7 @@ void Playerai_ResetDamageTimers(s32 playerAddress) {
  * @param rate Duration rate scaled by the timer scale.
  * @param kind Timer kind.
  * @param tag Inflator flag.
+ * @behavior A damage over time effect begins on the player, which holds up to five at once.
  */
 void Playerai_StartDamageTimer(PlayerEffectTimerSet *obj, float target, float rate, int kind, int tag) {
     int i;
@@ -4740,6 +4830,7 @@ void Playerai_StartDamageTimer(PlayerEffectTimerSet *obj, float target, float ra
 /**
  * Approaches the reaction reserve toward its target while the player has health.
  * @param player Player to update.
+ * @behavior A living player's reaction reserve drifts toward its target value over time.
  */
 void Playerai_UpdateReactionReserve(void *player) {
     if ((((struct PlayerTintBlendStateView *) player)->health) != 0) {
@@ -4755,6 +4846,7 @@ void Playerai_UpdateReactionReserve(void *player) {
  * @param actorObject Player whose reserve is raised.
  * @param amount Amount to add.
  * @param source Source recorded in the damage packet.
+ * @behavior The reserve fills up to a cap, and a full reserve turns the extra into damage from the source.
  */
 void Playerai_AddReactionReserve(void *actorObject, f32 amount, void *source) {
     Shared_ReactionPlayer *actor = actorObject;
@@ -4780,6 +4872,7 @@ void Playerai_AddReactionReserve(void *actorObject, f32 amount, void *source) {
  * Starts the effect of a source on a player unless one is pending, playing a sound and setting its duration.
  * @param actor Player that receives the effect.
  * @param effectSource Source of the effect.
+ * @behavior A source's lasting effect starts on the player with a sound and a timer, unless an earlier effect is still pending.
  */
 void Player_StartSourceEffect(void *actor, void *effectSource) {
     Player *state = actor;
@@ -4863,6 +4956,7 @@ void Player_StartSourceEffect(void *actor, void *effectSource) {
 /**
  * Counts down the delayed damage timer and applies the stored damage packet when it expires.
  * @param player Player with the delayed damage state.
+ * @behavior Damage queued on a player lands once its timer runs out.
  */
 void Playerai_UpdateDelayedDamage(void *player) {
     Slot damage;
@@ -4888,6 +4982,7 @@ void Playerai_UpdateDelayedDamage(void *player) {
  * Reports whether the player's camera has an active shield.
  * @param object Player whose camera is read.
  * @return 1 when the shield is active, otherwise 0.
+ * @behavior A nonzero result means the player's camera has an active shield.
  */
 int Playerai_HasActiveView(void *object) {
     Player *object_record = object;
@@ -4901,6 +4996,7 @@ int Playerai_HasActiveView(void *object) {
 /**
  * Reports whether the game clock is paused.
  * @return 1 when paused, otherwise 0.
+ * @behavior A nonzero result means the game clock is paused, so players should not advance.
  */
 int Player_IsClockPaused(void) {
     return g_gameSession.clockPaused != 0;
@@ -4909,6 +5005,7 @@ int Player_IsClockPaused(void) {
 /**
  * Looks up the player's model definition by state, falling back to the generic ones, and stores it.
  * @param actor Player whose definition is set.
+ * @behavior The actor gets the model that matches its state, or a generic model when none matches.
  */
 void Playerai_LoadActorModel(void *actor) {
     s32 modelKind;
@@ -4938,6 +5035,7 @@ void Playerai_LoadActorModel(void *actor) {
 /**
  * Switches the player's instance model to the character, frag tag or default model.
  * @param actor Player whose model is changed.
+ * @behavior The player's body shows the character, frag tag or default model that fits the match.
  */
 void Playerai_UpdateCharacterModel(void *actor) {
     s32 modelKind;
@@ -4958,6 +5056,7 @@ void Playerai_UpdateCharacterModel(void *actor) {
 /**
  * Switches the held weapon instance model to the selected weapon's model with an offset by the weapon class mode.
  * @param actor Player whose weapon model is changed.
+ * @behavior The weapon in the player's hands looks like the selected weapon and its class.
  */
 void Playerai_UpdateHeldWeaponModel(Player *actor) {
     s32 modelOffset;
@@ -4979,6 +5078,7 @@ after:
  * Requests the cached animation resource, updates the model bounds and draws a blob shadow toward the owner's camera.
  * @param actorIn Actor with the resource and owner.
  * @param shadowMode Nonzero to draw the shadow.
+ * @behavior The player model is drawn from cached animation data with a blob shadow cast toward the camera's owner.
  */
 void Playerai_DrawCachedModelAndShadow(void *actorIn, s32 shadowMode) {
     CVector3 viewOffset;
@@ -5011,6 +5111,7 @@ void Playerai_DrawCachedModelAndShadow(void *actorIn, s32 shadowMode) {
  * @param player Player whose timers are set.
  * @param source Source actor with the motion state.
  * @param enabled Nonzero to apply the flags.
+ * @behavior A player takes on the motion effects of the object it rides or stands on.
  */
 void Playerai_SetInheritedMotionFlags(void *player, void *source, s32 enabled) {
     PlayerDamageOverTimeView *object = player;
@@ -5043,6 +5144,7 @@ void Playerai_SetInheritedMotionFlags(void *player, void *source, s32 enabled) {
  * Adds the frame time to the recovery timer and applies a small damage amount once it passes the limit.
  * @param player Player that takes the damage.
  * @param source Source of the damage.
+ * @behavior A player sitting in a damaging area takes a small hit each time the recovery timer passes its limit.
  */
 void Playerai_ApplyDamageOverTime(Player *player, void *source) {
     s32 missing;
@@ -5087,6 +5189,7 @@ void Playerai_ApplyDamageOverTime(Player *player, void *source) {
  * Reports whether the selected weapon has an ammo capacity.
  * @param actor Player with the selected weapon.
  * @return 1 when the capacity is positive, otherwise 0.
+ * @behavior A nonzero result means the selected weapon spends ammo.
  */
 int Playerai_SelectedWeaponUsesAmmo(Player *actor) {
     short index = actor->selectedAction;
@@ -5097,6 +5200,7 @@ int Playerai_SelectedWeaponUsesAmmo(Player *actor) {
  * Empty damage source callback.
  * @param player Player, unused.
  * @param damageSource Damage source, unused.
+ * @behavior Does nothing, so a damage source that uses it has no side effect.
  */
 void Playerai_NoopDamageSourceCallback_de(void *player, void *damageSource) {
 }
@@ -5107,6 +5211,7 @@ void Playerai_NoopDamageSourceCallback_de(void *player, void *damageSource) {
  * @param damageSource Source of the damage.
  * @param period Damage period.
  * @param kind Damage kind.
+ * @behavior A damaging area hurts a player every period unless a sequence, round end or freeze protects it.
  */
 void Playerai_ApplyPeriodicDamage(void *player, s32 damageSource, s32 period, s32 kind) {
     s32 tick;
@@ -5184,6 +5289,7 @@ static inline float getYaw(void) {
  * Applies periodic hazard damage of kind 27 with a period of 5.
  * @param player Player to damage.
  * @param damageSource Source of the damage.
+ * @behavior A hazard hurts a player every five frames with its fixed damage kind.
  */
 void Playerai_ApplyPeriodicHazardDamage(s32 player, s32 damageSource) {
     Playerai_ApplyPeriodicDamage(player, damageSource, 5, 27);
@@ -5193,6 +5299,7 @@ void Playerai_ApplyPeriodicHazardDamage(s32 player, s32 damageSource) {
  * Eases the player's camera offset toward the body's model blend value.
  * @param actorView Player whose offset is eased.
  * @param bodyActor Body whose model entry is read.
+ * @behavior The camera offset slides smoothly toward the body's model blend, so view changes do not jump.
  */
 void Playerai_UpdateModelBlend(void *actorView, void *bodyActor) {
     void *result;
@@ -5213,6 +5320,7 @@ void Playerai_UpdateModelBlend(void *actorView, void *bodyActor) {
 /**
  * Counts the player's power up countdown down by the frame time to a minimum of zero.
  * @param player Player with the countdown.
+ * @behavior A power up timer runs down with the frame time and stops at zero.
  */
 void Playerai_UpdateCountdown(void *player) {
     f32 remainingTime;
@@ -5230,6 +5338,7 @@ void Playerai_UpdateCountdown(void *player) {
 /**
  * Sets the player's lives from the profile progress or the stage preset and requests the starting respawn state.
  * @param player Player whose lives are set.
+ * @behavior The player starts a match with the lives its profile or stage preset gives and asks for the first respawn.
  */
 void Playerai_InitializeLivesAndRespawn(PlayerFragTagSelectionView *player) {
     short state;
@@ -5253,6 +5362,7 @@ void Playerai_InitializeLivesAndRespawn(PlayerFragTagSelectionView *player) {
  * Draws the HUD sprite 0x1FC in the view's corner scaled by the viewport.
  * @param player Player, unused.
  * @param view HUD view with the size.
+ * @behavior A HUD sprite appears in the corner of the view and grows with the viewport.
  */
 void Playerai_DrawHudSprite1FC(char *player, char *view) {
     f32 x, y;
@@ -5286,6 +5396,7 @@ void Playerai_DrawHudSprite1FC(char *player, char *view) {
  * Draws the HUD sprite 0x1FB in the viewport's corner scaled by the viewport.
  * @param unusedPlayer Player, unused.
  * @param viewport Screen rectangle with the position and size.
+ * @behavior A HUD sprite appears in the corner of the viewport and grows with it.
  */
 void Playerai_DrawHudSprite1FB(void *unusedPlayer, struct ScreenRectangle *viewport)
 {
@@ -5317,6 +5428,7 @@ void Playerai_DrawHudSprite1FB(void *unusedPlayer, struct ScreenRectangle *viewp
  * Draws the HUD sprite 0x201 in the view's corner scaled by the viewport.
  * @param player Player, unused.
  * @param view HUD view with the size.
+ * @behavior A HUD sprite appears in the corner of the view and grows with the viewport.
  */
 void Playerai_DrawHudSprite201(char *player, char *view) {
     f32 x, y;
@@ -5352,6 +5464,7 @@ void Playerai_DrawHudSprite201(char *player, char *view) {
  * Clears the profile's state byte and returns the profile.
  * @param actorObject Player whose profile is changed.
  * @return The profile.
+ * @behavior The profile's state byte returns to zero and the caller keeps using the same profile.
  */
 void *Playerai_ResetProfileState(void *actorObject) {
     struct Player *player = actorObject;
@@ -5364,6 +5477,7 @@ void *Playerai_ResetProfileState(void *actorObject) {
  * Reports whether the player is in the round end states 19 to 21.
  * @param actorObject Player to test.
  * @return 1 when in a round end state, otherwise 0.
+ * @behavior A nonzero result means the player is already in one of the three round end states.
  */
 s32 Playerai_IsRoundEndState(void *actorObject) {
     Player *player = actorObject;
@@ -5378,6 +5492,7 @@ s32 Playerai_IsRoundEndState(void *actorObject) {
 /**
  * Builds the eye marker matrix at the player's eye position and stores it in the current buffer.
  * @param player Player whose marker matrix is built.
+ * @behavior The eye marker sits at the player's eye for the frame being built.
  */
 void Playerai_BuildEyeMarkerTransform(Player1680 *player) {
     Matrix mtx;
@@ -5395,6 +5510,7 @@ void Playerai_BuildEyeMarkerTransform(Player1680 *player) {
  * @param playerWorld World with the player list.
  * @param eligiblePlayerIndex Index below 8.
  * @return The player, or null.
+ * @behavior The caller counts only eligible players, so an index skips those that sit out the round.
  */
 void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerIndex) {
     struct PlayerWorldActorTables *world = playerWorld;
@@ -5423,6 +5539,7 @@ void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerInd
 /**
  * Clears the state byte of every player whose profile state is 1.
  * @param object World with the player list.
+ * @behavior Players waiting for a reset are released back to normal play.
  */
 void Playerai_ClearPlayerResetFlags(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
@@ -5439,6 +5556,7 @@ void Playerai_ClearPlayerResetFlags(char *object) {
 /**
  * Clears each player's bonus and re-initializes its health.
  * @param object World with the player list.
+ * @behavior Every player loses its bonus and starts again with full starting health.
  */
 void Playerai_ResetAllPlayerHealth(void *object) {
     struct PlayerWorldActorTables *world = (void *)object;
@@ -5456,6 +5574,7 @@ void Playerai_ResetAllPlayerHealth(void *object) {
  * Counts the players whose profile state byte is 0.
  * @param object World with the player list.
  * @return The number of eligible players.
+ * @behavior The caller learns how many players take part in the round.
  */
 s32 Playerai_CountEligiblePlayers(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
@@ -5475,6 +5594,7 @@ s32 Playerai_CountEligiblePlayers(char *object) {
  * Counts the players whose actor state is nonzero.
  * @param object World with the player list.
  * @return The number of active players.
+ * @behavior The caller learns how many players are currently in play.
  */
 s32 Playerai_CountActivePlayers(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
@@ -5496,6 +5616,7 @@ s32 Playerai_CountActivePlayers(char *object) {
 /**
  * Sets a player record's states, keys, vectors and scalars to their defaults.
  * @param recordMemory Record to initialize.
+ * @behavior A new player record starts in a known state, with default states, keys, vectors and scalars.
  */
 void Player_InitRecordDefaults(void *recordMemory) {
     PlayerRecordDefaultsView *record = recordMemory;
@@ -5526,6 +5647,7 @@ void Player_InitRecordDefaults(void *recordMemory) {
  * @param player Player to change.
  * @param bodyActor Body whose motion state is read.
  * @return 1 when a state was entered, otherwise 0.
+ * @behavior A body with the motion flag set pushes the player into its follow up state, except during round end. The result says whether it did.
  */
 s32 Playerai_TryEnterMotionFlagState(void *player, void *bodyActor) {
     s16 state = ((Player *)player)->pose;
@@ -5557,6 +5679,7 @@ s32 Playerai_TryEnterMotionFlagState(void *player, void *bodyActor) {
  * @param player Player to change.
  * @param bodyActor Body whose definition is read.
  * @return 1 when a state was entered, otherwise 0.
+ * @behavior A body whose definition carries the flag pushes the player into its follow up state, except during round end. The result says whether it did.
  */
 s32 Playerai_TryEnterBodyFlagState(void *player, void *bodyActor) {
     s16 state = ((Player *)player)->pose;
@@ -5595,6 +5718,7 @@ fire:
  * @param player Player that jumps.
  * @param actor Body whose motion state and definition are read.
  * @return 1 when the jump started, otherwise 0.
+ * @behavior Pressing jump launches the player when the delay and motion flags allow it and no cooldown runs. The result says whether it jumped.
  */
 s32 Player_TryStartJump(void *player, LevelActor *actor) {
     f32 jumpDelay;
@@ -5621,6 +5745,7 @@ s32 Player_TryStartJump(void *player, LevelActor *actor) {
  * @param actor Actor, unused.
  * @param stateFlags State flags, unused.
  * @return Always 0.
+ * @behavior Always reports zero and changes nothing, so a state that uses it never reacts.
  */
 int Player_ReturnZeroStub(void *player, void *actor, s32 *stateFlags) {
     return 0;
@@ -5630,6 +5755,7 @@ int Player_ReturnZeroStub(void *player, void *actor, s32 *stateFlags) {
  * Clears the body's velocity vector.
  * @param unusedPlayer Player, unused.
  * @param actor Body whose velocity is cleared.
+ * @behavior The body stops moving.
  */
 void Player_ZeroBodyVelocity(void *unusedPlayer, LevelActor *actor) {
     actor->position1.x = 0;
@@ -5654,6 +5780,7 @@ void Player_ZeroBodyVelocity(void *unusedPlayer, LevelActor *actor) {
  * Switches to state 3 when the player has forward or side stick speed.
  * @param player Player to test.
  * @param bodyActor Body passed to the state change.
+ * @behavior A player who pushes the stick forward or sideways starts to move.
  */
 void Player_StartMovingOnStickInput(struct SharedPlayer *player, void *bodyActor) {
     if ((player->views5E8.view6C0_51.movementSpeed != 0.0f) || (player->views5E8.view6C4_54.sideSpeed != 0.0f)) {
@@ -5663,12 +5790,14 @@ void Player_StartMovingOnStickInput(struct SharedPlayer *player, void *bodyActor
 
 /**
  * Empty handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Player_EmptyHandlerAfterStartMovingOnStickInput_de(void) {
 }
 
 /**
  * Empty handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Player_EmptyHandlerBeforeUpdateGroundMoveState_de(void) {
 }
@@ -5677,6 +5806,7 @@ void Player_EmptyHandlerBeforeUpdateGroundMoveState_de(void) {
  * Updates ground movement: eases the stride roll, updates view angles and thrust, and returns to state 2 when the move input is released.
  * @param player Player that moves on the ground.
  * @param bodyActor Body passed to the updates.
+ * @behavior A moving player strides, turns and thrusts, and goes back to standing once the move input is released.
  */
 void Player_UpdateGroundMoveState(struct SharedPlayer *player, void *bodyActor) {
     f32 x;
@@ -5720,6 +5850,7 @@ void Player_UpdateGroundMoveState(struct SharedPlayer *player, void *bodyActor) 
  * Starts a jump by setting the body's vertical speed from its definition and adding the platform's motion.
  * @param player Player that jumps.
  * @param bodyActor Body whose speed is set.
+ * @behavior The player leaves the ground with an upward speed from its definition plus the motion of the platform under it.
  */
 void Player_BeginJump(Player *player, void *bodyActor) {
     CVector3 vector;
@@ -5772,6 +5903,7 @@ void Player_BeginJump(Player *player, void *bodyActor) {
  * Updates the rising part of a jump with the ascent speed scale and leaves the state when its limit is reached.
  * @param player Player that jumps.
  * @param actor Body whose speed is updated.
+ * @behavior The player rises for a limited time during a jump and then stops rising.
  */
 void Player_UpdateJumpAscent(void *player, LevelActor *actor) {
     f32 scale;
@@ -5813,6 +5945,7 @@ finish:
  * Updates air motion after a jump: view angles and thrust, returning to state 2 once the body lands.
  * @param player Player in the air.
  * @param body Body whose speed and motion state are read.
+ * @behavior A jumping player can still turn and steer in the air, and returns to standing on landing.
  */
 void Player_UpdateJumpAirMotion(void *player, void *body) {
     s32 value;
@@ -5847,6 +5980,7 @@ set_value:
  * Starts a lateral leap by setting the lateral speed from the stick side and the initial vertical speed.
  * @param movementState Player whose lateral speed is set.
  * @param actorMotion Body whose vertical speed is set.
+ * @behavior The player dives sideways in the stick's direction with a small upward hop.
  */
 void Player_BeginLateralLeap(void *movementState, void *actorMotion) {
     if ((((Player *)movementState)->strafe) < 0.0f) {
@@ -5861,6 +5995,7 @@ void Player_BeginLateralLeap(void *movementState, void *actorMotion) {
  * Ends the lateral leap in state 8 when the stick reverses or the duration ends, otherwise sets the leap speed, then updates the leap motion.
  * @param player Player that leaps.
  * @param actor Body whose vertical speed is set.
+ * @behavior The sideways dive runs for its duration and ends early when the stick reverses.
  */
 void Player_UpdateLateralLeap(void *player, LevelActor *actor) {
     f32 currentLateralSpeed;
@@ -5880,6 +6015,7 @@ void Player_UpdateLateralLeap(void *player, LevelActor *actor) {
  * Updates the view angles and thrust of a leap and returns to state 2 once the body lands.
  * @param player Address of the player.
  * @param body Address of the body.
+ * @behavior A leaping player keeps turning and thrusting in the air and stands again on landing.
  */
 void Player_UpdateLeapMotion(s32 player, s32 body) {
     Graphu64_EaseValueToward(player + 1836, 0.0f, 0.25f);
@@ -5894,6 +6030,7 @@ void Player_UpdateLeapMotion(s32 player, s32 body) {
 
 /**
  * Clears bit 0x100000 of the global gameplay flags.
+ * @behavior One shared gameplay flag is switched off.
  */
 void Player_ClearGlobalFlagBit(void) {
     s32 *gameplayFlags = g_globalGameplayFlags;
@@ -5913,6 +6050,7 @@ void Player_ClearGlobalFlagBit(void) {
  * Damps the player's stick, lateral and vertical speeds on impact, with a minimum vertical speed.
  * @param player Player that absorbs the impact.
  * @param actor Body whose vertical speed is damped.
+ * @behavior Landing takes the player's speed away, but it keeps a minimum downward speed.
  */
 void Player_AbsorbImpact(void *player, LevelActor *actor) {
     f32 value;
@@ -5945,6 +6083,7 @@ void Player_AbsorbImpact(void *player, LevelActor *actor) {
  * Damps the player's stick and lateral speeds and the body's vertical speed.
  * @param actorState Player whose speeds are damped.
  * @param levelActor Body whose vertical speed is damped.
+ * @behavior The player's walking, sideways and vertical speeds shrink, so the player slows down.
  */
 void Player_DampMotion(void *actorState, void *levelActor) {
     Player *actor = actorState;
@@ -5958,6 +6097,7 @@ void Player_DampMotion(void *actorState, void *levelActor) {
  * Updates the float pose: sets the pose by the landing state, updates view angles and flying thrust and handles the float animation.
  * @param playerState Floating player.
  * @param actor Body of the player.
+ * @behavior A floating player takes the pose that fits how it landed, then turns and thrusts while the float animation plays.
  */
 void Player_UpdateFloatPose(void *playerState, LevelActor *actor) {
     Player *player;
@@ -5997,6 +6137,7 @@ void Player_UpdateFloatPose(void *playerState, LevelActor *actor) {
  * Clears the player's stick and lateral speeds, sets the movement scale and clears the body velocity.
  * @param motionPlayerState Player to reset.
  * @param actor Body whose velocity is cleared.
+ * @behavior The player stops walking and the body stops moving, so a reset starts from stillness.
  */
 void Player_ResetMovementInput(void *motionPlayerState, LevelActor *actor)
 {
@@ -6018,6 +6159,7 @@ void Player_ResetMovementInput(void *motionPlayerState, LevelActor *actor)
  * Clears the actor's velocity vector.
  * @param ownerActor Owner actor, unused.
  * @param object Actor whose velocity is cleared.
+ * @behavior The actor stops moving.
  */
 void Player_ResetObjectVelocity(void *ownerActor, void *object) {
     LevelActor *actor = object;
@@ -6027,16 +6169,25 @@ void Player_ResetObjectVelocity(void *ownerActor, void *object) {
 }
 
 /** Perform no operation. */
+/**
+ * Empty handler that follows the object velocity reset.
+ * @behavior Does nothing, which keeps the state handler table complete.
+ */
 void Player_EmptyHandlerAfterResetObjectVelocity_de(void) {
 }
 
 /** Perform no operation. */
+/**
+ * Empty handler that precedes the previous position reset.
+ * @behavior Does nothing, which keeps the state handler table complete.
+ */
 void Player_EmptyHandlerBeforeAimPreviousPositionAtReset_de(void) {
 }
 
 /**
  * Sets the player's previous position to a point 30 units from the weapon aim position toward the reset position.
  * @param aimPlayerState Player with the reset and aim positions.
+ * @behavior After a reset the player's last position lies just behind the weapon aim, so the first frame shows no jump.
  */
 void Player_AimPreviousPositionAtReset(void *aimPlayerState) {
     CVector3 vector;
@@ -6051,6 +6202,7 @@ void Player_AimPreviousPositionAtReset(void *aimPlayerState) {
 
 /**
  * Empty handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Player_EmptyHandlerAfterAimPreviousPositionAtReset_de(void) {
 }
@@ -6058,6 +6210,7 @@ void Player_EmptyHandlerAfterAimPreviousPositionAtReset_de(void) {
 /**
  * Clears the stun flags, cooldown and zoom of the actor and releases its sound handles.
  * @param widget Actor to reset.
+ * @behavior The player recovers from stun, zoom and cooldown, and its sounds are cut.
  */
 void Player_ResetStunAndReleaseHandles(void *widget) {
     LevelActor *actor = widget;
@@ -6071,6 +6224,7 @@ void Player_ResetStunAndReleaseHandles(void *widget) {
 
 /**
  * Empty handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Player_EmptyHandlerAfterResetStunAndReleaseHandles_de(void) {
 }
@@ -6078,6 +6232,7 @@ void Player_EmptyHandlerAfterResetStunAndReleaseHandles_de(void) {
 /**
  * Clears the stun flags, cooldown and idle animation state of the actor.
  * @param actorState Actor to reset.
+ * @behavior The player recovers from stun and cooldown and returns to the idle animation.
  */
 void Player_ResetStunFlags(void *actorState) {
     Player *actor = actorState;
@@ -6088,6 +6243,10 @@ void Player_ResetStunFlags(void *actorState) {
 }
 
 /** Perform the no-op callback. */
+/**
+ * Empty handler that follows the stun flag reset.
+ * @behavior Does nothing, which keeps the state handler table complete.
+ */
 void Player_EmptyHandlerAfterResetStunFlags_de(void) {
 }
 
@@ -6099,6 +6258,7 @@ void Player_EmptyHandlerAfterResetStunFlags_de(void) {
 /**
  * Starts the round end wait: clears the wait counter, motion words, stun and cooldown and releases the sound handles.
  * @param widget Player entering the wait.
+ * @behavior When the round ends, the player freezes in place, loses stun and cooldown, and its sounds stop.
  */
 void Playerai_BeginRoundEndWait(Player *widget) {
     s32 clearedActorFlags;
@@ -6124,6 +6284,7 @@ void Playerai_BeginRoundEndWait(Player *widget) {
 /**
  * Holds the player still during the round end wait, clearing its motion and stun and selecting the idle animation.
  * @param player Player in the wait.
+ * @behavior During the round end wait the player stands idle and cannot move or be stunned.
  */
 void Playerai_UpdateRoundEndWait(Player *player) {
     f32 wait;
@@ -6161,12 +6322,14 @@ void Playerai_UpdateRoundEndWait(Player *player) {
 
 /**
  * Empty round end wait handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Playerai_NoopRoundEndWaitFirst_de(void) {
 }
 
 /**
  * Empty round end wait handler.
+ * @behavior Does nothing, which keeps the state handler table complete.
  */
 void Playerai_NoopRoundEndWaitSecond_de(void) {
 }
@@ -6175,18 +6338,24 @@ void Playerai_NoopRoundEndWaitSecond_de(void) {
  * Updates the view angles of the round end wait.
  * @param player Address of the player.
  * @param body Address of the body.
+ * @behavior The camera angles keep following the player while the round end wait runs.
  */
 void Playerai_UpdateRoundEndViewAngles(s32 player, s32 body) {
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
 }
 
 /** Perform no operation. */
+/**
+ * Empty handler that follows the round end view angle update.
+ * @behavior Does nothing, which keeps the state handler table complete.
+ */
 void Playerai_NoopRoundEndViewAngles_de(void) {
 }
 
 /**
  * Eases the lean during a short sequence wait and ends the run once the wait limit passes.
  * @param player Player in the wait.
+ * @behavior The player leans gently while a short scripted wait runs, and the run ends when the wait is over.
  */
 void Playerai_UpdateShortSequenceWait(void *player) {
     Player *actor = player;
@@ -6202,12 +6371,14 @@ void Playerai_UpdateShortSequenceWait(void *player) {
 
 /**
  * Empty squat start handler.
+ * @behavior Does nothing, which keeps the squat handler table complete.
  */
 void Playerai_NoopBastilleSquatStart(void) {
 }
 
 /**
  * Empty squat update handler.
+ * @behavior Does nothing, which keeps the squat handler table complete.
  */
 void Playerai_NoopBastilleSquatUpdate(void) {
 }
@@ -6215,6 +6386,7 @@ void Playerai_NoopBastilleSquatUpdate(void) {
 /**
  * Sets the run end flag 0x20 in the player's flags.
  * @param player Player to change.
+ * @behavior The player is marked as having finished the run.
  */
 void Playerai_SetRunEndFlag(struct SharedPlayer *player) {
     player->views122C.view122C_0.flags |= 0x20;
@@ -6223,6 +6395,7 @@ void Playerai_SetRunEndFlag(struct SharedPlayer *player) {
 /**
  * After a delay, sets the player's overkill and tint state, ends the run and sets the run end model scale.
  * @param runEndPlayer Player in the transition.
+ * @behavior A moment after a run ends, the player is tinted and scaled for the closing scene.
  */
 void Playerai_UpdateRunEndTransition(void *runEndPlayer)
 {
@@ -6248,6 +6421,7 @@ void Playerai_UpdateRunEndTransition(void *runEndPlayer)
 /**
  * Stores the life regeneration request and starts track 80 with the stored run end callback.
  * @param requestValue Request value to store.
+ * @behavior The regeneration music begins and the run end handler follows when it finishes.
  */
 void Playerai_RequestLifeRegenerationTrack(s32 requestValue) {
     g_lifeRegenerationTrackRequest = requestValue;
@@ -6257,6 +6431,7 @@ void Playerai_RequestLifeRegenerationTrack(s32 requestValue) {
 /**
  * Eases the lean during a sequence wait and ends the run once the wait limit passes.
  * @param player Player in the wait.
+ * @behavior The player leans gently while a scripted wait runs, and the run ends when the wait is over.
  */
 void Playerai_UpdateSequenceWait(void *player) {
     Player *actor = player;
@@ -6278,6 +6453,7 @@ void Playerai_UpdateSequenceWait(void *player) {
  * Starts the ground death sequence, type 10.
  * @param player Player that dies.
  * @param body Body passed to the sequence start.
+ * @behavior A player killed on the ground plays the ground death sequence.
  */
 void Playerai_StartGroundDeathSequence(void *player, void *body) { Playerai_TryStartPlayerSequence(player, body, 10); }
 
@@ -6289,6 +6465,7 @@ struct CollisionInfo;
  * @param linkedActor Actor linked to the projectile.
  * @param statusArg Status argument.
  * @param projectileEvent Projectile event.
+ * @behavior A projectile status reaches the player who is controlling the linked actor.
  */
 void Playerai_ApplyLinkedProjectileStatus(void *linkedActor, s32 statusArg, s32 projectileEvent) {
     Playerai_ApplyProjectileStatus((s32) ((LevelActor *) linkedActor)->controller, linkedActor, statusArg, projectileEvent);
@@ -6297,6 +6474,7 @@ void Playerai_ApplyLinkedProjectileStatus(void *linkedActor, s32 statusArg, s32 
 /**
  * Reinitializes the player's controller input from its bot or controller profile and clears its motion state.
  * @param player Player to reset.
+ * @behavior The player's input source is rebuilt for a human or a bot and its motion starts from zero.
  */
 void Playerai_ResetControllerMotion(void *player) {
     Player *object = player;
@@ -6358,6 +6536,7 @@ void Playerai_ResetControllerMotion(void *player) {
  * @param weaponId Weapon index.
  * @param classType Class type to find.
  * @return 1 when the class type is present, otherwise 0.
+ * @behavior A nonzero result means the weapon belongs to the given class in the player's current mode.
  */
 s32 Playerai_HasWeaponClassType(Player *player, s32 weaponId, s32 classType) {
     s16 **entry;
@@ -6405,6 +6584,7 @@ mismatch:
  * @param actor Actor probed, its 0x50 byte header is saved and restored.
  * @param position Target position.
  * @return 1 when the position differs from the reached one, otherwise 0.
+ * @behavior The actor tries to move toward a position and stops at geometry. A nonzero result means it stopped short.
  */
 s32 Playerai_ProbeCollisionAdjustedPosition(LevelActor *actor, CVector3 *position) {
     /* The movement probe changes only the 0x50-byte actor prefix. */
@@ -6430,6 +6610,7 @@ s32 Playerai_ProbeCollisionAdjustedPosition(LevelActor *actor, CVector3 *positio
  * @param roundContext Round with the player list.
  * @param position Position to measure from.
  * @return The summed distance.
+ * @behavior The caller gets the total distance from a point to all players that have a camera.
  */
 f32 Playerai_SumActivePlayerDistances(void *roundContext, f32 *position) {
     f32 result;
@@ -6455,6 +6636,7 @@ f32 Playerai_SumActivePlayerDistances(void *roundContext, f32 *position) {
  * Reports whether the player is in state 3 with an upper group walking animation.
  * @param player Player to test.
  * @return 1 when in the group, otherwise 0.
+ * @behavior A nonzero result means the player is walking with an upper body animation of the first group.
  */
 s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player) {
     s32 type;
@@ -6475,6 +6657,7 @@ s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player) {
  * Reports whether the player is in state 3 with a lower group walking animation.
  * @param player Player to test.
  * @return 1 when in the group, otherwise 0.
+ * @behavior A nonzero result means the player is walking with a lower body animation of the second group.
  */
 s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player) {
     s32 type;
@@ -6492,6 +6675,7 @@ s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player) {
  * Reports whether the player's action state is 15.
  * @param player Player to test.
  * @return 1 when the state is 15, otherwise 0.
+ * @behavior A nonzero result means the player is in action state fifteen.
  */
 int Playerai_IsStateFifteen(struct SharedPlayer *player) {
     return player->views5E8.view650_15.actionState == 15;
@@ -6501,6 +6685,7 @@ int Playerai_IsStateFifteen(struct SharedPlayer *player) {
  * Stops the actor's fall on a flagged surface, or places the player at a spawn point when it falls below the scene, and tracks its last grounded position.
  * @param player Player to recover.
  * @param actor Body whose position is checked.
+ * @behavior A player who falls out of the level lands back at a spawn point, and one on a flagged surface stops falling.
  */
 void Playerai_RecoverOutOfBoundsActor(Player *player, LevelActor *actor) {
     void *actorModelEntryResult;
@@ -6538,6 +6723,7 @@ void Playerai_RecoverOutOfBoundsActor(Player *player, LevelActor *actor) {
  * @param soundContext Sound context, unused.
  * @param soundId Sound id.
  * @return Nonzero when the sound is enabled.
+ * @behavior Impact sound 730 follows a profile setting in local play, and every other sound stays on.
  */
 u8 Playerai_GetImpactSoundEnabled(s32 soundContext, s32 soundId) {
     if (soundId == 730) {
@@ -6554,6 +6740,7 @@ u8 Playerai_GetImpactSoundEnabled(s32 soundContext, s32 soundId) {
  * @param slot Light slot that holds the marker.
  * @param kind Light kind to allocate.
  * @param distance Forward offset of the marker.
+ * @behavior A light marker floats in front of the actor at a set distance and follows it each frame.
  */
 void Playerai_UpdateOffsetMarker(Player *actor, CDLight **slot, s32 kind, f32 distance) {
     CDLight *marker;
@@ -6584,6 +6771,7 @@ void Playerai_UpdateOffsetMarker(Player *actor, CDLight **slot, s32 kind, f32 di
  * Releases the marker light held in a slot and clears the slot.
  * @param ownerActor Owner actor, unused.
  * @param markerSlot Slot holding the light.
+ * @behavior The marker light in a slot goes away and the slot is free again.
  */
 void Playerai_ReleaseMarkerSlot(void *ownerActor, s32 *markerSlot) {
     s32 lightHandle;
@@ -6600,6 +6788,7 @@ void Playerai_ReleaseMarkerSlot(void *ownerActor, s32 *markerSlot) {
  * @param id Weapon index.
  * @param mode Mode to test.
  * @return 1 when the flag is set, otherwise 0.
+ * @behavior A nonzero result means the weapon supports the given fire mode.
  */
 int Playerai_HasWeaponModeFlag(short id, int mode) {
     switch (mode) {
@@ -6619,6 +6808,7 @@ int Playerai_HasWeaponModeFlag(short id, int mode) {
 
 /**
  * Empty impact sound hook.
+ * @behavior Does nothing, so an impact makes no extra sound.
  */
 void Playerai_EmptyImpactSoundHook(void) {
 }
@@ -6626,6 +6816,7 @@ void Playerai_EmptyImpactSoundHook(void) {
 /**
  * Toggles the player's action flag mode in single player unless flagged actions are suppressed.
  * @param player Player to change.
+ * @behavior In single player the action flag mode flips each time it is used, unless flagged actions are suppressed.
  */
 void Playerai_ToggleActionFlagMode(Player *player) {
 
@@ -6650,6 +6841,7 @@ void Playerai_ToggleActionFlagMode(Player *player) {
 /**
  * Selects the alternate weapon of the player's current one in single player unless locked or suppressed.
  * @param player Player whose weapon is changed.
+ * @behavior In single player the current weapon swaps to its alternate form unless the weapon is locked or switching is suppressed.
  */
 void Playerai_SelectAlternateWeapon(Player *player) {
     WeaponInfo *weaponDefinition;
@@ -6687,6 +6879,7 @@ void Playerai_SelectAlternateWeapon(Player *player) {
  * Sets the clamped audio level from the height of a flagged surface above its polygon height at a position.
  * @param surface Surface with the flags and triangle.
  * @param position Position to measure at.
+ * @behavior A flagged surface changes the audio level with how high a position sits above it.
  */
 void Playerai_UpdateSurfaceHeightEffect(void *surface, CVector3 *position) {
     f32 first;
@@ -6707,6 +6900,10 @@ void Playerai_UpdateSurfaceHeightEffect(void *surface, CVector3 *position) {
 }
 
 /** Perform no work for callers. */
+/**
+ * Empty hook that follows the surface height effect.
+ * @behavior Does nothing, so the surface effect has no extra step.
+ */
 void Playerai_EmptySurfaceHeightEffectHook(void) {
 }
 
@@ -6715,6 +6912,7 @@ void Playerai_EmptySurfaceHeightEffectHook(void) {
  * @param player Player whose ammo is read.
  * @param requestedWeaponType Weapon type, below 22.
  * @return Nonzero when ammo is available, otherwise 0.
+ * @behavior A nonzero result means the player can still fire the weapon, judged by the ammo class it draws on.
  */
 s32 Playerai_PlayerHasAmmoForWeapon(void *player, s32 requestedWeaponType) {
     void *entry;
@@ -6796,6 +6994,7 @@ s32 Playerai_PlayerHasAmmoForWeapon(void *player, s32 requestedWeaponType) {
 /**
  * Stub that returns zero.
  * @return Always 0.
+ * @behavior Always reports zero, so a state that uses it never reacts.
  */
 int Playerai_ReturnZero(void) {
     char unusedStackPadding[0x10]; /* reserves the original stack frame size */
@@ -6807,6 +7006,7 @@ int Playerai_ReturnZero(void) {
  * @param player Player to change.
  * @param actor Body whose speed and motion state are read.
  * @return 1 when the state was entered, otherwise 0.
+ * @behavior Once the body touches the ground the player returns to standing. The result says whether it did.
  */
 s32 Playerai_TryEnterLandedState(void *player, LevelActor *actor) {
     if (actor->position1.y <= 0.0f && InstHdr_GetActorMotionState(actor) != 0) {
@@ -6822,6 +7022,7 @@ s32 Playerai_TryEnterLandedState(void *player, LevelActor *actor) {
 /**
  * Selects the player's movement animation from its stick speed and model, unless a fire animation is running.
  * @param object Player whose animation is set.
+ * @behavior The player's walking animation follows its stick speed and model, and a firing animation is never interrupted.
  */
 void Playerai_SelectMovementAnimation(Player *object) {
     int suppress = 0;
@@ -6849,11 +7050,16 @@ void Playerai_SelectMovementAnimation(Player *object) {
 }
 
 /** Empty adjacent entry point included in Playerai_SelectMovementAnimation's Splat span. */
+/**
+ * Empty hook that follows the movement animation choice.
+ * @behavior Does nothing, so the animation choice has no extra step.
+ */
 void Playerai_EmptyMovementAnimationHook(void) {
 }
 
 /**
  * Ends the run of the sequence player or sets its state 34, then marks the sequence window enabled and completion cleared.
+ * @behavior The finishing step of a run moves the sequence player on, and the sequence window opens for the next scene.
  */
 void Playerai_AdvanceCurrentRunEndState(void) {
     if (g_playerSequenceActor->respawnHealth == 1) {
@@ -6867,6 +7073,7 @@ void Playerai_AdvanceCurrentRunEndState(void) {
 
 /**
  * Updates the run end of the stored life regeneration player.
+ * @behavior The player remembered for the life regeneration scene gets its run end handled.
  */
 void Playerai_UpdateStoredRunEndPlayer(void) {
     Player_UpdateRunEndPlayer(g_lifeRegenerationTrackRequest);
@@ -6875,6 +7082,7 @@ void Playerai_UpdateStoredRunEndPlayer(void) {
 /**
  * Clears the player's motion words, stun and idle state and selects the idle animation.
  * @param player Player to reset.
+ * @behavior The player stands still, recovers from stun and plays the idle animation.
  */
 void Playerai_ResetMotionAndSelectIdleAnimation(Player *player)
 {
@@ -6899,6 +7107,7 @@ void Playerai_ResetMotionAndSelectIdleAnimation(Player *player)
 /**
  * Resets the controller mode, compacts the cache and releases the resource held by the load state.
  * @param resourceLoadState Load state with the resource handle.
+ * @behavior A loaded player resource is freed and the cache is packed, so the memory is usable again.
  */
 void Playerai_ReleasePlayerResource(ResourceLoadState *resourceLoadState) {
     s32 handle;
@@ -6915,12 +7124,17 @@ void Playerai_ReleasePlayerResource(ResourceLoadState *resourceLoadState) {
 }
 
 /** Preserve the empty hook. */
+/**
+ * Empty hook that follows the player resource release.
+ * @behavior Does nothing, so the release has no extra step.
+ */
 void Playerai_EmptyPlayerResourceHook(void) {
 }
 
 /**
  * Gives the player the frag tag bonus and plays the sound of the frag tag skin at its position.
  * @param player Player that respawns as the tagged one.
+ * @behavior A frag tag player returns with the bonus marker and its skin's voice plays where it stands.
  */
 void Playerai_RespawnFragTagPlayer(void *player) {
     s32 mode;
@@ -6956,6 +7170,7 @@ void Playerai_RespawnFragTagPlayer(void *player) {
  * @param textAddress Address of the text.
  * @param length Length of the text.
  * @return The number of trailing spaces.
+ * @behavior The caller learns how many spaces end a text, so names can be trimmed.
  */
 s32 Playerai_CountTrailingSpaces(s32 textAddress, s32 length) {
     s32 characterIndex;
