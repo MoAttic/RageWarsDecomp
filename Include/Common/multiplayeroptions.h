@@ -34,27 +34,6 @@ struct BodyPlayerUpdateStandingState {
     f32 heading;
 };
 
-struct PlayerSequenceActorView;
-/**
- * @behavior Player actor view used by sequences, exposing the model record index pointer, scale, view pointer, state flags and sequence enable flag.
- */
-struct PlayerSequenceActorView {
-    char pad0[0x14];
-    u16 * modelRecordIndexPointer;
-    char pad14[0x50 - 0x14 - sizeof(u16*)];
-    f32 scaleX;
-    char pad50[0x54 - 0x50 - sizeof(f32)];
-    f32 scaleY;
-    char pad54[0x58 - 0x54 - sizeof(f32)];
-    f32 scaleZ;
-    char pad58[0x5DC - 0x58 - sizeof(f32)];
-    void * view;
-    char pad5DC[0x664 - 0x5DC - sizeof(void*)];
-    u32 stateFlags;
-    char pad664[0x850 - 0x664 - sizeof(u32)];
-    s32 sequenceEnabled;
-};
-
 struct BodyPlayerUpdateWadingState;
 /**
  * @behavior Player body view read while wading, exposing the position, surface pointer, stroke and flags.
@@ -514,8 +493,6 @@ struct Shared_HudPlayer {
     s32 hideLives;
 };
 
-struct PlayerSequenceActorView;
-typedef struct PlayerSequenceActorView PlayerSequenceActorView;
 
 extern float g_playerFlyPitchInputScale;
 

@@ -529,6 +529,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md), [defs](../../Engine/defs.md)
+- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md)
 - Used By: none
 - Related Blobs: none

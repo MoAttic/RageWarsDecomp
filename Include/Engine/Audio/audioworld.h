@@ -12,7 +12,6 @@ extern int g_audioContextInitialized;
 
 
 
-struct AudioSpatialVoiceManagerView;
 struct LinkPair;
 struct SortTable;
 
@@ -62,16 +61,15 @@ extern void Audio_SetVolumeSettingOne(struct GameAudioContext *audioContext, flo
 extern float g_audioLevelIntegerScale;
 
 extern void AudioWorld_RecyclePendingSoundsByIdentifier(struct ChannelSet *channelSet, s32 soundId);
-extern void AudioWorld_StartSpatialVoice(struct AudioSpatialVoiceManagerView *manager, s32 index, s32 owner, CVector3 *position);
+extern void AudioWorld_StartSpatialVoice(struct ChannelSet *manager, s32 index, s32 owner, CVector3 *position);
 extern void AudioWorld_InitializeVoiceListSentinel(void *sentinel, s32 owner);
 extern void *AudioWorld_UnlinkChannelNode(struct LinkPair *channelNode);
 struct Cache;
 void AudioWorld_DispatchPendingSounds(struct Cache *cache);
 struct ChannelSet;
 void AudioWorld_InitializePendingSoundPool(struct ChannelSet *set, s32 owner);
-struct AudioPriorityQueueManagerView;
 struct Vec3Words;
-s32 AudioWorld_QueuePrioritizedSound(struct AudioPriorityQueueManagerView *manager, void *desc, struct Vec3Words *position, s32 volume, s32 extra);
+s32 AudioWorld_QueuePrioritizedSound(struct ChannelSet *manager, void *desc, struct Vec3Words *position, s32 volume, s32 extra);
 struct Lists;
 void AudioWorld_RecyclePendingSoundsByFlags(struct Lists *lists, s32 matchingFlags);
 struct AudioPendingSoundListOwner;

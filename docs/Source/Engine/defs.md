@@ -4,21 +4,11 @@
 
 # defs
 
-Source: `Include/Engine/defs.h`, `Source/Engine/defs.c`
+Source: `Source/Engine/defs.c`
 
 ## Data
 
-### struct LightNode
-
-```c
-struct LightNode
-```
-
-Node of a dynamic light list.
-
-Behavior:
-
-- Holds the light data pointer, the intensity, three position halves and an active flag.
+None.
 
 ## Functions
 
@@ -399,6 +389,6 @@ Behavior:
 
 ## Related
 
-- Uses: [gameplay_camera](../../Include/Common/gameplay_camera.md), [lightdata](../../Include/Common/lightdata.md), [objb](../../Include/Common/objb.md), [types](../../Include/types.md)
-- Used By: [Source/Achieve/match](../Achieve/match.md), [Source/Achieve/results](../Achieve/results.md), [actor](../Ai/Nav/actor.md), [nav](../Ai/nav.md), [camera](../Camera/camera.md), [RAXPlayer](Audio/RAXPlayer.md), [audioworld](Audio/audioworld.md), [Source/Engine/Cache/cache](Cache/cache.md), [gobjinst](Instance/gobjinst.md), [vhandler](Virtual/vhandler.md), [particle](particle.md), [Source/Engine/scene](scene.md), [Source/Engine/session](session.md), [volume](volume.md), [focus](../Frontend/focus.md), [menu_choice](../Frontend/menu_choice.md), [Source/Menu/Items/game](../Menu/Items/game.md), [Source/Menu/Items/player](../Menu/Items/player.md), [playerstate](../Menu/Misc/playerstate.md), [button](../Menu/Pak/button.md), [note](../Menu/Pak/note.md), [profile](../Menu/Pak/profile.md), [snapshot](../Menu/Pak/snapshot.md), [timer](../Menu/Pak/timer.md), [character_unlocks](../Menu/character_unlocks.md), [Source/Menu/pak](../Menu/pak.md), [unlocklist](../Menu/unlocklist.md), [Source/Ovlgame/scene](../Ovlgame/scene.md), [scenariosetupscreen](../Ui/Tsmos/Screens/scenariosetupscreen.md), [Source/achieve](../achieve.md), [ai](../ai.md), [linkdata](../linkdata.md), [Source/menu](../menu.md), [options](../options.md)
+- Uses: [gameplay_camera](../../Include/Common/gameplay_camera.md)
+- Used By: none
 - Related Blobs: none

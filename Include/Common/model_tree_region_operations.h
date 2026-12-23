@@ -47,24 +47,6 @@ union RegionVertexReference {
     u16 * modelTreeNode;
 };
 
-struct RegionTriangleVertexView;
-/**
- * @behavior Region triangle exposing three vertex pointers and the three branch references that belong to those vertices.
- */
-struct RegionTriangleVertexView {
-    char pad0[0x4];
-    char * firstVertex;
-    char pad4[0x8 - 0x4 - sizeof(char*)];
-    char * secondVertex;
-    char pad8[0xC - 0x8 - sizeof(char*)];
-    char * thirdVertex;
-    char padC[0x10 - 0xC - sizeof(char*)];
-    RegionVertexReference firstBranch;
-    char pad10[0x14 - 0x10 - sizeof(RegionVertexReference)];
-    RegionVertexReference secondBranch;
-    char pad14[0x18 - 0x14 - sizeof(RegionVertexReference)];
-    RegionVertexReference thirdBranch;
-};
 
 
 
@@ -72,9 +54,6 @@ struct RegionTriangleVertexView {
 extern float g_lightVolumeSphereLookupScale;
 
 extern float g_lightVolumePositiveBound;
-
-struct RegionTriangleVertexView;
-typedef struct RegionTriangleVertexView RegionTriangleVertexView;
 
 extern float g_lightVolumeNegativeBound;
 

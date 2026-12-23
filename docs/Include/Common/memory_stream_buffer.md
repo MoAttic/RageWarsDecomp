@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](measured_storage.md) | [Up](../../Home.md) | [Next](menu_initializeoptionsscene.md)
+[Prev](measured_storage.md) | [Up](../../Home.md) | [Next](menu_match_globals.md)
 
 # memory_stream_buffer
 

@@ -344,18 +344,6 @@ Behavior:
 
 - Views a live player object record, exposing its position, source handle, resource block, yaw, actor block, controller state, resource handles and cooldown.
 
-### struct RulesWeaponsDrawTintedPlayer
-
-```c
-struct RulesWeaponsDrawTintedPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the rules fields read when drawing a tinted player, namely the team setting at offset 0x54 and the color byte at offset 0x73.
-
 ### struct Round
 
 ```c

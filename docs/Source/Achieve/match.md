@@ -87,6 +87,6 @@ Returns: The text for the reward, or null when the code has no text.
 
 ## Related
 
-- Uses: [match_getresulttext](../../Include/Achieve/match_getresulttext.md), [stagepreset](../../Include/Common/stagepreset.md), [defs](../Engine/defs.md)
+- Uses: [match_getresulttext](../../Include/Achieve/match_getresulttext.md), [stagepreset](../../Include/Common/stagepreset.md)
 - Used By: none
 - Related Blobs: none

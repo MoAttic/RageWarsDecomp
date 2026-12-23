@@ -92,18 +92,6 @@ Behavior:
 
 - Match score screen state with its transition values, embedded model preview, player rows and kill, score and ratio text.
 
-### struct PlayerCountSettingsSlotView
-
-```c
-struct PlayerCountSettingsSlotView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player count settings slot view exposing the active flag at offset 0x78 and the slot index at offset 0x7F.
-
 ## Functions
 
 None.

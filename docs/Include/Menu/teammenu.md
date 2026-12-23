@@ -80,18 +80,6 @@ Behavior:
 
 - Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
 
-### struct Entry34
-
-```c
-struct Entry34
-```
-
-A weapon entry with its weapon id, info pointer, owned flag and position.
-
-Behavior:
-
-- Describes a weapon the wheel can show and whether the player owns it.
-
 ### struct Entry
 
 ```c

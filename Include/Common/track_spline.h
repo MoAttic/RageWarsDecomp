@@ -25,8 +25,6 @@ struct TrackTimedItemEvent {
     s32 index;
 };
 
-struct RecordMenuProcessTrackItemEvents;
-typedef struct RecordMenuProcessTrackItemEvents RecordMenuProcessTrackItemEvents;
 
 
 struct TrackOverlayIdEntry;
@@ -148,22 +146,6 @@ extern void *CTrackResource_GetRecordPayload(void *value);
 
 extern void *Menu_GetTrackCues(void);
 
-struct RecordMenuProcessTrackItemEvents;
-/**
- * @behavior Track item record read by menu event processing with its resource, start and end times and active and pending flags.
- */
-struct RecordMenuProcessTrackItemEvents {
-    char pad0[4];
-    s32 resource;
-    char pad8[0x14];
-    f32 time;
-    char pad20[0x14];
-    f32 endTime;
-    char pad38[0x18];
-    s32 active;
-    char pad54[4];
-    s32 pending;
-};
 
 extern s32 Menu_GetTrackClipCount(void);
 

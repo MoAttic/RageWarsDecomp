@@ -8,18 +8,6 @@ Source: `Include/Actors/vertex_light_and_actor_views.h`
 
 ## Data
 
-### struct TriggerSoundIdView
-
-```c
-struct TriggerSoundIdView
-```
-
-Trigger field that holds a sound id.
-
-Behavior:
-
-- A trigger reads the sound id it plays through this layout.
-
 ### struct TriggerActorTransformView
 
 ```c

@@ -1014,7 +1014,7 @@ No docblock yet.
 ### AudioWorld_QueuePrioritizedSound
 
 ```c
-s32 AudioWorld_QueuePrioritizedSound(AudioPriorityQueueManagerView *manager, void *desc, Vec3Words *position, s32 volume, s32 extra);
+s32 AudioWorld_QueuePrioritizedSound(ChannelSet *manager, void *desc, Vec3Words *position, s32 volume, s32 extra);
 ```
 
 Queues a sound in the priority ordered pending list.
@@ -1128,7 +1128,7 @@ Parameters:
 ### AudioWorld_StartSpatialVoice
 
 ```c
-void AudioWorld_StartSpatialVoice(AudioSpatialVoiceManagerView *manager, s32 index, s32 owner, CVector3 *position);
+void AudioWorld_StartSpatialVoice(ChannelSet *manager, s32 index, s32 owner, CVector3 *position);
 ```
 
 Starts a spatial voice from a scene entry.
@@ -1252,6 +1252,6 @@ Returns: 1 when found, otherwise 0.
 
 ## Related
 
-- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md)
+- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

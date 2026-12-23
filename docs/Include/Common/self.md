@@ -68,18 +68,6 @@ Behavior:
 
 - State of the wheel probe that holds an active flag, a timer, two sets of eight probe values, a level and a ready flag.
 
-### struct SweepHit
-
-```c
-struct SweepHit
-```
-
-No docblock yet.
-
-Behavior:
-
-- Result of a sweep test that exposes the hit position at offset 0xE4 and the kind of surface hit.
-
 ### struct WheelProbeClipState
 
 ```c

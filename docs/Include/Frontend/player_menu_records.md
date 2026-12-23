@@ -56,18 +56,6 @@ Behavior:
 
 - Lets the unlock screen read the key id of each entry in the key table.
 
-### struct PlayerFrontendCountOpenPlayerSlots
-
-```c
-struct PlayerFrontendCountOpenPlayerSlots
-```
-
-Partial view of a 0x96 byte player slot whose active flag sits at offset 0x78.
-
-Behavior:
-
-- Lets the slot counter tell which player slots are in use.
-
 ### struct PlayerRecord
 
 ```c

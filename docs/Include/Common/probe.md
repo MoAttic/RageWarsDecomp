@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_sequence_state.md) | [Up](../../Home.md) | [Next](propgeometry.md)
+[Prev](player_score_table.md) | [Up](../../Home.md) | [Next](propgeometry.md)
 
 # probe
 

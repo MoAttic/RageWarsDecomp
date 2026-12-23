@@ -18,8 +18,6 @@ extern float g_playerHudSprite201HeightScale;
 struct Player;
 extern int Playerai_SelectedWeaponUsesAmmo(struct Player *actor);
 
-struct FragTagMatchRulesView;
-typedef struct FragTagMatchRulesView FragTagMatchRulesView;
 
 
 
@@ -35,16 +33,6 @@ extern void Playerai_UpdateCountdown(void *player);
 extern void Playerai_DrawHudSprite1FB(void *unusedPlayer, struct ScreenRectangle *viewport);
 
 
-struct FragTagMatchRulesView;
-/**
- * @behavior Overlays the match rules record to expose the frag tag mode byte and the started flag.
- */
-struct FragTagMatchRulesView {
-    char pad0[0xD];
-    unsigned char mode;
-    char padE[0x1D - 0xE];
-    unsigned char started;
-};
 
 struct PlayerDamageOverTimeView;
 typedef struct PlayerDamageOverTimeView PlayerDamageOverTimeView;

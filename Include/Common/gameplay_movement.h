@@ -97,14 +97,6 @@ struct Shared_CharInfo {
 };
 
 
-typedef struct Shared_Floor Shared_Floor;
-/**
- * @behavior Partial view of a floor record that exposes the floor height at its y field.
- */
-struct Shared_Floor {
-    char pad0[0xE8];
-    f32 y; /* +0xE8: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-};
 
 
 typedef struct Shared_Profile Shared_Profile;

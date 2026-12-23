@@ -56,18 +56,6 @@ Behavior:
 
 - Describes the animation of a static model with its kind, gate, keys, argument, scene visibility flags and period.
 
-### struct StaticModelMaterialDescriptor
-
-```c
-struct StaticModelMaterialDescriptor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Describes the material of a static model with its key byte at offset 0xE and its argument byte.
-
 ### struct ResourceOwner
 
 ```c

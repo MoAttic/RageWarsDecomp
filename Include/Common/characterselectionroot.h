@@ -62,8 +62,6 @@ struct CharacterVariantSelectionEntry {
 
 
 
-struct MatchMenuApplySlotValueGfx;
-typedef struct MatchMenuApplySlotValueGfx MatchMenuApplySlotValueGfx;
 
 struct StateFlags;
 
@@ -132,7 +130,6 @@ struct RosterSlot {
 
 
 
-struct MatchMenuApplySlotValueGfx;
 
 struct StateMenuCancelCharacterConfirmation;
 /**

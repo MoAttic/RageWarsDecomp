@@ -56,30 +56,6 @@ Behavior:
 
 - Runtime record of one player. Holds actor parts, position, orientation, movement and weapon flags, controller state, profile links and HUD data.
 
-### struct ScreenMessageTextView
-
-```c
-struct ScreenMessageTextView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a screen message exposing its text pointer.
-
-### struct Course
-
-```c
-struct Course
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a race course exposing the lap count at offset 0x28.
-
 ### struct CCameraText_t
 
 ```c

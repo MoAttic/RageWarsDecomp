@@ -82,8 +82,6 @@ extern double g_dialogUnsignedTimeCorrection;
 
 
 
-struct AudioPlaybackContextView;
-typedef struct AudioPlaybackContextView AudioPlaybackContextView;
 
 
 
@@ -92,14 +90,6 @@ typedef struct AudioPlaybackContextView AudioPlaybackContextView;
 struct SongHeader;
 typedef struct SongHeader SongHeader;
 
-struct Bank;
-/**
- * @behavior Partial view of an audio bank exposing its song table pointer at offset 0x2B50.
- */
-struct Bank {
-    char pad0[0x2B50];
-    void *songs;
-};
 
 struct DialogPlaybackPlayer;
 
@@ -116,22 +106,6 @@ struct Resource {
 
 struct DialogGroupPlayer;
 typedef struct DialogGroupPlayer DialogGroupPlayer;
-
-struct AudioPlaybackContextView;
-/**
- * @behavior Partial view of the audio playback context with song table, resource index table, volume percent and music attenuation flag.
- */
-struct AudioPlaybackContextView {
-    char pad[0x2B50];
-    s32 songs;
-    char p54[12];
-    s32 resourceIndexTable;
-    s32 resourceIndexCount;
-    char p68[60];
-    f32 volumePercent;
-    char pa8[16];
-    s32 musicAttenuated;
-};
 
 struct QueueRec;
 typedef struct QueueRec QueueRec;
@@ -160,14 +134,14 @@ typedef struct BankAudioStartDialogGroup BankAudioStartDialogGroup;
 
 extern int g_lastResumedPoolSoundHandle;
 
-struct AudioPlaybackContextView;
+struct GameAudioContext;
 struct IntPair;
 struct Track;
 /**
  * @behavior Music track state with its sequence and player, playback flags, base and current volume, and fade parameters.
  */
 struct Track {
-    struct AudioPlaybackContextView *context;
+    struct GameAudioContext *context;
     s32 sequenceLoaded;
     struct IntPair *sequenceTable;
     ALCMidiHdr *midiHeader;
@@ -183,7 +157,7 @@ struct Track {
     f32 fadeStep;
     s32 gainOverride;
     f32 overrideGain;
-    f32 fadeResetValue; /* fade reset value */
+    f32 targetGain; /* gain the override fades toward */
 };
 
 

@@ -92,18 +92,6 @@ Behavior:
 
 - Track overlay entry identified by two ids followed by opaque padding.
 
-### struct RecordMenuProcessTrackItemEvents
-
-```c
-struct RecordMenuProcessTrackItemEvents
-```
-
-No docblock yet.
-
-Behavior:
-
-- Track item record read by menu event processing with its resource, start and end times and active and pending flags.
-
 ### struct ScreenRectangle
 
 ```c

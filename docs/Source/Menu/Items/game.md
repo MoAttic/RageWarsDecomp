@@ -558,6 +558,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [defs](../../Engine/defs.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md)
 - Used By: none
 - Related Blobs: none

@@ -7,6 +7,7 @@
 #include "Engine/defs.h"
 #include "Data/Engine/Audio/audio_tables.h"
 #include "Engine/session.h"
+#include "Common/audio_context.h"
 
 /* AUDIO.CPP */
 
@@ -53,10 +54,10 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
         ((u8 *)&g_dialogDecodeStreamRecord->head)[4] = 2;
         ((s32 *)&g_dialogDecodeStreamRecord->head)[2] = 0;
         index = player->song * 2;
-        header = SetN64_GetPackSection(player->bank->songs, index);
+        header = SetN64_GetPackSection(player->bank->sequenceIndex, index);
         player->tempoScale = header->tempo * 0.01f;
         player->volume = header->volume;
-        sequence = SetN64_GetPackSection(player->bank->songs, index | 1);
+        sequence = SetN64_GetPackSection(player->bank->sequenceIndex, index | 1);
         ((void **)&g_dialogDecodeStreamRecord->head)[-1] = sequence;
         g_dialogDefaultSample->key = Audio_InitDecodeStream(sequence, 22050, &rate);
         player->state = 3;
@@ -216,12 +217,12 @@ s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid) {
     s32 total;
     s32 entry;
     s32 draw;
-    AudioPlaybackContextView *table;
+    GameAudioContext *table;
     s32 result;
 
     total = 0;
     table = *dialogPlayer;
-    if (Defs_FindSortedGroupRange(table->resourceIndexTable, table->resourceIndexCount, id, &first, &last) == 0) {
+    if (Defs_FindSortedGroupRange((u32 *)table->sequenceData, table->sequenceCount, id, &first, &last) == 0) {
         return -1;
     }
     result = first;
@@ -262,7 +263,7 @@ void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
     s32 tempo;
     SongHeader *song;
 
-    song = SetN64_GetPackSection(player->bank->songs, songIndex * 2);
+    song = SetN64_GetPackSection(player->bank->sequenceIndex, songIndex * 2);
     tempo = song->tempo;
     tempoValue = (f64) tempo;
     if (tempo < 0) {
@@ -270,7 +271,7 @@ void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
     }
     player->tempoScale = (f32) tempoValue * g_dialogTempoScale;
     player->volume = (f32) song->volume;
-    SetN64_GetPackSection(player->bank->songs, (songIndex * 2) | 1);
+    SetN64_GetPackSection(player->bank->sequenceIndex, (songIndex * 2) | 1);
 }
 
 /**

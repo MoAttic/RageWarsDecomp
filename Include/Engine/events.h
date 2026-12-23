@@ -45,7 +45,6 @@ typedef struct Shield Shield;
 
 struct Shield;
 struct ActorEmitterSource;
-struct CameraEventsSpawnAttachedEffect;
 struct BoxContactActor;
 struct ContextEventsStartActorEmitter;
 struct EffectSpawnSourceView;
@@ -216,16 +215,6 @@ struct TripleEventsFireWithinHeightRange {
     s32 z;
 };
 
-/**
- * Camera fields the attached effect event reads.
- *
- * @behavior Holds the camera position and the offset of the attached effect.
- */
-struct CameraEventsSpawnAttachedEffect {
-    char pad0[0xE4];
-    CVector3 position;
-    CVector3 offset;
-};
 
 /**
  * Fields of the source object of a spawned effect.

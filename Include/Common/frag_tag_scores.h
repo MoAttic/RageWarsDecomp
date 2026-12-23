@@ -494,8 +494,6 @@ typedef struct Root Root;
 struct MenuWeaponsUpdateWorldPlayers;
 typedef struct MenuWeaponsUpdateWorldPlayers MenuWeaponsUpdateWorldPlayers;
 
-struct RulesWeaponsDrawTintedPlayer;
-typedef struct RulesWeaponsDrawTintedPlayer RulesWeaponsDrawTintedPlayer;
 
 struct TransientDamagePlayerView;
 typedef struct TransientDamagePlayerView TransientDamagePlayerView;
@@ -561,16 +559,6 @@ typedef struct FragTagPlayerListNode FragTagPlayerListNode;
 
 struct Player;
 
-struct RulesWeaponsDrawTintedPlayer;
-/**
- * @behavior Views the rules fields read when drawing a tinted player, namely the team setting at offset 0x54 and the color byte at offset 0x73.
- */
-struct RulesWeaponsDrawTintedPlayer {
-    char pad0[0x54];
-    s32 teams;
-    char pad58[0x73 - 0x58];
-    u8 colour;
-};
 
 extern float g_playerMatchCountdownFractionLimit;
 

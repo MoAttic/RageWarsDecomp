@@ -781,8 +781,8 @@ s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 prior
         return -1;
     }
     if (ids->slots[selected] == -1) {
-        waiting = ((VoiceQueueNode *)&context->view[4])->next;
-        if (waiting != (VoiceQueueNode *)&context->view[4] && waiting->priority > priority) {
+        waiting = ((VoiceQueueNode *)&context->pendingSounds.free)->next;
+        if (waiting != (VoiceQueueNode *)&context->pendingSounds.free && waiting->priority > priority) {
             return -1;
         }
         return selected;

@@ -2653,7 +2653,7 @@ void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
  * @param sequenceType Sequence type to start.
  * @behavior A scripted sequence takes over the player only when its model and current state allow it, and otherwise nothing changes.
  */
-void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void *bodyActor, s32 sequenceType)
+void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 sequenceType)
 {
     s32 enabled;
     u32 resource_flags;
@@ -2663,8 +2663,8 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
     enabled = 1;
     resource_flags = 0;
 
-    if (playerActor->modelRecordIndexPointer != 0) {
-        resource = Scene_GetModelRecordByIndexPointer(&g_world, playerActor->modelRecordIndexPointer);
+    if (playerActor->model14 != 0) {
+        resource = Scene_GetModelRecordByIndexPointer(&g_world, (u16 *)playerActor->model14);
         if (resource != 0) {
             resource_flags = ((struct Character *)(resource))->resourceFlagBits;
         }
@@ -2673,7 +2673,7 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
     if (g_world.visibilityEnabled != 0) {
         enabled = 0;
     }
-    if (playerActor->stateFlags & 0x8000) {
+    if (playerActor->sequenceFlags & 0x8000) {
         enabled = 0;
     }
     if (g_world.visibilityEnabled != 0) {
@@ -2685,7 +2685,7 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
     if (sequenceType == 12) {
         enabled = 0;
     }
-    if (playerActor->stateFlags & 0x8000) {
+    if (playerActor->sequenceFlags & 0x8000) {
         enabled = 0;
     }
     if (resource_flags & 0x1000000) {
@@ -2696,7 +2696,7 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
         enabled = 0;
     }
 
-    playerActor->sequenceEnabled = enabled;
+    playerActor->shortSequenceState = enabled;
     if (enabled != 0) {
         if (sequenceType == 50) {
             void *data;
@@ -2710,15 +2710,15 @@ void Playerai_TryStartPlayerSequence(PlayerSequenceActorView *playerActor, void 
             }
         }
         g_playerSequenceWindowEnabled = 0;
-        g_playerSequenceActor = (Player *)playerActor;
+        g_playerSequenceActor = playerActor;
         CCinema_RequestTrackWithCallbacks(sequenceType, 0, (VoidCallback)&g_playerSequenceCallbacks);
     }
 
     resource = Scene_FindActorDefinition(&g_world, -1, 3141);
     if (resource != 0) {
-        playerActor->scaleX = ((struct Character *)(resource))->scaleX;
-        playerActor->scaleY = ((struct Character *)(resource))->scaleY;
-        playerActor->scaleZ = ((struct Character *)(resource))->scaleZ;
+        playerActor->scale.x = ((struct Character *)(resource))->scaleX;
+        playerActor->scale.y = ((struct Character *)(resource))->scaleY;
+        playerActor->scale.z = ((struct Character *)(resource))->scaleZ;
     }
 }
 

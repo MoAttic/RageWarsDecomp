@@ -238,6 +238,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [menuselectionmessage](../../Include/Common/menuselectionmessage.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [g_unlockgatedlistscreen](../../Include/Data/g_unlockgatedlistscreen.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [defs](../Engine/defs.md)
+- Uses: [menuselectionmessage](../../Include/Common/menuselectionmessage.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [g_unlockgatedlistscreen](../../Include/Data/g_unlockgatedlistscreen.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md)
 - Used By: none
 - Related Blobs: none

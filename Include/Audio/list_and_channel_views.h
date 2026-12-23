@@ -14,16 +14,6 @@ struct Lists {
     AudioPendingFlagsNode second;
 };
 /**
- * Spatial voice manager fields.
- * @behavior The manager keeps its scene and its active and free voice link lists in this layout.
- */
-struct AudioSpatialVoiceManagerView {
-    struct AudioScene *scene;
-    AudioPendingSoundLinks active;
-    char padC[0xCC];
-    AudioPendingSoundLinks free;
-};
-/**
  * Previous and next links of a voice list.
  * @behavior Voice lists chain their nodes through these two pointers.
  */
@@ -43,16 +33,6 @@ struct AudioSoundCell {
     s32 frame;
     char pad14[0x44 - 0x14];
     char data[0xCC - 0x44];
-};
-/**
- * Priority queue manager fields.
- * @behavior The manager keeps its scene and its active and free queues of prioritized sounds in this layout.
- */
-struct AudioPriorityQueueManagerView {
-    s32 *scene;
-    LinkAudioWorldQueuePrioritizedSound active;
-    char padC[0xCC];
-    LinkAudioWorldQueuePrioritizedSound free;
 };
 /**
  * A pair of link pointers.

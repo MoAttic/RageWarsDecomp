@@ -135,20 +135,6 @@ struct TeamMenu {
 
 struct TeamMenu;
 
-struct Entry34;
-/**
- * A weapon entry with its weapon id, info pointer, owned flag and position.
- * @behavior Describes a weapon the wheel can show and whether the player owns it.
- */
-struct Entry34 {
-    char pad0[0x1C];
-    s32 weapon;
-    void *info;
-    s32 owned;
-    f32 x;
-    s32 y;
-    f32 z;
-};
 
 
 struct TeamMenu;
@@ -168,8 +154,6 @@ struct Entry {
     s32 enabled;
 };
 
-struct Entry34;
-typedef struct Entry34 Entry34;
 
 
 struct TeamMenuIconView;

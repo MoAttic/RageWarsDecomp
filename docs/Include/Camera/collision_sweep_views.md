@@ -8,18 +8,6 @@ Source: `Include/Camera/collision_sweep_views.h`
 
 ## Data
 
-### struct CollisionState
-
-```c
-struct CollisionState
-```
-
-Two activity words of a collision actor.
-
-Behavior:
-
-- A collision sweep reads whether the actor is active through this layout.
-
 ### struct UnicolMotionSettings
 
 ```c

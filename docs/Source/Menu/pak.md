@@ -895,6 +895,6 @@ Returns: the style that matches the item's style flags.
 
 ## Related
 
-- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../Include/Menu/bound.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menu_box](../../Include/Menu/menu_box.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../Include/Menu/pak_load.md), [pak_records](../../Include/Menu/pak_records.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md), [defs](../Engine/defs.md)
+- Uses: [game_session](../../Include/Common/game_session.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../Include/Menu/bound.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menu_box](../../Include/Menu/menu_box.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../Include/Menu/pak_load.md), [pak_records](../../Include/Menu/pak_records.md), [types](../../Include/types.md), [player_updateplayercamera](../Ai/player_updateplayercamera.md)
 - Used By: none
 - Related Blobs: none

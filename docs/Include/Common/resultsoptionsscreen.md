@@ -32,18 +32,6 @@ Behavior:
 
 - Row of the player settings options that stores a portrait image id and per-slot scale, distance, position and light values.
 
-### struct ResultsPreviewProfile
-
-```c
-struct ResultsPreviewProfile
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial profile view for the results preview that exposes the single, versus, three and four player flag arrays of five bytes each.
-
 ### struct Pair
 
 ```c

@@ -32,9 +32,9 @@ void Audio_UpdateMusicPlayback(Track *queue) {
     s32 i;
     s32 nextPlaybackState;
     ALCMidiHdr *sequenceData;
-    AudioPlaybackContextView *sequenceContext;
+    GameAudioContext *sequenceContext;
     struct Resource *sequenceInfo;
-    AudioPlaybackContextView *volumeContext;
+    GameAudioContext *volumeContext;
     ALCMidiHdr *selectedSequence;
     playbackState = queue->playbackState;
     switch (playbackState) { /* irregular */
@@ -69,12 +69,12 @@ void Audio_UpdateMusicPlayback(Track *queue) {
         nextPlaybackState = 16;
         if (requestedSequence != -1) {
             sequenceContext = queue->context;
-            sortedValueResult = Defs_FindSortedValue(sequenceContext->resourceIndexTable, sequenceContext->resourceIndexCount, requestedSequence);
+            sortedValueResult = Defs_FindSortedValue(sequenceContext->sequenceData, sequenceContext->sequenceCount, requestedSequence);
             sectionIndex = sortedValueResult;
             if (sectionIndex != -1) {
                 sectionIndex *= 2;
-                sequenceData = SetN64_GetPackSection(queue->context->songs, sectionIndex | 1);
-                sequenceInfo = SetN64_GetPackSection(queue->context->songs, sectionIndex);
+                sequenceData = SetN64_GetPackSection(queue->context->sequenceIndex, sectionIndex | 1);
+                sequenceInfo = SetN64_GetPackSection(queue->context->sequenceIndex, sectionIndex);
                 queue->baseVolume = (s32) sequenceInfo->baseVolume;
                 sequenceFadeDuration = Menu_ExpandFloatHighWord(sequenceInfo->durationHighWord);
                 queue->fadeDuration = sequenceFadeDuration;
@@ -103,7 +103,7 @@ void Audio_UpdateMusicPlayback(Track *queue) {
                 alCSPSetChlFXMix(queue->sequencePlayer, i & 0xFF, 0);
                 i += 1;
             } while (i < 20);
-            initialVolume = (f32) queue->baseVolume * (queue->context->volumePercent * *(&g_musicDefaultFadeAndVolumeScale+1));
+            initialVolume = (f32) queue->baseVolume * (queue->context->green * *(&g_musicDefaultFadeAndVolumeScale+1));
             alCSPSetVol(queue->sequencePlayer, (s16) (s32) (initialVolume * g_musicVolumeAndFadeScale));
             queue->currentVolume = initialVolume;
             alCSPPlay(queue->sequencePlayer);
@@ -121,13 +121,13 @@ void Audio_UpdateMusicPlayback(Track *queue) {
         } else {
             if (queue->gainOverride != 0) {
                 targetVolume = (f32) queue->baseVolume;
-                targetVolume *= queue->context->volumePercent * *(&g_musicVolumeAndFadeScale+1);
+                targetVolume *= queue->context->green * *(&g_musicVolumeAndFadeScale+1);
                 targetVolume *= queue->overrideGain;
                 goto block_37;
             }
             volumeContext = queue->context;
-            targetVolume = (f32) queue->baseVolume * (volumeContext->volumePercent * g_musicPlaybackVolumeScale);
-            if (volumeContext->musicAttenuated != 0) {
+            targetVolume = (f32) queue->baseVolume * (volumeContext->green * g_musicPlaybackVolumeScale);
+            if (volumeContext->dialogEnabled != 0) {
                 targetVolume *= g_musicDuckedVolumeScale;
             }
             if (targetVolume != queue->currentVolume) {
@@ -203,23 +203,23 @@ void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD
  * @param queue Music track state.
  */
 void Audio_UpdateMusicFade(void *queue) {
-    MusicTrackVolumeView *o = queue;
+    Track *o = queue;
     f32 currentGain;
     f32 targetGain;
     f32 nextGain;
     s32 nextVolume;
 
-    if (o->flags & 2) {
-        alCSPSetVol(o->sequencePlayer, (s16)o->volume);
-        nextVolume = (s32) ((f32) o->volume - o->fadeStep);
-        o->volume = nextVolume;
+    if (o->playbackFlags & 2) {
+        alCSPSetVol(o->sequencePlayer, (s16)o->fadeStartVolume);
+        nextVolume = (s32) ((f32) o->fadeStartVolume - o->fadeStep);
+        o->fadeStartVolume = nextVolume;
         if (nextVolume <= 0) {
-            o->volume = 0;
+            o->fadeStartVolume = 0;
             alCSPStop(o->sequencePlayer);
-            o->flags |= 4;
+            o->playbackFlags |= 4;
         }
-    } else if (o->gainOverrideActive != 0) {
-        currentGain = o->currentGain;
+    } else if (o->gainOverride != 0) {
+        currentGain = o->overrideGain;
         targetGain = o->targetGain;
         if (targetGain < currentGain) {
             nextGain = currentGain - g_musicFadeGainStep;
@@ -236,7 +236,7 @@ void Audio_UpdateMusicFade(void *queue) {
             clamp:
             nextGain = targetGain;
             store:
-            o->currentGain = nextGain;
+            o->overrideGain = nextGain;
         }
     }
 }
@@ -264,11 +264,11 @@ s32 Audio_LoadMusicSequence(Track *state, s32 index) {
     ALCMidiHdr *selected;
     Resource *command;
     f32 duration;
-    selection = Defs_FindSortedValue(state->context->resourceIndexTable, state->context->resourceIndexCount, index);
+    selection = Defs_FindSortedValue(state->context->sequenceData, state->context->sequenceCount, index);
     if (selection != -1) {
         selection *= 2;
-        selected = SetN64_GetPackSection(state->context->songs, selection | 1);
-        command = SetN64_GetPackSection(state->context->songs, selection);
+        selected = SetN64_GetPackSection(state->context->sequenceIndex, selection | 1);
+        command = SetN64_GetPackSection(state->context->sequenceIndex, selection);
         state->baseVolume = command->baseVolume;
 #if defined(VERSION_EU)
         duration = Menu_ExpandFloatHighWord(command->durationHighWord);
@@ -318,7 +318,7 @@ void Audio_FadeOutMusic(MusicFadeState *musicState) {
  */
 void Audio_EnableMusicGainOverride(Track *track) {
     track->gainOverride = 1;
-    track->fadeResetValue = 0;
+    track->targetGain = 0;
 }
 
 /**
@@ -328,7 +328,7 @@ void Audio_EnableMusicGainOverride(Track *track) {
  * @param track Music track.
  */
 void Audio_DisableMusicGainOverride(Track *track) {
-    track->fadeResetValue = g_defaultMusicGain;
+    track->targetGain = g_defaultMusicGain;
     track->gainOverride = 0;
 }
 
@@ -367,11 +367,11 @@ void *Sequencer_SelectTrackSequence(Track *state, s32 index) {
     void *result;
     Resource *command;
     f32 duration;
-    selection = Defs_FindSortedValue(state->context->resourceIndexTable, state->context->resourceIndexCount, index);
+    selection = Defs_FindSortedValue(state->context->sequenceData, state->context->sequenceCount, index);
     if (selection != -1) {
         selection *= 2;
-        result = SetN64_GetPackSection(state->context->songs, selection | 1);
-        command = SetN64_GetPackSection(state->context->songs, selection);
+        result = SetN64_GetPackSection(state->context->sequenceIndex, selection | 1);
+        command = SetN64_GetPackSection(state->context->sequenceIndex, selection);
         state->baseVolume = command->baseVolume;
 #if defined(VERSION_EU)
         duration = Menu_ExpandFloatHighWord(command->durationHighWord);
@@ -410,16 +410,16 @@ void Sequencer_SetTrackVolume(void *trackState, f32 volume) {
  * @param trackState Music track.
  */
 void Sequencer_UpdateTrackVolume(void *trackState) {
-    MusicTrackVolumeView *o = trackState;
+    Track *o = trackState;
     f32 effectiveVolume;
     GameAudioContext *context;
 
-    if (o->gainOverrideActive != 0) {
+    if (o->gainOverride != 0) {
         f32 prod = o->context->green;
         prod = prod * g_sequencerOverrideVolumePercentScale;
         effectiveVolume = (f32) (o->baseVolume);
         effectiveVolume = effectiveVolume * prod;
-        effectiveVolume = effectiveVolume * o->currentGain;
+        effectiveVolume = effectiveVolume * o->overrideGain;
         goto do_update;
     }
     context = o->context;
@@ -427,10 +427,10 @@ void Sequencer_UpdateTrackVolume(void *trackState) {
     if (context->dialogEnabled != 0) {
         effectiveVolume = effectiveVolume * (0.699999988079071f);
     }
-    if (effectiveVolume != o->appliedVolume) {
+    if (effectiveVolume != o->currentVolume) {
         do_update:
         alCSPSetVol(o->sequencePlayer, (s16) (s32) (effectiveVolume * g_sequencerContextVolumeScale));
-        o->appliedVolume = effectiveVolume;
+        o->currentVolume = effectiveVolume;
     }
 }
 
@@ -456,7 +456,7 @@ void Sequencer_AttachTrackSequence(Track *track) {
     } while (i < 20);
 
     scaled = (f32)track->baseVolume *
-        (track->context->volumePercent * (&g_sequencerContextVolumeScale)[1]);
+        (track->context->green * (&g_sequencerContextVolumeScale)[1]);
     alCSPSetVol(track->sequencePlayer, (s16)(s32)(scaled * g_sequencerInitialVolumeScale));
     track->currentVolume = scaled;
 }

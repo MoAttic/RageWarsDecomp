@@ -8,18 +8,6 @@ Source: `Include/Menu/menu_item_views.h`
 
 ## Data
 
-### struct MenuItemTrailingPairView
-
-```c
-struct MenuItemTrailingPairView
-```
-
-Partial view of a menu item whose two trailing words sit at offsets 0x1C8 and 0x1CC.
-
-Behavior:
-
-- Lets item code read and write the last pair of values stored in a menu item.
-
 ### struct WidgetDescriptor
 
 ```c
@@ -103,30 +91,6 @@ Partial view of a menu item whose handler table sits at offset 0x14 and input st
 Behavior:
 
 - Gives the item code the handlers it calls and the input state it passes them.
-
-### struct MenuItemCountView
-
-```c
-struct MenuItemCountView
-```
-
-Partial view of a menu item whose count sits at offset 0x1C8.
-
-Behavior:
-
-- Lets menu code read how many entries an item holds.
-
-### struct MenuSpriteElement
-
-```c
-struct MenuSpriteElement
-```
-
-Partial view of a menu sprite element with its owner hud, animation frame and active flag.
-
-Behavior:
-
-- Lets the menu animate a sprite by reading its frame and active flag and finding the hud that owns it.
 
 ### struct Handlers
 

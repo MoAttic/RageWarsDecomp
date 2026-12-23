@@ -8,18 +8,6 @@ Source: `Include/Common/active.h`
 
 ## Data
 
-### struct PlayerNameProfileRecord
-
-```c
-struct PlayerNameProfileRecord
-```
-
-No docblock yet.
-
-Behavior:
-
-- Saved record of one player name together with its five profile bytes.
-
 ### struct Active
 
 ```c

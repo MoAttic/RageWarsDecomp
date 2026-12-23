@@ -118,6 +118,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [defs](../Engine/defs.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [runtime_declarations](../../Include/Common/runtime_declarations.md)
 - Used By: none
 - Related Blobs: none

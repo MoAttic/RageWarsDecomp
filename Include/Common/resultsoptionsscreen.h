@@ -70,18 +70,6 @@ struct PlayerSettingsOptionRow {
 
 
 
-struct ResultsPreviewProfile;
-/**
- * @behavior Partial profile view for the results preview that exposes the single, versus, three and four player flag arrays of five bytes each.
- */
-struct ResultsPreviewProfile {
-    char pad0[0x7E];
-    u8 single[5];
-    u8 versus[5];
-    u8 three[5];
-    u8 four[5];
-    char pad92[0x190 - 0x92];
-};
 
 struct ResultsOptionsScreen;
 

@@ -2,14 +2,6 @@
 #define ACTORS_VERTEX_LIGHT_AND_ACTOR_VIEWS_H
 #include "types.h"
 /**
- * Trigger field that holds a sound id.
- * @behavior A trigger reads the sound id it plays through this layout.
- */
-struct TriggerSoundIdView {
-    char pad0[0x6];
-    short soundId;
-};
-/**
  * Actor position, heading and flags used by triggers.
  * @behavior A trigger reads the actor's position, yaw and flags through this layout.
  */

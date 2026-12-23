@@ -8,15 +8,6 @@
 #include "Common/sharedplayer.h"
 struct ActorMotion;
 /**
- * Two activity words of a collision actor.
- * @behavior A collision sweep reads whether the actor is active through this layout.
- */
-struct CollisionState {
-    s32 active0;
-    u8 pad[0x98];
-    s32 active9c;
-};
-/**
  * How an actor's motion reacts to the ground and to other actors.
  * @behavior A moving actor collides with the ground and with instances as these flags and behaviors say.
  */

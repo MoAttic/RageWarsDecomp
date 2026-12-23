@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [character_preview](../Include/Data/CharacterPreview/character_preview.md), [defs](Engine/defs.md)
+- Uses: [character_preview](../Include/Data/CharacterPreview/character_preview.md)
 - Used By: none
 - Related Blobs: none

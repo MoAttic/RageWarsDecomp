@@ -8,18 +8,6 @@ Source: `Include/Common/player_record_and_fragtag_views.h`
 
 ## Data
 
-### struct FragTagMatchRulesView
-
-```c
-struct FragTagMatchRulesView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays the match rules record to expose the frag tag mode byte and the started flag.
-
 ### struct PlayerDamageOverTimeView
 
 ```c

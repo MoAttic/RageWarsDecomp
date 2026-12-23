@@ -2497,8 +2497,6 @@ typedef struct ActorDamageHookView ActorDamageHookView;
 
 
 
-struct CameraEventsSpawnAttachedEffect;
-typedef struct CameraEventsSpawnAttachedEffect CameraEventsSpawnAttachedEffect;
 
 
 
@@ -2672,8 +2670,6 @@ typedef struct Loadout Loadout;
 
 
 
-struct MatchRewardsRecord;
-typedef struct MatchRewardsRecord MatchRewardsRecord;
 
 
 
@@ -2854,8 +2850,6 @@ typedef struct ResultsHeadingCharacter ResultsHeadingCharacter;
 struct ResultsHeadingName;
 typedef struct ResultsHeadingName ResultsHeadingName;
 
-struct ResultsHeadingRecord;
-typedef struct ResultsHeadingRecord ResultsHeadingRecord;
 
 struct ResultsHeadingScreen;
 typedef struct ResultsHeadingScreen ResultsHeadingScreen;
@@ -3283,7 +3277,6 @@ struct ActorDamageHookView {
     void (*callback)(void);
 };
 typedef void ( *ContextCallback)(void *);
-struct CameraEventsSpawnAttachedEffect;
 struct GameAudioContext;
 
 struct VoicePitchChannelContext;
@@ -3623,20 +3616,6 @@ struct ListScreenScreen {
     s32 reservedWord4;
     s32 reservedWord5;
 };
-struct PlayerCountSettingsSlotView;
-struct MatchRewardsRecord;
-/**
- * @behavior Profile reward record that holds the play counts and unlock flags of 36 entries and two running totals.
- */
-struct MatchRewardsRecord {
-    char pad0[0x26];
-    u8 plays[36];
-    u8 unlocks[0x6C - 0x4A];
-    s32 total1;
-    char pad70[0x74 - 0x70];
-    s32 total2;
-    char pad78[0x190 - 0x78];
-};
 struct Variable;
 /**
  * @behavior Typed menu variable that holds a value type, a minimum, a maximum, a step and the accessor function.
@@ -3911,14 +3890,6 @@ struct ResultsHeadingName;
 struct ResultsHeadingCharacter {
     struct ResultsHeadingName *name;
     char pad4[0x70 - 4];
-};
-struct ResultsHeadingRecord;
-/**
- * @behavior Record of the results heading that exposes the array of best times starting at offset 0x94.
- */
-struct ResultsHeadingRecord {
-    char pad0[0x94];
-    s32 times[(0x190 - 0x94) / 4];
 };
 struct ResultsHeadingStage;
 /**
@@ -4284,7 +4255,6 @@ struct VoiceChannelUpdateVoicePan;
 
 
 union Vtx10;
-struct WeaponMenuPlayer;
 struct t_dldc;
 typedef signed int ( *WidgetCallback)(void *, struct t_dldc);
 struct EntrySmosSetFocusedElement;
@@ -4331,7 +4301,6 @@ union fu {
     float f;
 };
 struct QueuedModelInstance;
-struct ScreenMenuFinishTabOptionsTransition;
 struct LevelActor;
 struct SelectedLevelLabelItem;
 /**
@@ -4356,8 +4325,6 @@ struct Descriptor;
 typedef struct Descriptor Descriptor;
 struct ActorActionDescriptor;
 typedef struct ActorActionDescriptor ActorActionDescriptor;
-struct StaticModelMaterialDescriptor;
-typedef struct StaticModelMaterialDescriptor StaticModelMaterialDescriptor;
 struct Flagged;
 typedef struct Flagged Flagged;
 struct Font;

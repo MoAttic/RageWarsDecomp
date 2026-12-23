@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](mtx.md) | [Up](../../Home.md) | [Next](music_track_volume.md)
+[Prev](mtx.md) | [Up](../../Home.md) | [Next](name.md)
 
 # multiplayeroptions
 
@@ -19,18 +19,6 @@ No docblock yet.
 Behavior:
 
 - Player body view read while standing, exposing the position, surface pointer, stroke, flags and heading.
-
-### struct PlayerSequenceActorView
-
-```c
-struct PlayerSequenceActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player actor view used by sequences, exposing the model record index pointer, scale, view pointer, state flags and sequence enable flag.
 
 ### struct BodyPlayerUpdateWadingState
 

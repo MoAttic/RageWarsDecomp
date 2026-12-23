@@ -88,8 +88,6 @@ extern void Player_EmptyHandlerAfterStartMovingOnStickInput_de(void);
 
 extern float g_playerLateralLeapPositiveInputSpeed;
 
-struct PlayerStrafeVelocityView;
-typedef struct PlayerStrafeVelocityView PlayerStrafeVelocityView;
 
 
 extern void Player_EmptyHandlerBeforeUpdateGroundMoveState_de(void);
@@ -106,16 +104,6 @@ extern void Player_EmptyHandlerBeforeAimPreviousPositionAtReset_de(void);
 extern float g_playerFloatReverseAnimationThreshold;
 
 
-struct PlayerStrafeVelocityView;
-/**
- * @behavior Overlays a player record to expose its strafe velocity at offset 1700 and its lateral leap speed.
- */
-struct PlayerStrafeVelocityView {
-    unsigned char padding_0[1700];
-    f32 strafe;
-    unsigned char padding_6A8[28];
-    f32 lateralLeapSpeed;
-};
 
 
 
@@ -135,8 +123,8 @@ extern void Graphu64_EaseValueToward(f32 *value, f32 target, f32 rate);
 extern void Player_UpdateLeapMotion(s32 player, s32 body);
 
 
-struct PlayerSequenceActorView;
-extern void Playerai_TryStartPlayerSequence(struct PlayerSequenceActorView *a, void *b, int c);
+struct Player;
+extern void Playerai_TryStartPlayerSequence(struct Player *a, void *b, int c);
 
 
 

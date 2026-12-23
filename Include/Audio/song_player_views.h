@@ -29,7 +29,7 @@ struct DialogGroupPlayer {
  * @behavior Dialog playback reads and writes the bank, state, loop, song, speed, priority, id, tempo scale and volume through this layout.
  */
 struct DialogPlaybackPlayer {
-    struct Bank *bank;
+    struct GameAudioContext *bank;
     char pad4[4];
     u32 state;
     s32 loop;

@@ -20,18 +20,6 @@ Behavior:
 
 - Audio code walks the first and second pending flag lists through this layout.
 
-### struct AudioSpatialVoiceManagerView
-
-```c
-struct AudioSpatialVoiceManagerView
-```
-
-Spatial voice manager fields.
-
-Behavior:
-
-- The manager keeps its scene and its active and free voice link lists in this layout.
-
 ### struct AudioVoiceListLinks
 
 ```c
@@ -55,18 +43,6 @@ One sound cell of the audio scene.
 Behavior:
 
 - Audio code reads the cell's index, texture, sequence and frame from this record.
-
-### struct AudioPriorityQueueManagerView
-
-```c
-struct AudioPriorityQueueManagerView
-```
-
-Priority queue manager fields.
-
-Behavior:
-
-- The manager keeps its scene and its active and free queues of prioritized sounds in this layout.
 
 ### struct LinkPair
 

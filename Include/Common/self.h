@@ -148,16 +148,6 @@ struct WheelProbeState {
     s32 ready;
 };
 
-struct SweepHit;
-/**
- * @behavior Result of a sweep test that exposes the hit position at offset 0xE4 and the kind of surface hit.
- */
-struct SweepHit {
-    char pad0[0xE4];
-    CVector3 pos;
-    char padF0[0xC];
-    s32 kind;
-};
 
 
 struct WheelProbeClipState;
@@ -191,8 +181,6 @@ struct Shared_Actor;
 
 
 
-struct SweepHit;
-typedef struct SweepHit SweepHit;
 
 
 

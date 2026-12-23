@@ -44,18 +44,6 @@ Behavior:
 
 - Partial view of an audio bank exposing the dialog group table and its entry count at offset 0x2B60.
 
-### struct Bank
-
-```c
-struct Bank
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an audio bank exposing its song table pointer at offset 0x2B50.
-
 ### struct Resource
 
 ```c
@@ -67,18 +55,6 @@ No docblock yet.
 Behavior:
 
 - Audio resource entry holding a base volume and the high word of its duration.
-
-### struct AudioPlaybackContextView
-
-```c
-struct AudioPlaybackContextView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of the audio playback context with song table, resource index table, volume percent and music attenuation flag.
 
 ### struct QueueRec
 

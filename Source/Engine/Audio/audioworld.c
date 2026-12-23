@@ -283,7 +283,7 @@ void Sound_InitializeContext(GameAudioContext *ctx) {
     ctx->listenerCamera = 0;
     ctx->dialogEnabled = 0;
     ctx->effectMixOffset = 0;
-    AudioWorld_InitializePendingSoundPool(ctx->view, ctx);
+    AudioWorld_InitializePendingSoundPool(&ctx->pendingSounds, ctx);
     Audio_InitializeVoicePool((s32 *)&ctx->pool, (s32)ctx);
     ctx->red = g_gameSettings.volume[1] * g_soundContextVolumePercentScale;
     ctx->green = g_gameSettings.volume[0] * g_soundContextVolumePercentScale;
@@ -406,7 +406,7 @@ s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CV
         return -1;
     }
     if (index == 16) {
-        AudioWorld_StartSpatialVoice((AudioSpatialVoiceManagerView *)context->view, index, id, position);
+        AudioWorld_StartSpatialVoice(&context->pendingSounds, index, id, position);
         return -1;
     }
     mix = (VoiceMix *)&context->pool.voices[index].key;
@@ -475,10 +475,10 @@ s32 Sound_StopSoundsByIdentifier(void *context, s32 id) {
     if (lockClaimCount != 1) {
         __osRestoreInt(mask);
         osRecvMesg(contextLock, 0, 1);
-        channelSet = &((GameAudioContext *)(context))->view[0];
+        channelSet = &((GameAudioContext *)(context))->pendingSounds;
     } else {
         __osRestoreInt(mask);
-        channelSet = &((GameAudioContext *)(context))->view[0];
+        channelSet = &((GameAudioContext *)(context))->pendingSounds;
     }
     AudioWorld_RecyclePendingSoundsByIdentifier(channelSet, id);
     for (i = 0; i < 17; i++) {
@@ -552,7 +552,7 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
         }
     }
     if (soundRecord->priority != 0) {
-        return AudioWorld_QueuePrioritizedSound(&((GameAudioContext *)(context))->view[0], soundRecord, position, playbackValue, extra);
+        return AudioWorld_QueuePrioritizedSound(&((GameAudioContext *)(context))->pendingSounds, soundRecord, position, playbackValue, extra);
     }
     if (soundRecord->flags & 0x40) {
         Audio_ReleaseMatchingExclusiveVoice(&((GameAudioContext *)(context))->pool, ((GameAudioContext *)(context))->selectedSound, soundRecord->exclusiveKey);
@@ -850,7 +850,7 @@ s32 Sound_UpdateAudioContext(void *context) {
         __osRestoreInt(unlockMask);
     }
 
-    AudioWorld_DispatchPendingSounds((char *)&audio->view);
+    AudioWorld_DispatchPendingSounds((char *)&audio->pendingSounds);
     Audio_UpdateDialogPlayer((char *)&audio->dialog);
     Audio_UpdateMusicFade((char *)&audio->panel);
     Audio_UpdateMusicPlayback((char *)&audio->panel);
@@ -919,7 +919,7 @@ s32 Sound_HasActiveOrPendingSound(struct GameAudioContext *context, s32 queryVal
         }
         return 1;
     }
-    if (AudioWorld_HasPendingSoundWithKey(&context->view[0], queryValue) != 0) {
+    if (AudioWorld_HasPendingSoundWithKey(&context->pendingSounds, queryValue) != 0) {
         MenuRules *contextLock;
         s32 lockClaimCount;
         u32 releaseInterruptMask;
@@ -1038,7 +1038,7 @@ void Audio_StopAudioByKey(GameAudioContext *context, s32 matchValue) {
         }
     }
     Audio_StopVoicesByKey(&context->pool, matchValue);
-    AudioWorld_RecyclePendingSoundsByKey(&context->view[0], matchValue);
+    AudioWorld_RecyclePendingSoundsByKey(&context->pendingSounds, matchValue);
     {
         s32 *contextLock;
         s32 lockClaimCount;
@@ -1084,7 +1084,7 @@ void Audio_StopAudioBySecondaryValue(GameAudioContext *context, s32 matchValue) 
         record = &context->pool;
     }
     Audio_StopVoicesBySecondaryValue(record, matchValue);
-    AudioWorld_RecyclePendingSoundsByTrack(&context->view[0], matchValue);
+    AudioWorld_RecyclePendingSoundsByTrack((struct AudioPendingSoundListOwner *)&context->pendingSounds, matchValue);
     contextLock = &context->lock;
     releaseInterruptMask = __osDisableInt();
     lockClaimCount = ((MenuRules *)(contextLock))->locked - 1;
@@ -1124,7 +1124,7 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
         record = &context->pool;
     }
     Audio_StopVoicesByFlags(record, matchMask);
-    AudioWorld_RecyclePendingSoundsByFlags(&context->view[0], matchMask);
+    AudioWorld_RecyclePendingSoundsByFlags((struct Lists *)&context->pendingSounds, matchMask);
     contextLock = &context->lock;
     releaseInterruptMask = __osDisableInt();
     lockClaimCount = ((MenuRules *)(contextLock))->locked - 1;
@@ -1290,7 +1290,7 @@ void Audio_StopAudioExceptKey(void *context, s32 matchValue) {
         }
     }
     Audio_StopVoicesExceptKey(&((GameAudioContext *)(context))->pool, matchValue);
-    AudioWorld_RecyclePendingSoundsExceptKey(&((GameAudioContext *)(context))->view[0], matchValue);
+    AudioWorld_RecyclePendingSoundsExceptKey((struct AudioPendingSoundListOwner *)&((GameAudioContext *)(context))->pendingSounds, matchValue);
     {
         s32 *contextLock;
         s32 lockClaimCount;
@@ -1739,19 +1739,19 @@ static inline void append(ListHead *head, EntryAudioWorldDispatchPendingSounds *
  * @param extra Extra parameter.
  * @return The handle of the queued sound, or -1.
  */
-s32 AudioWorld_QueuePrioritizedSound(AudioPriorityQueueManagerView *manager, void *desc, Vec3Words *position, s32 volume, s32 extra) {
+s32 AudioWorld_QueuePrioritizedSound(ChannelSet *manager, void *desc, Vec3Words *position, s32 volume, s32 extra) {
     AudioQueuedSoundNode *node;
     AudioQueuedSoundNode *first;
     AudioQueuedSoundNode *at;
     s32 *scene;
     s32 priority;
 
-    if (manager->free.next != (AudioQueuedSoundNode *)&manager->free) {
-        Sound_AcquireContextLock(manager->scene);
-        first = manager->free.next;
+    if ((AudioQueuedSoundNode *)manager->active.prev != (AudioQueuedSoundNode *)&manager->active) {
+        Sound_AcquireContextLock((s32 *)manager->owner);
+        first = (AudioQueuedSoundNode *)manager->active.prev;
         first->prev->next = first->next;
         first->next->prev = first->prev;
-        scene = manager->scene;
+        scene = (s32 *)manager->owner;
         node = first;
         node->handle = ((GameAudioContext *)scene)->soundCounter;
         ((GameAudioContext *)scene)->soundCounter = node->handle + 1;
@@ -1767,16 +1767,16 @@ s32 AudioWorld_QueuePrioritizedSound(AudioPriorityQueueManagerView *manager, voi
         node->gainB = 32000;
         node->gainA = 32000;
         node->time = 0;
-        node->frame = ((GameAudioContext *)manager->scene)->frame;
+        node->frame = ((GameAudioContext *)manager->owner)->frame;
         node->position = *position;
         node->playbackResetWord = 0;
         node->mixResetWord = 0;
-        Audio_SetVoiceTrackId(node->channel, ((struct GameAudioContext *)manager->scene)->selectedSound);
-        node->mix = ((GameAudioContext *)manager->scene)->voiceMixValue;
+        Audio_SetVoiceTrackId(node->channel, ((struct GameAudioContext *)manager->owner)->selectedSound);
+        node->mix = ((GameAudioContext *)manager->owner)->voiceMixValue;
         Audio_InitializeVoiceParameters(node->channel, desc, extra);
-        at = manager->active.next;
+        at = (AudioQueuedSoundNode *)manager->free.prev;
         priority = node->priority;
-        while (at != (AudioQueuedSoundNode *)&manager->active) {
+        while (at != (AudioQueuedSoundNode *)&manager->free) {
             if (at->priority < priority) {
                 break;
             }
@@ -1786,7 +1786,7 @@ s32 AudioWorld_QueuePrioritizedSound(AudioPriorityQueueManagerView *manager, voi
         node->next = at;
         at->prev->next = node;
         at->prev = node;
-        Sound_ReleaseContextLock(manager->scene);
+        Sound_ReleaseContextLock((s32 *)manager->owner);
         return node->handle;
     }
     return -1;
@@ -1941,19 +1941,19 @@ void AudioWorld_InitializePendingSoundPool(ChannelSet *set, s32 owner) {
  * @param owner Owner value.
  * @param position Sound position.
  */
-void AudioWorld_StartSpatialVoice(AudioSpatialVoiceManagerView *manager, s32 index, s32 owner, CVector3 *position) {
+void AudioWorld_StartSpatialVoice(ChannelSet *manager, s32 index, s32 owner, CVector3 *position) {
     AudioDispatchBusySlot *entry;
     AudioPrioritizedSoundNode *node;
     AudioPrioritizedSoundNode *at;
     AudioPrioritizedSoundNode *first;
     s32 priority;
 
-    entry = &manager->scene->entries[index];
+    entry = &((struct AudioScene *)manager->owner)->entries[index];
     if (entry->busy != 0) {
         return;
     }
-    first = manager->free.next;
-    if (first != (AudioPrioritizedSoundNode *)&manager->free) {
+    first = (AudioPrioritizedSoundNode *)manager->active.prev;
+    if (first != (AudioPrioritizedSoundNode *)&manager->active) {
         first->prev->next = first->next;
         first->next->prev = first->prev;
         node = first;
@@ -1963,9 +1963,9 @@ void AudioWorld_StartSpatialVoice(AudioSpatialVoiceManagerView *manager, s32 ind
         node->position.y = position->y;
         node->position.z = position->z;
         node->timer = 0;
-        at = manager->active.next;
+        at = (AudioPrioritizedSoundNode *)manager->free.prev;
         priority = node->priority;
-        while (at != (AudioPrioritizedSoundNode *)&manager->active) {
+        while (at != (AudioPrioritizedSoundNode *)&manager->free) {
             if (at->priority < priority) {
                 break;
             }
@@ -1976,10 +1976,10 @@ void AudioWorld_StartSpatialVoice(AudioSpatialVoiceManagerView *manager, s32 ind
         at->prev->next = node;
         at->prev = node;
     }
-    manager->scene->activeSelection = 0;
-    manager->scene->pendingSelection = -1;
-    manager->scene->previousSelection = -1;
-    manager->scene->selection = -1;
+    ((struct AudioScene *)manager->owner)->activeSelection = 0;
+    ((struct AudioScene *)manager->owner)->pendingSelection = -1;
+    ((struct AudioScene *)manager->owner)->previousSelection = -1;
+    ((struct AudioScene *)manager->owner)->selection = -1;
 }
 
 /**

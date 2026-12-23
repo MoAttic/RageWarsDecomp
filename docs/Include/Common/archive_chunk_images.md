@@ -32,18 +32,6 @@ Behavior:
 
 - Entry of loaded chunk images. Holds an active flag, 96 image buffers, the slot page array and the font record pointer.
 
-### struct PoolFrontendReleaseChunkImages
-
-```c
-struct PoolFrontendReleaseChunkImages
-```
-
-No docblock yet.
-
-Behavior:
-
-- Pool of chunk image entries released by the frontend. Holds the entry count and the entry array pointer.
-
 ### struct ArchiveOwnedImageSlot
 
 ```c
@@ -187,18 +175,6 @@ No docblock yet.
 Behavior:
 
 - Button widget. Holds pointers to the normal, highlighted and pressed image pairs at offset 0x2C.
-
-### struct FileState
-
-```c
-struct FileState
-```
-
-No docblock yet.
-
-Behavior:
-
-- State of an open archive file. Holds the stream handle, texture data offset, texture entries, timer resources, the image pool anchor and the chunk list.
 
 ### struct ChunkFrontendEvictExpiredImages
 

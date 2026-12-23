@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](ccollisionsetup_t.md) | [Up](../../Home.md) | [Next](cheatcode.md)
+[Prev](channel_set.md) | [Up](../../Home.md) | [Next](cheatcode.md)
 
 # characterselectionroot
 

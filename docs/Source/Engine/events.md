@@ -92,18 +92,6 @@ Behavior:
 
 - Holds the x and z words and the height float of the event position.
 
-### struct CameraEventsSpawnAttachedEffect
-
-```c
-struct CameraEventsSpawnAttachedEffect
-```
-
-Camera fields the attached effect event reads.
-
-Behavior:
-
-- Holds the camera position and the offset of the attached effect.
-
 ### struct EffectSpawnSourceView
 
 ```c

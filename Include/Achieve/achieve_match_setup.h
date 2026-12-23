@@ -7,19 +7,6 @@
 #include "Common/characterselectionroot.h"
 #include "Common/weapon_unlock_presets.h"
 /**
- * Match menu fields used to apply the slot values.
- * @behavior Applying slot values reads the menu mode, the two match qualifier flags and the eight roster slots through this layout.
- */
-struct MatchMenuApplySlotValueGfx {
-    char pad00[0xD];
-    unsigned char mode;
-    char pad0E[0x16];
-    s8 matchQualifierFirst;
-    s8 matchQualifierSecond;
-    char pad26[0xAA];
-    RosterSlot slots[8];
-};
-/**
  * Player loadout selection fields.
  * @behavior Loadout code reads the player's info record and writes the 22 option flags and values through this layout.
  */

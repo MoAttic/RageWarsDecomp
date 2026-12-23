@@ -178,8 +178,6 @@ struct SettingsE {
 
 
 
-struct SoundPlayerStateTableView;
-typedef struct SoundPlayerStateTableView SoundPlayerStateTableView;
 
 
 
@@ -281,16 +279,6 @@ struct WeaponActionRecord {
 
 
 
-struct SoundPlayerStateTableView;
-/**
- * @behavior Partial view of a sound player exposing the selected sound index at 0x3C and the sound state table at 0x40.
- */
-struct SoundPlayerStateTableView {
-    char pad0[0x3C];
-    s32 selectedSoundIndex;
-    char pad3C[0x40 - 0x3C - sizeof(s32)];
-    s32 soundStates;
-};
 
 
 struct Shared_PoseContext;

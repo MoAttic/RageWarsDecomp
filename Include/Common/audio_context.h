@@ -1,6 +1,7 @@
 #ifndef COMMON_AUDIO_CONTEXT_H
 #define COMMON_AUDIO_CONTEXT_H
 #include "types.h"
+#include "Common/channel_set.h"
 #include "Common/cartridgereadworker.h"
 #include "Common/sound_player_parameter_events.h"
 #include "Common/albank_s.h"
@@ -43,7 +44,7 @@ struct GameAudioContext {
     MenuRules lock;
     s32 lastInstrument; /* previous randomized variant */
     s32 track; /* 0x134 */
-    char view[0x1D64 - 0x138];
+    ChannelSet pendingSounds; /* +0x138, the queue of sounds waiting by priority and its 32 voice nodes */
     char panel[0x1D6C - 0x1D64];
     s32 soundTable;
     char pad1D70[0x1DA8 - 0x1D70];

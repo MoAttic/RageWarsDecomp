@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu_initializeoptionsscene.md) | [Up](../../Home.md) | [Next](menu_model_preview.md)
+[Prev](memory_stream_buffer.md) | [Up](../../Home.md) | [Next](menu_model_preview.md)
 
 # menu_match_globals
 

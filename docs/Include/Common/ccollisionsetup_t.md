@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](ccollisioninfo2_t.md) | [Up](../../Home.md) | [Next](characterselectionroot.md)
+[Prev](ccollisioninfo2_t.md) | [Up](../../Home.md) | [Next](channel_set.md)
 
 # ccollisionsetup_t
 

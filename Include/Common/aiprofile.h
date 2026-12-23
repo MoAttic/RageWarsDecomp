@@ -389,26 +389,11 @@ extern struct Player *g_playerSequenceActor;
 
 struct MenuValueStepView;
 
-struct ScreenMessageTextView;
-/**
- * @behavior View of a screen message exposing its text pointer.
- */
-struct ScreenMessageTextView {
-    u8 * text;
-};
 #include "Common/screenmessagesubstitution.h"
 
 
 
 
-struct Course;
-/**
- * @behavior View of a race course exposing the lap count at offset 0x28.
- */
-struct Course {
-    char pad0[0x28];
-    u8 laps;
-};
 
 struct CollisionQuery;
 typedef struct CollisionQuery CollisionQuery;
@@ -480,9 +465,6 @@ typedef struct CCameraText_t CCameraText;
 
 
 
-struct ScreenMessageTextView;
-typedef struct ScreenMessageTextView ScreenMessageTextView;
-
 struct ModelBlend;
 /**
  * @behavior Model blend record of an actor. Holds the kind, model index, blend target, effect offset, collision flags and options, material flags and height.
@@ -523,8 +505,6 @@ struct ModelBlend {
 struct ModelBlend;
 typedef struct ModelBlend ModelBlend;
 
-struct Course;
-typedef struct Course Course;
 
 
 

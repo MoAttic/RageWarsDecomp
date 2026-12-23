@@ -78,7 +78,6 @@ typedef struct Table Table;
 
 
 struct CollisionQuery;
-struct CollisionState;
 struct LitModelResourceHeader;
 struct FixedPointMatrix;
 struct WeightedTable;

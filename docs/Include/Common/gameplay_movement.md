@@ -80,18 +80,6 @@ Behavior:
 
 - Character table entry holding the sound identifier, ammo count and the signed or unsigned next index.
 
-### struct Shared_Floor
-
-```c
-struct Shared_Floor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a floor record that exposes the floor height at its y field.
-
 ### struct Shared_Profile
 
 ```c

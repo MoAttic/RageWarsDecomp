@@ -15,7 +15,6 @@ extern void Cinema_SetLetterboxState(void *letterboxEnabled);
 
 extern f32 Cinema_GetSequenceResponse(void);
 
-struct CollisionState;
 
 struct UnicolMotionSettings;
 typedef struct UnicolMotionSettings UnicolMotionSettings;
@@ -95,8 +94,6 @@ extern unsigned int Cinema_GetSequenceProperty(void);
 
 
 
-struct CollisionState;
-typedef struct CollisionState CollisionState;
 
 
 union NavActor;

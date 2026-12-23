@@ -8,18 +8,6 @@ Source: `Include/Common/menu_options_and_results.h`
 
 ## Data
 
-### struct PlayerStatisticsCountView
-
-```c
-struct PlayerStatisticsCountView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player statistics record exposing the total deaths and total kills counters.
-
 ### struct OptionsCommitContext
 
 ```c
@@ -31,42 +19,6 @@ No docblock yet.
 Behavior:
 
 - Widgets and state read when the options menu commits, including the gamma slider and the blood mode, two player screen and resolution lists.
-
-### struct StateFrontendUpdatePlayModeMenu
-
-```c
-struct StateFrontendUpdatePlayModeMenu
-```
-
-No docblock yet.
-
-Behavior:
-
-- State of the play mode menu, holding its parent menu, option list widget, opening flag, input delay and target value.
-
-### struct TabOptionsCommitContext
-
-```c
-struct TabOptionsCommitContext
-```
-
-No docblock yet.
-
-Behavior:
-
-- Widgets read when the options tab commits, exposing the gamma slider and the blood mode and resolution lists.
-
-### struct MessageScreen
-
-```c
-struct MessageScreen
-```
-
-No docblock yet.
-
-Behavior:
-
-- Message screen state with its shown flag, current and next mode, two window pointers and a timer.
 
 ### struct CompactOptionsCommitContext
 

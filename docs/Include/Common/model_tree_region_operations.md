@@ -20,18 +20,6 @@ Behavior:
 
 - Reference to a region vertex that is read either as a plain pointer or as a pointer to a model tree node.
 
-### struct RegionTriangleVertexView
-
-```c
-struct RegionTriangleVertexView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Region triangle exposing three vertex pointers and the three branch references that belong to those vertices.
-
 ### struct ModelTreeNode
 
 ```c

@@ -37,7 +37,6 @@ struct ControllerPakDialogContext;
 typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 
 
-struct PlayerFrontendCountOpenPlayerSlots;
 
 struct ControllerPortView;
 

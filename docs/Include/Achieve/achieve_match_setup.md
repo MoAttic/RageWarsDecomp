@@ -8,18 +8,6 @@ Source: `Include/Achieve/achieve_match_setup.h`
 
 ## Data
 
-### struct MatchMenuApplySlotValueGfx
-
-```c
-struct MatchMenuApplySlotValueGfx
-```
-
-Match menu fields used to apply the slot values.
-
-Behavior:
-
-- Applying slot values reads the menu mode, the two match qualifier flags and the eight roster slots through this layout.
-
 ### struct PlayerLoadoutSelectionView
 
 ```c

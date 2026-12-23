@@ -1,6 +1,7 @@
 #ifndef COMMON_LISTNODE_H
 #define COMMON_LISTNODE_H
 #include "Common/small_records.h"
+#include "Common/channel_set.h"
 #include "Frontend/frontend.h"
 #include "types.h"
 #include "Common/sharedplayer.h"
@@ -40,13 +41,8 @@ struct AudioPendingFlagsNode {
 struct Lists;
 
 
-struct AudioChannelVoiceNode;
-typedef struct AudioChannelVoiceNode AudioChannelVoiceNode;
-
 extern void Audio_ResolveInstrumentSectionOne(void *instrument, s16 index);
 
-struct AudioSpatialVoiceManagerView;
-typedef struct AudioSpatialVoiceManagerView AudioSpatialVoiceManagerView;
 
 
 struct AudioVoiceListLinks;
@@ -111,7 +107,6 @@ struct AudioScene {
     s16 activeSelection;
     s16 pendingSelection;
 };
-struct AudioSpatialVoiceManagerView;
 struct AudioScene;
 
 
@@ -309,35 +304,11 @@ typedef struct AudioInstanceLimitOwner AudioInstanceLimitOwner;
 struct LinkAudioWorldQueuePrioritizedSound;
 typedef struct LinkAudioWorldQueuePrioritizedSound LinkAudioWorldQueuePrioritizedSound;
 
-struct AudioPriorityQueueManagerView;
 
 struct NodeAudioWorldRecyclePendingSoundsExceptKey;
 typedef struct NodeAudioWorldRecyclePendingSoundsExceptKey NodeAudioWorldRecyclePendingSoundsExceptKey;
 
-struct AudioPriorityQueueManagerView;
-typedef struct AudioPriorityQueueManagerView AudioPriorityQueueManagerView;
 
-struct AudioChannelVoiceNode;
-/**
- * @behavior Voice node of a channel set, pairing a list link with the voice header.
- */
-struct AudioChannelVoiceNode {
-    ListLink link;
-    Header header;
-};
-
-struct ChannelSet;
-/**
- * @behavior Set of 32 channel voice nodes with an owner, split between a free list and an active list, each with its own header.
- */
-struct ChannelSet {
-    s32 owner;
-    ListLink free;
-    Header freeHeader;
-    ListLink active;
-    Header activeHeader;
-    AudioChannelVoiceNode voices[32];
-};
 
 
 
@@ -396,9 +367,6 @@ typedef struct SoundContext SoundContext;
 struct LinkPair;
 
 struct GameAudioContext;
-
-struct ChannelSet;
-typedef struct ChannelSet ChannelSet;
 
 extern s16 SoundInfo_GetGroup(void *);
 extern s16 SoundInfo_GetSample(void *);

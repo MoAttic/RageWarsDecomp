@@ -6,15 +6,6 @@ typedef struct Active Active;
 
 
 
-struct PlayerNameProfileRecord;
-/**
- * @behavior Saved record of one player name together with its five profile bytes.
- */
-struct PlayerNameProfileRecord {
-    char name[393];
-    u8 profile[5];
-    char pad18E[2];
-};
 
 extern void Random_StartCaptureTheFlagMatch(void);
 

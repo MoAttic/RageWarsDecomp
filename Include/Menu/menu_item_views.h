@@ -3,16 +3,6 @@
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/runtime_declarations.h"
-struct MenuItemTrailingPairView;
-/**
- * Partial view of a menu item whose two trailing words sit at offsets 0x1C8 and 0x1CC.
- * @behavior Lets item code read and write the last pair of values stored in a menu item.
- */
-struct MenuItemTrailingPairView {
-    char pad[0x1C8];
-    s32 first;
-    s32 second;
-};
 
 struct WidgetDescriptor;
 /**
@@ -121,34 +111,10 @@ struct MenuItemCallbackAndStateView {
 
 struct MenuItemCallbackAndStateView;
 
-struct MenuItemCountView;
-/**
- * Partial view of a menu item whose count sits at offset 0x1C8.
- * @behavior Lets menu code read how many entries an item holds.
- */
-struct MenuItemCountView {
-    char pad[0x1C8];
-    s32 count;
-};
 
-struct MenuSpriteElement;
-typedef struct MenuSpriteElement MenuSpriteElement;
 
-struct MenuItemTrailingPairView;
 
-struct MenuSpriteElement;
 struct GameplayCamera;
-/**
- * Partial view of a menu sprite element with its owner hud, animation frame and active flag.
- * @behavior Lets the menu animate a sprite by reading its frame and active flag and finding the hud that owns it.
- */
-struct MenuSpriteElement {
-    char pad0[0x40];
-    struct GameplayCamera *owner;
-    char pad44[0x184];
-    s32 frame;
-    s32 active;
-};
 
 
 
@@ -176,7 +142,6 @@ struct MenuResourceItemView {
     struct MenuItemInputStateView *state;
 };
 
-struct MenuItemCountView;
 
 struct MenuItemControllerView;
 /**

@@ -58,6 +58,6 @@ Returns: Result of the open.
 
 ## Related
 
-- Uses: [game_session](../Include/Common/game_session.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [scroll](../Include/Menu/scroll.md), [types](../Include/types.md), [defs](Engine/defs.md), [menuimage](Frontend/menuimage.md)
+- Uses: [game_session](../Include/Common/game_session.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [scroll](../Include/Menu/scroll.md), [types](../Include/types.md), [menuimage](Frontend/menuimage.md)
 - Used By: none
 - Related Blobs: none

@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [albank_s](albank_s.md), [cartridgereadworker](cartridgereadworker.md), [sound_player_parameter_events](sound_player_parameter_events.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
-- Used By: [externs](../Audio/externs.md), [voice_and_spatial_source_views](../Audio/voice_and_spatial_source_views.md), [runtime_declarations](runtime_declarations.md)
+- Uses: [albank_s](albank_s.md), [cartridgereadworker](cartridgereadworker.md), [channel_set](channel_set.md), [sound_player_parameter_events](sound_player_parameter_events.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
+- Used By: [externs](../Audio/externs.md), [voice_and_spatial_source_views](../Audio/voice_and_spatial_source_views.md), [runtime_declarations](runtime_declarations.md), [RAXPlayer](../../Source/Engine/Audio/RAXPlayer.md)
 - Related Blobs: none

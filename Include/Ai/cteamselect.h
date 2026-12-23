@@ -25,14 +25,6 @@ struct Object6C {
 #include "Cteamselect/player_resetplayerforround_data.h"
 
 struct GameplayCamera;
-/**
- * A player as the weapon menu sees it, with its camera view.
- * @behavior The weapon menu draws inside the player's camera view.
- */
-struct WeaponMenuPlayer {
-    char pad[0x5DC];
-    struct GameplayCamera *view;
-};
 
 /**
  * The close delay and chosen slot of a menu.

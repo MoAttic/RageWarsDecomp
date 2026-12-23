@@ -3,6 +3,7 @@
 #include "Common/model_preview_transform.h"
 #include "types.h"
 #include "Common/small_records.h"
+#include "Common/channel_set.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/active.h"
 struct MenuModelItem;
@@ -20,7 +21,6 @@ struct TextSpriteGlyphKey;
 struct StateFlags;
 struct StateFrontendUpdateOptionsPageExit;
 struct ListScreenRecord;
-struct ProfileWeaponRowEntry;
 struct FrontendTextureTimerEntry;
 struct Label;
 struct RecordFrontendSetPreviewModel;
@@ -38,7 +38,6 @@ typedef struct ListScreenRecord ListScreenRecord;
 typedef struct GlyphBuffer GlyphBuffer;
 typedef struct TextSpriteGlyphKey TextSpriteGlyphKey;
 typedef struct FrontendArchiveHandleView FrontendArchiveHandleView;
-typedef struct Header Header;
 typedef struct HudStatusShared_Settings HudStatusShared_Settings;
 
 /**
@@ -173,14 +172,6 @@ struct ListScreenRecord {
     char pad92[0x4];
 };
 
-/**
- * One 28 byte row of the profile weapon table that leads with a value word.
- * @behavior Gives the profile screen access to the leading value of each weapon row.
- */
-struct ProfileWeaponRowEntry {
-    s32 value;
-    char pad[28 - 4];
-};
 
 /**
  * Use record of one cached menu texture or font, holding its id and whether it is retained.
@@ -210,14 +201,6 @@ struct RecordFrontendSetPreviewModel {
     s32 count;
     char pad4[0x34 - 4];
     s32 handle;
-};
-
-/**
- * An opaque 204 byte header block.
- * @behavior Reserves the bytes of a header that frontend code copies or passes around as one unit.
- */
-struct Header {
-    u8 data[204];
 };
 
 /**

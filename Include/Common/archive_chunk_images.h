@@ -29,15 +29,6 @@ struct ArchiveChunkImageEntry {
     char pad490[0xC];
 };
 struct ArchiveChunkImageEntry;
-struct PoolFrontendReleaseChunkImages;
-/**
- * @behavior Pool of chunk image entries released by the frontend. Holds the entry count and the entry array pointer.
- */
-struct PoolFrontendReleaseChunkImages {
-    s16 count;
-    char pad2[6];
-    struct ArchiveChunkImageEntry *entries;
-};
 
 
 extern void Node_SkipResourceOperation(void);
@@ -102,8 +93,6 @@ struct UiWidget;
 
 extern s32 Node_GetFirstResourceScreen(void);
 
-struct PoolFrontendReleaseChunkImages;
-typedef struct PoolFrontendReleaseChunkImages PoolFrontendReleaseChunkImages;
 
 struct ButtonWidget;
 typedef struct ButtonWidget ButtonWidget;
@@ -244,35 +233,13 @@ struct ButtonWidget {
     struct Pair14 *pressed;
 };
 
-struct FileState;
 struct ArchiveTextureDataEntryView;
 struct FrontendTextureTimerEntry;
 struct ChunkFrontendEvictExpiredImages;
-/**
- * @behavior State of an open archive file. Holds the stream handle, texture data offset, texture entries, timer resources, the image pool anchor and the chunk list.
- */
-struct FileState {
-    s32 streamHandle;
-    char pad4[0x244];
-    s32 textureDataOffset;
-    char pad24C[0x10];
-    s16 count;
-    struct ArchiveTextureDataEntryView *entries;
-    char pad264[4];
-    struct FrontendTextureTimerEntry *resources;
-    char imagePoolAnchor[4]; /* g_frontendResourceImagePool is addressed here. */
-    s16 chunkCount;
-    char pad272[6];
-    struct ChunkFrontendEvictExpiredImages *chunks;
-    char pad27C[0x28];
-    s32 locked;
-};
 
 struct PoolFrontendReleaseActiveChunkImages;
 typedef struct PoolFrontendReleaseActiveChunkImages PoolFrontendReleaseActiveChunkImages;
 
-struct FileState;
-typedef struct FileState FileState;
 
 struct UiWidget;
 

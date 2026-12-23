@@ -61,6 +61,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [defs](../../Engine/defs.md)
+- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md)
 - Used By: none
 - Related Blobs: none

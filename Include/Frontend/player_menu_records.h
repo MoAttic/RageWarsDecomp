@@ -42,15 +42,6 @@ struct FrontendKeySlotEntry {
     char pad[0x70 - 4];
 };
 
-/**
- * Partial view of a 0x96 byte player slot whose active flag sits at offset 0x78.
- * @behavior Lets the slot counter tell which player slots are in use.
- */
-struct PlayerFrontendCountOpenPlayerSlots {
-    char pad0[0x78];
-    u8 active;
-    char pad79[0x96 - 0x79];
-};
 
 /**
  * One saved player profile of 400 bytes.

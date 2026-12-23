@@ -119,17 +119,6 @@ extern float g_simpleObjectViewEffectScale;
 
 
 
-struct StaticModelMaterialDescriptor;
-/**
- * @behavior Describes the material of a static model with its key byte at offset 0xE and its argument byte.
- */
-struct StaticModelMaterialDescriptor {
-    char pad0[0xE];
-    s8 key;
-    char padF[3];
-    s8 argument;
-};
-struct StaticModelMaterialDescriptor;
 
 
 

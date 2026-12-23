@@ -212,30 +212,6 @@ Behavior:
 
 - Link pair holding the prev and next queued sound node pointers of the prioritized sound queue.
 
-### struct AudioChannelVoiceNode
-
-```c
-struct AudioChannelVoiceNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Voice node of a channel set, pairing a list link with the voice header.
-
-### struct ChannelSet
-
-```c
-struct ChannelSet
-```
-
-No docblock yet.
-
-Behavior:
-
-- Set of 32 channel voice nodes with an owner, split between a free list and an active list, each with its own header.
-
 ### struct ListHead
 
 ```c
@@ -268,6 +244,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
+- Uses: [channel_set](channel_set.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
 - Used By: [list_and_channel_views](../Audio/list_and_channel_views.md), [audioworld](../../Source/Engine/Audio/audioworld.md)
 - Related Blobs: none
