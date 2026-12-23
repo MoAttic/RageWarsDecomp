@@ -48,6 +48,17 @@ static inline s32 currentEnabled(ActorHorizontalMovementView *actor) {
     return 0;
 }
 
+/**
+ * Applies the push of the material under an actor to its movement.
+ *
+ * @behavior Blends the actor's current vector toward the material's current at a fixed rate and updates the
+ *    actor's vertical push. A directional current adds to the movement vector. The y part either clears the
+ *    vertical value or lifts it by the scaled current.
+ * @param actor Actor whose current and vertical push are updated.
+ * @param material Surface that supplies the current.
+ * @param movement Movement vector that receives the push.
+ * @param applyDirectionalCurrent Nonzero to add the directional current.
+ */
 void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent) {
     ActorHorizontalMovementView *rider;
     f32 speed;
@@ -162,6 +173,13 @@ void GameObject_ApplyMaterialCurrents(ActorHorizontalMovementView *actor, Horizo
 /* Resets an object through Insthdr_ResetInstanceRenderIndices, then zeroes its position, motion angles,
    attachment and motion state and stores g_resetActorFloorDirectionY as its floor direction. */
 
+/**
+ * Clears an actor's motion state.
+ *
+ * @behavior Resets the render indices, zeroes the second position and the motion angles, clears the attached,
+ *    motion state and floor height fields, sets the motion index to -1 and points the floor direction up.
+ * @param levelActor Actor to reset.
+ */
 void GameObject_ResetActorMotion(void *levelActor) {
     float k;
 
@@ -182,6 +200,16 @@ void GameObject_ResetActorMotion(void *levelActor) {
     ((LevelActor *)levelActor)->floorDirection.y = k;
 }
 
+/**
+ * Moves an actor to a new x and z while keeping its height above the floor.
+ *
+ * @behavior Records the height above the polygon floor, zeroes the velocity and moves the actor with collision
+ *    to the target x and z at its current y. It restores the velocity and sets y back to the floor height at
+ *    the new position plus the recorded height.
+ * @param actor Actor to move.
+ * @param x Target x.
+ * @param z Target z.
+ */
 void GameObject_MoveToXZKeepHeight(Shared_ParticleInstance *actor, f32 x, f32 z) {
     CVector3 saved;
     CVector3 position;
@@ -236,6 +264,18 @@ static inline void *body_setup(char *obj) {
 }
 
 
+/**
+ * Probes how many collisions a move would hit without keeping the move.
+ *
+ * @behavior Picks a collision query by the actor's state: player actors and active actors use the alternate
+ *    query, grounded ones the portal mode query, and actors without the model flag the no-model query. It moves
+ *    the actor with collision and restores its state afterward. The chosen query is returned through out when
+ *    given.
+ * @param actorState Actor to probe.
+ * @param position Destination to move toward.
+ * @param out Optional output for the query that was used.
+ * @return The number of collisions.
+ */
 s32 Gobjinst_ProbeActorMovement(struct ActorInstanceHeader *actorState, CVector3 position, char **out) {
 
     struct ActorInstanceHeader saved;
@@ -268,6 +308,15 @@ s32 Gobjinst_ProbeActorMovement(struct ActorInstanceHeader *actorState, CVector3
     return collisions;
 }
 
+/**
+ * Tests whether one actor has a clear line of movement to another.
+ *
+ * @behavior Raises both positions by a scaled fraction of each actor's height, moves the first toward the
+ *    second with collision and restores it. Returns whether nothing was hit.
+ * @param from Actor that moves.
+ * @param to Actor to reach.
+ * @return 1 when the path is clear, otherwise 0.
+ */
 s32 Gobjinst_HasClearPathToActor(struct ActorInstanceHeader *from, struct ActorInstanceHeader *to) {
 
     struct ActorInstanceHeader savedFrom;
@@ -286,6 +335,16 @@ s32 Gobjinst_HasClearPathToActor(struct ActorInstanceHeader *from, struct ActorI
     return collisions == 0;
 }
 
+/**
+ * Tests whether an actor can move to a position without touching an instance.
+ *
+ * @behavior Moves a saved copy of the actor with the given settings but with ground behavior 0 and instance
+ *    behavior 1, then restores it. It reports failure when the move touched an instance or set contact flags.
+ * @param actorState Actor to move.
+ * @param position Destination.
+ * @param collisionSettings Collision settings to copy and adjust.
+ * @return 1 when no contact happened, otherwise 0.
+ */
 s32 Gobjinst_HasClearInstancePath(struct ActorInstanceHeader *actorState, CVector3 position, UnicolMotionSettings *collisionSettings) {
     struct ActorInstanceHeader saved;
     UnicolMotionSettings collision_info;
@@ -302,11 +361,37 @@ s32 Gobjinst_HasClearInstancePath(struct ActorInstanceHeader *actorState, CVecto
     return !collisions;
 }
 
-/** Thin wrapper around InstHdr_GetActorMotionIndex, discarding its result. */
+/**
+ * Thin wrapper around InstHdr_GetActorMotionIndex, discarding its result.
+ *
+ * @behavior Calls InstHdr_GetActorMotionIndex on the record.
+ * @param record Actor record.
+ */
 void Gobjinst_ReadActorMotionIndex(void *record) {
     InstHdr_GetActorMotionIndex(record);
 }
 
+/**
+ * Fills a new actor record from a model, kind and placement data.
+ *
+ * @behavior Clears the model loaded flag. A model of -1 is looked up from the kind, and the call returns when
+ *    it is missing. It resets the motion, sets the kind, model, definition, owner, yaw, position and flags, and
+ *    sets the extent and offset. It sets up the animation timing and the resource key, and team-masked actors
+ *    get the masked draw callback and default lighting.
+ * @param obj Actor record to fill.
+ * @param model Model index, or -1 to look it up from the kind.
+ * @param kind Actor kind.
+ * @param surfaceType Surface type id.
+ * @param info Actor definition.
+ * @param effect Effect id.
+ * @param owner Owner reference.
+ * @param heading Initial yaw.
+ * @param pos Initial position.
+ * @param flags Initial flags.
+ * @param extent Extent vector.
+ * @param offset Offset vector.
+ * @param trailingUnused Unused.
+ */
 void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, void *info, s32 effect, s32 owner, f32 heading,
     CVector3 pos, s32 flags, CVector3 extent, CVector3 offset, s32 trailingUnused) {
     s32 lean;
@@ -378,6 +463,17 @@ void Gobjinst_InitializeActor(char *obj, s32 model, s32 kind, s32 surfaceType, v
     }
 }
 
+/**
+ * Chooses an animation entry of a kind, avoiding one entry.
+ *
+ * @behavior Requires a loaded model. It requests the actor's animation index resource, builds a weighted table
+ *    of the entries that match the kind and are not the excluded one, and picks one. Returns -1 when nothing is
+ *    available.
+ * @param owner Actor to choose for.
+ * @param animationKind Animation kind to match.
+ * @param excludedEntry Entry to avoid, or -1.
+ * @return The chosen entry, or -1.
+ */
 s32 Gobjinst_ChooseAnimationVariant(LevelActor *owner, s32 animationKind, s32 excludedEntry) {
     WeightedTable table;
     void **resource;
@@ -436,6 +532,17 @@ s32 Gobjinst_ChooseAnimationVariant(LevelActor *owner, s32 animationKind, s32 ex
 
 /* GAMEOBJECT_LOADMODEL.CPP */
 
+/**
+ * Loads the animation data for an actor's model.
+ *
+ * @behavior Clears the resource handle, state and window and looks up the model's directory entry. It requests
+ *    the model index resource and animation metadata and records the animation key. When a starting animation
+ *    is given it sets it as pending and marks the animation changed.
+ * @param actorStorage Actor to load for.
+ * @param modelDirectory Directory of model resources.
+ * @param directoryBank Directory bank to read from.
+ * @param extra Animation index to start with.
+ */
 void Gobjinst_LoadModel(void *actorStorage, s32 *modelDirectory, s32 directoryBank, s32 extra) {
     s32 *animationMetadata;
     void **resource1;
@@ -500,6 +607,16 @@ void Gobjinst_LoadModel(void *actorStorage, s32 *modelDirectory, s32 directoryBa
 
 struct CollisionInfo;
 
+/**
+ * Advances an actor's root motion and moves it by the result.
+ *
+ * @behavior Skips actors without a loaded model and level mode 4 actors without flag 0x2000. It advances the
+ *    root motion and puts the position back. For actors that are not players it moves by the root delta plus
+ *    the stored displacement through the contact callback and updates movement triggers for kind 1. It then
+ *    updates the ground rotation, and runs the update callback and bounding box transform when the model
+ *    resource is available.
+ * @param actor Actor to update.
+ */
 void Gobjinst_UpdateActorRootDisplacement(Actor36 *actor) {
     CVector3 before, after;
     u32 flags, mode;
@@ -531,6 +648,14 @@ void Gobjinst_UpdateActorRootDisplacement(Actor36 *actor) {
     }
 }
 
+/**
+ * Blends an actor's rotation toward the ground orientation.
+ *
+ * @behavior For actors that are not flagged 1 and have a model, it builds the ground rotation quaternion, or
+ *    the identity when the reset flag asks for it. Player actors approach it directly, and the rest interpolate
+ *    at a limited blend rate.
+ * @param actor Actor to update.
+ */
 void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
     CQuatern vec;
     f32 rotationBlend;
@@ -570,6 +695,15 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
     }
 }
 
+/**
+ * Moves an actor with collision and runs its contact callback.
+ *
+ * @behavior For actors with collision resources it moves with the collision info, clears the collision
+ *    parameters for types 11020 to 11027, remembers the previous model on a change, dispatches link events for
+ *    contacts, and calls the actor's callback with the info. Other actors are simply placed at the destination.
+ * @param actor Actor to move.
+ * @param destination Target position.
+ */
 void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
     struct CollisionInfo *collision;
     u16 *old_contact;
@@ -641,6 +775,14 @@ void Gobjinst_MoveActorWithContactCallback(char *actor, CVector3 *destination) {
  * applies that rotation to the part's matrix about its own origin; other modes leave it unchanged. */
 
 
+/**
+ * Advances an actor's animation and applies the root movement it makes.
+ *
+ * @behavior In mode 4 it enables blending on idle tracks. It requests the animation resource, advances the root
+ *    motion state, and turns the resulting translation by the actor's yaw into a position change scaled by the
+ *    actor scale. Actors without a controller and with owner id 311 turn by the angle delta instead.
+ * @param actor Actor to advance.
+ */
 void Gobjinst_AdvanceActorRootMotion(void *actor) {
     CVector3 first;
     CVector3 second;
@@ -737,6 +879,17 @@ void Gobjinst_AdvanceActorRootMotion(void *actor) {
     Cache_UnlockResource(0, resource);
 }
 
+/**
+ * Fires the animation events whose time falls in an interval.
+ *
+ * @behavior Returns unless the actor has the event flag or the animation is its own. It selects an event mask
+ *    by the actor type and walks the animation's event entries, delivering the contact effect for each event
+ *    inside the interval that matches the mask.
+ * @param obj Actor that owns the animation.
+ * @param anim Animation whose events are scanned.
+ * @param from Start of the interval.
+ * @param to End of the interval.
+ */
 void Gobjinst_DispatchAnimationIntervalEvents(char *obj, void *anim, f32 from, f32 to) {
     CVector3 pos;
     CVector3 local;
@@ -807,6 +960,14 @@ void Gobjinst_DispatchAnimationIntervalEvents(char *obj, void *anim, f32 from, f
     }
 }
 
+/**
+ * Builds the aim orientation of an actor.
+ *
+ * @behavior Player actors use the camera or controller orientation combined with the pitch. Other actors
+ *    combine a yaw turn of the actor's yaw with its rotation by quaternion multiplication.
+ * @param actor Actor to read.
+ * @return The aim quaternion.
+ */
 CQuatern Gobjinst_BuildActorAimQuaternion(char *actor) {
     CQuatern result;
     CQuatern pitch;
@@ -871,6 +1032,18 @@ CQuatern Gobjinst_BuildActorAimQuaternion(char *actor) {
     return result;
 }
 
+/**
+ * Builds an aim quaternion toward a point with aim assist.
+ *
+ * @behavior Computes the direction to the point in the actor's aim frame. If the point lies within the cone it
+ *    returns the turned orientation and stores the correction in assist. Otherwise it returns the plain aim and
+ *    sets assist to the identity.
+ * @param actor Actor that aims.
+ * @param point Point to aim at.
+ * @param assist Optional output for the assist correction.
+ * @param cone Cone limit of the assist.
+ * @return The aim quaternion.
+ */
 CQuatern Gobjinst_BuildAssistedAimQuaternion(char *actor, CVector3 point, CQuatern *assist, f32 cone) {
     CVector3 dir;
     CVector3 local;
@@ -948,6 +1121,19 @@ CQuatern Gobjinst_BuildAssistedAimQuaternion(char *actor, CVector3 point, CQuate
     return base;
 }
 
+/**
+ * Records a twisting reaction of a bone to an impact.
+ *
+ * @behavior Does nothing when the twist state is 60 or already counts 23 or more. It finds the hit bone in the
+ *    model, walks up to the first ancestor that allows a twist, and stores an axis built from the impact point
+ *    and direction.
+ * @param actor Actor that was hit.
+ * @param twistState Twist state to update.
+ * @param boneMatrix Bone matrices of the pose.
+ * @param impactPosition Impact point.
+ * @param impactDirection Impact direction.
+ * @param hitBoneIndex Bone that was hit.
+ */
 void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState, char *boneMatrix, CVector3 impactPosition,
     CVector3 impactDirection, s32 hitBoneIndex) {
     CVector3 twistAxis;
@@ -1000,6 +1186,15 @@ void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState,
     }
 }
 
+/**
+ * Applies a time driven wobble rotation to a matrix.
+ *
+ * @behavior Derives a phase from the frame counter, the flags and the time and chooses an axis and angle by the
+ *    mode in flags 0xC3. It rotates the matrix about its own origin by that angle.
+ * @param time Time word that offsets the phase.
+ * @param flags Mode and phase flags.
+ * @param matrix Matrix to wobble.
+ */
 void Gobjinst_ApplyTimedMatrixWobble(s32 time, s32 flags, f32 *matrix) {
     f32 rotation[16];
     f32 inverse[16];
@@ -1265,6 +1460,17 @@ static inline void packMtx(u32 *out, PoseMatrix m) {
 
 }
 
+/**
+ * Builds an actor's pose matrices from its animation.
+ *
+ * @behavior Requests the animation and model resources, samples every bone's translation and rotation for the
+ *    current frame pair, builds the matrices up the bone tree and stores them on the actor. It sets flag 0x200
+ *    on success and clears the handle on failure.
+ * @param actor Actor to build for.
+ * @param modelPack Model resource pack.
+ * @param model Model data section.
+ * @return Nonzero on success.
+ */
 s32 Gobjinst_BuildActorPose(Shared_PoseActor *actor, void *modelPack, s32 model) {
     PoseMatrix mtx[129];
     CVector3 pos;
@@ -1600,6 +1806,15 @@ typedef struct DrawContext {
 /* Draws one scene object: loads its model, culls its bounding box against the camera's clip box and plane test,
  * then records the object's draw callback into a display list cached on the object (a branch placeholder is
  * patched at the end) or replays the cached list. */
+/**
+ * Draws an actor through its cached display list.
+ *
+ * @behavior Returns for actors with no model or draw callback, and clears flag 0x200 for actors that are not
+ *    flagged visible. Otherwise it requests the model resources, records the actor's draw callback output into
+ *    a cached display list once and calls that list.
+ * @param object Actor to draw.
+ * @param camera Camera used to draw.
+ */
 void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera *camera) {
     void **mem;
     void *model;
@@ -1742,6 +1957,15 @@ static inline void spawn(LevelActor *actor) {
                   actor->position1, actor->rotation, position, 0, -1, 0);
 }
 
+/**
+ * Draws an actor's model with shadow and view effect.
+ *
+ * @behavior Draws the shadow when asked, draws the model resource with the actor's matrices and lighting, and
+ *    spawns the view effect for the model. It clears the model fill flag afterward.
+ * @param actor Actor to draw.
+ * @param context Shadow context.
+ * @param lookup Draw settings with the model and draw flags.
+ */
 void Gobjinst_DrawActorModelWithViewEffects(LevelActor *actor, void *context, Lookup *lookup) {
     s32 one;
 
@@ -1758,6 +1982,17 @@ void Gobjinst_DrawActorModelWithViewEffects(LevelActor *actor, void *context, Lo
     g_menuModelFillEnabled = 0;
 }
 
+/**
+ * Draws an actor's model parts with shadow and view effect.
+ *
+ * @behavior Draws the shadow when asked and draws the model parts. When the model has a view effect flagged
+ *    0x8000 it spawns the effect and sizes it from the actor's radius and height. It clears the model fill flag
+ *    afterward.
+ * @param actor Actor to draw.
+ * @param player Player view that supplies the parts context.
+ * @param animationContext Shadow context.
+ * @param params Draw settings with the model and draw flags.
+ */
 void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, PlayerControllerView *player, s32 animationContext, Draw *params) {
     SpawnedEffectMotionView *effect;
     f32 scale;
@@ -1796,6 +2031,17 @@ static inline void spawn_blend_effect(TintedPlayerRenderActor *actor) {
                   actor->position1, actor->rotation, position, 0, -1, 0);
 }
 
+/**
+ * Draws an actor's blended model parts with shadow and view effect.
+ *
+ * @behavior Draws the shadow when asked and draws the blend parts with the actor's pose matrices. When the
+ *    model has a view effect flagged 0x8000 it spawns the blend effect and sizes it from the actor's radius and
+ *    height. It clears the model fill flag afterward.
+ * @param actor Actor to draw.
+ * @param drawView View to draw into.
+ * @param animationContext Shadow context.
+ * @param params Draw settings with the model and draw flags.
+ */
 void Gobjinst_DrawBlendPartsWithViewEffects(TintedPlayerRenderActor *actor, s32 drawView, s32 animationContext, Lookup *params) {
     SpawnedEffectMotionView *effect;
     f32 scale;
@@ -1836,6 +2082,16 @@ static inline void spawn_gobjinst_drawteammaskedmodel(LevelActor *actor) {
                   actor->position1, actor->rotation, position, 0, -1, 0);
 }
 
+/**
+ * Draws an actor with the lit model of its team.
+ *
+ * @behavior Sets the actor's mask bit from its team, draws the shadow when asked, and requests the lit model
+ *    resource paired with the actor's model. It draws the lit model, spawns the view effect when needed and
+ *    unlocks the resource.
+ * @param actor Actor to draw.
+ * @param unusedShadowContext Shadow context.
+ * @param params Draw settings with the model and draw flags.
+ */
 void Gobjinst_DrawTeamMaskedModel(LevelActor *actor, s32 unusedShadowContext, Lookup *params) {
     SpawnedEffectMotionView *effect;
     f32 scale;
@@ -1894,6 +2150,16 @@ void Gobjinst_DrawTeamMaskedModel(LevelActor *actor, s32 unusedShadowContext, Lo
  * per unit of height, turned by the object's orientation and placed on the ground; the shadow is then
  * submitted through Gobjinst_DrawModelWithProjection. */
 
+/**
+ * Draws an actor's shadow.
+ *
+ * @behavior Returns for actors without a model, that cannot cast a shadow or are flagged 0x200000. A projected
+ *    shadow is drawn through a ground matrix when flag 0x10000000 is set and the actor is above the ground.
+ *    Otherwise a blob shadow is drawn at the shadow offset.
+ * @param obj Actor to shadow.
+ * @param shadowContext Shadow context.
+ * @param info Draw settings that hold the shadow offset.
+ */
 void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info) {
     CVector3 dir;
     f32 projection[16];
@@ -1966,6 +2232,16 @@ void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info) {
 }
 
 
+/**
+ * Draws a soft round shadow on the ground under an actor.
+ *
+ * @behavior Reserves a matrix, finds the ground height and sizes the blob by the actor's shadow radius,
+ *    shrinking with height. It fades the alpha toward a target by half the difference each frame and draws an
+ *    intensity mask.
+ * @param actor Actor to shadow.
+ * @param offset Offset of the blob from the actor.
+ * @param raised Nonzero to draw the raised variant.
+ */
 void GameObject_DrawBlobShadow(struct LevelActor *actor, CVector3 *offset, s32 raised) {
     f32 matrix[16];
     CVector3 position;
@@ -2041,6 +2317,17 @@ void GameObject_DrawBlobShadow(struct LevelActor *actor, CVector3 *offset, s32 r
  * copied out, taking weight 1 for a controlled actor unless the global option g_gameSettings.local is set. The
  * resource is released afterwards; returns whether a box was found. */
 
+/**
+ * Finds the bone box nearest to a point.
+ *
+ * @behavior Uses the pose matrices, or the previous ones when there are none, and returns 0 when neither
+ *    exists. It scans the model's bone boxes for the nearest to the point, copies the best box to the output
+ *    and sets its factor to 1 for player actors outside local mode.
+ * @param obj Actor to search.
+ * @param point Point to measure from.
+ * @param out Receives the nearest box.
+ * @return 1 when a box was found, otherwise 0.
+ */
 s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     CVector3 center;
     CVector3 diff;
@@ -2099,6 +2386,14 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     return best != 0;
 }
 
+/**
+ * Calls the update handler of an actor's type.
+ *
+ * @behavior Looks up the type operation table entry from the definition kind, with a special entry for some
+ *    kinds, and calls its callback with the actor's behavior flags. Actors flagged 0x08000000 also count the
+ *    update.
+ * @param actor Actor to update.
+ */
 void Gobjinst_DispatchActorTypeUpdate(char *actor)
 {
     s32 type;
@@ -2149,12 +2444,13 @@ void Gobjinst_DispatchActorTypeUpdate(char *actor)
 }
 
 /**
- * Initializes an actor from its level placement record: resolves the actor
- * definition and model records, scales the amount, looks up the saved state
- * bit and hands everything to Gobjinst_InitializeActor.
+ * Initializes an actor from its level placement record: resolves the actor definition and model records, scales
+ * the amount, looks up the saved state bit and hands everything to Gobjinst_InitializeActor.
  *
- * @note Retail bug: the saved state bit lookup reads actor->flags from the
- *       actor storage before Gobjinst_InitializeActor has written it.
+ * @behavior Resolves the actor definition and the optional model record, scales the placement amount and calls
+ *    Gobjinst_InitializeActor with the placement's kind, variant, id, owner, position, flags and extent.
+ * @note Retail bug: the saved state bit lookup reads actor->flags from the actor storage before
+ *    Gobjinst_InitializeActor has written it.
  * @param actorStorage Storage the actor is built in.
  * @param placement Level placement record.
  * @param mode Initialization mode.
@@ -2186,6 +2482,13 @@ void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *
         *(CVector3 *)placement->vec10, zero, lookup);
 }
 
+/**
+ * Updates an actor and recomputes its bounding box.
+ *
+ * @behavior Calls the actor's update callback and transforms the model's bounding box by the actor matrix.
+ * @param actorStorage Actor to update.
+ * @param model Model bounding box source.
+ */
 void Gobjinst_UpdateModelBounds(void *actorStorage, int model) {
     Actor36 *actor = actorStorage;
     ActorBoneBoundsCallback fn = actor->update;
@@ -2195,6 +2498,14 @@ void Gobjinst_UpdateModelBounds(void *actorStorage, int model) {
 
 /* GOBJINST_BUILDACTORTRANSFORM.CPP */
 
+/**
+ * Builds the world transform of an actor.
+ *
+ * @behavior Uses the actor rotation, replaced by the direction tilt while a cinema sequence is in its window.
+ *    It combines the yaw and rotation, applies the scale, limits the position length to 20000, translates and
+ *    swaps the up and forward axes.
+ * @param levelActor Actor to build for.
+ */
 void Gobjinst_BuildActorTransform(void *levelActor) {
     CQuatern trig;
     CQuatern product;
@@ -2236,9 +2547,22 @@ void Gobjinst_BuildActorTransform(void *levelActor) {
     SwapMatrixUpForward(transform);
 }
 
+/**
+ * Does nothing.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_NoOperation(void) {
 }
 
+/**
+ * Queues an animation on an actor.
+ *
+ * @behavior Stores the index as the next animation, clears the pending flag and marks the animation changed
+ *    when it differs from the current one.
+ * @param actorStorage Actor to update.
+ * @param animationIndex Animation to queue.
+ */
 void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIndex)
 {
     ((struct LevelActor *)(actorStorage))->nextAnimation = animationIndex;
@@ -2249,6 +2573,12 @@ void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIndex)
     }
 }
 
+/**
+ * Restarts an actor's current animation.
+ *
+ * @behavior Marks the animation changed, resets its time and pending flag and updates the actor flags.
+ * @param actorAnimationState Actor to restart.
+ */
 void Gobjinst_RestartAnimation(void *actorAnimationState) {
     (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->animationChanged) = 1;
     (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->animationTime) = 0;
@@ -2256,6 +2586,15 @@ void Gobjinst_RestartAnimation(void *actorAnimationState) {
     (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->flags) = (s32) ((((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->flags) & ~0x400);
 }
 
+/**
+ * Requests a random animation of a kind.
+ *
+ * @behavior Chooses an animation variant of the kind and queues it. Returns 0 when none is available.
+ * @param a Actor to animate.
+ * @param c Animation kind.
+ * @param flag Nonzero to allow the request while blending.
+ * @return Nonzero when an animation was queued.
+ */
 s32 Gobjinst_RequestAnimationKind(void *a, s32 c, s32 flag) {
     s32 selectedAnimation = Gobjinst_ChooseAnimationVariant(a, c, -1);
 
@@ -2265,6 +2604,16 @@ s32 Gobjinst_RequestAnimationKind(void *a, s32 c, s32 flag) {
     return 0;
 }
 
+/**
+ * Requests a specific animation of an actor.
+ *
+ * @behavior Refuses a negative index, and refuses while blending unless allowed. Otherwise it queues the
+ *    animation.
+ * @param levelActor Actor to animate.
+ * @param animationIndex Animation to queue.
+ * @param allowDuringBlend Nonzero to allow the request while blending.
+ * @return Nonzero when the animation was queued.
+ */
 s32 Gobjinst_RequestAnimationIndex(void *levelActor, s32 animationIndex, s32 allowDuringBlend) {
     if (animationIndex < 0 || (allowDuringBlend == 0 && (((struct LevelActor *)(levelActor))->flags & 0x400))) {
         return 0;
@@ -2273,6 +2622,16 @@ s32 Gobjinst_RequestAnimationIndex(void *levelActor, s32 animationIndex, s32 all
     return 1;
 }
 
+/**
+ * Chooses a weighted animation kind among those that the actor has.
+ *
+ * @behavior Walks the list of kind and weight pairs ended by -1, keeps the kinds that have a usable variant
+ *    outside the excluded one and picks one by weight.
+ * @param actor Actor to choose for.
+ * @param callback List of kind and weight pairs ended by -1.
+ * @param excludedAnimation Entry to avoid.
+ * @return The chosen kind.
+ */
 s32 Gobjinst_ChooseAvailableAnimationKind(void *actor, s16 *callback, s32 excludedAnimation) {
     WeightedTable eligibleKinds;
     u16 animationKind;
@@ -2291,6 +2650,15 @@ s32 Gobjinst_ChooseAvailableAnimationKind(void *actor, s16 *callback, s32 exclud
     return Lists_ChooseWeightedTableEntry(&eligibleKinds);
 }
 
+/**
+ * Builds the pose of an animated actor.
+ *
+ * @behavior Does nothing without a loaded model. It requests the animation resource and the model pack and
+ *    calls Gobjinst_BuildActorPose, then unlocks both.
+ * @param actorStorage Actor to build for.
+ * @param resourceRequestMode Selects how the resource is requested.
+ * @return The result of the pose build.
+ */
 s32 Gobjinst_BuildAnimatedPose(void *actorStorage, s32 resourceRequestMode)
 {
     void *resource;
@@ -2324,6 +2692,13 @@ s32 Gobjinst_BuildAnimatedPose(void *actorStorage, s32 resourceRequestMode)
     return result;
 }
 
+/**
+ * Moves the current pose buffer to the previous slot.
+ *
+ * @behavior Stores the pose matrices as the previous pose matrices, clears the current pointers and clears flag
+ *    0x200.
+ * @param actorRenderState Actor to update.
+ */
 void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState) {
     s32 previousPoseMatrices;
     previousPoseMatrices = (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->poseMatrices);
@@ -2338,6 +2713,15 @@ extern s32 g_lightingBufferIndex;
 extern void GameObject_DrawActorShadow(char *obj, s32 shadowContext, char *info);
 
 
+/**
+ * Draws an actor's model with its team mask.
+ *
+ * @behavior For actors with a team it sets the mask bit, draws the shadow when asked, draws the model resource
+ *    with the actor's lighting and spawns the view effect.
+ * @param actor Actor to draw.
+ * @param unusedShadowContext Shadow context.
+ * @param renderSettings Draw settings.
+ */
 void Gobjinst_DrawMaskedModel(void *actor, void *unusedShadowContext, void *renderSettings) {
     s8 index;
 
@@ -2357,6 +2741,16 @@ void Gobjinst_DrawMaskedModel(void *actor, void *unusedShadowContext, void *rend
     }
 }
 
+/**
+ * Draws an actor's team masked model with given lighting.
+ *
+ * @behavior Copies the lighting into the actor's current lighting slot and then draws as
+ *    Gobjinst_DrawMaskedModel does.
+ * @param actor Actor to draw.
+ * @param unusedShadowContext Shadow context.
+ * @param renderSettings Draw settings.
+ * @param lighting Lighting block to copy.
+ */
 void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext, void *renderSettings, Block24 *lighting) {
     s8 index;
 
@@ -2386,6 +2780,16 @@ void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext
 
 /* Moves an actor toward a point given relative to it: the offset is turned by the actor's facing and added to its position (or, for a mirrored actor with a parent, negated in x and z and transformed by the parent's matrix), then passed to InstHdr_CopyActorPositionAndModel with both final flags set. */
 
+/**
+ * Draws an actor's model with a replaced projection matrix.
+ *
+ * @behavior Reserves a matrix, multiplies the transform with the camera's matrix, packs it as the projection,
+ *    draws the model and restores the camera projection.
+ * @param actor Actor to draw.
+ * @param camera Camera used.
+ * @param transform Projection transform.
+ * @param layer Intensity layer value.
+ */
 void Gobjinst_DrawModelWithProjection(void *actor, Camera *camera, f32 *transform, u8 layer) {
     struct LevelActor *object = actor;
     f32 mf[16];
@@ -2412,6 +2816,17 @@ void Gobjinst_DrawModelWithProjection(void *actor, Camera *camera, f32 *transfor
     }
 }
 
+/**
+ * Computes the world position of an offset from an actor.
+ *
+ * @behavior Player actors with a camera transform the mirrored offset through the camera. Other actors rotate
+ *    the offset by the aim and add it to the position. The result and its model are written through
+ *    InstHdr_CopyActorPositionAndModel.
+ * @param actor Actor to offset from.
+ * @param offset Local offset.
+ * @param positionOut Receives the position.
+ * @param modelOut Receives the model.
+ */
 void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void *positionOut, s32 *modelOut)
 {
     CVector3 turned;
@@ -2436,6 +2851,15 @@ void Gobjinst_GetActorOffsetPositionAndModel(char *actor, CVector3 offset, void 
     InstHdr_CopyActorPositionAndModel(actor, target, positionOut, modelOut, 1, 1);
 }
 
+/**
+ * Rotates a local vector by an actor's aim.
+ *
+ * @behavior Builds the aim quaternion and its matrix and transforms the vector by it.
+ * @param outVector Receives the rotated vector.
+ * @param actor Actor whose aim is used.
+ * @param localVector Vector to rotate.
+ * @return The output vector.
+ */
 CVector3 *Gobjinst_TransformVectorByActorAim(CVector3 *outVector, void *actor, CVector3 localVector) {
     CQuatern aimOrientation;
     s32 aimMatrix[16];
@@ -2448,6 +2872,14 @@ CVector3 *Gobjinst_TransformVectorByActorAim(CVector3 *outVector, void *actor, C
     return outVector;
 }
 
+/**
+ * Tests whether the triangle under an actor leaves vertical clearance.
+ *
+ * @behavior Uses the actor's collision node, compares the heights of its edge points and checks the facing of
+ *    the edge against the actor's angle.
+ * @param actor Actor to test.
+ * @return 1 when the clearance test passes, otherwise 0.
+ */
 s32 Gobjinst_TestActorTriangleVerticalClearance(Shared_CollisionActor *actor) {
     CVector3 direction;
     Node75 *node;
@@ -2496,18 +2928,33 @@ s32 Gobjinst_TestActorTriangleVerticalClearance(Shared_CollisionActor *actor) {
     return 0;
 }
 
-/** Return the global float at g_actorDefaultOffsetValue. */
-
+/**
+ * Return the global float at g_actorDefaultOffsetValue.
+ *
+ * @behavior Returns a constant.
+ * @return The constant.
+ */
 float Gobjinst_GetActorOffsetDefault(void) {
     return g_actorDefaultOffsetValue;
 }
 
-/** Updates the actor controller of a barrel-style actor, passing the actor and its behaviour flags. */
+/**
+ * Updates the actor controller of a barrel-style actor, passing the actor and its behaviour flags.
+ *
+ * @behavior Calls Barrel_UpdateActorController with the actor's behavior flags.
+ * @param base Actor to update.
+ */
 void Gobjinst_UpdateActorController(LevelActor *base) {
     Barrel_UpdateActorController(base, &base->behaviorFlags);
 }
 
-/** Set or clear the attachment effect flag (bit two of the effect flags). */
+/**
+ * Set or clear the attachment effect flag (bit two of the effect flags).
+ *
+ * @behavior Sets bit 2 when enabled is nonzero and clears it otherwise.
+ * @param object Actor to update.
+ * @param enabled Nonzero to set the bit.
+ */
 void Gobjinst_SetAttachmentEffectBitTwo(void *object, int enabled) {
     ActorEffectFlagsView *object_record = object;
     unsigned int *flags = &object_record->effectFlags;
@@ -2518,6 +2965,14 @@ void Gobjinst_SetAttachmentEffectBitTwo(void *object, int enabled) {
     }
 }
 
+/**
+ * Returns the render mode of an actor's animated model.
+ *
+ * @behavior Requests the model variant for the actor's team, reads the render mode of its metadata section and
+ *    unlocks the resource. Returns -1 when unavailable.
+ * @param typedActor Actor to read.
+ * @return The render mode, or -1.
+ */
 s32 Gobjinst_GetModelRenderMode(void *typedActor) {
     void **modelResource;
     char *modelMetadata;
@@ -2535,6 +2990,13 @@ s32 Gobjinst_GetModelRenderMode(void *typedActor) {
 
 /* GOBJINST_REQUESTANIMATEDMODELVARIANT.CPP */
 
+/**
+ * Returns the root mean square of an actor's three scale values.
+ *
+ * @behavior Computes the square root of the mean of the squared scales.
+ * @param target Actor to read.
+ * @return The scale.
+ */
 f32 Gobjinst_GetRootMeanSquareScale(void *target) {
     float scaleX = ((LevelActor *)target)->scale.x;
     float scaleY = ((LevelActor *)target)->scale.y;
@@ -2542,6 +3004,14 @@ f32 Gobjinst_GetRootMeanSquareScale(void *target) {
     return Gu_Sqrtf(((scaleX * scaleX) + (scaleY * scaleY) + (scaleZ * scaleZ)) * (0.3333333432674408f));
 }
 
+/**
+ * Returns the particle scale of an actor's model.
+ *
+ * @behavior Starts from a default and, for actors with a loaded model, reads the particle scale from the model
+ *    resource header.
+ * @param actor Actor to read.
+ * @return The particle scale.
+ */
 f32 Gobjinst_GetModelParticleScale(void *actor) {
     f32 result;
     void **modelResource;
@@ -2557,6 +3027,15 @@ f32 Gobjinst_GetModelParticleScale(void *actor) {
     return result;
 }
 
+/**
+ * Requests the model variant of an animated actor.
+ *
+ * @behavior Returns null for a negative index. When the variant differs from the selected one it locates the
+ *    variant in the model list and records it. It then requests the selected variant resource from the cache.
+ * @param actor Actor that owns the resource.
+ * @param variantIndex Variant to request.
+ * @return The resource handle, or null when unavailable.
+ */
 void **Gobjinst_RequestAnimatedModelVariant(MenuPanelRoot *actor, s32 variantIndex) {
     void **resource;
 
@@ -2585,21 +3064,41 @@ void **Gobjinst_RequestAnimatedModelVariant(MenuPanelRoot *actor, s32 variantInd
 }
 
 #if defined(VERSION_EU_X)
+/**
+ * Does nothing in the extended EU build.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_EuropeExtendedNoOperation(void) {
 }
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Does nothing in the extended EU build, alternate entry.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_EuropeExtendedAlternateNoOperation(void) {
 }
 #endif
 
 #if defined(VERSION_EU)
+/**
+ * Does nothing in the EU build.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_EuropeNoOperation(void) {
 }
 #endif
 
 #if defined(VERSION_EU)
+/**
+ * Does nothing in the EU build, alternate entry.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_EuropeAlternateNoOperation(void) {
 }
 #endif
@@ -2607,22 +3106,46 @@ void Gobjinst_EuropeAlternateNoOperation(void) {
 /* ACTOR_ANIMATION_ROOT_AND_EVENT_OPERATIONS.CPP */
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
+/**
+ * Animation hook that does nothing in the US build.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_NoOperationAnimationHookUs(void) {
 }
 #if defined(VERSION_DE) || defined(VERSION_US_REV1)
+/**
+ * Animation hook that does nothing.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_NoOperationAnimationHook(void) {
 }
 #endif
 #endif
 
 #if defined(VERSION_US)
-/** Perform no operation. */
+/**
+ * Perform no operation.
+ *
+ * @behavior Returns at once.
+ */
 void Gobjinst_NoOperationAnimationHookAlternateUs(void) {
 }
 #endif
 
 /* Spawns the standing effects of an animation for an object: every event whose effect id is 6 or 7 is placed by transforming its local point through the object's matrix and spawned through Events_DeliverContactEffect_ActorAnimationRootAndEventOperations with its parameters. */
 
+/**
+ * Computes the scaled root offset of an animation at its current time.
+ *
+ * @behavior Samples the root vector track, swaps y and z, rotates it by the actor's yaw and scales it by the
+ *    actor's scale.
+ * @param outOffset Receives the offset.
+ * @param actor Actor that owns the animation.
+ * @param anim Animation to sample.
+ * @return Pointer to the offset.
+ */
 void *Gobjinst_GetAnimationRootOffset(Triple *outOffset, void *actor, CGameAnimateState_t *anim) {
     char *o1 = (char *) actor;
     char mtx[64];
@@ -2643,6 +3166,14 @@ void *Gobjinst_GetAnimationRootOffset(Triple *outOffset, void *actor, CGameAnima
     return outOffset;
 }
 
+/**
+ * Fires the standing effects of an animation.
+ *
+ * @behavior Walks the animation's event entries and delivers a contact effect at the transformed local position
+ *    for events of effect 6 or 7.
+ * @param obj Actor that owns the animation.
+ * @param anim Animation whose events are read.
+ */
 void Gobjinst_SpawnStandingAnimationEffects(char *obj, void *anim)
 {
     CROMEventEntry *e;
@@ -2662,6 +3193,14 @@ void Gobjinst_SpawnStandingAnimationEffects(char *obj, void *anim)
     }
 }
 
+/**
+ * Reads an entry of an actor's animation delta table.
+ *
+ * @behavior Requests the actor's animation resource and returns the delta at the index, or -1 when unavailable.
+ * @param actor Actor to read.
+ * @param deltaIndex Entry of the delta table.
+ * @return The delta, or -1.
+ */
 s32 Gobjinst_GetAnimationSectionDelta(LevelActor *actor, s32 deltaIndex) {
     void *modelResource;
     Table *deltaTable;
@@ -2679,10 +3218,25 @@ s32 Gobjinst_GetAnimationSectionDelta(LevelActor *actor, s32 deltaIndex) {
     return -1;
 }
 
+/**
+ * Returns a fixed animation status.
+ *
+ * @behavior Returns a constant.
+ * @return The constant.
+ */
 int Gobjinst_ReturnUnusedAnimationStatus(void) {
     return 0;
 }
 
+/**
+ * Moves an actor by the horizontal root offset of its animation.
+ *
+ * @behavior Samples the root track at time zero and at the current time, takes the x and z difference, rotates
+ *    it by the yaw and scales it. It places the actor at that offset from its position through
+ *    InstHdr_CopyActorPositionAndModel.
+ * @param actor Actor to move.
+ * @param animation Animation to sample.
+ */
 void Gobjinst_ApplyHorizontalAnimationRootOffset(LevelActor *actor, CGameAnimateState_t *animation) {
     Scratch scratch;
     f32 zero;
@@ -2739,6 +3293,14 @@ struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSyste
 
 
 
+/**
+ * Spawns the view effect of an animated model.
+ *
+ * @behavior When the view effect is on and the model flags 0x8000, it spawns effect group 148 at the actor's
+ *    mid height and sizes it from the actor's radius and height.
+ * @param actor Actor that owns the model.
+ * @param lookup Lookup of the model resource.
+ */
 void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPointerView *lookup) {
     CVector3 position;
     SpawnedEffectMotionView *effect;
@@ -2763,6 +3325,16 @@ void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPoin
     }
 }
 
+/**
+ * Dispatches the attachment effects of a model.
+ *
+ * @behavior Does nothing unless the actor's pack flag bit for the mask index is set. It reads the attachment
+ *    table of the model pack and passes its entries with the bone matrices to Ghot_DispatchAttachmentEffects.
+ * @param actor Actor that owns the attachments.
+ * @param modelPack Model pack.
+ * @param attachmentMaskIndex Bit index in the actor's flags.
+ * @param boneMatrices Bone matrices.
+ */
 void Gobjinst_DispatchAttachmentEffects(void *actor, void *modelPack, s32 attachmentMaskIndex, s32 boneMatrices)
 {
     ActorMatrixPackFlagsView *object = actor;
@@ -2782,6 +3354,14 @@ void Gobjinst_DispatchAttachmentEffects(void *actor, void *modelPack, s32 attach
     }
 }
 
+/**
+ * Returns the actor definition table when the actor is a player weapon.
+ *
+ * @behavior Returns null for kinds of 15 or more. For kind 11 it scans the players for one whose weapon is this
+ *    actor and returns the definition table, otherwise null.
+ * @param actorStorage Actor to test.
+ * @return The definition table, or null.
+ */
 void *Gobjinst_GetActorTypeEntry(char *actorStorage)
 {
     s32 type;
@@ -2819,6 +3399,18 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
     return g_actorTypeOperations[type];
 }
 
+/**
+ * Applies a twist impulse from a source to a body matrix.
+ *
+ * @behavior Does nothing without an owner. It scales a strength by the source charges, reverses it for kind 5
+ *    and rotates the body matrix about the source position. It uses one charge when the source belongs to the
+ *    owner.
+ * @param operationContext Unused context word.
+ * @param source Source of the impulse.
+ * @param body Body matrix to rotate.
+ * @param owner Owner reference.
+ * @param kind Impulse kind.
+ */
 void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *source, BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind) {
     CVector3 velocity;
     CVector3 position;
@@ -2855,7 +3447,15 @@ void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *s
     }
 }
 
-/** Lerp a 3-component vector: out = a + t * (b - a). */
+/**
+ * Lerp a 3-component vector: out = a + t * (b - a).
+ *
+ * @behavior Writes start plus t times the difference for each component.
+ * @param outVector Receives the result.
+ * @param t Blend factor.
+ * @param a Start translation.
+ * @param b End translation.
+ */
 void Gobjinst_InterpolatePoseTranslation(void *outVector, f32 t, void *a, void *b) {
     CVector3 *out = outVector;
     CVector3 *start = a;
@@ -2865,7 +3465,15 @@ void Gobjinst_InterpolatePoseTranslation(void *outVector, f32 t, void *a, void *
     out->z = start->z + (t * (end->z - start->z));
 }
 
-/** Lerp a 4-component vector: out = a + t * (b - a). */
+/**
+ * Lerp a 4-component vector: out = a + t * (b - a).
+ *
+ * @behavior Writes left plus t times the difference for each of the four components without normalizing.
+ * @param cQuatern Receives the result.
+ * @param t Blend factor.
+ * @param a Start quaternion.
+ * @param b End quaternion.
+ */
 void Gobjinst_InterpolatePoseRotation(void *cQuatern, f32 t, void *a, void *b) {
     CQuatern *out = cQuatern;
     CQuatern *left = a;
@@ -2877,6 +3485,15 @@ void Gobjinst_InterpolatePoseRotation(void *cQuatern, f32 t, void *a, void *b) {
     out->w = left->w + (t * (right->w - left->w));
 }
 
+/**
+ * Samples the translation of a bone for the current frame pair.
+ *
+ * @behavior A translation index of -1 returns the bone's initial position. Otherwise it blends the first and
+ *    next translation frames by the frame blend.
+ * @param poseTrack Animation frame selection.
+ * @param boneIndex Bone to sample.
+ * @param outTranslation Receives the translation.
+ */
 void Gobjinst_SampleBoneTranslation(void *poseTrack, s32 boneIndex, void *outTranslation) {
     AnimInfo *o = poseTrack;
     CVector3 *out = outTranslation;
@@ -2904,6 +3521,15 @@ void Gobjinst_SampleBoneTranslation(void *poseTrack, s32 boneIndex, void *outTra
     out->z = a[2] + scale * (base[2] - a[2]);
 }
 
+/**
+ * Samples the rotation of a bone for the current frame pair.
+ *
+ * @behavior A rotation index of -1 returns the bone's initial orientation scaled to floats. Otherwise it blends
+ *    the first and next rotation frames linearly by the frame blend.
+ * @param poseTrack Animation frame selection.
+ * @param boneIndex Bone to sample.
+ * @param outRotation Receives the rotation.
+ */
 void Gobjinst_SampleBoneRotation(void *poseTrack, s32 boneIndex, CQuatern *outRotation) {
     char *o = (char *)poseTrack;
     s16 idx;
@@ -2935,6 +3561,15 @@ void Gobjinst_SampleBoneRotation(void *poseTrack, s32 boneIndex, CQuatern *outRo
     }
 }
 
+/**
+ * Samples the rotation of a bone along the quaternion arc.
+ *
+ * @behavior A rotation index of -1 returns the bone's initial orientation scaled to floats. Otherwise it
+ *    interpolates the first and next rotation frames along the arc by the frame blend.
+ * @param animation Animation frame selection.
+ * @param boneIndex Bone to sample.
+ * @param rotationOut Receives the rotation.
+ */
 void Gobjinst_SampleInterpolatedBoneRotation(BoneRotationTrackView *animation, s32 boneIndex, CQuatern *rotationOut) {
     BoneRotationTrackView *o = animation;
     BoneRotationIndexPair *indices;
@@ -2988,6 +3623,14 @@ static inline s32 Gobjinst_FloatToUnsignedFlaggedWord(f32 value, f32 threshold) 
  * Port hazard (FPU conversion UB / FE_INVALID): direct float-to-s32 casts can fault on out-of-range
  * or NaN inputs when guest FP traps are unmasked and require bit-level conversion on native ports.
  * Kept verbatim to preserve 100% ROM byte matching. */
+/**
+ * Packs a float matrix into the fixed-point matrix words.
+ *
+ * @behavior Converts each of the elements to a 16.16 value, with the unsigned threshold test for large values,
+ *    and splits them into the upper integer and lower fraction halves of the destination.
+ * @param src Float matrix.
+ * @param dst Fixed-point matrix.
+ */
 void Gobjinst_PackAffineMatrixWords(f32 *src, FixedPointMatrix *dst) {
     u32 *upper = dst->upper;
     u32 *lower = dst->lower;
@@ -3089,6 +3732,15 @@ void Gobjinst_PackAffineMatrixWords(f32 *src, FixedPointMatrix *dst) {
 
 /* Builds a 4x4 transform from a rotation quaternion (x, y, z, w) and a translation, with a zero fourth column and the corner set to the constant at g_actorAffineMatrixHomogeneousUnit. */
 
+/**
+ * Builds a matrix from a quaternion and a translation.
+ *
+ * @behavior Fills the rotation part from the quaternion products, copies the translation into elements 12 to 14
+ *    and sets the last column to 0, 0, 0 and the homogeneous unit.
+ * @param m Matrix to fill.
+ * @param q Quaternion.
+ * @param t Translation.
+ */
 void GameObject_BuildQuaternionTranslationMatrix(f32 *m, f32 *q, f32 *t)
 {
     f32 x = q[0];
@@ -3126,6 +3778,14 @@ void GameObject_BuildQuaternionTranslationMatrix(f32 *m, f32 *q, f32 *t)
     m[15] = g_actorAffineMatrixHomogeneousUnit;
 }
 
+/**
+ * Builds the lit model of an actor and stores it in a resource pair.
+ *
+ * @behavior Builds a lit model from the pair's model with the actor's bounds and animation matrices and
+ *    replaces the first resource of the pair with it.
+ * @param levelActor Actor to build for.
+ * @param resourcePair Resource pair to update.
+ */
 void GameObject_BuildLitActorResource(void *levelActor, int **resourcePair) {
     struct LevelActor *object = levelActor;
     int *deref1;
@@ -3139,8 +3799,13 @@ void GameObject_BuildLitActorResource(void *levelActor, int **resourcePair) {
 }
 
 /**
- * Tells whether an actor can take part in an interaction, by the kind of its descriptor: some kinds always can, others
- * test the descriptor flags, the actor flags or the flags of the attached link, and local play can refuse kind 11.
+ * Tells whether an actor can take part in an interaction, by the kind of its descriptor: some kinds always can,
+ * others test the descriptor flags, the actor flags or the flags of the attached link, and local play can
+ * refuse kind 11.
+ *
+ * @behavior Decides by the definition kind. Kind 11 refuses local linked player actors and accepts the rest.
+ *    Kind 8 accepts. Kinds 0 and 12 test a definition flag. Kinds 2, 4, 5, 7 and 10 need a kind 1 actor with
+ *    the right flags. Kind 1 tests the attached link.
  * @param actor Actor whose interaction descriptor is read.
  * @return Nonzero when the interaction is allowed, else 0.
  */
@@ -3175,6 +3840,15 @@ s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor) {
     return 0;
 }
 
+/**
+ * Returns an actor's height.
+ *
+ * @behavior Inactive kind 1 actors use the inactive height. Otherwise the height is read from the definition by
+ *    its kind, with a fixed 122.88 for some kind 8 definitions, the player state height for local players, and
+ *    zero for unknown kinds.
+ * @param actor Actor to read.
+ * @return The height.
+ */
 f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
     Resource_u1 *resource;
 
@@ -3211,6 +3885,14 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
     return 0.0f;
 }
 
+/**
+ * Returns an actor's radius.
+ *
+ * @behavior Reads the radius from the definition by its kind. An active player actor returns the player radius,
+ *    and a mode 2 collision shape returns the larger of its width and height scaled. Unknown kinds return zero.
+ * @param actor Actor to read.
+ * @return The radius.
+ */
 f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
 {
     Resource_u1 *resource;
@@ -3257,6 +3939,16 @@ f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
  * the point up to three quarters of the target's height, by half the angle between them, composed with the
  * player's aiming orientation; the sine is kept in g_turretAimSine. */
 
+/**
+ * Builds the orientation that aims an actor at a point.
+ *
+ * @behavior For kind 1 actors it starts from the aim quaternion, uses the lock-on target when there is one, and
+ *    computes the axis and angle to the point. It returns the turn combined with the aim, or the turn alone for
+ *    other actors.
+ * @param actor Actor that aims, may be null.
+ * @param point Point to aim at.
+ * @return The orientation.
+ */
 CQuatern Gobjinst_BuildTargetAimOrientation(char *actor, CVector3 point) {
     CVector3 origin;
     CVector3 dir;
@@ -3319,6 +4011,14 @@ CQuatern Gobjinst_BuildTargetAimOrientation(char *actor, CVector3 point) {
     return result;
 }
 
+/**
+ * Builds the tilt orientation from an actor's direction state.
+ *
+ * @behavior Uses the input's state to pick the source of the direction, computes an axis and angle scaled by
+ *    the aim angle constant and returns the quaternion of that rotation.
+ * @param input Actor direction input.
+ * @return The tilt quaternion.
+ */
 CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input) {
     CVector3 source;
     CVector3 up;
