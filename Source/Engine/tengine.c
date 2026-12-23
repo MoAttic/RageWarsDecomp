@@ -57,9 +57,11 @@
 
 #if defined(VERSION_US_REV1)
 
-/* Separate-object views of the menu state words. */
-/* Releases the previous texture viewer entry, loads entry g_artsendTextureViewer.selectionIndex from the resident pack,
-   wraps the frame selection into its texture/palette tables and prints the "tex N frm F of C" title. */
+/**
+ * Loads the selected entry of the texture viewer.
+ *
+ * @behavior Releases the previous viewer entry, loads entry g_artsendTextureViewer.selectionIndex from the resident pack, wraps the frame selection into its texture and palette tables and prints the "tex N frm F of C" title.
+ */
 void Tengine_LoadSelectedTexture(void) {
     u32 size;
     u32 key;
@@ -120,9 +122,11 @@ void Tengine_LoadSelectedTexture(void) {
 #endif
 
 #if defined(VERSION_US_REV1)
-/* Handles repeated menu navigation inputs and draws the current menu display.
- * The index/value/changed words form the contiguous selection record; named globals
- * and owner fields provide views of that same menu state. */
+/**
+ * Handles the texture viewer inputs and draws its display.
+ *
+ * @behavior Does nothing while the texture variation bypass is off. A button 0x10 press toggles the viewer title and posts an activated or deactivated message. With the 0x2000 button held, buttons 0x200 and 0x100 step the frame selection by one after a hold of 4 frames. Without it, buttons 0x200 and 0x100 step the texture index by one and buttons 0x400 and 0x800 step it by five, each wrapped by the texture count. A change reloads the viewer entry through Tengine_LoadSelectedTexture, and the viewer title is drawn at the lower left of the screen.
+ */
 
 struct ArtsendTextureSelection;
 
@@ -285,7 +289,13 @@ void Tengine_UpdateArtsendTexturePreview(void) {
 
 
 
-/** Decode a frontend input selector into its current button mask. */
+/**
+ * Answers a frontend input selector from the texture viewer.
+ *
+ * @behavior Returns 0 while the texture variation bypass is off. Selectors 0x101 and 0x102 return the texture and palette overrides, 0x103 and 0x104 return the mask of the selector's primary and secondary button, and 0x105 and above decode the selector mode into its current button mask.
+ * @param overrideSelector Selector code, from 0x101 to 0x106.
+ * @return The override, button mask or 0.
+ */
 s32 Tengine_QueryArtsendOverride(s32 overrideSelector) {
     if (g_textureVariationBypassEnabled == 0) {
         goto zero;

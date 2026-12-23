@@ -27,6 +27,13 @@ enum {
     READ_REQUEST_COUNT = 528
 };
 
+/**
+ * Creates and starts the cartridge read worker.
+ *
+ * @behavior Creates the 512-slot request queue and the completion queue bound to the PI event, empties the available and pending lists, and puts all 528 request slots on the available list. It then fills the stack with the thread id as a pattern and starts the worker thread.
+ * @param worker Read worker record.
+ * @param count Thread id.
+ */
 void Cartridge_StartReadWorker(CartridgeReadWorker *worker, s32 count) {
     OSMesgQueue *completionQueue;
     s32 requestIndex;
@@ -51,6 +58,15 @@ void Cartridge_StartReadWorker(CartridgeReadWorker *worker, s32 count) {
     osStartThread(worker);
 }
 
+/**
+ * Reads a cartridge range into memory and waits until it is done.
+ *
+ * @behavior Cuts the range into chunks of at most 0x2000 bytes. Each chunk is queued at the front of the worker queue and waited for on a private reply queue before the next one is queued. Stops early when no request slot is free.
+ * @param cartridgeReadWorker Read worker.
+ * @param sourceAddress Device address to read from.
+ * @param byteCount Number of bytes.
+ * @param extra Memory destination.
+ */
 void Cartridge_ReadChunksAndWait(struct CartridgeReadWorker *cartridgeReadWorker, u32 sourceAddress, s32 byteCount, void *extra) {
     char queue[24];
     s32 queue_init;
@@ -80,6 +96,18 @@ void Cartridge_ReadChunksAndWait(struct CartridgeReadWorker *cartridgeReadWorker
     } while (remaining != 0);
 }
 
+/**
+ * Queues a cartridge read for the worker, split into chunks.
+ *
+ * @behavior A direct read takes one request for the whole length. Otherwise the read is cut into chunks of at most 0x2000 bytes, each acquired and sent in turn, and only the last chunk carries the reply queue and value. Stops early when no request slot is free.
+ * @param worker Read worker.
+ * @param source Device address to read from.
+ * @param length Number of bytes.
+ * @param destination Memory destination.
+ * @param queue Reply queue given to the last chunk.
+ * @param value Reply message given to the last chunk.
+ * @param direct Nonzero queues one request instead of chunks.
+ */
 void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, s32 length, void *destination,
     Queue *queue, s32 value, s32 direct) {
     s32 remaining;
@@ -124,13 +152,12 @@ void Cartridge_SubmitReadChunks(struct CartridgeReadWorker *worker, u32 source, 
 }
 
 #if defined(VERSION_US_REV1)
-/* Phase1 source candidate; contract holds and immutable inputs in per-function JSON. */
-/* Cartridge read thread loop: waits on the manager's request queue; a 0xBEEFDEAD message arms a
- * periodic timer that posts 0xDEADBEEF, a 0xDEADBEEF tick runs Libultra_RunDebugLinkCommands when TextLoad_IsArtsendTexturePreviewEnabled
- * reports work, and any other message is a read request whose buffer is invalidated, read from the
- * device through __osPiRawStartDma, awaited on the completion queue, flushed, acknowledged to its reply
- * queue when one is given and finally retired through Cartridge_ReleaseReadRequest. */
-
+/**
+ * Thread body of the cartridge read worker in the US rev 1 build.
+ *
+ * @behavior Never returns. It waits on the request queue. The debug timer start message arms a periodic timer that posts the debug tick, and a debug tick runs the debug link commands when the texture preview is enabled. Any other message is a read request: the buffer is written back, read from the device through a PI DMA, awaited on the completion queue and invalidated, acknowledged to its reply queue when one is given, and finally retired.
+ * @param cartridgeReadWorker Address of the read worker.
+ */
 void Cartridge_RunReadWorkerRev1(s32 cartridgeReadWorker) {
     struct OSTimer_s timer;
     struct CartridgeReadRequest *request;
@@ -159,9 +186,12 @@ void Cartridge_RunReadWorkerRev1(s32 cartridgeReadWorker) {
 #endif
 
 #if !(defined(VERSION_US_REV1))
-/* Receives read requests, transfers and acknowledges each one. The timer-message
- * handling belongs to the separate US-rev1 routine, which this item does not contain. */
-
+/**
+ * Thread body of the cartridge read worker.
+ *
+ * @behavior Never returns. For each request it writes back the buffer, starts a PI DMA from the device address, waits on the completion queue, invalidates the buffer, acknowledges the reply queue when one is given, and retires the request. The US rev 1 routine alone handles timer messages.
+ * @param worker Read worker.
+ */
 void Cartridge_RunReadWorker(CartridgeReadWorker *worker) {
     CartridgeReadRequest *request;
     void *done;
@@ -180,6 +210,13 @@ void Cartridge_RunReadWorker(CartridgeReadWorker *worker) {
 }
 #endif
 
+/**
+ * Takes a free read request slot from the worker.
+ *
+ * @behavior With interrupts disabled, it moves the first available request to the front of the pending list and marks it active.
+ * @param cartridgeReadWorker Read worker that owns the slots.
+ * @return The request, or 0 when every slot is in use.
+ */
 void *Cartridge_AcquireReadRequest(CartridgeReadWorker *cartridgeReadWorker) {
     u32 mask;
     void *head;
@@ -195,6 +232,13 @@ void *Cartridge_AcquireReadRequest(CartridgeReadWorker *cartridgeReadWorker) {
     return head;
 }
 
+/**
+ * Returns a finished read request to the available list.
+ *
+ * @behavior With interrupts disabled, it removes the request from the pending list, marks it inactive and puts it at the front of the available list.
+ * @param worker Address of the read worker.
+ * @param request Request to retire.
+ */
 void Cartridge_ReleaseReadRequest(s32 worker, CartridgeReadRequest *request) {
     u32 mask;
 

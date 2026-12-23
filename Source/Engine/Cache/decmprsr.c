@@ -5,6 +5,13 @@
 
 /* DECMPRSR.CPP */
 
+/**
+ * Creates and starts the resource load worker thread.
+ *
+ * @behavior Creates the worker's 128-slot request queue, fills its stack with the thread id as a pattern, creates the thread at the idle priority and starts it.
+ * @param worker Worker record to start.
+ * @param id Thread id.
+ */
 void Cache_StartResourceLoadWorker(ResourceLoadWorker *worker, s32 id) {
     osCreateMesgQueue(&worker->requests, worker->messages, 128);
     XPlus_FillMemory(worker->stack, id, 0x1000);
@@ -13,6 +20,14 @@ void Cache_StartResourceLoadWorker(ResourceLoadWorker *worker, s32 id) {
     osStartThread(worker);
 }
 
+/**
+ * Runs a resource request on the worker and waits for it.
+ *
+ * @behavior Gives the request a private reply queue, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
+ * @param worker Worker that runs the request.
+ * @param message Request to run.
+ * @return Always 1.
+ */
 s32 Cache_SubmitResourceLoadAndWait(ResourceLoadWorker *worker, ResourceLoadRequest *message) {
     OSMesgQueue completionQueue;
     s32 replyMessageStorage;
@@ -29,11 +44,26 @@ s32 Cache_SubmitResourceLoadAndWait(ResourceLoadWorker *worker, ResourceLoadRequ
     return 1;
 }
 
+/**
+ * Queues a resource request without waiting.
+ *
+ * @behavior Sets the reply queue of the request and sends it to the worker without blocking.
+ * @param worker Worker that takes the request.
+ * @param request Request to queue.
+ * @param replyQueue Queue that receives the request when it completes.
+ * @return 1 when the request was queued, 0 when the worker queue is full.
+ */
 s32 Cache_TrySubmitResourceLoad(ResourceLoadWorker *worker, ResourceRequest *request, void *replyQueue) {
     request->replyQueue = replyQueue;
     return ~osSendMesg(&worker->requests, request, 0) != 0;
 }
 
+/**
+ * Waits until the resource load worker has drained its request queue.
+ *
+ * @behavior While requests remain queued it raises the worker to the busy priority, then drops it back to the idle priority.
+ * @param resourceLoadWorker Worker to drain.
+ */
 s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker) {
     if (resourceLoadWorker->requests.validCount != 0) {
         do {
@@ -44,6 +74,12 @@ s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker) {
 }
 
 #if defined(VERSION_US)
+/**
+ * Thread body of the resource load worker in the US build.
+ *
+ * @behavior Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+ * @param worker Worker that owns the request queue.
+ */
 void Cache_RunResourceLoadWorkerUs(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
@@ -59,6 +95,12 @@ void Cache_RunResourceLoadWorkerUs(ResourceLoadWorker *worker)
 #endif
 
 #if defined(VERSION_EU)
+/**
+ * Thread body of the resource load worker in the EU build.
+ *
+ * @behavior Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+ * @param worker Worker that owns the request queue.
+ */
 void Cache_RunResourceLoadWorkerEu(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
@@ -74,6 +116,12 @@ void Cache_RunResourceLoadWorkerEu(ResourceLoadWorker *worker)
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Thread body of the resource load worker in the DE build.
+ *
+ * @behavior Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+ * @param worker Worker that owns the request queue.
+ */
 void Cache_RunResourceLoadWorkerDe(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
@@ -89,6 +137,12 @@ void Cache_RunResourceLoadWorkerDe(ResourceLoadWorker *worker)
 #endif
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
+/**
+ * Thread body of the resource load worker in the EU X and US rev 1 builds.
+ *
+ * @behavior Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+ * @param worker Worker that owns the request queue.
+ */
 void Cache_RunResourceLoadWorkerEuX(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;

@@ -9,6 +9,13 @@
 
 /* LINK.CPP */
 
+/**
+ * Reads the light animation offset of a light volume for this frame.
+ *
+ * @behavior Offsets the frame counter by a step of 16 to 112 chosen from the volume's animation seed, wraps it at 90 and returns that entry of the light animation table.
+ * @param link Light volume that holds the animation seed.
+ * @return Offset from the light animation table.
+ */
 f32 Link_GetLightAnimationOffset(SceneLightVolume *link)
 {
   u32 animationSeedValue;
@@ -19,6 +26,13 @@ f32 Link_GetLightAnimationOffset(SceneLightVolume *link)
   return (f32) g_lightAnimationOffsetTable[idx];
 }
 
+/**
+ * Pulses the vertex colors of a mesh around their saved base colors.
+ *
+ * @behavior Runs on even frames only. Each vertex whose flag bits 0x70 are set takes an offset from the light animation table, shifted down by flag bits 0xC, adds it to the saved red, green and blue and clamps to 0 through 255.
+ * @param object Mesh whose vertices are updated.
+ * @param colors Saved base colors, 4 bytes per vertex.
+ */
 void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors) {
     s32 state;
     s32 i;
@@ -64,8 +78,13 @@ void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors) {
     }
 }
 
-/* Saves each vertex's base colour for the colour pulse (Link_AnimateVertexColors): copies the r, g, b of every
-   vertex of the object into colors (4 bytes per vertex), clamped to 30..225. */
+/**
+ * Saves the base color of each vertex for the color pulse.
+ *
+ * @behavior Copies the red, green and blue of every vertex of the object into colors, 4 bytes per vertex, each clamped to 30 through 225.
+ * @param object Mesh whose vertex colors are saved.
+ * @param colors Destination, 4 bytes per vertex.
+ */
 void Link_CaptureVertexColors(VertexColorMeshView *object, u8 *colors) {
     s32 i, count;
     Vtx *records;
@@ -92,11 +111,12 @@ void Link_CaptureVertexColors(VertexColorMeshView *object, u8 *colors) {
     }
 }
 
-/* Sums the size field of the record SetN64_GetPackSection returns for each entry of the g_world_AchieveUpdateresultsscreen table and returns the total.
+/**
+ * Totals the event table entries of every world sector.
+ *
+ * @behavior Reads section 2 of each sector resource of the world and adds up its entry count.
+ * @return Sum of the entry counts over all sectors.
  */
-
-/* Adds packed per-axis byte offsets to each entry of a vertex list. */
-
 s32 Link_SumWorldSectionCounts(void) {
     s32 total = 0;
     s32 i;
@@ -108,6 +128,14 @@ s32 Link_SumWorldSectionCounts(void) {
     return total;
 }
 
+/**
+ * Adds packed per-axis byte offsets to a vertex list.
+ *
+ * @behavior Reads section 1 of the table and does nothing when it holds no deltas. Otherwise each of the first count words carries three signed byte offsets that are added to the x, y and z of the matching vertex, the y byte doubled and the x and z bytes halved.
+ * @param table Address of the packed section table.
+ * @param count Number of vertices.
+ * @param vtx Vertex positions, changed in place.
+ */
 void Link_ApplyPackedVertexDeltas(s32 table, s32 count, CVector3 *vtx) {
     Table *t;
     s32 zero;

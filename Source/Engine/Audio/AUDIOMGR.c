@@ -10,9 +10,11 @@
 
 /* AUDIOMGR.CPP */
 
-/* Clears and sizes the runtime heap region against the detected RAM size, then initialises the
-   five dependent subsystems over it. */
-
+/**
+ * Sets up the runtime heap and the loaders that sit on it.
+ *
+ * @behavior Sizes the runtime heap region against the detected RAM size and clears it. It then creates the heap arena, starts the resource load worker and the cartridge read worker, initializes the pager and the resource cache.
+ */
 void Audiomgr_InitHeap(void) {
     u8 *heapStart;
     s32 heapEnd;
@@ -42,7 +44,14 @@ Vhandler_InitializePagerEuroExtended
 }
 
 
-/* Reset the DMA cache, allocate sample/task buffers, then start the audio worker. */
+/**
+ * Prepares the audio synthesizer and starts the audio worker thread.
+ *
+ * @behavior Resets the DMA state, sets the output rate and the frame sample count rounded up to a multiple of 16, initializes the synthesizer, and allocates 60 DMA cache buffers, 2 command buffers and 3 audio frame tasks. It creates the task, event and DMA queues, binds the audio interface event, and starts the worker thread with the first event queued.
+ * @param config Synthesizer configuration, updated with the DMA callback and output rate.
+ * @param priority Priority of the worker thread.
+ * @param timing Output frequency, frame time and sample count.
+ */
 void Audiomgr_InitializeAudioWorker(ALSynConfig *config, s32 priority, AudioInitializeTiming *timing) {
     u32 i;
     f32 samplesPerFrame;
@@ -91,6 +100,11 @@ void Audiomgr_InitializeAudioWorker(ALSynConfig *config, s32 priority, AudioInit
 
 /* AUDIOMGR_WORKER_DMA_AND_FRAME.CPP */
 
+/**
+ * Thread body of the audio worker.
+ *
+ * @behavior Registers with the scheduler and loops on its event queue. Message 7, or every 21st retrace message, renders audio frames until the audio interface reports its queue full, and counts down every cache entry that has a nonzero state. It closes the synthesizer when the loop ends.
+ */
 void Audiomgr_RunAudioWorker(void) {
     u32 stop, argument, frame;
     u64 previous;
@@ -129,6 +143,13 @@ void Audiomgr_RunAudioWorker(void) {
     alClose(&g_audioSynthGlobals);
 }
 
+/**
+ * Hands the synthesizer its sample DMA state.
+ *
+ * @behavior On first use, it sets the free list to the DMA cache entries, empties the used list and marks the state initialized. It stores the state address in the output and returns the sample DMA window callback address.
+ * @param dmaStateOutput Receives the address of the DMA state.
+ * @return Address of the sample DMA window callback entry.
+ */
 s32 *Audiomgr_InitializeDmaState(s32 **dmaStateOutput) {
     if (g_audioDmaState.initialized == 0) {
         g_audioDmaState.firstFree = (struct Window *)&g_audioDmaCacheEntries;
@@ -139,6 +160,14 @@ s32 *Audiomgr_InitializeDmaState(s32 **dmaStateOutput) {
     return &g_sound_GetSampleDmaWindowAddressEntry;
 }
 
+/**
+ * Renders one audio frame and queues it for the RSP.
+ *
+ * @behavior Retires finished sample windows, then builds the frame's command list under the sound context lock. When a list was produced it writes back the data cache, sends the audio task to the scheduler, flips the command buffer, updates the sound context, waits for the task completion and hands the samples to the audio interface. Otherwise it returns 0.
+ * @param audioTask Audio frame task that receives the command list.
+ * @param workerArgument Worker argument, not used.
+ * @return 1 when a frame was queued, otherwise 0.
+ */
 s32 Audiomgr_RenderAudioFrame(AudioFrameTask *audioTask, u32 workerArgument)
 {
     s32 completed;

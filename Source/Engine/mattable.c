@@ -5,8 +5,13 @@
 
 /* MATTABLE.CPP */
 
-
-
+/**
+ * Expands a stored material record into a mesh material.
+ *
+ * @behavior Copies the flags, both colors, size and mode. The render mode is doubled, with bit 0 set when flag 0x40 is on. A texture id of -1 clears the texture, any other id is located through Textload_LocateTextureResource.
+ * @param dstData Mesh material to fill.
+ * @param section Stored material record.
+ */
 void Rumble_ExpandMeshMaterial(MeshMaterial *dstData, CROMSection *section) {
     s16 value;
     s32 reference;
@@ -37,6 +42,13 @@ void Rumble_ExpandMeshMaterial(MeshMaterial *dstData, CROMSection *section) {
     Textload_LocateTextureResource(&dstData->texture, reference);
 }
 
+/**
+ * Samples a value from a packed float range.
+ *
+ * @behavior The low half is the high 16 bits of the base float and the high half is the high 16 bits of the spread float. A zero spread returns the base. Otherwise it advances the primary random seed and returns the base plus a random fraction of the spread.
+ * @param packedRange Base and spread halves packed in one word.
+ * @return The base, or the base plus a random share of the spread.
+ */
 f32 Rumble_SamplePackedFloatRange(PackedFloatRange packedRange) {
     s32 baseFloatBits;
     s32 rangeFloatBits;

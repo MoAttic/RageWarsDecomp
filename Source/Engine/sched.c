@@ -26,8 +26,17 @@
 #endif
 
 /* SCHED_SELECTRUNNABLETASKS.CPP */
-/* Initialises a panel: marks it active, clears its counters, lays out its two eight-slot rows, binds text 0x29B to 0x29D and 0x29A with the given style byte to the first row, and builds its element list from the PanelElementTemplate template. */
 
+/**
+ * Picks the tasks the RSP and RDP run next.
+ *
+ * @behavior Hands the RSP to a waiting audio task unless the graphics head is flagged 0x10, and otherwise looks at the head graphics task. A task is skipped while its framebuffer is displayed or pending. A runnable task takes the RSP, the RDP or both by its flags and state and leaves the list when it takes its last processor. It recurses while the processor mask keeps changing.
+ * @param scheduler Scheduler holding the audio and graphics task lists.
+ * @param rspTaskOut Receives the task for the RSP, left alone when none is chosen.
+ * @param rdpTaskOut Receives the task for the RDP, left alone when none is chosen.
+ * @param processorMask Free processors, bit 1 for the RSP and bit 0 for the RDP.
+ * @return The mask of processors still free after the choice.
+ */
 s32 Sched_SelectRunnableTasks(OSSched *scheduler, OSScTask **rspTaskOut, OSScTask **rdpTaskOut, s32 processorMask) {
     OSScTask *gfxListHead;
     OSScTask *audioListHead;
@@ -126,6 +135,16 @@ s32 Sched_SelectRunnableTasks(OSSched *scheduler, OSScTask **rspTaskOut, OSScTas
     return availableProcessors;
 }
 
+/**
+ * Initialises the scheduler and starts its thread.
+ *
+ * @behavior Marks the scheduler active, clears its task lists and counters, creates its two eight-slot message queues, binds the retrace and RSP and RDP completion events and the video retrace event to the interrupt queue, then creates and starts the scheduler thread.
+ * @param panel Scheduler record being initialised.
+ * @param threadStack Stack top of the scheduler thread.
+ * @param priority Thread priority.
+ * @param unusedVideoMode Video mode, not used.
+ * @param style Retrace count the video event waits for.
+ */
 void Sched_InitializeSchedulerThread(Panel *panel, s32 threadStack, s32 priority, s32 unusedVideoMode, unsigned char style) {
     panel->active = 1;
     panel->curRSPTask = 0;
@@ -149,14 +168,27 @@ void Sched_InitializeSchedulerThread(Panel *panel, s32 threadStack, s32 priority
 }
 
 /* SCHED_GETCOMMANDQUEUE.CPP */
-/** Return the scheduler command queue. */
+/**
+ * Gives the queue clients use to submit scheduler commands.
+ *
+ * @behavior Returns the address of the command queue inside the scheduler.
+ * @param storage Scheduler record.
+ * @return The command queue.
+ */
 void *Sched_GetCommandQueue(void *storage) {
     OSSched *object = storage;
     return &object->cmdQ;
 }
 
 /* SCHED.CPP */
-/* Switches a view to a new current and next scene: stamps the time of a pending next scene, starts the current scene (resetting its timer for mode 2, and stamping its start and, unless flagged 0x10, its first-start time for flag 0x20), clears its flags 0x30, runs its start and update hooks and records it, then when the next scene differs starts its music at its time and records it. */
+/**
+ * Starts the chosen RSP and RDP tasks.
+ *
+ * @behavior Stamps the RDP start time for a new graphics task. Starts the RSP task: an audio task writes back the data cache and stamps the audio start time, and a graphics task stamps its start and, unless it was already started, its first-start time. It clears the task state bits 0x30, loads and runs it, and records it as the current RSP task. A different RDP task gets its output buffer set and is recorded as the current RDP task.
+ * @param view Scheduler record.
+ * @param current Task for the RSP, or 0.
+ * @param next Task for the RDP, or 0.
+ */
 void Sched_StartSelectedTasks(OSSched *view, OSScTask *current, OSScTask *next) {
     s64 now;
 
@@ -193,6 +225,13 @@ void Sched_StartSelectedTasks(OSSched *view, OSScTask *current, OSScTask *next) 
 
 /* SCHED_SENDSCHEDULERTASK.CPP */
 
+/**
+ * Queues a task message for the scheduler.
+ *
+ * @behavior Sends taskMessage on the command queue, then posts message 6 on the interrupt queue so the scheduler thread handles the command. Both sends block when the queue is full.
+ * @param schedulerAddress Address of the scheduler record.
+ * @param taskMessage Task message to queue.
+ */
 void Sched_SendSchedulerTask(s32 schedulerAddress, s32 taskMessage) {
     osSendMesg((char *)&((OSSched *)schedulerAddress)->cmdQ, taskMessage, 1);
     osSendMesg((char *)&((OSSched *)schedulerAddress)->interruptQ, 6, 1);
@@ -201,8 +240,12 @@ void Sched_SendSchedulerTask(s32 schedulerAddress, s32 taskMessage) {
 /* sched_runeventloopus.CPP */
 #if defined(VERSION_US)
 
-
-
+/**
+ * Event loop of the scheduler thread in the US build.
+ *
+ * @behavior Never returns. It waits on the interrupt queue and dispatches each message: 0x29A handles a retrace and updates the screen mode, 0x29B and 0x29C handle RSP and RDP completion, 6 handles queued task commands. Message 0x29D fades out the music, stops all audio and voices, tells every client and starts a 20 frame countdown to a black screen and a halt.
+ * @param sc Scheduler record.
+ */
 void Sched_RunEventLoopUs(OSSched *sc) {
     void *msg;
     OSScClientWork *client;

@@ -9,7 +9,13 @@
 /* CRESOURCE_UNPACKREQUEST.CPP */
 
 
-/* A resource request's dispatch callback: unpacks the loaded request, its second argument. */
+/**
+ * Dispatch callback of a resource request.
+ *
+ * @behavior Unpacks the loaded request, which is the second argument, without retaining the uncompressed source.
+ * @param argument Callback argument, unused.
+ * @param request Handle of the loaded request.
+ */
 void CResource_UnpackRequest(s32 argument, s32 request)
 {
     Ppdecom_UnpackResource(request, 0);
@@ -17,7 +23,14 @@ void CResource_UnpackRequest(s32 argument, s32 request)
 
 /* PPDECOM_UNPACKRESOURCE.CPP */
 
-/* Unpack or copy a resource into an allocated buffer and install it. */
+/**
+ * Unpacks or copies a loaded resource into an allocated block and installs it.
+ *
+ * @behavior A payload that starts with the RNC magic is decoded with method 1 or 2 into a block sized by its decoded byte count. Other payloads are copied byte for byte unless retainUncompressed is set, which leaves them in place. The new block then replaces the old one.
+ * @param handle Resource handle, pointing at the loaded payload.
+ * @param retainUncompressed Nonzero pins the decoded block and keeps an uncompressed payload as is.
+ * @return 1 on success, 0 when no block could be allocated.
+ */
 s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed) {
     s32 succeeded;
     u8 compressionMethod;

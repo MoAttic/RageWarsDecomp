@@ -4,8 +4,12 @@
 
 /* HASHTABLE.CPP */
 
-/* Creates the address hash table: rounds the requested capacity up to a power of two, allocates twice that many 16-byte slots from pool g_runtimeHeap (keeping the half size, slot count and both index masks in globals), and clears every slot, numbering each with its index. */
-
+/**
+ * Creates the address hash table.
+ *
+ * @behavior Rounds the requested capacity up to a power of two, allocates twice that many 16-byte slots from the runtime heap, keeps the half size, slot count and both index masks in globals, and clears every slot, numbering each with its index.
+ * @param capacity Requested number of home buckets.
+ */
 void HashTable_InitializeResourceTable(s32 capacity)
 {
     s32 bits = 0;
@@ -38,8 +42,6 @@ void HashTable_InitializeResourceTable(s32 capacity)
     }
 }
 
-/* Inserts or replaces a keyed value in the address hash table, probing odd overflow slots when its home chain is occupied. The new slot address is written as the scaled index plus the table address because the cartridge adds the index first; array indexing reorders the add and its registers (15 words). */
-
 typedef struct Shared_HashLink Shared_HashLink;
 
 struct Shared_HashLink {
@@ -47,8 +49,13 @@ struct Shared_HashLink {
     Shared_HashLink *next;
 };
 
-/* Stores a resource request under its key: the key hashes to a home bucket; a collision walks the chain from that bucket
- * and either replaces the value of a matching key or appends a node taken from the next free odd-indexed bucket. */
+/**
+ * Stores a resource request under its key.
+ *
+ * @behavior The key hashes to a home bucket. An empty home bucket takes the entry. Otherwise the chain from that bucket is walked and either replaces the value of a matching key or appends a node taken from the next free odd-indexed bucket.
+ * @param key Resource key.
+ * @param value Resource request stored under the key.
+ */
 void HashTable_SetResourceByKey(u32 key, struct ResourceLoadRequest *value) {
  CacheHashEntry *entry = g_resourceHashBuckets + (((key<<5)^(key>>1)^(key>>9)^(key>>17)) & g_resourceHashEvenIndexMask);
  CacheHashEntry *tail;
@@ -68,6 +75,12 @@ void HashTable_SetResourceByKey(u32 key, struct ResourceLoadRequest *value) {
  slot->key=key;slot->value=value;tail->next=slot;
 }
 
+/**
+ * Removes a resource request from the address hash table.
+ *
+ * @behavior Finds the entry for the key along the chain of its home bucket. When a successor exists the successor's contents move into the entry and the successor slot is the one cleared, and the previous entry's link is set to the surviving entry. The cleared slot has its value, key and next link zeroed. A missing key changes nothing.
+ * @param resourceKey Key to remove.
+ */
 void HashTable_RemoveResourceByKey(s32 resourceKey) {
     s32 key;
     CacheHashEntry *preservedEntry;
@@ -112,8 +125,13 @@ void HashTable_RemoveResourceByKey(s32 resourceKey) {
     }
 }
 
-/* Rounds a value up to a power of two by locating its highest set bit and bumping it unless exactly one bit is set. */
-
+/**
+ * Rounds a value up to a power of two.
+ *
+ * @behavior Locates the highest set bit and returns that bit's value, or the next bit up unless exactly one bit is set.
+ * @param mask Value to round.
+ * @return The power of two.
+ */
 s32 HashTable_RoundCapacityToPowerOfTwo(s32 mask) {
     s32 bitCount;
     s32 highestBit;
@@ -135,6 +153,11 @@ s32 HashTable_RoundCapacityToPowerOfTwo(s32 mask) {
     return 1 << highestBit;
 }
 
+/**
+ * Measures the longest collision chain of the resource hash table.
+ *
+ * @behavior Walks the chain of each home bucket and keeps the longest length, which the function does not return. It then clears the table initialized flag when it was set.
+ */
 void HashTable_GetMaximumResourceChainLength(void) {
     s32 maximumChainLength;
     s32 scanCount;

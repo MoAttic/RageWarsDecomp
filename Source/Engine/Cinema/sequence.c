@@ -11,8 +11,11 @@
 
 /* CCINEMA_RESETSEQUENCECONTEXT.CPP */
 
-/* Zeroes the resident game-state block, sets its four persistent-slot markers to -1, then runs the two state-machine resets that depend on it. */
-
+/**
+ * Clears the cinema sequence state.
+ *
+ * @behavior Zeroes every field of the sequence state, sets its target, resource and request ids and two reserved slots to -1, then resets the cinema viewport and the message count.
+ */
 void CCinema_ResetSequenceContext(void)
 {
     Shared_MenuContext *p = g_cinemaSequenceState;
@@ -71,20 +74,13 @@ void CCinema_ResetSequenceContext(void)
 
 /* CCINEMA_UPDATESEQUENCE.CPP */
 
-/* Starts the round once: unless already started, optionally resets the lead player (Playerai_ResetControllerMotion and its
- * three counters) and the player group, then when a new target id is pending selects it through
- * Scene_FindNearestPlacedObject_CcinemaUpdatesequence and Scene_LoadLevelResources, records the start time from Track_HasNoTrackRequestItems, marks the round started with
- * no pending target and copies the viewport rectangle into the active camera as floats. */
-
-/* Advances the current audio cue once per new frame: when CCinema_ProcessPendingTrack has no resource to release, the
- * cue's position steps by the frame time (as Cinema_AdvanceSequenceTime, stopping the round via CCinema_EnterSequenceScene past its
- * threshold and looping or holding at its length) and Menu_ProcessTrackItemEvents runs; a fading cue loses twice the
- * frame's fade step and, once below -0.5, stops fading and, if playing, runs its start and stop callbacks
- * (Cinema_InitializeSequenceOnce, Cinema_CloseSequenceOnce) and releases its sound; otherwise a playing, unpaused, non-looping cue with
- * no pending game event fires its cue callback past its cue point and, past its length, releases its sound
- * and fires its end callback; a still-playing cue then refreshes channel 10 through Cache_SetResourceActivityState. */
 #include "Common/viewflags.h"
 
+/**
+ * Starts the cinema scene of the current sequence once.
+ *
+ * @behavior Does nothing when the sequence already started. When a track is pending it resets the lead player's controller motion and weapon spin and the message pools and the rumble pool. When a new target id is set it finds the nearest placed object and loads the level resources for it. It then records whether any track request is pending, marks the sequence started with no target left, and copies the stored view rectangle into the active camera.
+ */
 void CCinema_EnterSequenceScene(void) {
     Vec3Words origin;
     struct GameplayCamera *camera;
@@ -135,6 +131,12 @@ void CCinema_EnterSequenceScene(void) {
     }
 }
 
+/**
+ * Loads the track the sequence state has pending.
+ *
+ * @behavior Returns 0 when no track is pending. Otherwise it loads the track sequence and clears the pending id. An active sequence steps its time by the frame time unless it is paused, enters the scene once the start time is reached, and loops or holds at the clip end. The track item events then run.
+ * @return 1 when a pending track was processed, otherwise 0.
+ */
 s32 CCinema_ProcessPendingTrack(void) {
     s32 none;
     f32 value;
@@ -176,6 +178,11 @@ s32 CCinema_ProcessPendingTrack(void) {
     return 1;
 }
 
+/**
+ * Advances the current cinema sequence once per new frame.
+ *
+ * @behavior Runs once per frame. When CCinema_ProcessPendingTrack has no track to load, an active unpaused sequence steps its time by the frame time, starts the scene past its start time, and loops or holds at its end, then the track item events run. A fading sequence loses twice the fade step and, once below -0.5, stops fading and, if active, runs its initialize and close steps and releases its resource. Otherwise an active, unpaused, non-looping sequence with the game not busy or paused fires its completion callback past its end time and, past its clip end, releases its resource and fires its close callback. An active sequence finally marks channel 10 active.
+ */
 void CCinema_UpdateSequence(void) {
     Shared_MenuContext *record;
     f32 value;
@@ -273,6 +280,11 @@ void CCinema_UpdateSequence(void) {
 
 /* CCINEMA_DRAWMESSAGES.CPP */
 
+/**
+ * Draws the queued cinema messages as centered lines of text.
+ *
+ * @behavior Draws nothing when no message is queued. Otherwise it scales the text to the screen size, starting at y 180 on tall screens and y 110 on short ones. The first line uses the lead scale and the following lines use the following scale, each 26 pixels apart, with a one pixel text shadow.
+ */
 void CCinema_DrawMessages(void)
 {
   f32 messageScaleY;
@@ -338,6 +350,15 @@ void CCinema_DrawMessages(void)
   }
 }
 
+/**
+ * Requests a track and registers what to run when it is reached.
+ *
+ * @behavior Requests the track by key. When the sequence state already holds that request id, it stores the two callbacks to run later. Otherwise it runs the context callback with the sequence state and then the completion callback at once, each when given.
+ * @param requestId Track request key.
+ * @param requestContextCallback Callback that takes the sequence state, or 0.
+ * @param completionCallback Callback with no arguments, or 0.
+ * @return Result of the track request.
+ */
 s32 CCinema_RequestTrackWithCallbacks(s32 requestId, ContextCallback requestContextCallback, VoidCallback completionCallback) {
     s32 result;
 
