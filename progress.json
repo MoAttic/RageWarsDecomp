@@ -1,1 +1,308 @@
-{"carts": [{"functions": {"asm": 44, "fuzzy": 0, "matched": 4250, "total": 4250}, "id": "NUS-NRWD-0", "partition": {"blob": {"bytes": 6987676, "decoded": 6987676, "states": {"exact": {"bytes": 9740227, "rows": 2563}, "fuzzy": {"bytes": 0, "rows": 0}, "untyped": {"bytes": 0, "rows": 0}}}, "code": {"asm": 9960, "bytes": 1109496, "matched": 1109496}, "data": {"bytes": 254445, "matched": 254445}, "header": {"bytes": 36288, "clock_rate": 15, "country": "Germany", "crc1": 1726282255, "crc2": 3733506000, "entry_point": 2147484672, "game_id": "NRWD", "name": "Turok: Rage Wars", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 0}, "linker_fill": {"bytes": 703}, "unknown": {"bytes": 0}}, "rom_size": 8388608, "version": "de"}, {"functions": {"asm": 45, "fuzzy": 0, "matched": 4254, "total": 4254}, "id": "NUS-NRWP-0", "partition": {"blob": {"bytes": 6906232, "decoded": 6906232, "states": {"exact": {"bytes": 9242506, "rows": 3002}, "fuzzy": {"bytes": 0, "rows": 0}, "untyped": {"bytes": 0, "rows": 0}}}, "code": {"asm": 10068, "bytes": 1114888, "matched": 1114888}, "data": {"bytes": 346734, "matched": 346734}, "header": {"bytes": 20192, "clock_rate": 15, "country": "Europe", "crc1": 513958420, "crc2": 3885010959, "entry_point": 2147484672, "game_id": "NRWP", "name": "Turok: Rage Wars", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 0}, "linker_fill": {"bytes": 562}, "unknown": {"bytes": 0}}, "rom_size": 8388608, "version": "eu"}, {"functions": {"asm": 45, "fuzzy": 0, "matched": 4256, "total": 4256}, "id": "NUS-NRWX-0", "partition": {"blob": {"bytes": 7000796, "decoded": 7000796, "states": {"exact": {"bytes": 9359929, "rows": 3483}, "fuzzy": {"bytes": 0, "rows": 0}, "untyped": {"bytes": 0, "rows": 0}}}, "code": {"asm": 10068, "bytes": 1115600, "matched": 1115600}, "data": {"bytes": 251419, "matched": 251419}, "header": {"bytes": 20192, "clock_rate": 15, "country": "Europe", "crc1": 3065913509, "crc2": 4207605357, "entry_point": 2147484672, "game_id": "NRWX", "name": "Turok: Rage Wars", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 0}, "linker_fill": {"bytes": 601}, "unknown": {"bytes": 0}}, "rom_size": 8388608, "version": "eu-x"}, {"functions": {"asm": 45, "fuzzy": 0, "matched": 4337, "total": 4337}, "id": "NUS-NRWE-0", "partition": {"blob": {"bytes": 6999512, "decoded": 6999512, "states": {"exact": {"bytes": 9338198, "rows": 1631}, "fuzzy": {"bytes": 0, "rows": 0}, "untyped": {"bytes": 0, "rows": 0}}}, "code": {"asm": 10048, "bytes": 1178308, "matched": 1178308}, "data": {"bytes": 190027, "matched": 190027}, "header": {"bytes": 20192, "clock_rate": 15, "country": "North America", "crc1": 2914601355, "crc2": 3673329493, "entry_point": 2147484672, "game_id": "NRWE", "name": "Turok: Rage Wars", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 0}, "linker_fill": {"bytes": 569}, "unknown": {"bytes": 0}}, "rom_size": 8388608, "version": "us"}, {"functions": {"asm": 45, "fuzzy": 0, "matched": 4355, "total": 4355}, "id": "NUS-NRWE-1", "partition": {"blob": {"bytes": 6998140, "decoded": 6998140, "states": {"exact": {"bytes": 9333160, "rows": 1745}, "fuzzy": {"bytes": 0, "rows": 0}, "untyped": {"bytes": 0, "rows": 0}}}, "code": {"asm": 10072, "bytes": 1133540, "matched": 1133540}, "data": {"bytes": 234917, "matched": 234917}, "header": {"bytes": 20192, "clock_rate": 15, "country": "North America", "crc1": 596154444, "crc2": 3665509573, "entry_point": 2147484672, "game_id": "NRWE", "name": "Turok: Rage Wars", "pi": {"latency": 64, "page_size": 7, "pulse_width": 18, "release": 3}, "release": "2.0D", "version": 1}, "linker_fill": {"bytes": 1819}, "unknown": {"bytes": 0}}, "rom_size": 8388608, "version": "us-rev1"}], "docs": "docs/Artifacts", "schema": 2}
+{
+ "carts": [
+  {
+   "blobs": {
+    "decoded": 6606878,
+    "total": 6999420
+   },
+   "cartridge_id": "NUS-NRWE-0",
+   "code": {
+    "exact": 449264,
+    "fuzzy": 658308,
+    "matched": 1107572,
+    "total": 1111972
+   },
+   "data": {
+    "exact": 203843,
+    "fuzzy": 0,
+    "matched": 203843,
+    "total": 273120
+   },
+   "description": "First NTSC release (black cartridge).",
+   "functions": {
+    "exact": 2386,
+    "fuzzy": 1867,
+    "matched": 4253,
+    "total": 4253
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "9f8cb190831945f6f707aa8c2b20e04fa4276795",
+    "expected": "9f8cb190831945f6f707aa8c2b20e04fa4276795",
+    "match": true
+   },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "North America",
+    "crc1": 2914601355,
+    "crc2": 3673329493,
+    "entry_point": 2147484672,
+    "game_id": "NRWE",
+    "name": "Turok: Rage Wars",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 0
+   },
+   "id": "NRWE",
+   "image": "us.z64",
+   "region": "North America",
+   "rom_size": 8388608,
+   "sha256": "0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b",
+   "units": {
+    "total": 926,
+    "unmapped": 0
+   },
+   "version": "us"
+  },
+  {
+   "blobs": {
+    "decoded": 6605838,
+    "total": 7143276
+   },
+   "cartridge_id": "NUS-NRWE-1",
+   "code": {
+    "exact": 466816,
+    "fuzzy": 664504,
+    "matched": 1131320,
+    "total": 1135684
+   },
+   "data": {
+    "exact": 104487,
+    "fuzzy": 0,
+    "matched": 104487,
+    "total": 105552
+   },
+   "description": "Revised NTSC release (grey cartridge).",
+   "functions": {
+    "exact": 2467,
+    "fuzzy": 1891,
+    "matched": 4358,
+    "total": 4358
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "037fb397cee2669048ed6b762a64698de4a4d88a",
+    "expected": "037fb397cee2669048ed6b762a64698de4a4d88a",
+    "match": true
+   },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "North America",
+    "crc1": 596154444,
+    "crc2": 3665509573,
+    "entry_point": 2147484672,
+    "game_id": "NRWE",
+    "name": "Turok: Rage Wars",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 1
+   },
+   "id": "NRWE",
+   "image": "us-rev1.z64",
+   "region": "North America",
+   "rom_size": 8388608,
+   "sha256": "5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089",
+   "units": {
+    "total": 819,
+    "unmapped": 0
+   },
+   "version": "us-rev1"
+  },
+  {
+   "blobs": {
+    "decoded": 6513867,
+    "total": 6997008
+   },
+   "cartridge_id": "NUS-NRWP-0",
+   "code": {
+    "exact": 455636,
+    "fuzzy": 657376,
+    "matched": 1113012,
+    "total": 1117300
+   },
+   "data": {
+    "exact": 269399,
+    "fuzzy": 0,
+    "matched": 269399,
+    "total": 270204
+   },
+   "description": "PAL release.",
+   "functions": {
+    "exact": 2394,
+    "fuzzy": 1863,
+    "matched": 4257,
+    "total": 4257
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "46b474fac79a4b21535bb6c78ce3039a2c202359",
+    "expected": "46b474fac79a4b21535bb6c78ce3039a2c202359",
+    "match": true
+   },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "Europe",
+    "crc1": 513958420,
+    "crc2": 3885010959,
+    "entry_point": 2147484672,
+    "game_id": "NRWP",
+    "name": "Turok: Rage Wars",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 0
+   },
+   "id": "NRWP",
+   "image": "eu.z64",
+   "region": "Europe",
+   "rom_size": 8388608,
+   "sha256": "d763cbbe485a5f9e1b7be97d5ac16735087e23d0bb62c05dc844e01b7e1156d1",
+   "units": {
+    "total": 870,
+    "unmapped": 0
+   },
+   "version": "eu"
+  },
+  {
+   "blobs": {
+    "decoded": 6629183,
+    "total": 7066336
+   },
+   "cartridge_id": "NUS-NRWX-0",
+   "code": {
+    "exact": 455592,
+    "fuzzy": 657804,
+    "matched": 1113396,
+    "total": 1117668
+   },
+   "data": {
+    "exact": 199733,
+    "fuzzy": 0,
+    "matched": 199733,
+    "total": 200508
+   },
+   "description": "PAL multi-language release.",
+   "functions": {
+    "exact": 2393,
+    "fuzzy": 1865,
+    "matched": 4258,
+    "total": 4258
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "0b54615930a55675955eef8d8a22f1dfc34d2b44",
+    "expected": "0b54615930a55675955eef8d8a22f1dfc34d2b44",
+    "match": true
+   },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "X",
+    "crc1": 3065913509,
+    "crc2": 4207605357,
+    "entry_point": 2147484672,
+    "game_id": "NRWX",
+    "name": "Turok: Rage Wars",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 0
+   },
+   "id": "NRWX",
+   "image": "eu-x.z64",
+   "region": "Europe",
+   "rom_size": 8388608,
+   "sha256": "511f6c876586bf401faf01a270c67f26fcb7db55ed3f35759c71ab15a29de750",
+   "units": {
+    "total": 901,
+    "unmapped": 0
+   },
+   "version": "eu-x"
+  },
+  {
+   "blobs": {
+    "decoded": 6588190,
+    "total": 7001904
+   },
+   "cartridge_id": "NUS-NRWD-0",
+   "code": {
+    "exact": 451568,
+    "fuzzy": 655776,
+    "matched": 1107344,
+    "total": 1111812
+   },
+   "data": {
+    "exact": 270116,
+    "fuzzy": 0,
+    "matched": 270116,
+    "total": 270796
+   },
+   "description": "Censored German release.",
+   "functions": {
+    "exact": 2387,
+    "fuzzy": 1866,
+    "matched": 4253,
+    "total": 4253
+   },
+   "hash": {
+    "algorithm": "sha1",
+    "built": "a6daacbd0e7f77c73208cf494aefc24703060b17",
+    "expected": "a6daacbd0e7f77c73208cf494aefc24703060b17",
+    "match": true
+   },
+   "header": {
+    "bytes": 4096,
+    "clock_rate": 15,
+    "country": "Germany",
+    "crc1": 1726282255,
+    "crc2": 3733506000,
+    "entry_point": 2147484672,
+    "game_id": "NRWD",
+    "name": "Turok: Rage Wars",
+    "pi": {
+     "latency": 64,
+     "page_size": 7,
+     "pulse_width": 18,
+     "release": 3
+    },
+    "release": "2.0D",
+    "version": 0
+   },
+   "id": "NRWD",
+   "image": "de.z64",
+   "region": "Germany",
+   "rom_size": 8388608,
+   "sha256": "9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8",
+   "units": {
+    "total": 883,
+    "unmapped": 0
+   },
+   "version": "de"
+  }
+ ],
+ "docs": "docs/Artifacts",
+ "plugin": "n64",
+ "project": "RageWars",
+ "schema": 2
+}
