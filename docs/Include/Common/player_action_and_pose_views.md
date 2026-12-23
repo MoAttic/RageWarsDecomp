@@ -80,18 +80,6 @@ Behavior:
 
 - Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
 
-### struct PlayerWeaponChargeEffectView
-
-```c
-struct PlayerWeaponChargeEffectView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose its weapon profile, charge request and enable flags, weapon type, charge blend values and effect byte.
-
 ### struct Object126
 
 ```c

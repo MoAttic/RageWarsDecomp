@@ -1911,23 +1911,23 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     s32 result;
     void *data;
 
-    if (((PlayerFlyModeView *)player)->action == 0 &&
-        !(((PlayerFlyModeView *)player)->motionFlags & 0xE000)) {
-        ((PlayerFlyModeView *)player)->action = 1;
+    if (((Player *)player)->pose == 0 &&
+        !(((Player *)player)->inputFlags & 0xE000)) {
+        ((Player *)player)->pose = 1;
     }
-    ((PlayerFlyModeView *)player)->lean = 0;
+    ((Player *)player)->lean = 0;
 
     held = (&g_playerFlyYawInputScale)[1];
-    Graphu64_EaseValueToward(&((PlayerFlyBodyView *)(bodyActor))->yaw,
-                  ((PlayerFlyBodyView *)bodyActor)->yaw +
-                      (f32)((ControllerAxesView *)((PlayerFlyModeView *)player)->controller)->x * g_playerFlyYawInputScale,
+    Graphu64_EaseValueToward(&((LevelActor *)(bodyActor))->yaw,
+                  ((LevelActor *)bodyActor)->yaw +
+                      (f32)((ControllerAxesView *)((Player *)player)->weaponAnimation)->x * g_playerFlyYawInputScale,
                   held);
-    Graphu64_EaseValueToward(&((PlayerFlyModeView *)(player))->pitch,
-                  ((PlayerFlyModeView *)player)->pitch +
-                      (f32)-((ControllerAxesView *)((PlayerFlyModeView *)player)->controller)->y * g_playerFlyPitchInputScale,
+    Graphu64_EaseValueToward(&((Player *)(player))->pitchOffset,
+                  ((Player *)player)->pitchOffset +
+                      (f32)-((ControllerAxesView *)((Player *)player)->weaponAnimation)->y * g_playerFlyPitchInputScale,
                   held);
 
-    value = ((PlayerFlyModeView *)player)->lateralInput;
+    value = ((Player *)player)->forward;
     if (value != 0.0f) {
         f32 step;
         f32 limit;
@@ -1937,14 +1937,14 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
         } else {
             limit = value * g_playerFlyForwardSpeedScale;
         }
-        ((PlayerFlyModeView *)player)->forwardSpeed =
-            Graphu64_IntegrateBoundedValue(((PlayerFlyModeView *)player)->forwardSpeed, step, limit);
+        ((Player *)player)->stick =
+            Graphu64_IntegrateBoundedValue(((Player *)player)->stick, step, limit);
     } else {
-        ((PlayerFlyModeView *)player)->forwardSpeed =
-            Graphu64_DecayToZero(((PlayerFlyModeView *)player)->forwardSpeed, g_playerFlyForwardSpeedDecay);
+        ((Player *)player)->stick =
+            Graphu64_DecayToZero(((Player *)player)->stick, g_playerFlyForwardSpeedDecay);
     }
 
-    value = ((PlayerFlyModeView *)player)->forwardInput;
+    value = ((Player *)player)->strafe;
     if (value != 0.0f) {
         f32 step;
         f32 limit;
@@ -1954,53 +1954,53 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
         } else {
             limit = value * g_playerFlyRightSpeedScale;
         }
-        ((PlayerFlyModeView *)player)->lateralSpeed =
-            Graphu64_IntegrateBoundedValue(((PlayerFlyModeView *)player)->lateralSpeed, step, limit);
+        ((Player *)player)->lateralSpeed =
+            Graphu64_IntegrateBoundedValue(((Player *)player)->lateralSpeed, step, limit);
     } else {
-        ((PlayerFlyModeView *)player)->lateralSpeed =
-            Graphu64_DecayToZero(((PlayerFlyModeView *)player)->lateralSpeed, g_playerFlyStrafeSpeedDecay);
+        ((Player *)player)->lateralSpeed =
+            Graphu64_DecayToZero(((Player *)player)->lateralSpeed, g_playerFlyStrafeSpeedDecay);
     }
 
-    flags = ((PlayerFlyModeView *)player)->motionFlags;
+    flags = ((Player *)player)->inputFlags;
     if (flags & 0x10) {
-        ((PlayerFlyBodyView *)bodyActor)->verticalSpeed =
-            Graphu64_IntegrateBoundedValue(((PlayerFlyBodyView *)bodyActor)->verticalSpeed, g_playerFlyRiseAcceleration, 71.68f);
+        ((LevelActor *)bodyActor)->position1.y =
+            Graphu64_IntegrateBoundedValue(((LevelActor *)bodyActor)->position1.y, g_playerFlyRiseAcceleration, 71.68f);
     } else if (flags & 0x2020) {
-        ((PlayerFlyBodyView *)bodyActor)->verticalSpeed =
-            Graphu64_IntegrateBoundedValue(((PlayerFlyBodyView *)bodyActor)->verticalSpeed, g_playerFlyFallAcceleration, 71.68f);
+        ((LevelActor *)bodyActor)->position1.y =
+            Graphu64_IntegrateBoundedValue(((LevelActor *)bodyActor)->position1.y, g_playerFlyFallAcceleration, 71.68f);
     } else {
-        ((PlayerFlyBodyView *)bodyActor)->verticalSpeed =
-            Graphu64_DecayToZero(((PlayerFlyBodyView *)bodyActor)->verticalSpeed, g_playerFlyVerticalSpeedDecay);
+        ((LevelActor *)bodyActor)->position1.y =
+            Graphu64_DecayToZero(((LevelActor *)bodyActor)->position1.y, g_playerFlyVerticalSpeedDecay);
     }
 
     {
         f32 angle;
-        angle = ((PlayerFlyBodyView *)bodyActor)->yaw;
+        angle = ((LevelActor *)bodyActor)->yaw;
         angle += (held = g_playerFlyPositiveYawPeriod);
-        direction.x = ((PlayerFlyModeView *)player)->forwardSpeed * Gu_Sinf(angle);
+        direction.x = ((Player *)player)->stick * Gu_Sinf(angle);
     }
-    direction.y = ((PlayerFlyBodyView *)bodyActor)->verticalSpeed;
-    direction.z = ((PlayerFlyModeView *)player)->forwardSpeed *
-                  Math_Cosf(((PlayerFlyBodyView *)bodyActor)->yaw + held);
+    direction.y = ((LevelActor *)bodyActor)->position1.y;
+    direction.z = ((Player *)player)->stick *
+                  Math_Cosf(((LevelActor *)bodyActor)->yaw + held);
     held = g_playerFlyNegativeYawPeriod;
-    direction.x += ((PlayerFlyModeView *)player)->lateralSpeed *
-                   Gu_Sinf(((PlayerFlyBodyView *)bodyActor)->yaw - held);
-    direction.z += ((PlayerFlyModeView *)player)->lateralSpeed *
-                   Math_Cosf(((PlayerFlyBodyView *)bodyActor)->yaw - held);
+    direction.x += ((Player *)player)->lateralSpeed *
+                   Gu_Sinf(((LevelActor *)bodyActor)->yaw - held);
+    direction.z += ((Player *)player)->lateralSpeed *
+                   Math_Cosf(((LevelActor *)bodyActor)->yaw - held);
 
     Graphu64_ScaleVector(&direction, &direction, g_frameElapsedTime);
-    Graphu64_AddVec3(&((PlayerFlyModeView *)(player))->previousPosition,
-                  &((PlayerFlyModeView *)(player))->previousPosition, &direction);
-    result = Scene_FindFloorPolygon(&g_world, &((PlayerFlyBodyView *)bodyActor)->position);
+    Graphu64_AddVec3(&((Player *)(player))->previousPosition,
+                  &((Player *)(player))->previousPosition, &direction);
+    result = Scene_FindFloorPolygon(&g_world, &((LevelActor *)bodyActor)->position0);
     if (result != 0) {
-        ((PlayerFlyBodyView *)bodyActor)->model = result;
+        ((LevelActor *)bodyActor)->model = result;
     }
 
-    if (((PlayerFlyModeView *)player)->action == 1 &&
-        (((PlayerFlyModeView *)player)->motionFlags & 0xE000) == 0xE000 &&
-        (((PlayerFlyModeView *)player)->inputFlags & 0xE000)) {
+    if (((Player *)player)->pose == 1 &&
+        (((Player *)player)->inputFlags & 0xE000) == 0xE000 &&
+        (((Player *)player)->actionFlags & 0xE000)) {
         Player_SetPlayerState(player, bodyActor, 2);
-        data = ((PlayerFlyModeView *)player)->view;
+        data = ((Player *)player)->camera;
         if (data != 0) {
             Camera_PostScreenMessage(&g_frontendScreenStatus, data, &s_flyModeOffText);
         }
@@ -2575,16 +2575,16 @@ block_25:
  * @param body Body view with the motion.
  * @behavior A dead player is cleared of motion and handles, then either sees the death dialog or respawns, depending on slot and mode.
  */
-void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, PlayerRespawnBodyView *body) {
+void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, Player *body) {
     SharedPlayer *other;
     SharedPlayer *leader;
     s32 i;
     s32 active;
     s32 out;
 
-    body->motion[0] = 0;
-    body->motion[1] = 0;
-    body->motion[2] = 0;
+    body->actorMotionWords[0] = 0;
+    body->actorMotionWords[1] = 0;
+    body->actorMotionWords[2] = 0;
     Player_ReleaseObjectHandles(player);
     if (g_gameSettings.local != 0) {
         if (player->views1450.view1450_2.infinite == 0) {
@@ -4332,8 +4332,8 @@ s32 Player_GetMaxHealth(void *player) {
     s32 value;
     s8 type;
 
-    if (g_gameSettings.counters.enabled != 0 && ((struct PlayerProfileStatusView *) ((PlayerHealthDefinitionView *) healthPlayer)->options)->display != 0) {
-        type = ((struct PlayerProfileStatusView *) ((PlayerHealthDefinitionView *) healthPlayer)->options)->kind;
+    if (g_gameSettings.counters.enabled != 0 && ((Player *) healthPlayer)->profile->enabled != 0) {
+        type = ((Player *) healthPlayer)->profile->character;
         if (type == 11) {
             value = 0x19000;
         } else if (type == 12) {
@@ -4343,13 +4343,13 @@ s32 Player_GetMaxHealth(void *player) {
         } else if (type == 13) {
             value = 76800;
         } else {
-            value = ((ActorHealthDefinition *)((PlayerHealthDefinitionView *)healthPlayer)->definition)->health << 8;
+            value = ((ActorHealthDefinition *)((Player *)healthPlayer)->definition)->health << 8;
         }
     } else {
-        value = ((ActorHealthDefinition *)((PlayerHealthDefinitionView *)healthPlayer)->definition)->health << 8;
+        value = ((ActorHealthDefinition *)((Player *)healthPlayer)->definition)->health << 8;
     }
-    if (g_gameSettings.controllerMode == 1 && ((PlayerHealthDefinitionView *)(healthPlayer))->computerControlled == 0) {
-        value += g_characterHealthBonuses[((PlayerHealthDefinitionView *)(healthPlayer))->playerIndex].value;
+    if (g_gameSettings.controllerMode == 1 && ((Player *)(healthPlayer))->computer == 0) {
+        value += g_characterHealthBonuses[((Player *)(healthPlayer))->slot].value;
     }
     return value;
 }
@@ -4833,9 +4833,9 @@ void Playerai_StartDamageTimer(PlayerEffectTimerSet *obj, float target, float ra
  * @behavior A living player's reaction reserve drifts toward its target value over time.
  */
 void Playerai_UpdateReactionReserve(void *player) {
-    if ((((struct PlayerTintBlendStateView *) player)->health) != 0) {
-        (((struct PlayerTintBlendStateView *) player)->reactionReserve) =
-            Graphu64_ApproachValue((((struct PlayerTintBlendStateView *) player)->reactionReserve),
+    if ((((Player *) player)->health) != 0) {
+        (((Player *) player)->reserve) =
+            Graphu64_ApproachValue((((Player *) player)->reserve),
             g_playerReactionReserveTarget, g_playerReactionReserveApproachRate);
     }
 }
@@ -5325,12 +5325,12 @@ void Playerai_UpdateModelBlend(void *actorView, void *bodyActor) {
 void Playerai_UpdateCountdown(void *player) {
     f32 remainingTime;
     f32 previousTime;
-    previousTime = (((struct PlayerTimedPowerupView *) player)->countdownSeconds);
+    previousTime = (((Player *) player)->rangeTimer);
     if (previousTime > 0.0f) {
         remainingTime = previousTime - g_frameElapsedTime;
-        (((struct PlayerTimedPowerupView *) player)->countdownSeconds) = remainingTime;
+        (((Player *) player)->rangeTimer) = remainingTime;
         if (remainingTime < 0.0f) {
-            (((struct PlayerTimedPowerupView *) player)->countdownSeconds) = 0.0f;
+            (((Player *) player)->rangeTimer) = 0.0f;
         }
     }
 }
@@ -5723,7 +5723,7 @@ fire:
 s32 Player_TryStartJump(void *player, LevelActor *actor) {
     f32 jumpDelay;
 
-    if (((Player *)player)->state7E8 == 0) {
+    if (((Player *)player)->chargeEnabled == 0) {
         jumpDelay = ((Player *)player)->jumpDelay;
         if (!(g_playerJumpInputDelayLimit < jumpDelay)) {
             if (!(actor->motionState & 0xC0000)) {
@@ -5865,7 +5865,7 @@ void Player_BeginJump(Player *player, void *bodyActor) {
         scale = g_playerJumpInitialSpeedScaleSpecial;
     }
     ((LevelActor *)bodyActor)->position1.y =
-        scale * ((Resource_u1 *)((LevelActor *)bodyActor)->definition)->value20;
+        scale * ((Resource_u1 *)((LevelActor *)bodyActor)->definition)->baseOffset;
     result = InstHdr_GetEnabledItemValue(bodyActor);
     if (result != 0) {
         InstHdr_GetActorTargetOffset(result, &vector);
@@ -5936,7 +5936,7 @@ transition:
     goto finish;
 scale_value:
     actor->position1.y =
-        scale * ((Resource_u1 *)actor->definition)->value20;
+        scale * ((Resource_u1 *)actor->definition)->baseOffset;
 finish:
     Player_UpdateJumpAirMotion(player, actor);
 }
@@ -6400,22 +6400,22 @@ void Playerai_SetRunEndFlag(struct SharedPlayer *player) {
 void Playerai_UpdateRunEndTransition(void *runEndPlayer)
 {
   f32 elapsedTime;
-  elapsedTime = ((PlayerSequenceRunEndActorView *)(runEndPlayer))->poseTimer;
+  elapsedTime = ((Player *)(runEndPlayer))->poseTimer;
   if (g_playerRunEndTransitionDelay < elapsedTime)
   {
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->overkill = 1;
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->tintMode = -1;
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->tintTime = 0;
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->reactionFlags = (((PlayerSequenceRunEndActorView *)(runEndPlayer))->reactionFlags) & (~0x20);
+    ((Player *)(runEndPlayer))->overkill = 1;
+    ((Player *)(runEndPlayer))->reservedWord1238 = -1;
+    ((Player *)(runEndPlayer))->reservedWord1230 = 0;
+    ((Player *)(runEndPlayer))->reactionFlags = (((Player *)(runEndPlayer))->reactionFlags) & (~0x20);
     Player_UpdateRunEndPlayer(runEndPlayer);
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->scaleX = g_playerRunEndModelScale;
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->scaleY = g_playerRunEndModelScale;
-    ((PlayerSequenceRunEndActorView *)(runEndPlayer))->scaleZ = g_playerRunEndModelScale;
+    ((Player *)(runEndPlayer))->scale.x = g_playerRunEndModelScale;
+    ((Player *)(runEndPlayer))->scale.y = g_playerRunEndModelScale;
+    ((Player *)(runEndPlayer))->scale.z = g_playerRunEndModelScale;
     return;
   }
   ContPad_ClearControllerInput(((Player *)runEndPlayer)->tuning);
-  ((struct PlayerSequenceRunEndStateView *) ((char *) ((PlayerSequenceRunEndActorView *) runEndPlayer)->controller))->burstRequest = 0;
-  ((struct PlayerSequenceRunEndStateView *) ((char *) ((PlayerSequenceRunEndActorView *) runEndPlayer)->controller))->actionFlagFrames = 0;
+  ((struct PlayerSequenceRunEndStateView *) ((char *) ((Player *) runEndPlayer)->controller))->burstRequest = 0;
+  ((struct PlayerSequenceRunEndStateView *) ((char *) ((Player *) runEndPlayer)->controller))->actionFlagFrames = 0;
 }
 
 /**

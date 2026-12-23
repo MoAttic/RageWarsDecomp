@@ -56,18 +56,6 @@ Behavior:
 
 - Linked list node for a player view, carrying the model kind, the view pointer and the next node.
 
-### struct PlayerHealthDefinitionView
-
-```c
-struct PlayerHealthDefinitionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view exposing the health definition pointer, player index, options pointer and computer controlled flag.
-
 ### struct PlayerSequenceFadeView
 
 ```c

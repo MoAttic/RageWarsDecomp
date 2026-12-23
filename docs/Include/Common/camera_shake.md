@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [vector](vector.md), [types](../types.md)
-- Used By: [gameplay_camera](gameplay_camera.md), [weapon_special_fire](weapon_special_fire.md)
+- Used By: [gameplay_camera](gameplay_camera.md)
 - Related Blobs: none

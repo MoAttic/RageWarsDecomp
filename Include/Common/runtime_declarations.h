@@ -2637,7 +2637,6 @@ typedef struct Init Init;
 
 
 
-struct MenuBindingItemView;
 
 
 
@@ -3575,7 +3574,6 @@ struct Init {
     s8 angle;
 };
 struct Binding;
-struct MenuBindingItemView;
 struct TrackOpacityKey;
 /**
  * @behavior Keyframe of a track opacity curve that holds an opacity value and its time.

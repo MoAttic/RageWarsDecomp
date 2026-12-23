@@ -30,25 +30,6 @@ extern struct ControllerProfile g_combinedControllerProfile;
 
 
 
-struct ControllerRumbleView;
-/**
- * @behavior Views a controller profile and exposes its rumble flags, enabled byte, position, active state, rumble amount and timer.
- */
-struct ControllerRumbleView {
-    s32 flags;
-    s8 enabled;
-    char pad05[3];
-    s32 x;
-    s32 y;
-    s32 z;
-    char pad14[0xB4];
-    s32 active;
-    s32 state;
-    f32 amount;
-    f32 timer;
-    char status[104];
-    char object[1];
-};
 
 extern void Control_RefreshControllerConnection(struct ControllerProfile *profile);
 
@@ -89,8 +70,6 @@ extern void Control_ResetControllerPak(struct ControllerProfile *pakProfile);
 
 extern int Control_IsControllerPakPresent(int controllerPort);
 
-struct ControllerRumbleView;
-typedef struct ControllerRumbleView ControllerRumbleView;
 
 
 extern void Control_CommitControllerInputs(void);

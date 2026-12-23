@@ -656,7 +656,7 @@ static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, 
  * @param definition menu definition.
  * @behavior Copies the position and kind, sets up one entry per definition row and selects the first usable entry.
  */
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 value18, s32 value1C, PakMenuInputStateView *input, s32 value24, MessageList *owner) {
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, PakMenuInputStateView *input, s32 extraArgument, MessageList *owner) {
     u8 *extra;
     MenuBuildEntry *entry;
     s32 i, bank;
@@ -676,16 +676,16 @@ void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefin
         } while (++i < definition->count);
     }
     menu->definition = definition;
-    menu->value18 = value18;
-    menu->value1C = value1C;
+    menu->openMode = openMode;
+    menu->player = player;
     menu->input = input;
-    menu->value24 = value24;
+    menu->extraArgument = extraArgument;
     menu->state = 0;
     menu->ownerSlot = owner->rotation;
     menu->fade = 0;
     menu->openA = 0;
     menu->openB = 0;
-    menu->value38 = 1;
+    menu->active = 1;
     menu->value3C = 0;
     menu->context = Menu_GetListContext(owner);
     menu->owner = owner;

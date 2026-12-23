@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu_box.md) | [Up](../../Home.md) | [Next](menu_event_handlers.md)
+[Prev](menu_box.md) | [Up](../../Home.md) | [Next](menu_item_views.md)
 
 # menu_createmenufromparameters
 

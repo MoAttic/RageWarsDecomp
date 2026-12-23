@@ -2301,7 +2301,7 @@ typedef union BoundStorageView {
 } BoundStorageView;
 
 /* Reads the number a menu item is bound to, converting its stored scalar type to float. */
-f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
+f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  Binding *v = item->binding;
  void *p = v->storage();
  switch(v->type) {
@@ -2317,7 +2317,7 @@ f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
 }
 
 /* Writes a numeric menu value through its bound storage callback using the selected scalar type. */
-void Bound_WriteBoundValue(MenuBindingItemView *item,float value) {
+void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  float *storage;
  struct Binding *binding;
  unsigned int *word;

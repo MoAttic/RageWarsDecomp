@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](weapon_special_fire.md) | [Up](../../Home.md) | [Next](widget_texture_retention.md)
+[Prev](weapon_marker_and_profile_views.md) | [Up](../../Home.md) | [Next](widget_texture_retention.md)
 
 # weapon_unlock_presets
 

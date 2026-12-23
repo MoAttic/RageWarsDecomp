@@ -194,7 +194,7 @@ unsigned int k_InitialZeroWords[1] = {
  * @return zero.
  * @behavior Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
  */
-s32 Frontend_SelectPakActionLabel(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakActionLabel(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     if (state >= 5) {
@@ -917,7 +917,7 @@ void Timer_DisableAlternatePrompt(void) {
  * @return zero.
  * @behavior Shows the note label slots while the alternate prompt is on and the default label otherwise.
  */
-s32 Timer_UpdateAlternatePromptLabel(struct PakActionLabelView *field) {
+s32 Timer_UpdateAlternatePromptLabel(struct MenuBuildEntry *field) {
     if (g_pakAlternateOptionEnabled != 0) {
         field->text = g_pakNoteLabelSlots;
     } else {
@@ -1047,7 +1047,7 @@ s32 Timer_FormatPreviewDottedTriple(struct Field *field) {
  * @return zero.
  * @behavior Shows the alternate action label while the alternate prompt is on and the normal one otherwise.
  */
-s32 Timer_UpdateAlternateActionLabel(struct PakActionLabelView *field) {
+s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field) {
     if (g_pakAlternateOptionEnabled != 0) {
         field->text = g_pakAlternateActionLabel;
     } else {
@@ -1110,7 +1110,7 @@ void Timer_DisablePreviewSelection(struct PakPreviewSelectionView *record) {
  * @return zero.
  * @behavior Shows the profile label once a profile is loaded, the default label while defaults show, and the selected label otherwise.
  */
-s32 Timer_UpdatePreviewKindLabel(struct PakActionLabelView *field) {
+s32 Timer_UpdatePreviewKindLabel(struct MenuBuildEntry *field) {
     if (g_pakProfileLoaded != 0) {
         field->text = g_pakPreviewKindLabelProfile;
     } else if (g_pakUseDefaultPreviewLabels != 0) {

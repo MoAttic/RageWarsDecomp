@@ -6,6 +6,7 @@ struct MenuBuildDefinition;
 struct MenuBuildItem;
 struct MenuBuildEntry;
 struct MenuBuildState;
+struct Binding;
 struct MessageList;
 struct PakMenuInputStateView;
 typedef struct MenuBuildState MenuBuildState;
@@ -58,7 +59,11 @@ struct MenuBuildEntry {
     s32 flags;
     s16 x, y;
     u8 red, green, blue, alpha;
-    s32 resource;
+    union {
+        s32 resource;
+        char *text; /* label entries hold their text pointer here */
+        struct Binding *binding; /* binding entries hold the control binding they edit here */
+    };
     struct MenuBuildItem *definition;
     s32 selection;
     u8 *extra;
@@ -76,13 +81,13 @@ struct MenuBuildState {
     struct MenuBuildEntry *entries;
     s32 count;
     struct MenuBuildDefinition *definition;
-    s32 value18, value1C;
+    s32 openMode, player;
     struct PakMenuInputStateView *input;
-    s32 value24;
+    s32 extraArgument;
     s16 state;
     u16 ownerSlot;
     f32 fade, openA, openB;
-    s32 value38, value3C;
+    s32 active, value3C;
     void *context;
     struct MessageList *owner;
     Vtx_t vertices[2][8];

@@ -761,20 +761,20 @@ void Weapon_UpdateSpecialFireAndAmmo(void *weaponActor, void *attack) {
     s32 value;
 
     actor = ((ActorAnimationResourceView *)weaponActor)->owner;
-    idx = ((WeaponSpecialFirePlayerView *)(actor))->weaponActionIndex;
+    idx = ((Player *)(actor))->pose;
     value = g_weaponActionRecords[idx].action;
 
-    if (((WeaponSpecialFirePlayerView *)(actor))->delay <= 0.0f) {
-        if ((((struct Ctrl *) ((WeaponSpecialFirePlayerView *) actor)->controller)->flag == 0 ||
+    if (((Player *)(actor))->cooldown <= 0.0f) {
+        if ((((struct Ctrl *) ((Player *) actor)->profile)->flag == 0 ||
              g_gameSettings.counters.m_bFragTagOn == 0) &&
-            (((WeaponSpecialFirePlayerView *)(actor))->actionFlags & 0x4000)) {
+            (((Player *)(actor))->inputFlags & 0x4000)) {
             Player_ReleasePlayerParticleEmitters(actor);
         }
     }
 
-    if (Player_HasAmmoForMode(actor, ((WeaponSpecialFirePlayerView *)(actor))->ammoMode) == 0) {
+    if (Player_HasAmmoForMode(actor, ((Player *)(actor))->selectedAction) == 0) {
         if (Particle_CountOwnerListOneEffects(&g_actorParticleEffectSystem[0], actor) == 0) {
-            ((WeaponSpecialFirePlayerView *)(actor))->nextUsableWeapon = Weaponai_FindNextUsableWeapon(actor);
+            ((Player *)(actor))->weapon = Weaponai_FindNextUsableWeapon(actor);
         }
     } else if (Weaponai_TryRequestFiringState(weaponActor, attack) == 0 &&
                !(((ActorAnimationResourceView *)weaponActor)->flags & 0x400)) {

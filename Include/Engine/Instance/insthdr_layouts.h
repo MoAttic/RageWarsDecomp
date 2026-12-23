@@ -10,7 +10,7 @@
 typedef struct MeasureDefinition {
     s32 kind;
     char pad4[0x14];
-    f32 value18;
+    f32 kindFiveReach;
     char pad1C[0x10];
     f32 value2C;
     char pad30[0xC0];

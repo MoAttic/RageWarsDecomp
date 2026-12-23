@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](virtual_pager.md) | [Up](../../Home.md) | [Next](weapon_special_fire.md)
+[Prev](virtual_pager.md) | [Up](../../Home.md) | [Next](weapon_unlock_presets.md)
 
 # weapon_marker_and_profile_views
 
@@ -19,30 +19,6 @@ No docblock yet.
 Behavior:
 
 - Partial view of a weapon marker controller with its callback owner and two remaining time counters.
-
-### struct PlayerProfileOwnerReference
-
-```c
-struct PlayerProfileOwnerReference
-```
-
-No docblock yet.
-
-Behavior:
-
-- Owner reference stored as a raw address word or read as a character pointer.
-
-### struct PlayerProfileWeaponView
-
-```c
-struct PlayerProfileWeaponView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player profile exposing the camera owner reference at 0x5D8 and the selected action at 0x62E.
 
 ### struct WeaponMarkerActorContext
 
@@ -91,18 +67,6 @@ No docblock yet.
 Behavior:
 
 - Partial view of a weapon exposing its hand offset vector at offset 0x38.
-
-### struct WeaponMarkerActorView
-
-```c
-struct WeaponMarkerActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player actor exposing selected action, pose, weapon, recenter suppression, cooldown and reaction flags.
 
 ### struct WeaponAnimationState
 

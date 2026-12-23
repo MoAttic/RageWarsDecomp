@@ -48,9 +48,9 @@ void alCSPNew(ALCSPlayer *sequencePlayer, ALSeqpConfig *config) {
     obj->frameTime = 0x3E80;
     obj->curTime = 0;
     obj->drvr = global;
-    obj->initOsc = params->value10;
-    obj->updateOsc = params->value14;
-    obj->stopOsc = params->value18;
+    obj->initOsc = params->initOsc;
+    obj->updateOsc = params->updateOsc;
+    obj->stopOsc = params->stopOsc;
     obj->nextEvent.type = 9;
     obj->maxChannels = params->kind;
     obj->chanState = alHeapDBAlloc(0, 0, (void *)context, params->kind, 0x10);

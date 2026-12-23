@@ -21,7 +21,7 @@ No docblock yet.
 ### Bound_ReadBoundValue
 
 ```c
-f32 Bound_ReadBoundValue(MenuBindingItemView *item);
+f32 Bound_ReadBoundValue(MenuBuildEntry *item);
 ```
 
 Reads the value that a menu row is bound to.
@@ -39,7 +39,7 @@ Returns: the value as a float.
 ### Bound_WriteBoundValue
 
 ```c
-void Bound_WriteBoundValue(MenuBindingItemView *item,float value);
+void Bound_WriteBoundValue(MenuBuildEntry *item,float value);
 ```
 
 Writes a number into the storage that a menu row is bound to.

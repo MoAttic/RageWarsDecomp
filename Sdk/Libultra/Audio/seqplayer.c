@@ -62,9 +62,9 @@ void Seqplayer_CreateSequencePlayer(ALSeqPlayer *seqp, InitParams *c) {
     seqp->debugFlags = c->debugFlags;
     seqp->frameTime = 0x3E80;
     seqp->curTime = 0;
-    seqp->initOsc = c->value10;
-    seqp->updateOsc = c->value14;
-    seqp->stopOsc = c->value18;
+    seqp->initOsc = c->initOsc;
+    seqp->updateOsc = c->updateOsc;
+    seqp->stopOsc = c->stopOsc;
     seqp->loopStart = 0;
     seqp->loopEnd = 0;
     seqp->loopCount = 0;

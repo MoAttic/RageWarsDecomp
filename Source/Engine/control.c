@@ -196,9 +196,9 @@ void Control_RefreshControllerConnection(ControllerProfile *profile) {
         controller->pakActive = 0;
         controller->mode = 0;
         controller->reset = 0;
-        controller->reservedWordA = 0;
-        controller->reservedWordB = 0;
-        controller->reservedWordC = 0;
+        controller->spatialX = 0;
+        controller->spatialY = 0;
+        controller->spatialZ = 0;
         controller->stickX = 0;
         controller->stickY = 0;
         controller->previousStickX = 0;
@@ -308,35 +308,35 @@ void Control_UpdateControllerInput(ControllerProfile *state, s8 x, s8 y, u32 but
  *    starts the motor when the timer passes the update interval, and stops the motor otherwise.
  * @param profile Controller profile with rumble state.
  */
-void Control_UpdateControllerRumble(ControllerRumbleView *profile) {
+void Control_UpdateControllerRumble(ControllerProfile *profile) {
     Triple zero;
     void *object;
     s32 *global;
     f32 first;
 
-    if (profile->active != 0) {
+    if (profile->pakActive != 0) {
         zero.x = 0;
         zero.y = 0;
         zero.z = 0;
-        if (profile->state == 0) {
+        if (profile->mode == 0) {
             goto reset;
         }
         global = &g_gameSession.clockPaused;
         if ((*global != 0) || (g_world.frozen != 0) || (global[-6] != 13)) {
 reset:
-            profile->amount = 0.0f;
-            Rumble_FreeAllPoolNodes(profile->object);
+            profile->pakAmount = 0.0f;
+            Rumble_FreeAllPoolNodes(&profile->effectPool);
         } else {
-            object = profile->object;
+            object = &profile->effectPool;
             Rumble_RecycleFinishedEffectNodes(object);
-            first = Rumble_GetSpatialEffectLevel(&g_controllerRumblePool, profile->x, profile->y, profile->z);
-            profile->amount = first + Rumble_GetSpatialEffectLevel(object, zero.x, zero.y, zero.z);
+            first = Rumble_GetSpatialEffectLevel(&g_controllerRumblePool, profile->spatialX, profile->spatialY, profile->spatialZ);
+            profile->pakAmount = first + Rumble_GetSpatialEffectLevel(object, zero.x, zero.y, zero.z);
         }
-        if (profile->active != 0) {
-            if (profile->amount != 0.0f) {
-                profile->timer += profile->amount;
-                if (profile->timer >= g_controllerRumbleUpdateInterval) {
-                    profile->timer -= g_controllerRumbleUpdateInterval;
+        if (profile->pakActive != 0) {
+            if (profile->pakAmount != 0.0f) {
+                profile->pakTimer += profile->pakAmount;
+                if (profile->pakTimer >= g_controllerRumbleUpdateInterval) {
+                    profile->pakTimer -= g_controllerRumbleUpdateInterval;
 
 #if defined(VERSION_EU)
 Control_StartMotorEu
@@ -347,7 +347,7 @@ osMotorStart
 #else
 osMotorStart
 #endif
-((void *)profile->status);
+((void *)&profile->pak);
                     return;
                 }
             }
@@ -373,7 +373,7 @@ osMotorStop
 Control_StopMotorDe
 #endif
 #endif
-((void *)profile->status);
+((void *)&profile->pak);
         }
     }
 }
@@ -397,15 +397,15 @@ void Control_ResetControllerPak(ControllerProfile *pakProfile) {
     u32 address=(u32)pakProfile;
     char *o=(char *)address;
 
-    if (g_controllerInputReady != 0 && ((ControllerRumbleView *)address)->flags != 0) {
+    if (g_controllerInputReady != 0 && ((ControllerProfile *)address)->connected != 0) {
         if (osRecvMesg(&g_controllerReadMessageQueue, 0, 1) == 0) {
             g_controllerAudioThreadId = osGetThreadId(0);
         }
         Control_ReadControllerStates();
         g_controllerPakFrontendState = 2;
-        ((ControllerRumbleView *)o)->state = 0;
-        ((ControllerRumbleView *)o)->amount = 0;
-        ((ControllerRumbleView *)o)->timer = 0;
+        ((ControllerProfile *)o)->mode = 0;
+        ((ControllerProfile *)o)->pakAmount = 0;
+        ((ControllerProfile *)o)->pakTimer = 0;
         Rumble_InitPoolNodes(&((ControllerProfile *)o)->effectPool, &((ControllerProfile *)o)->effectNodes, 3);
         osMotorInit(&g_controllerSiMessageQueue, &((ControllerProfile *)o)->pak, pakProfile->port);
 
@@ -430,7 +430,7 @@ osMotorStop
 Control_StopMotorDe
 #endif
 #endif
-(((ControllerRumbleView *)o)->status);
+(&((ControllerProfile *)o)->pak);
 
 #if defined(VERSION_EU)
 Control_StopMotorEu
@@ -453,9 +453,9 @@ osMotorStop
 Control_StopMotorDe
 #endif
 #endif
-(((ControllerRumbleView *)o)->status);
+(&((ControllerProfile *)o)->pak);
         if (osMotorInit(&g_controllerSiMessageQueue, &((ControllerProfile *)o)->pak, pakProfile->port) == 0) {
-            ((ControllerRumbleView *)o)->active = 1;
+            ((ControllerProfile *)o)->pakActive = 1;
         }
         g_controllerPakFrontendState = 2;
         g_controllerAudioThreadId = -1;

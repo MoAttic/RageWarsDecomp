@@ -86,7 +86,7 @@ Returns: always 1.
 ### Pak_SelectPakLoadHeading
 
 ```c
-s32 Pak_SelectPakLoadHeading(struct PakActionLabelView *field);
+s32 Pak_SelectPakLoadHeading(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the primary status label when a profile load is active, otherwise at the secondary label.
@@ -182,7 +182,7 @@ Behavior:
 ### Pak_SelectPakOperationTextOne
 
 ```c
-s32 Pak_SelectPakOperationTextOne(struct PakActionLabelView *field);
+s32 Pak_SelectPakOperationTextOne(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the first operation label for the current load stage, using stage 0 for any other stage.
@@ -200,7 +200,7 @@ Returns: always zero.
 ### Frontend_SelectPakOperationTextTwo
 
 ```c
-s32 Frontend_SelectPakOperationTextTwo(struct PakActionLabelView *field);
+s32 Frontend_SelectPakOperationTextTwo(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the second operation label for the current load stage, using stage 0 for any other stage.
@@ -218,7 +218,7 @@ Returns: always zero.
 ### Frontend_SelectPakOperationTextThree
 
 ```c
-s32 Frontend_SelectPakOperationTextThree(struct PakActionLabelView *field);
+s32 Frontend_SelectPakOperationTextThree(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the third operation label for the current load stage, using stage 0 for any other stage.
@@ -236,7 +236,7 @@ Returns: always zero.
 ### Frontend_SelectPakOperationTextFour
 
 ```c
-s32 Frontend_SelectPakOperationTextFour(struct PakActionLabelView *field);
+s32 Frontend_SelectPakOperationTextFour(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the fourth operation label for the current load stage, using stage 0 for any other stage.
@@ -254,7 +254,7 @@ Returns: always zero.
 ### Frontend_SelectPakOperationTextFive
 
 ```c
-s32 Frontend_SelectPakOperationTextFive(struct PakActionLabelView *field);
+s32 Frontend_SelectPakOperationTextFive(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the fifth operation label for the current load stage, using stage 0 for any other stage.
@@ -272,7 +272,7 @@ Returns: always zero.
 ### Frontend_SelectPakConfirmationLabel
 
 ```c
-s32 Frontend_SelectPakConfirmationLabel(struct PakActionLabelView *field);
+s32 Frontend_SelectPakConfirmationLabel(struct MenuBuildEntry *field);
 ```
 
 Points a field's text at the active confirmation label for stages 1 and 2 and at the default label otherwise.
@@ -291,6 +291,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [pak_preview_selection](../../Include/Common/pak_preview_selection.md), [menu_event_handlers](../../Include/Menu/menu_event_handlers.md)
+- Uses: [pak_preview_selection](../../Include/Common/pak_preview_selection.md)
 - Used By: none
 - Related Blobs: none

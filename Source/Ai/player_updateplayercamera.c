@@ -1796,7 +1796,7 @@ s32 Player_TryEnterHitReactionState(void *player, void *bodyActor) {
     s16 state;
     s32 hit;
 
-    if (((PlayerBodyMotionView *)(bodyActor))->inputFlags & 0x1000) {
+    if (((LevelActor *)(bodyActor))->motionState & 0x1000) {
         state = ((Player *)(player))->pose;
         if (state != 11) {
             if (state != 12) {
@@ -1829,13 +1829,13 @@ s32 Player_TryEnterHitReactionState(void *player, void *bodyActor) {
     if (hit) {
         return 0;
     }
-    if ((((PlayerBodyMotionView *)(bodyActor))->inputFlags & 0x2003) != 0x2000) {
+    if ((((LevelActor *)(bodyActor))->motionState & 0x2003) != 0x2000) {
         return 0;
     }
-    if (!(((PlayerBodyMotionView *)(bodyActor))->verticalSpeed <= 0.0f)) {
+    if (!(((LevelActor *)(bodyActor))->position1.y <= 0.0f)) {
         return 0;
     }
-    if (!(g_playerGroundMovementSpeedLimits[1] < ((PlayerBodyMotionView *)(bodyActor))->verticalSpeed)) {
+    if (!(g_playerGroundMovementSpeedLimits[1] < ((LevelActor *)(bodyActor))->position1.y)) {
         return 0;
     }
     state = ((Player *)(player))->pose;
@@ -1950,7 +1950,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
     AiProfile *profile;
     SurfaceView *surface;
     if (player->locked != 0 || 0.0f < player->cooldown) return;
-    decay = player->state7EC * 0.99f;
+    decay = player->chargeBlend * 0.99f;
     profile = player->profile;
     sens = (f32)profile->yawSensitivity * 0.0078125f - 1.0f;
     yawSens = sens * 0.5f;
@@ -2128,7 +2128,7 @@ block_42:
  * @param movementProfile Movement profile with the limits and boost sound.
  * @behavior A flying player speeds up and slows down smoothly in the direction it looks, with boosts and pushes added.
  */
-void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, PlayerBodyMotionView *body, SharedMovement *movementProfile) {
+void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,SharedMovement *movementProfile) {
     CVector3 v18, v28, v38, v48, v58;
     MatrixF rotationMatrix;
     CQuatern bodyRotation;
@@ -2212,13 +2212,13 @@ block_31:
     }
     if ((boostReady != 0) && (player->views5E8.view6B0_46.actionFlags & 0x10)) {
         boostApplied = 1;
-        body->verticalSpeed = (f32) (body->verticalSpeed + movementProfile->boostDecayOrLiftImpulse);
+        body->position1.y = (f32) (body->position1.y + movementProfile->boostDecayOrLiftImpulse);
     }
     if (player->views5E8.view6AC_45.inputFlags & 0x10) {
-        verticalSpeed = body->verticalSpeed;
+        verticalSpeed = body->position1.y;
         upwardSpeedLimit = movementProfile->boostSpeedOrLiftLimit;
         if (verticalSpeed < upwardSpeedLimit) {
-            body->verticalSpeed = Graphu64_IntegrateBoundedValue(verticalSpeed, movementProfile->strafeDecayOrLiftAcceleration, upwardSpeedLimit);
+            body->position1.y =Graphu64_IntegrateBoundedValue(verticalSpeed, movementProfile->strafeDecayOrLiftAcceleration, upwardSpeedLimit);
         }
     }
     v18.x = 0.0f;
@@ -2227,21 +2227,21 @@ block_31:
     v28.x = player->views5E8.view6C4_54.sideSpeed + player->views5E8.view6D8_59.boostStrength;
     v28.y = 0;
     v28.z = 0;
-    bodyRotation = Gobjinst_BuildActorAimQuaternion(body);
+    bodyRotation = Gobjinst_BuildActorAimQuaternion((char *)body);
     MatrixFromQuaternion(&bodyRotation, &rotationMatrix);
     Graphu64_TransformPoint(&rotationMatrix, &v18, &v38);
     Graphu64_TransformPoint(&rotationMatrix, &v28, &v48);
     player->views5E8.view6E8_63.movementX = (f32) (player->views5E8.view6E8_63.movementX + ((v38.x + v48.x) * player->views5E8.view66C_29.movementTimeScale));
     player->views5E8.view6EC_64.height = (f32) (player->views5E8.view6EC_64.height + ((v38.y + v48.y) * player->views5E8.view66C_29.movementTimeScale));
     player->views5E8.view6F0_66.movementZ = (f32) (player->views5E8.view6F0_66.movementZ + ((v38.z + v48.z) * player->views5E8.view66C_29.movementTimeScale));
-    if (body->verticalSpeed < 0.0f) {
+    if (body->position1.y < 0.0f) {
         Graphu64_AddVec3(&v58, &v38, &v48);
-        body->verticalSpeed = (f32) (body->verticalSpeed - (player->views13B4.view13B4_2.actionDefinitions[player->views5E8.view650_15.actionState].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->views5E8.view66C_29.movementTimeScale));
+        body->position1.y = (f32) (body->position1.y -(player->views13B4.view13B4_2.actionDefinitions[player->views5E8.view650_15.actionState].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->views5E8.view66C_29.movementTimeScale));
     }
     Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, ((player->views5E8.view6C4_54.sideSpeed * 1.8f) + (player->views5E8.view69C_39.stick * 16.0f)) * 0.01745329424738884f, 0.04f);
     if (boostApplied != 0) {
         player->views5E8.view6DC_60.boostCooldown = (f32) (player->views5E8.view6DC_60.boostCooldown + 7.5f);
-        SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->position, 0, -1);
+        SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->position0, 0, -1);
     }
 }
 

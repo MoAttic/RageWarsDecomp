@@ -29,7 +29,8 @@ struct Ray180 {
     struct CCollisionInfo2_t *surface; /* 0x40 */
     CVector3 start;
     CVector3 end;
-    char pad5C[0x24];
+    CVector3 movement; /* 0x5C: platform movement the ray follows */
+    char pad68[0x18];
     f32 scale;
     Box box;
     CQuatern rect;
@@ -113,8 +114,6 @@ typedef struct InputCPlatformCollisionLiftActorToSurface InputCPlatformCollision
 struct ContextB0;
 typedef struct ContextB0 ContextB0;
 
-struct PlatformMovementView;
-typedef struct PlatformMovementView PlatformMovementView;
 
 
 struct Ray180;
@@ -215,36 +214,12 @@ struct ActorB0 {
 };
 
 
-struct PlatformRadiusMovementView;
-/**
- * Radius and movement of a platform actor.
- * @behavior Platform code reads the actor's radius and movement vector through this layout.
- */
-struct PlatformRadiusMovementView {
-    unsigned char padding_0[12];
-    f32 radius;
-    unsigned char padding_10[76];
-    f32 movementX;
-    f32 movementY;
-    f32 movementZ;
-};
 
 struct PlatformCollisionQuery;
 typedef struct PlatformCollisionQuery PlatformCollisionQuery;
 
 struct IntPair;
 
-struct PlatformMovementView;
-/**
- * Movement vector of a platform actor.
- * @behavior Platform code reads the actor's movement vector through this layout.
- */
-struct PlatformMovementView {
-    unsigned char padding_0[92];
-    f32 movementX;
-    f32 movementY;
-    f32 movementZ;
-};
 
 struct RayCornerBounds;
 /**
@@ -354,8 +329,6 @@ struct ContextB0 {
     char padAC[0x4];
 };
 
-struct PlatformRadiusMovementView;
-typedef struct PlatformRadiusMovementView PlatformRadiusMovementView;
 
 
 struct CollisionProbe;

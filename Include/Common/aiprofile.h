@@ -216,9 +216,9 @@ struct Player {
     u8 pad798[0x24];
     s32 cinemaTimer; /* 0x7BC */
     u8 pad7C0[0x28];
-    s32 state7E8; /* 0x7E8: ContPad_BuildControllerState */
-    f32 state7EC; /* 0x7EC */
-    u8 pad7F0[4];
+    s32 chargeEnabled; /* 0x7E8: ContPad_BuildControllerState */
+    f32 chargeBlend; /* 0x7EC */
+    f32 chargeBlendTarget; /* 0x7F0: charge effect blend target */
     union { s32 modelState; f32 travelElapsed; }; /* +0x7F4: model-effect state or travel timer */
     f32 modelDistance; /* +0x7F8: horizontal angle of model-effect displacement */
     void *effectModel; /* +0x7FC: model entry returned for the effect */
@@ -271,7 +271,7 @@ struct Player {
     CVector3 aimPosition; /* 0x1200 */
     s32 zoomMode; /* 0x120C */
     s32 overlay; /* 0x1210 */
-    u8 pad1214[4];
+    s32 overlayState; /* 0x1214 */
     s32 reservedWord1218; /* +0x1218: zeroed on pool initialization and death */
     s32 projectileBase; /* +0x121C: ammo-drop definition group */
     s32 projectileIndex; /* +0x1220: alternating ammo-drop slot */
@@ -506,8 +506,6 @@ extern int g_characterModelIds[];
 
 struct MenuValueStepView;
 
-struct PlayerProfileStatusView;
-typedef struct PlayerProfileStatusView PlayerProfileStatusView;
 
 
 

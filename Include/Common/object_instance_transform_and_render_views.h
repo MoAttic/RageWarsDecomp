@@ -229,8 +229,6 @@ typedef struct ActorCollisionDataView ActorCollisionDataView;
 extern const float g_actorGroundRotationUnitW;
 extern const float g_actorGroundRotationBlendRates[2];
 
-struct RootMotionActorView;
-typedef struct RootMotionActorView RootMotionActorView;
 
 struct ActorCollisionResourceView;
 typedef struct ActorCollisionResourceView ActorCollisionResourceView;
@@ -238,24 +236,6 @@ typedef struct ActorCollisionResourceView ActorCollisionResourceView;
 
 
 
-struct RootMotionActorView;
-/**
- * @behavior Views an actor for root motion and exposes its team, position, previous pose matrices, type, flags and bone mask.
- */
-struct RootMotionActorView {
-    unsigned char padding_0[1];
-    s8 team;
-    unsigned char padding_2[6];
-    CVector3 position0;
-    unsigned char padding_14[164];
-    char *previousPoseMatrices;
-    unsigned char padding_BC[40];
-    u16 type;
-    unsigned char padding_E6[26];
-    s32 flags;
-    unsigned char padding_104[120];
-    s32 boneMask;
-};
 
 struct ActorModelCallbackView;
 typedef struct ActorModelCallbackView ActorModelCallbackView;

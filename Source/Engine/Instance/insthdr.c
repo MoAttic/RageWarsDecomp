@@ -738,7 +738,7 @@ f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
         return resource->valueF8;
     case 4:
     case 1:
-        return resource->value34;
+        return resource->inactiveHeight;
     default:
         return 0.0f;
     }
@@ -759,7 +759,7 @@ f32 InstHdr_GetActorBaseOffset(void *actorStorage) {
     }
     nested = ((Actor_u1 *)actorStorage)->resource;
     if (nested->kind == 0) {
-        return nested->value20;
+        return nested->baseOffset;
     }
     return 0.0f;
 }
@@ -791,7 +791,7 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
     case 1:
         return definition->value2C;
     case 5:
-        return definition->value18;
+        return definition->kindFiveReach;
     default:
         if (object->kind == 2) {
             return Menu_ExpandFloatHighWord(object->model->resource->packedValue);
@@ -813,7 +813,7 @@ float InstHdr_GetTypeOneResourceValue50(void *object) {
     Actor_u1 *actor = object;
     Resource_u1 *nested = actor->resource;
     if (nested->kind == 1) {
-        return nested->value50;
+        return nested->typeOneValue;
     }
     return 0.0f;
 }

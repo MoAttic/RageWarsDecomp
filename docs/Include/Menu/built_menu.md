@@ -65,5 +65,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [textlayermetrics](../Common/textlayermetrics.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [gameover](../../Source/Menu/Items/gameover.md), [initial](../../Source/Multi/initial.md)
+- Used By: [textlayermetrics](../Common/textlayermetrics.md), [bound](bound.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [gameover](../../Source/Menu/Items/gameover.md), [initial](../../Source/Multi/initial.md)
 - Related Blobs: none

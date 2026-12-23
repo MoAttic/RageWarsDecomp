@@ -93,9 +93,9 @@ s32 Ovlgame_ResetControllerProfile(ControllerProfile *profile, s32 port) {
     profile->pakActive = 0;
     profile->mode = 0;
     profile->reset = 0;
-    profile->reservedWordA = 0;
-    profile->reservedWordB = 0;
-    profile->reservedWordC = 0;
+    profile->spatialX = 0;
+    profile->spatialY = 0;
+    profile->spatialZ = 0;
     profile->stickX = 0;
     profile->stickY = 0;
     profile->previousStickX = 0;

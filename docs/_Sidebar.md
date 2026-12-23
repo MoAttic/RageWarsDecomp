@@ -47,7 +47,6 @@
       - [turretai_layouts](Include/Ai/Enemies/turretai_layouts.md)
     - Nav
       - [farthest](Include/Ai/Nav/farthest.md)
-      - [roam](Include/Ai/Nav/roam.md)
       - [searchnode](Include/Ai/Nav/searchnode.md)
       - Patrol
         - [patrol](Include/Ai/Nav/Patrol/patrol.md)
@@ -258,7 +257,6 @@
     - [vector4f](Include/Common/vector4f.md)
     - [virtual_pager](Include/Common/virtual_pager.md)
     - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md)
-    - [weapon_special_fire](Include/Common/weapon_special_fire.md)
     - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md)
     - [widget_texture_retention](Include/Common/widget_texture_retention.md)
     - [widget_tree](Include/Common/widget_tree.md)
@@ -353,7 +351,6 @@
     - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md)
     - [menu_box](Include/Menu/menu_box.md)
     - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md)
-    - [menu_event_handlers](Include/Menu/menu_event_handlers.md)
     - [menu_item_views](Include/Menu/menu_item_views.md)
     - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md)
     - [option_layouts](Include/Menu/option_layouts.md)

@@ -53,14 +53,6 @@ typedef struct PlayerDamageOverTimeView PlayerDamageOverTimeView;
 
 
 
-struct PlayerTimedPowerupView;
-/**
- * @behavior Overlays a player record to expose the countdown in seconds of its timed powerup at offset 1656.
- */
-struct PlayerTimedPowerupView {
-    unsigned char padding_0[1656];
-    f32 countdownSeconds;
-};
 
 extern float g_playerJumpInputDelayLimit;
 
@@ -76,8 +68,6 @@ extern float g_playerModelBlendRate;
 
 
 
-struct PlayerTimedPowerupView;
-typedef struct PlayerTimedPowerupView PlayerTimedPowerupView;
 
 struct PlayerDamageOverTimeView;
 /**

@@ -12,7 +12,7 @@
 struct BodyPlayerUpdateStandingState;
 struct BodyPlayerUpdateWadingState;
 struct BodyPlayerUpdateFloatingState;
-struct PlayerRespawnBodyView;
+struct Player;
 
 void Player_UpdateFlyMode(void *player, void *bodyActor);
 void Player_UpdateStandingState(struct SharedPlayer *player, struct BodyPlayerUpdateStandingState *body);
@@ -20,7 +20,7 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext);
 void Player_UpdateWadingState(struct SharedPlayer *player, struct BodyPlayerUpdateWadingState *body);
 void Player_UpdateFloatingState(struct SharedPlayer *player, struct BodyPlayerUpdateFloatingState *body);
 void Player_UpdateSwimmingState(struct SharedPlayer *player, struct SharedPlayer *body);
-void Playerai_ResetPlayerAfterDeath(struct SharedPlayer *player, struct PlayerRespawnBodyView *body);
+void Playerai_ResetPlayerAfterDeath(struct SharedPlayer *player, struct Player *body);
 void Playerai_UpdateTravelSequence(struct Player *player, void *body);
 void Playerai_UpdateHazardDamage(struct SharedPlayer *player);
 void Playerai_UpdateTargetFacing(void *player, void *body);

@@ -2,15 +2,7 @@
 #define MENU_BOUND_H
 #include "types.h"
 #include "Common/particle_lighting.h"
-/**
- * Partial view of a menu item whose binding pointer sits at offset 0x14.
- * @behavior Lets menu code reach the control binding an item edits.
- */
-struct MenuBindingItemView {
-    char pad[20];
-    struct Binding *binding;
-};
-typedef struct MenuBindingItemView MenuBindingItemView;
+#include "Menu/built_menu.h"
 /**
  * Partial view of an actor object whose lighting record starts at offset 0x140.
  * @behavior Gives the red menu effect draw the lighting it replaces while the actor draws.

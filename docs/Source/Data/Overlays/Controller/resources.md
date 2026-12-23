@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [farthest](../../../../Include/Ai/Nav/farthest.md), [roam](../../../../Include/Ai/Nav/roam.md)
+- Uses: [farthest](../../../../Include/Ai/Nav/farthest.md)
 - Used By: none
 - Related Blobs: none

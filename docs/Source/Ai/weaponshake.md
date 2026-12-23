@@ -34,6 +34,6 @@ Returns: 1 when the amplitude has reached zero, otherwise 0.
 
 ## Related
 
-- Uses: [weapon_special_fire](../../Include/Common/weapon_special_fire.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

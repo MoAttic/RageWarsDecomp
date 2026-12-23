@@ -20,18 +20,6 @@ Behavior:
 
 - Overlays the match rules record to expose the frag tag mode byte and the started flag.
 
-### struct PlayerTimedPowerupView
-
-```c
-struct PlayerTimedPowerupView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose the countdown in seconds of its timed powerup at offset 1656.
-
 ### struct PlayerDamageOverTimeView
 
 ```c

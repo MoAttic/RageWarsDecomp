@@ -11,18 +11,6 @@ struct ThrowDefinition;
 struct LinkedWorldFlagsView;
 struct SharedPlayer;
 
-struct PlayerBodyMotionView;
-/**
- * @behavior Player body view exposing its position, vertical speed and input flags.
- */
-struct PlayerBodyMotionView {
-    char pad0[0x8];
-    CVector3 position;
-    char pad14[0xc];
-    f32 verticalSpeed;
-    char pad24[0x14];
-    s32 inputFlags;
-};
 
 extern float g_movementHealthRegenerationSpeedScale;
 
@@ -132,15 +120,6 @@ struct TeamInfo;
 struct View;
 /* This transition uses the canonical player record; its original fields have identical offsets. */
 
-struct PlayerRespawnBodyView;
-/**
- * @behavior Player body view used on respawn, exposing the three motion words at offset 0x1C.
- */
-struct PlayerRespawnBodyView {
-    char pad0[0x1C];
-    s32 motion[3];
-};
-struct PlayerRespawnBodyView;
 struct Character;
 struct Controller;
 struct Controls;
@@ -339,8 +318,6 @@ struct BodyWeaponsUpdatePlayerCamera {
     f32 heading;
 };
 
-struct PlayerRespawnBodyView;
-typedef struct PlayerRespawnBodyView PlayerRespawnBodyView;
 
 
 struct SharedMovement;
@@ -348,16 +325,12 @@ typedef struct SharedMovement SharedMovement;
 
 extern float g_playerFlyYawInputScale;
 
-struct PlayerFlyBodyView;
-typedef struct PlayerFlyBodyView PlayerFlyBodyView;
 
 
 struct Tuning;
 typedef struct Tuning Tuning;
 
 
-struct PlayerFlyModeView;
-typedef struct PlayerFlyModeView PlayerFlyModeView;
 
 
 extern float g_playerFlyStrafeSpeedDecay;
@@ -668,32 +641,6 @@ struct StateInfo;
 struct TeamInfo;
 struct View;
 
-struct PlayerFlyModeView;
-/**
- * @behavior Player view used in fly mode, exposing the controller, action, forward and lateral input and speed, motion flags and previous position.
- */
-struct PlayerFlyModeView {
-    char pad0[0x5DC];
-    void *view;
-    char pad5E0[0x650 - 0x5E0];
-    s16 action;
-    char pad652[0x698 - 0x652];
-    void *controller;
-    char pad69C[0x6A4 - 0x69C];
-    f32 forwardInput;
-    f32 lateralInput;
-    s32 motionFlags;
-    s32 inputFlags;
-    char pad6B4[0x6C0 - 0x6B4];
-    f32 forwardSpeed;
-    f32 lateralSpeed;
-    char pad6C8[0x6E8 - 0x6C8];
-    CVector3 previousPosition;
-    char pad6F4[0x724 - 0x6F4];
-    f32 pitch;
-    s32 yawSway;
-    s32 lean;
-};
 
 
 
@@ -718,20 +665,6 @@ struct TargetLockTargetView {
 
 extern float g_playerFlyStrafeAcceleration;
 
-struct PlayerFlyBodyView;
-/**
- * @behavior Player body view used in fly mode, exposing the position, model, vertical speed and yaw.
- */
-struct PlayerFlyBodyView {
-    char pad0[8];
-    char position;
-    char pad9[0x14 - 9];
-    s32 model;
-    char pad18[0x20 - 0x18];
-    f32 verticalSpeed;
-    char pad24[0x6C - 0x24];
-    f32 yaw;
-};
 
 extern float g_playerFlyForwardSpeedScale;
 
@@ -744,8 +677,6 @@ struct SharedPlayer;
 
 
 
-struct PlayerBodyMotionView;
-typedef struct PlayerBodyMotionView PlayerBodyMotionView;
 
 struct BodyPlayerUpdateStandingState;
 typedef struct BodyPlayerUpdateStandingState BodyPlayerUpdateStandingState;

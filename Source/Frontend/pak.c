@@ -104,7 +104,7 @@ s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action) {
  * @return always zero.
  * @behavior Chooses the heading text for the dialog. A profile load shows the primary label and every other case shows the secondary one.
  */
-s32 Pak_SelectPakLoadHeading(struct PakActionLabelView *field) {
+s32 Pak_SelectPakLoadHeading(struct MenuBuildEntry *field) {
     if (g_pakProfileLoadActive != 0) {
         field->text = g_pakStatusPrimaryLabel;
     } else {
@@ -183,7 +183,7 @@ void Pak_SelectPakOperationFour(void) {
  * @return always zero.
  * @behavior Shows the first line of the text that describes the current pak operation stage.
  */
-s32 Pak_SelectPakOperationTextOne(struct PakActionLabelView *field) {
+s32 Pak_SelectPakOperationTextOne(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {
@@ -214,7 +214,7 @@ s32 Pak_SelectPakOperationTextOne(struct PakActionLabelView *field) {
  * @return always zero.
  * @behavior Shows the second line of the text that describes the current pak operation stage.
  */
-s32 Frontend_SelectPakOperationTextTwo(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakOperationTextTwo(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {
@@ -245,7 +245,7 @@ s32 Frontend_SelectPakOperationTextTwo(struct PakActionLabelView *field) {
  * @return always zero.
  * @behavior Shows the third line of the text that describes the current pak operation stage.
  */
-s32 Frontend_SelectPakOperationTextThree(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakOperationTextThree(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {
@@ -276,7 +276,7 @@ s32 Frontend_SelectPakOperationTextThree(struct PakActionLabelView *field) {
  * @return always zero.
  * @behavior Shows the fourth line of the text that describes the current pak operation stage.
  */
-s32 Frontend_SelectPakOperationTextFour(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakOperationTextFour(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {
@@ -307,7 +307,7 @@ s32 Frontend_SelectPakOperationTextFour(struct PakActionLabelView *field) {
  * @return always zero.
  * @behavior Shows the fifth line of the text that describes the current pak operation stage.
  */
-s32 Frontend_SelectPakOperationTextFive(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakOperationTextFive(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {
@@ -338,7 +338,7 @@ s32 Frontend_SelectPakOperationTextFive(struct PakActionLabelView *field) {
  * @return always zero.
  * @behavior Shows the confirmation label that fits the pak operation stage. Stages without a confirmation show the default label.
  */
-s32 Frontend_SelectPakConfirmationLabel(struct PakActionLabelView *field) {
+s32 Frontend_SelectPakConfirmationLabel(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     switch (state) {

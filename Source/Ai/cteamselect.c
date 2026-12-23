@@ -208,12 +208,12 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
     s16 weapon;
     s16 alternate;
 
-    held = ((struct ControllerButtonFlagsView *) ((TeamWeaponSelectionPlayerView *) player)->controller)->buttons & 0x8000;
+    held = ((struct ControllerButtonFlagsView *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
     if (Playerai_IsRoundEndState(player) != 0) {
         held = 0;
     }
     if (g_gameSettings.counters.m_bFragTagOn != 0
-            && ((struct FragTagProfileFlagView *) ((TeamWeaponSelectionPlayerView *) player)->options)->fragTagEnabled == 1) {
+            && ((struct FragTagProfileFlagView *) ((Player *) player)->profile)->fragTagEnabled == 1) {
         held = 0;
         menu->m_Mode = 3;
     }
@@ -222,15 +222,15 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
     }
     if (menu->m_Mode == 0 || menu->m_Mode == 3) {
         if (!held) {
-            if (((TeamWeaponSelectionPlayerView *)(player))->pendingWeapon != -1 && menu->m_DisplaySlot != 8) {
+            if (((Player *)(player))->pendingWeapon != -1 && menu->m_DisplaySlot != 8) {
                 TeamSelect_InitWeaponChoices(menu, 0, player);
                 menu->m_Mode = 1;
             }
             return;
         }
-        ((TeamWeaponSelectionPlayerView *)(player))->pendingWeapon = -1;
+        ((Player *)(player))->pendingWeapon = -1;
         TeamSelect_InitWeaponChoices(menu, held, player);
-        ((TeamWeaponSelectionPlayerView *)(player))->locked = 1;
+        ((Player *)(player))->locked = 1;
         menu->m_Mode = 1;
     }
     category = menu->m_DisplaySlot;
@@ -254,12 +254,12 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
         if (slot != menu->m_Selected) {
             menu->m_Selected = slot;
         }
-        if (weapon == ((TeamWeaponSelectionPlayerView *)(player))->selectedWeapon) {
+        if (weapon == ((Player *)(player))->selectedAction) {
             menu->m_WheelIndexLastFrame = slot;
             return;
         }
-        ((TeamWeaponSelectionPlayerView *)(player))->requestedWeapon = weapon;
-        if (!(((TeamWeaponSelectionPlayerView *)(player))->flags & 0x1000)) {
+        ((Player *)(player))->weapon = weapon;
+        if (!(((Player *)(player))->movementFlags & 0x1000)) {
             alternate = ((WeaponInfo *)(g_weaponInfoByType[weapon]))->alternate;
             if (alternate != category && ((Player *)player)->weaponSlots[alternate].owned != 0) {
                 menu->m_WeaponList[slot].m_Weapon = alternate;
@@ -890,20 +890,20 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     s32 result;
     s32 value;
     char *entry;
-    flags = ((struct ControllerButtonFlagsView *) ((TeamWeaponRuntimePlayerView *) player)->controller)->buttons & 0x8000;
+    flags = ((struct ControllerButtonFlagsView *) ((Player *) player)->weaponAnimation)->buttons & 0x8000;
     state = *(s32 *)menu;
     if ((state == 0) || (state == 3)) {
         if ((g_gameSettings.counters.teams != 0) &&
-            (((struct Record *) ((TeamWeaponRuntimePlayerView *) player)->options)->team == 0xFF)) {
+            (((struct Record *) ((Player *) player)->profile)->team == 0xFF)) {
             Cteamselect_InitTeamChoices((void *)menu, flags, player);
             *(s32 *)menu = 1;
         } else {
             return;
         }
     }
-    ((TeamWeaponRuntimePlayerView *)(player))->shieldDuration = g_teamWheelPlayerShieldDuration;
-    ((TeamWeaponRuntimePlayerView *)(player))->locked = 1;
-    ((TeamWeaponRuntimePlayerView *)(player))->lockState = 1;
+    ((Player *)(player))->damageCooldown = g_teamWheelPlayerShieldDuration;
+    ((Player *)(player))->locked = 1;
+    ((Player *)(player))->lockState = 1;
     result = Cteamselect_GetFourWayStickSlot(player);
     if (result != ((TeamMenuSelectionPairView *)(menu))->hover) {
         if (result != -1) {
@@ -917,7 +917,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
                 if (result != ((TeamMenuSelectionPairView *)(menu))->cursor) {
                     ((TeamMenuSelectionPairView *)(menu))->cursor = result;
                 }
-                ((struct Record *) ((TeamWeaponRuntimePlayerView *) player)->options)->team = value;
+                ((struct Record *) ((Player *) player)->profile)->team = value;
             } else {
                 return;
             }

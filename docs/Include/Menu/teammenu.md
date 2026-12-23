@@ -44,18 +44,6 @@ Behavior:
 
 - Lets the team menu reach the controller axes of a player.
 
-### struct TeamWeaponRuntimePlayerView
-
-```c
-struct TeamWeaponRuntimePlayerView
-```
-
-Partial view of a player with its options, shield duration, controller and lock state.
-
-Behavior:
-
-- Gives the team weapon wheel the player fields it reads and changes while the wheel is open.
-
 ### struct Item
 
 ```c
@@ -151,18 +139,6 @@ Partial view of a player with its options pointer at offset 0x5D8 and controller
 Behavior:
 
 - Lets the team menu reach a player's options and controller.
-
-### struct TeamWeaponSelectionPlayerView
-
-```c
-struct TeamWeaponSelectionPlayerView
-```
-
-Partial view of a player with its flags, options, selected, requested and pending weapon, controller and lock state.
-
-Behavior:
-
-- Gives the team weapon selection the player fields it reads and writes while a weapon is chosen.
 
 ### struct MenuCteamselectDrawTeamWheel
 

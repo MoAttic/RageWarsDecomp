@@ -2258,13 +2258,13 @@ void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
         team = ((struct Record *) ((struct PlayerSettingsOwnerView *) Gsky_FindScreenMessage(view))->settings)->team;
     }
     Geometry_BeginModelBatch();
-    for (player = game->transientPlayers; player != 0; player = ((FragTagPlayerListView *)(player))->nextPlayer) {
+    for (player = game->transientPlayers; player != 0; player = ((Player *)(player))->next) {
         zoomed = 0;
-        if (((FragTagPlayerListView *)(player))->zoomLevel > 0.0f) {
+        if (((Player *)(player))->zoom > 0.0f) {
             zoomed = 1;
         }
         if (zoomed) {
-            if (((FragTagPlayerListView *)(player))->zoomModelVariant != 0) {
+            if (((Player *)(player))->zoomMode != 0) {
                 model = Scene_FindModelIdIndex(&g_world, 3204);
             } else {
                 model = Scene_FindModelIdIndex(&g_world, 3205);
@@ -2273,14 +2273,14 @@ void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
                 Geometry_QueueDirectModel(Scene_GetIndexedModelResource(&g_world, model), (char *)&((Player *)player)->transform1600, &g_defaultParticleLighting, 0, -1);
             }
         }
-        if (((FragTagPlayerListView *)(player))->weaponHandle != 0
-                && ((FragTagPlayerListView *)(player))->alternateFireState != 0
-                && ((FragTagPlayerListView *)(player))->weaponHandle == view) {
+        if (((Player *)(player))->camera != 0
+                && ((Player *)(player))->overlay != 0
+                && ((Player *)(player))->camera == view) {
             Weaponai_DrawRedMarkerQuad((char *)&((SharedPlayer *)player)->views1C.view2E8_27.weapon,
                 (char *)&((SharedPlayer *)player)->views1C.view458_29.ammo);
         }
         if ((g_gameSession.match.rules->teams != 0 || g_gameSession.match.rules->teamRule != 0)
-            && ((struct Record *) ((FragTagPlayerListView *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
+            && ((struct Record *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {
             Playerai_DrawAimMarker(player);
         }
     }

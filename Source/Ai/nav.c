@@ -3566,7 +3566,7 @@ void Nav_UpdateRoamingWithJumps(Shared_Actor *actorContext) {
     if (((AiController *)(actor))->current == ((AiController *)(actor))->roamingGoal
         || !(((AiController *)(actor))->roamingGoal < g_navigationNodeCount)) {
         void *data = ((Player *)(*(void **) actor))->profile;
-        if (((PlayerProfileStatusView *)(data))->display && ((PlayerProfileStatusView *)(data))->kind == 12) {
+        if (((AiProfile *)(data))->enabled && ((AiProfile *)(data))->character == 12) {
             Nav_SelectFlaggedRoamingGoal(actor);
         } else {
             s32 global_count = g_navigationNodeCount;
@@ -3629,7 +3629,7 @@ void Nav_InitRoamingWithJumps(Shared_Actor *actorStorage)
     ((AiController *)(actor))->handlerIndex = 0;
     {
         void *data = ((Player *)(*(void **)actor))->profile;
-        if (((PlayerProfileStatusView *)(data))->display && ((PlayerProfileStatusView *)(data))->kind == 12) {
+        if (((AiProfile *)(data))->enabled && ((AiProfile *)(data))->character == 12) {
             Nav_SelectFlaggedRoamingGoal(actor);
         } else {
             s32 global_count = g_navigationNodeCount;

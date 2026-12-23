@@ -237,7 +237,6 @@ struct Model;
 struct Mount;
 struct Profile;
 struct Record;
-struct PlayerProfileStatusView;
 struct Rider;
 struct Settings;
 struct Shared_Body;
@@ -366,31 +365,11 @@ typedef struct TransientPlayerWorldCounts TransientPlayerWorldCounts;
 
 extern float g_playerMatchCountdownCenterXScale;
 
-struct FragTagPlayerListView;
-typedef struct FragTagPlayerListView FragTagPlayerListView;
 
 struct TransientWorldPlayerSlotView;
 typedef struct TransientWorldPlayerSlotView TransientWorldPlayerSlotView;
 
 
-struct FragTagPlayerListView;
-/**
- * @behavior Views a player in the frag tag list, exposing its profile, weapon handle, zoom level and model variant, alternate fire state and next player.
- */
-struct FragTagPlayerListView {
-    char pad0[0x5D8];
-    char * profile;
-    char pad5D8[0x5DC - 0x5D8 - sizeof(char*)];
-    s32 weaponHandle;
-    char pad5DC[0x11FC - 0x5DC - sizeof(s32)];
-    f32 zoomLevel;
-    char pad11FC[0x120C - 0x11FC - sizeof(f32)];
-    s32 zoomModelVariant;
-    char pad120C[0x1210 - 0x120C - sizeof(s32)];
-    s32 alternateFireState;
-    char pad1210[0x16E0 - 0x1210 - sizeof(s32)];
-    char * nextPlayer;
-};
 
 struct HudGlobals;
 typedef struct HudGlobals HudGlobals;

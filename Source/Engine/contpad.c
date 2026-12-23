@@ -36,7 +36,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
     struct ControllerProfile *controller;
 
     profile = player->profile;
-    sensitivity = 1.0f - (player->state7EC * 0.99f);
+    sensitivity = 1.0f - (player->chargeBlend * 0.99f);
     controller = input->controller;
     pitchStep = (f32)profile->sensitivity * 0.0078125f - 1.0f;
     pitchStep = pitchStep * 0.75f + 1.0f;
@@ -158,7 +158,7 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
                 input->pitch = nextPitch;
             } else if (profile->pitchMode != 0) {
                 forward = input->forward;
-                if (forward != 0.0f && player->state7E8 == 0) {
+                if (forward != 0.0f && player->chargeEnabled == 0) {
                     recenterStep = forward * (sensitivity * 0.1f);
                     if (recenterStep < 0.0f) {
                         recenterStep = -recenterStep;

@@ -205,7 +205,7 @@ Returns: zero.
 ### Items_SelectPlayerOptionControlSideText
 
 ```c
-s32 Items_SelectPlayerOptionControlSideText(struct PakActionLabelView *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder);
 ```
 
 Shows the control side label of the player that a row edits.
@@ -319,7 +319,7 @@ Returns: zero.
 ### Items_SelectBloodColorText
 
 ```c
-s32 Items_SelectBloodColorText(struct PakActionLabelView *field);
+s32 Items_SelectBloodColorText(struct MenuBuildEntry *field);
 ```
 
 Shows the blood color label.
@@ -487,7 +487,7 @@ Returns: zero.
 ### Items_SelectQuickWeaponSelectText
 
 ```c
-s32 Items_SelectQuickWeaponSelectText(struct PakActionLabelView *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder);
 ```
 
 Shows the weapon select style label of a player.
@@ -558,6 +558,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_event_handlers](../../../Include/Menu/menu_event_handlers.md), [defs](../../Engine/defs.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [built_menu](../../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

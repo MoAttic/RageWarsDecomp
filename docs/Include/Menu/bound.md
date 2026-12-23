@@ -8,18 +8,6 @@ Source: `Include/Menu/bound.h`
 
 ## Data
 
-### struct MenuBindingItemView
-
-```c
-struct MenuBindingItemView
-```
-
-Partial view of a menu item whose binding pointer sits at offset 0x14.
-
-Behavior:
-
-- Lets menu code reach the control binding an item edits.
-
 ### struct ObjectItemsDrawActorWithRedMenuEffect
 
 ```c
@@ -40,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [particle_lighting](../Common/particle_lighting.md), [types](../types.md)
+- Uses: [particle_lighting](../Common/particle_lighting.md), [built_menu](built_menu.md), [types](../types.md)
 - Used By: [runtime_declarations](../Common/runtime_declarations.md), [Source/Menu/Items/player](../../Source/Menu/Items/player.md), [items](../../Source/Menu/items.md), [Source/Menu/pak](../../Source/Menu/pak.md), [pakinterfacescreen](../../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 - Related Blobs: none

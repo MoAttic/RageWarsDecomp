@@ -152,18 +152,6 @@ Behavior:
 
 - Views an actor and exposes its two lighting blocks at offset 0x140.
 
-### struct RootMotionActorView
-
-```c
-struct RootMotionActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor for root motion and exposes its team, position, previous pose matrices, type, flags and bone mask.
-
 ### struct ActorCollisionResourceView
 
 ```c

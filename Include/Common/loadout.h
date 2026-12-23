@@ -56,20 +56,6 @@ struct PlayerViewRenderListNode {
     void * next;
 };
 
-struct PlayerHealthDefinitionView;
-/**
- * @behavior Player view exposing the health definition pointer, player index, options pointer and computer controlled flag.
- */
-struct PlayerHealthDefinitionView {
-    char pad0[0x18];
-    void * definition;
-    char pad18[0x5D4 - 0x18 - sizeof(void*)];
-    s32 playerIndex;
-    char pad5D4[0x5D8 - 0x5D4 - sizeof(s32)];
-    char * options;
-    char pad5D8[0x1450 - 0x5D8 - sizeof(char*)];
-    s32 computerControlled;
-};
 
 
 struct Entry190;
@@ -215,8 +201,6 @@ struct TrackedRecordValueView {
 
 
 
-struct PlayerHealthDefinitionView;
-typedef struct PlayerHealthDefinitionView PlayerHealthDefinitionView;
 
 
 struct PlayerViewListNode;

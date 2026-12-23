@@ -101,12 +101,6 @@ Page: [farthest](../Include/Ai/Nav/farthest.md)
 
 - [farthest struct Link](../Include/Ai/Nav/farthest.md#struct-link): A link between two navigation nodes.
 
-## Include/Ai/Nav/roam.h
-
-Page: [roam](../Include/Ai/Nav/roam.md)
-
-- [roam struct PlayerProfileStatusView](../Include/Ai/Nav/roam.md#struct-playerprofilestatusview): Status fields of a player profile.
-
 ## Include/Ai/Nav/searchnode.h
 
 Page: [searchnode](../Include/Ai/Nav/searchnode.md)
@@ -279,8 +273,6 @@ Page: [collision_ray](../Include/Anim/collision_ray.md)
 - [collision_ray struct PlatformHeightView](../Include/Anim/collision_ray.md#struct-platformheightview): Cylinder radius used for platform height.
 - [collision_ray struct Footprint](../Include/Anim/collision_ray.md#struct-footprint): Four corner footprint of an object.
 - [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): Actor fields used by collision.
-- [collision_ray struct PlatformRadiusMovementView](../Include/Anim/collision_ray.md#struct-platformradiusmovementview): Radius and movement of a platform actor.
-- [collision_ray struct PlatformMovementView](../Include/Anim/collision_ray.md#struct-platformmovementview): Movement vector of a platform actor.
 - [collision_ray struct RayCornerBounds](../Include/Anim/collision_ray.md#struct-raycornerbounds): The eight corners of a bounding box.
 - [collision_ray struct CollisionKindValueRecord](../Include/Anim/collision_ray.md#struct-collisionkindvaluerecord): Collision record of a kind and a value.
 - [collision_ray struct RayEntryBlock](../Include/Anim/collision_ray.md#struct-rayentryblock): Block that holds a collision kind and value entry.
@@ -880,7 +872,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct ActorNode](../Include/Common/frag_tag_scores.md#struct-actornode): No docblock yet.
 - [frag_tag_scores struct FragTagLinkedActorView](../Include/Common/frag_tag_scores.md#struct-fragtaglinkedactorview): No docblock yet.
 - [frag_tag_scores struct TransientPlayerWorldCounts](../Include/Common/frag_tag_scores.md#struct-transientplayerworldcounts): No docblock yet.
-- [frag_tag_scores struct FragTagPlayerListView](../Include/Common/frag_tag_scores.md#struct-fragtagplayerlistview): No docblock yet.
 - [frag_tag_scores struct FadeEmitterView](../Include/Common/frag_tag_scores.md#struct-fadeemitterview): No docblock yet.
 - [frag_tag_scores struct MenuWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-menuweaponsupdateworldplayers): No docblock yet.
 - [frag_tag_scores struct TransientPlayerDamagePacket](../Include/Common/frag_tag_scores.md#struct-transientplayerdamagepacket): No docblock yet.
@@ -1207,7 +1198,6 @@ Page: [loadout](../Include/Common/loadout.md)
 - [loadout struct PlayerWeaponsGetAmmoCapacity](../Include/Common/loadout.md#struct-playerweaponsgetammocapacity): No docblock yet.
 - [loadout struct Entry190](../Include/Common/loadout.md#struct-entry190): No docblock yet.
 - [loadout struct PlayerViewRenderListNode](../Include/Common/loadout.md#struct-playerviewrenderlistnode): No docblock yet.
-- [loadout struct PlayerHealthDefinitionView](../Include/Common/loadout.md#struct-playerhealthdefinitionview): No docblock yet.
 - [loadout struct PlayerSequenceFadeView](../Include/Common/loadout.md#struct-playersequencefadeview): No docblock yet.
 - [loadout struct PlayerViewListNode](../Include/Common/loadout.md#struct-playerviewlistnode): No docblock yet.
 - [loadout struct Node_Weapons_EndRound](../Include/Common/loadout.md#struct-node_weapons_endround): No docblock yet.
@@ -1416,11 +1406,9 @@ Page: [mtx](../Include/Common/mtx.md)
 
 Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 
-- [multiplayeroptions struct PlayerBodyMotionView](../Include/Common/multiplayeroptions.md#struct-playerbodymotionview): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateStandingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatestandingstate): No docblock yet.
 - [multiplayeroptions struct PlayerSequenceActorView](../Include/Common/multiplayeroptions.md#struct-playersequenceactorview): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateWadingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatewadingstate): No docblock yet.
-- [multiplayeroptions struct PlayerRespawnBodyView](../Include/Common/multiplayeroptions.md#struct-playerrespawnbodyview): No docblock yet.
 - [multiplayeroptions struct TargetLockAttackerView](../Include/Common/multiplayeroptions.md#struct-targetlockattackerview): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateFloatingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatefloatingstate): No docblock yet.
 - [multiplayeroptions struct PlayerGroundContactView](../Include/Common/multiplayeroptions.md#struct-playergroundcontactview): No docblock yet.
@@ -1435,9 +1423,7 @@ Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 - [multiplayeroptions struct Shared_HudOwner](../Include/Common/multiplayeroptions.md#struct-shared_hudowner): No docblock yet.
 - [multiplayeroptions struct Shared_HudPlayer](../Include/Common/multiplayeroptions.md#struct-shared_hudplayer): No docblock yet.
 - [multiplayeroptions struct SharedMovement](../Include/Common/multiplayeroptions.md#struct-sharedmovement): No docblock yet.
-- [multiplayeroptions struct PlayerFlyModeView](../Include/Common/multiplayeroptions.md#struct-playerflymodeview): No docblock yet.
 - [multiplayeroptions struct TargetLockTargetView](../Include/Common/multiplayeroptions.md#struct-targetlocktargetview): No docblock yet.
-- [multiplayeroptions struct PlayerFlyBodyView](../Include/Common/multiplayeroptions.md#struct-playerflybodyview): No docblock yet.
 - [multiplayeroptions struct DraftAimPlayer](../Include/Common/multiplayeroptions.md#struct-draftaimplayer): No docblock yet.
 - [multiplayeroptions struct DraftAimWeapon](../Include/Common/multiplayeroptions.md#struct-draftaimweapon): No docblock yet.
 - [multiplayeroptions struct ThrowDefinition](../Include/Common/multiplayeroptions.md#struct-throwdefinition): No docblock yet.
@@ -1567,7 +1553,6 @@ Page: [object_instance_transform_and_render_views](../Include/Common/object_inst
 - [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorModelCallbackView](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelcallbackview): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorLightingBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorlightingblockview): No docblock yet.
-- [object_instance_transform_and_render_views struct RootMotionActorView](../Include/Common/object_instance_transform_and_render_views.md#struct-rootmotionactorview): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorCollisionResourceView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorcollisionresourceview): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorCollisionDataView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorcollisiondataview): No docblock yet.
 - [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): No docblock yet.
@@ -1685,7 +1670,6 @@ Page: [pak_save_text](../Include/Common/pak_save_text.md)
 Page: [pakqueuestate](../Include/Common/pakqueuestate.md)
 
 - [pakqueuestate struct PakQueueState](../Include/Common/pakqueuestate.md#struct-pakqueuestate): No docblock yet.
-- [pakqueuestate struct ControllerRumbleView](../Include/Common/pakqueuestate.md#struct-controllerrumbleview): No docblock yet.
 
 ## Include/Common/particle_lighting.h
 
@@ -1716,7 +1700,6 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 - [player_action_and_pose_views struct PlayerRangedPitchLimits](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchlimits): No docblock yet.
 - [player_action_and_pose_views struct PlayerRangedPitchEventView](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitcheventview): No docblock yet.
 - [player_action_and_pose_views struct Actor126](../Include/Common/player_action_and_pose_views.md#struct-actor126): No docblock yet.
-- [player_action_and_pose_views struct PlayerWeaponChargeEffectView](../Include/Common/player_action_and_pose_views.md#struct-playerweaponchargeeffectview): No docblock yet.
 - [player_action_and_pose_views struct Object126](../Include/Common/player_action_and_pose_views.md#struct-object126): No docblock yet.
 
 ## Include/Common/player_item_inventory.h
@@ -1757,7 +1740,6 @@ Page: [player_pool_and_inode_cache_views](../Include/Common/player_pool_and_inod
 Page: [player_record_and_fragtag_views](../Include/Common/player_record_and_fragtag_views.md)
 
 - [player_record_and_fragtag_views struct FragTagMatchRulesView](../Include/Common/player_record_and_fragtag_views.md#struct-fragtagmatchrulesview): No docblock yet.
-- [player_record_and_fragtag_views struct PlayerTimedPowerupView](../Include/Common/player_record_and_fragtag_views.md#struct-playertimedpowerupview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerDamageOverTimeView](../Include/Common/player_record_and_fragtag_views.md#struct-playerdamageovertimeview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerFragTagSelectionView](../Include/Common/player_record_and_fragtag_views.md#struct-playerfragtagselectionview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerRecordDefaultsView](../Include/Common/player_record_and_fragtag_views.md#struct-playerrecorddefaultsview): No docblock yet.
@@ -1776,7 +1758,6 @@ Page: [player_score_table](../Include/Common/player_score_table.md)
 Page: [player_sequence_state](../Include/Common/player_sequence_state.md)
 
 - [player_sequence_state struct PlayerSequenceRunEndStateView](../Include/Common/player_sequence_state.md#struct-playersequencerunendstateview): No docblock yet.
-- [player_sequence_state struct PlayerSequenceRunEndActorView](../Include/Common/player_sequence_state.md#struct-playersequencerunendactorview): No docblock yet.
 - [player_sequence_state struct PlayerStrafeVelocityView](../Include/Common/player_sequence_state.md#struct-playerstrafevelocityview): No docblock yet.
 
 ## Include/Common/probe.h
@@ -2396,23 +2377,14 @@ Page: [virtual_pager](../Include/Common/virtual_pager.md)
 Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_profile_views.md)
 
 - [weapon_marker_and_profile_views struct WeaponMarkerControllerView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercontrollerview): No docblock yet.
-- [weapon_marker_and_profile_views struct PlayerProfileOwnerReference](../Include/Common/weapon_marker_and_profile_views.md#struct-playerprofileownerreference): No docblock yet.
-- [weapon_marker_and_profile_views struct PlayerProfileWeaponView](../Include/Common/weapon_marker_and_profile_views.md#struct-playerprofileweaponview): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponMarkerCallbackView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercallbackview): No docblock yet.
 - [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponHandOffsetView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponhandoffsetview): No docblock yet.
-- [weapon_marker_and_profile_views struct WeaponMarkerActorView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorview): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): No docblock yet.
 - [weapon_marker_and_profile_views struct PlayerProfileAttachmentView](../Include/Common/weapon_marker_and_profile_views.md#struct-playerprofileattachmentview): No docblock yet.
 - [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): No docblock yet.
 - [weapon_marker_and_profile_views struct MarkerActor](../Include/Common/weapon_marker_and_profile_views.md#struct-markeractor): No docblock yet.
-
-## Include/Common/weapon_special_fire.h
-
-Page: [weapon_special_fire](../Include/Common/weapon_special_fire.md)
-
-- [weapon_special_fire struct WeaponSpecialFirePlayerView](../Include/Common/weapon_special_fire.md#struct-weaponspecialfireplayerview): No docblock yet.
 
 ## Include/Common/weapon_unlock_presets.h
 
@@ -3518,7 +3490,6 @@ Page: [snapshot_payload](../Include/Menu/Pak/snapshot_payload.md)
 
 Page: [bound](../Include/Menu/bound.md)
 
-- [bound struct MenuBindingItemView](../Include/Menu/bound.md#struct-menubindingitemview): Partial view of a menu item whose binding pointer sits at offset 0x14.
 - [bound struct ObjectItemsDrawActorWithRedMenuEffect](../Include/Menu/bound.md#struct-objectitemsdrawactorwithredmenueffect): Partial view of an actor object whose lighting record starts at offset 0x140.
 
 ## Include/Menu/built_menu.h
@@ -3594,12 +3565,6 @@ Page: [menu_box](../Include/Menu/menu_box.md)
 Page: [menu_createmenufromparameters](../Include/Menu/menu_createmenufromparameters.md)
 
 - [menu_createmenufromparameters struct Field](../Include/Menu/menu_createmenufromparameters.md#struct-field): Partial view of a menu field with its text list at offset 0x14 and its value after it.
-
-## Include/Menu/menu_event_handlers.h
-
-Page: [menu_event_handlers](../Include/Menu/menu_event_handlers.md)
-
-- [menu_event_handlers struct PakActionLabelView](../Include/Menu/menu_event_handlers.md#struct-pakactionlabelview): Partial view of a pak action label whose text pointer sits at offset 0x14.
 
 ## Include/Menu/menu_item_views.h
 
@@ -3820,7 +3785,6 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 - [teammenu struct CBarrelWeapon_t](../Include/Menu/teammenu.md#struct-cbarrelweapon_t): The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
 - [teammenu struct CBarrel_t](../Include/Menu/teammenu.md#struct-cbarrel_t): The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
 - [teammenu struct TeamMenuPlayerControllerView](../Include/Menu/teammenu.md#struct-teammenuplayercontrollerview): Partial view of a player whose controller pointer sits at offset 0x698.
-- [teammenu struct TeamWeaponRuntimePlayerView](../Include/Menu/teammenu.md#struct-teamweaponruntimeplayerview): Partial view of a player with its options, shield duration, controller and lock state.
 - [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
 - [teammenu struct TeamMenuSlotView](../Include/Menu/teammenu.md#struct-teammenuslotview): One slot of the team wheel with its team, angle, angular velocity and scale.
 - [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
@@ -3829,7 +3793,6 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 - [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
 - [teammenu struct TeamMenuIconView](../Include/Menu/teammenu.md#struct-teammenuiconview): One icon of the team wheel with its slot, position, icon and size.
 - [teammenu struct TeamMenuPlayerLinksView](../Include/Menu/teammenu.md#struct-teammenuplayerlinksview): Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
-- [teammenu struct TeamWeaponSelectionPlayerView](../Include/Menu/teammenu.md#struct-teamweaponselectionplayerview): Partial view of a player with its flags, options, selected, requested and pending weapon, controller and lock state.
 - [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
 - [teammenu struct StickInput](../Include/Menu/teammenu.md#struct-stickinput): Partial view of a controller input whose stick x and y sit at offset 0xC6.
 - [teammenu struct StickPlayer](../Include/Menu/teammenu.md#struct-stickplayer): Partial view of a player whose input pointer sits at offset 0x698.
@@ -4095,9 +4058,7 @@ Page: [shared_reactioninteraction](../Include/Render/shared_reactioninteraction.
 Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md)
 
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerCounterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkercounterview): Player event counter of the force marker.
-- [weapon_initializechargeandstartupcues_data struct PlayerTintBlendStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playertintblendstateview): Player fields used by the tint blend.
 - [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
-- [weapon_initializechargeandstartupcues_data struct PlayerAlternateFireStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playeralternatefirestateview): Player fields of the alternate fire state.
 - [weapon_initializechargeandstartupcues_data struct PlayerWeaponDelayStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapondelaystateview): Player fields of the delayed damage.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): Player field that selects the force marker model.
 - [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): Player field of the weapon transition.

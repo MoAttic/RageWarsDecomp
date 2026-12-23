@@ -280,7 +280,7 @@ Parameters:
 ### Player_UpdateFlyingThrustAndBoost
 
 ```c
-void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, PlayerBodyMotionView *body, SharedMovement *movementProfile);
+void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,SharedMovement *movementProfile);
 ```
 
 Updates flying player thrust and impulses, transforms movement into world space and applies descent and roll.

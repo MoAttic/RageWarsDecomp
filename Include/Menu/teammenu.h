@@ -83,23 +83,6 @@ struct TeamMenuPlayerControllerView {
     struct ControllerAxesView *controller;
 };
 
-struct TeamWeaponRuntimePlayerView;
-/**
- * Partial view of a player with its options, shield duration, controller and lock state.
- * @behavior Gives the team weapon wheel the player fields it reads and changes while the wheel is open.
- */
-struct TeamWeaponRuntimePlayerView {
-    char pad0[0x5D8];
-    char * options;
-    char pad5D8[0x670 - 0x5D8 - sizeof(char*)];
-    f32 shieldDuration;
-    char pad670[0x698 - 0x670 - sizeof(f32)];
-    char * controller;
-    char pad698[0x11B4 - 0x698 - sizeof(char*)];
-    s32 locked;
-    char pad11B4[0x11B8 - 0x11B4 - sizeof(s32)];
-    s32 lockState;
-};
 
 struct TeamMenuIconView;
 typedef struct TeamMenuIconView TeamMenuIconView;
@@ -149,8 +132,6 @@ struct TeamMenu {
     s32 hover;
 };
 
-struct TeamWeaponRuntimePlayerView;
-typedef struct TeamWeaponRuntimePlayerView TeamWeaponRuntimePlayerView;
 
 struct TeamMenuSelectionPairView;
 /**
@@ -257,31 +238,8 @@ extern float g_barrelApproachClearance;
 
 extern float g_teamWheelPlayerShieldDuration;
 
-struct TeamWeaponSelectionPlayerView;
-/**
- * Partial view of a player with its flags, options, selected, requested and pending weapon, controller and lock state.
- * @behavior Gives the team weapon selection the player fields it reads and writes while a weapon is chosen.
- */
-struct TeamWeaponSelectionPlayerView {
-    char pad0[0x38];
-    s32 flags;
-    char pad38[0x5D8 - 0x38 - sizeof(s32)];
-    char * options;
-    char pad5D8[0x62E - 0x5D8 - sizeof(char*)];
-    s16 selectedWeapon;
-    char pad62E[0x698 - 0x62E - sizeof(s16)];
-    char * controller;
-    char pad698[0x770 - 0x698 - sizeof(char*)];
-    s16 requestedWeapon;
-    char pad770[0xCC0 - 0x770 - sizeof(s16)];
-    s32 pendingWeapon;
-    char padCC0[0x11B4 - 0xCC0 - sizeof(s32)];
-    s32 locked;
-};
 
 
-struct TeamWeaponSelectionPlayerView;
-typedef struct TeamWeaponSelectionPlayerView TeamWeaponSelectionPlayerView;
 
 struct MenuCteamselectDrawTeamWheel;
 /**

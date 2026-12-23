@@ -175,7 +175,7 @@ s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
  * @return zero.
  * @behavior Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
  */
-s32 Menu_SelectEuropeanPakActionLabel(struct PakActionLabelView *field) {
+s32 Menu_SelectEuropeanPakActionLabel(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
 
     if (state >= 5) {

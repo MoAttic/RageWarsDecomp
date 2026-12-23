@@ -225,16 +225,16 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
     void (*callback)(void *, void *);
 
     actor = ((WeaponMarkerActorContext *)(actorStorage))->owner;
-    index = ((WeaponMarkerActorView *)(actor))->pose;
+    index = ((Player *)(actor))->pose;
     value = g_weaponActionRecords[index].action;
 
-    if (0.0f < ((WeaponMarkerActorView *)(actor))->cooldown) {
+    if (0.0f < ((Player *)(actor))->cooldown) {
         return;
     }
 
     old_delta = g_frameElapsedTime;
     scaled_delta = old_delta * g_weaponMarkerDeltaScale;
-    if (actor != 0 && (((WeaponMarkerActorView *)(actor))->reactionFlags & 0x2000)) {
+    if (actor != 0 && (((Player *)(actor))->reactionFlags & 0x2000)) {
         g_frameElapsedTime = scaled_delta;
     } else {
         g_frameElapsedTime = old_delta;
@@ -256,8 +256,8 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
     if (value == 1) {
         Actor_RequestActorState(actorStorage, stateController, 1);
     }
-    if (((WeaponMarkerActorView *)(actor))->weapon != ((WeaponMarkerActorView *)(actor))->selectedAction) {
-        ((WeaponMarkerActorView *)(actor))->recenterSuppressed = 0;
+    if (((Player *)(actor))->weapon != ((Player *)(actor))->selectedAction) {
+        ((Player *)(actor))->chargeEnabled = 0;
         Actor_RequestActorState(actorStorage, stateController, 1);
     }
 
@@ -269,7 +269,7 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
         }
     }
 
-    callback = ((struct WeaponMarkerCallbackView *) ((char *) g_weaponInfoByType[((WeaponMarkerActorView *) actor)->selectedAction]))->callback;
+    callback = ((struct WeaponMarkerCallbackView *) ((char *) g_weaponInfoByType[((Player *) actor)->selectedAction]))->callback;
     if (callback != 0) {
         callback(actorStorage, stateController);
     }
@@ -514,7 +514,7 @@ void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
             return;
         }
         ((WeaponFireState *)attack)->mode = 1;
-        if (info->flags & 0x20) player->state7E8 = 0;
+        if (info->flags & 0x20) player->chargeEnabled = 0;
         if (!Player_HasAmmoForMode(player, player->selectedAction)) {
             player->weapon = Weaponai_FindNextUsableWeapon(player);
             return;
@@ -533,11 +533,11 @@ void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
                 }
                 ((WeaponFireState *)attack)->mode = 1;
             } else if (info->flags & 0x20) {
-                player->state7E8 = 1;
+                player->chargeEnabled = 1;
             }
         } else {
             ((WeaponFireState *)attack)->mode = 1;
-            if (info->flags & 0x20) player->state7E8 = 0;
+            if (info->flags & 0x20) player->chargeEnabled = 0;
         }
     }
     if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((AiTarget *)actor)->flags & 0x400)) {

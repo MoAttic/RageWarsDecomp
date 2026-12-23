@@ -348,12 +348,12 @@ void Playerai_BeginHeldAlternateFire(struct SharedPlayer *actor) {
  * @behavior Letting go of alternate fire puts a living player back to standing, and a player not holding it is left alone.
  */
 void Playerai_EndHeldAlternateFire(void *actor) {
-    if ((((struct PlayerAlternateFireStateView *) actor)->alternateFireMarker) != 0) {
-        if ((((struct PlayerAlternateFireStateView *) actor)->health) != 0) {
+    if ((((Player *) actor)->overlay) != 0) {
+        if ((((Player *) actor)->health) != 0) {
             Player_SetPlayerState(actor, actor, 2);
         }
-        (((struct PlayerAlternateFireStateView *) actor)->alternateFireMarker) = 0;
-        (((struct PlayerAlternateFireStateView *) actor)->alternateFireMarkerState) = 0;
+        (((Player *) actor)->overlay) = 0;
+        (((Player *) actor)->overlayState) = 0;
     }
 }
 
@@ -970,28 +970,28 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
     s32 state;
 
     target = 0.0f;
-    effect = &((PlayerWeaponChargeEffectView *)(player))->effect;
-    if (((struct WeaponChargeAmmunitionView *)(g_weaponInfoByType[((PlayerWeaponChargeEffectView *)(player))->weaponType]))->ammunition <= 0
-        || ((PlayerWeaponChargeEffectView *)(player))->chargeEnabled == 0
+    effect = (char *)&((Player *)(player))->hud;
+    if (((struct WeaponChargeAmmunitionView *)(g_weaponInfoByType[((Player *)(player))->selectedAction]))->ammunition <= 0
+        || ((Player *)(player))->chargeEnabled == 0
         || (g_gameSettings.counters.m_bFragTagOn != 0
-                && ((struct FragTagProfileFlagView *) ((PlayerWeaponChargeEffectView *) player)->profile)->fragTagEnabled != 0)) {
+                && ((struct FragTagProfileFlagView *) ((Player *) player)->profile)->fragTagEnabled != 0)) {
         do {
-            ((PlayerWeaponChargeEffectView *)(player))->chargeEnabled = 0;
+            ((Player *)(player))->chargeEnabled = 0;
             state = ((Shared_Effect *)(effect))->state;
         } while (0);
         if (state != 0 && state != 3) {
             ((Shared_Effect *)(effect))->state = 3;
         }
     }
-    if (((PlayerWeaponChargeEffectView *)(player))->chargeRequested != 0 && ((PlayerWeaponChargeEffectView *)(player))->chargeEnabled != 0) {
+    if (((Player *)(player))->health != 0 && ((Player *)(player))->chargeEnabled != 0) {
         target = g_playerWeaponChargeBlendTarget;
-        ((PlayerWeaponChargeEffectView *)(player))->chargeEnabled = 1;
+        ((Player *)(player))->chargeEnabled = 1;
     }
-    ((PlayerWeaponChargeEffectView *)(player))->chargeBlendTarget = target;
-    Playerai_EmptyWeaponEffectHook(&((PlayerWeaponChargeEffectView *)(player))->effect, player);
-    Graphu64_EaseValueToward(&((PlayerWeaponChargeEffectView *)(player))->chargeBlend, target, 0.5f);
-    if (target == 0.0f && ((PlayerWeaponChargeEffectView *)(player))->chargeBlend < g_playerWeaponChargeBlendCutoff) {
-        ((PlayerWeaponChargeEffectView *)(player))->chargeBlend = 0.0f;
+    ((Player *)(player))->chargeBlendTarget = target;
+    Playerai_EmptyWeaponEffectHook(&((Player *)(player))->hud, player);
+    Graphu64_EaseValueToward(&((Player *)(player))->chargeBlend, target, 0.5f);
+    if (target == 0.0f && ((Player *)(player))->chargeBlend < g_playerWeaponChargeBlendCutoff) {
+        ((Player *)(player))->chargeBlend = 0.0f;
     }
 }
 
@@ -1554,7 +1554,7 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
     char *orientation;
 
     object = ((PlayerProfileAttachmentView *)(weaponActor))->owner;
-    handOffset = ((struct WeaponHandOffsetView *) g_weaponInfoByType[((PlayerProfileWeaponView *) object)->selectedAction])->handOffset;
+    handOffset = ((struct WeaponHandOffsetView *) g_weaponInfoByType[((Player *) object)->selectedAction])->handOffset;
     if (g_weaponHandMirrorX != 0) {
         handOffset.x = -handOffset.x;
     }
@@ -1567,9 +1567,9 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
     Graphu64_ScaleVector(&scaledOffset, &((PlayerProfileAttachmentView *)(weaponActor))->scale, 0.1f);
     Graphu64_BuildScaleMatrix(&offsetMatrix, scaledOffset.x, scaledOffset.y, scaledOffset.z);
     Graphu64_ScaleVector(&handOffset, &handOffset, -10.24f);
-    if (((PlayerProfileWeaponView *)(object))->camera.address != 0) {
-        Graphu64_GetMatrixTranslation(&((GameplayCamera *)((PlayerProfileWeaponView *)object)->camera.pointer)->viewOrient, &position);
-        MatrixFromQuaternion((CQuatern *)(&((GameplayCamera *)((PlayerProfileWeaponView *)object)->camera.pointer)->orientation),
+    if (((Player *)(object))->camera != 0) {
+        Graphu64_GetMatrixTranslation(&((GameplayCamera *)((Player *)object)->camera)->viewOrient, &position);
+        MatrixFromQuaternion((CQuatern *)(&((GameplayCamera *)((Player *)object)->camera)->orientation),
                       &worldMatrix);
     } else {
         Player_BuildPlayerViewTransform(object, &viewMatrix);

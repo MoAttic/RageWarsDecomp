@@ -20,18 +20,6 @@ Behavior:
 
 - Weapon startup reads the event counter through this layout.
 
-### struct PlayerTintBlendStateView
-
-```c
-struct PlayerTintBlendStateView
-```
-
-Player fields used by the tint blend.
-
-Behavior:
-
-- Weapon startup reads the health and the reaction reserve through this layout.
-
 ### struct PlayerEffectTimerSet
 
 ```c
@@ -43,18 +31,6 @@ Effect timers of a player.
 Behavior:
 
 - Weapon startup reads the five effect timers through this layout.
-
-### struct PlayerAlternateFireStateView
-
-```c
-struct PlayerAlternateFireStateView
-```
-
-Player fields of the alternate fire state.
-
-Behavior:
-
-- Weapon startup reads the health and the alternate fire marker through this layout.
 
 ### struct PlayerWeaponDelayStateView
 

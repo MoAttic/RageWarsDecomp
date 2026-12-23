@@ -228,7 +228,7 @@ Parameters:
 ### Control_UpdateControllerRumble
 
 ```c
-void Control_UpdateControllerRumble(ControllerRumbleView *profile);
+void Control_UpdateControllerRumble(ControllerProfile *profile);
 ```
 
 Steps the rumble motor of a controller.

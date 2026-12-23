@@ -31,9 +31,9 @@ struct ControllerProfile {
     s32 connected; /* 0x00 */
     s8 port; /* 0x04 */
     u8 padding005[3];
-    s32 reservedWordA;
-    s32 reservedWordB;
-    s32 reservedWordC;
+    s32 spatialX; /* 0x08: rumble listener position, as raw float bits */
+    s32 spatialY;
+    s32 spatialZ;
     s32 inputPreviousButtons;
     s32 inputButtons; /* 0x18 */
     u32 inputPressedButtons; /* 0x1C */
@@ -252,8 +252,7 @@ struct MenuRenderFill {
 
 extern s32 ScenarioSetup_DispatchCatalogueEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra);
 extern s32 g_cupArenaControls[40];
-struct ControllerRumbleView;
-void Control_UpdateControllerRumble(struct ControllerRumbleView *profile);
+void Control_UpdateControllerRumble(struct ControllerProfile *profile);
 extern s32 Control_TakePakChange(s32 ch);
 extern s32 Control_AnyControllerConnected(void);
 

@@ -75,7 +75,7 @@ Returns: zero.
 ### Menu_SelectEuropeanPakActionLabel
 
 ```c
-s32 Menu_SelectEuropeanPakActionLabel(struct PakActionLabelView *field);
+s32 Menu_SelectEuropeanPakActionLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the pak action label for the current load stage in the selected language.
@@ -112,6 +112,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_event_handlers](../../Include/Menu/menu_event_handlers.md), [paktext_layouts](../../Include/Menu/paktext_layouts.md)
+- Uses: [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [paktext_layouts](../../Include/Menu/paktext_layouts.md)
 - Used By: none
 - Related Blobs: none

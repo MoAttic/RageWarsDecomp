@@ -248,18 +248,6 @@ Behavior:
 
 - Views the world record count word at offset 0x944 that tracks the first item count.
 
-### struct FragTagPlayerListView
-
-```c
-struct FragTagPlayerListView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a player in the frag tag list, exposing its profile, weapon handle, zoom level and model variant, alternate fire state and next player.
-
 ### struct FadeEmitterView
 
 ```c

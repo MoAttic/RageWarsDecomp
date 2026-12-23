@@ -232,7 +232,7 @@ unsigned int k_menuItemsPlayerConstantWords[2] = {
  * @return the value as a float.
  * @behavior Reads the storage of the binding as its declared scalar type and converts it to a float. An unknown type reads as zero.
  */
-f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
+f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  Binding *v = item->binding;
  void *p = v->storage();
  switch(v->type) {
@@ -252,7 +252,7 @@ f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
  * @param value value to store.
  * @behavior Converts the float to the declared scalar type of the binding and stores it there. An unknown type stores nothing.
  */
-void Bound_WriteBoundValue(MenuBindingItemView *item,float value) {
+void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  float *storage;
  struct Binding *binding;
  unsigned int *word;
@@ -439,7 +439,7 @@ s32 Player_UpdatePlayerRespawnDelay(PlayerRespawnMenuContext *menuState) {
  * @return zero.
  * @behavior Sets the field to the on or off label that matches the frag tag mode.
  */
-s32 Player_SelectFragTagLabel(struct PakActionLabelView *field) {
+s32 Player_SelectFragTagLabel(struct MenuBuildEntry *field) {
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
         field->text = g_fragTagOnLabelText;
     } else {

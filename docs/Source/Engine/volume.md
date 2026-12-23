@@ -542,7 +542,7 @@ Returns: Success value.
 ### Pak_UpdateOwnerModeText
 
 ```c
-s32 Pak_UpdateOwnerModeText(struct PakActionLabelView *field, struct Holder *holder);
+s32 Pak_UpdateOwnerModeText(struct MenuBuildEntry *field, struct Holder *holder);
 ```
 
 Updates the label of the owner mode option.
@@ -626,7 +626,7 @@ Returns: Success value.
 ### Pak_UpdateTextureVariationBypassText
 
 ```c
-s32 Pak_UpdateTextureVariationBypassText(struct PakActionLabelView *field);
+s32 Pak_UpdateTextureVariationBypassText(struct MenuBuildEntry *field);
 ```
 
 Updates the label of the texture variation bypass option.
@@ -823,7 +823,7 @@ Returns: Success value.
 ### Pak_UpdateChoiceText
 
 ```c
-s32 Pak_UpdateChoiceText(struct PakActionLabelView *field);
+s32 Pak_UpdateChoiceText(struct MenuBuildEntry *field);
 ```
 
 Updates the label of the apply to all option.
@@ -987,7 +987,7 @@ Returns: Success value.
 ### Pak_UpdateOwnerNotificationOptionText
 
 ```c
-s32 Pak_UpdateOwnerNotificationOptionText(struct PakActionLabelView *field);
+s32 Pak_UpdateOwnerNotificationOptionText(struct MenuBuildEntry *field);
 ```
 
 Updates the label of the owner notification option.
@@ -1024,7 +1024,7 @@ Returns: Success value.
 ### Pak_UpdateMenuChoiceText
 
 ```c
-s32 Pak_UpdateMenuChoiceText(struct PakActionLabelView *field);
+s32 Pak_UpdateMenuChoiceText(struct MenuBuildEntry *field);
 ```
 
 Updates the label of the binary menu choice.
@@ -1083,6 +1083,6 @@ Returns: Success value.
 
 ## Related
 
-- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [pak_enter_player_options](../../Include/Common/pak_enter_player_options.md), [particle_lighting](../../Include/Common/particle_lighting.md), [shared_gameslot](../../Include/Common/shared_gameslot.md), [texture_request](../../Include/Common/texture_request.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_event_handlers](../../Include/Menu/menu_event_handlers.md), [optioneditstate](../../Include/Menu/optioneditstate.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [setup_setupnamespinner](../../Include/Multi/setup_setupnamespinner.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [defs](defs.md), [Source/Engine/session](session.md)
+- Uses: [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [pak_enter_player_options](../../Include/Common/pak_enter_player_options.md), [particle_lighting](../../Include/Common/particle_lighting.md), [shared_gameslot](../../Include/Common/shared_gameslot.md), [texture_request](../../Include/Common/texture_request.md), [pak_menu_entries](../../Include/Menu/Pak/pak_menu_entries.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [optioneditstate](../../Include/Menu/optioneditstate.md), [pak_preview_views](../../Include/Menu/pak_preview_views.md), [setup_setupnamespinner](../../Include/Multi/setup_setupnamespinner.md), [menu_handlesessionoptionpage](../../Include/Ovlgame/menu_handlesessionoptionpage.md), [rangenode](../../Include/Render/rangenode.md), [cteamselect](../Ai/cteamselect.md), [defs](defs.md), [Source/Engine/session](session.md)
 - Used By: [runtime_declarations](../../Include/Common/runtime_declarations.md)
 - Related Blobs: none

@@ -152,7 +152,7 @@ Returns: zero.
 ### Bound_ReadBoundValue
 
 ```c
-f32 Bound_ReadBoundValue(MenuBindingItemView *item);
+f32 Bound_ReadBoundValue(MenuBuildEntry *item);
 ```
 
 Reads the value that a menu row is bound to.
@@ -170,7 +170,7 @@ Returns: the value as a float.
 ### Bound_WriteBoundValue
 
 ```c
-void Bound_WriteBoundValue(MenuBindingItemView *item,float value);
+void Bound_WriteBoundValue(MenuBuildEntry *item,float value);
 ```
 
 Writes a number into the storage that a menu row is bound to.
@@ -336,7 +336,7 @@ Returns: one when the player respawns or the round is under way, otherwise zero.
 ### Player_SelectFragTagLabel
 
 ```c
-s32 Player_SelectFragTagLabel(struct PakActionLabelView *field);
+s32 Player_SelectFragTagLabel(struct MenuBuildEntry *field);
 ```
 
 Shows the frag tag label.
@@ -526,6 +526,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/Items/player_layouts](../../../Include/Menu/Items/player_layouts.md), [pak_menu_entries](../../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_event_handlers](../../../Include/Menu/menu_event_handlers.md), [pak_action_prompt](../../../Include/Menu/pak_action_prompt.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md), [defs](../../Engine/defs.md)
+- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/Items/player_layouts](../../../Include/Menu/Items/player_layouts.md), [pak_menu_entries](../../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_action_prompt](../../../Include/Menu/pak_action_prompt.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

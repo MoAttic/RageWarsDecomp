@@ -26,28 +26,6 @@ struct WeaponHandOffsetView;
 typedef struct WeaponHandOffsetView WeaponHandOffsetView;
 
 
-union PlayerProfileOwnerReference;
-/**
- * @behavior Owner reference stored as a raw address word or read as a character pointer.
- */
-union PlayerProfileOwnerReference {
-    s32 address;
-    char * pointer;
-};
-
-union PlayerProfileOwnerReference;
-typedef union PlayerProfileOwnerReference PlayerProfileOwnerReference;
-
-struct PlayerProfileWeaponView;
-/**
- * @behavior Partial view of a player profile exposing the camera owner reference at 0x5D8 and the selected action at 0x62E.
- */
-struct PlayerProfileWeaponView {
-    char pad0[0x5DC];
-    PlayerProfileOwnerReference camera;
-    char pad5DC[0x62E - 0x5DC - sizeof(PlayerProfileOwnerReference)];
-    s16 selectedAction;
-};
 
 
 extern float g_weaponChargeCooldownLimit;
@@ -105,35 +83,13 @@ struct WeaponHandOffsetView {
     CVector3 handOffset;
 };
 
-struct PlayerProfileWeaponView;
-typedef struct PlayerProfileWeaponView PlayerProfileWeaponView;
 
 
-struct WeaponMarkerActorView;
-typedef struct WeaponMarkerActorView WeaponMarkerActorView;
 
 struct WeaponMarkerControllerView;
 typedef struct WeaponMarkerControllerView WeaponMarkerControllerView;
 
 
-struct WeaponMarkerActorView;
-/**
- * @behavior Partial view of a player actor exposing selected action, pose, weapon, recenter suppression, cooldown and reaction flags.
- */
-struct WeaponMarkerActorView {
-    char pad0[0x62E];
-    s16 selectedAction;
-    char pad62E[0x650 - 0x62E - sizeof(s16)];
-    s16 pose;
-    char pad650[0x770 - 0x650 - sizeof(s16)];
-    s16 weapon;
-    char pad770[0x7E8 - 0x770 - sizeof(s16)];
-    s32 recenterSuppressed;
-    char pad7E8[0x11D8 - 0x7E8 - sizeof(s32)];
-    f32 cooldown;
-    char pad11D8[0x122C - 0x11D8 - sizeof(f32)];
-    s32 reactionFlags;
-};
 
 extern float g_ammoCostPlayerViewMessageDuration;
 

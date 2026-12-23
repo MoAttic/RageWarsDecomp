@@ -79,17 +79,17 @@ typedef struct {
     s32 flags14; /* 0x14 */
     f32 radius; /* 0x18: scalar-radius resource kinds */
     f32 value1C;
-    f32 value20;
+    f32 baseOffset;
     u8 pad24[4];
-    f32 value28;
+    f32 bodyRadius;
     f32 value2C; /* 0x2C */
-    f32 value30; /* 0x30: class-specific height */
-    f32 value34; /* 0x34 */
+    f32 bodyHeight; /* 0x30: class-specific height */
+    f32 inactiveHeight; /* 0x34 */
     u8 pad38[4];
     f32 value3C; /* 0x3C */
     u8 pad40[0xC];
     s32 flags4C; /* 0x4C */
-    f32 value50; /* 0x50 */
+    f32 typeOneValue; /* 0x50 */
     u8 pad54[0x98];
     f32 valueEC;
     f32 collisionExtent; /* +0xF0: 8024E464 returns this for kind 11 collision queries. */

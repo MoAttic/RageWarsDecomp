@@ -96,7 +96,7 @@ Behavior:
 ### Frontend_SelectPakActionLabel
 
 ```c
-s32 Frontend_SelectPakActionLabel(struct PakActionLabelView *field);
+s32 Frontend_SelectPakActionLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the action label for the current load stage.
@@ -631,7 +631,7 @@ Behavior:
 ### Timer_UpdateAlternatePromptLabel
 
 ```c
-s32 Timer_UpdateAlternatePromptLabel(struct PakActionLabelView *field);
+s32 Timer_UpdateAlternatePromptLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the prompt label that matches the alternate prompt state.
@@ -735,7 +735,7 @@ Returns: zero.
 ### Timer_UpdateAlternateActionLabel
 
 ```c
-s32 Timer_UpdateAlternateActionLabel(struct PakActionLabelView *field);
+s32 Timer_UpdateAlternateActionLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the action label that matches the alternate prompt state.
@@ -812,7 +812,7 @@ Parameters:
 ### Timer_UpdatePreviewKindLabel
 
 ```c
-s32 Timer_UpdatePreviewKindLabel(struct PakActionLabelView *field);
+s32 Timer_UpdatePreviewKindLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the kind label of the preview.
@@ -831,6 +831,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [menu_event_handlers](../../../Include/Menu/menu_event_handlers.md), [pak_load](../../../Include/Menu/pak_load.md), [pak_profile_prompt_views](../../../Include/Menu/pak_profile_prompt_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../Ai/cteamselect.md), [defs](../../Engine/defs.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_load](../../../Include/Menu/pak_load.md), [pak_profile_prompt_views](../../../Include/Menu/pak_profile_prompt_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../Ai/cteamselect.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

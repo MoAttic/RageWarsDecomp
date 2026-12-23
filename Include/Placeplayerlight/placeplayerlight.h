@@ -8,7 +8,7 @@
  */
 typedef struct DynLightPattern {
     u16 radius;
-    u16 unk2;
+    u16 reserved02;
     u8 color[4];
 } DynLightPattern;
 extern s32 g_hudCountInitialMoverScript[];

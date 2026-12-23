@@ -41,7 +41,7 @@ Returns: zero.
 ### Pak_UpdateProfileActionLabel
 
 ```c
-s32 Pak_UpdateProfileActionLabel(struct PakActionLabelView *field);
+s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the label of the profile action row.
@@ -286,7 +286,7 @@ Behavior:
 ### Pak_SelectPromptActionHeading
 
 ```c
-s32 Pak_SelectPromptActionHeading(struct PakActionLabelView *field);
+s32 Pak_SelectPromptActionHeading(struct MenuBuildEntry *field);
 ```
 
 Chooses the action heading of the active pak prompt.
@@ -304,7 +304,7 @@ Returns: zero.
 ### Pak_SelectPromptTextGroupOne
 
 ```c
-s32 Pak_SelectPromptTextGroupOne(struct PakActionLabelView *field);
+s32 Pak_SelectPromptTextGroupOne(struct MenuBuildEntry *field);
 ```
 
 Chooses the first prompt text line of the active pak prompt.
@@ -322,7 +322,7 @@ Returns: zero.
 ### Pak_SelectPromptTextGroupTwo
 
 ```c
-s32 Pak_SelectPromptTextGroupTwo(struct PakActionLabelView *field);
+s32 Pak_SelectPromptTextGroupTwo(struct MenuBuildEntry *field);
 ```
 
 Chooses the second prompt text line of the active pak prompt.
@@ -340,7 +340,7 @@ Returns: zero.
 ### Pak_SelectPromptTextGroupThree
 
 ```c
-s32 Pak_SelectPromptTextGroupThree(struct PakActionLabelView *field);
+s32 Pak_SelectPromptTextGroupThree(struct MenuBuildEntry *field);
 ```
 
 Chooses the third prompt text line of the active pak prompt.
@@ -358,7 +358,7 @@ Returns: zero.
 ### Pak_SelectPromptTextGroupFour
 
 ```c
-s32 Pak_SelectPromptTextGroupFour(struct PakActionLabelView *field);
+s32 Pak_SelectPromptTextGroupFour(struct MenuBuildEntry *field);
 ```
 
 Chooses the fourth prompt text line of the active pak prompt.
@@ -376,7 +376,7 @@ Returns: zero.
 ### Pak_SelectPromptTextGroupFive
 
 ```c
-s32 Pak_SelectPromptTextGroupFive(struct PakActionLabelView *field);
+s32 Pak_SelectPromptTextGroupFive(struct MenuBuildEntry *field);
 ```
 
 Chooses the fifth prompt text line of the active pak prompt.
@@ -394,7 +394,7 @@ Returns: zero.
 ### Pak_SelectModalPromptLabel
 
 ```c
-s32 Pak_SelectModalPromptLabel(struct PakActionLabelView *field);
+s32 Pak_SelectModalPromptLabel(struct MenuBuildEntry *field);
 ```
 
 Chooses the label of the modal pak prompt.
@@ -454,7 +454,7 @@ Behavior:
 ### Pak_SelectOperationHeading
 
 ```c
-s32 Pak_SelectOperationHeading(struct PakActionLabelView *field);
+s32 Pak_SelectOperationHeading(struct MenuBuildEntry *field);
 ```
 
 Chooses the heading of the operation prompt.
@@ -472,7 +472,7 @@ Returns: zero.
 ### Pak_SelectOperationDescription
 
 ```c
-s32 Pak_SelectOperationDescription(struct PakActionLabelView *field);
+s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field);
 ```
 
 Chooses the description of the operation prompt.
@@ -529,6 +529,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [menu_event_handlers](../../../Include/Menu/menu_event_handlers.md), [pak_load](../../../Include/Menu/pak_load.md), [defs](../../Engine/defs.md)
+- Uses: [pak_preview_selection](../../../Include/Common/pak_preview_selection.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_load](../../../Include/Menu/pak_load.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

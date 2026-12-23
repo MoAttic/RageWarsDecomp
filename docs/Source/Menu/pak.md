@@ -170,7 +170,7 @@ No docblock yet.
 ### Menu_InitializeMenu
 
 ```c
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 value18, s32 value1C, PakMenuInputStateView *input, s32 value24, MessageList *owner);
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, PakMenuInputStateView *input, s32 extraArgument, MessageList *owner);
 ```
 
 Builds a menu from its definition.

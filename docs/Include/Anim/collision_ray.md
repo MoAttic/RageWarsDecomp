@@ -140,30 +140,6 @@ Behavior:
 
 - Collision code reads the actor's height, flag pointer and data pointer through this layout.
 
-### struct PlatformRadiusMovementView
-
-```c
-struct PlatformRadiusMovementView
-```
-
-Radius and movement of a platform actor.
-
-Behavior:
-
-- Platform code reads the actor's radius and movement vector through this layout.
-
-### struct PlatformMovementView
-
-```c
-struct PlatformMovementView
-```
-
-Movement vector of a platform actor.
-
-Behavior:
-
-- Platform code reads the actor's movement vector through this layout.
-
 ### struct RayCornerBounds
 
 ```c

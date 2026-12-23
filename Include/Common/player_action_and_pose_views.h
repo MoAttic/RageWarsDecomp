@@ -157,32 +157,10 @@ struct Actor126 {
 };
 
 
-struct PlayerWeaponChargeEffectView;
-typedef struct PlayerWeaponChargeEffectView PlayerWeaponChargeEffectView;
 
 
 extern float g_playerActionBlendMinimumRise;
 
-struct PlayerWeaponChargeEffectView;
-/**
- * @behavior Overlays a player record to expose its weapon profile, charge request and enable flags, weapon type, charge blend values and effect byte.
- */
-struct PlayerWeaponChargeEffectView {
-    char pad0[0x5D8];
-    char * profile;
-    char pad5D8[0x5E4 - 0x5D8 - sizeof(char*)];
-    s32 chargeRequested;
-    char pad5E4[0x62E - 0x5E4 - sizeof(s32)];
-    s16 weaponType;
-    char pad62E[0x7E8 - 0x62E - sizeof(s16)];
-    s32 chargeEnabled;
-    char pad7E8[0x7EC - 0x7E8 - sizeof(s32)];
-    f32 chargeBlend;
-    char pad7EC[0x7F0 - 0x7EC - sizeof(f32)];
-    f32 chargeBlendTarget;
-    char pad7F0[0x878 - 0x7F0 - sizeof(f32)];
-    char effect;
-};
 
 
 

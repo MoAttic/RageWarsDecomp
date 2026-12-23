@@ -49,7 +49,7 @@ struct AudioParamsD844 {
     u8 kind;
     u8 pad9[3];
     struct AudioHeapD844 *context;
-    s32 value10, value14, value18;
+    s32 initOsc, updateOsc, stopOsc;
 };
 
 /**

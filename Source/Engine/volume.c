@@ -1350,7 +1350,7 @@ s32 Pak_ToggleOwnerMode(void *entry, struct Holder *holder) {
  * @param holder Holder of the owner.
  * @return Success value.
  */
-s32 Pak_UpdateOwnerModeText(struct PakActionLabelView *field, struct Holder *holder) {
+s32 Pak_UpdateOwnerModeText(struct MenuBuildEntry *field, struct Holder *holder) {
     if (holder->owner == 0) {
         return 0;
     }
@@ -1451,7 +1451,7 @@ s32 Pak_ToggleTextureVariationBypass(void) {
  * @param field Label field to update.
  * @return Success value.
  */
-s32 Pak_UpdateTextureVariationBypassText(struct PakActionLabelView *field) {
+s32 Pak_UpdateTextureVariationBypassText(struct MenuBuildEntry *field) {
     if (g_textureVariationBypassEnabled != 0) {
         field->text = g_textureVariationBypassEnabledLabels;
     } else {
@@ -1625,7 +1625,7 @@ s32 Pak_ToggleTextChoice(void) {
  * @param field Label field to update.
  * @return Success value.
  */
-s32 Pak_UpdateChoiceText(struct PakActionLabelView *field) {
+s32 Pak_UpdateChoiceText(struct MenuBuildEntry *field) {
     if (g_modelEditorApplyToAllRecords != 0) {
         field->text = g_modelEditorApplyToAllEnabledText;
     } else {
@@ -1833,7 +1833,7 @@ s32 Pak_SyncDirectionalBlue(struct Field *field) {
  * @param field Label field to update.
  * @return Success value.
  */
-s32 Pak_UpdateOwnerNotificationOptionText(struct PakActionLabelView *field) {
+s32 Pak_UpdateOwnerNotificationOptionText(struct MenuBuildEntry *field) {
     if (g_playerViewRenderingEnabled != 0) {
         field->text = g_ownerNotificationEnabledLabels;
     } else {
@@ -1866,7 +1866,7 @@ s32 Pak_AdjustMenuChoice(void *first, void *second) {
  * @param field Label field to update.
  * @return Success value.
  */
-s32 Pak_UpdateMenuChoiceText(struct PakActionLabelView *field) {
+s32 Pak_UpdateMenuChoiceText(struct MenuBuildEntry *field) {
     if (g_menuBinaryChoice != 0) {
         field->text = g_menuChoiceEnabledLabels;
     } else {

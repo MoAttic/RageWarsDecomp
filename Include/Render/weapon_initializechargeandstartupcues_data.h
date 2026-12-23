@@ -12,33 +12,12 @@ struct PlayerForceMarkerCounterView {
     u16 eventCounter;
 };
 /**
- * Player fields used by the tint blend.
- * @behavior Weapon startup reads the health and the reaction reserve through this layout.
- */
-struct PlayerTintBlendStateView {
-    unsigned char padding_0[1508];
-    s32 health;
-    unsigned char padding_5E8[3288];
-    f32 reactionReserve;
-};
-/**
  * Effect timers of a player.
  * @behavior Weapon startup reads the five effect timers through this layout.
  */
 struct PlayerEffectTimerSet {
     char pad[0x1248];
     Timer timers[5];
-};
-/**
- * Player fields of the alternate fire state.
- * @behavior Weapon startup reads the health and the alternate fire marker through this layout.
- */
-struct PlayerAlternateFireStateView {
-    unsigned char padding_0[1508];
-    s32 health;
-    unsigned char padding_5E8[3112];
-    s32 alternateFireMarker;
-    s32 alternateFireMarkerState;
 };
 /**
  * Player fields of the delayed damage.

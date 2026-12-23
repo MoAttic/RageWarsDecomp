@@ -51,7 +51,7 @@ s32 Pak_FormatPreviewFourDigitValue(LayeredText *field) {
  * @return zero.
  * @behavior Shows the alternate label once a profile is loaded, the preview label while defaults show, and the normal label otherwise.
  */
-s32 Pak_UpdateProfileActionLabel(struct PakActionLabelView *field) {
+s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
     if (g_pakProfileLoaded != 0) {
         field->text = g_pakAlternateActionLabel;
     } else if (g_pakUseDefaultPreviewLabels != 0) {
@@ -226,7 +226,7 @@ void Pak_SelectPromptKindFifteen(void) {
  * @return zero.
  * @behavior Sets the field to the heading text of the current prompt kind, and to the default heading for an unknown kind.
  */
-s32 Pak_SelectPromptActionHeading(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptActionHeading(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -252,7 +252,7 @@ s32 Pak_SelectPromptActionHeading(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the first line of the current prompt kind, and to the default line for an unknown kind.
  */
-s32 Pak_SelectPromptTextGroupOne(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptTextGroupOne(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -315,7 +315,7 @@ s32 Pak_SelectPromptTextGroupOne(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the second line of the current prompt kind, and to the default line for an unknown kind.
  */
-s32 Pak_SelectPromptTextGroupTwo(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptTextGroupTwo(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -378,7 +378,7 @@ s32 Pak_SelectPromptTextGroupTwo(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the third line of the current prompt kind, and to the default line for an unknown kind.
  */
-s32 Pak_SelectPromptTextGroupThree(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptTextGroupThree(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -441,7 +441,7 @@ s32 Pak_SelectPromptTextGroupThree(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the fourth line of the current prompt kind, and to the default line for an unknown kind.
  */
-s32 Pak_SelectPromptTextGroupFour(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptTextGroupFour(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -504,7 +504,7 @@ s32 Pak_SelectPromptTextGroupFour(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the fifth line of the current prompt kind, and to the default line for an unknown kind.
  */
-s32 Pak_SelectPromptTextGroupFive(struct PakActionLabelView *field) {
+s32 Pak_SelectPromptTextGroupFive(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     switch (state) {
@@ -567,7 +567,7 @@ s32 Pak_SelectPromptTextGroupFive(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Sets the field to the label that matches the current prompt kind, and to a fallback label for kind 8.
  */
-s32 Pak_SelectModalPromptLabel(struct PakActionLabelView *field) {
+s32 Pak_SelectModalPromptLabel(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
 
     /* Every prompt kind 0-15 is a case, so the ROM's 16-entry jump table selects the label. */
@@ -630,7 +630,7 @@ void Pak_DisableOperationHeading(void) {
  * @return zero.
  * @behavior Shows the alternate heading when it is selected and the normal heading otherwise.
  */
-s32 Pak_SelectOperationHeading(struct PakActionLabelView *field) {
+s32 Pak_SelectOperationHeading(struct MenuBuildEntry *field) {
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateOperationHeadingLabel;
     } else {
@@ -647,7 +647,7 @@ s32 Pak_SelectOperationHeading(struct PakActionLabelView *field) {
  * @return zero.
  * @behavior Shows the alternate description when it is selected and the normal description otherwise.
  */
-s32 Pak_SelectOperationDescription(struct PakActionLabelView *field) {
+s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
     if (g_pakAlternateNameSelected != 0) {
         field->text = g_pakAlternateOperationDescriptionLabel;
     } else {

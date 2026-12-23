@@ -179,9 +179,9 @@ void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD
     params.count1C = 192;
     params.kind = 20;
     params.context = &state->root->heap;
-    params.value10 = 0;
-    params.value14 = 0;
-    params.value18 = 0;
+    params.initOsc = 0;
+    params.updateOsc = 0;
+    params.stopOsc = 0;
     player = alHeapDBAlloc(0, 0, &state->root->heap, 1, 124);
     state->player = player;
     alCSPNew(player, &params);

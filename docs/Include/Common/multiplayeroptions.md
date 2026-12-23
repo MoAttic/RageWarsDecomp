@@ -8,18 +8,6 @@ Source: `Include/Common/multiplayeroptions.h`
 
 ## Data
 
-### struct PlayerBodyMotionView
-
-```c
-struct PlayerBodyMotionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view exposing its position, vertical speed and input flags.
-
 ### struct BodyPlayerUpdateStandingState
 
 ```c
@@ -55,18 +43,6 @@ No docblock yet.
 Behavior:
 
 - Player body view read while wading, exposing the position, surface pointer, stroke and flags.
-
-### struct PlayerRespawnBodyView
-
-```c
-struct PlayerRespawnBodyView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view used on respawn, exposing the three motion words at offset 0x1C.
 
 ### struct TargetLockAttackerView
 
@@ -236,18 +212,6 @@ Behavior:
 
 - Movement tuning with acceleration, speed limit, decay, strafe, boost and lift values, plus the boost sound id.
 
-### struct PlayerFlyModeView
-
-```c
-struct PlayerFlyModeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view used in fly mode, exposing the controller, action, forward and lateral input and speed, motion flags and previous position.
-
 ### struct TargetLockTargetView
 
 ```c
@@ -259,18 +223,6 @@ No docblock yet.
 Behavior:
 
 - Target view used for target locking, exposing the actor definition, render flags, health, lock state and view pointer.
-
-### struct PlayerFlyBodyView
-
-```c
-struct PlayerFlyBodyView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view used in fly mode, exposing the position, model, vertical speed and yaw.
 
 ### struct DraftAimPlayer
 

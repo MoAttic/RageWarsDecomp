@@ -902,10 +902,10 @@ void Gobjinst_DispatchAnimationIntervalEvents(char *obj, void *anim, f32 from, f
     s32 *resource;
     struct ActorAnimationEventTable *table;
 
-    if (!(((struct RootMotionActorView *) obj)->flags & 0x4000000) && anim != &((LevelActor *)obj)->animationTime) {
+    if (!(((LevelActor *) obj)->flags & 0x4000000) && anim != &((LevelActor *)obj)->animationTime) {
         return;
     }
-    switch (((struct RootMotionActorView *) obj)->type) {
+    switch (((LevelActor *) obj)->type) {
     case 1102:
     case 1105:
     case 1107:
@@ -930,23 +930,23 @@ void Gobjinst_DispatchAnimationIntervalEvents(char *obj, void *anim, f32 from, f
             } else {
                 if (checkMask && (g_effectCallbackFlags[events[i].effect].flags & 4)) {
                     if (resource == 0) {
-                        resource = Gobjinst_RequestAnimatedModelVariant(obj, ((struct RootMotionActorView *) obj)->team);
+                        resource = Gobjinst_RequestAnimatedModelVariant(obj, ((LevelActor *) obj)->team);
                         if (resource == 0) {
                             goto masked;
                         }
                         table = SetN64_GetPackSection(*resource, 5);
                     }
-                    fire = ((ModelBoneRecord *)&table->records[events[i].bone * table->entrySize])->eventMask & ((struct RootMotionActorView *) obj)->boneMask;
+                    fire = ((ModelBoneRecord *)&table->records[events[i].bone * table->entrySize])->eventMask & ((LevelActor *) obj)->mask;
                 }
                 masked:
                 if (fire == 0) {
                     continue;
                 }
-                if (((struct RootMotionActorView *) obj)->previousPoseMatrices != 0) {
-                    Graphu64_ConvertMatrixToFloat(matrix, ((struct RootMotionActorView *) obj)->previousPoseMatrices + (events[i].bone << 6));
+                if (((LevelActor *) obj)->alternateAnimationMatrices != 0) {
+                    Graphu64_ConvertMatrixToFloat(matrix, (char *)((LevelActor *) obj)->alternateAnimationMatrices + (events[i].bone << 6));
                     Graphu64_TransformPoint(matrix, &events[i].local, &pos);
                 } else {
-                    pos = ((struct RootMotionActorView *) obj)->position0;
+                    pos = ((LevelActor *) obj)->position0;
                 }
             }
             if (fire != 0) {
@@ -3863,7 +3863,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
         return actor->resource->valueF4;
     case 1:
     case 4:
-        return actor->resource->value30;
+        return actor->resource->bodyHeight;
     case 8:
         resource = actor->resource;
         if (resource->flags14 & 1) {
@@ -3871,7 +3871,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
         }
         return resource->value1C;
     case 7:
-        return actor->resource->value20;
+        return actor->resource->baseOffset;
     case 6:
         return 102.399994f;
     case 0:
@@ -3907,7 +3907,7 @@ f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
     case 0: case 5: case 8: case 10: case 12: case 13: case 14:
         return actor->resource->radius;
     case 1: case 4:
-        return actor->resource->value28;
+        return actor->resource->bodyRadius;
     case 2:
         resource = actor->resource;
         if (((CollisionShapeResource *)resource)->mode == 2) {

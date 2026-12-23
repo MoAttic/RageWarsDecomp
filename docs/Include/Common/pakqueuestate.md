@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the status byte and the message queue for controller pak operations.
 
-### struct ControllerRumbleView
-
-```c
-struct ControllerRumbleView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a controller profile and exposes its rumble flags, enabled byte, position, active state, rumble amount and timer.
-
 ## Functions
 
 None.

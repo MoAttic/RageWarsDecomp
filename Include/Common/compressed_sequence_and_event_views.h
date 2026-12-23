@@ -36,9 +36,9 @@ struct InitParams {
     u8 debugFlags;
     u8 pad0A[2];
     void *context;
-    Lane_ALOscInit value10;
-    Lane_ALOscUpdate value14;
-    Lane_ALOscStop value18;
+    Lane_ALOscInit initOsc;
+    Lane_ALOscUpdate updateOsc;
+    Lane_ALOscStop stopOsc;
 };
 
 extern double g_compressedTicksToSecondsTempoUnsignedBias;

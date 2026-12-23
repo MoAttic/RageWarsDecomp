@@ -481,7 +481,7 @@ s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHo
  * @return zero.
  * @behavior Sets the field to the left or right label that matches the player's control side.
  */
-s32 Items_SelectPlayerOptionControlSideText(struct PakActionLabelView *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
@@ -600,7 +600,7 @@ s32 Items_AdjustBloodColor(void *first, void *second) {
  * @return zero.
  * @behavior Sets the field to the off, red or green label of the current blood mode.
  */
-s32 Items_SelectBloodColorText(struct PakActionLabelView *field) {
+s32 Items_SelectBloodColorText(struct MenuBuildEntry *field) {
     switch (g_gameSettings.bloodMode) {
     case 0:
         field->text = g_bloodColorOffText;
@@ -886,7 +886,7 @@ field->text[g_gameSettings.language]
  * @return zero.
  * @behavior Sets the field to the quick or normal weapon select label that matches the player's setting.
  */
-s32 Items_SelectQuickWeaponSelectText(struct PakActionLabelView *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
