@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [achieve_match_setup](../Achieve/achieve_match_setup.md), [weapon_unlock_presets](../Common/weapon_unlock_presets.md)
+- Used By: [weapon_unlock_presets](../Common/weapon_unlock_presets.md)
 - Related Blobs: none

@@ -8,18 +8,6 @@ Source: `Include/Menu/pak_preview_views.h`
 
 ## Data
 
-### struct PakControllerRequestView
-
-```c
-struct PakControllerRequestView
-```
-
-Partial view of a pak controller request whose button flags view sits at offset 0x20.
-
-Behavior:
-
-- Lets pak code reach the controller button flags of a request.
-
 ### struct PakPreviewSelectionView
 
 ```c
@@ -31,18 +19,6 @@ Partial view of a pak preview selection whose target pointer sits at offset 0xC.
 Behavior:
 
 - Lets pak code reach the target that a disabled preview selection points at.
-
-### struct PakChannelResultView
-
-```c
-struct PakChannelResultView
-```
-
-Partial view of a pak channel result with its result code at offset 0x1C and its pak slot.
-
-Behavior:
-
-- Reports how a pak channel operation ended and which slot it ran on.
 
 ### struct PakPreview
 

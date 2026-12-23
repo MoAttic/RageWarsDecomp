@@ -32,18 +32,6 @@ Behavior:
 
 - Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
 
-### struct TeamMenuPlayerControllerView
-
-```c
-struct TeamMenuPlayerControllerView
-```
-
-Partial view of a player whose controller pointer sits at offset 0x698.
-
-Behavior:
-
-- Lets the team menu reach the controller axes of a player.
-
 ### struct Item
 
 ```c
@@ -103,18 +91,6 @@ One icon of the team wheel with its slot, position, icon and size.
 Behavior:
 
 - Places one team icon on the wheel.
-
-### struct TeamMenuPlayerLinksView
-
-```c
-struct TeamMenuPlayerLinksView
-```
-
-Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
-
-Behavior:
-
-- Lets the team menu reach a player's options and controller.
 
 ### struct MenuCteamselectDrawTeamWheel
 

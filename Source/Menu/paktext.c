@@ -10,6 +10,7 @@
 #include "Menu/menu_event_handlers.h"
 #endif
 #include "Menu/paktext_layouts.h"
+#include "Menu/built_menu.h"
 
 #if defined(VERSION_DE)
 /* Shows the eight-character name g_pakDisplayNameBytes in the field 0xC bytes into the text (right aligned, blank padded after trimming trailing blanks), or points the text at g_pakDefaultPreviewNameLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
@@ -19,7 +20,7 @@
  * @return zero.
  * @behavior Pads the eight character name with spaces on the left so that it ends at the right edge of the label.
  */
-s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
+s32 Menu_FormatRightAlignedName(struct MenuBuildEntry *labelWidget) {
     u8 *last;
     char *dst;
     char *fill;
@@ -28,10 +29,10 @@ s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
     s32 blank;
     n = 8;
     if (g_pakUseDefaultPreviewLabels != 0) {
-        labelWidget->text = (char **)g_pakDefaultPreviewNameLabel;
+        labelWidget->table = (char **)g_pakDefaultPreviewNameLabel;
     } else {
         last = g_pakDisplayNameLastByte;
-        labelWidget->text = (char **)g_pakPreviewNameLabelBuffer;
+        labelWidget->table = (char **)g_pakPreviewNameLabelBuffer;
         if (*last == 32) {
             last--;
             for (;;) {
@@ -44,7 +45,7 @@ s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
                 break;
             }
         }
-        dst = (char *)*labelWidget->text;
+        dst = (char *)*(char **)labelWidget->table;
         dst += 0xC;
         blank = 32;
         fill = dst + 7;
@@ -71,14 +72,14 @@ typedef struct { s8 value; } PakModeByte;
  * @return zero.
  * @behavior Shows the default type label when preview defaults are on and otherwise the label of the previewed note type.
  */
-s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget) {
+s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget) {
     char *src;
     char *dst;
     s32 i;
     if (g_pakUseDefaultPreviewLabels != 0) {
-        labelWidget->text = (char **)&g_pakDefaultPreviewTypeLabel;
+        labelWidget->table = (char **)&g_pakDefaultPreviewTypeLabel;
     } else {
-        labelWidget->text = (char **)g_pakPreviewTypeLabelBuffer;
+        labelWidget->table = (char **)g_pakPreviewTypeLabelBuffer;
         switch (((PakModeByte *)&g_pakPreviewNoteType)->value) {
         case 0:
         case 1:
@@ -107,7 +108,7 @@ s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget) {
             src = *(char **)g_pakNoteTypeTelsetLabelText;
             break;
         }
-        dst = (char *)*labelWidget->text;
+        dst = (char *)*(char **)labelWidget->table;
         dst += 6;
         for (i = 0; i < 14; i++) {
             *dst++ = *src++;

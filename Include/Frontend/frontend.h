@@ -13,7 +13,6 @@ struct Scroll;
 struct FrontendArchiveHandleView;
 struct FieldRow;
 struct GlyphBuffer;
-struct PreviewRotationView;
 struct MenuWidget;
 struct TextSpriteGlyphKey;
 struct StateFlags;
@@ -100,7 +99,7 @@ struct MenuWidget {
     s32 value;
     struct MenuWidget *next;
     s32 reservedWord;
-    union { void *text; s32 image; s32 word38; };
+    union { void *text; s32 image; s32 word38; struct Key *selectedKey; };
     char pad3C[0x8];
     void *cells;
     u8 cellWidth;

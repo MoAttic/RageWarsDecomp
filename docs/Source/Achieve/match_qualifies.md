@@ -15,7 +15,7 @@ None.
 ### Achieve_ApplyPlayerOptionOverrides
 
 ```c
-void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p);
+void Achieve_ApplyPlayerOptionOverrides(struct Player *p);
 ```
 
 Copies the player's enabled option flags and values into the loadout option list.
@@ -26,7 +26,7 @@ Behavior:
 
 Parameters:
 
-- `p`: Loadout selection view whose info and options are read and written.
+- `p`: Player whose settings record and weapon slots are read and written.
 
 ### Achieve_EnableLevelWeapons
 
@@ -62,6 +62,6 @@ Returns: 1 when the match qualifies, otherwise 0.
 
 ## Related
 
-- Uses: [achieve_match_setup](../../Include/Achieve/achieve_match_setup.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [gameplay_settings](../../Include/Common/gameplay_settings.md)
 - Used By: none
 - Related Blobs: none

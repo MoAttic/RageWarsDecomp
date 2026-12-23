@@ -15,7 +15,7 @@ None.
 ### Confirming_SelectToggleRowText
 
 ```c
-s32 Confirming_SelectToggleRowText(ToggleRowTextView *row);
+s32 Confirming_SelectToggleRowText(struct MenuBuildEntry *row);
 ```
 
 Selects a toggle row's enabled or disabled weapon text from the matching menu toggle.
@@ -33,7 +33,7 @@ Returns: Always 0.
 ### Confirming_SelectConfirmingController
 
 ```c
-void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner);
+void Confirming_SelectConfirmingController(struct MenuBuildEntry *menuOwner);
 ```
 
 Clears the eight confirmed flags and records the first controller whose A button is pressed.
@@ -87,6 +87,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [rg](../../Include/Common/rg.md), [player_settings_text](../../Include/Menu/player_settings_text.md)
+- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [rg](../../Include/Common/rg.md), [built_menu](../../Include/Menu/built_menu.md), [player_settings_text](../../Include/Menu/player_settings_text.md)
 - Used By: none
 - Related Blobs: none

@@ -69,7 +69,7 @@ Parameters:
 ### Model_GetPreviewPosition
 
 ```c
-struct Triple Model_GetPreviewPosition(struct ModelPreviewPositionView *object);
+struct Triple Model_GetPreviewPosition(struct StateFrontendInitModelPreviewTransform *object);
 ```
 
 Reads the preview position vector of a model object.
@@ -87,7 +87,7 @@ Returns: the position vector by value.
 ### Model_SetModelPreviewPosition
 
 ```c
-void Model_SetModelPreviewPosition(struct ModelPreviewPositionView *object, struct Triple vector);
+void Model_SetModelPreviewPosition(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector);
 ```
 
 Stores the preview position vector of a model object.

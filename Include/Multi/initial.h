@@ -45,14 +45,6 @@ struct ControllerPakDialogContext {
     s32 player;
     struct ControllerPortView *controller;
 };
-/**
- * Menu widget that holds a typed variable.
- * @behavior The debug variable menu reaches its variable through this layout.
- */
-struct TypedMenuVariableView {
-    char pad[0x14];
-    struct Variable *variable;
-};
 extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct ControllerPortOwnerView *dialog);
 extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);
 extern void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu);

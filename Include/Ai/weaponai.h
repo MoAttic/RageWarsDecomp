@@ -1,7 +1,6 @@
 #ifndef AI_WEAPONAI_H
 #define AI_WEAPONAI_H
 #include "types.h"
-#include "Common/measured_storage.h"
 #include "Common/weapon_marker_and_profile_views.h"
 #include "Weapons/weapon_switch_actions.h"
 

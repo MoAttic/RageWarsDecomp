@@ -7,7 +7,7 @@
 
 
 
-struct SmpButtonOwnerView;
+struct MenuWidget;
 struct MenuListWidget;
 /**
  * A list widget with its kind, item extent, owner, ten key entries, current index and count.
@@ -23,7 +23,7 @@ struct MenuListWidget {
     s32 words_1C[4];
     s32 fields_2C[5];
     s32 reservedWord1;
-    struct SmpButtonOwnerView *owner;
+    struct MenuWidget *owner;
     struct Key entries[10];
     s32 index;
     s32 count;

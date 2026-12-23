@@ -150,7 +150,7 @@ struct Player {
     };
     s32 actorState; /* +0x5D0 */
     s32 slot; /* 0x5D4 */
-    union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; }; /* 0x5D8 */
+    union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; struct PlayerOptions * options; struct Shared_PlayerSettingsRecord * settingsRecord; }; /* 0x5D8 */
     union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct TurretRiderTargetView * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
     s32 state; /* 0x5E0 */
     s32 health; /* 0x5E4 */
@@ -440,9 +440,11 @@ struct Mode;
 struct Model;
 struct Mount;
 struct Profile;
+struct PlayerOptions;
 struct Record;
 struct Rider;
 struct Settings;
+struct Shared_PlayerSettingsRecord;
 struct Shared_Body;
 struct Shared_Hud;
 struct Shared_Model;
@@ -482,7 +484,7 @@ struct ModelBlend {
     s16 modelIndex; /* +0x28: kind-3 actor definition selects a model */
     u8 pad2A[2];
     f32 blend; /* 0x2C: model-specific player interpolation target */
-    u8 pad30[4];
+    f32 speedFactor; /* 0x30: factor Player_UpdateMovementSpeedFactor multiplies into the player's camera scale */
     CVector3 effectOffset; /* 0x34 */
     u8 pad40[4];
     s32 collisionFlags; /* 0x44: model collision eligibility */
@@ -501,7 +503,7 @@ struct ModelBlend {
     s8 currentZ;
     u8 reservedBytes62[0x92];
     f32 height; /* 0xF4 */
-    s32 reservedF8;
+    f32 kind11InactiveHeight; /* 0xF8: InstHdr_GetInactiveActorHeight returns it for kind 11 */
     CVector3 initialScale; /* 0xFC: scale the owning actor takes when it starts */
 };
 

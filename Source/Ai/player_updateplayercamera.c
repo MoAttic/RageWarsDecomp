@@ -1565,7 +1565,7 @@ s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state) {
  * @param ground Ground contact with the speed factor and flags, may be null.
  * @behavior How fast a player may move depends on its state, character, ground and mode.
  */
-void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, PlayerGroundContactView *ground) {
+void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct ModelBlend *ground) {
     u8 *options;
 
     if ((u16)((Player *)actorView)->pose < 2) {
@@ -1606,7 +1606,7 @@ void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, PlayerGr
         ((Player *)actorView)->cameraScale *= ((Shared_Game *)options)->speedFactor;
     }
     if (!(((LevelActor *)(bodyActor))->motionState & 3) && ground != 0
-        && (InstHdr_GetActorMotionState(bodyActor) != 0 || (ground->flags & 0x800))) {
+        && (InstHdr_GetActorMotionState(bodyActor) != 0 || (ground->materialFlags & 0x800))) {
         ((Player *)actorView)->cameraScale *= ground->speedFactor;
     }
 }

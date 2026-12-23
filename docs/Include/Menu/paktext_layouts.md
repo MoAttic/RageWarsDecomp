@@ -8,30 +8,6 @@ Source: `Include/Menu/paktext_layouts.h`
 
 ## Data
 
-### struct RightAlignedNameLabelView
-
-```c
-struct RightAlignedNameLabelView
-```
-
-Partial view of a right aligned name label whose text list sits at offset 0x14.
-
-Behavior:
-
-- Gives the German pak screen the strings of a right aligned name label.
-
-### struct NoteTypeLabelView
-
-```c
-struct NoteTypeLabelView
-```
-
-Partial view of a note type label whose text list sits at offset 0x14.
-
-Behavior:
-
-- Gives the German pak screen the strings of a note type label.
-
 ### struct PakRangeTextEu
 
 ```c

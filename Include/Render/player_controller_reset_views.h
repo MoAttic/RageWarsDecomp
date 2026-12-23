@@ -15,21 +15,6 @@ struct RouteCursorState;
 
 struct CMatrix4;
 
-struct PlayerMarkerPrismView;
-/**
- * Player fields of the marker prism.
- * @behavior Controller reset reads the marker and writes the view and marker matrices through this layout.
- */
-struct PlayerMarkerPrismView {
-    char pad0[0x1214];
-    s32 marker;
-    char pad1218[0x147C - 0x1218];
-    s32 second;
-    char pad1480[0x1500 - 0x1480];
-    UnitMtx views[2];
-    UnitMtx markers[2];
-};
-
 extern float g_playerInitialAimScale;
 
 struct RouteCursorState;
@@ -59,9 +44,6 @@ typedef struct Cursor Cursor;
 struct RouteCursorState;
 #include "Common/route_cursor.h"
 #include "Particle/particle_updatesystem.h"
-
-struct PlayerMarkerPrismView;
-typedef struct PlayerMarkerPrismView PlayerMarkerPrismView;
 
 /**
  * Compact animation state of a player.

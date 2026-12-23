@@ -15,12 +15,10 @@ struct StateFrontendInitModelPreviewTransform;
  */
 typedef union SetupModelVector { CVector3 value; Triple words; } SetupModelVector;
 /**
- * @behavior One 192-byte model preview record of the setup screen, viewed as initial transform, rotation, rotation speed or raw bytes.
+ * @behavior One 192-byte model preview record of the setup screen, viewed as initial transform or raw bytes.
  */
 typedef union SetupScreenModel {
     StateFrontendInitModelPreviewTransform initial;
-    struct PreviewRotationView rotation;
-    struct ModelPreviewRotationSpeedView offset;
     u8 record[192];
 } SetupScreenModel;
 /**
@@ -64,6 +62,6 @@ extern struct SetupScreen *g_setupScreen;
 extern f32 g_setupRowPreviewScale, g_setupRowPreviewYOffset, g_setupRowPreviewY, g_setupPreviewDepth;
 extern f32 g_setupExtraPreviewScale, g_setupExtraPreviewX, g_setupExtraPreviewY;
 extern s32 Frontend_InitModelPreviewTransform(struct StateFrontendInitModelPreviewTransform *, s32, Triple, Triple);
-extern void Frontend_SetPreviewRotation(struct PreviewRotationView *, Triple);
-extern void Frontend_SetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *, Triple);
+extern void Frontend_SetPreviewRotation(struct StateFrontendInitModelPreviewTransform *, Triple);
+extern void Frontend_SetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *, Triple);
 #endif

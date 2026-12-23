@@ -99,28 +99,6 @@ struct Pair {
 
 
 
-struct EntryFrontendRefreshTrialCharacterPreview;
-/**
- * @behavior Per-trial status entry of the frontend whose kind byte decides which character preview the refresh shows.
- */
-struct EntryFrontendRefreshTrialCharacterPreview {
-    char pad[0x80];
-    s8 kind;
-    char tail[21];
-};
-
-struct EntryFrontendRefreshTrialCharacterPreview;
-struct GameSettingsModeStatusView;
-/**
- * @behavior Partial game settings view that exposes the mode byte and an array of eight trial status entries.
- */
-struct GameSettingsModeStatusView {
-    char pad0[0xD];
-    u8 mode;
-    char padE[0xD0 - 0xE];
-    struct EntryFrontendRefreshTrialCharacterPreview status[8];
-};
-
 
 struct ResourceSmpFlickerCreateFlickerWidget;
 

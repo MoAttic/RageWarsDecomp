@@ -113,7 +113,7 @@ Parameters:
 ### SmpFlicker_IsFlickerIdle
 
 ```c
-s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object);
+s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object);
 ```
 
 Tells whether a flicker has finished or is not pending.
@@ -131,7 +131,7 @@ Returns: 1 when idle, otherwise 0.
 ### SmpFlicker_StartFlicker
 
 ```c
-void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count);
+void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count);
 ```
 
 Initializes a flicker with the given entry count, starts it and shows its first entry.

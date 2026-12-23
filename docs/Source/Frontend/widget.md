@@ -368,7 +368,7 @@ Parameters:
 ### Widget_FindWidgetAtPoint
 
 ```c
-void Widget_FindWidgetAtPoint(WidgetPointHitView **hit, WidgetPointHitView *node, sm_dldc args, s32 px, s32 py);
+void Widget_FindWidgetAtPoint(Widget **hit, Widget *node, sm_dldc args, s32 px, s32 py);
 ```
 
 Hit-tests a widget tree at a point, searching later siblings, then children, then the node itself, and records the first accepted node.
@@ -478,7 +478,7 @@ Returns: 1 when one does, otherwise 0.
 ### Widget_SumNodeOffsets
 
 ```c
-void Widget_SumNodeOffsets(struct WidgetAncestorOffsetView *node, s32 *x, s32 *y);
+void Widget_SumNodeOffsets(struct Widget *node, s32 *x, s32 *y);
 ```
 
 Sums the x and y offsets along a linked list starting at a node.

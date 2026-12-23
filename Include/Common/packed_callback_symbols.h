@@ -274,7 +274,6 @@ extern char addrLow_Player_EmptySettingsConfirmHook_eu[];
 #include "Common/osthread_s.h"
 #include <Pr/abi.h>
 #include "Common/sharedplayer.h"
-#include "Common/measured_storage.h"
 extern char g_Player_FreeAlternatePlayerSettingsScreenPackedAddress[];
 extern char g_Player_FreePlayerSettingsScreenPackedAddress[];
 extern char g_Player_InitPlayerSettingsScreenPackedAddress[];

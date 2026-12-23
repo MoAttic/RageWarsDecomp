@@ -1048,7 +1048,7 @@ Behavior:
 ### Node_UpdateWidgetTextureRetention
 
 ```c
-void Node_UpdateWidgetTextureRetention(WidgetTextureRetentionView *widget, s32 load, s32 siblings);
+void Node_UpdateWidgetTextureRetention(Widget *widget, s32 load, s32 siblings);
 ```
 
 Loads or releases the textures a widget uses.

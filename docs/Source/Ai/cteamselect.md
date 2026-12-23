@@ -130,7 +130,7 @@ Parameters:
 ### TeamSelect_GetEightWayStickSlot
 
 ```c
-s32 TeamSelect_GetEightWayStickSlot(TeamMenuPlayerControllerView *player);
+s32 TeamSelect_GetEightWayStickSlot(Player *player);
 ```
 
 Returns which of eight directions the player's stick points in, or -1 inside the dead zone.

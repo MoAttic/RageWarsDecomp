@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](achieve_match_setup.md) | [Up](../../Home.md) | [Next](preset_and_weapon_unlock_views.md)
+[Prev](achieve_advanceresultmodelpreview.md) | [Up](../../Home.md) | [Next](preset_and_weapon_unlock_views.md)
 
 # match_getresulttext
 

@@ -13,16 +13,6 @@ struct Key {
 typedef struct Key Key;
 
 /**
- * Partial view of a button owner whose selected key pointer sits at offset 0x38.
- * @behavior Tells a button which key its owner has selected.
- */
-struct SmpButtonOwnerView {
-    char pad[0x38];
-    struct Key *selected;
-};
-
-
-/**
  * Partial view of a record whose word at offset 0x5C is read.
  * @behavior Lets Smp code read that one word of the record.
  */

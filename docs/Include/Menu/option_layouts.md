@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](option_and_text_layer_views.md) | [Up](../../Home.md) | [Next](option_text_type.md)
+[Prev](option_and_text_layer_views.md) | [Up](../../Home.md) | [Next](optioneditstate.md)
 
 # option_layouts
 

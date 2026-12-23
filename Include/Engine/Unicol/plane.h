@@ -4,7 +4,6 @@
 #include "Common/vector.h"
 #include "types.h"
 #include "Anim/collision_ray.h"
-#include "Common/measured_storage.h"
 
 struct Polygon;
 extern f32 CCollision_GetContactYaw(f32 *contactRecord);

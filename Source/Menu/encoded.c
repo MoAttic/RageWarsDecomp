@@ -127,7 +127,7 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
         g_multiplayerItemRenderState = -1;
         alpha = style->alpha * (style->fade * (128.0f));
         OnScreen_SetupFillMode();
-        OnScreen_DrawBevelBox(x, item->rotation.rotation.y, (f32)x + width, item->rotation.rotation.y + 2, 0, 0, 0xFF, 0xFF, 0xFF,
+        OnScreen_DrawBevelBox(x, item->initial.rotation.y, (f32)x + width, item->initial.rotation.y + 2, 0, 0, 0xFF, 0xFF, 0xFF,
                       (u8)(bits = !((2147483648.0f) <= alpha) ? (s32)alpha : (bits = (s32)(alpha - (2147483648.0f))) | 0x80000000U));
     }
     Menu_DrawLocalizedMenuItemText(menu, item, third, style);

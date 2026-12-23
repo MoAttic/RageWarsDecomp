@@ -414,8 +414,8 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
         z = g_setupPreviewDepth;
         position.value.z = z;
         Frontend_InitModelPreviewTransform(&g_setupScreen->models[i].initial, id, scale.words, position.words);
-        Frontend_SetPreviewRotation(&g_setupScreen->models[i].rotation, rotation.words);
-        Frontend_SetPreviewRotationSpeed(&g_setupScreen->models[i].offset, offset.words);
+        Frontend_SetPreviewRotation(&g_setupScreen->models[i].initial, rotation.words);
+        Frontend_SetPreviewRotationSpeed(&g_setupScreen->models[i].initial, offset.words);
     }
     scale.value.x = g_setupExtraPreviewScale;
     scale.value.y = g_setupExtraPreviewScale;
@@ -424,8 +424,8 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     position.value.x = g_setupExtraPreviewX;
     position.value.y = g_setupExtraPreviewY;
     Frontend_InitModelPreviewTransform(&g_setupScreen->models[4].initial, 3750, scale.words, position.words);
-    Frontend_SetPreviewRotation(&g_setupScreen->models[4].rotation, rotation.words);
-    Frontend_SetPreviewRotationSpeed(&g_setupScreen->models[4].offset, offset.words);
+    Frontend_SetPreviewRotation(&g_setupScreen->models[4].initial, rotation.words);
+    Frontend_SetPreviewRotationSpeed(&g_setupScreen->models[4].initial, offset.words);
     SoundElement_PlayFlatSound(3704);
     Menu_InitializeOptionsScene();
     return 0;

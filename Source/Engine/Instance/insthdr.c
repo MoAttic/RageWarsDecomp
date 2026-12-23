@@ -734,7 +734,7 @@ f32 InstHdr_GetInactiveActorHeight(Actor_u1 *actor) {
 
     switch (kind) {
     case 11:
-        return resource->valueF8;
+        return resource->kind11InactiveHeight;
     case 4:
     case 1:
         return resource->inactiveHeight;

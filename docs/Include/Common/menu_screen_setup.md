@@ -30,7 +30,7 @@ No docblock yet.
 
 Behavior:
 
-- One 192-byte model preview record of the setup screen, viewed as initial transform, rotation, rotation speed or raw bytes.
+- One 192-byte model preview record of the setup screen, viewed as initial transform or raw bytes.
 
 ### struct SetupScreen
 

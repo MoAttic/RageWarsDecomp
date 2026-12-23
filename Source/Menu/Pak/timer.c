@@ -1,4 +1,5 @@
 #include "Ai/cteamselect.h"
+#include "Menu/built_menu.h"
 #include "Menu/Pak/Snapshot/snapshot_checkeuropeansaveavailability_symbols.h"
 #include "Menu/pak_profile_prompt_views.h"
 #include "Menu/Pak/menu_createmenufromtemplate.h"
@@ -498,8 +499,8 @@ s32 Timer_CheckChangedMenuChannel(struct Shared_PakMenu *record) {
  * @return nonzero once a request is latched.
  * @behavior Latches on the first press of the start button and stays latched until it is cleared.
  */
-s32 Timer_LatchControllerRequest(struct PakControllerRequestView *record) {
-    if ((record->inner->buttons & 0x1000) && g_pakStartButtonLatched == 0) {
+s32 Timer_LatchControllerRequest(struct MenuBuildEntry *record) {
+    if ((((struct ControllerProfile *)record->extra)->buttons & 0x1000) && g_pakStartButtonLatched == 0) {
         g_pakRequestLatched = 1;
         g_pakStartButtonLatched = 1;
     }
@@ -540,7 +541,7 @@ s32 Timer_UpdateManagerStatus(void *menu) {
  * @return the status of the channel.
  * @behavior Uses the scanned port when a scan picked one and the menu's port otherwise.
  */
-s32 Timer_GetChannelAndResult(struct PakChannelResultView *record, s32 *out) {
+s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out) {
     s32 value;
     s32 result;
 
@@ -548,8 +549,8 @@ s32 Timer_GetChannelAndResult(struct PakChannelResultView *record, s32 *out) {
         value = g_introSelectedItem;
         result = 0;
     } else {
-        value = record->inner->controllerPort;
-        result = record->result;
+        value = ((struct PakMenuSlot *)record->extra)->controllerPort;
+        result = record->selection;
     }
     *out = value;
     return result;

@@ -287,11 +287,11 @@ void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source) {
  * @return 1 when idle, otherwise 0.
  * @behavior Answers whether the flicker is at rest, meaning it is finished or never started.
  */
-s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object) {
-    if (object->pending == 0) {
+s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object) {
+    if (object->armed == 0) {
         return 1;
     }
-    return object->busy == 0;
+    return object->flickering == 0;
 }
 
 /**
@@ -300,10 +300,10 @@ s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object) {
  * @param count number of entries.
  * @behavior Begins a flicker of the given length and shows its first brightness at once.
  */
-void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count) {
+void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count) {
     SmpFlicker_InitFlicker(object, count);
-    object->busy = 1;
-    object->target->value = object->entries[object->index];
+    object->flickering = 1;
+    object->target->value = object->entryValues[object->entryIndex];
 }
 
 /**

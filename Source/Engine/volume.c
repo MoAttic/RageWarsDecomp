@@ -1,4 +1,5 @@
 #include "Ai/cteamselect.h"
+#include "Menu/built_menu.h"
 #include "Engine/defs.h"
 #include "Audio/sprintf.H"
 #include "Render/rangenode.h"
@@ -1193,10 +1194,10 @@ s32 Pak_SelectMusicPreview(s32 unusedEvent, Shared_PakMenu *pThis) {
  * @param menu Menu owner with the buttons.
  * @return Success value.
  */
-s32 Pak_SelectMusicPreview(s32 entry, struct PakControllerRequestView *menu) {
+s32 Pak_SelectMusicPreview(s32 entry, struct MenuBuildEntry *menu) {
     s32 musicSelection;
     musicSelection = g_menuMusicPreviewSelection;
-    if (menu->inner->buttons & 0x20202) {
+    if (((struct ControllerProfile *)menu->extra)->buttons & 0x20202) {
         musicSelection -= 1;
         if (musicSelection < 0) {
             musicSelection = 22;
@@ -1204,7 +1205,7 @@ s32 Pak_SelectMusicPreview(s32 entry, struct PakControllerRequestView *menu) {
             musicSelection = 11;
         }
     }
-    if (menu->inner->buttons & 0x4D101) {
+    if (((struct ControllerProfile *)menu->extra)->buttons & 0x4D101) {
         musicSelection += 1;
         if (musicSelection >= 23) {
             musicSelection = 0;

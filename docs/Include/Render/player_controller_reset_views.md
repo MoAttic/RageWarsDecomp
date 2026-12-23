@@ -8,18 +8,6 @@ Source: `Include/Render/player_controller_reset_views.h`
 
 ## Data
 
-### struct PlayerMarkerPrismView
-
-```c
-struct PlayerMarkerPrismView
-```
-
-Player fields of the marker prism.
-
-Behavior:
-
-- Controller reset reads the marker and writes the view and marker matrices through this layout.
-
 ### struct Cursor
 
 ```c

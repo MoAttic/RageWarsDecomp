@@ -20,18 +20,6 @@ Behavior:
 
 - Holds the text of a button key that the button owner shows as selected.
 
-### struct SmpButtonOwnerView
-
-```c
-struct SmpButtonOwnerView
-```
-
-Partial view of a button owner whose selected key pointer sits at offset 0x38.
-
-Behavior:
-
-- Tells a button which key its owner has selected.
-
 ### struct Access_s32_5C
 
 ```c

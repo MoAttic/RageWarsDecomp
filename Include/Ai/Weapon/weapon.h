@@ -31,6 +31,7 @@ struct WeaponInfo {
     f32 scopeBounds[4]; /* 0x44 */
     struct AiBehaviourTable *animation; /* 0x54 */
     s32 animationCount;
+    void (*callback)(void *, void *); /* 0x5C: Weaponai_UpdateCallbacksAndTimers calls it for the selected weapon */
 };
 typedef struct WeaponInfo WeaponInfo;
 

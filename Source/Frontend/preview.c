@@ -340,12 +340,12 @@ s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 coun
 s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *preview, s32 modelId, Triple first, Triple second) {
     preview->second = second;
     preview->first = first;
-    preview->rotationXBits = 0;
-    preview->rotationYBits = 0;
-    preview->rotationZBits = 0;
-    preview->rotationSpeedXBits = 0;
-    preview->rotationSpeedYBits = 0;
-    preview->rotationSpeedZBits = 0;
+    preview->rotation.x = 0;
+    preview->rotation.y = 0;
+    preview->rotation.z = 0;
+    preview->rotationSpeed.x = 0;
+    preview->rotationSpeed.y = 0;
+    preview->rotationSpeed.z = 0;
     Model_SetPreviewModel(preview, modelId);
     Model_SetPreviewRenderFlags(preview, 0);
     return preview->modelId;
@@ -357,7 +357,7 @@ s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *p
  * @param vector rotation vector.
  * @behavior Sets the rotation the preview object is posed at.
  */
-void Frontend_SetPreviewRotation(struct PreviewRotationView *object, struct Triple vector) {
+void Frontend_SetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
     object->rotation = vector;
 }
 
@@ -367,7 +367,7 @@ void Frontend_SetPreviewRotation(struct PreviewRotationView *object, struct Trip
  * @return the rotation vector by value.
  * @behavior Returns the rotation the preview object is posed at.
  */
-struct Triple Frontend_GetPreviewRotation(struct PreviewRotationView *object) {
+struct Triple Frontend_GetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object) {
     return object->rotation;
 }
 
@@ -377,8 +377,8 @@ struct Triple Frontend_GetPreviewRotation(struct PreviewRotationView *object) {
  * @param vector rotation speed vector.
  * @behavior Sets how fast the preview object turns on each axis.
  */
-void Frontend_SetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object, struct Triple vector) {
-    object->vector = vector;
+void Frontend_SetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
+    object->rotationSpeed = vector;
 }
 
 /**
@@ -387,8 +387,8 @@ void Frontend_SetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *obje
  * @return the rotation speed vector by value.
  * @behavior Returns how fast the preview object turns on each axis.
  */
-struct Triple Frontend_GetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object) {
-    return object->vector;
+struct Triple Frontend_GetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object) {
+    return object->rotationSpeed;
 }
 
 #if defined(VERSION_US_REV1)

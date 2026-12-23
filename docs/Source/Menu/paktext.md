@@ -21,7 +21,7 @@ No docblock yet.
 ### Menu_FormatRightAlignedName
 
 ```c
-s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget);
+s32 Menu_FormatRightAlignedName(struct MenuBuildEntry *labelWidget);
 ```
 
 Writes the previewed note name into a label, right aligned.
@@ -39,7 +39,7 @@ Returns: zero.
 ### Menu_FormatNoteTypeLabel
 
 ```c
-s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget);
+s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget);
 ```
 
 Writes the note type of the preview into a label.
@@ -112,6 +112,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [paktext_layouts](../../Include/Menu/paktext_layouts.md)
+- Uses: [built_menu](../../Include/Menu/built_menu.md), [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [paktext_layouts](../../Include/Menu/paktext_layouts.md)
 - Used By: none
 - Related Blobs: none

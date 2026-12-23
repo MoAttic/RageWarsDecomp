@@ -2124,9 +2124,9 @@ s32 SetN64_CheckTimedSessionTransition(GameSession *session, f32 duration, s32 e
 
 
 void SetN64_ResetPlayerItems(s32 sessionAddress, s32 selectionKey) {
-    SessionPlayerItemResetView *object = (void *)sessionAddress;
-    Pools_ResetActorPools(&object->actorPools, 1);
-    Player_InitializePlayerPool(&object->playerPool, (void *)1, 0);
+    GameSession *object = (void *)sessionAddress;
+    Pools_ResetActorPools(object->players, 1);
+    Player_InitializePlayerPool(object->menu, (void *)1, 0);
     Scene_SetSelection(&g_world, ~Track_RequestTrackByKey(selectionKey), 0);
     Scene_LoadPreviewBufferA(&g_world);
     Scene_LoadPreviewBufferB(&g_world);

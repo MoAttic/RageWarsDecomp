@@ -20,18 +20,6 @@ Behavior:
 
 - Screen rectangle in pixels with left, right, top and bottom edges, used for clip, widget and text batch bounds.
 
-### struct WidgetPointHitView
-
-```c
-struct WidgetPointHitView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a widget used for point hit tests with next and child links, id, selector and bounding rectangle.
-
 ### struct WidgetTreeNode
 
 ```c
@@ -103,18 +91,6 @@ No docblock yet.
 Behavior:
 
 - Tree node with parent, next and child links and an id.
-
-### struct WidgetAncestorOffsetView
-
-```c
-struct WidgetAncestorOffsetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a widget with a link to the next ancestor and its x and y offsets at offset 0x14.
 
 ### struct t_dldc
 

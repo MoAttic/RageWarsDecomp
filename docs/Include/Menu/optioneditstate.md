@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](option_text_type.md) | [Up](../../Home.md) | [Next](options_types.md)
+[Prev](option_layouts.md) | [Up](../../Home.md) | [Next](options_types.md)
 
 # optioneditstate
 

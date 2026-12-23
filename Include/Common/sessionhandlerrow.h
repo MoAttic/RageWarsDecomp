@@ -16,15 +16,6 @@ struct FrameCallback;
 typedef struct CMenu_t TimingQueue;
 struct TimingWorld;
 struct Panel;
-struct SessionPlayerItemResetView;
-typedef struct SessionPlayerItemResetView SessionPlayerItemResetView;
-
-
-
-
-
-
-struct SessionPlayerItemResetView;
 
 
 extern int g_bootstrapThreadPriority;

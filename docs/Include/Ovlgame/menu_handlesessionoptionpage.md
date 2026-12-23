@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu_controller_selection_view.md) | [Up](../../Home.md) | [Next](ovlgame_initializedynamiclightpool.md)
+[Prev](confirming_controller.md) | [Up](../../Home.md) | [Next](ovlgame_initializedynamiclightpool.md)
 
 # menu_handlesessionoptionpage
 

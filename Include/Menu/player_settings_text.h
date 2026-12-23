@@ -18,14 +18,14 @@ typedef struct PlayerOptions {
     u8 flag82;
 } PlayerOptions;
 extern struct PlayerOptions g_playerPartnerNameFallback;
-struct PlayerSettingsOwnerView;
+struct Player;
 /**
  * Partial view of a settings text holder whose owner pointer sits at offset 0x1C.
  * @behavior Lets the settings text code reach the owner whose option record it prints.
  */
 typedef struct PlayerSettingsTextHolder {
     char pad[0x1C];
-    struct PlayerSettingsOwnerView *owner;
+    struct Player *owner;
 } PlayerSettingsTextHolder;
 struct SceneMaskLabelItem;
 /**

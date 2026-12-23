@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](achieve.md) | [Up](../../Home.md) | [Next](achieve_match_setup.md)
+[Prev](achieve.md) | [Up](../../Home.md) | [Next](match_getresulttext.md)
 
 # achieve_advanceresultmodelpreview
 

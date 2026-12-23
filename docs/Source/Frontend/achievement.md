@@ -33,6 +33,6 @@ Parameters:
 
 ## Related
 
-- Uses: [achieve_match_setup](../../Include/Achieve/achieve_match_setup.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

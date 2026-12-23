@@ -49,27 +49,8 @@ typedef struct PresetTable PresetTable;
 struct WeaponUnlockProfileView;
 typedef struct WeaponUnlockProfileView WeaponUnlockProfileView;
 
-struct PlayerLoadoutInfo;
-/**
- * @behavior Partial view of a player loadout with 22 enabled flags, 22 weapon values, a present flag and a locked flag.
- */
-struct PlayerLoadoutInfo {
-    char pad[0x4C];
-    unsigned char enabled[22];
-    unsigned char values[22];
-    unsigned char present;
-    char pad79[0x18];
-    unsigned char locked;
-};
-typedef struct PlayerLoadoutInfo PlayerLoadoutInfo;
-struct PlayerLoadoutInfo;
-struct PlayerLoadoutSelectionView;
-
 struct WeaponUnlockPlayerView;
 typedef struct WeaponUnlockPlayerView WeaponUnlockPlayerView;
-
-struct PlayerLoadoutSelectionView;
-typedef struct PlayerLoadoutSelectionView PlayerLoadoutSelectionView;
 
 
 #include "Weapons/player_inventory.h"

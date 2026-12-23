@@ -28,7 +28,6 @@ struct PakPreview;
 typedef struct PakPreview PakPreview;
 
 
-struct PakChannelResultView;
 struct PakMenuSlot;
 
 struct PakPreview;
@@ -41,8 +40,6 @@ struct PakSelectedPromptView;
 struct PlayerSavedProfileOwner;
 
 struct Shared_PakMenu;
-
-struct PakChannelResultView;
 
 struct Shared_PakMenu;
 

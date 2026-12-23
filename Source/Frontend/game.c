@@ -402,7 +402,7 @@ s32 Frontend_DestroyCompactOptionsPage(void) {
  * @behavior Hands control to the menu the first time the compact options page runs. Later calls change nothing.
  */
 s32 Frontend_ActivateCompactOptionsPage(void) {
-    struct CompactOptionsPageView *state = g_gameOptionsScreenState;
+    struct CompactOptionsCommitContext *state = g_gameOptionsScreenState;
 
     if (state->flagWord == 0) {
         state->flagWord = 1;

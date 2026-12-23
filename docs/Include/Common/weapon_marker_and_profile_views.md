@@ -20,18 +20,6 @@ Behavior:
 
 - Partial view of an actor context exposing a state flag byte and the owner pointer at offset 0x1D8.
 
-### struct WeaponMarkerCallbackView
-
-```c
-struct WeaponMarkerCallbackView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a weapon marker exposing its two argument callback pointer at offset 0x5C.
-
 ### struct ObjectWeaponsNextAvailableWeapon
 
 ```c

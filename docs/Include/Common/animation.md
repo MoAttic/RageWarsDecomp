@@ -32,18 +32,6 @@ Behavior:
 
 - Menu widget that fades its colours. Holds kinds, flags, progress values, four colours with copies, frame and item links, scale, phase and step values.
 
-### struct FlickerStartView
-
-```c
-struct FlickerStartView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a flicker widget used when starting a flicker. Exposes the busy flag, the entry list, the entry index and the target widget.
-
 ### struct Animation
 
 ```c
@@ -55,18 +43,6 @@ No docblock yet.
 Behavior:
 
 - Menu animation record. Holds kinds, flags, the widget, the frame array pointer and the frame count.
-
-### struct FlickerActivityView
-
-```c
-struct FlickerActivityView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a flicker widget used to test activity. Exposes the busy flag at offset 0x44 and the pending flag at offset 0x84.
 
 ### struct FlickerRestoreView
 

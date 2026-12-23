@@ -44,18 +44,6 @@ Behavior:
 
 - Player body view read while floating, exposing the position, stroke and flags.
 
-### struct PlayerGroundContactView
-
-```c
-struct PlayerGroundContactView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Ground contact view of a player, exposing the surface speed factor at offset 0x30 and the contact flags.
-
 ### struct Tuning
 
 ```c

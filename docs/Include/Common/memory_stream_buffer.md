@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](measured_storage.md) | [Up](../../Home.md) | [Next](menu_match_globals.md)
+[Prev](material_tree.md) | [Up](../../Home.md) | [Next](menu_match_globals.md)
 
 # memory_stream_buffer
 

@@ -1,19 +1,21 @@
 #include "Achieve/achieve_match_setup.h"
+#include "Common/aiprofile.h"
+#include "Common/gameplay_settings.h"
 
 
 /**
  * Copies the player's enabled option flags and values into the loadout option list.
- * @param p Loadout selection view whose info and options are read and written.
+ * @param p Player whose settings record and weapon slots are read and written.
  * @behavior The loadout takes the options a present, unlocked player has enabled.
  */
-void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p) {
+void Achieve_ApplyPlayerOptionOverrides(struct Player *p) {
     int i;
 
-    if (p->info->locked != 1 && p->info->present != 0) {
+    if (p->settingsRecord->locked != 1 && p->settingsRecord->enabled != 0) {
         for (i = 0; i < 22; i++) {
-            if (p->info->enabled[i] == 1) {
-                p->options[i].flag = p->info->enabled[i];
-                p->options[i].value = p->info->values[i];
+            if (p->settingsRecord->weapons[i] == 1) {
+                p->actions[i][0] = p->settingsRecord->weapons[i];
+                p->actions[i][1] = p->settingsRecord->loadoutLevels[i];
             }
         }
     }

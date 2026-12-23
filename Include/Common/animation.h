@@ -55,20 +55,6 @@ struct MenuFadeWidget {
 struct Animation;
 typedef struct Animation Animation;
 
-struct FlickerStartView;
-struct ResourceSmpFlickerCreateFlickerWidget;
-/**
- * @behavior View of a flicker widget used when starting a flicker. Exposes the busy flag, the entry list, the entry index and the target widget.
- */
-struct FlickerStartView {
-    char pad0[0x44];
-    s32 busy;
-    char pad48[0x4C - 0x48];
-    s32 entries[(0x74 - 0x4C) / 4];
-    s32 index;
-    struct ResourceSmpFlickerCreateFlickerWidget *target;
-};
-
 extern float g_fadeWidgetInitialScale;
 
 struct FrameSequence;
@@ -98,25 +84,13 @@ struct Animation {
     char pad60[4];
 };
 
-struct FlickerActivityView;
-/**
- * @behavior View of a flicker widget used to test activity. Exposes the busy flag at offset 0x44 and the pending flag at offset 0x84.
- */
-struct FlickerActivityView {
-    char pad0[0x44];
-    s32 busy;
-    char pad48[0x84 - 0x48];
-    s32 pending;
-};
-
 struct FrameSequence;
 
 struct MenuFadeWidget;
 typedef struct MenuFadeWidget MenuFadeWidget;
 
 
-struct FlickerActivityView;
-extern s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object);
+extern s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object);
 
 
 struct Triple;

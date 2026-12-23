@@ -18,7 +18,6 @@
   - Achieve
     - [achieve](Include/Achieve/achieve.md)
     - [achieve_advanceresultmodelpreview](Include/Achieve/achieve_advanceresultmodelpreview.md)
-    - [achieve_match_setup](Include/Achieve/achieve_match_setup.md)
     - [match_getresulttext](Include/Achieve/match_getresulttext.md)
     - [preset_and_weapon_unlock_views](Include/Achieve/preset_and_weapon_unlock_views.md)
     - [weapon_unlock_records](Include/Achieve/weapon_unlock_records.md)
@@ -145,7 +144,6 @@
     - [manager](Include/Common/manager.md)
     - [match_settings](Include/Common/match_settings.md)
     - [material_tree](Include/Common/material_tree.md)
-    - [measured_storage](Include/Common/measured_storage.md)
     - [memory_stream_buffer](Include/Common/memory_stream_buffer.md)
     - [menu_match_globals](Include/Common/menu_match_globals.md)
     - [menu_model_preview](Include/Common/menu_model_preview.md)
@@ -342,7 +340,6 @@
     - [menu_item_views](Include/Menu/menu_item_views.md)
     - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md)
     - [option_layouts](Include/Menu/option_layouts.md)
-    - [option_text_type](Include/Menu/option_text_type.md)
     - [optioneditstate](Include/Menu/optioneditstate.md)
     - [options_types](Include/Menu/options_types.md)
     - [pak_action_prompt](Include/Menu/pak_action_prompt.md)
@@ -384,7 +381,6 @@
     - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md)
   - Ovlgame
     - [confirming_controller](Include/Ovlgame/confirming_controller.md)
-    - [menu_controller_selection_view](Include/Ovlgame/menu_controller_selection_view.md)
     - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md)
     - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md)
     - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md)

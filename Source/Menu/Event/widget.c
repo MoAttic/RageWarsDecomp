@@ -26,7 +26,7 @@ s32 Event_IgnoreWidgetValueUs(s32 unusedValue) {
  * @behavior Draws nothing when the widget bounds are off screen, and restores the previous clip rectangle after the children are drawn.
  */
 void Event_DrawClippedWidgetChildren(void *widget, sm_dldc args) {
-    NumericWidgetChildView *record = widget;
+    Widget *record = widget;
     QuadN64EngDrawNumericWidgetChildren first;
     QuadN64EngDrawNumericWidgetChildren basis;
     QuadN64EngDrawNumericWidgetChildren value;
@@ -43,7 +43,7 @@ void Event_DrawClippedWidgetChildren(void *widget, sm_dldc args) {
                           transformed.y, transformed.w);
             changed = 1;
         }
-        Widget_DrawVisibleSiblings(record->firstChild, args);
+        Widget_DrawVisibleSiblings(record->child, args);
         if (changed != 0) {
             N64Eng_SetClipBounds(value.x, value.z, value.y, value.w);
         }

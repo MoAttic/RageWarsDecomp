@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](match_settings.md) | [Up](../../Home.md) | [Next](measured_storage.md)
+[Prev](match_settings.md) | [Up](../../Home.md) | [Next](memory_stream_buffer.md)
 
 # material_tree
 

@@ -66,23 +66,10 @@ typedef struct TeamMenuSlot TeamMenuSlot;
 struct Entry;
 typedef struct Entry Entry;
 
-struct TeamMenuPlayerControllerView;
-typedef struct TeamMenuPlayerControllerView TeamMenuPlayerControllerView;
-
 struct MenuCteamselectDrawTeamWheel;
 typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
 
 struct StickInput;
-struct TeamMenuPlayerControllerView;
-/**
- * Partial view of a player whose controller pointer sits at offset 0x698.
- * @behavior Lets the team menu reach the controller axes of a player.
- */
-struct TeamMenuPlayerControllerView {
-    char pad0[0x698];
-    struct StickInput *controller;
-};
-
 
 struct TeamMenuIcon;
 typedef struct TeamMenuIcon TeamMenuIcon;
@@ -140,9 +127,6 @@ struct TeamMenu;
 struct TeamMenu;
 
 
-struct TeamMenuPlayerLinksView;
-typedef struct TeamMenuPlayerLinksView TeamMenuPlayerLinksView;
-
 struct Entry;
 /**
  * Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
@@ -167,18 +151,6 @@ struct TeamMenuIcon {
     s32 icon;
     f32 width;
     f32 height;
-};
-
-struct TeamMenuPlayerLinksView;
-/**
- * Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
- * @behavior Lets the team menu reach a player's options and controller.
- */
-struct TeamMenuPlayerLinksView {
-    unsigned char padding_0[1496];
-    void *options;
-    unsigned char padding_5DC[188];
-    void *controller;
 };
 
 extern float g_barrelEffectSoundMaximumPitch;

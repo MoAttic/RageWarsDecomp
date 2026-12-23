@@ -153,11 +153,11 @@ void TeamSelect_DrawWeaponWheel(CBarrel *menu, s32 unusedView, s32 viewPlayer) {
  * @return The direction slot from 0 to 7, or -1.
  * @behavior The caller learns which of eight directions the stick points to, or that it rests in the dead zone.
  */
-s32 TeamSelect_GetEightWayStickSlot(TeamMenuPlayerControllerView *player) {
+s32 TeamSelect_GetEightWayStickSlot(Player *player) {
     StickInput *controller;
     s8 x;
     s8 y;
-    controller = player->controller;
+    controller = (StickInput *)player->controller698;
     x = controller->x;
     y = controller->y;
     if (x * x + y * y < 3600) {
@@ -871,8 +871,8 @@ void Cteamselect_InitTeamChoices(Shared_MenuItemList *list, s32 heldButtons, voi
  * @behavior The player's team is confirmed when the confirm button is held, and the menu choice clears.
  */
 s32 Cteamselect_TryConfirmTeamChoice(void *menu, void *player) {
-    if (((((ControllerProfile *) (((struct TeamMenuPlayerLinksView *) player)->controller))->buttons) & 0x8000)
-            && ((((struct Record *) (((struct TeamMenuPlayerLinksView *) player)->options))->team) != 0xFF)) {
+    if (((((ControllerProfile *) (((struct Player *) player)->controller698))->buttons) & 0x8000)
+            && ((((struct Player *) player)->record->team) != 0xFF)) {
         (((struct Object6C *) menu)->value) = -1;
         return 1;
     }

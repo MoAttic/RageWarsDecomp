@@ -129,7 +129,7 @@ Returns: 1 when the entry handler left the state in place, otherwise 0.
 ### Player_UpdateMovementSpeedFactor
 
 ```c
-void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, PlayerGroundContactView *ground);
+void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, struct ModelBlend *ground);
 ```
 
 Sets the player's movement speed factor from its state, the character's speed, the computer skill, the game option and the ground.

@@ -43,8 +43,8 @@ void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value) {
  * @return the position vector by value.
  * @behavior Returns where the preview model is placed.
  */
-struct Triple Model_GetPreviewPosition(struct ModelPreviewPositionView *object) {
-    return object->vector;
+struct Triple Model_GetPreviewPosition(struct StateFrontendInitModelPreviewTransform *object) {
+    return object->second;
 }
 
 /**
@@ -53,6 +53,6 @@ struct Triple Model_GetPreviewPosition(struct ModelPreviewPositionView *object) 
  * @param vector position vector to store.
  * @behavior Moves the preview model to the given position.
  */
-void Model_SetModelPreviewPosition(struct ModelPreviewPositionView *object, struct Triple vector) {
-    object->vector = vector;
+void Model_SetModelPreviewPosition(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
+    object->second = vector;
 }

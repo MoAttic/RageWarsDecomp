@@ -23,7 +23,6 @@
 - Achieve
   - [achieve](Include/Achieve/achieve.md): 1 type, 0 functions
   - [achieve_advanceresultmodelpreview](Include/Achieve/achieve_advanceresultmodelpreview.md): 1 type, 0 functions
-  - [achieve_match_setup](Include/Achieve/achieve_match_setup.md): 1 type, 0 functions
   - [match_getresulttext](Include/Achieve/match_getresulttext.md): 1 type, 0 functions
   - [preset_and_weapon_unlock_views](Include/Achieve/preset_and_weapon_unlock_views.md): 2 types, 0 functions
   - [weapon_unlock_records](Include/Achieve/weapon_unlock_records.md): 2 types, 0 functions
@@ -34,7 +33,7 @@
   - [early_movement](Include/Ai/early_movement.md): 3 types, 0 functions
   - [nav_behavior_callback_rows](Include/Ai/nav_behavior_callback_rows.md): 1 type, 0 functions
   - [player_layouts](Include/Ai/player_layouts.md): 1 type, 0 functions
-  - [player_updatefragtagselection](Include/Ai/player_updatefragtagselection.md): 2 types, 0 functions
+  - [player_updatefragtagselection](Include/Ai/player_updatefragtagselection.md): 1 type, 0 functions
   - [player_updateplayercamera_layouts](Include/Ai/player_updateplayercamera_layouts.md): 1 type, 0 functions
   - [playerai_updatedelayeddamage__player](Include/Ai/playerai_updatedelayeddamage__player.md): 1 type, 0 functions
   - [shared_pickupgoalnode](Include/Ai/shared_pickupgoalnode.md): 1 type, 0 functions
@@ -85,7 +84,7 @@
   - [albank_s](Include/Common/albank_s.md): 2 types, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
-  - [animation](Include/Common/animation.md): 7 types, 0 functions
+  - [animation](Include/Common/animation.md): 5 types, 0 functions
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
   - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 33 types, 0 functions
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function
@@ -150,7 +149,6 @@
   - [manager](Include/Common/manager.md): 6 types, 0 functions
   - [match_settings](Include/Common/match_settings.md): 7 types, 0 functions
   - [material_tree](Include/Common/material_tree.md): 3 types, 0 functions
-  - [measured_storage](Include/Common/measured_storage.md): 1 type, 0 functions
   - [memory_stream_buffer](Include/Common/memory_stream_buffer.md): 1 type, 0 functions
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 4 types, 0 functions
@@ -162,11 +160,11 @@
   - [menulistscreen](Include/Common/menulistscreen.md): 5 types, 0 functions
   - [menuselectionmessage](Include/Common/menuselectionmessage.md): 1 type, 0 functions
   - [model_instance](Include/Common/model_instance.md): 1 type, 0 functions
-  - [model_preview_transform](Include/Common/model_preview_transform.md): 4 types, 0 functions
+  - [model_preview_transform](Include/Common/model_preview_transform.md): 1 type, 0 functions
   - [model_tree_region_operations](Include/Common/model_tree_region_operations.md): 2 types, 0 functions
   - [motion_step](Include/Common/motion_step.md): 2 types, 0 functions
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
-  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 23 types, 0 functions
+  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 22 types, 0 functions
   - [name](Include/Common/name.md): 13 types, 0 functions
   - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 1 type, 0 functions
   - [navigation_graph](Include/Common/navigation_graph.md): 5 types, 5 functions
@@ -212,7 +210,7 @@
   - [response](Include/Common/response.md): 6 types, 0 functions
   - [results](Include/Common/results.md): 3 types, 0 functions
   - [results_text](Include/Common/results_text.md): 0 types, 1 function
-  - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md): 8 types, 0 functions
+  - [resultsoptionsscreen](Include/Common/resultsoptionsscreen.md): 6 types, 0 functions
   - [rg](Include/Common/rg.md): 1 type, 0 functions
   - [round_session](Include/Common/round_session.md): 1 type, 0 functions
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
@@ -250,10 +248,10 @@
   - [vector](Include/Common/vector.md): 1 type, 0 functions
   - [vector4f](Include/Common/vector4f.md): 13 types, 0 functions
   - [virtual_pager](Include/Common/virtual_pager.md): 8 types, 0 functions
-  - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 6 types, 0 functions
-  - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 4 types, 0 functions
-  - [widget_texture_retention](Include/Common/widget_texture_retention.md): 2 types, 0 functions
-  - [widget_tree](Include/Common/widget_tree.md): 13 types, 0 functions
+  - [weapon_marker_and_profile_views](Include/Common/weapon_marker_and_profile_views.md): 5 types, 0 functions
+  - [weapon_unlock_presets](Include/Common/weapon_unlock_presets.md): 3 types, 0 functions
+  - [widget_texture_retention](Include/Common/widget_texture_retention.md): 1 type, 0 functions
+  - [widget_tree](Include/Common/widget_tree.md): 11 types, 0 functions
   - [world](Include/Common/world.md): 9 types, 0 functions
   - [worldsortentry](Include/Common/worldsortentry.md): 5 types, 0 functions
 - Data
@@ -347,24 +345,23 @@
   - [menu_item_views](Include/Menu/menu_item_views.md): 9 types, 0 functions
   - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 13 types, 0 functions
   - [option_layouts](Include/Menu/option_layouts.md): 1 type, 0 functions
-  - [option_text_type](Include/Menu/option_text_type.md): 1 type, 0 functions
   - [optioneditstate](Include/Menu/optioneditstate.md): 4 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_action_prompt](Include/Menu/pak_action_prompt.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
   - [pak_load](Include/Menu/pak_load.md): 1 type, 13 functions
-  - [pak_preview_views](Include/Menu/pak_preview_views.md): 5 types, 0 functions
+  - [pak_preview_views](Include/Menu/pak_preview_views.md): 3 types, 0 functions
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 7 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
   - [pak_records](Include/Menu/pak_records.md): 1 type, 0 functions
-  - [paktext_layouts](Include/Menu/paktext_layouts.md): 3 types, 0 functions
+  - [paktext_layouts](Include/Menu/paktext_layouts.md): 1 type, 0 functions
   - [player_settings_text](Include/Menu/player_settings_text.md): 3 types, 0 functions
   - [playersettings](Include/Menu/playersettings.md): 11 types, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
   - [scroll](Include/Menu/scroll.md): 3 types, 0 functions
-  - [smp_records](Include/Menu/smp_records.md): 5 types, 0 functions
+  - [smp_records](Include/Menu/smp_records.md): 4 types, 0 functions
   - [state](Include/Menu/state.md): 1 type, 0 functions
-  - [teammenu](Include/Menu/teammenu.md): 12 types, 0 functions
+  - [teammenu](Include/Menu/teammenu.md): 10 types, 0 functions
   - [track_tables](Include/Menu/track_tables.md): 3 types, 0 functions
   - [track_types](Include/Menu/track_types.md): 3 types, 0 functions
   - [widget_records](Include/Menu/widget_records.md): 4 types, 0 functions
@@ -388,8 +385,7 @@
   - [player_slots](Include/Multi/player_slots.md): 2 types, 0 functions
   - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 7 types, 0 functions
 - Ovlgame
-  - [confirming_controller](Include/Ovlgame/confirming_controller.md): 2 types, 0 functions
-  - [menu_controller_selection_view](Include/Ovlgame/menu_controller_selection_view.md): 1 type, 0 functions
+  - [confirming_controller](Include/Ovlgame/confirming_controller.md): 1 type, 0 functions
   - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md): 1 type, 0 functions
   - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md): 1 type, 0 functions
   - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md): 2 types, 0 functions
@@ -410,7 +406,7 @@
   - [material_records](Include/Render/material_records.md): 1 type, 0 functions
   - [movingai](Include/Render/movingai.md): 4 types, 0 functions
   - [particle_spawninterpolatedtrail](Include/Render/particle_spawninterpolatedtrail.md): 2 types, 0 functions
-  - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 4 types, 0 functions
+  - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 3 types, 0 functions
   - [rangenode](Include/Render/rangenode.md): 6 types, 0 functions
   - [resident_texture_menu_views](Include/Render/resident_texture_menu_views.md): 6 types, 0 functions
   - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md): 3 types, 0 functions
@@ -461,7 +457,7 @@
 - [fx](Source/fx.md): 3 types, 40 functions
 - [itemmenu](Source/itemmenu.md): 0 types, 15 functions
 - [linkdata](Source/linkdata.md): 1 type, 0 functions
-- [menu](Source/menu.md): 3 types, 29 functions
+- [menu](Source/menu.md): 2 types, 29 functions
 - [multi](Source/multi.md): 0 types, 2 functions
 - [object](Source/object.md): 1 type, 0 functions
 - [onscrn](Source/onscrn.md): 4 types, 45 functions
@@ -570,7 +566,7 @@
   - [rumble](Source/Engine/rumble.md): 4 types, 13 functions
   - [scene](Source/Engine/scene.md): 10 types, 15 functions
   - [sched](Source/Engine/sched.md): 0 types, 6 functions
-  - [session](Source/Engine/session.md): 8 types, 43 functions
+  - [session](Source/Engine/session.md): 7 types, 43 functions
   - [simppool](Source/Engine/simppool.md): 0 types, 2 functions
   - [tengine](Source/Engine/tengine.md): 0 types, 3 functions
   - [textload](Source/Engine/textload.md): 1 type, 28 functions
@@ -715,7 +711,7 @@
     - [status](Source/Menu/Pak/status.md): 1 type, 2 functions
     - [timer](Source/Menu/Pak/timer.md): 0 types, 52 functions
 - Multi
-  - [initial](Source/Multi/initial.md): 6 types, 18 functions
+  - [initial](Source/Multi/initial.md): 5 types, 18 functions
   - [item](Source/Multi/item.md): 0 types, 5 functions
   - [setup](Source/Multi/setup.md): 0 types, 9 functions
   - [variable](Source/Multi/variable.md): 0 types, 2 functions

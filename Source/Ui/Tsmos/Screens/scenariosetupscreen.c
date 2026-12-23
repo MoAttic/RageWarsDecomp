@@ -95,7 +95,7 @@ static inline Shared_PlayerSettingsRecord *playerSettings(void);
 
 void Tsmos_ActivateControllerState(void);
 
-void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count);
+void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count);
 
 void SmXlate_SwitchScreen(s32);
 

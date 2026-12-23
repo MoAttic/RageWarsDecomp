@@ -56,18 +56,6 @@ Behavior:
 
 - The pak dialogs read the player and the controller port through this layout.
 
-### struct TypedMenuVariableView
-
-```c
-struct TypedMenuVariableView
-```
-
-Menu widget that holds a typed variable.
-
-Behavior:
-
-- The debug variable menu reaches its variable through this layout.
-
 ### struct Part
 
 ```c

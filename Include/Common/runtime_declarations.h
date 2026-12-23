@@ -1719,8 +1719,6 @@ extern s32 g_pakDialogEventIds;
 
 extern s32 g_debugLinkTransferFailed;
 
-struct EntryFrontendRefreshTrialCharacterPreview;
-typedef struct EntryFrontendRefreshTrialCharacterPreview EntryFrontendRefreshTrialCharacterPreview;
 
 extern ResidentEventHandlerEntry g_sliderTransitionEventIds[];
 
@@ -2619,8 +2617,6 @@ typedef struct PieceGroup PieceGroup;
 struct HudCue;
 typedef struct HudCue HudCue;
 
-struct PlayerLoadoutInfo;
-
 struct Init;
 typedef struct Init Init;
 
@@ -2681,8 +2677,6 @@ typedef struct Loadout Loadout;
 
 
 
-struct TypedMenuVariableView;
-typedef struct TypedMenuVariableView TypedMenuVariableView;
 
 
 
@@ -3072,8 +3066,6 @@ struct QueuedModelInstance;
 struct SelectedLevelLabelItem;
 typedef struct SelectedLevelLabelItem SelectedLevelLabelItem;
 
-struct ToggleRowTextView;
-#include "Menu/option_text_type.h"
 
 
 
@@ -3619,7 +3611,6 @@ struct Variable {
     int reserved14;
     void *(*accessor)();
 };
-struct TypedMenuVariableView;
 struct Variable;
 union ModelPreviewScreen;
 /**
@@ -4264,7 +4255,6 @@ struct SelectedLevelLabelItem {
     u8 pad0[0x14];
     s32 **value;
 };
-struct ToggleRowTextView;
 
 struct PlayerMenuResumeActor;
 typedef struct PlayerMenuResumeActor PlayerMenuResumeActor;

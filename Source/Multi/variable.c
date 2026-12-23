@@ -40,7 +40,7 @@ char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget) {
  * @return Always 0.
  * @behavior Left and right presses change the debug variable by its step within its limits.
  */
-s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInput *menuInput) {
+s32 Multi_AdjustTypedMenuVariable(struct MenuBuildEntry *widget, Shared_MenuInput *menuInput) {
     void *writeValue;
     void *readValue;
     f32 unusedFloatValue;

@@ -34,7 +34,7 @@ Returns: zero.
 ### CItemValue_BindItemValueField
 
 ```c
-s32 CItemValue_BindItemValueField(struct ItemValueBindingView *field);
+s32 CItemValue_BindItemValueField(struct MenuBuildEntry *field);
 ```
 
 Binds the alternate language text table to a menu value field.
@@ -52,7 +52,7 @@ Returns: zero.
 ### Items_SetLanguageTextTable
 
 ```c
-s32 Items_SetLanguageTextTable(struct ItemValueBindingView *field);
+s32 Items_SetLanguageTextTable(struct MenuBuildEntry *field);
 ```
 
 Binds the language menu text table to a menu value field.
@@ -71,6 +71,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [measured_storage](../../../Include/Common/measured_storage.md)
+- Uses: [built_menu](../../../Include/Menu/built_menu.md)
 - Used By: none
 - Related Blobs: none

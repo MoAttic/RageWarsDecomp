@@ -37,15 +37,6 @@ extern int g_weaponHandMirrorX;
 
 extern float g_weaponMarkerDeltaScale;
 
-struct WeaponMarkerCallbackView;
-/**
- * @behavior Partial view of a weapon marker exposing its two argument callback pointer at offset 0x5C.
- */
-struct WeaponMarkerCallbackView {
-    unsigned char padding_0[92];
-    void (*callback)(void *, void *);
-};
-
 extern void Weaponai_InitializeSwitchForSingleRound(void *actor, struct WeaponFireState *fireState);
 
 
@@ -104,9 +95,6 @@ extern float g_weaponChargeSpinScale;
 
 
 extern int g_weaponHandMirrorZ;
-
-struct WeaponMarkerCallbackView;
-typedef struct WeaponMarkerCallbackView WeaponMarkerCallbackView;
 
 struct WeaponAnimationState;
 typedef struct WeaponAnimationState WeaponAnimationState;

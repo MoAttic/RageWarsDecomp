@@ -1,4 +1,4 @@
-#include "Common/measured_storage.h"
+#include "Menu/built_menu.h"
 #include "Menu/Items/language.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
@@ -30,8 +30,8 @@ s32 Items_AdjustLanguage(void *first, void *second) {
  * @return zero.
  * @behavior Points the field at the alternate language menu text table.
  */
-s32 CItemValue_BindItemValueField(struct ItemValueBindingView *field) {
-    field->value = &g_languageMenuAlternateTextTable; /* types.abi.opaque_pointer: field carries an address only */
+s32 CItemValue_BindItemValueField(struct MenuBuildEntry *field) {
+    field->table = &g_languageMenuAlternateTextTable; /* types.abi.opaque_pointer: field carries an address only */
     return 0;
 }
 #endif
@@ -46,8 +46,8 @@ s32 CItemValue_BindItemValueField(struct ItemValueBindingView *field) {
  * @return zero.
  * @behavior Points the field at the language menu text table.
  */
-s32 Items_SetLanguageTextTable(struct ItemValueBindingView *field) {
-    field->value = &g_languageMenuTextTable; /* types.abi.opaque_pointer: field carries an address only */
+s32 Items_SetLanguageTextTable(struct MenuBuildEntry *field) {
+    field->table = &g_languageMenuTextTable; /* types.abi.opaque_pointer: field carries an address only */
     return 0;
 }
 #endif

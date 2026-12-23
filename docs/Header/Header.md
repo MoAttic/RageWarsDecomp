@@ -18,12 +18,6 @@ Page: [achieve_advanceresultmodelpreview](../Include/Achieve/achieve_advanceresu
 
 - [achieve_advanceresultmodelpreview struct SelectionMessageScreen](../Include/Achieve/achieve_advanceresultmodelpreview.md#struct-selectionmessagescreen): Selection message screen of the results preview.
 
-## Include/Achieve/achieve_match_setup.h
-
-Page: [achieve_match_setup](../Include/Achieve/achieve_match_setup.md)
-
-- [achieve_match_setup struct PlayerLoadoutSelectionView](../Include/Achieve/achieve_match_setup.md#struct-playerloadoutselectionview): Player loadout selection fields.
-
 ## Include/Achieve/match_getresulttext.h
 
 Page: [match_getresulttext](../Include/Achieve/match_getresulttext.md)
@@ -165,7 +159,6 @@ Page: [Include/Ai/player_layouts](../Include/Ai/player_layouts.md)
 Page: [player_updatefragtagselection](../Include/Ai/player_updatefragtagselection.md)
 
 - [player_updatefragtagselection struct Block](../Include/Ai/player_updatefragtagselection.md#struct-block): A world block with its flags and value.
-- [player_updatefragtagselection struct PlayerSettingsOwnerView](../Include/Ai/player_updatefragtagselection.md#struct-playersettingsownerview): A player's owner record with its settings pointer.
 
 ## Include/Ai/player_updateplayercamera.h
 
@@ -451,9 +444,7 @@ Page: [animation](../Include/Common/animation.md)
 
 - [animation struct FlickerUpdateState](../Include/Common/animation.md#struct-flickerupdatestate): No docblock yet.
 - [animation struct MenuFadeWidget](../Include/Common/animation.md#struct-menufadewidget): No docblock yet.
-- [animation struct FlickerStartView](../Include/Common/animation.md#struct-flickerstartview): No docblock yet.
 - [animation struct Animation](../Include/Common/animation.md#struct-animation): No docblock yet.
-- [animation struct FlickerActivityView](../Include/Common/animation.md#struct-flickeractivityview): No docblock yet.
 - [animation struct FlickerRestoreView](../Include/Common/animation.md#struct-flickerrestoreview): No docblock yet.
 - [animation struct MenuResourceWidget](../Include/Common/animation.md#struct-menuresourcewidget): No docblock yet.
 
@@ -1109,12 +1100,6 @@ Page: [material_tree](../Include/Common/material_tree.md)
 - [material_tree struct ModelBoundingBox](../Include/Common/material_tree.md#struct-modelboundingbox): No docblock yet.
 - [material_tree struct ResourceSectionReference](../Include/Common/material_tree.md#struct-resourcesectionreference): No docblock yet.
 
-## Include/Common/measured_storage.h
-
-Page: [measured_storage](../Include/Common/measured_storage.md)
-
-- [measured_storage struct ItemValueBindingView](../Include/Common/measured_storage.md#struct-itemvaluebindingview): No docblock yet.
-
 ## Include/Common/memory_stream_buffer.h
 
 Page: [memory_stream_buffer](../Include/Common/memory_stream_buffer.md)
@@ -1210,10 +1195,7 @@ Page: [model_instance](../Include/Common/model_instance.md)
 
 Page: [model_preview_transform](../Include/Common/model_preview_transform.md)
 
-- [model_preview_transform struct ModelPreviewRotationSpeedView](../Include/Common/model_preview_transform.md#struct-modelpreviewrotationspeedview): No docblock yet.
-- [model_preview_transform struct ModelPreviewPositionView](../Include/Common/model_preview_transform.md#struct-modelpreviewpositionview): No docblock yet.
 - [model_preview_transform struct StateFrontendInitModelPreviewTransform](../Include/Common/model_preview_transform.md#struct-statefrontendinitmodelpreviewtransform): No docblock yet.
-- [model_preview_transform struct PreviewRotationView](../Include/Common/model_preview_transform.md#struct-previewrotationview): No docblock yet.
 
 ## Include/Common/model_tree_region_operations.h
 
@@ -1242,7 +1224,6 @@ Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 - [multiplayeroptions struct BodyPlayerUpdateStandingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatestandingstate): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateWadingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatewadingstate): No docblock yet.
 - [multiplayeroptions struct BodyPlayerUpdateFloatingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatefloatingstate): No docblock yet.
-- [multiplayeroptions struct PlayerGroundContactView](../Include/Common/multiplayeroptions.md#struct-playergroundcontactview): No docblock yet.
 - [multiplayeroptions struct Tuning](../Include/Common/multiplayeroptions.md#struct-tuning): No docblock yet.
 - [multiplayeroptions struct ActorHealthDefinition](../Include/Common/multiplayeroptions.md#struct-actorhealthdefinition): No docblock yet.
 - [multiplayeroptions struct PickupHealthActorDefinition](../Include/Common/multiplayeroptions.md#struct-pickuphealthactordefinition): No docblock yet.
@@ -1677,8 +1658,6 @@ Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 - [resultsoptionsscreen struct ResultsOptionsScreen](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionsscreen): No docblock yet.
 - [resultsoptionsscreen struct PlayerSettingsOptionRow](../Include/Common/resultsoptionsscreen.md#struct-playersettingsoptionrow): No docblock yet.
 - [resultsoptionsscreen struct Pair](../Include/Common/resultsoptionsscreen.md#struct-pair): No docblock yet.
-- [resultsoptionsscreen struct EntryFrontendRefreshTrialCharacterPreview](../Include/Common/resultsoptionsscreen.md#struct-entryfrontendrefreshtrialcharacterpreview): No docblock yet.
-- [resultsoptionsscreen struct GameSettingsModeStatusView](../Include/Common/resultsoptionsscreen.md#struct-gamesettingsmodestatusview): No docblock yet.
 - [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): No docblock yet.
 - [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): No docblock yet.
 - [resultsoptionsscreen struct RecordFrontendFillTrialPresetWeaponRows](../Include/Common/resultsoptionsscreen.md#struct-recordfrontendfilltrialpresetweaponrows): No docblock yet.
@@ -2132,7 +2111,6 @@ Page: [virtual_pager](../Include/Common/virtual_pager.md)
 Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_profile_views.md)
 
 - [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): No docblock yet.
-- [weapon_marker_and_profile_views struct WeaponMarkerCallbackView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercallbackview): No docblock yet.
 - [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): No docblock yet.
 - [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): No docblock yet.
@@ -2145,28 +2123,24 @@ Page: [weapon_unlock_presets](../Include/Common/weapon_unlock_presets.md)
 - [weapon_unlock_presets struct WeaponUnlockProfileView](../Include/Common/weapon_unlock_presets.md#struct-weaponunlockprofileview): No docblock yet.
 - [weapon_unlock_presets struct Preset](../Include/Common/weapon_unlock_presets.md#struct-preset): No docblock yet.
 - [weapon_unlock_presets struct PresetRow](../Include/Common/weapon_unlock_presets.md#struct-presetrow): No docblock yet.
-- [weapon_unlock_presets struct PlayerLoadoutInfo](../Include/Common/weapon_unlock_presets.md#struct-playerloadoutinfo): No docblock yet.
 
 ## Include/Common/widget_texture_retention.h
 
 Page: [widget_texture_retention](../Include/Common/widget_texture_retention.md)
 
 - [widget_texture_retention struct ManagerFrontendReleaseAllChunkImages](../Include/Common/widget_texture_retention.md#struct-managerfrontendreleaseallchunkimages): No docblock yet.
-- [widget_texture_retention struct WidgetTextureRetentionView](../Include/Common/widget_texture_retention.md#struct-widgettextureretentionview): No docblock yet.
 
 ## Include/Common/widget_tree.h
 
 Page: [widget_tree](../Include/Common/widget_tree.md)
 
 - [widget_tree struct WidgetRect](../Include/Common/widget_tree.md#struct-widgetrect): No docblock yet.
-- [widget_tree struct WidgetPointHitView](../Include/Common/widget_tree.md#struct-widgetpointhitview): No docblock yet.
 - [widget_tree struct WidgetTreeNode](../Include/Common/widget_tree.md#struct-widgettreenode): No docblock yet.
 - [widget_tree struct NodeFrontendReplaceWidgetLinks](../Include/Common/widget_tree.md#struct-nodefrontendreplacewidgetlinks): No docblock yet.
 - [widget_tree struct WidgetNode](../Include/Common/widget_tree.md#struct-widgetnode): No docblock yet.
 - [widget_tree struct WidgetFrontendDrawImageWidget](../Include/Common/widget_tree.md#struct-widgetfrontenddrawimagewidget): No docblock yet.
 - [widget_tree struct WidgetLayout](../Include/Common/widget_tree.md#struct-widgetlayout): No docblock yet.
 - [widget_tree struct Tree](../Include/Common/widget_tree.md#struct-tree): No docblock yet.
-- [widget_tree struct WidgetAncestorOffsetView](../Include/Common/widget_tree.md#struct-widgetancestoroffsetview): No docblock yet.
 - [widget_tree struct t_dldc](../Include/Common/widget_tree.md#struct-t_dldc): No docblock yet.
 - [widget_tree struct WidgetFrontendUpdateSliderGeometry](../Include/Common/widget_tree.md#struct-widgetfrontendupdateslidergeometry): No docblock yet.
 - [widget_tree struct Slider](../Include/Common/widget_tree.md#struct-slider): No docblock yet.
@@ -2843,7 +2817,6 @@ Page: [Source/Engine/session](../Source/Engine/session.md)
 - [Source/Engine/session struct Draw](../Source/Engine/session.md#struct-draw): Draw state of an object.
 - [Source/Engine/session struct RecordOutputFieldsView](../Source/Engine/session.md#struct-recordoutputfieldsview): Record whose output fields SetN64_GetRecordOutputs reads.
 - [Source/Engine/session struct SessionHandlerRow](../Source/Engine/session.md#struct-sessionhandlerrow): One state-dispatch row of the session update handlers.
-- [Source/Engine/session struct SessionPlayerItemResetView](../Source/Engine/session.md#struct-sessionplayeritemresetview): Session fields the player item reset reads.
 - [Source/Engine/session struct RenderState](../Source/Engine/session.md#struct-renderstate): Render state of the game session.
 - [Source/Engine/session struct IntegerStateB0](../Source/Engine/session.md#struct-integerstateb0): Counter fields of a session record.
 - [Source/Engine/session struct IntroBackdropStateView](../Source/Engine/session.md#struct-introbackdropstateview): Intro backdrop state.
@@ -3308,12 +3281,6 @@ Page: [option_layouts](../Include/Menu/option_layouts.md)
 
 - [option_layouts struct OptionRowEux](../Include/Menu/option_layouts.md#struct-optionroweux): Partial view of an option row of the second European build with its id and its text list at offset 0x14.
 
-## Include/Menu/option_text_type.h
-
-Page: [option_text_type](../Include/Menu/option_text_type.md)
-
-- [option_text_type struct ToggleRowTextView](../Include/Menu/option_text_type.md#struct-togglerowtextview): Partial view of a toggle row with its row number and its text list at offset 0x14.
-
 ## Include/Menu/optioneditstate.h
 
 Page: [optioneditstate](../Include/Menu/optioneditstate.md)
@@ -3364,9 +3331,7 @@ Page: [pak_load](../Include/Menu/pak_load.md)
 
 Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
-- [pak_preview_views struct PakControllerRequestView](../Include/Menu/pak_preview_views.md#struct-pakcontrollerrequestview): Partial view of a pak controller request whose button flags view sits at offset 0x20.
 - [pak_preview_views struct PakPreviewSelectionView](../Include/Menu/pak_preview_views.md#struct-pakpreviewselectionview): Partial view of a pak preview selection whose target pointer sits at offset 0xC.
-- [pak_preview_views struct PakChannelResultView](../Include/Menu/pak_preview_views.md#struct-pakchannelresultview): Partial view of a pak channel result with its result code at offset 0x1C and its pak slot.
 - [pak_preview_views struct PakPreview](../Include/Menu/pak_preview_views.md#struct-pakpreview): The pak preview block g_controllerPakSnapshotPayload: a position, a packed value and the colour depth.
 - [pak_preview_views struct PakSelectedPromptView](../Include/Menu/pak_preview_views.md#struct-pakselectedpromptview): Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.
 
@@ -3398,8 +3363,6 @@ Page: [pak_records](../Include/Menu/pak_records.md)
 
 Page: [paktext_layouts](../Include/Menu/paktext_layouts.md)
 
-- [paktext_layouts struct RightAlignedNameLabelView](../Include/Menu/paktext_layouts.md#struct-rightalignednamelabelview): Partial view of a right aligned name label whose text list sits at offset 0x14.
-- [paktext_layouts struct NoteTypeLabelView](../Include/Menu/paktext_layouts.md#struct-notetypelabelview): Partial view of a note type label whose text list sits at offset 0x14.
 - [paktext_layouts struct PakRangeTextEu](../Include/Menu/paktext_layouts.md#struct-pakrangetexteu): Partial view of a pak range label of the European builds whose text list sits at offset 0x14.
 
 ## Include/Menu/player_settings_text.h
@@ -3451,7 +3414,6 @@ Page: [scroll](../Include/Menu/scroll.md)
 Page: [smp_records](../Include/Menu/smp_records.md)
 
 - [smp_records struct Key](../Include/Menu/smp_records.md#struct-key): A 20 byte key label text.
-- [smp_records struct SmpButtonOwnerView](../Include/Menu/smp_records.md#struct-smpbuttonownerview): Partial view of a button owner whose selected key pointer sits at offset 0x38.
 - [smp_records struct Access_s32_5C](../Include/Menu/smp_records.md#struct-access_s32_5c): Partial view of a record whose word at offset 0x5C is read.
 - [smp_records struct StateBlock](../Include/Menu/smp_records.md#struct-stateblock): Partial view of a state block whose flicker pending flag sits at offset 0x84.
 - [smp_records struct ResourceSmpFlickerCreateFlickerWidget](../Include/Menu/smp_records.md#struct-resourcesmpflickercreateflickerwidget): Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
@@ -3468,13 +3430,11 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 
 - [teammenu struct CBarrelWeapon_t](../Include/Menu/teammenu.md#struct-cbarrelweapon_t): The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
 - [teammenu struct CBarrel_t](../Include/Menu/teammenu.md#struct-cbarrel_t): The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
-- [teammenu struct TeamMenuPlayerControllerView](../Include/Menu/teammenu.md#struct-teammenuplayercontrollerview): Partial view of a player whose controller pointer sits at offset 0x698.
 - [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
 - [teammenu struct TeamMenuSlot](../Include/Menu/teammenu.md#struct-teammenuslot): One slot of the team wheel with its team, angle, angular velocity and scale.
 - [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
 - [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
 - [teammenu struct TeamMenuIcon](../Include/Menu/teammenu.md#struct-teammenuicon): One icon of the team wheel with its slot, position, icon and size.
-- [teammenu struct TeamMenuPlayerLinksView](../Include/Menu/teammenu.md#struct-teammenuplayerlinksview): Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
 - [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
 - [teammenu struct StickInput](../Include/Menu/teammenu.md#struct-stickinput): Partial view of a controller input whose stick x and y sit at offset 0xC6.
 - [teammenu struct StickPlayer](../Include/Menu/teammenu.md#struct-stickplayer): Partial view of a player whose input pointer sits at offset 0x698.
@@ -3518,7 +3478,6 @@ Page: [initial](../Source/Multi/initial.md)
 - [initial struct MultiplayerAvailabilityItem](../Source/Multi/initial.md#struct-multiplayeravailabilityitem): Menu item of multiplayer availability.
 - [initial struct MultiplayerItemAvailabilityView](../Source/Multi/initial.md#struct-multiplayeritemavailabilityview): Item view of the availability list.
 - [initial struct ControllerPakDialogContext](../Source/Multi/initial.md#struct-controllerpakdialogcontext): Context of the controller pak dialogs.
-- [initial struct TypedMenuVariableView](../Source/Multi/initial.md#struct-typedmenuvariableview): Menu widget that holds a typed variable.
 - [initial struct Part](../Source/Multi/initial.md#struct-part): Part with an active flag.
 
 ## Include/Multi/initial_layouts.h
@@ -3552,13 +3511,6 @@ Page: [setup_setupnamespinner](../Include/Multi/setup_setupnamespinner.md)
 Page: [confirming_controller](../Include/Ovlgame/confirming_controller.md)
 
 - [confirming_controller struct ConfirmingControllerStatusView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollerstatusview): Player settings field that holds the confirmed flag.
-- [confirming_controller struct ConfirmingControllerSettingsView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollersettingsview): Settings fields of the confirming controller.
-
-## Include/Ovlgame/menu_controller_selection_view.h
-
-Page: [menu_controller_selection_view](../Include/Ovlgame/menu_controller_selection_view.md)
-
-- [menu_controller_selection_view struct MenuControllerSelectionView](../Include/Ovlgame/menu_controller_selection_view.md#struct-menucontrollerselectionview): Menu field that holds the selected controller profile.
 
 ## Include/Ovlgame/menu_handlesessionoptionpage.h
 
@@ -3681,7 +3633,6 @@ Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpol
 
 Page: [player_controller_reset_views](../Include/Render/player_controller_reset_views.md)
 
-- [player_controller_reset_views struct PlayerMarkerPrismView](../Include/Render/player_controller_reset_views.md#struct-playermarkerprismview): Player fields of the marker prism.
 - [player_controller_reset_views struct Cursor](../Include/Render/player_controller_reset_views.md#struct-cursor): Animation cursor.
 - [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): Compact animation state of a player.
 - [player_controller_reset_views struct AnimationSprite](../Include/Render/player_controller_reset_views.md#struct-animationsprite): Sprite driven by an animation.
@@ -3997,7 +3948,6 @@ Page: [fx](../Source/fx.md)
 Page: [Source/menu](../Source/menu.md)
 
 - [Source/menu struct MenuDrawEventArgs](../Source/menu.md#struct-menudraweventargs): Arguments of a menu draw event.
-- [Source/menu struct NumericWidgetChildView](../Source/menu.md#struct-numericwidgetchildview): Child fields of a numeric widget.
 
 ## Include/menu_layouts.h
 

@@ -206,7 +206,7 @@ Returns: the model handle the preview ends up with.
 ### Frontend_SetPreviewRotation
 
 ```c
-void Frontend_SetPreviewRotation(struct PreviewRotationView *object, struct Triple vector);
+void Frontend_SetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector);
 ```
 
 Stores the rotation vector of a preview object.
@@ -223,7 +223,7 @@ Parameters:
 ### Frontend_GetPreviewRotation
 
 ```c
-struct Triple Frontend_GetPreviewRotation(struct PreviewRotationView *object);
+struct Triple Frontend_GetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object);
 ```
 
 Reads the rotation vector of a preview object.
@@ -241,7 +241,7 @@ Returns: the rotation vector by value.
 ### Frontend_SetPreviewRotationSpeed
 
 ```c
-void Frontend_SetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object, struct Triple vector);
+void Frontend_SetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector);
 ```
 
 Stores the rotation speed vector of a preview object.
@@ -258,7 +258,7 @@ Parameters:
 ### Frontend_GetPreviewRotationSpeed
 
 ```c
-struct Triple Frontend_GetPreviewRotationSpeed(struct ModelPreviewRotationSpeedView *object);
+struct Triple Frontend_GetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object);
 ```
 
 Reads the rotation speed vector of a preview object.

@@ -1,10 +1,9 @@
 #ifndef SMP_SMP_FLICKER_H
 #define SMP_SMP_FLICKER_H
 #include "types.h"
-struct FlickerStartView;
-struct FlickerActivityView;
+struct FlickerUpdateState;
 struct FlickerRestoreView;
 struct MenuResourceWidget;
-extern void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count);
+extern void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count);
 #include "Common/animation.h"
 #endif

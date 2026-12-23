@@ -16,16 +16,6 @@ struct Block {
 };
 typedef struct Block Block;
 
-struct PlayerSettingsOwnerView;
-/**
- * A player's owner record with its settings pointer.
- * @behavior The frag tag selection reaches a player's settings through this layout.
- */
-struct PlayerSettingsOwnerView {
-    char pad[0x5D8];
-    struct PlayerOptions *settings; /* its name text comes first */
-};
-
 #include "types.h"
 
 struct Round;

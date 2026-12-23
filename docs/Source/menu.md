@@ -20,18 +20,6 @@ Behavior:
 
 - A menu draw handler reads the event words, floats and bytes from this record.
 
-### struct NumericWidgetChildView
-
-```c
-struct NumericWidgetChildView
-```
-
-Child fields of a numeric widget.
-
-Behavior:
-
-- The numeric widget reads its first child and its flags through this layout.
-
 ### struct GameOptionsScreen
 
 ```c

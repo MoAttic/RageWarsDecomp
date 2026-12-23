@@ -84,7 +84,7 @@ s32 SmpButton_GetListSelection(s32 *record) {
  */
 void SmpButton_SelectListEntry(struct MenuListWidget *menu, s32 index) {
     menu->index = index;
-    menu->owner->selected = &menu->entries[index];
+    menu->owner->selectedKey = &menu->entries[index];
 }
 
 /**
@@ -226,14 +226,14 @@ s32 SmpButton_DimListItemsWithSound(struct Widget *list) {
  * @behavior Moves the selection to the next list entry on a press, wrapping from the last to the first, with a sound.
  */
 s32 SmpButton_SelectNextListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active) {
-    struct SmpButtonOwnerView *owner;
+    struct MenuWidget *owner;
 
     if (active == 1) {
         owner = menu->owner;
         if (++menu->index >= menu->count) {
             menu->index = 0;
         }
-        owner->selected = &menu->entries[menu->index];
+        owner->selectedKey =&menu->entries[menu->index];
         SoundElement_PlayFlatSound(3713);
         return 0;
     }
@@ -250,14 +250,14 @@ s32 SmpButton_SelectNextListEntry(struct MenuListWidget *menu, void *second, voi
  * @behavior Moves the selection to the previous list entry on a press, wrapping from the first to the last, with a sound.
  */
 s32 SmpButton_SelectPreviousListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active) {
-    struct SmpButtonOwnerView *owner;
+    struct MenuWidget *owner;
 
     if (active == 1) {
         owner = menu->owner;
         if (--menu->index < 0) {
             menu->index = menu->count - 1;
         }
-        owner->selected = &menu->entries[menu->index];
+        owner->selectedKey =&menu->entries[menu->index];
         SoundElement_PlayFlatSound(3713);
         return 0;
     }

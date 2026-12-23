@@ -52,18 +52,6 @@ Behavior:
 
 - Holds the update function of one session mode. The row is 0xC bytes long.
 
-### struct SessionPlayerItemResetView
-
-```c
-struct SessionPlayerItemResetView
-```
-
-Session fields the player item reset reads.
-
-Behavior:
-
-- Holds the first byte of the player pool and of the actor pools.
-
 ### struct RenderState
 
 ```c

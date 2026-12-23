@@ -26,17 +26,5 @@ extern void Menu_GetScreenDrawOrigin(s32 *leftOut, s32 *topOut);
 
 extern u8*g_settingsPagePrimaryLocalizedLabels[1];
 extern u8*g_settingsPageSecondaryLocalizedLabels;
-/**
- * Child fields of a numeric widget.
- * @behavior The numeric widget reads its first child and its flags through this layout.
- */
-typedef struct NumericWidgetChildView {
-    char pad0[0x8];
-    void * firstChild;
-    char pad8[0x12 - 0x8 - sizeof(void*)];
-    u16 flags;
-} NumericWidgetChildView;
-
-
 extern s32 Model_GetModelRecordCount(s32 *record);
 #endif

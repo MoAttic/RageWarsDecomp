@@ -18,24 +18,6 @@ struct WidgetRect {
     s32 top;
     s32 bottom;
 };
-struct WidgetPointHitView;
-/**
- * @behavior Partial view of a widget used for point hit tests with next and child links, id, selector and bounding rectangle.
- */
-struct WidgetPointHitView {
-    char pad0[4];
-    struct WidgetPointHitView *next;
-    struct WidgetPointHitView *child;
-    s16 id;
-    u16 selector;
-    char pad10[4];
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-};
-
-
 struct Widget;
 
 struct WidgetTreeNode;
@@ -150,19 +132,6 @@ struct Tree {
 typedef struct Tree Tree;
 
 
-struct WidgetAncestorOffsetView;
-/**
- * @behavior Partial view of a widget with a link to the next ancestor and its x and y offsets at offset 0x14.
- */
-struct WidgetAncestorOffsetView {
-    struct WidgetAncestorOffsetView *next;
-    char pad4[0x14 - 4];
-    s16 x;
-    s16 y;
-};
-
-struct WidgetAncestorOffsetView;
-
 struct t_dldc;
 /**
  * @behavior Draw context with a position, flags, x and y scale, alpha and a clip region rectangle.
@@ -222,9 +191,6 @@ struct WidgetLayout;
 typedef struct WidgetLayout WidgetLayout;
 
 
-
-struct WidgetPointHitView;
-typedef struct WidgetPointHitView WidgetPointHitView;
 
 
 extern int g_textBatchFontId;

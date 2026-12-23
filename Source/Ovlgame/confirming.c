@@ -3,6 +3,7 @@
 #include "Common/rg.h"
 #include "Menu/player_settings_text.h"
 #include "Control/control.h"
+#include "Menu/built_menu.h"
 
 #if defined(VERSION_EU)
 unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
@@ -20,66 +21,66 @@ unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
  * @return Always 0.
  * @behavior A weapon toggle row shows its enabled or disabled text by the setting of the menu toggle.
  */
-s32 Confirming_SelectToggleRowText(ToggleRowTextView *row) {
+s32 Confirming_SelectToggleRowText(struct MenuBuildEntry *row) {
     s32 optionType;
 
-    optionType = row->toggleRow;
+    optionType = row->index;
     switch (optionType) {
     case 2:
     default:
         if (g_gameSettings.menuToggles[0] != 0) {
-            row->text = &g_menuToggleChargeDartRifleEnabledText;
+            row->table = &g_menuToggleChargeDartRifleEnabledText;
         } else {
-            row->text = &g_menuToggleChargeDartRifleDisabledText;
+            row->table = &g_menuToggleChargeDartRifleDisabledText;
         }
         break;
     case 3:
         if (g_gameSettings.menuToggles[1] != 0) {
-            row->text = &g_menuToggleFirestormEnabledText;
+            row->table = &g_menuToggleFirestormEnabledText;
         } else {
-            row->text = &g_menuToggleFirestormDisabledText;
+            row->table = &g_menuToggleFirestormDisabledText;
         }
         break;
     case 4:
         if (g_gameSettings.menuToggles[2] != 0) {
-            row->text = &g_menuToggleAssaultRifleEnabledText;
+            row->table = &g_menuToggleAssaultRifleEnabledText;
         } else {
-            row->text = &g_menuToggleAssaultRifleDisabledText;
+            row->table = &g_menuToggleAssaultRifleDisabledText;
         }
         break;
     case 5:
         if (g_gameSettings.menuToggles[3] != 0) {
-            row->text = &g_menuTogglePlasmaRifleEnabledText;
+            row->table = &g_menuTogglePlasmaRifleEnabledText;
         } else {
-            row->text = &g_menuTogglePlasmaRifleDisabledText;
+            row->table = &g_menuTogglePlasmaRifleDisabledText;
         }
         break;
     case 6:
         if (g_gameSettings.menuToggles[4] != 0) {
-            row->text = &g_menuToggleCerebralBoreEnabledText;
+            row->table = &g_menuToggleCerebralBoreEnabledText;
         } else {
-            row->text = &g_menuToggleCerebralBoreDisabledText;
+            row->table = &g_menuToggleCerebralBoreDisabledText;
         }
         break;
     case 7:
         if (g_gameSettings.menuToggles[5] != 0) {
-            row->text = &g_menuToggleGrenadeLauncherEnabledText;
+            row->table = &g_menuToggleGrenadeLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleGrenadeLauncherDisabledText;
+            row->table = &g_menuToggleGrenadeLauncherDisabledText;
         }
         break;
     case 8:
         if (g_gameSettings.menuToggles[6] != 0) {
-            row->text = &g_menuToggleScorpionLauncherEnabledText;
+            row->table = &g_menuToggleScorpionLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleScorpionLauncherDisabledText;
+            row->table = &g_menuToggleScorpionLauncherDisabledText;
         }
         break;
     case 9:
         if (g_gameSettings.menuToggles[8] != 0) {
-            row->text = &g_menuToggleTorpedoLauncherEnabledText;
+            row->table = &g_menuToggleTorpedoLauncherEnabledText;
         } else {
-            row->text = &g_menuToggleTorpedoLauncherDisabledText;
+            row->table = &g_menuToggleTorpedoLauncherDisabledText;
         }
         break;
     }
@@ -96,8 +97,8 @@ unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
  * @param menuOwner Controller selection view that receives the selected controller profile.
  * @behavior All players start unconfirmed and the first controller that presses A becomes the confirming one.
  */
-void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner) {
-    ConfirmingControllerSettingsView *settings;
+void Confirming_SelectConfirmingController(struct MenuBuildEntry *menuOwner) {
+    Shared_PlayerSettingsRecord *settings;
     s8 *status;
     struct ControllerProfile *profile;
     s32 i;
@@ -109,13 +110,13 @@ void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *m
         status -= sizeof(Shared_PlayerSettingsRecord);
     }
     i = 0;
-    settings = (ConfirmingControllerSettingsView *)&g_playerPartnerNameFallback;
+    settings = (Shared_PlayerSettingsRecord *)&g_playerPartnerNameFallback;
     for (; i < 4; i++) {
         profile = &g_controllerProfiles[i];
         if (Control_IsAButtonPressed(profile) != 0) {
-            settings->controllerSelected = 1;
-            settings->controllerIndex = i;
-            menuOwner->controllerProfile = profile;
+            settings->enabled = 1;
+            settings->slot = i;
+            menuOwner->extra = (u8 *)profile;
             break;
         }
     }

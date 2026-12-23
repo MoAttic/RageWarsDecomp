@@ -44,30 +44,6 @@ Behavior:
 
 - Record of two 32-bit values followed by a third word that can be read as one id or as a high and low halfword pair.
 
-### struct EntryFrontendRefreshTrialCharacterPreview
-
-```c
-struct EntryFrontendRefreshTrialCharacterPreview
-```
-
-No docblock yet.
-
-Behavior:
-
-- Per-trial status entry of the frontend whose kind byte decides which character preview the refresh shows.
-
-### struct GameSettingsModeStatusView
-
-```c
-struct GameSettingsModeStatusView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial game settings view that exposes the mode byte and an array of eight trial status entries.
-
 ### struct ResultsOptionEntry
 
 ```c

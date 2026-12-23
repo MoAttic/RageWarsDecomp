@@ -9,15 +9,6 @@ struct Tree;
 struct StateFrontendInitModelPreviewTransform;
 
 
-struct ModelPreviewRotationSpeedView;
-struct Triple;
-
-
-struct ModelPreviewPositionView;
-struct Triple;
-
-
-struct ModelPreviewPositionView;
 struct Triple;
 
 struct Pulse;

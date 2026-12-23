@@ -189,17 +189,6 @@ struct TeamInfo;
 struct View;
 
 
-struct PlayerGroundContactView;
-/**
- * @behavior Ground contact view of a player, exposing the surface speed factor at offset 0x30 and the contact flags.
- */
-struct PlayerGroundContactView {
-    char pad0[0x30];
-    f32 speedFactor;
-    char pad30[0x52 - 0x30 - sizeof(f32)];
-    u16 flags;
-};
-
 extern float g_playerDebugThrowHeadingOffset;
 
 extern float g_playerFlyVerticalSpeedDecay;
@@ -321,8 +310,6 @@ struct Desc;
 
 
 
-struct PlayerGroundContactView;
-typedef struct PlayerGroundContactView PlayerGroundContactView;
 
 struct Desc;
 

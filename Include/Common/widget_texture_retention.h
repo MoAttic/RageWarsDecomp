@@ -4,9 +4,6 @@
 #include "Common/runtime_declarations.h"
 extern void Node_InitializeResourceState(void);
 
-struct WidgetTextureRetentionView;
-typedef struct WidgetTextureRetentionView WidgetTextureRetentionView;
-
 extern s16 Node_GetResourceLanguageCount(void);
 
 
@@ -56,21 +53,5 @@ struct ManagerFrontendReleaseAllChunkImages {
 };
 
 extern signed char Node_GetFontCharacterHeight(int entry, int index);
-
-struct WidgetTextureRetentionView;
-/**
- * @behavior Partial view of a widget with next and child links, a type and normal, highlighted and pressed state widgets.
- */
-struct WidgetTextureRetentionView {
-    char pad0[4];
-    struct WidgetTextureRetentionView *next;
-    struct WidgetTextureRetentionView *child;
-    char padC[2];
-    u16 type;
-    char pad10[0x1C];
-    struct WidgetTextureRetentionView *normal;
-    struct WidgetTextureRetentionView *highlighted;
-    struct WidgetTextureRetentionView *pressed;
-};
 
 #endif

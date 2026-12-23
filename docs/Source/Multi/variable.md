@@ -33,7 +33,7 @@ Returns: The shared label buffer holding the formatted text.
 ### Multi_AdjustTypedMenuVariable
 
 ```c
-s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInput *menuInput);
+s32 Multi_AdjustTypedMenuVariable(struct MenuBuildEntry *widget, Shared_MenuInput *menuInput);
 ```
 
 Steps the variable by its step on left or right input, clamps it to its range and stores it back by type.

@@ -1855,7 +1855,7 @@ void Node_ReleaseUnretainedTextureEntries(void) {
  * @param siblings nonzero applies the change to the siblings too.
  * @behavior The widget's textures are held in memory or given up, so they are ready when it draws.
  */
-void Node_UpdateWidgetTextureRetention(WidgetTextureRetentionView *widget, s32 load, s32 siblings) {
+void Node_UpdateWidgetTextureRetention(Widget *widget, s32 load, s32 siblings) {
     if (widget == 0) {
         return;
     }
@@ -1865,25 +1865,25 @@ void Node_UpdateWidgetTextureRetention(WidgetTextureRetentionView *widget, s32 l
     if (widget->child != 0) {
         Node_UpdateWidgetTextureRetention(widget->child, load, siblings);
     }
-    switch (widget->type) {
+    switch (widget->kind) {
         case 4:
             break;
         case 3:
             if (load != 0) {
-                Node_GetImageTexture(widget->normal, 3);
+                Node_GetImageTexture(widget->links[0], 3);
             } else {
-                Node_ReleaseRetainedImageSlot(widget->normal);
+                Node_ReleaseRetainedImageSlot(widget->links[0]);
             }
             break;
         case 8:
-            if (widget->normal != 0) {
-                Node_UpdateWidgetTextureRetention(widget->normal, load, 0);
+            if (widget->links[0] != 0) {
+                Node_UpdateWidgetTextureRetention(widget->links[0], load, 0);
             }
-            if (widget->pressed != 0) {
-                Node_UpdateWidgetTextureRetention(widget->pressed, load, 0);
+            if (widget->links[2] != 0) {
+                Node_UpdateWidgetTextureRetention(widget->links[2], load, 0);
             }
-            if (widget->highlighted != 0) {
-                Node_UpdateWidgetTextureRetention(widget->highlighted, load, 0);
+            if (widget->links[1] != 0) {
+                Node_UpdateWidgetTextureRetention(widget->links[1], load, 0);
             }
             break;
     }

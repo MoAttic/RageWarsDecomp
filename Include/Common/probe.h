@@ -94,7 +94,7 @@ typedef struct {
     f32 valueEC;
     f32 collisionExtent; /* +0xF0: 8024E464 returns this for kind 11 collision queries. */
     f32 valueF4; /* 0xF4: player descriptor height */
-    f32 valueF8; /* 0xF8 */
+    f32 kind11InactiveHeight; /* 0xF8: InstHdr_GetInactiveActorHeight returns it for kind 11 */
 } Resource_u1;
 
 /**

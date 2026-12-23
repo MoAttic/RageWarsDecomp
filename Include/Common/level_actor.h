@@ -104,7 +104,6 @@ struct LevelActor {
     u16 *previousModel; /* 0x1F4: the model the actor stood on before its last move */
     u8 pad1F8[0xC];
     struct RouteCursorState routeCursor; /* 0x204: Playerai_InitializeRouteCursor */
-    u16 reserved20A;
     f32 targetHeading; /* 0x20C */
     u8 pad210[0x238 - 0x210];
     union { s16 animationType; u16 typeId; }; /* +0x238: Barrel_GetFacingSide tests the active animation */

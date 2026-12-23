@@ -762,7 +762,7 @@ void Widget_SetPairValues(struct Pair14 *record, s16 first, s16 second) {
  * @param py point y.
  * @behavior Finds the widget under a screen point, trying later siblings, then children, then the node itself. The first widget that accepts the point is stored in the hit pointer.
  */
-void Widget_FindWidgetAtPoint(WidgetPointHitView **hit, WidgetPointHitView *node, sm_dldc args, s32 px, s32 py) {
+void Widget_FindWidgetAtPoint(Widget **hit, Widget *node, sm_dldc args, s32 px, s32 py) {
     if (*hit != 0) {
         return;
     }
@@ -787,7 +787,7 @@ void Widget_FindWidgetAtPoint(WidgetPointHitView **hit, WidgetPointHitView *node
         args.y + node->height < py) {
         return;
     }
-    if (FindKindHandler(node->selector) != 0) {
+    if (FindKindHandler(node->kind) != 0) {
         *hit = node;
     }
 }
@@ -879,12 +879,12 @@ s32 Widget_ListHasFlag100(struct WidgetNode *node) {
  * @param y receives the y total.
  * @behavior Adds the horizontal and vertical offsets of a node and every linked node after it into the two outputs.
  */
-void Widget_SumNodeOffsets(struct WidgetAncestorOffsetView *node, s32 *x, s32 *y) {
+void Widget_SumNodeOffsets(struct Widget *node, s32 *x, s32 *y) {
     s32 sumX = node->x;
     s32 sumY = node->y;
 
-    while (node->next != 0) {
-        node = node->next;
+    while (node->parent != 0) {
+        node = node->parent;
         sumX += node->x;
         sumY += node->y;
     }

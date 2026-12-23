@@ -334,7 +334,7 @@ Returns: zero.
 ### Timer_LatchControllerRequest
 
 ```c
-s32 Timer_LatchControllerRequest(struct PakControllerRequestView *record);
+s32 Timer_LatchControllerRequest(struct MenuBuildEntry *record);
 ```
 
 Latches a controller request from the start button.
@@ -370,7 +370,7 @@ Returns: nonzero once a request is latched.
 ### Timer_GetChannelAndResult
 
 ```c
-s32 Timer_GetChannelAndResult(struct PakChannelResultView *record, s32 *out);
+s32 Timer_GetChannelAndResult(struct MenuBuildEntry *record, s32 *out);
 ```
 
 Gives the working channel and its status.
@@ -831,6 +831,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [pak_load](../../../Include/Menu/pak_load.md), [pak_profile_prompt_views](../../../Include/Menu/pak_profile_prompt_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../Ai/cteamselect.md)
+- Uses: [game_session](../../../Include/Common/game_session.md), [pak_save_text](../../../Include/Common/pak_save_text.md), [pakqueuestate](../../../Include/Common/pakqueuestate.md), [snapshot_payload](../../../Include/Menu/Pak/snapshot_payload.md), [built_menu](../../../Include/Menu/built_menu.md), [pak_load](../../../Include/Menu/pak_load.md), [pak_profile_prompt_views](../../../Include/Menu/pak_profile_prompt_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [cteamselect](../../Ai/cteamselect.md)
 - Used By: none
 - Related Blobs: none

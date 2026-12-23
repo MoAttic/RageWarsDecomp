@@ -102,18 +102,6 @@ typedef struct SessionHandlerRow {
 } SessionHandlerRow;
 
 /**
- * Session fields the player item reset reads.
- *
- * @behavior Holds the first byte of the player pool and of the actor pools.
- */
-struct SessionPlayerItemResetView {
-    char pad0[0x25580];
-    char playerPool;
-    char padAfterPlayerPool[0x255C8 - 0x25580 - sizeof(char)];
-    char actorPools;
-};
-
-/**
  * Render state of the game session.
  *
  * @behavior Holds the display frame ring, the render settings, the session handle, mode and target, the fade flags and phase, the timer, and the enabled, transition blocked and clock paused flags.

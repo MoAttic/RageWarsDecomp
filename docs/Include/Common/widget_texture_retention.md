@@ -20,18 +20,6 @@ Behavior:
 
 - Partial view of the frontend image manager exposing its chunk image count and its mode word at offset 0x34.
 
-### struct WidgetTextureRetentionView
-
-```c
-struct WidgetTextureRetentionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a widget with next and child links, a type and normal, highlighted and pressed state widgets.
-
 ## Functions
 
 None.

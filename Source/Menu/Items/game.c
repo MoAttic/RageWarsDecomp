@@ -360,8 +360,8 @@ void Items_ResetScreenModeFadeCooldown(void) {
 char *Items_GetPlayerSettingsText(struct PlayerSettingsTextHolder *actor) {
     char *name = g_playerPartnerNameFallback.text;
 
-    if (actor->owner != 0 && actor->owner->settings != 0) {
-        name = actor->owner->settings->text;
+    if (actor->owner != 0 && actor->owner->options != 0) {
+        name = actor->owner->options->text;
     }
     return name;
 }
@@ -426,8 +426,8 @@ s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item) {
 s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option7B = Menu_AdjustValue(holder, settings->option7B, 1, 0, 1, 1);
     return 0;
@@ -443,8 +443,8 @@ s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHo
 s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     switch (settings->option7B) {
     case 0:
@@ -467,8 +467,8 @@ s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSe
 s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option7C = Menu_AdjustValue(holder, settings->option7C, 1, 0, 1, 1);
     return 0;
@@ -485,8 +485,8 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     if (settings->option7C != 0) {
         if (settings->option7C == 1) {
@@ -508,8 +508,8 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct
 s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option7D = Menu_AdjustValue(holder, settings->option7D, 1, 0, 1, 1);
     return 0;
@@ -525,8 +525,8 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHol
 s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     switch (settings->option7D) {
     case 0:
@@ -549,8 +549,8 @@ s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSet
 s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option7E = Menu_AdjustValue(holder, settings->option7E, 1, 0, 1, 1);
     return 0;
@@ -566,8 +566,8 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder
 s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     switch (settings->option7E) {
     case 0:
@@ -739,8 +739,8 @@ s32 Items_AdjustPackedGameOption(void *first, void *second) {
 s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option79 = Menu_AdjustValue(holder, settings->option79, 8, 8, 248, 0);
     return 0;
@@ -758,8 +758,8 @@ s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, struct Play
     s32 step;
     char *text;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     step = (settings->option79 - 128) / 8;
     if (step == 0) {
@@ -814,8 +814,8 @@ field->text[g_gameSettings.language]
 s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     settings->option7A = Menu_AdjustValue(holder, settings->option7A, 8, 8, 248, 0);
     return 0;
@@ -833,8 +833,8 @@ s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, struct Player
     s32 step;
     char *text;
 
-    if (holder->owner != 0 && holder->owner->settings != 0) {
-        settings = holder->owner->settings;
+    if (holder->owner != 0 && holder->owner->options != 0) {
+        settings = holder->owner->options;
     }
     step = (settings->option7A - 128) / 8;
     if (step == 0) {
@@ -891,7 +891,7 @@ s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct Playe
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->owner != 0) {
-        settings = holder->owner->settings;
+        settings = holder->owner->options;
     }
     if (settings->flag82 == 1) {
         field->text = g_weaponSelectQuickText;
@@ -912,7 +912,7 @@ s32 Items_ToggleQuickWeaponSelect(void *entry, struct PlayerSettingsTextHolder *
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
     if (holder->owner != 0) {
-        settings = holder->owner->settings;
+        settings = holder->owner->options;
     }
     if (settings->flag82 == 1) {
         settings->flag82 = 0;

@@ -7,7 +7,6 @@
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/music_track_volume.h"
-#include "Common/measured_storage.h"
 
 struct HeapArena_Heap;
 /**

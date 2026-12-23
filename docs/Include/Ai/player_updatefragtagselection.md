@@ -20,18 +20,6 @@ Behavior:
 
 - The frag tag selection reads a block's flags and value through this layout.
 
-### struct PlayerSettingsOwnerView
-
-```c
-struct PlayerSettingsOwnerView
-```
-
-A player's owner record with its settings pointer.
-
-Behavior:
-
-- The frag tag selection reaches a player's settings through this layout.
-
 ## Functions
 
 None.

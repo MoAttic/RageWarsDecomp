@@ -158,7 +158,6 @@ typedef struct RecordSmpButtonEnsureButtonWrapper RecordSmpButtonEnsureButtonWra
 
 struct Key;
 struct MenuListWidget;
-struct SmpButtonOwnerView;
 
 struct MenuWidget;
 

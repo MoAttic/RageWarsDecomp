@@ -64,6 +64,8 @@ struct MenuBuildEntry {
         s32 resource;
         char *text; /* label entries hold their text pointer here */
         struct Binding *binding; /* binding entries hold the control binding they edit here */
+        void *table; /* entries whose text is chosen at run time hold the address of the text slot or table here */
+        struct Variable *variable; /* debug variable entries hold the variable they adjust here */
     };
     struct MenuBuildItem *definition;
     union {

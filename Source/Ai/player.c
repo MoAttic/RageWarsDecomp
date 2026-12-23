@@ -803,13 +803,13 @@ void Playerai_ApplyProjectileStatus(void *playerObject, void *linkedActor, s32 s
  * @param camera Camera, unused.
  * @behavior A red prism shows above the player on screen.
  */
-void Player_DrawRedMarkerPrism(PlayerMarkerPrismView *player, void *camera) {
+void Player_DrawRedMarkerPrism(Player *player, void *camera) {
     s32 red;
     s32 low;
     s32 high;
 
-    if (player->marker != 0) {
-        gSPMatrix(g_displayListCursor++, &player->views[g_lightingBufferIndex], G_MTX_LOAD);
+    if (player->overlayState != 0) {
+        gSPMatrix(g_displayListCursor++, &player->lasers[g_lightingBufferIndex], G_MTX_LOAD);
         gDPPipeSync(g_displayListCursor++);
         Geometry_InvalidateMaterialKeys();
         Geometry_SetModePreset(14);
@@ -908,8 +908,8 @@ void Player_DrawRedMarkerPrism(PlayerMarkerPrismView *player, void *camera) {
         gSP1Triangle(g_displayListCursor++, 3, 6, 7, 0);
         gSP1Triangle(g_displayListCursor++, 3, 0, 7, 0);
         gSP1Triangle(g_displayListCursor++, 0, 7, 4, 0);
-        if (player->second != 0) {
-            Fx_DrawRedParticleQuad((u32)&player->markers[g_lightingBufferIndex]);
+        if (player->aimTarget != 0) {
+            Fx_DrawRedParticleQuad((u32)&player->dots[g_lightingBufferIndex]);
         }
     }
 }

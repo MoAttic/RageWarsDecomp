@@ -87,7 +87,7 @@ Parameters:
 ### Player_DrawRedMarkerPrism
 
 ```c
-void Player_DrawRedMarkerPrism(PlayerMarkerPrismView *player, void *camera);
+void Player_DrawRedMarkerPrism(Player *player, void *camera);
 ```
 
 Draws the red marker prism of a player with its buffered view matrix.

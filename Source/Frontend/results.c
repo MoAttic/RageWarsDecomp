@@ -1182,9 +1182,6 @@ void Results_UpdateResultsHeading(void) {
 }
 
 /* unit RESULTS_MARKLINKEDTRIALSAVAILABLE.CPP */
-#undef g_gameSettingsView
-#define g_gameSettingsView (*(struct GameSettingsModeStatusView *)&g_gameSettings)
-
 /* Grants unowned unlocks for the completed game using its mode and player kind. */
 
 
@@ -1194,18 +1191,18 @@ void Results_UpdateResultsHeading(void) {
  * @behavior Flags the trials unlocked by a finished trial as pending. Trials the player already owns stay as they are.
  */
 void Results_MarkLinkedTrialsAvailable(void *trialBits) {
-    struct GameSettingsModeStatusView *globals;
+    struct Shared_Game *globals;
     struct TableFrontendMarkLinkedTrialsAvailable *table;
     unsigned int category;
     s32 kind;
     s32 value;
     s32 i;
 
-    category=(uintptr_t)&g_gameSettingsView;
-    globals=(struct GameSettingsModeStatusView *)category;
-    switch (globals->mode) {
+    category=(uintptr_t)&g_gameSettings;
+    globals=(struct Shared_Game *)category;
+    switch (globals->controllerMode) {
     case 1:
-        kind = globals->status[g_trialCatalogueScreen->player].kind;
+        kind = globals->playerSettings[g_trialCatalogueScreen->player].character;
         category = 0;
         break;
     case 2:

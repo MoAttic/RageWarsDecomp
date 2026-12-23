@@ -2244,7 +2244,7 @@ void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
     match = g_gameSession.match.rules;
     team = -1;
     if (match->teams != 0 || match->teamRule != 0) {
-        team = ((struct Record *) ((struct PlayerSettingsOwnerView *) Gsky_FindScreenMessage(view))->settings)->team;
+        team = ((struct Player *) Gsky_FindScreenMessage(view))->record->team;
     }
     Geometry_BeginModelBatch();
     for (player = game->transientPlayers; player != 0; player = ((Player *)(player))->next) {

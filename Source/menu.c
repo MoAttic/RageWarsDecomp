@@ -303,7 +303,7 @@ int Menu_ReturnZeroGerman(void) {
  * @behavior Draws nothing when the bounds are off screen, narrows the clip rectangle to the widget when it asks for clipping, and restores the clip after drawing.
  */
 void Menu_DrawClippedWidgetSiblings(void *widget, sm_dldc args) {
-    NumericWidgetChildView *record = widget;
+    Widget *record = widget;
     struct WidgetRect first;
     struct WidgetRect basis;
     struct WidgetRect value;
@@ -319,7 +319,7 @@ void Menu_DrawClippedWidgetSiblings(void *widget, sm_dldc args) {
             N64Eng_SetClipBounds(transformed.left, transformed.top, transformed.right, transformed.bottom);
             changed = 1;
         }
-        Widget_DrawVisibleSiblings(record->firstChild, args);
+        Widget_DrawVisibleSiblings(record->child, args);
         if (changed != 0) {
             N64Eng_SetClipBounds(value.left, value.top, value.right, value.bottom);
         }
