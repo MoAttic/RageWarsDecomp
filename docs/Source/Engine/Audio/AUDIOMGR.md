@@ -14,7 +14,11 @@ Source: `Include/Engine/Audio/AUDIOMGR.h`, `Source/Engine/Audio/AUDIOMGR.c`
 struct AudioFrameTask
 ```
 
-No docblock yet.
+Audio task queued for one frame.
+
+Behavior:
+
+- Holds an owner, a task id, a 64 byte payload, and a base pointer with an offset.
 
 ## Functions
 

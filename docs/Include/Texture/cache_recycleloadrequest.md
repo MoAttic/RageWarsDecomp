@@ -14,7 +14,11 @@ Source: `Include/Texture/cache_recycleloadrequest.h`
 struct EntryList
 ```
 
-No docblock yet.
+List of cache eviction entries.
+
+Behavior:
+
+- The cache reads the first eviction entry through this layout.
 
 ### struct ResourceLoadWorker
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ResourceLoadWorker
 ```
 
-No docblock yet.
+Resource-loader thread, its request queue, message slots and stack.
+
+Behavior:
+
+- The resource loader thread keeps its request queue, messages, stack and last request frame in this record.
 
 ### struct ResourceRequest
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ResourceRequest
 ```
 
-No docblock yet.
+Request to the resource loader.
+
+Behavior:
+
+- The loader calls the dispatch function with its argument and answers on the reply queue.
 
 ## Functions
 

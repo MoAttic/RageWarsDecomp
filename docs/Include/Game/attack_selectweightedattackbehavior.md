@@ -14,7 +14,11 @@ Source: `Include/Game/attack_selectweightedattackbehavior.h`
 struct WeightSource
 ```
 
-No docblock yet.
+Three weights of an attack choice.
+
+Behavior:
+
+- Attack selection reads the first, second and third weight from this layout.
 
 ### struct WeightedAttackSelectionBrainView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct WeightedAttackSelectionBrainView
 ```
 
-No docblock yet.
+Brain fields used to select a weighted attack.
+
+Behavior:
+
+- Attack selection reads the actor and writes the selected behavior through this layout.
 
 ### struct AttackBehaviorDefinitionView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct AttackBehaviorDefinitionView
 ```
 
-No docblock yet.
+Attack behavior definition field.
+
+Behavior:
+
+- Attack selection reads the address of the attack definition through this layout.
 
 ## Functions
 

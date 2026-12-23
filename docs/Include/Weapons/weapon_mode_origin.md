@@ -14,7 +14,11 @@ Source: `Include/Weapons/weapon_mode_origin.h`
 struct WeaponModeByteView
 ```
 
-No docblock yet.
+Measured 1-byte access at 0x34; storage view, complete object unknown.
+
+Behavior:
+
+- Weapon code reads the mode byte through this layout.
 
 ### struct WeaponOriginScalarView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct WeaponOriginScalarView
 ```
 
-No docblock yet.
+Measured 4-byte access at 0x128; storage view, complete object unknown.
+
+Behavior:
+
+- Weapon code reads the origin scalar through this layout.
 
 ## Functions
 

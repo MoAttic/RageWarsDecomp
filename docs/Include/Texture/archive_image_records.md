@@ -14,7 +14,11 @@ Source: `Include/Texture/archive_image_records.h`
 struct ArchiveTextureDataEntryView
 ```
 
-No docblock yet.
+Entry of the archive texture data.
+
+Behavior:
+
+- The texture loader reads the flags of an entry through this layout.
 
 ### struct ImageHeader
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ImageHeader
 ```
 
-No docblock yet.
+Header of an image.
+
+Behavior:
+
+- Texture code reads the shifts, scale, size, format and data of the image through this layout.
 
 ## Functions
 

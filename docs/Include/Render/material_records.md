@@ -14,7 +14,11 @@ Source: `Include/Render/material_records.h`
 struct PackedMaterialHalfwordView
 ```
 
-No docblock yet.
+Packed material halfword.
+
+Behavior:
+
+- Material code reads the spread high word through this layout.
 
 ## Functions
 

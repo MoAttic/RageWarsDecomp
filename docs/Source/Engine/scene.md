@@ -116,7 +116,15 @@ No docblock yet.
 void Scene_UpdateAndDrawWorld(void *world);
 ```
 
-No docblock yet.
+Updates and draws the world for one frame.
+
+Behavior:
+
+- Updates the lit geometry key flags from the lighting settings, clearing the caches when they changed. It updates the actors and the round state, then draws the active views and updates the static event instances unless the world is frozen. It unlocks the section resources and draws the transition overlay.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_UpdateActorsAndRoundState
 
@@ -124,7 +132,15 @@ No docblock yet.
 void Scene_UpdateActorsAndRoundState(Shared_World *world);
 ```
 
-No docblock yet.
+Updates every registered actor and the round state.
+
+Behavior:
+
+- Walks the registered actors, running the update of each with its frame time. Actors flagged 0x2000 also update their root displacement. It then retires finished sounds of the voice pool.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_DrawTransparentObjects
 
@@ -132,7 +148,16 @@ No docblock yet.
 void Scene_DrawTransparentObjects(Shared_World *world, void *camera);
 ```
 
-No docblock yet.
+Draws the transparent objects of the world.
+
+Behavior:
+
+- Calls the cached transparent list when there is one, then draws each drawable object by its kind and flushes the model batch.
+
+Parameters:
+
+- `world`: World.
+- `camera`: Camera used.
 
 ### Scene_FindFloorPolygon
 
@@ -140,7 +165,18 @@ No docblock yet.
 s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos);
 ```
 
-No docblock yet.
+Finds the floor polygon under a position.
+
+Behavior:
+
+- Walks the terrain cells that hold the position and returns the highest polygon with flag 0x40 clear that holds it.
+
+Parameters:
+
+- `world`: World.
+- `pos`: Position.
+
+Returns: The polygon, or 0.
 
 ### Scene_CollectLevelSwitches
 
@@ -148,7 +184,15 @@ No docblock yet.
 void Scene_CollectLevelSwitches(Shared_World *world);
 ```
 
-No docblock yet.
+Collects the level switch actors of the world.
+
+Behavior:
+
+- Clears the switch list and scans the actors for definitions of type 13, including the stage preset kinds, and stores up to 16 of them.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_LoadLevelResources
 
@@ -156,7 +200,17 @@ No docblock yet.
 void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition);
 ```
 
-No docblock yet.
+Loads the resources of a level.
+
+Behavior:
+
+- Loads the level's sections, models, actors, sectors and navigation data into the world and initializes its pools, links and views. It sets the world mode to 4 when it ends.
+
+Parameters:
+
+- `table`: World resource state.
+- `target`: Level to load.
+- `allowTransition`: Nonzero to allow the transition.
 
 ### Scene_DispatchEnabledEntityTrigger
 
@@ -164,7 +218,16 @@ No docblock yet.
 void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity);
 ```
 
-No docblock yet.
+Dispatches the trigger of an enabled entity.
+
+Behavior:
+
+- Reads the entity's enable bit from the level's bit sections and returns when the bit is clear or the entity's flag byte is set. Otherwise it dispatches the trigger.
+
+Parameters:
+
+- `world`: World.
+- `entity`: Entity.
 
 ### Engine_TestInstanceBit
 
@@ -180,7 +243,16 @@ No docblock yet.
 void Scene_BuildPlacedInstances(Shared_World *world, void ***handle);
 ```
 
-No docblock yet.
+Builds the placed instances of a section.
+
+Behavior:
+
+- Sets up the props and simple instances of the section from its records and samples the volume lighting of each simple instance. It replaces the resource block.
+
+Parameters:
+
+- `world`: World.
+- `handle`: Section resource handle.
 
 ### Scene_UpdateActorVisibility
 
@@ -188,7 +260,15 @@ No docblock yet.
 void Scene_UpdateActorVisibility(Shared_World *world);
 ```
 
-No docblock yet.
+Updates the visibility of the world's actors.
+
+Behavior:
+
+- For the actors of the current cursor range it tests the scene mask and the view and sets their active state, updates the scene effects and advances the kind 1 cursor, wrapping at the count.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_RequestVisibleGridSections
 
@@ -196,7 +276,15 @@ No docblock yet.
 void Scene_RequestVisibleGridSections(Shared_World *world);
 ```
 
-No docblock yet.
+Requests the grid sections that cameras can see.
+
+Behavior:
+
+- For each viewer it works out the range of grid cells in view and requests the sector resources of those cells, storing the sector count.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_BuildCachedGeometry
 
@@ -204,7 +292,15 @@ No docblock yet.
 void Scene_BuildCachedGeometry(Shared_World *world);
 ```
 
-No docblock yet.
+Builds the cached geometry pack of the world.
+
+Behavior:
+
+- Records the resource list, the props and the opaque display commands into the cached geometry pack and restores the display list cursor.
+
+Parameters:
+
+- `world`: World.
 
 ### Scene_DrawCachedOpaqueGeometry
 
@@ -212,7 +308,16 @@ No docblock yet.
 void Scene_DrawCachedOpaqueGeometry(Shared_World *scene, void *camera);
 ```
 
-No docblock yet.
+Draws the world's cached opaque geometry.
+
+Behavior:
+
+- Builds the cached geometry first when it is missing. It calls the cached geometry list and builds the two cached display lists on first use, then calls the first one.
+
+Parameters:
+
+- `scene`: World.
+- `camera`: Camera used.
 
 ### SceneFindShip
 
@@ -228,7 +333,16 @@ No docblock yet.
 void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera);
 ```
 
-No docblock yet.
+Draws the instances of the sectors in view.
+
+Behavior:
+
+- In local mode it draws the cached opaque geometry. Otherwise it sets the clip ratios and, for each sector in view, draws the props that pass the scene mask, the visibility grid and the frustum, fades them by distance and queues the translucent ones. It then draws the visible simple instances and flushes the model batch.
+
+Parameters:
+
+- `world`: World.
+- `camera`: Camera used.
 
 ---
 

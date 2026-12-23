@@ -14,7 +14,11 @@ Source: `Include/Render/weapon_initializechargeandstartupcues_data.h`
 struct PlayerForceMarkerCounterView
 ```
 
-No docblock yet.
+Player event counter of the force marker.
+
+Behavior:
+
+- Weapon startup reads the event counter through this layout.
 
 ### struct PlayerTintBlendStateView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PlayerTintBlendStateView
 ```
 
-No docblock yet.
+Player fields used by the tint blend.
+
+Behavior:
+
+- Weapon startup reads the health and the reaction reserve through this layout.
 
 ### struct PlayerEffectTimerSet
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct PlayerEffectTimerSet
 ```
 
-No docblock yet.
+Effect timers of a player.
+
+Behavior:
+
+- Weapon startup reads the five effect timers through this layout.
 
 ### struct PlayerAlternateFireStateView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PlayerAlternateFireStateView
 ```
 
-No docblock yet.
+Player fields of the alternate fire state.
+
+Behavior:
+
+- Weapon startup reads the health and the alternate fire marker through this layout.
 
 ### struct PlayerWeaponDelayStateView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct PlayerWeaponDelayStateView
 ```
 
-No docblock yet.
+Player fields of the delayed damage.
+
+Behavior:
+
+- Weapon code reads the damage state, delayed damage, its timer and the source through this layout.
 
 ### struct PlayerForceMarkerHandleView
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct PlayerForceMarkerHandleView
 ```
 
-No docblock yet.
+Player field that selects the force marker model.
+
+Behavior:
+
+- Weapon startup reads the model selector through this layout.
 
 ### struct PlayerWeaponTransitionParameterView
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct PlayerWeaponTransitionParameterView
 ```
 
-No docblock yet.
+Player field of the weapon transition.
+
+Behavior:
+
+- Weapon startup reads the transition parameter through this layout.
 
 ### struct PlayerForceMarkerMatrixView
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct PlayerForceMarkerMatrixView
 ```
 
-No docblock yet.
+Player view matrix of the force marker.
+
+Behavior:
+
+- Weapon startup reads the view matrix through this layout.
 
 ### struct PlayerForceMarkerOwnerView
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct PlayerForceMarkerOwnerView
 ```
 
-No docblock yet.
+Player field that holds the transform owner.
+
+Behavior:
+
+- Weapon startup reaches the transform owner through this layout.
 
 ### struct PlayerLoopingSoundHandleView
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct PlayerLoopingSoundHandleView
 ```
 
-No docblock yet.
+Player field of the looping sound.
+
+Behavior:
+
+- Weapon startup reads the handle of the primary looping sound through this layout.
 
 ### struct PlayerForceMarkerStateView
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct PlayerForceMarkerStateView
 ```
 
-No docblock yet.
+Player field of the force marker timer.
+
+Behavior:
+
+- Weapon startup reads the remaining time through this layout.
 
 ## Functions
 

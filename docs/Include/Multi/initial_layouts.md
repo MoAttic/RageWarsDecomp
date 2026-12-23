@@ -14,7 +14,11 @@ Source: `Include/Multi/initial_layouts.h`
 struct FlagOwnerMultiResetPlayerGameOverTimer
 ```
 
-No docblock yet.
+Owner whose flags the game over timer reset changes.
+
+Behavior:
+
+- The timer reset clears a flag bit of the owner through this layout.
 
 ### struct HolderMultiResetPlayerGameOverTimer
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct HolderMultiResetPlayerGameOverTimer
 ```
 
-No docblock yet.
+Holder of the game over timer owner.
+
+Behavior:
+
+- The timer reset reaches its owner through this layout.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/data_overlay_layouts.h`
 struct OverlayScissorRect
 ```
 
-No docblock yet.
+Scissor rectangle of an overlay screen.
+
+Behavior:
+
+- Overlay code reads the left, top, right and bottom edges of the clip area from this record.
 
 ### struct OverlayTrialWidgetGroup
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct OverlayTrialWidgetGroup
 ```
 
-No docblock yet.
+Resources of one trial widget group.
+
+Behavior:
+
+- The trial menu reads the first, second and optional resource of a widget group from this record.
 
 ### struct OverlayTrialStage
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct OverlayTrialStage
 ```
 
-No docblock yet.
+One stage of a trial and its neighbors.
+
+Behavior:
+
+- The trial menu reads the stage's resource, kind and the four neighboring stages from this record.
 
 ## Functions
 

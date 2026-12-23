@@ -14,7 +14,11 @@ Source: `Include/Engine/Unicol/instcol.h`, `Source/Engine/Unicol/instcol.c`
 struct Query
 ```
 
-No docblock yet.
+Cylinder query used for the instance collision.
+
+Behavior:
+
+- Holds the radius, the bottom and top heights with two alternate pairs, the horizontal bounds and a flag.
 
 ### struct SortedCandidate
 
@@ -56,7 +60,17 @@ No docblock yet.
 void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelActor *entity);
 ```
 
-No docblock yet.
+Tests whether a moving actor touches an entity.
+
+Behavior:
+
+- Compares the sweep's bounds with the entity's and, when they overlap, tests the actor's motion against the entity's shape. On a contact it stores the contact polygon and the hit point in the motion's collision state.
+
+Parameters:
+
+- `motion`: Moving actor.
+- `sweep`: Sweep bounds.
+- `entity`: Entity to test.
 
 ### CInstanceCollision_TraceInteractiveActors
 
@@ -64,7 +78,15 @@ No docblock yet.
 void CInstanceCollision_TraceInteractiveActors(char *obj);
 ```
 
-No docblock yet.
+Traces an actor's motion against the interactive actors.
+
+Behavior:
+
+- Returns when the surface has no instance behavior or is excluded. It builds the sweep query and tests the entities of the world's interactive list whose type matches the surface flags.
+
+Parameters:
+
+- `obj`: Moving actor.
 
 ### CInstanceCollision_BuildSweepQuery
 
@@ -72,7 +94,16 @@ No docblock yet.
 void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, f32 *queryStorage);
 ```
 
-No docblock yet.
+Builds the sweep query of a moving actor.
+
+Behavior:
+
+- Stores the radius and the bottom and top heights for the actor, at its start and its end, and the horizontal bounds of its sweep widened by the radius. The flag is bit 0x400 of the surface flags.
+
+Parameters:
+
+- `motion`: Moving actor.
+- `queryStorage`: Receives the query.
 
 ### CInstanceCollision_TestBoxFaces
 
@@ -80,7 +111,23 @@ No docblock yet.
 s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContactActor *actor, CVector3 *origin, CVector3 *vertices, BoxContactTransform *transform, s32 index);
 ```
 
-No docblock yet.
+Tests a ray against the six faces of a box.
+
+Behavior:
+
+- For each face it builds its corners and normal and tests the ray against the face, recording the nearest hit. A hit delivers the contact effect and pushes a player hit by a projectile.
+
+Parameters:
+
+- `ray`: Ray with the projectile.
+- `bounds`: Box bounds.
+- `actor`: Actor that owns the box.
+- `origin`: Origin of the box.
+- `vertices`: Eight box vertices.
+- `transform`: Transform of the box, may be null.
+- `index`: Face index to record.
+
+Returns: Nonzero when a face was hit.
 
 ### CInstanceCollision_TraceActorBounds
 
@@ -88,7 +135,18 @@ No docblock yet.
 void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *actor, CVector3 *origin, Box *bounds);
 ```
 
-No docblock yet.
+Traces a ray against an actor's bounding box.
+
+Behavior:
+
+- Builds the eight corners of the actor's box, rotated by its transform when it has one, and tests the six faces.
+
+Parameters:
+
+- `ray`: Ray with the projectile.
+- `actor`: Actor that owns the box.
+- `origin`: Origin of the box.
+- `bounds`: Bounding box.
 
 ### InstCol_ProcessEntityContacts
 
@@ -96,7 +154,15 @@ No docblock yet.
 void InstCol_ProcessEntityContacts(HitSelf *self);
 ```
 
-No docblock yet.
+Processes the entities that an instance touches this frame.
+
+Behavior:
+
+- Returns unless the instance state is active. It walks the candidate entries and tests each. A player candidate outside local mode uses the sweep query, and others trace the bounds against the instance's box.
+
+Parameters:
+
+- `self`: Instance.
 
 ### CCollision_ExpandBoxCoordinates
 
@@ -106,6 +172,15 @@ void CCollision_ExpandBoxCoordinates(float *s, float *d);
 
 Expand six source floats into the fixed 24-float vertex pattern.
 
+Behavior:
+
+- Copies the minimum and maximum x, y and z into 24 floats in the corner order of the box.
+
+Parameters:
+
+- `s`: Six extents.
+- `d`: Receives 24 floats.
+
 ### CRenderSortRecord_Swap
 
 ```c
@@ -114,6 +189,15 @@ void CRenderSortRecord_Swap(RenderSortRecord *left, RenderSortRecord *right);
 
 Swap two eight-byte pairs.
 
+Behavior:
+
+- Exchanges the contents of the two records.
+
+Parameters:
+
+- `left`: First record.
+- `right`: Second record.
+
 ### CRenderSortRecord_CompareDepth
 
 ```c
@@ -121,6 +205,17 @@ int CRenderSortRecord_CompareDepth(RenderSortRecord *left, RenderSortRecord *rig
 ```
 
 Order two render-sort records by depth.
+
+Behavior:
+
+- Returns -1 when the left depth is below the right depth and 1 otherwise.
+
+Parameters:
+
+- `left`: First record.
+- `right`: Second record.
+
+Returns: -1 or 1.
 
 ---
 

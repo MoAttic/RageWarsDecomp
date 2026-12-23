@@ -14,7 +14,11 @@ Source: `Include/options.h`, `Source/options.c`
 struct MatchOptionsScreen
 ```
 
-No docblock yet.
+Match options screen state.
+
+Behavior:
+
+- The match options screen keeps its transition state, widgets and count limits in this record.
 
 ## Functions
 
@@ -24,7 +28,13 @@ No docblock yet.
 s32 Options_CreateOptionsPage(void);
 ```
 
-No docblock yet.
+Builds the options page with its lists and sliders.
+
+Behavior:
+
+- The page shows the blood mode, split screen and other lists and sliders at the values held in the game settings.
+
+Returns: Result of the page creation.
 
 ### Options_OpenOptionsScreen
 
@@ -32,7 +42,17 @@ No docblock yet.
 s32 Options_OpenOptionsScreen(void *node);
 ```
 
-No docblock yet.
+Opens the options screen on its first page.
+
+Behavior:
+
+- The screen state is allocated, music playback is switched and other audio stopped, and the tabs are placed for page one of four.
+
+Parameters:
+
+- `node`: Root of the menu tree.
+
+Returns: Result of the open.
 
 ---
 

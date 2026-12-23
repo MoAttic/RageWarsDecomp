@@ -14,7 +14,11 @@ Source: `Include/Anim/collision_ray.h`
 struct Ray180
 ```
 
-No docblock yet.
+Collision ray with its reach, radius and hit results.
+
+Behavior:
+
+- A ray collision query reads the ray's start, end, radius and flags and writes the nearest hit through this layout.
 
 ### struct ElementE8
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ElementE8
 ```
 
-No docblock yet.
+One collision element of a model.
+
+Behavior:
+
+- Ray tests read the element's transform, resource, bounding box and flags through this layout.
 
 ### struct Hit8
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Hit8
 ```
 
-No docblock yet.
+A ray hit on an element.
+
+Behavior:
+
+- A ray test reports the element it hit and the distance along the ray.
 
 ### struct PlatformCollisionEntryOwner
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PlatformCollisionEntryOwner
 ```
 
-No docblock yet.
+Owner of the platform collision entries.
+
+Behavior:
+
+- Platform collision finds its entry array through the owner.
 
 ### struct ActorCPlatformCollisionTraceShape
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ActorCPlatformCollisionTraceShape
 ```
 
-No docblock yet.
+Actor fields used to trace a platform's collision shape.
+
+Behavior:
+
+- The platform trace reads the owner, radius, shape and movement of the actor through this layout.
 
 ### struct EntryC
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct EntryC
 ```
 
-No docblock yet.
+Collision entry that names a resource and rectangle.
+
+Behavior:
+
+- A collision entry points at its resource and rectangle.
 
 ### struct CollisionShapeDefinition
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct CollisionShapeDefinition
 ```
 
-No docblock yet.
+Definition of a collision shape.
+
+Behavior:
+
+- Collision code reads the shape's kind, radius, half sizes, height and center from this record.
 
 ### struct PlatformCollisionQuery
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct PlatformCollisionQuery
 ```
 
-No docblock yet.
+Query record of platform collision.
+
+Behavior:
+
+- A platform collision query carries its result words, the owner and the entry index.
 
 ### struct PlatformHeightView
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct PlatformHeightView
 ```
 
-No docblock yet.
+Cylinder radius used for platform height.
+
+Behavior:
+
+- Platform height tests read the cylinder radius through this layout.
 
 ### struct Footprint
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct Footprint
 ```
 
-No docblock yet.
+Four corner footprint of an object.
+
+Behavior:
+
+- Collision code reads the four footprint corners and the winding of the footprint.
 
 ### struct ActorB0
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct ActorB0
 ```
 
-No docblock yet.
+Actor fields used by collision.
+
+Behavior:
+
+- Collision code reads the actor's height, flag pointer and data pointer through this layout.
 
 ### struct PlatformRadiusMovementView
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct PlatformRadiusMovementView
 ```
 
-No docblock yet.
+Radius and movement of a platform actor.
+
+Behavior:
+
+- Platform code reads the actor's radius and movement vector through this layout.
 
 ### struct PlatformMovementView
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct PlatformMovementView
 ```
 
-No docblock yet.
+Movement vector of a platform actor.
+
+Behavior:
+
+- Platform code reads the actor's movement vector through this layout.
 
 ### struct RayCornerBounds
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct RayCornerBounds
 ```
 
-No docblock yet.
+The eight corners of a bounding box.
+
+Behavior:
+
+- Ray tests receive the box as eight corner points.
 
 ### struct CollisionKindValueRecord
 
@@ -126,7 +182,11 @@ No docblock yet.
 struct CollisionKindValueRecord
 ```
 
-No docblock yet.
+Collision record of a kind and a value.
+
+Behavior:
+
+- Collision code reads the kind and the value of an entry from this record.
 
 ### struct RayEntryBlock
 
@@ -134,7 +194,11 @@ No docblock yet.
 struct RayEntryBlock
 ```
 
-No docblock yet.
+Block that holds a collision kind and value entry.
+
+Behavior:
+
+- Collision code finds a kind and value entry after the block header.
 
 ### struct SurfaceHit
 
@@ -142,7 +206,11 @@ No docblock yet.
 struct SurfaceHit
 ```
 
-No docblock yet.
+Result of a surface test.
+
+Behavior:
+
+- A surface test reports whether it hit, the hit point, the surface normal and the input and index it tested.
 
 ### struct PlatformSavedCollisionQueryView
 
@@ -150,7 +218,11 @@ No docblock yet.
 struct PlatformSavedCollisionQueryView
 ```
 
-No docblock yet.
+Platform fields that hold a saved collision query.
+
+Behavior:
+
+- Platform code reads the flags and the saved surface hit through this layout.
 
 ### struct CollisionKindRecord
 
@@ -158,7 +230,11 @@ No docblock yet.
 struct CollisionKindRecord
 ```
 
-No docblock yet.
+Collision record with its kind.
+
+Behavior:
+
+- Collision code reads the kind of a record through this layout.
 
 ### struct ContextB0
 
@@ -166,7 +242,11 @@ No docblock yet.
 struct ContextB0
 ```
 
-No docblock yet.
+Context shared by the ray traversal callbacks.
+
+Behavior:
+
+- Traversal callbacks read the ray, its endpoints, reach, step and current element from this context.
 
 ### struct CollisionProbe
 
@@ -174,7 +254,11 @@ No docblock yet.
 struct CollisionProbe
 ```
 
-No docblock yet.
+Probe record used for collision queries.
+
+Behavior:
+
+- A probe carries a position, a floor height, an owner and two flag words for the query.
 
 ### struct QueryE0
 
@@ -182,7 +266,11 @@ No docblock yet.
 struct QueryE0
 ```
 
-No docblock yet.
+Query record with four vectors and a result.
+
+Behavior:
+
+- A query carries its input vectors and writes the result vector, the input and the index.
 
 ### struct ActorCPlatformCollisionPushActorFromBox
 
@@ -190,7 +278,11 @@ No docblock yet.
 struct ActorCPlatformCollisionPushActorFromBox
 ```
 
-No docblock yet.
+Actor fields used when a platform pushes an actor out of a box.
+
+Behavior:
+
+- Pushing reads the actor's flags and writes its movement and saved surface hit through this layout.
 
 ### struct PlatformActivityPhaseView
 
@@ -198,7 +290,11 @@ No docblock yet.
 struct PlatformActivityPhaseView
 ```
 
-No docblock yet.
+Top and bottom of a platform's activity range.
+
+Behavior:
+
+- Platform code reads the top and the bottom of the range through this layout.
 
 ### struct ActorCPlatformCollisionProcessRiderMotion
 
@@ -206,7 +302,11 @@ No docblock yet.
 struct ActorCPlatformCollisionProcessRiderMotion
 ```
 
-No docblock yet.
+Actor fields used to carry a rider with a platform.
+
+Behavior:
+
+- Rider motion reads the actor's owner, flags and previous, current and delta positions through this layout.
 
 ### struct InputCPlatformCollisionLiftActorToSurface
 
@@ -214,7 +314,11 @@ No docblock yet.
 struct InputCPlatformCollisionLiftActorToSurface
 ```
 
-No docblock yet.
+Input record of lifting an actor to a surface.
+
+Behavior:
+
+- Lifting reads the actor's kind, position, floor height, owner and flags from this record.
 
 ### struct ModelF0
 
@@ -222,7 +326,11 @@ No docblock yet.
 struct ModelF0
 ```
 
-No docblock yet.
+Model with its collision elements.
+
+Behavior:
+
+- Ray tests walk the element count and the elements of a model through this layout.
 
 ### struct CollisionVertex
 
@@ -230,7 +338,11 @@ No docblock yet.
 struct CollisionVertex
 ```
 
-No docblock yet.
+One collision vertex.
+
+Behavior:
+
+- Collision code reads the vertex position, clip flags and compressed position pointer from this record.
 
 ## Functions
 

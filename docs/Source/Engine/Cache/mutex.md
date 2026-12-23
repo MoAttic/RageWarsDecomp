@@ -14,7 +14,11 @@ Source: `Include/Engine/Cache/mutex.h`, `Source/Engine/Cache/mutex.c`
 struct MenuRules
 ```
 
-No docblock yet.
+Lock queue view for the resource heap mutex.
+
+Behavior:
+
+- Skips 0x18 bytes of queue header, then holds the single-message backing store pointer and the locked flag that Mutex_InitializeQueueLock initializes.
 
 ## Functions
 

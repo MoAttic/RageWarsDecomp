@@ -14,7 +14,11 @@ Source: `Include/Cache/cache_allocresourceblock.h`
 struct CacheResourceNode
 ```
 
-No docblock yet.
+A cache resource node: its heap allocation, byte size, lock count and state flags.
+
+Behavior:
+
+- The resource cache tracks each resource by its data, size, reference count and flags in this node.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/menu_handlesessionoptionpage.h`
 struct Holder
 ```
 
-No docblock yet.
+Holder of the music preview owner.
+
+Behavior:
+
+- The session option page reaches the music preview owner through this layout.
 
 ## Functions
 

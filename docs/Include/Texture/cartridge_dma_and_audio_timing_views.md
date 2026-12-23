@@ -14,7 +14,11 @@ Source: `Include/Texture/cartridge_dma_and_audio_timing_views.h`
 struct AudioInitializeTiming
 ```
 
-No docblock yet.
+Timing of the audio initialization.
+
+Behavior:
+
+- Audio setup reads the frequency, frame time and sample count from this record.
 
 ### struct Chunk
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Chunk
 ```
 
-No docblock yet.
+One cartridge read chunk.
+
+Behavior:
+
+- The loader reads the source address, destination, length, queue and value of a chunk from this record.
 
 ### struct CartridgeReadRequest
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct CartridgeReadRequest
 ```
 
-No docblock yet.
+Queued cartridge read.
+
+Behavior:
+
+- The cartridge reader reads the device address, buffer, size, reply and links of a request from this record.
 
 ### struct SoundVoiceGroupRecord
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct SoundVoiceGroupRecord
 ```
 
-No docblock yet.
+Voice group of a sound.
+
+Behavior:
+
+- The voice allocator reads the exclusive key, priority and flags of a group from this record.
 
 ### struct AudioDmaState
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct AudioDmaState
 ```
 
-No docblock yet.
+The audio DMA state (libultra dmaNew pattern): the in-use and free cartridge read windows.
+
+Behavior:
+
+- The audio DMA code keeps the lists of used and free read windows in this record.
 
 ### struct CacheCountdownEntry
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct CacheCountdownEntry
 ```
 
-No docblock yet.
+Cache entry with a countdown.
+
+Behavior:
+
+- The cache walks the entries by their next link and reads their state.
 
 ## Functions
 

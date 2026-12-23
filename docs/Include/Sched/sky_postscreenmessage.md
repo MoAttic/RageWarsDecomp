@@ -14,7 +14,11 @@ Source: `Include/Sched/sky_postscreenmessage.h`
 struct Rotor
 ```
 
-No docblock yet.
+Rotor fields of a sky layer.
+
+Behavior:
+
+- Sky code reads the descriptor, mask, angles, throttle, phase, speed and trim through this layout.
 
 ### struct SkyEffectSortValueView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SkyEffectSortValueView
 ```
 
-No docblock yet.
+Sort value of a sky effect.
+
+Behavior:
+
+- Sky code reads the sort value through this layout.
 
 ### struct Reusable
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Reusable
 ```
 
-No docblock yet.
+Reusable object with its counters.
+
+Behavior:
+
+- Sky code reads the collision counter and the reserved words through this layout.
 
 ### struct BlockVirtualFreeVirtualRegion
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct BlockVirtualFreeVirtualRegion
 ```
 
-No docblock yet.
+Request to free a virtual region.
+
+Behavior:
+
+- The pager reads the type, value and data of the request from this record.
 
 ### struct PagerState
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct PagerState
 ```
 
-No docblock yet.
+State of the resource pager.
+
+Behavior:
+
+- The pager keeps its counters, queues, thread stacks, slots, channels, page list and regions in this record.
 
 ### struct Block10
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct Block10
 ```
 
-No docblock yet.
+Pager operation request.
+
+Behavior:
+
+- The pager reads the operation, source address, region and completion queue from this record.
 
 ### struct AnimationInfo
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct AnimationInfo
 ```
 
-No docblock yet.
+Frame count and frames of an animation.
+
+Behavior:
+
+- Animation code reads the frame count and the frames through this layout.
 
 ## Functions
 

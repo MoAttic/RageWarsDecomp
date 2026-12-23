@@ -14,7 +14,11 @@ Source: `Include/Data/sn_link_records.h`
 struct SnLinkMark
 ```
 
-No docblock yet.
+Linker record that marks an offset.
+
+Behavior:
+
+- The linker data reads the opcode and the little endian offset of the mark from this record.
 
 ### struct SnLinkDelta
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SnLinkDelta
 ```
 
-No docblock yet.
+Linker record of an offset with a delta.
+
+Behavior:
+
+- The linker data reads the opcode, the offset and the delta byte from this record.
 
 ### struct SnLinkLine
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SnLinkLine
 ```
 
-No docblock yet.
+Linker record of a source line.
+
+Behavior:
+
+- The linker data reads the opcode, the offset and the line number from this record.
 
 ### struct SnLinkFileLine
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct SnLinkFileLine
 ```
 
-No docblock yet.
+Linker record of a source file and line.
+
+Behavior:
+
+- The linker data reads the opcode, the offset, the line number and the file from this record.
 
 ### struct SnLinkSection
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct SnLinkSection
 ```
 
-No docblock yet.
+Linker record that switches the section.
+
+Behavior:
+
+- The linker data reads the opcode and the section number from this record.
 
 ### struct SnLinkCode
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct SnLinkCode
 ```
 
-No docblock yet.
+Linker record of a run of code.
+
+Behavior:
+
+- The linker data reads the opcode and the code length from this record.
 
 ### struct SnLinkRelocation
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct SnLinkRelocation
 ```
 
-No docblock yet.
+Linker record of a relocation.
+
+Behavior:
+
+- The linker data reads the opcode, the relocation kind and the offset from this record.
 
 ### struct SnLinkReference
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct SnLinkReference
 ```
 
-No docblock yet.
+Linker record that names a symbol or section by index.
+
+Behavior:
+
+- The linker data reads the opcode and the index from this record.
 
 ### struct SnLinkConstant
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct SnLinkConstant
 ```
 
-No docblock yet.
+Linker record of a constant.
+
+Behavior:
+
+- The linker data reads the opcode and the little endian value from this record.
 
 ### struct SnLinkPatch
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct SnLinkPatch
 ```
 
-No docblock yet.
+Linker patch of a symbol.
+
+Behavior:
+
+- The linker data reads the relocation and the symbol it points at from this record.
 
 ### struct SnLinkSectionOffset
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct SnLinkSectionOffset
 ```
 
-No docblock yet.
+Linker patch of a section plus an offset.
+
+Behavior:
+
+- The linker data reads the relocation, the operation, the section and the addend from this record.
 
 ### struct SnLinkSymbolOffset
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct SnLinkSymbolOffset
 ```
 
-No docblock yet.
+Linker patch of a symbol plus an offset.
+
+Behavior:
+
+- The linker data reads the relocation, the operation, the addend and the symbol from this record.
 
 ## Functions
 

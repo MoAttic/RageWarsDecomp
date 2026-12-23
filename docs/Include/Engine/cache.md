@@ -14,7 +14,11 @@ Source: `Include/Engine/cache.h`
 struct HashNode
 ```
 
-No docblock yet.
+One entry of the resource hash table: a chained bucket node.
+
+Behavior:
+
+- Holds a lookup key and its value pointer, with a next link that chains colliding keys in the same bucket.
 
 ## Functions
 

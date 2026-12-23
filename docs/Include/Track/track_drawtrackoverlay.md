@@ -14,7 +14,11 @@ Source: `Include/Track/track_drawtrackoverlay.h`
 struct TrackRequestIds
 ```
 
-No docblock yet.
+Track and variant ids of a request.
+
+Behavior:
+
+- The track overlay reads the track id and the variant id through this layout.
 
 ## Functions
 

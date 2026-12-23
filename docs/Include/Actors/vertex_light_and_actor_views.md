@@ -14,7 +14,11 @@ Source: `Include/Actors/vertex_light_and_actor_views.h`
 struct TriggerSoundIdView
 ```
 
-No docblock yet.
+Trigger field that holds a sound id.
+
+Behavior:
+
+- A trigger reads the sound id it plays through this layout.
 
 ### struct TriggerActorTransformView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TriggerActorTransformView
 ```
 
-No docblock yet.
+Actor position, heading and flags used by triggers.
+
+Behavior:
+
+- A trigger reads the actor's position, yaw and flags through this layout.
 
 ### struct TriggerTargetTransformView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct TriggerTargetTransformView
 ```
 
-No docblock yet.
+Captured target position and heading of a trigger.
+
+Behavior:
+
+- A trigger stores the target's captured position and yaw through this layout.
 
 ### struct TriggerActivationView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct TriggerActivationView
 ```
 
-No docblock yet.
+Enabled flag of a trigger.
+
+Behavior:
+
+- A trigger reads whether it is enabled through this layout.
 
 ### struct Vertex38
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct Vertex38
 ```
 
-No docblock yet.
+One vertex of a 38 byte vertex table.
+
+Behavior:
+
+- Level geometry reads each vertex's position, flags, texture coordinates, normal and alpha from this record.
 
 ### struct Vertices38
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct Vertices38
 ```
 
-No docblock yet.
+A vertex table with its stride and count.
+
+Behavior:
+
+- Level geometry reads the vertex stride and count and then the vertices that follow.
 
 ### struct Light38
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct Light38
 ```
 
-No docblock yet.
+Light record with a direction.
+
+Behavior:
+
+- Level lighting reads the direction bytes of a light from this layout.
 
 ## Functions
 

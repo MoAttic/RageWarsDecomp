@@ -20,6 +20,10 @@ void Match_UpdateMatchCounters(s32 playerIndex, s32 counterIndex);
 
 Increments the capped player match count and, for a qualifying match, the eligible level counter.
 
+Behavior:
+
+- A player's match count rises up to 99999 and a qualifying match raises the level counter once.
+
 Parameters:
 
 - `playerIndex`: Index of the player whose profile rows are updated.
@@ -32,6 +36,10 @@ char *Match_UpdateRankText(s32 index);
 ```
 
 Counts the player's unlocked achievements, stores the rank and returns its version specific title.
+
+Behavior:
+
+- The caller gets the rank title that fits the number of achievements the player has unlocked.
 
 Parameters:
 
@@ -47,6 +55,10 @@ s32 Match_ApplyLevelCompletionReward(s32 index);
 
 Applies the reward for the first completion of the selected level and returns its result code.
 
+Behavior:
+
+- The first completion of a level sets its done flag and gives the reward of the level's preset, and later ones give nothing.
+
 Parameters:
 
 - `index`: Index of the local player profile receiving the reward.
@@ -60,6 +72,10 @@ char *Match_GetResultText(s32 result);
 ```
 
 Maps a reward result code to its localized acquired item text.
+
+Behavior:
+
+- A reward code shows its localized acquired item text, and a negative or unknown code shows nothing.
 
 Parameters:
 

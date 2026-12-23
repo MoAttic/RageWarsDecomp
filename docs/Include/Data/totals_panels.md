@@ -14,7 +14,11 @@ Source: `Include/Data/totals_panels.h`
 struct TotalsPanelWide
 ```
 
-No docblock yet.
+One player's totals panel: the four placing rows, then tags, frags, deaths and suicides, each "<label>:0000".
+
+Behavior:
+
+- The totals screen shows one player's placing rows, tags, frags, deaths and suicides from this panel.
 
 ### struct TotalsPanel
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TotalsPanel
 ```
 
-No docblock yet.
+The later panels keep the placing rows wide and pack tags, frags, deaths and suicides into 16 bytes each.
+
+Behavior:
+
+- The totals screen shows a later player's rows from this panel, with narrower stat rows.
 
 ### struct TotalsPanels
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct TotalsPanels
 ```
 
-No docblock yet.
+The four players' totals panels that follow a "totals" title.
+
+Behavior:
+
+- The totals screen reads the four players' panels that follow the totals title from this record.
 
 ### struct TotalsPanelDe
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct TotalsPanelDe
 ```
 
-No docblock yet.
+The German build's totals panel: every row 16 bytes.
+
+Behavior:
+
+- The German totals screen shows one player's rows from this panel.
 
 ### struct TotalsPanelFr
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct TotalsPanelFr
 ```
 
-No docblock yet.
+The French totals panel in the eu build: every row 16 bytes.
+
+Behavior:
+
+- The French totals screen shows one player's rows from this panel.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/WeaponStateTables/weapon_state_tables.h`
 struct WeaponStateScriptTable
 ```
 
-No docblock yet.
+Each weapon tries its own entries before walking the next table.
+
+Behavior:
+
+- A weapon looks up its fire, alternate fire, ammo and charge states in the tables of this record.
 
 ## Functions
 

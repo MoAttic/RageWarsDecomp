@@ -14,7 +14,11 @@ Source: `Include/Audio/synth_player_and_voice_records.h`
 struct ALPlayer_s14
 ```
 
-No docblock yet.
+Client of the audio synthesizer in a timed list.
+
+Behavior:
+
+- The synthesizer calls the player's handler when its call time arrives, and keeps the samples left until then.
 
 ### struct AudioVoiceChannelFilterView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct AudioVoiceChannelFilterView
 ```
 
-No docblock yet.
+Voice channel filter link.
+
+Behavior:
+
+- A filter points at its source and its handler and parameter setter.
 
 ### struct AudioAllocatedPhysicalVoiceView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct AudioAllocatedPhysicalVoiceView
 ```
 
-No docblock yet.
+Physical voice that has been allocated.
+
+Behavior:
+
+- The voice allocator reads the node, the voice, the channel knob and the offset through this layout.
 
 ## Functions
 

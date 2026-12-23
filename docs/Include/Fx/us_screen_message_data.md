@@ -14,7 +14,11 @@ Source: `Include/Fx/us_screen_message_data.h`
 struct UsScreenMessageData
 ```
 
-No docblock yet.
+The original US screen-message data unit, in ROM order.
+
+Behavior:
+
+- The US build reads its screen message setup words, links and texts from this unit.
 
 ## Functions
 

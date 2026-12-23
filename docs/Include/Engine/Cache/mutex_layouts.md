@@ -14,7 +14,11 @@ Source: `Include/Engine/Cache/mutex_layouts.h`
 struct Object
 ```
 
-No docblock yet.
+Minimal view of an object that carries a depth word.
+
+Behavior:
+
+- Skips 0x1C bytes and exposes the depth value at offset 0x1C.
 
 ## Functions
 

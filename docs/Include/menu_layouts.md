@@ -14,7 +14,11 @@ Source: `Include/menu_layouts.h`
 struct PakOperationLabelItem
 ```
 
-No docblock yet.
+Menu item that shows the label of a pak operation.
+
+Behavior:
+
+- The pak menu reads the label text pointer of the item from this layout.
 
 ## Functions
 

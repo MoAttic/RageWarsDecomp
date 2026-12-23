@@ -14,7 +14,11 @@ Source: `Include/Render/material_color_and_fog_views.h`
 struct Material
 ```
 
-No docblock yet.
+Material flags.
+
+Behavior:
+
+- Render code reads the material flag byte through this layout.
 
 ### struct Owner104
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Owner104
 ```
 
-No docblock yet.
+Owner flags.
+
+Behavior:
+
+- Render code reads the owner's flags halfword through this layout.
 
 ### struct SharedModelTintMaterial
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SharedModelTintMaterial
 ```
 
-No docblock yet.
+Tint material of a shared model.
+
+Behavior:
+
+- Render code reads the flags, color and fog of the tint through this layout.
 
 ### struct QueuedModelInstance
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct QueuedModelInstance
 ```
 
-No docblock yet.
+Model instance waiting to be drawn.
+
+Behavior:
+
+- The renderer reads the matrix, lights, vertices and segmented flag of a queued instance from this record.
 
 ## Functions
 

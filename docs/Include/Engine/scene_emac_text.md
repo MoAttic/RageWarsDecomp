@@ -14,7 +14,11 @@ Source: `Include/Engine/scene_emac_text.h`
 struct SceneEmacRev1
 ```
 
-No docblock yet.
+Text block of the US rev 1 build.
+
+Behavior:
+
+- Holds four words with four bytes between them.
 
 ## Functions
 

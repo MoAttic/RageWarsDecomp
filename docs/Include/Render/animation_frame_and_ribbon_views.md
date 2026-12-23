@@ -14,7 +14,11 @@ Source: `Include/Render/animation_frame_and_ribbon_views.h`
 struct Morph
 ```
 
-No docblock yet.
+Morph state of a ribbon.
+
+Behavior:
+
+- Ribbon drawing reads the blends, the two keys, the scales and the step of the morph through this layout.
 
 ### struct Animator
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Animator
 ```
 
-No docblock yet.
+State of a script driven animator.
+
+Behavior:
+
+- The animator keeps its mode, time, script position and the value, alpha and color it moves between in this record.
 
 ## Functions
 

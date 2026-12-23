@@ -14,7 +14,11 @@ Source: `Include/Pickup/pickup_trailing_text.h`
 struct PickupTrailingTextEu
 ```
 
-No docblock yet.
+Trailing text block of the European pickup data.
+
+Behavior:
+
+- The European build reads its pak texts and credits lines from this block in ROM order.
 
 ### struct PickupTrailingTextEuX
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PickupTrailingTextEuX
 ```
 
-No docblock yet.
+Trailing text block of the European extended pickup data.
+
+Behavior:
+
+- The European extended build reads its pak texts and credits lines from this block in ROM order.
 
 ## Functions
 

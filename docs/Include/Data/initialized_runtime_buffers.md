@@ -14,7 +14,11 @@ Source: `Include/Data/initialized_runtime_buffers.h`
 struct GraphicsTaskYieldBufferImage
 ```
 
-No docblock yet.
+These ROM images occupy memory reused for runtime buffers. The word view retains the linker's original address relocations; the other view describes the byte names or 64-bit-aligned OS/RSP storage used after initialization.
+
+Behavior:
+
+- The yield buffer is read as initialized words at startup and as 64 bit RSP storage afterwards.
 
 ### struct AudioWorkerStackImage
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct AudioWorkerStackImage
 ```
 
-No docblock yet.
+ROM image of the audio worker stack.
+
+Behavior:
+
+- The audio worker stack is read as initialized words at startup and as 64 bit stack storage afterwards.
 
 ## Functions
 

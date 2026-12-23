@@ -14,7 +14,11 @@ Source: `Include/System/polytrak2_decodescalarsamples_data.h`
 struct LocalDecodeRange
 ```
 
-No docblock yet.
+Bit address and quantization range of a decode.
+
+Behavior:
+
+- The scalar decoder reads the bit address and the range from this record.
 
 ### struct TrackBitarrayExpandCurveSamples
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TrackBitarrayExpandCurveSamples
 ```
 
-No docblock yet.
+Track fields used to expand curve samples.
+
+Behavior:
+
+- The curve expansion reads the keys and the stride through this layout.
 
 ### struct DecodeArray
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct DecodeArray
 ```
 
-No docblock yet.
+Array decode parameters.
+
+Behavior:
+
+- The decoder reads the base, the range and the count from this record.
 
 ### struct BitFieldSource
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct BitFieldSource
 ```
 
-No docblock yet.
+Source of a bit field.
+
+Behavior:
+
+- The decoder reads the base and the width of the field from this record.
 
 ### struct MotionPackHeader
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct MotionPackHeader
 ```
 
-No docblock yet.
+Header of a motion pack.
+
+Behavior:
+
+- The motion decoder reads the header's values and counts through this layout.
 
 ### struct PolytrakWordAndTripleRecord
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct PolytrakWordAndTripleRecord
 ```
 
-No docblock yet.
+A word followed by a triple.
+
+Behavior:
+
+- The decoder reads a word and a triple of values through this layout.
 
 ### struct RootActor
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct RootActor
 ```
 
-No docblock yet.
+Root actor flags.
+
+Behavior:
+
+- The motion decoder reads the flags of the root actor through this layout.
 
 ### struct RootClip
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct RootClip
 ```
 
-No docblock yet.
+Clip of a root animation.
+
+Behavior:
+
+- The motion decoder reads the count, loop start and rate of the clip from this record.
 
 ### struct AngleKeys
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct AngleKeys
 ```
 
-No docblock yet.
+Angle keys of an animation.
+
+Behavior:
+
+- The motion decoder reads the angle keys after the eight byte header.
 
 ### struct PolytrakScalarSampleMetadata
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct PolytrakScalarSampleMetadata
 ```
 
-No docblock yet.
+Metadata of the scalar samples of an animation.
+
+Behavior:
+
+- The decoder reads the frame position, the frame count, the loop start and the animation handle from this record.
 
 ## Functions
 

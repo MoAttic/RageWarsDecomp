@@ -14,7 +14,11 @@ Source: `Include/Engine/defs.h`, `Source/Engine/defs.c`
 struct LightNode
 ```
 
-No docblock yet.
+Node of a dynamic light list.
+
+Behavior:
+
+- Holds the light data pointer, the intensity, three position halves and an active flag.
 
 ## Functions
 

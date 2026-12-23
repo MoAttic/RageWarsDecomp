@@ -14,7 +14,11 @@ Source: `Include/Engine/graphics_math.h`, `Source/Engine/graphics_math.c`
 struct MatrixF
 ```
 
-No docblock yet.
+Four by four float matrix.
+
+Behavior:
+
+- Holds the 16 floats as four rows of four.
 
 ## Functions
 

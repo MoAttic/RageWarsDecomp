@@ -14,7 +14,11 @@ Source: `Include/Engine/Instance/Statinst/statinst.h`
 struct GeometryVariantByteView
 ```
 
-No docblock yet.
+View of the geometry variant of a static instance.
+
+Behavior:
+
+- Exposes the prop model index byte at offset 18.
 
 ### struct OwnerStaticInstanceDrawGeometryVariant
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct OwnerStaticInstanceDrawGeometryVariant
 ```
 
-No docblock yet.
+View of a static instance used to draw a geometry variant.
+
+Behavior:
+
+- Exposes the resource descriptor, the transform, the lit resource key flags and the color frame at their offsets.
 
 ### struct ActorResourceStatusView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ActorResourceStatusView
 ```
 
-No docblock yet.
+View of a static actor's resource status.
+
+Behavior:
+
+- Exposes the geometry variant pointer at offset 0x18 and the status flags at 0xD8.
 
 ### struct ResourceBinding
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ResourceBinding
 ```
 
-No docblock yet.
+Shared layout of the static instances that bind a resource.
+
+Behavior:
+
+- Exposes the variant, the resource descriptor, the transform, the loaded resource, the runtime lighting state, the registration flags, the status flags and the color frame.
 
 ### struct ResourceFadeDefinition
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ResourceFadeDefinition
 ```
 
-No docblock yet.
+Definition fields that select a near or far variant.
+
+Behavior:
+
+- Exposes the near value, the far value and the frame threshold that chooses between them.
 
 ## Functions
 

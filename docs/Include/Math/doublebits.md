@@ -14,7 +14,11 @@ Source: `Include/Math/doublebits.h`
 struct DoubleBits
 ```
 
-No docblock yet.
+A double read as two words.
+
+Behavior:
+
+- Math code reads the high and low words of a double through this union.
 
 ## Functions
 

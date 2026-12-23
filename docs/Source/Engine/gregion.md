@@ -14,7 +14,11 @@ Source: `Include/Engine/gregion.h`, `Source/Engine/gregion.c`
 struct Node75
 ```
 
-No docblock yet.
+Terrain triangle record.
+
+Behavior:
+
+- Holds the flag halfword, the previous, current and next vertex pointers and 16 bytes of data, 0x20 bytes in all.
 
 ## Functions
 

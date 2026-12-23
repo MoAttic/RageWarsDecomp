@@ -14,7 +14,11 @@ Source: `Include/Scene/simple_instance_record.h`
 struct CROMSimpleInstance
 ```
 
-No docblock yet.
+Simple instance of a level object.
+
+Behavior:
+
+- The level loader reads the instance's visibility bits, position, radius, type, region, flags, id, variation and rotation from this record.
 
 ## Functions
 

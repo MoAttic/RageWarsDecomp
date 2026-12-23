@@ -36,6 +36,10 @@ void Multi_DrawPlayerItemAvailability(struct MultiplayerItemAvailabilityView *it
 
 Draws an item sprite in the player item list, full white when the player holds it and dimmed when not.
 
+Behavior:
+
+- The player's item list shows each item bright when the player holds it and dim when not.
+
 Parameters:
 
 - `item`: Item view carrying the definition and the sprite resource.
@@ -51,6 +55,10 @@ void Multi_EmptyItemHook(void);
 
 Does nothing, an empty item hook.
 
+Behavior:
+
+- Calling it has no effect.
+
 ### Multi_IsPlayerItemAvailable
 
 ```c
@@ -58,6 +66,10 @@ s32 Multi_IsPlayerItemAvailable(struct MultiplayerItemAvailabilityView *item, st
 ```
 
 Reports whether an item is available to the player: type 4350 indices 0-5 against the player's two counts, type 4500 against its flag table.
+
+Behavior:
+
+- A caller learns whether the player holds an item of the two item kinds, by count or by flag.
 
 Parameters:
 
@@ -73,6 +85,10 @@ s32 Multi_CreateMenuWithDefaultMusicGain(void *first, void *second, void *third)
 ```
 
 Clears the music gain override and then creates the menu.
+
+Behavior:
+
+- The menu is created with the music gain at its default.
 
 Parameters:
 

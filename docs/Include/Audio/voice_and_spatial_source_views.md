@@ -14,7 +14,11 @@ Source: `Include/Audio/voice_and_spatial_source_views.h`
 struct SoundSlotHandleView
 ```
 
-No docblock yet.
+Sound slot field that holds a sound id.
+
+Behavior:
+
+- Sound code reads the sound id of a slot through this layout.
 
 ### struct VoiceMatchingKeyView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct VoiceMatchingKeyView
 ```
 
-No docblock yet.
+Voice field that holds its matching key.
+
+Behavior:
+
+- Voice lookup reads the key of a voice through this layout.
 
 ### struct VoiceRecordHolder
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct VoiceRecordHolder
 ```
 
-No docblock yet.
+Holder of a voice record.
+
+Behavior:
+
+- Voice code finds the voice record after the holder's header word.
 
 ### struct VoiceKeyTable
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct VoiceKeyTable
 ```
 
-No docblock yet.
+Table of voice key slots.
+
+Behavior:
+
+- Voice lookup walks 17 key slots under one header.
 
 ### struct IntegerStateB4
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct IntegerStateB4
 ```
 
-No docblock yet.
+Integer state of a playing sound.
+
+Behavior:
+
+- Sound code reads the slot index, handle, frame, tracked flag, done flag and context through this layout.
 
 ### struct VoiceKeyPairTable
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct VoiceKeyPairTable
 ```
 
-No docblock yet.
+Table of keyed voice slots.
+
+Behavior:
+
+- Voice lookup walks 16 keyed slots under one owner.
 
 ### struct SoundEnvelope
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct SoundEnvelope (typedef __attribute__)
 ```
 
-No docblock yet.
+Envelope of a sound.
+
+Behavior:
+
+- A sound's volume moves from its initial to its target value over the given frames.
 
 ### struct ViewChannelUpdateVoicePlayback
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct ViewChannelUpdateVoicePlayback
 ```
 
-No docblock yet.
+Channel fields the voice playback update reads.
+
+Behavior:
+
+- The update reads the slot, handle, frame, finished flag, priority, time, position and distance mode of the voice through this layout.
 
 ### struct VoiceStopKeyTable
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct VoiceStopKeyTable
 ```
 
-No docblock yet.
+Table of voice stop key slots.
+
+Behavior:
+
+- Voice stopping walks 17 stop key slots under one header.
 
 ### struct VoiceSecondaryKeyTable
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct VoiceSecondaryKeyTable
 ```
 
-No docblock yet.
+Table of secondary voice key slots.
+
+Behavior:
+
+- Voice lookup walks 17 secondary key slots under one header.
 
 ### struct Emitter
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct Emitter
 ```
 
-No docblock yet.
+Sound emitter fields.
+
+Behavior:
+
+- Spatial sound reads the emitter's level, position, distance, last distance, id, scene and reset flag through this layout.
 
 ### struct SoundSpatialSource
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct SoundSpatialSource
 ```
 
-No docblock yet.
+Position and attenuation curve of a spatial sound source.
+
+Behavior:
+
+- Spatial sound reads the source position and attenuation curve from this layout.
 
 ### struct ViewChannelUpdateVoicePitch
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct ViewChannelUpdateVoicePitch
 ```
 
-No docblock yet.
+Channel fields the voice pitch update reads.
+
+Behavior:
+
+- The pitch update reads the slot, motion, angles, pitch, pitch step, flags, context and scale of the voice through this layout.
 
 ### struct VoiceChannelUpdateVoicePan
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct VoiceChannelUpdateVoicePan
 ```
 
-No docblock yet.
+Channel fields the voice pan update reads.
+
+Behavior:
+
+- The pan update reads the index, volume parameters, position, target, delay, value, step, flags and owner of the voice through this layout.
 
 ## Functions
 

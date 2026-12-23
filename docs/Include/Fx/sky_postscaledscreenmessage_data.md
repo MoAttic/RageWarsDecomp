@@ -14,7 +14,11 @@ Source: `Include/Fx/sky_postscaledscreenmessage_data.h`
 struct EuScreenMessageTextData
 ```
 
-No docblock yet.
+Screen message texts of the European build.
+
+Behavior:
+
+- The European build reads its screen message texts from this record in ROM order.
 
 ### struct EuXScreenMessageTextData
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct EuXScreenMessageTextData
 ```
 
-No docblock yet.
+Screen message texts of the European extended build.
+
+Behavior:
+
+- The European extended build reads its screen message texts and link words from this record in ROM order.
 
 ## Functions
 

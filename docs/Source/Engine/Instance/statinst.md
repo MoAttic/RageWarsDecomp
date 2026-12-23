@@ -26,7 +26,19 @@ No docblock yet.
 void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *record, s32 owner, char *segments, f32 spacing);
 ```
 
-No docblock yet.
+Initializes a static instance from a placed prop definition.
+
+Behavior:
+
+- Resets the render indices, sets the id, owner and descriptor from the record, copies the transform, flags and position fields and takes a resource key from the advancing counter. It sets the color frame to the previous frame.
+
+Parameters:
+
+- `prop`: Instance to fill.
+- `record`: Packed prop definition.
+- `owner`: Owner reference.
+- `segments`: Segment table.
+- `spacing`: Spacing value.
 
 ### advancePropKey_statinst_initplacedprop
 
@@ -42,7 +54,18 @@ No docblock yet.
 void Statinst_InitPlacedProp(ObjA *prop, PlacedPropRecord *record, s32 owner, char *segments);
 ```
 
-No docblock yet.
+Initializes a static instance from a placed prop record.
+
+Behavior:
+
+- Resets the render indices, sets the id, owner and descriptor from the record, copies the transform and flags and takes a resource key from the advancing counter. It sets the color frame to the previous frame.
+
+Parameters:
+
+- `prop`: Instance to fill.
+- `record`: Placed prop record.
+- `owner`: Owner reference.
+- `segments`: Segment table.
 
 ### select_key
 
@@ -58,7 +81,18 @@ No docblock yet.
 s32 Statinst_UpdateDistanceFade(void *prop, s32 cameraAddress);
 ```
 
-No docblock yet.
+Updates the distance fade of a static instance.
+
+Behavior:
+
+- Stores the squared distance to the camera and picks the resource key for it, the far key at twice the descriptor period and beyond and the near key otherwise. With no key it fades out by one step, or at once for flag 0x200, and returns 0 when the fade has reached zero. Otherwise it fades in by one step up to 8 and returns 1.
+
+Parameters:
+
+- `prop`: Static instance.
+- `cameraAddress`: Camera address.
+
+Returns: 1 while the instance is visible, otherwise 0.
 
 ### Statinst_DrawDistanceFadedModel
 
@@ -66,7 +100,16 @@ No docblock yet.
 void Statinst_DrawDistanceFadedModel(ObjA *owner, void *camera);
 ```
 
-No docblock yet.
+Draws a static instance with its distance fade.
+
+Behavior:
+
+- Skips hidden instances. It acquires the geometry variant, requests the paired lit resource and queues the model instance with the fade, then records the draw frame.
+
+Parameters:
+
+- `owner`: Static instance.
+- `camera`: Camera used.
 
 ### Statinst_DrawModel
 
@@ -74,7 +117,16 @@ No docblock yet.
 void Statinst_DrawModel(ObjA *owner, void *camera);
 ```
 
-No docblock yet.
+Draws a static instance model.
+
+Behavior:
+
+- Skips hidden instances, acquires the geometry variant and its lit resource and queues the model instance, then records the draw frame.
+
+Parameters:
+
+- `owner`: Static instance.
+- `camera`: Camera used.
 
 ### Statinst_DispatchAttachmentEvents
 
@@ -82,7 +134,16 @@ No docblock yet.
 void Statinst_DispatchAttachmentEvents(void *object, s32 all);
 ```
 
-No docblock yet.
+Dispatches the attachment events of a static instance.
+
+Behavior:
+
+- Requests the instance's model resource and its attachment table and delivers a contact effect at the transformed offset of each attachment, for every attachment or only the ones flagged by the all argument.
+
+Parameters:
+
+- `object`: Static instance.
+- `all`: Nonzero to dispatch all attachments.
 
 ### Statinst_AcquireGeometry
 
@@ -90,7 +151,18 @@ No docblock yet.
 void *Statinst_AcquireGeometry(ResourceOwner *owner,s32 index);
 ```
 
-No docblock yet.
+Acquires the geometry of a static instance.
+
+Behavior:
+
+- Returns the held resource, locked, when there is one. Otherwise it looks up the variant in the model index and, when the index changed, records the selected resource. It requests the selected resource from the cache and returns it, or null.
+
+Parameters:
+
+- `owner`: Static instance.
+- `index`: Variant index.
+
+Returns: The geometry resource, or null.
 
 ### Statinst_FindPlacedPropIndex
 
@@ -98,7 +170,18 @@ No docblock yet.
 int Statinst_FindPlacedPropIndex(void *wanted,int key);
 ```
 
-No docblock yet.
+Finds the index of a prop record in the placement list.
+
+Behavior:
+
+- Walks the 232 byte records of the list at the key and returns the index of the one at the given address, or -1.
+
+Parameters:
+
+- `wanted`: Record address to find.
+- `key`: Placement list key.
+
+Returns: The index, or -1.
 
 ### Statinst_RegisterGeometryResources
 
@@ -106,7 +189,16 @@ No docblock yet.
 void Statinst_RegisterGeometryResources(void *owner, void *camera);
 ```
 
-No docblock yet.
+Registers the geometry resources of a static instance.
+
+Behavior:
+
+- Skips hidden instances. It acquires the geometry, unlocks its material resources, requests the paired lit resource with the registration flags and unlocks them.
+
+Parameters:
+
+- `owner`: Static instance.
+- `camera`: Unused.
 
 ### Statinst_GetPropModelIndex
 
@@ -116,6 +208,16 @@ int Statinst_GetPropModelIndex(char *object);
 
 Return the prop's model index, or 0 when the 0x40 status flag suppresses it.
 
+Behavior:
+
+- Returns 0 for a hidden instance, otherwise the prop model index of its geometry variant.
+
+Parameters:
+
+- `object`: Static instance.
+
+Returns: The model index.
+
 ### Statinst_GetPropGeometryIndex
 
 ```c
@@ -124,13 +226,32 @@ s32 Statinst_GetPropGeometryIndex(struct ObjA *object);
 
 Return the geometry index (near value) of the prop's linked fade definition.
 
+Behavior:
+
+- Returns the near value of the prop's definition.
+
+Parameters:
+
+- `object`: Static instance.
+
+Returns: The near value.
+
 ### Statinst_DrawForGameMode
 
 ```c
 void Statinst_DrawForGameMode(void *owner, void *camera);
 ```
 
-No docblock yet.
+Draws a static instance for the current game mode.
+
+Behavior:
+
+- In local mode it draws the plain model, otherwise the distance faded model.
+
+Parameters:
+
+- `owner`: Static instance.
+- `camera`: Camera used.
 
 ### Statinst_RefreshResourceUsage
 
@@ -138,7 +259,15 @@ No docblock yet.
 void Statinst_RefreshResourceUsage(void *resourceBinding);
 ```
 
-No docblock yet.
+Refreshes the cache usage of a static instance's lit resource.
+
+Behavior:
+
+- For a visible instance not drawn this frame it touches the lit resource by its key.
+
+Parameters:
+
+- `resourceBinding`: Static instance.
 
 ### Statinst_CollectPropResources
 
@@ -146,7 +275,20 @@ No docblock yet.
 s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource);
 ```
 
-No docblock yet.
+Collects the resources that a static prop uses.
+
+Behavior:
+
+- Acquires the geometry of the variant, stores it and its material resources in the list and requests the paired lit resource, which it appends when it exists.
+
+Parameters:
+
+- `prop`: Static instance.
+- `model`: Model index.
+- `geometryVariant`: Variant index.
+- `nextResource`: Output list cursor.
+
+Returns: The list cursor after the added resources.
 
 ### Statinst_AdvanceResourceKey
 
@@ -156,13 +298,28 @@ int Statinst_AdvanceResourceKey(void);
 
 Advance the wrapping counter g_staticObjectResourceSerial, resetting to 0x380000.
 
+Behavior:
+
+- Adds 1 to the serial and wraps it to 0x380000 at 0x3FFFFF.
+
+Returns: The new serial.
+
 ### Statinst_BuildLitGeometryResource
 
 ```c
 void Statinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair);
 ```
 
-No docblock yet.
+Builds the lit geometry of a static instance.
+
+Behavior:
+
+- Builds the lit model from the source geometry with the instance's resource and runtime state and replaces the first resource of the pair with it.
+
+Parameters:
+
+- `wanted`: Static instance.
+- `resourcePair`: Resource pair to update.
 
 ### Statinst_DrawGeometryVariant
 
@@ -170,7 +327,18 @@ No docblock yet.
 void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner, s32 drawContext, s32 remaining, s32 key);
 ```
 
-No docblock yet.
+Draws one geometry variant of a static instance.
+
+Behavior:
+
+- Acquires the variant geometry and its paired lit resource, marks the resource in use and queues the model instance with the remaining count. It unlocks the resources and records the draw frame.
+
+Parameters:
+
+- `owner`: Static instance.
+- `drawContext`: Draw context.
+- `remaining`: Remaining value passed to the queue.
+- `key`: Variant key.
 
 ### Statinst_SelectDistanceVariant
 
@@ -180,13 +348,33 @@ int Statinst_SelectDistanceVariant(void *object);
 
 Return the near value while the resource state is below twice the threshold, else the far value.
 
+Behavior:
+
+- Returns the definition's near value while the actor's resource state is below twice the threshold and the far value after that.
+
+Parameters:
+
+- `object`: Actor.
+
+Returns: The variant value.
+
 ### Statinst_SelectGameModeVariant
 
 ```c
 s8 Statinst_SelectGameModeVariant(LevelActor *actor);
 ```
 
-No docblock yet.
+Selects the variant of an actor for the game mode.
+
+Behavior:
+
+- In local mode returns the near value. Otherwise it returns the near or far value by the resource state threshold.
+
+Parameters:
+
+- `actor`: Actor.
+
+Returns: The variant value.
 
 ---
 

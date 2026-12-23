@@ -14,7 +14,11 @@ Source: `Include/Scene/sceneprimaryactors.h`
 struct Shared_ScenePrimaryActors
 ```
 
-No docblock yet.
+Primary actors of the scene.
+
+Behavior:
+
+- The scene keeps its four primary actors and one more actor reference in this record.
 
 ## Functions
 

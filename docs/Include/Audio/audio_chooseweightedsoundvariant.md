@@ -14,7 +14,11 @@ Source: `Include/Audio/audio_chooseweightedsoundvariant.h`
 struct AudioInstrumentPackView
 ```
 
-No docblock yet.
+Audio field that holds the instrument pack.
+
+Behavior:
+
+- Sound selection reads the instrument pack pointer through this layout.
 
 ## Functions
 

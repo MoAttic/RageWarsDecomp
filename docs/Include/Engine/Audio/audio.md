@@ -14,7 +14,11 @@ Source: `Include/Engine/Audio/audio.h`
 struct FftTables
 ```
 
-No docblock yet.
+Tables of a complex FFT.
+
+Behavior:
+
+- Holds the sine and cosine tables, the bit reversal order and the transform size.
 
 ## Functions
 

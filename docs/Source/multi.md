@@ -18,7 +18,13 @@ None.
 s32 Multi_CompleteGameOverDelay(void);
 ```
 
-No docblock yet.
+When the timer m_GameOverTimer has run out, calls Match_ResetMatchControllerState on g_gameSession and returns one; otherwise returns zero.
+
+Behavior:
+
+- When the game over timer has run out, the match controller resets and the caller is told the delay is over.
+
+Returns: 1 when the delay ended, else 0.
 
 ### Multi_DecreaseGameOverTimer
 
@@ -26,7 +32,13 @@ No docblock yet.
 s32 Multi_DecreaseGameOverTimer(void);
 ```
 
-No docblock yet.
+Counts the game-over timer down by g_frameElapsedTime, stopping at zero, and returns zero.
+
+Behavior:
+
+- The game over timer runs down by the frame time and stops at zero.
+
+Returns: Always 0.
 
 ---
 

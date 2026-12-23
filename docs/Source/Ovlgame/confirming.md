@@ -20,6 +20,10 @@ s32 Confirming_SelectToggleRowText(ToggleRowTextView *row);
 
 Selects a toggle row's enabled or disabled weapon text from the matching menu toggle.
 
+Behavior:
+
+- A weapon toggle row shows its enabled or disabled text by the setting of the menu toggle.
+
 Parameters:
 
 - `row`: Toggle row view whose text pointer is set from its row index.
@@ -34,6 +38,10 @@ void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *m
 
 Clears the eight confirmed flags and records the first controller whose A button is pressed.
 
+Behavior:
+
+- All players start unconfirmed and the first controller that presses A becomes the confirming one.
+
 Parameters:
 
 - `menuOwner`: Controller selection view that receives the selected controller profile.
@@ -45,6 +53,10 @@ void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled);
 ```
 
 Enables or disables the controller pak of the menu widget's controller port.
+
+Behavior:
+
+- The pak of the widget's port is switched on or off.
 
 Parameters:
 
@@ -58,6 +70,10 @@ void Confirming_InitMatchCounters(f32 duration, s32 mode, s32 option, s32 teams,
 ```
 
 Initializes the match counters from the match setup, with a default time limit when none is given.
+
+Behavior:
+
+- The match counters start for a new match with its mode, teams and flags, and a default time limit when none is given.
 
 Parameters:
 

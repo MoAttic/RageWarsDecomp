@@ -14,7 +14,11 @@ Source: `Include/Weapons/player_inventory.h`
 struct WeaponStatus
 ```
 
-No docblock yet.
+Weapon status of a player.
+
+Behavior:
+
+- Weapon code reads the active and out flags through this layout.
 
 ### struct WeaponPlayer
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct WeaponPlayer
 ```
 
-No docblock yet.
+Player fields of the weapon inventory.
+
+Behavior:
+
+- Weapon code reads and writes the player's status, ammo, weapon slots, mode and recoil through this layout.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Weapons/weapon_charge_latch.h`
 struct WeaponChargeAccumulatorView
 ```
 
-No docblock yet.
+Measured 4-byte access at 0x124; storage view, complete object unknown.
+
+Behavior:
+
+- Weapon charge code reads the charge value through this layout.
 
 ### struct WeaponFireLatchView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct WeaponFireLatchView
 ```
 
-No docblock yet.
+Measured 1-byte access at 0xCB; storage view, complete object unknown.
+
+Behavior:
+
+- Weapon charge code reads the fire latch byte through this layout.
 
 ## Functions
 

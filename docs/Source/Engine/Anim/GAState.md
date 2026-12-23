@@ -44,6 +44,10 @@ void Gastate_SwitchRequestedAnimation(Anim *anim, s32 table, s32 key, s32 blend,
 
 Switches an animation to its requested next entry. With blending enabled and a new entry requested, loads it and optionally saves the old state into previous as a fading animation; otherwise reloads the current entry.
 
+Behavior:
+
+- When blending is requested and the next clip differs from the current one, it loads the next clip. On success it optionally copies the old state into previous, restarts the channel on the new clip at time zero and reports the switch. If the load fails or no switch is wanted it reloads the current clip and reports no switch.
+
 Parameters:
 
 - `anim`: Animation channel to update.
@@ -59,7 +63,18 @@ Parameters:
 void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *translationDeltaOut, f32 *angleDeltaOut, RootActor *rootMotionActor);
 ```
 
-No docblock yet.
+Advances an animation by one frame step and returns the root motion it produced.
+
+Behavior:
+
+- Zeroes both outputs. A forced-end flag first jumps the time to the last frame and fires the events in between. Otherwise the time advances by the frame time, the clip rate and a scale and the events in the step fire. It samples the root position and angle at the start and end of the step. When the time passes the last frame it adds the motion up to the last frame, wraps to the loop start frame, fires the events for the wrapped part and then adds the motion from the loop start. The outputs are the end minus start translation and the wrapped angle difference.
+
+Parameters:
+
+- `animationChannel`: Animation channel to advance.
+- `translationDeltaOut`: Receives the root translation delta.
+- `angleDeltaOut`: Receives the root angle delta.
+- `rootMotionActor`: Actor whose flags and events are used.
 
 ### Gastate_PrepareAnimationFrames
 
@@ -67,7 +82,16 @@ No docblock yet.
 void Gastate_PrepareAnimationFrames(AnimationFramePreparationState *state, AnimInfo *frames);
 ```
 
-No docblock yet.
+Computes the frame indices and blend weight used to sample an animation.
+
+Behavior:
+
+- Does nothing unless the animation resource is retained. It fills the table pointers for bone indices, initial orientations and the translation and rotation frames from the resource sections. The frame position gives a blend fraction. Looped clips wrap the current and next frame back to the loop start, scaled by the frame scale. Unlooped clips wrap to zero. The frame numbers are stored multiplied by four as byte offsets.
+
+Parameters:
+
+- `state`: Animation state with the handle, frame position, frame count and loop start.
+- `frames`: Output frame selection record.
 
 ### Gastate_ResetAnimationReference
 
@@ -77,13 +101,29 @@ void Gastate_ResetAnimationReference(void *record);
 
 Initialize the compact record fields written by the pose builder leaf.
 
+Behavior:
+
+- Sets the current id to -1, clears the next id, time, frame count, blending and resource, and sets the active flag.
+
+Parameters:
+
+- `record`: Animation record to reset.
+
 ### Gastate_ReleaseAnimationResource
 
 ```c
 void Gastate_ReleaseAnimationResource(struct AnimationResourceHandleView *animationState);
 ```
 
-No docblock yet.
+Unlocks an animation's cached resource.
+
+Behavior:
+
+- Unlocks the resource through the cache and clears the resource pointer.
+
+Parameters:
+
+- `animationState`: Animation record holding the resource.
 
 ### Gastate_IsAnimationResourceRetained
 
@@ -91,7 +131,17 @@ No docblock yet.
 s32 Gastate_IsAnimationResourceRetained(void *animationState);
 ```
 
-No docblock yet.
+Tells whether an animation still holds a retained resource.
+
+Behavior:
+
+- Returns zero for a null resource, otherwise whether the cache reports it retained.
+
+Parameters:
+
+- `animationState`: Animation record to test.
+
+Returns: 1 when the resource is held, otherwise 0.
 
 ### Gastate_CopyAnimationSectionSix
 
@@ -99,7 +149,16 @@ No docblock yet.
 void Gastate_CopyAnimationSectionSix(void *animationState, Six *recordOut);
 ```
 
-No docblock yet.
+Copies the sixth section record of an animation resource.
+
+Behavior:
+
+- Finds section 6 of the resident resource and copies the record into the output.
+
+Parameters:
+
+- `animationState`: Animation whose resource is read.
+- `recordOut`: Receives the copy.
 
 ### Gastate_GetAnimationPoseSection
 
@@ -107,7 +166,17 @@ No docblock yet.
 char *Gastate_GetAnimationPoseSection(void *animationState);
 ```
 
-No docblock yet.
+Returns the pose data section of an animation.
+
+Behavior:
+
+- Returns the first entry of section 3 of the resident resource.
+
+Parameters:
+
+- `animationState`: Animation whose resource is read.
+
+Returns: Pointer to the pose section.
 
 ### Gastate_GetAnimationEventEntries
 
@@ -115,7 +184,17 @@ No docblock yet.
 s32 Gastate_GetAnimationEventEntries(void *animationState);
 ```
 
-No docblock yet.
+Returns the address of the animation event entries.
+
+Behavior:
+
+- Returns the start of section 4 plus eight bytes, which skips the event count header.
+
+Parameters:
+
+- `animationState`: Animation whose resource is read.
+
+Returns: Address of the first event entry.
 
 ### Gastate_GetAnimationEventCount
 
@@ -123,7 +202,17 @@ No docblock yet.
 s32 Gastate_GetAnimationEventCount(void *animationState);
 ```
 
-No docblock yet.
+Returns how many events an animation has.
+
+Behavior:
+
+- Reads the count word at the start of section 4 of the resident resource.
+
+Parameters:
+
+- `animationState`: Animation whose resource is read.
+
+Returns: The event count.
 
 ### Gastate_InterpolateFrameAngles
 
@@ -131,7 +220,16 @@ No docblock yet.
 void Gastate_InterpolateFrameAngles(AnimRef *animationState, f32 framePosition);
 ```
 
-No docblock yet.
+Interpolates the stored root angle keys at a fractional frame.
+
+Behavior:
+
+- Reads the 16-bit angle keys from section 0, scales the keys at the frame and the next frame (clamped to the last one) and interpolates between them with wrap-around handling.
+
+Parameters:
+
+- `animationState`: Animation holding the keys and frame count.
+- `framePosition`: Fractional frame position.
 
 ### Gastate_RequestAnimationResource
 
@@ -139,7 +237,20 @@ No docblock yet.
 s32 Gastate_RequestAnimationResource(AnimRef *animationState, s32 resourceTable, s32 resourceGroup, s32 animationId);
 ```
 
-No docblock yet.
+Requests an animation clip from the resource cache and reads its header.
+
+Behavior:
+
+- An id of -1 clears the data pointer and fails. Otherwise it locates the clip, requests it from the cache with the animation callback and stores the handle. When the resource is retained it copies the id, frame count and span from its sections and succeeds.
+
+Parameters:
+
+- `animationState`: Animation reference to fill.
+- `resourceTable`: Table that holds the pack sections.
+- `resourceGroup`: Group within the table.
+- `animationId`: Clip id to load.
+
+Returns: 1 when the clip is ready, otherwise 0.
 
 ---
 

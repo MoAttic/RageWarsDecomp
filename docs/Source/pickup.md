@@ -56,7 +56,18 @@ No docblock yet.
 s32 Pickup_CanCollect(s32 prop, Player *actor);
 ```
 
-No docblock yet.
+Returns whether a player actor can use the pickup: never for non-players or disabled actors; always during a team round when the model says so; otherwise by the pickup's definition table. A power-up is usable when the actor's team matches a special model id, or its slot is free while the two states 3 and 7 are not both in use. A weapon is usable on those teams or while below the ammo capacity level. A health item is usable while the actor's health is below its maximum. Any ammo item is usable. A special item is usable unless it is item 0xBD6.
+
+Behavior:
+
+- Only a living player can collect, and each kind of pickup is collectable by the rule of its definition table.
+
+Parameters:
+
+- `prop`: Pickup object being tested.
+- `actor`: Actor that wants to collect it.
+
+Returns: 1 when the actor can use the pickup, otherwise 0.
 
 ### Pickup_DispatchHandler
 
@@ -64,7 +75,19 @@ No docblock yet.
 s32 Pickup_DispatchHandler(Player *actor, s32 target, s32 id);
 ```
 
-No docblock yet.
+Runs the pickup handler that owns an item id.
+
+Behavior:
+
+- A living player's pickup goes to the first definition table that holds its id, and its handler decides if it is taken.
+
+Parameters:
+
+- `actor`: Player that touched the pickup.
+- `target`: Pickup object.
+- `id`: Actor type id of the pickup.
+
+Returns: The result of the first handler that accepted the pickup, or 0.
 
 ### Pickup_ApplyWeaponPickup
 
@@ -72,7 +95,18 @@ No docblock yet.
 s32 Pickup_ApplyWeaponPickup(Player *player, MultiChannelItemEffect *pickup);
 ```
 
-No docblock yet.
+Applies a weapon pickup to a player.
+
+Behavior:
+
+- A weapon the player owns gets its ammo, a new one is granted, and a better weapon can become the current one.
+
+Parameters:
+
+- `player`: Player that collects the pickup.
+- `pickup`: Weapon pickup definition.
+
+Returns: 1 when the pickup was taken, otherwise 0.
 
 ### Pickup_ApplySpecialPickup
 
@@ -80,7 +114,18 @@ No docblock yet.
 s32 Pickup_ApplySpecialPickup(SpecialPickupRecipientView *recipient, SpecialPickupDefinition *pickup);
 ```
 
-No docblock yet.
+Special pickup handler; pickupRow is the pickup row (text per language, id, sound, event). The id selects the effect: match-mode switches (0xBD6, 0xBD7, which tells every other player), a random reaction (0xBD8: one of 13 flags with its tint, duration and message), level progress (0x1389, 0x138A) and health or ammunition bonuses (0x1398..0x13C1). A handled pickup then flashes the view, posts the row text, plays its sound and raises its event. Returns 1 when handled.
+
+Behavior:
+
+- Special pickups switch match modes, raise a random reaction or grant progress and bonuses, and handled ones flash and announce.
+
+Parameters:
+
+- `recipient`: Player that collects the pickup.
+- `pickup`: Special pickup definition.
+
+Returns: 1 when handled.
 
 ### announcePowerup
 
@@ -96,7 +141,18 @@ No docblock yet.
 s32 Pickup_HandlePowerWeaponPickup(struct Player *player, PowerupEntry *entry);
 ```
 
-No docblock yet.
+Powerup pickup handler (g_pickupPowerupDefinitions rows). A powerup the player already holds, or any pickup in a tag match by a player not on one of the g_playerSpecialModelIds teams, only gives the pickup feedback. Otherwise the powerup takes weapon key 3 or 7, whichever no action slot uses yet (none free: refused, returns 0); outside tag matches it becomes the pending weapon. Then the feedback plays and the entry's ammunition is added. Returns 1 when taken.
+
+Behavior:
+
+- A powerup takes a free action slot, becomes the pending weapon outside tag matches and adds its ammo, or is refused when no slot is free.
+
+Parameters:
+
+- `player`: Player that collects the pickup.
+- `entry`: Powerup definition.
+
+Returns: 1 when taken, otherwise 0.
 
 ### Pickup_ApplyEuropeanExtendedPowerup
 
@@ -104,7 +160,19 @@ No docblock yet.
 s32 Pickup_ApplyEuropeanExtendedPowerup(struct Player *player, PowerupEntry *pickup, LevelActor *obj);
 ```
 
-No docblock yet.
+Pickup effect handler: applies the pickup's effect id (0x708..0x70F) to the player (two float settings, an accumulated float or a sound/effect spawn through ItemMenu_SetEntry) then shows the pickup text in the current language, plays its sound and raises its event. Returns one.
+
+Behavior:
+
+- The powerup effect of its id applies to the player, then the pickup text, sound and event are shown.
+
+Parameters:
+
+- `player`: Player that collects the pickup.
+- `pickup`: Powerup definition.
+- `obj`: Level actor that carries the pickup payload.
+
+Returns: Always 1.
 
 ### Pickup_ApplyEuropeanPowerup
 
@@ -112,7 +180,19 @@ No docblock yet.
 s32 Pickup_ApplyEuropeanPowerup(struct Player *player, PowerupEntry *pickup, LevelActor *obj);
 ```
 
-No docblock yet.
+Pickup effect handler: applies the pickup's effect id (0x708..0x70F) to the player (two float settings, an accumulated float or a sound/effect spawn through ItemMenu_SetEntry) then shows the pickup text in the current language, plays its sound and raises its event. Returns one.
+
+Behavior:
+
+- The powerup effect of its id applies to the player, then the pickup text, sound and event are shown.
+
+Parameters:
+
+- `player`: Player that collects the pickup.
+- `pickup`: Powerup definition.
+- `obj`: Level actor that carries the pickup payload.
+
+Returns: Always 1.
 
 ### Pickup_FindPowerupEntry
 
@@ -120,7 +200,17 @@ No docblock yet.
 void *Pickup_FindPowerupEntry(s32 itemId);
 ```
 
-No docblock yet.
+Returns the record of g_pickupPowerupDefinitions whose id is itemId, or null when none matches.
+
+Behavior:
+
+- A caller gets the powerup definition of an id.
+
+Parameters:
+
+- `itemId`: Pickup id to find.
+
+Returns: The matching powerup definition, or 0.
 
 ### Pickup_FindAmmoEntry
 
@@ -128,7 +218,17 @@ No docblock yet.
 void *Pickup_FindAmmoEntry(s32 pickupId);
 ```
 
-No docblock yet.
+Returns the record of g_pickupWeaponDefinitions whose id is pickupId, or null when none matches.
+
+Behavior:
+
+- A caller gets the weapon pickup definition of an id.
+
+Parameters:
+
+- `pickupId`: Pickup id to find.
+
+Returns: The matching weapon definition, or 0.
 
 ### Pickup_FindHealthEntry
 
@@ -136,7 +236,17 @@ No docblock yet.
 void *Pickup_FindHealthEntry(s32 pickupId);
 ```
 
-No docblock yet.
+Returns the record of g_pickupHealthDefinitions whose id is pickupId, or null when none matches.
+
+Behavior:
+
+- A caller gets the health pickup definition of an id.
+
+Parameters:
+
+- `pickupId`: Pickup id to find.
+
+Returns: The matching health definition, or 0.
 
 ### Pickup_FindSpecialEntry
 
@@ -144,7 +254,17 @@ No docblock yet.
 void *Pickup_FindSpecialEntry(s32 pickupId);
 ```
 
-No docblock yet.
+Returns the record of g_pickupSpecialDefinitions whose id is pickupId, or null when none matches.
+
+Behavior:
+
+- A caller gets the special pickup definition of an id.
+
+Parameters:
+
+- `pickupId`: Pickup id to find.
+
+Returns: The matching special definition, or 0.
 
 ### Pickup_FindSingleEntry
 
@@ -152,7 +272,17 @@ No docblock yet.
 void *Pickup_FindSingleEntry(s32 pickupId);
 ```
 
-No docblock yet.
+Walks the 2 records of g_pickupSingleDefinitions; returns the one whose id is pickupId, or null.
+
+Behavior:
+
+- A caller gets the single ammo pickup definition of an id.
+
+Parameters:
+
+- `pickupId`: Pickup id to find.
+
+Returns: The matching single definition, or 0.
 
 ### Pickup_FindTargetedEntry
 
@@ -160,7 +290,17 @@ No docblock yet.
 void *Pickup_FindTargetedEntry(s32 pickupId);
 ```
 
-No docblock yet.
+Walks the 16 records of g_pickupTargetedDefinitions; returns the one whose id is pickupId, or null.
+
+Behavior:
+
+- A caller gets the targeted pickup definition of an id.
+
+Parameters:
+
+- `pickupId`: Pickup id to find.
+
+Returns: The matching targeted definition, or 0.
 
 ### Pickup_TryCollectActor
 
@@ -168,7 +308,16 @@ No docblock yet.
 void Pickup_TryCollectActor(void *actor, void *pickup);
 ```
 
-No docblock yet.
+Lets the actor collect the pickup. A recycled pickup (flag 8) can be collected while its state flag 1 is set; any other pickup only while it is not yet collected (flag 1 clear). A pickup the handler accepts is marked collected, then either recycled or recorded in the level and linked to its source objects.
+
+Behavior:
+
+- A pickup the handler accepts is marked collected and then recycled, or recorded in the level and linked to its source objects.
+
+Parameters:
+
+- `actor`: Actor that touched the pickup.
+- `pickup`: Pickup object.
 
 ### Pickup_ApplyAmmo
 
@@ -178,6 +327,10 @@ s32 Pickup_ApplyAmmo(void *player, void *pickupEntry);
 
 Apply an effect descriptor's optional setup, resource, sound, and callback.
 
+Behavior:
+
+- The pickup adds its ammo type when it names one, and the player sees the screen flash, message, sound and dialog.
+
 ### Pickup_ApplyHealth
 
 ```c
@@ -185,6 +338,10 @@ s32 Pickup_ApplyHealth(void *player, void *pickup);
 ```
 
 Advance a timed effect and apply its optional resource, sound, and callback.
+
+Behavior:
+
+- A living player gains the pickup's health up to the maximum, and the pickup feedback plays only when health was added.
 
 ### Pickup_ApplyLifePoints
 
@@ -194,6 +351,10 @@ s32 Pickup_ApplyLifePoints(void *player, void *pickup);
 
 Apply an accumulating effect descriptor and its optional payloads.
 
+Behavior:
+
+- The pickup adds to the player's health fraction, and each 100 gives a respawn life up to nine, then the feedback plays.
+
 ### Pickup_ApplyPowerup
 
 ```c
@@ -201,6 +362,10 @@ s32 Pickup_ApplyPowerup(Player *player, PowerupIdEntry *pickup, LevelActor *effe
 ```
 
 Apply a scripted effect command and its optional sound callbacks.
+
+Behavior:
+
+- The scripted powerup of the pickup id starts a timer or an item menu entry on the player, then the feedback plays.
 
 ### Pickup_ApplyAmmoBundle
 
@@ -210,13 +375,27 @@ s32 Pickup_ApplyAmmoBundle(Player *player, AmmoBundleDefinition *ammoBundle);
 
 Apply a three-channel effect descriptor and its optional payloads.
 
+Behavior:
+
+- The three ammo channels of the bundle are added to the player and the feedback plays.
+
 ### Pickup_FindBonusEntry
 
 ```c
 void *Pickup_FindBonusEntry(s32 bonusId);
 ```
 
-No docblock yet.
+Finds the ammo bundle definition of an id.
+
+Behavior:
+
+- A caller gets the ammo bundle of a bonus id.
+
+Parameters:
+
+- `bonusId`: Bonus id to find.
+
+Returns: The matching ammo bundle definition, or 0.
 
 ### Pickup_ShowFeedback
 
@@ -226,13 +405,27 @@ void Pickup_ShowFeedback(void *recipientActor, void *resource, s32 sound, s32 ca
 
 Apply optional resource, sound, and callback effects for an actor.
 
+Behavior:
+
+- A pickup flashes the actor's camera, shows its message, plays its sound at the actor and starts its dialog.
+
 ### Pickup_ToggleEffectAndFlash
 
 ```c
 s32 Pickup_ToggleEffectAndFlash(Player *actorView);
 ```
 
-No docblock yet.
+Flips the pickup effect switch of a player and flashes the camera.
+
+Behavior:
+
+- The effect switches on or off and the player's camera flashes white.
+
+Parameters:
+
+- `actorView`: Player that toggles the effect.
+
+Returns: Always 1.
 
 ### Pickup_HandleItemUpdate
 
@@ -242,13 +435,21 @@ int Pickup_HandleItemUpdate(void);
 
 Return the one status used by callers.
 
+Behavior:
+
+- The item update step reports success and changes nothing.
+
 ### Pickup_NoOp_de
 
 ```c
 void Pickup_NoOp_de(void);
 ```
 
-No docblock yet.
+Does nothing.
+
+Behavior:
+
+- Calling it has no effect.
 
 ### Pickup_ClassifyMenuCode
 
@@ -256,7 +457,17 @@ No docblock yet.
 s32 Pickup_ClassifyMenuCode(s32 menuCode);
 ```
 
-No docblock yet.
+Sorts a menu code into its group of one thousand.
+
+Behavior:
+
+- Codes from 1000 to 6999 give their thousands group, and the end codes of each group and 99 give 0.
+
+Parameters:
+
+- `menuCode`: Menu code to classify.
+
+Returns: The group from 1 to 6, or 0 for the group end codes.
 
 ---
 

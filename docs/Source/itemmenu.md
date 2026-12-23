@@ -26,7 +26,16 @@ No docblock yet.
 void ItemMenu_UpdateToggleMenu(CItemMenu *menu, Player *input);
 ```
 
-No docblock yet.
+Runs one frame of the toggle item menu.
+
+Behavior:
+
+- Holding the toggle button opens the menu, releasing it applies the toggle of the selected entry, and entry fades step each frame.
+
+Parameters:
+
+- `menu`: Item menu to update.
+- `input`: Player whose input drives the menu.
 
 ### clearEntry
 
@@ -50,7 +59,16 @@ No docblock yet.
 void ItemMenu_DrawEntries(CItemMenu *panel, Player *player);
 ```
 
-No docblock yet.
+Draw active toggle-menu items in activation order, then draw the open menu with a pulsing highlight on its selected item.
+
+Behavior:
+
+- Active items draw in the order they were activated, and an open menu shows a pulsing highlight on the selected item.
+
+Parameters:
+
+- `panel`: Item menu to draw.
+- `player`: Player the menu belongs to.
 
 ### ItemMenu_ResetEntries
 
@@ -58,7 +76,15 @@ No docblock yet.
 void ItemMenu_ResetEntries(CItemMenu *rec);
 ```
 
-No docblock yet.
+Clears all entries of an item menu.
+
+Behavior:
+
+- All four entries are cleared and the menu is closed with its counters reset.
+
+Parameters:
+
+- `rec`: Item menu to reset.
 
 ### ItemMenu_SetEntry
 
@@ -66,7 +92,25 @@ No docblock yet.
 s32 ItemMenu_SetEntry(char *menu, s32 entryValue, s32 entryKey, s32 imageResource, s32 imageFrame, f32 restoreValue, s32 restoreExtra, s32 selectCallbackAddress, s32 updateCallbackAddress);
 ```
 
-No docblock yet.
+Finds or allocates one of four records and updates its parameters.
+
+Behavior:
+
+- The entry with this key, or a free one, takes the new parameters and becomes the selected one.
+
+Parameters:
+
+- `menu`: Item menu.
+- `entryValue`: Value stored in the entry.
+- `entryKey`: Key that identifies the entry.
+- `imageResource`: Image resource of the entry.
+- `imageFrame`: Frame of the image.
+- `restoreValue`: Value restored when the entry is enabled.
+- `restoreExtra`: Extra word restored when the entry is enabled.
+- `selectCallbackAddress`: Callback run when the entry is selected.
+- `updateCallbackAddress`: Callback run every frame the entry updates.
+
+Returns: 0 when all four entries are taken by other keys, otherwise the entry was set.
 
 ### ItemMenu_IsSelectedEntryActive
 
@@ -74,7 +118,17 @@ No docblock yet.
 s32 ItemMenu_IsSelectedEntryActive(void *menu);
 ```
 
-No docblock yet.
+Tells whether the menu holds an active entry.
+
+Behavior:
+
+- The result says whether the menu has anything to show.
+
+Parameters:
+
+- `menu`: Item menu to test.
+
+Returns: 1 when an entry of the menu is active, else 0.
 
 ### ItemMenu_AdvanceSelection
 
@@ -82,7 +136,18 @@ No docblock yet.
 s32 ItemMenu_AdvanceSelection(CItemMenu *menu, s32 backward);
 ```
 
-No docblock yet.
+Moves a menu's cursor at 0xE4 over its four 0x38-byte entries, forward when backward is zero and backward otherwise, wrapping around and skipping entries whose word at 0x4 is zero; returns the entry landed on.
+
+Behavior:
+
+- The cursor wraps through the four entries and stops on the next active one.
+
+Parameters:
+
+- `menu`: Item menu whose cursor moves.
+- `backward`: 0 to move forward, otherwise backward.
+
+Returns: The entry landed on.
 
 ### ItemMenu_ClearEntry
 
@@ -90,7 +155,15 @@ No docblock yet.
 void ItemMenu_ClearEntry(CItem *entry);
 ```
 
-No docblock yet.
+Clears one item entry.
+
+Behavior:
+
+- The entry is switched off and loses its state and transition.
+
+Parameters:
+
+- `entry`: Entry to clear.
 
 ### ItemMenu_ToggleEntry
 
@@ -98,7 +171,16 @@ No docblock yet.
 void ItemMenu_ToggleEntry(void *entryAddress, void *menuAddress);
 ```
 
-No docblock yet.
+Flips an entry between enabled and disabled. Enabling starts a fade-in from the menu's current count and restores the saved value and extra; disabling starts the fade-out.
+
+Behavior:
+
+- A disabled entry fades in with its saved values restored, and an enabled one starts fading out.
+
+Parameters:
+
+- `entryAddress`: Entry to flip.
+- `menuAddress`: Menu that owns it.
 
 ### ItemMenu_RestoreBootMemory
 
@@ -106,7 +188,13 @@ No docblock yet.
 s32 ItemMenu_RestoreBootMemory(void);
 ```
 
-No docblock yet.
+Restores the memory kept across a warm boot.
+
+Behavior:
+
+- When the boot marker already matches, restorable memory is copied back from cartridge space, and otherwise the marker is written.
+
+Returns: Result of the restore pass.
 
 ### ItemMenu_RestoreBootMemoryNoOp
 
@@ -114,7 +202,11 @@ No docblock yet.
 void ItemMenu_RestoreBootMemoryNoOp(void);
 ```
 
-No docblock yet.
+Does nothing.
+
+Behavior:
+
+- Calling it has no effect.
 
 ### ItemMenu_IsRestorableAddress
 
@@ -122,7 +214,17 @@ No docblock yet.
 s32 ItemMenu_IsRestorableAddress(u32 address);
 ```
 
-No docblock yet.
+Tells whether an address may be restored on a warm boot.
+
+Behavior:
+
+- The boot marker words are never restored, and on a fresh boot everything else is. On a marked boot the controller snapshot, game settings, world snapshot and collision regions are kept too.
+
+Parameters:
+
+- `address`: Address to test.
+
+Returns: 1 when the address may be restored, else 0.
 
 ### ItemMenu_IsRestorableAddressNoOp
 
@@ -130,7 +232,11 @@ No docblock yet.
 void ItemMenu_IsRestorableAddressNoOp(void);
 ```
 
-No docblock yet.
+Does nothing.
+
+Behavior:
+
+- Calling it has no effect.
 
 ---
 

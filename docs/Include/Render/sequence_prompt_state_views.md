@@ -14,7 +14,11 @@ Source: `Include/Render/sequence_prompt_state_views.h`
 struct SequencePromptRequestView
 ```
 
-No docblock yet.
+Field that suppresses the sequence prompt.
+
+Behavior:
+
+- The sequence code reads the suppress flag through this layout.
 
 ### struct Prompt
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Prompt
 ```
 
-No docblock yet.
+Prompt with its opened flag.
+
+Behavior:
+
+- The sequence code reads whether the prompt opened through this layout.
 
 ### struct SequencePromptStateView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SequencePromptStateView
 ```
 
-No docblock yet.
+Sequence fields that hold the prompt.
+
+Behavior:
+
+- The sequence code reaches the prompt through this layout.
 
 ## Functions
 

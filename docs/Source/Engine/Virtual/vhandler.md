@@ -88,7 +88,11 @@ No docblock yet.
 void Vhandler_InitializePagerEuroExtended(void);
 ```
 
-No docblock yet.
+Initializes the resource pager for the extended EU build.
+
+Behavior:
+
+- Clears the pager state, the lookup and the slot tables, unmaps the TLB, sets up the 24 page entries and the job queues and creates the page load worker thread. It also creates the memory range above 4 MiB when the console has it.
 
 ### readLink
 
@@ -112,7 +116,13 @@ No docblock yet.
 int Vhandler_RecycleTlbSlot(void);
 ```
 
-No docblock yet.
+Takes the next TLB slot in round robin order.
+
+Behavior:
+
+- Advances the slot counter, wrapping at 24 back to the second counter, and clears the page marks of the slot it takes.
+
+Returns: The slot index.
 
 ### Vhandler_MapResourcePage
 
@@ -120,7 +130,18 @@ No docblock yet.
 void Vhandler_MapResourcePage(s16 flags, ResourcePageMapping *item, s32 pageVirtualAddress, u8 *out);
 ```
 
-No docblock yet.
+Maps a resource page into the TLB.
+
+Behavior:
+
+- Finds or takes a TLB slot for the page pair, records the page in the slot and maps the page and its neighbour with osMapTLB.
+
+Parameters:
+
+- `flags`: Page flags, bit 0 for the odd page.
+- `item`: Page mapping to map.
+- `pageVirtualAddress`: Virtual address of the page.
+- `out`: Slot lookup bytes of the page pair.
 
 ### Vhandler_UnmapResourcePage
 
@@ -128,7 +149,15 @@ No docblock yet.
 void Vhandler_UnmapResourcePage(ResourcePageMapping *mapping);
 ```
 
-No docblock yet.
+Unmaps a resource page from the TLB.
+
+Behavior:
+
+- Returns when the page has no slot. Otherwise it clears the page from its slot, remaps the other page of the pair alone or frees the slot, and clears the mapping's slot.
+
+Parameters:
+
+- `mapping`: Page mapping to unmap.
 
 ### detachPage
 
@@ -168,7 +197,11 @@ No docblock yet.
 void Vhandler_HandleResourcePageRequest(void);
 ```
 
-No docblock yet.
+Handles a TLB fault on a resource page.
+
+Behavior:
+
+- Reads the faulted thread. For a TLB fault of a mapped region it counts the request. A page that is resident is remapped when unmapped and the thread restarts. A page that is not resident takes a job, reuses the oldest page and queues the load for the worker. A fault outside any region waits out a short delay, writes back the data cache and restarts the thread through the exception handler.
 
 ### Vhandler_UpdatePagerStatistics
 
@@ -176,7 +209,11 @@ No docblock yet.
 void Vhandler_UpdatePagerStatistics(void);
 ```
 
-No docblock yet.
+Updates the pager statistics.
+
+Behavior:
+
+- Takes the maximum and minimum age of the 24 page slots while aging each by one. It sums the bytes of all regions and stores the byte total, the two ages and the head flag word in the statistics buffer.
 
 ### Vhandler_MapBootstrapAddressRange
 
@@ -184,7 +221,11 @@ No docblock yet.
 void Vhandler_MapBootstrapAddressRange(void);
 ```
 
-No docblock yet.
+Maps the bootstrap address range.
+
+Behavior:
+
+- Maps TLB entry 31 for the range at 0x200000 to physical 0x100000.
 
 ### Vhandler_AllocateVirtualRegion
 
@@ -192,7 +233,19 @@ No docblock yet.
 void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 regionLabel);
 ```
 
-No docblock yet.
+Allocates a virtual region for a resource.
+
+Behavior:
+
+- Rounds the source size to an even number of 4 KiB pages and requests a cache block for the page table. It sends an allocation request to the pager dispatcher and waits for the reply with the region's virtual address.
+
+Parameters:
+
+- `sourceAddress`: Size of the data in bytes.
+- `unusedArgument`: Unused.
+- `regionLabel`: Label of the region.
+
+Returns: The virtual address of the region.
 
 ### Vhandler_FreeVirtualRegion
 
@@ -200,7 +253,15 @@ No docblock yet.
 void Vhandler_FreeVirtualRegion(s32 regionHandle);
 ```
 
-No docblock yet.
+Frees a virtual region.
+
+Behavior:
+
+- Sends a release request to the pager dispatcher, waits for the reply and releases the cache resource of the region.
+
+Parameters:
+
+- `regionHandle`: Virtual address of the region.
 
 ### Vhandler_GetPagerCounters
 
@@ -208,7 +269,15 @@ No docblock yet.
 void Vhandler_GetPagerCounters(struct PagerCounters *outCounters);
 ```
 
-No docblock yet.
+Returns the pager counters.
+
+Behavior:
+
+- Copies the pager's counters record to the output.
+
+Parameters:
+
+- `outCounters`: Receives the counters.
 
 ### Vhandler_RunPagerDispatcher
 
@@ -216,7 +285,11 @@ No docblock yet.
 void Vhandler_RunPagerDispatcher(void);
 ```
 
-No docblock yet.
+Runs the pager dispatcher thread.
+
+Behavior:
+
+- Creates the load worker thread, then loops forever on the pager message queue. It dispatches page faults, finished page jobs, region assignments and region releases to their handlers by the request type.
 
 ### Vhandler_RunPageLoadWorker
 
@@ -224,7 +297,15 @@ No docblock yet.
 void Vhandler_RunPageLoadWorker(void *threadArg);
 ```
 
-No docblock yet.
+Runs the page load worker thread.
+
+Behavior:
+
+- Loops on the pending job queue. For a job whose slot is not yet loaded it reads the page from the cartridge into the page storage and invalidates the caches. It then marks the job finished and sends it back to the dispatcher.
+
+Parameters:
+
+- `threadArg`: Unused.
 
 ### Vhandler_RemovePageChainNode
 
@@ -232,7 +313,16 @@ No docblock yet.
 void Vhandler_RemovePageChainNode(PageChain *list, ResourcePageMapping *node);
 ```
 
-No docblock yet.
+Unlinks a page node from its chain.
+
+Behavior:
+
+- Joins the node's neighbours, updating the head or the tail of the chain when the node was at an end.
+
+Parameters:
+
+- `list`: Chain header.
+- `node`: Node to unlink.
 
 ### Virtual_AppendPageChainNode
 
@@ -240,7 +330,16 @@ No docblock yet.
 void Virtual_AppendPageChainNode(ListHeader *pageChain, void *nodeStorage);
 ```
 
-No docblock yet.
+Appends a page node to a chain.
+
+Behavior:
+
+- Links the node after the tail and makes it the tail, and the head when the chain was empty.
+
+Parameters:
+
+- `pageChain`: Chain header.
+- `nodeStorage`: Node to append.
 
 ### Virtual_PrependPageChainNode
 
@@ -248,7 +347,16 @@ No docblock yet.
 void Virtual_PrependPageChainNode(ListHeader *pageChain, ListLink *pageNode);
 ```
 
-No docblock yet.
+Prepends a page node to a chain.
+
+Behavior:
+
+- Links the node before the head and makes it the head, and the tail when the chain was empty.
+
+Parameters:
+
+- `pageChain`: Chain header.
+- `pageNode`: Node to prepend.
 
 ### Virtual_FindRegionForPage
 
@@ -256,7 +364,17 @@ No docblock yet.
 void *Virtual_FindRegionForPage(u32 virtualPage);
 ```
 
-No docblock yet.
+Finds the region that holds a virtual page.
+
+Behavior:
+
+- Walks the region list for the region whose page range contains the page.
+
+Parameters:
+
+- `virtualPage`: Virtual page number.
+
+Returns: The region, or null.
 
 ### Virtual_AcquireRecycledPage
 
@@ -264,7 +382,13 @@ No docblock yet.
 ResourcePageMapping *Virtual_AcquireRecycledPage(void);
 ```
 
-No docblock yet.
+Takes the least recently used page for reuse.
+
+Behavior:
+
+- Removes the head of the least recently used list, clears its entry in its region's page table and resets its id and age.
+
+Returns: The recycled page mapping.
 
 ### Virtual_ReleaseVirtualRegion
 
@@ -272,7 +396,15 @@ No docblock yet.
 void Virtual_ReleaseVirtualRegion(VirtualRegionOwnerState *allocation);
 ```
 
-No docblock yet.
+Releases a virtual region.
+
+Behavior:
+
+- Finds the region whose start page equals the handle and unlinks it from the region list. It unmaps every mapped page of the region, clears its id and sends the region back to the requester.
+
+Parameters:
+
+- `allocation`: Release request.
 
 ### Virtual_AssignVirtualRegion
 
@@ -280,7 +412,15 @@ No docblock yet.
 void Virtual_AssignVirtualRegion(RegionDesc *desc);
 ```
 
-No docblock yet.
+Assigns a virtual address range to a new region.
+
+Behavior:
+
+- Places the region after the last region of the list, rounding its start up to an even page and to at least page 0x800. It stores the start and the page count, clears the page table to 0xFF and sends the start address back to the requester.
+
+Parameters:
+
+- `desc`: Region request.
 
 ### Virtual_FinishPageJob
 
@@ -288,7 +428,15 @@ No docblock yet.
 void Virtual_FinishPageJob(ResourcePageJob *req);
 ```
 
-No docblock yet.
+Finishes a page load job.
+
+Behavior:
+
+- A page that was just loaded is appended at the tail of the least recently used list, mapped and has its caches invalidated. A page that was already resident is put at the head of the list. It then restarts the faulted thread and returns the job to the job queue.
+
+Parameters:
+
+- `req`: Page job.
 
 ---
 

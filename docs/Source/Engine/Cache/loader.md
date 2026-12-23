@@ -14,7 +14,11 @@ Source: `Include/Engine/Cache/loader.h`, `Source/Engine/Cache/loader.c`
 struct Queue
 ```
 
-No docblock yet.
+Message storage view for a cartridge read queue.
+
+Behavior:
+
+- Skips the 0x14 byte queue header and exposes four word slots holding the queued items.
 
 ## Functions
 

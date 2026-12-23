@@ -18,7 +18,17 @@ None.
 short SoundInfo_GetGroup(void *soundDescriptor);
 ```
 
-No docblock yet.
+Returns the sound group of a descriptor.
+
+Behavior:
+
+- Reads the group field.
+
+Parameters:
+
+- `soundDescriptor`: Sound descriptor.
+
+Returns: The group.
 
 ### SoundInfo_GetSample
 
@@ -26,7 +36,17 @@ No docblock yet.
 short SoundInfo_GetSample(void *desc);
 ```
 
-No docblock yet.
+Returns the sample id of a descriptor.
+
+Behavior:
+
+- Reads the sample field.
+
+Parameters:
+
+- `desc`: Sound descriptor.
+
+Returns: The sample id.
 
 ### SoundInfo_GetPriority
 
@@ -36,6 +56,16 @@ int SoundInfo_GetPriority(void *object);
 
 Return the sound's playback priority.
 
+Behavior:
+
+- Reads the priority field.
+
+Parameters:
+
+- `object`: Sound descriptor.
+
+Returns: The priority.
+
 ### SoundInfo_GetMode
 
 ```c
@@ -43,6 +73,16 @@ int SoundInfo_GetMode(SoundDescriptor *note);
 ```
 
 Return the sound's playback mode.
+
+Behavior:
+
+- Reads the mode field.
+
+Parameters:
+
+- `note`: Sound descriptor.
+
+Returns: The mode.
 
 ### SoundInfo_GetPitchPresetId
 
@@ -52,13 +92,33 @@ int SoundInfo_GetPitchPresetId(char *object);
 
 Return the pitch preset id of the sound.
 
+Behavior:
+
+- Reads the pitch preset field.
+
+Parameters:
+
+- `object`: Sound descriptor.
+
+Returns: The preset id.
+
 ### SoundInfo_GetPreset
 
 ```c
 short SoundInfo_GetPreset(void *soundDescriptor);
 ```
 
-No docblock yet.
+Returns the preset of a descriptor.
+
+Behavior:
+
+- Reads the preset field.
+
+Parameters:
+
+- `soundDescriptor`: Sound descriptor.
+
+Returns: The preset.
 
 ### SoundInfo_GetPan
 
@@ -68,13 +128,33 @@ unsigned int SoundInfo_GetPan(void *soundDescriptor);
 
 Return the stereo pan, stored in the top two bits of the flags halfword.
 
+Behavior:
+
+- Returns the flag word shifted right by 14 bits.
+
+Parameters:
+
+- `soundDescriptor`: Sound descriptor.
+
+Returns: The pan mode.
+
 ### SoundInfo_GetPitch
 
 ```c
 signed char SoundInfo_GetPitch(void *desc);
 ```
 
-No docblock yet.
+Returns the pitch of a descriptor.
+
+Behavior:
+
+- Reads the pitch field.
+
+Parameters:
+
+- `desc`: Sound descriptor.
+
+Returns: The pitch.
 
 ### SoundInfo_GetEnvelopeFlag
 
@@ -84,6 +164,16 @@ signed char SoundInfo_GetEnvelopeFlag(void *object);
 
 Return the envelope flag byte of the sound.
 
+Behavior:
+
+- Reads the envelope flag field.
+
+Parameters:
+
+- `object`: Sound descriptor.
+
+Returns: The envelope flag.
+
 ### SoundInfo_GetYaw
 
 ```c
@@ -92,13 +182,33 @@ int SoundInfo_GetYaw(void *object);
 
 Return the sound's yaw.
 
+Behavior:
+
+- Reads the yaw field.
+
+Parameters:
+
+- `object`: Sound descriptor.
+
+Returns: The yaw.
+
 ### SoundInfo_GetFlags
 
 ```c
 unsigned short SoundInfo_GetFlags(void *soundDescriptor);
 ```
 
-No docblock yet.
+Returns the flags of a descriptor.
+
+Behavior:
+
+- Returns the flag word masked to its low 14 bits.
+
+Parameters:
+
+- `soundDescriptor`: Sound descriptor.
+
+Returns: The flags.
 
 ### SoundInfo_GetX
 
@@ -106,7 +216,17 @@ No docblock yet.
 short SoundInfo_GetX(SoundDescriptor *controller);
 ```
 
-No docblock yet.
+Returns the x field of a descriptor.
+
+Behavior:
+
+- Reads the x field.
+
+Parameters:
+
+- `controller`: Sound descriptor.
+
+Returns: The x value.
 
 ### SoundInfo_GetY
 
@@ -116,6 +236,16 @@ int SoundInfo_GetY(SoundDescriptor *object);
 
 Return the sound's Y position.
 
+Behavior:
+
+- Reads the y field.
+
+Parameters:
+
+- `object`: Sound descriptor.
+
+Returns: The y value.
+
 ### SoundInfo_GetReservedHalf
 
 ```c
@@ -123,6 +253,16 @@ int SoundInfo_GetReservedHalf(void *soundDescriptor);
 ```
 
 Return the reserved halfword of the sound descriptor.
+
+Behavior:
+
+- Reads the reserved half word field.
+
+Parameters:
+
+- `soundDescriptor`: Sound descriptor.
+
+Returns: The reserved value.
 
 ---
 

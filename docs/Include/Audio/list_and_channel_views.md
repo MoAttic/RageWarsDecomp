@@ -14,7 +14,11 @@ Source: `Include/Audio/list_and_channel_views.h`
 struct Lists
 ```
 
-No docblock yet.
+Two pending flag lists.
+
+Behavior:
+
+- Audio code walks the first and second pending flag lists through this layout.
 
 ### struct AudioSpatialVoiceManagerView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct AudioSpatialVoiceManagerView
 ```
 
-No docblock yet.
+Spatial voice manager fields.
+
+Behavior:
+
+- The manager keeps its scene and its active and free voice link lists in this layout.
 
 ### struct AudioVoiceListLinks
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct AudioVoiceListLinks
 ```
 
-No docblock yet.
+Previous and next links of a voice list.
+
+Behavior:
+
+- Voice lists chain their nodes through these two pointers.
 
 ### struct AudioSoundCell
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct AudioSoundCell
 ```
 
-No docblock yet.
+One sound cell of the audio scene.
+
+Behavior:
+
+- Audio code reads the cell's index, texture, sequence and frame from this record.
 
 ### struct AudioPriorityQueueManagerView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct AudioPriorityQueueManagerView
 ```
 
-No docblock yet.
+Priority queue manager fields.
+
+Behavior:
+
+- The manager keeps its scene and its active and free queues of prioritized sounds in this layout.
 
 ### struct LinkPair
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct LinkPair
 ```
 
-No docblock yet.
+A pair of link pointers.
+
+Behavior:
+
+- Code that passes two linked resources at once uses this pair.
 
 ### struct Bytes12
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct Bytes12
 ```
 
-No docblock yet.
+A block of twelve raw bytes.
+
+Behavior:
+
+- Code that copies twelve bytes at a time treats the span as one value.
 
 ### struct ChannelPitchMotionView
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct ChannelPitchMotionView
 ```
 
-No docblock yet.
+Channel fields that drive pitch motion.
+
+Behavior:
+
+- Channel code reads the motion, angles, pitch and pitch step and the preset word through this layout.
 
 ## Functions
 

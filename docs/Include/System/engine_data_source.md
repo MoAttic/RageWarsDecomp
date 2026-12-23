@@ -14,7 +14,11 @@ Source: `Include/System/engine_data_source.h`
 struct EngineSessionHandlers
 ```
 
-No docblock yet.
+Handlers of an engine session.
+
+Behavior:
+
+- A session is started, updated and drawn through these three callbacks.
 
 ### struct EngineVoiceScaleEntry
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct EngineVoiceScaleEntry
 ```
 
-No docblock yet.
+Voice scale of one sound.
+
+Behavior:
+
+- The engine reads the scale of a sound by its sound id from this record.
 
 ### struct EngineSchedulerState
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct EngineSchedulerState
 ```
 
-No docblock yet.
+State of the engine scheduler.
+
+Behavior:
+
+- The scheduler keeps its task and audio durations, frame timing, task buffer and intro and credits flags in this record.
 
 ### struct EngineRenderState
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct EngineRenderState
 ```
 
-No docblock yet.
+State of the engine render settings.
+
+Behavior:
+
+- The render code keeps the display list limit, texture cache resource and palette override flag in this record.
 
 ### struct EnginePreviewRenderState
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct EnginePreviewRenderState
 ```
 
-No docblock yet.
+State of the texture preview render.
+
+Behavior:
+
+- The preview keeps the display list limit, the held buttons, the texture cache resource and the palette override flag in this record.
 
 ### struct EngineGeometryState
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct EngineGeometryState
 ```
 
-No docblock yet.
+State of the geometry settings.
+
+Behavior:
+
+- The render code keeps its mode presets, filter overrides, fog, render modes, menu model fill and primitive color overrides in this record.
 
 ### struct EngineStdioCarriageReturn
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct EngineStdioCarriageReturn
 ```
 
-No docblock yet.
+Carriage return text of the standard output.
+
+Behavior:
+
+- The standard output code reads the carriage return string from this record.
 
 ### struct EngineMenuModelDefinition
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct EngineMenuModelDefinition
 ```
 
-No docblock yet.
+PakModelDefinition consumed by Menu_DrawMenuModel.
+
+Behavior:
+
+- A menu model is drawn from its kind, model, variant, offset, scale and rotation speed.
 
 ## Functions
 

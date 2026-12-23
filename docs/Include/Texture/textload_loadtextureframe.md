@@ -14,7 +14,11 @@ Source: `Include/Texture/textload_loadtextureframe.h`
 struct TextureVariationResource
 ```
 
-No docblock yet.
+Resource handle passed to the texture variation completion callback.
+
+Behavior:
+
+- The texture variation callback receives the resource handle and its flags through this record.
 
 ## Functions
 

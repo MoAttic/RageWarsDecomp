@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/render_buffer_resources.h`
 struct RenderBufferResources
 ```
 
-No docblock yet.
+The render buffer record (g_renderResourceRecord): the resource handles behind the render globals.
+
+Behavior:
+
+- The render code finds the display lists, FIFO, frame buffers, depth buffer and audio heap by their resource handles in this record.
 
 ## Functions
 

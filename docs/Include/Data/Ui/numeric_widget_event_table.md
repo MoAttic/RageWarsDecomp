@@ -14,7 +14,11 @@ Source: `Include/Data/Ui/numeric_widget_event_table.h`
 struct NumericWidgetEventTable
 ```
 
-No docblock yet.
+Eight handlers and the sentinel, then a retained object-boundary word. N64Eng_DispatchNumericWidgetEvent reads event/target/handler at +0/+4/+8.
+
+Behavior:
+
+- A numeric widget finds its event handler in eight rows, ended by a sentinel.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Audio/song_player_views.h`
 struct SongHeader
 ```
 
-No docblock yet.
+Tempo and volume of a song.
+
+Behavior:
+
+- A song starts at the tempo and volume this header holds.
 
 ### struct DialogGroupPlayer
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct DialogGroupPlayer
 ```
 
-No docblock yet.
+Player state of a dialog group.
+
+Behavior:
+
+- Dialog group playback reads and writes the bank, request, state, group, song, speed, volume and id through this layout.
 
 ### struct DialogPlaybackPlayer
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct DialogPlaybackPlayer
 ```
 
-No docblock yet.
+Player state of a dialog playback.
+
+Behavior:
+
+- Dialog playback reads and writes the bank, state, loop, song, speed, priority, id, tempo scale and volume through this layout.
 
 ## Functions
 

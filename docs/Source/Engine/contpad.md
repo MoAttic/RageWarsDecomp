@@ -14,7 +14,11 @@ Source: `Include/Engine/contpad.h`, `Source/Engine/contpad.c`
 struct ButtonRemap
 ```
 
-No docblock yet.
+One entry of the controller button remap table.
+
+Behavior:
+
+- Holds a controller button mask and the input bit it sets. A zero source ends the table.
 
 ### struct ControllerInput
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ControllerInput
 ```
 
-No docblock yet.
+Per player input block filled from the player's controller each frame.
+
+Behavior:
+
+- Holds the raw turn, pitch, strafe and forward axes with their shaped values, the controller profile, the button masks, a two entry history and the button state.
 
 ## Functions
 

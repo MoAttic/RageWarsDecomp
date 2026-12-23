@@ -14,7 +14,11 @@ Source: `Include/System/timed_effect_and_item_menu_views.h`
 struct EffectColorContribution
 ```
 
-No docblock yet.
+Color contribution of a timed effect.
+
+Behavior:
+
+- The effect code reads the alpha, auxiliary alpha and color channels through this layout.
 
 ### struct GameSprite
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct GameSprite
 ```
 
-No docblock yet.
+Sprite of an image.
+
+Behavior:
+
+- The sprite code keeps the format, data pointers, size, extents and step of the sprite in this record.
 
 ## Functions
 

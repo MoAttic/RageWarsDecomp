@@ -14,7 +14,11 @@ Source: `Include/Pickup/pickup_definitions.h`
 struct PickupIds
 ```
 
-No docblock yet.
+Identity of a power-up or weapon pickup: the item id, its sound, the weapon slot it feeds and the argument it carries.
+
+Behavior:
+
+- A power up or weapon pickup is identified by its item id, sound, weapon slot and argument.
 
 ### struct PickupShortIds
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PickupShortIds
 ```
 
-No docblock yet.
+Identity of a health or special pickup.
+
+Behavior:
+
+- A health or special pickup is identified by its item id and sound.
 
 ### struct PickupPowerupDefinition
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct PickupPowerupDefinition
 ```
 
-No docblock yet.
+The `label` of each record is the address of its screen text; `handler` words are the addresses of the functions that apply the pickup (called as handler(actor, record)).
+
+Behavior:
+
+- A power up pickup gives its screen text, identity, flags and the handler that applies it.
 
 ### struct PickupWeaponDefinition
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PickupWeaponDefinition
 ```
 
-No docblock yet.
+One weapon pickup definition.
+
+Behavior:
+
+- A weapon pickup gives its screen text, identity and the handler that applies it.
 
 ### struct PickupHealthDefinition
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct PickupHealthDefinition
 ```
 
-No docblock yet.
+One health pickup definition.
+
+Behavior:
+
+- A health pickup gives its screen text, identity, values and the handler that applies it.
 
 ### struct PickupSpecialDefinition
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct PickupSpecialDefinition
 ```
 
-No docblock yet.
+One special pickup definition.
+
+Behavior:
+
+- A special pickup gives its screen text, identity and the handler that applies it.
 
 ## Functions
 

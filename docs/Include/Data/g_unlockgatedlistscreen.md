@@ -14,7 +14,11 @@ Source: `Include/Data/g_unlockgatedlistscreen.h`
 struct Shared_MenuWidgetState
 ```
 
-No docblock yet.
+The 24-byte unlock-gated list screen record Menu_CreateUnlockGatedListScreen allocates.
+
+Behavior:
+
+- The unlock gated list screen keeps its list, widget, item, scroll delay, next screen and seen flag in this record.
 
 ## Functions
 

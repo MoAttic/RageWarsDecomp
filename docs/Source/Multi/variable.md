@@ -20,6 +20,10 @@ char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget);
 
 Reads the variable's value by its runtime type, scales it and formats it with the optional name.
 
+Behavior:
+
+- The label of a debug variable shows its current value, scaled, with its name when it has one.
+
 Parameters:
 
 - `widget`: Debug widget whose field supplies the getter, type, scale and name.
@@ -33,6 +37,10 @@ s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInpu
 ```
 
 Steps the variable by its step on left or right input, clamps it to its range and stores it back by type.
+
+Behavior:
+
+- Left and right presses change the debug variable by its step within its limits.
 
 Parameters:
 

@@ -14,7 +14,11 @@ Source: `Include/Math/shared_widgetide.h`
 struct Shared_WidgetIdE
 ```
 
-No docblock yet.
+Widget id field.
+
+Behavior:
+
+- Widget code reads the id of a widget through this layout.
 
 ## Functions
 

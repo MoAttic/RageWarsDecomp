@@ -14,7 +14,11 @@ Source: `Include/Math/input_event.h`
 struct input_event
 ```
 
-No docblock yet.
+Shared button/axis event produced by 8029AAD8 and 8029AB24.
+
+Behavior:
+
+- Input handlers receive a button or axis event with its source, device, kind, control and values.
 
 ## Functions
 

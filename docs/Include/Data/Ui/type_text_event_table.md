@@ -14,7 +14,11 @@ Source: `Include/Data/Ui/type_text_event_table.h`
 struct TypeTextEventTable
 ```
 
-No docblock yet.
+Node_DispatchTypedWidgetEvent advances by 12 bytes and tests the handler at +8 for the sentinel. The six rows are followed by the retained tag.
+
+Behavior:
+
+- A typed text widget finds its event handler in six rows, ended by a sentinel.
 
 ## Functions
 

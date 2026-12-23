@@ -14,7 +14,11 @@ Source: `Include/Game/player_rules.h`
 struct Rules
 ```
 
-No docblock yet.
+Match rule fields.
+
+Behavior:
+
+- Player code reads the team count and the team rule of the match through this layout.
 
 ## Functions
 

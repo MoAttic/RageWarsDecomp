@@ -14,7 +14,11 @@ Source: `Include/Weapons/weapon_switch_actions.h`
 struct WeaponSwitchActionView
 ```
 
-No docblock yet.
+Player fields used by the weapon switch actions.
+
+Behavior:
+
+- The weapon switch reads and writes the single round flags and the reserved words and pointers of the player through this layout.
 
 ### struct SourceWeaponApplyScaledSideYaw
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SourceWeaponApplyScaledSideYaw
 ```
 
-No docblock yet.
+Source field of the side yaw.
+
+Behavior:
+
+- The side yaw reads the source speed through this layout.
 
 ### struct Event
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Event
 ```
 
-No docblock yet.
+Side yaw event.
+
+Behavior:
+
+- The side yaw reads the event's side and its source through this layout.
 
 ### struct WeaponPlayerPermissionView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct WeaponPlayerPermissionView
 ```
 
-No docblock yet.
+Player fields used to check weapon permission.
+
+Behavior:
+
+- The permission check reads the player's character, hud, weapon, shield and bot flag through this layout.
 
 ### struct WeaponNormalFireActionView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct WeaponNormalFireActionView
 ```
 
-No docblock yet.
+Player fields of the normal fire action.
+
+Behavior:
+
+- The normal fire action reads and writes the fire request flag through this layout.
 
 ## Functions
 

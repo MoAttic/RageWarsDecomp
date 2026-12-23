@@ -14,7 +14,11 @@ Source: `Include/Engine/light_volume_lookup.h`
 struct LightVolumeConeDistanceLookup
 ```
 
-No docblock yet.
+Lookup record for the distance of a point inside a light cone volume.
+
+Behavior:
+
+- Holds the cone parameters used to turn a point offset into a falloff distance.
 
 ## Functions
 

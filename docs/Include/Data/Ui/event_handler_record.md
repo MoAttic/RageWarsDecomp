@@ -14,7 +14,11 @@ Source: `Include/Data/Ui/event_handler_record.h`
 struct EventHandlerRecord
 ```
 
-No docblock yet.
+One entry of a screen's event handler table: the event id, the id of the screen it is addressed to, and the handler (a text address inside the screen's overlay, 0 when the event is only acknowledged).
+
+Behavior:
+
+- A screen finds the handler of an event by walking its table of these rows.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Achieve/achieve_advanceresultmodelpreview.h`
 struct SelectionMessageScreen
 ```
 
-No docblock yet.
+Selection message screen of the results preview.
+
+Behavior:
+
+- The results preview reads and writes its menu rules, started flag, reply counters and busy flag through this layout.
 
 ## Functions
 

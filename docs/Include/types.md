@@ -14,7 +14,11 @@ Source: `Include/types.h`
 struct IntrusiveList
 ```
 
-No docblock yet.
+A doubly linked list threaded through its nodes: head and tail are the end nodes, prevOffset and nextOffset are the byte offsets of the previous and next links inside each node, and count is the number of nodes.
+
+Behavior:
+
+- A list of nodes that carry their own links, where the offsets say where the links sit inside each node.
 
 ### struct Block40
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Block40
 ```
 
-No docblock yet.
+A 40 byte block of raw bytes.
+
+Behavior:
+
+- Code that copies or clears 40 bytes at a time treats the span as one value.
 
 ### struct __OSContRamReadFormat
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct __OSContRamReadFormat
 ```
 
-No docblock yet.
+Controller pak read request and reply frame.
+
+Behavior:
+
+- A read of the pak memory is sent as this frame with the address, and the reply holds 32 data bytes and their check byte.
 
 ### struct PackedFloatRange
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PackedFloatRange
 ```
 
-No docblock yet.
+A float range packed as two high halves, passed by value: base bits, then range bits.
+
+Behavior:
+
+- A float range is passed by value as two 16 bit halves, the base bits first and then the range bits.
 
 ## Functions
 

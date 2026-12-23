@@ -14,7 +14,11 @@ Source: `Include/menu.h`, `Source/menu.c`
 struct MenuDrawEventArgs
 ```
 
-No docblock yet.
+Arguments of a menu draw event.
+
+Behavior:
+
+- A menu draw handler reads the event words, floats and bytes from this record.
 
 ### struct NumericWidgetChildView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct NumericWidgetChildView
 ```
 
-No docblock yet.
+Child fields of a numeric widget.
+
+Behavior:
+
+- The numeric widget reads its first child and its flags through this layout.
 
 ### struct GameOptionsScreen
 

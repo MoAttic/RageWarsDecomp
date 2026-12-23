@@ -14,7 +14,11 @@ Source: `Include/Pickup/pickup_applyspecialpickup_symbols.h`
 struct Shared_MenuBonusColumn
 ```
 
-No docblock yet.
+Bonus column of the menu.
+
+Behavior:
+
+- Special pickups read the bonus value of the column through this layout.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Engine/visdata.h`, `Source/Engine/visdata.c`
 struct PlaneEquation
 ```
 
-No docblock yet.
+Equation of a plane.
+
+Behavior:
+
+- Holds a unit normal and the plane's distance along it.
 
 ### struct Frustum
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Frustum
 ```
 
-No docblock yet.
+Six clip planes of a view volume.
+
+Behavior:
+
+- Holds six planes as normal x, y, z and distance.
 
 ## Functions
 

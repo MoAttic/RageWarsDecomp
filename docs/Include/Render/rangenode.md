@@ -14,7 +14,11 @@ Source: `Include/Render/rangenode.h`
 struct EventCounterPlayerView
 ```
 
-No docblock yet.
+Player fields used by the event counter.
+
+Behavior:
+
+- The event counter reads the player's position and alive flag through this layout.
 
 ### struct EventCounterActorView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct EventCounterActorView
 ```
 
-No docblock yet.
+Actor fields used by the event counter.
+
+Behavior:
+
+- The event counter reads the actor's kind, flags and owner through this layout.
 
 ### struct Blast
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Blast
 ```
 
-No docblock yet.
+Blast radius and damage.
+
+Behavior:
+
+- Blast code reads the radius and the damage through this layout.
 
 ### struct ParamsEventsStartActorEmitter
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ParamsEventsStartActorEmitter
 ```
 
-No docblock yet.
+Parameters of the actor emitter start event.
+
+Behavior:
+
+- The emitter start reads the value, angle and scale from this record.
 
 ### struct EventCounterParameters
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct EventCounterParameters
 ```
 
-No docblock yet.
+Parameters of the event counter.
+
+Behavior:
+
+- The event counter reads the half value, the value and the team from this record.
 
 ### struct Kind
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct Kind
 ```
 
-No docblock yet.
+Kind value and team.
+
+Behavior:
+
+- Event code reads the value and the team of a kind through this layout.
 
 ### struct EventMaskActorView
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct EventMaskActorView
 ```
 
-No docblock yet.
+Actor fields used by the event mask.
+
+Behavior:
+
+- The event mask reads the actor's type, kind, value and mask through this layout.
 
 ### struct Filter
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct Filter
 ```
 
-No docblock yet.
+Filter with a type and a mask.
+
+Behavior:
+
+- Event code reads the type and the mask of the filter through this layout.
 
 ### struct Inner
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct Inner
 ```
 
-No docblock yet.
+Inner object that holds a resource.
+
+Behavior:
+
+- The emitter start reaches the resource of the inner object through this layout.
 
 ### struct ContextEventsStartActorEmitter
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct ContextEventsStartActorEmitter
 ```
 
-No docblock yet.
+Context of the actor emitter start event.
+
+Behavior:
+
+- The emitter start reaches the inner object through this layout.
 
 ## Functions
 

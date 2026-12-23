@@ -14,7 +14,11 @@ Source: `Include/World/actor_motion_event.h`
 struct ActorMotionEvent
 ```
 
-No docblock yet.
+Event of an actor motion.
+
+Behavior:
+
+- Motion code reads the key and the id of the event through this layout.
 
 ## Functions
 

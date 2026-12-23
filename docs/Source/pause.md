@@ -18,7 +18,11 @@ None.
 void Frontend_OpenGameplayFrontend(void);
 ```
 
-No docblock yet.
+Calls InitFrontendMenus and then SmXlate_SwitchScreen with 1.
+
+Behavior:
+
+- The frontend menus are built for the current version and the first screen is shown.
 
 ### Frontend_CreatePauseMenu
 
@@ -26,7 +30,17 @@ No docblock yet.
 s32 Frontend_CreatePauseMenu(MenuWidget *root);
 ```
 
-No docblock yet.
+Allocates menu state, selects the language-dependent title and enables the appropriate menu item.
+
+Behavior:
+
+- The pause menu opens centered for the screen mode, audio stops, the controller setup is saved and the game clock pauses.
+
+Parameters:
+
+- `root`: Root widget of the pause menu.
+
+Returns: Always 0.
 
 ### Frontend_DestroyPauseMenu
 
@@ -34,7 +48,13 @@ No docblock yet.
 s32 Frontend_DestroyPauseMenu(void);
 ```
 
-No docblock yet.
+Releases the object g_pauseMenuState holds through Cache_FreeMemory, clears g_pauseMenuState, calls Tsmos_SetMenuModelFlag with 2 and Control_RestoreControllerSetup_FrontendDestroypausemenu, and returns zero.
+
+Behavior:
+
+- The pause menu state is freed and the controller setup from before the pause is restored.
+
+Returns: Always 0.
 
 ### Frontend_SetPauseMenuInputMode
 
@@ -42,7 +62,13 @@ No docblock yet.
 s32 Frontend_SetPauseMenuInputMode(void);
 ```
 
-No docblock yet.
+Calls Tsmos_SetMenuModelFlag with 2 and returns zero.
+
+Behavior:
+
+- The menu model flag is set to 2 so the pause menu takes input.
+
+Returns: Always 0.
 
 ### Frontend_ReturnPauseEventZero
 
@@ -50,7 +76,13 @@ No docblock yet.
 s32 Frontend_ReturnPauseEventZero(void);
 ```
 
-No docblock yet.
+Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is either reached through a pointer built at run time or never used.
+
+Behavior:
+
+- A pause event handler that does nothing and reports no result.
+
+Returns: Always 0.
 
 ### Frontend_ReturnPauseEventZeroAlt
 
@@ -58,7 +90,13 @@ No docblock yet.
 s32 Frontend_ReturnPauseEventZeroAlt(void);
 ```
 
-No docblock yet.
+Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is either reached through a pointer built at run time or never used.
+
+Behavior:
+
+- A second pause event handler that does nothing and reports no result.
+
+Returns: Always 0.
 
 ---
 

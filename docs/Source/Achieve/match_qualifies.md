@@ -20,6 +20,10 @@ void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p);
 
 Copies the player's enabled option flags and values into the loadout option list.
 
+Behavior:
+
+- The loadout takes the options a present, unlocked player has enabled.
+
 Parameters:
 
 - `p`: Loadout selection view whose info and options are read and written.
@@ -32,6 +36,10 @@ void Achieve_EnableLevelWeapons(WeaponPlayer *player);
 
 Grants the weapons listed in the level data to the player's weapon table.
 
+Behavior:
+
+- The weapons the level lists become available to the player with their slot index.
+
 Parameters:
 
 - `player`: Weapon player whose weapons table is filled from the level data.
@@ -43,6 +51,10 @@ s32 Achieve_MatchQualifies(void);
 ```
 
 Checks whether the current match counts, needing a lap or player limit and two shooters with 76 shots.
+
+Behavior:
+
+- A match counts only with a lap or player limit and at least two shooters who fired 76 shots.
 
 Returns: 1 when the match qualifies, otherwise 0.
 

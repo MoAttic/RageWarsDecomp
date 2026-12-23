@@ -14,7 +14,11 @@ Source: `Include/Data/Ui/ribbon_blend_resource_data.h`
 struct RibbonBlendKeyData
 ```
 
-No docblock yet.
+Morph indexes Key with stride 20. Graphu64_ScaleVector reads XYZ; the two remaining words are retained by the resource, not pointers.
+
+Behavior:
+
+- A ribbon blend reads the key position from three floats of this record.
 
 ## Functions
 

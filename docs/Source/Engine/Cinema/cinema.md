@@ -20,13 +20,21 @@ void Cinema_EndSequence(void);
 
 Read the word from the globally selected record.
 
+Behavior:
+
+- Does nothing unless a sequence is active. It runs the one time initialization and close of the sequence, releases the owner's cached resource and clears the owner, resource, active, pause and fade request fields.
+
 ### Cinema_RequestSequenceFade
 
 ```c
 void Cinema_RequestSequenceFade(void);
 ```
 
-No docblock yet.
+Requests the fade of the active sequence.
+
+Behavior:
+
+- When a sequence is active, fading is allowed and no fade was requested yet, it sets the fade request flag and stores the fade value.
 
 ### Cinema_IsFadeAllowed
 
@@ -36,13 +44,25 @@ int Cinema_IsFadeAllowed(void);
 
 Return the constant success result used by callers.
 
+Behavior:
+
+- Always returns 1.
+
+Returns: 1.
+
 ### Cinema_HasSequenceResource
 
 ```c
 int Cinema_HasSequenceResource(void);
 ```
 
-No docblock yet.
+Tests whether the sequence has a resource.
+
+Behavior:
+
+- Returns whether the resource word is different from -1.
+
+Returns: 1 when a resource is set, otherwise 0.
 
 ### Cinema_IsSequenceActive
 
@@ -50,7 +70,13 @@ No docblock yet.
 int Cinema_IsSequenceActive(void);
 ```
 
-No docblock yet.
+Tests whether a sequence is active.
+
+Behavior:
+
+- Returns the active flag of the sequence state.
+
+Returns: The active flag.
 
 ### Cinema_IsSequenceInWindow
 
@@ -58,7 +84,13 @@ No docblock yet.
 int Cinema_IsSequenceInWindow(void);
 ```
 
-No docblock yet.
+Tests whether the sequence time is inside its start and end window.
+
+Behavior:
+
+- Returns 1 for an active sequence whose time is between its start and end, inclusive.
+
+Returns: 1 or 0.
 
 ### Cinema_HasSequenceEnded
 
@@ -66,7 +98,13 @@ No docblock yet.
 s32 Cinema_HasSequenceEnded(void);
 ```
 
-No docblock yet.
+Tests whether the active sequence ran past its end.
+
+Behavior:
+
+- For an active sequence returns whether its time is beyond the end, and 0 for an inactive one.
+
+Returns: 1 or 0.
 
 ### Cinema_IsSequenceIdle
 
@@ -74,7 +112,13 @@ No docblock yet.
 s32 Cinema_IsSequenceIdle(void);
 ```
 
-No docblock yet.
+Tests whether the sequence system is idle.
+
+Behavior:
+
+- Returns 1 when no sequence is active and no sequence resource is held.
+
+Returns: 1 or 0.
 
 ### Cinema_GetPlaybackPauseState
 
@@ -84,13 +128,27 @@ unsigned int Cinema_GetPlaybackPauseState(void);
 
 Return the word of the current global object.
 
+Behavior:
+
+- Reads the pause field of the sequence state.
+
+Returns: The pause state.
+
 ### Cinema_UpdateSequenceTrack
 
 ```c
 void Cinema_UpdateSequenceTrack(void *camera);
 ```
 
-No docblock yet.
+Updates the camera track of the active sequence.
+
+Behavior:
+
+- For an active sequence it forwards the camera to Track_UpdateTrackCamera.
+
+Parameters:
+
+- `camera`: Camera to update.
 
 ### Cinema_DrawSequenceOverlay
 
@@ -98,7 +156,15 @@ No docblock yet.
 void Cinema_DrawSequenceOverlay(ScreenRectangle *view);
 ```
 
-No docblock yet.
+Draws the overlay of the active sequence.
+
+Behavior:
+
+- For an active sequence it draws the track overlay in the view.
+
+Parameters:
+
+- `view`: View rectangle.
 
 ### Cinema_SetPlaybackFlag
 
@@ -108,13 +174,21 @@ void Cinema_SetPlaybackFlag(void);
 
 Set the global word to one.
 
+Behavior:
+
+- Stores 1 in the playback flag.
+
 ### Cinema_ClearPlaybackFlag
 
 ```c
 void Cinema_ClearPlaybackFlag(void);
 ```
 
-No docblock yet.
+Clears the playback flag.
+
+Behavior:
+
+- Stores 0 in the playback flag.
 
 ### Cinema_GetPlaybackFlag
 
@@ -124,13 +198,23 @@ unsigned int Cinema_GetPlaybackFlag(void);
 
 Return the current global object word.
 
+Behavior:
+
+- Reads the playback flag.
+
+Returns: The flag.
+
 ### Cinema_ClearPlaybackPauseState
 
 ```c
 void Cinema_ClearPlaybackPauseState(void);
 ```
 
-No docblock yet.
+Clears the playback pause state.
+
+Behavior:
+
+- Stores 0 in the pause field of the sequence state.
 
 ### Cinema_IsSequenceFlagTwoSet
 
@@ -138,7 +222,13 @@ No docblock yet.
 int Cinema_IsSequenceFlagTwoSet(void);
 ```
 
-No docblock yet.
+Tests flag 2 of the sequence in its window.
+
+Behavior:
+
+- Returns 0 outside the sequence window, otherwise whether flag 2 of the sequence spec is set.
+
+Returns: 1 or 0.
 
 ### Cinema_GetActiveSettingOne
 
@@ -146,7 +236,13 @@ No docblock yet.
 int Cinema_GetActiveSettingOne(void);
 ```
 
-No docblock yet.
+Returns the second setting of the active sequence.
+
+Behavior:
+
+- Returns settings entry 1 of the sequence spec while a sequence is active, and 0 otherwise.
+
+Returns: The setting.
 
 ### Cinema_GetActiveSettingZero
 
@@ -154,7 +250,13 @@ No docblock yet.
 int Cinema_GetActiveSettingZero(void);
 ```
 
-No docblock yet.
+Returns the first setting of the active sequence.
+
+Behavior:
+
+- Returns settings entry 0 of the sequence spec while a sequence is active, and 0 otherwise.
+
+Returns: The setting.
 
 ### Cinema_SetLetterboxState
 
@@ -162,7 +264,15 @@ No docblock yet.
 void Cinema_SetLetterboxState(void *letterboxEnabled);
 ```
 
-No docblock yet.
+Sets the letterbox state.
+
+Behavior:
+
+- Stores the value in the letterbox flag.
+
+Parameters:
+
+- `letterboxEnabled`: Letterbox value.
 
 ### Cinema_GetSequenceResponse
 
@@ -170,7 +280,13 @@ No docblock yet.
 f32 Cinema_GetSequenceResponse(void);
 ```
 
-No docblock yet.
+Returns the response value of the sequence.
+
+Behavior:
+
+- Returns the inactive default while no sequence is active. When the stored response is not above the threshold it returns the track scalar at the sequence time, otherwise the stored response.
+
+Returns: The response.
 
 ### Cinema_SetResponse
 
@@ -178,7 +294,15 @@ No docblock yet.
 void Cinema_SetResponse(float responseValue);
 ```
 
-No docblock yet.
+Sets the response value.
+
+Behavior:
+
+- Stores the value in the sequence state.
+
+Parameters:
+
+- `responseValue`: Response value.
 
 ### Cinema_ClearResponse
 
@@ -186,7 +310,11 @@ No docblock yet.
 void Cinema_ClearResponse(void);
 ```
 
-No docblock yet.
+Clears the response value.
+
+Behavior:
+
+- Stores 0.0 in the response field.
 
 ### Cinema_SetLoopMode
 
@@ -194,7 +322,15 @@ No docblock yet.
 void Cinema_SetLoopMode(int loopMode);
 ```
 
-No docblock yet.
+Sets the loop mode of the sequence.
+
+Behavior:
+
+- Stores the mode in the first loop bound entry.
+
+Parameters:
+
+- `loopMode`: Loop mode, 1 to loop.
 
 ### Cinema_ResetViewport
 
@@ -204,6 +340,10 @@ void Cinema_ResetViewport(void);
 
 Copy a two-word record into the global record and clear two trailing fields.
 
+Behavior:
+
+- Sets the width and height from the HUD reference viewport and the left and top to 0.
+
 ### Cinema_SetViewport
 
 ```c
@@ -212,13 +352,32 @@ void Cinema_SetViewport(int viewportWidth, int viewportHeight, int viewportLeft,
 
 Store four incoming words into the global record's tail fields.
 
+Behavior:
+
+- Stores the width, height, left and top in the loop bound entries.
+
+Parameters:
+
+- `viewportWidth`: Width.
+- `viewportHeight`: Height.
+- `viewportLeft`: Left edge.
+- `viewportTop`: Top edge.
+
 ### Cinema_AddMessage
 
 ```c
 void Cinema_AddMessage(int goal);
 ```
 
-No docblock yet.
+Adds a message to the sequence.
+
+Behavior:
+
+- Copies the string into the next message slot and raises the message count.
+
+Parameters:
+
+- `goal`: Message string address.
 
 ### Cinema_ClearMessageCount
 
@@ -226,7 +385,11 @@ No docblock yet.
 void Cinema_ClearMessageCount(void);
 ```
 
-No docblock yet.
+Clears the message count.
+
+Behavior:
+
+- Stores 0 in the message count.
 
 ### Cinema_GetScaledSequenceValue
 
@@ -234,7 +397,13 @@ No docblock yet.
 float Cinema_GetScaledSequenceValue(void);
 ```
 
-No docblock yet.
+Returns a scaled value of the sequence spec.
+
+Behavior:
+
+- Returns the spec's scale value times the track scale constant.
+
+Returns: The scaled value.
 
 ### Cinema_GetSequenceProperty
 
@@ -244,13 +413,25 @@ unsigned int Cinema_GetSequenceProperty(void);
 
 Return the word of the current global object.
 
+Behavior:
+
+- Reads the spec's property word.
+
+Returns: The property.
+
 ### Cinema_GetSequenceRequest
 
 ```c
 s32 Cinema_GetSequenceRequest(void);
 ```
 
-No docblock yet.
+Returns the request word of the sequence.
+
+Behavior:
+
+- Reads the request field of the sequence state.
+
+Returns: The request.
 
 ### Cinema_NoOperation
 
@@ -266,7 +447,11 @@ No docblock yet.
 void Cinema_ReleaseSequenceContext(void);
 ```
 
-No docblock yet.
+Releases the owner of the sequence.
+
+Behavior:
+
+- Releases the owner's cached resource when one is held and clears the owner, resource, active, pause and fade request fields.
 
 ### Cinema_InitializeSequenceOnce
 
@@ -274,7 +459,15 @@ No docblock yet.
 void Cinema_InitializeSequenceOnce(s32 sequenceMode);
 ```
 
-No docblock yet.
+Runs the sequence completion callback once.
+
+Behavior:
+
+- When the sequence is not yet marked initialized, it clears and calls the stored callback if there is one, and marks the sequence initialized.
+
+Parameters:
+
+- `sequenceMode`: Unused.
 
 ### Cinema_CloseSequenceOnce
 
@@ -282,7 +475,11 @@ No docblock yet.
 void Cinema_CloseSequenceOnce(void);
 ```
 
-No docblock yet.
+Closes the sequence once.
+
+Behavior:
+
+- Does nothing when already closed. Otherwise it releases the owner's resource, clears the owner, resource, active, pause and fade request fields, calls the close callback when one is stored and marks the sequence closed.
 
 ### Cinema_AdvanceSequenceTime
 
@@ -292,13 +489,23 @@ void Cinema_AdvanceSequenceTime(void);
 
 Read the word from the globally selected record.
 
+Behavior:
+
+- For an active sequence that is not paused it saves the previous time, adds the frame time scaled and enters the sequence scene once the start is reached. At the clip end it wraps the time for a looping sequence, otherwise clamps it and raises the pause state when an end was requested. A paused sequence keeps its time.
+
 ### Cinema_GetSequenceActiveState
 
 ```c
 int Cinema_GetSequenceActiveState(void);
 ```
 
-No docblock yet.
+Returns the active state of the sequence.
+
+Behavior:
+
+- Returns the active flag of the sequence state.
+
+Returns: The active flag.
 
 ---
 

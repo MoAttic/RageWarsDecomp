@@ -14,7 +14,11 @@ Source: `Include/Multi/player_slots.h`
 struct PlayerSlot
 ```
 
-No docblock yet.
+One player slot of the setup screens.
+
+Behavior:
+
+- Setup code reads the state of a slot through this layout.
 
 ### struct PlayerSlotTable
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PlayerSlotTable
 ```
 
-No docblock yet.
+Table of the four player slots.
+
+Behavior:
+
+- Setup code walks the four player slots through this table.
 
 ## Functions
 

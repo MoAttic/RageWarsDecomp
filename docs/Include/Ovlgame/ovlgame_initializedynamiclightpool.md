@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/ovlgame_initializedynamiclightpool.h`
 struct CGameDynamicLight_t
 ```
 
-No docblock yet.
+The dynamic-light pool: the active list, the free list holding all eight records, and the records.
+
+Behavior:
+
+- The dynamic lights are kept in an active list, a free list and eight light records.
 
 ## Functions
 

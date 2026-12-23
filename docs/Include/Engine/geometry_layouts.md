@@ -14,7 +14,11 @@ Source: `Include/Engine/geometry_layouts.h`
 struct Shared_GfxMaterial
 ```
 
-No docblock yet.
+Material record used to set up the graphics state for a mesh.
+
+Behavior:
+
+- Holds the flags, the cached texture index, the texture resource, the primitive and environment colors and the S and T texture masks.
 
 ## Functions
 

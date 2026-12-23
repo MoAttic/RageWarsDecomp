@@ -14,7 +14,11 @@ Source: `Include/pickup_layouts.h`
 struct SpecialPickupRecipientView
 ```
 
-No docblock yet.
+Player fields a special pickup reads and changes.
+
+Behavior:
+
+- Special pickups read the player's position, health, bonus counts and reaction state through this layout and write the reaction and delay fields.
 
 ### struct SpecialPickupDefinition
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SpecialPickupDefinition
 ```
 
-No docblock yet.
+One row of the special pickup table.
+
+Behavior:
+
+- A special pickup row gives its text per language, its id, its sound and its event.
 
 ### struct SpecialPickupActorDefinitionView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SpecialPickupActorDefinitionView
 ```
 
-No docblock yet.
+Actor definition field used by special pickups.
+
+Behavior:
+
+- A special pickup reads the level progress id of its actor definition through this layout.
 
 ### struct SpecialPickupPlayerOptions
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct SpecialPickupPlayerOptions
 ```
 
-No docblock yet.
+Player option bytes used by special pickups.
+
+Behavior:
+
+- Special pickups read whether the player carries or returned a flag and the player's team through this layout.
 
 ## Functions
 

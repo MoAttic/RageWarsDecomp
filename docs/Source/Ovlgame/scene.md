@@ -34,6 +34,10 @@ void Scene_LoadSceneResources(struct Shared_World *sceneToLoad, s32 cartridgeBan
 
 Resets the scene state, then requests every pack section and directory of the cartridge bank into the scene and loads the level resources.
 
+Behavior:
+
+- The scene is reset and all the level's packs, directories and resources are requested so the level can be built.
+
 Parameters:
 
 - `sceneToLoad`: World whose resource handles and counters are filled.
@@ -47,6 +51,10 @@ void Scene_LoadSceneLight(Shared_World *scene);
 
 Copies the level's ambient and directional light into the player model lighting and normalizes the light direction.
 
+Behavior:
+
+- The level's ambient and directional light become the player model lighting, and the light direction is normalised.
+
 Parameters:
 
 - `scene`: World whose level info supplies the lighting.
@@ -58,6 +66,10 @@ void Scene_FreeSceneResources(Shared_World *sceneToFree);
 ```
 
 Stops the voices, releases every scene resource handle and frees the navigation search nodes.
+
+Behavior:
+
+- All sound stops and every resource of the scene is released.
 
 Parameters:
 
@@ -85,6 +97,10 @@ void Scene_UnpackVisibilityGeometry(Shared_World *world, void ***handle);
 ```
 
 Binds a loaded collision mesh to the world: records the vertex and face lists, files the 48 trigger timers and sets the flags of each record by its visibility group.
+
+Behavior:
+
+- The collision mesh is unpacked and the world gets its record lists and trigger timers.
 
 Parameters:
 
@@ -114,6 +130,10 @@ void Scene_BuildCollisionGeometry(Shared_World *world, CollisionBuildMeshHandle 
 
 Packs a collision mesh into one allocated block, building a triangle record per face and flagging triangles by group bit, callback and neighbours.
 
+Behavior:
+
+- The collision mesh becomes one block of triangle records that the game can test shots and movement against.
+
 Parameters:
 
 - `world`: World whose minimum collision height is lowered to the vertices.
@@ -126,6 +146,10 @@ void Scene_BuildPlacedActors(Shared_World *world, struct CacheResourceNode **han
 ```
 
 Builds the placed actor array from the resource, assigns spawn points to the players and links each actor to its nearest peer.
+
+Behavior:
+
+- The level's actors are created and the players are given their spawn points.
 
 Parameters:
 
@@ -140,6 +164,10 @@ void Scene_LoadGridCells(Shared_World *level);
 
 Loads every empty cell of the level tile grid, registers the geometry and model variants of its objects and releases the temporary handles.
 
+Behavior:
+
+- Every cell of the level grid is loaded with the geometry and models its objects need.
+
 Parameters:
 
 - `level`: World whose grid bounds and sections are scanned.
@@ -151,6 +179,10 @@ void Scene_InitPreview(Shared_World *world, s32 level);
 ```
 
 Loads both preview buffers and resets the preview state and timer.
+
+Behavior:
+
+- The preview starts from its two stored buffers with its timer set.
 
 Parameters:
 
@@ -165,6 +197,10 @@ void Scene_LoadPreviewBufferA(Shared_World *previewToLoad);
 
 Loads the persistent preview resource into the shared note buffer when no snapshot is active.
 
+Behavior:
+
+- The saved preview data is copied into the shared note buffer unless a snapshot is active.
+
 Parameters:
 
 - `previewToLoad`: World that supplies the preview resource keys.
@@ -177,6 +213,10 @@ void Scene_LoadPreviewBufferB(Shared_World *state);
 
 Loads the second preview resource into the scene collision storage when no snapshot is active.
 
+Behavior:
+
+- The second preview data is copied into the collision storage unless a snapshot is active.
+
 Parameters:
 
 - `state`: World that supplies the preview resource keys.
@@ -188,6 +228,10 @@ void Scene_ChangePreviewSelection(Shared_World *state,int selection);
 ```
 
 Resets the selection and starts the selection change when the level differs from the current one.
+
+Behavior:
+
+- Choosing a different level clears the selection flags and starts the selection change.
 
 Parameters:
 
@@ -202,6 +246,10 @@ void Scene_ResetSelectionState(char *state);
 
 Resets the selection state to 2 and clears the frozen flag, timer, flags and values.
 
+Behavior:
+
+- The selection starts over in its idle state with nothing frozen.
+
 Parameters:
 
 - `state`: World state block to reset.
@@ -213,6 +261,10 @@ s32 Scene_FindPlacedObjectsByKey(void *world, s32 kind, s32 key, Shared_Placed *
 ```
 
 Copies up to max placed objects of the given kind whose key matches into the output array.
+
+Behavior:
+
+- A caller gets the placed objects of a kind that share the key.
 
 Parameters:
 
@@ -232,6 +284,10 @@ s32 Scene_FindNearestPlacedObject(Shared_World *world, f32 *position, s32 kind, 
 
 Finds the placed object of the given kind nearest to a position and copies it to the output.
 
+Behavior:
+
+- A caller gets the closest placed object of a kind to a point.
+
 Parameters:
 
 - `world`: World whose placed object table is searched.
@@ -249,6 +305,10 @@ void Scene_SetSelection(Shared_World *state,int selection,int mode);
 
 Freezes the scene, stores the selection state and value and plays the selection sound for mode 2.
 
+Behavior:
+
+- The scene freezes on a selection and plays its sound when it is a normal choice.
+
 Parameters:
 
 - `state`: World whose selection is set.
@@ -263,6 +323,10 @@ void Scene_LoadSelectionLighting(Shared_World *state);
 
 Loads the scene light and sets the fog effect flag from the level lighting flags.
 
+Behavior:
+
+- The scene light is loaded and the fog effect follows the level's lighting flags.
+
 Parameters:
 
 - `state`: World whose level info supplies the lighting.
@@ -274,6 +338,10 @@ void Scene_UpdatePendingObjects(Shared_World *pendingWorld);
 ```
 
 Dispatches the enabled trigger of every record in both record lists between the playback flag changes.
+
+Behavior:
+
+- Every enabled trigger of the scene's two record lists is run once.
 
 Parameters:
 
@@ -287,6 +355,10 @@ void Scene_DispatchSelectedEntityKinds(Level *level);
 
 Dispatches the enabled trigger of every item of kind 1, 2, 4 or 10 in both item tables.
 
+Behavior:
+
+- The enabled triggers of the items of kinds 1, 2, 4 and 10 are run once.
+
 Parameters:
 
 - `level`: Level whose item tables are walked.
@@ -299,6 +371,10 @@ void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene);
 
 Dispatches each queued trigger link and moves its entry from the active list to the spare list.
 
+Behavior:
+
+- Every queued trigger is run, and its entry is returned to the spare list.
+
 Parameters:
 
 - `scene`: Trigger queue owner with the active and spare lists.
@@ -310,6 +386,10 @@ void Scene_RelocateParticleEffectData(s32 world, void ***handle);
 ```
 
 Resolves the model tags and section offsets of every particle effect piece after unpacking.
+
+Behavior:
+
+- The particle effect data of a level becomes usable, with its model references and offsets resolved.
 
 Parameters:
 
@@ -324,6 +404,10 @@ void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle);
 
 Scales the value fields of kind 1 and kind 11 definition entries by the definition scale.
 
+Behavior:
+
+- The values of the definition entries of kinds 1 and 11 are scaled by the definition scale once after unpacking.
+
 Parameters:
 
 - `requestOwner`: Request owner, unused.
@@ -336,6 +420,10 @@ void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***han
 ```
 
 Replaces each frame slot's item index with a pointer into the model bank item table, or null.
+
+Behavior:
+
+- Frame slots point at their items in the model bank after unpacking, or at nothing when they have none.
 
 Parameters:
 

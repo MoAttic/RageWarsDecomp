@@ -14,7 +14,11 @@ Source: `Include/Sound/player_movement_scalar_view.h`
 struct PlayerMovementScalarView
 ```
 
-No docblock yet.
+Player movement scalar.
+
+Behavior:
+
+- Sound code reads the movement scalar of the player through this layout.
 
 ## Functions
 

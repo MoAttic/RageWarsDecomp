@@ -14,7 +14,11 @@ Source: `Include/Render/shared_reactioninteraction.h`
 struct Shared_ReactionInteraction
 ```
 
-No docblock yet.
+One reaction to a hit.
+
+Behavior:
+
+- Reaction code reads the source object, damage, magnitude, damage flags and shield from this record.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Data/Decode/decode.h`
 struct Huffman5ZeroRuns
 ```
 
-No docblock yet.
+Huffman table of five bit zero runs.
+
+Behavior:
+
+- The decoder reads its description and 546 table words from this record.
 
 ### struct Huffman9ZeroRuns
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Huffman9ZeroRuns
 ```
 
-No docblock yet.
+Huffman table of nine bit zero runs.
+
+Behavior:
+
+- The decoder reads its description and 986 table words from this record.
 
 ### struct HuffmanSingleZeroRuns
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct HuffmanSingleZeroRuns
 ```
 
-No docblock yet.
+Huffman table of single zero runs.
+
+Behavior:
+
+- The decoder reads its description and 106 table words from this record.
 
 ## Functions
 

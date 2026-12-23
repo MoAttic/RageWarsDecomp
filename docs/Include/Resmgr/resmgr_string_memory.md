@@ -14,7 +14,11 @@ Source: `Include/Resmgr/resmgr_string_memory.h`
 struct MessageSemaphore
 ```
 
-No docblock yet.
+Single-message queue used by the acquire/release helpers.
+
+Behavior:
+
+- A caller takes and gives the semaphore through its one message queue.
 
 ## Functions
 

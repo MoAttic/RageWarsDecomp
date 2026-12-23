@@ -14,7 +14,11 @@ Source: `Include/Achieve/achieve.h`
 struct MatchMenuObjects
 ```
 
-No docblock yet.
+Menu object fields read by the match screens.
+
+Behavior:
+
+- Match screens read the transition state of the menu objects through this layout.
 
 ## Functions
 

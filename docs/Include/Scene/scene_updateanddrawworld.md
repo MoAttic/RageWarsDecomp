@@ -14,7 +14,11 @@ Source: `Include/Scene/scene_updateanddrawworld.h`
 struct FloorGrid
 ```
 
-No docblock yet.
+Grid of floor cells.
+
+Behavior:
+
+- The world update reads the stride, cell count and floor cells through this layout.
 
 ### struct FloorPolygonTable
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct FloorPolygonTable
 ```
 
-No docblock yet.
+Counted polygon records in model resource section 2.
+
+Behavior:
+
+- Floor lookups read the polygon records of the model through this table.
 
 ### struct Entity
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Entity
 ```
 
-No docblock yet.
+A placed prop instance (0xE8 bytes), stored inline in a scene cell resource's section 0.
+
+Behavior:
+
+- The world update reads the flag and index of a placed prop instance through this layout.
 
 ### struct GlobalMode
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct GlobalMode
 ```
 
-No docblock yet.
+Global mode byte.
+
+Behavior:
+
+- The world update reads the global mode through this layout.
 
 ### struct GridAxisSection
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct GridAxisSection
 ```
 
-No docblock yet.
+Separate pack sections retain their actual element types; no payload overlay.
+
+Behavior:
+
+- The world update reads the stride, count and coordinates of one grid axis from this section.
 
 ### struct WorldSectorExtentTable
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct WorldSectorExtentTable
 ```
 
-No docblock yet.
+Table of world sector extents.
+
+Behavior:
+
+- The world update reads the stride, count and sector extents through this table.
 
 ### struct ScenePropSection
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct ScenePropSection
 ```
 
-No docblock yet.
+Section of scene props.
+
+Behavior:
+
+- The world update reads the stride, count and props through this section.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Data/CharacterPreview/character_preview.h`
 struct CharacterPreviewProfile
 ```
 
-No docblock yet.
+Profile of one character preview.
+
+Behavior:
+
+- The character preview reads the character's name, resource, animation, scale distances, positions and light offsets from this record.
 
 ## Functions
 

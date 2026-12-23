@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/confirming_controller.h`
 struct ConfirmingControllerStatusView
 ```
 
-No docblock yet.
+Player settings field that holds the confirmed flag.
+
+Behavior:
+
+- The confirming controller step reads and clears the confirmed flag through this layout.
 
 ### struct ConfirmingControllerSettingsView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ConfirmingControllerSettingsView
 ```
 
-No docblock yet.
+Settings fields of the confirming controller.
+
+Behavior:
+
+- The confirming controller step writes the selected flag and the controller index through this layout.
 
 ## Functions
 

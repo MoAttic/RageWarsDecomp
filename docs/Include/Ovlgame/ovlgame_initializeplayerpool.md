@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/ovlgame_initializeplayerpool.h`
 struct PlayerPoolModeStateView
 ```
 
-No docblock yet.
+Mode flags of the player pool.
+
+Behavior:
+
+- Player pool setup reads the frag tag and capture the flag modes through this layout.
 
 ### struct PlayerSpawnActivationActor
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PlayerSpawnActivationActor
 ```
 
-No docblock yet.
+Player fields used to activate a spawn.
+
+Behavior:
+
+- Spawn activation reads the part and the two effect blocks of the player through this layout.
 
 ### struct MenuPlayerPoolRecord
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct MenuPlayerPoolRecord
 ```
 
-No docblock yet.
+A 0x44-byte record: three leading words, two lists of 0x16DC/0x16E0-linked nodes, four trailing words.
+
+Behavior:
+
+- The menu player pool keeps its player counts, free and active lists and flags in this record.
 
 ## Functions
 

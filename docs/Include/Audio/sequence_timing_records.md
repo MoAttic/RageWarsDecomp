@@ -14,7 +14,11 @@ Source: `Include/Audio/sequence_timing_records.h`
 struct SequenceTicksPerQuarterView
 ```
 
-No docblock yet.
+Sequence field that holds the ticks per quarter note.
+
+Behavior:
+
+- Sequence timing reads the ticks per quarter note through this layout.
 
 ## Functions
 

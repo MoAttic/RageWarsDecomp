@@ -14,7 +14,11 @@ Source: `Include/Multi/setup_setupnamespinner.h`
 struct NameSlotPart
 ```
 
-No docblock yet.
+Name-slot model a spinner menu points at: four 0x28-byte part records from +0x30, each with display flags at +0 (0x1800000 marks the highlighted slot).
+
+Behavior:
+
+- The name spinner marks the highlighted part of the model with the flags of this record.
 
 ### struct NameSlotModel
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct NameSlotModel
 ```
 
-No docblock yet.
+Name slot model with four parts.
+
+Behavior:
+
+- The name spinner reads the four part records that follow the model header.
 
 ### struct NameSpinnerMenu
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct NameSpinnerMenu
 ```
 
-No docblock yet.
+Name spinner menu fields.
+
+Behavior:
+
+- The name spinner reads the menu state, model, player id and input through this layout.
 
 ### struct PlayerOptionsEntry
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PlayerOptionsEntry
 ```
 
-No docblock yet.
+Player options entry fields.
+
+Behavior:
+
+- The options menu reads the state and the actor of the entry through this layout.
 
 ### struct StyleMultiDrawNameCursor
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct StyleMultiDrawNameCursor
 ```
 
-No docblock yet.
+Style fields used to draw the name cursor.
+
+Behavior:
+
+- The cursor drawing reads the player id, alpha and fade through this layout.
 
 ### struct NameSpinnerEntry
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct NameSpinnerEntry
 ```
 
-No docblock yet.
+Name entry state of one player.
+
+Behavior:
+
+- The name entry keeps the cursor value, blink timer, character count and text of the name in this record.
 
 ### struct NameEditMenuContext
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct NameEditMenuContext
 ```
 
-No docblock yet.
+Name edit menu context.
+
+Behavior:
+
+- The name editor reaches the player that owns the profile through this layout.
 
 ## Functions
 

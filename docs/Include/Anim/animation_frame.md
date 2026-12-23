@@ -14,7 +14,11 @@ Source: `Include/Anim/animation_frame.h`
 struct Shared_AnimFrame
 ```
 
-No docblock yet.
+Published animation descriptor prefix; callers receive a frame pointer.
+
+Behavior:
+
+- A caller reads the frame kind, duration, texture shifts and material settings at the start of an animation frame.
 
 ### struct Shared_AnimInfo
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Shared_AnimInfo
 ```
 
-No docblock yet.
+Animation descriptor with its frames.
+
+Behavior:
+
+- A caller learns the frame count, the variation count and the first frame of an animation.
 
 ## Functions
 

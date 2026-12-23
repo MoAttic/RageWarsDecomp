@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/menu_controller_selection_view.h`
 struct MenuControllerSelectionView
 ```
 
-No docblock yet.
+Menu field that holds the selected controller profile.
+
+Behavior:
+
+- The controller selection menu stores the chosen profile through this layout.
 
 ## Functions
 

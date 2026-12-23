@@ -14,7 +14,11 @@ Source: `Include/Engine/Unicol/instcol_layouts.h`
 struct HitOwner
 ```
 
-No docblock yet.
+View of the owner of an instance hit test.
+
+Behavior:
+
+- Exposes the kind byte, the position, the rule table and the target actor at their offsets.
 
 ### struct HitSelf
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct HitSelf
 ```
 
-No docblock yet.
+View of the instance whose hit is tested.
+
+Behavior:
+
+- Exposes the owner, the hit state, the bounding box and the range at their offsets.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Game/weaponselect.h`
 struct WeaponSelectBrain
 ```
 
-No docblock yet.
+Brain fields used to select a weapon.
+
+Behavior:
+
+- Weapon selection reads the player and the switch timer through this layout.
 
 ## Functions
 

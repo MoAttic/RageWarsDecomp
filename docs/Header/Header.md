@@ -10,20 +10,20 @@ Every header of the code and the symbols it declares.
 
 Page: [Include/Achieve/achieve](../Include/Achieve/achieve.md)
 
-- [Include/Achieve/achieve struct MatchMenuObjects](../Include/Achieve/achieve.md#struct-matchmenuobjects): No docblock yet.
+- [Include/Achieve/achieve struct MatchMenuObjects](../Include/Achieve/achieve.md#struct-matchmenuobjects): Menu object fields read by the match screens.
 
 ## Include/Achieve/achieve_advanceresultmodelpreview.h
 
 Page: [achieve_advanceresultmodelpreview](../Include/Achieve/achieve_advanceresultmodelpreview.md)
 
-- [achieve_advanceresultmodelpreview struct SelectionMessageScreen](../Include/Achieve/achieve_advanceresultmodelpreview.md#struct-selectionmessagescreen): No docblock yet.
+- [achieve_advanceresultmodelpreview struct SelectionMessageScreen](../Include/Achieve/achieve_advanceresultmodelpreview.md#struct-selectionmessagescreen): Selection message screen of the results preview.
 
 ## Include/Achieve/achieve_match_setup.h
 
 Page: [achieve_match_setup](../Include/Achieve/achieve_match_setup.md)
 
-- [achieve_match_setup struct MatchMenuApplySlotValueGfx](../Include/Achieve/achieve_match_setup.md#struct-matchmenuapplyslotvaluegfx): No docblock yet.
-- [achieve_match_setup struct PlayerLoadoutSelectionView](../Include/Achieve/achieve_match_setup.md#struct-playerloadoutselectionview): No docblock yet.
+- [achieve_match_setup struct MatchMenuApplySlotValueGfx](../Include/Achieve/achieve_match_setup.md#struct-matchmenuapplyslotvaluegfx): Match menu fields used to apply the slot values.
+- [achieve_match_setup struct PlayerLoadoutSelectionView](../Include/Achieve/achieve_match_setup.md#struct-playerloadoutselectionview): Player loadout selection fields.
 
 ## Include/Achieve/match_getresulttext.h
 
@@ -35,27 +35,27 @@ Page: [match_getresulttext](../Include/Achieve/match_getresulttext.md)
 
 Page: [preset_and_weapon_unlock_views](../Include/Achieve/preset_and_weapon_unlock_views.md)
 
-- [preset_and_weapon_unlock_views struct PresetTable](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-presettable): No docblock yet.
-- [preset_and_weapon_unlock_views struct WeaponUnlockPlayerView](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-weaponunlockplayerview): No docblock yet.
+- [preset_and_weapon_unlock_views struct PresetTable](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-presettable): Table of preset rows of a level.
+- [preset_and_weapon_unlock_views struct WeaponUnlockPlayerView](../Include/Achieve/preset_and_weapon_unlock_views.md#struct-weaponunlockplayerview): Player fields used to apply weapon unlocks.
 
 ## Include/Achieve/weapon_unlock_records.h
 
 Page: [weapon_unlock_records](../Include/Achieve/weapon_unlock_records.md)
 
-- [weapon_unlock_records struct InventorySlot](../Include/Achieve/weapon_unlock_records.md#struct-inventoryslot): No docblock yet.
-- [weapon_unlock_records struct WeaponUnlockModelView](../Include/Achieve/weapon_unlock_records.md#struct-weaponunlockmodelview): No docblock yet.
+- [weapon_unlock_records struct InventorySlot](../Include/Achieve/weapon_unlock_records.md#struct-inventoryslot): Availability of one inventory slot.
+- [weapon_unlock_records struct WeaponUnlockModelView](../Include/Achieve/weapon_unlock_records.md#struct-weaponunlockmodelview): Model field used by weapon unlocks.
 
 ## Include/Actors/vertex_light_and_actor_views.h
 
 Page: [vertex_light_and_actor_views](../Include/Actors/vertex_light_and_actor_views.md)
 
-- [vertex_light_and_actor_views struct TriggerSoundIdView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggersoundidview): No docblock yet.
-- [vertex_light_and_actor_views struct TriggerActorTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractortransformview): No docblock yet.
-- [vertex_light_and_actor_views struct TriggerTargetTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggertargettransformview): No docblock yet.
-- [vertex_light_and_actor_views struct TriggerActivationView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractivationview): No docblock yet.
-- [vertex_light_and_actor_views struct Vertex38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertex38): No docblock yet.
-- [vertex_light_and_actor_views struct Vertices38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertices38): No docblock yet.
-- [vertex_light_and_actor_views struct Light38](../Include/Actors/vertex_light_and_actor_views.md#struct-light38): No docblock yet.
+- [vertex_light_and_actor_views struct TriggerSoundIdView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggersoundidview): Trigger field that holds a sound id.
+- [vertex_light_and_actor_views struct TriggerActorTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractortransformview): Actor position, heading and flags used by triggers.
+- [vertex_light_and_actor_views struct TriggerTargetTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggertargettransformview): Captured target position and heading of a trigger.
+- [vertex_light_and_actor_views struct TriggerActivationView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractivationview): Enabled flag of a trigger.
+- [vertex_light_and_actor_views struct Vertex38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertex38): One vertex of a 38 byte vertex table.
+- [vertex_light_and_actor_views struct Vertices38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertices38): A vertex table with its stride and count.
+- [vertex_light_and_actor_views struct Light38](../Include/Actors/vertex_light_and_actor_views.md#struct-light38): Light record with a direction.
 
 ## Include/Ai/Devices/Actionhit/actionhit.h
 
@@ -261,47 +261,47 @@ Page: [weaponai](../Source/Ai/weaponai.md)
 
 Page: [animation_frame](../Include/Anim/animation_frame.md)
 
-- [animation_frame struct Shared_AnimFrame](../Include/Anim/animation_frame.md#struct-shared_animframe): No docblock yet.
-- [animation_frame struct Shared_AnimInfo](../Include/Anim/animation_frame.md#struct-shared_animinfo): No docblock yet.
+- [animation_frame struct Shared_AnimFrame](../Include/Anim/animation_frame.md#struct-shared_animframe): Published animation descriptor prefix; callers receive a frame pointer.
+- [animation_frame struct Shared_AnimInfo](../Include/Anim/animation_frame.md#struct-shared_animinfo): Animation descriptor with its frames.
 
 ## Include/Anim/collision_ray.h
 
 Page: [collision_ray](../Include/Anim/collision_ray.md)
 
-- [collision_ray struct Ray180](../Include/Anim/collision_ray.md#struct-ray180): No docblock yet.
-- [collision_ray struct ElementE8](../Include/Anim/collision_ray.md#struct-elemente8): No docblock yet.
-- [collision_ray struct Hit8](../Include/Anim/collision_ray.md#struct-hit8): No docblock yet.
-- [collision_ray struct PlatformCollisionEntryOwner](../Include/Anim/collision_ray.md#struct-platformcollisionentryowner): No docblock yet.
-- [collision_ray struct ActorCPlatformCollisionTraceShape](../Include/Anim/collision_ray.md#struct-actorcplatformcollisiontraceshape): No docblock yet.
-- [collision_ray struct EntryC](../Include/Anim/collision_ray.md#struct-entryc): No docblock yet.
-- [collision_ray struct CollisionShapeDefinition](../Include/Anim/collision_ray.md#struct-collisionshapedefinition): No docblock yet.
-- [collision_ray struct PlatformCollisionQuery](../Include/Anim/collision_ray.md#struct-platformcollisionquery): No docblock yet.
-- [collision_ray struct PlatformHeightView](../Include/Anim/collision_ray.md#struct-platformheightview): No docblock yet.
-- [collision_ray struct Footprint](../Include/Anim/collision_ray.md#struct-footprint): No docblock yet.
-- [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): No docblock yet.
-- [collision_ray struct PlatformRadiusMovementView](../Include/Anim/collision_ray.md#struct-platformradiusmovementview): No docblock yet.
-- [collision_ray struct PlatformMovementView](../Include/Anim/collision_ray.md#struct-platformmovementview): No docblock yet.
-- [collision_ray struct RayCornerBounds](../Include/Anim/collision_ray.md#struct-raycornerbounds): No docblock yet.
-- [collision_ray struct CollisionKindValueRecord](../Include/Anim/collision_ray.md#struct-collisionkindvaluerecord): No docblock yet.
-- [collision_ray struct RayEntryBlock](../Include/Anim/collision_ray.md#struct-rayentryblock): No docblock yet.
-- [collision_ray struct SurfaceHit](../Include/Anim/collision_ray.md#struct-surfacehit): No docblock yet.
-- [collision_ray struct PlatformSavedCollisionQueryView](../Include/Anim/collision_ray.md#struct-platformsavedcollisionqueryview): No docblock yet.
-- [collision_ray struct CollisionKindRecord](../Include/Anim/collision_ray.md#struct-collisionkindrecord): No docblock yet.
-- [collision_ray struct ContextB0](../Include/Anim/collision_ray.md#struct-contextb0): No docblock yet.
-- [collision_ray struct CollisionProbe](../Include/Anim/collision_ray.md#struct-collisionprobe): No docblock yet.
-- [collision_ray struct QueryE0](../Include/Anim/collision_ray.md#struct-querye0): No docblock yet.
-- [collision_ray struct ActorCPlatformCollisionPushActorFromBox](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionpushactorfrombox): No docblock yet.
-- [collision_ray struct PlatformActivityPhaseView](../Include/Anim/collision_ray.md#struct-platformactivityphaseview): No docblock yet.
-- [collision_ray struct ActorCPlatformCollisionProcessRiderMotion](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionprocessridermotion): No docblock yet.
-- [collision_ray struct InputCPlatformCollisionLiftActorToSurface](../Include/Anim/collision_ray.md#struct-inputcplatformcollisionliftactortosurface): No docblock yet.
-- [collision_ray struct ModelF0](../Include/Anim/collision_ray.md#struct-modelf0): No docblock yet.
-- [collision_ray struct CollisionVertex](../Include/Anim/collision_ray.md#struct-collisionvertex): No docblock yet.
+- [collision_ray struct Ray180](../Include/Anim/collision_ray.md#struct-ray180): Collision ray with its reach, radius and hit results.
+- [collision_ray struct ElementE8](../Include/Anim/collision_ray.md#struct-elemente8): One collision element of a model.
+- [collision_ray struct Hit8](../Include/Anim/collision_ray.md#struct-hit8): A ray hit on an element.
+- [collision_ray struct PlatformCollisionEntryOwner](../Include/Anim/collision_ray.md#struct-platformcollisionentryowner): Owner of the platform collision entries.
+- [collision_ray struct ActorCPlatformCollisionTraceShape](../Include/Anim/collision_ray.md#struct-actorcplatformcollisiontraceshape): Actor fields used to trace a platform's collision shape.
+- [collision_ray struct EntryC](../Include/Anim/collision_ray.md#struct-entryc): Collision entry that names a resource and rectangle.
+- [collision_ray struct CollisionShapeDefinition](../Include/Anim/collision_ray.md#struct-collisionshapedefinition): Definition of a collision shape.
+- [collision_ray struct PlatformCollisionQuery](../Include/Anim/collision_ray.md#struct-platformcollisionquery): Query record of platform collision.
+- [collision_ray struct PlatformHeightView](../Include/Anim/collision_ray.md#struct-platformheightview): Cylinder radius used for platform height.
+- [collision_ray struct Footprint](../Include/Anim/collision_ray.md#struct-footprint): Four corner footprint of an object.
+- [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): Actor fields used by collision.
+- [collision_ray struct PlatformRadiusMovementView](../Include/Anim/collision_ray.md#struct-platformradiusmovementview): Radius and movement of a platform actor.
+- [collision_ray struct PlatformMovementView](../Include/Anim/collision_ray.md#struct-platformmovementview): Movement vector of a platform actor.
+- [collision_ray struct RayCornerBounds](../Include/Anim/collision_ray.md#struct-raycornerbounds): The eight corners of a bounding box.
+- [collision_ray struct CollisionKindValueRecord](../Include/Anim/collision_ray.md#struct-collisionkindvaluerecord): Collision record of a kind and a value.
+- [collision_ray struct RayEntryBlock](../Include/Anim/collision_ray.md#struct-rayentryblock): Block that holds a collision kind and value entry.
+- [collision_ray struct SurfaceHit](../Include/Anim/collision_ray.md#struct-surfacehit): Result of a surface test.
+- [collision_ray struct PlatformSavedCollisionQueryView](../Include/Anim/collision_ray.md#struct-platformsavedcollisionqueryview): Platform fields that hold a saved collision query.
+- [collision_ray struct CollisionKindRecord](../Include/Anim/collision_ray.md#struct-collisionkindrecord): Collision record with its kind.
+- [collision_ray struct ContextB0](../Include/Anim/collision_ray.md#struct-contextb0): Context shared by the ray traversal callbacks.
+- [collision_ray struct CollisionProbe](../Include/Anim/collision_ray.md#struct-collisionprobe): Probe record used for collision queries.
+- [collision_ray struct QueryE0](../Include/Anim/collision_ray.md#struct-querye0): Query record with four vectors and a result.
+- [collision_ray struct ActorCPlatformCollisionPushActorFromBox](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionpushactorfrombox): Actor fields used when a platform pushes an actor out of a box.
+- [collision_ray struct PlatformActivityPhaseView](../Include/Anim/collision_ray.md#struct-platformactivityphaseview): Top and bottom of a platform's activity range.
+- [collision_ray struct ActorCPlatformCollisionProcessRiderMotion](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionprocessridermotion): Actor fields used to carry a rider with a platform.
+- [collision_ray struct InputCPlatformCollisionLiftActorToSurface](../Include/Anim/collision_ray.md#struct-inputcplatformcollisionliftactortosurface): Input record of lifting an actor to a surface.
+- [collision_ray struct ModelF0](../Include/Anim/collision_ray.md#struct-modelf0): Model with its collision elements.
+- [collision_ray struct CollisionVertex](../Include/Anim/collision_ray.md#struct-collisionvertex): One collision vertex.
 
 ## Include/Audio/audio_chooseweightedsoundvariant.h
 
 Page: [audio_chooseweightedsoundvariant](../Include/Audio/audio_chooseweightedsoundvariant.md)
 
-- [audio_chooseweightedsoundvariant struct AudioInstrumentPackView](../Include/Audio/audio_chooseweightedsoundvariant.md#struct-audioinstrumentpackview): No docblock yet.
+- [audio_chooseweightedsoundvariant struct AudioInstrumentPackView](../Include/Audio/audio_chooseweightedsoundvariant.md#struct-audioinstrumentpackview): Audio field that holds the instrument pack.
 
 ## Include/Audio/externs.h
 
@@ -313,61 +313,61 @@ Page: [externs](../Include/Audio/externs.md)
 
 Page: [list_and_channel_views](../Include/Audio/list_and_channel_views.md)
 
-- [list_and_channel_views struct Lists](../Include/Audio/list_and_channel_views.md#struct-lists): No docblock yet.
-- [list_and_channel_views struct AudioSpatialVoiceManagerView](../Include/Audio/list_and_channel_views.md#struct-audiospatialvoicemanagerview): No docblock yet.
-- [list_and_channel_views struct AudioVoiceListLinks](../Include/Audio/list_and_channel_views.md#struct-audiovoicelistlinks): No docblock yet.
-- [list_and_channel_views struct AudioSoundCell](../Include/Audio/list_and_channel_views.md#struct-audiosoundcell): No docblock yet.
-- [list_and_channel_views struct AudioPriorityQueueManagerView](../Include/Audio/list_and_channel_views.md#struct-audiopriorityqueuemanagerview): No docblock yet.
-- [list_and_channel_views struct LinkPair](../Include/Audio/list_and_channel_views.md#struct-linkpair): No docblock yet.
-- [list_and_channel_views struct Bytes12](../Include/Audio/list_and_channel_views.md#struct-bytes12): No docblock yet.
-- [list_and_channel_views struct ChannelPitchMotionView](../Include/Audio/list_and_channel_views.md#struct-channelpitchmotionview): No docblock yet.
+- [list_and_channel_views struct Lists](../Include/Audio/list_and_channel_views.md#struct-lists): Two pending flag lists.
+- [list_and_channel_views struct AudioSpatialVoiceManagerView](../Include/Audio/list_and_channel_views.md#struct-audiospatialvoicemanagerview): Spatial voice manager fields.
+- [list_and_channel_views struct AudioVoiceListLinks](../Include/Audio/list_and_channel_views.md#struct-audiovoicelistlinks): Previous and next links of a voice list.
+- [list_and_channel_views struct AudioSoundCell](../Include/Audio/list_and_channel_views.md#struct-audiosoundcell): One sound cell of the audio scene.
+- [list_and_channel_views struct AudioPriorityQueueManagerView](../Include/Audio/list_and_channel_views.md#struct-audiopriorityqueuemanagerview): Priority queue manager fields.
+- [list_and_channel_views struct LinkPair](../Include/Audio/list_and_channel_views.md#struct-linkpair): A pair of link pointers.
+- [list_and_channel_views struct Bytes12](../Include/Audio/list_and_channel_views.md#struct-bytes12): A block of twelve raw bytes.
+- [list_and_channel_views struct ChannelPitchMotionView](../Include/Audio/list_and_channel_views.md#struct-channelpitchmotionview): Channel fields that drive pitch motion.
 
 ## Include/Audio/sequence_timing_records.h
 
 Page: [sequence_timing_records](../Include/Audio/sequence_timing_records.md)
 
-- [sequence_timing_records struct SequenceTicksPerQuarterView](../Include/Audio/sequence_timing_records.md#struct-sequenceticksperquarterview): No docblock yet.
+- [sequence_timing_records struct SequenceTicksPerQuarterView](../Include/Audio/sequence_timing_records.md#struct-sequenceticksperquarterview): Sequence field that holds the ticks per quarter note.
 
 ## Include/Audio/song_player_views.h
 
 Page: [song_player_views](../Include/Audio/song_player_views.md)
 
-- [song_player_views struct SongHeader](../Include/Audio/song_player_views.md#struct-songheader): No docblock yet.
-- [song_player_views struct DialogGroupPlayer](../Include/Audio/song_player_views.md#struct-dialoggroupplayer): No docblock yet.
-- [song_player_views struct DialogPlaybackPlayer](../Include/Audio/song_player_views.md#struct-dialogplaybackplayer): No docblock yet.
+- [song_player_views struct SongHeader](../Include/Audio/song_player_views.md#struct-songheader): Tempo and volume of a song.
+- [song_player_views struct DialogGroupPlayer](../Include/Audio/song_player_views.md#struct-dialoggroupplayer): Player state of a dialog group.
+- [song_player_views struct DialogPlaybackPlayer](../Include/Audio/song_player_views.md#struct-dialogplaybackplayer): Player state of a dialog playback.
 
 ## Include/Audio/synth_player_and_voice_records.h
 
 Page: [synth_player_and_voice_records](../Include/Audio/synth_player_and_voice_records.md)
 
-- [synth_player_and_voice_records struct ALPlayer_s14](../Include/Audio/synth_player_and_voice_records.md#struct-alplayer_s14): No docblock yet.
-- [synth_player_and_voice_records struct AudioVoiceChannelFilterView](../Include/Audio/synth_player_and_voice_records.md#struct-audiovoicechannelfilterview): No docblock yet.
-- [synth_player_and_voice_records struct AudioAllocatedPhysicalVoiceView](../Include/Audio/synth_player_and_voice_records.md#struct-audioallocatedphysicalvoiceview): No docblock yet.
+- [synth_player_and_voice_records struct ALPlayer_s14](../Include/Audio/synth_player_and_voice_records.md#struct-alplayer_s14): Client of the audio synthesizer in a timed list.
+- [synth_player_and_voice_records struct AudioVoiceChannelFilterView](../Include/Audio/synth_player_and_voice_records.md#struct-audiovoicechannelfilterview): Voice channel filter link.
+- [synth_player_and_voice_records struct AudioAllocatedPhysicalVoiceView](../Include/Audio/synth_player_and_voice_records.md#struct-audioallocatedphysicalvoiceview): Physical voice that has been allocated.
 
 ## Include/Audio/voice_and_spatial_source_views.h
 
 Page: [voice_and_spatial_source_views](../Include/Audio/voice_and_spatial_source_views.md)
 
-- [voice_and_spatial_source_views struct SoundSlotHandleView](../Include/Audio/voice_and_spatial_source_views.md#struct-soundslothandleview): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceMatchingKeyView](../Include/Audio/voice_and_spatial_source_views.md#struct-voicematchingkeyview): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceRecordHolder](../Include/Audio/voice_and_spatial_source_views.md#struct-voicerecordholder): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeytable): No docblock yet.
-- [voice_and_spatial_source_views struct IntegerStateB4](../Include/Audio/voice_and_spatial_source_views.md#struct-integerstateb4): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceKeyPairTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeypairtable): No docblock yet.
-- [voice_and_spatial_source_views struct SoundEnvelope](../Include/Audio/voice_and_spatial_source_views.md#struct-soundenvelope): No docblock yet.
-- [voice_and_spatial_source_views struct ViewChannelUpdateVoicePlayback](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoiceplayback): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceStopKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicestopkeytable): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceSecondaryKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicesecondarykeytable): No docblock yet.
-- [voice_and_spatial_source_views struct Emitter](../Include/Audio/voice_and_spatial_source_views.md#struct-emitter): No docblock yet.
-- [voice_and_spatial_source_views struct SoundSpatialSource](../Include/Audio/voice_and_spatial_source_views.md#struct-soundspatialsource): No docblock yet.
-- [voice_and_spatial_source_views struct ViewChannelUpdateVoicePitch](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoicepitch): No docblock yet.
-- [voice_and_spatial_source_views struct VoiceChannelUpdateVoicePan](../Include/Audio/voice_and_spatial_source_views.md#struct-voicechannelupdatevoicepan): No docblock yet.
+- [voice_and_spatial_source_views struct SoundSlotHandleView](../Include/Audio/voice_and_spatial_source_views.md#struct-soundslothandleview): Sound slot field that holds a sound id.
+- [voice_and_spatial_source_views struct VoiceMatchingKeyView](../Include/Audio/voice_and_spatial_source_views.md#struct-voicematchingkeyview): Voice field that holds its matching key.
+- [voice_and_spatial_source_views struct VoiceRecordHolder](../Include/Audio/voice_and_spatial_source_views.md#struct-voicerecordholder): Holder of a voice record.
+- [voice_and_spatial_source_views struct VoiceKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeytable): Table of voice key slots.
+- [voice_and_spatial_source_views struct IntegerStateB4](../Include/Audio/voice_and_spatial_source_views.md#struct-integerstateb4): Integer state of a playing sound.
+- [voice_and_spatial_source_views struct VoiceKeyPairTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeypairtable): Table of keyed voice slots.
+- [voice_and_spatial_source_views struct SoundEnvelope](../Include/Audio/voice_and_spatial_source_views.md#struct-soundenvelope): Envelope of a sound.
+- [voice_and_spatial_source_views struct ViewChannelUpdateVoicePlayback](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoiceplayback): Channel fields the voice playback update reads.
+- [voice_and_spatial_source_views struct VoiceStopKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicestopkeytable): Table of voice stop key slots.
+- [voice_and_spatial_source_views struct VoiceSecondaryKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicesecondarykeytable): Table of secondary voice key slots.
+- [voice_and_spatial_source_views struct Emitter](../Include/Audio/voice_and_spatial_source_views.md#struct-emitter): Sound emitter fields.
+- [voice_and_spatial_source_views struct SoundSpatialSource](../Include/Audio/voice_and_spatial_source_views.md#struct-soundspatialsource): Position and attenuation curve of a spatial sound source.
+- [voice_and_spatial_source_views struct ViewChannelUpdateVoicePitch](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoicepitch): Channel fields the voice pitch update reads.
+- [voice_and_spatial_source_views struct VoiceChannelUpdateVoicePan](../Include/Audio/voice_and_spatial_source_views.md#struct-voicechannelupdatevoicepan): Channel fields the voice pan update reads.
 
 ## Include/Cache/cache_allocresourceblock.h
 
 Page: [cache_allocresourceblock](../Include/Cache/cache_allocresourceblock.md)
 
-- [cache_allocresourceblock struct CacheResourceNode](../Include/Cache/cache_allocresourceblock.md#struct-cacheresourcenode): No docblock yet.
+- [cache_allocresourceblock struct CacheResourceNode](../Include/Cache/cache_allocresourceblock.md#struct-cacheresourcenode): A cache resource node: its heap allocation, byte size, lock count and state flags.
 
 ## Include/Camera/camera_layouts.h
 
@@ -2478,322 +2478,322 @@ Page: [worldsortentry](../Include/Common/worldsortentry.md)
 
 Page: [character_preview](../Include/Data/CharacterPreview/character_preview.md)
 
-- [character_preview struct CharacterPreviewProfile](../Include/Data/CharacterPreview/character_preview.md#struct-characterpreviewprofile): No docblock yet.
+- [character_preview struct CharacterPreviewProfile](../Include/Data/CharacterPreview/character_preview.md#struct-characterpreviewprofile): Profile of one character preview.
 
 ## Include/Data/Decode/decode.h
 
 Page: [decode](../Include/Data/Decode/decode.md)
 
-- [decode struct Huffman5ZeroRuns](../Include/Data/Decode/decode.md#struct-huffman5zeroruns): No docblock yet.
-- [decode struct Huffman9ZeroRuns](../Include/Data/Decode/decode.md#struct-huffman9zeroruns): No docblock yet.
-- [decode struct HuffmanSingleZeroRuns](../Include/Data/Decode/decode.md#struct-huffmansinglezeroruns): No docblock yet.
+- [decode struct Huffman5ZeroRuns](../Include/Data/Decode/decode.md#struct-huffman5zeroruns): Huffman table of five bit zero runs.
+- [decode struct Huffman9ZeroRuns](../Include/Data/Decode/decode.md#struct-huffman9zeroruns): Huffman table of nine bit zero runs.
+- [decode struct HuffmanSingleZeroRuns](../Include/Data/Decode/decode.md#struct-huffmansinglezeroruns): Huffman table of single zero runs.
 
 ## Include/Data/Ui/event_handler_record.h
 
 Page: [event_handler_record](../Include/Data/Ui/event_handler_record.md)
 
-- [event_handler_record struct EventHandlerRecord](../Include/Data/Ui/event_handler_record.md#struct-eventhandlerrecord): No docblock yet.
+- [event_handler_record struct EventHandlerRecord](../Include/Data/Ui/event_handler_record.md#struct-eventhandlerrecord): One entry of a screen's event handler table: the event id, the id of the screen it is addressed to, and the handler (a text address inside the screen's overlay, 0 when the event is only acknowledged).
 
 ## Include/Data/Ui/numeric_widget_event_table.h
 
 Page: [numeric_widget_event_table](../Include/Data/Ui/numeric_widget_event_table.md)
 
-- [numeric_widget_event_table struct NumericWidgetEventTable](../Include/Data/Ui/numeric_widget_event_table.md#struct-numericwidgeteventtable): No docblock yet.
+- [numeric_widget_event_table struct NumericWidgetEventTable](../Include/Data/Ui/numeric_widget_event_table.md#struct-numericwidgeteventtable): Eight handlers and the sentinel, then a retained object-boundary word. N64Eng_DispatchNumericWidgetEvent reads event/target/handler at +0/+4/+8.
 
 ## Include/Data/Ui/ribbon_blend_resource_data.h
 
 Page: [ribbon_blend_resource_data](../Include/Data/Ui/ribbon_blend_resource_data.md)
 
-- [ribbon_blend_resource_data struct RibbonBlendKeyData](../Include/Data/Ui/ribbon_blend_resource_data.md#struct-ribbonblendkeydata): No docblock yet.
+- [ribbon_blend_resource_data struct RibbonBlendKeyData](../Include/Data/Ui/ribbon_blend_resource_data.md#struct-ribbonblendkeydata): Morph indexes Key with stride 20. Graphu64_ScaleVector reads XYZ; the two remaining words are retained by the resource, not pointers.
 
 ## Include/Data/Ui/type_text_event_table.h
 
 Page: [type_text_event_table](../Include/Data/Ui/type_text_event_table.md)
 
-- [type_text_event_table struct TypeTextEventTable](../Include/Data/Ui/type_text_event_table.md#struct-typetexteventtable): No docblock yet.
+- [type_text_event_table struct TypeTextEventTable](../Include/Data/Ui/type_text_event_table.md#struct-typetexteventtable): Node_DispatchTypedWidgetEvent advances by 12 bytes and tests the handler at +8 for the sentinel. The six rows are followed by the retained tag.
 
 ## Include/Data/WeaponCallbacks/weapon_fire_state_table.h
 
 Page: [weapon_fire_state_table](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md)
 
-- [weapon_fire_state_table struct WeaponAnimationChoice](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponanimationchoice): No docblock yet.
-- [weapon_fire_state_table struct WeaponStateEntry](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstateentry): No docblock yet.
-- [weapon_fire_state_table struct WeaponStateTable](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstatetable): No docblock yet.
+- [weapon_fire_state_table struct WeaponAnimationChoice](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponanimationchoice): One candidate of an animation choice list: Gobjinst_ChooseAvailableAnimationKind walks pairs of (animation, weight) until the animation is -1 and picks one by weight.
+- [weapon_fire_state_table struct WeaponStateEntry](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstateentry): One state of a weapon fire state table. Actor_RequestActorState searches the tables for id and calls enter (offset 4); Actor_UpdateActorStateAnimation reads animation, scale, threshold and flags (offsets 16 to 28) as StateEntry callback, scale, threshold and flags. animation is an animation id or the address of a WeaponAnimationChoice list; update (offset 8) holds the per-frame callback and offset 0xC is unused.
+- [weapon_fire_state_table struct WeaponStateTable](../Include/Data/WeaponCallbacks/weapon_fire_state_table.md#struct-weaponstatetable): A state table: the next table to search when id is not found (the entries end with id -1), seven words that Actor_RequestActorState and the state walkers never read (zero in every table), then the entries.
 
 ## Include/Data/g_unlockgatedlistscreen.h
 
 Page: [g_unlockgatedlistscreen](../Include/Data/g_unlockgatedlistscreen.md)
 
-- [g_unlockgatedlistscreen struct Shared_MenuWidgetState](../Include/Data/g_unlockgatedlistscreen.md#struct-shared_menuwidgetstate): No docblock yet.
+- [g_unlockgatedlistscreen struct Shared_MenuWidgetState](../Include/Data/g_unlockgatedlistscreen.md#struct-shared_menuwidgetstate): The 24-byte unlock-gated list screen record Menu_CreateUnlockGatedListScreen allocates.
 
 ## Include/Data/initialized_runtime_buffers.h
 
 Page: [initialized_runtime_buffers](../Include/Data/initialized_runtime_buffers.md)
 
-- [initialized_runtime_buffers struct GraphicsTaskYieldBufferImage](../Include/Data/initialized_runtime_buffers.md#struct-graphicstaskyieldbufferimage): No docblock yet.
-- [initialized_runtime_buffers struct AudioWorkerStackImage](../Include/Data/initialized_runtime_buffers.md#struct-audioworkerstackimage): No docblock yet.
+- [initialized_runtime_buffers struct GraphicsTaskYieldBufferImage](../Include/Data/initialized_runtime_buffers.md#struct-graphicstaskyieldbufferimage): These ROM images occupy memory reused for runtime buffers. The word view retains the linker's original address relocations; the other view describes the byte names or 64-bit-aligned OS/RSP storage used after initialization.
+- [initialized_runtime_buffers struct AudioWorkerStackImage](../Include/Data/initialized_runtime_buffers.md#struct-audioworkerstackimage): ROM image of the audio worker stack.
 
 ## Include/Data/rest_source_records.h
 
 Page: [rest_source_records](../Include/Data/rest_source_records.md)
 
-- [rest_source_records struct WeaponStateRecordsUs](../Include/Data/rest_source_records.md#struct-weaponstaterecordsus): No docblock yet.
-- [rest_source_records struct ActorStateEndUsRev1](../Include/Data/rest_source_records.md#struct-actorstateendusrev1): No docblock yet.
-- [rest_source_records struct RestBytes4](../Include/Data/rest_source_records.md#struct-restbytes4): No docblock yet.
-- [rest_source_records struct ByteBlock12](../Include/Data/rest_source_records.md#struct-byteblock12): No docblock yet.
-- [rest_source_records struct RestBytes8](../Include/Data/rest_source_records.md#struct-restbytes8): No docblock yet.
-- [rest_source_records struct CharacterUnlocksPreviewConstantWordsRecord](../Include/Data/rest_source_records.md#struct-characterunlockspreviewconstantwordsrecord): No docblock yet.
-- [rest_source_records struct CharacterPreviewSlotRecord](../Include/Data/rest_source_records.md#struct-characterpreviewslotrecord): No docblock yet.
-- [rest_source_records struct ScenarioSetupMenuEventHandlerWords](../Include/Data/rest_source_records.md#struct-scenariosetupmenueventhandlerwords): No docblock yet.
-- [rest_source_records struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record](../Include/Data/rest_source_records.md#struct-restslotselectionmenueventhandlerrecordsusrev1record): No docblock yet.
-- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecord](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecord): No docblock yet.
-- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant2](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant2): No docblock yet.
-- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant3](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant3): No docblock yet.
-- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant4](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant4): No docblock yet.
-- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant5](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant5): No docblock yet.
-- [rest_source_records struct ListButtonEventHandlerRecords](../Include/Data/rest_source_records.md#struct-listbuttoneventhandlerrecords): No docblock yet.
-- [rest_source_records struct PakActionMenuUpdateEventRecord](../Include/Data/rest_source_records.md#struct-pakactionmenuupdateeventrecord): No docblock yet.
-- [rest_source_records struct RestButtonEventHandlerRecordsUsRev1Record](../Include/Data/rest_source_records.md#struct-restbuttoneventhandlerrecordsusrev1record): No docblock yet.
-- [rest_source_records struct RestPakDialogEventHandlerRecordsUsRecord](../Include/Data/rest_source_records.md#struct-restpakdialogeventhandlerrecordsusrecord): No docblock yet.
-- [rest_source_records struct RestAchieveCreateResultsScreenDataRecord](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecord): No docblock yet.
-- [rest_source_records struct RestAchieveCreateResultsScreenDataRecordVariant2](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecordvariant2): No docblock yet.
-- [rest_source_records struct RestAchieveCreateResultsScreenDataRecordVariant3](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecordvariant3): No docblock yet.
-- [rest_source_records struct RestAchieveCreateresultsscreenPointerTable1Record](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreenpointertable1record): No docblock yet.
-- [rest_source_records struct RestAchieveCreateresultsscreenPointerTableTailUsRecord](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreenpointertabletailusrecord): No docblock yet.
-- [rest_source_records struct RestFrontendPulseprofileresetwidgetPointerTable1Record](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetpointertable1record): No docblock yet.
-- [rest_source_records struct RestMenuCreatesoundoptionsscreenPointerTable1Record](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreenpointertable1record): No docblock yet.
-- [rest_source_records struct RestMenuDispatchsettingstableeventPointerTable1Record](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventpointertable1record): No docblock yet.
-- [rest_source_records struct RestPlayerDispatchplayersettingseventPointerTable1Record](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventpointertable1record): No docblock yet.
-- [rest_source_records struct RestFourPlayerResultsEventHandlersRecord](../Include/Data/rest_source_records.md#struct-restfourplayerresultseventhandlersrecord): No docblock yet.
-- [rest_source_records struct RestOvl1JDataRecord](../Include/Data/rest_source_records.md#struct-restovl1jdatarecord): No docblock yet.
-- [rest_source_records struct RestEquipmentScreenEventHandlersRecord](../Include/Data/rest_source_records.md#struct-restequipmentscreeneventhandlersrecord): No docblock yet.
-- [rest_source_records struct SmpFrameControllerEventRecords](../Include/Data/rest_source_records.md#struct-smpframecontrollereventrecords): No docblock yet.
-- [rest_source_records struct SmpSliderListEventRecords](../Include/Data/rest_source_records.md#struct-smpsliderlisteventrecords): No docblock yet.
-- [rest_source_records struct ScreenExtentMinusOneWords](../Include/Data/rest_source_records.md#struct-screenextentminusonewords): No docblock yet.
-- [rest_source_records struct RestArenaCatalogueRecord](../Include/Data/rest_source_records.md#struct-restarenacataloguerecord): No docblock yet.
-- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout309](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout309): No docblock yet.
-- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout310](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout310): No docblock yet.
-- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout311](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout311): No docblock yet.
-- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout312](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout312): No docblock yet.
-- [rest_source_records struct RestAudioFourByteDoubleConstant](../Include/Data/rest_source_records.md#struct-restaudiofourbytedoubleconstant): No docblock yet.
-- [rest_source_records struct RewardItemTierPairsUsRev1Layout](../Include/Data/rest_source_records.md#struct-rewarditemtierpairsusrev1layout): No docblock yet.
-- [rest_source_records struct LoadoutEquipmentItemsUsRev1Layout](../Include/Data/rest_source_records.md#struct-loadoutequipmentitemsusrev1layout): No docblock yet.
-- [rest_source_records struct LoadoutWeaponItemsLayout](../Include/Data/rest_source_records.md#struct-loadoutweaponitemslayout): No docblock yet.
-- [rest_source_records struct LoadoutAbilitiesItemsUsRev1Layout](../Include/Data/rest_source_records.md#struct-loadoutabilitiesitemsusrev1layout): No docblock yet.
-- [rest_source_records struct Ovldat2ConstantWordsLayout](../Include/Data/rest_source_records.md#struct-ovldat2constantwordslayout): No docblock yet.
-- [rest_source_records struct GControllerpakfilenamealphabetEncodedWordsBlock1Layout](../Include/Data/rest_source_records.md#struct-gcontrollerpakfilenamealphabetencodedwordsblock1layout): No docblock yet.
-- [rest_source_records struct SliderDimEventRecordUsRev1Layout](../Include/Data/rest_source_records.md#struct-sliderdimeventrecordusrev1layout): No docblock yet.
-- [rest_source_records struct AudioGlobalsTailWordsUsLayout](../Include/Data/rest_source_records.md#struct-audioglobalstailwordsuslayout): No docblock yet.
-- [rest_source_records struct CharacterKeyedReference](../Include/Data/rest_source_records.md#struct-characterkeyedreference): No docblock yet.
-- [rest_source_records struct CharacterKeyedReferences](../Include/Data/rest_source_records.md#struct-characterkeyedreferences): No docblock yet.
-- [rest_source_records struct CommonConstantWordsLayout](../Include/Data/rest_source_records.md#struct-commonconstantwordslayout): No docblock yet.
-- [rest_source_records struct CommonEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-commonencodedwordslayout): No docblock yet.
-- [rest_source_records struct RestaudioGlobalsLayout302](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout302): No docblock yet.
-- [rest_source_records struct RestaudioGlobalsLayout303](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout303): No docblock yet.
-- [rest_source_records struct FrontendShutdownWritableWordsLayout](../Include/Data/rest_source_records.md#struct-frontendshutdownwritablewordslayout): No docblock yet.
-- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout313](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout313): No docblock yet.
-- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout314](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout314): No docblock yet.
-- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout315](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout315): No docblock yet.
-- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout316](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout316): No docblock yet.
-- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout317](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout317): No docblock yet.
-- [rest_source_records struct DisplayListCommandWords](../Include/Data/rest_source_records.md#struct-displaylistcommandwords): No docblock yet.
-- [rest_source_records struct EventsDelivercontacteffectWords2Layout](../Include/Data/rest_source_records.md#struct-eventsdelivercontacteffectwords2layout): No docblock yet.
-- [rest_source_records struct RestemacTextLayout324](../Include/Data/rest_source_records.md#struct-restemactextlayout324): No docblock yet.
-- [rest_source_records struct RestemacTextLayout325](../Include/Data/rest_source_records.md#struct-restemactextlayout325): No docblock yet.
-- [rest_source_records struct RestemacTextLayout326](../Include/Data/rest_source_records.md#struct-restemactextlayout326): No docblock yet.
-- [rest_source_records struct MinigunTextLayout](../Include/Data/rest_source_records.md#struct-miniguntextlayout): No docblock yet.
-- [rest_source_records struct PakAdjustownernotificationoptionDataConstantWordsLayout](../Include/Data/rest_source_records.md#struct-pakadjustownernotificationoptiondataconstantwordslayout): No docblock yet.
-- [rest_source_records struct SmackFormatTableLayoutA](../Include/Data/rest_source_records.md#struct-smackformattablelayouta): No docblock yet.
-- [rest_source_records struct SmackFormatTableLayoutB](../Include/Data/rest_source_records.md#struct-smackformattablelayoutb): No docblock yet.
-- [rest_source_records struct SmackFormatTableLayoutC](../Include/Data/rest_source_records.md#struct-smackformattablelayoutc): No docblock yet.
-- [rest_source_records struct SmackFormatTableLayoutD](../Include/Data/rest_source_records.md#struct-smackformattablelayoutd): No docblock yet.
-- [rest_source_records struct SmackFormatTableAltLayout](../Include/Data/rest_source_records.md#struct-smackformattablealtlayout): No docblock yet.
-- [rest_source_records struct XPlusWritableWords_us_rev1Layout](../Include/Data/rest_source_records.md#struct-xpluswritablewords_us_rev1layout): No docblock yet.
-- [rest_source_records struct MaterialPlusModeConstantsUsRev1Layout](../Include/Data/rest_source_records.md#struct-materialplusmodeconstantsusrev1layout): No docblock yet.
-- [rest_source_records struct PlayerActionStateRecord](../Include/Data/rest_source_records.md#struct-playeractionstaterecord): No docblock yet.
-- [rest_source_records struct PlayerActionStateTableWordsUsLayout](../Include/Data/rest_source_records.md#struct-playeractionstatetablewordsuslayout): No docblock yet.
-- [rest_source_records struct SceneEffectTuningUsRev1Layout](../Include/Data/rest_source_records.md#struct-sceneeffecttuningusrev1layout): No docblock yet.
-- [rest_source_records struct SceneEffectLookupWordsEuEncodedHalfwordsLayout](../Include/Data/rest_source_records.md#struct-sceneeffectlookupwordseuencodedhalfwordslayout): No docblock yet.
-- [rest_source_records struct GeometryDrawResourceModelWritableWords_euLayout](../Include/Data/rest_source_records.md#struct-geometrydrawresourcemodelwritablewords_eulayout): No docblock yet.
-- [rest_source_records struct ResourceModelColorMasksLayout](../Include/Data/rest_source_records.md#struct-resourcemodelcolormaskslayout): No docblock yet.
-- [rest_source_records struct VideoScaleUnsignedBias_StorageWordsLayout](../Include/Data/rest_source_records.md#struct-videoscaleunsignedbias_storagewordslayout): No docblock yet.
-- [rest_source_records struct PlayerControllerStateAndTuningWordsUsLayout](../Include/Data/rest_source_records.md#struct-playercontrollerstateandtuningwordsuslayout): No docblock yet.
-- [rest_source_records struct WeaponControllerAndMovementTuningUsRev1Layout](../Include/Data/rest_source_records.md#struct-weaponcontrollerandmovementtuningusrev1layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock11Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock11layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock13Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock13layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock15Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock15layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock17layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock19Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock19layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock21Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock21layout): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock9Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock9layout): No docblock yet.
-- [rest_source_records struct RestConstantsDataVariant2](../Include/Data/rest_source_records.md#struct-restconstantsdatavariant2): No docblock yet.
-- [rest_source_records struct ConstantsEncodedWordsBlock14Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock14layout): No docblock yet.
-- [rest_source_records struct OsstartthreadEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-osstartthreadencodedwordslayout): No docblock yet.
-- [rest_source_records struct CharacterPreviewDefinitionsDataLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionsdatalayout): No docblock yet.
-- [rest_source_records struct CharacterPreviewDefinitionsEuXLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseuxlayout): No docblock yet.
-- [rest_source_records struct CharacterPreviewDefinitionsEuLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseulayout): No docblock yet.
-- [rest_source_records struct RestFrontendAnimateslotselectionmenuData](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudata): No docblock yet.
-- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant2](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant2): No docblock yet.
-- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant3](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant3): No docblock yet.
-- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant4](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant4): No docblock yet.
-- [rest_source_records struct SlotSelectionLabelIdPointerPairsUsRev1Layout](../Include/Data/rest_source_records.md#struct-slotselectionlabelidpointerpairsusrev1layout): No docblock yet.
-- [rest_source_records struct SlotSelectionLabel](../Include/Data/rest_source_records.md#struct-slotselectionlabel): No docblock yet.
-- [rest_source_records struct SlotSelectionLabelTable](../Include/Data/rest_source_records.md#struct-slotselectionlabeltable): No docblock yet.
-- [rest_source_records struct CharacterPreviewHeader](../Include/Data/rest_source_records.md#struct-characterpreviewheader): No docblock yet.
-- [rest_source_records struct ButtonWidgetHandlerTailUsRev1Layout](../Include/Data/rest_source_records.md#struct-buttonwidgethandlertailusrev1layout): No docblock yet.
-- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout455](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout455): No docblock yet.
-- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout456](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout456): No docblock yet.
-- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout457](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout457): No docblock yet.
-- [rest_source_records struct PakDialogStyleAndTextWords_usLayout](../Include/Data/rest_source_records.md#struct-pakdialogstyleandtextwords_uslayout): No docblock yet.
-- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwords](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwords): No docblock yet.
-- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant2](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant2): No docblock yet.
-- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant3](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant3): No docblock yet.
-- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant4](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant4): No docblock yet.
-- [rest_source_records struct RestFrontendPulseProfileResetWidgetData](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetdata): No docblock yet.
-- [rest_source_records struct RestFrontendPulseProfileResetWidgetDataVariant2](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetdatavariant2): No docblock yet.
-- [rest_source_records struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout](../Include/Data/rest_source_records.md#struct-frontendpulseprofileresetwidgetpointerwordstailuslayout): No docblock yet.
-- [rest_source_records struct RestGMenuboxcornersWords1](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1): No docblock yet.
-- [rest_source_records struct RestGMenuboxcornersWords1Variant2](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant2): No docblock yet.
-- [rest_source_records struct RestGMenuboxcornersWords1Variant3](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant3): No docblock yet.
-- [rest_source_records struct RestGMenuboxcornersWords1Variant4](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant4): No docblock yet.
-- [rest_source_records struct RestGMenuboxcornersWords1Variant5](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant5): No docblock yet.
-- [rest_source_records struct RestMenuBoxCornersData](../Include/Data/rest_source_records.md#struct-restmenuboxcornersdata): No docblock yet.
-- [rest_source_records struct GMenuboxcornersLevelTextWords1Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords1layout): No docblock yet.
-- [rest_source_records struct RestMenuBoxCornersDataVariant2](../Include/Data/rest_source_records.md#struct-restmenuboxcornersdatavariant2): No docblock yet.
-- [rest_source_records struct GMenuboxcornersOurclevelTextWords1Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersourcleveltextwords1layout): No docblock yet.
-- [rest_source_records struct MenuFontStyleRecord](../Include/Data/rest_source_records.md#struct-menufontstylerecord): No docblock yet.
-- [rest_source_records struct FloatRecordWordsEuXLayout](../Include/Data/rest_source_records.md#struct-floatrecordwordseuxlayout): No docblock yet.
-- [rest_source_records struct GMenuboxcornersLevelTextWords2Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords2layout): No docblock yet.
-- [rest_source_records struct FloatRecordWordsEuLayout](../Include/Data/rest_source_records.md#struct-floatrecordwordseulayout): No docblock yet.
-- [rest_source_records struct GMenuboxcornersLevelTextWords3Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords3layout): No docblock yet.
-- [rest_source_records struct RestMinusOneSentinelWords](../Include/Data/rest_source_records.md#struct-restminusonesentinelwords): No docblock yet.
-- [rest_source_records struct RestMinusOneSentinelWordsVariant2](../Include/Data/rest_source_records.md#struct-restminusonesentinelwordsvariant2): No docblock yet.
-- [rest_source_records struct RestMenuCreateSoundOptionsScreenData](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendata): No docblock yet.
-- [rest_source_records struct RestMenuCreateSoundOptionsScreenDataVariant2](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendatavariant2): No docblock yet.
-- [rest_source_records struct RestMenuCreateSoundOptionsScreenDataVariant3](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendatavariant3): No docblock yet.
-- [rest_source_records struct MenuCreatesoundoptionsscreenPointerWordsTailUsLayout](../Include/Data/rest_source_records.md#struct-menucreatesoundoptionsscreenpointerwordstailuslayout): No docblock yet.
-- [rest_source_records struct MenuDispatchsettingscolumneventPointerWords1Layout](../Include/Data/rest_source_records.md#struct-menudispatchsettingscolumneventpointerwords1layout): No docblock yet.
-- [rest_source_records struct RestMenuDispatchSettingsTableEventData](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventdata): No docblock yet.
-- [rest_source_records struct RestMenuDispatchSettingsTableEventDataVariant2](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventdatavariant2): No docblock yet.
-- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventData](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdata): No docblock yet.
-- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventDataVariant2](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdatavariant2): No docblock yet.
-- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventDataVariant3](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdatavariant3): No docblock yet.
-- [rest_source_records struct PlayerSettingsEventHandlersUsLayout](../Include/Data/rest_source_records.md#struct-playersettingseventhandlersuslayout): No docblock yet.
-- [rest_source_records struct EncodedConstantRow](../Include/Data/rest_source_records.md#struct-encodedconstantrow): No docblock yet.
-- [rest_source_records struct EncodedPackedRow](../Include/Data/rest_source_records.md#struct-encodedpackedrow): No docblock yet.
-- [rest_source_records struct SelfLinkedFloatRow](../Include/Data/rest_source_records.md#struct-selflinkedfloatrow): No docblock yet.
-- [rest_source_records struct SelfLinkedWordRow](../Include/Data/rest_source_records.md#struct-selflinkedwordrow): No docblock yet.
-- [rest_source_records struct GfxdataEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-gfxdataencodedwordslayout): No docblock yet.
-- [rest_source_records struct MaincodeEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-maincodeencodedwordslayout): No docblock yet.
-- [rest_source_records struct Ovl3EncodedWordsLayout](../Include/Data/rest_source_records.md#struct-ovl3encodedwordslayout): No docblock yet.
-- [rest_source_records struct KeyboardKeyLabelWordsLayout](../Include/Data/rest_source_records.md#struct-keyboardkeylabelwordslayout): No docblock yet.
-- [rest_source_records struct OverlayOneCFloatConstantWordsLayout](../Include/Data/rest_source_records.md#struct-overlayonecfloatconstantwordslayout): No docblock yet.
-- [rest_source_records struct EventHandlerAddressTable_euLayout](../Include/Data/rest_source_records.md#struct-eventhandleraddresstable_eulayout): No docblock yet.
-- [rest_source_records struct CharacterPreviewRecordWordsUsLayout](../Include/Data/rest_source_records.md#struct-characterpreviewrecordwordsuslayout): No docblock yet.
-- [rest_source_records struct BossActivTextLayout](../Include/Data/rest_source_records.md#struct-bossactivtextlayout): No docblock yet.
-- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout866): No docblock yet.
-- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout867): No docblock yet.
-- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout868): No docblock yet.
-- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout869): No docblock yet.
-- [rest_source_records struct TrackDrawtrackoverlayEncodedWordsBlock1Layout](../Include/Data/rest_source_records.md#struct-trackdrawtrackoverlayencodedwordsblock1layout): No docblock yet.
-- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout872](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout872): No docblock yet.
-- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout873](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout873): No docblock yet.
-- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout874](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout874): No docblock yet.
-- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout875](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout875): No docblock yet.
-- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout876](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout876): No docblock yet.
-- [rest_source_records struct SmpControllerEventRecordTails](../Include/Data/rest_source_records.md#struct-smpcontrollereventrecordtails): No docblock yet.
-- [rest_source_records struct RestsmpEventHandlerTablesLayout880](../Include/Data/rest_source_records.md#struct-restsmpeventhandlertableslayout880): No docblock yet.
-- [rest_source_records struct RestsmpEventHandlerTablesLayout881](../Include/Data/rest_source_records.md#struct-restsmpeventhandlertableslayout881): No docblock yet.
-- [rest_source_records struct RestDecimalPowersPool5](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool5): No docblock yet.
-- [rest_source_records struct PlayerPoolInitWords](../Include/Data/rest_source_records.md#struct-playerpoolinitwords): No docblock yet.
-- [rest_source_records struct RestBytes2](../Include/Data/rest_source_records.md#struct-restbytes2): No docblock yet.
-- [rest_source_records struct RestDecimalPowersPool621](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool621): No docblock yet.
-- [rest_source_records struct RestDecimalPowersPool793](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool793): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock17AfterLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17afterlayout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock17MidLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17midlayout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock14RestLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock14restlayout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock3Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock3layout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock4Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock4layout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock8Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock8layout): No docblock yet.
-- [rest_source_records struct Ovldat10EncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17layout): No docblock yet.
-- [rest_source_records struct DebugColorThicknessLabels](../Include/Data/rest_source_records.md#struct-debugcolorthicknesslabels): No docblock yet.
+- [rest_source_records struct WeaponStateRecordsUs](../Include/Data/rest_source_records.md#struct-weaponstaterecordsus): Weapon state data section of the US build.
+- [rest_source_records struct ActorStateEndUsRev1](../Include/Data/rest_source_records.md#struct-actorstateendusrev1): End state word of the actor state table in US revision 1.
+- [rest_source_records struct RestBytes4](../Include/Data/rest_source_records.md#struct-restbytes4): Four raw bytes.
+- [rest_source_records struct ByteBlock12](../Include/Data/rest_source_records.md#struct-byteblock12): Twelve raw bytes.
+- [rest_source_records struct RestBytes8](../Include/Data/rest_source_records.md#struct-restbytes8): Eight raw bytes.
+- [rest_source_records struct CharacterUnlocksPreviewConstantWordsRecord](../Include/Data/rest_source_records.md#struct-characterunlockspreviewconstantwordsrecord): Light offsets of the character unlock preview.
+- [rest_source_records struct CharacterPreviewSlotRecord](../Include/Data/rest_source_records.md#struct-characterpreviewslotrecord): One character preview slot.
+- [rest_source_records struct ScenarioSetupMenuEventHandlerWords](../Include/Data/rest_source_records.md#struct-scenariosetupmenueventhandlerwords): Event handler rows of the scenario setup menu.
+- [rest_source_records struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record](../Include/Data/rest_source_records.md#struct-restslotselectionmenueventhandlerrecordsusrev1record): Event handler rows of the slot selection menu in US revision 1.
+- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecord](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecord): Event handler rows of the join options menu.
+- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant2](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant2): Second layout of the join options event handler rows.
+- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant3](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant3): Third layout of the join options event handler rows.
+- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant4](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant4): Fourth layout of the join options event handler rows.
+- [rest_source_records struct RestJoinOptionsEventHandlerRecordsRecordVariant5](../Include/Data/rest_source_records.md#struct-restjoinoptionseventhandlerrecordsrecordvariant5): Fifth layout of the join options event handler rows.
+- [rest_source_records struct ListButtonEventHandlerRecords](../Include/Data/rest_source_records.md#struct-listbuttoneventhandlerrecords): Event handler rows of the list button widget.
+- [rest_source_records struct PakActionMenuUpdateEventRecord](../Include/Data/rest_source_records.md#struct-pakactionmenuupdateeventrecord): Update event row of the pak action menu.
+- [rest_source_records struct RestButtonEventHandlerRecordsUsRev1Record](../Include/Data/rest_source_records.md#struct-restbuttoneventhandlerrecordsusrev1record): Event handler rows of the button widget in US revision 1.
+- [rest_source_records struct RestPakDialogEventHandlerRecordsUsRecord](../Include/Data/rest_source_records.md#struct-restpakdialogeventhandlerrecordsusrecord): Event handler rows of the pak dialog in the US build.
+- [rest_source_records struct RestAchieveCreateResultsScreenDataRecord](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecord): Event handler rows of the results screen.
+- [rest_source_records struct RestAchieveCreateResultsScreenDataRecordVariant2](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecordvariant2): Second layout of the results screen event handler rows.
+- [rest_source_records struct RestAchieveCreateResultsScreenDataRecordVariant3](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreendatarecordvariant3): Third layout of the results screen event handler rows.
+- [rest_source_records struct RestAchieveCreateresultsscreenPointerTable1Record](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreenpointertable1record): Pointer table rows of the results screen, first table.
+- [rest_source_records struct RestAchieveCreateresultsscreenPointerTableTailUsRecord](../Include/Data/rest_source_records.md#struct-restachievecreateresultsscreenpointertabletailusrecord): Pointer table rows at the tail of the results screen data in the US build.
+- [rest_source_records struct RestFrontendPulseprofileresetwidgetPointerTable1Record](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetpointertable1record): Pointer table rows of the profile reset widget.
+- [rest_source_records struct RestMenuCreatesoundoptionsscreenPointerTable1Record](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreenpointertable1record): Pointer table rows of the sound options screen.
+- [rest_source_records struct RestMenuDispatchsettingstableeventPointerTable1Record](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventpointertable1record): Pointer table rows of the settings table event dispatcher.
+- [rest_source_records struct RestPlayerDispatchplayersettingseventPointerTable1Record](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventpointertable1record): Pointer table rows of the player settings event dispatcher.
+- [rest_source_records struct RestFourPlayerResultsEventHandlersRecord](../Include/Data/rest_source_records.md#struct-restfourplayerresultseventhandlersrecord): Event handler rows of the four player results screen.
+- [rest_source_records struct RestOvl1JDataRecord](../Include/Data/rest_source_records.md#struct-restovl1jdatarecord): Single event row of the first overlay data.
+- [rest_source_records struct RestEquipmentScreenEventHandlersRecord](../Include/Data/rest_source_records.md#struct-restequipmentscreeneventhandlersrecord): Event handler rows of the equipment screen.
+- [rest_source_records struct SmpFrameControllerEventRecords](../Include/Data/rest_source_records.md#struct-smpframecontrollereventrecords): Event rows of the frame controller widget.
+- [rest_source_records struct SmpSliderListEventRecords](../Include/Data/rest_source_records.md#struct-smpsliderlisteventrecords): Event rows of the slider list widget.
+- [rest_source_records struct ScreenExtentMinusOneWords](../Include/Data/rest_source_records.md#struct-screenextentminusonewords): Screen width, height and an unset word.
+- [rest_source_records struct RestArenaCatalogueRecord](../Include/Data/rest_source_records.md#struct-restarenacataloguerecord): One arena of the arena catalogue.
+- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout309](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout309): Light volume data block with the cone distance lookup.
+- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout310](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout310): Second light volume data block with the cone distance lookup.
+- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout311](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout311): Third light volume data block with the cone distance lookup.
+- [rest_source_records struct RestlightVolumeConeDistanceLookupLayout312](../Include/Data/rest_source_records.md#struct-restlightvolumeconedistancelookuplayout312): Fourth light volume data block with the cone distance lookup.
+- [rest_source_records struct RestAudioFourByteDoubleConstant](../Include/Data/rest_source_records.md#struct-restaudiofourbytedoubleconstant): A double constant that sits on a four byte boundary.
+- [rest_source_records struct RewardItemTierPairsUsRev1Layout](../Include/Data/rest_source_records.md#struct-rewarditemtierpairsusrev1layout): Reward items with their tiers.
+- [rest_source_records struct LoadoutEquipmentItemsUsRev1Layout](../Include/Data/rest_source_records.md#struct-loadoutequipmentitemsusrev1layout): Equipment items of the loadout screen.
+- [rest_source_records struct LoadoutWeaponItemsLayout](../Include/Data/rest_source_records.md#struct-loadoutweaponitemslayout): Weapon items of the loadout screen.
+- [rest_source_records struct LoadoutAbilitiesItemsUsRev1Layout](../Include/Data/rest_source_records.md#struct-loadoutabilitiesitemsusrev1layout): Ability items of the loadout screen.
+- [rest_source_records struct Ovldat2ConstantWordsLayout](../Include/Data/rest_source_records.md#struct-ovldat2constantwordslayout): Constant words of the second overlay data.
+- [rest_source_records struct GControllerpakfilenamealphabetEncodedWordsBlock1Layout](../Include/Data/rest_source_records.md#struct-gcontrollerpakfilenamealphabetencodedwordsblock1layout): First words of the controller pak file name alphabet.
+- [rest_source_records struct SliderDimEventRecordUsRev1Layout](../Include/Data/rest_source_records.md#struct-sliderdimeventrecordusrev1layout): Slider dim event data in US revision 1.
+- [rest_source_records struct AudioGlobalsTailWordsUsLayout](../Include/Data/rest_source_records.md#struct-audioglobalstailwordsuslayout): Tail words of the audio globals in the US build.
+- [rest_source_records struct CharacterKeyedReference](../Include/Data/rest_source_records.md#struct-characterkeyedreference): A reference keyed by a character name.
+- [rest_source_records struct CharacterKeyedReferences](../Include/Data/rest_source_records.md#struct-characterkeyedreferences): Four references keyed by a character name.
+- [rest_source_records struct CommonConstantWordsLayout](../Include/Data/rest_source_records.md#struct-commonconstantwordslayout): Common constant words of the main data.
+- [rest_source_records struct CommonEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-commonencodedwordslayout): Common words that hold the audio globals.
+- [rest_source_records struct RestaudioGlobalsLayout302](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout302): First audio globals block.
+- [rest_source_records struct RestaudioGlobalsLayout303](../Include/Data/rest_source_records.md#struct-restaudioglobalslayout303): Second audio globals block.
+- [rest_source_records struct FrontendShutdownWritableWordsLayout](../Include/Data/rest_source_records.md#struct-frontendshutdownwritablewordslayout): Writable words used when the frontend shuts down.
+- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout313](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout313): First data block of the curve decoder.
+- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout314](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout314): Second data block of the curve decoder.
+- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout315](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout315): Third data block of the curve decoder.
+- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout316](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout316): Fourth data block of the curve decoder.
+- [rest_source_records struct CurveDecodethreebitsamplesEncodedWordsLayout317](../Include/Data/rest_source_records.md#struct-curvedecodethreebitsamplesencodedwordslayout317): Fifth data block of the curve decoder.
+- [rest_source_records struct DisplayListCommandWords](../Include/Data/rest_source_records.md#struct-displaylistcommandwords): One display list command as two words.
+- [rest_source_records struct EventsDelivercontacteffectWords2Layout](../Include/Data/rest_source_records.md#struct-eventsdelivercontacteffectwords2layout): Display list commands of the contact effect.
+- [rest_source_records struct RestemacTextLayout324](../Include/Data/rest_source_records.md#struct-restemactextlayout324): First data block of the effect text.
+- [rest_source_records struct RestemacTextLayout325](../Include/Data/rest_source_records.md#struct-restemactextlayout325): Second data block of the effect text.
+- [rest_source_records struct RestemacTextLayout326](../Include/Data/rest_source_records.md#struct-restemactextlayout326): Third data block of the effect text.
+- [rest_source_records struct MinigunTextLayout](../Include/Data/rest_source_records.md#struct-miniguntextlayout): Data block of the minigun text.
+- [rest_source_records struct PakAdjustownernotificationoptionDataConstantWordsLayout](../Include/Data/rest_source_records.md#struct-pakadjustownernotificationoptiondataconstantwordslayout): Constant words of the pak notification option data.
+- [rest_source_records struct SmackFormatTableLayoutA](../Include/Data/rest_source_records.md#struct-smackformattablelayouta): First format table of the video player.
+- [rest_source_records struct SmackFormatTableLayoutB](../Include/Data/rest_source_records.md#struct-smackformattablelayoutb): Second format table of the video player.
+- [rest_source_records struct SmackFormatTableLayoutC](../Include/Data/rest_source_records.md#struct-smackformattablelayoutc): Third format table of the video player.
+- [rest_source_records struct SmackFormatTableLayoutD](../Include/Data/rest_source_records.md#struct-smackformattablelayoutd): Fourth format table of the video player.
+- [rest_source_records struct SmackFormatTableAltLayout](../Include/Data/rest_source_records.md#struct-smackformattablealtlayout): Alternate format table of the video player.
+- [rest_source_records struct XPlusWritableWords_us_rev1Layout](../Include/Data/rest_source_records.md#struct-xpluswritablewords_us_rev1layout): Writable words of the extra module in US revision 1.
+- [rest_source_records struct MaterialPlusModeConstantsUsRev1Layout](../Include/Data/rest_source_records.md#struct-materialplusmodeconstantsusrev1layout): Color masks of the material mode in US revision 1.
+- [rest_source_records struct PlayerActionStateRecord](../Include/Data/rest_source_records.md#struct-playeractionstaterecord): One player action state.
+- [rest_source_records struct PlayerActionStateTableWordsUsLayout](../Include/Data/rest_source_records.md#struct-playeractionstatetablewordsuslayout): Player action state table of the US build.
+- [rest_source_records struct SceneEffectTuningUsRev1Layout](../Include/Data/rest_source_records.md#struct-sceneeffecttuningusrev1layout): Scene effect tuning data in US revision 1.
+- [rest_source_records struct SceneEffectLookupWordsEuEncodedHalfwordsLayout](../Include/Data/rest_source_records.md#struct-sceneeffectlookupwordseuencodedhalfwordslayout): Scene effect lookup words of the European build.
+- [rest_source_records struct GeometryDrawResourceModelWritableWords_euLayout](../Include/Data/rest_source_records.md#struct-geometrydrawresourcemodelwritablewords_eulayout): Writable words of the model draw code in the European build.
+- [rest_source_records struct ResourceModelColorMasksLayout](../Include/Data/rest_source_records.md#struct-resourcemodelcolormaskslayout): Commands and color masks of a resource model.
+- [rest_source_records struct VideoScaleUnsignedBias_StorageWordsLayout](../Include/Data/rest_source_records.md#struct-videoscaleunsignedbias_storagewordslayout): Video scale constants.
+- [rest_source_records struct PlayerControllerStateAndTuningWordsUsLayout](../Include/Data/rest_source_records.md#struct-playercontrollerstateandtuningwordsuslayout): Player controller state and tuning words of the US build.
+- [rest_source_records struct WeaponControllerAndMovementTuningUsRev1Layout](../Include/Data/rest_source_records.md#struct-weaponcontrollerandmovementtuningusrev1layout): Weapon controller and movement tuning in US revision 1.
+- [rest_source_records struct ConstantsEncodedWordsBlock11Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock11layout): Constants block 11.
+- [rest_source_records struct ConstantsEncodedWordsBlock13Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock13layout): Constants block 13.
+- [rest_source_records struct ConstantsEncodedWordsBlock15Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock15layout): Constants block 15.
+- [rest_source_records struct ConstantsEncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock17layout): Constants block 17.
+- [rest_source_records struct ConstantsEncodedWordsBlock19Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock19layout): Constants block 19.
+- [rest_source_records struct ConstantsEncodedWordsBlock21Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock21layout): Constants block 21.
+- [rest_source_records struct ConstantsEncodedWordsBlock9Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock9layout): Constants block 9.
+- [rest_source_records struct RestConstantsDataVariant2](../Include/Data/rest_source_records.md#struct-restconstantsdatavariant2): Second constants data block.
+- [rest_source_records struct ConstantsEncodedWordsBlock14Layout](../Include/Data/rest_source_records.md#struct-constantsencodedwordsblock14layout): Constants block 14.
+- [rest_source_records struct OsstartthreadEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-osstartthreadencodedwordslayout): Words of the thread start code.
+- [rest_source_records struct CharacterPreviewDefinitionsDataLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionsdatalayout): Character preview definitions.
+- [rest_source_records struct CharacterPreviewDefinitionsEuXLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseuxlayout): Character preview definitions of the European extended build.
+- [rest_source_records struct CharacterPreviewDefinitionsEuLayout](../Include/Data/rest_source_records.md#struct-characterpreviewdefinitionseulayout): Character preview definitions of the European build.
+- [rest_source_records struct RestFrontendAnimateslotselectionmenuData](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudata): Data of the slot selection menu animation.
+- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant2](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant2): Second layout of the slot selection menu animation data.
+- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant3](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant3): Third layout of the slot selection menu animation data.
+- [rest_source_records struct RestFrontendAnimateslotselectionmenuDataVariant4](../Include/Data/rest_source_records.md#struct-restfrontendanimateslotselectionmenudatavariant4): Fourth layout of the slot selection menu animation data.
+- [rest_source_records struct SlotSelectionLabelIdPointerPairsUsRev1Layout](../Include/Data/rest_source_records.md#struct-slotselectionlabelidpointerpairsusrev1layout): Label id and pointer pairs of the slot selection menu.
+- [rest_source_records struct SlotSelectionLabel](../Include/Data/rest_source_records.md#struct-slotselectionlabel): One label of the slot selection menu.
+- [rest_source_records struct SlotSelectionLabelTable](../Include/Data/rest_source_records.md#struct-slotselectionlabeltable): Label table of the slot selection menu.
+- [rest_source_records struct CharacterPreviewHeader](../Include/Data/rest_source_records.md#struct-characterpreviewheader): Header of a character preview.
+- [rest_source_records struct ButtonWidgetHandlerTailUsRev1Layout](../Include/Data/rest_source_records.md#struct-buttonwidgethandlertailusrev1layout): Tail of the button widget handler data in US revision 1.
+- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout455](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout455): First data block of the pak dialog event dispatch.
+- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout456](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout456): Second data block of the pak dialog event dispatch.
+- [rest_source_records struct RestSmpOverlayDispatchPakDialogEventDataLayout457](../Include/Data/rest_source_records.md#struct-restsmpoverlaydispatchpakdialogeventdatalayout457): Third data block of the pak dialog event dispatch.
+- [rest_source_records struct PakDialogStyleAndTextWords_usLayout](../Include/Data/rest_source_records.md#struct-pakdialogstyleandtextwords_uslayout): Style and text words of the pak dialog in the US build.
+- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwords](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwords): Data of the text entry character insert.
+- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant2](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant2): Second layout of the text entry character insert data.
+- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant3](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant3): Third layout of the text entry character insert data.
+- [rest_source_records struct RestEncodedInserttextentrycharacterHalfwordsVariant4](../Include/Data/rest_source_records.md#struct-restencodedinserttextentrycharacterhalfwordsvariant4): Fourth layout of the text entry character insert data.
+- [rest_source_records struct RestFrontendPulseProfileResetWidgetData](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetdata): Data of the profile reset widget pulse.
+- [rest_source_records struct RestFrontendPulseProfileResetWidgetDataVariant2](../Include/Data/rest_source_records.md#struct-restfrontendpulseprofileresetwidgetdatavariant2): Second layout of the profile reset widget pulse data.
+- [rest_source_records struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout](../Include/Data/rest_source_records.md#struct-frontendpulseprofileresetwidgetpointerwordstailuslayout): Tail words of the profile reset widget in the US build.
+- [rest_source_records struct RestGMenuboxcornersWords1](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1): First words of the menu box corners data.
+- [rest_source_records struct RestGMenuboxcornersWords1Variant2](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant2): Second layout of the first menu box corners words.
+- [rest_source_records struct RestGMenuboxcornersWords1Variant3](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant3): Third layout of the first menu box corners words.
+- [rest_source_records struct RestGMenuboxcornersWords1Variant4](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant4): Fourth layout of the first menu box corners words.
+- [rest_source_records struct RestGMenuboxcornersWords1Variant5](../Include/Data/rest_source_records.md#struct-restgmenuboxcornerswords1variant5): Fifth layout of the first menu box corners words.
+- [rest_source_records struct RestMenuBoxCornersData](../Include/Data/rest_source_records.md#struct-restmenuboxcornersdata): Menu box corner data.
+- [rest_source_records struct GMenuboxcornersLevelTextWords1Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords1layout): First level text words of the menu box corners.
+- [rest_source_records struct RestMenuBoxCornersDataVariant2](../Include/Data/rest_source_records.md#struct-restmenuboxcornersdatavariant2): Second layout of the menu box corner data.
+- [rest_source_records struct GMenuboxcornersOurclevelTextWords1Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersourcleveltextwords1layout): First level text words of the menu box corners for the other level set.
+- [rest_source_records struct MenuFontStyleRecord](../Include/Data/rest_source_records.md#struct-menufontstylerecord): One menu font style.
+- [rest_source_records struct FloatRecordWordsEuXLayout](../Include/Data/rest_source_records.md#struct-floatrecordwordseuxlayout): Menu style records of the European extended build.
+- [rest_source_records struct GMenuboxcornersLevelTextWords2Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords2layout): Second level text words of the menu box corners.
+- [rest_source_records struct FloatRecordWordsEuLayout](../Include/Data/rest_source_records.md#struct-floatrecordwordseulayout): Menu style records of the European build.
+- [rest_source_records struct GMenuboxcornersLevelTextWords3Layout](../Include/Data/rest_source_records.md#struct-gmenuboxcornersleveltextwords3layout): Third level text words of the menu box corners.
+- [rest_source_records struct RestMinusOneSentinelWords](../Include/Data/rest_source_records.md#struct-restminusonesentinelwords): Words that end with a minus one sentinel and a float.
+- [rest_source_records struct RestMinusOneSentinelWordsVariant2](../Include/Data/rest_source_records.md#struct-restminusonesentinelwordsvariant2): Words that end with a minus one sentinel and a packed value.
+- [rest_source_records struct RestMenuCreateSoundOptionsScreenData](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendata): Event handlers of the sound options screen.
+- [rest_source_records struct RestMenuCreateSoundOptionsScreenDataVariant2](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendatavariant2): Second layout of the sound options event handlers.
+- [rest_source_records struct RestMenuCreateSoundOptionsScreenDataVariant3](../Include/Data/rest_source_records.md#struct-restmenucreatesoundoptionsscreendatavariant3): Third layout of the sound options event handlers.
+- [rest_source_records struct MenuCreatesoundoptionsscreenPointerWordsTailUsLayout](../Include/Data/rest_source_records.md#struct-menucreatesoundoptionsscreenpointerwordstailuslayout): Tail handlers of the sound options screen in the US build.
+- [rest_source_records struct MenuDispatchsettingscolumneventPointerWords1Layout](../Include/Data/rest_source_records.md#struct-menudispatchsettingscolumneventpointerwords1layout): Words of the settings column event dispatcher.
+- [rest_source_records struct RestMenuDispatchSettingsTableEventData](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventdata): Event handlers of the settings table.
+- [rest_source_records struct RestMenuDispatchSettingsTableEventDataVariant2](../Include/Data/rest_source_records.md#struct-restmenudispatchsettingstableeventdatavariant2): Second layout of the settings table event handlers.
+- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventData](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdata): Event handlers of the player settings screen.
+- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventDataVariant2](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdatavariant2): Second layout of the player settings event handlers.
+- [rest_source_records struct RestPlayerDispatchPlayerSettingsEventDataVariant3](../Include/Data/rest_source_records.md#struct-restplayerdispatchplayersettingseventdatavariant3): Third layout of the player settings event data.
+- [rest_source_records struct PlayerSettingsEventHandlersUsLayout](../Include/Data/rest_source_records.md#struct-playersettingseventhandlersuslayout): Player settings event data of the US build.
+- [rest_source_records struct EncodedConstantRow](../Include/Data/rest_source_records.md#struct-encodedconstantrow): A float constant with four references.
+- [rest_source_records struct EncodedPackedRow](../Include/Data/rest_source_records.md#struct-encodedpackedrow): A packed value with four references.
+- [rest_source_records struct SelfLinkedFloatRow](../Include/Data/rest_source_records.md#struct-selflinkedfloatrow): A float value with four links.
+- [rest_source_records struct SelfLinkedWordRow](../Include/Data/rest_source_records.md#struct-selflinkedwordrow): A word value with four links.
+- [rest_source_records struct GfxdataEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-gfxdataencodedwordslayout): Graphics data words with screen message links.
+- [rest_source_records struct MaincodeEncodedWordsLayout](../Include/Data/rest_source_records.md#struct-maincodeencodedwordslayout): Ids of the main code data.
+- [rest_source_records struct Ovl3EncodedWordsLayout](../Include/Data/rest_source_records.md#struct-ovl3encodedwordslayout): Ids of the third overlay data.
+- [rest_source_records struct KeyboardKeyLabelWordsLayout](../Include/Data/rest_source_records.md#struct-keyboardkeylabelwordslayout): Key label data of the on screen keyboard.
+- [rest_source_records struct OverlayOneCFloatConstantWordsLayout](../Include/Data/rest_source_records.md#struct-overlayonecfloatconstantwordslayout): Ids of the overlay one constants.
+- [rest_source_records struct EventHandlerAddressTable_euLayout](../Include/Data/rest_source_records.md#struct-eventhandleraddresstable_eulayout): Event handler address table of the European build.
+- [rest_source_records struct CharacterPreviewRecordWordsUsLayout](../Include/Data/rest_source_records.md#struct-characterpreviewrecordwordsuslayout): Character preview records of the US build.
+- [rest_source_records struct BossActivTextLayout](../Include/Data/rest_source_records.md#struct-bossactivtextlayout): Text and link block of the boss screens.
+- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout866): First widget data block of the arena catalogue hiding.
+- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout867): Second widget data block of the arena catalogue hiding.
+- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout868): Third widget data block of the arena catalogue hiding.
+- [rest_source_records struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869](../Include/Data/rest_source_records.md#struct-scenariosetuphidearenacataloguewidgetsencodedwordslayout869): Fourth widget data block of the arena catalogue hiding.
+- [rest_source_records struct TrackDrawtrackoverlayEncodedWordsBlock1Layout](../Include/Data/rest_source_records.md#struct-trackdrawtrackoverlayencodedwordsblock1layout): Constants of the track overlay.
+- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout872](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout872): First controller state and event block of the widgets.
+- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout873](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout873): Second controller state and event block of the widgets.
+- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout874](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout874): Third controller state and event block of the widgets.
+- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout875](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout875): Fourth controller state and event block of the widgets.
+- [rest_source_records struct RestsmpControllerStateAndEventWordsLayout876](../Include/Data/rest_source_records.md#struct-restsmpcontrollerstateandeventwordslayout876): Fifth controller state and event block of the widgets.
+- [rest_source_records struct SmpControllerEventRecordTails](../Include/Data/rest_source_records.md#struct-smpcontrollereventrecordtails): Tails of the widget controller event records.
+- [rest_source_records struct RestsmpEventHandlerTablesLayout880](../Include/Data/rest_source_records.md#struct-restsmpeventhandlertableslayout880): Ids of the widget event handler tables.
+- [rest_source_records struct RestsmpEventHandlerTablesLayout881](../Include/Data/rest_source_records.md#struct-restsmpeventhandlertableslayout881): Event tables of the widget kinds.
+- [rest_source_records struct RestDecimalPowersPool5](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool5): Decimal powers pool.
+- [rest_source_records struct PlayerPoolInitWords](../Include/Data/rest_source_records.md#struct-playerpoolinitwords): Initial word of the player pool.
+- [rest_source_records struct RestBytes2](../Include/Data/rest_source_records.md#struct-restbytes2): Two raw bytes.
+- [rest_source_records struct RestDecimalPowersPool621](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool621): Decimal powers pool with its prefix.
+- [rest_source_records struct RestDecimalPowersPool793](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool793): Decimal powers table with a prefix and tail.
+- [rest_source_records struct Ovldat10EncodedWordsBlock17AfterLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17afterlayout): Linker records that follow the block 17 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock17MidLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17midlayout): Linker records in the middle of block 17 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock14RestLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock14restlayout): Linker records of block 14 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock3Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock3layout): Linker records of block 3 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock4Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock4layout): Linker records of block 4 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock8Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock8layout): Linker records of block 8 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock17Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17layout): Linker records of block 17 of the tenth overlay data.
+- [rest_source_records struct DebugColorThicknessLabels](../Include/Data/rest_source_records.md#struct-debugcolorthicknesslabels): Labels of the debug color and thickness menu.
 
 ## Include/Data/rom_callback_word.h
 
 Page: [rom_callback_word](../Include/Data/rom_callback_word.md)
 
-- [rom_callback_word struct RomCallbackWord](../Include/Data/rom_callback_word.md#struct-romcallbackword): No docblock yet.
+- [rom_callback_word struct RomCallbackWord](../Include/Data/rom_callback_word.md#struct-romcallbackword): Stored 32-bit callback/state word, including null (zero). Callback words are virtual addresses, called unchanged: Vhandler_MapBootstrapAddressRange maps 0x00200000 through the TLB. They are not handler indices or offsets to which a caller adds 0x80000000. Data links retain their full address.
 
 ## Include/Data/sn_link_records.h
 
 Page: [sn_link_records](../Include/Data/sn_link_records.md)
 
-- [sn_link_records struct SnLinkMark](../Include/Data/sn_link_records.md#struct-snlinkmark): No docblock yet.
-- [sn_link_records struct SnLinkDelta](../Include/Data/sn_link_records.md#struct-snlinkdelta): No docblock yet.
-- [sn_link_records struct SnLinkLine](../Include/Data/sn_link_records.md#struct-snlinkline): No docblock yet.
-- [sn_link_records struct SnLinkFileLine](../Include/Data/sn_link_records.md#struct-snlinkfileline): No docblock yet.
-- [sn_link_records struct SnLinkSection](../Include/Data/sn_link_records.md#struct-snlinksection): No docblock yet.
-- [sn_link_records struct SnLinkCode](../Include/Data/sn_link_records.md#struct-snlinkcode): No docblock yet.
-- [sn_link_records struct SnLinkRelocation](../Include/Data/sn_link_records.md#struct-snlinkrelocation): No docblock yet.
-- [sn_link_records struct SnLinkReference](../Include/Data/sn_link_records.md#struct-snlinkreference): No docblock yet.
-- [sn_link_records struct SnLinkConstant](../Include/Data/sn_link_records.md#struct-snlinkconstant): No docblock yet.
-- [sn_link_records struct SnLinkPatch](../Include/Data/sn_link_records.md#struct-snlinkpatch): No docblock yet.
-- [sn_link_records struct SnLinkSectionOffset](../Include/Data/sn_link_records.md#struct-snlinksectionoffset): No docblock yet.
-- [sn_link_records struct SnLinkSymbolOffset](../Include/Data/sn_link_records.md#struct-snlinksymboloffset): No docblock yet.
+- [sn_link_records struct SnLinkMark](../Include/Data/sn_link_records.md#struct-snlinkmark): Linker record that marks an offset.
+- [sn_link_records struct SnLinkDelta](../Include/Data/sn_link_records.md#struct-snlinkdelta): Linker record of an offset with a delta.
+- [sn_link_records struct SnLinkLine](../Include/Data/sn_link_records.md#struct-snlinkline): Linker record of a source line.
+- [sn_link_records struct SnLinkFileLine](../Include/Data/sn_link_records.md#struct-snlinkfileline): Linker record of a source file and line.
+- [sn_link_records struct SnLinkSection](../Include/Data/sn_link_records.md#struct-snlinksection): Linker record that switches the section.
+- [sn_link_records struct SnLinkCode](../Include/Data/sn_link_records.md#struct-snlinkcode): Linker record of a run of code.
+- [sn_link_records struct SnLinkRelocation](../Include/Data/sn_link_records.md#struct-snlinkrelocation): Linker record of a relocation.
+- [sn_link_records struct SnLinkReference](../Include/Data/sn_link_records.md#struct-snlinkreference): Linker record that names a symbol or section by index.
+- [sn_link_records struct SnLinkConstant](../Include/Data/sn_link_records.md#struct-snlinkconstant): Linker record of a constant.
+- [sn_link_records struct SnLinkPatch](../Include/Data/sn_link_records.md#struct-snlinkpatch): Linker patch of a symbol.
+- [sn_link_records struct SnLinkSectionOffset](../Include/Data/sn_link_records.md#struct-snlinksectionoffset): Linker patch of a section plus an offset.
+- [sn_link_records struct SnLinkSymbolOffset](../Include/Data/sn_link_records.md#struct-snlinksymboloffset): Linker patch of a symbol plus an offset.
 
 ## Include/Data/totals_panels.h
 
 Page: [totals_panels](../Include/Data/totals_panels.md)
 
-- [totals_panels struct TotalsPanelWide](../Include/Data/totals_panels.md#struct-totalspanelwide): No docblock yet.
-- [totals_panels struct TotalsPanel](../Include/Data/totals_panels.md#struct-totalspanel): No docblock yet.
-- [totals_panels struct TotalsPanels](../Include/Data/totals_panels.md#struct-totalspanels): No docblock yet.
-- [totals_panels struct TotalsPanelDe](../Include/Data/totals_panels.md#struct-totalspanelde): No docblock yet.
-- [totals_panels struct TotalsPanelFr](../Include/Data/totals_panels.md#struct-totalspanelfr): No docblock yet.
+- [totals_panels struct TotalsPanelWide](../Include/Data/totals_panels.md#struct-totalspanelwide): One player's totals panel: the four placing rows, then tags, frags, deaths and suicides, each "<label>:0000".
+- [totals_panels struct TotalsPanel](../Include/Data/totals_panels.md#struct-totalspanel): The later panels keep the placing rows wide and pack tags, frags, deaths and suicides into 16 bytes each.
+- [totals_panels struct TotalsPanels](../Include/Data/totals_panels.md#struct-totalspanels): The four players' totals panels that follow a "totals" title.
+- [totals_panels struct TotalsPanelDe](../Include/Data/totals_panels.md#struct-totalspanelde): The German build's totals panel: every row 16 bytes.
+- [totals_panels struct TotalsPanelFr](../Include/Data/totals_panels.md#struct-totalspanelfr): The French totals panel in the eu build: every row 16 bytes.
 
 ## Include/Engine/Anim/compressed_motion.h
 
 Page: [compressed_motion](../Source/Engine/Anim/compressed_motion.md)
 
-- [compressed_motion struct AnimationSampleTable](../Source/Engine/Anim/compressed_motion.md#struct-animationsampletable): No docblock yet.
-- [compressed_motion struct BoneRotationIndexPair](../Source/Engine/Anim/compressed_motion.md#struct-bonerotationindexpair): No docblock yet.
-- [compressed_motion struct BoneRotationTrackView](../Source/Engine/Anim/compressed_motion.md#struct-bonerotationtrackview): No docblock yet.
-- [compressed_motion struct PackedBitPair](../Source/Engine/Anim/compressed_motion.md#struct-packedbitpair): No docblock yet.
+- [compressed_motion struct AnimationSampleTable](../Source/Engine/Anim/compressed_motion.md#struct-animationsampletable): Offset table that heads a decoded sample buffer.
+- [compressed_motion struct BoneRotationIndexPair](../Source/Engine/Anim/compressed_motion.md#struct-bonerotationindexpair): Per-bone track indices into an animation resource.
+- [compressed_motion struct BoneRotationTrackView](../Source/Engine/Anim/compressed_motion.md#struct-bonerotationtrackview): View of the frame selection that drives joint interpolation.
+- [compressed_motion struct PackedBitPair](../Source/Engine/Anim/compressed_motion.md#struct-packedbitpair): Two consecutive 32-bit storage words used by the bit packer.
 
 ## Include/Engine/Audio/AUDIOMGR.h
 
 Page: [AUDIOMGR](../Source/Engine/Audio/AUDIOMGR.md)
 
-- [AUDIOMGR struct AudioFrameTask](../Source/Engine/Audio/AUDIOMGR.md#struct-audioframetask): No docblock yet.
+- [AUDIOMGR struct AudioFrameTask](../Source/Engine/Audio/AUDIOMGR.md#struct-audioframetask): Audio task queued for one frame.
 
 ## Include/Engine/Audio/RAXPlayer.h
 
 Page: [RAXPlayer](../Source/Engine/Audio/RAXPlayer.md)
 
-- [RAXPlayer struct DialogPlayerState](../Source/Engine/Audio/RAXPlayer.md#struct-dialogplayerstate): No docblock yet.
+- [RAXPlayer struct DialogPlayerState](../Source/Engine/Audio/RAXPlayer.md#struct-dialogplayerstate): State of the dialog player.
 
 ## Include/Engine/Audio/audio.h
 
 Page: [audio](../Include/Engine/Audio/audio.md)
 
-- [audio struct FftTables](../Include/Engine/Audio/audio.md#struct-ffttables): No docblock yet.
+- [audio struct FftTables](../Include/Engine/Audio/audio.md#struct-ffttables): Tables of a complex FFT.
 
 ## Include/Engine/Audio/audioworld.h
 
 Page: [audioworld](../Source/Engine/Audio/audioworld.md)
 
-- [audioworld struct AudioWeightedVariantView](../Source/Engine/Audio/audioworld.md#struct-audioweightedvariantview): No docblock yet.
-- [audioworld struct SortTable](../Source/Engine/Audio/audioworld.md#struct-sorttable): No docblock yet.
-- [audioworld struct AudioLevelSettingView](../Source/Engine/Audio/audioworld.md#struct-audiolevelsettingview): No docblock yet.
+- [audioworld struct AudioWeightedVariantView](../Source/Engine/Audio/audioworld.md#struct-audioweightedvariantview): View of the sound table fields used to pick a weighted variant.
+- [audioworld struct SortTable](../Source/Engine/Audio/audioworld.md#struct-sorttable): Short table of 32-bit values that is sorted in place.
+- [audioworld struct AudioLevelSettingView](../Source/Engine/Audio/audioworld.md#struct-audiolevelsettingview): View of the audio context that exposes the integer audio level.
 
 ## Include/Engine/Audio/channel.h
 
 Page: [channel](../Source/Engine/Audio/channel.md)
 
-- [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): No docblock yet.
-- [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): No docblock yet.
-- [channel struct CameraShakeRecordView](../Source/Engine/Audio/channel.md#struct-camerashakerecordview): No docblock yet.
-- [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): No docblock yet.
+- [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix record of one sound voice.
+- [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): One camera shake channel.
+- [channel struct CameraShakeRecordView](../Source/Engine/Audio/channel.md#struct-camerashakerecordview): View of a camera shake record.
+- [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor.
 
 ## Include/Engine/Audio/channel_layouts.h
 
@@ -2812,10 +2812,10 @@ Page: [channel_layouts](../Include/Engine/Audio/channel_layouts.md)
 
 Page: [sequencer](../Source/Engine/Audio/sequencer.md)
 
-- [sequencer struct MusicFadeState](../Source/Engine/Audio/sequencer.md#struct-musicfadestate): No docblock yet.
-- [sequencer struct MusicStopState](../Source/Engine/Audio/sequencer.md#struct-musicstopstate): No docblock yet.
-- [sequencer struct AudioParamsD844](../Source/Engine/Audio/sequencer.md#struct-audioparamsd844): No docblock yet.
-- [sequencer struct AudioStateD844](../Source/Engine/Audio/sequencer.md#struct-audiostated844): No docblock yet.
+- [sequencer struct MusicFadeState](../Source/Engine/Audio/sequencer.md#struct-musicfadestate): Fade state of a music track.
+- [sequencer struct MusicStopState](../Source/Engine/Audio/sequencer.md#struct-musicstopstate): Stop state view of a music track.
+- [sequencer struct AudioParamsD844](../Source/Engine/Audio/sequencer.md#struct-audioparamsd844): Creation parameters of the music sequence player.
+- [sequencer struct AudioStateD844](../Source/Engine/Audio/sequencer.md#struct-audiostated844): State of the music player.
 
 ## Include/Engine/Cache/cache.h
 
@@ -2832,37 +2832,37 @@ Page: [Source/Engine/Cache/cache](../Source/Engine/Cache/cache.md)
 
 Page: [heap](../Source/Engine/Cache/heap.md)
 
-- [heap struct HeapArena_Heap](../Source/Engine/Cache/heap.md#struct-heaparena_heap): No docblock yet.
-- [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): No docblock yet.
-- [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): No docblock yet.
+- [heap struct HeapArena_Heap](../Source/Engine/Cache/heap.md#struct-heaparena_heap): View of a heap arena header used by the coalesce and free calls.
+- [heap struct Heap](../Source/Engine/Cache/heap.md#struct-heap): A first-fit heap over a byte range.
+- [heap struct HeapFreeBlockList](../Source/Engine/Cache/heap.md#struct-heapfreeblocklist): View of a heap that exposes only its free-block list ends.
 
 ## Include/Engine/Cache/loader.h
 
 Page: [loader](../Source/Engine/Cache/loader.md)
 
-- [loader struct Queue](../Source/Engine/Cache/loader.md#struct-queue): No docblock yet.
+- [loader struct Queue](../Source/Engine/Cache/loader.md#struct-queue): Message storage view for a cartridge read queue.
 
 ## Include/Engine/Cache/mutex.h
 
 Page: [mutex](../Source/Engine/Cache/mutex.md)
 
-- [mutex struct MenuRules](../Source/Engine/Cache/mutex.md#struct-menurules): No docblock yet.
+- [mutex struct MenuRules](../Source/Engine/Cache/mutex.md#struct-menurules): Lock queue view for the resource heap mutex.
 
 ## Include/Engine/Cache/mutex_layouts.h
 
 Page: [mutex_layouts](../Include/Engine/Cache/mutex_layouts.md)
 
-- [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): No docblock yet.
+- [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): Minimal view of an object that carries a depth word.
 
 ## Include/Engine/Instance/Statinst/statinst.h
 
 Page: [Include/Engine/Instance/Statinst/statinst](../Include/Engine/Instance/Statinst/statinst.md)
 
-- [Include/Engine/Instance/Statinst/statinst struct GeometryVariantByteView](../Include/Engine/Instance/Statinst/statinst.md#struct-geometryvariantbyteview): No docblock yet.
-- [Include/Engine/Instance/Statinst/statinst struct OwnerStaticInstanceDrawGeometryVariant](../Include/Engine/Instance/Statinst/statinst.md#struct-ownerstaticinstancedrawgeometryvariant): No docblock yet.
-- [Include/Engine/Instance/Statinst/statinst struct ActorResourceStatusView](../Include/Engine/Instance/Statinst/statinst.md#struct-actorresourcestatusview): No docblock yet.
-- [Include/Engine/Instance/Statinst/statinst struct ResourceBinding](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcebinding): No docblock yet.
-- [Include/Engine/Instance/Statinst/statinst struct ResourceFadeDefinition](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcefadedefinition): No docblock yet.
+- [Include/Engine/Instance/Statinst/statinst struct GeometryVariantByteView](../Include/Engine/Instance/Statinst/statinst.md#struct-geometryvariantbyteview): View of the geometry variant of a static instance.
+- [Include/Engine/Instance/Statinst/statinst struct OwnerStaticInstanceDrawGeometryVariant](../Include/Engine/Instance/Statinst/statinst.md#struct-ownerstaticinstancedrawgeometryvariant): View of a static instance used to draw a geometry variant.
+- [Include/Engine/Instance/Statinst/statinst struct ActorResourceStatusView](../Include/Engine/Instance/Statinst/statinst.md#struct-actorresourcestatusview): View of a static actor's resource status.
+- [Include/Engine/Instance/Statinst/statinst struct ResourceBinding](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcebinding): Shared layout of the static instances that bind a resource.
+- [Include/Engine/Instance/Statinst/statinst struct ResourceFadeDefinition](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcefadedefinition): Definition fields that select a near or far variant.
 
 ## Include/Engine/Instance/gobjinst.h
 
@@ -2885,21 +2885,21 @@ Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)
 
 Page: [gobjinst_layouts](../Include/Engine/Instance/gobjinst_layouts.md)
 
-- [gobjinst_layouts struct Shared_FrameProfile](../Include/Engine/Instance/gobjinst_layouts.md#struct-shared_frameprofile): No docblock yet.
-- [gobjinst_layouts struct SceneModelRef](../Include/Engine/Instance/gobjinst_layouts.md#struct-scenemodelref): No docblock yet.
-- [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): No docblock yet.
-- [gobjinst_layouts struct InteractionDescriptor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactiondescriptor): No docblock yet.
-- [gobjinst_layouts struct InteractionLink](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionlink): No docblock yet.
-- [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): No docblock yet.
+- [gobjinst_layouts struct Shared_FrameProfile](../Include/Engine/Instance/gobjinst_layouts.md#struct-shared_frameprofile): Timing record of one profiled frame section.
+- [gobjinst_layouts struct SceneModelRef](../Include/Engine/Instance/gobjinst_layouts.md#struct-scenemodelref): Minimal view of a scene object's model.
+- [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): Partial view of a placed scene object used by the cached draw path.
+- [gobjinst_layouts struct InteractionDescriptor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactiondescriptor): Minimal view of an actor definition used for interaction tests.
+- [gobjinst_layouts struct InteractionLink](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionlink): Minimal view of a linked actor used for interaction tests.
+- [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): Minimal view of an actor used by the interaction test.
 
 ## Include/Engine/Instance/insthdr.h
 
 Page: [insthdr](../Source/Engine/Instance/insthdr.md)
 
-- [insthdr struct InstanceItemValueView](../Source/Engine/Instance/insthdr.md#struct-instanceitemvalueview): No docblock yet.
-- [insthdr struct ActorSurfaceHeightView](../Source/Engine/Instance/insthdr.md#struct-actorsurfaceheightview): No docblock yet.
-- [insthdr struct ActorSurfaceSampleVector](../Source/Engine/Instance/insthdr.md#struct-actorsurfacesamplevector): No docblock yet.
-- [insthdr struct ActorSurfaceKeyView](../Source/Engine/Instance/insthdr.md#struct-actorsurfacekeyview): No docblock yet.
+- [insthdr struct InstanceItemValueView](../Source/Engine/Instance/insthdr.md#struct-instanceitemvalueview): View of an instance record that holds an item value.
+- [insthdr struct ActorSurfaceHeightView](../Source/Engine/Instance/insthdr.md#struct-actorsurfaceheightview): View of an actor's surface height state.
+- [insthdr struct ActorSurfaceSampleVector](../Source/Engine/Instance/insthdr.md#struct-actorsurfacesamplevector): Three word sample used to project a position onto the ground.
+- [insthdr struct ActorSurfaceKeyView](../Source/Engine/Instance/insthdr.md#struct-actorsurfacekeyview): View of an actor's surface key.
 
 ## Include/Engine/Instance/insthdr_layouts.h
 
@@ -2915,32 +2915,32 @@ Page: [insthdr_layouts](../Include/Engine/Instance/insthdr_layouts.md)
 
 Page: [PLTFMCOL](../Source/Engine/Unicol/PLTFMCOL.md)
 
-- [PLTFMCOL struct Shape](../Source/Engine/Unicol/PLTFMCOL.md#struct-shape): No docblock yet.
+- [PLTFMCOL struct Shape](../Source/Engine/Unicol/PLTFMCOL.md#struct-shape): Collision shape flags.
 
 ## Include/Engine/Unicol/Polycol/polycol_tracegeometry.h
 
 Page: [polycol_tracegeometry](../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md)
 
-- [polycol_tracegeometry struct WorldCollisionElementTable](../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md#struct-worldcollisionelementtable): No docblock yet.
+- [polycol_tracegeometry struct WorldCollisionElementTable](../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md#struct-worldcollisionelementtable): Table of the world's collision elements.
 
 ## Include/Engine/Unicol/instcol.h
 
 Page: [instcol](../Source/Engine/Unicol/instcol.md)
 
-- [instcol struct Query](../Source/Engine/Unicol/instcol.md#struct-query): No docblock yet.
+- [instcol struct Query](../Source/Engine/Unicol/instcol.md#struct-query): Cylinder query used for the instance collision.
 
 ## Include/Engine/Unicol/instcol_layouts.h
 
 Page: [instcol_layouts](../Include/Engine/Unicol/instcol_layouts.md)
 
-- [instcol_layouts struct HitOwner](../Include/Engine/Unicol/instcol_layouts.md#struct-hitowner): No docblock yet.
-- [instcol_layouts struct HitSelf](../Include/Engine/Unicol/instcol_layouts.md#struct-hitself): No docblock yet.
+- [instcol_layouts struct HitOwner](../Include/Engine/Unicol/instcol_layouts.md#struct-hitowner): View of the owner of an instance hit test.
+- [instcol_layouts struct HitSelf](../Include/Engine/Unicol/instcol_layouts.md#struct-hitself): View of the instance whose hit is tested.
 
 ## Include/Engine/Unicol/plane.h
 
 Page: [plane](../Source/Engine/Unicol/plane.md)
 
-- [plane struct Measured](../Source/Engine/Unicol/plane.md#struct-measured): No docblock yet.
+- [plane struct Measured](../Source/Engine/Unicol/plane.md#struct-measured): Storage view with one float at offset 0x4C.
 
 ## Include/Engine/Unicol/polycol.h
 
@@ -2963,14 +2963,14 @@ Page: [vhandler](../Source/Engine/Virtual/vhandler.md)
 
 Page: [Include/Engine/cache](../Include/Engine/cache.md)
 
-- [Include/Engine/cache struct HashNode](../Include/Engine/cache.md#struct-hashnode): No docblock yet.
+- [Include/Engine/cache struct HashNode](../Include/Engine/cache.md#struct-hashnode): One entry of the resource hash table: a chained bucket node.
 
 ## Include/Engine/contpad.h
 
 Page: [contpad](../Source/Engine/contpad.md)
 
-- [contpad struct ButtonRemap](../Source/Engine/contpad.md#struct-buttonremap): No docblock yet.
-- [contpad struct ControllerInput](../Source/Engine/contpad.md#struct-controllerinput): No docblock yet.
+- [contpad struct ButtonRemap](../Source/Engine/contpad.md#struct-buttonremap): One entry of the controller button remap table.
+- [contpad struct ControllerInput](../Source/Engine/contpad.md#struct-controllerinput): Per player input block filled from the player's controller each frame.
 
 ## Include/Engine/control.h
 
@@ -2993,14 +2993,14 @@ Page: [control](../Source/Engine/control.md)
 
 Page: [debug_value_labels](../Include/Engine/debug_value_labels.md)
 
-- [debug_value_labels struct DebugFieldOfViewLabel](../Include/Engine/debug_value_labels.md#struct-debugfieldofviewlabel): No docblock yet.
-- [debug_value_labels struct DebugColorLabel](../Include/Engine/debug_value_labels.md#struct-debugcolorlabel): No docblock yet.
+- [debug_value_labels struct DebugFieldOfViewLabel](../Include/Engine/debug_value_labels.md#struct-debugfieldofviewlabel): Label of the debug field of view value.
+- [debug_value_labels struct DebugColorLabel](../Include/Engine/debug_value_labels.md#struct-debugcolorlabel): Label of a debug color value.
 
 ## Include/Engine/defs.h
 
 Page: [defs](../Source/Engine/defs.md)
 
-- [defs struct LightNode](../Source/Engine/defs.md#struct-lightnode): No docblock yet.
+- [defs struct LightNode](../Source/Engine/defs.md#struct-lightnode): Node of a dynamic light list.
 
 ## Include/Engine/events.h
 
@@ -3042,14 +3042,14 @@ Page: [events_layouts](../Include/Engine/events_layouts.md)
 
 Page: [geometry](../Source/Engine/geometry.md)
 
-- [geometry struct TreeNode](../Source/Engine/geometry.md#struct-treenode): No docblock yet.
-- [geometry struct ModelMaterial](../Source/Engine/geometry.md#struct-modelmaterial): No docblock yet.
+- [geometry struct TreeNode](../Source/Engine/geometry.md#struct-treenode): Node of a search tree keyed by a word.
+- [geometry struct ModelMaterial](../Source/Engine/geometry.md#struct-modelmaterial): Minimal view of a model material.
 
 ## Include/Engine/geometry_layouts.h
 
 Page: [geometry_layouts](../Include/Engine/geometry_layouts.md)
 
-- [geometry_layouts struct Shared_GfxMaterial](../Include/Engine/geometry_layouts.md#struct-shared_gfxmaterial): No docblock yet.
+- [geometry_layouts struct Shared_GfxMaterial](../Include/Engine/geometry_layouts.md#struct-shared_gfxmaterial): Material record used to set up the graphics state for a mesh.
 
 ## Include/Engine/ghot.h
 
@@ -3065,19 +3065,19 @@ Page: [ghot](../Source/Engine/ghot.md)
 
 Page: [graphics_math](../Source/Engine/graphics_math.md)
 
-- [graphics_math struct MatrixF](../Source/Engine/graphics_math.md#struct-matrixf): No docblock yet.
+- [graphics_math struct MatrixF](../Source/Engine/graphics_math.md#struct-matrixf): Four by four float matrix.
 
 ## Include/Engine/gregion.h
 
 Page: [gregion](../Source/Engine/gregion.md)
 
-- [gregion struct Node75](../Source/Engine/gregion.md#struct-node75): No docblock yet.
+- [gregion struct Node75](../Source/Engine/gregion.md#struct-node75): Terrain triangle record.
 
 ## Include/Engine/light_volume_lookup.h
 
 Page: [light_volume_lookup](../Include/Engine/light_volume_lookup.md)
 
-- [light_volume_lookup struct LightVolumeConeDistanceLookup](../Include/Engine/light_volume_lookup.md#struct-lightvolumeconedistancelookup): No docblock yet.
+- [light_volume_lookup struct LightVolumeConeDistanceLookup](../Include/Engine/light_volume_lookup.md#struct-lightvolumeconedistancelookup): Lookup record for the distance of a point inside a light cone volume.
 
 ## Include/Engine/lighting.h
 
@@ -3092,20 +3092,20 @@ Page: [lighting](../Source/Engine/lighting.md)
 
 Page: [lighting_layouts](../Include/Engine/lighting_layouts.md)
 
-- [lighting_layouts struct HitBox](../Include/Engine/lighting_layouts.md#struct-hitbox): No docblock yet.
+- [lighting_layouts struct HitBox](../Include/Engine/lighting_layouts.md#struct-hitbox): Hit volume record of a lit object.
 
 ## Include/Engine/link.h
 
 Page: [link](../Source/Engine/link.md)
 
-- [link struct VertexColorMeshView](../Source/Engine/link.md#struct-vertexcolormeshview): No docblock yet.
-- [link struct LinkTriggerRecord](../Source/Engine/link.md#struct-linktriggerrecord): No docblock yet.
+- [link struct VertexColorMeshView](../Source/Engine/link.md#struct-vertexcolormeshview): View of a mesh with vertex colors.
+- [link struct LinkTriggerRecord](../Source/Engine/link.md#struct-linktriggerrecord): Trigger record as the sound triggers read it.
 
 ## Include/Engine/map.h
 
 Page: [map](../Source/Engine/map.md)
 
-- [map struct MapBlockAllocatorView](../Source/Engine/map.md#struct-mapblockallocatorview): No docblock yet.
+- [map struct MapBlockAllocatorView](../Source/Engine/map.md#struct-mapblockallocatorview): View of a block allocator for matrices.
 
 ## Include/Engine/particle.h
 
@@ -3143,7 +3143,7 @@ Page: [Source/Engine/scene](../Source/Engine/scene.md)
 
 Page: [scene_emac_text](../Include/Engine/scene_emac_text.md)
 
-- [scene_emac_text struct SceneEmacRev1](../Include/Engine/scene_emac_text.md#struct-sceneemacrev1): No docblock yet.
+- [scene_emac_text struct SceneEmacRev1](../Include/Engine/scene_emac_text.md#struct-sceneemacrev1): Text block of the US rev 1 build.
 
 ## Include/Engine/session.h
 
@@ -3164,20 +3164,20 @@ Page: [Source/Engine/session](../Source/Engine/session.md)
 
 Page: [textload](../Source/Engine/textload.md)
 
-- [textload struct Request](../Source/Engine/textload.md#struct-request): No docblock yet.
+- [textload struct Request](../Source/Engine/textload.md#struct-request): Texture request record.
 
 ## Include/Engine/visdata.h
 
 Page: [visdata](../Source/Engine/visdata.md)
 
-- [visdata struct PlaneEquation](../Source/Engine/visdata.md#struct-planeequation): No docblock yet.
-- [visdata struct Frustum](../Source/Engine/visdata.md#struct-frustum): No docblock yet.
+- [visdata struct PlaneEquation](../Source/Engine/visdata.md#struct-planeequation): Equation of a plane.
+- [visdata struct Frustum](../Source/Engine/visdata.md#struct-frustum): Six clip planes of a view volume.
 
 ## Include/Engine/volume.h
 
 Page: [volume](../Source/Engine/volume.md)
 
-- [volume struct MusicPreviewOwnerView](../Source/Engine/volume.md#struct-musicpreviewownerview): No docblock yet.
+- [volume struct MusicPreviewOwnerView](../Source/Engine/volume.md#struct-musicpreviewownerview): View of the music preview menu owner.
 
 ## Include/Frontend/archivedata.h
 
@@ -3349,95 +3349,95 @@ Page: [widget_layouts](../Include/Frontend/widget_layouts.md)
 
 Page: [eu_screen_message_setup](../Include/Fx/eu_screen_message_setup.md)
 
-- [eu_screen_message_setup struct ScreenMessageSetupDataEU](../Include/Fx/eu_screen_message_setup.md#struct-screenmessagesetupdataeu): No docblock yet.
+- [eu_screen_message_setup struct ScreenMessageSetupDataEU](../Include/Fx/eu_screen_message_setup.md#struct-screenmessagesetupdataeu): Screen message data of the European build.
 
 ## Include/Fx/sky_postscaledscreenmessage_data.h
 
 Page: [sky_postscaledscreenmessage_data](../Include/Fx/sky_postscaledscreenmessage_data.md)
 
-- [sky_postscaledscreenmessage_data struct EuScreenMessageTextData](../Include/Fx/sky_postscaledscreenmessage_data.md#struct-euscreenmessagetextdata): No docblock yet.
-- [sky_postscaledscreenmessage_data struct EuXScreenMessageTextData](../Include/Fx/sky_postscaledscreenmessage_data.md#struct-euxscreenmessagetextdata): No docblock yet.
+- [sky_postscaledscreenmessage_data struct EuScreenMessageTextData](../Include/Fx/sky_postscaledscreenmessage_data.md#struct-euscreenmessagetextdata): Screen message texts of the European build.
+- [sky_postscaledscreenmessage_data struct EuXScreenMessageTextData](../Include/Fx/sky_postscaledscreenmessage_data.md#struct-euxscreenmessagetextdata): Screen message texts of the European extended build.
 
 ## Include/Fx/us_screen_message_data.h
 
 Page: [us_screen_message_data](../Include/Fx/us_screen_message_data.md)
 
-- [us_screen_message_data struct UsScreenMessageData](../Include/Fx/us_screen_message_data.md#struct-usscreenmessagedata): No docblock yet.
+- [us_screen_message_data struct UsScreenMessageData](../Include/Fx/us_screen_message_data.md#struct-usscreenmessagedata): The original US screen-message data unit, in ROM order.
 
 ## Include/Game/attack_selectweightedattackbehavior.h
 
 Page: [attack_selectweightedattackbehavior](../Include/Game/attack_selectweightedattackbehavior.md)
 
-- [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): No docblock yet.
-- [attack_selectweightedattackbehavior struct WeightedAttackSelectionBrainView](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightedattackselectionbrainview): No docblock yet.
-- [attack_selectweightedattackbehavior struct AttackBehaviorDefinitionView](../Include/Game/attack_selectweightedattackbehavior.md#struct-attackbehaviordefinitionview): No docblock yet.
+- [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): Three weights of an attack choice.
+- [attack_selectweightedattackbehavior struct WeightedAttackSelectionBrainView](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightedattackselectionbrainview): Brain fields used to select a weighted attack.
+- [attack_selectweightedattackbehavior struct AttackBehaviorDefinitionView](../Include/Game/attack_selectweightedattackbehavior.md#struct-attackbehaviordefinitionview): Attack behavior definition field.
 
 ## Include/Game/player_rules.h
 
 Page: [player_rules](../Include/Game/player_rules.md)
 
-- [player_rules struct Rules](../Include/Game/player_rules.md#struct-rules): No docblock yet.
+- [player_rules struct Rules](../Include/Game/player_rules.md#struct-rules): Match rule fields.
 
 ## Include/Game/soundinfo.h
 
 Page: [Include/Game/soundinfo](../Include/Game/soundinfo.md)
 
-- [Include/Game/soundinfo struct ScalarSampleOutput](../Include/Game/soundinfo.md#struct-scalarsampleoutput): No docblock yet.
-- [Include/Game/soundinfo struct PackedCurveSegment](../Include/Game/soundinfo.md#struct-packedcurvesegment): No docblock yet.
-- [Include/Game/soundinfo struct ScalarSampleDecodeState](../Include/Game/soundinfo.md#struct-scalarsampledecodestate): No docblock yet.
-- [Include/Game/soundinfo struct Poly](../Include/Game/soundinfo.md#struct-poly): No docblock yet.
-- [Include/Game/soundinfo struct Curve](../Include/Game/soundinfo.md#struct-curve): No docblock yet.
-- [Include/Game/soundinfo struct AnimTrack](../Include/Game/soundinfo.md#struct-animtrack): No docblock yet.
-- [Include/Game/soundinfo struct AnimRef](../Include/Game/soundinfo.md#struct-animref): No docblock yet.
-- [Include/Game/soundinfo struct AnimKeyEntry](../Include/Game/soundinfo.md#struct-animkeyentry): No docblock yet.
-- [Include/Game/soundinfo struct AnimKeyTable](../Include/Game/soundinfo.md#struct-animkeytable): No docblock yet.
-- [Include/Game/soundinfo struct KeyIndex](../Include/Game/soundinfo.md#struct-keyindex): No docblock yet.
-- [Include/Game/soundinfo struct PoseTable](../Include/Game/soundinfo.md#struct-posetable): No docblock yet.
+- [Include/Game/soundinfo struct ScalarSampleOutput](../Include/Game/soundinfo.md#struct-scalarsampleoutput): Output of a decoded scalar sample.
+- [Include/Game/soundinfo struct PackedCurveSegment](../Include/Game/soundinfo.md#struct-packedcurvesegment): Segment of a packed curve.
+- [Include/Game/soundinfo struct ScalarSampleDecodeState](../Include/Game/soundinfo.md#struct-scalarsampledecodestate): State of the scalar sample decoder.
+- [Include/Game/soundinfo struct Poly](../Include/Game/soundinfo.md#struct-poly): Cubic polynomial segment of a curve.
+- [Include/Game/soundinfo struct Curve](../Include/Game/soundinfo.md#struct-curve): Curve of packed samples and polynomial segments.
+- [Include/Game/soundinfo struct AnimTrack](../Include/Game/soundinfo.md#struct-animtrack): Animation track with its length and rate.
+- [Include/Game/soundinfo struct AnimRef](../Include/Game/soundinfo.md#struct-animref): Reference to an animation.
+- [Include/Game/soundinfo struct AnimKeyEntry](../Include/Game/soundinfo.md#struct-animkeyentry): Position and rotation key of an animation.
+- [Include/Game/soundinfo struct AnimKeyTable](../Include/Game/soundinfo.md#struct-animkeytable): Table of animation keys.
+- [Include/Game/soundinfo struct KeyIndex](../Include/Game/soundinfo.md#struct-keyindex): Key indices of an animation.
+- [Include/Game/soundinfo struct PoseTable](../Include/Game/soundinfo.md#struct-posetable): Table of pose values.
 
 ## Include/Game/weaponselect.h
 
 Page: [weaponselect](../Include/Game/weaponselect.md)
 
-- [weaponselect struct WeaponSelectBrain](../Include/Game/weaponselect.md#struct-weaponselectbrain): No docblock yet.
+- [weaponselect struct WeaponSelectBrain](../Include/Game/weaponselect.md#struct-weaponselectbrain): Brain fields used to select a weapon.
 
 ## Include/Gfx/player_updatefragtagselection_data.h
 
 Page: [player_updatefragtagselection_data](../Include/Gfx/player_updatefragtagselection_data.md)
 
-- [player_updatefragtagselection_data struct Player1680](../Include/Gfx/player_updatefragtagselection_data.md#struct-player1680): No docblock yet.
+- [player_updatefragtagselection_data struct Player1680](../Include/Gfx/player_updatefragtagselection_data.md#struct-player1680): Player fields used by the frag tag selection.
 
 ## Include/Io/controller_request.h
 
 Page: [controller_request](../Include/Io/controller_request.md)
 
-- [controller_request struct ControllerRequest](../Include/Io/controller_request.md#struct-controllerrequest): No docblock yet.
-- [controller_request struct ControllerResponse](../Include/Io/controller_request.md#struct-controllerresponse): No docblock yet.
+- [controller_request struct ControllerRequest](../Include/Io/controller_request.md#struct-controllerrequest): Queue protocol used by the controller filesystem wrappers.
+- [controller_request struct ControllerResponse](../Include/Io/controller_request.md#struct-controllerresponse): Reply of a controller request.
 
 ## Include/Io/debug_memory.h
 
 Page: [debug_memory](../Include/Io/debug_memory.md)
 
-- [debug_memory struct MemoryRange](../Include/Io/debug_memory.md#struct-memoryrange): No docblock yet.
-- [debug_memory struct MemoryBoundary](../Include/Io/debug_memory.md#struct-memoryboundary): No docblock yet.
-- [debug_memory struct TlbEntry](../Include/Io/debug_memory.md#struct-tlbentry): No docblock yet.
+- [debug_memory struct MemoryRange](../Include/Io/debug_memory.md#struct-memoryrange): Inclusive address ranges and transfer permissions, populated by the debug memory-map enumerator.
+- [debug_memory struct MemoryBoundary](../Include/Io/debug_memory.md#struct-memoryboundary): Last address and permission flags of each debug memory region; Libsn_InitializeHostMemoryAccess sets the RAM size limits of entries 1 and 3.
+- [debug_memory struct TlbEntry](../Include/Io/debug_memory.md#struct-tlbentry): One TLB entry as Libgultra_TrwReadTlbEntry stores it (CP0 PageMask, EntryHi, EntryLo0, EntryLo1).
 
 ## Include/Math/doublebits.h
 
 Page: [doublebits](../Include/Math/doublebits.md)
 
-- [doublebits struct DoubleBits](../Include/Math/doublebits.md#struct-doublebits): No docblock yet.
+- [doublebits struct DoubleBits](../Include/Math/doublebits.md#struct-doublebits): A double read as two words.
 
 ## Include/Math/input_event.h
 
 Page: [input_event](../Include/Math/input_event.md)
 
-- [input_event struct input_event](../Include/Math/input_event.md#struct-input_event): No docblock yet.
+- [input_event struct input_event](../Include/Math/input_event.md#struct-input_event): Shared button/axis event produced by 8029AAD8 and 8029AB24.
 
 ## Include/Math/shared_widgetide.h
 
 Page: [shared_widgetide](../Include/Math/shared_widgetide.md)
 
-- [shared_widgetide struct Shared_WidgetIdE](../Include/Math/shared_widgetide.md#struct-shared_widgetide): No docblock yet.
+- [shared_widgetide struct Shared_WidgetIdE](../Include/Math/shared_widgetide.md#struct-shared_widgetide): Widget id field.
 - [shared_widgetide Menu_FindKindDrawHandler](../Include/Math/shared_widgetide.md#menu_findkinddrawhandler): Looks up the draw handler registered for a widget id among the 64 screen manager handler entries.
 
 ## Include/Menu/Build/definition_data.h
@@ -3872,366 +3872,366 @@ Page: [widget_records](../Include/Menu/widget_records.md)
 
 Page: [initial](../Source/Multi/initial.md)
 
-- [initial struct HolderMultiIsPlayerItemAvailable](../Source/Multi/initial.md#struct-holdermultiisplayeritemavailable): No docblock yet.
-- [initial struct MultiplayerAvailabilityItem](../Source/Multi/initial.md#struct-multiplayeravailabilityitem): No docblock yet.
-- [initial struct MultiplayerItemAvailabilityView](../Source/Multi/initial.md#struct-multiplayeritemavailabilityview): No docblock yet.
-- [initial struct ControllerPakDialogContext](../Source/Multi/initial.md#struct-controllerpakdialogcontext): No docblock yet.
-- [initial struct TypedMenuVariableView](../Source/Multi/initial.md#struct-typedmenuvariableview): No docblock yet.
-- [initial struct Part](../Source/Multi/initial.md#struct-part): No docblock yet.
+- [initial struct HolderMultiIsPlayerItemAvailable](../Source/Multi/initial.md#struct-holdermultiisplayeritemavailable): Holder of the player item availability.
+- [initial struct MultiplayerAvailabilityItem](../Source/Multi/initial.md#struct-multiplayeravailabilityitem): Menu item of multiplayer availability.
+- [initial struct MultiplayerItemAvailabilityView](../Source/Multi/initial.md#struct-multiplayeritemavailabilityview): Item view of the availability list.
+- [initial struct ControllerPakDialogContext](../Source/Multi/initial.md#struct-controllerpakdialogcontext): Context of the controller pak dialogs.
+- [initial struct TypedMenuVariableView](../Source/Multi/initial.md#struct-typedmenuvariableview): Menu widget that holds a typed variable.
+- [initial struct Part](../Source/Multi/initial.md#struct-part): Part with an active flag.
 
 ## Include/Multi/initial_layouts.h
 
 Page: [initial_layouts](../Include/Multi/initial_layouts.md)
 
-- [initial_layouts struct FlagOwnerMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-flagownermultiresetplayergameovertimer): No docblock yet.
-- [initial_layouts struct HolderMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-holdermultiresetplayergameovertimer): No docblock yet.
+- [initial_layouts struct FlagOwnerMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-flagownermultiresetplayergameovertimer): Owner whose flags the game over timer reset changes.
+- [initial_layouts struct HolderMultiResetPlayerGameOverTimer](../Include/Multi/initial_layouts.md#struct-holdermultiresetplayergameovertimer): Holder of the game over timer owner.
 
 ## Include/Multi/player_slots.h
 
 Page: [player_slots](../Include/Multi/player_slots.md)
 
-- [player_slots struct PlayerSlot](../Include/Multi/player_slots.md#struct-playerslot): No docblock yet.
-- [player_slots struct PlayerSlotTable](../Include/Multi/player_slots.md#struct-playerslottable): No docblock yet.
+- [player_slots struct PlayerSlot](../Include/Multi/player_slots.md#struct-playerslot): One player slot of the setup screens.
+- [player_slots struct PlayerSlotTable](../Include/Multi/player_slots.md#struct-playerslottable): Table of the four player slots.
 
 ## Include/Multi/setup_setupnamespinner.h
 
 Page: [setup_setupnamespinner](../Include/Multi/setup_setupnamespinner.md)
 
-- [setup_setupnamespinner struct NameSlotPart](../Include/Multi/setup_setupnamespinner.md#struct-nameslotpart): No docblock yet.
-- [setup_setupnamespinner struct NameSlotModel](../Include/Multi/setup_setupnamespinner.md#struct-nameslotmodel): No docblock yet.
-- [setup_setupnamespinner struct NameSpinnerMenu](../Include/Multi/setup_setupnamespinner.md#struct-namespinnermenu): No docblock yet.
-- [setup_setupnamespinner struct PlayerOptionsEntry](../Include/Multi/setup_setupnamespinner.md#struct-playeroptionsentry): No docblock yet.
-- [setup_setupnamespinner struct StyleMultiDrawNameCursor](../Include/Multi/setup_setupnamespinner.md#struct-stylemultidrawnamecursor): No docblock yet.
-- [setup_setupnamespinner struct NameSpinnerEntry](../Include/Multi/setup_setupnamespinner.md#struct-namespinnerentry): No docblock yet.
-- [setup_setupnamespinner struct NameEditMenuContext](../Include/Multi/setup_setupnamespinner.md#struct-nameeditmenucontext): No docblock yet.
+- [setup_setupnamespinner struct NameSlotPart](../Include/Multi/setup_setupnamespinner.md#struct-nameslotpart): Name-slot model a spinner menu points at: four 0x28-byte part records from +0x30, each with display flags at +0 (0x1800000 marks the highlighted slot).
+- [setup_setupnamespinner struct NameSlotModel](../Include/Multi/setup_setupnamespinner.md#struct-nameslotmodel): Name slot model with four parts.
+- [setup_setupnamespinner struct NameSpinnerMenu](../Include/Multi/setup_setupnamespinner.md#struct-namespinnermenu): Name spinner menu fields.
+- [setup_setupnamespinner struct PlayerOptionsEntry](../Include/Multi/setup_setupnamespinner.md#struct-playeroptionsentry): Player options entry fields.
+- [setup_setupnamespinner struct StyleMultiDrawNameCursor](../Include/Multi/setup_setupnamespinner.md#struct-stylemultidrawnamecursor): Style fields used to draw the name cursor.
+- [setup_setupnamespinner struct NameSpinnerEntry](../Include/Multi/setup_setupnamespinner.md#struct-namespinnerentry): Name entry state of one player.
+- [setup_setupnamespinner struct NameEditMenuContext](../Include/Multi/setup_setupnamespinner.md#struct-nameeditmenucontext): Name edit menu context.
 
 ## Include/Ovlgame/confirming_controller.h
 
 Page: [confirming_controller](../Include/Ovlgame/confirming_controller.md)
 
-- [confirming_controller struct ConfirmingControllerStatusView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollerstatusview): No docblock yet.
-- [confirming_controller struct ConfirmingControllerSettingsView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollersettingsview): No docblock yet.
+- [confirming_controller struct ConfirmingControllerStatusView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollerstatusview): Player settings field that holds the confirmed flag.
+- [confirming_controller struct ConfirmingControllerSettingsView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollersettingsview): Settings fields of the confirming controller.
 
 ## Include/Ovlgame/menu_controller_selection_view.h
 
 Page: [menu_controller_selection_view](../Include/Ovlgame/menu_controller_selection_view.md)
 
-- [menu_controller_selection_view struct MenuControllerSelectionView](../Include/Ovlgame/menu_controller_selection_view.md#struct-menucontrollerselectionview): No docblock yet.
+- [menu_controller_selection_view struct MenuControllerSelectionView](../Include/Ovlgame/menu_controller_selection_view.md#struct-menucontrollerselectionview): Menu field that holds the selected controller profile.
 
 ## Include/Ovlgame/menu_handlesessionoptionpage.h
 
 Page: [menu_handlesessionoptionpage](../Include/Ovlgame/menu_handlesessionoptionpage.md)
 
-- [menu_handlesessionoptionpage struct Holder](../Include/Ovlgame/menu_handlesessionoptionpage.md#struct-holder): No docblock yet.
+- [menu_handlesessionoptionpage struct Holder](../Include/Ovlgame/menu_handlesessionoptionpage.md#struct-holder): Holder of the music preview owner.
 
 ## Include/Ovlgame/ovlgame_initializedynamiclightpool.h
 
 Page: [ovlgame_initializedynamiclightpool](../Include/Ovlgame/ovlgame_initializedynamiclightpool.md)
 
-- [ovlgame_initializedynamiclightpool struct CGameDynamicLight_t](../Include/Ovlgame/ovlgame_initializedynamiclightpool.md#struct-cgamedynamiclight_t): No docblock yet.
+- [ovlgame_initializedynamiclightpool struct CGameDynamicLight_t](../Include/Ovlgame/ovlgame_initializedynamiclightpool.md#struct-cgamedynamiclight_t): The dynamic-light pool: the active list, the free list holding all eight records, and the records.
 
 ## Include/Ovlgame/ovlgame_initializeplayerpool.h
 
 Page: [ovlgame_initializeplayerpool](../Include/Ovlgame/ovlgame_initializeplayerpool.md)
 
-- [ovlgame_initializeplayerpool struct PlayerPoolModeStateView](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerpoolmodestateview): No docblock yet.
-- [ovlgame_initializeplayerpool struct PlayerSpawnActivationActor](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerspawnactivationactor): No docblock yet.
-- [ovlgame_initializeplayerpool struct MenuPlayerPoolRecord](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-menuplayerpoolrecord): No docblock yet.
+- [ovlgame_initializeplayerpool struct PlayerPoolModeStateView](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerpoolmodestateview): Mode flags of the player pool.
+- [ovlgame_initializeplayerpool struct PlayerSpawnActivationActor](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-playerspawnactivationactor): Player fields used to activate a spawn.
+- [ovlgame_initializeplayerpool struct MenuPlayerPoolRecord](../Include/Ovlgame/ovlgame_initializeplayerpool.md#struct-menuplayerpoolrecord): A 0x44-byte record: three leading words, two lists of 0x16DC/0x16E0-linked nodes, four trailing words.
 
 ## Include/Ovlgame/player_layouts.h
 
 Page: [Include/Ovlgame/player_layouts](../Include/Ovlgame/player_layouts.md)
 
-- [Include/Ovlgame/player_layouts struct RespawnPlayer](../Include/Ovlgame/player_layouts.md#struct-respawnplayer): No docblock yet.
+- [Include/Ovlgame/player_layouts struct RespawnPlayer](../Include/Ovlgame/player_layouts.md#struct-respawnplayer): Player fields reset on respawn.
 
 ## Include/Ovlgame/render_buffer_resources.h
 
 Page: [render_buffer_resources](../Include/Ovlgame/render_buffer_resources.md)
 
-- [render_buffer_resources struct RenderBufferResources](../Include/Ovlgame/render_buffer_resources.md#struct-renderbufferresources): No docblock yet.
+- [render_buffer_resources struct RenderBufferResources](../Include/Ovlgame/render_buffer_resources.md#struct-renderbufferresources): The render buffer record (g_renderResourceRecord): the resource handles behind the render globals.
 
 ## Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.h
 
 Page: [scene_dispatchandrecyclequeuedtriggers](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
 
-- [scene_dispatchandrecyclequeuedtriggers struct Level](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-level): No docblock yet.
-- [scene_dispatchandrecyclequeuedtriggers struct SceneFrameItemBank](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-sceneframeitembank): No docblock yet.
-- [scene_dispatchandrecyclequeuedtriggers struct Ent](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-ent): No docblock yet.
-- [scene_dispatchandrecyclequeuedtriggers struct ParticleEffectRelocationFrame](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-particleeffectrelocationframe): No docblock yet.
-- [scene_dispatchandrecyclequeuedtriggers struct PieceGroup](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-piecegroup): No docblock yet.
-- [scene_dispatchandrecyclequeuedtriggers struct SceneTriggerQueueOwner](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-scenetriggerqueueowner): No docblock yet.
+- [scene_dispatchandrecyclequeuedtriggers struct Level](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-level): Level fields used to dispatch triggers.
+- [scene_dispatchandrecyclequeuedtriggers struct SceneFrameItemBank](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-sceneframeitembank): Bank of frame items.
+- [scene_dispatchandrecyclequeuedtriggers struct Ent](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-ent): Definition entry with scaled values.
+- [scene_dispatchandrecyclequeuedtriggers struct ParticleEffectRelocationFrame](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-particleeffectrelocationframe): Frame of the particle effect relocation.
+- [scene_dispatchandrecyclequeuedtriggers struct PieceGroup](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-piecegroup): Group of particle effect pieces.
+- [scene_dispatchandrecyclequeuedtriggers struct SceneTriggerQueueOwner](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#struct-scenetriggerqueueowner): Owner of the queued triggers.
 - [scene_dispatchandrecyclequeuedtriggers Scene_DispatchAndRecycleQueuedTriggers](../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md#scene_dispatchandrecyclequeuedtriggers): Release every active entry of owner and move it onto the spare list.
 
 ## Include/Pakinterfacescreen/ovl1_j.h
 
 Page: [ovl1_j](../Include/Pakinterfacescreen/ovl1_j.md)
 
-- [ovl1_j struct LoadoutWeaponItem](../Include/Pakinterfacescreen/ovl1_j.md#struct-loadoutweaponitem): No docblock yet.
+- [ovl1_j struct LoadoutWeaponItem](../Include/Pakinterfacescreen/ovl1_j.md#struct-loadoutweaponitem): One loadout weapon row: its resource, icon, weapon index and locked-notice label.
 
 ## Include/Pickup/pickup_applyspecialpickup_symbols.h
 
 Page: [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md)
 
-- [pickup_applyspecialpickup_symbols struct Shared_MenuBonusColumn](../Include/Pickup/pickup_applyspecialpickup_symbols.md#struct-shared_menubonuscolumn): No docblock yet.
+- [pickup_applyspecialpickup_symbols struct Shared_MenuBonusColumn](../Include/Pickup/pickup_applyspecialpickup_symbols.md#struct-shared_menubonuscolumn): Bonus column of the menu.
 
 ## Include/Pickup/pickup_definitions.h
 
 Page: [pickup_definitions](../Include/Pickup/pickup_definitions.md)
 
-- [pickup_definitions struct PickupIds](../Include/Pickup/pickup_definitions.md#struct-pickupids): No docblock yet.
-- [pickup_definitions struct PickupShortIds](../Include/Pickup/pickup_definitions.md#struct-pickupshortids): No docblock yet.
-- [pickup_definitions struct PickupPowerupDefinition](../Include/Pickup/pickup_definitions.md#struct-pickuppowerupdefinition): No docblock yet.
-- [pickup_definitions struct PickupWeaponDefinition](../Include/Pickup/pickup_definitions.md#struct-pickupweapondefinition): No docblock yet.
-- [pickup_definitions struct PickupHealthDefinition](../Include/Pickup/pickup_definitions.md#struct-pickuphealthdefinition): No docblock yet.
-- [pickup_definitions struct PickupSpecialDefinition](../Include/Pickup/pickup_definitions.md#struct-pickupspecialdefinition): No docblock yet.
+- [pickup_definitions struct PickupIds](../Include/Pickup/pickup_definitions.md#struct-pickupids): Identity of a power-up or weapon pickup: the item id, its sound, the weapon slot it feeds and the argument it carries.
+- [pickup_definitions struct PickupShortIds](../Include/Pickup/pickup_definitions.md#struct-pickupshortids): Identity of a health or special pickup.
+- [pickup_definitions struct PickupPowerupDefinition](../Include/Pickup/pickup_definitions.md#struct-pickuppowerupdefinition): The `label` of each record is the address of its screen text; `handler` words are the addresses of the functions that apply the pickup (called as handler(actor, record)).
+- [pickup_definitions struct PickupWeaponDefinition](../Include/Pickup/pickup_definitions.md#struct-pickupweapondefinition): One weapon pickup definition.
+- [pickup_definitions struct PickupHealthDefinition](../Include/Pickup/pickup_definitions.md#struct-pickuphealthdefinition): One health pickup definition.
+- [pickup_definitions struct PickupSpecialDefinition](../Include/Pickup/pickup_definitions.md#struct-pickupspecialdefinition): One special pickup definition.
 
 ## Include/Pickup/pickup_trailing_text.h
 
 Page: [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md)
 
-- [pickup_trailing_text struct PickupTrailingTextEu](../Include/Pickup/pickup_trailing_text.md#struct-pickuptrailingtexteu): No docblock yet.
-- [pickup_trailing_text struct PickupTrailingTextEuX](../Include/Pickup/pickup_trailing_text.md#struct-pickuptrailingtexteux): No docblock yet.
+- [pickup_trailing_text struct PickupTrailingTextEu](../Include/Pickup/pickup_trailing_text.md#struct-pickuptrailingtexteu): Trailing text block of the European pickup data.
+- [pickup_trailing_text struct PickupTrailingTextEuX](../Include/Pickup/pickup_trailing_text.md#struct-pickuptrailingtexteux): Trailing text block of the European extended pickup data.
 
 ## Include/Placeplayerlight/placeplayerlight.h
 
 Page: [placeplayerlight](../Include/Placeplayerlight/placeplayerlight.md)
 
-- [placeplayerlight struct DynLightPattern](../Include/Placeplayerlight/placeplayerlight.md#struct-dynlightpattern): No docblock yet.
+- [placeplayerlight struct DynLightPattern](../Include/Placeplayerlight/placeplayerlight.md#struct-dynlightpattern): Dynamic light descriptor: Gdynlight_AccumulateLightDirections reads the u16 radius; the rest is the light colour.
 
 ## Include/Render/animation_frame_and_ribbon_views.h
 
 Page: [animation_frame_and_ribbon_views](../Include/Render/animation_frame_and_ribbon_views.md)
 
-- [animation_frame_and_ribbon_views struct Morph](../Include/Render/animation_frame_and_ribbon_views.md#struct-morph): No docblock yet.
-- [animation_frame_and_ribbon_views struct Animator](../Include/Render/animation_frame_and_ribbon_views.md#struct-animator): No docblock yet.
+- [animation_frame_and_ribbon_views struct Morph](../Include/Render/animation_frame_and_ribbon_views.md#struct-morph): Morph state of a ribbon.
+- [animation_frame_and_ribbon_views struct Animator](../Include/Render/animation_frame_and_ribbon_views.md#struct-animator): State of a script driven animator.
 
 ## Include/Render/material_color_and_fog_views.h
 
 Page: [material_color_and_fog_views](../Include/Render/material_color_and_fog_views.md)
 
-- [material_color_and_fog_views struct Material](../Include/Render/material_color_and_fog_views.md#struct-material): No docblock yet.
-- [material_color_and_fog_views struct Owner104](../Include/Render/material_color_and_fog_views.md#struct-owner104): No docblock yet.
-- [material_color_and_fog_views struct SharedModelTintMaterial](../Include/Render/material_color_and_fog_views.md#struct-sharedmodeltintmaterial): No docblock yet.
-- [material_color_and_fog_views struct QueuedModelInstance](../Include/Render/material_color_and_fog_views.md#struct-queuedmodelinstance): No docblock yet.
+- [material_color_and_fog_views struct Material](../Include/Render/material_color_and_fog_views.md#struct-material): Material flags.
+- [material_color_and_fog_views struct Owner104](../Include/Render/material_color_and_fog_views.md#struct-owner104): Owner flags.
+- [material_color_and_fog_views struct SharedModelTintMaterial](../Include/Render/material_color_and_fog_views.md#struct-sharedmodeltintmaterial): Tint material of a shared model.
+- [material_color_and_fog_views struct QueuedModelInstance](../Include/Render/material_color_and_fog_views.md#struct-queuedmodelinstance): Model instance waiting to be drawn.
 
 ## Include/Render/material_records.h
 
 Page: [material_records](../Include/Render/material_records.md)
 
-- [material_records struct PackedMaterialHalfwordView](../Include/Render/material_records.md#struct-packedmaterialhalfwordview): No docblock yet.
+- [material_records struct PackedMaterialHalfwordView](../Include/Render/material_records.md#struct-packedmaterialhalfwordview): Packed material halfword.
 
 ## Include/Render/movingai.h
 
 Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
-- [Include/Render/movingai struct MovingPlatformMotionStateView](../Include/Render/movingai.md#struct-movingplatformmotionstateview): No docblock yet.
-- [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): No docblock yet.
-- [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): No docblock yet.
-- [Include/Render/movingai struct PathMotionActorView](../Include/Render/movingai.md#struct-pathmotionactorview): No docblock yet.
-- [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): No docblock yet.
-- [Include/Render/movingai struct MovingPlatformTrackView](../Include/Render/movingai.md#struct-movingplatformtrackview): No docblock yet.
-- [Include/Render/movingai struct MovingPlatformActorView](../Include/Render/movingai.md#struct-movingplatformactorview): No docblock yet.
+- [Include/Render/movingai struct MovingPlatformMotionStateView](../Include/Render/movingai.md#struct-movingplatformmotionstateview): Motion state of a moving platform.
+- [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): Interpolation state of a path follower.
+- [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): Record with two pointers.
+- [Include/Render/movingai struct PathMotionActorView](../Include/Render/movingai.md#struct-pathmotionactorview): Actor fields used by path motion.
+- [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.
+- [Include/Render/movingai struct MovingPlatformTrackView](../Include/Render/movingai.md#struct-movingplatformtrackview): Track of a moving platform.
+- [Include/Render/movingai struct MovingPlatformActorView](../Include/Render/movingai.md#struct-movingplatformactorview): Actor fields used by a moving platform.
 
 ## Include/Render/particle_spawninterpolatedtrail.h
 
 Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpolatedtrail.md)
 
-- [particle_spawninterpolatedtrail struct ResourcePayloadSizeView](../Include/Render/particle_spawninterpolatedtrail.md#struct-resourcepayloadsizeview): No docblock yet.
-- [particle_spawninterpolatedtrail struct RncCompressedResourceHeaderView](../Include/Render/particle_spawninterpolatedtrail.md#struct-rnccompressedresourceheaderview): No docblock yet.
+- [particle_spawninterpolatedtrail struct ResourcePayloadSizeView](../Include/Render/particle_spawninterpolatedtrail.md#struct-resourcepayloadsizeview): Resource payload and its size.
+- [particle_spawninterpolatedtrail struct RncCompressedResourceHeaderView](../Include/Render/particle_spawninterpolatedtrail.md#struct-rnccompressedresourceheaderview): Header of a compressed resource.
 
 ## Include/Render/player_controller_reset_views.h
 
 Page: [player_controller_reset_views](../Include/Render/player_controller_reset_views.md)
 
-- [player_controller_reset_views struct PlayerMarkerPrismView](../Include/Render/player_controller_reset_views.md#struct-playermarkerprismview): No docblock yet.
-- [player_controller_reset_views struct PlayerControllerReleaseView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerreleaseview): No docblock yet.
-- [player_controller_reset_views struct Cursor](../Include/Render/player_controller_reset_views.md#struct-cursor): No docblock yet.
-- [player_controller_reset_views struct PlayerControllerResetStateView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerresetstateview): No docblock yet.
-- [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): No docblock yet.
-- [player_controller_reset_views struct AnimationSprite](../Include/Render/player_controller_reset_views.md#struct-animationsprite): No docblock yet.
+- [player_controller_reset_views struct PlayerMarkerPrismView](../Include/Render/player_controller_reset_views.md#struct-playermarkerprismview): Player fields of the marker prism.
+- [player_controller_reset_views struct PlayerControllerReleaseView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerreleaseview): Player fields cleared when the controller is released.
+- [player_controller_reset_views struct Cursor](../Include/Render/player_controller_reset_views.md#struct-cursor): Animation cursor.
+- [player_controller_reset_views struct PlayerControllerResetStateView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerresetstateview): Player state byte.
+- [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): Compact animation state of a player.
+- [player_controller_reset_views struct AnimationSprite](../Include/Render/player_controller_reset_views.md#struct-animationsprite): Sprite driven by an animation.
 
 ## Include/Render/rangenode.h
 
 Page: [rangenode](../Include/Render/rangenode.md)
 
-- [rangenode struct EventCounterPlayerView](../Include/Render/rangenode.md#struct-eventcounterplayerview): No docblock yet.
-- [rangenode struct EventCounterActorView](../Include/Render/rangenode.md#struct-eventcounteractorview): No docblock yet.
-- [rangenode struct Blast](../Include/Render/rangenode.md#struct-blast): No docblock yet.
-- [rangenode struct ParamsEventsStartActorEmitter](../Include/Render/rangenode.md#struct-paramseventsstartactoremitter): No docblock yet.
-- [rangenode struct EventCounterParameters](../Include/Render/rangenode.md#struct-eventcounterparameters): No docblock yet.
-- [rangenode struct Kind](../Include/Render/rangenode.md#struct-kind): No docblock yet.
-- [rangenode struct EventMaskActorView](../Include/Render/rangenode.md#struct-eventmaskactorview): No docblock yet.
-- [rangenode struct Filter](../Include/Render/rangenode.md#struct-filter): No docblock yet.
-- [rangenode struct Inner](../Include/Render/rangenode.md#struct-inner): No docblock yet.
-- [rangenode struct ContextEventsStartActorEmitter](../Include/Render/rangenode.md#struct-contexteventsstartactoremitter): No docblock yet.
+- [rangenode struct EventCounterPlayerView](../Include/Render/rangenode.md#struct-eventcounterplayerview): Player fields used by the event counter.
+- [rangenode struct EventCounterActorView](../Include/Render/rangenode.md#struct-eventcounteractorview): Actor fields used by the event counter.
+- [rangenode struct Blast](../Include/Render/rangenode.md#struct-blast): Blast radius and damage.
+- [rangenode struct ParamsEventsStartActorEmitter](../Include/Render/rangenode.md#struct-paramseventsstartactoremitter): Parameters of the actor emitter start event.
+- [rangenode struct EventCounterParameters](../Include/Render/rangenode.md#struct-eventcounterparameters): Parameters of the event counter.
+- [rangenode struct Kind](../Include/Render/rangenode.md#struct-kind): Kind value and team.
+- [rangenode struct EventMaskActorView](../Include/Render/rangenode.md#struct-eventmaskactorview): Actor fields used by the event mask.
+- [rangenode struct Filter](../Include/Render/rangenode.md#struct-filter): Filter with a type and a mask.
+- [rangenode struct Inner](../Include/Render/rangenode.md#struct-inner): Inner object that holds a resource.
+- [rangenode struct ContextEventsStartActorEmitter](../Include/Render/rangenode.md#struct-contexteventsstartactoremitter): Context of the actor emitter start event.
 
 ## Include/Render/resident_texture_menu_views.h
 
 Page: [resident_texture_menu_views](../Include/Render/resident_texture_menu_views.md)
 
-- [resident_texture_menu_views struct ResidentSlot](../Include/Render/resident_texture_menu_views.md#struct-residentslot): No docblock yet.
-- [resident_texture_menu_views struct ResidentEntry](../Include/Render/resident_texture_menu_views.md#struct-residententry): No docblock yet.
-- [resident_texture_menu_views struct SelectionTextLoadApplyArtsendTextureOverride](../Include/Render/resident_texture_menu_views.md#struct-selectiontextloadapplyartsendtextureoverride): No docblock yet.
-- [resident_texture_menu_views struct FrontendInputSelector](../Include/Render/resident_texture_menu_views.md#struct-frontendinputselector): No docblock yet.
-- [resident_texture_menu_views struct ArtsendTextureMenuState](../Include/Render/resident_texture_menu_views.md#struct-artsendtexturemenustate): No docblock yet.
-- [resident_texture_menu_views struct ArtsendTextureSelection](../Include/Render/resident_texture_menu_views.md#struct-artsendtextureselection): No docblock yet.
+- [resident_texture_menu_views struct ResidentSlot](../Include/Render/resident_texture_menu_views.md#struct-residentslot): Slot of the resident texture menu.
+- [resident_texture_menu_views struct ResidentEntry](../Include/Render/resident_texture_menu_views.md#struct-residententry): Entry of the resident texture menu.
+- [resident_texture_menu_views struct SelectionTextLoadApplyArtsendTextureOverride](../Include/Render/resident_texture_menu_views.md#struct-selectiontextloadapplyartsendtextureoverride): Texture override of the selection text load.
+- [resident_texture_menu_views struct FrontendInputSelector](../Include/Render/resident_texture_menu_views.md#struct-frontendinputselector): Frontend action mapping selected by g_artsendActionMappingSelection.
+- [resident_texture_menu_views struct ArtsendTextureMenuState](../Include/Render/resident_texture_menu_views.md#struct-artsendtexturemenustate): The us-rev1 resident texture menu state (g_artsendTextureViewer, 0x21BC bytes): TextLoad_ResetArtsendTextureState clears it, Tengine_LoadSelectedTexture loads the selected entry and Tengine_UpdateArtsendTexturePreview steps the selection.
+- [resident_texture_menu_views struct ArtsendTextureSelection](../Include/Render/resident_texture_menu_views.md#struct-artsendtextureselection): Selection of the texture viewer.
 
 ## Include/Render/sequence_prompt_state_views.h
 
 Page: [sequence_prompt_state_views](../Include/Render/sequence_prompt_state_views.md)
 
-- [sequence_prompt_state_views struct SequencePromptRequestView](../Include/Render/sequence_prompt_state_views.md#struct-sequencepromptrequestview): No docblock yet.
-- [sequence_prompt_state_views struct Prompt](../Include/Render/sequence_prompt_state_views.md#struct-prompt): No docblock yet.
-- [sequence_prompt_state_views struct SequencePromptStateView](../Include/Render/sequence_prompt_state_views.md#struct-sequencepromptstateview): No docblock yet.
+- [sequence_prompt_state_views struct SequencePromptRequestView](../Include/Render/sequence_prompt_state_views.md#struct-sequencepromptrequestview): Field that suppresses the sequence prompt.
+- [sequence_prompt_state_views struct Prompt](../Include/Render/sequence_prompt_state_views.md#struct-prompt): Prompt with its opened flag.
+- [sequence_prompt_state_views struct SequencePromptStateView](../Include/Render/sequence_prompt_state_views.md#struct-sequencepromptstateview): Sequence fields that hold the prompt.
 
 ## Include/Render/shared_reactioninteraction.h
 
 Page: [shared_reactioninteraction](../Include/Render/shared_reactioninteraction.md)
 
-- [shared_reactioninteraction struct Shared_ReactionInteraction](../Include/Render/shared_reactioninteraction.md#struct-shared_reactioninteraction): No docblock yet.
+- [shared_reactioninteraction struct Shared_ReactionInteraction](../Include/Render/shared_reactioninteraction.md#struct-shared_reactioninteraction): One reaction to a hit.
 
 ## Include/Render/weapon_initializechargeandstartupcues_data.h
 
 Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md)
 
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerCounterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkercounterview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerTintBlendStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playertintblendstateview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerAlternateFireStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playeralternatefirestateview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerWeaponDelayStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapondelaystateview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerOwnerView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerownerview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerLoopingSoundHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerloopingsoundhandleview): No docblock yet.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerstateview): No docblock yet.
+- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerCounterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkercounterview): Player event counter of the force marker.
+- [weapon_initializechargeandstartupcues_data struct PlayerTintBlendStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playertintblendstateview): Player fields used by the tint blend.
+- [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
+- [weapon_initializechargeandstartupcues_data struct PlayerAlternateFireStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playeralternatefirestateview): Player fields of the alternate fire state.
+- [weapon_initializechargeandstartupcues_data struct PlayerWeaponDelayStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapondelaystateview): Player fields of the delayed damage.
+- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): Player field that selects the force marker model.
+- [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): Player field of the weapon transition.
+- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): Player view matrix of the force marker.
+- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerOwnerView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerownerview): Player field that holds the transform owner.
+- [weapon_initializechargeandstartupcues_data struct PlayerLoopingSoundHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerloopingsoundhandleview): Player field of the looping sound.
+- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerstateview): Player field of the force marker timer.
 
 ## Include/Resmgr/resmgr_string_memory.h
 
 Page: [resmgr_string_memory](../Include/Resmgr/resmgr_string_memory.md)
 
-- [resmgr_string_memory struct MessageSemaphore](../Include/Resmgr/resmgr_string_memory.md#struct-messagesemaphore): No docblock yet.
+- [resmgr_string_memory struct MessageSemaphore](../Include/Resmgr/resmgr_string_memory.md#struct-messagesemaphore): Single-message queue used by the acquire/release helpers.
 
 ## Include/Scene/scene_updateanddrawworld.h
 
 Page: [scene_updateanddrawworld](../Include/Scene/scene_updateanddrawworld.md)
 
-- [scene_updateanddrawworld struct FloorGrid](../Include/Scene/scene_updateanddrawworld.md#struct-floorgrid): No docblock yet.
-- [scene_updateanddrawworld struct FloorPolygonTable](../Include/Scene/scene_updateanddrawworld.md#struct-floorpolygontable): No docblock yet.
-- [scene_updateanddrawworld struct Entity](../Include/Scene/scene_updateanddrawworld.md#struct-entity): No docblock yet.
-- [scene_updateanddrawworld struct GlobalMode](../Include/Scene/scene_updateanddrawworld.md#struct-globalmode): No docblock yet.
-- [scene_updateanddrawworld struct GridAxisSection](../Include/Scene/scene_updateanddrawworld.md#struct-gridaxissection): No docblock yet.
-- [scene_updateanddrawworld struct WorldSectorExtentTable](../Include/Scene/scene_updateanddrawworld.md#struct-worldsectorextenttable): No docblock yet.
-- [scene_updateanddrawworld struct ScenePropSection](../Include/Scene/scene_updateanddrawworld.md#struct-scenepropsection): No docblock yet.
+- [scene_updateanddrawworld struct FloorGrid](../Include/Scene/scene_updateanddrawworld.md#struct-floorgrid): Grid of floor cells.
+- [scene_updateanddrawworld struct FloorPolygonTable](../Include/Scene/scene_updateanddrawworld.md#struct-floorpolygontable): Counted polygon records in model resource section 2.
+- [scene_updateanddrawworld struct Entity](../Include/Scene/scene_updateanddrawworld.md#struct-entity): A placed prop instance (0xE8 bytes), stored inline in a scene cell resource's section 0.
+- [scene_updateanddrawworld struct GlobalMode](../Include/Scene/scene_updateanddrawworld.md#struct-globalmode): Global mode byte.
+- [scene_updateanddrawworld struct GridAxisSection](../Include/Scene/scene_updateanddrawworld.md#struct-gridaxissection): Separate pack sections retain their actual element types; no payload overlay.
+- [scene_updateanddrawworld struct WorldSectorExtentTable](../Include/Scene/scene_updateanddrawworld.md#struct-worldsectorextenttable): Table of world sector extents.
+- [scene_updateanddrawworld struct ScenePropSection](../Include/Scene/scene_updateanddrawworld.md#struct-scenepropsection): Section of scene props.
 
 ## Include/Scene/sceneprimaryactors.h
 
 Page: [sceneprimaryactors](../Include/Scene/sceneprimaryactors.md)
 
-- [sceneprimaryactors struct Shared_ScenePrimaryActors](../Include/Scene/sceneprimaryactors.md#struct-shared_sceneprimaryactors): No docblock yet.
+- [sceneprimaryactors struct Shared_ScenePrimaryActors](../Include/Scene/sceneprimaryactors.md#struct-shared_sceneprimaryactors): Primary actors of the scene.
 
 ## Include/Scene/simple_instance_record.h
 
 Page: [simple_instance_record](../Include/Scene/simple_instance_record.md)
 
-- [simple_instance_record struct CROMSimpleInstance](../Include/Scene/simple_instance_record.md#struct-cromsimpleinstance): No docblock yet.
+- [simple_instance_record struct CROMSimpleInstance](../Include/Scene/simple_instance_record.md#struct-cromsimpleinstance): Simple instance of a level object.
 
 ## Include/Sched/sky_postscreenmessage.h
 
 Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 
-- [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): No docblock yet.
-- [sky_postscreenmessage struct SkyEffectSortValueView](../Include/Sched/sky_postscreenmessage.md#struct-skyeffectsortvalueview): No docblock yet.
-- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): No docblock yet.
-- [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): No docblock yet.
-- [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): No docblock yet.
-- [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): No docblock yet.
-- [sky_postscreenmessage struct AnimationInfo](../Include/Sched/sky_postscreenmessage.md#struct-animationinfo): No docblock yet.
+- [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): Rotor fields of a sky layer.
+- [sky_postscreenmessage struct SkyEffectSortValueView](../Include/Sched/sky_postscreenmessage.md#struct-skyeffectsortvalueview): Sort value of a sky effect.
+- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): Reusable object with its counters.
+- [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): Request to free a virtual region.
+- [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.
+- [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): Pager operation request.
+- [sky_postscreenmessage struct AnimationInfo](../Include/Sched/sky_postscreenmessage.md#struct-animationinfo): Frame count and frames of an animation.
 
 ## Include/Sound/player_movement_scalar_view.h
 
 Page: [player_movement_scalar_view](../Include/Sound/player_movement_scalar_view.md)
 
-- [player_movement_scalar_view struct PlayerMovementScalarView](../Include/Sound/player_movement_scalar_view.md#struct-playermovementscalarview): No docblock yet.
+- [player_movement_scalar_view struct PlayerMovementScalarView](../Include/Sound/player_movement_scalar_view.md#struct-playermovementscalarview): Player movement scalar.
 
 ## Include/System/contact_effect.h
 
 Page: [contact_effect](../Include/System/contact_effect.md)
 
-- [contact_effect struct ContactEffectEntry](../Include/System/contact_effect.md#struct-contacteffectentry): No docblock yet.
+- [contact_effect struct ContactEffectEntry](../Include/System/contact_effect.md#struct-contacteffectentry): One contact effect.
 
 ## Include/System/engine_data_source.h
 
 Page: [engine_data_source](../Include/System/engine_data_source.md)
 
-- [engine_data_source struct EngineSessionHandlers](../Include/System/engine_data_source.md#struct-enginesessionhandlers): No docblock yet.
-- [engine_data_source struct EngineVoiceScaleEntry](../Include/System/engine_data_source.md#struct-enginevoicescaleentry): No docblock yet.
-- [engine_data_source struct EngineSchedulerState](../Include/System/engine_data_source.md#struct-engineschedulerstate): No docblock yet.
-- [engine_data_source struct EngineRenderState](../Include/System/engine_data_source.md#struct-enginerenderstate): No docblock yet.
-- [engine_data_source struct EnginePreviewRenderState](../Include/System/engine_data_source.md#struct-enginepreviewrenderstate): No docblock yet.
-- [engine_data_source struct EngineGeometryState](../Include/System/engine_data_source.md#struct-enginegeometrystate): No docblock yet.
-- [engine_data_source struct EngineStdioCarriageReturn](../Include/System/engine_data_source.md#struct-enginestdiocarriagereturn): No docblock yet.
-- [engine_data_source struct EngineMenuModelDefinition](../Include/System/engine_data_source.md#struct-enginemenumodeldefinition): No docblock yet.
+- [engine_data_source struct EngineSessionHandlers](../Include/System/engine_data_source.md#struct-enginesessionhandlers): Handlers of an engine session.
+- [engine_data_source struct EngineVoiceScaleEntry](../Include/System/engine_data_source.md#struct-enginevoicescaleentry): Voice scale of one sound.
+- [engine_data_source struct EngineSchedulerState](../Include/System/engine_data_source.md#struct-engineschedulerstate): State of the engine scheduler.
+- [engine_data_source struct EngineRenderState](../Include/System/engine_data_source.md#struct-enginerenderstate): State of the engine render settings.
+- [engine_data_source struct EnginePreviewRenderState](../Include/System/engine_data_source.md#struct-enginepreviewrenderstate): State of the texture preview render.
+- [engine_data_source struct EngineGeometryState](../Include/System/engine_data_source.md#struct-enginegeometrystate): State of the geometry settings.
+- [engine_data_source struct EngineStdioCarriageReturn](../Include/System/engine_data_source.md#struct-enginestdiocarriagereturn): Carriage return text of the standard output.
+- [engine_data_source struct EngineMenuModelDefinition](../Include/System/engine_data_source.md#struct-enginemenumodeldefinition): PakModelDefinition consumed by Menu_DrawMenuModel.
 
 ## Include/System/polytrak2_decodescalarsamples_data.h
 
 Page: [polytrak2_decodescalarsamples_data](../Include/System/polytrak2_decodescalarsamples_data.md)
 
-- [polytrak2_decodescalarsamples_data struct LocalDecodeRange](../Include/System/polytrak2_decodescalarsamples_data.md#struct-localdecoderange): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct TrackBitarrayExpandCurveSamples](../Include/System/polytrak2_decodescalarsamples_data.md#struct-trackbitarrayexpandcurvesamples): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct DecodeArray](../Include/System/polytrak2_decodescalarsamples_data.md#struct-decodearray): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct BitFieldSource](../Include/System/polytrak2_decodescalarsamples_data.md#struct-bitfieldsource): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct MotionPackHeader](../Include/System/polytrak2_decodescalarsamples_data.md#struct-motionpackheader): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct PolytrakWordAndTripleRecord](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakwordandtriplerecord): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct RootActor](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootactor): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct RootClip](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootclip): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct AngleKeys](../Include/System/polytrak2_decodescalarsamples_data.md#struct-anglekeys): No docblock yet.
-- [polytrak2_decodescalarsamples_data struct PolytrakScalarSampleMetadata](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakscalarsamplemetadata): No docblock yet.
+- [polytrak2_decodescalarsamples_data struct LocalDecodeRange](../Include/System/polytrak2_decodescalarsamples_data.md#struct-localdecoderange): Bit address and quantization range of a decode.
+- [polytrak2_decodescalarsamples_data struct TrackBitarrayExpandCurveSamples](../Include/System/polytrak2_decodescalarsamples_data.md#struct-trackbitarrayexpandcurvesamples): Track fields used to expand curve samples.
+- [polytrak2_decodescalarsamples_data struct DecodeArray](../Include/System/polytrak2_decodescalarsamples_data.md#struct-decodearray): Array decode parameters.
+- [polytrak2_decodescalarsamples_data struct BitFieldSource](../Include/System/polytrak2_decodescalarsamples_data.md#struct-bitfieldsource): Source of a bit field.
+- [polytrak2_decodescalarsamples_data struct MotionPackHeader](../Include/System/polytrak2_decodescalarsamples_data.md#struct-motionpackheader): Header of a motion pack.
+- [polytrak2_decodescalarsamples_data struct PolytrakWordAndTripleRecord](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakwordandtriplerecord): A word followed by a triple.
+- [polytrak2_decodescalarsamples_data struct RootActor](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootactor): Root actor flags.
+- [polytrak2_decodescalarsamples_data struct RootClip](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootclip): Clip of a root animation.
+- [polytrak2_decodescalarsamples_data struct AngleKeys](../Include/System/polytrak2_decodescalarsamples_data.md#struct-anglekeys): Angle keys of an animation.
+- [polytrak2_decodescalarsamples_data struct PolytrakScalarSampleMetadata](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakscalarsamplemetadata): Metadata of the scalar samples of an animation.
 
 ## Include/System/timed_effect_and_item_menu_views.h
 
 Page: [timed_effect_and_item_menu_views](../Include/System/timed_effect_and_item_menu_views.md)
 
-- [timed_effect_and_item_menu_views struct EffectColorContribution](../Include/System/timed_effect_and_item_menu_views.md#struct-effectcolorcontribution): No docblock yet.
-- [timed_effect_and_item_menu_views struct GameSprite](../Include/System/timed_effect_and_item_menu_views.md#struct-gamesprite): No docblock yet.
+- [timed_effect_and_item_menu_views struct EffectColorContribution](../Include/System/timed_effect_and_item_menu_views.md#struct-effectcolorcontribution): Color contribution of a timed effect.
+- [timed_effect_and_item_menu_views struct GameSprite](../Include/System/timed_effect_and_item_menu_views.md#struct-gamesprite): Sprite of an image.
 
 ## Include/Texture/archive_image_records.h
 
 Page: [archive_image_records](../Include/Texture/archive_image_records.md)
 
-- [archive_image_records struct ArchiveTextureDataEntryView](../Include/Texture/archive_image_records.md#struct-archivetexturedataentryview): No docblock yet.
-- [archive_image_records struct ImageHeader](../Include/Texture/archive_image_records.md#struct-imageheader): No docblock yet.
+- [archive_image_records struct ArchiveTextureDataEntryView](../Include/Texture/archive_image_records.md#struct-archivetexturedataentryview): Entry of the archive texture data.
+- [archive_image_records struct ImageHeader](../Include/Texture/archive_image_records.md#struct-imageheader): Header of an image.
 
 ## Include/Texture/cache_recycleloadrequest.h
 
 Page: [cache_recycleloadrequest](../Include/Texture/cache_recycleloadrequest.md)
 
-- [cache_recycleloadrequest struct EntryList](../Include/Texture/cache_recycleloadrequest.md#struct-entrylist): No docblock yet.
-- [cache_recycleloadrequest struct ResourceLoadWorker](../Include/Texture/cache_recycleloadrequest.md#struct-resourceloadworker): No docblock yet.
-- [cache_recycleloadrequest struct ResourceRequest](../Include/Texture/cache_recycleloadrequest.md#struct-resourcerequest): No docblock yet.
+- [cache_recycleloadrequest struct EntryList](../Include/Texture/cache_recycleloadrequest.md#struct-entrylist): List of cache eviction entries.
+- [cache_recycleloadrequest struct ResourceLoadWorker](../Include/Texture/cache_recycleloadrequest.md#struct-resourceloadworker): Resource-loader thread, its request queue, message slots and stack.
+- [cache_recycleloadrequest struct ResourceRequest](../Include/Texture/cache_recycleloadrequest.md#struct-resourcerequest): Request to the resource loader.
 
 ## Include/Texture/cartridge_dma_and_audio_timing_views.h
 
 Page: [cartridge_dma_and_audio_timing_views](../Include/Texture/cartridge_dma_and_audio_timing_views.md)
 
-- [cartridge_dma_and_audio_timing_views struct AudioInitializeTiming](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-audioinitializetiming): No docblock yet.
-- [cartridge_dma_and_audio_timing_views struct Chunk](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-chunk): No docblock yet.
-- [cartridge_dma_and_audio_timing_views struct CartridgeReadRequest](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-cartridgereadrequest): No docblock yet.
-- [cartridge_dma_and_audio_timing_views struct SoundVoiceGroupRecord](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-soundvoicegrouprecord): No docblock yet.
-- [cartridge_dma_and_audio_timing_views struct AudioDmaState](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-audiodmastate): No docblock yet.
-- [cartridge_dma_and_audio_timing_views struct CacheCountdownEntry](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-cachecountdownentry): No docblock yet.
+- [cartridge_dma_and_audio_timing_views struct AudioInitializeTiming](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-audioinitializetiming): Timing of the audio initialization.
+- [cartridge_dma_and_audio_timing_views struct Chunk](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-chunk): One cartridge read chunk.
+- [cartridge_dma_and_audio_timing_views struct CartridgeReadRequest](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-cartridgereadrequest): Queued cartridge read.
+- [cartridge_dma_and_audio_timing_views struct SoundVoiceGroupRecord](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-soundvoicegrouprecord): Voice group of a sound.
+- [cartridge_dma_and_audio_timing_views struct AudioDmaState](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-audiodmastate): The audio DMA state (libultra dmaNew pattern): the in-use and free cartridge read windows.
+- [cartridge_dma_and_audio_timing_views struct CacheCountdownEntry](../Include/Texture/cartridge_dma_and_audio_timing_views.md#struct-cachecountdownentry): Cache entry with a countdown.
 
 ## Include/Texture/textload_loadtextureframe.h
 
 Page: [textload_loadtextureframe](../Include/Texture/textload_loadtextureframe.md)
 
-- [textload_loadtextureframe struct TextureVariationResource](../Include/Texture/textload_loadtextureframe.md#struct-texturevariationresource): No docblock yet.
+- [textload_loadtextureframe struct TextureVariationResource](../Include/Texture/textload_loadtextureframe.md#struct-texturevariationresource): Resource handle passed to the texture variation completion callback.
 
 ## Include/Track/track_drawtrackoverlay.h
 
 Page: [track_drawtrackoverlay](../Include/Track/track_drawtrackoverlay.md)
 
-- [track_drawtrackoverlay struct TrackRequestIds](../Include/Track/track_drawtrackoverlay.md#struct-trackrequestids): No docblock yet.
+- [track_drawtrackoverlay struct TrackRequestIds](../Include/Track/track_drawtrackoverlay.md#struct-trackrequestids): Track and variant ids of a request.
 
 ## Include/Ui/Quag/N64_Eng.h
 
@@ -4309,128 +4309,128 @@ Page: [x_math](../Source/Ui/XFiles/x_math.md)
 
 Page: [weapon_state_tables](../Include/WeaponStateTables/weapon_state_tables.md)
 
-- [weapon_state_tables struct WeaponStateScriptTable](../Include/WeaponStateTables/weapon_state_tables.md#struct-weaponstatescripttable): No docblock yet.
+- [weapon_state_tables struct WeaponStateScriptTable](../Include/WeaponStateTables/weapon_state_tables.md#struct-weaponstatescripttable): Each weapon tries its own entries before walking the next table.
 
 ## Include/Weapons/aim_types.h
 
 Page: [aim_types](../Include/Weapons/aim_types.md)
 
-- [aim_types struct AimOutput](../Include/Weapons/aim_types.md#struct-aimoutput): No docblock yet.
-- [aim_types struct AimActor](../Include/Weapons/aim_types.md#struct-aimactor): No docblock yet.
-- [aim_types struct AimController](../Include/Weapons/aim_types.md#struct-aimcontroller): No docblock yet.
-- [aim_types struct AimView](../Include/Weapons/aim_types.md#struct-aimview): No docblock yet.
-- [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): No docblock yet.
-- [aim_types struct AimHit](../Include/Weapons/aim_types.md#struct-aimhit): No docblock yet.
-- [aim_types struct AimPlayer](../Include/Weapons/aim_types.md#struct-aimplayer): No docblock yet.
+- [aim_types struct AimOutput](../Include/Weapons/aim_types.md#struct-aimoutput): Result of an aim computation.
+- [aim_types struct AimActor](../Include/Weapons/aim_types.md#struct-aimactor): Actor fields used for aiming.
+- [aim_types struct AimController](../Include/Weapons/aim_types.md#struct-aimcontroller): Controller field used for aiming.
+- [aim_types struct AimView](../Include/Weapons/aim_types.md#struct-aimview): View fields used for aiming.
+- [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): Weapon fields used for aiming.
+- [aim_types struct AimHit](../Include/Weapons/aim_types.md#struct-aimhit): Hit used for aiming.
+- [aim_types struct AimPlayer](../Include/Weapons/aim_types.md#struct-aimplayer): Player fields used for aiming.
 
 ## Include/Weapons/player_inventory.h
 
 Page: [player_inventory](../Include/Weapons/player_inventory.md)
 
-- [player_inventory struct WeaponStatus](../Include/Weapons/player_inventory.md#struct-weaponstatus): No docblock yet.
-- [player_inventory struct WeaponPlayer](../Include/Weapons/player_inventory.md#struct-weaponplayer): No docblock yet.
+- [player_inventory struct WeaponStatus](../Include/Weapons/player_inventory.md#struct-weaponstatus): Weapon status of a player.
+- [player_inventory struct WeaponPlayer](../Include/Weapons/player_inventory.md#struct-weaponplayer): Player fields of the weapon inventory.
 
 ## Include/Weapons/weapon_charge_latch.h
 
 Page: [weapon_charge_latch](../Include/Weapons/weapon_charge_latch.md)
 
-- [weapon_charge_latch struct WeaponChargeAccumulatorView](../Include/Weapons/weapon_charge_latch.md#struct-weaponchargeaccumulatorview): No docblock yet.
-- [weapon_charge_latch struct WeaponFireLatchView](../Include/Weapons/weapon_charge_latch.md#struct-weaponfirelatchview): No docblock yet.
+- [weapon_charge_latch struct WeaponChargeAccumulatorView](../Include/Weapons/weapon_charge_latch.md#struct-weaponchargeaccumulatorview): Measured 4-byte access at 0x124; storage view, complete object unknown.
+- [weapon_charge_latch struct WeaponFireLatchView](../Include/Weapons/weapon_charge_latch.md#struct-weaponfirelatchview): Measured 1-byte access at 0xCB; storage view, complete object unknown.
 
 ## Include/Weapons/weapon_mode_origin.h
 
 Page: [weapon_mode_origin](../Include/Weapons/weapon_mode_origin.md)
 
-- [weapon_mode_origin struct WeaponModeByteView](../Include/Weapons/weapon_mode_origin.md#struct-weaponmodebyteview): No docblock yet.
-- [weapon_mode_origin struct WeaponOriginScalarView](../Include/Weapons/weapon_mode_origin.md#struct-weaponoriginscalarview): No docblock yet.
+- [weapon_mode_origin struct WeaponModeByteView](../Include/Weapons/weapon_mode_origin.md#struct-weaponmodebyteview): Measured 1-byte access at 0x34; storage view, complete object unknown.
+- [weapon_mode_origin struct WeaponOriginScalarView](../Include/Weapons/weapon_mode_origin.md#struct-weaponoriginscalarview): Measured 4-byte access at 0x128; storage view, complete object unknown.
 
 ## Include/Weapons/weapon_switch_actions.h
 
 Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
 
-- [weapon_switch_actions struct WeaponSwitchActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponswitchactionview): No docblock yet.
-- [weapon_switch_actions struct SourceWeaponApplyScaledSideYaw](../Include/Weapons/weapon_switch_actions.md#struct-sourceweaponapplyscaledsideyaw): No docblock yet.
-- [weapon_switch_actions struct Event](../Include/Weapons/weapon_switch_actions.md#struct-event): No docblock yet.
-- [weapon_switch_actions struct WeaponPlayerPermissionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponplayerpermissionview): No docblock yet.
-- [weapon_switch_actions struct WeaponNormalFireActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponnormalfireactionview): No docblock yet.
+- [weapon_switch_actions struct WeaponSwitchActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponswitchactionview): Player fields used by the weapon switch actions.
+- [weapon_switch_actions struct SourceWeaponApplyScaledSideYaw](../Include/Weapons/weapon_switch_actions.md#struct-sourceweaponapplyscaledsideyaw): Source field of the side yaw.
+- [weapon_switch_actions struct Event](../Include/Weapons/weapon_switch_actions.md#struct-event): Side yaw event.
+- [weapon_switch_actions struct WeaponPlayerPermissionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponplayerpermissionview): Player fields used to check weapon permission.
+- [weapon_switch_actions struct WeaponNormalFireActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponnormalfireactionview): Player fields of the normal fire action.
 
 ## Include/World/actor_motion_event.h
 
 Page: [actor_motion_event](../Include/World/actor_motion_event.md)
 
-- [actor_motion_event struct ActorMotionEvent](../Include/World/actor_motion_event.md#struct-actormotionevent): No docblock yet.
+- [actor_motion_event struct ActorMotionEvent](../Include/World/actor_motion_event.md#struct-actormotionevent): Event of an actor motion.
 
 ## Include/World/collision_records.h
 
 Page: [collision_records](../Include/World/collision_records.md)
 
-- [collision_records struct Block70](../Include/World/collision_records.md#struct-block70): No docblock yet.
-- [collision_records struct CollisionSegmentLimit](../Include/World/collision_records.md#struct-collisionsegmentlimit): No docblock yet.
+- [collision_records struct Block70](../Include/World/collision_records.md#struct-block70): A 112 byte block of words.
+- [collision_records struct CollisionSegmentLimit](../Include/World/collision_records.md#struct-collisionsegmentlimit): Limit value of a collision segment.
 
 ## Include/data_overlay_layouts.h
 
 Page: [data_overlay_layouts](../Include/data_overlay_layouts.md)
 
-- [data_overlay_layouts struct OverlayScissorRect](../Include/data_overlay_layouts.md#struct-overlayscissorrect): No docblock yet.
-- [data_overlay_layouts struct OverlayTrialWidgetGroup](../Include/data_overlay_layouts.md#struct-overlaytrialwidgetgroup): No docblock yet.
-- [data_overlay_layouts struct OverlayTrialStage](../Include/data_overlay_layouts.md#struct-overlaytrialstage): No docblock yet.
+- [data_overlay_layouts struct OverlayScissorRect](../Include/data_overlay_layouts.md#struct-overlayscissorrect): Scissor rectangle of an overlay screen.
+- [data_overlay_layouts struct OverlayTrialWidgetGroup](../Include/data_overlay_layouts.md#struct-overlaytrialwidgetgroup): Resources of one trial widget group.
+- [data_overlay_layouts struct OverlayTrialStage](../Include/data_overlay_layouts.md#struct-overlaytrialstage): One stage of a trial and its neighbors.
 
 ## Include/data_overlay_sn_records.h
 
 Page: [data_overlay_sn_records](../Include/data_overlay_sn_records.md)
 
-- [data_overlay_sn_records struct SnLe16](../Include/data_overlay_sn_records.md#struct-snle16): No docblock yet.
-- [data_overlay_sn_records struct SnLe32](../Include/data_overlay_sn_records.md#struct-snle32): No docblock yet.
+- [data_overlay_sn_records struct SnLe16](../Include/data_overlay_sn_records.md#struct-snle16): SN Systems files store integer fields in little endian order. Keeping the encoded fields byte-aligned also preserves the variable-length record ABI.
+- [data_overlay_sn_records struct SnLe32](../Include/data_overlay_sn_records.md#struct-snle32): A 32 bit value stored as four little endian bytes.
 
 ## Include/frontend_symbols.h
 
 Page: [frontend_symbols](../Include/frontend_symbols.md)
 
-- [frontend_symbols struct CollisionInfoSlot](../Include/frontend_symbols.md#struct-collisioninfoslot): No docblock yet.
+- [frontend_symbols struct CollisionInfoSlot](../Include/frontend_symbols.md#struct-collisioninfoslot): One 32-byte collision slot: the 28-byte collision response followed by 4 bytes the setup table never reads.
 
 ## Include/fx.h
 
 Page: [fx](../Source/fx.md)
 
-- [fx struct DrawMatrixScratch](../Source/fx.md#struct-drawmatrixscratch): No docblock yet.
-- [fx struct GameImage](../Source/fx.md#struct-gameimage): No docblock yet.
+- [fx struct DrawMatrixScratch](../Source/fx.md#struct-drawmatrixscratch): Scratch space with a seven float matrix.
+- [fx struct GameImage](../Source/fx.md#struct-gameimage): Game image with its header and data.
 
 ## Include/menu.h
 
 Page: [Source/menu](../Source/menu.md)
 
-- [Source/menu struct MenuDrawEventArgs](../Source/menu.md#struct-menudraweventargs): No docblock yet.
-- [Source/menu struct NumericWidgetChildView](../Source/menu.md#struct-numericwidgetchildview): No docblock yet.
+- [Source/menu struct MenuDrawEventArgs](../Source/menu.md#struct-menudraweventargs): Arguments of a menu draw event.
+- [Source/menu struct NumericWidgetChildView](../Source/menu.md#struct-numericwidgetchildview): Child fields of a numeric widget.
 
 ## Include/menu_layouts.h
 
 Page: [menu_layouts](../Include/menu_layouts.md)
 
-- [menu_layouts struct PakOperationLabelItem](../Include/menu_layouts.md#struct-pakoperationlabelitem): No docblock yet.
+- [menu_layouts struct PakOperationLabelItem](../Include/menu_layouts.md#struct-pakoperationlabelitem): Menu item that shows the label of a pak operation.
 
 ## Include/onscrn.h
 
 Page: [onscrn](../Source/onscrn.md)
 
-- [onscrn struct LoadedImageTable](../Source/onscrn.md#struct-loadedimagetable): No docblock yet.
-- [onscrn struct TextureTileBlock](../Source/onscrn.md#struct-texturetileblock): No docblock yet.
-- [onscrn struct TextureTileGrid](../Source/onscrn.md#struct-texturetilegrid): No docblock yet.
-- [onscrn struct ResourceView](../Source/onscrn.md#struct-resourceview): No docblock yet.
+- [onscrn struct LoadedImageTable](../Source/onscrn.md#struct-loadedimagetable): Loaded image resource: an eight-byte header followed by count eight-byte entries. Header bytes +2..+7 still require resource-format provenance.
+- [onscrn struct TextureTileBlock](../Source/onscrn.md#struct-texturetileblock): One tile block of a texture.
+- [onscrn struct TextureTileGrid](../Source/onscrn.md#struct-texturetilegrid): Grid of texture tile blocks.
+- [onscrn struct ResourceView](../Source/onscrn.md#struct-resourceview): Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
 
 ## Include/options.h
 
 Page: [options](../Source/options.md)
 
-- [options struct MatchOptionsScreen](../Source/options.md#struct-matchoptionsscreen): No docblock yet.
+- [options struct MatchOptionsScreen](../Source/options.md#struct-matchoptionsscreen): Match options screen state.
 
 ## Include/pickup_layouts.h
 
 Page: [pickup_layouts](../Include/pickup_layouts.md)
 
-- [pickup_layouts struct SpecialPickupRecipientView](../Include/pickup_layouts.md#struct-specialpickuprecipientview): No docblock yet.
-- [pickup_layouts struct SpecialPickupDefinition](../Include/pickup_layouts.md#struct-specialpickupdefinition): No docblock yet.
-- [pickup_layouts struct SpecialPickupActorDefinitionView](../Include/pickup_layouts.md#struct-specialpickupactordefinitionview): No docblock yet.
-- [pickup_layouts struct SpecialPickupPlayerOptions](../Include/pickup_layouts.md#struct-specialpickupplayeroptions): No docblock yet.
+- [pickup_layouts struct SpecialPickupRecipientView](../Include/pickup_layouts.md#struct-specialpickuprecipientview): Player fields a special pickup reads and changes.
+- [pickup_layouts struct SpecialPickupDefinition](../Include/pickup_layouts.md#struct-specialpickupdefinition): One row of the special pickup table.
+- [pickup_layouts struct SpecialPickupActorDefinitionView](../Include/pickup_layouts.md#struct-specialpickupactordefinitionview): Actor definition field used by special pickups.
+- [pickup_layouts struct SpecialPickupPlayerOptions](../Include/pickup_layouts.md#struct-specialpickupplayeroptions): Player option bytes used by special pickups.
 
 ## Include/stdarg.h
 
@@ -4443,7 +4443,7 @@ Page: [stdarg](../Include/stdarg.md)
 
 Page: [types](../Include/types.md)
 
-- [types struct IntrusiveList](../Include/types.md#struct-intrusivelist): No docblock yet.
-- [types struct Block40](../Include/types.md#struct-block40): No docblock yet.
-- [types struct __OSContRamReadFormat](../Include/types.md#struct-__oscontramreadformat): No docblock yet.
-- [types struct PackedFloatRange](../Include/types.md#struct-packedfloatrange): No docblock yet.
+- [types struct IntrusiveList](../Include/types.md#struct-intrusivelist): A doubly linked list threaded through its nodes: head and tail are the end nodes, prevOffset and nextOffset are the byte offsets of the previous and next links inside each node, and count is the number of nodes.
+- [types struct Block40](../Include/types.md#struct-block40): A 40 byte block of raw bytes.
+- [types struct __OSContRamReadFormat](../Include/types.md#struct-__oscontramreadformat): Controller pak read request and reply frame.
+- [types struct PackedFloatRange](../Include/types.md#struct-packedfloatrange): A float range packed as two high halves, passed by value: base bits, then range bits.

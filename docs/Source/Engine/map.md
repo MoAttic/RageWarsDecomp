@@ -14,7 +14,11 @@ Source: `Include/Engine/map.h`, `Source/Engine/map.c`
 struct MapBlockAllocatorView
 ```
 
-No docblock yet.
+View of a block allocator for matrices.
+
+Behavior:
+
+- Holds the entry array, the number of blocks per frame, the remaining blocks and the address of the next block.
 
 ## Functions
 

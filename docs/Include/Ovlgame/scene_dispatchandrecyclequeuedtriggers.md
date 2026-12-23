@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.h`
 struct Level
 ```
 
-No docblock yet.
+Level fields used to dispatch triggers.
+
+Behavior:
+
+- Trigger dispatch reads the two item counts and item tables through this layout.
 
 ### struct SceneFrameItemBank
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SceneFrameItemBank
 ```
 
-No docblock yet.
+Bank of frame items.
+
+Behavior:
+
+- Scene loading reads the count and the item references of the bank through this layout.
 
 ### struct Ent
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Ent
 ```
 
-No docblock yet.
+Definition entry with scaled values.
+
+Behavior:
+
+- Scene loading scales the value fields of kind 1 and kind 11 entries through this layout.
 
 ### struct ParticleEffectRelocationFrame
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ParticleEffectRelocationFrame
 ```
 
-No docblock yet.
+Frame of the particle effect relocation.
+
+Behavior:
+
+- Scene loading walks the slots of the frame through this layout.
 
 ### struct PieceGroup
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct PieceGroup
 ```
 
-No docblock yet.
+Group of particle effect pieces.
+
+Behavior:
+
+- Scene loading walks the pieces of the group through this layout.
 
 ### struct SceneTriggerQueueOwner
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct SceneTriggerQueueOwner
 ```
 
-No docblock yet.
+Owner of the queued triggers.
+
+Behavior:
+
+- Trigger code reads the model bank, the frame resources and the active and spare queues through this layout.
 
 ## Functions
 
@@ -65,6 +89,10 @@ void Scene_DispatchAndRecycleQueuedTriggers(struct SceneTriggerQueueOwner *owner
 ```
 
 Release every active entry of owner and move it onto the spare list.
+
+Behavior:
+
+- Every queued trigger of the owner is run, and its entries go back to the spare list for reuse.
 
 ---
 

@@ -14,7 +14,11 @@ Source: `Include/Engine/Unicol/Polycol/polycol_tracegeometry.h`
 struct WorldCollisionElementTable
 ```
 
-No docblock yet.
+Table of the world's collision elements.
+
+Behavior:
+
+- Skips a 0x5AC byte header and holds the count and the entries.
 
 ## Functions
 

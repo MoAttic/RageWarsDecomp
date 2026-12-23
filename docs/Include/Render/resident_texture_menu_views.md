@@ -14,7 +14,11 @@ Source: `Include/Render/resident_texture_menu_views.h`
 struct ResidentSlot
 ```
 
-No docblock yet.
+Slot of the resident texture menu.
+
+Behavior:
+
+- The texture menu reads the override switch and the selected resource word through this layout.
 
 ### struct ResidentEntry
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ResidentEntry
 ```
 
-No docblock yet.
+Entry of the resident texture menu.
+
+Behavior:
+
+- The texture menu reads the resource and the palette of an entry through this layout.
 
 ### struct SelectionTextLoadApplyArtsendTextureOverride
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SelectionTextLoadApplyArtsendTextureOverride
 ```
 
-No docblock yet.
+Texture override of the selection text load.
+
+Behavior:
+
+- The text load reads the value and the alternative of the override through this layout.
 
 ### struct FrontendInputSelector
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct FrontendInputSelector
 ```
 
-No docblock yet.
+Frontend action mapping selected by g_artsendActionMappingSelection.
+
+Behavior:
+
+- The frontend maps its buttons by the mode and the two buttons of the selector.
 
 ### struct ArtsendTextureMenuState
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ArtsendTextureMenuState
 ```
 
-No docblock yet.
+The us-rev1 resident texture menu state (g_artsendTextureViewer, 0x21BC bytes): TextLoad_ResetArtsendTextureState clears it, Tengine_LoadSelectedTexture loads the selected entry and Tengine_UpdateArtsendTexturePreview steps the selection.
+
+Behavior:
+
+- The texture viewer keeps its selection, loaded entry, overrides and tables in this record.
 
 ### struct ArtsendTextureSelection
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct ArtsendTextureSelection
 ```
 
-No docblock yet.
+Selection of the texture viewer.
+
+Behavior:
+
+- The texture viewer reads the selected index and value and whether the selection changed.
 
 ## Functions
 

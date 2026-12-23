@@ -20,6 +20,10 @@ void Setup_LoadNameEditBuffer(NameSpinnerMenu *menu);
 
 Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
 
+Behavior:
+
+- The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
+
 Parameters:
 
 - `menu`: Name spinner menu whose model parts and entry state are updated.
@@ -32,6 +36,10 @@ void Setup_SetupNameSpinner(NameSpinnerMenu *menu);
 
 Highlights the player's model part for the menu, resets the spinner timer and loads the player's name into the name entry, dropping trailing blanks and the default name.
 
+Behavior:
+
+- The name editor shows the player's current name, without trailing blanks or the default name, with the player's model part highlighted.
+
 Parameters:
 
 - `menu`: Name spinner menu whose model parts and entry state are updated.
@@ -43,6 +51,10 @@ s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu);
 ```
 
 Advances the name cursor blink timer and moves the cursor left or right while the menu is active.
+
+Behavior:
+
+- The cursor blinks and a left or right press moves it within the entered name.
 
 Parameters:
 
@@ -59,6 +71,10 @@ s32 Setup_AppendNameCharacter(TextEntryBufferView *textEntry, MenuRules *menuRul
 
 Appends the selected character to the player's eight character name entry.
 
+Behavior:
+
+- The chosen character joins the name until it holds eight, and the cursor stops blinking.
+
 Parameters:
 
 - `textEntry`: Text entry buffer holding the selected character.
@@ -73,6 +89,10 @@ s32 Setup_CompareByteSequence(u8 *a, u8 *b, s32 count);
 ```
 
 Compares two byte strings and reports whether the last pair compared is equal, stopping at a difference, a terminator or a nonzero count.
+
+Behavior:
+
+- The caller learns whether the last compared bytes of two strings match.
 
 Parameters:
 
@@ -90,6 +110,10 @@ void Setup_DrawNameCursor(void *menu, MenuLocalizedTextItemView *item, void *thi
 
 Draws the blinking name cursor bar under the selected character, then draws the item text.
 
+Behavior:
+
+- A bar blinks under the selected character of the name, followed by the item text.
+
 Parameters:
 
 - `menu`: Menu that owns the item.
@@ -104,6 +128,10 @@ s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry);
 ```
 
 Deletes the last character of the player's name entry and resets its cursor timer.
+
+Behavior:
+
+- The last character of the player's name is removed, and the cursor stops blinking.
 
 Parameters:
 
@@ -120,6 +148,10 @@ s32 Setup_CommitPlayerName(s32 first, NameEditMenuContext *second, s32 third);
 
 Copies the saved name into the player's settings with blanks for empty characters, restores the default name when empty, and creates the menu.
 
+Behavior:
+
+- The edited name becomes the player's name with blanks for empty places, or the default name when it is empty.
+
 Parameters:
 
 - `first`: First argument passed to Menu_TryCreateMenu.
@@ -135,6 +167,10 @@ s32 Setup_HasActiveGameCounters(void);
 ```
 
 Reports whether the game counters show a match in progress.
+
+Behavior:
+
+- A caller learns whether a match is in progress.
 
 Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
 

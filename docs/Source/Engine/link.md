@@ -14,7 +14,11 @@ Source: `Include/Engine/link.h`, `Source/Engine/link.c`
 struct VertexColorMeshView
 ```
 
-No docblock yet.
+View of a mesh with vertex colors.
+
+Behavior:
+
+- Exposes the record count at offset 4 and the records after it.
 
 ### struct LinkTriggerRecord
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct LinkTriggerRecord
 ```
 
-No docblock yet.
+Trigger record as the sound triggers read it.
+
+Behavior:
+
+- Skips a six byte header and holds the sound id, or the track or music resource id in the same field.
 
 ## Functions
 

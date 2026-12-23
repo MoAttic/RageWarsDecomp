@@ -14,7 +14,11 @@ Source: `Include/Data/rest_source_records.h`
 struct WeaponStateRecordsUs
 ```
 
-No docblock yet.
+Weapon state data section of the US build.
+
+Behavior:
+
+- The weapon state tables are read from this block of data words, text words and trailing words.
 
 ### struct ActorStateEndUsRev1
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ActorStateEndUsRev1
 ```
 
-No docblock yet.
+End state word of the actor state table in US revision 1.
+
+Behavior:
+
+- The actor state table ends with this one state word.
 
 ### struct RestBytes4
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct RestBytes4
 ```
 
-No docblock yet.
+Four raw bytes.
+
+Behavior:
+
+- Data sections that hold four bytes with no further structure use this record.
 
 ### struct ByteBlock12
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ByteBlock12
 ```
 
-No docblock yet.
+Twelve raw bytes.
+
+Behavior:
+
+- Data sections that hold twelve bytes with no further structure use this record.
 
 ### struct RestBytes8
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct RestBytes8
 ```
 
-No docblock yet.
+Eight raw bytes.
+
+Behavior:
+
+- Data sections that hold eight bytes with no further structure use this record.
 
 ### struct CharacterUnlocksPreviewConstantWordsRecord
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct CharacterUnlocksPreviewConstantWordsRecord
 ```
 
-No docblock yet.
+Light offsets of the character unlock preview.
+
+Behavior:
+
+- The character unlock preview reads its four light offsets from this record.
 
 ### struct CharacterPreviewSlotRecord
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct CharacterPreviewSlotRecord
 ```
 
-No docblock yet.
+One character preview slot.
+
+Behavior:
+
+- The character preview reads the slot's name, resource, character, animation, scale distances, positions and light offsets from this record.
 
 ### struct ScenarioSetupMenuEventHandlerWords
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct ScenarioSetupMenuEventHandlerWords
 ```
 
-No docblock yet.
+Event handler rows of the scenario setup menu.
+
+Behavior:
+
+- The scenario setup menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record
 ```
 
-No docblock yet.
+Event handler rows of the slot selection menu in US revision 1.
+
+Behavior:
+
+- The slot selection menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestJoinOptionsEventHandlerRecordsRecord
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct RestJoinOptionsEventHandlerRecordsRecord
 ```
 
-No docblock yet.
+Event handler rows of the join options menu.
+
+Behavior:
+
+- The join options menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestJoinOptionsEventHandlerRecordsRecordVariant2
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct RestJoinOptionsEventHandlerRecordsRecordVariant2
 ```
 
-No docblock yet.
+Second layout of the join options event handler rows.
+
+Behavior:
+
+- The join options menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestJoinOptionsEventHandlerRecordsRecordVariant3
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct RestJoinOptionsEventHandlerRecordsRecordVariant3
 ```
 
-No docblock yet.
+Third layout of the join options event handler rows.
+
+Behavior:
+
+- The join options menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestJoinOptionsEventHandlerRecordsRecordVariant4
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct RestJoinOptionsEventHandlerRecordsRecordVariant4
 ```
 
-No docblock yet.
+Fourth layout of the join options event handler rows.
+
+Behavior:
+
+- The join options menu looks up the callback of an event and widget type in these rows.
 
 ### struct RestJoinOptionsEventHandlerRecordsRecordVariant5
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct RestJoinOptionsEventHandlerRecordsRecordVariant5
 ```
 
-No docblock yet.
+Fifth layout of the join options event handler rows.
+
+Behavior:
+
+- The join options menu looks up the callback of an event and widget type in these rows.
 
 ### struct ListButtonEventHandlerRecords
 
@@ -126,7 +182,11 @@ No docblock yet.
 struct ListButtonEventHandlerRecords
 ```
 
-No docblock yet.
+Event handler rows of the list button widget.
+
+Behavior:
+
+- List buttons look up the callback of an event and widget type in these rows.
 
 ### struct PakActionMenuUpdateEventRecord
 
@@ -134,7 +194,11 @@ No docblock yet.
 struct PakActionMenuUpdateEventRecord
 ```
 
-No docblock yet.
+Update event row of the pak action menu.
+
+Behavior:
+
+- The pak action menu calls the callback of this row on its update event.
 
 ### struct RestButtonEventHandlerRecordsUsRev1Record
 
@@ -142,7 +206,11 @@ No docblock yet.
 struct RestButtonEventHandlerRecordsUsRev1Record
 ```
 
-No docblock yet.
+Event handler rows of the button widget in US revision 1.
+
+Behavior:
+
+- Buttons look up the callback of an event and widget type in these rows.
 
 ### struct RestPakDialogEventHandlerRecordsUsRecord
 
@@ -150,7 +218,11 @@ No docblock yet.
 struct RestPakDialogEventHandlerRecordsUsRecord
 ```
 
-No docblock yet.
+Event handler rows of the pak dialog in the US build.
+
+Behavior:
+
+- The pak dialog looks up the callback of an event and widget type in these rows.
 
 ### struct RestAchieveCreateResultsScreenDataRecord
 
@@ -158,7 +230,11 @@ No docblock yet.
 struct RestAchieveCreateResultsScreenDataRecord
 ```
 
-No docblock yet.
+Event handler rows of the results screen.
+
+Behavior:
+
+- The results screen looks up the callback of an event and widget type in these rows.
 
 ### struct RestAchieveCreateResultsScreenDataRecordVariant2
 
@@ -166,7 +242,11 @@ No docblock yet.
 struct RestAchieveCreateResultsScreenDataRecordVariant2
 ```
 
-No docblock yet.
+Second layout of the results screen event handler rows.
+
+Behavior:
+
+- The results screen looks up the callback of an event and widget type in these rows.
 
 ### struct RestAchieveCreateResultsScreenDataRecordVariant3
 
@@ -174,7 +254,11 @@ No docblock yet.
 struct RestAchieveCreateResultsScreenDataRecordVariant3
 ```
 
-No docblock yet.
+Third layout of the results screen event handler rows.
+
+Behavior:
+
+- The results screen looks up the callback of an event and widget type in these rows.
 
 ### struct RestAchieveCreateresultsscreenPointerTable1Record
 
@@ -182,7 +266,11 @@ No docblock yet.
 struct RestAchieveCreateresultsscreenPointerTable1Record
 ```
 
-No docblock yet.
+Pointer table rows of the results screen, first table.
+
+Behavior:
+
+- The results screen reads the first two event rows from this table.
 
 ### struct RestAchieveCreateresultsscreenPointerTableTailUsRecord
 
@@ -190,7 +278,11 @@ No docblock yet.
 struct RestAchieveCreateresultsscreenPointerTableTailUsRecord
 ```
 
-No docblock yet.
+Pointer table rows at the tail of the results screen data in the US build.
+
+Behavior:
+
+- The results screen reads its remaining event rows from this tail.
 
 ### struct RestFrontendPulseprofileresetwidgetPointerTable1Record
 
@@ -198,7 +290,11 @@ No docblock yet.
 struct RestFrontendPulseprofileresetwidgetPointerTable1Record
 ```
 
-No docblock yet.
+Pointer table rows of the profile reset widget.
+
+Behavior:
+
+- The profile reset widget looks up the callback of an event and widget type in these rows.
 
 ### struct RestMenuCreatesoundoptionsscreenPointerTable1Record
 
@@ -206,7 +302,11 @@ No docblock yet.
 struct RestMenuCreatesoundoptionsscreenPointerTable1Record
 ```
 
-No docblock yet.
+Pointer table rows of the sound options screen.
+
+Behavior:
+
+- The sound options screen reads its first two event rows from this table.
 
 ### struct RestMenuDispatchsettingstableeventPointerTable1Record
 
@@ -214,7 +314,11 @@ No docblock yet.
 struct RestMenuDispatchsettingstableeventPointerTable1Record
 ```
 
-No docblock yet.
+Pointer table rows of the settings table event dispatcher.
+
+Behavior:
+
+- The settings table looks up the callback of an event and widget type in these rows.
 
 ### struct RestPlayerDispatchplayersettingseventPointerTable1Record
 
@@ -222,7 +326,11 @@ No docblock yet.
 struct RestPlayerDispatchplayersettingseventPointerTable1Record
 ```
 
-No docblock yet.
+Pointer table rows of the player settings event dispatcher.
+
+Behavior:
+
+- The player settings screen reads its first two event rows from this table.
 
 ### struct RestFourPlayerResultsEventHandlersRecord
 
@@ -230,7 +338,11 @@ No docblock yet.
 struct RestFourPlayerResultsEventHandlersRecord
 ```
 
-No docblock yet.
+Event handler rows of the four player results screen.
+
+Behavior:
+
+- The four player results screen looks up the callback of an event and widget type in these rows.
 
 ### struct RestOvl1JDataRecord
 
@@ -238,7 +350,11 @@ No docblock yet.
 struct RestOvl1JDataRecord
 ```
 
-No docblock yet.
+Single event row of the first overlay data.
+
+Behavior:
+
+- The overlay calls the callback of this row for its event.
 
 ### struct RestEquipmentScreenEventHandlersRecord
 
@@ -246,7 +362,11 @@ No docblock yet.
 struct RestEquipmentScreenEventHandlersRecord
 ```
 
-No docblock yet.
+Event handler rows of the equipment screen.
+
+Behavior:
+
+- The equipment screen looks up the callback of an event and widget type in these rows.
 
 ### struct SmpFrameControllerEventRecords
 
@@ -254,7 +374,11 @@ No docblock yet.
 struct SmpFrameControllerEventRecords
 ```
 
-No docblock yet.
+Event rows of the frame controller widget.
+
+Behavior:
+
+- The frame controller widget looks up the callback of an event and widget type in these rows.
 
 ### struct SmpSliderListEventRecords
 
@@ -262,7 +386,11 @@ No docblock yet.
 struct SmpSliderListEventRecords
 ```
 
-No docblock yet.
+Event rows of the slider list widget.
+
+Behavior:
+
+- The slider list widget looks up the callback of an event and widget type in these rows.
 
 ### struct ScreenExtentMinusOneWords
 
@@ -270,7 +398,11 @@ No docblock yet.
 struct ScreenExtentMinusOneWords
 ```
 
-No docblock yet.
+Screen width, height and an unset word.
+
+Behavior:
+
+- Screen code reads the width and height from these words.
 
 ### struct RestArenaCatalogueRecord
 
@@ -278,7 +410,11 @@ No docblock yet.
 struct RestArenaCatalogueRecord
 ```
 
-No docblock yet.
+One arena of the arena catalogue.
+
+Behavior:
+
+- The arena catalogue reads the arena, its label, category and index from this record.
 
 ### struct RestlightVolumeConeDistanceLookupLayout309
 
@@ -286,7 +422,11 @@ No docblock yet.
 struct RestlightVolumeConeDistanceLookupLayout309
 ```
 
-No docblock yet.
+Light volume data block with the cone distance lookup.
+
+Behavior:
+
+- Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
 
 ### struct RestlightVolumeConeDistanceLookupLayout310
 
@@ -294,7 +434,11 @@ No docblock yet.
 struct RestlightVolumeConeDistanceLookupLayout310
 ```
 
-No docblock yet.
+Second light volume data block with the cone distance lookup.
+
+Behavior:
+
+- Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
 
 ### struct RestlightVolumeConeDistanceLookupLayout311
 
@@ -302,7 +446,11 @@ No docblock yet.
 struct RestlightVolumeConeDistanceLookupLayout311
 ```
 
-No docblock yet.
+Third light volume data block with the cone distance lookup.
+
+Behavior:
+
+- Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
 
 ### struct RestlightVolumeConeDistanceLookupLayout312
 
@@ -310,7 +458,11 @@ No docblock yet.
 struct RestlightVolumeConeDistanceLookupLayout312
 ```
 
-No docblock yet.
+Fourth light volume data block with the cone distance lookup.
+
+Behavior:
+
+- Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
 
 ### struct RestAudioFourByteDoubleConstant
 
@@ -318,7 +470,11 @@ No docblock yet.
 struct RestAudioFourByteDoubleConstant (typedef __attribute__)
 ```
 
-No docblock yet.
+A double constant that sits on a four byte boundary.
+
+Behavior:
+
+- Audio code reads the double value from a four byte aligned spot.
 
 ### struct RewardItemTierPairsUsRev1Layout
 
@@ -326,7 +482,11 @@ No docblock yet.
 struct RewardItemTierPairsUsRev1Layout
 ```
 
-No docblock yet.
+Reward items with their tiers.
+
+Behavior:
+
+- The reward code reads five item and tier pairs from this record.
 
 ### struct LoadoutEquipmentItemsUsRev1Layout
 
@@ -334,7 +494,11 @@ No docblock yet.
 struct LoadoutEquipmentItemsUsRev1Layout
 ```
 
-No docblock yet.
+Equipment items of the loadout screen.
+
+Behavior:
+
+- The loadout screen reads the resource, icon, weapon and label of each of three equipment items from this record.
 
 ### struct LoadoutWeaponItemsLayout
 
@@ -342,7 +506,11 @@ No docblock yet.
 struct LoadoutWeaponItemsLayout
 ```
 
-No docblock yet.
+Weapon items of the loadout screen.
+
+Behavior:
+
+- The loadout screen reads the resource, icon, weapon and label of each of eight weapon items from this record.
 
 ### struct LoadoutAbilitiesItemsUsRev1Layout
 
@@ -350,7 +518,11 @@ No docblock yet.
 struct LoadoutAbilitiesItemsUsRev1Layout
 ```
 
-No docblock yet.
+Ability items of the loadout screen.
+
+Behavior:
+
+- The loadout screen reads the resource, icon, weapon and label of each of four ability items from this record.
 
 ### struct Ovldat2ConstantWordsLayout
 
@@ -358,7 +530,11 @@ No docblock yet.
 struct Ovldat2ConstantWordsLayout
 ```
 
-No docblock yet.
+Constant words of the second overlay data.
+
+Behavior:
+
+- The overlay reads its ids, float constants and relocated callback references from this block.
 
 ### struct GControllerpakfilenamealphabetEncodedWordsBlock1Layout
 
@@ -366,7 +542,11 @@ No docblock yet.
 struct GControllerpakfilenamealphabetEncodedWordsBlock1Layout
 ```
 
-No docblock yet.
+First words of the controller pak file name alphabet.
+
+Behavior:
+
+- The file name alphabet reads three ids from this block.
 
 ### struct SliderDimEventRecordUsRev1Layout
 
@@ -374,7 +554,11 @@ No docblock yet.
 struct SliderDimEventRecordUsRev1Layout
 ```
 
-No docblock yet.
+Slider dim event data in US revision 1.
+
+Behavior:
+
+- The slider reads its ids and a reference from this record.
 
 ### struct AudioGlobalsTailWordsUsLayout
 
@@ -382,7 +566,11 @@ No docblock yet.
 struct AudioGlobalsTailWordsUsLayout
 ```
 
-No docblock yet.
+Tail words of the audio globals in the US build.
+
+Behavior:
+
+- Audio code reads the ids, constants and text at the end of the audio globals from this block.
 
 ### struct CharacterKeyedReference
 
@@ -390,7 +578,11 @@ No docblock yet.
 struct CharacterKeyedReference
 ```
 
-No docblock yet.
+A reference keyed by a character name.
+
+Behavior:
+
+- A caller finds the reference of a character by its four character key.
 
 ### struct CharacterKeyedReferences
 
@@ -398,7 +590,11 @@ No docblock yet.
 struct CharacterKeyedReferences
 ```
 
-No docblock yet.
+Four references keyed by a character name.
+
+Behavior:
+
+- A caller finds the four references of a character by its four character key.
 
 ### struct CommonConstantWordsLayout
 
@@ -406,7 +602,11 @@ No docblock yet.
 struct CommonConstantWordsLayout
 ```
 
-No docblock yet.
+Common constant words of the main data.
+
+Behavior:
+
+- Game code reads screen message links, text links, constants and references from this block.
 
 ### struct CommonEncodedWordsLayout
 
@@ -414,7 +614,11 @@ No docblock yet.
 struct CommonEncodedWordsLayout
 ```
 
-No docblock yet.
+Common words that hold the audio globals.
+
+Behavior:
+
+- Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
 
 ### struct RestaudioGlobalsLayout302
 
@@ -422,7 +626,11 @@ No docblock yet.
 struct RestaudioGlobalsLayout302
 ```
 
-No docblock yet.
+First audio globals block.
+
+Behavior:
+
+- Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
 
 ### struct RestaudioGlobalsLayout303
 
@@ -430,7 +638,11 @@ No docblock yet.
 struct RestaudioGlobalsLayout303
 ```
 
-No docblock yet.
+Second audio globals block.
+
+Behavior:
+
+- Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
 
 ### struct FrontendShutdownWritableWordsLayout
 
@@ -438,7 +650,11 @@ No docblock yet.
 struct FrontendShutdownWritableWordsLayout
 ```
 
-No docblock yet.
+Writable words used when the frontend shuts down.
+
+Behavior:
+
+- Frontend shutdown reads and writes its ids, text, constants and references through this block.
 
 ### struct CurveDecodethreebitsamplesEncodedWordsLayout313
 
@@ -446,7 +662,11 @@ No docblock yet.
 struct CurveDecodethreebitsamplesEncodedWordsLayout313
 ```
 
-No docblock yet.
+First data block of the curve decoder.
+
+Behavior:
+
+- The three bit curve decoder reads its ids and references from this block.
 
 ### struct CurveDecodethreebitsamplesEncodedWordsLayout314
 
@@ -454,7 +674,11 @@ No docblock yet.
 struct CurveDecodethreebitsamplesEncodedWordsLayout314
 ```
 
-No docblock yet.
+Second data block of the curve decoder.
+
+Behavior:
+
+- The three bit curve decoder reads its ids, references and text from this block.
 
 ### struct CurveDecodethreebitsamplesEncodedWordsLayout315
 
@@ -462,7 +686,11 @@ No docblock yet.
 struct CurveDecodethreebitsamplesEncodedWordsLayout315
 ```
 
-No docblock yet.
+Third data block of the curve decoder.
+
+Behavior:
+
+- The three bit curve decoder reads its ids, references and constant from this block.
 
 ### struct CurveDecodethreebitsamplesEncodedWordsLayout316
 
@@ -470,7 +698,11 @@ No docblock yet.
 struct CurveDecodethreebitsamplesEncodedWordsLayout316
 ```
 
-No docblock yet.
+Fourth data block of the curve decoder.
+
+Behavior:
+
+- The three bit curve decoder reads its ids, references and text from this block.
 
 ### struct CurveDecodethreebitsamplesEncodedWordsLayout317
 
@@ -478,7 +710,11 @@ No docblock yet.
 struct CurveDecodethreebitsamplesEncodedWordsLayout317
 ```
 
-No docblock yet.
+Fifth data block of the curve decoder.
+
+Behavior:
+
+- The three bit curve decoder reads its ids and references from this block.
 
 ### struct DisplayListCommandWords
 
@@ -486,7 +722,11 @@ No docblock yet.
 struct DisplayListCommandWords
 ```
 
-No docblock yet.
+One display list command as two words.
+
+Behavior:
+
+- The graphics code sends the command word and its argument word to the display list.
 
 ### struct EventsDelivercontacteffectWords2Layout
 
@@ -494,7 +734,11 @@ No docblock yet.
 struct EventsDelivercontacteffectWords2Layout
 ```
 
-No docblock yet.
+Display list commands of the contact effect.
+
+Behavior:
+
+- Contact effects send these 17 display list commands when they draw.
 
 ### struct RestemacTextLayout324
 
@@ -502,7 +746,11 @@ No docblock yet.
 struct RestemacTextLayout324
 ```
 
-No docblock yet.
+First data block of the effect text.
+
+Behavior:
+
+- The effect code reads its ids and float constants from this block.
 
 ### struct RestemacTextLayout325
 
@@ -510,7 +758,11 @@ No docblock yet.
 struct RestemacTextLayout325
 ```
 
-No docblock yet.
+Second data block of the effect text.
+
+Behavior:
+
+- The effect code reads its ids and float constants from this block.
 
 ### struct RestemacTextLayout326
 
@@ -518,7 +770,11 @@ No docblock yet.
 struct RestemacTextLayout326
 ```
 
-No docblock yet.
+Third data block of the effect text.
+
+Behavior:
+
+- The effect code reads its ids, constants and text from this block.
 
 ### struct MinigunTextLayout
 
@@ -526,7 +782,11 @@ No docblock yet.
 struct MinigunTextLayout
 ```
 
-No docblock yet.
+Data block of the minigun text.
+
+Behavior:
+
+- The minigun code reads its ids, references, text and constant from this block.
 
 ### struct PakAdjustownernotificationoptionDataConstantWordsLayout
 
@@ -534,7 +794,11 @@ No docblock yet.
 struct PakAdjustownernotificationoptionDataConstantWordsLayout
 ```
 
-No docblock yet.
+Constant words of the pak notification option data.
+
+Behavior:
+
+- The pak notification option reads its references, keyed character entries and packed values from this block.
 
 ### struct SmackFormatTableLayoutA
 
@@ -542,7 +806,11 @@ No docblock yet.
 struct SmackFormatTableLayoutA
 ```
 
-No docblock yet.
+First format table of the video player.
+
+Behavior:
+
+- The video format code reads its ids, constant and packed values from this table.
 
 ### struct SmackFormatTableLayoutB
 
@@ -550,7 +818,11 @@ No docblock yet.
 struct SmackFormatTableLayoutB
 ```
 
-No docblock yet.
+Second format table of the video player.
+
+Behavior:
+
+- The video format code reads its ids and constants from this table.
 
 ### struct SmackFormatTableLayoutC
 
@@ -558,7 +830,11 @@ No docblock yet.
 struct SmackFormatTableLayoutC
 ```
 
-No docblock yet.
+Third format table of the video player.
+
+Behavior:
+
+- The video format code reads its ids and text from this table.
 
 ### struct SmackFormatTableLayoutD
 
@@ -566,7 +842,11 @@ No docblock yet.
 struct SmackFormatTableLayoutD
 ```
 
-No docblock yet.
+Fourth format table of the video player.
+
+Behavior:
+
+- The video format code reads its ids and text from this table.
 
 ### struct SmackFormatTableAltLayout
 
@@ -574,7 +854,11 @@ No docblock yet.
 struct SmackFormatTableAltLayout
 ```
 
-No docblock yet.
+Alternate format table of the video player.
+
+Behavior:
+
+- The video format code reads its ids and text from this table.
 
 ### struct XPlusWritableWords_us_rev1Layout
 
@@ -582,7 +866,11 @@ No docblock yet.
 struct XPlusWritableWords_us_rev1Layout
 ```
 
-No docblock yet.
+Writable words of the extra module in US revision 1.
+
+Behavior:
+
+- The module reads and writes its ids and float constants through this block.
 
 ### struct MaterialPlusModeConstantsUsRev1Layout
 
@@ -590,7 +878,11 @@ No docblock yet.
 struct MaterialPlusModeConstantsUsRev1Layout
 ```
 
-No docblock yet.
+Color masks of the material mode in US revision 1.
+
+Behavior:
+
+- The material code reads its four color masks from this block.
 
 ### struct PlayerActionStateRecord
 
@@ -598,7 +890,11 @@ No docblock yet.
 struct PlayerActionStateRecord
 ```
 
-No docblock yet.
+One player action state.
+
+Behavior:
+
+- The player state machine reads the enter, update and target callbacks, the action id and the mode flags of a state from this record.
 
 ### struct PlayerActionStateTableWordsUsLayout
 
@@ -606,7 +902,11 @@ No docblock yet.
 struct PlayerActionStateTableWordsUsLayout
 ```
 
-No docblock yet.
+Player action state table of the US build.
+
+Behavior:
+
+- The player state machine reads its 94 states and the constants around them from this table.
 
 ### struct SceneEffectTuningUsRev1Layout
 
@@ -614,7 +914,11 @@ No docblock yet.
 struct SceneEffectTuningUsRev1Layout
 ```
 
-No docblock yet.
+Scene effect tuning data in US revision 1.
+
+Behavior:
+
+- The scene effects read their constants, ids and the player action state table from this block.
 
 ### struct SceneEffectLookupWordsEuEncodedHalfwordsLayout
 
@@ -622,7 +926,11 @@ No docblock yet.
 struct SceneEffectLookupWordsEuEncodedHalfwordsLayout
 ```
 
-No docblock yet.
+Scene effect lookup words of the European build.
+
+Behavior:
+
+- The scene effects read their constants and ids from this block.
 
 ### struct GeometryDrawResourceModelWritableWords_euLayout
 
@@ -630,7 +938,11 @@ No docblock yet.
 struct GeometryDrawResourceModelWritableWords_euLayout
 ```
 
-No docblock yet.
+Writable words of the model draw code in the European build.
+
+Behavior:
+
+- The model draw code reads and writes its ids and float constants through this block.
 
 ### struct ResourceModelColorMasksLayout
 
@@ -638,7 +950,11 @@ No docblock yet.
 struct ResourceModelColorMasksLayout
 ```
 
-No docblock yet.
+Commands and color masks of a resource model.
+
+Behavior:
+
+- The model draw code reads its two commands and two color masks from this block.
 
 ### struct VideoScaleUnsignedBias_StorageWordsLayout
 
@@ -646,7 +962,11 @@ No docblock yet.
 struct VideoScaleUnsignedBias_StorageWordsLayout
 ```
 
-No docblock yet.
+Video scale constants.
+
+Behavior:
+
+- The video code reads its three float constants from this block.
 
 ### struct PlayerControllerStateAndTuningWordsUsLayout
 
@@ -654,7 +974,11 @@ No docblock yet.
 struct PlayerControllerStateAndTuningWordsUsLayout
 ```
 
-No docblock yet.
+Player controller state and tuning words of the US build.
+
+Behavior:
+
+- The player controller reads its ids, text and constants from this block.
 
 ### struct WeaponControllerAndMovementTuningUsRev1Layout
 
@@ -662,7 +986,11 @@ No docblock yet.
 struct WeaponControllerAndMovementTuningUsRev1Layout
 ```
 
-No docblock yet.
+Weapon controller and movement tuning in US revision 1.
+
+Behavior:
+
+- The weapon controller reads its ids, reference and constants from this block.
 
 ### struct ConstantsEncodedWordsBlock11Layout
 
@@ -670,7 +998,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock11Layout
 ```
 
-No docblock yet.
+Constants block 11.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock13Layout
 
@@ -678,7 +1010,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock13Layout
 ```
 
-No docblock yet.
+Constants block 13.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock15Layout
 
@@ -686,7 +1022,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock15Layout
 ```
 
-No docblock yet.
+Constants block 15.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock17Layout
 
@@ -694,7 +1034,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock17Layout
 ```
 
-No docblock yet.
+Constants block 17.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock19Layout
 
@@ -702,7 +1046,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock19Layout
 ```
 
-No docblock yet.
+Constants block 19.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock21Layout
 
@@ -710,7 +1058,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock21Layout
 ```
 
-No docblock yet.
+Constants block 21.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct ConstantsEncodedWordsBlock9Layout
 
@@ -718,7 +1070,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock9Layout
 ```
 
-No docblock yet.
+Constants block 9.
+
+Behavior:
+
+- Game code reads two ids, two float constants and three references from this block.
 
 ### struct RestConstantsDataVariant2
 
@@ -726,7 +1082,11 @@ No docblock yet.
 struct RestConstantsDataVariant2
 ```
 
-No docblock yet.
+Second constants data block.
+
+Behavior:
+
+- Game code reads its text, packed values, ids and 61 float constants from this block.
 
 ### struct ConstantsEncodedWordsBlock14Layout
 
@@ -734,7 +1094,11 @@ No docblock yet.
 struct ConstantsEncodedWordsBlock14Layout
 ```
 
-No docblock yet.
+Constants block 14.
+
+Behavior:
+
+- Game code reads three packed values from this block.
 
 ### struct OsstartthreadEncodedWordsLayout
 
@@ -742,7 +1106,11 @@ No docblock yet.
 struct OsstartthreadEncodedWordsLayout
 ```
 
-No docblock yet.
+Words of the thread start code.
+
+Behavior:
+
+- The thread start code reads its references, text and constant from this block.
 
 ### struct CharacterPreviewDefinitionsDataLayout
 
@@ -750,7 +1118,11 @@ No docblock yet.
 struct CharacterPreviewDefinitionsDataLayout
 ```
 
-No docblock yet.
+Character preview definitions.
+
+Behavior:
+
+- The character preview reads its constants, ids, references and slot definitions from this block.
 
 ### struct CharacterPreviewDefinitionsEuXLayout
 
@@ -758,7 +1130,11 @@ No docblock yet.
 struct CharacterPreviewDefinitionsEuXLayout
 ```
 
-No docblock yet.
+Character preview definitions of the European extended build.
+
+Behavior:
+
+- The character preview reads its ids and slot definitions from this block.
 
 ### struct CharacterPreviewDefinitionsEuLayout
 
@@ -766,7 +1142,11 @@ No docblock yet.
 struct CharacterPreviewDefinitionsEuLayout
 ```
 
-No docblock yet.
+Character preview definitions of the European build.
+
+Behavior:
+
+- The character preview reads its ids, slot definitions and packed value from this block.
 
 ### struct RestFrontendAnimateslotselectionmenuData
 
@@ -774,7 +1154,11 @@ No docblock yet.
 struct RestFrontendAnimateslotselectionmenuData
 ```
 
-No docblock yet.
+Data of the slot selection menu animation.
+
+Behavior:
+
+- The slot selection menu reads its text entries, ids and rank name lists from this block.
 
 ### struct RestFrontendAnimateslotselectionmenuDataVariant2
 
@@ -782,7 +1166,11 @@ No docblock yet.
 struct RestFrontendAnimateslotselectionmenuDataVariant2
 ```
 
-No docblock yet.
+Second layout of the slot selection menu animation data.
+
+Behavior:
+
+- The slot selection menu reads its text entries, ids and rank name lists from this block.
 
 ### struct RestFrontendAnimateslotselectionmenuDataVariant3
 
@@ -790,7 +1178,11 @@ No docblock yet.
 struct RestFrontendAnimateslotselectionmenuDataVariant3
 ```
 
-No docblock yet.
+Third layout of the slot selection menu animation data.
+
+Behavior:
+
+- The slot selection menu reads its text entries, ids and rank name lists from this block.
 
 ### struct RestFrontendAnimateslotselectionmenuDataVariant4
 
@@ -798,7 +1190,11 @@ No docblock yet.
 struct RestFrontendAnimateslotselectionmenuDataVariant4
 ```
 
-No docblock yet.
+Fourth layout of the slot selection menu animation data.
+
+Behavior:
+
+- The slot selection menu reads its text entries, ids and rank name lists from this block.
 
 ### struct SlotSelectionLabelIdPointerPairsUsRev1Layout
 
@@ -806,7 +1202,11 @@ No docblock yet.
 struct SlotSelectionLabelIdPointerPairsUsRev1Layout
 ```
 
-No docblock yet.
+Label id and pointer pairs of the slot selection menu.
+
+Behavior:
+
+- The slot selection menu finds the text of each of 50 labels by its id.
 
 ### struct SlotSelectionLabel
 
@@ -814,7 +1214,11 @@ No docblock yet.
 struct SlotSelectionLabel
 ```
 
-No docblock yet.
+One label of the slot selection menu.
+
+Behavior:
+
+- The slot selection menu finds the text of the label by its id.
 
 ### struct SlotSelectionLabelTable
 
@@ -822,7 +1226,11 @@ No docblock yet.
 struct SlotSelectionLabelTable
 ```
 
-No docblock yet.
+Label table of the slot selection menu.
+
+Behavior:
+
+- The slot selection menu reads its 50 labels, menu event words and option lists from this table.
 
 ### struct CharacterPreviewHeader
 
@@ -830,7 +1238,11 @@ No docblock yet.
 struct CharacterPreviewHeader
 ```
 
-No docblock yet.
+Header of a character preview.
+
+Behavior:
+
+- The character preview reads the widget id, unlock key, portrait and scales from this header.
 
 ### struct ButtonWidgetHandlerTailUsRev1Layout
 
@@ -838,7 +1250,11 @@ No docblock yet.
 struct ButtonWidgetHandlerTailUsRev1Layout
 ```
 
-No docblock yet.
+Tail of the button widget handler data in US revision 1.
+
+Behavior:
+
+- The button widget reads its rows, references and an id from this tail.
 
 ### struct RestSmpOverlayDispatchPakDialogEventDataLayout455
 
@@ -846,7 +1262,11 @@ No docblock yet.
 struct RestSmpOverlayDispatchPakDialogEventDataLayout455
 ```
 
-No docblock yet.
+First data block of the pak dialog event dispatch.
+
+Behavior:
+
+- The pak dialog event dispatch reads its ids, packed values, constants and reference from this block.
 
 ### struct RestSmpOverlayDispatchPakDialogEventDataLayout456
 
@@ -854,7 +1274,11 @@ No docblock yet.
 struct RestSmpOverlayDispatchPakDialogEventDataLayout456
 ```
 
-No docblock yet.
+Second data block of the pak dialog event dispatch.
+
+Behavior:
+
+- The pak dialog event dispatch reads its ids, packed values, constants and reference from this block.
 
 ### struct RestSmpOverlayDispatchPakDialogEventDataLayout457
 
@@ -862,7 +1286,11 @@ No docblock yet.
 struct RestSmpOverlayDispatchPakDialogEventDataLayout457
 ```
 
-No docblock yet.
+Third data block of the pak dialog event dispatch.
+
+Behavior:
+
+- The pak dialog event dispatch reads its ids, packed values and constants from this block.
 
 ### struct PakDialogStyleAndTextWords_usLayout
 
@@ -870,7 +1298,11 @@ No docblock yet.
 struct PakDialogStyleAndTextWords_usLayout
 ```
 
-No docblock yet.
+Style and text words of the pak dialog in the US build.
+
+Behavior:
+
+- The pak dialog reads its packed values, constants, ids and text from this block.
 
 ### struct RestEncodedInserttextentrycharacterHalfwords
 
@@ -878,7 +1310,11 @@ No docblock yet.
 struct RestEncodedInserttextentrycharacterHalfwords
 ```
 
-No docblock yet.
+Data of the text entry character insert.
+
+Behavior:
+
+- The text entry code reads its ids, references and text from this block.
 
 ### struct RestEncodedInserttextentrycharacterHalfwordsVariant2
 
@@ -886,7 +1322,11 @@ No docblock yet.
 struct RestEncodedInserttextentrycharacterHalfwordsVariant2
 ```
 
-No docblock yet.
+Second layout of the text entry character insert data.
+
+Behavior:
+
+- The text entry code reads its ids, references and text from this block.
 
 ### struct RestEncodedInserttextentrycharacterHalfwordsVariant3
 
@@ -894,7 +1334,11 @@ No docblock yet.
 struct RestEncodedInserttextentrycharacterHalfwordsVariant3
 ```
 
-No docblock yet.
+Third layout of the text entry character insert data.
+
+Behavior:
+
+- The text entry code reads its ids, references and text from this block.
 
 ### struct RestEncodedInserttextentrycharacterHalfwordsVariant4
 
@@ -902,7 +1346,11 @@ No docblock yet.
 struct RestEncodedInserttextentrycharacterHalfwordsVariant4
 ```
 
-No docblock yet.
+Fourth layout of the text entry character insert data.
+
+Behavior:
+
+- The text entry code reads its ids, references and text from this block.
 
 ### struct RestFrontendPulseProfileResetWidgetData
 
@@ -910,7 +1358,11 @@ No docblock yet.
 struct RestFrontendPulseProfileResetWidgetData
 ```
 
-No docblock yet.
+Data of the profile reset widget pulse.
+
+Behavior:
+
+- The profile reset widget reads its event handlers and node pair handlers from this block.
 
 ### struct RestFrontendPulseProfileResetWidgetDataVariant2
 
@@ -918,7 +1370,11 @@ No docblock yet.
 struct RestFrontendPulseProfileResetWidgetDataVariant2
 ```
 
-No docblock yet.
+Second layout of the profile reset widget pulse data.
+
+Behavior:
+
+- The profile reset widget reads its ids and packed values from this block.
 
 ### struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout
 
@@ -926,7 +1382,11 @@ No docblock yet.
 struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout
 ```
 
-No docblock yet.
+Tail words of the profile reset widget in the US build.
+
+Behavior:
+
+- The profile reset widget reads a packed value, text and ids from this tail.
 
 ### struct RestGMenuboxcornersWords1
 
@@ -934,7 +1394,11 @@ No docblock yet.
 struct RestGMenuboxcornersWords1
 ```
 
-No docblock yet.
+First words of the menu box corners data.
+
+Behavior:
+
+- The menu box drawing reads its id, text and packed values from this block.
 
 ### struct RestGMenuboxcornersWords1Variant2
 
@@ -942,7 +1406,11 @@ No docblock yet.
 struct RestGMenuboxcornersWords1Variant2
 ```
 
-No docblock yet.
+Second layout of the first menu box corners words.
+
+Behavior:
+
+- The menu box drawing reads its id, text and packed values from this block.
 
 ### struct RestGMenuboxcornersWords1Variant3
 
@@ -950,7 +1418,11 @@ No docblock yet.
 struct RestGMenuboxcornersWords1Variant3
 ```
 
-No docblock yet.
+Third layout of the first menu box corners words.
+
+Behavior:
+
+- The menu box drawing reads its id, text and packed values from this block.
 
 ### struct RestGMenuboxcornersWords1Variant4
 
@@ -958,7 +1430,11 @@ No docblock yet.
 struct RestGMenuboxcornersWords1Variant4
 ```
 
-No docblock yet.
+Fourth layout of the first menu box corners words.
+
+Behavior:
+
+- The menu box drawing reads its id and text from this block.
 
 ### struct RestGMenuboxcornersWords1Variant5
 
@@ -966,7 +1442,11 @@ No docblock yet.
 struct RestGMenuboxcornersWords1Variant5
 ```
 
-No docblock yet.
+Fifth layout of the first menu box corners words.
+
+Behavior:
+
+- The menu box drawing reads its id and text from this block.
 
 ### struct RestMenuBoxCornersData
 
@@ -974,7 +1454,11 @@ No docblock yet.
 struct RestMenuBoxCornersData
 ```
 
-No docblock yet.
+Menu box corner data.
+
+Behavior:
+
+- The menu box drawing reads its ids, constants, packed values and text from this block.
 
 ### struct GMenuboxcornersLevelTextWords1Layout
 
@@ -982,7 +1466,11 @@ No docblock yet.
 struct GMenuboxcornersLevelTextWords1Layout
 ```
 
-No docblock yet.
+First level text words of the menu box corners.
+
+Behavior:
+
+- The menu box drawing reads its ids, constant, text and packed values from this block.
 
 ### struct RestMenuBoxCornersDataVariant2
 
@@ -990,7 +1478,11 @@ No docblock yet.
 struct RestMenuBoxCornersDataVariant2
 ```
 
-No docblock yet.
+Second layout of the menu box corner data.
+
+Behavior:
+
+- The menu box drawing reads its ids, constants, packed values and text from this block.
 
 ### struct GMenuboxcornersOurclevelTextWords1Layout
 
@@ -998,7 +1490,11 @@ No docblock yet.
 struct GMenuboxcornersOurclevelTextWords1Layout
 ```
 
-No docblock yet.
+First level text words of the menu box corners for the other level set.
+
+Behavior:
+
+- The menu box drawing reads its ids, constant, text and packed values from this block.
 
 ### struct MenuFontStyleRecord
 
@@ -1006,7 +1502,11 @@ No docblock yet.
 struct MenuFontStyleRecord
 ```
 
-No docblock yet.
+One menu font style.
+
+Behavior:
+
+- Menu text drawing reads the style's kind, size, spacing, colors and shadow color from this record.
 
 ### struct FloatRecordWordsEuXLayout
 
@@ -1014,7 +1514,11 @@ No docblock yet.
 struct FloatRecordWordsEuXLayout
 ```
 
-No docblock yet.
+Menu style records of the European extended build.
+
+Behavior:
+
+- Menu text drawing picks a group of nine styles by the language index.
 
 ### struct GMenuboxcornersLevelTextWords2Layout
 
@@ -1022,7 +1526,11 @@ No docblock yet.
 struct GMenuboxcornersLevelTextWords2Layout
 ```
 
-No docblock yet.
+Second level text words of the menu box corners.
+
+Behavior:
+
+- The menu box drawing reads its ids, constant, level text, packed values and references from this block.
 
 ### struct FloatRecordWordsEuLayout
 
@@ -1030,7 +1538,11 @@ No docblock yet.
 struct FloatRecordWordsEuLayout
 ```
 
-No docblock yet.
+Menu style records of the European build.
+
+Behavior:
+
+- Menu text drawing picks a group of nine styles by the language index.
 
 ### struct GMenuboxcornersLevelTextWords3Layout
 
@@ -1038,7 +1550,11 @@ No docblock yet.
 struct GMenuboxcornersLevelTextWords3Layout
 ```
 
-No docblock yet.
+Third level text words of the menu box corners.
+
+Behavior:
+
+- The menu box drawing reads its ids, constant, level text, packed values and references from this block.
 
 ### struct RestMinusOneSentinelWords
 
@@ -1046,7 +1562,11 @@ No docblock yet.
 struct RestMinusOneSentinelWords
 ```
 
-No docblock yet.
+Words that end with a minus one sentinel and a float.
+
+Behavior:
+
+- The code that walks the table reads the ids and the float constant from this record.
 
 ### struct RestMinusOneSentinelWordsVariant2
 
@@ -1054,7 +1574,11 @@ No docblock yet.
 struct RestMinusOneSentinelWordsVariant2
 ```
 
-No docblock yet.
+Words that end with a minus one sentinel and a packed value.
+
+Behavior:
+
+- The code that walks the table reads the ids and the packed value from this record.
 
 ### struct RestMenuCreateSoundOptionsScreenData
 
@@ -1062,7 +1586,11 @@ No docblock yet.
 struct RestMenuCreateSoundOptionsScreenData
 ```
 
-No docblock yet.
+Event handlers of the sound options screen.
+
+Behavior:
+
+- The sound options screen reads its handler rows and the alternate handler rows from this block.
 
 ### struct RestMenuCreateSoundOptionsScreenDataVariant2
 
@@ -1070,7 +1598,11 @@ No docblock yet.
 struct RestMenuCreateSoundOptionsScreenDataVariant2
 ```
 
-No docblock yet.
+Second layout of the sound options event handlers.
+
+Behavior:
+
+- The sound options screen reads its 14 handler rows from this block.
 
 ### struct RestMenuCreateSoundOptionsScreenDataVariant3
 
@@ -1078,7 +1610,11 @@ No docblock yet.
 struct RestMenuCreateSoundOptionsScreenDataVariant3
 ```
 
-No docblock yet.
+Third layout of the sound options event handlers.
+
+Behavior:
+
+- The sound options screen reads its handler rows and the alternate handler rows from this block.
 
 ### struct MenuCreatesoundoptionsscreenPointerWordsTailUsLayout
 
@@ -1086,7 +1622,11 @@ No docblock yet.
 struct MenuCreatesoundoptionsscreenPointerWordsTailUsLayout
 ```
 
-No docblock yet.
+Tail handlers of the sound options screen in the US build.
+
+Behavior:
+
+- The sound options screen reads five handler rows and five alternate rows from this tail.
 
 ### struct MenuDispatchsettingscolumneventPointerWords1Layout
 
@@ -1094,7 +1634,11 @@ No docblock yet.
 struct MenuDispatchsettingscolumneventPointerWords1Layout
 ```
 
-No docblock yet.
+Words of the settings column event dispatcher.
+
+Behavior:
+
+- The settings column dispatcher reads its ids and references from this block.
 
 ### struct RestMenuDispatchSettingsTableEventData
 
@@ -1102,7 +1646,11 @@ No docblock yet.
 struct RestMenuDispatchSettingsTableEventData
 ```
 
-No docblock yet.
+Event handlers of the settings table.
+
+Behavior:
+
+- The settings table reads its 14 handler rows from this block.
 
 ### struct RestMenuDispatchSettingsTableEventDataVariant2
 
@@ -1110,7 +1658,11 @@ No docblock yet.
 struct RestMenuDispatchSettingsTableEventDataVariant2
 ```
 
-No docblock yet.
+Second layout of the settings table event handlers.
+
+Behavior:
+
+- The settings table reads its handler rows and the alternate handler rows from this block.
 
 ### struct RestPlayerDispatchPlayerSettingsEventData
 
@@ -1118,7 +1670,11 @@ No docblock yet.
 struct RestPlayerDispatchPlayerSettingsEventData
 ```
 
-No docblock yet.
+Event handlers of the player settings screen.
+
+Behavior:
+
+- The player settings screen reads its handler rows and the alternate handler rows from this block.
 
 ### struct RestPlayerDispatchPlayerSettingsEventDataVariant2
 
@@ -1126,7 +1682,11 @@ No docblock yet.
 struct RestPlayerDispatchPlayerSettingsEventDataVariant2
 ```
 
-No docblock yet.
+Second layout of the player settings event handlers.
+
+Behavior:
+
+- The player settings screen reads its handler rows and the alternate handler rows from this block.
 
 ### struct RestPlayerDispatchPlayerSettingsEventDataVariant3
 
@@ -1134,7 +1694,11 @@ No docblock yet.
 struct RestPlayerDispatchPlayerSettingsEventDataVariant3
 ```
 
-No docblock yet.
+Third layout of the player settings event data.
+
+Behavior:
+
+- The player settings screen reads its ids and a float constant from this block.
 
 ### struct PlayerSettingsEventHandlersUsLayout
 
@@ -1142,7 +1706,11 @@ No docblock yet.
 struct PlayerSettingsEventHandlersUsLayout
 ```
 
-No docblock yet.
+Player settings event data of the US build.
+
+Behavior:
+
+- The player settings screen reads its ids and a packed value from this block.
 
 ### struct EncodedConstantRow
 
@@ -1150,7 +1718,11 @@ No docblock yet.
 struct EncodedConstantRow
 ```
 
-No docblock yet.
+A float constant with four references.
+
+Behavior:
+
+- A caller reads the constant and the four references of the row.
 
 ### struct EncodedPackedRow
 
@@ -1158,7 +1730,11 @@ No docblock yet.
 struct EncodedPackedRow
 ```
 
-No docblock yet.
+A packed value with four references.
+
+Behavior:
+
+- A caller reads the packed value and the four references of the row.
 
 ### struct SelfLinkedFloatRow
 
@@ -1166,7 +1742,11 @@ No docblock yet.
 struct SelfLinkedFloatRow
 ```
 
-No docblock yet.
+A float value with four links.
+
+Behavior:
+
+- A caller reads the float and the four links of the row.
 
 ### struct SelfLinkedWordRow
 
@@ -1174,7 +1754,11 @@ No docblock yet.
 struct SelfLinkedWordRow
 ```
 
-No docblock yet.
+A word value with four links.
+
+Behavior:
+
+- A caller reads the word and the four links of the row.
 
 ### struct GfxdataEncodedWordsLayout
 
@@ -1182,7 +1766,11 @@ No docblock yet.
 struct GfxdataEncodedWordsLayout
 ```
 
-No docblock yet.
+Graphics data words with screen message links.
+
+Behavior:
+
+- The game reads its screen message links, power scales and linked rows from this block.
 
 ### struct MaincodeEncodedWordsLayout
 
@@ -1190,7 +1778,11 @@ No docblock yet.
 struct MaincodeEncodedWordsLayout
 ```
 
-No docblock yet.
+Ids of the main code data.
+
+Behavior:
+
+- The main code reads nine ids from this block.
 
 ### struct Ovl3EncodedWordsLayout
 
@@ -1198,7 +1790,11 @@ No docblock yet.
 struct Ovl3EncodedWordsLayout
 ```
 
-No docblock yet.
+Ids of the third overlay data.
+
+Behavior:
+
+- The overlay reads three ids from this block.
 
 ### struct KeyboardKeyLabelWordsLayout
 
@@ -1206,7 +1802,11 @@ No docblock yet.
 struct KeyboardKeyLabelWordsLayout
 ```
 
-No docblock yet.
+Key label data of the on screen keyboard.
+
+Behavior:
+
+- The keyboard reads its scale steps, packed values and references from this block.
 
 ### struct OverlayOneCFloatConstantWordsLayout
 
@@ -1214,7 +1814,11 @@ No docblock yet.
 struct OverlayOneCFloatConstantWordsLayout
 ```
 
-No docblock yet.
+Ids of the overlay one constants.
+
+Behavior:
+
+- The overlay reads four ids from this block.
 
 ### struct EventHandlerAddressTable_euLayout
 
@@ -1222,7 +1826,11 @@ No docblock yet.
 struct EventHandlerAddressTable_euLayout
 ```
 
-No docblock yet.
+Event handler address table of the European build.
+
+Behavior:
+
+- The code reads its light words, camera view commands, director text and material mask texture from this table.
 
 ### struct CharacterPreviewRecordWordsUsLayout
 
@@ -1230,7 +1838,11 @@ No docblock yet.
 struct CharacterPreviewRecordWordsUsLayout
 ```
 
-No docblock yet.
+Character preview records of the US build.
+
+Behavior:
+
+- The character preview reads its slot records, ids and text from this block.
 
 ### struct BossActivTextLayout
 
@@ -1238,7 +1850,11 @@ No docblock yet.
 struct BossActivTextLayout
 ```
 
-No docblock yet.
+Text and link block of the boss screens.
+
+Behavior:
+
+- The boss screens read their screen message links and health text links from this block.
 
 ### struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866
 
@@ -1246,7 +1862,11 @@ No docblock yet.
 struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866
 ```
 
-No docblock yet.
+First widget data block of the arena catalogue hiding.
+
+Behavior:
+
+- The scenario setup reads its ids, rows and references from this block.
 
 ### struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867
 
@@ -1254,7 +1874,11 @@ No docblock yet.
 struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867
 ```
 
-No docblock yet.
+Second widget data block of the arena catalogue hiding.
+
+Behavior:
+
+- The scenario setup reads its ids, rows and references from this block.
 
 ### struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868
 
@@ -1262,7 +1886,11 @@ No docblock yet.
 struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868
 ```
 
-No docblock yet.
+Third widget data block of the arena catalogue hiding.
+
+Behavior:
+
+- The scenario setup reads its ids, rows and references from this block.
 
 ### struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869
 
@@ -1270,7 +1898,11 @@ No docblock yet.
 struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869
 ```
 
-No docblock yet.
+Fourth widget data block of the arena catalogue hiding.
+
+Behavior:
+
+- The scenario setup reads its ids, rows and references from this block.
 
 ### struct TrackDrawtrackoverlayEncodedWordsBlock1Layout
 
@@ -1278,7 +1910,11 @@ No docblock yet.
 struct TrackDrawtrackoverlayEncodedWordsBlock1Layout
 ```
 
-No docblock yet.
+Constants of the track overlay.
+
+Behavior:
+
+- The track overlay reads three float constants from this block.
 
 ### struct RestsmpControllerStateAndEventWordsLayout872
 
@@ -1286,7 +1922,11 @@ No docblock yet.
 struct RestsmpControllerStateAndEventWordsLayout872
 ```
 
-No docblock yet.
+First controller state and event block of the widgets.
+
+Behavior:
+
+- The widget code reads its ids, constants and a reference from this block.
 
 ### struct RestsmpControllerStateAndEventWordsLayout873
 
@@ -1294,7 +1934,11 @@ No docblock yet.
 struct RestsmpControllerStateAndEventWordsLayout873
 ```
 
-No docblock yet.
+Second controller state and event block of the widgets.
+
+Behavior:
+
+- The widget code reads its ids, packed values and constant from this block.
 
 ### struct RestsmpControllerStateAndEventWordsLayout874
 
@@ -1302,7 +1946,11 @@ No docblock yet.
 struct RestsmpControllerStateAndEventWordsLayout874
 ```
 
-No docblock yet.
+Third controller state and event block of the widgets.
+
+Behavior:
+
+- The widget code reads 23 ids from this block.
 
 ### struct RestsmpControllerStateAndEventWordsLayout875
 
@@ -1310,7 +1958,11 @@ No docblock yet.
 struct RestsmpControllerStateAndEventWordsLayout875
 ```
 
-No docblock yet.
+Fourth controller state and event block of the widgets.
+
+Behavior:
+
+- The widget code reads its ids, text and packed values from this block.
 
 ### struct RestsmpControllerStateAndEventWordsLayout876
 
@@ -1318,7 +1970,11 @@ No docblock yet.
 struct RestsmpControllerStateAndEventWordsLayout876
 ```
 
-No docblock yet.
+Fifth controller state and event block of the widgets.
+
+Behavior:
+
+- The widget code reads 23 ids from this block.
 
 ### struct SmpControllerEventRecordTails
 
@@ -1326,7 +1982,11 @@ No docblock yet.
 struct SmpControllerEventRecordTails
 ```
 
-No docblock yet.
+Tails of the widget controller event records.
+
+Behavior:
+
+- The widget code reads its ids and references from these tails.
 
 ### struct RestsmpEventHandlerTablesLayout880
 
@@ -1334,7 +1994,11 @@ No docblock yet.
 struct RestsmpEventHandlerTablesLayout880
 ```
 
-No docblock yet.
+Ids of the widget event handler tables.
+
+Behavior:
+
+- The widget event dispatch reads 132 ids from this block.
 
 ### struct RestsmpEventHandlerTablesLayout881
 
@@ -1342,7 +2006,11 @@ No docblock yet.
 struct RestsmpEventHandlerTablesLayout881
 ```
 
-No docblock yet.
+Event tables of the widget kinds.
+
+Behavior:
+
+- Each widget kind reads its event table from here, which ends with a zero row and is padded to 16 bytes.
 
 ### struct RestDecimalPowersPool5
 
@@ -1350,7 +2018,11 @@ No docblock yet.
 struct RestDecimalPowersPool5
 ```
 
-No docblock yet.
+Decimal powers pool.
+
+Behavior:
+
+- The number formatting code reads the pool of decimal powers from this record.
 
 ### struct PlayerPoolInitWords
 
@@ -1358,7 +2030,11 @@ No docblock yet.
 struct PlayerPoolInitWords
 ```
 
-No docblock yet.
+Initial word of the player pool.
+
+Behavior:
+
+- The player pool starts from this state word.
 
 ### struct RestBytes2
 
@@ -1366,7 +2042,11 @@ No docblock yet.
 struct RestBytes2
 ```
 
-No docblock yet.
+Two raw bytes.
+
+Behavior:
+
+- Data sections that hold two bytes with no further structure use this record.
 
 ### struct RestDecimalPowersPool621
 
@@ -1374,7 +2054,11 @@ No docblock yet.
 struct RestDecimalPowersPool621
 ```
 
-No docblock yet.
+Decimal powers pool with its prefix.
+
+Behavior:
+
+- The number formatting code reads the powers table and the bytes around it from this record.
 
 ### struct RestDecimalPowersPool793
 
@@ -1382,7 +2066,11 @@ No docblock yet.
 struct RestDecimalPowersPool793
 ```
 
-No docblock yet.
+Decimal powers table with a prefix and tail.
+
+Behavior:
+
+- The number formatting code reads the prefix, nine powers and the tail from this record.
 
 ### struct Ovldat10EncodedWordsBlock17AfterLayout
 
@@ -1390,7 +2078,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock17AfterLayout
 ```
 
-No docblock yet.
+Linker records that follow the block 17 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as line increments, patches and switch offsets in this block.
 
 ### struct Ovldat10EncodedWordsBlock17MidLayout
 
@@ -1398,7 +2090,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock17MidLayout
 ```
 
-No docblock yet.
+Linker records in the middle of block 17 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as patches and switch offsets in this block.
 
 ### struct Ovldat10EncodedWordsBlock14RestLayout
 
@@ -1406,7 +2102,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock14RestLayout
 ```
 
-No docblock yet.
+Linker records of block 14 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as line increments and patches in this block.
 
 ### struct Ovldat10EncodedWordsBlock3Layout
 
@@ -1414,7 +2114,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock3Layout
 ```
 
-No docblock yet.
+Linker records of block 3 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as line increments in this block.
 
 ### struct Ovldat10EncodedWordsBlock4Layout
 
@@ -1422,7 +2126,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock4Layout
 ```
 
-No docblock yet.
+Linker records of block 4 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as line increments in this block.
 
 ### struct Ovldat10EncodedWordsBlock8Layout
 
@@ -1430,7 +2138,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock8Layout
 ```
 
-No docblock yet.
+Linker records of block 8 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as patches in this block.
 
 ### struct Ovldat10EncodedWordsBlock17Layout
 
@@ -1438,7 +2150,11 @@ No docblock yet.
 struct Ovldat10EncodedWordsBlock17Layout
 ```
 
-No docblock yet.
+Linker records of block 17 of the tenth overlay data.
+
+Behavior:
+
+- The overlay linker records are read as patches in this block.
 
 ### struct DebugColorThicknessLabels
 
@@ -1446,7 +2162,11 @@ No docblock yet.
 struct DebugColorThicknessLabels
 ```
 
-No docblock yet.
+Labels of the debug color and thickness menu.
+
+Behavior:
+
+- The debug menu reads the title, color and thickness texts and their pointers from this record.
 
 ## Functions
 

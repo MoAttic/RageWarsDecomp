@@ -14,7 +14,11 @@ Source: `Include/World/collision_records.h`
 struct Block70
 ```
 
-No docblock yet.
+A 112 byte block of words.
+
+Behavior:
+
+- Collision code copies the block as 28 words.
 
 ### struct CollisionSegmentLimit
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct CollisionSegmentLimit
 ```
 
-No docblock yet.
+Limit value of a collision segment.
+
+Behavior:
+
+- Collision code reads the limit value through this layout.
 
 ## Functions
 

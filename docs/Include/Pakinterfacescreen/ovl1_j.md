@@ -14,7 +14,11 @@ Source: `Include/Pakinterfacescreen/ovl1_j.h`
 struct LoadoutWeaponItem
 ```
 
-No docblock yet.
+One loadout weapon row: its resource, icon, weapon index and locked-notice label.
+
+Behavior:
+
+- The loadout screen shows each weapon row from its resource, icon, weapon index and locked notice label.
 
 ## Functions
 

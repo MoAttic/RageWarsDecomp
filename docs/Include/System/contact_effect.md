@@ -14,7 +14,11 @@ Source: `Include/System/contact_effect.h`
 struct ContactEffectEntry
 ```
 
-No docblock yet.
+One contact effect.
+
+Behavior:
+
+- A contact runs the entry's handler and uses its flags.
 
 ## Functions
 

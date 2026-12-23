@@ -14,7 +14,11 @@ Source: `Include/Ovlgame/player_layouts.h`
 struct RespawnPlayer
 ```
 
-No docblock yet.
+Player fields reset on respawn.
+
+Behavior:
+
+- Respawn code reads and writes the movement, health, effects, bob, recoil and carried object of the player through this layout.
 
 ## Functions
 

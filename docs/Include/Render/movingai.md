@@ -14,7 +14,11 @@ Source: `Include/Render/movingai.h`
 struct MovingPlatformMotionStateView
 ```
 
-No docblock yet.
+Motion state of a moving platform.
+
+Behavior:
+
+- Platform motion reads and writes its animation, state, flags, timer, position, throttle, base, shake and phase through this layout.
 
 ### struct PathMotionInterpolationState
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PathMotionInterpolationState
 ```
 
-No docblock yet.
+Interpolation state of a path follower.
+
+Behavior:
+
+- Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.
 
 ### struct Rec
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Rec
 ```
 
-No docblock yet.
+Record with two pointers.
+
+Behavior:
+
+- Moving actors read two linked pointers through this layout.
 
 ### struct PathMotionActorView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct PathMotionActorView
 ```
 
-No docblock yet.
+Actor fields used by path motion.
+
+Behavior:
+
+- Path motion reads and writes the actor's position, input flags and heading through this layout.
 
 ### struct PathMotionWaypoint
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct PathMotionWaypoint
 ```
 
-No docblock yet.
+One waypoint of a path.
+
+Behavior:
+
+- Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed, angles and pause from this record.
 
 ### struct MovingPlatformTrackView
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct MovingPlatformTrackView
 ```
 
-No docblock yet.
+Track of a moving platform.
+
+Behavior:
+
+- Platform motion reaches the platform intelligence of the track through this layout.
 
 ### struct MovingPlatformActorView
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct MovingPlatformActorView
 ```
 
-No docblock yet.
+Actor fields used by a moving platform.
+
+Behavior:
+
+- Platform motion reads and writes the actor's position, model, track, input flags, yaw and flags through this layout.
 
 ## Functions
 

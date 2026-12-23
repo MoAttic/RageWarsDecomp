@@ -14,7 +14,11 @@ Source: `Include/Engine/Cache/heap.h`, `Source/Engine/Cache/heap.c`
 struct HeapArena_Heap
 ```
 
-No docblock yet.
+View of a heap arena header used by the coalesce and free calls.
+
+Behavior:
+
+- Carries the head, tail and anchor block pointers of the arena's block list after two reserved words.
 
 ### struct Heap
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Heap
 ```
 
-No docblock yet.
+A first-fit heap over a byte range.
+
+Behavior:
+
+- Holds the start and end of the range, the free-block list tail and head, and the address-ordered list of every block. g_runtimeHeap is the game's main heap.
 
 ### struct HeapFreeBlockList
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct HeapFreeBlockList
 ```
 
-No docblock yet.
+View of a heap that exposes only its free-block list ends.
+
+Behavior:
+
+- Skips eight bytes of header and then holds the head and tail free-block pointers that the front and back allocators walk.
 
 ## Functions
 

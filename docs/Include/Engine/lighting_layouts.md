@@ -14,7 +14,11 @@ Source: `Include/Engine/lighting_layouts.h`
 struct HitBox
 ```
 
-No docblock yet.
+Hit volume record of a lit object.
+
+Behavior:
+
+- Holds a signature of 16 words, the bounding box minimum and maximum and two flag bytes.
 
 ## Functions
 
