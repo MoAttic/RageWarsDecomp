@@ -16,6 +16,10 @@ struct ActorDefinitionHeader
 
 No docblock yet.
 
+Behavior:
+
+- Common header of an actor definition. Holds the kind, gate, character, selector bytes and flag word.
+
 ### struct EffectDefinitionBounds
 
 ```c
@@ -23,6 +27,10 @@ struct EffectDefinitionBounds
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Bounded variant of the effect definition. Extends the common actor definition header with two float bound values.
 
 ## Functions
 

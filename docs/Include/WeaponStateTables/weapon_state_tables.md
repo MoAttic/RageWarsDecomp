@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Track/track_drawtrackoverlay.md) | [Up](../../Home.md) | [Next](../Weapons/aim_types.md)
+[Prev](../Ui/Tsmos/Screens/scenariosetupscreen_layouts.md) | [Up](../../Home.md) | [Next](../Weapons/aim_types.md)
 
 # weapon_state_tables
 

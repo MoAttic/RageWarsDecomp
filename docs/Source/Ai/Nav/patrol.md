@@ -18,7 +18,15 @@ None.
 void Nav_UpdatePatrolRoute(PatrolActor *actor);
 ```
 
-No docblock yet.
+Follows the bot's patrol route: advances the route position on arrival, picks the next goal node and runs steering and the behavior handler.
+
+Behavior:
+
+- A patrolling bot walks its route, picks the next goal node on arrival and keeps steering and acting along the way.
+
+Parameters:
+
+- `actor`: Patrol actor whose bot state is updated.
 
 ### Nav_ResetPatrolRouteSelection
 
@@ -26,7 +34,15 @@ No docblock yet.
 void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor);
 ```
 
-Clear the close attack state and reset the patrol selection for this actor's bot.
+Clears the bot's close attack state and resets its patrol route selection.
+
+Behavior:
+
+- The bot forgets its close attack and its patrol route choice, so it picks fresh ones.
+
+Parameters:
+
+- `actor`: Route chase actor whose bot is reset.
 
 ---
 

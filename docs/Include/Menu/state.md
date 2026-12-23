@@ -14,7 +14,11 @@ Source: `Include/Menu/state.h`
 struct StateMenuConfirmGermanExtraOptions
 ```
 
-No docblock yet.
+Partial view of the German extra options confirmation with a first pointer and a ready flag at offset 0x34.
+
+Behavior:
+
+- Tells the confirmation menu whether the German extra options choice is ready.
 
 ## Functions
 

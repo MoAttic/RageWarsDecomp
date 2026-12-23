@@ -16,38 +16,6 @@ struct Shared_MenuAmountColumn
 
 No docblock yet.
 
-### struct SpecialPickupRecipientView
-
-```c
-struct SpecialPickupRecipientView
-```
-
-No docblock yet.
-
-### struct SpecialPickupDefinition
-
-```c
-struct SpecialPickupDefinition
-```
-
-No docblock yet.
-
-### struct SpecialPickupActorDefinitionView
-
-```c
-struct SpecialPickupActorDefinitionView
-```
-
-No docblock yet.
-
-### struct SpecialPickupPlayerOptions
-
-```c
-struct SpecialPickupPlayerOptions
-```
-
-No docblock yet.
-
 ### struct PowerupEntry
 
 ```c
@@ -294,6 +262,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [Source/Engine/session](Engine/session.md)
+- Uses: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md), [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md), [game_player_and_menu_state](../Include/Common/game_player_and_menu_state.md), [pickup_applyspecialpickup_symbols](../Include/Pickup/pickup_applyspecialpickup_symbols.md), [pickup_definitions](../Include/Pickup/pickup_definitions.md), [pickup_trailing_text](../Include/Pickup/pickup_trailing_text.md), [pickup_layouts](../Include/pickup_layouts.md), [Source/Engine/session](Engine/session.md)
 - Used By: none
 - Related Blobs: none

@@ -16,6 +16,10 @@ struct MatchModes
 
 No docblock yet.
 
+Behavior:
+
+- Match game-mode switches for tag, capture the flag and remote session, which the reaction messages use to pick their text.
+
 ### struct MenuMatchGlobals
 
 ```c
@@ -23,6 +27,10 @@ struct MenuMatchGlobals
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Resident root of the frontend match state, with the camera list, fallback camera, menu settings, status words and match modes.
 
 ## Functions
 

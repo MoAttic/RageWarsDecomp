@@ -14,7 +14,11 @@ Source: `Include/Engine/control.h`, `Source/Engine/control.c`
 struct ControllerButtonHistory
 ```
 
-No docblock yet.
+Counters of one controller button.
+
+Behavior:
+
+- Holds the tap, age, repeat and hold counters that the input update consumes.
 
 ### struct ControllerProfile
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ControllerProfile
 ```
 
-No docblock yet.
+State of one controller.
+
+Behavior:
+
+- Holds the connection flag and port, the button masks and per-button histories of the input update, the stick values, the controller pak state and effect pool, and the reset flag.
 
 ### struct ActorList
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ActorList
 ```
 
-No docblock yet.
+List of actors captured for a snapshot.
+
+Behavior:
+
+- Holds the pointer to the first actor record and the number of actors.
 
 ### struct RandomCurve
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct RandomCurve
 ```
 
-No docblock yet.
+Curve that picks a random value.
+
+Behavior:
+
+- Holds the curve type, its period and the minimum and maximum of the value. A type 1 curve chooses a new random value each period.
 
 ### struct MenuMarker
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct MenuMarker
 ```
 
-No docblock yet.
+Marker widget of a menu.
+
+Behavior:
+
+- Holds the marker alpha and its x position.
 
 ### struct ScreenScenarioSetupSelectPreviousCatalogueCategory
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct ScreenScenarioSetupSelectPreviousCatalogueCategory
 ```
 
-No docblock yet.
+Scenario setup screen as the previous catalogue category step sees it.
+
+Behavior:
+
+- Holds the screen view, the current category and selection, and the item and marker widgets of the catalogue.
 
 ### struct G
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct G
 ```
 
-No docblock yet.
+Scenario setup screen words that the flicker widget code reads.
+
+Behavior:
+
+- Holds the reserved words around offsets 0x3DC and 0x3EC and the flicker widget pointer at the end of the screen record.
 
 ### struct VersusResultsScreen
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct VersusResultsScreen
 ```
 
-No docblock yet.
+Versus results screen.
+
+Behavior:
+
+- Holds the four player panels, the tie area, the screen state, the winner slot and winner, the banner and its shadow, and the frame and blink counters of the banner.
 
 ### struct ScreenScenarioSetupSelectPreviousCatalogueItem
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct ScreenScenarioSetupSelectPreviousCatalogueItem
 ```
 
-No docblock yet.
+Scenario setup screen as the previous catalogue item step sees it.
+
+Behavior:
+
+- Holds the screen view, the current category and selection, and the item, left, right and marker widgets of the catalogue.
 
 ### struct Cup
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct Cup
 ```
 
-No docblock yet.
+Progress through a cup.
+
+Behavior:
+
+- Holds the cup index, the number of stages and which of the four stages were played.
 
 ### struct ScreenScenarioSetupRefreshSelectedArenaLabel
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct ScreenScenarioSetupRefreshSelectedArenaLabel
 ```
 
-No docblock yet.
+Scenario setup screen as the arena label refresh sees it.
+
+Behavior:
+
+- Holds the window, the arena label and its text, the current category and selection, and the item and companion widgets of the selected arena.
 
 ### struct MenuRenderFill
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct MenuRenderFill
 ```
 
-No docblock yet.
+Fill state of a menu element.
+
+Behavior:
+
+- Holds the fill mode and the four color floats the element draws with.
 
 ## Functions
 

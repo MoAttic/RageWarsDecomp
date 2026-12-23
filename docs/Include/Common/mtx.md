@@ -16,6 +16,10 @@ struct CMatrix4
 
 No docblock yet.
 
+Behavior:
+
+- Four by four transform matrix stored as right, up and forward vectors with a homogeneous column and a translation row.
+
 ## Functions
 
 None.

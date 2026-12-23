@@ -24,14 +24,6 @@ struct NumericWidgetChildView
 
 No docblock yet.
 
-### struct PakOperationLabelItem
-
-```c
-struct PakOperationLabelItem
-```
-
-No docblock yet.
-
 ### struct GameOptionsScreen
 
 ```c
@@ -48,7 +40,17 @@ No docblock yet.
 s32 Menu_SelectPakOperationActionLabel(PakOperationLabelItem *labelItem);
 ```
 
-No docblock yet.
+Chooses the action label of the pak operation row.
+
+Behavior:
+
+- Sets the row text to the label of the current load stage, and to the default label for a stage outside the known ones.
+
+Parameters:
+
+- `labelItem`: row to label.
+
+Returns: zero.
 
 ### Menu_CreateEuJoinOptions
 
@@ -56,7 +58,17 @@ No docblock yet.
 s32 Menu_CreateEuJoinOptions(void *handle);
 ```
 
-No docblock yet.
+Creates the join options screen of the European build.
+
+Behavior:
+
+- Allocates the course options state and builds the option widgets of the join screen.
+
+Parameters:
+
+- `handle`: screen that hosts the options.
+
+Returns: zero.
 
 ### tabRes_menuAnimatetaboptionsmenu
 
@@ -72,7 +84,13 @@ No docblock yet.
 s32 Menu_AnimateTabOptionsMenu(void);
 ```
 
-No docblock yet.
+Animates the tabbed options menu each frame.
+
+Behavior:
+
+- Runs the open and close animation of the pages and moves to the chosen page once the transition ends.
+
+Returns: zero.
 
 ### Menu_ReturnZeroEuropean
 
@@ -80,7 +98,13 @@ No docblock yet.
 int Menu_ReturnZeroEuropean(void);
 ```
 
-No docblock yet.
+Placeholder menu hook of the European build.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Menu_ReturnZeroGerman
 
@@ -88,7 +112,13 @@ No docblock yet.
 int Menu_ReturnZeroGerman(void);
 ```
 
-No docblock yet.
+Placeholder menu hook of the German build.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Menu_DrawClippedWidgetSiblings
 
@@ -96,7 +126,16 @@ No docblock yet.
 void Menu_DrawClippedWidgetSiblings(void *widget, sm_dldc args);
 ```
 
-No docblock yet.
+Draws the visible siblings of a widget inside its clip.
+
+Behavior:
+
+- Draws nothing when the bounds are off screen, narrows the clip rectangle to the widget when it asks for clipping, and restores the clip after drawing.
+
+Parameters:
+
+- `widget`: parent widget.
+- `args`: draw context of the parent.
 
 ### Menu_DispatchGermanJoinOptionsEvent
 
@@ -104,7 +143,21 @@ No docblock yet.
 s32 Menu_DispatchGermanJoinOptionsEvent(MenuWidget *pThis, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Routes an event to the join options handlers of the German build.
+
+Behavior:
+
+- Calls the first handler whose event matches and whose actor kind matches or is the wildcard 30000.
+
+Parameters:
+
+- `pThis`: widget that received the event.
+- `event`: event kind.
+- `eventData`: first event value.
+- `eventValue`: second event value.
+- `eventContext`: third event value.
+
+Returns: the result of the handler that took the event, or zero.
 
 ### Menu_CreateEuropeanSettingsPage
 
@@ -112,7 +165,13 @@ No docblock yet.
 s32 Menu_CreateEuropeanSettingsPage(void);
 ```
 
-No docblock yet.
+Builds the settings page of the European build.
+
+Behavior:
+
+- Creates the lists, slider and title of the page and sets them to the saved game settings.
+
+Returns: zero.
 
 ### Menu_CreateSessionSettingsControls
 
@@ -120,7 +179,13 @@ No docblock yet.
 s32 Menu_CreateSessionSettingsControls(void);
 ```
 
-No docblock yet.
+Builds the controls of the session settings page.
+
+Behavior:
+
+- Creates the two lists and the slider and sets them to the saved game settings.
+
+Returns: zero.
 
 ### Menu_OpenLocalizedGameOptions
 
@@ -128,7 +193,17 @@ No docblock yet.
 s32 Menu_OpenLocalizedGameOptions(void *node);
 ```
 
-No docblock yet.
+Opens the game options page in the selected language.
+
+Behavior:
+
+- Creates the option widgets of the page and sets each one to the saved game settings.
+
+Parameters:
+
+- `node`: screen that hosts the page.
+
+Returns: zero.
 
 ### Selection_DestroyUsCharacterSelectionMenu
 
@@ -136,7 +211,13 @@ No docblock yet.
 s32 Selection_DestroyUsCharacterSelectionMenu(void);
 ```
 
-No docblock yet.
+Destroys the character selection menu of the North American build.
+
+Behavior:
+
+- Frees the menu state, activates the controller state and sets the menu model flag to 2.
+
+Returns: zero.
 
 ### Selection_ActivateCharacterSelectionMode
 
@@ -144,7 +225,13 @@ No docblock yet.
 s32 Selection_ActivateCharacterSelectionMode(void);
 ```
 
-No docblock yet.
+Switches on the character selection mode.
+
+Behavior:
+
+- Sets the menu model flag to 1 and plays the selection sound.
+
+Returns: zero.
 
 ### Selection_DestroyCharacterSelectionMenu
 
@@ -152,7 +239,13 @@ No docblock yet.
 s32 Selection_DestroyCharacterSelectionMenu(void);
 ```
 
-No docblock yet.
+Destroys the character selection menu.
+
+Behavior:
+
+- Frees the menu state, activates the controller state and sets the menu model flag to 2.
+
+Returns: zero.
 
 ### Selection_HandleCharacterVariantCycle
 
@@ -160,7 +253,20 @@ No docblock yet.
 int Selection_HandleCharacterVariantCycle(int element, int eventId, unsigned int message, int extra);
 ```
 
-No docblock yet.
+Handles the variant cycle message of the character selection.
+
+Behavior:
+
+- Reacts only to message type 3 with extra value 0 and moves the entry to its next character variant.
+
+Parameters:
+
+- `element`: menu element, not used.
+- `eventId`: event id, not used.
+- `message`: message word.
+- `extra`: extra value.
+
+Returns: nonzero when the message was handled.
 
 ### Selection_ReturnCharacterEventZeroA
 
@@ -168,7 +274,13 @@ No docblock yet.
 s32 Selection_ReturnCharacterEventZeroA(void);
 ```
 
-No docblock yet.
+Placeholder character selection event handler.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Selection_ReturnCharacterEventZeroB
 
@@ -176,7 +288,13 @@ No docblock yet.
 s32 Selection_ReturnCharacterEventZeroB(void);
 ```
 
-No docblock yet.
+Placeholder character selection event handler.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Selection_ReturnCharacterEventZeroC
 
@@ -184,7 +302,13 @@ No docblock yet.
 s32 Selection_ReturnCharacterEventZeroC(void);
 ```
 
-No docblock yet.
+Placeholder character selection event handler.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Selection_ReturnCharacterEventZeroD
 
@@ -192,7 +316,13 @@ No docblock yet.
 s32 Selection_ReturnCharacterEventZeroD(void);
 ```
 
-No docblock yet.
+Placeholder character selection event handler.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Selection_CancelCharacterConfirmation
 
@@ -200,7 +330,19 @@ No docblock yet.
 s32 Selection_CancelCharacterConfirmation(s32 element, s32 eventId, s32 entryId);
 ```
 
-No docblock yet.
+Cancels the character choice that waits for confirmation.
+
+Behavior:
+
+- Returns the entry to its choosing state so the player can pick again.
+
+Parameters:
+
+- `element`: menu element, not used.
+- `eventId`: event id, not used.
+- `entryId`: id of the entry to cancel.
+
+Returns: zero.
 
 ### Selection_ReadSelectionSlot
 
@@ -208,7 +350,19 @@ No docblock yet.
 s32 Selection_ReadSelectionSlot(s32 unusedFirst, s32 unusedSecond, s32 packedPlayer);
 ```
 
-No docblock yet.
+Reads the selected slot of a player.
+
+Behavior:
+
+- Reads the current choice only and changes nothing.
+
+Parameters:
+
+- `unusedFirst`: argument, not used.
+- `unusedSecond`: argument, not used.
+- `packedPlayer`: packed player word.
+
+Returns: the choice of the player.
 
 ### Selection_DispatchCharacterSelectionEvent
 
@@ -216,7 +370,21 @@ No docblock yet.
 s32 Selection_DispatchCharacterSelectionEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-No docblock yet.
+Routes an event to the character selection handlers.
+
+Behavior:
+
+- Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+
+Parameters:
+
+- `widget`: widget that received the event.
+- `eventId`: event kind.
+- `eventData0`: first event value.
+- `eventData1`: second event value.
+- `eventData2`: third event value.
+
+Returns: the result of the handler that took the event, or zero.
 
 ### Menu_FinishTabOptionsTransition
 
@@ -224,7 +392,19 @@ No docblock yet.
 s32 Menu_FinishTabOptionsTransition(void *item, s32 eventId, s32 event);
 ```
 
-No docblock yet.
+Finishes the transition of the tabbed options menu.
+
+Behavior:
+
+- Applies the choices of the page to the game settings and the human players when the transition ends.
+
+Parameters:
+
+- `item`: menu item.
+- `eventId`: event id.
+- `event`: event code.
+
+Returns: zero.
 
 ### Menu_SwitchToOptionsScreen
 
@@ -232,7 +412,11 @@ No docblock yet.
 void Menu_SwitchToOptionsScreen(void);
 ```
 
-No docblock yet.
+Switches to the options screen.
+
+Behavior:
+
+- Turns off the controller state and moves the screen manager to screen 22.
 
 ### Menu_CommitOptionsPage
 
@@ -240,7 +424,11 @@ No docblock yet.
 void Menu_CommitOptionsPage(void);
 ```
 
-No docblock yet.
+Saves the options page into the game settings.
+
+Behavior:
+
+- Writes the two player screen preference and the other list choices of the page back to the settings.
 
 ### Menu_CommitCompactOptionsPage
 
@@ -248,7 +436,11 @@ No docblock yet.
 void Menu_CommitCompactOptionsPage(void);
 ```
 
-No docblock yet.
+Saves the compact options page into the game settings.
+
+Behavior:
+
+- Writes the list choices of the compact page back to the settings.
 
 ### Menu_CommitTabOptionsPage
 
@@ -256,7 +448,11 @@ No docblock yet.
 void Menu_CommitTabOptionsPage(void);
 ```
 
-No docblock yet.
+Saves the tabbed options page into the game settings.
+
+Behavior:
+
+- Writes the list choices of the tabbed page back to the settings.
 
 ### Menu_CreateSettingsPage
 
@@ -264,7 +460,13 @@ No docblock yet.
 s32 Menu_CreateSettingsPage(void);
 ```
 
-No docblock yet.
+Builds the settings page.
+
+Behavior:
+
+- Creates the lists, slider and title of the page and sets them to the saved game settings.
+
+Returns: zero.
 
 ### Menu_DestroyOptionsPage
 
@@ -272,12 +474,18 @@ No docblock yet.
 s32 Menu_DestroyOptionsPage(void);
 ```
 
-No docblock yet.
+Destroys the options page.
+
+Behavior:
+
+- Frees the page state so no state remains.
+
+Returns: zero.
 
 ---
 
 ## Related
 
-- Uses: [callback](../Include/Common/callback.md), [game_session](../Include/Common/game_session.md), [player_join_requests](../Include/Common/player_join_requests.md), [statepair](../Include/Common/statepair.md), [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [Include/Menu/menu](../Include/Menu/menu.md), [scroll](../Include/Menu/scroll.md), [rangenode](../Include/Render/rangenode.md), [types](../Include/types.md), [defs](Engine/defs.md), [menuimage](Frontend/menuimage.md), [N64_Eng](Ui/Quag/N64_Eng.md), [TSMOS](Ui/Tsmos/TSMOS.md)
+- Uses: [callback](../Include/Common/callback.md), [game_session](../Include/Common/game_session.md), [player_join_requests](../Include/Common/player_join_requests.md), [statepair](../Include/Common/statepair.md), [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [Include/Menu/menu](../Include/Menu/menu.md), [scroll](../Include/Menu/scroll.md), [rangenode](../Include/Render/rangenode.md), [menu_layouts](../Include/menu_layouts.md), [types](../Include/types.md), [defs](Engine/defs.md), [menuimage](Frontend/menuimage.md), [N64_Eng](Ui/Quag/N64_Eng.md), [TSMOS](Ui/Tsmos/TSMOS.md)
 - Used By: none
 - Related Blobs: none

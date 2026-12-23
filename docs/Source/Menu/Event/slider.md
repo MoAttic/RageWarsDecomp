@@ -26,7 +26,20 @@ No docblock yet.
 s32 Event_HandleSliderMessage(Slider *slider, s32 msg, s32 value, s32 inputState);
 ```
 
-No docblock yet.
+Handles one message for a slider widget, clamping its value into range first.
+
+Behavior:
+
+- Steps the slider up or down by its step while the input is held, always keeps the value inside the minimum and maximum, and answers read messages with the requested field.
+
+Parameters:
+
+- `slider`: slider widget.
+- `msg`: message code.
+- `value`: value carried by a write message.
+- `inputState`: nonzero while the input is pressed.
+
+Returns: the answer to a read message, otherwise zero.
 
 ---
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](debug_value_labels.md) | [Up](../../Home.md) | [Next](scene_emac_text.md)
+[Prev](geometry_layouts.md) | [Up](../../Home.md) | [Next](lighting_layouts.md)
 
 # light_volume_lookup
 

@@ -18,7 +18,7 @@ None.
 static inline void resetRoundExtra(void);
 ```
 
-No docblock yet.
+Resets the artsend texture state, in the us-rev1 build only.
 
 ### clearRoundExtra
 
@@ -26,7 +26,7 @@ No docblock yet.
 static inline void clearRoundExtra(void);
 ```
 
-No docblock yet.
+Clears the round start word, in the us-rev1 build only.
 
 ### roundTimerConstant
 
@@ -34,7 +34,9 @@ No docblock yet.
 static inline f32 roundTimerConstant(void);
 ```
 
-No docblock yet.
+Returns the round transition timer constant of the build.
+
+Returns: The round transition timer.
 
 ### stopRoundPlatform
 
@@ -42,7 +44,7 @@ No docblock yet.
 static inline void stopRoundPlatform(void);
 ```
 
-No docblock yet.
+Stops the round platform by initializing the frontend menus.
 
 ### gameplayTransitionEnabled
 
@@ -50,7 +52,13 @@ No docblock yet.
 static inline s32 gameplayTransitionEnabled(u8 flag);
 ```
 
-No docblock yet.
+Tells whether the round transition runs, taking the player flag as is.
+
+Parameters:
+
+- `flag`: Player gate flag.
+
+Returns: The flag value.
 
 ### gameplayResetMessage
 
@@ -58,7 +66,13 @@ No docblock yet.
 static inline u8 *gameplayResetMessage(u8 language);
 ```
 
-No docblock yet.
+Returns the round reset message text.
+
+Parameters:
+
+- `language`: Language index, unused.
+
+Returns: The reset message.
 
 ### gameplayReleaseMessage
 
@@ -66,7 +80,13 @@ No docblock yet.
 static inline u8 *gameplayReleaseMessage(u8 language);
 ```
 
-No docblock yet.
+Returns the pickup effect cleared message text.
+
+Parameters:
+
+- `language`: Language index, unused.
+
+Returns: The release message.
 
 ### gameplayMessageContext
 
@@ -74,7 +94,13 @@ No docblock yet.
 static inline void *gameplayMessageContext(s32 *context);
 ```
 
-No docblock yet.
+Returns the message context: the frontend screen status.
+
+Parameters:
+
+- `context`: Caller context, unused.
+
+Returns: Pointer to the frontend screen status.
 
 ---
 

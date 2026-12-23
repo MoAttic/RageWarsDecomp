@@ -16,6 +16,10 @@ struct Anim
 
 No docblock yet.
 
+Behavior:
+
+- Tracks playback of one animation, with the current and next frame, frame count, blend flag and resource pointer.
+
 ### struct Pack
 
 ```c
@@ -24,6 +28,10 @@ struct Pack
 
 No docblock yet.
 
+Behavior:
+
+- Header of a packed resource holding an entry count followed by the offset of each entry.
+
 ### struct CGameAnimateState_t
 
 ```c
@@ -31,6 +39,10 @@ struct CGameAnimateState_t
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Playback state of a game animation with a float time, current and next frame, frame count and resource pointer.
 
 ## Functions
 

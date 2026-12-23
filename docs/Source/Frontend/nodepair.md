@@ -18,7 +18,13 @@ None.
 s32 Frontend_WrapNodePairUsRev1(void);
 ```
 
-No docblock yet.
+Wraps the two button widgets 986 and 987.
+
+Behavior:
+
+- Wraps the two button widgets of the pair so they follow the menu layout.
+
+Returns: always zero.
 
 ### Frontend_WrapNodePairUs
 
@@ -26,7 +32,13 @@ No docblock yet.
 int Frontend_WrapNodePairUs(void);
 ```
 
-No docblock yet.
+Wraps the two button widgets 986 and 987.
+
+Behavior:
+
+- Wraps the two button widgets of the pair so they follow the menu layout.
+
+Returns: always zero.
 
 ### Frontend_WrapNodePairEuropean
 
@@ -34,7 +46,13 @@ No docblock yet.
 int Frontend_WrapNodePairEuropean(void);
 ```
 
-No docblock yet.
+Wraps the two button widgets 986 and 987.
+
+Behavior:
+
+- Wraps the two button widgets of the pair so they follow the menu layout.
+
+Returns: always zero.
 
 ### Frontend_WrapNodePairGerman
 
@@ -42,7 +60,13 @@ No docblock yet.
 int Frontend_WrapNodePairGerman(void);
 ```
 
-No docblock yet.
+Wraps the two button widgets 980 and 981.
+
+Behavior:
+
+- Wraps the two button widgets of the German pair so they follow the menu layout.
+
+Returns: always zero.
 
 ---
 

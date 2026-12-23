@@ -14,7 +14,11 @@ Source: `Include/Engine/Virtual/vhandler.h`, `Source/Engine/Virtual/vhandler.c`
 struct VirtualRegionOwnerState
 ```
 
-No docblock yet.
+State of the owner of a virtual region.
+
+Behavior:
+
+- Holds the owner handle and the queue its page requests are sent to.
 
 ### struct RegionDesc
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct RegionDesc
 ```
 
-No docblock yet.
+Description of a virtual region.
+
+Behavior:
+
+- Holds the region size, the region record and the page mapping table.
 
 ### struct ResourcePageThread
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ResourcePageThread
 ```
 
-No docblock yet.
+Thread that waits for a resource page.
+
+Behavior:
+
+- Holds the thread state, the TLB slot, and the message and address of the page fault it waits on.
 
 ### struct ResourcePageJob
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ResourcePageJob
 ```
 
-No docblock yet.
+Job that loads one resource page.
+
+Behavior:
+
+- Holds the source address, the byte size, the page number, the page mapping, the waiting thread and the TLB slot of the page.
 
 ### struct PageList
 
@@ -133,7 +149,7 @@ No docblock yet.
 ### appendPage
 
 ```c
-static __inline__ void appendPage(ListNodeNextView *list, ListNodeNextView *node);
+static __inline__ void appendPage(ListHeader *list, ListLink *node);
 ```
 
 No docblock yet.
@@ -221,7 +237,7 @@ No docblock yet.
 ### Virtual_AppendPageChainNode
 
 ```c
-void Virtual_AppendPageChainNode(ListNodeNextView *pageChain, void *nodeStorage);
+void Virtual_AppendPageChainNode(ListHeader *pageChain, void *nodeStorage);
 ```
 
 No docblock yet.
@@ -229,7 +245,7 @@ No docblock yet.
 ### Virtual_PrependPageChainNode
 
 ```c
-void Virtual_PrependPageChainNode(ListNodeNextView *pageChain, ListNodeNextView *pageNode);
+void Virtual_PrependPageChainNode(ListHeader *pageChain, ListLink *pageNode);
 ```
 
 No docblock yet.
@@ -278,6 +294,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sky_layers](../../../Include/Common/sky_layers.md), [virtual_pager](../../../Include/Common/virtual_pager.md), [debug_memory](../../../Include/Io/debug_memory.md), [sky_postscreenmessage](../../../Include/Sched/sky_postscreenmessage.md), [types](../../../Include/types.md), [loader](../Cache/loader.md), [defs](../defs.md), [lists](../lists.md), [Source/Engine/session](../session.md), [textload](../textload.md)
+- Uses: [sky_layers](../../../Include/Common/sky_layers.md), [virtual_pager](../../../Include/Common/virtual_pager.md), [debug_memory](../../../Include/Io/debug_memory.md), [sky_postscreenmessage](../../../Include/Sched/sky_postscreenmessage.md), [types](../../../Include/types.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md), [textload](../textload.md)
 - Used By: none
 - Related Blobs: none

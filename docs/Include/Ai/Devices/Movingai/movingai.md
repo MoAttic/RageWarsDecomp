@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Actionhit/actionhit.md) | [Up](../../../../Home.md) | [Next](../../Nav/farthest.md)
+[Prev](../Actionhit/actionhit.md) | [Up](../../../../Home.md) | [Next](../../Enemies/turretai_layouts.md)
 
 # movingai
 
@@ -14,7 +14,11 @@ Source: `Include/Ai/Devices/Movingai/movingai.h`
 struct GameModeEnableView
 ```
 
-No docblock yet.
+Game mode flag of a session.
+
+Behavior:
+
+- A moving device checks the local play flag stored here to decide whether it works in this match.
 
 ### struct Params
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Params
 ```
 
-No docblock yet.
+Effect parameters made of a vector and a word.
+
+Behavior:
+
+- A spawned effect takes its offset and its extra value from these parameters.
 
 ## Functions
 

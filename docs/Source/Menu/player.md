@@ -18,7 +18,17 @@ None.
 s32 Player_InitPlayerSettingsScreen(s32 root);
 ```
 
-No docblock yet.
+Builds the player settings screen.
+
+Behavior:
+
+- Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+
+Parameters:
+
+- `root`: root screen.
+
+Returns: zero.
 
 ### Player_SelectPlayerSettingsEntry
 
@@ -26,7 +36,15 @@ No docblock yet.
 void Player_SelectPlayerSettingsEntry(s32 entryIndex);
 ```
 
-No docblock yet.
+Shows the stored settings of one player on the settings screen.
+
+Behavior:
+
+- Sets the lists and sliders to the saved values of the slot.
+
+Parameters:
+
+- `entryIndex`: player slot.
 
 ### Player_StorePlayerSettingsEntry
 
@@ -34,7 +52,15 @@ No docblock yet.
 void Player_StorePlayerSettingsEntry(s32 entryIndex);
 ```
 
-No docblock yet.
+Saves the settings screen values of one player.
+
+Behavior:
+
+- Reads the lists and sliders and stores their values for the slot.
+
+Parameters:
+
+- `entryIndex`: player slot.
 
 ### Player_OpenAlternatePlayerSettingsScreen
 
@@ -42,7 +68,17 @@ No docblock yet.
 s32 Player_OpenAlternatePlayerSettingsScreen(void *window);
 ```
 
-No docblock yet.
+Builds the alternate player settings screen.
+
+Behavior:
+
+- Allocates the screen state and creates the button, list and slider widgets for the alternate layout.
+
+Parameters:
+
+- `window`: window that hosts the screen.
+
+Returns: zero.
 
 ### Player_SelectAlternatePlayerSettingsEntry
 
@@ -50,7 +86,15 @@ No docblock yet.
 void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex);
 ```
 
-No docblock yet.
+Shows the stored settings of one player on the alternate screen.
+
+Behavior:
+
+- Sets the lists and sliders to the saved values of the slot.
+
+Parameters:
+
+- `entryIndex`: player slot.
 
 ### Player_StoreAlternatePlayerSettingsEntry
 
@@ -58,7 +102,15 @@ No docblock yet.
 void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex);
 ```
 
-No docblock yet.
+Saves the alternate screen values of one player.
+
+Behavior:
+
+- Reads the lists and sliders and stores their values for the slot.
+
+Parameters:
+
+- `entryIndex`: player slot.
 
 ### Player_FreePlayerSettingsScreen
 
@@ -66,7 +118,13 @@ No docblock yet.
 s32 Player_FreePlayerSettingsScreen(void);
 ```
 
-No docblock yet.
+Frees the player settings screen.
+
+Behavior:
+
+- Releases the screen state so no state remains.
+
+Returns: zero.
 
 ### Player_EmptySettingsEntryHook
 
@@ -74,7 +132,13 @@ No docblock yet.
 s32 Player_EmptySettingsEntryHook(void);
 ```
 
-No docblock yet.
+Placeholder settings entry hook.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Player_UpdatePlayerSettingsExit
 
@@ -82,7 +146,13 @@ No docblock yet.
 s32 Player_UpdatePlayerSettingsExit(void);
 ```
 
-No docblock yet.
+Updates the exit transition of the player settings screen.
+
+Behavior:
+
+- Waits for the transition to end and then switches to the chosen next screen.
+
+Returns: zero.
 
 ### Player_EmptySettingsConfirmHook
 
@@ -90,7 +160,13 @@ No docblock yet.
 s32 Player_EmptySettingsConfirmHook(void);
 ```
 
-No docblock yet.
+Placeholder settings confirm hook.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Player_ConfirmPlayerSettingsEntry
 
@@ -98,7 +174,13 @@ No docblock yet.
 s32 Player_ConfirmPlayerSettingsEntry(void);
 ```
 
-No docblock yet.
+Handles the confirm button of the player settings screen.
+
+Behavior:
+
+- Marks the event handled, saves the entry when the confirm row is focused and starts the fade out.
+
+Returns: zero.
 
 ---
 

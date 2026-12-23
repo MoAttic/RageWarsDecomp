@@ -16,6 +16,10 @@ struct Host
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a sky host actor exposing its stalled flag at offset 0x24 and its speed.
+
 ### struct CROMSkyLayer
 
 ```c
@@ -23,6 +27,10 @@ struct CROMSkyLayer
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Sky layer definition with texture id, tint and environment colors, spin, scale, phase and throttle rates, alpha and flags.
 
 ### struct Effect
 
@@ -32,6 +40,10 @@ struct Effect
 
 No docblock yet.
 
+Behavior:
+
+- Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
+
 ### struct ClipView
 
 ```c
@@ -39,6 +51,10 @@ struct ClipView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Camera clip view with index, hidden flag, depth, view projection matrix, five fan vectors and a clip plane.
 
 ## Functions
 

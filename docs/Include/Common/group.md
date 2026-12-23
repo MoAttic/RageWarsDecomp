@@ -16,6 +16,10 @@ struct GameState
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of the game state exposing the busy flag at its start and the paused flag.
+
 ## Functions
 
 None.

@@ -150,6 +150,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [heap_arena](../../../Include/Common/heap_arena.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [vector4f](../../../Include/Common/vector4f.md), [types](../../../Include/types.md)
+- Uses: [heap_arena](../../../Include/Common/heap_arena.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [vector4f](../../../Include/Common/vector4f.md), [types](../../../Include/types.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

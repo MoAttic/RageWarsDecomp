@@ -18,7 +18,18 @@ None.
 s32 Items_AdjustLanguage(void *first, void *second);
 ```
 
-No docblock yet.
+Steps the language setting from the language menu row.
+
+Behavior:
+
+- Changes the stored language by the requested step and keeps it within the four languages.
+
+Parameters:
+
+- `first`: menu entry, not used.
+- `second`: row that carries the step request.
+
+Returns: zero.
 
 ### CItemValue_BindItemValueField
 
@@ -26,7 +37,17 @@ No docblock yet.
 s32 CItemValue_BindItemValueField(struct ItemValueBindingView *field);
 ```
 
-No docblock yet.
+Binds the alternate language text table to a menu value field.
+
+Behavior:
+
+- Points the field at the alternate language menu text table.
+
+Parameters:
+
+- `field`: value field to bind.
+
+Returns: zero.
 
 ### Items_SetLanguageTextTable
 
@@ -34,7 +55,17 @@ No docblock yet.
 s32 Items_SetLanguageTextTable(struct ItemValueBindingView *field);
 ```
 
-No docblock yet.
+Binds the language menu text table to a menu value field.
+
+Behavior:
+
+- Points the field at the language menu text table.
+
+Parameters:
+
+- `field`: value field to bind.
+
+Returns: zero.
 
 ---
 

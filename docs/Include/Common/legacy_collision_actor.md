@@ -16,6 +16,10 @@ struct Shared_CollisionActor
 
 No docblock yet.
 
+Behavior:
+
+- Actor record used by collision movement, holding type, position, room, vertical velocity, ground height, contact data, angle and status.
+
 ### struct Shared_CollisionProbeState
 
 ```c
@@ -23,6 +27,10 @@ struct Shared_CollisionProbeState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Collision probe state holding a flag word and six result words filled by the collision sweep.
 
 ### struct Shared_CollisionSurface
 
@@ -32,6 +40,10 @@ struct Shared_CollisionSurface
 
 No docblock yet.
 
+Behavior:
+
+- Collision surface record holding the surface identifier and its flag half word.
+
 ### struct Shared_CollisionMoveFrame
 
 ```c
@@ -39,6 +51,10 @@ struct Shared_CollisionMoveFrame
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Working frame of one collision move, holding the actor, sweep reach, start and target points, hit data, probe words and the resulting position.
 
 ## Functions
 

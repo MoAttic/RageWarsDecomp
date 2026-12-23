@@ -14,7 +14,11 @@ Source: `Include/Camera/fade_and_color_blend_views.h`
 struct ViewFlags
 ```
 
-No docblock yet.
+The flag word of a view.
+
+Behavior:
+
+- A view's drawing options are read from this flag word.
 
 ### struct ColorBlendRecord
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ColorBlendRecord
 ```
 
-No docblock yet.
+A color keyframe of an area's environment.
+
+Behavior:
+
+- The view color changes toward the keyframe color over its period, and a held color keeps it steady.
 
 ### struct Overlay
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Overlay
 ```
 
-No docblock yet.
+A screen overlay with its fade timings.
+
+Behavior:
+
+- An overlay fades in, holds and fades out by the timings stored here and never gets more opaque than its maximum.
 
 ### struct ShakeEmitterChannelView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ShakeEmitterChannelView
 ```
 
-No docblock yet.
+A shake emitter with its position, scale and three channels.
+
+Behavior:
+
+- An emitter shakes the camera along three channels, and each has its own value and rate.
 
 ### struct LensFlareEffectState
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct LensFlareEffectState
 ```
 
-No docblock yet.
+The state of a lens flare effect.
+
+Behavior:
+
+- A lens flare is shown or hidden by its enabled word, and its scale and angle start from defaults.
 
 ### struct ThreeChannels
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct ThreeChannels
 ```
 
-No docblock yet.
+Three color channels of a screen effect.
+
+Behavior:
+
+- A screen effect takes its red, green and blue values from these three bytes.
 
 ### struct Rotation
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct Rotation
 ```
 
-No docblock yet.
+A rotation of four floats that can also be read as four words.
+
+Behavior:
+
+- The same rotation can be handled as numbers or copied as raw words.
 
 ### struct TransformVector
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct TransformVector
 ```
 
-No docblock yet.
+A vector that can also be read as three words.
+
+Behavior:
+
+- The same vector can be handled as numbers or copied as raw words.
 
 ## Functions
 

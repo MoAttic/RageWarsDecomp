@@ -14,7 +14,11 @@ Source: `Include/Menu/pak_directory_views.h`
 struct PakDirectoryEntryKindView
 ```
 
-No docblock yet.
+Partial view of a pak directory entry with its kind byte at offset 0x11 and its subtype after it.
+
+Behavior:
+
+- Tells the pak browser what kind of note a directory entry holds.
 
 ### struct Device
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Device
 ```
 
-No docblock yet.
+An opaque 0x68 byte pak device record.
+
+Behavior:
+
+- Reserves the space of one controller pak device that the pak code passes around as one block.
 
 ### struct PakDirectory
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct PakDirectory
 ```
 
-No docblock yet.
+A pak directory with its free note count and its 16 note states.
+
+Behavior:
+
+- Lists the notes on a controller pak and how many more fit, which the pak browser reads to show the directory.
 
 ## Functions
 

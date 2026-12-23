@@ -14,7 +14,11 @@ Source: `Include/Frontend/frontend.h`
 struct Pool
 ```
 
-No docblock yet.
+Resource node pool: word 0 is the free-node count, word 0x11 the frame stamp; the cache record g_resourceRecencyList sits 0xBCC bytes below.
+
+Behavior:
+
+- Tracks how many resource nodes are free and the use counter that stamps recently used nodes, which the resource cache reads when it picks a node to reuse.
 
 ### struct FrontendArchiveHandleView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct FrontendArchiveHandleView
 ```
 
-No docblock yet.
+Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.
+
+Behavior:
+
+- Lets frontend code read the open archive handle stored in a larger screen object.
 
 ### struct FieldRow
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct FieldRow
 ```
 
-No docblock yet.
+One 12 byte row of a frontend table that leads with a value word.
+
+Behavior:
+
+- Gives frontend code access to the leading value of each row in a field table.
 
 ### struct sm_font_char
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct sm_font_char
 ```
 
-No docblock yet.
+Font records contain a four-byte header and 147 eight-byte glyph records.
+
+Behavior:
+
+- Describes one glyph of a font, where its bitmap data sits and its width, height, physical width and baseline offset for text layout.
 
 ### struct GlyphBuffer
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct GlyphBuffer
 ```
 
-No docblock yet.
+A font glyph table: a header word followed by 147 glyph records.
+
+Behavior:
+
+- Holds the glyph records of a loaded font, which text drawing indexes to find each character's size and bitmap offset.
 
 ### struct MenuWidget
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct MenuWidget
 ```
 
-No docblock yet.
+A menu widget node in the sibling and child tree of a frontend screen.
+
+Behavior:
+
+- Holds a widget's tree links, resource id, kind, flags, position, size, alpha and value, plus the cell grid fields used by grid widgets, which screen layout and input code read and update.
 
 ### struct TextSpriteGlyphKey
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct TextSpriteGlyphKey
 ```
 
-No docblock yet.
+Partial view of a text sprite whose only named field is the glyph key at offset 0x14.
+
+Behavior:
+
+- Lets the text renderer read the glyph key of a queued sprite.
 
 ### struct StateFlags
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct StateFlags
 ```
 
-No docblock yet.
+A pair of halfwords holding a state value and its flags.
+
+Behavior:
+
+- Carries a state value with its flag bits for frontend screens that test or set them together.
 
 ### struct StateFrontendUpdateOptionsPageExit
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct StateFrontendUpdateOptionsPageExit
 ```
 
-No docblock yet.
+State record of the options page whose menu pointer sits at offset 0 and exit value at offset 0x20.
+
+Behavior:
+
+- Gives the options page update access to its menu and the value that decides how it exits.
 
 ### struct ListScreenRecord
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct ListScreenRecord
 ```
 
-No docblock yet.
+One player slot record of a list screen, 0x96 bytes with the active flag at 0x78 and the controller, character, costume and bot flag after it.
+
+Behavior:
+
+- Describes who occupies a player slot on the roster screens, so they can show the slot's controller, selected character and costume and whether it is a bot.
 
 ### struct ProfileWeaponRowEntry
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct ProfileWeaponRowEntry
 ```
 
-No docblock yet.
+One 28 byte row of the profile weapon table that leads with a value word.
+
+Behavior:
+
+- Gives the profile screen access to the leading value of each weapon row.
 
 ### struct FrontendTextureTimerEntry
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct FrontendTextureTimerEntry
 ```
 
-No docblock yet.
+Use record of one cached menu texture or font, holding its id and whether it is retained.
+
+Behavior:
+
+- Lets the resource cache decide when an unused texture or font can be released.
 
 ### struct Label
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct Label
 ```
 
-No docblock yet.
+Partial view of a label widget whose only named field is the text pointer at offset 0x38.
+
+Behavior:
+
+- Lets frontend code read or replace the string a label widget shows.
 
 ### struct RecordFrontendSetPreviewModel
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct RecordFrontendSetPreviewModel
 ```
 
-No docblock yet.
+Partial view of a preview owner with a count at offset 0 and a model handle at offset 0x34.
+
+Behavior:
+
+- Lets the preview setup read how many previews are present and store the handle of the model it loaded.
 
 ### struct Header
 
@@ -126,7 +182,11 @@ No docblock yet.
 struct Header
 ```
 
-No docblock yet.
+An opaque 204 byte header block.
+
+Behavior:
+
+- Reserves the bytes of a header that frontend code copies or passes around as one unit.
 
 ### struct HudStatusShared_MatchRules
 
@@ -134,7 +194,11 @@ No docblock yet.
 struct HudStatusShared_MatchRules
 ```
 
-No docblock yet.
+The match rule block of the shared settings, holding the time limit, hud visibility, team and squad scores, count rule, squads and markers.
+
+Behavior:
+
+- Tells the hud and results screens which rules the current match runs under and the scores kept for teams and squads.
 
 ### struct Pair14
 
@@ -142,7 +206,11 @@ No docblock yet.
 struct Pair14
 ```
 
-No docblock yet.
+Partial view of a record holding two halfwords at offset 0x14.
+
+Behavior:
+
+- Lets frontend code read the first and second halfword of that pair.
 
 ### struct List
 
@@ -150,7 +218,11 @@ No docblock yet.
 struct List
 ```
 
-No docblock yet.
+Partial view of a list widget that holds its visible size, maximum, cursor, scroll and minimum positions from offset 0x48.
+
+Behavior:
+
+- Gives menu input code the cursor and scroll state of a list, so it can move the selection within its visible window.
 
 ### struct Status
 
@@ -158,7 +230,11 @@ No docblock yet.
 struct Status
 ```
 
-No docblock yet.
+Partial view of a 150 byte player slot status with the active flag at 0x78, the kind at 0x80 and the pending clear flag at 0x91.
+
+Behavior:
+
+- Tells frontend code whether a player slot is active, what kind it is and whether it is waiting to be cleared.
 
 ### struct HudStatusShared_Settings
 
@@ -166,7 +242,11 @@ No docblock yet.
 struct HudStatusShared_Settings
 ```
 
-No docblock yet.
+The shared match settings: flags, selection, hud state, the eight player roster, language, match rules and the human won result.
+
+Behavior:
+
+- Carries the settings chosen on the frontend screens into the match and the outcome back out, and the hud and results screens read it.
 
 ## Functions
 

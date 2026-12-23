@@ -14,7 +14,11 @@ Source: `Include/Ai/Player/playerai_entermovingsequencestate_data.h`
 struct PlayerBodyPositionYawView
 ```
 
-No docblock yet.
+A player body with its position, model and flags.
+
+Behavior:
+
+- Mounted movement reads the body's position, model and flags through this layout.
 
 ## Functions
 

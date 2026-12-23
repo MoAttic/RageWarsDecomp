@@ -16,6 +16,10 @@ struct Brain
 
 No docblock yet.
 
+Behavior:
+
+- Holds computer-player state shared by the frame, pursuit and close-attack updates, including route nodes, goals, target and timers.
+
 ## Functions
 
 None.

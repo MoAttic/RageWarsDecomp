@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Frontend/text_render.md) | [Up](../../Home.md) | [Next](sky_postscaledscreenmessage_data.md)
+[Prev](../Frontend/widget_layouts.md) | [Up](../../Home.md) | [Next](sky_postscaledscreenmessage_data.md)
 
 # eu_screen_message_setup
 

@@ -14,7 +14,11 @@ Source: `Include/Menu/scroll.h`
 struct MenuListWidget
 ```
 
-No docblock yet.
+A list widget with its kind, item extent, owner, ten key entries, current index and count.
+
+Behavior:
+
+- Shows a scrolling list of keys, which the owner moves through by index.
 
 ### struct Scroll
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Scroll
 ```
 
-No docblock yet.
+A scroll record with its bar pointer at offset 0x44, its length, count and current item.
+
+Behavior:
+
+- Tracks the position of a scroll bar over a list, so the list can show the right window of items.
 
 ### struct MenuSliderWidget
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct MenuSliderWidget
 ```
 
-No docblock yet.
+A slider widget with its kind, item extent, bar, length, count, current item and mode.
+
+Behavior:
+
+- Shows a slider whose bar the menu moves over its length, which the options screens use for volume and similar values.
 
 ## Functions
 

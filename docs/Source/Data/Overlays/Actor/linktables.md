@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [Include/Ai/Devices/Movingai/movingai](../../../../Include/Ai/Devices/Movingai/movingai.md), [effectcontribution](../../../../Include/Common/effectcontribution.md), [link](../../../Engine/link.md)
+- Uses: [Include/Ai/Devices/Movingai/movingai](../../../../Include/Ai/Devices/Movingai/movingai.md), [Include/Ai/Nav/Patrol/patrol](../../../../Include/Ai/Nav/Patrol/patrol.md), [effectcontribution](../../../../Include/Common/effectcontribution.md), [link](../../../Engine/link.md)
 - Used By: none
 - Related Blobs: none

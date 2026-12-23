@@ -14,7 +14,11 @@ Source: `Include/Menu/Pak/pak_menu_entries.h`
 struct MenuStyle
 ```
 
-No docblock yet.
+The draw style menu item callbacks receive last: alpha and fade scale the item's intensity.
+
+Behavior:
+
+- Gives menu item callbacks the position, entries, id, alpha, fade and shadow choices they draw with.
 
 ## Functions
 

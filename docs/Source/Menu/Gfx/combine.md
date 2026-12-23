@@ -28,6 +28,10 @@ void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 w, f32 h, u32 col0, u32 c
 
 Draws a gradient quad clipped to the current clip bounds, interpolating the corner colours along each clipped edge before emitting the vertices.
 
+Behavior:
+
+- Fills the part of the quad inside the current clip bounds with a four corner gradient, and draws nothing when the quad is fully clipped.
+
 Parameters:
 
 - `x`: Left edge.
@@ -53,7 +57,15 @@ No docblock yet.
 void Combine_SetCombineMode(s32 mode);
 ```
 
-No docblock yet.
+Selects the color combiner program for one of five modes.
+
+Behavior:
+
+- Does nothing when the mode is already active. Otherwise it emits a pipe sync once per frame and loads the texture, shade or plain combiner program for that mode.
+
+Parameters:
+
+- `mode`: combiner mode from 1 to 5.
 
 ### Combine_SetPrimitiveVertexMode
 
@@ -61,7 +73,15 @@ No docblock yet.
 void Combine_SetPrimitiveVertexMode(s32 mode);
 ```
 
-No docblock yet.
+Selects the vertex mode used by the primitive drawing calls.
+
+Behavior:
+
+- Does nothing when the mode is already active. Mode 9 loads an identity model matrix and four white vertices at the projected origin so later draws land there.
+
+Parameters:
+
+- `mode`: vertex mode.
 
 ### Combine_SetRenderMode
 
@@ -69,7 +89,15 @@ No docblock yet.
 void Combine_SetRenderMode(s32 mode);
 ```
 
-No docblock yet.
+Selects the render mode for the primitive drawing calls.
+
+Behavior:
+
+- Falls back to mode 11 when the combine switch is off, ignores a mode that is already active, and rebuilds the render flags from the texturing, translucency and depth switches.
+
+Parameters:
+
+- `mode`: render mode, 11 for the shaded path and 12 for the flat path.
 
 ### Combine_PipeSync_gfxDrawclippedgradientquad
 
@@ -85,7 +113,15 @@ No docblock yet.
 void Combine_ConfigurePrimitiveRenderFlags(s32 flags);
 ```
 
-No docblock yet.
+Applies a set of render flag groups to the display list.
+
+Behavior:
+
+- Records which flag groups are fully set, then emits one pipe sync and the other mode, geometry mode and render mode commands that match them.
+
+Parameters:
+
+- `flags`: bit mask of two bit flag pairs, a pair counts only when both bits are set.
 
 ### Chunks_PipeSync_gfxDrawclippedgradientquad
 
@@ -157,7 +193,18 @@ No docblock yet.
 s32 Combine_LoadPalette(s32 bits, void *palette);
 ```
 
-No docblock yet.
+Loads a color palette into texture memory for an indexed image.
+
+Behavior:
+
+- Emits the palette load for 4 bit and 8 bit images and switches palette lookup off for 16 bit images.
+
+Parameters:
+
+- `bits`: index width of the image, 4, 8 or 16.
+- `palette`: palette data.
+
+Returns: zero.
 
 ### Combine_BindImageTexture
 
@@ -166,6 +213,10 @@ void Combine_BindImageTexture(struct Texture *image);
 ```
 
 Binds an image as the current combine texture and, when it fits texture memory, emits its tile setup and load. Passing null clears the bound image state.
+
+Behavior:
+
+- Makes the image the texture for later rectangle draws, loading its palette and pixels only when they fit in texture memory.
 
 Parameters:
 
@@ -181,7 +232,24 @@ Note: The 8 bit path reorders its commands: the tile and size setup come before 
 void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width, f32 height, f32 startU, f32 startV, f32 endU, f32 endV, u32 color);
 ```
 
-No docblock yet.
+Draws the bound image into a screen rectangle, cut to the current clip bounds.
+
+Behavior:
+
+- Adjusts the texture coordinates to match the clipped rectangle, and splits the draw into strips when the image needs chunked loading or is mirrored.
+
+Parameters:
+
+- `x`: left edge.
+- `y`: top edge.
+- `unusedDepth`: depth, not used.
+- `width`: rectangle width.
+- `height`: rectangle height.
+- `startU`: left texture coordinate.
+- `startV`: top texture coordinate.
+- `endU`: right texture coordinate.
+- `endV`: bottom texture coordinate.
+- `color`: tint color.
 
 ### Combine_DrawTextureRectangleChunks
 
@@ -190,6 +258,10 @@ void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 star
 ```
 
 Draws the bound image as a screen rectangle in horizontal strips, loading each strip into texture memory with G_LOADBLOCK before its texture rectangle command.
+
+Behavior:
+
+- Draws the bound image across the rectangle in strips that each fit texture memory, and draws nothing for an empty image or an empty rectangle.
 
 Parameters:
 

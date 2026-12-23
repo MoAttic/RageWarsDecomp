@@ -16,6 +16,10 @@ struct Bounds2D37
 
 No docblock yet.
 
+Behavior:
+
+- Axis aligned 2D rectangle that stores minimum and maximum X and Z bounds.
+
 ### struct SceneModelIdTable
 
 ```c
@@ -23,6 +27,10 @@ struct SceneModelIdTable
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Variable length table of 16-bit model ids that a scene switch picks from, with an entry count.
 
 ### struct SceneSwitchDescriptor
 
@@ -32,6 +40,10 @@ struct SceneSwitchDescriptor
 
 No docblock yet.
 
+Behavior:
+
+- Descriptor of a scene change object that holds its type, flags, model id and kind.
+
 ### struct SceneStreamPair
 
 ```c
@@ -39,6 +51,10 @@ struct SceneStreamPair
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Pair of float values that holds a first and a second streamed scene coordinate, such as the camera volume maximum Y and Z.
 
 ## Functions
 

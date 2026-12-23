@@ -18,7 +18,11 @@ None.
 void Items_CacheIdentifierBand(void);
 ```
 
-No docblock yet.
+Caches the resource range of the active actor kind for the menu return.
+
+Behavior:
+
+- Stores the range and marks the controller return as pending.
 
 ### Items_PrepareMenuReturnUs
 
@@ -26,7 +30,11 @@ No docblock yet.
 void Items_PrepareMenuReturnUs(void);
 ```
 
-No docblock yet.
+Prepares the return from the menu for the North American build.
+
+Behavior:
+
+- Stores the resource range of the active actor kind and marks the controller return as pending.
 
 ### Items_PrepareControllerReturnEuX
 
@@ -34,7 +42,11 @@ No docblock yet.
 void Items_PrepareControllerReturnEuX(void);
 ```
 
-No docblock yet.
+Prepares the controller return for the extended European build.
+
+Behavior:
+
+- Stores the resource range of the active actor kind and marks the controller return as not pending.
 
 ### Items_PrepareMenuReturnDe
 
@@ -42,7 +54,11 @@ No docblock yet.
 void Items_PrepareMenuReturnDe(void);
 ```
 
-No docblock yet.
+Prepares the return from the menu for the German build.
+
+Behavior:
+
+- Stores the menu code of the active actor kind and marks the controller return as pending.
 
 ### Items_PrepareControllerReturn
 
@@ -50,7 +66,11 @@ No docblock yet.
 void Items_PrepareControllerReturn(void);
 ```
 
-No docblock yet.
+Prepares the controller return after the menu closes.
+
+Behavior:
+
+- Stores the resource range of the active actor kind and marks the controller return as not pending.
 
 ---
 

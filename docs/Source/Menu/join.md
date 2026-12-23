@@ -8,13 +8,7 @@ Source: `Source/Menu/join.c`
 
 ## Data
 
-### struct EuxDrawItem
-
-```c
-struct EuxDrawItem
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -24,12 +18,22 @@ No docblock yet.
 s32 Menu_CreateEuxJoinOptions(void *window);
 ```
 
-No docblock yet.
+Creates the join options screen of the extended European build.
+
+Behavior:
+
+- Allocates the course options state and builds the option widgets of the join screen.
+
+Parameters:
+
+- `window`: window that hosts the screen.
+
+Returns: zero.
 
 ---
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [join_layouts](../../Include/Menu/join_layouts.md)
 - Used By: none
 - Related Blobs: none

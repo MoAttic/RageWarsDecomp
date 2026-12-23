@@ -16,6 +16,10 @@ struct PlayerSequenceRunEndStateView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays a player record to expose the burst request and the action flag frame counter used at the end of a run.
+
 ### struct PlayerSequenceRunEndActorView
 
 ```c
@@ -24,6 +28,10 @@ struct PlayerSequenceRunEndActorView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays a player actor to expose its scale, pose timer, reaction flags, tint state, overkill value and controller pointer at the end of a run.
+
 ### struct PlayerStrafeVelocityView
 
 ```c
@@ -31,6 +39,10 @@ struct PlayerStrafeVelocityView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a player record to expose its strafe velocity at offset 1700 and its lateral leap speed.
 
 ## Functions
 

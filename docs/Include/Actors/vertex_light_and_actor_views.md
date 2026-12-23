@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Achieve/weapon_unlock_records.md) | [Up](../../Home.md) | [Next](../Ai/early_movement.md)
+[Prev](../Achieve/weapon_unlock_records.md) | [Up](../../Home.md) | [Next](../Ai/cbarrel_layouts.md)
 
 # vertex_light_and_actor_views
 
@@ -73,5 +73,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [lighting](../../Source/Engine/lighting.md)
+- Used By: [lighting](../../Source/Engine/lighting.md), [link](../../Source/Engine/link.md)
 - Related Blobs: none

@@ -16,6 +16,10 @@ struct UnitVp
 
 No docblock yet.
 
+Behavior:
+
+- Viewport descriptor holding four signed 16 bit scale values and four translation values for the display list viewport command.
+
 ### struct UnitVtx
 
 ```c
@@ -23,6 +27,10 @@ struct UnitVtx
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Packed vertex with 16 bit position, flag, texture coordinates and an RGBA color, laid out for the display list vertex command.
 
 ### struct SkyLayerRuntimeView
 
@@ -32,6 +40,10 @@ struct SkyLayerRuntimeView
 
 No docblock yet.
 
+Behavior:
+
+- Runtime state of one sky layer, holding its descriptor, texture scroll offsets, two vertex rows, throttle, phase, depth, scale and opacity.
+
 ### struct Scene
 
 ```c
@@ -39,6 +51,10 @@ struct Scene
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Embedded camera effect pool of four sky layer entries with free and active intrusive lists and an effect mask.
 
 ### struct RaceHeader
 
@@ -48,6 +64,10 @@ struct RaceHeader
 
 No docblock yet.
 
+Behavior:
+
+- Header of a per player camera group, holding the camera allocation, camera array, active and view lists, last mode and layout timer.
+
 ### struct CameraRuntimeMode
 
 ```c
@@ -55,6 +75,10 @@ struct CameraRuntimeMode
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the current camera mode word that the camera update and callback dispatch read.
 
 ### struct Lights
 
@@ -64,6 +88,10 @@ struct Lights
 
 No docblock yet.
 
+Behavior:
+
+- Pair of directional lights, each with a color, a copy of that color and a direction vector in signed bytes.
+
 ### struct SharedCameraOwnerView
 
 ```c
@@ -71,6 +99,10 @@ struct SharedCameraOwnerView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a camera owning actor, exposing its camera handle, movement flags, bob speed and next actor link.
 
 ### struct GameplayCamera
 
@@ -80,6 +112,10 @@ struct GameplayCamera
 
 No docblock yet.
 
+Behavior:
+
+- Complete camera record for one split screen view, holding projection and view matrices, clip planes, bob, shake, fade, floor sampling, lights and effect pool state.
+
 ### struct SharedCameraRenderView
 
 ```c
@@ -87,6 +123,10 @@ struct SharedCameraRenderView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Render view that embeds a gameplay camera after the render mode words and ends with the camera runtime mode.
 
 ### struct CameraFloorSurfaceView
 
@@ -96,6 +136,10 @@ struct CameraFloorSurfaceView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a floor polygon that exposes the surface type the camera samples.
+
 ### struct Shared_CameraModeCallback
 
 ```c
@@ -103,6 +147,10 @@ struct Shared_CameraModeCallback
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Table entry holding the function pointer that the camera calls for a given camera mode.
 
 ### struct MessageBuffer
 
@@ -112,6 +160,10 @@ struct MessageBuffer
 
 No docblock yet.
 
+Behavior:
+
+- Allocation handle with first index and count describing the message storage that follows an owner's primary camera.
+
 ### struct ScreenMessageOwner
 
 ```c
@@ -119,6 +171,10 @@ struct ScreenMessageOwner
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Per player screen message owner combining a camera group header, the primary camera, message storage and eight shake effects with free and active lists.
 
 ## Functions
 

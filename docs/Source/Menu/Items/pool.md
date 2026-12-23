@@ -18,7 +18,15 @@ None.
 void Pool_InitEntryPool(Scene *pool);
 ```
 
-No docblock yet.
+Prepares the four entry pool of a scene.
+
+Behavior:
+
+- Leaves all four entries on the free list, the active list empty and the effect mask cleared.
+
+Parameters:
+
+- `pool`: scene that owns the entries.
 
 ---
 

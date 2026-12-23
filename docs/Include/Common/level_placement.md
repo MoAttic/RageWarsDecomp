@@ -16,6 +16,10 @@ struct Shared_Placed
 
 No docblock yet.
 
+Behavior:
+
+- Placed object record holding its world position, spawn heading, kind and model section index.
+
 ## Functions
 
 None.

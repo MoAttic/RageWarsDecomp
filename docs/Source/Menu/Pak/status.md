@@ -24,7 +24,17 @@ No docblock yet.
 s32 Status_FormatRightAlignedPreviewName(struct Field *item);
 ```
 
-No docblock yet.
+Writes the previewed note name into a status field, right aligned.
+
+Behavior:
+
+- Shows the default preview name when preview defaults are on, and otherwise the eight character name padded with spaces on the left.
+
+Parameters:
+
+- `item`: status field.
+
+Returns: zero.
 
 ### Status_UpdateStatusText
 
@@ -32,7 +42,17 @@ No docblock yet.
 s32 Status_UpdateStatusText(struct Field *item);
 ```
 
-No docblock yet.
+Refreshes the note type text of the status screen.
+
+Behavior:
+
+- Shows the default type label when preview defaults are on, and otherwise the label of the previewed note type.
+
+Parameters:
+
+- `item`: status field.
+
+Returns: zero.
 
 ---
 

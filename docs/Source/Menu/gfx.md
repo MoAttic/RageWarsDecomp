@@ -50,7 +50,20 @@ No docblock yet.
 void Rect_DrawRect(f32 x, f32 y, f32 z, f32 width, f32 height, u32 color);
 ```
 
-No docblock yet.
+Draws a filled rectangle.
+
+Behavior:
+
+- Draws the rectangle through the clipped image path with the full texture area, so the clip bounds apply.
+
+Parameters:
+
+- `x`: left edge.
+- `y`: top edge.
+- `z`: depth.
+- `width`: rectangle width.
+- `height`: rectangle height.
+- `color`: fill color.
 
 ### Rect_DrawGradientRectangle
 
@@ -58,7 +71,23 @@ No docblock yet.
 void Rect_DrawGradientRectangle(f32 x, f32 y, s32 depth, f32 z, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 ```
 
-No docblock yet.
+Draws a rectangle with a four color gradient.
+
+Behavior:
+
+- Sets the shaded render and combine modes first and then draws the rectangle with the corner colors.
+
+Parameters:
+
+- `x`: left edge.
+- `y`: top edge.
+- `depth`: depth value.
+- `z`: rectangle width.
+- `a4`: rectangle height.
+- `a5`: first corner color.
+- `a6`: second corner color.
+- `a7`: third corner color.
+- `a8`: fourth corner color.
 
 ### Rect_ResetRenderState
 
@@ -66,7 +95,11 @@ No docblock yet.
 void Rect_ResetRenderState(void);
 ```
 
-No docblock yet.
+Clears the cached render state.
+
+Behavior:
+
+- Forgets every cached combine, tile and render mode, so the next draw reloads them. It does nothing when the state is already clear.
 
 ### Rect_SetTexturePerspectiveMode
 
@@ -74,7 +107,15 @@ No docblock yet.
 void Rect_SetTexturePerspectiveMode(s32 mode);
 ```
 
-No docblock yet.
+Selects the texture filtering and perspective mode.
+
+Behavior:
+
+- Does nothing when the mode is already active, and otherwise emits the other mode command for it after a pipe sync.
+
+Parameters:
+
+- `mode`: texture tile mode.
 
 ### Rect_SetTextureMode
 
@@ -82,7 +123,15 @@ No docblock yet.
 void Rect_SetTextureMode(s32 mode);
 ```
 
-No docblock yet.
+Selects the texture render mode.
+
+Behavior:
+
+- Falls back to mode 14 when translucency is off, ignores a mode that is already active and otherwise emits the render mode command after a pipe sync.
+
+Parameters:
+
+- `mode`: texture render mode.
 
 ### Rect_SyncPipeline
 
@@ -90,7 +139,11 @@ No docblock yet.
 void Rect_SyncPipeline(void);
 ```
 
-No docblock yet.
+Emits a pipe sync once.
+
+Behavior:
+
+- Adds a pipe sync to the display list unless one is already pending.
 
 ### Rect_ResetPipelineSync
 
@@ -98,7 +151,11 @@ No docblock yet.
 void Rect_ResetPipelineSync(void);
 ```
 
-No docblock yet.
+Clears the pending pipe sync flag.
+
+Behavior:
+
+- Lets the next state change emit a new pipe sync.
 
 ### Rect_SetPackedColor
 
@@ -106,7 +163,15 @@ No docblock yet.
 void Rect_SetPackedColor(u32 color);
 ```
 
-No docblock yet.
+Sets the color used for rectangles.
+
+Behavior:
+
+- Does nothing when the color is already set, and otherwise emits the fill color command.
+
+Parameters:
+
+- `color`: packed color.
 
 ### Rect_EmitTextureRect
 
@@ -114,7 +179,22 @@ No docblock yet.
 void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 startU, f32 startV, f32 endU, f32 endV);
 ```
 
-No docblock yet.
+Emits a texture rectangle command.
+
+Behavior:
+
+- Converts the edges and texture coordinates to the fixed point values of the command and appends it to the display list.
+
+Parameters:
+
+- `left`: left edge in screen pixels.
+- `top`: top edge in screen pixels.
+- `right`: right edge in screen pixels.
+- `bottom`: bottom edge in screen pixels.
+- `startU`: left texture coordinate.
+- `startV`: top texture coordinate.
+- `endU`: right texture coordinate.
+- `endV`: bottom texture coordinate.
 
 ### Gfx_GetNormalizedCounter
 
@@ -122,7 +202,13 @@ No docblock yet.
 f64 Gfx_GetNormalizedCounter(void);
 ```
 
-No docblock yet.
+Reads the system timer in seconds.
+
+Behavior:
+
+- Divides the hardware counter by the counter frequency.
+
+Returns: the elapsed time as a double.
 
 ### Gfx_GetConvertedCounterRatio
 
@@ -130,7 +216,13 @@ No docblock yet.
 f64 Gfx_GetConvertedCounterRatio(void);
 ```
 
-No docblock yet.
+Reads the system timer in seconds.
+
+Behavior:
+
+- Divides the hardware counter by the counter frequency.
+
+Returns: the elapsed time as a double.
 
 ---
 

@@ -32,7 +32,11 @@ No docblock yet.
 void Visdata_EmptyInitializeHookUs(void);
 ```
 
-Perform no operation.
+Visibility data initialize hook of the US build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Visdata_EmptyInitializeHookSecondUs
 
@@ -40,7 +44,11 @@ Perform no operation.
 void Visdata_EmptyInitializeHookSecondUs(void);
 ```
 
-Perform no operation.
+Second visibility data initialize hook of the US build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Visdata_EmptyHookEu
 
@@ -48,7 +56,11 @@ Perform no operation.
 void Visdata_EmptyHookEu(void);
 ```
 
-No docblock yet.
+Visibility data hook of the EU build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Visdata_EmptyHookEuX
 
@@ -56,7 +68,11 @@ No docblock yet.
 void Visdata_EmptyHookEuX(void);
 ```
 
-Perform no operation.
+Visibility data hook of the EU X build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Visdata_EmptyReleaseHookUs
 
@@ -64,7 +80,11 @@ Perform no operation.
 void Visdata_EmptyReleaseHookUs(void);
 ```
 
-Perform no operation.
+Visibility data release hook of the US build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Visdata_EmptyReleaseHookSecondUs
 
@@ -72,7 +92,11 @@ Perform no operation.
 void Visdata_EmptyReleaseHookSecondUs(void);
 ```
 
-Perform no operation.
+Second visibility data release hook of the US build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ---
 

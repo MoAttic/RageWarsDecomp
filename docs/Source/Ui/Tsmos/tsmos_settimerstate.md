@@ -18,7 +18,15 @@ None.
 void Tsmos_SetTimerState(int timerState);
 ```
 
-Store the active value and reset its timer to sixty.
+Stores the timer state and resets the transition countdown to 60.
+
+Behavior:
+
+- Selects the frontend timer state and restarts the transition countdown at 60.
+
+Parameters:
+
+- `timerState`: state to store.
 
 ---
 

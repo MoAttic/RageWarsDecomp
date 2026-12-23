@@ -16,6 +16,10 @@ struct TargetPakDisablePreviewSelection
 
 No docblock yet.
 
+Behavior:
+
+- Views a pak preview target and exposes the two selection words at offsets 0xA8 and 0xD0 that disabling the preview clears.
+
 ## Functions
 
 None.

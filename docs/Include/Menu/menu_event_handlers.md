@@ -14,7 +14,11 @@ Source: `Include/Menu/menu_event_handlers.h`
 struct PakActionLabelView
 ```
 
-No docblock yet.
+Partial view of a pak action label whose text pointer sits at offset 0x14.
+
+Behavior:
+
+- Lets the pak label handlers read and replace the text of an action label.
 
 ## Functions
 

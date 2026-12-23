@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Build/earlier_menu.md) | [Up](../../../Home.md) | [Next](Batch/batch_symbols.md)
+[Prev](../Build/earlier_menu.md) | [Up](../../../Home.md) | [Next](player_layouts.md)
 
 # game_and_player_options
 
@@ -14,7 +14,11 @@ Source: `Include/Menu/Items/game_and_player_options.h`
 struct CPlayerOptions
 ```
 
-No docblock yet.
+The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player records CPlayerOptions_t; these are views of them with the debug member names and types.
+
+Behavior:
+
+- Holds one player's saved options, kill and death statistics, controls, character, bot settings and name, which the options screens edit and matches read.
 
 ### struct COptions
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct COptions
 ```
 
-No docblock yet.
+The saved game options record with its cheat flags, difficulty, display, audio and control settings and its player records.
+
+Behavior:
+
+- Holds every option the player can change, which the options screens edit and the game reads when it starts a match.
 
 ## Functions
 
@@ -32,7 +40,12 @@ No docblock yet.
 static __inline__ void PlayerOptions_Reset(struct CPlayerOptions *player, s8 controller);
 ```
 
-No docblock yet.
+Resets a player's options to defaults: controls back to their default values, the controller index kept, and the default name set.
+
+Parameters:
+
+- `player`: Player options record to reset.
+- `controller`: Controller index to keep.
 
 ---
 

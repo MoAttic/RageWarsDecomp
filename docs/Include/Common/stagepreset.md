@@ -16,6 +16,10 @@ struct StagePreset
 
 No docblock yet.
 
+Behavior:
+
+- Stage entry of the match being set up, holding recorded flag, seven opponent records, score, limit, time and laps. One record serves frontend, results and in-game readers.
+
 ## Functions
 
 None.

@@ -16,6 +16,10 @@ struct EffectOwnerObject
 
 No docblock yet.
 
+Behavior:
+
+- Effect object view of the common actor header. Exposes the owning model blend pointer at 0x18 and the effect byte at 0x740.
+
 ## Functions
 
 None.

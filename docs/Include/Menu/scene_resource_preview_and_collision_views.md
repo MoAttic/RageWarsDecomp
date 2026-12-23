@@ -14,7 +14,11 @@ Source: `Include/Menu/scene_resource_preview_and_collision_views.h`
 struct LevelBlock
 ```
 
-No docblock yet.
+The resource header is followed by count input records or runtime actors.
+
+Behavior:
+
+- Holds the actors of a level resource with their count and total size, which scene loading walks to place objects.
 
 ### struct Node_Items_FindPlacedObjectsByKey
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Node_Items_FindPlacedObjectsByKey
 ```
 
-No docblock yet.
+A search record of the placed object lookup with an index and two links.
+
+Behavior:
+
+- Carries the position of the lookup and the two links it follows when it searches placed objects by key.
 
 ### struct CollisionBuildHeader
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct CollisionBuildHeader
 ```
 
-No docblock yet.
+The header of a collision build resource with a count and five section offsets.
+
+Behavior:
+
+- Tells the collision build where each list of the resource starts.
 
 ### struct CollisionBuildList
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct CollisionBuildList
 ```
 
-No docblock yet.
+A list of collision faces with its kind and count.
+
+Behavior:
+
+- Gives the collision build the faces of one section of the resource.
 
 ### struct CollisionBuildMeshHandle
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct CollisionBuildMeshHandle
 ```
 
-No docblock yet.
+A mesh handle seen either as a cache resource node or as a data pointer with size, reference count and flags.
+
+Behavior:
+
+- Lets the collision build hold a collision mesh in the resource cache and track how many users it has.
 
 ### struct CollisionBuildVertexList
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct CollisionBuildVertexList
 ```
 
-No docblock yet.
+A list of collision vertices with its kind and count.
+
+Behavior:
+
+- Gives the collision build the vertices that its triangles index.
 
 ### struct CollisionBuildTriangleList
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct CollisionBuildTriangleList
 ```
 
-No docblock yet.
+A list of collision triangles with its kind and count.
+
+Behavior:
+
+- Gives the collision build the triangles it assembles into collision geometry.
 
 ## Functions
 

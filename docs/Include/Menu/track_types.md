@@ -14,7 +14,11 @@ Source: `Include/Menu/track_types.h`
 struct SharedTrackObjectPrefix
 ```
 
-No docblock yet.
+The leading 0x54 bytes of a track object, with its position at offset 8.
+
+Behavior:
+
+- Gives track playback the position of a tracked object.
 
 ### struct SharedTrackObject
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SharedTrackObject
 ```
 
-No docblock yet.
+A tracked object with its prefix and its yaw.
+
+Behavior:
+
+- Holds the position and facing that track playback writes for an object.
 
 ### struct SharedTrackCamera
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SharedTrackCamera
 ```
 
-No docblock yet.
+A tracked camera with its distance, pitch and position.
+
+Behavior:
+
+- Holds the camera placement that track playback writes each frame.
 
 ## Functions
 

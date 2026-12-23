@@ -22,7 +22,11 @@ No docblock yet.
 struct Draw
 ```
 
-No docblock yet.
+Draw state of an object.
+
+Behavior:
+
+- Holds the draw model and animation update flags, the resource allocation mode, the model handle and the list of recycled models.
 
 ### struct RecordOutputFieldsView
 
@@ -30,7 +34,11 @@ No docblock yet.
 struct RecordOutputFieldsView
 ```
 
-No docblock yet.
+Record whose output fields SetN64_GetRecordOutputs reads.
+
+Behavior:
+
+- Holds the second, third and fourth scalar and the output word of the record.
 
 ### struct TimedSessionTransitionView
 
@@ -38,7 +46,11 @@ No docblock yet.
 struct TimedSessionTransitionView
 ```
 
-No docblock yet.
+Transition fields of the game session.
+
+Behavior:
+
+- Holds the transition timer, the transition target and the transition phase.
 
 ### struct SessionHandlerRow
 
@@ -46,7 +58,11 @@ No docblock yet.
 struct SessionHandlerRow
 ```
 
-No docblock yet.
+One state-dispatch row of the session update handlers.
+
+Behavior:
+
+- Holds the update function of one session mode. The row is 0xC bytes long.
 
 ### struct SessionPlayerItemResetView
 
@@ -54,7 +70,11 @@ No docblock yet.
 struct SessionPlayerItemResetView
 ```
 
-No docblock yet.
+Session fields the player item reset reads.
+
+Behavior:
+
+- Holds the first byte of the player pool and of the actor pools.
 
 ### struct RenderState
 
@@ -62,7 +82,11 @@ No docblock yet.
 struct RenderState
 ```
 
-No docblock yet.
+Render state of the game session.
+
+Behavior:
+
+- Holds the display frame ring, the render settings, the session handle, mode and target, the fade flags and phase, the timer, and the enabled, transition blocked and clock paused flags.
 
 ### struct IntegerStateB0
 
@@ -70,7 +94,11 @@ No docblock yet.
 struct IntegerStateB0
 ```
 
-No docblock yet.
+Counter fields of a session record.
+
+Behavior:
+
+- Holds the first counter and the transition active flag.
 
 ### struct IntroBackdropStateView
 
@@ -78,7 +106,11 @@ No docblock yet.
 struct IntroBackdropStateView
 ```
 
-No docblock yet.
+Intro backdrop state.
+
+Behavior:
+
+- Holds the word that records whether the backdrop pool was cleared.
 
 ### struct RoundSessionItemStateView
 
@@ -86,7 +118,11 @@ No docblock yet.
 struct RoundSessionItemStateView
 ```
 
-No docblock yet.
+Round state fields of the game session.
+
+Behavior:
+
+- Holds a reserved word and the base of the selection key.
 
 ## Functions
 
@@ -432,12 +468,16 @@ No docblock yet.
 void SetN64_RunGameLoop(GameSession *session);
 ```
 
-No docblock yet.
+Main game thread: brings up video and the overlays, clears the frame buffers, starts the menu and player state, then serves the scheduler's messages forever.
+
+Parameters:
+
+- `session`: The game session the main loop drives.
 
 ---
 
 ## Related
 
 - Uses: [playerai_findtransientplayer](../../Include/Ai/Player/playerai_findtransientplayer.md), [display](../../Include/Common/display.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [menu_model_preview](../../Include/Common/menu_model_preview.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [rendersettings](../../Include/Common/rendersettings.md), [Include/Common/results](../../Include/Common/results.md), [round_session](../../Include/Common/round_session.md), [timing_world](../../Include/Common/timing_world.md), [vector](../../Include/Common/vector.md), [vector4f](../../Include/Common/vector4f.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [render_buffer_resources](../../Include/Ovlgame/render_buffer_resources.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [material_color_and_fog_views](../../Include/Render/material_color_and_fog_views.md), [resident_texture_menu_views](../../Include/Render/resident_texture_menu_views.md), [engine_data_source](../../Include/System/engine_data_source.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [insthdr](Instance/insthdr.md), [defs](defs.md)
-- Used By: [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [Source/Ai/Devices/movingai](../Ai/Devices/movingai.md), [spawnai](../Ai/Devices/spawnai.md), [Source/Ai/player](../Ai/player.md), [playerai](../Ai/playerai.md), [camera](../Camera/camera.md), [GAState](Anim/GAState.md), [compressed_motion](Anim/compressed_motion.md), [audioworld](Audio/audioworld.md), [Source/Engine/Cache/cache](Cache/cache.md), [gobjinst](Instance/gobjinst.md), [simpinst](Instance/simpinst.md), [vhandler](Virtual/vhandler.md), [actor_state_bits](actor_state_bits.md), [animpool](animpool.md), [events](events.md), [geometry](geometry.md), [lighting](lighting.md), [particle](particle.md), [Source/Engine/scene](scene.md), [simppool](simppool.md), [tengine](tengine.md), [textload](textload.md), [preview](../Frontend/preview.md), [pools](../Menu/Items/pools.md), [Source/Menu/Items/scene](../Menu/Items/scene.md), [track](../Menu/track.md), [track_angles](../Menu/track_angles.md), [Source/Ovlgame/scene](../Ovlgame/scene.md), [ai](../ai.md), [pickup](../pickup.md)
+- Used By: [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [Source/Ai/Devices/movingai](../Ai/Devices/movingai.md), [spawnai](../Ai/Devices/spawnai.md), [portal](../Ai/Nav/portal.md), [nav](../Ai/nav.md), [Source/Ai/player](../Ai/player.md), [playerai](../Ai/playerai.md), [camera](../Camera/camera.md), [BitArray](Anim/BitArray.md), [GAState](Anim/GAState.md), [compressed_motion](Anim/compressed_motion.md), [RAXPlayer](Audio/RAXPlayer.md), [audioworld](Audio/audioworld.md), [sequencer](Audio/sequencer.md), [Source/Engine/Cache/cache](Cache/cache.md), [gobjinst](Instance/gobjinst.md), [simpinst](Instance/simpinst.md), [instcol](Unicol/instcol.md), [polycol](Unicol/polycol.md), [vhandler](Virtual/vhandler.md), [actor_state_bits](actor_state_bits.md), [animpool](animpool.md), [events](events.md), [geometry](geometry.md), [lighting](lighting.md), [link](link.md), [particle](particle.md), [Source/Engine/scene](scene.md), [simppool](simppool.md), [tengine](tengine.md), [textload](textload.md), [visdata_decoderegiongrid](visdata_decoderegiongrid.md), [volume](volume.md), [preview](../Frontend/preview.md), [pools](../Menu/Items/pools.md), [Source/Menu/Items/scene](../Menu/Items/scene.md), [Source/Menu/Items/session](../Menu/Items/session.md), [track](../Menu/track.md), [track_angles](../Menu/track_angles.md), [Source/Ovlgame/scene](../Ovlgame/scene.md), [smp_overlay](../Ui/Tsmos/Smp/smp_overlay.md), [ai](../ai.md), [ovlgame](../ovlgame.md), [pickup](../pickup.md)
 - Related Blobs: none

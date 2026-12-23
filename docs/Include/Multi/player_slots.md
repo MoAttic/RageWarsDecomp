@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Menu/Pak/snapshot_payload.md) | [Up](../../Home.md) | [Next](setup_setupnamespinner.md)
+[Prev](initial_layouts.md) | [Up](../../Home.md) | [Next](setup_setupnamespinner.md)
 
 # player_slots
 

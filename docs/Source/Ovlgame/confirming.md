@@ -18,7 +18,13 @@ None.
 s32 Confirming_SelectToggleRowText(ToggleRowTextView *row);
 ```
 
-No docblock yet.
+Selects a toggle row's enabled or disabled weapon text from the matching menu toggle.
+
+Parameters:
+
+- `row`: Toggle row view whose text pointer is set from its row index.
+
+Returns: Always 0.
 
 ### Confirming_SelectConfirmingController
 
@@ -26,7 +32,11 @@ No docblock yet.
 void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner);
 ```
 
-No docblock yet.
+Clears the eight confirmed flags and records the first controller whose A button is pressed.
+
+Parameters:
+
+- `menuOwner`: Controller selection view that receives the selected controller profile.
 
 ### Confirming_SetMenuControllerPakEnabled
 
@@ -34,7 +44,12 @@ No docblock yet.
 void Confirming_SetMenuControllerPakEnabled(void *menuStorage, s32 enabled);
 ```
 
-Dispatches to Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog or Control_DisableControllerPakDe with a byte read from menuStorage->widget->controllerPort, chosen by enabled.
+Enables or disables the controller pak of the menu widget's controller port.
+
+Parameters:
+
+- `menuStorage`: Profile menu context whose widget holds the controller port.
+- `enabled`: Nonzero to enable the pak, zero to disable it.
 
 ### Confirming_InitMatchCounters
 
@@ -42,7 +57,15 @@ Dispatches to Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog or C
 void Confirming_InitMatchCounters(f32 duration, s32 mode, s32 option, s32 teams, s32 last);
 ```
 
-No docblock yet.
+Initializes the match counters from the match setup, with a default time limit when none is given.
+
+Parameters:
+
+- `duration`: Match length scaled into the time limit.
+- `mode`: Match mode stored in the counters.
+- `option`: Frag tag flag.
+- `teams`: Team setting.
+- `last`: Capture the flag flag.
 
 ---
 

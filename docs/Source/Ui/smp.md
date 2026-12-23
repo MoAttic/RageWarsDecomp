@@ -20,6 +20,10 @@ s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src);
 
 Copies image src into dst when they differ, then fixes the pixel rows of dst through Image_SwizzleImage when the image is large enough to need the G_LOADBLOCK row swap.
 
+Behavior:
+
+- Leaves dst holding the pixels of src with its rows fixed for texture memory when the image is large enough to need it. Always reports zero.
+
 Parameters:
 
 - `dst`: the destination image, which also receives the row fix
@@ -36,6 +40,10 @@ void Smp_SetImageStateWord(int value);
 ```
 
 Sets the switch that lets Image_SwizzleImage rewrite pixel rows.
+
+Behavior:
+
+- Turns the pixel row fix on or off for the images copied afterwards.
 
 Parameters:
 

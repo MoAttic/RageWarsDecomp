@@ -18,7 +18,11 @@ None.
 void Collision_EmptyUsHook(void);
 ```
 
-No docblock yet.
+Collision acceptance hook of the US build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Collision_EmptyEuXHook
 
@@ -26,7 +30,11 @@ No docblock yet.
 void Collision_EmptyEuXHook(void);
 ```
 
-No docblock yet.
+Collision acceptance hook of the EU X and US rev 1 builds, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Collision_EmptyEuHook
 
@@ -34,7 +42,11 @@ No docblock yet.
 void Collision_EmptyEuHook(void);
 ```
 
-Perform no operation.
+Collision acceptance hook of the EU build, which has no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ---
 

@@ -18,7 +18,17 @@ None.
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker);
 ```
 
-No docblock yet.
+Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+
+Behavior:
+
+- Advances a flicker one frame, starting it at random while idle and stepping through its brightness entries while running.
+
+Parameters:
+
+- `flicker`: flicker state.
+
+Returns: always zero.
 
 ### SmpFlicker_InitFlicker
 
@@ -26,7 +36,16 @@ No docblock yet.
 void SmpFlicker_InitFlicker(FlickerUpdateState *flicker, s32 sampleCount);
 ```
 
-No docblock yet.
+Initializes a flicker effect with a random or given number of entries, each with a random hold count and intensity.
+
+Behavior:
+
+- Fills a flicker with random hold times and intensities so each run looks different.
+
+Parameters:
+
+- `flicker`: flicker state.
+- `sampleCount`: number of entries, or a value below 1 for a random count.
 
 ### SmpFlicker_RegisterFlickerClass
 
@@ -34,7 +53,11 @@ No docblock yet.
 void SmpFlicker_RegisterFlickerClass(void);
 ```
 
-No docblock yet.
+Registers the event and draw handlers of the flicker class, 2914, with the screen manager.
+
+Behavior:
+
+- Makes the screen manager route kind 2914 widgets to the flicker handlers.
 
 ### SmpFlicker_CreateFlickerWidget
 
@@ -42,7 +65,18 @@ No docblock yet.
 MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue);
 ```
 
-No docblock yet.
+Creates a flicker widget of kind 2914 over a resource widget, sets its restore value and enables it.
+
+Behavior:
+
+- Builds a flicker widget over a resource widget that is armed and ready to flicker.
+
+Parameters:
+
+- `widgetResourceId`: resource id of the widget that flickers.
+- `ownerValue`: value whose low byte is the restore value.
+
+Returns: the new flicker widget.
 
 ### SmpFlicker_EnableFlicker
 
@@ -50,7 +84,15 @@ No docblock yet.
 void SmpFlicker_EnableFlicker(struct StateBlock *object);
 ```
 
-No docblock yet.
+Arms a flicker so its update step may start it.
+
+Behavior:
+
+- Allows the flicker to begin on a later update.
+
+Parameters:
+
+- `object`: flicker state.
 
 ### SmpFlicker_RestoreFlickerValue
 
@@ -58,7 +100,15 @@ No docblock yet.
 void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source);
 ```
 
-No docblock yet.
+Puts the widget back to its restore value and clears the pending flag.
+
+Behavior:
+
+- Returns the widget to the value it had before flickering began.
+
+Parameters:
+
+- `source`: flicker state.
 
 ### SmpFlicker_IsFlickerIdle
 
@@ -66,7 +116,17 @@ No docblock yet.
 s32 SmpFlicker_IsFlickerIdle(struct FlickerActivityView *object);
 ```
 
-No docblock yet.
+Tells whether a flicker has finished or is not pending.
+
+Behavior:
+
+- Answers whether the flicker is at rest, meaning it is finished or never started.
+
+Parameters:
+
+- `object`: flicker state.
+
+Returns: 1 when idle, otherwise 0.
 
 ### SmpFlicker_StartFlicker
 
@@ -74,7 +134,16 @@ No docblock yet.
 void SmpFlicker_StartFlicker(struct FlickerStartView *object, s32 count);
 ```
 
-No docblock yet.
+Initializes a flicker with the given entry count, starts it and shows its first entry.
+
+Behavior:
+
+- Begins a flicker of the given length and shows its first brightness at once.
+
+Parameters:
+
+- `object`: flicker state.
+- `count`: number of entries.
 
 ### SmpFlicker_DispatchEvent
 
@@ -82,7 +151,21 @@ No docblock yet.
 s32 SmpFlicker_DispatchEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-No docblock yet.
+Calls the flicker handler whose event matches and whose actor kind equals the widget's resource or any kind.
+
+Behavior:
+
+- Runs the flicker handler that accepts the event for this widget and returns its result, or zero when none does.
+
+Parameters:
+
+- `widget`: widget the event targets.
+- `eventId`: event identifier to match.
+- `eventData0`: first event argument passed to the handler.
+- `eventData1`: second event argument passed to the handler.
+- `eventData2`: third event argument passed to the handler.
+
+Returns: the handler's result, or zero when none matches.
 
 ### SmpFlicker_IgnoreEvent
 
@@ -90,7 +173,16 @@ No docblock yet.
 void SmpFlicker_IgnoreEvent(s32 widget, struct Triple eventData);
 ```
 
-No docblock yet.
+Draw handler placeholder that does nothing.
+
+Behavior:
+
+- Accepts a draw call and does nothing, because a flicker widget draws through its child.
+
+Parameters:
+
+- `widget`: unused widget.
+- `eventData`: unused event data.
 
 ### SmpFlicker_DestroyController
 
@@ -98,7 +190,17 @@ No docblock yet.
 s32 SmpFlicker_DestroyController(void *allocation);
 ```
 
-No docblock yet.
+Frees a flicker controller allocation.
+
+Behavior:
+
+- Returns the flicker controller's memory to the allocator and reports zero.
+
+Parameters:
+
+- `allocation`: memory to free.
+
+Returns: always zero.
 
 ---
 

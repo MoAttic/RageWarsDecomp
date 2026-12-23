@@ -16,6 +16,10 @@ struct WidgetRect
 
 No docblock yet.
 
+Behavior:
+
+- Screen rectangle in pixels with left, right, top and bottom edges, used for clip, widget and text batch bounds.
+
 ### struct WidgetPointHitView
 
 ```c
@@ -23,6 +27,10 @@ struct WidgetPointHitView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a widget used for point hit tests with next and child links, id, selector and bounding rectangle.
 
 ### struct WidgetTreePositionView
 
@@ -32,6 +40,10 @@ struct WidgetTreePositionView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a widget tree node with parent, next and child links and a type code.
+
 ### struct NodeFrontendReplaceWidgetLinks
 
 ```c
@@ -39,6 +51,10 @@ struct NodeFrontendReplaceWidgetLinks
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Widget link triple holding the parent, next sibling and first child pointers.
 
 ### struct WidgetNode
 
@@ -48,6 +64,10 @@ struct WidgetNode
 
 No docblock yet.
 
+Behavior:
+
+- Widget node with a next link, a selected resource id, flags and an x and y position.
+
 ### struct WidgetFrontendDrawImageWidget
 
 ```c
@@ -55,6 +75,10 @@ struct WidgetFrontendDrawImageWidget
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of an image widget exposing its flags at offset 0x12 and its image handle at 0x2C.
 
 ### struct WidgetLayout
 
@@ -64,6 +88,10 @@ struct WidgetLayout
 
 No docblock yet.
 
+Behavior:
+
+- Widget layout with alpha, flags, position, size, offset, scale and four corner colors.
+
 ### struct Tree
 
 ```c
@@ -71,6 +99,10 @@ struct Tree
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Tree node with parent, next and child links and an id.
 
 ### struct WidgetAncestorOffsetView
 
@@ -80,6 +112,10 @@ struct WidgetAncestorOffsetView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a widget with a link to the next ancestor and its x and y offsets at offset 0x14.
+
 ### struct t_dldc
 
 ```c
@@ -87,6 +123,10 @@ struct t_dldc
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Draw context with a position, flags, x and y scale, alpha and a clip region rectangle.
 
 ### struct WidgetFrontendUpdateSliderGeometry
 
@@ -96,6 +136,10 @@ struct WidgetFrontendUpdateSliderGeometry
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a slider part widget exposing its x, y, width and height at offset 0x14.
+
 ### struct Slider
 
 ```c
@@ -103,6 +147,10 @@ struct Slider
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Slider widget with parent id, minimum, maximum, step and value, track bounds, and thumb and fill part widgets.
 
 ### struct WidgetReferenceNodeView
 
@@ -112,6 +160,10 @@ struct WidgetReferenceNodeView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a widget with left and right links, kind, flags and a set of reference pointers at offset 0x2C.
+
 ### struct BatchRec
 
 ```c
@@ -119,6 +171,10 @@ struct BatchRec
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Text batch record with its bounding area, a cursor into the text sprite list and a sprite count.
 
 ## Functions
 

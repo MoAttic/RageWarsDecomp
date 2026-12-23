@@ -18,7 +18,15 @@ None.
 void PAKInterface_UpdateStartGroup(s32 anUser);
 ```
 
-No docblock yet.
+Pulses the alpha of the two start-button widgets of one user with the screen clock.
+
+Behavior:
+
+- Makes the start prompt of one user pulse with the screen clock so it draws the eye.
+
+Parameters:
+
+- `anUser`: user index from 0 to 3.
 
 ---
 

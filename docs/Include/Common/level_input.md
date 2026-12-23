@@ -16,6 +16,10 @@ struct LevelPlacedActorRecord
 
 No docblock yet.
 
+Behavior:
+
+- Placement record for one actor in a level file, holding its id, two vectors, kind, variant, resources, amount, spawn flags and owner index.
+
 ## Functions
 
 None.

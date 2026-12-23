@@ -16,6 +16,10 @@ struct EffectContribution
 
 No docblock yet.
 
+Behavior:
+
+- Accumulates the scale, weight and displacement that one effect contributes, and is reset per effect id.
+
 ### struct Transform
 
 ```c
@@ -23,6 +27,10 @@ struct Transform
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Views an actor transform as a fixed point matrix, whose translation is the three position halfwords at offset 0x18.
 
 ### struct Shade
 
@@ -32,6 +40,10 @@ struct Shade
 
 No docblock yet.
 
+Behavior:
+
+- Packs one color as alpha, blue, green and red bytes.
+
 ### struct Blend
 
 ```c
@@ -40,6 +52,10 @@ struct Blend
 
 No docblock yet.
 
+Behavior:
+
+- Describes one swoosh color blend from a start shade to an end shade, with two extra halfword parameters.
+
 ### struct CROMSwoosh_t
 
 ```c
@@ -47,6 +63,10 @@ struct CROMSwoosh_t
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Defines a swoosh trail with its lifetimes, attached bone matrix, texture, primitive and environment colors, playback mode and a table of color blends.
 
 ## Functions
 

@@ -34,7 +34,15 @@ No docblock yet.
 void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner);
 ```
 
-No docblock yet.
+Refreshes whether the level selection is available.
+
+Behavior:
+
+- Picks the first unlocked level and turns the selection on when one exists and off when none does.
+
+Parameters:
+
+- `owner`: level select owner.
 
 ### Encoded_DrawTextEntryCursor
 
@@ -42,7 +50,18 @@ No docblock yet.
 void Encoded_DrawTextEntryCursor(void *menu, MenuLocalizedTextItemView *item, void *third, MenuStyle *style);
 ```
 
-No docblock yet.
+Draws the blinking cursor of the code entry field.
+
+Behavior:
+
+- Draws the cursor bar after the entered text for the first part of each blink and hides it for the rest.
+
+Parameters:
+
+- `menu`: menu that owns the field.
+- `item`: text item.
+- `third`: draw argument passed on.
+- `style`: menu style.
 
 ### Encoded_UpdateTextEntryCursor
 
@@ -50,7 +69,18 @@ No docblock yet.
 s32 Encoded_UpdateTextEntryCursor(void *entry, CheatMenuInputView *menu);
 ```
 
-No docblock yet.
+Advances the blink timer of the code entry cursor.
+
+Behavior:
+
+- Adds the frame time and restarts the blink once the period is over.
+
+Parameters:
+
+- `entry`: menu entry, not used.
+- `menu`: menu input view.
+
+Returns: zero.
 
 ### Encoded_TextEntryReturnZero
 
@@ -58,7 +88,13 @@ No docblock yet.
 s32 Encoded_TextEntryReturnZero(void);
 ```
 
-No docblock yet.
+Placeholder text entry hook.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Encoded_InsertTextEntryCharacter
 
@@ -66,7 +102,17 @@ No docblock yet.
 s32 Encoded_InsertTextEntryCharacter(TextEntryBufferView *textEntry);
 ```
 
-No docblock yet.
+Adds the selected character to the code entry.
+
+Behavior:
+
+- Clears the last result and restarts the cursor blink. A full entry of 22 characters takes no more.
+
+Parameters:
+
+- `textEntry`: entry buffer.
+
+Returns: zero.
 
 ### Encoded_DeletePreviousTextEntryCharacter
 
@@ -74,7 +120,13 @@ No docblock yet.
 s32 Encoded_DeletePreviousTextEntryCharacter(void);
 ```
 
-No docblock yet.
+Removes the last character of the code entry.
+
+Behavior:
+
+- Clears the last result and restarts the cursor blink. An empty entry stays empty.
+
+Returns: zero.
 
 ### Encoded_CheckEncodedText
 
@@ -82,7 +134,17 @@ No docblock yet.
 s32 Encoded_CheckEncodedText(u8 *input);
 ```
 
-No docblock yet.
+Compares entered text with the stored code.
+
+Behavior:
+
+- Requires the same length and the same characters.
+
+Parameters:
+
+- `input`: entered text.
+
+Returns: one when the text equals the code, otherwise zero.
 
 ### Encoded_SetTextEntryResultLabel
 
@@ -90,7 +152,17 @@ No docblock yet.
 s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem);
 ```
 
-No docblock yet.
+Sets the result label of the code entry.
+
+Behavior:
+
+- Shows the label of the matched code, and the level unlocked label when the result is out of the code table.
+
+Parameters:
+
+- `labelItem`: label row.
+
+Returns: zero.
 
 ### Encoded_FindUnlockedLevel
 
@@ -98,7 +170,19 @@ No docblock yet.
 s32 Encoded_FindUnlockedLevel(s32 index, s32 step, s32 mode);
 ```
 
-No docblock yet.
+Finds the next unlocked level in a direction.
+
+Behavior:
+
+- Checks up to 11 levels in a row and wraps around the list.
+
+Parameters:
+
+- `index`: level to start from.
+- `step`: direction of the search.
+- `mode`: search mode.
+
+Returns: the level index, or -1 when none is unlocked.
 
 ### Level_GetSelectedResourceIdGerman
 
@@ -106,7 +190,13 @@ No docblock yet.
 s32 Level_GetSelectedResourceIdGerman(void);
 ```
 
-No docblock yet.
+Returns the resource id of the selected level in the German build.
+
+Behavior:
+
+- Maps the selected level index to its resource id in steps of 1000 and falls back to 1000 for index 0 or an unknown index.
+
+Returns: the resource id for the selected level index.
 
 ### levelBit_encodedHandleunlockedlevelselection
 
@@ -122,7 +212,11 @@ No docblock yet.
 void Encoded_ResetTextEntryResult(void);
 ```
 
-No docblock yet.
+Clears the result of the code entry.
+
+Behavior:
+
+- Marks that no code matched.
 
 ### Encoded_ApplyCheatCode
 
@@ -130,11 +224,13 @@ No docblock yet.
 s32 Encoded_ApplyCheatCode(void);
 ```
 
-Matches the entered code against the cheat table and applies each match: ors its flags into the unlocked levels word, mirrors that word into the persisted unlock flags, records the entry index and plays its sound.
+Applies the entered code when it matches a known code.
 
-Returns: Always 0; the matched index is left in g_encodedCheatCharacterIndex (-1 when none).
+Behavior:
 
-Note: The table is a leftover from Turok 2. Each code is stored with every character xored with its index, so a match compares code[j] ^ j with the typed character.
+- Compares the entry with each of the 12 codes, switches on the matching option, and plays the sound of the code.
+
+Returns: one when a code matched, otherwise zero.
 
 ---
 

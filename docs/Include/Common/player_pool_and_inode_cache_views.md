@@ -16,6 +16,10 @@ struct __OSInodeCache
 
 No docblock yet.
 
+Behavior:
+
+- Caches one Controller Pak inode page together with its bank number and a 256 byte block map.
+
 ### struct CPlayerPool_t
 
 ```c
@@ -23,6 +27,10 @@ struct CPlayerPool_t
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the player pool with its player array, a free list, an active list and the save location and team triangle state. Player_ResetMenuPool_GameSession clears the first 0x44 bytes and initializes both lists.
 
 ### struct __OSPackId
 
@@ -32,6 +40,10 @@ struct __OSPackId
 
 No docblock yet.
 
+Behavior:
+
+- Stores the Controller Pak identification block with its serial numbers, device id, bank count, version and checksum pair.
+
 ### struct PlayerSettingsRecordView
 
 ```c
@@ -39,6 +51,10 @@ struct PlayerSettingsRecordView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a player settings record to expose its slot, team and computer controlled flag.
 
 ## Functions
 
@@ -48,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [ovlgame_initializeplayerpool](../Ovlgame/ovlgame_initializeplayerpool.md), [types](../types.md)
 - Used By: [game_session](game_session.md)
 - Related Blobs: none

@@ -18,7 +18,18 @@ None.
 s32 Smos_InvokeWidgetCallback(struct Shared_WidgetIdE *widget, sm_dldc event);
 ```
 
-No docblock yet.
+Calls the draw handler registered for a widget's kind.
+
+Behavior:
+
+- Runs the draw handler that belongs to the widget's kind with the given event and returns its result.
+
+Parameters:
+
+- `widget`: widget to draw.
+- `event`: draw context passed to the handler.
+
+Returns: 1 when a handler ran, otherwise 0.
 
 ### Smos_SetAxisThreshold
 
@@ -26,7 +37,15 @@ No docblock yet.
 void Smos_SetAxisThreshold(int threshold);
 ```
 
-No docblock yet.
+Sets the control repeat limit of the screen manager.
+
+Behavior:
+
+- Changes how many control repeats the screen manager accepts before it stops repeating an input.
+
+Parameters:
+
+- `threshold`: new limit.
 
 ### Smos_GetControlRepeatLimit
 
@@ -34,7 +53,13 @@ No docblock yet.
 s32 Smos_GetControlRepeatLimit(void);
 ```
 
-Return how many control repeats the screen manager allows.
+Returns how many control repeats the screen manager allows.
+
+Behavior:
+
+- Reports the control repeat limit last set for the screen manager.
+
+Returns: the repeat limit.
 
 ---
 

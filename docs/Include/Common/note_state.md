@@ -16,6 +16,10 @@ struct SceneFrameItemReference
 
 No docblock yet.
 
+Behavior:
+
+- Holds a 32 byte scene frame item reference as raw bytes.
+
 ### struct NoteState
 
 ```c
@@ -23,6 +27,10 @@ struct NoteState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the Controller Pak directory fields of one note: file size, game code, company code, extension name and game name.
 
 ## Functions
 

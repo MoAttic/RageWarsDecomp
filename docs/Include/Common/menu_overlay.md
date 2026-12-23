@@ -16,6 +16,10 @@ struct RecordSmpButtonEnsureButtonWrapper
 
 No docblock yet.
 
+Behavior:
+
+- Record of a button widget being ensured, holding its resource, kind, width and surrounding word fields.
+
 ### struct NodeMenuCreateOverlayNode
 
 ```c
@@ -23,6 +27,10 @@ struct NodeMenuCreateOverlayNode
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlay node created for a menu, holding its tag, kind, alpha, flags, owner view and a value.
 
 ### struct MenuOverlayOwnerView
 
@@ -32,6 +40,10 @@ struct MenuOverlayOwnerView
 
 No docblock yet.
 
+Behavior:
+
+- Owner of a menu overlay exposing its root overlay node and its current overlay node.
+
 ### struct MenuCountedSlotValueArrayView
 
 ```c
@@ -39,6 +51,10 @@ struct MenuCountedSlotValueArrayView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu object exposing a slot count at offset 0x48 and the array of slot values that follows at offset 0x5C.
 
 ### struct MenuOverlayTargetView
 
@@ -48,6 +64,10 @@ struct MenuOverlayTargetView
 
 No docblock yet.
 
+Behavior:
+
+- Menu overlay object exposing its flags at offset 0x12 and its target pointer at offset 0x38.
+
 ### struct MenuSlotValueArrayView
 
 ```c
@@ -55,6 +75,10 @@ struct MenuSlotValueArrayView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu object exposing the array of slot values that starts at offset 0x5C.
 
 ### struct Child
 
@@ -64,6 +88,10 @@ struct Child
 
 No docblock yet.
 
+Behavior:
+
+- Child menu object exposing its flags at offset 0x12 and its target pointer at offset 0x34.
+
 ### struct MenuObjectSlotArrayView
 
 ```c
@@ -71,6 +99,10 @@ struct MenuObjectSlotArrayView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu object exposing the array of widget entries that starts at offset 0x4C.
 
 ### struct MenuListTargetView
 
@@ -80,6 +112,10 @@ struct MenuListTargetView
 
 No docblock yet.
 
+Behavior:
+
+- Menu list object exposing its flags at offset 0x12 and its target pointer at offset 0x2C.
+
 ### struct NodeMenuShowSlotById
 
 ```c
@@ -87,6 +123,10 @@ struct NodeMenuShowSlotById
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlay slot node identified by a 16-bit id, looked up when a slot is shown by id.
 
 ### struct sm_dlmultiuser_t
 
@@ -96,6 +136,10 @@ struct sm_dlmultiuser_t
 
 No docblock yet.
 
+Behavior:
+
+- Multi user overlay context with a root pointer, user count, up to four shown slot nodes and their lock flags.
+
 ### struct MenuMultiUserOwnerView
 
 ```c
@@ -103,6 +147,10 @@ struct MenuMultiUserOwnerView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Owner of a multi user overlay exposing the multi user context pointer at offset 0x8.
 
 ### struct RecordSmpButtonWrapButtonWidget
 
@@ -112,6 +160,10 @@ struct RecordSmpButtonWrapButtonWidget
 
 No docblock yet.
 
+Behavior:
+
+- Record of a button widget being wrapped, holding its resource, kind, width and surrounding word fields.
+
 ### struct Mixer
 
 ```c
@@ -119,6 +171,10 @@ struct Mixer
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Audio mixer menu object with four handler widgets and a muted flag for each of them.
 
 ### struct MenuKeyListView
 
@@ -128,6 +184,10 @@ struct MenuKeyListView
 
 No docblock yet.
 
+Behavior:
+
+- Menu object holding a list of key entries with an owner pointer, current index and entry count.
+
 ### struct MenuTextTargetView
 
 ```c
@@ -135,6 +195,10 @@ struct MenuTextTargetView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu text object exposing its flags at offset 0x12 and its target pointer at offset 0x30.
 
 ## Functions
 

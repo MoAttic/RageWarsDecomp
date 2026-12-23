@@ -40,46 +40,6 @@ struct ActorSurfaceKeyView
 
 No docblock yet.
 
-### struct MeasureDefinition
-
-```c
-struct MeasureDefinition
-```
-
-No docblock yet.
-
-### struct MeasureResource
-
-```c
-struct MeasureResource
-```
-
-No docblock yet.
-
-### struct MeasureModel
-
-```c
-struct MeasureModel
-```
-
-No docblock yet.
-
-### struct MeasureOwner
-
-```c
-struct MeasureOwner
-```
-
-No docblock yet.
-
-### struct MeasureObject
-
-```c
-struct MeasureObject
-```
-
-No docblock yet.
-
 ### struct ActorTargetOffsetResult
 
 ```c
@@ -558,6 +518,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [player_movement_scalar_view](../../../Include/Sound/player_movement_scalar_view.md), [types](../../../Include/types.md), [gregion](../gregion.md)
+- Uses: [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [insthdr_layouts](../../../Include/Engine/Instance/insthdr_layouts.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [player_movement_scalar_view](../../../Include/Sound/player_movement_scalar_view.md), [types](../../../Include/types.md), [gregion](../gregion.md)
 - Used By: [cbarrel](../../Ai/cbarrel.md), [Source/Engine/session](../session.md)
 - Related Blobs: none

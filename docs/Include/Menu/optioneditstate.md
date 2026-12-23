@@ -14,7 +14,11 @@ Source: `Include/Menu/optioneditstate.h`
 struct OptionsPakAdjustPackedButtonOption
 ```
 
-No docblock yet.
+Partial view of a packed button option with its flags and its value at offset 0x10.
+
+Behavior:
+
+- Lets the pak options adjust the value of a packed button choice.
 
 ### struct OptionEditState
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct OptionEditState
 ```
 
-No docblock yet.
+Partial view of the model editor state with its text address, selected object, controller, model index and model owner.
+
+Behavior:
+
+- Gives the model editor the object it edits and the controller that edits it.
 
 ### struct ModelEditRecord
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ModelEditRecord
 ```
 
-No docblock yet.
+One 100-byte model record of the model editor's pack section; the menu edits a field of it by byte position.
+
+Behavior:
+
+- Holds the bytes of one model record that the model editor changes in place.
 
 ### struct OptionEditContext
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct OptionEditContext
 ```
 
-No docblock yet.
+The model editor's pack section: the record size, the record count and the records.
+
+Behavior:
+
+- Gives the model editor the list of model records it can step through and edit.
 
 ## Functions
 

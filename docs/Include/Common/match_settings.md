@@ -16,6 +16,10 @@ struct MatchTimeSettingView
 
 No docblock yet.
 
+Behavior:
+
+- Match settings view exposing the signed time setting byte at offset 0x24.
+
 ### struct MatchResultsRulesView
 
 ```c
@@ -23,6 +27,10 @@ struct MatchResultsRulesView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Match rules view read by the results screen, exposing the time left and the last standing flag.
 
 ### struct MatchResultsGameSettingsView
 
@@ -32,6 +40,10 @@ struct MatchResultsGameSettingsView
 
 No docblock yet.
 
+Behavior:
+
+- Game settings view used by the results screen, embedding the match time setting and the match rules.
+
 ### struct Shared_Rec3
 
 ```c
@@ -39,6 +51,10 @@ struct Shared_Rec3
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Per-player record exposing an active flag at offset 0x91 and the player's rank byte.
 
 ### struct StateFrontendUpdatePlayerCountScreen
 
@@ -48,6 +64,10 @@ struct StateFrontendUpdatePlayerCountScreen
 
 No docblock yet.
 
+Behavior:
+
+- State of the player count screen, holding its parent menu, option list widget, input delay and target value.
+
 ### struct ResourceBank
 
 ```c
@@ -55,6 +75,10 @@ struct ResourceBank
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Bank of twenty 16-bit resource identifiers.
 
 ### struct MatchScoreScreen
 
@@ -64,6 +88,10 @@ struct MatchScoreScreen
 
 No docblock yet.
 
+Behavior:
+
+- Match score screen state with its transition values, embedded model preview, player rows and kill, score and ratio text.
+
 ### struct PlayerCountSettingsSlotView
 
 ```c
@@ -71,6 +99,10 @@ struct PlayerCountSettingsSlotView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Player count settings slot view exposing the active flag at offset 0x78 and the slot index at offset 0x7F.
 
 ## Functions
 

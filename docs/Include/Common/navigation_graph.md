@@ -16,6 +16,10 @@ struct NavigationBuffer
 
 No docblock yet.
 
+Behavior:
+
+- Holds a navigation record table with a runtime stride, a record count and the record bytes.
+
 ### struct NavigationPoint
 
 ```c
@@ -23,6 +27,10 @@ struct NavigationPoint
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds a navigation node position and its ROM attribute word, which has flags in the high half and the object id in the low half. A little-endian host finds the object id at the first halfword address.
 
 ### struct NavigationPortal
 
@@ -32,6 +40,10 @@ struct NavigationPortal
 
 No docblock yet.
 
+Behavior:
+
+- Holds a portal link between two navigation nodes with a kind byte.
+
 ### struct NavigationSearchNode
 
 ```c
@@ -39,6 +51,10 @@ struct NavigationSearchNode
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds one open list entry of the route search with its cost, estimate and total, parent link, owning object and platform.
 
 ### struct CNavData_t
 
@@ -48,6 +64,10 @@ struct CNavData_t (typedef CNavData)
 
 No docblock yet.
 
+Behavior:
+
+- Holds the loaded navigation data: node and link buffers, the search node list and a goal list of 64 entries.
+
 ## Functions
 
 ### navigationRecord
@@ -56,7 +76,14 @@ No docblock yet.
 static __inline__ void *navigationRecord(struct NavigationBuffer *table, s32 index);
 ```
 
-No docblock yet.
+Returns a record of a navigation buffer: the data base plus the index times the runtime stride.
+
+Parameters:
+
+- `table`: Navigation buffer that holds the records.
+- `index`: Record index.
+
+Returns: Pointer to the record.
 
 ### navigation_attributes
 
@@ -64,7 +91,13 @@ No docblock yet.
 static __inline__ u32 navigation_attributes(const struct NavigationPoint *point);
 ```
 
-No docblock yet.
+Reads the flags and object id of a point as one 32 bit attribute word.
+
+Parameters:
+
+- `point`: Navigation point to read.
+
+Returns: The packed attribute word.
 
 ### navigation_point_flags
 
@@ -72,7 +105,13 @@ No docblock yet.
 static __inline__ u16 navigation_point_flags(const struct NavigationPoint *point);
 ```
 
-No docblock yet.
+Reads the flags of a navigation point.
+
+Parameters:
+
+- `point`: Navigation point to read.
+
+Returns: The flag bits of the point.
 
 ### navigation_point_object_id
 
@@ -80,7 +119,13 @@ No docblock yet.
 static __inline__ u16 navigation_point_object_id(const struct NavigationPoint *point);
 ```
 
-No docblock yet.
+Reads the object id of a navigation point.
+
+Parameters:
+
+- `point`: Navigation point to read.
+
+Returns: The object id of the point.
 
 ### navigation_point_clear_flags
 
@@ -88,7 +133,12 @@ No docblock yet.
 static __inline__ void navigation_point_clear_flags(struct NavigationPoint *point, u16 flags);
 ```
 
-No docblock yet.
+Clears the given flag bits of a navigation point.
+
+Parameters:
+
+- `point`: Navigation point to change.
+- `flags`: Flag bits to clear.
 
 ---
 

@@ -16,6 +16,10 @@ struct SnapshotActorView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of an actor captured in a snapshot with position, id, yaw and an embedded state block.
+
 ### struct Snapshot
 
 ```c
@@ -23,6 +27,10 @@ struct Snapshot
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Controller actor snapshot with active flag, mode, countdown, saved actor id and eight saved blocks, positions, values and handles.
 
 ### struct SampledCurve
 
@@ -32,6 +40,10 @@ struct SampledCurve
 
 No docblock yet.
 
+Behavior:
+
+- Sampled curve with a type code, sixteen byte samples and a total length.
+
 ### struct SampledEffectCurveState
 
 ```c
@@ -39,6 +51,10 @@ struct SampledEffectCurveState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Playback state for an effect curve with the curve pointer, elapsed time and current value.
 
 ## Functions
 

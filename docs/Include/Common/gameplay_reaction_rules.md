@@ -16,6 +16,10 @@ struct Shared_MatchRules
 
 No docblock yet.
 
+Behavior:
+
+- Match rule fields read by the HUD, holding team and squad scores, the count rule, team and squad flags, markers and the team colour.
+
 ## Functions
 
 None.

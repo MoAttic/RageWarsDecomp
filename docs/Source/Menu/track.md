@@ -18,7 +18,18 @@ None.
 void Track_SolveSplineSecondDerivatives(s32 n, f32 *ys, f32 *xs, f32 *out);
 ```
 
-No docblock yet.
+Computes the second derivatives of a natural cubic spline.
+
+Behavior:
+
+- Solves the tridiagonal system with scratch arrays that it frees before it returns. A degenerate interval is replaced by one so the solve never divides by zero.
+
+Parameters:
+
+- `n`: number of points.
+- `ys`: values at the points.
+- `xs`: positions of the points.
+- `out`: receives the second derivatives.
 
 ### Track_BuildWeightedSpline
 
@@ -26,7 +37,18 @@ No docblock yet.
 void Track_BuildWeightedSpline(s32 count, CVector3 *points, f32 *weights, Spline *spline);
 ```
 
-No docblock yet.
+Builds a spline through weighted points.
+
+Behavior:
+
+- Spaces the points by the distance between them and solves the second derivatives of each axis separately.
+
+Parameters:
+
+- `count`: number of points.
+- `points`: control points.
+- `weights`: weight of each point.
+- `spline`: receives the spline.
 
 ### packAppend_trackLoadtracksequence
 
@@ -74,7 +96,16 @@ No docblock yet.
 void Track_BuildTrackResourceSplines(s32 requestOwner, struct CacheResourceNode **handle);
 ```
 
-No docblock yet.
+Builds the camera splines of a track resource.
+
+Behavior:
+
+- Allocates one resource and fills it with the eye and target splines of every clip in the track.
+
+Parameters:
+
+- `requestOwner`: owner of the request.
+- `handle`: receives the resource that holds the built splines.
 
 ### Track_LoadTrackSequence
 
@@ -82,7 +113,17 @@ No docblock yet.
 s32 Track_LoadTrackSequence(s32 index);
 ```
 
-No docblock yet.
+Loads a track sequence.
+
+Behavior:
+
+- Loads the sequence resources and cues into the world and leaves the sequence ready to play.
+
+Parameters:
+
+- `index`: sequence index.
+
+Returns: nonzero when the sequence loads.
 
 ### Track_EvaluateCameraSpline
 
@@ -90,7 +131,19 @@ No docblock yet.
 CVector3 Track_EvaluateCameraSpline(SplineNode *nodes, s32 count, f32 w);
 ```
 
-No docblock yet.
+Evaluates a camera spline at one position.
+
+Behavior:
+
+- Finds the span that holds the position and blends its two nodes with the cubic spline formula.
+
+Parameters:
+
+- `nodes`: spline nodes.
+- `count`: number of nodes.
+- `w`: position along the spline.
+
+Returns: the point on the spline.
 
 ### Track_EvaluateTrackColor
 
@@ -98,7 +151,17 @@ No docblock yet.
 CVector3 Track_EvaluateTrackColor(f32 t);
 ```
 
-No docblock yet.
+Evaluates the track color at a time.
+
+Behavior:
+
+- Blends the two color keys around the time and holds the first or last key outside the range.
+
+Parameters:
+
+- `t`: time in the track.
+
+Returns: the color at that time.
 
 ### Track_DrawLetterboxBorder
 
@@ -106,7 +169,15 @@ No docblock yet.
 void Track_DrawLetterboxBorder(s32 inset);
 ```
 
-No docblock yet.
+Draws the border of the letterbox.
+
+Behavior:
+
+- Draws four bars around the screen so the inner area keeps the cinema aspect.
+
+Parameters:
+
+- `inset`: border thickness in pixels.
 
 ### Track_DrawLetterboxBands
 
@@ -114,7 +185,11 @@ No docblock yet.
 void Track_DrawLetterboxBands(void);
 ```
 
-No docblock yet.
+Draws the letterbox bands of a cinema sequence.
+
+Behavior:
+
+- Sizes the top and bottom bands from the sequence aspect ratio and fades them in and out around the start and end of the sequence.
 
 ### toUnsigned_trackDrawtrackoverlay
 
@@ -146,7 +221,15 @@ No docblock yet.
 void Track_DrawTrackOverlay(ScreenRectangle *rectangle);
 ```
 
-No docblock yet.
+Draws the color overlay of a cinema sequence.
+
+Behavior:
+
+- Draws nothing unless a sequence is active, and tints the rectangle with the track color and opacity of the current time.
+
+Parameters:
+
+- `rectangle`: screen rectangle to cover.
 
 ### Track_RequestTrackByIds
 
@@ -154,7 +237,16 @@ No docblock yet.
 void Track_RequestTrackByIds(struct SharedTrackObject *owner, TrackRequestIds *obj);
 ```
 
-No docblock yet.
+Requests the resources of a track by their ids.
+
+Behavior:
+
+- Marks each wanted resource as requested so the cache loads it, and skips the ones that are already loaded.
+
+Parameters:
+
+- `owner`: track owner.
+- `obj`: ids of the wanted resources.
 
 ### Track_RequestTrackByKey
 
@@ -162,7 +254,17 @@ No docblock yet.
 s32 Track_RequestTrackByKey(s32 key);
 ```
 
-No docblock yet.
+Requests a track by its key.
+
+Behavior:
+
+- Looks the key up in the track table and requests the matching resources.
+
+Parameters:
+
+- `key`: track key.
+
+Returns: the id of the requested track, or zero when no track has the key.
 
 ### Track_RequestTrackByName
 
@@ -170,7 +272,15 @@ No docblock yet.
 void Track_RequestTrackByName(char *name);
 ```
 
-No docblock yet.
+Requests a track by its name.
+
+Behavior:
+
+- Looks the name up in the track table and requests the matching resources. An unknown name requests nothing.
+
+Parameters:
+
+- `name`: track name.
 
 ### Track_HasNoTrackRequestItems
 
@@ -178,7 +288,13 @@ No docblock yet.
 s32 Track_HasNoTrackRequestItems(void);
 ```
 
-No docblock yet.
+Tells whether the track has no request items.
+
+Behavior:
+
+- Scans the directory entries of the track for a request item and answers from the result.
+
+Returns: one when the track holds no request item, otherwise zero.
 
 ### Track_GetTrackEyePosition
 
@@ -186,7 +302,17 @@ No docblock yet.
 CVector3 Track_GetTrackEyePosition(f32 t);
 ```
 
-No docblock yet.
+Gives the camera eye position of the track at a time.
+
+Behavior:
+
+- Picks the clip that holds the time and evaluates its eye spline there.
+
+Parameters:
+
+- `t`: time in the track.
+
+Returns: the eye position.
 
 ### Track_GetTrackTargetPosition
 
@@ -194,7 +320,17 @@ No docblock yet.
 CVector3 Track_GetTrackTargetPosition(f32 t);
 ```
 
-No docblock yet.
+Gives the camera target position of the track at a time.
+
+Behavior:
+
+- Picks the clip that holds the time and evaluates its target spline there.
+
+Parameters:
+
+- `t`: time in the track.
+
+Returns: the target position.
 
 ### Track_EvaluateTrackOpacity
 
@@ -202,7 +338,17 @@ No docblock yet.
 f32 Track_EvaluateTrackOpacity(f32 t);
 ```
 
-No docblock yet.
+Evaluates the track opacity at a time.
+
+Behavior:
+
+- Blends the two opacity keys around the time and holds the first or last key outside the range.
+
+Parameters:
+
+- `t`: time in the track.
+
+Returns: the opacity.
 
 ### Track_EvaluateTrackScalar
 
@@ -210,7 +356,17 @@ No docblock yet.
 f32 Track_EvaluateTrackScalar(f32 t);
 ```
 
-No docblock yet.
+Evaluates the track scalar curve at a time.
+
+Behavior:
+
+- Blends the two keys around the time and holds the first or last key outside the range.
+
+Parameters:
+
+- `t`: time in the track.
+
+Returns: the scalar value.
 
 ### Track_UpdateTrackCamera
 
@@ -218,12 +374,20 @@ No docblock yet.
 void Track_UpdateTrackCamera(SharedTrackCamera *camera);
 ```
 
-No docblock yet.
+Moves the camera along the track.
+
+Behavior:
+
+- Places the camera at the eye position of the current time and aims it at the target position.
+
+Parameters:
+
+- `camera`: camera to update.
 
 ---
 
 ## Related
 
-- Uses: [output](../../Include/Common/output.md), [texture_request](../../Include/Common/texture_request.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [Include/Menu/menu](../../Include/Menu/menu.md), [teammenu](../../Include/Menu/teammenu.md), [track_tables](../../Include/Menu/track_tables.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [output](../../Include/Common/output.md), [texture_request](../../Include/Common/texture_request.md), [track_spline](../../Include/Common/track_spline.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [teammenu](../../Include/Menu/teammenu.md), [track_tables](../../Include/Menu/track_tables.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

@@ -18,7 +18,13 @@ None.
 s32 Menu_CreateSoundOptionsScreen(void);
 ```
 
-No docblock yet.
+Builds the sound options screen.
+
+Behavior:
+
+- Allocates the screen state and creates the fade and volume slider widgets set to the saved levels.
+
+Returns: zero.
 
 ### Menu_FreeSoundOptionsScreen
 
@@ -26,7 +32,13 @@ No docblock yet.
 s32 Menu_FreeSoundOptionsScreen(void);
 ```
 
-No docblock yet.
+Frees the sound options screen.
+
+Behavior:
+
+- Releases the screen state so no state remains.
+
+Returns: zero.
 
 ### Menu_SoundOptionsReturnZero
 
@@ -34,7 +46,13 @@ No docblock yet.
 s32 Menu_SoundOptionsReturnZero(void);
 ```
 
-No docblock yet.
+Placeholder sound options hook.
+
+Behavior:
+
+- Always returns zero and changes nothing.
+
+Returns: zero.
 
 ### Menu_UpdateSoundOptionsScreen
 
@@ -42,7 +60,13 @@ No docblock yet.
 s32 Menu_UpdateSoundOptionsScreen(void);
 ```
 
-No docblock yet.
+Updates the sound options screen each frame.
+
+Behavior:
+
+- Runs the transition, stores the slider levels in the game options and switches to the chosen next screen when the fade ends.
+
+Returns: zero.
 
 ### Menu_ConfirmSoundOptionsScreen
 
@@ -50,7 +74,13 @@ No docblock yet.
 s32 Menu_ConfirmSoundOptionsScreen(void);
 ```
 
-No docblock yet.
+Handles the confirm button of the sound options screen.
+
+Behavior:
+
+- Marks the event handled and starts the fade out when the confirm row is focused.
+
+Returns: zero.
 
 ---
 

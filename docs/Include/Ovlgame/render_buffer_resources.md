@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](ovlgame_initializeplayerpool.md) | [Up](../../Home.md) | [Next](scene_dispatchandrecyclequeuedtriggers.md)
+[Prev](player_layouts.md) | [Up](../../Home.md) | [Next](scene_dispatchandrecyclequeuedtriggers.md)
 
 # render_buffer_resources
 

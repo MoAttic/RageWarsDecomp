@@ -16,6 +16,10 @@ struct CGameStatus_t (typedef CGameStatus)
 
 No docblock yet.
 
+Behavior:
+
+- Holds the session clock, round counters and frag tag and capture the flag state, stored as g_gameSettings.counters.
+
 ## Functions
 
 None.

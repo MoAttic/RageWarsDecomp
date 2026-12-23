@@ -14,7 +14,11 @@ Source: `Include/Menu/menu.h`
 struct InitView
 ```
 
-No docblock yet.
+Partial view of a menu being initialized with its flag word at offset 4 and a position at 0xFC.
+
+Behavior:
+
+- Lets menu initialization read the flags and the starting position of a menu.
 
 ## Functions
 

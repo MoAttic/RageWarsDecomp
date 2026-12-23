@@ -18,7 +18,15 @@ None.
 static inline void approach(struct LevelActor *actor,struct LevelActor *target,struct LevelActor *referenceActor,CVector3 *posp,s32 *roomp);
 ```
 
-No docblock yet.
+Finds a position beside a target actor: offsets from the target along the direction away from the reference actor by both actor radii plus the approach margin, then copies the model position at that point.
+
+Parameters:
+
+- `actor`: Actor that approaches.
+- `target`: Actor being approached.
+- `referenceActor`: Actor that defines the approach direction, or null for a zero direction.
+- `posp`: Receives the resulting position.
+- `roomp`: Receives the room of the resulting position.
 
 ---
 

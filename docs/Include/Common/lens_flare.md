@@ -16,6 +16,10 @@ struct FlareRadii
 
 No docblock yet.
 
+Behavior:
+
+- Radius of each of the seven lens flare elements.
+
 ### struct FlareAlphas
 
 ```c
@@ -24,6 +28,10 @@ struct FlareAlphas
 
 No docblock yet.
 
+Behavior:
+
+- Opacity of each of the seven lens flare elements.
+
 ### struct FlareColors
 
 ```c
@@ -31,6 +39,10 @@ struct FlareColors
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Red, green and blue components of each of the seven lens flare elements, stored as 21 words.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Menu/teammenu.h`
 struct CBarrelWeapon_t (typedef CBarrelWeapon)
 ```
 
-No docblock yet.
+The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
+
+Behavior:
+
+- Describes one weapon on the wheel, its enabled state and its rotation, spin and scale, which the wheel animates and draws.
 
 ### struct CBarrel_t
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct CBarrel_t (typedef CBarrel)
 ```
 
-No docblock yet.
+The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
+
+Behavior:
+
+- Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
 
 ### struct TeamMenuPlayerControllerView
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct TeamMenuPlayerControllerView
 ```
 
-No docblock yet.
+Partial view of a player whose controller pointer sits at offset 0x698.
+
+Behavior:
+
+- Lets the team menu reach the controller axes of a player.
 
 ### struct TeamWeaponRuntimePlayerView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct TeamWeaponRuntimePlayerView
 ```
 
-No docblock yet.
+Partial view of a player with its options, shield duration, controller and lock state.
+
+Behavior:
+
+- Gives the team weapon wheel the player fields it reads and changes while the wheel is open.
 
 ### struct Item
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct Item
 ```
 
-No docblock yet.
+One drawn item of the team wheel with its slot, weapon, position, icon and size.
+
+Behavior:
+
+- Places one weapon icon on the wheel.
 
 ### struct TeamMenuSlotView
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct TeamMenuSlotView
 ```
 
-No docblock yet.
+One slot of the team wheel with its team, angle, angular velocity and scale.
+
+Behavior:
+
+- Tracks where a team sits on the wheel as it turns.
 
 ### struct TeamMenu
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct TeamMenu
 ```
 
-No docblock yet.
+The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
+
+Behavior:
+
+- Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
 
 ### struct TeamMenuSelectionPairView
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct TeamMenuSelectionPairView
 ```
 
-No docblock yet.
+Partial view of a team menu with its cursor at offset 0x6C and hover at 0x70.
+
+Behavior:
+
+- Lets selection code read the cursor and hover slots of the menu.
 
 ### struct Entry34
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct Entry34
 ```
 
-No docblock yet.
+A weapon entry with its weapon id, info pointer, owned flag and position.
+
+Behavior:
+
+- Describes a weapon the wheel can show and whether the player owns it.
 
 ### struct Entry
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct Entry
 ```
 
-No docblock yet.
+Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
+
+Behavior:
+
+- Tells the team wheel which team an entry stands for and whether it can be chosen.
 
 ### struct TeamMenuIconView
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct TeamMenuIconView
 ```
 
-No docblock yet.
+One icon of the team wheel with its slot, position, icon and size.
+
+Behavior:
+
+- Places one team icon on the wheel.
 
 ### struct TeamMenuPlayerLinksView
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct TeamMenuPlayerLinksView
 ```
 
-No docblock yet.
+Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
+
+Behavior:
+
+- Lets the team menu reach a player's options and controller.
 
 ### struct TeamWeaponSelectionPlayerView
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct TeamWeaponSelectionPlayerView
 ```
 
-No docblock yet.
+Partial view of a player with its flags, options, selected, requested and pending weapon, controller and lock state.
+
+Behavior:
+
+- Gives the team weapon selection the player fields it reads and writes while a weapon is chosen.
 
 ### struct MenuCteamselectDrawTeamWheel
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct MenuCteamselectDrawTeamWheel
 ```
 
-No docblock yet.
+The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
+
+Behavior:
+
+- Tells the wheel drawing whether the wheel is active, how open it is and where each team slot and the cursor sit.
 
 ### struct StickInput
 
@@ -126,7 +182,11 @@ No docblock yet.
 struct StickInput
 ```
 
-No docblock yet.
+Partial view of a controller input whose stick x and y sit at offset 0xC6.
+
+Behavior:
+
+- Reports the analog stick position that the wheel reads.
 
 ### struct StickPlayer
 
@@ -134,7 +194,11 @@ No docblock yet.
 struct StickPlayer
 ```
 
-No docblock yet.
+Partial view of a player whose input pointer sits at offset 0x698.
+
+Behavior:
+
+- Lets the wheel reach the stick input of a player.
 
 ## Functions
 

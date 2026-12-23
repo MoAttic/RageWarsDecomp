@@ -14,7 +14,11 @@ Source: `Include/Menu/cmenuprofile_opentimedplayerdialog.h`
 struct MenuCMenuProfileUpdateProfileModeLabel
 ```
 
-No docblock yet.
+Partial view of the profile menu whose owner pointer sits at offset 0x1C.
+
+Behavior:
+
+- Lets the profile mode label update reach the owner of the menu.
 
 ## Functions
 

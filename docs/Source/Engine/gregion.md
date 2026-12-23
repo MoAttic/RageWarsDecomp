@@ -40,7 +40,18 @@ No docblock yet.
 CQuatern *Region_GetPolygonUpQuat(CQuatern *out, Triangle *polygon);
 ```
 
-No docblock yet.
+Gives the rotation that tilts the up axis onto a polygon's unit normal.
+
+Behavior:
+
+- The normal is recomputed from the polygon edges and cached whenever the polygon differs from the last one, and points straight up for no polygon. The result is the half-angle quaternion about up cross normal, the identity when the normal is vertical, and the half-angle sine is recorded in the turret aim sine.
+
+Parameters:
+
+- `out`: Receives the quaternion.
+- `polygon`: Polygon whose normal is used, or 0.
+
+Returns: The out pointer.
 
 ### Region_GetCachedUpQuat
 
@@ -48,7 +59,18 @@ No docblock yet.
 CQuatern *Region_GetCachedUpQuat(CQuatern *out, Triangle *polygon);
 ```
 
-No docblock yet.
+Gives the rotation that tilts the up axis onto a polygon's cached surface normal.
+
+Behavior:
+
+- Takes the cached surface normal of the polygon and builds the half-angle quaternion about up cross normal. A vertical normal gives the identity. The half-angle sine is recorded in the turret aim sine.
+
+Parameters:
+
+- `out`: Receives the quaternion.
+- `polygon`: Polygon whose normal is used.
+
+Returns: The out pointer.
 
 ### Region_TestPolygonSlopeFlag
 
@@ -56,7 +78,17 @@ No docblock yet.
 s32 Region_TestPolygonSlopeFlag(Triangle *polygon);
 ```
 
-No docblock yet.
+Tells whether a polygon counts as a wall.
+
+Behavior:
+
+- A null polygon is not a wall. Without flag 0x2000 the answer is the polygon's flag 8. With it, the polygon's unit normal is taken, recomputed from its edges and cached whenever the polygon differs from the last one, and the answer is whether the normal's upward component is at most the wall slope threshold.
+
+Parameters:
+
+- `polygon`: Polygon to test.
+
+Returns: Nonzero when the polygon is a wall, otherwise 0.
 
 ### Region_ComputePointBounds
 
@@ -64,7 +96,17 @@ No docblock yet.
 void Region_ComputePointBounds(f32 *pointBounds, s32 pointCount, CVector3 *pointCursor);
 ```
 
-No docblock yet.
+Finds the axis-aligned bounds of a list of points.
+
+Behavior:
+
+- Seeds the six bounds floats with the first point, then folds in the rest. Writes nothing for an empty list.
+
+Parameters:
+
+- `pointBounds`: Receives minimum x, y, z then maximum x, y, z.
+- `pointCount`: Number of points.
+- `pointCursor`: First point.
 
 ### cross_edges
 
@@ -80,7 +122,15 @@ No docblock yet.
 void Region_ScaleWordsToFloats(void *wordStorage);
 ```
 
-No docblock yet.
+Converts four integer words to floats in place.
+
+Behavior:
+
+- Reads four s32 words and stores each, multiplied by the word to float scale, back over the same storage as an f32.
+
+Parameters:
+
+- `wordStorage`: Four words, converted in place.
 
 ### Region_DecodePackedRegion
 
@@ -88,7 +138,19 @@ No docblock yet.
 void Region_DecodePackedRegion(CGameRegion *dst, Packed *src, char *base, int vertexCount, char *extra);
 ```
 
-No docblock yet.
+Decodes a packed region header into its runtime form.
+
+Behavior:
+
+- Copies the kind, flags and mask. For each of three channels it resolves a 16-byte-scaled offset against base and a 32-byte-scaled offset against extra, leaving the latter null when it is 0xFFFF.
+
+Parameters:
+
+- `dst`: Runtime region to fill.
+- `src`: Packed region header.
+- `base`: Base address of the first channel offsets.
+- `vertexCount`: Number of vertices, not used.
+- `extra`: Base address of the second channel offsets.
 
 ### Region_IsPointInTriangleXZ
 
@@ -96,7 +158,19 @@ No docblock yet.
 s32 Region_IsPointInTriangleXZ(Node75 *triangle, f32 x, f32 z);
 ```
 
-No docblock yet.
+Tests whether a point lies inside a triangle when seen from above.
+
+Behavior:
+
+- A null triangle contains every point. Otherwise it checks the point against each of the three edges in the x and z plane and fails when it lies on the negative side of any edge.
+
+Parameters:
+
+- `triangle`: Triangle to test.
+- `x`: World x of the point.
+- `z`: World z of the point.
+
+Returns: 1 when the point is inside or the triangle is null, otherwise 0.
 
 ### Region_GetNodeEdgeCross
 
@@ -104,7 +178,18 @@ No docblock yet.
 CVector3 *Region_GetNodeEdgeCross(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Gives the cross product of a path node's two edges.
+
+Behavior:
+
+- Returns the cross product of the node's two edge vectors, cached for the last node seen. A null node gives a vector straight up.
+
+Parameters:
+
+- `out`: Receives the cross product.
+- `node`: Path node, or 0.
+
+Returns: The out pointer.
 
 ### Region_GetNodeNormal
 
@@ -112,7 +197,18 @@ No docblock yet.
 CVector3 *Region_GetNodeNormal(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Gives the unit normal of a path node.
+
+Behavior:
+
+- Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
+
+Parameters:
+
+- `out`: Receives the unit normal.
+- `node`: Path node, or 0.
+
+Returns: The out pointer.
 
 ### cross_node_edges
 
@@ -128,7 +224,19 @@ No docblock yet.
 f32 Region_GetPolygonHeight(Node75 *node, f32 x, f32 z);
 ```
 
-No docblock yet.
+Gives the height of a path node's triangle plane at a point.
+
+Behavior:
+
+- A null node gives the missing polygon height. Otherwise it uses the cached edge cross product of the node and solves the plane for the height at (x, z), or returns the mean vertex height when the plane is vertical.
+
+Parameters:
+
+- `node`: Path node, or 0.
+- `x`: World x.
+- `z`: World z.
+
+Returns: Plane height at the point.
 
 ### Region_GetCachedCeilingNormal
 
@@ -136,7 +244,18 @@ No docblock yet.
 CVector3 *Region_GetCachedCeilingNormal(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Gives the cross product of a path node's ceiling edges.
+
+Behavior:
+
+- Builds the two edges of the node from the vertex ceiling heights and returns their cross product, cached for the last node seen. A null node gives a vector straight up.
+
+Parameters:
+
+- `out`: Receives the cross product.
+- `node`: Path node, or 0.
+
+Returns: The out pointer.
 
 ### Region_GetModelBlendByte58
 
@@ -144,7 +263,17 @@ No docblock yet.
 s32 Region_GetModelBlendByte58(s32 modelId);
 ```
 
-No docblock yet.
+Reads blend byte 58 of a model record.
+
+Behavior:
+
+- Looks the model up by index and returns its byte at offset 58.
+
+Parameters:
+
+- `modelId`: Model index.
+
+Returns: The byte, or 0 when the model record is missing.
 
 ### Region_GetModelBlendByte59
 
@@ -152,7 +281,17 @@ No docblock yet.
 s32 Region_GetModelBlendByte59(s32 modelId);
 ```
 
-No docblock yet.
+Reads blend byte 59 of a model record.
+
+Behavior:
+
+- Looks the model up by index and returns its byte at offset 59.
+
+Parameters:
+
+- `modelId`: Model index.
+
+Returns: The byte, or 0 when the model record is missing.
 
 ### Region_GetTriangleEdgeAngle
 
@@ -160,7 +299,18 @@ No docblock yet.
 f32 Region_GetTriangleEdgeAngle(Triangle *triangle, s32 edgeIndex);
 ```
 
-No docblock yet.
+Gives the direction angle of one triangle edge in the ground plane.
+
+Behavior:
+
+- Takes the edge from vertex edgeIndex to the next vertex and returns the arc cosine of its x share of its horizontal length, negated unless its z change is negative. A zero length edge gives 0.
+
+Parameters:
+
+- `triangle`: Triangle.
+- `edgeIndex`: Edge number, 0 to 2.
+
+Returns: Edge angle in radians.
 
 ### Region_SetNodeGroupFlag
 
@@ -168,7 +318,15 @@ No docblock yet.
 void Region_SetNodeGroupFlag(struct ModelTreeNode *modelTreeNode);
 ```
 
-No docblock yet.
+Sets the group flag of a model tree node.
+
+Behavior:
+
+- A node flagged 2 sets flag 4 on itself and the nodes that share its model id. Other nodes are left alone.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node, or 0.
 
 ### Region_ClearNodeGroupFlag
 
@@ -176,7 +334,15 @@ No docblock yet.
 void Region_ClearNodeGroupFlag(struct ModelTreeNode *modelTreeNode);
 ```
 
-No docblock yet.
+Clears the group flag of a model tree node.
+
+Behavior:
+
+- A node flagged 2 clears flag 4 on itself and the nodes that share its model id. Other nodes are left alone.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node, or 0.
 
 ### Region_SetNodeGroupHeight
 
@@ -184,7 +350,18 @@ No docblock yet.
 f32 Region_SetNodeGroupHeight(u16 *modelTreeNode, f32 height);
 ```
 
-No docblock yet.
+Sets the height of a node group's vertices.
+
+Behavior:
+
+- A null node changes nothing. Otherwise it sets the vertex heights of the nodes that share the node's model id.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node, or 0.
+- `height`: Height to store.
+
+Returns: The height, or the result of the vertex update.
 
 ### Region_MarkMatchingNodes
 
@@ -192,7 +369,16 @@ No docblock yet.
 void Region_MarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 matchingModelId);
 ```
 
-No docblock yet.
+Sets flag 4 on a model tree node and its matching branches.
+
+Behavior:
+
+- When the node's model id matches and flag 4 is clear, it sets the flag and recurses into each of the three branches. Other nodes are left alone.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node.
+- `matchingModelId`: Model id to match.
 
 ### Region_UnmarkMatchingNodes
 
@@ -200,7 +386,16 @@ No docblock yet.
 void Region_UnmarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 matchingModelId);
 ```
 
-No docblock yet.
+Clears flag 4 on a model tree node and its matching branches.
+
+Behavior:
+
+- When the node's model id matches and flag 4 is set, it clears the flag and recurses into each of the three branches. Other nodes are left alone.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node.
+- `matchingModelId`: Model id to match.
 
 ### Region_SetMatchingVertexHeights
 
@@ -208,7 +403,17 @@ No docblock yet.
 f32 Region_SetMatchingVertexHeights(u16 *modelTreeNode, f32 height, u16 modelId);
 ```
 
-No docblock yet.
+Sets the height of every vertex of the matching nodes of a model tree.
+
+Behavior:
+
+- A node whose model id matches and whose three vertices are not all at the height sets all three vertex heights and then recurses into each of its three branches. Nodes with another model id are left alone.
+
+Parameters:
+
+- `modelTreeNode`: Model tree node, whose first word is its model id.
+- `height`: Height to store.
+- `modelId`: Model id to match.
 
 ### Region_ExpandPointBounds
 
@@ -216,7 +421,17 @@ No docblock yet.
 void Region_ExpandPointBounds(f32 *bounds, s32 pointCount, CVector3 *points);
 ```
 
-No docblock yet.
+Widens three-dimensional bounds to hold more points.
+
+Behavior:
+
+- Folds each point into the six bounds floats: minimum x, y, z then maximum x, y, z.
+
+Parameters:
+
+- `bounds`: Six floats, widened in place.
+- `pointCount`: Number of points.
+- `points`: First point.
 
 ### Region_ComputeHorizontalBounds
 
@@ -224,7 +439,17 @@ No docblock yet.
 void Region_ComputeHorizontalBounds(void *boundsStorage, s32 pointCount, void *pointStorage);
 ```
 
-No docblock yet.
+Finds the horizontal bounds of a list of points.
+
+Behavior:
+
+- Seeds the four bounds floats with the first point's x and z, then folds in the rest through Gregion_ExpandHorizontalBounds. Writes nothing for an empty list.
+
+Parameters:
+
+- `boundsStorage`: Receives minimum x, minimum z, maximum x, maximum z.
+- `pointCount`: Number of points.
+- `pointStorage`: First point.
 
 ### Gregion_ExpandHorizontalBounds
 
@@ -232,7 +457,17 @@ No docblock yet.
 void Gregion_ExpandHorizontalBounds(f32 *bounds, s32 pointCount, CVector3 *points);
 ```
 
-Expand the four-float X/Z bounds in bounds over pointCount packed vectors.
+Widens horizontal bounds to hold more points.
+
+Behavior:
+
+- Folds each point's x and z into the four bounds floats: minimum x, minimum z, maximum x, maximum z.
+
+Parameters:
+
+- `bounds`: Four floats, widened in place.
+- `pointCount`: Number of points.
+- `points`: First point.
 
 ### Gregion_NoOperation
 
@@ -242,13 +477,31 @@ void Gregion_NoOperation(void);
 
 Empty entry point that sits directly after Gregion_ExpandHorizontalBounds.
 
+Behavior:
+
+- Returns at once and touches no state.
+
 ### Gregion_ShiftColorHue
 
 ```c
 void Gregion_ShiftColorHue(s8 hue, u8 redArg, u8 greenArg, u8 blueArg, u8 *redOut, u8 *green_out, u8 *blue_out);
 ```
 
-No docblock yet.
+Rotates the hue of a color.
+
+Behavior:
+
+- A hue of 0 copies the channels unchanged. Otherwise it weights the three channels by their distance on a hue circle of 255 steps around the three primaries, mixes the channels by those weights, and rescales the mix so its largest channel keeps the brightest channel of the input.
+
+Parameters:
+
+- `hue`: Signed hue shift.
+- `redArg`: Red channel.
+- `greenArg`: Green channel.
+- `blueArg`: Blue channel.
+- `redOut`: Receives the red channel.
+- `green_out`: Receives the green channel.
+- `blue_out`: Receives the blue channel.
 
 ### Gregion_DesaturateColor
 
@@ -256,7 +509,21 @@ No docblock yet.
 void Gregion_DesaturateColor(u8 amount, u8 r, u8 g, u8 b, u8 *outR, u8 *outG, u8 *outB);
 ```
 
-No docblock yet.
+Blends a color toward the grey of its brightest channel.
+
+Behavior:
+
+- An amount of 0 copies the channels unchanged. Otherwise each output is (channel times (100 minus amount) plus the largest channel times amount) over 100.
+
+Parameters:
+
+- `amount`: Blend in percent, 0 to 100.
+- `r`: Red channel.
+- `g`: Green channel.
+- `b`: Blue channel.
+- `outR`: Receives the red channel.
+- `outG`: Receives the green channel.
+- `outB`: Receives the blue channel.
 
 ### Gregion_DarkenColor
 
@@ -264,7 +531,21 @@ No docblock yet.
 void Gregion_DarkenColor(unsigned char percent, unsigned char r, unsigned char g, unsigned char b, unsigned char *outR, unsigned char *outG, unsigned char *outB);
 ```
 
-No docblock yet.
+Darkens a color by a percentage.
+
+Behavior:
+
+- A nonzero percentage scales each channel by (100 minus the percentage) over 100. A percentage of 0 copies the channels unchanged.
+
+Parameters:
+
+- `percent`: Darkening in percent, 0 to 100.
+- `r`: Red channel.
+- `g`: Green channel.
+- `b`: Blue channel.
+- `outR`: Receives the red channel.
+- `outG`: Receives the green channel.
+- `outB`: Receives the blue channel.
 
 ---
 

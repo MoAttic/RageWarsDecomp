@@ -16,6 +16,10 @@ struct MenuOptionBox
 
 No docblock yet.
 
+Behavior:
+
+- Rectangle of a menu option box with its width, height, horizontal and vertical scale and left, right and top edges.
+
 ## Functions
 
 None.

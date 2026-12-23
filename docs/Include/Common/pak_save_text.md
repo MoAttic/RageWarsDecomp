@@ -16,6 +16,10 @@ struct PakNoteHeader
 
 No docblock yet.
 
+Behavior:
+
+- Holds the Controller Pak note header strings as four pointers in a row: record title, snapshot title, company code and game code. The titles are read as members of this view so each read is a plain register plus offset load.
+
 ## Functions
 
 ### rw_pak_save_name
@@ -24,7 +28,9 @@ No docblock yet.
 static __inline__ char *rw_pak_save_name(void);
 ```
 
-No docblock yet.
+Returns the game name of the profile note, per language in the PAL builds.
+
+Returns: The note game name.
 
 ### rw_pak_settings
 
@@ -32,7 +38,9 @@ No docblock yet.
 static __inline__ struct Shared_Game *rw_pak_settings(void);
 ```
 
-No docblock yet.
+Returns the game settings record used to index the note titles.
+
+Returns: Pointer to the global game settings.
 
 ### rw_pak_no_space_dialog
 
@@ -40,7 +48,9 @@ No docblock yet.
 static __inline__ char *rw_pak_no_space_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog text shown when the Controller Pak has no space.
+
+Returns: The dialog text.
 
 ### rw_pak_save_success_dialog
 
@@ -48,7 +58,9 @@ No docblock yet.
 static __inline__ char *rw_pak_save_success_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog text shown after a successful save.
+
+Returns: The dialog text.
 
 ### rw_pak_save_error_dialog
 
@@ -56,7 +68,9 @@ No docblock yet.
 static __inline__ char *rw_pak_save_error_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog text shown after a failed save.
+
+Returns: The dialog text.
 
 ### rw_pak_note_header
 
@@ -64,7 +78,9 @@ No docblock yet.
 static __inline__ struct PakNoteHeader *rw_pak_note_header(void);
 ```
 
-No docblock yet.
+Views the note header strings as one record of four pointers: record title, snapshot title, company code and game code.
+
+Returns: Pointer to the note header view.
 
 ---
 

@@ -14,7 +14,11 @@ Source: `Include/Engine/events.h`, `Source/Engine/events.c`
 struct Extra
 ```
 
-No docblock yet.
+Effect id and scale pair.
+
+Behavior:
+
+- Holds the id of an effect and the scale it plays at.
 
 ### struct Shield
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Shield
 ```
 
-No docblock yet.
+Shield of an actor that scales and reflects incoming damage.
+
+Behavior:
+
+- The factor scales the damage the shield takes, and the effect kind selects the reflect response, 4 or 5.
 
 ### struct Target
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Target
 ```
 
-No docblock yet.
+Head of an actor record that names its kind and type.
+
+Behavior:
+
+- Holds the actor category byte and its 16-bit object type.
 
 ### struct ActorEventsComputeDamageScale
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ActorEventsComputeDamageScale
 ```
 
-No docblock yet.
+Fields of an actor that the damage scale reads.
+
+Behavior:
+
+- Holds the actor position, height, flag word and its player pointer.
 
 ### struct NodeEventsStartCameraFadeAtPoint
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct NodeEventsStartCameraFadeAtPoint
 ```
 
-No docblock yet.
+Link of the camera list that the fade event walks.
+
+Behavior:
+
+- Holds the link to the next camera of the list.
 
 ### struct ActorEventBitWord
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct ActorEventBitWord
 ```
 
-No docblock yet.
+Word of an actor record that holds its event bits.
+
+Behavior:
+
+- Holds the event bit word at offset 0x2E0.
 
 ### struct TripleEventsFireWithinHeightRange
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct TripleEventsFireWithinHeightRange
 ```
 
-No docblock yet.
+Event position as passed by the fire within height range event.
+
+Behavior:
+
+- Holds the x and z words and the height float of the event position.
 
 ### struct CameraEventsSpawnAttachedEffect
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct CameraEventsSpawnAttachedEffect
 ```
 
-No docblock yet.
+Camera fields the attached effect event reads.
+
+Behavior:
+
+- Holds the camera position and the offset of the attached effect.
 
 ### struct EffectSpawnSourceView
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct EffectSpawnSourceView
 ```
 
-No docblock yet.
+Fields of the source object of a spawned effect.
+
+Behavior:
+
+- Holds the active flag, position, id and velocity of the source object.
 
 ### struct Spawn
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct Spawn
 ```
 
-No docblock yet.
+Request to spawn an effect.
+
+Behavior:
+
+- Holds the spawn position, the effect kind and the effect size.
 
 ### struct EffectSpawnModeView
 
@@ -94,7 +134,11 @@ No docblock yet.
 struct EffectSpawnModeView
 ```
 
-No docblock yet.
+Team byte of an effect spawn record.
+
+Behavior:
+
+- Holds the team of the effect at offset 1.
 
 ### struct Shared_DamageParameters
 
@@ -102,7 +146,11 @@ No docblock yet.
 struct Shared_DamageParameters
 ```
 
-No docblock yet.
+Damage packet passed by value to the area-hit callbacks.
+
+Behavior:
+
+- Holds the hit radius, the damage amount and a control word whose low byte is the impulse.
 
 ### struct EventCallbackEntry
 
@@ -110,7 +158,11 @@ No docblock yet.
 struct EventCallbackEntry
 ```
 
-No docblock yet.
+Entry of the event callback table.
+
+Behavior:
+
+- Holds the handler that Events_DispatchCallback calls for an event kind.
 
 ### struct ClipEventTargetView
 
@@ -118,7 +170,11 @@ No docblock yet.
 struct ClipEventTargetView
 ```
 
-No docblock yet.
+Target fields the clip event reads.
+
+Behavior:
+
+- Holds the target type, the pointer to its kind and the stored value.
 
 ### struct ActorEventsSpawnRiderImpactEffect
 
@@ -126,7 +182,11 @@ No docblock yet.
 struct ActorEventsSpawnRiderImpactEffect
 ```
 
-No docblock yet.
+Actor fields the rider impact effect reads.
+
+Behavior:
+
+- Holds the player pointer at offset 0x1D8.
 
 ### struct Carrier
 
@@ -134,7 +194,11 @@ No docblock yet.
 struct Carrier
 ```
 
-No docblock yet.
+Carrier slot that holds an object together with its shield.
+
+Behavior:
+
+- Holds the owning actor, the slot index and the shield the carrier uses.
 
 ### struct Vec4s
 
@@ -142,7 +206,11 @@ No docblock yet.
 struct Vec4s
 ```
 
-No docblock yet.
+Four signed 16-bit values.
+
+Behavior:
+
+- Holds the x, y, z and w of an event value.
 
 ### struct s_CEventValueFormat7a
 
@@ -150,76 +218,16 @@ No docblock yet.
 struct s_CEventValueFormat7a
 ```
 
-No docblock yet.
+Event value that starts a camera fade.
 
-### struct ContactNode
+Behavior:
 
-```c
-struct ContactNode
-```
-
-No docblock yet.
-
-### struct DamageDefinition
-
-```c
-struct DamageDefinition
-```
-
-No docblock yet.
-
-### struct DamageActor
-
-```c
-struct DamageActor
-```
-
-No docblock yet.
-
-### struct ReactionDisplay
-
-```c
-struct ReactionDisplay
-```
-
-No docblock yet.
-
-### struct ReactionPlayer
-
-```c
-struct ReactionPlayer
-```
-
-No docblock yet.
-
-### struct ReactionActor
-
-```c
-struct ReactionActor
-```
-
-No docblock yet.
-
-### struct ReactionShield
-
-```c
-struct ReactionShield
-```
-
-No docblock yet.
+- Holds the fade step, the fade red and the fade blue with four more bytes of fade settings.
 
 ### struct PushStrength
 
 ```c
 struct PushStrength
-```
-
-No docblock yet.
-
-### struct PushScale
-
-```c
-struct PushScale
 ```
 
 No docblock yet.
@@ -240,7 +248,20 @@ No docblock yet.
 void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 contactArg, CVector3 position, ContactEffectStyle style);
 ```
 
-No docblock yet.
+Delivers a contact effect to objects.
+
+Behavior:
+
+- Does nothing unless the world is in mode 4 or the effect's flags carry 0x10. The effect's handler from the callback table runs on the target alone, or, for a broadcast effect (flag 2), on every other object: the world's actor array when flag 8 is set or its registered list otherwise, then the chained player list, skipping the target.
+
+Parameters:
+
+- `target`: Object that received the contact.
+- `source`: Object that caused the contact.
+- `effect`: Effect index into the callback table.
+- `contactArg`: Contact argument, not used.
+- `position`: Contact position.
+- `style`: Contact effect style.
 
 ### canDamage
 
@@ -256,7 +277,18 @@ No docblock yet.
 s32 Events_CanDamageActor(DamageActor *source, DamageActor *target);
 ```
 
-No docblock yet.
+Tells whether one actor may damage another.
+
+Behavior:
+
+- Never itself, and not when the source is a player whose hit the interaction check refuses. A stand-in target (category 2) is safe when its owner is a player that the team check protects, when the source owns it and it has property 0x40, or for source kind 1 on team 0xCA against kind 0x14. Player targets (category 1) go through the team check.
+
+Parameters:
+
+- `source`: Attacker.
+- `target`: Victim.
+
+Returns: 1 when the damage is allowed, otherwise 0.
 
 ### isReflectShield
 
@@ -280,7 +312,22 @@ No docblock yet.
 void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse, s32 applyTurn, ReactionShield *shield, u32 hitFlags);
 ```
 
-No docblock yet.
+Applies the reaction of a hit.
+
+Behavior:
+
+- A player victim gets its hit flag set and the attacker's view shakes when the victim's effect flags ask for it. When the hit is absorbed by a reflect shield it spawns a spark and plays a sound with the impulse cancelled. Walking and flying attackers then take the impulse and optionally turn toward the target.
+
+Parameters:
+
+- `sourceObject`: Attacker.
+- `targetObject`: Victim.
+- `absorbImpulse`: Nonzero when the hit is absorbed.
+- `position`: Hit position.
+- `impulse`: Hit impulse.
+- `applyTurn`: Nonzero turns the attacker toward the victim.
+- `shield`: Shield of the victim, or 0.
+- `hitFlags`: Flags of the hit.
 
 ### storeActorHealth
 
@@ -360,7 +407,22 @@ No docblock yet.
 void Events_ApplyDamageEvent(Shared_ReactionActor *source, Shared_ReactionActor *target, s32 kind, CVector3 position, Shared_DamageParameters params, s32 falloff, s32 knockback, s32 flags);
 ```
 
-No docblock yet.
+Applies the damage of a hit to a target.
+
+Behavior:
+
+- Does nothing when the source may not damage the target. Otherwise it scales the damage by the shield and the distance falloff, and fills a damage packet. Player flags then adjust it: reflected hits go back at the attacker, life-steal flags restore health, and the invulnerability flags zero the damage. Remaining damage runs the damage hook of the source and then applies the hit reaction.
+
+Parameters:
+
+- `source`: Attacker.
+- `target`: Victim.
+- `kind`: Damage kind, not used.
+- `position`: Hit position.
+- `params`: Damage amount, radius and impulse.
+- `falloff`: Nonzero applies distance falloff.
+- `knockback`: Nonzero lets the hit turn the attacker toward the victim.
+- `flags`: Damage flags.
 
 ### Events_DispatchCallback
 
@@ -368,7 +430,19 @@ No docblock yet.
 void Events_DispatchCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams);
 ```
 
-No docblock yet.
+Runs the handler of an event kind.
+
+Behavior:
+
+- Calls the handler registered for the event kind in the callback table with the two actors, the position and the parameters. A kind with no handler does nothing.
+
+Parameters:
+
+- `sourceActor`: Actor causing the event.
+- `targetActor`: Actor receiving the event.
+- `eventKind`: Index into the callback table.
+- `eventPosition`: Event position.
+- `eventParams`: Event parameters, passed on as a contact effect style.
 
 ### Events_ForwardCallback
 
@@ -376,7 +450,19 @@ No docblock yet.
 void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams);
 ```
 
-No docblock yet.
+Forwards an event to the handler of its kind.
+
+Behavior:
+
+- Calls the handler registered for the event kind in the callback table with the two actors, the position and the parameters. A kind with no handler does nothing.
+
+Parameters:
+
+- `sourceActor`: Actor causing the event.
+- `targetActor`: Actor receiving the event.
+- `eventKind`: Index into the callback table.
+- `eventPosition`: Event position.
+- `eventParams`: Event parameters, passed on as a contact effect style.
 
 ### Events_UpdateNodeAtPosition
 
@@ -384,7 +470,17 @@ No docblock yet.
 void Events_UpdateNodeAtPosition(void *actor, CVector3 input, s32 enableNodeFlag);
 ```
 
-No docblock yet.
+Sets or clears the group flag of the model node at a position.
+
+Behavior:
+
+- Finds the model node under the position through the actor and sets its group flag when enableNodeFlag is nonzero and clears it otherwise.
+
+Parameters:
+
+- `actor`: Actor used to find the node.
+- `input`: Position to look at.
+- `enableNodeFlag`: Nonzero sets the flag.
 
 ### Events_GetActorSizeScale
 
@@ -392,7 +488,17 @@ No docblock yet.
 f32 Events_GetActorSizeScale(u8 *other);
 ```
 
-No docblock yet.
+Gives the size scale of an actor for radius tests.
+
+Behavior:
+
+- A player (first byte 1) gives its root mean square scale. Any other actor gives the default damage scale.
+
+Parameters:
+
+- `other`: Actor whose first byte is its category.
+
+Returns: The size scale.
 
 ### Events_PlayClipEvent
 
@@ -400,7 +506,19 @@ No docblock yet.
 void Events_PlayClipEvent(s32 unusedSource, ClipEventTargetView *targetActor, s32 unusedEventKind, CVector3 soundPosition, Clip clipParams);
 ```
 
-No docblock yet.
+Plays the positioned sound of a clip event.
+
+Behavior:
+
+- Does nothing while the game clock is paused. A target of type 1 picks the volume scale from the session flags 0x40 and 0x20 and is the sound's attached object, type 2 attaches its own object and type 0 attaches its stored value. The clip frames play at the sound position with that scale.
+
+Parameters:
+
+- `unusedSource`: Source actor, not used.
+- `targetActor`: Target the sound follows, or 0.
+- `unusedEventKind`: Event kind, not used.
+- `soundPosition`: Sound position.
+- `clipParams`: Clip to play.
 
 ### Events_StopClipEvent
 
@@ -408,7 +526,21 @@ No docblock yet.
 void Events_StopClipEvent(s32 source, s32 target, s32 kind, s32 eventPositionWord, s32 positionYWord, s32 positionZWord, s32 eventParams);
 ```
 
-No docblock yet.
+Plays the dialog group a clip event names.
+
+Behavior:
+
+- Plays the dialog group held in the fourth word of the event parameters.
+
+Parameters:
+
+- `source`: Source actor, not used.
+- `target`: Target actor, not used.
+- `kind`: Event kind, not used.
+- `eventPositionWord`: First word of the event position and parameters.
+- `positionYWord`: Second word.
+- `positionZWord`: Third word.
+- `eventParams`: Fourth word, the dialog group.
 
 ### Events_SpawnActorEffect
 
@@ -416,7 +548,19 @@ No docblock yet.
 void Events_SpawnActorEffect(void *actor,int target,int kind,Triple input,int event);
 ```
 
-No docblock yet.
+Spawns an actor effect for a contact event.
+
+Behavior:
+
+- Spawns the effect numbered by event at the input position on the actor, with no flags.
+
+Parameters:
+
+- `actor`: Actor that receives the effect.
+- `target`: Target actor, not used.
+- `kind`: Event kind, not used.
+- `input`: Effect position.
+- `event`: Effect number.
 
 ### Events_AdjustWeaponHitPosition
 
@@ -424,7 +568,18 @@ No docblock yet.
 s32 Events_AdjustWeaponHitPosition(LevelActor *levelActor, CVector3 *hitPosition);
 ```
 
-No docblock yet.
+Moves a hit on a player's weapon toward the player's body.
+
+Behavior:
+
+- Applies only to a player weapon part (kind 1, flags 0x300000) whose player is in action 0, 16 or 17. The hit position is pulled three quarters of the way toward the player position and raised by a share of the player's height.
+
+Parameters:
+
+- `levelActor`: Actor that was hit.
+- `hitPosition`: Hit position, adjusted in place.
+
+Returns: 1 when the position was adjusted, otherwise 0.
 
 ### Events_CanAffectActor
 
@@ -432,7 +587,18 @@ No docblock yet.
 s32 Events_CanAffectActor(LevelActor *actor, LevelActor *target);
 ```
 
-No docblock yet.
+Decides whether one actor may affect another.
+
+Behavior:
+
+- Always when the local override is set. Never for actors of the same type or a target lacking flags 0x310000, nor, while visibility is on, when neither actor carries 0x300000. Otherwise it allows the effect only when the target's definition kind is 1, 4, 7 or 11.
+
+Parameters:
+
+- `actor`: Actor causing the effect.
+- `target`: Actor that would be affected.
+
+Returns: 1 when the target may be affected, otherwise 0.
 
 ### Events_ComputeRadialImpulse
 
@@ -440,12 +606,24 @@ No docblock yet.
 void Events_ComputeRadialImpulse(struct Player *actor, Player *other, PushStrength strength, PushScale scale, CVector3 *out);
 ```
 
-No docblock yet.
+Computes the push of a radial effect on another actor.
+
+Behavior:
+
+- The push is zero unless the other actor is kind 2. Otherwise it is the direction from the source to the other, scaled by the falloff of its distance inside the radius, which is scaled by the other actor's size.
+
+Parameters:
+
+- `actor`: Source of the effect.
+- `other`: Actor that is pushed.
+- `strength`: Push strength that sets the radius.
+- `scale`: Push scale applied to the falloff.
+- `out`: Receives the impulse vector.
 
 ---
 
 ## Related
 
-- Uses: [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [model_tree_region_operations](../../Include/Common/model_tree_region_operations.md), [output](../../Include/Common/output.md), [particle_lighting](../../Include/Common/particle_lighting.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [vector4f](../../Include/Common/vector4f.md), [rangenode](../../Include/Render/rangenode.md), [contact_effect](../../Include/System/contact_effect.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [gobjinst](Instance/gobjinst.md), [Source/Engine/session](session.md)
-- Used By: [nav](../Ai/nav.md), [gobjinst](Instance/gobjinst.md), [instcol](Unicol/instcol.md), [geometry](geometry.md), [particle](particle.md), [playerstate](../Menu/Misc/playerstate.md)
+- Uses: [Include/Ai/Nav/Patrol/patrol](../../Include/Ai/Nav/Patrol/patrol.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [gameplay_sound_table](../../Include/Common/gameplay_sound_table.md), [model_tree_region_operations](../../Include/Common/model_tree_region_operations.md), [output](../../Include/Common/output.md), [particle_lighting](../../Include/Common/particle_lighting.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [vector4f](../../Include/Common/vector4f.md), [events_layouts](../../Include/Engine/events_layouts.md), [rangenode](../../Include/Render/rangenode.md), [contact_effect](../../Include/System/contact_effect.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [gobjinst](Instance/gobjinst.md), [Source/Engine/session](session.md)
+- Used By: [Source/Ai/Devices/actionhit](../Ai/Devices/actionhit.md), [nav](../Ai/nav.md), [gobjinst](Instance/gobjinst.md), [instcol](Unicol/instcol.md), [geometry](geometry.md), [particle](particle.md), [playerstate](../Menu/Misc/playerstate.md)
 - Related Blobs: none

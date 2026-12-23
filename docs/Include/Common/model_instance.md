@@ -16,6 +16,10 @@ struct ObjectSceneChangeInstanceModel
 
 No docblock yet.
 
+Behavior:
+
+- Model instance record read on a scene change, exposing its 16-bit index and its id at offset 0xE4.
+
 ## Functions
 
 None.

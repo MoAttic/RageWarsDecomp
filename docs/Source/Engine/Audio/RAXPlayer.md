@@ -94,6 +94,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [song_player_views](../../../Include/Audio/song_player_views.md), [self](../../../Include/Common/self.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [rangenode](../../../Include/Render/rangenode.md), [types](../../../Include/types.md), [defs](../defs.md)
+- Uses: [song_player_views](../../../Include/Audio/song_player_views.md), [self](../../../Include/Common/self.md), [soundvoicepool](../../../Include/Common/soundvoicepool.md), [rangenode](../../../Include/Render/rangenode.md), [types](../../../Include/types.md), [defs](../defs.md), [Source/Engine/session](../session.md)
 - Used By: [externs](../../../Include/Audio/externs.md), [audioworld](audioworld.md)
 - Related Blobs: none

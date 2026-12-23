@@ -18,7 +18,9 @@ None.
 static inline Shared_Game *Results_CurrentGame(void);
 ```
 
-No docblock yet.
+Returns the shared game settings record.
+
+Returns: Pointer to g_gameSettings.
 
 ### Achieve_CreateResultsScreen
 
@@ -26,7 +28,13 @@ No docblock yet.
 s32 Achieve_CreateResultsScreen(MenuWidget *menu);
 ```
 
-No docblock yet.
+Opens the level results screen: allocates the preview state, records the finished level, unlocks level end achievements and fills the level name and status lines.
+
+Parameters:
+
+- `menu`: Menu widget that hosts the results screen.
+
+Returns: Always 0.
 
 ### Achieve_UpdatePlayerPreviewStats
 
@@ -34,7 +42,7 @@ No docblock yet.
 void Achieve_UpdatePlayerPreviewStats(void);
 ```
 
-No docblock yet.
+Fills the selected player's preview portrait, name, rank, kills, score, accuracy, mode value and optional badge.
 
 ### Achieve_ConfigureResultModelPreview
 
@@ -42,7 +50,7 @@ No docblock yet.
 void Achieve_ConfigureResultModelPreview(void);
 ```
 
-No docblock yet.
+Shows the selected preview row's model by setting its image widget, scale, offset and rotation, and resets the row's fade.
 
 ### Achieve_AdvanceResultModelPreview
 
@@ -50,7 +58,7 @@ No docblock yet.
 void Achieve_AdvanceResultModelPreview(void);
 ```
 
-No docblock yet.
+Draws the selected row's model preview and steps its fade in, hold and fade out states, then moves the selection on.
 
 ### Achieve_OpenResultsFrontend
 
@@ -58,7 +66,7 @@ No docblock yet.
 void Achieve_OpenResultsFrontend(void);
 ```
 
-No docblock yet.
+Initializes the frontend menus, deactivates the controller state and switches to screen 18.
 
 ### Achieve_SelectPostResultScreen
 
@@ -66,7 +74,7 @@ No docblock yet.
 void Achieve_SelectPostResultScreen(void);
 ```
 
-No docblock yet.
+Clears the capture flags and switches to the screen that follows the results by mode and level.
 
 ### CPlayerPreview_ResetSelectionMessageState
 
@@ -74,7 +82,7 @@ No docblock yet.
 void CPlayerPreview_ResetSelectionMessageState(void);
 ```
 
-No docblock yet.
+Resets the selection message state of the results preview screen to -1, -1 and 0.
 
 ### CPlayerPreview_CloseSelectionMessageScreen
 
@@ -82,7 +90,9 @@ No docblock yet.
 s32 CPlayerPreview_CloseSelectionMessageScreen(void);
 ```
 
-No docblock yet.
+Frees the results preview screen object and clears its pointer.
+
+Returns: Always 0.
 
 ### Achieve_ResultScreenReturnZero
 
@@ -90,7 +100,9 @@ No docblock yet.
 s32 Achieve_ResultScreenReturnZero(void);
 ```
 
-No docblock yet.
+Event handler placeholder that ignores the event.
+
+Returns: Always 0.
 
 ### Achieve_UpdateResultsScreen
 
@@ -98,7 +110,15 @@ No docblock yet.
 s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event);
 ```
 
-No docblock yet.
+Handles event 1 for the results preview: advances the preview, then runs the menu image transition and acts on the final choice.
+
+Parameters:
+
+- `window`: Menu window the screen runs in.
+- `callbackContext`: Callback context, unused.
+- `event`: Event code, only event 1 is handled.
+
+Returns: Always 0.
 
 ### Achieve_UpdateResultSelectionMessage
 
@@ -106,7 +126,13 @@ No docblock yet.
 s32 Achieve_UpdateResultSelectionMessage(void *window);
 ```
 
-No docblock yet.
+Runs the results selection message each frame, focusing the first control and handling the selection reply.
+
+Parameters:
+
+- `window`: Menu window holding the result screen controls.
+
+Returns: Always 0.
 
 ### Achieve_HandleResultsMenuChoice
 
@@ -114,7 +140,9 @@ No docblock yet.
 s32 Achieve_HandleResultsMenuChoice(void);
 ```
 
-No docblock yet.
+Handles a results menu choice by restarting the transition, going back or leaving by the focused element.
+
+Returns: Always 0.
 
 ### Achieve_AcknowledgeResultsEvent
 
@@ -122,7 +150,9 @@ No docblock yet.
 s32 Achieve_AcknowledgeResultsEvent(void);
 ```
 
-No docblock yet.
+Marks the current menu event as handled.
+
+Returns: Always 0.
 
 ### Achieve_DispatchResultsActorEvent
 
@@ -130,7 +160,17 @@ No docblock yet.
 s32 Achieve_DispatchResultsActorEvent(ActorDefinitionHeader *actor, s32 event, s32 itemId, s32 value, s32 context);
 ```
 
-No docblock yet.
+Calls the handler whose event id and kind match the event, where kind 30000 matches any actor kind.
+
+Parameters:
+
+- `actor`: Actor definition header whose character is the kind to match.
+- `event`: Event id to look up.
+- `itemId`: Item id passed to the handler.
+- `value`: Value passed to the handler.
+- `context`: Context passed to the handler.
+
+Returns: The handler's result, or 0 when no row matches.
 
 ---
 

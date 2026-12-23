@@ -14,7 +14,11 @@ Source: `Include/Menu/Build/earlier_menu.h`
 struct EarlierMenuItem
 ```
 
-No docblock yet.
+Menu records in the earlier images are for inspection only. Callback addresses refer to paged code and must never be called in this build.
+
+Behavior:
+
+- Records one item of an earlier release's menu, its type, flags, position, colour, resource and callback addresses, for inspection only.
 
 ### struct EarlierMenuScreen
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct EarlierMenuScreen
 ```
 
-No docblock yet.
+A screen of an earlier release's menu, with its item table, callbacks, position and next screen.
+
+Behavior:
+
+- Records one whole menu screen of an earlier release for inspection only.
 
 ### struct EarlierMenuKey
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct EarlierMenuKey
 ```
 
-No docblock yet.
+A keyboard key of an earlier release's menu with its label and one extra word.
+
+Behavior:
+
+- Records the label shown on one key of the earlier name entry keyboard.
 
 ### struct EarlierOptionFlag
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct EarlierOptionFlag
 ```
 
-No docblock yet.
+An option flag of an earlier release with the word it lives in, its name, its mask and its enabled value.
+
+Behavior:
+
+- Records which bit of an options word an earlier menu entry toggles and what it is called.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Menu/menu_box.h`
 struct MenuBoxCorner
 ```
 
-No docblock yet.
+One corner of the unit box a menu frame is drawn from: x/y/z offsets and an RGB colour.
+
+Behavior:
+
+- Defines one vertex of the box that menu initialization copies into the vertex banks of a new menu.
 
 ## Functions
 

@@ -16,6 +16,10 @@ struct FadeMeterRecord
 
 No docblock yet.
 
+Behavior:
+
+- Fade meter record with three cleared reset words, a caller-supplied value word stored verbatim and an initialized flag.
+
 ## Functions
 
 None.

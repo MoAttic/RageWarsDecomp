@@ -16,6 +16,10 @@ struct LevelActor
 
 No docblock yet.
 
+Behavior:
+
+- Runtime record of one actor in the level, holding kind, team, position, rotation, model and resource keys, animation state, bounds, lighting, AI mode and update callbacks.
+
 ## Functions
 
 None.

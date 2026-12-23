@@ -24,7 +24,17 @@ No docblock yet.
 void Graphu64_TransformBoundingBox(f32 m[4][4], ModelBoundingBox *box, ModelBoundingBox *out);
 ```
 
-No docblock yet.
+Transforms an axis-aligned box by a matrix.
+
+Behavior:
+
+- Starts the new minimum and maximum at the matrix translation and, for every matrix entry, adds the smaller of its products with the old minimum and maximum to the new minimum and the larger to the new maximum.
+
+Parameters:
+
+- `m`: Transform matrix.
+- `box`: Source box.
+- `out`: Receives the bounds of the transformed box.
 
 ### Graphu64_InvertAffineMatrix
 
@@ -33,6 +43,10 @@ void Graphu64_InvertAffineMatrix(f32 *out, f32 *m);
 ```
 
 Invert a row-major affine 4x4 transform, copying singular inputs unchanged.
+
+Behavior:
+
+- Writes the inverse of the affine matrix, or a copy of the source when its linear block has a zero determinant.
 
 Parameters:
 
@@ -45,7 +59,18 @@ Parameters:
 void Graphu64_ComputeViewMatrix(MatrixF *mtx, CVector3 *eye, CVector3 *target, CVector3 *up);
 ```
 
-No docblock yet.
+Builds a look-at view matrix.
+
+Behavior:
+
+- The forward axis is the normalised direction from the target back to the eye, the right axis is the normalised cross product of up and forward, and the true up axis is their normalised cross product. Each is written as a matrix column with the negated eye projections as the translation row. A forward or right axis that is too short falls back to the x axis.
+
+Parameters:
+
+- `mtx`: Receives the view matrix.
+- `eye`: Eye position.
+- `target`: Point looked at.
+- `up`: Up vector.
 
 ### Graphu64_MultiplyAffineMatrices
 
@@ -53,7 +78,17 @@ No docblock yet.
 void Graphu64_MultiplyAffineMatrices(f32 *out, f32 *left, f32 *right);
 ```
 
-Multiply two affine 4x4 matrices into the output matrix.
+Multiplies two affine 4x4 matrices.
+
+Behavior:
+
+- Writes the product of the upper 3x3 blocks, adds the left translation transformed by the right matrix to the right translation, and sets the last column to 0, 0, 0 and the homogeneous scale.
+
+Parameters:
+
+- `out`: Receives the product.
+- `left`: Left matrix.
+- `right`: Right matrix.
 
 ### Graphu64_MultiplyMatrices
 
@@ -61,7 +96,17 @@ Multiply two affine 4x4 matrices into the output matrix.
 void Graphu64_MultiplyMatrices(f32 *out, f32 *left, f32 *right);
 ```
 
-Multiply two column-addressed 4x4 matrices into the output matrix.
+Multiplies two full 4x4 matrices.
+
+Behavior:
+
+- Writes all 16 entries of the product, each the sum of a row of the left matrix times a column of the right matrix.
+
+Parameters:
+
+- `out`: Receives the product.
+- `left`: Left matrix.
+- `right`: Right matrix.
 
 ### GraphU64_PackFixedMatrix
 
@@ -69,7 +114,18 @@ Multiply two column-addressed 4x4 matrices into the output matrix.
 void GraphU64_PackFixedMatrix(f32 *src, FixedPointMatrix *dst);
 ```
 
-No docblock yet.
+Pointer hazard: Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
+
+Packs a float matrix into the split 16.16 fixed-point form.
+
+Behavior:
+
+- Converts the 16 matrix elements two at a time. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+
+Parameters:
+
+- `src`: Float matrix, 16 elements.
+- `dst`: Receives the packed matrix.
 
 ### Graphu64_ConvertMatrixToFixed
 
@@ -77,7 +133,18 @@ No docblock yet.
 void Graphu64_ConvertMatrixToFixed(f32 *src, FixedPointMatrix *dst);
 ```
 
-No docblock yet.
+Pointer hazard: Direct float to s32 conversions can trap on out-of-range or NaN inputs under unmasked FP exceptions on a native host. The conversion is kept as written to match the ROM.
+
+Converts an affine float matrix to the split 16.16 fixed-point form.
+
+Behavior:
+
+- Converts the matrix elements in pairs. Each pair of 16.16 words is written as its integer halves in the upper words and its fraction halves in the lower words. Elements past the conversion threshold wrap into the sign bit.
+
+Parameters:
+
+- `src`: Float matrix.
+- `dst`: Receives the fixed-point matrix.
 
 ### Graphu64_UnpackFixedMatrix
 
@@ -85,7 +152,16 @@ No docblock yet.
 void Graphu64_UnpackFixedMatrix(f32 *dst, FixedPointMatrix *src);
 ```
 
-No docblock yet.
+Unpacks a split 16.16 fixed-point matrix into floats.
+
+Behavior:
+
+- Joins the integer and fraction halves of each element pair and scales every element by the unpack scale.
+
+Parameters:
+
+- `dst`: Receives the float matrix.
+- `src`: Packed fixed-point matrix.
 
 ### Graphu64_ConvertMatrixToFloat
 
@@ -93,7 +169,16 @@ No docblock yet.
 void Graphu64_ConvertMatrixToFloat(f32 *dst, FixedPointMatrix *src);
 ```
 
-No docblock yet.
+Unpacks a fixed-point matrix into floats for the lighting code.
+
+Behavior:
+
+- Joins the integer and fraction halves of each element pair, scales every element by the interpolation unit scale, and zeroes the fourth column.
+
+Parameters:
+
+- `dst`: Receives the float matrix.
+- `src`: Packed fixed-point matrix.
 
 ### Graphu64_InterpolateQuaternionArc
 
@@ -101,7 +186,18 @@ No docblock yet.
 void Graphu64_InterpolateQuaternionArc(CQuatern *out, f32 amount, CQuatern *a, CQuatern *b);
 ```
 
-No docblock yet.
+Interpolates between two quaternions along the arc.
+
+Behavior:
+
+- Uses the second quaternion or its negation, whichever has the larger dot product with the first, so the shorter arc is taken. It then blends the two by the sines of the angle between them. Quaternions with a zero sine give a copy of the first.
+
+Parameters:
+
+- `out`: Receives the interpolated quaternion.
+- `amount`: Blend from 0 (first) to 1 (second).
+- `a`: First quaternion.
+- `b`: Second quaternion.
 
 ### Graphu64_InterpolateQuaternionWithLinearFallback
 
@@ -109,7 +205,18 @@ No docblock yet.
 void Graphu64_InterpolateQuaternionWithLinearFallback(CQuatern *out, f32 amount, CQuatern *a, CQuatern *b);
 ```
 
-No docblock yet.
+Interpolates between two quaternions, falling back to a linear blend.
+
+Behavior:
+
+- Uses the second quaternion or its negation, whichever has the larger dot product with the first, so the shorter arc is taken. A dot product above the threshold blends linearly and renormalises. Otherwise it blends by the sines of the angle, and a zero sine gives a copy of the first.
+
+Parameters:
+
+- `out`: Receives the interpolated quaternion.
+- `amount`: Blend from 0 (first) to 1 (second).
+- `a`: First quaternion.
+- `b`: Second quaternion.
 
 ### Graphu64_BlendRandomDirection
 
@@ -117,7 +224,18 @@ No docblock yet.
 CVector3 Graphu64_BlendRandomDirection(CVector3 *in, f32 amount);
 ```
 
-No docblock yet.
+Blends a direction with a random direction.
+
+Behavior:
+
+- Draws a random vector with each component between -10000 and 9999 and normalises it. It normalises the input in place, then returns the input moved toward the random vector by the amount.
+
+Parameters:
+
+- `in`: Direction to scatter.
+- `amount`: Weight of the random vector.
+
+Returns: The blended direction.
 
 ### Graphu64_BlendRandomXDirection
 
@@ -125,7 +243,18 @@ No docblock yet.
 CVector3 Graphu64_BlendRandomXDirection(CVector3 *in, f32 amount);
 ```
 
-No docblock yet.
+Blends a direction with a random value on the x axis.
+
+Behavior:
+
+- Draws a random x between -10000 and 9999, scaled, and keeps the input y and z as the random vector. It normalises the random vector and the input and returns the input moved toward the random vector by the amount.
+
+Parameters:
+
+- `in`: Direction to scatter.
+- `amount`: Weight of the random vector.
+
+Returns: The blended direction.
 
 ### Graphu64_BlendRandomYDirection
 
@@ -133,7 +262,18 @@ No docblock yet.
 CVector3 Graphu64_BlendRandomYDirection(CVector3 *in, f32 amount);
 ```
 
-No docblock yet.
+Blends a direction with a random value on the y axis.
+
+Behavior:
+
+- Draws a random y inside the y range and keeps the input x and z as the random vector. It normalises the random vector and the input and returns the input moved toward the random vector by the amount.
+
+Parameters:
+
+- `in`: Direction to scatter.
+- `amount`: Weight of the random vector.
+
+Returns: The blended direction.
 
 ### Graphu64_BlendRandomZDirection
 
@@ -141,7 +281,19 @@ No docblock yet.
 CVector3 *Graphu64_BlendRandomZDirection(CVector3 *out, CVector3 *in, f32 amount);
 ```
 
-No docblock yet.
+Blends a direction with a random value on the z axis.
+
+Behavior:
+
+- Draws a random z inside the z range and keeps the input x and y as the random vector. It normalises the random vector and the input and writes the input moved toward the random vector by the amount.
+
+Parameters:
+
+- `out`: Receives the blended direction.
+- `in`: Direction to scatter.
+- `amount`: Weight of the random vector.
+
+Returns: The out pointer.
 
 ### Graphu64_BuildDirectionQuaternion
 
@@ -149,7 +301,17 @@ No docblock yet.
 CQuatern Graphu64_BuildDirectionQuaternion(CVector3 *input);
 ```
 
-No docblock yet.
+Builds the quaternion that turns the forward axis onto a direction.
+
+Behavior:
+
+- A zero direction gives the identity. Otherwise it normalises the direction and builds the half-angle quaternion about the axis perpendicular to the +z axis and the direction. A direction nearly parallel or opposite to +z uses a zero angle and records the sine in the turret aim sine.
+
+Parameters:
+
+- `input`: Direction to face.
+
+Returns: The rotation quaternion.
 
 ### Graphu64_GetHorizontalAngle
 
@@ -157,7 +319,17 @@ No docblock yet.
 f32 Graphu64_GetHorizontalAngle(CVector3 *direction);
 ```
 
-Heading of a direction in the XZ plane: acos of the dominant axis, clamped to [-1, 1].
+Gives the heading of a direction in the horizontal plane.
+
+Behavior:
+
+- Returns 0 for a zero length horizontal direction. Otherwise it returns the arc cosine of the dominant horizontal axis over the horizontal length, clamped to -1 through 1.
+
+Parameters:
+
+- `direction`: Direction vector.
+
+Returns: Heading angle in radians.
 
 ### WrapAngle
 
@@ -173,7 +345,18 @@ Wrap an angle into [-pi, pi].
 f32 Graphu64_GetAngleDistance(f32 target, f32 current);
 ```
 
-Absolute angle between two headings, each wrapped into [-pi, pi].
+Measures the angle between two headings.
+
+Behavior:
+
+- Wraps the current heading and the difference into -pi through pi and returns the absolute value.
+
+Parameters:
+
+- `target`: Target heading.
+- `current`: Current heading.
+
+Returns: Absolute angle between the headings.
 
 ### Graphu64_MultiplyVectorComponents
 
@@ -181,7 +364,17 @@ Absolute angle between two headings, each wrapped into [-pi, pi].
 void Graphu64_MultiplyVectorComponents(CVector3 *result, CVector3 *left, CVector3 *right);
 ```
 
-Component-wise multiply two 3-vectors.
+Multiplies two vectors component by component.
+
+Behavior:
+
+- Stores left.x times right.x, left.y times right.y and left.z times right.z in the result.
+
+Parameters:
+
+- `result`: Receives the product.
+- `left`: Left vector.
+- `right`: Right vector.
 
 ### Graphu64_AddVec3
 
@@ -189,7 +382,17 @@ Component-wise multiply two 3-vectors.
 void Graphu64_AddVec3(CVector3 *result, CVector3 *left, CVector3 *right);
 ```
 
-Add two three-component vectors.
+Adds two vectors.
+
+Behavior:
+
+- Stores the component-wise sum of the left and right vectors in the result.
+
+Parameters:
+
+- `result`: Receives the sum.
+- `left`: Left vector.
+- `right`: Right vector.
 
 ### Graphu64_SubtractVectors
 
@@ -197,7 +400,17 @@ Add two three-component vectors.
 void Graphu64_SubtractVectors(CVector3 *difference, CVector3 *leftVector, CVector3 *rightVector);
 ```
 
-Subtract the right vector from the left vector.
+Subtracts one vector from another.
+
+Behavior:
+
+- Stores the left vector minus the right vector in the difference, component by component.
+
+Parameters:
+
+- `difference`: Receives the difference.
+- `leftVector`: Vector subtracted from.
+- `rightVector`: Vector subtracted.
 
 ### Graphu64_ScaleVector
 
@@ -205,7 +418,17 @@ Subtract the right vector from the left vector.
 void Graphu64_ScaleVector(void *output, void *input, f32 scaleFactor);
 ```
 
-Scale a 3-vector (inputVector) by a scalar (scaleFactor), store into scaledVector.
+Scales a vector by a number.
+
+Behavior:
+
+- Stores each component of the input times the scale factor in the output. The output may be the input.
+
+Parameters:
+
+- `output`: Receives the scaled vector.
+- `input`: Vector to scale.
+- `scaleFactor`: Scale factor.
 
 ### Graphu64_InterpolateVector
 
@@ -213,7 +436,18 @@ Scale a 3-vector (inputVector) by a scalar (scaleFactor), store into scaledVecto
 void Graphu64_InterpolateVector(CVector3 *result, f32 t, CVector3 *start, CVector3 *end);
 ```
 
-Lerp a 3-component vector: out = a + t * (b - a).
+Interpolates linearly between two vectors.
+
+Behavior:
+
+- Stores start plus t times (end minus start) in the result, component by component.
+
+Parameters:
+
+- `result`: Receives the interpolated vector.
+- `t`: Blend from 0 (start) to 1 (end).
+- `start`: Start vector.
+- `end`: End vector.
 
 ### Graphu64_CrossVectors
 
@@ -221,7 +455,17 @@ Lerp a 3-component vector: out = a + t * (b - a).
 void Graphu64_CrossVectors(CVector3 *out, CVector3 *left, CVector3 *right);
 ```
 
-Cross product of two vectors, written directly to the output (no aliasing guard).
+Computes the cross product of two vectors.
+
+Behavior:
+
+- Writes left cross right straight into the output. The output must not be one of the inputs.
+
+Parameters:
+
+- `out`: Receives the cross product.
+- `left`: Left vector.
+- `right`: Right vector.
 
 ### Graphu64_NormalizeVec3
 
@@ -229,7 +473,15 @@ Cross product of two vectors, written directly to the output (no aliasing guard)
 void Graphu64_NormalizeVec3(f32 *vectorComponents);
 ```
 
-No docblock yet.
+Scales a vector to unit length in place.
+
+Behavior:
+
+- Divides the unit scale by the vector's length and multiplies each component by the result. A zero vector is left alone.
+
+Parameters:
+
+- `vectorComponents`: Three floats, normalised in place.
 
 ### Graphu64_InterpolateAtHeight
 
@@ -237,7 +489,18 @@ No docblock yet.
 void Graphu64_InterpolateAtHeight(CVector3 *out, CVector3 *start, CVector3 *end, f32 y);
 ```
 
-Intersect a line segment with a horizontal plane and write the point.
+Finds where a line crosses a horizontal plane.
+
+Behavior:
+
+- A line with no height change returns the start point. Otherwise it interpolates x and z at the fraction where the line reaches height y and stores that point.
+
+Parameters:
+
+- `out`: Receives the crossing point.
+- `start`: Line start.
+- `end`: Line end.
+- `y`: Height of the plane.
 
 ### Graphu64_ReflectVector
 
@@ -245,7 +508,20 @@ Intersect a line segment with a horizontal plane and write the point.
 void *Graphu64_ReflectVector(CVector3 *result, CVector3 *remaining, CVector3 *planeNormal, f32 restitution);
 ```
 
-No docblock yet.
+Bounces a vector off a plane.
+
+Behavior:
+
+- Removes the part of the vector along the plane normal and removes the same part again scaled by the restitution, so a restitution of 1 mirrors the vector and 0 slides it along the plane.
+
+Parameters:
+
+- `result`: Receives the bounced vector.
+- `remaining`: Incoming vector.
+- `planeNormal`: Unit normal of the plane.
+- `restitution`: Share of the normal part sent back.
+
+Returns: The result pointer.
 
 ### Graphu64_ProjectVectorOntoPlane
 
@@ -253,7 +529,19 @@ No docblock yet.
 void *Graphu64_ProjectVectorOntoPlane(CVector3 *result, CVector3 *remaining, CVector3 *planeNormal);
 ```
 
-No docblock yet.
+Slides a vector along a plane.
+
+Behavior:
+
+- Removes the part of the vector along the plane normal, leaving the part that lies in the plane.
+
+Parameters:
+
+- `result`: Receives the projected vector.
+- `remaining`: Incoming vector.
+- `planeNormal`: Unit normal of the plane.
+
+Returns: The result pointer.
 
 ### normalizeProjectionNormal
 
@@ -285,7 +573,20 @@ No docblock yet.
 CVector3 *Graphu64_ProjectOntoCrossNormal(CVector3 *out, CVector3 *value, CVector3 *a, CVector3 *b);
 ```
 
-No docblock yet.
+Projects a vector onto the normal of two other vectors.
+
+Behavior:
+
+- Takes the normalised cross product of a and b as a normal and returns that normal scaled by the dot product of the value with it.
+
+Parameters:
+
+- `out`: Receives the projection.
+- `value`: Vector to project.
+- `a`: First edge vector.
+- `b`: Second edge vector.
+
+Returns: The out pointer.
 
 ### project
 
@@ -301,7 +602,18 @@ No docblock yet.
 CVector3 Graphu64_ProjectVectorPreservingLength(CVector3 *remaining, CVector3 *planeNormal);
 ```
 
-No docblock yet.
+Slides a vector along a plane and keeps its length.
+
+Behavior:
+
+- Projects the vector onto the plane, then scales the result back to the length of the original. A projection of zero length stays zero.
+
+Parameters:
+
+- `remaining`: Incoming vector.
+- `planeNormal`: Unit normal of the plane.
+
+Returns: The projected vector.
 
 ### Graphu64_LimitVectorLength
 
@@ -309,7 +621,18 @@ No docblock yet.
 s32 Graphu64_LimitVectorLength(f32 *vectorComponents, f32 maximumLength);
 ```
 
-No docblock yet.
+Shortens a vector that is longer than a limit.
+
+Behavior:
+
+- When the vector is longer than the limit it is scaled down to the limit in place. A shorter or zero vector is left alone.
+
+Parameters:
+
+- `vectorComponents`: Three floats, changed in place.
+- `maximumLength`: Longest allowed length.
+
+Returns: 1 when the vector was shortened, otherwise 0.
 
 ### Graphu64_NoOperation
 
@@ -317,7 +640,11 @@ No docblock yet.
 void Graphu64_NoOperation(void);
 ```
 
-No docblock yet.
+Placeholder with no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Graphu64_GetVerticalAngle
 
@@ -325,7 +652,17 @@ No docblock yet.
 f32 Graphu64_GetVerticalAngle(f32 *delta);
 ```
 
-No docblock yet.
+Gives the elevation angle of a direction above the horizontal plane.
+
+Behavior:
+
+- Returns 0 when the vertical part or the length is 0, or when the vertical share is outside the table range. Otherwise it returns the arc cosine of the vertical share minus a quarter turn.
+
+Parameters:
+
+- `delta`: Direction as x, y, z.
+
+Returns: Elevation angle in radians.
 
 ### Graphu64_GetSquaredDistance
 
@@ -333,7 +670,18 @@ No docblock yet.
 f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b);
 ```
 
-No docblock yet.
+Measures the squared distance between two points.
+
+Behavior:
+
+- Returns the sum of the squared x, y and z differences.
+
+Parameters:
+
+- `a`: First point.
+- `b`: Second point.
+
+Returns: Squared distance.
 
 ### Graphu64_GetPointDistance
 
@@ -341,7 +689,18 @@ No docblock yet.
 f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
 ```
 
-No docblock yet.
+Measures the distance between two points.
+
+Behavior:
+
+- Returns the square root of the sum of the squared x, y and z differences.
+
+Parameters:
+
+- `a`: First point.
+- `b`: Second point.
+
+Returns: Distance.
 
 ### Graphu64_ClampMotionLength
 
@@ -349,7 +708,16 @@ No docblock yet.
 void Graphu64_ClampMotionLength(CVector3 *motion, f32 maximumLength);
 ```
 
-No docblock yet.
+Shortens a motion vector that is longer than a limit.
+
+Behavior:
+
+- When the motion is longer than the limit it is scaled down to the limit in place. A shorter motion is left alone.
+
+Parameters:
+
+- `motion`: Motion vector, changed in place.
+- `maximumLength`: Longest allowed length.
 
 ### Graphu64_IdentityMatrix
 
@@ -357,7 +725,15 @@ No docblock yet.
 void Graphu64_IdentityMatrix(Matrix *matrixStorage);
 ```
 
-Reset the matrix to identity-diagonal * g_identityAndFixedMatrixConstants, zeroing the rest.
+Resets a matrix to the identity.
+
+Behavior:
+
+- Sets the diagonal to the identity constant and every other entry to 0.
+
+Parameters:
+
+- `matrixStorage`: Matrix to reset.
 
 ### Graphu64_ClampMatrixToFixedRange
 
@@ -365,7 +741,15 @@ Reset the matrix to identity-diagonal * g_identityAndFixedMatrixConstants, zeroi
 void Graphu64_ClampMatrixToFixedRange(f32 *matrixComponents);
 ```
 
-No docblock yet.
+Clamps every matrix entry to the range a fixed-point matrix can hold.
+
+Behavior:
+
+- Replaces each of the 16 entries above the upper limit with the upper limit and each below the lower limit with the lower limit.
+
+Parameters:
+
+- `matrixComponents`: Sixteen floats, changed in place.
 
 ### Graphu64_TransformPoint
 
@@ -373,7 +757,17 @@ No docblock yet.
 void Graphu64_TransformPoint(Matrix *matrix, void *inputPoint, void *transformedPoint);
 ```
 
-No docblock yet.
+Transforms a point by a matrix.
+
+Behavior:
+
+- Multiplies the point by the upper 3x3 block and adds the translation row.
+
+Parameters:
+
+- `matrix`: Transform matrix.
+- `inputPoint`: Point to transform.
+- `transformedPoint`: Receives the transformed point.
 
 ### Graphu64_TransformPoints
 
@@ -381,7 +775,18 @@ No docblock yet.
 void Graphu64_TransformPoints(f32 *m, f32 *in, f32 *out, u32 count);
 ```
 
-No docblock yet.
+Transforms a list of points by a matrix.
+
+Behavior:
+
+- For each point, multiplies it by the upper 3x3 block and adds the translation row.
+
+Parameters:
+
+- `m`: Transform matrix.
+- `in`: First input point, three floats each.
+- `out`: First output point.
+- `count`: Number of points.
 
 ### Graphu64_ProjectPoint
 
@@ -389,7 +794,17 @@ No docblock yet.
 void Graphu64_ProjectPoint(Matrix *matrix, void *inputPoint, CVector3 *localDirection);
 ```
 
-No docblock yet.
+Transforms a point by a full 4x4 matrix with a perspective divide.
+
+Behavior:
+
+- Multiplies the point by the matrix with its translation row, computes the homogeneous w, and divides the result by w when w is not zero.
+
+Parameters:
+
+- `matrix`: Transform matrix.
+- `inputPoint`: Point to transform.
+- `localDirection`: Receives the projected point.
 
 ### Graphu64_TransformDirection
 
@@ -397,7 +812,17 @@ No docblock yet.
 void Graphu64_TransformDirection(Matrix *matrix, void *inputDirection, void *transformedDirection);
 ```
 
-No docblock yet.
+Transforms a direction by a matrix.
+
+Behavior:
+
+- Multiplies the direction by the upper 3x3 block and ignores the translation row.
+
+Parameters:
+
+- `matrix`: Transform matrix.
+- `inputDirection`: Direction to transform.
+- `transformedDirection`: Receives the transformed direction.
 
 ### Graphu64_TransformDirectionTranspose
 
@@ -405,7 +830,17 @@ No docblock yet.
 void Graphu64_TransformDirectionTranspose(Matrix *matrix, void *inputDirection, void *outputDirection);
 ```
 
-No docblock yet.
+Transforms a direction by the transpose of a matrix's upper 3x3 block.
+
+Behavior:
+
+- Multiplies the direction by the transposed rotation part and ignores the translation row.
+
+Parameters:
+
+- `matrix`: Transform matrix.
+- `inputDirection`: Direction to transform.
+- `outputDirection`: Receives the transformed direction.
 
 ### Graphu64_BuildTranslationMatrix
 
@@ -413,7 +848,18 @@ No docblock yet.
 void Graphu64_BuildTranslationMatrix(Matrix *matrix, f32 translationX, f32 translationY, f32 translationZ);
 ```
 
-No docblock yet.
+Builds a translation matrix.
+
+Behavior:
+
+- Sets the matrix to the identity with the given offsets in the translation row.
+
+Parameters:
+
+- `matrix`: Receives the matrix.
+- `translationX`: X offset.
+- `translationY`: Y offset.
+- `translationZ`: Z offset.
 
 ### Graphu64_BuildScaleMatrix
 
@@ -421,7 +867,18 @@ No docblock yet.
 void Graphu64_BuildScaleMatrix(Matrix *matrix, f32 scaleX, f32 scaleY, f32 scaleZ);
 ```
 
-No docblock yet.
+Builds a scale matrix.
+
+Behavior:
+
+- Sets the diagonal to the three scale factors and the homogeneous entry to 1, and every other entry to 0.
+
+Parameters:
+
+- `matrix`: Receives the matrix.
+- `scaleX`: X scale.
+- `scaleY`: Y scale.
+- `scaleZ`: Z scale.
 
 ### Graphu64_BuildAxisAngleMatrix
 
@@ -429,7 +886,19 @@ No docblock yet.
 void Graphu64_BuildAxisAngleMatrix(f32 (*mfThis)[4], f32 Theta, f32 X, f32 Y, f32 Z);
 ```
 
-No docblock yet.
+Builds a rotation matrix about an axis.
+
+Behavior:
+
+- Fills the upper 3x3 block with the rotation of Theta radians about the axis (X, Y, Z), which must be a unit vector. The fourth column and the translation row are 0 and the homogeneous entry is 1.
+
+Parameters:
+
+- `mfThis`: Receives the 4x4 matrix.
+- `Theta`: Rotation angle in radians.
+- `X`: Axis x.
+- `Y`: Axis y.
+- `Z`: Axis z.
 
 ### Graphu64_MatrixFromEulerXYZ
 
@@ -437,7 +906,18 @@ No docblock yet.
 void Graphu64_MatrixFromEulerXYZ(f32 *m, f32 x, f32 y, f32 z);
 ```
 
-No docblock yet.
+Builds a rotation matrix from three Euler angles.
+
+Behavior:
+
+- Fills the upper 3x3 block from the sines and cosines of the x, y and z angles and clears the translation row.
+
+Parameters:
+
+- `m`: Receives the 4x4 matrix.
+- `x`: Rotation about x in radians.
+- `y`: Rotation about y in radians.
+- `z`: Rotation about z in radians.
 
 ### Graphu64_RunCountdown
 
@@ -445,7 +925,11 @@ No docblock yet.
 void Graphu64_RunCountdown(void);
 ```
 
-Trivial busy-wait delay loop (no side effects).
+Waits through a short delay loop.
+
+Behavior:
+
+- Counts down from 3 and has no other effect.
 
 ### CopyMatrix
 
@@ -453,7 +937,16 @@ Trivial busy-wait delay loop (no side effects).
 void CopyMatrix(float *destinationMatrix, float *sourceMatrix);
 ```
 
-No docblock yet.
+Copies a 4x4 matrix.
+
+Behavior:
+
+- Copies all 16 floats from the source to the destination.
+
+Parameters:
+
+- `destinationMatrix`: Receives the copy.
+- `sourceMatrix`: Matrix to copy.
 
 ### Graphu64_TransposeMatrixBasis
 
@@ -461,7 +954,16 @@ No docblock yet.
 void Graphu64_TransposeMatrixBasis(f32 *destination, f32 *source);
 ```
 
-No docblock yet.
+Copies a matrix with its upper 3x3 block transposed.
+
+Behavior:
+
+- Copies the 16 floats, then writes the rotation block back with its rows and columns exchanged.
+
+Parameters:
+
+- `destination`: Receives the matrix.
+- `source`: Matrix to copy.
 
 ### Graphu64_BuildPlaneProjectionMatrix
 
@@ -469,7 +971,17 @@ No docblock yet.
 void Graphu64_BuildPlaneProjectionMatrix(void *projection, CVector3 *projectionDirection, f32 plane);
 ```
 
-No docblock yet.
+Builds the matrix that projects points along a direction onto a horizontal plane.
+
+Behavior:
+
+- Starts from the identity, drops the y row and adds the x and z slopes of the direction per unit of height, so each point slides along the direction until it reaches the plane height.
+
+Parameters:
+
+- `projection`: Receives the matrix.
+- `projectionDirection`: Direction of the projection, with a nonzero y.
+- `plane`: Height of the plane.
 
 ### BuildDirectionMatrix
 
@@ -477,7 +989,16 @@ No docblock yet.
 void BuildDirectionMatrix(CMatrix4 *matrix, CVector3 *direction);
 ```
 
-No docblock yet.
+Builds a rotation matrix that faces a direction.
+
+Behavior:
+
+- Takes the direction as the forward axis. The right axis is up cross the direction, or the x axis when the direction is nearly vertical, and the up axis is right cross the direction. All three axes are normalised and the matrix has no translation.
+
+Parameters:
+
+- `matrix`: Receives the matrix.
+- `direction`: Direction to face.
 
 ### Graphu64_GetMatrixTranslation
 
@@ -485,7 +1006,16 @@ No docblock yet.
 void Graphu64_GetMatrixTranslation(char *object, float *output);
 ```
 
-Copy the three floating components.
+Reads the translation of a matrix.
+
+Behavior:
+
+- Copies the three translation row floats of the matrix to the output.
+
+Parameters:
+
+- `object`: Matrix.
+- `output`: Receives x, y and z.
 
 ### Graphu64_GetMatrixScale
 
@@ -493,7 +1023,16 @@ Copy the three floating components.
 void Graphu64_GetMatrixScale(Matrix *matrix, f32 *scaleOutput);
 ```
 
-No docblock yet.
+Reads the scale of a matrix.
+
+Behavior:
+
+- Writes the length of each of the three axis rows as the x, y and z scale.
+
+Parameters:
+
+- `matrix`: Matrix.
+- `scaleOutput`: Receives the three scales.
 
 ### TranslateMatrixLocal
 
@@ -501,7 +1040,18 @@ No docblock yet.
 void TranslateMatrixLocal(Matrix *matrix, f32 tiltX, f32 lift, f32 translationZ);
 ```
 
-No docblock yet.
+Moves a matrix along its own axes.
+
+Behavior:
+
+- Adds the offset, expressed in the matrix's own right, up and forward axes, to the translation row.
+
+Parameters:
+
+- `matrix`: Matrix to move.
+- `tiltX`: Offset along the right axis.
+- `lift`: Offset along the up axis.
+- `translationZ`: Offset along the forward axis.
 
 ### TranslateMatrix
 
@@ -509,7 +1059,18 @@ No docblock yet.
 void TranslateMatrix(char *object, float x, float y, float z);
 ```
 
-Add three floating arguments to the vector.
+Moves a matrix in world space.
+
+Behavior:
+
+- Adds the offsets to the translation row.
+
+Parameters:
+
+- `object`: Matrix to move.
+- `x`: X offset.
+- `y`: Y offset.
+- `z`: Z offset.
 
 ### ScaleMatrixLocal
 
@@ -517,7 +1078,18 @@ Add three floating arguments to the vector.
 void ScaleMatrixLocal(Matrix *matrix, f32 sx, f32 sy, f32 sz);
 ```
 
-Scale the first three rows of a matrix's basis columns by sx, sy, sz.
+Scales the axes of a matrix.
+
+Behavior:
+
+- Multiplies the right, up and forward axis rows by sx, sy and sz and leaves the translation alone.
+
+Parameters:
+
+- `matrix`: Matrix to scale.
+- `sx`: Scale of the right axis.
+- `sy`: Scale of the up axis.
+- `sz`: Scale of the forward axis.
 
 ### Graphu64_CopyScaledMatrix
 
@@ -525,7 +1097,19 @@ Scale the first three rows of a matrix's basis columns by sx, sy, sz.
 void Graphu64_CopyScaledMatrix(f32 *destination, f32 *source, f32 sx, f32 sy, f32 sz);
 ```
 
-No docblock yet.
+Copies a matrix and scales its axes.
+
+Behavior:
+
+- Copies the source with the right, up and forward axis rows multiplied by sx, sy and sz.
+
+Parameters:
+
+- `destination`: Receives the scaled matrix.
+- `source`: Matrix to copy.
+- `sx`: Scale of the right axis.
+- `sy`: Scale of the up axis.
+- `sz`: Scale of the forward axis.
 
 ### Graphu64_ScaleMatrixWorld
 
@@ -533,7 +1117,18 @@ No docblock yet.
 void Graphu64_ScaleMatrixWorld(Matrix *matrix, f32 sx, f32 sy, f32 sz);
 ```
 
-Scale the xyz columns of a 4-row matrix by sx, sy, sz.
+Scales a matrix in world space.
+
+Behavior:
+
+- Multiplies the x, y and z columns of the whole matrix, translation row included, by sx, sy and sz.
+
+Parameters:
+
+- `matrix`: Matrix to scale.
+- `sx`: Scale of x.
+- `sy`: Scale of y.
+- `sz`: Scale of z.
 
 ### BuildPitchMatrix
 
@@ -541,7 +1136,16 @@ Scale the xyz columns of a 4-row matrix by sx, sy, sz.
 void BuildPitchMatrix(struct CMatrix4 *rest, f32 pitchAngle);
 ```
 
-No docblock yet.
+Builds a rotation matrix about the x axis.
+
+Behavior:
+
+- Sets the upper 3x3 block to a rotation of pitchAngle radians about x and clears everything else, with the homogeneous entry at 1.
+
+Parameters:
+
+- `rest`: Receives the matrix.
+- `pitchAngle`: Rotation angle in radians.
 
 ### BuildYawMatrix
 
@@ -549,7 +1153,16 @@ No docblock yet.
 void BuildYawMatrix(CMatrix4 *matrixStorage, f32 yawAngle);
 ```
 
-No docblock yet.
+Builds a rotation matrix about the y axis.
+
+Behavior:
+
+- Sets the upper 3x3 block to a rotation of yawAngle radians about y and clears everything else, with the homogeneous entry at 1.
+
+Parameters:
+
+- `matrixStorage`: Receives the matrix.
+- `yawAngle`: Rotation angle in radians.
 
 ### BuildRollMatrix
 
@@ -557,7 +1170,16 @@ No docblock yet.
 void BuildRollMatrix(struct CMatrix4 *matrix, f32 rollAngle);
 ```
 
-No docblock yet.
+Builds a rotation matrix about the z axis.
+
+Behavior:
+
+- Sets the upper 3x3 block to a rotation of rollAngle radians about z and clears everything else, with the homogeneous entry at 1.
+
+Parameters:
+
+- `matrix`: Receives the matrix.
+- `rollAngle`: Rotation angle in radians.
 
 ### PitchMatrixLocal
 
@@ -565,7 +1187,16 @@ No docblock yet.
 void PitchMatrixLocal(CMatrix4 *matrixStorage, f32 pitchAngle);
 ```
 
-No docblock yet.
+Pitches a matrix about its own right axis.
+
+Behavior:
+
+- Rotates the up and forward axes of the matrix against each other by pitchAngle radians and leaves the right axis and the translation alone.
+
+Parameters:
+
+- `matrixStorage`: Matrix, changed in place.
+- `pitchAngle`: Rotation angle in radians.
 
 ### PitchMatrix
 
@@ -573,7 +1204,16 @@ No docblock yet.
 void PitchMatrix(CMatrix4 *matrixStorage, f32 pitchAngle);
 ```
 
-No docblock yet.
+Pitches a matrix about the world x axis.
+
+Behavior:
+
+- Rotates the y and z components of every axis row and of the translation by pitchAngle radians.
+
+Parameters:
+
+- `matrixStorage`: Matrix, changed in place.
+- `pitchAngle`: Rotation angle in radians.
 
 ### YawMatrixLocal
 
@@ -581,7 +1221,16 @@ No docblock yet.
 void YawMatrixLocal(CMatrix4 *matrix, f32 yawAngle);
 ```
 
-No docblock yet.
+Yaws a matrix about its own up axis.
+
+Behavior:
+
+- Rotates the right and forward axes of the matrix against each other by yawAngle radians and leaves the up axis and the translation alone.
+
+Parameters:
+
+- `matrix`: Matrix, changed in place.
+- `yawAngle`: Rotation angle in radians.
 
 ### YawMatrix
 
@@ -589,7 +1238,16 @@ No docblock yet.
 void YawMatrix(CMatrix4 *matrix, f32 yawAngle);
 ```
 
-No docblock yet.
+Yaws a matrix about the world y axis.
+
+Behavior:
+
+- Rotates the x and z components of every axis row and of the translation by yawAngle radians.
+
+Parameters:
+
+- `matrix`: Matrix, changed in place.
+- `yawAngle`: Rotation angle in radians.
 
 ### RollMatrixLocal
 
@@ -597,7 +1255,16 @@ No docblock yet.
 void RollMatrixLocal(CMatrix4 *matrix, f32 rollAngle);
 ```
 
-No docblock yet.
+Rolls a matrix about its own forward axis.
+
+Behavior:
+
+- Rotates the right and up axes of the matrix against each other by rollAngle radians and leaves the forward axis and the translation alone.
+
+Parameters:
+
+- `matrix`: Matrix, changed in place.
+- `rollAngle`: Rotation angle in radians.
 
 ### RollMatrix
 
@@ -605,7 +1272,16 @@ No docblock yet.
 void RollMatrix(CMatrix4 *matrixStorage, f32 rollAngle);
 ```
 
-No docblock yet.
+Rolls a matrix about the world z axis.
+
+Behavior:
+
+- Rotates the x and y components of every axis row and of the translation by rollAngle radians.
+
+Parameters:
+
+- `matrixStorage`: Matrix, changed in place.
+- `rollAngle`: Rotation angle in radians.
 
 ### SwapMatrixUpForward
 
@@ -613,7 +1289,15 @@ No docblock yet.
 void SwapMatrixUpForward(struct CMatrix4 *object);
 ```
 
-Swap the two float-groups and 0x20 (three floats each).
+Exchanges the up and forward axes of a matrix.
+
+Behavior:
+
+- Swaps the x, y and z of the up axis with those of the forward axis.
+
+Parameters:
+
+- `object`: Matrix, changed in place.
 
 ### Graphu64_CopySwappedMatrixBasis
 
@@ -621,7 +1305,16 @@ Swap the two float-groups and 0x20 (three floats each).
 void Graphu64_CopySwappedMatrixBasis(f32 *dst, f32 *src);
 ```
 
-No docblock yet.
+Copies a matrix with its up and forward axes exchanged.
+
+Behavior:
+
+- Copies the right axis and the translation as they are, writes the source forward axis as the up axis and the source up axis as the forward axis, and sets the fourth column to 0 and the homogeneous entry to 1.
+
+Parameters:
+
+- `dst`: Receives the matrix.
+- `src`: Matrix to copy.
 
 ### Graphu64_SwapMatrixCoordinates
 
@@ -629,7 +1322,15 @@ No docblock yet.
 void Graphu64_SwapMatrixCoordinates(struct CMatrix4 *object);
 ```
 
-Swap the two floats within each of the object's four 0x10-byte records.
+Exchanges the y and z coordinates of a matrix.
+
+Behavior:
+
+- Swaps the y and z of each of the three axes and of the translation.
+
+Parameters:
+
+- `object`: Matrix, changed in place.
 
 ### Graphu64_CopySwappedMatrixCoordinates
 
@@ -637,7 +1338,16 @@ Swap the two floats within each of the object's four 0x10-byte records.
 void Graphu64_CopySwappedMatrixCoordinates(f32 *dst, f32 *src);
 ```
 
-No docblock yet.
+Copies a matrix with its y and z coordinates exchanged.
+
+Behavior:
+
+- Writes the y and z of each axis and of the translation in swapped order, and sets the fourth column to 0 and the homogeneous entry to 1.
+
+Parameters:
+
+- `dst`: Receives the matrix.
+- `src`: Matrix to copy.
 
 ### Graphu64_InterpolateWrappedValue
 
@@ -645,7 +1355,19 @@ No docblock yet.
 f32 Graphu64_InterpolateWrappedValue(f32 fraction, f32 first, f32 second);
 ```
 
-No docblock yet.
+Interpolates between two values of a periodic quantity along the shorter way round.
+
+Behavior:
+
+- Wraps both values into one period, moves the second by one period when that makes the gap shorter, interpolates by the fraction and wraps the result.
+
+Parameters:
+
+- `fraction`: Blend from 0 (first) to 1 (second).
+- `first`: First value.
+- `second`: Second value.
+
+Returns: The interpolated value inside one period.
 
 ### Graphu64_GetWrappedDifference
 
@@ -653,7 +1375,18 @@ No docblock yet.
 f32 Graphu64_GetWrappedDifference(f32 firstValue, f32 secondValue);
 ```
 
-No docblock yet.
+Measures the signed gap between two values of a periodic quantity.
+
+Behavior:
+
+- Wraps both values into one period, moves the second by one period when that makes the gap shorter, and returns the first minus the second.
+
+Parameters:
+
+- `firstValue`: First value.
+- `secondValue`: Second value.
+
+Returns: The signed difference by the shorter way round.
 
 ### Graphu64_WrapPeriodicValue
 
@@ -661,7 +1394,15 @@ No docblock yet.
 void Graphu64_WrapPeriodicValue(f32 *value);
 ```
 
-No docblock yet.
+Wraps a periodic value into one period.
+
+Behavior:
+
+- Adds the period step while the value is below the lower limit, then subtracts the wrap step while it is at or above the upper limit.
+
+Parameters:
+
+- `value`: Value, wrapped in place.
 
 ### MultiplyQuaternions
 
@@ -669,7 +1410,17 @@ No docblock yet.
 void MultiplyQuaternions(void *productQuaternion, void *leftQuaternion, void *rightQuaternion);
 ```
 
-No docblock yet.
+Multiplies two quaternions.
+
+Behavior:
+
+- Writes the Hamilton product of the left and right quaternions, stored as x, y, z, w.
+
+Parameters:
+
+- `productQuaternion`: Receives the product.
+- `leftQuaternion`: Left quaternion.
+- `rightQuaternion`: Right quaternion.
 
 ### Graphu64_NormalizeQuaternion
 
@@ -677,7 +1428,15 @@ No docblock yet.
 void Graphu64_NormalizeQuaternion(f32 *rotation);
 ```
 
-No docblock yet.
+Scales a quaternion to unit length in place.
+
+Behavior:
+
+- Divides each of the four components by the quaternion's length. A zero quaternion is left alone.
+
+Parameters:
+
+- `rotation`: Quaternion as x, y, z, w.
 
 ### MatrixFromQuaternion
 
@@ -685,7 +1444,16 @@ No docblock yet.
 void MatrixFromQuaternion(f32 *q, f32 *m);
 ```
 
-No docblock yet.
+Builds a rotation matrix from a quaternion.
+
+Behavior:
+
+- Fills the upper 3x3 block of the 4x4 matrix with the rotation the quaternion describes, sets the fourth column and the translation row to 0 and the homogeneous entry to 1.
+
+Parameters:
+
+- `q`: Quaternion as x, y, z, w.
+- `m`: Receives the 4x4 matrix.
 
 ### Graphu64_InterpolateQuaternionComponents
 
@@ -693,7 +1461,18 @@ No docblock yet.
 void Graphu64_InterpolateQuaternionComponents(CQuatern *cQuatern, f32 t, void *savedComponent, void *b);
 ```
 
-Lerp a 4-component vector: out = a + t * (b - a).
+Blends two quaternions component by component.
+
+Behavior:
+
+- Stores left plus t times (right minus left) for each component. The result is not renormalised.
+
+Parameters:
+
+- `cQuatern`: Receives the blend.
+- `t`: Blend from 0 (left) to 1 (right).
+- `savedComponent`: Left quaternion.
+- `b`: Right quaternion.
 
 ### Graphu64_ApproachQuaternion
 
@@ -701,7 +1480,16 @@ Lerp a 4-component vector: out = a + t * (b - a).
 void Graphu64_ApproachQuaternion(CQuatern *rotation, CQuatern *target);
 ```
 
-No docblock yet.
+Turns a rotation toward a target rotation over time.
+
+Behavior:
+
+- Measures the angle between the two quaternions. A nonzero angle moves the rotation toward the target by a step that scales with the angle and the frame time, clamped to 0 through 1, using the linear fallback interpolation.
+
+Parameters:
+
+- `rotation`: Rotation quaternion, changed in place.
+- `target`: Target quaternion.
 
 ### cross_edges
 
@@ -717,7 +1505,11 @@ No docblock yet.
 void Graphu64_ReturnWithoutWork(void);
 ```
 
-Perform the no-op callback.
+Placeholder with no work to do.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ### Graphu64_ResetRandomSeeds
 
@@ -725,7 +1517,11 @@ Perform the no-op callback.
 void Graphu64_ResetRandomSeeds(void);
 ```
 
-Store a fill pattern into two paired global words.
+Resets both random number seeds.
+
+Behavior:
+
+- Sets the primary and secondary seeds to 0xE3F635E3.
 
 ### Graphu64_NextRandom
 
@@ -733,7 +1529,13 @@ Store a fill pattern into two paired global words.
 s32 Graphu64_NextRandom(void);
 ```
 
-No docblock yet.
+Draws a random number from the primary seed.
+
+Behavior:
+
+- Steps the primary seed with a linear congruential generator and returns its halves swapped, masked to the random value range.
+
+Returns: The random number.
 
 ### Graphu64_NextRandomValue
 
@@ -741,7 +1543,13 @@ No docblock yet.
 s32 Graphu64_NextRandomValue(void);
 ```
 
-No docblock yet.
+Draws a random number from the secondary seed.
+
+Behavior:
+
+- Steps the secondary seed with the same generator as the primary seed and returns its halves swapped, masked to the random value range.
+
+Returns: The random number.
 
 ### Graphu64_RandomFloat
 
@@ -749,7 +1557,17 @@ No docblock yet.
 f32 Graphu64_RandomFloat(f32 range);
 ```
 
-LCG PRNG step scaled into [0, range * g_randomFloatRangeScale) as a float.
+Draws a random float scaled by a range.
+
+Behavior:
+
+- Steps the primary seed, takes 15 bits of it and returns that scaled to the range times a fixed factor.
+
+Parameters:
+
+- `range`: Scale of the result.
+
+Returns: A random float from 0 up to about the range.
 
 ### Graphu64_ArcCos
 
@@ -757,7 +1575,17 @@ LCG PRNG step scaled into [0, range * g_randomFloatRangeScale) as a float.
 f32 Graphu64_ArcCos(f32 cosineValue);
 ```
 
-No docblock yet.
+Computes an arc cosine from a lookup table.
+
+Behavior:
+
+- Scales the cosine into a table position and interpolates between the two nearest table samples. Negative inputs use the mirrored table and subtract the angle from the negative base angle.
+
+Parameters:
+
+- `cosineValue`: Cosine from -1 to 1.
+
+Returns: Angle in radians.
 
 ### Graphu64_IntegrateBoundedValue
 
@@ -765,7 +1593,19 @@ No docblock yet.
 f32 Graphu64_IntegrateBoundedValue(f32 value, f32 velocity, f32 limit);
 ```
 
-No docblock yet.
+Moves a value by a velocity and keeps it inside a limit.
+
+Behavior:
+
+- Returns the value unchanged when the velocity pushes it further past the limit on either side. A velocity that works against the sign of the value is scaled up. Otherwise it adds the velocity times the frame time and clamps the result to the negative and positive limit.
+
+Parameters:
+
+- `value`: Current value.
+- `velocity`: Change per tick.
+- `limit`: Largest allowed absolute value.
+
+Returns: The new value.
 
 ### Graphu64_DecayToZero
 
@@ -773,7 +1613,18 @@ No docblock yet.
 f32 Graphu64_DecayToZero(f32 value, f32 rate);
 ```
 
-No docblock yet.
+Moves a value toward zero over time.
+
+Behavior:
+
+- Reduces the magnitude of the value by the rate times the frame time and stops at 0 instead of passing it.
+
+Parameters:
+
+- `value`: Current value.
+- `rate`: Change per tick.
+
+Returns: The new value.
 
 ### Graphu64_ApproachValue
 
@@ -781,7 +1632,19 @@ No docblock yet.
 f32 Graphu64_ApproachValue(f32 current, f32 target, f32 rate);
 ```
 
-No docblock yet.
+Moves a value toward a target over time.
+
+Behavior:
+
+- Changes the value by the rate times the frame time toward the target and stops at the target instead of passing it.
+
+Parameters:
+
+- `current`: Current value.
+- `target`: Target value.
+- `rate`: Change per tick.
+
+Returns: The new value.
 
 ### Graphu64_EaseValueToward
 
@@ -789,7 +1652,17 @@ No docblock yet.
 void Graphu64_EaseValueToward(f32 *value, f32 target, f32 rate);
 ```
 
-No docblock yet.
+Eases a value toward a target over time.
+
+Behavior:
+
+- A rate equal to the snap constant sets the value to the target at once. Otherwise it adds the remaining distance times the rate and the frame time and stops at the target instead of passing it.
+
+Parameters:
+
+- `value`: Value, changed in place.
+- `target`: Target value.
+- `rate`: Easing rate.
 
 ### Graphu64_IntegrateBoundedInteger
 
@@ -797,7 +1670,19 @@ No docblock yet.
 s32 Graphu64_IntegrateBoundedInteger(s32 value, s32 velocity, s32 limit);
 ```
 
-No docblock yet.
+Moves an integer by a velocity and keeps it inside a limit.
+
+Behavior:
+
+- Adds the velocity times the frame time, truncated, to the value. A negative velocity clamps to the negated limit and any other velocity clamps to the limit.
+
+Parameters:
+
+- `value`: Current value.
+- `velocity`: Change per tick.
+- `limit`: Largest allowed absolute value.
+
+Returns: The new value.
 
 ### Graphu64_NegateWrappedValue
 
@@ -805,7 +1690,17 @@ No docblock yet.
 f32 Graphu64_NegateWrappedValue(f32 value);
 ```
 
-No docblock yet.
+Wraps a periodic value into one period and negates it.
+
+Behavior:
+
+- Adds the lower period step while the value is below the lower limit, subtracts the upper period step while it is above the upper limit, and returns the negation.
+
+Parameters:
+
+- `value`: Value to wrap.
+
+Returns: The wrapped value with its sign flipped.
 
 ### Graphu64_GetNegatedWrappedDifference
 
@@ -813,7 +1708,18 @@ No docblock yet.
 f32 Graphu64_GetNegatedWrappedDifference(f32 angleA, f32 angleB);
 ```
 
-No docblock yet.
+Measures the wrapped difference between two angles with its sign flipped.
+
+Behavior:
+
+- Wraps the second angle into one period, subtracts it from the first, wraps that difference into one period and returns the negation.
+
+Parameters:
+
+- `angleA`: First angle.
+- `angleB`: Second angle.
+
+Returns: The negated wrapped difference.
 
 ### Graphu64_RandomBetween
 
@@ -821,7 +1727,18 @@ No docblock yet.
 f32 Graphu64_RandomBetween(f32 shakeMin, f32 shakeMax);
 ```
 
-No docblock yet.
+Draws a random value between two numbers.
+
+Behavior:
+
+- Steps the primary seed, reduces the draw to 10000 steps and mixes the two numbers by that share.
+
+Parameters:
+
+- `shakeMin`: Number mixed in by the draw.
+- `shakeMax`: Number mixed in by the rest of the draw.
+
+Returns: A value between the two numbers.
 
 ### Graphu64_UpdateCountdown
 
@@ -829,7 +1746,17 @@ No docblock yet.
 s32 Graphu64_UpdateCountdown(f32 *countdown);
 ```
 
-No docblock yet.
+Counts a timer down by the frame time.
+
+Behavior:
+
+- Subtracts the frame time from the countdown. A countdown that reaches 0 or below is set to 0 and reported as expired.
+
+Parameters:
+
+- `countdown`: Timer in ticks, changed in place.
+
+Returns: 1 when the countdown expired, otherwise 0.
 
 ### Graphu64_InitializeEdge
 
@@ -837,7 +1764,17 @@ No docblock yet.
 void Graphu64_InitializeEdge(GeometryEdge *geometryEdge, void *startPoint, void *endPoint);
 ```
 
-Copy two 3-vectors, then derive an edge vector, its z-component twice, and a negated x.
+Builds a ground plane edge from two points.
+
+Behavior:
+
+- Stores both end points and the direction between them, and a horizontal normal perpendicular to the direction in the x and z plane.
+
+Parameters:
+
+- `geometryEdge`: Receives the edge.
+- `startPoint`: Edge start.
+- `endPoint`: Edge end.
 
 ### Graphu64_NormalizeEdgeHorizontal
 
@@ -845,7 +1782,15 @@ Copy two 3-vectors, then derive an edge vector, its z-component twice, and a neg
 void Graphu64_NormalizeEdgeHorizontal(GeometryEdgeDirectionView *geometryEdge);
 ```
 
-No docblock yet.
+Stores the unit direction of an edge scaled by its horizontal length.
+
+Behavior:
+
+- Divides the edge direction by its length in the x and z plane. A vertical edge gets a zero unit direction.
+
+Parameters:
+
+- `geometryEdge`: Edge, whose unit direction is written.
 
 ### Graphu64_NormalizeEdgeDirection
 
@@ -853,7 +1798,15 @@ No docblock yet.
 void Graphu64_NormalizeEdgeDirection(GeometryEdgeDirectionView *geometryEdge);
 ```
 
-No docblock yet.
+Stores the unit direction of an edge.
+
+Behavior:
+
+- Divides the edge direction by its full length. A zero length edge gets a zero unit direction.
+
+Parameters:
+
+- `geometryEdge`: Edge, whose unit direction is written.
 
 ### Graphu64_GetHorizontalIntersectionParameter
 
@@ -861,7 +1814,19 @@ No docblock yet.
 s32 Graphu64_GetHorizontalIntersectionParameter(f32 *edgePlane, f32 *intersectingEdge, f32 *parameterOutput);
 ```
 
-No docblock yet.
+Finds where one edge crosses the line of another in the ground plane.
+
+Behavior:
+
+- Fails when the intersecting edge runs parallel to the edge plane's normal direction. Otherwise it writes the distance along the intersecting edge's direction at which the crossing happens.
+
+Parameters:
+
+- `edgePlane`: Edge that gives the line, as a geometry edge record.
+- `intersectingEdge`: Edge that crosses it.
+- `parameterOutput`: Receives the distance parameter.
+
+Returns: 1 when a crossing exists, otherwise 0.
 
 ### Graphu64_IsPointOnPositiveEdgeSide
 
@@ -869,7 +1834,18 @@ No docblock yet.
 s32 Graphu64_IsPointOnPositiveEdgeSide(GeometryEdge *geometryEdge, void *pointPosition);
 ```
 
-Half-plane test: is pointPosition on the positive side of geometryEdge's normal?
+Tells which side of an edge a point lies on in the ground plane.
+
+Behavior:
+
+- Dots the vector from the edge start to the point with the edge's horizontal normal.
+
+Parameters:
+
+- `geometryEdge`: Edge.
+- `pointPosition`: Point to test.
+
+Returns: 1 when the point is on the positive side, otherwise 0.
 
 ### Graphu64_BuildLookAtMatrix
 
@@ -877,7 +1853,24 @@ Half-plane test: is pointPosition on the positive side of geometryEdge's normal?
 void Graphu64_BuildLookAtMatrix(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp);
 ```
 
-No docblock yet.
+Builds a look-at matrix from an eye, a target and an up vector.
+
+Behavior:
+
+- Starts from the identity, takes the normalised look direction, builds the right axis from up cross look with a fallback when they are parallel, and builds the true up axis from look cross right. The axes and the negated eye projections fill the matrix.
+
+Parameters:
+
+- `mf`: Receives the 4x4 matrix.
+- `xEye`: Eye x.
+- `yEye`: Eye y.
+- `zEye`: Eye z.
+- `xAt`: Target x.
+- `yAt`: Target y.
+- `zAt`: Target z.
+- `xUp`: Up x.
+- `yUp`: Up y.
+- `zUp`: Up z.
 
 ### Graphu64_GetCachedSurfaceNormal
 
@@ -885,7 +1878,18 @@ No docblock yet.
 CVector3 *Graphu64_GetCachedSurfaceNormal(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Gives the unit surface normal of a path node.
+
+Behavior:
+
+- Returns the normalised cross product of the node's two edges, cached for the last node seen. A null node gives a vector straight up.
+
+Parameters:
+
+- `out`: Receives the unit normal.
+- `node`: Path node, or 0.
+
+Returns: The out pointer.
 
 ### Graphu64_GetTrianglePlaneHeight
 
@@ -893,12 +1897,24 @@ No docblock yet.
 f32 Graphu64_GetTrianglePlaneHeight(Node75 *node, f32 x, f32 z);
 ```
 
-No docblock yet.
+Gives the height of a path node's ceiling plane at a point.
+
+Behavior:
+
+- A null node gives 0. Otherwise it uses the cached cross product of the node's ceiling edges, recomputed for a new node, and solves the plane for the height at (x, z).
+
+Parameters:
+
+- `node`: Path node, or 0.
+- `x`: World x.
+- `z`: World z.
+
+Returns: Plane height at the point.
 
 ---
 
 ## Related
 
 - Uses: [aiprofile](../../Include/Common/aiprofile.md), [material_tree](../../Include/Common/material_tree.md), [vector](../../Include/Common/vector.md), [types](../../Include/types.md), [gregion](gregion.md)
-- Used By: none
+- Used By: [particle](particle.md)
 - Related Blobs: none

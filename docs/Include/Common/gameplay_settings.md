@@ -16,6 +16,10 @@ struct Shared_PlayerSettingsRecord
 
 No docblock yet.
 
+Behavior:
+
+- Settings record of one player in the match, 0x96 bytes holding results scores, owned weapons, loadout levels, character, costume, name, team and control mode.
+
 ## Functions
 
 None.

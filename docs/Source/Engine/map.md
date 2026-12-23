@@ -24,7 +24,15 @@ No docblock yet.
 void Map_ResetFramePool(void *batch);
 ```
 
-No docblock yet.
+Rewinds the block allocator for the current lighting buffer.
+
+Behavior:
+
+- Restores the remaining block count to the total and points the next block at the base plus the total times the lighting buffer index, 64 bytes per block.
+
+Parameters:
+
+- `batch`: Allocator words: base address, total blocks, remaining blocks, next block address.
 
 ### Map_ReserveEntries
 
@@ -32,7 +40,18 @@ No docblock yet.
 s32 Map_ReserveEntries(struct MapBlockAllocatorView *map, s32 entryCount);
 ```
 
-No docblock yet.
+Reserves consecutive 64-byte blocks from the block allocator.
+
+Behavior:
+
+- Returns 0 when fewer than entryCount blocks remain. Otherwise it returns the address of the next block, advances the next block address by entryCount blocks and lowers the remaining count by entryCount.
+
+Parameters:
+
+- `map`: Block allocator.
+- `entryCount`: Number of blocks to reserve.
+
+Returns: Address of the first reserved block, or 0.
 
 ---
 

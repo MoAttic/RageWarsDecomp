@@ -16,6 +16,10 @@ struct Shared_ParticleLighting
 
 No docblock yet.
 
+Behavior:
+
+- Holds particle lighting with ambient and diffuse colors, a copy of each, and a signed light direction.
+
 ## Functions
 
 None.

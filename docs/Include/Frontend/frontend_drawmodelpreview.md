@@ -14,7 +14,11 @@ Source: `Include/Frontend/frontend_drawmodelpreview.h`
 struct PreviewActorDefinition
 ```
 
-No docblock yet.
+The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
+
+Behavior:
+
+- Gives the preview its actor kind, flags and bounds, which the preview's embedded actor is built from.
 
 ### struct ModelPreviewActor
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ModelPreviewActor
 ```
 
-No docblock yet.
+The stripped down level actor a model preview embeds, with its position, motion, transform, animation and render state.
+
+Behavior:
+
+- Stands in for a level actor on the menu screens so a character model can animate and draw there without a level.
 
 ### struct ModelPreview
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ModelPreview
 ```
 
-No docblock yet.
+A model preview with its actor kind, actor definition copy, embedded actor, position, facing, angle and pitch.
+
+Behavior:
+
+- Shows a spinning character or object model on a menu screen, which callers create, select a model for, move and draw.
 
 ## Functions
 

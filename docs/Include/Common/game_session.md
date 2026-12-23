@@ -16,6 +16,10 @@ struct GameSession
 
 No docblock yet.
 
+Behavior:
+
+- Aggregate state of one running game session, holding the display ring, world, HUD, player pools, screen message owners, render settings and fade transition.
+
 ## Functions
 
 None.

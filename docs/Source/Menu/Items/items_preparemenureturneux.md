@@ -18,7 +18,11 @@ None.
 void Items_PrepareMenuReturnEuX(void);
 ```
 
-No docblock yet.
+Prepares the return from the menu for the extended European build.
+
+Behavior:
+
+- Records the resource range of the active actor kind and marks the controller return as pending.
 
 ---
 

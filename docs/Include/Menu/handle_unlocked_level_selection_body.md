@@ -18,7 +18,14 @@ None.
 static inline s32 findUnlocked(s32 level, s32 step);
 ```
 
-No docblock yet.
+Steps through the 11 levels from a level by step with wraparound and returns the first one unlocked in the game settings.
+
+Parameters:
+
+- `level`: Level index to start from.
+- `step`: Direction, 1 or -1.
+
+Returns: The unlocked level index, or -1 when none is unlocked.
 
 ### Encoded_HandleUnlockedLevelSelection
 
@@ -26,7 +33,18 @@ No docblock yet.
 s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *pad);
 ```
 
-No docblock yet.
+Handles the unlocked level selection screen: on the A button starts the selected level or the final stage and returns 1, on left or right moves the selection to the neighbouring unlocked level.
+
+Behavior:
+
+- Moves the level choice between unlocked levels on left and right and starts the chosen level when the player presses A.
+
+Parameters:
+
+- `levelId`: Level id of the screen, unused.
+- `pad`: Menu input state that carries the buttons.
+
+Returns: 1 when a session was started, else 0.
 
 ---
 

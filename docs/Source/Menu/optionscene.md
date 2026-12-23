@@ -18,7 +18,11 @@ None.
 void Menu_ReleaseOptionsScene(void);
 ```
 
-No docblock yet.
+Tears down the scene behind the options menu.
+
+Behavior:
+
+- Releases the cinema sequence, empties the actor and player pools and unloads the scene resources.
 
 ### Menu_SetOptionsSceneSelection
 
@@ -26,7 +30,15 @@ No docblock yet.
 void Menu_SetOptionsSceneSelection(int key);
 ```
 
-No docblock yet.
+Selects the track shown behind the options menu.
+
+Behavior:
+
+- Sets a fixed camera field of view and aspect, then requests the track for the key and selects it in the world.
+
+Parameters:
+
+- `key`: track key.
 
 ### Menu_InitializeOptionsScene
 
@@ -34,7 +46,11 @@ No docblock yet.
 void Menu_InitializeOptionsScene(void);
 ```
 
-No docblock yet.
+Builds the scene behind the options menu.
+
+Behavior:
+
+- Configures the camera, sets up one actor pool and one player, and selects the options track in the world.
 
 ### Menu_ConfigureOptionsCamera
 
@@ -42,7 +58,11 @@ No docblock yet.
 void Menu_ConfigureOptionsCamera(void);
 ```
 
-No docblock yet.
+Sets the camera used behind the options menu.
+
+Behavior:
+
+- Turns on looping, sets a 45 degree response and sets a fixed viewport.
 
 ---
 

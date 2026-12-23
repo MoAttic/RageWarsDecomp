@@ -16,13 +16,21 @@ struct RewardBudgetRow
 
 Score thresholds for one rank, indexed by the number of active entries minus one.
 
+Behavior:
+
+- Gives the results screen the five score thresholds of a rank, so it can tell which reward a player's score reaches.
+
 ### struct EncodedCheatText
 
 ```c
 struct EncodedCheatText
 ```
 
-No docblock yet.
+An encoded cheat text block of three header words and 168 bytes of encoded text.
+
+Behavior:
+
+- Holds the encoded cheat code text that the options screen decodes and shows, one block per region build.
 
 ### struct TextEntry
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct TextEntry
 ```
 
-No docblock yet.
+A text table entry pairing an id with its string list.
+
+Behavior:
+
+- Maps a text id to the strings shown for it, which menu screens look up by id.
 
 ## Functions
 

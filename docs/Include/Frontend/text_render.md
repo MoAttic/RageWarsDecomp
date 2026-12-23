@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](screen.md) | [Up](../../Home.md) | [Next](../Fx/eu_screen_message_setup.md)
+[Prev](screen.md) | [Up](../../Home.md) | [Next](widget_layouts.md)
 
 # text_render
 
@@ -14,7 +14,11 @@ Source: `Include/Frontend/text_render.h`
 struct TextWidget
 ```
 
-No docblock yet.
+Text widget payload following the common widget bounds and transform.
+
+Behavior:
+
+- Holds the string, fonts, styles and alignment of a text widget, which the text renderer reads to queue its glyphs.
 
 ### struct TextSprite
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TextSprite
 ```
 
-No docblock yet.
+One queued glyph, with resolved position, dimensions and packed colour.
+
+Behavior:
+
+- Records a glyph that is waiting to be drawn, so the text renderer can flush the whole queue at once.
 
 ## Functions
 

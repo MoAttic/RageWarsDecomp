@@ -16,6 +16,10 @@ struct Shared_GameSlot
 
 No docblock yet.
 
+Behavior:
+
+- Per-slot player setup that stores the enabled flag, slot index, kind, controller, team, bot skill and escort settings.
+
 ### struct Shared_Game
 
 ```c
@@ -23,6 +27,10 @@ struct Shared_Game
 ```
 
 No docblock yet.
+
+Behavior:
+
+- The 0xCAC-byte game settings record that holds option bytes, unlocked levels, multiplayer rules, eight player slots and match counters.
 
 ## Functions
 

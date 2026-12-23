@@ -16,6 +16,10 @@ struct ALSynthalSndpNew
 
 No docblock yet.
 
+Behavior:
+
+- Holds the synthesizer driver state used by the sound player, reduced to the head of its player list.
+
 ### struct ALSndPlayeralSndpNew
 
 ```c
@@ -23,6 +27,10 @@ struct ALSndPlayeralSndpNew
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds a sound player with its player node, event queue, next event, synthesizer driver, sound state table and timing counters.
 
 ### struct ALGlobalsalSndpNew
 
@@ -32,6 +40,10 @@ struct ALGlobalsalSndpNew
 
 No docblock yet.
 
+Behavior:
+
+- Holds the global audio state, reduced to the synthesizer driver that the sound player uses.
+
 ### struct ContReadFormat
 
 ```c
@@ -39,6 +51,10 @@ struct ContReadFormat
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Lays out one controller read command and reply, with transmit and receive sizes, a command byte, the button bits and stick axes.
 
 ### struct ContPad
 
@@ -48,6 +64,10 @@ struct ContPad
 
 No docblock yet.
 
+Behavior:
+
+- Holds one decoded controller reading with its button bits, stick axes and an error byte.
+
 ### struct ALSoundState
 
 ```c
@@ -55,6 +75,10 @@ struct ALSoundState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Tracks one playing sound with its voice, sound pointer, priority, pitch, state, volume, pan and effects mix.
 
 ## Functions
 

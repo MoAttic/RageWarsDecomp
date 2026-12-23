@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [Source/Ai/player](../../Source/Ai/player.md), [playerai](../../Source/Ai/playerai.md)
+- Used By: [gameplay_reactions](../Common/gameplay_reactions.md), [Source/Ai/player](../../Source/Ai/player.md), [playerai](../../Source/Ai/playerai.md)
 - Related Blobs: none

@@ -18,7 +18,15 @@ None.
 void Pools_InitializeGameplayCamera(GameplayCamera *camera);
 ```
 
-No docblock yet.
+Resets a gameplay camera to its starting state.
+
+Behavior:
+
+- Sets identity view matrices, zeroes orientation, shake and effect values and restores the default viewport, so the camera starts neutral.
+
+Parameters:
+
+- `camera`: camera to reset.
 
 ### resetShakeAxis_pools
 
@@ -42,7 +50,16 @@ No docblock yet.
 void Pools_ResetActorPools(ScreenMessageOwner *owner, s32 actorCount);
 ```
 
-No docblock yet.
+Rebuilds the camera and message pools of a screen message owner.
+
+Behavior:
+
+- Frees any earlier camera and message storage, then allocates and clears fresh storage for the cameras and 16 messages and puts every one on its active list.
+
+Parameters:
+
+- `owner`: owner to rebuild.
+- `actorCount`: number of cameras wanted, capped at 4.
 
 ### Pools_ResetPlayers
 
@@ -50,7 +67,15 @@ No docblock yet.
 void Pools_ResetPlayers(ScreenMessageOwner *actor);
 ```
 
-No docblock yet.
+Clears a screen message owner and sets up its embedded camera.
+
+Behavior:
+
+- Zeroes the whole owner, leaves its lists empty, and then initializes and updates its own camera.
+
+Parameters:
+
+- `actor`: owner to reset.
 
 ### Pools_InitGroupPools
 
@@ -58,7 +83,15 @@ No docblock yet.
 void Pools_InitGroupPools(Triple *group);
 ```
 
-No docblock yet.
+Prepares the scene effect pool of every camera in a group.
+
+Behavior:
+
+- Resets the entry pool of each camera in the group and the pool of the group's own camera.
+
+Parameters:
+
+- `group`: camera group.
 
 ### Pools_RecycleModel
 
@@ -66,7 +99,17 @@ No docblock yet.
 void *Pools_RecycleModel(struct Draw *owner);
 ```
 
-No docblock yet.
+Moves the owner's current model to its recycled list.
+
+Behavior:
+
+- Resets the model, then takes it off the model list and appends it to the recycled list. An owner with no model is left unchanged.
+
+Parameters:
+
+- `owner`: draw owner.
+
+Returns: the model, or null when the owner has none.
 
 ### Pools_TransferPoolEntry
 
@@ -74,7 +117,16 @@ No docblock yet.
 void Pools_TransferPoolEntry(char *object, void *value);
 ```
 
-No docblock yet.
+Brings a recycled pool entry back into use.
+
+Behavior:
+
+- Removes the entry from the recycled list and places it at the front of the model list.
+
+Parameters:
+
+- `object`: draw owner.
+- `value`: entry to move.
 
 ---
 

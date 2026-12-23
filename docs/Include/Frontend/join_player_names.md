@@ -14,7 +14,11 @@ Source: `Include/Frontend/join_player_names.h`
 struct JoinNameEntry
 ```
 
-No docblock yet.
+One join screen name entry pointing at the list of name strings for a team.
+
+Behavior:
+
+- Lets the join screen pick the team name text for a slot, one string per language in the PAL builds.
 
 ## Functions
 
@@ -24,7 +28,9 @@ No docblock yet.
 static inline u8 *joinName15(void);
 ```
 
-No docblock yet.
+Returns the name text of join slot 15, localized by language in the PAL builds.
+
+Returns: The name text.
 
 ### joinName16
 
@@ -32,7 +38,9 @@ No docblock yet.
 static inline u8 *joinName16(void);
 ```
 
-No docblock yet.
+Returns the name text of join slot 16, localized by language in the PAL builds.
+
+Returns: The name text.
 
 ### joinTeamName
 
@@ -40,7 +48,13 @@ No docblock yet.
 static inline u8 *joinTeamName(s32 index);
 ```
 
-No docblock yet.
+Returns the name of a join team entry, picked by language in the PAL builds.
+
+Parameters:
+
+- `index`: Join team entry index.
+
+Returns: The team name text.
 
 ---
 

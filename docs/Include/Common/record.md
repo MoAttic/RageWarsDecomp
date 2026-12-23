@@ -16,6 +16,10 @@ struct RecordN64EngCreateNumericWidget
 
 No docblock yet.
 
+Behavior:
+
+- Holds a numeric menu widget with its class id, value range, wrap setting, current value and value text.
+
 ## Functions
 
 None.

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](player_settings_text.md)
+[Prev](pak_prompt_lines.md) | [Up](../../Home.md) | [Next](paktext_layouts.md)
 
 # pak_records
 
@@ -14,7 +14,11 @@ Source: `Include/Menu/pak_records.h`
 struct EntryPakCreateMenuFromParameters
 ```
 
-No docblock yet.
+One 0x24 byte menu entry that leads with its type.
+
+Behavior:
+
+- Gives pak menu creation the type of each entry in a dialog.
 
 ### struct TargetPakSelectPromptKindEight
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct TargetPakSelectPromptKindEight
 ```
 
-No docblock yet.
+Partial view of a prompt target whose flag word sits at offset 0x120.
+
+Behavior:
+
+- Tells the prompt selection which flags the target carries.
 
 ## Functions
 

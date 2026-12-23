@@ -18,7 +18,16 @@ None.
 void Cache_StartResourceLoadWorker(ResourceLoadWorker *worker, s32 id);
 ```
 
-No docblock yet.
+Creates and starts the resource load worker thread.
+
+Behavior:
+
+- Creates the worker's 128-slot request queue, fills its stack with the thread id as a pattern, creates the thread at the idle priority and starts it.
+
+Parameters:
+
+- `worker`: Worker record to start.
+- `id`: Thread id.
 
 ### Cache_SubmitResourceLoadAndWait
 
@@ -26,7 +35,18 @@ No docblock yet.
 s32 Cache_SubmitResourceLoadAndWait(ResourceLoadWorker *worker, ResourceLoadRequest *message);
 ```
 
-No docblock yet.
+Runs a resource request on the worker and waits for it.
+
+Behavior:
+
+- Gives the request a private reply queue, raises the worker to the busy priority, puts the request at the front of the worker queue, and blocks until the worker replies.
+
+Parameters:
+
+- `worker`: Worker that runs the request.
+- `message`: Request to run.
+
+Returns: Always 1.
 
 ### Cache_TrySubmitResourceLoad
 
@@ -34,7 +54,19 @@ No docblock yet.
 s32 Cache_TrySubmitResourceLoad(ResourceLoadWorker *worker, ResourceRequest *request, void *replyQueue);
 ```
 
-No docblock yet.
+Queues a resource request without waiting.
+
+Behavior:
+
+- Sets the reply queue of the request and sends it to the worker without blocking.
+
+Parameters:
+
+- `worker`: Worker that takes the request.
+- `request`: Request to queue.
+- `replyQueue`: Queue that receives the request when it completes.
+
+Returns: 1 when the request was queued, 0 when the worker queue is full.
 
 ### Cache_WaitForResourceLoads
 
@@ -42,7 +74,15 @@ No docblock yet.
 s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker);
 ```
 
-No docblock yet.
+Waits until the resource load worker has drained its request queue.
+
+Behavior:
+
+- While requests remain queued it raises the worker to the busy priority, then drops it back to the idle priority.
+
+Parameters:
+
+- `resourceLoadWorker`: Worker to drain.
 
 ### Cache_RunResourceLoadWorkerUs
 
@@ -50,7 +90,15 @@ No docblock yet.
 void Cache_RunResourceLoadWorkerUs(ResourceLoadWorker *worker);
 ```
 
-No docblock yet.
+Thread body of the resource load worker in the US build.
+
+Behavior:
+
+- Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+
+Parameters:
+
+- `worker`: Worker that owns the request queue.
 
 ### Cache_RunResourceLoadWorkerEu
 
@@ -58,7 +106,15 @@ No docblock yet.
 void Cache_RunResourceLoadWorkerEu(ResourceLoadWorker *worker);
 ```
 
-No docblock yet.
+Thread body of the resource load worker in the EU build.
+
+Behavior:
+
+- Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+
+Parameters:
+
+- `worker`: Worker that owns the request queue.
 
 ### Cache_RunResourceLoadWorkerDe
 
@@ -66,7 +122,15 @@ No docblock yet.
 void Cache_RunResourceLoadWorkerDe(ResourceLoadWorker *worker);
 ```
 
-No docblock yet.
+Thread body of the resource load worker in the DE build.
+
+Behavior:
+
+- Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+
+Parameters:
+
+- `worker`: Worker that owns the request queue.
 
 ### Cache_RunResourceLoadWorkerEuX
 
@@ -74,7 +138,15 @@ No docblock yet.
 void Cache_RunResourceLoadWorkerEuX(ResourceLoadWorker *worker);
 ```
 
-No docblock yet.
+Thread body of the resource load worker in the EU X and US rev 1 builds.
+
+Behavior:
+
+- Never returns. It waits for a request, stamps the worker with the frame counter, runs the request's dispatch callback, and posts the request on its reply queue.
+
+Parameters:
+
+- `worker`: Worker that owns the request queue.
 
 ---
 

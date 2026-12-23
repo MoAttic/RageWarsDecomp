@@ -18,7 +18,11 @@ None.
 void Achieve_ApplyPlayerOptionOverrides(PlayerLoadoutSelectionView *p);
 ```
 
-No docblock yet.
+Copies the player's enabled option flags and values into the loadout option list.
+
+Parameters:
+
+- `p`: Loadout selection view whose info and options are read and written.
 
 ### Achieve_EnableLevelWeapons
 
@@ -26,7 +30,11 @@ No docblock yet.
 void Achieve_EnableLevelWeapons(WeaponPlayer *player);
 ```
 
-No docblock yet.
+Grants the weapons listed in the level data to the player's weapon table.
+
+Parameters:
+
+- `player`: Weapon player whose weapons table is filled from the level data.
 
 ### Achieve_MatchQualifies
 
@@ -34,7 +42,9 @@ No docblock yet.
 s32 Achieve_MatchQualifies(void);
 ```
 
-No docblock yet.
+Checks whether the current match counts, needing a lap or player limit and two shooters with 76 shots.
+
+Returns: 1 when the match qualifies, otherwise 0.
 
 ---
 

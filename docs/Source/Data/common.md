@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_transition](../../Include/Common/gameplay_transition.md)
+- Uses: [frontend_video_mode](../../Include/Common/frontend_video_mode.md), [gameplay_transition](../../Include/Common/gameplay_transition.md), [runtime_declarations](../../Include/Common/runtime_declarations.md)
 - Used By: none
 - Related Blobs: none

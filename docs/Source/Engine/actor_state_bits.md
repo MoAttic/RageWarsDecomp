@@ -18,7 +18,17 @@ None.
 void Rumble_SetActorStateBit(Shared_World *world, LevelActor *actor, s32 enabled);
 ```
 
-No docblock yet.
+Sets or clears the saved state bit of an actor.
+
+Behavior:
+
+- Finds the actor's index in the world's actor array and returns for an actor flagged 0x80000, a pointer outside the array, a world in mode 2, or a definition of type 9 or 10 with flag 0x200. Otherwise it sets or clears the actor's bit in the saved level state bytes.
+
+Parameters:
+
+- `world`: World holding the actor array and the saved bit sections.
+- `actor`: Actor whose bit is written.
+- `enabled`: Nonzero sets the bit, 0 clears it.
 
 ### Rumble_TestActorStateBit
 
@@ -27,6 +37,10 @@ s32 Rumble_TestActorStateBit(Shared_World *worldState, void *actorPointer);
 ```
 
 Tests the saved state bit of an actor, found by its index in the world's actor array. Actors flagged 0x80000 and pointers outside the array have no bit and return 0.
+
+Behavior:
+
+- Reads the actor's bit from the saved level state bytes of the world.
 
 Parameters:
 

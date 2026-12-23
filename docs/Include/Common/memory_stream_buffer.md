@@ -16,6 +16,10 @@ struct MemoryStreamBuffer
 
 No docblock yet.
 
+Behavior:
+
+- In-memory stream buffer with a data pointer, byte cursor, size, open state and ready flag.
+
 ## Functions
 
 None.

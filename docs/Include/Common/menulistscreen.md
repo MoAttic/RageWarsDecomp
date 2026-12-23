@@ -16,6 +16,10 @@ struct StateMenuUpdateScrollingChoiceScreen
 
 No docblock yet.
 
+Behavior:
+
+- State of a scrolling choice screen, holding its parent menu, list widget, input delay, target value and seen flag.
+
 ### struct MenuMenuCreateTitleButtonScreen
 
 ```c
@@ -23,6 +27,10 @@ struct MenuMenuCreateTitleButtonScreen
 ```
 
 No docblock yet.
+
+Behavior:
+
+- State of a title button screen, holding its title and button pointers, flicker item, item count and selection.
 
 ### struct MenuStepState
 
@@ -32,6 +40,10 @@ struct MenuStepState
 
 No docblock yet.
 
+Behavior:
+
+- State of a menu step, holding the menu pointer, a value, the current item, its label and trailing text.
+
 ### struct MenuListScreen
 
 ```c
@@ -40,6 +52,10 @@ struct MenuListScreen
 
 No docblock yet.
 
+Behavior:
+
+- List screen state holding two panels, three list widgets, the current selection and the window pointer.
+
 ### struct StateMenuSelectPlayerSettingsEntry
 
 ```c
@@ -47,6 +63,10 @@ struct StateMenuSelectPlayerSettingsEntry
 ```
 
 No docblock yet.
+
+Behavior:
+
+- State of the player settings entry screen, holding the pointers to its five list and widget objects.
 
 ## Functions
 

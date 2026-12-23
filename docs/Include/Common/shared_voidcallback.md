@@ -16,6 +16,10 @@ struct Shared_CallbackHook
 
 No docblock yet.
 
+Behavior:
+
+- Hook record that stores a void callback invoked by the owner that references it.
+
 ### struct Shared_CallbackOwner
 
 ```c
@@ -23,6 +27,10 @@ struct Shared_CallbackOwner
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Owner record that points at the callback hook it triggers.
 
 ## Functions
 

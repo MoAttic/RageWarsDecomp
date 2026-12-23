@@ -16,6 +16,10 @@ struct WeaponSpecialFirePlayerView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a player used by special fire exposing controller, ammo mode, weapon action, action flags, next usable weapon and delay.
+
 ## Functions
 
 None.

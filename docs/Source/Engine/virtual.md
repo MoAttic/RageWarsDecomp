@@ -18,7 +18,11 @@ None.
 void Virtual_RegionLifecycleNoOp(void);
 ```
 
-Perform no operation.
+Region lifecycle hook with no work to do in this version.
+
+Behavior:
+
+- Returns at once and touches no state.
 
 ---
 

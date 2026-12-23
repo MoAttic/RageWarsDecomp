@@ -14,7 +14,11 @@ Source: `Include/Ai/Playerai/playerai_playerai.h`
 struct MenuSettings
 ```
 
-No docblock yet.
+Menu settings of a player with option bits, a local flag and a language.
+
+Behavior:
+
+- Player code reads the menu options, the local play flag and the language through this layout.
 
 ## Functions
 

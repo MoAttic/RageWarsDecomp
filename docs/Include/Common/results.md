@@ -16,6 +16,10 @@ struct SceneEffect
 
 No docblock yet.
 
+Behavior:
+
+- Pool entry that wraps a full level actor with previous and next list links and a counted owner reference.
+
 ### struct CAnimPool
 
 ```c
@@ -24,6 +28,10 @@ struct CAnimPool
 
 No docblock yet.
 
+Behavior:
+
+- Pool of 32 SceneEffect actors with an intrusive free list and used list, as shared by the effect pool consumers.
+
 ### struct ResidentDataChunk
 
 ```c
@@ -31,6 +39,10 @@ struct ResidentDataChunk
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Resident resource chunk that begins with a width word and a count word and is followed by the byte payload.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Frontend/screen.h`
 struct FrontendRenderConfig
 ```
 
-No docblock yet.
+The render settings the frontend applies with a video mode: dither filter, antialiasing, video mode variant and the texture filter and perspective overrides.
+
+Behavior:
+
+- Selects how the frontend renders, which the video mode code reads when it applies a mode.
 
 ## Functions
 

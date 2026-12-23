@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](frontend_symbols.md) | [Up](../Home.md) | [Next](types.md)
+[Prev](pickup_layouts.md) | [Up](../Home.md) | [Next](types.md)
 
 # stdarg
 
@@ -18,7 +18,15 @@ None.
 static STDARG_INLINE char *StdargTake(va_list *ap, unsigned int size, unsigned int alignment);
 ```
 
-No docblock yet.
+Takes the next variadic argument slot: aligns the cursor, advances it past the argument rounded to 4 bytes and returns the slot.
+
+Parameters:
+
+- `ap`: Argument cursor to advance.
+- `size`: Size of the argument in bytes.
+- `alignment`: Alignment of the argument in bytes.
+
+Returns: Pointer to the argument slot.
 
 ### StdargTake
 
@@ -26,7 +34,16 @@ No docblock yet.
 static char *StdargTake(va_list *ap, unsigned int size, unsigned int alignment, int floating);
 ```
 
-No docblock yet.
+Takes the next variadic argument slot of the native compiler layout, including the saved floating point cursor cases, and advances the cursor.
+
+Parameters:
+
+- `ap`: Argument cursor to advance.
+- `size`: Size of the argument in bytes.
+- `alignment`: Alignment of the argument in bytes.
+- `floating`: Nonzero when the argument is floating point.
+
+Returns: Pointer to the argument slot.
 
 ---
 

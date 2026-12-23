@@ -14,7 +14,11 @@ Source: `Include/Ai/Nav/roam.h`
 struct PlayerProfileStatusView
 ```
 
-No docblock yet.
+Status fields of a player profile.
+
+Behavior:
+
+- Roaming reads the profile's kind and display byte through this layout.
 
 ## Functions
 

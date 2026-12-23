@@ -14,7 +14,11 @@ Source: `Include/Menu/pak_action_prompt.h`
 struct PakActionPromptItemView
 ```
 
-No docblock yet.
+Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.
+
+Behavior:
+
+- Lets the prompt place and label an item.
 
 ### struct MenuPromptKindView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct MenuPromptKindView
 ```
 
-No docblock yet.
+Partial view of a prompt menu whose target pointer sits at offset 0xC.
+
+Behavior:
+
+- Lets the prompt reach the target that carries the prompt kind flags.
 
 ## Functions
 

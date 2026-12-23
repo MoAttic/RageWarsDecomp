@@ -18,7 +18,17 @@ None.
 s32 Nav_CollectEnemyTargets(AiController *brain);
 ```
 
-No docblock yet.
+Fills the brain's candidate list with every other living enemy player, with its distance and attack acceptance.
+
+Behavior:
+
+- A computer player lists every living enemy with its distance and whether it may be attacked.
+
+Parameters:
+
+- `brain`: AI controller whose candidate arrays are filled.
+
+Returns: Always 1.
 
 ### Nav_EvaluateAttackTarget
 
@@ -26,7 +36,18 @@ No docblock yet.
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index);
 ```
 
-No docblock yet.
+Scores one attack candidate against distance cutoffs by the angle off the heading and decides whether to accept it.
+
+Behavior:
+
+- A candidate is accepted or rejected by its distance and how far off the heading it lies.
+
+Parameters:
+
+- `brain`: AI controller that owns the candidate list.
+- `index`: Index of the candidate to evaluate.
+
+Returns: 1 when the candidate is accepted, otherwise 0.
 
 ---
 

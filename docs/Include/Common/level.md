@@ -16,6 +16,10 @@ struct ItemOvlSceneDispatchSelectedEntityKinds
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a selected scene entity that exposes its kind byte.
+
 ## Functions
 
 None.
@@ -25,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [scene_dispatchandrecyclequeuedtriggers](../Ovlgame/scene_dispatchandrecyclequeuedtriggers.md)
+- Used By: [scene_dispatchandrecyclequeuedtriggers](../Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [Source/Menu/level](../../Source/Menu/level.md)
 - Related Blobs: none

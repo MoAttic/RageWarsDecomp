@@ -16,6 +16,10 @@ struct WeaponUnlockProfileView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a player profile exposing the present flag at 0x78, the profile index and the locked flag.
+
 ### struct Preset
 
 ```c
@@ -23,6 +27,10 @@ struct Preset
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Single weapon preset stored as a 42 byte record.
 
 ### struct PresetRow
 
@@ -32,6 +40,10 @@ struct PresetRow
 
 No docblock yet.
 
+Behavior:
+
+- Row of twenty weapon presets.
+
 ### struct PlayerLoadoutInfo
 
 ```c
@@ -39,6 +51,10 @@ struct PlayerLoadoutInfo
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a player loadout with 22 enabled flags, 22 weapon values, a present flag and a locked flag.
 
 ## Functions
 

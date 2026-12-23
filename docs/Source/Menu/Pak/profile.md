@@ -26,7 +26,17 @@ No docblock yet.
 s32 Pak_FormatPreviewFourDigitValue(LayeredText *field);
 ```
 
-No docblock yet.
+Writes a four digit preview value into a menu field.
+
+Behavior:
+
+- Formats the loaded profile rank score into the last four characters of the field text.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_UpdateProfileActionLabel
 
@@ -34,7 +44,17 @@ No docblock yet.
 s32 Pak_UpdateProfileActionLabel(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the label of the profile action row.
+
+Behavior:
+
+- Shows the alternate label once a profile is loaded, the preview label while defaults show, and the normal label otherwise.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_OpenProfileActionPrompt
 
@@ -42,7 +62,18 @@ No docblock yet.
 int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItemView *item);
 ```
 
-No docblock yet.
+Opens the prompt of the profile action row.
+
+Behavior:
+
+- Opens the profile action dialog when a profile is loaded and the row's own prompt otherwise.
+
+Parameters:
+
+- `entry`: menu entry, not used.
+- `item`: row that holds the prompt position and label.
+
+Returns: one.
 
 ### Pak_SelectPromptKindZero
 
@@ -50,7 +81,11 @@ No docblock yet.
 void Pak_SelectPromptKindZero(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 0.
+
+Behavior:
+
+- Makes kind 0 the active prompt kind.
 
 ### Pak_SelectPromptKindOne
 
@@ -58,7 +93,11 @@ No docblock yet.
 void Pak_SelectPromptKindOne(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 1.
+
+Behavior:
+
+- Makes kind 1 the active prompt kind.
 
 ### Pak_SelectPromptKindTwo
 
@@ -66,7 +105,11 @@ No docblock yet.
 void Pak_SelectPromptKindTwo(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 2.
+
+Behavior:
+
+- Makes kind 2 the active prompt kind.
 
 ### Pak_SelectPromptKindThree
 
@@ -74,7 +117,11 @@ No docblock yet.
 void Pak_SelectPromptKindThree(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 3.
+
+Behavior:
+
+- Makes kind 3 the active prompt kind.
 
 ### Pak_SelectPromptKindFour
 
@@ -82,7 +129,11 @@ No docblock yet.
 void Pak_SelectPromptKindFour(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 4.
+
+Behavior:
+
+- Makes kind 4 the active prompt kind.
 
 ### Pak_SelectPromptKindFive
 
@@ -90,7 +141,11 @@ No docblock yet.
 void Pak_SelectPromptKindFive(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 5.
+
+Behavior:
+
+- Makes kind 5 the active prompt kind.
 
 ### Pak_SelectPromptKindSix
 
@@ -98,7 +153,11 @@ No docblock yet.
 void Pak_SelectPromptKindSix(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 6.
+
+Behavior:
+
+- Makes kind 6 the active prompt kind.
 
 ### Pak_SelectPromptKindSeven
 
@@ -106,7 +165,11 @@ No docblock yet.
 void Pak_SelectPromptKindSeven(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 7.
+
+Behavior:
+
+- Makes kind 7 the active prompt kind.
 
 ### Pak_SelectPromptKindEight
 
@@ -114,7 +177,15 @@ No docblock yet.
 void Pak_SelectPromptKindEight(MenuBuildState *record);
 ```
 
-No docblock yet.
+Selects pak prompt kind 8.
+
+Behavior:
+
+- Makes kind 8 the active prompt kind, updates the flags of the eighth entry and clears the menu control flag.
+
+Parameters:
+
+- `record`: menu state whose eighth entry is updated.
 
 ### Pak_SelectProfilePrompt
 
@@ -122,7 +193,11 @@ No docblock yet.
 void Pak_SelectProfilePrompt(void);
 ```
 
-No docblock yet.
+Selects the profile prompt.
+
+Behavior:
+
+- Makes kind 9 the active prompt kind with no save pending.
 
 ### Pak_SelectProfilePromptWithSavePending
 
@@ -130,7 +205,11 @@ No docblock yet.
 void Pak_SelectProfilePromptWithSavePending(void);
 ```
 
-No docblock yet.
+Selects the profile prompt with a save pending.
+
+Behavior:
+
+- Makes kind 9 the active prompt kind and marks a profile save as pending.
 
 ### Pak_SelectPromptKindTen
 
@@ -138,7 +217,11 @@ No docblock yet.
 void Pak_SelectPromptKindTen(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 10.
+
+Behavior:
+
+- Makes kind 10 the active prompt kind.
 
 ### Pak_SelectPromptKindEleven
 
@@ -146,7 +229,11 @@ No docblock yet.
 void Pak_SelectPromptKindEleven(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 11.
+
+Behavior:
+
+- Makes kind 11 the active prompt kind.
 
 ### Pak_SelectPromptKindTwelve
 
@@ -154,7 +241,11 @@ No docblock yet.
 void Pak_SelectPromptKindTwelve(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 12.
+
+Behavior:
+
+- Makes kind 12 the active prompt kind.
 
 ### Pak_SelectPromptKindThirteen
 
@@ -162,7 +253,11 @@ No docblock yet.
 void Pak_SelectPromptKindThirteen(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 13.
+
+Behavior:
+
+- Makes kind 13 the active prompt kind.
 
 ### Pak_SelectPromptKindFourteen
 
@@ -170,7 +265,11 @@ No docblock yet.
 void Pak_SelectPromptKindFourteen(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 14.
+
+Behavior:
+
+- Makes kind 14 the active prompt kind.
 
 ### Pak_SelectPromptKindFifteen
 
@@ -178,7 +277,11 @@ No docblock yet.
 void Pak_SelectPromptKindFifteen(void);
 ```
 
-No docblock yet.
+Selects pak prompt kind 15.
+
+Behavior:
+
+- Makes kind 15 the active prompt kind.
 
 ### Pak_SelectPromptActionHeading
 
@@ -186,7 +289,17 @@ No docblock yet.
 s32 Pak_SelectPromptActionHeading(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the action heading of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the heading text of the current prompt kind, and to the default heading for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectPromptTextGroupOne
 
@@ -194,7 +307,17 @@ No docblock yet.
 s32 Pak_SelectPromptTextGroupOne(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the first prompt text line of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the first line of the current prompt kind, and to the default line for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectPromptTextGroupTwo
 
@@ -202,7 +325,17 @@ No docblock yet.
 s32 Pak_SelectPromptTextGroupTwo(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the second prompt text line of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the second line of the current prompt kind, and to the default line for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectPromptTextGroupThree
 
@@ -210,7 +343,17 @@ No docblock yet.
 s32 Pak_SelectPromptTextGroupThree(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the third prompt text line of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the third line of the current prompt kind, and to the default line for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectPromptTextGroupFour
 
@@ -218,7 +361,17 @@ No docblock yet.
 s32 Pak_SelectPromptTextGroupFour(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the fourth prompt text line of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the fourth line of the current prompt kind, and to the default line for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectPromptTextGroupFive
 
@@ -226,7 +379,17 @@ No docblock yet.
 s32 Pak_SelectPromptTextGroupFive(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the fifth prompt text line of the active pak prompt.
+
+Behavior:
+
+- Sets the field to the fifth line of the current prompt kind, and to the default line for an unknown kind.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectModalPromptLabel
 
@@ -234,7 +397,17 @@ No docblock yet.
 s32 Pak_SelectModalPromptLabel(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the label of the modal pak prompt.
+
+Behavior:
+
+- Sets the field to the label that matches the current prompt kind, and to a fallback label for kind 8.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_CheckOperationPakChange
 
@@ -242,7 +415,17 @@ No docblock yet.
 s32 Pak_CheckOperationPakChange(struct Shared_PakMenu *record);
 ```
 
-No docblock yet.
+Checks whether the pak changed while an operation prompt waits.
+
+Behavior:
+
+- Does nothing once the name prompt is accepted. Otherwise it checks the pak of the menu channel for a swap and raises the status prompt when one happened.
+
+Parameters:
+
+- `record`: pak menu.
+
+Returns: zero.
 
 ### Pak_EnableOperationHeading
 
@@ -250,7 +433,11 @@ No docblock yet.
 void Pak_EnableOperationHeading(void);
 ```
 
-No docblock yet.
+Switches the operation prompt to its alternate heading.
+
+Behavior:
+
+- Clears the name prompt accepted flag and selects the alternate heading and description.
 
 ### Pak_DisableOperationHeading
 
@@ -258,7 +445,11 @@ No docblock yet.
 void Pak_DisableOperationHeading(void);
 ```
 
-No docblock yet.
+Switches the operation prompt back to its normal heading.
+
+Behavior:
+
+- Clears the name prompt accepted flag and selects the normal heading and description.
 
 ### Pak_SelectOperationHeading
 
@@ -266,7 +457,17 @@ No docblock yet.
 s32 Pak_SelectOperationHeading(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the heading of the operation prompt.
+
+Behavior:
+
+- Shows the alternate heading when it is selected and the normal heading otherwise.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_SelectOperationDescription
 
@@ -274,7 +475,17 @@ No docblock yet.
 s32 Pak_SelectOperationDescription(struct PakActionLabelView *field);
 ```
 
-No docblock yet.
+Chooses the description of the operation prompt.
+
+Behavior:
+
+- Shows the alternate description when it is selected and the normal description otherwise.
+
+Parameters:
+
+- `field`: text field to fill.
+
+Returns: zero.
 
 ### Pak_FormatOperationChannelLabel
 
@@ -282,7 +493,18 @@ No docblock yet.
 s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis);
 ```
 
-No docblock yet.
+Writes the channel number of the operation into a label.
+
+Behavior:
+
+- Shows the scanned channel when a scan picked one and the menu's own port otherwise.
+
+Parameters:
+
+- `field`: text field to fill.
+- `pThis`: pak menu.
+
+Returns: zero.
 
 ### Pak_FormatOperationChannelLabel
 
@@ -290,7 +512,18 @@ No docblock yet.
 s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *holder);
 ```
 
-No docblock yet.
+Writes the channel number of the operation into a label.
+
+Behavior:
+
+- Shows the scanned channel when a scan picked one and the menu's own port otherwise.
+
+Parameters:
+
+- `field`: text field to fill.
+- `holder`: pak menu.
+
+Returns: zero.
 
 ---
 

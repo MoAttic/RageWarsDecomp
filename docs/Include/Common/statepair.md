@@ -16,6 +16,10 @@ struct LinkedCommandEntry
 
 No docblock yet.
 
+Behavior:
+
+- Command list entry with a next link, a kind code and a command byte, as established by command list consumers.
+
 ### struct CommandListMenu
 
 ```c
@@ -23,6 +27,10 @@ struct CommandListMenu
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Command list menu with a pointer to its first linked command entry and a state word at offset 0x54.
 
 ## Functions
 

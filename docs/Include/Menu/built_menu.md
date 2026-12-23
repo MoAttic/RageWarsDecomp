@@ -14,7 +14,11 @@ Source: `Include/Menu/built_menu.h`
 struct MenuBuildItem
 ```
 
-No docblock yet.
+One row of a menu definition's item table (0x24 bytes).
+
+Behavior:
+
+- Describes one item to build, its type, position, colour, resource and its update and activate callbacks.
 
 ### struct MenuBuildDefinition
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct MenuBuildDefinition
 ```
 
-No docblock yet.
+The definition a menu is built from: its item table and count, an optional setup callback and its screen position (unit view of struct Dialog).
+
+Behavior:
+
+- Tells the menu builder which items to create, where the menu sits and which callbacks run at setup, draw and hold.
 
 ### struct MenuBuildEntry
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct MenuBuildEntry
 ```
 
-No docblock yet.
+A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
+
+Behavior:
+
+- Holds the current state of one menu entry, which the menu updates on input and draws each frame.
 
 ### struct MenuBuildState
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct MenuBuildState
 ```
 
-No docblock yet.
+The menu block: this header, then `count` entries, then the private blocks of the entries that need one.
+
+Behavior:
+
+- Holds the whole state of a live menu, its entries, selection, fade, input and draw vertices, which the menu code steps each frame.
 
 ## Functions
 

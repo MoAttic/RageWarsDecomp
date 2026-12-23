@@ -14,7 +14,11 @@ Source: `Include/Ai/source.h`
 struct NavigationChaseResetView
 ```
 
-No docblock yet.
+A bot's chase state with its target and arrival flag.
+
+Behavior:
+
+- Resetting a chase reads and clears the bot's target, close attack state and arrival flag through this layout.
 
 ## Functions
 

@@ -16,6 +16,10 @@ struct LevelGoal
 
 No docblock yet.
 
+Behavior:
+
+- Level goal chosen by the rule set, holding its kind (0 rounds, 1 laps, 2 single laps, 3 targets) and the target value players race or fight to.
+
 ## Functions
 
 None.

@@ -24,15 +24,35 @@ No docblock yet.
 unsigned short Menu_GetFloatHighWord(float value);
 ```
 
-No docblock yet.
+Returns the high half of a float.
+
+Behavior:
+
+- Keeps the sign, exponent and top mantissa bits and drops the low half.
+
+Parameters:
+
+- `value`: float to read.
+
+Returns: the top 16 bits of the float.
 
 ### Menu_ExpandFloatHighWord
 
 ```c
-f32 Menu_ExpandFloatHighWord(u32 value);
+f32 Menu_ExpandFloatHighWord(s32 value);
 ```
 
-No docblock yet.
+Rebuilds a float from its high half.
+
+Behavior:
+
+- Reverses Menu_GetFloatHighWord up to the lost low bits.
+
+Parameters:
+
+- `value`: the top 16 bits of a float.
+
+Returns: the float with a zero low half.
 
 ### Menu_ExpandFloatHighWord
 
@@ -40,7 +60,17 @@ No docblock yet.
 float Menu_ExpandFloatHighWord(int floatHighBits);
 ```
 
-No docblock yet.
+Rebuilds a float from its high half.
+
+Behavior:
+
+- Reverses Menu_GetFloatHighWord up to the lost low bits.
+
+Parameters:
+
+- `floatHighBits`: the top 16 bits of a float.
+
+Returns: the float with a zero low half.
 
 ---
 

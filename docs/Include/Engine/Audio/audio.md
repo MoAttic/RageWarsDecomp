@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../scene_emac_text.md) | [Up](../../../Home.md) | [Next](../Instance/Statinst/statinst.md)
+[Prev](../scene_emac_text.md) | [Up](../../../Home.md) | [Next](channel_layouts.md)
 
 # audio
 

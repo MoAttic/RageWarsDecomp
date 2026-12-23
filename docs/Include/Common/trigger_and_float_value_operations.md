@@ -18,7 +18,13 @@ None.
 static inline f32 recordValue(s32 id);
 ```
 
-No docblock yet.
+Expands a float stored as a high word menu value.
+
+Parameters:
+
+- `id`: Menu value id to expand.
+
+Returns: The expanded float.
 
 ---
 

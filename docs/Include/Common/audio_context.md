@@ -16,6 +16,10 @@ struct AudioMetadataRecord
 
 No docblock yet.
 
+Behavior:
+
+- One 12 byte entry of a metadata section of the sound bank.
+
 ### struct GameAudioContext
 
 ```c
@@ -23,6 +27,10 @@ struct GameAudioContext
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Global audio context of the game. Holds the sound bank, player and voice pool, selected sound state, sequence and instrument data, metadata sections and mix settings.
 
 ## Functions
 

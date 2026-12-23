@@ -14,7 +14,11 @@ Source: `Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.h`
 struct ControllerPortOwnerView
 ```
 
-No docblock yet.
+Partial view of a menu owner whose controller pointer sits at offset 0x20.
+
+Behavior:
+
+- Lets the profile menu reach the controller port of the owner when it enables the controller pak.
 
 ### struct Arg1Struct
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Arg1Struct
 ```
 
-No docblock yet.
+Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
+
+Behavior:
+
+- Tells the timed dialog which player and controller opened it.
 
 ## Functions
 

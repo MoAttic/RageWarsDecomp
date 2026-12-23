@@ -16,6 +16,10 @@ struct RegionVertexReference
 
 No docblock yet.
 
+Behavior:
+
+- Reference to a region vertex that is read either as a plain pointer or as a pointer to a model tree node.
+
 ### struct RegionTriangleVertexView
 
 ```c
@@ -24,6 +28,10 @@ struct RegionTriangleVertexView
 
 No docblock yet.
 
+Behavior:
+
+- Region triangle exposing three vertex pointers and the three branch references that belong to those vertices.
+
 ### struct ModelTreeNode
 
 ```c
@@ -31,6 +39,10 @@ struct ModelTreeNode
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Node of a model tree with a model id, flags and three child branch pointers, shared by all model tree consumers.
 
 ## Functions
 

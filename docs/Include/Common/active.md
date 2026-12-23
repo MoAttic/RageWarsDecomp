@@ -16,6 +16,10 @@ struct PlayerNameProfileRecord
 
 No docblock yet.
 
+Behavior:
+
+- Saved record of one player name together with its five profile bytes.
+
 ### struct Active
 
 ```c
@@ -24,6 +28,10 @@ struct Active
 
 No docblock yet.
 
+Behavior:
+
+- Per save slot match settings. Holds whether finishing the level is recorded, plus score, limit, other and time options.
+
 ### struct MatchPlayerStatus
 
 ```c
@@ -31,6 +39,10 @@ struct MatchPlayerStatus
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Per player match status. Holds the joined flag, profile bytes, name, computer and team assignment, lives and score.
 
 ## Functions
 

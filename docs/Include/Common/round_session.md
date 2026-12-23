@@ -16,6 +16,10 @@ struct SessionInitializeHandler
 
 No docblock yet.
 
+Behavior:
+
+- Handler slot that holds the callback run with the session context when a round session initializes.
+
 ## Functions
 
 None.

@@ -16,6 +16,10 @@ struct PrimitiveRenderSwitches
 
 No docblock yet.
 
+Behavior:
+
+- Caches the five primitive render switches for texturing, combine, translucency, coverage blend and depth buffer, written together by Combine_ConfigurePrimitiveRenderFlags.
+
 ## Functions
 
 None.

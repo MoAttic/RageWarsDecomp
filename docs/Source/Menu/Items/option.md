@@ -18,7 +18,17 @@ None.
 s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem);
 ```
 
-No docblock yet.
+Refreshes the invincibility row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `optionItem`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionInfiniteLives
 
@@ -26,7 +36,13 @@ No docblock yet.
 s32 Option_ToggleOptionInfiniteLives(void);
 ```
 
-No docblock yet.
+Flips the infinite lives option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionInfiniteLivesItem
 
@@ -34,7 +50,17 @@ No docblock yet.
 s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item);
 ```
 
-No docblock yet.
+Refreshes the infinite lives row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_RefreshOptionInfiniteLivesItem
 
@@ -42,7 +68,17 @@ No docblock yet.
 s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem);
 ```
 
-No docblock yet.
+Refreshes the infinite lives row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `optionItem`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionAllWeapons
 
@@ -50,7 +86,13 @@ No docblock yet.
 s32 Option_ToggleOptionAllWeapons(void);
 ```
 
-No docblock yet.
+Flips the all weapons option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionAllWeaponsItem
 
@@ -58,7 +100,17 @@ No docblock yet.
 s32 Option_UpdateOptionAllWeaponsItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the all weapons row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionUnlimitedAmmo
 
@@ -66,7 +118,13 @@ No docblock yet.
 s32 Option_ToggleOptionUnlimitedAmmo(void);
 ```
 
-No docblock yet.
+Flips the unlimited ammo option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionUnlimitedAmmoItem
 
@@ -74,7 +132,17 @@ No docblock yet.
 s32 Option_UpdateOptionUnlimitedAmmoItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the unlimited ammo row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionAllSpecialObjects
 
@@ -82,7 +150,13 @@ No docblock yet.
 s32 Option_ToggleOptionAllSpecialObjects(void);
 ```
 
-No docblock yet.
+Flips the all special objects option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionAllSpecialObjectsItem
 
@@ -90,7 +164,17 @@ No docblock yet.
 s32 Option_UpdateOptionAllSpecialObjectsItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the all special objects row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionBigHeadMode
 
@@ -98,7 +182,13 @@ No docblock yet.
 s32 Option_ToggleOptionBigHeadMode(void);
 ```
 
-No docblock yet.
+Flips the big head mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionBigHeadModeItem
 
@@ -106,7 +196,17 @@ No docblock yet.
 s32 Option_UpdateOptionBigHeadModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the big head mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionTinyMode
 
@@ -114,7 +214,13 @@ No docblock yet.
 s32 Option_ToggleOptionTinyMode(void);
 ```
 
-No docblock yet.
+Flips the tiny mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionTinyModeItem
 
@@ -122,7 +228,17 @@ No docblock yet.
 s32 Option_UpdateOptionTinyModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the tiny mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionStickMode
 
@@ -130,7 +246,13 @@ No docblock yet.
 s32 Option_ToggleOptionStickMode(void);
 ```
 
-No docblock yet.
+Flips the stick mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionStickModeItem
 
@@ -138,7 +260,17 @@ No docblock yet.
 s32 Option_UpdateOptionStickModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the stick mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionBigHandsFeetMode
 
@@ -146,7 +278,13 @@ No docblock yet.
 s32 Option_ToggleOptionBigHandsFeetMode(void);
 ```
 
-No docblock yet.
+Flips the big hands and feet mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionBigHandsFeetModeItem
 
@@ -154,7 +292,17 @@ No docblock yet.
 s32 Option_UpdateOptionBigHandsFeetModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the big hands and feet mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionPenAndInkMode
 
@@ -162,7 +310,13 @@ No docblock yet.
 s32 Option_ToggleOptionPenAndInkMode(void);
 ```
 
-No docblock yet.
+Flips the pen and ink mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionPenAndInkModeItem
 
@@ -170,7 +324,17 @@ No docblock yet.
 s32 Option_UpdateOptionPenAndInkModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the pen and ink mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionGouraudMode
 
@@ -178,7 +342,13 @@ No docblock yet.
 s32 Option_ToggleOptionGouraudMode(void);
 ```
 
-No docblock yet.
+Flips the Gouraud mode option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionGouraudModeItem
 
@@ -186,7 +356,17 @@ No docblock yet.
 s32 Option_UpdateOptionGouraudModeItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the Gouraud mode row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionJuansCheat
 
@@ -194,7 +374,13 @@ No docblock yet.
 s32 Option_ToggleOptionJuansCheat(void);
 ```
 
-No docblock yet.
+Flips the Juan's cheat option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionJuansCheatItem
 
@@ -202,7 +388,17 @@ No docblock yet.
 s32 Option_UpdateOptionJuansCheatItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the Juan's cheat row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionZachAttackCheat
 
@@ -210,7 +406,13 @@ No docblock yet.
 s32 Option_ToggleOptionZachAttackCheat(void);
 ```
 
-No docblock yet.
+Flips the Zach attack cheat option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionZachAttackCheatItem
 
@@ -218,7 +420,17 @@ No docblock yet.
 s32 Option_UpdateOptionZachAttackCheatItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the Zach attack cheat row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionAllMap
 
@@ -226,7 +438,13 @@ No docblock yet.
 s32 Option_ToggleOptionAllMap(void);
 ```
 
-No docblock yet.
+Flips the all map option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionAllMapItem
 
@@ -234,7 +452,17 @@ No docblock yet.
 s32 Option_UpdateOptionAllMapItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the all map row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionBlackout
 
@@ -242,7 +470,13 @@ No docblock yet.
 s32 Option_ToggleOptionBlackout(void);
 ```
 
-No docblock yet.
+Flips the blackout option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionBlackoutItem
 
@@ -250,7 +484,17 @@ No docblock yet.
 s32 Option_UpdateOptionBlackoutItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the blackout row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ### Option_ToggleOptionFrootyStripes
 
@@ -258,7 +502,13 @@ No docblock yet.
 s32 Option_ToggleOptionFrootyStripes(void);
 ```
 
-No docblock yet.
+Flips the frooty stripes option.
+
+Behavior:
+
+- Turns the option on when it is off and off when it is on.
+
+Returns: zero.
 
 ### Option_UpdateOptionFrootyStripesItem
 
@@ -266,7 +516,17 @@ No docblock yet.
 s32 Option_UpdateOptionFrootyStripesItem(struct MenuBuildEntry *item);
 ```
 
-No docblock yet.
+Refreshes the frooty stripes row of the options menu.
+
+Behavior:
+
+- Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+
+Parameters:
+
+- `item`: row to refresh.
+
+Returns: zero.
 
 ---
 

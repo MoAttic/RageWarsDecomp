@@ -24,7 +24,19 @@ No docblock yet.
 s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, CharacterPreviewMenuContext *menuContext, s32 owner);
 ```
 
-No docblock yet.
+Handles input on the character preview row of the German build.
+
+Behavior:
+
+- Confirming plays the character sound and opens the next menu. Otherwise left and right pick another character and the preview model follows.
+
+Parameters:
+
+- `widget`: preview widget.
+- `menuContext`: menu context that holds the player.
+- `owner`: menu owner.
+
+Returns: one when the player confirms, otherwise zero.
 
 ### Items_SelectToggleRowTextGerman
 
@@ -32,7 +44,17 @@ No docblock yet.
 s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow);
 ```
 
-No docblock yet.
+Chooses the enabled or disabled label of a toggle row in the German build.
+
+Behavior:
+
+- Points the row text at the enabled or disabled label of the toggle that the row value names.
+
+Parameters:
+
+- `textRow`: row whose text is set.
+
+Returns: the row result.
 
 ---
 

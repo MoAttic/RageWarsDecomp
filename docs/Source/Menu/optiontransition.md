@@ -18,7 +18,13 @@ None.
 s32 Menu_CreateOptionsImageTransition(void);
 ```
 
-No docblock yet.
+Creates the image transition of the options menu.
+
+Behavior:
+
+- Allocates the transition record and loads the menu image in its starting state.
+
+Returns: zero.
 
 ### Menu_DestroyOptionsImageTransition
 
@@ -26,7 +32,13 @@ No docblock yet.
 s32 Menu_DestroyOptionsImageTransition(void);
 ```
 
-No docblock yet.
+Destroys the image transition of the options menu.
+
+Behavior:
+
+- Frees the transition record so no record remains.
+
+Returns: zero.
 
 ### Menu_DrawOptionsImageTransition
 
@@ -34,7 +46,19 @@ No docblock yet.
 s32 Menu_DrawOptionsImageTransition(s32 element, s32 eventId, s32 event);
 ```
 
-No docblock yet.
+Draws the image transition of the options menu.
+
+Behavior:
+
+- Draws and advances the image only on event 1 while the transition runs.
+
+Parameters:
+
+- `element`: menu element, not used.
+- `eventId`: event id, not used.
+- `event`: draw event code.
+
+Returns: zero.
 
 ### Menu_StartOptionsImageTransition
 
@@ -42,7 +66,13 @@ No docblock yet.
 s32 Menu_StartOptionsImageTransition(void);
 ```
 
-No docblock yet.
+Starts the image transition of the options menu.
+
+Behavior:
+
+- Does nothing while the transition already runs. Otherwise it activates the controller state and starts the transition.
+
+Returns: zero.
 
 ### Menu_HandleOptionsTransitionRequest
 
@@ -50,7 +80,20 @@ No docblock yet.
 s32 Menu_HandleOptionsTransitionRequest(void *first, void *second, u32 event, s32 value);
 ```
 
-No docblock yet.
+Handles a request to start the options transition.
+
+Behavior:
+
+- Marks the event handled and requests the transition for event type 3 with value 11.
+
+Parameters:
+
+- `first`: not used.
+- `second`: not used.
+- `event`: event word.
+- `value`: event value.
+
+Returns: zero.
 
 ### Menu_RequestOptionsImageTransition
 
@@ -58,7 +101,13 @@ No docblock yet.
 s32 Menu_RequestOptionsImageTransition(void);
 ```
 
-No docblock yet.
+Requests the options image transition.
+
+Behavior:
+
+- Sets the request flag that the next update acts on.
+
+Returns: zero.
 
 ### Menu_ConsumeOptionsTransitionEvent
 
@@ -66,7 +115,13 @@ No docblock yet.
 s32 Menu_ConsumeOptionsTransitionEvent(void);
 ```
 
-No docblock yet.
+Swallows an event on the options transition.
+
+Behavior:
+
+- Marks the event as handled so nothing else reacts to it.
+
+Returns: zero.
 
 ### Menu_DispatchOptionsTransitionEvent
 
@@ -74,7 +129,21 @@ No docblock yet.
 s32 Menu_DispatchOptionsTransitionEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Routes an event to the options transition handlers.
+
+Behavior:
+
+- Looks for a handler that matches the actor and event kind and passes the event to the first match.
+
+Parameters:
+
+- `object`: actor that received the event.
+- `event`: event kind.
+- `eventData`: first event value.
+- `eventValue`: second event value.
+- `eventContext`: third event value.
+
+Returns: the result of the handler that took the event, or zero.
 
 ---
 

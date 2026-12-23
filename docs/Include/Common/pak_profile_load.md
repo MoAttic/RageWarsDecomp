@@ -16,6 +16,10 @@ struct OwnerPakBeginProfileLoad
 
 No docblock yet.
 
+Behavior:
+
+- Views the owner of a profile load and exposes its flags word at offset 0x328.
+
 ### struct PakRecord
 
 ```c
@@ -23,6 +27,10 @@ struct PakRecord
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds one pak slot record with a present flag and a 104 byte pak status block.
 
 ## Functions
 

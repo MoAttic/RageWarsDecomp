@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: [cache_allocresourceblock](../Cache/cache_allocresourceblock.md), [types](../types.md)
-- Used By: [compressed_motion](../../Source/Engine/Anim/compressed_motion.md), [Source/Engine/Cache/cache](../../Source/Engine/Cache/cache.md), [geometry](../../Source/Engine/geometry.md)
+- Used By: [compressed_motion](../../Source/Engine/Anim/compressed_motion.md), [Source/Engine/Cache/cache](../../Source/Engine/Cache/cache.md), [Source/Engine/Instance/statinst](../../Source/Engine/Instance/statinst.md), [geometry](../../Source/Engine/geometry.md)
 - Related Blobs: none

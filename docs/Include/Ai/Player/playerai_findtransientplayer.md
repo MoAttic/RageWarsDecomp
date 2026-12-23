@@ -14,7 +14,11 @@ Source: `Include/Ai/Player/playerai_findtransientplayer.h`
 struct PlayerViewModeView
 ```
 
-No docblock yet.
+A player's view mode.
+
+Behavior:
+
+- Callers learn from the view mode whether the player is in first or third person.
 
 ## Functions
 

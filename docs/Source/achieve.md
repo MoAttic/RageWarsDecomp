@@ -88,6 +88,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [preset_and_weapon_unlock_views](../Include/Achieve/preset_and_weapon_unlock_views.md), [defs](Engine/defs.md)
+- Uses: [Include/Achieve/achieve](../Include/Achieve/achieve.md), [preset_and_weapon_unlock_views](../Include/Achieve/preset_and_weapon_unlock_views.md), [defs](Engine/defs.md)
 - Used By: none
 - Related Blobs: none

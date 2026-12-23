@@ -18,7 +18,13 @@ None.
 static inline char *resultsUnavailable(struct Shared_Game *game);
 ```
 
-No docblock yet.
+Returns the unavailable text of the results screen for the language of the game settings.
+
+Parameters:
+
+- `game`: Game settings record whose language picks the text.
+
+Returns: The unavailable text.
 
 ### resultsFirstHeading
 
@@ -26,7 +32,9 @@ No docblock yet.
 static inline char *resultsFirstHeading(void);
 ```
 
-No docblock yet.
+Returns the team heading text of the results screen.
+
+Returns: The heading text.
 
 ### resultsSecondHeading
 
@@ -34,7 +42,9 @@ No docblock yet.
 static inline char *resultsSecondHeading(void);
 ```
 
-No docblock yet.
+Returns the mode heading text of the results screen.
+
+Returns: The heading text.
 
 ### resultsThirdHeading
 
@@ -42,7 +52,9 @@ No docblock yet.
 static inline char *resultsThirdHeading(void);
 ```
 
-No docblock yet.
+Returns the trial mode heading text of the results screen.
+
+Returns: The heading text.
 
 ### resultsFourthHeading
 
@@ -50,7 +62,9 @@ No docblock yet.
 static inline char *resultsFourthHeading(void);
 ```
 
-No docblock yet.
+Returns the challenge mode heading text of the results screen.
+
+Returns: The heading text.
 
 ---
 

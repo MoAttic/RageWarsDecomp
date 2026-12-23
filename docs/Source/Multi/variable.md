@@ -18,7 +18,13 @@ None.
 char *Multi_FormatTypedMenuVariable(Shared_DebugWidget *widget);
 ```
 
-No docblock yet.
+Reads the variable's value by its runtime type, scales it and formats it with the optional name.
+
+Parameters:
+
+- `widget`: Debug widget whose field supplies the getter, type, scale and name.
+
+Returns: The shared label buffer holding the formatted text.
 
 ### Multi_AdjustTypedMenuVariable
 
@@ -26,7 +32,14 @@ No docblock yet.
 s32 Multi_AdjustTypedMenuVariable(TypedMenuVariableView *widget, Shared_MenuInput *menuInput);
 ```
 
-No docblock yet.
+Steps the variable by its step on left or right input, clamps it to its range and stores it back by type.
+
+Parameters:
+
+- `widget`: Menu variable view holding the variable descriptor.
+- `menuInput`: Menu input whose buttons select the direction.
+
+Returns: Always 0.
 
 ---
 

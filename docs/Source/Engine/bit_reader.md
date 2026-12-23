@@ -18,7 +18,16 @@ None.
 void AnimPool_InitializeBitReader(s32 *value, s32 word);
 ```
 
-No docblock yet.
+Fills a two-word value with a starting word and a zero second word.
+
+Behavior:
+
+- Stores word in value[0] and clears value[1]. The live Barrel_FillWordPair uses the same word-array representation.
+
+Parameters:
+
+- `value`: Two-word destination.
+- `word`: Word stored in the first slot.
 
 ### AnimPool_ReadSignedBits
 
@@ -26,7 +35,18 @@ No docblock yet.
 s32 AnimPool_ReadSignedBits(BitReader *reader, s32 bitCount);
 ```
 
-No docblock yet.
+Reads a sign-extended bit field from a bitstream.
+
+Behavior:
+
+- Reads bitCount bits through CBitReader_ReadBits. When the top bit of the field is set it fills every higher bit of the 32-bit result with ones.
+
+Parameters:
+
+- `reader`: Bitstream reader, advanced by bitCount bits.
+- `bitCount`: Width of the field in bits.
+
+Returns: The field as a signed 32-bit value.
 
 ### CBitReader_ReadBits
 
@@ -34,7 +54,18 @@ No docblock yet.
 s32 CBitReader_ReadBits(BitReader *reader, s32 bitCount);
 ```
 
-Reads bitCount bits (LSB first) from the bitstream at reader, advancing its bit position.
+Reads an unsigned bit field from a bitstream.
+
+Behavior:
+
+- Reads bitCount bits, least significant bit first, from the data at reader and advances the reader bit position by bitCount.
+
+Parameters:
+
+- `reader`: Bitstream reader holding the data pointer and bit position.
+- `bitCount`: Number of bits to read.
+
+Returns: The bits read, first bit in bit 0.
 
 ---
 

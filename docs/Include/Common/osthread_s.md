@@ -16,6 +16,10 @@ struct OSThreadContext
 
 No docblock yet.
 
+Behavior:
+
+- Holds the saved CPU register context of a libultra thread, including general registers, hi and lo, status, program counter, cause and FPU control.
+
 ## Functions
 
 None.

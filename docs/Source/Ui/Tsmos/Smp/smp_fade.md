@@ -18,7 +18,17 @@ None.
 s32 Smp_UpdateFadeProgress(MenuFadeWidget *object);
 ```
 
-No docblock yet.
+Steps a running fade widget's two progress values toward their targets by phase and moves it to the next phase when they arrive.
+
+Behavior:
+
+- Advances a fade widget each frame and switches to its next phase once both progress values reach their targets.
+
+Parameters:
+
+- `object`: fade widget.
+
+Returns: always zero.
 
 ### SmpFade_CreateFadeWidget
 
@@ -26,7 +36,18 @@ No docblock yet.
 MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId);
 ```
 
-No docblock yet.
+Creates a fade widget of kind 2912 over a frame widget, copies the item's colours and fade steps and starts its transition.
+
+Behavior:
+
+- Builds a fade widget over an existing frame widget that starts fading as soon as it exists.
+
+Parameters:
+
+- `frameId`: resource id of the frame widget.
+- `itemId`: resource id of the item widget whose colours fade.
+
+Returns: the new fade widget.
 
 ### SmpFade_RegisterFadeClass
 
@@ -34,7 +55,11 @@ No docblock yet.
 void SmpFade_RegisterFadeClass(void);
 ```
 
-No docblock yet.
+Registers the event and draw handlers of the fade class, 2912, with the screen manager.
+
+Behavior:
+
+- Makes the screen manager route kind 2912 widgets to the fade handlers.
 
 ---
 

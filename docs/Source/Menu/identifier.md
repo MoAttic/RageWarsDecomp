@@ -18,7 +18,11 @@ None.
 void Menu_EmptyResourceRangeHookEuX(void);
 ```
 
-No docblock yet.
+Resource range hook that does nothing.
+
+Behavior:
+
+- Returns at once and changes nothing.
 
 ### Menu_EmptyResourceRangeHookUs
 
@@ -26,7 +30,11 @@ No docblock yet.
 void Menu_EmptyResourceRangeHookUs(void);
 ```
 
-Perform no operation.
+Resource range hook that does nothing.
+
+Behavior:
+
+- Returns at once and changes nothing.
 
 ### Menu_ClassifyResourceRange
 
@@ -34,7 +42,17 @@ Perform no operation.
 s32 Menu_ClassifyResourceRange(s32 resourceId);
 ```
 
-No docblock yet.
+Classifies a resource id into a range.
+
+Behavior:
+
+- Groups ids by thousand and gives the block end ids their own answer.
+
+Parameters:
+
+- `resourceId`: resource id.
+
+Returns: zero for the last id of a thousand block, otherwise the range index of the id.
 
 ---
 

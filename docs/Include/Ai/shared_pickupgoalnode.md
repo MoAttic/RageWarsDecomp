@@ -14,7 +14,11 @@ Source: `Include/Ai/shared_pickupgoalnode.h`
 struct Shared_PickupGoalNode
 ```
 
-No docblock yet.
+A pickup goal node of the navigation graph.
+
+Behavior:
+
+- Computer players treat the node as a place to run to for a pickup, within its radius.
 
 ## Functions
 

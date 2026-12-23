@@ -16,6 +16,10 @@ struct RenderSortRecord
 
 No docblock yet.
 
+Behavior:
+
+- Represents a sortable render item as an eight byte record of an item index and its depth.
+
 ### struct PlaneContactStorageView
 
 ```c
@@ -23,6 +27,10 @@ struct PlaneContactStorageView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a plane contact record to expose the cleared words, the invalid contact index and the contact distance.
 
 ### struct Quad
 
@@ -32,6 +40,10 @@ struct Quad
 
 No docblock yet.
 
+Behavior:
+
+- Describes a four cornered collision surface with its kind, corner positions and surface normal.
+
 ### struct Plane
 
 ```c
@@ -39,6 +51,10 @@ struct Plane
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Describes a collision plane with a position on the plane and its surface normal.
 
 ## Functions
 

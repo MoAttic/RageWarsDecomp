@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Devices/Movingai/movingai.md) | [Up](../../../Home.md) | [Next](roam.md)
+[Prev](../Enemies/turretai_layouts.md) | [Up](../../../Home.md) | [Next](roam.md)
 
 # farthest
 
@@ -14,7 +14,11 @@ Source: `Include/Ai/Nav/farthest.h`
 struct Link
 ```
 
-No docblock yet.
+A link between two navigation nodes.
+
+Behavior:
+
+- A computer player may walk from one node to the other by this link, and the type says how it may be used.
 
 ## Functions
 

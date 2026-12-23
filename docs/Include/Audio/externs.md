@@ -18,7 +18,11 @@ None.
 static __inline__ void release(struct SlotCC *slot);
 ```
 
-No docblock yet.
+Releases a sound slot: marks it active and clears its flag, then when its key differs from the owner's key stops the owner's sound for that slot's sample and marks the slot state -1.
+
+Parameters:
+
+- `slot`: Sound slot to release.
 
 ---
 

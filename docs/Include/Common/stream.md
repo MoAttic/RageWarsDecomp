@@ -16,6 +16,10 @@ struct Stream
 
 No docblock yet.
 
+Behavior:
+
+- Motion curve decoder state with coefficient bit width, segment bit address, four coefficients and segment sample range and index.
+
 ## Functions
 
 None.

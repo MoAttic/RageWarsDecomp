@@ -18,7 +18,19 @@ None.
 s32 Menu_RenderPlayerCharacterPreviews(void *unusedObject, void *unusedContext, s32 event);
 ```
 
-No docblock yet.
+Draws the character previews of all players.
+
+Behavior:
+
+- Draws only on event 1 while the selection is in its active phase, and draws each player's preview model with white fill.
+
+Parameters:
+
+- `unusedObject`: object, not used.
+- `unusedContext`: context, not used.
+- `event`: draw event code.
+
+Returns: zero.
 
 ### Menu_RefreshCharacterUnlocks
 
@@ -26,15 +38,28 @@ No docblock yet.
 void Menu_RefreshCharacterUnlocks(void);
 ```
 
-No docblock yet.
+Refreshes which characters the selection screen offers.
+
+Behavior:
+
+- Shows each character that is unlocked and hides the ones that are still locked.
 
 ### Menu_CyclePlayerCharacterVariant
 
 ```c
-void Menu_CyclePlayerCharacterVariant(s32 player);
+void Menu_CyclePlayerCharacterVariant(s32 player, struct CharacterVariantSelectionEntry *entry);
 ```
 
-No docblock yet.
+Moves a player to the next character variant.
+
+Behavior:
+
+- Hides the current variant cell and shows the next one for that player.
+
+Parameters:
+
+- `player`: player index.
+- `entry`: variant selection entry.
 
 ### Menu_ShowPlayerCharacterSelection
 
@@ -42,7 +67,15 @@ No docblock yet.
 void Menu_ShowPlayerCharacterSelection(s32 player);
 ```
 
-No docblock yet.
+Shows the selection frame of a player.
+
+Behavior:
+
+- Shows the slot of the player and moves the highlight to just outside the frame of the chosen character.
+
+Parameters:
+
+- `player`: player index.
 
 ### Menu_RefreshPlayerCharacterVariants
 
@@ -50,7 +83,15 @@ No docblock yet.
 void Menu_RefreshPlayerCharacterVariants(s32 player);
 ```
 
-No docblock yet.
+Refreshes the variant cells of a player.
+
+Behavior:
+
+- Hides all three variant cells and shows the ones that the chosen character has.
+
+Parameters:
+
+- `player`: player index.
 
 ### Menu_ApplySlotValueGfx
 
@@ -58,7 +99,16 @@ No docblock yet.
 void Menu_ApplySlotValueGfx(int player, int choice);
 ```
 
-No docblock yet.
+Locks in a character choice for a player.
+
+Behavior:
+
+- Marks the player's selection as made and updates the slot graphics to the chosen character.
+
+Parameters:
+
+- `player`: player index.
+- `choice`: chosen slot.
 
 ### Menu_RandomizeCharacterPreview
 
@@ -66,7 +116,15 @@ No docblock yet.
 void Menu_RandomizeCharacterPreview(s32 player);
 ```
 
-No docblock yet.
+Picks a random unlocked character for a player.
+
+Behavior:
+
+- Retries until it lands on an unlocked character that no other player holds, then applies that choice.
+
+Parameters:
+
+- `player`: player index.
 
 ### Menu_CountPendingCharacterSelections
 
@@ -74,7 +132,13 @@ No docblock yet.
 s32 Menu_CountPendingCharacterSelections(void);
 ```
 
-No docblock yet.
+Counts the players who are still choosing a character.
+
+Behavior:
+
+- Reads the selection states only.
+
+Returns: the number of players whose selection state is 1 or 2.
 
 ---
 

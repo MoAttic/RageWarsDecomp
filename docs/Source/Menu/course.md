@@ -24,7 +24,17 @@ No docblock yet.
 s32 Menu_CreateGermanCourseOptions(s32 owner);
 ```
 
-No docblock yet.
+Creates the course options screen of the German build.
+
+Behavior:
+
+- Allocates the course selection state, shows the first overlay slot and builds the option widgets.
+
+Parameters:
+
+- `owner`: screen that hosts the options.
+
+Returns: zero.
 
 ---
 

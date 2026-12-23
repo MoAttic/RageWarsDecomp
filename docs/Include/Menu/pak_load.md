@@ -14,7 +14,11 @@ Source: `Include/Menu/pak_load.h`
 struct Dialog
 ```
 
-No docblock yet.
+A pak dialog with its entry table, entry count and value.
+
+Behavior:
+
+- Describes a dialog the pak menus show, such as the load error dialog, as a list of entries.
 
 ## Functions
 
@@ -24,7 +28,13 @@ No docblock yet.
 static __inline__ char *rw_pak_profile_name(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the game name of the profile note, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The profile note game name.
 
 ### rw_pak_block_name
 
@@ -32,7 +42,13 @@ No docblock yet.
 static __inline__ char *rw_pak_block_name(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the game name of the snapshot block note, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The block note game name.
 
 ### rw_pak_company
 
@@ -40,7 +56,13 @@ No docblock yet.
 static __inline__ char *rw_pak_company(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the company code of the note, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The company code.
 
 ### rw_pak_game_code
 
@@ -48,7 +70,13 @@ No docblock yet.
 static __inline__ char *rw_pak_game_code(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the game code of the note, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The game code.
 
 ### rw_pak_invalid_name
 
@@ -56,7 +84,13 @@ No docblock yet.
 static __inline__ char *rw_pak_invalid_name(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the default note name used for an invalid note, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The default note name.
 
 ### rw_pak_note_text
 
@@ -64,7 +98,13 @@ No docblock yet.
 static __inline__ u8 *rw_pak_note_text(struct Shared_Game *settings);
 ```
 
-No docblock yet.
+Returns the note status heading text, per language in the PAL builds.
+
+Parameters:
+
+- `settings`: Game settings record whose language index picks the text.
+
+Returns: The note status text.
 
 ### rw_pak_loaded_block_dialog
 
@@ -72,7 +112,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_loaded_block_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown when a block was loaded.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_selected_block_dialog
 
@@ -80,7 +122,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_selected_block_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown when a block was selected.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_loaded_profile_dialog
 
@@ -88,7 +132,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_loaded_profile_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown when a profile was loaded.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_selected_profile_dialog
 
@@ -96,7 +142,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_selected_profile_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown when a profile was selected.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_other_note_dialog
 
@@ -104,7 +152,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_other_note_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown for a note of another game.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_load_error_dialog
 
@@ -112,7 +162,9 @@ No docblock yet.
 static __inline__ struct Dialog *rw_pak_load_error_dialog(void);
 ```
 
-No docblock yet.
+Returns the dialog shown when loading failed.
+
+Returns: Pointer to the dialog.
 
 ### rw_pak_loaded_profile
 
@@ -120,7 +172,9 @@ No docblock yet.
 static __inline__ struct Saved *rw_pak_loaded_profile(void);
 ```
 
-No docblock yet.
+Returns the loaded profile record.
+
+Returns: Pointer to the loaded profile.
 
 ---
 

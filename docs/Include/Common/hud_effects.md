@@ -16,6 +16,10 @@ struct MarkerItemMenuRestoreBootMemory
 
 No docblock yet.
 
+Behavior:
+
+- Fifteen character text buffer holding the marker item menu text kept for the boot memory restore.
+
 ### struct EffectList
 
 ```c
@@ -23,6 +27,10 @@ struct EffectList
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Effect list header of 12 bytes holding head and tail pointers and an entry count, unlike the intrusive list.
 
 ### struct EffectPool
 
@@ -32,6 +40,10 @@ struct EffectPool
 
 No docblock yet.
 
+Behavior:
+
+- Effect pool made of a free list and a used list of effect entries.
+
 ### struct COverlay
 
 ```c
@@ -39,6 +51,10 @@ struct COverlay
 ```
 
 No docblock yet.
+
+Behavior:
+
+- On screen overlay widget with a script, state, wait counter, position, target, velocity, acceleration, rate and alpha.
 
 ### struct Bar
 
@@ -48,6 +64,10 @@ struct Bar
 
 No docblock yet.
 
+Behavior:
+
+- HUD status bar built on a moving overlay, with a label, an enabled word and a target value.
+
 ### struct EffectTimer
 
 ```c
@@ -55,6 +75,10 @@ struct EffectTimer
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Linked timer entry holding the remaining time or countdown, repeat interval, remaining call count and the callback with its data.
 
 ### struct RibbonSegment
 
@@ -64,6 +88,10 @@ struct RibbonSegment
 
 No docblock yet.
 
+Behavior:
+
+- Ribbon trail segment of stride 0xB8, holding lifetime, position, scale, two double buffered matrices and the attached particle.
+
 ### struct RibbonActor
 
 ```c
@@ -71,6 +99,10 @@ struct RibbonActor
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Ribbon actor of 0x54 bytes from the HUD ribbon pool, holding its swoosh track, keys, time, layer, point count and segment tail.
 
 ### struct ProjectedMarkTransform
 
@@ -80,6 +112,10 @@ struct ProjectedMarkTransform
 
 No docblock yet.
 
+Behavior:
+
+- Fixed point matrix of a projected mark that also exposes the integer position stored in its translation part.
+
 ### struct ProjectedMark
 
 ```c
@@ -87,6 +123,10 @@ struct ProjectedMark
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Projected mark entry in a linked list, holding its transform and the owner actor of the projected effect.
 
 ### struct RibbonWorld
 
@@ -96,6 +136,10 @@ struct RibbonWorld
 
 No docblock yet.
 
+Behavior:
+
+- Storage for all HUD ribbon effects, holding the display list, vertex arena, segment and actor pools, timers and projected marks.
+
 ### struct Hud
 
 ```c
@@ -103,6 +147,10 @@ struct Hud
 ```
 
 No docblock yet.
+
+Behavior:
+
+- HUD allocation shared by session and tutorial, holding two bars, environment and primary colors, glyph lookup tables and the ribbon world.
 
 ### struct CItem
 
@@ -112,6 +160,10 @@ struct CItem
 
 No docblock yet.
 
+Behavior:
+
+- Menu item slot holding its active flag, state, resource handles, transition progress, value with restore copies and callback addresses.
+
 ### struct CItemMenu_t
 
 ```c
@@ -119,6 +171,10 @@ struct CItemMenu_t
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu of four item slots with an active flag, mode position, last item position, item alpha fade and frame count.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Engine/Cache/cache.h`, `Source/Engine/Cache/cache.c`
 struct Manager
 ```
 
-No docblock yet.
+Request manager of the resource cache.
+
+Behavior:
+
+- Holds the request message queue with its 64 messages, the pending and active request lists, the lock and the interrupt mask.
 
 ### struct CacheAllocationNodeView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct CacheAllocationNodeView
 ```
 
-No docblock yet.
+Allocation node of the resource cache.
+
+Behavior:
+
+- Holds the payload word and three reserved words.
 
 ### struct ResourceNodePair
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct ResourceNodePair
 ```
 
-No docblock yet.
+Pair of cache resource nodes.
+
+Behavior:
+
+- Holds the first and the second node of a paired resource request.
 
 ### struct ResourceLockState
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct ResourceLockState
 ```
 
-No docblock yet.
+Resource manager slot and its wait queue.
+
+Behavior:
+
+- Holds the slot number and the queue that tasks wait on while the slot is locked.
 
 ### struct ResLink
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ResLink
 ```
 
-No docblock yet.
+Link of a resource request in the resource manager.
+
+Behavior:
+
+- Holds the owner and the links to the next and previous request link.
 
 ### struct ResMgr
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct ResMgr
 ```
 
-No docblock yet.
+Resource manager of the cache.
+
+Behavior:
+
+- Holds the memory entries and their slots, the request links, the entry and recent lists, the enable flags and selection, the completion worker thread with its stack, and the free link and active request lists.
 
 ### struct ResourceCompaction
 
@@ -359,5 +383,5 @@ No docblock yet.
 ## Related
 
 - Uses: [controller_motor_state](../../../Include/Common/controller_motor_state.md), [manager](../../../Include/Common/manager.md), [osthread_s](../../../Include/Common/osthread_s.md), [small_records](../../../Include/Common/small_records.md), [weapon_marker_and_profile_views](../../../Include/Common/weapon_marker_and_profile_views.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [types](../../../Include/types.md), [heap](heap.md), [defs](../defs.md), [Source/Engine/session](../session.md)
-- Used By: [game_object_move_to_xz_keep_height_retained_words](../../Data/Engine/Instance/game_object_move_to_xz_keep_height_retained_words.md), [gobjinst_packaffinematrixwords_encoded_bytes](../../Data/Engine/Instance/gobjinst_packaffinematrixwords_encoded_bytes.md), [Source/Ovlgame/scene](../../Ovlgame/scene.md)
+- Used By: [game_object_move_to_xz_keep_height_retained_words](../../Data/Engine/Instance/game_object_move_to_xz_keep_height_retained_words.md), [gobjinst_packaffinematrixwords_encoded_bytes](../../Data/Engine/Instance/gobjinst_packaffinematrixwords_encoded_bytes.md), [gobjinst](../Instance/gobjinst.md), [simpinst](../Instance/simpinst.md), [Source/Engine/Instance/statinst](../Instance/statinst.md), [Source/Ovlgame/scene](../../Ovlgame/scene.md)
 - Related Blobs: none

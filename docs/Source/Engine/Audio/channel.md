@@ -64,74 +64,10 @@ struct AudioVolumeVoice
 
 No docblock yet.
 
-### struct SoundBankState
-
-```c
-struct SoundBankState
-```
-
-No docblock yet.
-
-### struct SoundEngine
-
-```c
-struct SoundEngine
-```
-
-No docblock yet.
-
-### struct SoundVoiceParameters
-
-```c
-struct SoundVoiceParameters
-```
-
-No docblock yet.
-
-### struct SoundVoice
-
-```c
-struct SoundVoice
-```
-
-No docblock yet.
-
 ### struct SoundPlayer
 
 ```c
 struct SoundPlayer
-```
-
-No docblock yet.
-
-### struct VoiceEnvelopeBlock
-
-```c
-struct VoiceEnvelopeBlock
-```
-
-No docblock yet.
-
-### struct VoicePanEnvelopeState
-
-```c
-struct VoicePanEnvelopeState
-```
-
-No docblock yet.
-
-### struct SoundPanEnvelopeDescriptor
-
-```c
-struct SoundPanEnvelopeDescriptor
-```
-
-No docblock yet.
-
-### struct VoicePanContextView
-
-```c
-struct VoicePanContextView
 ```
 
 No docblock yet.
@@ -512,7 +448,12 @@ No docblock yet.
 void Audio_InitVoiceVolume(VoicePanEnvelopeState *voiceRecord, SoundPanEnvelopeDescriptor *soundDescriptor);
 ```
 
-No docblock yet.
+Sets up the pan of a voice: starts at the center (64), then either loads the pan envelope selected by the sound descriptor and starts it sweeping from its start value, or takes the context's random pan or the pan relative to the listener camera when the voice has no fixed pan.
+
+Parameters:
+
+- `voiceRecord`: Voice whose pan and envelope fields are set.
+- `soundDescriptor`: Sound descriptor that holds the pan envelope index, or -1 for none.
 
 ### slot_id
 
@@ -622,6 +563,6 @@ Deliberately perform no work.
 
 ## Related
 
-- Uses: [externs](../../../Include/Audio/externs.md), [aiprofile](../../../Include/Common/aiprofile.md), [gameplay_camera](../../../Include/Common/gameplay_camera.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
+- Uses: [externs](../../../Include/Audio/externs.md), [aiprofile](../../../Include/Common/aiprofile.md), [gameplay_camera](../../../Include/Common/gameplay_camera.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
 - Used By: [game_session](../../../Include/Common/game_session.md), [cteamselect](../../Ai/cteamselect.md), [weaponai](../../Ai/weaponai.md), [gsky](../../Camera/gsky.md)
 - Related Blobs: none

@@ -16,6 +16,10 @@ struct Meter
 
 No docblock yet.
 
+Behavior:
+
+- Holds a menu meter with its amount, done and falling state and the flicker widget that draws the bar.
+
 ### struct NumberPadScreen
 
 ```c
@@ -23,6 +27,10 @@ struct NumberPadScreen
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the number pad dialog with its window, list, four buttons, keypad widget, entry length, mode, value and cursor.
 
 ## Functions
 

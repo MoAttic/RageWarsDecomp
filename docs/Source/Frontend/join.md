@@ -18,7 +18,20 @@ None.
 s32 Frontend_SelectPreviousJoinModel(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-No docblock yet.
+Steps the edited join request back to the previous model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
+
+Behavior:
+
+- Changes the edited join request to the previous model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `eventPayload`: unused event data.
+- `event`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### Frontend_SelectNextJoinModel
 
@@ -26,7 +39,20 @@ No docblock yet.
 s32 Frontend_SelectNextJoinModel(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-No docblock yet.
+Steps the edited join request forward to the next model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
+
+Behavior:
+
+- Changes the edited join request to the next model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `eventPayload`: unused event data.
+- `event`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### Join_UpdateJoinRequestDisplay
 
@@ -34,7 +60,15 @@ No docblock yet.
 void Join_UpdateJoinRequestDisplay(s32 index);
 ```
 
-No docblock yet.
+Refreshes one join request row: hides it when the entry is empty, otherwise sets its portrait, name, rank text and the two draw values.
+
+Behavior:
+
+- Redraws one join request row with its portrait, name, rank and values. An empty request is hidden.
+
+Parameters:
+
+- `index`: join request entry to draw.
 
 ### Join_SeatJoinRequests
 
@@ -42,7 +76,11 @@ No docblock yet.
 void Join_SeatJoinRequests(void);
 ```
 
-No docblock yet.
+Seats the three join requests in free player settings slots, searching down from slot 7.
+
+Behavior:
+
+- Places the three join requests into free player settings slots, taking the highest free slots first.
 
 ### entryScore
 
@@ -50,7 +88,9 @@ No docblock yet.
 static inline s32 entryScore(void);
 ```
 
-No docblock yet.
+Sums the points of the active join request entries, 5, 10 or 20 by variant, repeating the previous award for other variants.
+
+Returns: the total score.
 
 ### activeCount
 
@@ -58,7 +98,9 @@ No docblock yet.
 static inline s32 activeCount(void);
 ```
 
-No docblock yet.
+Counts the join request entries that hold a non-negative id.
+
+Returns: the number of active entries.
 
 ### Join_GetJoinRequestRank
 
@@ -66,7 +108,13 @@ No docblock yet.
 s32 Join_GetJoinRequestRank(void);
 ```
 
-No docblock yet.
+Compares the entry score with the per-count thresholds and finds the first of five ranks whose threshold reaches it.
+
+Behavior:
+
+- Returns the rank of the current join entries, found by checking their score against the thresholds for the player count.
+
+Returns: the rank, 4 when none does, or zero with no active entry.
 
 ### Join_RandomizeJoinRequestEntries
 
@@ -74,7 +122,16 @@ No docblock yet.
 void Join_RandomizeJoinRequestEntries(s32 count, s32 level);
 ```
 
-No docblock yet.
+Deals random reward entries for the given count from the level's score budget, doubling entries until the budget is spent, then picks a valid item of each tier and copies its localized name.
+
+Behavior:
+
+- Fills the join request entries with random reward items worth up to the level's score budget, each with its localized name.
+
+Parameters:
+
+- `count`: number of entries to fill.
+- `level`: difficulty row of the score budget table.
 
 ### Join_ResetJoinRequestEntries
 
@@ -82,7 +139,11 @@ No docblock yet.
 void Join_ResetJoinRequestEntries(void);
 ```
 
-No docblock yet.
+Resets the three join request entries, giving each id -1 and clearing the other fields.
+
+Behavior:
+
+- Empties the three join request entries so none holds an item.
 
 ### Join_CountOpenPlayerSlots
 
@@ -90,7 +151,13 @@ No docblock yet.
 s32 Join_CountOpenPlayerSlots(void);
 ```
 
-No docblock yet.
+Counts the enabled players among the first four.
+
+Behavior:
+
+- Returns how many of the first four player slots are enabled.
+
+Returns: 3, 2 or 1 for one, two or three players, otherwise zero.
 
 ### Join_CountUsedSlots
 
@@ -98,7 +165,13 @@ No docblock yet.
 s32 Join_CountUsedSlots(void);
 ```
 
-No docblock yet.
+Counts the join request entries that hold a non-negative id.
+
+Behavior:
+
+- Returns how many join request entries hold an item.
+
+Returns: the number of used entries.
 
 ### Join_GetJoinRankThreshold
 
@@ -106,7 +179,18 @@ No docblock yet.
 s32 Join_GetJoinRankThreshold(s32 column, s32 row);
 ```
 
-No docblock yet.
+Reads one threshold of the reward score budget table.
+
+Behavior:
+
+- Returns one score threshold of the reward budget table for a column and row.
+
+Parameters:
+
+- `column`: one-based threshold column.
+- `row`: budget row.
+
+Returns: the threshold at column - 1, or zero when the column is not positive.
 
 ### Join_ScoreJoinRequestEntries
 
@@ -114,7 +198,13 @@ No docblock yet.
 s32 Join_ScoreJoinRequestEntries(void);
 ```
 
-No docblock yet.
+Sums the points of the active join request entries, 5, 10 or 20 by variant, repeating the previous award for other variants.
+
+Behavior:
+
+- Returns the total score of the filled join request entries, where each entry is worth points by its variant.
+
+Returns: the total score.
 
 ### Join_FindJoinModelIndex
 
@@ -122,7 +212,18 @@ No docblock yet.
 s32 Join_FindJoinModelIndex(s32 row, s32 id);
 ```
 
-No docblock yet.
+Searches one row of the reward item table for an identifier.
+
+Behavior:
+
+- Returns the position of an identifier within one row of the reward item table.
+
+Parameters:
+
+- `row`: variant row to search.
+- `id`: identifier to find.
+
+Returns: the column of the first match, or zero when none matches.
 
 ### Join_DestroyJoinOptionsMenu
 
@@ -130,7 +231,13 @@ No docblock yet.
 s32 Join_DestroyJoinOptionsMenu(void);
 ```
 
-No docblock yet.
+Frees the join options screen and clears the pointer to it.
+
+Behavior:
+
+- Closes the join options screen and releases its memory.
+
+Returns: always zero.
 
 ### Join_PulseJoinSelectionHighlight
 
@@ -138,7 +245,19 @@ No docblock yet.
 s32 Join_PulseJoinSelectionHighlight(void *element, void *eventId, s32 delta);
 ```
 
-No docblock yet.
+Advances the pulse timer and sets the selected row's highlight alpha to 150 plus 100 times the cosine of the scaled timer.
+
+Behavior:
+
+- Makes the highlight of the selected row fade in and out each frame.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `delta`: ticks added to the pulse timer.
+
+Returns: always zero.
 
 ### Join_RequestJoinOptionsExit
 
@@ -146,7 +265,13 @@ No docblock yet.
 s32 Join_RequestJoinOptionsExit(void);
 ```
 
-No docblock yet.
+Marks the event handled, sets the menu choice result to -1 or 21 by the previous screen owner and returns to the previous screen.
+
+Behavior:
+
+- Leaves the join options screen, reports a result chosen by the screen that opened it and returns to that screen.
+
+Returns: always zero.
 
 ### Join_RequestJoinOptionsExitAlternate
 
@@ -154,7 +279,13 @@ No docblock yet.
 s32 Join_RequestJoinOptionsExitAlternate(void);
 ```
 
-No docblock yet.
+Same exit as Join_RequestJoinOptionsExit, reached through the alternate event binding.
+
+Behavior:
+
+- Leaves the join options screen exactly like the main exit. It is the entry used by the alternate event binding.
+
+Returns: always zero.
 
 ### Join_SelectPreviousJoinRow
 
@@ -162,7 +293,20 @@ No docblock yet.
 s32 Join_SelectPreviousJoinRow(s32 element, s32 eventId, s32 eventPayload, s32 eventValue);
 ```
 
-No docblock yet.
+Moves the highlight to the previous join row, wrapping to the last, and restarts the pulse timer.
+
+Behavior:
+
+- Moves the highlight up to the previous join row, wrapping to the last row, and restarts the highlight pulse.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `eventPayload`: unused event data.
+- `eventValue`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### Join_SelectNextJoinRow
 
@@ -170,7 +314,20 @@ No docblock yet.
 s32 Join_SelectNextJoinRow(s32 unusedObject, s32 unusedEvent, s32 unusedEventData, s32 eventValue);
 ```
 
-No docblock yet.
+Moves the highlight to the next join row, wrapping to the first, and restarts the pulse timer.
+
+Behavior:
+
+- Moves the highlight down to the next join row, wrapping to the first row, and restarts the highlight pulse.
+
+Parameters:
+
+- `unusedObject`: unused menu element.
+- `unusedEvent`: unused event identifier.
+- `unusedEventData`: unused event data.
+- `eventValue`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### Join_CycleJoinRequestRank
 
@@ -178,7 +335,20 @@ No docblock yet.
 s32 Join_CycleJoinRequestRank(s32 element, s32 eventId, u32 eventData, s32 eventValue);
 ```
 
-No docblock yet.
+On a type 3 event with value 0, advances the selected request's rank modulo 5, redraws it and copies the rank into the player settings when the previous owner is 22.
+
+Behavior:
+
+- Advances the selected request to the next of five ranks and redraws it, wrapping after the last.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `eventData`: event data whose high 16 bits give the event kind.
+- `eventValue`: event value, only 0 acts.
+
+Returns: always zero.
 
 ### Join_DispatchJoinOptionsEvent
 
@@ -186,7 +356,21 @@ No docblock yet.
 s32 Join_DispatchJoinOptionsEvent(MenuWidget *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Calls the join options handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+
+Behavior:
+
+- Routes a join options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+
+Parameters:
+
+- `object`: widget the event targets.
+- `event`: event identifier to match.
+- `eventData`: first event argument passed to the handler.
+- `eventValue`: second event argument passed to the handler.
+- `eventContext`: third event argument passed to the handler.
+
+Returns: the handler's result, or zero when none matches.
 
 ### Frontend_DispatchUsJoinOptionsEvent
 
@@ -194,7 +378,21 @@ No docblock yet.
 s32 Frontend_DispatchUsJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Calls the join options handler whose event matches and whose actor kind equals the actor's character or the 30000 wildcard.
+
+Behavior:
+
+- Routes a join options event to the first handler that matches the actor's character. Handlers that name the wildcard kind accept any actor.
+
+Parameters:
+
+- `actor`: actor the event targets.
+- `event`: event identifier to match.
+- `eventData`: first event argument passed to the handler.
+- `eventValue`: second event argument passed to the handler.
+- `eventContext`: third event argument passed to the handler.
+
+Returns: the handler's result, or zero when none matches.
 
 ### Join_DispatchEuJoinOptionsEvent
 
@@ -202,7 +400,21 @@ No docblock yet.
 s32 Join_DispatchEuJoinOptionsEvent(ActorDefinitionHeader *actor, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Calls the join options handler whose event matches and whose actor kind equals the actor's character or the 30000 wildcard.
+
+Behavior:
+
+- Routes a join options event to the first handler that matches the actor's character. Handlers that name the wildcard kind accept any actor.
+
+Parameters:
+
+- `actor`: actor the event targets.
+- `event`: event identifier to match.
+- `eventData`: first event argument passed to the handler.
+- `eventValue`: second event argument passed to the handler.
+- `eventContext`: third event argument passed to the handler.
+
+Returns: the handler's result, or zero when none matches.
 
 ### Join_CreateUsJoinOptionsMenu
 
@@ -210,7 +422,17 @@ No docblock yet.
 s32 Join_CreateUsJoinOptionsMenu(void *root);
 ```
 
-No docblock yet.
+Builds the three-row join request screen, shows the overlay slots, redraws each request and highlights the selected row.
+
+Behavior:
+
+- Opens the three row join request screen with each request drawn and the selected row highlighted.
+
+Parameters:
+
+- `root`: root widget of the join menu.
+
+Returns: always zero.
 
 ### Join_SelectPreviousUsJoinModel
 
@@ -218,7 +440,20 @@ No docblock yet.
 s32 Join_SelectPreviousUsJoinModel(void *sender, void *context, void *argument, s32 event);
 ```
 
-No docblock yet.
+Steps the edited join request back to the previous model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
+
+Behavior:
+
+- Changes the edited join request to the previous model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+
+Parameters:
+
+- `sender`: unused menu element.
+- `context`: unused event identifier.
+- `argument`: unused event data.
+- `event`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### CJoinCharacter_CycleModelSelection
 
@@ -226,7 +461,20 @@ No docblock yet.
 s32 CJoinCharacter_CycleModelSelection(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-No docblock yet.
+Steps the edited join request forward to the next model variant, wrapping across models and skipping empty ids, then copies its name, redraws it and plays a sound.
+
+Behavior:
+
+- Changes the edited join request to the next model variant, skipping empty ids and wrapping around. The name and display refresh and a sound plays.
+
+Parameters:
+
+- `element`: unused menu element.
+- `eventId`: unused event identifier.
+- `eventPayload`: unused event data.
+- `event`: event value, only 1 acts.
+
+Returns: always zero.
 
 ### Frontend_CreateCourseOptionsMenu
 
@@ -234,7 +482,17 @@ No docblock yet.
 s32 Frontend_CreateCourseOptionsMenu(void *root);
 ```
 
-No docblock yet.
+Builds the three-row join request screen, shows the overlay slots, redraws each request and highlights the selected row.
+
+Behavior:
+
+- Opens the three row join request screen with each request drawn and the selected row highlighted.
+
+Parameters:
+
+- `root`: root widget of the join menu.
+
+Returns: always zero.
 
 ---
 

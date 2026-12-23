@@ -16,6 +16,10 @@ struct CCollisionSetup_t
 
 No docblock yet.
 
+Behavior:
+
+- Holds one 40-byte row of a collision setup table, naming the collision info to fill and the values copied into it. A row with a null m_pCollInfo ends the table.
+
 ### struct CollisionSlot
 
 ```c
@@ -23,6 +27,10 @@ struct CollisionSlot
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds one collision info slot of the collision region, made of the collision info and an unread tail word, with slots 0x20 bytes apart.
 
 ## Functions
 

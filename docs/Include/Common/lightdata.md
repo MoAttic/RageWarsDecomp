@@ -16,6 +16,10 @@ struct LightData
 
 No docblock yet.
 
+Behavior:
+
+- Light definition holding a falloff value, a near distance and a four byte color.
+
 ### struct UnitLight
 
 ```c
@@ -23,6 +27,10 @@ struct UnitLight
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Light in unit form holding a direction vector, a four byte color, a falloff, a near distance and a range.
 
 ## Functions
 

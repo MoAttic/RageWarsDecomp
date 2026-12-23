@@ -16,6 +16,10 @@ struct SpecialPickupMatchModeView
 
 No docblock yet.
 
+Behavior:
+
+- Overlay of the match mode block that the special pickup commands read, exposing team mode and the flag pickup, return, carried and dropped state.
+
 ### struct SpecialPickupLinkedPlayerOptions
 
 ```c
@@ -23,6 +27,10 @@ struct SpecialPickupLinkedPlayerOptions
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a player's option record that exposes only the team byte the special pickups compare.
 
 ### struct SpecialPickupLinkedPlayerView
 
@@ -32,6 +40,10 @@ struct SpecialPickupLinkedPlayerView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a linked player record used by pickup effects, exposing options, message camera, bonus duration, reaction flags and the next player link.
+
 ### struct GamePlayerAndMenuState
 
 ```c
@@ -39,6 +51,10 @@ struct GamePlayerAndMenuState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Game root holding the player records, the linked list of active players and the match globals. The match globals contain the modes block that pickup commands write.
 
 ## Functions
 

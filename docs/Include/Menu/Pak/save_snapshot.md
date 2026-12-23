@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](pak_menu_entries.md) | [Up](../../../Home.md) | [Next](snapshot_payload.md)
+[Prev](pak_menu_entries.md) | [Up](../../../Home.md) | [Next](snapshot_layouts.md)
 
 # save_snapshot
 
@@ -14,7 +14,11 @@ Source: `Include/Menu/Pak/save_snapshot.h`
 struct Copy70
 ```
 
-No docblock yet.
+The 0x70 byte player block of a snapshot, and the notes on how the snapshot is laid out. The Controller Pak game snapshot Snapshot_CreateSaveSnapshot fills: a header, the 0x70-byte player block, the 0x584-byte world copy and a 4-byte name. g_worldSnapshotNoteBytes bytes of note data follow it, so a saved snapshot note is g_worldSnapshotNoteBytes + sizeof(SaveSnapshot) bytes (Snapshot_SaveSnapshotAndClose, Snapshot_CheckControllerPak).
+
+Behavior:
+
+- Holds the saved game state of a snapshot, its sizes, view, player block, world copy and name, which the pak menus write to and read from a note.
 
 ### struct Copy584
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Copy584
 ```
 
-No docblock yet.
+The 0x584 byte world block of a snapshot.
+
+Behavior:
+
+- Holds the world state copied into a saved snapshot.
 
 ### struct SaveSnapshot
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct SaveSnapshot
 ```
 
-No docblock yet.
+The Controller Pak game snapshot, a header, the player block, the world copy and a name.
+
+Behavior:
+
+- Holds one saved game state that Snapshot_CreateSaveSnapshot fills and the note browser restores.
 
 ## Functions
 

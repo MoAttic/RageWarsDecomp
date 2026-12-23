@@ -16,6 +16,10 @@ struct CCollisionInfo2_t
 
 No docblock yet.
 
+Behavior:
+
+- Describes an object's 28-byte collision response with signed byte instance, wall and ground behaviours and float gravity, bounce and friction constants.
+
 ## Functions
 
 None.

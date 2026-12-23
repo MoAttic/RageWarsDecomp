@@ -14,7 +14,11 @@ Source: `Include/Engine/scene.h`, `Source/Engine/scene.c`
 struct StridedTable
 ```
 
-No docblock yet.
+Table of fixed-size records.
+
+Behavior:
+
+- Holds the byte stride of one record, the number of records, and the first byte of the record data.
 
 ### struct FloorCell
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct FloorCell
 ```
 
-No docblock yet.
+One cell of the floor grid.
+
+Behavior:
+
+- Holds the x and z bounds of the cell and the number of floor polygons that lie inside them.
 
 ### struct AnimationPoseFrameSet
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct AnimationPoseFrameSet
 ```
 
-No docblock yet.
+Set of animation pose frames.
+
+Behavior:
+
+- Holds the byte stride of one frame, the number of frames, and the first frame.
 
 ### struct Shared_SceneActorTables
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct Shared_SceneActorTables
 ```
 
-No docblock yet.
+Actor tables of a scene.
+
+Behavior:
+
+- Holds the ten kind tables, the primary actor tables and the table of the last kind, 0x40 bytes in all.
 
 ### struct SceneResourceStateView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct SceneResourceStateView
 ```
 
-No docblock yet.
+Resource state that the level resource loader keeps in the scene.
+
+Behavior:
+
+- Holds the load stage, the level, scene and visibility directory keys, the directory and resource pointers, the scene index slot, and the grid bounds and collision data of the loaded level.
 
 ### struct SortEntry
 
@@ -215,5 +235,5 @@ No docblock yet.
 ## Related
 
 - Uses: [achieve_match_setup](../../Include/Achieve/achieve_match_setup.md), [farthest](../../Include/Ai/Nav/farthest.md), [playerai_findtransientplayer](../../Include/Ai/Player/playerai_findtransientplayer.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [colorentry](../../Include/Common/colorentry.md), [hud_effects](../../Include/Common/hud_effects.md), [level_actor](../../Include/Common/level_actor.md), [level_goal](../../Include/Common/level_goal.md), [objb](../../Include/Common/objb.md), [player_join_requests](../../Include/Common/player_join_requests.md), [results_text](../../Include/Common/results_text.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [scene_switch](../../Include/Common/scene_switch.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [track_spline](../../Include/Common/track_spline.md), [world](../../Include/Common/world.md), [character_preview](../../Include/Data/CharacterPreview/character_preview.md), [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [sceneprimaryactors](../../Include/Scene/sceneprimaryactors.md), [simple_instance_record](../../Include/Scene/simple_instance_record.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [defs](defs.md), [link](link.md), [map](map.md), [Source/Engine/session](session.md)
-- Used By: [level_spawn](../../Include/Common/level_spawn.md), [player_controller_reset_views](../../Include/Render/player_controller_reset_views.md), [scene_updateanddrawworld](../../Include/Scene/scene_updateanddrawworld.md), [Source/Ovlgame/scene](../Ovlgame/scene.md)
+- Used By: [level_spawn](../../Include/Common/level_spawn.md), [player_controller_reset_views](../../Include/Render/player_controller_reset_views.md), [scene_updateanddrawworld](../../Include/Scene/scene_updateanddrawworld.md), [Source/Menu/Items/scene](../Menu/Items/scene.md), [Source/Ovlgame/scene](../Ovlgame/scene.md)
 - Related Blobs: none

@@ -16,6 +16,10 @@ struct RouteCursorState
 
 No docblock yet.
 
+Behavior:
+
+- Cursor over a route that stores the current state, the clip, the frame and the previous frame.
+
 ## Functions
 
 None.

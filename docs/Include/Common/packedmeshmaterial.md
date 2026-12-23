@@ -16,6 +16,10 @@ struct CROMSection
 
 No docblock yet.
 
+Behavior:
+
+- Holds section zero of packed and expanded mesh resources: texture id, flags, render mode, colors and texture size.
+
 ### struct MeshMaterial
 
 ```c
@@ -23,6 +27,10 @@ struct MeshMaterial
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds one mesh material with its flags, render mode, texture pointer, primary and secondary colors and texture size.
 
 ## Functions
 

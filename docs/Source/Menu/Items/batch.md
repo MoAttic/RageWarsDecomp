@@ -24,7 +24,17 @@ No docblock yet.
 void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count);
 ```
 
-No docblock yet.
+Sets up a batch of identity matrices.
+
+Behavior:
+
+- Fills every entry with an identity matrix, records the block with half its count, and resets the frame pool for the batch.
+
+Parameters:
+
+- `batch`: batch record that remembers the block.
+- `entries`: first of the 64 byte matrix entries.
+- `count`: number of entries.
 
 ### Batch_InitSlotPool
 
@@ -32,7 +42,16 @@ No docblock yet.
 void Batch_InitSlotPool(struct EffectSystem *pool, s32 owner);
 ```
 
-No docblock yet.
+Prepares the particle pool of an effect system.
+
+Behavior:
+
+- Leaves all 128 particle slots free, with the live and group lists empty, and builds the shared white unit quad and quarter turn matrix that every particle draws with.
+
+Parameters:
+
+- `pool`: effect system that owns the particles.
+- `owner`: owner word to record.
 
 ---
 

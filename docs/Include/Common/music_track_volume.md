@@ -16,6 +16,10 @@ struct MusicTrackVolumeView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays one music sequence player and tracks its volume, applied volume, fade step and target gain.
+
 ## Functions
 
 None.

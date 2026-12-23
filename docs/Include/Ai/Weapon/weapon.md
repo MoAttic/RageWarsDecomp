@@ -14,7 +14,11 @@ Source: `Include/Ai/Weapon/weapon.h`
 struct WeaponInfo
 ```
 
-No docblock yet.
+Static information about one weapon.
+
+Behavior:
+
+- The game reads a weapon's model, icon, capacity, alternate and pickup availability from this record.
 
 ## Functions
 

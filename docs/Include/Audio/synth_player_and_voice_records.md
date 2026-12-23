@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [small_records](../Common/small_records.md), [types](../types.md)
-- Used By: [contreadformat](../Common/contreadformat.md)
+- Used By: [audio_voice_allocation](../Common/audio_voice_allocation.md), [contreadformat](../Common/contreadformat.md)
 - Related Blobs: none

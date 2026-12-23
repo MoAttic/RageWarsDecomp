@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](early_movement.md) | [Up](../../Home.md) | [Next](player_updatefragtagselection.md)
+[Prev](early_movement.md) | [Up](../../Home.md) | [Next](player_layouts.md)
 
 # nav_behavior_callback_rows
 
@@ -14,7 +14,11 @@ Source: `Include/Ai/nav_behavior_callback_rows.h`
 struct NavBehaviorCallbackRowsLayout
 ```
 
-No docblock yet.
+The navigation behavior tables of the German build in ROM order.
+
+Behavior:
+
+- Computer players look up their route modes, compass directions, behavior callbacks and flank rows in this block.
 
 ## Functions
 

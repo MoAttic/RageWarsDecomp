@@ -16,6 +16,10 @@ struct Element
 
 No docblock yet.
 
+Behavior:
+
+- Menu element with left and right event tree links, an id, kind, flags, a linked id and an event handler.
+
 ### struct MenuHandlerEntry
 
 ```c
@@ -23,6 +27,10 @@ struct MenuHandlerEntry
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Handler registration for one menu kind, holding its id, default and override event handlers, draw handler and flags.
 
 ### struct MenuObjectContextEntry
 
@@ -32,6 +40,10 @@ struct MenuObjectContextEntry
 
 No docblock yet.
 
+Behavior:
+
+- Cache entry associating a menu object id with its element pointer and event context.
+
 ### struct Widget
 
 ```c
@@ -39,6 +51,10 @@ struct Widget
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Menu widget linked to its parent, next sibling and first child, with id, kind, flags, position, size, scale and four links.
 
 ### struct Screen
 
@@ -48,6 +64,10 @@ struct Screen
 
 No docblock yet.
 
+Behavior:
+
+- Menu screen record exposing the widget that currently has focus.
+
 ### struct EntrySmosSetFocusedElement
 
 ```c
@@ -56,6 +76,10 @@ struct EntrySmosSetFocusedElement
 
 No docblock yet.
 
+Behavior:
+
+- Screen stack entry holding its primary element, owner, focused element and a stream buffer of data.
+
 ### struct ScreenManager
 
 ```c
@@ -63,6 +87,10 @@ struct ScreenManager
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Manager of the menu screen stack with its screen entries, 64 kind handlers, focus, paging state and object context cache.
 
 ## Functions
 

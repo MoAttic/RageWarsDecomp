@@ -16,6 +16,10 @@ struct NavigationPackedFlags
 
 No docblock yet.
 
+Behavior:
+
+- Overlays the packed navigation attribute word as a full 32 bit value or as its high half.
+
 ### struct NavigationNodeFlagsView
 
 ```c
@@ -23,6 +27,10 @@ struct NavigationNodeFlagsView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Views a navigation node and exposes its packed flags at offset 0xC.
 
 ### struct NavigationPlatform
 
@@ -32,6 +40,10 @@ struct NavigationPlatform
 
 No docblock yet.
 
+Behavior:
+
+- Views a moving platform that navigation routes use, with its position, motion resource, object id and motion state.
+
 ### struct PlatformRoute
 
 ```c
@@ -39,6 +51,10 @@ struct PlatformRoute
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the header of a platform route with a reserved halfword and the route entry count.
 
 ## Functions
 

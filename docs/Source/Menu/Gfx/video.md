@@ -18,7 +18,15 @@ None.
 void Gfx_BlinkVideoUnlessBypassed(s32 bypass);
 ```
 
-No docblock yet.
+Blinks the video output forever, as a fatal error signal, unless bypassed.
+
+Behavior:
+
+- Returns at once for a bypass of 5. For any other value it never returns and toggles the video blanking in a steady rhythm.
+
+Parameters:
+
+- `bypass`: value 5 skips the blink and returns.
 
 ---
 

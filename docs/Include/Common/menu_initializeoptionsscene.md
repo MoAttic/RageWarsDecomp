@@ -16,6 +16,10 @@ struct ScreenMenuFinishTabOptionsTransition
 
 No docblock yet.
 
+Behavior:
+
+- Options tab transition state holding the current choice, mode and arena values read when the tab finishes.
+
 ## Functions
 
 None.

@@ -14,7 +14,11 @@ Source: `Include/Menu/widget_records.h`
 struct Args
 ```
 
-No docblock yet.
+A block of ten argument words.
+
+Behavior:
+
+- Carries the ten words that a widget creation call passes along.
 
 ### struct Header44
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Header44
 ```
 
-No docblock yet.
+The 0x2C byte header block that opens a widget.
+
+Behavior:
+
+- Holds the leading words of a widget that numeric widget creation copies from the widget it replaces.
 
 ### struct InstanceHdr
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct InstanceHdr
 ```
 
-No docblock yet.
+The five word instance header of a widget, readable as plain words or as two header words and a position.
+
+Behavior:
+
+- Holds the placement of a widget instance, which creation copies between widgets.
 
 ### struct QuadN64EngDrawNumericWidgetChildren
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct QuadN64EngDrawNumericWidgetChildren
 ```
 
-No docblock yet.
+Four words that the numeric widget draw reads from its children.
+
+Behavior:
+
+- Gives the numeric widget draw the x, y, z and w values of a child.
 
 ### struct WidgetFlagsView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct WidgetFlagsView
 ```
 
-No docblock yet.
+Partial view of a widget whose alpha byte sits at offset 0x10.
+
+Behavior:
+
+- Lets menu code read the opacity of a widget.
 
 ### struct WidgetLabelTextView
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct WidgetLabelTextView
 ```
 
-No docblock yet.
+Partial view of a label widget whose text pointer sits at offset 0x38.
+
+Behavior:
+
+- Lets menu code read or replace the text a label shows.
 
 ### struct ObjRecAt40V1
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct ObjRecAt40V1
 ```
 
-No docblock yet.
+Partial view of a record whose value word sits at offset 0x40.
+
+Behavior:
+
+- Lets menu code read that value of the record.
 
 ## Functions
 

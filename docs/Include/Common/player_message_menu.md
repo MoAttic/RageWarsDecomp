@@ -16,6 +16,10 @@ struct Messages
 
 No docblock yet.
 
+Behavior:
+
+- Overlays a message block to expose the text buffer that begins at offset 0x554.
+
 ### struct PlayerMessageMenuView
 
 ```c
@@ -23,6 +27,10 @@ struct PlayerMessageMenuView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a player record to expose its message block pointer at offset 0x5DC and its menu value.
 
 ## Functions
 
@@ -32,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [pak_save_text](pak_save_text.md), [pak_load](../Menu/pak_load.md)
+- Uses: [sharedplayer](sharedplayer.md), [pak_profile_prompt_views](../Menu/pak_profile_prompt_views.md), [types](../types.md)
+- Used By: [pak_save_text](pak_save_text.md), [runtime_declarations](runtime_declarations.md), [pak_load](../Menu/pak_load.md)
 - Related Blobs: none

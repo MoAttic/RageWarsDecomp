@@ -16,6 +16,10 @@ struct SoundOptionsScreen
 
 No docblock yet.
 
+Behavior:
+
+- State of the sound options screen, holding its menu pointer, music and effects sliders and a target value.
+
 ## Functions
 
 None.

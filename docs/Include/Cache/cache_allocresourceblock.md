@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Audio/voice_and_spatial_source_views.md) | [Up](../../Home.md) | [Next](../Camera/collision_sweep_views.md)
+[Prev](../Audio/voice_and_spatial_source_views.md) | [Up](../../Home.md) | [Next](../Camera/camera_layouts.md)
 
 # cache_allocresourceblock
 

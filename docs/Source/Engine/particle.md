@@ -14,7 +14,11 @@ Source: `Include/Engine/particle.h`, `Source/Engine/particle.c`
 struct ParticleAttachmentState
 ```
 
-No docblock yet.
+Collision state of the actor a particle is attached to.
+
+Behavior:
+
+- Holds the current actor, the scene vector that starts at offset 8, the draw frame selector at offset 0x14, the mode byte, and the point, material, space and typed hit results with their positions, the surface hit kind, the direction and the hit point.
 
 ### struct ParticleActionPair
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ParticleActionPair
 ```
 
-No docblock yet.
+Effect action arguments.
+
+Behavior:
+
+- Holds the pair either as two words or as two signed halfword controls followed by a word. Effect arguments use the same two-word ABI.
 
 ### struct EmitterActionTable
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct EmitterActionTable
 ```
 
-No docblock yet.
+Per-surface action table of an emitter model.
+
+Behavior:
+
+- Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
 
 ### struct EmitterModel
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct EmitterModel
 ```
 
-No docblock yet.
+Model of a particle emitter.
+
+Behavior:
+
+- Holds the pointer to the emitter's per-surface action table.
 
 ### struct ParticleEmitter
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ParticleEmitter
 ```
 
-No docblock yet.
+Particle emitter actor of type 1054.
+
+Behavior:
+
+- Holds the emitter type, position, flags, model, owner, reference counters, effect, animation, link state and the next emitter of the list.
 
 ### struct EmitterWorld
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct EmitterWorld
 ```
 
-No docblock yet.
+Effect world that lists the particle emitters.
+
+Behavior:
+
+- Holds the free and active emitter lists and the pointer to the emitter actors.
 
 ### struct ParticleContactState
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct ParticleContactState
 ```
 
-No docblock yet.
+Shared scratch record of the last particle contact.
+
+Behavior:
+
+- Holds where the contact happened, a second point that is the far end of a trail, and the surface normal.
 
 ## Functions
 
@@ -72,7 +100,7 @@ No docblock yet.
 static inline f32 particleCameraScale(struct Shared_Particle *particle, f32 distFromCamera, struct GameplayCamera *camera);
 ```
 
-Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping from its near scale to its far scale between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
+Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
 
 Parameters:
 
@@ -442,7 +470,12 @@ No docblock yet.
 void Particle_DrawRenderList(EffectSystem *world, GameplayCamera *view);
 ```
 
-No docblock yet.
+Draws every particle in the world's group list: culls each against the view clip bounds and frustum, builds missing matrices, draws the model or sprite plus ground shadow and queues ribbon samples.
+
+Parameters:
+
+- `world`: The effect system whose group list is drawn.
+- `view`: The gameplay camera that supplies the clip bounds and planes.
 
 ### Particle_ReleaseOwnerEmitters
 
@@ -570,7 +603,12 @@ No docblock yet.
 void Particle_SpawnAtSharedContactPoint(Shared_Particle *source, s32 kind);
 ```
 
-No docblock yet.
+Spawns an effect group at the shared primary contact point, facing along the source velocity or the zero vector when the source description sets flag 0x10.
+
+Parameters:
+
+- `source`: The particle that owns the spawned effect.
+- `kind`: The effect kind to spawn.
 
 ### Particle_SpawnWithModeMinusThree
 
@@ -896,6 +934,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [animation_frame](../../Include/Anim/animation_frame.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [shared_particleinstance](../../Include/Common/shared_particleinstance.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector](../../Include/Common/vector.md), [batch_symbols](../../Include/Menu/Items/Batch/batch_symbols.md), [rangenode](../../Include/Render/rangenode.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [contact_effect](../../Include/System/contact_effect.md), [engine_data_source](../../Include/System/engine_data_source.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [types](../../Include/types.md), [polycol](Unicol/polycol.md), [defs](defs.md), [events](events.md), [gregion](gregion.md), [Source/Engine/session](session.md)
+- Uses: [animation_frame](../../Include/Anim/animation_frame.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [objb](../../Include/Common/objb.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [shared_particleinstance](../../Include/Common/shared_particleinstance.md), [sharedplayer](../../Include/Common/sharedplayer.md), [vector](../../Include/Common/vector.md), [batch_symbols](../../Include/Menu/Items/Batch/batch_symbols.md), [rangenode](../../Include/Render/rangenode.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [contact_effect](../../Include/System/contact_effect.md), [engine_data_source](../../Include/System/engine_data_source.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [types](../../Include/types.md), [gobjinst](Instance/gobjinst.md), [polycol](Unicol/polycol.md), [defs](defs.md), [events](events.md), [geometry](geometry.md), [graphics_math](graphics_math.md), [gregion](gregion.md), [Source/Engine/session](session.md)
 - Used By: none
 - Related Blobs: none

@@ -20,6 +20,10 @@ void Image_EmitMatrix(void *source);
 
 Converts a floating point matrix to the RSP fixed point layout in a 64 byte frame heap block and appends a G_MTX command that points at it to the display list.
 
+Behavior:
+
+- Queues the matrix for the RSP, so the following draws use it. The block comes from the frame heap and lives for the frame.
+
 Parameters:
 
 - `source`: the floating point matrix handed to guMtxF2L
@@ -33,6 +37,10 @@ void Image_SwizzleImage(SwizzledImageView *image);
 ```
 
 Rewrites the pixel rows of an image in place so a G_LOADBLOCK upload fills texture memory in the order the texture unit samples it. It does nothing while g_imageSwizzleEnabled is zero or when the image has no width or height.
+
+Behavior:
+
+- Reorders the pixel rows of the image so a texture block load fills texture memory correctly. The image data changes in place.
 
 Parameters:
 
@@ -49,6 +57,10 @@ void Image_ResetImage(void *image);
 
 Clears an owned image through Frontend_ClearOwnedImage.
 
+Behavior:
+
+- Returns an owned image to its cleared state.
+
 Parameters:
 
 - `image`: the address of the owned image, passed as a plain pointer by the archive loader
@@ -62,6 +74,10 @@ void Image_ReleaseImage(struct OwnedImage *image);
 ```
 
 Releases the pixel and palette buffers of an owned image through Frontend_ReleaseOwnedImageBuffers.
+
+Behavior:
+
+- Frees the pixel and palette memory that the image owns.
 
 Parameters:
 

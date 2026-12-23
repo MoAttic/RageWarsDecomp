@@ -16,6 +16,10 @@ struct WeaponChargeAmmunitionView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays the weapon charge record to expose its ammunition count at offset 8.
+
 ### struct EntryPlayerHasLinkedWorldFlagSix
 
 ```c
@@ -23,6 +27,10 @@ struct EntryPlayerHasLinkedWorldFlagSix
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a linked world object to expose the flag halfword at offset 0x52 that Playerai_HasLinkedWorldFlagSix tests.
 
 ### struct PlayerRangedPitchStateView
 
@@ -32,6 +40,10 @@ struct PlayerRangedPitchStateView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays a player record to expose its current action at offset 0x650 and its ranged pitch at offset 0x724.
+
 ### struct PlayerRangedPitchLimits
 
 ```c
@@ -39,6 +51,10 @@ struct PlayerRangedPitchLimits
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
 
 ### struct PlayerRangedPitchEventView
 
@@ -48,6 +64,10 @@ struct PlayerRangedPitchEventView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays an event record to expose its event index, the actor pointer and the pointer to the pitch limits.
+
 ### struct Actor126
 
 ```c
@@ -55,6 +75,10 @@ struct Actor126
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
 
 ### struct PlayerWeaponChargeEffectView
 
@@ -64,6 +88,10 @@ struct PlayerWeaponChargeEffectView
 
 No docblock yet.
 
+Behavior:
+
+- Overlays a player record to expose its weapon profile, charge request and enable flags, weapon type, charge blend values and effect byte.
+
 ### struct Object126
 
 ```c
@@ -71,6 +99,10 @@ struct Object126
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Overlays a positioned object to expose its x and y coordinates and its angle.
 
 ## Functions
 

@@ -16,6 +16,10 @@ struct PakNotesMenuItem
 
 No docblock yet.
 
+Behavior:
+
+- Holds one 0x28 byte Controller Pak menu item record with its flags word.
+
 ### struct Shared_PakMenu
 
 ```c
@@ -23,6 +27,10 @@ struct Shared_PakMenu
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the shared menu passed to note enumeration and note selection callbacks, with its state, items, dialog data, player and owner slot.
 
 ## Functions
 

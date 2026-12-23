@@ -16,6 +16,10 @@ struct Self
 
 No docblock yet.
 
+Behavior:
+
+- Partial player actor view that exposes position, flags, yaw, slot and strafe, plus the brain pointer used for navigation.
+
 ### struct BrainNavUpdateVisiblePursuit
 
 ```c
@@ -23,6 +27,10 @@ struct BrainNavUpdateVisiblePursuit
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial bot brain view for visible pursuit that holds the route, route nodes, target, clearance values and visibility counters.
 
 ### struct CloseAttackActor
 
@@ -32,6 +40,10 @@ struct CloseAttackActor
 
 No docblock yet.
 
+Behavior:
+
+- Partial player actor view for close attack logic that exposes position, yaw, slot, strafe, forward, buttons and brain.
+
 ### struct CloseAttackBrain
 
 ```c
@@ -39,6 +51,10 @@ struct CloseAttackBrain
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial bot brain view for close attack logic that holds route data, target, combat state, attack pattern and fire timer.
 
 ### struct WheelProbeState
 
@@ -48,6 +64,10 @@ struct WheelProbeState
 
 No docblock yet.
 
+Behavior:
+
+- State of the wheel probe that holds an active flag, a timer, two sets of eight probe values, a level and a ready flag.
+
 ### struct SweepHit
 
 ```c
@@ -56,6 +76,10 @@ struct SweepHit
 
 No docblock yet.
 
+Behavior:
+
+- Result of a sweep test that exposes the hit position at offset 0xE4 and the kind of surface hit.
+
 ### struct WheelProbeClipState
 
 ```c
@@ -63,6 +87,10 @@ struct WheelProbeClipState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Clip playback state of the wheel probe that holds the clip pointer and the current frame.
 
 ## Functions
 

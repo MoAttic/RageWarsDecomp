@@ -14,7 +14,11 @@ Source: `Include/Menu/track_tables.h`
 struct Shared_TrackClip
 ```
 
-No docblock yet.
+A track clip with its key stride and count followed by transform keys.
+
+Behavior:
+
+- Provides the transform keys of a camera or object track, which playback steps through.
 
 ### struct Shared_TrackCues
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct Shared_TrackCues
 ```
 
-No docblock yet.
+A track cue table with its stride and count followed by position keys.
+
+Behavior:
+
+- Provides the cue positions of a track, which playback reads to trigger events.
 
 ### struct Shared_TrackTable
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Shared_TrackTable
 ```
 
-No docblock yet.
+A track table with its stride and count followed by resource entries.
+
+Behavior:
+
+- Lists the resources of a track, which playback looks up by index.
 
 ## Functions
 

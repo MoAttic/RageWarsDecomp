@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](option_and_text_layer_views.md) | [Up](../../Home.md) | [Next](optioneditstate.md)
+[Prev](option_layouts.md) | [Up](../../Home.md) | [Next](optioneditstate.md)
 
 # option_text_type
 
@@ -14,7 +14,11 @@ Source: `Include/Menu/option_text_type.h`
 struct ToggleRowTextView
 ```
 
-No docblock yet.
+Partial view of a toggle row with its row number and its text list at offset 0x14.
+
+Behavior:
+
+- Gives the options text code the row to toggle and the strings it shows.
 
 ## Functions
 

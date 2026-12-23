@@ -48,7 +48,17 @@ No docblock yet.
 s32 Frontend_CreateSlotSelectionMenu(void *menuTree);
 ```
 
-No docblock yet.
+Builds the player record screen with its panels, overlay slots and item windows.
+
+Behavior:
+
+- Opens the profile statistics screen with its panels sliding in and the item windows snapped to the pixel grid.
+
+Parameters:
+
+- `menuTree`: root of the menu tree the screen is built in.
+
+Returns: 0.
 
 ### Frontend_AnimateSlotSelectionMenu
 
@@ -56,7 +66,19 @@ No docblock yet.
 s32 Frontend_AnimateSlotSelectionMenu(s32 element, s32 eventId, s32 animationStep);
 ```
 
-No docblock yet.
+Steps the player record screen once per frame.
+
+Behavior:
+
+- Slides the two panels in and out and swaps the visible item groups as each phase ends. While idle the cursor pulses and follows the focus.
+
+Parameters:
+
+- `element`: menu element the event targets.
+- `eventId`: event the handler was called for.
+- `animationStep`: frame step of the animation.
+
+Returns: 0.
 
 ### CScenarioSetup_OpenScenarioSetupScreen
 
@@ -64,7 +86,17 @@ No docblock yet.
 s32 CScenarioSetup_OpenScenarioSetupScreen(void *window);
 ```
 
-No docblock yet.
+Opens the scenario setup screen with its model previews and option items.
+
+Behavior:
+
+- Shows the scenario setup screen with the player previews posed and the opponent options filled from the game settings.
+
+Parameters:
+
+- `window`: window the screen is built in.
+
+Returns: 0.
 
 ### Frontend_DrawSetupResultPanels
 
@@ -72,7 +104,19 @@ No docblock yet.
 s32 Frontend_DrawSetupResultPanels(void *element, void *eventId, s32 event);
 ```
 
-No docblock yet.
+Draws and updates the result panels of the scenario setup screen.
+
+Behavior:
+
+- Draws the player previews and winner banner on the draw event. On the update event it times the winner voice and banner blink and fades the banner out.
+
+Parameters:
+
+- `element`: menu element the event targets.
+- `eventId`: event the handler was called for.
+- `event`: draw event 1 or update event 0.
+
+Returns: 0.
 
 ### Stage_StartConfiguredMatch
 
@@ -80,7 +124,11 @@ No docblock yet.
 void Stage_StartConfiguredMatch(void);
 ```
 
-No docblock yet.
+Starts the match configured on the setup screens.
+
+Behavior:
+
+- Closes the frontend, fills the match status from the player settings and level data, and begins the transition into the match. A random arena may be picked when music playback allows.
 
 ### Stage_PlaceStageOpponents
 
@@ -88,7 +136,11 @@ No docblock yet.
 void Stage_PlaceStageOpponents(void);
 ```
 
-No docblock yet.
+Seats the opponents the chosen stage asks for.
+
+Behavior:
+
+- Gives each opponent slot its role for the stage. Bosses, escorted allies and plain opponents are enabled or left idle according to their kind.
 
 ### Frontend_ApplyVideoConfig
 
@@ -112,7 +164,11 @@ No docblock yet.
 void Frontend_ApplyVideoMode(void);
 ```
 
-No docblock yet.
+Applies the chosen screen mode to the video hardware.
+
+Behavior:
+
+- Picks the default mode from the memory size when none is set, then sets the video mode and viewports for the chosen mode.
 
 ### Frontend_SetVideoViewport
 
@@ -120,7 +176,20 @@ No docblock yet.
 void Frontend_SetVideoViewport(s32 width, s32 height, s32 x, s32 y, s32 borderX, s32 borderY);
 ```
 
-No docblock yet.
+Resizes the selected video mode to a viewport and applies it.
+
+Behavior:
+
+- The screen shows the chosen viewport size and position. The result never exceeds the original video mode.
+
+Parameters:
+
+- `width`: viewport width in pixels.
+- `height`: viewport height in pixels.
+- `x`: horizontal shift of the viewport centre.
+- `y`: vertical shift of the viewport centre.
+- `borderX`: horizontal border removed from the active area.
+- `borderY`: vertical border removed from the active area.
 
 ### Frontend_AdvanceVideoMode
 
@@ -128,7 +197,11 @@ No docblock yet.
 void Frontend_AdvanceVideoMode(void);
 ```
 
-No docblock yet.
+Moves to the next video mode that fits the memory budget.
+
+Behavior:
+
+- Chooses a video mode for the console's TV type. Its buffer size is large enough for both active frame buffers and the viewport size follows it.
 
 ### Frontend_ApplyScreenModeValue
 
@@ -136,7 +209,15 @@ No docblock yet.
 void Frontend_ApplyScreenModeValue(s32 value);
 ```
 
-No docblock yet.
+Sets the screen mode to a value and applies it.
+
+Behavior:
+
+- The screen switches to the given mode at once.
+
+Parameters:
+
+- `value`: screen mode index.
 
 ### Frontend_StartScreenModeFade
 
@@ -144,7 +225,11 @@ No docblock yet.
 void Frontend_StartScreenModeFade(void);
 ```
 
-No docblock yet.
+Starts the countdown that confirms a screen mode change.
+
+Behavior:
+
+- Begins the confirmation countdown unless one is already running.
 
 ### Frontend_UpdateScreenMode
 
@@ -152,7 +237,11 @@ No docblock yet.
 void Frontend_UpdateScreenMode(void);
 ```
 
-No docblock yet.
+Keeps the applied video mode in step with the chosen screen mode.
+
+Behavior:
+
+- Picks a default screen mode on first use and applies the chosen mode whenever it differs from the active one, outside the confirmation countdown.
 
 ### Frontend_GetScreenModePalette
 
@@ -160,7 +249,13 @@ No docblock yet.
 int *Frontend_GetScreenModePalette(void);
 ```
 
-No docblock yet.
+Returns the label palette that matches the current screen mode.
+
+Behavior:
+
+- Gives the palette the options screen uses to draw the mode label.
+
+Returns: palette of the current mode, or the default palette for mode 0 and unknown modes.
 
 ### Frontend_RequestScreenMode
 
@@ -168,7 +263,15 @@ No docblock yet.
 void Frontend_RequestScreenMode(s32 value);
 ```
 
-No docblock yet.
+Asks for a new screen mode.
+
+Behavior:
+
+- Switches to the requested mode and starts the confirmation countdown. A request is ignored while a change is pending or when the mode is already in use.
+
+Parameters:
+
+- `value`: requested screen mode index.
 
 ### Frontend_GetScreenMode
 
@@ -176,7 +279,13 @@ No docblock yet.
 s32 Frontend_GetScreenMode(void);
 ```
 
-No docblock yet.
+Returns the current screen mode.
+
+Behavior:
+
+- Reports the screen mode in use.
+
+Returns: screen mode index.
 
 ### Frontend_SetVideoModeAndViewports
 
@@ -184,7 +293,20 @@ No docblock yet.
 void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int offsetX, int offsetY, int borderX, int borderY);
 ```
 
-No docblock yet.
+Selects the video mode that fits a viewport and resizes the linked screen views.
+
+Behavior:
+
+- Chooses the mode for the console's TV type and the viewport width, applies the viewport and sizes every linked view to match.
+
+Parameters:
+
+- `width`: viewport width in pixels.
+- `viewportHeight`: viewport height in pixels.
+- `offsetX`: horizontal shift of the viewport.
+- `offsetY`: vertical shift of the viewport.
+- `borderX`: horizontal border removed from the active area.
+- `borderY`: vertical border removed from the active area.
 
 ### Frontend_HandleSliderMessage
 
@@ -192,7 +314,20 @@ No docblock yet.
 s32 Frontend_HandleSliderMessage(Slider *slider, s32 msg, s32 valueOrUpperBound, s32 notifyOrLowerBound);
 ```
 
-No docblock yet.
+Handles a message sent to a slider widget.
+
+Behavior:
+
+- Keeps the slider value inside its range, answers read requests and moves the value one step on a step message. Changes are posted to the parent when requested.
+
+Parameters:
+
+- `slider`: slider that receives the message.
+- `msg`: message code that asks to read or change the value, range, step or user word.
+- `valueOrUpperBound`: new value or upper bound for the message.
+- `notifyOrLowerBound`: lower bound, or nonzero to notify the parent.
+
+Returns: result of the message.
 
 ### Frontend_ReturnWithoutAction
 
@@ -200,7 +335,11 @@ No docblock yet.
 void Frontend_ReturnWithoutAction(void);
 ```
 
-Perform no work.
+Does nothing.
+
+Behavior:
+
+- Returns at once and changes nothing.
 
 ### Frontend_UpdateSliderGeometry
 
@@ -208,7 +347,15 @@ Perform no work.
 void Frontend_UpdateSliderGeometry(Slider *slider);
 ```
 
-No docblock yet.
+Lays out the fill and thumb of a slider from its value.
+
+Behavior:
+
+- Sizes the fill to the share of the track the value covers and centres the thumb on its edge, for vertical and horizontal sliders alike.
+
+Parameters:
+
+- `slider`: slider to lay out.
 
 ### Key_FindKeyIndex
 
@@ -216,7 +363,17 @@ No docblock yet.
 s32 Key_FindKeyIndex(s32 key);
 ```
 
-No docblock yet.
+Finds a key in the key unlock table.
+
+Behavior:
+
+- Reports which of the seventeen unlock slots holds the key.
+
+Parameters:
+
+- `key`: key identifier to look up.
+
+Returns: slot index of the key, or 0 when it is absent.
 
 ### Key_FindCharacterPreviewRow
 
@@ -224,7 +381,17 @@ No docblock yet.
 s32 Key_FindCharacterPreviewRow(s32 key);
 ```
 
-No docblock yet.
+Finds a key in the character preview table.
+
+Behavior:
+
+- Reports which of the seventeen preview rows holds the key.
+
+Parameters:
+
+- `key`: key identifier to look up.
+
+Returns: row index of the key, or 0 when it is absent.
 
 ### Key_GetCharacterPreviewModel
 
@@ -232,7 +399,17 @@ No docblock yet.
 s32 Key_GetCharacterPreviewModel(s32 key);
 ```
 
-No docblock yet.
+Returns the preview model of a key.
+
+Behavior:
+
+- Reports the model shown for the key in the character preview.
+
+Parameters:
+
+- `key`: key identifier to look up.
+
+Returns: model value of the key, or 0 when it is absent.
 
 ### Frontend_DispatchPakProfileEventUs
 
@@ -240,7 +417,21 @@ No docblock yet.
 s32 Frontend_DispatchPakProfileEventUs(ActorDefinitionHeader *actor, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra);
 ```
 
-No docblock yet.
+Routes a pak profile event to its handler.
+
+Behavior:
+
+- Runs the first handler that matches the event for this actor. Handlers that name the wildcard kind accept any actor.
+
+Parameters:
+
+- `actor`: actor the event targets.
+- `event`: event code.
+- `eventPayload`: first event argument.
+- `eventValue`: second event argument.
+- `eventExtra`: third event argument.
+
+Returns: result of the handler, or 0 when none matches.
 
 ---
 

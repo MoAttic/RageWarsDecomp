@@ -16,6 +16,10 @@ struct ControllerMotorIndexView
 
 No docblock yet.
 
+Behavior:
+
+- Views the controller pak handle fields that motor control reads, namely the status, the message queue address and the channel.
+
 ## Functions
 
 None.

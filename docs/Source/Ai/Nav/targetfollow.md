@@ -18,7 +18,15 @@ None.
 void Nav_InitTargetFollowing(struct LevelActor *actor);
 ```
 
-No docblock yet.
+Resets the brain's handler index, behavior state and reset flag for target following.
+
+Behavior:
+
+- Following a target starts from a clean behavior state.
+
+Parameters:
+
+- `actor`: Level actor whose controller owns the brain.
 
 ### Nav_ResetTargetFollowStateDe
 
@@ -26,7 +34,15 @@ No docblock yet.
 void Nav_ResetTargetFollowStateDe(void *object);
 ```
 
-No docblock yet.
+Resets the brain's state and behavior and clears its reset word.
+
+Behavior:
+
+- Following a target starts over from a clean behavior state.
+
+Parameters:
+
+- `object`: Actor whose brain is reset.
 
 ### Nav_UpdateTargetRouteFollow
 
@@ -34,7 +50,15 @@ No docblock yet.
 void Nav_UpdateTargetRouteFollow(void *actorObject);
 ```
 
-No docblock yet.
+Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
+
+Behavior:
+
+- A computer player walks the route to its target and acts as it goes, and without a target it only acts.
+
+Parameters:
+
+- `actorObject`: Actor whose controller follows its target.
 
 ### Nav_ResetTargetFollowStateEu
 
@@ -42,7 +66,15 @@ No docblock yet.
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis);
 ```
 
-No docblock yet.
+Resets the controller's handler index, behavior state and reset flag.
+
+Behavior:
+
+- Following a target starts over from a clean behavior state.
+
+Parameters:
+
+- `pThis`: Target whose controller is reset.
 
 ### Nav_UpdateTargetRouteFollowEu
 
@@ -50,7 +82,15 @@ No docblock yet.
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis);
 ```
 
-No docblock yet.
+Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
+
+Behavior:
+
+- A computer player walks the route to its target and acts as it goes, and without a target it only acts.
+
+Parameters:
+
+- `pThis`: Target whose controller follows its target.
 
 ---
 

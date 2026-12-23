@@ -16,6 +16,10 @@ struct Format
 
 No docblock yet.
 
+Behavior:
+
+- Describes one pixel format with its flags, type, bit count and per channel masks and shifts.
+
 ### struct Config
 
 ```c
@@ -23,6 +27,10 @@ struct Config
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Describes an owned frontend image with its type, flags, dimensions and the size and pointer words that Frontend_ConfigureOwnedImage fills.
 
 ## Functions
 

@@ -14,7 +14,11 @@ Source: `Include/Ui/Tsmos/TSMOS.h`, `Source/Ui/Tsmos/TSMOS.c`
 struct StatePair
 ```
 
-No docblock yet.
+A pair of frontend state words.
+
+Behavior:
+
+- Groups two related frontend state values so they are stored and passed together.
 
 ## Functions
 
@@ -24,7 +28,11 @@ No docblock yet.
 void Tsmos_RequestFrontendShutdown(void);
 ```
 
-No docblock yet.
+Requests the frontend to shut down at the next update.
+
+Behavior:
+
+- Asks the frontend to close down on its next update instead of stopping it immediately.
 
 ### Tsmos_ScaleCurrentScreen
 
@@ -32,7 +40,11 @@ No docblock yet.
 void Tsmos_ScaleCurrentScreen(void);
 ```
 
-No docblock yet.
+Scales the widget tree of the current screen when the frontend video mode is 1.
+
+Behavior:
+
+- Resizes the widgets of the current screen to the active frontend video mode.
 
 ---
 

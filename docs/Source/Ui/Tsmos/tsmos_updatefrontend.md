@@ -18,7 +18,11 @@ None.
 void Tsmos_UpdateFrontend(void);
 ```
 
-No docblock yet.
+Runs one frontend frame: swaps the frame heap, sends the tick event, draws the screen stack, advances timers, starts an attract match after idling on the title screens and shuts down on request.
+
+Behavior:
+
+- Runs one frame of the frontend, drawing the screens and handling the idle attract match and shutdown requests.
 
 ### Tsmos_InitFrontendOnce
 
@@ -26,7 +30,11 @@ No docblock yet.
 void Tsmos_InitFrontendOnce(void);
 ```
 
-No docblock yet.
+Resets the join requests and starts the frontend when it is not yet active.
+
+Behavior:
+
+- Starts the frontend if it is not running yet and clears pending join requests. Calling it again while active changes nothing.
 
 ---
 

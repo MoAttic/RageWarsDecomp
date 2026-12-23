@@ -16,6 +16,10 @@ struct ResidentEventHandlerEntry
 
 No docblock yet.
 
+Behavior:
+
+- Pairs an event id and an actor kind with the resident handler function that services that combination.
+
 ## Functions
 
 None.

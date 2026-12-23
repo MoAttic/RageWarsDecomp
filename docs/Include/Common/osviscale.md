@@ -16,6 +16,10 @@ struct __OSViScale
 
 No docblock yet.
 
+Behavior:
+
+- Holds one axis of the video interface scale as a float factor, an offset and the packed scale register value.
+
 ### struct __OSViContext
 
 ```c
@@ -24,6 +28,10 @@ struct __OSViContext
 
 No docblock yet.
 
+Behavior:
+
+- Holds the libultra video interface context with state, retrace count, frame buffer, mode, control, message queue and X and Y scales.
+
 ### struct VideoDeviceManager
 
 ```c
@@ -31,6 +39,10 @@ struct VideoDeviceManager
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds a libultra device manager with its active flag, thread, command, event and access queues and the DMA and extended DMA handlers.
 
 ## Functions
 

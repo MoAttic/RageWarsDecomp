@@ -18,7 +18,11 @@ None.
 void Frontend_AccumulatePlayerStatistics(void);
 ```
 
-No docblock yet.
+Adds the match kills and deaths of each player who owns a profile slot to the running totals, capping each at 99999.
+
+Behavior:
+
+- Adds this match's kills and deaths to the lifetime totals of each player with a profile. Each total stops growing at 99999.
 
 ---
 

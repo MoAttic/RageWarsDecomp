@@ -34,7 +34,17 @@ No docblock yet.
 s32 Note_RefreshNotes(s32 ch);
 ```
 
-No docblock yet.
+Reloads the note table of a controller pak channel.
+
+Behavior:
+
+- Reads the file state of all 16 note slots, retrying once on error, and stores the free space of the pak.
+
+Parameters:
+
+- `ch`: controller port.
+
+Returns: zero on success, otherwise a pak error code.
 
 ### Note_UpdateStatus
 
@@ -42,7 +52,17 @@ No docblock yet.
 s32 Note_UpdateStatus(s32 ch);
 ```
 
-No docblock yet.
+Mounts the pak of a channel and records its status.
+
+Behavior:
+
+- Reports no pak when the controller has none, and retries the mount a few times before it gives up.
+
+Parameters:
+
+- `ch`: controller port.
+
+Returns: zero when the pak is usable, otherwise a pak error code.
 
 ### Note_ProbeAllChannels
 
@@ -50,7 +70,11 @@ No docblock yet.
 void Note_ProbeAllChannels(void);
 ```
 
-No docblock yet.
+Probes all four controller ports for a pak.
+
+Behavior:
+
+- Reads the controllers once, marks each port present or not, and refreshes the status of every port that has a pak.
 
 ### Note_CreateAndWriteNote
 
@@ -58,7 +82,24 @@ No docblock yet.
 s32 Note_CreateAndWriteNote(s32 ch, s32 size, void *data, u8 *game_name, s32 *file_no, u8 *ext_name, u8 *company, u8 *code);
 ```
 
-No docblock yet.
+Creates a note on a pak and writes data into it.
+
+Behavior:
+
+- Creates the file with the given names and codes and writes the data. A failed write leaves no new note behind.
+
+Parameters:
+
+- `ch`: controller port.
+- `size`: note size in bytes.
+- `data`: data to write.
+- `game_name`: encoded game name of the note.
+- `file_no`: receives the file number.
+- `ext_name`: encoded extension name.
+- `company`: company code.
+- `code`: game code.
+
+Returns: zero on success, -2 when the pak is not ready, otherwise a pak error code.
 
 ### Pak_DecodeNoteName_noteReadnoteinfo
 
@@ -82,7 +123,24 @@ No docblock yet.
 s32 Note_ReadNoteInfo(s32 ch, s32 index, s32 *exists, u8 *name, u8 *ext, s32 *size, u8 *company, u8 *code);
 ```
 
-No docblock yet.
+Reads the descriptive fields of one note.
+
+Behavior:
+
+- Fills the outputs from the cached note table and reports an empty slot through the exists flag.
+
+Parameters:
+
+- `ch`: controller port.
+- `index`: note slot.
+- `exists`: receives one when the slot holds a note.
+- `name`: receives the game name.
+- `ext`: receives the extension.
+- `size`: receives the size in 256 byte pages.
+- `company`: receives the company code.
+- `code`: receives the game code.
+
+Returns: zero, or -2 when the pak is not ready.
 
 ### Note_DeleteNote
 
@@ -90,7 +148,18 @@ No docblock yet.
 s32 Note_DeleteNote(s32 ch, s32 index);
 ```
 
-No docblock yet.
+Deletes one note from a pak.
+
+Behavior:
+
+- Removes the file of the slot and refreshes the cached note table.
+
+Parameters:
+
+- `ch`: controller port.
+- `index`: note slot.
+
+Returns: zero on success, -2 when the pak is not ready, otherwise a pak error code.
 
 ### Note_SaveNote
 
@@ -98,7 +167,22 @@ No docblock yet.
 s32 Note_SaveNote(s32 ch, s32 size, void *data, u8 *name, u8 *ext, u8 *code);
 ```
 
-No docblock yet.
+Saves data as a note on a pak.
+
+Behavior:
+
+- Rounds the size up to whole 256 byte pages, then creates the note and writes the data, retrying on a transient error.
+
+Parameters:
+
+- `ch`: controller port.
+- `size`: data size in bytes.
+- `data`: data to save.
+- `name`: encoded note name.
+- `ext`: encoded extension.
+- `code`: game code.
+
+Returns: zero on success, -2 when the pak is not ready, otherwise a pak error code.
 
 ### Pak_PeekNoteGameName_noteReadnoteinfo
 
@@ -114,7 +198,19 @@ No docblock yet.
 s32 Note_FindNoteByName(void *name, s32 channel, s32 *noteIndex);
 ```
 
-No docblock yet.
+Looks for a note with a given name.
+
+Behavior:
+
+- Compares the decoded name of each of the 16 slots with the given name and stops at the first match.
+
+Parameters:
+
+- `name`: decoded name to match.
+- `channel`: controller port.
+- `noteIndex`: receives the slot of the match, may be null.
+
+Returns: zero when found, otherwise nonzero.
 
 ### Note_AllocateScratchBuffer
 
@@ -122,7 +218,11 @@ No docblock yet.
 void Note_AllocateScratchBuffer(void);
 ```
 
-No docblock yet.
+Allocates the scratch buffer that holds the note tables of all channels.
+
+Behavior:
+
+- Leaves a cleared 2064 byte buffer in place and marks the probe as active.
 
 ### Note_FreeScratchBuffer
 
@@ -130,7 +230,11 @@ No docblock yet.
 void Note_FreeScratchBuffer(void);
 ```
 
-No docblock yet.
+Frees the note table scratch buffer.
+
+Behavior:
+
+- Releases the buffer when it exists and marks the probe as inactive. Calling it with no buffer is safe.
 
 ### Note_ProbeStatus
 
@@ -138,7 +242,15 @@ No docblock yet.
 void Note_ProbeStatus(s32 kind);
 ```
 
-No docblock yet.
+Probes one controller port for a pak and records the result.
+
+Behavior:
+
+- Marks the port absent when no controller pak is there. Otherwise it mounts the pak and records the port as ready, or as not usable when the mount fails.
+
+Parameters:
+
+- `kind`: controller port.
 
 ### Note_GetStatus
 
@@ -146,7 +258,17 @@ No docblock yet.
 s32 Note_GetStatus(s32 index);
 ```
 
-No docblock yet.
+Returns the last pak status of a channel.
+
+Behavior:
+
+- Reads the stored status only and never touches the pak.
+
+Parameters:
+
+- `index`: controller port.
+
+Returns: the pak status, or -2 when the channel is not ready.
 
 ### Note_IsChannelReady
 
@@ -154,7 +276,17 @@ No docblock yet.
 s32 Note_IsChannelReady(s32 index);
 ```
 
-No docblock yet.
+Tells whether a channel has been probed and is ready.
+
+Behavior:
+
+- Reads the stored channel state only.
+
+Parameters:
+
+- `index`: controller port.
+
+Returns: one when the channel is ready, otherwise zero.
 
 ### Note_ReadNoteData
 
@@ -162,7 +294,20 @@ No docblock yet.
 s32 Note_ReadNoteData(s32 slot, s32 noteIndex, s32 destination, s32 length);
 ```
 
-No docblock yet.
+Reads the data of a note into a buffer.
+
+Behavior:
+
+- Reads whole 256 byte pages through a temporary buffer and copies the requested length into the destination.
+
+Parameters:
+
+- `slot`: controller port.
+- `noteIndex`: note slot.
+- `destination`: destination buffer.
+- `length`: number of bytes to read.
+
+Returns: zero on success, -2 when the pak is not ready, otherwise a pak error code.
 
 ### Note_CountFreeNotes
 
@@ -170,7 +315,18 @@ No docblock yet.
 s32 Note_CountFreeNotes(s32 ch, s32 *count);
 ```
 
-No docblock yet.
+Counts the unused note slots of a pak.
+
+Behavior:
+
+- Counts only when the pak status is clean and leaves the count at zero otherwise.
+
+Parameters:
+
+- `ch`: controller port.
+- `count`: receives the number of free slots.
+
+Returns: the pak status, or -2 when the channel is not ready.
 
 ### Note_GetFreePages
 
@@ -178,7 +334,18 @@ No docblock yet.
 int Note_GetFreePages(int slot, int *score);
 ```
 
-No docblock yet.
+Reports the free space of a pak in 256 byte pages.
+
+Behavior:
+
+- Gives zero free pages when the pak status is not clean.
+
+Parameters:
+
+- `slot`: controller port.
+- `score`: receives the free pages.
+
+Returns: the pak status, or -2 when the channel is not ready.
 
 ### Note_RepairIdIfNeeded
 
@@ -186,7 +353,17 @@ No docblock yet.
 s32 Note_RepairIdIfNeeded(s32 channel);
 ```
 
-No docblock yet.
+Repairs the pak id block when the pak reports it as damaged.
+
+Behavior:
+
+- Does nothing for a healthy pak and runs the id repair when the status is the id error.
+
+Parameters:
+
+- `channel`: controller port.
+
+Returns: the resulting pak status, or -2 when the channel is not ready.
 
 ### Note_RepairId
 
@@ -194,7 +371,17 @@ No docblock yet.
 s32 Note_RepairId(s32 channel);
 ```
 
-No docblock yet.
+Repairs the id block of a pak.
+
+Behavior:
+
+- Runs the pak id repair unconditionally.
+
+Parameters:
+
+- `channel`: controller port.
+
+Returns: zero on success, -1 on failure, or -2 when the channel is not ready.
 
 ### Note_GetNoteGameName
 
@@ -202,7 +389,19 @@ No docblock yet.
 s32 Note_GetNoteGameName(s32 index, s32 entry, char **out);
 ```
 
-No docblock yet.
+Returns the game name stored in a note slot.
+
+Behavior:
+
+- Hands out a pointer into the cached note table, so the name stays valid until the table is reloaded.
+
+Parameters:
+
+- `index`: controller port.
+- `entry`: note slot.
+- `out`: receives a pointer to the name.
+
+Returns: zero, or -2 when the channel is not ready.
 
 ### Note_GetNoteExtension
 
@@ -210,7 +409,19 @@ No docblock yet.
 s32 Note_GetNoteExtension(s32 index, s32 entry, char **out);
 ```
 
-No docblock yet.
+Returns the extension stored in a note slot.
+
+Behavior:
+
+- Hands out a pointer into the cached note table, so the extension stays valid until the table is reloaded.
+
+Parameters:
+
+- `index`: controller port.
+- `entry`: note slot.
+- `out`: receives a pointer to the extension.
+
+Returns: zero, or -2 when the channel is not ready.
 
 ### Note_GetNotePageCount
 
@@ -218,7 +429,19 @@ No docblock yet.
 s32 Note_GetNotePageCount(s32 index, s32 entry, s32 *out);
 ```
 
-No docblock yet.
+Returns the size of a note in 256 byte pages.
+
+Behavior:
+
+- Rounds the stored file size up to whole pages.
+
+Parameters:
+
+- `index`: controller port.
+- `entry`: note slot.
+- `out`: receives the page count.
+
+Returns: zero, or -2 when the channel is not ready.
 
 ### Note_FindFreeNoteExtension
 
@@ -226,7 +449,18 @@ No docblock yet.
 s32 Note_FindFreeNoteExtension(s32 ch, u8 *ext);
 ```
 
-No docblock yet.
+Picks an unused extension letter for a new note.
+
+Behavior:
+
+- Marks the letters of the existing notes of this game and writes the first free letter, starting at A.
+
+Parameters:
+
+- `ch`: controller port.
+- `ext`: receives the chosen extension.
+
+Returns: zero on success, -1 when all 16 letters are taken or a read fails, or -2 when the pak is not ready.
 
 ### Note_NeedsIdRepair
 
@@ -234,7 +468,17 @@ No docblock yet.
 s32 Note_NeedsIdRepair(s32 index);
 ```
 
-No docblock yet.
+Tells whether a pak needs its id block repaired.
+
+Behavior:
+
+- Reads the stored status only and answers zero for a channel that is not ready.
+
+Parameters:
+
+- `index`: controller port.
+
+Returns: one when the pak reports the id error, otherwise zero.
 
 ### Note_ProbeAccessoryPresence
 
@@ -242,7 +486,17 @@ No docblock yet.
 s32 Note_ProbeAccessoryPresence(s32 channel);
 ```
 
-No docblock yet.
+Checks whether an accessory is plugged into a controller port.
+
+Behavior:
+
+- Records the result on the port's pak record and answers zero when no controller is connected.
+
+Parameters:
+
+- `channel`: controller port.
+
+Returns: one when the accessory answers, otherwise zero.
 
 ### Note_DecodeNoteText
 
@@ -250,7 +504,17 @@ No docblock yet.
 void Note_DecodeNoteText(const char *encodedText, u8 *noteText, s32 characterCount);
 ```
 
-No docblock yet.
+Decodes pak note characters into text.
+
+Behavior:
+
+- Clears the output first, skips leading padding, and maps each code to its letter or symbol.
+
+Parameters:
+
+- `encodedText`: pak encoded characters.
+- `noteText`: receives the decoded text.
+- `characterCount`: number of characters.
 
 ### Note_EncodeNoteText
 
@@ -258,7 +522,17 @@ No docblock yet.
 void Note_EncodeNoteText(u8 *text, s8 *encodedText, s32 characterCount);
 ```
 
-No docblock yet.
+Encodes text into pak note characters.
+
+Behavior:
+
+- Maps each character to its pak code and leaves a character with no code as the padding code.
+
+Parameters:
+
+- `text`: text to encode.
+- `encodedText`: receives the pak encoded characters.
+- `characterCount`: number of characters.
 
 ### Note_ContainsInvalidNameByte
 
@@ -266,7 +540,18 @@ No docblock yet.
 s32 Note_ContainsInvalidNameByte(u8 *text, s32 count);
 ```
 
-No docblock yet.
+Checks note text for the character that a note name cannot hold.
+
+Behavior:
+
+- Stops at the first tilde.
+
+Parameters:
+
+- `text`: text to scan.
+- `count`: number of characters to scan, plus one.
+
+Returns: one when a tilde is found, otherwise zero.
 
 ### Note_BytesToPakPages
 
@@ -274,7 +559,17 @@ No docblock yet.
 u32 Note_BytesToPakPages(u32 bytes);
 ```
 
-No docblock yet.
+Converts a byte count to pak pages.
+
+Behavior:
+
+- Rounds up, so any partial page counts as a whole page.
+
+Parameters:
+
+- `bytes`: size in bytes.
+
+Returns: the number of 256 byte pages.
 
 ### Note_Crc32
 
@@ -282,7 +577,19 @@ No docblock yet.
 u32 Note_Crc32(const void *data, u32 byteCount, u32 initialCrc);
 ```
 
-No docblock yet.
+Computes a CRC-32 checksum.
+
+Behavior:
+
+- Uses the standard reflected polynomial, so chaining calls over consecutive blocks gives the checksum of the whole.
+
+Parameters:
+
+- `data`: bytes to check.
+- `byteCount`: number of bytes.
+- `initialCrc`: running value to continue from.
+
+Returns: the updated checksum.
 
 ### Note_HasScratchBuffer
 
@@ -290,7 +597,13 @@ No docblock yet.
 s32 Note_HasScratchBuffer(void);
 ```
 
-No docblock yet.
+Tells whether the note table scratch buffer is in use.
+
+Behavior:
+
+- Reads the probe flag only.
+
+Returns: nonzero while the probe is active.
 
 ### Note_AllocateRenderBuffers
 
@@ -298,7 +611,17 @@ No docblock yet.
 int Note_AllocateRenderBuffers(struct RenderBufferResources *record);
 ```
 
-No docblock yet.
+Allocates the frame buffers and display resources of the renderer.
+
+Behavior:
+
+- Frees what the record holds, then claims the frame, depth and audio buffers from the top of memory according to the installed RAM, and marks the record ready.
+
+Parameters:
+
+- `record`: render buffer record to fill.
+
+Returns: one when the record is ready.
 
 ### Note_ClearRenderRecord
 
@@ -306,7 +629,15 @@ No docblock yet.
 void Note_ClearRenderRecord(struct RenderBufferResources *record);
 ```
 
-No docblock yet.
+Clears a render buffer record without freeing anything.
+
+Behavior:
+
+- Marks the record not ready and zeroes every handle it holds.
+
+Parameters:
+
+- `record`: render buffer record.
 
 ### Note_ReleaseRenderBuffers
 
@@ -314,12 +645,20 @@ No docblock yet.
 void Note_ReleaseRenderBuffers(struct RenderBufferResources *record);
 ```
 
-No docblock yet.
+Releases the resources held by a render buffer record.
+
+Behavior:
+
+- Frees every handle the record holds and clears the record.
+
+Parameters:
+
+- `record`: render buffer record.
 
 ---
 
 ## Related
 
-- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [defs](../../Engine/defs.md)
+- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md), [defs](../../Engine/defs.md)
 - Used By: none
 - Related Blobs: none

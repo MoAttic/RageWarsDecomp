@@ -16,14 +16,6 @@ struct MenuRules
 
 No docblock yet.
 
-### struct Object
-
-```c
-struct Object
-```
-
-No docblock yet.
-
 ## Functions
 
 ### Mutex_WaitUntilReleased
@@ -32,7 +24,15 @@ No docblock yet.
 void Mutex_WaitUntilReleased(Object *obj);
 ```
 
-No docblock yet.
+Waits for a mutex-like object to be released.
+
+Behavior:
+
+- Returns at once when the nesting depth is zero. Otherwise it raises the depth with interrupts disabled and blocks on the object's message queue when the depth passes one. It then lowers the depth the same way and posts a message when the depth is not back at zero.
+
+Parameters:
+
+- `obj`: Object holding the nesting depth and its message queue.
 
 ### Mutex_InitializeQueueLock
 
@@ -40,12 +40,20 @@ No docblock yet.
 void Mutex_InitializeQueueLock(MenuRules *menuRules);
 ```
 
-No docblock yet.
+Prepares the lock of a menu rules block.
+
+Behavior:
+
+- Clears the locked flag and creates the block's one-slot message queue.
+
+Parameters:
+
+- `menuRules`: Rules block holding the lock flag and message queue.
 
 ---
 
 ## Related
 
-- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [types](../../../Include/types.md)
+- Uses: [cartridgereadworker](../../../Include/Common/cartridgereadworker.md), [mutex_layouts](../../../Include/Engine/Cache/mutex_layouts.md), [types](../../../Include/types.md)
 - Used By: [audio_context](../../../Include/Common/audio_context.md), [frag_tag_scores](../../../Include/Common/frag_tag_scores.md)
 - Related Blobs: none

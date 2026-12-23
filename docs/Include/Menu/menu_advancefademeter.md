@@ -14,7 +14,11 @@ Source: `Include/Menu/menu_advancefademeter.h`
 struct ObjMenuUpdatePakActionMenu
 ```
 
-No docblock yet.
+Partial view of the pak action menu whose transition cell sits at offset 0x44.
+
+Behavior:
+
+- Lets the fade meter reach the cell that shows the menu transition.
 
 ### struct ChoiceMenuState
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct ChoiceMenuState
 ```
 
-No docblock yet.
+The state of a choice menu with its slider, label flicker, transition cell and timer, and the next screen.
+
+Behavior:
+
+- Tracks a choice menu while its labels flicker and it fades toward the next screen.
 
 ## Functions
 
@@ -33,5 +41,5 @@ None.
 ## Related
 
 - Uses: [numberpadscreen](../Common/numberpadscreen.md), [struct_fade_meter_record](../Common/struct_fade_meter_record.md)
-- Used By: [choice](../../Source/Menu/choice.md), [extraoptions](../../Source/Menu/extraoptions.md), [Source/Menu/player](../../Source/Menu/player.md), [sound](../../Source/Menu/sound.md), [title](../../Source/Menu/title.md), [unlocklist](../../Source/Menu/unlocklist.md)
+- Used By: [Source/Frontend/game](../../Source/Frontend/game.md), [menu_choice](../../Source/Frontend/menu_choice.md), [playercount](../../Source/Frontend/playercount.md), [choice](../../Source/Menu/choice.md), [extraoptions](../../Source/Menu/extraoptions.md), [Source/Menu/player](../../Source/Menu/player.md), [sound](../../Source/Menu/sound.md), [title](../../Source/Menu/title.md), [unlocklist](../../Source/Menu/unlocklist.md)
 - Related Blobs: none

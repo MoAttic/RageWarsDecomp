@@ -16,6 +16,10 @@ struct Shared_Scratch
 
 No docblock yet.
 
+Behavior:
+
+- Scratch buffer used by player movement code that is read either as five damage values or as a target vector.
+
 ## Functions
 
 None.

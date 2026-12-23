@@ -18,7 +18,11 @@ None.
 void Menu_ApplyExtraOptionFlags(void);
 ```
 
-Copies the four extra option button selections into the game flag bits.
+Copies the extra option buttons into the game flags.
+
+Behavior:
+
+- Sets or clears each game flag to match the selection of its button.
 
 ### Menu_RefreshExtraOptionLocks
 
@@ -26,7 +30,11 @@ Copies the four extra option button selections into the game flag bits.
 void Menu_RefreshExtraOptionLocks(void);
 ```
 
-Locks every extra option tier, then unlocks the tiers the player's earned achievement total reaches.
+Refreshes which extra options are locked.
+
+Behavior:
+
+- Counts the profile slots in use and shows or hides the locked options to match.
 
 ### Menu_OpenOptionsKeypad
 
@@ -34,7 +42,11 @@ Locks every extra option tier, then unlocks the tiers the player's earned achiev
 void Menu_OpenOptionsKeypad(void);
 ```
 
-No docblock yet.
+Opens the keypad of the extra options screen.
+
+Behavior:
+
+- Shows the keypad, hides the option panel and starts the scroll in.
 
 ### Menu_AdvanceTextRows
 
@@ -42,7 +54,11 @@ No docblock yet.
 void Menu_AdvanceTextRows(void);
 ```
 
-No docblock yet.
+Moves the entered text up by a row.
+
+Behavior:
+
+- Shifts each text row to the one above it and clears the last row.
 
 ### Menu_OpenRuleToggleScreen
 
@@ -50,7 +66,17 @@ No docblock yet.
 s32 Menu_OpenRuleToggleScreen(void *window);
 ```
 
-No docblock yet.
+Opens the rule toggle screen.
+
+Behavior:
+
+- Allocates the screen state, builds the toggle buttons from the current game flags and starts the transition in.
+
+Parameters:
+
+- `window`: window that hosts the screen.
+
+Returns: zero.
 
 ### Menu_ShowExtraOptionsPanel
 
@@ -58,7 +84,11 @@ No docblock yet.
 void Menu_ShowExtraOptionsPanel(void);
 ```
 
-No docblock yet.
+Shows the panel of extra options.
+
+Behavior:
+
+- Hides the keypad and shows the option panel for the current build.
 
 ### Menu_ScrollOptionsKeypad
 
@@ -66,7 +96,11 @@ No docblock yet.
 void Menu_ScrollOptionsKeypad(void);
 ```
 
-No docblock yet.
+Scrolls the keypad of the extra options screen.
+
+Behavior:
+
+- Steps the scroll one frame and wraps the pad into place at the end.
 
 ### Menu_DestroyExtraOptionsMenu
 
@@ -74,7 +108,13 @@ No docblock yet.
 s32 Menu_DestroyExtraOptionsMenu(void);
 ```
 
-No docblock yet.
+Destroys the extra options screen.
+
+Behavior:
+
+- Frees the screen state so no state remains.
+
+Returns: zero.
 
 ### Menu_UpdateExtraOptionsMenu
 
@@ -82,7 +122,13 @@ No docblock yet.
 s32 Menu_UpdateExtraOptionsMenu(void);
 ```
 
-No docblock yet.
+Updates the extra options screen each frame.
+
+Behavior:
+
+- Runs the transition and scrolls the keypad when the panel is not open.
+
+Returns: zero.
 
 ### Menu_HandleEuxExtraOptionsChoice
 
@@ -90,7 +136,13 @@ No docblock yet.
 s32 Menu_HandleEuxExtraOptionsChoice(void);
 ```
 
-No docblock yet.
+Handles a choice on the extra options screen of the extended European build.
+
+Behavior:
+
+- Opens the option panel first. Once it is open, the focused row confirms or cancels the screen.
+
+Returns: zero.
 
 ### Menu_HandleGermanExtraOptionsChoice
 
@@ -98,7 +150,13 @@ No docblock yet.
 s32 Menu_HandleGermanExtraOptionsChoice(void);
 ```
 
-No docblock yet.
+Handles a choice on the extra options screen of the German build.
+
+Behavior:
+
+- Ignores input until the transition has finished, opens the panel first, and then confirms or cancels from the focused row.
+
+Returns: zero.
 
 ### Menu_HandleExtraOptionsChoice
 
@@ -106,9 +164,13 @@ No docblock yet.
 s32 Menu_HandleExtraOptionsChoice(void);
 ```
 
-Handles a choice on the extra options screen: opens the panel when closed, otherwise confirms the option flags or opens the cheat code keypad.
+Handles a choice on the extra options screen.
 
-Returns: Always 0.
+Behavior:
+
+- Opens the option panel first. Once it is open, the focused row confirms or cancels the screen.
+
+Returns: zero.
 
 ### Menu_ConfirmExtraOptions
 
@@ -116,7 +178,13 @@ Returns: Always 0.
 s32 Menu_ConfirmExtraOptions(void);
 ```
 
-No docblock yet.
+Confirms the extra options.
+
+Behavior:
+
+- Opens the panel when it is not ready and otherwise applies the option flags and starts the fade out.
+
+Returns: zero.
 
 ### Menu_DispatchExtraOptionsEvent
 
@@ -124,7 +192,21 @@ No docblock yet.
 s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-No docblock yet.
+Routes an event to the extra options handlers.
+
+Behavior:
+
+- Looks for a handler that matches the actor and event kind and passes the event to the first match.
+
+Parameters:
+
+- `object`: actor that received the event.
+- `event`: event kind.
+- `eventData`: first event value.
+- `eventValue`: second event value.
+- `eventContext`: third event value.
+
+Returns: the result of the handler that took the event, or zero.
 
 ---
 

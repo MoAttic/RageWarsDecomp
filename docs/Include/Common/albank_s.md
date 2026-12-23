@@ -16,6 +16,10 @@ struct SeqplayerVoiceEvent
 
 No docblock yet.
 
+Behavior:
+
+- Voice event queued by the sequence player. Holds the event type and the object it applies to.
+
 ### struct SequencePlayerEventView
 
 ```c
@@ -23,6 +27,10 @@ struct SequencePlayerEventView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- View of a sequence player for event handling. Exposes the sequence, tick length, state, event queue and loop start, end and count.
 
 ## Functions
 

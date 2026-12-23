@@ -18,7 +18,15 @@ None.
 void Nav_InitPursuitStrafe(CloseAttackActor *actor);
 ```
 
-No docblock yet.
+Resets the brain's behavior state and rolls a random timer and strafe pattern for a pursuit.
+
+Behavior:
+
+- A new pursuit starts with a random timer and strafe pattern, so each chase moves a little differently.
+
+Parameters:
+
+- `actor`: Actor whose brain is reset.
 
 ### Nav_InitRangedCombat
 
@@ -26,7 +34,15 @@ No docblock yet.
 void Nav_InitRangedCombat(CloseAttackActor *actor);
 ```
 
-No docblock yet.
+Resets the brain's behavior state and rolls a timer, pattern and distance for ranged combat.
+
+Behavior:
+
+- Ranged combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
+
+Parameters:
+
+- `actor`: Actor whose brain is reset.
 
 ### Nav_InitCloseCombat
 
@@ -34,7 +50,15 @@ No docblock yet.
 void Nav_InitCloseCombat(CloseAttackActor *actor);
 ```
 
-No docblock yet.
+Rolls a timer, pattern and distance and resets the behavior state for close combat.
+
+Behavior:
+
+- Close combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
+
+Parameters:
+
+- `actor`: Actor whose brain is reset.
 
 ### Nav_InitVisiblePursuit
 
@@ -42,7 +66,15 @@ No docblock yet.
 void Nav_InitVisiblePursuit(CloseAttackActor *actor);
 ```
 
-No docblock yet.
+Resets the brain's behavior state and rolls a random timer and pattern for a visible pursuit.
+
+Behavior:
+
+- A new pursuit of a visible target starts with a random timer and pattern.
+
+Parameters:
+
+- `actor`: Actor whose brain is reset.
 
 ---
 

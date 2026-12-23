@@ -18,7 +18,15 @@ None.
 static inline u32 Clip_AxisOutside(f32 *value, f32 *limit, s32 shift);
 ```
 
-No docblock yet.
+Computes the two clip bits of one axis: bit shift when value is above limit and bit shift plus 1 when value is below minus limit.
+
+Parameters:
+
+- `value`: Coordinate to test.
+- `limit`: Positive clip limit.
+- `shift`: Bit position of the first clip bit.
+
+Returns: The clip bits, shifted into place.
 
 ### Clip_BeyondPositive
 
@@ -26,7 +34,14 @@ No docblock yet.
 static inline u32 Clip_BeyondPositive(f32 *value, f32 *limit);
 ```
 
-No docblock yet.
+Tests whether a non-negative value is beyond the limit.
+
+Parameters:
+
+- `value`: Coordinate to test.
+- `limit`: Positive clip limit.
+
+Returns: 1 when the value is non-negative and beyond the limit, else 0.
 
 ### Clip_BeyondNegative
 
@@ -34,7 +49,14 @@ No docblock yet.
 static inline u32 Clip_BeyondNegative(f32 *value, f32 *limit);
 ```
 
-No docblock yet.
+Tests whether a negative value is beyond minus the limit.
+
+Parameters:
+
+- `value`: Coordinate to test.
+- `limit`: Positive clip limit.
+
+Returns: 1 when the value is negative and beyond minus the limit, else 0.
 
 ### CPolyCollision_TraceBoxFaces
 
@@ -112,6 +134,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [types](../../../Include/types.md), [plane](plane.md)
+- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [types](../../../Include/types.md), [plane](plane.md), [Source/Engine/session](../session.md)
 - Used By: [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [particle](../particle.md)
 - Related Blobs: none

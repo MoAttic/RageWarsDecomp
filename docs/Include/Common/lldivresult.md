@@ -16,6 +16,10 @@ struct LldivResult
 
 No docblock yet.
 
+Behavior:
+
+- Holds the 64-bit quotient and remainder produced by a signed long long division.
+
 ## Functions
 
 None.

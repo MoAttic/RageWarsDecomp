@@ -16,6 +16,10 @@ struct LevelNode
 
 No docblock yet.
 
+Behavior:
+
+- Level section header holding its size, a record count and the array of placed actor records.
+
 ## Functions
 
 None.

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](light_volume_lookup.md) | [Up](../../Home.md) | [Next](Audio/audio.md)
+[Prev](lighting_layouts.md) | [Up](../../Home.md) | [Next](Audio/audio.md)
 
 # scene_emac_text
 

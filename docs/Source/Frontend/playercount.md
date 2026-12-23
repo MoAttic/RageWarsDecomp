@@ -18,7 +18,17 @@ None.
 s32 Frontend_CreatePlayerCountScreenDe(s32 root);
 ```
 
-No docblock yet.
+Builds the German player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+
+Behavior:
+
+- Builds the German player count screen with a count readout that starts at 1.
+
+Parameters:
+
+- `root`: root widget of the screen.
+
+Returns: always zero.
 
 ### Frontend_CreatePlayerCountScreenEu
 
@@ -26,7 +36,17 @@ No docblock yet.
 s32 Frontend_CreatePlayerCountScreenEu(void *window);
 ```
 
-No docblock yet.
+Builds the European player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+
+Behavior:
+
+- Builds the European player count screen with a count readout that starts at 1.
+
+Parameters:
+
+- `window`: root widget of the screen.
+
+Returns: always zero.
 
 ### Frontend_CreatePlayerCountScreenEux
 
@@ -34,7 +54,17 @@ No docblock yet.
 s32 Frontend_CreatePlayerCountScreenEux(void *window);
 ```
 
-No docblock yet.
+Builds the EU-X player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+
+Behavior:
+
+- Builds the EU-X player count screen with a count readout that starts at 1.
+
+Parameters:
+
+- `window`: root widget of the screen.
+
+Returns: always zero.
 
 ### Frontend_CreatePlayerCountScreen
 
@@ -42,7 +72,17 @@ No docblock yet.
 s32 Frontend_CreatePlayerCountScreen(s32 screenData);
 ```
 
-No docblock yet.
+Builds the player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+
+Behavior:
+
+- Builds the player count screen with a count readout that starts at 1.
+
+Parameters:
+
+- `screenData`: root widget of the screen.
+
+Returns: always zero.
 
 ### Frontend_DestroyPlayerCountScreen
 
@@ -50,7 +90,13 @@ No docblock yet.
 s32 Frontend_DestroyPlayerCountScreen(void);
 ```
 
-No docblock yet.
+Frees the player count screen state and clears the pointer to it.
+
+Behavior:
+
+- Closes the player count screen and releases its memory.
+
+Returns: always zero.
 
 ### Frontend_UpdatePlayerCountScreen
 
@@ -58,7 +104,13 @@ No docblock yet.
 s32 Frontend_UpdatePlayerCountScreen(void);
 ```
 
-No docblock yet.
+Runs the player count screen each frame: scrolls its list while shown and, when the exit transition ends, switches to the stored screen or returns to the previous one.
+
+Behavior:
+
+- Steps the player count screen once per frame. When the exit transition ends the game goes to the stored screen or back to the previous one.
+
+Returns: always zero.
 
 ### Frontend_ConfirmPlayerCount
 
@@ -66,7 +118,13 @@ No docblock yet.
 int Frontend_ConfirmPlayerCount(void);
 ```
 
-No docblock yet.
+Confirms the chosen player count: targets screen 7, starts the exit transition and enables the requested player slots, creating missing profiles.
+
+Behavior:
+
+- Accepts the shown player count. It enables that many player slots, creating profiles for any that lack one, and starts leaving the screen.
+
+Returns: always zero.
 
 ### Frontend_CancelPlayerCount
 
@@ -74,7 +132,13 @@ No docblock yet.
 s32 Frontend_CancelPlayerCount(void);
 ```
 
-No docblock yet.
+Marks the event handled, flags the screen as cancelled and starts its exit transition.
+
+Behavior:
+
+- Cancels the player count choice, consumes the event and starts leaving the screen.
+
+Returns: always zero.
 
 ### Frontend_IncreasePlayerCount
 
@@ -82,7 +146,20 @@ No docblock yet.
 s32 Frontend_IncreasePlayerCount(void *menuObject, void *unusedEvent, void *unusedContext, s32 press);
 ```
 
-No docblock yet.
+On a press, raises the player count while the next controller is connected and below the connected total, then updates the readout and plays a sound.
+
+Behavior:
+
+- Raises the shown player count by one when a controller is connected for the next player. The readout updates and a sound plays.
+
+Parameters:
+
+- `menuObject`: unused menu object.
+- `unusedEvent`: unused event identifier.
+- `unusedContext`: unused event data.
+- `press`: press state, only 1 acts.
+
+Returns: always zero.
 
 ### Frontend_DecreasePlayerCount
 
@@ -90,7 +167,20 @@ No docblock yet.
 s32 Frontend_DecreasePlayerCount(void *first, void *second, void *third, s32 fourth);
 ```
 
-No docblock yet.
+On a press, lowers the player count by one while it is at least 2, then updates the readout and plays a sound.
+
+Behavior:
+
+- Lowers the shown player count by one, never below two. The readout updates and a sound plays.
+
+Parameters:
+
+- `first`: unused.
+- `second`: unused.
+- `third`: unused.
+- `fourth`: press state, only 1 acts.
+
+Returns: always zero.
 
 ### Frontend_DispatchPlayerCountEvent
 
@@ -98,12 +188,26 @@ No docblock yet.
 s32 Frontend_DispatchPlayerCountEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-No docblock yet.
+Calls the player count handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+
+Behavior:
+
+- Routes a player count event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+
+Parameters:
+
+- `widget`: widget the event targets.
+- `eventId`: event identifier to match.
+- `eventData0`: first event argument passed to the handler.
+- `eventData1`: second event argument passed to the handler.
+- `eventData2`: third event argument passed to the handler.
+
+Returns: the handler's result, or zero when none matches.
 
 ---
 
 ## Related
 
-- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [frontend_dispatchplayercountevent](../../Include/Frontend/frontend_dispatchplayercountevent.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [pakqueuestate](../../Include/Common/pakqueuestate.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [frontend_dispatchplayercountevent](../../Include/Frontend/frontend_dispatchplayercountevent.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

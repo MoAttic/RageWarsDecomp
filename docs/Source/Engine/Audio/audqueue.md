@@ -15,15 +15,24 @@ None.
 ### Audio_InsertChannelLink
 
 ```c
-void Audio_InsertChannelLink(void **listHead, ListNodeNextView *channelLink);
+void Audio_InsertChannelLink(void **listHead, ListLink *channelLink);
 ```
 
-No docblock yet.
+Links an audio channel at the front of a doubly linked list.
+
+Behavior:
+
+- The channel's first word points to the old head, its second word points back to the list head slot, the old head's back pointer points to the channel, and the head slot now holds the channel.
+
+Parameters:
+
+- `listHead`: Slot holding the first node of the list.
+- `channelLink`: Channel node to insert.
 
 ---
 
 ## Related
 
-- Uses: [lists](../lists.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

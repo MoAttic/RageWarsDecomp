@@ -18,7 +18,11 @@ None.
 void Ovlgame_InitializeDynamicLightPool(struct CGameDynamicLight_t *lightPool);
 ```
 
-No docblock yet.
+Initializes the active and free lists and puts the eight dynamic lights on the free list with default state.
+
+Parameters:
+
+- `lightPool`: Dynamic light pool whose lists and light records are initialized.
 
 ---
 

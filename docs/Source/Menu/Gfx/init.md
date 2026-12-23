@@ -18,7 +18,11 @@ None.
 void Gfx_InitializeFrontendServices(void);
 ```
 
-No docblock yet.
+Starts the stream and math services that the frontend draws with.
+
+Behavior:
+
+- Leaves both services ready for use. Pair it with the shutdown call.
 
 ### Gfx_ShutdownFrontendServices
 
@@ -26,12 +30,16 @@ No docblock yet.
 void Gfx_ShutdownFrontendServices(void);
 ```
 
-No docblock yet.
+Stops the math and stream services that the frontend draws with.
+
+Behavior:
+
+- Shuts the math service down first and the streams after it.
 
 ---
 
 ## Related
 
-- Uses: none
+- Uses: [texture](../../../Include/Common/texture.md)
 - Used By: none
 - Related Blobs: none

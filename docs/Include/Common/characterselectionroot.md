@@ -16,6 +16,10 @@ struct CharacterScreenCell
 
 No docblock yet.
 
+Behavior:
+
+- Holds the id of one cell on the character selection screen, padded to a word.
+
 ### struct CharacterSelectionRoot
 
 ```c
@@ -23,6 +27,10 @@ struct CharacterSelectionRoot
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the root state of the character selection menu, with its screen pointer, the active panel, the current choice and the phase.
 
 ### struct PanelRecord
 
@@ -32,6 +40,10 @@ struct PanelRecord
 
 No docblock yet.
 
+Behavior:
+
+- Views one 0x4C8-byte menu panel record, exposing its mode and its target flag.
+
 ### struct CharacterVariantSelectionEntry
 
 ```c
@@ -39,6 +51,10 @@ struct CharacterVariantSelectionEntry
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Views one 0x4C8-byte character variant selection entry, exposing its target and active fields.
 
 ### struct CharacterData_t
 
@@ -48,6 +64,10 @@ struct CharacterData_t
 
 No docblock yet.
 
+Behavior:
+
+- Holds the preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
+
 ### struct RosterSlot
 
 ```c
@@ -56,6 +76,10 @@ struct RosterSlot
 
 No docblock yet.
 
+Behavior:
+
+- Views one match roster slot, exposing whether it is active, its player, kind and variant, and whether a bot fills it.
+
 ### struct StateMenuCancelCharacterConfirmation
 
 ```c
@@ -63,6 +87,10 @@ struct StateMenuCancelCharacterConfirmation
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Views the menu state used while the cancel character confirmation prompt is open, exposing its confirmation state word.
 
 ## Functions
 

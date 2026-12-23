@@ -16,6 +16,10 @@ struct ActorPakEnterPlayerOptions
 
 No docblock yet.
 
+Behavior:
+
+- Views an actor entering the player options screen and exposes the two option masks at offsets 0x80 and 0xA8.
+
 ### struct LocalizedInputState
 
 ```c
@@ -23,6 +27,10 @@ struct LocalizedInputState
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Views the input state block and exposes the language byte at offset 0x1809.
 
 ## Functions
 

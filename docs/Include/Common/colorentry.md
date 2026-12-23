@@ -16,6 +16,10 @@ struct ColorEntry
 
 No docblock yet.
 
+Behavior:
+
+- Holds a float value paired with a red, green and blue byte color.
+
 ### struct AnimationPoseFrame
 
 ```c
@@ -23,6 +27,10 @@ struct AnimationPoseFrame
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds one 0x38-byte pose record of animation clip section 1, whose position selects the nearest frame and whose remaining pose data feeds the animation routines.
 
 ## Functions
 

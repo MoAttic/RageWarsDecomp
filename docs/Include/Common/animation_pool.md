@@ -16,6 +16,10 @@ struct EffectDesc
 
 No docblock yet.
 
+Behavior:
+
+- Description of a scene effect to spawn. Holds the effect id, position, owner, count, direction, color, scale and variant.
+
 ### struct RecordAnimPoolSpawnAnimationObject
 
 ```c
@@ -23,6 +27,10 @@ struct RecordAnimPoolSpawnAnimationObject
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Animation object view read when spawning from the animation pool. Exposes a count and an angle at offset 0x1C.
 
 ### struct Six
 
@@ -32,6 +40,10 @@ struct Six
 
 No docblock yet.
 
+Behavior:
+
+- Record of six consecutive 32 bit integers.
+
 ### struct ResourceEntry
 
 ```c
@@ -40,6 +52,10 @@ struct ResourceEntry
 
 No docblock yet.
 
+Behavior:
+
+- Resource table entry holding a span value and an element count as 16 bit fields.
+
 ### struct AnimationBlendEntry
 
 ```c
@@ -47,6 +63,10 @@ struct AnimationBlendEntry
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Eight byte easing parameters returned for a motion animation segment. Holds the frame count and the start and end values.
 
 ## Functions
 

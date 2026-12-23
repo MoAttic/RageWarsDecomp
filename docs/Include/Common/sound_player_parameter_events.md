@@ -16,6 +16,10 @@ struct SoundPlayerWordParameterEvent
 
 No docblock yet.
 
+Behavior:
+
+- Sound player event that sets a parameter to a float value at a given event time.
+
 ### struct ALSndpEvent
 
 ```c
@@ -24,6 +28,10 @@ struct ALSndpEvent
 
 No docblock yet.
 
+Behavior:
+
+- Sound player event union read either as a full audio library event message or as a type and state pointer pair.
+
 ### struct SoundPlayerByteParameterEvent
 
 ```c
@@ -31,6 +39,10 @@ struct SoundPlayerByteParameterEvent
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Sound player event that sets a parameter to a signed byte value at a given event time.
 
 ## Functions
 

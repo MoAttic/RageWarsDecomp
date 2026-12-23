@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../../weapon_fire_state_table_row.md) | [Up](../../../../Home.md) | [Next](../Movingai/movingai.md)
+[Prev](../movingai_layouts.md) | [Up](../../../../Home.md) | [Next](../Movingai/movingai.md)
 
 # actionhit
 
@@ -14,7 +14,11 @@ Source: `Include/Ai/Devices/Actionhit/actionhit.h`
 struct BreakableDamageScaleView
 ```
 
-No docblock yet.
+Damage scale of a breakable object.
+
+Behavior:
+
+- A breakable counts each hit by the scale stored here.
 
 ## Functions
 

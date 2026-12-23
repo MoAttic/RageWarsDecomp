@@ -18,7 +18,13 @@ None.
 static inline char *gameOptionsLabel(s32 index);
 ```
 
-No docblock yet.
+Returns the label text of an options row: the clear, colour and resolution choice labels by index.
+
+Parameters:
+
+- `index`: Options row index, 0 to 5.
+
+Returns: The label text, or null for an index without a label.
 
 ---
 

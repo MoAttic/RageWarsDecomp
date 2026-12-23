@@ -16,6 +16,10 @@ struct OsThreadQueueNode
 
 No docblock yet.
 
+Behavior:
+
+- Views an operating system thread record as a queue node, with its run queue word, priority, queue pointer, next link and state.
+
 ### struct Ctx
 
 ```c
@@ -23,6 +27,10 @@ struct Ctx
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Pairs the message queue currently in use with the message word being passed through it.
 
 ## Functions
 

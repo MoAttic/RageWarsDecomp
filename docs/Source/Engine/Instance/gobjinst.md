@@ -14,7 +14,11 @@ Source: `Include/Engine/Instance/gobjinst.h`, `Source/Engine/Instance/gobjinst.c
 struct BoneTwistAxis
 ```
 
-No docblock yet.
+Twist axis of a bone.
+
+Behavior:
+
+- Holds the twist axis vector at offset 0x18.
 
 ### struct SpawnedEffectMotionView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SpawnedEffectMotionView
 ```
 
-No docblock yet.
+Motion bounds of a spawned effect actor.
+
+Behavior:
+
+- Holds the collision radius and height of the effect at offset 0x150.
 
 ### struct MenuPanelRoot
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct MenuPanelRoot
 ```
 
-No docblock yet.
+Root record of a menu panel.
+
+Behavior:
+
+- Holds the panel resource and its size, the selected entry and its resource, and the window.
 
 ### struct AttachmentEventTableView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct AttachmentEventTableView
 ```
 
-No docblock yet.
+Table of attachment events.
+
+Behavior:
+
+- Holds the number of entries and the first byte of the entry data.
 
 ### struct ActorAnimationEventTable
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct ActorAnimationEventTable
 ```
 
-No docblock yet.
+Animation event table of an actor.
+
+Behavior:
+
+- Holds the byte size of one record and the number of records, followed by the variable-stride model and event records.
 
 ### struct Table
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct Table
 ```
 
-No docblock yet.
+Table of packed vertex deltas.
+
+Behavior:
+
+- Holds the delta count and the packed delta words that follow.
 
 ### struct HorizontalMovementSurfaceView
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct HorizontalMovementSurfaceView
 ```
 
-No docblock yet.
+Surface record that pushes an actor sideways.
+
+Behavior:
+
+- Holds the surface flags, the push strength and the push direction as three signed bytes.
 
 ### struct ActorHorizontalMovementView
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct ActorHorizontalMovementView
 ```
 
-No docblock yet.
+Actor fields that horizontal movement reads and writes.
+
+Behavior:
+
+- Holds the actor kind, vertical speed, current position, flag word and yaw.
 
 ### struct ActorInstanceHeader
 
@@ -78,7 +110,11 @@ No docblock yet.
 struct ActorInstanceHeader
 ```
 
-No docblock yet.
+Header of an actor instance.
+
+Behavior:
+
+- Holds two leading words, the actor position and the remaining words of the header.
 
 ### struct LitModelResourceHeader
 
@@ -86,7 +122,11 @@ No docblock yet.
 struct LitModelResourceHeader
 ```
 
-No docblock yet.
+Head of a lit-model resource.
+
+Behavior:
+
+- Layout 1 stores the model object and its vertex color block elsewhere in the resource, at offsets measured from the head. Any other layout stores the model object inline, starting at the second offset word.
 
 ### struct Shared_PoseJointRef
 
@@ -120,58 +160,10 @@ struct Shared_PoseFlags
 
 No docblock yet.
 
-### struct Shared_FrameProfile
-
-```c
-struct Shared_FrameProfile
-```
-
-No docblock yet.
-
-### struct SceneModelRef
-
-```c
-struct SceneModelRef
-```
-
-No docblock yet.
-
 ### struct DrawContext
 
 ```c
 struct DrawContext
-```
-
-No docblock yet.
-
-### struct SceneObject
-
-```c
-struct SceneObject
-```
-
-No docblock yet.
-
-### struct InteractionDescriptor
-
-```c
-struct InteractionDescriptor
-```
-
-No docblock yet.
-
-### struct InteractionLink
-
-```c
-struct InteractionLink
-```
-
-No docblock yet.
-
-### struct InteractionActor
-
-```c
-struct InteractionActor
 ```
 
 No docblock yet.
@@ -184,7 +176,13 @@ No docblock yet.
 static inline char *LitModel_Object(struct LitModelResourceHeader *header);
 ```
 
-No docblock yet.
+Returns the model object of a layout 1 lit model resource.
+
+Parameters:
+
+- `header`: Lit model resource header.
+
+Returns: Pointer to the model object.
 
 ### LitModel_VertexColors
 
@@ -192,7 +190,13 @@ No docblock yet.
 static inline char *LitModel_VertexColors(struct LitModelResourceHeader *header);
 ```
 
-No docblock yet.
+Returns the vertex colour block of a layout 1 lit model resource.
+
+Parameters:
+
+- `header`: Lit model resource header.
+
+Returns: Pointer to the vertex colour block.
 
 ### currentEnabled
 
@@ -929,7 +933,13 @@ No docblock yet.
 s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor);
 ```
 
-No docblock yet.
+Tells whether an actor can take part in an interaction, by the kind of its descriptor: some kinds always can, others test the descriptor flags, the actor flags or the flags of the attached link, and local play can refuse kind 11.
+
+Parameters:
+
+- `actor`: Actor whose interaction descriptor is read.
+
+Returns: Nonzero when the interaction is allowed, else 0.
 
 ### Gobjinst_GetActorHeight
 
@@ -967,6 +977,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [actorresourceheader](../../../Include/Common/actorresourceheader.md), [animation_pool](../../../Include/Common/animation_pool.md), [game_player_and_menu_state](../../../Include/Common/game_player_and_menu_state.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [level_actor](../../../Include/Common/level_actor.md), [object_instance_transform_and_render_views](../../../Include/Common/object_instance_transform_and_render_views.md), [output](../../../Include/Common/output.md), [probe](../../../Include/Common/probe.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [vector](../../../Include/Common/vector.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md), [player_controller_reset_views](../../../Include/Render/player_controller_reset_views.md), [contact_effect](../../../Include/System/contact_effect.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md), [compressed_motion](../Anim/compressed_motion.md), [defs](../defs.md), [events](../events.md), [ghot](../ghot.md), [gregion](../gregion.md), [lists](../lists.md), [Source/Engine/session](../session.md)
-- Used By: [frontend_address_symbols](../../../Include/Frontend/frontend_address_symbols.md), [frontend_symbols](../../../Include/frontend_symbols.md), [events](../events.md)
+- Uses: [collision_sweep_views](../../../Include/Camera/collision_sweep_views.md), [actorresourceheader](../../../Include/Common/actorresourceheader.md), [animation_pool](../../../Include/Common/animation_pool.md), [game_player_and_menu_state](../../../Include/Common/game_player_and_menu_state.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [level_actor](../../../Include/Common/level_actor.md), [object_instance_transform_and_render_views](../../../Include/Common/object_instance_transform_and_render_views.md), [output](../../../Include/Common/output.md), [probe](../../../Include/Common/probe.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [vector](../../../Include/Common/vector.md), [gobjinst_layouts](../../../Include/Engine/Instance/gobjinst_layouts.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md), [player_controller_reset_views](../../../Include/Render/player_controller_reset_views.md), [contact_effect](../../../Include/System/contact_effect.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md), [compressed_motion](../Anim/compressed_motion.md), [Source/Engine/Cache/cache](../Cache/cache.md), [defs](../defs.md), [events](../events.md), [ghot](../ghot.md), [gregion](../gregion.md), [Source/Engine/session](../session.md)
+- Used By: [frontend_address_symbols](../../../Include/Frontend/frontend_address_symbols.md), [frontend_symbols](../../../Include/frontend_symbols.md), [events](../events.md), [particle](../particle.md)
 - Related Blobs: none

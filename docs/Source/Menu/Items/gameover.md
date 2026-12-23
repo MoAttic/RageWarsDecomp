@@ -18,7 +18,15 @@ None.
 void Items_ResetGameOverTimer(MenuBuildState *menuContext);
 ```
 
-No docblock yet.
+Restarts the game over countdown.
+
+Behavior:
+
+- Sets the game over timer to 120 and clears the pending flag bit on the second menu entry.
+
+Parameters:
+
+- `menuContext`: menu state whose second entry is updated.
 
 ---
 

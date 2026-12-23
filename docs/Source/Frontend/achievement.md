@@ -18,7 +18,16 @@ None.
 void Frontend_AwardMatchAchievements(s32 player, s32 *awarded);
 ```
 
-No docblock yet.
+Awards the end-of-match achievements a player has newly earned and records the first two of them.
+
+Behavior:
+
+- Grants the player each match achievement they newly qualify for, and reports the first two through the awarded array.
+
+Parameters:
+
+- `player`: index of the player whose profile is checked.
+- `awarded`: two-entry output array that receives the achievement indices unlocked this match, -1 for an empty entry.
 
 ---
 

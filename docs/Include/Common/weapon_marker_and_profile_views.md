@@ -16,6 +16,10 @@ struct WeaponMarkerControllerView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a weapon marker controller with its callback owner and two remaining time counters.
+
 ### struct PlayerProfileOwnerReference
 
 ```c
@@ -23,6 +27,10 @@ struct PlayerProfileOwnerReference
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Owner reference stored as a raw address word or read as a character pointer.
 
 ### struct PlayerProfileWeaponView
 
@@ -32,6 +40,10 @@ struct PlayerProfileWeaponView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a player profile exposing the camera owner reference at 0x5D8 and the selected action at 0x62E.
+
 ### struct WeaponMarkerActorContext
 
 ```c
@@ -39,6 +51,10 @@ struct WeaponMarkerActorContext
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of an actor context exposing a state flag byte and the owner pointer at offset 0x1D8.
 
 ### struct WeaponMarkerCallbackView
 
@@ -48,6 +64,10 @@ struct WeaponMarkerCallbackView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a weapon marker exposing its two argument callback pointer at offset 0x5C.
+
 ### struct ObjectWeaponsNextAvailableWeapon
 
 ```c
@@ -55,6 +75,10 @@ struct ObjectWeaponsNextAvailableWeapon
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a player weapon inventory with 43 weapon values at offset 0x603 and the selected weapon index.
 
 ### struct WeaponHandOffsetView
 
@@ -64,6 +88,10 @@ struct WeaponHandOffsetView
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a weapon exposing its hand offset vector at offset 0x38.
+
 ### struct WeaponMarkerActorView
 
 ```c
@@ -71,6 +99,10 @@ struct WeaponMarkerActorView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of a player actor exposing selected action, pose, weapon, recenter suppression, cooldown and reaction flags.
 
 ### struct WeaponAnimationState
 
@@ -80,6 +112,10 @@ struct WeaponAnimationState
 
 No docblock yet.
 
+Behavior:
+
+- Partial view of a weapon animation exposing its playback speed at offset 0x168.
+
 ### struct PlayerProfileAttachmentView
 
 ```c
@@ -87,6 +123,10 @@ struct PlayerProfileAttachmentView
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of an attachment exposing its scale vector at offset 0x50 and its owner pointer at 0x1D8.
 
 ### struct MarkerNode
 
@@ -96,6 +136,10 @@ struct MarkerNode
 
 No docblock yet.
 
+Behavior:
+
+- Marker node with an active flag, an extra word and matrix sets used to draw weapon markers.
+
 ### struct MarkerActor
 
 ```c
@@ -103,6 +147,10 @@ struct MarkerActor
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Partial view of an actor exposing its marker node pointer at offset 0x1D8.
 
 ## Functions
 

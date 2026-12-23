@@ -14,7 +14,11 @@ Source: `Include/Menu/smp_records.h`
 struct SmpControlItemView
 ```
 
-No docblock yet.
+Partial view of a control item of an Smp list with its next link, kind and alpha.
+
+Behavior:
+
+- Lets Smp code walk a chain of control items and read how each is drawn.
 
 ### struct SmpControlItemListView
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct SmpControlItemListView
 ```
 
-No docblock yet.
+Partial view of an Smp control list with its first item at offset 8 and its state at 0x54.
+
+Behavior:
+
+- Gives Smp code the head of the control items and the state of the list.
 
 ### struct Key
 
@@ -30,7 +38,11 @@ No docblock yet.
 struct Key
 ```
 
-No docblock yet.
+A 20 byte key label text.
+
+Behavior:
+
+- Holds the text of a button key that the button owner shows as selected.
 
 ### struct SmpButtonOwnerView
 
@@ -38,7 +50,11 @@ No docblock yet.
 struct SmpButtonOwnerView
 ```
 
-No docblock yet.
+Partial view of a button owner whose selected key pointer sits at offset 0x38.
+
+Behavior:
+
+- Tells a button which key its owner has selected.
 
 ### struct SmpOverlaySlotsView
 
@@ -46,7 +62,11 @@ No docblock yet.
 struct SmpOverlaySlotsView
 ```
 
-No docblock yet.
+Partial view of an overlay whose widget node slots start at offset 0x4C.
+
+Behavior:
+
+- Gives Smp overlay code the widget node held in each slot.
 
 ### struct Access_s32_5C
 
@@ -54,7 +74,11 @@ No docblock yet.
 struct Access_s32_5C
 ```
 
-No docblock yet.
+Partial view of a record whose word at offset 0x5C is read.
+
+Behavior:
+
+- Lets Smp code read that one word of the record.
 
 ### struct StateBlock
 
@@ -62,7 +86,11 @@ No docblock yet.
 struct StateBlock
 ```
 
-No docblock yet.
+Partial view of a state block whose flicker pending flag sits at offset 0x84.
+
+Behavior:
+
+- Tells the flicker widget whether a flicker still has to start.
 
 ### struct ResourceSmpFlickerCreateFlickerWidget
 
@@ -70,7 +98,11 @@ No docblock yet.
 struct ResourceSmpFlickerCreateFlickerWidget
 ```
 
-No docblock yet.
+Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
+
+Behavior:
+
+- Gives flicker creation the value and frame that it copies into the new widget.
 
 ## Functions
 

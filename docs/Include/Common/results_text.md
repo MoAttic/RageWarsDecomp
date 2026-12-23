@@ -18,7 +18,9 @@ None.
 static inline struct Shared_Game *currentGame(void);
 ```
 
-No docblock yet.
+Returns the game settings record.
+
+Returns: Pointer to the global game settings.
 
 ---
 

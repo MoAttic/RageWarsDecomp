@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [fx](../../Source/fx.md)
+- Used By: [runtime_declarations](../Common/runtime_declarations.md), [fx](../../Source/fx.md)
 - Related Blobs: none

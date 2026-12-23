@@ -16,6 +16,10 @@ struct MenuOptionLabel
 
 No docblock yet.
 
+Behavior:
+
+- Menu option label that stores a flags word and a pointer to the text shown for the option.
+
 ## Functions
 
 None.

@@ -16,6 +16,10 @@ struct ArgbColor
 
 No docblock yet.
 
+Behavior:
+
+- Big endian AARRGGBB color argument used by the rectangle renderer. Holds alpha at byte 0, then red, green and blue, with no padding.
+
 ## Functions
 
 None.

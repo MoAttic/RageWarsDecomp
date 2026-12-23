@@ -16,6 +16,10 @@ struct Frame
 
 No docblock yet.
 
+Behavior:
+
+- Represents one 0x140-byte frame of the three-frame display ring, with its RSP tasks, completion message, color image and display lists.
+
 ### struct Display
 
 ```c
@@ -23,6 +27,10 @@ struct Display
 ```
 
 No docblock yet.
+
+Behavior:
+
+- Holds the ring of three display frames at the start of the game session, plus a pointer to the current frame.
 
 ## Functions
 
