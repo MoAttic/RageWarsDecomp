@@ -10,12 +10,22 @@ struct ListLink;
 struct RegionDesc;
 struct ResourcePageMapping;
 struct VirtualRegionOwnerState;
+/**
+ * State of the owner of a virtual region.
+ *
+ * @behavior Holds the owner handle and the queue its page requests are sent to.
+ */
 struct VirtualRegionOwnerState {
     s32 reservedWord;
     u32 handle;
     s32 queue;
 };
 
+/**
+ * Description of a virtual region.
+ *
+ * @behavior Holds the region size, the region record and the page mapping table.
+ */
 struct RegionDesc {
     s32 pad0;
     s32 size;
@@ -23,12 +33,22 @@ struct RegionDesc {
     void *mapping;
 };
 
+/**
+ * Thread that waits for a resource page.
+ *
+ * @behavior Holds the thread state, the TLB slot, and the message and address of the page fault it waits on.
+ */
 typedef struct ResourcePageThread {
     u8 reserved0[0x12]; s16 state;
     u8 reserved14[3]; u8 slot;
     u8 reserved18[0x108]; u32 message, address;
 } ResourcePageThread;
 
+/**
+ * Job that loads one resource page.
+ *
+ * @behavior Holds the source address, the byte size, the page number, the page mapping, the waiting thread and the TLB slot of the page.
+ */
 typedef struct ResourcePageJob {
     u32 reserved0; u8 *source; u32 size;
     u16 page; u8 reservedE[2];

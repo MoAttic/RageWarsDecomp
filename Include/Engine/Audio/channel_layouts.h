@@ -2,6 +2,11 @@
 #define ENGINE_AUDIO_CHANNEL_LAYOUTS_H
 #include "types.h"
 
+/**
+ * Sound bank state of the sound engine.
+ *
+ * @behavior Holds the sound bank, the 88-byte voice pool, the 16 slot numbers, the allocated count and the current slot.
+ */
 typedef struct SoundBankState {
     ALBank *bank;
     char pad4[4];
@@ -11,6 +16,11 @@ typedef struct SoundBankState {
     char pad82[4];
     s16 current;
 } SoundBankState;
+/**
+ * Sound engine record.
+ *
+ * @behavior Holds the sound bank state, the effect and serial counters, the priority table, and the listener and gain fields the voices read.
+ */
 typedef struct SoundEngine {
     char pad0[0x7C];
     SoundBankState state;
@@ -25,6 +35,11 @@ typedef struct SoundEngine {
     char pad2BB0[0x2BBC - 0x2BB0];
     f32 f2BBC;
 } SoundEngine;
+/**
+ * Playback parameters of a sound voice.
+ *
+ * @behavior Holds the effect, the reach and its copy, the pitch offset, the pan, the gain, the priority, the note and its variant, and the mode byte.
+ */
 typedef struct SoundVoiceParameters {
     s32 effect;
     char pad4[4];
@@ -43,6 +58,11 @@ typedef struct SoundVoiceParameters {
     s32 zero50;
     u8 mode;
 } SoundVoiceParameters;
+/**
+ * One sound voice.
+ *
+ * @behavior Holds the user data, the slot and serial number of the voice, its playback parameters, the note length and the voice state words.
+ */
 typedef struct SoundVoice {
     char pad0[4];
     s32 userData;
@@ -62,6 +82,11 @@ typedef struct SoundVoice {
     s32 flagC4;
     char padC8[4];
 } SoundVoice;
+/**
+ * Envelope block of a voice.
+ *
+ * @behavior Holds the key, the start and end values and the duration of the envelope.
+ */
 typedef struct {
     u16 key;
     u16 start;
@@ -72,6 +97,11 @@ typedef struct {
 typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
 typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
 typedef struct VoicePanContextView VoicePanContextView;
+/**
+ * Pan envelope state of a voice.
+ *
+ * @behavior Holds the current pan, the position, the sweeping flag, the pan envelope with its value and step, the track id, the pan context and the fixed pan.
+ */
 struct VoicePanEnvelopeState {
     char pad0[0x28];
     s16 pan;
@@ -92,10 +122,20 @@ struct VoicePanEnvelopeState {
     char padB0[0xC0 - 0xB0 - sizeof(void*)];
     s32 fixedPan;
 };
+/**
+ * Descriptor of a sound that names its pan envelope.
+ *
+ * @behavior Holds the index of the pan envelope at offset 0xC.
+ */
 struct SoundPanEnvelopeDescriptor {
     char pad0[0xC];
     s16 panEnvelopeIndex;
 };
+/**
+ * Sound engine fields the pan code reads.
+ *
+ * @behavior Holds the random pan byte and the address of the listener camera.
+ */
 struct VoicePanContextView {
     char pad0[0x2B94];
     s8 randomPan;

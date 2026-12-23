@@ -79,8 +79,11 @@ struct ParticleKindEntrySets;
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 
-/* Attachment view of the existing collision state: ROM pointer at0,
- * draw-frame selector at0x14; the scene vector begins at0x08. */
+/**
+ * Collision state of the actor a particle is attached to.
+ *
+ * @behavior Holds the current actor, the scene vector that starts at offset 8, the draw frame selector at offset 0x14, the mode byte, and the point, material, space and typed hit results with their positions, the surface hit kind, the direction and the hit point.
+ */
 typedef struct ParticleAttachmentState {
     struct LevelActor *current;
     s32 reserved4;
@@ -106,7 +109,11 @@ typedef struct ParticleAttachmentState {
     CVector3 point;
 } ParticleAttachmentState;
 
-/* Effect arguments use the same two-word ABI with signed halfword controls. */
+/**
+ * Effect action arguments.
+ *
+ * @behavior Holds the pair either as two words or as two signed halfword controls followed by a word. Effect arguments use the same two-word ABI.
+ */
 typedef union ParticleActionPair {
     struct IntPair words;
     struct { s16 upper, lower; s32 last; } control;
@@ -243,11 +250,27 @@ extern void Particle_DispatchSpatialContactEvents(struct Shared_Particle *partic
 extern void Particle_DispatchParticleContactEvents(struct Shared_Particle *particle);
 void Particle_SpawnInterpolatedTrail(struct Shared_Particle *actor);
 
-/* ParticleEmitter actor (type 1054) and the effect world that lists the emitters, with the per-surface action table of the emitter model. */
+/**
+ * Per-surface action table of an emitter model.
+ *
+ * @behavior Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
+ */
 typedef struct EmitterActionTable {
     struct IntPair params[14]; u16 animation[14], effect[14], sound[14];
 } EmitterActionTable;
+
+/**
+ * Model of a particle emitter.
+ *
+ * @behavior Holds the pointer to the emitter's per-surface action table.
+ */
 typedef struct EmitterModel { u8 pad[0x18]; EmitterActionTable *actions; } EmitterModel;
+
+/**
+ * Particle emitter actor of type 1054.
+ *
+ * @behavior Holds the emitter type, position, flags, model, owner, reference counters, effect, animation, link state and the next emitter of the list.
+ */
 typedef struct ParticleEmitter {
     u8 pad[4]; u16 type; u8 pad6[2]; CVector3 position;
     u8 pad14[0x48]; u32 flags; u8 pad60[0xB8]; struct EmitterModel *model;
@@ -255,9 +278,18 @@ typedef struct ParticleEmitter {
     u8 pad13C[0x94]; s8 animation; u8 pad1D1[8]; u8 linked;
     u8 pad1DA[0xA]; void *list; u8 pad1E8[4]; struct ParticleEmitter *next;
 } ParticleEmitter;
+/**
+ * Effect world that lists the particle emitters.
+ *
+ * @behavior Holds the free and active emitter lists and the pointer to the emitter actors.
+ */
 typedef struct EmitterWorld { u8 pad[0xFC00]; u8 freeList[20], activeList[20], padFC28[0x14]; ParticleEmitter *actors; } EmitterWorld;
 
-/* The shared scratch record of the last particle contact: where the contact happened, a second point (the far end of a trail) and the surface normal. */
+/**
+ * Shared scratch record of the last particle contact.
+ *
+ * @behavior Holds where the contact happened, a second point that is the far end of a trail, and the surface normal.
+ */
 typedef struct ParticleContactState {
     CVector3 position;
     char pad0C[0xD0 - 0xC];

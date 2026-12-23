@@ -5,6 +5,11 @@
 struct IntrusiveList;
 struct Clip;
 
+/**
+ * One playing rumble effect.
+ *
+ * @behavior Holds the list links, the clip that names it, the effect position, radius and strength, the handles of its amplitude and lifetime curves, and the slot that points back at the node.
+ */
 struct RumbleEffectNode {
     struct RumbleEffectNode *previous;
     struct RumbleEffectNode *next;
@@ -20,7 +25,11 @@ struct RumbleEffectNode {
 };
 typedef struct RumbleEffectNode RumbleEffectNode;
 
-/* Shared free/active node pool initialized by Rumble_InitPoolNodes_Controller. */
+/**
+ * Pool of rumble effect nodes.
+ *
+ * @behavior Holds the free list, the active list and the base level that Rumble_InitPoolNodes initialises.
+ */
 struct RumbleNodePoolView {
     IntrusiveList free;
     IntrusiveList active;
@@ -38,6 +47,11 @@ struct RumbleSpatialPoolView;
 
 typedef struct RumbleSpatialPoolView RumbleSpatialPoolView;
 
+/**
+ * Pool of spatial rumble effects.
+ *
+ * @behavior Holds the list of active effects and the base level that every position starts from.
+ */
 struct RumbleSpatialPoolView {
     char pad0[0x14];
     IntrusiveList activeEffects;
@@ -53,6 +67,11 @@ extern float g_spatialEffectFalloffUnitGain;
 
 struct RumbleSpatialEffectNode;
 
+/**
+ * One spatial rumble effect.
+ *
+ * @behavior Holds the link to the next node, the clip, the position, radius and strength, the amplitude and lifetime curve states, and the owner slot.
+ */
 struct RumbleSpatialEffectNode {
     char pad0[4];
     struct RumbleSpatialEffectNode *next;

@@ -12,6 +12,11 @@ struct LightVolumeRecord;
 struct Vertices38;
 struct FixedPointMatrix;
 struct SceneLightVolume;
+/**
+ * Light volume of a scene.
+ *
+ * @behavior Holds the falloff and base value, the light direction and axis, the world to volume and volume to world matrices, the world bounds, the flags, the shape, the animation mode and the animation seed.
+ */
 struct SceneLightVolume {
     f32 falloff;
     f32 value;
@@ -28,7 +33,11 @@ struct SceneLightVolume {
     u8 reservedWord; /* 0xBD: Lighting_DecodeBoxTransform */
 };
 typedef struct SceneLightVolume SceneLightVolume;
-/* A world sector's light volumes: section 2 of its model pack. */
+/**
+ * Light volumes of a world sector.
+ *
+ * @behavior Holds the byte stride of one volume, the number of volumes and the first volume. It is section 2 of the sector's model pack.
+ */
 typedef struct LightVolumeList {
     s32 stride;
     s32 count;
@@ -40,7 +49,11 @@ extern void Lighting_AccumulateDirectionalLighting(struct Vertices38 *data, stru
 #if defined(VERSION_DE)
 extern unsigned int g_actionInitBreakableMotionRecordTable_de[339];
 #endif
-/* A light volume as the level resource stores it (76 bytes, fixed-point fields). */
+/**
+ * Light volume as the level resource stores it.
+ *
+ * @behavior Holds the translation, rotation, scale, falloff, value and direction as fixed-point words, with the shape, flags and animation mode bytes. The record is 76 bytes long.
+ */
 typedef struct LightVolumeRecord {
     s32 translation[3];
     s32 rotation[3];
@@ -70,7 +83,11 @@ extern char g_damageDispatchTriggerPairs_us[];
 extern char g_movingMotionDispatchTriggerPairs_de[];
 extern char g_movingMotionDispatchTriggerPairs_eu[];
 extern char g_movingMotionDispatchTriggerPairs_us[];
-/* One end-state word closing an actor dispatch table (US rev1, Data/Overlays/Actor/constants.cpp). */
+/**
+ * End-state word that closes an actor dispatch table.
+ *
+ * @behavior Holds the end state word of the table, as used in the US rev 1 build.
+ */
 typedef struct ActorEndFragment {
     s32 endState;
 } ActorEndFragment;

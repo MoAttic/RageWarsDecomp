@@ -17,6 +17,11 @@ extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle
 
 struct CacheResourceNode;
 struct CachedResource;
+/**
+ * Request manager of the resource cache.
+ *
+ * @behavior Holds the request message queue with its 64 messages, the pending and active request lists, the lock and the interrupt mask.
+ */
 struct Manager {
     OSMesgQueue requests;
     OSMesg requestMessages[64];
@@ -28,17 +33,31 @@ struct Manager {
     char reservedBytes[0x24];
     s32 mask;
 };
+/**
+ * Allocation node of the resource cache.
+ *
+ * @behavior Holds the payload word and three reserved words.
+ */
 struct CacheAllocationNodeView {
     int payload;
     int reservedWord;
     int reservedWord1;
     int reservedWord2;
 };
+/**
+ * Pair of cache resource nodes.
+ *
+ * @behavior Holds the first and the second node of a paired resource request.
+ */
 struct ResourceNodePair {
     struct CacheResourceNode *first;
     struct CacheResourceNode *second;
 };
-/* Resource manager slot and its wait queue (g_resourceSlotLockState / g_resourceHeapLockQueue). */
+/**
+ * Resource manager slot and its wait queue.
+ *
+ * @behavior Holds the slot number and the queue that tasks wait on while the slot is locked.
+ */
 typedef struct ResourceLockState {
     s32 slot;
     u8 reserved4[0xB98 - 4];
@@ -46,6 +65,11 @@ typedef struct ResourceLockState {
 } ResourceLockState;
 extern struct CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, struct CachedResource *first, struct CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);
 
+/**
+ * Link of a resource request in the resource manager.
+ *
+ * @behavior Holds the owner and the links to the next and previous request link.
+ */
 struct ResLink {
     s32 reservedWord0;
     s32 reservedWord4;
@@ -60,6 +84,11 @@ struct ResLink {
     s32 prevLink;
 };
 
+/**
+ * Resource manager of the cache.
+ *
+ * @behavior Holds the memory entries and their slots, the request links, the entry and recent lists, the enable flags and selection, the completion worker thread with its stack, and the free link and active request lists.
+ */
 struct ResMgr {
     struct CMemEntry *nodes;
     struct CMemEntry **slots;
