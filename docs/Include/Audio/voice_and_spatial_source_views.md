@@ -8,78 +8,6 @@ Source: `Include/Audio/voice_and_spatial_source_views.h`
 
 ## Data
 
-### struct SoundSlotHandleView
-
-```c
-struct SoundSlotHandleView
-```
-
-Sound slot field that holds a sound id.
-
-Behavior:
-
-- Sound code reads the sound id of a slot through this layout.
-
-### struct VoiceMatchingKeyView
-
-```c
-struct VoiceMatchingKeyView
-```
-
-Voice field that holds its matching key.
-
-Behavior:
-
-- Voice lookup reads the key of a voice through this layout.
-
-### struct VoiceRecordHolder
-
-```c
-struct VoiceRecordHolder
-```
-
-Holder of a voice record.
-
-Behavior:
-
-- Voice code finds the voice record after the holder's header word.
-
-### struct VoiceKeyTable
-
-```c
-struct VoiceKeyTable
-```
-
-Table of voice key slots.
-
-Behavior:
-
-- Voice lookup walks 17 key slots under one header.
-
-### struct IntegerStateB4
-
-```c
-struct IntegerStateB4
-```
-
-Integer state of a playing sound.
-
-Behavior:
-
-- Sound code reads the slot index, handle, frame, tracked flag, done flag and context through this layout.
-
-### struct VoiceKeyPairTable
-
-```c
-struct VoiceKeyPairTable
-```
-
-Table of keyed voice slots.
-
-Behavior:
-
-- Voice lookup walks 16 keyed slots under one owner.
-
 ### struct SoundEnvelope
 
 ```c
@@ -103,30 +31,6 @@ Channel fields the voice playback update reads.
 Behavior:
 
 - The update reads the slot, handle, frame, finished flag, priority, time, position and distance mode of the voice through this layout.
-
-### struct VoiceStopKeyTable
-
-```c
-struct VoiceStopKeyTable
-```
-
-Table of voice stop key slots.
-
-Behavior:
-
-- Voice stopping walks 17 stop key slots under one header.
-
-### struct VoiceSecondaryKeyTable
-
-```c
-struct VoiceSecondaryKeyTable
-```
-
-Table of secondary voice key slots.
-
-Behavior:
-
-- Voice lookup walks 17 secondary key slots under one header.
 
 ### struct Emitter
 
@@ -184,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [audio_voice_slots](../Common/audio_voice_slots.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
+- Uses: [audio_context](../Common/audio_context.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
 - Used By: none
 - Related Blobs: none

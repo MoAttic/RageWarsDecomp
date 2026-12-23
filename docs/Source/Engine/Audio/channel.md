@@ -112,7 +112,7 @@ Returns: The pan value.
 ### Channel_InitializeVoicePitchMotion
 
 ```c
-void Channel_InitializeVoicePitchMotion(ChannelPitchMotionView *view, SoundDescriptor *controller, s32 flags);
+void Channel_InitializeVoicePitchMotion(ViewChannelUpdateVoicePitch *view, SoundDescriptor *controller, s32 flags);
 ```
 
 Sets up the pitch envelope of a new voice.
@@ -183,7 +183,16 @@ Parameters:
 static inline void apply_pan(VoiceChannelUpdateVoicePan *voice, u8 pan);
 ```
 
-No docblock yet.
+Applies a pan to the owner sound of a voice.
+
+Behavior:
+
+- Selects the voice sound on the owner player and sets its pan.
+
+Parameters:
+
+- `voice`: Voice that holds the owner and the sound index.
+- `pan`: Pan to apply.
 
 ### Channel_UpdateVoicePan
 
@@ -252,10 +261,21 @@ Parameters:
 ### selectChannel_channel_startnotevoice
 
 ```c
-static inline char *selectChannel_channel_startnotevoice(AudioVoiceContextView *context, s32 slot);
+static inline char *selectChannel_channel_startnotevoice(GameAudioContext *context, s32 slot);
 ```
 
-No docblock yet.
+Selects the sound of a voice slot on the context player.
+
+Behavior:
+
+- Binds the slot's sound handle to the player and returns the player.
+
+Parameters:
+
+- `context`: Audio context.
+- `slot`: Slot index.
+
+Returns: The sound player of the context.
 
 ### Channel_UpdateVoicePlayback
 
@@ -276,7 +296,7 @@ Parameters:
 ### Channel_SelectVoiceSlot
 
 ```c
-s16 Channel_SelectVoiceSlot(RecordD90 *record, s32 variant, s32 count, s16 priority, s32 soundFlags);
+s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 priority, s32 soundFlags);
 ```
 
 Picks a voice slot for a new sound.
@@ -319,7 +339,7 @@ Returns: The started voice, or null.
 ### Audio_StopVoicesExceptKey
 
 ```c
-void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value);
+void Audio_StopVoicesExceptKey(VoicePool *record, s32 value);
 ```
 
 Stops every voice whose key differs from a value.
@@ -371,7 +391,7 @@ Parameters:
 ### Audio_GetVoiceSoundState
 
 ```c
-s32 Audio_GetVoiceSoundState(AudioVoiceSoundSlotView *voicePool, s16 slotIndex);
+s32 Audio_GetVoiceSoundState(VoicePool *voicePool, s16 slotIndex);
 ```
 
 Returns the player state of a voice slot.
@@ -390,7 +410,7 @@ Returns: The sound player state.
 ### Audio_PlayVoiceSound
 
 ```c
-void Audio_PlayVoiceSound(AudioVoiceSoundSlotView *base, s16 index);
+void Audio_PlayVoiceSound(VoicePool *base, s16 index);
 ```
 
 Starts the sound of a voice slot.
@@ -407,7 +427,7 @@ Parameters:
 ### Audio_ReleaseMatchingExclusiveVoice
 
 ```c
-s32 Audio_ReleaseMatchingExclusiveVoice(RecordD90 *record, s16 value, s16 id);
+s32 Audio_ReleaseMatchingExclusiveVoice(VoicePool *record, s16 value, s16 id);
 ```
 
 Releases the voice that holds an exclusive key.
@@ -427,7 +447,7 @@ Returns: The released slot index, or -1.
 ### Audio_HasVoiceWithKey
 
 ```c
-s32 Audio_HasVoiceWithKey(VoiceKeyTable *record, s32 value);
+s32 Audio_HasVoiceWithKey(VoicePool *record, s32 value);
 ```
 
 Tests whether a voice has a key.
@@ -548,7 +568,7 @@ Parameters:
 ### Audio_FindVoiceByKeyPair
 
 ```c
-int Audio_FindVoiceByKeyPair(VoiceKeyPairTable *obj, int keyA, int keyB);
+int Audio_FindVoiceByKeyPair(VoicePool *obj, int keyA, int keyB);
 ```
 
 Finds the voice with two keys.
@@ -568,7 +588,7 @@ Returns: The slot index, or -1.
 ### Audio_StopVoicesByKey
 
 ```c
-void Audio_StopVoicesByKey(VoiceStopKeyTable *record, s32 value);
+void Audio_StopVoicesByKey(VoicePool *record, s32 value);
 ```
 
 Stops every voice whose key matches.
@@ -585,7 +605,7 @@ Parameters:
 ### Audio_StopVoicesBySecondaryValue
 
 ```c
-void Audio_StopVoicesBySecondaryValue(VoiceSecondaryKeyTable *record, s32 value);
+void Audio_StopVoicesBySecondaryValue(VoicePool *record, s32 value);
 ```
 
 Stops every voice whose secondary key matches.
@@ -602,7 +622,7 @@ Parameters:
 ### Audio_StopVoicesByFlags
 
 ```c
-void Audio_StopVoicesByFlags(AudioVoiceFlagsPoolView *record, s32 value);
+void Audio_StopVoicesByFlags(VoicePool *record, s32 value);
 ```
 
 Stops every voice whose mask matches.
@@ -638,7 +658,7 @@ Returns: The attenuation from 0 to 1.
 ### Audio_HasVoiceOrReservedSlotWithKey
 
 ```c
-s32 Audio_HasVoiceOrReservedSlotWithKey(VoiceKeyTable *record, s32 value);
+s32 Audio_HasVoiceOrReservedSlotWithKey(VoicePool *record, s32 value);
 ```
 
 Tests whether a voice or the reserved slot has a key.
@@ -766,7 +786,7 @@ Parameters:
 ### Audio_SetVoicePan
 
 ```c
-void Audio_SetVoicePan(AudioVoiceControlSlotView *voiceRecord, s32 panValue);
+void Audio_SetVoicePan(Voice *voiceRecord, s32 panValue);
 ```
 
 Sets the pan of a voice.
@@ -783,7 +803,7 @@ Parameters:
 ### Audio_QueryVoicePlaybackState
 
 ```c
-void Audio_QueryVoicePlaybackState(AudioVoiceControlSlotView *voiceRecord);
+void Audio_QueryVoicePlaybackState(Voice *voiceRecord);
 ```
 
 Reads the playback state of a voice.
@@ -799,7 +819,7 @@ Parameters:
 ### Audio_StartSelectedVoice
 
 ```c
-void Audio_StartSelectedVoice(AudioVoiceControlSlotView *voiceRecord);
+void Audio_StartSelectedVoice(Voice *voiceRecord);
 ```
 
 Starts the voice's player.
@@ -815,7 +835,7 @@ Parameters:
 ### Audio_StopVoiceForDifferentKey
 
 ```c
-void Audio_StopVoiceForDifferentKey(AudioVoiceControlSlotView *voiceRecord);
+void Audio_StopVoiceForDifferentKey(Voice *voiceRecord);
 ```
 
 Stops a voice that was started with a different key.
@@ -831,7 +851,7 @@ Parameters:
 ### Audio_DeallocateVoiceSlot
 
 ```c
-void Audio_DeallocateVoiceSlot(AudioVoiceControlSlotView *voiceRecord);
+void Audio_DeallocateVoiceSlot(Voice *voiceRecord);
 ```
 
 Frees the sound of a voice slot.
@@ -864,15 +884,26 @@ Parameters:
 ### slot_id
 
 ```c
-static inline short slot_id(Slots *slots, int index);
+static inline short slot_id(SoundBankState *bank, int index);
 ```
 
-No docblock yet.
+Reads the sound handle of a slot.
+
+Behavior:
+
+- Returns the handle stored for the slot index in the sound bank state.
+
+Parameters:
+
+- `bank`: Sound bank state of the context.
+- `index`: Slot index.
+
+Returns: The sound handle.
 
 ### Audio_DeallocatePoolVoice
 
 ```c
-int Audio_DeallocatePoolVoice(AudioVoiceFlagsPoolView *pool, short index);
+int Audio_DeallocatePoolVoice(VoicePool *pool, short index);
 ```
 
 Frees the sound of a pool voice.

@@ -13,6 +13,15 @@ typedef struct GameAudioContext GameAudioContext;
  */
 typedef struct AudioMetadataRecord { u8 bytes[12]; } AudioMetadataRecord;
 /**
+ * @behavior Voice waiting in the context queue. Holds previous and next links and the priority, and the queue head is a sentinel node inside the context.
+ */
+typedef struct VoiceQueueNode {
+    struct VoiceQueueNode *prev;
+    struct VoiceQueueNode *next;
+    u8 reserved8[0x38];
+    s16 priority;
+} VoiceQueueNode;
+/**
  * @behavior Global audio context of the game. Holds the sound bank, player and voice pool, selected sound state, sequence and instrument data, metadata sections and mix settings.
  */
 struct GameAudioContext {
@@ -39,8 +48,7 @@ struct GameAudioContext {
     s32 soundTable;
     char pad1D70[0x1DA8 - 0x1D70];
     ALHeap frames[1]; /* +0x1DA8; probe 20261019T012542972565Z */
-    struct GameAudioContext *menu[1]; /* voice pool owner */
-    Voice voices[17]; /* 0x1DBC */
+    VoicePool pool; /* 0x1DB8: the voices start at 0x1DBC */
     void *soundData; /* +0x2B48 */
     s32 *instrumentIndex;
     void *sequenceIndex;

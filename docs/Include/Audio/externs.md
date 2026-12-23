@@ -15,7 +15,7 @@ None.
 ### release
 
 ```c
-static __inline__ void release(struct SlotCC *slot);
+static __inline__ void release(struct Voice *slot);
 ```
 
 Releases a sound slot: marks it active and clears its flag, then when its key differs from the owner's key stops the owner's sound for that slot's sample and marks the slot state -1.
@@ -28,6 +28,6 @@ Parameters:
 
 ## Related
 
-- Uses: [audio_voice_slots](../Common/audio_voice_slots.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md), [RAXPlayer](../../Source/Engine/Audio/RAXPlayer.md)
+- Uses: [audio_context](../Common/audio_context.md), [runtime_declarations](../Common/runtime_declarations.md), [types](../types.md), [RAXPlayer](../../Source/Engine/Audio/RAXPlayer.md)
 - Used By: [channel](../../Source/Engine/Audio/channel.md)
 - Related Blobs: none

@@ -2769,9 +2769,6 @@ struct OptionsOpenScreen;
 typedef struct OptionsOpenScreen OptionsOpenScreen;
 
 
-struct AudioOwnerView;
-typedef struct AudioOwnerView AudioOwnerView;
-
 struct SceneTriggerQueueOwner;
 typedef struct SceneTriggerQueueOwner SceneTriggerQueueOwner;
 
@@ -2843,9 +2840,6 @@ struct SoundPlayerSlotPool;
 typedef struct SoundPlayerSlotPool SoundPlayerSlotPool;
 
 
-
-struct RecordD90;
-typedef struct RecordD90 RecordD90;
 
 struct ResourceRequest;
 typedef struct ResourceRequest ResourceRequest;
@@ -2937,9 +2931,6 @@ struct PolytrakScalarSampleMetadata;
 typedef struct PolytrakScalarSampleMetadata PolytrakScalarSampleMetadata;
 
 
-struct SlotCC;
-typedef struct SlotCC SlotCC;
-
 struct SlotDialog;
 typedef struct SlotDialog SlotDialog;
 
@@ -3013,9 +3004,6 @@ typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageRel
 
 struct Variable;
 typedef struct Variable Variable;
-
-struct ChannelPitchMotionView;
-typedef struct ChannelPitchMotionView ChannelPitchMotionView;
 
 struct ViewChannelUpdateVoicePitch;
 typedef struct ViewChannelUpdateVoicePitch ViewChannelUpdateVoicePitch;
@@ -3696,6 +3684,9 @@ struct VoicePitchMotion {
     f32 heading;
     char pad18[0x24 - 0x18];
     f32 factor;
+    char pad28[0x48 - 0x28];
+    f32 rate1;
+    f32 rate2;
 };
 struct CacheEvictionNode;
 /**
@@ -3750,17 +3741,6 @@ struct OptionsOpenScreen {
     s32 full;
 };
 struct Label;
-struct AudioOwnerView;
-/**
- * @behavior Partial audio owner view that exposes the sound block, twenty sample ids and the listener pointer.
- */
-struct AudioOwnerView {
-    char pad0[0x84];
-    char sound[88];
-    s16 samples[20];
-    char pad2[0x2B98 - 0xDC - 40];
-    void *listener;
-};
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
 struct SceneTriggerQueueOwner;
 struct PakNotesMenuItem;
@@ -3914,38 +3894,6 @@ struct SoundPlayerSlotPool {
     char pad0[0x40];
     struct SoundPlayerSlot *slots;
     s32 count;
-};
-struct AudioSoundPlayerOwnerView;
-struct SlotCC;
-/**
- * @behavior Voice slot of the audio player that holds its index, state, serial, key, priority, id, mode and active state.
- */
-struct SlotCC {
-    s32 index;
-    s32 state;
-    s32 used;
-    s32 serial;
-    s32 key;
-    char pad1[0x24];
-    s16 priority; /* 0x38: a voice of priority 100 is never taken over */
-    s16 id;
-    char pad1b[0x14];
-    s32 flag;
-    char pad2[0x50];
-    s32 mode;
-    s32 value;
-    s32 active;
-    struct AudioSoundPlayerOwnerView *owner;
-    char pad3[0x18];
-};
-struct AudioSelectedHandleView;
-struct RecordD90;
-/**
- * @behavior Audio voice table that holds a header pointer and seventeen voice slots.
- */
-struct RecordD90 {
-    struct AudioSelectedHandleView *header;
-    SlotCC slots[17];
 };
 struct ResourceRequest;
 struct ResultsHeadingName;
@@ -4330,10 +4278,8 @@ struct TextBoundsText {
     struct TextBoundsDescriptor *descriptor; /* 0x24 */
 };
 struct ItemDef;
-struct ChannelPitchMotionView;
 struct VoicePitchChannelContext;
 struct ViewChannelUpdateVoicePitch;
-struct AudioOwnerView;
 struct VoiceChannelUpdateVoicePan;
 
 

@@ -20,6 +20,18 @@ Behavior:
 
 - Holds one playing sound voice with its sound handle and keys, stereo levels, attenuation, priority, position, envelope and release flags.
 
+### struct VoicePool
+
+```c
+struct VoicePool
+```
+
+No docblock yet.
+
+Behavior:
+
+- Pool of seventeen voices that starts with the audio context which owns them.
+
 ### struct CartridgeReadWorker
 
 ```c

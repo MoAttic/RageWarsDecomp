@@ -1,4 +1,5 @@
 #include "Audio/channel_initializevoicemix.h"
+#include "Engine/Audio/channel_layouts.h"
 #include "Channel/channel_startnotevoice.h"
 #include "Common/soundinfo.h"
 #include "System/engine_data_source.h"
@@ -72,7 +73,7 @@ s16 Channel_ComputeListenerRelativePan(CVector3 *position, GameplayCamera *liste
  * @param controller Sound descriptor.
  * @param flags Voice flags.
  */
-void Channel_InitializeVoicePitchMotion(ChannelPitchMotionView *view, SoundDescriptor *controller, s32 flags) {
+void Channel_InitializeVoicePitchMotion(ViewChannelUpdateVoicePitch *view, SoundDescriptor *controller, s32 flags) {
     s16 x;
     s16 y;
     f32 fx;
@@ -84,14 +85,14 @@ void Channel_InitializeVoicePitchMotion(ChannelPitchMotionView *view, SoundDescr
     s16 next;
     f32 base;
     f32 result;
-    struct Motion *motion;
-    struct Angles *angles;
+    VoicePitchMotion *motion;
+    VoicePitchAngles *angles;
 
     motion = &view->motion;
     angles = &view->angles;
     motion->rate1 = motion->rate2 = 0.0f;
     if (controller->preset != -1) {
-        *(struct Bytes12 *)angles = *(struct Bytes12 *)Audio_GetMetadataSectionFourEntry(view->presets, controller->preset);
+        *(struct Bytes12 *)angles = *(struct Bytes12 *)Audio_GetMetadataSectionFourEntry((GameAudioContext *)view->context, controller->preset);
     } else {
         angles->heading = Menu_GetFloatHighWord(controller->yaw);
     }
@@ -181,7 +182,7 @@ void Channel_InitializeVoiceMix(Voice *voice, SoundDescriptor *control, s32 voic
     s32 scaledPan;
     SoundEnvelope *preset;
 
-    mix = (AudioVolumeMix *)voice->reserved10;
+    mix = (AudioVolumeMix *)&voice->key;
     gainRange = voice->context->selectedEntry;
     voice->volumeScale = g_voiceDefaultVolumeScale;
     if (voice->soundId < 256) {
@@ -435,11 +436,18 @@ void Channel_UpdateVoiceVolume(AudioVolumeVoice *voice) {
 
 /* Updates a voice pan from its sweep, position or centered fallback and applies it to the owner sound. */
 
+/**
+ * Applies a pan to the owner sound of a voice.
+ *
+ * @behavior Selects the voice sound on the owner player and sets its pan.
+ * @param voice Voice that holds the owner and the sound index.
+ * @param pan Pan to apply.
+ */
 static inline void apply_pan(VoiceChannelUpdateVoicePan *voice, u8 pan) {
-    AudioOwnerView *owner = voice->owner;
-    char *sound = owner->sound;
+    GameAudioContext *owner = voice->owner;
+    char *sound = (char *)owner->list;
 
-    alSndpSetSound(sound, owner->samples[voice->index]);
+    alSndpSetSound(sound, owner->handles[voice->index]);
     alSndpSetPan(sound, pan);
 }
 
@@ -484,7 +492,7 @@ void Channel_UpdateVoicePan(VoiceChannelUpdateVoicePan *voice) {
         goto apply;
     }
     if ((voice->flags & 0x400) && voice->fixed == 0) {
-        params->pan = Channel_ComputeListenerRelativePan(voice->position, voice->owner->listener);
+        params->pan = Channel_ComputeListenerRelativePan(voice->position, voice->owner->listenerCamera);
         apply:
         apply_pan(voice, params->pan);
         return;
@@ -504,7 +512,7 @@ void Channel_UpdateVoicePan(VoiceChannelUpdateVoicePan *voice) {
  * @param emitter Emitter to update.
  */
 void Channel_UpdateDistancePitchFactor(Emitter *emitter) {
-    char *listener;
+    GameplayCamera *listener;
     f32 dx;
     f32 dy;
     f32 dz;
@@ -518,10 +526,10 @@ void Channel_UpdateDistancePitchFactor(Emitter *emitter) {
     if (emitter->reset != 0) {
         emitter->level = g_distancePitchInitialFactor;
     }
-    listener = ((AudioOwnerView *)emitter->scene)->listener;
-    dx = emitter->x - ((GameplayCamera *)listener)->position.x;
-    dy = emitter->y - ((GameplayCamera *)listener)->position.y;
-    dz = emitter->z - ((GameplayCamera *)listener)->position.z;
+    listener = ((GameAudioContext *)emitter->scene)->listenerCamera;
+    dx = emitter->x - listener->position.x;
+    dy = emitter->y - listener->position.y;
+    dz = emitter->z - listener->position.z;
     distance = dx * dx + dy * dy + dz * dz;
     emitter->distance = distance;
     if (emitter->lastDistance < distance) {
@@ -647,9 +655,17 @@ void Channel_UpdateVoicePitch(ViewChannelUpdateVoicePitch *view) {
 
 ALSndPlayer;
 
-static inline char *selectChannel_channel_startnotevoice(AudioVoiceContextView *context, s32 slot) {
-    alSndpSetSound(((AudioOwnerView *)context)->sound, context->slots.ids[slot]);
-    return ((AudioOwnerView *)context)->sound;
+/**
+ * Selects the sound of a voice slot on the context player.
+ *
+ * @behavior Binds the slot's sound handle to the player and returns the player.
+ * @param context Audio context.
+ * @param slot Slot index.
+ * @return The sound player of the context.
+ */
+static inline char *selectChannel_channel_startnotevoice(GameAudioContext *context, s32 slot) {
+    alSndpSetSound(context->list, ((SoundBankState *)&context->font)->slots[slot]);
+    return (char *)context->list;
 }
 
 /**
@@ -662,11 +678,11 @@ static inline char *selectChannel_channel_startnotevoice(AudioVoiceContextView *
  */
 void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
     char *channel;
-    AudioVoiceContextView *context;
-    Slots *slots;
+    GameAudioContext *context;
+    SoundBankState *ids;
     s32 playing;
 
-    view->context->result = Gsky_FindNearestCamera(&g_frontendScreenStatus, &view->position);
+    view->context->listenerCamera = Gsky_FindNearestCamera(&g_frontendScreenStatus, &view->position);
     playing = alSndpGetState(selectChannel_channel_startnotevoice(view->context, view->slot));
     if (view->time <= g_voicePlaybackTimeThreshold || ((view->flags & 4) && view->finished == 0)) {
         view->done = 1;
@@ -680,8 +696,8 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
             view->tracked = 0;
             context = view->context;
             if (view->frame != context->frame) {
-                channel = ((AudioOwnerView *)context)->sound;
-                alSndpSetSound(channel, context->slots.ids[view->slot]);
+                channel = (char *)context->list;
+                alSndpSetSound(channel, ((SoundBankState *)&context->font)->slots[view->slot]);
                 if (alSndpGetState(channel) != 0) {
                     alSndpStop(channel);
                 }
@@ -695,14 +711,14 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
         return;
     }
     if ((view->flags & 0x18) == 0x10) {
-        alSndpPlay(((AudioOwnerView *)view->context)->sound);
+        alSndpPlay(view->context->list);
         return;
     }
     if (playing == 0) {
         context = view->context;
-        slots = &context->slots;
-        alSndpDeallocate(((AudioOwnerView *)context)->sound, slots->ids[view->slot]);
-        slots->ids[view->slot] = -1;
+        ids = (SoundBankState *)&context->font;
+        alSndpDeallocate(context->list, ids->slots[view->slot]);
+        ids->slots[view->slot] = -1;
         view->reserved38 = 0;
         view->reservedC = -1;
         view->reserved8 = -1;
@@ -735,23 +751,23 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
  * @param soundFlags Flags of the new sound.
  * @return The slot index, or -1.
  */
-s16 Channel_SelectVoiceSlot(RecordD90 *record, s32 variant, s32 count, s16 priority, s32 soundFlags) {
-    AudioVoiceContextView *context;
-    Slots *slots;
-    SlotCC *voice;
+s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 priority, s32 soundFlags) {
+    GameAudioContext *context;
+    SoundBankState *ids;
+    Voice *voice;
     VoiceQueueNode *waiting;
     s32 voicePriority;
     s32 best;
     s32 selected;
     s32 i;
 
-    context = (AudioVoiceContextView *)record->header;
-    slots = &context->slots;
+    context = record->context;
+    ids = (SoundBankState *)&context->font;
     best = priority;
     selected = -1;
-    voice = record->slots;
+    voice = record->voices;
     for (i = 0; i < 16; i++) {
-        if (slots->ids[i] == -1) {
+        if (ids->slots[i] == -1) {
             return i;
         }
         voicePriority = voice->priority;
@@ -764,21 +780,20 @@ s16 Channel_SelectVoiceSlot(RecordD90 *record, s32 variant, s32 count, s16 prior
     if (selected == -1) {
         return -1;
     }
-    if (slots->ids[selected] == -1) {
-        waiting = context->queue.next;
-        if (waiting != &context->queue && waiting->priority > priority) {
+    if (ids->slots[selected] == -1) {
+        waiting = ((VoiceQueueNode *)&context->view[4])->next;
+        if (waiting != (VoiceQueueNode *)&context->view[4] && waiting->priority > priority) {
             return -1;
         }
         return selected;
     }
-    release(&record->slots[(s16)selected]);
-    if (record->slots[16].serial != -1) {
+    release(&record->voices[(s16)selected]);
+    if (record->voices[16].secondaryKey != -1) {
         return -1;
     }
     return 16;
 }
 
-#include "Engine/Audio/channel_layouts.h"
 typedef struct SoundPlayer {
     SoundEngine *engine;
     SoundVoice voices[1];
@@ -832,7 +847,7 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
             goto fail;
         }
     }
-    index = Channel_SelectVoiceSlot((RecordD90 *)player, (s16)variant, count, priority, (s16)SoundInfo_GetFlags(note));
+    index = Channel_SelectVoiceSlot((VoicePool *)player, (s16)variant, count, priority, (s16)SoundInfo_GetFlags(note));
     if (index == -1) {
         goto fail;
     }
@@ -920,27 +935,27 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
  * @param record Voice pool record.
  * @param value Key to keep, or -1.
  */
-void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value)
+void Audio_StopVoicesExceptKey(VoicePool *record, s32 value)
 {
     s32 i;
     s32 active;
     s32 absent;
-    AudioVoiceStopKeySlotView *slot = record->slots;
+    Voice *slot = record->voices;
     i = 0;
     absent = -1;
     active = 1;
     for (; i < 16; slot++, i++)
     {
-        if (((slot->used != absent) && (record->header->local != i)) && ((value == absent) || (slot->value != value)))
+        if (((slot->primaryKey != absent) && (record->context->selectedHandle != i)) && ((value == absent) || (slot->soundId != value)))
         {
-            AudioSoundPlayerOwnerView *owner = slot->owner;
+            GameAudioContext *owner = slot->context;
             void *sound;
-            slot->active = active;
+            slot->releasePending = active;
             slot->flag = 0;
-            if (slot->key != owner->key)
+            if (slot->key != owner->frame)
             {
-                sound = owner->sound;
-                alSndpSetSound(sound, owner->samples[slot->index]);
+                sound = owner->list;
+                alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
                 if (alSndpGetState(sound) != 0)
                 {
                     if (active)
@@ -952,7 +967,7 @@ void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value)
                         alSndpStop(sound);
                     }
                 }
-                slot->state = absent;
+                slot->sound = absent;
             }
         }
     }
@@ -972,28 +987,28 @@ void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value)
  * @param slotIndex Slot index.
  */
 void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
-    AudioVoiceRecordView *slot = voiceRecord;
+    Voice *slot = voiceRecord;
     float unitScale = g_initialVoiceUnitScale;
 
-    slot->f0C = -1;
-    slot->f08 = -1;
-    slot->f3A = -1;
-    slot->f40 = -1;
-    slot->fB4 = -1;
-    slot->owner = owner;
-    slot->index = slotIndex;
-    slot->f38 = 0;
-    slot->resetWord14 = 0;
-    slot->f58 = 0;
-    slot->f5C = 0;
-    slot->fA4 = 0;
-    slot->fAC = 0;
-    slot->fBC = 0;
-    slot->fC0 = 0;
-    slot->fC4 = 1;
-    slot->f2C = unitScale;
-    slot->f34 = unitScale;
-    slot->fB8 = unitScale;
+    slot->secondaryKey = -1;
+    slot->primaryKey = -1;
+    slot->channel = -1;
+    slot->reserved40 = -1;
+    slot->reservedWordB4 = -1;
+    slot->context = (GameAudioContext *)owner;
+    slot->soundHandleIndex = slotIndex;
+    slot->priority = 0;
+    slot->resetWord = 0;
+    slot->reserved58 = 0;
+    slot->reserved5C = 0;
+    slot->flags = 0;
+    slot->releasePending = 0;
+    slot->reservedWordBC = 0;
+    slot->fixedPosition = 0;
+    slot->musicGainScalingEnabled = 1;
+    slot->attenuation = unitScale;
+    slot->reservedFloat34 = unitScale;
+    slot->reservedFloat = unitScale;
 }
 
 /**
@@ -1010,7 +1025,7 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
     f32 t;
     f32 p;
     s32 off;
-    AudioVoiceRecordView *rec;
+    Voice *rec;
     f32 inputScale;
     f32 outputScale;
     f32 initialScale;
@@ -1035,28 +1050,28 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
     one = 1;
     off = i;
     do {
-        rec = (AudioVoiceRecordView *)((u32)off + (u32)voicePool);
-        rec = &((VoiceRecordHolder *)(rec))->record;
-        rec->index = i;
+        rec = (Voice *)((u32)off + (u32)voicePool);
+        rec = &((VoicePool *)(rec))->voices[0];
+        rec->soundHandleIndex = i;
         i += 1;
-        rec->owner = ownerAddress;
-        rec->f0C = negone;
-        rec->f08 = negone;
-        rec->f3A = (s16)negone;
-        rec->f38 = 0;
-        rec->f40 = negone;
-        rec->resetWord14 = 0;
-        rec->f2C = initialScale;
-        rec->f58 = 0;
-        rec->f5C = 0;
-        rec->f34 = initialScale;
-        rec->fA4 = 0;
-        rec->fAC = 0;
-        rec->fB4 = negone;
-        rec->fB8 = initialScale;
-        rec->fBC = 0;
-        rec->fC0 = 0;
-        rec->fC4 = one;
+        rec->context = (GameAudioContext *)ownerAddress;
+        rec->secondaryKey = negone;
+        rec->primaryKey = negone;
+        rec->channel = (s16)negone;
+        rec->priority = 0;
+        rec->reserved40 = negone;
+        rec->resetWord = 0;
+        rec->attenuation = initialScale;
+        rec->reserved58 = 0;
+        rec->reserved5C = 0;
+        rec->reservedFloat34 = initialScale;
+        rec->flags = 0;
+        rec->releasePending = 0;
+        rec->reservedWordB4 = negone;
+        rec->reservedFloat = initialScale;
+        rec->reservedWordBC = 0;
+        rec->fixedPosition = 0;
+        rec->musicGainScalingEnabled = one;
         off += 204;
     } while (i < 17);
 }
@@ -1069,20 +1084,20 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
  * @param slotIndex Slot index.
  * @return The sound player state.
  */
-s32 Audio_GetVoiceSoundState(AudioVoiceSoundSlotView *voicePool, s16 slotIndex)
+s32 Audio_GetVoiceSoundState(VoicePool *voicePool, s16 slotIndex)
 {
     s32 voiceAddress;
     s32 ownerAddress;
     void *soundPlayer;
-    AudioVoiceRecordView *slot;
-    AudioSoundPlayerOwnerView *owner;
+    Voice *slot;
+    GameAudioContext *owner;
     voiceAddress = (slotIndex * 204) + (s32)voicePool;
     voiceAddress = voiceAddress + 4;
-    slot = (AudioVoiceRecordView *)voiceAddress;
-    ownerAddress = slot->owner;
-    owner = (AudioSoundPlayerOwnerView *)ownerAddress;
-    soundPlayer = owner->sound;
-    alSndpSetSound(soundPlayer, owner->samples[slot->index]);
+    slot = (Voice *)voiceAddress;
+    ownerAddress = (s32)slot->context;
+    owner = (GameAudioContext *)ownerAddress;
+    soundPlayer = owner->list;
+    alSndpSetSound(soundPlayer, owner->handles[slot->soundHandleIndex]);
     return alSndpGetState(soundPlayer);
 }
 
@@ -1093,16 +1108,16 @@ s32 Audio_GetVoiceSoundState(AudioVoiceSoundSlotView *voicePool, s16 slotIndex)
  * @param base Voice pool.
  * @param index Slot index.
  */
-void Audio_PlayVoiceSound(AudioVoiceSoundSlotView *base, s16 index)
+void Audio_PlayVoiceSound(VoicePool *base, s16 index)
 {
-    unsigned int offset = index * (sizeof(AudioVoiceSoundSlotView));
+    unsigned int offset = index * (sizeof(Voice));
     unsigned int entry = offset;
-    AudioVoiceSoundSlotView *slots;
-    AudioVoiceSoundSlotView *selected;
+    VoicePool *slots;
+    VoicePool *selected;
     entry += (unsigned int) base;
     slots = base;
-    do { alSndpPlay(&((AudioSoundPlayerOwnerView *)((AudioVoiceSoundSlotView *) entry)->owner)->sound); entry = (unsigned int) slots; entry += offset; selected = (AudioVoiceSoundSlotView *) entry; } while (0);
-    selected->flags |= 8;
+    do { alSndpPlay(((VoicePool *) entry)->voices[0].context->list); entry = (unsigned int) slots; entry += offset; selected = (VoicePool *) entry; } while (0);
+    selected->voices[0].flags |= 8;
 }
 
 /**
@@ -1115,14 +1130,14 @@ void Audio_PlayVoiceSound(AudioVoiceSoundSlotView *base, s16 index)
  * @param id Exclusive id to match.
  * @return The released slot index, or -1.
  */
-s32 Audio_ReleaseMatchingExclusiveVoice(RecordD90 *record, s16 value, s16 id) {
+s32 Audio_ReleaseMatchingExclusiveVoice(VoicePool *record, s16 value, s16 id) {
     s32 i;
-    SlotCC *cur = record->slots;
+    Voice *cur = record->voices;
 
     for (i = 0; i < 16; cur++, i++) {
-        if (cur->used != -1 && record->header->local != i && cur->value == value && (cur->mode & 0x40) &&
-            cur->id == id) {
-            release(&record->slots[(s16)i]);
+        if (cur->primaryKey != -1 && record->context->selectedHandle != i && cur->soundId == value && (cur->flags & 0x40) &&
+            cur->channel == id) {
+            release(&record->voices[(s16)i]);
             return (s16)i;
         }
     }
@@ -1139,12 +1154,12 @@ s32 Audio_ReleaseMatchingExclusiveVoice(RecordD90 *record, s16 value, s16 id) {
  * @param value Key to find.
  * @return 1 when found, otherwise 0.
  */
-s32 Audio_HasVoiceWithKey(VoiceKeyTable *record, s32 value) {
+s32 Audio_HasVoiceWithKey(VoicePool *record, s32 value) {
     s32 i;
-    AudioVoiceKeySlotView *slot = record->slots;
+    Voice *slot = record->voices;
 
     for (i = 0; i < 16; i++, slot++) {
-        if (slot->used != -1 && record->header->local != i && slot->value == value) {
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->soundId == value) {
             return 1;
         }
     }
@@ -1167,18 +1182,17 @@ void Audio_StopVoiceSlot(s32 voicePoolAddress, s16 slotIndex) {
 
     base = (slotIndex * 204) + voicePoolAddress;
     base = base + 4;
-    contextAddress = ((struct IntegerStateB4 *) base)->context;
-    ((struct IntegerStateB4 *) base)->done = 1;
-    ((struct IntegerStateB4 *) base)->tracked = 0;
+    contextAddress = (s32)((Voice *) base)->context;
+    ((Voice *) base)->releasePending = 1;
+    ((Voice *) base)->flag = 0;
     soundPlayer = (void *)(contextAddress + 132);
-    if (((struct IntegerStateB4 *) base)->frame != ((struct VoiceMatchingKeyView *) contextAddress)->voiceKey) {
-        s32 idx = ((struct IntegerStateB4 *) base)->slotIndex;
-        s32 addr = contextAddress + idx * 2;
-        alSndpSetSound(soundPlayer, ((struct SoundSlotHandleView *) addr)->soundId);
+    if (((Voice *) base)->key != ((GameAudioContext *) contextAddress)->frame) {
+        s32 idx = ((Voice *) base)->soundHandleIndex;
+        alSndpSetSound(soundPlayer, ((GameAudioContext *) contextAddress)->handles[idx]);
         if (alSndpGetState(soundPlayer) != 0) {
             alSndpStop(soundPlayer);
         }
-        ((struct IntegerStateB4 *) base)->handle = -1;
+        ((Voice *) base)->sound = -1;
     }
 }
 
@@ -1194,9 +1208,9 @@ void Audio_ClearVoiceFlags(s32 a) {
     slotCursor = a + 4;
     remainingSlots = 16;
     do {
-        ((SlotCC *)slotCursor)->flag = 0;
+        ((Voice *)slotCursor)->flag = 0;
         remainingSlots -= 1;
-        slotCursor += sizeof(AudioVoiceKeyedSlotView);
+        slotCursor += sizeof(Voice);
     } while (remainingSlots >= 0);
 }
 
@@ -1269,7 +1283,7 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
     } else if (((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->fixed == 0 &&
         Audio_GetSpatialPanMode(((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->context) != 0) {
         value = Channel_ComputeListenerRelativePan(&((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->position,
-            ((struct ViewChannelUpdateVoicePlayback *)voiceRecord)->context->result);
+            ((struct ViewChannelUpdateVoicePlayback *)voiceRecord)->context->listenerCamera);
         store_value:
         ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->priority = value;
     }
@@ -1288,15 +1302,15 @@ void Audio_UpdateVoicePool(void **voicePool) {
     char *view;
 
     activeVoiceCount = 0;
-    view = (char *)((RecordD90 *)voicePool)->slots;
+    view = (char *)((VoicePool *)voicePool)->voices;
     i = 0;
     do {
-        if (((SlotCC *)view)->used != -1 && ((AudioSelectedHandleView *)(*voicePool))->local != i) {
+        if (((Voice *)view)->primaryKey != -1 && ((GameAudioContext *)(*voicePool))->selectedHandle != i) {
             Channel_UpdateVoicePlayback(view);
             activeVoiceCount += 1;
         }
         i += 1;
-        view += sizeof(AudioVoiceKeyedSlotView);
+        view += sizeof(Voice);
     } while (i < 16);
     g_activeVoiceCount = activeVoiceCount;
     if (g_peakActiveVoiceCount < activeVoiceCount) {
@@ -1317,12 +1331,12 @@ void Audio_UpdateVoicePool(void **voicePool) {
  * @param keyB Second key.
  * @return The slot index, or -1.
  */
-int Audio_FindVoiceByKeyPair(VoiceKeyPairTable *obj, int keyA, int keyB) {
+int Audio_FindVoiceByKeyPair(VoicePool *obj, int keyA, int keyB) {
     int i;
-    int *keys = &obj->slots[0].keyB;
+    int *keys = &obj->voices[0].reservedWordB4;
 
     for (i = 0; i < 16; i++) {
-        if (keys[i * 51 - 43] != -1 && obj->owner->local != i && keys[i * 51 - 3] == keyA &&
+        if (keys[i * 51 - 43] != -1 && obj->context->selectedHandle != i && keys[i * 51 - 3] == keyA &&
             keys[i * 51] == keyB) {
             return i;
         }
@@ -1338,24 +1352,24 @@ int Audio_FindVoiceByKeyPair(VoiceKeyPairTable *obj, int keyA, int keyB) {
  * @param record Voice pool record.
  * @param value Key to match.
  */
-void Audio_StopVoicesByKey(VoiceStopKeyTable *record, s32 value) {
+void Audio_StopVoicesByKey(VoicePool *record, s32 value) {
     s32 i;
-    AudioVoiceStopKeySlotView *slot = record->slots;
+    Voice *slot = record->voices;
 
     for (i = 0; i < 17; slot++, i++) {
-        if (slot->used != -1 && record->header->local != i && slot->value == value) {
-            AudioSoundPlayerOwnerView *owner = slot->owner;
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->soundId == value) {
+            GameAudioContext *owner = slot->context;
             void *sound;
 
-            slot->active = 1;
+            slot->releasePending = 1;
             slot->flag = 0;
-            if (slot->key != owner->key) {
-                sound = owner->sound;
-                alSndpSetSound(sound, owner->samples[slot->index]);
+            if (slot->key != owner->frame) {
+                sound = owner->list;
+                alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
                 if (alSndpGetState(sound) != 0) {
                     alSndpStop(sound);
                 }
-                slot->state = -1;
+                slot->sound = -1;
             }
         }
     }
@@ -1369,24 +1383,24 @@ void Audio_StopVoicesByKey(VoiceStopKeyTable *record, s32 value) {
  * @param record Voice pool record.
  * @param value Secondary key to match.
  */
-void Audio_StopVoicesBySecondaryValue(VoiceSecondaryKeyTable *record, s32 value) {
+void Audio_StopVoicesBySecondaryValue(VoicePool *record, s32 value) {
     s32 i;
-    AudioVoiceSecondarySlotView *slot = record->slots;
+    Voice *slot = record->voices;
 
     for (i = 0; i < 17; slot++, i++) {
-        if (slot->used != -1 && record->header->local != i && slot->value == value) {
-            AudioSoundPlayerOwnerView *owner = slot->owner;
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->reservedWordB4 == value) {
+            GameAudioContext *owner = slot->context;
             void *sound;
 
-            slot->active = 1;
+            slot->releasePending = 1;
             slot->flag = 0;
-            if (slot->key != owner->key) {
-                sound = owner->sound;
-                alSndpSetSound(sound, owner->samples[slot->index]);
+            if (slot->key != owner->frame) {
+                sound = owner->list;
+                alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
                 if (alSndpGetState(sound) != 0) {
                     alSndpStop(sound);
                 }
-                slot->state = -1;
+                slot->sound = -1;
             }
         }
     }
@@ -1400,24 +1414,24 @@ void Audio_StopVoicesBySecondaryValue(VoiceSecondaryKeyTable *record, s32 value)
  * @param record Voice pool record.
  * @param value Mask to match.
  */
-void Audio_StopVoicesByFlags(AudioVoiceFlagsPoolView *record, s32 value) {
+void Audio_StopVoicesByFlags(VoicePool *record, s32 value) {
     s32 i;
-    AudioVoiceControlSlotView *slot = record->slots;
+    Voice *slot = record->voices;
 
     for (i = 0; i < 17; slot++, i++) {
-        if (slot->used != -1 && record->header->local != i && (slot->mask & value) != 0) {
-            AudioSoundPlayerOwnerView *owner = slot->owner;
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && (slot->flags & value) != 0) {
+            GameAudioContext *owner = slot->context;
             void *sound;
 
-            slot->active = 1;
+            slot->releasePending = 1;
             slot->flag = 0;
-            if (slot->key != owner->key) {
-                sound = owner->sound;
-                alSndpSetSound(sound, owner->samples[slot->index]);
+            if (slot->key != owner->frame) {
+                sound = owner->list;
+                alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
                 if (alSndpGetState(sound) != 0) {
                     alSndpStop(sound);
                 }
-                slot->state = -1;
+                slot->sound = -1;
             }
         }
     }
@@ -1453,12 +1467,12 @@ f32 Audio_ComputeDistanceAttenuation(f32 *a, f32 *b) {
  * @param value Key to find.
  * @return 1 when found, otherwise 0.
  */
-s32 Audio_HasVoiceOrReservedSlotWithKey(VoiceKeyTable *record, s32 value) {
+s32 Audio_HasVoiceOrReservedSlotWithKey(VoicePool *record, s32 value) {
     s32 i;
-    AudioVoiceKeySlotView *slot = record->slots;
+    Voice *slot = record->voices;
 
     for (i = 0; i < 17; i++, slot++) {
-        if (slot->used != -1 && record->header->local != i && slot->value == value) {
+        if (slot->primaryKey != -1 && record->context->selectedHandle != i && slot->soundId == value) {
             return 1;
         }
     }
@@ -1589,16 +1603,16 @@ f32 Audio_ComputeSpatialAttenuationCurve(char *source, char *listener)
  * @param volume Base volume.
  */
 void Audio_SetScaledVoiceVolume(void *voiceRecord, s32 volume) {
-    AudioVoiceRecordView *slot = voiceRecord;
-    AudioSoundPlayerOwnerView *owner;
+    Voice *slot = voiceRecord;
+    GameAudioContext *owner;
     s32 ownerValue;
     void *sound;
 
-    ownerValue = slot->owner;
-    owner = (AudioSoundPlayerOwnerView *)ownerValue;
-    sound = owner->sound;
-    alSndpSetSound(sound, owner->samples[slot->index]);
-    alSndpSetVol(sound, (s16)(s32)((f32) volume * (slot->fC8)));
+    ownerValue = (s32)slot->context;
+    owner = (GameAudioContext *)ownerValue;
+    sound = owner->list;
+    alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
+    alSndpSetVol(sound, (s16)(s32)((f32) volume * (slot->volumeScale)));
 }
 
 /**
@@ -1610,18 +1624,18 @@ void Audio_SetScaledVoiceVolume(void *voiceRecord, s32 volume) {
  * @param pitch Base pitch.
  */
 void Audio_SetScaledVoicePitch(void *voiceRecord, f32 pitch) {
-    AudioVoiceRecordView *slot = voiceRecord;
-    AudioSoundPlayerOwnerView *owner;
+    Voice *slot = voiceRecord;
+    GameAudioContext *owner;
     s32 ownerValue;
     void *sound;
     f32 scaled;
 
-    ownerValue = slot->owner;
-    owner = (AudioSoundPlayerOwnerView *)ownerValue;
-    sound = owner->sound;
-    alSndpSetSound(sound, owner->samples[slot->index]);
-    scaled = pitch * (slot->f34);
-    scaled = scaled * (slot->fB8);
+    ownerValue = (s32)slot->context;
+    owner = (GameAudioContext *)ownerValue;
+    sound = owner->list;
+    alSndpSetSound(sound, owner->handles[slot->soundHandleIndex]);
+    scaled = pitch * (slot->reservedFloat34);
+    scaled = scaled * (slot->reservedFloat);
     alSndpSetPitch(sound, scaled);
 }
 
@@ -1634,17 +1648,17 @@ ALSndPlayer;
  * @param voiceRecord Voice record.
  * @param panValue Pan value.
  */
-void Audio_SetVoicePan(AudioVoiceControlSlotView *voiceRecord, s32 panValue)
+void Audio_SetVoicePan(Voice *voiceRecord, s32 panValue)
 {
     s32 *slotIndexPointer;
     int unusedPanMode;
     s32 ownerAddress;
     void *soundPlayer;
-    ownerAddress = (s32)voiceRecord->owner;
-    soundPlayer = &((AudioSoundPlayerOwnerView *)ownerAddress)->sound;
+    ownerAddress = (s32)voiceRecord->context;
+    soundPlayer = ((GameAudioContext *)ownerAddress)->list;
     unusedPanMode = 2;
-    slotIndexPointer = &voiceRecord->index;
-    alSndpSetSound(soundPlayer, ((AudioSoundPlayerOwnerView *)ownerAddress)->samples[*slotIndexPointer]);
+    slotIndexPointer = &voiceRecord->soundHandleIndex;
+    alSndpSetSound(soundPlayer, ((GameAudioContext *)ownerAddress)->handles[*slotIndexPointer]);
     alSndpSetPan(soundPlayer, panValue & 0xFF);
 }
 
@@ -1654,14 +1668,14 @@ void Audio_SetVoicePan(AudioVoiceControlSlotView *voiceRecord, s32 panValue)
  * @behavior Selects the voice's sound on its player and queries its state, which it discards.
  * @param voiceRecord Voice record.
  */
-void Audio_QueryVoicePlaybackState(AudioVoiceControlSlotView *voiceRecord)
+void Audio_QueryVoicePlaybackState(Voice *voiceRecord)
 {
     s16 *unusedPointer1;
     s32 ownerAddress;
     void *soundPlayer;
-    ownerAddress = (s32)voiceRecord->owner;
-    soundPlayer = &((AudioSoundPlayerOwnerView *)ownerAddress)->sound;
-    alSndpSetSound(soundPlayer, ((AudioSoundPlayerOwnerView *)ownerAddress)->samples[voiceRecord->index]);
+    ownerAddress = (s32)voiceRecord->context;
+    soundPlayer = ((GameAudioContext *)ownerAddress)->list;
+    alSndpSetSound(soundPlayer, ((GameAudioContext *)ownerAddress)->handles[voiceRecord->soundHandleIndex]);
     alSndpGetState(soundPlayer);
 }
 
@@ -1671,8 +1685,8 @@ void Audio_QueryVoicePlaybackState(AudioVoiceControlSlotView *voiceRecord)
  * @behavior Plays the owner's sound player.
  * @param voiceRecord Voice record.
  */
-void Audio_StartSelectedVoice(AudioVoiceControlSlotView *voiceRecord) {
-    alSndpPlay(voiceRecord->owner->sound);
+void Audio_StartSelectedVoice(Voice *voiceRecord) {
+    alSndpPlay(voiceRecord->context->list);
 }
 
 /* Marks a voice record finished and, when its key no longer matches the owner's, stops that sound. */
@@ -1683,20 +1697,20 @@ void Audio_StartSelectedVoice(AudioVoiceControlSlotView *voiceRecord) {
  *    sound and clears its state.
  * @param voiceRecord Voice record.
  */
-void Audio_StopVoiceForDifferentKey(AudioVoiceControlSlotView *voiceRecord) {
+void Audio_StopVoiceForDifferentKey(Voice *voiceRecord) {
     s32 ownerValue;
     void *soundPlayer;
 
-    ownerValue = voiceRecord->owner;
-    voiceRecord->active = 1;
+    ownerValue = (s32)voiceRecord->context;
+    voiceRecord->releasePending = 1;
     voiceRecord->flag = 0;
     soundPlayer = (void *)(ownerValue + 132);
-    if (voiceRecord->key != ((AudioSoundPlayerOwnerView *)ownerValue)->key) {
-        alSndpSetSound(soundPlayer, ((AudioSoundPlayerOwnerView *)ownerValue)->samples[voiceRecord->index]);
+    if (voiceRecord->key != ((GameAudioContext *)ownerValue)->frame) {
+        alSndpSetSound(soundPlayer, ((GameAudioContext *)ownerValue)->handles[voiceRecord->soundHandleIndex]);
         if (alSndpGetState(soundPlayer) != 0) {
             alSndpStop(soundPlayer);
         }
-        voiceRecord->state = -1;
+        voiceRecord->sound = -1;
     }
 }
 
@@ -1707,20 +1721,20 @@ void Audio_StopVoiceForDifferentKey(AudioVoiceControlSlotView *voiceRecord) {
  *    used flag, value and channel.
  * @param voiceRecord Voice record.
  */
-void Audio_DeallocateVoiceSlot(AudioVoiceControlSlotView *voiceRecord) {
+void Audio_DeallocateVoiceSlot(Voice *voiceRecord) {
     void *base;
-    Slots *arrayBase;
+    SoundBankState *arrayBase;
     short *slot;
-    base = voiceRecord->owner;
-    arrayBase = &((AudioVoiceContextView *)base)->slots;
-    alSndpDeallocate(((AudioSoundPlayerOwnerView *)base)->sound, arrayBase->ids[voiceRecord->index]);
-    arrayBase->ids[voiceRecord->index] = -1;
+    base = voiceRecord->context;
+    arrayBase = (SoundBankState *)&((GameAudioContext *)base)->font;
+    alSndpDeallocate(((GameAudioContext *)base)->list, arrayBase->slots[voiceRecord->soundHandleIndex]);
+    arrayBase->slots[voiceRecord->soundHandleIndex] = -1;
     voiceRecord->priority = 0;
-    voiceRecord->releaseMarker = -1;
-    voiceRecord->used = -1;
-    voiceRecord->value = -1;
+    voiceRecord->secondaryKey = -1;
+    voiceRecord->primaryKey = -1;
+    voiceRecord->soundId = -1;
     voiceRecord->channel = -1;
-    voiceRecord->releaseMarkerB = -1;
+    voiceRecord->reservedWordB4 = -1;
 }
 
 struct GameAudioContext;
@@ -1776,8 +1790,16 @@ void Audio_InitVoiceVolume(VoicePanEnvelopeState *voiceRecord, SoundPanEnvelopeD
     }
 }
 
-static inline short slot_id(Slots *slots, int index) {
-    return slots->ids[index];
+/**
+ * Reads the sound handle of a slot.
+ *
+ * @behavior Returns the handle stored for the slot index in the sound bank state.
+ * @param bank Sound bank state of the context.
+ * @param index Slot index.
+ * @return The sound handle.
+ */
+static inline short slot_id(SoundBankState *bank, int index) {
+    return bank->slots[index];
 }
 
 /**
@@ -1789,25 +1811,25 @@ static inline short slot_id(Slots *slots, int index) {
  * @param index Voice index.
  * @return Zero.
  */
-int Audio_DeallocatePoolVoice(AudioVoiceFlagsPoolView *pool, short index) {
-    AudioVoiceControlSlotView *entry;
-    AudioVoiceContextView *context;
-    Slots *slots;
+int Audio_DeallocatePoolVoice(VoicePool *pool, short index) {
+    Voice *entry;
+    GameAudioContext *context;
+    SoundBankState *ids;
     void *owner;
 
-    entry = &pool->slots[index + 1];
+    entry = &pool->voices[index + 1];
     entry--;
-    owner = entry->owner;
+    owner = entry->context;
     context = owner;
-    slots = &context->slots;
-    alSndpDeallocate(entry->owner->sound, slot_id(slots, entry->index));
-    slots->ids[entry->index] = -1;
+    ids = (SoundBankState *)&context->font;
+    alSndpDeallocate(entry->context->list, slot_id(ids, entry->soundHandleIndex));
+    ids->slots[entry->soundHandleIndex] = -1;
     entry->priority = 0;
-    entry->releaseMarker = -1;
-    entry->used = -1;
-    entry->value = -1;
+    entry->secondaryKey = -1;
+    entry->primaryKey = -1;
+    entry->soundId = -1;
     entry->channel = -1;
-    entry->releaseMarkerB = -1;
+    entry->reservedWordB4 = -1;
     return 0;
 }
 

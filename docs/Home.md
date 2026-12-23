@@ -65,11 +65,11 @@
   - [collision_ray](Include/Anim/collision_ray.md): 25 types, 0 functions
 - Audio
   - [externs](Include/Audio/externs.md): 0 types, 1 function
-  - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 8 types, 0 functions
+  - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 7 types, 0 functions
   - [sequence_timing_records](Include/Audio/sequence_timing_records.md): 1 type, 0 functions
   - [song_player_views](Include/Audio/song_player_views.md): 3 types, 0 functions
   - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md): 3 types, 0 functions
-  - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 14 types, 0 functions
+  - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 6 types, 0 functions
 - Cache
   - [cache_allocresourceblock](Include/Cache/cache_allocresourceblock.md): 1 type, 0 functions
 - Camera
@@ -94,18 +94,17 @@
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function
   - [archive_chunk_images](Include/Common/archive_chunk_images.md): 17 types, 0 functions
   - [argb_color](Include/Common/argb_color.md): 1 type, 0 functions
-  - [audio_context](Include/Common/audio_context.md): 2 types, 0 functions
+  - [audio_context](Include/Common/audio_context.md): 3 types, 0 functions
   - [audio_effect_chain](Include/Common/audio_effect_chain.md): 6 types, 0 functions
   - [audio_initialize](Include/Common/audio_initialize.md): 3 types, 0 functions
   - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md): 8 types, 0 functions
   - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 7 types, 0 functions
-  - [audio_voice_slots](Include/Common/audio_voice_slots.md): 13 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 9 types, 0 functions
   - [brain](Include/Common/brain.md): 1 type, 0 functions
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions
   - [camera_shake](Include/Common/camera_shake.md): 2 types, 0 functions
-  - [cartridgereadworker](Include/Common/cartridgereadworker.md): 4 types, 0 functions
+  - [cartridgereadworker](Include/Common/cartridgereadworker.md): 5 types, 0 functions
   - [ccollisioninfo2_t](Include/Common/ccollisioninfo2_t.md): 1 type, 0 functions
   - [ccollisionsetup_t](Include/Common/ccollisionsetup_t.md): 2 types, 0 functions
   - [characterselectionroot](Include/Common/characterselectionroot.md): 7 types, 0 functions
@@ -225,7 +224,7 @@
   - [round_state_variants](Include/Common/round_state_variants.md): 0 types, 8 functions
   - [route_chase_records](Include/Common/route_chase_records.md): 4 types, 0 functions
   - [route_cursor](Include/Common/route_cursor.md): 1 type, 0 functions
-  - [runtime_declarations](Include/Common/runtime_declarations.md): 84 types, 0 functions
+  - [runtime_declarations](Include/Common/runtime_declarations.md): 81 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
   - [self](Include/Common/self.md): 7 types, 0 functions
@@ -597,7 +596,7 @@
     - [AUDIOMGR](Source/Engine/Audio/AUDIOMGR.md): 1 type, 5 functions
     - [RAXPlayer](Source/Engine/Audio/RAXPlayer.md): 1 type, 9 functions
     - [T2SoundElement](Source/Engine/Audio/T2SoundElement.md): 0 types, 32 functions
-    - [audioworld](Source/Engine/Audio/audioworld.md): 6 types, 73 functions
+    - [audioworld](Source/Engine/Audio/audioworld.md): 4 types, 73 functions
     - [audqueue](Source/Engine/Audio/audqueue.md): 0 types, 1 function
     - [channel](Source/Engine/Audio/channel.md): 8 types, 60 functions
     - [decoder](Source/Engine/Audio/decoder.md): 1 type, 25 functions

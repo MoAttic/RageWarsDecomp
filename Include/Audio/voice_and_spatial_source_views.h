@@ -2,65 +2,10 @@
 #define AUDIO_VOICE_AND_SPATIAL_SOURCE_VIEWS_H
 #include "types.h"
 #include "Common/audio_voice_slots.h"
+#include "Common/audio_context.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 struct Triple;
-/**
- * Sound slot field that holds a sound id.
- * @behavior Sound code reads the sound id of a slot through this layout.
- */
-struct SoundSlotHandleView {
-    char pad0[0xDC];
-    s16 soundId;
-};
-/**
- * Voice field that holds its matching key.
- * @behavior Voice lookup reads the key of a voice through this layout.
- */
-struct VoiceMatchingKeyView {
-    char pad0[0x104];
-    int voiceKey;
-};
-/**
- * Holder of a voice record.
- * @behavior Voice code finds the voice record after the holder's header word.
- */
-struct VoiceRecordHolder {
-    char pad0[0x4];
-    AudioVoiceRecordView record;
-};
-/**
- * Table of voice key slots.
- * @behavior Voice lookup walks 17 key slots under one header.
- */
-struct VoiceKeyTable {
-    struct AudioSelectedHandleView *header;
-    AudioVoiceKeySlotView slots[17];
-};
-/**
- * Integer state of a playing sound.
- * @behavior Sound code reads the slot index, handle, frame, tracked flag, done flag and context through this layout.
- */
-struct IntegerStateB4 {
-    s32 slotIndex;
-    s32 handle;
-    unsigned char padding_8[8];
-    s32 frame;
-    unsigned char padding_14[60];
-    s32 tracked;
-    unsigned char padding_54[88];
-    s32 done;
-    s32 context;
-};
-/**
- * Table of keyed voice slots.
- * @behavior Voice lookup walks 16 keyed slots under one owner.
- */
-struct VoiceKeyPairTable {
-    struct AudioSelectedHandleView *owner;
-    char pad4[8];
-    AudioVoiceKeyedSlotView slots[16];
-};
 /**
  * Envelope of a sound.
  * @behavior A sound's volume moves from its initial to its target value over the given frames.
@@ -112,29 +57,13 @@ struct ViewChannelUpdateVoicePlayback {
     s32 flags;
     s32 trackId;
     s32 done;
-    struct AudioVoiceContextView *context;
+    struct GameAudioContext *context;
     s32 reservedB4;
     char padB8[4];
     s32 followTrack;
     s32 fixed; /* 0xC0 */
     s32 attenuate; /* 0xC4 */
     f32 volumeScale; /* 0xC8 */
-};
-/**
- * Table of voice stop key slots.
- * @behavior Voice stopping walks 17 stop key slots under one header.
- */
-struct VoiceStopKeyTable {
-    struct AudioSelectedHandleView *header;
-    AudioVoiceStopKeySlotView slots[17];
-};
-/**
- * Table of secondary voice key slots.
- * @behavior Voice lookup walks 17 secondary key slots under one header.
- */
-struct VoiceSecondaryKeyTable {
-    struct AudioSelectedHandleView *header;
-    AudioVoiceSecondarySlotView slots[17];
 };
 /**
  * Sound emitter fields.
@@ -175,7 +104,6 @@ struct ViewChannelUpdateVoicePitch {
     s32 slot;
     char pad4[0xC];
     VoicePitchMotion motion;
-    char pad38[0x60 - 0x38];
     VoicePitchAngles angles;
     f32 pitch;
     f32 pitchStep;
@@ -206,7 +134,7 @@ struct VoiceChannelUpdateVoicePan {
     char padA0[4];
     s32 flags;
     char padA8[8];
-    struct AudioOwnerView *owner;
+    struct GameAudioContext *owner;
     char padB4[0xC];
     s32 fixed;
 };

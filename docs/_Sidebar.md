@@ -94,7 +94,6 @@
     - [audio_initialize](Include/Common/audio_initialize.md)
     - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md)
     - [audio_voice_allocation](Include/Common/audio_voice_allocation.md)
-    - [audio_voice_slots](Include/Common/audio_voice_slots.md)
     - [box_contact](Include/Common/box_contact.md)
     - [brain](Include/Common/brain.md)
     - [breakable_hits](Include/Common/breakable_hits.md)

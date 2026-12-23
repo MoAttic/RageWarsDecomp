@@ -220,7 +220,7 @@ void SoundElement_UpdateContext(void) {
 
 /* SOUND_CONTEXT_CONTROL.CPP */
 
-struct AudioLevelSettingView; void Audio_SetClampedAudioLevel(struct AudioLevelSettingView *obj, float value);
+void Audio_SetClampedAudioLevel(struct GameAudioContext *obj, float value);
 
 /**
  * Sets the repeating track sound.

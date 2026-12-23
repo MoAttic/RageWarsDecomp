@@ -1,4 +1,5 @@
 #include "Engine/session.h"
+#include "Engine/Audio/channel_layouts.h"
 #include "LIBC.H"
 #include "Texture/cartridge_dma_and_audio_timing_views.h"
 #include "Engine/defs.h"
@@ -283,7 +284,7 @@ void Sound_InitializeContext(GameAudioContext *ctx) {
     ctx->dialogEnabled = 0;
     ctx->effectMixOffset = 0;
     AudioWorld_InitializePendingSoundPool(ctx->view, ctx);
-    Audio_InitializeVoicePool(ctx->menu, ctx);
+    Audio_InitializeVoicePool((s32 *)&ctx->pool, (s32)ctx);
     ctx->red = g_gameSettings.volume[1] * g_soundContextVolumePercentScale;
     ctx->green = g_gameSettings.volume[0] * g_soundContextVolumePercentScale;
     ctx->blue = g_gameSettings.volume[2] * g_soundContextVolumePercentScale;
@@ -359,9 +360,17 @@ typedef struct VoiceMix {
     f32 attenuation;
 } VoiceMix;
 
+/**
+ * Finds the voice that holds a sound id.
+ *
+ * @behavior Scans the 17 voices of the pool for the one whose secondary key equals the id.
+ * @param context Audio context.
+ * @param id Sound id to find.
+ * @return The voice index, or -1 when no voice holds the id.
+ */
 static inline s32 findVoiceById(GameAudioContext *context, s32 id) {
     s32 i;
-    Voice *voice = context->voices;
+    Voice *voice = context->pool.voices;
     for (i = 0; i < 17; i++, voice++) {
         if (voice->secondaryKey == id) {
             return i;
@@ -400,28 +409,28 @@ s32 Sound_UpdateSoundSlot(GameAudioContext *context, s32 id, s32 updateFlags, CV
         AudioWorld_StartSpatialVoice((AudioSpatialVoiceManagerView *)context->view, index, id, position);
         return -1;
     }
-    mix = (VoiceMix *)context->voices[index].reserved10;
+    mix = (VoiceMix *)&context->pool.voices[index].key;
     player = context->list;
-    if (mix->left == 0 && !(context->voices[index].flags & 4)) {
-        context->voices[index].flags |= 8;
+    if (mix->left == 0 && !(context->pool.voices[index].flags & 4)) {
+        context->pool.voices[index].flags |= 8;
         context->selectedHandle = -1;
         return 0;
     }
-    if (!Audio_GetVoiceSoundState((AudioVoiceSoundSlotView *)context->menu, index)) {
+    if (!Audio_GetVoiceSoundState(&context->pool, index)) {
         alSndpSetPitch(player, mix->pitch);
         alSndpSetFXMix(player, (mix->volume + context->effectMixOffset < 128) ? (u8)mix->volume + (u8)context->effectMixOffset : 127);
         alSndpSetPan(player, mix->pan);
-        if (context->voices[index].flags & 0x200) {
+        if (context->pool.voices[index].flags & 0x200) {
             gain = context->blue;
         } else {
             gain = context->red;
-            if (context->voices[index].musicGainScalingEnabled && context->dialogEnabled) {
+            if (context->pool.voices[index].musicGainScalingEnabled && context->dialogEnabled) {
                 gain *= 0.5f;
             }
         }
         alSndpSetVol(player, (s16)(s32)((f32)mix->left * gain * mix->attenuation));
-        if (!context->voices[index].pending) {
-            Audio_PlayVoiceSound((AudioVoiceSoundSlotView *)context->menu, index);
+        if (!context->pool.voices[index].pending) {
+            Audio_PlayVoiceSound(&context->pool, index);
         }
     }
     context->selectedHandle = -1;
@@ -473,9 +482,9 @@ s32 Sound_StopSoundsByIdentifier(void *context, s32 id) {
     }
     AudioWorld_RecyclePendingSoundsByIdentifier(channelSet, id);
     for (i = 0; i < 17; i++) {
-        if (((GameAudioContext *)context)->voices[i].sound == id) {
+        if (((GameAudioContext *)context)->pool.voices[i].sound == id) {
             found++;
-            voice = &((GameAudioContext *)context)->voices[i];
+            voice = &((GameAudioContext *)context)->pool.voices[i];
             if (i == 16) {
                 voice->sound = -1;
                 voice->priority = 0;
@@ -487,8 +496,8 @@ s32 Sound_StopSoundsByIdentifier(void *context, s32 id) {
                     voice->pending = 0;
                     voice->flags &= ~0x10;
                 }
-                if ((&((AudioVoiceContextView *)context)->slots)[0].ids[i] != -1) {
-                    Audio_StopVoiceSlot(&((GameAudioContext *)(context))->menu[0], i);
+                if (((SoundBankState *)&((GameAudioContext *)context)->font)->slots[i] != -1) {
+                    Audio_StopVoiceSlot(&((GameAudioContext *)(context))->pool, i);
                 }
             }
         }
@@ -529,7 +538,7 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
 
     ((GameAudioContext *)(context))->listenerCamera = Gsky_FindNearestCamera(&g_frontendScreenStatus, position);
     if (soundRecord->flags & 1) {
-        if (Audio_HasVoiceWithKey(&((GameAudioContext *)(context))->menu[0], ((GameAudioContext *)(context))->selectedSound) != 0) {
+        if (Audio_HasVoiceWithKey(&((GameAudioContext *)(context))->pool, ((GameAudioContext *)(context))->selectedSound) != 0) {
             return -1;
         }
         if (Audio_ComputeDistanceAttenuation(position, &((GameAudioContext *)context)->listenerCamera->position) == 0.0f) {
@@ -537,7 +546,7 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
         }
     }
     if ((soundRecord->flags & 0x1000) && ((GameAudioContext *)(context))->selectedOwner != -1) {
-        if (Audio_FindVoiceByKeyPair(&((GameAudioContext *)(context))->menu[0], ((GameAudioContext *)(context))->selectedSound,
+        if (Audio_FindVoiceByKeyPair(&((GameAudioContext *)(context))->pool, ((GameAudioContext *)(context))->selectedSound,
             ((GameAudioContext *)(context))->selectedOwner) != -1) {
             return -1;
         }
@@ -546,9 +555,9 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
         return AudioWorld_QueuePrioritizedSound(&((GameAudioContext *)(context))->view[0], soundRecord, position, playbackValue, extra);
     }
     if (soundRecord->flags & 0x40) {
-        Audio_ReleaseMatchingExclusiveVoice(&((GameAudioContext *)(context))->menu[0], ((GameAudioContext *)(context))->selectedSound, soundRecord->exclusiveKey);
+        Audio_ReleaseMatchingExclusiveVoice(&((GameAudioContext *)(context))->pool, ((GameAudioContext *)(context))->selectedSound, soundRecord->exclusiveKey);
     }
-    node = Channel_StartNoteVoice(&((GameAudioContext *)(context))->menu[0], soundRecord, playbackValue, voiceUserData);
+    node = Channel_StartNoteVoice(&((GameAudioContext *)(context))->pool, soundRecord, playbackValue, voiceUserData);
     if (node == 0) {
         return -1;
     }
@@ -656,6 +665,15 @@ static inline s32 selectSoundVariant(GameAudioContext *context, s32 sound, s16 a
     }
     return -1;
 }
+/**
+ * Tells whether a new voice of a sound may not start.
+ *
+ * @behavior Returns 1 while a handle is selected, or when a sound effect below 256 already plays on six
+ *    voices. Otherwise it returns 0.
+ * @param context Audio context.
+ * @param sound Sound id to start.
+ * @return 1 when the limit is reached, otherwise 0.
+ */
 static inline s32 soundVoiceLimitReached(GameAudioContext *context, s32 sound) {
     s32 count;
     s32 i;
@@ -665,7 +683,7 @@ static inline s32 soundVoiceLimitReached(GameAudioContext *context, s32 sound) {
     count = 0;
     if (sound < 256) {
         for (i = 0; i < 17; i++) {
-            if (context->voices[i].soundId == sound) {
+            if (context->pool.voices[i].soundId == sound) {
                 count++;
             }
         }
@@ -819,7 +837,7 @@ s32 Sound_UpdateAudioContext(void *context) {
         __osRestoreInt(mask);
     }
 
-    Audio_UpdateVoicePool(&audio->menu[0]);
+    Audio_UpdateVoicePool((void **)&audio->pool);
 
     lock = &audio->lock;
     unlockMask = __osDisableInt();
@@ -884,7 +902,7 @@ s32 Sound_HasActiveOrPendingSound(struct GameAudioContext *context, s32 queryVal
             __osRestoreInt(mask);
         }
     }
-    if (Audio_HasVoiceOrReservedSlotWithKey(&context->menu[0], queryValue) != 0) {
+    if (Audio_HasVoiceOrReservedSlotWithKey(&context->pool, queryValue) != 0) {
         MenuRules *contextLock;
         s32 lockClaimCount;
         u32 releaseInterruptMask;
@@ -1019,7 +1037,7 @@ void Audio_StopAudioByKey(GameAudioContext *context, s32 matchValue) {
             __osRestoreInt(mask);
         }
     }
-    Audio_StopVoicesByKey(&context->menu[0], matchValue);
+    Audio_StopVoicesByKey(&context->pool, matchValue);
     AudioWorld_RecyclePendingSoundsByKey(&context->view[0], matchValue);
     {
         s32 *contextLock;
@@ -1060,10 +1078,10 @@ void Audio_StopAudioBySecondaryValue(GameAudioContext *context, s32 matchValue) 
     if (lockClaimCount != 1) {
         __osRestoreInt(mask);
         osRecvMesg(contextLock, 0, 1);
-        record = &context->menu[0];
+        record = &context->pool;
     } else {
         __osRestoreInt(mask);
-        record = &context->menu[0];
+        record = &context->pool;
     }
     Audio_StopVoicesBySecondaryValue(record, matchValue);
     AudioWorld_RecyclePendingSoundsByTrack(&context->view[0], matchValue);
@@ -1100,10 +1118,10 @@ void Audio_StopAudioByMask(GameAudioContext *context, s32 matchMask) {
     if (lockClaimCount != 1) {
         __osRestoreInt(mask);
         osRecvMesg(contextLock, 0, 1);
-        record = &context->menu[0];
+        record = &context->pool;
     } else {
         __osRestoreInt(mask);
-        record = &context->menu[0];
+        record = &context->pool;
     }
     Audio_StopVoicesByFlags(record, matchMask);
     AudioWorld_RecyclePendingSoundsByFlags(&context->view[0], matchMask);
@@ -1271,7 +1289,7 @@ void Audio_StopAudioExceptKey(void *context, s32 matchValue) {
             __osRestoreInt(mask);
         }
     }
-    Audio_StopVoicesExceptKey(&((GameAudioContext *)(context))->menu[0], matchValue);
+    Audio_StopVoicesExceptKey(&((GameAudioContext *)(context))->pool, matchValue);
     AudioWorld_RecyclePendingSoundsExceptKey(&((GameAudioContext *)(context))->view[0], matchValue);
     {
         s32 *contextLock;
@@ -1422,7 +1440,7 @@ s32 Audio_CountSoundVoices(char *obj, s32 owner)
         }
     }
     for (i = 0; i < 17; i++) {
-        if (((GameAudioContext *)obj)->voices[i].sound == owner) {
+        if (((GameAudioContext *)obj)->pool.voices[i].sound == owner) {
             count++;
         }
     }
@@ -1465,7 +1483,7 @@ void Audio_StopContextMusic(int contextAddress) {
  * @param obj Audio context view.
  * @param value Level value.
  */
-void Audio_SetClampedAudioLevel(AudioLevelSettingView *obj, float value) {
+void Audio_SetClampedAudioLevel(GameAudioContext *obj, float value) {
     float v;
     float max = g_audioLevelMaximum;
     if (value > max || !(value < 0.0f)) {
@@ -1476,7 +1494,7 @@ void Audio_SetClampedAudioLevel(AudioLevelSettingView *obj, float value) {
     } else {
         v = 0.0f;
     }
-    obj->level = v * g_audioLevelIntegerScale;
+    obj->effectMixOffset = v * g_audioLevelIntegerScale;
 }
 
 /**
@@ -1506,7 +1524,7 @@ void Audio_DisableContextMusicGainOverride(int contextAddress) {
  * @param contextAddress Audio context address.
  */
 void Audio_ClearContextVoiceFlags(int contextAddress) {
-    Audio_ClearVoiceFlags((char *)&((GameAudioContext *)contextAddress)->menu);
+    Audio_ClearVoiceFlags((char *)&((GameAudioContext *)contextAddress)->pool);
 }
 
 /**
@@ -1575,7 +1593,7 @@ void Audio_SortTableEntries(SortTable *table) {
 int Audio_FindVoiceSlotById(char *context, int id) {
     Voice *slot;
     int i;
-    slot = ((GameAudioContext *)context)->voices;
+    slot = ((GameAudioContext *)context)->pool.voices;
     if (id == -1) {
         return -1;
     }
@@ -1598,7 +1616,7 @@ int Audio_FindVoiceSlotById(char *context, int id) {
  * @param avoid Variant to avoid.
  * @return The chosen entry, or -1.
  */
-s32 Audio_ChooseWeightedSoundVariant(AudioWeightedVariantView *scene, s16 id, s16 avoid) {
+s32 Audio_ChooseWeightedSoundVariant(GameAudioContext *scene, s16 id, s16 avoid) {
     s32 first;
     s32 last;
     s32 total;
@@ -1607,24 +1625,24 @@ s32 Audio_ChooseWeightedSoundVariant(AudioWeightedVariantView *scene, s16 id, s1
     s32 i;
 
     total = 0;
-    if (scene->count != 0) {
-        if (Defs_FindSortedGroupRange(scene->ids, scene->count, id, &first, &last) == 0) {
+    if (scene->instrumentCount != 0) {
+        if (Defs_FindSortedGroupRange((u32 *)scene->instrumentData, scene->instrumentCount, id, &first, &last) == 0) {
             return -1;
         }
         entry = first;
         if (entry != last) {
             for (i = first; i <= last; i++) {
-                total += scene->weights[i] * 10;
+                total += scene->envelopeData[i] * 10;
             }
             draw = Graphu64_NextRandom() % total;
             total = 0;
             for (entry = first; entry < last; entry++) {
-                total += scene->weights[entry] * 10;
+                total += scene->envelopeData[entry] * 10;
                 if (total >= draw) {
                     break;
                 }
             }
-            if (avoid != 0 && entry == scene->lastPick) {
+            if (avoid != 0 && entry == scene->lastInstrument) {
                 if (entry == last) {
                     entry--;
                 } else {

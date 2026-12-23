@@ -13,12 +13,8 @@ extern int g_audioContextInitialized;
 
 
 struct AudioSpatialVoiceManagerView;
-struct AudioWeightedVariantView;
 struct LinkPair;
 struct SortTable;
-struct AudioLevelSettingView;
-
-typedef struct AudioLevelSettingView AudioLevelSettingView;
 
 struct SortTable;
 
@@ -28,26 +24,7 @@ struct GameAudioContext;
 
 extern void *Audio_GetMetadataSectionFiveEntry(struct GameAudioContext *audioContext, int entryIndex);
 
-struct AudioWeightedVariantView;
-
-/**
- * View of the sound table fields used to pick a weighted variant.
- *
- * @behavior Exposes the last picked variant at offset 0x130 and, at 0x2B54, the number of entries, the sorted
- *    id array and the weight array.
- */
-struct AudioWeightedVariantView {
-    char pad0[0x130];
-    s32 lastPick;
-    char pad134[0x2B54 - 0x134];
-    s32 count;
-    s32 ids;
-    s32 *weights;
-};
-
-typedef struct AudioWeightedVariantView AudioWeightedVariantView;
-
-extern s32 Audio_ChooseWeightedSoundVariant(struct AudioWeightedVariantView *scene, s16 id, s16 avoid);
+extern s32 Audio_ChooseWeightedSoundVariant(struct GameAudioContext *scene, s16 id, s16 avoid);
 
 /**
  * Short table of 32-bit values that is sorted in place.
@@ -69,16 +46,6 @@ extern void Audio_SetVolumeSettingZero(struct GameAudioContext *audioContext, in
 extern void Audio_SetDialogVolume(struct GameAudioContext *object, float value);
 
 
-
-/**
- * View of the audio context that exposes the integer audio level.
- *
- * @behavior Exposes the level word at offset 0x2B9C of the context.
- */
-struct AudioLevelSettingView {
-    char pad[0x2B9C];
-    int level;
-};
 
 extern char *Audio_GetMetadataSectionThreeEntry(struct GameAudioContext *audioContext, int index);
 
@@ -114,6 +81,5 @@ extern s16 SoundInfo_GetFlags(void *);
 extern void Sound_LoadSoundAndSequenceTables(struct GameAudioContext *ctx);
 
 extern void Audio_StopMusic(s32 a);
-struct AudioLevelSettingView;
-extern void Audio_SetClampedAudioLevel(struct AudioLevelSettingView *obj, float value);
+extern void Audio_SetClampedAudioLevel(struct GameAudioContext *obj, float value);
 #endif

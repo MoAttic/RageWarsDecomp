@@ -69,18 +69,4 @@ struct LinkPair {
 struct Bytes12 {
     char bytes[12];
 };
-/**
- * Channel fields that drive pitch motion.
- * @behavior Channel code reads the motion, angles, pitch and pitch step and the preset word through this layout.
- */
-struct ChannelPitchMotionView {
-    char pad0[0x10];
-    Motion motion;
-    Angles angles;
-    char pad68[4];
-    f32 pitch;
-    f32 pitchStep;
-    char pad74[0xB0 - 0x74];
-    s32 presets;
-};
 #endif

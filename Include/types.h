@@ -101,8 +101,6 @@ extern void Cache_ClearResourceSlotProtection(s32, s32);
 
 extern void List_DropIntrusiveHead(struct IntrusiveList *list);
 
-struct RecordD90;
-
 
 
 

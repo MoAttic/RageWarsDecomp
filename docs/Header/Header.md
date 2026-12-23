@@ -277,7 +277,6 @@ Page: [list_and_channel_views](../Include/Audio/list_and_channel_views.md)
 - [list_and_channel_views struct AudioPriorityQueueManagerView](../Include/Audio/list_and_channel_views.md#struct-audiopriorityqueuemanagerview): Priority queue manager fields.
 - [list_and_channel_views struct LinkPair](../Include/Audio/list_and_channel_views.md#struct-linkpair): A pair of link pointers.
 - [list_and_channel_views struct Bytes12](../Include/Audio/list_and_channel_views.md#struct-bytes12): A block of twelve raw bytes.
-- [list_and_channel_views struct ChannelPitchMotionView](../Include/Audio/list_and_channel_views.md#struct-channelpitchmotionview): Channel fields that drive pitch motion.
 
 ## Include/Audio/sequence_timing_records.h
 
@@ -305,16 +304,8 @@ Page: [synth_player_and_voice_records](../Include/Audio/synth_player_and_voice_r
 
 Page: [voice_and_spatial_source_views](../Include/Audio/voice_and_spatial_source_views.md)
 
-- [voice_and_spatial_source_views struct SoundSlotHandleView](../Include/Audio/voice_and_spatial_source_views.md#struct-soundslothandleview): Sound slot field that holds a sound id.
-- [voice_and_spatial_source_views struct VoiceMatchingKeyView](../Include/Audio/voice_and_spatial_source_views.md#struct-voicematchingkeyview): Voice field that holds its matching key.
-- [voice_and_spatial_source_views struct VoiceRecordHolder](../Include/Audio/voice_and_spatial_source_views.md#struct-voicerecordholder): Holder of a voice record.
-- [voice_and_spatial_source_views struct VoiceKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeytable): Table of voice key slots.
-- [voice_and_spatial_source_views struct IntegerStateB4](../Include/Audio/voice_and_spatial_source_views.md#struct-integerstateb4): Integer state of a playing sound.
-- [voice_and_spatial_source_views struct VoiceKeyPairTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicekeypairtable): Table of keyed voice slots.
 - [voice_and_spatial_source_views struct SoundEnvelope](../Include/Audio/voice_and_spatial_source_views.md#struct-soundenvelope): Envelope of a sound.
 - [voice_and_spatial_source_views struct ViewChannelUpdateVoicePlayback](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoiceplayback): Channel fields the voice playback update reads.
-- [voice_and_spatial_source_views struct VoiceStopKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicestopkeytable): Table of voice stop key slots.
-- [voice_and_spatial_source_views struct VoiceSecondaryKeyTable](../Include/Audio/voice_and_spatial_source_views.md#struct-voicesecondarykeytable): Table of secondary voice key slots.
 - [voice_and_spatial_source_views struct Emitter](../Include/Audio/voice_and_spatial_source_views.md#struct-emitter): Sound emitter fields.
 - [voice_and_spatial_source_views struct SoundSpatialSource](../Include/Audio/voice_and_spatial_source_views.md#struct-soundspatialsource): Position and attenuation curve of a spatial sound source.
 - [voice_and_spatial_source_views struct ViewChannelUpdateVoicePitch](../Include/Audio/voice_and_spatial_source_views.md#struct-viewchannelupdatevoicepitch): Channel fields the voice pitch update reads.
@@ -582,6 +573,7 @@ Page: [argb_color](../Include/Common/argb_color.md)
 Page: [audio_context](../Include/Common/audio_context.md)
 
 - [audio_context struct AudioMetadataRecord](../Include/Common/audio_context.md#struct-audiometadatarecord): No docblock yet.
+- [audio_context struct VoiceQueueNode](../Include/Common/audio_context.md#struct-voicequeuenode): No docblock yet.
 - [audio_context struct GameAudioContext](../Include/Common/audio_context.md#struct-gameaudiocontext): No docblock yet.
 
 ## Include/Common/audio_effect_chain.h
@@ -627,24 +619,6 @@ Page: [audio_voice_allocation](../Include/Common/audio_voice_allocation.md)
 - [audio_voice_allocation struct AudioPhysicalVoiceStealView](../Include/Common/audio_voice_allocation.md#struct-audiophysicalvoicestealview): No docblock yet.
 - [audio_voice_allocation struct AudioPitchControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiopitchcontrolupdate): No docblock yet.
 - [audio_voice_allocation struct Limit](../Include/Common/audio_voice_allocation.md#struct-limit): No docblock yet.
-
-## Include/Common/audio_voice_slots.h
-
-Page: [audio_voice_slots](../Include/Common/audio_voice_slots.md)
-
-- [audio_voice_slots struct AudioVoiceRecordView](../Include/Common/audio_voice_slots.md#struct-audiovoicerecordview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceKeySlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicekeyslotview): No docblock yet.
-- [audio_voice_slots struct AudioSelectedHandleView](../Include/Common/audio_voice_slots.md#struct-audioselectedhandleview): No docblock yet.
-- [audio_voice_slots struct AudioSoundPlayerOwnerView](../Include/Common/audio_voice_slots.md#struct-audiosoundplayerownerview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceStopKeySlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicestopkeyslotview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceSoundSlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicesoundslotview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceKeyedSlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicekeyedslotview): No docblock yet.
-- [audio_voice_slots struct Slots](../Include/Common/audio_voice_slots.md#struct-slots): No docblock yet.
-- [audio_voice_slots struct AudioVoiceSecondarySlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicesecondaryslotview): No docblock yet.
-- [audio_voice_slots struct VoiceQueueNode](../Include/Common/audio_voice_slots.md#struct-voicequeuenode): No docblock yet.
-- [audio_voice_slots struct AudioVoiceContextView](../Include/Common/audio_voice_slots.md#struct-audiovoicecontextview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceControlSlotView](../Include/Common/audio_voice_slots.md#struct-audiovoicecontrolslotview): No docblock yet.
-- [audio_voice_slots struct AudioVoiceFlagsPoolView](../Include/Common/audio_voice_slots.md#struct-audiovoiceflagspoolview): No docblock yet.
 
 ## Include/Common/box_contact.h
 
@@ -694,6 +668,7 @@ Page: [camera_shake](../Include/Common/camera_shake.md)
 Page: [cartridgereadworker](../Include/Common/cartridgereadworker.md)
 
 - [cartridgereadworker struct Voice](../Include/Common/cartridgereadworker.md#struct-voice): No docblock yet.
+- [cartridgereadworker struct VoicePool](../Include/Common/cartridgereadworker.md#struct-voicepool): No docblock yet.
 - [cartridgereadworker struct CartridgeReadWorker](../Include/Common/cartridgereadworker.md#struct-cartridgereadworker): No docblock yet.
 - [cartridgereadworker struct Window](../Include/Common/cartridgereadworker.md#struct-window): No docblock yet.
 - [cartridgereadworker struct CacheEntry](../Include/Common/cartridgereadworker.md#struct-cacheentry): No docblock yet.
@@ -1900,7 +1875,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PickupGoalAvailabilityNode](../Include/Common/runtime_declarations.md#struct-pickupgoalavailabilitynode): No docblock yet.
 - [runtime_declarations struct OptionsOpenItem](../Include/Common/runtime_declarations.md#struct-optionsopenitem): No docblock yet.
 - [runtime_declarations struct OptionsOpenScreen](../Include/Common/runtime_declarations.md#struct-optionsopenscreen): No docblock yet.
-- [runtime_declarations struct AudioOwnerView](../Include/Common/runtime_declarations.md#struct-audioownerview): No docblock yet.
 - [runtime_declarations struct PakNotesMenu](../Include/Common/runtime_declarations.md#struct-paknotesmenu): No docblock yet.
 - [runtime_declarations struct PakStatusPakSaveMenu](../Include/Common/runtime_declarations.md#struct-pakstatuspaksavemenu): No docblock yet.
 - [runtime_declarations struct VoiceVolumeParameters](../Include/Common/runtime_declarations.md#struct-voicevolumeparameters): No docblock yet.
@@ -1914,8 +1888,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PlayerRankInner](../Include/Common/runtime_declarations.md#struct-playerrankinner): No docblock yet.
 - [runtime_declarations struct SoundPlayerSlot](../Include/Common/runtime_declarations.md#struct-soundplayerslot): No docblock yet.
 - [runtime_declarations struct SoundPlayerSlotPool](../Include/Common/runtime_declarations.md#struct-soundplayerslotpool): No docblock yet.
-- [runtime_declarations struct SlotCC](../Include/Common/runtime_declarations.md#struct-slotcc): No docblock yet.
-- [runtime_declarations struct RecordD90](../Include/Common/runtime_declarations.md#struct-recordd90): No docblock yet.
 - [runtime_declarations struct ResultsHeadingName](../Include/Common/runtime_declarations.md#struct-resultsheadingname): No docblock yet.
 - [runtime_declarations struct ResultsHeadingCharacter](../Include/Common/runtime_declarations.md#struct-resultsheadingcharacter): No docblock yet.
 - [runtime_declarations struct ResultsHeadingRecord](../Include/Common/runtime_declarations.md#struct-resultsheadingrecord): No docblock yet.
@@ -2663,9 +2635,7 @@ Page: [audio](../Include/Engine/Audio/audio.md)
 
 Page: [audioworld](../Source/Engine/Audio/audioworld.md)
 
-- [audioworld struct AudioWeightedVariantView](../Source/Engine/Audio/audioworld.md#struct-audioweightedvariantview): View of the sound table fields used to pick a weighted variant.
 - [audioworld struct SortTable](../Source/Engine/Audio/audioworld.md#struct-sorttable): Short table of 32-bit values that is sorted in place.
-- [audioworld struct AudioLevelSettingView](../Source/Engine/Audio/audioworld.md#struct-audiolevelsettingview): View of the audio context that exposes the integer audio level.
 
 ## Include/Engine/Audio/channel.h
 

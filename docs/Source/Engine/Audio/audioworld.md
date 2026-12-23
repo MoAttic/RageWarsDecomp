@@ -8,18 +8,6 @@ Source: `Include/Engine/Audio/audioworld.h`, `Source/Engine/Audio/audioworld.c`
 
 ## Data
 
-### struct AudioWeightedVariantView
-
-```c
-struct AudioWeightedVariantView
-```
-
-View of the sound table fields used to pick a weighted variant.
-
-Behavior:
-
-- Exposes the last picked variant at offset 0x130 and, at 0x2B54, the number of entries, the sorted id array and the weight array.
-
 ### struct SortTable
 
 ```c
@@ -31,18 +19,6 @@ Short table of 32-bit values that is sorted in place.
 Behavior:
 
 - Skips a 14 byte header, then holds the 16-bit entry count and the entries.
-
-### struct AudioLevelSettingView
-
-```c
-struct AudioLevelSettingView
-```
-
-View of the audio context that exposes the integer audio level.
-
-Behavior:
-
-- Exposes the level word at offset 0x2B9C of the context.
 
 ### struct AudioBankHeader
 
@@ -174,7 +150,18 @@ Parameters:
 static inline s32 findVoiceById(GameAudioContext *context, s32 id);
 ```
 
-No docblock yet.
+Finds the voice that holds a sound id.
+
+Behavior:
+
+- Scans the 17 voices of the pool for the one whose secondary key equals the id.
+
+Parameters:
+
+- `context`: Audio context.
+- `id`: Sound id to find.
+
+Returns: The voice index, or -1 when no voice holds the id.
 
 ### Sound_UpdateSoundSlot
 
@@ -278,7 +265,18 @@ No docblock yet.
 static inline s32 soundVoiceLimitReached(GameAudioContext *context, s32 sound);
 ```
 
-No docblock yet.
+Tells whether a new voice of a sound may not start.
+
+Behavior:
+
+- Returns 1 while a handle is selected, or when a sound effect below 256 already plays on six voices. Otherwise it returns 0.
+
+Parameters:
+
+- `context`: Audio context.
+- `sound`: Sound id to start.
+
+Returns: 1 when the limit is reached, otherwise 0.
 
 ### Sound_PlaySoundAtPosition
 
@@ -800,7 +798,7 @@ Parameters:
 ### Audio_SetClampedAudioLevel
 
 ```c
-void Audio_SetClampedAudioLevel(AudioLevelSettingView *obj, float value);
+void Audio_SetClampedAudioLevel(GameAudioContext *obj, float value);
 ```
 
 Sets the audio level from a float clamped to the maximum.
@@ -935,7 +933,7 @@ Returns: The slot index, or -1.
 ### Audio_ChooseWeightedSoundVariant
 
 ```c
-s32 Audio_ChooseWeightedSoundVariant(AudioWeightedVariantView *scene, s16 id, s16 avoid);
+s32 Audio_ChooseWeightedSoundVariant(GameAudioContext *scene, s16 id, s16 avoid);
 ```
 
 Picks one variant of a sound by weight.
@@ -1254,6 +1252,6 @@ Returns: 1 when found, otherwise 0.
 
 ## Related
 
-- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md)
+- Uses: [list_and_channel_views](../../../Include/Audio/list_and_channel_views.md), [gameplay_round_rules](../../../Include/Common/gameplay_round_rules.md), [listnode](../../../Include/Common/listnode.md), [music_track_volume](../../../Include/Common/music_track_volume.md), [self](../../../Include/Common/self.md), [sharedplayer](../../../Include/Common/sharedplayer.md), [small_records](../../../Include/Common/small_records.md), [channel_layouts](../../../Include/Engine/Audio/channel_layouts.md), [cartridge_dma_and_audio_timing_views](../../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [types](../../../Include/types.md), [RAXPlayer](RAXPlayer.md), [loader](../Cache/loader.md), [defs](../defs.md), [Source/Engine/session](../session.md)
 - Used By: none
 - Related Blobs: none

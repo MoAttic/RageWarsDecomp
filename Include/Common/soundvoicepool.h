@@ -82,8 +82,6 @@ extern double g_dialogUnsignedTimeCorrection;
 
 
 
-struct AudioVoiceControlSlotView;
-
 struct AudioPlaybackContextView;
 typedef struct AudioPlaybackContextView AudioPlaybackContextView;
 

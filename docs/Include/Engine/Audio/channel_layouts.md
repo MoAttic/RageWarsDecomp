@@ -113,5 +113,5 @@ None.
 ## Related
 
 - Uses: [types](../../types.md)
-- Used By: [channel](../../../Source/Engine/Audio/channel.md)
+- Used By: [audioworld](../../../Source/Engine/Audio/audioworld.md), [channel](../../../Source/Engine/Audio/channel.md)
 - Related Blobs: none

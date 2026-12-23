@@ -8,9 +8,9 @@ extern void Channel_InitializeVoiceMix(struct Voice *voice, struct SoundDescript
 struct CVector3_t;
 struct GameplayCamera;
 s16 Channel_ComputeListenerRelativePan(struct CVector3_t *position, struct GameplayCamera *listener);
-struct ChannelPitchMotionView;
+struct ViewChannelUpdateVoicePitch;
 struct SoundDescriptor;
-void Channel_InitializeVoicePitchMotion(struct ChannelPitchMotionView *view, struct SoundDescriptor *controller, s32 flags);
+void Channel_InitializeVoicePitchMotion(struct ViewChannelUpdateVoicePitch *view, struct SoundDescriptor *controller, s32 flags);
 extern s32 SoundInfo_GetY(struct SoundDescriptor *);
 extern float g_voiceDefaultGain;
 #include "Menu/floatconvert.h"

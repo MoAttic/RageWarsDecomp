@@ -10,7 +10,8 @@ struct Voice {
     s32 sound;
     s32 primaryKey;
     s32 secondaryKey;
-    u8 reserved10[8];
+    s32 key;
+    s32 resetWord;
     s32 left; /* +0x18 */
     s32 right; /* +0x1C */
     u8 reserved20[0xC];
@@ -19,11 +20,15 @@ struct Voice {
     f32 reservedFloat34;
     s16 priority;
     s16 channel;
-    u8 reserved3C[8];
+    s32 reserved3C;
+    s32 reserved40;
     CVector3 position; /* +0x44; probe 20261019T012703451174Z */
-    u8 reserved50[4];
+    s32 flag;
     s8 distanceMode;
-    u8 reserved55[0x1F];
+    u8 reserved55[3];
+    s32 reserved58;
+    s32 reserved5C;
+    u8 reserved60[0x14];
     u16 envelope[3];
     s16 envelopeFrames; /* +0x7A; probe 20261019T012704137584Z */
     u32 envelopeExtra;
@@ -40,6 +45,15 @@ struct Voice {
     f32 volumeScale;
 };
 typedef struct Voice Voice;
+struct GameAudioContext;
+/**
+ * @behavior Pool of seventeen voices that starts with the audio context which owns them.
+ */
+struct VoicePool {
+    struct GameAudioContext *context;
+    Voice voices[17];
+};
+typedef struct VoicePool VoicePool;
 #include <platform_sdk.h>
 #include <Pr/os_internal_reg.h>
 #include <Pr/os_internal_si.h>

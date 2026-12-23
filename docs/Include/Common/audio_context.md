@@ -20,6 +20,18 @@ Behavior:
 
 - One 12 byte entry of a metadata section of the sound bank.
 
+### struct VoiceQueueNode
+
+```c
+struct VoiceQueueNode
+```
+
+No docblock yet.
+
+Behavior:
+
+- Voice waiting in the context queue. Holds previous and next links and the priority, and the queue head is a sentinel node inside the context.
+
 ### struct GameAudioContext
 
 ```c
@@ -41,5 +53,5 @@ None.
 ## Related
 
 - Uses: [albank_s](albank_s.md), [cartridgereadworker](cartridgereadworker.md), [sound_player_parameter_events](sound_player_parameter_events.md), [types](../types.md), [mutex](../../Source/Engine/Cache/mutex.md)
-- Used By: [runtime_declarations](runtime_declarations.md)
+- Used By: [externs](../Audio/externs.md), [voice_and_spatial_source_views](../Audio/voice_and_spatial_source_views.md), [runtime_declarations](runtime_declarations.md)
 - Related Blobs: none

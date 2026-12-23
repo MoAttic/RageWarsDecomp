@@ -92,18 +92,6 @@ Behavior:
 
 - Code that copies twelve bytes at a time treats the span as one value.
 
-### struct ChannelPitchMotionView
-
-```c
-struct ChannelPitchMotionView
-```
-
-Channel fields that drive pitch motion.
-
-Behavior:
-
-- Channel code reads the motion, angles, pitch and pitch step and the preset word through this layout.
-
 ## Functions
 
 None.

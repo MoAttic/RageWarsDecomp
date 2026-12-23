@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](audio_voice_slots.md) | [Up](../../Home.md) | [Next](brain.md)
+[Prev](audio_voice_allocation.md) | [Up](../../Home.md) | [Next](brain.md)
 
 # box_contact
 

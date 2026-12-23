@@ -403,6 +403,6 @@ typedef struct ChannelSet ChannelSet;
 extern s16 SoundInfo_GetGroup(void *);
 extern s16 SoundInfo_GetSample(void *);
 extern s8 SoundInfo_GetPitch(void *);
-struct RecordD90;
-extern s16 Channel_SelectVoiceSlot(struct RecordD90 *, s32, s32, s16, s32);
+struct VoicePool;
+extern s16 Channel_SelectVoiceSlot(struct VoicePool *, s32, s32, s16, s32);
 #endif

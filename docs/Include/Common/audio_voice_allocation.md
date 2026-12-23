@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](audio_loaddecodedsamples.md) | [Up](../../Home.md) | [Next](audio_voice_slots.md)
+[Prev](audio_loaddecodedsamples.md) | [Up](../../Home.md) | [Next](box_contact.md)
 
 # audio_voice_allocation
 
