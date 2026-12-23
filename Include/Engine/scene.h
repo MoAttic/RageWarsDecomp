@@ -202,7 +202,7 @@ struct SceneResourceStateView {
     void ** navVisionResourceHandle; /* +0xFC: src/Scene_LoadLevelResources_SceneResourceState.c */
     s32 visibilityResourceHandle; /* +0x100: src/Scene_LoadLevelResources_SceneResourceState.c */
     char pad104[0x24];
-    struct MapBlockAllocatorView matrixPool; /* +0x128, size 0x10 */
+    struct MapBlockAllocator matrixPool; /* +0x128, size 0x10 */
     void * levelActors; /* +0x138: src/Scene_LoadLevelResources_SceneResourceState.c */
     s32 levelActorCursor; /* +0x13C: src/Scene_LoadLevelResources_SceneResourceState.c */
     s32 levelActorCount; /* +0x140: src/Scene_LoadLevelResources_SceneResourceState.c */

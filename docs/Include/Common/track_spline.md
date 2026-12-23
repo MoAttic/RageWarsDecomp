@@ -32,18 +32,6 @@ Behavior:
 
 - Trigger descriptor with flags, kind, subkind and the index of the persistent trigger state bit.
 
-### struct Tables
-
-```c
-struct Tables
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a track owner exposing two trigger state bit descriptor pointers at offset 0x11D0.
-
 ### struct TrackOverlayNamedEntry
 
 ```c

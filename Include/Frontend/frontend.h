@@ -11,7 +11,6 @@ struct Tree;
 struct Scroll;
 struct MenuValueStepView;
 
-struct Pool;
 struct FrontendArchiveHandleView;
 struct FieldRow;
 struct GlyphBuffer;
@@ -39,17 +38,6 @@ typedef struct GlyphBuffer GlyphBuffer;
 typedef struct TextSpriteGlyphKey TextSpriteGlyphKey;
 typedef struct FrontendArchiveHandleView FrontendArchiveHandleView;
 typedef struct HudStatusShared_Settings HudStatusShared_Settings;
-
-/**
- * Resource node pool: word 0 is the free-node count, word 0x11 the frame stamp;
- * the cache record g_resourceRecencyList sits 0xBCC bytes below.
- * @behavior Tracks how many resource nodes are free and the use counter that stamps recently used nodes, which the resource cache reads when it picks a node to reuse.
- */
-struct Pool {
-    s32 count;
-    char pad[0x40];
-    s32 useCounter;
-};
 
 /**
  * Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.

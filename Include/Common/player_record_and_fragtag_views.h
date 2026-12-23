@@ -34,8 +34,6 @@ extern void Playerai_DrawHudSprite1FB(void *unusedPlayer, struct ScreenRectangle
 
 
 
-struct PlayerDamageOverTimeView;
-typedef struct PlayerDamageOverTimeView PlayerDamageOverTimeView;
 
 
 
@@ -55,16 +53,6 @@ extern float g_playerModelBlendRate;
 
 
 
-
-
-struct PlayerDamageOverTimeView;
-/**
- * @behavior Overlays a player record to expose the effect timer at offset 0x840 that drives damage over time.
- */
-struct PlayerDamageOverTimeView {
-    char pad0[0x840];
-    s32 effectTimer;
-};
 
 
 struct PlayerFragTagSelectionView;

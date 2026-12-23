@@ -7,13 +7,12 @@ extern float k_xmathPitchRotationUnit;
 
 
 
-struct Matrix3x4View;
-typedef struct Matrix3x4View Matrix3x4View;
+struct Matrix3x4;
 
 
 extern double k_decimalFractionRadix;
 
-struct Matrix3x4View;
+struct Matrix3x4;
 
 
 

@@ -46,8 +46,7 @@ typedef struct RncCompressedResourceHeaderView RncCompressedResourceHeaderView;
 
 
 
-struct ResourcePayloadSizeView;
-typedef struct ResourcePayloadSizeView ResourcePayloadSizeView;
+struct ResourcePayloadSize;
 
 
 
@@ -66,7 +65,7 @@ extern float g_particleMaximumSearchDistance;
 
 
 
-struct ResourcePayloadSizeView;
+struct ResourcePayloadSize;
 
 
 

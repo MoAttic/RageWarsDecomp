@@ -8,7 +8,7 @@ struct MenuBuildEntry;
 struct MenuBuildState;
 struct Binding;
 struct MessageList;
-struct PakMenuInputStateView;
+struct ControllerProfile;
 typedef struct MenuBuildState MenuBuildState;
 typedef struct MenuBuildEntry MenuBuildEntry;
 /* The hold result requests closing. Update results are ignored; activate returns
@@ -82,7 +82,7 @@ struct MenuBuildState {
     s32 count;
     struct MenuBuildDefinition *definition;
     s32 openMode, player;
-    struct PakMenuInputStateView *input;
+    struct ControllerProfile *input;
     s32 extraArgument;
     s16 state;
     u16 ownerSlot;

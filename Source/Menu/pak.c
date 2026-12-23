@@ -656,9 +656,14 @@ static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, 
  * @param menu menu state to fill.
  * @param allocation memory block that holds the entries.
  * @param definition menu definition.
+ * @param openMode open mode stored on the menu.
+ * @param player player the menu belongs to.
+ * @param input controller state whose button words are cleared.
+ * @param extraArgument extra argument stored on the menu.
+ * @param owner list that owns the menu and supplies its context.
  * @behavior Copies the position and kind, sets up one entry per definition row and selects the first usable entry.
  */
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, PakMenuInputStateView *input, s32 extraArgument, MessageList *owner) {
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, struct ControllerProfile *input, s32 extraArgument, MessageList *owner) {
     u8 *extra;
     MenuBuildEntry *entry;
     s32 i, bank;
@@ -706,7 +711,7 @@ void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefin
     }
     input->buttons = 0;
     input->pressedButtons = 0;
-    input->history1 = 0;
+    input->history[1] = 0;
     Menu_StopMenuPulse(menu);
     Menu_StartMenuPulse(menu);
     if (definition->initialize != 0) definition->initialize(menu, owner);
@@ -1520,7 +1525,7 @@ MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, s32 pla
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, 0, player, (PakMenuInputStateView *)controller, d, parent);
+    Menu_InitializeMenu(first, (void **)block, list, 0, player, (struct ControllerProfile *)controller, d, parent);
     List_PrependIntrusive(parent, first);
     owner = parent;
     if (++owner->rotation >= 4) {
@@ -1564,7 +1569,7 @@ MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct Me
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, a, b, (PakMenuInputStateView *)c, d, owner);
+    Menu_InitializeMenu(first, (void **)block, list, a, b, (struct ControllerProfile *)c, d, owner);
     List_PrependIntrusive(owner, first);
     if (++owner->rotation >= 4) {
         owner->rotation = 0;
@@ -1607,7 +1612,7 @@ MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAll
     if (first == 0) {
         return 0;
     }
-    Menu_InitializeMenu(first, (void **)block, list, a, b, (PakMenuInputStateView *)c, d, owner);
+    Menu_InitializeMenu(first, (void **)block, list, a, b, (struct ControllerProfile *)c, d, owner);
     List_PrependIntrusive(owner, first);
     if (++owner->rotation >= 4) {
         owner->rotation = 0;
@@ -1628,7 +1633,7 @@ MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAll
 void Menu_UpdateDialogList(MessageList *list) {
     MenuBuildState *node;
     MenuBuildState *next;
-    PakMenuInputStateView *state;
+    struct ControllerProfile *state;
 
     node = (MenuBuildState *)list->head;
     while (node != 0) {
@@ -1641,7 +1646,7 @@ void Menu_UpdateDialogList(MessageList *list) {
                 state = node->input;
                 state->buttons = 0;
                 state->pressedButtons = 0;
-                state->history1 = 0;
+                state->history[1] = 0;
                 List_RemoveIntrusive(list, node);
                 Cache_ReleaseResource(0, node->allocation);
             }

@@ -32,10 +32,10 @@ Behavior:
 
 - Wraps a matrix with its header words so the element setter can fill the matrix cells directly.
 
-### struct Matrix3x4View
+### struct Matrix3x4
 
 ```c
-struct Matrix3x4View
+struct Matrix3x4
 ```
 
 The first three rows of a matrix.
@@ -1606,7 +1606,7 @@ Parameters:
 ### XMath_ResetMatrixRotation
 
 ```c
-void XMath_ResetMatrixRotation(Matrix3x4View *matrix);
+void XMath_ResetMatrixRotation(Matrix3x4 *matrix);
 ```
 
 Sets the 3 by 3 rotation part of a matrix to the identity.

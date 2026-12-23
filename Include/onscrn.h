@@ -47,10 +47,10 @@ void OnScreen_UpdateMoverScript(struct COverlay *m);
  * Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
  * @behavior The on screen code reads the resolved image data and its resource tag through this layout.
  */
-typedef struct ResourceView {
+typedef struct ResolvedImageResource {
     u8 *data;
     u8 type;
-} ResourceView;
+} ResolvedImageResource;
 /* Byte sizes of one tile image of the given number of texels, and the step from one tile image to the next. */
 
 /* A 4-bit-per-texel image (intensity or mask). */

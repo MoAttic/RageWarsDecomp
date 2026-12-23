@@ -3,32 +3,6 @@
 #include "Frontend/frontend.h"
 #include "types.h"
 #include "Common/runtime_declarations.h"
-struct ArchiveChunkImageSlot;
-/**
- * @behavior Image slot of an archive chunk. Holds a flag half word and 32 bytes of slot data.
- */
-struct ArchiveChunkImageSlot {
-    char pad0[8];
-    u16 flags;
-    char padA[2];
-    char data[32];
-};
-
-struct ArchiveChunkImageEntry;
-struct ArchiveChunkImageSlot;
-/**
- * @behavior Entry of loaded chunk images. Holds an active flag, 96 image buffers, the slot page array and the font record pointer.
- */
-struct ArchiveChunkImageEntry {
-    s32 active;
-    char pad4[0x300];
-    void *buffers[96];
-    struct ArchiveChunkImageSlot **ns;
-    char pad488[4];
-    struct ArchiveFontRecord *def;
-    char pad490[0xC];
-};
-struct ArchiveChunkImageEntry;
 
 
 extern void Node_SkipResourceOperation(void);
@@ -99,8 +73,6 @@ typedef struct ButtonWidget ButtonWidget;
 
 
 
-struct ArchiveChunkImageSlot;
-typedef struct ArchiveChunkImageSlot ArchiveChunkImageSlot;
 
 
 
@@ -233,9 +205,7 @@ struct ButtonWidget {
     struct Pair14 *pressed;
 };
 
-struct ArchiveTextureDataEntryView;
 struct FrontendTextureTimerEntry;
-struct ChunkFrontendEvictExpiredImages;
 
 struct PoolFrontendReleaseActiveChunkImages;
 typedef struct PoolFrontendReleaseActiveChunkImages PoolFrontendReleaseActiveChunkImages;
@@ -245,22 +215,7 @@ struct UiWidget;
 
 extern s32 Node_GetTextureChromaKey(s32 index);
 
-struct ChunkFrontendEvictExpiredImages;
 struct ArchiveOwnedImageSlot;
 struct ArchiveFontRecord;
-/**
- * @behavior Chunk record checked when the frontend evicts expired images. Holds the active pointer, the slot page array, the font header and a live flag.
- */
-struct ChunkFrontendEvictExpiredImages {
-    void *active;
-    char pad4[0x480];
-    struct ArchiveOwnedImageSlot **slots;
-    char pad488[4];
-    struct ArchiveFontRecord *header;
-    u8 live;
-    char pad491[0xB];
-};
-struct ChunkFrontendEvictExpiredImages;
-struct ArchiveTextureDataEntryView;
 struct FrontendTextureTimerEntry;
 #endif

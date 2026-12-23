@@ -80,18 +80,6 @@ Behavior:
 
 - Holds the screen view, the current category and selection, and the item and marker widgets of the catalogue.
 
-### struct G
-
-```c
-struct G
-```
-
-Scenario setup screen words that the flicker widget code reads.
-
-Behavior:
-
-- Holds the reserved words around offsets 0x3DC and 0x3EC and the flicker widget pointer at the end of the screen record.
-
 ### struct VersusResultsScreen
 
 ```c

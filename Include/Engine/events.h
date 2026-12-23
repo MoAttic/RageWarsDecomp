@@ -159,11 +159,9 @@ extern float k_damageDefaultScale;
 
 typedef struct ActorEventsSpawnRiderImpactEffect ActorEventsSpawnRiderImpactEffect;
 
-struct Carrier;
 
 typedef struct EventCallbackEntry EventCallbackEntry;
 
-typedef struct Carrier Carrier;
 
 typedef struct ActorEventsComputeDamageScale ActorEventsComputeDamageScale;
 
@@ -288,18 +286,6 @@ extern void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eve
 struct ActorEventsSpawnRiderImpactEffect {
     char pad0[0x1D8];
     struct Player *player;
-};
-
-/**
- * Carrier slot that holds an object together with its shield.
- *
- * @behavior Holds the owning actor, the slot index and the shield the carrier uses.
- */
-struct Carrier {
-    struct ActorEventsComputeDamageScale *owner;
-    char pad4[0x10];
-    s32 slot;
-    Shield shield;
 };
 
 /**

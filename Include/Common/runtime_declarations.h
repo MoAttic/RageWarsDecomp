@@ -102,7 +102,7 @@ struct NodeGeometryGroupModelInstances;
 struct Preset;
 struct QuadN64EngDrawNumericWidgetChildren;
 struct QueueRec;
-struct ScalarFloatView;
+struct ScalarFloat;
 struct SessionInitializeHandler;
 struct Shield;
 struct SineTable;
@@ -218,7 +218,7 @@ extern void * g_peripheralHandleList;
 
 extern char Weapon_FireStateDrawCallbackEntry;
 
-extern struct ScalarFloatView k_floorShakeVerticalBlend;
+extern struct ScalarFloat k_floorShakeVerticalBlend;
 
 extern char g_pakPreviewKindLabelSelected[];
 
@@ -241,7 +241,7 @@ extern u8 g_savedSecondaryMenuByteOptions[];
 
 extern const float g_controllerEffectTimeRetreatScale;
 
-extern struct ScalarFloatView g_directionVerticalThreshold;
+extern struct ScalarFloat g_directionVerticalThreshold;
 
 extern char s_hudPlayerNameFormat[];
 
@@ -886,7 +886,7 @@ extern float g_regionCachedEdgeDefaultUp;
 
 extern void *g_pakSnapshotResourceHandle;
 
-extern struct ScalarFloatView k_floorShakeHorizontalScale;
+extern struct ScalarFloat k_floorShakeHorizontalScale;
 
 
 extern u16 g_audioTransformBandEnds[];
@@ -911,7 +911,7 @@ extern u16 g_trialCatalogueStageIdLowHalves[];
 extern const float g_perspectiveFloatHalfAngleScale;
 
 
-extern struct ScalarFloatView g_playerDamageTimerFrameDefault;
+extern struct ScalarFloat g_playerDamageTimerFrameDefault;
 
 
 extern s32 g_teamSelectedNoticesEu[4][4];
@@ -935,7 +935,7 @@ extern s32 g_pakPreviewNameText;
 
 extern char s_frontendResourceOpenMode;
 
-extern struct ScalarFloatView g_simpleObjectScaleTransitionTarget;
+extern struct ScalarFloat g_simpleObjectScaleTransitionTarget;
 
 extern f32 g_weaponChargeEntryCueAndRate[2];
 
@@ -1109,7 +1109,7 @@ extern s32 g_flickerWidgetEventActorKinds;
 
 extern char g_playerModelResourceTag[];
 
-extern struct ScalarFloatView g_playerDamageTimerFrameScale;
+extern struct ScalarFloat g_playerDamageTimerFrameScale;
 
 extern s32 g_campaignCompletionMenuEnabled;
 
@@ -1432,9 +1432,9 @@ extern char g_promptActionHeadingDefault[];
 extern const char g_longAndIntFormats[];
 
 
-extern struct ScalarFloatView k_floorShakeHorizontalBlend;
+extern struct ScalarFloat k_floorShakeHorizontalBlend;
 
-extern struct ScalarFloatView k_floorShakeVerticalScale;
+extern struct ScalarFloat k_floorShakeVerticalScale;
 
 
 
@@ -1983,7 +1983,7 @@ extern u8 g_imageHighBoostNibbleRemap[];
 
 extern struct FieldRow g_residentActorEventKinds[];
 
-extern struct ScalarFloatView g_simpleObjectScaleTransitionFactor;
+extern struct ScalarFloat g_simpleObjectScaleTransitionFactor;
 
 extern const float g_compressedMarkerQuarterNoteUnit;
 
@@ -2575,8 +2575,6 @@ typedef struct EntrySmosSetFocusedElement EntrySmosSetFocusedElement;
 struct ArchiveOwnedImageEntry;
 typedef struct ArchiveOwnedImageEntry ArchiveOwnedImageEntry;
 
-struct ArchiveChunkImageEntry;
-typedef struct ArchiveChunkImageEntry ArchiveChunkImageEntry;
 
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
 typedef struct EntryOvlSceneDispatchAndRecycleQueuedTriggers EntryOvlSceneDispatchAndRecycleQueuedTriggers;
@@ -2692,8 +2690,6 @@ union ModelPreviewScreen;
 typedef union ModelPreviewScreen ModelPreviewScreen;
 
 
-struct Motion;
-typedef struct Motion Motion;
 
 struct VoicePitchMotion;
 typedef struct VoicePitchMotion VoicePitchMotion;
@@ -2797,8 +2793,6 @@ typedef struct PatrolBot PatrolBot;
 struct PatrolPlayer;
 typedef struct PatrolPlayer PatrolPlayer;
 
-struct PatrolRouteSet;
-typedef struct PatrolRouteSet PatrolRouteSet;
 
 struct PickupGoalControllerView;
 typedef struct PickupGoalControllerView PickupGoalControllerView;
@@ -3643,17 +3637,6 @@ union ModelPreviewScreen {
     struct { char pad0[0x1C]; s32 cursor; void *window; struct MenuWidget *item24; char killsText[10], scoreText[10], ratioText[10], otherText[10]; char nameText[64]; s32 started, player, badge; ModelPreviewRow rows[10]; char padAfter[0x188 - 0x9C - 10 * sizeof(ModelPreviewRow)]; s32 selected; char resultText[0x1C0 - 0x18C]; s32 ready; char pad1C4[0x1C8 - 0x1C4]; };
     struct { char padC8[0xC8]; char modelWorkspace; };
 };
-struct Motion;
-/**
- * @behavior Partial actor motion view that exposes the heading and two rate values.
- */
-struct Motion {
-    char pad0[0x14];
-    f32 heading;
-    char pad18[0x48 - 0x18];
-    f32 rate1;
-    f32 rate2;
-};
 struct VoicePitchMotion;
 /**
  * @behavior Partial actor motion view for voice pitch updates that exposes the heading and a pitch factor.
@@ -3783,14 +3766,6 @@ struct PatrolActor;
 struct PatrolActor {
     u8 pad0[0x1D8];
     struct PatrolPlayer *player;
-};
-struct PatrolRouteSet;
-/**
- * @behavior Patrol route set view that exposes the pointer to the route count at offset 0x7C.
- */
-struct PatrolRouteSet {
-    u8 pad0[0x7C];
-    s32 *routeCount;
 };
 struct PickupGoalControllerView;
 /**

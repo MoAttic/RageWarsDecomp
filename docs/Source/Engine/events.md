@@ -164,18 +164,6 @@ Behavior:
 
 - Holds the player pointer at offset 0x1D8.
 
-### struct Carrier
-
-```c
-struct Carrier
-```
-
-Carrier slot that holds an object together with its shield.
-
-Behavior:
-
-- Holds the owning actor, the slot index and the shield the carrier uses.
-
 ### struct Vec4s
 
 ```c

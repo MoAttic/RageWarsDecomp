@@ -59,8 +59,8 @@ extern float g_weaponWheelNegativeAnglePeriod;
 struct Item;
 typedef struct Item Item;
 
-struct TeamMenuSlotView;
-typedef struct TeamMenuSlotView TeamMenuSlotView;
+struct TeamMenuSlot;
+typedef struct TeamMenuSlot TeamMenuSlot;
 
 
 struct Entry;
@@ -84,8 +84,8 @@ struct TeamMenuPlayerControllerView {
 };
 
 
-struct TeamMenuIconView;
-typedef struct TeamMenuIconView TeamMenuIconView;
+struct TeamMenuIcon;
+typedef struct TeamMenuIcon TeamMenuIcon;
 
 
 struct Item;
@@ -102,12 +102,12 @@ struct Item {
     f32 height;
 };
 
-struct TeamMenuSlotView;
+struct TeamMenuSlot;
 /**
  * One slot of the team wheel with its team, angle, angular velocity and scale.
  * @behavior Tracks where a team sits on the wheel as it turns.
  */
-struct TeamMenuSlotView {
+struct TeamMenuSlot {
     s32 team;
     s32 unused;
     f32 angle;
@@ -127,7 +127,7 @@ struct TeamMenu {
     u8 reserved10[4];
     f32 spin;
     s32 count;
-    TeamMenuSlotView slots[4];
+    TeamMenuSlot slots[4];
     s32 cursor;
     s32 hover;
 };
@@ -156,12 +156,12 @@ struct Entry {
 
 
 
-struct TeamMenuIconView;
+struct TeamMenuIcon;
 /**
  * One icon of the team wheel with its slot, position, icon and size.
  * @behavior Places one team icon on the wheel.
  */
-struct TeamMenuIconView {
+struct TeamMenuIcon {
     s32 slot;
     CVector3 position;
     s32 icon;
@@ -224,7 +224,7 @@ struct MenuCteamselectDrawTeamWheel {
     s32 unused;
     f32 open;
     char padC[0x10];
-    TeamMenuSlotView slots[4];
+    TeamMenuSlot slots[4];
     s32 cursor;
 };
 

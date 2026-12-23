@@ -64,26 +64,9 @@ struct StyledMenuTextPanel {
     struct TextBoundsData *data; /* 0x40 */
 };
 
-struct PakMenuInputStateView;
-/**
- * @behavior Partial view of a Controller Pak menu exposing its held buttons, newly pressed buttons and first history word.
- */
-struct PakMenuInputStateView {
-    char pad00[0xB0];
-    s32 buttons;
-    s32 pressedButtons;
-    char padB8[0xBC - 0xB8];
-    s32 history1;
-};
-
-
 struct CMenu_t;
-struct PakMenuInputStateView;
 struct TablePakUpdateDialogList;
 struct ParamsPakAllocateMenu;
-
-struct PakMenuInputStateView;
-typedef struct PakMenuInputStateView PakMenuInputStateView;
 
 struct MenuTemplateParameters;
 

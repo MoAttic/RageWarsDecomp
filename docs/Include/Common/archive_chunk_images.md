@@ -8,30 +8,6 @@ Source: `Include/Common/archive_chunk_images.h`
 
 ## Data
 
-### struct ArchiveChunkImageSlot
-
-```c
-struct ArchiveChunkImageSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Image slot of an archive chunk. Holds a flag half word and 32 bytes of slot data.
-
-### struct ArchiveChunkImageEntry
-
-```c
-struct ArchiveChunkImageEntry
-```
-
-No docblock yet.
-
-Behavior:
-
-- Entry of loaded chunk images. Holds an active flag, 96 image buffers, the slot page array and the font record pointer.
-
 ### struct ArchiveOwnedImageSlot
 
 ```c
@@ -175,18 +151,6 @@ No docblock yet.
 Behavior:
 
 - Button widget. Holds pointers to the normal, highlighted and pressed image pairs at offset 0x2C.
-
-### struct ChunkFrontendEvictExpiredImages
-
-```c
-struct ChunkFrontendEvictExpiredImages
-```
-
-No docblock yet.
-
-Behavior:
-
-- Chunk record checked when the frontend evicts expired images. Holds the active pointer, the slot page array, the font header and a live flag.
 
 ## Functions
 

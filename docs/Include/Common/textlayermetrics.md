@@ -32,18 +32,6 @@ Behavior:
 
 - Styled menu text panel with selected index, screen position, entry list and count, alpha and fade, shadow state and bounds data.
 
-### struct PakMenuInputStateView
-
-```c
-struct PakMenuInputStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a Controller Pak menu exposing its held buttons, newly pressed buttons and first history word.
-
 ### struct PreviewWidget
 
 ```c

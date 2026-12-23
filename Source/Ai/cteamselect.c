@@ -516,7 +516,7 @@ unsigned int k_CteamselectData[2] = {
  * @param player Player whose view is used.
  * @behavior The team menu shows four team icons with the chosen one highlighted and a select team label.
  */
-void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, Player *player) {
+void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 count, Player *player) {
     s32 width;
     s32 height;
     f32 fade;
@@ -532,7 +532,7 @@ void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s
     GameplayCamera *view;
     GameplayCamera *titleView;
     f32 *viewport;
-    TeamMenuIconView *item;
+    TeamMenuIcon *item;
 
     titleView = (GameplayCamera *)player->view;
     level = g_gameSettings.hudFade + 64;
@@ -646,7 +646,7 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selection
     slot = Cteamselect_GetFourWayStickSlot(player);
     if (slot != menu->hover) {
         if (slot != -1) {
-            entry = (Entry *) ((char *) menu + slot * sizeof(TeamMenuSlotView));
+            entry = (Entry *) ((char *) menu + slot * sizeof(TeamMenuSlot));
             team = entry->team;
             if (entry->enabled == 0) {
                 goto run;
@@ -807,11 +807,11 @@ void TeamSelect_CloseTeamWheel(void *record) {
 void Cteamselect_DrawTeamWheel(MenuCteamselectDrawTeamWheel *menu, s32 viewContext, void *player) {
     Matrix matrix;
     CVector3 position;
-    TeamMenuIconView items[4];
+    TeamMenuIcon items[4];
     CVector3 offset;
     s32 i;
-    TeamMenuSlotView *slot;
-    TeamMenuIconView *item;
+    TeamMenuSlot *slot;
+    TeamMenuIcon *item;
     f32 target;
 
     if (menu->active != 0) {
@@ -907,7 +907,7 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
     result = Cteamselect_GetFourWayStickSlot(player);
     if (result != ((TeamMenu *)(menu))->hover) {
         if (result != -1) {
-            entry = (char *)menu + result * sizeof(TeamMenuSlotView);
+            entry = (char *)menu + result * sizeof(TeamMenuSlot);
             value = ((Entry *)(entry))->team;
             if (((Entry *)(entry))->enabled != 0) {
                 if ((s16)value < 0) {

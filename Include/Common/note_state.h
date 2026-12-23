@@ -47,12 +47,9 @@ struct SceneFrameItemReference;
 struct PakDirectory;
 typedef struct PakDirectory PakDirectory;
 
-struct Device;
-typedef struct Device Device;
 
 struct CMenuItem_t;
 
-struct Device;
 
 struct NoteState;
 typedef struct NoteState NoteState;

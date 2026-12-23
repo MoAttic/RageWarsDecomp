@@ -8,18 +8,6 @@ Source: `Include/Frontend/frontend.h`
 
 ## Data
 
-### struct Pool
-
-```c
-struct Pool
-```
-
-Resource node pool: word 0 is the free-node count, word 0x11 the frame stamp; the cache record g_resourceRecencyList sits 0xBCC bytes below.
-
-Behavior:
-
-- Tracks how many resource nodes are free and the use counter that stamps recently used nodes, which the resource cache reads when it picks a node to reuse.
-
 ### struct FrontendArchiveHandleView
 
 ```c

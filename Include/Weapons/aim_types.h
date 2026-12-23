@@ -45,12 +45,6 @@ typedef struct AimView {
 typedef struct AimWeapon { char pad0[14]; s16 idle; s16 locked; } AimWeapon;
 
 /**
- * Hit used for aiming.
- * @behavior Aiming reads the hit actor, point and normal through this layout.
- */
-typedef struct AimHit { AimActor *actor; char pad4[0xe0]; CVector3 point; CVector3 normal; } AimHit;
-
-/**
  * Player fields used for aiming.
  * @behavior Aiming reads and writes the player's weapons, ammo, lock state, target and aim vectors through this layout.
  */

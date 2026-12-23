@@ -148,7 +148,7 @@ struct Player {
     s32 actorState; /* +0x5D0 */
     s32 slot; /* 0x5D4 */
     union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; }; /* 0x5D8 */
-    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; char * messages; struct TurretRiderTargetView * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
+    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct TurretRiderTargetView * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
     s32 state; /* 0x5E0 */
     s32 health; /* 0x5E4 */
     u16 healthFraction; /* +0x5E8 */
@@ -266,7 +266,7 @@ struct Player {
     u8 reservedBytes820[0x18];
     f32 reservedFloat838; /* +0x838 */
     f32 reservedFloat83C; /* +0x83C */
-    union { f32 recoveryTime; s32 surfaced; }; /* +0x840: Playerai_ApplyDamageOverTime tick accumulator */
+    union { f32 recoveryTime; s32 surfaced; s32 effectTimer; }; /* +0x840: Playerai_ApplyDamageOverTime tick accumulator */
     u8 pad844[4];
     s32 collisionState; /* +0x848: landing / damage reaction state */
     s32 periodicTick; /* +0x84C */
@@ -313,7 +313,7 @@ struct Player {
     s32 fireFrame; /* 0x11F8 */
     union { f32 zoom; s32 idleAnimationState; }; /* +0x11FC */
     CVector3 aimPosition; /* 0x1200 */
-    s32 zoomMode; /* 0x120C */
+    union { s32 zoomMode; s32 forceMarkerModelSelector; }; /* 0x120C */
     s32 overlay; /* 0x1210 */
     s32 overlayState; /* 0x1214 */
     s32 reservedWord1218; /* +0x1218: zeroed on pool initialization and death */
@@ -372,7 +372,7 @@ struct Player {
     u8 pad1640[0x80];
     f32 turnAccumulator; /* +0x16C0 */
     CVector3 resetPosition; /* +0x16C4 */
-    u8 pad16D0[4];
+    s32 transitionParameter; /* +0x16D0: parameter carried into the transition state */
     s32 pickupEffectToggle; /* +0x16D4: Pickup_ToggleEffectAndFlash */
     u16 pendingBonus; /* +0x16D8 */
     u8 pad16DA[6];

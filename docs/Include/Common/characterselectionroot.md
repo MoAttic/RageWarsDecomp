@@ -68,18 +68,6 @@ Behavior:
 
 - Holds the preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
 
-### struct RosterSlot
-
-```c
-struct RosterSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views one match roster slot, exposing whether it is active, its player, kind and variant, and whether a bot fills it.
-
 ### struct StateMenuCancelCharacterConfirmation
 
 ```c

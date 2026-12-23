@@ -12,36 +12,12 @@ struct PlayerEffectTimerSet {
     Timer timers[5];
 };
 /**
- * Player field that selects the force marker model.
- * @behavior Weapon startup reads the model selector through this layout.
- */
-struct PlayerForceMarkerHandleView {
-    char pad0[0x120C];
-    s32 forceMarkerModelSelector;
-};
-/**
- * Player field of the weapon transition.
- * @behavior Weapon startup reads the transition parameter through this layout.
- */
-struct PlayerWeaponTransitionParameterView {
-    unsigned char padding_0[5840];
-    s32 transitionParameter;
-};
-/**
  * Player view matrix of the force marker.
  * @behavior Weapon startup reads the view matrix through this layout.
  */
 struct PlayerForceMarkerMatrixView {
     char pad0[0x160];
     MatrixF viewMatrix;
-};
-/**
- * Player field that holds the transform owner.
- * @behavior Weapon startup reaches the transform owner through this layout.
- */
-struct PlayerForceMarkerOwnerView {
-    char pad0[0x5DC];
-    struct MatrixF * transformOwner;
 };
 extern void Playerai_StopPrimaryAttachedSound(void *);
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);

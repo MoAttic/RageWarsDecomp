@@ -8,18 +8,6 @@ Source: `Include/Common/player_record_and_fragtag_views.h`
 
 ## Data
 
-### struct PlayerDamageOverTimeView
-
-```c
-struct PlayerDamageOverTimeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose the effect timer at offset 0x840 that drives damage over time.
-
 ### struct PlayerFragTagSelectionView
 
 ```c

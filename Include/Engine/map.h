@@ -11,11 +11,11 @@
  * @behavior Holds the entry array, the number of blocks per frame, the remaining blocks and the address of the
  *    next block.
  */
-struct MapBlockAllocatorView {
+struct MapBlockAllocator {
     s32 *entries;
     s32 blocksPerFrame;
     s32 remainingBlocks;
     s32 nextBlockAddress;
 };
-extern s32 Map_ReserveEntries(struct MapBlockAllocatorView *map, s32 entryCount);
+extern s32 Map_ReserveEntries(struct MapBlockAllocator *map, s32 entryCount);
 #endif

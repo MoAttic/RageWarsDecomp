@@ -44,42 +44,6 @@ Behavior:
 
 - Holds, for each of 14 surface kinds, the action parameters and the animation, effect and sound numbers.
 
-### struct EmitterModel
-
-```c
-struct EmitterModel
-```
-
-Model of a particle emitter.
-
-Behavior:
-
-- Holds the pointer to the emitter's per-surface action table.
-
-### struct ParticleEmitter
-
-```c
-struct ParticleEmitter
-```
-
-Particle emitter actor of type 1054.
-
-Behavior:
-
-- Holds the emitter type, position, flags, model, owner, reference counters, effect, animation, link state and the next emitter of the list.
-
-### struct EmitterWorld
-
-```c
-struct EmitterWorld
-```
-
-Effect world that lists the particle emitters.
-
-Behavior:
-
-- Holds the free and active emitter lists and the pointer to the emitter actors.
-
 ### struct ParticleContactState
 
 ```c

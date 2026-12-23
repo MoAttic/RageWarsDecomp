@@ -529,8 +529,6 @@ Page: [approachlocation](../Include/Common/approachlocation.md)
 
 Page: [archive_chunk_images](../Include/Common/archive_chunk_images.md)
 
-- [archive_chunk_images struct ArchiveChunkImageSlot](../Include/Common/archive_chunk_images.md#struct-archivechunkimageslot): No docblock yet.
-- [archive_chunk_images struct ArchiveChunkImageEntry](../Include/Common/archive_chunk_images.md#struct-archivechunkimageentry): No docblock yet.
 - [archive_chunk_images struct ArchiveOwnedImageSlot](../Include/Common/archive_chunk_images.md#struct-archiveownedimageslot): No docblock yet.
 - [archive_chunk_images struct ResourceFrontendUpdateImageReleaseTimers](../Include/Common/archive_chunk_images.md#struct-resourcefrontendupdateimagereleasetimers): No docblock yet.
 - [archive_chunk_images struct TimerFrontendUpdateImageReleaseTimers](../Include/Common/archive_chunk_images.md#struct-timerfrontendupdateimagereleasetimers): No docblock yet.
@@ -543,7 +541,6 @@ Page: [archive_chunk_images](../Include/Common/archive_chunk_images.md)
 - [archive_chunk_images struct FileHeader](../Include/Common/archive_chunk_images.md#struct-fileheader): No docblock yet.
 - [archive_chunk_images struct Pair2C](../Include/Common/archive_chunk_images.md#struct-pair2c): No docblock yet.
 - [archive_chunk_images struct ButtonWidget](../Include/Common/archive_chunk_images.md#struct-buttonwidget): No docblock yet.
-- [archive_chunk_images struct ChunkFrontendEvictExpiredImages](../Include/Common/archive_chunk_images.md#struct-chunkfrontendevictexpiredimages): No docblock yet.
 
 ## Include/Common/argb_color.h
 
@@ -686,7 +683,6 @@ Page: [characterselectionroot](../Include/Common/characterselectionroot.md)
 - [characterselectionroot struct PanelRecord](../Include/Common/characterselectionroot.md#struct-panelrecord): No docblock yet.
 - [characterselectionroot struct CharacterVariantSelectionEntry](../Include/Common/characterselectionroot.md#struct-charactervariantselectionentry): No docblock yet.
 - [characterselectionroot struct CharacterData_t](../Include/Common/characterselectionroot.md#struct-characterdata_t): No docblock yet.
-- [characterselectionroot struct RosterSlot](../Include/Common/characterselectionroot.md#struct-rosterslot): No docblock yet.
 - [characterselectionroot struct StateMenuCancelCharacterConfirmation](../Include/Common/characterselectionroot.md#struct-statemenucancelcharacterconfirmation): No docblock yet.
 
 ## Include/Common/cheatcode.h
@@ -760,7 +756,6 @@ Page: [effect_slot_pool](../Include/Common/effect_slot_pool.md)
 Page: [effectcontribution](../Include/Common/effectcontribution.md)
 
 - [effectcontribution struct EffectContribution](../Include/Common/effectcontribution.md#struct-effectcontribution): No docblock yet.
-- [effectcontribution struct Transform](../Include/Common/effectcontribution.md#struct-transform): No docblock yet.
 - [effectcontribution struct Shade](../Include/Common/effectcontribution.md#struct-shade): No docblock yet.
 - [effectcontribution struct Blend](../Include/Common/effectcontribution.md#struct-blend): No docblock yet.
 - [effectcontribution struct CROMSwoosh_t](../Include/Common/effectcontribution.md#struct-cromswoosh_t): No docblock yet.
@@ -1599,7 +1594,6 @@ Page: [player_pool_and_inode_cache_views](../Include/Common/player_pool_and_inod
 
 Page: [player_record_and_fragtag_views](../Include/Common/player_record_and_fragtag_views.md)
 
-- [player_record_and_fragtag_views struct PlayerDamageOverTimeView](../Include/Common/player_record_and_fragtag_views.md#struct-playerdamageovertimeview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerFragTagSelectionView](../Include/Common/player_record_and_fragtag_views.md#struct-playerfragtagselectionview): No docblock yet.
 - [player_record_and_fragtag_views struct PlayerRecordDefaultsView](../Include/Common/player_record_and_fragtag_views.md#struct-playerrecorddefaultsview): No docblock yet.
 
@@ -1822,7 +1816,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct Variable](../Include/Common/runtime_declarations.md#struct-variable): No docblock yet.
 - [runtime_declarations struct ModelPreviewRow](../Include/Common/runtime_declarations.md#struct-modelpreviewrow): No docblock yet.
 - [runtime_declarations struct ModelPreviewScreen](../Include/Common/runtime_declarations.md#struct-modelpreviewscreen): No docblock yet.
-- [runtime_declarations struct Motion](../Include/Common/runtime_declarations.md#struct-motion): No docblock yet.
 - [runtime_declarations struct VoicePitchMotion](../Include/Common/runtime_declarations.md#struct-voicepitchmotion): No docblock yet.
 - [runtime_declarations struct CacheEvictionNode](../Include/Common/runtime_declarations.md#struct-cacheevictionnode): No docblock yet.
 - [runtime_declarations struct PickupGoalAvailabilityNode](../Include/Common/runtime_declarations.md#struct-pickupgoalavailabilitynode): No docblock yet.
@@ -1834,7 +1827,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PatrolBot](../Include/Common/runtime_declarations.md#struct-patrolbot): No docblock yet.
 - [runtime_declarations struct PatrolPlayer](../Include/Common/runtime_declarations.md#struct-patrolplayer): No docblock yet.
 - [runtime_declarations struct PatrolActor](../Include/Common/runtime_declarations.md#struct-patrolactor): No docblock yet.
-- [runtime_declarations struct PatrolRouteSet](../Include/Common/runtime_declarations.md#struct-patrolrouteset): No docblock yet.
 - [runtime_declarations struct PickupGoalControllerView](../Include/Common/runtime_declarations.md#struct-pickupgoalcontrollerview): No docblock yet.
 - [runtime_declarations struct Plan](../Include/Common/runtime_declarations.md#struct-plan): No docblock yet.
 - [runtime_declarations struct PlayerList](../Include/Common/runtime_declarations.md#struct-playerlist): No docblock yet.
@@ -1956,16 +1948,10 @@ Page: [shared_particleinstance](../Include/Common/shared_particleinstance.md)
 - [shared_particleinstance struct Shared_ParticleInstance](../Include/Common/shared_particleinstance.md#struct-shared_particleinstance): No docblock yet.
 - [shared_particleinstance struct ParticleKindIdEntry](../Include/Common/shared_particleinstance.md#struct-particlekindidentry): No docblock yet.
 - [shared_particleinstance struct ParticleKindEntrySets](../Include/Common/shared_particleinstance.md#struct-particlekindentrysets): No docblock yet.
-- [shared_particleinstance struct Shared_ParticleTarget](../Include/Common/shared_particleinstance.md#struct-shared_particletarget): No docblock yet.
 - [shared_particleinstance struct Shared_Particle](../Include/Common/shared_particleinstance.md#struct-shared_particle): No docblock yet.
 - [shared_particleinstance struct EffectSystem](../Include/Common/shared_particleinstance.md#struct-effectsystem): No docblock yet.
 - [shared_particleinstance enum ParticleAlignment](../Include/Common/shared_particleinstance.md#enum-particlealignment): No docblock yet.
 - [shared_particleinstance struct SteeringSound](../Include/Common/shared_particleinstance.md#struct-steeringsound): No docblock yet.
-- [shared_particleinstance struct SteeringOwner](../Include/Common/shared_particleinstance.md#struct-steeringowner): No docblock yet.
-- [shared_particleinstance struct SteeringTarget](../Include/Common/shared_particleinstance.md#struct-steeringtarget): No docblock yet.
-- [shared_particleinstance struct SteeringSettings](../Include/Common/shared_particleinstance.md#struct-steeringsettings): No docblock yet.
-- [shared_particleinstance struct SteeringDescriptor](../Include/Common/shared_particleinstance.md#struct-steeringdescriptor): No docblock yet.
-- [shared_particleinstance struct SteeringParticle](../Include/Common/shared_particleinstance.md#struct-steeringparticle): No docblock yet.
 
 ## Include/Common/shared_scratch.h
 
@@ -2046,7 +2032,7 @@ Page: [small_records](../Include/Common/small_records.md)
 - [small_records struct ALFilter_s14](../Include/Common/small_records.md#struct-alfilter_s14): No docblock yet.
 - [small_records struct Triple](../Include/Common/small_records.md#struct-triple): No docblock yet.
 - [small_records struct ApproachLocation](../Include/Common/small_records.md#struct-approachlocation): No docblock yet.
-- [small_records struct ScalarFloatView](../Include/Common/small_records.md#struct-scalarfloatview): No docblock yet.
+- [small_records struct ScalarFloat](../Include/Common/small_records.md#struct-scalarfloat): No docblock yet.
 
 ## Include/Common/snapshot_actor.h
 
@@ -2109,7 +2095,6 @@ Page: [textlayermetrics](../Include/Common/textlayermetrics.md)
 
 - [textlayermetrics struct LayeredText](../Include/Common/textlayermetrics.md#struct-layeredtext): No docblock yet.
 - [textlayermetrics struct StyledMenuTextPanel](../Include/Common/textlayermetrics.md#struct-styledmenutextpanel): No docblock yet.
-- [textlayermetrics struct PakMenuInputStateView](../Include/Common/textlayermetrics.md#struct-pakmenuinputstateview): No docblock yet.
 - [textlayermetrics struct PreviewWidget](../Include/Common/textlayermetrics.md#struct-previewwidget): No docblock yet.
 - [textlayermetrics struct MenuCharacterPreviewState](../Include/Common/textlayermetrics.md#struct-menucharacterpreviewstate): No docblock yet.
 - [textlayermetrics struct PakMenuVirtualNode](../Include/Common/textlayermetrics.md#struct-pakmenuvirtualnode): No docblock yet.
@@ -2140,7 +2125,6 @@ Page: [track_spline](../Include/Common/track_spline.md)
 
 - [track_spline struct TrackTimedItemEvent](../Include/Common/track_spline.md#struct-tracktimeditemevent): No docblock yet.
 - [track_spline struct TriggerStateBitDescriptor](../Include/Common/track_spline.md#struct-triggerstatebitdescriptor): No docblock yet.
-- [track_spline struct Tables](../Include/Common/track_spline.md#struct-tables): No docblock yet.
 - [track_spline struct TrackOverlayNamedEntry](../Include/Common/track_spline.md#struct-trackoverlaynamedentry): No docblock yet.
 - [track_spline struct SplineNode](../Include/Common/track_spline.md#struct-splinenode): No docblock yet.
 - [track_spline struct Spline](../Include/Common/track_spline.md#struct-spline): No docblock yet.
@@ -2177,7 +2161,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
 - [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
-- [vector4f struct WeaponGlobalRuntimeView](../Include/Common/vector4f.md#struct-weaponglobalruntimeview): No docblock yet.
 - [vector4f struct TurretRiderTargetView](../Include/Common/vector4f.md#struct-turretridertargetview): No docblock yet.
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
@@ -2770,7 +2753,6 @@ Page: [control](../Source/Engine/control.md)
 - [control struct RandomCurve](../Source/Engine/control.md#struct-randomcurve): Curve that picks a random value.
 - [control struct MenuMarker](../Source/Engine/control.md#struct-menumarker): Marker widget of a menu.
 - [control struct ScreenScenarioSetupSelectPreviousCatalogueCategory](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscataloguecategory): Scenario setup screen as the previous catalogue category step sees it.
-- [control struct G](../Source/Engine/control.md#struct-g): Scenario setup screen words that the flicker widget code reads.
 - [control struct VersusResultsScreen](../Source/Engine/control.md#struct-versusresultsscreen): Versus results screen.
 - [control struct ScreenScenarioSetupSelectPreviousCatalogueItem](../Source/Engine/control.md#struct-screenscenariosetupselectpreviouscatalogueitem): Scenario setup screen as the previous catalogue item step sees it.
 - [control struct Cup](../Source/Engine/control.md#struct-cup): Progress through a cup.
@@ -2801,7 +2783,6 @@ Page: [events](../Source/Engine/events.md)
 - [events struct Shared_DamageParameters](../Source/Engine/events.md#struct-shared_damageparameters): Damage packet passed by value to the area-hit callbacks.
 - [events struct EventCallbackEntry](../Source/Engine/events.md#struct-eventcallbackentry): Entry of the event callback table.
 - [events struct ActorEventsSpawnRiderImpactEffect](../Source/Engine/events.md#struct-actoreventsspawnriderimpacteffect): Actor fields the rider impact effect reads.
-- [events struct Carrier](../Source/Engine/events.md#struct-carrier): Carrier slot that holds an object together with its shield.
 - [events struct Vec4s](../Source/Engine/events.md#struct-vec4s): Four signed 16-bit values.
 - [events struct s_CEventValueFormat7a](../Source/Engine/events.md#struct-s_ceventvalueformat7a): Event value that starts a camera fade.
 
@@ -2885,7 +2866,7 @@ Page: [link](../Source/Engine/link.md)
 
 Page: [map](../Source/Engine/map.md)
 
-- [map struct MapBlockAllocatorView](../Source/Engine/map.md#struct-mapblockallocatorview): View of a block allocator for matrices.
+- [map struct MapBlockAllocator](../Source/Engine/map.md#struct-mapblockallocator): View of a block allocator for matrices.
 
 ## Include/Engine/particle.h
 
@@ -2895,9 +2876,6 @@ Page: [particle](../Source/Engine/particle.md)
 - [particle struct ParticleActionPair](../Source/Engine/particle.md#struct-particleactionpair): Effect action arguments.
 - [particle particleCameraScale](../Source/Engine/particle.md#particlecamerascale): Returns the size scale of a particle seen through a camera. A descriptor with flag 4 scales with distance, ramping between PARTICLE_DEPTH_RAMP_START and PARTICLE_DEPTH_RAMP_END (others use 1), then the result is corrected for the camera's vertical field of view against the 47.5 degree default.
 - [particle struct EmitterActionTable](../Source/Engine/particle.md#struct-emitteractiontable): Per-surface action table of an emitter model.
-- [particle struct EmitterModel](../Source/Engine/particle.md#struct-emittermodel): Model of a particle emitter.
-- [particle struct ParticleEmitter](../Source/Engine/particle.md#struct-particleemitter): Particle emitter actor of type 1054.
-- [particle struct EmitterWorld](../Source/Engine/particle.md#struct-emitterworld): Effect world that lists the particle emitters.
 - [particle struct ParticleContactState](../Source/Engine/particle.md#struct-particlecontactstate): Shared scratch record of the last particle contact.
 
 ## Include/Engine/rumble.h
@@ -2974,7 +2952,6 @@ Page: [archivedata](../Include/Frontend/archivedata.md)
 
 Page: [Include/Frontend/frontend](../Include/Frontend/frontend.md)
 
-- [Include/Frontend/frontend struct Pool](../Include/Frontend/frontend.md#struct-pool): Resource node pool: word 0 is the free-node count, word 0x11 the frame stamp; the cache record g_resourceRecencyList sits 0xBCC bytes below.
 - [Include/Frontend/frontend struct FrontendArchiveHandleView](../Include/Frontend/frontend.md#struct-frontendarchivehandleview): Partial view of a frontend object whose only named field is the archive handle at offset 0x2C.
 - [Include/Frontend/frontend struct FieldRow](../Include/Frontend/frontend.md#struct-fieldrow): One 12 byte row of a frontend table that leads with a value word.
 - [Include/Frontend/frontend struct sm_font_char](../Include/Frontend/frontend.md#struct-sm_font_char): Font records contain a four-byte header and 147 eight-byte glyph records.
@@ -3444,7 +3421,6 @@ Page: [pak_action_prompt](../Include/Menu/pak_action_prompt.md)
 
 Page: [pak_directory_views](../Include/Menu/pak_directory_views.md)
 
-- [pak_directory_views struct Device](../Include/Menu/pak_directory_views.md#struct-device): An opaque 0x68 byte pak device record.
 - [pak_directory_views struct PakDirectory](../Include/Menu/pak_directory_views.md#struct-pakdirectory): A pak directory with its free note count and its 16 note states.
 
 ## Include/Menu/pak_load.h
@@ -3578,10 +3554,10 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 - [teammenu struct CBarrel_t](../Include/Menu/teammenu.md#struct-cbarrel_t): The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
 - [teammenu struct TeamMenuPlayerControllerView](../Include/Menu/teammenu.md#struct-teammenuplayercontrollerview): Partial view of a player whose controller pointer sits at offset 0x698.
 - [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
-- [teammenu struct TeamMenuSlotView](../Include/Menu/teammenu.md#struct-teammenuslotview): One slot of the team wheel with its team, angle, angular velocity and scale.
+- [teammenu struct TeamMenuSlot](../Include/Menu/teammenu.md#struct-teammenuslot): One slot of the team wheel with its team, angle, angular velocity and scale.
 - [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
 - [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
-- [teammenu struct TeamMenuIconView](../Include/Menu/teammenu.md#struct-teammenuiconview): One icon of the team wheel with its slot, position, icon and size.
+- [teammenu struct TeamMenuIcon](../Include/Menu/teammenu.md#struct-teammenuicon): One icon of the team wheel with its slot, position, icon and size.
 - [teammenu struct TeamMenuPlayerLinksView](../Include/Menu/teammenu.md#struct-teammenuplayerlinksview): Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
 - [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
 - [teammenu struct StickInput](../Include/Menu/teammenu.md#struct-stickinput): Partial view of a controller input whose stick x and y sit at offset 0xC6.
@@ -3787,7 +3763,7 @@ Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
 Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpolatedtrail.md)
 
-- [particle_spawninterpolatedtrail struct ResourcePayloadSizeView](../Include/Render/particle_spawninterpolatedtrail.md#struct-resourcepayloadsizeview): Resource payload and its size.
+- [particle_spawninterpolatedtrail struct ResourcePayloadSize](../Include/Render/particle_spawninterpolatedtrail.md#struct-resourcepayloadsize): Resource payload and its size.
 - [particle_spawninterpolatedtrail struct RncCompressedResourceHeaderView](../Include/Render/particle_spawninterpolatedtrail.md#struct-rnccompressedresourceheaderview): Header of a compressed resource.
 
 ## Include/Render/player_controller_reset_views.h
@@ -3844,10 +3820,7 @@ Page: [shared_reactioninteraction](../Include/Render/shared_reactioninteraction.
 Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md)
 
 - [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): Player field that selects the force marker model.
-- [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): Player field of the weapon transition.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): Player view matrix of the force marker.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerOwnerView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerownerview): Player field that holds the transform owner.
 
 ## Include/Resmgr/resmgr_string_memory.h
 
@@ -3942,7 +3915,6 @@ Page: [timed_effect_and_item_menu_views](../Include/System/timed_effect_and_item
 
 Page: [archive_image_records](../Include/Texture/archive_image_records.md)
 
-- [archive_image_records struct ArchiveTextureDataEntryView](../Include/Texture/archive_image_records.md#struct-archivetexturedataentryview): Entry of the archive texture data.
 - [archive_image_records struct ImageHeader](../Include/Texture/archive_image_records.md#struct-imageheader): Header of an image.
 
 ## Include/Texture/cache_recycleloadrequest.h
@@ -4046,7 +4018,7 @@ Page: [x_math](../Source/Ui/XFiles/x_math.md)
 
 - [x_math struct RotationMatrixWords](../Source/Ui/XFiles/x_math.md#struct-rotationmatrixwords): A rotation matrix addressed as individual floats.
 - [x_math struct MatrixRecord](../Source/Ui/XFiles/x_math.md#struct-matrixrecord): Matrix constructor record: four header words precede the 4x4 matrix.
-- [x_math struct Matrix3x4View](../Source/Ui/XFiles/x_math.md#struct-matrix3x4view): The first three rows of a matrix.
+- [x_math struct Matrix3x4](../Source/Ui/XFiles/x_math.md#struct-matrix3x4): The first three rows of a matrix.
 
 ## Include/WeaponStateTables/weapon_state_tables.h
 
@@ -4063,7 +4035,6 @@ Page: [aim_types](../Include/Weapons/aim_types.md)
 - [aim_types struct AimController](../Include/Weapons/aim_types.md#struct-aimcontroller): Controller field used for aiming.
 - [aim_types struct AimView](../Include/Weapons/aim_types.md#struct-aimview): View fields used for aiming.
 - [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): Weapon fields used for aiming.
-- [aim_types struct AimHit](../Include/Weapons/aim_types.md#struct-aimhit): Hit used for aiming.
 - [aim_types struct AimPlayer](../Include/Weapons/aim_types.md#struct-aimplayer): Player fields used for aiming.
 
 ## Include/Weapons/player_inventory.h
@@ -4142,7 +4113,7 @@ Page: [onscrn](../Source/onscrn.md)
 - [onscrn struct LoadedImageTable](../Source/onscrn.md#struct-loadedimagetable): Loaded image resource: an eight-byte header followed by count eight-byte entries. Header bytes +2..+7 still require resource-format provenance.
 - [onscrn struct TextureTileBlock](../Source/onscrn.md#struct-texturetileblock): One tile block of a texture.
 - [onscrn struct TextureTileGrid](../Source/onscrn.md#struct-texturetilegrid): Grid of texture tile blocks.
-- [onscrn struct ResourceView](../Source/onscrn.md#struct-resourceview): Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
+- [onscrn struct ResolvedImageResource](../Source/onscrn.md#struct-resolvedimageresource): Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
 
 ## Include/options.h
 

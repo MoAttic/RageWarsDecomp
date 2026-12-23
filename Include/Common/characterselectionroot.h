@@ -42,8 +42,6 @@ struct PanelRecord {
 };
 
 
-struct RosterSlot;
-typedef struct RosterSlot RosterSlot;
 
 struct CharacterVariantSelectionEntry;
 /**
@@ -111,22 +109,6 @@ extern s32 Key_GetCharacterPreviewModel(s32 key);
 
 struct CharacterScreenCell;
 
-
-struct RosterSlot;
-/**
- * @behavior Views one match roster slot, exposing whether it is active, its player, kind and variant, and whether a bot fills it.
- */
-struct RosterSlot {
-    char pad00[0x78];
-    unsigned char active;
-    char pad79[6];
-    unsigned char player;
-    unsigned char kind;
-    unsigned char variant;
-    char pad82[0xF];
-    unsigned char m_IsBot;
-    char pad92[4];
-};
 
 
 

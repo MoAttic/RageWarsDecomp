@@ -23,13 +23,13 @@ void Map_ResetFramePool(void *batch) {
  * @param entryCount Number of blocks to reserve.
  * @return Address of the first reserved block, or 0.
  */
-s32 Map_ReserveEntries(struct MapBlockAllocatorView *map, s32 entryCount) {
+s32 Map_ReserveEntries(struct MapBlockAllocator *map, s32 entryCount) {
     s32 firstReservedEntry;
     firstReservedEntry = 0;
-    if ((((struct MapBlockAllocatorView *) ((s8 *) map))->remainingBlocks) >= entryCount) {
-        firstReservedEntry = (((struct MapBlockAllocatorView *) ((s8 *) map))->nextBlockAddress);
-        (((struct MapBlockAllocatorView *) ((s8 *) map))->nextBlockAddress) = (s32) (firstReservedEntry + (entryCount << 6));
-        (((struct MapBlockAllocatorView *) ((s8 *) map))->remainingBlocks) = (s32) ((((struct MapBlockAllocatorView *) ((s8 *) map))->remainingBlocks) - entryCount);
+    if ((((struct MapBlockAllocator *) ((s8 *) map))->remainingBlocks) >= entryCount) {
+        firstReservedEntry = (((struct MapBlockAllocator *) ((s8 *) map))->nextBlockAddress);
+        (((struct MapBlockAllocator *) ((s8 *) map))->nextBlockAddress) = (s32) (firstReservedEntry + (entryCount << 6));
+        (((struct MapBlockAllocator *) ((s8 *) map))->remainingBlocks) = (s32) ((((struct MapBlockAllocator *) ((s8 *) map))->remainingBlocks) - entryCount);
     }
     return firstReservedEntry;
 }

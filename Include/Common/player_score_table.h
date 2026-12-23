@@ -45,9 +45,6 @@ struct ScoredPlayerRecord {
 };
 
 
-struct PlayerForceMarkerHandleView;
-typedef struct PlayerForceMarkerHandleView PlayerForceMarkerHandleView;
-
 struct Timer;
 /**
  * @behavior Tracks a damage effect that applies a per frame amount over the frames remaining, with its total and issued damage.
@@ -67,21 +64,12 @@ struct PlayerEffectTimerSet;
 
 
 
-struct PlayerForceMarkerHandleView;
-
-
 extern void Playerai_DrawForceMarker(char *player);
 
 struct PlayerEffectTimerSet;
 typedef struct PlayerEffectTimerSet PlayerEffectTimerSet;
 
-struct PlayerWeaponTransitionParameterView;
-
-
-
 struct PlayerForceMarkerMatrixView;
-
-struct PlayerForceMarkerOwnerView;
 
 struct Context;
 struct ScoredPlayerRecord;
@@ -96,19 +84,12 @@ struct Context {
 };
 
 
-struct PlayerForceMarkerOwnerView;
-typedef struct PlayerForceMarkerOwnerView PlayerForceMarkerOwnerView;
-
 extern float g_playerImpulseScale;
 
 struct Context;
 typedef struct Context Context;
 
 extern void *Playerai_FindHighestScoringOtherPlayer(struct Context *context);
-
-
-struct PlayerWeaponTransitionParameterView;
-typedef struct PlayerWeaponTransitionParameterView PlayerWeaponTransitionParameterView;
 
 
 struct PlayerForceMarkerMatrixView;

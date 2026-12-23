@@ -292,7 +292,7 @@ Returns: The angle step to apply this frame.
 ### Cteamselect_DrawTeamIcons
 
 ```c
-void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, Player *player);
+void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 count, Player *player);
 ```
 
 Draws the four team icons with the selected one highlighted and the select team text.

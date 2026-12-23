@@ -54,14 +54,6 @@ typedef struct Hook Hook;
 
 
 
-struct WeaponGlobalRuntimeView;
-/**
- * @behavior View of the global weapon runtime state exposing its class mode value.
- */
-struct WeaponGlobalRuntimeView {
-    int classMode;
-};
-
 
 
 struct NavigationNodeCostView;

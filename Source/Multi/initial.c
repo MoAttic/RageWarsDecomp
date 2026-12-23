@@ -199,7 +199,7 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
         if (Control_IsAButtonPressed(profile) != 0) {
             settings->active = 1;
             g_gameSettings.defaults.slot = i;
-            menu->input = (struct PakMenuInputStateView *)profile;
+            menu->input = profile;
             break;
         }
     }

@@ -4516,7 +4516,7 @@ void Playerai_StopSecondaryAttachedSound(void *player) {
  * @behavior The player enters the transition state and carries the given parameter into it.
  */
 void Playerai_StartTransitionState(void *player, s32 transitionParameter) {
-    (((struct PlayerWeaponTransitionParameterView *) player)->transitionParameter) = transitionParameter;
+    (((Player *) player)->transitionParameter) = transitionParameter;
     Player_SetPlayerState(player, player, 16);
 }
 
@@ -4548,7 +4548,7 @@ void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
     CVector3 *input_ptr;
     MatrixF *matrix_ptr;
 
-    PlayerForceMarkerOwnerView *object = player;
+    Player *object = player;
     PlayerForceMarkerMatrixView *owner;
 
     input = *point;
@@ -4746,7 +4746,7 @@ int Playerai_HasForceMarker(char *object) {
  * @behavior The player's force marker shows in the world in the style its selector picked.
  */
 void Playerai_DrawForceMarker(char *player) {
-    PlayerForceMarkerHandleView *object = player;
+    Player *object = (Player *)player;
     s32 index;
 
     if (object->forceMarkerModelSelector != 0) {
@@ -5114,7 +5114,7 @@ void Playerai_DrawCachedModelAndShadow(void *actorIn, s32 shadowMode) {
  * @behavior A player takes on the motion effects of the object it rides or stands on.
  */
 void Playerai_SetInheritedMotionFlags(void *player, void *source, s32 enabled) {
-    PlayerDamageOverTimeView *object = player;
+    Player *object = player;
     LevelActor *argument = source;
     s32 flags;
     s32 flag_1000;
@@ -7815,8 +7815,8 @@ float g_playerForceMarkerProjectionScale = 0.5f;
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /* The damage timer unit scale (g_playerDamageTimerConstants[1]), frame scale and frame default. */
 float k_PlayerDrawtintedplayerEncodedWordsBlock2 = 256.0f;
-struct ScalarFloatView g_playerDamageTimerFrameScale = { 11.0f };
-struct ScalarFloatView g_playerDamageTimerFrameDefault = { 255744.0f };
+struct ScalarFloat g_playerDamageTimerFrameScale = { 11.0f };
+struct ScalarFloat g_playerDamageTimerFrameDefault = { 255744.0f };
 #endif
 
 /* US light heights and ammo icon offsets player.cpp reads; the reference holds them at the fact addresses (v7). */

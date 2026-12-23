@@ -44,10 +44,10 @@ Behavior:
 
 - The tile loader reads the columns, rows and blocks of the grid through this layout.
 
-### struct ResourceView
+### struct ResolvedImageResource
 
 ```c
-struct ResourceView
+struct ResolvedImageResource
 ```
 
 Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.

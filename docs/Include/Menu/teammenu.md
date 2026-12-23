@@ -56,10 +56,10 @@ Behavior:
 
 - Places one weapon icon on the wheel.
 
-### struct TeamMenuSlotView
+### struct TeamMenuSlot
 
 ```c
-struct TeamMenuSlotView
+struct TeamMenuSlot
 ```
 
 One slot of the team wheel with its team, angle, angular velocity and scale.
@@ -92,10 +92,10 @@ Behavior:
 
 - Tells the team wheel which team an entry stands for and whether it can be chosen.
 
-### struct TeamMenuIconView
+### struct TeamMenuIcon
 
 ```c
-struct TeamMenuIconView
+struct TeamMenuIcon
 ```
 
 One icon of the team wheel with its slot, position, icon and size.

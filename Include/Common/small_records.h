@@ -141,10 +141,10 @@ typedef struct { CVector3 pos; s32 room; } ApproachLocation;
 /**
  * @behavior View of a record whose only field is a single float value.
  */
-struct ScalarFloatView {
+struct ScalarFloat {
     f32 value;
 };
 
-typedef struct ScalarFloatView ScalarFloatView;
+typedef struct ScalarFloat ScalarFloat;
 
 #endif

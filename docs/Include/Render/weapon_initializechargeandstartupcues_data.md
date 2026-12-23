@@ -20,30 +20,6 @@ Behavior:
 
 - Weapon startup reads the five effect timers through this layout.
 
-### struct PlayerForceMarkerHandleView
-
-```c
-struct PlayerForceMarkerHandleView
-```
-
-Player field that selects the force marker model.
-
-Behavior:
-
-- Weapon startup reads the model selector through this layout.
-
-### struct PlayerWeaponTransitionParameterView
-
-```c
-struct PlayerWeaponTransitionParameterView
-```
-
-Player field of the weapon transition.
-
-Behavior:
-
-- Weapon startup reads the transition parameter through this layout.
-
 ### struct PlayerForceMarkerMatrixView
 
 ```c
@@ -55,18 +31,6 @@ Player view matrix of the force marker.
 Behavior:
 
 - Weapon startup reads the view matrix through this layout.
-
-### struct PlayerForceMarkerOwnerView
-
-```c
-struct PlayerForceMarkerOwnerView
-```
-
-Player field that holds the transform owner.
-
-Behavior:
-
-- Weapon startup reaches the transform owner through this layout.
 
 ## Functions
 

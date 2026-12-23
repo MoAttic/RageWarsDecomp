@@ -185,7 +185,7 @@ typedef struct Shared_World {
     void *warpDestinationsResourceHandle; /* +0x10C */
     u8 unknown110[0x10];
     Gfx *cachedDisplayLists[2]; /* +0x120: opaque and flag-4 prop passes */
-    struct MapBlockAllocatorView matrixPool; /* +0x128 */
+    struct MapBlockAllocator matrixPool; /* +0x128 */
     struct LevelActor *actors; /* 0x138 */
     s32 createdActorCount; /* 0x13C: constructed prefix */
     s32 actorCapacity; /* 0x140: allocated actor extent */

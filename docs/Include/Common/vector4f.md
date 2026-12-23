@@ -44,18 +44,6 @@ Behavior:
 
 - Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
 
-### struct WeaponGlobalRuntimeView
-
-```c
-struct WeaponGlobalRuntimeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of the global weapon runtime state exposing its class mode value.
-
 ### struct TurretRiderTargetView
 
 ```c

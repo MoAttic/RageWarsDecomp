@@ -200,10 +200,10 @@ Behavior:
 
 - Approach target holding a world position and the room it lies in.
 
-### struct ScalarFloatView
+### struct ScalarFloat
 
 ```c
-struct ScalarFloatView
+struct ScalarFloat
 ```
 
 No docblock yet.

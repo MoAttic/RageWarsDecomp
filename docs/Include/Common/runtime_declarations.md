@@ -404,18 +404,6 @@ Behavior:
 
 - Model preview screen state that is read either as the cursor, window and stat text fields or as the model workspace at offset 0xC8.
 
-### struct Motion
-
-```c
-struct Motion
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial actor motion view that exposes the heading and two rate values.
-
 ### struct VoicePitchMotion
 
 ```c
@@ -547,18 +535,6 @@ No docblock yet.
 Behavior:
 
 - Patrol view of an actor that reaches its PatrolPlayer at offset 0x1D8.
-
-### struct PatrolRouteSet
-
-```c
-struct PatrolRouteSet
-```
-
-No docblock yet.
-
-Behavior:
-
-- Patrol route set view that exposes the pointer to the route count at offset 0x7C.
 
 ### struct PickupGoalControllerView
 

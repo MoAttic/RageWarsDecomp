@@ -8,10 +8,10 @@ Source: `Include/Render/particle_spawninterpolatedtrail.h`
 
 ## Data
 
-### struct ResourcePayloadSizeView
+### struct ResourcePayloadSize
 
 ```c
-struct ResourcePayloadSizeView
+struct ResourcePayloadSize
 ```
 
 Resource payload and its size.

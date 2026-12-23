@@ -68,18 +68,6 @@ Behavior:
 
 - Aiming reads the weapon's idle and locked values through this layout.
 
-### struct AimHit
-
-```c
-struct AimHit
-```
-
-Hit used for aiming.
-
-Behavior:
-
-- Aiming reads the hit actor, point and normal through this layout.
-
 ### struct AimPlayer
 
 ```c

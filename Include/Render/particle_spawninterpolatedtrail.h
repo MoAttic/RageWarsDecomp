@@ -6,10 +6,11 @@
  * Resource payload and its size.
  * @behavior Particle code reads the payload pointer and its byte count through this layout.
  */
-struct ResourcePayloadSizeView {
+struct ResourcePayloadSize {
     void * payload;
     s32 byteCount;
 };
+typedef struct ResourcePayloadSize ResourcePayloadSize;
 /**
  * Header of a compressed resource.
  * @behavior The loader reads the method, the decoded size and the packed size of a compressed resource through this layout.

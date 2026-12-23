@@ -140,18 +140,6 @@ Behavior:
 
 - Pair of three-entry lists of ParticleKindIdEntry pointers that name the first and second particle kind sets.
 
-### struct Shared_ParticleTarget
-
-```c
-struct Shared_ParticleTarget
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an actor that a particle attaches to, exposing kind, position, draw matrices, bones, flags, health and a hit callback.
-
 ### struct Shared_Particle
 
 ```c
@@ -195,66 +183,6 @@ No docblock yet.
 Behavior:
 
 - Sound view used by particle steering that holds a handle and an id.
-
-### struct SteeringOwner
-
-```c
-struct SteeringOwner
-```
-
-No docblock yet.
-
-Behavior:
-
-- Owner view used by particle steering that exposes the owning player pointer at offset 0x1D8.
-
-### struct SteeringTarget
-
-```c
-struct SteeringTarget
-```
-
-No docblock yet.
-
-Behavior:
-
-- Target view used by particle steering that exposes an anchor position and the current position.
-
-### struct SteeringSettings
-
-```c
-struct SteeringSettings
-```
-
-No docblock yet.
-
-Behavior:
-
-- Motion settings view used by particle steering that holds the acceleration and speed halfwords.
-
-### struct SteeringDescriptor
-
-```c
-struct SteeringDescriptor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Descriptor view used by particle steering that points at the motion settings at offset 0x30.
-
-### struct SteeringParticle
-
-```c
-struct SteeringParticle
-```
-
-No docblock yet.
-
-Behavior:
-
-- Particle view used by steering that exposes position, velocity, flags, descriptor, owner, target, time, direction and sound.
 
 ## Functions
 

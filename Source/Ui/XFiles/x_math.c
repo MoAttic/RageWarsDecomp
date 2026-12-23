@@ -2611,7 +2611,7 @@ void XMath_ScaleMatrixUniformly(void *matrix, f32 scale) {
  * @param matrix matrix to change.
  * @behavior Removes any rotation from a matrix while keeping its translation.
  */
-void XMath_ResetMatrixRotation(Matrix3x4View *matrix) {
+void XMath_ResetMatrixRotation(Matrix3x4 *matrix) {
     s32 col;
     s32 row;
 

@@ -195,32 +195,6 @@ struct Shared_Particle;
 
 
 
-struct Shared_ParticleTarget;
-/**
- * @behavior Partial view of an actor that a particle attaches to, exposing kind, position, draw matrices, bones, flags, health and a hit callback.
- */
-struct Shared_ParticleTarget {
-    u8 kind;
-    char reserved1[0x7];
-    CVector3 position; /* 0x08 */
-    char reserved14[0x4];
-    s32 *category;
-    char reserved1C[0x98];
-    struct FixedPointMatrix *drawMatrices; /* 0xB4: one per skeleton node (CGameObjectInstance_t m_pmtDrawMtxs) */
-    struct FixedPointMatrix *bones;
-    char padBC[0x44];
-    s32 flags;
-    char pad104[0x6C];
-    s32 stateFlags;
-    s32 health;
-    char pad178[0x2C];
-    s8 typeCode;
-    char reserved1A5[0xE3];
-    void (*callback)(struct Shared_ParticleTarget *, s32 *, void *);
-    char reserved28C[0x1158];
-    s32 extraUses;
-};
-
 
 extern float g_particleOwnerImpactDuration;
 
@@ -403,26 +377,6 @@ typedef struct ParticleKindEntrySets ParticleKindEntrySets;
  * @behavior Sound view used by particle steering that holds a handle and an id.
  */
 typedef struct SteeringSound {u32 header[2];s32 handle,id;} SteeringSound;
-/**
- * @behavior Owner view used by particle steering that exposes the owning player pointer at offset 0x1D8.
- */
-typedef struct SteeringOwner {u8 pad0[0x1D8];void *player;} SteeringOwner;
-/**
- * @behavior Target view used by particle steering that exposes an anchor position and the current position.
- */
-typedef struct SteeringTarget {u8 pad0[8];CVector3 anchor;u8 pad14[0x23C];CVector3 position;} SteeringTarget;
-/**
- * @behavior Motion settings view used by particle steering that holds the acceleration and speed halfwords.
- */
-typedef struct SteeringSettings {u8 pad0[0x10];u16 acceleration,speed;} SteeringSettings;
-/**
- * @behavior Descriptor view used by particle steering that points at the motion settings at offset 0x30.
- */
-typedef struct SteeringDescriptor {u8 pad0[0x30];SteeringSettings *motion;} SteeringDescriptor;
-/**
- * @behavior Particle view used by steering that exposes position, velocity, flags, descriptor, owner, target, time, direction and sound.
- */
-typedef struct SteeringParticle {u8 pad0[8];CVector3 position;u8 pad14[8];CVector3 velocity;u8 pad28[0x34];u32 flags;u8 pad60[0xB8];SteeringDescriptor *descriptor;u8 pad11C[0x10];SteeringOwner *owner;u8 pad130[4];SteeringTarget *target;u8 pad138[8];f32 time;u8 pad144[0x30];CVector3 direction;u8 pad180[0x39];s8 steeringFlagB9;s8 steeringFlagBA;u8 pad1BB[0x21];SteeringSound *sound;} SteeringParticle;
 extern void *SoundVoicePool_PlaySpatialSound(void *,s32,CVector3 *,void *,s32);
 
 void Particle_SteerToward(struct Shared_Particle *, CVector3 *);

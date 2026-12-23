@@ -8,10 +8,10 @@ Source: `Include/Engine/map.h`, `Source/Engine/map.c`
 
 ## Data
 
-### struct MapBlockAllocatorView
+### struct MapBlockAllocator
 
 ```c
-struct MapBlockAllocatorView
+struct MapBlockAllocator
 ```
 
 View of a block allocator for matrices.
@@ -41,7 +41,7 @@ Parameters:
 ### Map_ReserveEntries
 
 ```c
-s32 Map_ReserveEntries(struct MapBlockAllocatorView *map, s32 entryCount);
+s32 Map_ReserveEntries(struct MapBlockAllocator *map, s32 entryCount);
 ```
 
 Reserves consecutive 64-byte blocks from the block allocator.

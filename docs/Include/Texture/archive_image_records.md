@@ -8,18 +8,6 @@ Source: `Include/Texture/archive_image_records.h`
 
 ## Data
 
-### struct ArchiveTextureDataEntryView
-
-```c
-struct ArchiveTextureDataEntryView
-```
-
-Entry of the archive texture data.
-
-Behavior:
-
-- The texture loader reads the flags of an entry through this layout.
-
 ### struct ImageHeader
 
 ```c

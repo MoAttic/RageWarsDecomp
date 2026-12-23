@@ -8,18 +8,6 @@ Source: `Include/Menu/pak_directory_views.h`
 
 ## Data
 
-### struct Device
-
-```c
-struct Device
-```
-
-An opaque 0x68 byte pak device record.
-
-Behavior:
-
-- Reserves the space of one controller pak device that the pak code passes around as one block.
-
 ### struct PakDirectory
 
 ```c

@@ -35,9 +35,9 @@ s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed) {
     s32 succeeded;
     u8 compressionMethod;
     void **block;
-    ResourcePayloadSizeView *sourceBlock;
+    ResourcePayloadSize *sourceBlock;
     RncCompressedResourceHeaderView *packedHeader;
-    ResourcePayloadSizeView *copySourceBlock;
+    ResourcePayloadSize *copySourceBlock;
     sourceBlock = *handle;
     packedHeader = sourceBlock->payload;
     if ((packedHeader->magicAndMethod & ~0xFF) == 0x524E4300) {

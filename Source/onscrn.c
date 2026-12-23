@@ -915,7 +915,7 @@ void OnScreen_LoadFontTexture(void) {
     LoadedImageTable **handle;
     LoadedImageTable *table;
     ImageTableEntry *entry;
-    ResourceView view;
+    ResolvedImageResource view;
     u8 entryTag;
     s32 remainder;
     void *result;

@@ -52,7 +52,6 @@ extern unsigned char g_unreadByte;
 #include "Common/globals.h"
 #include "Menu/Items/Batch/batch_symbols.h"
 
-struct EmitterModel;
 struct MinigunTextLayout;
 struct ParticleContactState;
 struct EffectSystem;
@@ -258,32 +257,6 @@ void Particle_SpawnInterpolatedTrail(struct Shared_Particle *actor);
 typedef struct EmitterActionTable {
     struct IntPair params[14]; u16 animation[14], effect[14], sound[14];
 } EmitterActionTable;
-
-/**
- * Model of a particle emitter.
- *
- * @behavior Holds the pointer to the emitter's per-surface action table.
- */
-typedef struct EmitterModel { u8 pad[0x18]; EmitterActionTable *actions; } EmitterModel;
-
-/**
- * Particle emitter actor of type 1054.
- *
- * @behavior Holds the emitter type, position, flags, model, owner, reference counters, effect, animation, link state and the next emitter of the list.
- */
-typedef struct ParticleEmitter {
-    u8 pad[4]; u16 type; u8 pad6[2]; CVector3 position;
-    u8 pad14[0x48]; u32 flags; u8 pad60[0xB8]; struct EmitterModel *model;
-    u8 pad11C[0x10]; s32 owner; s32 *refs; u8 pad134[4]; s32 effect;
-    u8 pad13C[0x94]; s8 animation; u8 pad1D1[8]; u8 linked;
-    u8 pad1DA[0xA]; void *list; u8 pad1E8[4]; struct ParticleEmitter *next;
-} ParticleEmitter;
-/**
- * Effect world that lists the particle emitters.
- *
- * @behavior Holds the free and active emitter lists and the pointer to the emitter actors.
- */
-typedef struct EmitterWorld { u8 pad[0xFC00]; u8 freeList[20], activeList[20], padFC28[0x14]; ParticleEmitter *actors; } EmitterWorld;
 
 /**
  * Shared scratch record of the last particle contact.

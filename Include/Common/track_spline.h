@@ -50,15 +50,6 @@ struct TriggerStateBitDescriptor {
     u8 bitIndex; /* 0x13: persistent trigger bit */
 };
 
-struct Tables;
-/**
- * @behavior Partial view of a track owner exposing two trigger state bit descriptor pointers at offset 0x11D0.
- */
-struct Tables {
-    char pad0[0x11D0];
-    struct TriggerStateBitDescriptor *items[2];
-};
-
 
 
 
@@ -80,8 +71,6 @@ extern void Menu_AssignBit(u8 *bits, s32 n, s32 set);
 
 extern float g_trackStartTargetFallbackX;
 
-struct Tables;
-typedef struct Tables Tables;
 
 extern u32 Menu_TestBit(u8 *bits, s32 index);
 

@@ -5,7 +5,7 @@
 #include "Common/matrixrecord.h"
 struct MatrixRecord;
 struct Matrix;
-struct Matrix3x4View;
+struct Matrix3x4;
 struct PlaneEquation;
 struct RotationMatrixWords;
 struct Triple;
@@ -80,12 +80,13 @@ typedef struct MatrixRecord {
  * The first three rows of a matrix.
  * @behavior Exposes the rotation and translation rows of a matrix so the reset rotation routine can overwrite them.
  */
-struct Matrix3x4View {
+struct Matrix3x4 {
     f32 m[3][4];
 };
+typedef struct Matrix3x4 Matrix3x4;
 
 extern void XMath_GetMatrixTranslation(char *object, float *output);
-extern void XMath_ResetMatrixRotation(struct Matrix3x4View *matrix);
+extern void XMath_ResetMatrixRotation(struct Matrix3x4 *matrix);
 extern void XMath_SetMatrixScaleDiagonal(struct Matrix *matrix, CVector3 *scale);
 extern void XMath_AddMatrixTranslation(struct Matrix *matrix, void *translation);
 extern void XMath_ClearMatrixTranslation(struct Matrix *matrix);

@@ -46,20 +46,6 @@ typedef struct Shade Shade;
 
 
 
-struct Transform;
-/**
- * @behavior Views an actor transform as a fixed point matrix, whose translation is the three position halfwords at offset 0x18.
- */
-struct Transform {
-    union {
-        FixedPointMatrix matrix;
-        struct {
-            char pad0[0x18];
-            s16 position[3];
-        };
-    };
-};
-
 extern void Fx_RibbonNoop(void);
 
 extern void Fx_ResetEffectContribution(struct EffectContribution *contribution, s32 effectId);

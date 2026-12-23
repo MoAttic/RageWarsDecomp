@@ -20,18 +20,6 @@ Behavior:
 
 - Accumulates the scale, weight and displacement that one effect contributes, and is reset per effect id.
 
-### struct Transform
-
-```c
-struct Transform
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor transform as a fixed point matrix, whose translation is the three position halfwords at offset 0x18.
-
 ### struct Shade
 
 ```c

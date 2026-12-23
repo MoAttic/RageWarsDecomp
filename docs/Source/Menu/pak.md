@@ -172,7 +172,7 @@ No docblock yet.
 ### Menu_InitializeMenu
 
 ```c
-void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, PakMenuInputStateView *input, s32 extraArgument, MessageList *owner);
+void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, struct ControllerProfile *input, s32 extraArgument, MessageList *owner);
 ```
 
 Builds a menu from its definition.
@@ -186,6 +186,11 @@ Parameters:
 - `menu`: menu state to fill.
 - `allocation`: memory block that holds the entries.
 - `definition`: menu definition.
+- `openMode`: open mode stored on the menu.
+- `player`: player the menu belongs to.
+- `input`: controller state whose button words are cleared.
+- `extraArgument`: extra argument stored on the menu.
+- `owner`: list that owns the menu and supplies its context.
 
 ### Menu_MoveMenuCursor
 
