@@ -23,7 +23,10 @@ jobs:
   mirror:
     if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
+    container: debian:trixie
     steps:
+      - name: Install tools
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates python3
       - uses: actions/checkout@v4
 
       - name: Mirror docs/ to the GitHub Wiki
