@@ -56,6 +56,7 @@ static inline NavigationSearchNode *find_node(CNavData *obj, int id) {
  * Stores a node id in the first free slot of the 64 slot goal list and flags the matching search node as a goal.
  * @param obj Navigation graph with the goal list.
  * @param id Node key to add.
+ * @behavior A node becomes a path search goal, up to 64 goals at once, and later searches can end there.
  */
 void Nav_AddGoalNode(CNavData *obj, int id) {
     int i;
@@ -73,6 +74,7 @@ void Nav_AddGoalNode(CNavData *obj, int id) {
  * Marks a search node as open.
  * @param navigationSearchNode Search node to change.
  * @return Always 1.
+ * @behavior The search will still expand this node.
  */
 int Nav_OpenSearchNode(void *navigationSearchNode) {
     NavigationSearchNode *node = navigationSearchNode;
@@ -84,6 +86,7 @@ int Nav_OpenSearchNode(void *navigationSearchNode) {
  * Finds the open search node with the lowest total cost and marks it as not open.
  * @param cNavData Navigation graph whose search nodes are scanned.
  * @return The lowest cost node, or null when none is open.
+ * @behavior The caller gets the most promising unexpanded node, and the search will not take it again.
  */
 void *Nav_TakeLowestCostOpenNode(void *cNavData) {
     CNavData *graph = cNavData;
@@ -115,6 +118,7 @@ void *Nav_TakeLowestCostOpenNode(void *cNavData) {
 /**
  * Marks a search node as closed, state 2.
  * @param object Search node to change.
+ * @behavior The search treats this node as expanded.
  */
 void Nav_CloseSearchNode(void *object) {
     NavigationSearchNode *node = object;
@@ -125,6 +129,7 @@ void Nav_CloseSearchNode(void *object) {
  * Reports whether a search node is open.
  * @param navigationSearchNode Search node to test.
  * @return 1 when open, otherwise 0.
+ * @behavior A nonzero result means the search has not expanded the node yet.
  */
 int Nav_IsSearchNodeOpen(void *navigationSearchNode) {
     NavigationSearchNode *node = navigationSearchNode;
@@ -135,6 +140,7 @@ int Nav_IsSearchNodeOpen(void *navigationSearchNode) {
  * Reports whether a search node is closed.
  * @param navigationSearchNode Search node to test.
  * @return 1 when closed, otherwise 0.
+ * @behavior A nonzero result means the search has already expanded the node.
  */
 int Nav_IsSearchNodeClosed(void *navigationSearchNode) {
     NavigationSearchNode *node = navigationSearchNode;
@@ -145,6 +151,7 @@ int Nav_IsSearchNodeClosed(void *navigationSearchNode) {
  * Reports whether any search node of the graph is open.
  * @param cNavData Navigation graph whose search nodes are scanned.
  * @return 1 when a node is open, otherwise 0.
+ * @behavior A nonzero result means the search still has nodes to expand, so it has not run out of routes.
  */
 s32 Nav_HasOpenSearchNodes(CNavData *cNavData) {
     CNavData *graph = cNavData;
@@ -163,6 +170,7 @@ s32 Nav_HasOpenSearchNodes(CNavData *cNavData) {
 /**
  * Clears the state word of a record.
  * @param controller Record whose state is cleared.
+ * @behavior The node is neither open nor closed afterward, as if the search had never seen it.
  */
 void Nav_ClearSearchNodeStatus(void *controller) {
     ObjRecAt28V2 *record = controller;
@@ -200,6 +208,7 @@ extern void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index);
  * Advances a committed pickup route selection through its stages: counts its kind 6 links, then appends a stage, inserts the route node or computes the centroid.
  * @param sel Selection with the stage, match count and ids.
  * @return The result of the stage handler, or 1 when no stage applies.
+ * @behavior A committed pickup route grows by one stage per call until the route node or its centroid is ready.
  */
 s32 Nav_AdvancePickupRouteSelection(Selection *sel)
 {
@@ -256,6 +265,7 @@ const unsigned int k_findFragment[3] = {
  * Records the next stage of a selection from its kind 6 link and stores the distance scaled by the facing term of the attached objects.
  * @param sel Selection with the stages and objects.
  * @return Always 0.
+ * @behavior The selection takes on a further route stage, and stages that face the attached objects count as shorter.
  */
 s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel) {
     CVector3 facing;
@@ -311,6 +321,7 @@ struct CNavData_t; extern int Portal_FindLinkIndex(struct CNavData_t *graph, int
  * Inserts the best stage's node into the selection's id list and sets the result to its point offset by the average direction.
  * @param sel Selection with the stages, ids and directions.
  * @return 0 when a node was inserted, otherwise 1.
+ * @behavior The best stage's node joins the route, and the target becomes a point shifted along the average heading.
  */
 s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
     CVector3 avg;
@@ -392,6 +403,7 @@ s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel) {
  * Computes the scaled centroid of the request's points offset from its info point and stores it in the result.
  * @param request Request with the points, count and info index.
  * @return Always 1.
+ * @behavior The request gets one aim point at the weighted middle of its points.
  */
 s32 Nav_ComputeScaledPointCentroid(ObjNavComputeScaledPointCentroid *request) {
     CVector3 sum;
@@ -430,6 +442,7 @@ s32 Nav_ComputeScaledPointCentroid(ObjNavComputeScaledPointCentroid *request) {
  * Finds the first of the request's four nodes that starts a kind 6 link and records it.
  * @param request Request with the candidate nodes.
  * @return 0 when a node was found, otherwise 1.
+ * @behavior The request notes which of its four nodes starts a special link, and a nonzero result means one was found.
  */
 int Nav_FindSpecialLinkedCandidate(ObjNavFindSpecialLinkedCandidate *request) {
     int j;
@@ -478,6 +491,7 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral);
  * Refines a launch angle by testing a ballistic arc against the destination, initializing the bounds on the first call and bisecting on later calls.
  * @param actor Actor record with the trajectory state and destination.
  * @return The iteration state result.
+ * @behavior Each call narrows the launch angle for a thrown or lobbed shot until its arc reaches the destination.
  */
 s32 Nav_RefineBallisticAim(ActorRec *actor) {
     CVector3 current;
@@ -770,6 +784,7 @@ block_88:
  * @param scale Launch speed scale.
  * @param lateral Vertical acceleration of the arc.
  * @return 1 when the arc is obstructed, otherwise 0.
+ * @behavior A nonzero result means geometry blocks the shot's arc, so the computer player will not fire it.
  */
 s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
     CVector3 current;
@@ -876,6 +891,7 @@ void *const g_navBallisticArcCodePointer[1] = {
  * Decides by a random roll against the aggression whether to seek the team marker when no player holds it.
  * @param controller Pointer to the controller whose player is tested.
  * @return 1 when the marker should be sought, otherwise 0.
+ * @behavior A more aggressive computer player more often goes for a team marker that nobody holds.
  */
 s32 Nav_ShouldSeekUnclaimedTeamMarker(void **controller) {
     char *base;
@@ -902,6 +918,7 @@ s32 Nav_ShouldSeekUnclaimedTeamMarker(void **controller) {
  * Evaluates the marker search when capture the flag is on.
  * @param controller Pointer to the controller whose player is tested.
  * @return Always 1.
+ * @behavior In capture the flag a computer player decides whether to go after a marker or to stay with its current goal.
  */
 s32 Nav_EvaluateCaptureFlagMarkerSearch(void **controller) {
     if (g_gameSettings.counters.m_bCTFOn != 0) {
@@ -952,6 +969,7 @@ extern void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count);
  * Rebuilds the search for the requested goal node unless it is already reached or committed, and runs the path search.
  * @param controller Route controller with the current, requested and committed nodes.
  * @return Always 1.
+ * @behavior The computer player gets a fresh route to the goal it asked for, unless it is already there or committed to one.
  */
 s32 Nav_RebuildRequestedGoalRoute(void *controller) {
     s32 *base;
@@ -1022,6 +1040,7 @@ const unsigned int k_navIsballisticarcobstructedFragment[1] = {
 /**
  * Sets the goal weight of the nodes near effects of other players that have pickup value.
  * @param arg Pointer to the controller's player.
+ * @behavior Pickups near other players' effects weigh more as goals, which draws computer players toward them.
  */
 void Nav_SetPickupGoalWeights(void *arg) {
     s32 *ctrl = &g_navigationGraph;
@@ -1071,6 +1090,7 @@ struct CNavData_t; extern s32 Portal_SearchRelatedGoalPath(struct CNavData_t *ob
  * Searches for an intermediate goal toward the destination when the current node has no direct route to it.
  * @param owner Route controller with the current and destination nodes.
  * @return Always 1.
+ * @behavior A computer player with no direct route aims for a stepping stone node on the way to its destination.
  */
 s32 Nav_UpdateRouteIntermediateGoal(NavigationRouteControllerView *owner) {
     s32 *base;
@@ -1093,6 +1113,7 @@ s32 Nav_UpdateRouteIntermediateGoal(NavigationRouteControllerView *owner) {
 /**
  * Sets the cost of the search node of each of the ten listed actors to the default cost.
  * @param actor Controller with the actor list.
+ * @behavior Nodes of the listed actors go back to the standard path cost.
  */
 void Nav_SetLinkedActorNodeCosts(char *actor) {
     CNavData *table = &g_navigationGraph;
@@ -1113,6 +1134,7 @@ void Nav_SetLinkedActorNodeCosts(char *actor) {
 /**
  * Adds the tick count times 30 times the cost scale to the extra cost of each pickup goal node.
  * @param controller AI controller, unused.
+ * @behavior Pickup goals that sit unused grow costlier with time, which steers computer players toward fresher goals.
  */
 void Nav_AccumulateNodeTickCosts(struct AiController *controller) {
     NavigationSearchNode *node;
@@ -1132,6 +1154,7 @@ void Nav_AccumulateNodeTickCosts(struct AiController *controller) {
 /**
  * Adds the pickup category cost to the extra cost of each search node whose object is in a pickup category.
  * @param controller AI controller, unused.
+ * @behavior Nodes with pickups of costly categories become harder to route through.
  */
 void Nav_AddPickupCategoryCosts(struct AiController *controller) {
     CNavData *base;
@@ -1185,6 +1208,7 @@ const unsigned int k_RoutecostData[2] = {
  * Selects the pickup goal for the controller's goal set, searches a route to it and stores the route and goal.
  * @param controller Pickup goal controller with the goal set and route state.
  * @return Always 1.
+ * @behavior The computer player picks a pickup to chase and receives a route to it. A nonzero result means a route exists.
  */
 s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
     s32 buffer[30];
@@ -1282,6 +1306,7 @@ s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
  * Selects the pickup goal for the controller's goal set, searches a route to it and stores the route and goal.
  * @param self Pickup goal controller with the goal set and route state.
  * @return Always 1.
+ * @behavior The computer player picks a pickup to chase and receives a route to it. A nonzero result means a route exists.
  */
 int Nav_SelectPickupGoalEu(void *self) {
     PickupGoalControllerView *controller = self;
@@ -1388,6 +1413,7 @@ struct CNavData_t;
  * Adds the nodes whose object id is in the list as goals, preferring active objects, and counts them.
  * @param ids Array of 30 object ids.
  * @return The number of goals added.
+ * @behavior Every node holding a listed object becomes a goal, active objects first. The caller learns how many were added.
  */
 s32 Nav_AddPickupGoalsByObjectIds(s32 *ids) {
     s32 *base;
@@ -1431,6 +1457,7 @@ s32 Nav_AddPickupGoalsByObjectIds(s32 *ids) {
  * Searches a route to a flag pickup for a close attack brain and stores the route and object.
  * @param closeAttackBrain Brain whose route and object are set.
  * @return Always 1.
+ * @behavior A close attack bot gets a route to the nearest flag pickup. A nonzero result means one was found.
  */
 s32 Nav_SelectCloseAttackPickupGoal(CloseAttackBrain *closeAttackBrain) {
     s32 data[30];
@@ -1472,6 +1499,7 @@ s32 Nav_SelectCloseAttackPickupGoal(CloseAttackBrain *closeAttackBrain) {
  * Searches a route to the chase object and stores the goal and the route queue.
  * @param controller Route chase controller whose target and goal are set.
  * @return Always 1.
+ * @behavior The computer player gets a route to the object it is chasing. A nonzero result means one was found.
  */
 s32 Nav_SelectChaseObjectGoal(void *controller) {
     s32 data[30];
@@ -1507,6 +1535,7 @@ s32 Nav_SelectChaseObjectGoal(void *controller) {
  * Adds the stationary object nodes as goals, searches a route and stores the route and object.
  * @param controller AI controller whose route is set.
  * @return Always 1.
+ * @behavior The computer player gets a route to an object that stays in place. A nonzero result means one was found.
  */
 s32 Nav_SelectStationaryObjectGoal(AiController *controller) {
     CNavData *global;
@@ -1557,6 +1586,7 @@ s32 Nav_SelectStationaryObjectGoal(AiController *controller) {
  * Reports whether an object id is within 1722 to 1723.
  * @param objectId Object id to test.
  * @return 1 when in the range, otherwise 0.
+ * @behavior A nonzero result means the object belongs to the two item pickup category.
  */
 s32 Nav_IsPickupObjectInPairCategory(s32 objectId) {
     if (objectId < 1724) {
@@ -1571,6 +1601,7 @@ s32 Nav_IsPickupObjectInPairCategory(s32 objectId) {
  * Reports whether an object id is within 3012 to 3017.
  * @param objectId Object id to test.
  * @return 1 when in the range, otherwise 0.
+ * @behavior A nonzero result means the object belongs to the six item pickup category.
  */
 s32 Nav_IsPickupObjectInSixEntryCategory(s32 objectId) {
     if (objectId < 3018) {
@@ -1584,6 +1615,7 @@ s32 Nav_IsPickupObjectInSixEntryCategory(s32 objectId) {
 /**
  * Returns the empty result used by callers.
  * @return Always 0.
+ * @behavior Always reports no pickup goal, so a goal source that uses it never finds anything.
  */
 int Nav_PickupGoalReturnZero(void) {
     return 0;
@@ -1593,6 +1625,7 @@ int Nav_PickupGoalReturnZero(void) {
  * Maps the weapon class of a pickup to a goal class from 4 to 7.
  * @param pickupHandle Pointer to the pickup object.
  * @return The goal class.
+ * @behavior Weapon pickups fall into four goal classes, and the caller gets the class the pickup belongs to.
  */
 s32 Nav_GetWeaponPickupGoalClass(void **pickupHandle) {
     s32 weaponClassIdResult;
@@ -1615,6 +1648,7 @@ s32 Nav_GetWeaponPickupGoalClass(void **pickupHandle) {
 /**
  * Adds the nodes of inactive objects with id 1614 as goals and counts them.
  * @return The number of goals added.
+ * @behavior Spent pickups that will respawn become goals, and the caller learns how many were added.
  */
 s32 Nav_AddInactiveObjectGoals(void) {
     s32 *base;
@@ -1655,6 +1689,7 @@ static inline AiTarget *setSelectedTarget(AiController *controller, AiTarget *ta
  * Drops a dead, stunned or same team target, then keeps, picks the preferred or the nearest target and copies its position.
  * @param object AI controller whose target is updated.
  * @return The result flag of the update.
+ * @behavior A computer player drops a target that is dead, stunned or on its own team, and then keeps or picks the best one.
  */
 s32 Target_UpdateTargetSelection(void *object) {
     AiController *controller = object;
@@ -1738,6 +1773,7 @@ s32 Target_UpdateTargetSelection(void *object) {
  * Reports whether the preferred target is one of the accepted candidates.
  * @param controller AI controller with the candidates.
  * @return 1 when accepted, otherwise 0.
+ * @behavior A nonzero result means the computer player may attack its favorite target.
  */
 s32 Target_IsPreferredTargetAccepted(AiController *controller) {
     s32 i;
@@ -1757,6 +1793,7 @@ s32 Target_IsPreferredTargetAccepted(AiController *controller) {
  * Counts the candidate slots that hold an accepted target.
  * @param controller AI controller with the candidates.
  * @return The number of accepted targets.
+ * @behavior The caller learns how many targets the computer player may attack.
  */
 s32 Target_CountAcceptedTargets(AiController *controller) {
     s32 count;
@@ -1780,6 +1817,7 @@ s32 Target_CountAcceptedTargets(AiController *controller) {
  * Returns the index of the nearest accepted candidate whose flags allow targeting.
  * @param controller AI controller with the candidates.
  * @return The candidate index, or -1 when none.
+ * @behavior The caller gets the closest target the computer player is allowed to attack.
  */
 s32 Target_FindNearestFlaggedTarget(AiController *controller) {
     f32 distance;
@@ -1846,6 +1884,7 @@ const unsigned int k_setSelectedTargetUnitAndRangeFloats[2] = {
  * Chooses the next behavior state from the player's health, ammo, markers and target.
  * @param controller AI controller whose behavior state is set.
  * @return Always 1.
+ * @behavior A computer player picks what to do next, such as attack, grab pickups or seek a marker, from its health, ammo and target.
  */
 s32 Nav_SelectPlayerState(AiController *controller) {
     s32 nextState;
@@ -1971,6 +2010,7 @@ s32 Nav_SelectPlayerState(AiController *controller) {
  * Selects a weapon for a computer player from the ammo group slots that have ammo, by difficulty.
  * @param brain Weapon select brain whose player's weapon is set.
  * @param ammo Ammo group slot table of the character.
+ * @behavior A computer player equips a weapon it has ammo for, and the difficulty setting shapes the choice.
  */
 void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
     s32 choices[8];
@@ -2048,6 +2088,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
  * Selects a weapon from the character's first ammo group.
  * @param controller Weapon select brain.
  * @return Always 1.
+ * @behavior The computer player equips a weapon from its character's first ammo group.
  */
 int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
@@ -2060,6 +2101,7 @@ int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
  * Selects a weapon from the character's second ammo group.
  * @param controller Weapon select brain.
  * @return Always 1.
+ * @behavior The computer player equips a weapon from its character's second ammo group.
  */
 int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
@@ -2072,6 +2114,7 @@ int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
  * Selects a weapon from the character's third ammo group.
  * @param controller Weapon select brain.
  * @return Always 1.
+ * @behavior The computer player equips a weapon from its character's third ammo group.
  */
 int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
@@ -2084,6 +2127,7 @@ int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
  * Selects a weapon from the character's second ammo group.
  * @param controller Weapon select brain.
  * @return Always 1.
+ * @behavior The computer player equips a weapon from its character's second ammo group, using the first selection order.
  */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
     WeaponSelectBrain *brain = controller;
@@ -2096,6 +2140,7 @@ int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
  * Selects a weapon from the character's second ammo group.
  * @param controller Weapon select brain.
  * @return Always 1.
+ * @behavior The computer player equips a weapon from its character's second ammo group, using the second selection order.
  */
 int Nav_SelectSecondAmmoGroupVariantTwo(void *controller) {
     WeaponSelectBrain *brain = controller;
@@ -2107,6 +2152,7 @@ int Nav_SelectSecondAmmoGroupVariantTwo(void *controller) {
 /**
  * With a one in five chance picks a random armed weapon below 16 and clears the action delay when it differs.
  * @param brain AI controller whose player's weapon is set.
+ * @behavior Now and then a computer player swaps to a random weapon it has ammo for, which varies its play.
  */
 void Nav_RequestRandomArmedWeapon(void *brain) {
     AiController *controller = brain;
@@ -2156,6 +2202,7 @@ const unsigned int k_actionMixedConstantFragments[2] = {
  * Updates the close attack when the target is in line of sight or the destination node is within 100.
  * @param brain AI brain with the target and destination.
  * @return Always 1.
+ * @behavior A close attack bot keeps attacking while its target is visible or its route end is near. A nonzero result means it did.
  */
 s32 Nav_CheckCloseAttackRoute(Brain *brain) {
     void *pos;
@@ -2201,6 +2248,7 @@ struct Brain;
 /**
  * Runs the behavior handler, tracks line of sight and the target's route and switches behavior states for a pursuit with strafing.
  * @param actor Player whose brain pursues its target.
+ * @behavior A computer player chases its target while strafing, and changes behavior when sight or the route changes.
  */
 void Nav_UpdatePursuitStrafe(Player *actor) {
     s32 ownStatusBits, targetHasStatus, probeSector, route;
@@ -2292,6 +2340,7 @@ struct Player; struct AiController; struct AiController; struct PlayerAimBrainVi
 /**
  * Runs the behavior handler, tracks line of sight, distance and the target's route and switches behavior states or fires during ranged combat.
  * @param actor Actor whose brain fights at range.
+ * @behavior A computer player fights from a distance, firing when it has a shot and changing behavior as sight and range change.
  */
 void Nav_UpdateRangedCombat(CloseAttackActor *actor) {
  char *routes;int ownStatusBits, targetHasStatus, probeSector; CloseAttackActor *player;
@@ -2456,6 +2505,7 @@ block_41:
 /**
  * Runs the behavior handler, tracks line of sight, distance and the target's route and switches behavior states or attacks during close combat.
  * @param actor Actor whose brain fights at close range.
+ * @behavior A computer player fights up close, attacking when in reach and changing behavior as sight and range change.
  */
 void Nav_UpdateCloseCombat(CloseAttackActor *actor) {
     char *routes;
@@ -2614,6 +2664,7 @@ halt:
 /**
  * Runs the behavior handler and pursues a visible target by line of sight and its route, switching behavior states.
  * @param actor Actor whose brain pursues its target.
+ * @behavior A computer player follows a target it can see along its route, and changes behavior when the target is lost.
  */
 void Nav_UpdateVisiblePursuit(Self *actor) {
     BrainNavUpdateVisiblePursuit *brain;
@@ -2703,6 +2754,7 @@ void Nav_UpdateVisiblePursuit(Self *actor) {
 /**
  * Resets the brain's behavior state and rolls a random timer and strafe pattern for a pursuit.
  * @param closeAttackActor Actor whose brain is reset.
+ * @behavior A new pursuit starts with a random timer and strafe pattern, so each chase moves a little differently.
  */
 void Nav_InitPursuitStrafe(void *closeAttackActor) {
     CloseAttackActor *actor = closeAttackActor;
@@ -2725,6 +2777,7 @@ void Nav_InitPursuitStrafe(void *closeAttackActor) {
 /**
  * Resets the brain's behavior state and rolls a timer, pattern and distance for ranged combat.
  * @param actor Actor whose brain is reset.
+ * @behavior Ranged combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
  */
 void Nav_InitRangedCombat(CloseAttackActor *actor) {
     CloseAttackActor *level1 = actor->self;
@@ -2750,6 +2803,7 @@ void Nav_InitRangedCombat(CloseAttackActor *actor) {
 /**
  * Rolls a timer, pattern and distance and resets the behavior state for close combat.
  * @param actor Actor whose brain is reset.
+ * @behavior Close combat starts with a random timer, pattern and distance, so each fight plays out a little differently.
  */
 void Nav_InitCloseCombat(CloseAttackActor *actor) {
     CloseAttackActor *level1 = actor->self;
@@ -2777,6 +2831,7 @@ void Nav_InitCloseCombat(CloseAttackActor *actor) {
 /**
  * Resets the brain's behavior state and rolls a random timer and pattern for a visible pursuit.
  * @param actor Actor whose brain is reset.
+ * @behavior A new pursuit of a visible target starts with a random timer and pattern.
  */
 void Nav_InitVisiblePursuit(CloseAttackActor *actor) {
     CloseAttackActor *level1 = actor->self;
@@ -2811,6 +2866,7 @@ extern f32 Graphu64_GetSquaredDistance(f32 *, f32 *);
 /**
  * Chooses the farthest neighbor of the current node, reached by link kinds 1, 2 or 7, from the actor that this state follows.
  * @param object AI controller whose destination is set.
+ * @behavior The computer player picks the neighbor node that lies farthest from the one it follows, to move away from it.
  */
 void Nav_SelectFarthestReachableNeighbor(AiController *object)
 {
@@ -2875,6 +2931,7 @@ struct AiController; extern s32 Nav_SelectPlayerState(struct AiController *contr
 /**
  * Resets the brain's handler index, behavior state and reset flag for approaching a combat target.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior The computer player starts its approach to a combat target from a clean behavior state.
  */
 void Nav_InitCombatTargetApproach(void *actor) {
     void *brain;
@@ -2887,6 +2944,7 @@ void Nav_InitCombatTargetApproach(void *actor) {
 /**
  * Follows the target's route node, steering along the route, or runs only the handler without a target.
  * @param actor Actor whose brain approaches its target.
+ * @behavior The computer player walks along the node route toward its target, and stays put when it has no target.
  */
 void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
 {
@@ -2928,6 +2986,7 @@ void Nav_ApproachCombatTargetAlongRoute(CloseAttackActor *actor)
 /**
  * Resets the brain's behavior state and sets its reset word and destination for a retreat.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior The computer player starts a retreat from a clean behavior state with a destination to run to.
  */
 void Nav_InitRetreatMovement(LevelActor *actor) {
     Player *level1 = actor->controller;
@@ -2941,6 +3000,7 @@ void Nav_InitRetreatMovement(LevelActor *actor) {
 /**
  * Picks the farthest reachable neighbor as the retreat destination and steers there, changing state when none is found or the target is far enough.
  * @param actorObject Actor whose brain retreats.
+ * @behavior A retreating computer player runs to the farthest node it can reach and changes behavior when it is far enough away or cornered.
  */
 void Nav_UpdateRetreatMovement(void *actorObject)
 {
@@ -2982,6 +3042,7 @@ void Nav_UpdateRetreatMovement(void *actorObject)
 /**
  * Resets the brain's destination and behavior state for a nearby goal search.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior A search for any goal close by starts with a cleared destination and behavior state.
  */
 void Nav_InitNearbyUnrestrictedGoal(LevelActor *actor) {
     Player *level1 = actor->controller;
@@ -2995,6 +3056,7 @@ void Nav_InitNearbyUnrestrictedGoal(LevelActor *actor) {
 /**
  * Adds the nodes within the distance limit as goals, searches a route and steers along it.
  * @param actor Actor whose controller seeks the goal.
+ * @behavior The computer player heads for any goal node within range and steers along the route it finds.
  */
 void Nav_SeekNearbyUnrestrictedGoal(Shared_Actor *actor)
 {
@@ -3042,6 +3104,7 @@ void Nav_SeekNearbyUnrestrictedGoal(Shared_Actor *actor)
 /**
  * Resets the brain's handler index, behavior state and reset flag for the marker search.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior A marker search starts from a clean behavior state.
  */
 void Nav_InitUnclaimedMarkerSearch(void *actor) {
     void *brain;
@@ -3054,6 +3117,7 @@ void Nav_InitUnclaimedMarkerSearch(void *actor) {
 /**
  * Seeks an unclaimed marker: switches state when it is held, otherwise runs the handler and steers toward it.
  * @param actorStorage Level actor whose controller seeks the marker.
+ * @behavior The computer player walks to a marker nobody holds, and changes behavior once someone takes it.
  */
 void Nav_SeekUnclaimedMarker(void *actorStorage) {
     s32 *behaviorWords;
@@ -3083,6 +3147,7 @@ void Nav_SeekUnclaimedMarker(void *actorStorage) {
 /**
  * Resets the brain's state and behavior state for following the marker carrier.
  * @param aiTarget Target whose controller is reset.
+ * @behavior Following a marker carrier starts from a clean behavior state.
  */
 void Nav_InitCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
@@ -3095,6 +3160,7 @@ void Nav_InitCarrierRoute(AiTarget *aiTarget) {
 /**
  * Follows the marker carrier's route while this player carries it, otherwise returns to state 2.
  * @param aiTarget Target whose controller follows the route.
+ * @behavior A computer player escorts its marker carrier along the carrier's route, and stops escorting once it carries the marker itself.
  */
 void Nav_FollowMarkerCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
@@ -3195,6 +3261,7 @@ struct CNavData_t;
 /**
  * Chases an object by its goal node, steering along the route until it arrives and then following the object.
  * @param actor Route chase actor whose bot chases the object.
+ * @behavior A computer player runs to an object's node by the route and then stays with the object.
  */
 void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 {
@@ -3320,6 +3387,7 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
 /**
  * Clears the bot's target, arrival flag and close attack state and resets its behavior state.
  * @param actor Level actor whose controller owns the bot.
+ * @behavior The computer player forgets its target and its arrival, so the chase starts over.
  */
 void Nav_ResetObjectArrivalChase(void *actor) {
     void *brain;
@@ -3334,6 +3402,7 @@ void Nav_ResetObjectArrivalChase(void *actor) {
 /**
  * Resets the brain's handler index, behavior state and jump timer.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior A route that jumps on a timer starts from a clean behavior state with the jump timer cleared.
  */
 void Nav_InitTimedJumpRoute(LevelActor *actor) {
     AiController *inner;
@@ -3350,6 +3419,7 @@ struct AiController;
 /**
  * Runs the handler, counts down the jump timer and jumps when it expires unless the player is airborne or in state 15.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior The computer player jumps when its jump timer runs out, unless it is already in the air.
  */
 void Nav_UpdateTransientJumpRoute(LevelActor *actor)
 {
@@ -3401,6 +3471,7 @@ extern const unsigned int k_jumprouteFragment[3];
 /**
  * Picks a random node with flag 0x800 as the roaming goal and searches a route to it.
  * @param controller AI controller whose roaming goal is set.
+ * @behavior The computer player picks a random flagged node to wander to and gets a route there.
  */
 void Nav_SelectFlaggedRoamingGoal(void *controller)
 {
@@ -3483,6 +3554,7 @@ struct AiController;
 /**
  * Chooses a new roaming goal when the current one is reached, jumps on a random timer, then runs the behavior handler and steering.
  * @param actorContext Actor whose controller roams.
+ * @behavior A wandering computer player picks a new goal on arrival and jumps now and then along the way.
  */
 void Nav_UpdateRoamingWithJumps(Shared_Actor *actorContext) {
     void *actor = ((Player *)(actorContext->entity))->controller;
@@ -3548,6 +3620,7 @@ store_c:
 /**
  * Resets the handler index and chooses the first roaming goal.
  * @param actorStorage Actor whose controller roams.
+ * @behavior Wandering starts with a first random goal.
  */
 void Nav_InitRoamingWithJumps(Shared_Actor *actorStorage)
 {
@@ -3597,6 +3670,7 @@ store_c:
 /**
  * Chooses a new random roaming goal node that differs from the current one, with up to ten tries.
  * @param controller AI controller whose roaming goal is set.
+ * @behavior The computer player picks a random node as its next wandering goal, never the one it already has.
  */
 void Nav_ChooseNewRoamingGoal(void *controller)
 {
