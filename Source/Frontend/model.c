@@ -6,6 +6,7 @@
  * @param record preview model record.
  * @param count model identifier to show.
  * @return the handle stored in the record.
+ * @behavior Selects the preview model for a count and returns its handle. A count that is not positive yields -1.
  */
 s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count) {
     record->count = count;
@@ -20,6 +21,7 @@ s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 coun
  * Reads the model count of a preview record.
  * @param record preview model record.
  * @return the count field.
+ * @behavior Returns how many models the preview record holds.
  */
 s32 Model_GetModelRecordCount(s32 *record) {
     return ((struct RecordFrontendSetPreviewModel *)record)->count;
@@ -29,6 +31,7 @@ s32 Model_GetModelRecordCount(s32 *record) {
  * Stores the preview render flags of a model object.
  * @param object model object.
  * @param value render flags to store.
+ * @behavior Sets the flags that control how the preview model is drawn.
  */
 void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value) {
     object->value = value;
@@ -38,6 +41,7 @@ void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value) {
  * Reads the preview position vector of a model object.
  * @param object model object.
  * @return the position vector by value.
+ * @behavior Returns where the preview model is placed.
  */
 struct Triple Model_GetPreviewPosition(struct ModelPreviewPositionView *object) {
     return object->vector;
@@ -47,6 +51,7 @@ struct Triple Model_GetPreviewPosition(struct ModelPreviewPositionView *object) 
  * Stores the preview position vector of a model object.
  * @param object model object.
  * @param vector position vector to store.
+ * @behavior Moves the preview model to the given position.
  */
 void Model_SetModelPreviewPosition(struct ModelPreviewPositionView *object, struct Triple vector) {
     object->vector = vector;

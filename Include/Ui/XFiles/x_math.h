@@ -9,6 +9,10 @@ struct Matrix3x4View;
 struct PlaneEquation;
 struct RotationMatrixWords;
 struct Triple;
+/**
+ * A rotation matrix addressed as individual floats.
+ * @behavior Holds the sixteen cells of a rotation matrix that the YXZ and ZYX angle builders and extractors read and write.
+ */
 struct RotationMatrixWords {
     f32 m00;
     f32 m01;
@@ -64,11 +68,18 @@ extern void XMath_ConvertZyxToYzxAngles(CVector3 *angles);
 
 extern f32 XMath_WrapAnglePositive(f32 angle);
 
-/* Matrix constructor record: four header words precede the 4x4 matrix. */
+/**
+ * Matrix constructor record: four header words precede the 4x4 matrix.
+ * @behavior Wraps a matrix with its header words so the element setter can fill the matrix cells directly.
+ */
 typedef struct MatrixRecord {
     u32 header[4];
     Matrix matrix;
 } MatrixRecord;
+/**
+ * The first three rows of a matrix.
+ * @behavior Exposes the rotation and translation rows of a matrix so the reset rotation routine can overwrite them.
+ */
 struct Matrix3x4View {
     f32 m[3][4];
 };

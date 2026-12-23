@@ -29,6 +29,18 @@ static inline f32 fontGlyphWidth(void)
     return result;
 }
 
+/**
+ * Queues the glyph sprites of a string into the display list at a position, using the current text colours and font.
+ * @param text string to draw.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param width glyph width scale.
+ * @param height glyph height scale.
+ * @param shadow nonzero draws the string in the shadow colour, offset by the shadow distance.
+ * @param alpha opacity of the text.
+ * @param language language that picks the glyph layout.
+ * @behavior Draws the string on screen at the given place. A shadow pass draws it in black and shifted, and the normal pass uses the current text colours.
+ */
 void OnScreen_DrawTextGlyphs(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 shadow, s32 alpha, s32 language)
 {
     Hud *style = &g_gameSession.hud;
@@ -114,6 +126,18 @@ void OnScreen_DrawTextGlyphs(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 
 /* Draws a text string in the current font style g_gameSession.hud: when centring, measures it through Menu_MeasureLine at the style size scaled by the language-dependent factors for g_creditsTextDrawingEnabled, shrinks the scale so it fits 44 pixels inside the screen width g_hudReferenceViewportWidth and shifts x left by half the width; then sets the environment colour from the style with the given alpha and the primitive colour from the style, and draws the string through OnScreen_DrawTextGlyphs, first as a shadow when requested. */
 
 
+/**
+ * Draws a text string in the current text style, optionally centred and with a drop shadow.
+ * @param text string to draw.
+ * @param x horizontal position in screen pixels.
+ * @param y vertical position in screen pixels.
+ * @param alpha opacity of the text.
+ * @param centred nonzero centres the string on x and shrinks it to fit the screen.
+ * @param shadow nonzero draws a shadow behind the text.
+ * @param scaleX horizontal scale of the glyphs.
+ * @param scaleY vertical scale of the glyphs.
+ * @behavior Puts the text on screen at the requested place. A centred string is measured first and shrinks when it would run past the screen edge.
+ */
 void Onscrn_DrawText(void * text, s32 x, s32 y, s32 alpha, s32 centred, s32 shadow, f32 scaleX, f32 scaleY) {
     Hud *style;
     f32 sizeFactor;
@@ -202,6 +226,11 @@ void Onscrn_DrawText(void * text, s32 x, s32 y, s32 alpha, s32 centred, s32 shad
    mode, the two combiner/mode presets through Geometry_SetCombineMode_GeometryDrawcharactereffectparts and Geometry_SetModePreset, the environment
    colour from the argument with full alpha bits, texture enable and the texture-filter, colour-dither
    and alpha-dither mode words, the alpha dither chosen by g_frontendCurrentVideoModeIndex. */
+/**
+ * Sets the graphics pipeline up for drawing flat coloured sprites.
+ * @param color environment colour the sprites are tinted with.
+ * @behavior Leaves the display list ready for sprite drawing with the given tint. Texture filtering follows the current video mode.
+ */
 void Onscrn_SetupSpriteMode(s32 color) {
     gDPPipeSync(g_displayListCursor++);
     gDPSetCycleType(g_displayListCursor++, G_CYC_2CYCLE);
@@ -217,6 +246,16 @@ void Onscrn_SetupSpriteMode(s32 color) {
     if (g_frontendCurrentVideoModeIndex == 0) { gDPSetTextureFilter(g_displayListCursor++, G_TF_POINT); } else { gDPSetTextureFilter(g_displayListCursor++, G_TF_BILERP); }
 }
 
+/**
+ * Draws a colour texture whose transparency comes from a separate mask texture.
+ * @param pTexture colour texture data.
+ * @param pOpacity mask texture data.
+ * @param XPos left edge in screen pixels.
+ * @param YPos top edge in screen pixels.
+ * @param TextureWidth texture width in pixels.
+ * @param TextureHeight texture height in pixels.
+ * @behavior Shows the masked image on screen at its natural size.
+ */
 void OnScreen_DrawTextureWithOpacity(void *pTexture, void *pOpacity, int XPos, int YPos, int TextureWidth, int TextureHeight) {
     { gDPSetTextureImage(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, (u32)pOpacity); gDPSetTile(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 256, G_TX_LOADTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPLoadSync(g_displayListCursor++); gDPLoadBlock(g_displayListCursor++, G_TX_LOADTILE, 0, 0, (((((TextureWidth*TextureHeight+3)>>2)-1))), (u32)((((1<<11)+(1>(TextureWidth/16)?1:(TextureWidth/16))-1)/(1>(TextureWidth/16)?1:(TextureWidth/16))))); gDPPipeSync(g_displayListCursor++); gDPSetTile(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, (u32)(((((TextureWidth>>1)+7)>>3))), 256, G_TX_RENDERTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPSetTileSize(g_displayListCursor++, G_TX_RENDERTILE, 0, 0, (u32)(((TextureWidth-1)<<2)), (u32)(((TextureHeight-1)<<2))); }
     { gDPSetTextureImage(g_displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, (u32)pTexture); gDPSetTile(g_displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPLoadSync(g_displayListCursor++); gDPLoadBlock(g_displayListCursor++, G_TX_LOADTILE, 0, 0, (((TextureWidth*TextureHeight-1))), (u32)((((1<<11)+(1>(TextureWidth*2/8)?1:(TextureWidth*2/8))-1)/(1>(TextureWidth*2/8)?1:(TextureWidth*2/8))))); gDPPipeSync(g_displayListCursor++); gDPSetTile(g_displayListCursor++, G_IM_FMT_RGBA, G_IM_SIZ_16b, (u32)((((TextureWidth*2)+7)>>3)), 0, G_TX_RENDERTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPSetTileSize(g_displayListCursor++, G_TX_RENDERTILE, 0, 0, (u32)(((TextureWidth-1)<<2)), (u32)(((TextureHeight-1)<<2))); }
@@ -225,6 +264,18 @@ void OnScreen_DrawTextureWithOpacity(void *pTexture, void *pOpacity, int XPos, i
     { Gfx *g=g_displayListCursor++; { Gfx *_g = (Gfx *)(g); _g->words.w0 = (_SHIFTL(G_TEXRECT,24,8) | _SHIFTL((XPos+TextureWidth)<<2,12,12) | _SHIFTL((YPos+TextureHeight)<<2,0,12)); _g->words.w1 = (_SHIFTL(0,24,3) | _SHIFTL(XPos<<2,12,12) | _SHIFTL(YPos<<2,0,12)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_1,24,8)); _g->words.w1 = ((unsigned int)(0)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_2,24,8)); _g->words.w1 = ((unsigned int)((((u32)((1<<10)) & 0xFFFF) << ((16)))|(((u32)((1<<10)) & 0xFFFF) << ((0))))); }; }
 }
 
+/**
+ * Draws a colour texture with a separate mask texture, stretched by a scale and placed at a fractional position.
+ * @param pTexture colour texture data.
+ * @param pOpacity mask texture data.
+ * @param XPos left edge in screen pixels.
+ * @param YPos top edge in screen pixels.
+ * @param TextureWidth texture width in pixels.
+ * @param TextureHeight texture height in pixels.
+ * @param ScaleX horizontal stretch.
+ * @param ScaleY vertical stretch.
+ * @behavior Shows the masked image on screen scaled by the given factors.
+ */
 void OnScreen_DrawScaledMaskedImage(void *pTexture, void *pOpacity, float XPos, float YPos, int TextureWidth, int TextureHeight, float ScaleX, float ScaleY) {
  int dsdx=1024,dtdy; int xl,yl,xh,yh;
  if(ScaleX!=0.0f) dsdx=dsdx/ScaleX;
@@ -244,12 +295,32 @@ void OnScreen_DrawScaledMaskedImage(void *pTexture, void *pOpacity, float XPos, 
 }
 
 /* Appends display-list commands to g_displayListCursor_SimpleDrawcachedmodel that load a 4-bit texture block of the given size and draw it as a texture rectangle at the given position. */
+/**
+ * Draws a 4 bit intensity texture as a rectangle tinted by the current text colours.
+ * @param pTexture intensity texture data.
+ * @param XPos left edge in screen pixels.
+ * @param YPos top edge in screen pixels.
+ * @param TextureWidth texture width in pixels.
+ * @param TextureHeight texture height in pixels.
+ * @behavior Shows the intensity image on screen at its natural size.
+ */
 void OnScreen_DrawIntensityTexture(void *pTexture, int XPos, int YPos, int TextureWidth, int TextureHeight) {
     { gDPSetTextureImage(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 1, (u32)pTexture); gDPSetTile(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_16b, 0, 256, G_TX_LOADTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPLoadSync(g_displayListCursor++); gDPLoadBlock(g_displayListCursor++, G_TX_LOADTILE, 0, 0, (((((TextureWidth*TextureHeight+3)>>2)-1))), (u32)((((1<<11)+(1>(TextureWidth/16)?1:(TextureWidth/16))-1)/(1>(TextureWidth/16)?1:(TextureWidth/16))))); gDPPipeSync(g_displayListCursor++); gDPSetTile(g_displayListCursor++, G_IM_FMT_I, G_IM_SIZ_4b, (u32)(((((TextureWidth>>1)+7)>>3))), 256, G_TX_RENDERTILE, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0); gDPSetTileSize(g_displayListCursor++, G_TX_RENDERTILE, 0, 0, (u32)(((TextureWidth-1)<<2)), (u32)(((TextureHeight-1)<<2))); }
     { Gfx *g=g_displayListCursor++; { Gfx *_g = (Gfx *)(g); _g->words.w0 = (_SHIFTL(G_TEXRECT,24,8) | _SHIFTL((XPos+TextureWidth)<<2,12,12) | _SHIFTL((YPos+TextureHeight)<<2,0,12)); _g->words.w1 = (_SHIFTL(0,24,3) | _SHIFTL(XPos<<2,12,12) | _SHIFTL(YPos<<2,0,12)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_1,24,8)); _g->words.w1 = ((unsigned int)(0)); }; { Gfx *_g = (Gfx *)(g_displayListCursor++); _g->words.w0 = (_SHIFTL(G_RDPHALF_2,24,8)); _g->words.w1 = ((unsigned int)((((u32)((1<<10)) & 0xFFFF) << ((16)))|(((u32)((1<<10)) & 0xFFFF) << ((0))))); }; }
 }
 
 /* Appends display-list commands to g_displayListCursor_SimpleDrawcachedmodel that load a 4-bit texture block of the given size and draw it as a texture rectangle at a floating-point position, stretched by the given horizontal and vertical scales with the texture steps divided by them. */
+/**
+ * Draws a 4 bit intensity texture at a fractional position, stretched by a scale.
+ * @param pTexture intensity texture data.
+ * @param XPos left edge in screen pixels.
+ * @param YPos top edge in screen pixels.
+ * @param TextureWidth texture width in pixels.
+ * @param TextureHeight texture height in pixels.
+ * @param ScaleX horizontal stretch.
+ * @param ScaleY vertical stretch.
+ * @behavior Shows the intensity image on screen scaled by the given factors.
+ */
 void OnScreen_DrawScaledIntensityTexture(void *pTexture, f32 XPos, f32 YPos, int TextureWidth, int TextureHeight, f32 ScaleX, f32 ScaleY) {
     int dsdx;
     int dtdy;
@@ -272,6 +343,17 @@ void OnScreen_DrawScaledIntensityTexture(void *pTexture, f32 XPos, f32 YPos, int
 }
 
 
+/**
+ * Draws one image of a loaded image table as a grid of tiles, with or without scaling.
+ * @param handle loaded image table.
+ * @param index image number in the table.
+ * @param initialX left edge in screen pixels.
+ * @param initialY top edge in screen pixels.
+ * @param scaleX horizontal stretch used when scaled is nonzero.
+ * @param scaleY vertical stretch used when scaled is nonzero.
+ * @param scaled nonzero applies the scale factors.
+ * @behavior Shows the chosen image on screen. A missing table or an image with no tiles draws nothing.
+ */
 void Text_DrawTileGrid(void *handle, s32 index, s32 initialX, s16 initialY, f32 scaleX, f32 scaleY, s32 scaled) {
     void *resource;
     u8 intensity;
@@ -396,6 +478,13 @@ void Text_DrawTileGrid(void *handle, s32 index, s32 initialX, s16 initialY, f32 
 
 
 
+/**
+ * Prepares an overlay mover as idle at a screen position.
+ * @param moverStorage overlay mover to prepare.
+ * @param x starting horizontal position.
+ * @param y starting vertical position.
+ * @behavior Leaves the mover idle with no script and no sprite, ready to be started at the given place.
+ */
 void OnScreen_InitMover(void *moverStorage, s16 x, s16 y)
 {
   COverlay *mover = moverStorage;
@@ -406,13 +495,25 @@ void OnScreen_InitMover(void *moverStorage, s16 x, s16 y)
   mover->y = (f32) y;
 }
 
-/* Points the widget at a mover script, marks it as running (state 2) and applies the first step. */
+/**
+ * Points an overlay at a mover script, marks it as running and applies the first step.
+ * @param widget overlay to move.
+ * @param script mover script to run.
+ * @behavior Starts the overlay on its script and shows its first step at once.
+ */
 void OnScreen_StartMoverScript(void *widget, s32 *script) {
     ((COverlay *)widget)->script = script;
     ((COverlay *)widget)->state = 2;
     OnScreen_UpdateMoverScript(widget);
 }
 
+/**
+ * Turns on the first gauge of the head up panel.
+ * @param hud head up panel state.
+ * @param owner nonzero enables the gauge.
+ * @param target label shown with the gauge.
+ * @behavior Shows the first gauge full, labelled, and sliding in on its entry script.
+ */
 void OnScreen_StartFirstStatusBar(Hud *hud, s32 owner, s32 target) {
     hud->bars[0].enabled = owner;
     hud->bars[0].label = (void *)target;
@@ -420,6 +521,13 @@ void OnScreen_StartFirstStatusBar(Hud *hud, s32 owner, s32 target) {
     OnScreen_StartMoverScript(&hud->bars[0].mover, &g_firstStatusBarMoverScript);
 }
 
+/**
+ * Turns on the second gauge of the head up panel.
+ * @param hud head up panel state.
+ * @param owner nonzero enables the gauge.
+ * @param target label shown with the gauge.
+ * @behavior Shows the second gauge full, labelled, and sliding in on its entry script.
+ */
 void OnScreen_StartSecondStatusBar(Hud *hud, s32 owner, s32 target) {
     hud->bars[1].enabled = owner;
     hud->bars[1].label = (void *)target;
@@ -427,16 +535,33 @@ void OnScreen_StartSecondStatusBar(Hud *hud, s32 owner, s32 target) {
     OnScreen_StartMoverScript(&hud->bars[1].mover, &g_secondStatusBarMoverScript);
 }
 
+/**
+ * Sets the value the first gauge moves toward.
+ * @param object head up panel state.
+ * @param value new target amount.
+ * @behavior The first gauge animates toward the new amount over the next frames.
+ */
 void OnScreen_SetFirstBarTarget(char *object, int value) {
     Hud *hud = (void *)object;
     hud->bars[0].target = value;
 }
 
+/**
+ * Sets the value the second gauge moves toward.
+ * @param object head up panel state.
+ * @param value new target amount.
+ * @behavior The second gauge animates toward the new amount over the next frames.
+ */
 void OnScreen_SetSecondBarTarget(void *object, int value) {
     Hud *hud = (void *)object;
     hud->bars[1].target = value;
 }
 
+/**
+ * Draws the enabled gauges of a player's head up panel.
+ * @param playerHud head up panel state.
+ * @behavior Shows each enabled gauge with the status bar text style and the options fade. The frontend refreshes first when it is active.
+ */
 void OnScreen_DrawStatusBars(void *playerHud) {
     char pad[256];
     (void)pad;
@@ -459,7 +584,11 @@ void OnScreen_DrawStatusBars(void *playerHud) {
     }
 }
 
-/* Width of one glyph for the current credits text drawing mode (0 to 6); any other mode gives 1. */
+/**
+ * Returns the width of one glyph for the current text drawing mode.
+ * @return glyph width in pixels, 1 for an unknown mode.
+ * @behavior Reports the glyph width that the active text mode uses for layout.
+ */
 f32 OnScreen_GetGlyphWidth(void) {
     switch (g_creditsTextDrawingEnabled) {
     case 0:
@@ -479,6 +608,14 @@ f32 OnScreen_GetGlyphWidth(void) {
     }
 }
 
+/**
+ * Looks up one image of a loaded image table.
+ * @param handle loaded image table.
+ * @param index image number, wrapped by the table size.
+ * @param out receives the image data, or null for a missing table.
+ * @param tag receives the entry's tag byte.
+ * @behavior Gives the data and tag of the numbered image. An index past the end wraps around.
+ */
 void OnScreen_GetImageEntry(LoadedImageTable **handle, s32 index, void **out, u8 *tag) {
     LoadedImageTable *table;
     ImageTableEntry *entry;
@@ -502,6 +639,14 @@ void OnScreen_GetImageEntry(LoadedImageTable **handle, s32 index, void **out, u8
 }
 
 #if defined(VERSION_EU_X)
+/**
+ * Reads the size of one image of a screen image resource.
+ * @param resourceId screen image resource.
+ * @param frameIndex image number in the resource.
+ * @param widthOutput receives the width in pixels.
+ * @param heightOutput receives the height in pixels.
+ * @behavior Reports the image size. The outputs stay unchanged when screen images are off or the resource is missing.
+ */
 void OnScreen_GetImageDimensions(s32 resourceId, s32 frameIndex, s32 *widthOutput, s32 *heightOutput)
 {
   void *imageEntry;
@@ -524,6 +669,10 @@ void OnScreen_GetImageDimensions(s32 resourceId, s32 frameIndex, s32 *widthOutpu
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Sets the graphics pipeline up for filling flat coloured rectangles.
+ * @behavior Leaves the display list ready for rectangle fills with a single cycle pipeline.
+ */
 void OnScreen_SetupFillMode(void) {
 
     Gfx *gfx;
@@ -538,6 +687,18 @@ void OnScreen_SetupFillMode(void) {
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Fills a rectangle with a flat colour.
+ * @param x0 left edge.
+ * @param y0 top edge.
+ * @param x1 right edge.
+ * @param y1 bottom edge.
+ * @param r red.
+ * @param g green.
+ * @param b blue.
+ * @param a opacity.
+ * @behavior Paints the rectangle on screen. Edges left of or above the screen are clamped to zero.
+ */
 void OnScreen_FillRectangle(s32 x0,s32 y0,s32 x1,s32 y1,u8 r,u8 g,u8 b,u8 a) {
 
  gDPPipeSync(g_displayListCursor++);
@@ -548,6 +709,16 @@ void OnScreen_FillRectangle(s32 x0,s32 y0,s32 x1,s32 y1,u8 r,u8 g,u8 b,u8 a) {
 
 #if defined(VERSION_EU_X)
 
+/**
+ * Chooses the two colours that text is drawn with.
+ * @param topRed red of the first colour.
+ * @param topGreen green of the first colour.
+ * @param topBlue blue of the first colour.
+ * @param alpha red of the second colour.
+ * @param bottomGreen green of the second colour.
+ * @param bottomBlue blue of the second colour.
+ * @behavior Text drawn afterwards uses the new colours.
+ */
 void OnScreen_SetTextColors(int topRed, int topGreen, int topBlue, int alpha, int bottomGreen, int bottomBlue) {
     g_gameSession.hud.envR = topRed;
     g_gameSession.hud.envG = topGreen;
@@ -559,6 +730,12 @@ void OnScreen_SetTextColors(int topRed, int topGreen, int topBlue, int alpha, in
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Sets the size that text glyphs are drawn at.
+ * @param scaleX horizontal glyph scale.
+ * @param scaleY vertical glyph scale.
+ * @behavior Text drawn afterwards uses the new size.
+ */
 void OnScreen_SetTextScale(float scaleX, float scaleY) {
     g_gameSession.hud.width = scaleX;
     g_gameSession.hud.height = scaleY;
@@ -566,6 +743,18 @@ void OnScreen_SetTextScale(float scaleX, float scaleY) {
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Draws a string, with a shadow underneath when asked.
+ * @param text string to draw.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param scaleX horizontal glyph scale.
+ * @param scaleY vertical glyph scale.
+ * @param drawShadow nonzero draws the shadow first.
+ * @param alpha opacity of the text.
+ * @param textFlags language or layout flags.
+ * @behavior Shows the string on screen, with a dark offset copy behind it when drawShadow is set.
+ */
 void OnScreen_DrawTextWithShadow(u8 *text, f32 x, f32 y, f32 scaleX, f32 scaleY, s32 drawShadow, s32 alpha, s32 textFlags) {
     if (drawShadow != 0) {
         OnScreen_DrawTextGlyphs(text, x, y, scaleX, scaleY, 1, alpha, textFlags);
@@ -577,6 +766,14 @@ void OnScreen_DrawTextWithShadow(u8 *text, f32 x, f32 y, f32 scaleX, f32 scaleY,
 #if !(defined(VERSION_EU_X))
 
 /* Emits pipe sync, primitive color and a rectangle with nonnegative coordinates. */
+/**
+ * Reads the size of one image of a screen image resource.
+ * @param resourceId screen image resource.
+ * @param frameIndex image number in the resource.
+ * @param outWidth receives the width in pixels.
+ * @param outHeight receives the height in pixels.
+ * @behavior Reports the image size. The outputs stay unchanged when screen images are off or the resource is missing.
+ */
 void OnScreen_GetImageDimensions(s32 resourceId, s32 frameIndex, s32 *outWidth, s32 *outHeight)
 {
   void *image;
@@ -597,6 +794,10 @@ void OnScreen_GetImageDimensions(s32 resourceId, s32 frameIndex, s32 *outWidth, 
   }
 }
 
+/**
+ * Sets the graphics pipeline up for filling flat coloured rectangles.
+ * @behavior Leaves the display list ready for rectangle fills with a single cycle pipeline.
+ */
 void OnScreen_SetupFillMode(void) {
 
     Gfx *gfx;
@@ -609,6 +810,18 @@ void OnScreen_SetupFillMode(void) {
     Geometry_SetCombineMode(25);
 }
 
+/**
+ * Fills a rectangle with a flat colour.
+ * @param x0 left edge.
+ * @param y0 top edge.
+ * @param x1 right edge.
+ * @param y1 bottom edge.
+ * @param r red.
+ * @param g green.
+ * @param b blue.
+ * @param a opacity.
+ * @behavior Paints the rectangle on screen. Edges left of or above the screen are clamped to zero.
+ */
 void OnScreen_FillRectangle(s32 x0,s32 y0,s32 x1,s32 y1,u8 r,u8 g,u8 b,u8 a) {
 
  gDPPipeSync(g_displayListCursor++);
@@ -616,7 +829,16 @@ void OnScreen_FillRectangle(s32 x0,s32 y0,s32 x1,s32 y1,u8 r,u8 g,u8 b,u8 a) {
  gDPFillRectangle(g_displayListCursor++, ((x0))>((0))?((x0)):((0)), ((y0))>((0))?((y0)):((0)), ((x1))>((0))?((x1)):((0)), ((y1))>((0))?((y1)):((0)));
 }
 
-/** Store six words into the global record. */
+/**
+ * Chooses the environment and primitive colours that text is drawn with.
+ * @param environmentRed red of the environment colour.
+ * @param environmentGreen green of the environment colour.
+ * @param environmentBlue blue of the environment colour.
+ * @param primitiveRed red of the primitive colour.
+ * @param primitiveGreen green of the primitive colour.
+ * @param primitiveBlue blue of the primitive colour.
+ * @behavior Text drawn afterwards uses the new colours.
+ */
 void OnScreen_SetTextColors(int environmentRed, int environmentGreen, int environmentBlue, int primitiveRed, int primitiveGreen, int primitiveBlue) {
     g_gameSession.hud.envR = environmentRed;
     g_gameSession.hud.envG = environmentGreen;
@@ -626,11 +848,29 @@ void OnScreen_SetTextColors(int environmentRed, int environmentGreen, int enviro
     g_gameSession.hud.primB = primitiveBlue;
 }
 
+/**
+ * Sets the size that text glyphs are drawn at.
+ * @param horizontalScale horizontal glyph scale.
+ * @param verticalScale vertical glyph scale.
+ * @behavior Text drawn afterwards uses the new size.
+ */
 void OnScreen_SetTextScale(float horizontalScale, float verticalScale) {
     g_gameSession.hud.width = horizontalScale;
     g_gameSession.hud.height = verticalScale;
 }
 
+/**
+ * Draws a string, with a shadow underneath when asked.
+ * @param text string to draw.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param width glyph width scale.
+ * @param height glyph height scale.
+ * @param drawShadow nonzero draws the shadow first.
+ * @param alpha opacity of the text.
+ * @param language language that picks the glyph layout.
+ * @behavior Shows the string on screen, with a dark offset copy behind it when drawShadow is set.
+ */
 void OnScreen_DrawTextWithShadow(u8 *text, f32 x, f32 y, f32 width, f32 height, s32 drawShadow, s32 alpha, s32 language) {
     if (drawShadow != 0) {
         OnScreen_DrawTextGlyphs(text, x, y, width, height, 1, alpha, language);
@@ -640,6 +880,18 @@ void OnScreen_DrawTextWithShadow(u8 *text, f32 x, f32 y, f32 width, f32 height, 
 
 #endif
 
+/**
+ * Draws one image of a screen image resource.
+ * @param resourceId screen image resource.
+ * @param index image number in the resource.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param scaleX horizontal stretch used when scaled is nonzero.
+ * @param scaleY vertical stretch used when scaled is nonzero.
+ * @param scaled nonzero applies the scale factors.
+ * @return 1 when the image was drawn, 0 when screen images are off, the resource is missing or the display list is nearly full.
+ * @behavior Shows the image on screen and keeps the resource loaded only while drawing.
+ */
 s32 OnScreen_DrawSpriteResource(s32 resourceId, s32 index, s16 x, s16 y, f32 scaleX, f32 scaleY, s32 scaled) {
 
     s32 resourceHandle;
@@ -655,6 +907,10 @@ s32 OnScreen_DrawSpriteResource(s32 resourceId, s32 index, s16 x, s16 y, f32 sca
 }
 
 
+/**
+ * Finds the font texture of the on screen text.
+ * @behavior Records where the font texture lives so text drawing can use it. The record stays empty when the font resource is missing.
+ */
 void OnScreen_LoadFontTexture(void) {
     LoadedImageTable **handle;
     LoadedImageTable *table;
@@ -686,7 +942,11 @@ void OnScreen_LoadFontTexture(void) {
     }
 }
 
-/** Return the global word at g_onScreenFontTexture. */
+/**
+ * Returns the font texture of the on screen text.
+ * @return font texture data, or null when it is not loaded.
+ * @behavior Gives the font texture found by the last font load.
+ */
 u8 *OnScreen_GetFontTexture(void) {
     return g_onScreenFontTexture;
 }
@@ -695,6 +955,13 @@ u8 *OnScreen_GetFontTexture(void) {
    each tile holds its width, height, two bytes per pixel and then half a byte per pixel of mask,
    and every tile goes to OnScreen_DrawTextureWithOpacity at the running position, advancing x by the tile width and
    y by the last tile height per row. */
+/**
+ * Draws a grid of masked image tiles.
+ * @param grid tile grid data.
+ * @param x0 left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @behavior Shows the tiles side by side, row after row, each with its own transparency mask.
+ */
 void OnScreen_DrawMaskedTileGrid(u16 *grid, s16 x0, s32 y) {
     s32 *tile;
     s32 rows;
@@ -728,6 +995,15 @@ void OnScreen_DrawMaskedTileGrid(u16 *grid, s16 x0, s32 y) {
    of mask, and every tile goes to OnScreen_DrawScaledMaskedImage at the running float position, advancing x by the
    scaled tile width and y by the scaled last tile height per row. Scaled counterpart of
    OnScreen_DrawMaskedTileGrid; the float counters count down with `rows-- != 0.0f` as in Pickup_DrawScaledIntensityTileGrid. */
+/**
+ * Draws a grid of masked image tiles stretched by a scale.
+ * @param grid tile grid data.
+ * @param x0 left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param sx horizontal stretch.
+ * @param sy vertical stretch.
+ * @behavior Shows the tiles side by side, row after row, scaled by the given factors.
+ */
 void OnScreen_DrawScaledMaskedTileGrid(u16 *grid, f32 x0, f32 y, f32 sx, f32 sy) {
     u32 *tile;
     f32 rows;
@@ -759,6 +1035,13 @@ void OnScreen_DrawScaledMaskedTileGrid(u16 *grid, f32 x0, f32 y, f32 sx, f32 sy)
 /* Draws a grid of 4-bit image tiles: the header holds the column and row counts, each tile holds
    its width, height and packed nibble data, and every tile goes to OnScreen_DrawIntensityTexture at the running
    position, advancing x by the tile width and y by the last tile height per row. */
+/**
+ * Draws a grid of 4 bit intensity image tiles.
+ * @param grid tile grid data.
+ * @param x0 left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @behavior Shows the tiles side by side, row after row, tinted by the current text colours.
+ */
 void Pickup_DrawIntensityTileGrid(u16 *grid, s16 x0, s16 y) {
     s32 *tile;
     s32 rows;
@@ -789,6 +1072,15 @@ void Pickup_DrawIntensityTileGrid(u16 *grid, s16 x0, s16 y) {
    counts, each tile holds its width, height and packed nibble data, and every tile goes to
    OnScreen_DrawScaledIntensityTexture at the running float position, advancing x by the scaled tile width and y by the
    scaled last tile height per row. Scaled counterpart of Pickup_DrawIntensityTileGrid. */
+/**
+ * Draws a grid of 4 bit intensity image tiles stretched by a scale.
+ * @param grid tile grid data.
+ * @param x0 left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param sx horizontal stretch.
+ * @param sy vertical stretch.
+ * @behavior Shows the tiles side by side, row after row, scaled by the given factors.
+ */
 void Pickup_DrawScaledIntensityTileGrid(u16 *grid, f32 x0, f32 y, f32 sx, f32 sy) {
     u32 *tile;
     f32 rows;
@@ -817,6 +1109,14 @@ void Pickup_DrawScaledIntensityTileGrid(u16 *grid, f32 x0, f32 y, f32 sx, f32 sy
 
 /* Builds a 256-entry byte lookup table: every entry becomes 0xFF, then each of the count
    (key, value) byte pairs stores value at table[key]. */
+/**
+ * Builds a 256 entry byte lookup table from key and value pairs.
+ * @param hud unused panel argument kept for the call convention.
+ * @param pairs key and value byte pairs.
+ * @param count number of pairs.
+ * @param table receives the 256 entry table.
+ * @behavior Every key in the pairs maps to its value in the table. Every other entry holds 0xFF.
+ */
 void Pickup_BuildByteLookup(int hud, unsigned char *pairs, int count, unsigned char *table) {
     int i;
     unsigned char *p;
@@ -833,6 +1133,10 @@ void Pickup_BuildByteLookup(int hud, unsigned char *pairs, int count, unsigned c
     }
 }
 
+/**
+ * Prepares the text style used for pickup messages.
+ * @behavior Text drawn afterwards uses a small white style suited to pickup messages.
+ */
 void Pickup_SetupPickupText(void) {
     char pad[256];
     (void)pad;
@@ -848,6 +1152,12 @@ void Pickup_SetupPickupText(void) {
    right margin in the gauge's own colour at the options fade g_playerHudSpriteMode times 180/255, and draws the
    gauge's label at the bar's left edge. The first gauge also draws its two end caps, at the screen
    edges, unit width and one and a half times the panel scale. */
+/**
+ * Draws one of the two gauges of the head up panel.
+ * @param hud head up panel state.
+ * @param which 1 for the first gauge, 2 for the second.
+ * @behavior Shows the gauge as a coloured bar with a label. The shown amount moves toward the gauge's target a little each frame.
+ */
 void OnScreen_DrawStatusBar(Hud *hud, s32 which) {
     Bar *bar;
     f32 scale;
@@ -947,6 +1257,11 @@ static inline void rectangle(s32 x0,s32 y0,s32 x1,s32 y1,s32 r,s32 g,s32 b,s32 a
 }
 
 /* Draws a signed integer of up to four digits with the font sprite set from Scene_StartWorldEffect: splits the magnitude into thousands, hundreds, tens and ones, draws a leading minus sign through OnScreen_DrawSpriteResource when negative, then draws at least minDigits digits through Text_DrawTileGrid, advancing 13 units per digit (0.7 of that for a one) scaled by the size, laid out right to left when rightAlign is set, and releases the sprite set. */
+/**
+ * Advances an overlay along its mover script by one frame.
+ * @param m overlay to move.
+ * @behavior Moves the overlay through the steps of its script and stops it when the script ends or the overlay leaves the screen.
+ */
 void OnScreen_UpdateMoverScript(COverlay *m) {
     s32 next;
     f32 dx;
@@ -1045,6 +1360,20 @@ void OnScreen_UpdateMoverScript(COverlay *m) {
     } while (next);
 }
 
+/**
+ * Draws a rectangle with a raised or sunken bevelled border.
+ * @param x0 left edge.
+ * @param y0 top edge.
+ * @param x1 right edge.
+ * @param y1 bottom edge.
+ * @param border border thickness in pixels.
+ * @param invert nonzero swaps the light and dark sides to look sunken.
+ * @param red red of the base colour.
+ * @param green green of the base colour.
+ * @param blue blue of the base colour.
+ * @param alpha opacity.
+ * @behavior Paints the box with a lighter top and left edge and a darker bottom and right edge, or the reverse when inverted.
+ */
 void OnScreen_DrawBevelBox(s32 x0,s32 y0,s32 x1,s32 y1,s32 border,s32 invert,s32 red,s32 green,s32 blue,s32 alpha) {
     u8 r=red,g=green,b=blue,a=alpha;
     s32 lightR,lightG,lightB,darkR,darkG,darkB;
@@ -1061,6 +1390,18 @@ void OnScreen_DrawBevelBox(s32 x0,s32 y0,s32 x1,s32 y1,s32 border,s32 invert,s32
     rectangle(x0,y0,x0+border,y1,darkR,darkG,darkB,a);
 }
 
+/**
+ * Draws a signed whole number of up to four digits with the digit sprites.
+ * @param value number to draw.
+ * @param x horizontal anchor in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param size digit width scale.
+ * @param scaleY digit height scale.
+ * @param scaled nonzero applies the scale factors.
+ * @param rightAlign nonzero anchors the right end of the number at x.
+ * @param minDigits number of digits to show at least, padded with zeros.
+ * @behavior Shows the number with a leading minus sign when negative.
+ */
 void OnScreen_DrawSpriteNumber(s32 value, f32 x, f32 y, f32 size, f32 scaleY, s32 scaled, s32 rightAlign, s32 minDigits) {
     s32 sprites;
     s32 negative;
@@ -1145,6 +1486,10 @@ void OnScreen_DrawSpriteNumber(s32 value, f32 x, f32 y, f32 size, f32 scaleY, s3
     Cache_UnlockResource(0, (struct CacheResourceNode *)sprites);
 }
 
+/**
+ * Sets the graphics pipeline up for drawing text.
+ * @behavior Leaves the display list ready for glyph drawing with the font texture. Nothing changes when the font is not loaded.
+ */
 void OnScreen_SetupTextRendering(void) {
     u8 *texture;
 
@@ -1200,6 +1545,10 @@ void OnScreen_SetupTextRendering(void) {
     }
 }
 
+/**
+ * Loads the font texture into the first text tile layout.
+ * @behavior Switches text drawing to the first glyph layout. Nothing changes when the font is not loaded.
+ */
 void OnScreen_LoadTextTileModeOne(void) {
     Gfx *cmd;
     u8 *fontTexture;
@@ -1224,6 +1573,10 @@ void OnScreen_LoadTextTileModeOne(void) {
     }
 }
 
+/**
+ * Loads the font texture into the second text tile layout.
+ * @behavior Switches text drawing to the second glyph layout. Nothing changes when the font is not loaded.
+ */
 void OnScreen_LoadTextTileModeTwo(void) {
     Gfx *cmd;
     u8 *fontTexture;

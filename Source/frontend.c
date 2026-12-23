@@ -41,6 +41,12 @@ static inline s32 slotRes(s32 id) {
  * window geometry is nudged by whole groups of four pixels so each window snaps to a 4-pixel grid;
  * the menu item window 488 and the two label windows 496/497 get fixed alpha bytes 110/120, window
  * 493 gets 110, and window 511 is cleared before the block is handed to Focus_AdvanceActiveSlot_Menu. */
+/**
+ * Builds the player record screen with its panels, overlay slots and item windows.
+ * @param menuTree root of the menu tree the screen is built in.
+ * @return 0.
+ * @behavior Opens the profile statistics screen with its panels sliding in and the item windows snapped to the pixel grid.
+ */
 s32 Frontend_CreateSlotSelectionMenu(void *menuTree) {
     SlotSelectionWidget *item;
     s32 shift;
@@ -120,6 +126,14 @@ s32 Frontend_CreateSlotSelectionMenu(void *menuTree) {
 /* Steps the record screen's transition state machine: slides the two panels in or out, swaps the
    visible item groups as each phase's timer runs out, and while idle (state 3) pulses the cursor's
    style from the elapsed time and moves the cursor to the node now under focus. */
+/**
+ * Steps the player record screen once per frame.
+ * @param element menu element the event targets.
+ * @param eventId event the handler was called for.
+ * @param animationStep frame step of the animation.
+ * @return 0.
+ * @behavior Slides the two panels in and out and swaps the visible item groups as each phase ends. While idle the cursor pulses and follows the focus.
+ */
 s32 Frontend_AnimateSlotSelectionMenu(s32 element, s32 eventId, s32 animationStep) {
     NodeFrontendAnimateSlotSelectionMenu *node;
 
@@ -269,6 +283,12 @@ const unsigned int k_SlotZeroWords[1] = {
 #define ID_35D 861
 #endif
 
+/**
+ * Opens the scenario setup screen with its model previews and option items.
+ * @param window window the screen is built in.
+ * @return 0.
+ * @behavior Shows the scenario setup screen with the player previews posed and the opponent options filled from the game settings.
+ */
 s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
     SetupModelVector scale;
     SetupModelVector position;
@@ -424,6 +444,14 @@ s32 CScenarioSetup_OpenScenarioSetupScreen(void *window) {
    winner is set, then resets the fill. On update event 0 (unless GetMenuScreenOwner reports 0x19) it
    plays the winner's voice on the twentieth frame, raises the banner blink six frames later, and
    fades the two banner sprites out by 30 per frame before hiding them. Returns zero. */
+/**
+ * Draws and updates the result panels of the scenario setup screen.
+ * @param element menu element the event targets.
+ * @param eventId event the handler was called for.
+ * @param event draw event 1 or update event 0.
+ * @return 0.
+ * @behavior Draws the player previews and winner banner on the draw event. On the update event it times the winner voice and banner blink and fades the banner out.
+ */
 s32 Frontend_DrawSetupResultPanels(void *element, void *eventId, s32 event) {
     s32 i;
     s32 alpha;
@@ -520,6 +548,10 @@ Preview_DrawMenuModelItem_Setupresults
    humans) and, when SoundElement_GetMusicPlaybackEnabled allows, picks a random arena 0x38 to 0x3B. */
 
 
+/**
+ * Starts the match configured on the setup screens.
+ * @behavior Closes the frontend, fills the match status from the player settings and level data, and begins the transition into the match. A random arena may be picked when music playback allows.
+ */
 void Stage_StartConfiguredMatch(void) {
     u8 *settings;
     u8 *config;
@@ -620,6 +652,10 @@ void Stage_StartConfiguredMatch(void) {
    enabled; 16 sets 2; 14 sets 1 with enabled for the first such opponent and 0 afterwards; 15 sets 1
    with enabled and clears m_nTalsetLives; any other kind sets 0 and, once a kind 15 opponent was placed,
    marks the slot active. */
+/**
+ * Seats the opponents the chosen stage asks for.
+ * @behavior Gives each opponent slot its role for the stage. Bosses, escorted allies and plain opponents are enabled or left idle according to their kind.
+ */
 void Stage_PlaceStageOpponents(void) {
     CGameStatus *match;
     Shared_PlayerSettingsRecord *player;
@@ -711,6 +747,10 @@ static inline void Frontend_ApplyHudReferenceViewport(s32 *videoMode) {
         g_hudReferenceViewportHeight = (s32) videoMode[1];
         Frontend_SetVideoModeAndViewports(videoMode[0], videoMode[1], videoMode[2], videoMode[3], videoMode[4], videoMode[5]);
 }
+/**
+ * Applies the chosen screen mode to the video hardware.
+ * @behavior Picks the default mode from the memory size when none is set, then sets the video mode and viewports for the chosen mode.
+ */
 void Frontend_ApplyVideoMode(void) {
     char *unusedPointer;
     s32 featureCommands;
@@ -770,6 +810,16 @@ typedef union VideoHorizontal {
 /* Resizes the selected VI mode (table g_videoModeLabels[g_frontendVideoModeId], copied to g_frontendVideoMode) to width x height around its
  * horizontal and field centres moved by (x, y), shrinks the active area by the borders, rescales X and Y, clamps the
  * last pixel and lines to the original mode and applies it. */
+/**
+ * Resizes the selected video mode to a viewport and applies it.
+ * @param width viewport width in pixels.
+ * @param height viewport height in pixels.
+ * @param x horizontal shift of the viewport centre.
+ * @param y vertical shift of the viewport centre.
+ * @param borderX horizontal border removed from the active area.
+ * @param borderY vertical border removed from the active area.
+ * @behavior The screen shows the chosen viewport size and position. The result never exceeds the original video mode.
+ */
 void Frontend_SetVideoViewport(s32 width, s32 height, s32 x, s32 y, s32 borderX, s32 borderY) {
     VideoInterval vertical[2];
     VideoInterval originalVertical[2];
@@ -820,6 +870,10 @@ void Frontend_SetVideoViewport(s32 width, s32 height, s32 x, s32 y, s32 borderX,
 }
 
 /* Cycles the video mode within the memory budget and chooses dimensions large enough for both active buffers. */
+/**
+ * Moves to the next video mode that fits the memory budget.
+ * @behavior Chooses a video mode for the console's TV type. Its buffer size is large enough for both active frame buffers and the viewport size follows it.
+ */
 void Frontend_AdvanceVideoMode(void)
 {
   int region = 0;
@@ -871,17 +925,30 @@ void Frontend_AdvanceVideoMode(void)
   g_hudReferenceViewportHeight = h;
 }
 /* Stores its argument in g_frontendCurrentVideoModeIndex, which Frontend_GetCurrentVideoModeIndex_de returns, and calls Frontend_ApplyVideoMode. */
+/**
+ * Sets the screen mode to a value and applies it.
+ * @param value screen mode index.
+ * @behavior The screen switches to the given mode at once.
+ */
 void Frontend_ApplyScreenModeValue(s32 value) {
     g_frontendCurrentVideoModeIndex = value;
     Frontend_ApplyVideoMode();
 }
 /* Gives g_selectionMessageStage the value 0x14 when it is still zero. */
+/**
+ * Starts the countdown that confirms a screen mode change.
+ * @behavior Begins the confirmation countdown unless one is already running.
+ */
 void Frontend_StartScreenModeFade(void) {
     if (g_selectionMessageStage == 0) {
         g_selectionMessageStage = 20;
     }
 }
 /* Detects the storage configuration and updates the cached selection. */
+/**
+ * Keeps the applied video mode in step with the chosen screen mode.
+ * @behavior Picks a default screen mode on first use and applies the chosen mode whenever it differs from the active one, outside the confirmation countdown.
+ */
 void Frontend_UpdateScreenMode(void) {
     if (g_frontendCurrentVideoModeIndex == -1) {
         if (Defs_GetMemorySize() != 0x400000) {
@@ -898,6 +965,11 @@ void Frontend_UpdateScreenMode(void) {
 }
 /* Returns the palette for the current screen mode g_frontendCurrentVideoModeIndex: modes 1, 2 and 3 have their own, mode 0
    and anything else use the first. */
+/**
+ * Returns the label palette that matches the current screen mode.
+ * @return palette of the current mode, or the default palette for mode 0 and unknown modes.
+ * @behavior Gives the palette the options screen uses to draw the mode label.
+ */
 int *Frontend_GetScreenModePalette(void) {
     switch (g_frontendCurrentVideoModeIndex) {
     case 0:
@@ -914,6 +986,11 @@ int *Frontend_GetScreenModePalette(void) {
 /* Requests a new value when no change is pending: if g_selectionMessageStage is zero and the value differs from
    g_frontendCurrentVideoModeIndex, remembers the old value in g_frontendActiveVideoModeIndex, stores the new one, sets g_frontendKeepCurrentVideoModeOnce and starts
    the 0x14-tick countdown g_selectionMessageStage. */
+/**
+ * Asks for a new screen mode.
+ * @param value requested screen mode index.
+ * @behavior Switches to the requested mode and starts the confirmation countdown. A request is ignored while a change is pending or when the mode is already in use.
+ */
 void Frontend_RequestScreenMode(s32 value) {
     if (g_selectionMessageStage == 0 && value != g_frontendCurrentVideoModeIndex) {
         g_frontendKeepCurrentVideoModeOnce = 1;
@@ -923,6 +1000,11 @@ void Frontend_RequestScreenMode(s32 value) {
     }
 }
 /* Returns the word held in g_frontendCurrentVideoModeIndex. */
+/**
+ * Returns the current screen mode.
+ * @return screen mode index.
+ * @behavior Reports the screen mode in use.
+ */
 s32 Frontend_GetScreenMode(void) {
     return g_frontendCurrentVideoModeIndex;
 }
@@ -933,6 +1015,16 @@ struct VideoViewList {
     FrontendScreenViewport defaultView;
 };
 
+/**
+ * Selects the video mode that fits a viewport and resizes the linked screen views.
+ * @param width viewport width in pixels.
+ * @param viewportHeight viewport height in pixels.
+ * @param offsetX horizontal shift of the viewport.
+ * @param offsetY vertical shift of the viewport.
+ * @param borderX horizontal border removed from the active area.
+ * @param borderY vertical border removed from the active area.
+ * @behavior Chooses the mode for the console's TV type and the viewport width, applies the viewport and sizes every linked view to match.
+ */
 void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int offsetX, int offsetY, int borderX, int borderY) {
     int flags = 0;
     int region = 0;
@@ -973,6 +1065,15 @@ void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int o
    message to get/set the value, range, step or user word, adjusts by one step, or posts the new
    value to the parent. */
 
+/**
+ * Handles a message sent to a slider widget.
+ * @param slider slider that receives the message.
+ * @param msg message code that asks to read or change the value, range, step or user word.
+ * @param valueOrUpperBound new value or upper bound for the message.
+ * @param notifyOrLowerBound lower bound, or nonzero to notify the parent.
+ * @return result of the message.
+ * @behavior Keeps the slider value inside its range, answers read requests and moves the value one step on a step message. Changes are posted to the parent when requested.
+ */
 s32 Frontend_HandleSliderMessage(Slider *slider, s32 msg, s32 valueOrUpperBound, s32 notifyOrLowerBound) {
     Slider *widget = slider;
 
@@ -1060,7 +1161,10 @@ s32 Frontend_HandleSliderMessage(Slider *slider, s32 msg, s32 valueOrUpperBound,
 #endif
 
 #if !(defined(VERSION_US))
-/** Perform no work. */
+/**
+ * Does nothing.
+ * @behavior Returns at once and changes nothing.
+ */
 void Frontend_ReturnWithoutAction(void) {
 }
 #endif
@@ -1069,6 +1173,11 @@ void Frontend_ReturnWithoutAction(void) {
    for a vertical slider (flag 1) sets the fill's y and height and centres the thumb vertically on
    that edge, and for a horizontal slider sets the fill's width and moves the thumb from the fill's
    x by that edge less half its width. */
+/**
+ * Lays out the fill and thumb of a slider from its value.
+ * @param slider slider to lay out.
+ * @behavior Sizes the fill to the share of the track the value covers and centres the thumb on its edge, for vertical and horizontal sliders alike.
+ */
 void Frontend_UpdateSliderGeometry(Slider *slider) {
     s32 pos;
 
@@ -1090,6 +1199,12 @@ void Frontend_UpdateSliderGeometry(Slider *slider) {
 
 /* unit KEY.CPP */
 /* Returns the index of the first of the seventeen key slots of g_frontendKeyUnlockEntries whose leading word equals the argument, or zero when none does. */
+/**
+ * Finds a key in the key unlock table.
+ * @param key key identifier to look up.
+ * @return slot index of the key, or 0 when it is absent.
+ * @behavior Reports which of the seventeen unlock slots holds the key.
+ */
 s32 Key_FindKeyIndex(s32 key) {
     s32 index = 0;
     s32 found = 0;
@@ -1107,6 +1222,12 @@ s32 Key_FindKeyIndex(s32 key) {
 /* Returns the index of the first of the seventeen key slots of g_frontendKeyEntries whose leading word equals the argument, or zero when none does. */
 
 /* Returns the second word of the first of the seventeen key slots of g_frontendKeyEntries whose leading word equals the argument, or zero when none does. */
+/**
+ * Finds a key in the character preview table.
+ * @param key key identifier to look up.
+ * @return row index of the key, or 0 when it is absent.
+ * @behavior Reports which of the seventeen preview rows holds the key.
+ */
 s32 Key_FindCharacterPreviewRow(s32 key) {
     s32 index = 0;
     s32 found = 0;
@@ -1121,6 +1242,12 @@ s32 Key_FindCharacterPreviewRow(s32 key) {
     return index;
 }
 
+/**
+ * Returns the preview model of a key.
+ * @param key key identifier to look up.
+ * @return model value of the key, or 0 when it is absent.
+ * @behavior Reports the model shown for the key in the character preview.
+ */
 s32 Key_GetCharacterPreviewModel(s32 key) {
     s32 value = 0;
     s32 found = 0;
@@ -1138,6 +1265,16 @@ s32 Key_GetCharacterPreviewModel(s32 key) {
 /* unit FRONTEND.CPP */
 #if defined(VERSION_US)
 
+/**
+ * Routes a pak profile event to its handler.
+ * @param actor actor the event targets.
+ * @param event event code.
+ * @param eventPayload first event argument.
+ * @param eventValue second event argument.
+ * @param eventExtra third event argument.
+ * @return result of the handler, or 0 when none matches.
+ * @behavior Runs the first handler that matches the event for this actor. Handlers that name the wildcard kind accept any actor.
+ */
 s32 Frontend_DispatchPakProfileEventUs(ActorDefinitionHeader *actor, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 index;
     index = 0;

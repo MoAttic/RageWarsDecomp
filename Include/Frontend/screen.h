@@ -1,6 +1,10 @@
 #ifndef FRONTEND_SCREEN_H
 #define FRONTEND_SCREEN_H
 #include "types.h"
+/**
+ * The render settings the frontend applies with a video mode: dither filter, antialiasing, video mode variant and the texture filter and perspective overrides.
+ * @behavior Selects how the frontend renders, which the video mode code reads when it applies a mode.
+ */
 struct FrontendRenderConfig {
     s32 viDitherFilterEnabled;
     s32 antialiasingEnabled;

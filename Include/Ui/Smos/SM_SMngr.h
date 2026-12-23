@@ -8,6 +8,10 @@ extern s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 arg
 /* Menu_DrawScreenStack's tick of its last draw; zero until the first draw. */
 extern s32 s_menuLastDrawTick;
 /* The twelve bytes the linker places after it in SM_SMngr.cpp's data; no reader. */
+/**
+ * Trailing words of the screen manager data.
+ * @behavior Reserves the bytes that follow the draw clock in the screen manager so its data keeps its original layout. No code reads them.
+ */
 typedef struct MenuDrawClockTail {
 #if defined(VERSION_DE)
     float angles[3];

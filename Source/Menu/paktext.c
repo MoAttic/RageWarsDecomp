@@ -13,6 +13,12 @@
 
 #if defined(VERSION_DE)
 /* Shows the eight-character name g_pakDisplayNameBytes in the field 0xC bytes into the text (right aligned, blank padded after trimming trailing blanks), or points the text at g_pakDefaultPreviewNameLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
+/**
+ * Writes the previewed note name into a label, right aligned.
+ * @param labelWidget label to fill.
+ * @return zero.
+ * @behavior Pads the eight character name with spaces on the left so that it ends at the right edge of the label.
+ */
 s32 Menu_FormatRightAlignedName(RightAlignedNameLabelView *labelWidget) {
     u8 *last;
     char *dst;
@@ -59,6 +65,12 @@ typedef struct { s8 value; } PakModeByte;
 
 #if defined(VERSION_DE)
 /* Copies the 14-byte label chosen by g_pakPreviewNoteType (default g_pakNoteTypeDefaultLabel) into the label's text after its fixed prefix, or points the text at g_pakDefaultPreviewTypeLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
+/**
+ * Writes the note type of the preview into a label.
+ * @param labelWidget label to fill.
+ * @return zero.
+ * @behavior Shows the default type label when preview defaults are on and otherwise the label of the previewed note type.
+ */
 s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget) {
     char *src;
     char *dst;
@@ -108,6 +120,12 @@ s32 Menu_FormatNoteTypeLabel(NoteTypeLabelView *labelWidget) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Pak status line: picks the 11-character status text for the state g_pakPreviewNoteType in the current language and copies it into
    the entry's line; with g_pakUseDefaultPreviewLabels set it only selects the heading table. */
+/**
+ * Writes the pak status of the preview into a field in the selected language.
+ * @param entry text field to fill.
+ * @return zero.
+ * @behavior Shows the default heading when preview defaults are on and otherwise the status text of the previewed note.
+ */
 s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
     char *src;
     char *dst;
@@ -151,6 +169,12 @@ s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
 #if defined(VERSION_EU)
 /* Points a field's text at the pak action label for the frontend resource load stage: stages 1 and 2
    use the alternate label, every other stage uses the default label. Returns zero. */
+/**
+ * Chooses the pak action label for the current load stage in the selected language.
+ * @param field text field to fill.
+ * @return zero.
+ * @behavior Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
+ */
 s32 Menu_SelectEuropeanPakActionLabel(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
 
@@ -190,6 +214,12 @@ const unsigned int k_widgetPackedHalfwords[1] = {
 
 /* Pak size line: picks the 11-character text for the value range g_pakProfileRankScore falls in (the bands end at 0x32, 0x96, 0x12C, 0x1F4,
    0x320, 0x514, 0x7D0, 0xBB8, 0x1194, 0x1964, 0x270F) in the current language and copies it onto the entry's line. */
+/**
+ * Writes the size range of the loaded profile into a field in the selected language.
+ * @param entry text field to fill.
+ * @return zero.
+ * @behavior Picks the range text from the rank score bands starting at 50, 150, 300, and so on.
+ */
 s32 Menu_FormatLocalizedPakSizeRange(PakRangeTextEu *entry) {
     u32 v = g_pakProfileRankScore;
     char *src = 0;

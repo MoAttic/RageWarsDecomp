@@ -34,6 +34,10 @@ extern const char g_menuText[];
 
 
 
+/**
+ * Partial view of a menu being initialized with its flag word at offset 4 and a position at 0xFC.
+ * @behavior Lets menu initialization read the flags and the starting position of a menu.
+ */
 typedef struct InitView { char pad0[4]; u32 flags; char pad8[0xF4]; f32 x, y, z; } InitView;
 
 

@@ -6,7 +6,10 @@ struct StyledMenuTextPanel;
 struct TextBoundsText;
 extern void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member);
 extern void Menu_DrawMenuPanel(struct StyledMenuTextPanel *menu, struct TextBoundsText *text, s32 relative);
-/* The draw style menu item callbacks receive last: alpha and fade scale the item's intensity. */
+/**
+ * The draw style menu item callbacks receive last: alpha and fade scale the item's intensity.
+ * @behavior Gives menu item callbacks the position, entries, id, alpha, fade and shadow choices they draw with.
+ */
 typedef struct MenuStyle {
     /* The same record Menu_DrawStyledMenuText draws through as its fourth argument (StyledMenuTextPanel), and
        Setup_DrawNameCursor reads its id at +0x1C. */

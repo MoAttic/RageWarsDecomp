@@ -14,6 +14,10 @@ s32 Pak_OpenMusicPreviewMenu(void *first, void *second, void *third);
 s32 Pak_SelectPromptTextGroupThree(struct PakActionLabelView *field);
 s32 Timer_UpdateAlternateActionLabel(struct PakActionLabelView *field);
 s32 Timer_UpdatePreviewKindLabel(struct PakActionLabelView *field);
+/**
+ * Partial view of a pak action label whose text pointer sits at offset 0x14.
+ * @behavior Lets the pak label handlers read and replace the text of an action label.
+ */
 typedef struct PakActionLabelView {
     char pad[0x14];
     char *text;

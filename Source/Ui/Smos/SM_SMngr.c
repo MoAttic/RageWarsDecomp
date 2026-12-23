@@ -21,6 +21,7 @@ const float k_SmSmngrEncodedWords[2] = {
 /**
  * Moves the focus of the current screen to the nearest enabled linked widget in the given direction.
  * @param direction event code 5 to 8 selecting which link to follow.
+ * @behavior Shifts focus on the current screen to the nearest enabled widget that lies in the requested direction.
  */
 void MoveMenuFocus(s32 direction) {
     Widget *widget;
@@ -146,6 +147,7 @@ static inline s32 defaultElementEvent(Element *element, s32 event, s32 argument)
  * @param argument second event argument.
  * @param context third event argument.
  * @return the handler's result.
+ * @behavior Delivers an event to one element through its kind handler and its owning screen, falling back to the default action when nothing consumes it.
  */
 s32 DispatchElementEvent(s32 id, s32 event, s32 value, s32 argument, s32 context)
 {
@@ -315,6 +317,7 @@ static inline void Menu_DispatchChildEvents(Element *element, s32 event, s32 val
  * @param argument second event argument.
  * @param context third event argument.
  * @return the last handler's result.
+ * @behavior Delivers an event to the current screen through the menu callback, its primary element and optionally its child trees, then the default actions if unhandled.
  */
 s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 argument, s32 context)
 {
@@ -365,6 +368,7 @@ s32 DispatchCurrentScreenEvent(s32 recurse, s32 event, s32 value, s32 argument, 
  * @param argument second event argument.
  * @param context third event argument.
  * @return the last handler's result.
+ * @behavior Delivers an event to every stacked screen from the bottom up to the current one, so each layer gets a chance to react.
  */
 s32 DispatchScreenRangeEvent(s32 recurse, s32 event, s32 value, void *argument, s32 context) {
     ScreenManager *table = g_screenManager;
@@ -443,6 +447,7 @@ static inline s32 menuCategory(s32 event) {
  * @param amount second event argument.
  * @param context third event argument.
  * @return the handler's result.
+ * @behavior Sends a menu event to the right place for its category, which is the focused element, the whole screen stack or the primary screen handler.
  */
 s32 SmSmngr_DispatchPrimaryScreenEvent(s32 event,s32 value,s32 amount,s32 context) {
     s32 *handled;
@@ -555,6 +560,7 @@ void Stream_DrainResourceWork(void);
 
 /**
  * Prepares the current screen: runs the screen callback, sends the setup events and frees its stream buffer after the load event.
+ * @behavior Brings the current screen to life by running its setup callback and events, and frees its load stream afterwards.
  */
 void SmSmngr_InitializeCurrentScreen(void) {
     s32 (*callback2Value)(s32);
@@ -578,6 +584,7 @@ void SmSmngr_InitializeCurrentScreen(void) {
  * When a screen change is pending, sends the deactivate event through the callback and the current screen, then clears the pending flag.
  * @param screenOwner owner id passed as the event value.
  * @return always 1.
+ * @behavior Tells the current screen it is being left when a screen change is pending, and does nothing otherwise.
  */
 int SmSmngr_DeactivateCurrentScreen(int screenOwner) {
  int index,event,result; MenuWidget *item; int (*callback)(int,int,int,int);
@@ -609,6 +616,7 @@ int SmSmngr_DeactivateCurrentScreen(int screenOwner) {
  * Allocates and clears the screen manager, its handler table, element cache and screen stack, and registers the handlers for kinds 9 and 11.
  * @param screenCount number of screen stack entries.
  * @param value callback stored as the second manager callback.
+ * @behavior Creates an empty screen manager with room for the requested screens and its built in widget kinds registered.
  */
 void SmSmngr_InitializeScreenManager(s32 screenCount, s32 value) {
     s32 i;
@@ -656,6 +664,7 @@ void SmSmngr_InitializeScreenManager(s32 screenCount, s32 value) {
  * Finds an element by id in the current screen, using the element cache and adding new lookups to it.
  * @param id element identifier.
  * @return the element, or 0 when it is not found.
+ * @behavior Finds an element of the current screen by its identifier. Repeat lookups are served from a cache.
  */
 Element *FindMenuElement(s32 id) {
     Element *object;
@@ -689,6 +698,7 @@ Element *FindMenuElement(s32 id) {
  * @param eventHandler event handler, or 0 to clear the slot.
  * @param draw_handler draw handler.
  * @param flags handler flags.
+ * @behavior Binds an event handler and a draw handler to a widget kind. Passing no handler removes the binding.
  */
 void SmSmngr_RegisterElementHandlers(s32 id, MenuElementHandler eventHandler, MenuDrawHandler draw_handler, s32 flags) {
     s32 slot = -1;

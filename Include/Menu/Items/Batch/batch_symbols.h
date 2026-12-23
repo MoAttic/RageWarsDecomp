@@ -1,6 +1,10 @@
 #ifndef MENU_ITEMS_BATCH_BATCH_SYMBOLS_H
 #define MENU_ITEMS_BATCH_BATCH_SYMBOLS_H
 #include "types.h"
+/**
+ * One vertex of a particle sprite with its position, flag, texture coordinates and colour.
+ * @behavior Holds the four vertices that the batch draw uses to render a particle sprite.
+ */
 typedef struct PoolVertex {
     s16 x;
     s16 y;

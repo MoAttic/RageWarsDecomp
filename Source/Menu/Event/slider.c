@@ -36,6 +36,15 @@ static inline void Slider_NotifyChanged_slider(Slider *slider) {
 
 /* Clamps the slider value into its range, then answers a read message with the requested field,
    or applies an input or write message and notifies the parent. Returns zero for everything else. */
+/**
+ * Handles one message for a slider widget, clamping its value into range first.
+ * @param slider slider widget.
+ * @param msg message code.
+ * @param value value carried by a write message.
+ * @param inputState nonzero while the input is pressed.
+ * @return the answer to a read message, otherwise zero.
+ * @behavior Steps the slider up or down by its step while the input is held, always keeps the value inside the minimum and maximum, and answers read messages with the requested field.
+ */
 s32 Event_HandleSliderMessage(Slider *slider, s32 msg, s32 value, s32 inputState) {
     s32 result;
     Slider *widget = slider;

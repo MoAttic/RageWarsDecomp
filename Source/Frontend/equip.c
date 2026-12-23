@@ -29,6 +29,7 @@ typedef struct EquipEntry {
  * Moves a player's column cursor on the equipment screen one step, dimming the old column, wrapping at the ends and skipping columns 3 to 4 in mode 1, then redraws it.
  * @param player index of the player whose cursor moves.
  * @param direction 1 steps back, any other value steps forward.
+ * @behavior Shifts the player's highlighted equipment column by one step and redraws it. The cursor wraps at both ends.
  */
 void Equip_MoveEquipmentColumn(s32 player, s32 direction) {
     MenuWidget *item;
@@ -67,6 +68,7 @@ void Equip_MoveEquipmentColumn(s32 player, s32 direction) {
  * Steps the selected column's equipment choice by the given amount, skipping values another column in the group already holds and the locked weapon 15.
  * @param player index of the player whose loadout changes.
  * @param step amount added to the choice, negative to go back.
+ * @behavior Changes the item picked in the highlighted column. Items already chosen in another column of the group and the locked weapon are never offered.
  */
 void Equip_CycleEquipmentChoice(s32 player, s32 step) {
     s32 count;
@@ -138,6 +140,7 @@ void Equip_CycleEquipmentChoice(s32 player, s32 step) {
 /**
  * Opens a player's loadout panel: hides the panel and option widgets, dims every column label, redraws the column choices for the panel's mode and highlights the selected column.
  * @param player index of the player whose panel opens.
+ * @behavior Opens the player's loadout panel with the first column highlighted and every column showing its current choice.
  */
 void Equip_ActivateEquipmentPanel(s32 player) {
     MenuWidget *item;
@@ -193,6 +196,7 @@ void Equip_ActivateEquipmentPanel(s32 player) {
  * @param player index of the player whose row is drawn.
  * @param category column whose table is used.
  * @param choice row index inside that table.
+ * @behavior Shows the chosen item of one column as a badge model with a text label. A column with no valid item is shown blank.
  */
 void Equip_ShowEquipChoice(s32 player, s32 category, s32 choice)
 {
@@ -272,6 +276,7 @@ void Equip_ShowEquipChoice(s32 player, s32 category, s32 choice)
 /**
  * Fills a player's column values with the table rows whose weapons the player already owns, for the bonus, special and main weapon columns.
  * @param player index of the player whose selections are loaded.
+ * @behavior Presets each column of the player to the table entry whose weapon the player already owns.
  */
 void Equip_LoadEquipmentSelections(s32 player) {
     struct LoadoutWeaponItem *source;
@@ -338,6 +343,7 @@ void Equip_LoadEquipmentSelections(s32 player) {
 
 /**
  * Rebuilds the weapon ownership and loadout levels of every enabled player in mode 2 from their chosen column values, always keeping item 0 owned.
+ * @behavior Turns the column picks of every enabled player into the weapons they own and the levels they start with. The first item stays owned.
  */
 void Equip_ApplySelectedPlayerLoadouts(void) {
     Shared_PlayerSettingsRecord *record;
@@ -414,6 +420,7 @@ const unsigned int g_equipmentSelectionRetainedData[3] = {
  * @param eventId unused event identifier.
  * @param event event word whose low 16 bits give the player index.
  * @return always zero.
+ * @behavior Locks in one player's equipment. When every player has confirmed, the loadouts are applied and the match start countdown begins.
  */
 s32 Frontend_ConfirmEquipmentSelection(void *element, void *eventId, s32 event) {
     u8 *settings;

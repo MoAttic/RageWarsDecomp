@@ -25,6 +25,7 @@
  * Builds the German options screen: allocates its state, slides in the tabs, wraps the buttons, creates the resolution list and gamma slider, and locks widgets by controller mode.
  * @param node root widget of the options menu.
  * @return always zero.
+ * @behavior Opens the German options screen with sliding tabs, a resolution list and a gamma slider. Some widgets are locked depending on the controller mode.
  */
 s32 Menu_OpenGameOptionsScreen(void *node) {
     Shared_Game *settings;
@@ -136,6 +137,7 @@ s32 Menu_OpenGameOptionsScreen(void *node) {
 /**
  * Frees the German options page, clears its pointer and reloads the default language strings.
  * @return always zero.
+ * @behavior Closes the German options page, releases its memory and reloads the default language strings.
  */
 s32 Frontend_CloseSettingsPage(void) {
     Cache_FreeMemory(g_optionsPage);
@@ -162,6 +164,7 @@ enum { SHORTCUT_RESET = 92, SHORTCUT_SIX = 82, SHORTCUT_FIVE = 85 };
 /**
  * Leaves the options page once its menu transition reaches mode 4, either switching to the stored screen or returning to the previous one.
  * @return always zero.
+ * @behavior Waits for the options page closing transition to finish, then opens the stored screen or returns to the previous one.
  */
 s32 Frontend_UpdateOptionsPageExit(void) {
     switch (SmpSlider_GetTransitionMode(g_optionsPage->menu)) {
@@ -182,6 +185,7 @@ s32 Frontend_UpdateOptionsPageExit(void) {
 /**
  * Maps the focused element to an exit value (reset, 6 or 5), then commits the options page and starts its closing transition.
  * @return always zero.
+ * @behavior Turns the focused element into an exit choice, saves the options page and starts its closing transition.
  */
 s32 Frontend_HandleOptionsPageShortcut(void) {
     s32 focusedElementIdResult;
@@ -206,6 +210,7 @@ s32 Frontend_HandleOptionsPageShortcut(void) {
 /**
  * Closes the options page with exit value -1, starting the transition and committing the page.
  * @return always zero.
+ * @behavior Cancels out of the options page. The options are saved and the closing transition starts with a cancel result.
  */
 s32 Frontend_CloseOptionsPage(void) {
     struct StateFrontendUpdateOptionsPageExit *state;
@@ -222,6 +227,7 @@ s32 Frontend_CloseOptionsPage(void) {
 /**
  * Event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled.
  */
 s32 Frontend_ReturnOptionsEventZeroA(void) {
     return 0;
@@ -230,6 +236,7 @@ s32 Frontend_ReturnOptionsEventZeroA(void) {
 /**
  * Event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled.
  */
 s32 Frontend_ReturnOptionsEventZeroB(void) {
     return 0;
@@ -241,6 +248,7 @@ s32 Frontend_ReturnOptionsEventZeroB(void) {
 /**
  * German event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled. It serves the German options page.
  */
 s32 Frontend_ReturnGermanOptionsEventZeroA(void) {
     return 0;
@@ -249,6 +257,7 @@ s32 Frontend_ReturnGermanOptionsEventZeroA(void) {
 /**
  * German event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled. It serves the German options page.
  */
 s32 Frontend_ReturnGermanOptionsEventZeroB(void) {
     return 0;
@@ -260,6 +269,7 @@ s32 Frontend_ReturnGermanOptionsEventZeroB(void) {
 /**
  * European event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled. It serves the European options page.
  */
 s32 Frontend_ReturnEuOptionsEventZeroA(void) {
     return 0;
@@ -268,6 +278,7 @@ s32 Frontend_ReturnEuOptionsEventZeroA(void) {
 /**
  * European event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled. It serves the European options page.
  */
 s32 Frontend_ReturnEuOptionsEventZeroB(void) {
     return 0;
@@ -286,6 +297,7 @@ s32 Frontend_ReturnEuOptionsEventZeroB(void) {
  * @param eventDataTwo second event argument passed to the handler.
  * @param eventDataThree third event argument passed to the handler.
  * @return the handler's result, or zero when no row matches.
+ * @behavior Routes an options page event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     GameOptionsEventHandler *entry;
@@ -322,6 +334,7 @@ s32 Frontend_DispatchOptionsPageEvent(void *menuActor, s32 eventKind, s32 eventD
 /**
  * Builds the compact game options screen: the blood mode list when present, the resolution list limited by memory size, the gamma slider and wrapped buttons.
  * @return always zero.
+ * @behavior Opens the compact options screen with its blood mode list, a resolution list sized to the available memory, the gamma slider and buttons.
  */
 s32 Frontend_CreateGameOptionsScreen(void) {
 
@@ -374,6 +387,7 @@ s32 Frontend_CreateGameOptionsScreen(void) {
 /**
  * Frees the compact options screen state, reactivates the controller state and clears the pointer.
  * @return always zero.
+ * @behavior Closes the compact options screen, releases its memory and returns control to the menu.
  */
 s32 Frontend_DestroyCompactOptionsPage(void) {
     Cache_FreeMemory(g_gameOptionsScreenState);
@@ -385,6 +399,7 @@ s32 Frontend_DestroyCompactOptionsPage(void) {
 /**
  * Reactivates the controller state the first time it is called for the compact options page.
  * @return always zero.
+ * @behavior Hands control to the menu the first time the compact options page runs. Later calls change nothing.
  */
 s32 Frontend_ActivateCompactOptionsPage(void) {
     struct CompactOptionsPageView *state = g_gameOptionsScreenState;
@@ -399,6 +414,7 @@ s32 Frontend_ActivateCompactOptionsPage(void) {
 /**
  * Maps the focused element to a menu choice result (-1, 13, 12 or 14), then commits the compact options and returns to the previous screen.
  * @return always zero.
+ * @behavior Turns the focused element into a menu choice, saves the compact options and returns to the previous screen.
  */
 s32 Frontend_HandleCompactOptionsShortcut(void) {
     s32 handled;
@@ -455,6 +471,7 @@ s32 Frontend_HandleCompactOptionsShortcut(void) {
 /**
  * Closes the compact options page with choice result -1, committing it and returning to the previous screen.
  * @return always zero.
+ * @behavior Cancels out of the compact options page. The options are saved and the previous screen returns with a cancel result.
  */
 s32 Frontend_CloseCompactOptionsPage(void) {
     MarkMenuEventHandled();
@@ -472,6 +489,7 @@ s32 Frontend_CloseCompactOptionsPage(void) {
  * @param eventDataTwo second event argument passed to the handler.
  * @param eventDataThree third event argument passed to the handler.
  * @return the handler's result, or zero when no row matches.
+ * @behavior Routes a compact options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     CompactOptionsEventHandler *entry;
@@ -504,6 +522,7 @@ s32 Frontend_DispatchCompactOptionsEvent(void *menuActor, s32 eventKind, s32 eve
 /**
  * Frees the tab options screen, reactivates the controller state and releases the cinema sequence context.
  * @return always zero.
+ * @behavior Closes the tab options screen, returns control to the menu and releases the cinema sequence it held.
  */
 s32 Frontend_DestroyTabOptionsPage(void) {
     Cache_FreeMemory(g_optionsShortcutScreen);
@@ -545,6 +564,7 @@ static inline void Frontend_RetryTabOptionsShortcut(void) {
 /**
  * Maps the focused element of the tab options screen to reopening, retrying a random cup stage or a menu choice result, and commits the page when handled.
  * @return always zero.
+ * @behavior Acts on the focused element of the tab options screen. It reopens the screen, retries a random cup stage or reports a menu choice, and saves the page when the element was handled.
  */
 s32 Frontend_HandleTabOptionsShortcut(void) {
     s32 handled;
@@ -615,6 +635,7 @@ s32 Frontend_HandleTabOptionsShortcut(void) {
 /**
  * Marks the menu event as handled.
  * @return always zero.
+ * @behavior Swallows the event so no other handler sees it.
  */
 s32 Frontend_ConsumeTabOptionsEvent(void) {
     MarkMenuEventHandled();
@@ -629,6 +650,7 @@ s32 Frontend_ConsumeTabOptionsEvent(void) {
  * @param eventDataTwo second event argument passed to the handler.
  * @param eventDataThree third event argument passed to the handler.
  * @return the handler's result, or zero when no row matches.
+ * @behavior Routes a tab options event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchTabOptionsEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     TabOptionsEventHandler *entry;
@@ -673,6 +695,7 @@ unsigned int k_FrontendHandletaboptionsshortcutEncodedWords[2] = {
  * Builds the European options page: fade widget, per-language blood, screen layout and resolution lists, gamma slider, buttons and caption text.
  * @param node root widget used to find the caption item.
  * @return always zero.
+ * @behavior Opens the European options page with per language blood, screen layout and resolution lists, a gamma slider, buttons and caption text.
  */
 s32 Menu_CreateLocalizedSettingsPage(void *node) {
     Shared_Game *settings;
@@ -726,6 +749,7 @@ s32 Menu_CreateLocalizedSettingsPage(void *node) {
 /**
  * Frees the options page, clears its pointer and reloads the strings of the current language.
  * @return always zero.
+ * @behavior Closes the options page, releases its memory and reloads the strings of the current language.
  */
 int Menu_DestroyEuxOptionsAndReloadLanguage(void) {
     Cache_FreeMemory(g_optionsPage);
@@ -745,6 +769,7 @@ int Menu_DestroyEuxOptionsAndReloadLanguage(void) {
  * @param c unused.
  * @param press press state, only 1 acts.
  * @return always zero.
+ * @behavior Switches the language setting to the previous language on a confirm press, wrapping at the first. The label updates and a sound plays.
  */
 s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press) {
     MarkMenuEventHandled();
@@ -769,6 +794,7 @@ s32 Frontend_SelectPreviousLanguage(void *window, s32 b, s32 c, s32 press) {
  * @param c unused.
  * @param press press state, only 1 acts.
  * @return always zero.
+ * @behavior Switches the language setting to the next language on a confirm press, wrapping at the last. The label updates and a sound plays.
  */
 s32 Frontend_SelectNextLanguage(void *window, s32 b, s32 c, s32 press) {
     MarkMenuEventHandled();

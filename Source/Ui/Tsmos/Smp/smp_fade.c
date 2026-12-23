@@ -9,6 +9,7 @@
  * Steps a running fade widget's two progress values toward their targets by phase and moves it to the next phase when they arrive.
  * @param object fade widget.
  * @return always zero.
+ * @behavior Advances a fade widget each frame and switches to its next phase once both progress values reach their targets.
  */
 s32 Smp_UpdateFadeProgress(MenuFadeWidget *object) {
     MenuFadeWidget *owner = object;
@@ -89,6 +90,7 @@ const float g_fadeProgressConstants[8] = {
  * @param frameId resource id of the frame widget.
  * @param itemId resource id of the item widget whose colours fade.
  * @return the new fade widget.
+ * @behavior Builds a fade widget over an existing frame widget that starts fading as soon as it exists.
  */
 MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
     MenuFadeWidget *frame;
@@ -124,6 +126,7 @@ MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
 
 /**
  * Registers the event and draw handlers of the fade class, 2912, with the screen manager.
+ * @behavior Makes the screen manager route kind 2912 widgets to the fade handlers.
  */
 void SmpFade_RegisterFadeClass(void) {
     SmSmngr_RegisterElementHandlers(2912, g_SmpSlider_DispatchTransitionEventAddress, g_SmpSlider_IgnoreFormattedMessageAddress, 3);

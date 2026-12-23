@@ -90,6 +90,7 @@ enum { CONFIRM_MESSAGE = 568, FALLBACK_MESSAGE = 567 };
 
 /**
  * Initializes the frontend menus, deactivates the controller state and switches to screen 17.
+ * @behavior Opens the match results screen as the next frontend screen, with the controller state cleared.
  */
 void Frontend_InitMatchResultsMenu(void) {
 
@@ -105,6 +106,7 @@ InitFrontendMenus
 
 /**
  * Clears the capture the flag and frag tag switches, then starts the next cup stage when a cup is selected, otherwise switches to screen 20.
+ * @behavior Moves on after a match. A cup in progress starts its next stage and any other match opens the results screen.
  */
 void Frontend_ContinueCupOrOpenResults(void) {
     CGameStatus *state = &g_gameSettings.counters;
@@ -120,6 +122,7 @@ void Frontend_ContinueCupOrOpenResults(void) {
 
 /**
  * Clears the capture the flag and frag tag switches and switches to screen 15.
+ * @behavior Opens the controller mode results screen after clearing the match mode switches.
  */
 void Frontend_OpenControllerModeResults(void) {
     CGameStatus *state = &g_gameSettings.counters;
@@ -136,6 +139,7 @@ void Frontend_OpenControllerModeResults(void) {
  *       always passes for Frag Tag, so the tag limit reason is never reached
  *       and results rank by frags instead of tags.
  * @return A MATCH_END_* reason, or the last standing flag when none applies.
+ * @behavior Reports the cause that ended the last match, such as a score limit or a time limit, for the results screen to explain.
  */
 s32 Frontend_GetMatchEndReason(void) {
     MatchTimeSettingView *settings;
@@ -163,6 +167,7 @@ s32 Frontend_GetMatchEndReason(void) {
 
 /**
  * Awards the match achievements and updates the unlock tiers of each player listed on the results screen.
+ * @behavior Grants the achievements earned in the match to the players on the results screen and refreshes their unlock tiers.
  */
 void Frontend_AwardResultAchievements(void)
 {
@@ -194,6 +199,7 @@ void Frontend_AwardResultAchievements(void)
 
 /**
  * Awards the milestone completion of each listed player, stores the result as the selection and updates the unlock tiers.
+ * @behavior Records milestone completion for every listed player and makes that result the screen's selection.
  */
 void Frontend_AwardResultMilestones(void) {
     s32 id;
@@ -217,6 +223,7 @@ void Frontend_AwardResultMilestones(void) {
 
 /**
  * When a selection exists and the preview is dirty, draws its model preview in fill mode at the badge alpha.
+ * @behavior Redraws the model preview of the selected result when it changed, and draws nothing without a selection.
  */
 void Frontend_DrawResultSelectionPreview(void) {
     MatchScoreScreen *state = g_matchResultBadgeScreen;
@@ -241,6 +248,7 @@ void Frontend_DrawResultSelectionPreview(void) {
  * @param player player index.
  * @param kind badge kind from 0 to 3.
  * @param group resource id of the group holding the badge items.
+ * @behavior Reveals the badge that shows how a player ranked in a result group, using the frame that matches the rank.
  */
 void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     MenuWidget *item;
@@ -321,6 +329,7 @@ void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
 /**
  * Hides the four badge items of a result group.
  * @param screenAddress resource id of the group, in its low 16 bits.
+ * @behavior Hides all four rank badges of one result group.
  */
 void Frontend_HideResultBadgeGroup(s32 screenAddress) {
     MenuWidget *root;
@@ -345,6 +354,7 @@ void Frontend_HideResultBadgeGroup(s32 screenAddress) {
 /**
  * Frees the match results screen and clears the pointer to it.
  * @return always zero.
+ * @behavior Releases the match results screen so a later visit builds it fresh.
  */
 s32 Frontend_DestroyMatchResults(void) {
     Cache_FreeMemory(g_matchResultBadgeScreen);
@@ -358,6 +368,7 @@ s32 Frontend_DestroyMatchResults(void) {
  * @param eventKind unused event identifier.
  * @param event event value, only 1 acts.
  * @return always zero.
+ * @behavior Runs the results screen exit transition each frame. When it ends the game reloads for the next match or returns to a results screen.
  */
 s32 Frontend_UpdateMatchResultsTransition(void *window, void *eventKind, s32 event) {
     s32 state;
@@ -414,6 +425,7 @@ s32 Frontend_UpdateMatchResultsTransition(void *window, void *eventKind, s32 eve
  * Opens the confirmation prompt once and then waits for its reply, either leaving through the chosen screen or showing the screen buttons again.
  * @param context widget tree holding the confirmation message.
  * @return always zero.
+ * @behavior Asks the player to confirm leaving the results and acts on the answer, either leaving or restoring the buttons.
  */
 s32 Frontend_HandleResultsConfirmation(s32 context) {
     s32 *choice;

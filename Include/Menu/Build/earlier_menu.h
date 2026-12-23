@@ -2,8 +2,11 @@
 #define MENU_BUILD_EARLIER_MENU_H
 
 #if defined(VERSION_DE) || defined(VERSION_EU)
-/* Menu records in the earlier images are for inspection only. Callback
- * addresses refer to paged code and must never be called in this build. */
+/**
+ * Menu records in the earlier images are for inspection only. Callback
+ * addresses refer to paged code and must never be called in this build.
+ * @behavior Records one item of an earlier release's menu, its type, flags, position, colour, resource and callback addresses, for inspection only.
+ */
 typedef struct EarlierMenuItem {
     short type;
     unsigned short reserved;
@@ -18,6 +21,10 @@ typedef struct EarlierMenuItem {
     unsigned int parameter;
 } EarlierMenuItem;
 
+/**
+ * A screen of an earlier release's menu, with its item table, callbacks, position and next screen.
+ * @behavior Records one whole menu screen of an earlier release for inspection only.
+ */
 typedef struct EarlierMenuScreen {
     EarlierMenuItem *items;
     short count;
@@ -44,11 +51,19 @@ typedef char *EarlierMenuLabel[1];
 typedef char *EarlierMenuLabel[4];
 #endif
 
+/**
+ * A keyboard key of an earlier release's menu with its label and one extra word.
+ * @behavior Records the label shown on one key of the earlier name entry keyboard.
+ */
 typedef struct EarlierMenuKey {
     EarlierMenuLabel label;
     unsigned int extra;
 } EarlierMenuKey;
 
+/**
+ * An option flag of an earlier release with the word it lives in, its name, its mask and its enabled value.
+ * @behavior Records which bit of an options word an earlier menu entry toggles and what it is called.
+ */
 typedef struct EarlierOptionFlag {
     unsigned int *word;
     void *name;

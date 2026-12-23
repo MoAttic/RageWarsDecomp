@@ -35,6 +35,7 @@ static inline void ControllerButtonSetHeld(s16 device, s16 control, s16 pressed)
 /**
  * Turns one control event into screen manager events: directional controls send their own event, then every control sends 10 on a first press and 9 on a press, or 11 on a release, and its held flag is updated.
  * @param event control event to turn into menu events.
+ * @behavior Translates a button press or release into the screen events menus react to, including direction events for the pad, and tracks whether the button is held.
  */
 void DispatchControllerButtonEvent(input_event *event) {
     s32 manager;
@@ -105,6 +106,7 @@ static inline ControllerAxisState *Controller_FindAxisState(s32 device, s16 cont
 /**
  * Updates a device's stored axis position from the event and sends direction events for each axis that moved, flagging crossings of the repeat threshold.
  * @param event axis event.
+ * @behavior Turns stick movement into direction events, sending one when an axis crosses the repeat threshold.
  */
 void DispatchControllerAxisEvents(input_event *event) {
     s32 id, threshold, yValue, xValue, yCode, xCode, yCross, xCross;
@@ -154,6 +156,7 @@ void DispatchControllerAxisEvents(input_event *event) {
 /**
  * Runs the controller filter, then routes a control event by kind to the button or axis dispatcher, or as a plain menu event.
  * @param event control event to dispatch.
+ * @behavior Passes a controller event through the installed filter, then sends whatever remains to the button, axis or menu path.
  */
 void Controller_DispatchControllerEvent(input_event *event) {
 
@@ -207,6 +210,7 @@ void Controller_DispatchControllerEvent(input_event *event) {
  *
  * Game role: Converts raw controller state into the press/release events used
  * by firing, jumping, weapon switching, menu navigation, and pausing.
+ * @behavior Compares the controller profile with the previous sample and dispatches the first button that changed.
  */
 void Controller_DispatchControllerProfileChanges(char *controllerProfile) {
     s32 current;
@@ -237,6 +241,7 @@ void Controller_DispatchControllerProfileChanges(char *controllerProfile) {
 /**
  * Sets the callback that may consume controller events before dispatch.
  * @param filter callback returning 1 to consume an event.
+ * @behavior Installs a callback that may swallow controller events before they reach the menus.
  */
 void Controller_SetControllerEventFilter(s32 (*filter)(void)) {
     g_controllerEventState->callback = filter;
@@ -244,6 +249,7 @@ void Controller_SetControllerEventFilter(s32 (*filter)(void)) {
 
 /**
  * Clears the held flags of all 16 devices.
+ * @behavior Forgets every held button on all sixteen devices, so no input appears stuck down.
  */
 void Controller_ClearControllerFlags(void) {
     s32 idx;
@@ -270,6 +276,7 @@ struct Record *Cache_AllocateMemory(s32 size);
 
 /**
  * Allocates and clears the controller event state.
+ * @behavior Creates the cleared event state that controller dispatch keeps between frames.
  */
 void Controller_AllocateControllerContext(void) {
     Callback *callback;
@@ -280,6 +287,7 @@ void Controller_AllocateControllerContext(void) {
 
 /**
  * Frees the controller event state and clears its pointer.
+ * @behavior Discards the controller event state, after which dispatch must not run until it is allocated again.
  */
 void Controller_FreeControllerContext(void) {
     Cache_FreeMemory(g_controllerEventState);
@@ -291,6 +299,7 @@ void Controller_FreeControllerContext(void) {
  * @param device device index.
  * @param control control index.
  * @param pressed nonzero for a press.
+ * @behavior Injects a button press or release for a device as if the player had pressed it.
  */
 void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed) {
     input_event event;
@@ -312,6 +321,7 @@ void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed) 
  * @param device device index.
  * @param stickX stick x value, scaled by 100.
  * @param stickY stick y value, scaled by 100.
+ * @behavior Injects a stick position for a device as if the player had moved it.
  */
 void Controller_SendControllerStickEvent(s16 device, s32 stickX, s32 stickY) {
     input_event m;

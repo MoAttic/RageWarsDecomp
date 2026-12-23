@@ -23,6 +23,14 @@ enum { UNLOCK_MARK = 131 };
 
 /* Enables character choices unlocked by active players and highlights the selected profile's unlocked characters. */
 /* Draw callback of the four-player screen g_characterSelectionMenu: on draw event 1 in state 3 it clips the display list to each joined or ready player's viewport in g_menuPlayerScissorRects and draws that panel through Preview_DrawModelPreview, in the flash fill (mode 3) while the panel's flash counter runs down and in opaque white otherwise, then restores the full-screen clip and the white fill; returns zero. */
+/**
+ * Draws the character previews of all players.
+ * @param unusedObject object, not used.
+ * @param unusedContext context, not used.
+ * @param event draw event code.
+ * @return zero.
+ * @behavior Draws only on event 1 while the selection is in its active phase, and draws each player's preview model with white fill.
+ */
 s32 Menu_RenderPlayerCharacterPreviews(void *unusedObject, void *unusedContext, s32 event)
 {
     s32 i;
@@ -65,6 +73,10 @@ s32 Menu_RenderPlayerCharacterPreviews(void *unusedObject, void *unusedContext, 
     return 0;
 }
 
+/**
+ * Refreshes which characters the selection screen offers.
+ * @behavior Shows each character that is unlocked and hides the ones that are still locked.
+ */
 void Menu_RefreshCharacterUnlocks(void) {
     u8 bits[4];
     s32 i;
@@ -112,6 +124,12 @@ void Menu_RefreshCharacterUnlocks(void) {
     }
 }
 
+/**
+ * Moves a player to the next character variant.
+ * @param player player index.
+ * @param entry variant selection entry.
+ * @behavior Hides the current variant cell and shows the next one for that player.
+ */
 void Menu_CyclePlayerCharacterVariant(s32 player, struct CharacterVariantSelectionEntry *entry) {
     MenuWidget *item;
     s32 choice;
@@ -132,6 +150,11 @@ void Menu_CyclePlayerCharacterVariant(s32 player, struct CharacterVariantSelecti
     g_characterSelectionMenu->players[player].choice = choice;
 }
 
+/**
+ * Shows the selection frame of a player.
+ * @param player player index.
+ * @behavior Shows the slot of the player and moves the highlight to just outside the frame of the chosen character.
+ */
 void Menu_ShowPlayerCharacterSelection(s32 player) {
     MenuWidget *frame;
 
@@ -146,6 +169,11 @@ void Menu_ShowPlayerCharacterSelection(s32 player) {
     Widget_SetWidgetFlag08(Node_FindWidgetByResourceId(g_characterSelectionMenu->screen, g_characterSelectionMenuEntries[player].title), 0);
 }
 
+/**
+ * Refreshes the variant cells of a player.
+ * @param player player index.
+ * @behavior Hides all three variant cells and shows the ones that the chosen character has.
+ */
 void Menu_RefreshPlayerCharacterVariants(s32 player) {
     MenuWidget *item;
     s32 count;
@@ -175,6 +203,12 @@ void Menu_RefreshPlayerCharacterVariants(s32 player) {
     item->alpha = 150;
 }
 
+/**
+ * Locks in a character choice for a player.
+ * @param player player index.
+ * @param choice chosen slot.
+ * @behavior Marks the player's selection as made and updates the slot graphics to the chosen character.
+ */
 void Menu_ApplySlotValueGfx(int player, int choice) {
     int i;
     int j;
@@ -220,6 +254,11 @@ void Menu_ApplySlotValueGfx(int player, int choice) {
     SmXlate_SwitchScreen(g_gameSettingsView->trialKind == 1 ? 10 : 8);
 }
 
+/**
+ * Picks a random unlocked character for a player.
+ * @param player player index.
+ * @behavior Retries until it lands on an unlocked character that no other player holds, then applies that choice.
+ */
 void Menu_RandomizeCharacterPreview(s32 player) {
     s32 tries;
     s32 done;
@@ -264,6 +303,11 @@ void Menu_RandomizeCharacterPreview(s32 player) {
     g_characterSelectionMenu->players[player].choice = Graphu64_NextRandom() % costumes;
 }
 
+/**
+ * Counts the players who are still choosing a character.
+ * @return the number of players whose selection state is 1 or 2.
+ * @behavior Reads the selection states only.
+ */
 s32 Menu_CountPendingCharacterSelections(void) {
     s32 count = 0;
     s32 i;

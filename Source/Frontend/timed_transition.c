@@ -6,6 +6,7 @@
 /**
  * Wraps the two button widgets 990 and 991.
  * @return always zero.
+ * @behavior Wraps the two button widgets of the extended pair so they follow the menu layout.
  */
 int Frontend_WrapNodePairExtended(void) { SmpButton_WrapButtonWidget(990); SmpButton_WrapButtonWidget(991); return 0; }
 #endif
@@ -26,6 +27,7 @@ enum { MENU_TIMED_TRANSITION_SWITCH_SCREEN = 986, MENU_TIMED_TRANSITION_RETURN =
 /**
  * Handles the focused element: switches to a screen chosen by controller mode, or sends menu choice result -1 and returns to the previous screen.
  * @return always zero.
+ * @behavior Acts on the focused element. It opens the screen that fits the controller mode, or cancels and returns to the previous screen.
  */
 s32 Frontend_UpdateTimedTransition(void) {
     s32 time;
@@ -62,6 +64,7 @@ s32 Frontend_UpdateTimedTransition(void) {
 /**
  * Sends menu choice result -1 and returns to the previous screen.
  * @return always zero.
+ * @behavior Reports a cancel result and returns to the previous screen.
  */
 s32 Frontend_CancelNodePairMenu(void) {
     MarkMenuEventHandled();
@@ -81,6 +84,7 @@ s32 Frontend_CancelNodePairMenu(void) {
  * @param eventValue second event argument passed to the handler.
  * @param repeatCount third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a node pair menu event to the first handler that matches it for this target. Handlers that name the wildcard kind accept any target.
  */
 s32 Frontend_DispatchNodePairMenuEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     char *entry;

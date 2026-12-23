@@ -24,11 +24,19 @@ struct Screen;
 #define PAK_USERS 4
 #define PAK_PLAYER_RECORD_SIZE 400
 #define PAK_NAME_LENGTH 8
+/**
+ * One character slot of a player name.
+ * @behavior Holds a typed letter and its display attribute, which the name entry controls step through.
+ */
 typedef struct PAKNameChar {
     u8 ch;
     u8 attr;
 } PAKNameChar;
 /* One 400-byte "global" player record; only the fields the update code tests are named. */
+/**
+ * A global player record of 400 bytes.
+ * @behavior Stands for one joined player and is copied between the pak middle list and the live player slots by the pak screen.
+ */
 typedef struct PAKGlobalPlayer {
     u8 m_Name[8];
     s32 m_Marker;
@@ -41,6 +49,10 @@ typedef struct PAKGlobalPlayer {
 } PAKGlobalPlayer;
 /* A widget of the screen's user list: the display-list node with the item it draws, its alpha, its x and width, and the previous and next widget. */
 struct PAKListItem;
+/**
+ * A widget of one user's list.
+ * @behavior Links a display node to the list item it draws, so panels can change its alpha and neighbours.
+ */
 typedef struct PAKUserWidget {
     u8 pad0[8];
     struct PAKListItem *m_pItem;
@@ -59,12 +71,20 @@ typedef struct PAKUserWidget {
 /* One row of the Controller Pak management list: the line shown, the note name and the pages it takes. */
 #define PAK_NOTE_ROWS 16
 #define PAK_PLAYER(user) (g_pakInterfaceScreen->m_PAKInterfacePlayer[user])
+/**
+ * One row of the Controller Pak note list.
+ * @behavior Holds the text of a pak note line with its name and page count, which the management list shows.
+ */
 typedef struct PAKNoteRow {
     char m_Line[40];
     char m_Name[20];
     char m_Size[10];
 } PAKNoteRow;
 /* A name-entry character widget of the display list: the label holding the typed character, its flags and the next widget. */
+/**
+ * A name entry character widget.
+ * @behavior Chains the labels that show a typed name, so name entry can change one letter at a time.
+ */
 typedef struct PAKNameWidget {
     u8 pad0[8];
     struct PAKLabel *m_pLabel;
@@ -74,12 +94,20 @@ typedef struct PAKNameWidget {
     struct PAKNameWidget *m_pNext;
 } PAKNameWidget;
 /* A list row widget; only its alpha byte and its text pointer are used. */
+/**
+ * A list row label.
+ * @behavior Exposes the alpha and text of a row so the pak screen can pulse it and set its words.
+ */
 typedef struct PAKLabel {
     u8 m_BeforeAlpha[16];
     u8 m_Alpha;
     u8 m_BeforeText[56 - 17];
     char *m_pText;
 } PAKLabel;
+/**
+ * The pak screen state of one user.
+ * @behavior Tracks which panel state a user is in, along with that user's widgets, selection and pak marker, and drives what the panel shows.
+ */
 typedef struct PAKInterfacePlayer {
     s32 m_State;
     s32 m_Mode;
@@ -110,6 +138,10 @@ typedef struct PAKInterfacePlayer {
     s32 m_Marker;
 } PAKInterfacePlayer;
 /* One of the four slots: which user list and which of its four middle records hold the slot's player (-1 for none). */
+/**
+ * One player slot of the pak screen.
+ * @behavior Records which user list and middle record supply the slot's player, or none.
+ */
 typedef struct PAKSlotState {
     s32 m_User;
     s32 m_Record;
@@ -118,11 +150,19 @@ typedef struct PAKSlotState {
 /* What the Controller Pak holds for one user: the four middle-list player records, then the marker and a checksum. */
 #define PAK_SAVE_DATA_SIZE 1600
 #define PAK_CHECKSUM_SEED 7
+/**
+ * The save block written to a Controller Pak.
+ * @behavior Packs the four player records of a user with a marker and checksum, which a load accepts only when the checksum holds.
+ */
 typedef struct PAKSaveBlock {
     PAKGlobalPlayer m_Records[PAK_USERS];
     s32 m_Marker;
     s32 m_Checksum;
 } PAKSaveBlock;
+/**
+ * A word that is also readable as a halfword.
+ * @behavior Lets a packed event value be read whole or by its low half, as the name entry handlers do.
+ */
 typedef union PAKStepWord {
     s32 m_Word;
     struct {
@@ -131,6 +171,10 @@ typedef union PAKStepWord {
     } m_Parts;
 } PAKStepWord;
 
+/**
+ * The whole pak interface screen.
+ * @behavior Owns the per user states, slots, lists and exit target of the screen from its creation until it is destroyed.
+ */
 typedef struct PAKInterfaceScreen {
     void *m_pDisplayList;
     void *m_pUserList;
@@ -164,6 +208,10 @@ extern struct PAKGlobalPlayer g_pakGlobalPlayers[PAK_USERS];
 #define PAK_UPDATE_START_PRESSED 120
 extern u8 g_pakUpdateInfo[PAK_USERS][PAK_UPDATE_INFO_SIZE];
 /* The same record by field: the active and pending flags the update code tests, and the start-pressed flag at +120. */
+/**
+ * The update flags of a list entry.
+ * @behavior Exposes the active, pending and start pressed flags that the pak update code tests for each entry.
+ */
 typedef struct PAKUpdateInfo {
     u8 m_Active;
     u8 m_BeforePending[PAK_UPDATE_PENDING - 1];
@@ -219,6 +267,10 @@ struct WidgetLayout;
 extern struct WidgetLayout *PAKInterface_GetUserObject(void *apUserList, s32 anUser);
 extern void PAKInterface_SetControlOwner(void *apUserList, s32 anUser, s32 anFlag);
 /* A list widget row: the widget's own 14 words, then the global player the row stands for. */
+/**
+ * A list widget row that stands for a player.
+ * @behavior Joins the row widget to the global player it shows, so selecting the row selects that player.
+ */
 typedef struct PAKListItem {
     u8 m_WidgetHead[14];
     u16 m_WidgetType;
@@ -230,11 +282,19 @@ typedef struct PAKListItem {
 #define ENGINE_APP_LANGUAGE_OFFSET 159121
 #define ENGINE_APP_PLAYER_SETUP_OFFSET 157920
 /* The setup bytes of the player being created; a quick-play name entry copies five of the last ten (m_QuickSetupSource) into its record. */
+/**
+ * The setup bytes of a player being created.
+ * @behavior Holds the settings a new player starts with, and a quick play name entry copies part of them into its record.
+ */
 typedef struct PAKPlayerSetup {
     u8 pad0[121];
     u8 m_QuickSetupSource[10];
 } PAKPlayerSetup;
 typedef char PAKPlayerSetupSizeCheck[(sizeof(PAKPlayerSetup) == 131) ? 1 : -1];
+/**
+ * Engine application globals the pak screen reads.
+ * @behavior Gives access to the frontend mode, player setup and language fields that decide how the pak screen behaves.
+ */
 typedef struct EngineApp {
     u8 pad0[ENGINE_APP_FRONTEND_MODE_OFFSET];
     u8 m_FrontendMode;
@@ -268,6 +328,10 @@ extern s32 PAKInterface_IsPlayerDataListEmpty(s32 anUser);
 extern s32 PAKInterface_ValidatePAKAgainstGlobal(s32 anUser);
 extern s32 RandomSwapWord(void);
 /* The same row when it carries a text string instead of a player. */
+/**
+ * A list widget row that carries text.
+ * @behavior Joins the row widget to a text string, which the management list shows in place of a player.
+ */
 typedef struct PAKListTextItem {
     u8 m_WidgetHead[52];
     s32 m_StringId;
@@ -655,7 +719,15 @@ extern void CWipeScreen_StartWipe(void *apWipe);
 #endif
 /* Globals and shared services of the PAK interface screen, declared for every version. */
 extern struct Pulse *g_profileResetScreen;
+/**
+ * A dialog message of the pak screen.
+ * @behavior Carries the control that triggered a dialog event, which the handler table matches against.
+ */
 typedef struct PAKDialogMessage { u8 unused[12]; s16 control; } PAKDialogMessage;
+/**
+ * One row of the pak dialog handler table.
+ * @behavior Pairs a message control with the function that handles it, so the dispatcher can find the right handler.
+ */
 typedef struct PAKDialogHandler {
     s32 message;
     s32 control;

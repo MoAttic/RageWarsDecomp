@@ -60,6 +60,13 @@ TypeTextEventTable s_typeText = {
 
 /* unit NODE_REPLACEWIDGETLINKS.CPP */
 
+/**
+ * Finds the widget with a resource id in a widget tree.
+ * @param root first widget of the sibling list to search.
+ * @param identifier resource id to look for, compared as 16 bits.
+ * @return the first matching widget, searching depth first, or null.
+ * @behavior Returns the widget that carries the resource id anywhere under the root and its siblings.
+ */
 MenuWidget *Node_FindWidgetByResourceId(void *root, s32 identifier) {
     MenuWidget *node = root;
     u16 id = identifier;
@@ -77,7 +84,13 @@ MenuWidget *Node_FindWidgetByResourceId(void *root, s32 identifier) {
     return found;
 }
 
-/* Searches the sibling list starting at node, descending depth first into each node's child list, for the first node whose next sibling carries the given id, and returns that predecessor or null. */
+/**
+ * Finds the widget that comes right before the widget with a given id.
+ * @param node first widget of the sibling list to search.
+ * @param id id of the widget whose predecessor is wanted.
+ * @return the preceding sibling, or null.
+ * @behavior Returns the sibling whose next link points at the widget with the id, searching children depth first.
+ */
 struct Tree *Node_FindWidgetPredecessor(struct Tree *node, s32 id) {
     s32 childId;
     struct Tree *found = 0;
@@ -95,7 +108,14 @@ struct Tree *Node_FindWidgetPredecessor(struct Tree *node, s32 id) {
     return found;
 }
 
-/* Recursively replaces a node reference throughout a linked hierarchy and copies the old node links into its replacement. */
+/**
+ * Replaces a widget with another one throughout a linked widget tree.
+ * @param node first widget to scan.
+ * @param parent parent of the scanned list.
+ * @param oldWidget widget being replaced.
+ * @param newWidget widget that takes its place.
+ * @behavior Every link to the old widget points at the new one afterwards, and the new widget inherits the old widget's links.
+ */
 void Node_ReplaceWidgetLinks(NodeFrontendReplaceWidgetLinks *node, NodeFrontendReplaceWidgetLinks *parent, NodeFrontendReplaceWidgetLinks *oldWidget, NodeFrontendReplaceWidgetLinks *newWidget) {
     NodeFrontendReplaceWidgetLinks *nextSibling;
     NodeFrontendReplaceWidgetLinks *firstChild;
@@ -144,6 +164,12 @@ static inline struct Tree *findPredecessor(struct Tree *node, s32 id) {
     return found;
 }
 
+/**
+ * Inserts a widget into the tree just before another widget.
+ * @param node widget the new one is placed in front of.
+ * @param added widget to insert.
+ * @behavior The added widget shares the node's parent and takes the node's place in the sibling order. It starts without children.
+ */
 void Node_InsertWidgetBefore(struct Tree *node, struct Tree *added) {
     struct Tree *parent;
 
@@ -210,6 +236,12 @@ static inline void Node_ResolveWidgetResourceReference(UiWidget *widget) {
     }
 }
 
+/**
+ * Puts a new widget between a widget and its parent.
+ * @param node widget that becomes the child of the new one.
+ * @param added widget that takes the node's place in the tree.
+ * @behavior The added widget replaces the node in its parent's child list and holds the node as its child.
+ */
 void Node_WrapNodeInParent(struct Tree *node, struct Tree *added) {
     struct Tree *parent;
 
@@ -228,7 +260,13 @@ void Node_WrapNodeInParent(struct Tree *node, struct Tree *added) {
     node->reservedHalfwordSecond = 0;
 }
 
-/* Walks a node tree recursively, replacing every reference to one pointer with another in each node's link fields. */
+/**
+ * Replaces every reference to one widget with another across a widget tree.
+ * @param node first widget to scan.
+ * @param from reference to replace.
+ * @param to reference to put in its place.
+ * @behavior No link field in the tree points at the old reference afterwards.
+ */
 void Node_ReplaceNodeRefs(WidgetReferenceNodeView *node, void *from, void *to) {
     if (node != 0) {
         if (node->left != 0) {
@@ -263,6 +301,12 @@ void Node_ReplaceNodeRefs(WidgetReferenceNodeView *node, void *from, void *to) {
    (type 2), it finds each widget's predecessor in its parent's child list, links the other widget
    in its place (as the predecessor's next or the parent's first child), and swaps the two widgets'
    parent and next links. */
+/**
+ * Swaps the places of two widgets in the widget tree.
+ * @param a first widget.
+ * @param b second widget.
+ * @behavior Each widget ends up where the other was, with the parent and sibling links updated to match.
+ */
 void Node_SwapWidgetTreePositions(WidgetTreePositionView *a, WidgetTreePositionView *b) {
     WidgetTreePositionView *w;
     WidgetTreePositionView *cursorA;
@@ -318,7 +362,14 @@ testB:
     b->parent = saved.parent;
 }
 
-/* Measures the pixel width of a string of the given length in the given font by summing each character's signed width byte from the font record Node_GetGlyphBuffer returns, then adding the spacing Node_GetFontLetterSpacing reports once between each pair of characters. */
+/**
+ * Measures the pixel width of the start of a string in a font.
+ * @param font font index.
+ * @param text string to measure.
+ * @param length number of characters to measure.
+ * @return width in pixels.
+ * @behavior Sums the character widths of the first characters and adds the font's letter spacing between each pair.
+ */
 s32 Node_MeasureTextPrefix(s32 font, u8 *text, s32 length) {
     GlyphBuffer *record;
     s32 i;
@@ -333,25 +384,49 @@ s32 Node_MeasureTextPrefix(s32 font, u8 *text, s32 length) {
     return total;
 }
 
-/* Stores the two bytes of a record's pair together. */
+/**
+ * Stores a pair of bytes in a record.
+ * @param record record to change.
+ * @param first first byte.
+ * @param second second byte.
+ * @behavior The record holds both bytes together afterwards.
+ */
 void Node_SetRecordBytePair(struct Pair2C *record, u8 first, u8 second) {
     record->first = first;
     record->second = second;
 }
 
-/** Stores the archive handle of the object. */
+/**
+ * Stores the archive handle of an object.
+ * @param object object to change.
+ * @param value archive handle to store.
+ * @behavior The object refers to the given archive afterwards.
+ */
 void Node_SetArchiveHandle(void *object, int value) {
     FrontendArchiveHandleView *record = object;
     record->archiveHandle = value;
 }
 
-/** Stores the archive handle of the object; identical to Node_SetArchiveHandle. */
+/**
+ * Stores the archive handle of an object, exactly like Node_SetArchiveHandle.
+ * @param object object to change.
+ * @param value archive handle to store.
+ * @behavior The object refers to the given archive afterwards.
+ */
 void Node_AssignArchiveHandle(void *object, int value) {
     FrontendArchiveHandleView *record = object;
     record->archiveHandle = value;
 }
 
-/* Stores four values into a record's consecutive value words. */
+/**
+ * Stores four values in a record.
+ * @param record record to change.
+ * @param first first value.
+ * @param second second value.
+ * @param third third value.
+ * @param fourth fourth value.
+ * @behavior The record holds the four values in order afterwards.
+ */
 void Node_SetRecordValueQuad(struct WidgetRecordValueQuadView *record, s32 first, s32 second, s32 third, s32 fourth) {
     record->values[0] = first;
     record->values[1] = second;
@@ -363,6 +438,12 @@ void Node_SetRecordValueQuad(struct WidgetRecordValueQuadView *record, s32 first
    pressed (flag 0x100), highlighted (flag 0x40) or normal image of the widget, and when present
    moves the position back by the image's offset scaled by the style's scale factors and draws it
    through Widget_DrawWidget with the same flags and style. */
+/**
+ * Draws the image of a button in its pressed, highlighted or normal state.
+ * @param widget button widget.
+ * @param args draw context with the style and flags.
+ * @behavior Shows the image that fits the button's state, offset by the image's own offset. Nothing is drawn when the button is outside its clip.
+ */
 void Node_DrawButtonImage(ButtonWidget *widget, sm_dldc args) {
     Shared_Quad box0;
     Shared_Quad box1;
@@ -385,6 +466,12 @@ void Node_DrawButtonImage(ButtonWidget *widget, sm_dldc args) {
 }
 
 /* Draws the first child of a window with the arguments passed by value after clearing g_frontendRenderStateInitialized once Widget_ComputeWidgetBounds resolves the window's rectangle, and when flag 0x200 of the halfword at 0x12 is set it saves the four values N64Eng_GetClipBounds reports, narrows them by the resolved basis through Node_ClampRectToClip_FrontendOpenresourcearchive, giving up when it fails, and installs them through N64Eng_SetClipBounds around the draw, restoring the saved values after it. */
+/**
+ * Draws the first child of a window, clipped to the window when it asks for it.
+ * @param widget window widget.
+ * @param args draw context with the style and flags.
+ * @behavior Shows the child inside the window's clip rectangle. The earlier clip comes back afterwards.
+ */
 void Node_DrawClippedChildren(WidgetLayout *widget, sm_dldc args) {
     struct WidgetRect basis;
     struct WidgetRect value;
@@ -413,7 +500,13 @@ void Node_DrawClippedChildren(WidgetLayout *widget, sm_dldc args) {
     }
 }
 
-/* Intersects a rectangle with another in place, widening it to at least one unit and returning whether it was non-empty. */
+/**
+ * Cuts a rectangle down to the part inside a clip rectangle.
+ * @param rect rectangle to cut, changed in place.
+ * @param clip clip rectangle.
+ * @return nonzero when the result is not empty.
+ * @behavior The rectangle becomes the overlap of the two and is at least one unit wide and tall.
+ */
 s32 Node_ClampRectToClip(struct WidgetRect *rect, struct WidgetRect *clip) {
     s32 ok;
     s32 x0;
@@ -459,6 +552,12 @@ s32 Node_ClampRectToClip(struct WidgetRect *rect, struct WidgetRect *clip) {
 /* Records the last column and row of a width by height area: stores width - 1 and height - 1 in
    g_frontendViewportWidth and g_frontendViewportHeight, and fills the rectangle g_frontendClipBounds with zero to width - 1 and zero
    to height - 1. */
+/**
+ * Sets the display clip bounds to the full screen of a given size.
+ * @param width screen width in pixels.
+ * @param height screen height in pixels.
+ * @behavior Drawing is clipped to the area from the top left corner to the last pixel of the given size.
+ */
 void Node_SetDisplayClipBounds(s32 width, s32 height) {
     struct WidgetRect *rect = &g_frontendClipBounds;
 
@@ -472,12 +571,22 @@ void Node_SetDisplayClipBounds(s32 width, s32 height) {
     rect->bottom = height;
 }
 
-/** Perform no work. */
+/**
+ * Does nothing.
+ * @behavior Returns at once and changes nothing.
+ */
 void Node_NoOperation(void) {
 }
 
 /* Orders two records by their unsigned halfword value, returning the difference in the
    shape a sort comparator uses. */
+/**
+ * Compares two records by their short value, in the form a sort routine expects.
+ * @param a first record.
+ * @param b second record.
+ * @return negative, zero or positive as the first value is less than, equal to or greater than the second.
+ * @behavior Orders records by their short value.
+ */
 int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSpriteGlyphKey *b) {
     return a->value - b->value;
 }
@@ -486,6 +595,10 @@ int Node_CompareRecordShortValues(struct TextSpriteGlyphKey *a, struct TextSprit
    loaded slot (flag 1) has its data released through Image_ReleaseImage, its flags and owner cleared and
    the entry's reference count decremented, and an entry left without references is unloaded
    through Node_ReleaseChunkImages and marked inactive. Pool layout and indexed slot access follow Node_ReleaseChunkImages. */
+/**
+ * Frees the images of every font chunk that is in use.
+ * @behavior Releases the loaded pixel data of each active chunk and marks the chunk inactive, so it loads again on next use.
+ */
 void Node_ReleaseActiveChunkImages(void) {
     s32 e;
     s32 n;
@@ -513,6 +626,13 @@ void Node_ReleaseActiveChunkImages(void) {
     }
 }
 
+/**
+ * Moves the stored addresses of a widget tree from an old base to a new base.
+ * @param widget first widget of the list to fix up.
+ * @param base new base address.
+ * @param old old base address.
+ * @behavior Every stored address in the widgets that carry addresses now points inside the new copy of the data.
+ */
 void Node_RelocateWidgetTree(UiWidget *widget, s32 base, s32 old) {
     for (; widget != 0; widget = widget->next) {
         if (widget->flags & 0x10) {
@@ -572,6 +692,11 @@ void Cache_FreeMemory(void *allocation);
  * pointer table, reads the section's bytes from the archive file into a fresh buffer (its size is the
  * distance to the next section's start, or to the archive end for the last one), then builds the table of
  * string starts: entry 0 is the buffer, and every byte after a terminating zero starts the next string. */
+/**
+ * Loads the text strings of one language from the resource archive.
+ * @param languageIndex language to load.
+ * @behavior The string table answers for the chosen language afterwards.
+ */
 void Node_LoadLanguageStrings(s32 languageIndex) {
     s32 stringCount;
     s32 bufferSize;
@@ -616,6 +741,11 @@ void Node_LoadLanguageStrings(s32 languageIndex) {
    and load state per entry), its text index (loading section 0), its resource map (with copies when
    g_frontendArchiveResident is set) and its fonts with their bitmap pages and glyph rows; records the name and closes
    the file. */
+/**
+ * Opens a frontend resource archive by name.
+ * @param name archive file name.
+ * @behavior Reads the archive header and sets up the screen, texture and font tables so its resources can be used.
+ */
 void Node_OpenResourceArchive(u8 *name) {
     t_resource *res;
     s32 handle;
@@ -773,6 +903,10 @@ static inline void Frontend_TouchTextureEntry(s32 index, s32 mode) {
 }
 
 /* Loads texture and palette data, detects transparency and creates the requested texture resource, storing the opened file handle through the header symbol (a codegen choice that keeps the handle address separate from the header base). */
+/**
+ * Closes the open frontend resource archive.
+ * @behavior Releases the archive's resources and file handle, so no archive resource stays valid.
+ */
 void Node_CloseResourceArchive(void) {
     s32 i;
     s32 invalid;
@@ -841,6 +975,10 @@ void Node_CloseResourceArchive(void) {
     XPlus_FillBytes((char *)tables - ((char *)&((t_resource *)0)->VramPool - (char *)0), 0, 680);
 }
 
+/**
+ * Frees the texture images that have gone unused for too long.
+ * @behavior Releases each texture whose retention time has passed and which nothing holds. Nothing is freed while resources are set to never free.
+ */
 void Node_EvictExpiredImages(void) {
     s32 now;
     s32 i;
@@ -888,6 +1026,13 @@ void Node_EvictExpiredImages(void) {
     }
 }
 
+/**
+ * Returns the texture of an archive image, loading it first when needed.
+ * @param index texture number in the archive.
+ * @param mode load mode that decides how long the texture is kept.
+ * @return the texture resource.
+ * @behavior Hands back a usable texture for the image. A texture already loaded is reused.
+ */
 s32 Node_GetImageTexture(s32 index, s32 mode) {
     s32 id;
     s32 texture;
@@ -974,6 +1119,12 @@ s32 Node_GetImageTexture(s32 index, s32 mode) {
     return g_frontendResourceTextures[index].imageHandle;
 }
 
+/**
+ * Loads an archive texture into a caller supplied image.
+ * @param index texture number in the archive.
+ * @param output image that receives the texture.
+ * @behavior The output image holds the texture's pixels and palette afterwards. A texture already loaded is copied.
+ */
 void Node_LoadTextureIntoOutput(s32 index, s32 output) {
     s32 *palette;
     s32 *pixels;
@@ -1055,6 +1206,11 @@ void Node_LoadTextureIntoOutput(s32 index, s32 output) {
    loaded resource data through Image_ReleaseImage, clearing its loaded flag, and clears the owner. */
 
 
+/**
+ * Counts down the release timers of the loaded texture images.
+ * @param mode 1 clears every timer first.
+ * @behavior Each loaded texture whose timer has run out is freed.
+ */
 void Node_UpdateImageReleaseTimers(s32 mode) {
     s32 i;
 
@@ -1087,6 +1243,14 @@ void Node_UpdateImageReleaseTimers(s32 mode) {
  * @param group Bank index in the font table.
  * @param pass Render pass whose slot list is used.
  * @return The slot texture, or 0 when the tile has no format or size.
+ */
+/**
+ * Returns the texture of one tile of a font bank for a render pass.
+ * @param which tile number.
+ * @param group font bank.
+ * @param pass render pass.
+ * @return the tile texture.
+ * @behavior Hands back a usable tile texture, loading it first when it is not in memory.
  */
 void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
     s32 sizes[96];
@@ -1213,6 +1377,11 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
    buffer table when one is held, and marks the entry inactive. */
 
 
+/**
+ * Frees the loaded images of one font.
+ * @param index font index.
+ * @behavior Every loaded page image of the font is released and marked as not loaded.
+ */
 void Node_ReleaseChunkImages(s32 index) {
     s32 n;
     s32 i;
@@ -1241,6 +1410,11 @@ void Node_ReleaseChunkImages(s32 index) {
    already loaded is restored from its saved copy and rebased; otherwise an entry not yet loaded is
    read from the archive file into a new buffer (and copied into a second buffer when copies are
    kept) and rebased. */
+/**
+ * Loads one archive buffer entry into memory.
+ * @param index buffer entry number.
+ * @behavior The entry's data is in memory and its stored addresses are valid afterwards. Entries already loaded gain a reference.
+ */
 void Node_AcquireArchiveEntry(s32 index) {
     void *data;
     g_frontendResourceState.RefCount[index]++;
@@ -1275,6 +1449,11 @@ typedef struct List List;
    (flag 1) unless force is set has its reference count forced to one and dropped, and when it
    reaches zero the buffer is freed through Cache_FreeMemory, along with the entry's secondary buffer
    when secondary buffers are in use (g_frontendArchiveResident), and the entry is cleared. Pool fields read as one struct at g_frontendResourceScreenCount, as in Node_UpdateImageReleaseTimers. */
+/**
+ * Frees the archive buffers that nothing protects.
+ * @param force nonzero frees them even when protected by the usual rules.
+ * @behavior Releases each unprotected buffer entry and clears it, freeing memory for later loads.
+ */
 void Node_ReleaseUnprotectedBuffers(s32 force) {
     s32 i;
 
@@ -1294,53 +1473,97 @@ void Node_ReleaseUnprotectedBuffers(s32 force) {
     }
 }
 
-/** Perform no work. */
+/**
+ * Does nothing.
+ * @behavior Returns at once and changes nothing.
+ */
 void Node_SkipResourceOperation(void) {
 }
 
-/* Returns the screen count g_frontendResourceState.NScreens. */
+/**
+ * Returns how many screens the open archive holds.
+ * @return screen count.
+ * @behavior Reports the number of screens in the archive.
+ */
 s16 Node_GetResourceScreenCount(void) {
     return g_frontendResourceState.NScreens;
 }
 
-/* Returns the texture count g_frontendResourceState.NTextures. */
+/**
+ * Returns how many textures the open archive holds.
+ * @return texture count.
+ * @behavior Reports the number of textures in the archive.
+ */
 s16 Node_GetResourceTextureCount(void) {
     return g_frontendResourceState.NTextures;
 }
 
-/* Returns the font count g_frontendResourceState.NFonts. */
+/**
+ * Returns how many fonts the open archive holds.
+ * @return font count.
+ * @behavior Reports the number of fonts in the archive.
+ */
 s16 Node_GetResourceFontCount(void) {
     return g_frontendResourceState.NFonts;
 }
 
-/* Returns the word held in g_frontendResourceState.Header.FirstScreen. */
+/**
+ * Returns the first screen of the open archive.
+ * @return first screen value from the archive header.
+ * @behavior Reports which screen the archive starts at.
+ */
 s32 Node_GetFirstResourceScreen(void) {
     return g_frontendResourceState.Header.FirstScreen;
 }
 
 /* Returns the width of entry i in the record table g_frontendResourceTextures points
    to; the width and height are read by Node_GetTextureEntryWidth and Node_GetTextureEntryHeight. */
+/**
+ * Returns the width of an archive texture.
+ * @param index texture number.
+ * @return width in pixels.
+ * @behavior Reports the texture width from the archive table.
+ */
 s16 Node_GetTextureEntryWidth(s32 index) {
     return g_frontendResourceState.Texture[index].Width;
 }
 
 /* Returns the height of entry i in the record table g_frontendResourceTextures points
    to; the width and height are read by Node_GetTextureEntryWidth and Node_GetTextureEntryHeight. */
+/**
+ * Returns the height of an archive texture.
+ * @param index texture number.
+ * @return height in pixels.
+ * @behavior Reports the texture height from the archive table.
+ */
 s16 Node_GetTextureEntryHeight(s32 index) {
     return g_frontendResourceState.Texture[index].Height;
 }
 
-/* Returns entry i of the chroma key table g_frontendResourceState.ChromaKey. */
+/**
+ * Returns the chroma key colour of an archive texture.
+ * @param index texture number.
+ * @return chroma key colour.
+ * @behavior Reports the colour that counts as transparent for the texture.
+ */
 s32 Node_GetTextureChromaKey(s32 index) {
     return g_frontendResourceState.ChromaKey[index];
 }
 
-/** Report success. */
+/**
+ * Reports success.
+ * @return 1.
+ * @behavior Always answers 1 and changes nothing.
+ */
 int Node_ReturnOne(void) {
     return 1;
 }
 
-/* Releases UI resource slot i once its retain count reaches zero, closing its open entry and clearing the slot id. */
+/**
+ * Gives up one hold on a texture slot.
+ * @param i texture slot number.
+ * @behavior Lowers the slot's hold count. Once nothing holds the slot, its image is freed and the slot is cleared.
+ */
 void Node_ReleaseRetainedImageSlot(s32 i) {
     struct FrontendTextureTimerEntry *resource;
 
@@ -1360,12 +1583,26 @@ void Node_ReleaseRetainedImageSlot(s32 i) {
 
 /* Returns the signed byte at offset 0x9 of entry j in the 8-byte entries that begin record i of
    the font table g_frontendResourceState.Font (1180-byte records). */
+/**
+ * Returns the height of one character of a font.
+ * @param entry character code.
+ * @param index font index.
+ * @return height in pixels.
+ * @behavior Reports the character height from the font's character table.
+ */
 signed char Node_GetFontCharacterHeight(int entry, int index) {
     return g_frontendResourceState.Font[index].CharInfo[(unsigned char)entry].height;
 }
 
 /* Returns the signed byte at offset 0xA of entry j in the 8-byte entries that begin record i of
    the font table g_frontendResourceState.Font (1180-byte records). */
+/**
+ * Returns the width of one character of a font.
+ * @param entry character code.
+ * @param index font index.
+ * @return width in pixels.
+ * @behavior Reports the character width from the font's character table.
+ */
 signed char Node_GetFontCharacterPhysicalWidth(int entry, int index) {
     return g_frontendResourceState.Font[index].CharInfo[(unsigned char)entry].PhysicalWidth;
 }
@@ -1373,33 +1610,68 @@ signed char Node_GetFontCharacterPhysicalWidth(int entry, int index) {
 /* Returns the halfword at offset 0xE of the object held at offset 0x48C of record i in the
    font table g_frontendResourceState.Font (1180-byte records); Node_GetFontLetterSpacing reads offset 0x10 of the same
    object. */
+/**
+ * Returns how many bitmaps a font uses.
+ * @param index font index.
+ * @return bitmap count.
+ * @behavior Reports the number of glyph bitmaps of the font.
+ */
 short Node_GetFontBitmapCount(int index) {
     return g_frontendResourceState.Font[index].TableEntry->bitmapCount;
 }
 
+/**
+ * Returns the space a font leaves between letters.
+ * @param index font index.
+ * @return letter spacing in pixels.
+ * @behavior Reports the font's letter spacing.
+ */
 short Node_GetFontLetterSpacing(int index) {
     return g_frontendResourceState.Font[index].TableEntry->letterSpacing;
 }
 
+/**
+ * Returns the vertical offset of a font.
+ * @param index font index.
+ * @return vertical offset in pixels.
+ * @behavior Reports how far the font's text sits above or below the baseline.
+ */
 short Node_GetFontVerticalOffset(int index) {
     return g_frontendResourceState.Font[index].TableEntry->verticalOffset;
 }
 
+/**
+ * Returns the height of a text line in a font.
+ * @param index font index.
+ * @return line height in pixels.
+ * @behavior Reports the line height of the font.
+ */
 short Node_GetFontLineHeight(int index) {
     return g_frontendResourceState.Font[index].TableEntry->lineHeight;
 }
 
-/** Report success. */
+/**
+ * Reports success.
+ * @return 1.
+ * @behavior Always answers 1 and changes nothing.
+ */
 int Node_ReturnConstantOne(void) {
     return 1;
 }
 
-/** Report success. */
+/**
+ * Reports success.
+ * @return 1.
+ * @behavior Always answers 1 and changes nothing.
+ */
 int Node_ReturnUnitValue(void) {
     return 1;
 }
 
-/* Runs Node_ReleaseChunkImages for each of the manager g_frontendResourceFontCount's entries unless its mode is 1. */
+/**
+ * Frees the loaded images of every font.
+ * @behavior Releases the page images of all fonts. Nothing is freed while resources are set to never free.
+ */
 void Node_ReleaseAllChunkImages(void) {
     int i;
 
@@ -1412,16 +1684,30 @@ void Node_ReleaseAllChunkImages(void) {
 
 /* This global holds a heap address rather than a static one, so it is a pointer variable and not an array base.
    The words it returns are not word aligned, so the element type is a pointer to bytes. */
+/**
+ * Returns a text string of the loaded language.
+ * @param index string number.
+ * @return the string.
+ * @behavior Gives the string in the language last loaded.
+ */
 char *Node_GetStringByIndex(s32 index) {
     return g_frontendResourceState.StringTable[index];
 }
 
-/* Returns the halfword held in g_frontendResourceLanguageCount. */
+/**
+ * Returns how many languages the open archive holds.
+ * @return language count.
+ * @behavior Reports the number of languages in the archive.
+ */
 s16 Node_GetResourceLanguageCount(void) {
     return g_frontendResourceState.NLanguages;
 }
 
-/* Calls Node_LoadLanguageStrings when the language count g_frontendResourceState.NLanguages is non-zero. */
+/**
+ * Loads the strings of a language when the archive has any language.
+ * @param languageIndex language to load.
+ * @behavior Loads the language strings. An archive with no languages is left alone.
+ */
 void Node_LoadLanguageStringsIfAny(s32 languageIndex) {
     if (g_frontendResourceState.NLanguages != 0) {
         Node_LoadLanguageStrings(languageIndex);
@@ -1431,12 +1717,24 @@ void Node_LoadLanguageStringsIfAny(s32 languageIndex) {
 /* Returns the third word of the 12-byte screen record selected by the index: a pointer that may be absent.
    The index stays inside the bound that Node_IsValidScreenIndex_NodeConfigurescrolledtablecell checks
    against g_frontendResourceScreenCount, so this is an accessor over the same table. */
+/**
+ * Returns the widget data of a screen.
+ * @param index screen number.
+ * @return the screen's widget tree.
+ * @behavior Gives the loaded widget tree of the screen.
+ */
 void *Node_GetScreenData(s32 index) {
     return g_frontendResourceState.Screen[index].data;
 }
 
 /* Returns whether an index lies inside the table bound g_frontendResourceScreenCount, from zero up to but not
    including it. */
+/**
+ * Tells whether a screen number exists in the open archive.
+ * @param index screen number.
+ * @return nonzero when the number is valid.
+ * @behavior Accepts only screen numbers the archive holds.
+ */
 s32 Node_IsValidScreenIndex(s32 index) {
     if (index >= 0 && index < g_frontendResourceState.NScreens) {
         return 1;
@@ -1444,7 +1742,11 @@ s32 Node_IsValidScreenIndex(s32 index) {
     return 0;
 }
 
-/* Drops one reference to buffer pool entry i and, when none remain, frees its primary and secondary buffers and clears the entry. */
+/**
+ * Gives up one hold on an archive buffer entry.
+ * @param i buffer entry number.
+ * @behavior Once nothing holds the entry its buffers are freed and the entry is cleared.
+ */
 void Node_ReleaseReferencedBuffer(s32 i) {
     g_frontendResourceState.RefCount[i]--;
     if (g_frontendResourceState.Screen[i].data != 0 && g_frontendResourceState.RefCount[i] == 0) {
@@ -1459,21 +1761,38 @@ void Node_ReleaseReferencedBuffer(s32 i) {
 
 /* Clears the block g_frontendResourceState through XPlus_FillBytes, sets g_frontendWidgetStateChanged and clears
    g_frontendArchiveResident. */
+/**
+ * Resets the resource state before an archive is opened.
+ * @behavior Leaves every buffer entry and texture slot empty.
+ */
 void Node_InitializeResourceState(void) {
     XPlus_FillBytes(&g_frontendResourceState, 0, sizeof(g_frontendResourceState));
     g_frontendWidgetStateChanged = 1;
     g_frontendArchiveResident = 0;
 }
 
+/**
+ * Clears the flag that marks the widget state as changed.
+ * @behavior The widget state counts as unchanged afterwards.
+ */
 void Node_ClearResourceInitializationFlag(void) {
     g_frontendWidgetStateChanged = 0;
 }
 
+/**
+ * Chooses whether the archive stays resident in memory.
+ * @param value nonzero keeps the archive resident and uses secondary buffers.
+ * @behavior Later loads follow the chosen mode.
+ */
 void Node_SetSecondaryBufferMode(s32 value) {
     g_frontendArchiveResident = value;
 }
 
-/* Sets the buffer pool flag, then runs Node_AcquireArchiveEntry on every buffer pool entry, Node_GetImageTexture_NodeConfigurescrolledtablecell in mode 2 on every resource slot and Node_GetBankTileTexture on every chunk. */
+/**
+ * Loads every buffer entry, texture and font chunk of the open archive.
+ * It sets the buffer pool flag, then acquires every buffer pool entry, every resource slot texture in mode 2 and every chunk texture.
+ * @behavior Everything the archive holds is in memory afterwards.
+ */
 void Node_AcquireAllResourceTextures(void) {
     s32 i;
 
@@ -1489,10 +1808,20 @@ void Node_AcquireAllResourceTextures(void) {
     }
 }
 
+/**
+ * Returns the glyph record of a font.
+ * @param index font index.
+ * @return the font's glyph record.
+ * @behavior Gives access to the character widths and spacing of the font.
+ */
 GlyphBuffer *Node_GetGlyphBuffer(s32 index) {
     return (GlyphBuffer *)&g_frontendResourceState.Font[index];
 }
 
+/**
+ * Frees the texture entries that nothing holds.
+ * @behavior Every texture with no hold is released and its slot cleared.
+ */
 void Node_ReleaseUnretainedTextureEntries(void) {
     s32 i;
     s32 invalid;
@@ -1519,6 +1848,13 @@ void Node_ReleaseUnretainedTextureEntries(void) {
    children, then for an image widget (type 3) loads its image through Node_GetImageTexture_NodeConfigurescrolledtablecell or unloads it
    through Node_ReleaseRetainedImageSlot, and for a button (type 8) visits its normal, pressed and highlighted
    variants without their siblings; type 4 widgets and other types have nothing to do. */
+/**
+ * Loads or releases the textures a widget uses.
+ * @param widget widget whose textures change.
+ * @param load nonzero loads the textures, zero releases them.
+ * @param siblings nonzero applies the change to the siblings too.
+ * @behavior The widget's textures are held in memory or given up, so they are ready when it draws.
+ */
 void Node_UpdateWidgetTextureRetention(WidgetTextureRetentionView *widget, s32 load, s32 siblings) {
     if (widget == 0) {
         return;
@@ -1553,7 +1889,11 @@ void Node_UpdateWidgetTextureRetention(WidgetTextureRetentionView *widget, s32 l
     }
 }
 
-/* Clamps a list's two cursor coordinates into their [min, max] ranges and scrolls each view offset so the cursor stays inside the visible window. */
+/**
+ * Keeps a list cursor inside its range and in view.
+ * @param list list widget.
+ * @behavior The cursor sits between its minimum and maximum, and the view scrolls so the cursor stays visible.
+ */
 void Node_ClampListCursorAndScroll(List *list) {
     if (list->maxY < list->cursorY) {
         list->cursorY = list->maxY;
@@ -1587,6 +1927,14 @@ void Node_ClampListCursorAndScroll(List *list) {
    columns and rows before it (repeating the last header size beyond the headers), sets its size
    from its own column and row, points it at the content entry and gives the selected entry its
    highlight colours. */
+/**
+ * Prepares the text widget of one visible cell of a scrolled table.
+ * @param table table widget.
+ * @param cell text widget that shows the cell.
+ * @param row row number.
+ * @param col column number.
+ * @behavior The cell widget sits at its place in the table and uses the normal or highlight colours.
+ */
 void Node_ConfigureScrolledTableCell(sm_dllistbox *table, sm_dltext *cell, u32 row, u32 col) {
     s32 lastCol;
     s32 lastRow;
@@ -1678,7 +2026,16 @@ void Node_ConfigureScrolledTableCell(sm_dllistbox *table, sm_dltext *cell, u32 r
     cell->Hdr.y += y;
 }
 
-/* Calls the handler registered for eventId (tables s_typeText, g_typedWidgetEventActorKinds, g_typedWidgetEventHandlers). A row matches when its event equals eventId and its kind equals the actor's kind or is the any-kind wildcard 0x7530. Returns the handler's result, or zero when no row matches. */
+/**
+ * Routes an event to the handler registered for it.
+ * @param widget widget the event targets.
+ * @param eventId event code.
+ * @param eventData0 first event argument.
+ * @param eventData1 second event argument.
+ * @param eventData2 third event argument.
+ * @return result of the handler, or 0 when none matches.
+ * @behavior Runs the first handler that matches the event for this widget. Handlers that name the wildcard kind accept any widget.
+ */
 s32 Node_DispatchTypedWidgetEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     char *entry;
     s32 offset;
@@ -1707,7 +2064,12 @@ s32 Node_DispatchTypedWidgetEvent(void *widget, s32 eventId, s32 eventData0, s32
 
 /* unit NODE_CREATEGRIDLISTFROMWIDGET.CPP */
 /* Looks up the entry with the given identifier among the list Node_GetScreenData returns for what GetMenuScreenOwner returns, through Node_FindWidgetByResourceId, and stores two words into the eight-byte cell at the given row and column of its cell table, whose row width is the grid's column count. */
-/* Visits every cell of a list's column-by-row grid, computing each cell's rectangle through Node_ConfigureScrolledTableCell and drawing it through Widget_DrawTextWidget_NodeCreategridlistfromwidget with the given style. */
+/**
+ * Draws every visible cell of a grid list.
+ * @param gridList grid list widget.
+ * @param style draw context with the style.
+ * @behavior Shows each cell as text at its place in the grid.
+ */
 void Node_DrawGridListCells(GridList *gridList, sm_dldc style) {
     GridList *list = gridList;
     UnitMtx cell;
@@ -1722,7 +2084,18 @@ void Node_DrawGridListCells(GridList *gridList, sm_dldc style) {
     }
 }
 
-/* Allocates and zeroes a 0x60-byte record, copies the header of the record Node_FindWidgetByResourceId finds for the low half of the first argument, tags it 0xB, stores four byte arguments and three alternating pairs of the last two, allocates and zeroes a width-by-height table of eight-byte cells at 0x44, and registers the record through Node_ReplaceWidgetLinks. */
+/**
+ * Replaces a widget with a grid list of cells.
+ * @param widgetResourceId resource id of the widget to replace.
+ * @param cellWidth cell width.
+ * @param cellHeight cell height.
+ * @param columnCount number of columns.
+ * @param rowCount number of rows.
+ * @param initialColumn column the cursor starts in.
+ * @param initialRow row the cursor starts in.
+ * @return the new grid list.
+ * @behavior Builds an empty grid of the given size in the widget's place in the tree.
+ */
 s32 Node_CreateGridListFromWidget(s32 widgetResourceId, u8 cellWidth, u8 cellHeight, u8 columnCount, u8 rowCount, u8 initialColumn, u8 initialRow) {
     MenuWidget *source;
     s32 context;
@@ -1756,6 +2129,15 @@ s32 Node_CreateGridListFromWidget(s32 widgetResourceId, u8 cellWidth, u8 cellHei
     return 1;
 }
 
+/**
+ * Stores two values in one cell of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param row cell row.
+ * @param column cell column.
+ * @param first first value.
+ * @param second second value.
+ * @behavior The cell holds the two values afterwards.
+ */
 void Node_SetGridCellValues(s32 identifier, s32 row, s32 column, s32 first, s32 second) {
     EntryFrontendSetGridCellValues *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1763,6 +2145,15 @@ void Node_SetGridCellValues(s32 identifier, s32 row, s32 column, s32 first, s32 
     entry->cells[row * entry->width + column].second = second;
 }
 
+/**
+ * Reads the two values of one cell of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param row cell row.
+ * @param column cell column.
+ * @param first receives the first value.
+ * @param second receives the second value.
+ * @behavior Gives back the values stored in the cell.
+ */
 void Node_GetGridCellValues(s32 identifier, s32 row, s32 column, s32 *first, s32 *second) {
     EntryFrontendSetGridCellValues *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1770,6 +2161,14 @@ void Node_GetGridCellValues(s32 identifier, s32 row, s32 column, s32 *first, s32
     *second = entry->cells[row * entry->width + column].second;
 }
 
+/**
+ * Sets the text colour of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param first red.
+ * @param second green.
+ * @param third blue.
+ * @behavior Cells of the grid draw their text in the new colour.
+ */
 void Node_SetGridForegroundColors(s32 identifier, s32 first, s32 second, s32 third) {
     u8 *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1778,6 +2177,14 @@ void Node_SetGridForegroundColors(s32 identifier, s32 first, s32 second, s32 thi
     entry[82] = first;
 }
 
+/**
+ * Sets the background colour of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param first red.
+ * @param second green.
+ * @param third blue.
+ * @behavior Cells of the grid draw on the new background colour.
+ */
 void Node_SetGridBackgroundColors(s32 identifier, s32 first, s32 second, s32 third) {
     u8 *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1786,6 +2193,13 @@ void Node_SetGridBackgroundColors(s32 identifier, s32 first, s32 second, s32 thi
     entry[83] = first;
 }
 
+/**
+ * Sets the two per cell size arrays of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param first first array.
+ * @param second second array.
+ * @behavior The grid uses the given arrays for its cell sizes.
+ */
 void Node_SetGridDimensionArrays(s32 identifier, s32 first, s32 second) {
     struct EntryFrontendSetGridDimensionArrays *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1793,6 +2207,13 @@ void Node_SetGridDimensionArrays(s32 identifier, s32 first, s32 second) {
     entry->first = first;
 }
 
+/**
+ * Reads the selected cell of a grid list.
+ * @param identifier resource id of the grid list.
+ * @param first receives the selected column.
+ * @param second receives the selected row.
+ * @behavior Gives back where the cursor sits in the grid.
+ */
 void Node_GetGridSelection(s32 identifier, s32 *first, s32 *second) {
     struct MenuWidget *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
@@ -1800,7 +2221,15 @@ void Node_GetGridSelection(s32 identifier, s32 *first, s32 *second) {
     *second = entry->selectedRow;
 }
 
-/* While active and the cursor row is above the minimum row, moves the cursor up one row; then clamps the cursor and scroll position and marks the menu event handled. Returns zero. */
+/**
+ * Moves the grid cursor up one row.
+ * @param list grid list widget.
+ * @param second unused event argument.
+ * @param third unused event argument.
+ * @param active nonzero when the list has focus.
+ * @return 0.
+ * @behavior Moves the cursor up unless it is at the first row, keeps it in view and consumes the event.
+ */
 s32 Node_SelectPreviousGridRow(List *list, void *second, void *third, s32 active) {
     s32 row = list->cursorX;
 
@@ -1812,7 +2241,15 @@ s32 Node_SelectPreviousGridRow(List *list, void *second, void *third, s32 active
     return 0;
 }
 
-/* While active and the cursor row is below the last row, moves the cursor down one row; then clamps the cursor and scroll position and marks the menu event handled. Returns zero. */
+/**
+ * Moves the grid cursor down one row.
+ * @param list grid list widget.
+ * @param second unused event argument.
+ * @param third unused event argument.
+ * @param active nonzero when the list has focus.
+ * @return 0.
+ * @behavior Moves the cursor down unless it is at the last row, keeps it in view and consumes the event.
+ */
 s32 Node_SelectNextGridRow(List *list, void *second, void *third, s32 active) {
     u8 row = list->cursorX;
 
@@ -1824,7 +2261,15 @@ s32 Node_SelectNextGridRow(List *list, void *second, void *third, s32 active) {
     return 0;
 }
 
-/* While active and the cursor column is above the minimum column, moves the cursor left one column; then clamps the cursor and scroll position and marks the menu event handled. Returns zero. */
+/**
+ * Moves the grid cursor left one column.
+ * @param list grid list widget.
+ * @param second unused event argument.
+ * @param third unused event argument.
+ * @param active nonzero when the list has focus.
+ * @return 0.
+ * @behavior Moves the cursor left unless it is at the first column, keeps it in view and consumes the event.
+ */
 s32 Node_SelectPreviousGridColumn(List *list, void *second, void *third, s32 active) {
     s32 column = list->cursorY;
 
@@ -1836,7 +2281,15 @@ s32 Node_SelectPreviousGridColumn(List *list, void *second, void *third, s32 act
     return 0;
 }
 
-/* While active and the cursor column is before the last column, moves the cursor right one column; then clamps the cursor and scroll position and marks the menu event handled. Returns zero. */
+/**
+ * Moves the grid cursor right one column.
+ * @param list grid list widget.
+ * @param second unused event argument.
+ * @param third unused event argument.
+ * @param active nonzero when the list has focus.
+ * @return 0.
+ * @behavior Moves the cursor right unless it is at the last column, keeps it in view and consumes the event.
+ */
 s32 Node_SelectNextGridColumn(List *list, void *second, void *third, s32 active) {
     u8 column = list->cursorY;
 
@@ -1848,6 +2301,12 @@ s32 Node_SelectNextGridColumn(List *list, void *second, void *third, s32 active)
     return 0;
 }
 
+/**
+ * Frees a grid list and its cells.
+ * @param object grid list to free.
+ * @return 0.
+ * @behavior The grid list and its cell table are released and must not be used afterwards.
+ */
 s32 Node_DestroyGridList(struct ObjectFrontendDestroyGridList *object) {
     struct ObjectFrontendDestroyGridList *self = object;
 

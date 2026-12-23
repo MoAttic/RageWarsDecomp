@@ -25,6 +25,12 @@ static inline s32 unlockRes_menuCreateunlockgatedlistscreen(s32 id) {
 #endif
 }
 
+/**
+ * Builds the unlock gated list screen.
+ * @param window window that hosts the screen.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the fade and list widgets, showing only the rows that are unlocked.
+ */
 s32 Menu_CreateUnlockGatedListScreen(void *window) {
     void *obj;
 
@@ -63,6 +69,11 @@ enum { MENU_RESOURCE = 315 };
 
  
 
+/**
+ * Frees the scrolling choice screen.
+ * @return zero.
+ * @behavior Releases the screen state so no state remains.
+ */
 s32 Menu_FreeScrollingChoiceScreen(void) {
     Cache_FreeMemory(g_unlockGatedListScreen);
     g_unlockGatedListScreen = 0;
@@ -70,6 +81,11 @@ s32 Menu_FreeScrollingChoiceScreen(void) {
 }
 
 /* Calls SmpButton_WrapButtonWidget with 0x13B, 0x13A and 0x13C in turn and returns zero. */
+/**
+ * Wraps the buttons of the scrolling choice screen.
+ * @return zero.
+ * @behavior Wraps the three choice buttons so each one responds to input.
+ */
 s32 Menu_WrapScrollingChoiceNodes(void) {
 #if defined(VERSION_DE)
     SmpButton_WrapButtonWidget(313);
@@ -87,6 +103,11 @@ s32 Menu_WrapScrollingChoiceNodes(void) {
     return 0;
 }
 
+/**
+ * Updates the scrolling choice screen each frame.
+ * @return zero.
+ * @behavior Runs the transition and switches to the chosen target screen once the fade has finished.
+ */
 s32 Menu_UpdateScrollingChoiceScreen(void) {
     s32 result;
     s32 target;
@@ -125,6 +146,11 @@ s32 Menu_UpdateScrollingChoiceScreen(void) {
     return 0;
 }
 
+/**
+ * Cancels the scrolling choice screen.
+ * @return zero.
+ * @behavior Marks the event handled, sets no target screen and starts the fade out.
+ */
 s32 Menu_CancelScrollingChoiceScreen(void) {
     struct StateMenuUpdateScrollingChoiceScreen *state;
 
@@ -135,6 +161,11 @@ s32 Menu_CancelScrollingChoiceScreen(void) {
     return 0;
 }
 
+/**
+ * Handles a choice on the scrolling choice screen.
+ * @return zero.
+ * @behavior Marks the event handled, turns the focused row into the target screen and starts the fade out.
+ */
 s32 Menu_HandleScrollingChoice(void) {
     s32 focusedElementIdResult;
     s32 unusedInteger1;
@@ -180,6 +211,16 @@ s32 Menu_HandleScrollingChoice(void) {
 
 #if defined(VERSION_DE)
 /* Dispatches event eventId through this file's 12-byte handler table, whose rows hold an event at g_settingsColumnEventIds, an actor kind at g_settingsColumnEventKinds and a handler at g_settingsColumnEventHandlers: the first row whose event equals eventId and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
+/**
+ * Routes an event through the column handler list of the settings screen.
+ * @param eventObject object that received the event.
+ * @param eventId event kind.
+ * @param eventPayload first event value.
+ * @param eventValue second event value.
+ * @param eventExtra third event value.
+ * @return the result of the handler that took the event, or zero.
+ * @behavior Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+ */
 s32 Menu_DispatchSettingsColumnEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     MenuChoiceEventHandler *entry;
     MenuWidget *actor;
@@ -221,6 +262,16 @@ s32 Menu_DispatchSettingsColumnEvent(void *eventObject, s32 eventId, s32 eventPa
 
 
 
+/**
+ * Routes an event to the scrolling choice handlers.
+ * @param eventObject object that received the event.
+ * @param eventId event kind.
+ * @param eventPayload first event value.
+ * @param eventValue second event value.
+ * @param eventExtra third event value.
+ * @return the result of the handler that took the event, or zero.
+ * @behavior Calls the first handler whose event and actor kind match, with the wildcard kind matching any actor.
+ */
 s32 Menu_DispatchScrollingChoiceEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     MenuChoiceEventHandler *entry;
     s32 index;
@@ -252,6 +303,16 @@ s32 Menu_DispatchScrollingChoiceEvent(void *eventObject, s32 eventId, s32 eventP
 
 #if defined(VERSION_EU_X)
 
+/**
+ * Routes an event through the settings handler table.
+ * @param pThis widget that received the event.
+ * @param event event kind.
+ * @param eventPayload first event value.
+ * @param eventValue second event value.
+ * @param eventExtra third event value.
+ * @return the result of the handler that took the event, or zero.
+ * @behavior Calls the first table handler whose event matches and whose actor kind matches or is the wildcard 30000.
+ */
 s32 Menu_DispatchSettingsTableEvent(MenuWidget *pThis, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
     for (i = 0; g_scrollingChoiceEventIds[i].handler != 0; i++) {
@@ -265,6 +326,12 @@ s32 Menu_DispatchSettingsTableEvent(MenuWidget *pThis, s32 event, s32 eventPaylo
 #endif
 
 /* Releases the object g_titleButtonScreen holds through Cache_FreeMemory, clears g_titleButtonScreen and returns zero. */
+/**
+ * Builds the title button screen.
+ * @param list screen that hosts the buttons.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the fade and flicker widgets of the title buttons.
+ */
 s32 Menu_CreateTitleButtonScreen(void *list) {
     struct ResourceSmpFlickerCreateFlickerWidget *item;
     g_titleButtonScreen = Cache_AllocateMemory(20);
@@ -288,6 +355,11 @@ s32 Menu_CreateTitleButtonScreen(void *list) {
     return 0;
 }
 
+/**
+ * Frees the title button screen.
+ * @return zero.
+ * @behavior Releases the screen state so no state remains.
+ */
 s32 Menu_FreeTitleButtonScreen(void) {
     Cache_FreeMemory(g_titleButtonScreen);
     g_titleButtonScreen = 0;
@@ -296,6 +368,11 @@ s32 Menu_FreeTitleButtonScreen(void) {
 
 #if !(defined(VERSION_DE) || defined(VERSION_EU_X))
 /* Calls SmpButton_WrapButtonWidget with 0x3D0 and then 0x3D1, and returns zero. */
+/**
+ * Wraps the buttons of the title button screen.
+ * @return zero.
+ * @behavior Wraps the two title buttons so each one responds to input.
+ */
 s32 Menu_WrapTitleButtonScreenNodes(void) {
     SmpButton_WrapButtonWidget(976);
     SmpButton_WrapButtonWidget(977);
@@ -305,6 +382,11 @@ s32 Menu_WrapTitleButtonScreenNodes(void) {
 
 #if defined(VERSION_DE)
 /* Calls SmpButton_WrapButtonWidget with 0x3D0 and then 0x3D1, and returns zero. */
+/**
+ * Wraps the pair of settings buttons.
+ * @return zero.
+ * @behavior Wraps the two settings buttons so each one responds to input.
+ */
 s32 Menu_WrapSettingsNodePair(void) {
 #if defined(VERSION_DE)
     SmpButton_WrapButtonWidget(970);

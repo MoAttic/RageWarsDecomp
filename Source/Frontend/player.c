@@ -33,6 +33,7 @@ const float g_playerResultsRodataFloats[7] = {
  * Builds the four-player equipment and results screen, creating each player's panel and badge preview and sliding the side arrows into view.
  * @param window root widget of the screen.
  * @return always zero.
+ * @behavior Builds the four player results screen with one panel and badge preview per player. The side arrows slide in.
  */
 s32 Player_CreateFourPlayerResults(void *window) {
 #if defined(VERSION_DE)
@@ -131,6 +132,7 @@ s32 Player_CreateFourPlayerResults(void *window) {
 /**
  * Initializes the four rotating result badges and reveals the panels of the enabled players.
  * @return always zero.
+ * @behavior Starts the four player results screen. The badges begin rotating and only the panels of enabled players appear.
  */
 s32 Player_StartFourPlayerResults(void) {
     SetupModelVector scale;
@@ -220,6 +222,7 @@ s32 Player_StartFourPlayerResults(void) {
 /**
  * Advances the four-player results screen one frame: slides the arrows, counts the timer down and steps the screen state.
  * @return always zero.
+ * @behavior Steps the four player results screen once per frame, sliding the arrows and advancing the screen when its timer runs out.
  */
 s32 Player_UpdateFourPlayerResults(void) {
     s32 i;
@@ -296,6 +299,7 @@ s32 Player_UpdateFourPlayerResults(void) {
  * @param item unused item.
  * @param event draw event, only 1 acts.
  * @return always zero.
+ * @behavior Draws each active player's preview and badge inside its own panel on the draw event. Other events draw nothing.
  */
 s32 Player_DrawFourPlayerResults(void *window, void *item, s32 event) {
     s32 i;

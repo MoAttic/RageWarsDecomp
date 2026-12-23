@@ -32,11 +32,18 @@
 #include "Engine/Audio/T2SoundElement.h"
 #include "Common/frontend_clock_state.h"
 
-/* Cancels the pickup of the player in playerEntryId when that player's panel is in state 12 and selectionPressed is 1:
-   sets the panel phase to 2, clears its timer, moves its name cursor back by one, writes 'A' into the name slot under
-   the cursor when that slot is empty, makes the player's slot widget opaque and plays sound effect 3700 through
-   SoundElement_PlayFlatSound. Panels in state 13 and above are left alone; always returns zero. */
-
+/**
+ * Cancels the pickup of the player in playerEntryId when that player's panel is in state 12 and selectionPressed is 1:
+ * sets the panel phase to 2, clears its timer, moves its name cursor back by one, writes 'A' into the name slot under
+ * the cursor when that slot is empty, makes the player's slot widget opaque and plays sound effect 3700.
+ * Panels in state 13 and above are left alone.
+ * @param element widget that sent the event.
+ * @param eventId event identifier.
+ * @param playerEntryId player whose panel is changed.
+ * @param selectionPressed 1 when the selection control was pressed.
+ * @return always zero.
+ * @behavior Steps a player's name cursor back one letter on a cancel press and plays the cancel sound. Panels past the name entry state ignore it.
+ */
 s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed) {
     struct ResourceSmpFlickerCreateFlickerWidget *sound;
     struct PakPanelSelectionView *row;
@@ -77,8 +84,16 @@ s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntr
     return 0;
 }
 
-/* Handles Controller Pak menu confirmations for the active channel, clearing its status on a confirmed state-12 prompt and returning focus to an enabled widget in the list states. */
-
+/**
+ * Handles Controller Pak menu confirmations for the active channel, clearing its status on a confirmed state-12 prompt and returning focus to an enabled widget in the list states.
+ * @param unusedWidget widget that sent the event, not read.
+ * @param unusedEventId event identifier, not read.
+ * @param playerEntryId player whose panel is changed.
+ * @param selectionPressed 1 when the selection control was pressed.
+ * @param fifth fifth event argument, not read.
+ * @return the handler result.
+ * @behavior Accepts a confirm on the active player's pak panel and either clears the pending prompt or sends focus back to a usable widget.
+ */
 s32 PAKInterface_HandleNextPanelSelection(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s32 selectionPressed, s32 fifth) {
     s32 repeatMagnitude;
     s32 player;
@@ -157,7 +172,16 @@ block_24:
     return 0;
 }
 
-/* Handles Controller Pak menu confirmations and returns focus to an enabled widget for the active channel. */
+/**
+ * Handles Controller Pak menu confirmations and returns focus to an enabled widget for the active channel.
+ * @param element widget that sent the event.
+ * @param eventId event identifier.
+ * @param packedPlayerEvent player and event packed together.
+ * @param pressState press state of the control.
+ * @param fifth fifth event argument.
+ * @return the handler result.
+ * @behavior Applies a confirm to the pak menu of the channel in use and leaves focus on a widget the player can still select.
+ */
 s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayerEvent, s32 pressState, s32 fifth) {
     WidgetReferenceNodeView *node;
     s32 player;
@@ -224,13 +248,17 @@ s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayer
     return 0;
 }
 
-/* Handles a cancel event for the player the low half of the third argument names: calls
-   MarkMenuEventHandled and, when the block g_pakProfileScreenState points to is in phase 7, returns to screen 3
-   through PAKInterface_BeginScreenExit; otherwise by the state of the player's panel in g_pakProfileScreenState: in state 0 it leaves for screen 0x1B unless PAKInterface_CountActivePlayerPanels reports something pending, in
-   state 0xC it blanks the character at the cursor of the panel's name, and in
-   states 0x16 and 0x1B it closes the keyboard through PAKInterface_RelabelSlotRows or PAKInterface_UpdatePlayerControlRows with -1,
-   returns the player to state 0xD and redraws through PAKInterface_RefreshPlayerPanel. Returns zero. */
-
+/**
+ * Handles a cancel event for the player the low half of the third argument names. In phase 7 it returns to screen 3.
+ * Otherwise it acts by the state of the player's panel: in state 0 it leaves for screen 0x1B unless a panel is pending,
+ * in state 0xC it blanks the character at the name cursor, and in states 0x16 and 0x1B it closes the keyboard,
+ * returns the player to state 0xD and redraws the panel.
+ * @param element widget that sent the event.
+ * @param eventId event identifier.
+ * @param player player whose panel is cancelled.
+ * @return always zero.
+ * @behavior Backs the player out of the current pak panel step, leaving the screen from the first step and closing the keyboard from the later ones.
+ */
 s32 PAKInterface_HandlePlayerPanelBack(void *element, void *eventId, u16 player) {
     MarkMenuEventHandled();
     if (g_pakProfileScreenState->phase == 7) {
@@ -267,11 +295,16 @@ s32 PAKInterface_HandlePlayerPanelBack(void *element, void *eventId, u16 player)
     return 0;
 }
 
-/* Steps player playerEntryId's menu state machine in its record of g_pakProfileScreenState
-   on the event SmpOverlay_GetSlotNodeId reports: each state accepts its events, moves to the next state (by the game
-   mode where it matters), updates the player's name records, and refreshes the player through
-   PAKInterface_RefreshPlayerPanel. Returns zero. */
-
+/**
+ * Steps a player's menu state machine on the event reported for the focused slot. Each state accepts its events,
+ * moves to the next state, which depends on the game mode where it matters, updates the player's name records and
+ * redraws the player's panel.
+ * @param element widget that sent the event.
+ * @param eventId event identifier.
+ * @param playerEntryId player whose panel is stepped.
+ * @return always zero.
+ * @behavior Applies a confirm press to one player's pak panel, advancing that player through name entry, profile choice and transfer steps.
+ */
 s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerEntryId) {
     s32 answer;
     s32 i;

@@ -7,6 +7,7 @@
  * Awards the end-of-match achievements a player has newly earned and records the first two of them.
  * @param player index of the player whose profile is checked.
  * @param awarded two-entry output array that receives the achievement indices unlocked this match, -1 for an empty entry.
+ * @behavior Grants the player each match achievement they newly qualify for, and reports the first two through the awarded array.
  */
 void Frontend_AwardMatchAchievements(s32 player, s32 *awarded) {
     SlotSelectionPlayerConfig *status;

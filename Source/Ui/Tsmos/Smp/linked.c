@@ -65,6 +65,7 @@ extern void Linked_BuildRibbonSegmentMatrix(RibbonSegment *, RibbonSegment *, st
  * @param ribbon ribbon that receives the segment.
  * @param local matrix giving the segment's position and scale or orientation.
  * @return the new segment, or 0 when none could be allocated.
+ * @behavior Extends a ribbon by one segment at the given position and keeps the ribbon length and texture spacing consistent.
  */
 void *Linked_AppendRibbonSegment(void *effectSystem, void *ribbon, void *local) {
     CVector3 segmentDelta;
@@ -126,6 +127,7 @@ void *Linked_AppendRibbonSegment(void *effectSystem, void *ribbon, void *local) 
  * @param clock segment whose lifetime sets the blend weight.
  * @param out vertex array that is filled.
  * @param morph morph data holding the keys and blends.
+ * @behavior Fills the vertex buffer for one colored ribbon segment, blending its morph key frames by age.
  */
 void Linked_BuildColoredRibbonVertices(RibbonActor *actor, RibbonSegment *clock, Vtx *out, Morph *morph) {
     f32 a[3];
@@ -184,6 +186,7 @@ void Linked_BuildColoredRibbonVertices(RibbonActor *actor, RibbonSegment *clock,
  * @param out vertex array that is filled.
  * @param scale texture scale along the ribbon.
  * @param morph morph data holding the keys and blends.
+ * @behavior Fills the vertex buffer for one textured ribbon segment, blending its morph key frames by age.
  */
 void Linked_BuildTexturedRibbonVertices(RibbonActor *actor, RibbonSegment *clock, Vtx *out, f32 scale, Morph *morph) {
     f32 a[3];
@@ -245,6 +248,7 @@ void Linked_BuildTexturedRibbonVertices(RibbonActor *actor, RibbonSegment *clock
  * @param owner effect system that owns the segments.
  * @param state ribbon actor to update.
  * @return 1 while the ribbon is alive, otherwise 0.
+ * @behavior Ages a ribbon each frame and discards its expired segments. A ribbon with nothing left is removed from its object.
  */
 s32 Linked_UpdateRibbonLifetime(s32 owner, RibbonActor *state) {
     LevelActor *object;
@@ -332,6 +336,7 @@ s32 Linked_UpdateRibbonLifetime(s32 owner, RibbonActor *state) {
  * @param secondSegment next segment that sets the direction.
  * @param camera camera whose view orientation faces the ribbon.
  * @param matrix receives the 4 by 4 matrix.
+ * @behavior Produces the matrix that turns a segment toward the camera along its direction of travel.
  */
 void Linked_BuildRibbonSegmentMatrix(RibbonSegment *firstSegment, RibbonSegment *secondSegment, GameplayCamera *camera, void *matrix) {
     f32 setup[4];
@@ -383,6 +388,7 @@ struct GameplayCamera;
  * Builds and stores the fixed point matrix of each segment of a ribbon from the direction to the next distinct segment.
  * @param ribbon ribbon actor.
  * @param camera camera used to orient the segments.
+ * @behavior Refreshes the stored matrix of every segment in a ribbon so it draws facing the camera.
  */
 void Linked_UpdateRibbonMatrices(void *ribbon, void *camera) {
     f32 matrix[16];
@@ -481,6 +487,7 @@ static inline void Render_UpdateLinkedSource(RibbonActor *owner, RibbonSegment *
 /**
  * Updates the nodes attached to sources or duplicated from the other buffer, measures each node's distance to its parent and sums it into the ribbon length.
  * @param owner ribbon actor.
+ * @behavior Moves the ribbon's linked nodes with their sources and recomputes the total ribbon length.
  */
 void Linked_UpdateLinkedNodeTransforms(RibbonActor *owner) {
     RibbonSegment *node;
@@ -522,6 +529,7 @@ s32 Fx_SelectAnimationFrame(RibbonActor *state, struct CROMSwoosh_t *definition,
  * @param pool ribbon world holding the vertex buffers.
  * @param actor ribbon to draw.
  * @param camera camera that views the ribbon.
+ * @behavior Draws a textured ribbon as one strip, with its texture spread along the ribbon length.
  */
 void Linked_DrawTexturedRibbon(RibbonWorld *pool, RibbonActor *actor, GameplayCamera *camera) {
     struct Shared_AnimInfo info;

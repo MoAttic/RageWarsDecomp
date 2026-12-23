@@ -12,6 +12,7 @@
  * @return always zero
  * @note A paletted image is fixed above 0x800 bytes of pixels and a true color image above 0x1000 bytes. The two
  * limits match the 4096 byte texture memory, which a palette shares with the pixels.
+ * @behavior Leaves dst holding the pixels of src with its rows fixed for texture memory when the image is large enough to need it. Always reports zero.
  */
 s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
     s32 palette;
@@ -40,6 +41,7 @@ s32 Smp_CopyAndSwizzleImage(GameImage *dst, GameImage *src) {
 /**
  * Sets the switch that lets Image_SwizzleImage rewrite pixel rows.
  * @param value nonzero enables the row fix and zero disables it
+ * @behavior Turns the pixel row fix on or off for the images copied afterwards.
  */
 void Smp_SetImageStateWord(int value) {
     g_imageSwizzleEnabled = value;

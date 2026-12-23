@@ -31,42 +31,77 @@
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookOne(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookTwo(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookThree(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookFour(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookFive(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookSix(void) {
     return 0;
 }
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder partner status hook that does nothing.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_PartnerStatusZeroHookSeven(void) {
     return 0;
 }
@@ -75,6 +110,14 @@ s32 Player_PartnerStatusZeroHookSeven(void) {
    is set, calls Menu_TryCreateMenu with the three arguments, otherwise Control_RestoreControllerSetup_FrontendDestroypausemenu. Returns one. */
 struct SoundVoicePool;
 
+/**
+ * Ends the pause state and either rebuilds the menu or gives control back to the game.
+ * @param first menu argument passed on when a menu is rebuilt.
+ * @param second menu argument passed on when a menu is rebuilt.
+ * @param third menu argument passed on when a menu is rebuilt.
+ * @return one.
+ * @behavior Restores music gain and resumes the voice pool, then creates the menu when a controller return is pending and otherwise restores the controller setup.
+ */
 s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
     SoundElement_DisableMusicGainOverride();
     SoundVoicePool_Resume(SoundVoicePool_GetGlobalState());
@@ -92,6 +135,13 @@ s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
 
 
 
+/**
+ * Writes the partner status line of a player into a menu field.
+ * @param item row whose text is written.
+ * @param owner menu context that holds the player.
+ * @return zero.
+ * @behavior Picks one message for a player who is their own partner, a status message that names the partner when there is one, and a status message without a name when there is none.
+ */
 s32 Player_FormatPlayerPartnerStatus(PartnerStatusItem *item, PartnerStatusMenuContext *owner) {
     Player *player = owner->player;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -176,6 +226,12 @@ unsigned int k_menuItemsPlayerConstantWords[2] = {
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * Reads the value that a menu row is bound to.
+ * @param item bound row.
+ * @return the value as a float.
+ * @behavior Reads the storage of the binding as its declared scalar type and converts it to a float. An unknown type reads as zero.
+ */
 f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
  Binding *v = item->binding;
  void *p = v->storage();
@@ -190,7 +246,12 @@ f32 Bound_ReadBoundValue(MenuBindingItemView *item) {
  case 8: return *(u32 *)p;
  }
 }
-/* Writes a numeric menu value through its bound storage callback using the selected scalar type. */
+/**
+ * Writes a number into the storage that a menu row is bound to.
+ * @param item bound row.
+ * @param value value to store.
+ * @behavior Converts the float to the declared scalar type of the binding and stores it there. An unknown type stores nothing.
+ */
 void Bound_WriteBoundValue(MenuBindingItemView *item,float value) {
  float *storage;
  struct Binding *binding;
@@ -211,12 +272,26 @@ void Bound_WriteBoundValue(MenuBindingItemView *item,float value) {
 #endif
 /* Calls Gobjinst_DrawMaskedModelWithLighting with its three arguments and the table g_defaultParticleLighting as the fourth. */
 #if defined(VERSION_US_REV1)
+/**
+ * Draws a masked actor model with the default menu lighting.
+ * @param first draw argument passed on.
+ * @param second draw argument passed on.
+ * @param third draw argument passed on.
+ * @behavior Draws the model lit by the default particle lighting table.
+ */
 void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third) {
     Gobjinst_DrawMaskedModelWithLighting(first, second, third, &g_defaultParticleLighting);
 }
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * Draws an actor model with a red tint for the menu.
+ * @param object actor to draw.
+ * @param context draw context.
+ * @param lookup draw lookup table.
+ * @behavior Fills the model with red at half the menu alpha for this draw only, and turns the fill off again afterward.
+ */
 void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *object, void *context, void *lookup) {
  g_menuModelFillEnabled=3;
  object->view[g_lightingBufferIndex]=g_defaultParticleLighting;
@@ -233,6 +308,13 @@ void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *obj
 /* Loads the owner in the second argument into g_playerViewRenderContext through Player_GetPlayerIndexDe,
    calls Timer_ClearTimerFlag, and hands the owner, its word at 0x698 and a zero with the resource
    g_playerMenuDialogRomResource to Menu_OpenDialog for the block 0x5DC bytes into g_playerViewRenderContext. Returns one. */
+/**
+ * Opens the player dialog for the player that a row belongs to.
+ * @param entry menu entry, not used.
+ * @param holder row holder that links the player.
+ * @return one.
+ * @behavior Finds the player index, clears the timer flag, and opens the dialog for that player.
+ */
 s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder) {
     struct MenuItemControllerView *owner = holder->owner;
 
@@ -243,16 +325,38 @@ s32 Player_OpenPlayerDialog(void *entry, struct MenuItemOwnerLinkView *holder) {
 }
 
 /* Sets the flag of the leaf item reached through the second argument's middle record, and returns one. */
+/**
+ * Sets the flag of a nested menu item.
+ * @param entry menu entry, not used.
+ * @param root menu context that reaches the item.
+ * @return one.
+ * @behavior Turns on the flag of the innermost item.
+ */
 s32 Player_SetNestedItemFlag(void *entry, struct NestedPlayerMenuFlagContext *root) {
     root->middle->leaf->flag = 1;
     return 1;
 }
 
+/**
+ * Respawns the player from the respawn menu row.
+ * @param entry menu entry, not used.
+ * @param menuState menu state that holds the player.
+ * @return one.
+ * @behavior Places the player back into the round.
+ */
 s32 Player_RespawnItemPlayer(void *entry, PlayerRespawnMenuContext *menuState) {
     Player_PlacePlayerForRound(menuState->actor);
     return 1;
 }
 
+/**
+ * Draws a menu sprite that fades in and out.
+ * @param spriteState sprite entry that keeps the pulse phase.
+ * @param caption caption that places the sprite.
+ * @param unusedEventKind event kind, not used.
+ * @param menuStyle menu style that supplies alpha and fade.
+ * @behavior Advances the pulse each call and draws the sprite centered on the caption, lower on the screen in the taller video modes.
+ */
 void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CaptionEntry *caption, s32 unusedEventKind, MenuStyle *menuStyle) {
     s32 phase;
     s32 amount;
@@ -278,6 +382,13 @@ void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CaptionEntry *cap
                   sx * scale, caption->scaleY * scale, 1);
 }
 
+/**
+ * Returns a player to the game from the pause menu.
+ * @param entry menu entry, not used.
+ * @param player menu context that holds the player.
+ * @return one.
+ * @behavior Joins frag tag when the player's team asks for it, then either resets the match controller state or clears the player's waiting flag.
+ */
 int Player_ResumePlayerFromMenu(int entry, PlayerMenuResumeContext *player) {
     CGameStatus *sync = &g_gameSettings.counters;
     int team;
@@ -296,6 +407,12 @@ int Player_ResumePlayerFromMenu(int entry, PlayerMenuResumeContext *player) {
     return 1;
 }
 
+/**
+ * Counts the respawn delay of an idle player.
+ * @param menuState menu state that holds the player.
+ * @return one when the player respawns or the round is under way, otherwise zero.
+ * @behavior Counts frames while a human player is inactive and places them back in the round after 76 frames.
+ */
 s32 Player_UpdatePlayerRespawnDelay(PlayerRespawnMenuContext *menuState) {
     CGameStatus *state;
     s32 respawnFrames;
@@ -316,6 +433,12 @@ s32 Player_UpdatePlayerRespawnDelay(PlayerRespawnMenuContext *menuState) {
     return roundFinished;
 }
 
+/**
+ * Shows the frag tag label.
+ * @param field text field to fill.
+ * @return zero.
+ * @behavior Sets the field to the on or off label that matches the frag tag mode.
+ */
 s32 Player_SelectFragTagLabel(struct PakActionLabelView *field) {
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
         field->text = g_fragTagOnLabelText;
@@ -327,6 +450,13 @@ s32 Player_SelectFragTagLabel(struct PakActionLabelView *field) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
+/**
+ * Writes the result score of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the score into the last four characters of the field text in the selected language.
+ */
 s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder) {
     Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
@@ -341,6 +471,13 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
 /* Formats the halfword g_playerResultScoreFieldsDe holds for the player Player_GetPlayerIndexDe identifies from the owner of the second argument into a field's text with the
    format g_fmtDecPadLongDe into the last four characters of the field text (the length Menu_CountLineChars reports). Returns zero. */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
+/**
+ * Writes the result score of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the score into the last four characters of the field text.
+ */
 s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -372,6 +509,13 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
+/**
+ * Writes the reward score of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the score into the last four characters of the field text in the selected language.
+ */
 s32 Player_FormatPlayerRewardScore(LayeredText *field, struct MenuRules *holder) {
     Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
@@ -385,6 +529,13 @@ s32 Player_FormatPlayerRewardScore(LayeredText *field, struct MenuRules *holder)
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 /* Formats the halfword g_playerRewardScoreFieldsDe holds for the player Player_GetPlayerIndexDe identifies from the owner of the second argument into a field's text with the
    format g_fmtDecPadLongDe into the last four characters of the field text (the length Menu_CountLineChars reports). Returns zero. */
+/**
+ * Writes the reward score of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the score into the last four characters of the field text.
+ */
 s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder) {
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, (u32)holder->owner);
     s32 value = g_gameSettings.playerSettings[player].score;
@@ -397,6 +548,13 @@ s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder) {
 
 /* Formats the halfword g_playerResultHalfwordFields holds for the player Player_GetPlayerIndexDe identifies from the owner of the second argument into a field's text with the
    format g_fmtDecPadLongDe into the last four characters of the field text (the length Menu_CountLineChars reports). Returns zero. */
+/**
+ * Writes a second result value of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the value into the last four characters of the field text.
+ */
 s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -424,6 +582,13 @@ s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *hold
 }
 
 /* Writes the selected player's total, padded to four digits, into the last four characters of the field text; returns 0. */
+/**
+ * Writes the suicide total of a player into a menu field.
+ * @param field text field to fill.
+ * @param holder row holder that names the player.
+ * @return zero.
+ * @behavior Formats the total, padded to four digits, into the last four characters of the field text.
+ */
 s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, Shared_MenuHandle *holder) {
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->owner);
     /* The field shows the player's total from the selection screen's per-player settings. */
@@ -440,10 +605,18 @@ s32 Player_FormatPlayerFirstHalfword(Shared_DebugWidget *field, Shared_MenuHandl
     return 0;
 }
 
-/* Does nothing. Nothing in the cartridge image calls it or stores its address as a word. */
+/**
+ * Placeholder menu flags hook that does nothing.
+ * @behavior Returns at once and changes nothing.
+ */
 void Player_MenuFlagsNoOp(void) {
 }
 
+/**
+ * Shows or hides the item that depends on frag tag mode.
+ * @param record prompt record that points at the item.
+ * @behavior Makes the item selectable while frag tag is on and not selectable while it is off.
+ */
 void Player_SetFragTagItemFlag(struct MenuPromptKindView *record) {
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
         record->target->flags |= 0x01000000;
@@ -452,6 +625,11 @@ void Player_SetFragTagItemFlag(struct MenuPromptKindView *record) {
     }
 }
 
+/**
+ * Sets the display flags of the player menu widgets.
+ * @param object menu context that holds the widgets.
+ * @behavior Marks the parent as changed, switches the widget groups on or off for the menu, and shows the frag tag group only while frag tag is on.
+ */
 void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object) {
  if(object->parent) object->parent->playerStateDirty=1;
  object->actor->flags1c0 |= 0x01800000;
@@ -469,6 +647,11 @@ void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object) {
 /* Updates object display flags and selects the requested resource. */
 
  /* const */
+/**
+ * Sets up the controller pak menu widgets and probes the pak of the player.
+ * @param menuContext menu context that holds the widgets and the player.
+ * @behavior Sets the widget groups for the pak menu, clears pending pak messages, enables the controller pak of the player and starts a status probe on it.
+ */
 void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;
@@ -508,6 +691,11 @@ void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext
 }
 
                           /* const */
+/**
+ * Sets up the controller pak menu widgets for a player.
+ * @param menuContext menu context that holds the widgets and the player.
+ * @behavior Enables the controller pak of the player and sets the widget groups for the pak menu.
+ */
 void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;

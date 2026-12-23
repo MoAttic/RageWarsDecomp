@@ -1,6 +1,10 @@
 #ifndef UI_TSMOS_SCREENS_SCENARIOSETUPSCREEN_H
 #define UI_TSMOS_SCREENS_SCENARIOSETUPSCREEN_H
 #include "types.h"
+/**
+ * One arena of the scenario setup catalogue.
+ * @behavior Names the widget of an arena entry so the setup screen can show, hide and select it.
+ */
 typedef struct ArenaCatalogueEntry {
     s32 key;
     s32 other;
@@ -18,6 +22,10 @@ typedef s32 (*ScenarioCatalogueEventHandler)(void *, s32, s32, s32, s32);
 struct ResourceBank;
 extern struct ResourceBank g_scenarioResultRowWidgetIds[];
 
+/**
+ * Selection and trigger words of a menu transition event.
+ * @behavior Carries which entry was chosen and what triggered the change, so a screen transition handler can react.
+ */
 typedef struct { s32 selection; s32 trigger; } MenuTransitionSignal;
 
 /**

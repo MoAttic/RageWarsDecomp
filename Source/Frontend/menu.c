@@ -10,6 +10,7 @@
 /**
  * Sets the scale, position, rotation and speed of the selection menu model preview and plays a sound.
  * @return always zero.
+ * @behavior Places and spins the selection menu preview model at its fixed pose and plays the menu sound.
  */
 s32 Menu_PositionSelectionMenuModel(void) {
     SetupModelVector scale;
@@ -46,6 +47,7 @@ s32 Menu_PositionSelectionMenuModel(void) {
  * @param item unused item.
  * @param event draw event, only 1 acts.
  * @return always zero.
+ * @behavior Draws the screen's model behind the menu on the draw event, semi transparent and clipped to the full screen. Other events draw nothing.
  */
 s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
     if (event == 1 && g_profileStatisticsScreen->menuPhase == 3) {
@@ -73,6 +75,7 @@ s32 Menu_DrawMenuBlockModel(void *window, void *item, s32 event) {
  * @param event event word whose high 16 bits give the event kind.
  * @param value event value, only 0 acts.
  * @return always zero.
+ * @behavior Switches the menu to the next profile slot when the next control is pressed, then refreshes the unlocked entries, statistics and label.
  */
 s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3 && value == 0) {
@@ -89,6 +92,7 @@ s32 Menu_HandleNextProfileEvent(void *first, void *second, u32 event, s32 value)
 /**
  * Marks the event handled and puts the selection menu into its exit phase.
  * @return always zero.
+ * @behavior Consumes the event and starts the selection menu's exit.
  */
 s32 Menu_BeginSelectionMenuExit(void) {
     MarkMenuEventHandled();
@@ -100,6 +104,7 @@ s32 Menu_BeginSelectionMenuExit(void) {
 /**
  * Marks the menu event as handled.
  * @return always zero.
+ * @behavior Swallows the event so no other handler sees it.
  */
 s32 Menu_ConsumeSelectionMenuEvent(void) {
     MarkMenuEventHandled();
@@ -114,6 +119,7 @@ s32 Menu_ConsumeSelectionMenuEvent(void) {
  * @param eventData second event argument passed to the handler.
  * @param eventContext third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a selection menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Menu_DispatchSelectionMenuEvent(void *actor, s32 event, s32 eventValue, s32 eventData, s32 eventContext) {
     char *entry;

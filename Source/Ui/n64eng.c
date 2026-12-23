@@ -14,6 +14,7 @@ void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 v
  * @param maximumValue highest value.
  * @param wrapEnabled nonzero wraps at the ends.
  * @return the new numeric widget.
+ * @behavior Swaps the source widget for a new numeric widget that starts at the minimum and drives the child text widget. The new widget takes the source's place in the screen tree.
  */
 RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId, s32 childResourceId, s32 minimumValue, s32 maximumValue, s32 wrapEnabled) {
     RecordN64EngCreateNumericWidget *source;
@@ -48,6 +49,7 @@ RecordN64EngCreateNumericWidget *N64Eng_CreateNumericWidget(s32 sourceResourceId
  * Returns the current value of a numeric widget.
  * @param object numeric widget.
  * @return the value.
+ * @behavior Reports the number the widget currently holds without changing it.
  */
 int N64Eng_GetNumericWidgetValue(void *object) {
     RecordN64EngCreateNumericWidget *record = object;
@@ -58,6 +60,7 @@ int N64Eng_GetNumericWidgetValue(void *object) {
  * Stores a numeric widget's value and formats it into its text buffer.
  * @param widget numeric widget.
  * @param value value to store.
+ * @behavior Changes the number the widget holds and refreshes the text it shows to match.
  */
 void N64Eng_SetNumericWidgetValue(RecordN64EngCreateNumericWidget *widget, s32 value) {
     widget->value = value;

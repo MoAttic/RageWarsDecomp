@@ -11,6 +11,10 @@ extern void Preview_SelectPreviewModel(struct ModelPreview *preview, s32 id, s32
 extern void Preview_SelectMatchingPreviewModel(struct ModelPreview *preview, s32 id, s32 extra, s32 expected);
 extern void Preview_SetPreviewAngle(struct PreviewAngleView *preview, s32 angle);
 extern void Preview_SetPreviewPosition(struct PreviewPositionView *preview, CVector3 v);
+/**
+ * The 0x188 byte actor definition a model preview copies in to describe the actor it shows.
+ * @behavior Gives the preview its actor kind, flags and bounds, which the preview's embedded actor is built from.
+ */
 typedef struct PreviewActorDefinition {
     s32 kind;
     s32 gate;
@@ -24,6 +28,10 @@ typedef struct PreviewActorDefinition {
     s32 reservedWordLow;
     s32 reservedWord;
 } PreviewActorDefinition;
+/**
+ * The stripped down level actor a model preview embeds, with its position, motion, transform, animation and render state.
+ * @behavior Stands in for a level actor on the menu screens so a character model can animate and draw there without a level.
+ */
 typedef struct ModelPreviewActor {
     u8 kind;
     s8 team;
@@ -105,6 +113,10 @@ typedef struct ModelPreviewActor {
     s32 renderFlags;
     s32 reservedWord1;
 } ModelPreviewActor;
+/**
+ * A model preview with its actor kind, actor definition copy, embedded actor, position, facing, angle and pitch.
+ * @behavior Shows a spinning character or object model on a menu screen, which callers create, select a model for, move and draw.
+ */
 typedef struct ModelPreview {
     s32 actorKind;
     PreviewActorDefinition copy4;

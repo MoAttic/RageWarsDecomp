@@ -4,6 +4,10 @@
 #include "types.h"
 #include "Common/packed_callback_symbols.h"
 struct JoinNameEntry;
+/**
+ * One join screen name entry pointing at the list of name strings for a team.
+ * @behavior Lets the join screen pick the team name text for a slot, one string per language in the PAL builds.
+ */
 typedef struct JoinNameEntry { u8 **names; s32 pad; } JoinNameEntry;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 extern u8 *g_characterNamesLocalized[], *g_slotRankNamePointers_Symbiont[];

@@ -6,6 +6,7 @@
  * Stores -1.0 into both outputs.
  * @param first receives -1.0.
  * @param second receives -1.0.
+ * @behavior Marks both values as unset by writing minus one to each.
  */
 void Stream_SetFloatPairToNegativeOne(float *first, float *second) {
     float value = -1.0f;
@@ -20,6 +21,7 @@ struct Record;
  * @param streamBuffer buffer to extend.
  * @param sourceData bytes to copy.
  * @param byteCount number of bytes to copy.
+ * @behavior Adds bytes to the end of a stream buffer, creating its storage on the first write.
  */
 void StreamBufferAppend(StreamBuffer *streamBuffer, const void *sourceData, s32 byteCount) {
     if ((streamBuffer->data) == 0) {
@@ -45,6 +47,7 @@ s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
  * @param readStream buffer to read.
  * @param destination receives the bytes.
  * @param byteCount number of bytes to copy.
+ * @behavior Takes the next bytes from a stream buffer in order and moves its read position past them.
  */
 void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount)
 {
@@ -61,6 +64,7 @@ void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount
  * Allocates the stream buffer's storage when it has none.
  * @param streamBuffer buffer to prepare.
  * @param capacityBytes size of the storage in bytes.
+ * @behavior Gives a stream buffer storage of the requested size, unless it already has some.
  */
 void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
     if (streamBuffer->data == 0) {
@@ -74,6 +78,7 @@ void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
 /**
  * Frees the stream buffer's storage and clears its positions and capacity.
  * @param streamBuffer buffer to release.
+ * @behavior Empties a stream buffer and releases its storage.
  */
 void StreamBufferFree(StreamBuffer *streamBuffer) {
     void *bufferData;
@@ -89,6 +94,7 @@ void StreamBufferFree(StreamBuffer *streamBuffer) {
 
 /**
  * Waits for the pending resource loads and compacts the resource cache.
+ * @behavior Blocks until all pending resource loads finish and the resource cache is tidy.
  */
 void Stream_DrainResourceWork(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

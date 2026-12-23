@@ -11,6 +11,14 @@
 typedef struct { char pad0[0x1C]; Player *rec; struct ControllerProfile *player; } CharacterPreviewMenuContext;
 
 /* Steps the choice a field of the slot the record in menuContext points to: while the player passes Control_IsAButtonPressed_Character it plays the sound for the record's style and runs the resource g_characterPreviewMenuRomResource; otherwise Menu_StepValue moves the choice and the remapping tables g_characterPreviewLeftChoices (Control_IsLeftPressed) and g_characterPreviewRightChoices (Control_IsRightPressed or Control_IsAButtonPressed_Character) are applied before the display is refreshed; returns 1 or 0. */
+/**
+ * Handles input on the character preview row of the German build.
+ * @param widget preview widget.
+ * @param menuContext menu context that holds the player.
+ * @param owner menu owner.
+ * @return one when the player confirms, otherwise zero.
+ * @behavior Confirming plays the character sound and opens the next menu. Otherwise left and right pick another character and the preview model follows.
+ */
 s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, CharacterPreviewMenuContext *menuContext, s32 owner) {
     Player *rec = menuContext->rec;
     AiProfile *slot = rec->profile;
@@ -34,6 +42,12 @@ s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, CharacterPreviewMenu
 #endif
 #if defined(VERSION_DE) || defined(VERSION_US)
 #if defined(VERSION_DE)
+/**
+ * Chooses the enabled or disabled label of a toggle row in the German build.
+ * @param textRow row whose text is set.
+ * @return the row result.
+ * @behavior Points the row text at the enabled or disabled label of the toggle that the row value names.
+ */
 s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow) {
     s32 toggleRow;
 

@@ -5,6 +5,12 @@
 typedef struct { s32 owner; void *list; void *w8[3]; void *w14; s32 sel; s32 joinedSlotCount; } CourseSelectionState;
 
 /* Opens the 0x20-byte screen state g_courseOptionsScreen for owner owner: a four-row list, the widgets 0x385, 0x386, 0x38F, 0x390 and three 0x38C rows (shown one by one through Join_UpdateJoinRequestDisplay); returns zero. */
+/**
+ * Creates the course options screen of the German build.
+ * @param owner screen that hosts the options.
+ * @return zero.
+ * @behavior Allocates the course selection state, shows the first overlay slot and builds the option widgets.
+ */
 s32 Menu_CreateGermanCourseOptions(s32 owner) {
     u8 *widget;
     s32 i;

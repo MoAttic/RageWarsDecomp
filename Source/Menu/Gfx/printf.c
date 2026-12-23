@@ -94,6 +94,14 @@ static inline u8 *ultoa_gfxFormatargumentlist(u32 val, u8 *endp, s32 base, s32 o
     return cp;
 }
 
+/**
+ * Formats an argument list into a buffer using printf style conversions.
+ * @param out destination buffer.
+ * @param fmt0 format string.
+ * @param ap argument list.
+ * @return the number of characters written.
+ * @behavior Expands the format into the buffer and ends it with a terminator. Integer, string, character and floating point conversions are supported.
+ */
 s32 Gfx_FormatArgumentList(u8 *out, u8 *fmt0, u8 *ap) {
     u8 *fmt;
     u8 ch;
@@ -473,6 +481,16 @@ const double g_gfx_FormatFloatingPointConstantWords[28] = {
 };
 #endif
 
+/**
+ * Converts a double to text for the e, f and g conversions.
+ * @param buf destination buffer.
+ * @param input value to convert.
+ * @param ch conversion character.
+ * @param width minimum field width.
+ * @param precision digits after the point.
+ * @return the number of characters written.
+ * @behavior Writes the decimal or exponent form of the value into the buffer, rounded to the requested precision.
+ */
 s32 Gfx_FormatFloatingPoint(u8 *buf, f64 input, s32 ch, s32 width, s32 precision) {
     u8 fraction[128];
     u8 integer[128];

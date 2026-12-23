@@ -21,6 +21,7 @@
  * Sets the menu state to 2, plays a sound and gives every entry not of kind 8 the command 100.
  * @param commandListMenu command list menu.
  * @return always zero.
+ * @behavior Puts a list menu back to its idle state with a click and tells every selectable entry to run command 100.
  */
 s32 SmpList_ResetEntryCommands(struct CommandListMenu *commandListMenu) {
     struct LinkedCommandEntry *p;
@@ -47,6 +48,7 @@ s32 SmpList_ResetEntryCommands(struct CommandListMenu *commandListMenu) {
  * @param active event value, only 1 acts.
  * @param fifth repeat amount compared with the control repeat limit.
  * @return always zero.
+ * @behavior Scrolls the list slider up one step on a press and restarts the hold repeat for a small repeat count.
  */
 s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth) {
     if (XMath_AbsoluteInteger(fifth) < Smos_GetControlRepeatLimit()) {
@@ -68,6 +70,7 @@ s32 SmpList_HandleIncrementInput(struct SliderStepRecord *menu, void *second, vo
  * @param active event value, only 1 acts.
  * @param fifth repeat amount compared with the control repeat limit.
  * @return always zero.
+ * @behavior Scrolls the list slider down one step on a press and restarts the hold repeat for a small repeat count.
  */
 s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, void *third, s32 active, s32 fifth) {
     if (XMath_AbsoluteInteger(fifth) < Smos_GetControlRepeatLimit()) {
@@ -91,6 +94,7 @@ s32 SmpList_HandleDecrementInput(struct SliderStepRecord *menu, void *second, vo
  * @param event event word whose high 16 bits give the event kind.
  * @param value event value.
  * @return always zero.
+ * @behavior Stops the held scrolling of the list when the control is released or cancelled.
  */
 s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u32 event, s32 value) {
     if ((event >> 16) == 3 && value < 8 && value >= 6) {
@@ -103,6 +107,7 @@ s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventKind, u3
  * Steps the slider down or up each frame while its active state is 0 or 1.
  * @param menu slider step record.
  * @return always zero.
+ * @behavior Keeps the list scrolling each frame in the held direction until the control is released.
  */
 s32 SmpList_UpdateSliderMotion(struct SliderStepRecord *menu)
 {
@@ -125,6 +130,7 @@ s32 SmpList_UpdateSliderMotion(struct SliderStepRecord *menu)
  * Frees a list controller allocation.
  * @param allocation memory to free.
  * @return always zero.
+ * @behavior Returns the list controller's memory to the allocator and reports zero.
  */
 s32 SmpList_DestroyController(void *allocation) {
     Cache_FreeMemory(allocation);
@@ -133,6 +139,7 @@ s32 SmpList_DestroyController(void *allocation) {
 
 /**
  * Registers the event and draw handlers of the list class, 2916, with the screen manager.
+ * @behavior Makes the screen manager route kind 2916 widgets to the list handlers.
  */
 void SmpList_RegisterListClass(void) {
     SmSmngr_RegisterElementHandlers(2916, g_SmpButton_DispatchListEventAddress, g_SmpButton_DrawListWidgetAddress, 3);

@@ -11,6 +11,7 @@
  * @note The block holds sixteen 16.16 fixed point values with the 16 integer halves first and the 16 fraction halves
  * after them. The command words are stored as 0xDA380003 and the block address in big endian order, the order
  * the VR4300 and the RSP both read.
+ * @behavior Queues the matrix for the RSP, so the following draws use it. The block comes from the frame heap and lives for the frame.
  */
 void Image_EmitMatrix(void *source) {
     void *allocation = ESmem_AllocateFrameHeapHigh(64);
@@ -33,6 +34,7 @@ void Image_EmitMatrix(void *source) {
  * @note The row length in 8 byte groups is width / 16 for 4 bit pixels, width / 8 for 8 bit pixels and width / 4 for
  * 16 bit pixels, as reported by Frontend_GetImagePixelType. Any other depth gives zero groups and leaves the image
  * unchanged. A width that is not a multiple of the group size loses the remainder to the integer division.
+ * @behavior Reorders the pixel rows of the image so a texture block load fills texture memory correctly. The image data changes in place.
  */
 void Image_SwizzleImage(SwizzledImageView *image) {
     s32 *src;
@@ -86,6 +88,7 @@ struct OwnedImage;
  * Clears an owned image through Frontend_ClearOwnedImage.
  * @param image the address of the owned image, passed as a plain pointer by the archive loader
  * @note The pointer is cast to an int because the archive loader forwards a raw address.
+ * @behavior Returns an owned image to its cleared state.
  */
 void Image_ResetImage(void *image) {
     Frontend_ClearOwnedImage((int)image);
@@ -94,6 +97,7 @@ void Image_ResetImage(void *image) {
 /**
  * Releases the pixel and palette buffers of an owned image through Frontend_ReleaseOwnedImageBuffers.
  * @param image the owned image whose buffers are released
+ * @behavior Frees the pixel and palette memory that the image owns.
  */
 void Image_ReleaseImage(struct OwnedImage *image) {
     Frontend_ReleaseOwnedImageBuffers(image);

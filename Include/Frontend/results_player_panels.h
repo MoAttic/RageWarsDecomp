@@ -15,6 +15,10 @@
 
 struct FourPlayerResultsScreen;
 struct ResultsPlayerPanel;
+/**
+ * One player's panel on the equipment and results screen, with its preview transform, state, selection, values and item widget.
+ * @behavior Holds what one player sees and has chosen on the equipment screen, which the screen updates and draws once per player.
+ */
 struct ResultsPlayerPanel {
     char previewTransform[0x4A8]; /* passed to Preview_SetPreviewTransformUpdate */
     s32 state;
@@ -26,6 +30,10 @@ struct ResultsPlayerPanel {
 
 struct FourPlayerResultsScreen;
 struct ResultsPlayerPanel;
+/**
+ * The four player equipment and results screen, with four player panels, the shared arrows and state, and four badge models.
+ * @behavior Runs the equipment and results screen for up to four players at once, which the frontend creates and steps through its states.
+ */
 struct FourPlayerResultsScreen {
     void *window;
     void *menu;

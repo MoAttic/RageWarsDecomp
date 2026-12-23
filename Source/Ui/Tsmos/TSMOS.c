@@ -10,6 +10,7 @@ s32 GetMenuScreenOwner(void);
 
 /**
  * Requests the frontend to shut down at the next update.
+ * @behavior Asks the frontend to close down on its next update instead of stopping it immediately.
  */
 void Tsmos_RequestFrontendShutdown(void) {
     g_frontendShutdownState.x = 1;
@@ -17,6 +18,7 @@ void Tsmos_RequestFrontendShutdown(void) {
 
 /**
  * Scales the widget tree of the current screen when the frontend video mode is 1.
+ * @behavior Resizes the widgets of the current screen to the active frontend video mode.
  */
 void Tsmos_ScaleCurrentScreen(void) {
     if (g_frontendCurrentVideoModeIndex == 1) {

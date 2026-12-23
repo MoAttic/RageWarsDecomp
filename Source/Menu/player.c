@@ -25,7 +25,12 @@
 #endif
 
 #define ST ((void **)g_playerSettingsScreen)
-/* Builds the five player-settings controls and opens their parent screen. */
+/**
+ * Builds the player settings screen.
+ * @param root root screen.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+ */
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     g_playerSettingsScreen = (struct StateMenuSelectPlayerSettingsEntry *)Cache_AllocateMemory(100);
     ST[0] = SmpFade_CreateFadeWidget(PLAYER_SETTINGS_ID(91), PLAYER_SETTINGS_ID(92));
@@ -61,7 +66,12 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 #endif
 
 #define ST ((void **)g_playerSettingsScreen)
-/* Builds the five player-settings controls (labels picked by the current language) and opens their parent screen. */
+/**
+ * Builds the player settings screen with labels in the selected language.
+ * @param root root screen.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the fade, button, list and slider widgets for the player settings.
+ */
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     u8 *settings = (u8 *)&g_gameSettings;
     g_playerSettingsScreen = (struct StateMenuSelectPlayerSettingsEntry *)Cache_AllocateMemory(100);
@@ -93,6 +103,11 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 #endif
 
 /* Stores entryIndex into its own g_playerSettingsSlotByteBase entry and pushes the five settings of slot entryIndex of the g_profileSlotSettingsPrimaryListSelection table into the objects g_playerSettingsScreen holds through SmpButton_SelectListEntry_PlayerInitplayersettingsscreen and SmpSlider_SetSliderItem. */
+/**
+ * Shows the stored settings of one player on the settings screen.
+ * @param entryIndex player slot.
+ * @behavior Sets the lists and sliders to the saved values of the slot.
+ */
 void Player_SelectPlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
 
@@ -105,6 +120,11 @@ void Player_SelectPlayerSettingsEntry(s32 entryIndex) {
 }
 
 /* Reads five settings from the objects g_playerSettingsScreen holds through SmpButton_GetListSelection and SmpSlider_GetSliderItem into slot entryIndex of the g_profileSlotSettingsPrimaryListSelection table and copies them into the matching bytes of the entryIndex entry of g_playerSettings_Achieve. */
+/**
+ * Saves the settings screen values of one player.
+ * @param entryIndex player slot.
+ * @behavior Reads the lists and sliders and stores their values for the slot.
+ */
 void Player_StorePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
 
@@ -133,6 +153,12 @@ void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex);
 
 /* Builds the 0x50-byte confirm popup: its three button rows (ids 0x1C9, 0x1D1, 0x1CB) get the labels of the current language,
    the two fade windows ID(0x1CF)/ID(0x1CD) are created, and item ID(0x1C7) is kept as the cursor. Returns 0. */
+/**
+ * Builds the alternate player settings screen.
+ * @param window window that hosts the screen.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the button, list and slider widgets for the alternate layout.
+ */
 s32 Player_OpenAlternatePlayerSettingsScreen(void *window) {
     u8 *settings;
     void *firstList;
@@ -167,6 +193,11 @@ s32 Player_OpenAlternatePlayerSettingsScreen(void *window) {
 /* Calls MarkMenuEventHandled; when Menu_GetFocusedElementId reports 0x60, passes a field of the object
    g_playerSettingsScreen points to to Player_StorePlayerSettingsEntry, then sets its word at 0x20 to -1 and calls SmpSlider_SetTransitionMode
    on its first word with 2. Returns zero. */
+/**
+ * Shows the stored settings of one player on the alternate screen.
+ * @param entryIndex player slot.
+ * @behavior Sets the lists and sliders to the saved values of the slot.
+ */
 void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
 
@@ -178,6 +209,11 @@ void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex) {
     SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->listC, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
 }
 
+/**
+ * Saves the alternate screen values of one player.
+ * @param entryIndex player slot.
+ * @behavior Reads the lists and sliders and stores their values for the slot.
+ */
 void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
 
@@ -196,6 +232,11 @@ void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex) {
     config[130] = g_profileSlotSettingsExtraListSelection[entryIndex * 400];
 }
 
+/**
+ * Frees the player settings screen.
+ * @return zero.
+ * @behavior Releases the screen state so no state remains.
+ */
 s32 Player_FreePlayerSettingsScreen(void) {
     Cache_FreeMemory(g_playerSettingsScreen);
     g_playerSettingsScreen = 0;
@@ -204,10 +245,20 @@ s32 Player_FreePlayerSettingsScreen(void) {
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder settings entry hook.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_EmptySettingsEntryHook(void) {
     return 0;
 }
 
+/**
+ * Updates the exit transition of the player settings screen.
+ * @return zero.
+ * @behavior Waits for the transition to end and then switches to the chosen next screen.
+ */
 s32 Player_UpdatePlayerSettingsExit(void) {
     switch (SmpSlider_GetTransitionMode(((struct MenuStepState *)g_playerSettingsScreen)->menu)) {
     case 3:
@@ -226,10 +277,20 @@ s32 Player_UpdatePlayerSettingsExit(void) {
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder settings confirm hook.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Player_EmptySettingsConfirmHook(void) {
     return 0;
 }
 
+/**
+ * Handles the confirm button of the player settings screen.
+ * @return zero.
+ * @behavior Marks the event handled, saves the entry when the confirm row is focused and starts the fade out.
+ */
 s32 Player_ConfirmPlayerSettingsEntry(void) {
     struct MenuStepState *state;
     MarkMenuEventHandled();

@@ -33,6 +33,7 @@ static inline void putVertex_gfxDrawclippedgradientquad(s32 index, s32 x, s32 y,
  * @param col1 Top right colour.
  * @param col2 Bottom left colour.
  * @param col3 Bottom right colour.
+ * @behavior Fills the part of the quad inside the current clip bounds with a four corner gradient, and draws nothing when the quad is fully clipped.
  */
 void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 w, f32 h, u32 col0, u32 col1, u32 col2, u32 col3) {
     s32 left;
@@ -124,6 +125,11 @@ void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 w, f32 h, u32 col0, u32 c
 /* Switches the graphics combiner and emits a pipeline sync once per frame. */
 static inline void Gradient_PipeSync_gfxDrawclippedgradientquad(void){g_combinePipelineSyncPending=1;gDPPipeSync(g_displayListCursor++);}
 
+/**
+ * Selects the color combiner program for one of five modes.
+ * @param mode combiner mode from 1 to 5.
+ * @behavior Does nothing when the mode is already active. Otherwise it emits a pipe sync once per frame and loads the texture, shade or plain combiner program for that mode.
+ */
 void Combine_SetCombineMode(s32 mode){
  if(mode!=g_combineCachedCombineMode){
  g_combineCachedCombineMode=mode;
@@ -143,6 +149,11 @@ void Combine_SetCombineMode(s32 mode){
    through XMath_SetIdentityMatrix and Image_EmitMatrix, transforms the point (0, 0, g_gradientQuadProjectionDepth) by the view
    g_uiPointTransform, loads four white vertices at that point and marks each vertex's screen position for
    modification. */
+/**
+ * Selects the vertex mode used by the primitive drawing calls.
+ * @param mode vertex mode.
+ * @behavior Does nothing when the mode is already active. Mode 9 loads an identity model matrix and four white vertices at the projected origin so later draws land there.
+ */
 void Combine_SetPrimitiveVertexMode(s32 mode) {
     CVector3 point;
     CVector3 projected;
@@ -191,6 +202,11 @@ void Combine_SetPrimitiveVertexMode(s32 mode) {
    from the mode's base bits (0x53 or 0x33, with bit 2 when the first switch is set), then 0x300 or
    0x500, 0x3000 or 0x5000 and 0x30000 or 0x50000 chosen by the three further switches, through
    Combine_ConfigurePrimitiveRenderFlags. */
+/**
+ * Selects the render mode for the primitive drawing calls.
+ * @param mode render mode, 11 for the shaded path and 12 for the flat path.
+ * @behavior Falls back to mode 11 when the combine switch is off, ignores a mode that is already active, and rebuilds the render flags from the texturing, translucency and depth switches.
+ */
 void Combine_SetRenderMode(s32 mode) {
     s32 bits;
 
@@ -225,6 +241,11 @@ static inline void Combine_PipeSync_gfxDrawclippedgradientquad(void) {
     }
 }
 
+/**
+ * Applies a set of render flag groups to the display list.
+ * @param flags bit mask of two bit flag pairs, a pair counts only when both bits are set.
+ * @behavior Records which flag groups are fully set, then emits one pipe sync and the other mode, geometry mode and render mode commands that match them.
+ */
 void Combine_ConfigurePrimitiveRenderFlags(s32 flags) {
     s32 plain;
     PrimitiveRenderSwitches groups;
@@ -325,6 +346,13 @@ static __inline__ void rectangleSync_gfxDrawclippedgradientquad(void) {
 
 static inline f32 scaleClip_gfxDrawclippedgradientquad(f32 delta, f32 ratio) { return ratio * delta; }
 
+/**
+ * Loads a color palette into texture memory for an indexed image.
+ * @param bits index width of the image, 4, 8 or 16.
+ * @param palette palette data.
+ * @return zero.
+ * @behavior Emits the palette load for 4 bit and 8 bit images and switches palette lookup off for 16 bit images.
+ */
 s32 Combine_LoadPalette(s32 bits, void *palette) {
     s32 result;
 
@@ -364,6 +392,7 @@ s32 Combine_LoadPalette(s32 bits, void *palette) {
  * @note The G_LOADBLOCK command of the 4, 8 and 16 bit paths is written word by word with _SHIFTL(G_LOADBLOCK,24,8)
  * in the high word and a block word helper for the low word, instead of the gDPLoadBlock macro.
  * @note The 8 bit path reorders its commands: the tile and size setup come before gDPSetTextureImage.
+ * @behavior Makes the image the texture for later rectangle draws, loading its palette and pixels only when they fit in texture memory.
  */
 void Combine_BindImageTexture(struct Texture *image) {
  s32 paletteSame,flags,size;
@@ -415,6 +444,20 @@ void Combine_BindImageTexture(struct Texture *image) {
  }
 }
 
+/**
+ * Draws the bound image into a screen rectangle, cut to the current clip bounds.
+ * @param x left edge.
+ * @param y top edge.
+ * @param unusedDepth depth, not used.
+ * @param width rectangle width.
+ * @param height rectangle height.
+ * @param startU left texture coordinate.
+ * @param startV top texture coordinate.
+ * @param endU right texture coordinate.
+ * @param endV bottom texture coordinate.
+ * @param color tint color.
+ * @behavior Adjusts the texture coordinates to match the clipped rectangle, and splits the draw into strips when the image needs chunked loading or is mirrored.
+ */
 void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width, f32 height, f32 startU, f32 startV, f32 endU, f32 endV, u32 color) {
     s32 clipLeft;
     s32 clipTop;
@@ -592,6 +635,7 @@ void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width,
  * g_combineImageRequiresChunks is zero the dxt value is computed from the stride in 64 bit words, and when it is set
  * the dxt value is zero, so no odd row swap happens for the strips.
  * @note The function returns without drawing when the image has no width or height or when x0 equals x1 or y0 equals y1.
+ * @behavior Draws the bound image across the rectangle in strips that each fit texture memory, and draws nothing for an empty image or an empty rectangle.
  */
 void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 startU, f32 startV, f32 endU, f32 endV) {
     s32 scale;

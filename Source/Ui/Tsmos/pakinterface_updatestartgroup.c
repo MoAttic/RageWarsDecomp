@@ -4,6 +4,7 @@
 /**
  * Pulses the alpha of the two start-button widgets of one user with the screen clock.
  * @param anUser user index from 0 to 3.
+ * @behavior Makes the start prompt of one user pulse with the screen clock so it draws the eye.
  */
 void PAKInterface_UpdateStartGroup(s32 anUser) {
     PAKUserWidget *pObject;

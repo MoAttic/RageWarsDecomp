@@ -41,6 +41,12 @@ static inline void Note_EncodeUppercaseFilename_noteCreateandwritenote(u8 *dst, 
     }
 }
 
+/**
+ * Reloads the note table of a controller pak channel.
+ * @param ch controller port.
+ * @return zero on success, otherwise a pak error code.
+ * @behavior Reads the file state of all 16 note slots, retrying once on error, and stores the free space of the pak.
+ */
 s32 Note_RefreshNotes(s32 ch) {
     s32 i;
     s32 result;
@@ -68,6 +74,12 @@ s32 Note_RefreshNotes(s32 ch) {
     return result;
 }
 
+/**
+ * Mounts the pak of a channel and records its status.
+ * @param ch controller port.
+ * @return zero when the pak is usable, otherwise a pak error code.
+ * @behavior Reports no pak when the controller has none, and retries the mount a few times before it gives up.
+ */
 s32 Note_UpdateStatus(s32 ch) {
     s32 tries;
     s32 result;
@@ -112,6 +124,10 @@ status_result:
     return g_controllerPakChannelStatuses[ch]==0 || g_controllerPakChannelStatuses[ch]==-4;
 }
 
+/**
+ * Probes all four controller ports for a pak.
+ * @behavior Reads the controllers once, marks each port present or not, and refreshes the status of every port that has a pak.
+ */
 void Note_ProbeAllChannels(void) {
     s32 channel;
     s32 present;
@@ -136,6 +152,19 @@ void Note_ProbeAllChannels(void) {
 }
 
 
+/**
+ * Creates a note on a pak and writes data into it.
+ * @param ch controller port.
+ * @param size note size in bytes.
+ * @param data data to write.
+ * @param game_name encoded game name of the note.
+ * @param file_no receives the file number.
+ * @param ext_name encoded extension name.
+ * @param company company code.
+ * @param code game code.
+ * @return zero on success, -2 when the pak is not ready, otherwise a pak error code.
+ * @behavior Creates the file with the given names and codes and writes the data. A failed write leaves no new note behind.
+ */
 s32 Note_CreateAndWriteNote(s32 ch, s32 size, void *data, u8 *game_name, s32 *file_no, u8 *ext_name,
                   u8 *company, u8 *code) {
     s32 result;
@@ -344,6 +373,19 @@ static inline s32 Note_ReadFileIntoBuffer_noteReadnoteinfo(s32 ch, s32 file_no, 
    unless the pak is ready, clears the exists flag for an empty slot, and otherwise returns its size
    in 256-byte blocks, its company and game codes as terminated byte strings, and its game name and
    extension decoded from pak font codes with trailing blanks trimmed. */
+/**
+ * Reads the descriptive fields of one note.
+ * @param ch controller port.
+ * @param index note slot.
+ * @param exists receives one when the slot holds a note.
+ * @param name receives the game name.
+ * @param ext receives the extension.
+ * @param size receives the size in 256 byte pages.
+ * @param company receives the company code.
+ * @param code receives the game code.
+ * @return zero, or -2 when the pak is not ready.
+ * @behavior Fills the outputs from the cached note table and reports an empty slot through the exists flag.
+ */
 s32 Note_ReadNoteInfo(s32 ch, s32 index, s32 *exists, u8 *name, u8 *ext, s32 *size, u8 *company,
                   u8 *code) {
     if (g_controllerPakChannelStates[ch] != 3) {
@@ -364,6 +406,13 @@ s32 Note_ReadNoteInfo(s32 ch, s32 index, s32 *exists, u8 *name, u8 *ext, s32 *si
     return 0;
 }
 
+/**
+ * Deletes one note from a pak.
+ * @param ch controller port.
+ * @param index note slot.
+ * @return zero on success, -2 when the pak is not ready, otherwise a pak error code.
+ * @behavior Removes the file of the slot and refreshes the cached note table.
+ */
 s32 Note_DeleteNote(s32 ch, s32 index) {
 
     s32 result;
@@ -389,6 +438,17 @@ s32 Note_DeleteNote(s32 ch, s32 index) {
     return result;
 }
 
+/**
+ * Saves data as a note on a pak.
+ * @param ch controller port.
+ * @param size data size in bytes.
+ * @param data data to save.
+ * @param name encoded note name.
+ * @param ext encoded extension.
+ * @param code game code.
+ * @return zero on success, -2 when the pak is not ready, otherwise a pak error code.
+ * @behavior Rounds the size up to whole 256 byte pages, then creates the note and writes the data, retrying on a transient error.
+ */
 s32 Note_SaveNote(s32 ch, s32 size, void *data, u8 *name, u8 *ext, u8 *code) {
     s32 result;
     s32 file_no;
@@ -435,6 +495,14 @@ static inline s32 Pak_PeekNoteGameName_noteReadnoteinfo(s32 channel, s32 note, u
 
 /* Searches the 16 notes of the Controller Pak on channel for one whose decoded game name equals name:
    stores its index in *noteIndex (when given) and returns 1, or returns 0 when none matches. */
+/**
+ * Looks for a note with a given name.
+ * @param name decoded name to match.
+ * @param channel controller port.
+ * @param noteIndex receives the slot of the match, may be null.
+ * @return zero when found, otherwise nonzero.
+ * @behavior Compares the decoded name of each of the 16 slots with the given name and stops at the first match.
+ */
 s32 Note_FindNoteByName(void *name, s32 channel, s32 *noteIndex) {
     u8 decodedName[16];
     u8 *encodedName;
@@ -454,6 +522,10 @@ s32 Note_FindNoteByName(void *name, s32 channel, s32 *noteIndex) {
 }
 
 /* Releases the save buffer and clears its global state. */
+/**
+ * Allocates the scratch buffer that holds the note tables of all channels.
+ * @behavior Leaves a cleared 2064 byte buffer in place and marks the probe as active.
+ */
 void Note_AllocateScratchBuffer(void) {
     struct CacheResourceNode *block;
     s32 buffer;
@@ -466,6 +538,10 @@ void Note_AllocateScratchBuffer(void) {
     g_controllerPakProbeActive = 1;
 }
 
+/**
+ * Frees the note table scratch buffer.
+ * @behavior Releases the buffer when it exists and marks the probe as inactive. Calling it with no buffer is safe.
+ */
 void Note_FreeScratchBuffer(void) {
     Cache_DrainAndCompactResources(0);
     if (g_controllerPakProbeResource) {
@@ -477,6 +553,11 @@ void Note_FreeScratchBuffer(void) {
 }
 
 /* Probes the Controller Pak slot for kind and records its state: 2 when the probe succeeds, otherwise 3 or 1 depending on Note_UpdateStatus. */
+/**
+ * Probes one controller port for a pak and records the result.
+ * @param kind controller port.
+ * @behavior Marks the port absent when no controller pak is there. Otherwise it mounts the pak and records the port as ready, or as not usable when the mount fails.
+ */
 void Note_ProbeStatus(s32 kind)
 {
     PakRecord *cur;
@@ -506,6 +587,12 @@ void Note_ProbeStatus(s32 kind)
 }
 
 /* Returns entry i of g_controllerPakChannelStatuses when entry i of the state table g_controllerPakChannelStates is 3, otherwise -2. */
+/**
+ * Returns the last pak status of a channel.
+ * @param index controller port.
+ * @return the pak status, or -2 when the channel is not ready.
+ * @behavior Reads the stored status only and never touches the pak.
+ */
 s32 Note_GetStatus(s32 index) {
     if (g_controllerPakChannelStates[index] != 3) {
         return -2;
@@ -513,7 +600,12 @@ s32 Note_GetStatus(s32 index) {
     return g_controllerPakChannelStatuses[index];
 }
 
-/* Returns whether entry i of the word table g_controllerPakChannelStates equals 2. */
+/**
+ * Tells whether a channel has been probed and is ready.
+ * @param index controller port.
+ * @return one when the channel is ready, otherwise zero.
+ * @behavior Reads the stored channel state only.
+ */
 s32 Note_IsChannelReady(s32 index) {
     return g_controllerPakChannelStates[index] == 2;
 }
@@ -525,6 +617,15 @@ s32 Note_IsChannelReady(s32 index) {
 /* Reports through the third argument the size in 256-byte units, per Note_BytesToPakPages, of entry j of
    record i in the table g_controllerPakNoteLists points to, returning zero, or returns -2 when record i's state in
    g_controllerPakChannelStates is not 3. */
+/**
+ * Reads the data of a note into a buffer.
+ * @param slot controller port.
+ * @param noteIndex note slot.
+ * @param destination destination buffer.
+ * @param length number of bytes to read.
+ * @return zero on success, -2 when the pak is not ready, otherwise a pak error code.
+ * @behavior Reads whole 256 byte pages through a temporary buffer and copies the requested length into the destination.
+ */
 s32 Note_ReadNoteData(s32 slot, s32 noteIndex, s32 destination, s32 length)
 {
   s32 size;
@@ -572,6 +673,13 @@ s32 Note_ReadNoteData(s32 slot, s32 noteIndex, s32 destination, s32 length)
 }
 
 /* Counts empty Controller Pak note slots on channel ch when the pak is ready and returns its error status, or -2 when not ready. */
+/**
+ * Counts the unused note slots of a pak.
+ * @param ch controller port.
+ * @param count receives the number of free slots.
+ * @return the pak status, or -2 when the channel is not ready.
+ * @behavior Counts only when the pak status is clean and leaves the count at zero otherwise.
+ */
 s32 Note_CountFreeNotes(s32 ch, s32 *count) {
     s32 i;
 
@@ -589,6 +697,13 @@ s32 Note_CountFreeNotes(s32 ch, s32 *count) {
     return g_controllerPakChannelStatuses[ch];
 }
 
+/**
+ * Reports the free space of a pak in 256 byte pages.
+ * @param slot controller port.
+ * @param score receives the free pages.
+ * @return the pak status, or -2 when the channel is not ready.
+ * @behavior Gives zero free pages when the pak status is not clean.
+ */
 int Note_GetFreePages(int slot, int *score) {
     if (g_controllerPakChannelStates[slot] != 3) {
         return -2;
@@ -601,6 +716,12 @@ int Note_GetFreePages(int slot, int *score) {
     return g_controllerPakChannelStatuses[slot];
 }
 
+/**
+ * Repairs the pak id block when the pak reports it as damaged.
+ * @param channel controller port.
+ * @return the resulting pak status, or -2 when the channel is not ready.
+ * @behavior Does nothing for a healthy pak and runs the id repair when the status is the id error.
+ */
 s32 Note_RepairIdIfNeeded(s32 channel) {
     s32 channelOffset;
     s32 result;
@@ -623,6 +744,12 @@ s32 Note_RepairIdIfNeeded(s32 channel) {
     return result;
 }
 
+/**
+ * Repairs the id block of a pak.
+ * @param channel controller port.
+ * @return zero on success, -1 on failure, or -2 when the channel is not ready.
+ * @behavior Runs the pak id repair unconditionally.
+ */
 s32 Note_RepairId(s32 channel) {
     s32 result;
     if (g_controllerPakChannelStates[channel] != 3) {
@@ -640,6 +767,14 @@ s32 Note_RepairId(s32 channel) {
     return result;
 }
 
+/**
+ * Returns the game name stored in a note slot.
+ * @param index controller port.
+ * @param entry note slot.
+ * @param out receives a pointer to the name.
+ * @return zero, or -2 when the channel is not ready.
+ * @behavior Hands out a pointer into the cached note table, so the name stays valid until the table is reloaded.
+ */
 s32 Note_GetNoteGameName(s32 index, s32 entry, char **out) {
     if (g_controllerPakChannelStates[index] != 3) {
         return -2;
@@ -648,6 +783,14 @@ s32 Note_GetNoteGameName(s32 index, s32 entry, char **out) {
     return 0;
 }
 
+/**
+ * Returns the extension stored in a note slot.
+ * @param index controller port.
+ * @param entry note slot.
+ * @param out receives a pointer to the extension.
+ * @return zero, or -2 when the channel is not ready.
+ * @behavior Hands out a pointer into the cached note table, so the extension stays valid until the table is reloaded.
+ */
 s32 Note_GetNoteExtension(s32 index, s32 entry, char **out) {
     if (g_controllerPakChannelStates[index] != 3) {
         return -2;
@@ -656,6 +799,14 @@ s32 Note_GetNoteExtension(s32 index, s32 entry, char **out) {
     return 0;
 }
 
+/**
+ * Returns the size of a note in 256 byte pages.
+ * @param index controller port.
+ * @param entry note slot.
+ * @param out receives the page count.
+ * @return zero, or -2 when the channel is not ready.
+ * @behavior Rounds the stored file size up to whole pages.
+ */
 s32 Note_GetNotePageCount(s32 index, s32 entry, s32 *out) {
     if (g_controllerPakChannelStates[index] != 3) {
         return -2;
@@ -668,6 +819,13 @@ s32 Note_GetNotePageCount(s32 index, s32 entry, s32 *out) {
    -2 unless the pak is ready, queries each of the 16 notes through Note_ReadNoteInfo (failing with -1
    on error) and marks the letter of every existing note, then writes the first free letter from
    'A' as the extension, returning 0, or -1 when all 16 letters are taken. */
+/**
+ * Picks an unused extension letter for a new note.
+ * @param ch controller port.
+ * @param ext receives the chosen extension.
+ * @return zero on success, -1 when all 16 letters are taken or a read fails, or -2 when the pak is not ready.
+ * @behavior Marks the letters of the existing notes of this game and writes the first free letter, starting at A.
+ */
 s32 Note_FindFreeNoteExtension(s32 ch, u8 *ext) {
     char companyCode[8];
     char gameCode[8];
@@ -704,6 +862,12 @@ s32 Note_FindFreeNoteExtension(s32 ch, u8 *ext) {
 
 /* Returns whether entry i of g_controllerPakChannelStatuses is -4 when entry i of the state table g_controllerPakChannelStates is 3,
    otherwise zero. */
+/**
+ * Tells whether a pak needs its id block repaired.
+ * @param index controller port.
+ * @return one when the pak reports the id error, otherwise zero.
+ * @behavior Reads the stored status only and answers zero for a channel that is not ready.
+ */
 s32 Note_NeedsIdRepair(s32 index) {
     if (g_controllerPakChannelStates[index] != 3) {
         return 0;
@@ -713,6 +877,12 @@ s32 Note_NeedsIdRepair(s32 index) {
 
 /* Marks the given controller port's pak record in g_controllerPakChannelRecords present when the port's g_controllerReadStatusBytes status byte is clear and osMotorInit initialises the record's pak block through g_controllerSiMessageQueue without error, clearing the mark otherwise, and returns the mark.
    */
+/**
+ * Checks whether an accessory is plugged into a controller port.
+ * @param channel controller port.
+ * @return one when the accessory answers, otherwise zero.
+ * @behavior Records the result on the port's pak record and answers zero when no controller is connected.
+ */
 s32 Note_ProbeAccessoryPresence(s32 channel) {
     PakRecord *record = &g_controllerPakChannelRecords[channel];
     s32 result;
@@ -728,6 +898,13 @@ s32 Note_ProbeAccessoryPresence(s32 channel) {
 }
 
 /* Converts a controller-pak filename through its character table, blanking leading nulls, then trims trailing spaces. */
+/**
+ * Decodes pak note characters into text.
+ * @param encodedText pak encoded characters.
+ * @param noteText receives the decoded text.
+ * @param characterCount number of characters.
+ * @behavior Clears the output first, skips leading padding, and maps each code to its letter or symbol.
+ */
 void Note_DecodeNoteText(const char *encodedText, u8 *noteText, s32 characterCount) {
     s32 i;
     s32 started;
@@ -760,6 +937,13 @@ void Note_DecodeNoteText(const char *encodedText, u8 *noteText, s32 characterCou
 }
 
 /* Maps input bytes through a lookup table and stores results. */
+/**
+ * Encodes text into pak note characters.
+ * @param text text to encode.
+ * @param encodedText receives the pak encoded characters.
+ * @param characterCount number of characters.
+ * @behavior Maps each character to its pak code and leaves a character with no code as the padding code.
+ */
 void Note_EncodeNoteText(u8 *text, s8 *encodedText, s32 characterCount) {
     s32 i;
     s8 *encodedCursor;
@@ -791,6 +975,13 @@ void Note_EncodeNoteText(u8 *text, s8 *encodedText, s32 characterCount) {
 }
 
 /* Returns one when a tilde appears among the first n + 1 bytes of a string, otherwise zero. */
+/**
+ * Checks note text for the character that a note name cannot hold.
+ * @param text text to scan.
+ * @param count number of characters to scan, plus one.
+ * @return one when a tilde is found, otherwise zero.
+ * @behavior Stops at the first tilde.
+ */
 s32 Note_ContainsInvalidNameByte(u8 *text, s32 count) {
     do {
         if (*text++ == '~') {
@@ -800,13 +991,25 @@ s32 Note_ContainsInvalidNameByte(u8 *text, s32 count) {
     return 0;
 }
 
-/* Rounds a byte count up to whole 256-byte units; PAKInterface_CheckRecordsNoteCapacity passes it the 0x648-byte size
-   that PAKInterface_GetRecordsNoteSize_PakAllocaterenderbuffers returns. */
+/**
+ * Converts a byte count to pak pages.
+ * @param bytes size in bytes.
+ * @return the number of 256 byte pages.
+ * @behavior Rounds up, so any partial page counts as a whole page.
+ */
 u32 Note_BytesToPakPages(u32 bytes) {
     return (bytes + 0xFF) >> 8;
 }
 
 /* Computes the CRC-32 with polynomial 0xEDB88320 of byteCount bytes at data, continuing from the running value initialCrc, from a 256-entry table built on the stack. */
+/**
+ * Computes a CRC-32 checksum.
+ * @param data bytes to check.
+ * @param byteCount number of bytes.
+ * @param initialCrc running value to continue from.
+ * @return the updated checksum.
+ * @behavior Uses the standard reflected polynomial, so chaining calls over consecutive blocks gives the checksum of the whole.
+ */
 u32 Note_Crc32(const void *data, u32 byteCount, u32 initialCrc) {
     u32 table[256];
     u32 i;
@@ -837,6 +1040,11 @@ u32 Note_Crc32(const void *data, u32 byteCount, u32 initialCrc) {
 }
 
 /* Returns the word held in g_controllerPakProbeActive. */
+/**
+ * Tells whether the note table scratch buffer is in use.
+ * @return nonzero while the probe is active.
+ * @behavior Reads the probe flag only.
+ */
 s32 Note_HasScratchBuffer(void) {
     return g_controllerPakProbeActive;
 }
@@ -847,6 +1055,12 @@ typedef struct CacheResourceNode Handle;
    the expansion pak gives 6 MB or more; otherwise the count in g_renderFrameBufferCount plus one 0x1ECC0-byte buffer,
    the extra one holding the z-buffer, below 4 MB), clears them, allocates the display lists, the RSP fifo
    and the audio heap, publishes their addresses in the render globals and marks the record ready. */
+/**
+ * Allocates the frame buffers and display resources of the renderer.
+ * @param record render buffer record to fill.
+ * @return one when the record is ready.
+ * @behavior Frees what the record holds, then claims the frame, depth and audio buffers from the top of memory according to the installed RAM, and marks the record ready.
+ */
 int Note_AllocateRenderBuffers(struct RenderBufferResources *record) {
     u32 megabyte = 0x100000;
     u32 bufferBytes;
@@ -934,6 +1148,11 @@ int Note_AllocateRenderBuffers(struct RenderBufferResources *record) {
 
 /* Clears the render buffer record: the ready flag, the display lists, the FIFO, the Z buffer, the
    audio heap and the three frame buffers (last to first). */
+/**
+ * Clears a render buffer record without freeing anything.
+ * @param record render buffer record.
+ * @behavior Marks the record not ready and zeroes every handle it holds.
+ */
 void Note_ClearRenderRecord(struct RenderBufferResources *record) {
     s32 i;
     record->ready = 0;
@@ -946,6 +1165,11 @@ void Note_ClearRenderRecord(struct RenderBufferResources *record) {
     }
 }
 /* Releases every resource handle the render buffer record holds and clears the record. */
+/**
+ * Releases the resources held by a render buffer record.
+ * @param record render buffer record.
+ * @behavior Frees every handle the record holds and clears the record.
+ */
 void Note_ReleaseRenderBuffers(struct RenderBufferResources *record) {
     s32 j;
     s32 k;

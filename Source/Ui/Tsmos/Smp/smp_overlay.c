@@ -32,6 +32,7 @@
 
 /**
  * Registers the event and draw handlers of the overlay class, 2005, with the screen manager.
+ * @behavior Makes the screen manager route kind 2005 widgets to the overlay handlers.
  */
 void SmpOverlay_RegisterOverlayClass(void) {
     SmSmngr_RegisterElementHandlers(2005, g_SmpOverlay_DispatchSlotEventAddress, g_SmpOverlay_DrawOverlayWidgetAddress, 3);
@@ -42,6 +43,7 @@ void SmpOverlay_RegisterOverlayClass(void) {
  * @param owner overlay owner whose root receives the node.
  * @param value value stored in the node.
  * @return the new overlay node.
+ * @behavior Adds an overlay node under the owner's root widget and records it on the owner so slots can be shown through it.
  */
 NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(MenuOverlayOwnerView *owner, s32 value) {
     NodeMenuCreateOverlayNode *node;
@@ -64,6 +66,7 @@ NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(MenuOverlayOwnerView *ow
  * @param owner multi user owner holding the slots.
  * @param index slot index.
  * @param id resource id of the widget to show.
+ * @behavior Puts the widget with the given id into a slot, moving focus from the previous widget to it and unlocking the slot.
  */
 void SmpOverlay_ShowSlotById(MenuMultiUserOwnerView *owner, s32 index, s32 id) {
     sm_dlmultiuser *context;
@@ -96,6 +99,7 @@ void SmpOverlay_ShowSlotById(MenuMultiUserOwnerView *owner, s32 index, s32 id) {
  * @param object slot value array.
  * @param index slot index.
  * @param value value to store.
+ * @behavior Records a value for one slot of the overlay.
  */
 void SmpOverlay_SetSlotValue(struct MenuSlotValueArrayView *object, s32 index, s32 value) {
     object->values[index] = value;
@@ -108,6 +112,7 @@ void SmpOverlay_SetSlotValue(struct MenuSlotValueArrayView *object, s32 index, s
  * Counts the slots whose value is not zero.
  * @param object counted slot value array.
  * @return the number of used slots.
+ * @behavior Counts how many slots currently hold a nonzero value.
  */
 s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object) {
     s32 used = 0;
@@ -129,6 +134,7 @@ s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object) {
  * @param object slot array.
  * @param index slot index.
  * @return the slot's node.
+ * @behavior Reports what a slot currently holds.
  */
 struct WidgetNode *SmpOverlay_GetSlotValue(struct SmpOverlaySlotsView *object, s32 index) {
     return object->values[index];
@@ -141,6 +147,7 @@ struct WidgetNode *SmpOverlay_GetSlotValue(struct SmpOverlaySlotsView *object, s
  * @param object slot array.
  * @param index slot index.
  * @return the node's resource id.
+ * @behavior Reports the resource id of the widget shown in a slot.
  */
 s32 SmpOverlay_GetSlotNodeId(struct MenuObjectSlotArrayView *object, s32 index) {
     return object->entries[index]->resource;
@@ -151,6 +158,7 @@ s32 SmpOverlay_GetSlotNodeId(struct MenuObjectSlotArrayView *object, s32 index) 
  * @param context multi user context holding the slots.
  * @param index slot index.
  * @param id resource id of the widget to show.
+ * @behavior Puts the widget with the given id into a slot with focus handover, but leaves a locked slot untouched.
  */
 void SmpOverlay_ShowSlotNodeById(sm_dlmultiuser *context, s32 index, s32 id) {
     NodeMenuShowSlotById *node;
@@ -177,6 +185,7 @@ void SmpOverlay_ShowSlotNodeById(sm_dlmultiuser *context, s32 index, s32 id) {
  * @param context multi user context holding the slots.
  * @param index slot index.
  * @param node node to show.
+ * @behavior Highlights the given node in a slot in place of the previous one, but leaves a locked slot untouched.
  */
 void SmpOverlay_ShowSlotNode(sm_dlmultiuser *context, s32 index, NodeMenuShowSlotById *node) {
     s32 i;
@@ -203,6 +212,7 @@ void SmpOverlay_ShowSlotNode(sm_dlmultiuser *context, s32 index, NodeMenuShowSlo
  * Stores a value on an overlay object.
  * @param object overlay object.
  * @param value value to store.
+ * @behavior Records a value on an overlay object for later reads.
  */
 void SmpOverlay_SetObjectValue(struct Object6C *object, s32 value) {
     object->value = value;
@@ -216,6 +226,7 @@ void SmpOverlay_SetObjectValue(struct Object6C *object, s32 value) {
  * @param eventData1 second event argument passed to the handler.
  * @param eventData2 third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Runs the overlay handler that accepts the event for this widget and returns its result, or zero when none does.
  */
 s32 SmpOverlay_DispatchSlotEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     WidgetEventHandler *handler;
@@ -247,6 +258,7 @@ s32 SmpOverlay_DispatchSlotEvent(void *widget, s32 eventId, s32 eventData0, s32 
  * Draws the visible label children of an overlay widget inside its clip rectangle and restores the previous clip.
  * @param widget overlay widget.
  * @param args draw context holding the origin, scale, flags and alpha.
+ * @behavior Draws the visible labels of the overlay only inside its clip rectangle, then restores the earlier clip.
  */
 void SmpOverlay_DrawOverlayWidget(Shared_Item *widget, Args args) {
     struct WidgetRect first;
@@ -275,6 +287,7 @@ void SmpOverlay_DrawOverlayWidget(Shared_Item *widget, Args args) {
 /**
  * Event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Declines every event, so the event travels on to other handlers.
  */
 s32 SmpOverlay_ReturnUnhandledEvent(void) {
     return 0;
@@ -295,6 +308,7 @@ s32 SmpOverlay_ReturnUnhandledEvent(void) {
  * @param slot slot index.
  * @param kind event value, only 1 acts.
  * @return always zero.
+ * @behavior Follows the link of the child shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct Child *child;
@@ -327,6 +341,7 @@ s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId
  * @param slot slot index.
  * @param kind event value, only 1 acts.
  * @return always zero.
+ * @behavior Follows the link of the list shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuListTargetView *child;
@@ -359,6 +374,7 @@ s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
  * @param slot slot index.
  * @param kind event value, only 1 acts.
  * @return always zero.
+ * @behavior Follows the link of the overlay shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuOverlayTargetView *child;
@@ -391,6 +407,7 @@ s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 event
  * @param slot slot index.
  * @param kind event value, only 1 acts.
  * @return always zero.
+ * @behavior Follows the link of the text widget shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuTextTargetView *child;
@@ -424,6 +441,7 @@ s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
  * @param value event value passed on.
  * @param extra event argument passed on.
  * @return always zero.
+ * @behavior Consumes a click for a slot and passes it on to the widget shown there, unless the slot is muted.
  */
 int SmpOverlay_ForwardSlotEvent(Mixer *mixer, int eventId, int channel, int value, int extra) {
     MenuWidget *h;
@@ -444,6 +462,7 @@ int SmpOverlay_ForwardSlotEvent(Mixer *mixer, int eventId, int channel, int valu
  * Frees an overlay event object allocation.
  * @param allocation memory to free.
  * @return always zero.
+ * @behavior Returns the overlay event object's memory to the allocator and reports zero.
  */
 s32 SmpOverlay_FreeEventObject(void *allocation) {
     Cache_FreeMemory(allocation);
@@ -498,6 +517,7 @@ enum { SLOT_RESOURCE_962 = 962, SLOT_RESOURCE_966 = 966, SLOT_RESOURCE_968 = 968
  * Sets the highlight flag of every widget in a list.
  * @param list widget list.
  * @return always zero.
+ * @behavior Highlights every widget of a list at once.
  */
 int SmpOverlay_SelectListWidgets(OverlayWidgetListView *list) {
     int i;
@@ -510,6 +530,7 @@ int SmpOverlay_SelectListWidgets(OverlayWidgetListView *list) {
 
 /**
  * Refreshes the pak dialog from the controller and pak status, showing the main, absent, unavailable or prompt widgets and focusing the matching button.
+ * @behavior Redraws the pak dialog to match the controller and pak in use, showing the right message and focusing its button.
  */
 void SmpOverlay_RefreshPakDialog(void) {
     s32 foundNote;

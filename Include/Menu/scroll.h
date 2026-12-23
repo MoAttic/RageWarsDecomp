@@ -9,6 +9,10 @@
 
 struct SmpButtonOwnerView;
 struct MenuListWidget;
+/**
+ * A list widget with its kind, item extent, owner, ten key entries, current index and count.
+ * @behavior Shows a scrolling list of keys, which the owner moves through by index.
+ */
 struct MenuListWidget {
     s32 words_00[3];
     s16 activeKind;
@@ -30,6 +34,10 @@ extern s32 SmpButton_DispatchListEvent(void *actor, s32 event, s32 itemId, s32 v
 
 struct SequenceTicksPerQuarterView;
 struct Scroll;
+/**
+ * A scroll record with its bar pointer at offset 0x44, its length, count and current item.
+ * @behavior Tracks the position of a scroll bar over a list, so the list can show the right window of items.
+ */
 struct Scroll {
     char pad[0x44];
     struct SequenceTicksPerQuarterView *bar;
@@ -40,6 +48,10 @@ struct Scroll {
 typedef struct Scroll Scroll;
 
 struct MenuSliderWidget;
+/**
+ * A slider widget with its kind, item extent, bar, length, count, current item and mode.
+ * @behavior Shows a slider whose bar the menu moves over its length, which the options screens use for volume and similar values.
+ */
 struct MenuSliderWidget {
     s32 words_00[3];
     s16 activeKind;

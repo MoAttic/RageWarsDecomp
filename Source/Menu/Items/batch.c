@@ -9,8 +9,13 @@ typedef struct EntryBlock {
     s32 half;
 } EntryBlock;
 
-/* Sets up a batch of count 0x40-byte entries starting at entries: remembers the block and half its count, runs
- * guMtxIdent on every entry, then hands the batch to Map_ResetFramePool. */
+/**
+ * Sets up a batch of identity matrices.
+ * @param batch batch record that remembers the block.
+ * @param entries first of the 64 byte matrix entries.
+ * @param count number of entries.
+ * @behavior Fills every entry with an identity matrix, records the block with half its count, and resets the frame pool for the batch.
+ */
 void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count) {
     s32 i;
 
@@ -22,10 +27,12 @@ void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count) {
     Map_ResetFramePool(batch);
 }
 
-/* Initialises a pool of 128 slots of 0x1F8 bytes: every slot gets kind 2, the shared definition g_particleActorDefinition and
- * cleared words; the free list takes all slots, then the live list and the three group lists are emptied. Sets
- * the unit quad g_particleSpriteVertices (corner signs and texture corners per vertex, white), builds the matrix g_particlePitchMatrixScratch
- * for a quarter turn and records the owner word. */
+/**
+ * Prepares the particle pool of an effect system.
+ * @param pool effect system that owns the particles.
+ * @param owner owner word to record.
+ * @behavior Leaves all 128 particle slots free, with the live and group lists empty, and builds the shared white unit quad and quarter turn matrix that every particle draws with.
+ */
 void Batch_InitSlotPool(struct EffectSystem *pool, s32 owner) {
     s32 i;
     s32 corner;

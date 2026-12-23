@@ -34,6 +34,13 @@
 #endif
 
 #if defined(VERSION_EU)
+/**
+ * Applies the locked player placement from a rules row.
+ * @param entry menu entry, not used.
+ * @param rules rules whose lock value is applied.
+ * @return one.
+ * @behavior Places the player for the round using the lock value of the rules.
+ */
 s32 Items_ForwardRulesLock(void *entry, MenuRules *rules) {
     Player_PlacePlayerForRound(rules->locked);
     return 1;
@@ -41,6 +48,13 @@ s32 Items_ForwardRulesLock(void *entry, MenuRules *rules) {
 
 /* Pak/option page handler: while g_sessionOptionResetMode is 1 it runs Match_ResetMatchControllerState on the session, otherwise it clears the
    flag word at 0x5D0 of the record at 0x1C of its second argument. Returns one. */
+/**
+ * Handles entry into the session option page.
+ * @param entry menu entry, not used.
+ * @param menu menu record whose player state is cleared.
+ * @return one.
+ * @behavior Resets the match controller state when the reset mode is 1, and otherwise clears the actor state of the menu's player.
+ */
 s32 Items_HandleSessionOptionPage(void *entry, void **menu) {
     if (g_sessionOptionResetMode == 1) {
         Match_ResetMatchControllerState(&g_gameSession);

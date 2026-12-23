@@ -15,6 +15,11 @@
 
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
 
+/**
+ * Builds the sound options screen.
+ * @return zero.
+ * @behavior Allocates the screen state and creates the fade and volume slider widgets set to the saved levels.
+ */
 s32 Menu_CreateSoundOptionsScreen(void) {
     s32 cue;
     void *memory;
@@ -61,7 +66,11 @@ s32 Menu_CreateSoundOptionsScreen(void) {
 #if !(defined(VERSION_DE) || defined(VERSION_EU_X))
 /* Phase1 source candidate; contract holds and immutable inputs in per-function JSON. */
 
-/* Allocates the HUD-cue object g_soundOptionsScreen, opens its handle for 0x6C/0x6D, starts its two timed cues at the volumes in g_gameSettingsVolumeBytes and its ambient loop, then arms state 3; returns 0. */
+/**
+ * Builds the sound options screen.
+ * @return zero.
+ * @behavior Allocates the screen state, starts the two timed cues at the saved volumes and the ambient loop, and arms the screen.
+ */
 s32 Menu_CreateSoundOptionsScreen(void) {
     s32 cue;
 
@@ -85,6 +94,11 @@ s32 Menu_CreateSoundOptionsScreen(void) {
 
 /* Calls MarkMenuEventHandled; when Menu_GetFocusedElementId reports 0x73, sets a field of the object
    g_soundOptionsScreen points to to -1 and calls SmpSlider_SetTransitionMode on its first word with 2. Returns zero. */
+/**
+ * Frees the sound options screen.
+ * @return zero.
+ * @behavior Releases the screen state so no state remains.
+ */
 s32 Menu_FreeSoundOptionsScreen(void) {
     Cache_FreeMemory(g_soundOptionsScreen);
     g_soundOptionsScreen = 0;
@@ -93,10 +107,20 @@ s32 Menu_FreeSoundOptionsScreen(void) {
 
 /* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
    either reached through a pointer built at run time or never used. */
+/**
+ * Placeholder sound options hook.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 Menu_SoundOptionsReturnZero(void) {
     return 0;
 }
 
+/**
+ * Updates the sound options screen each frame.
+ * @return zero.
+ * @behavior Runs the transition, stores the slider levels in the game options and switches to the chosen next screen when the fade ends.
+ */
 s32 Menu_UpdateSoundOptionsScreen(void) {
     u8 *options;
     s32 value;
@@ -135,6 +159,11 @@ s32 Menu_UpdateSoundOptionsScreen(void) {
     return 0;
 }
 
+/**
+ * Handles the confirm button of the sound options screen.
+ * @return zero.
+ * @behavior Marks the event handled and starts the fade out when the confirm row is focused.
+ */
 s32 Menu_ConfirmSoundOptionsScreen(void) {
     struct SoundOptionsScreen *state;
     MarkMenuEventHandled();

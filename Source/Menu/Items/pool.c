@@ -4,6 +4,11 @@
 
 /* Initialises the pool's active and free object lists, moves the pool's four entries onto the free
    list and clears the pool's effect mask. */
+/**
+ * Prepares the four entry pool of a scene.
+ * @param pool scene that owns the entries.
+ * @behavior Leaves all four entries on the free list, the active list empty and the effect mask cleared.
+ */
 void Pool_InitEntryPool(Scene *pool) {
     s32 i;
     struct SkyLayerRuntimeView *entry;

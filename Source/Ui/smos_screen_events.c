@@ -9,6 +9,7 @@
  * @param control second event argument.
  * @param extra third event argument.
  * @param depth depth of the node in the tree.
+ * @behavior Delivers one event to every element below a screen tree node and then to the node itself. A handler that consumes the event leaves the handled flag as the caller found it.
  */
 void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s32 source, s32 control, s32 extra,
                    s32 depth) {
@@ -49,6 +50,7 @@ void Smos_DispatchDescendantScreenEvent(ScreenEventTreeNode *node, s32 event, s3
 /**
  * Returns the screen manager.
  * @return the screen manager.
+ * @behavior Reports the single screen manager that owns the screen stack and the widget handler table.
  */
 void *Smos_GetScreenManager(void) {
     return g_screenManager;

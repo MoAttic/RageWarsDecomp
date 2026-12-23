@@ -161,6 +161,10 @@ static __inline__ struct Dialog *rw_pak_load_error_dialog(void) { return &g_pakL
  */
 static __inline__ struct Saved *rw_pak_loaded_profile(void) { return &g_pakLoadedProfile; }
 #endif
+/**
+ * A pak dialog with its entry table, entry count and value.
+ * @behavior Describes a dialog the pak menus show, such as the load error dialog, as a list of entries.
+ */
 typedef struct Dialog {
     struct EntryPakCreateMenuFromParameters *entries;
     s16 count;

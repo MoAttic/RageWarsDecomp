@@ -2,6 +2,10 @@
 #define FRONTEND_WIDGET_LAYOUTS_H
 #include "types.h"
 
+/**
+ * A draft widget with parent, next and child links, an id, type, flags, bounds and the normal, selected and disabled states.
+ * @behavior Describes a widget in the tree that menu screens build, with the three state widgets it switches between.
+ */
 typedef struct DraftWidget {
     struct DraftWidget *parent;
     struct DraftWidget *next;

@@ -41,6 +41,7 @@ static inline s32 findUnlocked(s32 level, s32 step) {
  * @param levelId Level id of the screen, unused.
  * @param pad Menu input state that carries the buttons.
  * @return 1 when a session was started, else 0.
+ * @behavior Moves the level choice between unlocked levels on left and right and starts the chosen level when the player presses A.
  */
 s32 Encoded_HandleUnlockedLevelSelection(s32 levelId, struct Shared_MenuInput *pad) {
     s32 target;

@@ -20,6 +20,12 @@
 /* Builds the pak-draw selection screen: allocates its 0x20-byte state, creates the four rows, hides the pointer item
    when the pad answer is 0x16, collects the three root items and hides their cursors, then shows the cursor of the
    current root. Returns 0. */
+/**
+ * Creates the join options screen of the extended European build.
+ * @param window window that hosts the screen.
+ * @return zero.
+ * @behavior Allocates the course options state and builds the option widgets of the join screen.
+ */
 s32 Menu_CreateEuxJoinOptions(void *window) {
     struct CourseOptionsScreen *screen;
     EuxDrawItem *item;

@@ -4,9 +4,12 @@
 
 #include "Pr/ultratypes.h"
 
-/* ROM menu records consumed by Menu_InitializeMenu through the cartridge window.
+/**
+ * ROM menu records consumed by Menu_InitializeMenu through the cartridge window.
  * Keep halfwords and color bytes at their load widths; callback words retain
- * the relocations of their paged entry points. Both records are 0x24 bytes. */
+ * the relocations of their paged entry points. Both records are 0x24 bytes.
+ * @behavior Holds one row of a menu definition's item table as stored in ROM, with its type, flags, position, colour, resource and callback words.
+ */
 struct MenuBuildItemData {
     short type;
     unsigned short reserved02;
@@ -24,6 +27,10 @@ struct MenuBuildItemData {
     unsigned int parameter;
 };
 
+/**
+ * A menu definition as stored in ROM, with its item table, count, callbacks, position and kind.
+ * @behavior Describes a whole menu to the menu builder, which turns it into a live menu.
+ */
 struct MenuBuildDefinitionData {
     unsigned int items;
     short count;
@@ -39,8 +46,11 @@ struct MenuBuildDefinitionData {
     int value;
 };
 
-/* Twelve paged cheat records: Encoded_ApplyCheatCode reads code, flags and sound;
-   the result widget reads the label at the second word of each record. */
+/**
+ * Twelve paged cheat records: Encoded_ApplyCheatCode reads code, flags and sound;
+ * the result widget reads the label at the second word of each record.
+ * @behavior Lists one cheat code with its label, flags and the sound played when it is entered.
+ */
 struct MenuCheatCodeData {
     unsigned int code;
     unsigned int label;

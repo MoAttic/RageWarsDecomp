@@ -3,12 +3,19 @@
 #include "Menu/Gfx/init.h"
 #include "Common/texture.h"
 
+/**
+ * Starts the stream and math services that the frontend draws with.
+ * @behavior Leaves both services ready for use. Pair it with the shutdown call.
+ */
 void Gfx_InitializeFrontendServices(void) {
     XStdio_InitializeStreams();
     XMath_InitializeMath();
 }
 
-/* Calls the per-version setup entry and then XStdio_ShutdownStreams. */
+/**
+ * Stops the math and stream services that the frontend draws with.
+ * @behavior Shuts the math service down first and the streams after it.
+ */
 void Gfx_ShutdownFrontendServices(void) {
 #if defined(VERSION_US)
 

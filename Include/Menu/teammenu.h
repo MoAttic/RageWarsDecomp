@@ -21,7 +21,10 @@ extern float g_teamMenuFloatConstantDe;
 
 struct Player;
 
-/* The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog. */
+/**
+ * The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
+ * @behavior Describes one weapon on the wheel, its enabled state and its rotation, spin and scale, which the wheel animates and draws.
+ */
 typedef struct CBarrelWeapon_t {
     s32 m_Weapon;
     void *m_pInfo;
@@ -30,6 +33,10 @@ typedef struct CBarrelWeapon_t {
     f32 m_Spin;
     f32 m_Scale;
 } CBarrelWeapon;
+/**
+ * The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
+ * @behavior Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
+ */
 typedef struct CBarrel_t {
     s32 m_Mode;
     f32 m_Time;
@@ -67,12 +74,20 @@ typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
 
 struct ControllerAxesView;
 struct TeamMenuPlayerControllerView;
+/**
+ * Partial view of a player whose controller pointer sits at offset 0x698.
+ * @behavior Lets the team menu reach the controller axes of a player.
+ */
 struct TeamMenuPlayerControllerView {
     char pad0[0x698];
     struct ControllerAxesView *controller;
 };
 
 struct TeamWeaponRuntimePlayerView;
+/**
+ * Partial view of a player with its options, shield duration, controller and lock state.
+ * @behavior Gives the team weapon wheel the player fields it reads and changes while the wheel is open.
+ */
 struct TeamWeaponRuntimePlayerView {
     char pad0[0x5D8];
     char * options;
@@ -91,6 +106,10 @@ typedef struct TeamMenuIconView TeamMenuIconView;
 
 
 struct Item;
+/**
+ * One drawn item of the team wheel with its slot, weapon, position, icon and size.
+ * @behavior Places one weapon icon on the wheel.
+ */
 struct Item {
     s32 slot;
     s32 weapon;
@@ -101,6 +120,10 @@ struct Item {
 };
 
 struct TeamMenuSlotView;
+/**
+ * One slot of the team wheel with its team, angle, angular velocity and scale.
+ * @behavior Tracks where a team sits on the wheel as it turns.
+ */
 struct TeamMenuSlotView {
     s32 team;
     s32 unused;
@@ -109,6 +132,10 @@ struct TeamMenuSlotView {
     f32 scale;
 };
 
+/**
+ * The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
+ * @behavior Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
+ */
 struct TeamMenu {
     s32 state;
     s32 subState;
@@ -126,6 +153,10 @@ struct TeamWeaponRuntimePlayerView;
 typedef struct TeamWeaponRuntimePlayerView TeamWeaponRuntimePlayerView;
 
 struct TeamMenuSelectionPairView;
+/**
+ * Partial view of a team menu with its cursor at offset 0x6C and hover at 0x70.
+ * @behavior Lets selection code read the cursor and hover slots of the menu.
+ */
 struct TeamMenuSelectionPairView {
     char pad0[0x6C];
     s32 cursor;
@@ -134,6 +165,10 @@ struct TeamMenuSelectionPairView {
 };
 
 struct Entry34;
+/**
+ * A weapon entry with its weapon id, info pointer, owned flag and position.
+ * @behavior Describes a weapon the wheel can show and whether the player owns it.
+ */
 struct Entry34 {
     char pad0[0x1C];
     s32 weapon;
@@ -153,6 +188,10 @@ struct TeamMenuPlayerLinksView;
 typedef struct TeamMenuPlayerLinksView TeamMenuPlayerLinksView;
 
 struct Entry;
+/**
+ * Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
+ * @behavior Tells the team wheel which team an entry stands for and whether it can be chosen.
+ */
 struct Entry {
     char pad0[0x1E];
     u16 team;
@@ -164,6 +203,10 @@ typedef struct Entry34 Entry34;
 
 
 struct TeamMenuIconView;
+/**
+ * One icon of the team wheel with its slot, position, icon and size.
+ * @behavior Places one team icon on the wheel.
+ */
 struct TeamMenuIconView {
     s32 slot;
     CVector3 position;
@@ -173,6 +216,10 @@ struct TeamMenuIconView {
 };
 
 struct TeamMenuPlayerLinksView;
+/**
+ * Partial view of a player with its options pointer at offset 0x5D8 and controller pointer at 0x698.
+ * @behavior Lets the team menu reach a player's options and controller.
+ */
 struct TeamMenuPlayerLinksView {
     unsigned char padding_0[1496];
     void *options;
@@ -211,6 +258,10 @@ extern float g_barrelApproachClearance;
 extern float g_teamWheelPlayerShieldDuration;
 
 struct TeamWeaponSelectionPlayerView;
+/**
+ * Partial view of a player with its flags, options, selected, requested and pending weapon, controller and lock state.
+ * @behavior Gives the team weapon selection the player fields it reads and writes while a weapon is chosen.
+ */
 struct TeamWeaponSelectionPlayerView {
     char pad0[0x38];
     s32 flags;
@@ -233,6 +284,10 @@ struct TeamWeaponSelectionPlayerView;
 typedef struct TeamWeaponSelectionPlayerView TeamWeaponSelectionPlayerView;
 
 struct MenuCteamselectDrawTeamWheel;
+/**
+ * The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
+ * @behavior Tells the wheel drawing whether the wheel is active, how open it is and where each team slot and the cursor sit.
+ */
 struct MenuCteamselectDrawTeamWheel {
     s32 active;
     s32 unused;
@@ -242,7 +297,15 @@ struct MenuCteamselectDrawTeamWheel {
     s32 cursor;
 };
 
+/**
+ * Partial view of a controller input whose stick x and y sit at offset 0xC6.
+ * @behavior Reports the analog stick position that the wheel reads.
+ */
 typedef struct StickInput { char pad00[0xC6]; s8 x, y; } StickInput;
+/**
+ * Partial view of a player whose input pointer sits at offset 0x698.
+ * @behavior Lets the wheel reach the stick input of a player.
+ */
 typedef struct StickPlayer { char pad00[0x698]; StickInput *input; } StickPlayer;
 
 

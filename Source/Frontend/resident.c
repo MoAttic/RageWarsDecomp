@@ -13,6 +13,7 @@
 /**
  * Frees the resident choice screen, clears its pointer and sets the menu model flag to 2.
  * @return always zero.
+ * @behavior Closes the resident choice screen and releases its memory.
  */
 s32 Frontend_FreePage67Screen(void) {
     Cache_FreeMemory(g_residentChoiceScreen);
@@ -25,6 +26,7 @@ s32 Frontend_FreePage67Screen(void) {
 /**
  * Sets the menu model flag to 2.
  * @return always zero.
+ * @behavior Returns the menu model to its idle mode flag.
  */
 s32 Frontend_ClearPage67ModeFlag(void) {
     Tsmos_SetMenuModelFlag(2);
@@ -37,6 +39,7 @@ s32 Frontend_ClearPage67ModeFlag(void) {
  * @param eventId unused event identifier.
  * @param event event value, only 1 acts.
  * @return always zero.
+ * @behavior Runs the leaving animation each frame. When it completes, the level resources are loaded and the configured match starts.
  */
 s32 Frontend_UpdatePage67Exit(s32 element, s32 eventId, s32 event) {
     s32 *pause;
@@ -68,6 +71,7 @@ s32 Frontend_UpdatePage67Exit(s32 element, s32 eventId, s32 event) {
 /**
  * Event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled.
  */
 s32 Frontend_IgnorePage67Event(void) {
     return 0;
@@ -76,6 +80,7 @@ s32 Frontend_IgnorePage67Event(void) {
 /**
  * Marks the menu event as handled.
  * @return always zero.
+ * @behavior Swallows the event so no other handler sees it.
  */
 s32 Frontend_AcknowledgePage67Event(void) {
     MarkMenuEventHandled();
@@ -95,6 +100,7 @@ enum { MENU_PAGE67_START_RANDOM_CUP_STAGE = 984, MENU_PAGE67_SWITCH_SCREEN = 985
 /**
  * Handles the focused element: switches to screen 1, or tries a random cup stage and falls back to screen 20 when none starts.
  * @return always zero.
+ * @behavior Acts on the focused element. It returns to the first screen, or starts a random cup stage and falls back to another screen when none starts.
  */
 s32 Frontend_HandlePage67Choice(void) {
     MarkMenuEventHandled();
@@ -128,6 +134,7 @@ s32 Frontend_HandlePage67Choice(void) {
  * @param eventDataTwo second event argument passed to the handler.
  * @param eventDataThree third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a resident screen event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchResidentActorEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     ResidentActorEventHandler *entry;
@@ -169,6 +176,7 @@ s32 Frontend_DispatchResidentActorEvent(void *menuActor, s32 eventKind, s32 even
  * @param eventArg3 second event argument passed to the handler.
  * @param eventArg4 third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes an event to the first handler in the resident table that matches the actor's character. Handlers that name the wildcard kind accept any actor.
  */
 s32 Frontend_DispatchResidentActorTableEvent(ActorDefinitionHeader *actor, s32 event, s32 eventArg2, s32 eventArg3, s32 eventArg4) {
     s32 index;

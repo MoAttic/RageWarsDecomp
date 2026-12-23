@@ -4,6 +4,14 @@
 #include "Menu/Gfx/Debug/debug_symbols.h"
 #include "Menu/Gfx/debug.h"
 
+/**
+ * Formats a diagnostic line into the shared message buffer.
+ * @param name label printed first, or null for the unnamed label.
+ * @param number number printed after the label.
+ * @param format printf style format for the rest of the line.
+ * @return 1.
+ * @behavior Writes the label and number, then the formatted text, into the shared message buffer. A null format leaves the buffer untouched.
+ */
 s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {
     va_list arguments;
     s32 length;
@@ -21,7 +29,11 @@ s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {
     return 1;
 }
 
-/* Returns the address of the table g_uiFormattedMessage. */
+/**
+ * Returns the shared diagnostic message buffer.
+ * @return the buffer that holds the last formatted diagnostic line.
+ * @behavior Gives callers read access to the line built by the latest diagnostic format call.
+ */
 char *Gfx_GetDiagnosticMessage(void) {
     return g_uiFormattedMessage;
 }

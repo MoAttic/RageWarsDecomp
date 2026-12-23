@@ -22,6 +22,12 @@ const float k_floatUnsignedBiasPair[2] = {
 /* Select the status text and right-align its nonblank characters. */
  /* const */
  /* const */
+/**
+ * Writes the previewed note name into a status field, right aligned.
+ * @param item status field.
+ * @return zero.
+ * @behavior Shows the default preview name when preview defaults are on, and otherwise the eight character name padded with spaces on the left.
+ */
 s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
     s8 *outputCursor;
     s8 *unusedTextCursor;
@@ -77,6 +83,12 @@ s32 Status_FormatRightAlignedPreviewName(struct Field *item) {
 /* g_pakPreviewNoteType is read through a struct view so the compiler keeps the load behind the preceding store. */
 typedef struct { s8 value; } PakModeByte;
 /* Select the pak status label and right-align its eleven characters. */
+/**
+ * Refreshes the note type text of the status screen.
+ * @param item status field.
+ * @return zero.
+ * @behavior Shows the default type label when preview defaults are on, and otherwise the label of the previewed note type.
+ */
 s32 Status_UpdateStatusText(struct Field *item) {
     char *src;
     char *dst;

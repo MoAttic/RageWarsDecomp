@@ -3,6 +3,12 @@
 
 /* Maps an id from 1 to 33 to the address of its data block, returning 0 for any other id. */
 
+/**
+ * Looks up the screen event handler table for a menu screen id.
+ * @param id screen id from 1 to 33.
+ * @return the handler table, or null for an unknown id.
+ * @behavior Answers with the same table for the same id every time and null outside the known ids.
+ */
 void *Level_GetScreenEventTable(s32 id) {
     switch (id) {
     case 1:

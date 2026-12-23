@@ -9,6 +9,7 @@
 /* unit MENU_IMAGE.CPP */
 /**
  * Clears the owned weapon flags of the four players and, for each enabled player, marks the weapons their character model carries and loads their selections.
+ * @behavior Gives each enabled player the weapons their character carries and presets their equipment columns. Weapons of disabled players are cleared.
  */
 void Frontend_ResetEquipmentFromCharacter(void) {
     Shared_PlayerSettingsRecord *record;
@@ -38,6 +39,7 @@ void Frontend_ResetEquipmentFromCharacter(void) {
 /**
  * Counts the equipment panels that are in state 1.
  * @return the number of active panels.
+ * @behavior Returns how many equipment panels are currently open for editing.
  */
 s32 Frontend_CountActiveEquipmentPanels(void) {
     s32 count = 0;
@@ -55,6 +57,7 @@ s32 Frontend_CountActiveEquipmentPanels(void) {
  * Moves a player's cursor to a column: shows its widgets, highlights its label, stores the selection and redraws the column's choice.
  * @param player index of the player whose cursor moves.
  * @param column column to select, 5 skips the primary widget.
+ * @behavior Moves the player's cursor to the given equipment column, highlights it and shows its current choice.
  */
 void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
     struct ResourceSmpFlickerCreateFlickerWidget *item;
@@ -73,6 +76,7 @@ void Frontend_SelectEquipmentColumn(s32 player, s32 column) {
 /**
  * Frees the equipment screen, reactivates the controller state and sets the menu model flag to 2.
  * @return always zero.
+ * @behavior Closes the equipment screen, releases its memory and returns control to the menu.
  */
 s32 Frontend_FreeEquipmentScreen(void) {
     Cache_FreeMemory(g_equipmentAndResultsScreen);
@@ -89,6 +93,7 @@ s32 Frontend_FreeEquipmentScreen(void) {
  * @param event event word, low 16 bits the player index and high 16 bits the event kind.
  * @param held event value, only 0 acts.
  * @return always zero.
+ * @behavior Puts an open panel back to the weapons its player owns, redraws every column and plays a sound.
  */
 s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s32 held) {
     s32 index;
@@ -122,6 +127,7 @@ s32 Frontend_RestoreEquipmentSelections(void *first, void *second, u32 event, s3
  * @param slot player index.
  * @param active event value, only 1 acts.
  * @return always zero.
+ * @behavior Moves an active panel's cursor to the previous column with a sound. Inactive panels ignore the press.
  */
 s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -145,6 +151,7 @@ s32 Frontend_SelectPreviousEquipmentColumn(void *first, void *second, s32 slot, 
  * @param slot player index.
  * @param active event value, only 1 acts.
  * @return always zero.
+ * @behavior Moves an active panel's cursor to the next column with a sound. Inactive panels ignore the press.
  */
 s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -168,6 +175,7 @@ s32 Frontend_SelectNextEquipmentColumn(void *first, void *second, s32 slot, s32 
  * @param slot player index.
  * @param active event value, only 1 acts.
  * @return always zero.
+ * @behavior Steps the highlighted column back to its previous item with a sound. It only acts on an active panel in loadout mode.
  */
 s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -191,6 +199,7 @@ s32 Frontend_SelectPreviousEquipmentChoice(void *first, void *second, s32 slot, 
  * @param slot player index.
  * @param active event value, only 1 acts.
  * @return always zero.
+ * @behavior Steps the highlighted column to its next item with a sound. It only acts on an active panel in loadout mode.
  */
 s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 active) {
     u16 index;
@@ -213,6 +222,7 @@ s32 Frontend_SelectNextEquipmentChoice(void *first, void *second, s32 slot, s32 
  * @param b unused.
  * @param player event word whose low 16 bits give the player index.
  * @return always zero.
+ * @behavior Backs out of a player's equipment step. An open panel starts leaving the screen and a confirmed panel opens again for editing.
  */
 int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
  MarkMenuEventHandled();player &= 0xFFFF;
@@ -231,6 +241,7 @@ int Frontend_CancelEquipmentSelection(int a,int b,unsigned int player) {
  * @param eventValue second event argument passed to the handler.
  * @param repeatCount third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes an equipment screen event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     EquipmentEventHandler *entry;
@@ -265,6 +276,7 @@ s32 Frontend_DispatchEquipmentEvent(void *eventTarget, s32 eventId, s32 eventCod
 /**
  * Draws a menu's title sprite at its animation frame with the menu's tint, scaled for the current video mode, while the menu image state is 1.
  * @param menu menu image state to draw.
+ * @behavior Draws the menu's title sprite at the current animation frame, tinted and scaled for the video mode. Nothing is drawn unless the menu image is showing.
  */
 void Frontend_DrawMenuImage(MenuImageState *menu) {
     s32 frame;

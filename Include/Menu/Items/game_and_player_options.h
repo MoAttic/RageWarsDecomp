@@ -8,8 +8,11 @@
 #include "Menu/Items/return.h"
 struct COptions;
 struct CPlayerOptions;
-/* The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player
-   records CPlayerOptions_t; these are views of them with the debug member names and types. */
+/**
+ * The SN debug records name the options record g_gameSettings COptions_t and its 0x96-byte player
+   records CPlayerOptions_t; these are views of them with the debug member names and types.
+ * @behavior Holds one player's saved options, kill and death statistics, controls, character, bot settings and name, which the options screens edit and matches read.
+ */
 typedef struct CPlayerOptions {
     s16 totalSuicide;
     s16 totalDeaths;
@@ -46,6 +49,10 @@ typedef struct CPlayerOptions {
     u8 isBoss; /* 0x94 */
     u8 talsetPosse;
 } CPlayerOptions;
+/**
+ * The saved game options record with its cheat flags, difficulty, display, audio and control settings and its player records.
+ * @behavior Holds every option the player can change, which the options screens edit and the game reads when it starts a match.
+ */
 typedef struct COptions {
     u32 cheatFlags;
     u32 cheatEnabledFlags;

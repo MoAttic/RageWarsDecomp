@@ -38,6 +38,7 @@ const unsigned char s_playerCountFormatStorage[] = {
  * Builds the German player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
  * @param root root widget of the screen.
  * @return always zero.
+ * @behavior Builds the German player count screen with a count readout that starts at 1.
  */
 s32 Frontend_CreatePlayerCountScreenDe(s32 root) {
     MenuWidget *part;
@@ -66,6 +67,7 @@ s32 Frontend_CreatePlayerCountScreenDe(s32 root) {
  * Builds the European player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
  * @param window root widget of the screen.
  * @return always zero.
+ * @behavior Builds the European player count screen with a count readout that starts at 1.
  */
 s32 Frontend_CreatePlayerCountScreenEu(void *window) {
     MenuWidget *item;
@@ -99,6 +101,7 @@ s32 Frontend_CreatePlayerCountScreenEu(void *window) {
  * Builds the EU-X player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
  * @param window root widget of the screen.
  * @return always zero.
+ * @behavior Builds the EU-X player count screen with a count readout that starts at 1.
  */
 s32 Frontend_CreatePlayerCountScreenEux(void *window) {
     MenuWidget *item;
@@ -135,6 +138,7 @@ s32 Frontend_CreatePlayerCountScreenEux(void *window) {
  * Builds the player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
  * @param screenData root widget of the screen.
  * @return always zero.
+ * @behavior Builds the player count screen with a count readout that starts at 1.
  */
 s32 Frontend_CreatePlayerCountScreen(s32 screenData) {
     struct PlayerCountScreenState *state;
@@ -171,6 +175,7 @@ s32 Frontend_CreatePlayerCountScreen(s32 screenData) {
 /**
  * Frees the player count screen state and clears the pointer to it.
  * @return always zero.
+ * @behavior Closes the player count screen and releases its memory.
  */
 s32 Frontend_DestroyPlayerCountScreen(void) {
     Cache_FreeMemory(g_playerCountScreen);
@@ -181,6 +186,7 @@ s32 Frontend_DestroyPlayerCountScreen(void) {
 /**
  * Runs the player count screen each frame: scrolls its list while shown and, when the exit transition ends, switches to the stored screen or returns to the previous one.
  * @return always zero.
+ * @behavior Steps the player count screen once per frame. When the exit transition ends the game goes to the stored screen or back to the previous one.
  */
 s32 Frontend_UpdatePlayerCountScreen(void) {
     s32 result;
@@ -217,6 +223,7 @@ s32 Frontend_UpdatePlayerCountScreen(void) {
 /**
  * Confirms the chosen player count: targets screen 7, starts the exit transition and enables the requested player slots, creating missing profiles.
  * @return always zero.
+ * @behavior Accepts the shown player count. It enables that many player slots, creating profiles for any that lack one, and starts leaving the screen.
  */
 int Frontend_ConfirmPlayerCount(void) {
     int i;
@@ -239,6 +246,7 @@ int Frontend_ConfirmPlayerCount(void) {
 /**
  * Marks the event handled, flags the screen as cancelled and starts its exit transition.
  * @return always zero.
+ * @behavior Cancels the player count choice, consumes the event and starts leaving the screen.
  */
 s32 Frontend_CancelPlayerCount(void) {
     SettingsScreenState *state;
@@ -257,6 +265,7 @@ s32 Frontend_CancelPlayerCount(void) {
  * @param unusedContext unused event data.
  * @param press press state, only 1 acts.
  * @return always zero.
+ * @behavior Raises the shown player count by one when a controller is connected for the next player. The readout updates and a sound plays.
  */
 s32 Frontend_IncreasePlayerCount(void *menuObject, void *unusedEvent, void *unusedContext, s32 press) {
     SettingsScreenState *object;
@@ -283,6 +292,7 @@ s32 Frontend_IncreasePlayerCount(void *menuObject, void *unusedEvent, void *unus
  * @param third unused.
  * @param fourth press state, only 1 acts.
  * @return always zero.
+ * @behavior Lowers the shown player count by one, never below two. The readout updates and a sound plays.
  */
 s32 Frontend_DecreasePlayerCount(void *first, void *second, void *third, s32 fourth) {
     s32 value;
@@ -308,6 +318,7 @@ s32 Frontend_DecreasePlayerCount(void *first, void *second, void *third, s32 fou
  * @param eventData1 second event argument passed to the handler.
  * @param eventData2 third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a player count event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchPlayerCountEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     PlayerCountEventHandler *entry;

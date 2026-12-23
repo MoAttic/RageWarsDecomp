@@ -14,7 +14,10 @@ typedef struct MenuBuildEntry MenuBuildEntry;
    zero to keep the menu open. Construction invokes that same activate callback. */
 typedef s32 (*MenuBuildHoldCallback)(struct MenuBuildState *, void *);
 typedef s32 (*MenuBuildItemCallback)(struct MenuBuildEntry *, struct MenuBuildState *, void *);
-/* One row of a menu definition's item table (0x24 bytes). */
+/**
+ * One row of a menu definition's item table (0x24 bytes).
+ * @behavior Describes one item to build, its type, position, colour, resource and its update and activate callbacks.
+ */
 typedef struct MenuBuildItem {
     s16 type;
     u16 reserved02;
@@ -27,8 +30,11 @@ typedef struct MenuBuildItem {
     MenuBuildItemCallback activate;
     s32 parameter;
 } MenuBuildItem;
-/* The definition a menu is built from: its item table and count, an optional setup callback and its
-   screen position (unit view of struct Dialog). */
+/**
+ * The definition a menu is built from: its item table and count, an optional setup callback and its
+ * screen position (unit view of struct Dialog).
+ * @behavior Tells the menu builder which items to create, where the menu sits and which callbacks run at setup, draw and hold.
+ */
 typedef struct MenuBuildDefinition {
     struct MenuBuildItem *items;
     s16 count;
@@ -41,7 +47,10 @@ typedef struct MenuBuildDefinition {
     u16 reserved1E;
     s32 value;
 } MenuBuildDefinition;
-/* A live menu entry built from one item (0x28 bytes); `extra` points at its private block. */
+/**
+ * A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
+ * @behavior Holds the current state of one menu entry, which the menu updates on input and draws each frame.
+ */
 struct MenuBuildEntry {
     s32 index;
     s16 type;
@@ -55,8 +64,11 @@ struct MenuBuildEntry {
     u8 *extra;
     struct MenuBuildState *menu;
 };
-/* The menu block: this header, then `count` entries, then the private blocks of the entries that
-   need one. */
+/**
+ * The menu block: this header, then `count` entries, then the private blocks of the entries that
+ * need one.
+ * @behavior Holds the whole state of a live menu, its entries, selection, fade, input and draw vertices, which the menu code steps each frame.
+ */
 struct MenuBuildState {
     s16 selected, y, kind;
     u16 reserved06;

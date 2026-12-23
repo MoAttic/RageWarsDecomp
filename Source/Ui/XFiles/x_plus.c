@@ -12,6 +12,7 @@
  * @param src source buffer.
  * @param length number of bytes to copy.
  * @return the destination.
+ * @behavior Copies a block of bytes so the destination ends up equal to the source even when the two ranges overlap.
  */
 char *XPlus_MoveMemory(char *dst, const char *src, s32 length) {
     char *dstCursor;
@@ -89,6 +90,7 @@ char *XPlus_MoveMemory(char *dst, const char *src, s32 length) {
  * Parses a decimal number with an optional sign, fraction and exponent from text, skipping leading spaces.
  * @param text text to parse.
  * @return the parsed value.
+ * @behavior Reads a decimal number such as minus 1.5e3 from text and returns its value, ignoring leading spaces.
  */
 f64 XPlus_ParseDecimalDouble(u8 *text) {
     f64 sign;
@@ -223,6 +225,7 @@ static inline void copy_part(u8 *dst, u8 *src, s32 limit) {
  * @param dir receives the directory, or 0 to skip.
  * @param name receives the file name, or 0 to skip.
  * @param ext receives the extension, or 0 to skip.
+ * @behavior Breaks a file path into its drive, directory, name and extension parts. Any part may be left out by the caller.
  */
 void XPlus_SplitPath(u8 *path, u8 *drive, u8 *dir, u8 *name, u8 *ext) {
     u8 *dot;
@@ -299,6 +302,7 @@ void XPlus_SplitPath(u8 *path, u8 *drive, u8 *dir, u8 *name, u8 *ext) {
  * Partitions a byte range around a median pivot for the sort and recurses into the smaller side until ranges fall below the threshold.
  * @param base start of the range.
  * @param max end of the range.
+ * @behavior Does the splitting step of the array sort, ordering a range around a pivot and recursing on the smaller side.
  */
 void XPlus_PartitionSortRange(char *base, char *max) {
     char swapByte;
@@ -389,6 +393,7 @@ swap:
  * @param count number of elements.
  * @param elementSize size of one element in bytes.
  * @param compareElements comparison returning positive when left sorts after right.
+ * @behavior Puts the elements of an array in the order given by the comparison, working in place.
  */
 void XPlus_SortArray(char *base, s32 count, s32 elementSize, s32 (*compareElements)(char *left, char *right)) {
     char swapByte;
@@ -446,6 +451,7 @@ void XPlus_SortArray(char *base, s32 count, s32 elementSize, s32 (*compareElemen
  * @param fillValue byte value.
  * @param byteCount number of bytes.
  * @return the destination.
+ * @behavior Sets every byte of a block to one value and returns the block.
  */
 void *XPlus_FillMemory(void *destination, int fillValue, u32 byteCount) {
     u8 *start;
@@ -500,6 +506,7 @@ word_test:
  * @param stride element size in bytes.
  * @param compare comparison of the key with an element.
  * @return 1 when a match is found, otherwise 0.
+ * @behavior Finds a key in an already sorted array and reports where it is, or where it would be inserted when absent.
  */
 s32 XPlus_SearchSortedArray(s32 *index, u8 *base, s32 count, void *key,
                      s32 stride, s32 (*compare)(void *, void *)) {
@@ -546,6 +553,7 @@ less:
 /**
  * Sets the state of the pseudo random generator.
  * @param seed new state.
+ * @behavior Starts the random sequence from a seed, so the same seed gives the same numbers again.
  */
 void XPlus_SeedRandomGenerator(int seed) {
     g_xplusRandomState = seed;
@@ -554,6 +562,7 @@ void XPlus_SeedRandomGenerator(int seed) {
 /**
  * Advances the linear congruential generator and gives 15 bits of it.
  * @return a value from 0 to 32767.
+ * @behavior Gives the next pseudo random number, between 0 and 32767, and moves the sequence on.
  */
 s32 XPlus_NextRandomInteger(void) {
     s32 nextState;
@@ -567,6 +576,7 @@ s32 XPlus_NextRandomInteger(void) {
  * Returns the number of bytes before the terminating NUL.
  * @param string string to measure.
  * @return the length.
+ * @behavior Counts the characters of a string, not including its terminator.
  */
 s32 XPlus_StringLength(const char *string) {
     const u8 *cursor;
@@ -587,6 +597,7 @@ s32 XPlus_StringLength(const char *string) {
  * @param destination buffer that receives the copy.
  * @param source string to copy.
  * @return the destination.
+ * @behavior Duplicates a string, terminator included, into the destination and returns the destination.
  */
 u8 *XPlus_CopyString(u8 *destination, u8 *source) {
     u8 *destCursor;
@@ -613,6 +624,7 @@ u8 *XPlus_CopyString(u8 *destination, u8 *source) {
  * @param source string to copy.
  * @param count maximum number of bytes.
  * @return the destination.
+ * @behavior Copies at most a given number of characters and pads the rest of that span with zero bytes.
  */
 u8 *XPlus_CopyStringBounded(u8 *destination, u8 *source, s32 count) {
     s32 remaining;
@@ -656,6 +668,7 @@ u8 *XPlus_CopyStringBounded(u8 *destination, u8 *source, s32 count) {
  * @param destination string that is extended.
  * @param source string to append.
  * @return the destination.
+ * @behavior Joins the source string onto the end of the destination string and returns the destination.
  */
 u8 *XPlus_AppendString(u8 *destination, u8 *source) {
     u8 *sourceCursor;
@@ -683,6 +696,7 @@ u8 *XPlus_AppendString(u8 *destination, u8 *source) {
  * @param source string to append.
  * @param count maximum number of bytes to append.
  * @return the destination.
+ * @behavior Joins at most a given number of characters of the source onto the destination and always terminates the result.
  */
 u8 *XPlus_AppendStringBounded(u8 *destination, u8 *source, s32 count) {
     u8 *end = destination + 1;
@@ -705,6 +719,7 @@ u8 *XPlus_AppendStringBounded(u8 *destination, u8 *source, s32 count) {
  * @param leftString first string.
  * @param rightString second string.
  * @return the difference at the first mismatch, or zero when equal.
+ * @behavior Orders two strings, giving a negative number, zero or a positive number as the first sorts before, equal to or after the second.
  */
 s32 XPlus_CompareStrings(const void *leftString, const void *rightString) {
     const u8 *a = leftString;
@@ -727,6 +742,7 @@ s32 XPlus_CompareStrings(const void *leftString, const void *rightString) {
  * @param b second string.
  * @param count maximum number of bytes to compare.
  * @return the difference at the first mismatch, or zero when equal.
+ * @behavior Orders two strings by looking at no more than a given number of characters.
  */
 s32 XPlus_CompareStringsBounded(u8 *a, u8 *b, s32 count) {
     u8 *aCursor;
@@ -751,6 +767,7 @@ s32 XPlus_CompareStringsBounded(u8 *a, u8 *b, s32 count) {
  * @param a first string.
  * @param b second string.
  * @return the difference of the first mismatching lowercase bytes, or zero when equal.
+ * @behavior Orders two strings while treating upper and lower case letters as equal.
  */
 s32 XPlus_CompareStringsIgnoreCase(u8 *a, u8 *b)
 {
@@ -791,6 +808,7 @@ s32 XPlus_CompareStringsIgnoreCase(u8 *a, u8 *b)
  * @param s string to search.
  * @param c character to find.
  * @return a pointer to it, or 0 when it does not occur.
+ * @behavior Points at the final occurrence of a character in a string, or at nothing when it is absent.
  */
 u8 *XPlus_FindLastCharacter(u8 *s, int c) {
     u8 *start = s;
@@ -812,6 +830,7 @@ u8 *XPlus_FindLastCharacter(u8 *s, int c) {
  * Converts a NUL-terminated string to ASCII upper case in place.
  * @param string string to convert, or 0.
  * @return the string, or 0 for a null string.
+ * @behavior Turns every lower case letter of a string into upper case where it stands.
  */
 u8 *XPlus_UppercaseString(u8 *string) {
     u8 *cursor;
@@ -836,6 +855,7 @@ u8 *XPlus_UppercaseString(u8 *string) {
  * Converts a NUL-terminated string to ASCII lower case in place.
  * @param string string to convert, or 0.
  * @return the string, or 0 for a null string.
+ * @behavior Turns every upper case letter of a string into lower case where it stands.
  */
 u8 *XPlus_LowercaseString(u8 *string) {
     u8 *cursor;
@@ -861,6 +881,7 @@ u8 *XPlus_LowercaseString(u8 *string) {
  * @param text string to search.
  * @param pattern pattern to find.
  * @return the position after the match, or 0 when there is none.
+ * @behavior Locates a pattern inside a string and points just after its first occurrence, or at nothing when it is absent.
  */
 u8 *XPlus_FindPatternEnd(u8 *text, u8 *pattern) {
     u8 *match;
@@ -884,6 +905,7 @@ u8 *XPlus_FindPatternEnd(u8 *text, u8 *pattern) {
  * Converts a lowercase ASCII letter to uppercase.
  * @param c character to convert.
  * @return the converted character, or c unchanged.
+ * @behavior Returns the capital form of a letter and any other character unchanged.
  */
 int XPlus_UppercaseCharacter(int c) {
     if ((unsigned int)(c - 'a') < 26) {
@@ -896,6 +918,7 @@ int XPlus_UppercaseCharacter(int c) {
  * Converts an uppercase ASCII letter to lowercase.
  * @param c character to convert.
  * @return the converted character, or c unchanged.
+ * @behavior Returns the small form of a letter and any other character unchanged.
  */
 int XPlus_LowercaseCharacter(int c) {
     if ((unsigned int)(c - 'A') < 26) {
@@ -908,6 +931,7 @@ int XPlus_LowercaseCharacter(int c) {
  * Parses a signed decimal integer, skipping leading spaces and one optional sign, like atoi.
  * @param text text to parse.
  * @return the parsed value.
+ * @behavior Reads a whole number, with an optional sign, from the start of a string and returns its value.
  */
 s32 XPlus_ParseDecimalInteger(u8 *text) {
     s32 value;
@@ -939,6 +963,7 @@ s32 XPlus_ParseDecimalInteger(u8 *text) {
  * Formats a signed integer as a NUL-terminated decimal string.
  * @param n value to format.
  * @param s buffer that receives the text.
+ * @behavior Writes a whole number as decimal text with a terminator into the caller's buffer.
  */
 void XPlus_FormatDecimalInteger(s32 n, char *s) {
     s32 i;
@@ -971,6 +996,7 @@ void XPlus_FormatDecimalInteger(s32 n, char *s) {
  * @param source source buffer.
  * @param bytes number of bytes to copy.
  * @return the destination.
+ * @behavior Copies a number of bytes from one block to another and returns the destination. A zero count copies nothing.
  */
 void *XPlus_CopyBytes(void *destination, const void *source, s32 bytes) {
     void *result = destination;
@@ -986,6 +1012,7 @@ void *XPlus_CopyBytes(void *destination, const void *source, s32 bytes) {
  * @param value byte value.
  * @param count number of bytes.
  * @return the destination.
+ * @behavior Sets a number of bytes of a block to one value and returns the block.
  */
 void *XPlus_FillBytes(void *destination, int value, u32 count) {
     u8 *start;
@@ -1033,6 +1060,7 @@ word_test:
  * @param value byte to find.
  * @param length number of bytes to search.
  * @return a pointer to the first match, or 0 when none is found.
+ * @behavior Points at the first byte of a buffer that equals the value, or at nothing when it is absent.
  */
 u8 *XPlus_FindByte(u8 *buffer, s32 value, s32 length) {
     u8 *cursor;
@@ -1062,6 +1090,7 @@ loop:
  * @param b second buffer.
  * @param count number of bytes to compare.
  * @return -1, 0 or 1 by the first differing byte.
+ * @behavior Orders two byte blocks, giving zero when they hold the same bytes.
  */
 s32 XPlus_CompareMemory(u8 *a, u8 *b, s32 count) {
     u8 *aCursor;
@@ -1127,6 +1156,7 @@ block_17:
  * @param length number of bytes.
  * @param crc previous CRC value.
  * @return the updated CRC.
+ * @behavior Folds a buffer into a running CRC-32 checksum, so data can be checked in several pieces.
  */
 u32 XPlus_UpdateCrc32(u8 *data, u32 length, u32 crc) {
     u32 table[256];
@@ -1161,6 +1191,7 @@ u32 XPlus_UpdateCrc32(u8 *data, u32 length, u32 crc) {
  * @param directory directory string, or 0.
  * @param name file name, or 0.
  * @param extensionArg extension, or 0.
+ * @behavior Assembles a file path from its parts, adding the separators between them where they are missing.
  */
 void XPlus_BuildPath(u8 *path, u8 *drive, u8 *directory, u8 *name, u8 *extensionArg) {
     u8 *extension = extensionArg;
@@ -1231,6 +1262,7 @@ void XPlus_BuildPath(u8 *path, u8 *drive, u8 *directory, u8 *name, u8 *extension
 /**
  * Creates a one slot message queue and posts one message, so it starts available.
  * @param messageSemaphore semaphore storage.
+ * @behavior Creates a semaphore that is free to take straight away.
  */
 void XPlus_InitializeSemaphore(void *messageSemaphore) {
     MessageSemaphore *semaphore = messageSemaphore;
@@ -1241,6 +1273,7 @@ void XPlus_InitializeSemaphore(void *messageSemaphore) {
 /**
  * Waits for and takes the semaphore's message.
  * @param queue semaphore storage address.
+ * @behavior Blocks the calling thread until the semaphore is free, then takes it.
  */
 void XPlus_AcquireSemaphore(s32 queue) {
     osRecvMesg(queue, queue + 24, 1);
@@ -1249,6 +1282,7 @@ void XPlus_AcquireSemaphore(s32 queue) {
 /**
  * Posts a message to the semaphore.
  * @param queue semaphore queue.
+ * @behavior Gives the semaphore back so a waiting thread can take it.
  */
 void XPlus_ReleaseSemaphore(s32 *queue) {
     osSendMesg(queue, 1, 1);

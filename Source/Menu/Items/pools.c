@@ -18,6 +18,11 @@ void Menu_InitMenuMessageList(void *);                    /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x20, 0x24], gap at: 0x18. */
+/**
+ * Resets a gameplay camera to its starting state.
+ * @param camera camera to reset.
+ * @behavior Sets identity view matrices, zeroes orientation, shake and effect values and restores the default viewport, so the camera starts neutral.
+ */
 void Pools_InitializeGameplayCamera(GameplayCamera *camera) {
     f32 unitValue;
     f32 zero;
@@ -126,6 +131,12 @@ static inline void resetShake_pools(CShake *entry, f32 value) {
     resetShakeAxis_pools(&entry->y);
     resetShakeAxis_pools(&entry->z);
 }
+/**
+ * Rebuilds the camera and message pools of a screen message owner.
+ * @param owner owner to rebuild.
+ * @param actorCount number of cameras wanted, capped at 4.
+ * @behavior Frees any earlier camera and message storage, then allocates and clears fresh storage for the cameras and 16 messages and puts every one on its active list.
+ */
 void Pools_ResetActorPools(ScreenMessageOwner *owner, s32 actorCount)
 {
     s32 i;
@@ -186,6 +197,11 @@ void Pools_ResetActorPools(ScreenMessageOwner *owner, s32 actorCount)
 /* Resets a screen-message owner: clears it, initialises its active, view and active-message lists,
    sets its state to 1 and its layout timer to 2, zeroes the header and storage counters, and resets the embedded
    camera through Pools_InitializeGameplayCamera and Camera_UpdateViewProjectionAndEffects. */
+/**
+ * Clears a screen message owner and sets up its embedded camera.
+ * @param actor owner to reset.
+ * @behavior Zeroes the whole owner, leaves its lists empty, and then initializes and updates its own camera.
+ */
 void Pools_ResetPlayers(ScreenMessageOwner *actor) {
 
     XPlus_FillMemory(actor, 0, 4616);
@@ -205,6 +221,11 @@ void Pools_ResetPlayers(ScreenMessageOwner *actor) {
 }
 
 /* Initialises the entry pool of the scene effects of every camera in the group's camera array, then the one of the group's own camera. */
+/**
+ * Prepares the scene effect pool of every camera in a group.
+ * @param group camera group.
+ * @behavior Resets the entry pool of each camera in the group and the pool of the group's own camera.
+ */
 void Pools_InitGroupPools(Triple *group) {
     int i;
 
@@ -216,6 +237,12 @@ void Pools_InitGroupPools(Triple *group) {
 
 /* Moves an owner's model, when it has one, from the owner's model list to its recycled list after
    finalising it through Pools_InitializeGameplayCamera. Returns the model. */
+/**
+ * Moves the owner's current model to its recycled list.
+ * @param owner draw owner.
+ * @return the model, or null when the owner has none.
+ * @behavior Resets the model, then takes it off the model list and appends it to the recycled list. An owner with no model is left unchanged.
+ */
 void *Pools_RecycleModel(struct Draw *owner) {
     void *object = owner->model;
 
@@ -228,6 +255,12 @@ void *Pools_RecycleModel(struct Draw *owner) {
 }
 
 /* Moves a pool entry from an owner's recycled list back to the front of its model list. */
+/**
+ * Brings a recycled pool entry back into use.
+ * @param object draw owner.
+ * @param value entry to move.
+ * @behavior Removes the entry from the recycled list and places it at the front of the model list.
+ */
 void Pools_TransferPoolEntry(char *object, void *value) {
     List_RemoveIntrusive(&((struct Draw *)object)->recycled, value);
     List_PrependIntrusive(&((struct Draw *)object)->model, value);

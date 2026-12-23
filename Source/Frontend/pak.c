@@ -22,6 +22,7 @@ static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
  * @param entry unused menu entry.
  * @param menu pak menu whose channel is checked.
  * @return always 1.
+ * @behavior Opens the dialog for the controller pak of the menu's channel. A failed pak check opens the fallback channel dialog instead.
  */
 s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
     s32 channel;
@@ -45,6 +46,7 @@ s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu) {
  * @param menuContext unused menu context.
  * @param menu pak menu whose channel is checked.
  * @return always 1.
+ * @behavior Accepts the prompt and opens the pak status dialog for the menu's channel, in the owning player's message list when there is one.
  */
 s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
     void *buffer;
@@ -75,6 +77,7 @@ s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu) {
  * @param entry unused menu entry.
  * @param action pak action record holding the player, controller and dialog list.
  * @return always 1.
+ * @behavior Backs out of a pak action. A scan asks for a fresh check and any other action reopens its dialog.
  */
 s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action) {
     void *dialogOwner;
@@ -99,6 +102,7 @@ s32 Pak_CancelPakAction(s32 entry, PakCancelActionView *action) {
  * Points a field's text at the primary status label when a profile load is active, otherwise at the secondary label.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Chooses the heading text for the dialog. A profile load shows the primary label and every other case shows the secondary one.
  */
 s32 Pak_SelectPakLoadHeading(struct PakActionLabelView *field) {
     if (g_pakProfileLoadActive != 0) {
@@ -113,6 +117,7 @@ s32 Pak_SelectPakLoadHeading(struct PakActionLabelView *field) {
  * Latches the prompt accepted flag once the pak on the menu's channel has changed and its status prompt succeeds.
  * @param record pak menu record.
  * @return the prompt accepted flag.
+ * @behavior Accepts the prompt once the pak on the menu's channel has been swapped and its status check succeeds.
  */
 s32 Pak_CheckPakActionChange(struct Shared_PakMenu *record) {
     if (g_frontendPakPromptAccepted == 0) {
@@ -129,6 +134,7 @@ s32 Pak_CheckPakActionChange(struct Shared_PakMenu *record) {
 
 /**
  * Sets the resource load stage to 0 and clears the prompt accepted flag.
+ * @behavior Picks the first pak operation stage and withdraws any prompt acceptance.
  */
 void Pak_SelectPakOperationZero(void) {
     g_frontendResourceLoadStage = 0;
@@ -137,6 +143,7 @@ void Pak_SelectPakOperationZero(void) {
 
 /**
  * Sets the resource load stage to 1 and clears the prompt accepted flag.
+ * @behavior Picks the second pak operation stage and withdraws any prompt acceptance.
  */
 void Pak_SelectPakOperationOne(void) {
     g_frontendResourceLoadStage = 1;
@@ -145,6 +152,7 @@ void Pak_SelectPakOperationOne(void) {
 
 /**
  * Sets the resource load stage to 2 and clears the prompt accepted flag.
+ * @behavior Picks the third pak operation stage and withdraws any prompt acceptance.
  */
 void Pak_SelectPakOperationTwo(void) {
     g_frontendResourceLoadStage = 2;
@@ -153,6 +161,7 @@ void Pak_SelectPakOperationTwo(void) {
 
 /**
  * Sets the resource load stage to 3 and clears the prompt accepted flag.
+ * @behavior Picks the fourth pak operation stage and withdraws any prompt acceptance.
  */
 void Pak_SelectPakOperationThree(void) {
     g_frontendResourceLoadStage = 3;
@@ -161,6 +170,7 @@ void Pak_SelectPakOperationThree(void) {
 
 /**
  * Sets the resource load stage to 4 and clears the prompt accepted flag.
+ * @behavior Picks the fifth pak operation stage and withdraws any prompt acceptance.
  */
 void Pak_SelectPakOperationFour(void) {
     g_frontendResourceLoadStage = 4;
@@ -171,6 +181,7 @@ void Pak_SelectPakOperationFour(void) {
  * Points a field's text at the first operation label for the current load stage, using stage 0 for any other stage.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the first line of the text that describes the current pak operation stage.
  */
 s32 Pak_SelectPakOperationTextOne(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -201,6 +212,7 @@ s32 Pak_SelectPakOperationTextOne(struct PakActionLabelView *field) {
  * Points a field's text at the second operation label for the current load stage, using stage 0 for any other stage.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the second line of the text that describes the current pak operation stage.
  */
 s32 Frontend_SelectPakOperationTextTwo(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -231,6 +243,7 @@ s32 Frontend_SelectPakOperationTextTwo(struct PakActionLabelView *field) {
  * Points a field's text at the third operation label for the current load stage, using stage 0 for any other stage.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the third line of the text that describes the current pak operation stage.
  */
 s32 Frontend_SelectPakOperationTextThree(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -261,6 +274,7 @@ s32 Frontend_SelectPakOperationTextThree(struct PakActionLabelView *field) {
  * Points a field's text at the fourth operation label for the current load stage, using stage 0 for any other stage.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the fourth line of the text that describes the current pak operation stage.
  */
 s32 Frontend_SelectPakOperationTextFour(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -291,6 +305,7 @@ s32 Frontend_SelectPakOperationTextFour(struct PakActionLabelView *field) {
  * Points a field's text at the fifth operation label for the current load stage, using stage 0 for any other stage.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the fifth line of the text that describes the current pak operation stage.
  */
 s32 Frontend_SelectPakOperationTextFive(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -321,6 +336,7 @@ s32 Frontend_SelectPakOperationTextFive(struct PakActionLabelView *field) {
  * Points a field's text at the active confirmation label for stages 1 and 2 and at the default label otherwise.
  * @param field label field to update.
  * @return always zero.
+ * @behavior Shows the confirmation label that fits the pak operation stage. Stages without a confirmation show the default label.
  */
 s32 Frontend_SelectPakConfirmationLabel(struct PakActionLabelView *field) {
     u32 state = g_frontendResourceLoadStage;

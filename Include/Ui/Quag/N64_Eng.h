@@ -4,6 +4,10 @@
 #include "Common/record.h"
 #include "Menu/gfx.h"
 
+/**
+ * Controller state of a command list menu.
+ * @behavior Holds the hold repeat state and progress counter that the linked command handlers reset and step while a list entry is held.
+ */
 typedef struct CommandListController {
     u8 padding000[8];
     struct LinkedCommandEntry *entries; /* 0x08 */

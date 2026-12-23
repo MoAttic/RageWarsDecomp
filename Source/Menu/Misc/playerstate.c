@@ -24,7 +24,10 @@
    round over through Playerai_EndRound on the menu root g_playerViewRenderContext. */
 void Playerai_EndRound(void *roundContext);
 
-/** Runs Menu_AdjustValue on a byte in menuContext->owner->controls[0x83] and writes the result back into that byte. */
+/**
+ * Marks the player slots that the pressed controllers claim.
+ * @behavior Clears the active flag of all eight player slots, then gives each slot to the controllers that press the confirm button, in controller order.
+ */
 void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
     StatusStep *status;
     PlayerSettings *settings;
@@ -48,6 +51,12 @@ void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
     }
 }
 
+/**
+ * Finds the first controller that presses the confirm button.
+ * @param out receives the controller index, or -1 when none presses it.
+ * @return the controller profile, or null when none presses it.
+ * @behavior Checks the four controllers in order and stops at the first one that confirms.
+ */
 ControllerProfile *CMenuProfile_FindConfirmingController(s32 *out) {
     s32 i;
     ControllerProfile *s;
@@ -66,6 +75,11 @@ ControllerProfile *CMenuProfile_FindConfirmingController(s32 *out) {
 }
 
 /* Counts the connected controllers; returns 0 as soon as one connected controller's player slot is not enabled. */
+/**
+ * Counts the connected controllers when every one of them has a player enabled.
+ * @return the connected count, or zero as soon as one connected controller has no enabled player.
+ * @behavior Reports zero when any connected controller is not ready, so a nonzero answer means all of them are.
+ */
 s32 CMenuProfile_CountReadyConnectedPlayers(void) {
     char *rosterRecord;
     s32 controllerIndex;
@@ -92,11 +106,19 @@ loop_1:
     goto loop_1;
 }
 
-/** Clears the global counter/flag g_profileConfirmationElapsedTime. */
+/**
+ * Restarts the round end delay.
+ * @behavior Sets the elapsed delay time back to zero.
+ */
 void CMenuProfile_ResetRoundEndDelay(void) {
     g_profileConfirmationElapsedTime = 0;
 }
 
+/**
+ * Advances the round end delay by one frame.
+ * @return one once the delay reaches 120 and the round has been ended, otherwise zero.
+ * @behavior Ends the round and clears the teams when the delay runs out.
+ */
 s32 CMenuProfile_UpdateRoundEndDelay(void) {
     f32 time;
     CGameStatus *counters;
@@ -112,22 +134,42 @@ s32 CMenuProfile_UpdateRoundEndDelay(void) {
     return 0;
 }
 
+/**
+ * Sets the label of the first team result row.
+ * @param labelItem row to label.
+ * @return zero.
+ * @behavior Points the row at the blue blood score label.
+ */
 s32 CMenuProfile_SetFirstResultLabel(MenuBuildEntry *labelItem) {
     labelItem->resource = (s32)(&g_profileBlueBloodScoreLabel);
     return 0;
 }
 
+/**
+ * Sets the label of the second team result row.
+ * @param labelItem row to label.
+ * @return zero.
+ * @behavior Points the row at the red blood score label.
+ */
 s32 CMenuProfile_SetSecondResultLabel(MenuBuildEntry *labelItem) {
     labelItem->resource = (s32)(&g_redBloodScoreText);
     return 0;
 }
 
-/* Always returns 0. */
+/**
+ * Placeholder controller selection hook.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 CMenuProfile_ControllerSelectionReturnZero(void) {
     return 0;
 }
 
-/** True if any of three flags inside the g_gameSettings.counters record are set. */
+/**
+ * Tells whether a round is under way.
+ * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
+ * @behavior Reads the match counters only and changes nothing.
+ */
 s32 CMenuProfile_HasRoundProgress(void) {
     CGameStatus *base = &g_gameSettings.counters;
     s32 result;
@@ -139,6 +181,13 @@ s32 CMenuProfile_HasRoundProgress(void) {
     return result;
 }
 
+/**
+ * Resets the controller pak profile of a player from the profile menu.
+ * @param entry menu entry, not used.
+ * @param menu menu context that holds the player slot.
+ * @return one.
+ * @behavior Clears the frag tag mode, turns the controller pak off, resets it and puts the slot in profile mode.
+ */
 s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContext *menu) {
     PakMenuSlot **slot;
 
@@ -151,6 +200,11 @@ s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContex
     return 1;
 }
 
+/**
+ * Tells whether the match counters show a saved round.
+ * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
+ * @behavior Reads the match counters only and changes nothing.
+ */
 s32 CMenuProfile_HasSavedRoundProgress(void) {
     s32 hasProgress;
     CGameStatus *state;
@@ -163,6 +217,13 @@ s32 CMenuProfile_HasSavedRoundProgress(void) {
     return hasProgress;
 }
 
+/**
+ * Steps the menu selection stored on a player's profile.
+ * @param menuItem menu entry, not used.
+ * @param menuContext menu context that holds the player.
+ * @return zero.
+ * @behavior Moves the stored selection in single steps within 0 to 10 without wrapping.
+ */
 s32 CMenuProfile_AdjustControllerSelection(void *menuItem, void *menuContext) {
     Player *p;
     u8 *bytep;
@@ -179,12 +240,20 @@ const float g_CMenuProfile_AdjustGameSpeedFactorConstantWords[2] = {
     1.0f, 0.5f,
 };
 
-/** Always returns 0. */
+/**
+ * Placeholder game speed hook.
+ * @return zero.
+ * @behavior Always returns zero and changes nothing.
+ */
 s32 CMenuProfile_GameSpeedReturnZero(void) {
     return 0;
 }
 
-/* Returns 1 if any of g_gameSettings.counters's elapsed, state or round fields is nonzero, otherwise 0. */
+/**
+ * Tells whether a round is under way before a dialog opens.
+ * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
+ * @behavior Reads the match counters only and changes nothing.
+ */
 s32 CMenuProfile_HasDialogRoundProgress(void) {
     CGameStatus *s = &g_gameSettings.counters;
     s32 result;
@@ -196,7 +265,13 @@ s32 CMenuProfile_HasDialogRoundProgress(void) {
     return result;
 }
 
-/* Clears menuContext->selectionPlayer's alternateDialogFlag flag and its characterKindView's characterKind, then forwards to Menu_OpenDialog. */
+/**
+ * Opens the primary player dialog.
+ * @param entry menu entry, not used.
+ * @param menuContext menu context that holds the selected player.
+ * @return one.
+ * @behavior Clears the alternate dialog flag and the character choice of the player, then opens the dialog.
+ */
 s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
     Obj1C *selectionPlayer;
 
@@ -207,7 +282,13 @@ s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *m
     return 1;
 }
 
-/* Sets menuContext->selectionPlayer's alternateDialogFlag flag and clears its characterKindView's characterKind, then forwards to Menu_OpenDialog. */
+/**
+ * Opens the alternate player dialog.
+ * @param entry menu entry, not used.
+ * @param menuContext menu context that holds the selected player.
+ * @return one.
+ * @behavior Sets the alternate dialog flag, clears the character choice of the player, then opens the dialog.
+ */
 s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
     Obj1C *selectionPlayer;
 
@@ -221,6 +302,13 @@ s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext 
 /* Steps the selection g_profileGameSpeedSelection through Menu_AdjustValue (a second step when Control_IsRightPressed or
    Control_IsAButtonPressed_Character reports the object's controller busy), then sets g_gameSettingsSpeedFactor to the chosen entry of the
    float table k_gameSpeedSelectionOffsets plus the offset in g_profileGameSpeedPreview, clamped between g_profileGameSpeedWrapLimit and (2.0f). */
+/**
+ * Steps the game speed selection and updates the speed factor.
+ * @param menuItem menu entry, not used.
+ * @param obj menu value that holds the controller.
+ * @return zero.
+ * @behavior Moves the selection by one step, or two when right or confirm is held, then derives a speed factor that stays between the lower limit and 2.
+ */
 s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue *obj)
 {
     f32 scale;
@@ -246,6 +334,12 @@ s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue
 }
 
 
+/**
+ * Refreshes the game speed label.
+ * @param widget label widget.
+ * @return zero.
+ * @behavior Shows the default label at the default speed, and otherwise the scaled label with the speed step number written into its end.
+ */
 s32 CMenuProfile_UpdateGameSpeedLabel(Shared_DebugWidget *widget) {
     char *text;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)

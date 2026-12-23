@@ -5,6 +5,10 @@
 struct MenuWidget;
 struct MenuListWidget;
 typedef struct Shared_OptionsScreen Shared_OptionsScreen;
+/**
+ * The options screen with its cursor, tabs, page, title, header, footer, icons, sliders, lists, state and prompt.
+ * @behavior Holds the whole state of the options screen and its message mode, which the options code reads and updates as the player moves through pages.
+ */
 struct Shared_OptionsScreen {
     u32 unknown00[7];
     union { s32 cursor; s32 shown; s32 choice; };

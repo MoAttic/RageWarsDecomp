@@ -15,6 +15,7 @@ unsigned int g_matchPackedCodeAddresses_de[3] = {
 /**
  * Wraps the two German loading hint buttons.
  * @return always zero.
+ * @behavior Wraps the two German loading hint buttons so they follow the menu layout.
  */
 s32 Match_ClearGermanLoadingHints(void) {
     SmpButton_WrapButtonWidget(469);
@@ -29,6 +30,7 @@ s32 Match_ClearGermanLoadingHints(void) {
 /**
  * Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
  * @return always zero.
+ * @behavior Acts on the focused match menu element. Starting a match clears the previous game state and reports the choice for the controller mode. Any other element returns to the previous screen.
  */
 s32 Match_HandleMatchMessage(void) {
     MarkMenuEventHandled();
@@ -93,6 +95,7 @@ s32 Match_HandleMatchMessage(void) {
 /**
  * Handles the focused match menu element: to start a match it resets the actor pools, player pool and level resources and sends a menu choice result by controller mode, or it returns the previous owner code, then returns to the previous screen.
  * @return always zero.
+ * @behavior Acts on the focused match menu element. Starting a match clears the previous game state and reports the choice for the controller mode. Any other element returns to the previous screen.
  */
 s32 Frontend_HandleMatchMenuMessage(void) {
     MarkMenuEventHandled();
@@ -146,6 +149,7 @@ s32 Frontend_HandleMatchMenuMessage(void) {
 /**
  * Sends menu choice result 11 when the previous screen owner is 11, otherwise -1, and returns to the previous screen.
  * @return always zero.
+ * @behavior Closes the match menu and returns to the screen that opened it, reporting a cancel result to that screen.
  */
 s32 Frontend_CloseMatchMenu(void) {
     MarkMenuEventHandled();
@@ -164,6 +168,7 @@ s32 Frontend_CloseMatchMenu(void) {
  * @param eventValue second event argument passed to the handler.
  * @param eventExtra third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
  */
 s32 Match_DispatchEuxMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
@@ -192,6 +197,7 @@ typedef s32 (*MatchMenuEventHandler)(void *, s32, s32, s32, s32);
  * @param eventValue second event argument passed to the handler.
  * @param eventExtra third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
@@ -215,6 +221,7 @@ s32 Frontend_DispatchMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPay
  * @param eventValue second event argument passed to the handler.
  * @param eventExtra third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a match menu event to the first row of the German table that handles it for this widget. Rows that name the wildcard kind accept any widget.
  */
 s32 Menu_DispatchGermanMatchMenuEvent(void *eventObject, s32 eventId, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;
@@ -239,6 +246,7 @@ s32 Menu_DispatchGermanMatchMenuEvent(void *eventObject, s32 eventId, s32 eventP
  * @param eventValue second event argument passed to the handler.
  * @param eventExtra third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a match menu event to the first row that handles it for this widget. Rows that name the wildcard kind accept any widget.
  */
 s32 Match_DispatchEuMatchMenuEvent(MenuWidget *pThis, s32 event, s32 eventPayload, s32 eventValue, s32 eventExtra) {
     s32 i;

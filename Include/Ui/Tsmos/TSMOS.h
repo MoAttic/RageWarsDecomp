@@ -4,6 +4,10 @@
 extern u8 g_Level_GetScreenEventTableAddress[];
 extern char s_frontendResourceArchiveNameEuX[];
 
+/**
+ * A pair of frontend state words.
+ * @behavior Groups two related frontend state values so they are stored and passed together.
+ */
 struct StatePair {
     f32 value;
     s32 state;

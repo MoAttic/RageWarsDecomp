@@ -10,6 +10,7 @@
 /**
  * Stores the idle timer value and clears the game session transition time.
  * @param value idle timer value.
+ * @behavior Sets the idle timer that decides when the attract sequence starts, and restarts the session transition time.
  */
 void Tsmos_SetIdleTimer(f32 value) {
     g_frontendTimerState.value = value;

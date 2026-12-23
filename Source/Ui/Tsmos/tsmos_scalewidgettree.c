@@ -5,6 +5,7 @@
 
 /**
  * Shuts the frontend down: destroys the screen manager, closes the resource archive, frees the frame heaps and graphics services and deactivates the controller state.
+ * @behavior Closes the frontend and releases its screens, archive and heaps, leaving the game free to start a match.
  */
 void Tsmos_ShutdownFrontend(void) {
     s32 *selected;
@@ -22,6 +23,7 @@ void Tsmos_ShutdownFrontend(void) {
  * Scales the position and size of every unscaled widget in a tree by the frontend scale factors, or sets the text scale for text widgets.
  * @param widget first widget of the tree.
  * @param parent parent of the widget.
+ * @behavior Resizes every widget of a tree once to the frontend scale, and scales text instead of size for text widgets.
  */
 void Tsmos_ScaleWidgetTree(Widget *widget, Widget *parent) {
     if (widget != 0) {

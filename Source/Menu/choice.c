@@ -43,6 +43,12 @@
 #endif
 
 /* Builds the screen state g_pakActionMenuState: allocates it, opens screen 0x39E, registers six resources, opens window 0x3A0 and stores the 0x3A1 label. */
+/**
+ * Creates the pak action choice screen.
+ * @param root root screen.
+ * @return zero.
+ * @behavior Allocates the choice state, builds the fade and choice widgets and starts the transition in.
+ */
 s32 Menu_CreatePakActionMenu(s32 root) {
     s32 screen;
     MenuWidget *window;
@@ -72,12 +78,22 @@ s32 Menu_CreatePakActionMenu(s32 root) {
 
 /* Resets a five-word record: clears the first three words, stores a value in the fourth and one
    in the fifth, then calls Tsmos_DeactivateControllerState. */
+/**
+ * Destroys the pak action choice screen.
+ * @return zero.
+ * @behavior Frees the choice state so no state remains.
+ */
 s32 Menu_DestroyPakActionMenu(void) {
     Cache_FreeMemory(g_pakActionMenuState);
     g_pakActionMenuState = 0;
     return 0;
 }
 
+/**
+ * Updates the pak action choice screen each frame.
+ * @return zero.
+ * @behavior Runs the fade transition and moves to the chosen next screen once the fade has finished.
+ */
 s32 Menu_UpdatePakActionMenu(void) {
     s32 transitionModeResult;
     s32 remainingFrames;
@@ -148,6 +164,11 @@ enum PakActionRow {
     PAK_ACTION_ROW_COUNT
 };
 
+/**
+ * Handles a choice on the pak action screen.
+ * @return zero.
+ * @behavior Marks the event handled, turns the focused row into the next screen and starts the fade out.
+ */
 s32 Menu_ChoosePakActionOption(void) {
     s32 phase;
     u32 row;
@@ -196,6 +217,11 @@ close:
     return 0;
 }
 
+/**
+ * Cancels the pak action choice screen.
+ * @return zero.
+ * @behavior Marks the event handled, sets no next screen and starts the fade out.
+ */
 s32 Menu_CancelPakActionMenu(void) {
     ChoiceMenuState *state;
 
@@ -206,6 +232,16 @@ s32 Menu_CancelPakActionMenu(void) {
     return 0;
 }
 
+/**
+ * Routes an event to the pak action screen handlers.
+ * @param menuActor actor that received the event.
+ * @param eventKind event kind.
+ * @param eventDataOne first event value.
+ * @param eventDataTwo second event value.
+ * @param eventDataThree third event value.
+ * @return the result of the handler that took the event, or zero.
+ * @behavior Looks for a handler that matches the actor and event kind, and passes the event to the first match.
+ */
 s32 Menu_DispatchPakActionEvent(void *menuActor, s32 eventKind, s32 eventDataOne, s32 eventDataTwo, s32 eventDataThree) {
     char *entry;
     s32 offset;
@@ -233,12 +269,22 @@ s32 Menu_DispatchPakActionEvent(void *menuActor, s32 eventKind, s32 eventDataOne
 }
 
 /* Returns a field of a record. */
+/**
+ * Tells whether a fade meter has finished.
+ * @param record fade meter.
+ * @return the done flag.
+ * @behavior Reads the flag only.
+ */
 s32 Menu_GetFadeMeterDone(struct Meter *record) {
     return record->done;
 }
 
-/* Sets the fade meter's direction: when the falling flag changes it stores the new direction, resets
-   the amount to 1000 for a falling meter or zero otherwise, and clears the done flag. */
+/**
+ * Sets the direction of a fade meter.
+ * @param timer fade meter.
+ * @param mode nonzero for falling, zero for rising.
+ * @behavior Changes nothing when the direction is already set. Otherwise it restarts the meter at full for a fall or empty for a rise and clears the done flag.
+ */
 void Menu_SetFadeMeterDirection(struct Meter *timer, s32 mode) {
     if (timer->falling != mode) {
         timer->falling = mode;
@@ -251,6 +297,13 @@ void Menu_SetFadeMeterDirection(struct Meter *timer, s32 mode) {
     }
 }
 
+/**
+ * Advances a fade meter by one step.
+ * @param meter fade meter.
+ * @param step amount to move.
+ * @return the done flag.
+ * @behavior Moves the amount between 0 and 1000 in its direction, updates the bar widget and marks the meter done at the end.
+ */
 s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step) {
     struct ResourceSmpFlickerCreateFlickerWidget *bar;
     s32 level;
@@ -294,6 +347,12 @@ s32 Menu_AdvanceFadeMeter(struct Meter *meter, s32 step) {
     return meter->done;
 }
 
+/**
+ * Prepares a fade meter record.
+ * @param record meter record.
+ * @param value starting value.
+ * @behavior Clears the reset state, stores the value, marks the record initialized and turns off the controller state.
+ */
 void Menu_InitializeFadeMeter(struct FadeMeterRecord *record, s32 value) {
     record->resetState[1] = 0;
     record->resetState[0] = 0;

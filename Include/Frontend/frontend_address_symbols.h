@@ -107,7 +107,10 @@ extern char *g_syraNameLocalized[];
 extern char g_joinCharacterPreviewLabelText[];
 extern struct PlayerJoinRequestEntry g_joinRequestRanks[];
 extern unsigned char g_joinRequestRankBytes[];
-/** Score thresholds for one rank, indexed by the number of active entries minus one. */
+/**
+ * Score thresholds for one rank, indexed by the number of active entries minus one.
+ * @behavior Gives the results screen the five score thresholds of a rank, so it can tell which reward a player's score reaches.
+ */
 typedef struct RewardBudgetRow {
     s32 thresholds[5];
 } RewardBudgetRow;
@@ -636,6 +639,10 @@ extern struct Pulse *g_profileResetScreen;
 extern ResidentActorEventHandler g_residentActorEventHandlers;
 extern struct GameOptions g_gameOptions;
 extern struct ResultsHeadingCharacter g_resultCharacterHeadingTranslations[];
+/**
+ * An encoded cheat text block of three header words and 168 bytes of encoded text.
+ * @behavior Holds the encoded cheat code text that the options screen decodes and shows, one block per region build.
+ */
 struct EncodedCheatText {
     unsigned int header[3];
     unsigned char text[168];
@@ -652,6 +659,10 @@ extern s32 g_frontendVideoModeVariantBit;
 extern struct ArchiveImageReleasePool g_frontendResourceTextureCount;
 extern struct StateFlags g_equipmentPrimaryWidgetIds[][19]; /* widget id per player and equipment column */
 extern u8 *g_optionsLocalizedShortcutText[]; /* options shortcut label per language */
+/**
+ * A text table entry pairing an id with its string list.
+ * @behavior Maps a text id to the strings shown for it, which menu screens look up by id.
+ */
 typedef struct TextEntry {
     s32 id;
     char **text;

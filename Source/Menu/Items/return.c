@@ -5,6 +5,10 @@
 
 #if defined(VERSION_EU) || defined(VERSION_US_REV1)
 /* Stores what Menu_ClassifyResourceRange returns for g_activeActorKind in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1. */
+/**
+ * Caches the resource range of the active actor kind for the menu return.
+ * @behavior Stores the range and marks the controller return as pending.
+ */
 void Items_CacheIdentifierBand(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
     g_controllerReturnPending = 1;
@@ -13,6 +17,10 @@ void Items_CacheIdentifierBand(void) {
 
 #if defined(VERSION_US)
 
+/**
+ * Prepares the return from the menu for the North American build.
+ * @behavior Stores the resource range of the active actor kind and marks the controller return as pending.
+ */
 void Items_PrepareMenuReturnUs(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
     g_controllerReturnPending = 1;
@@ -21,6 +29,10 @@ void Items_PrepareMenuReturnUs(void) {
 
 #if defined(VERSION_EU_X)
 
+/**
+ * Prepares the controller return for the extended European build.
+ * @behavior Stores the resource range of the active actor kind and marks the controller return as not pending.
+ */
 void Items_PrepareControllerReturnEuX(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
     g_controllerReturnPending = 0;
@@ -29,6 +41,10 @@ void Items_PrepareControllerReturnEuX(void) {
 
 #if defined(VERSION_DE)
 
+/**
+ * Prepares the return from the menu for the German build.
+ * @behavior Stores the menu code of the active actor kind and marks the controller return as pending.
+ */
 void Items_PrepareMenuReturnDe(void) {
     g_controllerReturnResourceRange = Pickup_ClassifyMenuCode(g_activeActorKind);
     g_controllerReturnPending = 1;
@@ -37,6 +53,10 @@ void Items_PrepareMenuReturnDe(void) {
 
 #if !(defined(VERSION_EU_X))
 /* Stores what Menu_ClassifyResourceRange returns for g_activeActorKind in g_controllerReturnResourceRange and sets g_controllerReturnPending to 0. */
+/**
+ * Prepares the controller return after the menu closes.
+ * @behavior Stores the resource range of the active actor kind and marks the controller return as not pending.
+ */
 void Items_PrepareControllerReturn(void) {
     g_controllerReturnResourceRange =
 #if defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)

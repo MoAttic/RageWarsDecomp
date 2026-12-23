@@ -115,6 +115,11 @@ const char g_digitDotFormat[5] =
 
 /* eu-x splits this function one word late (its leading lui sits in the
  * preceding data blob), so that version keeps the split asm. */
+/**
+ * Builds a save snapshot of the world for a player.
+ * @param player player record to snapshot.
+ * @behavior Frees any earlier snapshot buffer, allocates a new one sized for the world notes, and fills it from the player and the world state.
+ */
 void Snapshot_CreateSaveSnapshot(u8 *player) {
     s32 snapshotSize = g_worldSnapshotNoteBytes + 1552;
     s32 allocationSize;
@@ -159,6 +164,11 @@ static __inline__ Shared_Game *getSettings_snapshotCheckstatusprompt(void) {
     return &g_gameSettings;
 }
 
+/**
+ * Marks the pak notes that belong to the game save.
+ * @param menu pak menu.
+ * @behavior Walks the notes of the selected pak and flags those whose name, company and game code match the save files of this game.
+ */
 void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
     s32 ch;
     s32 i;
@@ -230,6 +240,14 @@ static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
     return result;
 }
 
+/**
+ * Checks the pak status of a channel and shows the matching prompt for a problem.
+ * @param menu pak menu.
+ * @param channel controller port to check.
+ * @param quiet nonzero skips the prompt.
+ * @return nonzero when a prompt was raised or the pak is not usable, zero when the pak is fine.
+ * @behavior Probes the pak first. A healthy pak raises no prompt, and every error status maps to its own prompt text.
+ */
 s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 quiet)
 {
     s32 result, busy, slot;
@@ -279,6 +297,11 @@ s32 Snapshot_CheckStatusPrompt(MenuPakBeginProfileLoad *menu, s32 channel, s32 q
    prompt, else probes the Controller Pak; with no pak data it saves the player's profile (flags, four words
    and eight name bytes) with its checksum and opens the note list through Snapshot_MarkSaveNotes, otherwise it
    shows the g_pakDialogDamagedPak, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability or g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt prompt. */
+/**
+ * Starts the save of a player profile to a controller pak.
+ * @param menu pak menu.
+ * @behavior Puts the pak menu into profile save mode, picks a channel and opens either the save dialog or the pak problem dialog.
+ */
 void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
     Player *owner = menu->player;
     Player *player;
@@ -343,6 +366,11 @@ void Snapshot_BeginProfileSave(Shared_PakMenu *menu) {
    otherwise probes the Controller Pak on the selected channel, falls back to Snapshot_MarkSaveNotes when
    Note_GetStatus reports none, and shows the g_pakChannelReadyMessage_SnapshotEvaluatesavechannel, g_pakDialogIdRepair_SnapshotEvaluatesavechannel or g_pakChannelNotReadyDialog_SnapshotEvaluatesavechannel prompt according to
    Note_IsChannelReady_SnapshotEvaluatesavechannel and Note_NeedsIdRepair. */
+/**
+ * Starts the load of a player profile from a controller pak.
+ * @param menu pak menu.
+ * @behavior Puts the pak menu into profile load mode, hides the note entry and opens the dialog that matches the state of the pak.
+ */
 void Snapshot_BeginProfileLoad(Shared_PakMenu *menu) {
     s32 ch;
 
@@ -394,6 +422,15 @@ static inline s32 Pak_HasNamedNote_snapshotCheckeuropeansaveavailability(char *n
     return 0;
 }
 
+/**
+ * Scores a controller pak channel as a place to save a profile.
+ * @param menu pak menu.
+ * @param ch channel to score.
+ * @param bestCh best channel so far, updated when this one is better.
+ * @param bestScore best score so far, updated when this one is better.
+ * @return zero when the channel is usable, otherwise a status code.
+ * @behavior Prefers a pak that already holds this game's notes, then one with enough free space. It updates the best choice only for a higher score.
+ */
 s32 Snapshot_EvaluateSaveChannel(void *menu, s32 ch, s32 *bestCh, s32 *bestScore) {
     s32 freeSpace;
     s32 noteCount;
@@ -513,6 +550,11 @@ static inline s32 Pak_ScanNextChannel_snapshotCheckeuropeansaveavailability(s32 
 /* Ends the availability check: refreshes the save notes unless a prompt was already accepted, then clears the scan flags. */
 
 
+/**
+ * Checks the controller paks for a save of this game.
+ * @param menu pak menu.
+ * @behavior Looks across the paks for existing notes and free space, retries on a busy pak, and stores the chosen channel and a status for the menu to act on.
+ */
 void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
     s32 firstChannel;
     s32 freeChannel;
@@ -657,6 +699,11 @@ static __inline__ void pakSetChecksum_snapshotCheckeuropeansaveavailability(s32 
 /* Opens the pak menu for a snapshot save: unless a message is pending (g_pakPlayerMessagePending), probes the channel's
    Controller Pak; a ready pak gets the save snapshot with its checksum and the note list (Snapshot_MarkSaveNotes),
    otherwise the damaged-pak (g_pakDialogDamagedPak) or g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability prompt opens. Twin of Snapshot_BeginProfileSave. */
+/**
+ * Starts the save of a world snapshot to a controller pak.
+ * @param menu pak menu.
+ * @behavior Puts the pak menu into snapshot save mode, finds a channel with room and opens the save dialog or the pak problem dialog.
+ */
 void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
     Player *owner = menu->player;
     Player *player;
@@ -702,6 +749,11 @@ void Snapshot_BeginSnapshotSave(Shared_PakMenu *menu) {
 #undef PAK_NOTE_NAME_2
 
 /* Enters pak menu mode 2: sets the mode flags, shows the g_controllerPakNotReadyDialogResource prompt when a message is pending (g_pakPlayerMessagePending), and otherwise clears the owner's 0x01000000 flag, probes the Controller Pak on the selected channel, falls back to Snapshot_MarkSaveNotes when Note_GetStatus reports none, and shows the g_pakChannelReadyMessage_SnapshotCheckstatusprompt, g_pakDialogIdRepair_SnapshotCheckeuropeansaveavailability or g_pakChannelNotReadyDialog_SnapshotCheckstatusprompt prompt according to Note_IsChannelReady_SnapshotEvaluatesavechannel and Note_NeedsIdRepair. */
+/**
+ * Starts the load of a saved snapshot block from a controller pak.
+ * @param menu pak menu.
+ * @behavior Puts the pak menu into block load mode and opens the dialog that matches the state of the selected pak, or the unavailable dialog.
+ */
 void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
 {
   Shared_PakMenu *activeMenu;
@@ -773,6 +825,14 @@ static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 chann
     }
 }
 
+/**
+ * Saves the controller record of the selected player to the pak.
+ * @param owner menu owner.
+ * @param menu pak menu.
+ * @param unusedEvent event code, not used.
+ * @return one when the event is handled.
+ * @behavior Checks the free pages of the channel first and writes the record only when it fits, otherwise it opens the not enough space dialog.
+ */
 s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 unusedEvent)
 {
     Player *player, *selectedPlayer;
@@ -837,6 +897,14 @@ static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void)
 #endif
 /* Save the snapshot only when both page and note capacity are available;
  * retain pending resources while showing the insufficient-capacity prompt. */
+/**
+ * Saves the world snapshot to the pak and closes the menu.
+ * @param owner menu owner.
+ * @param menu pak menu.
+ * @param event menu event.
+ * @return one when the event is handled.
+ * @behavior Checks the free pages and notes of the channel, writes the snapshot when it fits and otherwise shows the not enough space prompt.
+ */
 s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event) {
     Player *player, *selectedPlayer;
     char extension[8];
@@ -885,6 +953,13 @@ static __inline__ s32 pakBlockHasSize_snapshotSelectnote(ControllerPakPayload *d
 
 /* Load a Controller Pak note, validate its profile or save-block
  * checksum, and open the corresponding selection or error dialog. */
+/**
+ * Moves the note selection of the pak browser.
+ * @param selection selection index, updated in place.
+ * @param menu pak menu.
+ * @return zero.
+ * @behavior Steps to the next note that belongs to the chosen game and keeps the selection on a real note.
+ */
 s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
     u8 extension[8];
     u8 company[8];
@@ -1169,6 +1244,13 @@ static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
     return 0;
 }
 
+/**
+ * Refreshes the note label of the pak browser.
+ * @param entry text entry to fill.
+ * @param menu pak notes menu.
+ * @return zero.
+ * @behavior Writes the name, extension and size of the selected note into the label, and a blank label when there is no note.
+ */
 s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
     u8 name[16];
     u8 ext[8];
@@ -1249,6 +1331,13 @@ s32 Snapshot_UpdateNoteLabel(PakNoteTextEntry *entry, PakNotesMenu *menu) {
     return 0;
 }
 
+/**
+ * Refreshes the free space label of the pak save menu.
+ * @param entry text entry to fill.
+ * @param menu pak save menu.
+ * @return zero.
+ * @behavior Writes the free space of the chosen channel as digits into the label, and the space needed for the save when it is known.
+ */
 s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *menu) {
     Digits digits;
     s32 freeSpace;
@@ -1312,6 +1401,14 @@ s32 Snapshot_UpdateSpaceLabel(PakNoteTextEntry *entry, PakStatusPakSaveMenu *men
     return 0;
 }
 
+/**
+ * Handles the confirm action of the pak menu.
+ * @param entry menu entry, not used.
+ * @param menu pak menu.
+ * @param unusedEvent event code, not used.
+ * @return one when the action is handled.
+ * @behavior Picks the channel to use, tries the next one when a pak is busy, and opens the dialog for the save or load that the menu is in.
+ */
 s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent)
 {
     s32 ch = 0;
@@ -1400,6 +1497,13 @@ static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *me
     }
 }
 
+/**
+ * Closes the pak note browser.
+ * @param entry menu entry, not used.
+ * @param menu note browser context.
+ * @return one.
+ * @behavior Frees the snapshot and loaded note buffers and returns the player to the menu that opened the browser.
+ */
 s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
     s32 channel;
     char *label;
@@ -1478,6 +1582,13 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
 
 /* The ROM stores the clock's seconds/minutes/hours through three separate objects (no shared base
    register, each store ordered after the block load), not through g_gameSettings.counters. */
+/**
+ * Restores the world from a saved block on the pak.
+ * @param menuOwner menu owner.
+ * @param menu prompt context.
+ * @return one.
+ * @behavior Reads the saved block of the chosen channel back into the world and the player, keeping the fields that must survive a restore.
+ */
 s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
     Player *owner;
     s32 channel;
@@ -1531,6 +1642,12 @@ s32 Snapshot_RestoreSaveBlock(void *menuOwner, PakPromptContext *menu) {
    3000, 4500, 6500 and 9999 and above), and the text position is the text length from
    Menu_CountLineChars minus 11; returns 0. */
 
+/**
+ * Refreshes the rank title that matches the profile score.
+ * @param item text entry to fill.
+ * @return zero.
+ * @behavior Picks the title from score bands that start at 50, 150, 300, and so on, and copies it into the entry text.
+ */
 s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
     char *title;
     u8 *dest;
@@ -1577,6 +1694,12 @@ s32 Snapshot_UpdateScoreTitle(PakNoteTextEntry *item) {
 
 #if defined(VERSION_DE)
 /* Copies the 12-byte rank label chosen by the value g_pakProfileRankScore (banded 0, 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999) into the label's text after its fixed prefix; returns zero. */
+/**
+ * Refreshes the rank threshold label of the loaded profile.
+ * @param label label to fill.
+ * @return zero.
+ * @behavior Picks the threshold text from the same score bands as the rank title and copies it into the label.
+ */
 s32 Snapshot_UpdateThresholdLabel(PakThresholdLabel *label) {
     u32 v = g_pakLoadedProfile.values[2];
     char *src = 0;

@@ -12,6 +12,10 @@
    through Pools_ResetActorPools and Player_InitializePlayerPool, releases resource 0x24 of g_world_AchieveUpdateresultsscreen through
    Scene_LoadLevelResources, calls Cache_SetResourceActivityState with one when Cache_GetResourceActivityState reports nothing, then calls
    Cinema_ClearResponse_Optionscene, Cinema_SetLoopMode with zero and Cinema_ResetViewport. */
+/**
+ * Tears down the scene behind the options menu.
+ * @behavior Releases the cinema sequence, empties the actor and player pools and unloads the scene resources.
+ */
 void Menu_ReleaseOptionsScene(void) {
     Cinema_ReleaseSequenceContext();
     Pools_ResetActorPools(&g_playerViewRenderContext.object, 0);
@@ -25,6 +29,11 @@ void Menu_ReleaseOptionsScene(void) {
     Cinema_ResetViewport();
 }
 
+/**
+ * Selects the track shown behind the options menu.
+ * @param key track key.
+ * @behavior Sets a fixed camera field of view and aspect, then requests the track for the key and selects it in the world.
+ */
 void Menu_SetOptionsSceneSelection(int key) {
  GlobalsMenuSetOptionsSceneSelection *g = &g_gameplayCameraList;
  GameplayCamera *o = g->camera;
@@ -45,6 +54,10 @@ unsigned int k_menuOptionSceneAspectRatio[1] = {
     0x0800002A,
 };
 #endif
+/**
+ * Builds the scene behind the options menu.
+ * @behavior Configures the camera, sets up one actor pool and one player, and selects the options track in the world.
+ */
 void Menu_InitializeOptionsScene(void) {
     Menu_ConfigureOptionsCamera();
     Pools_ResetActorPools(&g_playerViewRenderContext.object, 1);
@@ -57,6 +70,10 @@ void Menu_InitializeOptionsScene(void) {
 
 /* Calls Cinema_SetLoopMode with 1, Cinema_SetResponse_Setn64Drawsplashimage with the pooled constant k_optionsCameraResponse and
    Cinema_SetViewport with 0x43, 0x4F, 0x12 and 0x80. */
+/**
+ * Sets the camera used behind the options menu.
+ * @behavior Turns on looping, sets a 45 degree response and sets a fixed viewport.
+ */
 void Menu_ConfigureOptionsCamera(void) {
     Cinema_SetLoopMode(1);
     Cinema_SetResponse((45.0f));

@@ -8,11 +8,23 @@
 
 #if defined(VERSION_US)
 
+/**
+ * Accepts a widget value and discards it.
+ * @param unusedValue value that is ignored.
+ * @return zero.
+ * @behavior Always reports zero, whatever value it is given.
+ */
 s32 Event_IgnoreWidgetValueUs(s32 unusedValue) {
     unusedValue << 0;
     return 0;
 }
 
+/**
+ * Draws the visible children of a widget, narrowing the clip rectangle to the widget bounds when the widget asks for clipping.
+ * @param widget parent widget.
+ * @param args draw context of the parent.
+ * @behavior Draws nothing when the widget bounds are off screen, and restores the previous clip rectangle after the children are drawn.
+ */
 void Event_DrawClippedWidgetChildren(void *widget, sm_dldc args) {
     NumericWidgetChildView *record = widget;
     QuadN64EngDrawNumericWidgetChildren first;

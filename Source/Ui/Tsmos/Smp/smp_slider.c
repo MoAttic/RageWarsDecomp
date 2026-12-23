@@ -40,6 +40,7 @@ extern char addrLow_SmpSlider_HighlightSliderItems[];
  * Sets the transition mode of a widget and plays the sound for mode 1 or 2.
  * @param object widget with a transition mode.
  * @param mode transition mode.
+ * @behavior Selects how a widget transitions in or out, and plays the matching sound for the two audible modes.
  */
 void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode) {
     object->modeState = mode;
@@ -57,6 +58,7 @@ void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode) 
  * Reads the transition mode of a widget.
  * @param record widget with a transition mode.
  * @return the mode.
+ * @behavior Reports the transition mode a widget is using.
  */
 s32 SmpSlider_GetTransitionMode(s32 *record) {
     return ((SliderTransitionView *)record)->modeState;
@@ -67,6 +69,7 @@ s32 SmpSlider_GetTransitionMode(s32 *record) {
 /**
  * Turns on the transition flag of a widget.
  * @param object widget to change.
+ * @behavior Lets the widget run its transition.
  */
 void SmpSlider_EnableTransition(struct Access_s32_5C *object) {
     object->field = 1;
@@ -78,6 +81,7 @@ void SmpSlider_EnableTransition(struct Access_s32_5C *object) {
 /**
  * Turns off the transition flag of a widget.
  * @param object widget to change.
+ * @behavior Stops the widget from running its transition.
  */
 void SmpSlider_DisableTransition(struct Access_s32_5C *object) {
     object->field = 0;
@@ -91,6 +95,7 @@ void SmpSlider_DisableTransition(struct Access_s32_5C *object) {
  * @param eventData1 second event argument passed to the handler.
  * @param eventData2 third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Runs the transition handler that accepts the event for this widget and returns its result, or zero when none does.
  */
 s32 SmpSlider_DispatchTransitionEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     s32 i;
@@ -112,6 +117,7 @@ s32 SmpSlider_DispatchTransitionEvent(void *widget, s32 eventId, s32 eventData0,
  * Disabled debug print that takes a target and a format and does nothing.
  * @param target unused target.
  * @param format unused format string.
+ * @behavior Accepts a debug message and discards it, because debug printing is disabled in the shipped game.
  */
 void SmpSlider_IgnoreFormattedMessage(void *target, const char *format, ...)
 {
@@ -126,6 +132,7 @@ void SmpSlider_IgnoreFormattedMessage(void *target, const char *format, ...)
  * Frees a slider controller allocation.
  * @param allocation memory to free.
  * @return always zero.
+ * @behavior Returns the slider controller's memory to the allocator and reports zero.
  */
 s32 SmpSlider_DestroyController(void *allocation) {
     Cache_FreeMemory(allocation);
@@ -134,6 +141,7 @@ s32 SmpSlider_DestroyController(void *allocation) {
 
 /**
  * Registers the event and draw handlers of the slider class, 2915, with the screen manager.
+ * @behavior Makes the screen manager route kind 2915 widgets to the slider handlers.
  */
 void SmpSlider_RegisterSliderClass(void) {
     SmSmngr_RegisterElementHandlers(2915, g_SmpSlider_DispatchSliderEventAddress, g_SmpSlider_DrawSliderWidgetAddress, 3);
@@ -145,6 +153,7 @@ void SmpSlider_RegisterSliderClass(void) {
  * @param childWidgetId resource id of the bar widget.
  * @param initialTransition number of slider steps.
  * @return the new slider widget.
+ * @behavior Turns a widget into a scroll slider that moves a bar widget along its track in discrete steps.
  */
 MenuSliderWidget *SmpSlider_CreateSliderWidget(s32 sliderWidgetId, s32 childWidgetId, s32 initialTransition) {
     MenuSliderWidget *source;
@@ -175,6 +184,7 @@ MenuSliderWidget *SmpSlider_CreateSliderWidget(s32 sliderWidgetId, s32 childWidg
  * Reads the item the scroll bar currently shows.
  * @param record scroll bar.
  * @return the item index.
+ * @behavior Reports which item the scroll bar is on.
  */
 s32 SmpSlider_GetSliderItem(s32 *record) {
     return ((Scroll *)record)->item;
@@ -187,6 +197,7 @@ s32 SmpSlider_GetSliderItem(s32 *record) {
  * Sets the scroll bar's item and moves the bar to the matching position.
  * @param scroll scroll bar.
  * @param item item index.
+ * @behavior Moves the scroll bar to the given item and slides the bar to its position.
  */
 void SmpSlider_SetSliderItem(struct Scroll *scroll, s32 item) {
     scroll->item = item;
@@ -201,6 +212,7 @@ void SmpSlider_SetSliderItem(struct Scroll *scroll, s32 item) {
  * @param eventData1 second event argument passed to the handler.
  * @param eventData2 third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Runs the slider handler that accepts the event for this widget and returns its result, or zero when none does.
  */
 s32 SmpSlider_DispatchSliderEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     s32 i;
@@ -222,6 +234,7 @@ s32 SmpSlider_DispatchSliderEvent(void *widget, s32 eventId, s32 eventData0, s32
  * Draws the visible children of a slider widget inside its clip rectangle and restores the previous clip.
  * @param widget slider widget.
  * @param args draw context holding the origin, scale, flags and alpha.
+ * @behavior Draws the visible children of the slider only inside its clip rectangle, then restores the earlier clip.
  */
 void SmpSlider_DrawSliderWidget(void *widget, Args args) {
     struct WidgetRect first;
@@ -251,6 +264,7 @@ void SmpSlider_DrawSliderWidget(void *widget, Args args) {
 /**
  * Steps the scroll bar's item down by one unless it is at zero.
  * @param scroll scroll bar.
+ * @behavior Moves the scroll bar back one item and stops at the first.
  */
 void SmpSlider_DecrementSliderItem(struct Scroll *scroll) {
     if (scroll->item > 0) {
@@ -261,6 +275,7 @@ void SmpSlider_DecrementSliderItem(struct Scroll *scroll) {
 /**
  * Steps the scroll bar's item up by one unless it is at its maximum.
  * @param scroll scroll bar.
+ * @behavior Moves the scroll bar forward one item and stops at the last.
  */
 void SmpSlider_IncrementSliderItem(struct Scroll *scroll) {
     if (scroll->item < scroll->count) {
@@ -274,6 +289,7 @@ void SmpSlider_IncrementSliderItem(struct Scroll *scroll) {
  * Sets the state to 2 and the alpha of every item not of kind 8 to 100.
  * @param menu slider whose items are dimmed.
  * @return always zero.
+ * @behavior Puts the slider into its idle state and fades every item except kind 8 items to the dim level.
  */
 s32 SmpSlider_DimSliderItems(struct SmpControlItemListView *menu) {
     struct SmpControlItemView *item;
@@ -293,6 +309,7 @@ s32 SmpSlider_DimSliderItems(struct SmpControlItemListView *menu) {
  * Sets the state to 2 and the alpha of every item not of kind 8 to 200.
  * @param menu slider whose items are highlighted.
  * @return always zero.
+ * @behavior Puts the slider into its idle state and brightens every item except kind 8 items to the highlight level.
  */
 s32 SmpSlider_HighlightSliderItems(struct SmpControlItemListView *menu) {
     struct SmpControlItemView *item;

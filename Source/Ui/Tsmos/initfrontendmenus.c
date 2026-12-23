@@ -21,6 +21,7 @@
 
 /**
  * Starts the frontend: waits for resource loads, creates the frame heaps and screen manager, opens the resource archive, registers the widget classes and sets the timers and controller state.
+ * @behavior Brings the whole frontend menu system up so that screens can be opened afterwards.
  */
 void InitFrontendMenus(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

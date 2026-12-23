@@ -21,6 +21,13 @@ const char g_gamePersistentData[21] =
     "game persistent data";
 #endif
 
+/**
+ * Copies the header of a named model of a level into a buffer.
+ * @param level level that holds the model table.
+ * @param buffer destination header.
+ * @param name model id to find.
+ * @behavior Clears the model slot of the buffer when the level has no such model, and otherwise fills the header from the model resource.
+ */
 void Scene_CopySimpleModelHeader(void *level, void *buffer, s32 name) {
     void *table;
     s32 bytes;

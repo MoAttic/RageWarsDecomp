@@ -31,6 +31,13 @@
 
 struct GameSession;
 
+/**
+ * Handles the confirm answer of the pak profile or note delete prompt.
+ * @param entry menu entry, not used.
+ * @param menu prompt context.
+ * @return one when the prompt is handled.
+ * @behavior Checks the pak status for the chosen channel and either accepts the prompt at once or goes on to load the profile or delete the note.
+ */
 s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNote *menu) {
 
     s32 ch;
@@ -71,6 +78,13 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
     return 1;
 }
 
+/**
+ * Closes the active pak prompt according to its kind.
+ * @param owner prompt owner.
+ * @param menu prompt context.
+ * @return one when the prompt closes, zero when it stays open.
+ * @behavior Leaves kind 8 open. For the other kinds it resets the pak and continues a pending profile load or save.
+ */
 s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
 
     s32 ch;
@@ -139,6 +153,14 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
     return 1;
 }
 
+/**
+ * Confirms the operation that waits behind a pak prompt.
+ * @param owner prompt owner.
+ * @param menu prompt context.
+ * @param arg extra argument of the operation.
+ * @return one when handled.
+ * @behavior Acts on the current load stage. It checks the pak, opens the follow up dialog when the check passes and otherwise probes the pak status again.
+ */
 s32 Pak_ConfirmPendingOperation(void *owner, PakPromptContext *menu, void *arg) {
 
     s32 ch;

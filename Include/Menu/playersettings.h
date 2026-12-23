@@ -5,6 +5,10 @@
 struct PakMenuSlot;
 struct SharedPlayer;
 struct PlayerSettings;
+/**
+ * Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
+ * @behavior Tells the settings screens whether a slot is in use and selected.
+ */
 struct PlayerSettings {
     char pad0[0x78];
     s8 active;
@@ -14,6 +18,10 @@ struct PlayerSettings {
 };
 
 struct StatusView;
+/**
+ * Partial view of a player status whose active flag sits at offset 0x150.
+ * @behavior Tells the menu whether a status entry is active.
+ */
 struct StatusView {
     char pad[336];
     s8 active;
@@ -43,6 +51,10 @@ struct View;
 struct AiProfile;
 
 struct MenuCMenuProfileUpdatePlayerAnimationChoice;
+/**
+ * Partial view of the profile menu with its player pointer at offset 0x1C and an input value after it.
+ * @behavior Gives the animation choice update the player it changes and the input that picked the choice.
+ */
 struct MenuCMenuProfileUpdatePlayerAnimationChoice {
     char pad[0x1C];
     struct SharedPlayer *player;
@@ -57,6 +69,10 @@ typedef struct PlayerProfileMenuContext PlayerProfileMenuContext;
 
 struct PlayerProfileMenuContext;
 struct Player;
+/**
+ * Partial view of a profile menu with its owning player at offset 0x1C and its widget slot after it.
+ * @behavior Gives profile menu handlers the player and the widget they act on.
+ */
 struct PlayerProfileMenuContext {
     char pad0[0x1C];
     struct Player *owner;
@@ -65,12 +81,20 @@ struct PlayerProfileMenuContext {
 
 
 struct GameSpeedMenuValue;
+/**
+ * Partial view of the game speed menu whose controller index sits at offset 0x20.
+ * @behavior Tells the game speed menu which controller is changing the value.
+ */
 struct GameSpeedMenuValue {
     unsigned char padding_0[32];
     int controllerIndex;
 };
 
 struct Obj1C;
+/**
+ * Partial view of a player with its dialog parameter, character kind view, dialog parent, dialog controller and alternate dialog flag.
+ * @behavior Gives the player dialog menus the fields they read to open a dialog for a player.
+ */
 struct Obj1C {
     char pad0[0x5D4];
     s32 dialogParameter;
@@ -84,6 +108,10 @@ struct Obj1C {
 
 struct PlayerDialogMenuContext;
 struct Obj1C;
+/**
+ * Partial view of a dialog menu whose selection player pointer sits at offset 0x1C.
+ * @behavior Gives dialog handlers the player whose selection they act on.
+ */
 struct PlayerDialogMenuContext {
     char pad0[0x1C];
     struct Obj1C *selectionPlayer;
@@ -110,6 +138,10 @@ typedef struct StatusView StatusView;
 
 
 struct ProfileOptions;
+/**
+ * Partial view of a profile options block whose mode byte sits at offset 0x7B.
+ * @behavior Tells the profile menu which mode a profile is set to.
+ */
 struct ProfileOptions {
     u8 pad0[0x7B];
     s8 profileMode;
@@ -117,6 +149,10 @@ struct ProfileOptions {
 
 struct ProfileModeSelectionPlayer;
 struct ProfileOptions;
+/**
+ * Partial view of a player whose profile options pointer sits at offset 0x5D8.
+ * @behavior Lets the profile mode menu reach the options of the selecting player.
+ */
 struct ProfileModeSelectionPlayer {
     u8 pad0[0x5D8];
     struct ProfileOptions *characterKindView;
@@ -124,6 +160,10 @@ struct ProfileModeSelectionPlayer {
 typedef struct ProfileModeSelectionPlayer ProfileModeSelectionPlayer;
 struct ProfileModeSelectionPlayer;
 struct ProfileModeMenuContext;
+/**
+ * Partial view of the profile mode menu whose selection player pointer sits at offset 0x1C.
+ * @behavior Gives the profile mode handlers the player whose mode is being chosen.
+ */
 struct ProfileModeMenuContext {
     u8 pad0[0x1C];
     struct ProfileModeSelectionPlayer *selectionPlayer;
@@ -133,6 +173,10 @@ struct StatusStep;
 typedef struct StatusStep StatusStep;
 
 struct StatusStep;
+/**
+ * One 150 byte player slot status record.
+ * @behavior Reserves the space of one slot status so the menu can step through a table of them.
+ */
 struct StatusStep {
     char pad[150];
 };
@@ -141,6 +185,10 @@ struct Obj1C;
 typedef struct Obj1C Obj1C;
 
 struct FlaggedRosterView;
+/**
+ * Partial view of a roster entry whose flag byte sits at offset 0x148.
+ * @behavior Lets the roster menu test the flag of an entry.
+ */
 struct FlaggedRosterView {
     char pad0[0x148];
     u8 flag;

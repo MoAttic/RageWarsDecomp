@@ -13,6 +13,10 @@ extern void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32
 extern struct PreviewWidget *Menu_SelectPreviewModel(struct MenuPreviewSelectionView *widget,int selection,int kind);
 
 void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreationParameters *params);
+/**
+ * Partial view of a menu field with its text list at offset 0x14 and its value after it.
+ * @behavior Gives menu creation the strings and value of a field.
+ */
 struct Field {
     char pad[0x14];
     char **text;

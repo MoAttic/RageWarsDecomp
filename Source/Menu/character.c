@@ -29,6 +29,12 @@ const float k_joinCycleRankUnit[1] = {
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * Opens the character selection screen.
+ * @param screen screen to build on.
+ * @return zero.
+ * @behavior Creates the selection widgets for every active player, sets their previews and starts the screen transition in.
+ */
 s32 CCharacterSelection_OpenCharacterSelectionScreen(s32 screen)
 {
   CVector3 scale;
@@ -114,6 +120,12 @@ s32 CCharacterSelection_OpenCharacterSelectionScreen(s32 screen)
 
 #if defined(VERSION_US)
 
+/**
+ * Builds the character selection menu for the North American build.
+ * @param screen screen to build on.
+ * @return zero.
+ * @behavior Creates the selection widgets for every active player, sets their previews and starts the screen transition in.
+ */
 s32 Character_CreateSelectionMenuUs(void *screen)
 {
   CVector3 scale;
@@ -199,6 +211,12 @@ s32 Character_CreateSelectionMenuUs(void *screen)
 
 #if defined(VERSION_EU)
 
+/**
+ * Builds the character selection menu for the European build.
+ * @param screen screen to build on.
+ * @return zero.
+ * @behavior Creates the selection widgets for every active player, sets their previews and starts the screen transition in.
+ */
 s32 Character_CreateSelectionMenuEuropean(void *screen)
 {
   CVector3 scale;
@@ -284,6 +302,12 @@ s32 Character_CreateSelectionMenuEuropean(void *screen)
 
 #if defined(VERSION_EU_X)
 
+/**
+ * Builds the character selection menu for the extended European build.
+ * @param screen screen to build on.
+ * @return zero.
+ * @behavior Creates the selection widgets for every active player, sets their previews and starts the screen transition in.
+ */
 s32 Character_CreateSelectionMenuEuropeanX(void *screen)
 {
   CVector3 scale;
@@ -369,6 +393,12 @@ s32 Character_CreateSelectionMenuEuropeanX(void *screen)
 
 #if defined(VERSION_DE)
 
+/**
+ * Builds the character selection menu for the German build.
+ * @param screen screen to build on.
+ * @return zero.
+ * @behavior Creates the selection widgets for every active player, sets their previews and starts the screen transition in.
+ */
 s32 Character_CreateSelectionMenuGerman(void *screen)
 {
   CVector3 scale;
@@ -453,6 +483,14 @@ s32 Character_CreateSelectionMenuGerman(void *screen)
 #endif
 
 /* Advances the selection panels, cursor highlight and character previews. */
+/**
+ * Updates the character previews each frame.
+ * @param unusedFirst argument, not used.
+ * @param unusedSecond argument, not used.
+ * @param elapsedTicks ticks since the last update.
+ * @return zero.
+ * @behavior Fades the previews in and out, advances the highlight pulse and moves each model through its enter and exit animation.
+ */
 s32 Character_UpdateCharacterPreview(s32 unusedFirst,s32 unusedSecond,s32 elapsedTicks) {
     CVector3 scale;
     f32 highlightAlpha;

@@ -2,6 +2,15 @@
 #include "Common/rg.h"
 #include "Menu/option_layouts.h"
 
+/**
+ * Refreshes an option row that depends on an unlock.
+ * @param label row to refresh.
+ * @param optionMask flag bit of the option.
+ * @param enabledText text shown when the option is on.
+ * @param disabledText text shown when the option is off.
+ * @return zero.
+ * @behavior Makes the row selectable only when the option is unlocked and shows the text that matches the current flag.
+ */
 s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText) {
     if (g_menuOptionAvailabilityFlags & optionMask) label->flags |= 0x01000000;
     else label->flags &= 0xFEFFFFFF;
@@ -11,6 +20,13 @@ s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask
 }
 
 /* Toggles the bits optionMask names in the settings flag word g_gameSettings and returns 0. */
+/**
+ * Flips game option flag bits.
+ * @param entry menu entry, not used.
+ * @param optionMask bits to flip.
+ * @return zero.
+ * @behavior Toggles each bit of the mask in the game flags.
+ */
 s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask) {
     s32 *flags = (s32 *)&g_gameSettings.flags;
 
@@ -18,6 +34,12 @@ s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask) {
     return 0;
 }
 
+/**
+ * Shows the name of the selected level.
+ * @param label label to fill.
+ * @return zero.
+ * @behavior Sets the label to the name of the level at the selected index, and to the unlocked level label for an unknown index.
+ */
 s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
     switch (g_encodedSelectedLevelIndex) {
     default:
@@ -66,6 +88,12 @@ s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
  * language table).
  * @param row Option row whose id selects the toggle and that receives the label text.
  * @return Always 0.
+ */
+/**
+ * Refreshes the label of an option toggle row.
+ * @param row option row.
+ * @return zero.
+ * @behavior Sets the row text to the enabled or disabled label of the toggle that the row id names.
  */
 s32 Menu_UpdateOptionToggleLabel(OptionRowEux *row) {
     switch (row->id) {

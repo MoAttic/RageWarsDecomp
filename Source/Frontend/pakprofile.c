@@ -140,6 +140,7 @@
  * Builds the pak profile screen: allocates its state, shows the overlay slots and panels, reveals the sprite of the requested phase, resets the four player panels and sets their starting states for the phase.
  * @param screen root widget of the screen.
  * @return always zero.
+ * @behavior Builds the pak profile screen. Its four player panels start in the states that fit the requested phase.
  */
 s32 Frontend_CreatePakProfileScreen(void *screen) {
     PakMenuController *block;
@@ -342,6 +343,7 @@ s32 Frontend_CreatePakProfileScreen(void *screen) {
  * @param eventId unused event identifier.
  * @param event event value, only 1 acts.
  * @return always zero.
+ * @behavior Runs the screen's leaving animation each frame. When it ends in the final phase the game moves to the screen that fits the controller mode.
  */
 s32 Frontend_UpdatePakScreenExit(void *element, void *eventId, s32 event) {
     s32 i;
@@ -399,6 +401,7 @@ s32 Frontend_UpdatePakScreenExit(void *element, void *eventId, s32 event) {
  * @param eventId unused event identifier.
  * @param event event passed on to the panel animation update.
  * @return always zero.
+ * @behavior Animates the two screen panels open and closed each frame. Once the close finishes the game switches screens.
  */
 s32 Frontend_UpdatePakScreenPanels(s32 element, s32 eventId, s32 event) {
     s32 readyState;
@@ -475,6 +478,7 @@ s32 Frontend_UpdatePakScreenPanels(s32 element, s32 eventId, s32 event) {
  * @param event event word, low 16 bits the player index and high 16 bits the event kind.
  * @param key key code, such as 10, 11 or 13.
  * @return always zero.
+ * @behavior Moves a player panel to its next state when confirm or back is pressed. Which state follows depends on the current phase.
  */
 s32 Frontend_HandlePakProfileInput(s32 a,s32 b,u32 event,s32 key){
     s32 index=event&65535;
@@ -590,6 +594,7 @@ s32 Frontend_HandlePakProfileInput(s32 a,s32 b,u32 event,s32 key){
 /**
  * Resets the local profile linked to a slot and relabels the slot rows when the link is in state 1.
  * @param index slot index.
+ * @behavior Clears the local profile linked to a slot and refreshes the slot's row labels.
  */
 void Frontend_ResetLinkedLocalProfile(s32 index) {
     if (g_pakProfileScreenState->links[index].state == 1) {
@@ -605,6 +610,7 @@ void Frontend_ResetLinkedLocalProfile(s32 index) {
  * @param id profile id to match.
  * @param kind profile kind to match.
  * @return the slot index 0 to 3, or -1 when none matches.
+ * @behavior Returns the profile slot that holds the given id and kind.
  */
 s32 Frontend_FindProfileOwner(s32 id, s32 kind) {
     s32 i;
@@ -623,6 +629,7 @@ s32 Frontend_FindProfileOwner(s32 id, s32 kind) {
  * Checks that every disabled profile slot owned by the given player carries that player's profile id.
  * @param player player whose slots are checked.
  * @return 1 when no such slot has a different id, otherwise 0.
+ * @behavior Tells whether every disabled slot owned by the player carries that player's profile id.
  */
 s32 Frontend_CheckOwnedProfileIds(s32 player) {
     s32 profileOffset;
@@ -647,6 +654,7 @@ s32 Frontend_CheckOwnedProfileIds(s32 player) {
  * @param first value stored as the link's player.
  * @param second value stored as the link's entry.
  * @param index link entry to fill.
+ * @behavior Records a link between a player and a profile slot and marks the link as set.
  */
 void Frontend_SetPlayerProfileLink(s32 first, s32 second, s32 index) {
     g_pakProfileScreenState->links[index].player = first;
@@ -657,6 +665,7 @@ void Frontend_SetPlayerProfileLink(s32 first, s32 second, s32 index) {
 /**
  * Event handler placeholder that ignores the event.
  * @return always zero.
+ * @behavior Does nothing and reports the event as not handled.
  */
 s32 Frontend_ReturnProfileEventZero(void) {
     return 0;
@@ -665,6 +674,7 @@ s32 Frontend_ReturnProfileEventZero(void) {
 /**
  * Frees the pak profile screen state, reactivates the controller state and sets the timer state to 1.
  * @return always zero.
+ * @behavior Closes the pak profile screen, releases its memory and returns control to the menu.
  */
 s32 Frontend_DestroyPakProfileScreen(void) {
     Cache_FreeMemory(g_pakProfileScreenState);
@@ -681,6 +691,7 @@ s32 Frontend_DestroyPakProfileScreen(void) {
  * @param message event word, low 16 bits the player index and high 16 bits the event kind.
  * @param arg event argument.
  * @return always zero.
+ * @behavior Sends a player who is entering a name back to the earlier phase with a cleared timer when the matching control event arrives.
  */
 int Frontend_ResetNameRepeatOnEvent(int element, int eventId, unsigned int message, int arg) {
     PakNameRepeatView *p = (PakNameRepeatView *)((char *)g_pakProfileScreenState + (message & 0xFFFF) * sizeof(PakProfilePanelState));
@@ -704,6 +715,7 @@ int Frontend_ResetNameRepeatOnEvent(int element, int eventId, unsigned int messa
  * @param eventData second event argument passed to the handler.
  * @param eventContext third event argument passed to the handler.
  * @return the handler's result, or zero when none matches.
+ * @behavior Routes a pak profile event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
  */
 s32 Frontend_DispatchPakProfileEvent(void *eventTarget, s32 event, s32 eventValue, s32 eventData, s32 eventContext) {
     PakProfileEventHandler *entry;
