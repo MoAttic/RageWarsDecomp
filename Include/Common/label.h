@@ -39,8 +39,6 @@ struct ModelPreview;
 
 
 
-struct FrontendPanelTransitionView;
-typedef struct FrontendPanelTransitionView FrontendPanelTransitionView;
 
 struct ModelPreview;
 
@@ -65,8 +63,6 @@ typedef struct PreviewAngleView PreviewAngleView;
 
 
 
-struct NodeFrontendAnimateSlotSelectionMenu;
-typedef struct NodeFrontendAnimateSlotSelectionMenu NodeFrontendAnimateSlotSelectionMenu;
 
 struct StridedTable;
 
@@ -86,18 +82,6 @@ struct ProfileStatisticsScreen {
 };
 
 
-
-struct NodeFrontendAnimateSlotSelectionMenu;
-/**
- * @behavior Slot selection menu node holding a style byte and the x and y screen position that the frontend animates.
- */
-struct NodeFrontendAnimateSlotSelectionMenu {
-    char pad0[0x10];
-    u8 style;
-    char pad11[0x14 - 0x11];
-    u16 x;
-    u16 y;
-};
 
 struct Label;
 struct MenuFrontendRefreshUnlockedFocusLabel;
@@ -130,37 +114,6 @@ struct OverlayWidgetListView {
 
 
 
-
-struct FrontendPanelTransitionView;
-struct NodeFrontendAnimateSlotSelectionMenu;
-/**
- * @behavior Frontend panel transition state holding the left and right slot nodes with their steps, the state, timer, fade, group nodes and alpha step.
- */
-struct FrontendPanelTransitionView {
-    char pad0[4];
-    void *handle;
-    char pad8[0xC8 - 8];
-    struct NodeFrontendAnimateSlotSelectionMenu *left;
-    char padCC[2];
-    u16 leftStep;
-    struct NodeFrontendAnimateSlotSelectionMenu *right;
-    char padD4[2];
-    u16 rightStep;
-    s32 state;
-    s32 timer;
-    s32 fade;
-    struct NodeFrontendAnimateSlotSelectionMenu *groupA;
-    struct NodeFrontendAnimateSlotSelectionMenu *cursor;
-    struct NodeFrontendAnimateSlotSelectionMenu *focus;
-    char padF0[4];
-    struct NodeFrontendAnimateSlotSelectionMenu *groupB;
-    s32 styleStep;
-    s32 styleValue;
-    struct NodeFrontendAnimateSlotSelectionMenu *groupC;
-    char pad104[3];
-    u8 alphaStep;
-    s32 clock;
-};
 
 extern void Focus_UpdateFocusCaption(void);
 

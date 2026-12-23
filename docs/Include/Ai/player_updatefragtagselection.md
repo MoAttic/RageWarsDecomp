@@ -32,18 +32,6 @@ Behavior:
 
 - The frag tag selection reaches a player's settings through this layout.
 
-### struct CachedPlayerModelView
-
-```c
-struct CachedPlayerModelView
-```
-
-A cached player model with its position and resource flags.
-
-Behavior:
-
-- The frag tag selection reads a model's position, resource key and render flags through this layout.
-
 ## Functions
 
 None.

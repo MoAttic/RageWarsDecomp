@@ -162,8 +162,8 @@ typedef struct AiController {
     struct Player * player; /* 0x0 */
     s32 current; /* 0x4 */
     s32 previous; /* 0x8 */
-    s32 mode; /* 0xC */
-    s32 fallback; /* 0x10 */
+    s32 mode; /* 0xC: requested goal node of the route */
+    s32 fallback; /* 0x10: destination node of the route */
     s32 queue[4]; /* 0x14 */
     u8 pad24[4];
     s32 routeGoal; /* 0x28 */
@@ -177,7 +177,9 @@ typedef struct AiController {
     s32 routeState; /* 0xBC */
     u8 padC0[0xF0];
     CVector3 home; /* 0x1B0 */
-    u8 pad1BC[0x14];
+    s32 linkState; /* 0x1BC: cleared when the route is rebuilt */
+    s32 selection; /* 0x1C0: set to -1 when the route is rebuilt */
+    u8 pad1C4[0xC];
     f32 reach[8]; /* 0x1D0: free distance along each wheel ray (Wheel_MeasureWheelReach) */
     f32 clearance[8]; /* 0x1F0: ground found along each wheel ray (Wheel_MeasureWheelClearance) */
     f32 length; /* 0x210: wheel ray length */

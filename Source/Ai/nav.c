@@ -981,17 +981,17 @@ s32 Nav_RebuildRequestedGoalRoute(void *controller) {
     if (base == 0) {
         return 1;
     }
-    requested = ((NavigationRouteControllerView *)controller)->requestedGoalNode;
+    requested = ((AiController *)controller)->mode;
     if (requested == -1) {
         return 1;
     }
-    current = ((NavigationRouteControllerView *)controller)->currentNode;
+    current = ((AiController *)controller)->current;
     if (current == requested) {
         return 1;
     }
-    if (((NavigationRouteControllerView *)controller)->committed == requested) {
-        link = ((NavigationRouteControllerView *)controller)->links[0];
-        if (link != -1 && ((NavigationRouteControllerView *)controller)->links[1] != -1) {
+    if (((AiController *)controller)->routeGoal == requested) {
+        link = ((AiController *)controller)->queue[0];
+        if (link != -1 && ((AiController *)controller)->queue[1] != -1) {
             if (current == link) {
                 return 1;
             }
@@ -1001,24 +1001,24 @@ s32 Nav_RebuildRequestedGoalRoute(void *controller) {
         }
     }
     Portal_ResetSearchState((CNavData *)base);
-    if (((NavigationRouteControllerView *)controller)->releaseFlags[0] != 0) {
+    if (((AiController *)controller)->behaviorStateWordA != 0) {
         Nav_SetLinkedActorNodeCosts(controller);
     }
-    if (((NavigationRouteControllerView *)controller)->releaseFlags[1] != 0) {
+    if (((AiController *)controller)->behaviorStateWordB != 0) {
         Nav_AccumulateNodeTickCosts(controller);
     }
-    if (((NavigationRouteControllerView *)controller)->releaseFlags[2] != 0) {
+    if (((AiController *)controller)->behaviorResetFlag != 0) {
         Nav_AddPickupCategoryCosts(controller);
     }
     Nav_SetPickupGoalWeights(controller);
     Route_ClearGoalList(base);
-    Nav_AddGoalNode(base, ((NavigationRouteControllerView *)controller)->requestedGoalNode);
+    Nav_AddGoalNode(base, ((AiController *)controller)->mode);
     base[6] = -1;
-    Route_SearchPathByKey(base, ((NavigationRouteControllerView *)controller)->currentNode);
-    Route_ReconstructSearchPath(base, &((NavigationRouteControllerView *)controller)->links[0], 4);
-    ((NavigationRouteControllerView *)controller)->linkState = 0;
-    ((NavigationRouteControllerView *)controller)->selection = -1;
-    ((NavigationRouteControllerView *)controller)->committed = ((NavigationRouteControllerView *)controller)->requestedGoalNode;
+    Route_SearchPathByKey(base, ((AiController *)controller)->current);
+    Route_ReconstructSearchPath(base, &((AiController *)controller)->queue[0], 4);
+    ((AiController *)controller)->linkState = 0;
+    ((AiController *)controller)->selection = -1;
+    ((AiController *)controller)->routeGoal = ((AiController *)controller)->mode;
     return 1;
 }
 
@@ -1092,19 +1092,19 @@ struct CNavData_t; extern s32 Portal_SearchRelatedGoalPath(struct CNavData_t *ob
  * @return Always 1.
  * @behavior A computer player with no direct route aims for a stepping stone node on the way to its destination.
  */
-s32 Nav_UpdateRouteIntermediateGoal(NavigationRouteControllerView *owner) {
+s32 Nav_UpdateRouteIntermediateGoal(AiController *owner) {
     s32 *base;
 
     base = &g_navigationGraph;
     if (base != 0) {
-        if (owner->destinationNode == -1) {
+        if (owner->fallback == -1) {
             return 1;
         }
-        if (owner->currentNode == owner->destinationNode) {
+        if (owner->current == owner->fallback) {
             return 1;
         }
-        if (Route_GetRouteRelation(base, owner->currentNode, owner->destinationNode) == 0) {
-            owner->requestedGoalNode = Portal_SearchRelatedGoalPath((CNavData *)base, owner->currentNode, owner->destinationNode, owner);
+        if (Route_GetRouteRelation(base, owner->current, owner->fallback) == 0) {
+            owner->mode = Portal_SearchRelatedGoalPath((CNavData *)base, owner->current, owner->fallback, owner);
         }
     }
     return 1;

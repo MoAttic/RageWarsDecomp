@@ -1809,10 +1809,10 @@ void Player_UpdatePlayerEffectLights(struct Player *player, void *actor) {
  * @param view HUD view with the viewport size.
  * @behavior The ammo counters of the power HUD slide in and show the current counts as numbers.
  */
-void Playerai_DrawAmmoCounters(PowerHudPlayer *player, Shared_HudView *view) {
+void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
     f32 sx, sy, numberScale, offset, halfWidth, x, y;
-    sx = view->width/(f32)g_hudReferenceViewportWidth;
-    sy = view->height/(f32)g_hudReferenceViewportHeight;
+    sx = view->viewWidth/(f32)g_hudReferenceViewportWidth;
+    sy = view->viewHeight/(f32)g_hudReferenceViewportHeight;
     if (Frontend_GetScreenMode() == 0) {
         numberScale = g_playerAmmoNumberScaleStandard;
         offset = g_playerAmmoNumberOffsetStandard;
@@ -1841,8 +1841,8 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, Shared_HudView *view) {
     }
     if (Playerai_GetSelectedAmmoIcon(player) != -1) {
         if (player->a.object && player->a.state && player->weapon<18) {
-            x = player->a.x*sx+view->x;
-            y = player->a.y*sy+view->y+view->height;
+            x = player->a.x*sx+view->viewLeft;
+            y = player->a.y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3050, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterAIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterANumberXOffset;
@@ -1850,8 +1850,8 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, Shared_HudView *view) {
             OnScreen_DrawSpriteNumber(player->first, x, y, sx*numberScale, sy, 1, 0, 0);
         }
         if (player->b.object && player->b.state && player->weapon<18) {
-            x = player->b.x*sx+view->x;
-            y = player->b.y*sy+view->y+view->height;
+            x = player->b.x*sx+view->viewLeft;
+            y = player->b.y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3051, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterBIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterBNumberXOffset;
@@ -1859,8 +1859,8 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, Shared_HudView *view) {
             OnScreen_DrawSpriteNumber(player->second, x, y, sx*numberScale, sy, 1, 0, 0);
         }
         if (player->c.object && player->c.state && player->weapon<18) {
-            x = player->c.x*sx+view->x;
-            y = player->c.y*sy+view->y+view->height;
+            x = player->c.x*sx+view->viewLeft;
+            y = player->c.y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3052, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterCIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterCNumberXOffset;
@@ -4505,8 +4505,8 @@ void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId) {
  * @behavior The player's secondary sound stops and no longer follows it.
  */
 void Playerai_StopSecondaryAttachedSound(void *player) {
-    SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), (void *)(((struct PlayerStartupSoundView *) player)->startupSoundNode));
-    (((struct PlayerStartupSoundView *) player)->startupSoundNode) = 0;
+    SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), ((Player *) player)->secondHandle);
+    ((Player *) player)->secondHandle = 0;
 }
 
 /**
@@ -4963,16 +4963,16 @@ void Playerai_UpdateDelayedDamage(void *player) {
     f32 remainingDelay;
     f32 previousDelay;
 
-    previousDelay = ((PlayerWeaponDelayStateView *)(player))->delayedDamageTimer;
+    previousDelay = ((Player *)(player))->pending;
     if (previousDelay > 0.0f) {
         remainingDelay = previousDelay - g_frameElapsedTime;
-        ((PlayerWeaponDelayStateView *)(player))->delayedDamageTimer = remainingDelay;
+        ((Player *)(player))->pending = remainingDelay;
         if ((remainingDelay <= 0.0f) && !(g_gameSettings.flags & 1)) {
             Barrel_FillDamagePacket(&damage,
-                          ((PlayerWeaponDelayStateView *)(player))->damageSource,
-                          ((PlayerWeaponDelayStateView *)(player))->delayedDamage + 6400,
+                          (s32)((Player *)(player))->effectSource,
+                          ((Player *)(player))->actorParts[0].active + 6400,
                           25.599998f, 0x4000, 0);
-            Playerai_ApplyDamagePacket(player, &((PlayerWeaponDelayStateView *)(player))->damageState, &damage);
+            Playerai_ApplyDamagePacket(player, &((Player *)(player))->actorParts[0].behaviorFlags, &damage);
         }
     }
 }
@@ -5374,16 +5374,16 @@ void Playerai_DrawHudSprite1FC(char *player, char *view) {
 
     Onscrn_SetupSpriteMode(g_playerHudSpriteMode);
 
-    x = ((Shared_HudView *)view)->width;
+    x = ((GameplayCamera *)view)->viewWidth;
     sx = x / (f32) g_hudReferenceViewportWidth;
     bx = sx * g_playerHudSprite1FCOffset;
 
-    y = ((Shared_HudView *)view)->height;
+    y = ((GameplayCamera *)view)->viewHeight;
     sy = y / (f32) g_hudReferenceViewportHeight;
     by = sy * g_playerHudSprite1FCOffset;
 
-    hudScreenX = ((Shared_HudView *)view)->x + x;
-    hudScreenY = ((Shared_HudView *)view)->y + y;
+    hudScreenX = ((GameplayCamera *)view)->viewLeft + x;
+    hudScreenY = ((GameplayCamera *)view)->viewTop + y;
     w = ((SharedPlayer *)player)->views5E8.view7BC_101.timer;
 
     screenX = hudScreenX + bx;
@@ -5440,18 +5440,18 @@ void Playerai_DrawHudSprite201(char *player, char *view) {
 
     Onscrn_SetupSpriteMode(g_playerHudSpriteMode);
 
-    x = ((Shared_HudView *)view)->width;
+    x = ((GameplayCamera *)view)->viewWidth;
     sx = x / (f32) g_hudReferenceViewportWidth;
     bx = sx * g_playerHudSprite201Offset;
 
-    y = ((Shared_HudView *)view)->height;
+    y = ((GameplayCamera *)view)->viewHeight;
     sy = y / (f32) g_hudReferenceViewportHeight;
     by = sy * g_playerHudSprite201Offset;
 
     cz = sy * g_playerHudSprite201HeightScale;
 
-    hudScreenX = ((Shared_HudView *)view)->x + x;
-    hudScreenY = ((Shared_HudView *)view)->y + y;
+    hudScreenX = ((GameplayCamera *)view)->viewLeft + x;
+    hudScreenY = ((GameplayCamera *)view)->viewTop + y;
     w = ((SharedPlayer *)player)->views5E8.view7BC_101.timer;
 
     screenX = hudScreenX + bx;

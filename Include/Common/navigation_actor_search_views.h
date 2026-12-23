@@ -103,30 +103,6 @@ struct Actor1DC {
 
 
 
-struct NavigationRouteControllerView;
-/**
- * @behavior Views a navigation route controller and exposes its current, requested and destination nodes, link slots, link state and release flags.
- */
-struct NavigationRouteControllerView {
-    char pad0[4];
-    s32 currentNode;
-    char pad8[4];
-    s32 requestedGoalNode;
-    s32 destinationNode;
-    s32 links[4]; /* 0x14 */
-    char pad24[4];
-    s32 committed; /* 0x28 */
-    char pad2C[0x1BC - 0x2C];
-    s32 linkState;
-    s32 selection;
-    char pad1C4[0x2F4 - 0x1C4];
-    s32 releaseFlags[3];
-};
-
-
-
-struct NavigationRouteControllerView;
-typedef struct NavigationRouteControllerView NavigationRouteControllerView;
 
 
 

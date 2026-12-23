@@ -212,18 +212,6 @@ Behavior:
 
 - Partial view of a sound player exposing the selected sound index at 0x3C and the sound state table at 0x40.
 
-### struct PlayerStartupSoundView
-
-```c
-struct PlayerStartupSoundView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player exposing its startup sound node at offset 0x11C0.
-
 ### struct SliderTransitionView
 
 ```c

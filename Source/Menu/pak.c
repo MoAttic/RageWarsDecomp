@@ -1815,7 +1815,7 @@ s32 Menu_GetMirroredMenuFrame(MenuBuildState *object) {
 void Menu_DrawAnimatedMenuSprite(MenuBuildState *e) {
     s32 frame;
     Gfx *gfx;
-    Shared_HudView *o;
+    GameplayCamera *o;
     f32 w;
     f32 h;
 
@@ -1829,12 +1829,12 @@ void Menu_DrawAnimatedMenuSprite(MenuBuildState *e) {
         Geometry_SetModePreset(21);
         o = e->context;
         gfx = g_displayListCursor++;
-        w = o->width;
-        h = o->height;
+        w = o->viewWidth;
+        h = o->viewHeight;
         gDPSetEnvColor(gfx, 255, 0, 0, 255);
         gfx = g_displayListCursor++;
         gDPSetPrimColor(gfx, 0, 0, 224, 0, 0, 255);
-        OnScreen_DrawSpriteResource(103, frame, ((Shared_HudView *)e->context)->x, ((Shared_HudView *)e->context)->y,
+        OnScreen_DrawSpriteResource(103, frame, ((GameplayCamera *)e->context)->viewLeft, ((GameplayCamera *)e->context)->viewTop,
                       w / (f32)g_hudReferenceViewportWidth * 5.0f, h / (f32)g_hudReferenceViewportHeight * 4.0f, 1);
     }
 }

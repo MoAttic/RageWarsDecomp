@@ -1,5 +1,6 @@
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
 #include "Common/game_session.h"
+#include "Common/gameplay_camera.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/font_style_and_glyph_operations.h"
 #include "../../Sdk/Include/Audio/sprintf.H"
@@ -68,7 +69,7 @@ static inline CGameStatus *hudRules(void) {
  * @param view HUD view with the viewport rectangle.
  * @behavior A player's screen shows health, lives, score, name, power ups and zoom guides, and the health flashes when hurt.
  */
-void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
+void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
     char text[16];
     f32 sx;
     f32 sy;
@@ -119,15 +120,15 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
         OnScreen_UpdateMoverScript(&player->countAnim);
         OnScreen_UpdateMoverScript(&player->squadAnim);
         Playerai_DrawAimHud(player, view);
-        if (view->flags == 0) {
+        if (view->bobSuppressed == 0) {
             Playerai_DrawAnimatedSprite(player->effect, view);
         }
         TeamSelect_DrawWeaponWheelSprites(player->strokes, view, player);
         TeamSelect_DrawTeamWheelSprites(player->trails, view, player);
         ItemMenu_DrawEntries(player->marks, player);
         Onscrn_SetupSpriteMode(g_gameSettings.hudFade);
-        sx = view->width / (f32) g_hudReferenceViewportWidth;
-        sy = view->height / (f32) g_hudReferenceViewportHeight;
+        sx = view->viewWidth / (f32) g_hudReferenceViewportWidth;
+        sy = view->viewHeight / (f32) g_hudReferenceViewportHeight;
         if (g_frontendCurrentVideoModeIndex == 0) {
             kx = ky = 1.0f;
         } else {
@@ -139,8 +140,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
             Playerai_DrawAmmoCounters(player, view);
         }
         n = (player->health + 0xFF) >> 8;
-        x = player->healthX * scaleX + view->x;
-        y = player->healthY * scaleY + view->y + view->height;
+        x = player->healthX * scaleX + view->viewLeft;
+        y = player->healthY * scaleY + view->viewTop + view->viewHeight;
         if (hudRules()->state == 0) {
             OnScreen_DrawSpriteNumber(n, x - scaleX * 3.0f, y - scaleY * 4.0f, scaleX, scaleY, 1, 0, 0);
         }
@@ -187,8 +188,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                     b = 179;
                 }
             }
-            y = view->x + view->width * 0.5f;
-            x = view->y + view->height * 0.5f;
+            y = view->viewLeft + view->viewWidth * 0.5f;
+            x = view->viewTop + view->viewHeight * 0.5f;
             Onscrn_SetupSpriteMode(250);
             gDPSetEnvColor(g_displayListCursor++, (r), (g), (b), 250);
             for (cornerIndex = 0; cornerIndex < 4; cornerIndex++) {
@@ -203,8 +204,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
             fade2 = (flashFade2 < 0.0f) ? 0.0f : flashFade2;
             player->flashAlpha = fade2;
             if (fade2 > 0.0f) {
-                y = view->x + view->width * 0.5f;
-                x = view->y + view->height * 0.5f;
+                y = view->viewLeft + view->viewWidth * 0.5f;
+                x = view->viewTop + view->viewHeight * 0.5f;
                 r = 253;
                 g = 0;
                 b = 0;
@@ -232,8 +233,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                 player->livesLast = n;
             }
             if (player->livesAnim != 0 && player->livesShown != 0) {
-                x = player->livesX * sx + view->x;
-                y = player->livesY * sy + view->y;
+                x = player->livesX * sx + view->viewLeft;
+                y = player->livesY * sy + view->viewTop;
                 OnScreen_DrawSpriteResource(300, 0, x + sx * 18.0f, y + sy * 28.0f, sx, sy, 1);
                 OnScreen_DrawSpriteResource(502, 0, x, y, sx, sy, 1);
                 OnScreen_DrawSpriteNumber(player->lives, x + sx * 30.0f, y + sy * 24.0f, sx, sy, 1, 0, 0);
@@ -243,8 +244,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
             if (n < 0) {
                 n = 0;
             }
-            x = player->livesX * scaleX + view->x;
-            y = player->livesY * scaleY + view->y;
+            x = player->livesX * scaleX + view->viewLeft;
+            y = player->livesY * scaleY + view->viewTop;
             Onscrn_SetupSpriteMode(player->alpha);
             OnScreen_DrawSpriteNumber(n, x, y + scaleY * 22.0f, scaleX, scaleY, 1, 0, 0);
             OnScreen_DrawSpriteResource(502, 0, x + scaleX * 20.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
@@ -286,8 +287,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                     frames = (*effectResource != NULL) ? **effectResource : 1;
                     Cache_UnlockResource(0, effectResource);
                 }
-                x = player->scoreX * scaleX + view->x + view->width;
-                y = player->scoreY * scaleY + view->y;
+                x = player->scoreX * scaleX + view->viewLeft + view->viewWidth;
+                y = player->scoreY * scaleY + view->viewTop;
                 if (x > 200.0f) {
                     x -= 12.0f;
                 }
@@ -398,8 +399,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                         }
                         Cache_UnlockResource(0, effectResource);
                     }
-                    x = player->countX * scaleX + view->x + view->width;
-                    y = player->countY * scaleY + view->y;
+                    x = player->countX * scaleX + view->viewLeft + view->viewWidth;
+                    y = player->countY * scaleY + view->viewTop;
                     if (x > 200.0f) {
                         x -= 12.0f;
                     }
@@ -443,8 +444,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                         }
                         Cache_UnlockResource(0, effectResource);
                     }
-                    x = player->squadX * scaleX + view->x + view->width;
-                    y = player->squadY * scaleY + view->y;
+                    x = player->squadX * scaleX + view->viewLeft + view->viewWidth;
+                    y = player->squadY * scaleY + view->viewTop;
                     if (x > 200.0f) {
                         x -= 12.0f;
                     }
@@ -474,8 +475,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                 icon = (iconFade > 255.0f) ? 255.0f : iconFade;
                 player->iconAlpha = icon;
                 if (icon > 0.0f) {
-                    x = view->x + view->width * 0.5f;
-                    y = view->y + view->height * 0.5f;
+                    x = view->viewLeft + view->viewWidth * 0.5f;
+                    y = view->viewTop + view->viewHeight * 0.5f;
                     Onscrn_SetupSpriteMode(icon);
                     OnScreen_DrawSpriteResource(521, 0, x - scaleX * 31.0f, y - scaleY * 32.0f, scaleX, scaleY, 1);
                 } else {
@@ -508,8 +509,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
                     player->statusAlpha = 255.0f;
                 }
                 if (player->statusAlpha > 0.0f) {
-                    x = view->x + view->width;
-                    y = view->y + view->height;
+                    x = view->viewLeft + view->viewWidth;
+                    y = view->viewTop + view->viewHeight;
                     level = 0;
                     if (player->boost > 0.0f) {
                         level = 1;
@@ -525,8 +526,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
         zoom = player->zoom;
         if (zoom < 1.0f) {
             step = (1.0f - g_playerReserveBounds_de[1]) * 0.25f;
-            y = view->y + view->height;
-            x = view->x;
+            y = view->viewTop + view->viewHeight;
+            x = view->viewLeft;
             limit = g_playerReserveBounds_de[1] + step;
             if (zoom < limit) {
                 level = 3;
@@ -541,8 +542,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
             OnScreen_DrawSpriteResource(523, level, x + scaleX * 10.0f, y - scaleY * 140.0f, scaleX, scaleY, 1);
         } else if (zoom > 1.0f) {
             stepOut = (g_playerReserveBounds_de[0] - 1.0f) * 0.25f;
-            y = view->y + view->height;
-            x = view->x;
+            y = view->viewTop + view->viewHeight;
+            x = view->viewLeft;
             if (g_playerReserveBounds_de[0] - stepOut < zoom) {
                 level = 3;
             } else if (g_playerReserveBounds_de[0] - (stepOut + stepOut) < zoom) {
@@ -560,8 +561,8 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
             if (player->ammo < ammo) {
                 ammo = player->ammo;
             }
-            x = view->x + view->width * 0.5f;
-            y = view->y + view->height * 0.5f;
+            x = view->viewLeft + view->viewWidth * 0.5f;
+            y = view->viewTop + view->viewHeight * 0.5f;
             for (i = 0; i < 3; i++, ammo--) {
                 Onscrn_SetupSpriteMode(ammo > 0 ? 0xFF : 64);
                 OnScreen_DrawSpriteResource(756, 0, x + g_hudPlayerMarkerHorizontalOffsets[i] * scaleX, y + scaleY * 64.0f, scaleX, scaleY, 1);

@@ -135,77 +135,77 @@ s32 Frontend_CreateSlotSelectionMenu(void *menuTree) {
  * @behavior Slides the two panels in and out and swaps the visible item groups as each phase ends. While idle the cursor pulses and follows the focus.
  */
 s32 Frontend_AnimateSlotSelectionMenu(s32 element, s32 eventId, s32 animationStep) {
-    NodeFrontendAnimateSlotSelectionMenu *node;
+    SlotSelectionWidget *node;
 
-    switch (((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state) {
+    switch (g_profileStatisticsScreen->menuPhase) {
     case 1:
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->left->x += ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->leftStep;
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->right->x -= ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->rightStep;
-        if (--((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer <= 0) {
+        g_profileStatisticsScreen->item492->unsignedX += g_profileStatisticsScreen->leftStep;
+        g_profileStatisticsScreen->item491->unsignedX -= g_profileStatisticsScreen->rightStep;
+        if (--g_profileStatisticsScreen->reservedWord <= 0) {
             SoundElement_PlayFlatSound(3705);
-            Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupA, 1);
-            SmpFlicker_StartFlicker(((FrontendPanelTransitionView *) g_profileStatisticsScreen)->fade, 4);
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state = 4;
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer = 4;
+            Widget_SetWidgetFlag08(g_profileStatisticsScreen->item486, 1);
+            SmpFlicker_StartFlicker(g_profileStatisticsScreen->lookup486, 4);
+            g_profileStatisticsScreen->menuPhase = 4;
+            g_profileStatisticsScreen->reservedWord = 4;
         }
         break;
     case 2:
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->left->x -= ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->leftStep;
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->right->x += ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->rightStep;
-        if (--((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer <= 0) {
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state = 3;
+        g_profileStatisticsScreen->item492->unsignedX -= g_profileStatisticsScreen->leftStep;
+        g_profileStatisticsScreen->item491->unsignedX += g_profileStatisticsScreen->rightStep;
+        if (--g_profileStatisticsScreen->reservedWord <= 0) {
+            g_profileStatisticsScreen->menuPhase = 3;
             MarkMenuEventHandled();
             Menu_ReturnToPreviousScreen();
             return 0;
         }
         break;
     case 4:
-        if (SmpFlicker_IsFlickerIdle(((FrontendPanelTransitionView *) g_profileStatisticsScreen)->fade) != 0) {
-            SmpFlicker_RestoreFlickerValue(((FrontendPanelTransitionView *) g_profileStatisticsScreen)->fade);
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state = 6;
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer = 4;
-            Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupB, 1);
-            Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupC, 1);
+        if (SmpFlicker_IsFlickerIdle(g_profileStatisticsScreen->lookup486) != 0) {
+            SmpFlicker_RestoreFlickerValue(g_profileStatisticsScreen->lookup486);
+            g_profileStatisticsScreen->menuPhase = 6;
+            g_profileStatisticsScreen->reservedWord = 4;
+            Widget_SetWidgetFlag08(g_profileStatisticsScreen->item512, 1);
+            Widget_SetWidgetFlag08(g_profileStatisticsScreen->item511, 1);
         }
         break;
     case 5:
         SoundElement_PlayFlatSound(3704);
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state = 2;
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer = 4;
-        Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupB, 0);
-        Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupC, 0);
-        Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupA, 0);
+        g_profileStatisticsScreen->menuPhase = 2;
+        g_profileStatisticsScreen->reservedWord = 4;
+        Widget_SetWidgetFlag08(g_profileStatisticsScreen->item512, 0);
+        Widget_SetWidgetFlag08(g_profileStatisticsScreen->item511, 0);
+        Widget_SetWidgetFlag08(g_profileStatisticsScreen->item486, 0);
         break;
     case 6:
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->styleValue += ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->styleStep;
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupC->style += ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->alphaStep;
-        Focus_ShowUnlockedEntries(((FrontendPanelTransitionView *) g_profileStatisticsScreen)->styleValue);
-        if (--((FrontendPanelTransitionView *) g_profileStatisticsScreen)->timer <= 0) {
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->groupC->style = 100;
+        g_profileStatisticsScreen->style += g_profileStatisticsScreen->reservedWord1;
+        g_profileStatisticsScreen->item511->alpha += g_profileStatisticsScreen->alphaStep;
+        Focus_ShowUnlockedEntries(g_profileStatisticsScreen->style);
+        if (--g_profileStatisticsScreen->reservedWord <= 0) {
+            g_profileStatisticsScreen->item511->alpha = 100;
             Focus_ShowUnlockedEntries(110);
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state = 3;
-            Widget_SetWidgetFlag08((SlotSelectionWidget *) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->cursor, 1);
+            g_profileStatisticsScreen->menuPhase = 3;
+            Widget_SetWidgetFlag08(g_profileStatisticsScreen->item563, 1);
         }
         break;
     case 7:
         break;
     }
 
-    if (((FrontendPanelTransitionView *) g_profileStatisticsScreen)->state == 3) {
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->clock += animationStep;
-        ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->cursor->style = Math_Cosf((f32) ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->clock * 0.0033333334f) * 30.0f + 220.0f;
-        node = SmpOverlay_GetSlotValue(((FrontendPanelTransitionView *) g_profileStatisticsScreen)->handle, 0);
-        if (node != ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->focus) {
+    if (g_profileStatisticsScreen->menuPhase == 3) {
+        g_profileStatisticsScreen->clock += animationStep;
+        g_profileStatisticsScreen->item563->alpha = Math_Cosf((f32) g_profileStatisticsScreen->clock * 0.0033333334f) * 30.0f + 220.0f;
+        node = SmpOverlay_GetSlotValue((struct SmpOverlaySlotsView *) g_profileStatisticsScreen->list, 0);
+        if (node != g_profileStatisticsScreen->focus) {
             SoundElement_PlayFlatSound(3710);
-            if (((FrontendPanelTransitionView *) g_profileStatisticsScreen)->focus != 0) {
-                ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->focus->style = 110;
+            if (g_profileStatisticsScreen->focus != 0) {
+                g_profileStatisticsScreen->focus->alpha = 110;
             }
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->focus = node;
-            node->style = 225;
+            g_profileStatisticsScreen->focus = node;
+            node->alpha = 225;
             Focus_RefreshUnlockedFocusLabel();
             Focus_UpdateFocusCaption();
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->cursor->x = node->x - 2;
-            ((FrontendPanelTransitionView *) g_profileStatisticsScreen)->cursor->y = node->y;
+            g_profileStatisticsScreen->item563->unsignedX = node->unsignedX - 2;
+            g_profileStatisticsScreen->item563->unsignedY = node->unsignedY;
         }
     }
     return 0;

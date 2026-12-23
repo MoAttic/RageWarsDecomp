@@ -44,18 +44,6 @@ Behavior:
 
 - Profile statistics screen holding a handle, an index and the formatted kills, wins, deaths, score and count text buffers.
 
-### struct NodeFrontendAnimateSlotSelectionMenu
-
-```c
-struct NodeFrontendAnimateSlotSelectionMenu
-```
-
-No docblock yet.
-
-Behavior:
-
-- Slot selection menu node holding a style byte and the x and y screen position that the frontend animates.
-
 ### struct MenuFrontendRefreshUnlockedFocusLabel
 
 ```c
@@ -79,18 +67,6 @@ No docblock yet.
 Behavior:
 
 - Partial view of an overlay widget list holding the item count followed by the item pointers.
-
-### struct FrontendPanelTransitionView
-
-```c
-struct FrontendPanelTransitionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Frontend panel transition state holding the left and right slot nodes with their steps, the state, timer, fade, group nodes and alpha step.
 
 ## Functions
 

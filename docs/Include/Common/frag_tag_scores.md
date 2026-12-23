@@ -224,18 +224,6 @@ Behavior:
 
 - Views one node of the player actor list, exposing the actor kind, its score record and the link to the next node.
 
-### struct FragTagLinkedActorView
-
-```c
-struct FragTagLinkedActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a linked player actor, exposing its resource key and flags, flags word, actor block, owner and next link.
-
 ### struct TransientPlayerWorldCounts
 
 ```c

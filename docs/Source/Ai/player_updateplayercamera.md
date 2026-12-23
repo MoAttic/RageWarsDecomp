@@ -43,7 +43,7 @@ Returns: Pointer to the counters of g_gameSettings.
 ### Player_DrawHeadsUpDisplay
 
 ```c
-void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view);
+void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view);
 ```
 
 Draws a player's HUD for one frame: health and hurt flash, lives, score, name ticker, power up icons, zoom gauge, ammo pips and team overlays.
@@ -332,6 +332,6 @@ Parameters:
 
 ## Related
 
-- Uses: [player_updatefragtagselection_data_player_updatefragtagselection_data](../../Include/Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.md), [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [player_updateplayercamera_layouts](../../Include/Ai/player_updateplayercamera_layouts.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [shared_pickupgoalnode](../../Include/Ai/shared_pickupgoalnode.md), [game_session](../../Include/Common/game_session.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [small_records](../../Include/Common/small_records.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [PLTFMCOL](../Engine/Unicol/PLTFMCOL.md), [instcol](../Engine/Unicol/instcol.md), [gregion](../Engine/gregion.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [player_updateplayercamera_layouts](../../Include/Ai/player_updateplayercamera_layouts.md), [playerai_updatedelayeddamage__player](../../Include/Ai/playerai_updatedelayeddamage__player.md), [shared_pickupgoalnode](../../Include/Ai/shared_pickupgoalnode.md), [game_session](../../Include/Common/game_session.md), [gameplay_camera](../../Include/Common/gameplay_camera.md), [player_action_and_pose_views](../../Include/Common/player_action_and_pose_views.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [small_records](../../Include/Common/small_records.md), [types](../../Include/types.md), [cteamselect](cteamselect.md), [PLTFMCOL](../Engine/Unicol/PLTFMCOL.md), [instcol](../Engine/Unicol/instcol.md), [gregion](../Engine/gregion.md)
 - Used By: [multiplayeroptions](../../Include/Common/multiplayeroptions.md), [Source/Ai/player](player.md), [Source/Menu/pak](../Menu/pak.md)
 - Related Blobs: none

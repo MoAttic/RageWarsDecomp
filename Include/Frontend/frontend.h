@@ -106,8 +106,8 @@ struct MenuWidget {
     u8 alpha;
     char pad11[0x1];
     u16 flags;
-    s16 x;
-    s16 y;
+    union { s16 x; u16 unsignedX; };
+    union { s16 y; u16 unsignedY; };
     union { s16 width; s16 w; };
     s16 height;
     char pad1C[0x2C - 0x1C];

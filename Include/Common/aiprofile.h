@@ -2,6 +2,7 @@
 #define COMMON_AIPROFILE_H
 #include "Ai/ai_shared_symbols.h"
 #include "types.h"
+#include "Common/small_records.h"
 #include "Menu/option_and_text_layer_views.h"
 struct AiProfile;
 struct GameplayCamera;
@@ -153,11 +154,12 @@ struct Player {
     u8 eventCounters[2][6]; /* +0x644, +0x64A: round-reset counters */
     s16 pose; /* 0x650 */
     u8 pad652[6];
-    f32 poseTimer; /* 0x658 */
+    union { f32 poseTimer; s32 poseStride; }; /* 0x658: the controller reset clears it as a word */
     u8 pad65C[4];
     s32 flags660; /* 0x660 */
     s32 sequenceFlags; /* +0x664: motion-transition and short-sequence gates */
-    u8 pad668[8];
+    s32 reservedWord668; /* +0x668: cleared when the controller initializes */
+    s32 reservedWord66C; /* +0x66C: cleared when the controller initializes */
     f32 damageCooldown; /* 0x670 */
     f32 europeanEffectTimer; /* 0x674: Pickup_ApplyEuropeanExtendedPowerup, powerup 1801 */
     f32 rangeTimer; /* 0x678: Player_UpdatePlayerEffectLights */
@@ -182,9 +184,9 @@ struct Player {
     f32 movementScale; /* 0x6E0 */
     f32 jumpDelay; /* +0x6E4: grounded jump delay */
     CVector3 previousPosition; /* 0x6E8 */
-    f32 heightDelta; /* 0x6F4 */
+    union { f32 heightDelta; s32 heightDeltaWord; }; /* 0x6F4: the controller reset clears it as a word */
     CVector3 previousTarget; /* 0x6F8 */
-    u8 pad704[4];
+    f32 reservedFloat704; /* +0x704: cleared when the controller initializes */
     f32 pitchBias;
     f32 pitchBlendStart;
     f32 pitchBlendTarget;
@@ -199,7 +201,7 @@ struct Player {
     f32 sideOffset; /* 0x73C: weapon side offset (x) */
     f32 baseHeight; /* 0x740 */
     f32 forwardOffset; /* 0x744: weapon forward offset (z) */
-    CVector3 velocity; /* 0x748 */
+    union { CVector3 velocity; Triple velocityWords; }; /* 0x748: the controller reset clears it as words */
     f32 velocityScale; /* 0x754 */
     s32 state758;
     s32 state75C;
@@ -207,15 +209,30 @@ struct Player {
     s16 weapon; /* 0x770 */
     u8 pad772[2];
     CVector3 requestedPosition; /* 0x774 */
-    f32 cameraOffset; /* 0x780 */
+    union { f32 cameraOffset; s32 cameraOffsetWord; }; /* 0x780: the controller reset clears it as a word */
     f32 cameraScale; /* 0x784 */
     s32 controllerMode; /* 0x788 */
     f32 controllerTimer; /* 0x78C */
-    u8 pad790[4];
+    s32 reservedWord790; /* +0x790: cleared when the controller initializes */
     void *controllerOwner; /* +0x794: controlled-actor owner */
-    u8 pad798[0x24];
+    s32 reservedWord798; /* +0x798: set to -1 when the controller initializes */
+    s32 reservedWord79C; /* +0x79C */
+    s32 reservedWord7A0; /* +0x7A0 */
+    s32 reservedWord7A4; /* +0x7A4 */
+    s32 reservedWord7A8; /* +0x7A8 */
+    s32 reservedWord7AC; /* +0x7AC */
+    union { s32 reservedWord7B0; f32 reservedFloat7B0; }; /* +0x7B0: source of the zero vector and float resets */
+    s32 reservedWord7B4; /* +0x7B4 */
+    s32 reservedWord7B8; /* +0x7B8: set to -1 when the controller initializes */
     s32 cinemaTimer; /* 0x7BC */
-    u8 pad7C0[0x28];
+    f32 reservedFloat7C0; /* +0x7C0 */
+    f32 reservedFloat7C4; /* +0x7C4 */
+    f32 reservedFloat7C8; /* +0x7C8 */
+    f32 reservedFloat7CC; /* +0x7CC */
+    f32 reservedFloat7D0; /* +0x7D0 */
+    f32 reservedFloat7D4; /* +0x7D4 */
+    CVector3 reservedVector7D8; /* +0x7D8 */
+    f32 aimScale; /* +0x7E4: reset to the initial aim scale */
     s32 chargeEnabled; /* 0x7E8: ContPad_BuildControllerState */
     f32 chargeBlend; /* 0x7EC */
     f32 chargeBlendTarget; /* 0x7F0: charge effect blend target */
@@ -224,7 +241,9 @@ struct Player {
     void *effectModel; /* +0x7FC: model entry returned for the effect */
     CVector3 effectPosition; /* +0x800: model-effect origin */
     s32 controllerEnabled; /* 0x80C */
-    u8 pad810[0x30];
+    u8 pad810[0x28];
+    f32 reservedFloat838; /* +0x838 */
+    f32 reservedFloat83C; /* +0x83C */
     f32 recoveryTime; /* +0x840: Playerai_ApplyDamageOverTime tick accumulator */
     u8 pad844[4];
     s32 collisionState; /* +0x848: landing / damage reaction state */

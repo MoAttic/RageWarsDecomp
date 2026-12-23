@@ -367,7 +367,7 @@ Parameters:
 ### Nav_UpdateRouteIntermediateGoal
 
 ```c
-s32 Nav_UpdateRouteIntermediateGoal(NavigationRouteControllerView *owner);
+s32 Nav_UpdateRouteIntermediateGoal(AiController *owner);
 ```
 
 Searches for an intermediate goal toward the destination when the current node has no direct route to it.

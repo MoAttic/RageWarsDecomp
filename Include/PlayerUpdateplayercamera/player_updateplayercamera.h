@@ -3,8 +3,8 @@
 struct LevelActor;
 s32 Player_AddAmmo(void *player, s32 slot, s32 amount);
 struct Shared_HudPlayer;
-struct Shared_HudView;
-void Player_DrawHeadsUpDisplay(struct Shared_HudPlayer *player, struct Shared_HudView *view);
+struct GameplayCamera;
+void Player_DrawHeadsUpDisplay(struct Shared_HudPlayer *player, struct GameplayCamera *view);
 struct SharedPlayer;
 struct LevelActor;
 struct SharedMovement;

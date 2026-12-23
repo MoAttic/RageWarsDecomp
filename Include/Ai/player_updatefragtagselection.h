@@ -26,27 +26,6 @@ struct PlayerSettingsOwnerView {
     struct PlayerOptions *settings; /* its name text comes first */
 };
 
-struct CachedPlayerModelView;
-/**
- * A cached player model with its position and resource flags.
- * @behavior The frag tag selection reads a model's position, resource key and render flags through this layout.
- */
-struct CachedPlayerModelView {
-    char pad0[0x8];
-    f32 positionX;
-    char pad8[0x10 - 0x8 - sizeof(f32)];
-    f32 positionZ;
-    char pad10[0xC4 - 0x10 - sizeof(f32)];
-    s32 resourceKey;
-    char padC4[0xD0 - 0xC4 - sizeof(s32)];
-    s32 resourceFlags;
-    char padD0[0x100 - 0xD0 - sizeof(s32)];
-    s32 renderFlags;
-    char pad100[0x1D8 - 0x100 - sizeof(s32)];
-    void * player;
-};
-typedef struct CachedPlayerModelView CachedPlayerModelView;
-
 #include "types.h"
 
 struct Round;

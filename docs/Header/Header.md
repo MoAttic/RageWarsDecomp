@@ -107,12 +107,6 @@ Page: [searchnode](../Include/Ai/Nav/searchnode.md)
 
 - [searchnode struct ObjRecAt28V2](../Include/Ai/Nav/searchnode.md#struct-objrecat28v2): An object record with its state word.
 
-## Include/Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h
-
-Page: [player_updatefragtagselection_data_player_updatefragtagselection_data](../Include/Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.md)
-
-- [player_updatefragtagselection_data_player_updatefragtagselection_data struct Shared_HudView](../Include/Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.md#struct-shared_hudview): A HUD view with its flags and screen rectangle.
-
 ## Include/Ai/Player/playerai_entermovingsequencestate_data.h
 
 Page: [playerai_entermovingsequencestate_data](../Include/Ai/Player/playerai_entermovingsequencestate_data.md)
@@ -196,7 +190,6 @@ Page: [player_updatefragtagselection](../Include/Ai/player_updatefragtagselectio
 
 - [player_updatefragtagselection struct Block](../Include/Ai/player_updatefragtagselection.md#struct-block): A world block with its flags and value.
 - [player_updatefragtagselection struct PlayerSettingsOwnerView](../Include/Ai/player_updatefragtagselection.md#struct-playersettingsownerview): A player's owner record with its settings pointer.
-- [player_updatefragtagselection struct CachedPlayerModelView](../Include/Ai/player_updatefragtagselection.md#struct-cachedplayermodelview): A cached player model with its position and resource flags.
 
 ## Include/Ai/player_updateplayercamera.h
 
@@ -848,7 +841,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct IntegerStateB4C](../Include/Common/frag_tag_scores.md#struct-integerstateb4c): No docblock yet.
 - [frag_tag_scores struct Game](../Include/Common/frag_tag_scores.md#struct-game): No docblock yet.
 - [frag_tag_scores struct ActorNode](../Include/Common/frag_tag_scores.md#struct-actornode): No docblock yet.
-- [frag_tag_scores struct FragTagLinkedActorView](../Include/Common/frag_tag_scores.md#struct-fragtaglinkedactorview): No docblock yet.
 - [frag_tag_scores struct TransientPlayerWorldCounts](../Include/Common/frag_tag_scores.md#struct-transientplayerworldcounts): No docblock yet.
 - [frag_tag_scores struct FadeEmitterView](../Include/Common/frag_tag_scores.md#struct-fadeemitterview): No docblock yet.
 - [frag_tag_scores struct MenuWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-menuweaponsupdateworldplayers): No docblock yet.
@@ -1052,10 +1044,8 @@ Page: [label](../Include/Common/label.md)
 - [label struct Object49C](../Include/Common/label.md#struct-object49c): No docblock yet.
 - [label struct PreviewAngleView](../Include/Common/label.md#struct-previewangleview): No docblock yet.
 - [label struct ProfileStatisticsScreen](../Include/Common/label.md#struct-profilestatisticsscreen): No docblock yet.
-- [label struct NodeFrontendAnimateSlotSelectionMenu](../Include/Common/label.md#struct-nodefrontendanimateslotselectionmenu): No docblock yet.
 - [label struct MenuFrontendRefreshUnlockedFocusLabel](../Include/Common/label.md#struct-menufrontendrefreshunlockedfocuslabel): No docblock yet.
 - [label struct OverlayWidgetListView](../Include/Common/label.md#struct-overlaywidgetlistview): No docblock yet.
-- [label struct FrontendPanelTransitionView](../Include/Common/label.md#struct-frontendpaneltransitionview): No docblock yet.
 
 ## Include/Common/legacy_collision_actor.h
 
@@ -1430,7 +1420,6 @@ Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_
 
 - [navigation_actor_search_views struct NavigationActorSearchStateView](../Include/Common/navigation_actor_search_views.md#struct-navigationactorsearchstateview): No docblock yet.
 - [navigation_actor_search_views struct Actor1DC](../Include/Common/navigation_actor_search_views.md#struct-actor1dc): No docblock yet.
-- [navigation_actor_search_views struct NavigationRouteControllerView](../Include/Common/navigation_actor_search_views.md#struct-navigationroutecontrollerview): No docblock yet.
 - [navigation_actor_search_views struct NavigationActorListEntryView](../Include/Common/navigation_actor_search_views.md#struct-navigationactorlistentryview): No docblock yet.
 - [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): No docblock yet.
 
@@ -2313,7 +2302,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct PaddedFloatView](../Include/Common/vector4f.md#struct-paddedfloatview): No docblock yet.
 - [vector4f struct WeaponActionRecord](../Include/Common/vector4f.md#struct-weaponactionrecord): No docblock yet.
 - [vector4f struct SoundPlayerStateTableView](../Include/Common/vector4f.md#struct-soundplayerstatetableview): No docblock yet.
-- [vector4f struct PlayerStartupSoundView](../Include/Common/vector4f.md#struct-playerstartupsoundview): No docblock yet.
 - [vector4f struct SliderTransitionView](../Include/Common/vector4f.md#struct-slidertransitionview): No docblock yet.
 - [vector4f struct Owner](../Include/Common/vector4f.md#struct-owner): No docblock yet.
 
@@ -3949,9 +3937,7 @@ Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpol
 Page: [player_controller_reset_views](../Include/Render/player_controller_reset_views.md)
 
 - [player_controller_reset_views struct PlayerMarkerPrismView](../Include/Render/player_controller_reset_views.md#struct-playermarkerprismview): Player fields of the marker prism.
-- [player_controller_reset_views struct PlayerControllerReleaseView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerreleaseview): Player fields cleared when the controller is released.
 - [player_controller_reset_views struct Cursor](../Include/Render/player_controller_reset_views.md#struct-cursor): Animation cursor.
-- [player_controller_reset_views struct PlayerControllerResetStateView](../Include/Render/player_controller_reset_views.md#struct-playercontrollerresetstateview): Player state byte.
 - [player_controller_reset_views struct CompactAnimationState](../Include/Render/player_controller_reset_views.md#struct-compactanimationstate): Compact animation state of a player.
 - [player_controller_reset_views struct AnimationSprite](../Include/Render/player_controller_reset_views.md#struct-animationsprite): Sprite driven by an animation.
 
@@ -4001,7 +3987,6 @@ Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_init
 
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerCounterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkercounterview): Player event counter of the force marker.
 - [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
-- [weapon_initializechargeandstartupcues_data struct PlayerWeaponDelayStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapondelaystateview): Player fields of the delayed damage.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): Player field that selects the force marker model.
 - [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): Player field of the weapon transition.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): Player view matrix of the force marker.

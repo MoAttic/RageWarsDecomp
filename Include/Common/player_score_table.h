@@ -71,9 +71,6 @@ struct PlayerEffectTimerSet;
 
 
 
-struct PlayerWeaponDelayStateView;
-
-
 
 struct PlayerForceMarkerHandleView;
 
@@ -114,8 +111,6 @@ extern float g_playerImpulseScale;
 
 struct PlayerLoopingSoundHandleView;
 
-struct PlayerWeaponDelayStateView;
-typedef struct PlayerWeaponDelayStateView PlayerWeaponDelayStateView;
 
 struct Context;
 typedef struct Context Context;

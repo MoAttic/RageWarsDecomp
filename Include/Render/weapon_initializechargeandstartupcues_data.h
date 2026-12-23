@@ -20,20 +20,6 @@ struct PlayerEffectTimerSet {
     Timer timers[5];
 };
 /**
- * Player fields of the delayed damage.
- * @behavior Weapon code reads the damage state, delayed damage, its timer and the source through this layout.
- */
-struct PlayerWeaponDelayStateView {
-    char pad0[0x170];
-    char damageState;
-    char pad170[0x174 - 0x170 - sizeof(char)];
-    s32 delayedDamage;
-    char pad174[0x11E4 - 0x174 - sizeof(s32)];
-    f32 delayedDamageTimer;
-    char pad11E4[0x13E0 - 0x11E4 - sizeof(f32)];
-    s32 damageSource;
-};
-/**
  * Player field that selects the force marker model.
  * @behavior Weapon startup reads the model selector through this layout.
  */

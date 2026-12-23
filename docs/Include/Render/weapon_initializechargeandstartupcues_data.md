@@ -32,18 +32,6 @@ Behavior:
 
 - Weapon startup reads the five effect timers through this layout.
 
-### struct PlayerWeaponDelayStateView
-
-```c
-struct PlayerWeaponDelayStateView
-```
-
-Player fields of the delayed damage.
-
-Behavior:
-
-- Weapon code reads the damage state, delayed damage, its timer and the source through this layout.
-
 ### struct PlayerForceMarkerHandleView
 
 ```c

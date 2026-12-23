@@ -1620,9 +1620,6 @@ struct SettingsE {
 
 
 
-struct PlayerStartupSoundView;
-typedef struct PlayerStartupSoundView PlayerStartupSoundView;
-
 struct SoundPlayerStateTableView;
 typedef struct SoundPlayerStateTableView SoundPlayerStateTableView;
 
@@ -1751,14 +1748,6 @@ struct Shared_PoseContext;
 #endif
 
 
-struct PlayerStartupSoundView;
-/**
- * @behavior Partial view of a player exposing its startup sound node at offset 0x11C0.
- */
-struct PlayerStartupSoundView {
-    unsigned char padding_0[4544];
-    s32 startupSoundNode;
-};
 
 
 

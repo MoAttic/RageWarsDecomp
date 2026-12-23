@@ -32,18 +32,6 @@ Behavior:
 
 - Views an actor record and exposes the info string table pointer at offset 0x1D8.
 
-### struct NavigationRouteControllerView
-
-```c
-struct NavigationRouteControllerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a navigation route controller and exposes its current, requested and destination nodes, link slots, link state and release flags.
-
 ### struct NavigationActorListEntryView
 
 ```c

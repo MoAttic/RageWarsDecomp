@@ -933,7 +933,7 @@ s32 Geometry_ApplyMaterialLighting(void *model, void *lights, ModelMaterial *mat
     if (g_geometryViewEffect != 0 && (material->flagWord & 0x8000)) {
         Graphu64_UnpackFixedMatrix((f32 *)matrix, model);
         Graphu64_GetMatrixTranslation((f32 *)matrix, &position);
-        Graphu64_SubtractVectors(&direction, &((PlayerControllerReleaseView *)Playerai_GetFirstPlayer(&g_playerViewRenderContext))->previousPosition, &position);
+        Graphu64_SubtractVectors(&direction, &((struct Player *)Playerai_GetFirstPlayer(&g_playerViewRenderContext))->previousPosition, &position);
         Graphu64_NormalizeVec3(&direction);
         {
             Gfx *cmd;

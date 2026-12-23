@@ -108,9 +108,6 @@ struct SubActor {
     u8 waitState;
 };
 
-struct FragTagLinkedActorView;
-typedef struct FragTagLinkedActorView FragTagLinkedActorView;
-
 struct PlayerProfileView;
 /**
  * @behavior Views a player profile, exposing the difficulty byte at offset 0x93.
@@ -322,25 +319,6 @@ struct Receiver;
 typedef struct Receiver Receiver;
 
 struct ObjRecV5;
-
-struct FragTagLinkedActorView;
-/**
- * @behavior Views a linked player actor, exposing its resource key and flags, flags word, actor block, owner and next link.
- */
-struct FragTagLinkedActorView {
-    char pad0[0xC4];
-    s32 resourceKey;
-    char padC4[0xD0 - 0xC4 - sizeof(s32)];
-    s32 resourceFlags;
-    char padD0[0x100 - 0xD0 - sizeof(s32)];
-    s32 flags;
-    char pad100[0x2E8 - 0x100 - sizeof(s32)];
-    char actorBlock;
-    char pad2E8[0x5DC - 0x2E8 - sizeof(char)];
-    void * owner;
-    char pad5DC[0x16E0 - 0x5DC - sizeof(void*)];
-    void * next;
-};
 
 extern float g_playerTargetFacingNegativeWrapThreshold;
 

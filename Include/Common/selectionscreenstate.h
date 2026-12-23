@@ -102,23 +102,23 @@ struct SlotSelectionMenuBlock {
     s32 list;
     struct RecordFrontendSetPreviewModel record;
     char pad40[0xC8 - 0x40];
-    SlotSelectionWidget *item492;
-    s32 round492;
-    SlotSelectionWidget *item491;
-    s32 round491;
-    s32 menuPhase;
-    s32 reservedWord;
+    SlotSelectionWidget *item492; /* 0xC8: left panel */
+    union { s32 round492; struct { u16 round492High; u16 leftStep; }; }; /* 0xCC: slide step of the left panel in the low half */
+    SlotSelectionWidget *item491; /* 0xD0: right panel */
+    union { s32 round491; struct { u16 round491High; u16 rightStep; }; }; /* 0xD4: slide step of the right panel in the low half */
+    s32 menuPhase; /* 0xD8: transition state */
+    s32 reservedWord; /* 0xDC: transition timer */
     s32 lookup486;
     SlotSelectionWidget *item486;
     SlotSelectionWidget *item563;
-    s32 focus;
+    SlotSelectionWidget *focus;
     SlotSelectionWidget *item510;
     SlotSelectionWidget *item512;
-    s32 reservedWord1;
+    s32 reservedWord1; /* 0xF8: style step */
     s32 style;
     SlotSelectionWidget *item511;
-    s32 reservedWord2;
-    s32 player;
+    union { s32 reservedWord2; struct { u8 reservedWord2High[3]; u8 alphaStep; }; }; /* 0x104: alpha step in the low byte */
+    union { s32 player; s32 clock; }; /* 0x108: profile index, then the elapsed animation clock */
     s32 activeSlot;
 };
 typedef struct SlotSelectionMenuBlock SlotSelectionMenuBlock;

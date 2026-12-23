@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_updatefragtagselection_data_player_updatefragtagselection_data.md) | [Up](../../../Home.md) | [Next](playerai_findtransientplayer.md)
+[Prev](../Nav/Patrol/patrol.md) | [Up](../../../Home.md) | [Next](playerai_findtransientplayer.md)
 
 # playerai_entermovingsequencestate_data
 

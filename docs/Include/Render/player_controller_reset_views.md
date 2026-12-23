@@ -20,18 +20,6 @@ Behavior:
 
 - Controller reset reads the marker and writes the view and marker matrices through this layout.
 
-### struct PlayerControllerReleaseView
-
-```c
-struct PlayerControllerReleaseView
-```
-
-Player fields cleared when the controller is released.
-
-Behavior:
-
-- Controller release reads and clears the player's position, speeds, landing and active flags through this layout.
-
 ### struct Cursor
 
 ```c
@@ -43,18 +31,6 @@ Animation cursor.
 Behavior:
 
 - Animation code reads the state, clip, frame and previous frame of the cursor from this record.
-
-### struct PlayerControllerResetStateView
-
-```c
-struct PlayerControllerResetStateView
-```
-
-Player state byte.
-
-Behavior:
-
-- Controller reset reads the player's state through this layout.
 
 ### struct CompactAnimationState
 

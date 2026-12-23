@@ -137,14 +137,14 @@ typedef struct MenuSpriteElement MenuSpriteElement;
 struct MenuItemTrailingPairView;
 
 struct MenuSpriteElement;
-struct Shared_HudView;
+struct GameplayCamera;
 /**
  * Partial view of a menu sprite element with its owner hud, animation frame and active flag.
  * @behavior Lets the menu animate a sprite by reading its frame and active flag and finding the hud that owns it.
  */
 struct MenuSpriteElement {
     char pad0[0x40];
-    struct Shared_HudView *owner;
+    struct GameplayCamera *owner;
     char pad44[0x184];
     s32 frame;
     s32 active;

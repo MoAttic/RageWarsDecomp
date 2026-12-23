@@ -501,7 +501,7 @@ void Weapon_ReleaseHandlesAndExitState39(void *weaponActor) {
 void Weapon_PlayStartupCue9E2(void *weaponActor) {
     void *weaponOwner;
     weaponOwner = (((struct LevelActor *) ((s8 *) weaponActor))->controller);
-    if ((((struct PlayerStartupSoundView *) ((s8 *) weaponOwner))->startupSoundNode) == 0) {
+    if (((Player *) ((s8 *) weaponOwner))->secondHandle == 0) {
         Playerai_StartSecondaryAttachedSound(weaponOwner, 2530);
     }
 }
@@ -802,7 +802,7 @@ void Weapon_RequestReleaseOnEnabledEvent(void *actor, struct WeaponEventSource *
 void Weapon_PlayStartupCue80C(void *weaponActor) {
     void *weaponOwner;
     weaponOwner = (((struct LevelActor *) ((s8 *) weaponActor))->controller);
-    if ((((struct PlayerStartupSoundView *) ((s8 *) weaponOwner))->startupSoundNode) == 0) {
+    if (((Player *) ((s8 *) weaponOwner))->secondHandle == 0) {
         Playerai_StartSecondaryAttachedSound(weaponOwner, 2060);
     }
 }
