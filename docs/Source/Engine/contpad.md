@@ -56,7 +56,7 @@ Note: The ROM keeps two pieces of dead source: a first per-mode table choice tha
 ### ContPad_InitControllerInput
 
 ```c
-void ContPad_InitControllerInput(struct AnimationResourceHandleView *input, s32 attributes);
+void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes);
 ```
 
 Resets a controller input record and attaches its controller profile.

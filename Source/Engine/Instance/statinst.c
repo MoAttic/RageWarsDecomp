@@ -589,11 +589,11 @@ void Statinst_RegisterGeometryResources(void *owner, void *camera) {
  * @param object Static instance.
  * @return The model index.
  */
-int Statinst_GetPropModelIndex(char *object) {
-    if (((ActorResourceStatusView *)(object))->statusFlags & 0x40) {
+int Statinst_GetPropModelIndex(struct ObjA *object) {
+    if (object->flagsD8 & 0x40) {
         return 0;
     }
-    return ((struct GeometryVariantByteView *) ((ActorResourceStatusView *) object)->geometryVariant)->propModelIndex;
+    return object->descriptor->argument;
 }
 
 /**

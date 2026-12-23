@@ -19,29 +19,4 @@ struct ALPlayer_s14 {
 
 typedef struct ALPlayer_s14 ALPlayer_s14;
 
-/**
- * Voice channel filter link.
- * @behavior A filter points at its source and its handler and parameter setter.
- */
-struct AudioVoiceChannelFilterView {
-    struct AudioVoiceChannelFilterView *source;
-    void *handler;
-    ALSetParam setParam;
-};
-
-typedef struct AudioVoiceChannelFilterView AudioVoiceChannelFilterView;
-
-/**
- * Physical voice that has been allocated.
- * @behavior The voice allocator reads the node, the voice, the channel knob and the offset through this layout.
- */
-struct AudioAllocatedPhysicalVoiceView {
-    ListLink node;
-    struct ALVoice_s *vvoice;
-    struct AudioVoiceChannelFilterView *channelKnob;
-    char pad10[0xD8 - 0x10];
-    s32 offset;
-};
-typedef struct AudioAllocatedPhysicalVoiceView AudioAllocatedPhysicalVoiceView;
-
 #endif

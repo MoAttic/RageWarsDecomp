@@ -20,7 +20,7 @@ extern int g_staticObjectResourceSerial;
 struct PackedPlacedPropDefinition;
 struct PlacedPropRecord;
 extern int Statinst_FindPlacedPropIndex(void *wanted,int key);
-extern int Statinst_GetPropModelIndex(char *object);
+extern int Statinst_GetPropModelIndex(struct ObjA *object);
 extern s32 Statinst_GetPropGeometryIndex(struct ObjA *object);
 extern s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource);
 extern void Statinst_DrawModel(struct ObjA *owner, void *camera);

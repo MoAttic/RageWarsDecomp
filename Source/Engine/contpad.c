@@ -200,9 +200,9 @@ void ContPad_BuildControllerState(ControllerInput *input, Player *player) {
  * @param input Controller input record.
  * @param attributes Controller profile pointer to store.
  */
-void ContPad_InitControllerInput(struct AnimationResourceHandleView *input, s32 attributes) {
-    ContPad_ClearControllerInput(input);
-    (((struct ControllerInput *) ((s8 *) input))->controller) = (struct ControllerProfile *)attributes;
+void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes) {
+    ContPad_ClearControllerInput((struct Shared_Input *)input);
+    input->controller = (struct ControllerProfile *)attributes;
 }
 
 /**

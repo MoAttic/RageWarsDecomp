@@ -5,38 +5,18 @@
 #include "Audio/synth_player_and_voice_records.h"
 typedef void ( *SharedRecV4)(void *, signed int, void *);
 
-struct AudioPhysicalVoiceStealView;
-typedef struct AudioPhysicalVoiceStealView AudioPhysicalVoiceStealView;
-
-struct AudioFreeVoiceUpdateView;
-typedef struct AudioFreeVoiceUpdateView AudioFreeVoiceUpdateView;
-
 struct AudioVoiceAllocationUpdate;
 typedef struct AudioVoiceAllocationUpdate AudioVoiceAllocationUpdate;
 
 struct AudioIntegerControlUpdate;
 typedef struct AudioIntegerControlUpdate AudioIntegerControlUpdate;
 
-struct AudioFreeVoiceUpdateView;
-/**
- * @behavior View of a free voice update. Exposes the delta time, update type and the physical voice pointer at offset 0xC.
- */
-struct AudioFreeVoiceUpdateView {
-    char pad0[0x4];
-    s32 delta;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
-    s16 type;
-    char pad8[0xC - 0x8 - sizeof(s16)];
-    void * pvoice;
-};
 
 
 struct AudioPitchControlUpdate;
 typedef struct AudioPitchControlUpdate AudioPitchControlUpdate;
 
 typedef void ( *SharedRecV7)(void *, signed int, void *);
-
-struct AudioAllocatedPhysicalVoiceView;
 
 struct AudioVoiceAllocationUpdate;
 /**
@@ -86,17 +66,6 @@ struct AudioIntegerControlUpdate {
 };
 
 struct Limit;
-struct AudioPhysicalVoiceStealView;
-/**
- * @behavior View of a physical voice considered for stealing. Exposes the next link, the virtual voice limit pointer and the offset at 0xD4.
- */
-struct AudioPhysicalVoiceStealView {
-    struct AudioPhysicalVoiceStealView *next;
-    char pad4[4];
-    struct Limit *vvoice;
-    char padC[0xCC];
-    s32 offset;
-};
 
 typedef void ( *SharedRecV8)(void *, signed int, void *);
 

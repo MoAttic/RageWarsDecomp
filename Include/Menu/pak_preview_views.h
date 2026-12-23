@@ -5,7 +5,7 @@
  * Partial view of a pak preview selection whose target pointer sits at offset 0xC.
  * @behavior Lets pak code reach the target that a disabled preview selection points at.
  */
-struct PakPreviewSelectionView {
+struct PakPreviewSelection {
     char pad[0xC];
     struct TargetPakDisablePreviewSelection *target;
 };
@@ -29,7 +29,7 @@ struct PakPreview {
  * Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.
  * @behavior Gives pak prompts the two values and the resource of the choice made.
  */
-struct PakSelectedPromptView {
+struct PakSelectedPrompt {
     char pad[0x1C];
     s32 first;
     s32 second;

@@ -5,41 +5,41 @@
 #include "Common/active.h"
 #include "Common/runtime_declarations.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
-struct MatchTimeSettingView;
+struct MatchTimeSetting;
 /**
  * @behavior Match settings view exposing the signed time setting byte at offset 0x24.
  */
-struct MatchTimeSettingView {
+struct MatchTimeSetting {
     char pad0[0x24];
     s8 timeSetting;
 };
 
-struct MatchTimeSettingView;
-typedef struct MatchTimeSettingView MatchTimeSettingView;
+struct MatchTimeSetting;
+typedef struct MatchTimeSetting MatchTimeSetting;
 
-struct MatchResultsRulesView;
-typedef struct MatchResultsRulesView MatchResultsRulesView;
+struct MatchResultsRules;
+typedef struct MatchResultsRules MatchResultsRules;
 
-struct MatchResultsRulesView;
+struct MatchResultsRules;
 /**
  * @behavior Match rules view read by the results screen, exposing the time left and the last standing flag.
  */
-struct MatchResultsRulesView {
+struct MatchResultsRules {
     char pad0[0x14];
     f32 timeLeft;
     char pad18[0x98 - 0x18];
     s32 lastStanding;
 };
 
-struct MatchResultsGameSettingsView;
+struct MatchResultsGameSettings;
 /**
  * @behavior Game settings view used by the results screen, embedding the match time setting and the match rules.
  */
-struct MatchResultsGameSettingsView {
+struct MatchResultsGameSettings {
     char pad0[0xCAC];
-    MatchTimeSettingView settings;
+    MatchTimeSetting settings;
     char padCD1[0x1284 - 0xCD1];
-    MatchResultsRulesView rules;
+    MatchResultsRules rules;
 };
 
 
@@ -124,8 +124,8 @@ extern void Frontend_AwardResultAchievements(void);
 extern void Frontend_OpenControllerModeResults(void);
 
 
-struct MatchResultsGameSettingsView;
-typedef struct MatchResultsGameSettingsView MatchResultsGameSettingsView;
+struct MatchResultsGameSettings;
+typedef struct MatchResultsGameSettings MatchResultsGameSettings;
 
 
 

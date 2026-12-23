@@ -203,7 +203,7 @@ Parameters:
 ### Statinst_GetPropModelIndex
 
 ```c
-int Statinst_GetPropModelIndex(char *object);
+int Statinst_GetPropModelIndex(struct ObjA *object);
 ```
 
 Return the prop's model index, or 0 when the 0x40 status flag suppresses it.

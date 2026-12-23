@@ -2859,15 +2859,15 @@ void SetN64_EmptyVideoModeHookSecondUs(void) {
 
 #if defined(VERSION_DE)
 
-s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView *request) {
+s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
     s32 unusedInteger1;
     struct Prompt *prompt;
 
     if ((Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0) && (Cinema_IsSequenceInWindow() != 0)) {
         if (Cinema_GetSequenceRequest() == 120) {
-            prompt = &((struct SequencePromptStateView *)&g_matchEndingTeamWheelClose)->prompt;
+            prompt = (struct Prompt *)((char *)&g_matchEndingTeamWheelClose + 0x1284);
             if (prompt->opened == 0) {
-                if (request->suppressPrompt == 0) {
+                if (request->clockPaused == 0) {
                     prompt->opened = 1;
                     Track_RequestCameraRefresh();
                 }

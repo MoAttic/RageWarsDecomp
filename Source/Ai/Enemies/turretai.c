@@ -19,7 +19,7 @@
  * @param matrix Matrix that receives the alignment.
  * @param rider Rider whose aim direction is used.
  */
-static inline void alignment_from_rider(f32 *matrix, TurretRiderTargetView *rider) {
+static inline void alignment_from_rider(f32 *matrix, TurretRiderTarget *rider) {
     CQuatern q;
     CVector3 aim;
     aim.x = rider->aim.x;
@@ -73,7 +73,7 @@ CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
  * @param rider Rider with the aim direction and heading.
  * @behavior The turret faces the way its rider aims, placed at the turret's position.
  */
-void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTargetView *rider) {
+void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTarget *rider) {
     CQuatern rotation;
     CQuatern combined;
     f32 model[16];
@@ -223,7 +223,7 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
  * @param result Result that receives the target and distance.
  * @behavior A turret picks the nearest enemy player it can see within range and records where that player is.
  */
-void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result) {
+void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTarget *rider, Result *result) {
     f32 nearest;
     Player *best;
     CTurretIntelligence *segment;

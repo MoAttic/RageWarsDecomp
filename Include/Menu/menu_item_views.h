@@ -22,17 +22,17 @@ struct WidgetDescriptor {
     int value;
 };
 
-struct MenuItemVisibilityFlagView;
+struct MenuItemVisibilityFlag;
 /**
  * Partial view of a menu item whose visibility flag sits at offset 0x478.
  * @behavior Lets menu code test or change whether an item is shown.
  */
-struct MenuItemVisibilityFlagView {
+struct MenuItemVisibilityFlag {
     char pad[0x478];
     s32 flag;
 };
 
-struct MenuItemVisibilityFlagView;
+struct MenuItemVisibilityFlag;
 
 
 struct WidgetDescriptor;
@@ -70,13 +70,13 @@ typedef struct CMenuItem_t CMenuItem;
  * Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
  * @behavior Lets menu items read the input values a handler needs when it runs.
  */
-typedef struct MenuItemInputStateView {
+typedef struct MenuItemInputState {
     char pad0[0xB0];
     s32 a;
     s32 b;
     s32 padB8;
     s32 c;
-} MenuItemInputStateView;
+} MenuItemInputState;
 
 struct HandlersItemsInvokeHandlerAndClearItemState;
 /**
@@ -88,19 +88,19 @@ struct HandlersItemsInvokeHandlerAndClearItemState {
     void (*callback)();
 };
 struct HandlersItemsInvokeHandlerAndClearItemState;
-struct MenuItemCallbackAndStateView;
+struct MenuItemCallbackAndState;
 /**
  * Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
  * @behavior Gives the item code the handlers it calls and the input state it passes them.
  */
-struct MenuItemCallbackAndStateView {
+struct MenuItemCallbackAndState {
     char pad[0x14];
     struct HandlersItemsInvokeHandlerAndClearItemState *handlers;
     char pad18[0x20 - 0x18];
-    struct MenuItemInputStateView *state;
+    struct MenuItemInputState *state;
 };
 
-struct MenuItemCallbackAndStateView;
+struct MenuItemCallbackAndState;
 
 
 
@@ -119,31 +119,31 @@ struct Handlers {
     void (*callback)(void *, void *);
 };
 struct Handlers;
-struct MenuResourceItemView;
+struct MenuResourceItem;
 /**
  * Partial view of a menu item that carries a resource id, a handler table and an input state.
  * @behavior Lets menu code find the resource an item shows and call its handler with the input state.
  */
-struct MenuResourceItemView {
+struct MenuResourceItem {
     char pad0[8];
     s32 resource;
     char padC[0x14 - 0xC];
     struct Handlers *handlers;
     char pad18[0x20 - 0x18];
-    struct MenuItemInputStateView *state;
+    struct MenuItemInputState *state;
 };
 
 
 
 
-struct MenuResourceItemView;
+struct MenuResourceItem;
 struct ListPakClearMenuItemList;
 /**
  * Head of the list of menu items the pak clear screen shows.
  * @behavior Gives the pak clear screen the first item of its list.
  */
 struct ListPakClearMenuItemList {
-    struct MenuResourceItemView *head;
+    struct MenuResourceItem *head;
 };
 
 

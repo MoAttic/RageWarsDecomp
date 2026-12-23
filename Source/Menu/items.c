@@ -107,11 +107,11 @@ unsigned int k_boundFragment[1] = {
  * @param object menu item.
  * @behavior Calls the item callback when it has one and then clears the input state of the item.
  */
-void Items_InvokeHandlerAndClearItemState(struct MenuItemCallbackAndStateView *object) {
-    struct MenuItemInputStateView *state;
+void Items_InvokeHandlerAndClearItemState(struct MenuItemCallbackAndState *object) {
+    struct MenuItemInputState *state;
 
     if (object->handlers->callback != 0) {
-        ((void (*)(struct MenuItemCallbackAndStateView *))object->handlers->callback)(object);
+        ((void (*)(struct MenuItemCallbackAndState *))object->handlers->callback)(object);
     }
     state = object->state;
     state->a = 0;
@@ -171,8 +171,8 @@ void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s3
  * @param item item to destroy.
  * @behavior Calls the item callback with the list when it has one and then clears the input state of the item.
  */
-void Items_DestroyMenu(void *list, struct MenuResourceItemView *item) {
-    struct MenuItemInputStateView *state;
+void Items_DestroyMenu(void *list, struct MenuResourceItem *item) {
+    struct MenuItemInputState *state;
 
     if (item->handlers->callback != 0) {
         item->handlers->callback(item, list);

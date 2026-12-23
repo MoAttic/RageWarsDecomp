@@ -5,7 +5,7 @@
 #include "Menu/menu_createmenufromparameters.h"
 extern void Timer_EnableProfilePreview(void);
 extern void Timer_ClearProfilePreview(void);
-extern void Timer_DisablePreviewSelection(struct PakPreviewSelectionView *record);
-extern s32 Timer_OpenSelectedPrompt(void *owner, struct PakSelectedPromptView *record);
+extern void Timer_DisablePreviewSelection(struct PakPreviewSelection *record);
+extern s32 Timer_OpenSelectedPrompt(void *owner, struct PakSelectedPrompt *record);
 
 #endif

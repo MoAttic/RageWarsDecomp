@@ -92,7 +92,7 @@ Parameters:
 ### Items_InvokeHandlerAndClearItemState
 
 ```c
-void Items_InvokeHandlerAndClearItemState(struct MenuItemCallbackAndStateView *object);
+void Items_InvokeHandlerAndClearItemState(struct MenuItemCallbackAndState *object);
 ```
 
 Runs the close handler of a menu item and clears its state.
@@ -131,7 +131,7 @@ Returns: the new menu.
 ### Items_DestroyMenu
 
 ```c
-void Items_DestroyMenu(void *list, struct MenuResourceItemView *item);
+void Items_DestroyMenu(void *list, struct MenuResourceItem *item);
 ```
 
 Destroys one menu item of a list.

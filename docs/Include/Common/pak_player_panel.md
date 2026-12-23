@@ -20,10 +20,10 @@ Behavior:
 
 - Views a 400 byte profile record that is linked to an owner and exposes its id, kind, slot and place.
 
-### struct PakNameRepeatView
+### struct PakNameRepeat
 
 ```c
-struct PakNameRepeatView
+struct PakNameRepeat
 ```
 
 No docblock yet.

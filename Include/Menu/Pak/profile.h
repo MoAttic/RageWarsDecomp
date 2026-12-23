@@ -5,7 +5,7 @@
 #include "Frontend/frontend_address_symbols.h"
 #include "Menu/menu_item_views.h"
 
-struct PakActionPromptItemView;
+struct PakActionPromptItem;
 extern void Pak_SelectPromptKindFive(void);
 extern void Pak_EnableOperationHeading(void);
 extern void Pak_SelectPromptKindTwelve(void);
@@ -15,7 +15,7 @@ extern void Pak_SelectPromptKindTwo(void);
 extern void Pak_SelectPromptKindEleven(void);
 extern void Pak_SelectPromptKindThree(void);
 extern void Pak_SelectProfilePromptWithSavePending(void);
-extern int Pak_OpenProfileActionPrompt(int entry, struct PakActionPromptItemView *item);
+extern int Pak_OpenProfileActionPrompt(int entry, struct PakActionPromptItem *item);
 extern void Pak_SelectPromptKindSeven(void);
 extern void Pak_SelectPromptKindSix(void);
 extern void Pak_SelectPromptKindFifteen(void);

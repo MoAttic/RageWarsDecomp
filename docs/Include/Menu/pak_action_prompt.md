@@ -8,10 +8,10 @@ Source: `Include/Menu/pak_action_prompt.h`
 
 ## Data
 
-### struct PakActionPromptItemView
+### struct PakActionPromptItem
 
 ```c
-struct PakActionPromptItemView
+struct PakActionPromptItem
 ```
 
 Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.

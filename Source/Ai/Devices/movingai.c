@@ -526,7 +526,7 @@ void Triggered_DrawAnimatedVariants(char *actor, void *renderContext, Rec *info)
  * @param motion Motion state with the state, timers and shake.
  * @behavior A triggered platform shakes, rises and settles through its stages, and its animation restarts at each change.
  */
-void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStateView *motion) {
+void Triggered_UpdateTriggeredMotion(LevelActor *actor, struct MovingPlatformMotionState *motion) {
     CPlatformIntelligence *segment;
     s32 oldState;
     s32 release;
@@ -685,7 +685,7 @@ void Triggered_UpdateTriggeredMotion(LevelActor *actor, MovingPlatformMotionStat
  * @param rider Motion state with the throttle, base and position.
  * @behavior The platform sits at its place along the path for the frame, with the rise, bob, shake and turn of its segment, and carries its rider.
  */
-void Triggered_PositionPlatformRider(LevelActor *actor, MovingPlatformMotionStateView *rider) {
+void Triggered_PositionPlatformRider(LevelActor *actor, struct MovingPlatformMotionState *rider) {
     CVector3 point;
     CPlatformIntelligence *segment;
     f32 t;

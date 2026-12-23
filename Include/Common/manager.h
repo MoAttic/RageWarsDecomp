@@ -17,8 +17,6 @@ struct NodeCacheRunResourceCompletionWorker;
 typedef struct NodeCacheRunResourceCompletionWorker NodeCacheRunResourceCompletionWorker;
 
 
-struct GeometryVariantByteView;
-typedef struct GeometryVariantByteView GeometryVariantByteView;
 
 
 
@@ -92,8 +90,6 @@ typedef struct Manager Manager;
 struct RequestCacheRunResourceCompletionWorker;
 typedef struct RequestCacheRunResourceCompletionWorker RequestCacheRunResourceCompletionWorker;
 
-struct GeometryVariantByteView;
-
 struct Manager;
 
 struct NodeCacheRunResourceCompletionWorker;
@@ -141,11 +137,6 @@ struct LevelActor;
 
 
 
-
-struct ActorResourceStatusView;
-typedef struct ActorResourceStatusView ActorResourceStatusView;
-
-struct ActorResourceStatusView;
 
 struct ResourceHashEntry;
 typedef struct ResourceHashEntry ResourceHashEntry;

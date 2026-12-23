@@ -151,7 +151,7 @@ struct Player {
     s32 actorState; /* +0x5D0 */
     s32 slot; /* 0x5D4 */
     union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; struct PlayerOptions * options; struct Shared_PlayerSettingsRecord * settingsRecord; }; /* 0x5D8 */
-    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct TurretRiderTargetView * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
+    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct TurretRiderTarget * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
     s32 state; /* 0x5E0 */
     s32 health; /* 0x5E4 */
     u16 healthFraction; /* +0x5E8 */
@@ -528,11 +528,11 @@ typedef struct ModelBlend ModelBlend;
 
 
 
-struct ResourceKeyView;
+struct ResourceKey;
 /**
  * @behavior View of a resource entry exposing its key at offset 0x4.
  */
-struct ResourceKeyView {
+struct ResourceKey {
     char pad0[0x4];
     s32 key;
 };
@@ -559,8 +559,8 @@ struct CollisionQuery {
 };
 
 
-struct ResourceKeyView;
-typedef struct ResourceKeyView ResourceKeyView;
+struct ResourceKey;
+typedef struct ResourceKey ResourceKey;
 
 
 #endif

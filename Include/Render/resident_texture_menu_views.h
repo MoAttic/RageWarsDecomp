@@ -6,7 +6,6 @@
 #include "Engine/simppool.h"
 
 struct FrontendInputSelector;
-struct SequencePromptRequestView;
 
 /**
  * Slot of the resident texture menu.

@@ -8,18 +8,6 @@ Source: `Include/Render/sequence_prompt_state_views.h`
 
 ## Data
 
-### struct SequencePromptRequestView
-
-```c
-struct SequencePromptRequestView
-```
-
-Field that suppresses the sequence prompt.
-
-Behavior:
-
-- The sequence code reads the suppress flag through this layout.
-
 ### struct Prompt
 
 ```c
@@ -31,18 +19,6 @@ Prompt with its opened flag.
 Behavior:
 
 - The sequence code reads whether the prompt opened through this layout.
-
-### struct SequencePromptStateView
-
-```c
-struct SequencePromptStateView
-```
-
-Sequence fields that hold the prompt.
-
-Behavior:
-
-- The sequence code reaches the prompt through this layout.
 
 ## Functions
 

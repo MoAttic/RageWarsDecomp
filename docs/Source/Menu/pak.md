@@ -167,7 +167,19 @@ No docblock yet.
 static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, MenuBuildItem *definition, s32 index, MenuBuildState *menu, u8 **extra);
 ```
 
-No docblock yet.
+Fills one entry from its item and hands it the next private block (inline copy of Menu_InitMenuItemFromDescriptor).
+
+Behavior:
+
+- Copies the position, colour, resource and flags of the definition and gives type 3 items a private block with its flag set.
+
+Parameters:
+
+- `entry`: entry to fill.
+- `definition`: item definition the entry copies.
+- `index`: position of the entry in its menu.
+- `menu`: menu that owns the entry.
+- `extra`: cursor over the private blocks, advanced past the block the entry takes.
 
 ### Menu_InitializeMenu
 
@@ -843,7 +855,7 @@ Returns: 1152 bytes for type 3, otherwise zero.
 ### Menu_EnableMenuItemExtra
 
 ```c
-void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlagView *object);
+void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlag *object);
 ```
 
 Turns on the extra state of a menu item.

@@ -25,7 +25,7 @@ void alSynStartVoiceParams(ALSynth *synth, ALVoice *v, ALWaveTable *w, f32 pitch
 {
     ALSynth4C *s = (ALSynth4C *)synth;
     ALStartParamAlt *update;
-    AudioVoiceChannelFilterView *f;
+    ALFilter_s14 *f;
 
     if (v->pvoice) {
         update = (ALStartParamAlt *)__allocParam();
@@ -47,6 +47,6 @@ void alSynStartVoiceParams(ALSynth *synth, ALVoice *v, ALWaveTable *w, f32 pitch
         update->wave = w;
 
         f = v->pvoice->channelKnob;
-        (*f->setParam)(f, AL_FILTER_ADD_UPDATE, update); /* AL_FILTER_ADD_UPDATE */
+        ((ALSetParam)f->setParam)(f, AL_FILTER_ADD_UPDATE, update); /* AL_FILTER_ADD_UPDATE */
     }
 }

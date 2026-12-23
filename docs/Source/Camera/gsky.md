@@ -753,7 +753,7 @@ Parameters:
 ### Gsky_SetShakeRecord
 
 ```c
-void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 second, f32 third, f32 value, s32 mode, Triple triple);
+void Gsky_SetShakeRecord(struct CameraShakeRecord *record, f32 first, f32 second, f32 third, f32 value, s32 mode, Triple triple);
 ```
 
 Configures a shake record with its triple and value, and gives its three channels the same mode and a scaled level.

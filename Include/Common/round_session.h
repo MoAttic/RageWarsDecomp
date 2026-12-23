@@ -22,16 +22,10 @@ typedef struct SessionInitializeHandler SessionInitializeHandler;
 
 
 
-struct SequencePromptStateView;
-typedef struct SequencePromptStateView SequencePromptStateView;
-
-
 struct Prompt;
 typedef struct Prompt Prompt;
 
 struct Prompt;
-
-struct SequencePromptStateView;
 
 
 

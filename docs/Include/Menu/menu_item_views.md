@@ -20,10 +20,10 @@ Behavior:
 
 - Describes how a menu item widget should look when the menu creates it, which each created item keeps a pointer to.
 
-### struct MenuItemVisibilityFlagView
+### struct MenuItemVisibilityFlag
 
 ```c
-struct MenuItemVisibilityFlagView
+struct MenuItemVisibilityFlag
 ```
 
 Partial view of a menu item whose visibility flag sits at offset 0x478.
@@ -44,10 +44,10 @@ Behavior:
 
 - Represents a single entry of a menu that the menu code creates, updates on input and draws.
 
-### struct MenuItemInputStateView
+### struct MenuItemInputState
 
 ```c
-struct MenuItemInputStateView
+struct MenuItemInputState
 ```
 
 Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
@@ -68,10 +68,10 @@ Behavior:
 
 - Lets the item code call the handler and then clear the item state.
 
-### struct MenuItemCallbackAndStateView
+### struct MenuItemCallbackAndState
 
 ```c
-struct MenuItemCallbackAndStateView
+struct MenuItemCallbackAndState
 ```
 
 Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
@@ -92,10 +92,10 @@ Behavior:
 
 - Lets resource items call the handler registered for them.
 
-### struct MenuResourceItemView
+### struct MenuResourceItem
 
 ```c
-struct MenuResourceItemView
+struct MenuResourceItem
 ```
 
 Partial view of a menu item that carries a resource id, a handler table and an input state.

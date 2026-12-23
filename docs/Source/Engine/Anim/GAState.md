@@ -112,7 +112,7 @@ Parameters:
 ### Gastate_ReleaseAnimationResource
 
 ```c
-void Gastate_ReleaseAnimationResource(struct AnimationResourceHandleView *animationState);
+void Gastate_ReleaseAnimationResource(struct Anim *animationState);
 ```
 
 Unlocks an animation's cached resource.

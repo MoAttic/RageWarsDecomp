@@ -570,8 +570,8 @@ extern const unsigned char s_matricesText[];                          /* unable 
  * @param target Level to load.
  * @param allowTransition Nonzero to allow the transition.
  */
-void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition) {
-    struct SceneResourceStateView *state = table;
+void Scene_LoadLevelResources(SceneResourceState *table, s32 target, s32 allowTransition) {
+    struct SceneResourceState *state = table;
     s32 actorType3, actorKindBd7, primarySlotByteOffset;
     s32 kindActor, kind654, kind653, kind655, kind656;
     s32 primaryDefinitionType;
@@ -1063,7 +1063,7 @@ block_122:
         do {
             Gobjinst_DispatchActorTypeUpdate(levelActor);
             Gobjinst_DispatchActorTypeUpdate(((void *)((u8 *)levelActor + sizeof(LevelActor))));
-            (((struct ResourceKeyView *)(((struct Player *)(playerActor))->controller))->key) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
+            (((struct ResourceKey *)(((struct Player *)(playerActor))->controller))->key) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
             playerActor = (((struct Player *)(playerActor))->next);
             if (playerActor == 0) {
                 break;
@@ -1593,7 +1593,7 @@ finished:
 
 /* One geometry vertex of a prop's collision mesh (stride from its section header). */
 typedef struct ScenePoint { s16 x, y, z; } ScenePoint;
-extern int Statinst_GetPropModelIndex(char *object);
+extern int Statinst_GetPropModelIndex(struct ObjA *object);
 
 extern s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource);
 

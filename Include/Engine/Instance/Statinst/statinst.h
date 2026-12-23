@@ -32,15 +32,6 @@ extern char s_staticGeometryResourceTag[];
 extern char s_staticPropResourceTag[];
 #endif
 /**
- * View of the geometry variant of a static instance.
- *
- * @behavior Exposes the prop model index byte at offset 18.
- */
-struct GeometryVariantByteView {
-    unsigned char padding_0[18];
-    signed char propModelIndex;
-};
-/**
  * View of a static instance used to draw a geometry variant.
  *
  * @behavior Exposes the resource descriptor, the transform, the lit resource key flags and the color frame at
@@ -54,17 +45,6 @@ struct OwnerStaticInstanceDrawGeometryVariant {
     s32 flagsD0;
     char padD4[6];
     u8 colorFrame;
-};
-/**
- * View of a static actor's resource status.
- *
- * @behavior Exposes the geometry variant pointer at offset 0x18 and the status flags at 0xD8.
- */
-struct ActorResourceStatusView {
-    char pad0[0x18];
-    char * geometryVariant;
-    char pad18[0xD8 - 0x18 - sizeof(char*)];
-    unsigned short statusFlags;
 };
 /* Shared object layout established by resource-binding consumers. */
 /**

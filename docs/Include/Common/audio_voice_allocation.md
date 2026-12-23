@@ -8,18 +8,6 @@ Source: `Include/Common/audio_voice_allocation.h`
 
 ## Data
 
-### struct AudioFreeVoiceUpdateView
-
-```c
-struct AudioFreeVoiceUpdateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a free voice update. Exposes the delta time, update type and the physical voice pointer at offset 0xC.
-
 ### struct AudioVoiceAllocationUpdate
 
 ```c
@@ -55,18 +43,6 @@ No docblock yet.
 Behavior:
 
 - Queued control update that carries an integer value. Holds the next link, delta time, update type and the value at offset 0xC.
-
-### struct AudioPhysicalVoiceStealView
-
-```c
-struct AudioPhysicalVoiceStealView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a physical voice considered for stealing. Exposes the next link, the virtual voice limit pointer and the offset at 0xD4.
 
 ### struct AudioPitchControlUpdate
 

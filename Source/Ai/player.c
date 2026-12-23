@@ -3908,7 +3908,7 @@ void *Playerai_FindNearestLivePlayer(struct Context *context, CVector3 position,
  */
 s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
 {
-    ResourceKeyView *playerArrayRecord = world;
+    ResourceKey *playerArrayRecord = world;
   return (playerAddress - (playerArrayRecord->key)) / 5864;
 }
 

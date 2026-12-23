@@ -23,9 +23,9 @@ void alSynFreeVoice(ALSynth *synth, ALVoice *voice) {
             controlUpdate = __allocParam();
             if (controlUpdate != 0) {
                 updateSampleTime = (((struct ALSynth4C *)(synth))->paramSamples) + (((struct PVoice_s *) ((ALVoice *) voice)->pvoice)->offset);
-                ((AudioFreeVoiceUpdateView *)(controlUpdate))->type = AL_FILTER_FREE_VOICE;
-                ((AudioFreeVoiceUpdateView *)(controlUpdate))->delta = updateSampleTime;
-                ((AudioFreeVoiceUpdateView *)(controlUpdate))->pvoice = ((ALVoice *)(voice))->pvoice;
+                ((AudioVoiceAllocationUpdate *)(controlUpdate))->type = AL_FILTER_FREE_VOICE;
+                ((AudioVoiceAllocationUpdate *)(controlUpdate))->delta = updateSampleTime;
+                ((AudioVoiceAllocationUpdate *)(controlUpdate))->data.i = (s32)((ALVoice *)(voice))->pvoice;
                 voiceFilter = ((ALVoice *) voice)->pvoice->channelKnob;
                 fn = ((ALFilter_s14 *)(voiceFilter))->setParam;
                 fn(voiceFilter, AL_FILTER_ADD_UPDATE, controlUpdate);

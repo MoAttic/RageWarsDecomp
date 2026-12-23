@@ -8,18 +8,6 @@ Source: `Include/Engine/Instance/Statinst/statinst.h`
 
 ## Data
 
-### struct GeometryVariantByteView
-
-```c
-struct GeometryVariantByteView
-```
-
-View of the geometry variant of a static instance.
-
-Behavior:
-
-- Exposes the prop model index byte at offset 18.
-
 ### struct OwnerStaticInstanceDrawGeometryVariant
 
 ```c
@@ -31,18 +19,6 @@ View of a static instance used to draw a geometry variant.
 Behavior:
 
 - Exposes the resource descriptor, the transform, the lit resource key flags and the color frame at their offsets.
-
-### struct ActorResourceStatusView
-
-```c
-struct ActorResourceStatusView
-```
-
-View of a static actor's resource status.
-
-Behavior:
-
-- Exposes the geometry variant pointer at offset 0x18 and the status flags at 0xD8.
 
 ### struct ResourceBinding
 

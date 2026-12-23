@@ -14,15 +14,15 @@
  * @param request Sequence prompt request holding the suppress flag.
  * @return 1 when the pause input remains active, otherwise 0.
  */
-s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView *request) {
+s32 Simppool_CheckSequencePromptRequest(struct GameSession *request) {
     s32 unusedInteger1;
     Prompt *prompt;
 
     if ((Menu_CountLiveNodes(&g_gameSession.match.messages.head) == 0) && (Cinema_IsSequenceInWindow() != 0)) {
         if (Cinema_GetSequenceRequest() == 120) {
-            prompt = &((struct SequencePromptStateView *)&g_gameSession.match)->prompt;
+            prompt = (Prompt *)g_gameSession.match.rules;
             if (prompt->opened == 0) {
-                if (request->suppressPrompt == 0) {
+                if (request->clockPaused == 0) {
                     prompt->opened = 1;
                     Track_RequestCameraRefresh();
                 }

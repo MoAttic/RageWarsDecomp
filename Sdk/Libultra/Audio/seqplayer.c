@@ -1009,21 +1009,21 @@ void __postNextSeqEvent(void *seqPlayer) {
     s32 remainingLoops;
     void *sequence;
 
-    sequence = ((SequencePlayerEventView *)(seqPlayer))->sequence;
-    if ((((SequencePlayerEventView *)(seqPlayer))->state == 1) && (sequence != 0) &&
+    sequence = ((ALSeqPlayer *)(seqPlayer))->target;
+    if ((((ALSeqPlayer *)(seqPlayer))->state == 1) && (sequence != 0) &&
         (__alSeqNextDelta(sequence, &deltaTicks) & 0xFF)) {
-        if ((((SequencePlayerEventView *)(seqPlayer))->loopCount != 0) &&
+        if ((((ALSeqPlayer *)(seqPlayer))->loopCount != 0) &&
             ((alSeqGetTicks(sequence) + deltaTicks) >=
-             ((ALSeqMarker *) ((SequencePlayerEventView *) seqPlayer)->loopEnd)->curTicks)) {
-            alSeqSetLoc(sequence, ((SequencePlayerEventView *)(seqPlayer))->loopStart);
-            remainingLoops = ((SequencePlayerEventView *)(seqPlayer))->loopCount;
+             ((ALSeqPlayer *)seqPlayer)->loopEnd->curTicks)) {
+            alSeqSetLoc(sequence, ((ALSeqPlayer *)(seqPlayer))->loopStart);
+            remainingLoops = ((ALSeqPlayer *)(seqPlayer))->loopCount;
             if (remainingLoops != -1) {
-                ((SequencePlayerEventView *)(seqPlayer))->loopCount = remainingLoops - 1;
+                ((ALSeqPlayer *)(seqPlayer))->loopCount = remainingLoops - 1;
             }
         }
         referenceEvent.type = 0;
-        alEvtqPostEvent(&((SequencePlayerEventView *)(seqPlayer))->eventQueue, &referenceEvent,
-                      deltaTicks * ((SequencePlayerEventView *)(seqPlayer))->microsecondsPerTick);
+        alEvtqPostEvent(&((ALSeqPlayer *)(seqPlayer))->evtq, &referenceEvent,
+                      deltaTicks * ((ALSeqPlayer *)(seqPlayer))->uspt);
     }
 }
 

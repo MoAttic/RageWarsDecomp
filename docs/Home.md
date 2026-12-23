@@ -64,7 +64,7 @@
   - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 5 types, 0 functions
   - [sequence_timing_records](Include/Audio/sequence_timing_records.md): 1 type, 0 functions
   - [song_player_views](Include/Audio/song_player_views.md): 3 types, 0 functions
-  - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md): 3 types, 0 functions
+  - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md): 1 type, 0 functions
   - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 6 types, 0 functions
 - Cache
   - [cache_allocresourceblock](Include/Cache/cache_allocresourceblock.md): 1 type, 0 functions
@@ -81,7 +81,7 @@
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 10 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 8 types, 0 functions
   - [alauxbus_s](Include/Common/alauxbus_s.md): 9 types, 0 functions
-  - [albank_s](Include/Common/albank_s.md): 2 types, 0 functions
+  - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
   - [animation](Include/Common/animation.md): 5 types, 0 functions
@@ -94,7 +94,7 @@
   - [audio_effect_chain](Include/Common/audio_effect_chain.md): 6 types, 0 functions
   - [audio_initialize](Include/Common/audio_initialize.md): 3 types, 0 functions
   - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md): 8 types, 0 functions
-  - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 7 types, 0 functions
+  - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 5 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 9 types, 0 functions
   - [brain](Include/Common/brain.md): 1 type, 0 functions
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
@@ -289,7 +289,7 @@
     - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 6 types, 0 functions
     - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md): 5 types, 0 functions
     - Statinst
-      - [statinst](Include/Engine/Instance/Statinst/statinst.md): 5 types, 0 functions
+      - [statinst](Include/Engine/Instance/Statinst/statinst.md): 3 types, 0 functions
   - Unicol
     - [instcol_layouts](Include/Engine/Unicol/instcol_layouts.md): 2 types, 0 functions
     - Polycol
@@ -409,7 +409,7 @@
   - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 3 types, 0 functions
   - [rangenode](Include/Render/rangenode.md): 6 types, 0 functions
   - [resident_texture_menu_views](Include/Render/resident_texture_menu_views.md): 6 types, 0 functions
-  - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md): 3 types, 0 functions
+  - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md): 1 type, 0 functions
   - [shared_reactioninteraction](Include/Render/shared_reactioninteraction.md): 1 type, 0 functions
   - [weapon_initializechargeandstartupcues_data](Include/Render/weapon_initializechargeandstartupcues_data.md): 1 type, 0 functions
 - Resmgr

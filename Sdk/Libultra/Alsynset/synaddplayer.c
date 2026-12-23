@@ -39,8 +39,8 @@ void alSynAddPlayer(ALSynth *synth, ALPlayer *audioPlayer) {
 s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *vc)
 {
     ALSynth4C *drvr = (ALSynth4C *)synth;
-    AudioAllocatedPhysicalVoiceView *pvoice = 0;
-    AudioVoiceChannelFilterView *f;
+    struct PVoice_s *pvoice = 0;
+    ALFilter_s14 *f;
     AudioVoiceAllocationUpdate *update;
     s32 stolen;
 
@@ -58,21 +58,21 @@ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *vc)
 
         if (stolen) {
             pvoice->offset = 512;
-            pvoice->vvoice->pvoice = 0;
+            ((ALVoice *)pvoice->vvoice)->pvoice = 0;
 
             update = __allocParam();
             update->delta = drvr->paramSamples;
             update->type = AL_FILTER_SET_VOLUME; /* AL_FILTER_SET_VOLUME */
             update->data.i = 0;
             update->moredata.i = pvoice->offset - 64;
-            (*f->setParam)(f, AL_FILTER_ADD_UPDATE, update); /* AL_FILTER_ADD_UPDATE */
+            ((ALSetParam)f->setParam)(f, AL_FILTER_ADD_UPDATE, update); /* AL_FILTER_ADD_UPDATE */
 
             update = __allocParam();
             if (update) {
                 update->delta = drvr->paramSamples + pvoice->offset;
                 update->type = AL_FILTER_STOP_VOICE; /* AL_FILTER_STOP_VOICE */
                 update->next = 0;
-                (*f->setParam)(f, AL_FILTER_ADD_UPDATE, update);
+                ((ALSetParam)f->setParam)(f, AL_FILTER_ADD_UPDATE, update);
             } else {
             }
         } else {

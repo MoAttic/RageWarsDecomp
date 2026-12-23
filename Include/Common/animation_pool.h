@@ -83,8 +83,8 @@ struct RecordAnimPoolSpawnAnimationObject;
 typedef struct RecordAnimPoolSpawnAnimationObject RecordAnimPoolSpawnAnimationObject;
 
 
-struct AnimationResourceHandleView;
-extern void Gastate_ReleaseAnimationResource(struct AnimationResourceHandleView *animationState);
+struct Anim;
+extern void Gastate_ReleaseAnimationResource(struct Anim *animationState);
 
 
 

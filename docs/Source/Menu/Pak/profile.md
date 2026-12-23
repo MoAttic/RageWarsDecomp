@@ -59,7 +59,7 @@ Returns: zero.
 ### Pak_OpenProfileActionPrompt
 
 ```c
-int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItemView *item);
+int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItem *item);
 ```
 
 Opens the prompt of the profile action row.

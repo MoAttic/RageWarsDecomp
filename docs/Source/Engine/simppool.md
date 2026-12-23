@@ -15,7 +15,7 @@ None.
 ### Simppool_CheckSequencePromptRequest
 
 ```c
-s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView *request);
+s32 Simppool_CheckSequencePromptRequest(struct GameSession *request);
 ```
 
 Opens the idle-time prompt when allowed and reports whether the pause input remains active.

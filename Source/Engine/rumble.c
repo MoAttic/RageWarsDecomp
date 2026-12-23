@@ -22,7 +22,7 @@ static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
  * @param position Position to measure.
  * @return Rumble strength from 0 to 1.
  */
-f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position) {
+f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPool *pool, CVector3 position) {
     f32 value = pool->baseLevel;
     s32 mask = __osDisableInt();
     RumbleSpatialEffectNode *node;

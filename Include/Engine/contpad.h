@@ -50,8 +50,7 @@ typedef struct ControllerInput ControllerInput;
 extern struct ButtonRemap g_controllerButtonRemap[];
 
 extern void ContPad_BuildControllerState(struct ControllerInput *input, struct Player *player);
-struct AnimationResourceHandleView;
-extern void ContPad_InitControllerInput(struct AnimationResourceHandleView *input, s32 attributes);
+extern void ContPad_InitControllerInput(struct ControllerInput *input, s32 attributes);
 extern s32 ContPad_SwapButtonPairs(s32);
 void ContPad_ClearControllerInput(struct Shared_Input *object);
 #endif

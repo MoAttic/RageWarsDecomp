@@ -68,7 +68,7 @@ struct Model;
 struct Mount;
 struct Profile;
 struct Record;
-struct TurretRiderTargetView;
+struct TurretRiderTarget;
 struct Settings;
 struct Shared_Body;
 struct Shared_Hud;
@@ -83,7 +83,7 @@ struct View;
 /**
  * @behavior Turret rider view holding the targeted player, a heading angle and the aim or position vector.
  */
-struct TurretRiderTargetView {
+struct TurretRiderTarget {
     char pad0[0x80];
     struct Player *target;
     char pad84[0x18];
@@ -97,7 +97,7 @@ struct TurretRiderTargetView {
         };
     };
 };
-typedef struct TurretRiderTargetView TurretRiderTargetView;
+typedef struct TurretRiderTarget TurretRiderTarget;
 
 struct WeaponFireState;
 /**

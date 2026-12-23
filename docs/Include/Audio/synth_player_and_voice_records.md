@@ -20,30 +20,6 @@ Behavior:
 
 - The synthesizer calls the player's handler when its call time arrives, and keeps the samples left until then.
 
-### struct AudioVoiceChannelFilterView
-
-```c
-struct AudioVoiceChannelFilterView
-```
-
-Voice channel filter link.
-
-Behavior:
-
-- A filter points at its source and its handler and parameter setter.
-
-### struct AudioAllocatedPhysicalVoiceView
-
-```c
-struct AudioAllocatedPhysicalVoiceView
-```
-
-Physical voice that has been allocated.
-
-Behavior:
-
-- The voice allocator reads the node, the voice, the channel knob and the offset through this layout.
-
 ## Functions
 
 None.

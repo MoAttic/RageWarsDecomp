@@ -33,8 +33,6 @@
 
 
 
-struct SequencePlayerEventView;
-typedef struct SequencePlayerEventView SequencePlayerEventView;
 
 
 
@@ -99,26 +97,6 @@ typedef void ( *Lane_ALOscStop)(void *);
 
 
 
-struct SequencePlayerEventView;
-/**
- * @behavior View of a sequence player for event handling. Exposes the sequence, tick length, state, event queue and loop start, end and count.
- */
-struct SequencePlayerEventView {
-    char pad0[0x18];
-    void * sequence;
-    char pad18[0x24 - 0x18 - sizeof(void*)];
-    s32 microsecondsPerTick;
-    char pad24[0x2C - 0x24 - sizeof(s32)];
-    s32 state;
-    char pad2C[0x48 - 0x2C - sizeof(s32)];
-    char eventQueue;
-    char pad48[0x7C - 0x48 - sizeof(char)];
-    void * loopStart;
-    char pad7C[0x80 - 0x7C - sizeof(void*)];
-    char * loopEnd;
-    char pad80[0x84 - 0x80 - sizeof(char*)];
-    s32 loopCount;
-};
 
 
 

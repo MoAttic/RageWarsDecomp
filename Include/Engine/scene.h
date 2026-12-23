@@ -163,7 +163,7 @@ extern void Scene_FindLightVolumes(struct Shared_World *world, CVector3 *point, 
  *
  * @behavior Holds the load stage, the level, scene and visibility directory keys, the directory and resource pointers, the scene index slot, and the grid bounds and collision data of the loaded level.
  */
-struct SceneResourceStateView {
+struct SceneResourceState {
     s32 loadStage; /* +0x0: src/Scene_LoadLevelResources_SceneResourceState.c */
     char pad4[0x18];
     s32 levelDirectoryKey; /* +0x1C: src/Scene_LoadLevelResources_SceneResourceState.c */
@@ -258,8 +258,8 @@ struct SceneResourceStateView {
     char padAfterVisibilityHeaderWord5[0x4];
     s32 hasVisibilityPayload; /* +0x1B92C: src/Scene_LoadLevelResources_SceneResourceState.c */
 };
-typedef struct SceneResourceStateView SceneResourceStateView;
-extern void Scene_LoadLevelResources(struct SceneResourceStateView *table, s32 target, s32 allowTransition);
+typedef struct SceneResourceState SceneResourceState;
+extern void Scene_LoadLevelResources(struct SceneResourceState *table, s32 target, s32 allowTransition);
 #if defined(VERSION_DE)
 extern const char s_graphicsetText[12];
 #else

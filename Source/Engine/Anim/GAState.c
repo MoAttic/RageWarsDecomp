@@ -423,9 +423,9 @@ void Gastate_ResetAnimationReference(void *record) {
  * @behavior Unlocks the resource through the cache and clears the resource pointer.
  * @param animationState Animation record holding the resource.
  */
-void Gastate_ReleaseAnimationResource(struct AnimationResourceHandleView *animationState) {
-    Cache_UnlockResource(0, (struct CacheResourceNode *)(((struct Anim *) ((s8 *) animationState))->resource));
-    (((struct Anim *) ((s8 *) animationState))->resource) = 0;
+void Gastate_ReleaseAnimationResource(struct Anim *animationState) {
+    Cache_UnlockResource(0, (struct CacheResourceNode *)animationState->resource);
+    animationState->resource = 0;
 }
 
 /**
@@ -487,7 +487,7 @@ s32 Gastate_GetAnimationEventEntries(void *animationState) {
  * @return The event count.
  */
 s32 Gastate_GetAnimationEventCount(void *animationState) {
-    return (((struct ResourceKeyView *)(SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 4)))->key);
+    return (((struct ResourceKey *)(SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 4)))->key);
 }
 
 
