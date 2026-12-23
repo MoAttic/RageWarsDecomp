@@ -2,7 +2,10 @@
 #define PLACEPLAYERLIGHT_PLACEPLAYERLIGHT_H
 #include "Common/vector.h"
 #include "types.h"
-/* Dynamic light descriptor: Gdynlight_AccumulateLightDirections reads the u16 radius; the rest is the light colour. */
+/**
+ * Dynamic light descriptor: Gdynlight_AccumulateLightDirections reads the u16 radius; the rest is the light colour.
+ * @behavior Dynamic light accumulation reads the radius of the light, and the rest is the light color.
+ */
 typedef struct DynLightPattern {
     u16 radius;
     u16 unk2;

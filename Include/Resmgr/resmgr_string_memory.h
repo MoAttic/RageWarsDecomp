@@ -1,7 +1,10 @@
 #ifndef RESMGR_RESMGR_STRING_MEMORY_H
 #define RESMGR_RESMGR_STRING_MEMORY_H
 #include "Common/messagesemaphore.h"
-/* Single-message queue used by the acquire/release helpers. */
+/**
+ * Single-message queue used by the acquire/release helpers.
+ * @behavior A caller takes and gives the semaphore through its one message queue.
+ */
 typedef struct MessageSemaphore {
     OSMesgQueue queue;
     s32 message;

@@ -5,31 +5,58 @@
 #include "WeaponStateTables/weapon_state_tables.h"
 #include "Data/Ui/event_handler_record.h"
 
+/**
+ * Weapon state data section of the US build.
+ * @behavior The weapon state tables are read from this block of data words, text words and trailing words.
+ */
 typedef struct WeaponStateRecordsUs {
     u32 words0[1021];
     u32 text1[3];
     u32 words2[2];
 } WeaponStateRecordsUs;
 extern WeaponStateRecordsUs k_weaponStateRecordsUs;
+/**
+ * End state word of the actor state table in US revision 1.
+ * @behavior The actor state table ends with this one state word.
+ */
 typedef struct ActorStateEndUsRev1 { s32 endState; } ActorStateEndUsRev1;
 extern ActorStateEndUsRev1 g_actorStateEnd_us_rev1;
 
-/* Source records for the fixed data/link sections. Field layouts follow consumers. */
+/**
+ * Four raw bytes.
+ * @behavior Data sections that hold four bytes with no further structure use this record.
+ */
 typedef struct RestBytes4 {
     u8 bytes[4];
 } RestBytes4;
 
+/**
+ * Twelve raw bytes.
+ * @behavior Data sections that hold twelve bytes with no further structure use this record.
+ */
 typedef struct ByteBlock12 {
     u8 bytes[12];
 } ByteBlock12;
 
+/**
+ * Eight raw bytes.
+ * @behavior Data sections that hold eight bytes with no further structure use this record.
+ */
 typedef struct RestBytes8 {
     u8 bytes[8];
 } RestBytes8;
 
+/**
+ * Light offsets of the character unlock preview.
+ * @behavior The character unlock preview reads its four light offsets from this record.
+ */
 typedef struct CharacterUnlocksPreviewConstantWordsRecord {
     s32 lightOffsets[4];
 } CharacterUnlocksPreviewConstantWordsRecord;
+/**
+ * One character preview slot.
+ * @behavior The character preview reads the slot's name, resource, character, animation, scale distances, positions and light offsets from this record.
+ */
 typedef struct CharacterPreviewSlotRecord {
     RestBytes4 namePointer;
     s32 resource;
@@ -52,6 +79,10 @@ typedef struct CharacterPreviewSlotRecord {
 
 
 
+/**
+ * Event handler rows of the scenario setup menu.
+ * @behavior The scenario setup menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct ScenarioSetupMenuEventHandlerWords {
     u32 event0;
     u32 widgetType0;
@@ -92,6 +123,10 @@ typedef struct ScenarioSetupMenuEventHandlerWords {
     u32 eventTableTail[3];
 } ScenarioSetupMenuEventHandlerWords;
 
+/**
+ * Event handler rows of the slot selection menu in US revision 1.
+ * @behavior The slot selection menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record {
     u32 event0;
     u32 widgetType0;
@@ -120,6 +155,10 @@ typedef struct RestSlotSelectionMenuEventHandlerRecordsUsRev1Record {
     u32 eventTableTail[3];
 } RestSlotSelectionMenuEventHandlerRecordsUsRev1Record;
 
+/**
+ * Event handler rows of the join options menu.
+ * @behavior The join options menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestJoinOptionsEventHandlerRecordsRecord {
     u32 event0;
     u32 widgetType0;
@@ -154,6 +193,10 @@ typedef struct RestJoinOptionsEventHandlerRecordsRecord {
     u32 eventTableTail[5];
 } RestJoinOptionsEventHandlerRecordsRecord;
 
+/**
+ * Second layout of the join options event handler rows.
+ * @behavior The join options menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant2 {
     u32 event0;
     u32 widgetType0;
@@ -188,6 +231,10 @@ typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant2 {
     u32 eventTableTail[5];
 } RestJoinOptionsEventHandlerRecordsRecordVariant2;
 
+/**
+ * Third layout of the join options event handler rows.
+ * @behavior The join options menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant3 {
     u32 event0;
     u32 widgetType0;
@@ -222,6 +269,10 @@ typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant3 {
     u32 eventTableTail[5];
 } RestJoinOptionsEventHandlerRecordsRecordVariant3;
 
+/**
+ * Fourth layout of the join options event handler rows.
+ * @behavior The join options menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant4 {
     u32 event0;
     u32 widgetType0;
@@ -256,6 +307,10 @@ typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant4 {
     u32 eventTableTail[5];
 } RestJoinOptionsEventHandlerRecordsRecordVariant4;
 
+/**
+ * Fifth layout of the join options event handler rows.
+ * @behavior The join options menu looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant5 {
     u32 event0;
     u32 widgetType0;
@@ -290,6 +345,10 @@ typedef struct RestJoinOptionsEventHandlerRecordsRecordVariant5 {
     u32 eventTableTail[5];
 } RestJoinOptionsEventHandlerRecordsRecordVariant5;
 
+/**
+ * Event handler rows of the list button widget.
+ * @behavior List buttons look up the callback of an event and widget type in these rows.
+ */
 typedef struct ListButtonEventHandlerRecords {
     u32 event0;
     u32 widgetType0;
@@ -312,12 +371,20 @@ typedef struct ListButtonEventHandlerRecords {
     u32 eventTableTail[3];
 } ListButtonEventHandlerRecords;
 
+/**
+ * Update event row of the pak action menu.
+ * @behavior The pak action menu calls the callback of this row on its update event.
+ */
 typedef struct PakActionMenuUpdateEventRecord {
     u32 event0;
     u32 widgetType0;
     u32 callbackAddress0;
 } PakActionMenuUpdateEventRecord;
 
+/**
+ * Event handler rows of the button widget in US revision 1.
+ * @behavior Buttons look up the callback of an event and widget type in these rows.
+ */
 typedef struct RestButtonEventHandlerRecordsUsRev1Record {
     u32 event0;
     u32 widgetType0;
@@ -334,6 +401,10 @@ typedef struct RestButtonEventHandlerRecordsUsRev1Record {
     u32 eventTableTail[3];
 } RestButtonEventHandlerRecordsUsRev1Record;
 
+/**
+ * Event handler rows of the pak dialog in the US build.
+ * @behavior The pak dialog looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestPakDialogEventHandlerRecordsUsRecord {
     u32 event0;
     u32 widgetType0;
@@ -356,6 +427,10 @@ typedef struct RestPakDialogEventHandlerRecordsUsRecord {
     u32 eventTableTail[3];
 } RestPakDialogEventHandlerRecordsUsRecord;
 
+/**
+ * Event handler rows of the results screen.
+ * @behavior The results screen looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestAchieveCreateResultsScreenDataRecord {
     u32 event0;
     u32 widgetType0;
@@ -381,6 +456,10 @@ typedef struct RestAchieveCreateResultsScreenDataRecord {
     u32 eventTableTail[6];
 } RestAchieveCreateResultsScreenDataRecord;
 
+/**
+ * Second layout of the results screen event handler rows.
+ * @behavior The results screen looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestAchieveCreateResultsScreenDataRecordVariant2 {
     u32 event0;
     u32 widgetType0;
@@ -406,6 +485,10 @@ typedef struct RestAchieveCreateResultsScreenDataRecordVariant2 {
     u32 eventTableTail[6];
 } RestAchieveCreateResultsScreenDataRecordVariant2;
 
+/**
+ * Third layout of the results screen event handler rows.
+ * @behavior The results screen looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestAchieveCreateResultsScreenDataRecordVariant3 {
     u32 event0;
     u32 widgetType0;
@@ -431,6 +514,10 @@ typedef struct RestAchieveCreateResultsScreenDataRecordVariant3 {
     u32 eventTableTail[6];
 } RestAchieveCreateResultsScreenDataRecordVariant3;
 
+/**
+ * Pointer table rows of the results screen, first table.
+ * @behavior The results screen reads the first two event rows from this table.
+ */
 typedef struct RestAchieveCreateresultsscreenPointerTable1Record {
     u32 event0;
     u32 widgetType0;
@@ -440,6 +527,10 @@ typedef struct RestAchieveCreateresultsscreenPointerTable1Record {
     u32 callbackAddress1;
 } RestAchieveCreateresultsscreenPointerTable1Record;
 
+/**
+ * Pointer table rows at the tail of the results screen data in the US build.
+ * @behavior The results screen reads its remaining event rows from this tail.
+ */
 typedef struct RestAchieveCreateresultsscreenPointerTableTailUsRecord {
     u32 event0;
     u32 widgetType0;
@@ -459,6 +550,10 @@ typedef struct RestAchieveCreateresultsscreenPointerTableTailUsRecord {
     u32 eventTableTail[6];
 } RestAchieveCreateresultsscreenPointerTableTailUsRecord;
 
+/**
+ * Pointer table rows of the profile reset widget.
+ * @behavior The profile reset widget looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestFrontendPulseprofileresetwidgetPointerTable1Record {
     u32 event0;
     u32 widgetType0;
@@ -481,6 +576,10 @@ typedef struct RestFrontendPulseprofileresetwidgetPointerTable1Record {
     u32 eventTableTail[3];
 } RestFrontendPulseprofileresetwidgetPointerTable1Record;
 
+/**
+ * Pointer table rows of the sound options screen.
+ * @behavior The sound options screen reads its first two event rows from this table.
+ */
 typedef struct RestMenuCreatesoundoptionsscreenPointerTable1Record {
     u32 event0;
     u32 widgetType0;
@@ -490,6 +589,10 @@ typedef struct RestMenuCreatesoundoptionsscreenPointerTable1Record {
     u32 callbackAddress1;
 } RestMenuCreatesoundoptionsscreenPointerTable1Record;
 
+/**
+ * Pointer table rows of the settings table event dispatcher.
+ * @behavior The settings table looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestMenuDispatchsettingstableeventPointerTable1Record {
     u32 event0;
     u32 widgetType0;
@@ -512,6 +615,10 @@ typedef struct RestMenuDispatchsettingstableeventPointerTable1Record {
     u32 eventTableTail[3];
 } RestMenuDispatchsettingstableeventPointerTable1Record;
 
+/**
+ * Pointer table rows of the player settings event dispatcher.
+ * @behavior The player settings screen reads its first two event rows from this table.
+ */
 typedef struct RestPlayerDispatchplayersettingseventPointerTable1Record {
     u32 event0;
     u32 widgetType0;
@@ -521,6 +628,10 @@ typedef struct RestPlayerDispatchplayersettingseventPointerTable1Record {
     u32 callbackAddress1;
 } RestPlayerDispatchplayersettingseventPointerTable1Record;
 
+/**
+ * Event handler rows of the four player results screen.
+ * @behavior The four player results screen looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestFourPlayerResultsEventHandlersRecord {
     u32 event0;
     u32 widgetType0;
@@ -533,12 +644,20 @@ typedef struct RestFourPlayerResultsEventHandlersRecord {
     u32 callbackAddress2;
 } RestFourPlayerResultsEventHandlersRecord;
 
+/**
+ * Single event row of the first overlay data.
+ * @behavior The overlay calls the callback of this row for its event.
+ */
 typedef struct RestOvl1JDataRecord {
     u32 event0;
     u32 widgetType0;
     u32 callbackAddress0;
 } RestOvl1JDataRecord;
 
+/**
+ * Event handler rows of the equipment screen.
+ * @behavior The equipment screen looks up the callback of an event and widget type in these rows.
+ */
 typedef struct RestEquipmentScreenEventHandlersRecord {
     u32 event0;
     u32 widgetType0;
@@ -567,6 +686,10 @@ typedef struct RestEquipmentScreenEventHandlersRecord {
     u32 eventTableTail[3];
 } RestEquipmentScreenEventHandlersRecord;
 
+/**
+ * Event rows of the frame controller widget.
+ * @behavior The frame controller widget looks up the callback of an event and widget type in these rows.
+ */
 typedef struct SmpFrameControllerEventRecords {
     u32 event0;
     u32 widgetType0;
@@ -577,6 +700,10 @@ typedef struct SmpFrameControllerEventRecords {
     u32 eventTableTail[3];
 } SmpFrameControllerEventRecords;
 
+/**
+ * Event rows of the slider list widget.
+ * @behavior The slider list widget looks up the callback of an event and widget type in these rows.
+ */
 typedef struct SmpSliderListEventRecords {
     u32 event0;
     u32 widgetType0;
@@ -605,14 +732,26 @@ typedef struct SmpSliderListEventRecords {
     u32 eventTableTail[3];
 } SmpSliderListEventRecords;
 
+/**
+ * Screen width, height and an unset word.
+ * @behavior Screen code reads the width and height from these words.
+ */
 typedef struct ScreenExtentMinusOneWords {
     s32 width;
     s32 height;
     s32 unset;
 } ScreenExtentMinusOneWords;
 
+/**
+ * One arena of the arena catalogue.
+ * @behavior The arena catalogue reads the arena, its label, category and index from this record.
+ */
 typedef struct RestArenaCatalogueRecord { s32 arena; s32 label; s32 category; s32 index; } RestArenaCatalogueRecord;
 
+/**
+ * Light volume data block with the cone distance lookup.
+ * @behavior Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
+ */
 typedef struct RestlightVolumeConeDistanceLookupLayout309 {
     float coneDistance[65];
     s32 enabled;
@@ -622,6 +761,10 @@ typedef struct RestlightVolumeConeDistanceLookupLayout309 {
     u32 tail[4];
 } RestlightVolumeConeDistanceLookupLayout309;
 
+/**
+ * Second light volume data block with the cone distance lookup.
+ * @behavior Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
+ */
 typedef struct RestlightVolumeConeDistanceLookupLayout310 {
     float coneDistance[65];
     s32 enabled;
@@ -631,6 +774,10 @@ typedef struct RestlightVolumeConeDistanceLookupLayout310 {
     u32 tail[4];
 } RestlightVolumeConeDistanceLookupLayout310;
 
+/**
+ * Third light volume data block with the cone distance lookup.
+ * @behavior Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
+ */
 typedef struct RestlightVolumeConeDistanceLookupLayout311 {
     float coneDistance[65];
     s32 enabled;
@@ -640,6 +787,10 @@ typedef struct RestlightVolumeConeDistanceLookupLayout311 {
     u32 tail[4];
 } RestlightVolumeConeDistanceLookupLayout311;
 
+/**
+ * Fourth light volume data block with the cone distance lookup.
+ * @behavior Light volumes read their cone distance table, enabled flag, color jitter and actor dispatch pointers from this block.
+ */
 typedef struct RestlightVolumeConeDistanceLookupLayout312 {
     float coneDistance[65];
     s32 enabled;
@@ -649,8 +800,16 @@ typedef struct RestlightVolumeConeDistanceLookupLayout312 {
     u32 tail[4];
 } RestlightVolumeConeDistanceLookupLayout312;
 
+/**
+ * A double constant that sits on a four byte boundary.
+ * @behavior Audio code reads the double value from a four byte aligned spot.
+ */
 typedef struct RestAudioFourByteDoubleConstant { double value; } __attribute__((packed, aligned(4))) RestAudioFourByteDoubleConstant;
 
+/**
+ * Reward items with their tiers.
+ * @behavior The reward code reads five item and tier pairs from this record.
+ */
 typedef struct RewardItemTierPairsUsRev1Layout {
     s32 item0;
     s32 tier0;
@@ -664,6 +823,10 @@ typedef struct RewardItemTierPairsUsRev1Layout {
     s32 tier4;
 } RewardItemTierPairsUsRev1Layout;
 
+/**
+ * Equipment items of the loadout screen.
+ * @behavior The loadout screen reads the resource, icon, weapon and label of each of three equipment items from this record.
+ */
 typedef struct LoadoutEquipmentItemsUsRev1Layout {
     s32 resourceIconAndWeapon0[3];
     void * label0;
@@ -673,6 +836,10 @@ typedef struct LoadoutEquipmentItemsUsRev1Layout {
     void * label2;
 } LoadoutEquipmentItemsUsRev1Layout;
 
+/**
+ * Weapon items of the loadout screen.
+ * @behavior The loadout screen reads the resource, icon, weapon and label of each of eight weapon items from this record.
+ */
 typedef struct LoadoutWeaponItemsLayout {
     s32 resourceIconAndWeapon0[3];
     void * label0;
@@ -692,6 +859,10 @@ typedef struct LoadoutWeaponItemsLayout {
     void * label7;
 } LoadoutWeaponItemsLayout;
 
+/**
+ * Ability items of the loadout screen.
+ * @behavior The loadout screen reads the resource, icon, weapon and label of each of four ability items from this record.
+ */
 typedef struct LoadoutAbilitiesItemsUsRev1Layout {
     s32 resourceIconAndWeapon0[3];
     void * label0;
@@ -703,6 +874,10 @@ typedef struct LoadoutAbilitiesItemsUsRev1Layout {
     void * label3;
 } LoadoutAbilitiesItemsUsRev1Layout;
 
+/**
+ * Constant words of the second overlay data.
+ * @behavior The overlay reads its ids, float constants and relocated callback references from this block.
+ */
 typedef struct Ovldat2ConstantWordsLayout {
     s32 ids2[6];
     float constants[22];
@@ -716,10 +891,18 @@ typedef struct Ovldat2ConstantWordsLayout {
 } Ovldat2ConstantWordsLayout;
 typedef char Ovldat2ConstantWordsLayoutSizeCheck[sizeof(Ovldat2ConstantWordsLayout) == 1888 ? 1 : -1];
 
+/**
+ * First words of the controller pak file name alphabet.
+ * @behavior The file name alphabet reads three ids from this block.
+ */
 typedef struct GControllerpakfilenamealphabetEncodedWordsBlock1Layout {
     s32 ids[3];
 } GControllerpakfilenamealphabetEncodedWordsBlock1Layout;
 
+/**
+ * Slider dim event data in US revision 1.
+ * @behavior The slider reads its ids and a reference from this record.
+ */
 typedef struct SliderDimEventRecordUsRev1Layout {
     s32 id;
     void * reference;
@@ -727,6 +910,10 @@ typedef struct SliderDimEventRecordUsRev1Layout {
 } SliderDimEventRecordUsRev1Layout;
 typedef char SliderDimEventRecordUsRev1LayoutSizeCheck[sizeof(SliderDimEventRecordUsRev1Layout) == 12 ? 1 : -1];
 
+/**
+ * Tail words of the audio globals in the US build.
+ * @behavior Audio code reads the ids, constants and text at the end of the audio globals from this block.
+ */
 typedef struct AudioGlobalsTailWordsUsLayout {
     s32 ids[4];
     float constants[2];
@@ -734,18 +921,30 @@ typedef struct AudioGlobalsTailWordsUsLayout {
     s32 ids2[14];
 } AudioGlobalsTailWordsUsLayout;
 
+/**
+ * A reference keyed by a character name.
+ * @behavior A caller finds the reference of a character by its four character key.
+ */
 typedef struct CharacterKeyedReference {
     char character[4];
     void * reference;
 } CharacterKeyedReference;
 typedef char CharacterKeyedReferenceSizeCheck[sizeof(CharacterKeyedReference) == 8 ? 1 : -1];
 
+/**
+ * Four references keyed by a character name.
+ * @behavior A caller finds the four references of a character by its four character key.
+ */
 typedef struct CharacterKeyedReferences {
     char character[4];
     void * references[4];
 } CharacterKeyedReferences;
 typedef char CharacterKeyedReferencesSizeCheck[sizeof(CharacterKeyedReferences) == 20 ? 1 : -1];
 
+/**
+ * Common constant words of the main data.
+ * @behavior Game code reads screen message links, text links, constants and references from this block.
+ */
 typedef struct CommonConstantWordsLayout {
     void * screenMessageLinks[102];
     void * energiestETextLinks;
@@ -836,6 +1035,10 @@ typedef struct CommonConstantWordsLayout {
 } CommonConstantWordsLayout;
 typedef char CommonConstantWordsLayoutSizeCheck[sizeof(CommonConstantWordsLayout) == 3908 ? 1 : -1];
 
+/**
+ * Common words that hold the audio globals.
+ * @behavior Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
+ */
 typedef struct CommonEncodedWordsLayout {
     void * audioGlobals;
     s32 reverbParameters[103];
@@ -844,6 +1047,10 @@ typedef struct CommonEncodedWordsLayout {
 } CommonEncodedWordsLayout;
 
 
+/**
+ * First audio globals block.
+ * @behavior Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
+ */
 typedef struct RestaudioGlobalsLayout302 {
     void * audioGlobals;
     s32 reverbParameters[103];
@@ -851,6 +1058,10 @@ typedef struct RestaudioGlobalsLayout302 {
     u32 libraryStateAndFill[27];
 } RestaudioGlobalsLayout302;
 
+/**
+ * Second audio globals block.
+ * @behavior Audio code reads the audio globals, reverb parameters, sine coefficients and library state from this block.
+ */
 typedef struct RestaudioGlobalsLayout303 {
     void * audioGlobals;
     s32 reverbParameters[103];
@@ -858,6 +1069,10 @@ typedef struct RestaudioGlobalsLayout303 {
     u32 libraryStateAndFill[27];
 } RestaudioGlobalsLayout303;
 
+/**
+ * Writable words used when the frontend shuts down.
+ * @behavior Frontend shutdown reads and writes its ids, text, constants and references through this block.
+ */
 typedef struct FrontendShutdownWritableWordsLayout {
     s32 ids[6];
     char text[8];
@@ -867,6 +1082,10 @@ typedef struct FrontendShutdownWritableWordsLayout {
 } FrontendShutdownWritableWordsLayout;
 typedef char FrontendShutdownWritableWordsLayoutSizeCheck[sizeof(FrontendShutdownWritableWordsLayout) == 432 ? 1 : -1];
 
+/**
+ * First data block of the curve decoder.
+ * @behavior The three bit curve decoder reads its ids and references from this block.
+ */
 typedef struct CurveDecodethreebitsamplesEncodedWordsLayout313 {
     s32 ids[8];
     void * references[10];
@@ -874,6 +1093,10 @@ typedef struct CurveDecodethreebitsamplesEncodedWordsLayout313 {
 } CurveDecodethreebitsamplesEncodedWordsLayout313;
 typedef char CurveDecodethreebitsamplesEncodedWordsLayout313SizeCheck[sizeof(CurveDecodethreebitsamplesEncodedWordsLayout313) == 80 ? 1 : -1];
 
+/**
+ * Second data block of the curve decoder.
+ * @behavior The three bit curve decoder reads its ids, references and text from this block.
+ */
 typedef struct CurveDecodethreebitsamplesEncodedWordsLayout314 {
     s32 ids[8];
     void * references[10];
@@ -882,6 +1105,10 @@ typedef struct CurveDecodethreebitsamplesEncodedWordsLayout314 {
 } CurveDecodethreebitsamplesEncodedWordsLayout314;
 typedef char CurveDecodethreebitsamplesEncodedWordsLayout314SizeCheck[sizeof(CurveDecodethreebitsamplesEncodedWordsLayout314) == 80 ? 1 : -1];
 
+/**
+ * Third data block of the curve decoder.
+ * @behavior The three bit curve decoder reads its ids, references and constant from this block.
+ */
 typedef struct CurveDecodethreebitsamplesEncodedWordsLayout315 {
     s32 ids[8];
     void * references[10];
@@ -890,6 +1117,10 @@ typedef struct CurveDecodethreebitsamplesEncodedWordsLayout315 {
 } CurveDecodethreebitsamplesEncodedWordsLayout315;
 typedef char CurveDecodethreebitsamplesEncodedWordsLayout315SizeCheck[sizeof(CurveDecodethreebitsamplesEncodedWordsLayout315) == 80 ? 1 : -1];
 
+/**
+ * Fourth data block of the curve decoder.
+ * @behavior The three bit curve decoder reads its ids, references and text from this block.
+ */
 typedef struct CurveDecodethreebitsamplesEncodedWordsLayout316 {
     s32 ids[8];
     void * references[10];
@@ -898,6 +1129,10 @@ typedef struct CurveDecodethreebitsamplesEncodedWordsLayout316 {
 } CurveDecodethreebitsamplesEncodedWordsLayout316;
 typedef char CurveDecodethreebitsamplesEncodedWordsLayout316SizeCheck[sizeof(CurveDecodethreebitsamplesEncodedWordsLayout316) == 80 ? 1 : -1];
 
+/**
+ * Fifth data block of the curve decoder.
+ * @behavior The three bit curve decoder reads its ids and references from this block.
+ */
 typedef struct CurveDecodethreebitsamplesEncodedWordsLayout317 {
     s32 ids[8];
     void * references[10];
@@ -905,17 +1140,29 @@ typedef struct CurveDecodethreebitsamplesEncodedWordsLayout317 {
 } CurveDecodethreebitsamplesEncodedWordsLayout317;
 typedef char CurveDecodethreebitsamplesEncodedWordsLayout317SizeCheck[sizeof(CurveDecodethreebitsamplesEncodedWordsLayout317) == 76 ? 1 : -1];
 
+/**
+ * One display list command as two words.
+ * @behavior The graphics code sends the command word and its argument word to the display list.
+ */
 typedef struct DisplayListCommandWords {
     u32 command;
     u32 argument;
 } DisplayListCommandWords;
 typedef char DisplayListCommandWordsSizeCheck[sizeof(DisplayListCommandWords) == 8 ? 1 : -1];
 
+/**
+ * Display list commands of the contact effect.
+ * @behavior Contact effects send these 17 display list commands when they draw.
+ */
 typedef struct EventsDelivercontacteffectWords2Layout {
     DisplayListCommandWords commands[17];
 } EventsDelivercontacteffectWords2Layout;
 typedef char EventsDelivercontacteffectWords2LayoutSizeCheck[sizeof(EventsDelivercontacteffectWords2Layout) == 136 ? 1 : -1];
 
+/**
+ * First data block of the effect text.
+ * @behavior The effect code reads its ids and float constants from this block.
+ */
 typedef struct RestemacTextLayout324 {
     s32 ids[2];
     float constants[3];
@@ -923,6 +1170,10 @@ typedef struct RestemacTextLayout324 {
 } RestemacTextLayout324;
 typedef char RestemacTextLayout324SizeCheck[sizeof(RestemacTextLayout324) == 28 ? 1 : -1];
 
+/**
+ * Second data block of the effect text.
+ * @behavior The effect code reads its ids and float constants from this block.
+ */
 typedef struct RestemacTextLayout325 {
     s32 ids[2];
     float constants[3];
@@ -930,6 +1181,10 @@ typedef struct RestemacTextLayout325 {
 } RestemacTextLayout325;
 typedef char RestemacTextLayout325SizeCheck[sizeof(RestemacTextLayout325) == 28 ? 1 : -1];
 
+/**
+ * Third data block of the effect text.
+ * @behavior The effect code reads its ids, constants and text from this block.
+ */
 typedef struct RestemacTextLayout326 {
     s32 ids[2];
     float constants[3];
@@ -938,6 +1193,10 @@ typedef struct RestemacTextLayout326 {
 } RestemacTextLayout326;
 typedef char RestemacTextLayout326SizeCheck[sizeof(RestemacTextLayout326) == 28 ? 1 : -1];
 
+/**
+ * Data block of the minigun text.
+ * @behavior The minigun code reads its ids, references, text and constant from this block.
+ */
 typedef struct MinigunTextLayout {
     s32 ids[2];
     void * references[15];
@@ -946,6 +1205,10 @@ typedef struct MinigunTextLayout {
 } MinigunTextLayout;
 typedef char MinigunTextLayoutSizeCheck[sizeof(MinigunTextLayout) == 84 ? 1 : -1];
 
+/**
+ * Constant words of the pak notification option data.
+ * @behavior The pak notification option reads its references, keyed character entries and packed values from this block.
+ */
 typedef struct PakAdjustownernotificationoptionDataConstantWordsLayout {
     void * references[891];
     CharacterKeyedReference characterEntries[39];
@@ -955,6 +1218,10 @@ typedef struct PakAdjustownernotificationoptionDataConstantWordsLayout {
 } PakAdjustownernotificationoptionDataConstantWordsLayout;
 typedef char PakAdjustownernotificationoptionDataConstantWordsLayoutSizeCheck[sizeof(PakAdjustownernotificationoptionDataConstantWordsLayout) == 3912 ? 1 : -1];
 
+/**
+ * First format table of the video player.
+ * @behavior The video format code reads its ids, constant and packed values from this table.
+ */
 typedef struct SmackFormatTableLayoutA {
     s32 ids[11];
     float constant;
@@ -964,12 +1231,20 @@ typedef struct SmackFormatTableLayoutA {
 } SmackFormatTableLayoutA;
 typedef char SmackFormatTableLayoutASizeCheck[sizeof(SmackFormatTableLayoutA) == 64 ? 1 : -1];
 
+/**
+ * Second format table of the video player.
+ * @behavior The video format code reads its ids and constants from this table.
+ */
 typedef struct SmackFormatTableLayoutB {
     s32 ids[13];
     float constants[3];
 } SmackFormatTableLayoutB;
 typedef char SmackFormatTableLayoutBSizeCheck[sizeof(SmackFormatTableLayoutB) == 64 ? 1 : -1];
 
+/**
+ * Third format table of the video player.
+ * @behavior The video format code reads its ids and text from this table.
+ */
 typedef struct SmackFormatTableLayoutC {
     s32 ids[11];
     char text[4];
@@ -978,12 +1253,20 @@ typedef struct SmackFormatTableLayoutC {
 } SmackFormatTableLayoutC;
 typedef char SmackFormatTableLayoutCSizeCheck[sizeof(SmackFormatTableLayoutC) == 64 ? 1 : -1];
 
+/**
+ * Fourth format table of the video player.
+ * @behavior The video format code reads its ids and text from this table.
+ */
 typedef struct SmackFormatTableLayoutD {
     s32 ids[13];
     char text[12];
 } SmackFormatTableLayoutD;
 typedef char SmackFormatTableLayoutDSizeCheck[sizeof(SmackFormatTableLayoutD) == 64 ? 1 : -1];
 
+/**
+ * Alternate format table of the video player.
+ * @behavior The video format code reads its ids and text from this table.
+ */
 typedef struct SmackFormatTableAltLayout {
     s32 ids[11];
     char text[4];
@@ -992,17 +1275,29 @@ typedef struct SmackFormatTableAltLayout {
 } SmackFormatTableAltLayout;
 typedef char SmackFormatTableAltLayoutSizeCheck[sizeof(SmackFormatTableAltLayout) == 64 ? 1 : -1];
 
+/**
+ * Writable words of the extra module in US revision 1.
+ * @behavior The module reads and writes its ids and float constants through this block.
+ */
 typedef struct XPlusWritableWords_us_rev1Layout {
     s32 ids[10];
     float constants[10];
 } XPlusWritableWords_us_rev1Layout;
 typedef char XPlusWritableWords_us_rev1LayoutSizeCheck[sizeof(XPlusWritableWords_us_rev1Layout) == 80 ? 1 : -1];
 
+/**
+ * Color masks of the material mode in US revision 1.
+ * @behavior The material code reads its four color masks from this block.
+ */
 typedef struct MaterialPlusModeConstantsUsRev1Layout {
     u32 colorMasks[4];
 } MaterialPlusModeConstantsUsRev1Layout;
 typedef char MaterialPlusModeConstantsUsRev1LayoutSizeCheck[sizeof(MaterialPlusModeConstantsUsRev1Layout) == 16 ? 1 : -1];
 
+/**
+ * One player action state.
+ * @behavior The player state machine reads the enter, update and target callbacks, the action id and the mode flags of a state from this record.
+ */
 typedef struct PlayerActionStateRecord {
     void * enterCallback;
     void * updateCallback;
@@ -1013,6 +1308,10 @@ typedef struct PlayerActionStateRecord {
 } PlayerActionStateRecord;
 typedef char PlayerActionStateRecordSizeCheck[sizeof(PlayerActionStateRecord) == 24 ? 1 : -1];
 
+/**
+ * Player action state table of the US build.
+ * @behavior The player state machine reads its 94 states and the constants around them from this table.
+ */
 typedef struct PlayerActionStateTableWordsUsLayout {
     s32 id;
     float constants[21];
@@ -1023,6 +1322,10 @@ typedef struct PlayerActionStateTableWordsUsLayout {
 } PlayerActionStateTableWordsUsLayout;
 typedef char PlayerActionStateTableWordsUsLayoutSizeCheck[sizeof(PlayerActionStateTableWordsUsLayout) == 2372 ? 1 : -1];
 
+/**
+ * Scene effect tuning data in US revision 1.
+ * @behavior The scene effects read their constants, ids and the player action state table from this block.
+ */
 typedef struct SceneEffectTuningUsRev1Layout {
     float constants[60];
     s32 id;
@@ -1031,6 +1334,10 @@ typedef struct SceneEffectTuningUsRev1Layout {
 } SceneEffectTuningUsRev1Layout;
 typedef char SceneEffectTuningUsRev1LayoutSizeCheck[sizeof(SceneEffectTuningUsRev1Layout) == 2648 ? 1 : -1];
 
+/**
+ * Scene effect lookup words of the European build.
+ * @behavior The scene effects read their constants and ids from this block.
+ */
 typedef struct SceneEffectLookupWordsEuEncodedHalfwordsLayout {
     float constants[2];
     s32 ids2[45];
@@ -1053,23 +1360,38 @@ typedef struct SceneEffectLookupWordsEuEncodedHalfwordsLayout {
 } SceneEffectLookupWordsEuEncodedHalfwordsLayout;
 typedef char SceneEffectLookupWordsEuEncodedHalfwordsLayoutSizeCheck[sizeof(SceneEffectLookupWordsEuEncodedHalfwordsLayout) == 2384 ? 1 : -1];
 
+/**
+ * Writable words of the model draw code in the European build.
+ * @behavior The model draw code reads and writes its ids and float constants through this block.
+ */
 typedef struct GeometryDrawResourceModelWritableWords_euLayout {
     s32 ids[10];
     float constants[10];
 } GeometryDrawResourceModelWritableWords_euLayout;
 typedef char GeometryDrawResourceModelWritableWords_euLayoutSizeCheck[sizeof(GeometryDrawResourceModelWritableWords_euLayout) == 80 ? 1 : -1];
 
-/* eu resource model colour masks: two 0xA0000000 words, then the two 0x00FF0000 red channel masks. */
+/**
+ * Commands and color masks of a resource model.
+ * @behavior The model draw code reads its two commands and two color masks from this block.
+ */
 typedef struct ResourceModelColorMasksLayout {
     u32 firstCommand;
     u32 secondCommand;
     s32 colorMasks[2];
 } ResourceModelColorMasksLayout;
 
+/**
+ * Video scale constants.
+ * @behavior The video code reads its three float constants from this block.
+ */
 typedef struct VideoScaleUnsignedBias_StorageWordsLayout {
     float constants[3];
 } VideoScaleUnsignedBias_StorageWordsLayout;
 
+/**
+ * Player controller state and tuning words of the US build.
+ * @behavior The player controller reads its ids, text and constants from this block.
+ */
 typedef struct PlayerControllerStateAndTuningWordsUsLayout {
     s32 ids[6];
     char text[4];
@@ -1078,6 +1400,10 @@ typedef struct PlayerControllerStateAndTuningWordsUsLayout {
 } PlayerControllerStateAndTuningWordsUsLayout;
 typedef char PlayerControllerStateAndTuningWordsUsLayoutSizeCheck[sizeof(PlayerControllerStateAndTuningWordsUsLayout) == 76 ? 1 : -1];
 
+/**
+ * Weapon controller and movement tuning in US revision 1.
+ * @behavior The weapon controller reads its ids, reference and constants from this block.
+ */
 typedef struct WeaponControllerAndMovementTuningUsRev1Layout {
     s32 ids[2];
     void * reference;
@@ -1086,48 +1412,80 @@ typedef struct WeaponControllerAndMovementTuningUsRev1Layout {
 } WeaponControllerAndMovementTuningUsRev1Layout;
 typedef char WeaponControllerAndMovementTuningUsRev1LayoutSizeCheck[sizeof(WeaponControllerAndMovementTuningUsRev1Layout) == 56 ? 1 : -1];
 
+/**
+ * Constants block 11.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock11Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock11Layout;
 
+/**
+ * Constants block 13.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock13Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock13Layout;
 
+/**
+ * Constants block 15.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock15Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock15Layout;
 
+/**
+ * Constants block 17.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock17Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock17Layout;
 
+/**
+ * Constants block 19.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock19Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock19Layout;
 
+/**
+ * Constants block 21.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock21Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock21Layout;
 
+/**
+ * Constants block 9.
+ * @behavior Game code reads two ids, two float constants and three references from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock9Layout {
     s32 ids[2];
     float constants[2];
     void * references[3];
 } ConstantsEncodedWordsBlock9Layout;
 
+/**
+ * Second constants data block.
+ * @behavior Game code reads its text, packed values, ids and 61 float constants from this block.
+ */
 typedef struct RestConstantsDataVariant2 {
     char text[4];
     u32 packedValue;
@@ -1146,17 +1504,29 @@ typedef struct RestConstantsDataVariant2 {
 } RestConstantsDataVariant2;
 typedef char RestConstantsDataVariant2SizeCheck[sizeof(RestConstantsDataVariant2) == 400 ? 1 : -1];
 
+/**
+ * Constants block 14.
+ * @behavior Game code reads three packed values from this block.
+ */
 typedef struct ConstantsEncodedWordsBlock14Layout {
     u32 packedValues[3];
 } ConstantsEncodedWordsBlock14Layout;
 typedef char ConstantsEncodedWordsBlock14LayoutSizeCheck[sizeof(ConstantsEncodedWordsBlock14Layout) == 12 ? 1 : -1];
 
+/**
+ * Words of the thread start code.
+ * @behavior The thread start code reads its references, text and constant from this block.
+ */
 typedef struct OsstartthreadEncodedWordsLayout {
     void * references[4];
     char text[4];
     float constant;
 } OsstartthreadEncodedWordsLayout;
 
+/**
+ * Character preview definitions.
+ * @behavior The character preview reads its constants, ids, references and slot definitions from this block.
+ */
 typedef struct CharacterPreviewDefinitionsDataLayout {
     float constants3[13];
     struct { s32 ids1[2]; void * reference; s32 ids2[3]; float constants[22]; } rows[2];
@@ -1171,6 +1541,10 @@ typedef struct CharacterPreviewDefinitionsDataLayout {
 } CharacterPreviewDefinitionsDataLayout;
 typedef char CharacterPreviewDefinitionsDataLayoutSizeCheck[sizeof(CharacterPreviewDefinitionsDataLayout) == 2128 ? 1 : -1];
 
+/**
+ * Character preview definitions of the European extended build.
+ * @behavior The character preview reads its ids and slot definitions from this block.
+ */
 typedef struct CharacterPreviewDefinitionsEuXLayout {
     s32 ids5[4];
     struct { void * name; s32 resource; s32 character; s32 animation; float scaleDistance[8]; float positions[12]; s32 lightOffsets[4]; } profiles[16]; /* CharacterPreviewProfile */
@@ -1179,6 +1553,10 @@ typedef struct CharacterPreviewDefinitionsEuXLayout {
 } CharacterPreviewDefinitionsEuXLayout;
 typedef char CharacterPreviewDefinitionsEuXLayoutSizeCheck[sizeof(CharacterPreviewDefinitionsEuXLayout) == 2084 ? 1 : -1];
 
+/**
+ * Character preview definitions of the European build.
+ * @behavior The character preview reads its ids, slot definitions and packed value from this block.
+ */
 typedef struct CharacterPreviewDefinitionsEuLayout {
     s32 ids5[4];
     struct { void * name; s32 resource; s32 character; s32 animation; float scaleDistance[8]; float positions[12]; s32 lightOffsets[4]; } profiles[16]; /* CharacterPreviewProfile */
@@ -1189,6 +1567,10 @@ typedef struct CharacterPreviewDefinitionsEuLayout {
 } CharacterPreviewDefinitionsEuLayout;
 typedef char CharacterPreviewDefinitionsEuLayoutSizeCheck[sizeof(CharacterPreviewDefinitionsEuLayout) == 2084 ? 1 : -1];
 
+/**
+ * Data of the slot selection menu animation.
+ * @behavior The slot selection menu reads its text entries, ids and rank name lists from this block.
+ */
 typedef struct RestFrontendAnimateslotselectionmenuData {
     struct { s32 textId; void * text; } textEntries[50];
     s32 ids[62];
@@ -1197,6 +1579,10 @@ typedef struct RestFrontendAnimateslotselectionmenuData {
 } RestFrontendAnimateslotselectionmenuData;
 typedef char RestFrontendAnimateslotselectionmenuDataSizeCheck[sizeof(RestFrontendAnimateslotselectionmenuData) == 1068 ? 1 : -1];
 
+/**
+ * Second layout of the slot selection menu animation data.
+ * @behavior The slot selection menu reads its text entries, ids and rank name lists from this block.
+ */
 typedef struct RestFrontendAnimateslotselectionmenuDataVariant2 {
     struct { s32 textId; void * text; } textEntries[50];
     s32 ids[62];
@@ -1205,6 +1591,10 @@ typedef struct RestFrontendAnimateslotselectionmenuDataVariant2 {
 } RestFrontendAnimateslotselectionmenuDataVariant2;
 typedef char RestFrontendAnimateslotselectionmenuDataVariant2SizeCheck[sizeof(RestFrontendAnimateslotselectionmenuDataVariant2) == 1068 ? 1 : -1];
 
+/**
+ * Third layout of the slot selection menu animation data.
+ * @behavior The slot selection menu reads its text entries, ids and rank name lists from this block.
+ */
 typedef struct RestFrontendAnimateslotselectionmenuDataVariant3 {
     struct { s32 textId; void * text; } textEntries[50];
     s32 ids[62];
@@ -1213,6 +1603,10 @@ typedef struct RestFrontendAnimateslotselectionmenuDataVariant3 {
 } RestFrontendAnimateslotselectionmenuDataVariant3;
 typedef char RestFrontendAnimateslotselectionmenuDataVariant3SizeCheck[sizeof(RestFrontendAnimateslotselectionmenuDataVariant3) == 1068 ? 1 : -1];
 
+/**
+ * Fourth layout of the slot selection menu animation data.
+ * @behavior The slot selection menu reads its text entries, ids and rank name lists from this block.
+ */
 typedef struct RestFrontendAnimateslotselectionmenuDataVariant4 {
     struct { s32 textId; void * text; } textEntries[50];
     s32 ids[62];
@@ -1221,17 +1615,28 @@ typedef struct RestFrontendAnimateslotselectionmenuDataVariant4 {
 } RestFrontendAnimateslotselectionmenuDataVariant4;
 typedef char RestFrontendAnimateslotselectionmenuDataVariant4SizeCheck[sizeof(RestFrontendAnimateslotselectionmenuDataVariant4) == 1068 ? 1 : -1];
 
+/**
+ * Label id and pointer pairs of the slot selection menu.
+ * @behavior The slot selection menu finds the text of each of 50 labels by its id.
+ */
 typedef struct SlotSelectionLabelIdPointerPairsUsRev1Layout {
     struct { s32 id; void * reference; } records[50];
 } SlotSelectionLabelIdPointerPairsUsRev1Layout;
 typedef char SlotSelectionLabelIdPointerPairsUsRev1LayoutSizeCheck[sizeof(SlotSelectionLabelIdPointerPairsUsRev1Layout) == 400 ? 1 : -1];
 
+/**
+ * One label of the slot selection menu.
+ * @behavior The slot selection menu finds the text of the label by its id.
+ */
 typedef struct SlotSelectionLabel {
     s32 id;
     void *reference;
 } SlotSelectionLabel;
 
-/* Slot-selection label table of eu, eu-x and us (us-rev1 keeps its 50 pairs only). */
+/**
+ * Label table of the slot selection menu.
+ * @behavior The slot selection menu reads its 50 labels, menu event words and option lists from this table.
+ */
 typedef struct SlotSelectionLabelTable {
     SlotSelectionLabel labels[50];
     s32 menuEventWords[63];
@@ -1248,6 +1653,10 @@ typedef struct SlotSelectionLabelTable {
 } SlotSelectionLabelTable;
 typedef char SlotSelectionLabelTableSizeCheck[sizeof(SlotSelectionLabelTable) == 0x42C ? 1 : -1];
 
+/**
+ * Header of a character preview.
+ * @behavior The character preview reads the widget id, unlock key, portrait and scales from this header.
+ */
 typedef struct CharacterPreviewHeader {
     s32 widgetId;
     s32 unlockKey;
@@ -1256,6 +1665,10 @@ typedef struct CharacterPreviewHeader {
 } CharacterPreviewHeader;
 typedef char CharacterPreviewHeaderSizeCheck[sizeof(CharacterPreviewHeader) == 28 ? 1 : -1];
 
+/**
+ * Tail of the button widget handler data in US revision 1.
+ * @behavior The button widget reads its rows, references and an id from this tail.
+ */
 typedef struct ButtonWidgetHandlerTailUsRev1Layout {
     struct { void * reference; s32 ids[2]; } rows[8];
     void * references[4];
@@ -1263,6 +1676,10 @@ typedef struct ButtonWidgetHandlerTailUsRev1Layout {
 } ButtonWidgetHandlerTailUsRev1Layout;
 typedef char ButtonWidgetHandlerTailUsRev1LayoutSizeCheck[sizeof(ButtonWidgetHandlerTailUsRev1Layout) == 116 ? 1 : -1];
 
+/**
+ * First data block of the pak dialog event dispatch.
+ * @behavior The pak dialog event dispatch reads its ids, packed values, constants and reference from this block.
+ */
 typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout455 {
     s32 ids[21];
     u32 packedValues[2];
@@ -1273,6 +1690,10 @@ typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout455 {
 } RestSmpOverlayDispatchPakDialogEventDataLayout455;
 typedef char RestSmpOverlayDispatchPakDialogEventDataLayout455SizeCheck[sizeof(RestSmpOverlayDispatchPakDialogEventDataLayout455) == 116 ? 1 : -1];
 
+/**
+ * Second data block of the pak dialog event dispatch.
+ * @behavior The pak dialog event dispatch reads its ids, packed values, constants and reference from this block.
+ */
 typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout456 {
     s32 ids[21];
     u32 packedValues[2];
@@ -1283,6 +1704,10 @@ typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout456 {
 } RestSmpOverlayDispatchPakDialogEventDataLayout456;
 typedef char RestSmpOverlayDispatchPakDialogEventDataLayout456SizeCheck[sizeof(RestSmpOverlayDispatchPakDialogEventDataLayout456) == 116 ? 1 : -1];
 
+/**
+ * Third data block of the pak dialog event dispatch.
+ * @behavior The pak dialog event dispatch reads its ids, packed values and constants from this block.
+ */
 typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout457 {
     s32 ids[21];
     u32 packedValues[2];
@@ -1291,6 +1716,10 @@ typedef struct RestSmpOverlayDispatchPakDialogEventDataLayout457 {
 } RestSmpOverlayDispatchPakDialogEventDataLayout457;
 typedef char RestSmpOverlayDispatchPakDialogEventDataLayout457SizeCheck[sizeof(RestSmpOverlayDispatchPakDialogEventDataLayout457) == 116 ? 1 : -1];
 
+/**
+ * Style and text words of the pak dialog in the US build.
+ * @behavior The pak dialog reads its packed values, constants, ids and text from this block.
+ */
 typedef struct PakDialogStyleAndTextWords_usLayout {
     u32 packedValues[2];
     float constants[2];
@@ -1299,6 +1728,10 @@ typedef struct PakDialogStyleAndTextWords_usLayout {
 } PakDialogStyleAndTextWords_usLayout;
 typedef char PakDialogStyleAndTextWords_usLayoutSizeCheck[sizeof(PakDialogStyleAndTextWords_usLayout) == 32 ? 1 : -1];
 
+/**
+ * Data of the text entry character insert.
+ * @behavior The text entry code reads its ids, references and text from this block.
+ */
 typedef struct RestEncodedInserttextentrycharacterHalfwords {
     s32 ids2[6];
     void * reference;
@@ -1319,6 +1752,10 @@ typedef struct RestEncodedInserttextentrycharacterHalfwords {
 } RestEncodedInserttextentrycharacterHalfwords;
 typedef char RestEncodedInserttextentrycharacterHalfwordsSizeCheck[sizeof(RestEncodedInserttextentrycharacterHalfwords) == 412 ? 1 : -1];
 
+/**
+ * Second layout of the text entry character insert data.
+ * @behavior The text entry code reads its ids, references and text from this block.
+ */
 typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant2 {
     s32 ids2[6];
     void * references[4];
@@ -1341,6 +1778,10 @@ typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant2 {
 } RestEncodedInserttextentrycharacterHalfwordsVariant2;
 typedef char RestEncodedInserttextentrycharacterHalfwordsVariant2SizeCheck[sizeof(RestEncodedInserttextentrycharacterHalfwordsVariant2) == 492 ? 1 : -1];
 
+/**
+ * Third layout of the text entry character insert data.
+ * @behavior The text entry code reads its ids, references and text from this block.
+ */
 typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant3 {
     s32 ids2[6];
     void * references[4];
@@ -1363,6 +1804,10 @@ typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant3 {
 } RestEncodedInserttextentrycharacterHalfwordsVariant3;
 typedef char RestEncodedInserttextentrycharacterHalfwordsVariant3SizeCheck[sizeof(RestEncodedInserttextentrycharacterHalfwordsVariant3) == 492 ? 1 : -1];
 
+/**
+ * Fourth layout of the text entry character insert data.
+ * @behavior The text entry code reads its ids, references and text from this block.
+ */
 typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant4 {
     s32 ids2[6];
     void * reference;
@@ -1385,6 +1830,10 @@ typedef struct RestEncodedInserttextentrycharacterHalfwordsVariant4 {
 } RestEncodedInserttextentrycharacterHalfwordsVariant4;
 typedef char RestEncodedInserttextentrycharacterHalfwordsVariant4SizeCheck[sizeof(RestEncodedInserttextentrycharacterHalfwordsVariant4) == 412 ? 1 : -1];
 
+/**
+ * Data of the profile reset widget pulse.
+ * @behavior The profile reset widget reads its event handlers and node pair handlers from this block.
+ */
 typedef struct RestFrontendPulseProfileResetWidgetData {
     EventHandlerRecord profileResetHandlers[7];
     u32 retainedDispatchWords[2];
@@ -1392,6 +1841,10 @@ typedef struct RestFrontendPulseProfileResetWidgetData {
 } RestFrontendPulseProfileResetWidgetData;
 typedef char RestFrontendPulseProfileResetWidgetDataSizeCheck[sizeof(RestFrontendPulseProfileResetWidgetData) == 140 ? 1 : -1];
 
+/**
+ * Second layout of the profile reset widget pulse data.
+ * @behavior The profile reset widget reads its ids and packed values from this block.
+ */
 typedef struct RestFrontendPulseProfileResetWidgetDataVariant2 {
     s32 ids[21];
     u32 packedValues[2];
@@ -1399,6 +1852,10 @@ typedef struct RestFrontendPulseProfileResetWidgetDataVariant2 {
 } RestFrontendPulseProfileResetWidgetDataVariant2;
 typedef char RestFrontendPulseProfileResetWidgetDataVariant2SizeCheck[sizeof(RestFrontendPulseProfileResetWidgetDataVariant2) == 140 ? 1 : -1];
 
+/**
+ * Tail words of the profile reset widget in the US build.
+ * @behavior The profile reset widget reads a packed value, text and ids from this tail.
+ */
 typedef struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout {
     u32 packedValue;
     char text[4];
@@ -1406,6 +1863,10 @@ typedef struct FrontendPulseprofileresetwidgetPointerWordsTailUsLayout {
 } FrontendPulseprofileresetwidgetPointerWordsTailUsLayout;
 typedef char FrontendPulseprofileresetwidgetPointerWordsTailUsLayoutSizeCheck[sizeof(FrontendPulseprofileresetwidgetPointerWordsTailUsLayout) == 56 ? 1 : -1];
 
+/**
+ * First words of the menu box corners data.
+ * @behavior The menu box drawing reads its id, text and packed values from this block.
+ */
 typedef struct RestGMenuboxcornersWords1 {
     s32 id;
     char text[28];
@@ -1415,6 +1876,10 @@ typedef struct RestGMenuboxcornersWords1 {
 } RestGMenuboxcornersWords1;
 typedef char RestGMenuboxcornersWords1SizeCheck[sizeof(RestGMenuboxcornersWords1) == 44 ? 1 : -1];
 
+/**
+ * Second layout of the first menu box corners words.
+ * @behavior The menu box drawing reads its id, text and packed values from this block.
+ */
 typedef struct RestGMenuboxcornersWords1Variant2 {
     s32 id;
     char text[28];
@@ -1423,6 +1888,10 @@ typedef struct RestGMenuboxcornersWords1Variant2 {
 } RestGMenuboxcornersWords1Variant2;
 typedef char RestGMenuboxcornersWords1Variant2SizeCheck[sizeof(RestGMenuboxcornersWords1Variant2) == 44 ? 1 : -1];
 
+/**
+ * Third layout of the first menu box corners words.
+ * @behavior The menu box drawing reads its id, text and packed values from this block.
+ */
 typedef struct RestGMenuboxcornersWords1Variant3 {
     s32 id;
     char text[32];
@@ -1431,6 +1900,10 @@ typedef struct RestGMenuboxcornersWords1Variant3 {
 } RestGMenuboxcornersWords1Variant3;
 typedef char RestGMenuboxcornersWords1Variant3SizeCheck[sizeof(RestGMenuboxcornersWords1Variant3) == 44 ? 1 : -1];
 
+/**
+ * Fourth layout of the first menu box corners words.
+ * @behavior The menu box drawing reads its id and text from this block.
+ */
 typedef struct RestGMenuboxcornersWords1Variant4 {
     s32 id;
     char text[36];
@@ -1438,6 +1911,10 @@ typedef struct RestGMenuboxcornersWords1Variant4 {
 } RestGMenuboxcornersWords1Variant4;
 typedef char RestGMenuboxcornersWords1Variant4SizeCheck[sizeof(RestGMenuboxcornersWords1Variant4) == 44 ? 1 : -1];
 
+/**
+ * Fifth layout of the first menu box corners words.
+ * @behavior The menu box drawing reads its id and text from this block.
+ */
 typedef struct RestGMenuboxcornersWords1Variant5 {
     s32 id;
     char text[36];
@@ -1445,6 +1922,10 @@ typedef struct RestGMenuboxcornersWords1Variant5 {
 } RestGMenuboxcornersWords1Variant5;
 typedef char RestGMenuboxcornersWords1Variant5SizeCheck[sizeof(RestGMenuboxcornersWords1Variant5) == 44 ? 1 : -1];
 
+/**
+ * Menu box corner data.
+ * @behavior The menu box drawing reads its ids, constants, packed values and text from this block.
+ */
 typedef struct RestMenuBoxCornersData {
     s32 id;
     float constants3[4];
@@ -1468,6 +1949,10 @@ typedef struct RestMenuBoxCornersData {
 } RestMenuBoxCornersData;
 typedef char RestMenuBoxCornersDataSizeCheck[sizeof(RestMenuBoxCornersData) == 252 ? 1 : -1];
 
+/**
+ * First level text words of the menu box corners.
+ * @behavior The menu box drawing reads its ids, constant, text and packed values from this block.
+ */
 typedef struct GMenuboxcornersLevelTextWords1Layout {
     s32 ids[2];
     float constant;
@@ -1480,6 +1965,10 @@ typedef struct GMenuboxcornersLevelTextWords1Layout {
 } GMenuboxcornersLevelTextWords1Layout;
 typedef char GMenuboxcornersLevelTextWords1LayoutSizeCheck[sizeof(GMenuboxcornersLevelTextWords1Layout) == 180 ? 1 : -1];
 
+/**
+ * Second layout of the menu box corner data.
+ * @behavior The menu box drawing reads its ids, constants, packed values and text from this block.
+ */
 typedef struct RestMenuBoxCornersDataVariant2 {
     s32 id;
     float constants2[4];
@@ -1511,6 +2000,10 @@ typedef struct RestMenuBoxCornersDataVariant2 {
 } RestMenuBoxCornersDataVariant2;
 typedef char RestMenuBoxCornersDataVariant2SizeCheck[sizeof(RestMenuBoxCornersDataVariant2) == 252 ? 1 : -1];
 
+/**
+ * First level text words of the menu box corners for the other level set.
+ * @behavior The menu box drawing reads its ids, constant, text and packed values from this block.
+ */
 typedef struct GMenuboxcornersOurclevelTextWords1Layout {
     s32 ids[2];
     float constant;
@@ -1523,7 +2016,10 @@ typedef struct GMenuboxcornersOurclevelTextWords1Layout {
 } GMenuboxcornersOurclevelTextWords1Layout;
 typedef char GMenuboxcornersOurclevelTextWords1LayoutSizeCheck[sizeof(GMenuboxcornersOurclevelTextWords1Layout) == 180 ? 1 : -1];
 
-/* Menu_MeasureMenuText reads width/height; Menu_DrawStyledMenuText reads scale, text and shadow colors. */
+/**
+ * One menu font style.
+ * @behavior Menu text drawing reads the style's kind, size, spacing, colors and shadow color from this record.
+ */
 typedef struct MenuFontStyleRecord {
     s32 kind;
     float width;
@@ -1537,12 +2033,20 @@ typedef struct MenuFontStyleRecord {
 } MenuFontStyleRecord;
 typedef char MenuFontStyleRecordSizeCheck[sizeof(MenuFontStyleRecord) == 28 ? 1 : -1];
 
+/**
+ * Menu style records of the European extended build.
+ * @behavior Menu text drawing picks a group of nine styles by the language index.
+ */
 typedef struct FloatRecordWordsEuXLayout {
     /* Three language groups of nine styles; Menu_DrawStyledMenuText uses languageIndex * 9. */
     MenuFontStyleRecord styles[27];
 } FloatRecordWordsEuXLayout;
 typedef char FloatRecordWordsEuXLayoutSizeCheck[sizeof(FloatRecordWordsEuXLayout) == 756 ? 1 : -1];
 
+/**
+ * Second level text words of the menu box corners.
+ * @behavior The menu box drawing reads its ids, constant, level text, packed values and references from this block.
+ */
 typedef struct GMenuboxcornersLevelTextWords2Layout {
     s32 ids[2];
     float constant;
@@ -1559,12 +2063,20 @@ typedef struct GMenuboxcornersLevelTextWords2Layout {
     void * references5[4];
 } GMenuboxcornersLevelTextWords2Layout;
 
+/**
+ * Menu style records of the European build.
+ * @behavior Menu text drawing picks a group of nine styles by the language index.
+ */
 typedef struct FloatRecordWordsEuLayout {
     /* Three language groups of nine styles; Menu_DrawStyledMenuText uses languageIndex * 9. */
     MenuFontStyleRecord styles[27];
 } FloatRecordWordsEuLayout;
 typedef char FloatRecordWordsEuLayoutSizeCheck[sizeof(FloatRecordWordsEuLayout) == 756 ? 1 : -1];
 
+/**
+ * Third level text words of the menu box corners.
+ * @behavior The menu box drawing reads its ids, constant, level text, packed values and references from this block.
+ */
 typedef struct GMenuboxcornersLevelTextWords3Layout {
     s32 ids[2];
     float constant;
@@ -1581,41 +2093,69 @@ typedef struct GMenuboxcornersLevelTextWords3Layout {
     void * references5[4];
 } GMenuboxcornersLevelTextWords3Layout;
 
+/**
+ * Words that end with a minus one sentinel and a float.
+ * @behavior The code that walks the table reads the ids and the float constant from this record.
+ */
 typedef struct RestMinusOneSentinelWords {
     s32 ids[3];
     float constant;
 } RestMinusOneSentinelWords;
 typedef char RestMinusOneSentinelWordsSizeCheck[sizeof(RestMinusOneSentinelWords) == 16 ? 1 : -1];
 
+/**
+ * Words that end with a minus one sentinel and a packed value.
+ * @behavior The code that walks the table reads the ids and the packed value from this record.
+ */
 typedef struct RestMinusOneSentinelWordsVariant2 {
     s32 ids[3];
     u32 packedValue;
 } RestMinusOneSentinelWordsVariant2;
 typedef char RestMinusOneSentinelWordsVariant2SizeCheck[sizeof(RestMinusOneSentinelWordsVariant2) == 16 ? 1 : -1];
 
+/**
+ * Event handlers of the sound options screen.
+ * @behavior The sound options screen reads its handler rows and the alternate handler rows from this block.
+ */
 typedef struct RestMenuCreateSoundOptionsScreenData {
     EventHandlerRecord soundOptionsHandlers[7];
     EventHandlerRecord alternateSoundOptionsHandlers[7];
 } RestMenuCreateSoundOptionsScreenData;
 typedef char RestMenuCreateSoundOptionsScreenDataSizeCheck[sizeof(RestMenuCreateSoundOptionsScreenData) == 168 ? 1 : -1];
 
+/**
+ * Second layout of the sound options event handlers.
+ * @behavior The sound options screen reads its 14 handler rows from this block.
+ */
 typedef struct RestMenuCreateSoundOptionsScreenDataVariant2 {
     EventHandlerRecord records[14];
 } RestMenuCreateSoundOptionsScreenDataVariant2;
 typedef char RestMenuCreateSoundOptionsScreenDataVariant2SizeCheck[sizeof(RestMenuCreateSoundOptionsScreenDataVariant2) == 168 ? 1 : -1];
 
+/**
+ * Third layout of the sound options event handlers.
+ * @behavior The sound options screen reads its handler rows and the alternate handler rows from this block.
+ */
 typedef struct RestMenuCreateSoundOptionsScreenDataVariant3 {
     EventHandlerRecord soundOptionsHandlers[7];
     EventHandlerRecord alternateSoundOptionsHandlers[7];
 } RestMenuCreateSoundOptionsScreenDataVariant3;
 typedef char RestMenuCreateSoundOptionsScreenDataVariant3SizeCheck[sizeof(RestMenuCreateSoundOptionsScreenDataVariant3) == 168 ? 1 : -1];
 
+/**
+ * Tail handlers of the sound options screen in the US build.
+ * @behavior The sound options screen reads five handler rows and five alternate rows from this tail.
+ */
 typedef struct MenuCreatesoundoptionsscreenPointerWordsTailUsLayout {
     EventHandlerRecord soundOptionsHandlers[5];
     EventHandlerRecord alternateSoundOptionsHandlers[7];
 } MenuCreatesoundoptionsscreenPointerWordsTailUsLayout;
 typedef char MenuCreatesoundoptionsscreenPointerWordsTailUsLayoutSizeCheck[sizeof(MenuCreatesoundoptionsscreenPointerWordsTailUsLayout) == 144 ? 1 : -1];
 
+/**
+ * Words of the settings column event dispatcher.
+ * @behavior The settings column dispatcher reads its ids and references from this block.
+ */
 typedef struct MenuDispatchsettingscolumneventPointerWords1Layout {
     s32 ids3[2];
     void * reference;
@@ -1628,16 +2168,28 @@ typedef struct MenuDispatchsettingscolumneventPointerWords1Layout {
 } MenuDispatchsettingscolumneventPointerWords1Layout;
 typedef char MenuDispatchsettingscolumneventPointerWords1LayoutSizeCheck[sizeof(MenuDispatchsettingscolumneventPointerWords1Layout) == 168 ? 1 : -1];
 
+/**
+ * Event handlers of the settings table.
+ * @behavior The settings table reads its 14 handler rows from this block.
+ */
 typedef struct RestMenuDispatchSettingsTableEventData {
     EventHandlerRecord records[14];
 } RestMenuDispatchSettingsTableEventData;
 
+/**
+ * Second layout of the settings table event handlers.
+ * @behavior The settings table reads its handler rows and the alternate handler rows from this block.
+ */
 typedef struct RestMenuDispatchSettingsTableEventDataVariant2 {
     EventHandlerRecord settingsHandlers[7];
     EventHandlerRecord alternateSettingsHandlers[7];
 } RestMenuDispatchSettingsTableEventDataVariant2;
 typedef char RestMenuDispatchSettingsTableEventDataVariant2SizeCheck[sizeof(RestMenuDispatchSettingsTableEventDataVariant2) == 168 ? 1 : -1];
 
+/**
+ * Event handlers of the player settings screen.
+ * @behavior The player settings screen reads its handler rows and the alternate handler rows from this block.
+ */
 typedef struct RestPlayerDispatchPlayerSettingsEventData {
     EventHandlerRecord playerSettingsHandlers[10];
     EventHandlerRecord alternatePlayerSettingsHandlers[9];
@@ -1645,6 +2197,10 @@ typedef struct RestPlayerDispatchPlayerSettingsEventData {
 } RestPlayerDispatchPlayerSettingsEventData;
 typedef char RestPlayerDispatchPlayerSettingsEventDataSizeCheck[sizeof(RestPlayerDispatchPlayerSettingsEventData) == 232 ? 1 : -1];
 
+/**
+ * Second layout of the player settings event handlers.
+ * @behavior The player settings screen reads its handler rows and the alternate handler rows from this block.
+ */
 typedef struct RestPlayerDispatchPlayerSettingsEventDataVariant2 {
     EventHandlerRecord playerSettingsHandlers[10];
     EventHandlerRecord alternatePlayerSettingsHandlers[9];
@@ -1652,12 +2208,20 @@ typedef struct RestPlayerDispatchPlayerSettingsEventDataVariant2 {
 } RestPlayerDispatchPlayerSettingsEventDataVariant2;
 typedef char RestPlayerDispatchPlayerSettingsEventDataVariant2SizeCheck[sizeof(RestPlayerDispatchPlayerSettingsEventDataVariant2) == 232 ? 1 : -1];
 
+/**
+ * Third layout of the player settings event data.
+ * @behavior The player settings screen reads its ids and a float constant from this block.
+ */
 typedef struct RestPlayerDispatchPlayerSettingsEventDataVariant3 {
     s32 ids[57];
     float constant;
 } RestPlayerDispatchPlayerSettingsEventDataVariant3;
 typedef char RestPlayerDispatchPlayerSettingsEventDataVariant3SizeCheck[sizeof(RestPlayerDispatchPlayerSettingsEventDataVariant3) == 232 ? 1 : -1];
 
+/**
+ * Player settings event data of the US build.
+ * @behavior The player settings screen reads its ids and a packed value from this block.
+ */
 typedef struct PlayerSettingsEventHandlersUsLayout {
     s32 ids[51];
     u32 packedValue;
@@ -1665,25 +2229,45 @@ typedef struct PlayerSettingsEventHandlersUsLayout {
 } PlayerSettingsEventHandlersUsLayout;
 typedef char PlayerSettingsEventHandlersUsLayoutSizeCheck[sizeof(PlayerSettingsEventHandlersUsLayout) == 384 ? 1 : -1];
 
+/**
+ * A float constant with four references.
+ * @behavior A caller reads the constant and the four references of the row.
+ */
 typedef struct EncodedConstantRow {
     float constant;
     void * references[4];
 } EncodedConstantRow;
 
+/**
+ * A packed value with four references.
+ * @behavior A caller reads the packed value and the four references of the row.
+ */
 typedef struct EncodedPackedRow {
     u32 packedValue;
     void * references[4];
 } EncodedPackedRow;
 
+/**
+ * A float value with four links.
+ * @behavior A caller reads the float and the four links of the row.
+ */
 typedef struct SelfLinkedFloatRow {
     float value;
     void * links[4];
 } SelfLinkedFloatRow;
+/**
+ * A word value with four links.
+ * @behavior A caller reads the word and the four links of the row.
+ */
 typedef struct SelfLinkedWordRow {
     u32 value;
     void * links[4];
 } SelfLinkedWordRow;
 
+/**
+ * Graphics data words with screen message links.
+ * @behavior The game reads its screen message links, power scales and linked rows from this block.
+ */
 typedef struct GfxdataEncodedWordsLayout {
     void * screenMessageLinks[2674];
     SelfLinkedFloatRow powerScales[15];
@@ -1696,16 +2280,28 @@ typedef struct GfxdataEncodedWordsLayout {
 typedef char GfxdataEncodedWordsLayoutSizeCheck[sizeof(GfxdataEncodedWordsLayout) == 11516 ? 1 : -1];
 
 
+/**
+ * Ids of the main code data.
+ * @behavior The main code reads nine ids from this block.
+ */
 typedef struct MaincodeEncodedWordsLayout {
     s32 ids[9];
 } MaincodeEncodedWordsLayout;
 typedef char MaincodeEncodedWordsLayoutSizeCheck[sizeof(MaincodeEncodedWordsLayout) == 36 ? 1 : -1];
 
+/**
+ * Ids of the third overlay data.
+ * @behavior The overlay reads three ids from this block.
+ */
 typedef struct Ovl3EncodedWordsLayout {
     s32 ids[3];
 } Ovl3EncodedWordsLayout;
 typedef char Ovl3EncodedWordsLayoutSizeCheck[sizeof(Ovl3EncodedWordsLayout) == 12 ? 1 : -1];
 
+/**
+ * Key label data of the on screen keyboard.
+ * @behavior The keyboard reads its scale steps, packed values and references from this block.
+ */
 typedef struct KeyboardKeyLabelWordsLayout {
     struct { float constant; void * reference; } scaleStepRows[15];
     struct { u32 packedValue; void * reference; } keyCharacterRows[19];
@@ -1716,10 +2312,18 @@ typedef struct KeyboardKeyLabelWordsLayout {
 } KeyboardKeyLabelWordsLayout;
 typedef char KeyboardKeyLabelWordsLayoutSizeCheck[sizeof(KeyboardKeyLabelWordsLayout) == 320 ? 1 : -1];
 
+/**
+ * Ids of the overlay one constants.
+ * @behavior The overlay reads four ids from this block.
+ */
 typedef struct OverlayOneCFloatConstantWordsLayout {
     s32 ids[4];
 } OverlayOneCFloatConstantWordsLayout;
 
+/**
+ * Event handler address table of the European build.
+ * @behavior The code reads its light words, camera view commands, director text and material mask texture from this table.
+ */
 typedef struct EventHandlerAddressTable_euLayout {
     u32 directionalLightWords[4];
     DisplayListCommandWords cameraView[6];
@@ -1738,6 +2342,10 @@ typedef struct EventHandlerAddressTable_euLayout {
 } EventHandlerAddressTable_euLayout;
 typedef char EventHandlerAddressTable_euLayoutSizeCheck[sizeof(EventHandlerAddressTable_euLayout) == 1712 ? 1 : -1];
 
+/**
+ * Character preview records of the US build.
+ * @behavior The character preview reads its slot records, ids and text from this block.
+ */
 typedef struct CharacterPreviewRecordWordsUsLayout {
     struct { void * name; s32 resource; s32 character; s32 animation; float scaleDistance[8]; float positions[12]; s32 lightOffsets[4]; } profiles[16]; /* CharacterPreviewProfile */
     void * reference2;
@@ -1746,6 +2354,10 @@ typedef struct CharacterPreviewRecordWordsUsLayout {
 } CharacterPreviewRecordWordsUsLayout;
 typedef char CharacterPreviewRecordWordsUsLayoutSizeCheck[sizeof(CharacterPreviewRecordWordsUsLayout) == 2068 ? 1 : -1];
 
+/**
+ * Text and link block of the boss screens.
+ * @behavior The boss screens read their screen message links and health text links from this block.
+ */
 typedef struct BossActivTextLayout {
     void * screenMessageLinks[24];
     void * health2TextLinks[4];
@@ -1788,6 +2400,10 @@ typedef struct BossActivTextLayout {
 } BossActivTextLayout;
 typedef char BossActivTextLayoutSizeCheck[sizeof(BossActivTextLayout) == 15084 ? 1 : -1];
 
+/**
+ * First widget data block of the arena catalogue hiding.
+ * @behavior The scenario setup reads its ids, rows and references from this block.
+ */
 typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866 {
     s32 ids2[201];
     struct { void * reference; s32 ids[2]; } rows[11];
@@ -1796,6 +2412,10 @@ typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866 {
 } ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866;
 typedef char ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866SizeCheck[sizeof(ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout866) == 1112 ? 1 : -1];
 
+/**
+ * Second widget data block of the arena catalogue hiding.
+ * @behavior The scenario setup reads its ids, rows and references from this block.
+ */
 typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867 {
     s32 ids2[201];
     struct { void * reference; s32 ids[2]; } rows[11];
@@ -1804,6 +2424,10 @@ typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867 {
 } ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867;
 typedef char ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867SizeCheck[sizeof(ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout867) == 1112 ? 1 : -1];
 
+/**
+ * Third widget data block of the arena catalogue hiding.
+ * @behavior The scenario setup reads its ids, rows and references from this block.
+ */
 typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868 {
     s32 ids2[201];
     struct { void * reference; s32 ids[2]; } rows[11];
@@ -1812,6 +2436,10 @@ typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868 {
 } ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868;
 typedef char ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868SizeCheck[sizeof(ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout868) == 1112 ? 1 : -1];
 
+/**
+ * Fourth widget data block of the arena catalogue hiding.
+ * @behavior The scenario setup reads its ids, rows and references from this block.
+ */
 typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869 {
     s32 ids2[201];
     struct { void * reference; s32 ids[2]; } rows[11];
@@ -1820,11 +2448,19 @@ typedef struct ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869 {
 } ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869;
 typedef char ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869SizeCheck[sizeof(ScenariosetupHidearenacataloguewidgetsEncodedWordsLayout869) == 1112 ? 1 : -1];
 
+/**
+ * Constants of the track overlay.
+ * @behavior The track overlay reads three float constants from this block.
+ */
 typedef struct TrackDrawtrackoverlayEncodedWordsBlock1Layout {
     float constants[3];
 } TrackDrawtrackoverlayEncodedWordsBlock1Layout;
 typedef char TrackDrawtrackoverlayEncodedWordsBlock1LayoutSizeCheck[sizeof(TrackDrawtrackoverlayEncodedWordsBlock1Layout) == 12 ? 1 : -1];
 
+/**
+ * First controller state and event block of the widgets.
+ * @behavior The widget code reads its ids, constants and a reference from this block.
+ */
 typedef struct RestsmpControllerStateAndEventWordsLayout872 {
     s32 ids[17];
     float constants[2];
@@ -1834,6 +2470,10 @@ typedef struct RestsmpControllerStateAndEventWordsLayout872 {
 } RestsmpControllerStateAndEventWordsLayout872;
 typedef char RestsmpControllerStateAndEventWordsLayout872SizeCheck[sizeof(RestsmpControllerStateAndEventWordsLayout872) == 92 ? 1 : -1];
 
+/**
+ * Second controller state and event block of the widgets.
+ * @behavior The widget code reads its ids, packed values and constant from this block.
+ */
 typedef struct RestsmpControllerStateAndEventWordsLayout873 {
     s32 ids[17];
     u32 packedValues[2];
@@ -1843,11 +2483,19 @@ typedef struct RestsmpControllerStateAndEventWordsLayout873 {
 } RestsmpControllerStateAndEventWordsLayout873;
 typedef char RestsmpControllerStateAndEventWordsLayout873SizeCheck[sizeof(RestsmpControllerStateAndEventWordsLayout873) == 92 ? 1 : -1];
 
+/**
+ * Third controller state and event block of the widgets.
+ * @behavior The widget code reads 23 ids from this block.
+ */
 typedef struct RestsmpControllerStateAndEventWordsLayout874 {
     s32 ids[23];
 } RestsmpControllerStateAndEventWordsLayout874;
 typedef char RestsmpControllerStateAndEventWordsLayout874SizeCheck[sizeof(RestsmpControllerStateAndEventWordsLayout874) == 92 ? 1 : -1];
 
+/**
+ * Fourth controller state and event block of the widgets.
+ * @behavior The widget code reads its ids, text and packed values from this block.
+ */
 typedef struct RestsmpControllerStateAndEventWordsLayout875 {
     s32 ids[17];
     char text[4];
@@ -1858,11 +2506,19 @@ typedef struct RestsmpControllerStateAndEventWordsLayout875 {
 } RestsmpControllerStateAndEventWordsLayout875;
 typedef char RestsmpControllerStateAndEventWordsLayout875SizeCheck[sizeof(RestsmpControllerStateAndEventWordsLayout875) == 92 ? 1 : -1];
 
+/**
+ * Fifth controller state and event block of the widgets.
+ * @behavior The widget code reads 23 ids from this block.
+ */
 typedef struct RestsmpControllerStateAndEventWordsLayout876 {
     s32 ids[23];
 } RestsmpControllerStateAndEventWordsLayout876;
 typedef char RestsmpControllerStateAndEventWordsLayout876SizeCheck[sizeof(RestsmpControllerStateAndEventWordsLayout876) == 92 ? 1 : -1];
 
+/**
+ * Tails of the widget controller event records.
+ * @behavior The widget code reads its ids and references from these tails.
+ */
 typedef struct SmpControllerEventRecordTails {
     s32 ids[5];
     void * reference;
@@ -1876,11 +2532,19 @@ typedef struct SmpControllerEventRecordTails {
 } SmpControllerEventRecordTails;
 typedef char SmpControllerEventRecordTailsSizeCheck[sizeof(SmpControllerEventRecordTails) == 108 ? 1 : -1];
 
+/**
+ * Ids of the widget event handler tables.
+ * @behavior The widget event dispatch reads 132 ids from this block.
+ */
 typedef struct RestsmpEventHandlerTablesLayout880 {
     s32 ids[132];
 } RestsmpEventHandlerTablesLayout880;
 typedef char RestsmpEventHandlerTablesLayout880SizeCheck[sizeof(RestsmpEventHandlerTablesLayout880) == 528 ? 1 : -1];
 
+/**
+ * Event tables of the widget kinds.
+ * @behavior Each widget kind reads its event table from here, which ends with a zero row and is padded to 16 bytes.
+ */
 typedef struct RestsmpEventHandlerTablesLayout881 {
     /* Each SMP widget kind's event table ends with a zero record and is padded to 16 bytes with stale words. */
     struct { EventHandlerRecord handlers[3]; u32 alignmentFill[3]; } frameAnimHandlers;
@@ -1894,22 +2558,46 @@ typedef struct RestsmpEventHandlerTablesLayout881 {
 typedef char RestsmpEventHandlerTablesLayout881SizeCheck[sizeof(RestsmpEventHandlerTablesLayout881) == 528 ? 1 : -1];
 
 
+/**
+ * Decimal powers pool.
+ * @behavior The number formatting code reads the pool of decimal powers from this record.
+ */
 typedef struct RestDecimalPowersPool5 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool5;
 
+/**
+ * Initial word of the player pool.
+ * @behavior The player pool starts from this state word.
+ */
 typedef struct PlayerPoolInitWords {
     s32 state;
 } PlayerPoolInitWords;
 
+/**
+ * Two raw bytes.
+ * @behavior Data sections that hold two bytes with no further structure use this record.
+ */
 typedef struct RestBytes2 {
     u8 bytes[2];
 } RestBytes2;
 
+/**
+ * Decimal powers pool with its prefix.
+ * @behavior The number formatting code reads the powers table and the bytes around it from this record.
+ */
 typedef struct RestDecimalPowersPool621 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool621;
 
 
 
+/**
+ * Decimal powers table with a prefix and tail.
+ * @behavior The number formatting code reads the prefix, nine powers and the tail from this record.
+ */
 typedef struct RestDecimalPowersPool793 { u32 prefix[2]; double powers[9]; char tail[8]; } RestDecimalPowersPool793;
 
+/**
+ * Linker records that follow the block 17 of the tenth overlay data.
+ * @behavior The overlay linker records are read as line increments, patches and switch offsets in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock17AfterLayout {
     u8 record0_line_inc_opcode;
     u8 record0_line_inc_offsetLE[2];
@@ -2180,6 +2868,10 @@ typedef struct Ovldat10EncodedWordsBlock17AfterLayout {
     u8 recordContinuationTail[3];
 } Ovldat10EncodedWordsBlock17AfterLayout;
 
+/**
+ * Linker records in the middle of block 17 of the tenth overlay data.
+ * @behavior The overlay linker records are read as patches and switch offsets in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock17MidLayout {
     u8 record0_patch_opcode;
     u8 record0_patch_relocationKind;
@@ -2206,6 +2898,10 @@ typedef struct Ovldat10EncodedWordsBlock17MidLayout {
     u8 recordContinuationTail[3];
 } Ovldat10EncodedWordsBlock17MidLayout;
 
+/**
+ * Linker records of block 14 of the tenth overlay data.
+ * @behavior The overlay linker records are read as line increments and patches in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock14RestLayout {
     u8 record0_line_inc_opcode;
     u8 record0_line_inc_offsetLE[2];
@@ -2627,6 +3323,10 @@ typedef struct Ovldat10EncodedWordsBlock14RestLayout {
     u8 recordContinuationTail[7];
 } Ovldat10EncodedWordsBlock14RestLayout;
 
+/**
+ * Linker records of block 3 of the tenth overlay data.
+ * @behavior The overlay linker records are read as line increments in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock3Layout {
     u8 recordContinuation[11];
     u8 record0_line_inc_opcode;
@@ -2643,6 +3343,10 @@ typedef struct Ovldat10EncodedWordsBlock3Layout {
     u8 recordContinuationTail[2];
 } Ovldat10EncodedWordsBlock3Layout;
 
+/**
+ * Linker records of block 4 of the tenth overlay data.
+ * @behavior The overlay linker records are read as line increments in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock4Layout {
     u8 recordContinuation;
     u8 record0_line_inc_opcode;
@@ -2657,6 +3361,10 @@ typedef struct Ovldat10EncodedWordsBlock4Layout {
     u8 recordContinuationTail[7];
 } Ovldat10EncodedWordsBlock4Layout;
 
+/**
+ * Linker records of block 8 of the tenth overlay data.
+ * @behavior The overlay linker records are read as patches in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock8Layout {
     u8 recordContinuation[6];
     u8 record0_patch_opcode;
@@ -2670,6 +3378,10 @@ typedef struct Ovldat10EncodedWordsBlock8Layout {
     u8 recordContinuationTail[4];
 } Ovldat10EncodedWordsBlock8Layout;
 
+/**
+ * Linker records of block 17 of the tenth overlay data.
+ * @behavior The overlay linker records are read as patches in this block.
+ */
 typedef struct Ovldat10EncodedWordsBlock17Layout {
     u8 recordContinuation[9];
     u8 record0_patch_opcode;
@@ -3223,6 +3935,10 @@ typedef struct Ovldat10EncodedWordsBlock17Layout {
     u8 recordContinuationTail[3];
 } Ovldat10EncodedWordsBlock17Layout;
 
+/**
+ * Labels of the debug color and thickness menu.
+ * @behavior The debug menu reads the title, color and thickness texts and their pointers from this record.
+ */
 typedef struct DebugColorThicknessLabels {
     unsigned int titleTextPointer;
     unsigned char redText[20];

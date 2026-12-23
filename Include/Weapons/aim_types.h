@@ -8,24 +8,52 @@
 struct AimActor;
 struct AimController;
 struct AimView;
+/**
+ * Result of an aim computation.
+ * @behavior An aim result is read as a position, a full quaternion or four words.
+ */
 typedef union AimOutput { CVector3 xyz; CQuatern full; Shared_Quad words; } AimOutput;
 
+/**
+ * Actor fields used for aiming.
+ * @behavior Aiming reads the actor's kind, position, height, flags and focus point through this layout.
+ */
 typedef struct AimActor {
     u8 kind; char pad1[7]; CVector3 pos; char pad14[0x5c];
     f32 height; char pad74[0x8c]; s32 flags; char pad104[0x144]; CVector3 focus;
 } AimActor;
 
+/**
+ * Controller field used for aiming.
+ * @behavior Aiming reads whether the controller is active through this layout.
+ */
 typedef struct AimController { char pad0[0x7e]; u8 active; } AimController;
 
+/**
+ * View fields used for aiming.
+ * @behavior Aiming reads the view's mode, origin and matrix through this layout.
+ */
 typedef struct AimView {
     char pad0[0x24]; s32 mode; char pad28[0x100]; CVector3 origin;
     char pad134[0x2c]; f32 matrix[16];
 } AimView;
 
+/**
+ * Weapon fields used for aiming.
+ * @behavior Aiming reads the weapon's idle and locked values through this layout.
+ */
 typedef struct AimWeapon { char pad0[14]; s16 idle; s16 locked; } AimWeapon;
 
+/**
+ * Hit used for aiming.
+ * @behavior Aiming reads the hit actor, point and normal through this layout.
+ */
 typedef struct AimHit { AimActor *actor; char pad4[0xe0]; CVector3 point; CVector3 normal; } AimHit;
 
+/**
+ * Player fields used for aiming.
+ * @behavior Aiming reads and writes the player's weapons, ammo, lock state, target and aim vectors through this layout.
+ */
 typedef struct AimPlayer {
     s8 kind; char pad1[7]; CVector3 worldPosition; char pad14[8];
     CVector3 position; /* 0x1C: effect spawn position */

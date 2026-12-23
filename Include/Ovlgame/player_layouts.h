@@ -2,6 +2,10 @@
 #define OVLGAME_PLAYER_LAYOUTS_H
 #include "types.h"
 
+/**
+ * Player fields reset on respawn.
+ * @behavior Respawn code reads and writes the movement, health, effects, bob, recoil and carried object of the player through this layout.
+ */
 typedef struct RespawnPlayer {
     char pad0[0x38];
     int moving;

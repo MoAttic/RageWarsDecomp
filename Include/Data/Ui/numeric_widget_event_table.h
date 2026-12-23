@@ -11,8 +11,10 @@ extern char N64Eng_SetLinkedCommand100_EventHandlerAddress[];
 extern char N64Eng_SetLinkedCommand200_EventHandlerAddress[];
 extern char TickSelectionRepeat_EventHandlerAddress[];
 
-/* Eight handlers and the sentinel, then a retained object-boundary word.
- * N64Eng_DispatchNumericWidgetEvent reads event/target/handler at +0/+4/+8. */
+/**
+ * Eight handlers and the sentinel, then a retained object-boundary word. N64Eng_DispatchNumericWidgetEvent reads event/target/handler at +0/+4/+8.
+ * @behavior A numeric widget finds its event handler in eight rows, ended by a sentinel.
+ */
 typedef struct NumericWidgetEventTable {
     EventHandlerRecord entries[9];
     u32 retainedTail;

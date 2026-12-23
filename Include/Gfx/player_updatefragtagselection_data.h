@@ -4,6 +4,10 @@
 #include "Common/mtx.h"
 #include "Common/runtime_declarations.h"
 #include "Menu/gfx.h"
+/**
+ * Player fields used by the frag tag selection.
+ * @behavior The frag tag selection reads the camera mount and the view matrices through this layout.
+ */
 struct Player1680 {
     char pad0[0x5DC];
     struct GameplayCamera *mount;

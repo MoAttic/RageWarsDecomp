@@ -4,6 +4,10 @@
 #include "Common/gameplay_camera.h"
 #include "Common/virtual_pager.h"
 struct ResourcePageMapping;
+/**
+ * Rotor fields of a sky layer.
+ * @behavior Sky code reads the descriptor, mask, angles, throttle, phase, speed and trim through this layout.
+ */
 struct Rotor {
     char pad0[0xC];
     struct CROMSkyLayer *descriptor;
@@ -19,10 +23,18 @@ struct Rotor {
     char pad218[4];
     f32 trim;
 };
+/**
+ * Sort value of a sky effect.
+ * @behavior Sky code reads the sort value through this layout.
+ */
 struct SkyEffectSortValueView {
     char pad0[0x210];
     float sortValue;
 };
+/**
+ * Reusable object with its counters.
+ * @behavior Sky code reads the collision counter and the reserved words through this layout.
+ */
 struct Reusable {
     s32 reservedWord;
     char pad4[0x10];
@@ -38,12 +50,20 @@ struct Reusable {
     s32 reservedWord6;
 };
 typedef struct Reusable Reusable;
+/**
+ * Request to free a virtual region.
+ * @behavior The pager reads the type, value and data of the request from this record.
+ */
 struct BlockVirtualFreeVirtualRegion {
     s16 type;
     s16 pad;
     s32 value;
     void *data;
 };
+/**
+ * State of the resource pager.
+ * @behavior The pager keeps its counters, queues, thread stacks, slots, channels, page list and regions in this record.
+ */
 struct PagerState {
     struct PagerCounters counters;
     s16 eventMessage;
@@ -70,6 +90,10 @@ struct PagerState {
     char padD74[4];
 };
 extern struct PagerState g_resourcePager;
+/**
+ * Pager operation request.
+ * @behavior The pager reads the operation, source address, region and completion queue from this record.
+ */
 struct Block10 {
     s16 operation;
     s16 pad;
@@ -77,6 +101,10 @@ struct Block10 {
     void *region;
     void **completionQueue;
 };
+/**
+ * Frame count and frames of an animation.
+ * @behavior Animation code reads the frame count and the frames through this layout.
+ */
 struct AnimationInfo {
     s32 frameCount;
     char pad0[0x4 - 0x0 - sizeof(s32)];

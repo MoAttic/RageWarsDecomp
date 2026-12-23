@@ -2,6 +2,10 @@
 #define AUDIO_AUDIO_CHOOSEWEIGHTEDSOUNDVARIANT_H
 #include "Common/music_track_volume.h"
 struct Track;
+/**
+ * Audio field that holds the instrument pack.
+ * @behavior Sound selection reads the instrument pack pointer through this layout.
+ */
 struct AudioInstrumentPackView {
     unsigned char padding_0[11084];
     void *instrumentPack;

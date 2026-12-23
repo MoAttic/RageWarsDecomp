@@ -4,6 +4,10 @@
 struct SharedTrackObject;
 struct TrackRequestIds;
 void Track_RequestTrackByIds(struct SharedTrackObject *owner, struct TrackRequestIds *obj);
+/**
+ * Track and variant ids of a request.
+ * @behavior The track overlay reads the track id and the variant id through this layout.
+ */
 typedef struct TrackRequestIds {
     char pad0[0x4];
     unsigned short trackId;

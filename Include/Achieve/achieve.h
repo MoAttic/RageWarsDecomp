@@ -13,6 +13,10 @@ extern void Achieve_ApplyProfileWeaponUnlocks(struct WeaponUnlockPlayerView*play
 extern s32 Achieve_AwardCharacterCompletionUnlock(s32 p);
 extern void Achieve_MarkLevelPlayed(s32 slot);
 extern s32 Achieve_CountEarnedAchievements(s32);
+/**
+ * Menu object fields read by the match screens.
+ * @behavior Match screens read the transition state of the menu objects through this layout.
+ */
 typedef struct MatchMenuObjects {
     char pad0[0x17F0];
     s32 transition;

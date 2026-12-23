@@ -1,7 +1,10 @@
 #ifndef DATA_G_UNLOCKGATEDLISTSCREEN_H
 #define DATA_G_UNLOCKGATEDLISTSCREEN_H
 #include "types.h"
-/* The 24-byte unlock-gated list screen record Menu_CreateUnlockGatedListScreen allocates. */
+/**
+ * The 24-byte unlock-gated list screen record Menu_CreateUnlockGatedListScreen allocates.
+ * @behavior The unlock gated list screen keeps its list, widget, item, scroll delay, next screen and seen flag in this record.
+ */
 typedef struct Shared_MenuWidgetState {
     s32 list;
     s32 resourceWidget;

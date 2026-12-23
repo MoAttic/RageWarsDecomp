@@ -1,10 +1,18 @@
 #ifndef AUDIO_SONG_PLAYER_VIEWS_H
 #define AUDIO_SONG_PLAYER_VIEWS_H
 #include "types.h"
+/**
+ * Tempo and volume of a song.
+ * @behavior A song starts at the tempo and volume this header holds.
+ */
 struct SongHeader {
     u32 tempo;
     u16 volume;
 };
+/**
+ * Player state of a dialog group.
+ * @behavior Dialog group playback reads and writes the bank, request, state, group, song, speed, volume and id through this layout.
+ */
 struct DialogGroupPlayer {
     struct BankAudioStartDialogGroup *bank;
     s32 request;
@@ -16,6 +24,10 @@ struct DialogGroupPlayer {
     char pad1C[2];
     s16 id;
 };
+/**
+ * Player state of a dialog playback.
+ * @behavior Dialog playback reads and writes the bank, state, loop, song, speed, priority, id, tempo scale and volume through this layout.
+ */
 struct DialogPlaybackPlayer {
     struct Bank *bank;
     char pad4[4];

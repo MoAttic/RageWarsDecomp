@@ -2,6 +2,10 @@
 #define PICKUP_LAYOUTS_H
 #include "types.h"
 
+/**
+ * Player fields a special pickup reads and changes.
+ * @behavior Special pickups read the player's position, health, bonus counts and reaction state through this layout and write the reaction and delay fields.
+ */
 struct SpecialPickupRecipientView {
     char pad0[0x8];
     CVector3 position; /* passed by value to SoundElement_PlaySoundAtPosition */
@@ -33,6 +37,10 @@ struct SpecialPickupRecipientView {
     char pad1248[0x198];
     s32 pickupExpiryKind;
 };
+/**
+ * One row of the special pickup table.
+ * @behavior A special pickup row gives its text per language, its id, its sound and its event.
+ */
 struct SpecialPickupDefinition {
     u8 ** text;
     s16 id;
@@ -40,10 +48,18 @@ struct SpecialPickupDefinition {
     s16 event;
     char padA[0x2];
 };
+/**
+ * Actor definition field used by special pickups.
+ * @behavior A special pickup reads the level progress id of its actor definition through this layout.
+ */
 struct SpecialPickupActorDefinitionView {
     char pad0[0xC];
     s16 levelProgressId;
 };
+/**
+ * Player option bytes used by special pickups.
+ * @behavior Special pickups read whether the player carries or returned a flag and the player's team through this layout.
+ */
 struct SpecialPickupPlayerOptions {
     char pad0[0x8F];
     u8 carryingFlag;

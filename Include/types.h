@@ -28,9 +28,10 @@ struct ControllerProfile;
 
 typedef struct IntrusiveList IntrusiveList;
 
-/* A doubly linked list threaded through its nodes: head and tail are the end nodes, prevOffset and
-   nextOffset are the byte offsets of the previous and next links inside each node, and count is the
-   number of nodes. */
+/**
+ * A doubly linked list threaded through its nodes: head and tail are the end nodes, prevOffset and nextOffset are the byte offsets of the previous and next links inside each node, and count is the number of nodes.
+ * @behavior A list of nodes that carry their own links, where the offsets say where the links sit inside each node.
+ */
 struct IntrusiveList {
     void *head;
     void *tail;
@@ -240,6 +241,10 @@ extern unsigned int Control_StopMotorEu(void *motorContext);
 
 typedef struct Block40 Block40;
 
+/**
+ * A 40 byte block of raw bytes.
+ * @behavior Code that copies or clears 40 bytes at a time treats the span as one value.
+ */
 struct Block40 {
     u8 bytes[40];
 };
@@ -251,6 +256,10 @@ extern unsigned int Control_StartMotorEu(void *motorContext);
 
 typedef struct __OSContRamReadFormat __OSContRamReadFormat;
 
+/**
+ * Controller pak read request and reply frame.
+ * @behavior A read of the pak memory is sent as this frame with the address, and the reply holds 32 data bytes and their check byte.
+ */
 struct __OSContRamReadFormat {
     u8 dummy;
     u8 txsize;
@@ -274,7 +283,10 @@ extern u32 Control_StopMotorDe(struct Triple *);
 
 extern u32 Control_StopMotorEuX(struct Triple *);
 
-/* A float range packed as two high halves, passed by value: base bits, then range bits. */
+/**
+ * A float range packed as two high halves, passed by value: base bits, then range bits.
+ * @behavior A float range is passed by value as two 16 bit halves, the base bits first and then the range bits.
+ */
 typedef struct PackedFloatRange {
     u16 base;
     u16 range;

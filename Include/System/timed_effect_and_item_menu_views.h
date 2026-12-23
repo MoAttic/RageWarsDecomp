@@ -3,6 +3,10 @@
 #include "Common/hud_effects.h"
 #include "Common/runtime_declarations.h"
 struct EffectColorContribution;
+/**
+ * Color contribution of a timed effect.
+ * @behavior The effect code reads the alpha, auxiliary alpha and color channels through this layout.
+ */
 struct EffectColorContribution {
     char pad0[0x14];
     f32 auxiliaryAlpha;
@@ -16,6 +20,10 @@ struct EffectColorContribution {
     f32 blue;
 };
 
+/**
+ * Sprite of an image.
+ * @behavior The sprite code keeps the format, data pointers, size, extents and step of the sprite in this record.
+ */
 struct GameSprite {
     s32 format;
     char *data;

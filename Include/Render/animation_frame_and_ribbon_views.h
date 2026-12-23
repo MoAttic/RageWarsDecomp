@@ -4,6 +4,10 @@
 #include "Common/effectcontribution.h"
 #include "Common/sharedplayer.h"
 
+/**
+ * Morph state of a ribbon.
+ * @behavior Ribbon drawing reads the blends, the two keys, the scales and the step of the morph through this layout.
+ */
 struct Morph {
     s32 count;
     struct Blend *blends;
@@ -15,7 +19,10 @@ struct Morph {
     f32 textureScaleT;
     f32 step;
 };
-/* Double-buffered vertex storage shared by the ribbon allocator and reset. */
+/**
+ * State of a script driven animator.
+ * @behavior The animator keeps its mode, time, script position and the value, alpha and color it moves between in this record.
+ */
 struct Animator {
     s32 reservedWord;
     s32 mode;

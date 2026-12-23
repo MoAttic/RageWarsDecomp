@@ -2,6 +2,10 @@
 #define SCENE_SIMPLE_INSTANCE_RECORD_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+/**
+ * Simple instance of a level object.
+ * @behavior The level loader reads the instance's visibility bits, position, radius, type, region, flags, id, variation and rotation from this record.
+ */
 typedef struct CROMSimpleInstance {
     s32 visBits;
     CVector3 position;

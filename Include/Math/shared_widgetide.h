@@ -4,6 +4,10 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/menu_screen_elements.h"
+/**
+ * Widget id field.
+ * @behavior Widget code reads the id of a widget through this layout.
+ */
 struct Shared_WidgetIdE { u8 pad0[0xE]; u16 id; };
 
 

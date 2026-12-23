@@ -12,17 +12,29 @@
 
 /* Records behind the engine's public per-mode callback views. */
 typedef void (*EngineSessionCallback)(void *);
+/**
+ * Handlers of an engine session.
+ * @behavior A session is started, updated and drawn through these three callbacks.
+ */
 typedef struct EngineSessionHandlers {
     EngineSessionCallback initialize;
     EngineSessionCallback update;
     EngineSessionCallback draw;
 } EngineSessionHandlers;
 
+/**
+ * Voice scale of one sound.
+ * @behavior The engine reads the scale of a sound by its sound id from this record.
+ */
 typedef struct EngineVoiceScaleEntry {
     f32 soundId;
     f32 scale;
 } EngineVoiceScaleEntry;
 
+/**
+ * State of the engine scheduler.
+ * @behavior The scheduler keeps its task and audio durations, frame timing, task buffer and intro and credits flags in this record.
+ */
 typedef struct EngineSchedulerState {
     f32 taskDuration;
     f32 audioDuration;
@@ -41,6 +53,10 @@ typedef struct EngineSchedulerState {
     s32 creditsSelectSpawnOnExit;
 } EngineSchedulerState;
 
+/**
+ * State of the engine render settings.
+ * @behavior The render code keeps the display list limit, texture cache resource and palette override flag in this record.
+ */
 typedef struct EngineRenderState {
     u32 maximumDisplayListBytes;
     u8 leadingStaleBytes[8];
@@ -49,6 +65,10 @@ typedef struct EngineRenderState {
     u8 trailingStaleBytes[8];
 } EngineRenderState;
 
+/**
+ * State of the texture preview render.
+ * @behavior The preview keeps the display list limit, the held buttons, the texture cache resource and the palette override flag in this record.
+ */
 typedef struct EnginePreviewRenderState {
     u32 maximumDisplayListBytes;
     u8 leadingStaleBytes[8];
@@ -65,6 +85,10 @@ typedef struct EnginePreviewRenderState {
     u8 trailingStaleBytes[8];
 } EnginePreviewRenderState;
 
+/**
+ * State of the geometry settings.
+ * @behavior The render code keeps its mode presets, filter overrides, fog, render modes, menu model fill and primitive color overrides in this record.
+ */
 typedef struct EngineGeometryState {
     u32 previousModePreset;
     s32 previousCombineMode;
@@ -86,13 +110,20 @@ typedef struct EngineGeometryState {
     u8 alignmentPad[2];
 } EngineGeometryState;
 
+/**
+ * Carriage return text of the standard output.
+ * @behavior The standard output code reads the carriage return string from this record.
+ */
 typedef struct EngineStdioCarriageReturn {
     u8 leadingStaleBytes[8];
     u8 carriageReturn[2];
     u8 trailingStaleBytes[14];
 } EngineStdioCarriageReturn;
 
-/* PakModelDefinition consumed by Menu_DrawMenuModel. */
+/**
+ * PakModelDefinition consumed by Menu_DrawMenuModel.
+ * @behavior A menu model is drawn from its kind, model, variant, offset, scale and rotation speed.
+ */
 typedef struct EngineMenuModelDefinition {
     s32 kind, model, variant;
     f32 offset[3], scale[3];

@@ -7,8 +7,10 @@
 
 
 
-/* Loaded image resource: an eight-byte header followed by count eight-byte entries.
-   Header bytes +2..+7 still require resource-format provenance. */
+/**
+ * Loaded image resource: an eight-byte header followed by count eight-byte entries. Header bytes +2..+7 still require resource-format provenance.
+ * @behavior The on screen code reads the entry count and the entries of a loaded image resource from this table.
+ */
 struct LoadedImageTable {
     s16 count;
     u8 pad2[6];
@@ -18,11 +20,19 @@ struct LoadedImageTable {
 /* Packed intensity font pixels installed by the resource loader. */
 extern u8 *g_onScreenFontTexture;
 
+/**
+ * One tile block of a texture.
+ * @behavior The tile loader reads the width and height of the block and then its pixels.
+ */
 typedef struct TextureTileBlock {
     u32 width;
     u32 height;
     u8 pixels[0]; /* Tile pixels follow the eight-byte width/height header. */
 } TextureTileBlock;
+/**
+ * Grid of texture tile blocks.
+ * @behavior The tile loader reads the columns, rows and blocks of the grid through this layout.
+ */
 typedef struct TextureTileGrid {
     u16 columns;
     u16 rows;
@@ -33,7 +43,10 @@ struct Hud;
 void OnScreen_DrawStatusBar(struct Hud *hud, s32 which);
 struct COverlay;
 void OnScreen_UpdateMoverScript(struct COverlay *m);
-/* Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding. */
+/**
+ * Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
+ * @behavior The on screen code reads the resolved image data and its resource tag through this layout.
+ */
 typedef struct ResourceView {
     u8 *data;
     u8 type;

@@ -3,6 +3,10 @@
 #include "types.h"
 /* Folded trailing text of Source/pickup.cpp, split at its strings. */
 #if defined(VERSION_EU)
+/**
+ * Trailing text block of the European pickup data.
+ * @behavior The European build reads its pak texts and credits lines from this block in ROM order.
+ */
 typedef struct PickupTrailingTextEu {
     unsigned int words0[2];
     char controllerPak[16];
@@ -276,6 +280,10 @@ typedef struct PickupTrailingTextEu {
 extern PickupTrailingTextEu g_audioDiskTransferLinkTable;
 #endif
 #if defined(VERSION_EU_X)
+/**
+ * Trailing text block of the European extended pickup data.
+ * @behavior The European extended build reads its pak texts and credits lines from this block in ROM order.
+ */
 typedef struct PickupTrailingTextEuX {
     char nDeMemcontrollerPak[24];
     char empty[4];

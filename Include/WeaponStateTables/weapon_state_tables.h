@@ -6,7 +6,10 @@ struct LevelActor;
 struct Shared_Actor;
 #include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 
-/* Each weapon tries its own entries before walking the next table. */
+/**
+ * Each weapon tries its own entries before walking the next table.
+ * @behavior A weapon looks up its fire, alternate fire, ammo and charge states in the tables of this record.
+ */
 typedef struct WeaponStateScriptTable {
     WEAPON_STATE_TABLE(4) toggleFire;
     WEAPON_STATE_TABLE(3) animatedFire;

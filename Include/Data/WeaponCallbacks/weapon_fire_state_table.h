@@ -3,17 +3,19 @@
 #include "types.h"
 #include "Actor/actor_updateactorstateanimation.h"
 
-/* One candidate of an animation choice list: Gobjinst_ChooseAvailableAnimationKind walks pairs of
-   (animation, weight) until the animation is -1 and picks one by weight. */
+/**
+ * One candidate of an animation choice list: Gobjinst_ChooseAvailableAnimationKind walks pairs of (animation, weight) until the animation is -1 and picks one by weight.
+ * @behavior A weapon animation choice is made among the candidates by their weights.
+ */
 struct WeaponAnimationChoice {
     s16 animation;
     s16 weight;
 };
 
-/* One state of a weapon fire state table. Actor_RequestActorState searches the tables for id and calls enter
-   (offset 4); Actor_UpdateActorStateAnimation reads animation, scale, threshold and flags (offsets 16 to 28)
-   as StateEntry callback, scale, threshold and flags. animation is an animation id or the address of a
-   WeaponAnimationChoice list; update (offset 8) holds the per-frame callback and offset 0xC is unused. */
+/**
+ * One state of a weapon fire state table. Actor_RequestActorState searches the tables for id and calls enter (offset 4); Actor_UpdateActorStateAnimation reads animation, scale, threshold and flags (offsets 16 to 28) as StateEntry callback, scale, threshold and flags. animation is an animation id or the address of a WeaponAnimationChoice list; update (offset 8) holds the per-frame callback and offset 0xC is unused.
+ * @behavior A weapon state is entered and updated through its callbacks and drives its animation, scale, threshold and flags.
+ */
 struct WeaponStateEntry {
     s32 id;
     void *enter;
@@ -25,8 +27,10 @@ struct WeaponStateEntry {
     u32 flags;
 };
 
-/* A state table: the next table to search when id is not found (the entries end with id -1), seven words that
-   Actor_RequestActorState and the state walkers never read (zero in every table), then the entries. */
+/**
+ * A state table: the next table to search when id is not found (the entries end with id -1), seven words that Actor_RequestActorState and the state walkers never read (zero in every table), then the entries.
+ * @behavior A weapon state is searched in the table and then in the next table when the id is not found.
+ */
 struct WeaponStateTable {
     struct WeaponStateTable *next;
     u32 reservedWords[7];

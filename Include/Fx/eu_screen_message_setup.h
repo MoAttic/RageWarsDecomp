@@ -1,6 +1,10 @@
 #ifndef FX_EU_SCREEN_MESSAGE_SETUP_H
 #define FX_EU_SCREEN_MESSAGE_SETUP_H
 #if defined(VERSION_EU)
+/**
+ * Screen message data of the European build.
+ * @behavior The European build reads its screen message setup words, text slots and text links from this unit in ROM order.
+ */
 typedef struct {
     unsigned int screenMessageSetupWords[313];
     unsigned char textSlots[8444];

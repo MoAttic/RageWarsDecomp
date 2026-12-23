@@ -12,6 +12,10 @@ struct ElementE8;
 struct MatrixF;
 struct Ray180;
 struct CCollisionInfo2_t;
+/**
+ * Collision ray with its reach, radius and hit results.
+ * @behavior A ray collision query reads the ray's start, end, radius and flags and writes the nearest hit through this layout.
+ */
 struct Ray180 {
     char pad0[0x8];
     f32 spacing;
@@ -37,6 +41,10 @@ struct EntryC;
 typedef struct EntryC EntryC;
 
 struct ElementE8;
+/**
+ * One collision element of a model.
+ * @behavior Ray tests read the element's transform, resource, bounding box and flags through this layout.
+ */
 struct ElementE8 {
     char pad0[0x68];
     MatrixF transform; /* 0x68 */
@@ -52,6 +60,10 @@ struct ElementE8;
 typedef struct ElementE8 ElementE8;
 
 struct Hit8;
+/**
+ * A ray hit on an element.
+ * @behavior A ray test reports the element it hit and the distance along the ray.
+ */
 struct Hit8 {
     struct ElementE8 *element;
     f32 t;
@@ -69,12 +81,20 @@ struct PlatformCollisionEntryOwner;
 typedef struct PlatformCollisionEntryOwner PlatformCollisionEntryOwner;
 
 struct PlatformCollisionEntryOwner;
+/**
+ * Owner of the platform collision entries.
+ * @behavior Platform collision finds its entry array through the owner.
+ */
 struct PlatformCollisionEntryOwner {
     u8 pad0[0x18];
     u8 *entries;
 };
 
 struct ActorCPlatformCollisionTraceShape;
+/**
+ * Actor fields used to trace a platform's collision shape.
+ * @behavior The platform trace reads the owner, radius, shape and movement of the actor through this layout.
+ */
 struct ActorCPlatformCollisionTraceShape {
     struct PlatformCollisionEntryOwner *owner;
     u8 pad04[8];
@@ -104,6 +124,10 @@ struct SurfaceHit;
 typedef struct SurfaceHit SurfaceHit;
 
 struct EntryC;
+/**
+ * Collision entry that names a resource and rectangle.
+ * @behavior A collision entry points at its resource and rectangle.
+ */
 struct EntryC {
     void **resource;
     CQuatern *rect;
@@ -111,6 +135,10 @@ struct EntryC {
 };
 
 struct CollisionShapeDefinition;
+/**
+ * Definition of a collision shape.
+ * @behavior Collision code reads the shape's kind, radius, half sizes, height and center from this record.
+ */
 struct CollisionShapeDefinition {
     s32 flags;
     u16 kind;
@@ -122,6 +150,10 @@ struct CollisionShapeDefinition {
 };
 
 struct PlatformCollisionQuery;
+/**
+ * Query record of platform collision.
+ * @behavior A platform collision query carries its result words, the owner and the entry index.
+ */
 struct PlatformCollisionQuery {
     s32 word0;
     s32 word4;
@@ -143,6 +175,10 @@ typedef struct Footprint Footprint;
 extern float g_frontPlaneIntersectionInitialFraction;
 
 struct PlatformHeightView;
+/**
+ * Cylinder radius used for platform height.
+ * @behavior Platform height tests read the cylinder radius through this layout.
+ */
 struct PlatformHeightView {
     unsigned char padding_0[28];
     f32 cylinderRadius;
@@ -152,6 +188,10 @@ struct ModelF0;
 typedef struct ModelF0 ModelF0;
 
 struct Footprint;
+/**
+ * Four corner footprint of an object.
+ * @behavior Collision code reads the four footprint corners and the winding of the footprint.
+ */
 struct Footprint {
     char pad0[0x18];
     CVector3 corner[4];
@@ -161,6 +201,10 @@ struct Footprint {
 
 
 struct ActorB0;
+/**
+ * Actor fields used by collision.
+ * @behavior Collision code reads the actor's height, flag pointer and data pointer through this layout.
+ */
 struct ActorB0 {
     u8 pad0[0x1C];
     f32 height; /* 0x1C */
@@ -172,6 +216,10 @@ struct ActorB0 {
 
 
 struct PlatformRadiusMovementView;
+/**
+ * Radius and movement of a platform actor.
+ * @behavior Platform code reads the actor's radius and movement vector through this layout.
+ */
 struct PlatformRadiusMovementView {
     unsigned char padding_0[12];
     f32 radius;
@@ -187,6 +235,10 @@ typedef struct PlatformCollisionQuery PlatformCollisionQuery;
 struct IntPair;
 
 struct PlatformMovementView;
+/**
+ * Movement vector of a platform actor.
+ * @behavior Platform code reads the actor's movement vector through this layout.
+ */
 struct PlatformMovementView {
     unsigned char padding_0[92];
     f32 movementX;
@@ -195,11 +247,19 @@ struct PlatformMovementView {
 };
 
 struct RayCornerBounds;
+/**
+ * The eight corners of a bounding box.
+ * @behavior Ray tests receive the box as eight corner points.
+ */
 struct RayCornerBounds {
     CVector3 corners[8];
 };
 
 struct CollisionKindValueRecord;
+/**
+ * Collision record of a kind and a value.
+ * @behavior Collision code reads the kind and the value of an entry from this record.
+ */
 struct CollisionKindValueRecord {
     u8 pad0[4];
     u16 kind;
@@ -211,12 +271,20 @@ struct CollisionKindValueRecord;
 typedef struct CollisionKindValueRecord CollisionKindValueRecord;
 
 struct RayEntryBlock;
+/**
+ * Block that holds a collision kind and value entry.
+ * @behavior Collision code finds a kind and value entry after the block header.
+ */
 struct RayEntryBlock {
     u8 pad[0x14];
     CollisionKindValueRecord entry;
 };
 
 struct SurfaceHit;
+/**
+ * Result of a surface test.
+ * @behavior A surface test reports whether it hit, the hit point, the surface normal and the input and index it tested.
+ */
 struct SurfaceHit {
     s32 word0;
     s32 word4;
@@ -233,6 +301,10 @@ struct SurfaceHit {
 };
 
 struct PlatformSavedCollisionQueryView;
+/**
+ * Platform fields that hold a saved collision query.
+ * @behavior Platform code reads the flags and the saved surface hit through this layout.
+ */
 struct PlatformSavedCollisionQueryView {
     u8 pad00[0x3C];
     s32 flags;
@@ -244,6 +316,10 @@ struct PlatformActivityPhaseView;
 typedef struct PlatformActivityPhaseView PlatformActivityPhaseView;
 
 struct CollisionKindRecord;
+/**
+ * Collision record with its kind.
+ * @behavior Collision code reads the kind of a record through this layout.
+ */
 struct CollisionKindRecord {
     u8 pad0[4];
     u16 kind;
@@ -257,6 +333,10 @@ typedef struct ActorB0 ActorB0;
 
 
 struct ContextB0;
+/**
+ * Context shared by the ray traversal callbacks.
+ * @behavior Traversal callbacks read the ray, its endpoints, reach, step and current element from this context.
+ */
 struct ContextB0 {
     void *ray; /* Ray shared by collision traversal callbacks. */
     CVector3 *start;
@@ -280,6 +360,10 @@ typedef struct PlatformRadiusMovementView PlatformRadiusMovementView;
 
 struct CollisionProbe;
 struct PlatformCollisionEntryOwner;
+/**
+ * Probe record used for collision queries.
+ * @behavior A probe carries a position, a floor height, an owner and two flag words for the query.
+ */
 struct CollisionProbe {
     u8 kind;
     u8 pad01[7];
@@ -301,6 +385,10 @@ typedef struct CollisionKindRecord CollisionKindRecord;
 extern float g_platformCollisionHeightClearance;
 
 struct QueryE0;
+/**
+ * Query record with four vectors and a result.
+ * @behavior A query carries its input vectors and writes the result vector, the input and the index.
+ */
 struct QueryE0 {
     s32 word0;
     f32 word4;
@@ -316,6 +404,10 @@ struct QueryE0 {
 };
 
 struct ActorCPlatformCollisionPushActorFromBox;
+/**
+ * Actor fields used when a platform pushes an actor out of a box.
+ * @behavior Pushing reads the actor's flags and writes its movement and saved surface hit through this layout.
+ */
 struct ActorCPlatformCollisionPushActorFromBox {
     u8 pad00[0x3C];
     s32 flags;
@@ -326,6 +418,10 @@ struct ActorCPlatformCollisionPushActorFromBox {
 };
 
 struct PlatformActivityPhaseView;
+/**
+ * Top and bottom of a platform's activity range.
+ * @behavior Platform code reads the top and the bottom of the range through this layout.
+ */
 struct PlatformActivityPhaseView {
     char pad0[0x4];
     f32 top;
@@ -334,6 +430,10 @@ struct PlatformActivityPhaseView {
 };
 
 struct ActorCPlatformCollisionProcessRiderMotion;
+/**
+ * Actor fields used to carry a rider with a platform.
+ * @behavior Rider motion reads the actor's owner, flags and previous, current and delta positions through this layout.
+ */
 struct ActorCPlatformCollisionProcessRiderMotion {
     struct PlatformCollisionEntryOwner *owner;
     u8 pad04[0x3C];
@@ -350,6 +450,10 @@ struct CollisionProbe;
 typedef struct CollisionProbe CollisionProbe;
 
 struct InputCPlatformCollisionLiftActorToSurface;
+/**
+ * Input record of lifting an actor to a surface.
+ * @behavior Lifting reads the actor's kind, position, floor height, owner and flags from this record.
+ */
 struct InputCPlatformCollisionLiftActorToSurface {
     u8 kind;
     u8 pad01[7];
@@ -379,6 +483,10 @@ struct CollisionShapeDefinition;
 typedef struct CollisionShapeDefinition CollisionShapeDefinition;
 
 struct ModelF0;
+/**
+ * Model with its collision elements.
+ * @behavior Ray tests walk the element count and the elements of a model through this layout.
+ */
 struct ModelF0 {
     s32 reservedWord;
     s32 count;
@@ -388,6 +496,10 @@ struct ModelF0 {
 struct Hit8;
 typedef struct Hit8 Hit8;
 
+/**
+ * One collision vertex.
+ * @behavior Collision code reads the vertex position, clip flags and compressed position pointer from this record.
+ */
 typedef struct CollisionVertex {
     f32 x, y, z;
     char padC[0xC];

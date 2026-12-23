@@ -24,6 +24,10 @@ typedef struct Blast Blast;
 extern float k_teamClipPrimaryFlagScale;
 
 struct EventCounterPlayerView;
+/**
+ * Player fields used by the event counter.
+ * @behavior The event counter reads the player's position and alive flag through this layout.
+ */
 struct EventCounterPlayerView {
     char pad0[8];
     CVector3 pos;
@@ -33,6 +37,10 @@ struct EventCounterPlayerView {
 
 struct EventCounterActorView;
 struct EventCounterPlayerView;
+/**
+ * Actor fields used by the event counter.
+ * @behavior The event counter reads the actor's kind, flags and owner through this layout.
+ */
 struct EventCounterActorView {
     u8 kind;
     char pad1[0x100 - 1];
@@ -52,6 +60,10 @@ struct EventCounterActorView;
 typedef struct EventCounterActorView EventCounterActorView;
 
 struct Blast;
+/**
+ * Blast radius and damage.
+ * @behavior Blast code reads the radius and the damage through this layout.
+ */
 struct Blast {
     char pad0[0xC];
     s32 radius;
@@ -61,6 +73,10 @@ struct Blast {
 extern void Events_IncrementNearbyPlayerCounter(struct EventCounterActorView *actor, struct Player *player, s32 event, Blast blast);
 
 struct ParamsEventsStartActorEmitter;
+/**
+ * Parameters of the actor emitter start event.
+ * @behavior The emitter start reads the value, angle and scale from this record.
+ */
 struct ParamsEventsStartActorEmitter {
     s32 value;
     s16 angle;
@@ -85,6 +101,10 @@ struct ContextEventsStartActorEmitter;
 typedef struct ContextEventsStartActorEmitter ContextEventsStartActorEmitter;
 
 struct EventCounterParameters;
+/**
+ * Parameters of the event counter.
+ * @behavior The event counter reads the half value, the value and the team from this record.
+ */
 struct EventCounterParameters {
     s16 halfBeforeValue;
     s16 value;
@@ -93,6 +113,10 @@ struct EventCounterParameters {
 
 
 struct Kind;
+/**
+ * Kind value and team.
+ * @behavior Event code reads the value and the team of a kind through this layout.
+ */
 struct Kind {
     s32 value;
     u8 pad4[0xA];
@@ -100,6 +124,10 @@ struct Kind {
 };
 struct Kind;
 struct EventMaskActorView;
+/**
+ * Actor fields used by the event mask.
+ * @behavior The event mask reads the actor's type, kind, value and mask through this layout.
+ */
 struct EventMaskActorView {
     u8 type;
     u8 pad1[0x17];
@@ -111,6 +139,10 @@ struct EventMaskActorView {
 };
 
 struct Filter;
+/**
+ * Filter with a type and a mask.
+ * @behavior Event code reads the type and the mask of the filter through this layout.
+ */
 struct Filter {
     u8 type;
     u8 pad[0x17B];
@@ -126,12 +158,20 @@ struct Filter;
 typedef struct Filter Filter;
 
 struct Inner;
+/**
+ * Inner object that holds a resource.
+ * @behavior The emitter start reaches the resource of the inner object through this layout.
+ */
 struct Inner {
     char pad[0x698];
     char *resource;
 };
 struct ContextEventsStartActorEmitter;
 struct Inner;
+/**
+ * Context of the actor emitter start event.
+ * @behavior The emitter start reaches the inner object through this layout.
+ */
 struct ContextEventsStartActorEmitter {
     char pad[0x1D8];
     struct Inner *inner;

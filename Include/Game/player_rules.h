@@ -2,6 +2,10 @@
 #define GAME_PLAYER_RULES_H
 #include "types.h"
 typedef struct Rules Rules;
+/**
+ * Match rule fields.
+ * @behavior Player code reads the team count and the team rule of the match through this layout.
+ */
 struct Rules {
     char pad0[0x24];
     s32 teams;

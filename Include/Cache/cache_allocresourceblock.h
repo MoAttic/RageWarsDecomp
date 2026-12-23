@@ -2,7 +2,10 @@
 #define CACHE_CACHE_ALLOCRESOURCEBLOCK_H
 #include "types.h"
 struct Pack;
-/* A cache resource node: its heap allocation, byte size, lock count and state flags. */
+/**
+ * A cache resource node: its heap allocation, byte size, lock count and state flags.
+ * @behavior The resource cache tracks each resource by its data, size, reference count and flags in this node.
+ */
 struct CacheResourceNode {
     void *data;
     s32 size;

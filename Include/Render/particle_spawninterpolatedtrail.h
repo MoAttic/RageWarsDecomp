@@ -2,10 +2,18 @@
 #define RENDER_PARTICLE_SPAWNINTERPOLATEDTRAIL_H
 #include "Common/packedmeshmaterial.h"
 #include "Common/sharedplayer.h"
+/**
+ * Resource payload and its size.
+ * @behavior Particle code reads the payload pointer and its byte count through this layout.
+ */
 struct ResourcePayloadSizeView {
     void * payload;
     s32 byteCount;
 };
+/**
+ * Header of a compressed resource.
+ * @behavior The loader reads the method, the decoded size and the packed size of a compressed resource through this layout.
+ */
 struct RncCompressedResourceHeaderView {
     s32 magicAndMethod;
     s32 decodedByteCount;

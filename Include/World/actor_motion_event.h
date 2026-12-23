@@ -13,6 +13,10 @@ struct LevelActor;
 struct ActorMotionState;
 
 
+/**
+ * Event of an actor motion.
+ * @behavior Motion code reads the key and the id of the event through this layout.
+ */
 typedef struct ActorMotionEvent {
     u8 pad0[0x4];
     u16 key; /* 0x4 */

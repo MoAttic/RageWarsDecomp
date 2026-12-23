@@ -18,6 +18,10 @@ struct PlayerControllerResetStateView;
 typedef struct PlayerControllerResetStateView PlayerControllerResetStateView;
 
 struct PlayerMarkerPrismView;
+/**
+ * Player fields of the marker prism.
+ * @behavior Controller reset reads the marker and writes the view and marker matrices through this layout.
+ */
 struct PlayerMarkerPrismView {
     char pad0[0x1214];
     s32 marker;
@@ -31,6 +35,10 @@ struct PlayerMarkerPrismView {
 extern float g_playerInitialAimScale;
 
 struct PlayerControllerReleaseView;
+/**
+ * Player fields cleared when the controller is released.
+ * @behavior Controller release reads and clears the player's position, speeds, landing and active flags through this layout.
+ */
 struct PlayerControllerReleaseView {
     char pad0[0x8];
     CVector3 position;
@@ -192,6 +200,10 @@ extern float g_playerHeightScalePair_us;
 extern float g_playerAnimatedSpriteScaleYZ;
 
 struct Cursor;
+/**
+ * Animation cursor.
+ * @behavior Animation code reads the state, clip, frame and previous frame of the cursor from this record.
+ */
 struct Cursor {
     s8 state;
     u8 clip;
@@ -202,6 +214,10 @@ struct Cursor {
 extern float g_playerInitialMotionScale;
 
 struct PlayerControllerResetStateView;
+/**
+ * Player state byte.
+ * @behavior Controller reset reads the player's state through this layout.
+ */
 struct PlayerControllerResetStateView {
     unsigned char padding[141];
     s8 state;
@@ -220,6 +236,10 @@ typedef struct PlayerMarkerPrismView PlayerMarkerPrismView;
 struct PlayerControllerReleaseView;
 typedef struct PlayerControllerReleaseView PlayerControllerReleaseView;
 
+/**
+ * Compact animation state of a player.
+ * @behavior Animation code reads the state, active flag, cursor, flags and clip from this record.
+ */
 typedef struct CompactAnimationState {
     s32 state;
     s32 active;
@@ -231,6 +251,10 @@ typedef struct CompactAnimationState {
     u8 reserved13;
 } CompactAnimationState;
 
+/**
+ * Sprite driven by an animation.
+ * @behavior Animation code reads the model, matrices, scale, pitch, yaw, position and active flag of the sprite from this record.
+ */
 typedef struct AnimationSprite {
     u8 reserved0[8];
     s32 model;

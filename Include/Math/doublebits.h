@@ -96,6 +96,10 @@ extern float k_xmathVectorAngleUpperThreshold;
 extern float k_xmathPlaneParallelFraction;
 
 union DoubleBits;
+/**
+ * A double read as two words.
+ * @behavior Math code reads the high and low words of a double through this union.
+ */
 union DoubleBits {
     f64 d;
     struct {

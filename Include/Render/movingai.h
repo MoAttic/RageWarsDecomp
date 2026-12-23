@@ -2,6 +2,10 @@
 #define RENDER_MOVINGAI_H
 #include "Common/rec.h"
 #include "Common/sharedplayer.h"
+/**
+ * Motion state of a moving platform.
+ * @behavior Platform motion reads and writes its animation, state, flags, timer, position, throttle, base, shake and phase through this layout.
+ */
 struct MovingPlatformMotionStateView {
     char pad0[0x35];
     s8 animation;
@@ -24,6 +28,10 @@ struct MovingPlatformMotionStateView {
     char pad134[8];
     f32 phase;
 };
+/**
+ * Interpolation state of a path follower.
+ * @behavior Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.
+ */
 struct PathMotionInterpolationState {
     char pad0[0x54];
     f32 nextPositionX;
@@ -48,11 +56,19 @@ struct PathMotionInterpolationState {
     f32 movementSpeed;
     f32 pauseRemaining;
 };
+/**
+ * Record with two pointers.
+ * @behavior Moving actors read two linked pointers through this layout.
+ */
 struct Rec {
     char pad0[0xC];
     void *a;
     void *b;
 };
+/**
+ * Actor fields used by path motion.
+ * @behavior Path motion reads and writes the actor's position, input flags and heading through this layout.
+ */
 struct PathMotionActorView {
     char pad0[0x8];
     TriggeredPathActorPositionWords positionX;
@@ -63,6 +79,10 @@ struct PathMotionActorView {
     char pad38[0x30];
     f32 heading;
 };
+/**
+ * One waypoint of a path.
+ * @behavior Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed, angles and pause from this record.
+ */
 struct PathMotionWaypoint {
     Triple pos;
     char pad8[0x4];
@@ -77,10 +97,18 @@ struct PathMotionWaypoint {
     f32 speedCurvePhase;
     f32 pauseDuration;
 };
+/**
+ * Track of a moving platform.
+ * @behavior Platform motion reaches the platform intelligence of the track through this layout.
+ */
 struct MovingPlatformTrackView {
     char prefix[20];
     struct CPlatformIntelligence segment;
 };
+/**
+ * Actor fields used by a moving platform.
+ * @behavior Platform motion reads and writes the actor's position, model, track, input flags, yaw and flags through this layout.
+ */
 struct MovingPlatformActorView {
     char pad0[8];
     f32 x;

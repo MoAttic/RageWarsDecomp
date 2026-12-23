@@ -2,6 +2,10 @@
 #define WEAPONS_PLAYER_INVENTORY_H
 #include "types.h"
 struct WeaponStatus;
+/**
+ * Weapon status of a player.
+ * @behavior Weapon code reads the active and out flags through this layout.
+ */
 typedef struct WeaponStatus {
     u8 pad[0x78];
     u8 active;
@@ -10,6 +14,10 @@ typedef struct WeaponStatus {
     u8 pad90;
     u8 out;
 } WeaponStatus;
+/**
+ * Player fields of the weapon inventory.
+ * @behavior Weapon code reads and writes the player's status, ammo, weapon slots, mode and recoil through this layout.
+ */
 typedef struct WeaponPlayer {
     u8 pad0[0x5D8];
     struct WeaponStatus *status;

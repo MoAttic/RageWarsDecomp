@@ -2,6 +2,10 @@
 #define PICKUP_PICKUP_APPLYSPECIALPICKUP_SYMBOLS_H
 #include "types.h"
 typedef struct Shared_MenuBonusColumn Shared_MenuBonusColumn;
+/**
+ * Bonus column of the menu.
+ * @behavior Special pickups read the bonus value of the column through this layout.
+ */
 struct Shared_MenuBonusColumn {
     u8 value;
     u8 rest[399];

@@ -8,23 +8,38 @@
 struct FrontendInputSelector;
 struct SequencePromptRequestView;
 
+/**
+ * Slot of the resident texture menu.
+ * @behavior The texture menu reads the override switch and the selected resource word through this layout.
+ */
 struct ResidentSlot {
     s32 overridesDisabled;
     s32 selectedResourceWord;
     char filler8[0x21A0 - 0x8];
     s32 reservedWord;
 };
+/**
+ * Entry of the resident texture menu.
+ * @behavior The texture menu reads the resource and the palette of an entry through this layout.
+ */
 struct ResidentEntry {
     s32 resource;
     char pad4[0x2010 - 0x4];
     s32 palette;
 };
+/**
+ * Texture override of the selection text load.
+ * @behavior The text load reads the value and the alternative of the override through this layout.
+ */
 struct SelectionTextLoadApplyArtsendTextureOverride {
     s32 value;
     char pad4[12];
     s32 alternative; /* 0x10 */
 };
-/* Frontend action mapping selected by g_artsendActionMappingSelection. */
+/**
+ * Frontend action mapping selected by g_artsendActionMappingSelection.
+ * @behavior The frontend maps its buttons by the mode and the two buttons of the selector.
+ */
 typedef struct FrontendInputSelector {
     u8 mode;
     u8 reserved1;
@@ -32,8 +47,10 @@ typedef struct FrontendInputSelector {
     u8 secondaryButton;
 } FrontendInputSelector;
 struct CacheResourceNode;
-/* The us-rev1 resident texture menu state (g_artsendTextureViewer, 0x21BC bytes): TextLoad_ResetArtsendTextureState clears it,
-   Tengine_LoadSelectedTexture loads the selected entry and Tengine_UpdateArtsendTexturePreview steps the selection. */
+/**
+ * The us-rev1 resident texture menu state (g_artsendTextureViewer, 0x21BC bytes): TextLoad_ResetArtsendTextureState clears it, Tengine_LoadSelectedTexture loads the selected entry and Tengine_UpdateArtsendTexturePreview steps the selection.
+ * @behavior The texture viewer keeps its selection, loaded entry, overrides and tables in this record.
+ */
 struct ArtsendTextureMenuState {
     u8 alternateTitle; /* +0x0 */
     u8 state; /* +0x1 */
@@ -57,6 +74,10 @@ struct ArtsendTextureMenuState {
     s32 frameCount; /* +0x21B8 */
 };
 extern struct ArtsendTextureMenuState g_artsendTextureViewer;
+/**
+ * Selection of the texture viewer.
+ * @behavior The texture viewer reads the selected index and value and whether the selection changed.
+ */
 struct ArtsendTextureSelection {
     s32 index; /* +0x0: == g_artsendTextureSelectionIndex */
     s32 value; /* +0x4 */

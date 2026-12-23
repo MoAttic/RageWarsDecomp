@@ -14,6 +14,10 @@ struct WeaponPlayerPermissionView;
 typedef struct WeaponPlayerPermissionView WeaponPlayerPermissionView;
 
 struct WeaponSwitchActionView;
+/**
+ * Player fields used by the weapon switch actions.
+ * @behavior The weapon switch reads and writes the single round flags and the reserved words and pointers of the player through this layout.
+ */
 struct WeaponSwitchActionView {
     char pad0[0x2C];
     char * reservedPointerA;
@@ -51,12 +55,20 @@ typedef struct WeaponNormalFireActionView WeaponNormalFireActionView;
 extern float g_weaponFireInitialValue;
 
 struct SourceWeaponApplyScaledSideYaw;
+/**
+ * Source field of the side yaw.
+ * @behavior The side yaw reads the source speed through this layout.
+ */
 struct SourceWeaponApplyScaledSideYaw {
     char pad[0x294];
     float speed;
 };
 struct Event;
 struct SourceWeaponApplyScaledSideYaw;
+/**
+ * Side yaw event.
+ * @behavior The side yaw reads the event's side and its source through this layout.
+ */
 struct Event {
     int reservedWord;
     int side;
@@ -72,6 +84,10 @@ extern float g_weaponSpinPositiveFeedbackScale;
 
 
 struct WeaponPlayerPermissionView;
+/**
+ * Player fields used to check weapon permission.
+ * @behavior The permission check reads the player's character, hud, weapon, shield and bot flag through this layout.
+ */
 struct WeaponPlayerPermissionView {
     char pad0[0x5D4];
     int character;
@@ -115,6 +131,10 @@ extern float g_weaponPermissionNoticeDuration;
 extern float g_weaponSideYawSpeedScale;
 
 struct WeaponNormalFireActionView;
+/**
+ * Player fields of the normal fire action.
+ * @behavior The normal fire action reads and writes the fire request flag through this layout.
+ */
 struct WeaponNormalFireActionView {
     char pad0[0x64];
     f32 reservedFloat;

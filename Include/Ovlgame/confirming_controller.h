@@ -18,12 +18,20 @@ typedef struct ConfirmingControllerSettingsView ConfirmingControllerSettingsView
 extern void Confirming_SelectConfirmingController(struct MenuControllerSelectionView *menuOwner);
 
 struct ConfirmingControllerStatusView;
+/**
+ * Player settings field that holds the confirmed flag.
+ * @behavior The confirming controller step reads and clears the confirmed flag through this layout.
+ */
 struct ConfirmingControllerStatusView {
     char pad0[0x148];
     s8 confirmed;
 };
 
 struct ConfirmingControllerSettingsView;
+/**
+ * Settings fields of the confirming controller.
+ * @behavior The confirming controller step writes the selected flag and the controller index through this layout.
+ */
 struct ConfirmingControllerSettingsView {
     char pad0[0x78];
     s8 controllerSelected;

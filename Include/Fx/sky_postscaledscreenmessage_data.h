@@ -2,6 +2,10 @@
 #define FX_SKY_POSTSCALEDSCREENMESSAGE_DATA_H
 #include "types.h"
 #if defined(VERSION_EU)
+/**
+ * Screen message texts of the European build.
+ * @behavior The European build reads its screen message texts from this record in ROM order.
+ */
 typedef struct {
     char textText[4];
     char textInvulnRabilit[20];
@@ -2758,6 +2762,10 @@ typedef char EuScreenMessageTextDataSizeCheck[(sizeof(EuScreenMessageTextData) =
 extern EuScreenMessageTextData s_SkyPostscaledscreenmessageScreenMessageTextEu;
 #endif
 #if defined(VERSION_EU_X)
+/**
+ * Screen message texts of the European extended build.
+ * @behavior The European extended build reads its screen message texts and link words from this record in ROM order.
+ */
 typedef struct {
     char textTsMassifs[16];
     char textInvulnRabilit[20];

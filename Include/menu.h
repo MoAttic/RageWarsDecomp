@@ -3,6 +3,10 @@
 #include "types.h"
 #include "Common/callback.h"
 
+/**
+ * Arguments of a menu draw event.
+ * @behavior A menu draw handler reads the event words, floats and bytes from this record.
+ */
 struct MenuDrawEventArgs {
     s32 word0;
     s32 word4;
@@ -22,6 +26,10 @@ extern void Menu_GetScreenDrawOrigin(s32 *leftOut, s32 *topOut);
 
 extern u8*g_settingsPagePrimaryLocalizedLabels[1];
 extern u8*g_settingsPageSecondaryLocalizedLabels;
+/**
+ * Child fields of a numeric widget.
+ * @behavior The numeric widget reads its first child and its flags through this layout.
+ */
 typedef struct NumericWidgetChildView {
     char pad0[0x8];
     void * firstChild;

@@ -12,6 +12,10 @@ struct GameImage;
 struct GameSprite;
 struct Morph;
 struct RibbonSegment;
+/**
+ * Scratch space with a seven float matrix.
+ * @behavior The effect drawing builds its matrix in the scratch after a leading gap.
+ */
 typedef struct { char padding[144]; f32 matrix[7]; } DrawMatrixScratch;
 
 extern void Fx_ApplyEffectContribution(struct EffectContribution *effectContribution);
@@ -20,6 +24,10 @@ extern void Fx_SetAnimatorScript(void *animator, int scriptAddress);
 void Linked_BuildColoredRibbonVertices(struct RibbonActor *actor, struct RibbonSegment *clock, Vtx *vertices, struct Morph *morph);
 
 extern void Fx_ConfigureSpriteImage(struct GameImage * image, struct GameImage * texture, struct GameSprite * GameSprite);
+/**
+ * Game image with its header and data.
+ * @behavior The sprite code reads the header, the two data pointers and the flags of an image through this layout.
+ */
 typedef struct GameImage {
     char pad0[8];
     struct ImageHeader *header;

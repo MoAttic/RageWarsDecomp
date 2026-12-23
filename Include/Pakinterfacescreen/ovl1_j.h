@@ -1,7 +1,10 @@
 #ifndef PAKINTERFACESCREEN_OVL1_J_H
 #define PAKINTERFACESCREEN_OVL1_J_H
 #include "types.h"
-/* One loadout weapon row: its resource, icon, weapon index and locked-notice label. */
+/**
+ * One loadout weapon row: its resource, icon, weapon index and locked-notice label.
+ * @behavior The loadout screen shows each weapon row from its resource, icon, weapon index and locked notice label.
+ */
 struct LoadoutWeaponItem {
     s32 resource;
     s32 icon;

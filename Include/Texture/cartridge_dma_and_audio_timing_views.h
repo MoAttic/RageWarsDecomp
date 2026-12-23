@@ -5,7 +5,15 @@
 #include "Common/cartridgereadworker.h"
 #include "Common/sky_layers.h"
 
+/**
+ * Timing of the audio initialization.
+ * @behavior Audio setup reads the frequency, frame time and sample count from this record.
+ */
 typedef struct AudioInitializeTiming { u32 frequency, frameTime, samples; } AudioInitializeTiming;
+/**
+ * One cartridge read chunk.
+ * @behavior The loader reads the source address, destination, length, queue and value of a chunk from this record.
+ */
 struct Chunk {
     u32 source; /* cartridge device address */
     void *destination;
@@ -13,6 +21,10 @@ struct Chunk {
     void *queue;
     s32 value;
 };
+/**
+ * Queued cartridge read.
+ * @behavior The cartridge reader reads the device address, buffer, size, reply and links of a request from this record.
+ */
 struct CartridgeReadRequest {
     u32 devAddr;
     void *buffer;
@@ -23,6 +35,10 @@ struct CartridgeReadRequest {
     void *next;
     void *prev;
 };
+/**
+ * Voice group of a sound.
+ * @behavior The voice allocator reads the exclusive key, priority and flags of a group from this record.
+ */
 struct SoundVoiceGroupRecord {
     s16 exclusiveKey;
     s16 priority;
@@ -30,7 +46,10 @@ struct SoundVoiceGroupRecord {
     u16 flags;
 };
 struct Window;
-/* The audio DMA state (libultra dmaNew pattern): the in-use and free cartridge read windows. */
+/**
+ * The audio DMA state (libultra dmaNew pattern): the in-use and free cartridge read windows.
+ * @behavior The audio DMA code keeps the lists of used and free read windows in this record.
+ */
 struct AudioDmaState {
     u8 initialized;
     unsigned char padding_1[3];
@@ -38,6 +57,10 @@ struct AudioDmaState {
     struct Window *firstFree;
 };
 extern struct AudioDmaState g_audioDmaState;
+/**
+ * Cache entry with a countdown.
+ * @behavior The cache walks the entries by their next link and reads their state.
+ */
 typedef struct CacheCountdownEntry { struct CacheCountdownEntry *next; char pad4[4]; u16 state; } CacheCountdownEntry;
 
 extern void Audiomgr_InitHeap(void);

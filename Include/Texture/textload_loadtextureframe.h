@@ -3,7 +3,10 @@
 #include "Common/sky_layers.h"
 
 struct TextureVariationResource;
-/* Resource handle passed to the texture variation completion callback. */
+/**
+ * Resource handle passed to the texture variation completion callback.
+ * @behavior The texture variation callback receives the resource handle and its flags through this record.
+ */
 typedef struct TextureVariationResource {
     s32 **handle;
     s32 reservedWord;

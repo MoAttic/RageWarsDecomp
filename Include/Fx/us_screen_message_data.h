@@ -2,7 +2,10 @@
 #define FX_US_SCREEN_MESSAGE_DATA_H
 #include "types.h"
 #if defined(VERSION_US)
-/* The original US screen-message data unit, in ROM order. */
+/**
+ * The original US screen-message data unit, in ROM order.
+ * @behavior The US build reads its screen message setup words, links and texts from this unit.
+ */
 typedef struct UsScreenMessageData {
     u32 screenMessageSetupWords[303];
     u32 messageLinkWords[4];

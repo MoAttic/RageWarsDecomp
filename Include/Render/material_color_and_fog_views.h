@@ -1,20 +1,36 @@
 #ifndef RENDER_MATERIAL_COLOR_AND_FOG_VIEWS_H
 #define RENDER_MATERIAL_COLOR_AND_FOG_VIEWS_H
 #include "types.h"
+/**
+ * Material flags.
+ * @behavior Render code reads the material flag byte through this layout.
+ */
 struct Material {
     u8 pad[6];
     u8 flags;
 };
+/**
+ * Owner flags.
+ * @behavior Render code reads the owner's flags halfword through this layout.
+ */
 struct Owner104 {
     char pad0[0x102];
     unsigned short flags;
 };
+/**
+ * Tint material of a shared model.
+ * @behavior Render code reads the flags, color and fog of the tint through this layout.
+ */
 struct SharedModelTintMaterial {
     s32 flags;
     u8 padding4[0xC];
     u8 color[4];
     u8 fog[4];
 };
+/**
+ * Model instance waiting to be drawn.
+ * @behavior The renderer reads the matrix, lights, vertices and segmented flag of a queued instance from this record.
+ */
 struct QueuedModelInstance {
     void *matrix;
     void *lights;
