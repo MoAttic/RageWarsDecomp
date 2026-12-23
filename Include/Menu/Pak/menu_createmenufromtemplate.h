@@ -8,8 +8,8 @@
 extern s32 Menu_GetInnerMenuLock(struct Outer *outer);
 extern float Menu_GetGlyphAdvance(int c, unsigned char next, float sx, float sy);
 extern char *Menu_GetObjectDetailData(struct MenuBuildEntry *object);
-struct MenuValueStepView;
-s32 Menu_AdjustValue(struct MenuValueStepView *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap);
+struct MenuBuildState;
+s32 Menu_AdjustValue(struct MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap);
 struct ParamsPakAllocateMenu;
 struct MenuBuildDefinition;
 struct MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, struct MenuBuildDefinition *list);

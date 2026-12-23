@@ -8,6 +8,6 @@ extern s32 SmpOverlay_FinishPakDialog(void);
 extern void SmpOverlay_ProbePakDialogPorts(void);
 struct MenuOverlayOwnerView;
 struct NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuOverlayOwnerView *owner, s32 value);
-struct MenuMultiUserOwnerView;
-void SmpOverlay_ShowSlotById(struct MenuMultiUserOwnerView *owner, s32 index, s32 id);
+struct MenuWidget;
+void SmpOverlay_ShowSlotById(struct MenuWidget *owner, s32 index, s32 id);
 #endif

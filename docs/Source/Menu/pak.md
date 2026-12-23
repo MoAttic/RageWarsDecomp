@@ -387,7 +387,7 @@ Parameters:
 ### Menu_SelectPreviewModel
 
 ```c
-PreviewWidget *Menu_SelectPreviewModel(MenuPreviewSelectionView *widget,int selection,int kind);
+PreviewWidget *Menu_SelectPreviewModel(MenuBuildEntry *widget,int selection,int kind);
 ```
 
 Selects the model that a preview widget shows.
@@ -518,7 +518,7 @@ Returns: the locked flag.
 ### Menu_AdjustValue
 
 ```c
-s32 Menu_AdjustValue(MenuValueStepView *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap);
+s32 Menu_AdjustValue(MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap);
 ```
 
 Adjusts a value from controller input.
@@ -541,7 +541,7 @@ Returns: the new value.
 ### Menu_StepValue
 
 ```c
-s32 Menu_StepValue(MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
+s32 Menu_StepValue(MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
 ```
 
 Steps a value from controller input and reports the result.
@@ -726,7 +726,7 @@ Parameters:
 ### Menu_MeasureMenuItemText
 
 ```c
-void Menu_MeasureMenuItemText(struct MenuItemTargetView *object, f32 scale);
+void Menu_MeasureMenuItemText(MenuBuildEntry *object, f32 scale);
 ```
 
 Measures the text of a menu item.
@@ -880,7 +880,7 @@ Parameters:
 ### Menu_GetWidgetStyle
 
 ```c
-void *Menu_GetWidgetStyle(MenuItemFlagsView *widget, s32 unused);
+struct CMenuFontInfo_t *Menu_GetWidgetStyle(MenuBuildEntry *widget, s32 unused);
 ```
 
 Picks the style record of a menu item.

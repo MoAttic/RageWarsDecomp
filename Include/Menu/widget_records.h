@@ -49,24 +49,7 @@ struct QuadN64EngDrawNumericWidgetChildren {
 
 typedef struct QuadN64EngDrawNumericWidgetChildren QuadN64EngDrawNumericWidgetChildren;
 
-/**
- * Partial view of a widget whose alpha byte sits at offset 0x10.
- * @behavior Lets menu code read the opacity of a widget.
- */
-struct WidgetFlagsView {
-    unsigned char padding_0[16];
-    unsigned char alpha;
-};
 
-/**
- * Partial view of a record whose value word sits at offset 0x40.
- * @behavior Lets menu code read that value of the record.
- */
-struct ObjRecAt40V1 {
-    char p[64];
-    s32 value;
-};
 
-typedef struct ObjRecAt40V1 ObjRecAt40V1;
 
 #endif

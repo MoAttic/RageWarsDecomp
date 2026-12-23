@@ -44,18 +44,6 @@ Behavior:
 
 - Bone twist state used by the impact twist solver. Holds the ancestor count, the ancestor bone chain at 0x14 and the solver state.
 
-### struct ResourceLookupPointerView
-
-```c
-struct ResourceLookupPointerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a resource lookup entry. Exposes the pointer to the resolved value at offset 0xC.
-
 ### struct BodyGobjinstApplyBoneTwistImpulse
 
 ```c
@@ -79,18 +67,6 @@ No docblock yet.
 Behavior:
 
 - Counted list of objects. Holds a pointer to the object storage and the number of entries.
-
-### struct ActorEffectFlagsView
-
-```c
-struct ActorEffectFlagsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of an actor exposing the effect flag word at offset 0x2E0.
 
 ### struct Scratch
 

@@ -96,21 +96,10 @@ struct MenuFrontendRefreshUnlockedFocusLabel {
     s32 player;
 };
 
-struct OverlayWidgetListView;
-typedef struct OverlayWidgetListView OverlayWidgetListView;
 
 struct StridedTable;
 
 
-struct OverlayWidgetListView;
-/**
- * @behavior Partial view of an overlay widget list holding the item count followed by the item pointers.
- */
-struct OverlayWidgetListView {
-    char pad[0x48];
-    int count;
-    void *items[1];
-};
 
 
 

@@ -152,18 +152,6 @@ Behavior:
 
 - Slider widget with parent id, minimum, maximum, step and value, track bounds, and thumb and fill part widgets.
 
-### struct WidgetReferenceNodeView
-
-```c
-struct WidgetReferenceNodeView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a widget with left and right links, kind, flags and a set of reference pointers at offset 0x2C.
-
 ### struct BatchRec
 
 ```c

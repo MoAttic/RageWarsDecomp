@@ -232,17 +232,7 @@ struct Shared_Actor {
 struct WeaponFireState;
 typedef struct WeaponFireState WeaponFireState;
 
-struct PaddedFloatView;
-typedef struct PaddedFloatView PaddedFloatView;
 
-struct PaddedFloatView;
-/**
- * @behavior View of a record whose float value sits at offset 0x4.
- */
-struct PaddedFloatView {
-    char pad0[0x4];
-    f32 value;
-};
 
 struct EffectSpawnModeView;
 

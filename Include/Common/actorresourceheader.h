@@ -33,14 +33,6 @@ typedef struct ActorBoneTwistState {
     s8 state;
 } ActorBoneTwistState;
 
-struct ResourceLookupPointerView;
-/**
- * @behavior View of a resource lookup entry. Exposes the pointer to the resolved value at offset 0xC.
- */
-struct ResourceLookupPointerView {
-    u32 pad0[3];
-    void **value;
-};
 
 
 struct BodyGobjinstApplyBoneTwistImpulse;
@@ -89,14 +81,6 @@ struct ObjectList {
     s32 count;
 };
 
-struct ActorEffectFlagsView;
-/**
- * @behavior View of an actor exposing the effect flag word at offset 0x2E0.
- */
-struct ActorEffectFlagsView {
-    char pad0[0x2E0];
-    unsigned int effectFlags;
-};
 
 
 struct Scratch;
@@ -158,8 +142,6 @@ union NavActor;
 
 union NavActor;
 
-struct ResourceLookupPointerView;
-typedef struct ResourceLookupPointerView ResourceLookupPointerView;
 
 
 
@@ -196,8 +178,6 @@ struct AnimInfo {
 
 
 
-struct ActorEffectFlagsView;
-typedef struct ActorEffectFlagsView ActorEffectFlagsView;
 
 struct Shared_CollisionActor;
 

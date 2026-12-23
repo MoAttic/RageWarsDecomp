@@ -21,14 +21,6 @@ struct SmpButtonOwnerView {
     struct Key *selected;
 };
 
-/**
- * Partial view of an overlay whose widget node slots start at offset 0x4C.
- * @behavior Gives Smp overlay code the widget node held in each slot.
- */
-struct SmpOverlaySlotsView {
-    char pad[0x4C];
-    struct WidgetNode *values[1];
-};
 
 /**
  * Partial view of a record whose word at offset 0x5C is read.

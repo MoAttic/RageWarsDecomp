@@ -80,18 +80,6 @@ Behavior:
 
 - Holds the draw model and draw shadow switches of an actor lookup entry together with its resource pointer.
 
-### struct BoneBoundsActorView
-
-```c
-struct BoneBoundsActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor for bone bounds and exposes its team, current and previous pose matrices, flags and bone mask.
-
 ### struct BlendPartBlockView
 
 ```c
@@ -115,18 +103,6 @@ No docblock yet.
 Behavior:
 
 - Pairs a data pointer with the callback that is invoked for that actor type entry.
-
-### struct ActorLightingBlockView
-
-```c
-struct ActorLightingBlockView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes its two lighting blocks at offset 0x140.
 
 ### struct TintedPlayerRenderActor
 

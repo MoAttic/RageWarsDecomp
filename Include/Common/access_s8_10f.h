@@ -84,7 +84,6 @@ typedef struct Access_s32_D0 Access_s32_D0;
 
 
 
-struct HorizontalMovementSurfaceView;
 
 
 
@@ -98,8 +97,6 @@ extern unsigned int Cinema_GetSequenceProperty(void);
 
 union NavActor;
 
-struct HorizontalMovementSurfaceView;
-typedef struct HorizontalMovementSurfaceView HorizontalMovementSurfaceView;
 
 
 

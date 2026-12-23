@@ -19,7 +19,7 @@ struct WidgetRect;
 s32 Node_ClampRectToClip(struct WidgetRect *rect, struct WidgetRect *clip);
 struct UiWidget;
 void Node_RelocateWidgetTree(struct UiWidget *widget, s32 base, s32 old);
-extern void Node_ReplaceNodeRefs(struct WidgetReferenceNodeView *node, void *from, void *to);
-extern void Node_ReplaceNodeRefs(struct WidgetReferenceNodeView *node, void *from, void *to);
+extern void Node_ReplaceNodeRefs(struct MenuWidget *node, void *from, void *to);
+extern void Node_ReplaceNodeRefs(struct MenuWidget *node, void *from, void *to);
 extern void Node_OpenResourceArchive(u8 *name);
 #endif

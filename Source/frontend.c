@@ -194,7 +194,7 @@ s32 Frontend_AnimateSlotSelectionMenu(s32 element, s32 eventId, s32 animationSte
     if (g_profileStatisticsScreen->menuPhase == 3) {
         g_profileStatisticsScreen->clock += animationStep;
         g_profileStatisticsScreen->item563->alpha = Math_Cosf((f32) g_profileStatisticsScreen->clock * 0.0033333334f) * 30.0f + 220.0f;
-        node = SmpOverlay_GetSlotValue((struct SmpOverlaySlotsView *) g_profileStatisticsScreen->list, 0);
+        node = SmpOverlay_GetSlotValue((struct sm_dlmultiuser_t *) g_profileStatisticsScreen->list, 0);
         if (node != g_profileStatisticsScreen->focus) {
             SoundElement_PlayFlatSound(3710);
             if (g_profileStatisticsScreen->focus != 0) {

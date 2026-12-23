@@ -111,7 +111,6 @@ struct MenuCharacterPreviewState {
 };
 
 struct MenuCharacterPreviewState;
-struct MenuPreviewSelectionView;
 
 struct PakMenuVirtualNode;
 /**
@@ -124,7 +123,6 @@ struct PakMenuVirtualNode {
     struct PakMenuVirtualNode *next;
 };
 
-struct MenuPreviewSelectionView;
 
 
 struct PakMenuVirtualNode;

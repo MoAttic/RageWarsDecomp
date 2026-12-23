@@ -140,18 +140,6 @@ Behavior:
 
 - Holds the match setup globals, exposing an array of eight list screen records that track per slot status.
 
-### struct PakPanelSelectionView
-
-```c
-struct PakPanelSelectionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a pak panel and exposes its selection state, entry count, phase and timer.
-
 ### struct ItemFrontendRelabelSlotRows
 
 ```c

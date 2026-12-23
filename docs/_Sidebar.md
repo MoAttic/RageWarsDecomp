@@ -422,8 +422,6 @@
     - [simple_instance_record](Include/Scene/simple_instance_record.md)
   - Sched
     - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md)
-  - Sound
-    - [player_movement_scalar_view](Include/Sound/player_movement_scalar_view.md)
   - System
     - [contact_effect](Include/System/contact_effect.md)
     - [engine_data_source](Include/System/engine_data_source.md)

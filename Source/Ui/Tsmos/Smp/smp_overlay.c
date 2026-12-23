@@ -68,12 +68,12 @@ NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(MenuOverlayOwnerView *ow
  * @param id resource id of the widget to show.
  * @behavior Puts the widget with the given id into a slot, moving focus from the previous widget to it and unlocking the slot.
  */
-void SmpOverlay_ShowSlotById(MenuMultiUserOwnerView *owner, s32 index, s32 id) {
+void SmpOverlay_ShowSlotById(MenuWidget *owner, s32 index, s32 id) {
     sm_dlmultiuser *context;
     NodeMenuShowSlotById *node;
     s32 i;
 
-    context = owner->context;
+    context = (sm_dlmultiuser *)owner->child;
     if (context->locked[index] == 0) {
         if (context->shown[index] != 0) {
             Menu_RouteElementEvent(context->shown[index]->id, 16, 0, 0, 0);
@@ -101,8 +101,8 @@ void SmpOverlay_ShowSlotById(MenuMultiUserOwnerView *owner, s32 index, s32 id) {
  * @param value value to store.
  * @behavior Records a value for one slot of the overlay.
  */
-void SmpOverlay_SetSlotValue(struct MenuSlotValueArrayView *object, s32 index, s32 value) {
-    object->values[index] = value;
+void SmpOverlay_SetSlotValue(struct sm_dlmultiuser_t *object, s32 index, s32 value) {
+    object->locked[index] = value;
 }
 
 /* Counts the non-zero entries among the first n of the slot value array of an object, n being
@@ -114,12 +114,12 @@ void SmpOverlay_SetSlotValue(struct MenuSlotValueArrayView *object, s32 index, s
  * @return the number of used slots.
  * @behavior Counts how many slots currently hold a nonzero value.
  */
-s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object) {
+s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object) {
     s32 used = 0;
     s32 i;
 
-    for (i = 0; i < object->count; i++) {
-        if (object->values[i] != 0) {
+    for (i = 0; i < object->NUsers; i++) {
+        if (object->locked[i] != 0) {
             used++;
         }
     }
@@ -136,8 +136,8 @@ s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object) {
  * @return the slot's node.
  * @behavior Reports what a slot currently holds.
  */
-struct WidgetNode *SmpOverlay_GetSlotValue(struct SmpOverlaySlotsView *object, s32 index) {
-    return object->values[index];
+struct WidgetNode *SmpOverlay_GetSlotValue(struct sm_dlmultiuser_t *object, s32 index) {
+    return (struct WidgetNode *)object->shown[index];
 }
 
 /* Returns the input id of the node held in entry i of the slot node array of an object. */
@@ -149,8 +149,8 @@ struct WidgetNode *SmpOverlay_GetSlotValue(struct SmpOverlaySlotsView *object, s
  * @return the node's resource id.
  * @behavior Reports the resource id of the widget shown in a slot.
  */
-s32 SmpOverlay_GetSlotNodeId(struct MenuObjectSlotArrayView *object, s32 index) {
-    return object->entries[index]->resource;
+s32 SmpOverlay_GetSlotNodeId(struct sm_dlmultiuser_t *object, s32 index) {
+    return object->shown[index]->id;
 }
 
 /**
@@ -344,7 +344,7 @@ s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId
  * @behavior Follows the link of the list shown in a slot when the player presses select, unless the slot is locked.
  */
 s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
-    struct MenuListTargetView *child;
+    struct MenuWidget *child;
 
     MarkMenuEventHandled();
     if (kind != 1) {
@@ -353,17 +353,17 @@ s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
     if (owner->locked[(u16)slot] != 0) {
         return 0;
     }
-    child = owner->shown[(u16)slot];
+    child = (struct MenuWidget *)owner->shown[(u16)slot];
     if (child == 0) {
         return 0;
     }
     if (!(child->flags & 0x10)) {
         return 0;
     }
-    if (child->target == 0) {
+    if (child->value == 0) {
         return 0;
     }
-    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->target);
+    SmpOverlay_ShowSlotNode(owner, (u16)slot, (struct NodeMenuShowSlotById *)child->value);
     return 0;
 }
 
@@ -519,11 +519,11 @@ enum { SLOT_RESOURCE_962 = 962, SLOT_RESOURCE_966 = 966, SLOT_RESOURCE_968 = 968
  * @return always zero.
  * @behavior Highlights every widget of a list at once.
  */
-int SmpOverlay_SelectListWidgets(OverlayWidgetListView *list) {
+int SmpOverlay_SelectListWidgets(struct sm_dlmultiuser_t *list) {
     int i;
 
-    for (i = 0; i < list->count; i++) {
-        Widget_SetWidgetFlag40(list->items[i], 1);
+    for (i = 0; i < list->NUsers; i++) {
+        Widget_SetWidgetFlag40(list->shown[i], 1);
     }
     return 0;
 }

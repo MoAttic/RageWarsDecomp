@@ -36,7 +36,7 @@ typedef struct SelectionScreenPlayer SelectionScreenPlayer;
  */
 struct SelectionScreenState {
     void *screen;
-    struct SmpOverlaySlotsView *slotOverlay;
+    struct sm_dlmultiuser_t *slotOverlay;
     SelectionScreenPlayer players[4];
     SlotSelectionWidget *header;
     s32 headerStep;

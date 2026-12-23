@@ -4,7 +4,6 @@
 #include "Gregion/gregion.h"
 #include "Gobjinst/gobjinst_buildtargetaimorientation.h"
 #include "Plane/plane.h"
-#include "Sound/player_movement_scalar_view.h"
 #include "Cbarrel/barrel_spawnactoreffect.h"
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
@@ -864,9 +863,9 @@ void InstHdr_ProjectPositionToActorGround(void *actor, void *position, void *pos
  * @return The value.
  */
 int InstHdr_GetTypeOneItemValue(void *actorStorage) {
-    struct InstanceItemValueView *item = actorStorage;
-    if (item->kind == 1) {
-        return (int)item->value;
+    Shared_CollisionActor *item = actorStorage;
+    if (item->type == 1) {
+        return (int)item->attached;
     }
     return 0;
 }
@@ -932,9 +931,9 @@ float InstHdr_GetShadowGroundHeight(Shared_CollisionActor *object, s32 mode) {
  * @param item Instance record.
  * @return The value, or null.
  */
-void *InstHdr_GetEnabledItemValue(struct InstanceItemValueView *item) {
-    if (item->kind == 1 && item->value != 0 && (item->flags & 3) != 0) {
-        return item->value;
+void *InstHdr_GetEnabledItemValue(Shared_CollisionActor *item) {
+    if (item->type == 1 && item->attached != 0 && (item->flags & 3) != 0) {
+        return item->attached;
     }
     return 0;
 }
@@ -1044,7 +1043,7 @@ int InstHdr_FindActorModelEntry(void *actorStorage) {
  * @return The scalar, or 0.
  */
 f32 InstHdr_GetModelRecordValue20(struct Shared_PoseActor *object) {
-    struct PlayerMovementScalarView *entry;
+    struct ModelBlend *entry;
 
     if (object->surface != 0 && (object->surface->flags & 1)) {
         entry = Scene_GetModelRecordByIndexPointer(&g_world, object->surface);
@@ -1077,18 +1076,18 @@ f32 InstHdr_GetActorTriangleTopOffset(void *actor) {
     f32 previousVertexHeight;
     f32 upperPairHeight;
     f32 highestVertexHeight;
-    void *groundTriangle;
-    groundTriangle = (((struct ActorSurfaceHeightView *) ((s8 *) actor))->groundTriangle);
-    upperPairHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->cur))->value);
-    previousVertexHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->prev))->value);
+    u16 *groundTriangle;
+    groundTriangle = (((Shared_CollisionActor *) actor)->collision);
+    upperPairHeight = ((struct Node75 *) groundTriangle)->cur->y;
+    previousVertexHeight = ((struct Node75 *) groundTriangle)->prev->y;
     if (!(previousVertexHeight <= upperPairHeight)) {
         upperPairHeight = previousVertexHeight;
     }
-    highestVertexHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->next))->value);
+    highestVertexHeight = ((struct Node75 *) groundTriangle)->next->y;
     if (!(upperPairHeight <= highestVertexHeight)) {
         highestVertexHeight = upperPairHeight;
     }
-    return highestVertexHeight - (((struct ActorSurfaceHeightView *) ((s8 *) actor))->surfaceBaseHeight);
+    return highestVertexHeight - (((Shared_CollisionActor *) actor)->y);
 }
 
 /**
@@ -1103,18 +1102,18 @@ f32 InstHdr_GetActorTriangleBottomOffset(void *actor) {
     f32 previousVertexHeight;
     f32 lowerPairHeight;
     f32 lowestVertexHeight;
-    void *groundTriangle;
-    groundTriangle = (((struct ActorSurfaceHeightView *) ((s8 *) actor))->groundTriangle);
-    lowerPairHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->cur))->value);
-    previousVertexHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->prev))->value);
+    u16 *groundTriangle;
+    groundTriangle = (((Shared_CollisionActor *) actor)->collision);
+    lowerPairHeight = ((struct Node75 *) groundTriangle)->cur->y;
+    previousVertexHeight = ((struct Node75 *) groundTriangle)->prev->y;
     if (!(lowerPairHeight <= previousVertexHeight)) {
         lowerPairHeight = previousVertexHeight;
     }
-    lowestVertexHeight = (((struct PaddedFloatView *) ((s8 *) ((struct Node75 *) ((s8 *) groundTriangle))->next))->value);
+    lowestVertexHeight = ((struct Node75 *) groundTriangle)->next->y;
     if (!(lowestVertexHeight <= lowerPairHeight)) {
         lowestVertexHeight = lowerPairHeight;
     }
-    return (((struct ActorSurfaceHeightView *) ((s8 *) actor))->surfaceBaseHeight) - lowestVertexHeight;
+    return (((Shared_CollisionActor *) actor)->y) - lowestVertexHeight;
 }
 
 /**

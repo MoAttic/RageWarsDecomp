@@ -5,8 +5,6 @@
 #include "types.h"
 #include "Common/aiprofile.h"
 struct NodeMenuShowSlotById;
-struct MenuMultiUserOwnerView;
-typedef struct MenuMultiUserOwnerView MenuMultiUserOwnerView;
 
 struct NodeMenuCreateOverlayNode;
 typedef struct NodeMenuCreateOverlayNode NodeMenuCreateOverlayNode;
@@ -64,16 +62,6 @@ struct MenuOverlayOwnerView {
     struct NodeMenuCreateOverlayNode *overlay;
 };
 
-struct MenuCountedSlotValueArrayView;
-/**
- * @behavior Menu object exposing a slot count at offset 0x48 and the array of slot values that follows at offset 0x5C.
- */
-struct MenuCountedSlotValueArrayView {
-    char pad0[0x48];
-    s32 count;
-    char pad4C[0x5C - 0x4C];
-    s32 values[1];
-};
 
 struct MenuWidget;
 
@@ -81,14 +69,6 @@ struct MenuWidget;
 
 extern void SmpButton_WrapButtonWidget(s32 widgetId);
 
-struct MenuSlotValueArrayView;
-/**
- * @behavior Menu object exposing the array of slot values that starts at offset 0x5C.
- */
-struct MenuSlotValueArrayView {
-    char pad[0x5C];
-    s32 values[1];
-};
 
 extern void SmpButton_RegisterButtonClass(void);
 
@@ -106,31 +86,12 @@ struct Child {
     void *target;
 };
 
-struct MenuCountedSlotValueArrayView;
-extern s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object);
+extern s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object);
 
 struct MenuOverlayOwnerView;
 typedef struct MenuOverlayOwnerView MenuOverlayOwnerView;
 
-struct MenuObjectSlotArrayView;
-/**
- * @behavior Menu object exposing the array of widget entries that starts at offset 0x4C.
- */
-struct MenuObjectSlotArrayView {
-    char pad[0x4C];
-    struct MenuWidget *entries[1];
-};
 
-struct MenuListTargetView;
-/**
- * @behavior Menu list object exposing its flags at offset 0x12 and its target pointer at offset 0x2C.
- */
-struct MenuListTargetView {
-    char pad[0x12];
-    u16 flags;
-    char pad14[0x2C - 0x14];
-    void *target;
-};
 
 struct NodeMenuShowSlotById;
 /**
@@ -155,14 +116,6 @@ struct sm_dlmultiuser_t {
 };
 
 struct sm_dlmultiuser_t;
-struct MenuMultiUserOwnerView;
-/**
- * @behavior Owner of a multi user overlay exposing the multi user context pointer at offset 0x8.
- */
-struct MenuMultiUserOwnerView {
-    s32 words_00[2];
-    struct sm_dlmultiuser_t *context;
-};
 
 struct RecordSmpButtonWrapButtonWidget;
 /**
@@ -182,7 +135,6 @@ struct RecordSmpButtonWrapButtonWidget {
 
 extern s32 SmpButton_DispatchButtonEvent(void *actor, s32 event, s32 itemId, s32 value, s32 context);
 
-struct MenuListTargetView;
 
 struct RecordSmpButtonWrapButtonWidget;
 typedef struct RecordSmpButtonWrapButtonWidget RecordSmpButtonWrapButtonWidget;

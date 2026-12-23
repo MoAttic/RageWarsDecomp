@@ -32,18 +32,6 @@ Behavior:
 
 - Lets menu code test or change whether an item is shown.
 
-### struct MenuItemFlagsView
-
-```c
-struct MenuItemFlagsView
-```
-
-Partial view of a menu item whose flag word sits at offset 8.
-
-Behavior:
-
-- Lets menu code read and update the flag bits of an item.
-
 ### struct CMenuItem_t
 
 ```c
@@ -127,18 +115,6 @@ Head of the list of menu items the pak clear screen shows.
 Behavior:
 
 - Gives the pak clear screen the first item of its list.
-
-### struct MenuItemTargetView
-
-```c
-struct MenuItemTargetView
-```
-
-Partial view of a menu item with a kind halfword at offset 4 and a target pointer at 0x14.
-
-Behavior:
-
-- Lets menu code find the value an item edits through its target pointer.
 
 ## Functions
 

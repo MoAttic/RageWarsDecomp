@@ -296,7 +296,7 @@ void MarkMenuEventHandled(void) {
  * @behavior Attaches a caller chosen value to an element so handlers can read it later.
  */
 void Menu_SetElementUserData(s32 elementId, s32 userData) {
-    ((ObjRecAt40V1 *)FindMenuElement(elementId))->value = userData;
+    FindMenuElement(elementId)->handler = (MenuElementHandler)userData;
 }
 
 /**

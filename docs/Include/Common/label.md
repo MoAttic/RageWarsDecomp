@@ -56,18 +56,6 @@ Behavior:
 
 - Partial view of a menu used to refresh the unlocked focus label, exposing the focused widget, its label and the player index.
 
-### struct OverlayWidgetListView
-
-```c
-struct OverlayWidgetListView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an overlay widget list holding the item count followed by the item pointers.
-
 ## Functions
 
 None.

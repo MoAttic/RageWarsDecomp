@@ -251,7 +251,8 @@ extern f32 g_trackCameraScaleAndYawOffset[];
 
 extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
 
-extern s32 Menu_StepValue(struct MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
+struct MenuBuildState;
+extern s32 Menu_StepValue(struct MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
 
 
 extern void Menu_ProcessTrackItemEvents(void);

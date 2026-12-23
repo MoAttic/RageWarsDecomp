@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Scene/simple_instance_record.md) | [Up](../../Home.md) | [Next](../Sound/player_movement_scalar_view.md)
+[Prev](../Scene/simple_instance_record.md) | [Up](../../Home.md) | [Next](../System/contact_effect.md)
 
 # sky_postscreenmessage
 

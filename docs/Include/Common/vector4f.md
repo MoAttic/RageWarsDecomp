@@ -140,18 +140,6 @@ Behavior:
 
 - Actor record with color, subtype, variant pointer, action, weapon flags, six effect infos and an entity pointer.
 
-### struct PaddedFloatView
-
-```c
-struct PaddedFloatView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a record whose float value sits at offset 0x4.
-
 ### struct WeaponActionRecord
 
 ```c

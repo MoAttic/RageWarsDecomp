@@ -44,30 +44,6 @@ Behavior:
 
 - Owner of a menu overlay exposing its root overlay node and its current overlay node.
 
-### struct MenuCountedSlotValueArrayView
-
-```c
-struct MenuCountedSlotValueArrayView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu object exposing a slot count at offset 0x48 and the array of slot values that follows at offset 0x5C.
-
-### struct MenuSlotValueArrayView
-
-```c
-struct MenuSlotValueArrayView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu object exposing the array of slot values that starts at offset 0x5C.
-
 ### struct Child
 
 ```c
@@ -79,30 +55,6 @@ No docblock yet.
 Behavior:
 
 - Child menu object exposing its flags at offset 0x12 and its target pointer at offset 0x34.
-
-### struct MenuObjectSlotArrayView
-
-```c
-struct MenuObjectSlotArrayView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu object exposing the array of widget entries that starts at offset 0x4C.
-
-### struct MenuListTargetView
-
-```c
-struct MenuListTargetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Menu list object exposing its flags at offset 0x12 and its target pointer at offset 0x2C.
 
 ### struct NodeMenuShowSlotById
 
@@ -127,18 +79,6 @@ No docblock yet.
 Behavior:
 
 - Multi user overlay context with a root pointer, user count, up to four shown slot nodes and their lock flags.
-
-### struct MenuMultiUserOwnerView
-
-```c
-struct MenuMultiUserOwnerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Owner of a multi user overlay exposing the multi user context pointer at offset 0x8.
 
 ### struct RecordSmpButtonWrapButtonWidget
 

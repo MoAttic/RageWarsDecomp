@@ -46,7 +46,7 @@ Returns: the new overlay node.
 ### SmpOverlay_ShowSlotById
 
 ```c
-void SmpOverlay_ShowSlotById(MenuMultiUserOwnerView *owner, s32 index, s32 id);
+void SmpOverlay_ShowSlotById(MenuWidget *owner, s32 index, s32 id);
 ```
 
 Shows the widget with the given id in a slot, sending lose focus to the old one and gain focus to the new one, and clears the slot's lock.
@@ -64,7 +64,7 @@ Parameters:
 ### SmpOverlay_SetSlotValue
 
 ```c
-void SmpOverlay_SetSlotValue(struct MenuSlotValueArrayView *object, s32 index, s32 value);
+void SmpOverlay_SetSlotValue(struct sm_dlmultiuser_t *object, s32 index, s32 value);
 ```
 
 Stores a value in a slot array.
@@ -82,7 +82,7 @@ Parameters:
 ### SmpOverlay_CountUsedSlots
 
 ```c
-s32 SmpOverlay_CountUsedSlots(struct MenuCountedSlotValueArrayView *object);
+s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object);
 ```
 
 Counts the slots whose value is not zero.
@@ -100,7 +100,7 @@ Returns: the number of used slots.
 ### SmpOverlay_GetSlotValue
 
 ```c
-struct WidgetNode *SmpOverlay_GetSlotValue(struct SmpOverlaySlotsView *object, s32 index);
+struct WidgetNode *SmpOverlay_GetSlotValue(struct sm_dlmultiuser_t *object, s32 index);
 ```
 
 Reads the value stored in a slot.
@@ -119,7 +119,7 @@ Returns: the slot's node.
 ### SmpOverlay_GetSlotNodeId
 
 ```c
-s32 SmpOverlay_GetSlotNodeId(struct MenuObjectSlotArrayView *object, s32 index);
+s32 SmpOverlay_GetSlotNodeId(struct sm_dlmultiuser_t *object, s32 index);
 ```
 
 Reads the resource id of the node in a slot.
@@ -368,7 +368,7 @@ Returns: always zero.
 ### SmpOverlay_SelectListWidgets
 
 ```c
-int SmpOverlay_SelectListWidgets(OverlayWidgetListView *list);
+int SmpOverlay_SelectListWidgets(struct sm_dlmultiuser_t *list);
 ```
 
 Sets the highlight flag of every widget in a list.

@@ -145,7 +145,6 @@ struct ResultsOptionEntry {
 extern struct ResultsOptionEntry g_trialCatalogueStages[36];
 
 
-struct WidgetFlagsView;
 
 struct TableFrontendMarkLinkedTrialsAvailable;
 /**

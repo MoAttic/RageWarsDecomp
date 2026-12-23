@@ -8,18 +8,6 @@ Source: `Include/Menu/option_and_text_layer_views.h`
 
 ## Data
 
-### struct MenuValueStepView
-
-```c
-struct MenuValueStepView
-```
-
-Partial view of a menu whose flag word sits at offset 0x20.
-
-Behavior:
-
-- Lets Menu_StepValue read the menu flags that decide how a value steps.
-
 ### struct MenuOption
 
 ```c
@@ -103,18 +91,6 @@ Partial view of an outer menu record whose rules pointer sits at offset 0x14.
 Behavior:
 
 - Lets menu code reach the rules object that an outer record wraps.
-
-### struct MenuPreviewSelectionView
-
-```c
-struct MenuPreviewSelectionView
-```
-
-Partial view of a preview selection with its flag word at offset 8 and character preview state at 0x20.
-
-Behavior:
-
-- Lets the selection code test the flag bits of a preview and reach its character preview state.
 
 ### struct MenuCallbackListOwner
 

@@ -1278,8 +1278,8 @@ Menu_GetGermanDynamicItemText
  * @return the model, or null when none matches.
  * @behavior Turns the preview off when no model matches and otherwise copies the model into the widget and turns it on.
  */
-PreviewWidget *Menu_SelectPreviewModel(MenuPreviewSelectionView *widget,int selection,int kind) {
- MenuCharacterPreviewState *state=widget->state;
+PreviewWidget *Menu_SelectPreviewModel(MenuBuildEntry *widget,int selection,int kind) {
+ MenuCharacterPreviewState *state=(MenuCharacterPreviewState *)widget->extra;
  PreviewWidget *model=Scene_FindActorDefinition(&g_world,selection,kind);
  if(!model){state->active=0;return 0;}
  state->selection=selection;
@@ -1428,9 +1428,9 @@ s32 Menu_GetInnerMenuLock(struct Outer *outer) {
  * @return the new value.
  * @behavior Left lowers the value, and right or confirm raises it. Past either end it wraps to the other end or stops, as asked.
  */
-s32 Menu_AdjustValue(MenuValueStepView *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap) {
- if(((s32 (*)(s32))Control_IsLeftPressed)(menu->flags))value-=step;
- if(((s32 (*)(s32))Control_IsRightPressed)(menu->flags)||Control_IsAButtonPressed(menu->flags))value+=step;
+s32 Menu_AdjustValue(MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap) {
+ if(((s32 (*)(s32))Control_IsLeftPressed)((s32)menu->input))value-=step;
+ if(((s32 (*)(s32))Control_IsRightPressed)((s32)menu->input)||Control_IsAButtonPressed((s32)menu->input))value+=step;
  if(value<minimum) {
   value=minimum;if(wrap)value=maximum;
  } else if(value>maximum) {
@@ -1452,13 +1452,13 @@ s32 Menu_AdjustValue(MenuValueStepView *menu,s32 value,s32 step,s32 minimum,s32 
  * @return the new value.
  * @behavior Left lowers the value and right raises it, wrapping or clamping at the ends.
  */
-s32 Menu_StepValue(MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap) {
+s32 Menu_StepValue(MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap) {
     s32 stepped;
     s32 current;
     s32 result;
 
     current = value;
-    if (((s32 (*)(s32))Control_IsLeftPressed)(menu->flags) != 0) {
+    if (((s32 (*)(s32))Control_IsLeftPressed)((s32)menu->input) != 0) {
         current -= step;
         if (current < minimum) {
             current = minimum;
@@ -1468,7 +1468,7 @@ s32 Menu_StepValue(MenuValueStepView *menu, s32 value, s32 step, s32 minimum, s3
         }
     }
     result = current;
-    if (((s32 (*)(s32))Control_IsRightPressed)(menu->flags) != 0) {
+    if (((s32 (*)(s32))Control_IsRightPressed)((s32)menu->input) != 0) {
         stepped = current + step;
         result = stepped;
         if (maximum < stepped) {
@@ -1735,10 +1735,10 @@ next_item:
  * @param scale text scale.
  * @behavior Measures the dynamic text for kind 5 and the stored text otherwise, and stores the size on the item.
  */
-void Menu_MeasureMenuItemText(struct MenuItemTargetView *object, f32 scale) {
+void Menu_MeasureMenuItemText(MenuBuildEntry *object, f32 scale) {
     void *target;
 
-    if (object->kind == 5) {
+    if (object->type == 5) {
         target =
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
 Menu_GetDynamicItemText
@@ -1749,9 +1749,9 @@ Menu_GetGermanDynamicItemText
     } else {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        target = object->target[g_languageIndex];
+        target = ((void **)object->resource)[g_languageIndex];
 #else
-        target = *object->target;
+        target = *(void **)object->resource;
 #endif
     }
     Menu_MeasureLine(target, scale, scale);
@@ -1904,9 +1904,9 @@ void Menu_InitMenuItemFromDescriptor(CMenuItem *w, WidgetDescriptor *d, char **a
  * @return the style that matches the item's style flags.
  * @behavior Maps each style flag value to a fixed style slot.
  */
-void *Menu_GetWidgetStyle(MenuItemFlagsView *widget, s32 unused) {
+struct CMenuFontInfo_t *Menu_GetWidgetStyle(MenuBuildEntry *widget, s32 unused) {
  s32 index=0;
- switch(widget->flags & 0x3fe0) {
+ switch((u32)widget->flags & 0x3fe0) {
  case 32: break;
  case 64: index=1; break;
  case 128: index=2; break;

@@ -39,18 +39,6 @@ struct MenuPanelRoot {
 };
 typedef struct MenuPanelRoot MenuPanelRoot;
 
-/**
- * Table of attachment events.
- *
- * @behavior Holds the number of entries and the first byte of the entry data.
- */
-struct AttachmentEventTableView {
-    char pad0[0x4];
-    s32 entryCount;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
-    char entries;
-};
-typedef struct AttachmentEventTableView AttachmentEventTableView;
 
 typedef struct ActorAnimationEventTable ActorAnimationEventTable;
 /**
@@ -81,21 +69,6 @@ struct CollisionQuery;
 struct LitModelResourceHeader;
 struct FixedPointMatrix;
 struct WeightedTable;
-/**
- * Surface record that pushes an actor sideways.
- *
- * @behavior Holds the surface flags, the push strength and the push direction as three signed bytes.
- */
-struct HorizontalMovementSurfaceView {
-    char pad0[0x52];
-    u16 flags;
-    char pad54[9];
-    u8 strength;
-    char pad5e[1];
-    s8 x;
-    s8 y;
-    s8 z;
-};
 
 
 extern char g_actorDefinitionTable[];

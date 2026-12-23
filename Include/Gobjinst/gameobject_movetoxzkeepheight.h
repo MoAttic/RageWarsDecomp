@@ -7,9 +7,9 @@ extern void Insthdr_ResetInstanceRenderIndices(signed char *prop);
 #include "Collide/ccollision_testsegmentdisk.h"
 #include "Engine/Instance/gobjinst.h"
 union NavActor;
-struct HorizontalMovementSurfaceView;
+struct ModelBlend;
 struct CVector3_t;
-void GameObject_ApplyMaterialCurrents(union NavActor *actor, struct HorizontalMovementSurfaceView *material, struct CVector3_t *movement, s32 applyDirectionalCurrent);
+void GameObject_ApplyMaterialCurrents(union NavActor *actor, struct ModelBlend *material, struct CVector3_t *movement, s32 applyDirectionalCurrent);
 void GameObject_ResetActorMotion(void *levelActor);
 
 extern int InstHdr_GetActorMotionState(void *levelActor);

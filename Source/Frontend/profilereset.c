@@ -165,7 +165,7 @@ s32 Frontend_PulseProfileResetWidget(s32 element, s32 eventId, s32 phaseStep) {
     }
     Tsmos_ActivateControllerState();
     g_profileResetScreen->phase += phaseStep;
-    g_profileResetScreen->light->alpha = (u32)(Math_Cosf(g_profileResetScreen->phase * 0.005f) * 100.0f + 150.0f);
+    g_profileResetScreen->widget->alpha = (u32)(Math_Cosf(g_profileResetScreen->phase * 0.005f) * 100.0f + 150.0f);
     return 0;
 }
 

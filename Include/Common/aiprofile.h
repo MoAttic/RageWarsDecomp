@@ -390,7 +390,6 @@ typedef struct Player Player;
 extern struct Player *g_playerSequenceActor;
 
 
-struct MenuValueStepView;
 
 #include "Common/screenmessagesubstitution.h"
 
@@ -477,7 +476,9 @@ struct ModelBlend {
     s32 flags; /* 0x04 */
     u8 reservedBytes8[0x10];
     s32 modelId; /* +0x18: frag tag health base */
-    u8 reservedBytes1C[0xC];
+    u8 reservedBytes1C[4];
+    f32 scalar; /* 0x20: scalar the surface key returns */
+    u8 reserved24[4];
     s16 modelIndex; /* +0x28: kind-3 actor definition selects a model */
     u8 pad2A[2];
     f32 blend; /* 0x2C: model-specific player interpolation target */
@@ -492,7 +493,13 @@ struct ModelBlend {
     char pad54[4];
     u8 byte58; /* model byte queried by Region_GetModelBlendByte58 */
     u8 byte59; /* model byte queried by Region_GetModelBlendByte59 */
-    char pad5A[0x9A];
+    u8 reservedBytes5A[3];
+    u8 currentStrength; /* 0x5D: push strength of the surface current */
+    u8 reserved5E;
+    s8 currentX; /* 0x5F: push direction of the surface current */
+    s8 currentY;
+    s8 currentZ;
+    u8 reservedBytes62[0x92];
     f32 height;
 };
 
@@ -535,7 +542,6 @@ struct ResourceKeyView {
 
 extern int g_characterModelIds[];
 
-struct MenuValueStepView;
 
 
 

@@ -32,18 +32,6 @@ Behavior:
 
 - Tells a button which key its owner has selected.
 
-### struct SmpOverlaySlotsView
-
-```c
-struct SmpOverlaySlotsView
-```
-
-Partial view of an overlay whose widget node slots start at offset 0x4C.
-
-Behavior:
-
-- Gives Smp overlay code the widget node held in each slot.
-
 ### struct Access_s32_5C
 
 ```c

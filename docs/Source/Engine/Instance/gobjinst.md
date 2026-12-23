@@ -32,18 +32,6 @@ Behavior:
 
 - Holds the panel resource and its size, the selected entry and its resource, and the window.
 
-### struct AttachmentEventTableView
-
-```c
-struct AttachmentEventTableView
-```
-
-Table of attachment events.
-
-Behavior:
-
-- Holds the number of entries and the first byte of the entry data.
-
 ### struct ActorAnimationEventTable
 
 ```c
@@ -67,18 +55,6 @@ Table of packed vertex deltas.
 Behavior:
 
 - Holds the delta count and the packed delta words that follow.
-
-### struct HorizontalMovementSurfaceView
-
-```c
-struct HorizontalMovementSurfaceView
-```
-
-Surface record that pushes an actor sideways.
-
-Behavior:
-
-- Holds the surface flags, the push strength and the push direction as three signed bytes.
 
 ### struct ActorInstanceHeader
 
@@ -195,7 +171,7 @@ Returns: Nonzero when the current applies to the actor.
 ### GameObject_ApplyMaterialCurrents
 
 ```c
-void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent);
+void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *material, CVector3 *movement, s32 applyDirectionalCurrent);
 ```
 
 Applies the push of the material under an actor to its movement.
@@ -1054,7 +1030,7 @@ Parameters:
 ### Gobjinst_DrawMaskedModelWithLighting
 
 ```c
-void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext, void *renderSettings, Block24 *lighting);
+void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext, void *renderSettings, Shared_ParticleLighting *lighting);
 ```
 
 Draws an actor's team masked model with given lighting.
@@ -1440,7 +1416,7 @@ Parameters:
 ### Gobjinst_SpawnAnimatedModelViewEffect
 
 ```c
-void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPointerView *lookup);
+void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, Lookup *lookup);
 ```
 
 Spawns the view effect of an animated model.

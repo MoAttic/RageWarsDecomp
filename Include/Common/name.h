@@ -228,24 +228,11 @@ typedef struct MatchSetupGlobals MatchSetupGlobals;
 struct Blk;
 typedef struct Blk Blk;
 
-struct PakPanelSelectionView;
-/**
- * @behavior Views a pak panel and exposes its selection state, entry count, phase and timer.
- */
-struct PakPanelSelectionView {
-    char pad0[0x58];
-    s32 state;
-    char pad5C[0xB9C - 0x5C];
-    s32 count;
-    s32 phase;
-    s32 timer;
-};
 
 
 struct Shared_Item;
 typedef struct Shared_Item Shared_Item;
 
-struct SmpOverlaySlotsView;
 
 
 struct ItemFrontendRelabelSlotRows;

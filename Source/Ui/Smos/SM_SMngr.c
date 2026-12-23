@@ -571,7 +571,7 @@ void SmSmngr_InitializeCurrentScreen(void) {
     param = g_screenManager->screens[current].owner;
     if (callback2Value != NULL) {
         value = callback2Value(param);
-        ((struct ObjRecAt40V1 *)g_screenManager->screens[current].primary)->value = value;
+        g_screenManager->screens[current].primary->handler = (MenuElementHandler)value;
     }
     DispatchCurrentScreenEvent(1, 3590, 0, 0, 0);
     DispatchCurrentScreenEvent(1, 3591, 0, 0, 0);

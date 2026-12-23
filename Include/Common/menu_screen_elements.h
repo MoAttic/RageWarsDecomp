@@ -141,7 +141,6 @@ extern double g_screenManagerFrameScale;
 extern float g_menuDefaultEventWord;
 
 
-struct ObjRecAt40V1;
 
 
 extern MenuElementHandler FindKindHandler(s32 kind);

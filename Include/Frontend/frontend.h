@@ -9,7 +9,6 @@
 struct MenuModelItem;
 struct Tree;
 struct Scroll;
-struct MenuValueStepView;
 
 struct FrontendArchiveHandleView;
 struct FieldRow;

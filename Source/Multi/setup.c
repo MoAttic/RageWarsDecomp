@@ -313,7 +313,7 @@ void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, Style
 
     i = Player_GetPlayerIndex(&g_playerViewRenderContext, style->id);
     if (g_multiplayerNameEntryStates[i].timer <= *(&(*(float *)&g_multiplayerNameEntryTimingLimits) + 1)) {
-        width = ((struct PaddedFloatView *)Menu_GetWidgetStyle((struct MenuItemFlagsView *)menu, 0))->value * (f32)g_hudReferenceViewportWidth * g_multiplayerNameCursorWidthScale;
+        width = Menu_GetWidgetStyle(menu, 0)->characterWidth * (f32)g_hudReferenceViewportWidth * g_multiplayerNameCursorWidthScale;
         x = (f32)item->initial.second.y + (f32)g_multiplayerNameEntryStates[i].value * width;
         g_multiplayerItemRenderState = -1;
         alpha = style->alpha * (style->fade * (64.0f));

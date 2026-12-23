@@ -8,30 +8,6 @@ Source: `Include/Engine/Instance/insthdr.h`, `Source/Engine/Instance/insthdr.c`
 
 ## Data
 
-### struct InstanceItemValueView
-
-```c
-struct InstanceItemValueView
-```
-
-View of an instance record that holds an item value.
-
-Behavior:
-
-- Exposes the kind byte, the item value pointer at offset 0x34 and the flag word after it.
-
-### struct ActorSurfaceHeightView
-
-```c
-struct ActorSurfaceHeightView
-```
-
-View of an actor's surface height state.
-
-Behavior:
-
-- Exposes the base surface height at offset 0x0C and the pointer to the ground triangle at 0x14.
-
 ### struct ActorSurfaceSampleVector
 
 ```c
@@ -696,7 +672,7 @@ Returns: The height.
 ### InstHdr_GetEnabledItemValue
 
 ```c
-void *InstHdr_GetEnabledItemValue(struct InstanceItemValueView *item);
+void *InstHdr_GetEnabledItemValue(Shared_CollisionActor *item);
 ```
 
 Returns the item value when it is enabled.
@@ -1083,6 +1059,6 @@ Returns: 1 or 0.
 
 ## Related
 
-- Uses: [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [insthdr_layouts](../../../Include/Engine/Instance/insthdr_layouts.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [player_movement_scalar_view](../../../Include/Sound/player_movement_scalar_view.md), [types](../../../Include/types.md), [gregion](../gregion.md)
+- Uses: [actor_header](../../../Include/Common/actor_header.md), [obj](../../../Include/Common/obj.md), [objb](../../../Include/Common/objb.md), [probe](../../../Include/Common/probe.md), [vector](../../../Include/Common/vector.md), [insthdr_layouts](../../../Include/Engine/Instance/insthdr_layouts.md), [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [types](../../../Include/types.md), [gregion](../gregion.md)
 - Used By: [cbarrel](../../Ai/cbarrel.md), [Source/Engine/session](../session.md)
 - Related Blobs: none

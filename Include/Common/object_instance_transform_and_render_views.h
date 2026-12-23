@@ -13,8 +13,6 @@
 
 extern float g_actorBlendedViewEffectTuning;
 
-struct BoneBoundsActorView;
-typedef struct BoneBoundsActorView BoneBoundsActorView;
 
 struct ActorModelLoadState;
 typedef struct ActorModelLoadState ActorModelLoadState;
@@ -104,21 +102,6 @@ struct Lookup {
 
 
 
-struct BoneBoundsActorView;
-/**
- * @behavior Views an actor for bone bounds and exposes its team, current and previous pose matrices, flags and bone mask.
- */
-struct BoneBoundsActorView {
-    unsigned char padding_0[1];
-    s8 team;
-    unsigned char padding_2[178];
-    char *poseMatrices;
-    char *previousPoseMatrices;
-    unsigned char padding_BC[68];
-    s32 flags;
-    unsigned char padding_104[120];
-    s32 boneMask;
-};
 
 struct LevelPlacedActorRecord;
 
@@ -173,8 +156,6 @@ struct LevelPlacedActorRecord;
 
 
 
-struct ActorLightingBlockView;
-typedef struct ActorLightingBlockView ActorLightingBlockView;
 
 struct BlendPartBlockView;
 typedef struct BlendPartBlockView BlendPartBlockView;
@@ -183,14 +164,6 @@ typedef struct BlendPartBlockView BlendPartBlockView;
 
 
 
-struct ActorLightingBlockView;
-/**
- * @behavior Views an actor and exposes its two lighting blocks at offset 0x140.
- */
-struct ActorLightingBlockView {
-    char pad[0x140];
-    Block24 blocks[2];
-};
 
 extern const float g_actorGroundRotationUnitW;
 extern const float g_actorGroundRotationBlendRates[2];

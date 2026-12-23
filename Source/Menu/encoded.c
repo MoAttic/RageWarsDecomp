@@ -122,7 +122,7 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
     unsigned int bits;
 
     if (g_encodedTextEntryState.timer <= (6.0f)) {
-        width = ((struct PaddedFloatView *)Menu_GetWidgetStyle((struct MenuItemFlagsView *)menu, 0))->value * (f32)g_hudReferenceViewportWidth * (0.0035211266949772835f);
+        width = Menu_GetWidgetStyle(menu, 0)->characterWidth * (f32)g_hudReferenceViewportWidth * (0.0035211266949772835f);
         x = (f32)item->initial.second.y + (f32)g_encodedTextEntryState.value * width;
         g_multiplayerItemRenderState = -1;
         alpha = style->alpha * (style->fade * (128.0f));

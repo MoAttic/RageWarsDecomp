@@ -962,7 +962,7 @@ void Player_UpdateBodyMovementAndActions(Player *player)
     material = InstHdr_FindActorModelEntry(actor);
     if (material != 0)
     {
-      GameObject_ApplyMaterialCurrents(actor, material, &player->previousPosition, 1);
+      GameObject_ApplyMaterialCurrents(actor, (struct ModelBlend *)material, &player->previousPosition, 1);
       if ((material->flags & 0x4000) && (player->health > 0))
       {
         Player_SetPlayerState(player, player, 32);

@@ -122,7 +122,7 @@ Parameters:
 ### Node_ReplaceNodeRefs
 
 ```c
-void Node_ReplaceNodeRefs(WidgetReferenceNodeView *node, void *from, void *to);
+void Node_ReplaceNodeRefs(MenuWidget *node, void *from, void *to);
 ```
 
 Replaces every reference to one widget with another across a widget tree.

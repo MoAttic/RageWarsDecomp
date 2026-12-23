@@ -46,7 +46,7 @@
  */
 s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntryId, s32 selectionPressed) {
     struct ResourceSmpFlickerCreateFlickerWidget *sound;
-    struct PakPanelSelectionView *row;
+    struct PakMenuController *row;
     char *base;
     u8 *mark;
     s32 index;
@@ -56,7 +56,7 @@ s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntr
 
     index = playerEntryId & 0xFFFF;
     offset = index * 2920;
-    state = ((struct PakPanelSelectionView *)(offset + (char *)g_pakProfileScreenState))->state;
+    state = ((struct PakMenuController *)(offset + (char *)g_pakProfileScreenState))->players[0].state;
     if (state == 13) {
         return 0;
     }
@@ -65,15 +65,15 @@ s32 PAKInterface_MoveNameCursorBackward(s32 element, s32 eventId, s32 playerEntr
     }
     if (state == 12 && selectionPressed == 1) {
         sound = SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, index);
-        row = (struct PakPanelSelectionView *)(index * sizeof(PakProfilePanelState) + (char *)g_pakProfileScreenState);
-        row->phase = 2;
-        count = row->count;
-        row->timer = 0;
+        row = (struct PakMenuController *)(index * sizeof(PakProfilePanelState) + (char *)g_pakProfileScreenState);
+        row->players[0].namePhase = 2;
+        count = row->players[0].nameCursor;
+        row->players[0].nameTimer = 0;
         if (count > 0) {
-            row->count = count - 1;
+            row->players[0].nameCursor = count - 1;
         }
         base = (char *)g_pakProfileScreenState;
-        mark = (u8 *)(base + ((((struct PakPanelSelectionView *)(offset + base))->count * 2) +
+        mark = (u8 *)(base + ((((struct PakMenuController *)(offset + base))->players[0].nameCursor * 2) +
                               index * sizeof(PakProfilePanelState)) + (((char *)&((struct PakMenuController *)0)->players - (char *)0) + ((char *)&((PakProfilePanelState *)0)->name - (char *)0)));
         if (*mark == 0) {
             *mark = 65;
@@ -183,7 +183,7 @@ block_24:
  * @behavior Applies a confirm to the pak menu of the channel in use and leaves focus on a widget the player can still select.
  */
 s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayerEvent, s32 pressState, s32 fifth) {
-    WidgetReferenceNodeView *node;
+    MenuWidget *node;
     s32 player;
 
     player = packedPlayerEvent & 0xFFFF;
@@ -211,10 +211,10 @@ s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayer
     case 13:
         if (g_pakProfileScreenState->players[player].sub == 6 && pressState == 1) {
             MarkMenuEventHandled();
-            node = SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
-            node = node->ref2C;
-            while (Widget_ListHasFlag100(node) != 0) {
-                node = node->ref2C;
+            node = (MenuWidget *)SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
+            node = (MenuWidget *)node->value;
+            while (Widget_ListHasFlag100((struct WidgetNode *)node) != 0) {
+                node = (MenuWidget *)node->value;
             }
             SmpOverlay_ShowSlotNode(g_pakProfileScreenState->root, player, node);
             SoundElement_PlayFlatSound(3700);
@@ -222,10 +222,10 @@ s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayer
         return 0;
     case 22:
         if (pressState == 1) {
-            node = SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
-            node = node->ref2C;
-            while (Widget_ListHasFlag100(node) != 0) {
-                node = node->ref2C;
+            node = (MenuWidget *)SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
+            node = (MenuWidget *)node->value;
+            while (Widget_ListHasFlag100((struct WidgetNode *)node) != 0) {
+                node = (MenuWidget *)node->value;
             }
             SmpOverlay_ShowSlotNode(g_pakProfileScreenState->root, player, node);
             PAKInterface_RelabelSlotRows(player);
@@ -234,10 +234,10 @@ s32 PAKInterface_HandlePakMenuConfirm(s32 element, s32 eventId, s32 packedPlayer
         break;
     case 27:
         if (pressState == 1) {
-            node = SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
-            node = node->ref2C;
-            while (Widget_ListHasFlag100(node) != 0) {
-                node = node->ref2C;
+            node = (MenuWidget *)SmpOverlay_GetSlotValue(g_pakProfileScreenState->root, player);
+            node = (MenuWidget *)node->value;
+            while (Widget_ListHasFlag100((struct WidgetNode *)node) != 0) {
+                node = (MenuWidget *)node->value;
             }
             SmpOverlay_ShowSlotNode(g_pakProfileScreenState->root, player, node);
             PAKInterface_UpdatePlayerControlRows(player);
@@ -2289,7 +2289,7 @@ extern char addrLow_Player_UpdateFourPlayerResults[];
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Typed view of the storage a menu binding points at; the binding's type code selects the member. */
-typedef union BoundStorageView {
+typedef union BoundStorage {
     void *raw;
     f32 *asF32;
     s8 *asS8;
@@ -2298,7 +2298,7 @@ typedef union BoundStorageView {
     u8 *asU8;
     u16 *asU16;
     u32 *asU32;
-} BoundStorageView;
+} BoundStorage;
 
 /* Reads the number a menu item is bound to, converting its stored scalar type to float. */
 f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
@@ -4318,7 +4318,7 @@ s32 PAKInterface_MoveNameCursorForward(s32 unusedA, s32 unusedB, s32 index, s32 
           g_pakProfileScreenState->players[slot].name[g_pakProfileScreenState->players[slot].nameCursor].available = 65;
         }
       }
-      ((struct WidgetFlagsView *)(handle))->alpha = 0xFF;
+      ((MenuWidget *)(handle))->alpha = 0xFF;
       SoundElement_PlayFlatSound(3700);
     }
   }

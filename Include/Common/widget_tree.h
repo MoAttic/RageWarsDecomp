@@ -87,8 +87,6 @@ typedef struct WidgetNode {
 
 
 
-struct WidgetReferenceNodeView;
-typedef struct WidgetReferenceNodeView WidgetReferenceNodeView;
 
 struct WidgetFrontendDrawImageWidget;
 /**
@@ -223,26 +221,6 @@ typedef struct Slider Slider;
 struct WidgetLayout;
 typedef struct WidgetLayout WidgetLayout;
 
-struct WidgetReferenceNodeView;
-/**
- * @behavior Partial view of a widget with left and right links, kind, flags and a set of reference pointers at offset 0x2C.
- */
-struct WidgetReferenceNodeView {
-    char pad0[4];
-    struct WidgetReferenceNodeView *left;
-    struct WidgetReferenceNodeView *right;
-    char padC[2];
-    u16 kind;
-    char pad10[2];
-    u16 flags;
-    char pad14[0x18];
-    void *ref2C;
-    void *ref30;
-    void *ref34;
-    void *ref38;
-    char pad3C[8];
-    void *ref44;
-};
 
 
 struct WidgetPointHitView;

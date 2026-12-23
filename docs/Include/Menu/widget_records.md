@@ -56,30 +56,6 @@ Behavior:
 
 - Gives the numeric widget draw the x, y, z and w values of a child.
 
-### struct WidgetFlagsView
-
-```c
-struct WidgetFlagsView
-```
-
-Partial view of a widget whose alpha byte sits at offset 0x10.
-
-Behavior:
-
-- Lets menu code read the opacity of a widget.
-
-### struct ObjRecAt40V1
-
-```c
-struct ObjRecAt40V1
-```
-
-Partial view of a record whose value word sits at offset 0x40.
-
-Behavior:
-
-- Lets menu code read that value of the record.
-
 ## Functions
 
 None.

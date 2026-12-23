@@ -2,15 +2,6 @@
 #define MENU_OPTION_AND_TEXT_LAYER_VIEWS_H
 #include "types.h"
 /**
- * Partial view of a menu whose flag word sits at offset 0x20.
- * @behavior Lets Menu_StepValue read the menu flags that decide how a value steps.
- */
-struct MenuValueStepView {
-    char pad0[0x20];
-    int flags;
-};
-typedef struct MenuValueStepView MenuValueStepView;
-/**
  * A menu option with its flags at offset 8 and its resource id at 0x14.
  * @behavior Gives option screens the flags and the resource shown for one option.
  */
@@ -71,7 +62,8 @@ struct MenuTemplateParameters {
  */
 struct CMenuFontInfo_t {
     s32 kind;
-    char pad0[0x8];
+    f32 characterWidth; /* 0x4: width of one cursor step */
+    char pad8[0x4];
     f32 scaleX;
     f32 scaleY;
     u8 shadowOffset;
@@ -91,17 +83,6 @@ struct Outer {
     char pad[0x14];
     struct MenuRules *inner;
 };
-/**
- * Partial view of a preview selection with its flag word at offset 8 and character preview state at 0x20.
- * @behavior Lets the selection code test the flag bits of a preview and reach its character preview state.
- */
-struct MenuPreviewSelectionView {
-    char reserved00[8];
-    u32 flags; /* +0x08: 80440838 tests/sets 0x02000000. */
-    char reserved0C[0x14];
-    struct MenuCharacterPreviewState *state;
-};
-typedef struct MenuPreviewSelectionView MenuPreviewSelectionView;
 /**
  * Partial view of a menu that owns a callback list whose head node sits at offset 4.
  * @behavior Lets menu code walk the callbacks registered on a menu from the first node.

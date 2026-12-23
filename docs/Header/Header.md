@@ -377,10 +377,8 @@ Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 - [actorresourceheader struct ActorResourceHeader](../Include/Common/actorresourceheader.md#struct-actorresourceheader): No docblock yet.
 - [actorresourceheader struct ModelBoneRecord](../Include/Common/actorresourceheader.md#struct-modelbonerecord): No docblock yet.
 - [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): No docblock yet.
-- [actorresourceheader struct ResourceLookupPointerView](../Include/Common/actorresourceheader.md#struct-resourcelookuppointerview): No docblock yet.
 - [actorresourceheader struct BodyGobjinstApplyBoneTwistImpulse](../Include/Common/actorresourceheader.md#struct-bodygobjinstapplybonetwistimpulse): No docblock yet.
 - [actorresourceheader struct ObjectList](../Include/Common/actorresourceheader.md#struct-objectlist): No docblock yet.
-- [actorresourceheader struct ActorEffectFlagsView](../Include/Common/actorresourceheader.md#struct-actoreffectflagsview): No docblock yet.
 - [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): No docblock yet.
 - [actorresourceheader struct BoneTwistSourceView](../Include/Common/actorresourceheader.md#struct-bonetwistsourceview): No docblock yet.
 - [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): No docblock yet.
@@ -966,7 +964,6 @@ Page: [label](../Include/Common/label.md)
 - [label struct PreviewAngleView](../Include/Common/label.md#struct-previewangleview): No docblock yet.
 - [label struct ProfileStatisticsScreen](../Include/Common/label.md#struct-profilestatisticsscreen): No docblock yet.
 - [label struct MenuFrontendRefreshUnlockedFocusLabel](../Include/Common/label.md#struct-menufrontendrefreshunlockedfocuslabel): No docblock yet.
-- [label struct OverlayWidgetListView](../Include/Common/label.md#struct-overlaywidgetlistview): No docblock yet.
 
 ## Include/Common/legacy_collision_actor.h
 
@@ -1169,14 +1166,9 @@ Page: [menu_overlay](../Include/Common/menu_overlay.md)
 - [menu_overlay struct RecordSmpButtonEnsureButtonWrapper](../Include/Common/menu_overlay.md#struct-recordsmpbuttonensurebuttonwrapper): No docblock yet.
 - [menu_overlay struct NodeMenuCreateOverlayNode](../Include/Common/menu_overlay.md#struct-nodemenucreateoverlaynode): No docblock yet.
 - [menu_overlay struct MenuOverlayOwnerView](../Include/Common/menu_overlay.md#struct-menuoverlayownerview): No docblock yet.
-- [menu_overlay struct MenuCountedSlotValueArrayView](../Include/Common/menu_overlay.md#struct-menucountedslotvaluearrayview): No docblock yet.
-- [menu_overlay struct MenuSlotValueArrayView](../Include/Common/menu_overlay.md#struct-menuslotvaluearrayview): No docblock yet.
 - [menu_overlay struct Child](../Include/Common/menu_overlay.md#struct-child): No docblock yet.
-- [menu_overlay struct MenuObjectSlotArrayView](../Include/Common/menu_overlay.md#struct-menuobjectslotarrayview): No docblock yet.
-- [menu_overlay struct MenuListTargetView](../Include/Common/menu_overlay.md#struct-menulisttargetview): No docblock yet.
 - [menu_overlay struct NodeMenuShowSlotById](../Include/Common/menu_overlay.md#struct-nodemenushowslotbyid): No docblock yet.
 - [menu_overlay struct sm_dlmultiuser_t](../Include/Common/menu_overlay.md#struct-sm_dlmultiuser_t): No docblock yet.
-- [menu_overlay struct MenuMultiUserOwnerView](../Include/Common/menu_overlay.md#struct-menumultiuserownerview): No docblock yet.
 - [menu_overlay struct RecordSmpButtonWrapButtonWidget](../Include/Common/menu_overlay.md#struct-recordsmpbuttonwrapbuttonwidget): No docblock yet.
 - [menu_overlay struct Mixer](../Include/Common/menu_overlay.md#struct-mixer): No docblock yet.
 
@@ -1300,7 +1292,6 @@ Page: [name](../Include/Common/name.md)
 - [name struct RecordPAKInterfaceReassignLocalProfiles](../Include/Common/name.md#struct-recordpakinterfacereassignlocalprofiles): No docblock yet.
 - [name struct Shared_Item](../Include/Common/name.md#struct-shared_item): No docblock yet.
 - [name struct MatchSetupGlobals](../Include/Common/name.md#struct-matchsetupglobals): No docblock yet.
-- [name struct PakPanelSelectionView](../Include/Common/name.md#struct-pakpanelselectionview): No docblock yet.
 - [name struct ItemFrontendRelabelSlotRows](../Include/Common/name.md#struct-itemfrontendrelabelslotrows): No docblock yet.
 - [name struct Blk](../Include/Common/name.md#struct-blk): No docblock yet.
 
@@ -1391,10 +1382,8 @@ Page: [object_instance_transform_and_render_views](../Include/Common/object_inst
 - [object_instance_transform_and_render_views struct ActorPoseBufferState](../Include/Common/object_instance_transform_and_render_views.md#struct-actorposebufferstate): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorModelLoadState](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelloadstate): No docblock yet.
 - [object_instance_transform_and_render_views struct Lookup](../Include/Common/object_instance_transform_and_render_views.md#struct-lookup): No docblock yet.
-- [object_instance_transform_and_render_views struct BoneBoundsActorView](../Include/Common/object_instance_transform_and_render_views.md#struct-boneboundsactorview): No docblock yet.
 - [object_instance_transform_and_render_views struct BlendPartBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-blendpartblockview): No docblock yet.
 - [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorLightingBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-actorlightingblockview): No docblock yet.
 - [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): No docblock yet.
 - [object_instance_transform_and_render_views struct Actor36](../Include/Common/object_instance_transform_and_render_views.md#struct-actor36): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorRenderSettings](../Include/Common/object_instance_transform_and_render_views.md#struct-actorrendersettings): No docblock yet.
@@ -2143,7 +2132,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct SliderStepRecord](../Include/Common/vector4f.md#struct-slidersteprecord): No docblock yet.
 - [vector4f struct Info](../Include/Common/vector4f.md#struct-info): No docblock yet.
 - [vector4f struct Shared_Actor](../Include/Common/vector4f.md#struct-shared_actor): No docblock yet.
-- [vector4f struct PaddedFloatView](../Include/Common/vector4f.md#struct-paddedfloatview): No docblock yet.
 - [vector4f struct WeaponActionRecord](../Include/Common/vector4f.md#struct-weaponactionrecord): No docblock yet.
 - [vector4f struct SliderTransitionView](../Include/Common/vector4f.md#struct-slidertransitionview): No docblock yet.
 - [vector4f struct Owner](../Include/Common/vector4f.md#struct-owner): No docblock yet.
@@ -2205,7 +2193,6 @@ Page: [widget_tree](../Include/Common/widget_tree.md)
 - [widget_tree struct t_dldc](../Include/Common/widget_tree.md#struct-t_dldc): No docblock yet.
 - [widget_tree struct WidgetFrontendUpdateSliderGeometry](../Include/Common/widget_tree.md#struct-widgetfrontendupdateslidergeometry): No docblock yet.
 - [widget_tree struct Slider](../Include/Common/widget_tree.md#struct-slider): No docblock yet.
-- [widget_tree struct WidgetReferenceNodeView](../Include/Common/widget_tree.md#struct-widgetreferencenodeview): No docblock yet.
 - [widget_tree struct BatchRec](../Include/Common/widget_tree.md#struct-batchrec): No docblock yet.
 
 ## Include/Common/world.h
@@ -2624,10 +2611,8 @@ Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)
 
 - [gobjinst struct BoneTwistAxis](../Source/Engine/Instance/gobjinst.md#struct-bonetwistaxis): Twist axis of a bone.
 - [gobjinst struct MenuPanelRoot](../Source/Engine/Instance/gobjinst.md#struct-menupanelroot): Root record of a menu panel.
-- [gobjinst struct AttachmentEventTableView](../Source/Engine/Instance/gobjinst.md#struct-attachmenteventtableview): Table of attachment events.
 - [gobjinst struct ActorAnimationEventTable](../Source/Engine/Instance/gobjinst.md#struct-actoranimationeventtable): Animation event table of an actor.
 - [gobjinst struct Table](../Source/Engine/Instance/gobjinst.md#struct-table): Table of packed vertex deltas.
-- [gobjinst struct HorizontalMovementSurfaceView](../Source/Engine/Instance/gobjinst.md#struct-horizontalmovementsurfaceview): Surface record that pushes an actor sideways.
 - [gobjinst struct ActorInstanceHeader](../Source/Engine/Instance/gobjinst.md#struct-actorinstanceheader): Header of an actor instance.
 - [gobjinst struct LitModelResourceHeader](../Source/Engine/Instance/gobjinst.md#struct-litmodelresourceheader): Head of a lit-model resource.
 - [gobjinst LitModel_Object](../Source/Engine/Instance/gobjinst.md#litmodel_object): Returns the model object of a layout 1 lit model resource.
@@ -2648,8 +2633,6 @@ Page: [gobjinst_layouts](../Include/Engine/Instance/gobjinst_layouts.md)
 
 Page: [insthdr](../Source/Engine/Instance/insthdr.md)
 
-- [insthdr struct InstanceItemValueView](../Source/Engine/Instance/insthdr.md#struct-instanceitemvalueview): View of an instance record that holds an item value.
-- [insthdr struct ActorSurfaceHeightView](../Source/Engine/Instance/insthdr.md#struct-actorsurfaceheightview): View of an actor's surface height state.
 - [insthdr struct ActorSurfaceSampleVector](../Source/Engine/Instance/insthdr.md#struct-actorsurfacesamplevector): Three word sample used to project a position onto the ground.
 
 ## Include/Engine/Instance/insthdr_layouts.h
@@ -3325,7 +3308,6 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 
 - [menu_item_views struct WidgetDescriptor](../Include/Menu/menu_item_views.md#struct-widgetdescriptor): Descriptor of a widget's type, flags, position, colour and value.
 - [menu_item_views struct MenuItemVisibilityFlagView](../Include/Menu/menu_item_views.md#struct-menuitemvisibilityflagview): Partial view of a menu item whose visibility flag sits at offset 0x478.
-- [menu_item_views struct MenuItemFlagsView](../Include/Menu/menu_item_views.md#struct-menuitemflagsview): Partial view of a menu item whose flag word sits at offset 8.
 - [menu_item_views struct CMenuItem_t](../Include/Menu/menu_item_views.md#struct-cmenuitem_t): One menu item with its id, type, flags, position, colour, value, widget descriptor, index, extra data and owning menu.
 - [menu_item_views struct MenuItemInputStateView](../Include/Menu/menu_item_views.md#struct-menuiteminputstateview): Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
 - [menu_item_views struct HandlersItemsInvokeHandlerAndClearItemState](../Include/Menu/menu_item_views.md#struct-handlersitemsinvokehandlerandclearitemstate): Partial view of a handler table whose callback sits at offset 0xC.
@@ -3333,13 +3315,11 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 - [menu_item_views struct Handlers](../Include/Menu/menu_item_views.md#struct-handlers): Partial view of a handler table whose two argument callback sits at offset 0xC.
 - [menu_item_views struct MenuResourceItemView](../Include/Menu/menu_item_views.md#struct-menuresourceitemview): Partial view of a menu item that carries a resource id, a handler table and an input state.
 - [menu_item_views struct ListPakClearMenuItemList](../Include/Menu/menu_item_views.md#struct-listpakclearmenuitemlist): Head of the list of menu items the pak clear screen shows.
-- [menu_item_views struct MenuItemTargetView](../Include/Menu/menu_item_views.md#struct-menuitemtargetview): Partial view of a menu item with a kind halfword at offset 4 and a target pointer at 0x14.
 
 ## Include/Menu/option_and_text_layer_views.h
 
 Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.md)
 
-- [option_and_text_layer_views struct MenuValueStepView](../Include/Menu/option_and_text_layer_views.md#struct-menuvaluestepview): Partial view of a menu whose flag word sits at offset 0x20.
 - [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu option with its flags at offset 8 and its resource id at 0x14.
 - [option_and_text_layer_views struct MenuOptionFade](../Include/Menu/option_and_text_layer_views.md#struct-menuoptionfade): The fade state of a menu option with its fade level, alpha and highlight flag.
 - [option_and_text_layer_views struct TextLayerMetrics](../Include/Menu/option_and_text_layer_views.md#struct-textlayermetrics): The measured size of one text layer entry.
@@ -3347,7 +3327,6 @@ Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.
 - [option_and_text_layer_views struct MenuTemplateParameters](../Include/Menu/option_and_text_layer_views.md#struct-menutemplateparameters): The parameter block of a menu template, with four values after offset 0x18.
 - [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, scale, shadow offset and six colour entries.
 - [option_and_text_layer_views struct Outer](../Include/Menu/option_and_text_layer_views.md#struct-outer): Partial view of an outer menu record whose rules pointer sits at offset 0x14.
-- [option_and_text_layer_views struct MenuPreviewSelectionView](../Include/Menu/option_and_text_layer_views.md#struct-menupreviewselectionview): Partial view of a preview selection with its flag word at offset 8 and character preview state at 0x20.
 - [option_and_text_layer_views struct MenuCallbackListOwner](../Include/Menu/option_and_text_layer_views.md#struct-menucallbacklistowner): Partial view of a menu that owns a callback list whose head node sits at offset 4.
 - [option_and_text_layer_views struct ObjectPakDrawMenuCharacter](../Include/Menu/option_and_text_layer_views.md#struct-objectpakdrawmenucharacter): Partial view of a pak menu object whose character byte sits at offset 0x17.
 - [option_and_text_layer_views struct MenuCreationParameters](../Include/Menu/option_and_text_layer_views.md#struct-menucreationparameters): The parameter block of menu creation, with a dialog list at offset 0x18 and three values after it.
@@ -3505,7 +3484,6 @@ Page: [smp_records](../Include/Menu/smp_records.md)
 
 - [smp_records struct Key](../Include/Menu/smp_records.md#struct-key): A 20 byte key label text.
 - [smp_records struct SmpButtonOwnerView](../Include/Menu/smp_records.md#struct-smpbuttonownerview): Partial view of a button owner whose selected key pointer sits at offset 0x38.
-- [smp_records struct SmpOverlaySlotsView](../Include/Menu/smp_records.md#struct-smpoverlayslotsview): Partial view of an overlay whose widget node slots start at offset 0x4C.
 - [smp_records struct Access_s32_5C](../Include/Menu/smp_records.md#struct-access_s32_5c): Partial view of a record whose word at offset 0x5C is read.
 - [smp_records struct StateBlock](../Include/Menu/smp_records.md#struct-stateblock): Partial view of a state block whose flicker pending flag sits at offset 0x84.
 - [smp_records struct ResourceSmpFlickerCreateFlickerWidget](../Include/Menu/smp_records.md#struct-resourcesmpflickercreateflickerwidget): Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
@@ -3563,8 +3541,6 @@ Page: [widget_records](../Include/Menu/widget_records.md)
 - [widget_records struct Header44](../Include/Menu/widget_records.md#struct-header44): The 0x2C byte header block that opens a widget.
 - [widget_records struct InstanceHdr](../Include/Menu/widget_records.md#struct-instancehdr): The five word instance header of a widget, readable as plain words or as two header words and a position.
 - [widget_records struct QuadN64EngDrawNumericWidgetChildren](../Include/Menu/widget_records.md#struct-quadn64engdrawnumericwidgetchildren): Four words that the numeric widget draw reads from its children.
-- [widget_records struct WidgetFlagsView](../Include/Menu/widget_records.md#struct-widgetflagsview): Partial view of a widget whose alpha byte sits at offset 0x10.
-- [widget_records struct ObjRecAt40V1](../Include/Menu/widget_records.md#struct-objrecat40v1): Partial view of a record whose value word sits at offset 0x40.
 
 ## Include/Multi/initial.h
 
@@ -3833,12 +3809,6 @@ Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 - [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.
 - [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): Pager operation request.
 - [sky_postscreenmessage struct AnimationInfo](../Include/Sched/sky_postscreenmessage.md#struct-animationinfo): Frame count and frames of an animation.
-
-## Include/Sound/player_movement_scalar_view.h
-
-Page: [player_movement_scalar_view](../Include/Sound/player_movement_scalar_view.md)
-
-- [player_movement_scalar_view struct PlayerMovementScalarView](../Include/Sound/player_movement_scalar_view.md#struct-playermovementscalarview): Player movement scalar.
 
 ## Include/System/contact_effect.h
 

@@ -65,7 +65,7 @@ static inline s32 currentEnabled(NavActor *actor) {
  * @param movement Movement vector that receives the push.
  * @param applyDirectionalCurrent Nonzero to add the directional current.
  */
-void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurfaceView *material, CVector3 *movement, s32 applyDirectionalCurrent) {
+void GameObject_ApplyMaterialCurrents(NavActor *actor, struct ModelBlend *material, CVector3 *movement, s32 applyDirectionalCurrent) {
     NavActor *rider;
     f32 speed;
     CVector3 v10,v20;
@@ -99,21 +99,21 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurface
         actorCurrentEnabled = 0;
         riderMotionFlags = 0;
     }
-    if ((riderMotionFlags != 0) || ((actorCurrentEnabled == 0) && !(material->flags & 0x8000))) {
+    if ((riderMotionFlags != 0) || ((actorCurrentEnabled == 0) && !(material->materialFlags & 0x8000))) {
         actor->actor.motionAngles.x = 0.0f;
         actor->actor.motionAngles.y = 0.0f;
         actor->actor.motionAngles.z = 0.0f;
         return;
     }
-    if ((material->flags & 0x100) && (applyDirectionalCurrent != 0)) {
-        v10.x = (f32) material->x * 0.007874016f;
-        v10.y = (f32) material->y * 0.007874016f;
-        v10.z = (f32) material->z * 0.007874016f;
-        strength = (f32) material->strength;
+    if ((material->materialFlags & 0x100) && (applyDirectionalCurrent != 0)) {
+        v10.x = (f32) material->currentX * 0.007874016f;
+        v10.y = (f32) material->currentY * 0.007874016f;
+        v10.z = (f32) material->currentZ * 0.007874016f;
+        strength = (f32) material->currentStrength;
         speed=strength * 3.0f;
         currentYawStep = (strength + 1.0f) * 0.00872664712369442f;
         Graphu64_ScaleVector(&v10,&v10,speed);
-        flags = material->flags;
+        flags = material->materialFlags;
         if (flags & 0x600) {
             if (flags & 0x400) {
                 currentYawStep = -currentYawStep;
@@ -122,7 +122,7 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurface
                 actor->actor.yaw = (f32) (actor->actor.yaw + currentYawStep);
             }
         }
-        if ((material->flags & 0x2000) && (actor->actor.kind == 1)) {
+        if ((material->materialFlags & 0x2000) && (actor->actor.kind == 1)) {
             rider=actor;
             v20=v10;
             v20.y = 0.0f;
@@ -142,10 +142,10 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurface
                 }
                 targetAngle=currentTargetYaw; oldAngle=blendedYaw;
                 if (oldAngle < targetAngle) {
-                    blendedYaw=oldAngle+((f32)material->strength*g_materialCurrentStrengthScales[1]*g_frameElapsedTime*0.017453294f);
+                    blendedYaw=oldAngle+((f32)material->currentStrength*g_materialCurrentStrengthScales[1]*g_frameElapsedTime*0.017453294f);
                     if (targetAngle<blendedYaw) blendedYaw=targetAngle;
                 } else {
-                    blendedYaw=oldAngle-((f32)material->strength*g_materialCurrentStrengthScales[1]*g_frameElapsedTime*0.017453294f);
+                    blendedYaw=oldAngle-((f32)material->currentStrength*g_materialCurrentStrengthScales[1]*g_frameElapsedTime*0.017453294f);
                     if (blendedYaw<targetAngle) blendedYaw=targetAngle;
                 }
                 Graphu64_WrapPeriodicValue(&blendedYaw);
@@ -157,13 +157,13 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurface
         v10.y = 0.0f;
         v10.z = 0.0f;
     }
-    currentBlend = (f32) material->strength * g_materialCurrentStrengthScales[0] * g_frameElapsedTime;
+    currentBlend = (f32) material->currentStrength * g_materialCurrentStrengthScales[0] * g_frameElapsedTime;
     currentBlend = ((currentBlend < 0.0f ? 0.0f : currentBlend) > 1.0f ? 1.0f : (currentBlend < 0.0f ? 0.0f : currentBlend));
     actorCurrent=&actor->actor.motionAngles;
     Graphu64_InterpolateVector(actorCurrent, currentBlend, actorCurrent, &v10);
     movement->x = (f32) (movement->x + actor->actor.motionAngles.x);
     movement->z = (f32) (movement->z + actor->actor.motionAngles.z);
-    if (material->flags & 0x100) {
+    if (material->materialFlags & 0x100) {
         if (v10.y != 0.0f) {
             actor->actor.position1.y = 0.0f;
         } else {
@@ -2359,14 +2359,14 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     f32 dist;
     f32 bestDist;
 
-    bones = ((struct BoneBoundsActorView *) obj)->poseMatrices;
+    bones = ((LevelActor *) obj)->animationMatrices;
     if (bones == 0) {
-        bones = ((struct BoneBoundsActorView *) obj)->previousPoseMatrices;
+        bones = (char *)((LevelActor *) obj)->alternateAnimationMatrices;
         if (bones == 0) {
             return 0;
         }
     }
-    resource = Gobjinst_RequestAnimatedModelVariant(obj, ((struct BoneBoundsActorView *) obj)->team);
+    resource = Gobjinst_RequestAnimatedModelVariant(obj, ((LevelActor *) obj)->team);
     if (resource == 0) {
         return 0;
     }
@@ -2376,7 +2376,7 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     best = 0;
     for (i = 0; i < count; i++) {
         box = (Box70 *)&table->records[i * table->entrySize];
-        if (box->mask & ((struct BoneBoundsActorView *) obj)->boneMask) {
+        if (box->mask & ((LevelActor *) obj)->mask) {
             center = box->corners[0];
             for (j = 1; j < 8; j++) {
                 Graphu64_AddVec3(&center, &center, &box->corners[j]);
@@ -2394,7 +2394,7 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     }
     if (best != 0) {
         *out = *best;
-        if ((((struct BoneBoundsActorView *) obj)->flags & 0x300000) && g_gameSettings.local == 0) {
+        if ((((LevelActor *) obj)->flags & 0x300000) && g_gameSettings.local == 0) {
             ((struct Shield *) ((char *) out))->factor = 1.0f;
         }
     }
@@ -2767,10 +2767,10 @@ void Gobjinst_DrawMaskedModel(void *actor, void *unusedShadowContext, void *rend
  * @param renderSettings Draw settings.
  * @param lighting Lighting block to copy.
  */
-void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext, void *renderSettings, Block24 *lighting) {
+void Gobjinst_DrawMaskedModelWithLighting(void *actor, void *unusedShadowContext, void *renderSettings, Shared_ParticleLighting *lighting) {
     s8 index;
 
-    ((ActorLightingBlockView *)actor)->blocks[g_lightingBufferIndex] = *lighting;
+    ((LevelActor *)actor)->lighting[g_lightingBufferIndex] = *lighting;
     index = ((struct LevelActor *)(actor))->team;
     if (index != -1) {
         ((struct LevelActor *)(actor))->mask = 1 << index;
@@ -2972,8 +2972,8 @@ void Gobjinst_UpdateActorController(LevelActor *base) {
  * @param enabled Nonzero to set the bit.
  */
 void Gobjinst_SetAttachmentEffectBitTwo(void *object, int enabled) {
-    ActorEffectFlagsView *object_record = object;
-    unsigned int *flags = &object_record->effectFlags;
+    LevelActor *object_record = object;
+    s32 *flags = &object_record->renderFlags;
     if (enabled) {
         *flags |= 2;
     } else {
@@ -3317,7 +3317,7 @@ struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSyste
  * @param actor Actor that owns the model.
  * @param lookup Lookup of the model resource.
  */
-void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPointerView *lookup) {
+void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, Lookup *lookup) {
     CVector3 position;
     Shared_Particle *effect;
     f32 scale;
@@ -3354,7 +3354,7 @@ void Gobjinst_SpawnAnimatedModelViewEffect(LevelActor *actor, ResourceLookupPoin
 void Gobjinst_DispatchAttachmentEffects(void *actor, void *modelPack, s32 attachmentMaskIndex, s32 boneMatrices)
 {
     LevelActor *object = actor;
-    AttachmentEventTableView *attachmentTable;
+    ActorAnimationEventTable *attachmentTable;
     s32 attachmentCount;
     s32 mask = 1 << attachmentMaskIndex;
     char *attachmentEntries;
@@ -3364,7 +3364,7 @@ void Gobjinst_DispatchAttachmentEffects(void *actor, void *modelPack, s32 attach
         attachmentCount = attachmentTable->entryCount;
         if (attachmentCount != 0)
         {
-            attachmentEntries = &attachmentTable->entries;
+            attachmentEntries = (char *)attachmentTable->records;
             Ghot_DispatchAttachmentEffects(attachmentEntries, attachmentCount, boneMatrices, actor, SetN64_GetPackSection(modelPack, 5));
         }
     }

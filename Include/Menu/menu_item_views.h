@@ -34,15 +34,6 @@ struct MenuItemVisibilityFlagView {
 
 struct MenuItemVisibilityFlagView;
 
-struct MenuItemFlagsView;
-/**
- * Partial view of a menu item whose flag word sits at offset 8.
- * @behavior Lets menu code read and update the flag bits of an item.
- */
-struct MenuItemFlagsView {
-    char pad[8];
-    u32 flags;
-};
 
 struct WidgetDescriptor;
 struct CMenuItem_t;
@@ -143,8 +134,6 @@ struct MenuResourceItemView {
 };
 
 
-struct MenuItemFlagsView;
-typedef struct MenuItemFlagsView MenuItemFlagsView;
 
 
 struct MenuResourceItemView;
@@ -157,17 +146,6 @@ struct ListPakClearMenuItemList {
     struct MenuResourceItemView *head;
 };
 
-struct MenuItemTargetView;
-/**
- * Partial view of a menu item with a kind halfword at offset 4 and a target pointer at 0x14.
- * @behavior Lets menu code find the value an item edits through its target pointer.
- */
-struct MenuItemTargetView {
-    s32 pad0;
-    s16 kind;
-    char pad6[0x14 - 6];
-    void **target;
-};
 
 
 

@@ -20,14 +20,12 @@ struct Triple;
 struct ModelPreviewPositionView;
 struct Triple;
 
-struct WidgetFlagsView;
 struct Pulse;
-struct WidgetFlagsView;
 /**
  * @behavior Pulsing highlight state that refers to a light or menu widget and keeps the current animation phase.
  */
 struct Pulse {
-    union { struct WidgetFlagsView *light; struct MenuWidget *widget; };
+    struct MenuWidget *widget;
     s32 phase;
 };
 
