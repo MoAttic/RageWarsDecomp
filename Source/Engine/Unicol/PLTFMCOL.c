@@ -14,6 +14,17 @@
  * rest matrix from 0x2A4 and its heading 0x6C composed with its orientation, moved to its position
  * and, for shapes flagged 1, its bottom corners are dropped to the ground height of the given floor. */
 
+/**
+ * Builds the eight world corners of a platform's collision shape.
+ *
+ * @behavior Transforms the platform shape's local corners by the platform's position and rotation into the
+ *    corner array. For a shape with flag 1 it sets the four bottom corners to the lower height of the floor
+ *    actor.
+ * @param obj Platform.
+ * @param corners Receives the eight corners.
+ * @param floor Actor that stands on the platform.
+ * @param attachment Attachment value of the platform.
+ */
 void CPlatformCollision_BuildWorldBounds(char *obj, CVector3 *corners, char *floor, s32 attachment) {
     f32 matrix[16];
     f32 rest[16];
@@ -114,6 +125,17 @@ void CPlatformCollision_BuildWorldBounds(char *obj, CVector3 *corners, char *flo
 
 struct CCollisionInfo2_t;
 
+/**
+ * Pushes an actor out of a box shaped platform.
+ *
+ * @behavior Tests the actor's movement against the box faces that it moves into. When the segment hits a face
+ *    it sets the push flag 8 and adds the actor's movement to the rider's motion.
+ * @param actor Moving actor.
+ * @param owner Platform entry owner.
+ * @param bounds Box corners.
+ * @param query Contact query.
+ * @param input Rider probe.
+ */
 void CPlatformCollision_PushActorFromBox(ActorCPlatformCollisionPushActorFromBox *actor, PlatformCollisionEntryOwner *owner, RayCornerBounds *bounds, SurfaceHit *query, CollisionProbe *input) {
     u8 collision[264];
     CVector3 next;
@@ -186,6 +208,18 @@ void CPlatformCollision_PushActorFromBox(ActorCPlatformCollisionPushActorFromBox
     }
 }
 
+/**
+ * Pushes an actor out of a cylinder shaped platform.
+ *
+ * @behavior Computes the cylinder radius with the rider's radius and tests the actor's movement against the
+ *    cylinder and the end disks. When it hits it sets the push flag 8 and adds the actor's movement to the
+ *    rider's motion.
+ * @param actor Moving actor.
+ * @param owner Platform entry owner.
+ * @param bounds Cylinder corners.
+ * @param query Contact query.
+ * @param input Rider probe.
+ */
 void CPlatformCollision_PushActorFromCylinder(ActorCPlatformCollisionPushActorFromBox *actor, PlatformCollisionEntryOwner *owner, RayCornerBounds *bounds, SurfaceHit *query, CollisionProbe *input) {
     u8 collision[264];
     CVector3 next;
@@ -257,6 +291,14 @@ void CPlatformCollision_PushActorFromCylinder(ActorCPlatformCollisionPushActorFr
     }
 }
 
+/**
+ * Traces the movement of an actor against a platform's collision shape.
+ *
+ * @behavior Skips the supporting query and disabled shapes. It builds the platform's world bounds and, by the
+ *    shape kind, tests the actor's segment against the box faces, the cylinder or a single face.
+ * @param actor Moving actor.
+ * @param owner Platform entry owner.
+ */
 void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, PlatformCollisionEntryOwner *owner) {
     PlatformCollisionQuery query;
     RayCornerBounds bounds;
@@ -333,6 +375,14 @@ void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, Pla
     }
 }
 
+/**
+ * Processes the motion of an actor that rides a platform.
+ *
+ * @behavior When the platform's flags 0x40000 are set it moves the actor's previous and current positions by
+ *    the platform's movement and traces the platform's box or cylinder. It restores the saved positions.
+ * @param actor Rider motion.
+ * @param input Platform controller.
+ */
 void CPlatformCollision_ProcessRiderMotion(ActorCPlatformCollisionProcessRiderMotion *actor, struct SourceBarrelUpdateActorController *input) {
     Triple saved_previous;
     Triple saved_position;
@@ -370,6 +420,17 @@ void CPlatformCollision_ProcessRiderMotion(ActorCPlatformCollisionProcessRiderMo
 
 struct CCollisionInfo2_t;
 
+/**
+ * Lifts an actor to the surface of a platform.
+ *
+ * @behavior Under a saved collision context it reads the surface height at the actor's position. It compares
+ *    the platform's reach, radius and height against the surface and, when the actor stands on it, raises the
+ *    actor to the surface, sets the carry flags and updates the rider's flags.
+ * @param actor Platform saved query.
+ * @param owner Platform owner.
+ * @param input Lift input.
+ * @param query Surface query.
+ */
 void CPlatformCollision_LiftActorToSurface(PlatformSavedCollisionQueryView *actor, void *owner, InputCPlatformCollisionLiftActorToSurface *input, SurfaceHit *query) {
     u8 collision[264];
     CVector3 next;
@@ -412,7 +473,13 @@ void CPlatformCollision_LiftActorToSurface(PlatformSavedCollisionQueryView *acto
 
 /* CPLATFORMCOLLISION_APPLYMOVEMENT.CPP */
 
-/** Set flag 8 in the first object and flag 0x10 in the second. */
+/**
+ * Set flag 8 in the first object and flag 0x10 in the second.
+ *
+ * @behavior Sets flag 8 on the platform and flag 0x10 on the rider.
+ * @param first Platform.
+ * @param second Rider.
+ */
 void CPlatformCollision_MarkBlocked(void *first, void *second) {
     PlatformSavedCollisionQueryView *actor = first;
     InputCPlatformCollisionLiftActorToSurface *input = second;
@@ -420,6 +487,13 @@ void CPlatformCollision_MarkBlocked(void *first, void *second) {
     input->flags38 |= 0x10;
 }
 
+/**
+ * Applies a platform's movement to a rider.
+ *
+ * @behavior Sets flag 8 on the platform and adds its movement to the rider's second position.
+ * @param platformMotion Platform motion.
+ * @param levelActor Rider.
+ */
 void CPlatformCollision_ApplyMovement(void *platformMotion, void *levelActor) {
     ActorCPlatformCollisionPushActorFromBox *actor = platformMotion;
     LevelActor *target = levelActor;

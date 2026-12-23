@@ -20,6 +20,16 @@ static inline s8 Anim_GetSurfaceKind(LevelActor *entity) {
     return 7;
 }
 
+/**
+ * Tests whether a moving actor touches an entity.
+ *
+ * @behavior Compares the sweep's bounds with the entity's and, when they overlap, tests the actor's motion
+ *    against the entity's shape. On a contact it stores the contact polygon and the hit point in the motion's
+ *    collision state.
+ * @param motion Moving actor.
+ * @param sweep Sweep bounds.
+ * @param entity Entity to test.
+ */
 void Instcol_TestEntityContact(ActorMotion *motion, struct Query *sweep, LevelActor *entity) {
     LevelActor *owner;
     CCollisionInfo2_t *surface;
@@ -151,6 +161,13 @@ typedef struct Query Query;
  * then Instcol_TestEntityContact is run for every entity other than the object itself, except type 1 entities without
  * a body when the shape is flagged 1 and type 3 entities when the shape is not flagged 0x20. */
 
+/**
+ * Traces an actor's motion against the interactive actors.
+ *
+ * @behavior Returns when the surface has no instance behavior or is excluded. It builds the sweep query and
+ *    tests the entities of the world's interactive list whose type matches the surface flags.
+ * @param obj Moving actor.
+ */
 void CInstanceCollision_TraceInteractiveActors(char *obj) {
     Query query;
     Query *q;
@@ -223,6 +240,14 @@ void CInstanceCollision_TraceInteractiveActors(char *obj) {
     }
 }
 
+/**
+ * Builds the sweep query of a moving actor.
+ *
+ * @behavior Stores the radius and the bottom and top heights for the actor, at its start and its end, and the
+ *    horizontal bounds of its sweep widened by the radius. The flag is bit 0x400 of the surface flags.
+ * @param motion Moving actor.
+ * @param queryStorage Receives the query.
+ */
 void CInstanceCollision_BuildSweepQuery(ActorMotion *motion, f32 *queryStorage)
 {
     f32 *height;
@@ -291,6 +316,20 @@ const unsigned int k_instcolStaleConstants[2] = {
 
 /* INSTCOL_PROCESSENTITYCONTACTS.CPP */
 
+/**
+ * Tests a ray against the six faces of a box.
+ *
+ * @behavior For each face it builds its corners and normal and tests the ray against the face, recording the
+ *    nearest hit. A hit delivers the contact effect and pushes a player hit by a projectile.
+ * @param ray Ray with the projectile.
+ * @param bounds Box bounds.
+ * @param actor Actor that owns the box.
+ * @param origin Origin of the box.
+ * @param vertices Eight box vertices.
+ * @param transform Transform of the box, may be null.
+ * @param index Face index to record.
+ * @return Nonzero when a face was hit.
+ */
 s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContactActor *actor, CVector3 *origin,
     CVector3 *vertices, BoxContactTransform *transform, s32 index) {
     CVector3 *corners[4], *current;
@@ -386,6 +425,16 @@ s32 CInstanceCollision_TestBoxFaces(BoxContactRay *ray, void *bounds, BoxContact
  * part mask whose bone sphere overlaps the ray bounds and is hit by the ray, enlarging the parts flagged
  * as soft for driven vehicles; other actors test the box of their shape bank resource, or their own box. */
 
+/**
+ * Traces a ray against an actor's bounding box.
+ *
+ * @behavior Builds the eight corners of the actor's box, rotated by its transform when it has one, and tests
+ *    the six faces.
+ * @param ray Ray with the projectile.
+ * @param actor Actor that owns the box.
+ * @param origin Origin of the box.
+ * @param bounds Bounding box.
+ */
 void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *actor, CVector3 *origin, Box *bounds) {
     CVector3 vertices[8];
     CVector3 corners[8];
@@ -541,6 +590,14 @@ typedef struct HitState {
 } HitState;
 #include "Engine/Unicol/instcol_layouts.h"
 
+/**
+ * Processes the entities that an instance touches this frame.
+ *
+ * @behavior Returns unless the instance state is active. It walks the candidate entries and tests each. A
+ *    player candidate outside local mode uses the sweep query, and others trace the bounds against the
+ *    instance's box.
+ * @param self Instance.
+ */
 void InstCol_ProcessEntityContacts(HitSelf *self) {
     HitState *state = self->state;
     u8 scratch[48];
@@ -626,7 +683,13 @@ float k_InstcolProcessentitycontactsConstants[3] = {
 
 /* CCOLLISION_EXPANDBOXCOORDINATES.CPP */
 
-/** Expand six source floats into the fixed 24-float vertex pattern. */
+/**
+ * Expand six source floats into the fixed 24-float vertex pattern.
+ *
+ * @behavior Copies the minimum and maximum x, y and z into 24 floats in the corner order of the box.
+ * @param s Six extents.
+ * @param d Receives 24 floats.
+ */
 void CCollision_ExpandBoxCoordinates(float *s, float *d) {
     d[0]=s[0]; d[1]=s[1]; d[2]=s[2]; d[3]=s[3];
     d[4]=s[1]; d[5]=s[2]; d[6]=s[3]; d[7]=s[1];
@@ -636,14 +699,27 @@ void CCollision_ExpandBoxCoordinates(float *s, float *d) {
     d[20]=s[5]; d[21]=s[0]; d[22]=s[4]; d[23]=s[5];
 }
 
-/** Swap two eight-byte pairs. */
+/**
+ * Swap two eight-byte pairs.
+ *
+ * @behavior Exchanges the contents of the two records.
+ * @param left First record.
+ * @param right Second record.
+ */
 void CRenderSortRecord_Swap(RenderSortRecord *left, RenderSortRecord *right) {
     RenderSortRecord temporary = *left;
     *left = *right;
     *right = temporary;
 }
 
-/** Order two render-sort records by depth. */
+/**
+ * Order two render-sort records by depth.
+ *
+ * @behavior Returns -1 when the left depth is below the right depth and 1 otherwise.
+ * @param left First record.
+ * @param right Second record.
+ * @return -1 or 1.
+ */
 int CRenderSortRecord_CompareDepth(RenderSortRecord *left, RenderSortRecord *right) {
     return left->depth < right->depth ? -1 : 1;
 }
