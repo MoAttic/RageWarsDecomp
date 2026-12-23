@@ -3787,7 +3787,7 @@ struct PakStatusPakSaveMenu {
     char pad0[0x14];
     char *text;
     char pad18[4];
-    struct SharedPlayer *player;
+    struct Player *player;
     struct PakMenuSlot *slot;
 };
 struct VoiceVolumeParameters;
@@ -3882,7 +3882,7 @@ struct PlayerList;
  */
 struct PlayerList {
     void **handle;
-    struct SharedPlayer *players;
+    struct Player *players;
     int count;
 };
 struct PlayerRankInner;

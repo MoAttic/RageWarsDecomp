@@ -59,7 +59,7 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
             }
         }
         for (node = g_transientPlayerList.actorList; node != 0; node = node->next) {
-            if ((void *)node != target && (void *)&((SharedPlayer *)node)->views1C.view2E8_27.weapon != target) {
+            if ((void *)node != target && (void *)&((Player *)node)->actorParts[1] != target) {
                 dispatchEffect(node, source, effect, position, style);
             }
         }
@@ -73,7 +73,7 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
         }
         node = g_transientPlayerList.actorList;
         while (node != 0) {
-            if ((void *)node != target && (void *)&((SharedPlayer *)node)->views1C.view2E8_27.weapon != target) {
+            if ((void *)node != target && (void *)&((Player *)node)->actorParts[1] != target) {
                 dispatchEffect(node, source, effect, position, style);
             }
             node = node->next;
@@ -867,15 +867,15 @@ have:
     return scale;
 }
 
-void Events_SpawnRiderImpactEffect(SharedPlayer *target, ActorEventsSpawnRiderImpactEffect *actor, Triple position, CVector3 direction, s32 kind) {
-    SharedPlayer *player;
+void Events_SpawnRiderImpactEffect(Player *target, ActorEventsSpawnRiderImpactEffect *actor, Triple position, CVector3 direction, s32 kind) {
+    Player *player;
     CVector3 v;
     Triple point;
     Triple zero;
     CQuatern rotation;
     s32 roomIndex;
 
-    if (target->views5DC.view5DC_5.rider == 0) {
+    if (target->rider == 0) {
         return;
     }
     player = actor->player;
@@ -883,9 +883,9 @@ void Events_SpawnRiderImpactEffect(SharedPlayer *target, ActorEventsSpawnRiderIm
     v.y = direction.y;
     v.z = direction.z;
     Player_TransformPointByViewOrOwnerMatrix(player, &v);
-    v.x -= player->views5DC.view5DC_5.rider->position.x;
-    v.y -= player->views5DC.view5DC_5.rider->position.y;
-    v.z -= player->views5DC.view5DC_5.rider->position.z;
+    v.x -= player->rider->position.x;
+    v.y -= player->rider->position.y;
+    v.z -= player->rider->position.z;
     rotation = Graphu64_BuildDirectionQuaternion(&v);
     InstHdr_CopyActorPositionAndModel(actor, *(CVector3 *)&position, &point, &roomIndex, 0, 1);
     point = position;
@@ -897,7 +897,7 @@ void Events_SpawnRiderImpactEffect(SharedPlayer *target, ActorEventsSpawnRiderIm
     point.x = 0;
     point.y = 0;
     point.z = 0;
-    CScene_StartEventClips(&g_world, &((ControllerProfile *)player->views5E8.view698_37.emitter)->effectPool, 3, *(Triple *)&point, *(&k_playerEventClipHeightAndAngle + 1), k_playerEventClipScale[0]);;
+    CScene_StartEventClips(&g_world, &((ControllerProfile *)player->emitter)->effectPool, 3, *(Triple *)&point, *(&k_playerEventClipHeightAndAngle + 1), k_playerEventClipScale[0]);;
 }
 
 void Events_ApplyDirectDamage(unsigned char *source, s32 target, s32 kind, Triple position, struct IntPair params) {

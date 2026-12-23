@@ -280,7 +280,7 @@ void TeamSelect_UpdateWeaponWheelInput(CBarrel *menu, void *player, s32 selectio
 void TeamSelect_UpdateDraftPanel(CBarrel *wheel, Player *player, s32 selectionContext)
 {
     if ((u32)(player->state - 17) < 2) return;
-    if (((SharedPlayer *)player)->views5E8.viewCCC_164.teamWheel) return;
+    if (((Player *)player)->teamWheel) return;
     if (player->cooldown > 0.0f) return;
     if (Cinema_IsSequenceActive()) return;
     wheel->m_QuickSelect = player->profile->weaponWheelMode == 1;
@@ -516,7 +516,7 @@ unsigned int k_CteamselectData[2] = {
  * @param player Player whose view is used.
  * @behavior The team menu shows four team icons with the chosen one highlighted and a select team label.
  */
-void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, SharedPlayer *player) {
+void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, Player *player) {
     s32 width;
     s32 height;
     f32 fade;
@@ -534,12 +534,12 @@ void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s
     f32 *viewport;
     TeamMenuIconView *item;
 
-    titleView = (GameplayCamera *)player->views5DC.view5DC_1.view;
+    titleView = (GameplayCamera *)player->view;
     level = g_gameSettings.hudFade + 64;
     fade = menu->open * (level < 256 ? level : 255.0f);
     item = items;
     while (--count != -1) {
-        view = (GameplayCamera *)player->views5DC.view5DC_1.view;
+        view = (GameplayCamera *)player->view;
         scaleX = view->viewWidth * (1.0f / 320.0f);
         scaleY = view->viewHeight * (1.0f / 240.0f);
         viewport = &view->viewWidth;
@@ -619,7 +619,7 @@ diagonal:
  * @param selectionContext Selection context, unused.
  * @behavior A player without a team sees the team menu open and can pick a team with the stick.
  */
-void Cteamselect_UpdateTeamWheel(TeamMenu *menu, SharedPlayer *player, void *selectionContext) {
+void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selectionContext) {
     s32 held;
     s32 slot;
     Entry *entry;
@@ -632,17 +632,17 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, SharedPlayer *player, void *sel
         TeamSelect_CloseTeamWheel(menu);
         return;
     }
-    held = player->views5E8.view698_35.controller->rawButtons & 0x8000;
+    held = player->controller698->rawButtons & 0x8000;
     if (menu->state == 0 || menu->state == 3) {
-        if (g_gameSettings.counters.teams == 0 || player->views5D8.view5D8_1.record->team != 0xFF) {
+        if (g_gameSettings.counters.teams == 0 || player->record->team != 0xFF) {
             goto run;
         }
         Cteamselect_InitTeamChoices((Shared_MenuItemList *)menu, held, player);
         menu->state = 1;
     }
-    player->views5E8.view11B4_136.locked = 1;
-    player->views5E8.view11B8_138.frozen = 1;
-    player->views5E8.view670_31.shield = 2.0f;
+    player->locked = 1;
+    player->lockState = 1;
+    player->damageCooldown = 2.0f;
     slot = Cteamselect_GetFourWayStickSlot(player);
     if (slot != menu->hover) {
         if (slot != -1) {
@@ -658,7 +658,7 @@ void Cteamselect_UpdateTeamWheel(TeamMenu *menu, SharedPlayer *player, void *sel
             if (slot != menu->cursor) {
                 menu->cursor = slot;
             }
-            player->views5D8.view5D8_1.record->team = team;
+            player->record->team = team;
         }
         menu->hover = slot;
     }
@@ -676,54 +676,54 @@ run:
             break;
         }
         menu->state = 3;
-        player->views5E8.view11B4_136.locked = 0;
-        player->views5E8.view11B8_138.frozen = 0;
-        switch (player->views5D8.view5D8_1.record->team) {
+        player->locked = 0;
+        player->lockState = 0;
+        switch (player->record->team) {
         case 0:
 #ifdef VERSION_EU
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEu[0][g_frontendScreenStatus.settings.language]);
 #elif defined(VERSION_EU_X)
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEuX[0][g_frontendScreenStatus.settings.language]);
 #else
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view, g_teamSelectedNotice[0]);
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view, g_teamSelectedNotice[0]);
 #endif
             SoundElement_PlayFlatSound(742);
             break;
         case 1:
 #ifdef VERSION_EU
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEu[1][g_frontendScreenStatus.settings.language]);
 #elif defined(VERSION_EU_X)
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEuX[1][g_frontendScreenStatus.settings.language]);
 #else
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view, g_teamSelectedNotice[1]);
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view, g_teamSelectedNotice[1]);
 #endif
             SoundElement_PlayFlatSound(740);
             break;
         case 2:
 #ifdef VERSION_EU
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEu[2][g_frontendScreenStatus.settings.language]);
 #elif defined(VERSION_EU_X)
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEuX[2][g_frontendScreenStatus.settings.language]);
 #else
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view, g_teamSelectedNotice[2]);
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view, g_teamSelectedNotice[2]);
 #endif
             SoundElement_PlayFlatSound(744);
             break;
         case 3:
 #ifdef VERSION_EU
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEu[3][g_frontendScreenStatus.settings.language]);
 #elif defined(VERSION_EU_X)
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view,
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view,
                 g_teamSelectedNoticesEuX[3][g_frontendScreenStatus.settings.language]);
 #else
-            Camera_PostScreenMessage(&g_frontendScreenStatus, player->views5DC.view5DC_1.view, g_teamSelectedNotice[3]);
+            Camera_PostScreenMessage(&g_frontendScreenStatus, player->view, g_teamSelectedNotice[3]);
 #endif
             SoundElement_PlayFlatSound(748);
             break;

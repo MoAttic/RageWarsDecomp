@@ -69,7 +69,7 @@ Parameters:
 ### Turret_Move
 
 ```c
-void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, SharedPlayer *target);
+void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target);
 ```
 
 Moves a rider along its path segment, rocking the throttle between 0 and 1 or steering it toward the target's projected position, and places the rider at the matching point.
@@ -88,7 +88,7 @@ Parameters:
 ### AI_DynTurretGetTargetInfo
 
 ```c
-void AI_DynTurretGetTargetInfo(SharedPlayer *player, TurretRiderTargetView *rider, Result *result);
+void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result);
 ```
 
 Picks the nearest enemy player in the segment's range with a clear line, and records it with its distance in the rider and result, or clears both.
@@ -490,6 +490,6 @@ Returns: 1 when nothing or the target blocks the ray, otherwise 0.
 
 ## Related
 
-- Uses: [turretai_layouts](../../../Include/Ai/Enemies/turretai_layouts.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md), [instcol](../../Engine/Unicol/instcol.md)
+- Uses: [turretai_layouts](../../../Include/Ai/Enemies/turretai_layouts.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [output](../../../Include/Common/output.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [instcol](../../Engine/Unicol/instcol.md)
 - Used By: none
 - Related Blobs: none

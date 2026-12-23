@@ -2,7 +2,10 @@
 #include "World/actor_motion_event.h"
 #include "Game/builddirectionmatrix.h"
 #include "Render/triggered_updatetriggeredmotion.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 
 
 /**

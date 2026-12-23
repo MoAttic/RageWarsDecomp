@@ -49,8 +49,8 @@
  * @behavior Returns 1 for the always on flags, the motion state when the optional flag is set, and 0 otherwise.
  */
 static inline s32 currentEnabled(NavActor *actor) {
-    if (actor->player.views1C.view38_2.flags & 0x3000) return 1;
-    if (actor->player.views1C.view38_2.flags & 0x4000) return InstHdr_GetActorMotionState(actor);
+    if (actor->player.movementFlags & 0x3000) return 1;
+    if (actor->player.movementFlags & 0x4000) return InstHdr_GetActorMotionState(actor);
     return 0;
 }
 
@@ -94,7 +94,7 @@ void GameObject_ApplyMaterialCurrents(NavActor *actor, HorizontalMovementSurface
     if (actor->actor.kind == 1) {
         rider=actor;
         actorCurrentEnabled=currentEnabled(actor);
-        riderMotionFlags = rider->player.views1C.view38_2.flags & 3;
+        riderMotionFlags = rider->player.movementFlags & 3;
     } else {
         actorCurrentEnabled = 0;
         riderMotionFlags = 0;
@@ -242,10 +242,14 @@ void GameObject_MoveToXZKeepHeight(Shared_ParticleInstance *actor, f32 x, f32 z)
  * g_portalDefaultCollisionQuery, g_portalNoModelFlagCollisionQuery, g_portalModeCollisionQuery and g_portalAlternateCollisionQuery), reports it through the optional out pointer, runs
  * the collision mover Collision_ProbeGround_de and restores the object's header. */
 
-/* Spawns and initializes an actor with model, transforms, collision body, effects and default bounds. */
-
 struct Shared_World;
 
+/**
+ * Spawns and initializes an actor with model, transforms, collision body, effects and default bounds.
+ * @param obj Object record to set up.
+ * @return The initialized actor body.
+ * @behavior A new actor gets its model, transforms, collision body, effects and default bounds.
+ */
 static inline void *body_setup(char *obj) {
     u32 kind;
     s32 i;
@@ -261,7 +265,7 @@ static inline void *body_setup(char *obj) {
             if (player == obj) {
                 return 0;
             }
-            if ((char *)&((SharedPlayer *)player)->views1C.view2E8_27.weapon == obj) {
+            if ((char *)&((Player *)player)->actorParts[1] == obj) {
                 return &g_actorDefinitionTable[0];
             }
         }
@@ -2430,11 +2434,11 @@ void Gobjinst_DispatchActorTypeUpdate(char *actor)
                 if (object == actor) {
                     goto zero_entry;
                 }
-                if ((char *)&((SharedPlayer *)object)->views1C.view2E8_27.weapon == actor) {
+                if ((char *)&((Player *)object)->actorParts[1] == actor) {
                     goto special_entry;
                 }
                 i++;
-                object += sizeof(SharedPlayer);
+                object += sizeof(Player);
             } while (i < limit);
         }
     }
@@ -3394,11 +3398,11 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
                 if (object == actorStorage) {
                     return 0;
                 }
-                if ((char *)&((SharedPlayer *)object)->views1C.view2E8_27.weapon == actorStorage) {
+                if ((char *)&((Player *)object)->actorParts[1] == actorStorage) {
                     return g_actorDefinitionTable;
                 }
                 i++;
-                object += sizeof(SharedPlayer);
+                object += sizeof(Player);
             } while (i < limit);
         }
     }

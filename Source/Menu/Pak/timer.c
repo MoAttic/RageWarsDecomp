@@ -23,7 +23,7 @@
 #include "Common/pakqueuestate.h"
 #include "Engine/defs.h"
 #include "Menu/Items/Scene/scene_updatependingobjects.h"
-#include "Note/note_readnotedata.h"
+#include "Menu/Pak/note.h"
 #include "Note/pak_allocaterenderbuffers.h"
 #include "Common/game_session.h"
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))

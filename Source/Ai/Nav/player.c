@@ -102,9 +102,9 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     f32 meter;
     s32 kind;
     CGameStatus *tutorial;
-    SharedPlayer *player;
+    Player *player;
 
-    if (brain->player->views1450.view1450_1.computer == 0) {
+    if (brain->player->computer == 0) {
         return;
     }
     if (brain->route == -1) {
@@ -117,9 +117,9 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
     if (brain->cooldown > 0) {
         brain->cooldown--;
     }
-    if (brain->player->views5D8.view5D8_1.record->display != 0) {
-        health = brain->player->views5E4.view5E4_2.health >> 8;
-        kind = brain->player->views5D8.view5D8_1.record->characterId;
+    if (brain->player->record->display != 0) {
+        health = brain->player->health >> 8;
+        kind = brain->player->record->characterId;
         if (kind == 11) {
             maximum = 400;
         } else if (kind == 12) {
@@ -132,7 +132,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
             maximum = Player_GetMaxHealth(brain->player) >> 8;
         }
         meter = (f32)health / (f32)maximum * 100.0f;
-        if (brain->player->views5D8.view5D8_1.record->characterId == 14) {
+        if (brain->player->record->characterId == 14) {
             if (meter == 0.0f) {
                 meter = (3 - g_gameSettings.counters.m_nTalsetLives) * 33;
             } else {
@@ -145,21 +145,21 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
         }
         tutorial = &g_gameSettings.counters;
         if (tutorial->enabled != 0) {
-            if (brain->player->views5D8.view5D8_1.record->characterId == 11) {
+            if (brain->player->record->characterId == 11) {
                 OnScreen_SetFirstBarTarget((char *)&g_gameSession.hud, (f32)tutorial->m_nBastilleShield);
                 if (tutorial->m_nBastilleTimer > 0) {
                     tutorial->m_nBastilleTimer--;
-                    ContPad_ClearControllerInput((char *)&((SharedPlayer *)brain->player)->views5E8.view688_33.body);
+                    ContPad_ClearControllerInput((char *)&((Player *)brain->player)->tuning);
                     brain->waitingFlag = 0;
                     brain->pursuitEndedFlag = 0;
                 }
-                if (tutorial->m_nBastilleTimer == 0 && brain->player->views5E4.view5E4_2.health > 0) {
+                if (tutorial->m_nBastilleTimer == 0 && brain->player->health > 0) {
                     tutorial->m_nBastilleShield = 100;
                     tutorial->m_nBastilleTimer = -1;
                     Player_SetPlayerState(brain->player, brain->player, 2);
                 }
             }
-            if (brain->player->views5D8.view5D8_1.record->display == 1) {
+            if (brain->player->record->display == 1) {
                 OnScreen_SetFirstBarTarget((char *)&g_gameSession.hud, meter);
             } else {
                 OnScreen_SetSecondBarTarget((char *)&g_gameSession.hud, meter);
@@ -167,8 +167,8 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
         }
     }
     player = brain->player;
-    if (player->views5E8.view650_16.state == 18) {
-        player->views1340.view1340_1.stalls++;
+    if (player->pose == 18) {
+        player->resetState++;
         Scaled_HandlePlayerTimeout(brain);
     }
 }
@@ -1079,14 +1079,14 @@ multiply:
  * @param brain Pointer to the shared player whose stall timer is read.
  * @behavior A computer player stuck for too long is put back in the round, which frees it from dead ends.
  */
-void Scaled_HandlePlayerTimeout(SharedPlayer **brain) {
+void Scaled_HandlePlayerTimeout(Player **brain) {
     s32 limit;
     Controls *controls;
     CGameStatus *session;
     s8 mode;
 
     if (g_gameSettings.counters.enabled != 0) {
-        mode = (*brain)->views5D8.view5D8_2.controls->mode;
+        mode = (*brain)->controls->mode;
         if (mode == 12 || mode == 15) {
             limit = 900;
         } else {
@@ -1095,13 +1095,13 @@ void Scaled_HandlePlayerTimeout(SharedPlayer **brain) {
     } else {
         limit = 30;
     }
-    if (limit < (*brain)->views1340.view1340_2.timer) {
+    if (limit < (*brain)->resetState) {
         session = &g_gameSettings.counters;
         do {
-            (*brain)->views1340.view1340_2.timer = 0;
+            (*brain)->resetState = 0;
         } while (0);
         if (session->enabled != 0) {
-            controls = (*brain)->views5D8.view5D8_2.controls;
+            controls = (*brain)->controls;
             if (controls->team == 0) {
                 if (controls->active == 0 || session->m_nTalsetLives == 3) {
                     Player_PlacePlayerForRound(*brain);

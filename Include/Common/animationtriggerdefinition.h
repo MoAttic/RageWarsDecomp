@@ -4,7 +4,7 @@
 struct Shared_World;
 struct ActorLinkCallbackEvent;
 struct Shared_Actor;
-struct SharedPlayer;
+struct Player;
 #ifndef COMMON_ANIMATIONTRIGGERDEFINITION_BODY_H
 #define COMMON_ANIMATIONTRIGGERDEFINITION_BODY_H
 #include "types.h"
@@ -432,7 +432,7 @@ typedef struct {
  */
 typedef struct { u8 header[0x1D]; u8 enabled; } SpawnDispatchConfig;
 extern s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType);
-extern int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId);
+extern int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 
 #endif
 #include "Engine/actor_state_bits.h"

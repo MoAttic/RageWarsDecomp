@@ -1,4 +1,4 @@
-#include "Frontend/screen_video_mode.h"
+#include "Common/frontend_video_mode.h"
 #include "System/sound_context_music_and_voice_control.h"
 #include "Sched/sky_postscreenmessage.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"

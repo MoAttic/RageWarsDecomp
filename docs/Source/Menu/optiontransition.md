@@ -149,6 +149,6 @@ Returns: the result of the handler that took the event, or zero.
 
 ## Related
 
-- Uses: [aiprofile](../../Include/Common/aiprofile.md), [statepair](../../Include/Common/statepair.md), [Include/Menu/menu](../../Include/Menu/menu.md), [menuimage](../Frontend/menuimage.md)
+- Uses: [aiprofile](../../Include/Common/aiprofile.md), [statepair](../../Include/Common/statepair.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [Include/Menu/menu](../../Include/Menu/menu.md), [types](../../Include/types.md), [menuimage](../Frontend/menuimage.md)
 - Used By: none
 - Related Blobs: none

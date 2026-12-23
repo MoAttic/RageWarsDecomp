@@ -2020,22 +2020,22 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
     s32 weapon;
     s32 pick;
 
-    if (brain->player->views1450.view1450_1.computer == 0) {
+    if (brain->player->computer == 0) {
         return;
     }
-    if (brain->player->views5DC.view5E0_9.state == 14) {
+    if (brain->player->state == 14) {
         Nav_RequestRandomArmedWeapon(brain);
         return;
     }
     holding = count = 0;
     for (i = count; i < 8; i++) {
-        weapon = brain->player->views18.view18_2.model->slots[i];
+        weapon = (*(struct Model * *)&brain->player->definition)->slots[i];
         weapon -= 1219;
         if (weapon < 0 || ammo[i] == 0 || Playerai_PlayerHasAmmoForWeapon(brain->player, weapon) == 0) {
             continue;
         }
         if ((u32)weapon >= 2) {
-            switch (brain->player->views5D8.view5D8_1.record->difficulty) {
+            switch (brain->player->record->difficulty) {
             case 1:
                 goto second;
             case 0:
@@ -2043,7 +2043,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
             case 2:
                 goto add;
             default:
-                brain->player->views5D8.view5D8_1.record->difficulty = 0;
+                brain->player->record->difficulty = 0;
                 break;
             }
             if (*((WeaponInfo *)g_weaponInfoByType[weapon])->weaponClass == 1) {
@@ -2059,12 +2059,12 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
         }
     add:
         choices[count++] = weapon;
-        if (weapon == brain->player->views5E8.view62E_14.weapon) {
+        if (weapon == brain->player->selectedAction) {
             holding = 1;
         }
     }
     if (holding) {
-        if (brain->player->views5E8.view62E_14.weapon == 4 && brain->player->views1C.view594_39.gear == 2) {
+        if (brain->player->selectedAction == 4 && brain->player->gear == 2) {
             return;
         }
         if (Particle_CountOwnerListOneEffects(g_actorParticleEffectSystem, brain->player) > 0) {
@@ -2078,8 +2078,8 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
         return;
     }
     pick = choices[Graphu64_NextRandom() % count];
-    brain->player->views5E8.view770_92.nextWeapon = pick;
-    if (pick != brain->player->views5E8.view62E_14.weapon) {
+    brain->player->weapon = pick;
+    if (pick != brain->player->selectedAction) {
         brain->switchTimer = 0;
     }
 }
@@ -2092,7 +2092,7 @@ void Nav_SelectAvailableWeapon(WeaponSelectBrain *brain, s32 *ammo) {
  */
 int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)brain->player->views18.view18_1.track;
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[0]);
     return 1;
 }
@@ -2105,7 +2105,7 @@ int Nav_SelectWeaponFromFirstAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)brain->player->views18.view18_1.track;
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2118,7 +2118,7 @@ int Nav_SelectWeaponFromSecondAmmoGroup(void *controller) {
  */
 int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)brain->player->views18.view18_1.track;
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[2]);
     return 1;
 }
@@ -2131,7 +2131,7 @@ int Nav_SelectWeaponFromThirdAmmoGroup(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)brain->player->views18.view18_1.track;
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }
@@ -2144,7 +2144,7 @@ int Nav_SelectSecondAmmoGroupVariantOne(void *controller) {
  */
 int Nav_SelectSecondAmmoGroupVariantTwo(void *controller) {
     WeaponSelectBrain *brain = controller;
-    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)brain->player->views18.view18_1.track;
+    WeaponSelectionDefinition *definition = (WeaponSelectionDefinition *)(*(char * *)&brain->player->definition);
     Nav_SelectAvailableWeapon(brain, definition->ammoGroups[1]);
     return 1;
 }

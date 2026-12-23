@@ -1,6 +1,6 @@
 #ifndef COMMON_PLAYER_SEQUENCE_STATE_H
 #define COMMON_PLAYER_SEQUENCE_STATE_H
-struct SharedPlayer;
+struct Player;
 #ifndef COMMON_INTEGERSTATE244_DECLARATIONS_H
 #define COMMON_INTEGERSTATE244_DECLARATIONS_H
 #include "types.h"
@@ -19,7 +19,7 @@ struct TransientDamagePlayerView;
 struct TransientPlayerDamagePacket;
 extern void Playerai_NoopRoundEndViewAngles_de(void);
 
-extern void Playerai_SetRunEndFlag(struct SharedPlayer *player);
+extern void Playerai_SetRunEndFlag(struct Player *player);
 
 
 extern void Player_AimPreviousPositionAtReset(void *aimPlayerState);

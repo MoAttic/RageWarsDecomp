@@ -143,8 +143,8 @@ void Playerai_UpdateDamageTimers(void *actor) {
             }
             damageSource = ((CPlayerDamageOverTime *)(damageEffect))->m_pDamageSource;
             if (damageSource != 0 && *(u8 *)damageSource == 1 &&
-                (((SharedPlayer *)(damageSource))->views1C.view100_8.flags & 0x300000) &&
-                (((SharedPlayer *)(damageSource))->views122C.view122C_2.options & 0x200)) {
+                (((Player *)(damageSource))->weaponFlags & 0x300000) &&
+                (((Player *)(damageSource))->reactionFlags & 0x200)) {
                 frameDamage *= g_playerDamageTimerFrameScale.value;
             }
             if (((CPlayerDamageOverTime *)(damageEffect))->m_bIsInflator != 0) {
@@ -198,24 +198,30 @@ void Player_TransferRandomInventoryItems(Inventory *inventory, Receiver *receive
  }
 }
 
-/* Uses the same capacity rule as Player_IsAmmoPickupBelowCapacity. */
-static inline s32 max_ammo(SharedPlayer *player, s32 type) {
+/**
+ * Returns the ammunition capacity of a type.
+ * @param player Player whose capacity is read.
+ * @param type Ammunition type.
+ * @return Capacity under the same rule as Player_IsAmmoPickupBelowCapacity.
+ * @behavior The ammunition capacity of the player is looked up for the type.
+ */
+static inline s32 max_ammo(Player *player, s32 type) {
     s32 max;
 
     if (type == -1) {
         return 0;
     }
     if (g_gameSettings.controllerMode != 1) {
-        max = player->views18.view18_4.character->caps[type];
+        max = (*(struct Character * *)&player->definition)->caps[type];
     } else {
         max = g_baseAmmoCapacities[type];
-        if (player->views1450.view1450_3.unlimited == 0) {
+        if (player->computer == 0) {
             if (type == 0) {
-                max += g_localPlayerProfiles[player->views1C.view5D4_47.profile].bonus0;
+                max += g_localPlayerProfiles[player->slot].bonus0;
             } else if (type == 1) {
-                max += g_localPlayerProfiles[player->views1C.view5D4_47.profile].bonus1;
+                max += g_localPlayerProfiles[player->slot].bonus1;
             } else if (type == 2) {
-                max += g_localPlayerProfiles[player->views1C.view5D4_47.profile].bonus2;
+                max += g_localPlayerProfiles[player->slot].bonus2;
             }
         }
     }
@@ -229,13 +235,13 @@ static inline s32 max_ammo(SharedPlayer *player, s32 type) {
  * @param amount ammo requested, zero does nothing.
  * @behavior A pickup tops the ammo up to the player's cap and shows a message naming the requested amount, plural for two or more.
  */
-void Player_GiveAmmoWithMessage(SharedPlayer *player, s32 type, s32 amount) {
+void Player_GiveAmmoWithMessage(Player *player, s32 type, s32 amount) {
     char number[8];
     char message[32];
 
     if (amount != 0) {
-        player->views5E8.view5F4_12.ammo[type] = ((player->views5E8.view5F4_12.ammo[type] + amount) < (max_ammo(player,
-            type)) ? (player->views5E8.view5F4_12.ammo[type] + amount) : (max_ammo(player, type)));
+        player->ammo[type] = ((player->ammo[type] + amount) < (max_ammo(player,
+            type)) ? (player->ammo[type] + amount) : (max_ammo(player, type)));
         XPlus_FormatDecimalInteger(amount, number);
         XPlus_CopyString(message, number);
         XPlus_AppendString(message, s_ammoPickupMessageSeparator);
@@ -334,11 +340,11 @@ int Player_ReturnOne(void) {
  * @param actor player whose alternate fire begins.
  * @behavior Alternate fire starts once per hold, and holding it again does nothing.
  */
-void Playerai_BeginHeldAlternateFire(struct SharedPlayer *actor) {
-    if (actor->views5E8.view1210_152.marker == 0) {
+void Playerai_BeginHeldAlternateFire(struct Player *actor) {
+    if (actor->overlay == 0) {
         Player_SetPlayerState(actor, actor, 39);
-        actor->views5E8.view1210_152.marker = 1;
-        actor->views5E8.view1214_154.markerState = 0;
+        actor->overlay = 1;
+        actor->overlayState = 0;
     }
 }
 
@@ -693,10 +699,10 @@ void Playerai_ClearPlayerWeaponLock(void *lockedPlayerState) {
  * @behavior A mounted player switches to the moving state as soon as its speed is nonzero.
  */
 void Playerai_EnterMovingSequenceState(void *player, void *body) {
-    struct SharedPlayer *sharedPlayer = (struct SharedPlayer *)player;
+    struct Player *sharedPlayer = (struct Player *)player;
 
     Playerai_UpdateMountedMovement(player, body);
-    if (sharedPlayer->views5E8.view6C0_51.movementSpeed != 0.0f) {
+    if (sharedPlayer->stick != 0.0f) {
         Player_SetPlayerState(player, body, 37);
     }
 }
@@ -719,10 +725,10 @@ void Playerai_ResetPlayerWeaponLock(void *lockedPlayerState) {
  * @behavior A mounted player switches to the stopped state as soon as its speed reaches zero.
  */
 void Playerai_EnterStoppedSequenceState(void *player, void *body) {
-    struct SharedPlayer *sharedPlayer = (struct SharedPlayer *)player;
+    struct Player *sharedPlayer = (struct Player *)player;
 
     Playerai_UpdateMountedMovement(player, body);
-    if (sharedPlayer->views5E8.view6C0_51.movementSpeed == 0.0f) {
+    if (sharedPlayer->stick == 0.0f) {
         Player_SetPlayerState(player, body, 36);
     }
 }
@@ -1003,7 +1009,7 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
  */
 void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
     PlayerRangedPitchLimits *range;
-    SharedPlayer *actor;
+    Player *actor;
     s32 value;
     f32 amount;
 
@@ -1021,8 +1027,8 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
 
     object = event->actor;
     actor = object->controller;
-    amount = -actor->views5E8.view724_71.pitch;
-    if (actor->views5E8.view650_17.action == 15) {
+    amount = -actor->pitchOffset;
+    if (actor->pose == 15) {
         amount += g_playerBodyFlagStatePitchOffset;
     }
     PitchMatrix(matrix, amount / (f32)range->pitchDivisor);

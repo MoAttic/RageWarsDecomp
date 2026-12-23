@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 struct PakMenuSlot;
-struct SharedPlayer;
+struct Player;
 struct PlayerSettings;
 /**
  * Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
@@ -57,7 +57,7 @@ struct MenuCMenuProfileUpdatePlayerAnimationChoice;
  */
 struct MenuCMenuProfileUpdatePlayerAnimationChoice {
     char pad[0x1C];
-    struct SharedPlayer *player;
+    struct Player *player;
     s32 input;
 };
 

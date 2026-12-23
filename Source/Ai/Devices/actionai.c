@@ -9,7 +9,10 @@
 #include "Ai/player_team_score.h"
 #include "Gobjinst/player_drawtintedplayer_data.h"
 #include "Gsky/sky_posttargetedscreenmessage.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Camera/camera.h"
 
@@ -103,14 +106,14 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
             if (node != 0) {
                 u8 *status = list + offsetof(Shared_MenuData, object) - offsetof(Shared_MenuData, transientPlayers);
                 struct Shared_Game *game = (struct Shared_Game *)(list + offsetof(Shared_MenuData, game) - offsetof(Shared_MenuData, transientPlayers));
-                for (; node != 0; node = (u8 *)((SharedPlayer *)node)->views16E0.view16E0_0.next) {
+                for (; node != 0; node = (u8 *)((Player *)node)->next) {
                     if (((Player *)node)->camera != 0) {
                         Camera_PostScreenMessage(status, ((Player *)node)->camera, g_breakableNotificationText[game->language]);
                     }
                 }
             }
 #else
-            for (node = g_transientPlayerList.actorList; node != 0; node = (u8 *)((SharedPlayer *)node)->views16E0.view16E0_0.next) {
+            for (node = g_transientPlayerList.actorList; node != 0; node = (u8 *)((Player *)node)->next) {
                 if (((Player *)node)->camera != 0) {
                     Camera_PostScreenMessage((u8 *)&g_frontendScreenStatus, ((Player *)node)->camera, g_breakableNotificationText[0]);
                 }
@@ -235,19 +238,19 @@ void Actionai_InitBreakableMotion(LevelActor *actor, ActorMotionState *motionSta
  * @param state State controller passed to the state request.
  * @behavior A breakable that is on starts its active state and loses the flags of its kind, and one that is off goes idle.
  */
-void Action_ActivateBreakableState(SharedPlayer *actor, void *state) {
+void Action_ActivateBreakableState(Player *actor, void *state) {
     s32 flags;
 
     if (Rumble_TestActorStateBit(&g_world, actor) == 1) {
         Actor_RequestActorState(actor, state, 1);
-        switch (actor->views1C.viewE4_7.kind) {
+        switch (actor->objectId) {
         case 1612:
-            flags = actor->views1C.view100_9.flags & ~0x2000;
-            actor->views1C.view100_9.flags = flags & ~0x100;
+            flags = actor->weaponFlags & ~0x2000;
+            actor->weaponFlags = flags & ~0x100;
             break;
         case 1611:
         case 1614:
-            actor->views1C.view100_9.flags &= 0xF7FFFFFF;
+            actor->weaponFlags &= 0xF7FFFFFF;
             break;
         }
     } else {

@@ -2,7 +2,7 @@
 #define MENU_PAK_PROFILE_PROMPT_VIEWS_H
 struct PakMenuSlot;
 struct Player;
-struct SharedPlayer;
+struct Player;
 struct Player;
 #include "types.h"
 #include "Common/sharedplayer.h"
@@ -24,7 +24,7 @@ typedef struct PakPromptContext PakPromptContext;
  */
 struct PakNoteBrowserContext {
     char pad0[0x1C];
-    struct SharedPlayer *player;
+    struct Player *player;
     struct PakMenuSlot *slot;
 };
 typedef struct PakNoteBrowserContext PakNoteBrowserContext;
@@ -68,7 +68,7 @@ struct MenuPakBeginProfileLoad {
  */
 struct MenuPakConfirmProfileOrDeleteNote {
     char pad0[0x1C];
-    struct SharedPlayer *player;
+    struct Player *player;
     struct PakMenuSlot *slot;
     char *prompt;
 };

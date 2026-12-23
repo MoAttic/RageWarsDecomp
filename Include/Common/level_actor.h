@@ -80,7 +80,8 @@ struct LevelActor {
     u8 pad1B4[4];
     CVector3 aimPosition; /* 0x1B8 */
     CVector3 referencePosition; /* 0x1C4: reset alongside position0 for menu rendering */
-    u8 pad1D0[8];
+    u8 pad1D0[4];
+    f32 holdTime; /* 0x1D4 */
     void *controller; /* 0x1D8: linked actor */
     u8 pad1DC[0x14];
     char *lockOn; /* 0x1F0 */

@@ -3,7 +3,10 @@
 #include "Common/shared_voidcallback.h"
 #include "Common/listheader.h"
 #include "Level/actionhit.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 #include "Engine/events.h"
 
 typedef struct BreakableContactRule {

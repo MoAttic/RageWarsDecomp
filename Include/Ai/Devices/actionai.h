@@ -1,6 +1,6 @@
 #ifndef AI_DEVICES_ACTIONAI_H
 #define AI_DEVICES_ACTIONAI_H
-struct SharedPlayer;
+struct Player;
 struct LevelActor;
 #include "Common/breakable_hits.h"
 #include "Common/vector4f.h"
@@ -24,7 +24,7 @@ void Actionai_DrawFadedActor(struct LevelActor *actor, struct ActionFadeInput *i
 #define MIPS_JR(rs) (((rs) << 21) | 0x08)
 #define MIPS_NOP 0
 extern void Action_UpdateBreakableProximity(u8 *self, u8 *hit);
-extern void Action_ActivateBreakableState(struct SharedPlayer *actor, void *state);
+extern void Action_ActivateBreakableState(struct Player *actor, void *state);
 extern void Action_SetBreakableState(void *actor);
 extern void Action_RequestStateOn(void *a, void *b);
 extern void Action_RequestStateOff(void *a, void *b);

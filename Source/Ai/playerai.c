@@ -7,7 +7,7 @@
 #include "Common/model_render.h"
 #include "Weapons/player_movement_interfaces.h"
 #include "Common/integerstate2c.h"
-#include "Fx/contpad_initcontrollerinput.h"
+#include "types.h"
 #include "Achieve/achieve.h"
 #include "Ai/player_drawtintedplayer.h"
 #include "Achieve/achieve_match_setup.h"
@@ -818,7 +818,7 @@ weapon:
 void Playerai_InitializeMovementAndAim(void *playerObject) {
     struct Player *player = playerObject;
     void *attributes;
-    void *state = (char *)&((SharedPlayer *)player)->views5E8.view688_33.body;
+    void *state = (char *)&((Player *)player)->tuning;
     f32 zero;
     f32 default_value;
     f32 tail_value;
@@ -1928,8 +1928,8 @@ s32 Player_CheckScoreLimit(Round *round) {
  * @param index Player index below 8.
  * @return The player, or null when not found.
  */
-static inline SharedPlayer *player_at(PlayerWorldActorTables *world, u32 index) {
-    SharedPlayer *player;
+static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
+    Player *player;
     s32 count;
 
     player = 0;
@@ -1941,7 +1941,7 @@ static inline SharedPlayer *player_at(PlayerWorldActorTables *world, u32 index) 
                 if (count == (s32) index) {
                     return player;
                 }
-                player = player->views16E0.view16E0_2.next;
+                player = player->next;
                 count += 1;
             } while (player != 0);
         }
@@ -2037,7 +2037,7 @@ s32 Player_CheckTeamPointWin(struct Shared_World *world) {
  * @behavior The round clock runs down, and the round ends on timeout, on the score limit or when every player is out. Pause and locks hold it.
  */
 void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
-    SharedPlayer *player;
+    Player *player;
     GameRules *rules;
     GameSessionState *game;
     GameRules *limits;
@@ -2076,12 +2076,12 @@ void Playerai_UpdateRoundLimits(PlayerWorldActorTables *world) {
             special = 0;
             for (i = 0; i < 8; i++) {
                 player = player_at(world, i);
-                if (player != 0 && player->views5D8.view5D8_1.record->display != 0) {
+                if (player != 0 && player->record->display != 0) {
                     active++;
-                    if (player->views5E4.view5E4_3.alive == 0) {
+                    if (player->health == 0) {
                         out++;
                     }
-                    if (player->views5D8.view5D8_1.record->characterId == 14) {
+                    if (player->record->characterId == 14) {
                         special = 1;
                     }
                 }
@@ -2276,8 +2276,8 @@ void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
         if (((Player *)(player))->camera != 0
                 && ((Player *)(player))->overlay != 0
                 && ((Player *)(player))->camera == view) {
-            Weaponai_DrawRedMarkerQuad((char *)&((SharedPlayer *)player)->views1C.view2E8_27.weapon,
-                (char *)&((SharedPlayer *)player)->views1C.view458_29.ammo);
+            Weaponai_DrawRedMarkerQuad((char *)&((Player *)player)->actorParts[1],
+                (char *)&((Player *)player)->actorParts[1].behaviorFlags);
         }
         if ((g_gameSession.match.rules->teams != 0 || g_gameSession.match.rules->teamRule != 0)
             && ((struct Record *) ((Player *) player)->profile)->team == team && Gsky_FindScreenMessage(view) != player) {

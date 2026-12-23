@@ -7,9 +7,9 @@ void Player_GetPlayerViewTranslation(void *player, f32 *origin);
 struct CVector3_t;
 void Player_TransformPointByViewOrOwnerMatrix(void *player, struct CVector3_t *point);
 void Playerai_AddCappedEventCounter(void *player, s32 increment);
-struct SharedPlayer;
-int Playerai_IsAlternateFireHeld(struct SharedPlayer *object);
-int Playerai_IsPlayerInactive(struct SharedPlayer *player);
+struct Player;
+int Playerai_IsAlternateFireHeld(struct Player *object);
+int Playerai_IsPlayerInactive(struct Player *player);
 struct Player;
 void Playerai_ToggleForceMarker(struct Player *player, s32 attract);
 #endif

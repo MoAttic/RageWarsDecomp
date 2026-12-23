@@ -64,7 +64,7 @@ Parameters:
 ### Camera_FindPlayerOwningView
 
 ```c
-static inline SharedPlayer *Camera_FindPlayerOwningView(View *entity);
+static inline Player *Camera_FindPlayerOwningView(View *entity);
 ```
 
 Finds the player in the transient player list whose entity is the given view.

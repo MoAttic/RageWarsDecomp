@@ -1,12 +1,13 @@
 #ifndef COMMON_OBJ_H
 #define COMMON_OBJ_H
 struct Record;
-struct SharedPlayer;
+struct Player;
 struct LevelActor;
 #include "types.h"
 #include "Common/level_actor.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+#include "Common/aiprofile.h"
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
 struct Obj;
@@ -114,7 +115,7 @@ struct Result;
  */
 struct Result {
     char pad0[4];
-    struct SharedPlayer *target;
+    struct Player *target;
     char pad8[0x38];
     f32 distance;
 };
@@ -187,7 +188,7 @@ extern void Libgultra_TrwSetSr(int sampleRate);
 /**
  * @behavior Overlays a navigation actor as a shared player, a level actor or an owner record.
  */
-typedef union NavActor { SharedPlayer player; LevelActor actor; struct Owner owner; } NavActor;
+typedef union NavActor { Player player; LevelActor actor; struct Owner owner; } NavActor;
 /**
  * @behavior Holds a navigation vector as a three component vector plus a fourth float.
  */

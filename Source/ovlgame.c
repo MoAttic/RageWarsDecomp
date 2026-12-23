@@ -5,7 +5,8 @@
 #include "Common/runtime_declarations.h"
 #include "Pfs/CONTROLLER.H"
 #include "Common/pakqueuestate.h"
-#include "Render/effect_pool_operations.h"
+#include "Common/results.h"
+struct EffectSlotPool;
 #include "Playerai/playerai__playerai.h"
 #include "Ovlgame/scene_dispatchandrecyclequeuedtriggers.h"
 #include "Common/effectcontribution.h"

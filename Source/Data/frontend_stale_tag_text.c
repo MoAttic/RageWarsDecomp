@@ -164,7 +164,7 @@
 #endif
 
 #if defined(VERSION_US)
-#include "Libsn/nav_isballisticarcobstructed_data.h"
+#include "frontend_symbols.h"
 #endif
 
 #if defined(VERSION_US)

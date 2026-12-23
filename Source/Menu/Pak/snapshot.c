@@ -13,7 +13,7 @@
 #include "Note/note_readnoteinfo.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Menu/Pak/Snapshot/snapshot_checkstatusprompt_symbols.h"
-#include "Note/note_readnotedata.h"
+#include "Menu/Pak/note.h"
 #include "Note/pak_allocaterenderbuffers.h"
 #include "Menu/note_readnotedata.h"
 #include "Common/game_session.h"
@@ -1508,8 +1508,8 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
     s32 channel;
     char *label;
     s8 port;
-    SharedPlayer *target;
-    SharedPlayer *player;
+    Player *target;
+    Player *player;
 
     if (g_pakSnapshotResourceHandle != 0 || g_pakLoadedNoteResourceHandle != 0) {
         Cache_DrainAndCompactResources(0);
@@ -1538,7 +1538,7 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
         if (g_pakProfileLoadActive != 0) {
             g_pakMenuPromptAccepted = 1;
             target = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
-            Menu_OpenDialog(MESSAGE_LIST_OF(target->views5DC.view5DC_6.storage), g_playerMenuDialogTable, target, target->views5E8.view698_38.title, channel);
+            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), g_playerMenuDialogTable, target, target->title, channel);
             return 1;
         }
         if (g_pakSaveMenuActiveDe != 0) {
@@ -1562,14 +1562,14 @@ s32 Snapshot_CloseNoteBrowser(void *entry, PakNoteBrowserContext *menu) {
                 label = g_pakControllerPortPrompts[3];
                 break;
             }
-            Menu_OpenDialog(MESSAGE_LIST_OF(target->views5DC.view5DC_6.storage), label, target, target->views5E8.view698_38.title, channel);
+            Menu_OpenDialog(MESSAGE_LIST_OF(target->storage), label, target, target->title, channel);
             return 1;
         }
     } else {
         target = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
         if (g_pakProfileLoadActive != 0) {
             g_pakMenuPromptAccepted = 1;
-            Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_controllerPakNotReadyDialogResource, target, target->views5E8.view698_38.title, channel);
+            Menu_OpenDialog(&((Shared_MenuData *)&g_playerViewRenderContext)->dialogOwner, g_controllerPakNotReadyDialogResource, target, target->title, channel);
             return 1;
         }
         if (g_pakSaveMenuActiveDe != 0) {

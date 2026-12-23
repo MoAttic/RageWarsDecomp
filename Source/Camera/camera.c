@@ -112,11 +112,11 @@ void Camera_AdvanceOverlayFade(Overlay *overlay) {
  * @param entity View to look up.
  * @return The owning player, or null when none owns the view.
  */
-static inline SharedPlayer *Camera_FindPlayerOwningView(View *entity) {
-    SharedPlayer *player;
+static inline Player *Camera_FindPlayerOwningView(View *entity) {
+    Player *player;
 
-    for (player = g_transientPlayerList.actorList; player != 0; player = player->views16E0.view16E0_1.next) {
-        if (player->views5DC.view5DC_4.entity == entity) {
+    for (player = g_transientPlayerList.actorList; player != 0; player = player->next) {
+        if (player->entity == entity) {
             return player;
         }
     }
@@ -129,7 +129,7 @@ static inline SharedPlayer *Camera_FindPlayerOwningView(View *entity) {
  * @behavior A view shows its colored outline, its projection stays current and its sequence overlays appear on top.
  */
 void Camera_DrawViewportOverlays(View *entity) {
-    SharedPlayer *owner;
+    Player *owner;
     u8 color[4];
     s32 i;
 
@@ -137,7 +137,7 @@ void Camera_DrawViewportOverlays(View *entity) {
     if (owner == 0) {
         return;
     }
-    if (owner->views1C.view38_3.flags & 0x1000) {
+    if (owner->movementFlags & 0x1000) {
         color[0] = entity->color[0];
         color[1] = entity->color[1];
         color[2] = entity->color[2];
@@ -262,8 +262,8 @@ void Camera_AnimateViewColorsAndLight(View *actor) {
 void Camera_BlendEnvironmentColors(View *self) {
     u8 target[4];
     ColorBlendRecord *rec;
-    SharedPlayer *node;
-    SharedPlayer *ownerNode;
+    Player *node;
+    Player *ownerNode;
     u32 hold;
     u32 freeze;
     u32 fadeA;
@@ -292,8 +292,8 @@ void Camera_BlendEnvironmentColors(View *self) {
     fadeA = hold;
     fadeB = hold;
     freeze = hold;
-    for (node = g_transientPlayerList.actorList; node != 0; node = node->views16E0.view16E0_1.next) {
-        if (node->views5DC.view5DC_0.messageCamera == self) {
+    for (node = g_transientPlayerList.actorList; node != 0; node = node->next) {
+        if (node->messageCamera == self) {
             ownerNode = node;
             goto found;
         }
@@ -303,17 +303,17 @@ void Camera_BlendEnvironmentColors(View *self) {
 found:
     if (node != 0) {
         hold = 0;
-        if ((ownerNode->views5E8.view664_27.timer & 0x40) ||
-            (ownerNode->views1C.view38_3.flags & 0x1000)) {
+        if ((ownerNode->sequenceFlags & 0x40) ||
+            (ownerNode->movementFlags & 0x1000)) {
             hold = 1;
         }
-        freeze = node->views1C.view38_3.flags & 0x20000;
+        freeze = node->movementFlags & 0x20000;
         fadeA = 0;
-        if (node->views1C.view38_3.flags & 0x8000) {
+        if (node->movementFlags & 0x8000) {
             fadeA = fadeA < hold;
         }
         fadeB = 0;
-        if (node->views1C.view38_3.flags & 0x10000) {
+        if (node->movementFlags & 0x10000) {
             fadeB = fadeB < hold;
         }
     }

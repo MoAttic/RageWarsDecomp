@@ -6,7 +6,7 @@
 #include "Common/gameplay_settings.h"
 #include "Engine/scene.h"
 #include "Common/level_input.h"
-struct SharedPlayer;
+struct Player;
 /**
  * @behavior Level section header holding its size, a record count and the array of placed actor records.
  */

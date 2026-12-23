@@ -2,13 +2,13 @@
 #define GAME_WEAPONSELECT_H
 #include "types.h"
 #include "Common/weapon_select_brain.h"
-struct SharedPlayer;
+struct Player;
 /**
  * Brain fields used to select a weapon.
  * @behavior Weapon selection reads the player and the switch timer through this layout.
  */
 struct WeaponSelectBrain {
-    struct SharedPlayer *player;
+    struct Player *player;
     char pad4[0x2E0];
     s32 switchTimer;
 };

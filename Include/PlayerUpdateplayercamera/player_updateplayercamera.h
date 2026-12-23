@@ -5,14 +5,14 @@ s32 Player_AddAmmo(void *player, s32 slot, s32 amount);
 struct Shared_HudPlayer;
 struct GameplayCamera;
 void Player_DrawHeadsUpDisplay(struct Shared_HudPlayer *player, struct GameplayCamera *view);
-struct SharedPlayer;
+struct Player;
 struct LevelActor;
 struct SharedMovement;
-void Player_UpdateFlyingThrustAndBoost(struct SharedPlayer *player, struct LevelActor *body, struct SharedMovement *movementProfile);
+void Player_UpdateFlyingThrustAndBoost(struct Player *player, struct LevelActor *body, struct SharedMovement *movementProfile);
 struct PlayerBodyPositionYawView;
-void Player_UpdateGroundThrustAndBoost(struct SharedPlayer *player, struct PlayerBodyPositionYawView *body, struct SharedMovement *movementProfile);
+void Player_UpdateGroundThrustAndBoost(struct Player *player, struct PlayerBodyPositionYawView *body, struct SharedMovement *movementProfile);
 struct PlayerWeaponsUpdatePlayerCamera;
 struct BodyWeaponsUpdatePlayerCamera;
 void Player_UpdatePlayerCamera(struct PlayerWeaponsUpdatePlayerCamera *player, struct BodyWeaponsUpdatePlayerCamera *body);
-void Player_UpdateWeaponSwayAndBob(struct SharedPlayer *player, struct LevelActor *camera);
+void Player_UpdateWeaponSwayAndBob(struct Player *player, struct LevelActor *camera);
 #endif

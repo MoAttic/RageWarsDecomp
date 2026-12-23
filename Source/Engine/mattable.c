@@ -1,7 +1,8 @@
 #include "Common/packedmeshmaterial.h"
 #include "Render/rangenode.h"
 #include "Textload/textload_readtextureanimationinfo.h"
-#include "Engine/mattable.h"
+#include "types.h"
+#include "Render/rangenode.h"
 
 /* MATTABLE.CPP */
 

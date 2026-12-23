@@ -57,6 +57,6 @@ Returns: The base, or the base plus a random share of the spread.
 
 ## Related
 
-- Uses: [packedmeshmaterial](../../Include/Common/packedmeshmaterial.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [packedmeshmaterial](../../Include/Common/packedmeshmaterial.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

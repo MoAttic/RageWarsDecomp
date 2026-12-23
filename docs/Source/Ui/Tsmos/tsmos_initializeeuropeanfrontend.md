@@ -28,6 +28,6 @@ Behavior:
 
 ## Related
 
-- Uses: [teammenu](../../../Include/Menu/teammenu.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
+- Uses: [resident_event_handler](../../../Include/Common/resident_event_handler.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [teammenu](../../../Include/Menu/teammenu.md), [types](../../../Include/types.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
 - Used By: none
 - Related Blobs: none

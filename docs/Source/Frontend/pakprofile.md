@@ -237,6 +237,6 @@ Returns: the handler's result, or zero when none matches.
 
 ## Related
 
-- Uses: [archivedata](../../Include/Frontend/archivedata.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [rangenode](../../Include/Render/rangenode.md)
+- Uses: [archivedata](../../Include/Frontend/archivedata.md), [ovl1_j](../../Include/Pakinterfacescreen/ovl1_j.md), [rangenode](../../Include/Render/rangenode.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

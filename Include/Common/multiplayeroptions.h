@@ -9,7 +9,7 @@
 struct ThrowActor;
 struct ThrowDefinition;
 struct LinkedWorldFlagsView;
-struct SharedPlayer;
+struct Player;
 
 
 extern float g_movementHealthRegenerationSpeedScale;
@@ -108,7 +108,7 @@ struct Profile;
 struct Record;
 struct Rider;
 struct Settings;
-struct SharedPlayer;
+struct Player;
 struct Shared_Body;
 struct Shared_Hud;
 struct Shared_Model;
@@ -169,7 +169,7 @@ struct Profile;
 struct Record;
 struct Rider;
 struct Settings;
-struct SharedPlayer;
+struct Player;
 struct Shared_Body;
 struct Shared_Hud;
 struct Shared_Model;
@@ -656,7 +656,7 @@ struct PlayerViewSavedBytes;
 typedef struct PlayerViewSavedBytes PlayerViewSavedBytes;
 
 
-struct SharedPlayer;
+struct Player;
 
 
 

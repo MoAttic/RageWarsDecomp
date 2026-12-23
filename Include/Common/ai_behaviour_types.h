@@ -15,7 +15,7 @@ struct PitchPlayer;
 struct PitchProfile;
 struct PitchTarget;
 struct Player;
-struct SharedPlayer;
+struct Player;
 extern float g_difficultyAimAmountScale;
 
 

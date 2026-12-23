@@ -88,7 +88,7 @@ Parameters:
 ### Action_ActivateBreakableState
 
 ```c
-void Action_ActivateBreakableState(SharedPlayer *actor, void *state);
+void Action_ActivateBreakableState(Player *actor, void *state);
 ```
 
 Requests state 1 and clears actor flags by its kind when its world state bit is set, otherwise requests state 0.
@@ -292,6 +292,6 @@ Parameters:
 
 ## Related
 
-- Uses: [actionai_layouts](../../../Include/Ai/Devices/actionai_layouts.md), [playerai_findtransientplayer](../../../Include/Ai/Player/playerai_findtransientplayer.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [gameplay_sound_table](../../../Include/Common/gameplay_sound_table.md), [listheader](../../../Include/Common/listheader.md), [navigation_node_and_route_views](../../../Include/Common/navigation_node_and_route_views.md), [obj](../../../Include/Common/obj.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
+- Uses: [actionai_layouts](../../../Include/Ai/Devices/actionai_layouts.md), [playerai_findtransientplayer](../../../Include/Ai/Player/playerai_findtransientplayer.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [gameplay_sound_table](../../../Include/Common/gameplay_sound_table.md), [listheader](../../../Include/Common/listheader.md), [navigation_node_and_route_views](../../../Include/Common/navigation_node_and_route_views.md), [obj](../../../Include/Common/obj.md), [world](../../../Include/Common/world.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

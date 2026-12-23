@@ -41,7 +41,7 @@ struct GameSession;
 s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNote *menu) {
 
     s32 ch;
-    SharedPlayer *player;
+    Player *player;
     PakStatusProfile *profile;
     s32 i;
 
@@ -57,7 +57,7 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
     if (g_pakProfileLoaded != 0) {
         player = Playerai_FindPlayerByController(&g_playerViewRenderContext, menu->slot);
         menu->player = player;
-        profile = player->views5D8.view5D8_6.profile;
+        profile = player->profile5D8B;
         profile->flags = g_controllerPakPreviewProfileFlags[0];
         profile->words[0] = g_pakControllerRecord.values[0];
         profile->words[1] = g_pakProfileSavedFirstWord[0];
@@ -67,7 +67,7 @@ s32 Pak_ConfirmProfileOrDeleteNote(void *entry, MenuPakConfirmProfileOrDeleteNot
             profile->name[i] = g_controllerPakPreviewProfileName[i];
         }
         Player_StartPlayerAnimation(player, g_pakPreviewNoteType);
-        Menu_AllocateMenu(MESSAGE_LIST_OF(player->views5DC.view5DC_7.messages), menu, g_characterPreviewMenuRomResource);
+        Menu_AllocateMenu(MESSAGE_LIST_OF(player->messages), menu, g_characterPreviewMenuRomResource);
         return 1;
     }
     if (Note_DeleteNote(ch, g_controllerPakOverwriteNoteIndex) == 0) {

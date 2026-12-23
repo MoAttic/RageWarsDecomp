@@ -77,7 +77,7 @@ Parameters:
 ### Player_UpdateHealthRegeneration
 
 ```c
-void Player_UpdateHealthRegeneration(SharedPlayer *player);
+void Player_UpdateHealthRegeneration(Player *player);
 ```
 
 Regenerates a player's health toward the maximum, quickly under flag 4, otherwise by speed while moving in local play.
@@ -93,7 +93,7 @@ Parameters:
 ### Player_UpdateBodyMovementAndActions
 
 ```c
-void Player_UpdateBodyMovementAndActions(SharedPlayer *player);
+void Player_UpdateBodyMovementAndActions(Player *player);
 ```
 
 Updates a player's body each frame: damage timers, movement collisions, triggers, state changes and ammo and action handling.
@@ -109,7 +109,7 @@ Parameters:
 ### Player_SetPlayerState
 
 ```c
-s32 Player_SetPlayerState(SharedPlayer *player, void *stateContext, s32 state);
+s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state);
 ```
 
 Switches a player to a new state unless the round end rule refuses, running the state's entry handler and loading its timer and parameter.
@@ -262,7 +262,7 @@ Parameters:
 ### Player_UpdateGroundThrustAndBoost
 
 ```c
-void Player_UpdateGroundThrustAndBoost(SharedPlayer *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile);
+void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile);
 ```
 
 Updates player forward, strafe and impulse velocities, accumulates movement and plays the impulse sound.
@@ -280,7 +280,7 @@ Parameters:
 ### Player_UpdateFlyingThrustAndBoost
 
 ```c
-void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,SharedMovement *movementProfile);
+void Player_UpdateFlyingThrustAndBoost(Player *player, LevelActor *body,SharedMovement *movementProfile);
 ```
 
 Updates flying player thrust and impulses, transforms movement into world space and applies descent and roll.
@@ -298,7 +298,7 @@ Parameters:
 ### Player_UpdateWeaponSwayAndBob
 
 ```c
-void Player_UpdateWeaponSwayAndBob(SharedPlayer *player, LevelActor *camera);
+void Player_UpdateWeaponSwayAndBob(Player *player, LevelActor *camera);
 ```
 
 Settles the weapon sway and applies the walking bob unless the player is recoiling.

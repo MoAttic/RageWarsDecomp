@@ -1,4 +1,7 @@
-#include "Common/gfx_initializefrontendservices.h"
+#include "types.h"
+#include "Common/runtime_declarations.h"
+#include "Common/resident_event_handler.h"
+#include "Menu/Gfx/init.h"
 #include "Math/smsmngr_initializescreenmanager.h"
 #include "Ui/Quag/N64_Eng.h"
 #include "Menu/smpframeanim_registerframeanimclass.h"
@@ -14,7 +17,7 @@
 #include "Resmgr/stream.h"
 #include "Common/resourcelockstate.h"
 #include "Ui/ui_address_symbols.h"
-#include "Engine/decmprsr.h"
+#include "types.h"
 #include "Frontend/frontend_openresourcearchive.h"
 #include "Ui/ui_address_symbols.h"
 

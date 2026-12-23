@@ -91,12 +91,14 @@ struct Player {
     u8 playerId; /* 0x3 */
     u8 pad4[4];
     CVector3 pos; /* 0x8 */
-    u8 pad14[0x4];
+    struct Shared_Model * model14; /* +0x14 */
     void * definition; /* 0x18 */
     s32 actorMotionWords[3]; /* +0x1C */
     u8 pad28[0x10];
     s32 movementFlags; /* +0x38 */
-    u8 pad3C[0x14];
+    u8 reservedBytes3C[0x4];
+    f32 emitterFloat; /* +0x40 */
+    u8 reservedBytes44[0xC];
     CVector3 scale; /* 0x50 */
     CQuatern orientation; /* 0x5C */
     f32 heading; /* 0x6C */
@@ -106,7 +108,9 @@ struct Player {
     u16 objectId; /* 0xE4 */
     u8 padE6[0x1A];
     s32 weaponFlags; /* 0x100 */
-    u8 pad104[0xA];
+    f32 idleTime; /* +0x104 */
+    s16 anim; /* +0x108 */
+    u8 reservedBytes10A[0x4];
     s8 animationDone; /* 0x10E */
     u8 pad10F[0x61];
     union {
@@ -115,9 +119,18 @@ struct Player {
     };
     u8 pad2E0[8];
     struct ObjectSceneChangeInstanceModel weaponModel; /* 0x2E8 */
-    u8 pad3CE[0xB6];
+    u8 reservedBytes3CE[0x8A];
+    s32 weaponSelectionContext; /* +0x458 */
+    s32 mirroredHealth; /* +0x45C */
+    u8 reservedBytes460[0x24];
     struct AiBehaviourTable *weaponAnimationTable; /* 0x484 */
-    u8 pad488[0xF0];
+    u8 reservedBytes488[0x4];
+    s8 state48C; /* +0x48C */
+    u8 reservedBytes48D[0x33];
+    void * self; /* +0x4C0 */
+    u8 reservedBytes4C4[0x5F];
+    s8 busy; /* +0x523 */
+    u8 reservedBytes524[0x54];
     s32 weaponAnimationCount; /* 0x578 */
     f32 weaponSpinStep; /* 0x57C: weapon state +0x124 */
     f32 weaponSpin; /* 0x580: weapon state +0x128 */
@@ -126,7 +139,7 @@ struct Player {
     s32 gear; /* 0x594 */
     u8 pad598[4];
     s32 effectResetFlag; /* +0x59C: owned effect completion requests a reset */
-    u8 pad5A0[4];
+    f32 charge; /* +0x5A0 */
     s32 ammoRewardType; /* +0x5A4: ammo granted when the owned effect finishes */
     s32 ammoRewardAmount; /* +0x5A8 */
     u8 pad5AC[0x24];
@@ -134,8 +147,8 @@ struct Player {
     };
     s32 actorState; /* +0x5D0 */
     s32 slot; /* 0x5D4 */
-    struct AiProfile * profile; /* 0x5D8 */
-    struct GameplayCamera *camera; /* 0x5DC: the camera following this player */
+    union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; }; /* 0x5D8 */
+    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; char * messages; struct TurretRiderTargetView * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
     s32 state; /* 0x5E0 */
     s32 health; /* 0x5E4 */
     u16 healthFraction; /* +0x5E8 */
@@ -153,34 +166,38 @@ struct Player {
     s32 roundStateC; /* 0x640 */
     u8 eventCounters[2][6]; /* +0x644, +0x64A: round-reset counters */
     s16 pose; /* 0x650 */
-    u8 pad652[6];
+    s16 previous; /* +0x652 */
+    s16 prevState; /* +0x654 */
+    u8 reservedBytes656[0x2];
     union { f32 poseTimer; s32 poseStride; }; /* 0x658: the controller reset clears it as a word */
-    u8 pad65C[4];
+    s32 savedStateTimer; /* +0x65C */
     s32 flags660; /* 0x660 */
     s32 sequenceFlags; /* +0x664: motion-transition and short-sequence gates */
     s32 reservedWord668; /* +0x668: cleared when the controller initializes */
-    s32 reservedWord66C; /* +0x66C: cleared when the controller initializes */
+    union { s32 reservedWord66C; f32 movementTimeScale; }; /* +0x66C: cleared when the controller initializes */
     f32 damageCooldown; /* 0x670 */
     f32 europeanEffectTimer; /* 0x674: Pickup_ApplyEuropeanExtendedPowerup, powerup 1801 */
     f32 rangeTimer; /* 0x678: Player_UpdatePlayerEffectLights */
     struct CDLight_t *rangeNodes[3]; /* 0x67C: created by Gdynlight_AllocateLightNode */
     u8 tuning[16]; /* 0x688 */
-    void *weaponAnimation; /* 0x698 */
+    union { void *weaponAnimation; struct Controller * controller698; char * emitter; char * title; }; /* 0x698 */
     f32 steer; /* 0x69C */
     f32 pitch; /* 0x6A0 */
     f32 strafe; /* 0x6A4 */
     f32 forward; /* 0x6A8 */
     s32 inputFlags; /* 0x6AC */
     s32 actionFlags; /* 0x6B0 */
-    u8 pad6B4[0xC];
+    u8 reservedBytes6B4[0x4];
+    s32 input6B8; /* +0x6B8 */
+    u8 reservedBytes6BC[0x4];
     f32 stick; /* 0x6C0 */
     f32 lateralSpeed; /* +0x6C4: leap direction and landing damping */
     f32 landing; /* 0x6C8 */
-    s32 landingLateral; /* 0x6CC */
+    union { s32 landingLateral; f32 lastVelY; }; /* 0x6CC */
     s32 active; /* 0x6D0 */
-    s32 activeElapsed;
-    s32 activeBlend;
-    s32 activeResidual;
+    union { s32 activeElapsed; f32 forwardBoostSpeed; };
+    union { s32 activeBlend; f32 boostStrength; };
+    union { s32 activeResidual; f32 boostCooldown; };
     f32 movementScale; /* 0x6E0 */
     f32 jumpDelay; /* +0x6E4: grounded jump delay */
     CVector3 previousPosition; /* 0x6E8 */
@@ -203,8 +220,8 @@ struct Player {
     f32 forwardOffset; /* 0x744: weapon forward offset (z) */
     union { CVector3 velocity; Triple velocityWords; }; /* 0x748: the controller reset clears it as words */
     f32 velocityScale; /* 0x754 */
-    s32 state758;
-    s32 state75C;
+    union { s32 state758; f32 bobStrength; };
+    union { s32 state75C; f32 bobSpeed; };
     CQuatern cameraOrientation; /* +0x760: copied from the following camera at HUD initialization */
     s16 weapon; /* 0x770 */
     u8 pad772[2];
@@ -224,7 +241,7 @@ struct Player {
     union { s32 reservedWord7B0; f32 reservedFloat7B0; }; /* +0x7B0: source of the zero vector and float resets */
     s32 reservedWord7B4; /* +0x7B4 */
     s32 reservedWord7B8; /* +0x7B8: set to -1 when the controller initializes */
-    s32 cinemaTimer; /* 0x7BC */
+    union { s32 cinemaTimer; f32 timer; }; /* 0x7BC */
     f32 reservedFloat7C0; /* +0x7C0 */
     f32 reservedFloat7C4; /* +0x7C4 */
     f32 reservedFloat7C8; /* +0x7C8 */
@@ -240,16 +257,19 @@ struct Player {
     f32 modelDistance; /* +0x7F8: horizontal angle of model-effect displacement */
     void *effectModel; /* +0x7FC: model entry returned for the effect */
     CVector3 effectPosition; /* +0x800: model-effect origin */
-    s32 controllerEnabled; /* 0x80C */
-    u8 pad810[0x28];
+    union { s32 controllerEnabled; struct Mount * mount; }; /* 0x80C */
+    s32 kind810; /* +0x810 */
+    Triple offset; /* +0x814 */
+    u8 reservedBytes820[0x18];
     f32 reservedFloat838; /* +0x838 */
     f32 reservedFloat83C; /* +0x83C */
-    f32 recoveryTime; /* +0x840: Playerai_ApplyDamageOverTime tick accumulator */
+    union { f32 recoveryTime; s32 surfaced; }; /* +0x840: Playerai_ApplyDamageOverTime tick accumulator */
     u8 pad844[4];
     s32 collisionState; /* +0x848: landing / damage reaction state */
-    u8 pad84C[4];
+    s32 periodicTick; /* +0x84C */
     s32 shortSequenceState; /* +0x850: gates the short round-end sequence */
-    u8 pad854[8];
+    f32 effectCountdown; /* +0x854 */
+    u8 reservedBytes858[0x4];
     s32 playerStateDirty; /* +0x85C: menu controller-profile state needs refresh */
     f32 roundEndWait; /* +0x860: elapsed round-end wait */
     s32 reservedWord864; /* +0x864: cleared at spawn */
@@ -257,14 +277,16 @@ struct Player {
     s32 animation; /* 0x86C */
     s32 secondEffectId; /* 0x870 */
     u8 pad874[4];
-    PlayerHudEffect hud; /* 0x878 */
+    union { PlayerHudEffect hud; Shared_Effect effect; }; /* 0x878 */
     u8 pad934[4];
     s32 weaponBusy; /* 0x938 */
     u8 pad93C[0x37C];
     s32 weaponLocked; /* 0xCB8 */
     u8 padCBC[4];
     s32 pendingWeapon; /* 0xCC0: weapon to switch to (Player_AddAmmo_PickupApplyspecialpickup, Pickup_HandlePowerWeaponPickup) */
-    u8 padCC4[0xD40 - 0xCC4];
+    u8 reservedBytesCC4[0x8];
+    s32 teamWheel; /* +0xCCC */
+    u8 reservedBytesCD0[0x70];
     CItemMenu itemMenu; /* +0xD40 */
     u8 padMenuEnd[0xE2C - 0xD40 - sizeof(CItemMenu)];
     struct COverlay hudMovers[15]; /* +0xE2C: round-reset HUD widgets */
@@ -273,13 +295,13 @@ struct Player {
     s32 lockState; /* 0x11B8 */
     void *firstHandle; /* 0x11BC */
     void *secondHandle; /* 0x11C0 */
-    s32 killCount; /* 0x11C4 */
+    union { s32 killCount; f32 soundTime; }; /* 0x11C4 */
     u8 pad11C8[4];
     s32 reservedWord11CC; /* +0x11CC: cleared on pool initialization */
     u8 pad11D0[8];
     f32 cooldown; /* 0x11D8 */
     f32 impulse; /* +0x11DC: accumulated impulse */
-    u8 pad11E0[4];
+    f32 timeScale; /* +0x11E0 */
     f32 pending; /* 0x11E4 */
     s32 reservedWord11E8; /* +0x11E8: cleared on pool initialization */
     f32 glow; /* 0x11EC: Geometry_DrawCharacterEffectParts */
@@ -295,19 +317,20 @@ struct Player {
     s32 projectileBase; /* +0x121C: ammo-drop definition group */
     s32 projectileIndex; /* +0x1220: alternating ammo-drop slot */
     void *projectiles[2]; /* +0x1224: Pickup_DispatchHandler clears lock-on targets */
-    s32 reactionFlags; /* 0x122C */
-    s32 reservedWord1230; /* +0x1230: cleared on death */
-    s32 reservedWord1234; /* +0x1234: cleared on death */
-    s32 reservedWord1238; /* +0x1238: set to -1 on death */
+    union { s32 reactionFlags; u32 flags; }; /* 0x122C */
+    union { s32 reservedWord1230; f32 fxTime; }; /* +0x1230: cleared on death */
+    union { s32 reservedWord1234; f32 fxSpeed; }; /* +0x1234: cleared on death */
+    union { s32 reservedWord1238; s32 fxStage; }; /* +0x1238: set to -1 on death */
     u8 color[3]; /* 0x123C: Player_DrawPlayerBodyAndWeapon */
     u8 pad123F;
-    f32 opacity; /* 0x1240 */
-    u8 pad1244[0x12C0 - 0x1244];
+    union { f32 opacity; f32 fxLevel; }; /* 0x1240 */
+    f32 rightAxisValue; /* +0x1244 */
+    u8 reservedBytes1248[0x78];
     f32 reserve; /* +0x12C0: reserve depleted before damage dispatch */
     s32 reservedWord12C4; /* +0x12C4: cleared on pool initialization */
     s32 reservedWord12C8; /* +0x12C8: cleared on pool initialization */
     s32 reset12CC[8]; /* +0x12CC: pool-initialized record words */
-    struct Player *partner; /* 0x12EC: Player_FormatPlayerPartnerStatus */
+    union { struct Player *partner; s32 reservedWord12EC; }; /* 0x12EC: Player_FormatPlayerPartnerStatus */
     u32 partnerStatus; /* 0x12F0: localized partner-status selector */
     s32 reset12F4[8]; /* +0x12F4: pool-initialized record words */
     u8 pad1314[0x20];
@@ -318,7 +341,7 @@ struct Player {
     u8 messageHistory[5][0x15]; /* +0x1344: circular message text buffers */
     u8 pad13AD[3];
     s32 messageIndex; /* +0x13B0: circular message slot */
-    void *animationTable; /* 0x13B4 */
+    union { void *animationTable; struct Mode * actionDefinitions; struct Shared_StateInfo * states; struct StateInfo * states13B4; }; /* 0x13B4 */
     s32 weaponChanged; /* +0x13B8: Weaponai_ApplyWeaponSwitch */
     s32 secondaryChanged; /* +0x13BC */
     s32 specialChanged; /* +0x13C0 */
@@ -326,12 +349,12 @@ struct Player {
     u8 pad13C5[3];
     s32 overkill; /* 0x13C8: Player_ApplyPlayerDamage, Player_DrawPlayerBodyAndWeapon */
     u8 pad13CC[8];
-    s32 toggle; /* 0x13D4 */
-    void *reactionOwner; /* 0x13D8 */
+    union { s32 toggle; s32 toggleState; }; /* 0x13D4 */
+    union { void *reactionOwner; struct Held * held; }; /* 0x13D8 */
     u8 pad13DC[4];
     struct Player *effectSource; /* +0x13E0: Player_StartSourceEffect */
     s32 attachedSpecialEffectCount; /* +0x13E4: limited type 298/306 contact attachment */
-    s32 scoreResetFlag; /* 0x13E8 */
+    union { s32 scoreResetFlag; s32 messageIndex13E8; }; /* 0x13E8 */
     u8 effectPayload[100]; /* +0x13EC: formatted source-effect message */
     s32 computer; /* 0x1450 */
     struct AiController * controller; /* 0x1454 */
@@ -356,6 +379,8 @@ struct Player {
 
 
 
+typedef struct Player Player;
+
 extern struct Player *g_playerSequenceActor;
 
 
@@ -371,8 +396,6 @@ struct ScreenMessageTextView {
 #include "Common/screenmessagesubstitution.h"
 
 
-struct Player;
-typedef struct Player Player;
 
 
 struct Course;

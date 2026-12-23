@@ -14,7 +14,7 @@ typedef struct Shared_MenuSelection {
  */
 typedef struct Shared_MenuHandle {
     u8 reservedPrefix[0x1C];
-    struct SharedPlayer *owner;
+    struct Player *owner;
     struct Shared_MenuSelection *selection;
 } Shared_MenuHandle;
 /**

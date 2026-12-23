@@ -320,10 +320,21 @@ Parameters:
 ### Particle_GetPlayerTargetDistanceSquared
 
 ```c
-static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *particle, SharedPlayer *player);
+static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *particle, Player *player);
 ```
 
-No docblock yet.
+Squared distance from the particle to a player's position.
+
+Behavior:
+
+- The target is raised by half the player's height unless the particle is type 0x40F.
+
+Parameters:
+
+- `particle`: Particle that measures the distance.
+- `player`: Player that is the target.
+
+Returns: Squared distance to the target.
 
 ### Particle_Update
 

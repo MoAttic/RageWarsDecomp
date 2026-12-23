@@ -209,6 +209,6 @@ Returns: The field value.
 
 ## Related
 
-- Uses: [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md)
+- Uses: [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [breakable_hits](../../../Include/Common/breakable_hits.md), [game_session](../../../Include/Common/game_session.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md)
 - Used By: none
 - Related Blobs: none

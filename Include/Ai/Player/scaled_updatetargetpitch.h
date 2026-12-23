@@ -4,7 +4,7 @@
 struct AiBehaviourTable;
 struct AiController;
 struct Brain;
-struct SharedPlayer;
+struct Player;
 struct AiController;
 void Scaled_ClearAuxiliaryBehaviorState(struct AiController *controller);
 void Scaled_ClearNodeQueue(struct AiController *controller);
@@ -25,7 +25,7 @@ extern f32 Scaled_UpdateDifficultyAimJitter(void *aiController);
 
 extern void Scaled_SetPitchFromAngle(struct AiController *controller, float amount, s32 rate);
 extern void Scaled_SetBehaviorTable(struct AiController *object, struct AiBehaviourTable *value);
-extern void Scaled_HandlePlayerTimeout(struct SharedPlayer **brain);
+extern void Scaled_HandlePlayerTimeout(struct Player **brain);
 
 extern void Nav_UpdatePlayerSteering(struct AiController *controller);
 

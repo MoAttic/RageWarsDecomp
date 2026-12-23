@@ -6,7 +6,10 @@
 #include "Engine/gregion.h"
 #include "Engine/scene_drawtransitioncoloroverlay.h"
 #include "Particle/ghot_dispatchattachmenteffects_data.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 #include "Engine/session.h"
 #include "Engine/Animpool/animpool_spawnsceneeffect.h"
 

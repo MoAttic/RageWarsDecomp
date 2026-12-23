@@ -263,7 +263,17 @@ Parameters:
 static inline void *body_setup(char *obj);
 ```
 
-No docblock yet.
+Spawns and initializes an actor with model, transforms, collision body, effects and default bounds.
+
+Behavior:
+
+- A new actor gets its model, transforms, collision body, effects and default bounds.
+
+Parameters:
+
+- `obj`: Object record to set up.
+
+Returns: The initialized actor body.
 
 ### Gobjinst_ProbeActorMovement
 

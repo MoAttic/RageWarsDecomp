@@ -66,15 +66,26 @@ Parameters:
 ### max_ammo
 
 ```c
-static inline s32 max_ammo(SharedPlayer *player, s32 type);
+static inline s32 max_ammo(Player *player, s32 type);
 ```
 
-No docblock yet.
+Returns the ammunition capacity of a type.
+
+Behavior:
+
+- The ammunition capacity of the player is looked up for the type.
+
+Parameters:
+
+- `player`: Player whose capacity is read.
+- `type`: Ammunition type.
+
+Returns: Capacity under the same rule as Player_IsAmmoPickupBelowCapacity.
 
 ### Player_GiveAmmoWithMessage
 
 ```c
-void Player_GiveAmmoWithMessage(SharedPlayer *player, s32 type, s32 amount);
+void Player_GiveAmmoWithMessage(Player *player, s32 type, s32 amount);
 ```
 
 Adds ammo to a player up to its cap and posts a pickup message.
@@ -159,7 +170,7 @@ Returns: always 1.
 ### Playerai_BeginHeldAlternateFire
 
 ```c
-void Playerai_BeginHeldAlternateFire(struct SharedPlayer *actor);
+void Playerai_BeginHeldAlternateFire(struct Player *actor);
 ```
 
 Starts held alternate fire for a player who is not already holding it.

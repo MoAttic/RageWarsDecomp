@@ -6,7 +6,10 @@
 #include "Frontend/menu_image.h"
 #include "Common/statepair.h"
 #include "Menu/event.h"
-#include "Ui/pakinterface_handlenextpanelselection.h"
+#include "Frontend/frontend.h"
+#include "types.h"
+struct MenuWidget;
+#include "SmpOverlay/smp_overlay.h"
 #include "Menu/Optiontransition/optiontransition_symbols.h"
 #include "Menu/optiontransition.h"
 #include "Control/control_cycleactorsnapshotmode.h"

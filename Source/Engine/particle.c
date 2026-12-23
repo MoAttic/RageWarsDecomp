@@ -27,7 +27,8 @@
 #include "Engine/defs.h"
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Render/weapon_initializechargeandstartupcues_data.h"
-#include "Engine/mattable.h"
+#include "types.h"
+#include "Render/rangenode.h"
 #if defined(VERSION_EU)
 #endif
 #if defined(VERSION_EU)
@@ -1043,11 +1044,16 @@ void Particle_ApplyImpactResponse(Shared_Particle *particle);
 
 void Particle_SpawnInterpolatedTrail(Shared_Particle *actor);
 
-/* Squared distance from the particle to a player's position, raised by half the player's height unless the particle
- * is type 0x40F. */
-static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *particle, SharedPlayer *player) {
+/**
+ * Squared distance from the particle to a player's position.
+ * @param particle Particle that measures the distance.
+ * @param player Player that is the target.
+ * @return Squared distance to the target.
+ * @behavior The target is raised by half the player's height unless the particle is type 0x40F.
+ */
+static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *particle, Player *player) {
     CVector3 pos;
-    pos = player->views0.view8_3.pos;
+    pos = player->pos;
     if (particle->inst.type != 1039) {
         pos.y += Gobjinst_GetActorHeight(player) * 0.5f;
     }
@@ -1086,7 +1092,7 @@ void Particle_Update(Shared_Particle *particle) {
     Box bounds;
     LevelActor *owner;
     LevelActor *target;
-    SharedPlayer *player;
+    Player *player;
     f32 savedStep;
     f32 extent;
     f32 boxSpan; /* the larger scaled size, then the box height */
@@ -1298,7 +1304,7 @@ void Particle_Update(Shared_Particle *particle) {
             if (done) {
                 player = NULL;
             } else {
-                player = player->views16E0.view16E0_1.next;
+                player = player->next;
             }
         }
     }
@@ -3563,7 +3569,7 @@ struct CGameDynamicLight_t;
 void Particle_MarkCrowdedActor(s32 particleContext, Shared_Particle *actor, Shared_Particle **others, s32 count) {
     CVector3 delta;
     Shared_World *world;
-    SharedPlayer *player;
+    Player *player;
     s32 i;
     s32 objectCount;
 
@@ -3578,9 +3584,9 @@ void Particle_MarkCrowdedActor(s32 particleContext, Shared_Particle *actor, Shar
             }
         }
     }
-    for (player = g_transientPlayerList.actorList; player != 0; player = player->views16E0.view16E0_1.next) {
-        if ((void *)actor->owner != (void *)player && player->views5E4.view5E4_2.health > 0) {
-            Graphu64_SubtractVectors(&delta, &player->views0.view8_4.position, &actor->inst.pos);
+    for (player = g_transientPlayerList.actorList; player != 0; player = player->next) {
+        if ((void *)actor->owner != (void *)player && player->health > 0) {
+            Graphu64_SubtractVectors(&delta, &player->pos, &actor->inst.pos);
             if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z <= 65536.0f) {
                 actor->life = 1;
                 return;

@@ -15,7 +15,7 @@
 #include "types.h"
 #include "types.h"
 #include "System/sound_context_music_and_voice_control.h"
-#include "System/sound_context_lock_and_activity.h"
+#include "Common/soundinfo.h"
 #include "Engine/Audio/AUDIOMGR.h"
 #include <platform_sdk.h>
 #include "libgultra.h"

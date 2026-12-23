@@ -20,7 +20,7 @@ struct PlayerBodyPositionYawView {
 };
 typedef struct PlayerBodyPositionYawView PlayerBodyPositionYawView;
 
-struct SharedPlayer;
+struct Player;
 struct PlayerBodyPositionYawView;
-void Playerai_UpdateMountedMovement(struct SharedPlayer *player,struct PlayerBodyPositionYawView *body);
+void Playerai_UpdateMountedMovement(struct Player *player,struct PlayerBodyPositionYawView *body);
 #endif

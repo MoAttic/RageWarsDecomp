@@ -16,10 +16,10 @@ typedef struct Desc Desc;
 
 #include "types.h"
 struct PlayerGroundContactView;
-struct SharedPlayer;
+struct Player;
 struct Player;
 struct ViewTuning;
-extern void Player_UpdateBodyMovementAndActions(struct SharedPlayer *player);
+extern void Player_UpdateBodyMovementAndActions(struct Player *player);
 extern void Player_UpdateViewAngles(struct Player *player, struct Player *body, struct ViewTuning *tuning);
 extern s32 Player_TryEnterHitReactionState(void *player, void *bodyActor);
 extern s32 Player_TryThrowSelectedActor(void *playerObject, void *positionObject, s32 *stateFlags);

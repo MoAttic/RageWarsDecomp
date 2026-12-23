@@ -445,7 +445,7 @@ Note: Retail bug: Frag Tag stores a score limit of 0, so every score meets the l
 ### player_at
 
 ```c
-static inline SharedPlayer *player_at(PlayerWorldActorTables *world, u32 index);
+static inline Player *player_at(PlayerWorldActorTables *world, u32 index);
 ```
 
 Returns the player at an index of the world's player list, or null past its end.

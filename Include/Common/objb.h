@@ -24,7 +24,7 @@ struct CDLight_t {
 
 struct CollisionBuildVertex;
 struct LevelPlacedActorRecord;
-struct SharedPlayer;
+struct Player;
 struct Shared_Placed;
 
 
@@ -269,5 +269,5 @@ extern void SetN64_TransposeRecords(void *src, void *dst, s32 copyBack);
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern s32 g_spawnReferenceFloorPolygon;
-extern void Player_InitActorParts(struct SharedPlayer *player, struct LevelPlacedActorRecord *rec, s32 mode, s32 index);
+extern void Player_InitActorParts(struct Player *player, struct LevelPlacedActorRecord *rec, s32 mode, s32 index);
 #endif

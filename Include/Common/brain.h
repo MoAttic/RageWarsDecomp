@@ -2,7 +2,7 @@
 #define COMMON_BRAIN_H
 #include "types.h"
 
-struct SharedPlayer;
+struct Player;
 struct Actor;
 struct Behaviour;
 
@@ -10,7 +10,7 @@ struct Behaviour;
  * @behavior Holds computer-player state shared by the frame, pursuit and close-attack updates, including route nodes, goals, target and timers.
  */
 typedef struct Brain {
-    struct SharedPlayer *player;
+    struct Player *player;
     s32 start; /* 0x4 */
     s32 route; /* 0x8 */
     s32 destination; /* 0xC */

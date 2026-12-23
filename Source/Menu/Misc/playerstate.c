@@ -374,7 +374,7 @@ struct Field;
 #endif
 
 s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHandle *holder) {
-    s32 value = holder->owner->views5D8.view5D8_9.profile->quantity;
+    s32 value = holder->owner->profile5D8->quantity;
     char *text;
 
     if (value == 0) {
@@ -490,12 +490,12 @@ s32 CMenuProfile_ProfileModeReturnZero(void) {
 #if !(defined(VERSION_DE))
 /* Handles the team option of a menu: unless Control_IsAButtonPressed_Character reports the confirm input, it steps the owner's team a field through Menu_StepValue between 1 and 18, applies it with Player_StartPlayerAnimation_CmenuprofileUpdateplayeranimationchoice and redraws it with Menu_SelectPreviewModel, returning zero; on confirm it applies the team, plays the sound g_profilePlayerAnimationChoices gives for the player's slot at 0x5E0 and shows the resource g_characterPreviewMenuRomResource_CmenuprofileUpdateplayeranimationchoice through Menu_AllocateMenu, returning one. */
 s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext) {
-    SharedPlayer *player = menu->player;
-    struct AiProfile *settings = player->views5D8.view5D8_7.settings;
+    Player *player = menu->player;
+    struct AiProfile *settings = player->settings;
 
     if (Control_IsAButtonPressed(menu->input) != 0) {
         Player_StartPlayerAnimation(player, settings->character);
-        SoundElement_PlayFlatSound(g_profilePlayerAnimationChoices[player->views5DC.view5E0_10.slot].mode);
+        SoundElement_PlayFlatSound(g_profilePlayerAnimationChoices[player->state].mode);
         Menu_AllocateMenu(menuContext, menu, g_characterPreviewMenuRomResource);
         return 1;
     }

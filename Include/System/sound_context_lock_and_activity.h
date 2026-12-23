@@ -1,4 +1,0 @@
-#ifndef SYSTEM_SOUND_CONTEXT_LOCK_AND_ACTIVITY_H
-#define SYSTEM_SOUND_CONTEXT_LOCK_AND_ACTIVITY_H
-#include "Common/soundinfo.h"
-#endif

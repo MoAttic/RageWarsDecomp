@@ -2,7 +2,7 @@
 #define COMMON_PLAYER_ACTION_AND_POSE_VIEWS_H
 struct Actor126;
 struct Object126;
-struct SharedPlayer;
+struct Player;
 #ifndef PLAYER_ACTION_AND_POSE_DECLARATIONS_H
 #define PLAYER_ACTION_AND_POSE_DECLARATIONS_H
 #include "types.h"
@@ -37,11 +37,11 @@ typedef struct Object126 Object126;
 
 
 
-extern int Playerai_IsStateFifteen(struct SharedPlayer *player);
+extern int Playerai_IsStateFifteen(struct Player *player);
 
 extern float Playerai_SumActivePlayerDistances(void * roundContext, float * point);
 
-struct SharedPlayer;
+struct Player;
 
 extern float g_playerBodyFlagStatePitchOffset;
 
@@ -70,7 +70,7 @@ extern void Playerai_ResetPlayerWeaponLock(void *lockedPlayerState);
 
 extern float g_playerOffsetMarkerScale;
 
-struct SharedPlayer;
+struct Player;
 
 
 
@@ -150,7 +150,7 @@ extern float g_playerActionBlendMinimumRise;
 
 extern float k_playeraiForceMarkerActorOffset;
 
-extern s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player);
+extern s32 Playerai_IsStateThreeLowerAnimationGroup(struct Player *player);
 
 extern void Playerai_ApplyLinkedProjectileStatus(void * linkedActor, int statusArg, int projectileEvent);
 
@@ -183,7 +183,7 @@ extern void Playerai_ReleaseMarkerSlot(void *ownerActor, s32 *markerSlot);
 
 
 
-extern s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player);
+extern s32 Playerai_IsStateThreeUpperAnimationGroup(struct Player *player);
 
 struct PlayerRangedPitchEventView;
 typedef struct PlayerRangedPitchEventView PlayerRangedPitchEventView;

@@ -21,7 +21,7 @@
 #include "Menu/Items/game_and_player_options.h"
 #include "Common/game_session.h"
 #include "Ai/Nav/farthest.h"
-#include "Fx/contpad_initcontrollerinput.h"
+#include "types.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/list.h"
 #include "Cache/cache_allocateresourceat.h"
@@ -81,7 +81,7 @@
  * @param index Slot index, unused.
  * @behavior A player and its weapon part start with their callbacks and flags and the placed scale.
  */
-void Player_InitActorParts(SharedPlayer *player, LevelPlacedActorRecord *rec, s32 mode, s32 index) {
+void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode, s32 index) {
     char *actor = (char *)player;
     Player *record = (Player *)player;
     u32 flags;
@@ -108,7 +108,7 @@ void Player_InitActorParts(SharedPlayer *player, LevelPlacedActorRecord *rec, s3
         record->actorParts[0].update = ACTORPART_ACTION;
     }
     record->actorParts[1].controller = actor;
-    Gobjinst_InitializePlacedActor(((char *)&((SharedPlayer *)actor)->views1C.view2E8_27.weapon), rec, (void *)mode, 0);
+    Gobjinst_InitializePlacedActor(((char *)&((Player *)actor)->actorParts[1]), rec, (void *)mode, 0);
     record->actorParts[1].controllerUpdate = ACTORPART_PART1_T28C;
     record->actorParts[1].animationMarker = -1;
     record->actorParts[1].flags |= 0x200000;
@@ -120,8 +120,8 @@ void Player_InitActorParts(SharedPlayer *player, LevelPlacedActorRecord *rec, s3
     record->actorParts[1].projectileContactCallback = (void (*)(LevelActor *, s32 *, void *))ACTORPART_T288;
     record->selectedAction = -1;
     record->actorParts[1].flags &= 0xFFFEFFFF;
-    Actor_RequestActorState(((char *)&((SharedPlayer *)actor)->views1C.view2E8_27.weapon), ((char *)&((SharedPlayer *)actor)->views1C.view458_29.ammo), 0);
-    Weaponai_ApplyWeaponSwitch(((char *)&((SharedPlayer *)actor)->views1C.view2E8_27.weapon), ((char *)&((SharedPlayer *)actor)->views1C.view458_29.ammo));
+    Actor_RequestActorState(((char *)&((Player *)actor)->actorParts[1]), ((char *)&((Player *)actor)->actorParts[1].behaviorFlags), 0);
+    Weaponai_ApplyWeaponSwitch(((char *)&((Player *)actor)->actorParts[1]), ((char *)&((Player *)actor)->actorParts[1].behaviorFlags));
     Player_UpdatePlayerCamera(actor, actor);
     if (record->camera != 0) {
         Cinema_UpdateSequenceTrack(record->camera);
@@ -157,8 +157,8 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
     } else {
         ((Player *)actor)->camera = 0;
     }
-    TeamSelect_ResetWeaponWheel((char *)&((SharedPlayer *)((Player *)actor))->views5E8.view938_128.strokes);
-    TeamSelect_ResetTeamWheel((char *)&((SharedPlayer *)((Player *)actor))->views5E8.viewCCC_164.teamWheel);
+    TeamSelect_ResetWeaponWheel((char *)&((Player *)((Player *)actor))->weaponBusy);
+    TeamSelect_ResetTeamWheel((char *)&((Player *)((Player *)actor))->teamWheel);
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
     for (i = 1; i < 22; i++) {
         ((Player *)actor)->actions[i][0] = 0;
@@ -258,7 +258,7 @@ void Player_ResetPlayerForRound(void *actor, s32 character, s32 force_active) {
  * @param actor Shared player whose HUD, movers and links are initialized.
  * @behavior A player's hud, movers and counters start fresh, and a local player gets its model and profile weapon unlocks.
  */
-void Player_InitActorHudState(SharedPlayer *actor) {
+void Player_InitActorHudState(Player *actor) {
     char *widget;
     PlayerHudEffect *hud;
     s32 enabled;
@@ -342,8 +342,8 @@ void Player_InitActorHudState(SharedPlayer *actor) {
     ((Player *)actor)->projectiles[1] = 0;
     ((Player *)actor)->projectiles[0] = 0;
     Cinema_ClearPlaybackFlag();
-    if (actor->views0.view14_6.model != 0) {
-        Link_DispatchObjectLinks(actor->views0.view14_6.model, 1, actor);
+    if (actor->model14 != 0) {
+        Link_DispatchObjectLinks(actor->model14, 1, actor);
     }
     Cinema_SetPlaybackFlag();
 }
@@ -445,28 +445,28 @@ void Player_ResetRespawnedPlayer(struct RespawnPlayer *player) {
  * @param player Shared player to place.
  * @behavior A player begins its round with its laps and run type, reset and placed at its spawn point.
  */
-void Player_PlacePlayerForRound(SharedPlayer *player) {
+void Player_PlacePlayerForRound(Player *player) {
     s32 scale;
 
     scale = (g_playerCount >= 2) * 2;
     if (g_gameSettings.local != 0) {
-        if (g_gameControllerMode == 1 && player->views1450.view1450_1.computer == 0) {
-            player->views133C.view133C_1.laps = ((u8)Player_GetLevelProgress(&g_localPlayerProfiles[player->views1C.view5D4_46.slot], player->views5D8.view5D8_1.record->characterId) >> 1) + 1;
+        if (g_gameControllerMode == 1 && player->computer == 0) {
+            player->countdown = ((u8)Player_GetLevelProgress(&g_localPlayerProfiles[player->slot], player->record->characterId) >> 1) + 1;
         }
-        if (g_gameControllerMode == 4 && player->views1450.view1450_1.computer == 0 && g_currentStagePreset != 0) {
-            player->views133C.view133C_1.laps = g_currentStagePreset->laps;
+        if (g_gameControllerMode == 4 && player->computer == 0 && g_currentStagePreset != 0) {
+            player->countdown = g_currentStagePreset->laps;
         }
-        player->views5E8.view5EA_4.runType = 1;
+        player->respawnHealth = 1;
     } else {
-        player->views5E8.view5EA_4.runType = 3;
+        player->respawnHealth = 3;
     }
-    player->views13C8.view13C8_1.w13C8 = 0;
+    player->overkill = 0;
     Player_ResetRespawnedPlayer(player);
-    player->views5E8.view85C_120.w85C = 0;
-    if (player->views5DC.view5E0_9.state == 12 && player->views1450.view1450_1.computer != 0 && g_activeLinkSequenceId == 9) {
+    player->playerStateDirty = 0;
+    if (player->state == 12 && player->computer != 0 && g_activeLinkSequenceId == 9) {
         Player_PlacePlayerAtSpawnPoint(player, 3101, scale, 1);
     } else {
-        Player_PlacePlayerAtSpawnPoint(player, player->views5E8.view5EC_6.model, scale, 1);
+        Player_PlacePlayerAtSpawnPoint(player, player->model, scale, 1);
     }
 }
 
@@ -559,7 +559,7 @@ void Player_InitializePlayerPool(CPlayerPool *pool, s32 count, s32 force_active)
 
     Player_AllocPlayerList(pool, count);
     for (i = 0; i < pool->count; i++) {
-        List_AppendIntrusive(&pool->m_FreeList, pool->m_Players + i * sizeof(SharedPlayer));
+        List_AppendIntrusive(&pool->m_FreeList, pool->m_Players + i * sizeof(Player));
     }
 
     for (i = 0; i < pool->count; i++) {
@@ -585,10 +585,10 @@ initialize_object:
             ((struct Player *)(object))->computer = ((CPlayerOptions *)(entry))->isBot;
             ((struct Player *)(object))->actorState = 0;
             if (((struct Player *)(object))->computer != 0) {
-                ContPad_InitControllerInput((char *)&((SharedPlayer *)object)->views5E8.view688_33.body, g_botControllerProfile);
+                ContPad_InitControllerInput((char *)&((Player *)object)->tuning, g_botControllerProfile);
                 ((struct Player *)(object))->slot = ((CPlayerOptions *)(entry))->controller;
             } else {
-                ContPad_InitControllerInput((char *)&((SharedPlayer *)object)->views5E8.view688_33.body, (u8 *)g_controllerProfiles + attribute_offset);
+                ContPad_InitControllerInput((char *)&((Player *)object)->tuning, (u8 *)g_controllerProfiles + attribute_offset);
                 ((struct Player *)(object))->slot = i;
             }
             owner = ((struct Player *)(object))->controller;
@@ -641,10 +641,10 @@ initialize_object:
         ((struct Player *)(object))->computer = ((CPlayerOptions *)(entry))->isBot;
         ((struct Player *)(object))->actorState = 0;
         if (((struct Player *)(object))->computer != 0) {
-            ContPad_InitControllerInput((char *)&((SharedPlayer *)object)->views5E8.view688_33.body, g_botControllerProfile);
+            ContPad_InitControllerInput((char *)&((Player *)object)->tuning, g_botControllerProfile);
             ((struct Player *)(object))->slot = ((CPlayerOptions *)(entry))->controller;
         } else {
-            ContPad_InitControllerInput((char *)&((SharedPlayer *)object)->views5E8.view688_33.body, &g_controllerProfiles[roster_index]);
+            ContPad_InitControllerInput((char *)&((Player *)object)->tuning, &g_controllerProfiles[roster_index]);
             ((struct Player *)(object))->slot = roster_index;
         }
         owner = ((struct Player *)(object))->controller;
@@ -759,10 +759,10 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, PlayerSettingsRec
     ((Player *)player)->actorState = 0;
     ((Player *)player)->computer = computer;
     if (computer != 0) {
-        ContPad_InitControllerInput((char *)&((SharedPlayer *)player)->views5E8.view688_33.body, g_botControllerProfile);
+        ContPad_InitControllerInput((char *)&((Player *)player)->tuning, g_botControllerProfile);
         ((Player *)player)->slot = record->slot;
     } else {
-        ContPad_InitControllerInput((char *)&((SharedPlayer *)player)->views5E8.view688_33.body, &g_controllerProfiles[slot]);
+        ContPad_InitControllerInput((char *)&((Player *)player)->tuning, &g_controllerProfiles[slot]);
         ((Player *)player)->slot = slot;
     }
     ((Player *)player)->profile = (void *)record;

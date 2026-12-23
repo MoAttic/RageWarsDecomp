@@ -11,7 +11,7 @@
 struct SharedMovement;
 struct ForcePlayer;
 struct Record;
-struct SharedPlayer;
+struct Player;
 struct ObjRecV5;
 typedef struct ObjRecV5 ObjRecV5;
 
@@ -181,7 +181,7 @@ struct WorldWeaponsUpdateWorldPlayers;
  */
 struct WorldWeaponsUpdateWorldPlayers {
     char pad0[0x20];
-    struct SharedPlayer *players;
+    struct Player *players;
     char pad24[0x40 - 0x24];
     s32 spin;
 };
@@ -252,7 +252,7 @@ struct PlayerWorldActorTables;
  */
 struct PlayerWorldActorTables {
     char pad0[0x20];
-    struct SharedPlayer *players;
+    struct Player *players;
 };
 
 struct IntegerStateB4C;
@@ -322,7 +322,7 @@ struct ObjRecV5;
 
 extern float g_playerTargetFacingNegativeWrapThreshold;
 
-struct SharedPlayer;
+struct Player;
 
 struct TransientPlayerWorldCounts;
 /**
@@ -604,7 +604,7 @@ struct PlayerControllerView {
 struct FragTagPlayerListNode;
 typedef struct FragTagPlayerListNode FragTagPlayerListNode;
 
-struct SharedPlayer;
+struct Player;
 
 struct RulesWeaponsDrawTintedPlayer;
 /**
@@ -638,7 +638,7 @@ struct Round {
 struct PlayerControllerView;
 
 
-struct SharedPlayer;
+struct Player;
 
 typedef struct ForcePlayer ForcePlayer;
 /**

@@ -457,7 +457,7 @@ Returns: The scaled attack range.
 ### Scaled_HandlePlayerTimeout
 
 ```c
-void Scaled_HandlePlayerTimeout(SharedPlayer **brain);
+void Scaled_HandlePlayerTimeout(Player **brain);
 ```
 
 Places the player again for the round once its stall timer passes the limit for the game mode.

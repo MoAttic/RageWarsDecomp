@@ -51,7 +51,7 @@ struct ContextEventsStartActorEmitter;
 struct EffectSpawnSourceView;
 struct Filter;
 struct LevelActor;
-struct SharedPlayer;
+struct Player;
 struct Shared_ReactionActor;
 struct Target;
 
@@ -298,7 +298,7 @@ extern void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eve
  */
 struct ActorEventsSpawnRiderImpactEffect {
     char pad0[0x1D8];
-    struct SharedPlayer *player;
+    struct Player *player;
 };
 
 /**

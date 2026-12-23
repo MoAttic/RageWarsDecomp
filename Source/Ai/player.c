@@ -587,14 +587,14 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
     if ((u16)((struct Player *)player)->pose < 2) {
         return;
     }
-    if (((SharedPlayer *)player)->views5E8.view80C_107.mount != 0) {
+    if (((Player *)player)->mount != 0) {
         amount = amount / 5;
     }
-    if (0.0f < ((SharedPlayer *)player)->views5E8.view670_30.shield && kind != 32) {
+    if (0.0f < ((Player *)player)->damageCooldown && kind != 32) {
         return;
     }
     wasDead = ((struct Player *)player)->health == 0;
-    if (((SharedPlayer *)player)->views122C.view122C_0.flags & 0x100) {
+    if (((Player *)player)->flags & 0x100) {
         health = ((struct Player *)player)->health - amount;
         if (health < 0) {
             health = 0;
@@ -613,7 +613,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
         }
     }
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-    if (((SharedPlayer *)player)->views1450.view1450_5.f1450 != 0 && (state = &g_playerViewRenderContext.game.counters)->enabled != 0 &&
+    if (((Player *)player)->computer != 0 && (state = &g_playerViewRenderContext.game.counters)->enabled != 0 &&
 #else
     state = &g_playerViewRenderContext.game.counters;
     if (state->enabled != 0 &&
@@ -641,7 +641,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
         amount = 0;
     }
     if (((struct Player *)player)->health != 0) {
-        ((SharedPlayer *)player)->views13C8.view13C8_2.f13C8 = ((struct Player *)player)->health - amount < -7679;
+        ((Player *)player)->overkill = ((struct Player *)player)->health - amount < -7679;
     }
     remaining = ((struct Player *)player)->health - amount;
     if (remaining < 0) {
@@ -658,8 +658,8 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
             }
         }
     }
-    ((SharedPlayer *)player)->views1C.view174_17.bodyHealth = ((struct Player *)player)->health;
-    ((SharedPlayer *)player)->views1C.view45C_31.mirroredHealth = ((struct Player *)player)->health;
+    ((Player *)player)->actorParts[0].active = ((struct Player *)player)->health;
+    ((Player *)player)->mirroredHealth = ((struct Player *)player)->health;
     dead = ((struct Player *)player)->health == 0;
     if (dead != 0) {
         if (wasDead == 0) {
@@ -699,7 +699,7 @@ void Player_ApplyPlayerDamage(void *player, void *attacker, s32 amount, s32 dama
     }
     if (dead == 0 && ((struct Player *)player)->pose != 18 && ((struct Player *)player)->camera != 0) {
         s32 hit;
-        if (((SharedPlayer *)player)->views16D4.view16D4_1.f16D4 == 0) {
+        if (((Player *)player)->pickupEffectToggle == 0) {
             Gsky_SetDamageEffect(((struct Player *)player)->camera, intensity & 0xFF, delay);
         }
         hit = amount * 15;
@@ -1016,7 +1016,7 @@ void Player_DrawHeldWeapon(void *player, GameplayCamera *camera) {
  * @return 1 when shielded, otherwise 0.
  */
 static inline s32 Weapons_TargetShielded(NavActor *target) {
-    View *view = target->player.views5DC.view5DC_1.view;
+    View *view = target->player.view;
     if (view == NULL) {
         return 0;
     }
@@ -1227,7 +1227,7 @@ static inline f32 aimAbs(f32 value) { return value < 0.0f ? -value : value; }
  * @param normal Surface normal at the target.
  * @behavior The aim marker beam stretches from the player's eye to where the aim lands and lies flat on the hit surface.
  */
-void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVector3 *normal) {
+void Player_BuildAimMarkerMatrices(Player *player, CVector3 *target, CVector3 *normal) {
     CVector3 to;
     CVector3 eye;
     CVector3 lift;
@@ -1240,8 +1240,8 @@ void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVect
     f32 height;
     f32 aimHeight;
 
-    if (player->views5DC.view5DC_2.view != 0) {
-        origin = player->views5DC.view5DC_2.view->position;
+    if (player->view5DC != 0) {
+        origin = player->view5DC->position;
     } else {
         Player_GetPlayerViewTranslation(player, &origin);
     }
@@ -1251,32 +1251,32 @@ void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVect
     Graphu64_NormalizeVec3(&direction);
     Graphu64_IdentityMatrix(&matrix);
     if (0.99999899f <= direction.y) {
-        Graphu64_MatrixFromEulerXYZ(&matrix, -1.57079649f, player->views1C.view6C_5.heading, 0.0f);
+        Graphu64_MatrixFromEulerXYZ(&matrix, -1.57079649f, player->heading, 0.0f);
     } else if (direction.y <= -0.99999899f) {
-        Graphu64_MatrixFromEulerXYZ(&matrix, 1.57079649f, player->views1C.view6C_5.heading, 0.0f);
+        Graphu64_MatrixFromEulerXYZ(&matrix, 1.57079649f, player->heading, 0.0f);
     } else {
         BuildDirectionMatrix(&matrix, &direction);
     }
     TranslateMatrix(&matrix, eye.x, eye.y, eye.z);
     TranslateMatrixLocal(&matrix, 0.0f, 0.0f, g_playerAimMarkerDepth);
     ScaleMatrixLocal(&matrix, 0.05f, 1.0f, g_playerAimMarkerDepth - Graphu64_GetPointDistance(&eye, &to));
-    Graphu64_ConvertMatrixToFixed(&matrix, &player->views1480.view1480_1.beams[g_lightingBufferIndex]);
+    Graphu64_ConvertMatrixToFixed(&matrix, &player->beams[g_lightingBufferIndex]);
 
-    aim = player->views1464.view1464_1.aim;
-    if (player->views5DC.view5DC_2.view != 0) {
-        height = player->views5DC.view5DC_2.view->position.y - player->views1C.view260_26.muzzle.y;
+    aim = player->aimPoint2;
+    if (player->view5DC != 0) {
+        height = player->view5DC->position.y - player->actorParts[0].secondaryAttachmentPosition.y;
         aimHeight = aim.y;
         height = height < 0.0f ? aimHeight + height : aimHeight - height;
         aim.y = height;
     }
-    Graphu64_SubtractVectors(&direction, &aim, &player->views1C.view260_26.muzzle);
+    Graphu64_SubtractVectors(&direction, &aim, &player->actorParts[0].secondaryAttachmentPosition);
     Graphu64_NormalizeVec3(&direction);
     Graphu64_IdentityMatrix(&matrix);
     BuildDirectionMatrix(&matrix, &direction);
-    TranslateMatrix(&matrix, player->views1C.view260_26.muzzle.x, player->views1C.view260_26.muzzle.y, player->views1C.view260_26.muzzle.z);
+    TranslateMatrix(&matrix, player->actorParts[0].secondaryAttachmentPosition.x, player->actorParts[0].secondaryAttachmentPosition.y, player->actorParts[0].secondaryAttachmentPosition.z);
     scale = 1.0f;
-    ScaleMatrixLocal(&matrix, scale, scale, -Graphu64_GetPointDistance(&origin, &player->views1464.view1464_1.aim));
-    Graphu64_ConvertMatrixToFixed(&matrix, &player->views1500.view1500_1.lasers[g_lightingBufferIndex]);
+    ScaleMatrixLocal(&matrix, scale, scale, -Graphu64_GetPointDistance(&origin, &player->aimPoint2));
+    Graphu64_ConvertMatrixToFixed(&matrix, &player->lasers[g_lightingBufferIndex]);
 
     if (normal != 0) {
         lift = *normal;
@@ -1288,9 +1288,9 @@ void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVect
         Graphu64_AddVec3(&eye, &eye, &lift);
         TranslateMatrix(&matrix, to.x, to.y, to.z);
         ScaleMatrixLocal(&matrix, 1.536f, scale, 1.536f);
-        Graphu64_ConvertMatrixToFixed(&matrix, &player->views1580.view1580_1.dots[g_lightingBufferIndex]);
+        Graphu64_ConvertMatrixToFixed(&matrix, &player->dots[g_lightingBufferIndex]);
     }
-    player->views5E8.view1214_155.marker = 1;
+    player->overlayState = 1;
 }
 
 s32 CCollision_SweepPoint(char *, CVector3, CVector3, s32);
@@ -1577,58 +1577,58 @@ void Playerai_DrawProjectedAimIcon(View *view, CVector3 *point, s32 icon, f32 fr
  * @param view View the HUD is drawn in.
  * @behavior The player sees the lock markers, crosshair and zoom icons unless the current mode or state hides them.
  */
-void Playerai_DrawAimHud(SharedPlayer *player, void *view) {
+void Playerai_DrawAimHud(Player *player, void *view) {
     s32 icon;
     s32 show;
     f32 scale;
 
-    player->views5E8.view7BC_102.timer += g_frameElapsedTime;
-    if (player->views5E8.view788_94.icons == 0) {
+    player->timer += g_frameElapsedTime;
+    if (player->controllerMode == 0) {
         return;
     }
-    if (player->views5D8.view5D8_9.profile->remote == 1 && g_gameSettings.counters.m_bFragTagOn != 0) {
+    if (player->profile5D8->remote == 1 && g_gameSettings.counters.m_bFragTagOn != 0) {
         return;
     }
-    if (player->views5E8.view650_17.action == 39) {
+    if (player->pose == 39) {
         return;
     }
-    if (player->views1C.view594_40.mode == 2 && player->views5E8.view62E_14.weapon == 3) {
+    if (player->gear == 2 && player->selectedAction == 3) {
         return;
     }
     if (Tsmos_IsFrontendActive() != 0) {
         return;
     }
-    if (player->views5E8.view798_96.carried == 730) {
-        if (player->views1C.view594_40.mode == 1) {
-            if (player->views1C.viewE4_7.kind != g_playerSpecialModelIds[0] && player->views1C.viewE4_7.kind != g_playerSpecialModelIds[1]) {
-                player->views5E8.view798_96.carried = 751;
-                if ((u8) player->views1C.view48C_35.state - 2U < 2) {
-                    player->views5E8.view7BC_102.timer = 0.0f;
-                } else if (player->views1C.view523_37.busy != 0) {
-                    player->views5E8.view7BC_102.timer = 0.0f;
+    if (player->reservedWord798 == 730) {
+        if (player->gear == 1) {
+            if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
+                player->reservedWord798 = 751;
+                if ((u8) player->state48C - 2U < 2) {
+                    player->timer = 0.0f;
+                } else if (player->busy != 0) {
+                    player->timer = 0.0f;
                 } else {
-                    player->views5E8.view7BC_102.timer = 1.0f;
+                    player->timer = 1.0f;
                 }
             }
-        } else if (player->views1C.viewE4_7.kind != g_playerSpecialModelIds[0] && player->views1C.viewE4_7.kind != g_playerSpecialModelIds[1]) {
-            player->views5E8.view798_96.carried = 753;
-            if (player->views5E8.view62E_14.weapon == 9 && player->views1C.view5A0_42.charge > 0.0f) {
-                player->views5E8.view7BC_102.timer = 1.0f;
-            } else if (player->views1C.view48C_35.state == 11 || player->views1C.view48C_35.state == 3 || player->views1C.view48C_35.state == 2) {
-                player->views5E8.view7BC_102.timer = 0.0f;
-            } else if (player->views1C.view523_37.busy != 0) {
-                player->views5E8.view7BC_102.timer = 0.0f;
+        } else if (player->objectId != g_playerSpecialModelIds[0] && player->objectId != g_playerSpecialModelIds[1]) {
+            player->reservedWord798 = 753;
+            if (player->selectedAction == 9 && player->charge > 0.0f) {
+                player->timer = 1.0f;
+            } else if (player->state48C == 11 || player->state48C == 3 || player->state48C == 2) {
+                player->timer = 0.0f;
+            } else if (player->busy != 0) {
+                player->timer = 0.0f;
             } else {
-                player->views5E8.view7BC_102.timer = 1.0f;
+                player->timer = 1.0f;
             }
         } else {
-            player->views5E8.view798_96.carried = 770;
-            player->views5E8.view7BC_102.timer = 0.0f;
+            player->reservedWord798 = 770;
+            player->timer = 0.0f;
         }
     }
     Onscrn_SetupSpriteMode(0xFF);
 
-    icon = player->views5E8.view7B8_100.target;
+    icon = player->reservedWord7B8;
     show = 1;
     if (icon == 730 && g_frontendScreenStatus.settings.local != 0) {
         show = g_playerAimHudEnabled;
@@ -1657,11 +1657,11 @@ void Playerai_DrawAimHud(SharedPlayer *player, void *view) {
             break;
         }
         if (show) {
-            Playerai_DrawProjectedAimIcon(view, &player->views5E8.view7C0_104.targetPosition, icon, player->views5E8.view7BC_102.timer, scale, 1.0f);
+            Playerai_DrawProjectedAimIcon(view, &(*(CVector3 *)&player->reservedFloat7C0), icon, player->timer, scale, 1.0f);
         }
     }
 
-    icon = player->views5E8.view798_96.carried;
+    icon = player->reservedWord798;
     show = 1;
     if (icon == 730 && g_frontendScreenStatus.settings.local != 0) {
         show = g_playerAimHudEnabled;
@@ -1688,7 +1688,7 @@ void Playerai_DrawAimHud(SharedPlayer *player, void *view) {
             break;
         }
         if (show) {
-            Playerai_DrawProjectedAimIcon(view, &player->views5E8.view79C_98.carriedPosition, icon, player->views5E8.view7BC_102.timer, scale, 1.0f);
+            Playerai_DrawProjectedAimIcon(view, &(*(CVector3 *)&player->reservedWord79C), icon, player->timer, scale, 1.0f);
         }
     }
 }
@@ -1888,9 +1888,9 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
  * @param body Body with the flags and surface.
  * @return 1 when the jump started, otherwise 0.
  */
-static inline s32 try_jump_Player_UpdateFlyMode(SharedPlayer *player, BodyPlayerUpdateStandingState *body) {
-    if (player->views5E8.view7E8_106.zoomed == 0 && !(11.25f < player->views5E8.view6E4_62.depth) && !(body->flags & 0xC0000)
-        && (body->surface->flags & 2) && (player->views5E8.view6B0_47.input & 0x10) && player->views5E8.view11D8_149.stun <= 0.0f) {
+static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body) {
+    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
+        && (body->surface->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2013,14 +2013,14 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
  * @param body Body with the heading and flags.
  * @behavior A standing player sways, turns, jumps and thrusts on the ground, and leaves the state for walking, wading or swimming when conditions change.
  */
-void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingState *body) {
+void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *body) {
     f32 heading;
     s32 crouching;
     s32 animate;
 
     Player_UpdateWeaponSwayAndBob(player, body);
     heading = body->heading;
-    crouching = 5.12f < player->views5E8.view718_70.crouch;
+    crouching = 5.12f < player->crouchDepth;
     if (crouching) {
         Player_UpdateViewAngles(player, body, &g_playerGroundViewAngleParameters);
     } else {
@@ -2030,47 +2030,47 @@ void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingSt
     if (try_jump_Player_UpdateFlyMode(player, body)) {
         return;
     }
-    if (player->views5E8.view6A4_42.strafe != 0.0f || (player->views5E8.view7E8_106.zoomed != 2 && player->views5E8.view6A8_44.lift != 0.0f)) {
+    if (player->strafe != 0.0f || (player->chargeEnabled != 2 && player->forward != 0.0f)) {
         Player_SetPlayerState(player, body, 3);
     }
     animate = 1;
-    if ((player->views5E8.view86C_127.animation == 4400 || player->views5E8.view86C_127.animation == 4405) && player->views1C.view10E_13.idle == 0) {
+    if ((player->animation == 4400 || player->animation == 4405) && player->animationDone == 0) {
         animate = 0;
     }
-    if ((player->views5E8.view86C_127.animation == 24150 || player->views5E8.view86C_127.animation == 24158) && player->views1C.view10E_13.idle == 0) {
+    if ((player->animation == 24150 || player->animation == 24158) && player->animationDone == 0) {
         animate = 0;
     }
-    if ((player->views5E8.view86C_127.animation == 4000 || player->views5E8.view86C_127.animation == 4100) && player->views1C.view10E_13.idle == 0) {
+    if ((player->animation == 4000 || player->animation == 4100) && player->animationDone == 0) {
         animate = 0;
     }
     if (animate) {
-        if (player->views1C.viewE4_7.kind == g_fragTagModelId) {
-            if (player->views5E8.view86C_127.animation == 1 && 12.0f <= player->views1C.view104_11.idleTime) {
-                player->views5E8.view86C_127.animation = 2;
-            } else if (player->views5E8.view86C_127.animation == 2 && 21.0f <= player->views1C.view104_11.idleTime) {
-                player->views5E8.view86C_127.animation = 1;
-            } else if ((u32) (player->views5E8.view86C_127.animation - 1) >= 2) {
-                player->views5E8.view86C_127.animation = 1;
+        if (player->objectId == g_fragTagModelId) {
+            if (player->animation == 1 && 12.0f <= player->idleTime) {
+                player->animation = 2;
+            } else if (player->animation == 2 && 21.0f <= player->idleTime) {
+                player->animation = 1;
+            } else if ((u32) (player->animation - 1) >= 2) {
+                player->animation = 1;
             }
-        } else if (player->views13B4.view13B4_3.character == &g_playerSpecialAnimationTable) {
+        } else if (player->animationTable == &g_playerSpecialAnimationTable) {
             if (body->flags & 0xC0000) {
-                player->views5E8.view86C_127.animation = 2600;
+                player->animation = 2600;
             } else if (0.017453294f < heading) {
-                player->views5E8.view86C_127.animation = 24102;
+                player->animation = 24102;
             } else if (heading < -0.017453294f) {
-                player->views5E8.view86C_127.animation = 24101;
+                player->animation = 24101;
             } else {
-                player->views5E8.view86C_127.animation = 24100;
+                player->animation = 24100;
             }
         } else {
             if (body->flags & 0xC0000) {
-                player->views5E8.view86C_127.animation = 2600;
+                player->animation = 2600;
             } else if (0.017453294f < heading) {
-                player->views5E8.view86C_127.animation = 2910;
+                player->animation = 2910;
             } else if (heading < -0.017453294f) {
-                player->views5E8.view86C_127.animation = 2900;
+                player->animation = 2900;
             } else {
-                player->views5E8.view86C_127.animation = 1;
+                player->animation = 1;
             }
         }
     }
@@ -2083,7 +2083,7 @@ void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingSt
  * @behavior A walking player eases its turn and roll, crouches, jumps and thrusts forward, and switches state when the ground or input changes.
  */
 void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
-    SharedPlayer *player = playerContext;
+    Player *player = playerContext;
     PlayerBodyPositionYawView *body = bodyContext;
     f32 strafeSpeed;
     f32 elapsedStepTime;
@@ -2103,9 +2103,9 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
     s32 nextAnimation;
 
     Player_EaseOwnerHeightEffect(playerContext);
-    Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, 0.0f, 0.25f);
+    Graphu64_EaseValueToward(&player->lean, 0.0f, 0.25f);
     crouchingView = 1;
-    if (!(player->views5E8.view718_70.crouch > g_playerWalkingCrouchThreshold)) {
+    if (!(player->crouchDepth > g_playerWalkingCrouchThreshold)) {
         crouchingView = 0;
     }
     if (crouchingView != 0) {
@@ -2114,7 +2114,7 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
         Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
     }
     crouchingMovement = 1;
-    if (!(player->views5E8.view718_70.crouch > g_playerWalkingCrouchReleaseThreshold)) {
+    if (!(player->crouchDepth > g_playerWalkingCrouchReleaseThreshold)) {
         crouchingMovement = 0;
     }
     if (crouchingMovement != 0) {
@@ -2122,100 +2122,100 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
     } else {
         Player_UpdateGroundThrustAndBoost(player, body, &g_playerJumpMovementParameters);
     }
-    if ((player->views5E8.view7E8_105.zoomed == 0)
-            && !(player->views5E8.view6E4_61.jumpDelay > g_playerWalkingJumpDelayLimit) && !(body->flags & 0xC0000)
-            && (body->model->flags & 2) && (player->views5E8.view6B0_46.actionFlags & 0x10)
-            && (player->views5E8.view11D8_147.jumpCooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
+    if ((player->chargeEnabled == 0)
+            && !(player->jumpDelay > g_playerWalkingJumpDelayLimit) && !(body->flags & 0xC0000)
+            && (body->model->flags & 2) && (player->actionFlags & 0x10)
+            && (player->cooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
     if (jumpStarted == 0) {
-        if ((player->views5E8.view6C0_51.movementSpeed == 0.0f) && (player->views5E8.view6C4_54.sideSpeed == 0.0f)) {
+        if ((player->stick == 0.0f) && (player->lateralSpeed == 0.0f)) {
             Player_SetPlayerState(player, body, 2);
         }
-        if (((body->flags & 0x5000) == 0x4000) && (player->views5E8.view6D0_71.onGround != 0)) {
-            elapsedStepTime = player->views5E8.view11C4_144.soundTime + g_frameElapsedTime;
-            player->views5E8.view11C4_144.soundTime = elapsedStepTime;
-            if ((player->views5E8.view6C8_56.speed > g_playerWalkingStepSpeedThreshold) && (g_playerWalkingStepInterval <= elapsedStepTime)) {
-                player->views5E8.view11C4_144.soundTime = (f32) (elapsedStepTime - g_playerWalkingStepInterval);
+        if (((body->flags & 0x5000) == 0x4000) && (player->active != 0)) {
+            elapsedStepTime = player->soundTime + g_frameElapsedTime;
+            player->soundTime = elapsedStepTime;
+            if ((player->landing > g_playerWalkingStepSpeedThreshold) && (g_playerWalkingStepInterval <= elapsedStepTime)) {
+                player->soundTime = (f32) (elapsedStepTime - g_playerWalkingStepInterval);
             }
         }
-        kind = player->views1C.viewE4_7.kind;
+        kind = player->objectId;
         if (kind == g_playerSpecialModelIds[2]) {
-            if (player->views5E8.view86C_125.animationId == 2010
-                    && player->views1C.view104_11.idleTime >= g_playerWalkAnimationSwapTime) player->views5E8.view86C_125.animationId =
-                        2011; else player->views5E8.view86C_125.animationId = 2010;
+            if (player->animation == 2010
+                    && player->idleTime >= g_playerWalkAnimationSwapTime) player->animation =
+                        2011; else player->animation = 2010;
             return;
         }
         if (kind == g_playerSpecialModelIds[0]) {
-            currentFireAnimation = player->views5E8.view86C_125.animationId;
-            if (currentFireAnimation == 4000 && player->views1C.view104_11.idleTime < g_playerWalkFireDurations[0]) return;
-            if (currentFireAnimation == 4100 && player->views1C.view104_11.idleTime < g_playerWalkFireDurations[1]) return;
+            currentFireAnimation = player->animation;
+            if (currentFireAnimation == 4000 && player->idleTime < g_playerWalkFireDurations[0]) return;
+            if (currentFireAnimation == 4100 && player->idleTime < g_playerWalkFireDurations[1]) return;
         }
         if (body->flags & 0xC0000) {
-            if (player->views5E8.view6C0_51.movementSpeed >= 0.0f) player->views5E8.view86C_125.animationId = 2610;
-            else player->views5E8.view86C_125.animationId = 2615;
+            if (player->stick >= 0.0f) player->animation = 2610;
+            else player->animation = 2615;
             return;
         }
-        forwardSpeedMagnitude = player->views5E8.view6C0_51.movementSpeed;
+        forwardSpeedMagnitude = player->stick;
         if (forwardSpeedMagnitude < 0.0f) forwardSpeedMagnitude = -forwardSpeedMagnitude;
-        strafeSpeed = player->views5E8.view6C4_54.sideSpeed;
+        strafeSpeed = player->lateralSpeed;
         if (strafeSpeed < 0.0f) {
             if (forwardSpeedMagnitude < -strafeSpeed) goto sideways;
             goto forward;
         }
         if (forwardSpeedMagnitude < strafeSpeed) {
 sideways:
-            if (player->views5E8.view6C4_54.sideSpeed < 0.0f) {
-                if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) { player->views5E8.view86C_125.animationId = 2050; return; }
-                leftStrafeAnimation = player->views5E8.view86C_125.animationId;
+            if (player->lateralSpeed < 0.0f) {
+                if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2050; return; }
+                leftStrafeAnimation = player->animation;
                 if ((u32)(leftStrafeAnimation - 24150) < 7U) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[2]) player->views5E8.view86C_125.animationId = 24107;
+                    if (player->idleTime >= g_playerWalkFireDurations[2]) player->animation = 24107;
                     return;
                 }
                 if (leftStrafeAnimation == 24158) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[3]) player->views5E8.view86C_125.animationId = 24107;
+                    if (player->idleTime >= g_playerWalkFireDurations[3]) player->animation = 24107;
                     return;
                 }
-                player->views5E8.view86C_125.animationId = 24107;
+                player->animation = 24107;
             } else {
-                if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) { player->views5E8.view86C_125.animationId = 2060; return; }
-                rightStrafeAnimation = player->views5E8.view86C_125.animationId;
+                if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2060; return; }
+                rightStrafeAnimation = player->animation;
                 if ((u32)(rightStrafeAnimation - 24150) < 7U) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[4]) player->views5E8.view86C_125.animationId = 24108;
+                    if (player->idleTime >= g_playerWalkFireDurations[4]) player->animation = 24108;
                     return;
                 }
                 if (rightStrafeAnimation == 24158) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[5]) player->views5E8.view86C_125.animationId = 24108;
+                    if (player->idleTime >= g_playerWalkFireDurations[5]) player->animation = 24108;
                     return;
                 }
-                player->views5E8.view86C_125.animationId = 24108;
+                player->animation = 24108;
             }
         } else {
 forward:
-            if (player->views5E8.view6C0_51.movementSpeed >= 0.0f) {
-                if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) { player->views5E8.view86C_125.animationId = 2010; return; }
-                forwardAnimation = player->views5E8.view86C_125.animationId;
+            if (player->stick >= 0.0f) {
+                if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2010; return; }
+                forwardAnimation = player->animation;
                 if ((u32)(forwardAnimation - 24150) < 9U) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[6]) player->views5E8.view86C_125.animationId = 24105;
+                    if (player->idleTime >= g_playerWalkFireDurations[6]) player->animation = 24105;
                     return;
                 }
                 if (forwardAnimation == 24158) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[7]) player->views5E8.view86C_125.animationId = 24105;
+                    if (player->idleTime >= g_playerWalkFireDurations[7]) player->animation = 24105;
                     return;
                 }
-                player->views5E8.view86C_125.animationId = 24105;
+                player->animation = 24105;
             } else {
-                if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) { player->views5E8.view86C_125.animationId = 2015; return; }
-                backwardAnimation = player->views5E8.view86C_125.animationId;
+                if (player->animationTable != &g_playerSpecialAnimationTable) { player->animation = 2015; return; }
+                backwardAnimation = player->animation;
                 if ((u32)(backwardAnimation - 24150) < 7U) {
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[8]) player->views5E8.view86C_125.animationId = 24106;
+                    if (player->idleTime >= g_playerWalkFireDurations[8]) player->animation = 24106;
                     return;
                 }
                 nextAnimation = 24158;
                 if (backwardAnimation != nextAnimation) {
                     nextAnimation = 24106;
-                    player->views5E8.view86C_125.animationId = nextAnimation;
+                    player->animation = nextAnimation;
                 } else {
                     nextAnimation = 24106;
-                    if (player->views1C.view104_11.idleTime >= g_playerWalkFireDurations[9]) player->views5E8.view86C_125.animationId = nextAnimation;
+                    if (player->idleTime >= g_playerWalkFireDurations[9]) player->animation = nextAnimation;
                 }
             }
         }
@@ -2243,9 +2243,9 @@ forward:
  * @param body Body with the flags and surface.
  * @return 1 when the jump started, otherwise 0.
  */
-static inline s32 try_jump_Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState *body) {
-    if (player->views5E8.view7E8_106.zoomed == 0 && !(11.25f < player->views5E8.view6E4_62.depth) && !(body->flags & 0xC0000)
-        && (body->surface->flags & 2) && (player->views5E8.view6B0_47.input & 0x10) && player->views5E8.view11D8_149.stun <= 0.0f) {
+static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body) {
+    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
+        && (body->surface->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2258,15 +2258,15 @@ static inline s32 try_jump_Player_UpdateWadingState(SharedPlayer *player, BodyPl
  * @param body Body with the flags.
  * @behavior A wading player moves through shallow water with its own idle and moving poses and leaves the state when the water flag changes.
  */
-void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState *body) {
+void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body) {
     s32 idle;
 
-    if (player->views5E8.view6C8_57.speed == 0.0f) {
-        player->views5E8.view650_18.mode = 9;
+    if (player->landing == 0.0f) {
+        player->pose = 9;
     } else {
-        player->views5E8.view650_18.mode = 10;
+        player->pose = 10;
     }
-    Graphu64_EaseValueToward(&player->views5E8.view72C_76.kickRoll, 0.0f, 0.25f);
+    Graphu64_EaseValueToward(&player->lean, 0.0f, 0.25f);
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
     Player_UpdateGroundThrustAndBoost(player, body, &g_playerClimbMovementParameters);
     if (!(body->flags & 0x2000)) {
@@ -2274,34 +2274,34 @@ void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState 
         Player_SetPlayerState(player, body, 3);
         return;
     }
-    if (player->views5E8.view724_72.pitch * 57.295776f < -40.0f && player->views5E8.view6A8_44.lift > 0.0f) {
-        player->views5E8.view6EC_65.height -= 10.24f;
+    if (player->pitchOffset * 57.295776f < -40.0f && player->forward > 0.0f) {
+        player->previousPosition.y -= 10.24f;
         g_globalGameplayFlags[0] |= 0x100000;
     } else {
         g_globalGameplayFlags[0] &= ~0x100000;
     }
-    player->views5E8.view730_79.sway[0] = Gu_Sinf(player->views5E8.view658_24.swimTime * 0.06981318f) * 0.043633237f;
-    player->views5E8.view730_79.sway[1] = Gu_Sinf(player->views5E8.view658_24.swimTime * 0.08726647496f) * 0.043633237f;
-    player->views5E8.view730_79.sway[2] = Gu_Sinf(player->views5E8.view658_24.swimTime * 0.10471976548f) * 0.043633237f;
+    player->sway[0] = Gu_Sinf(player->poseTimer * 0.06981318f) * 0.043633237f;
+    player->sway[1] = Gu_Sinf(player->poseTimer * 0.08726647496f) * 0.043633237f;
+    player->sway[2] = Gu_Sinf(player->poseTimer * 0.10471976548f) * 0.043633237f;
     if (!try_jump_Player_UpdateWadingState(player, body)) {
         idle = 0;
-        if (player->views5E8.view86C_127.animation == 4420) {
-            idle = player->views1C.view10E_13.idle == 0;
+        if (player->animation == 4420) {
+            idle = player->animationDone == 0;
         }
-        if (player->views1C.viewE4_7.kind == g_fragTagModelId) {
-            player->views5E8.view86C_127.animation = 2210;
+        if (player->objectId == g_fragTagModelId) {
+            player->animation = 2210;
         } else if (!idle) {
-            if (1.024f <= player->views5E8.view6C0_52.climb) {
-                player->views5E8.view86C_127.animation = 2210;
-            } else if (player->views5E8.view6C0_52.climb <= -1.024f) {
-                player->views5E8.view86C_127.animation = 2215;
+            if (1.024f <= player->stick) {
+                player->animation = 2210;
+            } else if (player->stick <= -1.024f) {
+                player->animation = 2215;
             } else {
-                player->views5E8.view86C_127.animation = 20;
+                player->animation = 20;
             }
         }
-        player->views5E8.view11C4_144.soundTime += g_frameElapsedTime;
-        if (5.12f < player->views5E8.view6C8_57.speed && 11.25f < player->views5E8.view11C4_144.soundTime) {
-            player->views5E8.view11C4_144.soundTime = 0.0f;
+        player->soundTime += g_frameElapsedTime;
+        if (5.12f < player->landing && 11.25f < player->soundTime) {
+            player->soundTime = 0.0f;
             SoundElement_PlaySoundAtPosition(g_playerClimbMovementParameters.strokeSound, *(CVector3 *)&body->x, 0, -1);
         }
     }
@@ -2324,24 +2324,24 @@ void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState 
  * @param body Body with the flags.
  * @behavior A floating player bobs in place or drifts with flying thrust, and the view sways with it.
  */
-void Player_UpdateFloatingState(SharedPlayer *player, BodyPlayerUpdateFloatingState *body) {
+void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *body) {
     s32 idle;
 
-    if (player->views5E8.view6C8_57.speed == 0.0f) {
-        player->views5E8.view650_18.mode = 11;
+    if (player->landing == 0.0f) {
+        player->pose = 11;
     } else {
-        player->views5E8.view650_18.mode = 12;
+        player->pose = 12;
     }
     Player_UpdateViewAngles(player, body, &g_playerSwimViewAngleParameters);
-    player->views5E8.view730_79.sway[0] = 2.0f * Gu_Sinf(player->views5E8.view658_24.swimTime * 0.06981318f) * 0.017453294f;
-    player->views5E8.view730_79.sway[1] = 2.0f * Gu_Sinf(player->views5E8.view658_24.swimTime * 0.08726647496f) * 0.017453294f;
-    player->views5E8.view730_79.sway[2] = 2.0f * Gu_Sinf(player->views5E8.view658_24.swimTime * 0.10471976548f) * 0.017453294f;
+    player->sway[0] = 2.0f * Gu_Sinf(player->poseTimer * 0.06981318f) * 0.017453294f;
+    player->sway[1] = 2.0f * Gu_Sinf(player->poseTimer * 0.08726647496f) * 0.017453294f;
+    player->sway[2] = 2.0f * Gu_Sinf(player->poseTimer * 0.10471976548f) * 0.017453294f;
     Player_UpdateFlyingThrustAndBoost(player, body, &g_playerSwimMovementParameters);
-    if (!(body->flags & 0x1000) && 2.0f < player->views5E8.view658_24.swimTime) {
+    if (!(body->flags & 0x1000) && 2.0f < player->poseTimer) {
         TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
         body->stroke = 0;
         SoundElement_PlaySoundAtPosition(734, *(CVector3 *)&body->x, 0, -1);
-        player->views5E8.view840_118.surfaced = 0;
+        player->surfaced = 0;
         if (body->flags & 3) {
             Player_SetPlayerState(player, body, 2);
         } else {
@@ -2349,23 +2349,23 @@ void Player_UpdateFloatingState(SharedPlayer *player, BodyPlayerUpdateFloatingSt
         }
     }
     idle = 0;
-    if (player->views5E8.view86C_127.animation == 4420) {
-        idle = player->views1C.view10E_13.idle == 0;
+    if (player->animation == 4420) {
+        idle = player->animationDone == 0;
     }
-    if (player->views1C.viewE4_7.kind == g_fragTagModelId) {
-        player->views5E8.view86C_127.animation = 2210;
+    if (player->objectId == g_fragTagModelId) {
+        player->animation = 2210;
     } else if (!idle) {
-        if (1.024f <= player->views5E8.view6C0_52.climb) {
-            player->views5E8.view86C_127.animation = 2210;
-        } else if (player->views5E8.view6C0_52.climb <= -1.024f) {
-            player->views5E8.view86C_127.animation = 2215;
+        if (1.024f <= player->stick) {
+            player->animation = 2210;
+        } else if (player->stick <= -1.024f) {
+            player->animation = 2215;
         } else {
-            player->views5E8.view86C_127.animation = 20;
+            player->animation = 20;
         }
     }
-    player->views5E8.view11C4_144.soundTime += g_frameElapsedTime;
-    if (5.12f < player->views5E8.view6C8_57.speed && 45.0f < player->views5E8.view11C4_144.soundTime) {
-        player->views5E8.view11C4_144.soundTime = Graphu64_RandomFloat(15.0f);
+    player->soundTime += g_frameElapsedTime;
+    if (5.12f < player->landing && 45.0f < player->soundTime) {
+        player->soundTime = Graphu64_RandomFloat(15.0f);
         SoundElement_PlaySoundAtPosition(g_playerSwimMovementParameters.strokeSound, *(CVector3 *)&body->x, 0, -1);
         SoundElement_PlaySoundAtPosition(736, *(CVector3 *)&body->x, 0, -1);
     }
@@ -2378,7 +2378,7 @@ s32 InstHdr_GetActorMotionState(void *);
  * @param body Body of the player.
  * @behavior A swimming player turns and pitches with the stick, strokes forward and makes swimming sounds and animation.
  */
-void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body) {
+void Player_UpdateSwimmingState(Player *player, Player *body) {
     Shared_Game *game;
     f32 detachDistance;
     f32 jumpHeadingOffset;
@@ -2412,18 +2412,18 @@ void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body) {
     s32 actorKindOrAnimation;
     s32 ascending;
 
-    if (!(body->views1C.view38_3.flags & 0x100)) {
-        player->views5E8.view724_72.pitch = 0.0f;
+    if (!(body->movementFlags & 0x100)) {
+        player->pitchOffset = 0.0f;
         player->turnAccumulator = 0.0f;
         if (InstHdr_GetActorMotionState(body) == 0) {
             detachDistance = g_playerSwimConstants;
-            player->views5E8.view6E8_79.movementPosition.x -= Gu_Sinf(body->views1C.view6C_5.heading) * detachDistance;
-            player->views5E8.view6E8_79.movementPosition.z -= Math_Cosf(body->views1C.view6C_5.heading) * detachDistance;
+            player->previousPosition.x -= Gu_Sinf(body->heading) * detachDistance;
+            player->previousPosition.z -= Math_Cosf(body->heading) * detachDistance;
         }
         Player_SetPlayerState(player, body, 5);
         return;
     }
-    motionIntermediate = player->views5E8.view69C_39.stick;
+    motionIntermediate = player->steer;
     if ((g_playerClimbTurnZero < motionIntermediate) || (motionIntermediate < g_playerClimbTurnZero)) {
         player->turnAccumulator += motionIntermediate * g_playerClimbTurnInputScale;
     }
@@ -2431,22 +2431,22 @@ void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body) {
     turnLimit = g_playerClimbTurnMaximum;
     if (turnLimit < motionIntermediate) player->turnAccumulator = turnLimit;
     else if (motionIntermediate < g_playerClimbTurnMinimum) player->turnAccumulator = g_playerClimbTurnMinimum;
-    Graphu64_EaseValueToward(&player->views5E8.view728_73.kickPitch, player->turnAccumulator * g_playerClimbYawSwayScale, 0.5f);
-    targetPitch = -player->views5E8.view69C_39.pitchInput * g_playerClimbPitchInputScale;
+    Graphu64_EaseValueToward(&player->kickYaw, player->turnAccumulator * g_playerClimbYawSwayScale, 0.5f);
+    targetPitch = -player->pitch * g_playerClimbPitchInputScale;
     pitchLimit = g_playerClimbPitchMinimum;
     if ((targetPitch < pitchLimit) || (pitchLimit = g_playerClimbPitchMaximum, (pitchLimit < targetPitch))) {
         targetPitch = pitchLimit;
     }
-    Graphu64_EaseValueToward(&player->views5E8.view724_72.pitch, targetPitch * g_playerClimbPitchScale, 0.0625f);
-    if ((player->views5E8.view7E8_105.zoomed == 0)
-            && !(player->views5E8.view6E4_61.jumpDelay > g_playerClimbJumpDelayLimit)
-            && !(body->views1C.view38_3.flags & 0xC0000) && (body->views18.view18_2.model->flags & 2)
-            && (player->views5E8.view6B0_46.actionFlags & 0x10)
-            && (player->views5E8.view11D8_147.jumpCooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
+    Graphu64_EaseValueToward(&player->pitchOffset, targetPitch * g_playerClimbPitchScale, 0.0625f);
+    if ((player->chargeEnabled == 0)
+            && !(player->jumpDelay > g_playerClimbJumpDelayLimit)
+            && !(body->movementFlags & 0xC0000) && ((*(struct Model * *)&body->definition)->flags & 2)
+            && (player->actionFlags & 0x10)
+            && (player->cooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
     if (jumpStarted != 0) {
-        jumpedHeading = body->views1C.view6C_5.heading + player->views5E8.view728_73.kickPitch;
-        body->views1C.view6C_5.heading = jumpedHeading;
-        jumpTurn = player->views5E8.view728_73.kickPitch;
+        jumpedHeading = body->heading + player->kickYaw;
+        body->heading = jumpedHeading;
+        jumpTurn = player->kickYaw;
         if (g_playerClimbJumpPositiveWrapThreshold <= jumpTurn) {
             adjustedJumpHeading = jumpedHeading + g_playerClimbJumpPositiveYawPeriod;
             goto block_25;
@@ -2454,34 +2454,34 @@ void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body) {
         if (jumpTurn <= g_playerClimbJumpNegativeWrapThreshold) {
             adjustedJumpHeading = jumpedHeading - g_playerClimbJumpNegativeYawPeriod;
 block_25:
-            body->views1C.view6C_5.heading = adjustedJumpHeading;
+            body->heading = adjustedJumpHeading;
         }
-        movementHeading = body->views1C.view6C_5.heading;
+        movementHeading = body->heading;
         jumpHeadingOffset = g_playerClimbJumpHeadingOffset;
         motionSine = Gu_Sinf(movementHeading + jumpHeadingOffset);
-        motionIntermediate = Math_Cosf(body->views1C.view6C_5.heading + jumpHeadingOffset);
-        body->views1C.view1C_0.localDisplacement.x += motionSine * g_playerClimbJumpDisplacementScale;
-        body->views1C.view1C_0.localDisplacement.z += motionIntermediate * g_playerClimbJumpDisplacementScale;
-        releaseTurn = player->views5E8.view728_73.kickPitch;
+        motionIntermediate = Math_Cosf(body->heading + jumpHeadingOffset);
+        body->actorParts[0].position1.x += motionSine * g_playerClimbJumpDisplacementScale;
+        body->actorParts[0].position1.z += motionIntermediate * g_playerClimbJumpDisplacementScale;
+        releaseTurn = player->kickYaw;
         if (g_playerClimbReleasePositiveWrapThreshold <= releaseTurn) {
-            body->views1C.view6C_5.heading += g_playerClimbReleasePositiveYawPeriod;
+            body->heading += g_playerClimbReleasePositiveYawPeriod;
         } else if (releaseTurn <= g_playerClimbReleaseNegativeWrapThreshold) {
-            body->views1C.view6C_5.heading -= g_playerClimbReleaseNegativeYawPeriod;
+            body->heading -= g_playerClimbReleaseNegativeYawPeriod;
         }
-        player->views5E8.view728_73.kickPitch = 0.0f;
+        player->kickYaw = 0.0f;
         player->turnAccumulator = 0.0f;
         return;
     }
-    strideRoll = player->views5E8.view6DC_60.strideSign * player->views5E8.view6C0_51.movementSpeed
-        * Gu_Sinf(player->views5E8.view658_23.stride * g_playerClimbStrideFrequency);
-    rollInput = player->views5E8.view6A8_44.lift;
+    strideRoll = player->movementScale * player->stick
+        * Gu_Sinf(player->poseTimer * g_playerClimbStrideFrequency);
+    rollInput = player->forward;
     if (rollInput > 0.0f || rollInput < 0.0f)
-        Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, strideRoll, 0.25f);
-    else Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, 0.0f, 0.9f);
-    climbInput = player->views5E8.view6A8_44.lift;
+        Graphu64_EaseValueToward(&player->lean, strideRoll, 0.25f);
+    else Graphu64_EaseValueToward(&player->lean, 0.0f, 0.9f);
+    climbInput = player->forward;
     ascending = climbInput > 0.0f;
     descending = climbInput < 0.0f;
-    previousClimbSpeed = player->views5E8.view6C0_51.movementSpeed;
+    previousClimbSpeed = player->stick;
     if ((ascending != 0) || (descending != 0)) {
         climbAcceleration = climbInput * g_playerClimbAcceleration;
         if (climbInput < 0.0f) {
@@ -2489,12 +2489,12 @@ block_25:
         } else {
             climbSpeedLimit = climbInput * g_playerClimbForwardSpeedScale;
         }
-        player->views5E8.view6C0_51.movementSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C0_51.movementSpeed,
+        player->stick = Graphu64_IntegrateBoundedValue(player->stick,
             climbAcceleration, climbSpeedLimit);
     } else {
-        player->views5E8.view6C0_51.movementSpeed = Graphu64_DecayToZero(previousClimbSpeed, g_playerClimbForwardSpeedDecay);
+        player->stick = Graphu64_DecayToZero(previousClimbSpeed, g_playerClimbForwardSpeedDecay);
     }
-    strafeInput = player->views5E8.view6A4_42.strafe;
+    strafeInput = player->strafe;
     if (strafeInput != 0.0f) {
         strafeAcceleration = strafeInput * g_playerClimbStrafeAcceleration;
         if (strafeInput < 0.0f) {
@@ -2502,60 +2502,60 @@ block_25:
         } else {
             strafeSpeedLimit = strafeInput * g_playerClimbRightSpeedScale;
         }
-        player->views5E8.view6C4_54.sideSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C4_54.sideSpeed, strafeAcceleration, strafeSpeedLimit);
+        player->lateralSpeed = Graphu64_IntegrateBoundedValue(player->lateralSpeed, strafeAcceleration, strafeSpeedLimit);
     } else {
-        player->views5E8.view6C4_54.sideSpeed = Graphu64_DecayToZero(player->views5E8.view6C4_54.sideSpeed, g_playerClimbStrafeSpeedDecay);
+        player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed, g_playerClimbStrafeSpeedDecay);
     }
-    if ((player->views5E8.view6C0_51.movementSpeed == 0.0f) && (player->views5E8.view6C4_54.sideSpeed == 0.0f)) {
-        player->views5E8.view658_23.stride = 0.0f;
+    if ((player->stick == 0.0f) && (player->lateralSpeed == 0.0f)) {
+        player->poseTimer = 0.0f;
         if (previousClimbSpeed != 0.0f) {
-            player->views5E8.view6DC_60.strideSign = -player->views5E8.view6DC_60.strideSign;
+            player->movementScale = -player->movementScale;
         }
     } else {
-        strideTime = player->views5E8.view658_23.stride;
+        strideTime = player->poseTimer;
         if (g_playerClimbStridePeriod < strideTime) {
-            player->views5E8.view6DC_60.strideSign = -player->views5E8.view6DC_60.strideSign;
-            player->views5E8.view658_23.stride = strideTime - g_playerClimbStridePeriod;
-            player->views5E8.view6C0_51.movementSpeed *= g_playerClimbSpeedDamping;
-            player->views5E8.view6C4_54.sideSpeed *= g_playerClimbSpeedDamping;
+            player->movementScale = -player->movementScale;
+            player->poseTimer = strideTime - g_playerClimbStridePeriod;
+            player->stick *= g_playerClimbSpeedDamping;
+            player->lateralSpeed *= g_playerClimbSpeedDamping;
             game = &g_gameSettings;
-            if ((game->local != 0) && ((player->views5D8.view5D8_9.profile->remote != 1) || (game->fragTagEnabled == 0))) {
-                surfaceFlagsOrActorKind = player->views1C.view38_3.flags;
+            if ((game->local != 0) && ((player->profile5D8->remote != 1) || (game->fragTagEnabled == 0))) {
+                surfaceFlagsOrActorKind = player->movementFlags;
                 if (surfaceFlagsOrActorKind & 0x200) {
-                    SoundElement_PlaySoundAtPosition(g_playerClimbStepSound, body->views0.view8_4.position, 0, -1);
+                    SoundElement_PlaySoundAtPosition(g_playerClimbStepSound, body->pos, 0, -1);
                 } else if (surfaceFlagsOrActorKind & 0x400) {
-                    SoundElement_PlaySoundAtPosition(g_playerClimbReleaseSound, body->views0.view8_4.position, 0, -1);
+                    SoundElement_PlaySoundAtPosition(g_playerClimbReleaseSound, body->pos, 0, -1);
                 } else if (surfaceFlagsOrActorKind & 0x800) {
-                    SoundElement_PlaySoundAtPosition(g_playerClimbJumpSound, body->views0.view8_4.position, 0, -1);
+                    SoundElement_PlaySoundAtPosition(g_playerClimbJumpSound, body->pos, 0, -1);
                 } else {
-                    SoundElement_PlaySoundAtPosition(strideSound(player->views5DC.view5E0_10.slot), body->views0.view8_4.position, 0, -1);
+                    SoundElement_PlaySoundAtPosition(strideSound(player->state), body->pos, 0, -1);
                 }
             }
         }
     }
-    eyex = &player->views5E8.view6E8_79.movementPosition.x;
-    eyey = &player->views5E8.view6E8_79.movementPosition.y;
-    eyez = &player->views5E8.view6E8_79.movementPosition.z;
-    movementHeading = body->views1C.view6C_5.heading;
+    eyex = &player->previousPosition.x;
+    eyey = &player->previousPosition.y;
+    eyez = &player->previousPosition.z;
+    movementHeading = body->heading;
     strafeHeadingOffset = g_playerClimbStrafeHeadingOffset;
     motionSine = Gu_Sinf(movementHeading - strafeHeadingOffset);
-    motionIntermediate = Math_Cosf(body->views1C.view6C_5.heading - strafeHeadingOffset);
+    motionIntermediate = Math_Cosf(body->heading - strafeHeadingOffset);
     {
-    f32 horizontal = *eyex + motionSine * player->views5E8.view6C4_54.sideSpeed * player->views5E8.view66C_29.movementTimeScale;
+    f32 horizontal = *eyex + motionSine * player->lateralSpeed * player->movementTimeScale;
     f32 coefficient = k_playerSwimmingVerticalMotionScale;
     f32 frameDelta = g_frameElapsedTime;
     *eyex = horizontal;
-    *eyez += motionIntermediate * player->views5E8.view6C4_54.sideSpeed * player->views5E8.view66C_29.movementTimeScale;
-    motionIntermediate = *eyey + player->views5E8.view6C0_51.movementSpeed * (frameDelta * coefficient);
+    *eyez += motionIntermediate * player->lateralSpeed * player->movementTimeScale;
+    motionIntermediate = *eyey + player->stick * (frameDelta * coefficient);
     *eyey = motionIntermediate;
     actorKindOrAnimation = g_fragTagModelId;
-    surfaceFlagsOrActorKind = player->views1C.viewE4_7.kind;
-    if (surfaceFlagsOrActorKind != actorKindOrAnimation) { if (player->views5E8.view6C0_51.movementSpeed > 0.0f) {
-        if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) player->views5E8.view86C_125.animationId = 2630;
-        else player->views5E8.view86C_125.animationId = 24104; } else {
-        if (player->views13B4.view13B4_3.character != &g_playerSpecialAnimationTable) player->views5E8.view86C_125.animationId = 2620;
-        else player->views5E8.view86C_125.animationId = 24103; } } else { actorKindOrAnimation = 2630;
-        player->views5E8.view86C_125.animationId = actorKindOrAnimation; }
+    surfaceFlagsOrActorKind = player->objectId;
+    if (surfaceFlagsOrActorKind != actorKindOrAnimation) { if (player->stick > 0.0f) {
+        if (player->animationTable != &g_playerSpecialAnimationTable) player->animation = 2630;
+        else player->animation = 24104; } else {
+        if (player->animationTable != &g_playerSpecialAnimationTable) player->animation = 2620;
+        else player->animation = 24103; } } else { actorKindOrAnimation = 2630;
+        player->animation = actorKindOrAnimation; }
 }}
 
 /* Handles a player's death: stops the body's motion to 0x24 and runs Player_ReleaseObjectHandles_PlayeraiResetplayerafterdeath; in a
@@ -2575,9 +2575,9 @@ block_25:
  * @param body Body view with the motion.
  * @behavior A dead player is cleared of motion and handles, then either sees the death dialog or respawns, depending on slot and mode.
  */
-void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, Player *body) {
-    SharedPlayer *other;
-    SharedPlayer *leader;
+void Playerai_ResetPlayerAfterDeath(Player *player, Player *body) {
+    Player *other;
+    Player *leader;
     s32 i;
     s32 active;
     s32 out;
@@ -2587,45 +2587,45 @@ void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, Player *body) {
     body->actorMotionWords[2] = 0;
     Player_ReleaseObjectHandles(player);
     if (g_gameSettings.local != 0) {
-        if (player->views1450.view1450_2.infinite == 0) {
-            switch (player->views1C.view5D4_46.slot) {
+        if (player->computer == 0) {
+            switch (player->slot) {
             case 0:
-                Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, g_playerDeathDialogs[0], player, player->views5E8.view698_36.controller, 0);
+                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[0], player, player->weaponAnimation, 0);
                 break;
             case 1:
-                Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, g_playerDeathDialogs[1], player, player->views5E8.view698_36.controller, 0);
+                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[1], player, player->weaponAnimation, 0);
                 break;
             case 2:
-                Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, g_playerDeathDialogs[2], player, player->views5E8.view698_36.controller, 0);
+                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[2], player, player->weaponAnimation, 0);
                 break;
             case 3:
-                Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, g_playerDeathDialogs[3], player, player->views5E8.view698_36.controller, 0);
+                Menu_OpenDialog(player->view5DC->menu, g_playerDeathDialogs[3], player, player->weaponAnimation, 0);
                 break;
             }
         }
-        if (g_gameSettings.counters.enabled != 0 && player->views5D8.view5D8_2.controls->team == 0 && player->views5D8.view5D8_2.controls->active != 0) {
+        if (g_gameSettings.counters.enabled != 0 && player->controls->team == 0 && player->controls->active != 0) {
             active = 0;
             out = 0;
             leader = 0;
             for (i = 0; i < 8; i++) {
                 other = Playerai_GetPlayerByIndex(&g_playerViewRenderContext, i);
                 if (other != 0) {
-                    if (other->views5D8.view5D8_2.controls->active != 0) {
+                    if (other->controls->active != 0) {
                         active++;
-                        if (other->views5E4.view5E4_3.alive == 0) {
+                        if (other->health == 0) {
                             out++;
                         }
                     }
-                    if (other->views5D8.view5D8_2.controls->mode == 14) {
+                    if (other->controls->mode == 14) {
                         leader = other;
                     }
                 }
             }
             if (out == active) {
-                if (g_gameSettings.counters.m_nTalsetLives == 2 && leader->views5E4.view5E4_3.alive == 0) {
+                if (g_gameSettings.counters.m_nTalsetLives == 2 && leader->health == 0) {
                     for (i = 0; i < 8; i++) {
                         other = Playerai_GetPlayerByIndex(&g_playerViewRenderContext, i);
-                        if (other != 0 && other->views5D8.view5D8_2.controls->active != 0) {
+                        if (other != 0 && other->controls->active != 0) {
                             Player_PlacePlayerForRound(other);
                         }
                     }
@@ -2635,11 +2635,11 @@ void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, Player *body) {
                 }
             }
         }
-    } else if (player->views5DC.view5DC_2.view != 0) {
-        if (player->views5E8.view5EA_3.respawns != 0) {
-            Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, &g_playerRespawnCountDialog_de, player, player->views5E8.view698_36.controller, 0);
+    } else if (player->view5DC != 0) {
+        if (player->respawnHealth != 0) {
+            Menu_OpenDialog(player->view5DC->menu, &g_playerRespawnCountDialog_de, player, player->weaponAnimation, 0);
         } else {
-            Menu_OpenDialog(player->views5DC.view5DC_2.view->menu, &g_playerRespawnDialog, player, player->views5E8.view698_36.controller, 0);
+            Menu_OpenDialog(player->view5DC->menu, &g_playerRespawnDialog, player, player->weaponAnimation, 0);
         }
     }
 }
@@ -2781,71 +2781,71 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
  * @param body Body with the position and yaw.
  * @behavior A mounted player turns with the stick and sways with the ride, and travels wherever its mount goes.
  */
-void Playerai_UpdateMountedMovement(SharedPlayer *player, PlayerBodyPositionYawView *body) {
+void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *body) {
     Matrix rotation;
     struct Mount *mount;
     CVector3 *offset;
     SharedMovement *movement;
     f32 wave, yaw, unit, forward, side, bump, result, force, absolute, sway, rawForward, rawSide, time;
-    mount = player->views5E8.view80C_108.mount;
-    wave = Math_Cosf(player->views5E8.view838_114.rideTime*g_playerRideWaveFrequency);
+    mount = player->mount;
+    wave = Math_Cosf(player->reservedFloat838*g_playerRideWaveFrequency);
     wave = (((wave+g_playerRideWaveInputOffset)*g_playerRideWaveInputScale+g_playerRideWaveOutputOffset)*g_playerRideWaveOutputScale);
-    time = player->views5E8.view838_114.rideTime;
-    sway = player->views5E8.view69C_40.stick; sway *= wave;
-    time += g_frameElapsedTime;player->views5E8.view838_114.rideTime = time;
+    time = player->reservedFloat838;
+    sway = player->steer; sway *= wave;
+    time += g_frameElapsedTime;player->reservedFloat838 = time;
     unit = g_playerRideYawScale;
     yaw = body->yaw;
     sway *= unit;force = yaw+sway;
     Graphu64_EaseValueToward(&body->yaw, force, 0.9f);
-    yaw = ((yaw-body->yaw)+player->views5E8.view69C_40.stick*g_playerRideSteeringScale)*unit;
-    Graphu64_EaseValueToward(&player->views5E8.view72C_76.kickRoll, yaw, 0.1f);
+    yaw = ((yaw-body->yaw)+player->steer*g_playerRideSteeringScale)*unit;
+    Graphu64_EaseValueToward(&player->lean, yaw, 0.1f);
     Player_UpdateViewAngles(player, body, &g_playerRideViewAngleParameters);
     offset = 0;
-    if (player->views5E8.view6B8_50.input&8) {
+    if (player->input6B8&8) {
         Actor_RequestActorState(mount, &mount->animation, 46);
-        player->views5E8.view704_68.lift = g_playerRideDefaultLift;
-        player->views5E8.view6C0_51.movementSpeed = g_playerRideInitialSpeedHalf+g_playerRideInitialSpeedHalf;
+        player->reservedFloat704 = g_playerRideDefaultLift;
+        player->stick = g_playerRideInitialSpeedHalf+g_playerRideInitialSpeedHalf;
     }
-    absolute = player->views5E8.view6C0_51.movementSpeed;
-    bump = player->views5E8.view83C_116.bump;
+    absolute = player->stick;
+    bump = player->reservedFloat83C;
     if (absolute<0.0f)absolute = -absolute;
-    side = 2.0f*player->views5E8.view6C4_54.sideSpeed;
+    side = 2.0f*player->lateralSpeed;
     if (side<0.0f ? -side<absolute : side<absolute) {
-        rawForward = player->views5E8.view6C0_51.movementSpeed;
+        rawForward = player->stick;
         if (rawForward<0.0f)result = bump-rawForward;
         else result = bump+rawForward;
     } else {
-        rawSide = 2.0f*player->views5E8.view6C4_54.sideSpeed;
+        rawSide = 2.0f*player->lateralSpeed;
         if (rawSide<0.0f)result = bump-rawSide;
         else result = bump+rawSide;
     }
-    player->views5E8.view83C_116.bump = result;
+    player->reservedFloat83C = result;
     if (g_playerRideBumpThreshold<result) {
-        player->views5E8.view83C_116.bump = result-g_playerRideBumpThreshold;
+        player->reservedFloat83C = result-g_playerRideBumpThreshold;
         if (mount->animationId != 46) {
-            player->views5E8.view6C0_51.movementSpeed *= g_playerRideSpeedDamping;
-            player->views5E8.view6C4_54.sideSpeed *= g_playerRideSpeedDamping;
+            player->stick *= g_playerRideSpeedDamping;
+            player->lateralSpeed *= g_playerRideSpeedDamping;
         }
-        forward = player->views5E8.view6C0_51.movementSpeed;
+        forward = player->stick;
         if (forward<0.0f)force = -forward*g_playerRideReverseShakeScale;
         else force = forward*g_playerRideForwardShakeScale;
         if (g_playerRideShakeMaximum<force)force = g_playerRideShakeMaximum;
-        if (player->views5DC.view5DC_6.storage)Gsky_StartScaledShake(player->views5DC.view5DC_6.storage, 0.0f, force, 0.0f, g_playerRideShakeDuration, 1,
+        if (player->storage)Gsky_StartScaledShake(player->storage, 0.0f, force, 0.0f, g_playerRideShakeDuration, 1,
             body->position);
     }
-    if (0.0f<player->views5E8.view6C0_51.movementSpeed)Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters));
+    if (0.0f<player->stick)Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters));
     else Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters + 1));
-    forward = player->views5E8.view6C0_51.movementSpeed;
-    if (forward<0.0f ? g_playerRideReverseLiftThreshold < -forward : g_playerRideForwardLiftThreshold < forward)player->views5E8.view704_68.lift =
+    forward = player->stick;
+    if (forward<0.0f ? g_playerRideReverseLiftThreshold < -forward : g_playerRideForwardLiftThreshold < forward)player->reservedFloat704 =
         g_playerRideRaisedLift;
-    if (player->views5E8.view810_110.kind == 310) {
+    if (player->kind810 == 310) {
         offset = &g_playerRideOffset;
-        __builtin_memcpy(&player->views5E8.view814_112.offset, &g_playerRideBaseOffset, sizeof(g_playerRideBaseOffset));
+        __builtin_memcpy(&player->offset, &g_playerRideBaseOffset, sizeof(g_playerRideBaseOffset));
     }
     if (offset) {
         BuildYawMatrix(&rotation, body->yaw);
-        Graphu64_TransformPoint(&rotation, offset, &player->views5E8.view73C_82.weapon);
-        Graphu64_ScaleVector(&player->views5E8.view73C_82.weapon, &player->views5E8.view73C_82.weapon, 10.24f);
+        Graphu64_TransformPoint(&rotation, offset, &(*(CVector3 *)&player->sideOffset));
+        Graphu64_ScaleVector(&(*(CVector3 *)&player->sideOffset), &(*(CVector3 *)&player->sideOffset), 10.24f);
     }
 }
 
@@ -2865,35 +2865,35 @@ void Playerai_UpdateMountedMovement(SharedPlayer *player, PlayerBodyPositionYawV
  * @param player Player to damage.
  * @behavior A player who stands on a hazard surface loses health at regular intervals.
  */
-void Playerai_UpdateHazardDamage(SharedPlayer *player) {
+void Playerai_UpdateHazardDamage(Player *player) {
     Slot hit;
     FadeEmitterView *view;
     Held *owner;
     f32 alpha;
     s32 level;
 
-    if (player->views5DC.view5DC_2.view != 0 && 80.0f < Graphu64_RandomFloat(100.0f)) {
-        view = player->views5DC.view5DC_2.view;
+    if (player->view5DC != 0 && 80.0f < Graphu64_RandomFloat(100.0f)) {
+        view = player->view5DC;
         alpha = Graphu64_RandomFloat(7.5f);
         level = (u32) alpha;
         Gsky_StartFade(view, 0xFF, 0xFF, 0, 0, (u8) level, 3, 7);
         Gsky_StartEmitter(&g_frontendScreenStatus, 0.0f, 204.79999f, 0.0f, 512.0f, 0, *(CVector3 *)&view->position);
     }
-    player->views1C.view1D4_21.holdTime -= g_frameElapsedTime;
-    if (player->views1C.view1D4_21.holdTime <= 0.0f || player->views5E4.view5E4_4.holding == 0) {
+    player->actorParts[0].holdTime -= g_frameElapsedTime;
+    if (player->actorParts[0].holdTime <= 0.0f || player->health == 0) {
         owner = 0;
-        if (player->views13D8.view13D8_1.held->type == 1 && (player->views13D8.view13D8_1.held->flags & 0x300000)) {
-            owner = player->views13D8.view13D8_1.held;
+        if (player->held->type == 1 && (player->held->flags & 0x300000)) {
+            owner = player->held;
         }
-        player->views1C.view100_9.flags &= ~0x800000;
+        player->weaponFlags &= ~0x800000;
         Player_SetPlayerState(player, player, 2);
         if (owner->options & 0x200) {
-            Barrel_FillDamagePacket(&hit, player->views13D8.view13D8_1.held, 0x30200, 25.599998f, 128, 0);
+            Barrel_FillDamagePacket(&hit, player->held, 0x30200, 25.599998f, 128, 0);
         } else {
-            Barrel_FillDamagePacket(&hit, player->views13D8.view13D8_1.held, 17920, 25.599998f, 128, 0);
+            Barrel_FillDamagePacket(&hit, player->held, 17920, 25.599998f, 128, 0);
         }
-        player->views13D8.view13D8_1.held = 0;
-        Playerai_ApplyDamagePacket(player, player->views1C.view170_16.body, &hit);
+        player->held = 0;
+        Playerai_ApplyDamagePacket(player, &player->actorParts[0].behaviorFlags, &hit);
     }
 }
 
@@ -3029,7 +3029,7 @@ void Playerai_InitializePlayerHealth(Player *player) {
  * @behavior The match gets one zeroed player and AI record per slot, chained into a list.
  */
 void Player_AllocPlayerList(PlayerList *list, int count) {
-    int playerSize = count * sizeof(SharedPlayer);
+    int playerSize = count * sizeof(Player);
     int stateSize = count * sizeof(Brain);
     char *states;
     struct CacheResourceNode *handle;
@@ -3043,7 +3043,7 @@ void Player_AllocPlayerList(PlayerList *list, int count) {
     XPlus_FillMemory(list->players, 0, playerSize);
     XPlus_FillMemory(states, 0, stateSize);
     for (i = 0; i < count; i++) {
-        list->players[i].views1454.view1454_0.aiController = (struct AiController *)(states + i * sizeof(Brain));
+        list->players[i].controller = (struct AiController *)(states + i * sizeof(Brain));
     }
 }
 
@@ -3066,7 +3066,7 @@ void Player_AllocPlayerList(PlayerList *list, int count) {
  */
 void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
     f32 frameTime;
-    SharedPlayer *player;
+    Player *player;
     Rules *rules;
 
     if (g_gameplayRoundState.state != 11 && g_gameplayRoundState.state != 8) {
@@ -3076,8 +3076,8 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
             world->spin = 0;
         }
         rules = &g_gameplayRoundState.rules;
-        for (player = world->players; player != 0; player = player->views16E0.view16E0_2.next) {
-            ContPad_BuildControllerState((struct ControllerInput *)player->views5E8.view688_33.body, (Player *)player);
+        for (player = world->players; player != 0; player = player->next) {
+            ContPad_BuildControllerState((struct ControllerInput *)player->tuning, (Player *)player);
             g_frameElapsedTime = frameTime;
             if (rules->teams != 0 || rules->teamRule != 0) {
                 Playerai_BuildEyeMarkerTransform(player);
@@ -3087,21 +3087,21 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
             }
             Player_UpdatePlayerCamera(player, player);
         }
-        for (player = world->players; player != 0; player = player->views16E0.view16E0_2.next) {
-            if (Cinema_IsSequenceActive() != 0 && (player->views5E8.view6B0_48.state & 0x8000)) {
+        for (player = world->players; player != 0; player = player->next) {
+            if (Cinema_IsSequenceActive() != 0 && (player->actionFlags & 0x8000)) {
                 Cinema_RequestSequenceFade();
-            } else if (Control_IsStartPressed(player->views5E8.view698_36.controller) != 0) {
+            } else if (Control_IsStartPressed(player->weaponAnimation) != 0) {
                 if (Cinema_IsSequenceActive() != 0 || Cinema_HasSequenceResource() != 0) {
                     Cinema_RequestSequenceFade();
-                } else if (Tsmos_IsFrontendActive() == 0 && Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0 && player->views5E4.view5E4_3.alive != 0
-                           && player->views5DC.view5DC_2.view != 0 && player->views5DC.view5DC_2.view->shieldActive == 0
+                } else if (Tsmos_IsFrontendActive() == 0 && Menu_CountLiveNodes(&g_matchEndingTeamWheelClose) == 0 && player->health != 0
+                           && player->view5DC != 0 && player->view5DC->shieldActive == 0
                            && ((&((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->rules)->locked == 0 || ((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->allowed == 0)) {
                     ((MenuWeaponsUpdateWorldPlayers *)&g_matchEndingTeamWheelClose)->open = 1;
                     SoundElement_EnableMusicGainOverride();
                     SoundElement_DisablePeriodicSound();
                     TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
-                    player->views5E8.viewF54_132.selection = -1;
-                    player->views5E8.viewF90_134.choice = -1;
+                    player->hudMovers[4].handle = -1;
+                    player->hudMovers[5].handle = -1;
                     Frontend_OpenGameplayFrontend();
                 }
             }
@@ -3231,38 +3231,38 @@ void Player_BuildPlayerViewTransform(Player *player, f32 out[4][4])
  * @param amount Stun amount, scaled by 15.
  * @behavior Stun builds up on a player to a cap, and a shield, a protective mode or an anti stun flag blocks it.
  */
-void Playerai_ApplyStun(SharedPlayer *player, f32 amount) {
+void Playerai_ApplyStun(Player *player, f32 amount) {
     CGameStatus *counters;
     f32 stun;
 
-    if (amount != 0.0f && !(75.0f <= player->views5E8.view11D8_149.stun) && !(player->views5E8.view670_31.shield > 0.0f)
+    if (amount != 0.0f && !(75.0f <= player->cooldown) && !(player->damageCooldown > 0.0f)
         && !((counters = &g_gameSettings.counters)->enabled != 0
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
-            && player->views5D8.view5D8_2.controls->team != 0
+            && player->controls->team != 0
 #endif
-            && player->views5D8.view5D8_2.controls->mode == 11 && counters->m_nBastilleShield > 0)
-        && !(player->views122C.view122C_2.options & 0x8000)) {
-        stun = player->views5E8.view11D8_149.stun + amount * 15.0f;
+            && player->controls->mode == 11 && counters->m_nBastilleShield > 0)
+        && !(player->reactionFlags & 0x8000)) {
+        stun = player->cooldown + amount * 15.0f;
         if (75.0f < stun) {
             stun = 75.0f;
         }
-        player->views5E8.view11D8_149.stun = stun;
-        Actor_RequestActorState(player->views1C.view2E8_28.weapon, player->views1C.view458_30.ammo, 2);
-        if (player->views5E8.view1210_153.marker != 0) {
-            if (player->views5E4.view5E4_4.holding != 0) {
+        player->cooldown = stun;
+        Actor_RequestActorState(&player->actorParts[1], &player->actorParts[1].behaviorFlags, 2);
+        if (player->overlay != 0) {
+            if (player->health != 0) {
                 Player_SetPlayerState(player, player, 2);
             }
-            player->views5E8.view1210_153.marker = 0;
-            player->views5E8.view1214_156.markerShown = 0;
+            player->overlay = 0;
+            player->overlayState = 0;
         }
-        player->views1C.view100_9.flags &= ~0x01000000;
-        if (player->views5DC.view5DC_2.view != 0) {
-            if (((PlayerFlashView *)player->views5DC.view5DC_2.view)->flash == 0) {
-                Gsky_StartFade((PlayerFlashView *)player->views5DC.view5DC_2.view, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
-                              (u8) (u32) ((player->views5E8.view11D8_149.stun * 0.06666667f - 1.5f) * 15.0f));
+        player->weaponFlags &= ~0x01000000;
+        if (player->view5DC != 0) {
+            if (((PlayerFlashView *)player->view5DC)->flash == 0) {
+                Gsky_StartFade((PlayerFlashView *)player->view5DC, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
+                              (u8) (u32) ((player->cooldown * 0.06666667f - 1.5f) * 15.0f));
             } else {
-                ((PlayerFlashView *)player->views5DC.view5DC_2.view)->flash = 3;
-                ((PlayerFlashView *)player->views5DC.view5DC_2.view)->level = (u32) player->views5E8.view11D8_149.stun;
+                ((PlayerFlashView *)player->view5DC)->flash = 3;
+                ((PlayerFlashView *)player->view5DC)->level = (u32) player->cooldown;
             }
         }
     }
@@ -4391,8 +4391,8 @@ int Player_GetAmmoCapacity(PlayerWeaponsGetAmmoCapacity *player, int slot) {
  * @return 1 when below the threshold, otherwise 0.
  * @behavior A fixed health level separates healthy from weak players for menus and AI choices.
  */
-int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId) {
-    return object->views5E4.view5E4_0.health < 25600;
+int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId) {
+    return object->health < 25600;
 }
 
 /**
@@ -4601,8 +4601,8 @@ void Player_GetPlayerViewTranslation(void *player, f32 *origin) {
  * @return 1 when the health is zero, otherwise 0.
  * @behavior A player with no health left counts as inactive.
  */
-int Playerai_IsPlayerInactive(struct SharedPlayer *player) {
-    return player->views5E4.view5E4_0.health == 0;
+int Playerai_IsPlayerInactive(struct Player *player) {
+    return player->health == 0;
 }
 
 /**
@@ -4611,8 +4611,8 @@ int Playerai_IsPlayerInactive(struct SharedPlayer *player) {
  * @return The marker word.
  * @behavior A nonzero result means the player is holding alternate fire.
  */
-int Playerai_IsAlternateFireHeld(struct SharedPlayer *object) {
-    return object->views5E8.view1210_152.marker;
+int Playerai_IsAlternateFireHeld(struct Player *object) {
+    return object->overlay;
 }
 
 /**
@@ -5227,26 +5227,26 @@ void Playerai_ApplyPeriodicDamage(void *player, s32 damageSource, s32 period, s3
     if (g_gameSettings.flags & 1) {
         return;
     }
-    if ((u16)(((SharedPlayer *)(player))->views5E8.view650_15.actionState) < 2) {
+    if ((u16)(((Player *)(player))->pose) < 2) {
         return;
     }
-    if (((SharedPlayer *)(player))->views5E8.view80C_107.mount != 0) {
+    if (((Player *)(player))->mount != 0) {
         period /= 5;
     }
-    if (((SharedPlayer *)(player))->views5E8.view670_30.shield > 0.0f && kind != 32) {
+    if (((Player *)(player))->damageCooldown > 0.0f && kind != 32) {
         return;
     }
-    tick = (((SharedPlayer *)(player))->views5E8.view84C_149.periodicTick + 1) % period;
-    ((SharedPlayer *)(player))->views5E8.view84C_149.periodicTick = tick;
+    tick = (((Player *)(player))->periodicTick + 1) % period;
+    ((Player *)(player))->periodicTick = tick;
     if (tick != 0) {
         return;
     }
-    ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[0]) =
-        ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[0]) - 1 < 0) ? 0 : (((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[0]) - 1);
-    ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[1]) =
-        ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[1]) - 1 < 0) ? 0 : (((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[1]) - 1);
-    ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[2]) =
-        ((((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[2]) - 1 < 0) ? 0 : (((SharedPlayer *)(player))->views5E8.view5F4_11.ammo[2]) - 1);
+    ((((Player *)(player))->ammo[0]) =
+        ((((Player *)(player))->ammo[0]) - 1 < 0) ? 0 : (((Player *)(player))->ammo[0]) - 1);
+    ((((Player *)(player))->ammo[1]) =
+        ((((Player *)(player))->ammo[1]) - 1 < 0) ? 0 : (((Player *)(player))->ammo[1]) - 1);
+    ((((Player *)(player))->ammo[2]) =
+        ((((Player *)(player))->ammo[2]) - 1 < 0) ? 0 : (((Player *)(player))->ammo[2]) - 1);
 }
 
 
@@ -5384,7 +5384,7 @@ void Playerai_DrawHudSprite1FC(char *player, char *view) {
 
     hudScreenX = ((GameplayCamera *)view)->viewLeft + x;
     hudScreenY = ((GameplayCamera *)view)->viewTop + y;
-    w = ((SharedPlayer *)player)->views5E8.view7BC_101.timer;
+    w = ((Player *)player)->timer;
 
     screenX = hudScreenX + bx;
     screenY = hudScreenY + by;
@@ -5452,7 +5452,7 @@ void Playerai_DrawHudSprite201(char *player, char *view) {
 
     hudScreenX = ((GameplayCamera *)view)->viewLeft + x;
     hudScreenY = ((GameplayCamera *)view)->viewTop + y;
-    w = ((SharedPlayer *)player)->views5E8.view7BC_101.timer;
+    w = ((Player *)player)->timer;
 
     screenX = hudScreenX + bx;
     screenY = hudScreenY + by;
@@ -5782,8 +5782,8 @@ void Player_ZeroBodyVelocity(void *unusedPlayer, LevelActor *actor) {
  * @param bodyActor Body passed to the state change.
  * @behavior A player who pushes the stick forward or sideways starts to move.
  */
-void Player_StartMovingOnStickInput(struct SharedPlayer *player, void *bodyActor) {
-    if ((player->views5E8.view6C0_51.movementSpeed != 0.0f) || (player->views5E8.view6C4_54.sideSpeed != 0.0f)) {
+void Player_StartMovingOnStickInput(struct Player *player, void *bodyActor) {
+    if ((player->stick != 0.0f) || (player->lateralSpeed != 0.0f)) {
         Player_SetPlayerState(player, bodyActor, 3);
     }
 }
@@ -5808,40 +5808,40 @@ void Player_EmptyHandlerBeforeUpdateGroundMoveState_de(void) {
  * @param bodyActor Body passed to the updates.
  * @behavior A moving player strides, turns and thrusts, and goes back to standing once the move input is released.
  */
-void Player_UpdateGroundMoveState(struct SharedPlayer *player, void *bodyActor) {
+void Player_UpdateGroundMoveState(struct Player *player, void *bodyActor) {
     f32 x;
     f32 y;
     f32 zero;
 
     Player_EaseOwnerHeightEffect(player);
     zero = 0.0f;
-    Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, zero, 0.25f);
+    Graphu64_EaseValueToward(&player->lean, zero, 0.25f);
     Player_UpdateViewAngles(player, bodyActor, &g_playerGroundViewAngleParameters);
     Player_UpdateGroundThrustAndBoost(player, bodyActor, &g_playerGroundMovementParameters);
-    if (!(player->views5E8.view6AC_45.inputFlags & 0x10)) {
+    if (!(player->inputFlags & 0x10)) {
         Player_SetPlayerState(player, bodyActor, 2);
-        if (player->views13B4.view13B4_3.character == &g_playerSpecialAnimationTable) {
-            player->views5E8.view86C_125.animationId = 24100;
+        if (player->animationTable == &g_playerSpecialAnimationTable) {
+            player->animation = 24100;
         } else {
-            player->views5E8.view86C_125.animationId = 1;
+            player->animation = 1;
         }
     } else {
-        x = player->views5E8.view6C0_51.movementSpeed;
-        if (x != zero || player->views5E8.view6C4_54.sideSpeed != zero) {
-            y = player->views5E8.view6C4_54.sideSpeed;
+        x = player->stick;
+        if (x != zero || player->lateralSpeed != zero) {
+            y = player->lateralSpeed;
             if (x < y) {
                 if (zero < y) {
-                    player->views5E8.view86C_125.animationId = 2663;
+                    player->animation = 2663;
                 } else {
-                    player->views5E8.view86C_125.animationId = 2662;
+                    player->animation = 2662;
                 }
             } else if (zero < x) {
-                player->views5E8.view86C_125.animationId = 2661;
+                player->animation = 2661;
             } else {
-                player->views5E8.view86C_125.animationId = 2664;
+                player->animation = 2664;
             }
         } else {
-            player->views5E8.view86C_125.animationId = 2660;
+            player->animation = 2660;
         }
     }
 }
@@ -6388,8 +6388,8 @@ void Playerai_NoopBastilleSquatUpdate(void) {
  * @param player Player to change.
  * @behavior The player is marked as having finished the run.
  */
-void Playerai_SetRunEndFlag(struct SharedPlayer *player) {
-    player->views122C.view122C_0.flags |= 0x20;
+void Playerai_SetRunEndFlag(struct Player *player) {
+    player->flags |= 0x20;
 }
 
 /**
@@ -6638,16 +6638,16 @@ f32 Playerai_SumActivePlayerDistances(void *roundContext, f32 *position) {
  * @return 1 when in the group, otherwise 0.
  * @behavior A nonzero result means the player is walking with an upper body animation of the first group.
  */
-s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player) {
+s32 Playerai_IsStateThreeUpperAnimationGroup(struct Player *player) {
     s32 type;
 
-    if (player->views5E8.view650_15.actionState == 3) {
-        type = player->views5E8.view86C_125.animationId;
+    if (player->pose == 3) {
+        type = player->animation;
         if (type == 24106 || type == 24154) {
             return 1;
         }
     }
-    return player->views5E8.view650_15.actionState == 3 && player->views5E8.view86C_125.animationId >= 2015 && player->views5E8.view86C_125.animationId < 2020;
+    return player->pose == 3 && player->animation >= 2015 && player->animation < 2020;
 }
 
 /* Returns whether a record in state 3 carries type 0x5E29 or 0x5E59, or a type in the range 0x7DA to 0x7DE.
@@ -6659,16 +6659,16 @@ s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player) {
  * @return 1 when in the group, otherwise 0.
  * @behavior A nonzero result means the player is walking with a lower body animation of the second group.
  */
-s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player) {
+s32 Playerai_IsStateThreeLowerAnimationGroup(struct Player *player) {
     s32 type;
 
-    if (player->views5E8.view650_15.actionState == 3) {
-        type = player->views5E8.view86C_125.animationId;
+    if (player->pose == 3) {
+        type = player->animation;
         if (type == 24105 || type == 24153) {
             return 1;
         }
     }
-    return player->views5E8.view650_15.actionState == 3 && player->views5E8.view86C_125.animationId >= 2010 && player->views5E8.view86C_125.animationId < 2015;
+    return player->pose == 3 && player->animation >= 2010 && player->animation < 2015;
 }
 
 /**
@@ -6677,8 +6677,8 @@ s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player) {
  * @return 1 when the state is 15, otherwise 0.
  * @behavior A nonzero result means the player is in action state fifteen.
  */
-int Playerai_IsStateFifteen(struct SharedPlayer *player) {
-    return player->views5E8.view650_15.actionState == 15;
+int Playerai_IsStateFifteen(struct Player *player) {
+    return player->pose == 15;
 }
 
 /**

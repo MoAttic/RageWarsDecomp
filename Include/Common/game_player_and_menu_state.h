@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Common/menu_match_globals.h"
 
-struct SharedPlayer;
+struct Player;
 
 typedef struct SpecialPickupMatchModeView SpecialPickupMatchModeView;
 /**
@@ -51,7 +51,7 @@ struct SpecialPickupLinkedPlayerView {
  * @behavior Game root holding the player records, the linked list of active players and the match globals. The match globals contain the modes block that pickup commands write.
  */
 struct GamePlayerAndMenuState {
-    struct SharedPlayer * entries; /* player records */
+    struct Player * entries; /* player records */
     s32 count;
     u8 pad8[0x14];
     struct SpecialPickupLinkedPlayerView * players; /* active players, linked through nextPlayer */

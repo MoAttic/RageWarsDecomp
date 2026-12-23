@@ -294,6 +294,6 @@ Returns: 1 when in range, otherwise 0.
 
 ## Related
 
-- Uses: [Include/Ai/Devices/Actionhit/actionhit](../../../Include/Ai/Devices/Actionhit/actionhit.md), [game_session](../../../Include/Common/game_session.md), [listheader](../../../Include/Common/listheader.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [events](../../Engine/events.md)
+- Uses: [Include/Ai/Devices/Actionhit/actionhit](../../../Include/Ai/Devices/Actionhit/actionhit.md), [animationtriggerdefinition](../../../Include/Common/animationtriggerdefinition.md), [game_session](../../../Include/Common/game_session.md), [listheader](../../../Include/Common/listheader.md), [shared_voidcallback](../../../Include/Common/shared_voidcallback.md), [world](../../../Include/Common/world.md), [types](../../../Include/types.md), [events](../../Engine/events.md)
 - Used By: none
 - Related Blobs: none

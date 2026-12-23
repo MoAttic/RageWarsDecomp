@@ -631,32 +631,32 @@ void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeap
  * @param player Player whose health is raised.
  * @behavior A hurt player slowly heals, faster with the right flag and when walking in local play.
  */
-void Player_UpdateHealthRegeneration(SharedPlayer *player) {
+void Player_UpdateHealthRegeneration(Player *player) {
     f32 limitedHealth;
     f32 regenValue;
     f32 currentValue;
     s32 maxHealth;
     s32 newHealth;
-    if ((player->views122C.view122C_1.flags & 4) && player->views5E4.view5E4_2.health > 0) {
+    if ((player->flags & 4) && player->health > 0) {
         maxHealth = Player_GetMaxHealth(player);
-        regenValue = player->views5E4.view5E4_2.health + g_frameElapsedTime * g_fastHealthRegenerationTuning.second;
+        regenValue = player->health + g_frameElapsedTime * g_fastHealthRegenerationTuning.second;
         limitedHealth = maxHealth;
         if (!(limitedHealth <= regenValue)) {
             limitedHealth = regenValue;
         }
         newHealth = limitedHealth;
-        player->views5E4.view5E4_2.health = newHealth; player->views1C.view174_17.bodyHealth = newHealth; player->views1C.view45C_31.mirroredHealth =
-            player->views5E4.view5E4_2.health;
+        player->health = newHealth; player->actorParts[0].active = newHealth; player->mirroredHealth =
+            player->health;
         return;
     }
-    regenValue = player->views18.view18_3.body->speed;
+    regenValue = (*(struct Body * *)&player->definition)->speed;
     if (g_frontendScreenStatus.settings.local == 0) return;
     if (regenValue < g_movementHealthRegenerationSpeedThreshold) return;
-    currentValue = player->views5E4.view5E4_2.health;
+    currentValue = player->health;
     if (currentValue == 0.0f) return;
-    if (player->views5D8.view5D8_4.ctrl->flag != 0 && g_frontendScreenStatus.modes.tag != 0) return;
+    if (player->ctrl->flag != 0 && g_frontendScreenStatus.modes.tag != 0) return;
     regenValue = currentValue + (s32)(regenValue * g_movementHealthRegenerationSpeedScale) * (g_frameElapsedTime * g_movementHealthRegenerationTuning.first);
-    player->views5E4.view5E4_2.health = RW_MIN_LT(regenValue, Player_GetMaxHealth(player));
+    player->health = RW_MIN_LT(regenValue, Player_GetMaxHealth(player));
 }
 
 
@@ -683,7 +683,7 @@ struct CCollisionInfo2_t;
  * @param player Player whose body, state and actions are updated.
  * @behavior Each frame a player's body takes damage over time, moves and collides, reacts to triggers and state changes, and handles ammo and actions.
  */
-void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
+void Player_UpdateBodyMovementAndActions(Player *player)
 {
   CVector3 prev;
   struct Shared_Input saved;
@@ -692,7 +692,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
   struct Shared_Scratch scratch;
   f32 depth;
   f32 swim;
-  SharedPlayer *actor;
+  Player *actor;
   s32 linkFlags;
   s32 soundFlags;
   s32 human;
@@ -747,21 +747,21 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
   linkFlags = 0;
   soundFlags = 0;
   scale = g_frameElapsedTime;
-  if (player->views122C.view122C_4.fxFlags & 0x2000)
+  if (player->reactionFlags & 0x2000)
   {
     g_frameElapsedTime = scale * g_playerMovementTimeScale;
   }
   else
-    if (player->views122C.view122C_4.fxFlags & 0x80)
+    if (player->reactionFlags & 0x80)
   {
     g_frameElapsedTime = scale * g_playerAlternateMovementTimeScale;
   }
   else
-    if (player->views5E8.view11E0_186.timeScale > 0.0f)
+    if (player->timeScale > 0.0f)
   {
-    g_frameElapsedTime = scale * player->views5E8.view11E0_186.timeScale;
+    g_frameElapsedTime = scale * player->timeScale;
   }
-  human = player->views1C.view5D0_43.controlKind == 2;
+  human = player->actorState == 2;
   actor = player;
   if (Cinema_IsSequenceInWindow() != 0)
   {
@@ -773,26 +773,26 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     human = 1;
   }
   Portal_UpdateActorCurrentNode(&g_navigationGraph, player);
-  if (player->views1450.view1450_0.computerControlled != 0)
+  if (player->computer != 0)
   {
-    Nav_UpdateComputerPlayerStatus((struct Brain *)player->views1454.view1454_0.aiController);
+    Nav_UpdateComputerPlayerStatus((struct Brain *)player->controller);
   }
   if (game->local != 0)
   {
     Cache_SetResourceActivityState(8);
   }
   enable = 0;
-  player->views1C.view1D8_32.self = player;
-  player->views1C.view4C0_47.self = player;
-  if ((player->views1C.view38_2.flags & 0x1000) && (game->local == 0))
+  player->actorParts[0].controller = player;
+  player->self = player;
+  if ((player->movementFlags & 0x1000) && (game->local == 0))
   {
     enable = (game - 1)->flags == 0;
   }
   SoundElement_SetMusicGainScalingEnabled(enable);
   if (g_frontendScreenStatus.settings.local == 0)
   {
-    if ((!((g_playerAlternateActionModifierEnabled != 0) && (player->views5E8.view688_43.input.held & 0x20)))
-            && (player->views5E8.view688_43.input.pressed & 0x800))
+    if ((!((g_playerAlternateActionModifierEnabled != 0) && ((*(Shared_Input *)&player->tuning).held & 0x20)))
+            && ((*(Shared_Input *)&player->tuning).pressed & 0x800))
     {
       if (player->toggleState != 0)
       {
@@ -803,19 +803,19 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
         player->toggleState = 1;
       }
     }
-    if ((((g_frontendScreenStatus.settings.local == 0) && (!((player->views5E8.viewCB8_163.weaponLocked != 0)
-            && (player->views5E8.view938_162.weaponWheel != 0)))) && (!((g_playerAlternateActionModifierEnabled != 0)
-            && (player->views5E8.view688_43.input.held & 0x20))))
-            && (player->views5E8.view688_43.input.pressed & 0x200))
+    if ((((g_frontendScreenStatus.settings.local == 0) && (!((player->weaponLocked != 0)
+            && (player->weaponBusy != 0)))) && (!((g_playerAlternateActionModifierEnabled != 0)
+            && ((*(Shared_Input *)&player->tuning).held & 0x20))))
+            && ((*(Shared_Input *)&player->tuning).pressed & 0x200))
     {
-      slotInfo = g_weaponInfoByType[player->views5E8.view770_113.weapon];
+      slotInfo = g_weaponInfoByType[player->weapon];
       next770 = slotInfo->viewsC.viewC_0.next_s;
       next770u = slotInfo->viewsC.viewC_1.next_u;
       if (next770 != (-1))
       {
-        if (player->views5E8.view602_14.slots[next770].owned != 0)
+        if (player->weaponSlots[next770].owned != 0)
         {
-          player->views5E8.view770_113.weapon = next770u;
+          player->weapon = next770u;
         }
       }
     }
@@ -824,54 +824,54 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
   Playerai_UpdateDamageTimers(player);
   Playerai_UpdateReactionReserve(player);
   Playerai_UpdateDelayedDamage(player);
-  actor->views1C.view100_8.flags &= ~0x20000;
-  if (human && (player->views5E8.view11D8_147.jumpCooldown <= 0.0f))
+  actor->weaponFlags &= ~0x20000;
+  if (human && (player->cooldown <= 0.0f))
   {
     Gobjinst_UpdateActorRootDisplacement(actor);
   }
-  if (((u16) player->views5E8.view650_16.state) >= 2)
+  if (((u16) player->pose) >= 2)
   {
-    Actor_ApplySupportingPlatformMotion(actor, &actor->views1C.view170_23.actorBody);
+    Actor_ApplySupportingPlatformMotion(actor, &actor->actorParts[0].behaviorFlags);
   }
   net = &g_gameSettings.counters;
-  if (((net->m_bFragTagOn != 0) && (net->m_FragTagFlipTimer == 0)) && (player->views5D8.view5D8_9.profile->remote == 1))
+  if (((net->m_bFragTagOn != 0) && (net->m_FragTagFlipTimer == 0)) && (player->profile5D8->remote == 1))
   {
     linkFlags |= 0x2000;
     soundFlags |= 0x400000;
   }
-  if ((g_gameSettings.counters.m_bCTFOn != 0) && (player->views5D8.view5D8_9.profile->remote == 1))
+  if ((g_gameSettings.counters.m_bCTFOn != 0) && (player->profile5D8->remote == 1))
   {
     linkFlags |= 0x2000;
   }
-  if (player->views5E8.view704_67.lift > 0.0f)
+  if (player->reservedFloat704 > 0.0f)
   {
-    f32 left = player->views5E8.view704_67.lift - g_frameElapsedTime;
+    f32 left = player->reservedFloat704 - g_frameElapsedTime;
     if (left < 0.0f)
     {
       left = 0.0f;
     }
-    player->views5E8.view704_67.lift = left;
+    player->reservedFloat704 = left;
   }
-  if (player->views5E8.view670_30.shield > 0.0f)
+  if (player->damageCooldown > 0.0f)
   {
-    f32 left = player->views5E8.view670_30.shield - g_frameElapsedTime;
+    f32 left = player->damageCooldown - g_frameElapsedTime;
     if (left < 0.0f)
     {
       left = 0.0f;
     }
-    player->views5E8.view670_30.shield = left;
+    player->damageCooldown = left;
   }
-  saved = player->views5E8.view688_43.input;
+  saved = (*(Shared_Input *)&player->tuning);
   for (remaining = g_frameElapsedTime; remaining > 0.0f;)
   {
     remaining = 0.0f;
-    player->views5E8.view654_25.prevState = (u16) player->views5E8.view650_16.state;
-    player->views5E8.view65C_32.savedStateTimer = player->views5E8.view664_27.timer;
-    model = actor->views0.view14_6.model;
+    player->prevState = (u16) player->pose;
+    player->savedStateTimer = player->sequenceFlags;
+    model = actor->model14;
     Player_UpdateMovementSpeedFactor(player, actor, InstHdr_FindActorModelEntry(actor));
     if (g_frontendScreenStatus.settings.local == 0)
     {
-      pos = &player->views0.view8_3.pos;
+      pos = &player->pos;
       if (((model != 0) && (pos != 0)) && (model->flags & 0x40))
       {
         amount = (f32) ((s32) (Graphu64_GetTrianglePlaneHeight(model, pos->x, pos->z) - Region_GetPolygonHeight(model, pos->x, pos->z)));
@@ -888,72 +888,72 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       ;
       ;
     }
-    player->views5E8.view66C_29.movementTimeScale = g_frameElapsedTime * player->views5E8.view784_117.movementRate;
+    player->movementTimeScale = g_frameElapsedTime * player->cameraScale;
     Playerai_UpdateModelBlend(player, actor);
-    player->views5E8.view6C8_57.speed =
-        Gu_Sqrtf((player->views5E8.view6C0_64.velX * player->views5E8.view6C0_64.velX) + (player->views5E8.view6C4_67.velZ * player->views5E8.view6C4_67.velZ));
-    player->views5E8.view75C_89.bobSpeed += player->views5E8.view6C8_57.speed * 0.021000001579523087f;
-    player->views5E8.view758_87.bobStrength += player->views5E8.view6C8_57.speed * 0.00010000000474974513f;
-    player->views5E8.view6E8_79.movementPosition = actor->views0.view8_3.pos;
-    player->views5E8.view658_31.stateTime += g_frameElapsedTime;
+    player->landing =
+        Gu_Sqrtf((player->stick * player->stick) + (player->lateralSpeed * player->lateralSpeed));
+    player->bobSpeed += player->landing * 0.021000001579523087f;
+    player->bobStrength += player->landing * 0.00010000000474974513f;
+    player->previousPosition = actor->pos;
+    player->poseTimer += g_frameElapsedTime;
     ground = InstHdr_GetActorMotionState(actor);
-    if (((ground != 0) && (player->views5E8.view6D0_71.onGround == 0)) && (player->views5E8.view6CC_70.lastVelY < (-51.19999694824219f)))
+    if (((ground != 0) && (player->active == 0)) && (player->lastVelY < (-51.19999694824219f)))
     {
       Gobjinst_ReadActorMotionIndex(actor);
     }
-    player->views5E8.view6D0_71.onGround = ground;
-    player->views5E8.view6CC_70.lastVelY = actor->views1C.view20_2.velY;
-    if (((ground == 0) && (player->views5E8.view650_16.state != 15)) && (!(actor->views1C.view38_2.flags & 0x2000)))
+    player->active = ground;
+    player->lastVelY = actor->actorParts[0].position1.y;
+    if (((ground == 0) && (player->pose != 15)) && (!(actor->movementFlags & 0x2000)))
     {
-      player->views5E8.view6E4_77.airTime += g_frameElapsedTime;
+      player->jumpDelay += g_frameElapsedTime;
     }
     else
     {
-      player->views5E8.view6E4_77.airTime = 0.0f;
+      player->jumpDelay = 0.0f;
     }
-    if ((((u16) player->views5E8.view650_16.state) >= 2) && (player->views5E4.view5E4_2.health != 0))
+    if ((((u16) player->pose) >= 2) && (player->health != 0))
     {
       f32 target;
       Player_TryEnterHitReactionState(player, actor);
       Playerai_TryEnterMotionFlagState(player, actor);
-      if (((Playerai_TryEnterBodyFlagState(player, actor) == 0) && (player->views5E8.view728_73.kickPitch != 0.0f))
-              && (!(actor->views1C.view38_2.flags & 0x100)))
+      if (((Playerai_TryEnterBodyFlagState(player, actor) == 0) && (player->kickYaw != 0.0f))
+              && (!(actor->movementFlags & 0x100)))
       {
-        if (((f32) XMath_AbsoluteInteger((s32) player->views5E8.view728_73.kickPitch)) < 0.7853982448577881f)
+        if (((f32) XMath_AbsoluteInteger((s32) player->kickYaw)) < 0.7853982448577881f)
         {
-          actor->views1C.view6C_9.yaw += player->views5E8.view728_73.kickPitch;
+          actor->heading += player->kickYaw;
         }
-        player->views5E8.view728_73.kickPitch = 0.0f;
+        player->kickYaw = 0.0f;
       }
       target = 0.0f;
-      if (((((struct Shared_CharInfo *)g_weaponInfoByType[player->views5E8.view62E_17.character])->ammo <= 0)
-              || (player->views5E8.view7E8_105.zoomed == 0)) || ((g_gameSettings.counters.m_bFragTagOn != 0)
-              && (player->views5D8.view5D8_9.profile->remote != 0)))
+      if (((((struct Shared_CharInfo *)g_weaponInfoByType[player->selectedAction])->ammo <= 0)
+              || (player->chargeEnabled == 0)) || ((g_gameSettings.counters.m_bFragTagOn != 0)
+              && (player->profile5D8->remote != 0)))
       {
-        effect = &player->views5E8.view878_158.effect;
-        player->views5E8.view7E8_105.zoomed = 0;
+        effect = &player->effect;
+        player->chargeEnabled = 0;
         cur = effect->state;
         if ((cur != 0) && (cur != 3))
         {
           effect->state = 3;
         }
       }
-      if ((player->views5E4.view5E4_2.health != 0) && (player->views5E8.view7E8_105.zoomed != 0))
+      if ((player->health != 0) && (player->chargeEnabled != 0))
       {
         target = 0.7f;
-        player->views5E8.view7E8_105.zoomed = 1;
+        player->chargeEnabled = 1;
       }
-      player->views5E8.view7F0_133.targetZoom = target;
-      Playerai_EmptyWeaponEffectHook(&player->views5E8.view878_158.effect, player);
-      Graphu64_EaseValueToward(&player->views5E8.view7EC_132.smoothedZoom, target, 0.5f);
-      if ((target == 0.0f) && (player->views5E8.view7EC_132.smoothedZoom < 0.01f))
+      player->chargeBlendTarget = target;
+      Playerai_EmptyWeaponEffectHook(&player->effect, player);
+      Graphu64_EaseValueToward(&player->chargeBlend, target, 0.5f);
+      if ((target == 0.0f) && (player->chargeBlend < 0.01f))
       {
-        player->views5E8.view7EC_132.smoothedZoom = 0.0f;
+        player->chargeBlend = 0.0f;
       }
     }
-    if ((Cinema_IsSequenceInWindow() == 0) || (((u32) (((u16) player->views5E8.view650_16.state) - 22)) < 12))
+    if ((Cinema_IsSequenceInWindow() == 0) || (((u32) (((u16) player->pose) - 22)) < 12))
     {
-      update = player->views13B4.view13B4_5.states[player->views5E8.view650_16.state].update;
+      update = player->states[player->pose].update;
       if (update != 0)
       {
         update(player, actor);
@@ -962,35 +962,35 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     material = InstHdr_FindActorModelEntry(actor);
     if (material != 0)
     {
-      GameObject_ApplyMaterialCurrents(actor, material, &player->views5E8.view6E8_79.movementPosition, 1);
-      if ((material->flags & 0x4000) && (player->views5E4.view5E4_2.health > 0))
+      GameObject_ApplyMaterialCurrents(actor, material, &player->previousPosition, 1);
+      if ((material->flags & 0x4000) && (player->health > 0))
       {
         Player_SetPlayerState(player, player, 32);
         Barrel_FillDamagePacket(scratch.views0.view0_0.damage, 0, 0x3E700, 25.599998f, 128, 0);
-        Playerai_ApplyDamagePacket(player, &player->views1C.view170_23.actorBody, scratch.views0.view0_0.damage);
+        Playerai_ApplyDamagePacket(player, &player->actorParts[0].behaviorFlags,scratch.views0.view0_0.damage);
       }
       if (material->flags & 0x80000)
       {
-        player->views5E8.view854_147.effectCountdown -= g_frameElapsedTime;
-        if (player->views5E8.view854_147.effectCountdown <= 0.0f)
+        player->effectCountdown -= g_frameElapsedTime;
+        if (player->effectCountdown <= 0.0f)
         {
-          if (player->views5E4.view5E4_2.health > 0)
+          if (player->health > 0)
           {
             Barrel_FillDamagePacket(scratch.views0.view0_0.damage, 0, material->sound << 8, 25.599998f, 128, 0);
-            Playerai_ApplyDamagePacket(player, &player->views1C.view170_23.actorBody, scratch.views0.view0_0.damage);
-          }
-          player->views5E8.view854_147.effectCountdown = material->timer;
+            Playerai_ApplyDamagePacket(player, &player->actorParts[0].behaviorFlags, scratch.views0.view0_0.damage);
+  }
+          player->effectCountdown = material->timer;
         }
         player->reservedWord12EC = 0;
       }
     }
-    held = actor->views1C.view38_2.flags & 0xC0000;
+    held = actor->movementFlags & 0xC0000;
     flag = held != 0;
-    stateFlags = player->views13B4.view13B4_5.states[player->views5E8.view650_16.state].flags;
-    if (player->views5E8.view71C_89.forceCrouch != 0)
+    stateFlags = player->states[player->pose].flags;
+    if (player->forceCrouch != 0)
     {
       flag = 1;
-      if (player->views5E8.view650_16.state != 4)
+      if (player->pose != 4)
       {
         Player_SetPlayerState(player, actor, 4);
       }
@@ -1000,11 +1000,11 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     {
       goal = 40.96f;
     }
-    depth = player->views5E8.view718_70.crouch;
+    depth = player->crouchDepth;
     Graphu64_EaseValueToward(&depth, goal, 0.25f);
     do
     {
-      change = depth - player->views5E8.view718_70.crouch;
+      change = depth - player->crouchDepth;
       if (change < 0.0f)
       {
         if ((-change) < 0.001f)
@@ -1019,12 +1019,12 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
         change = 0.0f;
 
       }
-      moved = player->views5E8.view718_70.crouch + change;
+      moved = player->crouchDepth + change;
       change = 40.96f - moved;
       lo = -10.24f;
     }
     while (0);
-    player->views5E8.view718_70.crouch = moved;
+    player->crouchDepth = moved;
     if ((lo <= change) && (change <= 10.24f))
     {
       *stateFlags |= 0x80;
@@ -1036,13 +1036,13 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     {
       f32 target = 0.0f;
       f32 step;
-      if (((u32) (((u16) player->views5E8.view650_16.state) - 9)) < 4)
+      if (((u32) (((u16) player->pose) - 9)) < 4)
       {
         target = 66.56f;
       }
-      swim = player->views5E8.view720_90.swim;
+      swim = player->eyeOffset;
       Graphu64_EaseValueToward(&swim, target, 0.25f);
-      step = swim - player->views5E8.view720_90.swim;
+      step = swim - player->eyeOffset;
       if (step < 0.0f)
       {
         if ((-step) < 0.001f)
@@ -1057,56 +1057,56 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
         step = 0.0f;
 
       }
-      player->views5E8.view720_90.swim += step;
+      player->eyeOffset += step;
     }
-    rise = (((player->views18.view18_5.body->ceiling - player->views5E8.view780_116.cameraHeightOffset) - player->views5E8.view718_70.crouch)
-        - player->views5E8.view720_90.swim) - player->views5E8.view6F4_83.heightDelta;
+    rise = ((((*(struct Shared_Body * *)&player->definition)->ceiling - player->cameraOffset) - player->crouchDepth)
+        - player->eyeOffset) - player->heightDelta;
     if (rise > 0.0f)
     {
       actorReach = InstHdr_GetActorReach(actor);
       actorRadius = Gobjinst_GetActorRadius(actor);
       actorHeight = Gobjinst_GetActorHeight(actor);
       actorBaseOffset = InstHdr_GetActorBaseOffset(actor);
-      scratch.views0.view0_1.to.x = actor->views0.view8_3.pos.x;
-      scratch.views0.view0_1.to.y = actor->views0.view8_3.pos.y + rise;
-      scratch.views0.view0_1.to.z = actor->views0.view8_3.pos.z;
-      if (Unicol_SweepActorMotion(actor, actor->views0.view8_3.pos, scratch.views0.view0_1.to, &g_playerCollisionProbe, actorReach, actorRadius, actorHeight,
+      scratch.views0.view0_1.to.x = actor->pos.x;
+      scratch.views0.view0_1.to.y = actor->pos.y + rise;
+      scratch.views0.view0_1.to.z = actor->pos.z;
+      if (Unicol_SweepActorMotion(actor, actor->pos, scratch.views0.view0_1.to, &g_playerCollisionProbe, actorReach, actorRadius, actorHeight,
           actorBaseOffset) != 0)
       {
-        floor = (*(CVector3 *)&g_collisionCurrentActor->vecE4).y - actor->views0.view8_3.pos.y;
-        player->views5E8.view6E8_79.movementPosition.y -= rise - floor;
+        floor = (*(CVector3 *)&g_collisionCurrentActor->vecE4).y - actor->pos.y;
+        player->previousPosition.y -= rise - floor;
         rise = floor;
       }
     }
-    player->views5E8.view6F4_83.heightDelta += rise;
+    player->heightDelta += rise;
     Playerai_SetInheritedMotionFlags(player, actor, material);
-    if (player->views5E8.view678_40.powerupCountdown > 0.0f)
+    if (player->rangeTimer > 0.0f)
     {
-      player->views5E8.view678_40.powerupCountdown -= g_frameElapsedTime;
-      if (player->views5E8.view678_40.powerupCountdown < 0.0f)
+      player->rangeTimer -= g_frameElapsedTime;
+      if (player->rangeTimer < 0.0f)
       {
-        player->views5E8.view678_40.powerupCountdown = 0.0f;
+        player->rangeTimer = 0.0f;
       }
     }
     Player_UpdatePlayerEffectLights(player, actor);
-    oldModel = actor->views0.view14_6.model;
-    prev = actor->views0.view8_3.pos;
+    oldModel = actor->model14;
+    prev = actor->pos;
     before = InstHdr_FindActorModelEntry(actor);
-    if (player->views5E8.view5EA_2.moveEnabled != 0)
+    if (player->respawnHealth != 0)
     {
-      actor->views1C.view100_8.flags |= 0x10000;
-      if (player->views5E8.view11D8_147.jumpCooldown > 0.0f)
+      actor->weaponFlags |= 0x10000;
+      if (player->cooldown > 0.0f)
       {
-        player->views5E8.view6E8_79.movementPosition = player->views0.view8_3.pos;
+        player->previousPosition = player->pos;
       }
-      hit = Unicol_MoveActorWithCollision(actor, player->views5E8.view6E8_79.movementPosition, stateFlags);
-      actor->views1C.view100_8.flags &= ~0x10000;
+      hit = Unicol_MoveActorWithCollision(actor, player->previousPosition, stateFlags);
+      actor->weaponFlags &= ~0x10000;
     }
     else
     {
       hit = 0;
     }
-    newModel = actor->views0.view14_6.model;
+    newModel = actor->model14;
     after = InstHdr_FindActorModelEntry(actor);
     if (before != after)
     {
@@ -1114,10 +1114,10 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       Link_DispatchObjectLinks(newModel, linkFlags | 1, actor);
       if ((after != 0) && (after->flags & 0x80000))
       {
-        player->views5E8.view854_147.effectCountdown = after->timer;
+        player->effectCountdown = after->timer;
       }
     }
-    Scene_UpdateMovementTriggers(&g_world, actor, &prev, &actor->views0.view8_3.pos);
+    Scene_UpdateMovementTriggers(&g_world, actor, &prev, &actor->pos);
     if (hit != 0)
     {
       if ((g_currentActorInstance.instance0 != 0) && ((*(u8 *)g_currentActorInstance.instance0) == 1))
@@ -1130,15 +1130,15 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       }
       Player_TryThrowSelectedActor(player, actor, stateFlags);
       Player_ReturnZeroStub(player, actor, stateFlags);
-      if ((g_playerMovementRuleMode == 2) && (((u32) (((u16) player->views5E8.view650_16.state) - 5)) < 2))
+      if ((g_playerMovementRuleMode == 2) && (((u32) (((u16) player->pose) - 5)) < 2))
       {
-        if (actor->views1C.view20_2.velY > 0.0f)
+        if (actor->actorParts[0].position1.y > 0.0f)
         {
-          actor->views1C.view20_2.velY = 0.0f;
+          actor->actorParts[0].position1.y = 0.0f;
         }
-        player->views5E8.view650_16.state = 6;
-        player->views5E8.view6C4_67.velZ *= 0.001f;
-        player->views5E8.view6C0_64.velX *= 0.001f;
+        player->pose = 6;
+        player->lateralSpeed *= 0.001f;
+        player->stick *= 0.001f;
       }
     }
     if ((g_currentActorInstance.instance0 != 0) && ((*(u8 *)g_currentActorInstance.instance0) == 3))
@@ -1149,15 +1149,15 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     {
       if (after->flags & 0x4000000)
       {
-        if (after->item != player->views5E8.view5EC_5.currentItem)
+        if (after->item != player->model)
         {
-          player->views5E8.view5EC_5.currentItem = after->item;
+          player->model = after->item;
         }
       }
       if (after->flags & 0x8000000)
       {
-        player->views5E8.view5EC_5.currentItem = after->item;
-        player->views5E8.view5F0_9.pendingItem = after->item;
+        player->model = after->item;
+        player->reservedWord5F0 = after->item;
         g_world.selectionValues[3] = after->item;
       }
     }
@@ -1169,22 +1169,22 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       {
         if ((!(entry->def->flags & 4)) && ((def = entry->def) != 0))
         {
-          diff.x = player->views0.view8_3.pos.x - entry->pos.x;
-          diff.y = player->views0.view8_3.pos.y - entry->pos.y;
-          diff.z = player->views0.view8_3.pos.z - entry->pos.z;
+          diff.x = player->pos.x - entry->pos.x;
+          diff.y = player->pos.y - entry->pos.y;
+          diff.z = player->pos.z - entry->pos.z;
           if (((f32) ((s32) Gu_Sqrtf(((diff.x * diff.x) + (diff.y * diff.y)) + (diff.z * diff.z)))) < def->radius)
           {
             if (Scene_FindPlacedObjectsByKey(&g_world, -1, def->item, &found, 1) != 0)
             {
-              world->offset.x = player->views0.view8_3.pos.x - found.pos.x;
-              world->offset.y = player->views0.view8_3.pos.y - found.pos.y;
-              world->offset.z = player->views0.view8_3.pos.z - found.pos.z;
+              world->offset.x = player->pos.x - found.pos.x;
+              world->offset.y = player->pos.y - found.pos.y;
+              world->offset.z = player->pos.z - found.pos.z;
             }
             else
             {
               world->offset = diff;
             }
-            SoundElement_PlaySoundAtPosition(560, player->views0.view8_3.pos, 0, -1);
+            SoundElement_PlaySoundAtPosition(560, player->pos, 0, -1);
             Player_PlacePlayerAtSpawnPoint(player, def->item, 0, 0);
             break;
           }
@@ -1192,15 +1192,15 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       }
     }
 
-    player->views5E8.view688_43.input.pressed = 0;
-    player->views5E8.view688_43.input.reservedWord = 0;
-    player->views5E8.view688_43.input.reservedWord1 = 0;
-    player->views5E8.view688_43.input.reservedWord2 = 0;
+    (*(Shared_Input *)&player->tuning).pressed = 0;
+    (*(Shared_Input *)&player->tuning).reservedWord = 0;
+    (*(Shared_Input *)&player->tuning).reservedWord1 = 0;
+    (*(Shared_Input *)&player->tuning).reservedWord2 = 0;
   }
 
-  player->views5E8.view688_43.input = saved;
+  (*(Shared_Input *)&player->tuning) = saved;
   {
-    f32 fade = player->views5E8.view11E0_186.timeScale;
+    f32 fade = player->timeScale;
     g_frameElapsedTime = scale;
     if (fade != 0.0f)
     {
@@ -1209,7 +1209,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       {
         left = 0.0f;
       }
-      if (player->views5E8.view678_40.powerupCountdown)
+      if (player->rangeTimer)
       {
         fade = left;
       }
@@ -1217,48 +1217,48 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       {
         fade = left;
       }
-      player->views5E8.view11E0_186.timeScale = fade;
+      player->timeScale = fade;
     }
   }
   under = InstHdr_FindActorModelEntry(actor);
   if ((under != 0) && (under->flags & 0x4000))
   {
-    actor->views1C.view20_2.velY = 0.0f;
+    actor->actorParts[0].position1.y = 0.0f;
   }
   else
-    if (actor->views0.view8_3.pos.y < (g_sceneMinimumActorHeight - 5120.0f))
+    if (actor->pos.y < (g_sceneMinimumActorHeight - 5120.0f))
   {
-    Player_PlacePlayerAtSpawnPoint(player, player->views5E8.view5EC_5.currentItem, 0, 0);
+    Player_PlacePlayerAtSpawnPoint(player, player->model, 0, 0);
   }
   if (InstHdr_GetActorMotionState(actor) != 0)
   {
-    player->views5E8.view6F8_84.previousTargetPosition = actor->views0.view8_3.pos;
+    player->previousTarget = actor->pos;
   }
   if (human)
   {
     sound = 102;
     if (g_frontendScreenStatus.settings.local != 0)
     {
-      if ((g_gameSettings.counters.m_bFragTagOn != 0) && (player->views5D8.view5D8_9.profile->remote != 0))
+      if ((g_gameSettings.counters.m_bFragTagOn != 0) && (player->profile5D8->remote != 0))
       {
         sound = g_fragTagModelId;
       }
       else
       {
-        sound = g_characterModelIds[player->views18.view18_5.body->kind];
-        player->views0.view3_2.team = player->views5D8.view5D8_9.profile->team;
+        sound = g_characterModelIds[(*(struct Shared_Body * *)&player->definition)->kind];
+        player->playerId = player->profile5D8->team;
       }
     }
-    ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, player, sound, player->views5E8.view86C_125.animationId);
-    if (player->views5E8.view870_157.previousAnimationId != player->views5E8.view86C_125.animationId)
+    ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, player, sound, player->animation);
+    if (player->secondEffectId != player->animation)
     {
-      if ((Gobjinst_RequestAnimationKind(actor, player->views5E8.view86C_125.animationId, 0) == 0) && (Cinema_IsSequenceInWindow() != 0))
+      if ((Gobjinst_RequestAnimationKind(actor, player->animation, 0) == 0) && (Cinema_IsSequenceInWindow() != 0))
       {
         Gobjinst_RequestAnimationKind(actor, 7000, 0);
       }
     }
-    first = Gobjinst_ChooseAnimationVariant(actor, player->views5E8.view86C_125.animationId, -1);
-    second = Gobjinst_ChooseAnimationVariant(actor, player->views5E8.view86C_125.animationId, first);
+    first = Gobjinst_ChooseAnimationVariant(actor, player->animation, -1);
+    second = Gobjinst_ChooseAnimationVariant(actor, player->animation, first);
     low = second;
     if (second > first)
     {
@@ -1269,20 +1269,20 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     {
       flag = first;
     }
-    if (actor->views1C.view10E_20.animPending != 0)
+    if (actor->animationDone != 0)
     {
-      if (actor->views1C.view108_16.anim == low)
+      if (actor->anim == low)
       {
         if (Graphu64_RandomFloat(100.0f) < 0.4f)
         {
           Gobjinst_RequestAnimationIndex(actor, flag, 0);
-          actor->views1C.view10E_20.animPending = 0;
+          actor->animationDone = 0;
         }
       }
       else
       {
         Gobjinst_RequestAnimationIndex(actor, low, 0);
-        actor->views1C.view10E_20.animPending = 0;
+        actor->animationDone = 0;
       }
     }
   }
@@ -1290,30 +1290,30 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
   {
     Gobjinst_UpdateActorGroundRotation(actor);
   }
-  player->views1C.view2E8_37.emitter.pos = player->views0.view8_3.pos;
-  player->views1C.view2E8_37.emitter.model = player->views0.view14_6.model;
-  player->views1C.view2E8_37.emitter.reservedFloat = player->views1C.view40_5.emitterFloat;
-  player->views1C.view2E8_37.emitter.yaw = player->views1C.view6C_9.yaw;
-  player->views1C.view2E8_37.emitter.rotation = player->views1C.view5C_6.emitterQuad;
-  player->views5E8.view774_115.requestedPosition = player->views0.view8_3.pos;
-  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->views5D8.view5D8_9.profile->counts != 0)))
+  (*(Shared_Emitter *)&player->weaponModel).pos = player->pos;
+  (*(Shared_Emitter *)&player->weaponModel).model = player->model14;
+  (*(Shared_Emitter *)&player->weaponModel).reservedFloat = player->emitterFloat;
+  (*(Shared_Emitter *)&player->weaponModel).yaw = player->heading;
+  (*(Shared_Emitter *)&player->weaponModel).rotation = (*(Shared_Quad *)&player->orientation);
+  player->requestedPosition = player->pos;
+  if ((g_gameSettings.flags & 8) || ((g_gameSettings.counters.enabled != 0) && (player->profile5D8->counts != 0)))
   {
-    player->views5E8.view5F4_13.ammo[0] = Player_GetAmmoCapacity(player, 0, 0);
-    player->views5E8.view5F4_13.ammo[1] = Player_GetAmmoCapacity(player, 1, 0);
-    player->views5E8.view5F4_13.ammo[2] = Player_GetAmmoCapacity(player, 2, 0);
+    player->ammo[0] = Player_GetAmmoCapacity(player, 0, 0);
+    player->ammo[1] = Player_GetAmmoCapacity(player, 1, 0);
+    player->ammo[2] = Player_GetAmmoCapacity(player, 2, 0);
   }
   if (g_gameSettings.flags & 4)
   {
     for (slot = 21; slot >= 0; slot--)
     {
-      player->views5E8.view602_14.slots[slot].owned = 1;
+      player->weaponSlots[slot].owned = 1;
     }
 
   }
-  if (player->views5DC.view5DC_8.hud != 0)
+  if (player->hud5DC != 0)
   {
-    player->views5DC.view5DC_8.hud->score = player->views16D4.view16D4_0.score;
-    player->views5DC.view5DC_8.hud->bonus = player->pendingBonus;
+    player->hud5DC->score = player->pickupEffectToggle;
+    player->hud5DC->bonus = player->pendingBonus;
   }
   if (player->pendingBonus != 0)
   {
@@ -1332,45 +1332,45 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       player->pendingBonus = count - drain;
     }
   }
-  TeamSelect_UpdateDraftPanel((CBarrel *)&player->views5E8.view938_162.weaponWheel, player, &player->views1C.view458_40.weaponSelectionContext);
-  Cteamselect_UpdateTeamWheel(&player->views5E8.viewCCC_164.teamWheel, player, &player->views1C.view458_40.weaponSelectionContext);
-  if (player->views5E8.view62E_17.character == 0)
+  TeamSelect_UpdateDraftPanel((CBarrel *)&player->weaponBusy, player, &player->weaponSelectionContext);
+  Cteamselect_UpdateTeamWheel(&player->teamWheel, player, &player->weaponSelectionContext);
+  if (player->selectedAction == 0)
   {
-    player->views13B4.view13B4_5.states = (void *)&g_playerSpecialAnimationTable;
+    player->states = (void *)&g_playerSpecialAnimationTable;
   }
   else
   {
-    player->views13B4.view13B4_5.states = g_playerActionStateHandlers;
+    player->states = g_playerActionStateHandlers;
   }
-  ItemMenu_UpdateToggleMenu(&player->views5E8.viewD40_165.toggleMenu, player);
-  if (player->views5E8.view11D8_147.jumpCooldown > 0.0f)
+  ItemMenu_UpdateToggleMenu(&player->itemMenu, player);
+  if (player->cooldown > 0.0f)
   {
-    player->views5E8.view11D8_147.jumpCooldown -= g_frameElapsedTime;
-    if (player->views5E8.view11D8_147.jumpCooldown <= 0.0f)
+    player->cooldown -= g_frameElapsedTime;
+    if (player->cooldown <= 0.0f)
     {
-      player->views1C.view100_8.flags |= 0x1000000;
+      player->weaponFlags |= 0x1000000;
     }
   }
-  if (player->views5E8.view11DC_185.timeScaleCountdown > 0.0f)
+  if (player->impulse > 0.0f)
   {
-    player->views5E8.view11DC_185.timeScaleCountdown -= scale;
-    if (player->views5E8.view11DC_185.timeScaleCountdown <= 0.0f)
+    player->impulse -= scale;
+    if (player->impulse <= 0.0f)
     {
-      player->views5E8.view11DC_185.timeScaleCountdown = 0.0f;
-      player->views122C.view122C_4.fxFlags &= ~0x2000;
+      player->impulse = 0.0f;
+      player->reactionFlags &= ~0x2000;
     }
   }
-  if (player->views5E8.view11EC_189.glowDuration > 0.0f)
+  if (player->glow > 0.0f)
   {
-    f32 left = player->views5E8.view11EC_189.glowDuration - g_frameElapsedTime;
+    f32 left = player->glow - g_frameElapsedTime;
     if (!(left >= 0.0f))
     {
       left = 0.0f;
     }
-    player->views5E8.view11EC_189.glowDuration = left;
+    player->glow = left;
   }
-  player->views5E8.view688_43.input.shadow->pos = player->views0.view8_3.pos;
-  if ((player->views1450.view1450_0.computerControlled != 0) && (g_gameSettings.counters.transitionActive == 0))
+  (*(Shared_Input *)&player->tuning).shadow->pos = player->pos;
+  if ((player->computer != 0) && (g_gameSettings.counters.transitionActive == 0))
   {
     offset = 23;
   }
@@ -1382,28 +1382,28 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       offset = 23;
     }
   }
-  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &player->views1C.view2E8_37.emitter,
-      ((struct Shared_CharInfo *)g_weaponInfoByType[player->views5E8.view62E_17.character])->sound + offset,
-      player->views1C.view484_44.voice->bank);
-  if (!(player->views1C.view100_8.flags & 0x400))
+  ((void (*)(void *, void *, s32, s32))Scene_ChangeInstanceModel)(&g_world, &(*(Shared_Emitter *)&player->weaponModel),
+      ((struct Shared_CharInfo *)g_weaponInfoByType[player->selectedAction])->sound + offset,
+      (*(struct Shared_Voice * *)&player->weaponAnimationTable)->bank);
+  if (!(player->weaponFlags & 0x400))
   {
-    player->views5E8.view870_157.previousAnimationId = player->views5E8.view86C_125.animationId;
+    player->secondEffectId = player->animation;
   }
-  if (player->views122C.view122C_4.fxFlags & 0x4000)
+  if (player->reactionFlags & 0x4000)
   {
-    if (player->views5E8.view11D8_147.jumpCooldown <= 0.0f)
+    if (player->cooldown <= 0.0f)
     {
-      player->views122C.view122C_4.fxFlags &= ~0x4000;
+      player->reactionFlags &= ~0x4000;
     }
   }
-  if (player->views122C.view122C_4.fxFlags & 0x2000)
+  if (player->reactionFlags & 0x2000)
   {
-    if (player->views5E8.view11DC_185.timeScaleCountdown <= 0.0f)
+    if (player->impulse <= 0.0f)
     {
-      player->views122C.view122C_4.fxFlags &= ~0x2000;
+      player->reactionFlags &= ~0x2000;
     }
   }
-  if ((!(player->views122C.view122C_4.fxFlags & 0x10020)) && (player->views122C.view122C_4.fxFlags != 0))
+  if ((!(player->reactionFlags & 0x10020)) && (player->reactionFlags != 0))
   {
     player->fxTime -= g_frameElapsedTime;
     if (player->fxTime <= 0.0f)
@@ -1412,7 +1412,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       player->fxStage = -1;
       player->fxTime = 0.0f;
       player->fxSpeed = 0.0f;
-      player->views122C.view122C_4.fxFlags &= 0xFFFF6000;
+      player->reactionFlags &= 0xFFFF6000;
     }
     else
     {
@@ -1428,7 +1428,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
         left = 0.0f;
       }
 
-      if (player->views5E8.view678_40.powerupCountdown)
+      if (player->rangeTimer)
       {
         right = left;
       }
@@ -1440,18 +1440,18 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
     }
   }
   else
-    if (player->views122C.view122C_4.fxFlags & 0x10000)
+    if (player->reactionFlags & 0x10000)
   {
     player->fxTime = ((player->fxTime--) < 0.0f) ? (0.0f) : (player->fxTime--);
-    player->views5E8.view5F4_13.ammo[1] = ((player->views5E8.view5F4_13.ammo[1]--) < 0) ? (0) : (player->views5E8.view5F4_13.ammo[1]--);
-    if ((player->views5E8.view5F4_13.ammo[1] == 0) || (player->fxTime == 0.0f))
+    player->ammo[1] = ((player->ammo[1]--) < 0) ? (0) : (player->ammo[1]--);
+    if ((player->ammo[1] == 0) || (player->fxTime == 0.0f))
     {
       player->fxTime = 0.0f;
-      player->views122C.view122C_4.fxFlags &= ~0x18400;
+      player->reactionFlags &= ~0x18400;
     }
   }
   else
-    if (player->views122C.view122C_4.fxFlags & 0x20)
+    if (player->reactionFlags & 0x20)
   {
     if (player->fxStage == (-1))
     {
@@ -1501,7 +1501,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
       {
         player->fxStage = -1;
         player->fxTime = 0.0f;
-        player->views122C.view122C_4.fxFlags &= ~0x20;
+        player->reactionFlags &= ~0x20;
       }
     }
   }
@@ -1522,28 +1522,28 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
  * @return 1 when the entry handler left the state in place, otherwise 0.
  * @behavior A player enters the requested state and runs its start routine, unless the round end rules refuse the change.
  */
-s32 Player_SetPlayerState(SharedPlayer *player, void *stateContext, s32 state) {
+s32 Player_SetPlayerState(Player *player, void *stateContext, s32 state) {
     void (*enter)(void *, void *);
     s32 parameter;
 
     if (g_gameSettings.local != 0 && Playerai_IsRoundEndState(player) != 0 && state != 21 && state != 19 && state != 20) {
         return 0;
     }
-    player->views5E8.view652_20.previous = player->views5E8.view650_16.state;
-    player->views5E8.view660_26.previousTimer = player->views5E8.view664_28.timer;
-    player->views5E8.view650_16.state = state;
-    player->views1C.view100_9.flags &= ~0x800000;
-    enter = player->views13B4.view13B4_1.states[state].enter;
+    player->previous = player->pose;
+    player->flags660 = player->sequenceFlags;
+    player->pose = state;
+    player->weaponFlags &= ~0x800000;
+    enter = player->states13B4[state].enter;
     if (enter != 0) {
         enter(player, stateContext);
     }
-    player->views5E8.view664_28.timer = player->views13B4.view13B4_1.states[player->views5E8.view650_16.state].timer;
-    parameter = player->views13B4.view13B4_1.states[player->views5E8.view650_16.state].parameter;
+    player->sequenceFlags = player->states13B4[player->pose].timer;
+    parameter = player->states13B4[player->pose].parameter;
     if (parameter != 0) {
-        player->views5E8.view86C_126.parameter = parameter;
+        player->animation = parameter;
     }
-    if (player->views5E8.view650_16.state == state) {
-        player->views5E8.view658_22.counter = 0;
+    if (player->pose == state) {
+        player->poseTimer = 0;
         return 1;
     }
     return 0;
@@ -1994,7 +1994,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
  * @param movementProfile Movement profile with the limits and boost sound.
  * @behavior A walking player speeds up and slows down smoothly, with boosts and pushes added to the stick movement.
  */
-void Player_UpdateGroundThrustAndBoost(SharedPlayer *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile) {
+void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile) {
     CVector3 motion;
     f32 forwardSpeed;
     f32 updatedForwardSpeed;
@@ -2023,47 +2023,47 @@ void Player_UpdateGroundThrustAndBoost(SharedPlayer *player, PlayerBodyPositionY
 
     if (Cinema_IsSequenceActive() == 0) {
         boostApplied = 0;
-        if (player->views5E8.view11B8_137.frozen == 0) {
-            boostCooldown = player->views5E8.view6DC_60.boostCooldown;
+        if (player->lockState == 0) {
+            boostCooldown = player->boostCooldown;
             boostReady = 1;
             if (!(boostCooldown <= 0.0f)) {
                 boostReady = 0;
-                player->views5E8.view6DC_60.boostCooldown = (f32) (boostCooldown - (&g_frameElapsedTime)[0]);
+                player->boostCooldown = (f32) (boostCooldown - (&g_frameElapsedTime)[0]);
             }
-            forwardSpeed = player->views5E8.view6C0_51.movementSpeed; forwardSpeedLimit = movementProfile->speedLimit;
+            forwardSpeed = player->stick; forwardSpeedLimit = movementProfile->speedLimit;
             if (forwardSpeed < 0.0f ? forwardSpeedLimit < -forwardSpeed : forwardSpeedLimit < forwardSpeed) {
-                player->views5E8.view6C0_51.movementSpeed = Graphu64_DecayToZero(player->views5E8.view6C0_51.movementSpeed, movementProfile->speedDecay*0.5f);
-            } else if (player->views5E8.view6A8_43.lift != 0.0f && player->views5E8.view7E8_105.zoomed != 2) {
-                player->views5E8.view6C0_51.movementSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C0_51.movementSpeed,
-                    player->views5E8.view6A8_43.lift*movementProfile->acceleration,
-                        (player->views5E8.view6A8_43.lift<0.0f?-player->views5E8.view6A8_43.lift:player->views5E8.view6A8_43.lift)*movementProfile->speedLimit);
+                player->stick = Graphu64_DecayToZero(player->stick, movementProfile->speedDecay*0.5f);
+            } else if (player->forward != 0.0f && player->chargeEnabled != 2) {
+                player->stick = Graphu64_IntegrateBoundedValue(player->stick,
+                    player->forward*movementProfile->acceleration,
+                        (player->forward<0.0f?-player->forward:player->forward)*movementProfile->speedLimit);
             } else {
-                player->views5E8.view6C0_51.movementSpeed = Graphu64_DecayToZero(player->views5E8.view6C0_51.movementSpeed, movementProfile->speedDecay);
+                player->stick = Graphu64_DecayToZero(player->stick, movementProfile->speedDecay);
             }
-            forwardMotionX = player->views5E8.view6C0_51.movementSpeed * Gu_Sinf(body->yaw + 3.1415927f);
+            forwardMotionX = player->stick * Gu_Sinf(body->yaw + 3.1415927f);
             motion.y = 0;
             motion.x = forwardMotionX;
-            motion.z = player->views5E8.view6C0_51.movementSpeed * Math_Cosf(body->yaw + 3.1415927f);
-            strafeSpeed = player->views5E8.view6C4_54.sideSpeed; strafeSpeedLimit = movementProfile->strafeLimitOrBoostDecay;
+            motion.z = player->stick * Math_Cosf(body->yaw + 3.1415927f);
+            strafeSpeed = player->lateralSpeed; strafeSpeedLimit = movementProfile->strafeLimitOrBoostDecay;
             if (strafeSpeed < 0.0f ? strafeSpeedLimit < -strafeSpeed : strafeSpeedLimit < strafeSpeed) {
-                player->views5E8.view6C4_54.sideSpeed = Graphu64_DecayToZero(player->views5E8.view6C4_54.sideSpeed,
+                player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed,
                     movementProfile->strafeDecayOrLiftAcceleration*0.5f);
-            } else if (player->views5E8.view6A4_41.strafe != 0.0f) {
-                player->views5E8.view6C4_54.sideSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C4_54.sideSpeed,
-                    player->views5E8.view6A4_41.strafe*movementProfile->strafeAccelerationOrBoostSpeed,
-                        (player->views5E8.view6A4_41.strafe<0.0f?-player->views5E8.view6A4_41.strafe:player->views5E8.view6A4_41.strafe)
+            } else if (player->strafe != 0.0f) {
+                player->lateralSpeed = Graphu64_IntegrateBoundedValue(player->lateralSpeed,
+                    player->strafe*movementProfile->strafeAccelerationOrBoostSpeed,
+                        (player->strafe<0.0f?-player->strafe:player->strafe)
                             *movementProfile->strafeLimitOrBoostDecay);
             } else {
-                player->views5E8.view6C4_54.sideSpeed = Graphu64_DecayToZero(player->views5E8.view6C4_54.sideSpeed,
+                player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed,
                     movementProfile->strafeDecayOrLiftAcceleration);
             }
-            motion.x += player->views5E8.view6C4_54.sideSpeed * Gu_Sinf(body->yaw - 1.5707964f);
-            motion.z += player->views5E8.view6C4_54.sideSpeed * Math_Cosf(body->yaw - 1.5707964f);
-            strafeSpeedMagnitude = player->views5E8.view6C4_54.sideSpeed;
+            motion.x += player->lateralSpeed * Gu_Sinf(body->yaw - 1.5707964f);
+            motion.z += player->lateralSpeed * Math_Cosf(body->yaw - 1.5707964f);
+            strafeSpeedMagnitude = player->lateralSpeed;
             if (strafeSpeedMagnitude < 0.0f) {
                 strafeSpeedMagnitude = -strafeSpeedMagnitude;
             }
-            updatedForwardSpeed = player->views5E8.view6C0_51.movementSpeed;
+            updatedForwardSpeed = player->stick;
             if (updatedForwardSpeed < 0.0f) {
                 if (-updatedForwardSpeed < strafeSpeedMagnitude) {
                     goto block_35;
@@ -2078,7 +2078,7 @@ block_36:
                 Graphu64_ClampMotionLength(&motion, movementProfile->speedLimit);
             }
             if (boostReady != 0) {
-                boostButtons = player->views5E8.view6B0_46.actionFlags;
+                boostButtons = player->actionFlags;
                 if (boostButtons & 8) {
                     forwardBoostSpeed = movementProfile->boostSpeedOrLiftLimit;
                     boostApplied = 1;
@@ -2090,29 +2090,29 @@ block_36:
                 }
             } else {
 block_42:
-                forwardBoostSpeed = Graphu64_DecayToZero(player->views5E8.view6D4_58.forwardBoostSpeed, movementProfile->boostDecayOrLiftImpulse);
+                forwardBoostSpeed = Graphu64_DecayToZero(player->forwardBoostSpeed, movementProfile->boostDecayOrLiftImpulse);
             }
-            player->views5E8.view6D4_58.forwardBoostSpeed = forwardBoostSpeed;
-            motion.x += player->views5E8.view6D4_58.forwardBoostSpeed * Gu_Sinf(body->yaw + 3.1415927f);
-            motion.z += player->views5E8.view6D4_58.forwardBoostSpeed * Math_Cosf(body->yaw + 3.1415927f);
-            if (boostReady && (player->views5E8.view6B8_49.input & 1)) {
-                player->views5E8.view6D8_59.boostStrength = movementProfile->boostSpeedOrLiftLimit;
-                player->views5E8.view6D8_59.boostStrength *= 0.75f;
+            player->forwardBoostSpeed = forwardBoostSpeed;
+            motion.x += player->forwardBoostSpeed * Gu_Sinf(body->yaw + 3.1415927f);
+            motion.z += player->forwardBoostSpeed * Math_Cosf(body->yaw + 3.1415927f);
+            if (boostReady && (player->input6B8 & 1)) {
+                player->boostStrength = movementProfile->boostSpeedOrLiftLimit;
+                player->boostStrength *= 0.75f;
                 boostApplied = 1;
-            } else if (boostReady && (player->views5E8.view6B8_49.input & 2)) {
-                player->views5E8.view6D8_59.boostStrength = -movementProfile->boostSpeedOrLiftLimit*0.75f;
+            } else if (boostReady && (player->input6B8 & 2)) {
+                player->boostStrength = -movementProfile->boostSpeedOrLiftLimit*0.75f;
                 boostApplied = 1;
             } else {
-                player->views5E8.view6D8_59.boostStrength = Graphu64_DecayToZero(player->views5E8.view6D8_59.boostStrength,
+                player->boostStrength = Graphu64_DecayToZero(player->boostStrength,
                     movementProfile->boostDecayOrLiftImpulse*0.75f);
             }
-            motion.x += player->views5E8.view6D8_59.boostStrength * Gu_Sinf(body->yaw - 1.5707964f);
-            motion.z += player->views5E8.view6D8_59.boostStrength * Math_Cosf(body->yaw - 1.5707964f);
-            Graphu64_ScaleVector(&motion, &motion, player->views5E8.view66C_29.movementTimeScale);
-            movementOutput = &player->views5E8.view6E8_63.movementX;
+            motion.x += player->boostStrength * Gu_Sinf(body->yaw - 1.5707964f);
+            motion.z += player->boostStrength * Math_Cosf(body->yaw - 1.5707964f);
+            Graphu64_ScaleVector(&motion, &motion, player->movementTimeScale);
+            movementOutput = &player->previousPosition.x;
             Graphu64_AddVec3(movementOutput, movementOutput, &motion);
             if (boostApplied != 0) {
-                player->views5E8.view6DC_60.boostCooldown = (f32) (player->views5E8.view6DC_60.boostCooldown + 7.5f);
+                player->boostCooldown = (f32) (player->boostCooldown + 7.5f);
                 SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->position, 0, -1);
             }
         }
@@ -2129,7 +2129,7 @@ block_42:
  * @param movementProfile Movement profile with the limits and boost sound.
  * @behavior A flying player speeds up and slows down smoothly in the direction it looks, with boosts and pushes added.
  */
-void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,SharedMovement *movementProfile) {
+void Player_UpdateFlyingThrustAndBoost(Player *player, LevelActor *body,SharedMovement *movementProfile) {
     CVector3 v18, v28, v38, v48, v58;
     MatrixF rotationMatrix;
     CQuatern bodyRotation;
@@ -2157,35 +2157,35 @@ void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,Sh
     s32 boostApplied;
 
     boostApplied = 0;
-    boostCooldown = player->views5E8.view6DC_60.boostCooldown;
+    boostCooldown = player->boostCooldown;
     boostReady = 1;
     if (!(boostCooldown <= 0.0f)) {
         boostReady = 0;
-        player->views5E8.view6DC_60.boostCooldown = (f32) (boostCooldown - (&g_frameElapsedTime)[0]);
+        player->boostCooldown = (f32) (boostCooldown - (&g_frameElapsedTime)[0]);
     }
-    forwardSpeed = player->views5E8.view6C0_51.movementSpeed; forwardSpeedLimit = movementProfile->speedLimit;
+    forwardSpeed = player->stick; forwardSpeedLimit = movementProfile->speedLimit;
     if (forwardSpeed<0.0f ? forwardSpeedLimit < -forwardSpeed : forwardSpeedLimit < forwardSpeed) {
-        player->views5E8.view6C0_51.movementSpeed = Graphu64_DecayToZero(player->views5E8.view6C0_51.movementSpeed, movementProfile->speedDecay*0.5f);
-    } else if (player->views5E8.view6A8_43.lift != 0.0f) {
-        player->views5E8.view6C0_51.movementSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C0_51.movementSpeed,
-            player->views5E8.view6A8_43.lift*movementProfile->acceleration,
-                (player->views5E8.view6A8_43.lift<0.0f?-player->views5E8.view6A8_43.lift:player->views5E8.view6A8_43.lift)*movementProfile->speedLimit);
+        player->stick = Graphu64_DecayToZero(player->stick, movementProfile->speedDecay*0.5f);
+    } else if (player->forward != 0.0f) {
+        player->stick = Graphu64_IntegrateBoundedValue(player->stick,
+            player->forward*movementProfile->acceleration,
+                (player->forward<0.0f?-player->forward:player->forward)*movementProfile->speedLimit);
     } else {
-        player->views5E8.view6C0_51.movementSpeed = Graphu64_DecayToZero(player->views5E8.view6C0_51.movementSpeed, movementProfile->speedDecay);
+        player->stick = Graphu64_DecayToZero(player->stick, movementProfile->speedDecay);
     }
-    strafeSpeed = player->views5E8.view6C4_54.sideSpeed; strafeSpeedLimit = movementProfile->speedLimit;
+    strafeSpeed = player->lateralSpeed; strafeSpeedLimit = movementProfile->speedLimit;
     if (strafeSpeed<0.0f ? strafeSpeedLimit < -strafeSpeed : strafeSpeedLimit < strafeSpeed) {
-        player->views5E8.view6C4_54.sideSpeed = Graphu64_DecayToZero(player->views5E8.view6C4_54.sideSpeed, movementProfile->speedDecay*0.5f);
-    } else if (player->views5E8.view6A4_41.strafe != 0.0f) {
-        player->views5E8.view6C4_54.sideSpeed = Graphu64_IntegrateBoundedValue(player->views5E8.view6C4_54.sideSpeed,
-            player->views5E8.view6A4_41.strafe*movementProfile->acceleration,
-                (player->views5E8.view6A4_41.strafe<0.0f?-player->views5E8.view6A4_41.strafe:player->views5E8.view6A4_41.strafe)
+        player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed, movementProfile->speedDecay*0.5f);
+    } else if (player->strafe != 0.0f) {
+        player->lateralSpeed = Graphu64_IntegrateBoundedValue(player->lateralSpeed,
+            player->strafe*movementProfile->acceleration,
+                (player->strafe<0.0f?-player->strafe:player->strafe)
                     *movementProfile->speedLimit*0.75f);
     } else {
-        player->views5E8.view6C4_54.sideSpeed = Graphu64_DecayToZero(player->views5E8.view6C4_54.sideSpeed, movementProfile->speedDecay);
+        player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed, movementProfile->speedDecay);
     }
     if (boostReady != 0) {
-        boostButtons = player->views5E8.view6B0_46.actionFlags;
+        boostButtons = player->actionFlags;
         if (boostButtons & 8) {
             forwardBoostSpeed = movementProfile->strafeAccelerationOrBoostSpeed;
             boostApplied = 1;
@@ -2197,25 +2197,25 @@ void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, LevelActor *body,Sh
         }
     } else {
 block_31:
-        forwardBoostSpeed = Graphu64_DecayToZero(player->views5E8.view6D4_58.forwardBoostSpeed, movementProfile->strafeLimitOrBoostDecay);
+        forwardBoostSpeed = Graphu64_DecayToZero(player->forwardBoostSpeed, movementProfile->strafeLimitOrBoostDecay);
     }
-    player->views5E8.view6D4_58.forwardBoostSpeed = forwardBoostSpeed;
-    if (boostReady && (player->views5E8.view6B8_49.input & 1)) {
-        player->views5E8.view6D8_59.boostStrength = movementProfile->strafeAccelerationOrBoostSpeed;
-        player->views5E8.view6D8_59.boostStrength *= 0.75f;
+    player->forwardBoostSpeed = forwardBoostSpeed;
+    if (boostReady && (player->input6B8 & 1)) {
+        player->boostStrength = movementProfile->strafeAccelerationOrBoostSpeed;
+        player->boostStrength *= 0.75f;
         boostApplied = 1;
-    } else if (boostReady && (player->views5E8.view6B8_49.input & 2)) {
-        player->views5E8.view6D8_59.boostStrength = -movementProfile->strafeAccelerationOrBoostSpeed*0.75f;
+    } else if (boostReady && (player->input6B8 & 2)) {
+        player->boostStrength = -movementProfile->strafeAccelerationOrBoostSpeed*0.75f;
         boostApplied = 1;
     } else {
-        player->views5E8.view6D8_59.boostStrength = Graphu64_DecayToZero(player->views5E8.view6D8_59.boostStrength,
+        player->boostStrength = Graphu64_DecayToZero(player->boostStrength,
             movementProfile->strafeLimitOrBoostDecay*0.75f);
     }
-    if ((boostReady != 0) && (player->views5E8.view6B0_46.actionFlags & 0x10)) {
+    if ((boostReady != 0) && (player->actionFlags & 0x10)) {
         boostApplied = 1;
         body->position1.y = (f32) (body->position1.y + movementProfile->boostDecayOrLiftImpulse);
     }
-    if (player->views5E8.view6AC_45.inputFlags & 0x10) {
+    if (player->inputFlags & 0x10) {
         verticalSpeed = body->position1.y;
         upwardSpeedLimit = movementProfile->boostSpeedOrLiftLimit;
         if (verticalSpeed < upwardSpeedLimit) {
@@ -2224,24 +2224,24 @@ block_31:
     }
     v18.x = 0.0f;
     v18.y = 0;
-    v18.z = player->views5E8.view6C0_51.movementSpeed + player->views5E8.view6D4_58.forwardBoostSpeed;
-    v28.x = player->views5E8.view6C4_54.sideSpeed + player->views5E8.view6D8_59.boostStrength;
+    v18.z = player->stick + player->forwardBoostSpeed;
+    v28.x = player->lateralSpeed + player->boostStrength;
     v28.y = 0;
     v28.z = 0;
     bodyRotation = Gobjinst_BuildActorAimQuaternion((char *)body);
     MatrixFromQuaternion(&bodyRotation, &rotationMatrix);
     Graphu64_TransformPoint(&rotationMatrix, &v18, &v38);
     Graphu64_TransformPoint(&rotationMatrix, &v28, &v48);
-    player->views5E8.view6E8_63.movementX = (f32) (player->views5E8.view6E8_63.movementX + ((v38.x + v48.x) * player->views5E8.view66C_29.movementTimeScale));
-    player->views5E8.view6EC_64.height = (f32) (player->views5E8.view6EC_64.height + ((v38.y + v48.y) * player->views5E8.view66C_29.movementTimeScale));
-    player->views5E8.view6F0_66.movementZ = (f32) (player->views5E8.view6F0_66.movementZ + ((v38.z + v48.z) * player->views5E8.view66C_29.movementTimeScale));
+    player->previousPosition.x = (f32) (player->previousPosition.x + ((v38.x + v48.x) * player->movementTimeScale));
+    player->previousPosition.y = (f32) (player->previousPosition.y + ((v38.y + v48.y) * player->movementTimeScale));
+    player->previousPosition.z = (f32) (player->previousPosition.z + ((v38.z + v48.z) * player->movementTimeScale));
     if (body->position1.y < 0.0f) {
         Graphu64_AddVec3(&v58, &v38, &v48);
-        body->position1.y = (f32) (body->position1.y -(player->views13B4.view13B4_2.actionDefinitions[player->views5E8.view650_15.actionState].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->views5E8.view66C_29.movementTimeScale));
+        body->position1.y = (f32) (body->position1.y -(player->actionDefinitions[player->pose].physics->gravity * (Gu_Sqrtf((v58.x * v58.x) + (v58.y * v58.y) + (v58.z * v58.z)) / (movementProfile->speedLimit * 4.0f)) * player->movementTimeScale));
     }
-    Graphu64_EaseValueToward(&player->views5E8.view72C_75.strideRoll, ((player->views5E8.view6C4_54.sideSpeed * 1.8f) + (player->views5E8.view69C_39.stick * 16.0f)) * 0.01745329424738884f, 0.04f);
+    Graphu64_EaseValueToward(&player->lean, ((player->lateralSpeed * 1.8f) + (player->steer * 16.0f)) * 0.01745329424738884f, 0.04f);
     if (boostApplied != 0) {
-        player->views5E8.view6DC_60.boostCooldown = (f32) (player->views5E8.view6DC_60.boostCooldown + 7.5f);
+        player->boostCooldown = (f32) (player->boostCooldown + 7.5f);
         SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->position0, 0, -1);
     }
 }
@@ -2259,42 +2259,42 @@ block_31:
  * @param camera Camera actor whose heading orients the offsets.
  * @behavior The held weapon settles after movement and bobs while the player walks, but not while it recoils.
  */
-void Player_UpdateWeaponSwayAndBob(SharedPlayer *player, LevelActor *camera) {
+void Player_UpdateWeaponSwayAndBob(Player *player, LevelActor *camera) {
     f32 step;
     f32 phase;
     f32 height;
     f32 rate;
     f32 amount;
 
-    if (!(player->views5E8.view11D8_148.recoil > 0.0f)) {
-        Graphu64_EaseValueToward(&player->views5E8.view72C_76.kickRoll, 0.0f, 0.25f);
-        Graphu64_EaseValueToward(&player->views5E8.view728_74.kickPitch, 0.0f, 0.5f);
+    if (!(player->cooldown > 0.0f)) {
+        Graphu64_EaseValueToward(&player->lean, 0.0f, 0.25f);
+        Graphu64_EaseValueToward(&player->kickYaw, 0.0f, 0.5f);
         step = 0.08726647496f;
-        player->views5E8.view730_79.sway[0] = Graphu64_DecayToZero(player->views5E8.view730_79.sway[0], step);
-        player->views5E8.view730_79.sway[1] = Graphu64_DecayToZero(player->views5E8.view730_79.sway[1], step);
-        player->views5E8.view730_79.sway[2] = Graphu64_DecayToZero(player->views5E8.view730_79.sway[2], step);
-        if (21.0f < player->views5E8.view75C_90.bobSpeed) {
-            player->views5E8.view75C_90.bobSpeed = 21.0f;
+        player->sway[0] = Graphu64_DecayToZero(player->sway[0], step);
+        player->sway[1] = Graphu64_DecayToZero(player->sway[1], step);
+        player->sway[2] = Graphu64_DecayToZero(player->sway[2], step);
+        if (21.0f < player->bobSpeed) {
+            player->bobSpeed = 21.0f;
         }
-        if (0.1f < player->views5E8.view758_88.bobStrength) {
-            player->views5E8.view758_88.bobStrength = 0.1f;
+        if (0.1f < player->bobStrength) {
+            player->bobStrength = 0.1f;
         }
-        player->views5E8.view75C_90.bobSpeed = Graphu64_DecayToZero(player->views5E8.view75C_90.bobSpeed, 0.11666667f);
-        player->views5E8.view758_88.bobStrength = Graphu64_DecayToZero(player->views5E8.view758_88.bobStrength, 0.00055555557f);
-        if (player->views5E8.view758_88.bobStrength < 0.06f) {
-            player->views5E8.view75C_90.bobSpeed = player->views5E8.view758_88.bobStrength = 0.0f;
+        player->bobSpeed = Graphu64_DecayToZero(player->bobSpeed, 0.11666667f);
+        player->bobStrength = Graphu64_DecayToZero(player->bobStrength, 0.00055555557f);
+        if (player->bobStrength < 0.06f) {
+            player->bobSpeed = player->bobStrength = 0.0f;
         }
-        phase = player->views5E8.view658_23.stride * player->views5E8.view75C_90.bobSpeed * 0.017453294f;
-        if (player->views18.view18_2.model != 0) {
-            height = player->views18.view18_2.model->height * 0.9f;
+        phase = player->poseTimer * player->bobSpeed * 0.017453294f;
+        if ((*(struct Model * *)&player->definition) != 0) {
+            height = (*(struct Model * *)&player->definition)->height * 0.9f;
         } else {
             height = 82.94399261f;
         }
         rate = 0.5f;
-        Graphu64_EaseValueToward(&player->views5E8.view740_84.height, height + player->views5E8.view758_88.bobStrength * (Gu_Sinf(phase) * 10.24f), rate);
-        amount = player->views5E8.view758_88.bobStrength * (Math_Cosf(phase) * 8.192f);
-        Graphu64_EaseValueToward(&player->views5E8.view73C_81.side, -Gu_Sinf(camera->yaw + 3.1415927f) * amount, rate);
-        Graphu64_EaseValueToward(&player->views5E8.view744_86.forward, -Math_Cosf(camera->yaw + 3.1415927f) * amount, rate);
+        Graphu64_EaseValueToward(&player->baseHeight, height + player->bobStrength * (Gu_Sinf(phase) * 10.24f), rate);
+        amount = player->bobStrength * (Math_Cosf(phase) * 8.192f);
+        Graphu64_EaseValueToward(&player->sideOffset, -Gu_Sinf(camera->yaw + 3.1415927f) * amount, rate);
+        Graphu64_EaseValueToward(&player->forwardOffset, -Math_Cosf(camera->yaw + 3.1415927f) * amount, rate);
     }
 }
 

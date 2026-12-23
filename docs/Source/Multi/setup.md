@@ -178,6 +178,6 @@ Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
 
 ## Related
 
-- Uses: [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md)
+- Uses: [menu_createmenufromparameters](../../Include/Menu/menu_createmenufromparameters.md), [menu_item_views](../../Include/Menu/menu_item_views.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

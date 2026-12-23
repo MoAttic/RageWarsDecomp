@@ -129,7 +129,8 @@
 #define SPRITE_297 663
 #endif
 #include "Frontend/menu_image.h"
-#include "Note/pak_probestatus.h"
+#include "types.h"
+#include "Menu/Pak/note.h"
 #include "Pakinterfacescreen/ovl1_j.h"
 #include "Frontend/pakprofile.h"
 #include "Results/frontend_activateresultsaction.h"

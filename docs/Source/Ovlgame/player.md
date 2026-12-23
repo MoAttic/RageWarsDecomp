@@ -21,7 +21,7 @@ Reset a player for a new life: restore health, clear status timers and effects, 
 ### Player_InitActorParts
 
 ```c
-void Player_InitActorParts(SharedPlayer *player, LevelPlacedActorRecord *rec, s32 mode, s32 index);
+void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode, s32 index);
 ```
 
 Initializes a player actor and its weapon part: sets the callbacks and flag bits, starts the weapon state and copies the placed scale into the actor.
@@ -58,7 +58,7 @@ Parameters:
 ### Player_InitActorHudState
 
 ```c
-void Player_InitActorHudState(SharedPlayer *actor);
+void Player_InitActorHudState(Player *actor);
 ```
 
 Prepares a player's per run HUD state: resets the HUD effect, sets up the on screen movers, zeroes the counters and copies the camera orientation.
@@ -113,7 +113,7 @@ Parameters:
 ### Player_PlacePlayerForRound
 
 ```c
-void Player_PlacePlayerForRound(SharedPlayer *player);
+void Player_PlacePlayerForRound(Player *player);
 ```
 
 Starts a player's round by choosing its laps and run type, resetting it and placing it at its spawn point.
@@ -264,6 +264,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Devices/Movingai/movingai](../../Include/Ai/Devices/Movingai/movingai.md), [farthest](../../Include/Ai/Nav/farthest.md), [game_session](../../Include/Common/game_session.md), [gameplay_transition](../../Include/Common/gameplay_transition.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [stagepreset](../../Include/Common/stagepreset.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/menu](../../Include/Menu/menu.md), [pak_load](../../Include/Menu/pak_load.md), [Include/Ovlgame/player_layouts](../../Include/Ovlgame/player_layouts.md), [cteamselect](../Ai/cteamselect.md), [contpad](../Engine/contpad.md), [initial](../Multi/initial.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Devices/Movingai/movingai](../../Include/Ai/Devices/Movingai/movingai.md), [farthest](../../Include/Ai/Nav/farthest.md), [game_session](../../Include/Common/game_session.md), [gameplay_transition](../../Include/Common/gameplay_transition.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [stagepreset](../../Include/Common/stagepreset.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/menu](../../Include/Menu/menu.md), [pak_load](../../Include/Menu/pak_load.md), [Include/Ovlgame/player_layouts](../../Include/Ovlgame/player_layouts.md), [types](../../Include/types.md), [cteamselect](../Ai/cteamselect.md), [contpad](../Engine/contpad.md), [initial](../Multi/initial.md)
 - Used By: none
 - Related Blobs: none

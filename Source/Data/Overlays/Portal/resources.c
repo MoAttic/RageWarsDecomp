@@ -29,7 +29,10 @@
 #include "Data/ScenarioSetup/frontend_dispatchresidentactorevent_data.h"
 #include "Data/data_address_symbols.h"
 #include "Frontend/pakprofile.h"
-#include "Ui/pakinterface_handlenextpanelselection.h"
+#include "Frontend/frontend.h"
+#include "types.h"
+struct MenuWidget;
+#include "SmpOverlay/smp_overlay.h"
 
 /* FRONTEND_APPLYMODECHOICE_DATA.CPP */
 

@@ -3,8 +3,7 @@
 struct LevelActor;
 #include "types.h"
 #include "Cache/cache_allocresourceblock.h"
-struct SharedPlayer;
-typedef struct SharedPlayer SharedPlayer;
+struct Player;
 struct Box;
 typedef struct Box Box;
 

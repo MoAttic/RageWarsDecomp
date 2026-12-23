@@ -205,7 +205,7 @@ Returns: The absolute value.
 ### Player_BuildAimMarkerMatrices
 
 ```c
-void Player_BuildAimMarkerMatrices(SharedPlayer *player, CVector3 *target, CVector3 *normal);
+void Player_BuildAimMarkerMatrices(Player *player, CVector3 *target, CVector3 *normal);
 ```
 
 Builds a player's aim marker matrices for the current buffer, a beam from the eye to the target oriented by the surface normal.
@@ -260,7 +260,7 @@ Parameters:
 ### Playerai_DrawAimHud
 
 ```c
-void Playerai_DrawAimHud(SharedPlayer *player, void *view);
+void Playerai_DrawAimHud(Player *player, void *view);
 ```
 
 Draws the aim HUD icons of a player: lock markers, crosshair and zoom, unless a mode or state hides them.
@@ -327,7 +327,7 @@ Parameters:
 ### try_jump_Player_UpdateFlyMode
 
 ```c
-static inline s32 try_jump_Player_UpdateFlyMode(SharedPlayer *player, BodyPlayerUpdateStandingState *body);
+static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body);
 ```
 
 Enters state 5 when the jump input is pressed on solid ground and the player is not stunned.
@@ -359,7 +359,7 @@ Parameters:
 ### Player_UpdateStandingState
 
 ```c
-void Player_UpdateStandingState(SharedPlayer *player, BodyPlayerUpdateStandingState *body);
+void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *body);
 ```
 
 Updates the standing state: sway, view angles, jump, thrust and the transitions to other movement states.
@@ -393,7 +393,7 @@ Parameters:
 ### try_jump_Player_UpdateWadingState
 
 ```c
-static inline s32 try_jump_Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState *body);
+static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
 ```
 
 Enters state 5 when the jump input is pressed on solid ground and the player is not stunned.
@@ -408,7 +408,7 @@ Returns: 1 when the jump started, otherwise 0.
 ### Player_UpdateWadingState
 
 ```c
-void Player_UpdateWadingState(SharedPlayer *player, BodyPlayerUpdateWadingState *body);
+void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
 ```
 
 Updates the wading state: picks the idle or moving mode, updates view angles and thrust and leaves the state on a flag change.
@@ -425,7 +425,7 @@ Parameters:
 ### Player_UpdateFloatingState
 
 ```c
-void Player_UpdateFloatingState(SharedPlayer *player, BodyPlayerUpdateFloatingState *body);
+void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *body);
 ```
 
 Updates the floating state: picks the idle or moving mode, sways the view and updates flying thrust.
@@ -442,7 +442,7 @@ Parameters:
 ### Player_UpdateSwimmingState
 
 ```c
-void Player_UpdateSwimmingState(SharedPlayer *player, SharedPlayer *body);
+void Player_UpdateSwimmingState(Player *player, Player *body);
 ```
 
 Updates swimming turn, pitch, stride motion, sounds and animation.
@@ -459,7 +459,7 @@ Parameters:
 ### Playerai_ResetPlayerAfterDeath
 
 ```c
-void Playerai_ResetPlayerAfterDeath(SharedPlayer *player, Player *body);
+void Playerai_ResetPlayerAfterDeath(Player *player, Player *body);
 ```
 
 Resets a player after death: clears its motion, releases handles and opens the death dialog or starts the respawn by slot and mode.
@@ -511,7 +511,7 @@ Parameters:
 ### Playerai_UpdateMountedMovement
 
 ```c
-void Playerai_UpdateMountedMovement(SharedPlayer *player, PlayerBodyPositionYawView *body);
+void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *body);
 ```
 
 Updates a mounted player's yaw and sway from the stick and a ride wave and moves the player with its mount.
@@ -528,7 +528,7 @@ Parameters:
 ### Playerai_UpdateHazardDamage
 
 ```c
-void Playerai_UpdateHazardDamage(SharedPlayer *player);
+void Playerai_UpdateHazardDamage(Player *player);
 ```
 
 Applies periodic hazard damage to a player standing in a hazard surface.
@@ -673,7 +673,7 @@ Parameters:
 ### Playerai_ApplyStun
 
 ```c
-void Playerai_ApplyStun(SharedPlayer *player, f32 amount);
+void Playerai_ApplyStun(Player *player, f32 amount);
 ```
 
 Adds stun to a player up to 75 unless it is shielded, protected by a mode or flagged against stun.
@@ -1294,7 +1294,7 @@ Returns: The ammo capacity.
 ### Playerai_IsHealthBelowThreshold
 
 ```c
-int Playerai_IsHealthBelowThreshold(struct SharedPlayer *object, s32 choiceId);
+int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 ```
 
 Reports whether the player's health is below 25600.
@@ -1519,7 +1519,7 @@ Parameters:
 ### Playerai_IsPlayerInactive
 
 ```c
-int Playerai_IsPlayerInactive(struct SharedPlayer *player);
+int Playerai_IsPlayerInactive(struct Player *player);
 ```
 
 Reports whether the player's health is zero.
@@ -1537,7 +1537,7 @@ Returns: 1 when the health is zero, otherwise 0.
 ### Playerai_IsAlternateFireHeld
 
 ```c
-int Playerai_IsAlternateFireHeld(struct SharedPlayer *object);
+int Playerai_IsAlternateFireHeld(struct Player *object);
 ```
 
 Returns the marker word that shows alternate fire is held.
@@ -2367,7 +2367,7 @@ Parameters:
 ### Player_StartMovingOnStickInput
 
 ```c
-void Player_StartMovingOnStickInput(struct SharedPlayer *player, void *bodyActor);
+void Player_StartMovingOnStickInput(struct Player *player, void *bodyActor);
 ```
 
 Switches to state 3 when the player has forward or side stick speed.
@@ -2408,7 +2408,7 @@ Behavior:
 ### Player_UpdateGroundMoveState
 
 ```c
-void Player_UpdateGroundMoveState(struct SharedPlayer *player, void *bodyActor);
+void Player_UpdateGroundMoveState(struct Player *player, void *bodyActor);
 ```
 
 Updates ground movement: eases the stride roll, updates view angles and thrust, and returns to state 2 when the move input is released.
@@ -2857,7 +2857,7 @@ Behavior:
 ### Playerai_SetRunEndFlag
 
 ```c
-void Playerai_SetRunEndFlag(struct SharedPlayer *player);
+void Playerai_SetRunEndFlag(struct Player *player);
 ```
 
 Sets the run end flag 0x20 in the player's flags.
@@ -3030,7 +3030,7 @@ Returns: The summed distance.
 ### Playerai_IsStateThreeUpperAnimationGroup
 
 ```c
-s32 Playerai_IsStateThreeUpperAnimationGroup(struct SharedPlayer *player);
+s32 Playerai_IsStateThreeUpperAnimationGroup(struct Player *player);
 ```
 
 Reports whether the player is in state 3 with an upper group walking animation.
@@ -3048,7 +3048,7 @@ Returns: 1 when in the group, otherwise 0.
 ### Playerai_IsStateThreeLowerAnimationGroup
 
 ```c
-s32 Playerai_IsStateThreeLowerAnimationGroup(struct SharedPlayer *player);
+s32 Playerai_IsStateThreeLowerAnimationGroup(struct Player *player);
 ```
 
 Reports whether the player is in state 3 with a lower group walking animation.
@@ -3066,7 +3066,7 @@ Returns: 1 when in the group, otherwise 0.
 ### Playerai_IsStateFifteen
 
 ```c
-int Playerai_IsStateFifteen(struct SharedPlayer *player);
+int Playerai_IsStateFifteen(struct Player *player);
 ```
 
 Reports whether the player's action state is 15.

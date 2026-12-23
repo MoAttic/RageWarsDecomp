@@ -2290,7 +2290,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
 - [vector4f struct WeaponGlobalRuntimeView](../Include/Common/vector4f.md#struct-weaponglobalruntimeview): No docblock yet.
-- [vector4f struct SharedPlayer](../Include/Common/vector4f.md#struct-sharedplayer): No docblock yet.
 - [vector4f struct TurretRiderTargetView](../Include/Common/vector4f.md#struct-turretridertargetview): No docblock yet.
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.

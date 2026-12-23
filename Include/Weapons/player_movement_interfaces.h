@@ -5,11 +5,11 @@
 #include "Common/runtime_declarations.h"
 #include "PlayerUpdateplayercamera/player_updateplayercamera.h"
 
-struct SharedPlayer;
+struct Player;
 /* Published implementations use these concrete actor and tuning records. */
 void Player_EaseOwnerHeightEffect(struct EffectOwnerObject *object);
 
-s32 Player_SetPlayerState(struct SharedPlayer *player, void *body, s32 state);
+s32 Player_SetPlayerState(struct Player *player, void *body, s32 state);
 /* Turn-rate limits shared by player movement. */
 extern const f32 g_playerClimbTurnMaximum;
 extern const f32 g_playerClimbTurnMinimum;

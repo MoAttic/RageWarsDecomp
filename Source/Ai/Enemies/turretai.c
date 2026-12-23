@@ -4,7 +4,10 @@
 #include "Game/builddirectionmatrix.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
 #include "Engine/Unicol/instcol.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 #include "Animpool/animpool_spawndescribedsceneeffect.h"
 #include "Common/breakable_hits.h"
 
@@ -141,7 +144,7 @@ unsigned int g_turretUpDirectionLinkerFill[2] = {
  * @param target Target player for mode 2, may be null.
  * @behavior A turret rider slides along its path, rocking back and forth or chasing the target's position.
  */
-void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, SharedPlayer *target) {
+void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     Segment *segment;
     f32 throttle;
     f32 limit;
@@ -182,7 +185,7 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, SharedPlayer *targ
     case 2:
         if (target != 0) {
             if (segment->angle != 0.0f) {
-                Graphu64_SubtractVectors(&offset, &target->views0.view8_3.pos, &rider->base);
+                Graphu64_SubtractVectors(&offset, &target->pos, &rider->base);
                 BuildYawMatrix(matrix, -segment->angle);
                 Graphu64_TransformPoint(matrix, &offset, &local);
                 goal = local.z / segment->radius;
@@ -220,11 +223,11 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, SharedPlayer *targ
  * @param result Result that receives the target and distance.
  * @behavior A turret picks the nearest enemy player it can see within range and records where that player is.
  */
-void AI_DynTurretGetTargetInfo(SharedPlayer *player, TurretRiderTargetView *rider, Result *result) {
+void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result) {
     f32 nearest;
-    SharedPlayer *best;
+    Player *best;
     CTurretIntelligence *segment;
-    SharedPlayer *other;
+    Player *other;
     f32 distance;
     f32 lift;
     s32 enemy;
@@ -235,28 +238,28 @@ void AI_DynTurretGetTargetInfo(SharedPlayer *player, TurretRiderTargetView *ride
 
     nearest = 0.0f;
     best = 0;
-    segment = (CTurretIntelligence *)(&((struct NavigationTrack *)player->views18.view18_1.track)->segment);
+    segment = (CTurretIntelligence *)(&((struct NavigationTrack *)(*(char * *)&player->definition))->segment);
     other = g_transientPlayerList.actorList;
     if (other != 0) {
         lift = (0.5f);
         do {
-            distance = Graphu64_GetSquaredDistance(&player->views0.view8_3.pos, &other->views0.view8_3.pos);
+            distance = Graphu64_GetSquaredDistance(&player->pos, &other->pos);
             if (distance < segment->range * segment->range) {
                 enemy = 0;
-                if (player->views1C.view1D8_23.self != other && other->views5E4.view5E4_1.active != 0) {
+                if (player->actorParts[0].controller != other && other->health != 0) {
                     enemy = 1;
                     if (g_gameSettings.counters.teams != 0) {
-                        enemy = player->views1C.view1D8_23.self->views5D8.view5D8_1.record->team != other->views5D8.view5D8_1.record->team;
+                        enemy = ((Player *)player->actorParts[0].controller)->record->team != other->record->team;
                     }
                 }
                 if (enemy) {
-                    Graphu64_SubtractVectors(&to, &other->views0.view8_3.pos, &player->views0.view8_3.pos);
+                    Graphu64_SubtractVectors(&to, &other->pos, &player->pos);
                     from.x = rider->aim.x;
                     from.y = rider->aim.y;
                     from.z = rider->aim.z;
-                    from = player->views0.view8_3.pos;
+                    from = player->pos;
                     from.y += Gobjinst_GetActorHeight(player) * lift;
-                    to = other->views0.view8_3.pos;
+                    to = other->pos;
                     to.y += Gobjinst_GetActorHeight(other) * lift;
                     blocked = CCollision_SweepPoint(player, from, to, g_particleCollisionProbeResult);
                     valid = 1;
@@ -269,7 +272,7 @@ void AI_DynTurretGetTargetInfo(SharedPlayer *player, TurretRiderTargetView *ride
                     }
                 }
             }
-            other = other->views16E0.view16E0_1.next;
+            other = other->next;
         } while (other != 0);
     }
     if (best != 0) {
@@ -335,7 +338,7 @@ struct Owner;
  */
 s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
     NavWork work;
-    SharedPlayer *target;
+    Player *target;
     f32 heightScale;
     f32 maxTurn;
     f32 minTurn;
@@ -349,10 +352,10 @@ s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
     CTurretIntelligence *turret;
 
     inFireCone = 0;
-    turret = &actor->player.views18.navigationTrack->segment;
-    work.heading = actor->player.views1C.view6C_4.heading - riderState->nav.heading;
+    turret = &(*(struct NavigationTrack * *)&actor->player.definition)->segment;
+    work.heading = actor->player.heading - riderState->nav.heading;
     Graphu64_WrapPeriodicValue(&work.heading);
-    actorKind = actor->player.views1C.viewE4_6.kind;
+    actorKind = actor->player.objectId;
     switch (actorKind) {                              /* irregular */
     case 1035:
         Barrel_UpdateTrackGoals(&actor->actor, riderState, (struct BarrelTargetInfo *)&work.result.workspace, 0, 1);
@@ -364,10 +367,10 @@ s32 Turret_TrackTarget(NavActor *actor, NavRider *riderState) {
     target = riderState->target.target;
     if ((target != NULL) && (work.result.result.distance <= turret->m_SightRadius)) {
         heightScale = k_turretAimHeightScale;
-        work.origin.v = actor->player.views0.view8_2.position;
+        work.origin.v = actor->player.pos;
         desiredSpeed = Gobjinst_GetActorHeight(&actor->player);
         work.origin.v.y += desiredSpeed*heightScale;
-        work.destination.v = target->views0.view8_2.position;
+        work.destination.v = target->pos;
         desiredSpeed = Gobjinst_GetActorHeight(target);
         work.destination.v.y += desiredSpeed*heightScale;
         work.aim.v.x = riderState->nav.aim.x;

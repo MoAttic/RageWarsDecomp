@@ -297,7 +297,7 @@ LevelActor *Cbarrel_SelectCombatTarget(LevelActor *actor, Tracker *tracker, s32 
             if (candidate != 0) {
                 /* i and best are both reset again before the loop */
                 i = 1;
-                if (((SharedPlayer *)candidate)->views5E8.view5EA_3.respawns != 0 && ((SharedPlayer *)candidate)->views5E8.view650_16.state != 1) {
+                if (((Player *)candidate)->respawnHealth != 0 && ((Player *)candidate)->pose != 1) {
                     if (InstHdr_FindActorModelEntry(candidate) != 0) {
                         best = candidate;
                     } else {

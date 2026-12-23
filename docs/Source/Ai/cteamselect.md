@@ -304,7 +304,7 @@ Returns: The angle step to apply this frame.
 ### Cteamselect_DrawTeamIcons
 
 ```c
-void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, SharedPlayer *player);
+void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIconView *items, s32 count, Player *player);
 ```
 
 Draws the four team icons with the selected one highlighted and the select team text.
@@ -341,7 +341,7 @@ Returns: The slot from 0 to 3, or -1.
 ### Cteamselect_UpdateTeamWheel
 
 ```c
-void Cteamselect_UpdateTeamWheel(TeamMenu *menu, SharedPlayer *player, void *selectionContext);
+void Cteamselect_UpdateTeamWheel(TeamMenu *menu, Player *player, void *selectionContext);
 ```
 
 Runs a player's team selection menu each frame: opens it for a player without a team, tracks the stick, confirms the choice, announces it and closes the menu.

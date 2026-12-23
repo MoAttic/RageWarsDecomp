@@ -61,10 +61,10 @@ void Weaponai_UpdateSpinAndAlternateFire(struct Shared_Actor *actor, struct Weap
 /* Functions defined in other modules or placed by the symbol map, declared once for the AI slice. */
 struct AiController;
 struct Graph;
-void AI_DynTurretGetTargetInfo(struct SharedPlayer *player, struct TurretRiderTargetView *rider, struct Result *result);
+void AI_DynTurretGetTargetInfo(struct Player *player, struct TurretRiderTargetView *rider, struct Result *result);
 s32 Cbarrel_TestTargetEyeObstruction(void *, void *, void *);
 f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy);
-void Player_BuildAimMarkerMatrices(struct SharedPlayer *, CVector3 *, CVector3 *);
+void Player_BuildAimMarkerMatrices(struct Player *, CVector3 *, CVector3 *);
 void Player_ResetPlayerForRound(void *, s32, s32);
 struct TransientDamagePlayerView;
 struct TransientPlayerDamagePacket;
@@ -73,7 +73,7 @@ void *Playerai_GetRouteCursorNextPoint(struct Cursor *);
 /* Takes a PackedFloatRange by value; one caller passes the packed word. */
 f32 Rumble_SamplePackedFloatRange();
 void Triggered_PositionPlatformRider(struct MovingPlatformActorView *, struct MovingPlatformMotionStateView *);
-void Turret_Move(struct Owner *owner, struct Rider *rider, s32 mode, struct SharedPlayer *target);
+void Turret_Move(struct Owner *owner, struct Rider *rider, s32 mode, struct Player *target);
 s32 XPlus_NextRandomInteger(void);
 /* Navigation functions defined in the AI slice and called across its files. */
 struct CNavData_t;

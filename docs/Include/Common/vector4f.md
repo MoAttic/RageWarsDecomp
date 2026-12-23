@@ -68,18 +68,6 @@ Behavior:
 
 - View of the global weapon runtime state exposing its class mode value.
 
-### struct SharedPlayer
-
-```c
-struct SharedPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player record read through overlapping unions that expose team, position, model, track and next player links. Player arrays use a 0x16E8 byte stride.
-
 ### struct TurretRiderTargetView
 
 ```c

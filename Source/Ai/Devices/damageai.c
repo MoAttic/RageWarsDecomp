@@ -1,7 +1,10 @@
 #include "Common/game_session.h"
 #include "Common/shared_voidcallback.h"
 #include "Common/breakable_hits.h"
-#include "Engine/rumble_setactorstatebit.h"
+#include "Common/animationtriggerdefinition.h"
+#include "types.h"
+#include "Common/world.h"
+#include "Engine/actor_state_bits.h"
 #if !(defined(VERSION_DE) || defined(VERSION_EU))
 #endif
 #if !(defined(VERSION_DE) || defined(VERSION_EU))

@@ -6,7 +6,7 @@
 #include "Frontend/menuimage.h"
 #include "Frontend/menu_image.h"
 #include "Frontend/frontend.h"
-#include "Ui/scenariosetupscreen.h"
+#include "types.h"
 #include "Common/statepair.h"
 #include "Frontend/controllerpak_message_pool.h"
 #include "Game/game.h"
