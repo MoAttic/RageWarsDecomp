@@ -23,6 +23,12 @@
 #include "Particle/graphu64_matrixfromeulerxyz.h"
 #include "Engine/events.h"
 
+/**
+ * Cylinder query used for the instance collision.
+ *
+ * @behavior Holds the radius, the bottom and top heights with two alternate pairs, the horizontal bounds and a
+ *    flag.
+ */
 struct Query {
     f32 radius;
     f32 bottom;

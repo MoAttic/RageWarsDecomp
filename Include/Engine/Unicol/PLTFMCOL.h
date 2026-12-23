@@ -7,6 +7,11 @@
 #include "Common/runtime_declarations.h"
 #include "Anim/collision_ray.h"
 
+/**
+ * Collision shape flags.
+ *
+ * @behavior Holds the flag word and an enabled byte.
+ */
 struct Shape {
     s32 flags;
     s8 enabled;

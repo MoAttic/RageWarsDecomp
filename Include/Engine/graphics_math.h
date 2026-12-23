@@ -13,6 +13,11 @@ extern int g_primaryRandomSeed;
 #include "Common/material_tree.h"
 #include "Common/graphics_matrix_and_vector_math.h"
 
+/**
+ * Four by four float matrix.
+ *
+ * @behavior Holds the 16 floats as four rows of four.
+ */
 struct MatrixF {
     f32 m[4][4];
 };

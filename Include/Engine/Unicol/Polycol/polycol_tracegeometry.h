@@ -29,6 +29,11 @@ extern void CPolyCollision_TraceElementMesh(void *contextAddress);
 #include "Graphu64/graphu64_packfixedmatrix.h"
 
 /* The world's counted table of collision elements: its entries start after a 0x5AC-byte header. */
+/**
+ * Table of the world's collision elements.
+ *
+ * @behavior Skips a 0x5AC byte header and holds the count and the entries.
+ */
 typedef struct WorldCollisionElementTable {
     char header[0x5AC];
     s32 count;

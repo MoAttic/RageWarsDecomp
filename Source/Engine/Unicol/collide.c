@@ -580,6 +580,7 @@ static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinde
  * @param bottom Bottom height.
  * @param clip Nonzero to clip the hit.
  * @param poly Polygon that receives the hit.
+ * @param keep Nonzero to record the hit as the nearest.
  * @return 1 when hit, otherwise 0.
  */
 s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *center, f32 radius, f32 top, f32 bottom, s32 clip, PolygonCCollisionTestRayCylinder *poly, s32 keep) {

@@ -22,6 +22,11 @@ extern void Geometry_DrawMaterialGroups(void);
 
 extern void Geometry_GroupModelInstances(void);
 
+/**
+ * Node of a search tree keyed by a word.
+ *
+ * @behavior Holds a key, twelve bytes of node data and four links.
+ */
 struct TreeNode {
     unsigned int key;
     unsigned char padding[12];
@@ -30,6 +35,11 @@ struct TreeNode {
     struct TreeNode *link18;
     struct TreeNode *link1c;
 };
+/**
+ * Minimal view of a model material.
+ *
+ * @behavior Exposes the flag word and a flag byte at offset 6.
+ */
 typedef struct { s32 flagWord; char pad4[2]; u8 flags; } ModelMaterial;
 extern s32 Geometry_ApplyMaterialLighting(void *model, void *lights, ModelMaterial *material);
 extern void Geometry_QueueModelById(s32 modelIndex, void *matrix, void *lights, s32 textures, s32 pass, s32 direct);

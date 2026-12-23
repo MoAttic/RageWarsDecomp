@@ -10,6 +10,12 @@
 #include "Common/model_tree_region_operations.h"
 #include "Common/vector.h"
 
+/**
+ * Terrain triangle record.
+ *
+ * @behavior Holds the flag halfword, the previous, current and next vertex pointers and 16 bytes of data, 0x20
+ *    bytes in all.
+ */
 struct Node75 {
     u16 reservedHalf;
     u16 flags; /* +0x02: Scene_FindFloorPolygon, mask0x40 */

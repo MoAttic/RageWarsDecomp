@@ -2,6 +2,11 @@
 #define ENGINE_LIGHTING_LAYOUTS_H
 #include "types.h"
 
+/**
+ * Hit volume record of a lit object.
+ *
+ * @behavior Holds a signature of 16 words, the bounding box minimum and maximum and two flag bytes.
+ */
 typedef struct HitBox {
     u8 pad0[0x60];
     u32 signature[16];

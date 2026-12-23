@@ -27,6 +27,13 @@ static inline void fill(void *dst, u8 value, s32 n) {
     }
 }
 
+/**
+ * Initializes the resource pager for the extended EU build.
+ *
+ * @behavior Clears the pager state, the lookup and the slot tables, unmaps the TLB, sets up the 24 page entries
+ *    and the job queues and creates the page load worker thread. It also creates the memory range above 4 MiB
+ *    when the console has it.
+ */
 void Vhandler_InitializePagerEuroExtended(void) {
     u32 extra;
     u32 i;
@@ -92,6 +99,13 @@ static __inline__ void writeLink(ResourcePageMapping **where, ResourcePageMappin
  * osMapTLB; otherwise it unmaps the slot through osUnmapTLB and frees its virtual page. The
  * resource then has no slot. */
 
+/**
+ * Takes the next TLB slot in round robin order.
+ *
+ * @behavior Advances the slot counter, wrapping at 24 back to the second counter, and clears the page marks of
+ *    the slot it takes.
+ * @return The slot index.
+ */
 int Vhandler_RecycleTlbSlot(void) {
     u16 previous;
     s16 index;
@@ -112,6 +126,16 @@ int Vhandler_RecycleTlbSlot(void) {
     return index;
 }
 
+/**
+ * Maps a resource page into the TLB.
+ *
+ * @behavior Finds or takes a TLB slot for the page pair, records the page in the slot and maps the page and its
+ *    neighbour with osMapTLB.
+ * @param flags Page flags, bit 0 for the odd page.
+ * @param item Page mapping to map.
+ * @param pageVirtualAddress Virtual address of the page.
+ * @param out Slot lookup bytes of the page pair.
+ */
 void Vhandler_MapResourcePage(s16 flags, ResourcePageMapping *item, s32 pageVirtualAddress, u8 *out) {
     u8 *pair;
     s32 mapped;
@@ -176,6 +200,13 @@ void Vhandler_MapResourcePage(s16 flags, ResourcePageMapping *item, s32 pageVirt
         g_pagerTlbSlots[(s16)slot].slot != 0xFF ? ((uintptr_t)&g_pagerPageStorage & 0x3FFFFFF) + (g_pagerTlbSlots[(s16)slot].slot << 12) : -1, 7);
 }
 
+/**
+ * Unmaps a resource page from the TLB.
+ *
+ * @behavior Returns when the page has no slot. Otherwise it clears the page from its slot, remaps the other
+ *    page of the pair alone or frees the slot, and clears the mapping's slot.
+ * @param mapping Page mapping to unmap.
+ */
 void Vhandler_UnmapResourcePage(ResourcePageMapping *mapping) {
     s32 slot;
 
@@ -239,6 +270,14 @@ static __inline__ Region *findPageRegion(u32 page) {
     }
     return region;
 }
+/**
+ * Handles a TLB fault on a resource page.
+ *
+ * @behavior Reads the faulted thread. For a TLB fault of a mapped region it counts the request. A page that is
+ *    resident is remapped when unmapped and the thread restarts. A page that is not resident takes a job,
+ *    reuses the oldest page and queues the load for the worker. A fault outside any region waits out a short
+ *    delay, writes back the data cache and restarts the thread through the exception handler.
+ */
 void Vhandler_HandleResourcePageRequest(void) {
     ResourcePageThread *thread;
     Region *region;
@@ -315,6 +354,12 @@ void Vhandler_HandleResourcePageRequest(void) {
 }
 
 
+/**
+ * Updates the pager statistics.
+ *
+ * @behavior Takes the maximum and minimum age of the 24 page slots while aging each by one. It sums the bytes
+ *    of all regions and stores the byte total, the two ages and the head flag word in the statistics buffer.
+ */
 void Vhandler_UpdatePagerStatistics(void) {
     u32 maximumAge;
     u32 minimumAge;
@@ -362,10 +407,26 @@ void Vhandler_UpdatePagerStatistics(void) {
     __builtin_memcpy(&out[-1], &((CompactOptionsPageView *)g_pagerLruHead)->flagWord, sizeof(s32));
 }
 
+/**
+ * Maps the bootstrap address range.
+ *
+ * @behavior Maps TLB entry 31 for the range at 0x200000 to physical 0x100000.
+ */
 void Vhandler_MapBootstrapAddressRange(void) {
     osMapTLB(31, 0x1FE000, 0x200000, 0, 0x100000, 7);
 }
 
+/**
+ * Allocates a virtual region for a resource.
+ *
+ * @behavior Rounds the source size to an even number of 4 KiB pages and requests a cache block for the page
+ *    table. It sends an allocation request to the pager dispatcher and waits for the reply with the region's
+ *    virtual address.
+ * @param sourceAddress Size of the data in bytes.
+ * @param unusedArgument Unused.
+ * @param regionLabel Label of the region.
+ * @return The virtual address of the region.
+ */
 void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 regionLabel)
 {
   char completionQueueStorage[24];
@@ -399,6 +460,13 @@ void *Vhandler_AllocateVirtualRegion(s32 sourceAddress, s32 unusedArgument, s32 
   return unusedPointer;
 }
 
+/**
+ * Frees a virtual region.
+ *
+ * @behavior Sends a release request to the pager dispatcher, waits for the reply and releases the cache
+ *    resource of the region.
+ * @param regionHandle Virtual address of the region.
+ */
 void Vhandler_FreeVirtualRegion(s32 regionHandle) {
     char completionQueueStorage[24];
     BlockVirtualFreeVirtualRegion block;
@@ -414,6 +482,12 @@ void Vhandler_FreeVirtualRegion(s32 regionHandle) {
     Cache_ReleaseResource(0, (unusedPointer)->model);
 }
 
+/**
+ * Returns the pager counters.
+ *
+ * @behavior Copies the pager's counters record to the output.
+ * @param outCounters Receives the counters.
+ */
 void Vhandler_GetPagerCounters(struct PagerCounters *outCounters) {
     *outCounters = g_resourcePager.counters;
 }
@@ -423,6 +497,12 @@ void Vhandler_GetPagerCounters(struct PagerCounters *outCounters) {
  * messages and dispatches on the request type to Vhandler_HandleResourcePageRequest, Virtual_FinishPageJob, Virtual_ReleaseVirtualRegion or
  * Virtual_AssignVirtualRegion. */
 
+/**
+ * Runs the pager dispatcher thread.
+ *
+ * @behavior Creates the load worker thread, then loops forever on the pager message queue. It dispatches page
+ *    faults, finished page jobs, region assignments and region releases to their handlers by the request type.
+ */
 void Vhandler_RunPagerDispatcher(void) {
     OSMesg request;
 
@@ -452,6 +532,14 @@ void Vhandler_RunPagerDispatcher(void) {
 /* Resource page reader thread: takes page jobs from the pending queue, reads the page from the cartridge
  * into its slot of the page array, writes the data cache back and invalidates the instruction cache, then
  * returns the job to the manager. */
+/**
+ * Runs the page load worker thread.
+ *
+ * @behavior Loops on the pending job queue. For a job whose slot is not yet loaded it reads the page from the
+ *    cartridge into the page storage and invalidates the caches. It then marks the job finished and sends it
+ *    back to the dispatcher.
+ * @param threadArg Unused.
+ */
 void Vhandler_RunPageLoadWorker(void *threadArg) {
     OSMesgQueue queue;
     OSMesg queueMessage;
@@ -477,6 +565,14 @@ typedef struct PageChain {
 } PageChain;
 
 /* Unlinks a mapping from a doubly linked chain. */
+/**
+ * Unlinks a page node from its chain.
+ *
+ * @behavior Joins the node's neighbours, updating the head or the tail of the chain when the node was at an
+ *    end.
+ * @param list Chain header.
+ * @param node Node to unlink.
+ */
 void Vhandler_RemovePageChainNode(PageChain *list, ResourcePageMapping *node) {
     if (node->prev != 0) {
         node->prev->next = node->next;
@@ -493,6 +589,13 @@ void Vhandler_RemovePageChainNode(PageChain *list, ResourcePageMapping *node) {
 }
 
 
+/**
+ * Appends a page node to a chain.
+ *
+ * @behavior Links the node after the tail and makes it the tail, and the head when the chain was empty.
+ * @param pageChain Chain header.
+ * @param nodeStorage Node to append.
+ */
 void Virtual_AppendPageChainNode(ListHeader *pageChain, void *nodeStorage) {
     ListLink *previousTail;
 
@@ -508,6 +611,13 @@ void Virtual_AppendPageChainNode(ListHeader *pageChain, void *nodeStorage) {
     }
 }
 
+/**
+ * Prepends a page node to a chain.
+ *
+ * @behavior Links the node before the head and makes it the head, and the tail when the chain was empty.
+ * @param pageChain Chain header.
+ * @param pageNode Node to prepend.
+ */
 void Virtual_PrependPageChainNode(ListHeader *pageChain, ListLink *pageNode) {
     ListLink *previousHead;
 
@@ -523,6 +633,13 @@ void Virtual_PrependPageChainNode(ListHeader *pageChain, ListLink *pageNode) {
     }
 }
 
+/**
+ * Finds the region that holds a virtual page.
+ *
+ * @behavior Walks the region list for the region whose page range contains the page.
+ * @param virtualPage Virtual page number.
+ * @return The region, or null.
+ */
 void *Virtual_FindRegionForPage(u32 virtualPage) {
     NodeVirtualFindRegionForPage *region;
     u16 firstPage;
@@ -544,6 +661,13 @@ void *Virtual_FindRegionForPage(u32 virtualPage) {
 
 /* Registers a memory region: rounds its size to whole pages, places it after the last region of the chain at g_pagerRegionHead on an even page at or above 0x800, marks every page of its map as free, and maps it through osSendMesg_Mutex. */
 
+/**
+ * Takes the least recently used page for reuse.
+ *
+ * @behavior Removes the head of the least recently used list, clears its entry in its region's page table and
+ *    resets its id and age.
+ * @return The recycled page mapping.
+ */
 ResourcePageMapping *Virtual_AcquireRecycledPage(void) {
     ResourcePageMapping *entry;
     NodeVirtualAcquireRecycledPage *node;
@@ -575,6 +699,13 @@ ResourcePageMapping *Virtual_AcquireRecycledPage(void) {
 /* Unlinks the region whose start page matches the handle and unmaps its resident pages.
  * Replies with the region payload so Vhandler_FreeVirtualRegion can release the cache
  * node saved in the payload. */
+/**
+ * Releases a virtual region.
+ *
+ * @behavior Finds the region whose start page equals the handle and unlinks it from the region list. It unmaps
+ *    every mapped page of the region, clears its id and sends the region back to the requester.
+ * @param allocation Release request.
+ */
 void Virtual_ReleaseVirtualRegion(VirtualRegionOwnerState *allocation) {
     Region *node;
     Region *prev;
@@ -604,6 +735,14 @@ void Virtual_ReleaseVirtualRegion(VirtualRegionOwnerState *allocation) {
     osSendMesg(allocation->queue, node, 1);
 }
 
+/**
+ * Assigns a virtual address range to a new region.
+ *
+ * @behavior Places the region after the last region of the list, rounding its start up to an even page and to
+ *    at least page 0x800. It stores the start and the page count, clears the page table to 0xFF and sends the
+ *    start address back to the requester.
+ * @param desc Region request.
+ */
 void Virtual_AssignVirtualRegion(RegionDesc *desc)
 {
     Region *p;
@@ -647,6 +786,14 @@ void Virtual_AssignVirtualRegion(RegionDesc *desc)
 }
 
 
+/**
+ * Finishes a page load job.
+ *
+ * @behavior A page that was just loaded is appended at the tail of the least recently used list, mapped and has
+ *    its caches invalidated. A page that was already resident is put at the head of the list. It then restarts
+ *    the faulted thread and returns the job to the job queue.
+ * @param req Page job.
+ */
 void Virtual_FinishPageJob(ResourcePageJob *req) {
     ResourcePageMapping *link;
 

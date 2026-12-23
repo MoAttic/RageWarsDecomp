@@ -2,6 +2,12 @@
 #define ENGINE_GEOMETRY_LAYOUTS_H
 #include "types.h"
 
+/**
+ * Material record used to set up the graphics state for a mesh.
+ *
+ * @behavior Holds the flags, the cached texture index, the texture resource, the primitive and environment
+ *    colors and the S and T texture masks.
+ */
 struct Shared_GfxMaterial {
     u32 flags;
     u8 pad4[3];

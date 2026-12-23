@@ -14,6 +14,11 @@
 struct WorldTrigger;
 struct SceneLightVolume;
 struct Trigger;
+/**
+ * View of a mesh with vertex colors.
+ *
+ * @behavior Exposes the record count at offset 4 and the records after it.
+ */
 struct VertexColorMeshView {
     u8 pad00[4];
     s32 count;
@@ -34,6 +39,12 @@ extern s32 Link_SumWorldSectionCounts(void);
 
 
 /* A trigger record as the sound triggers read it: six bytes of header, then the sound id (play) or the track/music resource id. */
+/**
+ * Trigger record as the sound triggers read it.
+ *
+ * @behavior Skips a six byte header and holds the sound id, or the track or music resource id in the same
+ *    field.
+ */
 typedef struct LinkTriggerRecord {
     u8 header[6];
     union {

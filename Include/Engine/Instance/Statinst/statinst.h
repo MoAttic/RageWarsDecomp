@@ -31,10 +31,21 @@ extern char s_staticGeometryResourceTag[];
 #elif defined(VERSION_US_REV1)
 extern char s_staticPropResourceTag[];
 #endif
+/**
+ * View of the geometry variant of a static instance.
+ *
+ * @behavior Exposes the prop model index byte at offset 18.
+ */
 struct GeometryVariantByteView {
     unsigned char padding_0[18];
     signed char propModelIndex;
 };
+/**
+ * View of a static instance used to draw a geometry variant.
+ *
+ * @behavior Exposes the resource descriptor, the transform, the lit resource key flags and the color frame at
+ *    their offsets.
+ */
 struct OwnerStaticInstanceDrawGeometryVariant {
     char pad0[0x20];
     s32 resourceDescriptor;
@@ -44,6 +55,11 @@ struct OwnerStaticInstanceDrawGeometryVariant {
     char padD4[6];
     u8 colorFrame;
 };
+/**
+ * View of a static actor's resource status.
+ *
+ * @behavior Exposes the geometry variant pointer at offset 0x18 and the status flags at 0xD8.
+ */
 struct ActorResourceStatusView {
     char pad0[0x18];
     char * geometryVariant;
@@ -51,6 +67,12 @@ struct ActorResourceStatusView {
     unsigned short statusFlags;
 };
 /* Shared object layout established by resource-binding consumers. */
+/**
+ * Shared layout of the static instances that bind a resource.
+ *
+ * @behavior Exposes the variant, the resource descriptor, the transform, the loaded resource, the runtime
+ *    lighting state, the registration flags, the status flags and the color frame.
+ */
 struct ResourceBinding {
     u8 padding000[1];
     s8 variant; /* 0x01 */
@@ -66,6 +88,11 @@ struct ResourceBinding {
     u8 colorFrame; /* 0xDA */
 };
 /* Actor resource fade selects the near/far value using its frame threshold. */
+/**
+ * Definition fields that select a near or far variant.
+ *
+ * @behavior Exposes the near value, the far value and the frame threshold that chooses between them.
+ */
 struct ResourceFadeDefinition {
     u8 reserved0[0xE];
     s8 nearValue; /* 0xE */

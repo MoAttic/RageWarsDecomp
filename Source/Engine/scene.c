@@ -82,6 +82,15 @@
 
 /* SCENE_DRAWTRANSPARENTOBJECTS.CPP */
 
+/**
+ * Updates and draws the world for one frame.
+ *
+ * @behavior Updates the lit geometry key flags from the lighting settings, clearing the caches when they
+ *    changed. It updates the actors and the round state, then draws the active views and updates the static
+ *    event instances unless the world is frozen. It unlocks the section resources and draws the transition
+ *    overlay.
+ * @param world World.
+ */
 void Scene_UpdateAndDrawWorld(void *world) {
     Shared_World *state;
     Shared_Game *input;
@@ -162,6 +171,13 @@ extern s32 SetN64_IsModeThirteen(void);
 
 
 
+/**
+ * Updates every registered actor and the round state.
+ *
+ * @behavior Walks the registered actors, running the update of each with its frame time. Actors flagged 0x2000
+ *    also update their root displacement. It then retires finished sounds of the voice pool.
+ * @param world World.
+ */
 void Scene_UpdateActorsAndRoundState(Shared_World *world) {
     s32 count;
     s32 total;
@@ -263,6 +279,14 @@ typedef struct SortEntry { void *object; f32 distance; } SortEntry;
 /* Draws a world's scene objects back to front: emits the world's static display list if there is one, then
  * measures each object's squared distance to the camera (offset by a jittered vector from Gsky_CopyObjectPositionDe),
  * sorts the list with PpDecom_QuickSortRecords and draws each object by its kind (0 actor, 1 prop, 3 effect). */
+/**
+ * Draws the transparent objects of the world.
+ *
+ * @behavior Calls the cached transparent list when there is one, then draws each drawable object by its kind
+ *    and flushes the model batch.
+ * @param world World.
+ * @param camera Camera used.
+ */
 void Scene_DrawTransparentObjects(Shared_World *world, void *camera) {
     LevelActor *object;
     SortEntry entries[2048];
@@ -333,6 +357,15 @@ void Scene_DrawTransparentObjects(Shared_World *world, void *camera) {
 
 /* The floor polygon under pos: a volume polygon (flag 0x40) that holds pos, else the one nearest in height. */
 /* Finds the containing solid volume, or the nearest floor polygon, as a legacy 32-bit handle. */
+/**
+ * Finds the floor polygon under a position.
+ *
+ * @behavior Walks the terrain cells that hold the position and returns the highest polygon with flag 0x40 clear
+ *    that holds it.
+ * @param world World.
+ * @param pos Position.
+ * @return The polygon, or 0.
+ */
 s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
     Node75 *polys;
     FloorPolygonTable *polygonTable;
@@ -411,6 +444,13 @@ s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
 
 /* Collects up to sixteen switch objects (descriptor type 0xD) of a world into its switch list, first syncing each one's flag 4 with the switch table g_currentStagePreset when its kind is 0xD34 to 0xD37: model 0xD2B follows table byte 1, models 0xD2C to 0xD2E follow their own table byte, and any other model clears the flag; the flag is set when the byte is zero. */
 
+/**
+ * Collects the level switch actors of the world.
+ *
+ * @behavior Clears the switch list and scans the actors for definitions of type 13, including the stage preset
+ *    kinds, and stores up to 16 of them.
+ * @param world World.
+ */
 void Scene_CollectLevelSwitches(Shared_World *world) {
     LevelActor *object;
     SceneSwitchDescriptor *descriptor;
@@ -521,6 +561,15 @@ extern const unsigned char s_matricesText[];                          /* unable 
 /* const */
 
 /* Initializes scene resources, actors, and game mode state. */
+/**
+ * Loads the resources of a level.
+ *
+ * @behavior Loads the level's sections, models, actors, sectors and navigation data into the world and
+ *    initializes its pools, links and views. It sets the world mode to 4 when it ends.
+ * @param table World resource state.
+ * @param target Level to load.
+ * @param allowTransition Nonzero to allow the transition.
+ */
 void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition) {
     struct SceneResourceStateView *state = table;
     s32 actorType3, actorKindBd7, primarySlotByteOffset;
@@ -1054,6 +1103,14 @@ block_122:
 
 
 
+/**
+ * Dispatches the trigger of an enabled entity.
+ *
+ * @behavior Reads the entity's enable bit from the level's bit sections and returns when the bit is clear or
+ *    the entity's flag byte is set. Otherwise it dispatches the trigger.
+ * @param world World.
+ * @param entity Entity.
+ */
 void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity) {
     s32 index;
     s32 level;
@@ -1124,6 +1181,14 @@ static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance) {
 /* Builds a level's placed instances into one pool block of five sections: props (efficient then static records),
  * simple instances (flagged when the level's instance mask has their bit), light volumes, and a copy of the bit set.
  * Each simple instance then takes its lighting from the volumes at half its actor height. */
+/**
+ * Builds the placed instances of a section.
+ *
+ * @behavior Sets up the props and simple instances of the section from its records and samples the volume
+ *    lighting of each simple instance. It replaces the resource block.
+ * @param world World.
+ * @param handle Section resource handle.
+ */
 void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
     SceneLightVolume *volumeList[128];
     CVector3 position;
@@ -1276,6 +1341,13 @@ typedef struct SceneVisibilitySettings {
  * per-model actors from the actors that are visible this frame (inside the clip box and the camera frustum, or within
  * range for kind 14), copies each actor's visible bit into bit 15 of its flags, then culls the scene's effects. */
 
+/**
+ * Updates the visibility of the world's actors.
+ *
+ * @behavior For the actors of the current cursor range it tests the scene mask and the view and sets their
+ *    active state, updates the scene effects and advances the kind 1 cursor, wrapping at the count.
+ * @param world World.
+ */
 void Scene_UpdateActorVisibility(Shared_World *world) {
     SceneVisibilitySettings *settings;
     LevelActor *actors;
@@ -1418,6 +1490,13 @@ const char s_sceneMultiplayerResourceText[20] = "Multi player data";
 
 extern void Cache_LockResource(void *, CacheResourceNode *);
 
+/**
+ * Requests the grid sections that cameras can see.
+ *
+ * @behavior For each viewer it works out the range of grid cells in view and requests the sector resources of
+ *    those cells, storing the sector count.
+ * @param world World.
+ */
 void Scene_RequestVisibleGridSections(Shared_World *world)
 {
     s32 xCount, firstX, count;
@@ -1521,6 +1600,13 @@ extern s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVar
 
 
 
+/**
+ * Builds the cached geometry pack of the world.
+ *
+ * @behavior Records the resource list, the props and the opaque display commands into the cached geometry pack
+ *    and restores the display list cursor.
+ * @param world World.
+ */
 void Scene_BuildCachedGeometry(Shared_World *world) {
     f32 matrix[16];
     CVector3 position;
@@ -1674,6 +1760,14 @@ void Scene_BuildCachedGeometry(Shared_World *world) {
 
 /* Draws a scene through cached display lists: loads the scene if needed (returning if that fails), calls the model's base list, and on first use records two lists in the frame's command stream, one for objects without flag 4 and one for objects with it, each drawn through Statinst_DrawModel inside a Geometry_BeginModelBatch pass and preceded by a branch past its end; finally calls the first cached list. */
 
+/**
+ * Draws the world's cached opaque geometry.
+ *
+ * @behavior Builds the cached geometry first when it is missing. It calls the cached geometry list and builds
+ *    the two cached display lists on first use, then calls the first one.
+ * @param scene World.
+ * @param camera Camera used.
+ */
 void Scene_DrawCachedOpaqueGeometry(Shared_World *scene, void *camera) {
     ObjA **objects;
     ObjA *object;
@@ -1743,6 +1837,16 @@ static __inline__ s32 SceneFindShip(SceneModelIdTable *table) {
     }
     return -1;
 }
+/**
+ * Draws the instances of the sectors in view.
+ *
+ * @behavior In local mode it draws the cached opaque geometry. Otherwise it sets the clip ratios and, for each
+ *    sector in view, draws the props that pass the scene mask, the visibility grid and the frustum, fades them
+ *    by distance and queues the translucent ones. It then draws the visible simple instances and flushes the
+ *    model batch.
+ * @param world World.
+ * @param camera Camera used.
+ */
 void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera) {
     Shared_World *scene;
     ObjA *props;

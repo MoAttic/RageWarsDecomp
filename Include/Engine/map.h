@@ -5,6 +5,12 @@
 /* Batch_InitEntryBatch supplies the entries and half-count; Map_ResetFramePool
  * resets the remaining count and selects a frame's 0x40-byte entry range.
  * g_actorMatrixPool is this 0x10-byte object at g_world + 0x128. */
+/**
+ * View of a block allocator for matrices.
+ *
+ * @behavior Holds the entry array, the number of blocks per frame, the remaining blocks and the address of the
+ *    next block.
+ */
 struct MapBlockAllocatorView {
     s32 *entries;
     s32 blocksPerFrame;

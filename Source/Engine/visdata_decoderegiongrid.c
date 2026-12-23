@@ -11,6 +11,18 @@
 
 
 /* Decode a 17-by-17 region grid, then replace variable cells with stream offsets. */
+/**
+ * Decodes the visibility grid of a region.
+ *
+ * @behavior Stores the grid origin and walks the streams of the source pack. It reads the stream bounds and,
+ *    for the stream that holds the position, fills the 17 by 17 cell table from the bit reader, giving each
+ *    undecoded cell its bit position.
+ * @param grid Grid to fill.
+ * @param originX Origin x.
+ * @param originZ Origin z.
+ * @param source Pack of visibility streams.
+ * @param position Position inside the region.
+ */
 void Visdata_DecodeRegionGrid(ResourceBitGrid *grid, s32 originX, s32 originZ,
                    Pack *source, CVector3 *position) {
     CVector3 minimum, maximum;
@@ -96,6 +108,16 @@ static inline s32 Visdata_AnyPointInsidePlane(CVector3 *points, s32 count, f32 *
 }
 
 /* Reports what occupies the board cell at the given coordinates, or nothing when it is out of reach. */
+/**
+ * Returns the visibility state of a grid cell.
+ *
+ * @behavior Returns 0 for a cell 9 or more cells from the origin. Otherwise it reads the cell, returning 1 for
+ *    -2, 0 for -3, 3 for -1 and the stored state for others.
+ * @param resourceGrid Grid.
+ * @param cellX Cell x.
+ * @param cellY Cell y.
+ * @return The cell state.
+ */
 s32 Visdata_GetVisibilityCellState(ResourceBitGrid *resourceGrid, s32 cellX, s32 cellY) {
     s32 col;
     s32 row;
@@ -122,6 +144,17 @@ s32 Visdata_GetVisibilityCellState(ResourceBitGrid *resourceGrid, s32 cellX, s32
 }
 
 /* Tests one visibility bit of the grid cell at (x, y); cells outside the 17x17 window report not visible. */
+/**
+ * Tests one visibility bit of a grid cell.
+ *
+ * @behavior Returns 0 outside the grid. A cell of -2 is fully visible and -3 fully hidden. Otherwise it reads
+ *    the bit at the given index from the cell's bit stream.
+ * @param grid Grid.
+ * @param x Cell x.
+ * @param y Cell y.
+ * @param z Bit index.
+ * @return 1 when visible, otherwise 0.
+ */
 int Visdata_TestVisibilityGridBit(ResourceBitGrid *grid, int x, int y, int z)
 {
     int cell;
@@ -142,6 +175,15 @@ int Visdata_TestVisibilityGridBit(ResourceBitGrid *grid, int x, int y, int z)
     return CBitReader_ReadBits(&grid->reader, 1) != 0;
 }
 
+/**
+ * Selects a grid cell for bit reading.
+ *
+ * @behavior Does nothing outside the grid. Otherwise it stores the cell state, 1 or 0 for the uniform cells and
+ *    3 or 2 for a bit stream cell, whose first nine bits are read as the cell value.
+ * @param resourceGrid Grid.
+ * @param x Cell x.
+ * @param y Cell y.
+ */
 void Visdata_SelectVisibilityCell(ResourceBitGrid *resourceGrid, s32 x, s32 y)
 {
     if (RW_ABS(x - resourceGrid->originX) >= 9) {
@@ -175,6 +217,13 @@ void Visdata_SelectVisibilityCell(ResourceBitGrid *resourceGrid, s32 x, s32 y)
     }
 }
 
+/**
+ * Reads the next visibility bit of the selected cell.
+ *
+ * @behavior For a bit stream cell it reads one bit. For a uniform cell it returns whether the cell is visible.
+ * @param resourceGrid Grid.
+ * @return 1 or 0.
+ */
 s32 Visdata_ReadNextVisibilityBit(ResourceBitGrid *resourceGrid) {
     s32 field;
     field = resourceGrid->cellState;
@@ -184,6 +233,18 @@ s32 Visdata_ReadNextVisibilityBit(ResourceBitGrid *resourceGrid) {
     return CBitReader_ReadBits(&resourceGrid->reader, 1) != 0;
 }
 
+/**
+ * Builds the six frustum planes.
+ *
+ * @behavior Builds the near plane from three corners, four side planes through the eye and the corners, and the
+ *    far plane as the near plane reversed through the eye.
+ * @param planes Output planes.
+ * @param eye Eye position.
+ * @param c0 First corner.
+ * @param c1 Second corner.
+ * @param c2 Third corner.
+ * @param c3 Fourth corner.
+ */
 void Visdata_BuildFrustumPlanes(PlaneEquation *planes, CVector3 *eye, CVector3 *c0, CVector3 *c1, CVector3 *c2, CVector3 *c3) {
     make_plane(&planes[2], c0, c1, c3, c0);
     make_plane(&planes[0], eye, c0, c2, eye);
@@ -196,6 +257,15 @@ void Visdata_BuildFrustumPlanes(PlaneEquation *planes, CVector3 *eye, CVector3 *
     planes[5].distance = planes[5].normal.x * eye->x + planes[5].normal.y * eye->y + planes[5].normal.z * eye->z;
 }
 
+/**
+ * Builds a plane from three points.
+ *
+ * @behavior Crosses the two edges, normalizes the normal and sets the distance from the first point.
+ * @param planeEquation Output plane.
+ * @param rightVector First point.
+ * @param middleVector Second point.
+ * @param leftVector Third point.
+ */
 void Visdata_BuildPlaneFromPoints(PlaneEquation *planeEquation, void *rightVector, void *middleVector, void *leftVector) {
     CVector3 *point = rightVector;
     CVector3 edgeRightToMiddle;
@@ -209,6 +279,16 @@ void Visdata_BuildPlaneFromPoints(PlaneEquation *planeEquation, void *rightVecto
                                   + (planeEquation->normal.z * point->z);
 }
 
+/**
+ * Returns where a segment crosses a plane.
+ *
+ * @behavior Returns the parallel default when both ends have the same distance. Otherwise it returns the
+ *    fraction of the segment at which the plane is reached.
+ * @param plane Plane as normal and distance.
+ * @param segmentStart Segment start.
+ * @param segmentEnd Segment end.
+ * @return The fraction.
+ */
 f32 Visdata_GetPlaneSegmentFraction(f32 *plane, f32 *segmentStart, f32 *segmentEnd) {
     f32 x;
     f32 y;
@@ -227,11 +307,27 @@ f32 Visdata_GetPlaneSegmentFraction(f32 *plane, f32 *segmentStart, f32 *segmentE
     return (plane[3] - dot1) / (dot2 - dot1);
 }
 
+/**
+ * Returns the signed distance of a point to a plane.
+ *
+ * @behavior Returns the dot product of the normal and the point minus the plane distance.
+ * @param a Plane.
+ * @param b Point.
+ * @return The signed distance.
+ */
 f32 Visdata_EvaluatePlaneAtPoint(f32 *a, f32 *b) {
     return (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) - a[3];
 }
 
 /* Returns whether a point lies on the inner side of all six planes of a frustum, each stored as a normal and a distance. */
+/**
+ * Tests whether a point is inside the six planes.
+ *
+ * @behavior Returns 0 when the point is beyond any plane.
+ * @param planes Six planes.
+ * @param point Point.
+ * @return 1 or 0.
+ */
 s32 Visdata_ContainsPoint(f32 (*planes)[4], f32 *point) {
     s32 i;
     f32 *plane;
@@ -247,6 +343,15 @@ s32 Visdata_ContainsPoint(f32 (*planes)[4], f32 *point) {
 
 /* Returns 1 when each of the six planes has at least one of the n points on or inside it (normal dot point <= plane distance), else 0. */
 
+/**
+ * Tests whether any point is inside each of the six planes.
+ *
+ * @behavior For each plane at least one point must be inside, otherwise it returns 0.
+ * @param planes Six planes.
+ * @param n Number of points.
+ * @param points Points.
+ * @return 1 or 0.
+ */
 s32 Visdata_TestPointsAgainstFrustum(CQuatern *planes, s32 n, CVector3 *points) {
     s32 i;
     s32 j;
@@ -268,6 +373,15 @@ s32 Visdata_TestPointsAgainstFrustum(CQuatern *planes, s32 n, CVector3 *points) 
 }
 
 /* Returns 1 when every frustum plane except plane two has at least one of the points on its inner side. */
+/**
+ * Tests points against the frustum without its far plane.
+ *
+ * @behavior For each plane except plane 2 at least one point must be inside, otherwise it returns 0.
+ * @param frustum Frustum.
+ * @param count Number of points.
+ * @param points Points.
+ * @return 1 or 0.
+ */
 s32 Visdata_TestPointsAgainstFivePlanes(Frustum *frustum, s32 count, CVector3 *points) {
     s32 p;
     f32 *plane;
@@ -286,6 +400,15 @@ s32 Visdata_TestPointsAgainstFivePlanes(Frustum *frustum, s32 count, CVector3 *p
 
 /* Tests a box against six planes, returning 1 when for every plane the sum of the per-axis minimum products does not exceed the plane distance, else 0. */
 
+/**
+ * Tests whether a box touches the frustum.
+ *
+ * @behavior For each of the six planes it takes the box corner nearest to the inside and returns 0 when that
+ *    corner is outside.
+ * @param planes Six planes.
+ * @param boxBounds Box minimum and maximum.
+ * @return 1 or 0.
+ */
 s32 Visdata_TestBoxAgainstFrustum(f32 (*planes)[4], f32 *boxBounds) {
     s32 i;
     s32 inside;
@@ -332,6 +455,14 @@ s32 Visdata_TestBoxAgainstFrustum(f32 (*planes)[4], f32 *boxBounds) {
     return 1;
 }
 
+/**
+ * Tests whether a box has a point on the inside of a plane.
+ *
+ * @behavior Takes the box corner nearest to the inside and returns whether it is inside.
+ * @param plane Plane.
+ * @param boxBounds Box minimum and maximum.
+ * @return 1 or 0.
+ */
 s32 Visdata_TestBoxAgainstPlane(f32 *plane, f32 *boxBounds) {
     f32 normalX;
     f32 maximumXProduct;

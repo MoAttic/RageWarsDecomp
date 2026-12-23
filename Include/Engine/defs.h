@@ -11,6 +11,11 @@ struct LightData;
 /* Bytes of RAM in a console without the expansion pak. */
 #define BASE_RAM_SIZE 0x400000
 
+/**
+ * Node of a dynamic light list.
+ *
+ * @behavior Holds the light data pointer, the intensity, three position halves and an active flag.
+ */
 struct LightNode {
     char pad0[8];
     struct LightData *data;

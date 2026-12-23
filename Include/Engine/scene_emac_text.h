@@ -10,6 +10,11 @@ extern struct RestemacTextLayout325 g_emacText;
 #elif defined(VERSION_US)
 extern struct RestemacTextLayout326 g_emacText;
 #elif defined(VERSION_US_REV1)
+/**
+ * Text block of the US rev 1 build.
+ *
+ * @behavior Holds four words with four bytes between them.
+ */
 typedef struct SceneEmacRev1 {
     unsigned int w0;
     unsigned char b1[4];
