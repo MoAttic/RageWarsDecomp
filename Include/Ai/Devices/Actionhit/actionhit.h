@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct BreakableDamageScaleView;
+/**
+ * Damage scale of a breakable object.
+ * @behavior A breakable counts each hit by the scale stored here.
+ */
 struct BreakableDamageScaleView {
     unsigned char padding_0[29];
     s8 damageScale;

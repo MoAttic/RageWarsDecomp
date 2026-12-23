@@ -5,6 +5,7 @@
  * Advances one shake axis: tracks the peak, decays the values, and advances or decays its angle and amplitude by mode.
  * @param state Shake axis to update.
  * @return 1 when the amplitude has reached zero, otherwise 0.
+ * @behavior A weapon shake along one axis dies away over time, and the peak it reached is remembered.
  */
 u32 Weapon_UpdateShakeAxis(CShakeAxis *state) {
     f32 scale;

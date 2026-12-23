@@ -8,6 +8,10 @@ extern ApproachLocation *Playerai_GetRouteCursorPoint(struct Cursor *cursor);
 #include "Common/small_records.h"
 
 struct MenuSettings;
+/**
+ * Menu settings of a player with option bits, a local flag and a language.
+ * @behavior Player code reads the menu options, the local play flag and the language through this layout.
+ */
 struct MenuSettings {
     u32 flags;
     s32 optionFlags; /* +4: toggled menu option bits */

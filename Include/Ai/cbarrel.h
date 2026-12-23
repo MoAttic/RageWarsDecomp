@@ -5,6 +5,10 @@
 #include "Common/route_chase_records.h"
 /* Tracker offsets retained from the folded AI record. Plan describes the aim
  * operation's fields in this same storage, rather than a route-chase bot. */
+/**
+ * The tracker of an actor that aims at targets.
+ * @behavior An actor's tracker holds its mode, whether targeting is off and the actor it belongs to.
+ */
 typedef struct Tracker {
     s32 flags;
     s32 active;
@@ -32,6 +36,10 @@ typedef struct Tracker {
     s8 team;
 } Tracker;
 
+/**
+ * What a tracker knows about its target.
+ * @behavior A tracker records the kind, the target, the angle and the distances to what it aims at here.
+ */
 typedef struct BarrelTargetInfo {
     s32 kind;
     struct LevelActor *target;

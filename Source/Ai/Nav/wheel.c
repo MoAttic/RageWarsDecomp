@@ -15,6 +15,7 @@
  * Probes one of a vehicle's eight wheel rays and stores the reach as the horizontal distance to the hit, or the full ray length on a miss.
  * @param player Player whose controller stores the reach.
  * @param wheel Index of the wheel ray.
+ * @behavior One of eight probe rays is cast, and the horizontal distance to what it hits is recorded as the reach.
  */
 void Wheel_MeasureWheelReach(Player *player, s32 wheel) {
     CVector3 from;
@@ -69,6 +70,7 @@ static inline void storeClearance(Player *player, s32 wheel, s32 stepIndex, f32 
  * Walks a wheel ray outward in steps probing the ground and stores the distance covered before a miss, a kind 5 or 6 surface or a drop.
  * @param player Player whose controller stores the clearance.
  * @param wheel Index of the wheel ray.
+ * @behavior A probe ray walks outward over the ground and records how far it got before the floor ended or became unsafe.
  */
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
     CVector3 position;
@@ -131,6 +133,7 @@ void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
 /**
  * Builds the eight radial probe segments around the player at two heights from its reach and clearance, after turning its heading into a sector.
  * @param controller AI controller whose player heading, reach and clearance are used.
+ * @behavior Eight probe segments surround the player at two heights, sized by the reach and clearance measured.
  */
 void Wheel_PrepareProbeSegments(AiController *controller) {
     CVector3 probeEnd, probeStart;
@@ -179,6 +182,7 @@ void Wheel_MeasureWheelClearance(Player *player, s32 wheel);
  * Measures reach and clearance for the next wheel and advances the frame, wrapping after wheel 7.
  * @param probe Probe state with the clip and frame.
  * @return 1 when there is no probe or after wrapping, otherwise 0.
+ * @behavior Each call measures one more probe ray, and after the eighth the probe starts over with the first.
  */
 int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     if (probe == 0) {
@@ -201,6 +205,7 @@ int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
  * Converts an angle to one of eight direction sectors.
  * @param angle Angle in radians.
  * @return The sector from 0 to 7.
+ * @behavior The caller learns which of eight compass sectors an angle falls in.
  */
 s32 Wheel_GetDirectionSector(f32 angle) {
     f32 zeroBound;
@@ -239,6 +244,7 @@ s32 Wheel_GetDirectionSector(f32 angle) {
  * Returns the next direction sector, wrapping from 7 to 0.
  * @param sector Current sector.
  * @return The next sector.
+ * @behavior The caller gets the compass sector one step around, and the last sector leads back to the first.
  */
 int Wheel_NextDirectionSector(int sector) {
     int result = sector + 1;
@@ -252,6 +258,7 @@ int Wheel_NextDirectionSector(int sector) {
  * Returns the previous direction sector, wrapping from 0 to 7.
  * @param sector Current sector.
  * @return The previous sector.
+ * @behavior The caller gets the compass sector one step back, and the first sector leads back to the last.
  */
 int Wheel_PreviousDirectionSector(int sector) {
     int result = sector - 1;

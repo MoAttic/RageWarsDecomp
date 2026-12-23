@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct PlayerProfileStatusView;
+/**
+ * Status fields of a player profile.
+ * @behavior Roaming reads the profile's kind and display byte through this layout.
+ */
 struct PlayerProfileStatusView {
     char pad0[0x80];
     s8 kind;

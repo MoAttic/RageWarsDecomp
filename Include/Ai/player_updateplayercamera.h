@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct Desc;
+/**
+ * A character description with its ammo caps.
+ * @behavior Ammo limits of a character come from the four caps stored here.
+ */
 struct Desc {
     char pad[0x108];
     s32 caps[4];

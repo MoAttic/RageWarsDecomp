@@ -25,8 +25,16 @@ extern u8 *g_weaponLockedNoticeTextEu[];
 extern u8 *g_weaponLockedNoticeTextEuX[];
 
 /* Measured 4-byte access; storage view, complete object unknown. */
+/**
+ * The alternate fire flag word of a weapon player.
+ * @behavior Alternate fire code reads the flag word through this layout.
+ */
 struct WeaponAlternateFireFlagsView { unsigned char padding[1708]; s32 value; };
 /* Measured 4-byte access; storage view, complete object unknown. */
+/**
+ * The level value used when a weapon trigger is released.
+ * @behavior Released fire code reads the level value through this layout.
+ */
 struct WeaponReleasedFireLevelView { unsigned char padding[64]; f32 value; };
 
 extern void Weaponai_DecaySpinAndActivateEffect(struct Shared_Actor *actor, struct WeaponFireState *weapon);

@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct PlayerViewModeView;
+/**
+ * A player's view mode.
+ * @behavior Callers learn from the view mode whether the player is in first or third person.
+ */
 struct PlayerViewModeView {
     char pad0[0x24];
     s32 viewMode;

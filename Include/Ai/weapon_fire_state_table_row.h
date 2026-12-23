@@ -5,6 +5,10 @@
 /* One fire state of a weapon: the state id, its enter and update callbacks, the sound it plays
  * and its scale and mode. The first row of a table holds the callback table pointer in place
  * of a state id; the last row has state id -1. */
+/**
+ * One fire state row of a weapon.
+ * @behavior A weapon moves through its fire states by these rows, each with its handlers, sound and mode.
+ */
 typedef struct WeaponFireStateTableRow {
     u32 state;
     void *enter;

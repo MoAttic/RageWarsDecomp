@@ -8,6 +8,10 @@ extern void *Pickup_FindBonusEntry(s32 bonusId);
 #include "Common/small_records.h"
 
 struct WeaponInfo;
+/**
+ * Static information about one weapon.
+ * @behavior The game reads a weapon's model, icon, capacity, alternate and pickup availability from this record.
+ */
 struct WeaponInfo {
     void **resource;
     u16 model;

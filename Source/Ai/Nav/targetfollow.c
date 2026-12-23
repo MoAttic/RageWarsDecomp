@@ -9,6 +9,7 @@
 /**
  * Resets the brain's handler index, behavior state and reset flag for target following.
  * @param actor Level actor whose controller owns the brain.
+ * @behavior Following a target starts from a clean behavior state.
  */
 void Nav_InitTargetFollowing(struct LevelActor *actor) {
     AiController *brain = (AiController *)((Player *)actor->controller)->controller;
@@ -24,6 +25,7 @@ void Nav_InitTargetFollowing(struct LevelActor *actor) {
 /**
  * Resets the brain's state and behavior and clears its reset word.
  * @param object Actor whose brain is reset.
+ * @behavior Following a target starts over from a clean behavior state.
  */
 void Nav_ResetTargetFollowStateDe(void *object) {
     CloseAttackActor *actor = object;
@@ -40,6 +42,7 @@ struct AiController;
 /**
  * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
  * @param actorObject Actor whose controller follows its target.
+ * @behavior A computer player walks the route to its target and acts as it goes, and without a target it only acts.
  */
 void Nav_UpdateTargetRouteFollow(void *actorObject)
 {
@@ -72,6 +75,7 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
 /**
  * Resets the controller's handler index, behavior state and reset flag.
  * @param pThis Target whose controller is reset.
+ * @behavior Following a target starts over from a clean behavior state.
  */
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;
@@ -86,6 +90,7 @@ void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
 /**
  * Follows the target's route node, steering along the route and running the behavior handler, or only the handler without a target.
  * @param pThis Target whose controller follows its target.
+ * @behavior A computer player walks the route to its target and acts as it goes, and without a target it only acts.
  */
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis) {
     AiController *controller = pThis->player->controller;

@@ -238,6 +238,7 @@ const u32 k_spawnaiConstants[2] = {
  * Spawns what the definition selects: a model, a particle effect, a particle group or a weighted pickup choice by ammo, health and flag tables.
  * @param object Spawn dispatch object with the definition, position and world.
  * @param owner Spawn dispatch owner that tracks the spawned count.
+ * @behavior A spawner makes what its definition selects, which is a model, a particle effect, a particle group or a weapon pickup.
  */
 void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner *owner) {
     CVector3 position;
@@ -367,6 +368,7 @@ void SpawnAI_DispatchSpawnChoice(SpawnDispatchObject *object, SpawnDispatchOwner
  * Installs the spawn dispatch table and update entry and clears flag 0x2000 for type 1604 or definition flag 8.
  * @param levelActor Level actor whose flags are changed.
  * @param actorMotionState Motion state that receives the table and update.
+ * @behavior A spawner actor gets its spawn handlers, and some types start non solid.
  */
 void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
     LevelActor *actor = levelActor;
@@ -385,6 +387,7 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
  * Starts an eligible actor action with a random delay and the descriptor duration and requests state 0, clearing the pending flag when required.
  * @param actor Actor trigger view with the descriptor and flags.
  * @param action Action record that receives the delay, timer and duration.
+ * @behavior An eligible spawner waits a random time before acting and then acts for the duration of its descriptor.
  */
 void SpawnAI_InitializeActionDelay(ActorTriggerDescriptorView *actor, Action *action) {
     ActionInfo *info = &actor->desc->info;
@@ -405,6 +408,7 @@ void SpawnAI_InitializeActionDelay(ActorTriggerDescriptorView *actor, Action *ac
  * Calls the holder's callback when the actor's world state bit is set.
  * @param actor Actor to test.
  * @param callbackRecord Callback event with the holder.
+ * @behavior An actor that is on tells its holder, and an actor that is off stays silent.
  */
 void SpawnAI_InvokeActiveActorCallback(void *actor, ActorLinkCallbackEvent *callbackRecord) {
     CallbackHolder *holder;

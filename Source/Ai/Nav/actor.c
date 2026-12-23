@@ -16,6 +16,7 @@ extern u8 ACTOR_TABLE_B[];
  * @param def Actor definition, null for defaults.
  * @param position Spawn position, unused.
  * @param source Level actor that receives the render pass, team and spawn byte.
+ * @behavior A new actor takes its look and values from its definition and starts without any handles.
  */
 void Actor_ApplyActorDefinition(Dest *actor, void *def, CVector3 position, LevelActor *source) {
     s32 send;
@@ -104,6 +105,7 @@ typedef struct ActorSpawnCallbacks {
  * @param source Level actor the record is built from.
  * @param actor Actor record to initialize.
  * @param callbacks Optional callbacks, its spawn hook runs after the record is built.
+ * @behavior A spawned actor is built from its level entry, clean and ready with its definition and handlers.
  */
 void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks *callbacks) {
     void *saved;
@@ -194,6 +196,7 @@ struct CollisionInfo;
  * Moves an actor with the platform it stands on by rotating its offset around the platform and applying the move with collision.
  * @param player Level actor standing on the platform.
  * @param motionContext Motion context, unused.
+ * @behavior An actor standing on a moving platform is carried along with it, turning around the platform when it turns.
  */
 void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext) {
     CVector3 saved_velocity;
@@ -234,6 +237,7 @@ void Actor_ApplySupportingPlatformMotion(LevelActor *player, void *motionContext
  * Advances an actor's state entry: runs the state callback on a change, picks the animation, scales the frame time and counts finished cycles.
  * @param src Source actor whose animation state is read and set.
  * @param dst Actor state record with the current entry and counters.
+ * @behavior An actor's state change runs its start routine and picks the animation, and the animation speed follows the frame time.
  */
 void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
     StateEntry *entry;
@@ -319,6 +323,7 @@ void Actor_UpdateActorStateAnimation(Source110 *src, Dest *dst) {
  * @param stateController Actor state record that stores the state and entry.
  * @param action State id to switch to.
  * @return 1 when the state is now set, otherwise 0 when no entry matches.
+ * @behavior An actor enters the requested state through its tables and runs that state's start routine.
  */
 s32 Actor_RequestActorState(void *actor, void *stateController, s32 action) {
     struct ActorStateTable *node;

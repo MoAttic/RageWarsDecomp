@@ -38,6 +38,7 @@ struct AiController; extern void Nav_UpdatePlayerSteering(struct AiController *c
 /**
  * Follows the bot's patrol route: advances the route position on arrival, picks the next goal node and runs steering and the behavior handler.
  * @param actor Patrol actor whose bot state is updated.
+ * @behavior A patrolling bot walks its route, picks the next goal node on arrival and keeps steering and acting along the way.
  */
 void Nav_UpdatePatrolRoute(PatrolActor *actor)
 {
@@ -88,6 +89,7 @@ void Nav_UpdatePatrolRoute(PatrolActor *actor)
 /**
  * Clears the bot's close attack state and resets its patrol route selection.
  * @param actor Route chase actor whose bot is reset.
+ * @behavior The bot forgets its close attack and its patrol route choice, so it picks fresh ones.
  */
 void Nav_ResetPatrolRouteSelection(RouteChaseActor *actor) {
     RouteChaseBot *bot = actor->player->bot;

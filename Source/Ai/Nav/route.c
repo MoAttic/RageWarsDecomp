@@ -15,6 +15,7 @@ struct CNavData_t; struct NavigationSearchNode; extern void Portal_SearchPath(st
  * @param graph Navigation graph to search.
  * @param startKey Key of the start node.
  * @param goalKey Key of the goal node.
+ * @behavior A fresh search runs from the start node to a single goal.
  */
 void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
     Portal_ResetSearchState(graph);
@@ -27,6 +28,7 @@ void Route_SearchSingleGoalPath(void *graph, s32 startKey, s32 goalKey) {
  * Finds the search node with the key in the graph's list and starts the portal path search from it.
  * @param graph Navigation graph whose search node list is read.
  * @param key Key of the node to start from.
+ * @behavior A path search starts from the node with the given key.
  */
 void Route_SearchPathByKey(void *graph, s32 key) {
     NavigationSearchNode *node = ((CNavData *)graph)->searchNodes.head;
@@ -53,6 +55,7 @@ found:
  * @param owner Navigation graph holding the search nodes and result key.
  * @param output Array that receives the path keys, filled with -1 first.
  * @param count Capacity of the output array.
+ * @behavior The caller gets the found route as a list of nodes in walking order.
  */
 void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count) {
     s32 i;
@@ -103,6 +106,7 @@ found:
  * @param sourceNode Index of the source node.
  * @param destinationNode Index of the destination node.
  * @return The relation byte.
+ * @behavior The caller learns how two nodes relate in the link table.
  */
 s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationNode) {
     CNavData *table = relationTable;
@@ -114,6 +118,7 @@ s32 Route_GetRouteRelation(void *relationTable, s32 sourceNode, s32 destinationN
 /**
  * Sets all 64 goal list entries of the navigation graph to -1.
  * @param cNavData Address of the navigation graph.
+ * @behavior The graph has no goals, so the next search must add its own.
  */
 void Route_ClearGoalList(s32 cNavData) {
     CNavData *graph = (CNavData *)cNavData;

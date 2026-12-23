@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct Block;
+/**
+ * A world block with its flags and value.
+ * @behavior The frag tag selection reads a block's flags and value through this layout.
+ */
 struct Block {
     u8 pad000[0x100];
     s32 flags;
@@ -13,12 +17,20 @@ struct Block {
 typedef struct Block Block;
 
 struct PlayerSettingsOwnerView;
+/**
+ * A player's owner record with its settings pointer.
+ * @behavior The frag tag selection reaches a player's settings through this layout.
+ */
 struct PlayerSettingsOwnerView {
     char pad[0x5D8];
     struct PlayerOptions *settings; /* its name text comes first */
 };
 
 struct CachedPlayerModelView;
+/**
+ * A cached player model with its position and resource flags.
+ * @behavior The frag tag selection reads a model's position, resource key and render flags through this layout.
+ */
 struct CachedPlayerModelView {
     char pad0[0x8];
     f32 positionX;

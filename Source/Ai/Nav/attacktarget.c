@@ -9,6 +9,7 @@ s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index);
  * Fills the brain's candidate list with every other living enemy player, with its distance and attack acceptance.
  * @param brain AI controller whose candidate arrays are filled.
  * @return Always 1.
+ * @behavior A computer player lists every living enemy with its distance and whether it may be attacked.
  */
 s32 Nav_CollectEnemyTargets(AiController *brain) {
     s32 i;
@@ -49,6 +50,7 @@ s32 Nav_CollectEnemyTargets(AiController *brain) {
  * @param brain AI controller that owns the candidate list.
  * @param index Index of the candidate to evaluate.
  * @return 1 when the candidate is accepted, otherwise 0.
+ * @behavior A candidate is accepted or rejected by its distance and how far off the heading it lies.
  */
 s32 Nav_EvaluateAttackTarget(AiController *brain, s32 index) {
     Player *target = brain->candidates[index]->player;

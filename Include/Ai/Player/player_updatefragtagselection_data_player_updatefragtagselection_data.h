@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct Shared_HudView;
+/**
+ * A HUD view with its flags and screen rectangle.
+ * @behavior The HUD draws inside the width, height and position stored here.
+ */
 struct Shared_HudView {
     char pad0[0x24];
     s32 flags;

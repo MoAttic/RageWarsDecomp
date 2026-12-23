@@ -6,6 +6,7 @@
  * Dispatches the actor's activation links and, in play mode, plays its activation sound and spawns its effects.
  * @param actor Activated device actor.
  * @param responseContext Context passed to the flagged effect spawn.
+ * @behavior A device that switches on tells its links, and in play it also plays its sound and shows its effect.
  */
 void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
     Rec54E0 *activationRecord;
@@ -32,6 +33,7 @@ void Device_RespondToActivation(Obj54E0 *actor, void *responseContext) {
  * Clears the actor's collision flags 0x2000 and 0x100 when the hit state is active and the definition flag 0x20 is set.
  * @param levelActor Level actor to change.
  * @param hitState Breakable hit state view.
+ * @behavior A hit that makes the device active also makes it non solid and hidden.
  */
 void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
     LevelActor *object = levelActor;
@@ -51,6 +53,7 @@ void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
  * @param levelActor Level actor being drawn.
  * @param spawnDispatchOwner Spawn dispatch owner with the spawn index and remaining count.
  * @param modelLookup Lookup with the draw flag and the model.
+ * @behavior A spawned model shows the variant its spawn index selects.
  */
 void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup) {
     LevelActor *actor = levelActor;
@@ -68,6 +71,7 @@ void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *m
  * Requests actor state 1 and sets the actor's world state bit.
  * @param actor Actor to change.
  * @param requestContext State controller passed to the state request.
+ * @behavior The actor is asked to switch on and counts as on in the world.
  */
 void Device_RequestAndSetActiveState(void *actor, void *requestContext) {
     Actor_RequestActorState(actor, requestContext, 1);
@@ -77,6 +81,7 @@ void Device_RequestAndSetActiveState(void *actor, void *requestContext) {
 /**
  * Sets the world state bit of the trigger's actor.
  * @param trigger Trigger with the owner and actor.
+ * @behavior The actor the trigger controls is switched on.
  */
 void Device_EnableTriggerActor(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
@@ -86,6 +91,7 @@ void Device_EnableTriggerActor(Trigger *trigger) {
  * Returns the hit flag bit 0x200 that marks the object active.
  * @param object Hit record to read.
  * @return The masked bit, nonzero when set.
+ * @behavior A nonzero result means a hit has marked the object active.
  */
 unsigned int Device_GetHitStateBit(void *object) {
     struct Hit *hit = object;
@@ -96,6 +102,7 @@ unsigned int Device_GetHitStateBit(void *object) {
  * Reports whether the hit flag bit 0x200 is clear.
  * @param hitRecord Hit record to read.
  * @return 1 when the bit is clear, otherwise 0.
+ * @behavior A nonzero result means no hit has marked the object active.
  */
 int Device_IsHitStateBitClear(Hit *hitRecord) {
     return ((hitRecord->flags >> 9) ^ 1) & 1;

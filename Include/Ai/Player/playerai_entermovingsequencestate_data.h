@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct PlayerBodyPositionYawView;
+/**
+ * A player body with its position, model and flags.
+ * @behavior Mounted movement reads the body's position, model and flags through this layout.
+ */
 struct PlayerBodyPositionYawView {
     char pad0[0x8];
     CVector3 position;

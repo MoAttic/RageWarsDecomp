@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct Link;
+/**
+ * A link between two navigation nodes.
+ * @behavior A computer player may walk from one node to the other by this link, and the type says how it may be used.
+ */
 struct Link {
     unsigned short from;
     unsigned short to;

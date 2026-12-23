@@ -5,6 +5,10 @@
 #include "Common/small_records.h"
 
 struct ObjRecAt28V2;
+/**
+ * An object record with its state word.
+ * @behavior A search node reads the state of its object through this layout.
+ */
 struct ObjRecAt28V2 {
     char pad0[0x28];
     int state;

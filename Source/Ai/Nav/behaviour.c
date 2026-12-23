@@ -4,6 +4,7 @@
 /**
  * Runs the current behavior handler of the brain's state table and advances its handler index when it finishes.
  * @param aiController AI controller whose state selects the handler table.
+ * @behavior The computer player runs the current step of its behavior and moves on to the next step when that one finishes.
  */
 void Nav_RunBehaviorHandler(void *aiController) {
     s32 originalState;
@@ -49,6 +50,7 @@ void Nav_RunBehaviorHandler(void *aiController) {
 /**
  * Resets the probe distance pairs, timer and level of an active wheel probe state.
  * @param player Wheel probe state, ignored when null or inactive.
+ * @behavior The ground probe of a computer player starts over with cleared distances and timer.
  */
 void Nav_ResetWheelProbeState(struct WheelProbeState *player) {
     u32 i;

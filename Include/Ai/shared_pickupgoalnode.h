@@ -8,6 +8,10 @@ struct CNavData_t;
 #include "types.h"
 #include "Common/navigation_graph.h"
 typedef struct Shared_PickupGoalNode Shared_PickupGoalNode;
+/**
+ * A pickup goal node of the navigation graph.
+ * @behavior Computer players treat the node as a place to run to for a pickup, within its radius.
+ */
 struct Shared_PickupGoalNode {
     s32 id;
     u32 reservedElements[3];

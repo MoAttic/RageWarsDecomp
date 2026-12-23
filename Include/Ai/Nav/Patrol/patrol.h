@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct Clip;
+/**
+ * A patrol path clip with its mode and frame count.
+ * @behavior A patrol walks the frames of a clip, and the mode tells whether it loops or turns around.
+ */
 struct Clip {
     s16 mode;
     s16 frames;

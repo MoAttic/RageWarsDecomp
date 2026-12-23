@@ -4,6 +4,10 @@
 #include "Common/small_records.h"
 
 struct GameModeEnableView;
+/**
+ * Game mode flag of a session.
+ * @behavior A moving device checks the local play flag stored here to decide whether it works in this match.
+ */
 struct GameModeEnableView {
     char pad0[0x1D];
     u8 local;
@@ -11,6 +15,10 @@ struct GameModeEnableView {
 typedef struct GameModeEnableView GameModeEnableView;
 
 struct Params;
+/**
+ * Effect parameters made of a vector and a word.
+ * @behavior A spawned effect takes its offset and its extra value from these parameters.
+ */
 struct Params {
     Triple v;
     s32 w;

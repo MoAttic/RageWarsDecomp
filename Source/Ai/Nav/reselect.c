@@ -6,6 +6,7 @@
 /**
  * Reconsiders the close attack on one in four calls by choosing a new weighted behavior.
  * @param brainAddress AI controller whose attack behavior may change.
+ * @behavior About one call in four switches the computer player to a new close attack style.
  */
 void ReselectCloseAttack(void *brainAddress) {
     CloseAttackBrain *brain = brainAddress;
@@ -23,6 +24,7 @@ void ReselectCloseAttack(void *brainAddress) {
  * Picks behavior 3, 4 or 5 at random by the three attack weights.
  * @param weights Weight source holding the three weights.
  * @return The chosen behavior, 3 when the weights sum to zero.
+ * @behavior The caller gets one of three attack styles, chosen at random with odds that follow the weights.
  */
 s32 Reselect_ChooseWeightedAttackBehavior(WeightSource *weights) {
     s32 first;

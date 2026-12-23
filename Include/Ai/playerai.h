@@ -9,6 +9,10 @@
 #include "Common/menu_ui_providers.h"
 struct Shared_ReactionPlayer;
 struct Shared_ReactionPlayerIndex;
+/**
+ * The source of a reaction, such as a hit, with its kind, type and position.
+ * @behavior A hit reaction reads where the source stands and what kind it is through this layout.
+ */
 struct Shared_ReactionSource {
     u8 kind;
     char pad0[0x3];
@@ -24,6 +28,10 @@ struct Shared_ReactionSource {
     char pad12C[0xA8];
     struct Shared_ReactionPlayer *player;
 };
+/**
+ * Who a reaction is credited to, with its kind, type and flags.
+ * @behavior Credit for a hit is worked out from the kind, type and flags stored here.
+ */
 struct Shared_ReactionAttribution {
     u8 kind;
     char pad0[0x3];
@@ -33,6 +41,10 @@ struct Shared_ReactionAttribution {
     char pad100[0xD4];
     struct Shared_ReactionPlayerIndex * creditedPlayer;
 };
+/**
+ * Counts of the reactions an object has caused.
+ * @behavior Scoring reads how many primary and secondary reactions an object caused through this layout.
+ */
 struct Shared_ReactionObjectStatistics {
     char pad0[0x38];
     s32 primaryReactionCount;
