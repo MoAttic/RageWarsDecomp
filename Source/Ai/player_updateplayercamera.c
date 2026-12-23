@@ -66,6 +66,7 @@ static inline CGameStatus *hudRules(void) {
  * Draws a player's HUD for one frame: health and hurt flash, lives, score, name ticker, power up icons, zoom gauge, ammo pips and team overlays.
  * @param player HUD player whose animations and counters are drawn.
  * @param view HUD view with the viewport rectangle.
+ * @behavior A player's screen shows health, lives, score, name, power ups and zoom guides, and the health flashes when hurt.
  */
 void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
     char text[16];
@@ -588,6 +589,7 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, Shared_HudView *view) {
  * Sets the camera from the player's angles, sway and zoom (or the debug throw orbit), refreshes the view and updates the aim and lock marker.
  * @param player Player with the camera mode, angles and input.
  * @param body Body with the heading and position.
+ * @behavior The camera sits at the player's eye and follows the aim, with sway and zoom applied.
  */
 void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeaponsUpdatePlayerCamera *body) {
     void *view;
@@ -626,6 +628,7 @@ void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeap
 /**
  * Regenerates a player's health toward the maximum, quickly under flag 4, otherwise by speed while moving in local play.
  * @param player Player whose health is raised.
+ * @behavior A hurt player slowly heals, faster with the right flag and when walking in local play.
  */
 void Player_UpdateHealthRegeneration(SharedPlayer *player) {
     f32 limitedHealth;
@@ -677,6 +680,7 @@ struct CCollisionInfo2_t;
 /**
  * Updates a player's body each frame: damage timers, movement collisions, triggers, state changes and ammo and action handling.
  * @param player Player whose body, state and actions are updated.
+ * @behavior Each frame a player's body takes damage over time, moves and collides, reacts to triggers and state changes, and handles ammo and actions.
  */
 void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
 {
@@ -1515,6 +1519,7 @@ void Player_UpdateBodyMovementAndActions(SharedPlayer *player)
  * @param stateContext Context passed to the entry handler.
  * @param state State to enter.
  * @return 1 when the entry handler left the state in place, otherwise 0.
+ * @behavior A player enters the requested state and runs its start routine, unless the round end rules refuse the change.
  */
 s32 Player_SetPlayerState(SharedPlayer *player, void *stateContext, s32 state) {
     void (*enter)(void *, void *);
@@ -1557,6 +1562,7 @@ s32 Player_SetPlayerState(SharedPlayer *player, void *stateContext, s32 state) {
  * @param actorView Player whose factor is set.
  * @param bodyActor Body actor with the definition speed.
  * @param ground Ground contact with the speed factor and flags, may be null.
+ * @behavior How fast a player may move depends on its state, character, ground and mode.
  */
 void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, PlayerGroundContactView *ground) {
     u8 *options;
@@ -1610,6 +1616,7 @@ void Player_UpdateMovementSpeedFactor(void *actorView, void *bodyActor, PlayerGr
  * @param object Player whose ammo is checked.
  * @param weaponNumber Weapon index.
  * @return Nonzero when the player has enough ammo, otherwise 0.
+ * @behavior A nonzero result means the player has enough ammo for the weapon's current fire mode.
  */
 s32 Player_HasAmmoForMode(void *object, s32 weaponNumber)
 {
@@ -1673,6 +1680,7 @@ s32 Player_HasAmmoForMode(void *object, s32 weaponNumber)
  * @param slot Ammo slot, -1 for none.
  * @param amount Amount to add.
  * @return 1 when the slot had room, otherwise 0.
+ * @behavior Ammo is added up to the cap, and the weapon of a slot that was empty becomes available.
  */
 s32 Player_AddAmmo(void *player, s32 slot, s32 amount) {
     s16 *count;
@@ -1733,6 +1741,7 @@ s32 Player_AddAmmo(void *player, s32 slot, s32 amount) {
  * @param context Player whose ammo is checked.
  * @param pickupType Pickup type to look up.
  * @return 1 when below capacity, otherwise 0.
+ * @behavior A nonzero result means the player has room for the pickup's ammo, and an unknown pickup never does.
  */
 s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType) {
     void *pickup;
@@ -1781,6 +1790,7 @@ s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType) {
  * @param player Player whose pose is read.
  * @param bodyActor Body with the input flags and motion.
  * @return 1 when a state was entered, otherwise 0.
+ * @behavior A player ducks when the input and body motion call for it. A nonzero result means a ducking state began.
  */
 s32 Player_TryEnterHitReactionState(void *player, void *bodyActor) {
     s16 state;
@@ -1854,6 +1864,7 @@ s32 Player_TryEnterHitReactionState(void *player, void *bodyActor) {
  * @param positionObject Position and angle of the throw.
  * @param stateFlags State flags updated by the throw.
  * @return 1 when a throw was started, otherwise 0.
+ * @behavior A player throws its held actor where it is looking. A nonzero result means the throw happened.
  */
 s32 Player_TryThrowSelectedActor(void *playerObject, void *positionObject, s32 *stateFlags) {
     ThrowPlayer *player = playerObject;
@@ -1932,6 +1943,7 @@ typedef struct ViewTuning {
  * @param player Player whose offsets are eased, ignored when locked or in cooldown.
  * @param body Body, unused.
  * @param tuning View tuning with the rates and scales.
+ * @behavior The player's view turns smoothly with the stick, and the profile's sensitivity sets how fast.
  */
 void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
     f32 sens, decay, damp, yawSens, yawValue, yawRate, pitchSens, pitchValue, pitchRate, input, value, yawDelta;
@@ -1979,6 +1991,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
  * @param player Player whose speeds are updated.
  * @param body Body with the position and yaw.
  * @param movementProfile Movement profile with the limits and boost sound.
+ * @behavior A walking player speeds up and slows down smoothly, with boosts and pushes added to the stick movement.
  */
 void Player_UpdateGroundThrustAndBoost(SharedPlayer *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile) {
     CVector3 motion;
@@ -2113,6 +2126,7 @@ block_42:
  * @param player Player whose speeds are updated.
  * @param body Body with the motion state.
  * @param movementProfile Movement profile with the limits and boost sound.
+ * @behavior A flying player speeds up and slows down smoothly in the direction it looks, with boosts and pushes added.
  */
 void Player_UpdateFlyingThrustAndBoost(SharedPlayer *player, PlayerBodyMotionView *body, SharedMovement *movementProfile) {
     CVector3 v18, v28, v38, v48, v58;
@@ -2242,6 +2256,7 @@ block_31:
  * Settles the weapon sway and applies the walking bob unless the player is recoiling.
  * @param player Player whose sway and bob are updated.
  * @param camera Camera actor whose heading orients the offsets.
+ * @behavior The held weapon settles after movement and bobs while the player walks, but not while it recoils.
  */
 void Player_UpdateWeaponSwayAndBob(SharedPlayer *player, LevelActor *camera) {
     f32 step;
@@ -2289,6 +2304,7 @@ void Player_UpdateWeaponSwayAndBob(SharedPlayer *player, LevelActor *camera) {
 /**
  * Eases the object's effect value toward a level taken from its owner's height, or a default without an owner.
  * @param object Effect owner object.
+ * @behavior An effect follows the height of its owner smoothly, and takes a stock height when it has no owner.
  */
 void Player_EaseOwnerHeightEffect(struct EffectOwnerObject *object) {
     f32 level;

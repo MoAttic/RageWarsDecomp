@@ -14,6 +14,7 @@
  * Clips a five point fan against the view plane and draws it as a textured translucent fan at the effect object's depth.
  * @param object Sky effect object with the texture, descriptor and vertex buffers.
  * @param view Clip view giving the fan points and the clip plane.
+ * @behavior A sky effect appears as a see through fan of one texture, cut off at the view plane so nothing draws behind the camera.
  */
 void Sky_DrawClippedEffectFan(SkyLayerRuntimeView *object, ClipView *view) {
     AnimationInfo animation;
@@ -253,6 +254,7 @@ static inline s32 updateSceneEffect(SkyLayerRuntimeView *object, GameplayCamera 
  * Spawns an effect object for every enabled effect bit that has none, updates the active ones and frees those that faded out.
  * @param scene Scene that owns the effect lists and the active effect mask.
  * @param host Camera whose floor polygon selects the enabled effects.
+ * @behavior Each enabled sky effect gets its own effect object, active ones advance, and objects that faded away are given back.
  */
 void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
     CVector3 anchor;
@@ -349,6 +351,7 @@ void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
  * Sets the display list state for sky effects, then draws the active effects sorted into a near and a far group around the view depth.
  * @param scene Scene that owns the active effect objects.
  * @param view Clip view giving the depth and the hidden flag.
+ * @behavior Sky effects are drawn from the far group to the near group around the view, so nearer ones cover farther ones.
  */
 void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
     SkyLayerRuntimeView *near[4];
@@ -402,6 +405,7 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
  * @param offset0 First offset.
  * @param offset1 Second offset.
  * @param offset2 Third offset.
+ * @behavior A new sky effect takes its texture and look from its definition and starts at rest.
  */
 void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
                    f32 offset0, f32 offset1, f32 offset2) {
@@ -427,6 +431,7 @@ void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
  * @param boost Speed added when boosting.
  * @param host Host whose speed and stalled flag are read.
  * @return 1 once the throttle has fallen to zero, otherwise 0 while active.
+ * @behavior A rotor spins up or down toward its target speed, and a boost makes it spin faster.
  */
 s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boost, Host *host) {
     CROMSkyLayer *descriptor;
@@ -486,6 +491,7 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
  * Takes the head of the scene's free effect list and appends it to the active list.
  * @param sceneOwner Scene that owns the free and active lists.
  * @return The allocated node, or null when none is free.
+ * @behavior The scene hands out a free effect slot and counts it as active.
  */
 void *Sky_AllocateEffectNode(struct Scene *sceneOwner) {
     void *head;
@@ -502,6 +508,7 @@ void *Sky_AllocateEffectNode(struct Scene *sceneOwner) {
  * Moves an effect node from the active list back to the front of the free list.
  * @param sceneAddress Address of the scene that owns the lists.
  * @param effectNode Effect node to release.
+ * @behavior An effect slot stops being active and is free for the next effect.
  */
 void Sky_ReleaseEffectNode(s32 sceneAddress, s32 effectNode) {
     List_RemoveIntrusive(&((struct Scene *)sceneAddress)->activeObjects, effectNode);
@@ -512,6 +519,7 @@ void Sky_ReleaseEffectNode(s32 sceneAddress, s32 effectNode) {
  * Swaps the two words pointed to by the entries.
  * @param leftEntry First word.
  * @param rightEntry Second word.
+ * @behavior The two entries trade places, which a sort uses to reorder effects.
  */
 void Sky_SwapEntries(int *leftEntry, int *rightEntry) {
     int savedEntry;
@@ -526,6 +534,7 @@ void Sky_SwapEntries(int *leftEntry, int *rightEntry) {
  * @param leftEntry Pointer to the first entry pointer.
  * @param rightEntry Pointer to the second entry pointer.
  * @return -1 when the right value is lower than the left, otherwise 1.
+ * @behavior A sort that uses this puts the effect with the greatest sort value first.
  */
 s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
 {
@@ -547,6 +556,7 @@ s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
  * @param first Pointer to the first rotor pointer.
  * @param second Pointer to the second rotor pointer.
  * @return -1 when the first speed is lower, otherwise 1.
+ * @behavior A sort that uses this puts the slowest rotor first.
  */
 int Sky_CompareRotorSpeeds(void *first, void *second) {
     Rotor *left = *(void **)first;

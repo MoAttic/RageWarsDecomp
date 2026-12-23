@@ -25,6 +25,7 @@
  * Handles proximity pickups for flag actors, then clears the actor flags and requests state changes when its action is pending.
  * @param self Breakable actor being updated.
  * @param hit Motion state with the owner team, mode and pending action.
+ * @behavior A flag actor picks up nearby items, and its flags clear and its state changes when its action is pending.
  */
 void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
     u8 *state = (u8 *)&((ActorDefinitionHeader *)((Player *)self)->definition)->flags;
@@ -141,6 +142,7 @@ void Action_UpdateBreakableProximity(u8 *self, u8 *hit) {
  * @param player Player that must be kind 1 with weapon flags 0x300000.
  * @return 0 when the message was posted, otherwise 1.
  * @note The early exits use gotos to one label because that shape builds the ROM word in all versions.
+ * @behavior A trigger shows its message to the player who walked into it and plays its dialog sound.
  */
 s32 Action_ShowTriggerMessage(struct NavigationPlatform *object, ActorMotionState *guard, struct Player *player) {
     ActorMotionDefinition *record;
@@ -188,6 +190,7 @@ extern void Fx_RecycleOwnerParticles(struct RibbonWorld *, s32);
  * Runs the motion state's step hook, then copies one of two byte pairs of the track segment into the record header by mode.
  * @param ownerRecord Owner record that receives the bytes.
  * @param eventRecord Motion state with the hooks and mode.
+ * @behavior The record header takes the track bytes of the current segment, chosen by mode, after the motion step runs.
  */
 void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord) {
     Owner *owner = (void *)ownerRecord;
@@ -211,6 +214,7 @@ void Actionai_CopyTrackBytes(char *ownerRecord, char *eventRecord) {
  * Installs the motion dispatch table and update entry, clears the counters and sets flag 0x10000 from the definition.
  * @param actor Level actor whose flags are set.
  * @param motionState Motion state to initialize.
+ * @behavior A breakable gets its motion handlers and starts with cleared counters.
  */
 void Actionai_InitBreakableMotion(LevelActor *actor, ActorMotionState *motionState) {
     motionState->table = &g_actionMotionDispatchTable;
@@ -229,6 +233,7 @@ void Actionai_InitBreakableMotion(LevelActor *actor, ActorMotionState *motionSta
  * Requests state 1 and clears actor flags by its kind when its world state bit is set, otherwise requests state 0.
  * @param actor Actor to change.
  * @param state State controller passed to the state request.
+ * @behavior A breakable that is on starts its active state and loses the flags of its kind, and one that is off goes idle.
  */
 void Action_ActivateBreakableState(SharedPlayer *actor, void *state) {
     s32 flags;
@@ -256,6 +261,7 @@ void Action_ActivateBreakableState(SharedPlayer *actor, void *state) {
  * Sets or clears flag 0x2000 from the definition's trigger value.
  * @param actor Level actor whose definition is read.
  * @return The trigger value.
+ * @behavior The actor is solid or not according to the trigger value of its definition.
  */
 s32 Actionai_UpdateTriggerFlag(LevelActor *actor) {
     void *resource = actor->definition;
@@ -275,6 +281,7 @@ s32 Actionai_UpdateTriggerFlag(LevelActor *actor) {
  * Clears the actor's world state bit, dispatches its links and clears the reserved word of the motion state.
  * @param actor Actor to change.
  * @param actorMotionState Motion state whose reserved word is cleared.
+ * @behavior A breakable switches off and tells its links.
  */
 void Action_ClearBreakableState(void *actor, void *actorMotionState) {
     ActorMotionState *state = actorMotionState;
@@ -287,6 +294,7 @@ void Action_ClearBreakableState(void *actor, void *actorMotionState) {
  * Sets flag 0x2000 when the definition has health, otherwise clears flags 0x2000 and 0x100.
  * @param actor Level actor whose definition is read.
  * @return The definition's health.
+ * @behavior An actor with health is solid, and one without is not solid and not visible.
  */
 s32 Actionai_UpdateHealthFlag(LevelActor *actor) {
     s32 health;
@@ -305,6 +313,7 @@ s32 Actionai_UpdateHealthFlag(LevelActor *actor) {
 /**
  * Sets the actor's world state bit, dispatches its links, recycles its particles and updates its flags outside play mode.
  * @param actor Breakable actor to change.
+ * @behavior A breakable switches on, tells its links and releases its particles, and outside play it also updates its flags.
  */
 void Action_SetBreakableState(void *actor) {
     BreakableDefinition *breakableDefinition;
@@ -337,6 +346,7 @@ void Action_SetBreakableState(void *actor) {
  * Installs the action draw entry in the state.
  * @param ownerActor Owner actor, unused.
  * @param motionState State that receives the draw handler.
+ * @behavior An action actor gets its draw routine.
  */
 void Actionai_SetDrawHandler(void *ownerActor, void *motionState) {
     Dest *state = motionState;
@@ -346,6 +356,7 @@ void Actionai_SetDrawHandler(void *ownerActor, void *motionState) {
 /**
  * Clears flags 0x2000 and 0x100 when the object's motion threshold exceeds the tunable.
  * @param object Level actor to change.
+ * @behavior An object that moves fast enough stops colliding and is hidden.
  */
 void Actionai_ClearMotionFlags(LevelActor *object) {
     if (object->motionThreshold > k_actionMotionThreshold) {
@@ -360,6 +371,7 @@ void Actionai_ClearMotionFlags(LevelActor *object) {
  * Requests actor state 1.
  * @param actor Actor to change.
  * @param eventSource State controller passed to the state request.
+ * @behavior The actor is asked to switch on.
  */
 void Action_RequestStateOn(void *actor, void *eventSource) {
     Actor_RequestActorState(actor, eventSource, 1); }
@@ -367,6 +379,7 @@ void Action_RequestStateOn(void *actor, void *eventSource) {
 /**
  * Sets the world state bit of the trigger's actor.
  * @param trigger Trigger with the owner and actor.
+ * @behavior The actor the trigger controls is switched on.
  */
 void Actionai_EnableTrigger(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 1);
@@ -376,6 +389,7 @@ void Actionai_EnableTrigger(Trigger *trigger) {
  * Requests actor state 0.
  * @param actor Actor to change.
  * @param eventSource State controller passed to the state request.
+ * @behavior The actor is asked to switch off.
  */
 void Action_RequestStateOff(void *actor, void *eventSource) {
     Actor_RequestActorState(actor, eventSource, 0); }
@@ -383,6 +397,7 @@ void Action_RequestStateOff(void *actor, void *eventSource) {
 /**
  * Clears the world state bit of the trigger's actor.
  * @param trigger Trigger with the owner and actor.
+ * @behavior The actor the trigger controls is switched off.
  */
 void Actionai_DisableTrigger(Trigger *trigger) {
     Scene_SetLevelActorStateBit(&g_world, trigger->owner, trigger->actor, 0);
@@ -393,6 +408,7 @@ void Actionai_DisableTrigger(Trigger *trigger) {
  * @param actor Actor to draw.
  * @param input Fade input with the strength.
  * @param lookup Animation lookup passed to the draw.
+ * @behavior The actor looks more or less see through depending on the strength of its input.
  */
 void Actionai_DrawFadedActor(LevelActor *actor, struct ActionFadeInput *input, Lookup *lookup) {
     f32 remaining = k_actionFadeMaximum - input->strength * k_actionFadeStrengthScale;

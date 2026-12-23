@@ -49,6 +49,7 @@ static inline f32 Camera_SampleShakeAxis(CShakeAxis *wave, f32 *angleScale) {
  * @param shake Shake with the center, radius and axis waves.
  * @param position Position whose distance to the shake is measured.
  * @param out Vector that accumulates the scaled offsets.
+ * @behavior Shakes shake the view less the farther the camera is from them.
  */
 void Camera_AccumulateDistanceScaledShake(CShake *shake, CVector3 position, CVector3 *out) {
     f32 distance;
@@ -71,6 +72,7 @@ void Camera_AccumulateDistanceScaledShake(CShake *shake, CVector3 position, CVec
 /**
  * Advances an overlay's fade through fade in, hold and fade out and advances its timer by the frame time.
  * @param overlay Overlay with the state, timer and fade lengths.
+ * @behavior A screen overlay fades in, holds and fades out over time.
  */
 void Camera_AdvanceOverlayFade(Overlay *overlay) {
     switch (overlay->state) {
@@ -124,6 +126,7 @@ static inline SharedPlayer *Camera_FindPlayerOwningView(View *entity) {
 /**
  * Draws the owner's outline rectangle in the view color when its outline flag is set, updates the view projection and draws the sequence overlay.
  * @param entity View whose viewport and color are used.
+ * @behavior A view shows its colored outline, its projection stays current and its sequence overlays appear on top.
  */
 void Camera_DrawViewportOverlays(View *entity) {
     SharedPlayer *owner;
@@ -194,6 +197,7 @@ const unsigned int k_CameraZeroWords[1] = {
 /**
  * Animates the shared player model light colors and direction from the frame count and sets both tint colors of the view.
  * @param actor View whose color and secondary color are set.
+ * @behavior Player models are lit by a light whose color and direction drift with time, and the view tints follow.
  */
 void Camera_AnimateViewColorsAndLight(View *actor) {
     CVector3 direction;
@@ -253,6 +257,7 @@ void Camera_AnimateViewColorsAndLight(View *actor) {
 /**
  * Blends the view color, fog scalar and previous values toward the environment record of its key, easing by a smoothstep.
  * @param self View whose color, secondary color and blend state are updated.
+ * @behavior View color and fog change smoothly toward the environment of the area the camera is in.
  */
 void Camera_BlendEnvironmentColors(View *self) {
     u8 target[4];
@@ -398,6 +403,7 @@ found:
 /**
  * Builds the view orientation and transform from the camera angles, adding floor surface shake and distance scaled shake effects.
  * @param cameraTransform Gameplay camera whose orientation and view matrices are written.
+ * @behavior The view looks where the camera angles point and jitters with rough floors and nearby shakes.
  */
 void Camera_BuildShakenViewTransform(void *cameraTransform) {
     GameplayCamera *actor=cameraTransform;
@@ -536,6 +542,7 @@ void Camera_BuildShakenViewTransform(void *cameraTransform) {
 /**
  * Rebuilds an active camera's view volume corners, clip planes and bounds from its field of view or orthographic extents.
  * @param camera Gameplay camera whose corners, clip planes and bounds are rebuilt.
+ * @behavior An active camera knows the box of space it can see, from its field of view or its flat extents, so hidden objects can be skipped.
  */
 void Camera_UpdateFrustumBounds(GameplayCamera *camera) {
     CVector3 pts[5];
@@ -634,6 +641,7 @@ typedef struct CameraFloorSurfaceView CameraFloorPolygonView;
 /**
  * Updates the camera's view and projection matrices, applies the mode callback, head bob, zoom and light setup, and updates the frustum and sky effects.
  * @param camera Gameplay camera whose matrices and effects are updated.
+ * @behavior Each frame the camera's view and projection follow its mode, head bob, zoom and lights.
  */
 void Camera_UpdateViewProjectionAndEffects(GameplayCamera *camera) {
     f32 ground_x;
@@ -927,6 +935,7 @@ static inline void Camera_UnpackColor(u32 color, u8 *red, u8 *green, u8 *blue) {
 /**
  * Sets the projection, viewport and look at, then draws the view's clear rectangle and fog.
  * @param view Gameplay camera whose viewport rectangle, projection and fog are used.
+ * @behavior The view gets its screen rectangle, a cleared background and its fog before anything is drawn.
  */
 void Camera_SetupViewportAndFog(GameplayCamera *view) {
     u8 red, green, blue;
@@ -1047,6 +1056,7 @@ void Camera_SetupViewportAndFog(GameplayCamera *view) {
  * Draws one view of the world in order: instances, players, opaque actors, particles, effects and transparent passes, plus an optional depth clear.
  * @param view Gameplay camera view being drawn.
  * @param world World whose instances, actors and particles are drawn.
+ * @behavior One view of the world is drawn back to front, with solid things before particles and transparent things.
  */
 void Camera_DrawWorldViewLayers(char *view, char *world) {
     f32 right;
@@ -1139,6 +1149,7 @@ static inline f32 Camera_ApproachValue(f32 value, f32 target, f32 step) {
  * @param b Target view height.
  * @param c Target view left.
  * @param d Target view top.
+ * @behavior A view's screen rectangle slides toward its target size and position in small steps.
  */
 void Camera_EaseViewportRectangle(GameplayCamera *camera, f32 a, f32 b, f32 c, f32 d) {
     GameplayCamera *record = camera;
@@ -1151,6 +1162,7 @@ void Camera_EaseViewportRectangle(GameplayCamera *camera, f32 a, f32 b, f32 c, f
 /**
  * Updates the split screen rectangles, advances the transient shake effects, updates every view and merges the visible clip and volume bounds.
  * @param state Screen message owner holding the views, effects and primary camera.
+ * @behavior Split screen views take their places on the screen, and every view updates and shares what it can see.
  */
 void Camera_UpdateViewportLayoutAndBounds(ScreenMessageOwner *state) {
     f32 halfWidth;
@@ -1456,6 +1468,7 @@ void Camera_UpdateViewportLayoutAndBounds(ScreenMessageOwner *state) {
  * Per frame draw of all views: runs the framing flash clear, then draws each view with its fog, layers, overlays, messages and border, and the owner's own view.
  * @param race Screen message owner holding the view list and its own view.
  * @param world World address drawn in every view.
+ * @behavior Every frame all active views are drawn in turn, each with its fog, world layers, overlays and messages.
  */
 void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
 {
@@ -1529,6 +1542,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
 /**
  * Draws a two pixel black border around the view's viewport rectangle.
  * @param racer Gameplay camera whose viewport rectangle is outlined.
+ * @behavior A thin black frame separates this view from its neighbors on the screen.
  */
 void Camera_DrawViewportBorder(GameplayCamera *racer) {
     View *entity = (View *)racer;
@@ -1653,6 +1667,7 @@ static inline CCameraText *Camera_PostMessageLines(struct ScreenMessageOwner *ow
  * @param pool Camera whose object list receives the messages.
  * @param text Message text to post.
  * @return The last message node posted, or null when none or no pool.
+ * @behavior New messages appear on screen, and earlier messages of the view are marked so they scroll away.
  */
 CCameraText *Camera_PostScreenMessage(struct ScreenMessageOwner *owner, struct GameplayCamera *pool, u8 *text) {
     CCameraText *pending;
@@ -1679,6 +1694,7 @@ CCameraText *Camera_PostScreenMessage(struct ScreenMessageOwner *owner, struct G
  * Draws the pool's messages in a column and steps their fade state, returning finished ones to the owner.
  * @param owner Screen message owner that takes back finished messages.
  * @param pool Camera whose message objects are drawn and advanced.
+ * @behavior Messages stack in a column and fade out, and finished ones are given back for reuse.
  */
 void Camera_UpdateScreenMessages(struct ScreenMessageOwner *owner, struct GameplayCamera *pool) {
     f32 spacing;
@@ -1754,6 +1770,7 @@ void Camera_UpdateScreenMessages(struct ScreenMessageOwner *owner, struct Gamepl
  * Draws and advances the screen messages of one view with scale by view size, retiring finished ones.
  * @param race Screen message owner that takes back finished messages.
  * @param racer Gameplay camera whose messages and view size are used.
+ * @behavior A view shows its messages sized to the view, and finished messages are retired.
  */
 void Camera_DrawAndAdvanceMessages(ScreenMessageOwner *race, GameplayCamera *racer) {
     f32 scale;
