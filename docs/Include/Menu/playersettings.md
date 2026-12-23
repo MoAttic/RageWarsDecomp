@@ -20,18 +20,6 @@ Behavior:
 
 - Tells the settings screens whether a slot is in use and selected.
 
-### struct StatusView
-
-```c
-struct StatusView
-```
-
-Partial view of a player status whose active flag sits at offset 0x150.
-
-Behavior:
-
-- Tells the menu whether a status entry is active.
-
 ### struct MenuCMenuProfileUpdatePlayerAnimationChoice
 
 ```c
@@ -127,18 +115,6 @@ Partial view of the profile mode menu whose selection player pointer sits at off
 Behavior:
 
 - Gives the profile mode handlers the player whose mode is being chosen.
-
-### struct StatusStep
-
-```c
-struct StatusStep
-```
-
-One 150 byte player slot status record.
-
-Behavior:
-
-- Reserves the space of one slot status so the menu can step through a table of them.
 
 ## Functions
 

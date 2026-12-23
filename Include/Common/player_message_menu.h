@@ -25,18 +25,6 @@ struct Messages {
     char text[1];
 };
 typedef struct Messages Messages;
-struct Messages;
-struct PlayerMessageMenuView;
-/**
- * @behavior Overlays a player record to expose its message block pointer at offset 0x5DC and its menu value.
- */
-struct PlayerMessageMenuView {
-    char pad0[0x5DC];
-    struct Messages *messages;
-    char pad5E0[0xC];
-    s32 menu;
-};
-
 extern s32 g_pakMenuPromptAccepted;
 
 extern s32 g_pakSaveMenuActiveDe;
@@ -46,7 +34,6 @@ extern s32 g_pakRequestLatched;
 
 
 struct PakPromptContext;
-struct PlayerMessageMenuView;
 
 struct PakPromptContext;
 
@@ -74,9 +61,6 @@ struct PakNoteBrowserContext;
 extern int g_pakAlternatePromptEnabled;
 
 
-struct PlayerMessageMenuView;
-typedef struct PlayerMessageMenuView PlayerMessageMenuView;
-
 extern s32 g_pakUsable;
 
 extern s32 g_pakNoteSelectProbesNote;
@@ -88,12 +72,6 @@ extern char g_pakNoteDeleteFailedDialogResource[];
 
 
 extern s32 g_introSelectedItem;
-
-struct PlayerPakTimerView;
-
-
-struct PlayerPakTimerView;
-
 
 extern s32 g_pakNoteTitleSelector;
 

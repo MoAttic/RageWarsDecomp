@@ -99,28 +99,15 @@ struct FrameSequence;
 
 
 struct ResourceSmpFlickerCreateFlickerWidget;
-struct FlickerRestoreView;
-/**
- * @behavior View of a flicker widget used to restore its value. Exposes the target widget, the stored value byte and the pending flag.
- */
-struct FlickerRestoreView {
-    char pad[0x78];
-    struct ResourceSmpFlickerCreateFlickerWidget *target;
-    char pad7C[0x83 - 0x7C];
-    u8 value;
-    s32 pending;
-};
-
 struct Triple;
 
 struct MenuResourceWidget;
 typedef struct MenuResourceWidget MenuResourceWidget;
 extern struct MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32, s32);
 
-struct FlickerRestoreView;
-extern void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source);
-
 struct FlickerUpdateState;
+extern void SmpFlicker_RestoreFlickerValue(struct FlickerUpdateState *source);
+
 typedef struct FlickerUpdateState FlickerUpdateState;
 
 struct FrameSequence;

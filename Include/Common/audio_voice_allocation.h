@@ -38,18 +38,6 @@ struct AudioVoiceAllocationUpdate {
 
 typedef void ( *SharedRecV5)(void *, signed int, void *);
 
-struct SoundPlayerEventStateView;
-/**
- * @behavior View of a sound player for event processing. Exposes the event queue at offset 0x14, the frame sample count and the event time.
- */
-struct SoundPlayerEventStateView {
-    u8 padding000[0x14];
-    ALEventQueue events; /* 0x14 */
-    u8 padding028[0x14];
-    s32 frameSampleCount;
-    s32 eventTime;
-};
-
 
 struct AudioIntegerControlUpdate;
 /**
@@ -82,9 +70,6 @@ struct AudioPitchControlUpdate {
     char pad8[0xC - 0x8 - sizeof(s16)];
     f32 pitch;
 };
-
-struct SoundPlayerEventStateView;
-typedef struct SoundPlayerEventStateView SoundPlayerEventStateView;
 
 /**
  * @behavior View of a virtual voice exposing its limit value at offset 0x16.

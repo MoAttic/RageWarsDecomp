@@ -59,7 +59,7 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
         player->volume = header->volume;
         sequence = SetN64_GetPackSection(player->bank->sequenceIndex, index | 1);
         ((void **)&g_dialogDecodeStreamRecord->head)[-1] = sequence;
-        g_dialogDefaultSample->key = Audio_InitDecodeStream(sequence, 22050, &rate);
+        g_dialogDefaultSample.envelope->decayTime = Audio_InitDecodeStream(sequence, 22050, &rate);
         player->state = 3;
         alSndpSetSound(channel, player->id);
         alSndpSetPitch(channel, rate * 4.5351473e-05f);
@@ -174,7 +174,7 @@ void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource
     record->state = 0;
     record->speed = 0;
     record->volume = 64;
-    record->soundId = alSndpAllocate(Audio_GetSoundPlayer(record->resource), (ALSound *)&g_dialogDefaultSample);
+    record->soundId = alSndpAllocate(Audio_GetSoundPlayer(record->resource), &g_dialogDefaultSample);
 }
 
 /**

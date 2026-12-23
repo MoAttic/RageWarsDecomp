@@ -29,15 +29,12 @@
     - [nav_behavior_callback_rows](Include/Ai/nav_behavior_callback_rows.md)
     - [player_layouts](Include/Ai/player_layouts.md)
     - [player_updatefragtagselection](Include/Ai/player_updatefragtagselection.md)
-    - [player_updateplayercamera_layouts](Include/Ai/player_updateplayercamera_layouts.md)
     - [playerai_updatedelayeddamage__player](Include/Ai/playerai_updatedelayeddamage__player.md)
     - [shared_pickupgoalnode](Include/Ai/shared_pickupgoalnode.md)
     - [weapon_fire_state_table_row](Include/Ai/weapon_fire_state_table_row.md)
     - Devices
       - [actionai_layouts](Include/Ai/Devices/actionai_layouts.md)
       - [movingai_layouts](Include/Ai/Devices/movingai_layouts.md)
-      - Actionhit
-        - [actionhit](Include/Ai/Devices/Actionhit/actionhit.md)
       - Movingai
         - [movingai](Include/Ai/Devices/Movingai/movingai.md)
     - Enemies
@@ -57,7 +54,6 @@
   - Audio
     - [externs](Include/Audio/externs.md)
     - [list_and_channel_views](Include/Audio/list_and_channel_views.md)
-    - [sequence_timing_records](Include/Audio/sequence_timing_records.md)
     - [song_player_views](Include/Audio/song_player_views.md)
     - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md)
     - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md)
@@ -104,7 +100,6 @@
     - [colorentry](Include/Common/colorentry.md)
     - [compressed_sequence_and_event_views](Include/Common/compressed_sequence_and_event_views.md)
     - [contreadformat](Include/Common/contreadformat.md)
-    - [controller_motor_state](Include/Common/controller_motor_state.md)
     - [ctx](Include/Common/ctx.md)
     - [display](Include/Common/display.md)
     - [effect_slot_pool](Include/Common/effect_slot_pool.md)
@@ -188,7 +183,6 @@
     - [player_join_requests](Include/Common/player_join_requests.md)
     - [player_message_menu](Include/Common/player_message_menu.md)
     - [player_pool_and_inode_cache_views](Include/Common/player_pool_and_inode_cache_views.md)
-    - [player_record_and_fragtag_views](Include/Common/player_record_and_fragtag_views.md)
     - [player_score_table](Include/Common/player_score_table.md)
     - [probe](Include/Common/probe.md)
     - [propgeometry](Include/Common/propgeometry.md)
@@ -378,7 +372,6 @@
     - [player_slots](Include/Multi/player_slots.md)
     - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md)
   - Ovlgame
-    - [confirming_controller](Include/Ovlgame/confirming_controller.md)
     - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md)
     - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md)
     - [ovlgame_initializeplayerpool](Include/Ovlgame/ovlgame_initializeplayerpool.md)
@@ -396,7 +389,6 @@
   - Render
     - [animation_frame_and_ribbon_views](Include/Render/animation_frame_and_ribbon_views.md)
     - [material_color_and_fog_views](Include/Render/material_color_and_fog_views.md)
-    - [material_records](Include/Render/material_records.md)
     - [movingai](Include/Render/movingai.md)
     - [particle_spawninterpolatedtrail](Include/Render/particle_spawninterpolatedtrail.md)
     - [player_controller_reset_views](Include/Render/player_controller_reset_views.md)

@@ -36,7 +36,7 @@ s32 Ppdecom_UnpackResource(void **handle, s32 retainUncompressed) {
     u8 compressionMethod;
     void **block;
     ResourcePayloadSize *sourceBlock;
-    RncCompressedResourceHeaderView *packedHeader;
+    RncHeader *packedHeader;
     ResourcePayloadSize *copySourceBlock;
     sourceBlock = *handle;
     packedHeader = sourceBlock->payload;

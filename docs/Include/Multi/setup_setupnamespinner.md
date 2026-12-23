@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_slots.md) | [Up](../../Home.md) | [Next](../Ovlgame/confirming_controller.md)
+[Prev](player_slots.md) | [Up](../../Home.md) | [Next](../Ovlgame/menu_handlesessionoptionpage.md)
 
 # setup_setupnamespinner
 

@@ -179,7 +179,16 @@ No docblock yet.
 static __inline__ void pakSetChecksum_snapshotCheckeuropeansaveavailability(s32 offset, s32 value);
 ```
 
-No docblock yet.
+Stores the snapshot checksum after the note bytes of the saved snapshot.
+
+Behavior:
+
+- The checksum word follows the g_worldSnapshotNoteBytes bytes of note data, as Timer_SetSaveTrailerValue does.
+
+Parameters:
+
+- `offset`: Address of the snapshot.
+- `value`: Checksum to store.
 
 ### Snapshot_BeginSnapshotSave
 

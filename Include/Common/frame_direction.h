@@ -6,15 +6,11 @@
 
 
 struct Frame;
-struct RecordOutputFieldsView;
-typedef struct RecordOutputFieldsView RecordOutputFieldsView;
 
 
 
 extern void SetN64_SetFrameDirection(struct Frame *frame, CVector3 *directionStorage);
 
-
-struct RecordOutputFieldsView;
 
 extern void SetN64_OnFrameComplete(void *schedule);
 

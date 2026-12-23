@@ -117,7 +117,6 @@ struct CMatrix4;
 struct CMemEntry;
 struct CacheEntry;
 struct Clip;
-struct CompactOptionsPageView;
 struct EffectSlot;
 struct Label;
 struct ListScreenItem;
@@ -3647,7 +3646,6 @@ struct PickupGoalAvailabilityNode {
     u8 kind;
 };
 
-struct CompactOptionsPageView;
 struct ObjectItemsDrawActorWithRedMenuEffect;
 struct OptionsOpenItem;
 /**
@@ -3749,7 +3747,7 @@ struct Plan {
     s32 p0;
     s32 aimTargetFlag;
     char p8[40];
-    struct CompactOptionsPageView *probeParams;
+    s32 *probeParams;
     char p34[52];
     struct LevelActor *currentTarget;
     char p6C[20];

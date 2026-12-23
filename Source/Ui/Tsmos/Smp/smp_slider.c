@@ -1,4 +1,3 @@
-#include "Audio/sequence_timing_records.h"
 #include "Math/smsmngr_initializescreenmanager.h"
 #include "Menu/smp_slider.h"
 #include "Ui/Quag/N64_Eng.h"
@@ -42,8 +41,8 @@ extern char addrLow_SmpSlider_HighlightSliderItems[];
  * @param mode transition mode.
  * @behavior Selects how a widget transitions in or out, and plays the matching sound for the two audible modes.
  */
-void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode) {
-    object->modeState = mode;
+void SmpSlider_SetTransitionMode(struct MenuFadeWidget *object, s32 mode) {
+    object->phase = mode;
     switch (mode) {
     case 1:
         SoundElement_PlayFlatSound(3703);
@@ -61,7 +60,7 @@ void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode) 
  * @behavior Reports the transition mode a widget is using.
  */
 s32 SmpSlider_GetTransitionMode(s32 *record) {
-    return ((SliderTransitionView *)record)->modeState;
+    return ((struct MenuFadeWidget *)record)->phase;
 }
 
 /* Sets the transition flag that SmpSlider_DisableTransition clears. */
@@ -201,7 +200,7 @@ s32 SmpSlider_GetSliderItem(s32 *record) {
  */
 void SmpSlider_SetSliderItem(struct Scroll *scroll, s32 item) {
     scroll->item = item;
-    scroll->bar->ticksPerQuarter = (f32) item / (f32) scroll->count * (f32) scroll->length;
+    scroll->bar->itemExtent =(f32) item / (f32) scroll->count * (f32) scroll->length;
 }
 
 /**

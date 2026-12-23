@@ -28,6 +28,13 @@ typedef struct SaveSnapshot {
     Copy584 world;
     u8 name[4];
 } SaveSnapshot;
-/* The snapshot being saved; Snapshot_SaveSnapshotAndClose and the pak menu exits clear it. */
+/**
+ * The checksum word that follows a snapshot and its note data.
+ * @behavior Holds the checksum the pak menus store after the note bytes of a saved snapshot.
+ */
+typedef struct SaveSnapshotTrailer {
+    s32 checksum;
+} SaveSnapshotTrailer;
+/* The snapshot being saved;Snapshot_SaveSnapshotAndClose and the pak menu exits clear it. */
 extern struct SaveSnapshot *g_pakSaveSnapshot;
 #endif

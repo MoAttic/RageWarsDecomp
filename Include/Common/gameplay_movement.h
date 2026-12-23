@@ -44,8 +44,13 @@ struct Shared_Surface {
     char pad48[0x4];
     u16 item; /* +0x4C: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
     u16 pad4E; /* +0x4E: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 sound; /* +0x50: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
-    u16 flags52; /* 0x52 */
+    union {
+        struct {
+            u16 sound; /* +0x50: src/Player_UpdateBodyMovementAndActions_GameplayMovement.c */
+            u16 flags52; /* 0x52 */
+        };
+        u32 surfaceWord; /* 0x50: the whole word the player camera tests for ground that stops the view turning */
+    };
 };
 
 

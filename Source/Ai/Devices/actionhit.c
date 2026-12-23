@@ -13,6 +13,7 @@ typedef struct BreakableContactRule {
     u32 flags;
     f32 limit;
     s8 damageFactor;
+    s8 damageScale;
 } BreakableContactRule;
 
 /**
@@ -87,7 +88,7 @@ void Action_ResolveBreakableHit(void *breakableHitContext, ActorMotionState *hit
     s32 destroy;
     s8 team;
 
-    factor = ((struct BreakableDamageScaleView *) ((BreakableHitContext *) breakableHitContext)->descriptor)->damageScale;
+    factor = ((BreakableContactRule *)(&((ActorDefinitionHeader *)((BreakableHitContext *) breakableHitContext)->descriptor)->flags))->damageScale;
     if (factor == -1) {
         return;
     }

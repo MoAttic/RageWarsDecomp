@@ -8,18 +8,6 @@ Source: `Include/Menu/image_and_display_command_views.h`
 
 ## Data
 
-### struct SwizzledImageView
-
-```c
-struct SwizzledImageView
-```
-
-Partial view of a swizzled image with its width and height and its pixel pointer at offset 0x18.
-
-Behavior:
-
-- Lets menu code read the size and pixels of an image that was swizzled for the display.
-
 ### struct Command
 
 ```c

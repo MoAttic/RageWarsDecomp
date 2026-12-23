@@ -20,18 +20,6 @@ Behavior:
 
 - Queued update used during voice allocation. Holds the next link, delta time, update type and two data unions of float or int.
 
-### struct SoundPlayerEventStateView
-
-```c
-struct SoundPlayerEventStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a sound player for event processing. Exposes the event queue at offset 0x14, the frame sample count and the event time.
-
 ### struct AudioIntegerControlUpdate
 
 ```c

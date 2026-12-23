@@ -210,7 +210,7 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
         approach(actor, candidate, tracker->approachTarget, &pos, &room);
         break;
     case 1:
-        resolvedRoom = CCollision_CopyPositionAndGetModelFlags(actor, tracker->collisionMask, candidate->position0, candidate->model, tracker->probeParams->flagWord, &pos);
+        resolvedRoom = CCollision_CopyPositionAndGetModelFlags(actor, tracker->collisionMask, candidate->position0, candidate->model, tracker->probeParams[3], &pos);
         room = resolvedRoom;
         if (resolvedRoom == 0) {
         default:
@@ -219,7 +219,7 @@ s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candi
         }
         break;
     }
-    if (CCollision_CopyProbePosition(actor, pos, room, tracker->probeParams->flagWord, &hit) != 0) {
+    if (CCollision_CopyProbePosition(actor, pos, room, tracker->probeParams[3], &hit) != 0) {
         if (Region_IsPointInTriangleXZ(actor->model, hit.x, hit.z) != 0) {
             tracker->aimHeight = hit.y;
         } else {
@@ -1013,7 +1013,7 @@ void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 rad
  * @behavior An actor's controller counts down its timer each frame and runs its handler, and a flagged state cuts the looping sound.
  */
 void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBarrelUpdateActorController *dst) {
-    if ((dst->aux != 0) && (dst->aux->flagWord == -1)) {
+    if ((dst->aux != 0) && (dst->aux[3] == -1)) {
         Barrel_StopActorLoopingSound(src, dst);
     }
     if (dst->timer != 0) {

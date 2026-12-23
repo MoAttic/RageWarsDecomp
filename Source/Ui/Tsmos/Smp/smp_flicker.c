@@ -270,11 +270,11 @@ void SmpFlicker_EnableFlicker(struct StateBlock *object) {
  * @param source flicker state.
  * @behavior Returns the widget to the value it had before flickering began.
  */
-void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source) {
+void SmpFlicker_RestoreFlickerValue(struct FlickerUpdateState *source) {
     struct ResourceSmpFlickerCreateFlickerWidget *target = source->target;
-    u8 value = source->value;
+    u8 value = (u8)source->restoreValue;
 
-    source->pending = 0;
+    source->armed = 0;
     target->value = value;
 }
 

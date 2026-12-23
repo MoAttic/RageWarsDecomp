@@ -5,15 +5,7 @@
 #include "Common/resident_event_handler.h"
 struct Texture;
 
-struct SwizzledImageView;
-typedef struct SwizzledImageView SwizzledImageView;
-
-
-
-
 extern void XMath_ShutdownMath(void);
-
-struct SwizzledImageView;
 
 struct Command;
 

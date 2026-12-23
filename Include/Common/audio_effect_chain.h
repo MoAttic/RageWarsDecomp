@@ -51,7 +51,10 @@ struct ALResampler_s;
 struct ALResampler_s {
     ALFilter_s14_2 filter;
     void *state;
-    f32 ratio;
+    union {
+        f32 ratio;
+        s32 ratioBits; /* the resampler message hands the ratio over as raw float bits */
+    };
     s32 upitch;
     f32 delta;
     s32 first;
@@ -87,9 +90,6 @@ struct ALDelay28 {
 struct ALResampler_s;
 typedef struct ALResampler_s ALResampler_s;
 
-struct AudioReverbParameterStateView;
-typedef struct AudioReverbParameterStateView AudioReverbParameterStateView;
-
 struct ALFx;
 typedef struct ALFx ALFx;
 
@@ -105,9 +105,6 @@ extern float g_matrixIdentityUnitValue;
 extern float g_matrixFloatIdentityUnitValue;
 
 extern float g_matrixFloatToFixedScale;
-
-struct AudioReverbParameterStateView;
-
 
 struct CallbackStateC;
 typedef struct CallbackStateC CallbackStateC;

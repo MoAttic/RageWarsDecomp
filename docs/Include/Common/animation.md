@@ -44,18 +44,6 @@ Behavior:
 
 - Menu animation record. Holds kinds, flags, the widget, the frame array pointer and the frame count.
 
-### struct FlickerRestoreView
-
-```c
-struct FlickerRestoreView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a flicker widget used to restore its value. Exposes the target widget, the stored value byte and the pending flag.
-
 ### struct MenuResourceWidget
 
 ```c

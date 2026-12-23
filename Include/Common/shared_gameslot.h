@@ -77,7 +77,8 @@ struct Shared_Game {
             s32 state;
             u8 reserved5B8[0x14];
             s32 simpleObjectsPaused; /* +0x5CC: g_simpleObjectPauseState */
-            u8 reserved5D0[8];
+            s32 playerSpawnSelector; /* +0x5D0: g_playerSpawnSelector */
+            s32 unusedSpawnWord; /* +0x5D4: no function reads it */
             CGameStatus counters; /* +0x5D8 */
         };
     };

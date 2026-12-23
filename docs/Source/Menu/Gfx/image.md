@@ -33,7 +33,7 @@ Note: The block holds sixteen 16.16 fixed point values with the 16 integer halve
 ### Image_SwizzleImage
 
 ```c
-void Image_SwizzleImage(SwizzledImageView *image);
+void Image_SwizzleImage(Config *image);
 ```
 
 Rewrites the pixel rows of an image in place so a G_LOADBLOCK upload fills texture memory in the order the texture unit samples it. It does nothing while g_imageSwizzleEnabled is zero or when the image has no width or height.

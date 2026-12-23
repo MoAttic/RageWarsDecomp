@@ -12,16 +12,6 @@ struct MenuFrontendUpdatePlayModeMenu {
 };
 
 /**
- * Partial view of a controller record whose port number sits at offset 4.
- * @behavior Lets the player menus read which controller port a record belongs to.
- */
-struct ControllerPortView {
-    u8 pad0[4];
-    s8 controllerPort;
-};
-typedef struct ControllerPortView ControllerPortView;
-
-/**
  * Four bytes of controller initialization status holding an id, a team and a slot.
  * @behavior Reports which id, team and slot a controller took when the player menus initialized it.
  */

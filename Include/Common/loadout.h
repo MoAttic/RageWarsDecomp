@@ -6,7 +6,6 @@
 #include "Common/runtime_declarations.h"
 struct Player;
 struct Shared_Effect;
-struct TrackedRecordValueView;
 struct Loadout;
 /**
  * @behavior Describes a weapon loadout and exposes the per-weapon ammo capacity table at offset 0x108.
@@ -138,9 +137,6 @@ extern void Playerai_UpdateHeldWeaponPose(void *player);
 
 
 
-struct TrackedRecordValueView;
-typedef struct TrackedRecordValueView TrackedRecordValueView;
-
 extern float g_playerNearestLiveDistanceLimit;
 
 
@@ -151,7 +147,8 @@ extern void Playerai_StopActiveEffect(struct Shared_Effect *effect);
 
 extern void Playerai_SetAllPlayerTimeScales(char *object, f32 timeScale);
 
-extern void Playerai_SetTrackedRecordValue(struct TrackedRecordValueView *record, int newValue);
+struct PlayerHudEffect;
+extern void Playerai_SetTrackedRecordValue(struct PlayerHudEffect *record, int newValue);
 
 
 
@@ -172,17 +169,6 @@ typedef struct GlobalState GlobalState;
 struct PlayerPositionListNode;
 typedef struct PlayerPositionListNode PlayerPositionListNode;
 
-
-struct TrackedRecordValueView;
-/**
- * @behavior Record view exposing a tracked integer value at offset 0x4 and its repeated copy at offset 0xB4.
- */
-struct TrackedRecordValueView {
-    char pad0[0x4];
-    int value;
-    char pad4[0xB4 - 0x4 - sizeof(int)];
-    int repeatedValue;
-};
 
 
 

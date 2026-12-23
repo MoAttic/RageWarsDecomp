@@ -36,7 +36,7 @@ void Image_EmitMatrix(void *source) {
  * unchanged. A width that is not a multiple of the group size loses the remainder to the integer division.
  * @behavior Reorders the pixel rows of the image so a texture block load fills texture memory correctly. The image data changes in place.
  */
-void Image_SwizzleImage(SwizzledImageView *image) {
+void Image_SwizzleImage(Config *image) {
     s32 *src;
     s32 *dst;
     s32 groups;
@@ -45,26 +45,26 @@ void Image_SwizzleImage(SwizzledImageView *image) {
     s32 first;
     s32 second;
 
-    if (g_imageSwizzleEnabled == 0 || image->width == 0 || image->height == 0) {
+    if (g_imageSwizzleEnabled == 0 || image->a == 0 || image->b == 0) {
         return;
     }
     switch (Frontend_GetImagePixelType(image)) {
         case 4:
-            groups = image->width / 16;
+            groups = image->a / 16;
             break;
         case 8:
-            groups = image->width / 8;
+            groups = image->a / 8;
             break;
         case 16:
-            groups = image->width / 4;
+            groups = image->a / 4;
             break;
         default:
             groups = 0;
             break;
     }
-    src = image->pixels;
+    src = (s32 *)image->g;
     dst = src;
-    for (row = 0; row < image->height; row++) {
+    for (row = 0; row < image->b; row++) {
         if (row & 1) {
             for (i = 0; i < groups; i++) {
                 first = *src++;

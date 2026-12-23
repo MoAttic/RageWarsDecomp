@@ -4,6 +4,7 @@
 #include "Menu/player_settings_text.h"
 #include "Control/control.h"
 #include "Menu/built_menu.h"
+#include "Common/shared_gameslot.h"
 
 #if defined(VERSION_EU)
 unsigned int g_confirmationDialogCallbackAddressWordsEu[1] = {
@@ -99,15 +100,15 @@ unsigned int Control_IsAButtonPressed(struct ControllerProfile *profile);
  */
 void Confirming_SelectConfirmingController(struct MenuBuildEntry *menuOwner) {
     Shared_PlayerSettingsRecord *settings;
-    s8 *status;
+    Shared_PlayerSettingsRecord *step;
     struct ControllerProfile *profile;
     s32 i;
 
     i = 7;
-    status = (s8 *)&g_gameSettingsRecordActiveFlagBase[0];
+    step = (Shared_PlayerSettingsRecord *)&g_gameSettings + 7;
     for (; i >= 0; i--) {
-        ((ConfirmingControllerStatusView *)status)->confirmed = 0;
-        status -= sizeof(Shared_PlayerSettingsRecord);
+        ((Shared_Game *)step)->playerSettings[0].enabled = 0;
+        step--;
     }
     i = 0;
     settings = (Shared_PlayerSettingsRecord *)&g_playerPartnerNameFallback;

@@ -5,7 +5,7 @@
 
 struct Arg1Struct;
 struct ControllerPakDialogContext;
-struct ControllerPortView;
+struct PakMenuSlot;
 /**
  * Holder of the player item availability.
  * @behavior The item availability code reads the player, fade and alpha through this layout.
@@ -33,7 +33,7 @@ struct MultiplayerAvailabilityItem {
 struct ControllerPakDialogContext {
     u8 pad0[0x1C];
     s32 player;
-    struct ControllerPortView *controller;
+    struct PakMenuSlot *controller;
 };
 extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct MenuBuildState *dialog);
 extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);

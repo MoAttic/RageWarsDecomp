@@ -23,10 +23,10 @@ s32 Libultra_SendDebugLinkString(u8 *text) {
     return result;
 }
 
-u8 Libultra_ReadPortStatusByte(void *statusPort) {
+u8 Libultra_ReadPortStatusByte(u8 *statusPort) {
     do {
     } while (osPiGetStatus() & 3);
-    return (((struct PeripheralPortStatusByteView *) ((s8 *) statusPort))->statusByte);
+    return statusPort[1];
 }
 
 void Libultra_WritePortByteValue(s16 *port, s32 value) {

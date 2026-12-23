@@ -2,19 +2,6 @@
 #define ACTORS_VERTEX_LIGHT_AND_ACTOR_VIEWS_H
 #include "types.h"
 /**
- * Captured target position and heading of a trigger.
- * @behavior A trigger stores the target's captured position and yaw through this layout.
- */
-struct TriggerTargetTransformView {
-    unsigned char padding_0[72];
-    f32 capturedPositionX;
-    f32 capturedPositionY;
-    f32 capturedPositionZ;
-    unsigned char padding_54[12];
-    f32 capturedYaw;
-};
-typedef struct TriggerTargetTransformView TriggerTargetTransformView;
-/**
  * One vertex of a 38 byte vertex table.
  * @behavior Level geometry reads each vertex's position, flags, texture coordinates, normal and alpha from this record.
  */

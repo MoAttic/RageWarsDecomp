@@ -8,17 +8,17 @@ Source: `Include/Engine/link.h`, `Source/Engine/link.c`
 
 ## Data
 
-### struct VertexColorMeshView
+### struct LitModelObject
 
 ```c
-struct VertexColorMeshView
+struct LitModelObject
 ```
 
-View of a mesh with vertex colors.
+The model object of a lit model resource, a vertex count and the vertices that follow it.
 
 Behavior:
 
-- Exposes the record count at offset 4 and the records after it.
+- Holds the vertices whose colors the light animation pulses and whose base colors are saved for it.
 
 ### struct LinkTriggerRecord
 
@@ -55,7 +55,7 @@ Returns: Offset from the light animation table.
 ### Link_AnimateVertexColors
 
 ```c
-void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors);
+void Link_AnimateVertexColors(LitModelObject *object, u8 *colors);
 ```
 
 Pulses the vertex colors of a mesh around their saved base colors.
@@ -72,7 +72,7 @@ Parameters:
 ### Link_CaptureVertexColors
 
 ```c
-void Link_CaptureVertexColors(VertexColorMeshView *object, u8 *colors);
+void Link_CaptureVertexColors(LitModelObject *object, u8 *colors);
 ```
 
 Saves the base color of each vertex for the color pulse.

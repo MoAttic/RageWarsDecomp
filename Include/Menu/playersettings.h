@@ -17,16 +17,6 @@ struct PlayerSettings {
     char pad80[150 - 0x80];
 };
 
-struct StatusView;
-/**
- * Partial view of a player status whose active flag sits at offset 0x150.
- * @behavior Tells the menu whether a status entry is active.
- */
-struct StatusView {
-    char pad[336];
-    s8 active;
-};
-
 struct Body;
 struct Character;
 struct Controller;
@@ -133,9 +123,6 @@ struct Shared_PakMenu;
 struct PlayerSettings;
 typedef struct PlayerSettings PlayerSettings;
 
-struct StatusView;
-typedef struct StatusView StatusView;
-
 
 struct ProfileOptions;
 /**
@@ -167,18 +154,6 @@ struct ProfileModeMenuContext;
 struct ProfileModeMenuContext {
     u8 pad0[0x1C];
     struct ProfileModeSelectionPlayer *selectionPlayer;
-};
-
-struct StatusStep;
-typedef struct StatusStep StatusStep;
-
-struct StatusStep;
-/**
- * One 150 byte player slot status record.
- * @behavior Reserves the space of one slot status so the menu can step through a table of them.
- */
-struct StatusStep {
-    char pad[150];
 };
 
 struct Obj1C;

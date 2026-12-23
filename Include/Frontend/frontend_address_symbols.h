@@ -145,7 +145,7 @@ extern struct ArchiveTextureEntry *g_frontendResourceTextures;
 extern struct FrontendTextureTimerEntry *g_frontendResourceTextureTimers;
 extern char s_frontendResourceOpenMode;
 extern void Frontend_ConfigureOwnedImage(struct Config *out, int type, short x, short y, int a, int b, int enable1, int d, int e, int enable2, int f, int g, int last);
-extern struct ArchiveChunkImageListsView *g_frontendResourceFonts;
+extern void *g_frontendResourceFonts;
 extern s32 g_pakUseScannedChannel;
 extern s32 g_pakPlayerMessagePending;
 extern struct LinkedProfileOwnerRecord g_profileSlotResetWord[];

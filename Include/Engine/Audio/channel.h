@@ -62,18 +62,6 @@ struct Channel {
 };
 
 struct Channel;
-struct CameraShakeRecordView;
-/**
- * View of a camera shake record.
- *
- * @behavior Holds a triple and a value after an eight byte header, followed by three shake channels.
- */
-struct CameraShakeRecordView {
-    char pad[8];
-    Triple triple;
-    f32 value;
-    struct Channel channels[3];
-};
 
 
 extern void Gsky_InitializeShakeRecord(void *channelRecord);
@@ -145,8 +133,7 @@ extern void Gsky_AllocateMessageBuffer(void *messageBuffer, s32 count);
 
 
 
-struct CameraShakeRecordView;
-extern void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 second, f32 third, f32 value, s32 mode, Triple triple);
+extern void Gsky_SetShakeRecord(CShake *record, f32 first, f32 second, f32 third, f32 value, s32 mode, CVector3 triple);
 
 
 extern void Gsky_AllocateScreenMessageStorage(void *screenMessageOwner, int count);

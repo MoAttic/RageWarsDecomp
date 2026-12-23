@@ -67,27 +67,6 @@ extern void Playerai_InitializeLivesAndRespawn(struct Player *player);
 
 extern void Player_InitRecordDefaults(void * record);
 
-/**
- * @behavior Lays out the fields that Player_InitRecordDefaults resets on a player record, including keys, initial vector, scalar value and default floats.
- */
-typedef struct PlayerRecordDefaultsView {
-    int firstKey;
-    int secondKey;
-    int resetState;
-    char padC[0x90 - 0xC];
-    float initialVectorX;
-    float initialVectorY;
-    float initialVectorZ;
-    int vectorState;
-    float scalarValue;
-    int scalarState;
-    int reservedState;
-    float defaultFirstFloat;
-    float defaultSecondFloat;
-    int reservedStateOne;
-    int reservedStateTwo;
-} PlayerRecordDefaultsView;
-
 extern void Playerai_ApplyDamageOverTime(struct Player *player, void *source);
 
 

@@ -1115,7 +1115,7 @@ Returns: The number of players counted.
 ### Playerai_SetTrackedRecordValue
 
 ```c
-void Playerai_SetTrackedRecordValue(TrackedRecordValueView *record, int newValue);
+void Playerai_SetTrackedRecordValue(PlayerHudEffect *record, int newValue);
 ```
 
 Stores a new value in a record and marks it as repeated when it equals the old value.

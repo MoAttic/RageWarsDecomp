@@ -15,7 +15,7 @@ None.
 ### SmpSlider_SetTransitionMode
 
 ```c
-void SmpSlider_SetTransitionMode(struct SliderTransitionView *object, s32 mode);
+void SmpSlider_SetTransitionMode(struct MenuFadeWidget *object, s32 mode);
 ```
 
 Sets the transition mode of a widget and plays the sound for mode 1 or 2.
@@ -314,6 +314,6 @@ Returns: always zero.
 
 ## Related
 
-- Uses: [sequence_timing_records](../../../../Include/Audio/sequence_timing_records.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
+- Uses: [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [N64_Eng](../../Quag/N64_Eng.md)
 - Used By: none
 - Related Blobs: none

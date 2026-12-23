@@ -32,7 +32,7 @@ struct MenuListWidget {
 
 extern s32 SmpButton_DispatchListEvent(void *actor, s32 event, s32 itemId, s32 value, s32 context);
 
-struct SequenceTicksPerQuarterView;
+struct MenuSliderWidget;
 struct Scroll;
 /**
  * A scroll record with its bar pointer at offset 0x44, its length, count and current item.
@@ -40,7 +40,7 @@ struct Scroll;
  */
 struct Scroll {
     char pad[0x44];
-    struct SequenceTicksPerQuarterView *bar;
+    struct MenuSliderWidget *bar;
     s32 length;
     s32 count;
     s32 item;

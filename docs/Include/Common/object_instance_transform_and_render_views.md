@@ -80,18 +80,6 @@ Behavior:
 
 - Holds the draw model and draw shadow switches of an actor lookup entry together with its resource pointer.
 
-### struct BlendPartBlockView
-
-```c
-struct BlendPartBlockView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds one blend part block as six raw words.
-
 ### struct TypeEntry
 
 ```c
@@ -148,6 +136,6 @@ None.
 
 ## Related
 
-- Uses: [level_input](level_input.md), [localdecoderange](localdecoderange.md), [material_tree](material_tree.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [vector4f](vector4f.md), [material_records](../Render/material_records.md), [types](../types.md)
+- Uses: [level_input](level_input.md), [localdecoderange](localdecoderange.md), [material_tree](material_tree.md), [particle_lighting](particle_lighting.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [vector4f](vector4f.md), [types](../types.md)
 - Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

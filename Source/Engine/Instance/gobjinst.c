@@ -678,7 +678,7 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
     void *rotationDestination;
     actorFlags = actor->flags;
     flags = actorFlags & 0x300000;
-    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->modelHeader != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->modelHeader->spreadHighWord & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
+    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->modelHeader != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->modelHeader[1] & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
         if (resetRotationFlag != 0) {
             vec.x = vec.y = vec.z = 0.0f;
             vec.w = g_actorGroundRotationUnitW;
@@ -3427,7 +3427,7 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
  * @param owner Owner reference.
  * @param kind Impulse kind.
  */
-void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *source, BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind) {
+void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind) {
     CVector3 velocity;
     CVector3 position;
     f32 impulse[16];
@@ -3442,8 +3442,8 @@ void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *s
     velocity.x = body->velocity.x;
     velocity.y = body->velocity.y;
     velocity.z = body->velocity.z;
-    position = source->position;
-    strength = g_boneTwistImpulseCurve[25 - source->charges] * 0.5f;
+    position = source->twistAxis;
+    strength = g_boneTwistImpulseCurve[25 - source->twistStep] * 0.5f;
     strength *= 0.3f;
     if (kind == 5) {
         strength *= -2.0f;
@@ -3458,8 +3458,8 @@ void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *s
     Graphu64_MultiplyAffineMatrices(body, transform, impulse);
     Graphu64_ScaleVector(&velocity, &velocity, reverse);
     TranslateMatrix(body, velocity.x, velocity.y, velocity.z);
-    if (source->owner == owner) {
-        source->charges--;
+    if (source->twistJoints[0] == owner) {
+        source->twistStep--;
     }
 }
 

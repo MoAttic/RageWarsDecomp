@@ -993,7 +993,7 @@ Parameters:
 ### Playerai_ApplyRangedPitchToMatrix
 
 ```c
-void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent);
+void Playerai_ApplyRangedPitchToMatrix(void *matrix, Shared_PoseContext *poseEvent);
 ```
 
 Pitches a pose matrix by the player's ranged aim for the events in a limit range.

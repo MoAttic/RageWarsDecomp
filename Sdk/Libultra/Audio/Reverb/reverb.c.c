@@ -108,7 +108,7 @@ Acmd *alResamplePull(ALResampler_s *filter, s16 *outp, s32 outCnt, s32 sampleOff
 
 /** Apply a control message to this node and forward handled messages. */
 s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
-    void *node = resampler;
+    ALResampler_s *node = resampler;
     void *target;
     void (*callback)(void *, s32, s32);
 
@@ -135,10 +135,10 @@ s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
         *(s32 *)resampler = parameterValue;
         break;
     sw_message_4:
-        ((AudioReverbParameterStateView *)(node))->delta = 0;
-        ((AudioReverbParameterStateView *)(node))->first = 1;
-        ((AudioReverbParameterStateView *)(node))->motion = 0;
-        ((AudioReverbParameterStateView *)(node))->upitch = 0;
+        node->delta = 0;
+        node->first = 1;
+        node->motion = 0;
+        node->upitch = 0;
         target = *(void **)resampler;
         if (target != 0) {
             callback = ((struct CallbackStateC *) ((char *) target))->callback;
@@ -146,7 +146,7 @@ s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
         }
         break;
     sw_message_9:
-        ((AudioReverbParameterStateView *)(node))->motion = 1;
+        node->motion = 1;
         target = *(void **)resampler;
         if (target != 0) {
             callback = ((struct CallbackStateC *) ((char *) target))->callback;
@@ -154,10 +154,10 @@ s32 alResampleParam(void *resampler, s32 parameterId, s32 parameterValue) {
         }
         break;
     sw_message_7:
-        ((AudioReverbParameterStateView *)(node))->ratio = parameterValue;
+        node->ratioBits = parameterValue;
         break;
     sw_message_8:
-        ((AudioReverbParameterStateView *)(node))->upitch = 1;
+        node->upitch = 1;
         break;
     sw_message_default:
         target = *(void **)resampler;

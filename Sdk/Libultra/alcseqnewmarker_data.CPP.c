@@ -1,5 +1,4 @@
 #include "Common/compressed_sequence_and_event_views.h"
-#include "../Include/COMPRESSED_SEQUENCE_CURSOR.H"
 #include "../Include/Libultra/Audio/cseq.h"
 
 /* alcseqnewmarker_data.CPP */
@@ -39,8 +38,8 @@ s32 __alCSeqGetTrackEvent(ALCSeq *state, u32 index, DecodeResult *result) {
             state->lastStatus[index] = 0;
             result->type = 0x13;
         } else if (command_value == 0x2D) {
-            void *base;
-            void *p;
+            ALCSeq *base;
+            u8 *p;
             u8 lead;
             u8 count_byte;
             u32 count;
@@ -48,34 +47,34 @@ s32 __alCSeqGetTrackEvent(ALCSeq *state, u32 index, DecodeResult *result) {
             u32 byte1;
             u32 byte2;
             u32 byte3;
-            void *next;
+            u8 *next;
 
-            base = (u8 *)state + (index * 4);
-            p = ((struct CompressedSequenceCursorView *)(base))->value;
-            lead = ((struct CompressedSequenceByteView *)(p))->value;
-            p = (u8 *)p + 1;
-            count_byte = ((struct CompressedSequenceByteView *)(p))->value;
+            base = (ALCSeq *)((u32 *)state + index);
+            p = base->curLoc[0];
+            lead = *p;
+            p = p + 1;
+            count_byte = *p;
             count = count_byte & 0xFF;
             if (count == 0) {
-                next = (u8 *)p + 5;
-                ((struct CompressedSequenceByteView *)(p))->value = lead;
+                next = p + 5;
+                *p = lead;
             } else {
                 if (count != first_value) {
-                    ((struct CompressedSequenceByteView *)(p))->value = count_byte - 1;
+                    *p = count_byte - 1;
                 }
-                p = (u8 *)p + 1;
-                byte0 = ((struct CompressedSequenceByteView *)(p))->value;
-                p = (u8 *)p + 1;
-                byte1 = ((struct CompressedSequenceByteView *)(p))->value;
-                p = (u8 *)p + 1;
-                byte2 = ((struct CompressedSequenceByteView *)(p))->value;
-                p = (u8 *)p + 1;
-                byte3 = ((struct CompressedSequenceByteView *)(p))->value;
-                p = (u8 *)p + 1;
-                next = (u8 *)p - ((byte0 << 24) + (byte1 << 16) +
+                p = p + 1;
+                byte0 = *p;
+                p = p + 1;
+                byte1 = *p;
+                p = p + 1;
+                byte2 = *p;
+                p = p + 1;
+                byte3 = *p;
+                p = p + 1;
+                next = p - ((byte0 << 24) + (byte1 << 16) +
                                    (byte2 << 8) + byte3);
             }
-            ((struct CompressedSequenceCursorView *)(base))->value = next;
+            base->curLoc[0] = next;
             state->lastStatus[index] = 0;
             result->type = 0x14;
         }

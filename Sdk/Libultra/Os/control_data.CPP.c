@@ -12,7 +12,7 @@ u32 Control_StopMotorEu(void *motorContext) {
     s32 i;
 
     source = (u8 *)&g_controllerStatusPifBuffer;
-    if (g_controllerMotorInitialized[((ControllerMotorIndexView *)motorContext)->channel] == 0) {
+    if (g_controllerMotorInitialized[((OSPfs *)motorContext)->channel] == 0) {
         return 5;
     } else {
         u32 result;
@@ -20,11 +20,11 @@ u32 Control_StopMotorEu(void *motorContext) {
 
         __osSiGetAccess();
         g_controllerLastCommand = 3;
-        __osSiRawStartDma(1, &g_controllerMotorStopCommands[((ControllerMotorIndexView *)motorContext)->channel << 6]);
-        osRecvMesg(((ControllerMotorIndexView *)motorContext)->messageQueueAddress, 0, 1);
+        __osSiRawStartDma(1, &g_controllerMotorStopCommands[((OSPfs *)motorContext)->channel << 6]);
+        osRecvMesg(((OSPfs *)motorContext)->queue, 0, 1);
         __osSiRawStartDma(0, (u8 *)&g_controllerStatusPifBuffer);
-        osRecvMesg(((ControllerMotorIndexView *)motorContext)->messageQueueAddress, 0, 1);
-        count = ((ControllerMotorIndexView *)motorContext)->channel;
+        osRecvMesg(((OSPfs *)motorContext)->queue, 0, 1);
+        count = ((OSPfs *)motorContext)->channel;
         if (count != 0) {
             i = 0;
             if (count > 0) {
@@ -52,7 +52,7 @@ u32 Control_StartMotorEu(void *motorContext) {
     s32 i;
 
     source = (u8 *)&g_controllerStatusPifBuffer;
-    if (g_controllerMotorInitialized[((ControllerMotorIndexView *)motorContext)->channel] == 0) {
+    if (g_controllerMotorInitialized[((OSPfs *)motorContext)->channel] == 0) {
         return 5;
     } else {
         u32 result;
@@ -60,11 +60,11 @@ u32 Control_StartMotorEu(void *motorContext) {
 
         __osSiGetAccess();
         g_controllerLastCommand = 3;
-        __osSiRawStartDma(1, &g_controllerMotorStartCommands[((ControllerMotorIndexView *)motorContext)->channel << 6]);
-        osRecvMesg(((ControllerMotorIndexView *)motorContext)->messageQueueAddress, 0, 1);
+        __osSiRawStartDma(1, &g_controllerMotorStartCommands[((OSPfs *)motorContext)->channel << 6]);
+        osRecvMesg(((OSPfs *)motorContext)->queue, 0, 1);
         __osSiRawStartDma(0, (u8 *)&g_controllerStatusPifBuffer);
-        osRecvMesg(((ControllerMotorIndexView *)motorContext)->messageQueueAddress, 0, 1);
-        count = ((ControllerMotorIndexView *)motorContext)->channel;
+        osRecvMesg(((OSPfs *)motorContext)->queue, 0, 1);
+        count = ((OSPfs *)motorContext)->channel;
         if (count != 0) {
             i = 0;
             if (count > 0) {

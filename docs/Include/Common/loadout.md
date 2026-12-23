@@ -104,18 +104,6 @@ Behavior:
 
 - Linked list node of a player holding its time scale factor at offset 0x670 and the next node pointer.
 
-### struct TrackedRecordValueView
-
-```c
-struct TrackedRecordValueView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Record view exposing a tracked integer value at offset 0x4 and its repeated copy at offset 0xB4.
-
 ### struct GlobalState
 
 ```c

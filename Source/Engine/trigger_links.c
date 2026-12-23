@@ -1,4 +1,5 @@
 #include "Common/runtime_declarations.h"
+#include "Common/rec.h"
 #include "Engine/link.h"
 #include "Common/trigger_and_float_value_operations.h"
 #include "System/sound_context_music_and_voice_control.h"
@@ -206,12 +207,12 @@ void Link_RequestGlobalTrack(s32 trackId) {
  * @param actor Actor to read.
  * @param transform Target that receives the captured values.
  */
-void Link_CaptureActorTransform(LevelActor *actor, TriggerTargetTransformView *transform) {
+void Link_CaptureActorTransform(LevelActor *actor, ActorMotionState *transform) {
     ((actor)->flags) = (s32) (((actor)->flags) | 0x40000000);
-    ((transform)->capturedPositionX) = (f32) ((actor)->position0.x);
-    ((transform)->capturedPositionY) = (f32) ((actor)->position0.y);
-    ((transform)->capturedPositionZ) = (f32) ((actor)->position0.z);
-    ((transform)->capturedYaw) = (f32) ((actor)->yaw);
+    ((transform)->position.x) = (f32) ((actor)->position0.x);
+    ((transform)->position.y) = (f32) ((actor)->position0.y);
+    ((transform)->position.z) = (f32) ((actor)->position0.z);
+    ((transform)->height) = (f32) ((actor)->yaw); /* the capture keeps the yaw in the word after the carried vector */
 }
 
 /**

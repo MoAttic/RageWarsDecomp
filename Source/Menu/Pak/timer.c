@@ -294,7 +294,7 @@ char *Timer_GetSaveBlockByteCount(s32 block) {
  * @behavior Writes one word at the trailer position of the snapshot.
  */
 void Timer_SetSaveTrailerValue(s32 offset, s32 value) {
-    ((struct PlayerPakTimerView *) (g_worldSnapshotNoteBytes + offset))->trailerValue = value;
+    ((SaveSnapshotTrailer *)(g_worldSnapshotNoteBytes + offset + offsetof(SaveSnapshot, name)))->checksum = value;
 }
 
 /**

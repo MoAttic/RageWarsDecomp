@@ -4,21 +4,11 @@
 
 # track_angles
 
-Source: `Include/Menu/track_angles.h`, `Source/Menu/track_angles.c`
+Source: `Source/Menu/track_angles.c`
 
 ## Data
 
-### struct TrackAngleKindView
-
-```c
-struct TrackAngleKindView
-```
-
-Partial view of a track angle entry whose kind byte sits at offset 8.
-
-Behavior:
-
-- Tells track code what kind of angle an entry holds.
+None.
 
 ## Functions
 
@@ -443,6 +433,6 @@ Returns: one when the subtype is the one its kind requires, otherwise zero.
 
 ## Related
 
-- Uses: [menu_item_views](../../Include/Menu/menu_item_views.md), [pak_directory_views](../../Include/Menu/pak_directory_views.md), [teammenu](../../Include/Menu/teammenu.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [types](../../Include/types.md), [Source/Engine/session](../Engine/session.md)
+- Uses: [menu_item_views](../../Include/Menu/menu_item_views.md), [pak_directory_views](../../Include/Menu/pak_directory_views.md), [teammenu](../../Include/Menu/teammenu.md), [track_drawtrackoverlay](../../Include/Track/track_drawtrackoverlay.md), [Source/Engine/session](../Engine/session.md)
 - Used By: none
 - Related Blobs: none

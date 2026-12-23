@@ -1,8 +1,7 @@
 #include "../../Include/VOICE_START_AND_PARAMETER_UPDATE_VIEWS.H"
 
-/** Store the supplied halfword at offset 0x16. */
+/** Store the supplied priority in the voice. */
 void alSynSetPriority(ALSynth *unused, ALVoice *object, s16 value) {
-    AudioVoicePriorityView *record = object;
-    record->priority = value;
+    object->priority = value;
 }
 

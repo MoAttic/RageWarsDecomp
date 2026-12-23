@@ -1915,7 +1915,6 @@ typedef struct ViewTuning {
     f32 upScale;
 } ViewTuning;
 /* The ground model's surface word: bits 0x6000 == 0x2000 mark ground that stops the view turning. */
-#include "Ai/player_updateplayercamera_layouts.h"
 /* Smooths a player's view: the turn and look rates are the tuning table's rates damped by the state
    and scaled by the profile's yaw and pitch sensitivities (128 = centre); control mode 1
    locks the look rate at 0.5 and mode 0 without the pitch option at 0.8. Unless the body stands on
@@ -1949,7 +1948,7 @@ typedef struct ViewTuning {
 void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
     f32 sens, decay, damp, yawSens, yawValue, yawRate, pitchSens, pitchValue, pitchRate, input, value, yawDelta;
     AiProfile *profile;
-    SurfaceView *surface;
+    struct Shared_Surface *surface;
     if (player->locked != 0 || 0.0f < player->cooldown) return;
     decay = player->chargeBlend * 0.99f;
     profile = player->profile;
@@ -1968,7 +1967,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
         if (profile->controlMode == 1) pitchRate = 0.5f;
     } else if (profile->pitchMode == 0) pitchRate = 0.8f;
     surface = InstHdr_FindActorModelEntry(body);
-    if (surface == 0 || (surface->flags & 0x6000) != 0x2000) {
+    if (surface == 0 || (surface->surfaceWord & 0x6000) != 0x2000) {
         if (tuning->yawScale != 0.0f) {
             yawDelta = player->steer;
             yawDelta *= 80.0f;

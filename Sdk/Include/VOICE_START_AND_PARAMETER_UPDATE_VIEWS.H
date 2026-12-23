@@ -9,12 +9,6 @@ typedef struct AudioStartVoiceUpdate AudioStartVoiceUpdate;
 struct AudioVolumeControlUpdate;
 typedef struct AudioVolumeControlUpdate AudioVolumeControlUpdate;
 
-struct AudioVoicePriorityView;
-struct AudioVoicePriorityView {
-    char pad0[0x16];
-    unsigned short priority;
-};
-
 typedef void ( *SharedRecV3)(void *, signed int, void *);
 
 
@@ -37,9 +31,6 @@ struct ALStartParamAlt;
 typedef struct ALStartParamAlt ALStartParamAlt;
 
 
-
-struct AudioVoicePriorityView;
-typedef struct AudioVoicePriorityView AudioVoicePriorityView;
 
 struct AudioStartVoiceUpdate;
 struct AudioStartVoiceUpdate {

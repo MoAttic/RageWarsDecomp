@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](sequence_timing_records.md) | [Up](../../Home.md) | [Next](synth_player_and_voice_records.md)
+[Prev](list_and_channel_views.md) | [Up](../../Home.md) | [Next](synth_player_and_voice_records.md)
 
 # song_player_views
 

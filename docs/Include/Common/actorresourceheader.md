@@ -80,18 +80,6 @@ Behavior:
 
 - Scratch buffer for matrix and vector math. Holds four float quads, a position with padding and a 64 byte matrix.
 
-### struct BoneTwistSourceView
-
-```c
-struct BoneTwistSourceView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of the source of a bone twist. Exposes the remaining charges, the owner index and the world position.
-
 ### struct Camera
 
 ```c

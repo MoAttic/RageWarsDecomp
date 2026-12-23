@@ -6,7 +6,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
 #include "Common/runtime_declarations.h"
-#include "Render/material_records.h"
+#include "Common/particle_lighting.h"
 #include "Common/resident_event_handler.h"
 #include "Common/material_tree.h"
 #include "Common/localdecoderange.h"
@@ -82,7 +82,7 @@ struct ActorModelLoadState;
  */
 struct ActorModelLoadState {
     char pad[0x14];
-    struct PackedMaterialHalfwordView *modelHeader;
+    u16 *modelHeader;
     char pad18[0x5C - 0x18];
     f32 rotation[4]; /* 0x5C */
     char pad6C[0x100 - 0x6C];
@@ -113,14 +113,6 @@ typedef struct Lookup Lookup;
 
 struct Box70;
 typedef struct Box70 Box70;
-
-struct BlendPartBlockView;
-/**
- * @behavior Holds one blend part block as six raw words.
- */
-struct BlendPartBlockView {
-    u32 words[6];
-};
 
 struct ActorPoseBufferState;
 typedef struct ActorPoseBufferState ActorPoseBufferState;
@@ -157,9 +149,6 @@ struct LevelPlacedActorRecord;
 
 
 
-struct BlendPartBlockView;
-typedef struct BlendPartBlockView BlendPartBlockView;
-
 
 
 
@@ -188,7 +177,7 @@ struct TintedPlayerRenderActor {
     char pad6C[0xB4 - 0x6C];
     s32 poseMatrices;
     char padB8[0x140 - 0xB8];
-    BlendPartBlockView blocks[4];
+    struct Shared_ParticleLighting blocks[4];
 };
 
 struct TintedPlayerRenderActor;

@@ -76,22 +76,6 @@ typedef struct Draw Draw;
 
 
 /**
- * Record whose output fields SetN64_GetRecordOutputs reads.
- *
- * @behavior Holds the second, third and fourth scalar and the output word of the record.
- */
-struct RecordOutputFieldsView {
-    char pad0[0x8];
-    float thirdScalar;
-    char pad8[0xC - 0x8 - sizeof(float)];
-    float fourthScalar;
-    char padC[0x10 - 0xC - sizeof(float)];
-    float secondScalar;
-    char pad10[0x20 - 0x10 - sizeof(float)];
-    int outputWord;
-};
-
-/**
  * One state-dispatch row of the session update handlers.
  *
  * @behavior Holds the update function of one session mode. The row is 0xC bytes long.
@@ -151,16 +135,6 @@ struct IntegerStateB0 {
     s32 transitionActive;
 };
 
-/**
- * Intro backdrop state.
- *
- * @behavior Holds the word that records whether the backdrop pool was cleared.
- */
-struct IntroBackdropStateView {
-    char pad0[0x160];
-    s32 poolClearedWord;
-};
-
 extern void SetN64_UpdateActiveSession(void);
 
 extern void SetN64_InitializeUnusedModeAfterResume(void);
@@ -215,7 +189,8 @@ extern void SetN64_InitializeSkippableCreditsRoll(s32 sessionAddress);
 
 extern void SetN64_InitializeTransitionMode(void);
 
-extern void SetN64_GetRecordOutputs(struct RecordOutputFieldsView *source, int *word, float *third, float *fourth, float *second);
+struct Player;
+extern void SetN64_GetRecordOutputs(struct Player *source,int *word, float *third, float *fourth, float *second);
 
 extern void SetN64_EmptyFrameDirectionHookUs(void);
 

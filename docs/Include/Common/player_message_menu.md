@@ -20,18 +20,6 @@ Behavior:
 
 - Overlays a message block to expose the text buffer that begins at offset 0x554.
 
-### struct PlayerMessageMenuView
-
-```c
-struct PlayerMessageMenuView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player record to expose its message block pointer at offset 0x5DC and its menu value.
-
 ## Functions
 
 None.

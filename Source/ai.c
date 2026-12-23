@@ -1007,17 +1007,17 @@ void Playerai_UpdateWeaponEffectBlend(void *player) {
  * @param poseEvent pose event naming the actor and the limits.
  * @behavior A player's body tilts up or down with its aim during the events the limits cover, and other events are left alone.
  */
-void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
+void Playerai_ApplyRangedPitchToMatrix(void *matrix, Shared_PoseContext *poseEvent) {
     PlayerRangedPitchLimits *range;
     Player *actor;
     s32 value;
     f32 amount;
 
-    PlayerRangedPitchEventView *event = poseEvent;
+    Shared_PoseContext *event = poseEvent;
     LevelActor *object;
 
-    range = event->pitchLimits;
-    value = event->eventIndex;
+    range = (PlayerRangedPitchLimits *)event->model;
+    value = event->index;
     if (value < range->firstEventIndex) {
         return;
     }
@@ -1025,7 +1025,7 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
         return;
     }
 
-    object = event->actor;
+    object = (LevelActor *)event->actor;
     actor = object->controller;
     amount = -actor->pitchOffset;
     if (actor->pose == 15) {

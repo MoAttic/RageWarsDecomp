@@ -33,7 +33,7 @@ f32 Link_GetLightAnimationOffset(SceneLightVolume *link)
  * @param object Mesh whose vertices are updated.
  * @param colors Saved base colors, 4 bytes per vertex.
  */
-void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors) {
+void Link_AnimateVertexColors(LitModelObject *object, u8 *colors) {
     s32 state;
     s32 i;
     Vtx *record;
@@ -42,8 +42,8 @@ void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors) {
     state = g_gameFrameCounter;
     i = 0;
     if (!(state & 1)) {
-        record = (void *)object->records;
-        end = record + object->count;
+        record = object->vertices;
+        end = record + object->vertexCount;
         if (record != end) {
             do {
                 u16 flags = (u16)record->v.flag;
@@ -85,7 +85,7 @@ void Link_AnimateVertexColors(VertexColorMeshView *object, u8 *colors) {
  * @param object Mesh whose vertex colors are saved.
  * @param colors Destination, 4 bytes per vertex.
  */
-void Link_CaptureVertexColors(VertexColorMeshView *object, u8 *colors) {
+void Link_CaptureVertexColors(LitModelObject *object, u8 *colors) {
     s32 i, count;
     Vtx *records;
     Vtx *record;
@@ -93,8 +93,8 @@ void Link_CaptureVertexColors(VertexColorMeshView *object, u8 *colors) {
     u8 t;
 
     i = 0;
-    count = object->count;
-    records = (void *)object->records;
+    count = object->vertexCount;
+    records = object->vertices;
     if (count > 0) {
         do {
             record = &records[i];

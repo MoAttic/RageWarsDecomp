@@ -50,6 +50,6 @@ Returns: 1 when a session was started, else 0.
 
 ## Related
 
-- Uses: [game_session](../Common/game_session.md), [runtime_declarations](../Common/runtime_declarations.md), [shared_menuselection](../Common/shared_menuselection.md), [confirming_controller](../Ovlgame/confirming_controller.md)
+- Uses: [game_session](../Common/game_session.md), [runtime_declarations](../Common/runtime_declarations.md), [shared_menuselection](../Common/shared_menuselection.md)
 - Used By: [encoded](../../Source/Menu/encoded.md)
 - Related Blobs: none

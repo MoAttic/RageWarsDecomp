@@ -13,7 +13,7 @@ struct Player;
  */
 struct PakPromptContext {
     char pad0[0x1C];
-    struct PlayerMessageMenuView *player;
+    struct Player *player;
     struct PakMenuSlot *slot;
     char *prompt;
 };
@@ -28,15 +28,6 @@ struct PakNoteBrowserContext {
     struct PakMenuSlot *slot;
 };
 typedef struct PakNoteBrowserContext PakNoteBrowserContext;
-/**
- * Partial view of a player whose trailing value sits at offset 0x60C.
- * @behavior Lets pak code read the timer value that follows a player's data.
- */
-struct PlayerPakTimerView {
-    unsigned char padding_0[1548];
-    s32 trailerValue;
-};
-typedef struct PlayerPakTimerView PlayerPakTimerView;
 /**
  * A pak note text entry with an id and a text list at offset 0x14.
  * @behavior Maps a note id to the strings the pak note screens show for it.

@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [Source/Ai/Devices/actionhit](../../Source/Ai/Devices/actionhit.md), [damageai](../../Source/Ai/Devices/damageai.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md)
+- Used By: [actionhit](../../Source/Ai/Devices/actionhit.md), [damageai](../../Source/Ai/Devices/damageai.md), [Source/Ai/Devices/movingai](../../Source/Ai/Devices/movingai.md)
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_updateplayercamera_layouts.md) | [Up](../../Home.md) | [Next](shared_pickupgoalnode.md)
+[Prev](player_updatefragtagselection.md) | [Up](../../Home.md) | [Next](shared_pickupgoalnode.md)
 
 # playerai_updatedelayeddamage__player
 

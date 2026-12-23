@@ -20,18 +20,6 @@ Behavior:
 
 - Gives the play mode update access to the list widget it highlights.
 
-### struct ControllerPortView
-
-```c
-struct ControllerPortView
-```
-
-Partial view of a controller record whose port number sits at offset 4.
-
-Behavior:
-
-- Lets the player menus read which controller port a record belongs to.
-
 ### struct ControllerInitStatusBytes
 
 ```c

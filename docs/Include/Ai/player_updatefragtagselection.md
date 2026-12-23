@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_layouts.md) | [Up](../../Home.md) | [Next](player_updateplayercamera_layouts.md)
+[Prev](player_layouts.md) | [Up](../../Home.md) | [Next](playerai_updatedelayeddamage__player.md)
 
 # player_updatefragtagselection
 

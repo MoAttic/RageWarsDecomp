@@ -44,18 +44,6 @@ Behavior:
 
 - Views the head of a compressed sequence event queue, exposing the pointer to its list of allocated events.
 
-### struct CompressedSequenceAllocatedEventsView
-
-```c
-struct CompressedSequenceAllocatedEventsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a sequence record at offset 80, exposing the link to its first allocated event node.
-
 ### struct DecodeResult
 
 ```c
@@ -91,18 +79,6 @@ No docblock yet.
 Behavior:
 
 - Holds a decoded sequence meta event with its type, status, meta type and a tempo split into high, middle and low bytes.
-
-### struct CompressedSequenceTempoAndQueueView
-
-```c
-struct CompressedSequenceTempoAndQueueView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a sequence player, exposing its microseconds per tick tempo at offset 0x24 and its event queue at offset 0x48.
 
 ## Functions
 

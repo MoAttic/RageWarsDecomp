@@ -54,6 +54,6 @@ Returns: one.
 
 ## Related
 
-- Uses: [confirming_controller](../../../Include/Ovlgame/confirming_controller.md), [Source/Engine/session](../../Engine/session.md)
+- Uses: [Source/Engine/session](../../Engine/session.md)
 - Used By: none
 - Related Blobs: none

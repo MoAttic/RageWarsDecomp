@@ -1470,7 +1470,7 @@ Returns: The definition table, or null.
 ### Gobjinst_ApplyBoneTwistImpulse
 
 ```c
-void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, BoneTwistSourceView *source, BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind);
+void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind);
 ```
 
 Applies a twist impulse from a source to a body matrix.

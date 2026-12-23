@@ -8,18 +8,6 @@ Source: `Include/Common/gameplay_transition.h`
 
 ## Data
 
-### struct Shared_PlayerSettingsView
-
-```c
-struct Shared_PlayerSettingsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player record used during round transitions, exposing character, active flag, effect and state.
-
 ### struct Shared_GlobalPlayers
 
 ```c

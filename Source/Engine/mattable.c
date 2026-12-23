@@ -57,15 +57,11 @@ f32 Rumble_SamplePackedFloatRange(PackedFloatRange packedRange) {
     s32 idx;
     f64 randomFraction;
 
-#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-    /* The halves are read by address below; a little-endian host holds them swapped. */
-    packedRange = (s32) (((u32) packedRange << 16) | ((u32) packedRange >> 16));
-#endif
-    baseFloatBits = (s32) (*(u16 *) &packedRange) << 16;
-    if (((struct PackedMaterialHalfwordView *) ((u16 *) (&packedRange)))->spreadHighWord == 0) {
+    baseFloatBits = (s32) packedRange.base << 16;
+    if (packedRange.range == 0) {
         return *(f32 *) &baseFloatBits;
     }
-    rangeFloatBits = (s32) (((struct PackedMaterialHalfwordView *) ((u16 *) (&packedRange)))->spreadHighWord) << 16;
+    rangeFloatBits = (s32) packedRange.range << 16;
     seed = (g_primaryRandomSeed * (s32) 0xA84A5B53) + (s32) 0x58348C2D;
     idx = (s32) ((seed >> 16) & 0x7FFF);
     randomFraction = (f64) idx;

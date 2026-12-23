@@ -40,16 +40,9 @@ Page: [weapon_unlock_records](../Include/Achieve/weapon_unlock_records.md)
 
 Page: [vertex_light_and_actor_views](../Include/Actors/vertex_light_and_actor_views.md)
 
-- [vertex_light_and_actor_views struct TriggerTargetTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggertargettransformview): Captured target position and heading of a trigger.
 - [vertex_light_and_actor_views struct Vertex38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertex38): One vertex of a 38 byte vertex table.
 - [vertex_light_and_actor_views struct Vertices38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertices38): A vertex table with its stride and count.
 - [vertex_light_and_actor_views struct Light38](../Include/Actors/vertex_light_and_actor_views.md#struct-light38): Light record with a direction.
-
-## Include/Ai/Devices/Actionhit/actionhit.h
-
-Page: [Include/Ai/Devices/Actionhit/actionhit](../Include/Ai/Devices/Actionhit/actionhit.md)
-
-- [Include/Ai/Devices/Actionhit/actionhit struct BreakableDamageScaleView](../Include/Ai/Devices/Actionhit/actionhit.md#struct-breakabledamagescaleview): Damage scale of a breakable object.
 
 ## Include/Ai/Devices/Movingai/movingai.h
 
@@ -163,12 +156,6 @@ Page: [player_updateplayercamera](../Source/Ai/player_updateplayercamera.md)
 
 - [player_updateplayercamera struct Desc](../Source/Ai/player_updateplayercamera.md#struct-desc): A character description with its ammo caps.
 
-## Include/Ai/player_updateplayercamera_layouts.h
-
-Page: [player_updateplayercamera_layouts](../Include/Ai/player_updateplayercamera_layouts.md)
-
-- [player_updateplayercamera_layouts struct SurfaceView](../Include/Ai/player_updateplayercamera_layouts.md#struct-surfaceview): A ground surface with its flags.
-
 ## Include/Ai/playerai.h
 
 Page: [playerai](../Source/Ai/playerai.md)
@@ -245,12 +232,6 @@ Page: [list_and_channel_views](../Include/Audio/list_and_channel_views.md)
 - [list_and_channel_views struct AudioSoundCell](../Include/Audio/list_and_channel_views.md#struct-audiosoundcell): One sound cell of the audio scene.
 - [list_and_channel_views struct LinkPair](../Include/Audio/list_and_channel_views.md#struct-linkpair): A pair of link pointers.
 - [list_and_channel_views struct Bytes12](../Include/Audio/list_and_channel_views.md#struct-bytes12): A block of twelve raw bytes.
-
-## Include/Audio/sequence_timing_records.h
-
-Page: [sequence_timing_records](../Include/Audio/sequence_timing_records.md)
-
-- [sequence_timing_records struct SequenceTicksPerQuarterView](../Include/Audio/sequence_timing_records.md#struct-sequenceticksperquarterview): Sequence field that holds the ticks per quarter note.
 
 ## Include/Audio/song_player_views.h
 
@@ -357,7 +338,6 @@ Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 - [actorresourceheader struct BodyGobjinstApplyBoneTwistImpulse](../Include/Common/actorresourceheader.md#struct-bodygobjinstapplybonetwistimpulse): No docblock yet.
 - [actorresourceheader struct ObjectList](../Include/Common/actorresourceheader.md#struct-objectlist): No docblock yet.
 - [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): No docblock yet.
-- [actorresourceheader struct BoneTwistSourceView](../Include/Common/actorresourceheader.md#struct-bonetwistsourceview): No docblock yet.
 - [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): No docblock yet.
 - [actorresourceheader struct AnimInfo](../Include/Common/actorresourceheader.md#struct-animinfo): No docblock yet.
 - [actorresourceheader struct ActorFrameMetadata](../Include/Common/actorresourceheader.md#struct-actorframemetadata): No docblock yet.
@@ -389,7 +369,7 @@ Page: [aiprofile](../Include/Common/aiprofile.md)
 - [aiprofile struct Player](../Include/Common/aiprofile.md#struct-player): No docblock yet.
 - [aiprofile struct CCameraText_t](../Include/Common/aiprofile.md#struct-ccameratext_t): No docblock yet.
 - [aiprofile struct ModelBlend](../Include/Common/aiprofile.md#struct-modelblend): No docblock yet.
-- [aiprofile struct ResourceKeyView](../Include/Common/aiprofile.md#struct-resourcekeyview): No docblock yet.
+- [aiprofile struct AnimationEventHeader](../Include/Common/aiprofile.md#struct-animationeventheader): No docblock yet.
 - [aiprofile struct CollisionQuery](../Include/Common/aiprofile.md#struct-collisionquery): No docblock yet.
 
 ## Include/Common/alauxbus_s.h
@@ -437,7 +417,6 @@ Page: [animation](../Include/Common/animation.md)
 - [animation struct FlickerUpdateState](../Include/Common/animation.md#struct-flickerupdatestate): No docblock yet.
 - [animation struct MenuFadeWidget](../Include/Common/animation.md#struct-menufadewidget): No docblock yet.
 - [animation struct Animation](../Include/Common/animation.md#struct-animation): No docblock yet.
-- [animation struct FlickerRestoreView](../Include/Common/animation.md#struct-flickerrestoreview): No docblock yet.
 - [animation struct MenuResourceWidget](../Include/Common/animation.md#struct-menuresourcewidget): No docblock yet.
 
 ## Include/Common/animation_pool.h
@@ -561,7 +540,6 @@ Page: [audio_loaddecodedsamples](../Include/Common/audio_loaddecodedsamples.md)
 Page: [audio_voice_allocation](../Include/Common/audio_voice_allocation.md)
 
 - [audio_voice_allocation struct AudioVoiceAllocationUpdate](../Include/Common/audio_voice_allocation.md#struct-audiovoiceallocationupdate): No docblock yet.
-- [audio_voice_allocation struct SoundPlayerEventStateView](../Include/Common/audio_voice_allocation.md#struct-soundplayereventstateview): No docblock yet.
 - [audio_voice_allocation struct AudioIntegerControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiointegercontrolupdate): No docblock yet.
 - [audio_voice_allocation struct AudioPitchControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiopitchcontrolupdate): No docblock yet.
 - [audio_voice_allocation struct Limit](../Include/Common/audio_voice_allocation.md#struct-limit): No docblock yet.
@@ -673,11 +651,9 @@ Page: [compressed_sequence_and_event_views](../Include/Common/compressed_sequenc
 - [compressed_sequence_and_event_views struct InitParams](../Include/Common/compressed_sequence_and_event_views.md#struct-initparams): No docblock yet.
 - [compressed_sequence_and_event_views struct CompressedSequenceEventNode](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventnode): No docblock yet.
 - [compressed_sequence_and_event_views struct CompressedSequenceEventQueueHead](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventqueuehead): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceAllocatedEventsView](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceallocatedeventsview): No docblock yet.
 - [compressed_sequence_and_event_views struct DecodeResult](../Include/Common/compressed_sequence_and_event_views.md#struct-decoderesult): No docblock yet.
 - [compressed_sequence_and_event_views struct CompressedSequenceEventLink](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventlink): No docblock yet.
 - [compressed_sequence_and_event_views struct CompressedSequenceMetaEvent](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequencemetaevent): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceTempoAndQueueView](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequencetempoandqueueview): No docblock yet.
 
 ## Include/Common/contreadformat.h
 
@@ -689,12 +665,6 @@ Page: [contreadformat](../Include/Common/contreadformat.md)
 - [contreadformat struct ContReadFormat](../Include/Common/contreadformat.md#struct-contreadformat): No docblock yet.
 - [contreadformat struct ContPad](../Include/Common/contreadformat.md#struct-contpad): No docblock yet.
 - [contreadformat struct ALSoundState](../Include/Common/contreadformat.md#struct-alsoundstate): No docblock yet.
-
-## Include/Common/controller_motor_state.h
-
-Page: [controller_motor_state](../Include/Common/controller_motor_state.md)
-
-- [controller_motor_state struct ControllerMotorIndexView](../Include/Common/controller_motor_state.md#struct-controllermotorindexview): No docblock yet.
 
 ## Include/Common/ctx.h
 
@@ -857,7 +827,6 @@ Page: [gameplay_sound_table](../Include/Common/gameplay_sound_table.md)
 
 Page: [gameplay_transition](../Include/Common/gameplay_transition.md)
 
-- [gameplay_transition struct Shared_PlayerSettingsView](../Include/Common/gameplay_transition.md#struct-shared_playersettingsview): No docblock yet.
 - [gameplay_transition struct Shared_GlobalPlayers](../Include/Common/gameplay_transition.md#struct-shared_globalplayers): No docblock yet.
 - [gameplay_transition struct Shared_PickupAmmoDefinition](../Include/Common/gameplay_transition.md#struct-shared_pickupammodefinition): No docblock yet.
 - [gameplay_transition struct Shared_HeightBonuses](../Include/Common/gameplay_transition.md#struct-shared_heightbonuses): No docblock yet.
@@ -1043,7 +1012,6 @@ Page: [loadout](../Include/Common/loadout.md)
 - [loadout struct Node_Weapons_EndRound](../Include/Common/loadout.md#struct-node_weapons_endround): No docblock yet.
 - [loadout struct IntegerStateD4](../Include/Common/loadout.md#struct-integerstated4): No docblock yet.
 - [loadout struct PlayerTimeScaleListNode](../Include/Common/loadout.md#struct-playertimescalelistnode): No docblock yet.
-- [loadout struct TrackedRecordValueView](../Include/Common/loadout.md#struct-trackedrecordvalueview): No docblock yet.
 - [loadout struct GlobalState](../Include/Common/loadout.md#struct-globalstate): No docblock yet.
 - [loadout struct PlayerPositionListNode](../Include/Common/loadout.md#struct-playerpositionlistnode): No docblock yet.
 
@@ -1325,7 +1293,6 @@ Page: [object_instance_transform_and_render_views](../Include/Common/object_inst
 - [object_instance_transform_and_render_views struct ActorPoseBufferState](../Include/Common/object_instance_transform_and_render_views.md#struct-actorposebufferstate): No docblock yet.
 - [object_instance_transform_and_render_views struct ActorModelLoadState](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelloadstate): No docblock yet.
 - [object_instance_transform_and_render_views struct Lookup](../Include/Common/object_instance_transform_and_render_views.md#struct-lookup): No docblock yet.
-- [object_instance_transform_and_render_views struct BlendPartBlockView](../Include/Common/object_instance_transform_and_render_views.md#struct-blendpartblockview): No docblock yet.
 - [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): No docblock yet.
 - [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): No docblock yet.
 - [object_instance_transform_and_render_views struct Actor36](../Include/Common/object_instance_transform_and_render_views.md#struct-actor36): No docblock yet.
@@ -1453,7 +1420,6 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 
 - [player_action_and_pose_views struct EntryPlayerHasLinkedWorldFlagSix](../Include/Common/player_action_and_pose_views.md#struct-entryplayerhaslinkedworldflagsix): No docblock yet.
 - [player_action_and_pose_views struct PlayerRangedPitchLimits](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchlimits): No docblock yet.
-- [player_action_and_pose_views struct PlayerRangedPitchEventView](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitcheventview): No docblock yet.
 - [player_action_and_pose_views struct Actor126](../Include/Common/player_action_and_pose_views.md#struct-actor126): No docblock yet.
 - [player_action_and_pose_views struct Object126](../Include/Common/player_action_and_pose_views.md#struct-object126): No docblock yet.
 
@@ -1477,7 +1443,6 @@ Page: [player_join_requests](../Include/Common/player_join_requests.md)
 Page: [player_message_menu](../Include/Common/player_message_menu.md)
 
 - [player_message_menu struct Messages](../Include/Common/player_message_menu.md#struct-messages): No docblock yet.
-- [player_message_menu struct PlayerMessageMenuView](../Include/Common/player_message_menu.md#struct-playermessagemenuview): No docblock yet.
 
 ## Include/Common/player_pool_and_inode_cache_views.h
 
@@ -1486,12 +1451,6 @@ Page: [player_pool_and_inode_cache_views](../Include/Common/player_pool_and_inod
 - [player_pool_and_inode_cache_views struct __OSInodeCache](../Include/Common/player_pool_and_inode_cache_views.md#struct-__osinodecache): No docblock yet.
 - [player_pool_and_inode_cache_views struct CPlayerPool_t](../Include/Common/player_pool_and_inode_cache_views.md#struct-cplayerpool_t): No docblock yet.
 - [player_pool_and_inode_cache_views struct __OSPackId](../Include/Common/player_pool_and_inode_cache_views.md#struct-__ospackid): No docblock yet.
-
-## Include/Common/player_record_and_fragtag_views.h
-
-Page: [player_record_and_fragtag_views](../Include/Common/player_record_and_fragtag_views.md)
-
-- [player_record_and_fragtag_views struct PlayerRecordDefaultsView](../Include/Common/player_record_and_fragtag_views.md#struct-playerrecorddefaultsview): No docblock yet.
 
 ## Include/Common/player_score_table.h
 
@@ -2045,7 +2004,6 @@ Page: [vector](../Include/Common/vector.md)
 Page: [vector4f](../Include/Common/vector4f.md)
 
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
-- [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
@@ -2054,7 +2012,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct Info](../Include/Common/vector4f.md#struct-info): No docblock yet.
 - [vector4f struct Shared_Actor](../Include/Common/vector4f.md#struct-shared_actor): No docblock yet.
 - [vector4f struct WeaponActionRecord](../Include/Common/vector4f.md#struct-weaponactionrecord): No docblock yet.
-- [vector4f struct SliderTransitionView](../Include/Common/vector4f.md#struct-slidertransitionview): No docblock yet.
 - [vector4f struct Owner](../Include/Common/vector4f.md#struct-owner): No docblock yet.
 
 ## Include/Common/virtual_pager.h
@@ -2448,7 +2405,6 @@ Page: [channel](../Source/Engine/Audio/channel.md)
 
 - [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix record of one sound voice.
 - [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): One camera shake channel.
-- [channel struct CameraShakeRecordView](../Source/Engine/Audio/channel.md#struct-camerashakerecordview): View of a camera shake record.
 - [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor.
 
 ## Include/Engine/Audio/channel_layouts.h
@@ -2462,7 +2418,6 @@ Page: [channel_layouts](../Include/Engine/Audio/channel_layouts.md)
 - [channel_layouts struct VoiceEnvelopeBlock](../Include/Engine/Audio/channel_layouts.md#struct-voiceenvelopeblock): Envelope block of a voice.
 - [channel_layouts struct VoicePanEnvelopeState](../Include/Engine/Audio/channel_layouts.md#struct-voicepanenvelopestate): Pan envelope state of a voice.
 - [channel_layouts struct SoundPanEnvelopeDescriptor](../Include/Engine/Audio/channel_layouts.md#struct-soundpanenvelopedescriptor): Descriptor of a sound that names its pan envelope.
-- [channel_layouts struct VoicePanContextView](../Include/Engine/Audio/channel_layouts.md#struct-voicepancontextview): Sound engine fields the pan code reads.
 
 ## Include/Engine/Audio/sequencer.h
 
@@ -2726,7 +2681,7 @@ Page: [lighting_layouts](../Include/Engine/lighting_layouts.md)
 
 Page: [link](../Source/Engine/link.md)
 
-- [link struct VertexColorMeshView](../Source/Engine/link.md#struct-vertexcolormeshview): View of a mesh with vertex colors.
+- [link struct LitModelObject](../Source/Engine/link.md#struct-litmodelobject): The model object of a lit model resource, a vertex count and the vertices that follow it.
 - [link struct LinkTriggerRecord](../Source/Engine/link.md#struct-linktriggerrecord): Trigger record as the sound triggers read it.
 
 ## Include/Engine/map.h
@@ -2774,11 +2729,9 @@ Page: [Source/Engine/session](../Source/Engine/session.md)
 
 - [Source/Engine/session enum SessionMode](../Source/Engine/session.md#enum-sessionmode): No docblock yet.
 - [Source/Engine/session struct Draw](../Source/Engine/session.md#struct-draw): Draw state of an object.
-- [Source/Engine/session struct RecordOutputFieldsView](../Source/Engine/session.md#struct-recordoutputfieldsview): Record whose output fields SetN64_GetRecordOutputs reads.
 - [Source/Engine/session struct SessionHandlerRow](../Source/Engine/session.md#struct-sessionhandlerrow): One state-dispatch row of the session update handlers.
 - [Source/Engine/session struct RenderState](../Source/Engine/session.md#struct-renderstate): Render state of the game session.
 - [Source/Engine/session struct IntegerStateB0](../Source/Engine/session.md#struct-integerstateb0): Counter fields of a session record.
-- [Source/Engine/session struct IntroBackdropStateView](../Source/Engine/session.md#struct-introbackdropstateview): Intro backdrop state.
 
 ## Include/Engine/textload.h
 
@@ -2899,7 +2852,6 @@ Page: [node_layouts](../Include/Frontend/node_layouts.md)
 Page: [player_menu_records](../Include/Frontend/player_menu_records.md)
 
 - [player_menu_records struct MenuFrontendUpdatePlayModeMenu](../Include/Frontend/player_menu_records.md#struct-menufrontendupdateplaymodemenu): Partial view of the play mode menu whose list widget pointer sits at offset 0x44.
-- [player_menu_records struct ControllerPortView](../Include/Frontend/player_menu_records.md#struct-controllerportview): Partial view of a controller record whose port number sits at offset 4.
 - [player_menu_records struct ControllerInitStatusBytes](../Include/Frontend/player_menu_records.md#struct-controllerinitstatusbytes): Four bytes of controller initialization status holding an id, a team and a slot.
 - [player_menu_records struct FrontendKeySlotEntry](../Include/Frontend/player_menu_records.md#struct-frontendkeyslotentry): One 0x70 byte key unlock entry that leads with its key value.
 - [player_menu_records struct PlayerRecord](../Include/Frontend/player_menu_records.md#struct-playerrecord): One saved player profile of 400 bytes.
@@ -3105,6 +3057,7 @@ Page: [save_snapshot](../Include/Menu/Pak/save_snapshot.md)
 - [save_snapshot struct Copy70](../Include/Menu/Pak/save_snapshot.md#struct-copy70): The 0x70 byte player block of a snapshot, and the notes on how the snapshot is laid out. The Controller Pak game snapshot Snapshot_CreateSaveSnapshot fills: a header, the 0x70-byte player block, the 0x584-byte world copy and a 4-byte name. g_worldSnapshotNoteBytes bytes of note data follow it, so a saved snapshot note is g_worldSnapshotNoteBytes + sizeof(SaveSnapshot) bytes (Snapshot_SaveSnapshotAndClose, Snapshot_CheckControllerPak).
 - [save_snapshot struct Copy584](../Include/Menu/Pak/save_snapshot.md#struct-copy584): The 0x584 byte world block of a snapshot.
 - [save_snapshot struct SaveSnapshot](../Include/Menu/Pak/save_snapshot.md#struct-savesnapshot): The Controller Pak game snapshot, a header, the player block, the world copy and a name.
+- [save_snapshot struct SaveSnapshotTrailer](../Include/Menu/Pak/save_snapshot.md#struct-savesnapshottrailer): The checksum word that follows a snapshot and its note data.
 
 ## Include/Menu/Pak/snapshot_layouts.h
 
@@ -3158,7 +3111,6 @@ Page: [handle_unlocked_level_selection_body](../Include/Menu/handle_unlocked_lev
 
 Page: [image_and_display_command_views](../Include/Menu/image_and_display_command_views.md)
 
-- [image_and_display_command_views struct SwizzledImageView](../Include/Menu/image_and_display_command_views.md#struct-swizzledimageview): Partial view of a swizzled image with its width and height and its pixel pointer at offset 0x18.
 - [image_and_display_command_views struct Command](../Include/Menu/image_and_display_command_views.md#struct-command): One display list command of two words.
 - [image_and_display_command_views struct Vtx10](../Include/Menu/image_and_display_command_views.md#struct-vtx10): A 16 byte display list vertex, read either with a colour or with a normal.
 
@@ -3278,7 +3230,6 @@ Page: [pak_profile_prompt_views](../Include/Menu/pak_profile_prompt_views.md)
 
 - [pak_profile_prompt_views struct PakPromptContext](../Include/Menu/pak_profile_prompt_views.md#struct-pakpromptcontext): Partial view of a pak prompt with its player at offset 0x1C, its pak slot and its prompt text.
 - [pak_profile_prompt_views struct PakNoteBrowserContext](../Include/Menu/pak_profile_prompt_views.md#struct-paknotebrowsercontext): Partial view of the pak note browser with its player at offset 0x1C and its pak slot.
-- [pak_profile_prompt_views struct PlayerPakTimerView](../Include/Menu/pak_profile_prompt_views.md#struct-playerpaktimerview): Partial view of a player whose trailing value sits at offset 0x60C.
 - [pak_profile_prompt_views struct PakNoteTextEntry](../Include/Menu/pak_profile_prompt_views.md#struct-paknotetextentry): A pak note text entry with an id and a text list at offset 0x14.
 - [pak_profile_prompt_views struct MenuPakBeginProfileLoad](../Include/Menu/pak_profile_prompt_views.md#struct-menupakbeginprofileload): Partial view of the begin profile load menu with its state, owner, dialog data, player, slot and prompt dialog.
 - [pak_profile_prompt_views struct MenuPakConfirmProfileOrDeleteNote](../Include/Menu/pak_profile_prompt_views.md#struct-menupakconfirmprofileordeletenote): Partial view of the confirm profile or delete note menu with its player at offset 0x1C, pak slot and prompt text.
@@ -3315,7 +3266,6 @@ Page: [player_settings_text](../Include/Menu/player_settings_text.md)
 Page: [playersettings](../Include/Menu/playersettings.md)
 
 - [playersettings struct PlayerSettings](../Include/Menu/playersettings.md#struct-playersettings): Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
-- [playersettings struct StatusView](../Include/Menu/playersettings.md#struct-statusview): Partial view of a player status whose active flag sits at offset 0x150.
 - [playersettings struct MenuCMenuProfileUpdatePlayerAnimationChoice](../Include/Menu/playersettings.md#struct-menucmenuprofileupdateplayeranimationchoice): Partial view of the profile menu with its player pointer at offset 0x1C and an input value after it.
 - [playersettings struct PlayerProfileMenuContext](../Include/Menu/playersettings.md#struct-playerprofilemenucontext): Partial view of a profile menu with its owning player at offset 0x1C and its widget slot after it.
 - [playersettings struct GameSpeedMenuValue](../Include/Menu/playersettings.md#struct-gamespeedmenuvalue): Partial view of the game speed menu whose controller index sits at offset 0x20.
@@ -3324,7 +3274,6 @@ Page: [playersettings](../Include/Menu/playersettings.md)
 - [playersettings struct ProfileOptions](../Include/Menu/playersettings.md#struct-profileoptions): Partial view of a profile options block whose mode byte sits at offset 0x7B.
 - [playersettings struct ProfileModeSelectionPlayer](../Include/Menu/playersettings.md#struct-profilemodeselectionplayer): Partial view of a player whose profile options pointer sits at offset 0x5D8.
 - [playersettings struct ProfileModeMenuContext](../Include/Menu/playersettings.md#struct-profilemodemenucontext): Partial view of the profile mode menu whose selection player pointer sits at offset 0x1C.
-- [playersettings struct StatusStep](../Include/Menu/playersettings.md#struct-statusstep): One 150 byte player slot status record.
 
 ## Include/Menu/scene_resource_preview_and_collision_views.h
 
@@ -3375,12 +3324,6 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 - [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
 - [teammenu struct StickInput](../Include/Menu/teammenu.md#struct-stickinput): Partial view of a controller input whose stick x and y sit at offset 0xC6.
 - [teammenu struct StickPlayer](../Include/Menu/teammenu.md#struct-stickplayer): Partial view of a player whose input pointer sits at offset 0x698.
-
-## Include/Menu/track_angles.h
-
-Page: [track_angles](../Source/Menu/track_angles.md)
-
-- [track_angles struct TrackAngleKindView](../Source/Menu/track_angles.md#struct-trackanglekindview): Partial view of a track angle entry whose kind byte sits at offset 8.
 
 ## Include/Menu/track_tables.h
 
@@ -3441,12 +3384,6 @@ Page: [setup_setupnamespinner](../Include/Multi/setup_setupnamespinner.md)
 - [setup_setupnamespinner struct StyleMultiDrawNameCursor](../Include/Multi/setup_setupnamespinner.md#struct-stylemultidrawnamecursor): Style fields used to draw the name cursor.
 - [setup_setupnamespinner struct NameSpinnerEntry](../Include/Multi/setup_setupnamespinner.md#struct-namespinnerentry): Name entry state of one player.
 - [setup_setupnamespinner struct NameEditMenuContext](../Include/Multi/setup_setupnamespinner.md#struct-nameeditmenucontext): Name edit menu context.
-
-## Include/Ovlgame/confirming_controller.h
-
-Page: [confirming_controller](../Include/Ovlgame/confirming_controller.md)
-
-- [confirming_controller struct ConfirmingControllerStatusView](../Include/Ovlgame/confirming_controller.md#struct-confirmingcontrollerstatusview): Player settings field that holds the confirmed flag.
 
 ## Include/Ovlgame/menu_handlesessionoptionpage.h
 
@@ -3543,12 +3480,6 @@ Page: [material_color_and_fog_views](../Include/Render/material_color_and_fog_vi
 - [material_color_and_fog_views struct SharedModelTintMaterial](../Include/Render/material_color_and_fog_views.md#struct-sharedmodeltintmaterial): Tint material of a shared model.
 - [material_color_and_fog_views struct QueuedModelInstance](../Include/Render/material_color_and_fog_views.md#struct-queuedmodelinstance): Model instance waiting to be drawn.
 
-## Include/Render/material_records.h
-
-Page: [material_records](../Include/Render/material_records.md)
-
-- [material_records struct PackedMaterialHalfwordView](../Include/Render/material_records.md#struct-packedmaterialhalfwordview): Packed material halfword.
-
 ## Include/Render/movingai.h
 
 Page: [Include/Render/movingai](../Include/Render/movingai.md)
@@ -3562,7 +3493,7 @@ Page: [Include/Render/movingai](../Include/Render/movingai.md)
 Page: [particle_spawninterpolatedtrail](../Include/Render/particle_spawninterpolatedtrail.md)
 
 - [particle_spawninterpolatedtrail struct ResourcePayloadSize](../Include/Render/particle_spawninterpolatedtrail.md#struct-resourcepayloadsize): Resource payload and its size.
-- [particle_spawninterpolatedtrail struct RncCompressedResourceHeaderView](../Include/Render/particle_spawninterpolatedtrail.md#struct-rnccompressedresourceheaderview): Header of a compressed resource.
+- [particle_spawninterpolatedtrail struct RncHeader](../Include/Render/particle_spawninterpolatedtrail.md#struct-rncheader): Header of a Rob Northen compressed resource.
 
 ## Include/Render/player_controller_reset_views.h
 

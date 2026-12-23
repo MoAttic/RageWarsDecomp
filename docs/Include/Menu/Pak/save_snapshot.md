@@ -44,6 +44,18 @@ Behavior:
 
 - Holds one saved game state that Snapshot_CreateSaveSnapshot fills and the note browser restores.
 
+### struct SaveSnapshotTrailer
+
+```c
+struct SaveSnapshotTrailer
+```
+
+The checksum word that follows a snapshot and its note data.
+
+Behavior:
+
+- Holds the checksum the pak menus store after the note bytes of a saved snapshot.
+
 ## Functions
 
 None.

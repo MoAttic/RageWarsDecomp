@@ -50,7 +50,6 @@ extern char g_playerOptionStickHorizontalStepText_eu[];
 extern char g_playerOptionStickVerticalStepText_eu[];
 extern char g_playerOptionControlSideLeftText[];
 extern char s_nodeDefaultFieldText[];
-extern struct ConfirmingControllerStatusView g_gameSettingsRecordActiveFlagBase[];
 extern f32 g_confirmationDialogDefaultTimeLimit;
 extern u8 g_controllerPakFrontendState;
 extern unsigned char g_hudPrimaryByteLookupSource[];

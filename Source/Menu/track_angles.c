@@ -297,8 +297,8 @@ void *Menu_GetTrackCues(void) {
  * @behavior Points eight bytes past the start of the record.
  */
 void *CTrackResource_GetRecordPayload(void *value) {
-    TrackAngleKindView *record = value;
-    return &record->kind;
+    s32 *record = value;
+    return record + 2;
 }
 
 /**

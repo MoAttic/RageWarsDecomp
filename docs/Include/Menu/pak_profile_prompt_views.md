@@ -32,18 +32,6 @@ Behavior:
 
 - Gives note browser handlers the player and slot whose notes they list.
 
-### struct PlayerPakTimerView
-
-```c
-struct PlayerPakTimerView
-```
-
-Partial view of a player whose trailing value sits at offset 0x60C.
-
-Behavior:
-
-- Lets pak code read the timer value that follows a player's data.
-
 ### struct PakNoteTextEntry
 
 ```c

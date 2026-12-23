@@ -43,9 +43,6 @@ struct InitParams {
 
 extern double g_compressedTicksToSecondsTempoUnsignedBias;
 
-struct CompressedSequenceTempoAndQueueView;
-typedef struct CompressedSequenceTempoAndQueueView CompressedSequenceTempoAndQueueView;
-
 struct CompressedSequenceEventQueueHead;
 typedef struct CompressedSequenceEventQueueHead CompressedSequenceEventQueueHead;
 
@@ -86,15 +83,6 @@ struct CompressedSequenceEventQueueHead {
 struct CompressedSequenceEventNode;
 typedef struct CompressedSequenceEventNode CompressedSequenceEventNode;
 
-struct CompressedSequenceAllocatedEventsView;
-/**
- * @behavior Views a sequence record at offset 80, exposing the link to its first allocated event node.
- */
-struct CompressedSequenceAllocatedEventsView {
-    unsigned char padding[80];
-    struct CompressedSequenceEventNode * link;
-};
-
 
 
 
@@ -119,9 +107,6 @@ struct DecodeResult {
 };
 
 
-
-struct CompressedSequenceAllocatedEventsView;
-typedef struct CompressedSequenceAllocatedEventsView CompressedSequenceAllocatedEventsView;
 
 extern float g_compressedTicksToSecondsMicrosecondScale;
 
@@ -172,16 +157,5 @@ typedef struct DecodeResult DecodeResult;
 
 
 extern double g_compressedSecondsToTicksDivisionUnsignedBias;
-
-struct CompressedSequenceTempoAndQueueView;
-/**
- * @behavior Views a sequence player, exposing its microseconds per tick tempo at offset 0x24 and its event queue at offset 0x48.
- */
-struct CompressedSequenceTempoAndQueueView {
-    char pad0[0x24];
-    s32 uspt;
-    char pad24[0x48 - 0x24 - sizeof(s32)];
-    char evtq;
-};
 
 #endif

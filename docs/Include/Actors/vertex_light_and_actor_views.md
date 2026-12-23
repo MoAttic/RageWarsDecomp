@@ -8,18 +8,6 @@ Source: `Include/Actors/vertex_light_and_actor_views.h`
 
 ## Data
 
-### struct TriggerTargetTransformView
-
-```c
-struct TriggerTargetTransformView
-```
-
-Captured target position and heading of a trigger.
-
-Behavior:
-
-- A trigger stores the target's captured position and yaw through this layout.
-
 ### struct Vertex38
 
 ```c

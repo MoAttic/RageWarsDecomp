@@ -30,15 +30,6 @@ struct CQuatern_t {
     float w;
 };
 
-struct CompactOptionsPageView;
-/**
- * @behavior Partial view of a compact options page exposing its flag word at offset 0xC.
- */
-struct CompactOptionsPageView {
-    char pad0[0xC];
-    s32 flagWord;
-};
-
 struct Hook;
 /**
  * @behavior Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
@@ -132,9 +123,6 @@ typedef struct Shared_Actor Shared_Actor;
 
 
 
-
-struct SliderTransitionView;
-typedef struct SliderTransitionView SliderTransitionView;
 
 struct SettingsE;
 /**
@@ -256,15 +244,6 @@ struct Shared_PoseContext;
 struct Shared_PoseContext;
 
 
-struct SliderTransitionView;
-/**
- * @behavior Partial view of a slider exposing its transition mode state at offset 0x58.
- */
-struct SliderTransitionView {
-    char pad0[0x58];
-    s32 modeState;
-};
-
 struct SettingsE;
 typedef struct SettingsE SettingsE;
 
@@ -293,9 +272,6 @@ struct Owner {
     char pad70[4];
     struct CMatrix4 transform;
 };
-
-struct CompactOptionsPageView;
-typedef struct CompactOptionsPageView CompactOptionsPageView;
 
 
 

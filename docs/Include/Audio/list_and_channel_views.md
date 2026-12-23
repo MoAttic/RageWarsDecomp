@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](externs.md) | [Up](../../Home.md) | [Next](sequence_timing_records.md)
+[Prev](externs.md) | [Up](../../Home.md) | [Next](song_player_views.md)
 
 # list_and_channel_views
 

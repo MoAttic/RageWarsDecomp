@@ -29,17 +29,11 @@ typedef struct IntegerStateB0 IntegerStateB0;
 extern float g_gameClockTickRate;
 extern float g_gameClockUnitIncrement;
 
-struct IntroBackdropStateView;
-typedef struct IntroBackdropStateView IntroBackdropStateView;
-
 extern float g_attractTimeoutBegin;
 
 extern float g_introInitialFadeTimer;
 
 struct GameSession;
-
-
-struct IntroBackdropStateView;
 
 extern int g_attractCinemaStartCount;
 

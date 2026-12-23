@@ -13,7 +13,6 @@ extern void ItemMenu_RestoreBootMemoryNoOp(void);
 extern s32 ItemMenu_IsRestorableAddress(u32 address);
 extern void ItemMenu_IsRestorableAddressNoOp(void);
 struct ToggleMenu;
-struct ToggleMenuPlayerInputView;
 struct CItemMenu_t;
 struct Player;
 void ItemMenu_DrawEntries(struct CItemMenu_t *panel, struct Player *player);

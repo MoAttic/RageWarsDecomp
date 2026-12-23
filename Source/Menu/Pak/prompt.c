@@ -106,7 +106,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
                 ch = menu->slot->controllerPort;
             }
             Control_DisableControllerPak(ch);
-            Scene_SetSelection(&g_world, menu->player->menu, 2);
+            Scene_SetSelection(&g_world, menu->player->model, 2);
             return 1;
         }
         Match_ResetGameClockAndSelectSpawn(&g_gameSession);
@@ -146,7 +146,7 @@ s32 Pak_ClosePromptByKind(void *owner, PakPromptContext *menu) {
         }
         if (menu->prompt != 0) {
             Menu_OpenDialog(menu->prompt != g_playerMenuDialogRomResource && menu->player != 0 ?
-                              menu->player->messages->text : &g_matchEndingTeamWheelClose,
+                              MESSAGE_LIST_OF(menu->player->camera) :&g_matchEndingTeamWheelClose,
                           menu->prompt, menu->player, menu->slot, ch);
         }
     }

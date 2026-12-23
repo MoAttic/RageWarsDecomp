@@ -32,18 +32,6 @@ Behavior:
 
 - Holds a mode word, a level and three state words.
 
-### struct CameraShakeRecordView
-
-```c
-struct CameraShakeRecordView
-```
-
-View of a camera shake record.
-
-Behavior:
-
-- Holds a triple and a value after an eight byte header, followed by three shake channels.
-
 ### struct Wave
 
 ```c

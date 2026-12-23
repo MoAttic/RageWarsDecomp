@@ -528,13 +528,13 @@ typedef struct ModelBlend ModelBlend;
 
 
 
-struct ResourceKeyView;
+struct AnimationEventHeader;
 /**
- * @behavior View of a resource entry exposing its key at offset 0x4.
+ * @behavior Header of the event section of an animation resource. Holds the event count at offset 0x4, and the event entries start eight bytes in.
  */
-struct ResourceKeyView {
-    char pad0[0x4];
-    s32 key;
+struct AnimationEventHeader {
+    s32 leadingWord; /* 0x0: not read by the animation code */
+    s32 eventCount; /* 0x4 */
 };
 
 
@@ -557,10 +557,6 @@ struct CollisionQuery;
 struct CollisionQuery {
     s32 w[7];
 };
-
-
-struct ResourceKeyView;
-typedef struct ResourceKeyView ResourceKeyView;
 
 
 #endif

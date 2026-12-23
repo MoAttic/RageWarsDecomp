@@ -80,17 +80,17 @@ Behavior:
 
 - Model blend record of an actor. Holds the kind, model index, blend target, effect offset, collision flags and options, material flags and height.
 
-### struct ResourceKeyView
+### struct AnimationEventHeader
 
 ```c
-struct ResourceKeyView
+struct AnimationEventHeader
 ```
 
 No docblock yet.
 
 Behavior:
 
-- View of a resource entry exposing its key at offset 0x4.
+- Header of the event section of an animation resource. Holds the event count at offset 0x4, and the event entries start eight bytes in.
 
 ### struct CollisionQuery
 

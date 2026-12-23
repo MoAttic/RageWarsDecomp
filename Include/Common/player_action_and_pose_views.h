@@ -19,7 +19,8 @@ struct Config;
 
 
 
-extern void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *player);
+struct Shared_PoseContext;
+extern void Playerai_ApplyRangedPitchToMatrix(void *matrix, struct Shared_PoseContext *poseEvent);
 
 struct EntryPlayerHasLinkedWorldFlagSix;
 /**
@@ -89,19 +90,6 @@ struct PlayerRangedPitchLimits {
     s8 lastEventIndex;
     char pad19[0x1A - 0x19 - sizeof(s8)];
     s8 pitchDivisor;
-};
-
-struct PlayerRangedPitchEventView;
-/**
- * @behavior Overlays an event record to expose its event index, the actor pointer and the pointer to the pitch limits.
- */
-struct PlayerRangedPitchEventView {
-    char pad0[0x4];
-    s32 eventIndex;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
-    void * actor;
-    char pad8[0x1C - 0x8 - sizeof(void*)];
-    void * pitchLimits;
 };
 
 extern float g_playerForceMarkerTilt;
@@ -184,9 +172,6 @@ extern void Playerai_ReleaseMarkerSlot(void *ownerActor, s32 *markerSlot);
 
 
 extern s32 Playerai_IsStateThreeUpperAnimationGroup(struct Player *player);
-
-struct PlayerRangedPitchEventView;
-typedef struct PlayerRangedPitchEventView PlayerRangedPitchEventView;
 
 extern void Playerai_UpdateActionTransitionBlend(struct Player *actor);
 

@@ -15,17 +15,15 @@ struct WorldTrigger;
 struct SceneLightVolume;
 struct Trigger;
 /**
- * View of a mesh with vertex colors.
+ * The model object of a lit model resource, a vertex count and the vertices that follow it.
  *
- * @behavior Exposes the record count at offset 4 and the records after it.
+ * @behavior Holds the vertices whose colors the light animation pulses and whose base colors are saved for it.
  */
-struct VertexColorMeshView {
-    u8 pad00[4];
-    s32 count;
-    u8 records[1];
-};
-typedef struct VertexColorMeshView VertexColorMeshView;
-struct TriggerTargetTransformView;
+typedef struct LitModelObject {
+    s32 leadingWord; /* 0x00: not read by the vertex color code */
+    s32 vertexCount; /* 0x04 */
+    Vtx vertices[1]; /* 0x08: vertexCount vertices follow */
+} LitModelObject;
 
 extern s32 Link_SumWorldSectionCounts(void);
 
@@ -60,8 +58,7 @@ typedef struct LinkTriggerRecord {
 
 
 
-struct VertexColorMeshView;
-void Link_AnimateVertexColors(struct VertexColorMeshView *object, u8 *colors);
+void Link_AnimateVertexColors(LitModelObject *object, u8 *colors);
 extern f32 Link_GetLightAnimationOffset(struct SceneLightVolume *link);
 extern s32 g_gameFrameCounter;
 #endif

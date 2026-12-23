@@ -692,9 +692,14 @@ static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Share
         *channel = menu->owner->controllerPort;
     }
 }
-/* Timer_SetSaveTrailerValue's body: store the snapshot checksum after the g_worldSnapshotNoteBytes bytes of note data. */
+/**
+ * Stores the snapshot checksum after the note bytes of the saved snapshot.
+ * @param offset Address of the snapshot.
+ * @param value Checksum to store.
+ * @behavior The checksum word follows the g_worldSnapshotNoteBytes bytes of note data, as Timer_SetSaveTrailerValue does.
+ */
 static __inline__ void pakSetChecksum_snapshotCheckeuropeansaveavailability(s32 offset, s32 value) {
-    ((struct PlayerPakTimerView *)(g_worldSnapshotNoteBytes + offset))->trailerValue = value;
+    ((SaveSnapshotTrailer *)(g_worldSnapshotNoteBytes + offset + offsetof(SaveSnapshot, name)))->checksum = value;
 }
 /* Opens the pak menu for a snapshot save: unless a message is pending (g_pakPlayerMessagePending), probes the channel's
    Controller Pak; a ready pak gets the save snapshot with its checksum and the note list (Snapshot_MarkSaveNotes),

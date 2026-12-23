@@ -216,7 +216,7 @@ extern s32 g_scene_UnpackImagesWithLowBoostEntry;
 extern struct Shared_SceneResources g_tutorialStatusBars;
 extern struct LevelActor *g_sceneSpecialActorTables[];
 extern unsigned char g_cResource_UnpackRequestEntry[];
-struct SceneActorCategoryListsView; struct ObjectSceneRegisterActorInSceneLists;
+struct ObjectSceneRegisterActorInSceneLists;
 struct WorldTrigger;
 extern s32 Scene_QueueTriggerTimer(struct Shared_World *world, struct WorldTrigger *trigger);
 extern const char g_gridBoundsAndSectionsIndexText[];

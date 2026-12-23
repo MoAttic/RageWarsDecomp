@@ -125,6 +125,9 @@ extern CNavData g_navigationGraph;
 
 
 
+/* The game settings record that holds the player settings array starting at the given address. */
+#define SETTINGS_GAME(playerSettingsBase) ((Shared_Game *)((playerSettingsBase) - offsetof(Shared_Game, playerSettings)))
+
 /**
  * Handles a player's death: records the kill, drops ammo pickups, starts the death state and effects and updates the round counters.
  * @param player Player that died.
@@ -215,23 +218,23 @@ void Playerai_HandlePlayerDeath(struct Player *player, void *attacker, s32 damag
         flow->count = (s32) (flow->count + 1);
         playersGlobal = (struct Shared_GlobalPlayers *)&g_playerViewRenderContext;
         if (playersGlobal->count > 0) {
-            settingsBase = &g_playerSettings;
+            settingsBase = (s8 *)&g_playerSettings;
             playerSettingsRecord = (struct Shared_PlayerSettingsRecord *)settingsBase;
             playerArrayOffset = 0;
 settings_loop:
             do {
                 roundPlayer = playersGlobal->players + playerArrayOffset;
                 if (playerSettingsRecord->active != 0) {
-                    if (((struct Shared_PlayerSettingsView *)settingsBase)->state == 1) {
-                    ((struct Player *)roundPlayer)->actorState = (s32) ((struct Shared_PlayerSettingsView *)settingsBase)->state;
+                    if (SETTINGS_GAME(settingsBase)->counters.m_nTalsetLives == 1) {
+                    ((struct Player *)roundPlayer)->actorState = (s32) SETTINGS_GAME(settingsBase)->counters.m_nTalsetLives;
                     Player_ResetPlayerForRound(roundPlayer, playerSettingsRecord->character, 1);
                     roundPlayerModel = ((struct Player *)roundPlayer)->definition;
                     ((struct ModelBlend *)roundPlayerModel)->flags = (s32) (((struct ModelBlend *)roundPlayerModel)->flags & ~4);
                     Actor_RequestActorState(&((struct Player *)roundPlayer)->actorParts[1], &((struct Player *)roundPlayer)->actorParts[1].behaviorFlags, 2);
-                    Player_PlacePlayerAtSpawnPoint(roundPlayer, ((struct Shared_PlayerSettingsView *)settingsBase)->effect, 0, 0);
+                    Player_PlacePlayerAtSpawnPoint(roundPlayer, SETTINGS_GAME(settingsBase)->playerSpawnSelector, 0, 0);
                     List_RemoveIntrusive(playersGlobal->controller, roundPlayer);
                     List_PrependIntrusive(&playersGlobal->effects, roundPlayer);
-                    } else if (((struct Shared_PlayerSettingsView *)settingsBase)->state < 3) {
+                    } else if (SETTINGS_GAME(settingsBase)->counters.m_nTalsetLives < 3) {
                         Player_PlacePlayerForRound(roundPlayer);
                     }
                 }
@@ -4147,11 +4150,11 @@ s32 Playerai_CountLocalActivePlayers(struct Context *context) {
  * @param newValue Value to store.
  * @behavior A record keeps its value and notes when the same value arrives twice in a row.
  */
-void Playerai_SetTrackedRecordValue(TrackedRecordValueView *record, int newValue) {
-    if (record->value == newValue) {
-        record->repeatedValue = 1;
+void Playerai_SetTrackedRecordValue(PlayerHudEffect *record, int newValue) {
+    if (record->owner == newValue) {
+        record->flags = 1;
     }
-    record->value = newValue;
+    record->owner = newValue;
 }
 
 /**
@@ -5617,27 +5620,27 @@ s32 Playerai_CountActivePlayers(char *object) {
  * @behavior A new player record starts in a known state, with default states, keys, vectors and scalars.
  */
 void Player_InitRecordDefaults(void *recordMemory) {
-    PlayerRecordDefaultsView *record = recordMemory;
+    PlayerHudEffect *record = recordMemory;
     float defaultFirst = k_playerRecordDefaultPair;
     float defaultSecond = *(float *)((char *)&k_playerRecordDefaultPair + 4);
     float vectorValue = k_playerRecordDefaultVectorValues;
     float vectorSecondValue = *(float *)((char *)&k_playerRecordDefaultVectorValues + 4);
     float scalarDefault = k_playerRecordDefaultScalar;
 
-    record->reservedStateOne = 0;
-    record->resetState = 0;
-    record->reservedStateTwo = 0;
-    record->secondKey = -1;
-    record->firstKey = -1;
-    record->reservedState = 0;
-    record->vectorState = 0;
-    record->scalarState = 0;
-    record->defaultFirstFloat = defaultFirst;
-    record->defaultSecondFloat = defaultSecond;
-    record->initialVectorX = vectorValue;
-    record->initialVectorY = vectorSecondValue;
-    record->initialVectorZ = vectorValue;
-    record->scalarValue = scalarDefault;
+    record->flags = 0;
+    record->state = 0;
+    record->count = 0;
+    record->owner = -1;
+    record->slot = -1;
+    record->mode = 0;
+    record->frame = 0;
+    record->phase = 0;
+    record->positionX = defaultFirst;
+    record->positionY = defaultSecond;
+    record->scaleX = vectorValue;
+    record->scaleY = vectorSecondValue;
+    record->scaleZ = vectorValue;
+    record->angle = scalarDefault;
 }
 
 /**

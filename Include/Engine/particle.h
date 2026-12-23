@@ -4,7 +4,6 @@
 struct Shared_Particle;
 extern void Particle_MarkCrowdedActor(s32 particleContext, struct Shared_Particle *actor, struct Shared_Particle **others, s32 count);
 #include "types.h"
-struct ParticleOwnerActorView;
 struct Shared_Particle;
 extern void Particle_FinishActorEffects(struct Shared_Particle *actor);
 #include "types.h"
@@ -236,9 +235,6 @@ extern const f32 g_particleLightMovementDistanceSquared;
 extern s32 g_lightingBufferIndex;
 extern CVector3 g_particlePrimaryContactPosition;
 extern CVector3 g_particleSecondaryContactPosition;
-struct ParticleKindListView;
-struct ParticleKindListView;
-struct ParticleKindListView;
 struct ActorParticleMarkCrowdedActor;
 struct ParticleDrawWorld; struct GameplayCamera;
 extern void Particle_UpdateTypedMotion(struct Shared_Particle *particle);

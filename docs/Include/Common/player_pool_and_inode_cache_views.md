@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_message_menu.md) | [Up](../../Home.md) | [Next](player_record_and_fragtag_views.md)
+[Prev](player_message_menu.md) | [Up](../../Home.md) | [Next](player_score_table.md)
 
 # player_pool_and_inode_cache_views
 

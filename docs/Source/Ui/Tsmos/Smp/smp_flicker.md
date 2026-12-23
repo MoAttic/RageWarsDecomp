@@ -97,7 +97,7 @@ Parameters:
 ### SmpFlicker_RestoreFlickerValue
 
 ```c
-void SmpFlicker_RestoreFlickerValue(struct FlickerRestoreView *source);
+void SmpFlicker_RestoreFlickerValue(struct FlickerUpdateState *source);
 ```
 
 Puts the widget back to its restore value and clears the pending flag.

@@ -32,18 +32,6 @@ Behavior:
 
 - Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
 
-### struct PlayerRangedPitchEventView
-
-```c
-struct PlayerRangedPitchEventView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays an event record to expose its event index, the actor pointer and the pointer to the pitch limits.
-
 ### struct Actor126
 
 ```c

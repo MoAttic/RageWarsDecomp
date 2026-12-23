@@ -891,11 +891,11 @@ void SetN64_SetFrameDirection(Frame *frame, CVector3 *directionStorage) {
  * @param fourth Receives the fourth scalar.
  * @param second Receives the second scalar.
  */
-void SetN64_GetRecordOutputs(RecordOutputFieldsView *source, int *word, float *third, float *fourth, float *second) {
-    *word = source->outputWord;
-    *second = source->secondScalar;
-    *third = source->thirdScalar;
-    *fourth = source->fourthScalar;
+void SetN64_GetRecordOutputs(Player *source, int *word, float *third, float *fourth, float *second) {
+    *word = source->actorMotionWords[1];
+    *second = source->pos.z;
+    *third = source->pos.x;
+    *fourth = source->pos.y;
 }
 
 #if defined(VERSION_US)
@@ -2312,7 +2312,7 @@ void SetN64_DrawRoundTimeoutSession(GameSession *session) {
 
 void SetN64_ResetSceneForIntro(void *owner) {
     s8 *menuDataBase;
-    IntroBackdropStateView *menuObjectBase;
+    ScreenMessageOwner *menuObjectBase;
     int memoryBytes;
 
     SoundElement_SetMusicPlaybackEnabled(0);
@@ -2327,7 +2327,7 @@ void SetN64_ResetSceneForIntro(void *owner) {
     Scene_LoadLevelResources(&g_world, 0, 0);
     menuObjectBase = ((s8 *)(&g_gameSettings.counters)) - (offsetof(Shared_MenuData, game.counters) - offsetof(Shared_MenuData, object));
     Pools_ResetActorPools(menuObjectBase, 1);
-    (menuObjectBase)->poolClearedWord = 0;
+    (menuObjectBase)->self.monochrome = 0;
     Textload_SetTextureEffect(0);
 }
 

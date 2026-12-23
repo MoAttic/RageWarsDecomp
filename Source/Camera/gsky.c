@@ -876,32 +876,32 @@ f32 Gsky_SampleShakeWave(struct Wave *wave) {
  * @behavior A shake record starts quiet, with no offset and all three channels idle.
  */
 void Gsky_InitializeShakeRecord(void *channelRecord) {
-    struct CameraShakeRecordView *o = channelRecord;
-    struct Channel *channel0;
-    struct Channel *channel1;
-    struct Channel *channel2;
+    CShake *o = channelRecord;
+    CShakeAxis *channel0;
+    CShakeAxis *channel1;
+    CShakeAxis *channel2;
     f32 diag;
 
     diag = k_screenMessageWaveDefault;
-    channel0 = &o->channels[0];
-    o->triple.x = 0;
-    o->triple.y = 0;
-    o->triple.z = 0;
-    o->value = diag;
-    channel0->level = 0;
-    channel0->state[0] = 0;
-    channel0->state[1] = 0;
-    channel0->state[2] = 0;
-    channel1 = &o->channels[1];
-    channel2 = &o->channels[2];
-    channel1->level = 0;
-    channel1->state[0] = 0;
-    channel1->state[1] = 0;
-    channel1->state[2] = 0;
-    channel2->level = 0;
-    channel2->state[0] = 0;
-    channel2->state[1] = 0;
-    channel2->state[2] = 0;
+    channel0 = &o->x;
+    o->m_vPos.x = 0;
+    o->m_vPos.y = 0;
+    o->m_vPos.z = 0;
+    o->m_Radius = diag;
+    channel0->value = 0;
+    channel0->m_LastShake = 0;
+    channel0->m_Amp = 0;
+    channel0->m_Angle = 0;
+    channel1 = &o->y;
+    channel2 = &o->z;
+    channel1->value = 0;
+    channel1->m_LastShake = 0;
+    channel1->m_Amp = 0;
+    channel1->m_Angle = 0;
+    channel2->value = 0;
+    channel2->m_LastShake = 0;
+    channel2->m_Amp = 0;
+    channel2->m_Angle = 0;
 }
 
 /* Configures a shake record: stores the triple and the value, and gives each of its three channels the same
@@ -918,16 +918,16 @@ void Gsky_InitializeShakeRecord(void *channelRecord) {
  * @param triple Record triple.
  * @behavior A shake record shakes along three axes with one strength and one wave kind.
  */
-void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 second, f32 third, f32 value, s32 mode,
-                   Triple triple) {
-    record->triple = triple;
-    record->value = value;
-    record->channels[0].mode = mode;
-    record->channels[1].mode = mode;
-    record->channels[2].mode = mode;
-    record->channels[0].level = first * k_screenMessageChannelLevelScale;
-    record->channels[1].level = second * k_screenMessageChannelLevelScale;
-    record->channels[2].level = third * k_screenMessageChannelLevelScale;
+void Gsky_SetShakeRecord(CShake *record, f32 first, f32 second, f32 third, f32 value, s32 mode,
+                   CVector3 triple) {
+    record->m_vPos = triple;
+    record->m_Radius = value;
+    record->x.mode = mode;
+    record->y.mode = mode;
+    record->z.mode = mode;
+    record->x.value = first * k_screenMessageChannelLevelScale;
+    record->y.value = second * k_screenMessageChannelLevelScale;
+    record->z.value = third * k_screenMessageChannelLevelScale;
 }
 
 /**

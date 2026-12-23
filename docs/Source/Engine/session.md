@@ -28,18 +28,6 @@ Behavior:
 
 - Holds the draw model and animation update flags, the resource allocation mode, the model handle and the list of recycled models.
 
-### struct RecordOutputFieldsView
-
-```c
-struct RecordOutputFieldsView
-```
-
-Record whose output fields SetN64_GetRecordOutputs reads.
-
-Behavior:
-
-- Holds the second, third and fourth scalar and the output word of the record.
-
 ### struct SessionHandlerRow
 
 ```c
@@ -75,18 +63,6 @@ Counter fields of a session record.
 Behavior:
 
 - Holds the first counter and the transition active flag.
-
-### struct IntroBackdropStateView
-
-```c
-struct IntroBackdropStateView
-```
-
-Intro backdrop state.
-
-Behavior:
-
-- Holds the word that records whether the backdrop pool was cleared.
 
 ## Functions
 
@@ -539,7 +515,7 @@ Parameters:
 ### SetN64_GetRecordOutputs
 
 ```c
-void SetN64_GetRecordOutputs(RecordOutputFieldsView *source, int *word, float *third, float *fourth, float *second);
+void SetN64_GetRecordOutputs(Player *source, int *word, float *third, float *fourth, float *second);
 ```
 
 Copy four scalar fields from the source into output pointers.

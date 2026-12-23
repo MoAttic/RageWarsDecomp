@@ -8,9 +8,9 @@ void alSndpStop(ALSndPlayer *soundPlayer) {
     s32 soundStateBase;
     ALSndpEvent stopEvent;
 
-    soundStateBase = ((SoundPlayerEventStateView *)soundPlayer)->eventTime;
+    soundStateBase = (s32)soundPlayer->sndState;
     stopEvent.common.type = 1;
-    stopEvent.common.state = (void *)(soundStateBase + (((SoundPlayerEventStateView *)soundPlayer)->frameSampleCount * 0x30));
-    alEvtqPostEvent(&((SoundPlayerEventStateView *)soundPlayer)->events, &stopEvent, 0);
+    stopEvent.common.state = (void *)(soundStateBase + (soundPlayer->target * 0x30));
+    alEvtqPostEvent(&soundPlayer->evtq, &stopEvent, 0);
 }
 

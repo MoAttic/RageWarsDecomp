@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](material_records.md) | [Up](../../Home.md) | [Next](particle_spawninterpolatedtrail.md)
+[Prev](material_color_and_fog_views.md) | [Up](../../Home.md) | [Next](particle_spawninterpolatedtrail.md)
 
 # movingai
 

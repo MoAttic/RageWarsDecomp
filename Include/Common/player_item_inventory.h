@@ -24,8 +24,6 @@ typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 
 
 
-struct ControllerPortView;
-
 struct ControllerPakDialogContext;
 
 struct MultiplayerAvailabilityItem;

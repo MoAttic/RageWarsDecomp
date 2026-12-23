@@ -92,18 +92,6 @@ Behavior:
 
 - Holds the index of the pan envelope at offset 0xC.
 
-### struct VoicePanContextView
-
-```c
-struct VoicePanContextView
-```
-
-Sound engine fields the pan code reads.
-
-Behavior:
-
-- Holds the random pan byte and the address of the listener camera.
-
 ## Functions
 
 None.

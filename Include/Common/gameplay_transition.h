@@ -14,21 +14,6 @@ struct Shared_PickupAmmoDefinition;
 
 #include "Common/aiprofile.h"
 
-typedef struct Shared_PlayerSettingsView Shared_PlayerSettingsView;
-/**
- * @behavior Partial view of a player record used during round transitions, exposing character, active flag, effect and state.
- */
-struct Shared_PlayerSettingsView {
-    char pad0[0x80];
-    s8 character; /* 0x80 */
-    char pad81[0x14];
-    u8 active; /* 0x95 */
-    char pad96[0x46A];
-    s32 effect; /* 0x500 */
-    char pad504[0xA0];
-    s32 state; /* 0x5A4 */
-};
-
 #include "Common/gameplay_settings.h"
 #include "Ai/Player/player_resetplayerforround.h"
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"

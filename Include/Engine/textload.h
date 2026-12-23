@@ -15,7 +15,8 @@ typedef struct Request Request;
 
 
 struct ResidentSlot;
-extern void Scene_LocateTextureResource(struct SceneCounterPairView *world, s32 sectionIndex, s32 *resourceAddressOutput, s32 *sectionSizeOut);
+struct Shared_World;
+extern void Scene_LocateTextureResource(struct Shared_World *world, s32 sectionIndex, s32 *resourceAddressOutput, s32 *sectionSizeOut);
 
 extern int TextLoad_GetArtsendPrimaryButtonMask(void);
 

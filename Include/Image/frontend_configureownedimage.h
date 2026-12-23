@@ -2,7 +2,7 @@
 #define IMAGE_FRONTEND_CONFIGUREOWNEDIMAGE_H
 #include "types.h"
 #include "Common/texture.h"
-struct SwizzledImageView;
+struct Config;
 
-extern void Image_SwizzleImage(struct SwizzledImageView *image);
+extern void Image_SwizzleImage(struct Config *image);
 #endif

@@ -617,10 +617,10 @@ void __CSPHandleMetaMsg(void *sequencePlayer, CompressedSequenceMetaEvent *metaE
         if (metaEvent->metaType != 0x51) {
             return;
         }
-        scale = ((CompressedSequenceTempoAndQueueView *)(sequencePlayer))->uspt;
+        scale = ((ALSeqPlayer *)sequencePlayer)->uspt;
         __setUsptFromTempo(sequencePlayer,
                       (f32)((metaEvent->tempoHigh << 16) | (metaEvent->tempoMid << 8) | metaEvent->tempoLow));
-        node = ((struct CompressedSequenceAllocatedEventsView *) ((char *) sequencePlayer))->link;
+        node = (CompressedSequenceEventNode *)((ALSeqPlayer *)sequencePlayer)->evtq.allocList.next;
         while (node != 0) {
             next = ((struct CompressedSequenceEventLink *) ((char *) node))->link;
             total += node->value;
@@ -646,8 +646,8 @@ void __CSPHandleMetaMsg(void *sequencePlayer, CompressedSequenceMetaEvent *metaE
         node = head;
         while (node != 0) {
             next = node->prev;
-            node->value = (node->value / scale) * ((CompressedSequenceTempoAndQueueView *)(sequencePlayer))->uspt;
-            __CSPRepostEvent(&((CompressedSequenceTempoAndQueueView *)(sequencePlayer))->evtq, node);
+            node->value = (node->value / scale) * ((ALSeqPlayer *)sequencePlayer)->uspt;
+            __CSPRepostEvent(&((ALSeqPlayer *)sequencePlayer)->evtq, node);
             node = next;
         }
     }

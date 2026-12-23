@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](confirming_controller.md) | [Up](../../Home.md) | [Next](ovlgame_initializedynamiclightpool.md)
+[Prev](../Multi/setup_setupnamespinner.md) | [Up](../../Home.md) | [Next](ovlgame_initializedynamiclightpool.md)
 
 # menu_handlesessionoptionpage
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [confirming_controller](confirming_controller.md)
+- Uses: none
 - Used By: [volume](../../Source/Engine/volume.md), [Source/Menu/Items/player](../../Source/Menu/Items/player.md), [sessionoptions](../../Source/Menu/sessionoptions.md)
 - Related Blobs: none

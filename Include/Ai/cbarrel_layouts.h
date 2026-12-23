@@ -47,7 +47,7 @@ typedef struct DestBarrelUpdateActorController {
     char pad64[0x69];
     u8 timer;
     char padce[0x2E];
-    CompactOptionsPageView *aux;
+    s32 *aux;
     char pad100[8];
     void (*callback)(SourceBarrelUpdateActorController *, struct DestBarrelUpdateActorController *);
 } DestBarrelUpdateActorController;

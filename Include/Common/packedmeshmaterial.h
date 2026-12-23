@@ -37,8 +37,7 @@ typedef struct MeshMaterial {
 struct Shared_Particle;
 
 
-struct RncCompressedResourceHeaderView;
-typedef struct RncCompressedResourceHeaderView RncCompressedResourceHeaderView;
+struct RncHeader;
 
 
 
@@ -70,7 +69,7 @@ struct ResourcePayloadSize;
 
 
 
-struct RncCompressedResourceHeaderView;
+struct RncHeader;
 
 
 

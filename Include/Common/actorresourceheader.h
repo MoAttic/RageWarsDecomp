@@ -97,20 +97,6 @@ struct Scratch {
     char matrix[64];
 };
 
-struct BoneTwistSourceView;
-/**
- * @behavior View of the source of a bone twist. Exposes the remaining charges, the owner index and the world position.
- */
-struct BoneTwistSourceView {
-    char pad0[0x12];
-    s8 charges;
-    char pad13;
-    s8 owner;
-    char pad15[3];
-    CVector3 position;
-};
-
-
 struct Scratch;
 typedef struct Scratch Scratch;
 
@@ -127,10 +113,6 @@ struct Camera {
     char pad1[4];
     s32 style;
 };
-
-
-struct BoneTwistSourceView;
-typedef struct BoneTwistSourceView BoneTwistSourceView;
 
 
 extern const float g_actorDefaultOffsetValue;

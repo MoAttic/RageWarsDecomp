@@ -12,16 +12,20 @@ struct ResourcePayloadSize {
 };
 typedef struct ResourcePayloadSize ResourcePayloadSize;
 /**
- * Header of a compressed resource.
- * @behavior The loader reads the method, the decoded size and the packed size of a compressed resource through this layout.
+ * Header of a Rob Northen compressed resource.
+ * @behavior The loader reads the method, the decoded size and the packed size of a compressed resource through this layout, and the packed stream starts at the payload byte.
  */
-struct RncCompressedResourceHeaderView {
+struct RncHeader {
     s32 magicAndMethod;
     s32 decodedByteCount;
     s32 packedByteCount;
-    char pad8[0x6];
+    u16 decodedChecksum;
+    u16 packedChecksum;
+    u8 leeway;
+    u8 chunkCount;
     s8 payloadStart;
 };
+typedef struct RncHeader RncHeader;
 struct EffectSystem;
 struct CVector3_t;
 void Particle_AverageOwnerEffectPositions(struct EffectSystem *effectSystem, s32 ownerId, CVector3 *averagePositionOut);

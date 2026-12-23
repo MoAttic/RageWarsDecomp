@@ -20,18 +20,6 @@ Behavior:
 
 - Quaternion with x, y, z and w float components.
 
-### struct CompactOptionsPageView
-
-```c
-struct CompactOptionsPageView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a compact options page exposing its flag word at offset 0xC.
-
 ### struct Hook
 
 ```c
@@ -127,18 +115,6 @@ No docblock yet.
 Behavior:
 
 - Weapon action record holding a 16-bit action code and padding to 0x18 bytes.
-
-### struct SliderTransitionView
-
-```c
-struct SliderTransitionView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a slider exposing its transition mode state at offset 0x58.
 
 ### struct Owner
 

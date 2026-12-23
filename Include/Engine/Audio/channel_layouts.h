@@ -30,7 +30,10 @@ typedef struct SoundEngine {
     s16 priorityTable;
     char pad2B8E[2];
     s32 f2B90;
-    char pad2B94[0x2BAC - 0x2B94];
+    s8 randomPan; /* 0x2B94 */
+    char pad2B95[0x2B98 - 0x2B95];
+    s32 listenerCameraAddress; /* 0x2B98 */
+    char pad2B9C[0x2BAC - 0x2B9C];
     s32 f2BAC;
     char pad2BB0[0x2BBC - 0x2BB0];
     f32 f2BBC;
@@ -96,7 +99,6 @@ typedef struct {
 } VoiceEnvelopeBlock;
 typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
 typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
-typedef struct VoicePanContextView VoicePanContextView;
 /**
  * Pan envelope state of a voice.
  *
@@ -118,7 +120,7 @@ struct VoicePanEnvelopeState {
     char pad9C[0xA8 - 0x9C - sizeof(f32)];
     s32 trackId;
     char padA8[0xB0 - 0xA8 - sizeof(s32)];
-    VoicePanContextView *context;
+    SoundEngine *context;
     char padB0[0xC0 - 0xB0 - sizeof(void*)];
     s32 fixedPan;
 };
@@ -130,16 +132,5 @@ struct VoicePanEnvelopeState {
 struct SoundPanEnvelopeDescriptor {
     char pad0[0xC];
     s16 panEnvelopeIndex;
-};
-/**
- * Sound engine fields the pan code reads.
- *
- * @behavior Holds the random pan byte and the address of the listener camera.
- */
-struct VoicePanContextView {
-    char pad0[0x2B94];
-    s8 randomPan;
-    char pad2B94[0x2B98 - 0x2B94 - sizeof(s8)];
-    s32 listenerCameraAddress;
 };
 #endif
