@@ -57,9 +57,13 @@ static inline s32 read_scaled_delta(s32 width, s32 shift) {
     return value * (1 << shift);
 }
 
-/* Decodes count samples: each group of 4 takes a 6-bit predictor code (2-bit coefficient pair
- * index, 4-bit shift) from the control stream, each sample a 3-bit delta from the sample stream.
- * The scaled delta plus the two-tap prediction is integrated into a running sample clamped to 16 bits. */
+/**
+ * Decodes one channel of three-bit delta samples into 16-bit audio.
+ *
+ * @behavior Each group of 4 samples takes a 6-bit predictor code (2-bit coefficient pair index, 4-bit shift) from the control stream, and each sample takes a 3-bit delta from the sample stream. The scaled delta plus the two-tap prediction is integrated into a running sample clamped to 16 bits.
+ * @param out Destination for count 16-bit samples.
+ * @param count Number of samples to decode.
+ */
 void Curve_DecodeThreeBitSamples(s16 *out, s32 count) {
     s32 previous = 0;
     s32 older = 0;
@@ -106,7 +110,15 @@ void Curve_DecodeThreeBitSamples(s16 *out, s32 count) {
     }
 }
 
-/* Initializes the packed control and sample bit streams, then decodes each output channel. */
+/**
+ * Decodes a packed multi-channel curve block.
+ *
+ * @behavior Reads the big-endian sample count, starts the shared sample bit stream after the control bits, then restarts the control stream for each channel and decodes it with Curve_DecodeThreeBitSamples.
+ * @param channels Array of channelCount output buffer pointers, one per channel.
+ * @param encoded Packed block starting with the 16-bit sample count.
+ * @param channelCount Number of channels to decode.
+ * @return Samples decoded per channel.
+ */
 s32 Curve_DecodePackedChannels(s32 *channels, void *encoded, s32 channelCount) {
     u8 *packed = (u8 *)encoded;
     s32 sampleCount;

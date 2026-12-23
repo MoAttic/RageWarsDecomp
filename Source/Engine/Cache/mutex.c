@@ -2,10 +2,15 @@
 
 /* MUTEX.CPP */
 
-/* Steps an object's nesting count up and back down while it is nonzero, each step bracketed by __osDisableInt_Mutex and __osRestoreInt: going up past one calls osRecvMesg_Mutex, and coming down to anything but zero calls osSendMesg_Mutex. */
 #include "Engine/Cache/mutex_layouts.h"
 #include "Engine/Cache/mutex.h"
 
+/**
+ * Waits for a mutex-like object to be released.
+ *
+ * @behavior Returns at once when the nesting depth is zero. Otherwise it raises the depth with interrupts disabled and blocks on the object's message queue when the depth passes one. It then lowers the depth the same way and posts a message when the depth is not back at zero.
+ * @param obj Object holding the nesting depth and its message queue.
+ */
 void Mutex_WaitUntilReleased(Object *obj) {
     s32 mask;
     s32 mask2;
@@ -29,6 +34,12 @@ void Mutex_WaitUntilReleased(Object *obj) {
     __osRestoreInt(mask2);
 }
 
+/**
+ * Prepares the lock of a menu rules block.
+ *
+ * @behavior Clears the locked flag and creates the block's one-slot message queue.
+ * @param menuRules Rules block holding the lock flag and message queue.
+ */
 void Mutex_InitializeQueueLock(MenuRules *menuRules) {
     menuRules->locked = 0;
     osCreateMesgQueue(menuRules, &menuRules->message, 1);

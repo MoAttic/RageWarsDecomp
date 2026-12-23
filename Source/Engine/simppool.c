@@ -5,11 +5,15 @@
 
 /* SIMPPOOL.CPP */
 
-/* Opens the idle-time prompt when allowed and reports whether the pause input remains active. */
-
-
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
 
+/**
+ * Opens the idle-time prompt when allowed and reports whether the pause input remains active.
+ *
+ * @behavior When no match message is live and the cinema sequence window is open with request 120, it opens the prompt once unless the request suppresses it, and asks the camera to refresh. It returns 1 when the playback pause state is set and the prompt step or the settings counter allows it.
+ * @param request Sequence prompt request holding the suppress flag.
+ * @return 1 when the pause input remains active, otherwise 0.
+ */
 s32 Simppool_CheckSequencePromptRequest(struct SequencePromptRequestView *request) {
     s32 unusedInteger1;
     Prompt *prompt;
@@ -38,6 +42,11 @@ block_7:
 struct Context;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US) || defined(VERSION_US_REV1)
+/**
+ * Clears the rumble pool and resets every player controller.
+ *
+ * @behavior Frees all nodes of the controller rumble pool, then resets the player controllers against the player view render context.
+ */
 void Simppool_ResetEffectsAndControllers(void) {
     Rumble_FreeAllPoolNodes(&g_controllerRumblePool);
     Playerai_ResetPlayerControllers(&g_playerViewRenderContext);

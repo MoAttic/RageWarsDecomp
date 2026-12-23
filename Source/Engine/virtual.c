@@ -3,7 +3,11 @@
 
 
 #if defined(VERSION_DE)
-/** Perform no operation. */
+/**
+ * Region lifecycle hook with no work to do in this version.
+ *
+ * @behavior Returns at once and touches no state.
+ */
 void Virtual_RegionLifecycleNoOp(void) {
 }
 #endif

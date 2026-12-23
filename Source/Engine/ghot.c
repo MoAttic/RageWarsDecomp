@@ -6,9 +6,16 @@
 
 /* GHOT.CPP */
 
-/* Attachment event dispatch. Reference logic/order adapted to current symbols and shared types. */
-
-
+/**
+ * Spawns the effects attached to an actor's model.
+ *
+ * @behavior Walks the attachment list and skips each entry whose effect mask does not match the actor render flags. It places the entry at its node matrix position and spawns the effect the mask selects. Mask 64 spawns the attack particle groups only for the matching actor poses, and masks 0x10000000, 0x800000 and 0x1000000 store a second position or a particle life range instead.
+ * @param effectAttachments First attachment entry.
+ * @param attachmentsRemaining Number of entries to walk.
+ * @param attachmentMatrices Node matrices that place each entry.
+ * @param actor Actor that owns the attachments.
+ * @param attachmentNodes Node table giving the byte stride and node kind.
+ */
 void Ghot_DispatchAttachmentEffects(ModelAttachmentEffect *effectAttachments, s32 attachmentsRemaining, struct MatrixF *attachmentMatrices, LevelActor *actor, AttachmentTable *attachmentNodes) {
     Triple pos;
     Triple mapped;
