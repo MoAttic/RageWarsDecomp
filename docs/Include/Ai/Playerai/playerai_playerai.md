@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Player/playerai_entermovingsequencestate_data.md) | [Up](../../../Home.md) | [Next](../Weapon/weapon.md)
+[Prev](../Nav/Patrol/patrol.md) | [Up](../../../Home.md) | [Next](../Weapon/weapon.md)
 
 # playerai_playerai
 

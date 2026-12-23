@@ -16,7 +16,7 @@
  * @param view Clip view giving the fan points and the clip plane.
  * @behavior A sky effect appears as a see through fan of one texture, cut off at the view plane so nothing draws behind the camera.
  */
-void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view) {
+void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view) {
     AnimationInfo animation;
     CVector3 points[5];
     f32 red[5], green[5], blue[5], alpha[5];
@@ -80,8 +80,8 @@ void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view) {
             }
             below = 1;
             depth = object->depth;
-            if (!(view->fan[0].y < (view->fan[1].y + view->fan[2].y + view->fan[3].y + view->fan[4].y) * 0.25f)) below = 0;
-            distance = view->fan[0].y - depth;
+            if (!(view->corners[0].y < (view->corners[1].y + view->corners[2].y + view->corners[3].y + view->corners[4].y) * 0.25f)) below = 0;
+            distance = view->corners[0].y - depth;
             fade = descriptor->alpha;
             if (distance < 0.0f) distance = -distance;
             if (distance < descriptor->fadeDepth) {
@@ -92,16 +92,16 @@ void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view) {
             }
             fade *= object->throttle * object->opacity;
             for (i = 0; i < 5; i++) {
-                points[i].x = view->fan[i].x;
+                points[i].x = view->corners[i].x;
                 points[i].y = depth;
-                points[i].z = view->fan[i].z;
+                points[i].z = view->corners[i].z;
                 red[i] = i == 0 ? center[0] : rim[0];
                 green[i] = i == 0 ? center[1] : rim[1];
                 blue[i] = i == 0 ? center[2] : rim[2];
                 alpha[i] = i == 0 ? fade : 0.0f;
             }
             for (i = 1; i < 5; i++) {
-                t = Visdata_GetPlaneSegmentFraction(view->clipPlane, &points[0].x, &points[i].x);
+                t = Visdata_GetPlaneSegmentFraction(&view->clipPlanes[2].x, &points[0].x, &points[i].x);
                 if (t >= 0.0f && t < 1.0f) {
                     points[i].x = points[0].x + t * (points[i].x - points[0].x);
                     points[i].z = points[0].z + t * (points[i].z - points[0].z);
@@ -353,7 +353,7 @@ void Sky_UpdateSceneEffects(Scene *scene, GameplayCamera *host) {
  * @param view Clip view giving the depth and the hidden flag.
  * @behavior Sky effects are drawn from the far group to the near group around the view, so nearer ones cover farther ones.
  */
-void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
+void Sky_DrawDepthSortedSceneEffects(Scene *scene, GameplayCamera *view) {
     SkyLayerRuntime *near[4];
     SkyLayerRuntime *far[4];
     SkyLayerRuntime *object;
@@ -361,7 +361,7 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
     s32 farCount;
     s32 i;
 
-    if (scene->activeObjects.count == 0 || view->hidden != 0) {
+    if (scene->activeObjects.count == 0 || view->monochrome != 0) {
         return;
     }
     gDPPipeSync(g_displayListCursor++);
@@ -380,7 +380,7 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view) {
     nearCount = 0;
     farCount = 0;
     for (object = scene->activeObjects.head; object != 0; object = object->next) {
-        if (object->depth > view->depth) {
+        if (object->depth > view->position.y) {
             near[nearCount++] = object;
         } else {
             far[farCount++] = object;

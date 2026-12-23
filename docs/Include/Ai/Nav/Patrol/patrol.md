@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../searchnode.md) | [Up](../../../../Home.md) | [Next](../../Player/playerai_entermovingsequencestate_data.md)
+[Prev](../searchnode.md) | [Up](../../../../Home.md) | [Next](../../Playerai/playerai_playerai.md)
 
 # patrol
 

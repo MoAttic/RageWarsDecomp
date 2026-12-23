@@ -536,18 +536,6 @@ Behavior:
 
 - Patrol view of an actor that reaches its PatrolPlayer at offset 0x1D8.
 
-### struct PickupGoalControllerView
-
-```c
-struct PickupGoalControllerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Bot controller view for pickup goals that exposes the search key, selected node, node history, current goal and goal set.
-
 ### struct Plan
 
 ```c

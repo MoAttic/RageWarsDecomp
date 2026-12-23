@@ -433,7 +433,7 @@ Parameters:
 ### Nav_SelectPickupGoal
 
 ```c
-s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller);
+s32 Nav_SelectPickupGoal(AiController *controller);
 ```
 
 Selects the pickup goal for the controller's goal set, searches a route to it and stores the route and goal.

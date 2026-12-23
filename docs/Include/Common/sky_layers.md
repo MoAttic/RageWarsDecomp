@@ -44,18 +44,6 @@ Behavior:
 
 - Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
 
-### struct ClipView
-
-```c
-struct ClipView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Camera clip view with index, hidden flag, depth, view projection matrix, five fan vectors and a clip plane.
-
 ## Functions
 
 None.

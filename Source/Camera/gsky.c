@@ -1279,7 +1279,7 @@ extern f32 Gu_Sqrtf(f32);
  * @param flareFlags Flare flags, unused.
  * @behavior A line of up to seven flare sprites stretches from a light toward the screen center, and it fades as the light nears the edge.
  */
-void Sky_DrawLensFlare(ClipView *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags) {
+void Sky_DrawLensFlare(GameplayCamera *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags) {
     FlareRadii radii = k_lensFlareRadii;
     FlareAlphas alphas = k_lensFlareAlphas;
     FlareColors colors = k_lensFlareColors;
@@ -1287,7 +1287,7 @@ void Sky_DrawLensFlare(ClipView *actor, f32 x, f32 y, f32 intensity, s32 special
     f32 bottom, right, left, top, edge, width, half, alpha;
     Gfx *gfx;
     s32 i;
-    if (intensity == 0.0f || actor->hidden) return;
+    if (intensity == 0.0f || actor->monochrome) return;
     dx = g_hudReferenceViewportWidth / 2 - x;
     dy = g_hudReferenceViewportHeight / 2 - y;
     gfx = g_displayListCursor++;
@@ -1361,7 +1361,7 @@ extern s32 Geometry_SetModePreset(s32);
  * @param screenX Receives the screen x pixel.
  * @param screenY Receives the screen y pixel.
  */
-static inline void ProjectToScreen(ClipView *view, CVector3 *point, f32 *screenX, f32 *screenY) {
+static inline void ProjectToScreen(GameplayCamera *view, CVector3 *point, f32 *screenX, f32 *screenY) {
     CVector3 value;
     f32 half;
     Graphu64_ProjectPoint(view->viewProjection, point, &value);
@@ -1375,7 +1375,7 @@ static inline void ProjectToScreen(ClipView *view, CVector3 *point, f32 *screenX
  * @param view Clip view whose index selects the visibility mask.
  * @behavior Every lit light in sight gets its lens flare on the view.
  */
-void Gsky_DrawObjectFlares(ClipView *view) {
+void Gsky_DrawObjectFlares(GameplayCamera *view) {
     Gfx **gfx = &g_displayListCursor;
     Gfx *g;
     Shared_Particle *source;

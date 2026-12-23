@@ -392,8 +392,8 @@ void SpawnAI_InitializeActorDispatch(void *levelActor, void *actorMotionState) {
  * @param action Action record that receives the delay, timer and duration.
  * @behavior An eligible spawner waits a random time before acting and then acts for the duration of its descriptor.
  */
-void SpawnAI_InitializeActionDelay(ActorTriggerDescriptorView *actor, Action *action) {
-    ActionInfo *info = &actor->desc->info;
+void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
+    ActionInfo *info = &((ActorActionDescriptor *)actor->definition)->info;
     if ((info->flags & 0x10) && (g_gameSettings.local == 0 || g_gameSettings.mode1E != 1)) {
         actor->flags &= ~0x100;
         return;
@@ -401,7 +401,7 @@ void SpawnAI_InitializeActionDelay(ActorTriggerDescriptorView *actor, Action *ac
     action->delay = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
     action->timer = 0;
     action->duration = info->duration;
-    if (actor->model == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
+    if (actor->type == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
     Actor_RequestActorState(actor, action, 0);
     if (!(info->flags & 0x10) || g_gameSettings.mode1E == 1) return;
     actor->flags &= ~0x100;

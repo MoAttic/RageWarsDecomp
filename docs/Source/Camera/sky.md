@@ -15,7 +15,7 @@ None.
 ### Sky_DrawClippedEffectFan
 
 ```c
-void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, ClipView *view);
+void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view);
 ```
 
 Clips a five point fan against the view plane and draws it as a textured translucent fan at the effect object's depth.
@@ -82,7 +82,7 @@ Parameters:
 ### Sky_DrawDepthSortedSceneEffects
 
 ```c
-void Sky_DrawDepthSortedSceneEffects(Scene *scene, ClipView *view);
+void Sky_DrawDepthSortedSceneEffects(Scene *scene, GameplayCamera *view);
 ```
 
 Sets the display list state for sky effects, then draws the active effects sorted into a near and a far group around the view depth.

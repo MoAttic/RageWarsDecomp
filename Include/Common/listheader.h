@@ -41,20 +41,6 @@ struct Lists18;
 typedef struct Lists18 Lists18;
 
 
-struct LinkTriggerMessageView;
-/**
- * @behavior Partial view of a trigger message exposing the platform index, sequence identifier, message kind and message state.
- */
-struct LinkTriggerMessageView {
-    char pad0[0x4];
-    u16 platformIndex;
-    char pad4[0xA - 0x4 - sizeof(u16)];
-    u16 sequenceId;
-    char padA[0x11 - 0xA - sizeof(u16)];
-    u8 messageKind;
-    char pad11[0x12 - 0x11 - sizeof(u8)];
-    u8 messageState;
-};
 
 
 struct Trigger;
@@ -95,8 +81,6 @@ extern void Lists_InitFromPool(struct ListHeader *lists, void *pool, s32 stride,
 
 
 
-struct LinkTriggerMessageView;
-typedef struct LinkTriggerMessageView LinkTriggerMessageView;
 
 
 struct Trigger;

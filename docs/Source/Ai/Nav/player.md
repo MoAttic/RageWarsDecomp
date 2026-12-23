@@ -119,7 +119,7 @@ Parameters:
 ### Nav_SteerTowardPoint
 
 ```c
-f32 Nav_SteerTowardPoint(PlayerAimBrainView *brain, CVector3 *target, f32 rate, f32 offset);
+f32 Nav_SteerTowardPoint(AiController *brain, CVector3 *target, f32 rate, f32 offset);
 ```
 
 Turns the player toward a point with a steer value chosen by the heading error and sets the aim pitch.

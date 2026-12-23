@@ -44,18 +44,6 @@ Behavior:
 
 - Aiming reads whether the controller is active through this layout.
 
-### struct AimView
-
-```c
-struct AimView
-```
-
-View fields used for aiming.
-
-Behavior:
-
-- Aiming reads the view's mode, origin and matrix through this layout.
-
 ### struct AimWeapon
 
 ```c

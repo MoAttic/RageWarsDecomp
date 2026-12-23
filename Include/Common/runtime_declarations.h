@@ -2794,8 +2794,6 @@ struct PatrolPlayer;
 typedef struct PatrolPlayer PatrolPlayer;
 
 
-struct PickupGoalControllerView;
-typedef struct PickupGoalControllerView PickupGoalControllerView;
 
 struct Piece;
 typedef struct Piece Piece;
@@ -2932,8 +2930,6 @@ typedef struct ParticleEffectRelocationSlot ParticleEffectRelocationSlot;
 struct Source110;
 typedef struct Source110 Source110;
 
-struct EffectSpawnSourceView;
-typedef struct EffectSpawnSourceView EffectSpawnSourceView;
 
 struct Spawn;
 typedef struct Spawn Spawn;
@@ -3767,22 +3763,6 @@ struct PatrolActor {
     u8 pad0[0x1D8];
     struct PatrolPlayer *player;
 };
-struct PickupGoalControllerView;
-/**
- * @behavior Bot controller view for pickup goals that exposes the search key, selected node, node history, current goal and goal set.
- */
-struct PickupGoalControllerView {
-    u8 pad0[4];
-    s32 searchKey;
-    u8 pad8[4];
-    u32 selectedNode;
-    u8 pad10[4];
-    s32 history[4];
-    u8 pad24[0x44];
-    s32 goal;
-    u8 pad6C[0x50];
-    u32 goalSet;
-};
 struct Plan;
 /**
  * @behavior Bot plan record that holds the aim target flag, current and approach targets, collision mask, aim yaw and height, route cursor and position.
@@ -4118,7 +4098,6 @@ struct SlotDialog {
     s32 ready;
     char text[128];
 };
-struct EffectSpawnSourceView;
 struct Spawn;
 struct StateMenuSetOptionsSceneSelection;
 /**
@@ -4309,8 +4288,6 @@ struct Inner;
 typedef struct Inner Inner;
 struct Instance;
 typedef struct Instance Instance;
-struct Kind;
-typedef struct Kind Kind;
 struct CROMLevel_t;
 struct LinkTable;
 typedef struct LinkTable LinkTable;

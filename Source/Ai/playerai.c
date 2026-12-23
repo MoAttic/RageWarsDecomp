@@ -944,7 +944,7 @@ static __inline__ s32 containsFire(s16 **entries, s32 effect) {
  */
 void Playerai_DispatchWeaponFireEffect(AimPlayer *aimPlayer, s32 effect) {
 
-    AimView *weapon;
+    GameplayCamera *weapon;
     s16 *mode;
     s16 **entries;
     CVector3 direction;
@@ -1025,7 +1025,7 @@ consume:
 clear:
     aimPlayer->firing = 0;
 spawn:
-    if (weapon && weapon->mode != 1) direction = weapon->origin;
+    if (weapon && weapon->bobSuppressed != 1) direction = weapon->position;
     else Player_GetPlayerViewTranslation(aimPlayer, &direction.x);
     position = aimPlayer->position;
     extra = 0;

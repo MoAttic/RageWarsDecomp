@@ -120,11 +120,11 @@ void Link_DispatchObjectLinks(s32 actorAddress, s32 event, void *actor) {
  * @behavior Flags the trigger enabled with 0x10 and records its state bit. In world mode 4 a trigger flagged 2 is queued on the trigger timer. Any other trigger is dispatched at once.
  * @param trigger Trigger to fire.
  */
-void Link_ActivateTrigger(TriggerActivationView *trigger) {
+void Link_ActivateTrigger(Trigger *trigger) {
 
-    trigger->enabled |= 0x10;
+    trigger->flags.bytes.state |= 0x10;
     Scene_SetTriggerStateBit(&g_world, trigger, 1);
-    if ((g_world.mode == 4) && (trigger->enabled & 2)) {
+    if ((g_world.mode == 4) && (trigger->flags.bytes.state & 2)) {
         Scene_QueueTriggerTimer(&g_world, trigger);
         return;
     }
@@ -206,11 +206,11 @@ void Link_RequestGlobalTrack(s32 trackId) {
  * @param actor Actor to read.
  * @param transform Target that receives the captured values.
  */
-void Link_CaptureActorTransform(TriggerActorTransformView *actor, TriggerTargetTransformView *transform) {
+void Link_CaptureActorTransform(LevelActor *actor, TriggerTargetTransformView *transform) {
     ((actor)->flags) = (s32) (((actor)->flags) | 0x40000000);
-    ((transform)->capturedPositionX) = (f32) ((actor)->positionX);
-    ((transform)->capturedPositionY) = (f32) ((actor)->positionY);
-    ((transform)->capturedPositionZ) = (f32) ((actor)->positionZ);
+    ((transform)->capturedPositionX) = (f32) ((actor)->position0.x);
+    ((transform)->capturedPositionY) = (f32) ((actor)->position0.y);
+    ((transform)->capturedPositionZ) = (f32) ((actor)->position0.z);
     ((transform)->capturedYaw) = (f32) ((actor)->yaw);
 }
 
@@ -410,14 +410,14 @@ void Link_DispatchMatchingTriggers(Trigger *triggers, s32 count, s32 require, s3
  * @param player Player that caused the event, or 0.
  * @return Nonzero when the trigger may fire.
  */
-s32 Link_CheckTriggerMessage(LinkTriggerMessageView *trigger, struct Player *player) {
-    LinkTriggerMessageView *object = trigger;
+s32 Link_CheckTriggerMessage(Trigger *trigger, struct Player *player) {
+    Trigger *object = trigger;
     NavigationPlatform *platform;
 
-    if (object->sequenceId == g_activeLinkSequenceId) {
+    if (object->owner == g_activeLinkSequenceId) {
         if (player != 0) {
-            platform = &g_navigationPlatformActors[object->platformIndex];
-            if ((object->messageKind == 10) && (object->messageState == 1)) {
+            platform = &g_navigationPlatformActors[object->actor];
+            if ((*(u8 *)&object->table == 10) && (*(u8 *)&object->entry == 1)) {
                 return Action_ShowTriggerMessage(platform, &platform->motion, player);
             }
         }

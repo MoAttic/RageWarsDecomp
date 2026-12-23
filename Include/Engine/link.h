@@ -25,8 +25,6 @@ struct VertexColorMeshView {
     u8 records[1];
 };
 typedef struct VertexColorMeshView VertexColorMeshView;
-struct TriggerActivationView;
-struct TriggerActorTransformView;
 struct TriggerTargetTransformView;
 
 extern s32 Link_SumWorldSectionCounts(void);

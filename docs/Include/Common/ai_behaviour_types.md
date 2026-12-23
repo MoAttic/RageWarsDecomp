@@ -8,30 +8,6 @@ Source: `Include/Common/ai_behaviour_types.h`
 
 ## Data
 
-### struct PlayerAimActorView
-
-```c
-struct PlayerAimActorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a player actor used for aiming. Exposes the current gear at offset 0x594 and the steering value.
-
-### struct PlayerAimBrainView
-
-```c
-struct PlayerAimBrainView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of an AI brain used for aiming. Exposes the controlled player pointer and four speed values.
-
 ### struct Behaviour
 
 ```c

@@ -1123,10 +1123,9 @@ void Nav_SetLinkedActorNodeCosts(char *actor) {
     if (table != 0) {
         value = g_linkedActorNodeDefaultCost;
         for (i = 0; i < 10; i++) {
-            Actor1DC *a = ((struct NavigationActorListEntryView *) (actor + (i * 4)))->actor;
+            AiTarget *a = ((AiController *)actor)->candidates[i];
             if (a != 0) {
-                ((struct NavigationNodeCostView *) Portal_FindSearchNode(table,
-                    ((struct ResourceKeyView *) ((NavigationActorSearchStateView *) a->info)->resourceKeyRecord)->key))->cost = value;
+                ((NavigationSearchNode *) Portal_FindSearchNode(table, a->player->controller->current))->extra = value;
             }
         }
     }
@@ -1210,7 +1209,7 @@ const unsigned int k_RoutecostData[2] = {
  * @return Always 1.
  * @behavior The computer player picks a pickup to chase and receives a route to it. A nonzero result means a route exists.
  */
-s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
+s32 Nav_SelectPickupGoal(AiController *controller) {
     s32 buffer[30];
     s32 count;
     Shared_PickupGoalNode *record;
@@ -1218,13 +1217,13 @@ s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
     u32 sel;
     s32 *key;
 
-    if (controller->goal == 0) {
+    if (controller->routeObject == 0) {
         base = &g_navigationGraph;
         for (count = 29; count >= 0; count--) {
             buffer[count] = 0;
         }
 
-        switch (controller->goalSet) {
+        switch (controller->routeState) {
         case 0:
             buffer[0] = 3014;
             buffer[1] = 3015;
@@ -1271,10 +1270,10 @@ s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
             Portal_ResetSearchState((CNavData *)base);
             Route_ClearGoalList(base);
 
-            key = &controller->searchKey;
+            key = &controller->current;
             if (Nav_AddPickupGoalsByObjectIds(buffer) == 0) {
-                controller->goal = 0;
-                controller->goalSet = -1U;
+                controller->routeObject = 0;
+                controller->routeState = -1U;
                 return 1;
             }
 
@@ -1284,16 +1283,16 @@ s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
             sel = base->result;
             if (sel != -1U) {
                 record = Portal_FindSearchNode(base, sel);
-                controller->selectedNode = base->result;
-                controller->goal = record->goal;
-                Route_ReconstructSearchPath(base, controller->history, 4);
+                controller->mode = base->result;
+                controller->routeObject = (struct Player *)record->goal;
+                Route_ReconstructSearchPath(base, controller->queue, 4);
                 return 1;
             }
-            controller->goal = 0;
-            controller->goalSet = sel;
+            controller->routeObject = 0;
+            controller->routeState = sel;
         } else {
-            controller->goal = 0;
-            controller->goalSet = -1U;
+            controller->routeObject = 0;
+            controller->routeState = -1U;
         }
     }
 
@@ -1309,7 +1308,7 @@ s32 Nav_SelectPickupGoal(PickupGoalControllerView *controller) {
  * @behavior The computer player picks a pickup to chase and receives a route to it. A nonzero result means a route exists.
  */
 int Nav_SelectPickupGoalEu(void *self) {
-    PickupGoalControllerView *controller = self;
+    AiController *controller = self;
     s32 buffer[30];
     s32 count;
     Shared_PickupGoalNode *record;
@@ -1317,13 +1316,13 @@ int Nav_SelectPickupGoalEu(void *self) {
     u32 sel;
     s32 *key;
 
-    if (controller->goal == 0) {
+    if (controller->routeObject == 0) {
         base = &g_navigationGraph;
         for (count = 29; count >= 0; count--) {
             buffer[count] = 0;
         }
 
-        switch (controller->goalSet) {
+        switch (controller->routeState) {
         case 0:
             buffer[0] = 3014;
             buffer[1] = 3015;
@@ -1370,10 +1369,10 @@ int Nav_SelectPickupGoalEu(void *self) {
             Portal_ResetSearchState((CNavData *)base);
             Route_ClearGoalList(base);
 
-            key = &controller->searchKey;
+            key = &controller->current;
             if (Nav_AddPickupGoalsByObjectIds(buffer) == 0) {
-                controller->goal = 0;
-                controller->goalSet = -1U;
+                controller->routeObject = 0;
+                controller->routeState = -1U;
                 return 1;
             }
 
@@ -1383,16 +1382,16 @@ int Nav_SelectPickupGoalEu(void *self) {
             sel = base->result;
             if (sel != -1U) {
                 record = Portal_FindSearchNode(base, sel);
-                controller->selectedNode = base->result;
-                controller->goal = record->goal;
-                Route_ReconstructSearchPath(base, controller->history, 4);
+                controller->mode = base->result;
+                controller->routeObject = (struct Player *)record->goal;
+                Route_ReconstructSearchPath(base, controller->queue, 4);
                 return 1;
             }
-            controller->goal = 0;
-            controller->goalSet = sel;
+            controller->routeObject = 0;
+            controller->routeState = sel;
         } else {
-            controller->goal = 0;
-            controller->goalSet = -1U;
+            controller->routeObject = 0;
+            controller->routeState = -1U;
         }
     }
 
@@ -2333,7 +2332,7 @@ halt:
     }
 }
 
-struct Player; struct AiController; struct AiController; struct PlayerAimBrainView; struct CVector3_t; struct Player;
+struct Player; struct AiController; struct AiController; struct CVector3_t; struct Player;
 /* Drives combat pursuit, retreat and strafing while refreshing target visibility, routes and fire timing. */
 
 

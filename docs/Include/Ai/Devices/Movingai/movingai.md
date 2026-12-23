@@ -8,18 +8,6 @@ Source: `Include/Ai/Devices/Movingai/movingai.h`
 
 ## Data
 
-### struct GameModeEnableView
-
-```c
-struct GameModeEnableView
-```
-
-Game mode flag of a session.
-
-Behavior:
-
-- A moving device checks the local play flag stored here to decide whether it works in this match.
-
 ### struct Params
 
 ```c

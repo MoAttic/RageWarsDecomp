@@ -76,6 +76,6 @@ Behavior:
 
 ## Related
 
-- Uses: [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/menu](../../../Include/Menu/menu.md)
+- Uses: [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md)
 - Used By: none
 - Related Blobs: none

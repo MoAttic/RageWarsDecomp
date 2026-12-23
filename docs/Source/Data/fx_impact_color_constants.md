@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [Include/Menu/menu](../../Include/Menu/menu.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

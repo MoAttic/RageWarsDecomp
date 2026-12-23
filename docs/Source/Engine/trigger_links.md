@@ -75,7 +75,7 @@ Parameters:
 ### Link_ActivateTrigger
 
 ```c
-void Link_ActivateTrigger(TriggerActivationView *trigger);
+void Link_ActivateTrigger(Trigger *trigger);
 ```
 
 Fires a trigger.
@@ -173,7 +173,7 @@ Parameters:
 ### Link_CaptureActorTransform
 
 ```c
-void Link_CaptureActorTransform(TriggerActorTransformView *actor, TriggerTargetTransformView *transform);
+void Link_CaptureActorTransform(LevelActor *actor, TriggerTargetTransformView *transform);
 ```
 
 Records an actor's position and yaw into a target transform.
@@ -363,7 +363,7 @@ Parameters:
 ### Link_CheckTriggerMessage
 
 ```c
-s32 Link_CheckTriggerMessage(LinkTriggerMessageView *trigger, struct Player *player);
+s32 Link_CheckTriggerMessage(Trigger *trigger, struct Player *player);
 ```
 
 Checks whether a trigger's message condition allows it to fire.

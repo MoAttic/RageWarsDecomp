@@ -92,18 +92,6 @@ Behavior:
 
 - Partial view of a settings block exposing the player count byte at offset 0xD.
 
-### struct NavigationNodeCostView
-
-```c
-struct NavigationNodeCostView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a navigation node exposing its travel cost at offset 0x18.
-
 ### struct SliderStepRecord
 
 ```c

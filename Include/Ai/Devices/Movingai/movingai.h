@@ -3,16 +3,6 @@
 #include "types.h"
 #include "Common/small_records.h"
 
-struct GameModeEnableView;
-/**
- * Game mode flag of a session.
- * @behavior A moving device checks the local play flag stored here to decide whether it works in this match.
- */
-struct GameModeEnableView {
-    char pad0[0x1D];
-    u8 local;
-};
-typedef struct GameModeEnableView GameModeEnableView;
 
 struct Params;
 /**

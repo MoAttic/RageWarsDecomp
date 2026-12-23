@@ -262,7 +262,7 @@ Parameters:
 ### Player_UpdateGroundThrustAndBoost
 
 ```c
-void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile);
+void Player_UpdateGroundThrustAndBoost(Player *player, Player *body, SharedMovement *movementProfile);
 ```
 
 Updates player forward, strafe and impulse velocities, accumulates movement and plays the impulse sound.

@@ -34,15 +34,6 @@ struct Shared_PlayerSettingsView {
 #include "Gfx/Text/onscreen_drawscaledmaskedtilegrid.h"
 #include "Ovlgame/ovlgame_initializeplayerpool.h"
 
-typedef struct Shared_SpecialObjectView Shared_SpecialObjectView;
-/**
- * @behavior Partial view of a special object, exposing its 100 byte segment buffer and the reset flag.
- */
-struct Shared_SpecialObjectView {
-    char pad0[0x170];
-    char segment[100]; /* 0x170 */
-    s32 reset; /* 0x1D4 */
-};
 
 typedef struct Shared_GlobalPlayers Shared_GlobalPlayers;
 /**

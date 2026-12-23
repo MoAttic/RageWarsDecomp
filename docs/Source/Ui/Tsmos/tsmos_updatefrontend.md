@@ -40,6 +40,6 @@ Behavior:
 
 ## Related
 
-- Uses: [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md)
+- Uses: [Include/Frontend/frontend](../../../Include/Frontend/frontend.md), [N64_Eng](../Quag/N64_Eng.md), [TSMOS](TSMOS.md), [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

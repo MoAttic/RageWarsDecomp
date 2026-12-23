@@ -500,7 +500,9 @@ struct ModelBlend {
     s8 currentY;
     s8 currentZ;
     u8 reservedBytes62[0x92];
-    f32 height;
+    f32 height; /* 0xF4 */
+    s32 reservedF8;
+    CVector3 initialScale; /* 0xFC: scale the owning actor takes when it starts */
 };
 
 

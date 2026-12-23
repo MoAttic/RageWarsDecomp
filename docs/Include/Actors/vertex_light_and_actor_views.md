@@ -8,18 +8,6 @@ Source: `Include/Actors/vertex_light_and_actor_views.h`
 
 ## Data
 
-### struct TriggerActorTransformView
-
-```c
-struct TriggerActorTransformView
-```
-
-Actor position, heading and flags used by triggers.
-
-Behavior:
-
-- A trigger reads the actor's position, yaw and flags through this layout.
-
 ### struct TriggerTargetTransformView
 
 ```c
@@ -31,18 +19,6 @@ Captured target position and heading of a trigger.
 Behavior:
 
 - A trigger stores the target's captured position and yaw through this layout.
-
-### struct TriggerActivationView
-
-```c
-struct TriggerActivationView
-```
-
-Enabled flag of a trigger.
-
-Behavior:
-
-- A trigger reads whether it is enabled through this layout.
 
 ### struct Vertex38
 

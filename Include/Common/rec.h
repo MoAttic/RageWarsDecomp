@@ -32,8 +32,6 @@ struct Rec;
 typedef struct Rec Rec;
 
 
-struct PathMotionActorView;
-typedef struct PathMotionActorView PathMotionActorView;
 
 
 extern float k_deviceInitialCharge;
@@ -57,14 +55,11 @@ typedef struct Settings Settings;
 union TriggeredPathActorPositionWords;
 typedef union TriggeredPathActorPositionWords TriggeredPathActorPositionWords;
 
-struct PathMotionActorView;
 
 
 
 
 
-struct MovingPlatformActorView;
-typedef struct MovingPlatformActorView MovingPlatformActorView;
 
 
 
@@ -90,7 +85,6 @@ union WaypointFlags;
 typedef union WaypointFlags WaypointFlags;
 
 
-struct MovingPlatformActorView;
 
 
 struct PathMotionWaypoint;

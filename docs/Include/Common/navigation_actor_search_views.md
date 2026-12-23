@@ -8,42 +8,6 @@ Source: `Include/Common/navigation_actor_search_views.h`
 
 ## Data
 
-### struct NavigationActorSearchStateView
-
-```c
-struct NavigationActorSearchStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the navigation actor search state and exposes the resource key record pointer at offset 0x1454.
-
-### struct Actor1DC
-
-```c
-struct Actor1DC
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor record and exposes the info string table pointer at offset 0x1D8.
-
-### struct NavigationActorListEntryView
-
-```c
-struct NavigationActorListEntryView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views one navigation actor list entry and exposes the actor pointer stored at offset 60.
-
 ### struct WeaponSelectionDefinition
 
 ```c

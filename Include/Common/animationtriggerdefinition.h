@@ -249,8 +249,6 @@ extern int DamageAI_GetDefinitionValue(void *object);
 
 
 
-struct ActorTriggerDescriptorView;
-typedef struct ActorTriggerDescriptorView ActorTriggerDescriptorView;
 
 struct LevelActor;
 extern void DamageAI_InitializeDispatch(struct LevelActor *source, void *dest);
@@ -265,19 +263,7 @@ struct ActorActionDescriptor {
     char pad0[0x14];
     ActionInfo info;
 };
-struct ActorTriggerDescriptorView;
 struct ActorActionDescriptor;
-/**
- * @behavior View of a trigger actor. Exposes the action descriptor pointer, the model index and the flag word at offset 0x100.
- */
-struct ActorTriggerDescriptorView {
-    char pad0[0x18];
-    struct ActorActionDescriptor *desc;
-    char pad1C[0xE4 - 0x1C];
-    u16 model;
-    char padE6[0x100 - 0xE6];
-    s32 flags;
-};
 
 
 /**

@@ -1073,10 +1073,10 @@ void Camera_DrawWorldViewLayers(char *view, char *world) {
     }
     Scene_DrawTransparentObjects(world, view);
     Playerai_DrawPlayerModelsForView(&g_playerViewRenderContext, view);
-    Sky_DrawDepthSortedSceneEffects((char *)&((GameplayCamera *)view)->sceneEffects, view);
+    Sky_DrawDepthSortedSceneEffects((char *)&((GameplayCamera *)view)->sceneEffects, (GameplayCamera *)view);
     Scene_DrawWorldParticles(world, view);
     Fx_DrawLinkedGeometry(&g_gameSession.hud.actors, view);
-    Gsky_DrawObjectFlares(view);
+    Gsky_DrawObjectFlares((GameplayCamera *)view);
     if (Cinema_IsSequenceInWindow() == 0 && SetN64_IsModeThirteen() != 0) {
         Playerai_DrawViewPlayer(&g_playerViewRenderContext, view);
     }

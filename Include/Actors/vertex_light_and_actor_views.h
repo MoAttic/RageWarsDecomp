@@ -2,21 +2,6 @@
 #define ACTORS_VERTEX_LIGHT_AND_ACTOR_VIEWS_H
 #include "types.h"
 /**
- * Actor position, heading and flags used by triggers.
- * @behavior A trigger reads the actor's position, yaw and flags through this layout.
- */
-struct TriggerActorTransformView {
-    unsigned char padding_0[8];
-    f32 positionX;
-    f32 positionY;
-    f32 positionZ;
-    unsigned char padding_14[88];
-    f32 yaw;
-    unsigned char padding_70[144];
-    s32 flags;
-};
-typedef struct TriggerActorTransformView TriggerActorTransformView;
-/**
  * Captured target position and heading of a trigger.
  * @behavior A trigger stores the target's captured position and yaw through this layout.
  */
@@ -29,15 +14,6 @@ struct TriggerTargetTransformView {
     f32 capturedYaw;
 };
 typedef struct TriggerTargetTransformView TriggerTargetTransformView;
-/**
- * Enabled flag of a trigger.
- * @behavior A trigger reads whether it is enabled through this layout.
- */
-struct TriggerActivationView {
-    char pad0[0xE];
-    char enabled;
-};
-typedef struct TriggerActivationView TriggerActivationView;
 /**
  * One vertex of a 38 byte vertex table.
  * @behavior Level geometry reads each vertex's position, flags, texture coordinates, normal and alpha from this record.

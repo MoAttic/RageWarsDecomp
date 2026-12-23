@@ -395,8 +395,8 @@ case 7:
             }
             if ((((struct Player *)player)->profile->bonus != 0) && (laterFlow = &g_transientPlayerList.flow, laterFlow->transition != 0)) {
                 if (g_fragTagObjectiveActor != 0) {
-                    Actor_RequestActorState(g_fragTagObjectiveActor, ((struct Shared_SpecialObjectView *)g_fragTagObjectiveActor)->segment, 1);
-                    ((struct Shared_SpecialObjectView *)g_fragTagObjectiveActor)->reset = 0;
+                    Actor_RequestActorState(g_fragTagObjectiveActor, &g_fragTagObjectiveActor->behaviorFlags, 1);
+                    g_fragTagObjectiveActor->holdTime = 0;
                     laterFlow->reset = 0;
                     SoundElement_PlayFlatSound(720);
                     resetMessageActor = g_transientPlayerList.actorList;
@@ -1319,15 +1319,15 @@ void Playerai_UpdateAimAndLockMarker(AimPlayer *player) {
     s32 aimIcon;
     s32 unusedWeaponFlags, allowFallbackLock, lockedIcon;
     AimActor *rayHitActor, *target;
-    AimView *view;
+    GameplayCamera *view;
     lockedTarget = NULL;
     view = player->view;
     springAcceleration = g_playerAimSpringAcceleration;
     springDamping = g_playerAimSpringDamping;
-    if (view) { switch (view->mode) { case 1: Player_BuildPlayerViewTransform(player, matrix); Player_GetPlayerViewTranslation(player, &current.x); break;
+    if (view) { switch (view->bobSuppressed) { case 1: Player_BuildPlayerViewTransform(player, matrix); Player_GetPlayerViewTranslation(player, &current.x); break;
         default: CopyMatrix(matrix,
-        view->matrix); current =
-            view->origin; break; } } else { Player_BuildPlayerViewTransform(player, matrix); Player_GetPlayerViewTranslation(player, &current.x); }
+        view->viewOrient); current =
+            view->position; break; } } else { Player_BuildPlayerViewTransform(player, matrix); Player_GetPlayerViewTranslation(player, &current.x); }
     localForward.x = 0.0f;
     localForward.y = 0;
     localForward.z = g_playerAimProbeDistance;
@@ -2083,7 +2083,7 @@ void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *b
  */
 void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
     Player *player = playerContext;
-    PlayerBodyPositionYawView *body = bodyContext;
+    Player *body = bodyContext;
     f32 strafeSpeed;
     f32 elapsedStepTime;
     f32 forwardSpeedMagnitude;
@@ -2122,14 +2122,14 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
         Player_UpdateGroundThrustAndBoost(player, body, &g_playerJumpMovementParameters);
     }
     if ((player->chargeEnabled == 0)
-            && !(player->jumpDelay > g_playerWalkingJumpDelayLimit) && !(body->flags & 0xC0000)
-            && (body->model->flags & 2) && (player->actionFlags & 0x10)
+            && !(player->jumpDelay > g_playerWalkingJumpDelayLimit) && !(body->movementFlags & 0xC0000)
+            && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10)
             && (player->cooldown <= 0.0f)) { Player_SetPlayerState(player, body, 5); jumpStarted = 1; } else jumpStarted = 0;
     if (jumpStarted == 0) {
         if ((player->stick == 0.0f) && (player->lateralSpeed == 0.0f)) {
             Player_SetPlayerState(player, body, 2);
         }
-        if (((body->flags & 0x5000) == 0x4000) && (player->active != 0)) {
+        if (((body->movementFlags & 0x5000) == 0x4000) && (player->active != 0)) {
             elapsedStepTime = player->soundTime + g_frameElapsedTime;
             player->soundTime = elapsedStepTime;
             if ((player->landing > g_playerWalkingStepSpeedThreshold) && (g_playerWalkingStepInterval <= elapsedStepTime)) {
@@ -2148,7 +2148,7 @@ void Playerai_UpdateWalkingMovement(void *playerContext, void *bodyContext) {
             if (currentFireAnimation == 4000 && player->idleTime < g_playerWalkFireDurations[0]) return;
             if (currentFireAnimation == 4100 && player->idleTime < g_playerWalkFireDurations[1]) return;
         }
-        if (body->flags & 0xC0000) {
+        if (body->movementFlags & 0xC0000) {
             if (player->stick >= 0.0f) player->animation = 2610;
             else player->animation = 2615;
             return;
@@ -2780,7 +2780,7 @@ void Playerai_UpdateTravelSequence(Player *player, void *body) {
  * @param body Body with the position and yaw.
  * @behavior A mounted player turns with the stick and sways with the ride, and travels wherever its mount goes.
  */
-void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *body) {
+void Playerai_UpdateMountedMovement(Player *player, Player *body) {
     Matrix rotation;
     struct Mount *mount;
     CVector3 *offset;
@@ -2793,10 +2793,10 @@ void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *b
     sway = player->steer; sway *= wave;
     time += g_frameElapsedTime;player->reservedFloat838 = time;
     unit = g_playerRideYawScale;
-    yaw = body->yaw;
+    yaw = body->heading;
     sway *= unit;force = yaw+sway;
-    Graphu64_EaseValueToward(&body->yaw, force, 0.9f);
-    yaw = ((yaw-body->yaw)+player->steer*g_playerRideSteeringScale)*unit;
+    Graphu64_EaseValueToward(&body->heading, force, 0.9f);
+    yaw = ((yaw-body->heading)+player->steer*g_playerRideSteeringScale)*unit;
     Graphu64_EaseValueToward(&player->lean, yaw, 0.1f);
     Player_UpdateViewAngles(player, body, &g_playerRideViewAngleParameters);
     offset = 0;
@@ -2830,7 +2830,7 @@ void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *b
         else force = forward*g_playerRideForwardShakeScale;
         if (g_playerRideShakeMaximum<force)force = g_playerRideShakeMaximum;
         if (player->storage)Gsky_StartScaledShake(player->storage, 0.0f, force, 0.0f, g_playerRideShakeDuration, 1,
-            body->position);
+            body->pos);
     }
     if (0.0f<player->stick)Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters));
     else Player_UpdateGroundThrustAndBoost(player, body, ((struct SharedMovement *)&g_playerRideMovementParameters + 1));
@@ -2842,7 +2842,7 @@ void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *b
         __builtin_memcpy(&player->offset, &g_playerRideBaseOffset, sizeof(g_playerRideBaseOffset));
     }
     if (offset) {
-        BuildYawMatrix(&rotation, body->yaw);
+        BuildYawMatrix(&rotation, body->heading);
         Graphu64_TransformPoint(&rotation, offset, &(*(CVector3 *)&player->sideOffset));
         Graphu64_ScaleVector(&(*(CVector3 *)&player->sideOffset), &(*(CVector3 *)&player->sideOffset), 10.24f);
     }
@@ -4548,7 +4548,7 @@ void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
     MatrixF *matrix_ptr;
 
     Player *object = player;
-    PlayerForceMarkerMatrixView *owner;
+    GameplayCamera *owner;
 
     input = *point;
     input_ptr = &input;
@@ -4556,7 +4556,7 @@ void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
 
     if (matrix_ptr != 0) {
         owner = (void *)matrix_ptr;
-        matrix_ptr = &owner->viewMatrix;
+        matrix_ptr = (MatrixF *)owner->viewOrient;
     } else {
         Player_BuildPlayerViewTransform(player, &matrix);
         matrix_ptr = &matrix;

@@ -174,7 +174,7 @@ void Nav_UpdateComputerPlayerStatus(Brain *brain) {
 }
 
 f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
-f32 Nav_SteerTowardPoint(PlayerAimBrainView *, CVector3 *, f32, f32);
+f32 Nav_SteerTowardPoint(AiController *, CVector3 *, f32, f32);
 float Gu_Sqrtf(float);
 void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index);
 struct CNavData_t; int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
@@ -489,7 +489,7 @@ void Nav_UpdatePlayerSteering(AiController *controller) {
     }
 }
 
-f32 Nav_SteerTowardPoint(PlayerAimBrainView *, CVector3 *, f32, f32);
+f32 Nav_SteerTowardPoint(AiController *, CVector3 *, f32, f32);
 
 
 /**
@@ -620,7 +620,7 @@ void Nav_UpdateTargetSteering(AiController *controller) {
  * @return The signed heading error wrapped to minus pi to pi.
  * @behavior A computer player turns toward a point, faster when it is far off the heading, and tilts its aim to match.
  */
-f32 Nav_SteerTowardPoint(PlayerAimBrainView *brain, CVector3 *target, f32 rate, f32 offset) {
+f32 Nav_SteerTowardPoint(AiController *brain, CVector3 *target, f32 rate, f32 offset) {
     f32 angle;
     f32 direction;
     f32 limit;

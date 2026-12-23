@@ -236,7 +236,7 @@ Parameters:
 ### SpawnAI_InitializeActionDelay
 
 ```c
-void SpawnAI_InitializeActionDelay(ActorTriggerDescriptorView *actor, Action *action);
+void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action);
 ```
 
 Starts an eligible actor action with a random delay and the descriptor duration and requests state 0, clearing the pending flag when required.

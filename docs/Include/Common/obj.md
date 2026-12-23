@@ -92,18 +92,6 @@ Behavior:
 
 - Holds a navigation track record with a prefix, flags and an embedded turret intelligence segment.
 
-### struct TurretAimOwnerView
-
-```c
-struct TurretAimOwnerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the owner of a turret aim and exposes its definition pointer, heading, target heading and pitch.
-
 ### struct NavActor
 
 ```c

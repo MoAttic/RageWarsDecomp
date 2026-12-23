@@ -714,23 +714,23 @@ void Turret_MoveTargetIntoTurretSpace(void *ownerActor, struct RotationObject *o
  * @behavior The turret's gun nods up and down and its base turns to follow the aim.
  */
 void Turret_SpecialEffects(void *actor, Shared_PoseContext *event) {
-    TurretAimOwnerView *eventOwner;
+    LevelActor *eventOwner;
     CTurretIntelligence *turretInfo;
-    TurretAimOwnerView *headingOwner;
+    LevelActor *headingOwner;
 
     struct NavigationTrack *track;
 
-    eventOwner = event->actor;
+    eventOwner = (LevelActor *)event->actor;
     track = (void *)eventOwner->definition;
     turretInfo = &track->segment;
     if (event->index == turretInfo->m_GunNode) {
         PitchMatrix(actor, eventOwner->pitch);
     }
     if (event->index == turretInfo->m_RotNode) {
-        headingOwner = event->actor;
+        headingOwner = (LevelActor *)event->actor;
         RollMatrix(actor,
                       headingOwner->targetHeading -
-                          headingOwner->heading);
+                          headingOwner->yaw);
     }
 }
 

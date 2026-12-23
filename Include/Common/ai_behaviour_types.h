@@ -19,43 +19,19 @@ struct Player;
 extern float g_difficultyAimAmountScale;
 
 
-struct PlayerAimActorView;
-typedef struct PlayerAimActorView PlayerAimActorView;
 
 
 
 
 
 
-struct PlayerAimActorView;
-/**
- * @behavior View of a player actor used for aiming. Exposes the current gear at offset 0x594 and the steering value.
- */
-struct PlayerAimActorView {
-    char pad0[0x594];
-    s32 gear;
-    char pad598[0x104];
-    f32 steer;
-};
 
 
 
 
 
 
-struct PlayerAimBrainView;
-typedef struct PlayerAimBrainView PlayerAimBrainView;
 
-struct PlayerAimBrainView;
-struct PlayerAimActorView;
-/**
- * @behavior View of an AI brain used for aiming. Exposes the controlled player pointer and four speed values.
- */
-struct PlayerAimBrainView {
-    struct PlayerAimActorView *player;
-    char pad4[0x244];
-    f32 speed[4];
-};
 
 
 

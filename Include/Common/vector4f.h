@@ -56,8 +56,6 @@ typedef struct Hook Hook;
 
 
 
-struct NavigationNodeCostView;
-typedef struct NavigationNodeCostView NavigationNodeCostView;
 
 struct Body;
 struct Character;
@@ -173,14 +171,6 @@ struct SettingsE {
 
 
 
-struct NavigationNodeCostView;
-/**
- * @behavior Partial view of a navigation node exposing its travel cost at offset 0x18.
- */
-struct NavigationNodeCostView {
-    char pad0[0x18];
-    f32 cost;
-};
 
 struct SliderStepRecord;
 /**
@@ -234,7 +224,6 @@ typedef struct WeaponFireState WeaponFireState;
 
 
 
-struct EffectSpawnModeView;
 
 
 
@@ -328,8 +317,6 @@ struct Owner {
 struct CompactOptionsPageView;
 typedef struct CompactOptionsPageView CompactOptionsPageView;
 
-struct EffectSpawnModeView;
-typedef struct EffectSpawnModeView EffectSpawnModeView;
 
 
 

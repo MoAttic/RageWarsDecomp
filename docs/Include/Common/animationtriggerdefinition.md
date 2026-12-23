@@ -188,18 +188,6 @@ Behavior:
 
 - Actor descriptor view exposing the embedded action information at offset 0x14.
 
-### struct ActorTriggerDescriptorView
-
-```c
-struct ActorTriggerDescriptorView
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a trigger actor. Exposes the action descriptor pointer, the model index and the flag word at offset 0x100.
-
 ### struct Half5324
 
 ```c

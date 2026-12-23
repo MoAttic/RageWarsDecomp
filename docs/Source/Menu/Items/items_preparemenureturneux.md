@@ -28,6 +28,6 @@ Behavior:
 
 ## Related
 
-- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md), [Include/Menu/menu](../../../Include/Menu/menu.md)
+- Uses: [runtime_declarations](../../../Include/Common/runtime_declarations.md)
 - Used By: none
 - Related Blobs: none

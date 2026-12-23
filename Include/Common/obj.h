@@ -154,20 +154,6 @@ extern float k_turretStateTimeout;
 
 extern f32 g_turretAimSine;
 
-struct TurretAimOwnerView;
-/**
- * @behavior Views the owner of a turret aim and exposes its definition pointer, heading, target heading and pitch.
- */
-struct TurretAimOwnerView {
-    char pad0[0x18];
-    char * definition;
-    char pad18[0x6C - 0x18 - sizeof(char*)];
-    f32 heading; /* 0x6C */
-    char pad70[0x20C - 0x70];
-    f32 targetHeading; /* 0x20C */
-    char pad210[0x294 - 0x210];
-    f32 pitch;
-};
 
 extern float k_turretTurnAngleScale;
 
@@ -176,8 +162,6 @@ typedef struct Segment Segment;
 
 struct TurretSetupState;
 
-struct TurretAimOwnerView;
-typedef struct TurretAimOwnerView TurretAimOwnerView;
 
 struct Rider;
 

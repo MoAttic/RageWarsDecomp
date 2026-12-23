@@ -101,8 +101,6 @@ extern float g_weaponAlternateChargeCueInterval;
 
 extern float g_weaponChargeSpinScale;
 
-struct PlayerProfileAttachmentView;
-typedef struct PlayerProfileAttachmentView PlayerProfileAttachmentView;
 
 
 extern int g_weaponHandMirrorZ;
@@ -118,16 +116,6 @@ typedef struct WeaponAnimationState WeaponAnimationState;
 
 extern int g_weaponHandMirrorY;
 
-struct PlayerProfileAttachmentView;
-/**
- * @behavior Partial view of an attachment exposing its scale vector at offset 0x50 and its owner pointer at 0x1D8.
- */
-struct PlayerProfileAttachmentView {
-    char pad0[0x50];
-    CVector3 scale;
-    char pad50[0x1D8 - 0x50 - sizeof(CVector3)];
-    char * owner;
-};
 
 
 

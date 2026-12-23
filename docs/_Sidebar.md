@@ -48,8 +48,6 @@
       - [searchnode](Include/Ai/Nav/searchnode.md)
       - Patrol
         - [patrol](Include/Ai/Nav/Patrol/patrol.md)
-    - Player
-      - [playerai_entermovingsequencestate_data](Include/Ai/Player/playerai_entermovingsequencestate_data.md)
     - Playerai
       - [playerai_playerai](Include/Ai/Playerai/playerai_playerai.md)
     - Weapon
@@ -338,7 +336,6 @@
     - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md)
     - [join_layouts](Include/Menu/join_layouts.md)
     - [levelselect_types](Include/Menu/levelselect_types.md)
-    - [menu](Include/Menu/menu.md)
     - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md)
     - [menu_box](Include/Menu/menu_box.md)
     - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md)

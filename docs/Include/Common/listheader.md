@@ -32,18 +32,6 @@ Behavior:
 
 - Untyped list header holding the head pointer, the tail pointer and an entry count.
 
-### struct LinkTriggerMessageView
-
-```c
-struct LinkTriggerMessageView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a trigger message exposing the platform index, sequence identifier, message kind and message state.
-
 ### struct Lists18
 
 ```c

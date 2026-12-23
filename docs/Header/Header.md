@@ -48,9 +48,7 @@ Page: [weapon_unlock_records](../Include/Achieve/weapon_unlock_records.md)
 
 Page: [vertex_light_and_actor_views](../Include/Actors/vertex_light_and_actor_views.md)
 
-- [vertex_light_and_actor_views struct TriggerActorTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractortransformview): Actor position, heading and flags used by triggers.
 - [vertex_light_and_actor_views struct TriggerTargetTransformView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggertargettransformview): Captured target position and heading of a trigger.
-- [vertex_light_and_actor_views struct TriggerActivationView](../Include/Actors/vertex_light_and_actor_views.md#struct-triggeractivationview): Enabled flag of a trigger.
 - [vertex_light_and_actor_views struct Vertex38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertex38): One vertex of a 38 byte vertex table.
 - [vertex_light_and_actor_views struct Vertices38](../Include/Actors/vertex_light_and_actor_views.md#struct-vertices38): A vertex table with its stride and count.
 - [vertex_light_and_actor_views struct Light38](../Include/Actors/vertex_light_and_actor_views.md#struct-light38): Light record with a direction.
@@ -65,7 +63,6 @@ Page: [Include/Ai/Devices/Actionhit/actionhit](../Include/Ai/Devices/Actionhit/a
 
 Page: [Include/Ai/Devices/Movingai/movingai](../Include/Ai/Devices/Movingai/movingai.md)
 
-- [Include/Ai/Devices/Movingai/movingai struct GameModeEnableView](../Include/Ai/Devices/Movingai/movingai.md#struct-gamemodeenableview): Game mode flag of a session.
 - [Include/Ai/Devices/Movingai/movingai struct Params](../Include/Ai/Devices/Movingai/movingai.md#struct-params): Effect parameters made of a vector and a word.
 
 ## Include/Ai/Devices/actionai_layouts.h
@@ -104,12 +101,6 @@ Page: [farthest](../Include/Ai/Nav/farthest.md)
 Page: [searchnode](../Include/Ai/Nav/searchnode.md)
 
 - [searchnode struct ObjRecAt28V2](../Include/Ai/Nav/searchnode.md#struct-objrecat28v2): An object record with its state word.
-
-## Include/Ai/Player/playerai_entermovingsequencestate_data.h
-
-Page: [playerai_entermovingsequencestate_data](../Include/Ai/Player/playerai_entermovingsequencestate_data.md)
-
-- [playerai_entermovingsequencestate_data struct PlayerBodyPositionYawView](../Include/Ai/Player/playerai_entermovingsequencestate_data.md#struct-playerbodypositionyawview): A player body with its position, model and flags.
 
 ## Include/Ai/Playerai/playerai_playerai.h
 
@@ -391,8 +382,6 @@ Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 
 Page: [ai_behaviour_types](../Include/Common/ai_behaviour_types.md)
 
-- [ai_behaviour_types struct PlayerAimActorView](../Include/Common/ai_behaviour_types.md#struct-playeraimactorview): No docblock yet.
-- [ai_behaviour_types struct PlayerAimBrainView](../Include/Common/ai_behaviour_types.md#struct-playeraimbrainview): No docblock yet.
 - [ai_behaviour_types struct Behaviour](../Include/Common/ai_behaviour_types.md#struct-behaviour): No docblock yet.
 - [ai_behaviour_types struct PitchProfile](../Include/Common/ai_behaviour_types.md#struct-pitchprofile): No docblock yet.
 - [ai_behaviour_types struct PitchModel](../Include/Common/ai_behaviour_types.md#struct-pitchmodel): No docblock yet.
@@ -497,7 +486,6 @@ Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.
 - [animationtriggerdefinition struct Cell](../Include/Common/animationtriggerdefinition.md#struct-cell): No docblock yet.
 - [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): No docblock yet.
 - [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): No docblock yet.
-- [animationtriggerdefinition struct ActorTriggerDescriptorView](../Include/Common/animationtriggerdefinition.md#struct-actortriggerdescriptorview): No docblock yet.
 - [animationtriggerdefinition struct Half5324](../Include/Common/animationtriggerdefinition.md#struct-half5324): No docblock yet.
 - [animationtriggerdefinition struct Word5324](../Include/Common/animationtriggerdefinition.md#struct-word5324): No docblock yet.
 - [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): No docblock yet.
@@ -892,7 +880,6 @@ Page: [gameplay_sound_table](../Include/Common/gameplay_sound_table.md)
 Page: [gameplay_transition](../Include/Common/gameplay_transition.md)
 
 - [gameplay_transition struct Shared_PlayerSettingsView](../Include/Common/gameplay_transition.md#struct-shared_playersettingsview): No docblock yet.
-- [gameplay_transition struct Shared_SpecialObjectView](../Include/Common/gameplay_transition.md#struct-shared_specialobjectview): No docblock yet.
 - [gameplay_transition struct Shared_GlobalPlayers](../Include/Common/gameplay_transition.md#struct-shared_globalplayers): No docblock yet.
 - [gameplay_transition struct Shared_PickupAmmoDefinition](../Include/Common/gameplay_transition.md#struct-shared_pickupammodefinition): No docblock yet.
 - [gameplay_transition struct Shared_HeightBonuses](../Include/Common/gameplay_transition.md#struct-shared_heightbonuses): No docblock yet.
@@ -1033,7 +1020,6 @@ Page: [listheader](../Include/Common/listheader.md)
 
 - [listheader struct ListLinkHeader](../Include/Common/listheader.md#struct-listlinkheader): No docblock yet.
 - [listheader struct ListHeader](../Include/Common/listheader.md#struct-listheader): No docblock yet.
-- [listheader struct LinkTriggerMessageView](../Include/Common/listheader.md#struct-linktriggermessageview): No docblock yet.
 - [listheader struct Lists18](../Include/Common/listheader.md#struct-lists18): No docblock yet.
 - [listheader struct WeightedTable](../Include/Common/listheader.md#struct-weightedtable): No docblock yet.
 - [listheader struct Trigger](../Include/Common/listheader.md#struct-trigger): No docblock yet.
@@ -1299,9 +1285,6 @@ Page: [name](../Include/Common/name.md)
 
 Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_views.md)
 
-- [navigation_actor_search_views struct NavigationActorSearchStateView](../Include/Common/navigation_actor_search_views.md#struct-navigationactorsearchstateview): No docblock yet.
-- [navigation_actor_search_views struct Actor1DC](../Include/Common/navigation_actor_search_views.md#struct-actor1dc): No docblock yet.
-- [navigation_actor_search_views struct NavigationActorListEntryView](../Include/Common/navigation_actor_search_views.md#struct-navigationactorlistentryview): No docblock yet.
 - [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): No docblock yet.
 
 ## Include/Common/navigation_graph.h
@@ -1353,7 +1336,6 @@ Page: [obj](../Include/Common/obj.md)
 - [obj struct Result](../Include/Common/obj.md#struct-result): No docblock yet.
 - [obj struct CTurretIntelligence_t](../Include/Common/obj.md#struct-cturretintelligence_t): No docblock yet.
 - [obj struct NavigationTrack](../Include/Common/obj.md#struct-navigationtrack): No docblock yet.
-- [obj struct TurretAimOwnerView](../Include/Common/obj.md#struct-turretaimownerview): No docblock yet.
 - [obj struct NavActor](../Include/Common/obj.md#struct-navactor): No docblock yet.
 - [obj struct NavVec](../Include/Common/obj.md#struct-navvec): No docblock yet.
 - [obj struct RotationObject](../Include/Common/obj.md#struct-rotationobject): No docblock yet.
@@ -1553,7 +1535,6 @@ Page: [player_pool_and_inode_cache_views](../Include/Common/player_pool_and_inod
 - [player_pool_and_inode_cache_views struct __OSInodeCache](../Include/Common/player_pool_and_inode_cache_views.md#struct-__osinodecache): No docblock yet.
 - [player_pool_and_inode_cache_views struct CPlayerPool_t](../Include/Common/player_pool_and_inode_cache_views.md#struct-cplayerpool_t): No docblock yet.
 - [player_pool_and_inode_cache_views struct __OSPackId](../Include/Common/player_pool_and_inode_cache_views.md#struct-__ospackid): No docblock yet.
-- [player_pool_and_inode_cache_views struct PlayerSettingsRecordView](../Include/Common/player_pool_and_inode_cache_views.md#struct-playersettingsrecordview): No docblock yet.
 
 ## Include/Common/player_record_and_fragtag_views.h
 
@@ -1790,7 +1771,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct PatrolBot](../Include/Common/runtime_declarations.md#struct-patrolbot): No docblock yet.
 - [runtime_declarations struct PatrolPlayer](../Include/Common/runtime_declarations.md#struct-patrolplayer): No docblock yet.
 - [runtime_declarations struct PatrolActor](../Include/Common/runtime_declarations.md#struct-patrolactor): No docblock yet.
-- [runtime_declarations struct PickupGoalControllerView](../Include/Common/runtime_declarations.md#struct-pickupgoalcontrollerview): No docblock yet.
 - [runtime_declarations struct Plan](../Include/Common/runtime_declarations.md#struct-plan): No docblock yet.
 - [runtime_declarations struct PlayerList](../Include/Common/runtime_declarations.md#struct-playerlist): No docblock yet.
 - [runtime_declarations struct PlayerRankInner](../Include/Common/runtime_declarations.md#struct-playerrankinner): No docblock yet.
@@ -1973,7 +1953,6 @@ Page: [sky_layers](../Include/Common/sky_layers.md)
 - [sky_layers struct Host](../Include/Common/sky_layers.md#struct-host): No docblock yet.
 - [sky_layers struct CROMSkyLayer](../Include/Common/sky_layers.md#struct-cromskylayer): No docblock yet.
 - [sky_layers struct Effect](../Include/Common/sky_layers.md#struct-effect): No docblock yet.
-- [sky_layers struct ClipView](../Include/Common/sky_layers.md#struct-clipview): No docblock yet.
 
 ## Include/Common/small_records.h
 
@@ -2128,7 +2107,6 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
 - [vector4f struct SettingsE](../Include/Common/vector4f.md#struct-settingse): No docblock yet.
-- [vector4f struct NavigationNodeCostView](../Include/Common/vector4f.md#struct-navigationnodecostview): No docblock yet.
 - [vector4f struct SliderStepRecord](../Include/Common/vector4f.md#struct-slidersteprecord): No docblock yet.
 - [vector4f struct Info](../Include/Common/vector4f.md#struct-info): No docblock yet.
 - [vector4f struct Shared_Actor](../Include/Common/vector4f.md#struct-shared_actor): No docblock yet.
@@ -2157,7 +2135,6 @@ Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_prof
 - [weapon_marker_and_profile_views struct WeaponMarkerCallbackView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercallbackview): No docblock yet.
 - [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): No docblock yet.
-- [weapon_marker_and_profile_views struct PlayerProfileAttachmentView](../Include/Common/weapon_marker_and_profile_views.md#struct-playerprofileattachmentview): No docblock yet.
 - [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): No docblock yet.
 - [weapon_marker_and_profile_views struct MarkerActor](../Include/Common/weapon_marker_and_profile_views.md#struct-markeractor): No docblock yet.
 
@@ -2734,9 +2711,7 @@ Page: [events](../Source/Engine/events.md)
 - [events struct NodeEventsStartCameraFadeAtPoint](../Source/Engine/events.md#struct-nodeeventsstartcamerafadeatpoint): Link of the camera list that the fade event walks.
 - [events struct ActorEventBitWord](../Source/Engine/events.md#struct-actoreventbitword): Word of an actor record that holds its event bits.
 - [events struct TripleEventsFireWithinHeightRange](../Source/Engine/events.md#struct-tripleeventsfirewithinheightrange): Event position as passed by the fire within height range event.
-- [events struct EffectSpawnSourceView](../Source/Engine/events.md#struct-effectspawnsourceview): Fields of the source object of a spawned effect.
 - [events struct Spawn](../Source/Engine/events.md#struct-spawn): Request to spawn an effect.
-- [events struct EffectSpawnModeView](../Source/Engine/events.md#struct-effectspawnmodeview): Team byte of an effect spawn record.
 - [events struct Shared_DamageParameters](../Source/Engine/events.md#struct-shared_damageparameters): Damage packet passed by value to the area-hit callbacks.
 - [events struct EventCallbackEntry](../Source/Engine/events.md#struct-eventcallbackentry): Entry of the event callback table.
 - [events struct ActorEventsSpawnRiderImpactEffect](../Source/Engine/events.md#struct-actoreventsspawnriderimpacteffect): Actor fields the rider impact effect reads.
@@ -3078,7 +3053,6 @@ Page: [us_screen_message_data](../Include/Fx/us_screen_message_data.md)
 Page: [attack_selectweightedattackbehavior](../Include/Game/attack_selectweightedattackbehavior.md)
 
 - [attack_selectweightedattackbehavior struct WeightSource](../Include/Game/attack_selectweightedattackbehavior.md#struct-weightsource): Three weights of an attack choice.
-- [attack_selectweightedattackbehavior struct AttackBehaviorDefinitionView](../Include/Game/attack_selectweightedattackbehavior.md#struct-attackbehaviordefinitionview): Attack behavior definition field.
 
 ## Include/Game/player_rules.h
 
@@ -3276,12 +3250,6 @@ Page: [levelselect_types](../Include/Menu/levelselect_types.md)
 
 - [levelselect_types struct LevelSelectDescriptor](../Include/Menu/levelselect_types.md#struct-levelselectdescriptor): Partial view of a level select descriptor whose flag word sits at offset 0x2D8.
 - [levelselect_types struct LevelSelectOwner](../Include/Menu/levelselect_types.md#struct-levelselectowner): Partial view of the level select owner whose descriptor pointer sits at offset 0xC.
-
-## Include/Menu/menu.h
-
-Page: [Include/Menu/menu](../Include/Menu/menu.md)
-
-- [Include/Menu/menu struct InitView](../Include/Menu/menu.md#struct-initview): Partial view of a menu being initialized with its flag word at offset 4 and a position at 0xFC.
 
 ## Include/Menu/menu_advancefademeter.h
 
@@ -3700,10 +3668,7 @@ Page: [Include/Render/movingai](../Include/Render/movingai.md)
 - [Include/Render/movingai struct MovingPlatformMotionStateView](../Include/Render/movingai.md#struct-movingplatformmotionstateview): Motion state of a moving platform.
 - [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): Interpolation state of a path follower.
 - [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): Record with two pointers.
-- [Include/Render/movingai struct PathMotionActorView](../Include/Render/movingai.md#struct-pathmotionactorview): Actor fields used by path motion.
 - [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.
-- [Include/Render/movingai struct MovingPlatformTrackView](../Include/Render/movingai.md#struct-movingplatformtrackview): Track of a moving platform.
-- [Include/Render/movingai struct MovingPlatformActorView](../Include/Render/movingai.md#struct-movingplatformactorview): Actor fields used by a moving platform.
 
 ## Include/Render/particle_spawninterpolatedtrail.h
 
@@ -3725,13 +3690,9 @@ Page: [player_controller_reset_views](../Include/Render/player_controller_reset_
 
 Page: [rangenode](../Include/Render/rangenode.md)
 
-- [rangenode struct EventCounterPlayerView](../Include/Render/rangenode.md#struct-eventcounterplayerview): Player fields used by the event counter.
-- [rangenode struct EventCounterActorView](../Include/Render/rangenode.md#struct-eventcounteractorview): Actor fields used by the event counter.
 - [rangenode struct Blast](../Include/Render/rangenode.md#struct-blast): Blast radius and damage.
 - [rangenode struct ParamsEventsStartActorEmitter](../Include/Render/rangenode.md#struct-paramseventsstartactoremitter): Parameters of the actor emitter start event.
 - [rangenode struct EventCounterParameters](../Include/Render/rangenode.md#struct-eventcounterparameters): Parameters of the event counter.
-- [rangenode struct Kind](../Include/Render/rangenode.md#struct-kind): Kind value and team.
-- [rangenode struct EventMaskActorView](../Include/Render/rangenode.md#struct-eventmaskactorview): Actor fields used by the event mask.
 - [rangenode struct Filter](../Include/Render/rangenode.md#struct-filter): Filter with a type and a mask.
 - [rangenode struct Inner](../Include/Render/rangenode.md#struct-inner): Inner object that holds a resource.
 - [rangenode struct ContextEventsStartActorEmitter](../Include/Render/rangenode.md#struct-contexteventsstartactoremitter): Context of the actor emitter start event.
@@ -3766,7 +3727,6 @@ Page: [shared_reactioninteraction](../Include/Render/shared_reactioninteraction.
 Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md)
 
 - [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): Player view matrix of the force marker.
 
 ## Include/Resmgr/resmgr_string_memory.h
 
@@ -3973,7 +3933,6 @@ Page: [aim_types](../Include/Weapons/aim_types.md)
 - [aim_types struct AimOutput](../Include/Weapons/aim_types.md#struct-aimoutput): Result of an aim computation.
 - [aim_types struct AimActor](../Include/Weapons/aim_types.md#struct-aimactor): Actor fields used for aiming.
 - [aim_types struct AimController](../Include/Weapons/aim_types.md#struct-aimcontroller): Controller field used for aiming.
-- [aim_types struct AimView](../Include/Weapons/aim_types.md#struct-aimview): View fields used for aiming.
 - [aim_types struct AimWeapon](../Include/Weapons/aim_types.md#struct-aimweapon): Weapon fields used for aiming.
 - [aim_types struct AimPlayer](../Include/Weapons/aim_types.md#struct-aimplayer): Player fields used for aiming.
 

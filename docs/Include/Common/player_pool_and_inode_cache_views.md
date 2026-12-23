@@ -44,18 +44,6 @@ Behavior:
 
 - Stores the Controller Pak identification block with its serial numbers, device id, bank count, version and checksum pair.
 
-### struct PlayerSettingsRecordView
-
-```c
-struct PlayerSettingsRecordView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Overlays a player settings record to expose its slot, team and computer controlled flag.
-
 ## Functions
 
 None.

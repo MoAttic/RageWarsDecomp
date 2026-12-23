@@ -47,7 +47,6 @@ struct Shield;
 struct ActorEmitterSource;
 struct BoxContactActor;
 struct ContextEventsStartActorEmitter;
-struct EffectSpawnSourceView;
 struct Filter;
 struct LevelActor;
 struct Player;
@@ -214,19 +213,6 @@ struct TripleEventsFireWithinHeightRange {
 };
 
 
-/**
- * Fields of the source object of a spawned effect.
- *
- * @behavior Holds the active flag, position, id and velocity of the source object.
- */
-struct EffectSpawnSourceView {
-    unsigned char active;
-    char pad1[7];
-    CVector3 position;
-    s32 id;
-    char pad18[4];
-    CVector3 velocity;
-};
 
 /**
  * Request to spawn an effect.
@@ -239,15 +225,6 @@ struct Spawn {
     f32 size;
 };
 
-/**
- * Team byte of an effect spawn record.
- *
- * @behavior Holds the team of the effect at offset 1.
- */
-struct EffectSpawnModeView {
-    char pad0[0x1];
-    s8 team;
-};
 
 /**
  * Damage packet passed by value to the area-hit callbacks.
@@ -344,7 +321,7 @@ extern void Events_SpawnFilteredActorEffect(void *actor, struct Filter *filter, 
 extern void Events_StartEnabledCameraEmitter(s32 sourceActor, s32 targetActor, s32 eventKind, Triple t, Vec4s v);
 extern void Events_StartDisabledCameraEmitter(s32 sourceActor, s32 targetActor, s32 eventKind, Triple t, Vec4s v);
 extern void Events_PostGameplayMessage(void *owner, struct LevelActor *actor, s32 event, Triple position, ResourceManagerState params);
-extern void Events_SpawnAttachedEffect(struct EffectSpawnSourceView *source, void *hostObject, s32 eventKind, Spawn spawn);
+extern void Events_SpawnAttachedEffect(struct LevelActor *source, void *hostObject, s32 eventKind, Spawn spawn);
 extern s32 Events_SpawnPositionedEffect(s32 sourceActor, struct LevelActor *targetActor, s32 eventKind, Triple eventPosition, Extra effectParams);
 extern void Events_PlayClipEvent(s32 unusedSource, struct BoxContactActor *targetActor, s32 unusedEventKind, CVector3 soundPosition, struct Clip clipParams);
 extern void Events_RunActorNodeOperation(s32 actor, s32 unusedTarget, s32 unusedKind, CVector3 position);
@@ -365,8 +342,7 @@ extern struct Shield g_damageFallbackShield;
 struct CCollisionResults;
 extern struct CCollisionResults *g_collisionCurrentActor;
 extern f32 k_playerEventClipScale[2];
-struct EventMaskActorView;
-extern void Events_PlayTeamClip(struct EventMaskActorView *, struct EventMaskActorView *, s32, CVector3, struct EventCounterParameters);
+extern void Events_PlayTeamClip(struct LevelActor *, struct LevelActor *, s32, CVector3, struct EventCounterParameters);
 
 struct Shared_World;
 #endif

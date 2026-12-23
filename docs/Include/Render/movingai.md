@@ -44,18 +44,6 @@ Behavior:
 
 - Moving actors read two linked pointers through this layout.
 
-### struct PathMotionActorView
-
-```c
-struct PathMotionActorView
-```
-
-Actor fields used by path motion.
-
-Behavior:
-
-- Path motion reads and writes the actor's position, input flags and heading through this layout.
-
 ### struct PathMotionWaypoint
 
 ```c
@@ -67,30 +55,6 @@ One waypoint of a path.
 Behavior:
 
 - Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed, angles and pause from this record.
-
-### struct MovingPlatformTrackView
-
-```c
-struct MovingPlatformTrackView
-```
-
-Track of a moving platform.
-
-Behavior:
-
-- Platform motion reaches the platform intelligence of the track through this layout.
-
-### struct MovingPlatformActorView
-
-```c
-struct MovingPlatformActorView
-```
-
-Actor fields used by a moving platform.
-
-Behavior:
-
-- Platform motion reads and writes the actor's position, model, track, input flags, yaw and flags through this layout.
 
 ## Functions
 

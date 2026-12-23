@@ -60,44 +60,21 @@
 
 
 
-struct Actor1DC;
 extern float g_pickupCategoryNodeCost;
 
-struct NavigationActorSearchStateView;
-/**
- * @behavior Views the navigation actor search state and exposes the resource key record pointer at offset 0x1454.
- */
-struct NavigationActorSearchStateView {
-    char pad0[0x1454];
-    char * resourceKeyRecord;
-};
-
-
-struct NavigationActorSearchStateView;
-typedef struct NavigationActorSearchStateView NavigationActorSearchStateView;
-
-
-
-struct Actor1DC;
-typedef struct Actor1DC Actor1DC;
 
 
 
 
-struct NavigationActorListEntryView;
-typedef struct NavigationActorListEntryView NavigationActorListEntryView;
 
 
 
 
-struct Actor1DC;
-/**
- * @behavior Views an actor record and exposes the info string table pointer at offset 0x1D8.
- */
-struct Actor1DC {
-    char pad0[0x1D8];
-    char **info;
-};
+
+
+
+
+
 
 
 
@@ -120,14 +97,6 @@ extern float g_navigationNodeTickCostScale;
 
 extern float g_linkedActorNodeDefaultCost;
 
-struct NavigationActorListEntryView;
-/**
- * @behavior Views one navigation actor list entry and exposes the actor pointer stored at offset 60.
- */
-struct NavigationActorListEntryView {
-    unsigned char padding_0[60];
-    struct Actor1DC *actor;
-};
 
 
 

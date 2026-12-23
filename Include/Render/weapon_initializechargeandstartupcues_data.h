@@ -11,14 +11,6 @@ struct PlayerEffectTimerSet {
     char pad[0x1248];
     Timer timers[5];
 };
-/**
- * Player view matrix of the force marker.
- * @behavior Weapon startup reads the view matrix through this layout.
- */
-struct PlayerForceMarkerMatrixView {
-    char pad0[0x160];
-    MatrixF viewMatrix;
-};
 extern void Playerai_StopPrimaryAttachedSound(void *);
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);
 #include "Common/gameplay_transition.h"

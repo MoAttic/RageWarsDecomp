@@ -996,7 +996,7 @@ Parameters:
 ### Sky_DrawLensFlare
 
 ```c
-void Sky_DrawLensFlare(ClipView *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags);
+void Sky_DrawLensFlare(GameplayCamera *actor, f32 x, f32 y, f32 intensity, s32 special, s32 flareFlags);
 ```
 
 Draws a chain of up to seven flare sprites from a screen position toward the screen center, fading with the distance from the edge.
@@ -1017,7 +1017,7 @@ Parameters:
 ### ProjectToScreen
 
 ```c
-static inline void ProjectToScreen(ClipView *view, CVector3 *point, f32 *screenX, f32 *screenY);
+static inline void ProjectToScreen(GameplayCamera *view, CVector3 *point, f32 *screenX, f32 *screenY);
 ```
 
 Projects a world point through the view projection to screen pixel coordinates.
@@ -1032,7 +1032,7 @@ Parameters:
 ### Gsky_DrawObjectFlares
 
 ```c
-void Gsky_DrawObjectFlares(ClipView *view);
+void Gsky_DrawObjectFlares(GameplayCamera *view);
 ```
 
 Draws the lens flares of every lit flare source the view can see.

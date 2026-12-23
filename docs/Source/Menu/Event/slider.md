@@ -45,6 +45,6 @@ Returns: the answer to a read message, otherwise zero.
 
 ## Related
 
-- Uses: [Include/Menu/menu](../../../Include/Menu/menu.md)
+- Uses: [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

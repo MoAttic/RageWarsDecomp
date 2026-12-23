@@ -66,20 +66,6 @@ struct Rec {
     void *b;
 };
 /**
- * Actor fields used by path motion.
- * @behavior Path motion reads and writes the actor's position, input flags and heading through this layout.
- */
-struct PathMotionActorView {
-    char pad0[0x8];
-    TriggeredPathActorPositionWords positionX;
-    f32 positionY;
-    f32 positionZ;
-    char pad10[0x24];
-    s32 inputFlags;
-    char pad38[0x30];
-    f32 heading;
-};
-/**
  * One waypoint of a path.
  * @behavior Path motion reads the waypoint's position, heading, flags, arrival radius, blend rate, target speed, angles and pause from this record.
  */
@@ -96,32 +82,6 @@ struct PathMotionWaypoint {
     f32 tertiaryAngleDegrees;
     f32 speedCurvePhase;
     f32 pauseDuration;
-};
-/**
- * Track of a moving platform.
- * @behavior Platform motion reaches the platform intelligence of the track through this layout.
- */
-struct MovingPlatformTrackView {
-    char prefix[20];
-    struct CPlatformIntelligence segment;
-};
-/**
- * Actor fields used by a moving platform.
- * @behavior Platform motion reads and writes the actor's position, model, track, input flags, yaw and flags through this layout.
- */
-struct MovingPlatformActorView {
-    char pad0[8];
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 model;
-    union { char *track; struct MovingPlatformTrackView *motionTrack; };
-    char pad1C[0x1C];
-    u32 inputFlags;
-    char pad3C[0x30];
-    f32 yaw;
-    char pad70[0x90];
-    u32 flags;
 };
 extern int MovingAI_GetDeviceHealth(void *ownerActor, struct Dest *deviceState);
 extern void MovingAI_DisableTriggerActor(struct Trigger *trigger);

@@ -1052,7 +1052,7 @@ void Events_IgnoreEvent(int unusedSource, int unusedTarget, int unusedKind, int 
   }
 }
 
-void Events_PlayTeamClip(EventMaskActorView *sourceActor, EventMaskActorView *targetActor, s32 unusedEventKind, CVector3 soundPosition,
+void Events_PlayTeamClip(LevelActor *sourceActor, LevelActor *targetActor, s32 unusedEventKind, CVector3 soundPosition,
                    EventCounterParameters clipParams) {
     s32 *global = &g_gameSession.clockPaused;
     s32 selected;
@@ -1064,22 +1064,22 @@ void Events_PlayTeamClip(EventMaskActorView *sourceActor, EventMaskActorView *ta
         return;
     }
 
-    switch (targetActor->type) {
+    switch (targetActor->kind) {
     case 0:
-        if (sourceActor->kind->team != clipParams.team) {
+        if (sourceActor->definition->first != clipParams.team) {
             return;
         }
-        selected = targetActor->value;
+        selected = targetActor->resourceFlags;
         break;
     case 1:
-        if (targetActor->kind->value == targetActor->type) {
+        if (targetActor->definition->kind == targetActor->kind) {
             if (global[-371] & 0x40) {
                 scale = k_teamClipPrimaryFlagScale;
             } else if (global[-371] & 0x20) {
                 scale = k_teamClipSecondaryFlagScale;
             }
         }
-        if ((targetActor->mask & (1 << clipParams.team)) == 0) {
+        if (((u32)targetActor->mask & (1 << clipParams.team)) == 0) {
             return;
         }
         break;
@@ -1091,7 +1091,7 @@ void Events_PlayTeamClip(EventMaskActorView *sourceActor, EventMaskActorView *ta
 void Events_SpawnFilteredActorEffect(void *actor, Filter *filter, s32 unusedEventKind, Triple position, struct IntPair effectParams) {
     switch (filter->type) {
     case 0:
-        if (((EffectSpawnModeView *)actor)->team != effectParams.second) {
+        if (((LevelActor *)actor)->team != effectParams.second) {
             return;
         }
         break;
@@ -1136,7 +1136,7 @@ void Events_ClearActorEventBit(void *actor, s32 targetActor, s32 eventKind, s32 
 
 /* Forwards a position read from an object to SetN64_SpawnModelEffect on the global g_modelEffectPool with a zero offset and a zero trailing weight, returning its result. */
 
-void Events_SpawnAttachedEffect(EffectSpawnSourceView *source, void *hostObject, s32 eventKind, Spawn spawn) {
+void Events_SpawnAttachedEffect(LevelActor *source, void *hostObject, s32 eventKind, Spawn spawn) {
     LevelActor *host = (LevelActor *)hostObject;
     Vec3f scale;
     Vec3f velocity;
@@ -1149,14 +1149,14 @@ void Events_SpawnAttachedEffect(EffectSpawnSourceView *source, void *hostObject,
         return;
     }
 #endif
-    if (source->active == 0) {
+    if (source->kind == 0) {
         velocity.x = 0;
         velocity.y = 0;
         velocity.z = 0;
     } else {
-        velocity = source->velocity;
+        velocity = source->position1;
     }
-    spawn.position = source->position;
+    spawn.position = source->position0;
     scale.x = spawn.size;
     scale.y = spawn.size;
     scale.z = spawn.size;
@@ -1166,7 +1166,7 @@ void Events_SpawnAttachedEffect(EffectSpawnSourceView *source, void *hostObject,
         velocity.y = 0;
         velocity.z = 0;
     }
-    storage = Animpool_SpawnAnimationObject(&g_sceneEffectPool, spawn.kind, source->id, spawn.position, 0.0f, velocity, scale, 0);
+    storage = Animpool_SpawnAnimationObject(&g_sceneEffectPool, spawn.kind, source->model, spawn.position, 0.0f, velocity, scale, 0);
     effect = storage;
     if (effect == 0) {
         return;
@@ -1266,15 +1266,15 @@ void Events_StopActorLoopingSound(void *sourceActor, LevelActor *object, s32 thi
    the squared distance from the owner's position at 8 to player's position at 8, the remaining
    fraction of the squared radius times blastDamage is applied through Playerai_AddCappedEventCounter. */
 
-void Events_IncrementNearbyPlayerCounter(EventCounterActorView *sourceActor, Player *player, s32 unusedKind, Blast blast) {
+void Events_IncrementNearbyPlayerCounter(LevelActor *sourceActor, Player *player, s32 unusedKind, Blast blast) {
     CVector3 delta;
-    EventCounterPlayerView *owner;
+    Player *owner;
     f32 range;
     f32 dist;
 
     if (sourceActor->kind == 1 && (sourceActor->flags & 0x300000) != 0) {
-        owner = sourceActor->owner;
-        if (owner->alive != 0) {
+        owner = (Player *)sourceActor->controller;
+        if (owner->pickupEffectToggle != 0) {
             range = (f32)blast.radius * k_nearbyPlayerBlastConstants[1];
             Graphu64_SubtractVectors(&delta, &owner->pos, &player->pos);
             dist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;

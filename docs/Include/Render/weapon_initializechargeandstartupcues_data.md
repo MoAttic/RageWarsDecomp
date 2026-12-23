@@ -20,18 +20,6 @@ Behavior:
 
 - Weapon startup reads the five effect timers through this layout.
 
-### struct PlayerForceMarkerMatrixView
-
-```c
-struct PlayerForceMarkerMatrixView
-```
-
-Player view matrix of the force marker.
-
-Behavior:
-
-- Weapon startup reads the view matrix through this layout.
-
 ## Functions
 
 None.

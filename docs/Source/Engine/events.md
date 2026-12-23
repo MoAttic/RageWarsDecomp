@@ -92,18 +92,6 @@ Behavior:
 
 - Holds the x and z words and the height float of the event position.
 
-### struct EffectSpawnSourceView
-
-```c
-struct EffectSpawnSourceView
-```
-
-Fields of the source object of a spawned effect.
-
-Behavior:
-
-- Holds the active flag, position, id and velocity of the source object.
-
 ### struct Spawn
 
 ```c
@@ -115,18 +103,6 @@ Request to spawn an effect.
 Behavior:
 
 - Holds the spawn position, the effect kind and the effect size.
-
-### struct EffectSpawnModeView
-
-```c
-struct EffectSpawnModeView
-```
-
-Team byte of an effect spawn record.
-
-Behavior:
-
-- Holds the team of the effect at offset 1.
 
 ### struct Shared_DamageParameters
 

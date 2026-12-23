@@ -433,8 +433,6 @@ struct ActorEmitterSource;
 typedef struct ActorEmitterSource ActorEmitterSource;
 
 
-struct AttackBehaviorDefinitionView;
-typedef struct AttackBehaviorDefinitionView AttackBehaviorDefinitionView;
 
 struct Record;
 
@@ -483,7 +481,6 @@ extern float g_particleSimulationTimeScale;
 
 
 
-struct AttackBehaviorDefinitionView;
 
 
 

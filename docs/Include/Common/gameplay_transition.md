@@ -20,18 +20,6 @@ Behavior:
 
 - Partial view of a player record used during round transitions, exposing character, active flag, effect and state.
 
-### struct Shared_SpecialObjectView
-
-```c
-struct Shared_SpecialObjectView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a special object, exposing its 100 byte segment buffer and the reset flag.
-
 ### struct Shared_GlobalPlayers
 
 ```c

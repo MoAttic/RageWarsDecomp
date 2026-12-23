@@ -56,18 +56,6 @@ Behavior:
 
 - Partial view of a weapon animation exposing its playback speed at offset 0x168.
 
-### struct PlayerProfileAttachmentView
-
-```c
-struct PlayerProfileAttachmentView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of an attachment exposing its scale vector at offset 0x50 and its owner pointer at 0x1D8.
-
 ### struct MarkerNode
 
 ```c

@@ -1994,7 +1994,7 @@ void Player_UpdateViewAngles(Player *player, Player *body, ViewTuning *tuning) {
  * @param movementProfile Movement profile with the limits and boost sound.
  * @behavior A walking player speeds up and slows down smoothly, with boosts and pushes added to the stick movement.
  */
-void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView *body, SharedMovement *movementProfile) {
+void Player_UpdateGroundThrustAndBoost(Player *player, Player *body, SharedMovement *movementProfile) {
     CVector3 motion;
     f32 forwardSpeed;
     f32 updatedForwardSpeed;
@@ -2040,10 +2040,10 @@ void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView
             } else {
                 player->stick = Graphu64_DecayToZero(player->stick, movementProfile->speedDecay);
             }
-            forwardMotionX = player->stick * Gu_Sinf(body->yaw + 3.1415927f);
+            forwardMotionX = player->stick * Gu_Sinf(body->heading + 3.1415927f);
             motion.y = 0;
             motion.x = forwardMotionX;
-            motion.z = player->stick * Math_Cosf(body->yaw + 3.1415927f);
+            motion.z = player->stick * Math_Cosf(body->heading + 3.1415927f);
             strafeSpeed = player->lateralSpeed; strafeSpeedLimit = movementProfile->strafeLimitOrBoostDecay;
             if (strafeSpeed < 0.0f ? strafeSpeedLimit < -strafeSpeed : strafeSpeedLimit < strafeSpeed) {
                 player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed,
@@ -2057,8 +2057,8 @@ void Player_UpdateGroundThrustAndBoost(Player *player, PlayerBodyPositionYawView
                 player->lateralSpeed = Graphu64_DecayToZero(player->lateralSpeed,
                     movementProfile->strafeDecayOrLiftAcceleration);
             }
-            motion.x += player->lateralSpeed * Gu_Sinf(body->yaw - 1.5707964f);
-            motion.z += player->lateralSpeed * Math_Cosf(body->yaw - 1.5707964f);
+            motion.x += player->lateralSpeed * Gu_Sinf(body->heading - 1.5707964f);
+            motion.z += player->lateralSpeed * Math_Cosf(body->heading - 1.5707964f);
             strafeSpeedMagnitude = player->lateralSpeed;
             if (strafeSpeedMagnitude < 0.0f) {
                 strafeSpeedMagnitude = -strafeSpeedMagnitude;
@@ -2093,8 +2093,8 @@ block_42:
                 forwardBoostSpeed = Graphu64_DecayToZero(player->forwardBoostSpeed, movementProfile->boostDecayOrLiftImpulse);
             }
             player->forwardBoostSpeed = forwardBoostSpeed;
-            motion.x += player->forwardBoostSpeed * Gu_Sinf(body->yaw + 3.1415927f);
-            motion.z += player->forwardBoostSpeed * Math_Cosf(body->yaw + 3.1415927f);
+            motion.x += player->forwardBoostSpeed * Gu_Sinf(body->heading + 3.1415927f);
+            motion.z += player->forwardBoostSpeed * Math_Cosf(body->heading + 3.1415927f);
             if (boostReady && (player->input6B8 & 1)) {
                 player->boostStrength = movementProfile->boostSpeedOrLiftLimit;
                 player->boostStrength *= 0.75f;
@@ -2106,14 +2106,14 @@ block_42:
                 player->boostStrength = Graphu64_DecayToZero(player->boostStrength,
                     movementProfile->boostDecayOrLiftImpulse*0.75f);
             }
-            motion.x += player->boostStrength * Gu_Sinf(body->yaw - 1.5707964f);
-            motion.z += player->boostStrength * Math_Cosf(body->yaw - 1.5707964f);
+            motion.x += player->boostStrength * Gu_Sinf(body->heading - 1.5707964f);
+            motion.z += player->boostStrength * Math_Cosf(body->heading - 1.5707964f);
             Graphu64_ScaleVector(&motion, &motion, player->movementTimeScale);
             movementOutput = &player->previousPosition.x;
             Graphu64_AddVec3(movementOutput, movementOutput, &motion);
             if (boostApplied != 0) {
                 player->boostCooldown = (f32) (player->boostCooldown + 7.5f);
-                SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->position, 0, -1);
+                SoundElement_PlaySoundAtPosition(movementProfile->boostSoundId, body->pos, 0, -1);
             }
         }
     }

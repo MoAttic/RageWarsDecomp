@@ -7,7 +7,6 @@
 
 struct AimActor;
 struct AimController;
-struct AimView;
 /**
  * Result of an aim computation.
  * @behavior An aim result is read as a position, a full quaternion or four words.
@@ -29,14 +28,6 @@ typedef struct AimActor {
  */
 typedef struct AimController { char pad0[0x7e]; u8 active; } AimController;
 
-/**
- * View fields used for aiming.
- * @behavior Aiming reads the view's mode, origin and matrix through this layout.
- */
-typedef struct AimView {
-    char pad0[0x24]; s32 mode; char pad28[0x100]; CVector3 origin;
-    char pad134[0x2c]; f32 matrix[16];
-} AimView;
 
 /**
  * Weapon fields used for aiming.
@@ -58,7 +49,7 @@ typedef struct AimPlayer {
     char pad48D[0x107]; s32 weaponActionMode;
     char pad598[4]; s32 shots; /* 0x59C */
     char pad5A0[0x34]; s32 playerIndex; /* 0x5D4 */
-    struct AimController *controller; struct AimView *view;
+    struct AimController *controller; struct GameplayCamera *view;
     s32 equippedKind; /* 0x5E0 */
     char pad5E4[0x10]; s16 ammo[7]; /* 0x5F4 */
     s8 weapons[22][2]; /* 0x602: active flag and state */

@@ -1559,7 +1559,7 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
     char *object;
     char *orientation;
 
-    object = ((PlayerProfileAttachmentView *)(weaponActor))->owner;
+    object = ((LevelActor *)(weaponActor))->controller;
     handOffset = ((SharedTrackCamera *) g_weaponInfoByType[((Player *) object)->selectedAction])->position;
     if (g_weaponHandMirrorX != 0) {
         handOffset.x = -handOffset.x;
@@ -1570,7 +1570,7 @@ void Player_BuildWeaponHandTransform(char *weaponActor) {
     if (g_weaponHandMirrorZ != 0) {
         handOffset.z = -handOffset.z;
     }
-    Graphu64_ScaleVector(&scaledOffset, &((PlayerProfileAttachmentView *)(weaponActor))->scale, 0.1f);
+    Graphu64_ScaleVector(&scaledOffset, &((LevelActor *)(weaponActor))->scale, 0.1f);
     Graphu64_BuildScaleMatrix(&offsetMatrix, scaledOffset.x, scaledOffset.y, scaledOffset.z);
     Graphu64_ScaleVector(&handOffset, &handOffset, -10.24f);
     if (((Player *)(object))->camera != 0) {

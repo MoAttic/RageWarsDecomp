@@ -20,18 +20,6 @@ Behavior:
 
 - Attack selection reads the first, second and third weight from this layout.
 
-### struct AttackBehaviorDefinitionView
-
-```c
-struct AttackBehaviorDefinitionView
-```
-
-Attack behavior definition field.
-
-Behavior:
-
-- Attack selection reads the address of the attack definition through this layout.
-
 ## Functions
 
 None.

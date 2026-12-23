@@ -195,7 +195,7 @@ Parameters:
 ### Player_InitializePlayerFromRecord
 
 ```c
-void Player_InitializePlayerFromRecord(char *player, s32 slot, PlayerSettingsRecordView *record);
+void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_PlayerSettingsRecord *record);
 ```
 
 Initializes a player from its settings record: controller input, slot, profile, projectile base and cleared state.
@@ -264,6 +264,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Devices/Movingai/movingai](../../Include/Ai/Devices/Movingai/movingai.md), [farthest](../../Include/Ai/Nav/farthest.md), [game_session](../../Include/Common/game_session.md), [gameplay_transition](../../Include/Common/gameplay_transition.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [stagepreset](../../Include/Common/stagepreset.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/menu](../../Include/Menu/menu.md), [pak_load](../../Include/Menu/pak_load.md), [Include/Ovlgame/player_layouts](../../Include/Ovlgame/player_layouts.md), [types](../../Include/types.md), [cteamselect](../Ai/cteamselect.md), [contpad](../Engine/contpad.md), [initial](../Multi/initial.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [Include/Ai/Devices/Movingai/movingai](../../Include/Ai/Devices/Movingai/movingai.md), [farthest](../../Include/Ai/Nav/farthest.md), [game_session](../../Include/Common/game_session.md), [gameplay_transition](../../Include/Common/gameplay_transition.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [stagepreset](../../Include/Common/stagepreset.md), [game_and_player_options](../../Include/Menu/Items/game_and_player_options.md), [pak_load](../../Include/Menu/pak_load.md), [Include/Ovlgame/player_layouts](../../Include/Ovlgame/player_layouts.md), [types](../../Include/types.md), [cteamselect](../Ai/cteamselect.md), [contpad](../Engine/contpad.md), [initial](../Multi/initial.md)
 - Used By: none
 - Related Blobs: none

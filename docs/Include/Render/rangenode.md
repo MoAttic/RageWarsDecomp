@@ -8,30 +8,6 @@ Source: `Include/Render/rangenode.h`
 
 ## Data
 
-### struct EventCounterPlayerView
-
-```c
-struct EventCounterPlayerView
-```
-
-Player fields used by the event counter.
-
-Behavior:
-
-- The event counter reads the player's position and alive flag through this layout.
-
-### struct EventCounterActorView
-
-```c
-struct EventCounterActorView
-```
-
-Actor fields used by the event counter.
-
-Behavior:
-
-- The event counter reads the actor's kind, flags and owner through this layout.
-
 ### struct Blast
 
 ```c
@@ -67,30 +43,6 @@ Parameters of the event counter.
 Behavior:
 
 - The event counter reads the half value, the value and the team from this record.
-
-### struct Kind
-
-```c
-struct Kind
-```
-
-Kind value and team.
-
-Behavior:
-
-- Event code reads the value and the team of a kind through this layout.
-
-### struct EventMaskActorView
-
-```c
-struct EventMaskActorView
-```
-
-Actor fields used by the event mask.
-
-Behavior:
-
-- The event mask reads the actor's type, kind, value and mask through this layout.
 
 ### struct Filter
 

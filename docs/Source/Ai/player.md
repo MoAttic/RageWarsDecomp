@@ -511,7 +511,7 @@ Parameters:
 ### Playerai_UpdateMountedMovement
 
 ```c
-void Playerai_UpdateMountedMovement(Player *player, PlayerBodyPositionYawView *body);
+void Playerai_UpdateMountedMovement(Player *player, Player *body);
 ```
 
 Updates a mounted player's yaw and sway from the stick and a ride wave and moves the player with its mount.

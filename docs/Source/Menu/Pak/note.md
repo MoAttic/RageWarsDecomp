@@ -659,6 +659,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [Include/Menu/menu](../../../Include/Menu/menu.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
+- Uses: [pakqueuestate](../../../Include/Common/pakqueuestate.md), [pak_directory_views](../../../Include/Menu/pak_directory_views.md), [resmgr_string_memory](../../../Include/Resmgr/resmgr_string_memory.md)
 - Used By: none
 - Related Blobs: none

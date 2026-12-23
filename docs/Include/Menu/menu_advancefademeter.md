@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu.md) | [Up](../../Home.md) | [Next](menu_box.md)
+[Prev](levelselect_types.md) | [Up](../../Home.md) | [Next](menu_box.md)
 
 # menu_advancefademeter
 

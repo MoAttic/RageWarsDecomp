@@ -82,24 +82,10 @@ struct AiProfile;
 
 extern u16 Pfs_SumBytes(u8 *bytes, s32 count);
 
-struct PlayerSettingsRecordView;
-typedef struct PlayerSettingsRecordView PlayerSettingsRecordView;
 
 struct __OSPackId;
 typedef struct __OSPackId __OSPackId;
 
-struct PlayerSettingsRecordView;
-/**
- * @behavior Overlays a player settings record to expose its slot, team and computer controlled flag.
- */
-struct PlayerSettingsRecordView {
-    char pad0[0x7F];
-    signed char slot;
-    char pad80;
-    u8 team;
-    char pad82[0xF];
-    u8 computer;
-};
 
 
 
@@ -113,7 +99,6 @@ struct Mode;
 struct Model;
 struct Mount;
 struct Profile;
-struct PlayerSettingsRecordView;
 struct Rider;
 struct Settings;
 struct Shared_Body;

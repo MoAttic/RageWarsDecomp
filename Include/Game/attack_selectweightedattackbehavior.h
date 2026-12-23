@@ -15,13 +15,5 @@ struct WeightSource {
     f32 second;
     f32 third;
 };
-/**
- * Attack behavior definition field.
- * @behavior Attack selection reads the address of the attack definition through this layout.
- */
-struct AttackBehaviorDefinitionView {
-    char pad0[0x18];
-    s32 attackDefinitionAddress;
-};
 extern void Attack_SelectWeightedAttackBehavior(void *brainAddress);
 #endif

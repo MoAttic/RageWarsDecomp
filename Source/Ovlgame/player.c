@@ -85,7 +85,7 @@ void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode
     char *actor = (char *)player;
     Player *record = (Player *)player;
     u32 flags;
-    InitView *view;
+    struct ModelBlend *view;
     record->actorParts[0].controller = actor;
     Gobjinst_InitializePlacedActor(actor, rec, (void *)mode, 0);
     record->actorParts[0].controller = actor;
@@ -126,10 +126,10 @@ void Player_InitActorParts(Player *player, LevelPlacedActorRecord *rec, s32 mode
     if (record->camera != 0) {
         Cinema_UpdateSequenceTrack(record->camera);
     }
-    record->actorParts[0].scale.x = ((InitView *)record->actorParts[0].definition)->x;
-    record->actorParts[0].scale.y = ((InitView *)record->actorParts[0].definition)->y;
-    record->actorParts[0].scale.z = ((InitView *)record->actorParts[0].definition)->z;
-    view = (InitView *)record->actorParts[0].definition;
+    record->actorParts[0].scale.x = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.x;
+    record->actorParts[0].scale.y = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.y;
+    record->actorParts[0].scale.z = ((struct ModelBlend *)record->actorParts[0].definition)->initialScale.z;
+    view = (struct ModelBlend *)record->actorParts[0].definition;
     view->flags &= ~4;
 }
 struct RespawnPlayer;
@@ -570,7 +570,7 @@ void Player_InitializePlayerPool(CPlayerPool *pool, s32 count, s32 force_active)
     }
 
     entry = (char *)&((Shared_Game *)global)->defaults;
-    if (((GameModeEnableView *)(global))->local != 0) {
+    if (((Shared_Game *)(global))->local != 0) {
         if (pool->count <= 0) {
             goto initialized;
         }
@@ -750,23 +750,23 @@ void Player_RefreshActivePlayerSceneState(CPlayerPool *pool) {
  * @param record Settings record that supplies the bot flag, slot and team.
  * @behavior A player is bound to its controller or bot profile and its settings record, with its state cleared.
  */
-void Player_InitializePlayerFromRecord(char *player, s32 slot, PlayerSettingsRecordView *record) {
+void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_PlayerSettingsRecord *record) {
     s32 i;
     s32 computer;
     u8 team;
 
-    computer = record->computer;
+    computer = record->locked;
     ((Player *)player)->actorState = 0;
     ((Player *)player)->computer = computer;
     if (computer != 0) {
         ContPad_InitControllerInput((char *)&((Player *)player)->tuning, g_botControllerProfile);
-        ((Player *)player)->slot = record->slot;
+        ((Player *)player)->slot = (s8)record->slot;
     } else {
         ContPad_InitControllerInput((char *)&((Player *)player)->tuning, &g_controllerProfiles[slot]);
         ((Player *)player)->slot = slot;
     }
     ((Player *)player)->profile = (void *)record;
-    team = record->team;
+    team = record->variant;
     ((Player *)player)->firstHandle = 0;
     ((Player *)player)->secondHandle = 0;
     ((Player *)player)->model = 0;
