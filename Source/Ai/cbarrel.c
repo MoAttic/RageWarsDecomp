@@ -61,6 +61,7 @@ struct DamagePacketWords { s32 source, damage, radiusBits, damageFlags, shield; 
  * @param across Total horizontal cone angle.
  * @param up Total vertical cone angle.
  * @return 1 when the target is inside the cone, otherwise 0.
+ * @behavior A nonzero result means the viewer can aim at the target, which is near enough and inside both view angles.
  */
 s32 Cbarrel_IsTargetInViewCone(LevelActor *viewer, LevelActor *target, f32 range, f32 across, f32 up)
 {
@@ -158,6 +159,7 @@ s32 Cbarrel_IsTargetInViewCone(LevelActor *viewer, LevelActor *target, f32 range
  * @param tracker Tracker that receives the aim height and yaw.
  * @param candidate Candidate target, may be null.
  * @return 1 when an aim was set, otherwise 0.
+ * @behavior The tracker aims at the right height and heading for the candidate, found by probing the ground at its position.
  */
 s32 Cbarrel_UpdateTrackerAim(LevelActor *actor, Plan *tracker, LevelActor *candidate) {
     CVector3 pos,hit;
@@ -247,6 +249,7 @@ typedef struct CollisionInfo CollisionInfo;
  * @param lineOfSight Nonzero to require a clear line to the target.
  * @param combat Nonzero to apply the combat tests and set the home position when none qualifies.
  * @return The chosen target, or null when none qualifies.
+ * @behavior An actor sticks with its locked target, and otherwise picks the closest one that passes territory, aim and sight checks.
  */
 LevelActor *Cbarrel_SelectCombatTarget(LevelActor *actor, Tracker *tracker, s32 lineOfSight,
                                                    s32 combat) {
@@ -403,6 +406,7 @@ static inline void Weapons_PlaceGoalBeside(LevelActor *actor, LevelActor *target
  * @param tracker Tracker with the target and home state.
  * @param boost Boost flag, overwritten inside the function.
  * @param out Target info that receives the result.
+ * @behavior The caller learns what the tracker aims at, where it is and how far, near and flat.
  */
 void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, BarrelTargetInfo *out) {
     CVector3 pos;
@@ -590,6 +594,7 @@ static inline s32 Barrel_ClassifyAnchorTarget(LevelActor *self, Tracker *ctx, Le
  * @param tracker Tracker with the anchor and home state.
  * @param boostFlag Boost flag, unused.
  * @param targetInfo Target info that receives the result.
+ * @behavior The caller learns where the anchor target is and how far, near and flat.
  */
 void Barrel_FillAnchorTargetInfo(LevelActor *actor, Tracker *tracker, s32 boostFlag, BarrelTargetInfo *targetInfo) {
     CVector3 pos;
@@ -690,6 +695,7 @@ static inline f32 Weapons_ProbeHeading(Actor_u1 *actor, CVector3 point) {
  * @param target Target actor, the heading is kept when it is the blocker.
  * @param distance Probe distance in actor radii.
  * @return The clear aim angle, or the heading when none is found.
+ * @behavior The actor turns toward a point, and when a wall is in the way it tries wider angles to either side for the first open one.
  */
 f32 Barrel_FindClearAimAngle(Actor_u1 *actor, CVector3 point, s32 target, f32 distance) {
     CVector3 probe;
@@ -771,6 +777,7 @@ static inline f32 angleTo(LevelActor *actor, CVector3 point) {
  * @param target Target whose facing is tested.
  * @param cone Total cone angle.
  * @return 0 when not facing, otherwise -1 or 1 for the side.
+ * @behavior The caller learns whether an armed target faces the actor and from which side.
  */
 s32 Barrel_GetFacingSide(LevelActor *self, void *trackerState, LevelActor *target, f32 cone) {
     CVector3 dir;
@@ -849,6 +856,7 @@ s32 Barrel_GetFacingSide(LevelActor *self, void *trackerState, LevelActor *targe
  * Maps the actor's type to an impact slot from 0 to 9, with slot 9 for a shielded or boosted player.
  * @param actorObject Actor to classify.
  * @return The impact slot.
+ * @behavior Each actor type has an impact effect slot, and shielded or boosted players use the last one.
  */
 s32 Barrel_GetImpactSlot(void *actorObject)
 {
@@ -926,6 +934,7 @@ s32 Barrel_GetImpactSlot(void *actorObject)
  * @param kind Effect kind.
  * @param input Effect position.
  * @param spawnFlags Spawn flags, unused.
+ * @behavior An effect appears at the actor, placed and turned to suit the actor type.
  */
 void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags) {
     Triple copiedInput;
@@ -986,6 +995,7 @@ void Barrel_SpawnActorEffect(void *actor, s32 kind, Triple input, s32 spawnFlags
  * @param radius Damage radius.
  * @param damageFlags Damage flags.
  * @param shield Shield value.
+ * @behavior The packet carries who caused the damage, how much, how far it reaches and what it ignores.
  */
 void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 radius, s32 damageFlags, s32 shield) {
     (((struct DamagePacketWords *) packet)->source) = damageSource;
@@ -1000,6 +1010,7 @@ void Barrel_FillDamagePacket(void *packet, s32 damageSource, s32 damage, f32 rad
  * Updates an actor controller: stops the looping sound on a flagged state, counts down its timer, runs its callback and state animation and tracks positions.
  * @param src Source actor.
  * @param dst Actor state record.
+ * @behavior An actor's controller counts down its timer each frame and runs its handler, and a flagged state cuts the looping sound.
  */
 void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBarrelUpdateActorController *dst) {
     if ((dst->aux != 0) && (dst->aux->flagWord == -1)) {
@@ -1037,6 +1048,7 @@ void Barrel_UpdateActorController(SourceBarrelUpdateActorController *src, DestBa
  * @param player Player whose position and heading are used.
  * @param motionState Motion state with the position and height.
  * @param result Result that receives the offsets.
+ * @behavior The caller learns where the player lies from a motion state, in flat and full distance with direction and heading difference.
  */
 void Barrel_ComputeTargetOffset(Player *player, ActorMotionState *motionState, CAIMovementInfo *result) {
     Graphu64_SubtractVectors(&result->first, &player->pos,
@@ -1074,6 +1086,7 @@ void Barrel_ComputeTargetOffset(Player *player, ActorMotionState *motionState, C
  * @param table Table of mask and id pairs ending in -1.
  * @param flags Flags matched against the masks.
  * @return The picked animation id, or the first id when none is available.
+ * @behavior An actor plays a random animation that suits its flags and that it owns, so repeated actions look varied.
  */
 s32 Cbarrel_SelectWeightedAnimation(s32 owner, s32 trackerState, struct IntPair *table, s32 flags) {
     WeightedTable picker;
@@ -1108,6 +1121,7 @@ choose:
  * @param motionState Motion state, unused.
  * @param turnLimit Maximum turn rate.
  * @param desiredTurn Desired turn amount.
+ * @behavior The actor turns toward the wanted heading at a limited rate and never overshoots it.
  */
 void Barrel_ApplyClampedTurn(void *actor, s32 motionState, f32 turnLimit, f32 desiredTurn) {
     f32 negatedTurnLimit;
@@ -1143,6 +1157,7 @@ clamp:
  * @param unusedEvent Event, unused.
  * @param target Target to aim toward, ignored when null.
  * @param maximumTurn Maximum turn rate.
+ * @behavior The actor turns toward the first open aim angle to its target at a limited rate.
  */
 void Cbarrel_TurnTowardClearAim(void *actor, s32 unusedEvent, CTeamSelectTeam *target, f32 maximumTurn) {
     f32 negatedMaximumTurn;
@@ -1185,6 +1200,7 @@ clamp:
  * @param routeChaseBot Tracker bot with the node, route and target.
  * @param target Target to classify, may be null.
  * @return The target kind.
+ * @behavior The caller learns which of eight kinds a target belongs to, which decides how the actor tracks it.
  */
 s32 Cbarrel_ClassifyTrackTarget(LevelActor *actor, RouteChaseBot *routeChaseBot, LevelActor *target) {
     void *controller;
@@ -1233,6 +1249,7 @@ struct CollisionInfo;
  * @param trackerState Tracker state, unused.
  * @param target Target actor.
  * @return 1 when a flagged actor blocks the sweep, otherwise 0.
+ * @behavior A nonzero result means a flagged collision actor sits between the shooter and the target.
  */
 s32 Cbarrel_TestFlaggedAimObstruction(LevelActor *probingActor, void *trackerState, LevelActor *target) {
     u8 saved[0x50];
@@ -1271,6 +1288,7 @@ struct CollisionInfo;
  * @param trackerState Tracker state, unused.
  * @param target Target actor.
  * @return 1 when the sweep is blocked, otherwise 0.
+ * @behavior A nonzero result means something other than the target blocks the line between the two pairs of eyes.
  */
 s32 Cbarrel_TestTargetEyeObstruction(LevelActor *attacker, void *trackerState, LevelActor *target) {
     u8 saved[0x50];
@@ -1299,6 +1317,7 @@ s32 Cbarrel_TestTargetEyeObstruction(LevelActor *attacker, void *trackerState, L
  * @param trackerState Tracker to lock.
  * @param target Target to lock onto.
  * @param lockDuration Lock duration.
+ * @behavior The tracker keeps its target for the lock duration, even when a closer one appears.
  */
 void Cbarrel_LockTrackerTarget(void *ownerActor, void *trackerState, struct LevelActor *target, float lockDuration) {
     Tracker *tracker = trackerState;
@@ -1313,6 +1332,7 @@ void Cbarrel_LockTrackerTarget(void *ownerActor, void *trackerState, struct Leve
  * @param targetInfos Two target infos, the anchor first then the tracked target.
  * @param updateTrackedTarget Nonzero to resolve the tracked target goal.
  * @param updateAnchorTarget Nonzero to resolve the anchor target.
+ * @behavior Each frame the lock timer runs down and the tracked and anchor targets are worked out again.
  */
 void Barrel_UpdateTrackGoals(LevelActor *actor, void *trackerState, BarrelTargetInfo *targetInfos, s32 updateTrackedTarget, s32 updateAnchorTarget) {
     Tracker *tracker = trackerState;
@@ -1382,6 +1402,7 @@ void Barrel_UpdateTrackGoals(LevelActor *actor, void *trackerState, BarrelTarget
  * @param actor Actor whose position and yaw are used.
  * @param point Point to measure toward.
  * @return The signed angle.
+ * @behavior The caller learns how far left or right of the actor's facing a ground point lies, and zero when the point is the actor itself.
  */
 f32 Barrel_GetSignedAngleToPoint(void *actor, CVector3 point) {
     f32 dx;
@@ -1418,6 +1439,7 @@ extern const float g_barrelFlaggedEffectRandomRanges[];
  * Adds a yaw delta to the actor and wraps it.
  * @param actor Actor to turn.
  * @param yawDelta Yaw change.
+ * @behavior The actor turns by the given angle and its heading stays within one full circle.
  */
 void Barrel_AddActorYaw(LevelActor *actor, f32 yawDelta) {
     actor->yaw = (f32) (actor->yaw + yawDelta);
@@ -1431,6 +1453,7 @@ void Barrel_AddActorYaw(LevelActor *actor, f32 yawDelta) {
  * @param emissionFlag Flag marking this emission.
  * @param primaryEffectMask Mask matched against the primary sound table.
  * @param secondaryEffectMask Mask matched against the secondary sound table.
+ * @behavior The sounds of an effect play once, and the emission flag stops them from playing again.
  */
 void Barrel_SpawnFlaggedEffects(Player *actor, s32 *emittedFlags, s32 emissionFlag, s32 primaryEffectMask, s32 secondaryEffectMask) {
     s32 *entry;
@@ -1471,6 +1494,7 @@ void Barrel_SpawnFlaggedEffects(Player *actor, s32 *emittedFlags, s32 emissionFl
  * Stores one word into both elements of a two word value.
  * @param value Two word value to fill.
  * @param word Word to store.
+ * @behavior Both words of the pair hold the given value afterward.
  */
 void Barrel_FillWordPair(int *value, int word) {
     value[0] = word;
@@ -1481,6 +1505,7 @@ void Barrel_FillWordPair(int *value, int word) {
  * Reads the next halfword from the cursor stream, wrapping back to the base on the -1 sentinel.
  * @param sequence Cursor with the current and base pointers.
  * @return The value read.
+ * @behavior Each call reads the next value of a looping list, and the end marker sends the cursor back to the start.
  */
 s16 Barrel_ReadLoopingSequenceValue(BarrelSequenceCursor *sequence) {
     u16 *cur;
@@ -1501,6 +1526,7 @@ s16 Barrel_ReadLoopingSequenceValue(BarrelSequenceCursor *sequence) {
  * @param actor Actor passed to the hook.
  * @param callbackState Hook state with the callback.
  * @param damage Damage record passed to the hook.
+ * @behavior An actor with a damage hook gets told about each hit, and an actor without one is unaffected.
  */
 void Barrel_RunDamageHook(void *actor, struct ActorDamageHookView *callbackState, void *damage) {
     FuncPtr fn = callbackState->callback;
@@ -1515,6 +1541,7 @@ void Barrel_RunDamageHook(void *actor, struct ActorDamageHookView *callbackState
  * @param candidate Candidate actor.
  * @param viewpoint Viewpoint position.
  * @return The squared distance.
+ * @behavior The caller gets the squared distance from a viewpoint to the candidate's eyes, which is cheap to compare.
  */
 f32 Barrel_GetEyeDistanceSquared(void *candidate, CVector3 viewpoint) {
     f32 eyeDeltaY;
@@ -1530,6 +1557,7 @@ f32 Barrel_GetEyeDistanceSquared(void *candidate, CVector3 viewpoint) {
  * @param actor Actor to measure from.
  * @param point Point to measure to.
  * @return The squared horizontal distance.
+ * @behavior The caller gets the squared distance on the ground plane, which is cheap to compare.
  */
 f32 Barrel_GetFlatDistanceSquared(LevelActor *actor, CVector3 point)
 {
@@ -1543,6 +1571,7 @@ f32 Barrel_GetFlatDistanceSquared(LevelActor *actor, CVector3 point)
  * @param effectActor Effect actor, unused.
  * @param effectState Effect state, unused.
  * @param effectWords Effect words, unused.
+ * @behavior Does nothing, so an effect that uses it reacts to no event.
  */
 void Barrel_IgnoreEffectCallback(void *effectActor, void *effectState, BarrelWordPair effectWords) {
 }
@@ -1553,6 +1582,7 @@ void Barrel_IgnoreEffectCallback(void *effectActor, void *effectState, BarrelWor
  * @param actor Actor that plays the sound.
  * @param stateController State holding the current sound node.
  * @param sixth Sound id.
+ * @behavior A looping sound plays at the actor, and a different earlier loop stops first.
  */
 void Barrel_SetLoopingSound(void *actor, void *stateController, s32 sixth) {
     CLoopingSoundData *node;
@@ -1588,6 +1618,7 @@ void Barrel_SetLoopingSound(void *actor, void *stateController, s32 sixth) {
  * Stops the actor's looping sound and clears it in the state.
  * @param actor Actor that owns the sound.
  * @param soundState State holding the sound node.
+ * @behavior The actor's looping sound stops and the actor remembers no loop.
  */
 void Barrel_StopActorLoopingSound(void *actor, void *soundState) {
     void *owner = 0;
@@ -1621,6 +1652,7 @@ void Barrel_StopActorLoopingSound(void *actor, void *soundState) {
  * @param player Player the position is pushed away from, may be null.
  * @param positionOut Receives the position.
  * @param modelFlagsOut Receives the model flags.
+ * @behavior The actor approaches a spot beside the target rather than on top of it, and keeps clear of any player.
  */
 void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *target, Player *player,
                    void *positionOut, s32 *modelFlagsOut) {
@@ -1650,6 +1682,7 @@ void Barrel_FindOffsetApproachPosition(void *actor, s32 trackerState, void *targ
  * @param actorView Actor whose position is used.
  * @param trackerState Tracker state, unused.
  * @param targetInfo Target info to clear.
+ * @behavior The target info says the actor has no target, with zero distances.
  */
 void Barrel_ClearTargetInfo(LevelActor *actorView, void *trackerState, BarrelTargetInfo *targetInfo) {
     CVector3 local1;
@@ -1678,6 +1711,7 @@ void Barrel_ClearTargetInfo(LevelActor *actorView, void *trackerState, BarrelTar
  * @param trackerState Tracker state, unused.
  * @param effectMask Mask matched against the table.
  * @param entry Table of mask and sound pairs ending in a zero mask.
+ * @behavior Each effect named by the mask plays its sound once.
  */
 void Barrel_SpawnEffectsFromMask(Player *actor, s32 trackerState, s32 effectMask, s32 *entry) {
     if (entry[0] != 0) {
