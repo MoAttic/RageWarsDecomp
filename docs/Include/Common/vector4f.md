@@ -44,10 +44,10 @@ Behavior:
 
 - Hook record holding a callback function pointer that takes two opaque arguments, located at offset 0x8.
 
-### struct TurretRiderTarget
+### struct TurretRiderTargetView
 
 ```c
-struct TurretRiderTarget
+struct TurretRiderTargetView
 ```
 
 No docblock yet.

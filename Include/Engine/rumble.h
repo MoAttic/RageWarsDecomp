@@ -43,16 +43,16 @@ struct RumbleNodePool {
 
 struct Clip;
 struct RumbleEffectNode;
-struct RumbleSpatialPool;
+struct RumbleSpatialPoolView;
 
-typedef struct RumbleSpatialPool RumbleSpatialPool;
+typedef struct RumbleSpatialPoolView RumbleSpatialPoolView;
 
 /**
  * Pool of spatial rumble effects.
  *
  * @behavior Holds the list of active effects and the base level that every position starts from.
  */
-struct RumbleSpatialPool {
+struct RumbleSpatialPoolView {
     char pad0[0x14];
     IntrusiveList activeEffects;
     char pad14[0x28 - 0x14 - sizeof(IntrusiveList)];

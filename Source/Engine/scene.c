@@ -570,8 +570,8 @@ extern const unsigned char s_matricesText[];                          /* unable 
  * @param target Level to load.
  * @param allowTransition Nonzero to allow the transition.
  */
-void Scene_LoadLevelResources(SceneResourceState *table, s32 target, s32 allowTransition) {
-    struct SceneResourceState *state = table;
+void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition) {
+    struct SceneResourceStateView *state = table;
     s32 actorType3, actorKindBd7, primarySlotByteOffset;
     s32 kindActor, kind654, kind653, kind655, kind656;
     s32 primaryDefinitionType;
@@ -1063,7 +1063,7 @@ block_122:
         do {
             Gobjinst_DispatchActorTypeUpdate(levelActor);
             Gobjinst_DispatchActorTypeUpdate(((void *)((u8 *)levelActor + sizeof(LevelActor))));
-            (((struct ResourceKey *)(((struct Player *)(playerActor))->controller))->key) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
+            (((struct ResourceKeyView *)(((struct Player *)(playerActor))->controller))->key) = Portal_FindNearestPointIndex((struct CNavData_t *)&((struct Shared_World *)table)->navigation, &((struct Player *)playerActor)->pos);
             playerActor = (((struct Player *)(playerActor))->next);
             if (playerActor == 0) {
                 break;

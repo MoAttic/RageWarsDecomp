@@ -32,10 +32,10 @@ Behavior:
 
 - Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
 
-### struct PlayerRangedPitchEvent
+### struct PlayerRangedPitchEventView
 
 ```c
-struct PlayerRangedPitchEvent
+struct PlayerRangedPitchEventView
 ```
 
 No docblock yet.

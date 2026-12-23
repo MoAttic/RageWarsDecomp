@@ -69,7 +69,7 @@ s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
  * @return one.
  * @behavior Opens the profile action dialog when a profile is loaded and the row's own prompt otherwise.
  */
-int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItem *item) {
+int Pak_OpenProfileActionPrompt(int entry, PakActionPromptItemView *item) {
     if (g_pakProfileLoaded != 0) {
         Menu_OpenDialog(&g_matchEndingTeamWheelClose, g_pakProfileActionDialogResource, item->x, item->y, 0);
     } else {

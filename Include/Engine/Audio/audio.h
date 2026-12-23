@@ -16,8 +16,8 @@ struct FftTables {
 };
 typedef struct FftTables FftTables;
 
-struct ResourceKey;
-extern struct ResourceKey *g_dialogDefaultSample;
+struct ResourceKeyView;
+extern struct ResourceKeyView *g_dialogDefaultSample;
 
 
 #endif

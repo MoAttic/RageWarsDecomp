@@ -6,7 +6,7 @@
  * Motion state of a moving platform.
  * @behavior Platform motion reads and writes its animation, state, flags, timer, position, throttle, base, shake and phase through this layout.
  */
-struct MovingPlatformMotionState {
+struct MovingPlatformMotionStateView {
     char pad0[0x35];
     s8 animation;
     char pad36;

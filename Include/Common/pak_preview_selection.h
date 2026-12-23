@@ -19,10 +19,10 @@ struct TargetPakDisablePreviewSelection {
     char padAC[0xD0 - 0xAC];
     s32 second;
 };
-struct PakPreviewSelection;
+struct PakPreviewSelectionView;
 struct TargetPakDisablePreviewSelection;
 
-struct PakPreviewSelection;
+struct PakPreviewSelectionView;
 
 struct PakPreview;
 typedef struct PakPreview PakPreview;
@@ -33,9 +33,9 @@ struct PakMenuSlot;
 struct PakPreview;
 
 
-struct PakSelectedPrompt;
+struct PakSelectedPromptView;
 
-struct PakSelectedPrompt;
+struct PakSelectedPromptView;
 
 struct PlayerSavedProfileOwner;
 

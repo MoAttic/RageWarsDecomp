@@ -855,7 +855,7 @@ Returns: 1152 bytes for type 3, otherwise zero.
 ### Menu_EnableMenuItemExtra
 
 ```c
-void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlag *object);
+void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlagView *object);
 ```
 
 Turns on the extra state of a menu item.

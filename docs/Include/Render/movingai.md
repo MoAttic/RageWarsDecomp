@@ -8,10 +8,10 @@ Source: `Include/Render/movingai.h`
 
 ## Data
 
-### struct MovingPlatformMotionState
+### struct MovingPlatformMotionStateView
 
 ```c
-struct MovingPlatformMotionState
+struct MovingPlatformMotionStateView
 ```
 
 Motion state of a moving platform.

@@ -80,10 +80,10 @@ Behavior:
 
 - Model blend record of an actor. Holds the kind, model index, blend target, effect offset, collision flags and options, material flags and height.
 
-### struct ResourceKey
+### struct ResourceKeyView
 
 ```c
-struct ResourceKey
+struct ResourceKeyView
 ```
 
 No docblock yet.

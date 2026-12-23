@@ -1013,7 +1013,7 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, void *poseEvent) {
     s32 value;
     f32 amount;
 
-    PlayerRangedPitchEvent *event = poseEvent;
+    PlayerRangedPitchEventView *event = poseEvent;
     LevelActor *object;
 
     range = event->pitchLimits;

@@ -32,10 +32,10 @@ Behavior:
 
 - Holds a mode word, a level and three state words.
 
-### struct CameraShakeRecord
+### struct CameraShakeRecordView
 
 ```c
-struct CameraShakeRecord
+struct CameraShakeRecordView
 ```
 
 View of a camera shake record.

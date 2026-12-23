@@ -4,7 +4,7 @@
 #include "Menu/built_menu.h"
 struct MenuBuildState;
 struct WidgetDescriptor;
-extern void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlag *object);
+extern void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlagView *object);
 extern void Menu_InitMenuItemFromDescriptor(CMenuItem *w, struct WidgetDescriptor *d, char **arena, int id, int arg);
 extern void Menu_StopMenuPulse(struct MenuBuildState *object);
 extern void Menu_StartMenuPulse(struct MenuBuildState *object);

@@ -394,7 +394,7 @@ Page: [aiprofile](../Include/Common/aiprofile.md)
 - [aiprofile struct Player](../Include/Common/aiprofile.md#struct-player): No docblock yet.
 - [aiprofile struct CCameraText_t](../Include/Common/aiprofile.md#struct-ccameratext_t): No docblock yet.
 - [aiprofile struct ModelBlend](../Include/Common/aiprofile.md#struct-modelblend): No docblock yet.
-- [aiprofile struct ResourceKey](../Include/Common/aiprofile.md#struct-resourcekey): No docblock yet.
+- [aiprofile struct ResourceKeyView](../Include/Common/aiprofile.md#struct-resourcekeyview): No docblock yet.
 - [aiprofile struct CollisionQuery](../Include/Common/aiprofile.md#struct-collisionquery): No docblock yet.
 
 ## Include/Common/alauxbus_s.h
@@ -1079,9 +1079,9 @@ Page: [manager](../Include/Common/manager.md)
 
 Page: [match_settings](../Include/Common/match_settings.md)
 
-- [match_settings struct MatchTimeSetting](../Include/Common/match_settings.md#struct-matchtimesetting): No docblock yet.
-- [match_settings struct MatchResultsRules](../Include/Common/match_settings.md#struct-matchresultsrules): No docblock yet.
-- [match_settings struct MatchResultsGameSettings](../Include/Common/match_settings.md#struct-matchresultsgamesettings): No docblock yet.
+- [match_settings struct MatchTimeSettingView](../Include/Common/match_settings.md#struct-matchtimesettingview): No docblock yet.
+- [match_settings struct MatchResultsRulesView](../Include/Common/match_settings.md#struct-matchresultsrulesview): No docblock yet.
+- [match_settings struct MatchResultsGameSettingsView](../Include/Common/match_settings.md#struct-matchresultsgamesettingsview): No docblock yet.
 - [match_settings struct Shared_Rec3](../Include/Common/match_settings.md#struct-shared_rec3): No docblock yet.
 - [match_settings struct StateFrontendUpdatePlayerCountScreen](../Include/Common/match_settings.md#struct-statefrontendupdateplayercountscreen): No docblock yet.
 - [match_settings struct ResourceBank](../Include/Common/match_settings.md#struct-resourcebank): No docblock yet.
@@ -1419,7 +1419,7 @@ Page: [pak_menu](../Include/Common/pak_menu.md)
 Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
 - [pak_player_panel struct LinkedProfileOwnerRecord](../Include/Common/pak_player_panel.md#struct-linkedprofileownerrecord): No docblock yet.
-- [pak_player_panel struct PakNameRepeat](../Include/Common/pak_player_panel.md#struct-paknamerepeat): No docblock yet.
+- [pak_player_panel struct PakNameRepeatView](../Include/Common/pak_player_panel.md#struct-paknamerepeatview): No docblock yet.
 
 ## Include/Common/pak_preview_selection.h
 
@@ -1477,7 +1477,7 @@ Page: [player_action_and_pose_views](../Include/Common/player_action_and_pose_vi
 
 - [player_action_and_pose_views struct EntryPlayerHasLinkedWorldFlagSix](../Include/Common/player_action_and_pose_views.md#struct-entryplayerhaslinkedworldflagsix): No docblock yet.
 - [player_action_and_pose_views struct PlayerRangedPitchLimits](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchlimits): No docblock yet.
-- [player_action_and_pose_views struct PlayerRangedPitchEvent](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitchevent): No docblock yet.
+- [player_action_and_pose_views struct PlayerRangedPitchEventView](../Include/Common/player_action_and_pose_views.md#struct-playerrangedpitcheventview): No docblock yet.
 - [player_action_and_pose_views struct Actor126](../Include/Common/player_action_and_pose_views.md#struct-actor126): No docblock yet.
 - [player_action_and_pose_views struct Object126](../Include/Common/player_action_and_pose_views.md#struct-object126): No docblock yet.
 
@@ -1954,7 +1954,7 @@ Page: [small_records](../Include/Common/small_records.md)
 
 Page: [snapshot_actor](../Include/Common/snapshot_actor.md)
 
-- [snapshot_actor struct SnapshotActor](../Include/Common/snapshot_actor.md#struct-snapshotactor): No docblock yet.
+- [snapshot_actor struct SnapshotActorView](../Include/Common/snapshot_actor.md#struct-snapshotactorview): No docblock yet.
 - [snapshot_actor struct Snapshot](../Include/Common/snapshot_actor.md#struct-snapshot): No docblock yet.
 - [snapshot_actor struct SampledCurve](../Include/Common/snapshot_actor.md#struct-sampledcurve): No docblock yet.
 - [snapshot_actor struct SampledEffectCurveState](../Include/Common/snapshot_actor.md#struct-sampledeffectcurvestate): No docblock yet.
@@ -2077,7 +2077,7 @@ Page: [vector4f](../Include/Common/vector4f.md)
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
 - [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
-- [vector4f struct TurretRiderTarget](../Include/Common/vector4f.md#struct-turretridertarget): No docblock yet.
+- [vector4f struct TurretRiderTargetView](../Include/Common/vector4f.md#struct-turretridertargetview): No docblock yet.
 - [vector4f struct WeaponFireState](../Include/Common/vector4f.md#struct-weaponfirestate): No docblock yet.
 - [vector4f struct FloatOrWord](../Include/Common/vector4f.md#struct-floatorword): No docblock yet.
 - [vector4f struct SettingsE](../Include/Common/vector4f.md#struct-settingse): No docblock yet.
@@ -2480,7 +2480,7 @@ Page: [channel](../Source/Engine/Audio/channel.md)
 
 - [channel struct AudioVolumeMix](../Source/Engine/Audio/channel.md#struct-audiovolumemix): Volume mix record of one sound voice.
 - [channel struct Channel](../Source/Engine/Audio/channel.md#struct-channel): One camera shake channel.
-- [channel struct CameraShakeRecord](../Source/Engine/Audio/channel.md#struct-camerashakerecord): View of a camera shake record.
+- [channel struct CameraShakeRecordView](../Source/Engine/Audio/channel.md#struct-camerashakerecordview): View of a camera shake record.
 - [channel struct Wave](../Source/Engine/Audio/channel.md#struct-wave): Shake wave descriptor.
 
 ## Include/Engine/Audio/channel_layouts.h
@@ -2783,7 +2783,7 @@ Page: [rumble](../Source/Engine/rumble.md)
 
 - [rumble struct RumbleEffectNode](../Source/Engine/rumble.md#struct-rumbleeffectnode): One playing rumble effect.
 - [rumble struct RumbleNodePool](../Source/Engine/rumble.md#struct-rumblenodepool): Pool of rumble effect nodes.
-- [rumble struct RumbleSpatialPool](../Source/Engine/rumble.md#struct-rumblespatialpool): Pool of spatial rumble effects.
+- [rumble struct RumbleSpatialPoolView](../Source/Engine/rumble.md#struct-rumblespatialpoolview): Pool of spatial rumble effects.
 - [rumble struct RumbleSpatialEffectNode](../Source/Engine/rumble.md#struct-rumblespatialeffectnode): One spatial rumble effect.
 
 ## Include/Engine/scene.h
@@ -2794,7 +2794,7 @@ Page: [Source/Engine/scene](../Source/Engine/scene.md)
 - [Source/Engine/scene struct FloorCell](../Source/Engine/scene.md#struct-floorcell): One cell of the floor grid.
 - [Source/Engine/scene struct AnimationPoseFrameSet](../Source/Engine/scene.md#struct-animationposeframeset): Set of animation pose frames.
 - [Source/Engine/scene struct Shared_SceneActorTables](../Source/Engine/scene.md#struct-shared_sceneactortables): Actor tables of a scene.
-- [Source/Engine/scene struct SceneResourceState](../Source/Engine/scene.md#struct-sceneresourcestate): Resource state that the level resource loader keeps in the scene.
+- [Source/Engine/scene struct SceneResourceStateView](../Source/Engine/scene.md#struct-sceneresourcestateview): Resource state that the level resource loader keeps in the scene.
 
 ## Include/Engine/scene_emac_text.h
 
@@ -3241,13 +3241,13 @@ Page: [menu_createmenufromparameters](../Include/Menu/menu_createmenufromparamet
 Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 
 - [menu_item_views struct WidgetDescriptor](../Include/Menu/menu_item_views.md#struct-widgetdescriptor): Descriptor of a widget's type, flags, position, colour and value.
-- [menu_item_views struct MenuItemVisibilityFlag](../Include/Menu/menu_item_views.md#struct-menuitemvisibilityflag): Partial view of a menu item whose visibility flag sits at offset 0x478.
+- [menu_item_views struct MenuItemVisibilityFlagView](../Include/Menu/menu_item_views.md#struct-menuitemvisibilityflagview): Partial view of a menu item whose visibility flag sits at offset 0x478.
 - [menu_item_views struct CMenuItem_t](../Include/Menu/menu_item_views.md#struct-cmenuitem_t): One menu item with its id, type, flags, position, colour, value, widget descriptor, index, extra data and owning menu.
-- [menu_item_views struct MenuItemInputState](../Include/Menu/menu_item_views.md#struct-menuiteminputstate): Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
+- [menu_item_views struct MenuItemInputStateView](../Include/Menu/menu_item_views.md#struct-menuiteminputstateview): Partial view of an input state with three values at offsets 0xB0, 0xB4 and 0xBC.
 - [menu_item_views struct HandlersItemsInvokeHandlerAndClearItemState](../Include/Menu/menu_item_views.md#struct-handlersitemsinvokehandlerandclearitemstate): Partial view of a handler table whose callback sits at offset 0xC.
-- [menu_item_views struct MenuItemCallbackAndState](../Include/Menu/menu_item_views.md#struct-menuitemcallbackandstate): Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
+- [menu_item_views struct MenuItemCallbackAndStateView](../Include/Menu/menu_item_views.md#struct-menuitemcallbackandstateview): Partial view of a menu item whose handler table sits at offset 0x14 and input state at 0x20.
 - [menu_item_views struct Handlers](../Include/Menu/menu_item_views.md#struct-handlers): Partial view of a handler table whose two argument callback sits at offset 0xC.
-- [menu_item_views struct MenuResourceItem](../Include/Menu/menu_item_views.md#struct-menuresourceitem): Partial view of a menu item that carries a resource id, a handler table and an input state.
+- [menu_item_views struct MenuResourceItemView](../Include/Menu/menu_item_views.md#struct-menuresourceitemview): Partial view of a menu item that carries a resource id, a handler table and an input state.
 - [menu_item_views struct ListPakClearMenuItemList](../Include/Menu/menu_item_views.md#struct-listpakclearmenuitemlist): Head of the list of menu items the pak clear screen shows.
 
 ## Include/Menu/option_and_text_layer_views.h
@@ -3293,7 +3293,7 @@ Page: [options_types](../Include/Menu/options_types.md)
 
 Page: [pak_action_prompt](../Include/Menu/pak_action_prompt.md)
 
-- [pak_action_prompt struct PakActionPromptItem](../Include/Menu/pak_action_prompt.md#struct-pakactionpromptitem): Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.
+- [pak_action_prompt struct PakActionPromptItemView](../Include/Menu/pak_action_prompt.md#struct-pakactionpromptitemview): Partial view of a pak action prompt item with its x and y position at offset 0x1C and its label text.
 
 ## Include/Menu/pak_directory_views.h
 
@@ -3324,9 +3324,9 @@ Page: [pak_load](../Include/Menu/pak_load.md)
 
 Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
-- [pak_preview_views struct PakPreviewSelection](../Include/Menu/pak_preview_views.md#struct-pakpreviewselection): Partial view of a pak preview selection whose target pointer sits at offset 0xC.
+- [pak_preview_views struct PakPreviewSelectionView](../Include/Menu/pak_preview_views.md#struct-pakpreviewselectionview): Partial view of a pak preview selection whose target pointer sits at offset 0xC.
 - [pak_preview_views struct PakPreview](../Include/Menu/pak_preview_views.md#struct-pakpreview): The pak preview block g_controllerPakSnapshotPayload: a position, a packed value and the colour depth.
-- [pak_preview_views struct PakSelectedPrompt](../Include/Menu/pak_preview_views.md#struct-pakselectedprompt): Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.
+- [pak_preview_views struct PakSelectedPromptView](../Include/Menu/pak_preview_views.md#struct-pakselectedpromptview): Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.
 
 ## Include/Menu/pak_profile_prompt_views.h
 
@@ -3610,7 +3610,7 @@ Page: [material_records](../Include/Render/material_records.md)
 
 Page: [Include/Render/movingai](../Include/Render/movingai.md)
 
-- [Include/Render/movingai struct MovingPlatformMotionState](../Include/Render/movingai.md#struct-movingplatformmotionstate): Motion state of a moving platform.
+- [Include/Render/movingai struct MovingPlatformMotionStateView](../Include/Render/movingai.md#struct-movingplatformmotionstateview): Motion state of a moving platform.
 - [Include/Render/movingai struct PathMotionInterpolationState](../Include/Render/movingai.md#struct-pathmotioninterpolationstate): Interpolation state of a path follower.
 - [Include/Render/movingai struct Rec](../Include/Render/movingai.md#struct-rec): Record with two pointers.
 - [Include/Render/movingai struct PathMotionWaypoint](../Include/Render/movingai.md#struct-pathmotionwaypoint): One waypoint of a path.

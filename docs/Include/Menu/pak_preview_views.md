@@ -8,10 +8,10 @@ Source: `Include/Menu/pak_preview_views.h`
 
 ## Data
 
-### struct PakPreviewSelection
+### struct PakPreviewSelectionView
 
 ```c
-struct PakPreviewSelection
+struct PakPreviewSelectionView
 ```
 
 Partial view of a pak preview selection whose target pointer sits at offset 0xC.
@@ -32,10 +32,10 @@ Behavior:
 
 - Holds the preview image data a pak snapshot saves, its position, packed value, handle and colour depth.
 
-### struct PakSelectedPrompt
+### struct PakSelectedPromptView
 
 ```c
-struct PakSelectedPrompt
+struct PakSelectedPromptView
 ```
 
 Partial view of a selected prompt with two values at offset 0x1C and a resource pointer.

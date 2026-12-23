@@ -32,10 +32,10 @@ Behavior:
 
 - Holds the free list, the active list and the base level that Rumble_InitPoolNodes initialises.
 
-### struct RumbleSpatialPool
+### struct RumbleSpatialPoolView
 
 ```c
-struct RumbleSpatialPool
+struct RumbleSpatialPoolView
 ```
 
 Pool of spatial rumble effects.
@@ -69,7 +69,7 @@ No docblock yet.
 ### Rumble_GetSpatialEffectLevel
 
 ```c
-f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPool *pool, CVector3 position);
+f32 Rumble_GetSpatialEffectLevel(RumbleSpatialPoolView *pool, CVector3 position);
 ```
 
 Sums the rumble strength of a pool at a position.

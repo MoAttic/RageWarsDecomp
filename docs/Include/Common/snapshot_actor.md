@@ -8,10 +8,10 @@ Source: `Include/Common/snapshot_actor.h`
 
 ## Data
 
-### struct SnapshotActor
+### struct SnapshotActorView
 
 ```c
-struct SnapshotActor
+struct SnapshotActorView
 ```
 
 No docblock yet.

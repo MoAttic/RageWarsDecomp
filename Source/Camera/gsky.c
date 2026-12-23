@@ -876,7 +876,7 @@ f32 Gsky_SampleShakeWave(struct Wave *wave) {
  * @behavior A shake record starts quiet, with no offset and all three channels idle.
  */
 void Gsky_InitializeShakeRecord(void *channelRecord) {
-    struct CameraShakeRecord *o = channelRecord;
+    struct CameraShakeRecordView *o = channelRecord;
     struct Channel *channel0;
     struct Channel *channel1;
     struct Channel *channel2;
@@ -918,7 +918,7 @@ void Gsky_InitializeShakeRecord(void *channelRecord) {
  * @param triple Record triple.
  * @behavior A shake record shakes along three axes with one strength and one wave kind.
  */
-void Gsky_SetShakeRecord(struct CameraShakeRecord *record, f32 first, f32 second, f32 third, f32 value, s32 mode,
+void Gsky_SetShakeRecord(struct CameraShakeRecordView *record, f32 first, f32 second, f32 third, f32 value, s32 mode,
                    Triple triple) {
     record->triple = triple;
     record->value = value;

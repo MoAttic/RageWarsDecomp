@@ -81,7 +81,7 @@ struct Obj {
     float timer;
 };
 
-struct TurretRiderTarget;
+struct TurretRiderTargetView;
 
 struct TurretPlayerRelation;
 /**

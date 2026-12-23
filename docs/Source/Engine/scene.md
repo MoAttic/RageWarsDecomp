@@ -56,10 +56,10 @@ Behavior:
 
 - Holds the ten kind tables, the primary actor tables and the table of the last kind, 0x40 bytes in all.
 
-### struct SceneResourceState
+### struct SceneResourceStateView
 
 ```c
-struct SceneResourceState
+struct SceneResourceStateView
 ```
 
 Resource state that the level resource loader keeps in the scene.
@@ -197,7 +197,7 @@ Parameters:
 ### Scene_LoadLevelResources
 
 ```c
-void Scene_LoadLevelResources(SceneResourceState *table, s32 target, s32 allowTransition);
+void Scene_LoadLevelResources(SceneResourceStateView *table, s32 target, s32 allowTransition);
 ```
 
 Loads the resources of a level.

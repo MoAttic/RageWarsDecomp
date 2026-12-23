@@ -21,7 +21,7 @@ No docblock yet.
 ### alignment_from_rider
 
 ```c
-static inline void alignment_from_rider(f32 *matrix, TurretRiderTarget *rider);
+static inline void alignment_from_rider(f32 *matrix, TurretRiderTargetView *rider);
 ```
 
 Builds an alignment matrix from the rider's aim direction.
@@ -52,7 +52,7 @@ Returns: The rotation quaternion.
 ### Turret_CalcOrientMtx
 
 ```c
-void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTarget *rider);
+void Turret_CalcOrientMtx(struct Owner *owner, TurretRiderTargetView *rider);
 ```
 
 Builds the turret's orientation matrix from the rider's alignment and the heading rotation, scaled and moved to the turret position.
@@ -88,7 +88,7 @@ Parameters:
 ### AI_DynTurretGetTargetInfo
 
 ```c
-void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTarget *rider, Result *result);
+void AI_DynTurretGetTargetInfo(Player *player, TurretRiderTargetView *rider, Result *result);
 ```
 
 Picks the nearest enemy player in the segment's range with a clear line, and records it with its distance in the rider and result, or clears both.

@@ -91,11 +91,11 @@ struct PlayerRangedPitchLimits {
     s8 pitchDivisor;
 };
 
-struct PlayerRangedPitchEvent;
+struct PlayerRangedPitchEventView;
 /**
  * @behavior Overlays an event record to expose its event index, the actor pointer and the pointer to the pitch limits.
  */
-struct PlayerRangedPitchEvent {
+struct PlayerRangedPitchEventView {
     char pad0[0x4];
     s32 eventIndex;
     char pad4[0x8 - 0x4 - sizeof(s32)];
@@ -185,8 +185,8 @@ extern void Playerai_ReleaseMarkerSlot(void *ownerActor, s32 *markerSlot);
 
 extern s32 Playerai_IsStateThreeUpperAnimationGroup(struct Player *player);
 
-struct PlayerRangedPitchEvent;
-typedef struct PlayerRangedPitchEvent PlayerRangedPitchEvent;
+struct PlayerRangedPitchEventView;
+typedef struct PlayerRangedPitchEventView PlayerRangedPitchEventView;
 
 extern void Playerai_UpdateActionTransitionBlend(struct Player *actor);
 

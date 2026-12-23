@@ -1155,7 +1155,7 @@ void Control_DeactivateActorSnapshot(void) {
  */
 void Control_RestoreActorSnapshot(void) {
     s32 i;
-    SnapshotActor *actor;
+    SnapshotActorView *actor;
     Snapshot *snapshot;
     ActorList *list;
 
@@ -1197,7 +1197,7 @@ void Control_TickSnapshotCountdown(void) {
  */
 void Control_SaveActorSnapshot(void) {
     s32 i;
-    SnapshotActor *actor;
+    SnapshotActorView *actor;
     Snapshot *snapshot;
     ActorList *list;
 

@@ -487,7 +487,7 @@ s32 Gastate_GetAnimationEventEntries(void *animationState) {
  * @return The event count.
  */
 s32 Gastate_GetAnimationEventCount(void *animationState) {
-    return (((struct ResourceKey *)(SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 4)))->key);
+    return (((struct ResourceKeyView *)(SetN64_GetPackSection(Polytrak2_GetResidentResource(animationState), 4)))->key);
 }
 
 

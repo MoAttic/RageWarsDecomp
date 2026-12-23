@@ -23,7 +23,7 @@ struct Dest;
 
 struct Trigger;
 
-struct MovingPlatformMotionState;
+struct MovingPlatformMotionStateView;
 
 
 
@@ -91,7 +91,8 @@ struct PathMotionWaypoint;
 
 
 
-struct MovingPlatformMotionState;
+struct MovingPlatformMotionStateView;
+typedef struct MovingPlatformMotionStateView MovingPlatformMotionStateView;
 
 
 

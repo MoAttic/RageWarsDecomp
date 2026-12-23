@@ -6,11 +6,11 @@
 #include "World/collision_records.h"
 struct Snapshot;
 struct SampledEffectCurveState;
-struct SnapshotActor;
+struct SnapshotActorView;
 /**
  * @behavior Partial view of an actor captured in a snapshot with position, id, yaw and an embedded state block.
  */
-struct SnapshotActor {
+struct SnapshotActorView {
     char pad0[8];
     Triple position;
     s32 id;
@@ -22,7 +22,7 @@ struct SnapshotActor {
 };
 
 struct ActorList;
-struct SnapshotActor;
+struct SnapshotActorView;
 
 struct Snapshot;
 /**
@@ -85,8 +85,8 @@ extern void Control_RestoreActorSnapshot(void);
 
 extern void Control_TickSnapshotCountdown(void);
 
-struct SnapshotActor;
-typedef struct SnapshotActor SnapshotActor;
+struct SnapshotActorView;
+typedef struct SnapshotActorView SnapshotActorView;
 
 extern void Control_ClearMenuControlFlag(void);
 

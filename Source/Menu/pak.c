@@ -650,7 +650,7 @@ static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, 
     entry->menu = menu;
     if (menuItemExtraSize_menuDrawmenumodel(definition) != 0) {
         entry->extra = *extra;
-        if (definition->type == 3) ((struct MenuItemVisibilityFlag *)*extra)->flag = 1;
+        if (definition->type == 3) ((struct MenuItemVisibilityFlagView *)*extra)->flag = 1;
         *extra += menuItemExtraSize_menuDrawmenumodel(definition);
     }
 }
@@ -1714,8 +1714,8 @@ void *Menu_GetListContext(void *member) {
  * @behavior Removes each item in turn and frees its resources, leaving the list empty.
  */
 void Menu_ClearMenuItemList(struct ListPakClearMenuItemList *list) {
-    struct MenuResourceItem *item;
-    struct MenuItemInputState *state;
+    struct MenuResourceItemView *item;
+    struct MenuItemInputStateView *state;
 
 next_item:
     {
@@ -1873,7 +1873,7 @@ s32 Menu_GetMenuItemExtraSize(s16 *record) {
  * @param object item whose flag is set.
  * @behavior Sets the flag only for type 3 items.
  */
-void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlag *object) {
+void Menu_EnableMenuItemExtra(s16 *record, struct MenuItemVisibilityFlagView *object) {
     if (*record == 3) {
         object->flag = 1;
     }
@@ -1896,7 +1896,7 @@ void Menu_InitMenuItemFromDescriptor(CMenuItem *w, WidgetDescriptor *d, char **a
  size=0; if(d->type==3) size=1152;
  if(size) {
  w->extra=*arena;
- extra=*arena; if(d->type==3) ((struct MenuItemVisibilityFlag *)(extra))->flag=1;
+ extra=*arena; if(d->type==3) ((struct MenuItemVisibilityFlagView *)(extra))->flag=1;
  { int step=0; if(d->type==3) step=1152;
  *arena+=step; }
  }

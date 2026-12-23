@@ -68,7 +68,7 @@ struct ContPad;
  */
 struct ActorList {
     s32 pad0;
-    struct SnapshotActor *actors;
+    struct SnapshotActorView *actors;
     s32 count;
 };
 
