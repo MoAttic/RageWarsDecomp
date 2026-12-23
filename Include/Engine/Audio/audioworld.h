@@ -30,6 +30,12 @@ extern void *Audio_GetMetadataSectionFiveEntry(struct GameAudioContext *audioCon
 
 struct AudioWeightedVariantView;
 
+/**
+ * View of the sound table fields used to pick a weighted variant.
+ *
+ * @behavior Exposes the last picked variant at offset 0x130 and, at 0x2B54, the number of entries, the sorted
+ *    id array and the weight array.
+ */
 struct AudioWeightedVariantView {
     char pad0[0x130];
     s32 lastPick;
@@ -43,6 +49,11 @@ typedef struct AudioWeightedVariantView AudioWeightedVariantView;
 
 extern s32 Audio_ChooseWeightedSoundVariant(struct AudioWeightedVariantView *scene, s16 id, s16 avoid);
 
+/**
+ * Short table of 32-bit values that is sorted in place.
+ *
+ * @behavior Skips a 14 byte header, then holds the 16-bit entry count and the entries.
+ */
 struct SortTable {
     char reservedHeader[0xE];
     s16 count;
@@ -59,6 +70,11 @@ extern void Audio_SetDialogVolume(struct GameAudioContext *object, float value);
 
 
 
+/**
+ * View of the audio context that exposes the integer audio level.
+ *
+ * @behavior Exposes the level word at offset 0x2B9C of the context.
+ */
 struct AudioLevelSettingView {
     char pad[0x2B9C];
     int level;

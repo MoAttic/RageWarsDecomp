@@ -4,6 +4,11 @@
 #include "Defs/defs.h"
 #include "Common/cartridgereadworker.h"
 
+/**
+ * Audio task queued for one frame.
+ *
+ * @behavior Holds an owner, a task id, a 64 byte payload, and a base pointer with an offset.
+ */
 struct AudioFrameTask {
     void *owner;
     s16 id;

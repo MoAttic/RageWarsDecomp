@@ -20,6 +20,11 @@ typedef struct ActorSurfaceHeightView ActorSurfaceHeightView;
 
 struct InstanceItemValueView;
 
+/**
+ * View of an instance record that holds an item value.
+ *
+ * @behavior Exposes the kind byte, the item value pointer at offset 0x34 and the flag word after it.
+ */
 struct InstanceItemValueView {
     unsigned char kind;
     char pad[0x33];
@@ -32,6 +37,11 @@ struct Shared_CollisionActor;
 extern f32 InstHdr_GetActorGroundHeight(struct Shared_CollisionActor *actor, s32 unusedFlag);
 extern s32 InstHdr_CanActorCastShadow(void *actor);
 
+/**
+ * View of an actor's surface height state.
+ *
+ * @behavior Exposes the base surface height at offset 0x0C and the pointer to the ground triangle at 0x14.
+ */
 struct ActorSurfaceHeightView {
     unsigned char padding_0[12];
     f32 surfaceBaseHeight;
@@ -43,6 +53,11 @@ struct LevelActor;
 
 extern int InstHdr_IsDefinitionKindOne(struct LevelActor *actor);
 
+/**
+ * Three word sample used to project a position onto the ground.
+ *
+ * @behavior Holds an x float, a zero word for the height and a z float.
+ */
 struct ActorSurfaceSampleVector {
     f32 a;
     s32 b;
@@ -53,6 +68,11 @@ struct ActorSurfaceKeyView;
 
 struct StateFlags;
 
+/**
+ * View of an actor's surface key.
+ *
+ * @behavior Exposes the pointer to the state flags of the surface at offset 0x14.
+ */
 struct ActorSurfaceKeyView {
     char pad[0x14];
     struct StateFlags *key;

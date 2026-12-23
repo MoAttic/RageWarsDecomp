@@ -3,6 +3,11 @@
 #include "types.h"
 #include "Engine/Audio/voice.h"
 
+/**
+ * Tables of a complex FFT.
+ *
+ * @behavior Holds the sine and cosine tables, the bit reversal order and the transform size.
+ */
 struct FftTables {
     f32 *sines;
     f32 *cosines;

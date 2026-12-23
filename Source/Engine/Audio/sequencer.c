@@ -9,6 +9,15 @@
 /* Advances streamed music through fade, retry, loading and playback states while updating volume. */
 
 static inline f32 fade_rate(Track *track,f32 time,f32 rate) {track->fadeDuration=time;return (f32)track->fadeStartVolume/(time*rate);}
+/**
+ * Runs one frame of the music playback state machine.
+ *
+ * @behavior Switches on the playback state. State 64 selects the requested sequence, attaches it to the
+ *    sequence player and starts it, or retries for ten frames when it is missing. State 16 follows the playing
+ *    track's volume with the ducking and gain override and starts a fade when another sequence is requested.
+ *    State 32 waits for the fade to finish and then moves on to the next request or to idle.
+ * @param queue Music track state.
+ */
 void Audio_UpdateMusicPlayback(Track *queue) {
     f32 sequenceFadeDuration;
     f32 initialVolume;
@@ -150,6 +159,15 @@ block_44:
 
 /* AUDIO_UPDATEMUSICFADE.CPP */
 
+/**
+ * Creates the music sequence player.
+ *
+ * @behavior Stores the root, sets the mode to 16, the index to -1 and clears the flags. It allocates the player
+ *    and its data from the root heap, creates the sequence player with 20 channels and sets the timer to 50,
+ *    the counter to 0 and the four float parameters to their initial values.
+ * @param state Music player state.
+ * @param root Audio root that owns the heap.
+ */
 void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD844 *root) {
     struct AudioParamsD844 params;
     void *player;
@@ -176,6 +194,14 @@ void Audio_InitializeMusicPlayer(struct AudioStateD844 *state, struct AudioRootD
     state->fourth = k_musicPlayerInitialUnitValue_de;
 }
 
+/**
+ * Steps the music fade or the gain override each frame.
+ *
+ * @behavior When the fade flag 2 is set it applies the volume, lowers it by the fade step and stops the
+ *    sequence at zero with flag 4 set. Otherwise, with the gain override on, it moves the current gain toward
+ *    the target gain and clamps it at the target.
+ * @param queue Music track state.
+ */
 void Audio_UpdateMusicFade(void *queue) {
     MusicTrackVolumeView *o = queue;
     f32 currentGain;
@@ -221,6 +247,16 @@ void Audio_UpdateMusicFade(void *queue) {
 
 
 
+/**
+ * Finds and selects a music sequence by index.
+ *
+ * @behavior Looks the index up in the sorted resource index, reads the song's command record and sequence data,
+ *    stores the base volume and the fade duration, falling back to a default duration when it is not positive,
+ *    and stores the sequence header. Returns whether it was found.
+ * @param state Music track state.
+ * @param index Music index.
+ * @return Nonzero when the sequence was found.
+ */
 s32 Audio_LoadMusicSequence(Track *state, s32 index) {
     s32 selection;
 
@@ -251,6 +287,14 @@ s32 Audio_LoadMusicSequence(Track *state, s32 index) {
 
 /* Sets the sound fade state and derives its step from the clamped duration. */
 
+/**
+ * Starts the fade out of the current music.
+ *
+ * @behavior Sets the fade mode to 2 and the playback state to 32 and computes the current MIDI volume. It keeps
+ *    the fade duration at 0.1 or more, clears the requested sequence and sets the step so the volume reaches
+ *    zero over the duration at 60 frames a second.
+ * @param musicState Music fade state.
+ */
 void Audio_FadeOutMusic(MusicFadeState *musicState) {
     f32 fadeDuration;
 
@@ -266,17 +310,34 @@ void Audio_FadeOutMusic(MusicFadeState *musicState) {
     musicState->fadeStep = (f32) ((f32) musicState->currentMidiVolume / (fadeDuration * 60.0f));
 }
 
+/**
+ * Turns on the gain override of a track.
+ *
+ * @behavior Sets the override flag and clears the fade reset value.
+ * @param track Music track.
+ */
 void Audio_EnableMusicGainOverride(Track *track) {
     track->gainOverride = 1;
     track->fadeResetValue = 0;
 }
 
-/** Clears the track's gain override and restores its fade reset value to g_defaultMusicGain. */
+/**
+ * Clears the track's gain override and restores its fade reset value to g_defaultMusicGain.
+ *
+ * @behavior Sets the fade reset value to the default music gain and clears the override flag.
+ * @param track Music track.
+ */
 void Audio_DisableMusicGainOverride(Track *track) {
     track->fadeResetValue = g_defaultMusicGain;
     track->gainOverride = 0;
 }
 
+/**
+ * Stops the music immediately.
+ *
+ * @behavior Sets the stop sentinel to -1 and stops the sequence player.
+ * @param a Music stop state.
+ */
 void Audio_StopMusic(s32 a) {
     (((struct MusicStopState *) ((s8 *) a))->stopSentinel) = -1;
     alCSPStop((((struct MusicStopState *) ((s8 *) a))->sequencePlayer));
@@ -291,6 +352,15 @@ void Audio_StopMusic(s32 a) {
 
 
 
+/**
+ * Finds the sequence of a track by index.
+ *
+ * @behavior Looks the index up in the sorted resource index, stores the song's base volume and fade duration
+ *    with a fallback when it is not positive, and returns the sequence data, or null when not found.
+ * @param state Music track state.
+ * @param index Sequence index.
+ * @return The sequence data, or null.
+ */
 void *Sequencer_SelectTrackSequence(Track *state, s32 index) {
     s32 selection;
 
@@ -315,6 +385,14 @@ void *Sequencer_SelectTrackSequence(Track *state, s32 index) {
     return NULL;
 }
 
+/**
+ * Sets the volume of a track.
+ *
+ * @behavior Scales the volume, applies it to the sequence player and stores the unscaled value as the current
+ *    volume.
+ * @param trackState Music track.
+ * @param volume Requested volume.
+ */
 void Sequencer_SetTrackVolume(void *trackState, f32 volume) {
     Track *track = trackState;
     f32 requestedVolume = volume;
@@ -323,6 +401,14 @@ void Sequencer_SetTrackVolume(void *trackState, f32 volume) {
     track->currentVolume = requestedVolume;
 }
 
+/**
+ * Recomputes and applies the effective volume of a track.
+ *
+ * @behavior With the gain override on it uses the context volume, the base volume and the current gain.
+ *    Otherwise it uses the base volume times the context volume, reduced by 0.7 while dialog is enabled. It
+ *    applies the volume to the sequence player when it changed.
+ * @param trackState Music track.
+ */
 void Sequencer_UpdateTrackVolume(void *trackState) {
     MusicTrackVolumeView *o = trackState;
     f32 effectiveVolume;
@@ -348,6 +434,13 @@ void Sequencer_UpdateTrackVolume(void *trackState) {
     }
 }
 
+/**
+ * Attaches the track's sequence to its player.
+ *
+ * @behavior Creates the sequence from the MIDI header, sets it and the sound bank on the player, clears the
+ *    effect mix of the 20 channels and sets the starting volume from the base volume and the context volume.
+ * @param track Music track.
+ */
 void Sequencer_AttachTrackSequence(Track *track) {
     s32 i;
     f32 scaled;

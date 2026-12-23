@@ -10,6 +10,12 @@ struct Channel;
 #include "types.h"
 #include "Common/sharedplayer.h"
 
+/**
+ * Volume mix record of one sound voice.
+ *
+ * @behavior Holds the frame, the left and right levels, the distance attenuation, the base attenuation, the
+ *    priority and channel, the sound position and tracked position pointer, and the attenuation curve id.
+ */
 typedef struct AudioVolumeMix {
     s32 frame, reserved4;
     s32 left, right;
@@ -44,6 +50,11 @@ extern void Gsky_StartFadeModeOne(char *object);
 
 
 struct Channel;
+/**
+ * One camera shake channel.
+ *
+ * @behavior Holds a mode word, a level and three state words.
+ */
 struct Channel {
     s32 mode;
     f32 level;
@@ -52,6 +63,11 @@ struct Channel {
 
 struct Channel;
 struct CameraShakeRecordView;
+/**
+ * View of a camera shake record.
+ *
+ * @behavior Holds a triple and a value after an eight byte header, followed by three shake channels.
+ */
 struct CameraShakeRecordView {
     char pad[8];
     Triple triple;
@@ -90,6 +106,11 @@ extern s32 Gsky_UpdateShakeRecord(s32 waveRecord);
 
 
 struct Wave;
+/**
+ * Shake wave descriptor.
+ *
+ * @behavior Holds the wave kind, then the amplitude and phase at offsets 0xC and 0x10.
+ */
 struct Wave {
     s32 kind;
     char pad4[0xC - 4];

@@ -4,6 +4,12 @@
 #include "Audio/song_player_views.h"
 #include "types.h"
 
+/**
+ * State of the dialog player.
+ *
+ * @behavior Holds the resource, the request counter, the state, the group, the song, the speed, the volume and
+ *    the allocated sound id.
+ */
 struct DialogPlayerState {
     int resource;
     int request;

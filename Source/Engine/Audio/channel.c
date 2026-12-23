@@ -19,6 +19,16 @@
  * in listener space is compared with the forward axis through Graphu64_ArcCos and Gu_Sinf_SkyPosttargetedscreenmessage, given the
  * side's sign, and scaled around the centre by g_listenerPanCenterAndRange. */
 
+/**
+ * Computes the stereo pan of a sound as heard by a listener.
+ *
+ * @behavior Returns the center value 64 without a listener or when the horizontal distance is inside the center
+ *    radius. Otherwise it puts the offset in the listener's frame, takes the angle to the forward direction and
+ *    maps it onto the pan range.
+ * @param position Sound position.
+ * @param listener Listener camera.
+ * @return The pan value.
+ */
 s16 Channel_ComputeListenerRelativePan(CVector3 *position, GameplayCamera *listener) {
     CVector3 forward;
     CVector3 offset;
@@ -53,6 +63,15 @@ s16 Channel_ComputeListenerRelativePan(CVector3 *position, GameplayCamera *liste
 
 /* Updates a view's heading from its controller: clears its turn rates, takes the base angles from the controller's preset (or the heading from its default yaw), adds the stick turn derived from Graphu64_RandomBetween of the two stick axes, nudges it up for flag 0x40 and down for flag 0x80, caps it at the limit, optionally records the heading and the pitch step over the step count and the current pitch, and finally maps the heading through the 60-entry curve table g_audioPitchRatioCurve with linear interpolation. The turn is truncated to 16 bits into an int, and the next table index is its own s16. */
 
+/**
+ * Sets up the pitch envelope of a new voice.
+ *
+ * @behavior Reads the pitch envelope of the sound descriptor, picks a random start in its range and the step
+ *    per frame from the envelope, and stores the result as the voice's heading through the pitch ratio curve.
+ * @param view Voice record that receives the pitch motion.
+ * @param controller Sound descriptor.
+ * @param flags Voice flags.
+ */
 void Channel_InitializeVoicePitchMotion(ChannelPitchMotionView *view, SoundDescriptor *controller, s32 flags) {
     s16 x;
     s16 y;
@@ -134,6 +153,16 @@ static inline s32 lookupPanValue(s32 panAngle) {
     return g_voiceAttenuationTable[panAngle];
 }
 
+/**
+ * Sets up the volume and pan of a new voice.
+ *
+ * @behavior Reads the descriptor's gain and pan settings, randomizing within their ranges, and fills the voice
+ *    mix with the left and right levels from the pan lookup and the gain. A descriptor with a spatial setting
+ *    computes the pan from the listener.
+ * @param voice Voice record to fill.
+ * @param control Sound descriptor.
+ * @param voiceFlags Voice flags.
+ */
 void Channel_InitializeVoiceMix(Voice *voice, SoundDescriptor *control, s32 voiceFlags) {
     AudioVolumeMix *mix;
     SoundEnvelopeControl *envelope;
@@ -269,6 +298,14 @@ static inline void apply_volume(AudioVolumeVoice *voice, f32 level) {
 }
 
 /* Updates spatial attenuation and the volume envelope, then applies the scaled level. */
+/**
+ * Updates a voice's volume for the current frame.
+ *
+ * @behavior Uses the listener's far plane as the audible radius with a minimum of 3072 and computes the
+ *    distance attenuation by the sound's curve. It applies the volume envelope and fades, and sets the voice
+ *    volume to the left level times the attenuation times the master gain.
+ * @param voice Voice to update.
+ */
 void Channel_UpdateVoiceVolume(AudioVolumeVoice *voice) {
     AudioVolumeMix *mix;
     u16 *envelope;
@@ -406,6 +443,14 @@ static inline void apply_pan(VoiceChannelUpdateVoicePan *voice, u8 pan) {
     alSndpSetPan(sound, pan);
 }
 
+/**
+ * Updates a voice's pan for the current frame.
+ *
+ * @behavior With spatial panning off it centers the voice at 64. Otherwise a sweeping pan counts down its delay
+ *    and steps along its envelope. A positioned voice that is not fixed takes its pan from the listener. The
+ *    pan is applied to the sound player.
+ * @param voice Voice to update.
+ */
 void Channel_UpdateVoicePan(VoiceChannelUpdateVoicePan *voice) {
     s32 rising;
     VoiceVolumeParameters *params;
@@ -451,6 +496,13 @@ void Channel_UpdateVoicePan(VoiceChannelUpdateVoicePan *voice) {
  * distance to the listener, lowers the level by a step while the distance grows and raises it while it
  * shrinks (clamped to the g_distancePitchFactorBounds range, remembering the distance), and otherwise eases the level one
  * step toward the rest level g_distancePitchRestFactor. */
+/**
+ * Updates the distance pitch factor of the emitter with id 2220.
+ *
+ * @behavior Does nothing for other ids. It resets the level when asked, then moves the level by the change in
+ *    distance to the listener and clamps it to the allowed bounds.
+ * @param emitter Emitter to update.
+ */
 void Channel_UpdateDistancePitchFactor(Emitter *emitter) {
     char *listener;
     f32 dx;
@@ -520,6 +572,13 @@ static inline void apply(VoicePitchChannelContext *context, s32 slot, f32 value,
     alSndpSetPitch(channel, value);
 }
 
+/**
+ * Updates a voice's pitch for the current frame.
+ *
+ * @behavior Steps the pitch motion along its envelope and refreshes the heading. When it changed it applies the
+ *    new pitch to the voice's player slot.
+ * @param view Voice to update.
+ */
 void Channel_UpdateVoicePitch(ViewChannelUpdateVoicePitch *view) {
     VoicePitchMotion *motion;
     VoicePitchAngles *angles;
@@ -593,6 +652,14 @@ static inline char *selectChannel_channel_startnotevoice(AudioVoiceContextView *
     return ((AudioOwnerView *)context)->sound;
 }
 
+/**
+ * Runs one frame of a voice.
+ *
+ * @behavior Finds the nearest camera and the player state. It marks the voice done when its time runs out, when
+ *    a flagged voice has finished, or when its followed track changed. A playing finished voice is stopped, and
+ *    live voices copy their tracked position and update volume, pan and pitch.
+ * @param view Voice to update.
+ */
 void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
     char *channel;
     AudioVoiceContextView *context;
@@ -655,6 +722,19 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
 /* Picks the voice slot for a new sound of the given priority: the first of the sixteen slots with no sound, else the
  * lowest-priority voice below the new priority (priority 100 voices are never taken). A taken voice is released and the
  * call returns 16 (the spare voice) when that one is free, else -1. -1 also when no voice is low enough. */
+/**
+ * Picks a voice slot for a new sound.
+ *
+ * @behavior Scans the 16 slots for a free one or the lowest priority voice that is below the new priority and
+ *    not protected, releases it and returns its index. Returns -1 when none can be taken, or when the extra
+ *    slot 16 is in use.
+ * @param record Voice pool record.
+ * @param variant Sound variant.
+ * @param count Voice count of the sound.
+ * @param priority Priority of the new sound.
+ * @param soundFlags Flags of the new sound.
+ * @return The slot index, or -1.
+ */
 s16 Channel_SelectVoiceSlot(RecordD90 *record, s32 variant, s32 count, s16 priority, s32 soundFlags) {
     AudioVoiceContextView *context;
     Slots *slots;
@@ -707,6 +787,18 @@ typedef struct SoundPlayer {
 /* Starts a note on a free voice: picks the voice with Channel_SelectVoiceSlot, asks the sound set for its sample, and
  * fills in the voice record (volume, pan, pitch, which categories its effect belongs to). Returns the voice, or
  * 0 when the note's set is too small, the chance roll fails, or no voice or sample is available. */
+/**
+ * Starts a note voice for a sound descriptor.
+ *
+ * @behavior Under the engine lock it selects a voice slot and allocates a sound on the player, then stores the
+ *    descriptor, the variant, the user data, the effect and the pan and flags in the voice. It returns the
+ *    voice or null when no slot is free.
+ * @param player Sound player that owns the voices.
+ * @param note Sound descriptor.
+ * @param variant Sound variant.
+ * @param userData User data for the voice.
+ * @return The started voice, or null.
+ */
 SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s32 variant, s32 userData) {
     SoundEngine *engine;
     SoundVoice *voice;
@@ -819,6 +911,15 @@ SoundVoice *Channel_StartNoteVoice(SoundPlayer *player, SoundDescriptor *note, s
 
 /* Returns how strongly a listener hears a source: one minus the squared distance over the squared range g_spatialSoundRangeSquared (zero beyond it), shaped by the source's curve as the eighth power, the square or the plain value. */
 
+/**
+ * Stops every voice whose key differs from a value.
+ *
+ * @behavior For each used slot except the local one whose value is not the key, or for every such slot when the
+ *    key is -1, it marks the voice active and flag clear and stops its sound when it was started with another
+ *    key.
+ * @param record Voice pool record.
+ * @param value Key to keep, or -1.
+ */
 void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value)
 {
     s32 i;
@@ -861,6 +962,15 @@ void Audio_StopVoicesExceptKey(VoiceStopKeyTable *record, s32 value)
 /* Initialises a voice record: its link and handle fields become -1, it stores its owner and slot index, its
    counters and flags are cleared, one flag is set, and three float fields take g_initialVoiceUnitScale. */
 
+/**
+ * Resets one voice record.
+ *
+ * @behavior Sets the key fields to -1, stores the owner and slot index, clears the counters and flags and sets
+ *    the scale fields to the initial unit.
+ * @param voiceRecord Record to reset.
+ * @param owner Owner value.
+ * @param slotIndex Slot index.
+ */
 void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     AudioVoiceRecordView *slot = voiceRecord;
     float unitScale = g_initialVoiceUnitScale;
@@ -886,6 +996,14 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->fB8 = unitScale;
 }
 
+/**
+ * Resets every voice record of a pool.
+ *
+ * @behavior Initializes the 17 records of 204 bytes each with the owner, the attenuation input and output
+ *    scales, and -1 keys.
+ * @param voicePool Voice pool to reset.
+ * @param ownerAddress Owner value.
+ */
 void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
     s32 i;
     s32 idx;
@@ -943,6 +1061,14 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
     } while (i < 17);
 }
 
+/**
+ * Returns the player state of a voice slot.
+ *
+ * @behavior Selects the slot's sound on its player and returns the player state.
+ * @param voicePool Voice pool.
+ * @param slotIndex Slot index.
+ * @return The sound player state.
+ */
 s32 Audio_GetVoiceSoundState(AudioVoiceSoundSlotView *voicePool, s16 slotIndex)
 {
     s32 voiceAddress;
@@ -960,6 +1086,13 @@ s32 Audio_GetVoiceSoundState(AudioVoiceSoundSlotView *voicePool, s16 slotIndex)
     return alSndpGetState(soundPlayer);
 }
 
+/**
+ * Starts the sound of a voice slot.
+ *
+ * @behavior Plays the slot's sound on its player and sets flag 8 on the slot.
+ * @param base Voice pool.
+ * @param index Slot index.
+ */
 void Audio_PlayVoiceSound(AudioVoiceSoundSlotView *base, s16 index)
 {
     unsigned int offset = index * (sizeof(AudioVoiceSoundSlotView));
@@ -972,6 +1105,16 @@ void Audio_PlayVoiceSound(AudioVoiceSoundSlotView *base, s16 index)
     selected->flags |= 8;
 }
 
+/**
+ * Releases the voice that holds an exclusive key.
+ *
+ * @behavior Scans the 16 slots, skipping the local one, for a used slot with the value and id whose mode has
+ *    flag 0x40. It releases the first match and returns its index, or -1.
+ * @param record Voice pool record.
+ * @param value Sound value to match.
+ * @param id Exclusive id to match.
+ * @return The released slot index, or -1.
+ */
 s32 Audio_ReleaseMatchingExclusiveVoice(RecordD90 *record, s16 value, s16 id) {
     s32 i;
     SlotCC *cur = record->slots;
@@ -988,6 +1131,14 @@ s32 Audio_ReleaseMatchingExclusiveVoice(RecordD90 *record, s16 value, s16 id) {
 
 /* Returns whether any of the sixteen occupied slots of a record, other than the one its header marks as local, holds the given key value. */
 
+/**
+ * Tests whether a voice has a key.
+ *
+ * @behavior Scans the 16 slots, skipping the local one, for a used slot whose value equals the key.
+ * @param record Voice pool record.
+ * @param value Key to find.
+ * @return 1 when found, otherwise 0.
+ */
 s32 Audio_HasVoiceWithKey(VoiceKeyTable *record, s32 value) {
     s32 i;
     AudioVoiceKeySlotView *slot = record->slots;
@@ -1001,6 +1152,14 @@ s32 Audio_HasVoiceWithKey(VoiceKeyTable *record, s32 value) {
 }
 
 /* Marks one voice slot of the pool finished and, when its key no longer matches the owner's, stops that sound. */
+/**
+ * Stops the sound of one voice slot.
+ *
+ * @behavior Marks the slot done and clears its tracked position. When the slot's frame differs from the player
+ *    key it selects the sound, stops it when it plays and clears the handle.
+ * @param voicePoolAddress Address of the voice pool.
+ * @param slotIndex Slot index.
+ */
 void Audio_StopVoiceSlot(s32 voicePoolAddress, s16 slotIndex) {
     s32 base;
     s32 contextAddress;
@@ -1023,6 +1182,12 @@ void Audio_StopVoiceSlot(s32 voicePoolAddress, s16 slotIndex) {
     }
 }
 
+/**
+ * Clears the flag word of every voice slot.
+ *
+ * @behavior Writes zero to the flag of each slot of the pool.
+ * @param a Address of the voice pool.
+ */
 void Audio_ClearVoiceFlags(s32 a) {
     s32 remainingSlots;
     void *slotCursor;
@@ -1035,15 +1200,40 @@ void Audio_ClearVoiceFlags(s32 a) {
     } while (remainingSlots >= 0);
 }
 
+/**
+ * Sets the position of a voice and the pointer that it tracks.
+ *
+ * @behavior Copies the initial position into the voice and stores the tracked position address.
+ * @param voiceRecord Voice record.
+ * @param initialPosition Starting position.
+ * @param trackedPositionAddress Address of a position to follow.
+ */
 void Audio_SetVoicePositionTracking(void *voiceRecord, void *initialPosition, int trackedPositionAddress) {
     ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->position = *(Triple *)initialPosition;
     ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->tracked = (Triple *)trackedPositionAddress;
 }
 
+/**
+ * Sets the track id of a voice.
+ *
+ * @behavior Stores the id in the voice.
+ * @param voiceRecord Voice record.
+ * @param newTrackId Track id.
+ */
 void Audio_SetVoiceTrackId(void *voiceRecord, int newTrackId) {
     ((struct ViewChannelUpdateVoicePlayback *)(voiceRecord))->trackId = newTrackId;
 }
 
+/**
+ * Initializes the pitch, mix, priority and envelope of a new voice.
+ *
+ * @behavior Sets up the pitch motion and the mix, sets the default priority 64 and, for a descriptor with an
+ *    envelope, loads it from metadata section five with its step. A voice that is not fixed takes its pan from
+ *    the listener when spatial panning is on.
+ * @param voiceRecord Voice record.
+ * @param desc Sound descriptor.
+ * @param extra Voice flags.
+ */
 void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
     f32 first;
     s16 index;
@@ -1085,6 +1275,13 @@ void Audio_InitializeVoiceParameters(void *voiceRecord, void *desc, s32 extra) {
     }
 }
 
+/**
+ * Updates every voice of a pool.
+ *
+ * @behavior Runs Channel_UpdateVoicePlayback on each used slot of the 16 other than the local one, counts them
+ *    and records the active and peak voice counts.
+ * @param voicePool Voice pool.
+ */
 void Audio_UpdateVoicePool(void **voicePool) {
     s32 i;
     s32 activeVoiceCount;
@@ -1110,6 +1307,16 @@ void Audio_UpdateVoicePool(void **voicePool) {
 /* Returns the index of the first of sixteen slots that is in use, is not the
    owner's own slot and whose two keys at 0xA0 and 0xAC equal the arguments, or -1 when none does; indexing from the second key reproduces the reference induction base. */
 
+/**
+ * Finds the voice with two keys.
+ *
+ * @behavior Scans the 16 slots, skipping the local one, for a used slot with both keys. Returns its index or
+ *    -1.
+ * @param obj Voice pool.
+ * @param keyA First key.
+ * @param keyB Second key.
+ * @return The slot index, or -1.
+ */
 int Audio_FindVoiceByKeyPair(VoiceKeyPairTable *obj, int keyA, int keyB) {
     int i;
     int *keys = &obj->slots[0].keyB;
@@ -1123,6 +1330,14 @@ int Audio_FindVoiceByKeyPair(VoiceKeyPairTable *obj, int keyA, int keyB) {
     return -1;
 }
 
+/**
+ * Stops every voice whose key matches.
+ *
+ * @behavior For each used slot of the 17 other than the local one whose value equals the key, it marks the slot
+ *    active, clears its flag and stops its sound when it was started with another player key.
+ * @param record Voice pool record.
+ * @param value Key to match.
+ */
 void Audio_StopVoicesByKey(VoiceStopKeyTable *record, s32 value) {
     s32 i;
     AudioVoiceStopKeySlotView *slot = record->slots;
@@ -1146,6 +1361,14 @@ void Audio_StopVoicesByKey(VoiceStopKeyTable *record, s32 value) {
     }
 }
 
+/**
+ * Stops every voice whose secondary key matches.
+ *
+ * @behavior For each used slot of the 17 other than the local one whose value equals the key, it marks the slot
+ *    active, clears its flag and stops its sound when it was started with another player key.
+ * @param record Voice pool record.
+ * @param value Secondary key to match.
+ */
 void Audio_StopVoicesBySecondaryValue(VoiceSecondaryKeyTable *record, s32 value) {
     s32 i;
     AudioVoiceSecondarySlotView *slot = record->slots;
@@ -1169,6 +1392,14 @@ void Audio_StopVoicesBySecondaryValue(VoiceSecondaryKeyTable *record, s32 value)
     }
 }
 
+/**
+ * Stops every voice whose mask matches.
+ *
+ * @behavior For each used slot of the 17 other than the local one whose mask intersects the value, it marks the
+ *    slot active, clears its flag and stops its sound when it was started with another player key.
+ * @param record Voice pool record.
+ * @param value Mask to match.
+ */
 void Audio_StopVoicesByFlags(AudioVoiceFlagsPoolView *record, s32 value) {
     s32 i;
     AudioVoiceControlSlotView *slot = record->slots;
@@ -1192,6 +1423,15 @@ void Audio_StopVoicesByFlags(AudioVoiceFlagsPoolView *record, s32 value) {
     }
 }
 
+/**
+ * Computes the attenuation of a sound from squared distance.
+ *
+ * @behavior Returns zero at or beyond the spatial range, otherwise one minus the squared distance over the
+ *    squared range.
+ * @param a Sound position.
+ * @param b Listener position.
+ * @return The attenuation from 0 to 1.
+ */
 f32 Audio_ComputeDistanceAttenuation(f32 *a, f32 *b) {
     f32 dx = a[0] - b[0];
     f32 dy = a[1] - b[1];
@@ -1205,6 +1445,14 @@ f32 Audio_ComputeDistanceAttenuation(f32 *a, f32 *b) {
 
 /* Returns whether any of the seventeen occupied slots of a record, other than the one its header marks as local, holds the given key value. */
 
+/**
+ * Tests whether a voice or the reserved slot has a key.
+ *
+ * @behavior Scans the 17 slots, skipping the local one, for a used slot whose value equals the key.
+ * @param record Voice pool record.
+ * @param value Key to find.
+ * @return 1 when found, otherwise 0.
+ */
 s32 Audio_HasVoiceOrReservedSlotWithKey(VoiceKeyTable *record, s32 value) {
     s32 i;
     AudioVoiceKeySlotView *slot = record->slots;
@@ -1217,6 +1465,14 @@ s32 Audio_HasVoiceOrReservedSlotWithKey(VoiceKeyTable *record, s32 value) {
     return 0;
 }
 
+/**
+ * Looks up a pitch ratio with linear interpolation.
+ *
+ * @behavior Scales the pitch into table coordinates and interpolates between the two neighbouring table
+ *    entries.
+ * @param pitch Pitch value.
+ * @return The pitch ratio.
+ */
 f32 Audio_InterpolatePitchTable(f32 pitch)
 {
     f32 tableCoordinate;
@@ -1238,6 +1494,14 @@ f32 Audio_InterpolatePitchTable(f32 pitch)
     return (&g_voicePitchTableBase)[1 + sampleIndex];
 }
 
+/**
+ * Returns a value randomly offset from a center.
+ *
+ * @behavior Draws a random value from the range and adds it to the center, or subtracts it when it is negative.
+ * @param center Center value.
+ * @param range Largest offset.
+ * @return The randomized value.
+ */
 s16 Audio_RandomizeSignedRange(s16 center, s16 range) {
     f32 centerValue;
     f32 rangeValue;
@@ -1248,6 +1512,15 @@ s16 Audio_RandomizeSignedRange(s16 center, s16 range) {
         : centerValue + Graphu64_RandomBetween(rangeValue, centerValue));
 }
 
+/**
+ * Returns a random scaled value between two bytes.
+ *
+ * @behavior Scales both bytes. A zero minimum returns zero and equal values return the minimum, otherwise it
+ *    returns a random value between them.
+ * @param minimum Lower byte.
+ * @param maximum Upper byte.
+ * @return The scaled random value.
+ */
 f32 Audio_RandomizeScaledByteRange(u8 minimum, u8 maximum) {
     f32 first;
     f32 second;
@@ -1263,6 +1536,15 @@ f32 Audio_RandomizeScaledByteRange(u8 minimum, u8 maximum) {
     return first + Graphu64_RandomFloat(second - first);
 }
 
+/**
+ * Computes the distance attenuation of a spatial sound by its curve.
+ *
+ * @behavior Measures the squared distance to the listener and returns a power of the remaining fraction
+ *    selected by the sound's curve, or zero for an unknown curve.
+ * @param source Spatial sound source.
+ * @param listener Listener camera.
+ * @return The attenuation.
+ */
 f32 Audio_ComputeSpatialAttenuationCurve(char *source, char *listener)
 {
     SoundSpatialSource *sound = (SoundSpatialSource *)source;
@@ -1299,6 +1581,13 @@ f32 Audio_ComputeSpatialAttenuationCurve(char *source, char *listener)
     }
 }
 
+/**
+ * Sets the volume of a voice scaled by its factor.
+ *
+ * @behavior Selects the voice's sound on its player and sets the volume to the value times the voice scale.
+ * @param voiceRecord Voice record.
+ * @param volume Base volume.
+ */
 void Audio_SetScaledVoiceVolume(void *voiceRecord, s32 volume) {
     AudioVoiceRecordView *slot = voiceRecord;
     AudioSoundPlayerOwnerView *owner;
@@ -1312,6 +1601,14 @@ void Audio_SetScaledVoiceVolume(void *voiceRecord, s32 volume) {
     alSndpSetVol(sound, (s16)(s32)((f32) volume * (slot->fC8)));
 }
 
+/**
+ * Sets the pitch of a voice scaled by its factors.
+ *
+ * @behavior Selects the voice's sound on its player and sets the pitch to the value times the two pitch factors
+ *    of the voice.
+ * @param voiceRecord Voice record.
+ * @param pitch Base pitch.
+ */
 void Audio_SetScaledVoicePitch(void *voiceRecord, f32 pitch) {
     AudioVoiceRecordView *slot = voiceRecord;
     AudioSoundPlayerOwnerView *owner;
@@ -1330,6 +1627,13 @@ void Audio_SetScaledVoicePitch(void *voiceRecord, f32 pitch) {
 
 ALSndPlayer;
 
+/**
+ * Sets the pan of a voice.
+ *
+ * @behavior Selects the voice's sound on its player and sets the pan to the low byte of the value.
+ * @param voiceRecord Voice record.
+ * @param panValue Pan value.
+ */
 void Audio_SetVoicePan(AudioVoiceControlSlotView *voiceRecord, s32 panValue)
 {
     s32 *slotIndexPointer;
@@ -1344,6 +1648,12 @@ void Audio_SetVoicePan(AudioVoiceControlSlotView *voiceRecord, s32 panValue)
     alSndpSetPan(soundPlayer, panValue & 0xFF);
 }
 
+/**
+ * Reads the playback state of a voice.
+ *
+ * @behavior Selects the voice's sound on its player and queries its state, which it discards.
+ * @param voiceRecord Voice record.
+ */
 void Audio_QueryVoicePlaybackState(AudioVoiceControlSlotView *voiceRecord)
 {
     s16 *unusedPointer1;
@@ -1355,11 +1665,24 @@ void Audio_QueryVoicePlaybackState(AudioVoiceControlSlotView *voiceRecord)
     alSndpGetState(soundPlayer);
 }
 
+/**
+ * Starts the voice's player.
+ *
+ * @behavior Plays the owner's sound player.
+ * @param voiceRecord Voice record.
+ */
 void Audio_StartSelectedVoice(AudioVoiceControlSlotView *voiceRecord) {
     alSndpPlay(voiceRecord->owner->sound);
 }
 
 /* Marks a voice record finished and, when its key no longer matches the owner's, stops that sound. */
+/**
+ * Stops a voice that was started with a different key.
+ *
+ * @behavior Marks the voice active, clears its flag and, when its key differs from the player key, stops its
+ *    sound and clears its state.
+ * @param voiceRecord Voice record.
+ */
 void Audio_StopVoiceForDifferentKey(AudioVoiceControlSlotView *voiceRecord) {
     s32 ownerValue;
     void *soundPlayer;
@@ -1377,6 +1700,13 @@ void Audio_StopVoiceForDifferentKey(AudioVoiceControlSlotView *voiceRecord) {
     }
 }
 
+/**
+ * Frees the sound of a voice slot.
+ *
+ * @behavior Deallocates the sound on its player, clears the slot id and resets the slot's priority, markers,
+ *    used flag, value and channel.
+ * @param voiceRecord Voice record.
+ */
 void Audio_DeallocateVoiceSlot(AudioVoiceControlSlotView *voiceRecord) {
     void *base;
     Slots *arrayBase;
@@ -1397,9 +1727,13 @@ struct GameAudioContext;
 struct GameplayCamera;
 
 /**
- * Sets up the pan of a voice: starts at the center (64), then either loads the pan envelope selected by the sound
- * descriptor and starts it sweeping from its start value, or takes the context's random pan or the pan relative to
- * the listener camera when the voice has no fixed pan.
+ * Sets up the pan of a voice: starts at the center (64), then either loads the pan envelope selected by the
+ * sound descriptor and starts it sweeping from its start value, or takes the context's random pan or the pan
+ * relative to the listener camera when the voice has no fixed pan.
+ *
+ * @behavior Sets the pan to the center 64. A descriptor with a pan envelope loads it from metadata section five
+ *    and starts its stepping. Otherwise a voice that is not fixed takes its pan from the listener when spatial
+ *    panning is on.
  * @param voiceRecord Voice whose pan and envelope fields are set.
  * @param soundDescriptor Sound descriptor that holds the pan envelope index, or -1 for none.
  */
@@ -1446,6 +1780,15 @@ static inline short slot_id(Slots *slots, int index) {
     return slots->ids[index];
 }
 
+/**
+ * Frees the sound of a pool voice.
+ *
+ * @behavior Deallocates the sound on its player, clears the slot id and resets the slot's priority, markers,
+ *    used flag, value and channel.
+ * @param pool Voice pool.
+ * @param index Voice index.
+ * @return Zero.
+ */
 int Audio_DeallocatePoolVoice(AudioVoiceFlagsPoolView *pool, short index) {
     AudioVoiceControlSlotView *entry;
     AudioVoiceContextView *context;
@@ -1468,16 +1811,35 @@ int Audio_DeallocatePoolVoice(AudioVoiceFlagsPoolView *pool, short index) {
     return 0;
 }
 
-/** Reset a looping-sound voice node: its state and value become -1. */
+/**
+ * Reset a looping-sound voice node: its state and value become -1.
+ *
+ * @behavior Sets the state and value to -1.
+ * @param cLoopingSoundData Node to reset.
+ */
 void SoundVoicePool_ResetNode(void *cLoopingSoundData) {
     CLoopingSoundData *voice = cLoopingSoundData;
     voice->state = -1;
     voice->value = -1;
 }
 
+/**
+ * Does nothing.
+ *
+ * @behavior Returns at once.
+ */
 void SoundVoicePool_ResetNodeNoOp(void) {
 }
 
+/**
+ * Initializes a looping sound pool.
+ *
+ * @behavior Creates the available and playing lists, appends every node to the available list and sets the
+ *    state to 0.
+ * @param soundVoicePool Pool to initialize.
+ * @param availableNodes Array of nodes.
+ * @param nodeCount Number of nodes.
+ */
 void SoundVoicePool_Initialize(void *soundVoicePool, CLoopingSoundData *availableNodes, s32 nodeCount) {
     s32 i;
 
@@ -1494,6 +1856,19 @@ void SoundVoicePool_Initialize(void *soundVoicePool, CLoopingSoundData *availabl
     ((SoundVoicePool *)soundVoicePool)->state = 0;
 }
 
+/**
+ * Starts a tracked spatial sound from the pool.
+ *
+ * @behavior Takes the first available node, moves it to the playing list, plays the sound at the position and
+ *    stores the handle, id, position and position pointer in the node. Returns the node, or null when the pool
+ *    is empty.
+ * @param voicePool Pool to use.
+ * @param soundId Sound id.
+ * @param soundPosition Sound position.
+ * @param position Position pointer that the sound follows.
+ * @param fallback Fallback owner value.
+ * @return The node, or null.
+ */
 void *SoundVoicePool_PlaySpatialSound(void *voicePool, s32 soundId, CVector3 *soundPosition, void *position, s32 fallback) {
     CLoopingSoundData *node;
     s32 result;
@@ -1515,6 +1890,15 @@ void *SoundVoicePool_PlaySpatialSound(void *voicePool, s32 soundId, CVector3 *so
     return node;
 }
 
+/**
+ * Stops one playing node.
+ *
+ * @behavior Finds the node in the playing list, stops its sound, records the handle and returns the node to the
+ *    available list.
+ * @param work Pool.
+ * @param wantedNode Node to stop.
+ * @return 1 when stopped, otherwise 0.
+ */
 s32 SoundVoicePool_StopNode(void *work, void *wantedNode) {
     void *playingNode;
 
@@ -1538,6 +1922,12 @@ s32 SoundVoicePool_StopNode(void *work, void *wantedNode) {
     return 0;
 }
 
+/**
+ * Pauses every playing sound of a pool.
+ *
+ * @behavior Stops the sound of each playing node, records the last handle and sets the pool state to 1.
+ * @param voicePool Pool to pause.
+ */
 void SoundVoicePool_Pause(void *voicePool) {
     s32 value;
     SoundVoicePool *pool = voicePool;
@@ -1555,6 +1945,13 @@ void SoundVoicePool_Pause(void *voicePool) {
     pool->state = 1;
 }
 
+/**
+ * Resumes every paused sound of a pool.
+ *
+ * @behavior Starts each playing node's sound again at its stored position and stores the new handles. The pool
+ *    state returns to 0.
+ * @param soundVoicePool Pool to resume.
+ */
 void SoundVoicePool_Resume(SoundVoicePool *soundVoicePool) {
     s32 playbackHandle;
     CLoopingSoundData *playingNode;
@@ -1574,6 +1971,13 @@ void SoundVoicePool_Resume(SoundVoicePool *soundVoicePool) {
     soundVoicePool->state = 0;
 }
 
+/**
+ * Clears the nodes whose sounds ended.
+ *
+ * @behavior When the pool is not paused, it clears the state and value of each playing node that has no voices
+ *    left.
+ * @param soundVoicePool Pool to update.
+ */
 void SoundVoicePool_RetireFinishedSounds(void *soundVoicePool) {
     SoundVoicePool *pool = soundVoicePool;
     CLoopingSoundData *playingNode;
@@ -1592,6 +1996,12 @@ void SoundVoicePool_RetireFinishedSounds(void *soundVoicePool) {
     }
 }
 
+/**
+ * Stops every sound of a pool.
+ *
+ * @behavior Stops the sound of each playing node, clears the node and moves it to the available list.
+ * @param soundVoicePool Pool to stop.
+ */
 void SoundVoicePool_StopAll(void *soundVoicePool) {
     CLoopingSoundData *cur;
     CLoopingSoundData *next;
@@ -1613,12 +2023,21 @@ void SoundVoicePool_StopAll(void *soundVoicePool) {
     }
 }
 
-/** Return the address of the global state word at g_soundVoicePoolGlobalState. */
+/**
+ * Return the address of the global state word at g_soundVoicePoolGlobalState.
+ *
+ * @behavior Returns the address of the global state word.
+ * @return The address of the global state.
+ */
 s32 *SoundVoicePool_GetGlobalState(void) {
     return &g_soundVoicePoolGlobalState;
 }
 
-/** Deliberately perform no work. */
+/**
+ * Deliberately perform no work.
+ *
+ * @behavior Returns at once.
+ */
 void SoundVoicePool_GetGlobalStateNoOp(void) {
 }
 

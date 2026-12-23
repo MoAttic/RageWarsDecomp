@@ -12,6 +12,15 @@
 
 /* Runs a music player's state machine on its channel: a start request loads the song's header and sequence from the song bank, records its tempo scale and volume, sets the sequence, clears the player queue, starts the sequence through Audio_InitDecodeStream, then sets the channel's sample rate from the sequence rate over 22050, its tempo, priority, channel volume, master volume and plays it; a playing song that has ended is stopped and returns to idle or to the start state when it loops, and a stop request stops the sequencer. The state is unsigned with an empty case 0, and the rate and tempo factors are literals so the resident rodata keeps its order. */
 
+/**
+ * Runs one frame of the dialog player.
+ *
+ * @behavior Under the context lock it handles the player state. State 1 starts the song, opening the compressed
+ *    stream at 22050 Hz and setting the pitch, volume, pan, priority and effect mix of the sound before it
+ *    plays, and moves to state 3. State 2 waits for the sound to stop, clears the decode frames and returns to
+ *    state 1 when a restart is pending or to idle otherwise.
+ * @param player Dialog player.
+ */
 void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
 
     s32 rate;
@@ -110,6 +119,18 @@ static inline void restart(DialogGroupPlayer *player) {
 
 /* Starts a dialog group on the player: picks its song, scales the playback speed, then restarts the
  * player when it is playing or queued, or begins it. Returns the new request number, or -1 when the group has no song. */
+/**
+ * Starts a dialog group.
+ *
+ * @behavior Returns -1 when no song is picked for the group. Otherwise under the lock it stores the group and
+ *    song, takes a new request number, sets the speed from the scale and the volume to 64, and restarts the
+ *    player when it was playing or waiting. Otherwise it sets the waiting state.
+ * @param player Dialog player.
+ * @param group Dialog group.
+ * @param scale Speed scale.
+ * @param pan Pan value.
+ * @return The request number, or -1.
+ */
 s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int pan) {
     s32 song;
     s32 request;
@@ -137,6 +158,14 @@ s32 Audio_StartDialogGroup(DialogGroupPlayer *player, s32 group, f32 scale, int 
 
 /* Initialises a dialog player for a resource: no request or group, idle, full volume, with a sound allocated
  * from the resource's sound player using the default dialog sample. */
+/**
+ * Initializes the dialog player.
+ *
+ * @behavior Stores the resource, sets the request and group to -1, the state to 0, the speed to 0 and the
+ *    volume to 64, and allocates the default dialog sample on the sound player.
+ * @param record Dialog player record.
+ * @param resource Audio context resource.
+ */
 void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource) {
     record->resource = resource;
     record->request = -1;
@@ -147,6 +176,13 @@ void Audio_InitializeDialogPlayer(struct DialogPlayerState *record, s32 resource
     record->soundId = alSndpAllocate(Audio_GetSoundPlayer(record->resource), (ALSound *)&g_dialogDefaultSample);
 }
 
+/**
+ * Stops the dialog under the audio lock.
+ *
+ * @behavior Takes the lock. When the player is not stopped or idle it sets the stopped state and stops the
+ *    sound. It releases the lock.
+ * @param dialogPlayer Dialog player.
+ */
 void Audio_StopDialogPlayer(void *dialogPlayer) {
 
     DialogGroupPlayer *player = dialogPlayer;
@@ -164,6 +200,16 @@ void Audio_StopDialogPlayer(void *dialogPlayer) {
     Sound_ReleaseContextLock((s32 *)player->bank);
 }
 
+/**
+ * Picks one variant of a sequence by random choice.
+ *
+ * @behavior Finds the range of entries for the id in the sorted table and returns -1 when there is none. It
+ *    picks a random entry in the range, avoiding the one to avoid by moving to a neighbour.
+ * @param dialogPlayer Pointer to the table holder.
+ * @param id Sequence id.
+ * @param avoid Variant to avoid.
+ * @return The chosen entry, or -1.
+ */
 s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid) {
     s32 first;
     s32 last;
@@ -203,6 +249,13 @@ s32 Audio_ChooseSequenceVariant(void **dialogPlayer, s16 id, s16 avoid) {
     return result;
 }
 
+/**
+ * Loads the tempo and volume of a dialog song.
+ *
+ * @behavior Reads the song record, converts its tempo into a tempo scale and stores the song volume.
+ * @param dialogPlayer Dialog player.
+ * @param songIndex Song index.
+ */
 void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
     DialogPlaybackPlayer *player = dialogPlayer;
     f64 tempoValue;
@@ -220,6 +273,12 @@ void Audio_LoadDialogMetadata(void *dialogPlayer, s32 songIndex) {
     SetN64_GetPackSection(player->bank->songs, (songIndex * 2) | 1);
 }
 
+/**
+ * Stops the dialog without taking the lock.
+ *
+ * @behavior When the player is not stopped or idle it sets the stopped state and stops the sound.
+ * @param dialogPlayer Dialog player.
+ */
 void Audio_StopDialogPlayerUnlocked(void *dialogPlayer) {
 
     DialogGroupPlayer *player = dialogPlayer;
