@@ -104,18 +104,6 @@ Behavior:
 
 - Views the player fields that damage handling reads, including actor kind, object id, flags, projectile owner, profile and computer control.
 
-### struct TransientPlayerResetView
-
-```c
-struct TransientPlayerResetView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the player fields cleared on a reset, namely the floor clearance, the scan cleared word and the link to the next player.
-
 ### struct PlayerDamageVisualState
 
 ```c

@@ -1632,7 +1632,7 @@ s32 Nav_GetWeaponPickupGoalClass(void **pickupHandle) {
     void *pickupObject;
 
     pickupObject = *pickupHandle;
-    weaponClassIdResult = Playerai_GetWeaponClassId(pickupObject, (s32) ((struct PlayerWeaponClassView *)(pickupObject))->value);
+    weaponClassIdResult = Playerai_GetWeaponClassId(pickupObject, (s32) ((Player *)(pickupObject))->selectedAction);
     switch (weaponClassIdResult) {
         case 0:
             return 5;

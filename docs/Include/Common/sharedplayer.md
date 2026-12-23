@@ -320,18 +320,6 @@ Behavior:
 
 - Controller Pak status profile with four word values, a flag byte and an eight byte name.
 
-### struct PlayerDamageFlagsView
-
-```c
-struct PlayerDamageFlagsView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player exposing the damage flag word at offset 0x122C.
-
 ### struct ActorEmitterSource
 
 ```c

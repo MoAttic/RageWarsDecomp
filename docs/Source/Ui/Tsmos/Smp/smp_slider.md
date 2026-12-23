@@ -277,7 +277,7 @@ Parameters:
 ### SmpSlider_DimSliderItems
 
 ```c
-s32 SmpSlider_DimSliderItems(struct SmpControlItemListView *menu);
+s32 SmpSlider_DimSliderItems(struct MenuSliderWidget *menu);
 ```
 
 Sets the state to 2 and the alpha of every item not of kind 8 to 100.
@@ -295,7 +295,7 @@ Returns: always zero.
 ### SmpSlider_HighlightSliderItems
 
 ```c
-s32 SmpSlider_HighlightSliderItems(struct SmpControlItemListView *menu);
+s32 SmpSlider_HighlightSliderItems(struct MenuSliderWidget *menu);
 ```
 
 Sets the state to 2 and the alpha of every item not of kind 8 to 200.

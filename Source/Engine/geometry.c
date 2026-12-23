@@ -1607,7 +1607,7 @@ void Geometry_DrawSharedMaterialModel(void **resource, s32 matrix, s32 segment, 
  * @param textures Texture pointer.
  * @param pass Draw pass.
  */
-void Geometry_DrawOwnerFilteredPass(void **resource, PlayerDamageFlagsView *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass) {
+void Geometry_DrawOwnerFilteredPass(void **resource, struct Player *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass) {
     void *header;
     void *base;
     void **parts;

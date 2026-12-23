@@ -105,7 +105,7 @@ Returns: 1 when in the group, otherwise 0.
 ### Weapon_CheckProfileFirePermission
 
 ```c
-s32 Weapon_CheckProfileFirePermission(WeaponPlayerPermissionView *pThis);
+s32 Weapon_CheckProfileFirePermission(Player *pThis);
 ```
 
 Checks whether the player may fire the weapon in a profile controlled game, playing a refusal sound and posting a notice when it is locked.
@@ -140,7 +140,7 @@ Parameters:
 ### Weapon_CheckSinglePlayerFirePermission
 
 ```c
-int Weapon_CheckSinglePlayerFirePermission(WeaponPlayerPermissionView *player);
+int Weapon_CheckSinglePlayerFirePermission(Player *player);
 ```
 
 Checks whether a single human player may fire the weapon, playing a refusal sound and posting a notice when it is locked.
@@ -364,7 +364,7 @@ Parameters:
 ### Weapon_AdvanceSpinAndTriggerMode
 
 ```c
-void Weapon_AdvanceSpinAndTriggerMode(struct WeaponActorStateView *actor, void *attack);
+void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack);
 ```
 
 Advances the spin charge, sets the spin feedback rate on the controller and, when the trigger is latched, tries the firing state.
@@ -591,7 +591,7 @@ Parameters:
 ### Weapon_EaseSpinAndUpdateFeedback
 
 ```c
-void Weapon_EaseSpinAndUpdateFeedback(struct WeaponActorStateView *actor, void *fireState);
+void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState);
 ```
 
 Eases the spin toward its target by mode and sets the controller's spin feedback rate.
@@ -643,6 +643,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [rangenode](../../Include/Render/rangenode.md), [weapon_charge_latch](../../Include/Weapons/weapon_charge_latch.md), [weaponai](weaponai.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [rangenode](../../Include/Render/rangenode.md)
 - Used By: none
 - Related Blobs: none

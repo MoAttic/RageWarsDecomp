@@ -3014,9 +3014,6 @@ typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageRel
 struct Variable;
 typedef struct Variable Variable;
 
-struct PlayerFlashView;
-typedef struct PlayerFlashView PlayerFlashView;
-
 struct ChannelPitchMotionView;
 typedef struct ChannelPitchMotionView ChannelPitchMotionView;
 
@@ -3893,17 +3890,6 @@ struct PlayerRankInner {
     char pad[0x10];
     char **text;
 };
-struct PlayerFlashView;
-/**
- * @behavior Partial player view that exposes the screen flash word at offset 0x544 and the level byte at offset 0x54D.
- */
-struct PlayerFlashView {
-    char pad0[0x544];
-    s32 flash;
-    char pad548[0x54D - 0x548];
-    u8 level;
-};
-struct PlayerFlashView;
 struct SoundPlayerSlot;
 /**
  * @behavior Slot of the sound player that holds its owner, state, value, timer, amount and flags.

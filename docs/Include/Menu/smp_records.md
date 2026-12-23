@@ -8,30 +8,6 @@ Source: `Include/Menu/smp_records.h`
 
 ## Data
 
-### struct SmpControlItemView
-
-```c
-struct SmpControlItemView
-```
-
-Partial view of a control item of an Smp list with its next link, kind and alpha.
-
-Behavior:
-
-- Lets Smp code walk a chain of control items and read how each is drawn.
-
-### struct SmpControlItemListView
-
-```c
-struct SmpControlItemListView
-```
-
-Partial view of an Smp control list with its first item at offset 8 and its state at 0x54.
-
-Behavior:
-
-- Gives Smp code the head of the control items and the state of the list.
-
 ### struct Key
 
 ```c

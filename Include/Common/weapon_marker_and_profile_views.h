@@ -7,19 +7,6 @@
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
 struct WeaponFireState;
-struct WeaponMarkerControllerView;
-/**
- * @behavior Partial view of a weapon marker controller with its callback owner and two remaining time counters.
- */
-struct WeaponMarkerControllerView {
-    char pad0[0x30];
-    void * callback_owner;
-    char pad30[0x130 - 0x30 - sizeof(void*)];
-    f32 timeRemainingB;
-    char pad130[0x148 - 0x130 - sizeof(f32)];
-    f32 timeRemainingA;
-};
-
 
 
 struct SharedTrackCamera;
@@ -78,8 +65,6 @@ struct SharedTrackCamera;
 
 
 
-struct WeaponMarkerControllerView;
-typedef struct WeaponMarkerControllerView WeaponMarkerControllerView;
 
 
 

@@ -4,21 +4,11 @@
 
 # plane
 
-Source: `Include/Engine/Unicol/plane.h`, `Source/Engine/Unicol/plane.c`
+Source: `Source/Engine/Unicol/plane.c`
 
 ## Data
 
-### struct Measured
-
-```c
-struct Measured
-```
-
-Storage view with one float at offset 0x4C.
-
-Behavior:
-
-- Skips 76 bytes of unknown layout and exposes the float value.
+None.
 
 ## Functions
 
@@ -441,6 +431,6 @@ Returns: The distance.
 
 ## Related
 
-- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [measured_storage](../../../Include/Common/measured_storage.md), [output](../../../Include/Common/output.md), [vector](../../../Include/Common/vector.md), [types](../../../Include/types.md)
-- Used By: [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [PLTFMCOL](PLTFMCOL.md), [polycol](polycol.md), [unicol](unicol.md)
+- Uses: none
+- Used By: none
 - Related Blobs: none

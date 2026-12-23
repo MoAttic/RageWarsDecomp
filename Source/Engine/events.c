@@ -801,7 +801,7 @@ void Events_ComputeRadialImpulse(struct Player *actor, Player *other, PushStreng
    the first byte of the given object is 1. */
 
 f32 Events_ComputeDamageScale(ActorEventsComputeDamageScale *self, Target *target, CVector3 position, f32 radius, s32 falloff, s32 flags, Shield **found) {
-    PlayerDamageFlagsView *player;
+    struct Player *player;
     s32 shielded;
     s32 scaled;
     s32 special;

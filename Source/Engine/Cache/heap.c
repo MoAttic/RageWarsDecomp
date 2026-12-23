@@ -37,15 +37,15 @@ s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes
             }
             containingBlock = (void *) candidateNextAddress;
         }
-        freeSpanStart = containingBlock + ((struct RegionAllocatedBlockSizeView *)(containingBlock))->value;
-        freeSpanEnd = freeSpanStart + ((struct RegionFreeBlockSizeView *)(containingBlock))->value;
+        freeSpanStart = containingBlock + ((HeapArenaBlock *)(containingBlock))->offset;
+        freeSpanEnd = freeSpanStart + ((HeapArenaBlock *)(containingBlock))->size;
         allocationHeader = requestedAddress - sizeof(HeapArenaBlock);
         allocationEnd = allocationHeader + alignedBlockBytes;
         if ((u32) allocationHeader >= (u32) freeSpanStart) {
             if ((u32) freeSpanEnd >= (u32) allocationEnd) {
                 s32 trailingFreeBytes = freeSpanEnd - allocationEnd;
-                ((struct RegionAllocatedBlockSizeView *)(allocationHeader))->value = alignedBlockBytes;
-                ((struct RegionFreeBlockSizeView *)(allocationHeader))->value = trailingFreeBytes;
+                ((HeapArenaBlock *)(allocationHeader))->offset = alignedBlockBytes;
+                ((HeapArenaBlock *)(allocationHeader))->size = trailingFreeBytes;
                 if (trailingFreeBytes != 0) {
                     ((HeapArenaBlock *)(requestedAddress))[-1].prev = containingBlock;
                     followingFreeAddress = (u32) ((HeapArenaBlock *)(containingBlock))->next;
@@ -61,8 +61,8 @@ s32 Heap_AllocateAtAddress(s8 *arena, void *requestedAddress, s32 requestedBytes
                     ((HeapArenaBlock *)(requestedAddress))[-1].prev = NULL;
                     ((HeapArenaBlock *)(allocationHeader))->next = NULL;
                 }
-                leadingFreeBytes = allocationHeader - (containingBlock + ((struct RegionAllocatedBlockSizeView *)(containingBlock))->value);
-                ((struct RegionFreeBlockSizeView *)(containingBlock))->value = leadingFreeBytes;
+                leadingFreeBytes = allocationHeader - (containingBlock + ((HeapArenaBlock *)(containingBlock))->offset);
+                ((HeapArenaBlock *)(containingBlock))->size = leadingFreeBytes;
                 if (leadingFreeBytes == 0) {
                     previousFreeBlock = ((HeapArenaBlock *)(containingBlock))->prev;
                     if (previousFreeBlock != NULL) {

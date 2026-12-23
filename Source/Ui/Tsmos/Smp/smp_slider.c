@@ -291,11 +291,11 @@ void SmpSlider_IncrementSliderItem(struct Scroll *scroll) {
  * @return always zero.
  * @behavior Puts the slider into its idle state and fades every item except kind 8 items to the dim level.
  */
-s32 SmpSlider_DimSliderItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpSlider_DimSliderItems(struct MenuSliderWidget *menu) {
+    struct Widget *item;
 
-    menu->state = 2;
-    for (item = menu->items; item != 0; item = item->next) {
+    menu->mode = 2;
+    for (item = ((struct Widget *)menu)->child;item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 100;
         }
@@ -311,11 +311,11 @@ s32 SmpSlider_DimSliderItems(struct SmpControlItemListView *menu) {
  * @return always zero.
  * @behavior Puts the slider into its idle state and brightens every item except kind 8 items to the highlight level.
  */
-s32 SmpSlider_HighlightSliderItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpSlider_HighlightSliderItems(struct MenuSliderWidget *menu) {
+    struct Widget *item;
 
-    menu->state = 2;
-    for (item = menu->items; item != 0; item = item->next) {
+    menu->mode = 2;
+    for (item = ((struct Widget *)menu)->child;item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 200;
         }

@@ -80,7 +80,7 @@ extern float k_damageSpecialScale;
 
 struct ActorEventsComputeDamageScale;
 
-struct PlayerDamageFlagsView;
+struct Player;
 
 /**
  * Fields of an actor that the damage scale reads.
@@ -95,7 +95,7 @@ struct ActorEventsComputeDamageScale {
     char pad74[0x100 - 0x74];
     s32 flags;
     char pad104[0x1D8 - 0x104];
-    struct PlayerDamageFlagsView *player;
+    struct Player *player;
 };
 
 struct Body;

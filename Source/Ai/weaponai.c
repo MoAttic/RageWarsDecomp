@@ -240,17 +240,17 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
         g_frameElapsedTime = old_delta;
     }
 
-    timer = ((WeaponMarkerControllerView *)(stateController))->timeRemainingA;
+    timer = ((WeaponFireState *)(stateController))->cooldown;
     zero = 0.0f;
     if (zero < timer) {
-        ((WeaponMarkerControllerView *)(stateController))->timeRemainingA = timer - g_frameElapsedTime;
+        ((WeaponFireState *)(stateController))->cooldown = timer - g_frameElapsedTime;
         ((WeaponMarkerActorContext *)(actorStorage))->stateFlag = 0;
     } else {
         ((WeaponMarkerActorContext *)(actorStorage))->stateFlag = 0;
     }
 
-    if (zero < ((WeaponMarkerControllerView *)(stateController))->timeRemainingB) {
-        ((WeaponMarkerControllerView *)(stateController))->timeRemainingB -= g_frameElapsedTime;
+    if (zero < ((WeaponFireState *)(stateController))->charge) {
+        ((WeaponFireState *)(stateController))->charge -= g_frameElapsedTime;
     }
 
     if (value == 1) {
@@ -261,7 +261,7 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
         Actor_RequestActorState(actorStorage, stateController, 1);
     }
 
-    callback_owner = ((WeaponMarkerControllerView *)(stateController))->callback_owner;
+    callback_owner = ((WeaponFireState *)(stateController))->callbackOwner;
     if (callback_owner != 0) {
         callback = ((struct Hook *) callback_owner)->fn;
         if (callback != 0) {
@@ -755,17 +755,17 @@ void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *f
  * @param stateController Fire state controller.
  * @behavior Letting go of the trigger sends the player to the state its weapon class, fire mode and ammo call for.
  */
-void Weaponai_SelectReleasedFireState(struct WeaponActorStateView *actor, void *stateController) {
+void Weaponai_SelectReleasedFireState(Player *actor, void *stateController) {
     s16 weaponMode;
     s32 fireMode;
     void *value;
 
-    value = actor->value;
-    if (!(((struct WeaponAlternateFireFlagsView *)(value))->value & 0x2000)) {
-        weaponMode = ((struct PlayerWeaponClassView *)(value))->value;
+    value = actor->actorParts[0].controller;
+    if (!(((Player *)(value))->inputFlags & 0x2000)) {
+        weaponMode = ((Player *)(value))->selectedAction;
         if (weaponMode != 0) {
             if (weaponMode == 2) {
-                fireMode = ((struct WeaponAttackPhaseView *)(stateController))->value;
+                fireMode = ((WeaponFireState *)(stateController))->mode;
                 if (fireMode == 1) {
                     Actor_RequestActorState(actor, stateController, 5);
                 } else if (fireMode == weaponMode) {
@@ -778,7 +778,7 @@ void Weaponai_SelectReleasedFireState(struct WeaponActorStateView *actor, void *
             }
         } else {
 check_height:
-            if (!(((struct WeaponReleasedFireLevelView *)(stateController))->value > g_weaponAlternateFireDelayLimit)) {
+            if (!(((WeaponFireState *)(stateController))->releaseLevel > g_weaponAlternateFireDelayLimit)) {
                 Actor_RequestActorState(actor, stateController, 9);
             } else {
                 Actor_RequestActorState(actor, stateController, 5);

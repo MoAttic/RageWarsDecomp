@@ -299,7 +299,7 @@ Parameters:
 ### Geometry_DrawOwnerFilteredPass
 
 ```c
-void Geometry_DrawOwnerFilteredPass(void **resource, PlayerDamageFlagsView *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass);
+void Geometry_DrawOwnerFilteredPass(void **resource, struct Player *owner, void *matrix, s32 segment, Shared_ParticleLighting *lights, void *textures, s32 pass);
 ```
 
 Draws a model while filtering by the owner's damage flags.

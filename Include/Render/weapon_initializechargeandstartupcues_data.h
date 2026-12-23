@@ -4,14 +4,6 @@
 #include "Common/player_score_table.h"
 struct MatrixF;
 /**
- * Player event counter of the force marker.
- * @behavior Weapon startup reads the event counter through this layout.
- */
-struct PlayerForceMarkerCounterView {
-    unsigned char padding_0[5848];
-    u16 eventCounter;
-};
-/**
  * Effect timers of a player.
  * @behavior Weapon startup reads the five effect timers through this layout.
  */
@@ -50,22 +42,6 @@ struct PlayerForceMarkerMatrixView {
 struct PlayerForceMarkerOwnerView {
     char pad0[0x5DC];
     struct MatrixF * transformOwner;
-};
-/**
- * Player field of the looping sound.
- * @behavior Weapon startup reads the handle of the primary looping sound through this layout.
- */
-struct PlayerLoopingSoundHandleView {
-    unsigned char padding_0[4540];
-    s32 primarySoundHandle;
-};
-/**
- * Player field of the force marker timer.
- * @behavior Weapon startup reads the remaining time through this layout.
- */
-struct PlayerForceMarkerStateView {
-    unsigned char padding_0[4684];
-    s32 remainingTime;
 };
 extern void Playerai_StopPrimaryAttachedSound(void *);
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);

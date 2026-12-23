@@ -4,33 +4,11 @@
 
 # weaponai
 
-Source: `Include/Ai/weaponai.h`, `Source/Ai/weaponai.c`
+Source: `Source/Ai/weaponai.c`
 
 ## Data
 
-### struct WeaponAlternateFireFlagsView
-
-```c
-struct WeaponAlternateFireFlagsView
-```
-
-The alternate fire flag word of a weapon player.
-
-Behavior:
-
-- Alternate fire code reads the flag word through this layout.
-
-### struct WeaponReleasedFireLevelView
-
-```c
-struct WeaponReleasedFireLevelView
-```
-
-The level value used when a weapon trigger is released.
-
-Behavior:
-
-- Released fire code reads the level value through this layout.
+None.
 
 ## Functions
 
@@ -287,7 +265,7 @@ Parameters:
 ### Weaponai_SelectReleasedFireState
 
 ```c
-void Weaponai_SelectReleasedFireState(struct WeaponActorStateView *actor, void *stateController);
+void Weaponai_SelectReleasedFireState(Player *actor, void *stateController);
 ```
 
 Chooses the next fire state of a released trigger from the weapon class, fire mode and ammo.
@@ -689,6 +667,6 @@ Parameters:
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [gameplay_round_rules](../../Include/Common/gameplay_round_rules.md), [measured_storage](../../Include/Common/measured_storage.md), [player_record_and_fragtag_views](../../Include/Common/player_record_and_fragtag_views.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../../Include/Weapons/weapon_switch_actions.md), [types](../../Include/types.md), [channel](../Engine/Audio/channel.md)
-- Used By: [Source/Ai/weapon](weapon.md), [ai_tables](../Data/Ai/ai_tables.md), [Source/Data/Frontend/J/constants](../Data/Frontend/J/constants.md), [sky_postscaledscreenmessage_encoded_words](../Data/sky_postscaledscreenmessage_encoded_words.md)
+- Uses: [Include/Ai/Weapon/weapon](../../Include/Ai/Weapon/weapon.md), [ai_behaviour_types](../../Include/Common/ai_behaviour_types.md), [gameplay_round_rules](../../Include/Common/gameplay_round_rules.md), [player_record_and_fragtag_views](../../Include/Common/player_record_and_fragtag_views.md), [player_sequence_state](../../Include/Common/player_sequence_state.md), [pak_load](../../Include/Menu/pak_load.md), [weapon_initializechargeandstartupcues_data](../../Include/Render/weapon_initializechargeandstartupcues_data.md), [channel](../Engine/Audio/channel.md)
+- Used By: none
 - Related Blobs: none

@@ -9,14 +9,6 @@
 struct Polygon;
 extern f32 CCollision_GetContactYaw(f32 *contactRecord);
 
-/* Measured 4-byte access at 0x4C; storage view, complete object unknown. */
-/**
- * Storage view with one float at offset 0x4C.
- *
- * @behavior Skips 76 bytes of unknown layout and exposes the float value.
- */
-struct Measured { unsigned char padding[76]; f32 value; };
-
 extern s32 Plane_TestPointNearPolygon(struct Polygon*polygon, CVector3*point, f32 radius);
 extern s32 CPlane_IsPointBehind(void *plane, CVector3 *testPoint);
 struct Quad;

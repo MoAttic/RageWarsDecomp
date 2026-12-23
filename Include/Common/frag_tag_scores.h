@@ -148,18 +148,6 @@ typedef struct Round Round;
 
 extern float g_playerTargetFacingBodyYawThreshold;
 
-struct TransientPlayerResetView;
-/**
- * @behavior Views the player fields cleared on a reset, namely the floor clearance, the scan cleared word and the link to the next player.
- */
-struct TransientPlayerResetView {
-    char pad0[0x70];
-    s32 floorClearance;
-    char pad70[0x358 - 0x70 - sizeof(s32)];
-    s32 scanClearedWord;
-    char pad358[0x16E0 - 0x358 - sizeof(s32)];
-    void * nextPlayer;
-};
 
 struct PlayerDamageVisualState;
 /**
@@ -447,8 +435,6 @@ struct Player16C0 {
     UnitMtx markers[2];
 };
 
-struct TransientPlayerResetView;
-typedef struct TransientPlayerResetView TransientPlayerResetView;
 
 struct Body;
 struct Controller;

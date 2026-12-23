@@ -6,7 +6,6 @@
 #include "Common/animationtriggerdefinition.h"
 #include "Render/playerai_toggleforcemarker.h"
 #include "Weapons/player_movement_interfaces.h"
-#include "Weapons/weapon_charge_latch.h"
 #include "Game/builddirectionmatrix.h"
 #include "Weapons/pitch_translation_and_spin_actions.h"
 #include "Ai/Player/player_getammocapacity.h"
@@ -133,25 +132,25 @@ s32 Weapon_IsSpecialSwitchGroup(s32 weaponType) {
  * @return 1 when firing is allowed, otherwise 0.
  * @behavior A player whose profile locks the weapon cannot fire it, hears a refusal sound and sees a notice.
  */
-s32 Weapon_CheckProfileFirePermission(WeaponPlayerPermissionView *pThis) {
+s32 Weapon_CheckProfileFirePermission(Player *pThis) {
     s32 result;
     Shared_Game *settings;
-    if (pThis->shield > 0.0f) {
+    if (pThis->cooldown > 0.0f) {
         return 0;
     }
-    if (pThis->isBot != 0) {
+    if (pThis->computer != 0) {
         return 1;
     }
     settings = &g_playerViewRenderContext.game;
     if (settings->controllerMode != 1) {
         return 1;
     }
-    result = Player_GetProfileAchievementFlag(&g_localPlayerProfiles[pThis->character], pThis->weapon);
+    result = Player_GetProfileAchievementFlag(&g_localPlayerProfiles[pThis->slot], pThis->selectedAction);
     if (result == 0) {
         SoundElement_PlayFlatSound(3405);
-        if (pThis->hud != 0) {
+        if (pThis->hud5DC != 0) {
             s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, pThis);
-            Gsky_PostTargetedScreenMessage(&g_playerViewRenderContext.object, pThis->hud,
+            Gsky_PostTargetedScreenMessage(&g_playerViewRenderContext.object, pThis->hud5DC,
 
 #if defined(VERSION_EU_X)
                             g_weaponLockedNoticeTextEuX[settings->language],
@@ -190,25 +189,25 @@ void Weapon_ApplySwitchAndRequestIdle(void *actor, void *fireState) {
  * @return 1 when firing is allowed, otherwise 0.
  * @behavior A single player who has not unlocked the weapon cannot fire it, hears a refusal sound and sees a notice.
  */
-int Weapon_CheckSinglePlayerFirePermission(WeaponPlayerPermissionView *player) {
+int Weapon_CheckSinglePlayerFirePermission(Player *player) {
     SettingsE *rules;
     int result;
 
-    if (player->shield > 0.0f) {
+    if (player->cooldown > 0.0f) {
         return 0;
     }
-    if (player->isBot != 0) {
+    if (player->computer != 0) {
         return 1;
     }
     rules = &g_gameSettings;
     if (rules->players != 1) {
         return 1;
     }
-    result = Player_GetProfileAchievementFlag((char *)&g_localPlayerProfiles[player->character], player->weapon);
+    result = Player_GetProfileAchievementFlag((char *)&g_localPlayerProfiles[player->slot], player->selectedAction);
     if (result == 0) {
         SoundElement_PlayFlatSound(3405);
-        if (player->hud != 0) {
-            Gsky_PostTargetedScreenMessage((char *)rules - (((char *)&((Shared_MenuData *)0)->game - (char *)0) - ((char *)&((Shared_MenuData *)0)->object - (char *)0)), player->hud, g_weaponLockedNoticeText[0],
+        if (player->hud5DC != 0) {
+            Gsky_PostTargetedScreenMessage((char *)rules - (((char *)&((Shared_MenuData *)0)->game - (char *)0) - ((char *)&((Shared_MenuData *)0)->object - (char *)0)), player->hud5DC, g_weaponLockedNoticeText[0],
                           Player_GetPlayerIndex((char *)rules - ((char *)&((Shared_MenuData *)0)->game - (char *)0), player), g_weaponPermissionNoticeDuration);
         }
     }
@@ -488,7 +487,7 @@ void Weapon_ReleaseHandlesAndExitState39(void *weaponActor) {
     s32 weaponOwner;
     weaponOwner = (s32) ((LevelActor *) weaponActor)->controller;
     Player_ReleaseObjectHandles(weaponOwner);
-    if ((((struct PlayerWeaponStateView *) weaponOwner)->action) == 39) {
+    if ((((Player *) weaponOwner)->pose) == 39) {
         Player_SetPlayerState((void *) weaponOwner, (void *) weaponOwner, 2);
     }
 }
@@ -512,33 +511,33 @@ void Weapon_PlayStartupCue9E2(void *weaponActor) {
  * @param attack Fire state with the spin and trigger values.
  * @behavior A spinning weapon winds up while the trigger is held, the controller rumbles with the spin, and a latched trigger starts firing.
  */
-void Weapon_AdvanceSpinAndTriggerMode(struct WeaponActorStateView *actor, void *attack) {
+void Weapon_AdvanceSpinAndTriggerMode(Player *actor, WeaponFireState *attack) {
     f32 spinStep;
     f32 feedbackSpinStep;
     void *value;
-    void *controller;
+    Controller *controller;
 
-    value = actor->value;
-    ((struct WeaponChargeAccumulatorView *)(attack))->value += (((struct WeaponOriginScalarView *)(attack))->value * g_frameElapsedTime) * 2.0f;
-    spinStep = ((struct WeaponOriginScalarView *)(attack))->value;
-    controller = ((struct PlayerHeldWeaponView *)(value))->value;
+    value = actor->actorParts[0].controller;
+    attack->spinStep += (attack->spin * g_frameElapsedTime) * 2.0f;
+    spinStep = attack->spin;
+    controller = ((Player *)(value))->controller698;
     if (!(spinStep < 0.0f
               ? g_weaponSpinNegativeFeedbackLimit < (-spinStep * *(&g_spinWeaponChargeRateScale + 1))
               : g_weaponSpinFeedbackConstants[0] < (spinStep * g_weaponSpinPositiveFeedbackScale))) {
-        feedbackSpinStep = ((struct WeaponOriginScalarView *)(attack))->value;
+        feedbackSpinStep = attack->spin;
         if (feedbackSpinStep < 0.0f) {
-            ((struct WeaponSpinRateView *)(controller))->value = (f32) (-feedbackSpinStep * g_weaponSpinFeedbackConstants[1]);
+            controller->spinRate = (f32) (-feedbackSpinStep * g_weaponSpinFeedbackConstants[1]);
         } else {
-            ((struct WeaponSpinRateView *)(controller))->value = (f32) (feedbackSpinStep * g_weaponSpinPositiveOutputScale);
+            controller->spinRate = (f32) (feedbackSpinStep * g_weaponSpinPositiveOutputScale);
         }
     } else {
-        ((struct WeaponSpinRateView *)(controller))->value = (f32) g_weaponSpinClampedFeedback;
+        controller->spinRate = (f32) g_weaponSpinClampedFeedback;
     }
 
-    if (((struct WeaponFireLatchView *)(attack))->value != 0) {
-        ((struct WeaponAttackPhaseView *)(attack))->value = 2;
+    if (attack->triggerMode != 0) {
+        attack->mode = 2;
         if (Weaponai_TryRequestFiringState(actor, attack) != 0) {
-            ((struct WeaponAttackPhaseView *)(attack))->value = 1;
+            attack->mode = 1;
             Playerai_StopSecondaryAttachedSound(value);
         }
     }
@@ -832,32 +831,32 @@ void Weapon_UpdateAlternateTriggerCompletion(LevelActor *actor, WeaponFireState 
  * @param fireState Fire state with the mode, spin and spin step.
  * @behavior A spinning weapon speeds up or slows down smoothly, and the controller rumbles in step with the spin.
  */
-void Weapon_EaseSpinAndUpdateFeedback(struct WeaponActorStateView *actor, void *fireState) {
+void Weapon_EaseSpinAndUpdateFeedback(Player *actor, void *fireState) {
     f32 spinStep;
     f32 feedbackSpinStep;
     void *value;
-    void *controller;
+    Controller *controller;
 
-    value = actor->value;
-    if (((struct WeaponModeByteView *)(fireState))->value == 5) {
+    value = actor->actorParts[0].controller;
+    if (((WeaponFireState *)(fireState))->variant == 5) {
         Graphu64_EaseValueToward(&((WeaponFireState *)fireState)->spin, (f32) g_weaponEasedSpinSpinTarget * g_weaponEasedSpinSpinTargetScale, 0.4f);
     } else {
         Graphu64_EaseValueToward(&((WeaponFireState *)fireState)->spin, 0.0f, 0.4f);
     }
-    spinStep = ((struct WeaponOriginScalarView *)(fireState))->value;
-    controller = ((struct PlayerHeldWeaponView *)(value))->value;
+    spinStep = ((WeaponFireState *)(fireState))->spin;
+    controller = ((Player *)(value))->controller698;
     if (!(spinStep < 0.0f
               ? g_weaponEasedSpinNegativeFeedbackLimit < (-spinStep * g_weaponEasedSpinNegativeFeedbackScale)
               : g_weaponEasedSpinFeedbackConstants[0] < (spinStep * g_weaponEasedSpinPositiveFeedbackScale))) {
-        feedbackSpinStep = ((struct WeaponOriginScalarView *)(fireState))->value;
+        feedbackSpinStep = ((WeaponFireState *)(fireState))->spin;
         if (feedbackSpinStep < 0.0f) {
-            ((struct WeaponSpinRateView *)(controller))->value = (f32) (-feedbackSpinStep * g_weaponEasedSpinFeedbackConstants[1]);
+            controller->spinRate = (f32) (-feedbackSpinStep * g_weaponEasedSpinFeedbackConstants[1]);
             return;
         }
-        ((struct WeaponSpinRateView *)(controller))->value = (f32) (feedbackSpinStep * g_weaponEasedSpinPositiveOutputScale);
+        controller->spinRate = (f32) (feedbackSpinStep * g_weaponEasedSpinPositiveOutputScale);
         return;
     }
-    ((struct WeaponSpinRateView *)(controller))->value = (f32) g_weaponEasedSpinClampedFeedback;
+    controller->spinRate = (f32) g_weaponEasedSpinClampedFeedback;
 }
 
 /**

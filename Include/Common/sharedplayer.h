@@ -250,7 +250,10 @@ struct View {
     char pad538[4];
     u32 blendN;
     u32 previousN;
-    char pad544[0x554 - 0x544];
+    s32 flash; /* 0x544: screen flash word */
+    char pad548[0x54D - 0x548];
+    u8 level; /* 0x54D */
+    u8 reservedBytes54E[0x554 - 0x54E];
     char menu[16]; /* 0x554 */
     s32 shieldActive;
 };
@@ -314,7 +317,9 @@ struct Controller;
 struct Controller {
     u8 pad0[0xB0];
     s32 rawButtons;
-    u8 padB4[0x62E - 0xB4];
+    u8 padB4[0x168 - 0xB4];
+    f32 spinRate; /* 0x168: the held weapon's barrel spin feedback rate */
+    u8 pad16C[0x62E - 0x16C];
     s16 currentWeapon; /* 0x62E: CPlayerLoadSaveData_t m_CurrentWeapon */
     u8 pad630[0x6AC - 0x630];
     u32 buttons; /* 0x6AC: CPlayerContState_t m_dwButtons */
@@ -407,15 +412,6 @@ struct PakStatusProfile {
     u8 name[8];
 };
 
-struct PlayerDamageFlagsView;
-/**
- * @behavior Partial view of a player exposing the damage flag word at offset 0x122C.
- */
-struct PlayerDamageFlagsView {
-    char pad0[0x122C];
-    s32 flags;
-};
-
 
 
 struct ActorEmitterSource;
@@ -498,9 +494,6 @@ struct Saved {
     u8 bytes[8];
     u32 checksum; /* 0x14: checksum over the preceding 20 bytes. */
 };
-
-struct PlayerDamageFlagsView;
-typedef struct PlayerDamageFlagsView PlayerDamageFlagsView;
 
 
 struct PlayerSavedProfileOwner;

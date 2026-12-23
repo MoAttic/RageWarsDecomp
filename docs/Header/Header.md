@@ -229,13 +229,6 @@ Page: [weapon_fire_state_table_row](../Include/Ai/weapon_fire_state_table_row.md
 
 - [weapon_fire_state_table_row struct WeaponFireStateTableRow](../Include/Ai/weapon_fire_state_table_row.md#struct-weaponfirestatetablerow): One fire state row of a weapon.
 
-## Include/Ai/weaponai.h
-
-Page: [weaponai](../Source/Ai/weaponai.md)
-
-- [weaponai struct WeaponAlternateFireFlagsView](../Source/Ai/weaponai.md#struct-weaponalternatefireflagsview): The alternate fire flag word of a weapon player.
-- [weaponai struct WeaponReleasedFireLevelView](../Source/Ai/weaponai.md#struct-weaponreleasedfirelevelview): The level value used when a weapon trigger is released.
-
 ## Include/Anim/animation_frame.h
 
 Page: [animation_frame](../Include/Anim/animation_frame.md)
@@ -831,7 +824,6 @@ Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 - [frag_tag_scores struct SubActor](../Include/Common/frag_tag_scores.md#struct-subactor): No docblock yet.
 - [frag_tag_scores struct PlayerProfileView](../Include/Common/frag_tag_scores.md#struct-playerprofileview): No docblock yet.
 - [frag_tag_scores struct TransientDamagePlayerView](../Include/Common/frag_tag_scores.md#struct-transientdamageplayerview): No docblock yet.
-- [frag_tag_scores struct TransientPlayerResetView](../Include/Common/frag_tag_scores.md#struct-transientplayerresetview): No docblock yet.
 - [frag_tag_scores struct PlayerDamageVisualState](../Include/Common/frag_tag_scores.md#struct-playerdamagevisualstate): No docblock yet.
 - [frag_tag_scores struct WorldWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-worldweaponsupdateworldplayers): No docblock yet.
 - [frag_tag_scores struct Receiver](../Include/Common/frag_tag_scores.md#struct-receiver): No docblock yet.
@@ -1211,16 +1203,6 @@ Page: [material_tree](../Include/Common/material_tree.md)
 Page: [measured_storage](../Include/Common/measured_storage.md)
 
 - [measured_storage struct ItemValueBindingView](../Include/Common/measured_storage.md#struct-itemvaluebindingview): No docblock yet.
-- [measured_storage struct RegionFreeBlockSizeView](../Include/Common/measured_storage.md#struct-regionfreeblocksizeview): No docblock yet.
-- [measured_storage struct RegionAllocatedBlockSizeView](../Include/Common/measured_storage.md#struct-regionallocatedblocksizeview): No docblock yet.
-- [measured_storage struct PlayerWeaponClassView](../Include/Common/measured_storage.md#struct-playerweaponclassview): No docblock yet.
-- [measured_storage struct WeaponActorStateView](../Include/Common/measured_storage.md#struct-weaponactorstateview): No docblock yet.
-- [measured_storage struct PlayerHeldWeaponView](../Include/Common/measured_storage.md#struct-playerheldweaponview): No docblock yet.
-- [measured_storage struct WeaponSpinRateView](../Include/Common/measured_storage.md#struct-weaponspinrateview): No docblock yet.
-- [measured_storage struct WeaponAttackPhaseView](../Include/Common/measured_storage.md#struct-weaponattackphaseview): No docblock yet.
-- [measured_storage struct CollisionPlaneEnabledView](../Include/Common/measured_storage.md#struct-collisionplaneenabledview): No docblock yet.
-- [measured_storage struct CollisionPlaneNormalXView](../Include/Common/measured_storage.md#struct-collisionplanenormalxview): No docblock yet.
-- [measured_storage struct CollisionPlaneNormalZView](../Include/Common/measured_storage.md#struct-collisionplanenormalzview): No docblock yet.
 
 ## Include/Common/memory_stream_buffer.h
 
@@ -1941,7 +1923,6 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 - [runtime_declarations struct Plan](../Include/Common/runtime_declarations.md#struct-plan): No docblock yet.
 - [runtime_declarations struct PlayerList](../Include/Common/runtime_declarations.md#struct-playerlist): No docblock yet.
 - [runtime_declarations struct PlayerRankInner](../Include/Common/runtime_declarations.md#struct-playerrankinner): No docblock yet.
-- [runtime_declarations struct PlayerFlashView](../Include/Common/runtime_declarations.md#struct-playerflashview): No docblock yet.
 - [runtime_declarations struct SoundPlayerSlot](../Include/Common/runtime_declarations.md#struct-soundplayerslot): No docblock yet.
 - [runtime_declarations struct SoundPlayerSlotPool](../Include/Common/runtime_declarations.md#struct-soundplayerslotpool): No docblock yet.
 - [runtime_declarations struct SlotCC](../Include/Common/runtime_declarations.md#struct-slotcc): No docblock yet.
@@ -2117,7 +2098,6 @@ Page: [sharedplayer](../Include/Common/sharedplayer.md)
 - [sharedplayer struct StateInfo](../Include/Common/sharedplayer.md#struct-stateinfo): No docblock yet.
 - [sharedplayer struct Character](../Include/Common/sharedplayer.md#struct-character): No docblock yet.
 - [sharedplayer struct PakStatusProfile](../Include/Common/sharedplayer.md#struct-pakstatusprofile): No docblock yet.
-- [sharedplayer struct PlayerDamageFlagsView](../Include/Common/sharedplayer.md#struct-playerdamageflagsview): No docblock yet.
 - [sharedplayer struct ActorEmitterSource](../Include/Common/sharedplayer.md#struct-actoremittersource): No docblock yet.
 - [sharedplayer struct LinkedWorldFlagsView](../Include/Common/sharedplayer.md#struct-linkedworldflagsview): No docblock yet.
 - [sharedplayer struct PakMenuSlot](../Include/Common/sharedplayer.md#struct-pakmenuslot): No docblock yet.
@@ -2286,7 +2266,6 @@ Page: [vector](../Include/Common/vector.md)
 Page: [vector4f](../Include/Common/vector4f.md)
 
 - [vector4f struct CQuatern_t](../Include/Common/vector4f.md#struct-cquatern_t): No docblock yet.
-- [vector4f struct PlayerWeaponStateView](../Include/Common/vector4f.md#struct-playerweaponstateview): No docblock yet.
 - [vector4f struct CompactOptionsPageView](../Include/Common/vector4f.md#struct-compactoptionspageview): No docblock yet.
 - [vector4f struct Hook](../Include/Common/vector4f.md#struct-hook): No docblock yet.
 - [vector4f struct WeaponGlobalRuntimeView](../Include/Common/vector4f.md#struct-weaponglobalruntimeview): No docblock yet.
@@ -2321,7 +2300,6 @@ Page: [virtual_pager](../Include/Common/virtual_pager.md)
 
 Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_profile_views.md)
 
-- [weapon_marker_and_profile_views struct WeaponMarkerControllerView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercontrollerview): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): No docblock yet.
 - [weapon_marker_and_profile_views struct WeaponMarkerCallbackView](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkercallbackview): No docblock yet.
 - [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): No docblock yet.
@@ -2846,12 +2824,6 @@ Page: [instcol_layouts](../Include/Engine/Unicol/instcol_layouts.md)
 
 - [instcol_layouts struct HitOwner](../Include/Engine/Unicol/instcol_layouts.md#struct-hitowner): View of the owner of an instance hit test.
 - [instcol_layouts struct HitSelf](../Include/Engine/Unicol/instcol_layouts.md#struct-hitself): View of the instance whose hit is tested.
-
-## Include/Engine/Unicol/plane.h
-
-Page: [plane](../Source/Engine/Unicol/plane.md)
-
-- [plane struct Measured](../Source/Engine/Unicol/plane.md#struct-measured): Storage view with one float at offset 0x4C.
 
 ## Include/Engine/Unicol/polycol.h
 
@@ -3694,8 +3666,6 @@ Page: [scroll](../Include/Menu/scroll.md)
 
 Page: [smp_records](../Include/Menu/smp_records.md)
 
-- [smp_records struct SmpControlItemView](../Include/Menu/smp_records.md#struct-smpcontrolitemview): Partial view of a control item of an Smp list with its next link, kind and alpha.
-- [smp_records struct SmpControlItemListView](../Include/Menu/smp_records.md#struct-smpcontrolitemlistview): Partial view of an Smp control list with its first item at offset 8 and its state at 0x54.
 - [smp_records struct Key](../Include/Menu/smp_records.md#struct-key): A 20 byte key label text.
 - [smp_records struct SmpButtonOwnerView](../Include/Menu/smp_records.md#struct-smpbuttonownerview): Partial view of a button owner whose selected key pointer sits at offset 0x38.
 - [smp_records struct SmpOverlaySlotsView](../Include/Menu/smp_records.md#struct-smpoverlayslotsview): Partial view of an overlay whose widget node slots start at offset 0x4C.
@@ -3984,14 +3954,11 @@ Page: [shared_reactioninteraction](../Include/Render/shared_reactioninteraction.
 
 Page: [weapon_initializechargeandstartupcues_data](../Include/Render/weapon_initializechargeandstartupcues_data.md)
 
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerCounterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkercounterview): Player event counter of the force marker.
 - [weapon_initializechargeandstartupcues_data struct PlayerEffectTimerSet](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playereffecttimerset): Effect timers of a player.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerhandleview): Player field that selects the force marker model.
 - [weapon_initializechargeandstartupcues_data struct PlayerWeaponTransitionParameterView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerweapontransitionparameterview): Player field of the weapon transition.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerMatrixView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkermatrixview): Player view matrix of the force marker.
 - [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerOwnerView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerownerview): Player field that holds the transform owner.
-- [weapon_initializechargeandstartupcues_data struct PlayerLoopingSoundHandleView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerloopingsoundhandleview): Player field of the looping sound.
-- [weapon_initializechargeandstartupcues_data struct PlayerForceMarkerStateView](../Include/Render/weapon_initializechargeandstartupcues_data.md#struct-playerforcemarkerstateview): Player field of the force marker timer.
 
 ## Include/Resmgr/resmgr_string_memory.h
 
@@ -4217,20 +4184,6 @@ Page: [player_inventory](../Include/Weapons/player_inventory.md)
 - [player_inventory struct WeaponStatus](../Include/Weapons/player_inventory.md#struct-weaponstatus): Weapon status of a player.
 - [player_inventory struct WeaponPlayer](../Include/Weapons/player_inventory.md#struct-weaponplayer): Player fields of the weapon inventory.
 
-## Include/Weapons/weapon_charge_latch.h
-
-Page: [weapon_charge_latch](../Include/Weapons/weapon_charge_latch.md)
-
-- [weapon_charge_latch struct WeaponChargeAccumulatorView](../Include/Weapons/weapon_charge_latch.md#struct-weaponchargeaccumulatorview): Measured 4-byte access at 0x124; storage view, complete object unknown.
-- [weapon_charge_latch struct WeaponFireLatchView](../Include/Weapons/weapon_charge_latch.md#struct-weaponfirelatchview): Measured 1-byte access at 0xCB; storage view, complete object unknown.
-
-## Include/Weapons/weapon_mode_origin.h
-
-Page: [weapon_mode_origin](../Include/Weapons/weapon_mode_origin.md)
-
-- [weapon_mode_origin struct WeaponModeByteView](../Include/Weapons/weapon_mode_origin.md#struct-weaponmodebyteview): Measured 1-byte access at 0x34; storage view, complete object unknown.
-- [weapon_mode_origin struct WeaponOriginScalarView](../Include/Weapons/weapon_mode_origin.md#struct-weaponoriginscalarview): Measured 4-byte access at 0x128; storage view, complete object unknown.
-
 ## Include/Weapons/weapon_switch_actions.h
 
 Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
@@ -4238,7 +4191,6 @@ Page: [weapon_switch_actions](../Include/Weapons/weapon_switch_actions.md)
 - [weapon_switch_actions struct WeaponSwitchActionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponswitchactionview): Player fields used by the weapon switch actions.
 - [weapon_switch_actions struct SourceWeaponApplyScaledSideYaw](../Include/Weapons/weapon_switch_actions.md#struct-sourceweaponapplyscaledsideyaw): Source field of the side yaw.
 - [weapon_switch_actions struct Event](../Include/Weapons/weapon_switch_actions.md#struct-event): Side yaw event.
-- [weapon_switch_actions struct WeaponPlayerPermissionView](../Include/Weapons/weapon_switch_actions.md#struct-weaponplayerpermissionview): Player fields used to check weapon permission.
 
 ## Include/World/actor_motion_event.h
 

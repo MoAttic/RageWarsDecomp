@@ -172,6 +172,6 @@ Parameters:
 
 ## Related
 
-- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [obj](../../../Include/Common/obj.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [instcol](instcol.md), [plane](plane.md)
+- Uses: [collision_ray](../../../Include/Anim/collision_ray.md), [obj](../../../Include/Common/obj.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [instcol](instcol.md)
 - Used By: [wheel](../../Ai/Nav/wheel.md), [player_updateplayercamera](../../Ai/player_updateplayercamera.md), [ai](../../ai.md)
 - Related Blobs: none

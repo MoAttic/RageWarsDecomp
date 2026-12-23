@@ -453,8 +453,6 @@
   - Weapons
     - [aim_types](Include/Weapons/aim_types.md)
     - [player_inventory](Include/Weapons/player_inventory.md)
-    - [weapon_charge_latch](Include/Weapons/weapon_charge_latch.md)
-    - [weapon_mode_origin](Include/Weapons/weapon_mode_origin.md)
     - [weapon_switch_actions](Include/Weapons/weapon_switch_actions.md)
   - World
     - [actor_motion_event](Include/World/actor_motion_event.md)

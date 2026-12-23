@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [Include/Ai/Weapon/weapon](../../../Include/Ai/Weapon/weapon.md), [weaponai](../../Ai/weaponai.md)
+- Uses: [Include/Ai/Weapon/weapon](../../../Include/Ai/Weapon/weapon.md)
 - Used By: none
 - Related Blobs: none

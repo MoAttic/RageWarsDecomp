@@ -30,15 +30,6 @@ struct CQuatern_t {
     float w;
 };
 
-struct PlayerWeaponStateView;
-/**
- * @behavior Partial view of a player exposing the current weapon action code at offset 0x650.
- */
-struct PlayerWeaponStateView {
-    char pad0[0x650];
-    s16 action;
-};
-
 struct CompactOptionsPageView;
 /**
  * @behavior Partial view of a compact options page exposing its flag word at offset 0xC.
@@ -125,10 +116,12 @@ struct WeaponFireState;
 struct WeaponFireState {
     char pad0[0x2C];
     struct AiBehaviourTable *animation;
-    char pad30[4];
+    void *callbackOwner; /* 0x30: hook record the weapon marker calls each frame */
     s8 variant;
     s8 queuedAction; /* 0x35 */
-    char pad36[0x64 - 0x36];
+    char pad36[0x40 - 0x36];
+    f32 releaseLevel; /* 0x40 */
+    char pad44[0x64 - 0x44];
     f32 cueTimer;
     char pad68[0xCB - 0x68];
     s8 triggerMode; /* 0xCB */
@@ -332,9 +325,6 @@ struct SliderTransitionView {
     char pad0[0x58];
     s32 modeState;
 };
-
-struct PlayerWeaponStateView;
-typedef struct PlayerWeaponStateView PlayerWeaponStateView;
 
 struct SettingsE;
 typedef struct SettingsE SettingsE;

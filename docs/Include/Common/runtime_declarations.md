@@ -632,18 +632,6 @@ Behavior:
 
 - Rank display record that exposes the text array pointer at offset 0x10.
 
-### struct PlayerFlashView
-
-```c
-struct PlayerFlashView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial player view that exposes the screen flash word at offset 0x544 and the level byte at offset 0x54D.
-
 ### struct SoundPlayerSlot
 
 ```c

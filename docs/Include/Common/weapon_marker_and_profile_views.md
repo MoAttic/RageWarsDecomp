@@ -8,18 +8,6 @@ Source: `Include/Common/weapon_marker_and_profile_views.h`
 
 ## Data
 
-### struct WeaponMarkerControllerView
-
-```c
-struct WeaponMarkerControllerView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a weapon marker controller with its callback owner and two remaining time counters.
-
 ### struct WeaponMarkerActorContext
 
 ```c
@@ -113,5 +101,5 @@ None.
 ## Related
 
 - Uses: [gameplay_camera](gameplay_camera.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
-- Used By: [weapon_initializechargeandstartupcues_data](../Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../Weapons/weapon_switch_actions.md), [weaponai](../../Source/Ai/weaponai.md), [camera](../../Source/Camera/camera.md), [sky](../../Source/Camera/sky.md), [Source/Engine/Cache/cache](../../Source/Engine/Cache/cache.md), [map](../../Source/Engine/map.md), [menu_image](../../Source/Frontend/menu_image.md), [Source/Menu/pak](../../Source/Menu/pak.md), [track](../../Source/Menu/track.md), [linked](../../Source/Ui/Tsmos/Smp/linked.md), [fx](../../Source/fx.md), [onscrn](../../Source/onscrn.md)
+- Used By: [weapon_initializechargeandstartupcues_data](../Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../Weapons/weapon_switch_actions.md), [camera](../../Source/Camera/camera.md), [sky](../../Source/Camera/sky.md), [Source/Engine/Cache/cache](../../Source/Engine/Cache/cache.md), [map](../../Source/Engine/map.md), [menu_image](../../Source/Frontend/menu_image.md), [Source/Menu/pak](../../Source/Menu/pak.md), [track](../../Source/Menu/track.md), [linked](../../Source/Ui/Tsmos/Smp/linked.md), [fx](../../Source/fx.md), [onscrn](../../Source/onscrn.md)
 - Related Blobs: none

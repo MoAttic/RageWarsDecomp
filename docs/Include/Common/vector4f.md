@@ -20,18 +20,6 @@ Behavior:
 
 - Quaternion with x, y, z and w float components.
 
-### struct PlayerWeaponStateView
-
-```c
-struct PlayerWeaponStateView
-```
-
-No docblock yet.
-
-Behavior:
-
-- Partial view of a player exposing the current weapon action code at offset 0x650.
-
 ### struct CompactOptionsPageView
 
 ```c

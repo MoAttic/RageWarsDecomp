@@ -163,10 +163,10 @@ void SmpButton_DrawListWidget(Shared_Item *widget, Args args) {
  * @return always zero.
  * @behavior Fades every list item except kind 8 items to the dim level.
  */
-s32 SmpButton_DimListItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpButton_DimListItems(struct Widget *menu) {
+    struct Widget *item;
 
-    for (item = menu->items; item != 0; item = item->next) {
+    for (item = menu->child; item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 100;
         }
@@ -183,10 +183,10 @@ s32 SmpButton_DimListItems(struct SmpControlItemListView *menu) {
  * @return always zero.
  * @behavior Brightens every list item except kind 8 items to the highlight level.
  */
-s32 SmpButton_HighlightListItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpButton_HighlightListItems(struct Widget *menu) {
+    struct Widget *item;
 
-    for (item = menu->items; item != 0; item = item->next) {
+    for (item = menu->child; item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 200;
         }
@@ -200,11 +200,11 @@ s32 SmpButton_HighlightListItems(struct SmpControlItemListView *menu) {
  * @return always zero.
  * @behavior Fades the list items like the plain dim and plays the interface sound with it.
  */
-s32 SmpButton_DimListItemsWithSound(struct SmpControlItemListView *list) {
-    struct SmpControlItemView *p;
+s32 SmpButton_DimListItemsWithSound(struct Widget *list) {
+    struct Widget *p;
 
     SoundElement_PlayFlatSound(3700);
-    p = list->items;
+    p = list->child;
     if (p != 0) {
         do {
             if (p->kind != 8) {
@@ -393,10 +393,10 @@ void SmpButton_DrawButtonWidget(Shared_Item *widget, Args args) {
  * @return always zero.
  * @behavior Fades every button item except kind 8 items to the dim level.
  */
-s32 SmpButton_DimButtonItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpButton_DimButtonItems(struct Widget *menu) {
+    struct Widget *item;
 
-    for (item = menu->items; item != 0; item = item->next) {
+    for (item = menu->child; item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 100;
         }
@@ -413,10 +413,10 @@ s32 SmpButton_DimButtonItems(struct SmpControlItemListView *menu) {
  * @return always zero.
  * @behavior Brightens every button item except kind 8 items to the highlight level.
  */
-s32 SmpButton_HighlightButtonItems(struct SmpControlItemListView *menu) {
-    struct SmpControlItemView *item;
+s32 SmpButton_HighlightButtonItems(struct Widget *menu) {
+    struct Widget *item;
 
-    for (item = menu->items; item != 0; item = item->next) {
+    for (item = menu->child; item != 0; item = item->next) {
         if (item->kind != 8) {
             item->alpha = 200;
         }

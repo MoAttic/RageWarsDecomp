@@ -3,29 +3,6 @@
 #include "types.h"
 
 /**
- * Partial view of a control item of an Smp list with its next link, kind and alpha.
- * @behavior Lets Smp code walk a chain of control items and read how each is drawn.
- */
-typedef struct SmpControlItemView {
-    s32 pad0;
-    struct SmpControlItemView *next;
-    char pad8[0xE - 8];
-    u16 kind;
-    u8 alpha;
-} SmpControlItemView;
-
-/**
- * Partial view of an Smp control list with its first item at offset 8 and its state at 0x54.
- * @behavior Gives Smp code the head of the control items and the state of the list.
- */
-typedef struct SmpControlItemListView {
-    char pad0[8];
-    struct SmpControlItemView *items;
-    char padC[0x54 - 0xC];
-    s32 state;
-} SmpControlItemListView;
-
-/**
  * A 20 byte key label text.
  * @behavior Holds the text of a button key that the button owner shows as selected.
  */

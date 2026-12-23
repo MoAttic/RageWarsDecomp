@@ -48,6 +48,7 @@ extern s32 SmpList_HandleStopEvent(struct SliderStepRecord *object, void *eventK
 extern s32 SmpList_ResetEntryCommands(struct CommandListMenu *commandListMenu);
 extern s32 SmpList_UpdateSliderMotion(struct SliderStepRecord *menu);
 extern s32 SmpSlider_DestroyController(void *allocation);
-extern s32 SmpSlider_HighlightSliderItems(struct SmpControlItemListView *menu);
+struct MenuSliderWidget;
+extern s32 SmpSlider_HighlightSliderItems(struct MenuSliderWidget *menu);
 extern s32 Smp_UpdateFadeProgress(struct MenuFadeWidget *object);
 #endif

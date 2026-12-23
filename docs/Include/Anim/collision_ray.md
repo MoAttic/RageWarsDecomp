@@ -317,5 +317,5 @@ None.
 ## Related
 
 - Uses: [output](../Common/output.md), [rendersortrecord](../Common/rendersortrecord.md), [resident_event_handler](../Common/resident_event_handler.md), [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md), [cbarrel](../../Source/Ai/cbarrel.md)
-- Used By: [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md), [PLTFMCOL](../../Source/Engine/Unicol/PLTFMCOL.md), [plane](../../Source/Engine/Unicol/plane.md), [polycol](../../Source/Engine/Unicol/polycol.md)
+- Used By: [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md), [PLTFMCOL](../../Source/Engine/Unicol/PLTFMCOL.md), [polycol](../../Source/Engine/Unicol/polycol.md)
 - Related Blobs: none

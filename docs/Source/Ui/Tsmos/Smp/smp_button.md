@@ -125,7 +125,7 @@ Parameters:
 ### SmpButton_DimListItems
 
 ```c
-s32 SmpButton_DimListItems(struct SmpControlItemListView *menu);
+s32 SmpButton_DimListItems(struct Widget *menu);
 ```
 
 Sets the alpha of every list item not of kind 8 to 100.
@@ -143,7 +143,7 @@ Returns: always zero.
 ### SmpButton_HighlightListItems
 
 ```c
-s32 SmpButton_HighlightListItems(struct SmpControlItemListView *menu);
+s32 SmpButton_HighlightListItems(struct Widget *menu);
 ```
 
 Sets the alpha of every list item not of kind 8 to 200.
@@ -161,7 +161,7 @@ Returns: always zero.
 ### SmpButton_DimListItemsWithSound
 
 ```c
-s32 SmpButton_DimListItemsWithSound(struct SmpControlItemListView *list);
+s32 SmpButton_DimListItemsWithSound(struct Widget *list);
 ```
 
 Plays a sound and sets the alpha of every list item not of kind 8 to 100.
@@ -322,7 +322,7 @@ Parameters:
 ### SmpButton_DimButtonItems
 
 ```c
-s32 SmpButton_DimButtonItems(struct SmpControlItemListView *menu);
+s32 SmpButton_DimButtonItems(struct Widget *menu);
 ```
 
 Sets the alpha of every button item not of kind 8 to 100.
@@ -340,7 +340,7 @@ Returns: always zero.
 ### SmpButton_HighlightButtonItems
 
 ```c
-s32 SmpButton_HighlightButtonItems(struct SmpControlItemListView *menu);
+s32 SmpButton_HighlightButtonItems(struct Widget *menu);
 ```
 
 Sets the alpha of every button item not of kind 8 to 200.

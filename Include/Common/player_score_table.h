@@ -6,9 +6,6 @@
 struct Context;
 extern f32 g_playerDamageTimerDurationScale;
 
-struct PlayerForceMarkerStateView;
-typedef struct PlayerForceMarkerStateView PlayerForceMarkerStateView;
-
 
 
 extern int Playerai_HasForceMarker(char *object);
@@ -16,8 +13,6 @@ extern int Playerai_HasForceMarker(char *object);
 
 struct ScoredPlayerRecord;
 typedef struct ScoredPlayerRecord ScoredPlayerRecord;
-
-struct PlayerForceMarkerCounterView;
 
 extern int Playerai_GetPlayerCount(void);
 
@@ -77,9 +72,6 @@ struct PlayerForceMarkerHandleView;
 
 extern void Playerai_DrawForceMarker(char *player);
 
-struct PlayerForceMarkerCounterView;
-typedef struct PlayerForceMarkerCounterView PlayerForceMarkerCounterView;
-
 struct PlayerEffectTimerSet;
 typedef struct PlayerEffectTimerSet PlayerEffectTimerSet;
 
@@ -109,9 +101,6 @@ typedef struct PlayerForceMarkerOwnerView PlayerForceMarkerOwnerView;
 
 extern float g_playerImpulseScale;
 
-struct PlayerLoopingSoundHandleView;
-
-
 struct Context;
 typedef struct Context Context;
 
@@ -128,13 +117,5 @@ typedef struct PlayerForceMarkerMatrixView PlayerForceMarkerMatrixView;
 
 
 
-struct PlayerForceMarkerStateView;
-
-
-
-
-
-struct PlayerLoopingSoundHandleView;
-typedef struct PlayerLoopingSoundHandleView PlayerLoopingSoundHandleView;
 
 #endif

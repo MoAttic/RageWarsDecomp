@@ -8,18 +8,6 @@ Source: `Include/Render/weapon_initializechargeandstartupcues_data.h`
 
 ## Data
 
-### struct PlayerForceMarkerCounterView
-
-```c
-struct PlayerForceMarkerCounterView
-```
-
-Player event counter of the force marker.
-
-Behavior:
-
-- Weapon startup reads the event counter through this layout.
-
 ### struct PlayerEffectTimerSet
 
 ```c
@@ -79,30 +67,6 @@ Player field that holds the transform owner.
 Behavior:
 
 - Weapon startup reaches the transform owner through this layout.
-
-### struct PlayerLoopingSoundHandleView
-
-```c
-struct PlayerLoopingSoundHandleView
-```
-
-Player field of the looping sound.
-
-Behavior:
-
-- Weapon startup reads the handle of the primary looping sound through this layout.
-
-### struct PlayerForceMarkerStateView
-
-```c
-struct PlayerForceMarkerStateView
-```
-
-Player field of the force marker timer.
-
-Behavior:
-
-- Weapon startup reads the remaining time through this layout.
 
 ## Functions
 

@@ -5,6 +5,7 @@
 extern void Weapon_EmptyChargeStateHook(void);
 extern void Weapon_TranslateEventSixByPitch(void *matrix, void *eventStorage);
 extern void Weapon_EmptyAlternateFireHook(void);
-extern void Weapon_EaseSpinAndUpdateFeedback(struct WeaponActorStateView *actor, void *fireState);
+struct Player;
+extern void Weapon_EaseSpinAndUpdateFeedback(struct Player *actor, void *fireState);
 extern void Weapon_PlayStartupCue80C(void *weaponActor);
 #endif

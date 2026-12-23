@@ -10,9 +10,6 @@
 #include "Common/shared_debugfield.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Common/menu_ui_providers.h"
-struct WeaponPlayerPermissionView;
-typedef struct WeaponPlayerPermissionView WeaponPlayerPermissionView;
-
 struct WeaponSwitchActionView;
 /**
  * Player fields used by the weapon switch actions.
@@ -81,24 +78,6 @@ extern float g_weaponSpinPositiveOutputScale;
 extern float g_weaponSpinPositiveFeedbackScale;
 
 
-
-struct WeaponPlayerPermissionView;
-/**
- * Player fields used to check weapon permission.
- * @behavior The permission check reads the player's character, hud, weapon, shield and bot flag through this layout.
- */
-struct WeaponPlayerPermissionView {
-    char pad0[0x5D4];
-    int character;
-    char pad5D8[4];
-    void *hud;
-    char pad5E0[0x62E - 0x5E0];
-    short weapon;
-    char pad630[0x11D8 - 0x630];
-    float shield;
-    char pad11DC[0x1450 - 0x11DC];
-    int isBot;
-};
 
 extern float g_chargedAlternateScreenMessageDuration;
 

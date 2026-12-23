@@ -89,7 +89,8 @@ struct Widget {
     struct Widget *child;
     s16 id;
     u16 kind;
-    u16 reservedHalfword10;
+    u8 alpha; /* 0x10 */
+    u8 reservedByte11;
     u16 flags;
     s16 x, y, width, height;
     s16 offsetX, offsetY;

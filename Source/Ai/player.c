@@ -3257,12 +3257,12 @@ void Playerai_ApplyStun(Player *player, f32 amount) {
         }
         player->weaponFlags &= ~0x01000000;
         if (player->view5DC != 0) {
-            if (((PlayerFlashView *)player->view5DC)->flash == 0) {
-                Gsky_StartFade((PlayerFlashView *)player->view5DC, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
+            if (player->view5DC->flash == 0) {
+                Gsky_StartFade(player->view5DC, 128, 0, 0, 250, (u8) (u32) Graphu64_RandomFloat(7.5f), 0,
                               (u8) (u32) ((player->cooldown * 0.06666667f - 1.5f) * 15.0f));
             } else {
-                ((PlayerFlashView *)player->view5DC)->flash = 3;
-                ((PlayerFlashView *)player->view5DC)->level = (u32) player->cooldown;
+                player->view5DC->flash = 3;
+                player->view5DC->level = (u32) player->cooldown;
             }
         }
     }
@@ -3646,8 +3646,8 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
     node = playerPool->m_ActiveList.head;
     if (node != 0) {
         do {
-            ((TransientPlayerResetView *)(node))->floorClearance = 0;
-            ((TransientPlayerResetView *)(node))->scanClearedWord = 0;
+            ((Player *)(node))->actorParts[0].eyeHeight = 0;
+            ((Player *)(node))->actorParts[1].eyeHeight = 0;
             if (InstHdr_CanActorReceiveInteraction(node) != 0) {
                 if (node) {
                     count1 = ((TransientPlayerWorldCounts *)(world))->itemCount1;
@@ -3666,7 +3666,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
                     ((IntegerStateB4C *)world)->itemCount2 = count2 + 1;
                 }
             }
-            node = ((TransientPlayerResetView *)(node))->nextPlayer;
+            node = ((Player *)(node))->next;
         } while (node != 0);
     }
 }
@@ -4473,8 +4473,8 @@ void Playerai_StartPrimaryAttachedSound(Player *actor, s32 soundId) {
  * @behavior The player's primary sound stops and no longer follows it.
  */
 void Playerai_StopPrimaryAttachedSound(void *player) {
-    SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), (void *)(((struct PlayerLoopingSoundHandleView *) player)->primarySoundHandle));
-    (((struct PlayerLoopingSoundHandleView *) player)->primarySoundHandle) = 0;
+    SoundVoicePool_StopNode(SoundVoicePool_GetGlobalState(), ((Player *) player)->firstHandle);
+    ((Player *) player)->firstHandle = 0;
 }
 
 /**
@@ -4574,13 +4574,13 @@ void Player_TransformPointByViewOrOwnerMatrix(void *player, CVector3 *point) {
 void Playerai_AddCappedEventCounter(void *player, s32 increment) {
     u16 wrappedSum;
     u16 cappedCounter;
-    wrappedSum = (((struct PlayerForceMarkerCounterView *) player)->eventCounter) + increment;
+    wrappedSum = (((Player *) player)->pendingBonus) + increment;
     cappedCounter = wrappedSum;
-    (((struct PlayerForceMarkerCounterView *) player)->eventCounter) = wrappedSum;
+    (((Player *) player)->pendingBonus) = wrappedSum;
     if ((u32) (cappedCounter & 0xFFFF) >= 101U) {
         cappedCounter = 100;
     }
-    (((struct PlayerForceMarkerCounterView *) player)->eventCounter) = cappedCounter;
+    (((Player *) player)->pendingBonus) = cappedCounter;
 }
 
 /**
@@ -4771,7 +4771,7 @@ void Playerai_ClearDamageTimers(s32 player) {
     effectIndex = 4;
     effectBase = player + 96;
     do {
-        (((struct PlayerForceMarkerStateView *) effectBase)->remainingTime) = 0;
+        (((PlayerEffectTimerSet *) effectBase)->timers[0].m_FramesRemaining) = 0;
         effectIndex -= 1;
         effectBase -= sizeof(Timer);
     } while (effectIndex >= 0);
@@ -4788,7 +4788,7 @@ void Playerai_ResetDamageTimers(s32 playerAddress) {
     effectIndex = 4;
     effectBase = playerAddress + 4 * sizeof(Timer);
     do {
-        (((struct PlayerForceMarkerStateView *) effectBase)->remainingTime) = 0;
+        (((PlayerEffectTimerSet *) effectBase)->timers[0].m_FramesRemaining) = 0;
         effectIndex -= 1;
         effectBase -= sizeof(Timer);
     } while (effectIndex >= 0);

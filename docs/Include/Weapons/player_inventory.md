@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](aim_types.md) | [Up](../../Home.md) | [Next](weapon_charge_latch.md)
+[Prev](aim_types.md) | [Up](../../Home.md) | [Next](weapon_switch_actions.md)
 
 # player_inventory
 
