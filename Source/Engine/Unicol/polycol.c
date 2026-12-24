@@ -316,7 +316,7 @@ void PolyCol_TraceMeshTriangle(ContextB0 *mesh,CollisionVertex **points) {
             CCollision_TestSegmentPolygon(ray,&polygon,1);
             polygon.type=5;
             polygon.kind=(surface->dwFlags&0x100000)?7:surface->GroundBehavior;
-            if(polygon.normal.y!=0.0f) shift=ray->height;
+            if(polygon.normal.y!=0.0f) shift=ray->scaledSweepReach;
             else shift=0.0f;
             i=0;
             do {
@@ -345,12 +345,12 @@ void PolyCol_TraceMeshTriangle(ContextB0 *mesh,CollisionVertex **points) {
     }
     dispatch:
     if((u32)(polygon.type-5)<2) {
-        CCollision_TestOffsetPolygon(ray,0,ray->radius,&polygon,1);
-    } else if(ray->radius==0.0f && ray->secondaryRadius==0.0f) {
+        CCollision_TestOffsetPolygon(ray,0,ray->sweepExtentFirst,&polygon,1);
+    } else if(ray->sweepExtentFirst==0.0f && ray->radius==0.0f) {
         CCollision_TestSegmentPolygon(ray,&polygon,1);
     } else {
         offset.x=0.0f;
-        offset.y=ray->radius;
+        offset.y=ray->sweepExtentFirst;
         offset.z=0.0f;
         i=mesh->segments;
         while(--i!=-1) {
@@ -362,7 +362,7 @@ void PolyCol_TraceMeshTriangle(ContextB0 *mesh,CollisionVertex **points) {
                 goto sweep;
             } else if((u32)(polygon.type-1)>=2) {
                 sweep:
-                CCollision_TestOffsetPolygon(ray,&offset,ray->radius,&polygon,1);
+                CCollision_TestOffsetPolygon(ray,&offset,ray->sweepExtentFirst,&polygon,1);
             }
             skipSweep:
             offset.y+=mesh->step;

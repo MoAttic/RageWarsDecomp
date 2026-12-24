@@ -167,7 +167,7 @@
   - [os_timer_nodes](Include/Common/os_timer_nodes.md): 2 types, 0 functions
   - [osthread_s](Include/Common/osthread_s.md): 1 type, 0 functions
   - [osviscale](Include/Common/osviscale.md): 3 types, 0 functions
-  - [output](Include/Common/output.md): 10 types, 0 functions
+  - [output](Include/Common/output.md): 7 types, 0 functions
   - [packed](Include/Common/packed.md): 4 types, 0 functions
   - [packedmeshmaterial](Include/Common/packedmeshmaterial.md): 2 types, 0 functions
   - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 1 type, 0 functions

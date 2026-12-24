@@ -8,17 +8,21 @@ Source: `Include/Common/output.h`
 
 ## Data
 
-### struct PolygonCCollisionTestRayCylinder
+### struct Polygon
 
 ```c
-struct PolygonCCollisionTestRayCylinder
+struct Polygon
 ```
 
-No docblock yet.
+Collision polygon record of one surface test.
 
 Behavior:
 
-- Views a collision polygon during a ray cylinder test and exposes its type, kind, flag, hit point, normal and ray parameter.
+- Holds one candidate polygon with its surface response, up to four vertices and the hit found on it.
+
+Invariants:
+
+- The layout is that of the contact record inside ActorMotion, from collisionState to interpolated.
 
 ### struct Ray
 
@@ -26,35 +30,11 @@ Behavior:
 struct Ray
 ```
 
-No docblock yet.
+Ray of a segment against box or rectangle test.
 
 Behavior:
 
-- Views a collision ray and exposes its start, end and direction vectors and the nearest hit distance.
-
-### struct Polygon
-
-```c
-struct Polygon
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds a collision polygon with its type, response, kind, category, flags, up to four vertices, normal and hit result.
-
-### struct RayCCollisionTestRayCylinder
-
-```c
-struct RayCCollisionTestRayCylinder
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a ray for a cylinder test and exposes its start, end, direction, slack and the nearest polygon hit.
+- Gives the box tests the start, end and velocity of a moving actor's sweep and its nearest hit fraction.
 
 ### struct CapsuleSweep
 
@@ -62,23 +42,15 @@ Behavior:
 struct CapsuleSweep
 ```
 
-No docblock yet.
+The sweep of a moving actor as the polygon tests see it.
 
 Behavior:
 
-- Holds a capsule sweep query with its radii, height, flags, surface, start and end points, slack and the nearest polygon hit.
+- Holds the sweep extents, settings, end points and the nearest polygon hit found so far.
 
-### struct Instance
+Invariants:
 
-```c
-struct Instance
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a collision instance and exposes one value word at offset 0x14.
+- The layout is that of ActorMotion up to its contact record, which nearest covers.
 
 ### struct Input
 
@@ -86,11 +58,11 @@ Behavior:
 struct Input
 ```
 
-No docblock yet.
+Trace state whose contact the collision result is filled from.
 
 Behavior:
 
-- Views the input record of a collision query and exposes its type, contact values, contact normal, instance pointer and block value.
+- Gives contact publication the contact record of a finished sweep.
 
 ### struct Range
 
@@ -98,11 +70,15 @@ Behavior:
 struct Range
 ```
 
-No docblock yet.
+Sweep extents at the start of a moving actor's sweep.
 
 Behavior:
 
-- Holds a collision range with a low and high bound, a count, an extra value and a limit.
+- The sweep range setup stores the actor's dimensions here.
+
+Invariants:
+
+- The layout is that of the first words of ActorMotion.
 
 ### struct CCollisionResults
 
@@ -110,11 +86,11 @@ Behavior:
 struct CCollisionResults
 ```
 
-No docblock yet.
+Results of a collision move.
 
 Behavior:
 
-- Holds the results of a collision test: hit instances, vectors, contact flags, contact values and the particle velocity.
+- Contact publication records the struck actors, contact points, flags and values here.
 
 ### struct CollisionSegmentSurface
 
@@ -122,11 +98,11 @@ Behavior:
 struct CollisionSegmentSurface
 ```
 
-No docblock yet.
+A moving actor's sweep as the ground projection sees it.
 
 Behavior:
 
-- Views a collision surface used by segment tests and exposes its limits pointer, corner coordinates and height.
+- The projection moves the sweep end along the ground and damps the actor's velocity.
 
 ## Functions
 
@@ -136,6 +112,6 @@ None.
 
 ## Related
 
-- Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [sky_postscreenmessage](../Sched/sky_postscreenmessage.md), [collision_records](../World/collision_records.md), [types](../types.md)
+- Uses: [motion_step](motion_step.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [sky_postscreenmessage](../Sched/sky_postscreenmessage.md), [collision_records](../World/collision_records.md), [types](../types.md)
 - Used By: [collision_ray](../Anim/collision_ray.md), [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md), [turretai](../../Source/Ai/Enemies/turretai.md), [Source/Ai/Nav/player](../../Source/Ai/Nav/player.md), [cbarrel](../../Source/Ai/cbarrel.md), [nav](../../Source/Ai/nav.md), [Source/Ai/player](../../Source/Ai/player.md), [gsky](../../Source/Camera/gsky.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md), [instcol](../../Source/Engine/Unicol/instcol.md), [events](../../Source/Engine/events.md), [track](../../Source/Menu/track.md)
 - Related Blobs: none

@@ -1,3 +1,4 @@
+#include "Common/level_actor.h"
 #include "Engine/Unicol/Collide/ccollision_testoffsetpolygon.h"
 #include "Polycol/polycol_tracegeometry.h"
 #include "Polycol/cpolycollision_traceceilingtriangle.h"
@@ -331,9 +332,9 @@ s32 CCollision_ApplyMotionResponse(void *actorStorage) {
  * Finds where a ray segment meets an axis-aligned box.
  *
  * @behavior A start inside the box gives parameter 0. Otherwise each axis on which start and end differ yields the
- *    parameter of the face it approaches, and the first one below ray->nearest whose point lies within the other two
+ *    parameter of the face it approaches, and the first one below the nearest hit fraction whose point lies within the other two
  *    extents is returned.
- * @param ray Ray with start, end, dir (end minus start) and the current nearest parameter.
+ * @param ray Ray with start, end, velocity (end minus start) and the current nearest fraction.
  * @param box Box to test.
  * @param out Receives the parameter of the hit; unwritten on a miss.
  * @return 1 when hit, otherwise 0.
@@ -345,8 +346,8 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
     CVector3 *end;
     f32 t;
 
-    start = &ray->start;
-    end = &ray->end;
+    start = &ray->motion.start;
+    end = &ray->motion.end;
     if (box->max.x >= start->x && box->max.y >= start->y && box->max.z >= start->z && box->min.x <= start->x &&
         box->min.y <= start->y && box->min.z <= start->z) {
         *out = 0.0f;
@@ -358,9 +359,9 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
         } else {
             t = (start->x - box->max.x) / (start->x - end->x);
         }
-        if (t < ray->nearest) {
-            hit.y = start->y + t * ray->dir.y;
-            hit.z = start->z + t * ray->dir.z;
+        if (t < ray->motion.blend) {
+            hit.y = start->y + t * ray->motion.velocity.y;
+            hit.z = start->z + t * ray->motion.velocity.z;
             if (box->min.y <= hit.y && hit.y <= box->max.y && box->min.z <= hit.z && hit.z <= box->max.z) {
                 *out = t;
                 return 1;
@@ -373,9 +374,9 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
         } else {
             t = (start->y - box->max.y) / (start->y - end->y);
         }
-        if (t < ray->nearest) {
-            hit.x = start->x + t * ray->dir.x;
-            hit.z = start->z + t * ray->dir.z;
+        if (t < ray->motion.blend) {
+            hit.x = start->x + t * ray->motion.velocity.x;
+            hit.z = start->z + t * ray->motion.velocity.z;
             if (box->min.x <= hit.x && hit.x <= box->max.x && box->min.z <= hit.z && hit.z <= box->max.z) {
                 *out = t;
                 return 1;
@@ -388,9 +389,9 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
         } else {
             t = (start->z - box->max.z) / (start->z - end->z);
         }
-        if (t < ray->nearest) {
-            hit.x = start->x + t * ray->dir.x;
-            hit.y = start->y + t * ray->dir.y;
+        if (t < ray->motion.blend) {
+            hit.x = start->x + t * ray->motion.velocity.x;
+            hit.y = start->y + t * ray->motion.velocity.y;
             if (box->min.x <= hit.x && hit.x <= box->max.x && box->min.y <= hit.y && hit.y <= box->max.y) {
                 *out = t;
                 return 1;
@@ -404,8 +405,8 @@ s32 CCollision_IntersectSegmentBox(Ray *ray, Box *box, f32 *out) {
  * Finds where a ray segment meets a rectangle in the horizontal x-z plane.
  *
  * @behavior A start inside the rectangle gives parameter 0. Otherwise it tries the x edge facing the start and
- *    then the z edge, returning the first parameter below ray->nearest whose point lies within the other extent.
- * @param ray Ray with start, end, dir and the current nearest parameter.
+ *    then the z edge, returning the first parameter below the nearest hit fraction whose point lies within the other extent.
+ * @param ray Ray with start, end, velocity and the current nearest fraction.
  * @param rect Rectangle packed as min x, min z, max x, max z.
  * @param t Receives the parameter of the hit; unwritten on a miss.
  * @return 1 when hit, otherwise 0.
@@ -419,8 +420,8 @@ s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t) {
     f32 param;
     CVector3 hit;
 
-    start = &ray->start;
-    end = &ray->end;
+    start = &ray->motion.start;
+    end = &ray->motion.end;
     if (rect->z >= start->x && rect->w >= start->z && rect->x <= start->x && rect->y <= start->z) {
         *t = 0.0f;
         return 1;
@@ -433,8 +434,8 @@ s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t) {
         } else {
             param = (a - rect->z) / (a - b);
         }
-        if (param < ray->nearest) {
-            hit.z = start->z + param * ray->dir.z;
+        if (param < ray->motion.blend) {
+            hit.z = start->z + param * ray->motion.velocity.z;
             if (rect->y <= hit.z && hit.z <= rect->w) {
                 *t = param;
                 return 1;
@@ -451,10 +452,10 @@ s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t) {
     } else {
         param = (a - rect->w) / (a - b);
     }
-    if (!(param < ray->nearest)) {
+    if (!(param < ray->motion.blend)) {
         return 0;
     }
-    hit.x = start->x + param * ray->dir.x;
+    hit.x = start->x + param * ray->motion.velocity.x;
     if (rect->x <= hit.x && hit.x <= rect->z) {
         *t = param;
         return 1;
@@ -483,7 +484,7 @@ static inline s32 accepts(CapsuleSweep *ray, Polygon *poly) {
         if ((u32)(poly->type - 5) < 2) {
             return 0;
         }
-        if (poly->t * ray->slack < -(g_collisionSlackThreshold * g_collisionSlackThresholdFactors_de[0])) {
+        if (poly->t * ray->distance < -(g_collisionSlackThreshold * g_collisionSlackThresholdFactors_de[0])) {
             return 0;
         }
     }
@@ -559,7 +560,7 @@ static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinde
         if ((u32)(poly->type - 5) < 2) {
             return 0;
         }
-        if (poly->t * ray->slack < -(g_collisionSlackThreshold * g_collisionSlackThresholdFactors_de[2])) {
+        if (poly->t * ray->distance < -(g_collisionSlackThreshold * g_collisionSlackThresholdFactors_de[2])) {
             return 0;
         }
     }
@@ -597,16 +598,16 @@ s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *cent
 
     delta.x = center->x - ray->start.x;
     delta.z = center->z - ray->start.z;
-    if (delta.x * ray->dir.x + delta.z * ray->dir.z < 0.0f) {
+    if (delta.x * ray->velocity.x + delta.z * ray->velocity.z < 0.0f) {
         return 0;
     }
-    len = Gu_Sqrtf(ray->dir.x * ray->dir.x + ray->dir.z * ray->dir.z);
+    len = Gu_Sqrtf(ray->velocity.x * ray->velocity.x + ray->velocity.z * ray->velocity.z);
     if (len == 0.0f) {
         return 0;
     }
     inv = g_collisionSlackThresholdFactors_de[1] / len;
-    dir.x = ray->dir.x * inv;
-    dir.z = ray->dir.z * inv;
+    dir.x = ray->velocity.x * inv;
+    dir.z = ray->velocity.z * inv;
     along = delta.x * dir.x + delta.z * dir.z;
     perp.x = delta.x - dir.x * along;
     perp.z = delta.z - dir.z * along;
@@ -621,11 +622,11 @@ s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *cent
             return 0;
         }
         if (keep != 0) {
-            poly->flag = 1;
-            poly->point = poly->hit;
-            poly->normal.x = poly->point.x - center->x;
+            poly->vertexCount = 1;
+            poly->vertices[0] = poly->hit;
+            poly->normal.x = poly->vertices[0].x - center->x;
             poly->normal.y = 0.0f;
-            poly->normal.z = poly->point.z - center->z;
+            poly->normal.z = poly->vertices[0].z - center->z;
             ray->nearest = *poly;
         }
         return 1;
@@ -645,7 +646,7 @@ s32 CCollision_TestRayCylinder(RayCCollisionTestRayCylinder *ray, CVector3 *cent
  */
 void CCollision_StoreContactResult(Input *contactInput) {
     {
-        s32 type = contactInput->type;
+        s32 type = contactInput->motion.collisionState;
         s32 sw_type_value = type - 1;
         if ((unsigned int)sw_type_value > 8) {
             goto sw_type_default;
@@ -664,41 +665,41 @@ void CCollision_StoreContactResult(Input *contactInput) {
     }
     do {
         sw_type_1:
-        g_collisionCurrentActor->instance0 = contactInput->instance104;
-        if (contactInput->instance104 != 0) {
-            g_collisionCurrentActor->instanceValue4 = contactInput->instance104->value;
+        g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
+        if (contactInput->motion.specialCandidate != 0) {
+            g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
         } else {
             g_collisionCurrentActor->instanceValue4 = 0;
         }
-        g_collisionCurrentActor->vec8 = contactInput->vec180;
+        g_collisionCurrentActor->vec8 = contactInput->motion.interpolated;
         g_collisionCurrentActor->value = -1;
         break;
         sw_type_2:
-        if (contactInput->instance104 != 0) {
-            g_collisionCurrentActor->instanceValueC4 = contactInput->instance104->value;
+        if (contactInput->motion.specialCandidate != 0) {
+            g_collisionCurrentActor->instanceValueC4 = contactInput->motion.specialCandidate->model;
         } else {
             g_collisionCurrentActor->instanceValueC4 = 0;
         }
-        g_collisionCurrentActor->vecC8 = contactInput->vec180;
-        g_collisionCurrentActor->contactAuxValue = contactInput->contactAuxValue;
+        g_collisionCurrentActor->vecC8 = contactInput->motion.interpolated;
+        g_collisionCurrentActor->contactAuxValue = contactInput->motion.material;
         break;
         sw_type_3:
-        g_collisionCurrentActor->instance0 = contactInput->instance104;
-        g_collisionCurrentActor->instanceValue4 = contactInput->instance104->value;
-        g_collisionCurrentActor->vec8 = contactInput->vec180;
+        g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
+        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->vec8 = contactInput->motion.interpolated;
         g_collisionCurrentActor->value = -1;
         break;
         sw_type_4:
-        g_collisionCurrentActor->instance0 = contactInput->instance104;
-        g_collisionCurrentActor->instanceValue4 = contactInput->instance104->value;
-        g_collisionCurrentActor->vec8 = contactInput->vec180;
-        g_collisionCurrentActor->value = contactInput->blockValue;
-        g_collisionCurrentActor->block18 = contactInput->block10C;
+        g_collisionCurrentActor->instance0 = contactInput->motion.specialCandidate;
+        g_collisionCurrentActor->instanceValue4 = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->vec8 = contactInput->motion.interpolated;
+        g_collisionCurrentActor->value = contactInput->motion.contactIndex;
+        g_collisionCurrentActor->block18 = contactInput->motion.contactPart;
         break;
         sw_type_5:
-        g_collisionCurrentActor->instance88 = contactInput->instance104;
-        g_collisionCurrentActor->instanceValue8C = contactInput->instance104->value;
-        g_collisionCurrentActor->vec90 = contactInput->vec180;
+        g_collisionCurrentActor->instance88 = contactInput->motion.specialCandidate;
+        g_collisionCurrentActor->instanceValue8C = contactInput->motion.specialCandidate->model;
+        g_collisionCurrentActor->vec90 = contactInput->motion.interpolated;
         break;
         sw_type_6:
         sw_type_7:
@@ -708,10 +709,10 @@ void CCollision_StoreContactResult(Input *contactInput) {
 
         sw_type_default:;
     } while (0);
-    g_collisionCurrentActor->vecF0 = contactInput->vecF8;
-    g_collisionCurrentActor->vecE4 = contactInput->vec180;
-    g_collisionCurrentActor->typeFC = contactInput->type;
-    g_collisionCurrentActor->contactValue = contactInput->contactValue;
+    g_collisionCurrentActor->vecF0 = contactInput->motion.normal;
+    g_collisionCurrentActor->vecE4 = contactInput->motion.interpolated;
+    g_collisionCurrentActor->typeFC = contactInput->motion.collisionState;
+    g_collisionCurrentActor->contactValue = contactInput->motion.contactFlags;
 }
 
 /**
@@ -778,7 +779,7 @@ static inline s32 accepts_ccollision_testsegmentpolygon(CapsuleSweep *ray, Polyg
         if ((u32)(poly->type - 5) < 2) {
             return 0;
         }
-        if (poly->t * ray->slack < -(g_collisionSlackThreshold * g_collisionSegmentPolygonSlackFactor)) {
+        if (poly->t * ray->distance < -(g_collisionSlackThreshold * g_collisionSegmentPolygonSlackFactor)) {
             return 0;
         }
     }
@@ -814,23 +815,23 @@ void CCollision_ProjectSegmentOntoSurface(CollisionSegmentSurface *segment, stru
     f32 fade;
     void *node;
 
-    start = CCollision_GetSurfaceHeight(query, segment->x0, segment->y0);
-    span = (CCollision_GetSurfaceHeight(query, segment->x1, segment->y1) + (k_collisionSurfaceOffsetScales[1] * 10.24f)) - start;
-    dx = segment->x1 - segment->x0;
-    dy = segment->y1 - segment->y0;
+    start = CCollision_GetSurfaceHeight(query, segment->motion.start.x, segment->motion.start.z);
+    span = (CCollision_GetSurfaceHeight(query, segment->motion.end.x, segment->motion.end.z) + (k_collisionSurfaceOffsetScales[1] * 10.24f)) - start;
+    dx = segment->motion.end.x - segment->motion.start.x;
+    dy = segment->motion.end.z - segment->motion.start.z;
     flat = (dx * dx) + (dy * dy);
     total = flat + (span * span);
     if (total == 0.0f) {
-        segment->height = start;
+        segment->motion.end.y = start;
         return;
     }
     share = Gu_Sqrtf(flat / total);
-    node = segment->node;
-    nx = segment->x0 + (share * (segment->x1 - segment->x0));
-    segment->height = start + (share * span);
-    segment->x1 = nx;
-    segment->y1 = segment->y0 + (share * (segment->y1 - segment->y0));
-    limit = segment->limits->value;
+    node = &segment->motion.orientation;
+    nx = segment->motion.start.x + (share * (segment->motion.end.x - segment->motion.start.x));
+    segment->motion.end.y = start + (share * span);
+    segment->motion.end.x = nx;
+    segment->motion.end.z = segment->motion.start.z + (share * (segment->motion.end.z - segment->motion.start.z));
+    limit = segment->motion.surface->GroundFriction;
     target = node;
     if (1.0f < limit) {
         fade = 0.0f;
@@ -853,14 +854,14 @@ void CCollision_ResetContactNormal(void *contactInput) {
 /**
  * Zeroes the stored contact normal of a trace state.
  *
- * @behavior Sets the three contactNormal components to 0.
+ * @behavior Sets the three rememberedNormal components to 0.
  * @param contactStorage Trace state.
  */
 void CCollision_ClearContactNormal(void *contactStorage) {
     struct Input *input = contactStorage;
-    input->contactNormal.x = 0.0f;
-    input->contactNormal.y = 0.0f;
-    input->contactNormal.z = 0.0f;
+    input->motion.rememberedNormal.x = 0.0f;
+    input->motion.rememberedNormal.y = 0.0f;
+    input->motion.rememberedNormal.z = 0.0f;
 }
 
 /**
@@ -875,9 +876,9 @@ s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegme
     s32 same;
 
     same = 0;
-    if ((input->contactNormal.x == polygon->normal.x) &&
-        (input->contactNormal.y == polygon->normal.y) &&
-        (input->contactNormal.z == polygon->normal.z)) {
+    if ((input->motion.rememberedNormal.x == polygon->normal.x) &&
+        (input->motion.rememberedNormal.y == polygon->normal.y) &&
+        (input->motion.rememberedNormal.z == polygon->normal.z)) {
         same = 1;
     }
     return same;
@@ -886,14 +887,14 @@ s32 CCollision_HasMatchingNormal(struct Input *input, PolygonCCollisionTestSegme
 /**
  * Remembers a polygon's normal as the contact normal.
  *
- * @behavior Copies the normal into the trace state's contactNormal.
+ * @behavior Copies the normal into the trace state's rememberedNormal.
  * @param contactStorage Trace state.
  * @param polygonStorage Polygon record.
  */
 void CCollision_CopyPolygonNormal(void *contactStorage, void *polygonStorage) {
     struct Polygon *polygon = polygonStorage;
     struct Input *contact = contactStorage;
-    contact->contactNormal = polygon->normal;
+    contact->motion.rememberedNormal = polygon->normal;
 }
 
 /**
@@ -942,7 +943,7 @@ static inline s32 accepts_ccollision_testsegmentdisk(CapsuleSweep *ray, PolygonC
         if ((u32)(poly->type - 5) < 2) {
             return 0;
         }
-        if (poly->t * ray->slack < -(g_collisionSlackThreshold * g_collisionSegmentDiskSlackFactor)) {
+        if (poly->t * ray->distance < -(g_collisionSlackThreshold * g_collisionSegmentDiskSlackFactor)) {
             return 0;
         }
     }

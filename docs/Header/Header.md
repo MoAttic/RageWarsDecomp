@@ -1262,16 +1262,13 @@ Page: [osviscale](../Include/Common/osviscale.md)
 
 Page: [output](../Include/Common/output.md)
 
-- [output struct PolygonCCollisionTestRayCylinder](../Include/Common/output.md#struct-polygonccollisiontestraycylinder): No docblock yet.
-- [output struct Ray](../Include/Common/output.md#struct-ray): No docblock yet.
-- [output struct Polygon](../Include/Common/output.md#struct-polygon): No docblock yet.
-- [output struct RayCCollisionTestRayCylinder](../Include/Common/output.md#struct-rayccollisiontestraycylinder): No docblock yet.
-- [output struct CapsuleSweep](../Include/Common/output.md#struct-capsulesweep): No docblock yet.
-- [output struct Instance](../Include/Common/output.md#struct-instance): No docblock yet.
-- [output struct Input](../Include/Common/output.md#struct-input): No docblock yet.
-- [output struct Range](../Include/Common/output.md#struct-range): No docblock yet.
-- [output struct CCollisionResults](../Include/Common/output.md#struct-ccollisionresults): No docblock yet.
-- [output struct CollisionSegmentSurface](../Include/Common/output.md#struct-collisionsegmentsurface): No docblock yet.
+- [output struct Polygon](../Include/Common/output.md#struct-polygon): Collision polygon record of one surface test.
+- [output struct Ray](../Include/Common/output.md#struct-ray): Ray of a segment against box or rectangle test.
+- [output struct CapsuleSweep](../Include/Common/output.md#struct-capsulesweep): The sweep of a moving actor as the polygon tests see it.
+- [output struct Input](../Include/Common/output.md#struct-input): Trace state whose contact the collision result is filled from.
+- [output struct Range](../Include/Common/output.md#struct-range): Sweep extents at the start of a moving actor's sweep.
+- [output struct CCollisionResults](../Include/Common/output.md#struct-ccollisionresults): Results of a collision move.
+- [output struct CollisionSegmentSurface](../Include/Common/output.md#struct-collisionsegmentsurface): A moving actor's sweep as the ground projection sees it.
 
 ## Include/Common/packed.h
 

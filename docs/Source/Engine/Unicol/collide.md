@@ -78,11 +78,11 @@ Finds where a ray segment meets an axis-aligned box.
 
 Behavior:
 
-- A start inside the box gives parameter 0. Otherwise each axis on which start and end differ yields the parameter of the face it approaches, and the first one below ray->nearest whose point lies within the other two extents is returned.
+- A start inside the box gives parameter 0. Otherwise each axis on which start and end differ yields the parameter of the face it approaches, and the first one below the nearest hit fraction whose point lies within the other two extents is returned.
 
 Parameters:
 
-- `ray`: Ray with start, end, dir (end minus start) and the current nearest parameter.
+- `ray`: Ray with start, end, velocity (end minus start) and the current nearest fraction.
 - `box`: Box to test.
 - `out`: Receives the parameter of the hit; unwritten on a miss.
 
@@ -100,11 +100,11 @@ Finds where a ray segment meets a rectangle in the horizontal x-z plane.
 
 Behavior:
 
-- A start inside the rectangle gives parameter 0. Otherwise it tries the x edge facing the start and then the z edge, returning the first parameter below ray->nearest whose point lies within the other extent.
+- A start inside the rectangle gives parameter 0. Otherwise it tries the x edge facing the start and then the z edge, returning the first parameter below the nearest hit fraction whose point lies within the other extent.
 
 Parameters:
 
-- `ray`: Ray with start, end, dir and the current nearest parameter.
+- `ray`: Ray with start, end, velocity and the current nearest fraction.
 - `rect`: Rectangle packed as min x, min z, max x, max z.
 - `t`: Receives the parameter of the hit; unwritten on a miss.
 
@@ -314,7 +314,7 @@ Zeroes the stored contact normal of a trace state.
 
 Behavior:
 
-- Sets the three contactNormal components to 0.
+- Sets the three rememberedNormal components to 0.
 
 Parameters:
 
@@ -349,7 +349,7 @@ Remembers a polygon's normal as the contact normal.
 
 Behavior:
 
-- Copies the normal into the trace state's contactNormal.
+- Copies the normal into the trace state's rememberedNormal.
 
 Parameters:
 
@@ -547,6 +547,6 @@ Parameters:
 
 ## Related
 
-- Uses: [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [sky_postscreenmessage](../../../Include/Sched/sky_postscreenmessage.md)
+- Uses: [level_actor](../../../Include/Common/level_actor.md), [polycol_tracegeometry](../../../Include/Engine/Unicol/Polycol/polycol_tracegeometry.md), [sky_postscreenmessage](../../../Include/Sched/sky_postscreenmessage.md)
 - Used By: none
 - Related Blobs: none
