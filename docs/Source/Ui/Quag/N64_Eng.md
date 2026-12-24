@@ -28,18 +28,18 @@ Behavior:
 void N64Eng_SetClipBounds(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom);
 ```
 
-Sets the clip rectangle of numeric widgets.
+Sets the clip rectangle used by interface drawing.
 
 Behavior:
 
-- Limits where numeric widgets draw to the given rectangle until it is changed again.
+- Writes the four g_numericWidgetClip globals.
 
 Parameters:
 
-- `left`: left edge.
-- `top`: top edge.
-- `right`: right edge.
-- `bottom`: bottom edge.
+- `left`: left edge in screen pixels.
+- `top`: top edge in screen pixels.
+- `right`: right edge in screen pixels.
+- `bottom`: bottom edge in screen pixels.
 
 ### N64Eng_GetClipBounds
 
@@ -47,11 +47,11 @@ Parameters:
 void N64Eng_GetClipBounds(s32 *leftOut, s32 *topOut, s32 *rightOut, s32 *bottomOut);
 ```
 
-Reads the clip rectangle of numeric widgets.
+Reads the current interface clip rectangle.
 
 Behavior:
 
-- Reports the rectangle that numeric widgets are currently clipped to.
+- Copies the four clip globals to the outputs.
 
 Parameters:
 
@@ -66,13 +66,13 @@ Parameters:
 f64 N64Eng_GetTimeSeconds(void);
 ```
 
-Reads the engine clock in seconds.
+Reads the system timer in seconds.
 
 Behavior:
 
-- Reports the time since the engine clock started, in seconds.
+- Divides osGetTime by g_systemClockFrequency; no side effects.
 
-Returns: the normalized counter value.
+Returns: elapsed seconds.
 
 ### N64Eng_RenderNoop
 
@@ -80,11 +80,11 @@ Returns: the normalized counter value.
 void N64Eng_RenderNoop(void);
 ```
 
-Performs no operation.
+Empty render hook.
 
 Behavior:
 
-- Does nothing, so callers that expect a render hook can invoke it freely.
+- Does nothing.
 
 ### N64Eng_ResetRenderState
 
@@ -92,11 +92,11 @@ Behavior:
 void N64Eng_ResetRenderState(void);
 ```
 
-Resets the rectangle renderer state.
+Invalidates the cached rectangle render state.
 
 Behavior:
 
-- Returns the rectangle renderer to its initial state so the next draw starts clean.
+- Calls Rect_ResetRenderState, which clears the cached combine, texture and color state if it is marked active.
 
 ### N64Eng_GetScreenSize
 
@@ -104,16 +104,16 @@ Behavior:
 void N64Eng_GetScreenSize(int *widthOut, int *heightOut);
 ```
 
-Copies the reference viewport width and height to the outputs.
+Reads the size of the HUD reference viewport.
 
 Behavior:
 
-- Reports the width and height of the reference viewport that interface layouts are authored against.
+- No side effects.
 
 Parameters:
 
-- `widthOut`: receives the width.
-- `heightOut`: receives the height.
+- `widthOut`: receives the width in pixels.
+- `heightOut`: receives the height in pixels.
 
 ### N64Eng_GetFrameCounter
 
@@ -125,9 +125,9 @@ Reads the interface frame counter.
 
 Behavior:
 
-- Reports how many interface frames have been counted so far.
+- No side effects.
 
-Returns: the frame count.
+Returns: g_uiFrameCounter.
 
 ### N64Eng_AdvanceFrameCounter
 
@@ -135,11 +135,11 @@ Returns: the frame count.
 void N64Eng_AdvanceFrameCounter(void);
 ```
 
-Increments the global interface frame counter.
+Counts one interface frame.
 
 Behavior:
 
-- Moves the frame count read by the counter getter forward by one.
+- Increments g_uiFrameCounter.
 
 ### N64Eng_RegisterNumericWidgetClass
 
@@ -147,11 +147,11 @@ Behavior:
 void N64Eng_RegisterNumericWidgetClass(void);
 ```
 
-Registers the event and draw handlers of the numeric widget class, 2917, with the screen manager.
+Registers the handlers of the numeric widget class, id 2917.
 
 Behavior:
 
-- Makes the screen manager route events and draws for kind 2917 widgets to the numeric widget handlers.
+- Installs the numeric widget event dispatcher and child drawer in the screen manager's handler table with flags 3.
 
 ### N64Eng_DispatchNumericWidgetEvent
 
@@ -159,21 +159,21 @@ Behavior:
 s32 N64Eng_DispatchNumericWidgetEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount);
 ```
 
-Calls the numeric widget handler whose event matches and whose actor kind equals the target's id or the 30000 wildcard.
+Runs the first numeric widget handler registered for an event.
 
 Behavior:
 
-- Finds the numeric widget handler that accepts the event for the target and runs it, returning its result or zero when none matches.
+- Walks the handler table up to its null handler and calls the first entry whose event matches and whose actor kind is the target's id or the wildcard 30000, passing all five arguments.
 
 Parameters:
 
-- `eventTarget`: tree node the event targets.
-- `eventId`: event identifier to match.
-- `eventCode`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `repeatCount`: third event argument passed to the handler.
+- `eventTarget`: widget receiving the event.
+- `eventId`: event identifier.
+- `eventCode`: first event argument; for controller events the source word.
+- `eventValue`: second event argument; its meaning depends on the event.
+- `repeatCount`: third event argument; for direction events the axis deflection.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no entry matches.
 
 ### N64Eng_DrawNumericWidgetChildren
 
@@ -181,16 +181,18 @@ Returns: the handler's result, or zero when none matches.
 void N64Eng_DrawNumericWidgetChildren(void *widget, Args args);
 ```
 
-Draws the visible children of a numeric widget inside its clip rectangle and restores the previous clip.
+Draws the children of a numeric widget, clipped to it when widget flag 0x200 is set.
 
 Behavior:
 
-- Draws the visible children of a numeric widget only inside its clip rectangle, then restores the clip that was set before.
+- Does nothing when the widget bounds computation rejects the widget. Otherwise, for flag 0x200, narrows the global clip to the widget, draws the child list and restores the previous clip.
 
 Parameters:
 
 - `widget`: numeric widget.
-- `args`: draw context holding the origin, scale, flags and alpha.
+- `args`: draw context passed by value and updated by the bounds computation before the children receive it.
+
+Note: The result of Node_ClampRectToClip is ignored, so a widget outside the clip still draws through a clip rectangle 1 pixel wide or high.
 
 ### N64Eng_DecrementNumericWidget
 
@@ -198,11 +200,11 @@ Parameters:
 void N64Eng_DecrementNumericWidget(void *widgetStorage);
 ```
 
-Steps a numeric widget's value down by one, wrapping to the maximum when wrapping is on, or stopping at the minimum.
+Lowers a numeric widget's value by one, wrapping or stopping at the minimum.
 
 Behavior:
 
-- Lowers the widget value by one. At the minimum it wraps to the maximum when wrapping is on and otherwise stays put.
+- With wrapping off, does nothing unless the value exceeds the minimum. With wrapping on, the minimum becomes the maximum. A change also reformats the widget's text.
 
 Parameters:
 
@@ -214,11 +216,11 @@ Parameters:
 void N64Eng_IncrementNumericWidget(void *widgetStorage);
 ```
 
-Steps a numeric widget's value up by one, wrapping to the minimum when wrapping is on, or stopping at the maximum.
+Raises a numeric widget's value by one, wrapping or stopping at the maximum.
 
 Behavior:
 
-- Raises the widget value by one. At the maximum it wraps to the minimum when wrapping is on and otherwise stays put.
+- With wrapping off, does nothing unless the value is below the maximum. With wrapping on, the maximum becomes the minimum. A change also reformats the widget's text.
 
 Parameters:
 
@@ -230,17 +232,17 @@ Parameters:
 int N64Eng_SetLinkedCommand100(struct CommandListController *object);
 ```
 
-Resets the controller state and progress and gives every linked entry not of kind 8 the command 100.
+Stops any held stepping and sets the widget's children to alpha 100.
 
 Behavior:
 
-- Restarts the controller and tells each linked entry except those of kind 8 to run command 100.
+- Sets the step state to idle (2), clears the hold counter and writes 100 to the alpha byte of every child whose kind is not 8. Bound to event 0xE07.
 
 Parameters:
 
-- `object`: command list controller.
+- `object`: numeric widget.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_SetLinkedCommand200
 
@@ -248,17 +250,17 @@ Returns: always zero.
 int N64Eng_SetLinkedCommand200(struct CommandListController *object);
 ```
 
-Resets the controller state and progress and gives every linked entry not of kind 8 the command 200.
+Stops any held stepping and sets the widget's children to alpha 200.
 
 Behavior:
 
-- Restarts the controller and tells each linked entry except those of kind 8 to run command 200.
+- Sets the step state to idle (2), clears the hold counter and writes 200 to the alpha byte of every child whose kind is not 8. Bound to event 15.
 
 Parameters:
 
-- `object`: command list controller.
+- `object`: numeric widget.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_SetLinkedCommand100WithSound
 
@@ -266,17 +268,17 @@ Returns: always zero.
 s32 N64Eng_SetLinkedCommand100WithSound(struct CommandListController *commandListController);
 ```
 
-Resets the controller state and progress, plays a sound and gives every linked entry not of kind 8 the command 100.
+Stops any held stepping, plays a sound and sets the widget's children to alpha 100.
 
 Behavior:
 
-- Behaves like the plain command 100 reset and also plays the interface sound so the change is audible.
+- Sets the step state to idle (2), clears the hold counter, plays flat sound 3700 and writes 100 to the alpha byte of every child whose kind is not 8. Bound to event 16.
 
 Parameters:
 
-- `commandListController`: command list controller.
+- `commandListController`: numeric widget.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_HandleNumericIncrement
 
@@ -284,21 +286,21 @@ Returns: always zero.
 s32 N64Eng_HandleNumericIncrement(void *widgetStorage, s32 eventId, s32 eventPayload, s32 eventValue, s32 fifth);
 ```
 
-Handles an increment event: resets the repeat state on a small repeat value and, on a press, steps the value up and plays a sound.
+Handles the increment direction event of a numeric widget.
 
 Behavior:
 
-- Raises a numeric widget with a sound on each press, and restarts the hold repeat when the repeat count is small.
+- If the deflection is below the axis threshold, idles the stepping and clears the hold counter. If eventValue is 1, selects upward stepping, raises the value once and plays flat sound 3713.
 
 Parameters:
 
 - `widgetStorage`: numeric widget record.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `eventValue`: event value, only 1 acts.
-- `fifth`: repeat amount compared with the control repeat limit.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `eventValue`: 1 for a new press or threshold crossing; other values change no value.
+- `fifth`: signed axis deflection; buttons send 10000.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_HandleNumericDecrement
 
@@ -306,21 +308,21 @@ Returns: always zero.
 s32 N64Eng_HandleNumericDecrement(void *widgetStorage, s32 eventId, s32 eventPayload, s32 eventValue, s32 fifth);
 ```
 
-Handles a decrement event: resets the repeat state on a small repeat value and, on a press, steps the value down and plays a sound.
+Handles the decrement direction event of a numeric widget.
 
 Behavior:
 
-- Lowers a numeric widget with a sound on each press, and restarts the hold repeat when the repeat count is small.
+- If the deflection is below the axis threshold, idles the stepping and clears the hold counter. If eventValue is 1, selects downward stepping, lowers the value once and plays flat sound 3713.
 
 Parameters:
 
 - `widgetStorage`: numeric widget record.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `eventValue`: event value, only 1 acts.
-- `fifth`: repeat amount compared with the control repeat limit.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `eventValue`: 1 for a new press or threshold crossing; other values change no value.
+- `fifth`: signed axis deflection; buttons send 10000.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_CancelSelectionRepeat
 
@@ -328,20 +330,20 @@ Returns: always zero.
 int N64Eng_CancelSelectionRepeat(void *object, int eventKind, unsigned int event, int subcode);
 ```
 
-For an event of kind 3 with a subcode of 6 or 7, sets the controller state to 2 and clears its progress.
+Stops held stepping when D-pad left or right is released.
 
 Behavior:
 
-- Stops the hold repeat of a selection control when its release or cancel event arrives.
+- When the source word's high half is 3 and the control is 6 or 7, sets the step state to idle and clears the hold counter.
 
 Parameters:
 
-- `object`: command list controller.
-- `eventKind`: unused event identifier.
-- `event`: event word whose high 16 bits give the event kind.
-- `subcode`: event subcode.
+- `object`: numeric widget.
+- `eventKind`: not read.
+- `event`: controller source word of the release event.
+- `subcode`: released control number.
 
-Returns: always zero.
+Returns: always 0.
 
 ### TickSelectionRepeat
 
@@ -349,17 +351,17 @@ Returns: always zero.
 s32 TickSelectionRepeat(void *widget);
 ```
 
-Counts ticks while the controller state is 0 or 1 and, after ten, steps the value down in state 0 or up in state 1.
+Auto-repeats a held numeric widget step.
 
 Behavior:
 
-- Waits ten ticks of a held selection control, then steps the widget one value in the held direction.
+- In step state 0 (down) or 1 (up), increments the hold counter and, once it exceeds 10, steps the value on every call without a sound. State 2 does nothing. Bound to event 0xE08.
 
 Parameters:
 
-- `widget`: command list controller.
+- `widget`: numeric widget.
 
-Returns: always zero.
+Returns: always 0.
 
 ### N64Eng_FreeNumericWidget
 
@@ -367,17 +369,17 @@ Returns: always zero.
 s32 N64Eng_FreeNumericWidget(void *allocation);
 ```
 
-Frees a numeric widget allocation.
+Frees a numeric widget when it is destroyed.
 
 Behavior:
 
-- Returns the numeric widget's memory to the allocator, after which the widget must not be used.
+- Calls Cache_FreeMemory. Bound to event 0xE03.
 
 Parameters:
 
-- `allocation`: memory to free.
+- `allocation`: numeric widget, which MUST NOT be used afterwards.
 
-Returns: always zero.
+Returns: always 0.
 
 ---
 

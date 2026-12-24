@@ -19,12 +19,12 @@
 #include "Engine/Audio/T2SoundElement.h"
 
 /**
- * Sets the clip rectangle of numeric widgets.
- * @param left left edge.
- * @param top top edge.
- * @param right right edge.
- * @param bottom bottom edge.
- * @behavior Limits where numeric widgets draw to the given rectangle until it is changed again.
+ * Sets the clip rectangle used by interface drawing.
+ * @behavior Writes the four g_numericWidgetClip globals.
+ * @param left left edge in screen pixels.
+ * @param top top edge in screen pixels.
+ * @param right right edge in screen pixels.
+ * @param bottom bottom edge in screen pixels.
  */
 void N64Eng_SetClipBounds(unsigned int left, unsigned int top, unsigned int right, unsigned int bottom) {
     g_numericWidgetClipLeft = left;
@@ -34,12 +34,12 @@ void N64Eng_SetClipBounds(unsigned int left, unsigned int top, unsigned int righ
 }
 
 /**
- * Reads the clip rectangle of numeric widgets.
+ * Reads the current interface clip rectangle.
+ * @behavior Copies the four clip globals to the outputs.
  * @param leftOut receives the left edge.
  * @param topOut receives the top edge.
  * @param rightOut receives the right edge.
  * @param bottomOut receives the bottom edge.
- * @behavior Reports the rectangle that numeric widgets are currently clipped to.
  */
 void N64Eng_GetClipBounds(s32 *leftOut, s32 *topOut, s32 *rightOut, s32 *bottomOut) {
 
@@ -50,9 +50,9 @@ void N64Eng_GetClipBounds(s32 *leftOut, s32 *topOut, s32 *rightOut, s32 *bottomO
 }
 
 /**
- * Reads the engine clock in seconds.
- * @return the normalized counter value.
- * @behavior Reports the time since the engine clock started, in seconds.
+ * Reads the system timer in seconds.
+ * @behavior Divides osGetTime by g_systemClockFrequency; no side effects.
+ * @return elapsed seconds.
  */
 f64 N64Eng_GetTimeSeconds(void) {
     return
@@ -65,23 +65,23 @@ Gfx_GetNormalizedCounter
 }
 
 /**
- * Performs no operation.
- * @behavior Does nothing, so callers that expect a render hook can invoke it freely.
+ * Empty render hook.
+ * @behavior Does nothing.
  */
 void N64Eng_RenderNoop(void) {
 }
 
 /**
- * Resets the rectangle renderer state.
- * @behavior Returns the rectangle renderer to its initial state so the next draw starts clean.
+ * Invalidates the cached rectangle render state.
+ * @behavior Calls Rect_ResetRenderState, which clears the cached combine, texture and color state if it is marked active.
  */
 void N64Eng_ResetRenderState(void) { Rect_ResetRenderState(); }
 
 /**
- * Copies the reference viewport width and height to the outputs.
- * @param widthOut receives the width.
- * @param heightOut receives the height.
- * @behavior Reports the width and height of the reference viewport that interface layouts are authored against.
+ * Reads the size of the HUD reference viewport.
+ * @behavior No side effects.
+ * @param widthOut receives the width in pixels.
+ * @param heightOut receives the height in pixels.
  */
 void N64Eng_GetScreenSize(int *widthOut, int *heightOut) {
     *widthOut = g_hudReferenceViewportWidth;
@@ -90,24 +90,24 @@ void N64Eng_GetScreenSize(int *widthOut, int *heightOut) {
 
 /**
  * Reads the interface frame counter.
- * @return the frame count.
- * @behavior Reports how many interface frames have been counted so far.
+ * @behavior No side effects.
+ * @return g_uiFrameCounter.
  */
 int N64Eng_GetFrameCounter(void) {
     return g_uiFrameCounter;
 }
 
 /**
- * Increments the global interface frame counter.
- * @behavior Moves the frame count read by the counter getter forward by one.
+ * Counts one interface frame.
+ * @behavior Increments g_uiFrameCounter.
  */
 void N64Eng_AdvanceFrameCounter(void) {
     g_uiFrameCounter += 1;
 }
 
 /**
- * Registers the event and draw handlers of the numeric widget class, 2917, with the screen manager.
- * @behavior Makes the screen manager route events and draws for kind 2917 widgets to the numeric widget handlers.
+ * Registers the handlers of the numeric widget class, id 2917.
+ * @behavior Installs the numeric widget event dispatcher and child drawer in the screen manager's handler table with flags 3.
  */
 void N64Eng_RegisterNumericWidgetClass(void) {
     SmSmngr_RegisterElementHandlers(2917, N64Eng_DispatchNumericWidgetEvent_Address, N64Eng_DrawNumericWidgetChildren_Address, 3);
@@ -125,14 +125,14 @@ void N64Eng_RegisterNumericWidgetClass(void) {
 #endif
 
 /**
- * Calls the numeric widget handler whose event matches and whose actor kind equals the target's id or the 30000 wildcard.
- * @param eventTarget tree node the event targets.
- * @param eventId event identifier to match.
- * @param eventCode first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param repeatCount third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Finds the numeric widget handler that accepts the event for the target and runs it, returning its result or zero when none matches.
+ * Runs the first numeric widget handler registered for an event.
+ * @behavior Walks the handler table up to its null handler and calls the first entry whose event matches and whose actor kind is the target's id or the wildcard 30000, passing all five arguments.
+ * @param eventTarget widget receiving the event.
+ * @param eventId event identifier.
+ * @param eventCode first event argument; for controller events the source word.
+ * @param eventValue second event argument; its meaning depends on the event.
+ * @param repeatCount third event argument; for direction events the axis deflection.
+ * @return the handler's result, or 0 when no entry matches.
  */
 s32 N64Eng_DispatchNumericWidgetEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     char *entry;
@@ -161,10 +161,11 @@ s32 N64Eng_DispatchNumericWidgetEvent(struct Tree *eventTarget, s32 eventId, s32
 }
 
 /**
- * Draws the visible children of a numeric widget inside its clip rectangle and restores the previous clip.
+ * Draws the children of a numeric widget, clipped to it when widget flag 0x200 is set.
+ * @behavior Does nothing when the widget bounds computation rejects the widget. Otherwise, for flag 0x200, narrows the global clip to the widget, draws the child list and restores the previous clip.
  * @param widget numeric widget.
- * @param args draw context holding the origin, scale, flags and alpha.
- * @behavior Draws the visible children of a numeric widget only inside its clip rectangle, then restores the clip that was set before.
+ * @param args draw context passed by value and updated by the bounds computation before the children receive it.
+ * @note The result of Node_ClampRectToClip is ignored, so a widget outside the clip still draws through a clip rectangle 1 pixel wide or high.
  */
 void N64Eng_DrawNumericWidgetChildren(void *widget, Args args) {
     struct WidgetRect first;
@@ -191,9 +192,9 @@ void N64Eng_DrawNumericWidgetChildren(void *widget, Args args) {
 }
 
 /**
- * Steps a numeric widget's value down by one, wrapping to the maximum when wrapping is on, or stopping at the minimum.
+ * Lowers a numeric widget's value by one, wrapping or stopping at the minimum.
+ * @behavior With wrapping off, does nothing unless the value exceeds the minimum. With wrapping on, the minimum becomes the maximum. A change also reformats the widget's text.
  * @param widgetStorage numeric widget record.
- * @behavior Lowers the widget value by one. At the minimum it wraps to the maximum when wrapping is on and otherwise stays put.
  */
 void N64Eng_DecrementNumericWidget(void *widgetStorage)
 {
@@ -231,9 +232,9 @@ void N64Eng_DecrementNumericWidget(void *widgetStorage)
 void N64Eng_IncrementNumericWidget(void *widgetStorage);
 
 /**
- * Steps a numeric widget's value up by one, wrapping to the minimum when wrapping is on, or stopping at the maximum.
+ * Raises a numeric widget's value by one, wrapping or stopping at the maximum.
+ * @behavior With wrapping off, does nothing unless the value is below the maximum. With wrapping on, the maximum becomes the minimum. A change also reformats the widget's text.
  * @param widgetStorage numeric widget record.
- * @behavior Raises the widget value by one. At the maximum it wraps to the minimum when wrapping is on and otherwise stays put.
  */
 void N64Eng_IncrementNumericWidget(void *widgetStorage)
 {
@@ -268,10 +269,10 @@ void N64Eng_IncrementNumericWidget(void *widgetStorage)
 }
 
 /**
- * Resets the controller state and progress and gives every linked entry not of kind 8 the command 100.
- * @param object command list controller.
- * @return always zero.
- * @behavior Restarts the controller and tells each linked entry except those of kind 8 to run command 100.
+ * Stops any held stepping and sets the widget's children to alpha 100.
+ * @behavior Sets the step state to idle (2), clears the hold counter and writes 100 to the alpha byte of every child whose kind is not 8. Bound to event 0xE07.
+ * @param object numeric widget.
+ * @return always 0.
  */
 int N64Eng_SetLinkedCommand100(struct CommandListController *object) {
     struct LinkedCommandEntry *record = object->entries;
@@ -287,10 +288,10 @@ int N64Eng_SetLinkedCommand100(struct CommandListController *object) {
 }
 
 /**
- * Resets the controller state and progress and gives every linked entry not of kind 8 the command 200.
- * @param object command list controller.
- * @return always zero.
- * @behavior Restarts the controller and tells each linked entry except those of kind 8 to run command 200.
+ * Stops any held stepping and sets the widget's children to alpha 200.
+ * @behavior Sets the step state to idle (2), clears the hold counter and writes 200 to the alpha byte of every child whose kind is not 8. Bound to event 15.
+ * @param object numeric widget.
+ * @return always 0.
  */
 int N64Eng_SetLinkedCommand200(struct CommandListController *object) {
     struct LinkedCommandEntry *record = object->entries;
@@ -306,10 +307,10 @@ int N64Eng_SetLinkedCommand200(struct CommandListController *object) {
 }
 
 /**
- * Resets the controller state and progress, plays a sound and gives every linked entry not of kind 8 the command 100.
- * @param commandListController command list controller.
- * @return always zero.
- * @behavior Behaves like the plain command 100 reset and also plays the interface sound so the change is audible.
+ * Stops any held stepping, plays a sound and sets the widget's children to alpha 100.
+ * @behavior Sets the step state to idle (2), clears the hold counter, plays flat sound 3700 and writes 100 to the alpha byte of every child whose kind is not 8. Bound to event 16.
+ * @param commandListController numeric widget.
+ * @return always 0.
  */
 s32 N64Eng_SetLinkedCommand100WithSound(struct CommandListController *commandListController) {
     struct LinkedCommandEntry *p;
@@ -330,14 +331,14 @@ s32 N64Eng_SetLinkedCommand100WithSound(struct CommandListController *commandLis
 }
 
 /**
- * Handles an increment event: resets the repeat state on a small repeat value and, on a press, steps the value up and plays a sound.
+ * Handles the increment direction event of a numeric widget.
+ * @behavior If the deflection is below the axis threshold, idles the stepping and clears the hold counter. If eventValue is 1, selects upward stepping, raises the value once and plays flat sound 3713.
  * @param widgetStorage numeric widget record.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param eventValue event value, only 1 acts.
- * @param fifth repeat amount compared with the control repeat limit.
- * @return always zero.
- * @behavior Raises a numeric widget with a sound on each press, and restarts the hold repeat when the repeat count is small.
+ * @param eventId not read.
+ * @param eventPayload not read.
+ * @param eventValue 1 for a new press or threshold crossing; other values change no value.
+ * @param fifth signed axis deflection; buttons send 10000.
+ * @return always 0.
  */
 s32 N64Eng_HandleNumericIncrement(void *widgetStorage, s32 eventId, s32 eventPayload, s32 eventValue, s32 fifth) {
     RecordN64EngCreateNumericWidget *object = widgetStorage;
@@ -358,14 +359,14 @@ s32 N64Eng_HandleNumericIncrement(void *widgetStorage, s32 eventId, s32 eventPay
 }
 
 /**
- * Handles a decrement event: resets the repeat state on a small repeat value and, on a press, steps the value down and plays a sound.
+ * Handles the decrement direction event of a numeric widget.
+ * @behavior If the deflection is below the axis threshold, idles the stepping and clears the hold counter. If eventValue is 1, selects downward stepping, lowers the value once and plays flat sound 3713.
  * @param widgetStorage numeric widget record.
- * @param eventId unused event identifier.
- * @param eventPayload unused event data.
- * @param eventValue event value, only 1 acts.
- * @param fifth repeat amount compared with the control repeat limit.
- * @return always zero.
- * @behavior Lowers a numeric widget with a sound on each press, and restarts the hold repeat when the repeat count is small.
+ * @param eventId not read.
+ * @param eventPayload not read.
+ * @param eventValue 1 for a new press or threshold crossing; other values change no value.
+ * @param fifth signed axis deflection; buttons send 10000.
+ * @return always 0.
  */
 s32 N64Eng_HandleNumericDecrement(void *widgetStorage, s32 eventId, s32 eventPayload, s32 eventValue, s32 fifth) {
     RecordN64EngCreateNumericWidget *object = widgetStorage;
@@ -386,13 +387,13 @@ s32 N64Eng_HandleNumericDecrement(void *widgetStorage, s32 eventId, s32 eventPay
 }
 
 /**
- * For an event of kind 3 with a subcode of 6 or 7, sets the controller state to 2 and clears its progress.
- * @param object command list controller.
- * @param eventKind unused event identifier.
- * @param event event word whose high 16 bits give the event kind.
- * @param subcode event subcode.
- * @return always zero.
- * @behavior Stops the hold repeat of a selection control when its release or cancel event arrives.
+ * Stops held stepping when D-pad left or right is released.
+ * @behavior When the source word's high half is 3 and the control is 6 or 7, sets the step state to idle and clears the hold counter.
+ * @param object numeric widget.
+ * @param eventKind not read.
+ * @param event controller source word of the release event.
+ * @param subcode released control number.
+ * @return always 0.
  */
 int N64Eng_CancelSelectionRepeat(void *object, int eventKind, unsigned int event, int subcode) {
     struct CommandListController *controller = object;
@@ -404,10 +405,10 @@ int N64Eng_CancelSelectionRepeat(void *object, int eventKind, unsigned int event
 }
 
 /**
- * Counts ticks while the controller state is 0 or 1 and, after ten, steps the value down in state 0 or up in state 1.
- * @param widget command list controller.
- * @return always zero.
- * @behavior Waits ten ticks of a held selection control, then steps the widget one value in the held direction.
+ * Auto-repeats a held numeric widget step.
+ * @behavior In step state 0 (down) or 1 (up), increments the hold counter and, once it exceeds 10, steps the value on every call without a sound. State 2 does nothing. Bound to event 0xE08.
+ * @param widget numeric widget.
+ * @return always 0.
  */
 s32 TickSelectionRepeat(void *widget) {
     struct CommandListController *cmd = widget;
@@ -430,10 +431,10 @@ s32 TickSelectionRepeat(void *widget) {
 }
 
 /**
- * Frees a numeric widget allocation.
- * @param allocation memory to free.
- * @return always zero.
- * @behavior Returns the numeric widget's memory to the allocator, after which the widget must not be used.
+ * Frees a numeric widget when it is destroyed.
+ * @behavior Calls Cache_FreeMemory. Bound to event 0xE03.
+ * @param allocation numeric widget, which MUST NOT be used afterwards.
+ * @return always 0.
  */
 s32 N64Eng_FreeNumericWidget(void *allocation) {
     Cache_FreeMemory(allocation);

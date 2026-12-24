@@ -18,19 +18,19 @@ None.
 char *XPlus_MoveMemory(char *dst, const char *src, s32 length);
 ```
 
-Copies bytes between possibly overlapping buffers, forward or backward, a word at a time once aligned.
+Copies a block of bytes between buffers that may overlap, like memmove.
 
 Behavior:
 
-- Copies a block of bytes so the destination ends up equal to the source even when the two ranges overlap.
+- Copies forward when dst is below src and backward otherwise, so overlapping ranges arrive intact. When both addresses share their low two bits it moves single bytes up to a word boundary, then words, then the tail; when they differ it moves every byte singly. Does nothing when length is 0 or dst equals src.
 
 Parameters:
 
-- `dst`: destination buffer.
-- `src`: source buffer.
-- `length`: number of bytes to copy.
+- `dst`: destination buffer of at least length bytes.
+- `src`: source buffer of at least length bytes.
+- `length`: number of bytes to copy; MUST NOT be negative.
 
-Returns: the destination.
+Returns: dst.
 
 ### XPlus_ParseDecimalDouble
 
@@ -38,17 +38,19 @@ Returns: the destination.
 f64 XPlus_ParseDecimalDouble(u8 *text);
 ```
 
-Parses a decimal number with an optional sign, fraction and exponent from text, skipping leading spaces.
+Parses a decimal number with optional sign, fraction and exponent from text, like atof.
 
 Behavior:
 
-- Reads a decimal number such as minus 1.5e3 from text and returns its value, ignoring leading spaces.
+- Skips leading spaces (not tabs), accepts '-' then '+', reads integer digits, an optional '.' fraction and an optional 'e' or 'E' exponent with its own sign. Parsing stops at the first byte that does not fit. Exponents below 30 are applied by repeated multiplication by 10, larger ones through XMath_PowerDouble.
 
 Parameters:
 
-- `text`: text to parse.
+- `text`: NUL-terminated text to parse.
 
-Returns: the parsed value.
+Returns: the signed value; 0 with the parsed sign when no digits are present.
+
+Note: The number of exponent digits is not limited.
 
 ### path_length
 
@@ -56,13 +58,17 @@ Returns: the parsed value.
 static inline s32 path_length(u8 *text);
 ```
 
-Counts the bytes of a NUL-terminated string.
+Measures a NUL-terminated byte string.
+
+Behavior:
+
+- Scans forward to the terminator; no side effects.
 
 Parameters:
 
 - `text`: string to measure.
 
-Returns: the length without the terminator.
+Returns: the number of bytes before the terminator.
 
 ### copy_part
 
@@ -70,13 +76,17 @@ Returns: the length without the terminator.
 static inline void copy_part(u8 *dst, u8 *src, s32 limit);
 ```
 
-Copies up to a limit of bytes, stopping after the terminator and padding the rest of the limit with zeros.
+Copies a string into a fixed span of bytes, like strncpy.
+
+Behavior:
+
+- Copies up to limit bytes from src, stopping after a terminator and then filling the rest of the span with zeros. Writes nothing when limit is 0 and adds no terminator when src is not shorter than limit.
 
 Parameters:
 
-- `dst`: destination buffer.
+- `dst`: destination of at least limit bytes.
 - `src`: source string.
-- `limit`: maximum number of bytes.
+- `limit`: number of bytes to write; MUST NOT be negative.
 
 ### XPlus_SplitPath
 
@@ -84,19 +94,21 @@ Parameters:
 void XPlus_SplitPath(u8 *path, u8 *drive, u8 *dir, u8 *name, u8 *ext);
 ```
 
-Splits a path into drive, directory, name and extension, each optional and clamped to 256 bytes.
+Original bug: A name without an extension is cut to 256 characters instead of 255, so name then takes 257 bytes.
+
+Splits a path into drive, directory, file name and extension, like _splitpath.
 
 Behavior:
 
-- Breaks a file path into its drive, directory, name and extension parts. Any part may be left out by the caller.
+- A second character ':' makes the first two characters the drive. The directory runs through the last '/' or '\\', the extension starts at the last '.' after it, and the name lies between. Each requested output is terminated; a missing part yields an empty string.
 
 Parameters:
 
-- `path`: path to split.
-- `drive`: receives the drive, or 0 to skip.
-- `dir`: receives the directory, or 0 to skip.
-- `name`: receives the file name, or 0 to skip.
-- `ext`: receives the extension, or 0 to skip.
+- `path`: NUL-terminated path to split.
+- `drive`: receives the drive (3 bytes), or 0 to skip.
+- `dir`: receives the directory with its trailing separator, cut to 255 characters, or 0 to skip.
+- `name`: receives the file name, or 0 to skip; see the bug below for its size.
+- `ext`: receives the extension including the '.', cut to 255 characters, or 0 to skip.
 
 ### XPlus_PartitionSortRange
 
@@ -104,16 +116,20 @@ Parameters:
 void XPlus_PartitionSortRange(char *base, char *max);
 ```
 
-Partitions a byte range around a median pivot for the sort and recurses into the smaller side until ranges fall below the threshold.
+Quick-sorts a range of elements around a median pivot, leaving only short runs unordered.
 
 Behavior:
 
-- Does the splitting step of the array sort, ordering a range around a pivot and recursing on the smaller side.
+- Uses the element size, thresholds and comparator that XPlus_SortArray stored in globals. Takes the median of first, middle and last as pivot for spans of at least the median threshold, else the middle element. Swaps elements byte by byte, recurses on the smaller side and loops on the larger while it reaches the partition threshold.
+
+Invariants:
+
+- The sort globals MUST stay unchanged until the call returns.
 
 Parameters:
 
-- `base`: start of the range.
-- `max`: end of the range.
+- `base`: first byte of the range.
+- `max`: one past the last byte; max minus base MUST be a positive multiple of the element size.
 
 ### XPlus_SortArray
 
@@ -121,18 +137,20 @@ Parameters:
 void XPlus_SortArray(char *base, s32 count, s32 elementSize, s32 (*compareElements)(char *left, char *right));
 ```
 
-Sorts an array with a quick partition pass followed by an insertion sort, using the given comparison.
+Pointer hazard: Not reentrant: compareElements MUST NOT sort. The insertion scan has no lower bound and relies on the sentinel, so an inconsistent comparator can run below base.
+
+Sorts an array in place with a quick-sort pass followed by an insertion sort, like qsort.
 
 Behavior:
 
-- Puts the elements of an array in the order given by the comparison, working in place.
+- For 2 or more elements stores the element size, comparator and the 4-element and 6-element thresholds in globals. Arrays of 4 or more are partitioned first. The smallest leading element is swapped to the front as a sentinel, then an insertion sort finishes the order. Elements move byte by byte. The sort is not stable.
 
 Parameters:
 
-- `base`: array start.
-- `count`: number of elements.
-- `elementSize`: size of one element in bytes.
-- `compareElements`: comparison returning positive when left sorts after right.
+- `base`: first element.
+- `count`: number of elements; nothing happens for 1 or less.
+- `elementSize`: size of one element in bytes; MUST be positive.
+- `compareElements`: returns positive when left sorts after right, negative or zero otherwise.
 
 ### XPlus_FillMemory
 
@@ -140,19 +158,19 @@ Parameters:
 void *XPlus_FillMemory(void *destination, int fillValue, u32 byteCount);
 ```
 
-Fills bytes with a value, byte by byte up to word alignment, then by words, then the tail.
+Sets every byte of a block to one value, like memset.
 
 Behavior:
 
-- Sets every byte of a block to one value and returns the block.
+- Writes single bytes up to a word boundary, then whole words while more than 4 bytes remain, then the last bytes singly.
 
 Parameters:
 
-- `destination`: buffer to fill.
-- `fillValue`: byte value.
-- `byteCount`: number of bytes.
+- `destination`: block to fill.
+- `fillValue`: value to store; only the low 8 bits are used.
+- `byteCount`: number of bytes; 0 writes nothing.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_SearchSortedArray
 
@@ -160,20 +178,22 @@ Returns: the destination.
 s32 XPlus_SearchSortedArray(s32 *index, u8 *base, s32 count, void *key, s32 stride, s32 (*compare)(void *, void *));
 ```
 
-Binary searches a sorted array and stores the index of the first match or the insertion point.
+Original bug: The backward scan never compares the element at index 0, so when it and element 1 both match, index 1 is reported.
+
+Binary searches a sorted array for a key and reports the match index or insertion point.
 
 Behavior:
 
-- Finds a key in an already sorted array and reports where it is, or where it would be inserted when absent.
+- Probes with compare(key, element). On a match steps backward over equal elements to the earliest one it examines. Writes the resulting index through index.
 
 Parameters:
 
-- `index`: receives the index, or 0 to skip.
-- `base`: array start.
+- `index`: receives the match index, or the insertion point when absent; may be 0.
+- `base`: first element.
 - `count`: number of elements.
-- `key`: key to find.
-- `stride`: element size in bytes.
-- `compare`: comparison of the key with an element.
+- `key`: value passed as the first argument of compare.
+- `stride`: size of one element in bytes.
+- `compare`: returns negative, zero or positive as key sorts before, equal to or after the element.
 
 Returns: 1 when a match is found, otherwise 0.
 
@@ -187,7 +207,7 @@ Sets the state of the pseudo random generator.
 
 Behavior:
 
-- Starts the random sequence from a seed, so the same seed gives the same numbers again.
+- Writes g_xplusRandomState; equal seeds reproduce the same sequence.
 
 Parameters:
 
@@ -199,13 +219,13 @@ Parameters:
 s32 XPlus_NextRandomInteger(void);
 ```
 
-Advances the linear congruential generator and gives 15 bits of it.
+Advances the linear congruential generator and returns 15 bits of the new state.
 
 Behavior:
 
-- Gives the next pseudo random number, between 0 and 32767, and moves the sequence on.
+- Replaces g_xplusRandomState with state * 0x343FD + 0x269EC3.
 
-Returns: a value from 0 to 32767.
+Returns: bits 16 to 30 of the new state, 0 to 32767.
 
 ### XPlus_StringLength
 
@@ -213,17 +233,17 @@ Returns: a value from 0 to 32767.
 s32 XPlus_StringLength(const char *string);
 ```
 
-Returns the number of bytes before the terminating NUL.
+Counts the bytes of a string, like strlen.
 
 Behavior:
 
-- Counts the characters of a string, not including its terminator.
+- Scans to the terminating NUL; no side effects.
 
 Parameters:
 
-- `string`: string to measure.
+- `string`: NUL-terminated string.
 
-Returns: the length.
+Returns: the number of bytes before the terminator.
 
 ### XPlus_CopyString
 
@@ -231,18 +251,18 @@ Returns: the length.
 u8 *XPlus_CopyString(u8 *destination, u8 *source);
 ```
 
-Copies a NUL-terminated string including its terminator.
+Copies a string including its terminator, like strcpy.
 
 Behavior:
 
-- Duplicates a string, terminator included, into the destination and returns the destination.
+- Writes source bytes to destination up to and including the NUL; no bounds check.
 
 Parameters:
 
-- `destination`: buffer that receives the copy.
-- `source`: string to copy.
+- `destination`: buffer large enough for source and its terminator.
+- `source`: NUL-terminated string.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_CopyStringBounded
 
@@ -250,19 +270,19 @@ Returns: the destination.
 u8 *XPlus_CopyStringBounded(u8 *destination, u8 *source, s32 count);
 ```
 
-Copies up to a count of bytes from a string, padding the remainder with NUL bytes, like strncpy.
+Copies a string into a span of exactly count bytes, like strncpy.
 
 Behavior:
 
-- Copies at most a given number of characters and pads the rest of that span with zero bytes.
+- Copies up to count bytes and fills the rest of the span with zeros after a terminator. The result is not terminated when source holds count or more characters.
 
 Parameters:
 
-- `destination`: buffer that receives the copy.
-- `source`: string to copy.
-- `count`: maximum number of bytes.
+- `destination`: buffer of at least count bytes.
+- `source`: NUL-terminated string.
+- `count`: number of bytes to write; MUST NOT be negative.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_AppendString
 
@@ -270,18 +290,18 @@ Returns: the destination.
 u8 *XPlus_AppendString(u8 *destination, u8 *source);
 ```
 
-Appends a string to the end of another.
+Appends a string to the end of another, like strcat.
 
 Behavior:
 
-- Joins the source string onto the end of the destination string and returns the destination.
+- Writes source, with its terminator, over the terminator of destination; no bounds check.
 
 Parameters:
 
-- `destination`: string that is extended.
-- `source`: string to append.
+- `destination`: terminated string with room for the result.
+- `source`: NUL-terminated string to append.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_AppendStringBounded
 
@@ -289,19 +309,19 @@ Returns: the destination.
 u8 *XPlus_AppendStringBounded(u8 *destination, u8 *source, s32 count);
 ```
 
-Appends up to a count of bytes of a string to another and terminates the result.
+Appends at most count characters of a string to another, like strncat.
 
 Behavior:
 
-- Joins at most a given number of characters of the source onto the destination and always terminates the result.
+- Writes source over the terminator of destination and always leaves the result terminated.
 
 Parameters:
 
-- `destination`: string that is extended.
+- `destination`: terminated string with room for count more characters and a terminator.
 - `source`: string to append.
-- `count`: maximum number of bytes to append.
+- `count`: maximum number of characters to append; MUST NOT be negative.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_CompareStrings
 
@@ -309,18 +329,18 @@ Returns: the destination.
 s32 XPlus_CompareStrings(const void *leftString, const void *rightString);
 ```
 
-Compares two strings byte by byte.
+Orders two strings byte by byte, like strcmp.
 
 Behavior:
 
-- Orders two strings, giving a negative number, zero or a positive number as the first sorts before, equal to or after the second.
+- Compares unsigned bytes until they differ or both end; no side effects.
 
 Parameters:
 
-- `leftString`: first string.
-- `rightString`: second string.
+- `leftString`: first terminated string.
+- `rightString`: second terminated string.
 
-Returns: the difference at the first mismatch, or zero when equal.
+Returns: left byte minus right byte at the first difference, or 0 when equal.
 
 ### XPlus_CompareStringsBounded
 
@@ -328,19 +348,19 @@ Returns: the difference at the first mismatch, or zero when equal.
 s32 XPlus_CompareStringsBounded(u8 *a, u8 *b, s32 count);
 ```
 
-Compares at most a count of bytes of two strings.
+Orders two strings by at most count characters, like strncmp.
 
 Behavior:
 
-- Orders two strings by looking at no more than a given number of characters.
+- Compares unsigned bytes until they differ, a terminates or the count is reached; no side effects.
 
 Parameters:
 
 - `a`: first string.
 - `b`: second string.
-- `count`: maximum number of bytes to compare.
+- `count`: maximum number of characters; MUST NOT be negative.
 
-Returns: the difference at the first mismatch, or zero when equal.
+Returns: a byte minus b byte at the stopping position, or 0 when count is 0.
 
 ### XPlus_CompareStringsIgnoreCase
 
@@ -348,18 +368,18 @@ Returns: the difference at the first mismatch, or zero when equal.
 s32 XPlus_CompareStringsIgnoreCase(u8 *a, u8 *b);
 ```
 
-Compares two strings ignoring ASCII letter case, recursively.
+Orders two strings treating ASCII upper and lower case letters as equal.
 
 Behavior:
 
-- Orders two strings while treating upper and lower case letters as equal.
+- Lowercases one byte of each and recurses while they match and b has not ended, so stack depth grows with the length of the common prefix.
 
 Parameters:
 
-- `a`: first string.
-- `b`: second string.
+- `a`: first terminated string.
+- `b`: second terminated string.
 
-Returns: the difference of the first mismatching lowercase bytes, or zero when equal.
+Returns: lowercased a byte minus lowercased b byte at the stopping position, 0 when equal.
 
 ### XPlus_FindLastCharacter
 
@@ -371,14 +391,14 @@ Finds the last occurrence of a character in a string, like strrchr.
 
 Behavior:
 
-- Points at the final occurrence of a character in a string, or at nothing when it is absent.
+- Walks to the terminator and searches backward; no side effects.
 
 Parameters:
 
-- `s`: string to search.
-- `c`: character to find.
+- `s`: NUL-terminated string.
+- `c`: character to find, truncated to 8 bits; 0 finds the terminator.
 
-Returns: a pointer to it, or 0 when it does not occur.
+Returns: a pointer to the occurrence, or 0 when there is none.
 
 ### XPlus_UppercaseString
 
@@ -386,17 +406,17 @@ Returns: a pointer to it, or 0 when it does not occur.
 u8 *XPlus_UppercaseString(u8 *string);
 ```
 
-Converts a NUL-terminated string to ASCII upper case in place.
+Converts the ASCII lower case letters of a string to upper case in place.
 
 Behavior:
 
-- Turns every lower case letter of a string into upper case where it stands.
+- Rewrites 'a' to 'z' up to the terminator; other bytes stay.
 
 Parameters:
 
-- `string`: string to convert, or 0.
+- `string`: NUL-terminated string, or 0.
 
-Returns: the string, or 0 for a null string.
+Returns: string; 0 for a null argument.
 
 ### XPlus_LowercaseString
 
@@ -404,17 +424,17 @@ Returns: the string, or 0 for a null string.
 u8 *XPlus_LowercaseString(u8 *string);
 ```
 
-Converts a NUL-terminated string to ASCII lower case in place.
+Converts the ASCII upper case letters of a string to lower case in place.
 
 Behavior:
 
-- Turns every upper case letter of a string into lower case where it stands.
+- Rewrites 'A' to 'Z' up to the terminator; other bytes stay.
 
 Parameters:
 
-- `string`: string to convert, or 0.
+- `string`: NUL-terminated string, or 0.
 
-Returns: the string, or 0 for a null string.
+Returns: string; 0 for a null argument.
 
 ### XPlus_FindPatternEnd
 
@@ -422,18 +442,20 @@ Returns: the string, or 0 for a null string.
 u8 *XPlus_FindPatternEnd(u8 *text, u8 *pattern);
 ```
 
-Searches a string for a pattern and gives the position just past the first match.
+Original bug: The search never backtracks after a partial match, so it misses occurrences that start inside it, such as "aab" in "aaab".
+
+Searches text for a pattern and returns the position just past the match found.
 
 Behavior:
 
-- Locates a pattern inside a string and points just after its first occurrence, or at nothing when it is absent.
+- Skips to the pattern's first character, matches forward and, on a mismatch, resumes at the mismatching byte; no side effects.
 
 Parameters:
 
-- `text`: string to search.
-- `pattern`: pattern to find.
+- `text`: NUL-terminated string to search.
+- `pattern`: NUL-terminated pattern; an empty pattern matches at the end of a non-empty text.
 
-Returns: the position after the match, or 0 when there is none.
+Returns: the byte after the match, or 0 when none is found or text is empty.
 
 ### XPlus_UppercaseCharacter
 
@@ -441,17 +463,17 @@ Returns: the position after the match, or 0 when there is none.
 int XPlus_UppercaseCharacter(int c);
 ```
 
-Converts a lowercase ASCII letter to uppercase.
+Converts a lower case ASCII letter to upper case, like toupper.
 
 Behavior:
 
-- Returns the capital form of a letter and any other character unchanged.
+- Pure computation; no side effects.
 
 Parameters:
 
-- `c`: character to convert.
+- `c`: character code.
 
-Returns: the converted character, or c unchanged.
+Returns: the upper case letter for 'a' to 'z', otherwise c.
 
 ### XPlus_LowercaseCharacter
 
@@ -459,17 +481,17 @@ Returns: the converted character, or c unchanged.
 int XPlus_LowercaseCharacter(int c);
 ```
 
-Converts an uppercase ASCII letter to lowercase.
+Converts an upper case ASCII letter to lower case, like tolower.
 
 Behavior:
 
-- Returns the small form of a letter and any other character unchanged.
+- Pure computation; no side effects.
 
 Parameters:
 
-- `c`: character to convert.
+- `c`: character code.
 
-Returns: the converted character, or c unchanged.
+Returns: the lower case letter for 'A' to 'Z', otherwise c.
 
 ### XPlus_ParseDecimalInteger
 
@@ -477,17 +499,17 @@ Returns: the converted character, or c unchanged.
 s32 XPlus_ParseDecimalInteger(u8 *text);
 ```
 
-Parses a signed decimal integer, skipping leading spaces and one optional sign, like atoi.
+Parses a signed decimal integer from text, like atoi.
 
 Behavior:
 
-- Reads a whole number, with an optional sign, from the start of a string and returns its value.
+- Skips leading spaces, takes one optional '-' or '+' and accumulates digits until the first other byte. Overflow is not detected.
 
 Parameters:
 
-- `text`: text to parse.
+- `text`: NUL-terminated text to parse.
 
-Returns: the parsed value.
+Returns: the parsed value, 0 when no digits follow.
 
 ### XPlus_FormatDecimalInteger
 
@@ -495,16 +517,18 @@ Returns: the parsed value.
 void XPlus_FormatDecimalInteger(s32 n, char *s);
 ```
 
-Formats a signed integer as a NUL-terminated decimal string.
+Original bug: The value -2147483648 cannot be negated and produces a single non-digit character after the '-'.
+
+Writes a signed integer as decimal text.
 
 Behavior:
 
-- Writes a whole number as decimal text with a terminator into the caller's buffer.
+- Stores the digits in reverse with a leading '-' for negatives, reverses them in place and terminates the string.
 
 Parameters:
 
 - `n`: value to format.
-- `s`: buffer that receives the text.
+- `s`: destination of at least 12 bytes.
 
 ### XPlus_CopyBytes
 
@@ -512,19 +536,19 @@ Parameters:
 void *XPlus_CopyBytes(void *destination, const void *source, s32 bytes);
 ```
 
-Copies bytes through the overlap-safe move, doing nothing for a zero count.
+Copies bytes between possibly overlapping blocks through XPlus_MoveMemory.
 
 Behavior:
 
-- Copies a number of bytes from one block to another and returns the destination. A zero count copies nothing.
+- Does nothing when bytes is 0.
 
 Parameters:
 
-- `destination`: destination buffer.
-- `source`: source buffer.
-- `bytes`: number of bytes to copy.
+- `destination`: destination block.
+- `source`: source block.
+- `bytes`: number of bytes; MUST NOT be negative.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_FillBytes
 
@@ -532,19 +556,19 @@ Returns: the destination.
 void *XPlus_FillBytes(void *destination, int value, u32 count);
 ```
 
-Fills bytes with a value, byte by byte up to word alignment, then by words, then the tail.
+Sets a number of bytes of a block to one value, like memset.
 
 Behavior:
 
-- Sets a number of bytes of a block to one value and returns the block.
+- Writes single bytes up to a word boundary, then whole words while more than 4 bytes remain, then the last bytes singly.
 
 Parameters:
 
-- `destination`: buffer to fill.
-- `value`: byte value.
-- `count`: number of bytes.
+- `destination`: block to fill.
+- `value`: value to store; only the low 8 bits are used.
+- `count`: number of bytes; 0 writes nothing.
 
-Returns: the destination.
+Returns: destination.
 
 ### XPlus_FindByte
 
@@ -552,19 +576,19 @@ Returns: the destination.
 u8 *XPlus_FindByte(u8 *buffer, s32 value, s32 length);
 ```
 
-Searches a buffer for a byte.
+Finds the first byte of a buffer equal to a value, like memchr.
 
 Behavior:
 
-- Points at the first byte of a buffer that equals the value, or at nothing when it is absent.
+- Scans forward; no side effects.
 
 Parameters:
 
-- `buffer`: buffer to search.
-- `value`: byte to find.
-- `length`: number of bytes to search.
+- `buffer`: bytes to search.
+- `value`: byte to find; only the low 8 bits are used.
+- `length`: number of bytes to search; MUST NOT be negative.
 
-Returns: a pointer to the first match, or 0 when none is found.
+Returns: a pointer to the match, or 0 when there is none.
 
 ### XPlus_CompareMemory
 
@@ -572,19 +596,23 @@ Returns: a pointer to the first match, or 0 when none is found.
 s32 XPlus_CompareMemory(u8 *a, u8 *b, s32 count);
 ```
 
-Compares two buffers, by words while both are aligned and then by bytes.
+Original bug: On a word mismatch both pointers are moved back one word before the byte comparison. A mismatch in the first word therefore compares the 4 bytes before each buffer, and a difference there decides the result.
+
+Pointer hazard: Such a mismatch reads memory before a and b.
+
+Orders two blocks of bytes, like memcmp.
 
 Behavior:
 
-- Orders two byte blocks, giving zero when they hold the same bytes.
+- When count is at least 4 and both pointers are word aligned, skips equal words first, then compares the remaining bytes unsigned; otherwise compares byte by byte.
 
 Parameters:
 
-- `a`: first buffer.
-- `b`: second buffer.
+- `a`: first block.
+- `b`: second block.
 - `count`: number of bytes to compare.
 
-Returns: -1, 0 or 1 by the first differing byte.
+Returns: -1 when a sorts first, 1 when b does, 0 when equal.
 
 ### XPlus_UpdateCrc32
 
@@ -592,17 +620,17 @@ Returns: -1, 0 or 1 by the first differing byte.
 u32 XPlus_UpdateCrc32(u8 *data, u32 length, u32 crc);
 ```
 
-Computes a CRC-32 over a buffer, continuing from a previous value.
+Computes the reflected CRC-32 (polynomial 0xEDB88320) of a buffer, continuing a previous value.
 
 Behavior:
 
-- Folds a buffer into a running CRC-32 checksum, so data can be checked in several pieces.
+- Rebuilds the 256-entry table on the stack (1 KB) on every call and inverts crc on entry and exit, so results chain across calls.
 
 Parameters:
 
 - `data`: bytes to checksum.
 - `length`: number of bytes.
-- `crc`: previous CRC value.
+- `crc`: result of the previous call, or 0 to start.
 
 Returns: the updated CRC.
 
@@ -612,16 +640,16 @@ Returns: the updated CRC.
 void XPlus_BuildPath(u8 *path, u8 *drive, u8 *directory, u8 *name, u8 *extensionArg);
 ```
 
-Builds a path from drive, directory, file name and extension, adding the separator and dot when they are missing.
+Assembles a path from drive, directory, file name and extension, like _makepath.
 
 Behavior:
 
-- Assembles a file path from its parts, adding the separators between them where they are missing.
+- Writes the first drive character and ':', the directory followed by '\\' unless it ends in '/' or '\\', the name, then '.' unless the extension begins with one, and the extension. Null or empty parts are skipped and the result is terminated.
 
 Parameters:
 
-- `path`: buffer that receives the path.
-- `drive`: drive letter string, or 0.
+- `path`: destination large enough for all parts; no bounds check.
+- `drive`: drive string, or 0; only its first character is used.
 - `directory`: directory string, or 0.
 - `name`: file name, or 0.
 - `extensionArg`: extension, or 0.
@@ -632,15 +660,15 @@ Parameters:
 void XPlus_InitializeSemaphore(void *messageSemaphore);
 ```
 
-Creates a one slot message queue and posts one message, so it starts available.
+Sets up a message queue as a binary semaphore that starts free.
 
 Behavior:
 
-- Creates a semaphore that is free to take straight away.
+- Creates a one-slot queue using the message word inside the structure and sends it the message 1.
 
 Parameters:
 
-- `messageSemaphore`: semaphore storage.
+- `messageSemaphore`: MessageSemaphore storage, which MUST outlive every use.
 
 ### XPlus_AcquireSemaphore
 
@@ -648,15 +676,15 @@ Parameters:
 void XPlus_AcquireSemaphore(s32 queue);
 ```
 
-Waits for and takes the semaphore's message.
+Takes the semaphore, waiting until it is free.
 
 Behavior:
 
-- Blocks the calling thread until the semaphore is free, then takes it.
+- Blocks the calling thread on the queue and stores the received message 24 bytes past its start.
 
 Parameters:
 
-- `queue`: semaphore storage address.
+- `queue`: address of an initialized MessageSemaphore.
 
 ### XPlus_ReleaseSemaphore
 
@@ -664,15 +692,15 @@ Parameters:
 void XPlus_ReleaseSemaphore(s32 *queue);
 ```
 
-Posts a message to the semaphore.
+Gives the semaphore back.
 
 Behavior:
 
-- Gives the semaphore back so a waiting thread can take it.
+- Sends the message 1 with blocking, which may wake a waiting thread. Releasing a semaphore that is already free blocks the caller until it is taken.
 
 Parameters:
 
-- `queue`: semaphore queue.
+- `queue`: initialized semaphore queue.
 
 ---
 
