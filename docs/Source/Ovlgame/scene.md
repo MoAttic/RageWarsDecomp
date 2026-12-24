@@ -14,7 +14,11 @@ Source: `Source/Ovlgame/scene.c`
 struct PlacedObjectKeys
 ```
 
-No docblock yet.
+Section 0 of the placed object table: one key per placed object.
+
+Behavior:
+
+- Keys MUST be in the same order as the objects of section 1.
 
 ### struct PlacedObjectList
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PlacedObjectList
 ```
 
-No docblock yet.
+Section 1 of the placed object table: the placed objects.
+
+Behavior:
+
+- Objects MUST be in the same order as the keys of section 0.
 
 ## Functions
 
@@ -353,15 +361,15 @@ Parameters:
 void Scene_DispatchSelectedEntityKinds(Level *level);
 ```
 
-Dispatches the enabled trigger of every item of kind 1, 2, 4 or 10 in both item tables.
+Dispatches the load time triggers of both record arrays.
 
 Behavior:
 
-- The enabled triggers of the items of kinds 1, 2, 4 and 10 are run once.
+- MUST dispatch the enabled trigger of every record with activation code 1, 2, 4 or 10. Cinema playback is flagged off for the duration and on afterwards.
 
 Parameters:
 
-- `level`: Level whose item tables are walked.
+- `level`: world whose two record arrays are walked
 
 ### Scene_DispatchAndRecycleQueuedTriggers
 
@@ -369,15 +377,15 @@ Parameters:
 void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene);
 ```
 
-Dispatches each queued trigger link and moves its entry from the active list to the spare list.
+Runs every queued trigger and recycles its timer entry.
 
 Behavior:
 
-- Every queued trigger is run, and its entry is returned to the spare list.
+- MUST dispatch each active entry and MUST move it to the free list.
 
 Parameters:
 
-- `scene`: Trigger queue owner with the active and spare lists.
+- `scene`: world owning the trigger timer lists
 
 ### Scene_RelocateParticleEffectData
 
@@ -402,16 +410,16 @@ Parameters:
 void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle);
 ```
 
-Scales the value fields of kind 1 and kind 11 definition entries by the definition scale.
+Scales actor definition dimensions after unpacking.
 
 Behavior:
 
-- The values of the definition entries of kinds 1 and 11 are scaled by the definition scale once after unpacking.
+- MUST act only when unpacking completes now, and MUST scale the dimensions of kind 1 and kind 11 definitions. MUST NOT change other kinds.
 
 Parameters:
 
-- `requestOwner`: Request owner, unused.
-- `handle`: Resource handle of the unpacked definition data.
+- `requestOwner`: unused
+- `handle`: resource handle of the definition pack
 
 ### Scene_ResolveFrameItemReferences
 
@@ -419,16 +427,16 @@ Parameters:
 void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***handle);
 ```
 
-Replaces each frame slot's item index with a pointer into the model bank item table, or null.
+Turns route frame item indexes into item pointers.
 
 Behavior:
 
-- Frame slots point at their items in the model bank after unpacking, or at nothing when they have none.
+- MUST act only when unpacking completes now. Each index inside the bank MUST become an item pointer and every other index null. MUST store the pack as the world route set.
 
 Parameters:
 
-- `scene`: Trigger queue owner whose model bank is read and that stores the frame data.
-- `handle`: Resource handle of the unpacked frame data.
+- `scene`: world whose model section holds the item bank
+- `handle`: resource handle of the route pack
 
 ---
 

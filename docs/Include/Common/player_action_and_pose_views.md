@@ -14,11 +14,11 @@ Source: `Include/Common/player_action_and_pose_views.h`
 struct PlayerRangedPitchLimits
 ```
 
-No docblock yet.
+Pose definition that pitches the body by the player's aim.
 
 Behavior:
 
-- Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
+- Events outside the first and last index MUST be left unpitched.
 
 ### struct Actor126
 
@@ -26,11 +26,11 @@ Behavior:
 struct Actor126
 ```
 
-No docblock yet.
+Player drawn with a force marker.
 
 Behavior:
 
-- Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
+- The marker offset MAY change only the render flags, hold time and kick yaw of the player.
 
 ### struct Object126
 
@@ -38,11 +38,11 @@ Behavior:
 struct Object126
 ```
 
-No docblock yet.
+Actor used as the force marker object.
 
 Behavior:
 
-- Overlays a positioned object to expose its x and y coordinates and its angle.
+- The marker MUST move only in the ground plane and turn about the vertical axis.
 
 ## Functions
 

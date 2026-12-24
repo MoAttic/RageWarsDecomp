@@ -4,15 +4,16 @@
 #include "Common/weapon_unlock_presets.h"
 #include "Achieve/weapon_unlock_records.h"
 typedef struct PresetTable PresetTable;
+
 /**
- * Table of preset rows of a level.
- * @behavior The preset reader finds the rows of presets behind the table header through this layout.
+ * Per level data record with its weapon preset rows.
+ * @behavior Readers MUST treat the preset rows as starting right after the weapon ids.
  */
 struct PresetTable {
-    u16 reservedHalf;
-    u16 challengeNumber;
-    u8 characterKind;
-    u16 weaponItemIds[8];
-    PresetRow rows[1];
+    u16 reservedHalf; /* not read by the game code */
+    u16 challengeNumber; /* number that selects the level's challenge text */
+    u8 characterKind; /* character of the trial */
+    u16 weaponItemIds[8]; /* item ids of the trial weapons, 1219 and above */
+    PresetRow rows[1]; /* preset rows, 20 presets each */
 };
 #endif

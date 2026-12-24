@@ -18,7 +18,7 @@ One row of the special pickup table.
 
 Behavior:
 
-- A special pickup row gives its text per language, its id, its sound and its event.
+- Collecting the pickup SHOULD show its text, play its sound and raise its event.
 
 ## Functions
 

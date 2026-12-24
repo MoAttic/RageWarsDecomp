@@ -4,18 +4,14 @@
 #include "Common/hud_effects.h"
 typedef struct LoadedImageTable LoadedImageTable;
 
-
-
-
-
 /**
- * Loaded image resource: an eight-byte header followed by count eight-byte entries. Header bytes +2..+7 still require resource-format provenance.
- * @behavior The on screen code reads the entry count and the entries of a loaded image resource from this table.
+ * Loaded image resource: an eight byte header followed by eight byte entries.
+ * @behavior Readers MUST NOT index past the entry count. Header bytes 2 to 7 have no known reader.
  */
 struct LoadedImageTable {
-    s16 count;
+    s16 count; /* number of entries */
     u8 pad2[6];
-    ImageTableEntry entries[0];
+    ImageTableEntry entries[0]; /* one record per image */
 };
 
 /* Packed intensity font pixels installed by the resource loader. */
@@ -23,34 +19,36 @@ extern u8 *g_onScreenFontTexture;
 
 /**
  * One tile block of a texture.
- * @behavior The tile loader reads the width and height of the block and then its pixels.
+ * @behavior The tile loader MUST read width times height pixels from the block.
  */
 typedef struct TextureTileBlock {
-    u32 width;
-    u32 height;
-    u8 pixels[0]; /* Tile pixels follow the eight-byte width/height header. */
+    u32 width; /* texels */
+    u32 height; /* texels */
+    u8 pixels[0]; /* tile pixels follow the header */
 } TextureTileBlock;
+
 /**
  * Grid of texture tile blocks.
- * @behavior The tile loader reads the columns, rows and blocks of the grid through this layout.
+ * @behavior Blocks MUST be read row by row, columns times rows in total.
  */
 typedef struct TextureTileGrid {
-    u16 columns;
-    u16 rows;
-    u32 reserved;
-    u8 blocks[1];
+    u16 columns; /* blocks across */
+    u16 rows; /* blocks down */
+    u32 reserved; /* not read by the tile loader */
+    u8 blocks[1]; /* consecutive tile blocks */
 } TextureTileGrid;
 struct Hud;
 void OnScreen_DrawStatusBar(struct Hud *hud, s32 which);
 struct COverlay;
 void OnScreen_UpdateMoverScript(struct COverlay *m);
+
 /**
- * Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
- * @behavior The on screen code reads the resolved image data and its resource tag through this layout.
+ * Image payload resolved from an image table entry.
+ * @behavior The tag MUST select how the data is decoded.
  */
 typedef struct ResolvedImageResource {
-    u8 *data;
-    u8 type;
+    u8 *data; /* image bytes */
+    u8 type; /* resource tag */
 } ResolvedImageResource;
 /* Byte sizes of one tile image of the given number of texels, and the step from one tile image to the next. */
 

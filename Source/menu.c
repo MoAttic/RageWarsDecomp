@@ -421,12 +421,15 @@ s32 Menu_CreateEuropeanSettingsPage(void) {
 #else
 #define MENU_RESOURCE_ID(id) (id)
 #endif
-/* Game-options screen state (0x10 bytes, rev1 SliderScreen in FRONTEND/80423280_30.CPP). */
+/**
+ * State of the game options screen, 0x10 bytes.
+ * @behavior The screen handlers MUST read their widgets from this record while the screen is open.
+ */
 typedef struct GameOptionsScreen {
-    void *slider;
-    void *firstList;
-    void *secondList;
-    s32 state;
+    void *slider; /* slider widget */
+    void *firstList; /* first option list */
+    void *secondList; /* second option list */
+    s32 state; /* screen state */
 } GameOptionsScreen;
 /* PAL Frontend_CreateGameOptionsScreen: the list labels come from the per-language tables. */
 /**

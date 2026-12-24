@@ -8,11 +8,13 @@ typedef struct ItemOvlSceneDispatchSelectedEntityKinds ItemOvlSceneDispatchSelec
 
 
 struct ItemOvlSceneDispatchSelectedEntityKinds;
+
 /**
- * @behavior Partial view of a selected scene entity that exposes its kind byte.
+ * World trigger whose activation code selects dispatch.
+ * @behavior Only activation codes 1, 2, 4 and 10 MUST be dispatched at load.
  */
 struct ItemOvlSceneDispatchSelectedEntityKinds {
-    WorldTrigger trigger;
+    WorldTrigger trigger; /* the trigger record */
 };
 
 struct Level;

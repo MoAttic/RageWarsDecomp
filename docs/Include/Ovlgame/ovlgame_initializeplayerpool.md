@@ -14,11 +14,11 @@ Source: `Include/Ovlgame/ovlgame_initializeplayerpool.h`
 struct PlayerSpawnActivationActor
 ```
 
-Player fields used to activate a spawn.
+Player being activated at a spawn point.
 
 Behavior:
 
-- Spawn activation reads the part and the two effect blocks of the player through this layout.
+- Activation MUST mark the profile before the round reset.
 
 ### struct MenuPlayerPoolRecord
 
@@ -26,11 +26,11 @@ Behavior:
 struct MenuPlayerPoolRecord
 ```
 
-A 0x44-byte record: three leading words, two lists of 0x16DC/0x16E0-linked nodes, four trailing words.
+Menu player pool of 0x44 bytes.
 
 Behavior:
 
-- The menu player pool keeps its player counts, free and active lists and flags in this record.
+- A reset MUST empty both lists and clear every counter.
 
 ## Functions
 

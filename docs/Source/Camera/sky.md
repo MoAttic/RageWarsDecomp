@@ -102,21 +102,21 @@ Parameters:
 void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale, f32 offset0, f32 offset1, f32 offset2);
 ```
 
-Initializes an effect from its definition, locating its texture and clearing its angles, timer and velocity.
+Initializes a sky layer record from its definition.
 
 Behavior:
 
-- A new sky effect takes its texture and look from its definition and starts at rest.
+- MUST locate the texture named by the definition and MUST clear the scroll offsets, throttle and phase.
 
 Parameters:
 
-- `effect`: Effect record to initialize.
-- `definition`: Definition whose first value is the texture id.
-- `mask`: Effect mask bit.
-- `scale`: Scale of the effect.
-- `offset0`: First offset.
-- `offset1`: Second offset.
-- `offset2`: Third offset.
+- `effect`: layer record to fill
+- `definition`: layer definition; its first halfword is the texture id
+- `mask`: effect mask bit of the layer
+- `scale`: phase scale
+- `offset0`: texture scale
+- `offset1`: depth trim
+- `offset2`: opacity
 
 ### Sky_UpdateRotor
 
@@ -124,22 +124,22 @@ Parameters:
 s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boost, Host *host);
 ```
 
-Updates a rotor: its throttle rises or falls by the descriptor rate, its phase and angles advance and its speed is set from the descriptor and the host.
+Advances one sky rotor.
 
 Behavior:
 
-- A rotor spins up or down toward its target speed, and a boost makes it spin faster.
+- MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and angles, wrapping the angles. MUST set the speed from the base speed plus boost, host height or fallback.
 
 Parameters:
 
-- `rotor`: Rotor to update.
-- `mask`: Control mask, the throttle rises while the rotor mask bit is held.
-- `fallback`: Speed used by descriptors with flag 2.
-- `boosting`: Nonzero to add the boost while the host is not stalled.
-- `boost`: Speed added when boosting.
-- `host`: Host whose speed and stalled flag are read.
+- `rotor`: rotor to update
+- `mask`: active effect mask
+- `fallback`: speed added for descriptors with flag 2
+- `boosting`: nonzero to add the boost while bob is not suppressed
+- `boost`: speed added when boosting
+- `host`: camera that hosts the rotor
 
-Returns: 1 once the throttle has fallen to zero, otherwise 0 while active.
+Returns: 1 once an inactive rotor has no throttle, otherwise 0.
 
 ### Sky_AllocateEffectNode
 

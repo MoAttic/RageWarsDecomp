@@ -164,18 +164,18 @@ Parameters:
 void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green, s8 *blue);
 ```
 
-Returns the effect color channels masked to 0xF8, or black when the monochrome option flag is set.
+Reads the camera clear color at display precision.
 
 Behavior:
 
-- The caller gets a screen effect color trimmed to the display's precision, or black when monochrome is on.
+- MUST output black while option flag 0x4000 is set, and otherwise each channel masked to 0xF8.
 
 Parameters:
 
-- `threeChannels`: Source color channels.
-- `red`: Receives the red channel.
-- `green`: Receives the green channel.
-- `blue`: Receives the blue channel.
+- `threeChannels`: camera that supplies the color
+- `red`: receives red
+- `green`: receives green
+- `blue`: receives blue
 
 ### Gsky_ProjectToScreen
 

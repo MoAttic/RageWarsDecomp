@@ -190,12 +190,12 @@ void Gsky_StartFade(void *camera, s32 requestedFadeMode, s32 startValue, s32 end
 
 
 /**
- * Returns the effect color channels masked to 0xF8, or black when the monochrome option flag is set.
- * @param threeChannels Source color channels.
- * @param red Receives the red channel.
- * @param green Receives the green channel.
- * @param blue Receives the blue channel.
- * @behavior The caller gets a screen effect color trimmed to the display's precision, or black when monochrome is on.
+ * Reads the camera clear color at display precision.
+ * @behavior MUST output black while option flag 0x4000 is set, and otherwise each channel masked to 0xF8.
+ * @param threeChannels camera that supplies the color
+ * @param red receives red
+ * @param green receives green
+ * @param blue receives blue
  */
 void Gsky_GetMaskedEffectColor(ThreeChannels *threeChannels, s8 *red, s8 *green, s8 *blue) {
     if (g_gameSettings.flags & 0x4000) {

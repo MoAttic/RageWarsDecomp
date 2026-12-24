@@ -14,11 +14,11 @@ Source: `Include/Multi/initial_layouts.h`
 struct HolderMultiResetPlayerGameOverTimer
 ```
 
-Holder of the game over timer owner.
+Game over menu whose second entry is hidden by the timer reset.
 
 Behavior:
 
-- The timer reset reaches its owner through this layout.
+- The reset MUST clear only the highlight bit of that entry.
 
 ## Functions
 

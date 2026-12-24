@@ -4,12 +4,13 @@
 #include "Menu/built_menu.h"
 
 #if (defined(VERSION_EU) || defined(VERSION_EU_X))
+
 /**
- * Holder of the game over timer owner.
- * @behavior The timer reset reaches its owner through this layout.
+ * Game over menu whose second entry is hidden by the timer reset.
+ * @behavior The reset MUST clear only the highlight bit of that entry.
  */
 typedef struct HolderMultiResetPlayerGameOverTimer {
-    struct MenuBuildState menu;
+    struct MenuBuildState menu; /* entries[1].flags is changed */
 } HolderMultiResetPlayerGameOverTimer;
 #endif
 #endif

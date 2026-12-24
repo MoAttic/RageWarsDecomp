@@ -31,12 +31,12 @@ static inline s32 Multi_HasItemSlot(struct Player *player, s32 type, s32 index) 
 }
 
 /**
- * Draws an item sprite in the player item list, full white when the player holds it and dimmed when not.
- * @param item Item view carrying the definition and the sprite resource.
- * @param box Option box giving the sprite position and scale.
- * @param direction Draw direction, unused.
- * @param context Holder with the player and the fade and alpha scales.
- * @behavior The player's item list shows each item bright when the player holds it and dim when not.
+ * Draws an item icon of the player item list, bright when held and dimmed when not.
+ * @behavior MUST take the fade and alpha from the menu. Types other than 4350 and 4500 draw dimmed. Appends display list commands and sets sprite mode once.
+ * @param item entry with the sprite resource and availability definition
+ * @param box icon position and scale
+ * @param direction unused
+ * @param context menu whose player word points to the player
  */
 void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context) {
     struct MenuBuildItem *def = item->definition;
@@ -86,11 +86,11 @@ void Multi_EmptyItemHook(void) {
 /* Reports whether an item is available to the player: for item type 0x10FE its index 0-2 must be below the player's count at 0x64D and 3-5 (less three) below the count at 0x64E, and for type 0x1194 the player's flag byte at 0x644 for the index must be set; any other type or index gives zero. */
 
 /**
- * Reports whether an item is available to the player: type 4350 indices 0-5 against the player's two counts, type 4500 against its flag table.
- * @param item Item view carrying the definition to test.
- * @param holder Holder with the player whose inventory is read.
- * @return 1 when the item is available, otherwise 0.
- * @behavior A caller learns whether the player holds an item of the two item kinds, by count or by flag.
+ * Tests whether the menu player holds an item.
+ * @behavior Type 4350 MUST compare indices 0 to 2 and 3 to 5 with the two item counts; type 4500 MUST read the item flag table. Changes no state.
+ * @param item entry with the availability type and index
+ * @param holder menu whose player word points to the player
+ * @return 1 when held, otherwise 0.
  */
 s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiIsPlayerItemAvailable *holder) {
     struct MenuBuildItem *def = item->definition;

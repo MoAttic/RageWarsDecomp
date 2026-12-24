@@ -4,28 +4,29 @@
 #include "Common/runtime_declarations.h"
 #include "Render/animation_frame_and_ribbon_views.h"
 struct EffectColorContribution;
+
 /**
- * Color contribution of a timed effect.
- * @behavior The effect code reads the alpha, auxiliary alpha and color channels through this layout.
+ * Animator read as a menu model color contribution.
+ * @behavior The color channels MUST count only while the animator alpha is nonzero; the scalar value always counts.
  */
 struct EffectColorContribution {
-    struct Animator animator;
+    struct Animator animator; /* source of color, alpha and auxiliary value */
 };
 
 /**
- * Sprite of an image.
- * @behavior The sprite code keeps the format, data pointers, size, extents and step of the sprite in this record.
+ * Loaded sprite image.
+ * @behavior Sprite drawing MUST use the format and data pointers that match the stored size.
  */
 struct GameSprite {
-    s32 format;
-    char *data;
-    s32 primaryData;
-    s32 secondaryData;
-    f32 width;
-    f32 height;
-    f32 extentX;
-    f32 extentY;
-    f32 step;
+    s32 format; /* pixel format of the image */
+    char *data; /* loaded resource block */
+    s32 primaryData; /* address of the first image plane */
+    s32 secondaryData; /* address of the second image plane */
+    f32 width; /* pixels */
+    f32 height; /* pixels */
+    f32 extentX; /* drawn half width */
+    f32 extentY; /* drawn half height */
+    f32 step; /* texture step per screen pixel */
 };
 typedef struct GameSprite GameSprite;
 #endif

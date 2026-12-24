@@ -14,11 +14,11 @@ Source: `Include/System/timed_effect_and_item_menu_views.h`
 struct EffectColorContribution
 ```
 
-Color contribution of a timed effect.
+Animator read as a menu model color contribution.
 
 Behavior:
 
-- The effect code reads the alpha, auxiliary alpha and color channels through this layout.
+- The color channels MUST count only while the animator alpha is nonzero; the scalar value always counts.
 
 ### struct GameSprite
 
@@ -26,11 +26,11 @@ Behavior:
 struct GameSprite
 ```
 
-Sprite of an image.
+Loaded sprite image.
 
 Behavior:
 
-- The sprite code keeps the format, data pointers, size, extents and step of the sprite in this record.
+- Sprite drawing MUST use the format and data pointers that match the stored size.
 
 ## Functions
 

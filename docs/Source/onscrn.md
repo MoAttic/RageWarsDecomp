@@ -14,11 +14,11 @@ Source: `Include/onscrn.h`, `Source/onscrn.c`
 struct LoadedImageTable
 ```
 
-Loaded image resource: an eight-byte header followed by count eight-byte entries. Header bytes +2..+7 still require resource-format provenance.
+Loaded image resource: an eight byte header followed by eight byte entries.
 
 Behavior:
 
-- The on screen code reads the entry count and the entries of a loaded image resource from this table.
+- Readers MUST NOT index past the entry count. Header bytes 2 to 7 have no known reader.
 
 ### struct TextureTileBlock
 
@@ -30,7 +30,7 @@ One tile block of a texture.
 
 Behavior:
 
-- The tile loader reads the width and height of the block and then its pixels.
+- The tile loader MUST read width times height pixels from the block.
 
 ### struct TextureTileGrid
 
@@ -42,7 +42,7 @@ Grid of texture tile blocks.
 
 Behavior:
 
-- The tile loader reads the columns, rows and blocks of the grid through this layout.
+- Blocks MUST be read row by row, columns times rows in total.
 
 ### struct ResolvedImageResource
 
@@ -50,11 +50,11 @@ Behavior:
 struct ResolvedImageResource
 ```
 
-Resolved image payload and its one-byte resource tag; trailing bytes are ABI padding.
+Image payload resolved from an image table entry.
 
 Behavior:
 
-- The on screen code reads the resolved image data and its resource tag through this layout.
+- The tag MUST select how the data is decoded.
 
 ## Functions
 

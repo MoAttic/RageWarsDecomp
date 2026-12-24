@@ -34,18 +34,18 @@ Returns: 1 when the player holds the item, otherwise 0.
 void Multi_DrawPlayerItemAvailability(struct MenuBuildEntry *item, MenuOptionBox *box, s32 direction, struct HolderMultiIsPlayerItemAvailable *context);
 ```
 
-Draws an item sprite in the player item list, full white when the player holds it and dimmed when not.
+Draws an item icon of the player item list, bright when held and dimmed when not.
 
 Behavior:
 
-- The player's item list shows each item bright when the player holds it and dim when not.
+- MUST take the fade and alpha from the menu. Types other than 4350 and 4500 draw dimmed. Appends display list commands and sets sprite mode once.
 
 Parameters:
 
-- `item`: Item view carrying the definition and the sprite resource.
-- `box`: Option box giving the sprite position and scale.
-- `direction`: Draw direction, unused.
-- `context`: Holder with the player and the fade and alpha scales.
+- `item`: entry with the sprite resource and availability definition
+- `box`: icon position and scale
+- `direction`: unused
+- `context`: menu whose player word points to the player
 
 ### Multi_EmptyItemHook
 
@@ -65,18 +65,18 @@ Behavior:
 s32 Multi_IsPlayerItemAvailable(struct MenuBuildEntry *item, struct HolderMultiIsPlayerItemAvailable *holder);
 ```
 
-Reports whether an item is available to the player: type 4350 indices 0-5 against the player's two counts, type 4500 against its flag table.
+Tests whether the menu player holds an item.
 
 Behavior:
 
-- A caller learns whether the player holds an item of the two item kinds, by count or by flag.
+- Type 4350 MUST compare indices 0 to 2 and 3 to 5 with the two item counts; type 4500 MUST read the item flag table. Changes no state.
 
 Parameters:
 
-- `item`: Item view carrying the definition to test.
-- `holder`: Holder with the player whose inventory is read.
+- `item`: entry with the availability type and index
+- `holder`: menu whose player word points to the player
 
-Returns: 1 when the item is available, otherwise 0.
+Returns: 1 when held, otherwise 0.
 
 ### Multi_CreateMenuWithDefaultMusicGain
 

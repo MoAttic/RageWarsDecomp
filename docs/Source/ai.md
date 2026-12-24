@@ -831,16 +831,16 @@ Parameters:
 void Playerai_OffsetActorForForceMarker(Actor126 *actor, Object126 *positionedObject);
 ```
 
-Offsets an actor for a force marker and nudges the marker object along its tilt.
+Offsets a player drawn with a force marker and nudges the marker along its tilt.
 
 Behavior:
 
-- A force marker sits slightly off its player and slides along its tilt while the player is in state fifteen.
+- MUST set the player render flag and marker hold time. While the previous pose is 15 it MUST move and turn the marker actor and MUST clear the kick yaw.
 
 Parameters:
 
-- `actor`: actor drawn with a force marker.
-- `positionedObject`: marker object whose position and angle are moved.
+- `actor`: player that carries the marker
+- `positionedObject`: marker actor; its ground position and yaw in radians are changed
 
 ### Playerai_EvaluateCubicComplement
 
@@ -1013,17 +1013,17 @@ Parameters:
 s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object);
 ```
 
-Reports whether the world record linked to an object has its sixth flag set.
+Tests material bit 0x40 on the area record of an actor.
 
 Behavior:
 
-- A nonzero result means the linked world record carries the flag, and an unlinked object never does.
+- MUST report zero for an actor without a model key or without a matching area record. Changes no state.
 
 Parameters:
 
-- `object`: object holding the link.
+- `object`: actor whose model key selects the area record
 
-Returns: 1 when the flag is set, otherwise 0.
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Playerai_UpdateTeamScore
 

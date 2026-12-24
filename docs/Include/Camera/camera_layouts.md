@@ -14,11 +14,11 @@ Source: `Include/Camera/camera_layouts.h`
 struct TransformWorld
 ```
 
-The world record that holds the camera shake effects.
+Screen message owner seen from its primary camera.
 
 Behavior:
 
-- The camera finds the shake effects that act on a view through this layout.
+- Shake effects acting on a view MUST be taken from the active effect list.
 
 ## Functions
 

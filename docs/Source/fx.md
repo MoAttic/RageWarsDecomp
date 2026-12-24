@@ -38,7 +38,11 @@ Behavior:
 struct FillFade
 ```
 
-No docblock yet.
+Alpha and fade target of the menu model fill.
+
+Behavior:
+
+- Both values MUST be read through one base address.
 
 ## Functions
 
@@ -188,16 +192,16 @@ Returns: out.
 void Fx_DrawBoundedParticleQuads(RibbonWorld *scene, char *view);
 ```
 
-Particle bounds come from g_cameraVolumeBounds. The view parameter is unused.
+Draws the projected impact marks that lie inside the camera volume.
 
 Behavior:
 
-- Projected marks within the camera volume bounds are drawn as textured quads, unless the mark pool is full.
+- MUST draw each mark inside g_cameraVolumeBounds and MUST move each mark outside it to the free list. SHOULD draw nothing when the mark pool is full. Appends display list commands and resets the texture caches.
 
 Parameters:
 
-- `scene`: Ribbon world that holds the projected marks.
-- `view`: Unused view argument.
+- `scene`: ribbon world holding the ten mark cell lists
+- `view`: unused; MAY be any value
 
 ### Fx_DrawRedParticleQuad
 
@@ -424,15 +428,15 @@ Parameters:
 void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution);
 ```
 
-Adds a color contribution onto the menu model fill color.
+Adds an animator color onto the menu model fill color.
 
 Behavior:
 
-- The fill color gains the contribution's channels when it has alpha, and the auxiliary alpha is always added.
+- MUST add red, green, blue and alpha only when the alpha is nonzero, and MUST always add the scalar value to the fifth fill channel. Writes g_menuModelFillColor.
 
 Parameters:
 
-- `contribution`: Contribution to add.
+- `contribution`: animator to add; MUST NOT be null
 
 ### Fx_ClampScalarRange
 

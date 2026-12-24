@@ -14,11 +14,11 @@ Source: `Include/Common/sky_layers.h`
 struct Host
 ```
 
-No docblock yet.
+Camera that hosts a sky rotor.
 
 Behavior:
 
-- Partial view of a sky host actor exposing its stalled flag at offset 0x24 and its speed.
+- A boost MUST apply only while bob is not suppressed; height scaling uses the camera position.
 
 ### struct CROMSkyLayer
 
@@ -26,11 +26,11 @@ Behavior:
 struct CROMSkyLayer
 ```
 
-No docblock yet.
+Sky layer definition loaded from the level.
 
 Behavior:
 
-- Sky layer definition with texture id, tint and environment colors, spin, scale, phase and throttle rates, alpha and flags.
+- Flag 1 MUST scale depth by host height and flag 2 MUST place the layer at the floor limit.
 
 ### struct Effect
 
@@ -38,11 +38,11 @@ Behavior:
 struct Effect
 ```
 
-No docblock yet.
+Sky layer runtime record being initialized.
 
 Behavior:
 
-- Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
+- Initialization MUST clear the scroll, throttle and phase before the layer updates.
 
 ## Functions
 

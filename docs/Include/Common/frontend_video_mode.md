@@ -14,11 +14,11 @@ Source: `Include/Common/frontend_video_mode.h`
 struct FrontendVideoModeParameters
 ```
 
-No docblock yet.
+Parameters of one frontend video mode.
 
 Behavior:
 
-- Holds the parameters of one frontend video mode, namely its width, viewport height, horizontal and vertical offsets and border sizes.
+- Setting a mode MUST apply the size, offsets and borders together.
 
 ### struct FrontendVideoDimensions
 
@@ -26,11 +26,11 @@ Behavior:
 struct FrontendVideoDimensions
 ```
 
-No docblock yet.
+Size of a frontend video mode.
 
 Behavior:
 
-- Holds the width and height of a frontend video mode, followed by five further mode words.
+- Readers MUST step through the mode table by the whole record.
 
 ### struct FrontendScreenViewport
 
@@ -38,11 +38,11 @@ Behavior:
 struct FrontendScreenViewport
 ```
 
-No docblock yet.
+Gameplay camera resized as a screen view.
 
 Behavior:
 
-- Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
+- A video mode change MUST reset the view origin and size of every linked camera.
 
 ### struct VideoViewList
 
@@ -50,11 +50,11 @@ Behavior:
 struct VideoViewList
 ```
 
-No docblock yet.
+Camera group header followed by the default view.
 
 Behavior:
 
-- The list of screen views of a camera group with the group's last mode and layout timer, followed by the default view.
+- The default view MUST be resized even when the linked list is empty.
 
 ## Functions
 

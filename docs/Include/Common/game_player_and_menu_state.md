@@ -14,11 +14,11 @@ Source: `Include/Common/game_player_and_menu_state.h`
 struct GamePlayerAndMenuState
 ```
 
-No docblock yet.
+Player pool record followed by the resident frontend state.
 
 Behavior:
 
-- Game root holding the player records, the linked list of active players and the match globals. The match globals contain the modes block that pickup commands write.
+- The layout MUST match the adjacent pool and frontend objects in memory.
 
 ## Functions
 

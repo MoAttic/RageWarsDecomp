@@ -474,10 +474,10 @@ CQuatern *Fx_BuildUpAxisQuaternion(CQuatern *out, u32 bx, u32 by, u32 bz) {
     return out;
 }
 /**
- * Particle bounds come from g_cameraVolumeBounds. The view parameter is unused.
- * @param scene Ribbon world that holds the projected marks.
- * @param view Unused view argument.
- * @behavior Projected marks within the camera volume bounds are drawn as textured quads, unless the mark pool is full.
+ * Draws the projected impact marks that lie inside the camera volume.
+ * @behavior MUST draw each mark inside g_cameraVolumeBounds and MUST move each mark outside it to the free list. SHOULD draw nothing when the mark pool is full. Appends display list commands and resets the texture caches.
+ * @param scene ribbon world holding the ten mark cell lists
+ * @param view unused; MAY be any value
  */
 void Fx_DrawBoundedParticleQuads(RibbonWorld *scene, char *view) {
     ProjectedMark *particle;
@@ -822,9 +822,9 @@ void Fx_ApplyEffectContribution(EffectContribution *effectContribution) {
 }
 
 /**
- * Adds a color contribution onto the menu model fill color.
- * @param contribution Contribution to add.
- * @behavior The fill color gains the contribution's channels when it has alpha, and the auxiliary alpha is always added.
+ * Adds an animator color onto the menu model fill color.
+ * @behavior MUST add red, green, blue and alpha only when the alpha is nonzero, and MUST always add the scalar value to the fifth fill channel. Writes g_menuModelFillColor.
+ * @param contribution animator to add; MUST NOT be null
  */
 void Fx_AccumulateEffectComponents(struct EffectColorContribution *contribution) {
     if (contribution->animator.alpha != 0.0f) {
@@ -1465,11 +1465,13 @@ void Fx_UpdateAnimatorScript(Animator *a) {
     }
 }
 
-/* Fill colour state: this unit reads the five floats of g_menuModelFillColor[5] as their own symbols; the ROM gives every
- * clamp access its own lui, which only a scalar declaration produces. The fade pair is read through one base. */
+/**
+ * Alpha and fade target of the menu model fill.
+ * @behavior Both values MUST be read through one base address.
+ */
 typedef struct FillFade {
-    f32 alpha;
-    f32 target;
+    f32 alpha; /* fill alpha, 0 to 255 */
+    f32 target; /* fade target, 0 when no fade is set */
 } FillFade;
 #define FILL_FADE ((FillFade *)&g_menuModelFillAlpha)
 
@@ -7547,9 +7549,13 @@ const char s_fadeOutCinemaTextHint[36] =
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Display list and text block of the particle quad setup.
+ * @behavior The leading words MUST run as a display list before the quads are drawn.
+ */
 extern struct ParticleQuadRenderSetup {
-    unsigned int words0[70];
-    char text1[8];
+    unsigned int words0[70]; /* render mode display list */
+    char text1[8]; /* literal text placed after the list */
 } g_particleQuadRenderSetup;
 #endif
 

@@ -24,30 +24,34 @@ struct FrontendScreenViewport;
 typedef struct FrontendScreenViewport FrontendScreenViewport;
 
 struct FrontendVideoModeParameters;
+
 /**
- * @behavior Holds the parameters of one frontend video mode, namely its width, viewport height, horizontal and vertical offsets and border sizes.
+ * Parameters of one frontend video mode.
+ * @behavior Setting a mode MUST apply the size, offsets and borders together.
  */
 struct FrontendVideoModeParameters {
-    int width;
-    int viewportHeight;
-    int offsetX;
-    int offsetY;
-    int borderX;
-    int borderY;
-    int reservedWord;
+    int width; /* framebuffer width */
+    int viewportHeight; /* active height */
+    int offsetX; /* horizontal display offset */
+    int offsetY; /* vertical display offset */
+    int borderX; /* horizontal border removed from the active area */
+    int borderY; /* vertical border removed from the active area */
+    int reservedWord; /* not read by the mode code */
 };
 
 extern int g_frontendVideoModeCounts[];
 
 
 struct FrontendVideoDimensions;
+
 /**
- * @behavior Holds the width and height of a frontend video mode, followed by five further mode words.
+ * Size of a frontend video mode.
+ * @behavior Readers MUST step through the mode table by the whole record.
  */
 struct FrontendVideoDimensions {
-    int width;
-    int height;
-    int rest[5];
+    int width; /* pixels */
+    int height; /* pixels */
+    int rest[5]; /* remaining mode words */
 };
 
 extern int g_geometryTextureFilterOverride;
@@ -55,26 +59,29 @@ extern int g_geometryTextureFilterOverride;
 struct Shared_PakMenu;
 
 struct FrontendScreenViewport;
+
 /**
- * @behavior Views a frontend screen viewport as a linked list node, exposing its width, height and x and y position.
+ * Gameplay camera resized as a screen view.
+ * @behavior A video mode change MUST reset the view origin and size of every linked camera.
  */
 struct FrontendScreenViewport {
-    GameplayCamera camera;
+    GameplayCamera camera; /* the camera whose view rectangle changes */
 };
 
 /**
- * @behavior The list of screen views of a camera group with the group's last mode and layout timer, followed by the default view.
+ * Camera group header followed by the default view.
+ * @behavior The default view MUST be resized even when the linked list is empty.
  */
 struct VideoViewList {
-    FrontendScreenViewport *head;
-    FrontendScreenViewport *tail;
-    s32 previousOffset;
-    s32 nextOffset;
-    s32 count;
-    u32 lastMode;
-    s32 layoutTimer;
-    s32 alignmentWord;
-    FrontendScreenViewport defaultView;
+    FrontendScreenViewport *head; /* first linked view */
+    FrontendScreenViewport *tail; /* last linked view */
+    s32 previousOffset; /* list link offset */
+    s32 nextOffset; /* list link offset */
+    s32 count; /* linked views */
+    u32 lastMode; /* camera mode of the last layout */
+    s32 layoutTimer; /* time left in a layout change */
+    s32 alignmentWord; /* aligns the default view */
+    FrontendScreenViewport defaultView; /* view used without split screen */
 };
 
 

@@ -14,11 +14,11 @@ Source: `Include/Common/level.h`
 struct ItemOvlSceneDispatchSelectedEntityKinds
 ```
 
-No docblock yet.
+World trigger whose activation code selects dispatch.
 
 Behavior:
 
-- Partial view of a selected scene entity that exposes its kind byte.
+- Only activation codes 1, 2, 4 and 10 MUST be dispatched at load.
 
 ## Functions
 

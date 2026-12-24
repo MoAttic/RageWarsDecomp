@@ -9,26 +9,29 @@ typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 struct Arg1Struct;
 struct ControllerPakDialogContext;
 struct PakMenuSlot;
+
 /**
- * Holder of the player item availability.
- * @behavior The item availability code reads the player, fade and alpha through this layout.
+ * Menu whose player and fade values drive the item availability icons.
+ * @behavior The menu player word MUST hold a player pointer.
  */
 struct HolderMultiIsPlayerItemAvailable {
-    struct MenuBuildState menu;
+    struct MenuBuildState menu; /* player, openA fade and openB alpha are read */
 };
+
 /**
- * Menu item of multiplayer availability.
- * @behavior The availability code reads the availability state and the item widget through this layout.
+ * Menu whose third entry offers multiplayer.
+ * @behavior The cursor MUST leave the multiplayer entry when it becomes unavailable.
  */
 struct MultiplayerAvailabilityItem {
-    struct MenuBuildState menu;
+    struct MenuBuildState menu; /* selected cursor and entries are changed */
 };
+
 /**
- * Context of the controller pak dialogs.
- * @behavior The pak dialogs read the player and the controller port through this layout.
+ * Menu that opens a Controller Pak dialog.
+ * @behavior The input profile MUST name the port whose pak is used.
  */
 struct ControllerPakDialogContext {
-    struct MenuBuildState menu;
+    struct MenuBuildState menu; /* player and input profile are read */
 };
 extern s32 Initial_RequestTransitionWithPakDisabled(void *owner, struct MenuBuildState *dialog);
 extern s32 Initial_OpenDialogAfterTimerReset(void *owner, struct Arg1Struct *dialog);
@@ -39,12 +42,13 @@ extern void Initial_EnableMenuControllerPak(void *menu);
 extern s32 Initial_ReturnSuccess(void);
 extern void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu);
 extern s32 Initial_RequestSessionTransition(void);
+
 /**
- * Part with an active flag.
- * @behavior Setup code reads whether the part is active through this layout.
+ * Player option record written by match setup.
+ * @behavior Setup MUST mark the record of the controlling player.
  */
 struct Part {
-    AiProfile profile;
+    AiProfile profile; /* loadFlagFirst is set */
 };
 
 #endif

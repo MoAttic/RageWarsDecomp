@@ -14,7 +14,11 @@ Source: `Source/pickup.c`
 struct Shared_MenuAmountColumn
 ```
 
-No docblock yet.
+One column of the menu amount table, 400 bytes apart.
+
+Behavior:
+
+- Indexing by column MUST step over the whole record.
 
 ### struct PowerupEntry
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct PowerupEntry
 ```
 
-No docblock yet.
+One of the three 0x18 byte powerup rows.
+
+Behavior:
+
+- Collecting the item MUST run the handler, which fills the action slot and grants the ammunition.
 
 ## Functions
 
@@ -109,18 +117,18 @@ Returns: 1 when the pickup was taken, otherwise 0.
 s32 Pickup_ApplySpecialPickup(Player *recipient, SpecialPickupDefinition *pickup);
 ```
 
-Special pickup handler. The pickup id selects the effect: match-mode switches (0xBD6, 0xBD7), a random reaction (0xBD8), level progress (0x1389, 0x138A) and health or ammunition bonuses (0x1398..0x13C1). A handled pickup then flashes the view, posts the row text, plays its sound and raises its event.
+Applies a special pickup: match mode switches, a random reaction, level progress, or health and ammunition bonuses.
 
 Behavior:
 
-- Special pickups switch match modes, raise a random reaction or grant progress and bonuses, and handled ones flash and announce.
+- MUST ignore a player with no health. A handled pickup MUST flash the view, post the row text, play its sound and raise its event. MAY change match counters, player inventory and profile progress.
 
 Parameters:
 
-- `recipient`: Player that collects the pickup.
-- `pickup`: Special pickup definition.
+- `recipient`: collecting player
+- `pickup`: special pickup row; ids 3030 to 5057 select the effect
 
-Returns: 1 when handled.
+Returns: 1 when the pickup was handled, otherwise 0.
 
 ### announcePowerup
 

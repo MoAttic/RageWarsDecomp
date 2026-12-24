@@ -93,9 +93,9 @@ void Initial_ProbeMenuControllerPak(struct Shared_PakMenu *menu)
 }
 
 /**
- * Enables the controller pak of the dialog's port.
- * @param menu Dialog context that names the controller.
- * @behavior The pak of that port is switched on and no pak message is pending.
+ * Enables the Controller Pak of the dialog port.
+ * @behavior MUST enable the pak of the port named by the menu input profile and MUST clear the pending pak message.
+ * @param menu controller pak dialog menu; its input MUST NOT be null
  */
 void Initial_EnableMenuControllerPak(void *menu) {
     ControllerPakDialogContext *item = menu;
@@ -107,10 +107,10 @@ void Initial_EnableMenuControllerPak(void *menu) {
 struct List;
 
 /**
- * Marks dialog's inner record's byte tag via Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog, then hands the record and dialog's fields to Menu_OpenDialog; ignores owner.
- * @behavior The pak of the dialog's port is switched on, and the pak enabled dialog opens for that player.
- * @param owner Unused owner.
- * @param dialog Dialog context with the player and the controller slot.
+ * Enables the pak and opens the pak enabled dialog for the player.
+ * @behavior MUST enable the pak of the input port and MUST open the dialog for the menu player with that input.
+ * @param owner unused
+ * @param dialog menu holding the player index and input profile
  * @return Always 1.
  */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
@@ -187,10 +187,10 @@ struct Dialog;
    and returns one. */
 
 /**
- * Starts a match with the controller that pressed A.
- * @param owner Menu owner, unused.
- * @param menu Menu build state that receives the selected controller.
- * @behavior The match becomes a non local game with all players disabled, the first pad that presses A is remembered, and the match transition begins.
+ * Starts a match with the first controller that presses A.
+ * @behavior MUST set a non local game with all eight players disabled and MUST start the match transition. When a controller presses A it MUST record its slot and input and mark the fallback player record. Restores the music gain.
+ * @param owner unused
+ * @param menu menu that receives the chosen input profile
  */
 void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
     Shared_Game *globals;
@@ -221,10 +221,10 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
 }
 
 /**
- * Clears or sets bit 24 of item's record's flags depending on how many of Control_CountConnectedControllers_FrontendUpdateplayercountscreen's four slots are active, and demotes item->availability from state 2 to 1 in the low-count case.
- * @behavior Multiplayer is greyed out when fewer than two controllers are connected, and offered when two or more are.
- * @param owner Unused owner.
- * @param item Menu item that offers multiplayer.
+ * Offers or greys out multiplayer by the number of connected controllers.
+ * @behavior With fewer than two controllers it MUST clear bit 24 of the third entry flags and MUST move a cursor on entry 2 to entry 1. Otherwise it MUST set the bit.
+ * @param owner unused
+ * @param item menu with at least three entries
  * @return Always 0.
  */
 s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item) {
@@ -356,8 +356,8 @@ s32 Initial_OpenInitialDialog(void *first, void *second, void *third) {
 
 /**
  * Restarts the game over timer.
- * @param holder Holder whose owner widget loses its flag.
- * @behavior The game over timer goes back to 120 and the owner widget loses its flag bit.
+ * @behavior MUST set the game over timer to 120 and MUST clear bit 26 of the second entry flags.
+ * @param holder game over menu with at least two entries
  */
 void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holder) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;

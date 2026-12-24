@@ -857,17 +857,23 @@ s32 Scene_FindPlacedObjectsByKey(void *world, s32 kind, s32 key, Shared_Placed *
     }
     return found;
 }
-/* SetN64_GetPackSection sections of Shared_World.placedObjectTable: 0 holds one key per placed object,
-   1 the placed objects in the same order. */
+/**
+ * Section 0 of the placed object table: one key per placed object.
+ * @behavior Keys MUST be in the same order as the objects of section 1.
+ */
 typedef struct PlacedObjectKeys {
-    s32 tag;
-    s32 count;
-    s32 keys[1];
+    s32 tag; /* section tag */
+    s32 count; /* number of keys */
+    s32 keys[1]; /* object kind keys */
 } PlacedObjectKeys;
+/**
+ * Section 1 of the placed object table: the placed objects.
+ * @behavior Objects MUST be in the same order as the keys of section 0.
+ */
 typedef struct PlacedObjectList {
-    s32 tag;
-    s32 count;
-    Shared_Placed objects[1];
+    s32 tag; /* section tag */
+    s32 count; /* number of objects */
+    Shared_Placed objects[1]; /* the objects */
 } PlacedObjectList;
 /**
  * Finds the placed object of the given kind nearest to a position and copies it to the output.
@@ -961,9 +967,9 @@ void Scene_UpdatePendingObjects(Shared_World *pendingWorld) {
 }
 
 /**
- * Dispatches the enabled trigger of every item of kind 1, 2, 4 or 10 in both item tables.
- * @param level Level whose item tables are walked.
- * @behavior The enabled triggers of the items of kinds 1, 2, 4 and 10 are run once.
+ * Dispatches the load time triggers of both record arrays.
+ * @behavior MUST dispatch the enabled trigger of every record with activation code 1, 2, 4 or 10. Cinema playback is flagged off for the duration and on afterwards.
+ * @param level world whose two record arrays are walked
  */
 void Scene_DispatchSelectedEntityKinds(Level *level) {
     s32 i;
@@ -988,9 +994,9 @@ void Scene_DispatchSelectedEntityKinds(Level *level) {
     Cinema_SetPlaybackFlag();
 }
 /**
- * Dispatches each queued trigger link and moves its entry from the active list to the spare list.
- * @param scene Trigger queue owner with the active and spare lists.
- * @behavior Every queued trigger is run, and its entry is returned to the spare list.
+ * Runs every queued trigger and recycles its timer entry.
+ * @behavior MUST dispatch each active entry and MUST move it to the free list.
+ * @param scene world owning the trigger timer lists
  */
 void Scene_DispatchAndRecycleQueuedTriggers(SceneTriggerQueueOwner *scene) {
     EntryOvlSceneDispatchAndRecycleQueuedTriggers *entry;
@@ -1048,10 +1054,10 @@ void Scene_RelocateParticleEffectData(s32 world, void ***handle) {
     }
 }
 /**
- * Scales the value fields of kind 1 and kind 11 definition entries by the definition scale.
- * @param requestOwner Request owner, unused.
- * @param handle Resource handle of the unpacked definition data.
- * @behavior The values of the definition entries of kinds 1 and 11 are scaled by the definition scale once after unpacking.
+ * Scales actor definition dimensions after unpacking.
+ * @behavior MUST act only when unpacking completes now, and MUST scale the dimensions of kind 1 and kind 11 definitions. MUST NOT change other kinds.
+ * @param requestOwner unused
+ * @param handle resource handle of the definition pack
  */
 void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle) {
     f32 scale;
@@ -1095,10 +1101,10 @@ void Scene_ScaleDefinitionFields(s32 requestOwner, void ***handle) {
     }
 }
 /**
- * Replaces each frame slot's item index with a pointer into the model bank item table, or null.
- * @param scene Trigger queue owner whose model bank is read and that stores the frame data.
- * @param handle Resource handle of the unpacked frame data.
- * @behavior Frame slots point at their items in the model bank after unpacking, or at nothing when they have none.
+ * Turns route frame item indexes into item pointers.
+ * @behavior MUST act only when unpacking completes now. Each index inside the bank MUST become an item pointer and every other index null. MUST store the pack as the world route set.
+ * @param scene world whose model section holds the item bank
+ * @param handle resource handle of the route pack
  */
 void Scene_ResolveFrameItemReferences(SceneTriggerQueueOwner *scene, void ***handle) {
     void *obj;

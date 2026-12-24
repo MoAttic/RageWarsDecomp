@@ -735,10 +735,10 @@ void Playerai_EnterStoppedSequenceState(void *player, void *body) {
 }
 
 /**
- * Offsets an actor for a force marker and nudges the marker object along its tilt.
- * @param actor actor drawn with a force marker.
- * @param positionedObject marker object whose position and angle are moved.
- * @behavior A force marker sits slightly off its player and slides along its tilt while the player is in state fifteen.
+ * Offsets a player drawn with a force marker and nudges the marker along its tilt.
+ * @behavior MUST set the player render flag and marker hold time. While the previous pose is 15 it MUST move and turn the marker actor and MUST clear the kick yaw.
+ * @param actor player that carries the marker
+ * @param positionedObject marker actor; its ground position and yaw in radians are changed
  */
 void Playerai_OffsetActorForForceMarker(Actor126 *actor, Object126 *positionedObject) {
     Object126 *object;
@@ -1036,10 +1036,10 @@ void Playerai_ApplyRangedPitchToMatrix(void *matrix, Shared_PoseContext *poseEve
 }
 
 /**
- * Reports whether the world record linked to an object has its sixth flag set.
- * @param object object holding the link.
- * @return 1 when the flag is set, otherwise 0.
- * @behavior A nonzero result means the linked world record carries the flag, and an unlinked object never does.
+ * Tests material bit 0x40 on the area record of an actor.
+ * @behavior MUST report zero for an actor without a model key or without a matching area record. Changes no state.
+ * @param object actor whose model key selects the area record
+ * @return 1 when the bit is set, otherwise 0.
  */
 s32 Playerai_HasLinkedWorldFlagSix(struct LevelActor *object) {
     ColorBlendRecord *entry;

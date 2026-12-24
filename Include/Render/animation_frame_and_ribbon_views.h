@@ -8,39 +8,46 @@ typedef struct Morph Morph;
 
 /**
  * Morph state of a ribbon.
- * @behavior Ribbon drawing reads the blends, the two keys, the scales and the step of the morph through this layout.
+ * @behavior Ribbon drawing MUST blend between the two keys by the step.
  */
 struct Morph {
-    s32 count;
-    struct Blend *blends;
-    struct Key *first;
-    struct Key *second;
-    union { f32 firstFrame; f32 scaleS; };
-    union { f32 secondFrame; f32 scaleT; };
-    f32 textureScaleS;
-    f32 textureScaleT;
-    f32 step;
+    s32 count; /* number of blends */
+    struct Blend *blends; /* blend table */
+    struct Key *first; /* key blended from */
+    struct Key *second; /* key blended toward */
+    union {
+        f32 firstFrame; /* frame of the first key */
+        f32 scaleS; /* horizontal scale of the morph */
+    };
+    union {
+        f32 secondFrame; /* frame of the second key */
+        f32 scaleT; /* vertical scale of the morph */
+    };
+    f32 textureScaleS; /* horizontal texture scale */
+    f32 textureScaleT; /* vertical texture scale */
+    f32 step; /* interpolation position between the keys */
 };
+
 /**
  * State of a script driven animator.
- * @behavior The animator keeps its mode, time, script position and the value, alpha and color it moves between in this record.
+ * @behavior An update MUST run script commands until one has to wait, then keep interpolating toward its targets.
  */
 struct Animator {
-    s32 reservedWord;
-    s32 mode;
-    f32 time;
-    f32 *loop;
-    f32 *script;
-    f32 value;
-    f32 valueFrom;
-    f32 valueTo;
-    f32 valueDuration;
-    f32 alpha;
-    f32 alphaFrom;
-    f32 alphaTo;
-    f32 colourDuration;
-    f32 rgb[4];
-    f32 rgbFrom[4];
-    f32 rgbTo[3];
+    s32 reservedWord; /* not read by the animator code */
+    s32 mode; /* current script command: 0 idle, 1 wait, 4 value ramp, 6 color ramp */
+    f32 time; /* seconds left to wait, or elapsed in a ramp */
+    f32 *loop; /* script start, or null when stopped */
+    f32 *script; /* next script word */
+    f32 value; /* animated scalar */
+    f32 valueFrom; /* scalar at the start of the ramp */
+    f32 valueTo; /* scalar at the end of the ramp */
+    f32 valueDuration; /* seconds of the scalar ramp */
+    f32 alpha; /* animated alpha */
+    f32 alphaFrom; /* alpha at the start of the color ramp */
+    f32 alphaTo; /* alpha at the end of the color ramp */
+    f32 colourDuration; /* seconds of the color ramp */
+    f32 rgb[4]; /* animated color; scripts write only red, green and blue */
+    f32 rgbFrom[4]; /* color at the start of the ramp */
+    f32 rgbTo[3]; /* color at the end of the ramp */
 };
 #endif

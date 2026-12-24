@@ -5,35 +5,68 @@
 struct MenuWidget;
 struct MenuListWidget;
 typedef struct Shared_OptionsScreen Shared_OptionsScreen;
+
 /**
- * The options screen with its cursor, tabs, page, title, header, footer, icons, sliders, lists, state and prompt.
- * @behavior Holds the whole state of the options screen and its message mode, which the options code reads and updates as the player moves through pages.
+ * State of the options screen.
+ * @behavior Page, state and message fields MUST only change through the screen's update and event handlers.
  */
 struct Shared_OptionsScreen {
-    s32 imageResource;
-    s32 imageColor[3];
-    s32 imageStep;
-    s32 imageFrame;
-    s32 imageState;
-    union { s32 cursor; s32 shown; s32 choice; };
-    struct MenuWidget *leftTab;
-    s32 leftStep;
-    struct MenuWidget *rightTab;
-    s32 rightStep;
-    union { s32 page; s32 messageMode; };
-    union { s32 pages; s32 messageNextMode; };
-    void *title;
-    struct MenuWidget *marker;
-    struct MenuWidget *header;
-    union { struct MenuWidget *footer; void *window; };
-    struct MenuWidget *pakIcon;
-    union { struct MenuWidget *rumbleIcon; void *second_window; };
-    union { void *slider; void *gammaSlider; };
-    union { struct MenuListWidget *firstList; void *bloodModeList; };
-    union { struct MenuListWidget *secondList; void *resolutionList; };
-    s32 state;
-    union { s32 selection; s32 timer; s32 mode; };
-    union { s32 sound; s32 arena; };
-    struct MenuWidget *prompt;
+    s32 imageResource; /* background menu image, same layout as MenuImageState */
+    s32 imageColor[3]; /* background tint */
+    s32 imageStep; /* transition step */
+    s32 imageFrame; /* transition frame */
+    s32 imageState; /* 1 while in transition, 2 when complete */
+    union {
+        s32 cursor; /* selected row */
+        s32 shown; /* message visibility */
+        s32 choice; /* pending menu choice, 0 for none */
+    };
+    struct MenuWidget *leftTab; /* sliding left tab */
+    s32 leftStep; /* left tab movement per frame */
+    struct MenuWidget *rightTab; /* sliding right tab */
+    s32 rightStep; /* right tab movement per frame */
+    union {
+        s32 page; /* page state of the open and close animation */
+        s32 messageMode; /* message being shown */
+    };
+    union {
+        s32 pages; /* animation frames left */
+        s32 messageNextMode; /* message shown next */
+    };
+    void *title; /* flickering title widget */
+    struct MenuWidget *marker; /* selection marker */
+    struct MenuWidget *header; /* page header */
+    union {
+        struct MenuWidget *footer; /* page footer */
+        void *window; /* message window */
+    };
+    struct MenuWidget *pakIcon; /* controller pak icon */
+    union {
+        struct MenuWidget *rumbleIcon; /* rumble pak icon */
+        void *second_window; /* second message window */
+    };
+    union {
+        void *slider; /* active slider */
+        void *gammaSlider; /* gamma slider */
+    };
+    union {
+        struct MenuListWidget *firstList; /* first option list */
+        void *bloodModeList; /* blood mode list */
+    };
+    union {
+        struct MenuListWidget *secondList; /* second option list */
+        void *resolutionList; /* resolution list */
+    };
+    s32 state; /* screen state */
+    union {
+        s32 selection; /* screen to switch to */
+        s32 timer; /* delay before leaving */
+        s32 mode; /* option mode */
+    };
+    union {
+        s32 sound; /* music setting saved on entry */
+        s32 arena; /* selected arena */
+    };
+    struct MenuWidget *prompt; /* button prompt */
 };
 #endif

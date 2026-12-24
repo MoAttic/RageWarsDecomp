@@ -14,11 +14,11 @@ Source: `Include/Achieve/achieve_advanceresultmodelpreview.h`
 struct SelectionMessageScreen
 ```
 
-Selection message screen of the results preview.
+Results preview screen read through its selection message fields.
 
 Behavior:
 
-- The results preview reads and writes its menu rules, started flag, reply counters and busy flag through this layout.
+- Handlers MUST reset the first two rows and the selection when the message starts over.
 
 ## Functions
 

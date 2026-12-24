@@ -14,11 +14,11 @@ Source: `Include/Menu/options_types.h`
 struct Shared_OptionsScreen
 ```
 
-The options screen with its cursor, tabs, page, title, header, footer, icons, sliders, lists, state and prompt.
+State of the options screen.
 
 Behavior:
 
-- Holds the whole state of the options screen and its message mode, which the options code reads and updates as the player moves through pages.
+- Page, state and message fields MUST only change through the screen's update and event handlers.
 
 ## Functions
 

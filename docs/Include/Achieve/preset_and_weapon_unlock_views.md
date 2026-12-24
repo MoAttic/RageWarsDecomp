@@ -14,11 +14,11 @@ Source: `Include/Achieve/preset_and_weapon_unlock_views.h`
 struct PresetTable
 ```
 
-Table of preset rows of a level.
+Per level data record with its weapon preset rows.
 
 Behavior:
 
-- The preset reader finds the rows of presets behind the table header through this layout.
+- Readers MUST treat the preset rows as starting right after the weapon ids.
 
 ## Functions
 

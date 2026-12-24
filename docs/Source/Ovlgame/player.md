@@ -14,7 +14,11 @@ Source: `Source/Ovlgame/player.c`
 struct RespawnPair
 ```
 
-Reset a player for a new life: restore health, clear status timers and effects, and drop any carried object.
+One timed action slot of a respawning player.
+
+Behavior:
+
+- Respawn MUST clear a slot in state 3 or 7 and set its state to -1.
 
 ## Functions
 
@@ -216,16 +220,16 @@ Parameters:
 void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 character);
 ```
 
-Marks the player part active, resets the player for a round and places it at the session spawn selector.
+Activates a player at the session spawn selector.
 
 Behavior:
 
-- A player becomes active, is reset for the round and appears at the session's spawn point.
+- MUST mark the player profile, reset the player for the round, request actor state 2 and place the player at the spawn point.
 
 Parameters:
 
-- `actor`: Player spawn activation view.
-- `character`: Character used for the round reset.
+- `actor`: player to activate; its profile MUST NOT be null
+- `character`: character used by the round reset
 
 ### Player_ReleaseObjectHandles
 

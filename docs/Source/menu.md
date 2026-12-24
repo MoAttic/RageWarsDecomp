@@ -26,7 +26,11 @@ Behavior:
 struct GameOptionsScreen
 ```
 
-No docblock yet.
+State of the game options screen, 0x10 bytes.
+
+Behavior:
+
+- The screen handlers MUST read their widgets from this record while the screen is open.
 
 ## Functions
 

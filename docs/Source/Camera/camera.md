@@ -129,15 +129,15 @@ Parameters:
 void Camera_BuildShakenViewTransform(void *cameraTransform);
 ```
 
-Builds the view orientation and transform from the camera angles, adding floor surface shake and distance scaled shake effects.
+Builds the view orientation and matrix with floor and effect shake.
 
 Behavior:
 
-- The view looks where the camera angles point and jitters with rough floors and nearby shakes.
+- MUST do nothing unless the camera is dirty. Outside cinema windows it MUST add floor surface shake and, for gameplay cameras, the distance scaled shakes on the fallback owner. Writes the camera orientation and view matrix.
 
 Parameters:
 
-- `cameraTransform`: Gameplay camera whose orientation and view matrices are written.
+- `cameraTransform`: gameplay camera to update
 
 ### Camera_UpdateFrustumBounds
 

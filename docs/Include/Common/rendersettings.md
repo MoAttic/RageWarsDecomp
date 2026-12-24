@@ -14,11 +14,11 @@ Source: `Include/Common/rendersettings.h`
 struct RenderSettings
 ```
 
-No docblock yet.
+Render settings of the session at offset 0x26D8C.
 
 Behavior:
 
-- Holds the session render settings at offset 0x26D8C, with a light direction that Ovlgame_InitializeRenderDirection normalises before it sets the ready flag.
+- The light direction MUST be normalized before the ready flag is set. The leading words have no known reader.
 
 ## Functions
 

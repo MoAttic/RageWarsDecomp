@@ -4,12 +4,12 @@
 
 /**
  * One row of the special pickup table.
- * @behavior A special pickup row gives its text per language, its id, its sound and its event.
+ * @behavior Collecting the pickup SHOULD show its text, play its sound and raise its event.
  */
 struct SpecialPickupDefinition {
-    u8 ** text;
-    s16 id;
-    s16 sound;
-    s16 event;
+    u8 ** text; /* message per language */
+    s16 id; /* pickup id */
+    s16 sound; /* sound played on collection */
+    s16 event; /* event raised on collection */
 };
 #endif

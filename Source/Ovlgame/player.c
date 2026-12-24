@@ -353,11 +353,13 @@ void Player_InitActorHudState(Player *actor) {
     Cinema_SetPlaybackFlag();
 }
 #include "Ai/Devices/Movingai/movingai.h"
-/* Phase1 source candidate; contract holds and immutable inputs in per-function JSON. */
-/** Reset a player for a new life: restore health, clear status timers and effects, and drop any carried object. */
+/**
+ * One timed action slot of a respawning player.
+ * @behavior Respawn MUST clear a slot in state 3 or 7 and set its state to -1.
+ */
 typedef struct RespawnPair {
-    signed char kind;
-    signed char state;
+    signed char kind; /* action kind, 0 when cleared */
+    signed char state; /* action state, -1 when free */
 } RespawnPair;
 #include "Ovlgame/player_layouts.h"
 /**
@@ -802,10 +804,10 @@ void Player_InitializePlayerFromRecord(char *player, s32 slot, struct Shared_Pla
 }
 
 /**
- * Marks the player part active, resets the player for a round and places it at the session spawn selector.
- * @param actor Player spawn activation view.
- * @param character Character used for the round reset.
- * @behavior A player becomes active, is reset for the round and appears at the session's spawn point.
+ * Activates a player at the session spawn selector.
+ * @behavior MUST mark the player profile, reset the player for the round, request actor state 2 and place the player at the spawn point.
+ * @param actor player to activate; its profile MUST NOT be null
+ * @param character character used by the round reset
  */
 void Player_ActivatePlayerAtSpawn(struct PlayerSpawnActivationActor *actor, s32 character) {
     actor->player.profile->loadFlagFirst = 1;

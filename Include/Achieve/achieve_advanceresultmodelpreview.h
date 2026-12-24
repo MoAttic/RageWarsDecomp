@@ -5,12 +5,13 @@
 #include "Common/frontend_clock_state.h"
 #include "Common/menulistscreen.h"
 #include "Common/runtime_declarations.h"
+
 /**
- * Selection message screen of the results preview.
- * @behavior The results preview reads and writes its menu rules, started flag, reply counters and busy flag through this layout.
+ * Results preview screen read through its selection message fields.
+ * @behavior Handlers MUST reset the first two rows and the selection when the message starts over.
  */
 struct SelectionMessageScreen {
-    union ModelPreviewScreen preview;
+    union ModelPreviewScreen preview; /* the whole results preview allocation */
 };
 extern void Achieve_AdvanceResultModelPreview(void);
 #endif

@@ -15,72 +15,78 @@ typedef struct SceneFrameItemBank SceneFrameItemBank;
 typedef struct Level Level;
 struct ItemOvlSceneDispatchSelectedEntityKinds;
 struct SceneTriggerQueueOwner;
+
 /**
- * Level fields used to dispatch triggers.
- * @behavior Trigger dispatch reads the two item counts and item tables through this layout.
+ * World record whose trigger tables are dispatched.
+ * @behavior Both record arrays MUST be walked by their matching counts.
  */
 struct Level {
-    Shared_World world;
+    Shared_World world; /* record counts and arrays are read */
 };
+
 /**
- * Bank of frame items.
- * @behavior Scene loading reads the count and the item references of the bank through this layout.
+ * Bank of frame item references.
+ * @behavior Indexes outside 0 to count minus 1 MUST resolve to null.
  */
 struct SceneFrameItemBank {
-    s32 reservedWord;
-    s32 count;
-    struct SceneFrameItemReference items[1];
+    s32 reservedWord; /* not read by the resolver */
+    s32 count; /* number of items */
+    struct SceneFrameItemReference items[1]; /* the items */
 };
+
 /**
- * Definition entry with scaled values.
- * @behavior Scene loading scales the value fields of kind 1 and kind 11 entries through this layout.
+ * Actor definition record scaled after unpacking.
+ * @behavior Loading MUST scale the kind 1 and kind 11 dimensions exactly once. The two unnamed spans have no known reader.
  */
 struct Ent {
-    ActorDefinitionHeader header;
-    f32 radius;
-    f32 standardHeight;
-    f32 baseOffset;
-    s32 reservedWordA;
-    f32 bodyRadius;
-    f32 shadowRadius;
-    f32 bodyHeight;
-    f32 inactiveHeight;
-    s32 reservedWordB;
-    f32 territoryRadius;
+    ActorDefinitionHeader header; /* kind selects what is scaled */
+    f32 radius; /* radius of scalar radius kinds */
+    f32 standardHeight; /* standing height */
+    f32 baseOffset; /* vertical base offset */
+    s32 reservedWordA; /* not read by the game code */
+    f32 bodyRadius; /* kind 1, scaled */
+    f32 shadowRadius; /* shadow radius */
+    f32 bodyHeight; /* kind 1, scaled */
+    f32 inactiveHeight; /* kind 1, scaled */
+    s32 reservedWordB; /* not read by the game code */
+    f32 territoryRadius; /* territory radius */
     char pad40[0xC];
-    s32 collisionFlags;
-    f32 typeOneExtent;
-    f32 typeOneExtentB;
-    f32 typeOneExtentC;
+    s32 collisionFlags; /* definition flags */
+    f32 typeOneExtent; /* kind 1, scaled */
+    f32 typeOneExtentB; /* kind 1, scaled */
+    f32 typeOneExtentC; /* kind 1, scaled */
     char pad5C[0x90];
-    f32 kind11CollisionReach;
-    f32 kind11CollisionExtent;
+    f32 kind11CollisionReach; /* kind 11, scaled */
+    f32 kind11CollisionExtent; /* kind 11 collision extent, scaled */
 };
+
 /**
- * Frame of the particle effect relocation.
- * @behavior Scene loading walks the slots of the frame through this layout.
+ * Point set of a route whose frames carry item references.
+ * @behavior Loading MUST replace each item index with a bank pointer or null.
  */
 struct ParticleEffectRelocationFrame {
-    s32 reservedWord;
-    s32 count;
-    CVector3 firstPosition;
-    ParticleEffectRelocationSlot slots[1];
+    s32 reservedWord; /* frame stride */
+    s32 count; /* number of frames */
+    CVector3 firstPosition; /* position of the first frame; each slot is the rest of one frame */
+    ParticleEffectRelocationSlot slots[1]; /* item reference of each frame */
 };
+
 /**
  * Group of particle effect pieces.
- * @behavior Scene loading walks the pieces of the group through this layout.
+ * @behavior Loading MUST relocate every piece up to the count.
  */
 struct PieceGroup {
-    s32 reservedWord;
-    s32 count;
-    Piece pieces[1];
+    s32 reservedWord; /* not read by the relocator */
+    s32 count; /* number of pieces */
+    Piece pieces[1]; /* the pieces */
 };
+
 /**
- * Owner of the queued triggers.
- * @behavior Trigger code reads the model bank, the frame resources and the active and spare queues through this layout.
+ * World record that owns the trigger timer queues.
+ * @behavior A dispatched entry MUST move from the active to the free list.
  */
 struct SceneTriggerQueueOwner {
-    Shared_World world;
+    Shared_World world; /* model sections, routes and trigger timer lists are used */
 };
 /**
  * Release every active entry of owner and move it onto the spare list.

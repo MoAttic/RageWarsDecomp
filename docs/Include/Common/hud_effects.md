@@ -14,11 +14,11 @@ Source: `Include/Common/hud_effects.h`
 struct MarkerItemMenuRestoreBootMemory
 ```
 
-No docblock yet.
+Text of the warm boot marker.
 
 Behavior:
 
-- Fifteen character text buffer holding the marker item menu text kept for the boot memory restore.
+- The boot memory restore MUST compare this text to tell a warm boot from a cold one.
 
 ### struct EffectList
 
@@ -26,11 +26,11 @@ Behavior:
 struct EffectList
 ```
 
-No docblock yet.
+Short effect list without the relative link offsets of an intrusive list.
 
 Behavior:
 
-- Effect list header of 12 bytes holding head and tail pointers and an entry count, unlike the intrusive list.
+- Effect code MUST keep the head, tail and count consistent with the linked entries.
 
 ### struct EffectPool
 
@@ -38,11 +38,11 @@ Behavior:
 struct EffectPool
 ```
 
-No docblock yet.
+Fixed set of effect entries split by use.
 
 Behavior:
 
-- Effect pool made of a free list and a used list of effect entries.
+- Every entry of a pool MUST sit on exactly one of the two lists.
 
 ### struct COverlay
 
@@ -50,11 +50,11 @@ Behavior:
 struct COverlay
 ```
 
-No docblock yet.
+On screen overlay widget that moves toward a target under a script.
 
 Behavior:
 
-- On screen overlay widget with a script, state, wait counter, position, target, velocity, acceleration, rate and alpha.
+- The mover update MUST advance the script, position and alpha once per frame while the widget is active.
 
 ### struct Bar
 
@@ -62,11 +62,11 @@ Behavior:
 struct Bar
 ```
 
-No docblock yet.
+HUD status bar built on a moving overlay.
 
 Behavior:
 
-- HUD status bar built on a moving overlay, with a label, an enabled word and a target value.
+- The displayed fill SHOULD approach the target value while the bar is enabled.
 
 ### struct EffectTimer
 
@@ -74,11 +74,11 @@ Behavior:
 struct EffectTimer
 ```
 
-No docblock yet.
+Linked entry that calls a function at a fixed interval.
 
 Behavior:
 
-- Linked timer entry holding the remaining time or countdown, repeat interval, remaining call count and the callback with its data.
+- The effect update MUST call the callback when the countdown expires, until no calls remain.
 
 ### struct RibbonSegment
 
@@ -86,11 +86,11 @@ Behavior:
 struct RibbonSegment
 ```
 
-No docblock yet.
+One segment of a ribbon trail, stride 0xB8.
 
 Behavior:
 
-- Ribbon trail segment of stride 0xB8, holding lifetime, position, scale, two double buffered matrices and the attached particle.
+- A segment MUST be drawn only while its remaining lifetime is positive.
 
 ### struct RibbonActor
 
@@ -98,11 +98,11 @@ Behavior:
 struct RibbonActor
 ```
 
-No docblock yet.
+Ribbon trail of 0x54 bytes from the HUD ribbon pool.
 
 Behavior:
 
-- Ribbon actor of 0x54 bytes from the HUD ribbon pool, holding its swoosh track, keys, time, layer, point count and segment tail.
+- A ribbon MUST be drawn only with at least two points, ordered by the sign of its layer.
 
 ### struct ProjectedMarkTransform
 
@@ -110,11 +110,11 @@ Behavior:
 struct ProjectedMarkTransform
 ```
 
-No docblock yet.
+Fixed point matrix of a projected mark.
 
 Behavior:
 
-- Fixed point matrix of a projected mark that also exposes the integer position stored in its translation part.
+- Code MAY read the integer translation from row three to cull the mark without converting the matrix.
 
 ### struct ProjectedMark
 
@@ -122,11 +122,11 @@ Behavior:
 struct ProjectedMark
 ```
 
-No docblock yet.
+Projected impact mark kept in a surface cell list.
 
 Behavior:
 
-- Projected mark entry in a linked list, holding its transform and the owner actor of the projected effect.
+- A mark MUST stay on one cell list or the free record list.
 
 ### struct RibbonWorld
 
@@ -134,11 +134,11 @@ Behavior:
 struct RibbonWorld
 ```
 
-No docblock yet.
+Storage for every HUD ribbon effect, timer and projected mark.
 
 Behavior:
 
-- Storage for all HUD ribbon effects, holding the display list, vertex arena, segment and actor pools, timers and projected marks.
+- The pools MUST be initialized before any ribbon, timer or mark is requested.
 
 ### struct Hud
 
@@ -146,11 +146,11 @@ Behavior:
 struct Hud
 ```
 
-No docblock yet.
+HUD allocation shared by the session and the tutorial.
 
 Behavior:
 
-- HUD allocation shared by session and tutorial, holding two bars, environment and primary colors, glyph lookup tables and the ribbon world.
+- The character tables and ribbon pools MUST be reset before the HUD draws.
 
 ### struct CItem
 
@@ -158,11 +158,11 @@ Behavior:
 struct CItem
 ```
 
-No docblock yet.
+One slot of the toggle item menu.
 
 Behavior:
 
-- Menu item slot holding its active flag, state, resource handles, transition progress, value with restore copies and callback addresses.
+- A slot MUST be drawn only while active and either switched on or still in transition.
 
 ### struct CItemMenu_t
 
@@ -170,11 +170,11 @@ Behavior:
 struct CItemMenu_t
 ```
 
-No docblock yet.
+Four slot toggle menu of a player.
 
 Behavior:
 
-- Menu of four item slots with an active flag, mode position, last item position, item alpha fade and frame count.
+- The menu MUST step from closed through opening, open and closing as the toggle button is held and released.
 
 ## Functions
 

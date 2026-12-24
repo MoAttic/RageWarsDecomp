@@ -72,14 +72,16 @@ extern void Playerai_InitializeStateBlendToZero(struct Player *player);
 
 
 struct PlayerRangedPitchLimits;
+
 /**
- * @behavior Overlays a pitch limit record to expose its first and last event indices and the pitch divisor.
+ * Pose definition that pitches the body by the player's aim.
+ * @behavior Events outside the first and last index MUST be left unpitched.
  */
 struct PlayerRangedPitchLimits {
-    ActorDefinitionHeader header;
-    s8 firstEventIndex;
-    s8 lastEventIndex;
-    s8 pitchDivisor;
+    ActorDefinitionHeader header; /* common definition header */
+    s8 firstEventIndex; /* first pose event that is pitched */
+    s8 lastEventIndex; /* last pose event that is pitched */
+    s8 pitchDivisor; /* aim pitch is divided by this; MUST NOT be zero */
 };
 
 extern float g_playerForceMarkerTilt;
@@ -103,11 +105,13 @@ extern void Playerai_InitializeStateBlendTarget(struct Player *player);
 
 
 struct Actor126;
+
 /**
- * @behavior Overlays an actor record to expose its flags, a value at offset 0x1D4, its state halfword at 652 and an offset value at 0x728.
+ * Player drawn with a force marker.
+ * @behavior The marker offset MAY change only the render flags, hold time and kick yaw of the player.
  */
 struct Actor126 {
-    struct Player player;
+    struct Player player; /* the whole player record */
 };
 
 
@@ -126,11 +130,13 @@ extern s32 Playerai_IsStateThreeLowerAnimationGroup(struct Player *player);
 extern void Playerai_ApplyLinkedProjectileStatus(void * linkedActor, int statusArg, int projectileEvent);
 
 struct Object126;
+
 /**
- * @behavior Overlays a positioned object to expose its x and y coordinates and its angle.
+ * Actor used as the force marker object.
+ * @behavior The marker MUST move only in the ground plane and turn about the vertical axis.
  */
 struct Object126 {
-    LevelActor actor;
+    LevelActor actor; /* the marker actor */
 };
 
 extern void Playerai_OffsetActorForForceMarker(struct Actor126 *actor, struct Object126 *positionedObject);

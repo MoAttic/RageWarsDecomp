@@ -243,9 +243,14 @@ s32 Pickup_ApplyWeaponPickup(Player *player, MultiChannelItemEffect *pickup)
 
 
 typedef struct Shared_MenuAmountColumn Shared_MenuAmountColumn;
+
+/**
+ * One column of the menu amount table, 400 bytes apart.
+ * @behavior Indexing by column MUST step over the whole record.
+ */
 struct Shared_MenuAmountColumn {
-    s32 value;
-    u8 rest[396];
+    s32 value; /* amount of this column */
+    u8 rest[396]; /* remaining rows of the column */
 };
 
 #include "pickup_layouts.h"
@@ -278,11 +283,11 @@ typedef Shared_MenuAmountColumn MenuAmountColumn;
 
 
 /**
- * Special pickup handler. The pickup id selects the effect: match-mode switches (0xBD6, 0xBD7), a random reaction (0xBD8), level progress (0x1389, 0x138A) and health or ammunition bonuses (0x1398..0x13C1). A handled pickup then flashes the view, posts the row text, plays its sound and raises its event.
- * @param recipient Player that collects the pickup.
- * @param pickup Special pickup definition.
- * @return 1 when handled.
- * @behavior Special pickups switch match modes, raise a random reaction or grant progress and bonuses, and handled ones flash and announce.
+ * Applies a special pickup: match mode switches, a random reaction, level progress, or health and ammunition bonuses.
+ * @behavior MUST ignore a player with no health. A handled pickup MUST flash the view, post the row text, play its sound and raise its event. MAY change match counters, player inventory and profile progress.
+ * @param recipient collecting player
+ * @param pickup special pickup row; ids 3030 to 5057 select the effect
+ * @return 1 when the pickup was handled, otherwise 0.
  */
 s32 Pickup_ApplySpecialPickup(Player *recipient, SpecialPickupDefinition *pickup) {
     f32 zeroReactionValue;
@@ -670,18 +675,20 @@ command_done:
     return handled;
 }
 
-/* A g_pickupPowerupDefinitions powerup row (0x18 bytes, three rows): the item entry head shared with the other item tables,
-   the action slot the powerup fills, the ammunition it grants and its pickup handler. */
+/**
+ * One of the three 0x18 byte powerup rows.
+ * @behavior Collecting the item MUST run the handler, which fills the action slot and grants the ammunition.
+ */
 typedef struct PowerupEntry {
     u8 **text; /* 0x0: pickup message, one per language */
     s16 id; /* 0x4: item id looked up by Pickup_DispatchHandler */
-    s16 sound; /* 0x6 */
-    s16 event; /* 0x8 */
-    s16 reservedA; /* 0xA */
+    s16 sound; /* 0x6: sound played on collection */
+    s16 event; /* 0x8: event raised on collection */
+    s16 reservedA; /* 0xA: not read by the pickup code */
     s16 slot; /* 0xC: row in Player.actions */
     s16 ammoSlot; /* 0xE: Player.ammo index for Player_AddAmmo_PickupApplyspecialpickup */
-    s16 ammoCount; /* 0x10 */
-    s32 (*handle)(struct Player *player, struct PowerupEntry *entry); /* 0x14 */
+    s16 ammoCount; /* 0x10: rounds granted */
+    s32 (*handle)(struct Player *player, struct PowerupEntry *entry); /* 0x14: applies the powerup */
 } PowerupEntry;
 /**
  * Announces a powerup: flashes the player's view, posts the entry's message in the current language, plays its

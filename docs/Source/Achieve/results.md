@@ -28,15 +28,15 @@ Returns: Pointer to g_gameSettings.
 s32 Achieve_CreateResultsScreen(MenuWidget *menu);
 ```
 
-Opens the level results screen: allocates the preview state, records the finished level, unlocks level end achievements and fills the level name and status lines.
+Opens the level results screen.
 
 Behavior:
 
-- The results screen shows the finished level with its name, status lines and the achievements the level unlocked.
+- MUST allocate the preview state, start the background transition, record the finished level and grant its unlocks. MUST fill the level name, mode heading and status lines. Changes profile records and widget states.
 
 Parameters:
 
-- `menu`: Menu widget that hosts the results screen.
+- `menu`: menu widget that hosts the screen; MUST outlive it
 
 Returns: Always 0.
 
@@ -106,11 +106,11 @@ Behavior:
 void CPlayerPreview_ResetSelectionMessageState(void);
 ```
 
-Resets the selection message state of the results preview screen to -1, -1 and 0.
+Restarts the results preview selection.
 
 Behavior:
 
-- The selection message of the results preview starts over.
+- MUST set the model of the first two preview rows to -1 and the selected row to 0 in the open preview state, which MUST be allocated.
 
 ### CPlayerPreview_CloseSelectionMessageScreen
 
@@ -146,17 +146,17 @@ Returns: Always 0.
 s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event);
 ```
 
-Handles event 1 for the results preview: advances the preview, then runs the menu image transition and acts on the final choice.
+Runs one event of the results preview and menu image.
 
 Behavior:
 
-- The results screen runs its preview and menu image each frame, and a finished transition sends the game on by the player's choice.
+- MUST act only on event 1. While the image is in transition it MUST draw and advance it, and once complete it MUST leave by the stored choice. MAY reload the level or switch screens.
 
 Parameters:
 
-- `window`: Menu window the screen runs in.
-- `callbackContext`: Callback context, unused.
-- `event`: Event code, only event 1 is handled.
+- `window`: menu window of the screen
+- `callbackContext`: unused
+- `event`: event code; only 1 is handled
 
 Returns: Always 0.
 
@@ -166,15 +166,15 @@ Returns: Always 0.
 s32 Achieve_UpdateResultSelectionMessage(void *window);
 ```
 
-Runs the results selection message each frame, focusing the first control and handling the selection reply.
+Runs the results selection message each frame.
 
 Behavior:
 
-- The results screen focuses a choice once, depending on version and whether the human won, and then reacts to the reply.
+- MUST focus a control once, choosing by build and by whether the human won. On a reply it MUST switch screen for a chosen target and otherwise re-enable the item. Does nothing while a message stage is pending.
 
 Parameters:
 
-- `window`: Menu window holding the result screen controls.
+- `window`: menu window holding the result controls
 
 Returns: Always 0.
 
@@ -184,11 +184,11 @@ Returns: Always 0.
 s32 Achieve_HandleResultsMenuChoice(void);
 ```
 
-Handles a results menu choice by restarting the transition, going back or leaving by the focused element.
+Handles the focused results menu choice.
 
 Behavior:
 
-- Hiding restarts the transition, going back returns to the previous screen and leaving ends the results.
+- MUST ignore the choice while the image is in transition. Hide MUST restart the transition, back MUST return to the previous screen and leave MUST end the results. MUST mark the event handled.
 
 Returns: Always 0.
 

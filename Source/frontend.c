@@ -804,10 +804,12 @@ void Frontend_ApplyVideoMode(void) {
     }
 }
 
-/* VI start registers (hStart, vStart) hold the first pixel/line in the high half and the last in the low half. The
-   ROM reads the halves through a stack copy, so a little-endian host keeps the low half at the first address. */
+/**
+ * VI vertical start register, first line in the high half and last line in the low half.
+ * @behavior A little endian host MUST keep the low half at the first address.
+ */
 typedef union VideoInterval {
-    u32 packed;
+    u32 packed; /* register value */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
         u16 last, first;
@@ -816,8 +818,12 @@ typedef union VideoInterval {
 #endif
     } half;
 } VideoInterval;
+/**
+ * VI horizontal start register, signed first pixel in the high half and last pixel in the low half.
+ * @behavior A little endian host MUST keep the low half at the first address.
+ */
 typedef union VideoHorizontal {
-    u32 packed;
+    u32 packed; /* register value */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
         u32 last : 16; s32 first : 16;
@@ -1028,14 +1034,14 @@ s32 Frontend_GetScreenMode(void) {
     return g_frontendCurrentVideoModeIndex;
 }
 /**
- * Selects the video mode that fits a viewport and resizes the linked screen views.
- * @param width viewport width in pixels.
- * @param viewportHeight viewport height in pixels.
- * @param offsetX horizontal shift of the viewport.
- * @param offsetY vertical shift of the viewport.
- * @param borderX horizontal border removed from the active area.
- * @param borderY vertical border removed from the active area.
- * @behavior Chooses the mode for the console's TV type and the viewport width, applies the viewport and sizes every linked view to match.
+ * Selects the video mode for the TV type and viewport width, then resizes every screen view.
+ * @behavior MUST apply the viewport and MUST reset origin and size of the default camera and every linked camera to the HUD reference size. Writes g_frontendVideoModeId.
+ * @param width viewport width in pixels; above 320 selects a high resolution mode
+ * @param viewportHeight viewport height in pixels
+ * @param offsetX horizontal shift in pixels
+ * @param offsetY vertical shift in pixels
+ * @param borderX horizontal border removed from the active area
+ * @param borderY vertical border removed from the active area
  */
 void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int offsetX, int offsetY, int borderX, int borderY) {
     int flags = 0;

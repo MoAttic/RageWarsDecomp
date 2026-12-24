@@ -14,11 +14,11 @@ Source: `Include/Multi/initial.h`, `Source/Multi/initial.c`
 struct HolderMultiIsPlayerItemAvailable
 ```
 
-Holder of the player item availability.
+Menu whose player and fade values drive the item availability icons.
 
 Behavior:
 
-- The item availability code reads the player, fade and alpha through this layout.
+- The menu player word MUST hold a player pointer.
 
 ### struct MultiplayerAvailabilityItem
 
@@ -26,11 +26,11 @@ Behavior:
 struct MultiplayerAvailabilityItem
 ```
 
-Menu item of multiplayer availability.
+Menu whose third entry offers multiplayer.
 
 Behavior:
 
-- The availability code reads the availability state and the item widget through this layout.
+- The cursor MUST leave the multiplayer entry when it becomes unavailable.
 
 ### struct ControllerPakDialogContext
 
@@ -38,11 +38,11 @@ Behavior:
 struct ControllerPakDialogContext
 ```
 
-Context of the controller pak dialogs.
+Menu that opens a Controller Pak dialog.
 
 Behavior:
 
-- The pak dialogs read the player and the controller port through this layout.
+- The input profile MUST name the port whose pak is used.
 
 ### struct Part
 
@@ -50,11 +50,11 @@ Behavior:
 struct Part
 ```
 
-Part with an active flag.
+Player option record written by match setup.
 
 Behavior:
 
-- Setup code reads whether the part is active through this layout.
+- Setup MUST mark the record of the controlling player.
 
 ## Functions
 
@@ -118,15 +118,15 @@ Parameters:
 void Initial_EnableMenuControllerPak(void *menu);
 ```
 
-Enables the controller pak of the dialog's port.
+Enables the Controller Pak of the dialog port.
 
 Behavior:
 
-- The pak of that port is switched on and no pak message is pending.
+- MUST enable the pak of the port named by the menu input profile and MUST clear the pending pak message.
 
 Parameters:
 
-- `menu`: Dialog context that names the controller.
+- `menu`: controller pak dialog menu; its input MUST NOT be null
 
 ### Initial_OpenDialogWithControllerPak
 
@@ -134,16 +134,16 @@ Parameters:
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog);
 ```
 
-Marks dialog's inner record's byte tag via Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog, then hands the record and dialog's fields to Menu_OpenDialog; ignores owner.
+Enables the pak and opens the pak enabled dialog for the player.
 
 Behavior:
 
-- The pak of the dialog's port is switched on, and the pak enabled dialog opens for that player.
+- MUST enable the pak of the input port and MUST open the dialog for the menu player with that input.
 
 Parameters:
 
-- `owner`: Unused owner.
-- `dialog`: Dialog context with the player and the controller slot.
+- `owner`: unused
+- `dialog`: menu holding the player index and input profile
 
 Returns: Always 1.
 
@@ -191,16 +191,16 @@ Returns: Always 1.
 void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu);
 ```
 
-Starts a match with the controller that pressed A.
+Starts a match with the first controller that presses A.
 
 Behavior:
 
-- The match becomes a non local game with all players disabled, the first pad that presses A is remembered, and the match transition begins.
+- MUST set a non local game with all eight players disabled and MUST start the match transition. When a controller presses A it MUST record its slot and input and mark the fallback player record. Restores the music gain.
 
 Parameters:
 
-- `owner`: Menu owner, unused.
-- `menu`: Menu build state that receives the selected controller.
+- `owner`: unused
+- `menu`: menu that receives the chosen input profile
 
 ### Initial_UpdateMultiplayerAvailability
 
@@ -208,16 +208,16 @@ Parameters:
 s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item);
 ```
 
-Clears or sets bit 24 of item's record's flags depending on how many of Control_CountConnectedControllers_FrontendUpdateplayercountscreen's four slots are active, and demotes item->availability from state 2 to 1 in the low-count case.
+Offers or greys out multiplayer by the number of connected controllers.
 
 Behavior:
 
-- Multiplayer is greyed out when fewer than two controllers are connected, and offered when two or more are.
+- With fewer than two controllers it MUST clear bit 24 of the third entry flags and MUST move a cursor on entry 2 to entry 1. Otherwise it MUST set the bit.
 
 Parameters:
 
-- `owner`: Unused owner.
-- `item`: Menu item that offers multiplayer.
+- `owner`: unused
+- `item`: menu with at least three entries
 
 Returns: Always 0.
 
@@ -379,11 +379,11 @@ Restarts the game over timer.
 
 Behavior:
 
-- The game over timer goes back to 120 and the owner widget loses its flag bit.
+- MUST set the game over timer to 120 and MUST clear bit 26 of the second entry flags.
 
 Parameters:
 
-- `holder`: Holder whose owner widget loses its flag.
+- `holder`: game over menu with at least two entries
 
 ---
 

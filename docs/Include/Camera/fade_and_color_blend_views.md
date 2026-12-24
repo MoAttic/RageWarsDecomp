@@ -14,11 +14,11 @@ Source: `Include/Camera/fade_and_color_blend_views.h`
 struct ViewFlags
 ```
 
-The flag word of a view.
+Flag word of a view.
 
 Behavior:
 
-- A view's drawing options are read from this flag word.
+- Drawing options MUST be read from this word.
 
 ### struct ColorBlendRecord
 
@@ -26,11 +26,11 @@ Behavior:
 struct ColorBlendRecord
 ```
 
-A color keyframe of an area's environment.
+Area record of 0x64 bytes from the level's model section.
 
 Behavior:
 
-- The view color changes toward the keyframe color over its period, and a held color keeps it steady.
+- The view color SHOULD ease toward the record's color over its period; held values apply while the player is submerged or stunned.
 
 ### struct Overlay
 
@@ -38,11 +38,11 @@ Behavior:
 struct Overlay
 ```
 
-A screen overlay with its fade timings.
+Fade block of a camera record.
 
 Behavior:
 
-- An overlay fades in, holds and fades out by the timings stored here and never gets more opaque than its maximum.
+- The overlay MUST fade in, hold and fade out without exceeding its maximum alpha. The camera fields before the timer are not described here.
 
 ### struct LensFlareEffectState
 
@@ -50,11 +50,11 @@ Behavior:
 struct LensFlareEffectState
 ```
 
-The state of a lens flare effect.
+State of a lens flare effect.
 
 Behavior:
 
-- A lens flare is shown or hidden by its enabled word, and its scale and angle start from defaults.
+- A lens flare MUST draw only while enabled.
 
 ### struct ThreeChannels
 
@@ -62,11 +62,11 @@ Behavior:
 struct ThreeChannels
 ```
 
-Three color channels of a screen effect.
+Camera read for its clear color.
 
 Behavior:
 
-- A screen effect takes its red, green and blue values from these three bytes.
+- Screen effects MUST take their color from the camera clear channels.
 
 ### struct Rotation
 
@@ -74,11 +74,11 @@ Behavior:
 struct Rotation
 ```
 
-A rotation of four floats that can also be read as four words.
+Rotation usable as floats or raw words.
 
 Behavior:
 
-- The same rotation can be handled as numbers or copied as raw words.
+- Copies MAY use the words to avoid floating point moves.
 
 ### struct TransformVector
 
@@ -86,11 +86,11 @@ Behavior:
 struct TransformVector
 ```
 
-A vector that can also be read as three words.
+Vector usable as floats or raw words.
 
 Behavior:
 
-- The same vector can be handled as numbers or copied as raw words.
+- Copies MAY use the words to avoid floating point moves.
 
 ## Functions
 

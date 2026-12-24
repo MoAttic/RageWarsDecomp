@@ -18,40 +18,46 @@ extern float g_skyRotorAngleWrap;
 struct Scene;
 
 struct Host;
+
 /**
- * @behavior Partial view of a sky host actor exposing its stalled flag at offset 0x24 and its speed.
+ * Camera that hosts a sky rotor.
+ * @behavior A boost MUST apply only while bob is not suppressed; height scaling uses the camera position.
  */
 struct Host {
-    GameplayCamera camera;
+    GameplayCamera camera; /* bobSuppressed and position.y are read */
 };
 
 
 struct CROMSkyLayer;
+
 /**
- * @behavior Sky layer definition with texture id, tint and environment colors, spin, scale, phase and throttle rates, alpha and flags.
+ * Sky layer definition loaded from the level.
+ * @behavior Flag 1 MUST scale depth by host height and flag 2 MUST place the layer at the floor limit.
  */
 struct CROMSkyLayer {
-    s16 texture; /* +0: Sky_UpdateSceneEffects passes it to Textload_LocateTextureResource */
-    u8 red, green, blue;
-    u8 envRed, envGreen, envBlue;
-    f32 spinRate;
-    f32 textureScale;
-    f32 phaseRate;
-    f32 baseSpeed;
-    f32 fadeDepth;
-    f32 hostScale;
-    f32 throttleRate;
-    s32 reservedWord;
-    u8 alpha;
-    u8 flags;
+    s16 texture; /* +0: passed to Textload_LocateTextureResource */
+    u8 red, green, blue; /* primitive tint */
+    u8 envRed, envGreen, envBlue; /* environment tint */
+    f32 spinRate; /* scroll and rotation speed */
+    f32 textureScale; /* texture repeat scale */
+    f32 phaseRate; /* wave phase speed */
+    f32 baseSpeed; /* base depth of the layer */
+    f32 fadeDepth; /* depth over which the layer fades */
+    f32 hostScale; /* host height multiplier */
+    f32 throttleRate; /* fade in and out rate per second */
+    s32 reservedWord; /* not read by the sky code */
+    u8 alpha; /* layer opacity */
+    u8 flags; /* 1 follow host height, 2 follow floor limit */
 };
 
 struct Effect;
+
 /**
- * @behavior Sky effect instance with its definition pointer, mask, resource, two angles, timer, velocity, scale and offsets.
+ * Sky layer runtime record being initialized.
+ * @behavior Initialization MUST clear the scroll, throttle and phase before the layer updates.
  */
 struct Effect {
-    SkyLayerRuntime layer;
+    SkyLayerRuntime layer; /* the runtime record */
 };
 
 struct Host;

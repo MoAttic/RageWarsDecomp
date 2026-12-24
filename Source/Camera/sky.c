@@ -397,15 +397,15 @@ void Sky_DrawDepthSortedSceneEffects(Scene *scene, GameplayCamera *view) {
 }
 
 /**
- * Initializes an effect from its definition, locating its texture and clearing its angles, timer and velocity.
- * @param effect Effect record to initialize.
- * @param definition Definition whose first value is the texture id.
- * @param mask Effect mask bit.
- * @param scale Scale of the effect.
- * @param offset0 First offset.
- * @param offset1 Second offset.
- * @param offset2 Third offset.
- * @behavior A new sky effect takes its texture and look from its definition and starts at rest.
+ * Initializes a sky layer record from its definition.
+ * @behavior MUST locate the texture named by the definition and MUST clear the scroll offsets, throttle and phase.
+ * @param effect layer record to fill
+ * @param definition layer definition; its first halfword is the texture id
+ * @param mask effect mask bit of the layer
+ * @param scale phase scale
+ * @param offset0 texture scale
+ * @param offset1 depth trim
+ * @param offset2 opacity
  */
 void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
                    f32 offset0, f32 offset1, f32 offset2) {
@@ -423,15 +423,15 @@ void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
 }
 
 /**
- * Updates a rotor: its throttle rises or falls by the descriptor rate, its phase and angles advance and its speed is set from the descriptor and the host.
- * @param rotor Rotor to update.
- * @param mask Control mask, the throttle rises while the rotor mask bit is held.
- * @param fallback Speed used by descriptors with flag 2.
- * @param boosting Nonzero to add the boost while the host is not stalled.
- * @param boost Speed added when boosting.
- * @param host Host whose speed and stalled flag are read.
- * @return 1 once the throttle has fallen to zero, otherwise 0 while active.
- * @behavior A rotor spins up or down toward its target speed, and a boost makes it spin faster.
+ * Advances one sky rotor.
+ * @behavior MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and angles, wrapping the angles. MUST set the speed from the base speed plus boost, host height or fallback.
+ * @param rotor rotor to update
+ * @param mask active effect mask
+ * @param fallback speed added for descriptors with flag 2
+ * @param boosting nonzero to add the boost while bob is not suppressed
+ * @param boost speed added when boosting
+ * @param host camera that hosts the rotor
+ * @return 1 once an inactive rotor has no throttle, otherwise 0.
  */
 s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boost, Host *host) {
     CROMSkyLayer *descriptor;

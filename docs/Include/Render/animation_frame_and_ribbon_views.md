@@ -18,7 +18,7 @@ Morph state of a ribbon.
 
 Behavior:
 
-- Ribbon drawing reads the blends, the two keys, the scales and the step of the morph through this layout.
+- Ribbon drawing MUST blend between the two keys by the step.
 
 ### struct Animator
 
@@ -30,7 +30,7 @@ State of a script driven animator.
 
 Behavior:
 
-- The animator keeps its mode, time, script position and the value, alpha and color it moves between in this record.
+- An update MUST run script commands until one has to wait, then keep interpolating toward its targets.
 
 ## Functions
 

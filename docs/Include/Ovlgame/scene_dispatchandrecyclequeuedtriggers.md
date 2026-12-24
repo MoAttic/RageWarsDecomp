@@ -14,11 +14,11 @@ Source: `Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.h`
 struct Level
 ```
 
-Level fields used to dispatch triggers.
+World record whose trigger tables are dispatched.
 
 Behavior:
 
-- Trigger dispatch reads the two item counts and item tables through this layout.
+- Both record arrays MUST be walked by their matching counts.
 
 ### struct SceneFrameItemBank
 
@@ -26,11 +26,11 @@ Behavior:
 struct SceneFrameItemBank
 ```
 
-Bank of frame items.
+Bank of frame item references.
 
 Behavior:
 
-- Scene loading reads the count and the item references of the bank through this layout.
+- Indexes outside 0 to count minus 1 MUST resolve to null.
 
 ### struct Ent
 
@@ -38,11 +38,11 @@ Behavior:
 struct Ent
 ```
 
-Definition entry with scaled values.
+Actor definition record scaled after unpacking.
 
 Behavior:
 
-- Scene loading scales the value fields of kind 1 and kind 11 entries through this layout.
+- Loading MUST scale the kind 1 and kind 11 dimensions exactly once. The two unnamed spans have no known reader.
 
 ### struct ParticleEffectRelocationFrame
 
@@ -50,11 +50,11 @@ Behavior:
 struct ParticleEffectRelocationFrame
 ```
 
-Frame of the particle effect relocation.
+Point set of a route whose frames carry item references.
 
 Behavior:
 
-- Scene loading walks the slots of the frame through this layout.
+- Loading MUST replace each item index with a bank pointer or null.
 
 ### struct PieceGroup
 
@@ -66,7 +66,7 @@ Group of particle effect pieces.
 
 Behavior:
 
-- Scene loading walks the pieces of the group through this layout.
+- Loading MUST relocate every piece up to the count.
 
 ### struct SceneTriggerQueueOwner
 
@@ -74,11 +74,11 @@ Behavior:
 struct SceneTriggerQueueOwner
 ```
 
-Owner of the queued triggers.
+World record that owns the trigger timer queues.
 
 Behavior:
 
-- Trigger code reads the model bank, the frame resources and the active and spare queues through this layout.
+- A dispatched entry MUST move from the active to the free list.
 
 ## Functions
 

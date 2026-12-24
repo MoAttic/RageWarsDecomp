@@ -14,7 +14,11 @@ Source: `Source/frontend.c`
 struct VideoInterval
 ```
 
-No docblock yet.
+VI vertical start register, first line in the high half and last line in the low half.
+
+Behavior:
+
+- A little endian host MUST keep the low half at the first address.
 
 ### struct VideoHorizontal
 
@@ -22,7 +26,11 @@ No docblock yet.
 struct VideoHorizontal
 ```
 
-No docblock yet.
+VI horizontal start register, signed first pixel in the high half and last pixel in the low half.
+
+Behavior:
+
+- A little endian host MUST keep the low half at the first address.
 
 ## Functions
 
@@ -303,20 +311,20 @@ Returns: screen mode index.
 void Frontend_SetVideoModeAndViewports(unsigned width, int viewportHeight, int offsetX, int offsetY, int borderX, int borderY);
 ```
 
-Selects the video mode that fits a viewport and resizes the linked screen views.
+Selects the video mode for the TV type and viewport width, then resizes every screen view.
 
 Behavior:
 
-- Chooses the mode for the console's TV type and the viewport width, applies the viewport and sizes every linked view to match.
+- MUST apply the viewport and MUST reset origin and size of the default camera and every linked camera to the HUD reference size. Writes g_frontendVideoModeId.
 
 Parameters:
 
-- `width`: viewport width in pixels.
-- `viewportHeight`: viewport height in pixels.
-- `offsetX`: horizontal shift of the viewport.
-- `offsetY`: vertical shift of the viewport.
-- `borderX`: horizontal border removed from the active area.
-- `borderY`: vertical border removed from the active area.
+- `width`: viewport width in pixels; above 320 selects a high resolution mode
+- `viewportHeight`: viewport height in pixels
+- `offsetX`: horizontal shift in pixels
+- `offsetY`: vertical shift in pixels
+- `borderX`: horizontal border removed from the active area
+- `borderY`: vertical border removed from the active area
 
 ### Frontend_HandleSliderMessage
 

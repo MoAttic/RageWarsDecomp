@@ -18,7 +18,7 @@ Player fields reset on respawn.
 
 Behavior:
 
-- Respawn code reads and writes the movement, health, effects, bob, recoil and carried object of the player through this layout.
+- Respawn MUST restore health and clear timers, effects and the carried object. Unnamed spans belong to fields of struct Player that respawn does not touch.
 
 ## Functions
 

@@ -29,10 +29,10 @@
  */
 static inline Shared_Game *Results_CurrentGame(void) { return &g_gameSettings; }
 /**
- * Opens the level results screen: allocates the preview state, records the finished level, unlocks level end achievements and fills the level name and status lines.
- * @param menu Menu widget that hosts the results screen.
+ * Opens the level results screen.
+ * @behavior MUST allocate the preview state, start the background transition, record the finished level and grant its unlocks. MUST fill the level name, mode heading and status lines. Changes profile records and widget states.
+ * @param menu menu widget that hosts the screen; MUST outlive it
  * @return Always 0.
- * @behavior The results screen shows the finished level with its name, status lines and the achievements the level unlocked.
  */
 s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     char levelName[64];
@@ -449,8 +449,8 @@ void Achieve_SelectPostResultScreen(void) {
 }
 
 /**
- * Resets the selection message state of the results preview screen to -1, -1 and 0.
- * @behavior The selection message of the results preview starts over.
+ * Restarts the results preview selection.
+ * @behavior MUST set the model of the first two preview rows to -1 and the selected row to 0 in the open preview state, which MUST be allocated.
  */
 void CPlayerPreview_ResetSelectionMessageState(void) {
     struct SelectionMessageScreen *state = g_resultsModelPreviewScreen;
@@ -481,12 +481,12 @@ s32 Achieve_ResultScreenReturnZero(void) {
 }
 
 /**
- * Handles event 1 for the results preview: advances the preview, then runs the menu image transition and acts on the final choice.
- * @param window Menu window the screen runs in.
- * @param callbackContext Callback context, unused.
- * @param event Event code, only event 1 is handled.
+ * Runs one event of the results preview and menu image.
+ * @behavior MUST act only on event 1. While the image is in transition it MUST draw and advance it, and once complete it MUST leave by the stored choice. MAY reload the level or switch screens.
+ * @param window menu window of the screen
+ * @param callbackContext unused
+ * @param event event code; only 1 is handled
  * @return Always 0.
- * @behavior The results screen runs its preview and menu image each frame, and a finished transition sends the game on by the player's choice.
  */
 s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) {
     s32 state;
@@ -546,10 +546,10 @@ s32 Achieve_UpdateResultsScreen(void *window, void *callbackContext, s32 event) 
 }
 
 /**
- * Runs the results selection message each frame, focusing the first control and handling the selection reply.
- * @param window Menu window holding the result screen controls.
+ * Runs the results selection message each frame.
+ * @behavior MUST focus a control once, choosing by build and by whether the human won. On a reply it MUST switch screen for a chosen target and otherwise re-enable the item. Does nothing while a message stage is pending.
+ * @param window menu window holding the result controls
  * @return Always 0.
- * @behavior The results screen focuses a choice once, depending on version and whether the human won, and then reacts to the reply.
  */
 s32 Achieve_UpdateResultSelectionMessage(void *window) {
     s32 *pair;
@@ -603,9 +603,9 @@ enum { MSG_BACK = 632, MSG_HIDE = 631, MSG_LEAVE = 636 };
 #endif
 
 /**
- * Handles a results menu choice by restarting the transition, going back or leaving by the focused element.
+ * Handles the focused results menu choice.
+ * @behavior MUST ignore the choice while the image is in transition. Hide MUST restart the transition, back MUST return to the previous screen and leave MUST end the results. MUST mark the event handled.
  * @return Always 0.
- * @behavior Hiding restarts the transition, going back returns to the previous screen and leaving ends the results.
  */
 s32 Achieve_HandleResultsMenuChoice(void) {
     MarkMenuEventHandled();
