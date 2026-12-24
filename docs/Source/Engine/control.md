@@ -932,5 +932,5 @@ Returns: The curve value, or 0 for other types.
 ## Related
 
 - Uses: [contreadformat](../../Include/Common/contreadformat.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [sharedplayer](../../Include/Common/sharedplayer.md), [Include/Frontend/frontend](../../Include/Frontend/frontend.md), [types](../../Include/types.md), [rumble](rumble.md), [SM_SMngr](../Ui/Smos/SM_SMngr.md)
-- Used By: none
+- Used By: [navigation_actor_search_views](../../Include/Common/navigation_actor_search_views.md)
 - Related Blobs: none

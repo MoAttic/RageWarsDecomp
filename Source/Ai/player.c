@@ -1958,11 +1958,11 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
     held = (&g_playerFlyYawInputScale)[1];
     Graphu64_EaseValueToward(&((LevelActor *)(bodyActor))->yaw,
                   ((LevelActor *)bodyActor)->yaw +
-                      (f32)((StickInput *)((Player *)player)->weaponAnimation)->x * g_playerFlyYawInputScale,
+                      (f32)((StickInput *)((Player *)player)->weaponAnimation)->profile.previousStickX * g_playerFlyYawInputScale,
                   held);
     Graphu64_EaseValueToward(&((Player *)(player))->pitchOffset,
                   ((Player *)player)->pitchOffset +
-                      (f32)-((StickInput *)((Player *)player)->weaponAnimation)->y * g_playerFlyPitchInputScale,
+                      (f32)-((StickInput *)((Player *)player)->weaponAnimation)->profile.previousStickY * g_playerFlyPitchInputScale,
                   held);
 
     value = ((Player *)player)->forward;

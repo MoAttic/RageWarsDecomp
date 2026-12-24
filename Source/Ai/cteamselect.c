@@ -166,8 +166,8 @@ s32 TeamSelect_GetEightWayStickSlot(Player *player) {
     s8 x;
     s8 y;
     controller = (StickInput *)player->controller698;
-    x = controller->x;
-    y = controller->y;
+    x = controller->profile.previousStickX;
+    y = controller->profile.previousStickY;
     if (x * x + y * y < 3600) {
         return -1;
     }
@@ -176,7 +176,7 @@ s32 TeamSelect_GetEightWayStickSlot(Player *player) {
             if (x > 0) {
                 return 1;
             }
-            if (controller->x != 0) {
+            if (controller->profile.previousStickX != 0) {
                 return 5;
             }
             return 5;
@@ -609,9 +609,9 @@ void Cteamselect_DrawTeamIcons(struct TeamMenu *menu, TeamMenuIcon *items, s32 c
  */
 s32 Cteamselect_GetFourWayStickSlot(void *object) {
     StickPlayer *player = object;
-    StickInput *input = player->input;
-    s8 x = input->x;
-    s8 y = input->y;
+    StickInput *input = (StickInput *)player->record.weaponAnimation;
+    s8 x = input->profile.previousStickX;
+    s8 y = input->profile.previousStickY;
     if (x*x + y*y < 3600) return -1;
     if (((f32)(((f32)x < 0.0f ? -x : x) - ((f32)y < 0.0f ? -y : y)) < 0.0f ? -(((f32)x < 0.0f ? -x : x) - ((f32)y < 0.0f ? -y : y))
         : (((f32)x < 0.0f ? -x : x) - ((f32)y < 0.0f ? -y : y))) < 46

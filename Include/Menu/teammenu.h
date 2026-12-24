@@ -69,8 +69,6 @@ typedef struct Entry Entry;
 struct MenuCteamselectDrawTeamWheel;
 typedef struct MenuCteamselectDrawTeamWheel MenuCteamselectDrawTeamWheel;
 
-struct StickInput;
-
 struct TeamMenuIcon;
 typedef struct TeamMenuIcon TeamMenuIcon;
 
@@ -91,31 +89,46 @@ struct Item {
 
 struct TeamMenuSlot;
 /**
- * One slot of the team wheel with its team, angle, angular velocity and scale.
- * @behavior Tracks where a team sits on the wheel as it turns.
+ * One slot of the team wheel: its team, enabled state, angle, angular velocity and scale.
+ * @behavior A disabled slot MUST NOT be chosen.
  */
 struct TeamMenuSlot {
+    /** Team offered by the slot. @behavior MUST be copied to the player that picks it. */
     s32 team;
-    s32 unused;
+    /** Nonzero when the team can be chosen. @behavior The wheel MUST skip a zero slot. */
+    s32 enabled;
+    /** Angle on the wheel. @behavior Drawing MUST place the icon by it. */
     f32 angle;
+    /** Angular velocity. @behavior Turning updates MUST apply it. */
     s32 angleVelocity;
+    /** Icon scale. @behavior Drawing MUST apply it. */
     f32 scale;
 };
 
 /**
- * The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
- * @behavior Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
+ * The team wheel menu: its phase, opening amount, spin, four slots, cursor and hover.
+ * @behavior A player MUST pick an enabled slot before the wheel closes.
  */
 struct TeamMenu {
+    /** Phase of the wheel. @behavior Updates MUST switch on it. */
     s32 state;
+    /** Secondary phase. @behavior Updates MAY ignore it. */
     s32 subState;
+    /** Opening amount from 0 to 1. @behavior Drawing MUST fade by it. */
     f32 open;
+    /** Reset word. @behavior A wheel reset MUST clear it. */
     s32 reset;
-    u8 padBeforeSpin[4];
+    /** Word the wheel never reads. @behavior Readers MUST NOT depend on it. */
+    s32 unusedAfterReset;
+    /** Highlight phase angle. @behavior MUST advance while the wheel is open. */
     f32 spin;
+    /** Number of slots. @behavior MUST be four. */
     s32 count;
+    /** The four team slots. @behavior Index MUST stay below four. */
     TeamMenuSlot slots[4];
+    /** Highlighted slot. @behavior The stick MAY move it. */
     s32 cursor;
+    /** Slot under the stick. @behavior -1 MUST mean none. */
     s32 hover;
 };
 
@@ -123,21 +136,32 @@ struct TeamMenu {
 struct TeamMenu;
 
 
-
 struct TeamMenu;
 
 
 struct Entry;
 /**
- * Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
- * @behavior Tells the team wheel which team an entry stands for and whether it can be chosen.
+ * The wheel seen from one slot: offsetting the menu by a slot stride lands its team and enabled words.
+ * @behavior Lookups MUST step by the size of one slot.
  */
 struct Entry {
-    char pad0[0x1E];
+    /** Words before the slot. @behavior Slot lookups MUST NOT use them. */
+    s32 state, subState;
+    /** Opening amount of the menu. @behavior Slot lookups MUST NOT use it. */
+    f32 open;
+    /** Reset and following word of the menu. @behavior Slot lookups MUST NOT use them. */
+    s32 reset, wordAfterReset;
+    /** Highlight angle of the menu. @behavior Slot lookups MUST NOT use it. */
+    f32 spin;
+    /** Slot count of the menu. @behavior Slot lookups MUST NOT use it. */
+    s32 count;
+    /** Upper half of the slot team word. @behavior Readers MUST NOT use it. */
+    u16 teamUpper;
+    /** Team of the slot. @behavior MUST be given to the player that picks the slot. */
     u16 team;
+    /** Nonzero when the slot can be chosen. @behavior A zero slot MUST be skipped. */
     s32 enabled;
 };
-
 
 
 struct TeamMenuIcon;
@@ -184,33 +208,29 @@ extern float g_barrelApproachClearance;
 extern float g_teamWheelPlayerShieldDuration;
 
 
-
-
 struct MenuCteamselectDrawTeamWheel;
 /**
- * The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
- * @behavior Tells the wheel drawing whether the wheel is active, how open it is and where each team slot and the cursor sit.
+ * The wheel as drawing reads it.
+ * @behavior Drawing MUST show the wheel only while it is active.
  */
 struct MenuCteamselectDrawTeamWheel {
+    /** Phase of the wheel. @behavior Zero MUST mean that nothing is drawn. */
     s32 active;
-    s32 unused;
+    /** Secondary phase. @behavior Drawing MAY ignore it. */
+    s32 subState;
+    /** Opening amount from 0 to 1. @behavior Drawing MUST fade by it. */
     f32 open;
-    char padC[0x10];
+    /** Reset word and the word after it. @behavior Drawing MAY ignore them. */
+    s32 reset, wordAfterReset;
+    /** Highlight phase angle. @behavior Icon drawing MUST pulse by it. */
+    f32 spin;
+    /** Number of slots. @behavior MUST be four. */
+    s32 count;
+    /** The four team slots. @behavior Index MUST stay below four. */
     TeamMenuSlot slots[4];
+    /** Highlighted slot. @behavior Drawing MUST mark it. */
     s32 cursor;
 };
-
-/**
- * Partial view of a controller input whose stick x and y sit at offset 0xC6.
- * @behavior Reports the analog stick position that the wheel reads.
- */
-typedef struct StickInput { char pad00[0xC6]; s8 x, y; } StickInput;
-/**
- * Partial view of a player whose input pointer sits at offset 0x698.
- * @behavior Lets the wheel reach the stick input of a player.
- */
-typedef struct StickPlayer { char pad00[0x698]; StickInput *input; } StickPlayer;
-
 
 
 struct Player;
@@ -225,8 +245,6 @@ extern char *g_pakDefaultPreviewNameTexts_eu[], *g_pakPreviewNameTexts_eu[];
 
 struct MenuBuildState;
 extern s32 Menu_StepValue(struct MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
-
-
 
 
 extern void SmpFade_RegisterFadeClass(void);

@@ -6,6 +6,7 @@
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
 #include "Common/actor_definition.h"
+#include "Engine/control.h"
 #include "Common/runtime_declarations.h"
 #include "Common/argb_color.h"
 #include "Pr/ultratypes.h"
@@ -216,4 +217,26 @@ struct PlayerPositionListNode {
     Player record;
 };
 typedef struct PlayerPositionListNode PlayerPositionListNode;
+
+struct StickInput;
+/**
+ * A controller profile as the stick readers see it.
+ * @behavior Readers MUST take the stick position from the previous sample bytes.
+ */
+struct StickInput {
+    /** The controller profile. @behavior MUST belong to the reading player. */
+    ControllerProfile profile;
+};
+typedef struct StickInput StickInput;
+
+struct StickPlayer;
+/**
+ * A player as the four way stick lookup sees it.
+ * @behavior The lookup MUST read the stick through the player controller.
+ */
+struct StickPlayer {
+    /** The player. @behavior Its controller MUST be non null. */
+    Player record;
+};
+typedef struct StickPlayer StickPlayer;
 #endif

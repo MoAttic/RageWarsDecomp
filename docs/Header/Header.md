@@ -1214,6 +1214,8 @@ Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_
 - [navigation_actor_search_views struct Node_Weapons_EndRound](../Include/Common/navigation_actor_search_views.md#struct-node_weapons_endround): A listed player as the round end sees it.
 - [navigation_actor_search_views struct PlayerTimeScaleListNode](../Include/Common/navigation_actor_search_views.md#struct-playertimescalelistnode): A listed player as the time scale broadcast sees it.
 - [navigation_actor_search_views struct PlayerPositionListNode](../Include/Common/navigation_actor_search_views.md#struct-playerpositionlistnode): A listed player as the nearest player search sees it.
+- [navigation_actor_search_views struct StickInput](../Include/Common/navigation_actor_search_views.md#struct-stickinput): A controller profile as the stick readers see it.
+- [navigation_actor_search_views struct StickPlayer](../Include/Common/navigation_actor_search_views.md#struct-stickplayer): A player as the four way stick lookup sees it.
 
 ## Include/Common/navigation_graph.h
 
@@ -3257,13 +3259,11 @@ Page: [teammenu](../Include/Menu/teammenu.md)
 - [teammenu struct CBarrelWeapon_t](../Include/Menu/teammenu.md#struct-cbarrelweapon_t): The weapon barrel (wheel) menu: CBarrel_t and CBarrelWeapon_t of the debug catalog.
 - [teammenu struct CBarrel_t](../Include/Menu/teammenu.md#struct-cbarrel_t): The weapon wheel with its mode, timers, rotation, glow, 36 weapon slots and selection state.
 - [teammenu struct Item](../Include/Menu/teammenu.md#struct-item): One drawn item of the team wheel with its slot, weapon, position, icon and size.
-- [teammenu struct TeamMenuSlot](../Include/Menu/teammenu.md#struct-teammenuslot): One slot of the team wheel with its team, angle, angular velocity and scale.
-- [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
-- [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
+- [teammenu struct TeamMenuSlot](../Include/Menu/teammenu.md#struct-teammenuslot): One slot of the team wheel: its team, enabled state, angle, angular velocity and scale.
+- [teammenu struct TeamMenu](../Include/Menu/teammenu.md#struct-teammenu): The team wheel menu: its phase, opening amount, spin, four slots, cursor and hover.
+- [teammenu struct Entry](../Include/Menu/teammenu.md#struct-entry): The wheel seen from one slot: offsetting the menu by a slot stride lands its team and enabled words.
 - [teammenu struct TeamMenuIcon](../Include/Menu/teammenu.md#struct-teammenuicon): One icon of the team wheel with its slot, position, icon and size.
-- [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
-- [teammenu struct StickInput](../Include/Menu/teammenu.md#struct-stickinput): Partial view of a controller input whose stick x and y sit at offset 0xC6.
-- [teammenu struct StickPlayer](../Include/Menu/teammenu.md#struct-stickplayer): Partial view of a player whose input pointer sits at offset 0x698.
+- [teammenu struct MenuCteamselectDrawTeamWheel](../Include/Menu/teammenu.md#struct-menucteamselectdrawteamwheel): The wheel as drawing reads it.
 
 ## Include/Menu/track_tables.h
 

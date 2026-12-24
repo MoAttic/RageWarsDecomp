@@ -50,11 +50,11 @@ Behavior:
 struct TeamMenuSlot
 ```
 
-One slot of the team wheel with its team, angle, angular velocity and scale.
+One slot of the team wheel: its team, enabled state, angle, angular velocity and scale.
 
 Behavior:
 
-- Tracks where a team sits on the wheel as it turns.
+- A disabled slot MUST NOT be chosen.
 
 ### struct TeamMenu
 
@@ -62,11 +62,11 @@ Behavior:
 struct TeamMenu
 ```
 
-The team wheel menu with its states, opening amount, spin, four team slots, cursor and hover.
+The team wheel menu: its phase, opening amount, spin, four slots, cursor and hover.
 
 Behavior:
 
-- Lets a player pick a team from a wheel, which opens, spins to the choice and reports the cursor and hover slot.
+- A player MUST pick an enabled slot before the wheel closes.
 
 ### struct Entry
 
@@ -74,11 +74,11 @@ Behavior:
 struct Entry
 ```
 
-Partial view of a team entry with its team at offset 0x1E and enabled flag after it.
+The wheel seen from one slot: offsetting the menu by a slot stride lands its team and enabled words.
 
 Behavior:
 
-- Tells the team wheel which team an entry stands for and whether it can be chosen.
+- Lookups MUST step by the size of one slot.
 
 ### struct TeamMenuIcon
 
@@ -98,35 +98,11 @@ Behavior:
 struct MenuCteamselectDrawTeamWheel
 ```
 
-The state the team select screen draws its wheel from, with the open amount, four slots and the cursor.
+The wheel as drawing reads it.
 
 Behavior:
 
-- Tells the wheel drawing whether the wheel is active, how open it is and where each team slot and the cursor sit.
-
-### struct StickInput
-
-```c
-struct StickInput
-```
-
-Partial view of a controller input whose stick x and y sit at offset 0xC6.
-
-Behavior:
-
-- Reports the analog stick position that the wheel reads.
-
-### struct StickPlayer
-
-```c
-struct StickPlayer
-```
-
-Partial view of a player whose input pointer sits at offset 0x698.
-
-Behavior:
-
-- Lets the wheel reach the stick input of a player.
+- Drawing MUST show the wheel only while it is active.
 
 ## Functions
 
