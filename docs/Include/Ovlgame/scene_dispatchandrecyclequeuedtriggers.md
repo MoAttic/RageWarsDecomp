@@ -42,7 +42,7 @@ Actor definition record scaled after unpacking.
 
 Behavior:
 
-- Loading MUST scale the kind 1 and kind 11 dimensions exactly once. The two unnamed spans have no known reader.
+- Loading MUST scale the kind 1 and kind 11 dimensions exactly once. Unnamed spans are padding here.
 
 ### struct ParticleEffectRelocationFrame
 

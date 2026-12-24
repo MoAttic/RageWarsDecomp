@@ -320,7 +320,6 @@ void Gsky_ResetFadeState(void *cameraStorage) {
     state->fadeScalarTwo = value;
 }
 
-/** Perform the no-op hook. */
 /**
  * Empty hook of the viewport update.
  * @behavior Does nothing, so the viewport update has no extra step.
@@ -994,7 +993,6 @@ void Gsky_GetFloorSurfaceShake(void *gameplayCamera, CVector3 *out) {
     out->z = Graphu64_RandomBetween(value, o->shakeHorizontal * scale);
 }
 
-/** Preserve the empty hook. */
 /**
  * Empty hook of the floor surface update.
  * @behavior Does nothing, so the floor surface update has no extra step.
@@ -1400,11 +1398,15 @@ FlareRadii k_lensFlareRadii = FLARE_RADII;
 #if defined(VERSION_EU)
 /* The earlier image places the camera and sky literals together. Its last
  * seven floats match the active flare radii. The palette follows in ROM. */
+/**
+ * Camera and sky constants that the European image stores together.
+ * @behavior The values MUST keep their ROM order, with the flare radii last.
+ */
 struct {
-    f32 viewLimits[52];
-    f32 distanceAndEmitter[7];
-    f32 skyTuning[33];
-    FlareRadii radii;
+    f32 viewLimits[52]; /* camera view limits */
+    f32 distanceAndEmitter[7]; /* distance and emitter values */
+    f32 skyTuning[33]; /* sky tuning values */
+    FlareRadii radii; /* copy of the lens flare radii */
 } g_skyLayerSetupConstants = {
     {
         30.0f, 4.0f, 4.0f, 1.0f, 2.14748365e+09f, 2.0f,

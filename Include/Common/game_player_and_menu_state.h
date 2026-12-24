@@ -18,7 +18,7 @@ struct GamePlayerAndMenuState {
     s32 addonSaveLocationMenuEnabled; /* pool flag cleared on reset */
     s32 teamTriangleTimer; /* team marker timer */
     s32 triangleSpin; /* team marker spin */
-    s32 alignmentWord; /* separates the pool from the frontend state */
+    char pad40[0x4];
     MenuMatchGlobals game __attribute__((packed, aligned(4))); /* g_frontendScreenStatus, not eight byte aligned from here */
 };
 

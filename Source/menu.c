@@ -66,12 +66,6 @@
 #endif
 #if defined(VERSION_DE)
 /**
- * Picks the label text of a Controller Pak operation item by the frontend resource load stage: the alternate field
- * text for stages 1 and 2, the default field text otherwise.
- * @param labelItem Label item that receives the text.
- * @return Always 0.
- */
-/**
  * Chooses the action label of the pak operation row.
  * @param labelItem row to label.
  * @return zero.
@@ -661,11 +655,29 @@ s32 Selection_ActivateCharacterSelectionMode(void) {
 
 
                           #if defined(VERSION_DE)
-enum { SPECIAL_CHAR = 127 };
+/**
+ * Choice code of the special character entry in this release.
+ * @behavior Choosing it applies the current choice of the slot in place of the code.
+ */
+enum {
+    SPECIAL_CHAR = 127 /* the special choice code */
+};
 #elif defined(VERSION_EU_X)
-enum { SPECIAL_CHAR = 133 };
+/**
+ * Choice code of the special character entry in this release.
+ * @behavior Choosing it applies the current choice of the slot in place of the code.
+ */
+enum {
+    SPECIAL_CHAR = 133 /* the special choice code */
+};
 #else
-enum { SPECIAL_CHAR = 129 };
+/**
+ * Choice code of the special character entry in this release.
+ * @behavior Choosing it applies the current choice of the slot in place of the code.
+ */
+enum {
+    SPECIAL_CHAR = 129 /* the special choice code */
+};
 #endif
 
 /* When the high 16 bits of message are 3 and extra is zero, the low 16 bits

@@ -595,11 +595,35 @@ s32 Achieve_UpdateResultSelectionMessage(void *window) {
 }
 
 #if defined(VERSION_DE)
-enum { MSG_BACK = 623, MSG_HIDE = 622, MSG_LEAVE = 627 };
+/**
+ * Element ids of the results menu choices in this release.
+ * @behavior The focused id selects whether the menu hides, goes back or leaves.
+ */
+enum {
+    MSG_BACK = 623, /* return to the previous screen */
+    MSG_HIDE = 622, /* restart the transition */
+    MSG_LEAVE = 627 /* end the results */
+};
 #elif defined(VERSION_EU) || defined(VERSION_US) || defined(VERSION_US_REV1)
-enum { MSG_BACK = 627, MSG_HIDE = 626, MSG_LEAVE = 631 };
+/**
+ * Element ids of the results menu choices in this release.
+ * @behavior The focused id selects whether the menu hides, goes back or leaves.
+ */
+enum {
+    MSG_BACK = 627, /* return to the previous screen */
+    MSG_HIDE = 626, /* restart the transition */
+    MSG_LEAVE = 631 /* end the results */
+};
 #else
-enum { MSG_BACK = 632, MSG_HIDE = 631, MSG_LEAVE = 636 };
+/**
+ * Element ids of the results menu choices in this release.
+ * @behavior The focused id selects whether the menu hides, goes back or leaves.
+ */
+enum {
+    MSG_BACK = 632, /* return to the previous screen */
+    MSG_HIDE = 631, /* restart the transition */
+    MSG_LEAVE = 636 /* end the results */
+};
 #endif
 
 /**

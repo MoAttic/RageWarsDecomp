@@ -45,7 +45,7 @@ struct CROMSkyLayer {
     f32 fadeDepth; /* depth over which the layer fades */
     f32 hostScale; /* host height multiplier */
     f32 throttleRate; /* fade in and out rate per second */
-    s32 reservedWord; /* not read by the sky code */
+    char pad24[0x4];
     u8 alpha; /* layer opacity */
     u8 flags; /* 1 follow host height, 2 follow floor limit */
 };

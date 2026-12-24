@@ -812,11 +812,11 @@ typedef union VideoInterval {
     u32 packed; /* register value */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-        u16 last, first;
+        u16 last, first; /* last and first position */
 #else
-        u16 first, last;
+        u16 first, last; /* first and last position */
 #endif
-    } half;
+    } half; /* the two halves of the register */
 } VideoInterval;
 /**
  * VI horizontal start register, signed first pixel in the high half and last pixel in the low half.
@@ -826,11 +826,11 @@ typedef union VideoHorizontal {
     u32 packed; /* register value */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-        u32 last : 16; s32 first : 16;
+        u32 last : 16; s32 first : 16; /* last pixel, signed first pixel */
 #else
-        s32 first : 16; u32 last : 16;
+        s32 first : 16; u32 last : 16; /* signed first pixel, last pixel */
 #endif
-    } edge;
+    } edge; /* the two halves of the register */
 } VideoHorizontal;
 /* Resizes the selected VI mode (table g_videoModeLabels[g_frontendVideoModeId], copied to g_frontendVideoMode) to width x height around its
  * horizontal and field centres moved by (x, y), shrinks the active area by the borders, rescales X and Y, clamps the
@@ -1364,9 +1364,13 @@ f32 g_setupPreviewPrefix[2] = { 13.0f, -50.0f };
 #elif defined(VERSION_EU)
 u16 g_setupPreviewPrefix[4] = { 2048, 39, 2048, 40 };
 #elif defined(VERSION_EU_X)
+/**
+ * Eight bytes ahead of the setup row preview values in the European multi language release.
+ * @behavior The data MUST keep its position before the preview values.
+ */
 struct {
-    s32 index;
-    f32 scale;
+    s32 index; /* first word of the span */
+    f32 scale; /* second word, a float */
 } g_setupPreviewPrefix = { 22, 0.11f };
 #elif defined(VERSION_US)
 char g_setupPreviewPrefix[8] = "_3T\0\0\004";

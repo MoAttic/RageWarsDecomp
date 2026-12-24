@@ -37,20 +37,18 @@ typedef struct ColorBlendRecord {
     f32 blend; /* model specific player interpolation target */
     f32 speedFactor; /* camera movement scale in the area */
     CVector3 effectOffset; /* offset of area effects */
-    s32 reservedWordA; /* not read by the game code */
+    char pad40[0x4];
     u32 collisionFlags; /* area behavior bits */
-    s32 reservedWordB; /* not read by the game code */
+    char pad48[0x4];
     u32 collisionOptions; /* collision option bits */
     u16 sound; /* area sound id */
     u16 materialFlags; /* material bits; 0x40 is the sixth flag the damage code tests */
-    s32 reservedWordC; /* not read by the game code */
+    char pad54[0x4];
     u8 byte58; /* returned by Region_GetModelBlendByte58 */
     u8 byte59; /* returned by Region_GetModelBlendByte59 */
-    u8 reservedByteA; /* not read by the game code */
-    u8 reservedByteB; /* not read by the game code */
-    u8 reservedByteC; /* not read by the game code */
+    char pad5A[0x3];
     u8 currentStrength; /* push strength of the surface current */
-    u8 unusedAfterCurrentStrength; /* not read by the game code */
+    char pad5E[0x1];
     s8 currentX; /* push direction of the surface current */
     s8 currentY; /* push direction, y */
     s8 currentZ; /* push direction, z */
@@ -64,7 +62,7 @@ struct Overlay {
     char pad0[0x538];
     f32 timer; /* seconds in the current phase */
     s32 fogNear; /* camera fog position */
-    s32 reservedWord; /* not read by the fade code */
+    char pad540[0x4];
     u32 state; /* 0 off, 1 fade in, 2 hold, 3 fade out */
     s8 damageEffectMode; /* damage tint mode */
     s8 damageEffectDelay; /* damage tint delay */

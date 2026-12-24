@@ -33,7 +33,7 @@ typedef struct RespawnPlayer {
     LevelActor *carried; /* carried actor, released */
     int reservedWordC; /* glow, cleared */
     char pad11F0[0x11FC - 0x11F0];
-    int reservedWordD; /* weapon draft hold, cleared */
+    int reservedWordD; /* zoom, cleared */
     char pad1200[0x1210 - 0x1200];
     int reservedWordE; /* overlay, cleared */
     char pad1214[0x12C0 - 0x1214];

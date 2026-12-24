@@ -10,7 +10,7 @@ typedef struct PresetTable PresetTable;
  * @behavior Readers MUST treat the preset rows as starting right after the weapon ids.
  */
 struct PresetTable {
-    u16 reservedHalf; /* not read by the game code */
+    char pad0[0x2];
     u16 challengeNumber; /* number that selects the level's challenge text */
     u8 characterKind; /* character of the trial */
     u16 weaponItemIds[8]; /* item ids of the trial weapons, 1219 and above */

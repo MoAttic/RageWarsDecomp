@@ -36,19 +36,19 @@ struct SceneFrameItemBank {
 
 /**
  * Actor definition record scaled after unpacking.
- * @behavior Loading MUST scale the kind 1 and kind 11 dimensions exactly once. The two unnamed spans have no known reader.
+ * @behavior Loading MUST scale the kind 1 and kind 11 dimensions exactly once. Unnamed spans are padding here.
  */
 struct Ent {
     ActorDefinitionHeader header; /* kind selects what is scaled */
     f32 radius; /* radius of scalar radius kinds */
     f32 standardHeight; /* standing height */
     f32 baseOffset; /* vertical base offset */
-    s32 reservedWordA; /* not read by the game code */
+    char pad24[0x4];
     f32 bodyRadius; /* kind 1, scaled */
     f32 shadowRadius; /* shadow radius */
     f32 bodyHeight; /* kind 1, scaled */
     f32 inactiveHeight; /* kind 1, scaled */
-    s32 reservedWordB; /* not read by the game code */
+    char pad38[0x4];
     f32 territoryRadius; /* territory radius */
     char pad40[0xC];
     s32 collisionFlags; /* definition flags */

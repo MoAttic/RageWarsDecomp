@@ -46,8 +46,10 @@ struct Animator {
     f32 alphaFrom; /* alpha at the start of the color ramp */
     f32 alphaTo; /* alpha at the end of the color ramp */
     f32 colourDuration; /* seconds of the color ramp */
-    f32 rgb[4]; /* animated color; scripts write only red, green and blue */
-    f32 rgbFrom[4]; /* color at the start of the ramp */
+    f32 rgb[3]; /* animated red, green and blue */
+    char pad40[0x4];
+    f32 rgbFrom[3]; /* color at the start of the ramp */
+    char pad50[0x4];
     f32 rgbTo[3]; /* color at the end of the ramp */
 };
 #endif

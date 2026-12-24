@@ -2315,6 +2315,10 @@ UsScreenMessageData s_SkyPostscaledscreenmessageFREEZEKLMOFormatText = {
 #endif
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #ifdef VERSION_DE
+/**
+ * Encoded data block of the scaled screen message code, kept in ROM order.
+ * @behavior Members MUST keep their order and sizes; they name spans of the image, not separate values.
+ */
 struct {
     unsigned int w0[299];
     unsigned char b1[2624];
@@ -3593,6 +3597,10 @@ struct {
 };
 #endif
 #ifdef VERSION_EU_X
+/**
+ * Encoded data block of the scaled screen message code, kept in ROM order.
+ * @behavior Members MUST keep their order and sizes; they name spans of the image, not separate values.
+ */
 struct {
     unsigned int screenMessageSetupWords[313];
     unsigned char emptyTextSlots[12];
