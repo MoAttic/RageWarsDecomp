@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](scroll.md) | [Up](../../Home.md) | [Next](state.md)
+[Prev](scroll.md) | [Up](../../Home.md) | [Next](teammenu.md)
 
 # smp_records
 

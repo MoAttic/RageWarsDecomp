@@ -14,35 +14,11 @@ Source: `Include/Common/characterselectionroot.h`
 struct CharacterScreenCell
 ```
 
-No docblock yet.
+The id of one cell on the character selection screen, padded to a word.
 
 Behavior:
 
-- Holds the id of one cell on the character selection screen, padded to a word.
-
-### struct CharacterSelectionRoot
-
-```c
-struct CharacterSelectionRoot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds the root state of the character selection menu, with its screen pointer, the active panel, the current choice and the phase.
-
-### struct PanelRecord
-
-```c
-struct PanelRecord
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views one 0x4C8-byte menu panel record, exposing its mode and its target flag.
+- Holds the widget id that the selection screen looks up for one cell.
 
 ### struct CharacterVariantSelectionEntry
 
@@ -50,11 +26,11 @@ Behavior:
 struct CharacterVariantSelectionEntry
 ```
 
-No docblock yet.
+The character selection screen state viewed at one player stride of 0x4C8 bytes.
 
 Behavior:
 
-- Views one 0x4C8-byte character variant selection entry, exposing its target and active fields.
+- Lets handlers indexed by player read that player's preview model kind, state and model.
 
 ### struct CharacterData_t
 
@@ -62,23 +38,11 @@ Behavior:
 struct CharacterData_t
 ```
 
-No docblock yet.
+Preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
 
 Behavior:
 
-- Holds the preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
-
-### struct StateMenuCancelCharacterConfirmation
-
-```c
-struct StateMenuCancelCharacterConfirmation
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the menu state used while the cancel character confirmation prompt is open, exposing its confirmation state word.
+- Describes how the preview of one character is placed for each player.
 
 ## Functions
 

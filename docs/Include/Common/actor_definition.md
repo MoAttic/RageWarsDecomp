@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](active.md) | [Up](../../Home.md) | [Next](actor_header.md)
+[Prev](../Camera/fade_and_color_blend_views.md) | [Up](../../Home.md) | [Next](actor_header.md)
 
 # actor_definition
 

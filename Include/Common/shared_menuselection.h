@@ -1,27 +1,37 @@
 #ifndef COMMON_SHARED_MENUSELECTION_H
 #define COMMON_SHARED_MENUSELECTION_H
 #include "types.h"
-struct Shared_MenuSelection;
+#include "Menu/built_menu.h"
 /**
- * @behavior Menu selection record that stores the index of the currently selected entry.
- */
-typedef struct Shared_MenuSelection {
-    u32 reservedWord;
-    s8 index;
-} Shared_MenuSelection;
-/**
- * @behavior Menu handle that links the owning player to the menu selection record.
+ * A live menu that links the owning player to the controller that selects.
+ * @behavior Gives menu handlers the player and the port of the selecting controller.
  */
 typedef struct Shared_MenuHandle {
-    u8 reservedPrefix[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player of the menu. @behavior Handlers MUST act on this player. */
     struct Player *owner;
-    struct Shared_MenuSelection *selection;
+    /** Controller of the menu. @behavior Its port MUST pick the label set. */
+    struct ControllerProfile *selection;
 } Shared_MenuHandle;
 /**
- * @behavior Menu input record that exposes the controller button bits at offset 0x20.
+ * A live menu as input handlers read it.
+ * @behavior Exposes the controller of the menu to the input tests.
  */
 typedef struct Shared_MenuInput {
-    u32 reservedPrefix[8];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player of the menu. @behavior MUST NOT change during input. */
+    s32 player;
+    /** Controller of the menu, as a word. @behavior Input tests MUST receive it. */
     s32 buttons;
 } Shared_MenuInput;
 

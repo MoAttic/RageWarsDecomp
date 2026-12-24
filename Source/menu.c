@@ -698,7 +698,7 @@ int Selection_HandleCharacterVariantCycle(int element, int eventId, unsigned int
 
     if ((message >> 16) == 3 && extra == 0) {
         e = &((CharacterVariantSelectionEntry *)g_characterSelectionMenu)[index];
-        if (e->active == 1 && e->target != -1) {
+        if (e->selectionState == 1 && e->kind != -1) {
             /* The call passes the selection entry. Character cycling looks up
              * the active selection by player index. */
             Menu_CyclePlayerCharacterVariant(index, e);
@@ -764,13 +764,13 @@ s32 Selection_CancelCharacterConfirmation(s32 element, s32 eventId, s32 entryId)
     s32 confirmationState;
     s32 entryIndex;
     s32 entryOffset;
-    StateMenuCancelCharacterConfirmation *selectionEntry;
+    CharacterVariantSelectionEntry *selectionEntry;
 
     MarkMenuEventHandled();
     entryIndex = entryId & 0xFFFF;
     entryOffset = entryIndex * 1224;
-    selectionEntry = (StateMenuCancelCharacterConfirmation *)&((PanelRecord *)g_characterSelectionMenu)[entryIndex];
-    confirmationState = selectionEntry->confirmationState;
+    selectionEntry = &((CharacterVariantSelectionEntry *)g_characterSelectionMenu)[entryIndex];
+    confirmationState = selectionEntry->selectionState;
     switch (confirmationState) {
     case 1:
         if (g_gameSettings.controllerMode != 1) {
@@ -780,9 +780,9 @@ s32 Selection_CancelCharacterConfirmation(s32 element, s32 eventId, s32 entryId)
         }
         break;
     case 3:
-        selectionEntry->confirmationState = 1;
+        selectionEntry->selectionState = 1;
         SmpOverlay_SetSlotValue(g_characterSelectionMenu->slotOverlay, entryIndex, 0);
-        Preview_SetPreviewTransformUpdate(&((PanelRecord *)(entryOffset + (s32)g_characterSelectionMenu))->target, 1);
+        Preview_SetPreviewTransformUpdate(&((CharacterVariantSelectionEntry *)(entryOffset + (s32)g_characterSelectionMenu))->model, 1);
         Menu_RefreshPlayerCharacterVariants(entryIndex);
         break;
     }
@@ -801,14 +801,14 @@ s32 Selection_ReadSelectionSlot(s32 unusedFirst, s32 unusedSecond, s32 packedPla
     s32 entryIndex;
     s32 choice;
     s32 unusedValue;
-    CharacterSelectionRoot *characterSelectionRoot;
+    CharacterVariantSelectionEntry *characterSelectionRoot;
 
     entryIndex = packedPlayer & 0xFFFF;
     choice = SmpOverlay_GetSlotNodeId(g_characterSelectionMenu->slotOverlay, entryIndex);
     MarkMenuEventHandled();
-    characterSelectionRoot = (CharacterSelectionRoot *)((char *)g_characterSelectionMenu + (entryIndex * sizeof(SelectionScreenPlayer)));
-    if (characterSelectionRoot->phase == 1) {
-        if (choice == SPECIAL_CHAR) Menu_ApplySlotValueGfx(entryIndex, characterSelectionRoot->choice);
+    characterSelectionRoot = (CharacterVariantSelectionEntry *)((char *)g_characterSelectionMenu + (entryIndex * sizeof(SelectionScreenPlayer)));
+    if (characterSelectionRoot->selectionState == 1) {
+        if (choice == SPECIAL_CHAR) Menu_ApplySlotValueGfx(entryIndex, characterSelectionRoot->kind);
         else if (Widget_ListHasFlag100(SmpOverlay_GetSlotValue(g_characterSelectionMenu->slotOverlay, entryIndex)) == 0) Menu_ApplySlotValueGfx(entryIndex, choice);
     }
     return 0;

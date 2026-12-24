@@ -18,7 +18,7 @@ The 3D model a menu entry draws.
 
 Behavior:
 
-- A menu model is drawn from its kind, model, variant, offset, scale, size and rotation speed.
+- A menu model MUST be drawn from its kind, model, variant, offset, scale, size and rotation speed.
 
 ### struct MenuBuildItem
 
@@ -38,7 +38,7 @@ Behavior:
 struct MenuBuildDefinition
 ```
 
-The definition a menu is built from: its item table and count, an optional setup callback and its screen position (unit view of struct Dialog).
+The definition a menu is built from: its item table and count, an optional setup callback and its screen position.
 
 Behavior:
 
@@ -55,6 +55,18 @@ A live menu entry built from one item (0x28 bytes); `extra` points at its privat
 Behavior:
 
 - Holds the current state of one menu entry, which the menu updates on input and draws each frame.
+
+### struct MenuBlockHead
+
+```c
+struct MenuBlockHead
+```
+
+The first 0x14 bytes shared by a live menu block and the parameter views of it.
+
+Behavior:
+
+- Callbacks that receive a menu block MUST reach its cursor, placement and entries through these fields.
 
 ### struct MenuBuildState
 
@@ -77,5 +89,5 @@ None.
 ## Related
 
 - Uses: [vector](../Common/vector.md), [types](../types.md)
-- Used By: [pak_enter_player_options](../Common/pak_enter_player_options.md), [pak_profile_load](../Common/pak_profile_load.md), [player_item_inventory](../Common/player_item_inventory.md), [textlayermetrics](../Common/textlayermetrics.md), [bound](bound.md), [levelselect_types](levelselect_types.md), [pak_load](pak_load.md), [player_settings_text](player_settings_text.md), [initial_layouts](../Multi/initial_layouts.md), [volume](../../Source/Engine/volume.md), [Source/Menu/Items/character](../../Source/Menu/Items/character.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [language](../../Source/Menu/Items/language.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [Source/Menu/option](../../Source/Menu/option.md), [paktext](../../Source/Menu/paktext.md), [initial](../../Source/Multi/initial.md), [confirming](../../Source/Ovlgame/confirming.md), [Source/menu](../../Source/menu.md)
+- Used By: [pak_enter_player_options](../Common/pak_enter_player_options.md), [pak_profile_load](../Common/pak_profile_load.md), [player_item_inventory](../Common/player_item_inventory.md), [shared_menuselection](../Common/shared_menuselection.md), [textlayermetrics](../Common/textlayermetrics.md), [cmenuprofile_opentimedplayerdialog](Misc/cmenuprofile_opentimedplayerdialog.md), [bound](bound.md), [levelselect_types](levelselect_types.md), [option_and_text_layer_views](option_and_text_layer_views.md), [pak_load](pak_load.md), [pak_profile_prompt_views](pak_profile_prompt_views.md), [player_settings_text](player_settings_text.md), [playersettings](playersettings.md), [initial_layouts](../Multi/initial_layouts.md), [volume](../../Source/Engine/volume.md), [Source/Menu/Items/character](../../Source/Menu/Items/character.md), [Source/Menu/Items/game](../../Source/Menu/Items/game.md), [language](../../Source/Menu/Items/language.md), [snapshot](../../Source/Menu/Pak/snapshot.md), [timer](../../Source/Menu/Pak/timer.md), [Source/Menu/option](../../Source/Menu/option.md), [paktext](../../Source/Menu/paktext.md), [initial](../../Source/Multi/initial.md), [confirming](../../Source/Ovlgame/confirming.md), [Source/menu](../../Source/menu.md)
 - Related Blobs: none

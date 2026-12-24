@@ -54,6 +54,6 @@ Note: The rows are 12 bytes long. They hold the event at g_extraOptionsEventCode
 
 ## Related
 
-- Uses: [state](../Include/Menu/state.md), [teammenu](../Include/Menu/teammenu.md)
+- Uses: [numberpadscreen](../Include/Common/numberpadscreen.md), [teammenu](../Include/Menu/teammenu.md)
 - Used By: none
 - Related Blobs: none

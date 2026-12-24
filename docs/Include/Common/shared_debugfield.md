@@ -14,11 +14,11 @@ Source: `Include/Common/shared_debugfield.h`
 struct Shared_DebugField
 ```
 
-No docblock yet.
+Debug menu field descriptor: name, value type, limits, step, scale and a getter returning the value pointer.
 
 Behavior:
 
-- Debug menu field descriptor that holds a name, a value type, a scale and a getter returning the value pointer.
+- The debug menu MUST step and format the value it describes through these fields.
 
 ### struct Shared_DebugWidget
 
@@ -26,11 +26,11 @@ Behavior:
 struct Shared_DebugWidget
 ```
 
-No docblock yet.
+A menu entry that holds a debug field descriptor or a text table.
 
 Behavior:
 
-- Debug menu widget that holds a type and either a field descriptor or a text array, plus a rank inner pointer.
+- Gives label rows the descriptor or text table they show.
 
 ## Functions
 

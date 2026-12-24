@@ -1,6 +1,8 @@
 #ifndef MENU_MISC_CMENUPROFILE_OPENTIMEDPLAYERDIALOG_H
 #define MENU_MISC_CMENUPROFILE_OPENTIMEDPLAYERDIALOG_H
 #include "Menu/playersettings.h"
+#include "Menu/built_menu.h"
+#include "Common/aiprofile.h"
 struct Arg1Struct;
 struct MenuBuildState;
 extern s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, struct Arg1Struct *menuContext);
@@ -8,14 +10,38 @@ extern void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu 
 extern void CMenuProfile_EnableOwnerControllerPak(struct MenuBuildState *menuOwner);
 extern s32 CMenuProfile_HasProfileRoundProgress(void);
 /**
- * Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
+ * A live menu as the timed player dialog reads it.
  * @behavior Tells the timed dialog which player and controller opened it.
  */
 typedef struct Arg1Struct {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player of the menu. @behavior MUST be passed to the dialog. */
     s32 player;
-    char pad1[0x20 - 0x1C - 4];
+    /** Controller of the menu, as a word. @behavior MUST be passed to the dialog. */
     s32 controller;
 } Arg1Struct;
+
+/**
+ * A player record as the player dialog menus read it.
+ * @behavior Gives the player dialog menus the fields they read to open a dialog for a player.
+ */
+struct Obj1C {
+    /** Both views of the record. @behavior MUST alias the same player. */
+    union {
+        /** The full player record. @behavior MUST be the player the menu acts on. */
+        struct Player player;
+        struct {
+            u8 pad0[0x858];
+            /** Nonzero opens the alternate form of the dialog. @behavior The open handlers MUST set it. */
+            s32 alternateDialogFlag;
+        };
+    };
+};
+typedef struct Obj1C Obj1C;
 
 #endif

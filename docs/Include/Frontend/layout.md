@@ -8,49 +8,13 @@ Source: `Include/Frontend/layout.h`
 
 ## Data
 
-### struct GridList
-
-```c
-struct GridList
-```
-
-Partial view of a grid list widget whose named fields are its column and row counts at offset 0x48.
-
-Behavior:
-
-- Lets menu layout code read how many columns and rows a grid list has.
-
-### struct EntryFrontendSetGridCellValues
-
-```c
-struct EntryFrontendSetGridCellValues
-```
-
-Partial view of a grid widget with its cell array at offset 0x44 and its width at 0x4B.
-
-Behavior:
-
-- Lets the grid setup write one value into each cell of the grid.
-
-### struct ObjectFrontendDestroyGridList
-
-```c
-struct ObjectFrontendDestroyGridList
-```
-
-Partial view of a grid list object whose child pointer sits at offset 0x44.
-
-Behavior:
-
-- Lets the destroy path reach the child object that it must release along with the grid list.
-
 ### struct Layout
 
 ```c
 struct Layout
 ```
 
-The 0x2C byte layout header that every widget starts with, holding its screen rectangle.
+The 0x2C byte header that widgets start with: tree links, identity, flags, rectangle, draw offset and scale.
 
 Behavior:
 
@@ -74,23 +38,11 @@ Behavior:
 struct t_dltext
 ```
 
-A text widget that holds a layout header, its font and palette choices for normal and highlighted text, and the string.
+A text widget: the layout header, its font and style choices and its string.
 
 Behavior:
 
 - Shows one string in a chosen font, switching to the highlighted font and palette when the widget is selected.
-
-### struct EntryFrontendSetGridDimensionArrays
-
-```c
-struct EntryFrontendSetGridDimensionArrays
-```
-
-Partial view of a grid widget whose two dimension array values sit at offsets 0x58 and 0x5C.
-
-Behavior:
-
-- Lets the grid setup store the column and row dimension arrays of the grid.
 
 ### struct sm_dllistbox
 
@@ -98,7 +50,7 @@ Behavior:
 struct sm_dllistbox
 ```
 
-A list box widget with its layout header, cell contents, selection, scroll offsets, header sizes, colours and per column widths and heights.
+A list box widget with its cell contents, selection, scroll offsets, header sizes, colours and per column widths and heights.
 
 Behavior:
 
@@ -110,7 +62,7 @@ Behavior:
 struct ImageDescriptor
 ```
 
-Descriptor of an image with its pixel format, width, pixel data and palette.
+Descriptor of an image with its pixel format, size, stride and buffers, in the layout of OwnedImage.
 
 Behavior:
 

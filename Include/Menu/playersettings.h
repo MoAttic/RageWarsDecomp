@@ -2,20 +2,9 @@
 #define MENU_PLAYERSETTINGS_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Menu/built_menu.h"
 struct PakMenuSlot;
 struct Player;
-struct PlayerSettings;
-/**
- * Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
- * @behavior Tells the settings screens whether a slot is in use and selected.
- */
-struct PlayerSettings {
-    char pad0[0x78];
-    s8 active;
-    char pad79[6];
-    s8 selected;
-    char pad80[150 - 0x80];
-};
 
 struct Body;
 struct Character;
@@ -42,12 +31,19 @@ struct AiProfile;
 
 struct MenuCMenuProfileUpdatePlayerAnimationChoice;
 /**
- * Partial view of the profile menu with its player pointer at offset 0x1C and an input value after it.
+ * A live profile menu as the animation choice row reads it.
  * @behavior Gives the animation choice update the player it changes and the input that picked the choice.
  */
 struct MenuCMenuProfileUpdatePlayerAnimationChoice {
-    char pad[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
+    /** Controller of the menu, as a word. @behavior Input tests MUST read it. */
     s32 input;
 };
 
@@ -60,50 +56,54 @@ typedef struct PlayerProfileMenuContext PlayerProfileMenuContext;
 struct PlayerProfileMenuContext;
 struct Player;
 /**
- * Partial view of a profile menu with its owning player at offset 0x1C and its widget slot after it.
- * @behavior Gives profile menu handlers the player and the widget they act on.
+ * A live profile menu with its owning player and controller.
+ * @behavior Gives profile menu handlers the player and the controller they act on.
  */
 struct PlayerProfileMenuContext {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player of the menu. @behavior Handlers MUST act on this player. */
     struct Player *owner;
+    /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct PakMenuSlot *widget;
 };
 
 
 struct GameSpeedMenuValue;
 /**
- * Partial view of the game speed menu whose controller index sits at offset 0x20.
+ * A live game speed menu.
  * @behavior Tells the game speed menu which controller is changing the value.
  */
 struct GameSpeedMenuValue {
-    unsigned char padding_0[32];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player of the menu. @behavior MUST NOT change while the menu is open. */
+    s32 player;
+    /** Controller of the menu, as a word. @behavior Input tests MUST read it. */
     int controllerIndex;
 };
 
-struct Obj1C;
-/**
- * Partial view of a player with its dialog parameter, character kind view, dialog parent, dialog controller and alternate dialog flag.
- * @behavior Gives the player dialog menus the fields they read to open a dialog for a player.
- */
-struct Obj1C {
-    char pad0[0x5D4];
-    s32 dialogParameter;
-    struct AiProfile *characterKindView;
-    s32 dialogParentBase;
-    char pad5E0[0x698 - 0x5E0];
-    s32 dialogController;
-    char pad69C[0x858 - 0x69C];
-    s32 alternateDialogFlag;
-};
-
 struct PlayerDialogMenuContext;
-struct Obj1C;
 /**
- * Partial view of a dialog menu whose selection player pointer sits at offset 0x1C.
+ * A live dialog menu whose player word is the selecting player.
  * @behavior Gives dialog handlers the player whose selection they act on.
  */
 struct PlayerDialogMenuContext {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player that is selecting. @behavior MUST NOT be null. */
     struct Obj1C *selectionPlayer;
 };
 
@@ -120,44 +120,24 @@ typedef struct PlayerDialogMenuContext PlayerDialogMenuContext;
 
 struct Shared_PakMenu;
 
-struct PlayerSettings;
-typedef struct PlayerSettings PlayerSettings;
 
 
-struct ProfileOptions;
-/**
- * Partial view of a profile options block whose mode byte sits at offset 0x7B.
- * @behavior Tells the profile menu which mode a profile is set to.
- */
-struct ProfileOptions {
-    u8 pad0[0x7B];
-    s8 profileMode;
-};
 
-struct ProfileModeSelectionPlayer;
-struct ProfileOptions;
-/**
- * Partial view of a player whose profile options pointer sits at offset 0x5D8.
- * @behavior Lets the profile mode menu reach the options of the selecting player.
- */
-struct ProfileModeSelectionPlayer {
-    u8 pad0[0x5D8];
-    struct ProfileOptions *characterKindView;
-};
-typedef struct ProfileModeSelectionPlayer ProfileModeSelectionPlayer;
-struct ProfileModeSelectionPlayer;
 struct ProfileModeMenuContext;
 /**
- * Partial view of the profile mode menu whose selection player pointer sits at offset 0x1C.
+ * A live profile mode menu.
  * @behavior Gives the profile mode handlers the player whose mode is being chosen.
  */
 struct ProfileModeMenuContext {
-    u8 pad0[0x1C];
-    struct ProfileModeSelectionPlayer *selectionPlayer;
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player that is selecting. @behavior Its profile MUST be valid. */
+    struct Player *selectionPlayer;
 };
-
-struct Obj1C;
-typedef struct Obj1C Obj1C;
 
 struct Ovldat10EncodedWordsBlock14RestLayout;
 
@@ -173,7 +153,5 @@ typedef struct MenuCMenuProfileUpdatePlayerAnimationChoice MenuCMenuProfileUpdat
 
 
 
-struct ProfileOptions;
-typedef struct ProfileOptions ProfileOptions;
 
 #endif

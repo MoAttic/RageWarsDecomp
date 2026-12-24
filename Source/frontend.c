@@ -561,7 +561,7 @@ Preview_DrawMenuModelItem_Setupresults
 void Stage_StartConfiguredMatch(void) {
     u8 *settings;
     u8 *config;
-    struct MatchPlayerStatus *status;
+    struct Shared_PlayerSettingsRecord *status;
     s32 humans;
     s32 i;
     s32 first;
@@ -573,13 +573,13 @@ void Stage_StartConfiguredMatch(void) {
     humans = 0;
     settings = (u8 *)&g_gameSettings;
     for (i = 0; i < 8; i++) {
-        status = (struct MatchPlayerStatus *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
-        status->lives = 0;
-        status->score = 0;
-        if (status->computer == 0) {
-            status->team = 0xFF;
+        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
+        status->controlMode = 0;
+        status->active = 0;
+        if (status->locked == 0) {
+            ((AiProfile *)status)->team = 0xFF;
         }
-        if (status->computer == 0 && status->joined == 1) {
+        if (status->locked == 0 && status->enabled == 1) {
             humans++;
         }
     }
@@ -589,13 +589,13 @@ void Stage_StartConfiguredMatch(void) {
     g_currentStagePreset = 0;
     if (settings[13] != 0) {
         first = 0;
-        while (((struct MatchPlayerStatus *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]))->joined == 0) {
+        while (((struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]))->enabled == 0) {
             first++;
         }
-        status = (struct MatchPlayerStatus *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]);
+        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[first]);
         switch (settings[13]) {
         case 1:
-            g_currentStagePreset = Achieve_CopyPreset(g_selectedLevelId, 0, status->kind);
+            g_currentStagePreset = Achieve_CopyPreset(g_selectedLevelId, 0, status->character);
             break;
         case 2:
             g_currentStagePreset = Achieve_CopyPreset(g_selectedLevelId, 1, 0);
@@ -625,19 +625,19 @@ void Stage_StartConfiguredMatch(void) {
         break;
     }
     for (i = 0; i < 4; i++) {
-        status = (struct MatchPlayerStatus *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
-        if (status->joined == 1 && status->computer == 0) {
-            XPlus_CopyString(status->name, g_localPlayerProfiles[i].name);
+        status = (struct Shared_PlayerSettingsRecord *)((u8 *)&((Shared_Game *)settings)->playerSettings[i]);
+        if (status->enabled == 1 && status->locked == 0) {
+            XPlus_CopyString((char *)status->name, g_localPlayerProfiles[i].name);
             if (settings[13] != 0) {
-                status->team = 0;
+                ((AiProfile *)status)->team = 0;
             } else {
-                status->team = 0xFF;
+                ((AiProfile *)status)->team = 0xFF;
             }
-            status->profileFirst = g_localPlayerProfiles[i].setting[0];
-            status->profileSecond = g_localPlayerProfiles[i].setting[1];
-            status->profileThird = g_localPlayerProfiles[i].setting[2];
-            status->profileFourth = g_localPlayerProfiles[i].setting[3];
-            status->profileFifth = g_localPlayerProfiles[i].setting[4];
+            ((AiProfile *)status)->controlMode = g_localPlayerProfiles[i].setting[0];
+            ((AiProfile *)status)->pitchMode = g_localPlayerProfiles[i].setting[1];
+            ((AiProfile *)status)->yawSensitivity = g_localPlayerProfiles[i].setting[2];
+            ((AiProfile *)status)->sensitivity = g_localPlayerProfiles[i].setting[3];
+            ((AiProfile *)status)->weaponWheelMode = g_localPlayerProfiles[i].setting[4];
         }
     }
     config = (u8 *)&g_gameSettings;

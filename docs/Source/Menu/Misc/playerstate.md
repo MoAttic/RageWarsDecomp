@@ -332,7 +332,7 @@ Row callback that toggles the selecting player's profile mode between 0 and 1 fr
 
 Behavior:
 
-- Steps profileMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+- Steps controlMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
 
 Parameters:
 

@@ -37,7 +37,7 @@ static inline Shared_Game *Results_CurrentGame(void) { return &g_gameSettings; }
 s32 Achieve_CreateResultsScreen(MenuWidget *menu) {
     char levelName[64];
     MenuWidget *item;
-    Active *preset;
+    StagePreset *preset;
     SlotSelectionPlayerConfig *config;
     Shared_Game *game;
     CGameStatus *counters;

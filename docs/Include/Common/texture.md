@@ -14,11 +14,11 @@ Source: `Include/Common/texture.h`
 struct Texture
 ```
 
-No docblock yet.
+Header of an image: pixel format, owned buffer flags, palette, size, stride and data.
 
 Behavior:
 
-- Texture header with pixel format, width, height, stride, row count, size, flags, palette pointer and data address.
+- Tells the image routines how to read the pixels of one texture and which buffers it owns.
 
 ## Functions
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](state.md) | [Up](../../Home.md) | [Next](track_tables.md)
+[Prev](smp_records.md) | [Up](../../Home.md) | [Next](track_tables.md)
 
 # teammenu
 

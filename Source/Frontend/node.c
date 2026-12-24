@@ -2138,14 +2138,14 @@ s32 Node_DispatchTypedWidgetEvent(void *widget, s32 eventId, s32 eventData0, s32
  * @param gridList grid list widget.
  * @param style draw context passed by value.
  */
-void Node_DrawGridListCells(GridList *gridList, sm_dldc style) {
-    GridList *list = gridList;
+void Node_DrawGridListCells(sm_dllistbox *gridList, sm_dldc style) {
+    sm_dllistbox *list = gridList;
     UnitMtx cell;
     u32 column;
     u32 row;
 
-    for (column = 0; column < list->columns; column++) {
-        for (row = 0; row < list->rows; row++) {
+    for (column = 0; column < list->visibleRows; column++) {
+        for (row = 0; row < list->visibleColumns; row++) {
             Node_ConfigureScrolledTableCell(list, &cell, column, row);
             Widget_DrawTextWidget((TextWidget *)&cell, style);
         }
@@ -2209,10 +2209,10 @@ s32 Node_CreateGridListFromWidget(s32 widgetResourceId, u8 cellWidth, u8 cellHei
  * @param second second word stored beside it, which cell layout does not read.
  */
 void Node_SetGridCellValues(s32 identifier, s32 row, s32 column, s32 first, s32 second) {
-    EntryFrontendSetGridCellValues *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
+    sm_dllistbox *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
-    entry->cells[row * entry->width + column].first = first;
-    entry->cells[row * entry->width + column].second = second;
+    ((struct IntPair *)entry->contents)[row * entry->columns + column].first = first;
+    ((struct IntPair *)entry->contents)[row * entry->columns + column].second = second;
 }
 
 /**
@@ -2225,10 +2225,10 @@ void Node_SetGridCellValues(s32 identifier, s32 row, s32 column, s32 first, s32 
  * @param[out] second receives the second word.
  */
 void Node_GetGridCellValues(s32 identifier, s32 row, s32 column, s32 *first, s32 *second) {
-    EntryFrontendSetGridCellValues *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
+    sm_dllistbox *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
-    *first = entry->cells[row * entry->width + column].first;
-    *second = entry->cells[row * entry->width + column].second;
+    *first = ((struct IntPair *)entry->contents)[row * entry->columns + column].first;
+    *second = ((struct IntPair *)entry->contents)[row * entry->columns + column].second;
 }
 
 /**
@@ -2272,10 +2272,10 @@ void Node_SetGridBackgroundColors(s32 identifier, s32 first, s32 second, s32 thi
  * @note Both arrays MUST outlive the grid list.
  */
 void Node_SetGridDimensionArrays(s32 identifier, s32 first, s32 second) {
-    struct EntryFrontendSetGridDimensionArrays *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
+    struct sm_dllistbox *entry = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), (u16)identifier);
 
-    entry->second = second;
-    entry->first = first;
+    entry->heights = (s32 *)second;
+    entry->widths = (s32 *)first;
 }
 
 /**
@@ -2382,11 +2382,11 @@ s32 Node_SelectNextGridColumn(List *list, void *second, void *third, s32 active)
  * @param object grid list to free; it MUST NOT be used afterwards.
  * @return always 0.
  */
-s32 Node_DestroyGridList(struct ObjectFrontendDestroyGridList *object) {
-    struct ObjectFrontendDestroyGridList *self = object;
+s32 Node_DestroyGridList(struct sm_dllistbox *object) {
+    struct sm_dllistbox *self = object;
 
-    if (object->child != 0) {
-        Cache_FreeMemory(object->child);
+    if (object->contents != 0) {
+        Cache_FreeMemory(object->contents);
     }
     Cache_FreeMemory(self);
     return 0;

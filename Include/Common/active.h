@@ -14,17 +14,6 @@ extern void Random_StartTeamMatch(void);
 
 
 struct Active;
-/**
- * @behavior Per save slot match settings. Holds whether finishing the level is recorded, plus score, limit, other and time options.
- */
-struct Active {
-    u8 recorded; /* +0x00: nonzero when finishing the level is recorded per save slot */
-    char pad1[0x21 - 1];
-    u8 score;
-    u8 limit;
-    u8 other;
-    u8 time;
-};
 
 extern void Random_StartFragTagMatch(void);
 
@@ -32,27 +21,4 @@ extern void Random_StartIndividualMatch(void);
 
 
 
-/**
- * @behavior Per player match status. Holds the joined flag, profile bytes, name, computer and team assignment, lives and score.
- */
-typedef struct MatchPlayerStatus {
-    char pad0[0x78];
-    u8 joined;
-    u8 profileThird;
-    u8 profileFourth;
-    u8 profileFirst;
-    char pad7C;
-    u8 profileSecond;
-    char pad7E[2];
-    s8 kind;
-    char pad81;
-    u8 profileFifth;
-    char pad83;
-    char name[0x91 - 0x84];
-    u8 computer;
-    u8 team;
-    char pad93;
-    u8 lives;
-    u8 score;
-} MatchPlayerStatus;
 #endif

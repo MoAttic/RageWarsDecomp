@@ -14,11 +14,11 @@ Source: `Include/Menu/track_types.h`
 struct SharedTrackObjectPrefix
 ```
 
-The leading 0x54 bytes of a track object, with its position at offset 8.
+The first 0x50 bytes of a level actor, which track playback saves and restores.
 
 Behavior:
 
-- Gives track playback the position of a tracked object.
+- Gives track playback the position of a tracked actor and a block to put back afterwards.
 
 ### struct SharedTrackObject
 
@@ -26,11 +26,11 @@ Behavior:
 struct SharedTrackObject
 ```
 
-A tracked object with its prefix and its yaw.
+A level actor as track playback reads it: its saved prefix, scale, rotation and yaw.
 
 Behavior:
 
-- Holds the position and facing that track playback writes for an object.
+- Holds the position and facing that track playback reads for an actor.
 
 ### struct SharedTrackCamera
 
@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
+- Uses: [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md)
 - Used By: none
 - Related Blobs: none

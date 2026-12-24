@@ -1193,7 +1193,7 @@ Returns: the handler's result, or 0 when no row matches.
 ### Node_DrawGridListCells
 
 ```c
-void Node_DrawGridListCells(GridList *gridList, sm_dldc style);
+void Node_DrawGridListCells(sm_dllistbox *gridList, sm_dldc style);
 ```
 
 Renders the visible cells of a grid list.
@@ -1436,7 +1436,7 @@ Returns: always 0.
 ### Node_DestroyGridList
 
 ```c
-s32 Node_DestroyGridList(struct ObjectFrontendDestroyGridList *object);
+s32 Node_DestroyGridList(struct sm_dllistbox *object);
 ```
 
 Releases the memory of a grid list widget.

@@ -29,7 +29,7 @@
  */
 void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
     Shared_PlayerSettingsRecord *step;
-    PlayerSettings *settings;
+    Shared_PlayerSettingsRecord *settings;
     s32 i;
     s32 active;
     i = 7;
@@ -43,8 +43,8 @@ void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
     settings = g_playerSettings;
     for (; i < 4; i++) {
         if (Control_IsAButtonPressed(&g_controllerProfiles[i]) != 0) {
-            settings[i].active = active;
-            settings[i].selected = i;
+            settings[i].enabled = active;
+            settings[i].slot = i;
             break;
         }
     }
@@ -281,8 +281,8 @@ s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *m
 
     selectionPlayer = menuContext->selectionPlayer;
     selectionPlayer->alternateDialogFlag = 0;
-    selectionPlayer->characterKindView->character = 0;
-    Menu_OpenDialog((char *)&((GameplayCamera *)selectionPlayer->dialogParentBase)->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->dialogController, selectionPlayer->dialogParameter);
+    selectionPlayer->player.profile->character = 0;
+    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->player.menuValue, selectionPlayer->player.slot);
     return 1;
 }
 
@@ -299,8 +299,8 @@ s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext 
 
     selectionPlayer = menuContext->selectionPlayer;
     selectionPlayer->alternateDialogFlag = 1;
-    selectionPlayer->characterKindView->character = 0;
-    Menu_OpenDialog((char *)&((GameplayCamera *)selectionPlayer->dialogParentBase)->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->dialogController, selectionPlayer->dialogParameter);
+    selectionPlayer->player.profile->character = 0;
+    Menu_OpenDialog((char *)&selectionPlayer->player.camera->messageList, &g_playerMenuDialogTable, selectionPlayer, selectionPlayer->player.menuValue, selectionPlayer->player.slot);
     return 1;
 }
 
@@ -399,7 +399,7 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHand
     } else if (value == 10) {
         field->text = g_profileHandicapMaxLabels;
     } else {
-        switch (holder->selection->index) {
+        switch (holder->selection->port) {
         case 0:
         default:
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -436,13 +436,13 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHand
  * @param menuItem Not used.
  * @param menuContext Menu whose selection player and profile options MUST be valid; also supplies the controller.
  * @return Always 0.
- * @behavior Steps profileMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+ * @behavior Steps controlMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
  */
 s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuContext) {
-    ProfileOptions *profileOptions;
+    AiProfile *profileOptions;
 
-    profileOptions = (ProfileOptions *)menuContext->selectionPlayer->characterKindView;
-    profileOptions->profileMode = Menu_AdjustValue(menuContext, profileOptions->profileMode, 1, 0, 1, 1);
+    profileOptions = menuContext->selectionPlayer->profile;
+    profileOptions->controlMode = Menu_AdjustValue(menuContext, profileOptions->controlMode, 1, 0, 1, 1);
     return 0;
 }
 
@@ -467,7 +467,7 @@ s32 CMenuProfile_OpenPrimaryProfileMenu(void *entry, void *menuOwner, void *menu
  * @behavior Sets widget->field from g_profileSelectionResources at that index.
  */
 s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuHandle *handle) {
-    widget->field = g_profileSelectionResources[handle->selection->index];
+    widget->field = g_profileSelectionResources[handle->selection->port];
     return 0;
 }
 

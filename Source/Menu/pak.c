@@ -85,7 +85,7 @@ static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsT
 void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
     TextBoundsText part;
     CItemInfo first, second, third;
-    TextBoundsData *data;
+    GameplayCamera *data;
     TextBoundsFont *font;
     TextBoundsBox *box;
     u8 *string;
@@ -144,8 +144,8 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
             OnScreen_GetImageDimensions((s32)text->text, 0, &metrics->width, &metrics->height);
         }
         if ((text->flags & 0x10000000) && (boxW = metrics->width) != 0.0f && (boxH = metrics->height) != 0.0f) {
-            sx = data->width / boxW;
-            sy = data->height / boxH;
+            sx = data->viewWidth / boxW;
+            sy = data->viewHeight / boxH;
         } else {
             sx = g_hudReferenceViewportWidth * g_menuTextScreenWidthScale;
             sy = g_hudReferenceViewportHeight * g_menuTextAlternateScreenHeightScale;
@@ -177,8 +177,8 @@ void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
         break;
     case 3:
         box = text->text;
-        metrics->width = box->width * data->width / g_hudReferenceViewportWidth;
-        metrics->height = box->height * data->height / g_hudReferenceViewportHeight;
+        metrics->width = box->width * data->viewWidth / g_hudReferenceViewportWidth;
+        metrics->height = box->height * data->viewHeight / g_hudReferenceViewportHeight;
         break;
     default:
         metrics->width = 1;
@@ -980,7 +980,7 @@ s32 Menu_UpdateMenuEntries(MenuBuildState *menu, void *context) {
  */
 void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     CItemInfo bounds, metrics, placed;
-    TextBoundsData *data;
+    GameplayCamera *data;
     TextBoundsText *entry;
     s32 i;
     f32 centerX, centerY, top, bottom, alpha;
@@ -1020,8 +1020,8 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     if (bounds.width < 0 || bounds.height < 0) {
         return;
     }
-    centerX = data->x + data->width * 0.5f + menu->x;
-    centerY = data->y + data->height * 0.5f + menu->y;
+    centerX = data->viewLeft + data->viewWidth * 0.5f + menu->x;
+    centerY = data->viewTop + data->viewHeight * 0.5f + menu->y;
     bounds.left = centerX - bounds.width / 2;
     bounds.right = centerX + bounds.width / 2;
     bounds.m_Top = centerY - bounds.height / 2;
@@ -1041,9 +1041,9 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
                 Menu_MeasureMenuText(entry, &metrics);
                 metrics.width = 0;
                 metrics.height = 0;
-                metrics.left = data->x;
+                metrics.left = data->viewLeft;
                 metrics.right = 0;
-                metrics.m_Top = data->y;
+                metrics.m_Top = data->viewTop;
                 metrics.m_Bottom = 0;
             } else {
                 Menu_MeasureMenuText(entry, &metrics);
@@ -1124,7 +1124,7 @@ static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *
  * less 13 pixels (9 below 223 lines) and alpha menu->alpha * 192. Writes the display list.
  */
 void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 relative) {
-    TextBoundsData *data = menu->data;
+    GameplayCamera *data = (GameplayCamera *)menu->data;
     TextBoundsFont *font = textBoundsFont_pakMenuEntries(text);
     CItemInfo panel;
     CItemInfo bounds;
@@ -1154,7 +1154,7 @@ void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 rel
     if (panel.width < 0 || panel.height < 0) {
         return;
     }
-    centerX = data->x + data->width * 0.5f + menu->x;
+    centerX = data->viewLeft + data->viewWidth * 0.5f + menu->x;
     panel.width = SCREEN_WD;
     panel.left = centerX - panel.width / 2;
     panel.right = centerX + panel.width / 2;
@@ -1165,9 +1165,9 @@ void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 rel
         height -= 9.0f;
     }
     if (relative != 0) {
-        top = data->y + (f32)SCREEN_HT + menu->y - height;
+        top = data->viewTop + (f32)SCREEN_HT + menu->y - height;
     } else {
-        top = data->y + menu->y;
+        top = data->viewTop + menu->y;
     }
     panel.m_Top = top;
     panel.m_Bottom = top + height;

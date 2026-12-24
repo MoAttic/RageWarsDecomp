@@ -1,5 +1,5 @@
 #include "menu2_symbols.h"
-#include "Menu/state.h"
+#include "Common/numberpadscreen.h"
 #include "Menu/teammenu.h"
 #include "extra_options_menu.h"
 
@@ -13,17 +13,17 @@ enum { menuId3ac = 934, menuId3b6 = 944 };
  * @behavior Confirming the extra options either opens the options panel or starts the leave transition and applies the chosen flags, once the screen is ready.
  */
 s32 Menu_ConfirmGermanExtraOptions(void) {
-    struct StateMenuConfirmGermanExtraOptions *state;
+    struct NumberPadScreen *state;
 
     MarkMenuEventHandled();
-    if (SmpSlider_GetTransitionMode(((struct StateMenuConfirmGermanExtraOptions *)g_extraOptionsScreen)->first) != 3) {
+    if (SmpSlider_GetTransitionMode(g_extraOptionsScreen->title) != 3) {
         return 0;
     }
     state = g_extraOptionsScreen;
-    if (state->ready == 0) {
+    if (state->open == 0) {
         Menu_ShowExtraOptionsPanel();
     } else {
-        SmpSlider_SetTransitionMode(state->first, 2);
+        SmpSlider_SetTransitionMode(state->title, 2);
         Menu_ApplyExtraOptionFlags();
     }
     return 0;

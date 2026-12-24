@@ -14,7 +14,7 @@ Source: `Include/Menu/option_and_text_layer_views.h`
 struct MenuOption
 ```
 
-A menu option with its flags at offset 8 and its resource id at 0x14.
+A menu entry as the option sprite drawing reads it.
 
 Behavior:
 
@@ -26,11 +26,11 @@ Behavior:
 struct MenuOptionFade
 ```
 
-The fade state of a menu option with its fade level, alpha and highlight flag.
+A live menu block as the option sprite drawing reads its fade.
 
 Behavior:
 
-- Tells the drawing code how faded and how highlighted an option is this frame.
+- Tells the drawing code how faded an option is and records that it was highlighted.
 
 ### struct TextLayerMetrics
 
@@ -50,11 +50,11 @@ Behavior:
 struct ParamsPakAllocateMenu
 ```
 
-The parameter block of the pak menu allocator, with four values after offset 0x14.
+A live menu as the source of the four words of a child menu.
 
 Behavior:
 
-- Passes the four values that size and place a pak menu when it is allocated.
+- Passes the parent definition, player, controller and extra word to a new menu.
 
 ### struct MenuTemplateParameters
 
@@ -62,11 +62,11 @@ Behavior:
 struct MenuTemplateParameters
 ```
 
-The parameter block of a menu template, with four values after offset 0x18.
+A live menu as the source of a menu built from a template.
 
 Behavior:
 
-- Passes the four values that a menu builder reads when it makes a menu from a template.
+- Passes the open mode, player, controller and extra word to a new menu.
 
 ### struct CMenuFontInfo_t
 
@@ -74,7 +74,7 @@ Behavior:
 struct CMenuFontInfo_t
 ```
 
-Font settings of a menu text style, with its kind, scale, shadow offset and six colour entries.
+Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
 
 Behavior:
 
@@ -98,11 +98,11 @@ Behavior:
 struct MenuCallbackListOwner
 ```
 
-Partial view of a menu that owns a callback list whose head node sits at offset 4.
+A message list viewed from its second word, the oldest menu.
 
 Behavior:
 
-- Lets menu code walk the callbacks registered on a menu from the first node.
+- Lets menu code walk the menus of a list from the oldest one.
 
 ### struct ObjectPakDrawMenuCharacter
 
@@ -110,7 +110,7 @@ Behavior:
 struct ObjectPakDrawMenuCharacter
 ```
 
-Partial view of a pak menu object whose character byte sits at offset 0x17.
+A menu entry whose resource word ends in the character it shows.
 
 Behavior:
 
@@ -122,23 +122,11 @@ Behavior:
 struct MenuCreationParameters
 ```
 
-The parameter block of menu creation, with a dialog list at offset 0x18 and three values after it.
+A live menu as the source of a menu made from a dialog.
 
 Behavior:
 
-- Passes the dialog list and values that a menu is created from.
-
-### struct TextBoundsData
-
-```c
-struct TextBoundsData
-```
-
-Partial view of a text object whose measured width, height and position sit from offset 0x29C.
-
-Behavior:
-
-- Reports the bounds of a text object after layout.
+- Passes the dialog, player, controller and extra word that a menu is created from.
 
 ### struct TextBoundsFont
 
@@ -172,6 +160,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [built_menu](built_menu.md), [types](../types.md)
 - Used By: [aiprofile](../Common/aiprofile.md), [runtime_declarations](../Common/runtime_declarations.md), [textlayermetrics](../Common/textlayermetrics.md)
 - Related Blobs: none

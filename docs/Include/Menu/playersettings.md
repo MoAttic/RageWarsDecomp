@@ -8,25 +8,13 @@ Source: `Include/Menu/playersettings.h`
 
 ## Data
 
-### struct PlayerSettings
-
-```c
-struct PlayerSettings
-```
-
-Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
-
-Behavior:
-
-- Tells the settings screens whether a slot is in use and selected.
-
 ### struct MenuCMenuProfileUpdatePlayerAnimationChoice
 
 ```c
 struct MenuCMenuProfileUpdatePlayerAnimationChoice
 ```
 
-Partial view of the profile menu with its player pointer at offset 0x1C and an input value after it.
+A live profile menu as the animation choice row reads it.
 
 Behavior:
 
@@ -38,11 +26,11 @@ Behavior:
 struct PlayerProfileMenuContext
 ```
 
-Partial view of a profile menu with its owning player at offset 0x1C and its widget slot after it.
+A live profile menu with its owning player and controller.
 
 Behavior:
 
-- Gives profile menu handlers the player and the widget they act on.
+- Gives profile menu handlers the player and the controller they act on.
 
 ### struct GameSpeedMenuValue
 
@@ -50,23 +38,11 @@ Behavior:
 struct GameSpeedMenuValue
 ```
 
-Partial view of the game speed menu whose controller index sits at offset 0x20.
+A live game speed menu.
 
 Behavior:
 
 - Tells the game speed menu which controller is changing the value.
-
-### struct Obj1C
-
-```c
-struct Obj1C
-```
-
-Partial view of a player with its dialog parameter, character kind view, dialog parent, dialog controller and alternate dialog flag.
-
-Behavior:
-
-- Gives the player dialog menus the fields they read to open a dialog for a player.
 
 ### struct PlayerDialogMenuContext
 
@@ -74,35 +50,11 @@ Behavior:
 struct PlayerDialogMenuContext
 ```
 
-Partial view of a dialog menu whose selection player pointer sits at offset 0x1C.
+A live dialog menu whose player word is the selecting player.
 
 Behavior:
 
 - Gives dialog handlers the player whose selection they act on.
-
-### struct ProfileOptions
-
-```c
-struct ProfileOptions
-```
-
-Partial view of a profile options block whose mode byte sits at offset 0x7B.
-
-Behavior:
-
-- Tells the profile menu which mode a profile is set to.
-
-### struct ProfileModeSelectionPlayer
-
-```c
-struct ProfileModeSelectionPlayer
-```
-
-Partial view of a player whose profile options pointer sits at offset 0x5D8.
-
-Behavior:
-
-- Lets the profile mode menu reach the options of the selecting player.
 
 ### struct ProfileModeMenuContext
 
@@ -110,7 +62,7 @@ Behavior:
 struct ProfileModeMenuContext
 ```
 
-Partial view of the profile mode menu whose selection player pointer sits at offset 0x1C.
+A live profile mode menu.
 
 Behavior:
 
@@ -124,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
+- Uses: [sharedplayer](../Common/sharedplayer.md), [built_menu](built_menu.md), [types](../types.md)
 - Used By: [runtime_declarations](../Common/runtime_declarations.md), [cmenuprofile_opentimedplayerdialog](Misc/cmenuprofile_opentimedplayerdialog.md)
 - Related Blobs: none

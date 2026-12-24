@@ -7,62 +7,98 @@ struct Player;
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+#include "Menu/built_menu.h"
 typedef struct MenuPakConfirmProfileOrDeleteNote MenuPakConfirmProfileOrDeleteNote;
 typedef struct MenuPakBeginProfileLoad MenuPakBeginProfileLoad;
 /**
- * Partial view of a pak prompt with its player at offset 0x1C, its pak slot and its prompt text.
- * @behavior Gives pak prompt handlers the player, slot and text that they act on.
+ * A live pak prompt menu, with its player, pak controller and follow up dialog.
+ * @behavior Gives pak prompt handlers the player, controller and dialog that they act on.
  */
 struct PakPromptContext {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
+    /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct PakMenuSlot *slot;
+    /** Dialog to reopen after the action. @behavior It MAY be null. */
     char *prompt;
 };
 typedef struct PakPromptContext PakPromptContext;
 /**
- * Partial view of the pak note browser with its player at offset 0x1C and its pak slot.
- * @behavior Gives note browser handlers the player and slot whose notes they list.
+ * A live pak note browser menu, with its player and pak controller.
+ * @behavior Gives note browser handlers the player and controller whose notes they list.
  */
 struct PakNoteBrowserContext {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
+    /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct PakMenuSlot *slot;
 };
 typedef struct PakNoteBrowserContext PakNoteBrowserContext;
 /**
- * A pak note text entry with an id and a text list at offset 0x14.
- * @behavior Maps a note id to the strings the pak note screens show for it.
+ * A menu entry whose text is a table of per language strings.
+ * @behavior Maps an entry to the strings the pak note screens show for it.
  */
 struct PakNoteTextEntry {
+    /** Position of the entry in the menu. @behavior MUST match its table row. */
     s32 id;
-    char pad4[0x10];
+    /** Kind of the entry. @behavior MUST be copied from the item. */
+    s16 type;
+    /** Layout, style and behaviour bits. @behavior Drawing and input MUST honour them. */
+    s32 flags;
+    /** Position of the entry. @behavior Drawing MUST add the menu offset. */
+    s16 x, y;
+    /** Colour of the entry. @behavior Drawing MUST apply it. */
+    u8 red, green, blue, alpha;
+    /** String table of the entry. @behavior Handlers MUST write within the string. */
     u8 **text;
 };
 typedef struct PakNoteTextEntry PakNoteTextEntry;
 /**
- * Partial view of the begin profile load menu with its state, owner, dialog data, player, slot and prompt dialog.
- * @behavior Tracks a profile load from its first prompt and gives the handlers the player and slot being loaded.
+ * A live pak menu from its first profile load prompt onwards.
+ * @behavior Gives the load handlers the player, controller and dialog of the profile being loaded.
  */
 struct MenuPakBeginProfileLoad {
-    s16 state;
-    char pad2[0xA];
-    struct OwnerPakBeginProfileLoad *owner;
-    char pad10[4];
-    char *dialogData; /* 0x14 */
-    char pad18[4];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
+    /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct PakMenuSlot *slot;
-    struct Dialog *prompt; /* 0x24: dialog resource */
+    /** Dialog to reopen after the check. @behavior It MAY be null. */
+    struct Dialog *prompt;
 };
 /**
- * Partial view of the confirm profile or delete note menu with its player at offset 0x1C, pak slot and prompt text.
- * @behavior Gives the confirmation handlers the player, slot and prompt they act on.
+ * A live confirm profile or delete note menu.
+ * @behavior Gives the confirmation handlers the player, controller and dialog they act on.
  */
 struct MenuPakConfirmProfileOrDeleteNote {
-    char pad0[0x1C];
+    /** Cursor, placement and entries of the menu block. @behavior MUST stay the first member. */
+    MenuBlockHead head;
+    /** Definition the menu was built from. @behavior Handlers MAY read it. */
+    struct MenuBuildDefinition *definition;
+    /** How the menu opens. @behavior The builder MUST set it. */
+    s32 openMode;
+    /** Player the menu belongs to. @behavior Handlers MUST act on this player. */
     struct Player *player;
+    /** Controller of the menu. @behavior Its port MUST select the pak. */
     struct PakMenuSlot *slot;
+    /** Dialog to reopen after the action. @behavior It MAY be null. */
     char *prompt;
 };
 /**
@@ -70,6 +106,7 @@ struct MenuPakConfirmProfileOrDeleteNote {
  * @behavior Holds the digits that the pak screens print for a count.
  */
 struct Digits {
+    /** Digit characters, most significant first. @behavior MUST be copied as one block. */
     char c[4];
 };
 typedef struct Digits Digits;

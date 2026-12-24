@@ -295,13 +295,6 @@ Page: [fade_and_color_blend_views](../Include/Camera/fade_and_color_blend_views.
 - [fade_and_color_blend_views struct Rotation](../Include/Camera/fade_and_color_blend_views.md#struct-rotation): Rotation usable as floats or raw words.
 - [fade_and_color_blend_views struct TransformVector](../Include/Camera/fade_and_color_blend_views.md#struct-transformvector): Vector usable as floats or raw words.
 
-## Include/Common/active.h
-
-Page: [active](../Include/Common/active.md)
-
-- [active struct Active](../Include/Common/active.md#struct-active): No docblock yet.
-- [active struct MatchPlayerStatus](../Include/Common/active.md#struct-matchplayerstatus): No docblock yet.
-
 ## Include/Common/actor_definition.h
 
 Page: [actor_definition](../Include/Common/actor_definition.md)
@@ -623,12 +616,9 @@ Page: [channel_set](../Include/Common/channel_set.md)
 
 Page: [characterselectionroot](../Include/Common/characterselectionroot.md)
 
-- [characterselectionroot struct CharacterScreenCell](../Include/Common/characterselectionroot.md#struct-characterscreencell): No docblock yet.
-- [characterselectionroot struct CharacterSelectionRoot](../Include/Common/characterselectionroot.md#struct-characterselectionroot): No docblock yet.
-- [characterselectionroot struct PanelRecord](../Include/Common/characterselectionroot.md#struct-panelrecord): No docblock yet.
-- [characterselectionroot struct CharacterVariantSelectionEntry](../Include/Common/characterselectionroot.md#struct-charactervariantselectionentry): No docblock yet.
-- [characterselectionroot struct CharacterData_t](../Include/Common/characterselectionroot.md#struct-characterdata_t): No docblock yet.
-- [characterselectionroot struct StateMenuCancelCharacterConfirmation](../Include/Common/characterselectionroot.md#struct-statemenucancelcharacterconfirmation): No docblock yet.
+- [characterselectionroot struct CharacterScreenCell](../Include/Common/characterselectionroot.md#struct-characterscreencell): The id of one cell on the character selection screen, padded to a word.
+- [characterselectionroot struct CharacterVariantSelectionEntry](../Include/Common/characterselectionroot.md#struct-charactervariantselectionentry): The character selection screen state viewed at one player stride of 0x4C8 bytes.
+- [characterselectionroot struct CharacterData_t](../Include/Common/characterselectionroot.md#struct-characterdata_t): Preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
 
 ## Include/Common/cheatcode.h
 
@@ -1717,8 +1707,8 @@ Page: [session_state](../Include/Common/session_state.md)
 
 Page: [shared_debugfield](../Include/Common/shared_debugfield.md)
 
-- [shared_debugfield struct Shared_DebugField](../Include/Common/shared_debugfield.md#struct-shared_debugfield): No docblock yet.
-- [shared_debugfield struct Shared_DebugWidget](../Include/Common/shared_debugfield.md#struct-shared_debugwidget): No docblock yet.
+- [shared_debugfield struct Shared_DebugField](../Include/Common/shared_debugfield.md#struct-shared_debugfield): Debug menu field descriptor: name, value type, limits, step, scale and a getter returning the value pointer.
+- [shared_debugfield struct Shared_DebugWidget](../Include/Common/shared_debugfield.md#struct-shared_debugwidget): A menu entry that holds a debug field descriptor or a text table.
 
 ## Include/Common/shared_gameslot.h
 
@@ -1732,9 +1722,8 @@ Page: [shared_gameslot](../Include/Common/shared_gameslot.md)
 
 Page: [shared_menuselection](../Include/Common/shared_menuselection.md)
 
-- [shared_menuselection struct Shared_MenuSelection](../Include/Common/shared_menuselection.md#struct-shared_menuselection): No docblock yet.
-- [shared_menuselection struct Shared_MenuHandle](../Include/Common/shared_menuselection.md#struct-shared_menuhandle): No docblock yet.
-- [shared_menuselection struct Shared_MenuInput](../Include/Common/shared_menuselection.md#struct-shared_menuinput): No docblock yet.
+- [shared_menuselection struct Shared_MenuHandle](../Include/Common/shared_menuselection.md#struct-shared_menuhandle): A live menu that links the owning player to the controller that selects.
+- [shared_menuselection struct Shared_MenuInput](../Include/Common/shared_menuselection.md#struct-shared_menuinput): A live menu as input handlers read it.
 
 ## Include/Common/shared_optionsscreen.h
 
@@ -1911,7 +1900,7 @@ Page: [textlayermetrics](../Include/Common/textlayermetrics.md)
 
 Page: [texture](../Include/Common/texture.md)
 
-- [texture struct Texture](../Include/Common/texture.md#struct-texture): No docblock yet.
+- [texture struct Texture](../Include/Common/texture.md#struct-texture): Header of an image: pixel format, owned buffer flags, palette, size, stride and data.
 
 ## Include/Common/texture_request.h
 
@@ -2776,15 +2765,11 @@ Page: [join_player_names](../Include/Frontend/join_player_names.md)
 
 Page: [layout](../Include/Frontend/layout.md)
 
-- [layout struct GridList](../Include/Frontend/layout.md#struct-gridlist): Partial view of a grid list widget whose named fields are its column and row counts at offset 0x48.
-- [layout struct EntryFrontendSetGridCellValues](../Include/Frontend/layout.md#struct-entryfrontendsetgridcellvalues): Partial view of a grid widget with its cell array at offset 0x44 and its width at 0x4B.
-- [layout struct ObjectFrontendDestroyGridList](../Include/Frontend/layout.md#struct-objectfrontenddestroygridlist): Partial view of a grid list object whose child pointer sits at offset 0x44.
-- [layout struct Layout](../Include/Frontend/layout.md#struct-layout): The 0x2C byte layout header that every widget starts with, holding its screen rectangle.
+- [layout struct Layout](../Include/Frontend/layout.md#struct-layout): The 0x2C byte header that widgets start with: tree links, identity, flags, rectangle, draw offset and scale.
 - [layout struct OwnedImage](../Include/Frontend/layout.md#struct-ownedimage): An image the menu owns, with its stream, flags, size, stride, palette and pixel data.
-- [layout struct t_dltext](../Include/Frontend/layout.md#struct-t_dltext): A text widget that holds a layout header, its font and palette choices for normal and highlighted text, and the string.
-- [layout struct EntryFrontendSetGridDimensionArrays](../Include/Frontend/layout.md#struct-entryfrontendsetgriddimensionarrays): Partial view of a grid widget whose two dimension array values sit at offsets 0x58 and 0x5C.
-- [layout struct sm_dllistbox](../Include/Frontend/layout.md#struct-sm_dllistbox): A list box widget with its layout header, cell contents, selection, scroll offsets, header sizes, colours and per column widths and heights.
-- [layout struct ImageDescriptor](../Include/Frontend/layout.md#struct-imagedescriptor): Descriptor of an image with its pixel format, width, pixel data and palette.
+- [layout struct t_dltext](../Include/Frontend/layout.md#struct-t_dltext): A text widget: the layout header, its font and style choices and its string.
+- [layout struct sm_dllistbox](../Include/Frontend/layout.md#struct-sm_dllistbox): A list box widget with its cell contents, selection, scroll offsets, header sizes, colours and per column widths and heights.
+- [layout struct ImageDescriptor](../Include/Frontend/layout.md#struct-imagedescriptor): Descriptor of an image with its pixel format, size, stride and buffers, in the layout of OwnedImage.
 
 ## Include/Frontend/menuimage.h
 
@@ -2989,7 +2974,8 @@ Page: [game_and_player_options](../Include/Menu/Items/game_and_player_options.md
 
 Page: [cmenuprofile_opentimedplayerdialog](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
 
-- [cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
+- [cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): A live menu as the timed player dialog reads it.
+- [cmenuprofile_opentimedplayerdialog struct Obj1C](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-obj1c): A player record as the player dialog menus read it.
 
 ## Include/Menu/Pak/pak_menu_entries.h
 
@@ -3026,8 +3012,9 @@ Page: [built_menu](../Include/Menu/built_menu.md)
 
 - [built_menu struct MenuModelDefinition](../Include/Menu/built_menu.md#struct-menumodeldefinition): The 3D model a menu entry draws.
 - [built_menu struct MenuBuildItem](../Include/Menu/built_menu.md#struct-menubuilditem): One row of a menu definition's item table (0x24 bytes).
-- [built_menu struct MenuBuildDefinition](../Include/Menu/built_menu.md#struct-menubuilddefinition): The definition a menu is built from: its item table and count, an optional setup callback and its screen position (unit view of struct Dialog).
+- [built_menu struct MenuBuildDefinition](../Include/Menu/built_menu.md#struct-menubuilddefinition): The definition a menu is built from: its item table and count, an optional setup callback and its screen position.
 - [built_menu struct MenuBuildEntry](../Include/Menu/built_menu.md#struct-menubuildentry): A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
+- [built_menu struct MenuBlockHead](../Include/Menu/built_menu.md#struct-menublockhead): The first 0x14 bytes shared by a live menu block and the parameter views of it.
 - [built_menu struct MenuBuildState](../Include/Menu/built_menu.md#struct-menubuildstate): The menu block: this header, then `count` entries, then the private blocks of the entries that need one.
 
 ## Include/Menu/course.h
@@ -3088,17 +3075,16 @@ Page: [menu_item_views](../Include/Menu/menu_item_views.md)
 
 Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.md)
 
-- [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu option with its flags at offset 8 and its resource id at 0x14.
-- [option_and_text_layer_views struct MenuOptionFade](../Include/Menu/option_and_text_layer_views.md#struct-menuoptionfade): The fade state of a menu option with its fade level, alpha and highlight flag.
+- [option_and_text_layer_views struct MenuOption](../Include/Menu/option_and_text_layer_views.md#struct-menuoption): A menu entry as the option sprite drawing reads it.
+- [option_and_text_layer_views struct MenuOptionFade](../Include/Menu/option_and_text_layer_views.md#struct-menuoptionfade): A live menu block as the option sprite drawing reads its fade.
 - [option_and_text_layer_views struct TextLayerMetrics](../Include/Menu/option_and_text_layer_views.md#struct-textlayermetrics): The measured size of one text layer entry.
-- [option_and_text_layer_views struct ParamsPakAllocateMenu](../Include/Menu/option_and_text_layer_views.md#struct-paramspakallocatemenu): The parameter block of the pak menu allocator, with four values after offset 0x14.
-- [option_and_text_layer_views struct MenuTemplateParameters](../Include/Menu/option_and_text_layer_views.md#struct-menutemplateparameters): The parameter block of a menu template, with four values after offset 0x18.
-- [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, scale, shadow offset and six colour entries.
+- [option_and_text_layer_views struct ParamsPakAllocateMenu](../Include/Menu/option_and_text_layer_views.md#struct-paramspakallocatemenu): A live menu as the source of the four words of a child menu.
+- [option_and_text_layer_views struct MenuTemplateParameters](../Include/Menu/option_and_text_layer_views.md#struct-menutemplateparameters): A live menu as the source of a menu built from a template.
+- [option_and_text_layer_views struct CMenuFontInfo_t](../Include/Menu/option_and_text_layer_views.md#struct-cmenufontinfo_t): Font settings of a menu text style, with its kind, cell size, scale, shadow offset and six colour entries.
 - [option_and_text_layer_views struct Outer](../Include/Menu/option_and_text_layer_views.md#struct-outer): Partial view of an outer menu record whose rules pointer sits at offset 0x14.
-- [option_and_text_layer_views struct MenuCallbackListOwner](../Include/Menu/option_and_text_layer_views.md#struct-menucallbacklistowner): Partial view of a menu that owns a callback list whose head node sits at offset 4.
-- [option_and_text_layer_views struct ObjectPakDrawMenuCharacter](../Include/Menu/option_and_text_layer_views.md#struct-objectpakdrawmenucharacter): Partial view of a pak menu object whose character byte sits at offset 0x17.
-- [option_and_text_layer_views struct MenuCreationParameters](../Include/Menu/option_and_text_layer_views.md#struct-menucreationparameters): The parameter block of menu creation, with a dialog list at offset 0x18 and three values after it.
-- [option_and_text_layer_views struct TextBoundsData](../Include/Menu/option_and_text_layer_views.md#struct-textboundsdata): Partial view of a text object whose measured width, height and position sit from offset 0x29C.
+- [option_and_text_layer_views struct MenuCallbackListOwner](../Include/Menu/option_and_text_layer_views.md#struct-menucallbacklistowner): A message list viewed from its second word, the oldest menu.
+- [option_and_text_layer_views struct ObjectPakDrawMenuCharacter](../Include/Menu/option_and_text_layer_views.md#struct-objectpakdrawmenucharacter): A menu entry whose resource word ends in the character it shows.
+- [option_and_text_layer_views struct MenuCreationParameters](../Include/Menu/option_and_text_layer_views.md#struct-menucreationparameters): A live menu as the source of a menu made from a dialog.
 - [option_and_text_layer_views struct TextBoundsFont](../Include/Menu/option_and_text_layer_views.md#struct-textboundsfont): The font cell of a text bounds query, with its kind, width and height.
 - [option_and_text_layer_views struct TextBoundsBox](../Include/Menu/option_and_text_layer_views.md#struct-textboundsbox): Partial view of a text box whose width and height sit at offsets 0x24 and 0x28.
 
@@ -3152,11 +3138,11 @@ Page: [pak_preview_views](../Include/Menu/pak_preview_views.md)
 
 Page: [pak_profile_prompt_views](../Include/Menu/pak_profile_prompt_views.md)
 
-- [pak_profile_prompt_views struct PakPromptContext](../Include/Menu/pak_profile_prompt_views.md#struct-pakpromptcontext): Partial view of a pak prompt with its player at offset 0x1C, its pak slot and its prompt text.
-- [pak_profile_prompt_views struct PakNoteBrowserContext](../Include/Menu/pak_profile_prompt_views.md#struct-paknotebrowsercontext): Partial view of the pak note browser with its player at offset 0x1C and its pak slot.
-- [pak_profile_prompt_views struct PakNoteTextEntry](../Include/Menu/pak_profile_prompt_views.md#struct-paknotetextentry): A pak note text entry with an id and a text list at offset 0x14.
-- [pak_profile_prompt_views struct MenuPakBeginProfileLoad](../Include/Menu/pak_profile_prompt_views.md#struct-menupakbeginprofileload): Partial view of the begin profile load menu with its state, owner, dialog data, player, slot and prompt dialog.
-- [pak_profile_prompt_views struct MenuPakConfirmProfileOrDeleteNote](../Include/Menu/pak_profile_prompt_views.md#struct-menupakconfirmprofileordeletenote): Partial view of the confirm profile or delete note menu with its player at offset 0x1C, pak slot and prompt text.
+- [pak_profile_prompt_views struct PakPromptContext](../Include/Menu/pak_profile_prompt_views.md#struct-pakpromptcontext): A live pak prompt menu, with its player, pak controller and follow up dialog.
+- [pak_profile_prompt_views struct PakNoteBrowserContext](../Include/Menu/pak_profile_prompt_views.md#struct-paknotebrowsercontext): A live pak note browser menu, with its player and pak controller.
+- [pak_profile_prompt_views struct PakNoteTextEntry](../Include/Menu/pak_profile_prompt_views.md#struct-paknotetextentry): A menu entry whose text is a table of per language strings.
+- [pak_profile_prompt_views struct MenuPakBeginProfileLoad](../Include/Menu/pak_profile_prompt_views.md#struct-menupakbeginprofileload): A live pak menu from its first profile load prompt onwards.
+- [pak_profile_prompt_views struct MenuPakConfirmProfileOrDeleteNote](../Include/Menu/pak_profile_prompt_views.md#struct-menupakconfirmprofileordeletenote): A live confirm profile or delete note menu.
 - [pak_profile_prompt_views struct Digits](../Include/Menu/pak_profile_prompt_views.md#struct-digits): Four decimal digit characters.
 
 ## Include/Menu/pak_prompt_lines.h
@@ -3182,15 +3168,11 @@ Page: [player_settings_text](../Include/Menu/player_settings_text.md)
 
 Page: [playersettings](../Include/Menu/playersettings.md)
 
-- [playersettings struct PlayerSettings](../Include/Menu/playersettings.md#struct-playersettings): Partial view of a 150 byte player slot with its active flag at offset 0x78 and selected flag at 0x80.
-- [playersettings struct MenuCMenuProfileUpdatePlayerAnimationChoice](../Include/Menu/playersettings.md#struct-menucmenuprofileupdateplayeranimationchoice): Partial view of the profile menu with its player pointer at offset 0x1C and an input value after it.
-- [playersettings struct PlayerProfileMenuContext](../Include/Menu/playersettings.md#struct-playerprofilemenucontext): Partial view of a profile menu with its owning player at offset 0x1C and its widget slot after it.
-- [playersettings struct GameSpeedMenuValue](../Include/Menu/playersettings.md#struct-gamespeedmenuvalue): Partial view of the game speed menu whose controller index sits at offset 0x20.
-- [playersettings struct Obj1C](../Include/Menu/playersettings.md#struct-obj1c): Partial view of a player with its dialog parameter, character kind view, dialog parent, dialog controller and alternate dialog flag.
-- [playersettings struct PlayerDialogMenuContext](../Include/Menu/playersettings.md#struct-playerdialogmenucontext): Partial view of a dialog menu whose selection player pointer sits at offset 0x1C.
-- [playersettings struct ProfileOptions](../Include/Menu/playersettings.md#struct-profileoptions): Partial view of a profile options block whose mode byte sits at offset 0x7B.
-- [playersettings struct ProfileModeSelectionPlayer](../Include/Menu/playersettings.md#struct-profilemodeselectionplayer): Partial view of a player whose profile options pointer sits at offset 0x5D8.
-- [playersettings struct ProfileModeMenuContext](../Include/Menu/playersettings.md#struct-profilemodemenucontext): Partial view of the profile mode menu whose selection player pointer sits at offset 0x1C.
+- [playersettings struct MenuCMenuProfileUpdatePlayerAnimationChoice](../Include/Menu/playersettings.md#struct-menucmenuprofileupdateplayeranimationchoice): A live profile menu as the animation choice row reads it.
+- [playersettings struct PlayerProfileMenuContext](../Include/Menu/playersettings.md#struct-playerprofilemenucontext): A live profile menu with its owning player and controller.
+- [playersettings struct GameSpeedMenuValue](../Include/Menu/playersettings.md#struct-gamespeedmenuvalue): A live game speed menu.
+- [playersettings struct PlayerDialogMenuContext](../Include/Menu/playersettings.md#struct-playerdialogmenucontext): A live dialog menu whose player word is the selecting player.
+- [playersettings struct ProfileModeMenuContext](../Include/Menu/playersettings.md#struct-profilemodemenucontext): A live profile mode menu.
 
 ## Include/Menu/scene_resource_preview_and_collision_views.h
 
@@ -3221,12 +3203,6 @@ Page: [smp_records](../Include/Menu/smp_records.md)
 - [smp_records struct StateBlock](../Include/Menu/smp_records.md#struct-stateblock): Partial view of a state block whose flicker pending flag sits at offset 0x84.
 - [smp_records struct ResourceSmpFlickerCreateFlickerWidget](../Include/Menu/smp_records.md#struct-resourcesmpflickercreateflickerwidget): Partial view of a flicker resource with its value byte at offset 0x10 and frame at 0x2C.
 
-## Include/Menu/state.h
-
-Page: [state](../Include/Menu/state.md)
-
-- [state struct StateMenuConfirmGermanExtraOptions](../Include/Menu/state.md#struct-statemenuconfirmgermanextraoptions): Partial view of the German extra options confirmation with a first pointer and a ready flag at offset 0x34.
-
 ## Include/Menu/teammenu.h
 
 Page: [teammenu](../Include/Menu/teammenu.md)
@@ -3252,8 +3228,8 @@ Page: [track_tables](../Include/Menu/track_tables.md)
 
 Page: [track_types](../Include/Menu/track_types.md)
 
-- [track_types struct SharedTrackObjectPrefix](../Include/Menu/track_types.md#struct-sharedtrackobjectprefix): The leading 0x54 bytes of a track object, with its position at offset 8.
-- [track_types struct SharedTrackObject](../Include/Menu/track_types.md#struct-sharedtrackobject): A tracked object with its prefix and its yaw.
+- [track_types struct SharedTrackObjectPrefix](../Include/Menu/track_types.md#struct-sharedtrackobjectprefix): The first 0x50 bytes of a level actor, which track playback saves and restores.
+- [track_types struct SharedTrackObject](../Include/Menu/track_types.md#struct-sharedtrackobject): A level actor as track playback reads it: its saved prefix, scale, rotation and yaw.
 - [track_types struct SharedTrackCamera](../Include/Menu/track_types.md#struct-sharedtrackcamera): A tracked camera with its distance, pitch and position.
 
 ## Include/Menu/widget_records.h

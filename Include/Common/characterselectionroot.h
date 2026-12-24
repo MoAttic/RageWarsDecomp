@@ -4,9 +4,11 @@
 
 #include "types.h"
 /**
- * @behavior Holds the id of one cell on the character selection screen, padded to a word.
+ * The id of one cell on the character selection screen, padded to a word.
+ * @behavior Holds the widget id that the selection screen looks up for one cell.
  */
 struct CharacterScreenCell {
+    /** Widget resource id of the cell. @behavior The lookup MUST use it. */
     u16 id;
     u16 pad;
 };
@@ -15,43 +17,35 @@ typedef struct CharacterScreenCell CharacterScreenCell;
 
 
 
-struct CharacterSelectionRoot;
-/**
- * @behavior Holds the root state of the character selection menu, with its screen pointer, the active panel, the current choice and the phase.
- */
-struct CharacterSelectionRoot {
-    void *screen;
-    s32 panel;
-    char pad8[8];
-    s32 choice;
-    s32 phase;
-};
 
 extern void Menu_RefreshCharacterUnlocks(void);
 
-struct PanelRecord;
-/**
- * @behavior Views one 0x4C8-byte menu panel record, exposing its mode and its target flag.
- */
-struct PanelRecord {
-    char pad[0x14];
-    s32 mode;
-    char pad18[8];
-    char target;
-    char pad21[0x4A7];
-};
 
 
 
 struct CharacterVariantSelectionEntry;
 /**
- * @behavior Views one 0x4C8-byte character variant selection entry, exposing its target and active fields.
+ * The character selection screen state viewed at one player stride of 0x4C8 bytes.
+ * @behavior Lets handlers indexed by player read that player's preview model kind, state and model.
  */
 struct CharacterVariantSelectionEntry {
-    char pad[0x10];
-    int target;
-    int active;
-    char pad18[0x4C8 - 0x18];
+    /** Screen root at index zero. @behavior It MUST NOT be read at other indexes. */
+    void *screen;
+    /** Overlay word at index zero. @behavior It MUST NOT be read at other indexes. */
+    s32 slotOverlay;
+    /** Highlight widget of the player. @behavior Cancelling MUST NOT change it. */
+    void *highlight;
+    /** Slot overlay of the player. @behavior Cancelling MUST NOT change it. */
+    s32 playerOverlay;
+    /** Chosen preview model kind, -1 for none. @behavior Variant cycling MUST skip -1. */
+    s32 kind;
+    /** Selection progress of the player. @behavior Handlers MUST branch on it. */
+    s32 selectionState;
+    /** Current slot choice of the player. @behavior Cancelling MUST NOT change it. */
+    s32 choice;
+    u8 pad1C[4];
+    /** Preview model of the player and its state. @behavior The transform update MUST receive its address. */
+    char model[0x4A8];
 };
 
 
@@ -61,11 +55,9 @@ struct CharacterVariantSelectionEntry {
 
 
 
-struct StateFlags;
 
 extern void Menu_RandomizeCharacterPreview(s32 player);
 
-struct StateFlags;
 
 struct CharacterData_t;
 typedef struct CharacterData_t s_CharacterData;
@@ -74,17 +66,24 @@ typedef struct CharacterData_t s_CharacterData;
 
 struct CharacterData_t;
 /**
- * @behavior Holds the preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
+ * Preview data of one character slot, with its id, a second value word and per player scale, Y rotation, position and flags.
+ * @behavior Describes how the preview of one character is placed for each player.
  */
 struct CharacterData_t {
+    /** Character id of the slot. @behavior Lookups MUST match it. */
     s32 id;
+    /** Preview model of the slot. @behavior The preview lookup MUST return it. */
     s32 value; /* +0x4: second word of the slot, Key_GetCharacterPreviewModel */
-    char pad8[4];
+    u8 pad8[4];
+    /** Preview scale per player. @behavior Drawing MUST apply the player's entry. */
     f32 scale[4];
+    /** Preview Y rotation per player. @behavior Drawing MUST apply the player's entry. */
     f32 m_fRotY[4];
+    /** Preview position per player. @behavior Drawing MUST apply the player's entry. */
     CVector3 m_vPos[4];
+    /** Preview flags per player. @behavior Drawing MUST honour the player's entry. */
     s32 flags[4];
-    char pad6C[4];
+    u8 pad6C[4];
 };
 
 struct CharacterVariantSelectionEntry;
@@ -93,15 +92,9 @@ typedef struct CharacterVariantSelectionEntry CharacterVariantSelectionEntry;
 struct CharacterScreenCell;
 
 
-struct CharacterSelectionRoot;
-typedef struct CharacterSelectionRoot CharacterSelectionRoot;
 
 
-struct StateMenuCancelCharacterConfirmation;
-typedef struct StateMenuCancelCharacterConfirmation StateMenuCancelCharacterConfirmation;
 
-struct PanelRecord;
-typedef struct PanelRecord PanelRecord;
 
 
 
@@ -113,22 +106,6 @@ struct CharacterScreenCell;
 
 
 
-struct StateMenuCancelCharacterConfirmation;
-/**
- * @behavior Views the menu state used while the cancel character confirmation prompt is open, exposing its confirmation state word.
- */
-struct StateMenuCancelCharacterConfirmation {
-    s32 a;
-    s32 reservedWordSecond;
-    char p0[8];
-    s32 reservedWordFifth;
-    s32 confirmationState;
-    char p1[4896];
-    s32 reservedWord;
-    s32 reservedWord1;
-    char p2[20];
-    s32 reservedWord2;
-};
 
 
 extern s32 Menu_CountPendingCharacterSelections(void);

@@ -11,7 +11,7 @@
 #include "Common/pakqueuestate.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Menu/menu_advancefademeter.h"
-#include "Menu/state.h"
+#include "Common/numberpadscreen.h"
 #include "Menu/extraoptions.h"
 #include "types.h"
 #include "Menu/scroll.h"
@@ -630,23 +630,21 @@ s32 Menu_HandleExtraOptionsChoice(void) {
 #endif
 
 #if !(defined(VERSION_DE))
-struct StateMenuConfirmGermanExtraOptions;
-
 /**
  * Back-button handler of the extra options screen: closes the credits, or saves the options and leaves.
  * @return Always 0.
- * @behavior Marks the event handled. When the panel-open flag (read through the ready field) is 0, returns to the
+ * @behavior Marks the event handled. When the panel-open flag (read through the open field) is 0, returns to the
  * option panel. Otherwise starts the fade out (transition mode 2) and commits the option flags.
  */
 s32 Menu_ConfirmExtraOptions(void) {
-    struct StateMenuConfirmGermanExtraOptions *state;
+    struct NumberPadScreen *state;
 
     MarkMenuEventHandled();
     state = g_extraOptionsScreen;
-    if (state->ready == 0) {
+    if (state->open == 0) {
         Menu_ShowExtraOptionsPanel();
     } else {
-        SmpSlider_SetTransitionMode(state->first, 2);
+        SmpSlider_SetTransitionMode(state->title, 2);
         Menu_ApplyExtraOptionFlags();
     }
     return 0;

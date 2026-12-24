@@ -64,7 +64,6 @@
     - [collision_sweep_views](Include/Camera/collision_sweep_views.md)
     - [fade_and_color_blend_views](Include/Camera/fade_and_color_blend_views.md)
   - Common
-    - [active](Include/Common/active.md)
     - [actor_definition](Include/Common/actor_definition.md)
     - [actor_header](Include/Common/actor_header.md)
     - [actorrec](Include/Common/actorrec.md)
@@ -339,7 +338,6 @@
     - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md)
     - [scroll](Include/Menu/scroll.md)
     - [smp_records](Include/Menu/smp_records.md)
-    - [state](Include/Menu/state.md)
     - [teammenu](Include/Menu/teammenu.md)
     - [track_tables](Include/Menu/track_tables.md)
     - [track_types](Include/Menu/track_types.md)

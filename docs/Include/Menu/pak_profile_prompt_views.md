@@ -14,11 +14,11 @@ Source: `Include/Menu/pak_profile_prompt_views.h`
 struct PakPromptContext
 ```
 
-Partial view of a pak prompt with its player at offset 0x1C, its pak slot and its prompt text.
+A live pak prompt menu, with its player, pak controller and follow up dialog.
 
 Behavior:
 
-- Gives pak prompt handlers the player, slot and text that they act on.
+- Gives pak prompt handlers the player, controller and dialog that they act on.
 
 ### struct PakNoteBrowserContext
 
@@ -26,11 +26,11 @@ Behavior:
 struct PakNoteBrowserContext
 ```
 
-Partial view of the pak note browser with its player at offset 0x1C and its pak slot.
+A live pak note browser menu, with its player and pak controller.
 
 Behavior:
 
-- Gives note browser handlers the player and slot whose notes they list.
+- Gives note browser handlers the player and controller whose notes they list.
 
 ### struct PakNoteTextEntry
 
@@ -38,11 +38,11 @@ Behavior:
 struct PakNoteTextEntry
 ```
 
-A pak note text entry with an id and a text list at offset 0x14.
+A menu entry whose text is a table of per language strings.
 
 Behavior:
 
-- Maps a note id to the strings the pak note screens show for it.
+- Maps an entry to the strings the pak note screens show for it.
 
 ### struct MenuPakBeginProfileLoad
 
@@ -50,11 +50,11 @@ Behavior:
 struct MenuPakBeginProfileLoad
 ```
 
-Partial view of the begin profile load menu with its state, owner, dialog data, player, slot and prompt dialog.
+A live pak menu from its first profile load prompt onwards.
 
 Behavior:
 
-- Tracks a profile load from its first prompt and gives the handlers the player and slot being loaded.
+- Gives the load handlers the player, controller and dialog of the profile being loaded.
 
 ### struct MenuPakConfirmProfileOrDeleteNote
 
@@ -62,11 +62,11 @@ Behavior:
 struct MenuPakConfirmProfileOrDeleteNote
 ```
 
-Partial view of the confirm profile or delete note menu with its player at offset 0x1C, pak slot and prompt text.
+A live confirm profile or delete note menu.
 
 Behavior:
 
-- Gives the confirmation handlers the player, slot and prompt they act on.
+- Gives the confirmation handlers the player, controller and dialog they act on.
 
 ### struct Digits
 
@@ -88,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md)
+- Uses: [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [built_menu](built_menu.md), [types](../types.md)
 - Used By: [runtime_declarations](../Common/runtime_declarations.md), [prompt](../../Source/Menu/Pak/prompt.md), [timer](../../Source/Menu/Pak/timer.md)
 - Related Blobs: none

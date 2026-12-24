@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [Include/Frontend/frontend](../Frontend/frontend.md), [types](../types.md)
-- Used By: [menu_advancefademeter](../Menu/menu_advancefademeter.md), [teammenu](../Menu/teammenu.md)
+- Used By: [menu_advancefademeter](../Menu/menu_advancefademeter.md), [teammenu](../Menu/teammenu.md), [extraoptions](../../Source/Menu/extraoptions.md), [extra_options_menu](../../Source/extra_options_menu.md)
 - Related Blobs: none

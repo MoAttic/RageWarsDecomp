@@ -196,7 +196,7 @@ Back-button handler of the extra options screen: closes the credits, or saves th
 
 Behavior:
 
-- Marks the event handled. When the panel-open flag (read through the ready field) is 0, returns to the option panel. Otherwise starts the fade out (transition mode 2) and commits the option flags.
+- Marks the event handled. When the panel-open flag (read through the open field) is 0, returns to the option panel. Otherwise starts the fade out (transition mode 2) and commits the option flags.
 
 Returns: Always 0.
 
@@ -226,6 +226,6 @@ Returns: The first matching handler's result, or 0 when none matches or the tabl
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [scroll](../../Include/Menu/scroll.md), [state](../../Include/Menu/state.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md)
+- Uses: [Include/Achieve/achieve](../../Include/Achieve/achieve.md), [numberpadscreen](../../Include/Common/numberpadscreen.md), [pakqueuestate](../../Include/Common/pakqueuestate.md), [menu_advancefademeter](../../Include/Menu/menu_advancefademeter.md), [scroll](../../Include/Menu/scroll.md), [teammenu](../../Include/Menu/teammenu.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none
