@@ -18,17 +18,19 @@ None.
 s32 Frontend_CreatePakProfileScreen(void *screen);
 ```
 
-Builds the pak profile screen: allocates its state, shows the overlay slots and panels, reveals the sprite of the requested phase, resets the four player panels and sets their starting states for the phase.
+Builds the controller pak profile screen and puts its four player panels in the starting state of the requested phase.
 
 Behavior:
 
-- Builds the pak profile screen. Its four player panels start in the states that fit the requested phase.
+- Allocates g_pakProfileScreenState, creates its overlay and sprites, resets panels, links and records, enables the controller paks, probes paks where the phase needs it, requests screen mode 0, deactivates controller input and plays sound 3704.
 
 Parameters:
 
 - `screen`: root widget of the screen.
 
-Returns: always zero.
+Returns: always 0.
+
+Note: The phase comes from g_pakProfileRequestedPhase (0 to 7). Phase 1 first releases local profiles marked fresh. The EU, German and EU-X builds compile this under suffixed names.
 
 ### Frontend_UpdatePakScreenExit
 
@@ -36,19 +38,19 @@ Returns: always zero.
 s32 Frontend_UpdatePakScreenExit(void *element, void *eventId, s32 event);
 ```
 
-On event 1, counts down the player panel timers and re-resolves their pak state, advances the menu image transition and, when it ends in phase 5, moves on to the screen chosen by controller mode.
+Services pending pak checks on the pak profile screen and finishes its exit once phase 5 has animated out.
 
 Behavior:
 
-- Runs the screen's leaving animation each frame. When it ends in the final phase the game moves to the screen that fits the controller mode.
+- On event 1, in screen state 3 counts down each panel's delay and on expiry probes its port and resolves its state. It draws and advances an active menu image; on completion in phase 5 consumes the event and opens the next screen by controller mode.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `event`: event value, only 1 acts.
+- `element`: unused.
+- `eventId`: unused.
+- `event`: menu event; only 1 acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_UpdatePakScreenPanels
 
@@ -56,19 +58,19 @@ Returns: always zero.
 s32 Frontend_UpdatePakScreenPanels(s32 element, s32 eventId, s32 event);
 ```
 
-Animates the two screen panels through their open, close and countdown states, switching screens when the close finishes, and updates the player panel animations once ready.
+Runs the pak profile screen's slide, flicker and close states for one frame.
 
 Behavior:
 
-- Animates the two screen panels open and closed each frame. Once the close finishes the game switches screens.
+- While no screen mode change is pending it slides the two side sprites in or out, waits on the title flicker, activates controller input and animates the player panels in state 3, and consumes the event and switches to the focus screen after closing. Plays sounds 3704 and 3705.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `event`: event passed on to the panel animation update.
+- `element`: unused.
+- `eventId`: unused.
+- `event`: frame step forwarded to the player panel animation.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_HandlePakProfileInput
 
@@ -76,20 +78,20 @@ Returns: always zero.
 s32 Frontend_HandlePakProfileInput(s32 a,s32 b,u32 event,s32 key);
 ```
 
-Handles a confirm or back key for a player panel by phase: marks the event handled and moves the panel to its next state, as the phase's flow requires.
+Advances one player panel in response to its input, according to the screen phase.
 
 Behavior:
 
-- Moves a player panel to its next state when confirm or back is pressed. Which state follows depends on the current phase.
+- Acts on event kind 3 only. An accepted key consumes the menu event and, for the current phase and panel state, refreshes the panel into the two-frame pak check (state 2) with its follow-up state, or into transfer wait (state 14).
 
 Parameters:
 
 - `a`: unused.
 - `b`: unused.
-- `event`: event word, low 16 bits the player index and high 16 bits the event kind.
-- `key`: key code, such as 10, 11 or 13.
+- `event`: event word: low 16 bits the player index 0 to 3, high 16 bits the event kind.
+- `key`: input code; 10, 11 and 13 are handled.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_ResetLinkedLocalProfile
 
@@ -97,15 +99,15 @@ Returns: always zero.
 void Frontend_ResetLinkedLocalProfile(s32 index);
 ```
 
-Resets the local profile linked to a slot and relabels the slot rows when the link is in state 1.
+Discards the local profile held by an active link slot.
 
 Behavior:
 
-- Clears the local profile linked to a slot and refreshes the slot's row labels.
+- When the link is in state 1, clears local profile index, sets the link state to 2 and relabels the slot rows.
 
 Parameters:
 
-- `index`: slot index.
+- `index`: link and local profile index, 0 to 3.
 
 ### Frontend_FindProfileOwner
 
@@ -113,18 +115,18 @@ Parameters:
 s32 Frontend_FindProfileOwner(s32 id, s32 kind);
 ```
 
-Finds the profile slot whose id and kind match.
+Finds the local profile that already holds a given pak profile.
 
 Behavior:
 
-- Returns the profile slot that holds the given id and kind.
+- Compares the four local profile records by id and kind. Changes no state.
 
 Parameters:
 
 - `id`: profile id to match.
 - `kind`: profile kind to match.
 
-Returns: the slot index 0 to 3, or -1 when none matches.
+Returns: the local profile index 0 to 3, or -1 when none matches.
 
 ### Frontend_CheckOwnedProfileIds
 
@@ -132,17 +134,17 @@ Returns: the slot index 0 to 3, or -1 when none matches.
 s32 Frontend_CheckOwnedProfileIds(s32 player);
 ```
 
-Checks that every disabled profile slot owned by the given player carries that player's profile id.
+Checks that a player's loaded local profiles all come from the pak profile selected on that player's panel.
 
 Behavior:
 
-- Tells whether every disabled slot owned by the player carries that player's profile id.
+- Scans the four local profiles; those owned by the player whose fresh flag is clear must carry the panel's profile id. Changes no state.
 
 Parameters:
 
-- `player`: player whose slots are checked.
+- `player`: player index 0 to 3.
 
-Returns: 1 when no such slot has a different id, otherwise 0.
+Returns: 1 when no such profile has a different id, otherwise 0.
 
 ### Frontend_SetPlayerProfileLink
 
@@ -150,17 +152,17 @@ Returns: 1 when no such slot has a different id, otherwise 0.
 void Frontend_SetPlayerProfileLink(s32 first, s32 second, s32 index);
 ```
 
-Fills a link entry of the pak profile screen with two values and marks it set.
+Links a player's pak record to a local profile slot.
 
 Behavior:
 
-- Records a link between a player and a profile slot and marks the link as set.
+- Writes the player and entry into the link and sets its state to 1.
 
 Parameters:
 
-- `first`: value stored as the link's player.
-- `second`: value stored as the link's entry.
-- `index`: link entry to fill.
+- `first`: player index stored in the link.
+- `second`: record entry stored in the link.
+- `index`: link slot to fill, 0 to 3.
 
 ### Frontend_ReturnProfileEventZero
 
@@ -168,13 +170,13 @@ Parameters:
 s32 Frontend_ReturnProfileEventZero(void);
 ```
 
-Event handler placeholder that ignores the event.
+Fills a handler slot that takes no action.
 
 Behavior:
 
-- Does nothing and reports the event as not handled.
+- Changes no state and does not mark the event as handled.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DestroyPakProfileScreen
 
@@ -182,13 +184,13 @@ Returns: always zero.
 s32 Frontend_DestroyPakProfileScreen(void);
 ```
 
-Frees the pak profile screen state, reactivates the controller state and sets the timer state to 1.
+Releases the pak profile screen and restores menu input.
 
 Behavior:
 
-- Closes the pak profile screen, releases its memory and returns control to the menu.
+- Frees g_pakProfileScreenState, clears the pointer, activates controller input and sets the timer state to 1.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_ResetNameRepeatOnEvent
 
@@ -196,20 +198,20 @@ Returns: always zero.
 int Frontend_ResetNameRepeatOnEvent(int element, int eventId, unsigned int message, int arg);
 ```
 
-For a player in state 12 on an event of type 3 with an argument of 4 or 5, sets the panel to phase 2 with a zero timer.
+Stops the name character auto-repeat of a player when the direction input ends.
 
 Behavior:
 
-- Sends a player who is entering a name back to the earlier phase with a cleared timer when the matching control event arrives.
+- For a panel in name entry (state 12) and an event of kind 3 with argument 4 or 5, sets its name phase to 2 (no repeat) and clears its repeat timer.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `message`: event word, low 16 bits the player index and high 16 bits the event kind.
-- `arg`: event argument.
+- `element`: unused.
+- `eventId`: unused.
+- `message`: event word: low 16 bits the player index, high 16 bits the event kind.
+- `arg`: input code; only 4 and 5 act.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DispatchPakProfileEvent
 
@@ -217,21 +219,21 @@ Returns: always zero.
 s32 Frontend_DispatchPakProfileEvent(void *eventTarget, s32 event, s32 eventValue, s32 eventData, s32 eventContext);
 ```
 
-Calls the pak profile handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a pak profile screen event to the first table handler that matches it.
 
 Behavior:
 
-- Routes a pak profile event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the parallel tables g_pakProfileHandlerEvents, g_pakProfileHandlerKinds and g_pakProfileHandlers until a null handler. A row matches on equal event id and on the widget's resource or the wildcard 30000; its handler is called, with that handler's side effects.
 
 Parameters:
 
-- `eventTarget`: widget the event targets.
+- `eventTarget`: menu widget the event targets; MUST NOT be null.
 - `event`: event identifier to match.
-- `eventValue`: first event argument passed to the handler.
-- `eventData`: second event argument passed to the handler.
-- `eventContext`: third event argument passed to the handler.
+- `eventValue`: first argument forwarded to the handler.
+- `eventData`: second argument forwarded to the handler.
+- `eventContext`: third argument forwarded to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ---
 

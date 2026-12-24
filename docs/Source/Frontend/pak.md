@@ -18,13 +18,17 @@ None.
 static inline s32 Pak_GetMenuChannel(struct Shared_PakMenu *record);
 ```
 
-Picks the controller channel of a pak menu: the intro selected item in scan mode, otherwise the owner's controller port.
+Picks the controller channel a pak menu acts on.
+
+Behavior:
+
+- Returns g_introSelectedItem while g_pakUseScannedChannel is set, and otherwise the controller port of the menu's owner. Changes no state.
 
 Parameters:
 
-- `record`: pak menu record.
+- `record`: pak menu record; its owner MUST be valid when no scanned channel is in use.
 
-Returns: the channel number.
+Returns: the controller channel.
 
 ### Pak_OpenPakChannel
 
@@ -32,16 +36,16 @@ Returns: the channel number.
 s32 Pak_OpenPakChannel(s32 entry, Shared_PakMenu *menu);
 ```
 
-Checks the pak status for the menu's channel and opens the menu dialog, or the fallback channel dialog when the check fails.
+Checks the pak on the menu's channel and opens the dialog that follows from the result.
 
 Behavior:
 
-- Opens the dialog for the controller pak of the menu's channel. A failed pak check opens the fallback channel dialog instead.
+- Calls Snapshot_CheckStatusPrompt quietly. A nonzero result sets g_pakMenuPromptAccepted and opens the menu's dialog text; zero opens g_pakChannelFallbackDialogText with the dialog text as its extra argument. Both open in the shared message list.
 
 Parameters:
 
-- `entry`: unused menu entry.
-- `menu`: pak menu whose channel is checked.
+- `entry`: unused.
+- `menu`: pak menu; its owner MUST be valid when no scanned channel is in use.
 
 Returns: always 1.
 
@@ -51,16 +55,16 @@ Returns: always 1.
 s32 Pak_OpenPakStatusPrompt(void *menuContext, Shared_PakMenu *menu);
 ```
 
-Marks the prompt accepted, checks the pak status for the menu's channel and opens the dialog in the player's camera message list, or in the shared list when there is no player.
+Accepts the pak prompt and opens the menu's dialog for the pak on its channel.
 
 Behavior:
 
-- Accepts the prompt and opens the pak status dialog for the menu's channel, in the owning player's message list when there is one.
+- Sets g_pakMenuPromptAccepted, then calls Snapshot_CheckStatusPrompt quietly. A nonzero result opens the dialog in the player's camera message list, or the shared list without a player; zero opens it in the shared list.
 
 Parameters:
 
-- `menuContext`: unused menu context.
-- `menu`: pak menu whose channel is checked.
+- `menuContext`: unused.
+- `menu`: pak menu; its owner MUST be valid when no scanned channel is in use.
 
 Returns: always 1.
 
@@ -70,16 +74,16 @@ Returns: always 1.
 s32 Pak_CancelPakAction(s32 entry, MenuBuildState *action);
 ```
 
-Cancels a pak action: in scan mode requests a recheck, otherwise reopens the action's dialog in the player's camera message list or the shared list.
+Backs out of a pak action by requesting a new pak scan or reopening the action's dialog.
 
 Behavior:
 
-- Backs out of a pak action. A scan asks for a fresh check and any other action reopens its dialog.
+- Sets g_pakPlayerMessagePending and clears g_pakCancelStateWord. In scanned-channel mode it sets g_pakRecheckRequested; otherwise it opens the dialog in the action's extraArgument, in the player's camera message list or the shared list without a player.
 
 Parameters:
 
-- `entry`: unused menu entry.
-- `action`: pak action record holding the player, controller and dialog list.
+- `entry`: unused.
+- `action`: pak action record giving the player, input and dialog definition.
 
 Returns: always 1.
 
@@ -89,17 +93,17 @@ Returns: always 1.
 s32 Pak_SelectPakLoadHeading(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the primary status label when a profile load is active, otherwise at the secondary label.
+Chooses the heading text of a pak dialog.
 
 Behavior:
 
-- Chooses the heading text for the dialog. A profile load shows the primary label and every other case shows the secondary one.
+- Sets the field's text to g_pakStatusPrimaryLabel while g_pakProfileLoadActive is set, and to g_pakStatusSecondaryLabel otherwise.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Pak_CheckPakActionChange
 
@@ -107,17 +111,17 @@ Returns: always zero.
 s32 Pak_CheckPakActionChange(struct Shared_PakMenu *record);
 ```
 
-Latches the prompt accepted flag once the pak on the menu's channel has changed and its status prompt succeeds.
+Watches the menu's controller channel for a pak change and latches when the new pak raises a status problem.
 
 Behavior:
 
-- Accepts the prompt once the pak on the menu's channel has been swapped and its status check succeeds.
+- While g_frontendPakPromptAccepted is clear and the channel is not -1, a pak change runs Snapshot_CheckStatusPrompt with prompts allowed, which may open a dialog. A nonzero result sets g_frontendPakPromptAccepted.
 
 Parameters:
 
-- `record`: pak menu record.
+- `record`: pak menu; its owner MUST be valid when no scanned channel is in use.
 
-Returns: the prompt accepted flag.
+Returns: the g_frontendPakPromptAccepted flag.
 
 ### Pak_SelectPakOperationZero
 
@@ -125,11 +129,11 @@ Returns: the prompt accepted flag.
 void Pak_SelectPakOperationZero(void);
 ```
 
-Sets the resource load stage to 0 and clears the prompt accepted flag.
+Selects pak operation stage 0 and re-arms the pak change prompt.
 
 Behavior:
 
-- Picks the first pak operation stage and withdraws any prompt acceptance.
+- Writes 0 to g_frontendResourceLoadStage and clears g_frontendPakPromptAccepted.
 
 ### Pak_SelectPakOperationOne
 
@@ -137,11 +141,11 @@ Behavior:
 void Pak_SelectPakOperationOne(void);
 ```
 
-Sets the resource load stage to 1 and clears the prompt accepted flag.
+Selects pak operation stage 1 and re-arms the pak change prompt.
 
 Behavior:
 
-- Picks the second pak operation stage and withdraws any prompt acceptance.
+- Writes 1 to g_frontendResourceLoadStage and clears g_frontendPakPromptAccepted.
 
 ### Pak_SelectPakOperationTwo
 
@@ -149,11 +153,11 @@ Behavior:
 void Pak_SelectPakOperationTwo(void);
 ```
 
-Sets the resource load stage to 2 and clears the prompt accepted flag.
+Selects pak operation stage 2 and re-arms the pak change prompt.
 
 Behavior:
 
-- Picks the third pak operation stage and withdraws any prompt acceptance.
+- Writes 2 to g_frontendResourceLoadStage and clears g_frontendPakPromptAccepted.
 
 ### Pak_SelectPakOperationThree
 
@@ -161,11 +165,11 @@ Behavior:
 void Pak_SelectPakOperationThree(void);
 ```
 
-Sets the resource load stage to 3 and clears the prompt accepted flag.
+Selects pak operation stage 3 and re-arms the pak change prompt.
 
 Behavior:
 
-- Picks the fourth pak operation stage and withdraws any prompt acceptance.
+- Writes 3 to g_frontendResourceLoadStage and clears g_frontendPakPromptAccepted.
 
 ### Pak_SelectPakOperationFour
 
@@ -173,11 +177,11 @@ Behavior:
 void Pak_SelectPakOperationFour(void);
 ```
 
-Sets the resource load stage to 4 and clears the prompt accepted flag.
+Selects pak operation stage 4 and re-arms the pak change prompt.
 
 Behavior:
 
-- Picks the fifth pak operation stage and withdraws any prompt acceptance.
+- Writes 4 to g_frontendResourceLoadStage and clears g_frontendPakPromptAccepted.
 
 ### Pak_SelectPakOperationTextOne
 
@@ -185,17 +189,17 @@ Behavior:
 s32 Pak_SelectPakOperationTextOne(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the first operation label for the current load stage, using stage 0 for any other stage.
+Shows the first text line that describes the current pak operation stage.
 
 Behavior:
 
-- Shows the first line of the text that describes the current pak operation stage.
+- Sets the field's text to the first label of the g_pakOperationStateLabels row for g_frontendResourceLoadStage (0 to 4). Any other stage uses the stage 0 row.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_SelectPakOperationTextTwo
 
@@ -203,17 +207,17 @@ Returns: always zero.
 s32 Frontend_SelectPakOperationTextTwo(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the second operation label for the current load stage, using stage 0 for any other stage.
+Shows the second text line that describes the current pak operation stage.
 
 Behavior:
 
-- Shows the second line of the text that describes the current pak operation stage.
+- Sets the field's text to the second label of the g_pakOperationStateLabels row for g_frontendResourceLoadStage (0 to 4). Any other stage uses the stage 0 row.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_SelectPakOperationTextThree
 
@@ -221,17 +225,17 @@ Returns: always zero.
 s32 Frontend_SelectPakOperationTextThree(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the third operation label for the current load stage, using stage 0 for any other stage.
+Shows the third text line that describes the current pak operation stage.
 
 Behavior:
 
-- Shows the third line of the text that describes the current pak operation stage.
+- Sets the field's text to the third label of the g_pakOperationStateLabels row for g_frontendResourceLoadStage (0 to 4). Any other stage uses the stage 0 row.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_SelectPakOperationTextFour
 
@@ -239,17 +243,17 @@ Returns: always zero.
 s32 Frontend_SelectPakOperationTextFour(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the fourth operation label for the current load stage, using stage 0 for any other stage.
+Shows the fourth text line that describes the current pak operation stage.
 
 Behavior:
 
-- Shows the fourth line of the text that describes the current pak operation stage.
+- Sets the field's text to the fourth label of the g_pakOperationStateLabels row for g_frontendResourceLoadStage (0 to 4). Any other stage uses the stage 0 row.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_SelectPakOperationTextFive
 
@@ -257,17 +261,17 @@ Returns: always zero.
 s32 Frontend_SelectPakOperationTextFive(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the fifth operation label for the current load stage, using stage 0 for any other stage.
+Shows the fifth text line that describes the current pak operation stage.
 
 Behavior:
 
-- Shows the fifth line of the text that describes the current pak operation stage.
+- Sets the field's text to the fifth label of the g_pakOperationStateLabels row for g_frontendResourceLoadStage (0 to 4). Any other stage uses the stage 0 row.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_SelectPakConfirmationLabel
 
@@ -275,17 +279,17 @@ Returns: always zero.
 s32 Frontend_SelectPakConfirmationLabel(struct MenuBuildEntry *field);
 ```
 
-Points a field's text at the active confirmation label for stages 1 and 2 and at the default label otherwise.
+Chooses the action label that fits the current pak operation stage.
 
 Behavior:
 
-- Shows the confirmation label that fits the pak operation stage. Stages without a confirmation show the default label.
+- Sets the field's text to g_pakConfirmationActiveLabel for stages 1 and 2 of g_frontendResourceLoadStage, and to g_pakConfirmationDefaultLabel for every other value.
 
 Parameters:
 
-- `field`: label field to update.
+- `field`: menu entry that receives the text.
 
-Returns: always zero.
+Returns: always 0.
 
 ---
 

@@ -18,17 +18,17 @@ None.
 s32 Frontend_CreateProfileResetScreenExtended(MenuWidget *tree);
 ```
 
-Builds the profile reset screen: resets the actor pools, player pool and level resources, disables all player slots, sets lap and player counts to 10 and clears the four local profiles.
+Builds the EU-X profile reset screen, which clears all match and local profile state.
 
 Behavior:
 
-- Builds the extended profile reset screen. Match state is cleared, every player slot is disabled and the four local profiles are wiped.
+- Allocates g_profileResetScreen, resets the actor and player pools, loads level 0, requests screen mode 0, deactivates controller input, disables all eight player slots, sets laps and players to 10, clears the four local profiles and the idle timer.
 
 Parameters:
 
-- `tree`: root widget of the screen.
+- `tree`: root widget of the screen; MUST contain widget 923.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CreateProfileResetScreen
 
@@ -36,17 +36,17 @@ Returns: always zero.
 s32 Frontend_CreateProfileResetScreen(MenuWidget *tree);
 ```
 
-Builds the profile reset screen: resets the actor pools, player pool and level resources, disables all player slots, sets lap and player counts to 10 and clears the four local profiles.
+Builds the US profile reset screen, which clears all match and local profile state.
 
 Behavior:
 
-- Builds the profile reset screen. Match state is cleared, every player slot is disabled and the four local profiles are wiped.
+- Allocates g_profileResetScreen, resets the actor and player pools, loads level 0, requests screen mode 0, deactivates controller input, disables all eight player slots, sets laps and players to 10, clears the four local profiles and the idle timer.
 
 Parameters:
 
-- `tree`: root widget of the screen.
+- `tree`: root widget of the screen; MUST contain widget 919.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CreateProfileResetScreenGerman
 
@@ -54,17 +54,17 @@ Returns: always zero.
 s32 Frontend_CreateProfileResetScreenGerman(MenuWidget *tree);
 ```
 
-Builds the German profile reset screen: resets the actor pools, player pool and level resources, disables all player slots, sets lap and player counts to 10 and clears the four local profiles.
+Builds the German profile reset screen, which clears all match and local profile state.
 
 Behavior:
 
-- Builds the German profile reset screen. Match state is cleared, every player slot is disabled and the four local profiles are wiped.
+- Allocates g_profileResetScreen, resets the actor and player pools, loads level 0, requests screen mode 0, deactivates controller input, disables all eight player slots, sets laps and players to 10, clears the four local profiles and the idle timer.
 
 Parameters:
 
-- `tree`: root widget of the screen.
+- `tree`: root widget of the screen; MUST contain widget 913.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_FreeProfileResetScreen
 
@@ -72,13 +72,13 @@ Returns: always zero.
 s32 Frontend_FreeProfileResetScreen(void);
 ```
 
-Frees the profile reset screen state and clears the pointer to it.
+Releases the profile reset screen.
 
 Behavior:
 
-- Closes the profile reset screen and releases its memory.
+- Frees g_profileResetScreen and clears the pointer.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_PulseProfileResetWidget
 
@@ -86,19 +86,19 @@ Returns: always zero.
 s32 Frontend_PulseProfileResetWidget(s32 element, s32 eventId, s32 phaseStep);
 ```
 
-Advances the pulse phase and sets the highlight alpha to 150 plus 100 times the cosine of the scaled phase, unless a message screen is showing.
+Fades the reset screen's highlight widget in and out.
 
 Behavior:
 
-- Makes the highlight on the reset widget fade in and out each frame. The pulse pauses while a message screen is showing.
+- Does nothing while a screen mode change is pending. Otherwise activates controller input, adds phaseStep to the pulse phase and sets the widget alpha to 150 + 100 * cos(phase * 0.005), a range of 50 to 250.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
+- `element`: unused.
+- `eventId`: unused.
 - `phaseStep`: amount added to the pulse phase.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_HandleProfileResetConfirm
 
@@ -106,20 +106,20 @@ Returns: always zero.
 s32 Frontend_HandleProfileResetConfirm(void *first, void *second, u32 event, s32 value);
 ```
 
-On an event of type 3 with value 13, marks the event handled and switches to screen 3.
+Leaves the reset screen for screen 3 when the confirm input arrives.
 
 Behavior:
 
-- Leaves the reset screen for the main menu screen when the confirm control is pressed, and consumes the event.
+- For an event of kind 3 with value 13, consumes the menu event and switches to screen 3. Every other input does nothing.
 
 Parameters:
 
 - `first`: unused.
 - `second`: unused.
 - `event`: event word whose high 16 bits give the event kind.
-- `value`: event value, only 13 acts.
+- `value`: input code; only 13 acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_AcknowledgeProfileResetEvent
 
@@ -127,13 +127,13 @@ Returns: always zero.
 s32 Frontend_AcknowledgeProfileResetEvent(void);
 ```
 
-Marks the menu event as handled.
+Consumes a menu event on the reset screen without acting on it.
 
 Behavior:
 
-- Swallows the event so no other handler sees it.
+- Marks the current menu event as handled.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ProfileReset_ReturnUnhandledEvent
 
@@ -141,13 +141,13 @@ Returns: always zero.
 s32 ProfileReset_ReturnUnhandledEvent(void);
 ```
 
-Event handler placeholder that ignores the event.
+Fills a handler slot that takes no action.
 
 Behavior:
 
-- Does nothing and reports the event as not handled.
+- Changes no state and does not mark the event as handled.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DispatchProfileResetEvent
 
@@ -155,21 +155,23 @@ Returns: always zero.
 s32 Frontend_DispatchProfileResetEvent(Shared_Body *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the profile reset handler whose event matches and whose actor kind equals the widget's kind or the 30000 wildcard.
+Routes a profile reset screen event to the first table handler that matches it.
 
 Behavior:
 
-- Routes a profile reset event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the parallel event id, actor kind and handler tables until a null handler. A row matches on equal event id and on the widget's kind or the wildcard 30000; its handler is called, with that handler's side effects.
 
 Parameters:
 
-- `widget`: widget the event targets.
+- `widget`: widget the event targets; MUST NOT be null.
 - `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `eventData0`: first argument forwarded to the handler.
+- `eventData1`: second argument forwarded to the handler.
+- `eventData2`: third argument forwarded to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
+
+Note: The EU build reads its event ids from g_profileResetEventIdsEu.
 
 ---
 

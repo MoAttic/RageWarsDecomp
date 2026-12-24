@@ -31,10 +31,11 @@ const float g_playerResultsRodataFloats[7] = {
 
 
 /**
- * Builds the four-player equipment and results screen, creating each player's panel and badge preview and sliding the side arrows into view.
+ * Builds the four-player equipment and results screen with a panel per player and a model preview for each enabled one.
+ * @behavior Allocates g_equipmentAndResultsScreen, creates its overlay, panels, title and message flicker, offsets both side arrows off screen for a four-frame slide, resets equipment from each character, activates enabled panels and deactivates controller input.
  * @param window root widget of the screen.
- * @return always zero.
- * @behavior Builds the four player results screen with one panel and badge preview per player. The side arrows slide in.
+ * @return always 0.
+ * @note Widget resource ids differ on the German and EU-X builds.
  */
 s32 Player_CreateFourPlayerResults(void *window) {
 #if defined(VERSION_DE)
@@ -131,9 +132,9 @@ s32 Player_CreateFourPlayerResults(void *window) {
 }
 
 /**
- * Initializes the four rotating result badges and reveals the panels of the enabled players.
- * @return always zero.
- * @behavior Starts the four player results screen. The badges begin rotating and only the panels of enabled players appear.
+ * Sets up the four badge previews and reveals the widgets of every enabled player.
+ * @behavior Sets the menu model flag to 1, initialises four badges with no model and a random starting yaw spun about Y, shows each enabled player's widget, selects its equipment column (5 for mode 0, else 0) and plays sound 3704.
+ * @return always 0.
  */
 s32 Player_StartFourPlayerResults(void) {
     SetupModelVector scale;
@@ -221,9 +222,9 @@ s32 Player_StartFourPlayerResults(void) {
 }
 
 /**
- * Advances the four-player results screen one frame: slides the arrows, counts the timer down and steps the screen state.
- * @return always zero.
- * @behavior Steps the four player results screen once per frame, sliding the arrows and advancing the screen when its timer runs out.
+ * Advances the four-player results screen state machine by one frame.
+ * @behavior State 1 slides the arrows in, then starts the message flicker; 4 waits for it to finish; 3 activates controller input; 5 hides the panels; 2 slides the arrows out, then switches to the screen stored in next. Plays sounds 3704 and 3705.
+ * @return always 0.
  */
 s32 Player_UpdateFourPlayerResults(void) {
     s32 i;
@@ -295,12 +296,12 @@ s32 Player_UpdateFourPlayerResults(void) {
 }
 
 /**
- * On draw event 1 in state 3, draws each active panel's preview inside its scissor rectangle, then draws the badge of every panel in state 1.
- * @param window unused window.
- * @param item unused item.
- * @param event draw event, only 1 acts.
- * @return always zero.
- * @behavior Draws each active player's preview and badge inside its own panel on the draw event. Other events draw nothing.
+ * Draws every player's preview and badge inside that player's quarter of the screen.
+ * @behavior Acts only on event 1 in screen state 3. Appends scissor commands to the display list, draws the preview of each panel in state 1 or 2, restores the full scissor, then draws the badges of state 1 panels with the menu model fill at alpha 150.
+ * @param window unused.
+ * @param item unused.
+ * @param event menu event; only 1 draws.
+ * @return always 0.
  */
 s32 Player_DrawFourPlayerResults(void *window, void *item, s32 event) {
     s32 i;

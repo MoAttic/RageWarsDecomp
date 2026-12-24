@@ -18,17 +18,17 @@ None.
 s32 Frontend_CreatePlayerCountScreenDe(s32 root);
 ```
 
-Builds the German player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+Builds the German player count screen with a count that starts at 1.
 
 Behavior:
 
-- Builds the German player count screen with a count readout that starts at 1.
+- Allocates g_playerCountScreen, activates controller input, creates the fade, button and flicker widgets, sets widget 916's alpha, points widget 919 at the count text and formats 1 into it.
 
 Parameters:
 
 - `root`: root widget of the screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CreatePlayerCountScreenEu
 
@@ -36,17 +36,17 @@ Returns: always zero.
 s32 Frontend_CreatePlayerCountScreenEu(void *window);
 ```
 
-Builds the European player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+Builds the European player count screen with a count that starts at 1.
 
 Behavior:
 
-- Builds the European player count screen with a count readout that starts at 1.
+- Allocates g_playerCountScreen, activates controller input, creates the fade, button and flicker widgets, sets widget 922's alpha, points widget 925 at the count text and formats 1 into it.
 
 Parameters:
 
 - `window`: root widget of the screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CreatePlayerCountScreenEux
 
@@ -54,17 +54,17 @@ Returns: always zero.
 s32 Frontend_CreatePlayerCountScreenEux(void *window);
 ```
 
-Builds the EU-X player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+Builds the EU-X player count screen with a count that starts at 1.
 
 Behavior:
 
-- Builds the EU-X player count screen with a count readout that starts at 1.
+- Allocates g_playerCountScreen, activates controller input, creates the fade, button and flicker widgets, sets widget 926's alpha, points widget 929 at the count text and formats 1 into it.
 
 Parameters:
 
 - `window`: root widget of the screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CreatePlayerCountScreen
 
@@ -72,17 +72,17 @@ Returns: always zero.
 s32 Frontend_CreatePlayerCountScreen(s32 screenData);
 ```
 
-Builds the player count screen: fade widget, wrapped button, flicker widget and a count readout showing 1.
+Builds the US player count screen with a count that starts at 1.
 
 Behavior:
 
-- Builds the player count screen with a count readout that starts at 1.
+- Allocates g_playerCountScreen, activates controller input, creates the fade, button and flicker widgets, sets widget 922's alpha, points widget 925 at the count text and formats 1 into it.
 
 Parameters:
 
-- `screenData`: root widget of the screen.
+- `screenData`: root widget of the screen, passed as an integer address.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DestroyPlayerCountScreen
 
@@ -90,13 +90,13 @@ Returns: always zero.
 s32 Frontend_DestroyPlayerCountScreen(void);
 ```
 
-Frees the player count screen state and clears the pointer to it.
+Releases the player count screen.
 
 Behavior:
 
-- Closes the player count screen and releases its memory.
+- Frees g_playerCountScreen and clears the pointer.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_UpdatePlayerCountScreen
 
@@ -104,13 +104,13 @@ Returns: always zero.
 s32 Frontend_UpdatePlayerCountScreen(void);
 ```
 
-Runs the player count screen each frame: scrolls its list while shown and, when the exit transition ends, switches to the stored screen or returns to the previous one.
+Runs the player count screen for one frame and leaves it when its exit transition ends.
 
 Behavior:
 
-- Steps the player count screen once per frame. When the exit transition ends the game goes to the stored screen or back to the previous one.
+- While a screen mode change is pending it only deactivates controller input. Otherwise transition mode 3 scrolls the list up one pixel every third call, wrapping at the bottom, and mode 4 switches to the stored target screen, or returns to the previous screen for -1.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_ConfirmPlayerCount
 
@@ -118,13 +118,13 @@ Returns: always zero.
 int Frontend_ConfirmPlayerCount(void);
 ```
 
-Confirms the chosen player count: targets screen 7, starts the exit transition and enables the requested player slots, creating missing profiles.
+Accepts the chosen player count, enables that many player slots and starts leaving for screen 7.
 
 Behavior:
 
-- Accepts the shown player count. It enables that many player slots, creating profiles for any that lack one, and starts leaving the screen.
+- Consumes the menu event, stores target screen 7, starts exit transition 2, and for each of the first count players sets enabled and slot, creating a profile with Player_InitializeProfileSlot where the player has none.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CancelPlayerCount
 
@@ -132,13 +132,13 @@ Returns: always zero.
 s32 Frontend_CancelPlayerCount(void);
 ```
 
-Marks the event handled, flags the screen as cancelled and starts its exit transition.
+Leaves the player count screen without accepting a count.
 
 Behavior:
 
-- Cancels the player count choice, consumes the event and starts leaving the screen.
+- Consumes the menu event, stores target -1 so the screen returns to the previous one, and starts exit transition 2.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_IncreasePlayerCount
 
@@ -146,20 +146,20 @@ Returns: always zero.
 s32 Frontend_IncreasePlayerCount(void *menuObject, void *unusedEvent, void *unusedContext, s32 press);
 ```
 
-On a press, raises the player count while the next controller is connected and below the connected total, then updates the readout and plays a sound.
+Raises the player count by one when another connected controller can take the new seat.
 
 Behavior:
 
-- Raises the shown player count by one when a controller is connected for the next player. The readout updates and a sound plays.
+- On a press, consumes the event and increments the count if the controller at index count is connected and count is below the connected total. It then reformats the count text and plays sound 3713, whether or not the count changed.
 
 Parameters:
 
-- `menuObject`: unused menu object.
-- `unusedEvent`: unused event identifier.
-- `unusedContext`: unused event data.
-- `press`: press state, only 1 acts.
+- `menuObject`: unused.
+- `unusedEvent`: unused.
+- `unusedContext`: unused.
+- `press`: press state; only 1 acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DecreasePlayerCount
 
@@ -167,20 +167,20 @@ Returns: always zero.
 s32 Frontend_DecreasePlayerCount(void *first, void *second, void *third, s32 fourth);
 ```
 
-On a press, lowers the player count by one while it is at least 2, then updates the readout and plays a sound.
+Lowers the player count by one, stopping at 1.
 
 Behavior:
 
-- Lowers the shown player count by one, never below two. The readout updates and a sound plays.
+- On a press, consumes the event, decrements a count of 2 or more, reformats the count text and plays sound 3713, whether or not the count changed.
 
 Parameters:
 
 - `first`: unused.
 - `second`: unused.
 - `third`: unused.
-- `fourth`: press state, only 1 acts.
+- `fourth`: press state; only 1 acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DispatchPlayerCountEvent
 
@@ -188,21 +188,21 @@ Returns: always zero.
 s32 Frontend_DispatchPlayerCountEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the player count handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Routes a player count screen event to the first table handler that matches it.
 
 Behavior:
 
-- Routes a player count event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+- Walks the parallel tables g_playerCountEventIds, g_playerCountEventActorKinds and g_playerCountEventHandlers until a null handler. A row matches on equal event id and on the widget's resource or the wildcard 30000; its handler is called, with that handler's side effects.
 
 Parameters:
 
-- `widget`: widget the event targets.
+- `widget`: menu widget the event targets; MUST NOT be null.
 - `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `eventData0`: first argument forwarded to the handler.
+- `eventData1`: second argument forwarded to the handler.
+- `eventData2`: third argument forwarded to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ---
 

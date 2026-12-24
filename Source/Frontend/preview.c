@@ -10,12 +10,12 @@ typedef struct FrontendModelHeader {
     u16 definitionIndex;
 } FrontendModelHeader;
 /**
- * Scans the world's model id table for the given id and binds the first model whose actor definition has the expected character and the preview's kind.
+ * Binds a preview to the first world model whose id, character and actor kind all match.
+ * @behavior Scans the world's model id table, temporarily locking each candidate's cache resources. On the first match stores the model index and id in the preview actor and loads the model; with no match the preview is unchanged.
  * @param preview preview that receives the model.
  * @param id model id to look for.
- * @param extra extra value passed to the model loader.
+ * @param extra value forwarded to Gobjinst_LoadModel.
  * @param expected character the actor definition must have.
- * @behavior Binds the preview to the first model in the world whose id, character and kind match. A preview with no match stays unbound.
  */
 void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
     ModelPreviewActor *previewState = &preview->sub190;
@@ -61,9 +61,9 @@ void Preview_SelectMatchingPreviewModel(ModelPreview *preview, s32 id, s32 extra
 #include "Common/resident_event_handler.h"
 #include "Menu/Gfx/combine.h"
 /**
- * Draws a loaded preview model with fog off: sets the projection and render state, poses the actor at its transformed position and angle and draws it.
+ * Draws a preview's actor at its current location and angles.
+ * @behavior Does nothing unless a model is loaded. Otherwise appends projection and render-state commands to the display list, poses the actor, applies pitch and yaw and draws it with fog disabled, restoring the fog setting afterwards.
  * @param self preview to draw.
- * @behavior Draws the loaded preview model at its current position and angle, without fog. An unloaded preview draws nothing.
  */
 void Preview_DrawModelPreview(ModelPreview *self) {
     CVector3 local10;
@@ -117,18 +117,19 @@ void Preview_DrawModelPreview(ModelPreview *self) {
 #include "Ui/XFiles/x_plus.h"
 #include "Gobjinst/gobjinst_findnearestbonebounds.h"
 /**
- * Starts a menu model preview: spawns its actor from the definition, keeps a copy of the record, scales and places it for the screen and runs its first update.
- * @param self preview to initialize.
- * @param id actor kind to look up.
- * @param modelKind model kind used for the lookup.
+ * Creates a menu preview actor from an actor definition and runs its first update.
+ * @behavior Loads the preview projection, copies the definition with gameplay fields cleared, scales it for the screen size, initialises and updates the actor, and for actor kind 9 binds the matching model. Without a definition it only marks the preview unloaded.
+ * @param self preview to initialise.
+ * @param id actor kind used to find the definition.
+ * @param modelKind character used to find the definition and model.
  * @param previewModelId model id the actor is created with.
- * @param extra extra value passed to the model selection.
- * @param position preview position.
- * @param facing preview facing vector.
- * @param scale angle value stored as the preview angle, in degrees.
+ * @param extra value forwarded to the model loader.
+ * @param position per-axis model scale, before the screen size ratio.
+ * @param facing location of the model in camera space.
+ * @param scale yaw angle in degrees.
  * @param pitchDegrees pitch applied to the pose, in degrees.
- * @return the stored copy of the actor definition, or 0 when no definition exists.
- * @behavior Creates a model preview for a menu screen. The model is scaled and placed for the screen and shows its first frame at once.
+ * @return the preview's copy of the actor definition, or 0 when none exists.
+ * @note The position, facing and scale names do not match their use, which is scale, location and yaw.
  */
 void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 previewModelId, s32 extra, CVector3 position, CVector3 facing,
                        f32 scale, s32 pitchDegrees) {
@@ -182,52 +183,52 @@ void *Preview_InitModelPreview(ModelPreview *self, s32 id, s32 modelKind, s32 pr
 }
 
 /**
- * Copies a vector into the preview's position.
+ * Stores the preview's scale vector.
+ * @behavior Writes the position field, which Preview_InitModelPreview uses as the model scale; drawing does not read it again.
  * @param preview preview to update.
- * @param v position vector.
- * @behavior Moves the preview to the given position.
+ * @param v vector to store.
  */
 void Preview_SetPreviewPosition(ModelPreview *preview, CVector3 v) {
     preview->position = v;
 }
 
 /**
- * Copies a vector into the preview's facing.
+ * Moves a preview model to a new camera-space location.
+ * @behavior Writes the facing field, which every draw transforms into the actor position.
  * @param preview preview to update.
- * @param v facing vector.
- * @behavior Turns the preview to face the given direction.
+ * @param v location vector.
  */
 void Preview_SetPreviewFacing(ModelPreview *preview, CVector3 v) {
     preview->facing = v;
 }
 
 /**
- * Stores the preview's angle.
+ * Sets the yaw of a preview model.
+ * @behavior Writes the angle field without conversion; drawing reads the same bits as a float in degrees.
  * @param preview preview to update.
- * @param angle angle value.
- * @behavior Sets the angle the preview model is posed at.
+ * @param angle bit pattern of a 32-bit float angle in degrees.
  */
 void Preview_SetPreviewAngle(ModelPreview *preview, s32 angle) {
     preview->angleBits = angle;
 }
 
 /**
- * Stores the transform update flag of a preview object.
- * @param object preview object.
- * @param value flag value, zero stops pose updates.
- * @behavior Sets whether the preview recomputes its transform on the next update.
+ * Controls whether a preview reapplies root motion and pitch on every draw.
+ * @behavior Writes the pose update flag. With zero the pose is recomputed only while no animation is pending.
+ * @param object preview, viewed by its flag offset.
+ * @param value nonzero to recompute on every draw.
  */
 void Preview_SetPreviewTransformUpdate(struct Object49C *object, s32 value) {
     object->value = value;
 }
 
 /**
- * Clears the preview model type, then selects the matching preview model.
+ * Replaces a preview's model with the world model matching an id and character.
+ * @behavior Sets the preview actor type to 0xFFFF, then calls Preview_SelectMatchingPreviewModel; the type stays 0xFFFF when nothing matches.
  * @param preview preview that receives the model.
  * @param id model id to look for.
- * @param extra extra value passed to the model loader.
+ * @param extra value forwarded to the model loader.
  * @param expected character the actor definition must have.
- * @behavior Replaces the preview's model with the world model that matches the id, character and kind.
  */
 void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 expected) {
     preview->sub190.type = 0xFFFF;
@@ -245,9 +246,9 @@ void Preview_SelectPreviewModel(ModelPreview *preview, s32 id, s32 extra, s32 ex
 
 #endif
 /**
- * Draws a menu model item with fog off: builds its matrix from position, speed-driven and fixed rotation and screen-scaled size, then queues and flushes the model.
- * @param item menu model item to draw.
- * @behavior Draws a menu model item at its position, rotation and screen scaled size, without fog.
+ * Draws a spinning menu model item with its position, rotation and screen-scaled size.
+ * @behavior Unless the model is -1, appends render commands, builds the item's matrix for the current frame buffer from frame-driven spin and fixed rotation and queues and flushes the model. Fog is disabled during the draw and then restored.
+ * @param item menu model item; rotation is in degrees and speed in degrees per frame.
  */
 void Preview_DrawMenuModelItem(MenuModelItem *item) {
  Matrix matrix;
@@ -328,13 +329,13 @@ unsigned int k_previewPointerPair[2] = {
 s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
 
 /**
- * Sets the two vectors of a model preview, clears its rotation and rotation speed and sets its model.
- * @param preview preview to initialize.
- * @param modelId model identifier to show.
- * @param first first vector, the scale.
- * @param second second vector, the position.
- * @return the model handle the preview ends up with.
- * @behavior Prepares a model preview with the two given vectors and the chosen model. The preview starts without rotation.
+ * Prepares a menu model item with a scale, a position and a model, without rotation or spin.
+ * @behavior Stores both vectors, zeroes rotation and rotation speed, resolves the model with Model_SetPreviewModel and clears the render flags.
+ * @param preview item to initialise.
+ * @param modelId model identifier; 0 or less selects no model.
+ * @param first model scale per axis.
+ * @param second model position.
+ * @return the resolved model handle, or -1 for no model.
  */
 s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *preview, s32 modelId, Triple first, Triple second) {
     preview->second = second;
@@ -351,40 +352,40 @@ s32 Frontend_InitModelPreviewTransform(StateFrontendInitModelPreviewTransform *p
 }
 
 /**
- * Stores the rotation vector of a preview object.
- * @param object preview object.
- * @param vector rotation vector.
- * @behavior Sets the rotation the preview object is posed at.
+ * Sets the fixed rotation of a menu model item.
+ * @behavior Overwrites the item's rotation vector.
+ * @param object menu model item.
+ * @param vector rotation per axis, in degrees.
  */
 void Frontend_SetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
     object->rotation = vector;
 }
 
 /**
- * Reads the rotation vector of a preview object.
- * @param object preview object.
- * @return the rotation vector by value.
- * @behavior Returns the rotation the preview object is posed at.
+ * Reads the fixed rotation of a menu model item.
+ * @behavior Returns a copy of the rotation vector and changes no state.
+ * @param object menu model item.
+ * @return the rotation per axis, in degrees.
  */
 struct Triple Frontend_GetPreviewRotation(struct StateFrontendInitModelPreviewTransform *object) {
     return object->rotation;
 }
 
 /**
- * Stores the rotation speed vector of a preview object.
- * @param object preview object.
- * @param vector rotation speed vector.
- * @behavior Sets how fast the preview object turns on each axis.
+ * Sets how fast a menu model item spins.
+ * @behavior Overwrites the item's rotation speed vector.
+ * @param object menu model item.
+ * @param vector spin per axis, in degrees per frame.
  */
 void Frontend_SetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
     object->rotationSpeed = vector;
 }
 
 /**
- * Reads the rotation speed vector of a preview object.
- * @param object preview object.
- * @return the rotation speed vector by value.
- * @behavior Returns how fast the preview object turns on each axis.
+ * Reads the spin rate of a menu model item.
+ * @behavior Returns a copy of the rotation speed vector and changes no state.
+ * @param object menu model item.
+ * @return the spin per axis, in degrees per frame.
  */
 struct Triple Frontend_GetPreviewRotationSpeed(struct StateFrontendInitModelPreviewTransform *object) {
     return object->rotationSpeed;

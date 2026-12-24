@@ -27,13 +27,13 @@ unsigned int k_timedSubtractInstructionWords[3] = {
 
 /* unit FRONTEND_RESUMEMATCHONINPUT.CPP */
 /**
- * On event type 3 with value 13, unpauses the game clock, requests the frontend shutdown and releases the music gain override.
+ * Resumes the paused match when the confirm input arrives.
+ * @behavior For an event of kind 3 with value 13, unpauses the game clock, requests the frontend shutdown and releases the music gain override.
  * @param first unused.
  * @param second unused.
  * @param event event word whose high 16 bits give the event kind.
- * @param value event value, only 13 acts.
- * @return always zero.
- * @behavior Resumes the paused match when the confirm control is pressed. The game clock restarts and the menu closes.
+ * @param value input code; only 13 acts.
+ * @return always 0.
  */
 s32 Frontend_ResumeMatchOnInput(void *first, void *second, u32 event, s32 value) {
     if ((event >> 16) == 3) {
@@ -48,9 +48,9 @@ s32 Frontend_ResumeMatchOnInput(void *first, void *second, u32 event, s32 value)
 }
 
 /**
- * Marks the menu event as handled.
- * @return always zero.
- * @behavior Swallows the event so no other handler sees it.
+ * Consumes a pause menu event without acting on it.
+ * @behavior Marks the current menu event as handled.
+ * @return always 0.
  */
 s32 Frontend_ConsumePauseMenuEvent(void) {
     MarkMenuEventHandled();
@@ -65,9 +65,10 @@ enum { START_MATCH = 64, RETURN_MENU = 60, WAIT_SHORT = 65, WAIT_LONG = 62 };
 #endif
 
 /**
- * Handles the focused pause menu element: resumes the match, returns to the options screen, or switches to screen 31 or 32.
- * @return always zero.
- * @behavior Acts on the focused pause menu element. It resumes the match, returns to the options screen or opens one of the two confirmation screens.
+ * Carries out the focused entry of the pause menu.
+ * @behavior Consumes the menu event, then either unpauses and shuts the frontend down (releasing the music gain override), unpauses and switches to the options screen, or switches to screen 31 or 32.
+ * @return always 0.
+ * @note The EU-X build uses element ids 67, 62, 66 and 64 where the others use 64, 60, 65 and 62.
  */
 s32 Frontend_ActivatePauseMenuAction(void) {
     s32 time;
@@ -99,14 +100,14 @@ s32 Frontend_ActivatePauseMenuAction(void) {
 
 
 /**
- * Calls the pause menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventTarget widget the event targets.
+ * Routes a pause menu event to the first table handler that matches it.
+ * @behavior Walks the parallel tables g_pauseMenuEventIds, g_pauseMenuEventActorKinds and g_pauseMenuEventHandlers until a null handler. A row matches on equal event id and on the widget's resource or the wildcard 30000; its handler is called, with that handler's side effects.
+ * @param eventTarget menu widget the event targets; MUST NOT be null.
  * @param eventId event identifier to match.
- * @param eventCode first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param repeatCount third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a pause menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * @param eventCode first argument forwarded to the handler.
+ * @param eventValue second argument forwarded to the handler.
+ * @param repeatCount third argument forwarded to the handler.
+ * @return the handler's result, or 0 when no row matches.
  */
 s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     PauseMenuEventHandler *entry;
@@ -137,10 +138,10 @@ s32 Frontend_DispatchPauseMenuEvent(void *eventTarget, s32 eventId, s32 eventCod
 }
 
 /**
- * Builds the pause confirmation state: allocates it, reactivates the controller state, opens its menu image and positions the window for the current screen mode.
+ * Builds the pause confirmation screen with no destination chosen yet.
+ * @behavior Allocates g_pauseTimedMenu, activates controller input, sets the destination to -1, initialises menu image 103 and moves the window to (98, 69) in screen mode 1 or to first coordinate 105 in mode 2.
  * @param window window position pair to adjust.
- * @return always zero.
- * @behavior Opens the pause confirmation screen with its menu image and places the window for the current screen mode.
+ * @return always 0.
  */
 s32 Frontend_CreatePauseConfirmation(struct Pair14 *window) {
     g_pauseTimedMenu = Cache_AllocateMemory(32);
@@ -158,9 +159,9 @@ s32 Frontend_CreatePauseConfirmation(struct Pair14 *window) {
 
 /* unit TIMED_DESTROYPAUSECONFIRMATION.CPP */
 /**
- * Frees the pause confirmation state, clears its pointer and sets the menu model flag to 2.
- * @return always zero.
- * @behavior Closes the pause confirmation screen and releases its memory.
+ * Releases the pause confirmation screen.
+ * @behavior Frees g_pauseTimedMenu, clears the pointer and sets the menu model flag to 2.
+ * @return always 0.
  */
 s32 Timed_DestroyPauseConfirmation(void) {
     Cache_FreeMemory(g_pauseTimedMenu);
@@ -171,9 +172,9 @@ s32 Timed_DestroyPauseConfirmation(void) {
 
 /* unit TIMED_SETCONFIRMATIONINPUTMODE.CPP */
 /**
- * Sets the menu model flag to 2.
- * @return always zero.
- * @behavior Returns the menu model to its idle mode flag.
+ * Sets the menu model flag used while the confirmation is up.
+ * @behavior Sets the menu model flag to 2.
+ * @return always 0.
  */
 s32 Timed_SetConfirmationInputMode(void) {
     Tsmos_SetMenuModelFlag(2);
@@ -182,12 +183,12 @@ s32 Timed_SetConfirmationInputMode(void) {
 
 /* unit TIMED_FINISHPAUSECONFIRMATIONTRANSITION.CPP */
 /**
- * On event 1, advances the confirmation image transition and, when it completes, resets the pools, loads the level resources and switches to the stored screen.
- * @param element unused menu element.
- * @param eventId unused event identifier.
- * @param event event value, only 1 acts.
- * @return always zero.
- * @behavior Runs the confirmation image animation each frame. When it completes, the level resources are loaded and the stored screen opens.
+ * Plays the confirmation screen's exit animation and then opens the chosen screen.
+ * @behavior On event 1 with the menu image animating, draws and advances it. When it completes, requests screen mode 0, unpauses, resets the actor and player pools, loads level 36, switches to the stored destination screen and releases the music gain override.
+ * @param element unused.
+ * @param eventId unused.
+ * @param event menu event; only 1 acts.
+ * @return always 0.
  */
 s32 Timed_FinishPauseConfirmationTransition(s32 element, s32 eventId, s32 event) {
     s32 *pause;
@@ -219,18 +220,18 @@ s32 Timed_FinishPauseConfirmationTransition(s32 element, s32 eventId, s32 event)
 
 /* unit FRONTEND_CONSUMECONFIRMATIONEVENT.CPP */
 /**
- * Event handler placeholder that ignores the event.
- * @return always zero.
- * @behavior Does nothing and reports the event as not handled.
+ * Fills a handler slot that takes no action.
+ * @behavior Changes no state and does not mark the event as handled.
+ * @return always 0.
  */
 s32 Frontend_ReturnConfirmationEventZero(void) {
     return 0;
 }
 
 /**
- * Marks the menu event as handled.
- * @return always zero.
- * @behavior Swallows the event so no other handler sees it.
+ * Consumes a confirmation screen event without acting on it.
+ * @behavior Marks the current menu event as handled.
+ * @return always 0.
  */
 s32 Frontend_ConsumeConfirmationEvent(void) {
     MarkMenuEventHandled();
@@ -252,9 +253,10 @@ enum { TIMED_MENU_ELEMENT_START_TRANSITION = 979, TIMED_MENU_ELEMENT_SWITCH_SCRE
 #endif
 
 /**
- * Handles the focused timed menu element: switches to screen 1, or sets the transition delay by controller mode and starts the menu image transition.
- * @return always zero.
- * @behavior Acts on the focused timed menu element. It returns to the first screen or starts the menu image animation with a delay that fits the controller mode.
+ * Acts on the focused choice of the pause confirmation screen.
+ * @behavior Consumes the menu event. One element switches to screen 1. The other handles music and controller input, stores a destination screen by controller mode (10 for modes 1, 3 and 4, 15 for mode 2, else 20) and starts the exit animation.
+ * @return always 0.
+ * @note Element ids (switch, confirm) are 981 and 979, on German 975 and 973, and on EU-X 985 and 983.
  */
 s32 Timed_UpdateTimedScreen(void) {
     MarkMenuEventHandled();
@@ -294,14 +296,14 @@ s32 Timed_UpdateTimedScreen(void) {
 
 
 /**
- * Calls the confirmation menu handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
- * @param eventTarget widget the event targets.
+ * Routes a confirmation menu event to the first table handler that matches it.
+ * @behavior Walks the parallel tables g_confirmationMenuEventIds, g_confirmationMenuEventActorKinds and g_confirmationMenuEventHandlers until a null handler. A row matches on equal event id and on the widget's resource or the wildcard 30000; its handler is called, with that handler's side effects.
+ * @param eventTarget menu widget the event targets; MUST NOT be null.
  * @param eventId event identifier to match.
- * @param eventCode first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param repeatCount third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a confirmation menu event to the first handler that matches it for this widget. Handlers that name the wildcard kind accept any widget.
+ * @param eventCode first argument forwarded to the handler.
+ * @param eventValue second argument forwarded to the handler.
+ * @param repeatCount third argument forwarded to the handler.
+ * @return the handler's result, or 0 when no row matches.
  */
 s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     ConfirmationMenuEventHandler *entry;
@@ -332,10 +334,10 @@ s32 Frontend_DispatchConfirmationEvent(void *eventTarget, s32 eventId, s32 event
 }
 
 /**
- * Builds the resident choice screen state: allocates it, reactivates the controller state, opens its menu image and positions the window for the current screen mode.
+ * Builds the resident choice screen and its menu image.
+ * @behavior Allocates g_residentChoiceScreen, activates controller input, initialises menu image 103 and moves the window to (98, 69) in screen mode 1 or to first coordinate 105 in mode 2.
  * @param window window position pair to adjust.
- * @return always zero.
- * @behavior Opens the resident choice screen with its menu image and places the window for the current screen mode.
+ * @return always 0.
  */
 s32 Frontend_CreateTimedMenu(struct Pair14 *window) {
     g_residentChoiceScreen = Cache_AllocateMemory(28);
