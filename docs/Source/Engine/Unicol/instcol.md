@@ -26,7 +26,11 @@ Behavior:
 struct SortedCandidate
 ```
 
-No docblock yet.
+Mover waiting to be tested against a projectile ray.
+
+Behavior:
+
+- Pairs a mover with the ray fraction at its bounds so movers are tested nearest first.
 
 ### struct HitState
 
@@ -34,7 +38,11 @@ No docblock yet.
 struct HitState
 ```
 
-No docblock yet.
+Collision settings words of a projectile ray.
+
+Behavior:
+
+- Holds the flag word and instance behaviour that decide whether movers are tested.
 
 ## Functions
 

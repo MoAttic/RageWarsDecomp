@@ -121,7 +121,7 @@ struct CollisionShapeDefinition;
  * @behavior Collision code reads the shape's kind, radius, half sizes, height and center from this record.
  */
 struct CollisionShapeDefinition {
-    s32 flags; /* 0x00: bit 1 extends the box down to the floor */
+    s32 flags; /* 0x00: flag 0x1 extends the box down to the floor */
     u16 kind; /* 0x04: 1 for a cylinder, 2 for a box */
     f32 radius; /* 0x08: cylinder radius */
     f32 halfWidth; /* 0x0C: box width, halved when used */

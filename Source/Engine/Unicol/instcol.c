@@ -580,10 +580,21 @@ void CInstanceCollision_TraceActorBounds(BoxContactRay *ray, BoxContactActor *ac
     CInstanceCollision_TestBoxFaces(ray, bounds, actor, origin, vertices, 0, -1);
 }
 
-typedef struct SortedCandidate { LevelActor *object; f32 distance; } SortedCandidate;
+/**
+ * Mover waiting to be tested against a projectile ray.
+ * @behavior Pairs a mover with the ray fraction at its bounds so movers are tested nearest first.
+ */
+typedef struct SortedCandidate {
+    LevelActor *object; /* mover to test */
+    f32 distance; /* fraction along the ray where it meets the bounds */
+} SortedCandidate;
+/**
+ * Collision settings words of a projectile ray.
+ * @behavior Holds the flag word and instance behaviour that decide whether movers are tested.
+ */
 typedef struct HitState {
-    u32 flags;
-    s8 mode;
+    u32 flags; /* 0x10000 tests movers; 0x8000 skips movers of type 1615 */
+    s8 mode; /* instance behaviour; 0 tests none */
 } HitState;
 #include "Engine/Unicol/instcol_layouts.h"
 
@@ -723,8 +734,12 @@ int CRenderSortRecord_CompareDepth(RenderSortRecord *left, RenderSortRecord *rig
 /* NAVIGATION_CONSTANT_STORAGE_RETAINED_WORDS_EU_EU_X_US.CPP */
 
 #if defined(VERSION_EU_X)
+/**
+ * Retained ROM words of this translation unit.
+ * @behavior Keeps the bytes of the original image at their place; collision code does not read them.
+ */
 struct {
-    u8 retainedFloatWords[12];
+    u8 retainedFloatWords[12]; /* ROM words kept for the byte match */
 } g_navigationConstantStorageRetainedWords __attribute__((aligned(4))) = {
     { 0x4F, 0x00, 0x00, 0x00, 0x47, 0x80, 0x00, 0x00, 0x4F, 0x00, 0x00, 0x00 }
 };

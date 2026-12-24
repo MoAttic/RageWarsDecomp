@@ -1250,13 +1250,17 @@ const f32 g_collisionSegmentBoxTrailingTolerance = 0.0199999996f;
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT_DATA.CPP */
 
 #if defined(VERSION_DE)
+/**
+ * Collision counters and the retained words that follow them.
+ * @behavior Holds the movement and sweep counters in the order the ROM stores them.
+ */
 struct {
-    s32 g_collisionMovementCount;
-    s32 g_collisionPeakMovementCount;
-    s32 g_collisionSweepCount;
-    s32 g_collisionPeakSweepCount;
-    s32 g_cinemaLastUpdatedFrame;
-    u8 retainedFloatAndInstructionWords[12];
+    s32 g_collisionMovementCount; /* actor moves that changed position or continued motion */
+    s32 g_collisionPeakMovementCount; /* highest value of the movement count */
+    s32 g_collisionSweepCount; /* sweeps between two different positions */
+    s32 g_collisionPeakSweepCount; /* highest value of the sweep count */
+    s32 g_cinemaLastUpdatedFrame; /* last frame the cinema update ran for */
+    u8 retainedFloatAndInstructionWords[12]; /* ROM words kept for the byte match */
 } g_gameObjectMoveToXzKeepHeightRetainedWords __attribute__((aligned(4))) = {
     0,
     0,
@@ -1269,13 +1273,17 @@ typedef char g_gameObjectMoveToXzKeepHeightRetainedWordsSizeCheck[(sizeof(g_game
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * Collision counters and the retained words that follow them.
+ * @behavior Holds the movement and sweep counters in the order the ROM stores them.
+ */
 extern struct {
-    s32 g_collisionMovementCount;
-    s32 g_collisionPeakMovementCount;
-    s32 g_collisionSweepCount;
-    s32 g_collisionPeakSweepCount;
-    s32 g_cinemaLastUpdatedFrame;
-    u8 retainedFloatWords[12];
+    s32 g_collisionMovementCount; /* actor moves that changed position or continued motion */
+    s32 g_collisionPeakMovementCount; /* highest value of the movement count */
+    s32 g_collisionSweepCount; /* sweeps between two different positions */
+    s32 g_collisionPeakSweepCount; /* highest value of the sweep count */
+    s32 g_cinemaLastUpdatedFrame; /* last frame the cinema update ran for */
+    u8 retainedFloatWords[12]; /* ROM words kept for the byte match */
 } g_gameObjectMoveToXzKeepHeightRetainedWords __attribute__((aligned(4)));
 typedef char g_gameObjectMoveToXzKeepHeightRetainedWordsSizeCheck[(sizeof(g_gameObjectMoveToXzKeepHeightRetainedWords) == 32) ? 1 : -1];
 #endif
@@ -1283,16 +1291,24 @@ typedef char g_gameObjectMoveToXzKeepHeightRetainedWordsSizeCheck[(sizeof(g_game
 /* G_COLLIDERETAINEDRECORDWORDS.CPP */
 
 #if defined(VERSION_US_REV1)
+/**
+ * Retained ROM words of this translation unit.
+ * @behavior Keeps the bytes of the original image at their place; collision code does not read them.
+ */
 extern struct {
-    u8 retainedRecordWords[4];
+    u8 retainedRecordWords[4]; /* ROM words kept for the byte match */
 } g_collideRetainedRecordWords __attribute__((aligned(4)));
 #endif
 
 /* OVERLAY_SEVEN_FLOAT_ONE_POINT_FIVE_SIX_THREE.CPP */
 
 #if defined(VERSION_US_REV1)
+/**
+ * Retained ROM words of this translation unit.
+ * @behavior Keeps the bytes of the original image at their place; collision code does not read them.
+ */
 extern struct {
-    u8 retainedFloatWord[4];
+    u8 retainedFloatWord[4]; /* ROM word kept for the byte match */
 } g_weaponSlotNearQuarterTurnRadians __attribute__((aligned(4)));
 #endif
 

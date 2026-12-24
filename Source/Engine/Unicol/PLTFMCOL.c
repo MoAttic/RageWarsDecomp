@@ -520,8 +520,12 @@ char s_CplatformcollisionPushactorfromboxDwCheaText[12] =
 /* NAVIGATION_CONSTANT_STORAGE_RETAINED_WORDS_EU_EU_X_US.CPP */
 
 #if defined(VERSION_EU)
+/**
+ * Retained ROM words of this translation unit.
+ * @behavior Keeps the bytes of the original image at their place; collision code does not read them.
+ */
 struct {
-    u8 retainedInstructionWords[12];
+    u8 retainedInstructionWords[12]; /* ROM words kept for the byte match */
 } g_navigationConstantStorageRetainedWords __attribute__((aligned(4))) = {
     { 0x06, 0x22, 0x00, 0x01, 0x00, 0x00, 0x88, 0x21, 0x02, 0x11, 0x10, 0x2A }
 };
