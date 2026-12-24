@@ -150,12 +150,12 @@ block_search_check:
             g_screenDefaultFocus = newDefinition->defaultFocus;
             currentDefinition = newDefinition;
             SmSmngr_InitializeCurrentScreen();
-            if (((u16) currentDefinition->flags >> 12) & 1) {
+            if (((u16) currentDefinition->widget.flags >> 12) & 1) {
 
                 load_flag = 1;
                 current = g_screenManager->current;
 loop_18:
-                if ((((u16) currentDefinition->flags >> 12) & 1) == load_flag) {
+                if ((((u16) currentDefinition->widget.flags >> 12) & 1) == load_flag) {
                     currentScreenIndex = --g_screenManager->current;
                     g_screenManager->lowIndex = currentScreenIndex;
 
@@ -208,9 +208,9 @@ after_found_callback:
     }
 block_not_found:
     Node_AcquireArchiveEntry(index);
-    if (((u16) (((Shared_MenuDefinition *)(Node_GetScreenData(index)))->flags) >> 12) & 1) {
+    if (((u16) (((Shared_MenuDefinition *)(Node_GetScreenData(index)))->widget.flags) >> 12) & 1) {
         focus = g_screenManager->screens[g_screenManager->current].focus;
-        if ((focus != 0) && ((oldFocusOwner = focus->ownerId, (Node_IsValidScreenIndex((s32) oldFocusOwner) == 0)) || (oldFocusOwner == g_screenManager->screens[g_screenManager->current].owner)) && ((focus_index = g_screenManager->current), (oldFocusOwner != g_screenManager->focus)) && ((currentOrInvalidIndex = -1), (focus_index != currentOrInvalidIndex))) {
+        if ((focus != 0) && ((oldFocusOwner = focus->widget.id, (Node_IsValidScreenIndex((s32) oldFocusOwner) == 0)) || (oldFocusOwner == g_screenManager->screens[g_screenManager->current].owner)) && ((focus_index = g_screenManager->current), (oldFocusOwner != g_screenManager->focus)) && ((currentOrInvalidIndex = -1), (focus_index != currentOrInvalidIndex))) {
             focusLeaveCallback = g_screenManager->callback;
             if (focusLeaveCallback != 0) {
                 savedFocusLeaveHandled = g_screenManager->handled;
@@ -223,7 +223,7 @@ block_not_found:
                 }
                 g_screenManager->handled = savedFocusLeaveHandled;
             }
-            if (oldFocusOwner == (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->ownerId)) {
+            if (oldFocusOwner == (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->widget.id)) {
                 SmSmngr_DispatchPrimaryScreenEvent(16, 0, 0, 0);
             } else {
                 DispatchElementEvent(oldFocusOwner, 16, 0, 0, 0);
@@ -242,7 +242,7 @@ after_focus10:
         StreamBufferFree(&g_screenManager->screens[g_screenManager->current].data);
         pushLoader = g_screenManager->callback2;
         if (pushLoader != 0) {
-            (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->loadedResource) = pushLoader(index);
+            (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->handler) = (MenuElementHandler)pushLoader(index);
         }
         g_screenManager->cacheCount = 0;
         if (g_screenManager->current != -1) {
@@ -350,7 +350,7 @@ after_e03:
     replaceLoader = g_screenManager->callback2;
     currentDefinition = replacementDefinition;
     if (replaceLoader != 0) {
-        (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->loadedResource) = replaceLoader(index);
+        (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->handler) = (MenuElementHandler)replaceLoader(index);
     }
     g_screenManager->cacheCount = 0;
     if (g_screenManager->current != -1) {
@@ -404,7 +404,7 @@ block_78:
         }
     }
     finalFocus = g_screenManager->screens[g_screenManager->current].focus;
-    if ((finalFocus != 0) && ((newFocusOwner = finalFocus->ownerId, (Node_IsValidScreenIndex((s32) newFocusOwner) == 0)) || (newFocusOwner == g_screenManager->screens[g_screenManager->current].owner)) && ((focus_index_final = g_screenManager->current), (newFocusOwner != g_screenManager->focus)) && ((currentOrInvalidIndex = -1), (focus_index_final != currentOrInvalidIndex))) {
+    if ((finalFocus != 0) && ((newFocusOwner = finalFocus->widget.id, (Node_IsValidScreenIndex((s32) newFocusOwner) == 0)) || (newFocusOwner == g_screenManager->screens[g_screenManager->current].owner)) && ((focus_index_final = g_screenManager->current), (newFocusOwner != g_screenManager->focus)) && ((currentOrInvalidIndex = -1), (focus_index_final != currentOrInvalidIndex))) {
         focusEnterCallback = g_screenManager->callback;
         if (focusEnterCallback != 0) {
             savedFocusEnterHandled = g_screenManager->handled;
@@ -417,7 +417,7 @@ block_78:
             }
             g_screenManager->handled = savedFocusEnterHandled;
         }
-        if (newFocusOwner == (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->ownerId)) {
+        if (newFocusOwner == (((Shared_MenuDefinition *)(g_screenManager->screens[g_screenManager->current].primary))->widget.id)) {
             SmSmngr_DispatchPrimaryScreenEvent(15, 0, 0, 0);
         } else {
             DispatchElementEvent(newFocusOwner, 15, 0, 0, 0);

@@ -194,6 +194,6 @@ Returns: always 0.
 
 ## Related
 
-- Uses: [Include/Achieve/achieve](../../../../Include/Achieve/achieve.md), [level_goal](../../../../Include/Common/level_goal.md), [statepair](../../../../Include/Common/statepair.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [types](../../../../Include/types.md), [menuimage](../../../Frontend/menuimage.md)
+- Uses: [Include/Achieve/achieve](../../../../Include/Achieve/achieve.md), [gameplay_settings](../../../../Include/Common/gameplay_settings.md), [level_goal](../../../../Include/Common/level_goal.md), [statepair](../../../../Include/Common/statepair.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [types](../../../../Include/types.md), [menuimage](../../../Frontend/menuimage.md)
 - Used By: none
 - Related Blobs: none

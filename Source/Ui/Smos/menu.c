@@ -114,17 +114,17 @@ void Menu_DrawScreenStack(void) {
     s32 index;
     s32 now;
 
-    args.word0 = g_screenManager->eventArgument0;
-    args.word4 = g_screenManager->eventArgument1;
-    args.byte14 = 0xFF;
-    args.word8 = 0;
-    args.wordC = g_menuDefaultEventWord;
-    args.word10 = g_menuDefaultEventWord;
-    args.word18 = g_screenManager->eventArgument0;
+    args.x = g_screenManager->eventArgument0;
+    args.y = g_screenManager->eventArgument1;
+    args.alpha = 0xFF;
+    args.flags = 0;
+    args.xScale = g_menuDefaultEventWord;
+    args.yScale = g_menuDefaultEventWord;
+    args.clipLeft = g_screenManager->eventArgument0;
     g_menuEventCount = 0;
-    args.word20 = g_screenManager->eventArgument1;
-    args.word1C = g_screenDrawWidth - 1;
-    args.word24 = g_screenDrawHeight - 1;
+    args.clipTop = g_screenManager->eventArgument1;
+    args.clipRight = g_screenDrawWidth - 1;
+    args.clipBottom = g_screenDrawHeight - 1;
 
     now = (s32)(N64Eng_GetTimeSeconds() * g_menuTimeTickScale);
     if (s_menuLastDrawTick == 0) {

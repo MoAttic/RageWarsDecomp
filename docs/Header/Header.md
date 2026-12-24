@@ -1030,10 +1030,9 @@ Page: [manager](../Include/Common/manager.md)
 
 Page: [match_settings](../Include/Common/match_settings.md)
 
-- [match_settings struct Shared_Rec3](../Include/Common/match_settings.md#struct-shared_rec3): No docblock yet.
-- [match_settings struct StateFrontendUpdatePlayerCountScreen](../Include/Common/match_settings.md#struct-statefrontendupdateplayercountscreen): No docblock yet.
-- [match_settings struct ResourceBank](../Include/Common/match_settings.md#struct-resourcebank): No docblock yet.
-- [match_settings struct MatchScoreScreen](../Include/Common/match_settings.md#struct-matchscorescreen): No docblock yet.
+- [match_settings struct StateFrontendUpdatePlayerCountScreen](../Include/Common/match_settings.md#struct-statefrontendupdateplayercountscreen): State of the player count screen.
+- [match_settings struct ResourceBank](../Include/Common/match_settings.md#struct-resourcebank): Table of resource identifiers.
+- [match_settings struct MatchScoreScreen](../Include/Common/match_settings.md#struct-matchscorescreen): State of the match score screen.
 
 ## Include/Common/material_tree.h
 
@@ -1076,13 +1075,11 @@ Page: [menu_options_and_results](../Include/Common/menu_options_and_results.md)
 
 Page: [menu_overlay](../Include/Common/menu_overlay.md)
 
-- [menu_overlay struct RecordSmpButtonEnsureButtonWrapper](../Include/Common/menu_overlay.md#struct-recordsmpbuttonensurebuttonwrapper): No docblock yet.
-- [menu_overlay struct NodeMenuCreateOverlayNode](../Include/Common/menu_overlay.md#struct-nodemenucreateoverlaynode): No docblock yet.
-- [menu_overlay struct Child](../Include/Common/menu_overlay.md#struct-child): No docblock yet.
-- [menu_overlay struct NodeMenuShowSlotById](../Include/Common/menu_overlay.md#struct-nodemenushowslotbyid): No docblock yet.
-- [menu_overlay struct sm_dlmultiuser_t](../Include/Common/menu_overlay.md#struct-sm_dlmultiuser_t): No docblock yet.
-- [menu_overlay struct RecordSmpButtonWrapButtonWidget](../Include/Common/menu_overlay.md#struct-recordsmpbuttonwrapbuttonwidget): No docblock yet.
-- [menu_overlay struct Mixer](../Include/Common/menu_overlay.md#struct-mixer): No docblock yet.
+- [menu_overlay struct RecordSmpButtonEnsureButtonWrapper](../Include/Common/menu_overlay.md#struct-recordsmpbuttonensurebuttonwrapper): Button widget seen while a wrapper is ensured.
+- [menu_overlay struct NodeMenuCreateOverlayNode](../Include/Common/menu_overlay.md#struct-nodemenucreateoverlaynode): Overlay node of a menu.
+- [menu_overlay struct NodeMenuShowSlotById](../Include/Common/menu_overlay.md#struct-nodemenushowslotbyid): Overlay slot node looked up by id.
+- [menu_overlay struct sm_dlmultiuser_t](../Include/Common/menu_overlay.md#struct-sm_dlmultiuser_t): Context of a multi user overlay.
+- [menu_overlay struct RecordSmpButtonWrapButtonWidget](../Include/Common/menu_overlay.md#struct-recordsmpbuttonwrapbuttonwidget): Button widget seen while it is wrapped.
 
 ## Include/Common/menu_screen_elements.h
 
@@ -1895,8 +1892,7 @@ Page: [stagepreset](../Include/Common/stagepreset.md)
 
 Page: [statepair](../Include/Common/statepair.md)
 
-- [statepair struct LinkedCommandEntry](../Include/Common/statepair.md#struct-linkedcommandentry): No docblock yet.
-- [statepair struct CommandListMenu](../Include/Common/statepair.md#struct-commandlistmenu): No docblock yet.
+- [statepair struct CommandListMenu](../Include/Common/statepair.md#struct-commandlistmenu): A slider widget seen by the list input handlers.
 
 ## Include/Common/stream.h
 
@@ -2965,7 +2961,7 @@ Page: [input_event](../Include/Math/input_event.md)
 
 Page: [shared_widgetide](../Include/Math/shared_widgetide.md)
 
-- [shared_widgetide struct Shared_WidgetIdE](../Include/Math/shared_widgetide.md#struct-shared_widgetide): Widget id field.
+- [shared_widgetide struct Shared_WidgetIdE](../Include/Math/shared_widgetide.md#struct-shared_widgetide): The head of a widget, up to its kind.
 - [shared_widgetide Menu_FindKindDrawHandler](../Include/Math/shared_widgetide.md#menu_findkinddrawhandler): Looks up the draw handler registered for a widget id among the 64 screen manager handler entries.
 
 ## Include/Menu/Build/definition_data.h
@@ -3050,12 +3046,6 @@ Page: [course](../Source/Menu/course.md)
 
 - [course struct CourseSelectionState](../Source/Menu/course.md#struct-courseselectionstate): The 32 byte state of the German course options screen, laid out as CourseOptionsScreen.
 - [course Menu_CreateGermanCourseOptions](../Source/Menu/course.md#menu_creategermancourseoptions): Builds the course options screen of the German version.
-
-## Include/Menu/frame_sequence.h
-
-Page: [frame_sequence](../Include/Menu/frame_sequence.md)
-
-- [frame_sequence struct FrameSequence](../Include/Menu/frame_sequence.md#struct-framesequence): A frame sequence with its target, frame list, current frame, frame count, elapsed time, duration, flags and loop count.
 
 ## Include/Menu/handle_unlocked_level_selection_body.h
 
@@ -3599,7 +3589,7 @@ Page: [track_drawtrackoverlay](../Include/Track/track_drawtrackoverlay.md)
 
 Page: [N64_Eng](../Source/Ui/Quag/N64_Eng.md)
 
-- [N64_Eng struct CommandListController](../Source/Ui/Quag/N64_Eng.md#struct-commandlistcontroller): Controller state of a command list menu.
+- [N64_Eng struct CommandListController](../Source/Ui/Quag/N64_Eng.md#struct-commandlistcontroller): A numeric menu widget seen by its hold repeat handlers.
 
 ## Include/Ui/Smos/SM_SMngr.h
 
@@ -3618,7 +3608,7 @@ Page: [SM_Xlate_layouts](../Include/Ui/Smos/SM_Xlate_layouts.md)
 Page: [pakinterfacescreen](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 
 - [pakinterfacescreen struct PAKNameChar](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknamechar): One character slot of a player name.
-- [pakinterfacescreen struct PAKGlobalPlayer](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakglobalplayer): A global player record of 400 bytes.
+- [pakinterfacescreen struct PAKGlobalPlayer](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakglobalplayer): A global player record: a saved profile, with the fields the pak screen uses under its own names.
 - [pakinterfacescreen struct PAKUserWidget](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakuserwidget): A widget of one user's list.
 - [pakinterfacescreen struct PAKNoteRow](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknoterow): One row of the Controller Pak note list.
 - [pakinterfacescreen struct PAKNameWidget](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paknamewidget): A name entry character widget.
@@ -3633,7 +3623,6 @@ Page: [pakinterfacescreen](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md)
 - [pakinterfacescreen struct PAKPlayerSetup](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakplayersetup): The setup bytes of a player being created.
 - [pakinterfacescreen struct EngineApp](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-engineapp): Engine application globals the pak screen reads.
 - [pakinterfacescreen struct PAKListTextItem](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-paklisttextitem): A list widget row that carries text.
-- [pakinterfacescreen struct PAKDialogMessage](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakdialogmessage): A dialog message of the pak screen.
 - [pakinterfacescreen struct PAKDialogHandler](../Source/Ui/Tsmos/Screens/pakinterfacescreen.md#struct-pakdialoghandler): One row of the pak dialog handler table.
 
 ## Include/Ui/Tsmos/Screens/scenariosetupscreen.h
@@ -3646,12 +3635,6 @@ Page: [scenariosetupscreen](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md)
 - [scenariosetupscreen resultsNumberFormat](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#resultsnumberformat): Returns the format string for a result number.
 - [scenariosetupscreen resultsPercentFormat](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#resultspercentformat): Returns the format string for a result percentage.
 - [scenariosetupscreen resultsRankText](../Source/Ui/Tsmos/Screens/scenariosetupscreen.md#resultsranktext): Returns the rank text of a result row.
-
-## Include/Ui/Tsmos/Screens/scenariosetupscreen_layouts.h
-
-Page: [scenariosetupscreen_layouts](../Include/Ui/Tsmos/Screens/scenariosetupscreen_layouts.md)
-
-- [scenariosetupscreen_layouts struct PreviewScreen](../Include/Ui/Tsmos/Screens/scenariosetupscreen_layouts.md#struct-previewscreen): State of the model preview shown on the scenario setup screen.
 
 ## Include/Ui/Tsmos/TSMOS.h
 

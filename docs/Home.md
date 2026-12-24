@@ -142,13 +142,13 @@
   - [loadout](Include/Common/loadout.md): 1 type, 0 functions
   - [localdecoderange](Include/Common/localdecoderange.md): 3 types, 0 functions
   - [manager](Include/Common/manager.md): 6 types, 0 functions
-  - [match_settings](Include/Common/match_settings.md): 4 types, 0 functions
+  - [match_settings](Include/Common/match_settings.md): 3 types, 0 functions
   - [material_tree](Include/Common/material_tree.md): 3 types, 0 functions
   - [memory_stream_buffer](Include/Common/memory_stream_buffer.md): 1 type, 0 functions
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 3 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
-  - [menu_overlay](Include/Common/menu_overlay.md): 7 types, 0 functions
+  - [menu_overlay](Include/Common/menu_overlay.md): 5 types, 0 functions
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
   - [menu_screen_setup](Include/Common/menu_screen_setup.md): 3 types, 0 functions
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
@@ -226,7 +226,7 @@
   - [sound_player_parameter_events](Include/Common/sound_player_parameter_events.md): 3 types, 0 functions
   - [soundvoicepool](Include/Common/soundvoicepool.md): 8 types, 0 functions
   - [stagepreset](Include/Common/stagepreset.md): 2 types, 0 functions
-  - [statepair](Include/Common/statepair.md): 2 types, 0 functions
+  - [statepair](Include/Common/statepair.md): 1 type, 0 functions
   - [stream](Include/Common/stream.md): 1 type, 0 functions
   - [struct_fade_meter_record](Include/Common/struct_fade_meter_record.md): 1 type, 0 functions
   - [textlayermetrics](Include/Common/textlayermetrics.md): 5 types, 0 functions
@@ -323,7 +323,6 @@
 - Menu
   - [bound](Include/Menu/bound.md): 1 type, 0 functions
   - [built_menu](Include/Menu/built_menu.md): 5 types, 0 functions
-  - [frame_sequence](Include/Menu/frame_sequence.md): 1 type, 0 functions
   - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md): 0 types, 2 functions
   - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md): 2 types, 0 functions
   - [levelselect_types](Include/Menu/levelselect_types.md): 1 type, 0 functions
@@ -416,9 +415,6 @@
 - Ui
   - Smos
     - [SM_Xlate_layouts](Include/Ui/Smos/SM_Xlate_layouts.md): 1 type, 0 functions
-  - Tsmos
-    - Screens
-      - [scenariosetupscreen_layouts](Include/Ui/Tsmos/Screens/scenariosetupscreen_layouts.md): 1 type, 0 functions
 - WeaponStateTables
   - [weapon_state_tables](Include/WeaponStateTables/weapon_state_tables.md): 1 type, 0 functions
 - Weapons
@@ -710,16 +706,16 @@
     - [tsmos_updatefrontend](Source/Ui/Tsmos/tsmos_updatefrontend.md): 0 types, 2 functions
     - Screens
       - [match_reason](Source/Ui/Tsmos/Screens/match_reason.md): 0 types, 12 functions
-      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 54 types, 54 functions
+      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 53 types, 54 functions
       - [scenariosetupscreen](Source/Ui/Tsmos/Screens/scenariosetupscreen.md): 2 types, 48 functions
     - Smp
       - [linked](Source/Ui/Tsmos/Smp/linked.md): 0 types, 9 functions
       - [smp_button](Source/Ui/Tsmos/Smp/smp_button.md): 0 types, 21 functions
       - [smp_fade](Source/Ui/Tsmos/Smp/smp_fade.md): 0 types, 3 functions
       - [smp_flicker](Source/Ui/Tsmos/Smp/smp_flicker.md): 0 types, 11 functions
-      - [smp_frameanim](Source/Ui/Tsmos/Smp/smp_frameanim.md): 0 types, 15 functions
+      - [smp_frameanim](Source/Ui/Tsmos/Smp/smp_frameanim.md): 1 type, 15 functions
       - [smp_list](Source/Ui/Tsmos/Smp/smp_list.md): 0 types, 7 functions
-      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 0 types, 31 functions
+      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 1 type, 31 functions
       - [smp_slider](Source/Ui/Tsmos/Smp/smp_slider.md): 0 types, 17 functions
   - XFiles
     - [x_math](Source/Ui/XFiles/x_math.md): 3 types, 109 functions

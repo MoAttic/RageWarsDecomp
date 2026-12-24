@@ -3,18 +3,24 @@
 #include "types.h"
 #include "Common/record.h"
 #include "Menu/gfx.h"
+#include "menu.h"
+#include "Common/menu_screen_elements.h"
 
 /**
- * Controller state of a command list menu.
- * @behavior Holds the hold repeat state and progress counter that the linked command handlers reset and step while a list entry is held.
+ * A numeric menu widget seen by its hold repeat handlers.
+ * @behavior Holds the children that the command handlers dim or highlight, the value range and the repeat state that a held control steps.
  */
 typedef struct CommandListController {
-    u8 padding000[8];
-    struct LinkedCommandEntry *entries; /* 0x08 */
-    u8 padding00C[0x3C];
-    s32 progress; /* 0x48 */
-    u8 padding04C[0x10];
-    s32 state; /* 0x5C */
+    struct Widget widget; /* 0x00: tree links; the child list holds the command entries */
+    s32 linkedScreen; /* 0x3C: screen the default select action opens when widget flag 0x10 is set, 0 for none */
+    MenuElementHandler handler; /* 0x40: the widget's own event handler, or 0 */
+    struct RecordN64EngCreateNumericWidget *childWidget; /* 0x44: widget that shows the value */
+    s32 repeatCount; /* 0x48: ticks the control has been held */
+    s32 maximumValue; /* 0x4C: largest value */
+    s32 minimumValue; /* 0x50: smallest value */
+    s32 wrapEnabled; /* 0x54: non-zero wraps past either end */
+    s32 value; /* 0x58: current value */
+    s32 stepState; /* 0x5C: 0 steps down, 1 steps up, 2 is idle */
 } CommandListController;
 extern u32 g_numericWidgetClipLeft;
 extern u32 g_numericWidgetClipTop;

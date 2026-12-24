@@ -6,20 +6,19 @@ typedef struct MenuDrawEventArgs MenuDrawEventArgs;
 
 /**
  * Arguments of a menu draw event.
- * @behavior A menu draw handler reads the event words, floats and bytes from this record.
+ * @behavior Draw handlers MUST place and clip their output by the position, scale, alpha and clip region held here.
  */
 struct MenuDrawEventArgs {
-    s32 word0;
-    s32 word4;
-    s32 word8;
-    f32 wordC;
-    f32 word10;
-    u8 byte14;
-    u8 pad15[3];
-    s32 word18;
-    s32 word1C;
-    s32 word20;
-    s32 word24;
+    s32 x; /* 0x00: draw origin */
+    s32 y; /* 0x04: draw origin */
+    s32 flags; /* 0x08: draw flags */
+    f32 xScale; /* 0x0C: horizontal scale */
+    f32 yScale; /* 0x10: vertical scale */
+    u8 alpha; /* 0x14: opacity, 0 to 255 */
+    s32 clipLeft; /* 0x18: first visible column */
+    s32 clipRight; /* 0x1C: last visible column */
+    s32 clipTop; /* 0x20: first visible row */
+    s32 clipBottom; /* 0x24: last visible row */
 };
 extern s32 Menu_RouteElementEvent(s32 value, s32 event, s32 source, s32 active, s32 amount);
 

@@ -9,7 +9,7 @@
  * @return 1 when a handler was called, 0 when the kind has none.
  */
 s32 Smos_InvokeWidgetCallback(struct Shared_WidgetIdE *widget, sm_dldc event) {
-    WidgetCallback cb = Menu_FindKindDrawHandler(widget->id);
+    WidgetCallback cb = Menu_FindKindDrawHandler(widget->kind);
 
     if (cb != 0) {
         cb(widget, event);

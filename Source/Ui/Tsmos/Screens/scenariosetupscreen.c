@@ -23,10 +23,6 @@
 
 
 
-#include "Ui/Tsmos/Screens/scenariosetupscreen_layouts.h"
-
-#define PREVIEW_SCREEN ((PreviewScreen *)g_matchResultBadgeScreen)
-
 void ScenarioSetup_ResetSelectionIndicators(void);
 void ScenarioSetup_SetCatalogueAlpha(s32 alpha);
 s32 ScenarioSetup_CategoryToList(s32 category);
@@ -1668,13 +1664,13 @@ void ScenarioSetup_InitResultModelPreview(void) {
     f32 positionY;
     f32 offsetY;
     f32 badgeOffsetZ;
-    if (PREVIEW_SCREEN->model != -1) {
+    if (g_matchResultBadgeScreen->selection != -1) {
 #if defined(VERSION_DE)
-        item = Node_FindWidgetByResourceId(PREVIEW_SCREEN->window, 611);
+        item = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, 611);
 #elif defined(VERSION_EU_X)
-        item = Node_FindWidgetByResourceId(PREVIEW_SCREEN->window, 620);
+        item = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, 620);
 #else
-        item = Node_FindWidgetByResourceId(PREVIEW_SCREEN->window, 616);
+        item = Node_FindWidgetByResourceId(g_matchResultBadgeScreen->window, 616);
 #endif
         Widget_SetWidgetFlag08(item, 1);
         item->alpha = 175;
@@ -1695,10 +1691,10 @@ void ScenarioSetup_InitResultModelPreview(void) {
         offset.x = 0;
         offset.y = offsetY;
         offset.z = badgeOffsetZ;
-        ((void (*)(void *, s32, CVector3, CVector3))Frontend_InitModelPreviewTransform)(PREVIEW_SCREEN->view, 0, scale, offset);
-        ((void (*)(void *, CVector3))Frontend_SetPreviewRotation)(PREVIEW_SCREEN->view, angle);
-        ((void (*)(void *, CVector3))Frontend_SetPreviewRotationSpeed)(PREVIEW_SCREEN->view, position);
-        Model_SetPreviewModel(PREVIEW_SCREEN->view, PREVIEW_SCREEN->model);
+        ((void (*)(void *, s32, CVector3, CVector3))Frontend_InitModelPreviewTransform)(g_matchResultBadgeScreen->modelPreview, 0, scale, offset);
+        ((void (*)(void *, CVector3))Frontend_SetPreviewRotation)(g_matchResultBadgeScreen->modelPreview, angle);
+        ((void (*)(void *, CVector3))Frontend_SetPreviewRotationSpeed)(g_matchResultBadgeScreen->modelPreview, position);
+        Model_SetPreviewModel(g_matchResultBadgeScreen->modelPreview, g_matchResultBadgeScreen->selection);
     }
 }
 

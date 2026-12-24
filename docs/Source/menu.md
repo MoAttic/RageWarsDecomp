@@ -18,7 +18,7 @@ Arguments of a menu draw event.
 
 Behavior:
 
-- A menu draw handler reads the event words, floats and bytes from this record.
+- Draw handlers MUST place and clip their output by the position, scale, alpha and clip region held here.
 
 ### struct GameOptionsScreen
 
@@ -493,5 +493,5 @@ Returns: zero.
 ## Related
 
 - Uses: [callback](../Include/Common/callback.md), [game_session](../Include/Common/game_session.md), [osviscale](../Include/Common/osviscale.md), [player_join_requests](../Include/Common/player_join_requests.md), [statepair](../Include/Common/statepair.md), [frontend_drawmodelpreview](../Include/Frontend/frontend_drawmodelpreview.md), [game_options_labels](../Include/Frontend/game_options_labels.md), [built_menu](../Include/Menu/built_menu.md), [scroll](../Include/Menu/scroll.md), [rangenode](../Include/Render/rangenode.md), [types](../Include/types.md), [menuimage](Frontend/menuimage.md), [N64_Eng](Ui/Quag/N64_Eng.md), [TSMOS](Ui/Tsmos/TSMOS.md)
-- Used By: [Source/Frontend/menu](Frontend/menu.md), [Source/Frontend/player](Frontend/player.md), [slider](Menu/Event/slider.md), [Source/Menu/Event/widget](Menu/Event/widget.md), [math_controller_events](Ui/Smos/Controller/math_controller_events.md), [SM_SMngr](Ui/Smos/SM_SMngr.md), [Source/Ui/Smos/menu](Ui/Smos/menu.md), [smp_overlay](Ui/Tsmos/Smp/smp_overlay.md), [tsmos_updatefrontend](Ui/Tsmos/tsmos_updatefrontend.md), [smos_screen_events](Ui/smos_screen_events.md), [Source/frontend](frontend.md)
+- Used By: [menu_overlay](../Include/Common/menu_overlay.md), [statepair](../Include/Common/statepair.md), [SM_Xlate_layouts](../Include/Ui/Smos/SM_Xlate_layouts.md), [Source/Frontend/menu](Frontend/menu.md), [Source/Frontend/player](Frontend/player.md), [slider](Menu/Event/slider.md), [Source/Menu/Event/widget](Menu/Event/widget.md), [N64_Eng](Ui/Quag/N64_Eng.md), [math_controller_events](Ui/Smos/Controller/math_controller_events.md), [SM_SMngr](Ui/Smos/SM_SMngr.md), [Source/Ui/Smos/menu](Ui/Smos/menu.md), [smp_overlay](Ui/Tsmos/Smp/smp_overlay.md), [tsmos_updatefrontend](Ui/Tsmos/tsmos_updatefrontend.md), [smos_screen_events](Ui/smos_screen_events.md), [Source/frontend](frontend.md)
 - Related Blobs: none

@@ -6,6 +6,7 @@
 #include "Frontend/menuimage.h"
 #include "Frontend/menu_image.h"
 #include "Frontend/frontend.h"
+#include "Common/gameplay_settings.h"
 #include "types.h"
 #include "Common/statepair.h"
 #include "Frontend/controllerpak_message_pool.h"
@@ -13,6 +14,7 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "MatchReason/match_reason.h"
 
+/* ITEM0 to ITEM3: award badge widget ids of result rows 0 to 3 in each version's menu resources. */
 #if defined(VERSION_DE)
 enum { ITEM0 = 616, ITEM1 = 615, ITEM2 = 614, ITEM3 = 613 };
 #elif defined(VERSION_EU_X)
@@ -21,6 +23,7 @@ enum { ITEM0 = 625, ITEM1 = 624, ITEM2 = 623, ITEM3 = 622 };
 enum { ITEM0 = 621, ITEM1 = 620, ITEM2 = 619, ITEM3 = 618 };
 #endif
 
+/* Prompt widget ids of the results screen: CONFIRM_MESSAGE is used unless it carries widget flag 0x100. */
 #if defined(VERSION_DE)
 enum { CONFIRM_MESSAGE = 564, FALLBACK_MESSAGE = 563 };
 #elif defined(VERSION_EU_X)
@@ -118,7 +121,7 @@ void Frontend_AwardResultAchievements(void)
   s32 i;
   MatchScoreScreen *obj;
   int absentPlayer;
-  Shared_Rec3 *recs;
+  Shared_PlayerSettingsRecord *recs;
   for (i = 0; i < 8; i++)
   {
     s32 val;
@@ -130,7 +133,7 @@ void Frontend_AwardResultAchievements(void)
     {
       continue;
     }
-    if ((recs + val)->flag != 0)
+    if ((recs + val)->locked != 0)
     {
       continue;
     }
@@ -152,7 +155,7 @@ void Frontend_AwardResultAchievements(void)
 void Frontend_AwardResultMilestones(void) {
     s32 id;
     s32 i;
-    Shared_Rec3 *record;
+    Shared_PlayerSettingsRecord *record;
 
     for (i = 0; i < 8; i += 1) {
         id = g_matchResultBadgeScreen->players[i];
@@ -160,7 +163,7 @@ void Frontend_AwardResultMilestones(void) {
             continue;
         }
         record = &g_playerSettings[id];
-        if (record->flag != 0) {
+        if (record->locked != 0) {
             continue;
         }
         g_matchResultBadgeScreen->selection = Achieve_AwardMilestoneCompletion(id);
@@ -204,7 +207,7 @@ void Frontend_DrawResultSelectionPreview(void) {
 void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group) {
     MenuWidget *item;
     MenuWidget *parent;
-    Shared_Rec3 *record;
+    Shared_PlayerSettingsRecord *record;
     u32 rank;
     s32 id;
     s32 frame;

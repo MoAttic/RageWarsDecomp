@@ -20,6 +20,21 @@
 #include "Engine/session.h"
 
 /**
+ * Widget record of a multi user overlay.
+ *
+ * @behavior Multi user overlay seen by the click forwarder: one widget and one muted flag for each of the four user slots.
+ */
+struct Mixer {
+    struct Widget widget; /* 0x00: tree links, id, kind and geometry */
+    s32 linkedScreen; /* 0x3C: screen the default select action opens when widget flag 0x10 is set, 0 for none */
+    MenuElementHandler handler; /* 0x40: the widget's own event handler, or 0 */
+    void *root; /* 0x44: root of the overlay's widgets */
+    s32 userCount; /* 0x48: number of users */
+    struct MenuWidget *handlers[4]; /* 0x4C: widget shown in each slot */
+    int muted[4]; /* 0x5C: non-zero blocks events for the slot */
+};
+
+/**
  * Registers the multi-user overlay widget kind with the screen manager.
  *
  * @behavior Binds `SmpOverlay_DispatchSlotEvent` as event handler and `SmpOverlay_DrawOverlayWidget` as draw handler of widget kind 2005, with handler flags 3.
@@ -297,7 +312,7 @@ s32 SmpOverlay_ReturnUnhandledEvent(void) {
  * @return Always 0.
  */
 s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
-    struct Child *child;
+    struct Widget *child;
 
     MarkMenuEventHandled();
     if (kind != 1) {
@@ -306,17 +321,17 @@ s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId
     if (owner->locked[(u16)slot] != 0) {
         return 0;
     }
-    child = owner->shown[(u16)slot];
+    child = (struct Widget *)owner->shown[(u16)slot];
     if (child == 0) {
         return 0;
     }
     if (!(child->flags & 0x10)) {
         return 0;
     }
-    if (child->target == 0) {
+    if (child->links[2] == 0) {
         return 0;
     }
-    SmpOverlay_ShowSlotNode(owner, (u16)slot, child->target);
+    SmpOverlay_ShowSlotNode(owner, (u16)slot, (struct NodeMenuShowSlotById *)child->links[2]);
     return 0;
 }
 
@@ -462,6 +477,9 @@ s32 SmpOverlay_FreeEventObject(void *allocation) {
 
 
 
+/*
+ * Each SLOT_RESOURCE_<n> is named for the id n of the US build and holds the id of the built version.
+ */
 #if defined(VERSION_DE)
 enum { SLOT_RESOURCE_962 = 956, SLOT_RESOURCE_966 = 961, SLOT_RESOURCE_968 = 960, SLOT_RESOURCE_971 = 964 };
 #elif defined(VERSION_EU)

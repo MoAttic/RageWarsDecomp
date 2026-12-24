@@ -275,12 +275,12 @@ void N64Eng_IncrementNumericWidget(void *widgetStorage)
  * @return always 0.
  */
 int N64Eng_SetLinkedCommand100(struct CommandListController *object) {
-    struct LinkedCommandEntry *record = object->entries;
-    object->state = 2;
-    object->progress = 0;
+    struct Widget *record = object->widget.child;
+    object->stepState = 2;
+    object->repeatCount = 0;
     while (record != 0) {
         if (record->kind != 8) {
-            record->command = 100;
+            record->alpha = 100;
         }
         record = record->next;
     }
@@ -294,12 +294,12 @@ int N64Eng_SetLinkedCommand100(struct CommandListController *object) {
  * @return always 0.
  */
 int N64Eng_SetLinkedCommand200(struct CommandListController *object) {
-    struct LinkedCommandEntry *record = object->entries;
-    object->state = 2;
-    object->progress = 0;
+    struct Widget *record = object->widget.child;
+    object->stepState = 2;
+    object->repeatCount = 0;
     while (record != 0) {
         if (record->kind != 8) {
-            record->command = 200;
+            record->alpha = 200;
         }
         record = record->next;
     }
@@ -313,16 +313,16 @@ int N64Eng_SetLinkedCommand200(struct CommandListController *object) {
  * @return always 0.
  */
 s32 N64Eng_SetLinkedCommand100WithSound(struct CommandListController *commandListController) {
-    struct LinkedCommandEntry *p;
+    struct Widget *p;
 
-    commandListController->state = 2;
-    commandListController->progress = 0;
+    commandListController->stepState = 2;
+    commandListController->repeatCount = 0;
     SoundElement_PlayFlatSound(3700);
-    p = commandListController->entries;
+    p = commandListController->widget.child;
     if (p != 0) {
         do {
             if (p->kind != 8) {
-                p->command = 100;
+                p->alpha = 100;
             }
             p = p->next;
         } while (p != 0);
@@ -398,8 +398,8 @@ s32 N64Eng_HandleNumericDecrement(void *widgetStorage, s32 eventId, s32 eventPay
 int N64Eng_CancelSelectionRepeat(void *object, int eventKind, unsigned int event, int subcode) {
     struct CommandListController *controller = object;
     if ((event >> 16) == 3 && subcode < 8 && subcode >= 6) {
-        controller->state = 2;
-        controller->progress = 0;
+        controller->stepState = 2;
+        controller->repeatCount = 0;
     }
     return 0;
 }
@@ -413,14 +413,14 @@ int N64Eng_CancelSelectionRepeat(void *object, int eventKind, unsigned int event
 s32 TickSelectionRepeat(void *widget) {
     struct CommandListController *cmd = widget;
 
-    switch (cmd->state) {
+    switch (cmd->stepState) {
     case 0:
-        if (++cmd->progress > 10) {
+        if (++cmd->repeatCount > 10) {
             N64Eng_DecrementNumericWidget(cmd);
         }
         break;
     case 1:
-        if (++cmd->progress > 10) {
+        if (++cmd->repeatCount > 10) {
             N64Eng_IncrementNumericWidget(cmd);
         }
         break;

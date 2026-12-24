@@ -14,11 +14,11 @@ Source: `Include/Ui/Quag/N64_Eng.h`, `Source/Ui/Quag/N64_Eng.c`
 struct CommandListController
 ```
 
-Controller state of a command list menu.
+A numeric menu widget seen by its hold repeat handlers.
 
 Behavior:
 
-- Holds the hold repeat state and progress counter that the linked command handlers reset and step while a list entry is held.
+- Holds the children that the command handlers dim or highlight, the value range and the repeat state that a held control steps.
 
 ## Functions
 
@@ -385,6 +385,6 @@ Returns: always 0.
 
 ## Related
 
-- Uses: [record](../../../Include/Common/record.md), [resident_event_handler](../../../Include/Common/resident_event_handler.md), [statepair](../../../Include/Common/statepair.md), [texture](../../../Include/Common/texture.md), [numeric_widget_event_table](../../../Include/Data/Ui/numeric_widget_event_table.md), [ribbon_blend_resource_data](../../../Include/Data/Ui/ribbon_blend_resource_data.md), [rangenode](../../../Include/Render/rangenode.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md)
+- Uses: [menu_screen_elements](../../../Include/Common/menu_screen_elements.md), [record](../../../Include/Common/record.md), [resident_event_handler](../../../Include/Common/resident_event_handler.md), [statepair](../../../Include/Common/statepair.md), [texture](../../../Include/Common/texture.md), [numeric_widget_event_table](../../../Include/Data/Ui/numeric_widget_event_table.md), [ribbon_blend_resource_data](../../../Include/Data/Ui/ribbon_blend_resource_data.md), [rangenode](../../../Include/Render/rangenode.md), [engine_data_source](../../../Include/System/engine_data_source.md), [types](../../../Include/types.md), [Source/menu](../../menu.md)
 - Used By: [rectangle_draw](../../../Include/Common/rectangle_draw.md), [node](../../Frontend/node.md), [Source/Menu/Event/widget](../../Menu/Event/widget.md), [SM_SMngr](../Smos/SM_SMngr.md), [SM_Xlate](../Smos/SM_Xlate.md), [Source/Ui/Smos/menu](../Smos/menu.md), [smp_button](../Tsmos/Smp/smp_button.md), [smp_overlay](../Tsmos/Smp/smp_overlay.md), [smp_slider](../Tsmos/Smp/smp_slider.md), [initfrontendmenus](../Tsmos/initfrontendmenus.md), [tsmos_initializeeuropeanfrontend](../Tsmos/tsmos_initializeeuropeanfrontend.md), [tsmos_updatefrontend](../Tsmos/tsmos_updatefrontend.md), [Source/menu](../../menu.md)
 - Related Blobs: none

@@ -8,7 +8,17 @@ Source: `Source/Ui/Tsmos/Smp/smp_overlay.c`
 
 ## Data
 
-None.
+### struct Mixer
+
+```c
+struct Mixer
+```
+
+Widget record of a multi user overlay.
+
+Behavior:
+
+- Multi user overlay seen by the click forwarder: one widget and one muted flag for each of the four user slots.
 
 ## Functions
 

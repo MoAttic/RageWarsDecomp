@@ -26,7 +26,7 @@ Behavior:
 struct PAKGlobalPlayer
 ```
 
-A global player record of 400 bytes.
+A global player record: a saved profile, with the fields the pak screen uses under its own names.
 
 Behavior:
 
@@ -200,18 +200,6 @@ Behavior:
 
 - Joins the row widget to a text string, which the management list shows in place of a player.
 
-### struct PAKDialogMessage
-
-```c
-struct PAKDialogMessage
-```
-
-A dialog message of the pak screen.
-
-Behavior:
-
-- Carries the control that triggered a dialog event, which the handler table matches against.
-
 ### struct PAKDialogHandler
 
 ```c
@@ -222,7 +210,7 @@ One row of the pak dialog handler table.
 
 Behavior:
 
-- Pairs a message control with the function that handles it, so the dispatcher can find the right handler.
+- Pairs an event and a widget id with the function that handles it, so the dispatcher can find the right handler.
 
 ### struct PakPanelPulseConstants
 
@@ -1466,6 +1454,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: [pak_save_text](../../../../Include/Common/pak_save_text.md), [rg](../../../../Include/Common/rg.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [bound](../../../../Include/Menu/bound.md), [menu_item_views](../../../../Include/Menu/menu_item_views.md), [pak_load](../../../../Include/Menu/pak_load.md), [ovl1_j](../../../../Include/Pakinterfacescreen/ovl1_j.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [data_overlay_sn_records](../../../../Include/data_overlay_sn_records.md), [types](../../../../Include/types.md)
+- Uses: [pak_save_text](../../../../Include/Common/pak_save_text.md), [rg](../../../../Include/Common/rg.md), [sharedplayer](../../../../Include/Common/sharedplayer.md), [archivedata](../../../../Include/Frontend/archivedata.md), [Include/Frontend/frontend](../../../../Include/Frontend/frontend.md), [bound](../../../../Include/Menu/bound.md), [menu_item_views](../../../../Include/Menu/menu_item_views.md), [pak_load](../../../../Include/Menu/pak_load.md), [ovl1_j](../../../../Include/Pakinterfacescreen/ovl1_j.md), [material_color_and_fog_views](../../../../Include/Render/material_color_and_fog_views.md), [rangenode](../../../../Include/Render/rangenode.md), [resmgr_string_memory](../../../../Include/Resmgr/resmgr_string_memory.md), [data_overlay_sn_records](../../../../Include/data_overlay_sn_records.md), [types](../../../../Include/types.md)
 - Used By: [alsequenceplayer](../../../../Include/Common/alsequenceplayer.md), [match_settings](../../../../Include/Common/match_settings.md), [pak_save_text](../../../../Include/Common/pak_save_text.md), [weapon_switch_actions](../../../../Include/Weapons/weapon_switch_actions.md), [playerai](../../../Ai/playerai.md), [list](../../../Engine/Cache/list.md), [pakinterface_updatestartgroup](../pakinterface_updatestartgroup.md), [screens](../screens.md)
 - Related Blobs: none

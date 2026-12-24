@@ -318,7 +318,6 @@
   - Menu
     - [bound](Include/Menu/bound.md)
     - [built_menu](Include/Menu/built_menu.md)
-    - [frame_sequence](Include/Menu/frame_sequence.md)
     - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md)
     - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md)
     - [levelselect_types](Include/Menu/levelselect_types.md)
@@ -411,9 +410,6 @@
   - Ui
     - Smos
       - [SM_Xlate_layouts](Include/Ui/Smos/SM_Xlate_layouts.md)
-    - Tsmos
-      - Screens
-        - [scenariosetupscreen_layouts](Include/Ui/Tsmos/Screens/scenariosetupscreen_layouts.md)
   - WeaponStateTables
     - [weapon_state_tables](Include/WeaponStateTables/weapon_state_tables.md)
   - Weapons

@@ -14,11 +14,11 @@ Source: `Include/Math/shared_widgetide.h`
 struct Shared_WidgetIdE
 ```
 
-Widget id field.
+The head of a widget, up to its kind.
 
 Behavior:
 
-- Widget code reads the id of a widget through this layout.
+- Lets the draw dispatcher read the kind of a widget, which selects the registered draw handler.
 
 ## Functions
 
@@ -29,6 +29,10 @@ static inline WidgetCallback Menu_FindKindDrawHandler(s32 id);
 ```
 
 Looks up the draw handler registered for a widget id among the 64 screen manager handler entries.
+
+Behavior:
+
+- Returns the draw handler of the first screen manager entry whose id matches.
 
 Parameters:
 

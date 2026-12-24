@@ -8,29 +8,17 @@ Source: `Include/Common/match_settings.h`
 
 ## Data
 
-### struct Shared_Rec3
-
-```c
-struct Shared_Rec3
-```
-
-No docblock yet.
-
-Behavior:
-
-- Per-player record exposing an active flag at offset 0x91 and the player's rank byte.
-
 ### struct StateFrontendUpdatePlayerCountScreen
 
 ```c
 struct StateFrontendUpdatePlayerCountScreen
 ```
 
-No docblock yet.
+State of the player count screen.
 
 Behavior:
 
-- State of the player count screen, holding its parent menu, option list widget, input delay and target value.
+- Head of the player count screen state: the slide-out menu, its widgets and the countdown that leads to the next screen.
 
 ### struct ResourceBank
 
@@ -38,7 +26,7 @@ Behavior:
 struct ResourceBank
 ```
 
-No docblock yet.
+Table of resource identifiers.
 
 Behavior:
 
@@ -50,7 +38,7 @@ Behavior:
 struct MatchScoreScreen
 ```
 
-No docblock yet.
+State of the match score screen.
 
 Behavior:
 

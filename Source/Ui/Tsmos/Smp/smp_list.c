@@ -15,15 +15,15 @@
  * @return Always 0.
  */
 s32 SmpList_ResetEntryCommands(struct CommandListMenu *commandListMenu) {
-    struct LinkedCommandEntry *p;
+    struct Widget *p;
 
-    commandListMenu->state = 2;
+    commandListMenu->mode = 2;
     SoundElement_PlayFlatSound(3700);
-    p = commandListMenu->entries;
+    p = commandListMenu->widget.child;
     if (p != 0) {
         do {
             if (p->kind != 8) {
-                p->command = 100;
+                p->alpha = 100;
             }
             p = p->next;
         } while (p != 0);

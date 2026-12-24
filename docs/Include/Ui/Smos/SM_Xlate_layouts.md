@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../../Track/track_drawtrackoverlay.md) | [Up](../../../Home.md) | [Next](../Tsmos/Screens/scenariosetupscreen_layouts.md)
+[Prev](../../Track/track_drawtrackoverlay.md) | [Up](../../../Home.md) | [Next](../../WeaponStateTables/weapon_state_tables.md)
 
 # SM_Xlate_layouts
 
@@ -18,7 +18,7 @@ Header of one screen definition in the menu resource archive.
 
 Behavior:
 
-- Holds the owner id, flags, loaded resource and default focus of a screen, which the screen manager reads when it switches to that screen.
+- Holds the owner id, flags, event handler and default focus of a screen, which the screen manager reads when it switches to that screen.
 
 ## Functions
 
@@ -28,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [types](../../types.md)
+- Uses: [menu_screen_elements](../../Common/menu_screen_elements.md), [types](../../types.md), [Source/menu](../../../Source/menu.md)
 - Used By: [SM_Xlate](../../../Source/Ui/Smos/SM_Xlate.md)
 - Related Blobs: none

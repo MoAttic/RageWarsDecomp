@@ -8,7 +8,17 @@ Source: `Source/Ui/Tsmos/Smp/smp_frameanim.c`
 
 ## Data
 
-None.
+### struct FrameSequence
+
+```c
+struct FrameSequence
+```
+
+A frame animation widget of kind 2911.
+
+Behavior:
+
+- Plays a -1 terminated frame list on a target widget, advancing one frame whenever the elapsed time passes the duration.
 
 ## Functions
 

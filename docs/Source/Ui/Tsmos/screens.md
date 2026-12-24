@@ -14,7 +14,11 @@ Source: `Source/Ui/Tsmos/screens.c`
 struct PAKAcceptValue
 ```
 
-No docblock yet.
+Scratch value of the accept handler.
+
+Behavior:
+
+- Holds whichever one of an index, a pointer or the player setup the current case needs.
 
 ## Functions
 
@@ -1003,19 +1007,19 @@ Returns: Always 0.
 ### PAKInterfaceProc
 
 ```c
-s32 PAKInterfaceProc(PAKDialogMessage *a, s32 b, s32 c, s32 d, s32 e);
+s32 PAKInterfaceProc(struct Widget *a, s32 b, s32 c, s32 d, s32 e);
 ```
 
-Dispatches a dialog message to the first pak interface handler that matches it.
+Dispatches a widget event to the first pak interface handler that matches it.
 
 Behavior:
 
-- Scans g_pakInterfaceHandlers up to the entry with a null function, calls the first whose message equals b and whose control equals the dialog's control or the wildcard 30000, and returns its result. Side effects are those of the handler.
+- Scans g_pakInterfaceHandlers up to the entry with a null function, calls the first whose message equals b and whose control equals the widget's id or the wildcard 30000, and returns its result. Side effects are those of the handler.
 
 Parameters:
 
-- `a`: Dialog message that holds the control id; passed to the handler.
-- `b`: Message id to match; passed to the handler.
+- `a`: Widget that received the event; passed to the handler.
+- `b`: Event id to match; passed to the handler.
 - `c`: Third handler argument.
 - `d`: Fourth handler argument.
 - `e`: Fifth handler argument.
@@ -1042,6 +1046,6 @@ Parameters:
 
 ## Related
 
-- Uses: [pakinterfacescreen](Screens/pakinterfacescreen.md), [scenariosetupscreen](Screens/scenariosetupscreen.md)
+- Uses: [menu_screen_elements](../../../Include/Common/menu_screen_elements.md), [pakinterfacescreen](Screens/pakinterfacescreen.md), [scenariosetupscreen](Screens/scenariosetupscreen.md)
 - Used By: none
 - Related Blobs: none

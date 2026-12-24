@@ -7,6 +7,24 @@
 #include "Frontend/frontend.h"
 
 /**
+ * A frame animation widget of kind 2911.
+ * @behavior Plays a -1 terminated frame list on a target widget, advancing one frame whenever the elapsed time passes the duration.
+ */
+struct FrameSequence {
+    struct Widget widget; /* 0x00: tree links, id, kind 2911 and geometry */
+    s32 linkedScreen; /* 0x3C: screen the default select action opens when widget flag 0x10 is set, 0 for none */
+    MenuElementHandler handler; /* 0x40: the widget's own event handler, or 0 */
+    struct MenuWidget *target; /* 0x44: widget that shows the current frame */
+    s32 *frames; /* 0x48: frame handles ending with -1 */
+    s32 frame; /* 0x4C: index of the current frame */
+    s32 count; /* 0x50: number of frames before the terminator */
+    s32 elapsed; /* 0x54: time spent on the current frame */
+    s32 duration; /* 0x58: time a frame stays before the next one */
+    s32 flags; /* 0x5C: playback mode bits (forward, ping pong, loop) */
+    s32 loops; /* 0x60: repeats left in counted loop mode */
+};
+
+/**
  * Plays a frame animation for one tick: shows the current frame and advances the index once the frame duration is exceeded.
  *
  * @behavior Does nothing while flag 4 is set. Otherwise it adds `elapsed`, stores the current frame handle in the target widget and, past `duration`, resets the timer and steps forward (flag 1) or backward. At an end, flag 16 reverses direction; else flag 32 restarts while `loops` is positive, decrementing it; else flag 8 restarts; else the frame holds.

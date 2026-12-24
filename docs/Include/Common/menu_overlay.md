@@ -14,7 +14,7 @@ Source: `Include/Common/menu_overlay.h`
 struct RecordSmpButtonEnsureButtonWrapper
 ```
 
-No docblock yet.
+Button widget seen while a wrapper is ensured.
 
 Behavior:
 
@@ -26,23 +26,11 @@ Behavior:
 struct NodeMenuCreateOverlayNode
 ```
 
-No docblock yet.
+Overlay node of a menu.
 
 Behavior:
 
 - Overlay node created for a menu, holding its tag, kind, alpha, flags, owner view and a value.
-
-### struct Child
-
-```c
-struct Child
-```
-
-No docblock yet.
-
-Behavior:
-
-- Child menu object exposing its flags at offset 0x12 and its target pointer at offset 0x34.
 
 ### struct NodeMenuShowSlotById
 
@@ -50,7 +38,7 @@ Behavior:
 struct NodeMenuShowSlotById
 ```
 
-No docblock yet.
+Overlay slot node looked up by id.
 
 Behavior:
 
@@ -62,7 +50,7 @@ Behavior:
 struct sm_dlmultiuser_t
 ```
 
-No docblock yet.
+Context of a multi user overlay.
 
 Behavior:
 
@@ -74,23 +62,11 @@ Behavior:
 struct RecordSmpButtonWrapButtonWidget
 ```
 
-No docblock yet.
+Button widget seen while it is wrapped.
 
 Behavior:
 
 - Record of a button widget being wrapped, holding its resource, kind, width and surrounding word fields.
-
-### struct Mixer
-
-```c
-struct Mixer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Audio mixer menu object with four handler widgets and a muted flag for each of them.
 
 ## Functions
 
@@ -100,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [aiprofile](aiprofile.md), [Include/Frontend/frontend](../Frontend/frontend.md), [smp_records](../Menu/smp_records.md), [types](../types.md)
+- Uses: [aiprofile](aiprofile.md), [Include/Frontend/frontend](../Frontend/frontend.md), [smp_records](../Menu/smp_records.md), [types](../types.md), [Source/menu](../../Source/menu.md)
 - Used By: [selectionscreenstate](selectionscreenstate.md), [results_player_panels](../Frontend/results_player_panels.md), [Source/Menu/Event/widget](../../Source/Menu/Event/widget.md)
 - Related Blobs: none

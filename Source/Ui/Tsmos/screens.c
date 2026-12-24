@@ -4,6 +4,10 @@
 #include "Ui/pakinterface_exitscreen.h"
 #include "Ui/pakinterface_refreshmiddlenamesforplayername.h"
 #include "Scene/cache_allocateresourceat.h"
+#include "Common/menu_screen_elements.h"
+
+/* Checked here: the header also reaches SDK units whose compiler drops the anonymous members of Profile. */
+typedef char PAKGlobalPlayerSizeCheck[(sizeof(PAKGlobalPlayer) == PAK_PLAYER_RECORD_SIZE) ? 1 : -1];
 
 #if VERSION_US
 /**
@@ -184,15 +188,15 @@ s32 PAKInterface_OnDown(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, 
     switch (PAK_PLAYER(nUser).m_State) {
     case 12:
         if (x_abs(fifthArgument) < SM_GetJoystickThreshold()) {
-            PAK_PLAYER(nUser).m_FieldB4C = 0;
-            PAK_PLAYER(nUser).m_FieldB48 = 2;
+            PAK_PLAYER(nUser).m_NameRepeatTicks = 0;
+            PAK_PLAYER(nUser).m_NameRepeatDirection = 2;
         }
         if (selectionPressed != 1) {
             return 0;
         }
         SM_AcknowledgeMsg();
         PAKInterface_DecPlayerNameCharacter(nUser);
-        PAK_PLAYER(nUser).m_FieldB48 = 0;
+        PAK_PLAYER(nUser).m_NameRepeatDirection = 0;
         Sound_PlayFXGlobal(3713);
         break;
     case 4:
@@ -308,14 +312,14 @@ s32 PAKInterface_OnUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, s3
     switch (PAK_PLAYER(nUser).m_State) {
     case 12:
         if (x_abs(fifthArgument) < SM_GetJoystickThreshold()) {
-            PAK_PLAYER(nUser).m_FieldB4C = 0;
-            PAK_PLAYER(nUser).m_FieldB48 = 2;
+            PAK_PLAYER(nUser).m_NameRepeatTicks = 0;
+            PAK_PLAYER(nUser).m_NameRepeatDirection = 2;
         }
         if (selectionPressed != 1) {
             return 0;
         }
         SM_AcknowledgeMsg();
-        PAK_PLAYER(nUser).m_FieldB48 = 1;
+        PAK_PLAYER(nUser).m_NameRepeatDirection = 1;
         PAKInterface_IncPlayerNameCharacter(nUser);
         Sound_PlayFXGlobal(3713);
         break;
@@ -592,8 +596,8 @@ void PAKInterface_InitPlayerMode(s32 anUser) {
                 PAK_PLAYER(anUser).m_Name[i].attr = 0;
             }
         }
-        PAK_PLAYER(anUser).m_FieldB4C = 0;
-        PAK_PLAYER(anUser).m_FieldB48 = 2;
+        PAK_PLAYER(anUser).m_NameRepeatTicks = 0;
+        PAK_PLAYER(anUser).m_NameRepeatDirection = 2;
         i = 0;
         for (;;) {
             pObject->m_Alpha = 255;
@@ -655,7 +659,7 @@ void PAKInterface_InitPlayerMode(s32 anUser) {
         SM_DLSetVisible(PAK_PLAYER(anUser).m_pWidget, 1);
         pObject = SM_DLFindObjectByID(PAK_PLAYER(anUser).m_pWidget, 695);
         SMMU_SwitchUserControlFocusByObject(g_pakInterfaceScreen->m_pUserList, anUser, pObject);
-        nSlot = PAK_PLAYER(anUser).m_FieldB3C;
+        nSlot = PAK_PLAYER(anUser).m_EditRecord;
         pTextObject = SM_DLFindObjectByID(PAK_PLAYER(anUser).m_pWidget, 696);
         PAK_ASSERT(3998, pTextObject != 0, s_pakAssertTextObject);
         pTextObject->m_pText = PAK_PLAYER(anUser).m_MiddleRecords[nSlot].m_Name;
@@ -768,16 +772,16 @@ void PAKInterface_UpdateGroups(s32 anTicks) {
             pItem = (PAKListTextItem *)pObject->m_pItem;
             PAK_ASSERT(4206, *(const u8 *)pItem->m_pText != 0, s_pakAssertTextString);
             pObject->m_Alpha = (u8)(cosf((f32)i + (f32)g_pakInterfaceScreen->m_UserBusy[i] / 300.0f) * 100.0f + 150.0f);
-            switch (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB48) {
+            switch (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatDirection) {
             case 0:
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C = g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C + 1;
-                if (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C >= 6) {
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks = g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks + 1;
+                if (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks >= 6) {
                     PAKInterface_DecPlayerNameCharacter(i);
                 }
                 break;
             case 1:
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C = g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C + 1;
-                if (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB4C >= 6) {
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks = g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks + 1;
+                if (g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameRepeatTicks >= 6) {
                     PAKInterface_IncPlayerNameCharacter(i);
                 }
                 break;
@@ -2211,14 +2215,14 @@ s32 PAKInterface_OnCreate(s32 screenHandle, s32 unusedEventId, s32 playerEntryId
         }
         memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_PagesFreeText, 0, 10);
         memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_BlocksText, 0, 10);
-        memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_TextAB8, 0, 10);
+        memset(g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_SpareText, 0, 10);
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_ListCursor = 0;
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_QuickRecord = 0;
         for (j = 0; j < 4; j++) {
             g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_RecordState[j] = 2;
             g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_pSlotObject[j] = 0;
         }
-        g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_FieldB3C = 0;
+        g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_EditRecord = 0;
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_NameTarget = 0;
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_Marker = 0;
         g_pakInterfaceScreen->m_PAKInterfacePlayer[i].m_Mode = 0;
@@ -2362,10 +2366,14 @@ s32 PAKInterface_OnRender(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
 #endif
 
 #if VERSION_US
+/**
+ * Scratch value of the accept handler.
+ * @behavior Holds whichever one of an index, a pointer or the player setup the current case needs.
+ */
 typedef union PAKAcceptValue {
-    s32 m_Value;
-    void *m_Pointer;
-    PAKPlayerSetup *m_Setup;
+    s32 m_Value; /* index or result */
+    void *m_Pointer; /* widget or record */
+    PAKPlayerSetup *m_Setup; /* setup copied into a quick play record */
 } PAKAcceptValue;
 
 /**
@@ -2529,19 +2537,19 @@ s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
     case 16:
         switch (nCtrl) {
         case 694:
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_Slot = (u8)g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C;
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_User = (u8)nUser;
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_Marker = g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_Marker;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Slot = (u8)g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_User = (u8)nUser;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Marker = g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_Marker;
             if (g_pakInterfaceScreen->m_Mode == 7) {
                 nTemp.m_Setup = &g_engineApp.m_PlayerSetup;
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[0] = nTemp.m_Setup->m_QuickSetupSource[2];
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[1] = nTemp.m_Setup->m_QuickSetupSource[4];
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[2] = nTemp.m_Setup->m_QuickSetupSource[0];
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[3] = nTemp.m_Setup->m_QuickSetupSource[1];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[0] = nTemp.m_Setup->m_QuickSetupSource[2];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[1] = nTemp.m_Setup->m_QuickSetupSource[4];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[2] = nTemp.m_Setup->m_QuickSetupSource[0];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[3] = nTemp.m_Setup->m_QuickSetupSource[1];
 #if defined(VERSION_US)
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[4] = nTemp.m_Setup->m_QuickSetupSource[9];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[4] = nTemp.m_Setup->m_QuickSetupSource[9];
 #else
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C].m_QuickSetup[4] = nTemp.m_Setup->m_QuickSetupSource[6];
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord].m_Profile.setting[4] = nTemp.m_Setup->m_QuickSetupSource[6];
 #endif
             }
             if (PAKInterface_SaveGame(nUser) == 1) {
@@ -2616,7 +2624,7 @@ s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
                 }
             }
             g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_State = 16;
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C = nSlot;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord = nSlot;
         } else {
             g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_State = 3;
         }
@@ -2782,7 +2790,7 @@ s32 PAKInterface_OnAccept(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
                 nTemp.m_Pointer = &g_pakInterfaceScreen->m_PAKInterfacePlayer[nUserA].m_MiddleRecords[nSlotA];
                 pCopyTarget = &g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[nSlot];
                 memcpy(pCopyTarget, nTemp.m_Pointer, 400);
-                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB3C = nSlot;
+                g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_EditRecord = nSlot;
                 g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[nSlot].m_Slot = (u8)nSlot;
                 g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_MiddleRecords[nSlot].m_Marker = g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_Marker;
             }
@@ -3220,8 +3228,8 @@ s32 PAKInterface_OnButtonUp(s32 unusedWidget, s32 unusedEventId, s32 playerEntry
         switch (selectionPressed) {
         case 4:
         case 5:
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB4C = 0;
-            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB48 = 2;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatTicks = 0;
+            g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatDirection = 2;
             return;
         }
     }
@@ -3258,8 +3266,8 @@ s32 PAKInterface_OnRight(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId,
                 HaltAfterFailedAssert();
             }
         }
-        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB4C = 0;
-        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB48 = 2;
+        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatTicks = 0;
+        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatDirection = 2;
         if (selectionPressed != 1) {
             return 0;
         } else {
@@ -3309,8 +3317,8 @@ s32 PAKInterface_OnLeft(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId, 
                 HaltAfterFailedAssert();
             }
         }
-        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB4C = 0;
-        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_FieldB48 = 2;
+        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatTicks = 0;
+        g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameRepeatDirection = 2;
         if (g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameCursor > 0) {
             g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameCursor = g_pakInterfaceScreen->m_PAKInterfacePlayer[nUser].m_NameCursor - 1;
         }
@@ -3385,22 +3393,22 @@ s32 PAKInterface_OnCancel(s32 unusedWidget, s32 unusedEventId, s32 playerEntryId
 
 #if VERSION_US
 /**
- * Dispatches a dialog message to the first pak interface handler that matches it.
+ * Dispatches a widget event to the first pak interface handler that matches it.
  * @behavior Scans g_pakInterfaceHandlers up to the entry with a null function, calls the first whose message equals
- *   b and whose control equals the dialog's control or the wildcard 30000, and returns its result. Side effects are
+ *   b and whose control equals the widget's id or the wildcard 30000, and returns its result. Side effects are
  *   those of the handler.
- * @param a Dialog message that holds the control id; passed to the handler.
- * @param b Message id to match; passed to the handler.
+ * @param a Widget that received the event; passed to the handler.
+ * @param b Event id to match; passed to the handler.
  * @param c Third handler argument.
  * @param d Fourth handler argument.
  * @param e Fifth handler argument.
  * @return The handler's result, or 0 when none matches.
  */
-s32 PAKInterfaceProc(PAKDialogMessage *a, s32 b, s32 c, s32 d, s32 e) {
+s32 PAKInterfaceProc(struct Widget *a, s32 b, s32 c, s32 d, s32 e) {
     s32 i;
     for (i = 0; g_pakInterfaceHandlers[i].invoke; i++) {
         if (g_pakInterfaceHandlers[i].message == b) {
-            if (g_pakInterfaceHandlers[i].control == a->control || g_pakInterfaceHandlers[i].control == 30000) {
+            if (g_pakInterfaceHandlers[i].control == a->id || g_pakInterfaceHandlers[i].control == 30000) {
                 return g_pakInterfaceHandlers[i].invoke(a, b, c, d, e);
             }
         }
