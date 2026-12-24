@@ -22,7 +22,7 @@ struct InitParams {
     s32 maxEvents;
     /** Number of MIDI channels. @behavior The constructor MUST allocate this many channel states. */
     u8 maxChannels;
-    /** Debug output switches. @behavior The player SHOULD report only the conditions these bits select. */
+    /** Error report selection bits. @behavior The sequence player copies them; the compact player ignores them. */
     u8 debugFlags;
     /** Audio heap for the pools. @behavior The constructor MUST allocate every pool from this heap. */
     void *heap;
@@ -93,13 +93,13 @@ struct DecodeResult {
     s32 ticks;
     /** MIDI status byte. @behavior MUST hold the running status when the track omits it. */
     u8 status;
-    /** First data byte, or the meta event type. @behavior MUST be set for MIDI and tempo events. */
+    /** First MIDI data byte, or the meta event type. @behavior MUST be set for MIDI and tempo events. */
     u8 first_data;
-    /** Second data byte. @behavior MUST be zero for one byte MIDI messages. */
+    /** Second MIDI data byte. @behavior MUST be zero for one byte messages; tempo events leave it unset. */
     u8 second_data;
-    /** Length byte of a tempo event. @behavior MAY be ignored for MIDI events. */
+    /** High byte of the tempo. @behavior MUST be set for tempo events only. */
     u8 extra1;
-    /** Note duration, or the three tempo bytes. @behavior MUST be set for note on events. */
+    /** Note duration, or the middle and low tempo bytes in its first two bytes. @behavior MUST match the event type. */
     u32 extra2;
 };
 

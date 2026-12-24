@@ -82,7 +82,7 @@ struct ALSynth4C {
     struct ALFilter_sC *outputFilter;
     /** Number of physical voices. @behavior MUST equal the configured maximum. */
     s32 numPVoices;
-    /** Number of effect buses. @behavior MUST bound effect allocation. */
+    /** Number of effect buses. @behavior The driver constructor sets one; effect allocation does not check it. */
     s32 maxAuxBusses;
     /** Output sample rate in hertz. @behavior Time conversions MUST use it. */
     s32 outputRate;
@@ -106,7 +106,7 @@ struct ALAuxBus_s {
     s32 maxSources;
     /** Source filters. @behavior The bus MUST pull each counted entry. */
     struct ALFilter_s14 **sources;
-    /** Storage of the bus effect. @behavior An effect MAY be built here. */
+    /** Storage of the bus effect. @behavior Effect allocation MUST build the effect filter here. */
     char fx[0x4C - 0x20];
 };
 
@@ -169,7 +169,7 @@ struct ALSave {
     ALFilter_s14 filter;
     /** Output buffer address. @behavior MUST be set for each pass. */
     s32 dramout;
-    /** Nonzero before the first pass. @behavior MUST be set at construction. */
+    /** First pass flag. @behavior The constructor sets it to one; the save filter does not read it. */
     s32 first;
 };
 #endif

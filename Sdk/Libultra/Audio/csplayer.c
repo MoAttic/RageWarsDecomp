@@ -30,6 +30,12 @@ void __setUsptFromTempo(void *sequencePlayer, f32 microsecondsPerQuarter);
 void __CSPRepostEvent(void *eventQueue, CompressedSequenceEventNode *repostedEvent);
 
 /* csplayer.c */
+/**
+ * Builds a compact sequence player from its configuration and adds it to the synthesizer.
+ * @behavior Channel states, voice states and event items MUST come from the configured heap.
+ * @param sequencePlayer the player to initialise
+ * @param[in] config pool sizes, heap and oscillator callbacks
+ */
 void alCSPNew(ALCSPlayer *sequencePlayer, ALSeqpConfig *config) {
     ALSeqPlayer *obj = sequencePlayer;
     InitParams *params = config;
@@ -606,6 +612,12 @@ void __CSPHandleMIDIMsg(void *object, ALEvent *message)
     }
 }
 
+/**
+ * Applies a tempo meta event and rescales the queued note off events to the new tempo.
+ * @behavior Events other than a tempo meta event MUST be ignored.
+ * @param sequencePlayer the player whose tempo and event queue change
+ * @param[in] metaEvent the decoded meta event
+ */
 void __CSPHandleMetaMsg(void *sequencePlayer, CompressedSequenceMetaEvent *metaEvent) {
     s32 padding[4];
     s32 total = 0;

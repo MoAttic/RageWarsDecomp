@@ -38,11 +38,11 @@ Behavior:
 struct WriteWord
 ```
 
-A pending debug link write.
+Operands of a host request to write one byte into memory.
 
 Behavior:
 
-- The writer MUST send the word before the command is acknowledged.
+- The parser MUST receive the address and the value before it writes.
 
 ### struct WordAndByteResult
 
@@ -50,11 +50,11 @@ Behavior:
 struct WordAndByteResult
 ```
 
-A word read from the debug link and the byte after it.
+A word assembled from the debug link, with the byte buffer that receives it.
 
 Behavior:
 
-- A reader MUST fill both members together.
+- A reader MUST assemble the word from four bytes, high byte first.
 
 ### struct CommandState
 
@@ -74,7 +74,7 @@ Behavior:
 struct ReadHalfword
 ```
 
-Result of a debug link halfword read.
+Operands of a host request to write one halfword into memory.
 
 Behavior:
 

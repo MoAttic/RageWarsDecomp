@@ -14,7 +14,7 @@ Source: `Include/Common/audio_voice_allocation.h`
 struct AudioVoiceAllocationUpdate
 ```
 
-Queued filter update used while a voice is allocated.
+Queued filter update sent when a voice is stolen or freed: volume ramp, stop or free.
 
 Behavior:
 

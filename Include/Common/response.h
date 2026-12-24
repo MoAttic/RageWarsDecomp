@@ -11,9 +11,9 @@ struct Response;
 struct Response {
     /** Handshake byte of the reply. @behavior MUST be checked before the other members are used. */
     u8 handshake;
-    /** Word returned by the host. @behavior MUST be valid only after a good handshake. */
+    /** Word returned by the host. @behavior MUST stay zero when the transfer fails before the word arrives. */
     u32 output;
-    /** Data byte returned by the host. @behavior MUST be valid only after a good handshake. */
+    /** Receive buffer for the reply bytes. @behavior Each byte MUST be merged into the word before the next read. */
     u8 byte;
 };
 
@@ -32,37 +32,37 @@ struct TransferScratch;
  * @behavior Each step MUST refill the members it reads.
  */
 struct TransferScratch {
-    /** Response byte of the step. @behavior MUST be read from the link before use. */
+    /** Handshake reply byte. @behavior MUST be 0x11 before a command is sent. */
     u8 response;
-    /** Status byte of the step. @behavior MUST be read from the link before use. */
+    /** Status byte sent by the host before block data. @behavior Its value is not examined. */
     u8 status;
-    /** Word produced by the step. @behavior MUST be valid only when the step succeeds. */
+    /** Checksum written by a block read. @behavior The request routine does not examine it. */
     s32 output;
 };
 
 struct WriteWord;
 /**
- * A pending debug link write.
- * @behavior The writer MUST send the word before the command is acknowledged.
+ * Operands of a host request to write one byte into memory.
+ * @behavior The parser MUST receive the address and the value before it writes.
  */
 struct WriteWord {
-    /** Word to write. @behavior MUST be sent unchanged. */
+    /** Target address of the write. @behavior MUST be assembled from four received bytes. */
     u32 word;
-    /** Byte sent with the word. @behavior MUST accompany the word. */
+    /** Receive buffer for the address bytes. @behavior Each byte MUST be merged before the next read. */
     u8 byte;
-    /** Value byte of the write. @behavior MUST be set before the write is sent. */
+    /** Byte stored at the target address. @behavior MUST NOT be stored when its transfer failed. */
     u8 value;
 };
 
 struct WordAndByteResult;
 /**
- * A word read from the debug link and the byte after it.
- * @behavior A reader MUST fill both members together.
+ * A word assembled from the debug link, with the byte buffer that receives it.
+ * @behavior A reader MUST assemble the word from four bytes, high byte first.
  */
 struct WordAndByteResult {
-    /** Word read from the link. @behavior MUST be assembled from the received bytes. */
+    /** Assembled word. @behavior MUST NOT be used when a transfer failed. */
     u32 word;
-    /** Byte that followed the word. @behavior MUST be the next byte received. */
+    /** Receive buffer for the word bytes. @behavior Each byte MUST be merged before the next read. */
     u8 byte;
 };
 
@@ -74,11 +74,11 @@ struct CommandState;
 struct CommandState {
     /** Command byte being served. @behavior MUST select which operands are read. */
     u8 command;
-    /** Address operand of the command. @behavior MUST be read before the address is used. */
+    /** Address whose byte the host asks for. @behavior MUST be read before the address is used. */
     WordAndByteResult address;
-    /** Callback operand of the command. @behavior MUST be read before the callback is used. */
+    /** Address of a routine the host asks to run. @behavior MUST NOT be called when it is zero. */
     WordAndByteResult callback;
-    /** Write waiting to be sent back. @behavior MUST be filled before it is sent. */
+    /** Byte write requested by the host. @behavior MUST be fully received before the write. */
     WriteWord output;
 };
 
@@ -90,17 +90,17 @@ typedef struct ReadHalfword ReadHalfword;
 
 struct ReadHalfword;
 /**
- * Result of a debug link halfword read.
+ * Operands of a host request to write one halfword into memory.
  * @behavior A reader MUST fill the members in the order they arrive.
  */
 struct ReadHalfword {
-    /** Word read first. @behavior MUST precede the halfword on the link. */
+    /** Target address of the write. @behavior MUST precede the halfword on the link. */
     s32 word;
-    /** Byte after the word. @behavior MUST be read before the halfword. */
+    /** Receive buffer for the address bytes. @behavior MUST be merged before the halfword is read. */
     u8 byte;
-    /** Halfword read. @behavior MUST be assembled from two received bytes. */
+    /** Halfword stored at the address. @behavior MUST be assembled from two bytes, high byte first. */
     u16 value;
-    /** Byte after the halfword. @behavior MUST be the next byte received. */
+    /** Receive buffer for the halfword bytes. @behavior Each byte MUST be merged before the next read. */
     u8 next_byte;
 };
 

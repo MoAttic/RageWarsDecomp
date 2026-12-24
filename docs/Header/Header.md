@@ -546,7 +546,7 @@ Page: [audio_loaddecodedsamples](../Include/Common/audio_loaddecodedsamples.md)
 
 Page: [audio_voice_allocation](../Include/Common/audio_voice_allocation.md)
 
-- [audio_voice_allocation struct AudioVoiceAllocationUpdate](../Include/Common/audio_voice_allocation.md#struct-audiovoiceallocationupdate): Queued filter update used while a voice is allocated.
+- [audio_voice_allocation struct AudioVoiceAllocationUpdate](../Include/Common/audio_voice_allocation.md#struct-audiovoiceallocationupdate): Queued filter update sent when a voice is stolen or freed: volume ramp, stop or free.
 - [audio_voice_allocation struct AudioIntegerControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiointegercontrolupdate): Queued voice update carrying one integer setting.
 - [audio_voice_allocation struct AudioPitchControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiopitchcontrolupdate): Queued voice update carrying a pitch ratio.
 
@@ -1561,10 +1561,10 @@ Page: [response](../Include/Common/response.md)
 
 - [response struct Response](../Include/Common/response.md#struct-response): Reply block of a debug link transfer.
 - [response struct TransferScratch](../Include/Common/response.md#struct-transferscratch): Scratch result of one debug link transfer step.
-- [response struct WriteWord](../Include/Common/response.md#struct-writeword): A pending debug link write.
-- [response struct WordAndByteResult](../Include/Common/response.md#struct-wordandbyteresult): A word read from the debug link and the byte after it.
+- [response struct WriteWord](../Include/Common/response.md#struct-writeword): Operands of a host request to write one byte into memory.
+- [response struct WordAndByteResult](../Include/Common/response.md#struct-wordandbyteresult): A word assembled from the debug link, with the byte buffer that receives it.
 - [response struct CommandState](../Include/Common/response.md#struct-commandstate): State of the debug link command parser.
-- [response struct ReadHalfword](../Include/Common/response.md#struct-readhalfword): Result of a debug link halfword read.
+- [response struct ReadHalfword](../Include/Common/response.md#struct-readhalfword): Operands of a host request to write one halfword into memory.
 
 ## Include/Common/results.h
 

@@ -18,7 +18,7 @@ typedef void ( *SharedRecV7)(void *, signed int, void *);
 
 struct AudioVoiceAllocationUpdate;
 /**
- * Queued filter update used while a voice is allocated.
+ * Queued filter update sent when a voice is stolen or freed: volume ramp, stop or free.
  * @behavior The voice filter MUST apply it at its delta time.
  */
 struct AudioVoiceAllocationUpdate {
@@ -33,13 +33,13 @@ struct AudioVoiceAllocationUpdate {
         f32 f;
         /** Value as an integer. @behavior MUST be used by integer updates. */
         s32 i;
-    } data; /**< First argument of the update. @behavior MUST match the update type. */
+    } data; /**< First argument. @behavior A volume update holds the target; a free update holds the physical voice. */
     union {
         /** Value as a float. @behavior MUST be used by float updates. */
         f32 f;
         /** Value as an integer. @behavior MUST be used by integer updates. */
         s32 i;
-    } moredata; /**< Second argument of the update. @behavior MAY be unused by the type. */
+    } moredata; /**< Second argument. @behavior A volume update MUST hold the ramp length in samples. */
 };
 
 typedef void ( *SharedRecV5)(void *, signed int, void *);

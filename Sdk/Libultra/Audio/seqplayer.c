@@ -44,6 +44,12 @@ void __resetPerfChanState(void *playerObject, s32 index);
 #include "Common/compressed_sequence_and_event_views.h"
 extern void __initChanState(void *);
 
+/**
+ * Builds a sequence player from its configuration and adds it to the synthesizer.
+ * @behavior Channel states, voice states and event items MUST come from the configured heap.
+ * @param seqp the player to initialise
+ * @param[in] c pool sizes, heap, debug flags and oscillator callbacks
+ */
 void Seqplayer_CreateSequencePlayer(ALSeqPlayer *seqp, InitParams *c) {
     void *heap = c->heap;
     void *drvr = g_audioGlobals;
