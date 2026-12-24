@@ -518,12 +518,12 @@ Starts a twisting reaction of a bone chain to an impact.
 
 Behavior:
 
-- Does nothing for twist state 60, a twist count of 23 or more, or a bone flagged to not twist. Stores the hit bone and three ancestors, sets the count to 25 and stores a unit twist axis built from the impact point and direction about the bone's origin.
+- Does nothing in AI mode 60, with a flinch countdown of 23 or more, or for a bone flagged to not twist. Stores the hit bone and three ancestors, sets the countdown to 25 and stores a unit flinch axis built from the impact point and direction about the bone's origin.
 
 Parameters:
 
 - `actor`: Actor that was hit.
-- `twistState`: Twist state to update.
+- `twistState`: AI state of the actor to update.
 - `boneMatrix`: Float matrix of the hit bone.
 - `impactPosition`: Impact point.
 - `impactDirection`: Impact direction.
@@ -1567,7 +1567,7 @@ Returns: The record, possibly 0.
 ### Gobjinst_ApplyBoneTwistImpulse
 
 ```c
-void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind);
+void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,Matrix *body, s32 owner, s32 kind);
 ```
 
 Twists one bone matrix of a chain about the impact axis.
@@ -1580,7 +1580,7 @@ Parameters:
 
 - `operationContext`: Unused.
 - `source`: Part twist state with axis, step and chain.
-- `body`: Bone matrix, changed in place.
+- `body`: Float matrix of the bone, changed in place.
 - `owner`: Bone index.
 - `kind`: Chain weight of the bone.
 

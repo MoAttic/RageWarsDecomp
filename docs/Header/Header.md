@@ -313,17 +313,15 @@ Page: [actorrec](../Include/Common/actorrec.md)
 
 Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 
-- [actorresourceheader struct ActorResourceHeader](../Include/Common/actorresourceheader.md#struct-actorresourceheader): No docblock yet.
-- [actorresourceheader struct ModelBoneRecord](../Include/Common/actorresourceheader.md#struct-modelbonerecord): No docblock yet.
-- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): No docblock yet.
-- [actorresourceheader struct BodyGobjinstApplyBoneTwistImpulse](../Include/Common/actorresourceheader.md#struct-bodygobjinstapplybonetwistimpulse): No docblock yet.
-- [actorresourceheader struct ObjectList](../Include/Common/actorresourceheader.md#struct-objectlist): No docblock yet.
-- [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): No docblock yet.
-- [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): No docblock yet.
-- [actorresourceheader struct AnimInfo](../Include/Common/actorresourceheader.md#struct-animinfo): No docblock yet.
-- [actorresourceheader struct ActorFrameMetadata](../Include/Common/actorresourceheader.md#struct-actorframemetadata): No docblock yet.
-- [actorresourceheader struct CROMInitialOrientation_t](../Include/Common/actorresourceheader.md#struct-crominitialorientation_t): No docblock yet.
-- [actorresourceheader struct CROMEventEntry_t](../Include/Common/actorresourceheader.md#struct-cromevententry_t): No docblock yet.
+- [actorresourceheader struct ActorResourceHeader](../Include/Common/actorresourceheader.md#struct-actorresourceheader): Section zero of a model resource.
+- [actorresourceheader struct ModelBoneRecord](../Include/Common/actorresourceheader.md#struct-modelbonerecord): Node record of model section five.
+- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): Leading part of an actor's AI state, starting at LevelActor::behaviorFlags.
+- [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): Scratch area for matrix and vector math.
+- [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): Draw settings seen by the projected model pass.
+- [actorresourceheader struct AnimInfo](../Include/Common/actorresourceheader.md#struct-animinfo): Prepared animation sample of one model pose.
+- [actorresourceheader struct ActorFrameMetadata](../Include/Common/actorresourceheader.md#struct-actorframemetadata): Head of model section five: the section header and node zero.
+- [actorresourceheader struct CROMInitialOrientation_t](../Include/Common/actorresourceheader.md#struct-crominitialorientation_t): Initial pose of one bone.
+- [actorresourceheader struct CROMEventEntry_t](../Include/Common/actorresourceheader.md#struct-cromevententry_t): Event that an animation triggers at one frame.
 
 ## Include/Common/ai_behaviour_types.h
 

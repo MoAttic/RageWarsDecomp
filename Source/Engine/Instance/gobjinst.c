@@ -1103,11 +1103,11 @@ CQuatern Gobjinst_BuildAssistedAimQuaternion(char *actor, CVector3 point, CQuate
 /**
  * Starts a twisting reaction of a bone chain to an impact.
  *
- * @behavior Does nothing for twist state 60, a twist count of 23 or more, or a bone flagged to not twist. Stores
- *    the hit bone and three ancestors, sets the count to 25 and stores a unit twist axis built from the impact
- *    point and direction about the bone's origin.
+ * @behavior Does nothing in AI mode 60, with a flinch countdown of 23 or more, or for a bone flagged to not twist.
+ *    Stores the hit bone and three ancestors, sets the countdown to 25 and stores a unit flinch axis built from the
+ *    impact point and direction about the bone's origin.
  * @param actor Actor that was hit.
- * @param twistState Twist state to update.
+ * @param twistState AI state of the actor to update.
  * @param boneMatrix Float matrix of the hit bone.
  * @param impactPosition Impact point.
  * @param impactDirection Impact direction.
@@ -1124,8 +1124,8 @@ void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState,
     s32 chainSlot;
     ModelBoneRecord *boneEntry;
 
-    if (twistState->state != 60) {
-        if (twistState->count < 23) {
+    if (twistState->mode != 60) {
+        if (twistState->flinchCountdown < 23) {
             modelResource = Gobjinst_RequestAnimatedModelVariant(actor, actor[1]);
             if (modelResource != 0) {
                 boneTable = SetN64_GetPackSection((void *)*modelResource, 5);
@@ -1137,7 +1137,7 @@ void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState,
                 }
                 chainSlot = 0;
                 do {
-                    twistState->ancestorBones[chainSlot] = ancestorBoneIndex;
+                    twistState->flinchNode[chainSlot] = ancestorBoneIndex;
                     ancestorBoneIndex = boneEntry->parent;
                     chainSlot++;
                     if (ancestorBoneIndex != -1) {
@@ -1145,7 +1145,7 @@ void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState,
                     }
                 } while (chainSlot < 4);
                 Cache_UnlockResource(0, modelResource);
-                twistState->count = 25;
+                twistState->flinchCountdown = 25;
                 boneOrigin.x = ((Matrix *)boneMatrix)->m[12];
                 boneOrigin.y = ((Matrix *)boneMatrix)->m[13];
                 boneOrigin.z = ((Matrix *)boneMatrix)->m[14];
@@ -1159,7 +1159,7 @@ void Gobjinst_ApplyImpactBoneTwist(char *actor, ActorBoneTwistState *twistState,
                     (perpendicularDirection.x * impactDirection.x) + (perpendicularDirection.y * impactDirection.y) +
                     (perpendicularDirection.z * impactDirection.z));
                 Graphu64_NormalizeVec3(&twistAxis);
-                ((BoneTwistAxis *)(twistState))->value = twistAxis;
+                twistState->flinchAxis = twistAxis;
             }
         }
     }
@@ -2812,12 +2812,12 @@ void Gobjinst_DrawModelWithProjection(void *actor, Camera *camera, f32 *transfor
     if (object->animationMatrices != 0) {
         mtx = Map_ReserveEntries(&g_actorMatrixPool, 1);
         if (mtx != 0) {
-            matrices = camera->matrices;
+            matrices = camera->cameraMatrices;
             Graphu64_MultiplyMatrices(mf, transform, (f32 *)(matrices + 480));
             Graphu64_ClampMatrixToFixedRange(mf);
             GraphU64_PackFixedMatrix(mf, mtx);
             gSPMatrix(g_displayListCursor++, mtx, G_MTX_LOAD | G_MTX_PROJECTION);
-            Geometry_DrawResourceModel(layer, camera->style, object->animationMatrices, 1,
+            Geometry_DrawResourceModel(layer, camera->shadowModel, object->animationMatrices, 1,
                 &object->lighting[g_lightingBufferIndex], 0, object->renderPass);
             restore = g_displayListCursor++;
             offset = (g_lightingBufferIndex << 6) + 896;
@@ -2992,7 +2992,7 @@ s32 Gobjinst_GetModelRenderMode(void *typedActor) {
     modelResource = Gobjinst_RequestAnimatedModelVariant(typedActor, ((LevelActor *)typedActor)->team);
     if (modelResource != 0) {
         modelMetadata = SetN64_GetPackSection((int *)*modelResource, 5);
-        result = ((struct ActorFrameMetadata *)modelMetadata)->renderMode;
+        result = ((struct ActorFrameMetadata *)modelMetadata)->rootNode.materialType;
         Cache_UnlockResource(0, modelResource);
     }
     return result;
@@ -3345,7 +3345,7 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
     s32 count;
     s32 limit;
     char *object;
-    ObjectList *list;
+    CPlayerPool *list;
 
     LevelActor *actor = (void *)actorStorage;
 
@@ -3354,12 +3354,12 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
         return 0;
     }
     if (type == 11) {
-        list = (ObjectList *)&g_playerViewRenderContext;
+        list = (CPlayerPool *)&g_playerViewRenderContext;
         count = list->count;
         i = 0;
         if (count > 0) {
             limit = count;
-            object = list->objects;
+            object = list->m_Players;
             do {
                 if (object == actorStorage) {
                     return 0;
@@ -3382,11 +3382,11 @@ void *Gobjinst_GetActorTypeEntry(char *actorStorage)
  *    remaining step times the chain weight (5 counts as -2). The first chain bone also lowers the step.
  * @param operationContext Unused.
  * @param source Part twist state with axis, step and chain.
- * @param body Bone matrix, changed in place.
+ * @param body Float matrix of the bone, changed in place.
  * @param owner Bone index.
  * @param kind Chain weight of the bone.
  */
-void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,BodyGobjinstApplyBoneTwistImpulse *body, s32 owner, s32 kind) {
+void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *source,Matrix *body, s32 owner, s32 kind) {
     CVector3 velocity;
     CVector3 position;
     f32 impulse[16];
@@ -3398,9 +3398,9 @@ void Gobjinst_ApplyBoneTwistImpulse(s32 operationContext, Shared_PosePart *sourc
     if (owner == 0) {
         return;
     }
-    velocity.x = body->velocity.x;
-    velocity.y = body->velocity.y;
-    velocity.z = body->velocity.z;
+    velocity.x = body->m[12];
+    velocity.y = body->m[13];
+    velocity.z = body->m[14];
     position = source->twistAxis;
     strength = g_boneTwistImpulseCurve[25 - source->twistStep] * 0.5f;
     strength *= 0.3f;

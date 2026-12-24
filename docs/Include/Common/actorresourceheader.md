@@ -14,11 +14,11 @@ Source: `Include/Common/actorresourceheader.h`
 struct ActorResourceHeader
 ```
 
-No docblock yet.
+Section zero of a model resource.
 
 Behavior:
 
-- Section zero of the resource selected by an actor's resource key. Holds a 30 byte prefix and the particle scale as a float in its high sixteen bits.
+- Readers MUST reach the record through section zero of the resource chosen by the actor's resource key.
 
 ### struct ModelBoneRecord
 
@@ -26,11 +26,11 @@ Behavior:
 struct ModelBoneRecord
 ```
 
-No docblock yet.
+Node record of model section five.
 
 Behavior:
 
-- Variable stride record of model section 5. Holds the parent bone, render flags and event mask read by Gastate.
+- Records MUST be indexed with the byte stride stored in the section header.
 
 ### struct ActorBoneTwistState
 
@@ -38,35 +38,11 @@ Behavior:
 struct ActorBoneTwistState
 ```
 
-No docblock yet.
+Leading part of an actor's AI state, starting at LevelActor::behaviorFlags.
 
 Behavior:
 
-- Bone twist state used by the impact twist solver. Holds the ancestor count, the ancestor bone chain at 0x14 and the solver state.
-
-### struct BodyGobjinstApplyBoneTwistImpulse
-
-```c
-struct BodyGobjinstApplyBoneTwistImpulse
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a body object used when applying a bone twist impulse. Exposes the velocity vector at offset 0x30.
-
-### struct ObjectList
-
-```c
-struct ObjectList
-```
-
-No docblock yet.
-
-Behavior:
-
-- Counted list of objects. Holds a pointer to the object storage and the number of entries.
+- Impact twist MUST NOT start in mode 60 or while the countdown is 23 or more.
 
 ### struct Scratch
 
@@ -74,11 +50,11 @@ Behavior:
 struct Scratch
 ```
 
-No docblock yet.
+Scratch area for matrix and vector math.
 
 Behavior:
 
-- Scratch buffer for matrix and vector math. Holds four float quads, a position with padding and a 64 byte matrix.
+- Callers MAY use any member as a temporary; no value persists between uses.
 
 ### struct Camera
 
@@ -86,11 +62,11 @@ Behavior:
 struct Camera
 ```
 
-No docblock yet.
+Draw settings seen by the projected model pass.
 
 Behavior:
 
-- Minimal camera view. Exposes the matrices value at offset 0x8 and the style value at offset 0x10.
+- Callers MUST pass the same record that drives the normal model draw.
 
 ### struct AnimInfo
 
@@ -98,11 +74,11 @@ Behavior:
 struct AnimInfo
 ```
 
-No docblock yet.
+Prepared animation sample of one model pose.
 
 Behavior:
 
-- Animation data of a model. Holds bone index pairs, initial orientations, rotation and translation frame streams and the frame blend factor.
+- The frame fields MUST be prepared before any joint is sampled from this record.
 
 ### struct ActorFrameMetadata
 
@@ -110,11 +86,11 @@ Behavior:
 struct ActorFrameMetadata
 ```
 
-No docblock yet.
+Head of model section five: the section header and node zero.
 
 Behavior:
 
-- Section five of an actor frame resource. Holds the render mode byte at offset 0x6E.
+- Render mode MUST be read from the material type of node zero.
 
 ### struct CROMInitialOrientation_t
 
@@ -122,11 +98,11 @@ Behavior:
 struct CROMInitialOrientation_t
 ```
 
-No docblock yet.
+Initial pose of one bone.
 
 Behavior:
 
-- Initial pose of one bone. Holds a position and rotation components stored as 16 bit values.
+- Untracked joints MUST take their pose from this record.
 
 ### struct CROMEventEntry_t
 
@@ -134,11 +110,11 @@ Behavior:
 struct CROMEventEntry_t (typedef CROMEventEntry)
 ```
 
-No docblock yet.
+Event that an animation triggers at one frame.
 
 Behavior:
 
-- Animation event entry. Holds the trigger frame, effect id, bone index, local offset and an integer pair of parameters.
+- Consumers MUST fire the event only for its frame and a node whose event mask passes.
 
 ## Functions
 
