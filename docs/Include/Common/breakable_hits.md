@@ -14,11 +14,11 @@ Source: `Include/Common/breakable_hits.h`
 struct BreakableHitContext
 ```
 
-No docblock yet.
+The level actor as hit handling reads it, with its team ids and hit counters.
 
 Behavior:
 
-- Views the fields of a breakable actor that hit handling reads, including its position, descriptor, flags, team ids and hit counters and limits.
+- Hit handling MUST destroy the actor once a hit limit is passed.
 
 ### struct BreakableDefinition
 
@@ -26,11 +26,11 @@ Behavior:
 struct BreakableDefinition
 ```
 
-No docblock yet.
+An actor definition as breakable setup reads it.
 
 Behavior:
 
-- Holds the definition fields that breakable actor flag setup reads, namely flags, a state callback trigger value and health.
+- Setup MUST take flags, trigger value and health from it.
 
 ## Functions
 

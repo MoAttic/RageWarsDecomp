@@ -573,8 +573,8 @@ Page: [brain](../Include/Common/brain.md)
 
 Page: [breakable_hits](../Include/Common/breakable_hits.md)
 
-- [breakable_hits struct BreakableHitContext](../Include/Common/breakable_hits.md#struct-breakablehitcontext): No docblock yet.
-- [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): No docblock yet.
+- [breakable_hits struct BreakableHitContext](../Include/Common/breakable_hits.md#struct-breakablehitcontext): The level actor as hit handling reads it, with its team ids and hit counters.
+- [breakable_hits struct BreakableDefinition](../Include/Common/breakable_hits.md#struct-breakabledefinition): An actor definition as breakable setup reads it.
 
 ## Include/Common/callback.h
 
