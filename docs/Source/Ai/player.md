@@ -184,7 +184,7 @@ Note: The kind 11 path performs no line of sight test.
 ### Playerai_ComputeAimRotation
 
 ```c
-CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **target, CVector3 *targetPosition);
+CQuatern Playerai_ComputeAimRotation(Player *player, Player **target, CVector3 *targetPosition);
 ```
 
 Original bug: Only the world candidate loop records the direction used for the rotation axis. When the best target comes from the player list loop, the axis is built from a zero vector, so no turn toward that player is produced.
@@ -335,7 +335,7 @@ Parameters:
 ### Playerai_DrawAmmoCounters
 
 ```c
-void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view);
+void Playerai_DrawAmmoCounters(Player *player, GameplayCamera *view);
 ```
 
 Draws the three ammo counters of the power HUD and restarts their slide animation when a count changes.
@@ -346,13 +346,13 @@ Behavior:
 
 Parameters:
 
-- `player`: Power HUD view of the player.
+- `player`: Player record of the viewer.
 - `view`: Screen view giving size and origin.
 
 ### try_jump_Player_UpdateFlyMode
 
 ```c
-static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body);
+static inline s32 try_jump_Player_UpdateFlyMode(Player *player, Player *body);
 ```
 
 Starts a jump from the standing state when input, surface and timers allow it.
@@ -388,7 +388,7 @@ Parameters:
 ### Player_UpdateStandingState
 
 ```c
-void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *body);
+void Player_UpdateStandingState(Player *player, Player *body);
 ```
 
 Runs one frame of the standing state: view, jump, transition to walking and idle animation.
@@ -426,7 +426,7 @@ Note: The step timer is only advanced and wrapped here; no step sound is played.
 ### try_jump_Player_UpdateWadingState
 
 ```c
-static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
+static inline s32 try_jump_Player_UpdateWadingState(Player *player, Player *body);
 ```
 
 Starts a jump from the wading state when input, surface and timers allow it.
@@ -445,7 +445,7 @@ Returns: 1 when state 5 was requested, otherwise 0.
 ### Player_UpdateWadingState
 
 ```c
-void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body);
+void Player_UpdateWadingState(Player *player, Player *body);
 ```
 
 Runs one frame of wading: movement, water exit, dive input, camera sway, jump and animation.
@@ -462,7 +462,7 @@ Parameters:
 ### Player_UpdateFloatingState
 
 ```c
-void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *body);
+void Player_UpdateFloatingState(Player *player, Player *body);
 ```
 
 Runs one frame of floating in water: view sway, thrust, leaving the water and swim sounds.

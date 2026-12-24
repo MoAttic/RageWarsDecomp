@@ -154,7 +154,7 @@
   - [model_tree_region_operations](Include/Common/model_tree_region_operations.md): 2 types, 0 functions
   - [motion_step](Include/Common/motion_step.md): 2 types, 0 functions
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
-  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 22 types, 0 functions
+  - [multiplayeroptions](Include/Common/multiplayeroptions.md): 7 types, 0 functions
   - [name](Include/Common/name.md): 13 types, 0 functions
   - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 9 types, 0 functions
   - [navigation_graph](Include/Common/navigation_graph.md): 5 types, 5 functions
@@ -442,7 +442,7 @@
   - [early_actor_states](Source/Ai/early_actor_states.md): 1 type, 0 functions
   - [nav](Source/Ai/nav.md): 0 types, 76 functions
   - [player](Source/Ai/player.md): 2 types, 204 functions
-  - [player_updateplayercamera](Source/Ai/player_updateplayercamera.md): 3 types, 17 functions
+  - [player_updateplayercamera](Source/Ai/player_updateplayercamera.md): 4 types, 17 functions
   - [playerai](Source/Ai/playerai.md): 1 type, 37 functions
   - [weapon](Source/Ai/weapon.md): 0 types, 37 functions
   - [weaponai](Source/Ai/weaponai.md): 0 types, 40 functions

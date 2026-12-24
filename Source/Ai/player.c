@@ -1110,7 +1110,7 @@ union NavActor;
  * @bug Only the world candidate loop records the direction used for the rotation axis. When the best target comes
  * from the player list loop, the axis is built from a zero vector, so no turn toward that player is produced.
  */
-CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **target,
+CQuatern Playerai_ComputeAimRotation(Player *player, Player **target,
                             CVector3 *targetPosition)
 {
     CVector3 candidate, direction, origin;
@@ -1119,7 +1119,7 @@ CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **ta
     CVector3 bestDirection;
     CVector3 axis;
     CQuatern correction, facing, result;
-    DraftAimPlayer *other, *best;
+    Player *other, *best;
     u8 *enable;
     f32 angle, dot, threshold, half, amount, scale;
     s32 count, i, firstSpecial, secondSpecial;
@@ -1133,7 +1133,7 @@ CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **ta
     result.x = result.y = result.z = bestPosition.x;
     result.w = g_playerAimDefaultRotationW;
     best = 0;
-    if (player->weapon != -1) angle = ((DraftAimWeapon *)g_weaponInfoByType[player->weapon])->angle;
+    if (player->selectedAction != -1) angle = ((DraftAimWeapon *)g_weaponInfoByType[player->selectedAction])->angle;
     else angle = bestPosition.x;
     threshold = Math_Cosf(angle * g_playerAimConeAngleScale);
     if (angle != 0.0f) {
@@ -1141,7 +1141,7 @@ CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **ta
         unit.y = 0.0f;
         unit.z = g_playerAimForwardDistance;
         Gobjinst_TransformVectorByActorAim(&forward, player, unit);
-        origin = player->position;
+        origin = player->pos;
         origin.y += Playerai_GetObjectOwnerHeight(player);
         enable = &g_frontendScreenStatus.settings.local;
         if (*enable) {
@@ -1153,10 +1153,10 @@ CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **ta
                 scale = g_playerAimPrimaryTurnScale;
                 do {
                 if (Playerai_CanLockTarget((void *)player, (void *)other) && other != player) {
-                    if (player->weapon == firstSpecial) candidate = other->specialAim;
+                    if (player->selectedAction == firstSpecial) candidate = other->actorParts[0].attachmentPosition;
                     else {
-                        candidate = other->position;
-                        candidate.y += other->height;
+                        candidate = other->pos;
+                        candidate.y += other->actorParts[0].eyeHeight;
                         candidate.y += Gobjinst_GetActorHeight(other) * scale;
                     }
                     Graphu64_SubtractVectors(&direction, &candidate, &origin);
@@ -1180,10 +1180,10 @@ CQuatern Playerai_ComputeAimRotation(DraftAimPlayer *player, DraftAimPlayer **ta
             do {
             other = (void *)g_playerAimCandidateActors[i];
             if (Playerai_CanLockTarget((void *)player, (void *)other)) {
-                if (player->weapon == secondSpecial) candidate = other->specialAim;
+                if (player->selectedAction == secondSpecial) candidate = other->actorParts[0].attachmentPosition;
                 else {
-                    candidate = other->position;
-                    candidate.y += other->height;
+                    candidate = other->pos;
+                    candidate.y += other->actorParts[0].eyeHeight;
                     candidate.y += Gobjinst_GetActorHeight(other) * scale;
                 }
                 Graphu64_SubtractVectors(&direction, &candidate, &origin);
@@ -1840,10 +1840,10 @@ void Player_UpdatePlayerEffectLights(struct Player *player, void *actor) {
  * @behavior Starts a mover script for each counter whose count differs from its last value or has its refresh flag
  * set, choosing scripts by Frontend_GetScreenMode, and records the value. When the selected weapon has an ammo icon
  * and weapon is below 18, draws icons 3050 to 3052 with the counts for counters that have an object and state.
- * @param player Power HUD view of the player.
+ * @param player Player record of the viewer.
  * @param view Screen view giving size and origin.
  */
-void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
+void Playerai_DrawAmmoCounters(Player *player, GameplayCamera *view) {
     f32 sx, sy, numberScale, offset, halfWidth, x, y;
     sx = view->viewWidth/(f32)g_hudReferenceViewportWidth;
     sy = view->viewHeight/(f32)g_hudReferenceViewportHeight;
@@ -1855,51 +1855,51 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
         offset = g_playerAmmoNumberOffsetAlternate;
     }
     halfWidth = sx*g_playerAmmoIconHalfWidth;
-    if (player->first != player->a.last || player->refreshA) {
-        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->a, g_playerAmmoCounterAMoverScript);
-        else OnScreen_StartMoverScript(&player->a, g_playerAmmoCounterAMoverScript+12);
-        player->refreshA = 0;
-        player->a.last = player->first;
+    if (player->ammo[0] != player->hudMovers[0].handle || player->weaponChanged) {
+        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->hudMovers[0], g_playerAmmoCounterAMoverScript);
+        else OnScreen_StartMoverScript(&player->hudMovers[0], g_playerAmmoCounterAMoverScript+12);
+        player->weaponChanged = 0;
+        player->hudMovers[0].handle = player->ammo[0];
     }
-    if (player->second != player->b.last || player->refreshB) {
-        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->b, g_playerAmmoCounterBMoverScript-12);
-        else OnScreen_StartMoverScript(&player->b, g_playerAmmoCounterBMoverScript);
-        player->refreshB = 0;
-        player->b.last = player->second;
+    if (player->ammo[1] != player->hudMovers[1].handle || player->secondaryChanged) {
+        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->hudMovers[1], g_playerAmmoCounterBMoverScript-12);
+        else OnScreen_StartMoverScript(&player->hudMovers[1], g_playerAmmoCounterBMoverScript);
+        player->secondaryChanged = 0;
+        player->hudMovers[1].handle = player->ammo[1];
     }
-    if (player->third != player->c.last || player->refreshC) {
-        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->c, g_playerAmmoCounterCMoverScriptStandard);
-        else OnScreen_StartMoverScript(&player->c, g_playerAmmoCounterCMoverScriptAlternate);
-        player->refreshC = 0;
-        player->c.last = player->third;
+    if (player->ammo[2] != player->hudMovers[2].handle || player->specialChanged) {
+        if (Frontend_GetScreenMode() == 0) OnScreen_StartMoverScript(&player->hudMovers[2], g_playerAmmoCounterCMoverScriptStandard);
+        else OnScreen_StartMoverScript(&player->hudMovers[2], g_playerAmmoCounterCMoverScriptAlternate);
+        player->specialChanged = 0;
+        player->hudMovers[2].handle = player->ammo[2];
     }
     if (Playerai_GetSelectedAmmoIcon(player) != -1) {
-        if (player->a.object && player->a.state && player->weapon<18) {
-            x = player->a.x*sx+view->viewLeft;
-            y = player->a.y*sy+view->viewTop+view->viewHeight;
+        if (player->hudMovers[0].active && player->hudMovers[0].state && player->selectedAction<18) {
+            x = player->hudMovers[0].x*sx+view->viewLeft;
+            y = player->hudMovers[0].y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3050, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterAIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterANumberXOffset;
             y -= sy*g_playerAmmoCounterANumberYOffset;
-            OnScreen_DrawSpriteNumber(player->first, x, y, sx*numberScale, sy, 1, 0, 0);
+            OnScreen_DrawSpriteNumber(player->ammo[0], x, y, sx*numberScale, sy, 1, 0, 0);
         }
-        if (player->b.object && player->b.state && player->weapon<18) {
-            x = player->b.x*sx+view->viewLeft;
-            y = player->b.y*sy+view->viewTop+view->viewHeight;
+        if (player->hudMovers[1].active && player->hudMovers[1].state && player->selectedAction<18) {
+            x = player->hudMovers[1].x*sx+view->viewLeft;
+            y = player->hudMovers[1].y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3051, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterBIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterBNumberXOffset;
             y -= sy*g_playerAmmoCounterBNumberYOffset;
-            OnScreen_DrawSpriteNumber(player->second, x, y, sx*numberScale, sy, 1, 0, 0);
+            OnScreen_DrawSpriteNumber(player->ammo[1], x, y, sx*numberScale, sy, 1, 0, 0);
         }
-        if (player->c.object && player->c.state && player->weapon<18) {
-            x = player->c.x*sx+view->viewLeft;
-            y = player->c.y*sy+view->viewTop+view->viewHeight;
+        if (player->hudMovers[2].active && player->hudMovers[2].state && player->selectedAction<18) {
+            x = player->hudMovers[2].x*sx+view->viewLeft;
+            y = player->hudMovers[2].y*sy+view->viewTop+view->viewHeight;
             x += offset;
             OnScreen_DrawSpriteResource(3052, 0, (s16)(x-halfWidth), (s16)(y-sy*g_playerAmmoCounterCIconYOffset), sx, sy, 1);
             x -= sx*g_playerAmmoCounterCNumberXOffset;
             y -= sy*g_playerAmmoCounterCNumberYOffset;
-            OnScreen_DrawSpriteNumber(player->third, x, y, sx*numberScale, sy, 1, 0, 0);
+            OnScreen_DrawSpriteNumber(player->ammo[2], x, y, sx*numberScale, sy, 1, 0, 0);
         }
     }
 }
@@ -1924,9 +1924,9 @@ void Playerai_DrawAmmoCounters(PowerHudPlayer *player, GameplayCamera *view) {
  * @param body Body with the flags and surface; its surface MUST NOT be NULL.
  * @return 1 when state 5 was requested, otherwise 0.
  */
-static inline s32 try_jump_Player_UpdateFlyMode(Player *player, BodyPlayerUpdateStandingState *body) {
-    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
-        && (body->surface->model & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+static inline s32 try_jump_Player_UpdateFlyMode(Player *player, Player *body) {
+    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->movementFlags & 0xC0000)
+        && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2056,7 +2056,7 @@ void Player_UpdateFlyMode(void *player, void *bodyActor) {
  * @param body Body with heading and flags.
  * @note After requesting state 3 the function still overwrites the animation.
  */
-void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *body) {
+void Player_UpdateStandingState(Player *player, Player *body) {
     f32 heading;
     s32 crouching;
     s32 animate;
@@ -2096,7 +2096,7 @@ void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *b
                 player->animation = 1;
             }
         } else if (player->animationTable == &g_playerSpecialAnimationTable) {
-            if (body->flags & 0xC0000) {
+            if (body->movementFlags & 0xC0000) {
                 player->animation = 2600;
             } else if (0.017453294f < heading) {
                 player->animation = 24102;
@@ -2106,7 +2106,7 @@ void Player_UpdateStandingState(Player *player, BodyPlayerUpdateStandingState *b
                 player->animation = 24100;
             }
         } else {
-            if (body->flags & 0xC0000) {
+            if (body->movementFlags & 0xC0000) {
                 player->animation = 2600;
             } else if (0.017453294f < heading) {
                 player->animation = 2910;
@@ -2293,9 +2293,9 @@ forward:
  * @param body Body with the flags and surface; its surface MUST NOT be NULL.
  * @return 1 when state 5 was requested, otherwise 0.
  */
-static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body) {
-    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->flags & 0xC0000)
-        && (body->surface->model & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
+static inline s32 try_jump_Player_UpdateWadingState(Player *player, Player *body) {
+    if (player->chargeEnabled == 0 && !(11.25f < player->jumpDelay) && !(body->movementFlags & 0xC0000)
+        && ((*(struct Model * *)&body->definition)->flags & 2) && (player->actionFlags & 0x10) && player->cooldown <= 0.0f) {
         Player_SetPlayerState(player, body, 5);
         return 1;
     }
@@ -2311,7 +2311,7 @@ static inline s32 try_jump_Player_UpdateWadingState(Player *player, BodyPlayerUp
  * @param player Wading player.
  * @param body Body with flags and position.
  */
-void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body) {
+void Player_UpdateWadingState(Player *player, Player *body) {
     s32 idle;
 
     if (player->landing == 0.0f) {
@@ -2322,7 +2322,7 @@ void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body)
     Graphu64_EaseValueToward(&player->lean, 0.0f, 0.25f);
     Player_UpdateViewAngles(player, body, &g_playerAirViewAngleParameters);
     Player_UpdateGroundThrustAndBoost(player, body, &g_playerClimbMovementParameters);
-    if (!(body->flags & 0x2000)) {
+    if (!(body->movementFlags & 0x2000)) {
         TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
         Player_SetPlayerState(player, body, 3);
         return;
@@ -2355,7 +2355,7 @@ void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body)
         player->soundTime += g_frameElapsedTime;
         if (5.12f < player->landing && 11.25f < player->soundTime) {
             player->soundTime = 0.0f;
-            SoundElement_PlaySoundAtPosition(g_playerClimbMovementParameters.strokeSound, *(CVector3 *)&body->x, 0, -1);
+            SoundElement_PlaySoundAtPosition(g_playerClimbMovementParameters.movement.boostSoundId, body->pos, 0, -1);
         }
     }
 }
@@ -2379,7 +2379,7 @@ void Player_UpdateWadingState(Player *player, BodyPlayerUpdateWadingState *body)
  * @param player Floating player.
  * @param body Body with flags, stroke counter and position.
  */
-void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *body) {
+void Player_UpdateFloatingState(Player *player, Player *body) {
     s32 idle;
 
     if (player->landing == 0.0f) {
@@ -2392,12 +2392,12 @@ void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *b
     player->sway[1] = 2.0f * Gu_Sinf(player->poseTimer * 0.08726647496f) * 0.017453294f;
     player->sway[2] = 2.0f * Gu_Sinf(player->poseTimer * 0.10471976548f) * 0.017453294f;
     Player_UpdateFlyingThrustAndBoost(player, body, &g_playerSwimMovementParameters);
-    if (!(body->flags & 0x1000) && 2.0f < player->poseTimer) {
+    if (!(body->movementFlags & 0x1000) && 2.0f < player->poseTimer) {
         TeamSelect_EmptyWeaponWheelHook(&((Player *)player)->weaponBusy);
-        body->stroke = 0;
-        SoundElement_PlaySoundAtPosition(734, *(CVector3 *)&body->x, 0, -1);
+        body->actorMotionWords[1] = 0;
+        SoundElement_PlaySoundAtPosition(734, body->pos, 0, -1);
         player->surfaced = 0;
-        if (body->flags & 3) {
+        if (body->movementFlags & 3) {
             Player_SetPlayerState(player, body, 2);
         } else {
             Player_SetPlayerState(player, body, 10);
@@ -2421,8 +2421,8 @@ void Player_UpdateFloatingState(Player *player, BodyPlayerUpdateFloatingState *b
     player->soundTime += g_frameElapsedTime;
     if (5.12f < player->landing && 45.0f < player->soundTime) {
         player->soundTime = Graphu64_RandomFloat(15.0f);
-        SoundElement_PlaySoundAtPosition(g_playerSwimMovementParameters.strokeSound, *(CVector3 *)&body->x, 0, -1);
-        SoundElement_PlaySoundAtPosition(736, *(CVector3 *)&body->x, 0, -1);
+        SoundElement_PlaySoundAtPosition(g_playerSwimMovementParameters.movement.boostSoundId, body->pos, 0, -1);
+        SoundElement_PlaySoundAtPosition(736, body->pos, 0, -1);
     }
 }
 
@@ -2772,7 +2772,7 @@ void Playerai_TryStartPlayerSequence(Player *playerActor, void *bodyActor, s32 s
             g_playerSequenceCompletionPending = 1;
             if (data != 0) {
                 for (i = 0; i < 4; i++) {
-                    g_playerSequenceSavedViewBytes[i] = ((struct PlayerViewSavedBytes *) (((u8 *) playerActor->view) + i))->savedByte;
+                    g_playerSequenceSavedViewBytes[i] = playerActor->view5DC->color[i];
                 }
             }
         }

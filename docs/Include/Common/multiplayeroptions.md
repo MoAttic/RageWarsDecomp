@@ -8,41 +8,17 @@ Source: `Include/Common/multiplayeroptions.h`
 
 ## Data
 
-### struct BodyPlayerUpdateStandingState
+### struct SharedMovement
 
 ```c
-struct BodyPlayerUpdateStandingState
+struct SharedMovement
 ```
 
-No docblock yet.
+Movement tuning of one movement mode.
 
 Behavior:
 
-- Player body view read while standing, exposing the position, surface pointer, stroke, flags and heading.
-
-### struct BodyPlayerUpdateWadingState
-
-```c
-struct BodyPlayerUpdateWadingState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view read while wading, exposing the position, surface pointer, stroke and flags.
-
-### struct BodyPlayerUpdateFloatingState
-
-```c
-struct BodyPlayerUpdateFloatingState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view read while floating, exposing the position, stroke and flags.
+- Thrust updates read the acceleration, limit, decay, strafe and boost values and play boostSoundId.
 
 ### struct Tuning
 
@@ -50,11 +26,11 @@ Behavior:
 struct Tuning
 ```
 
-No docblock yet.
+Movement tuning read by the climb and swim states.
 
 Behavior:
 
-- Tuning record exposing the stroke sound id at offset 0x22.
+- Those states play movement.boostSoundId as their stroke sound.
 
 ### struct ActorHealthDefinition
 
@@ -62,11 +38,11 @@ Behavior:
 struct ActorHealthDefinition
 ```
 
-No docblock yet.
+Actor definition that carries a health word.
 
 Behavior:
 
-- Actor definition with a header followed by a 32-bit health word, selected by the definition kind.
+- Health setup reads health when the definition kind has a 32 bit value.
 
 ### struct PickupHealthActorDefinition
 
@@ -74,11 +50,11 @@ Behavior:
 struct PickupHealthActorDefinition
 ```
 
-No docblock yet.
+Pickup definition that carries a health half word.
 
 Behavior:
 
-- Pickup actor definition with a header followed by a 16-bit health halfword, selected by the definition kind.
+- Health setup reads health when the definition kind has a 16 bit value.
 
 ### struct MovementDescriptor
 
@@ -86,95 +62,11 @@ Behavior:
 struct MovementDescriptor
 ```
 
-No docblock yet.
+Character definition as read by movement and pickup setup.
 
 Behavior:
 
-- Movement descriptor with a health definition body, a speed, a secondary level and a level.
-
-### struct PlayerWeaponsUpdatePlayerCamera
-
-```c
-struct PlayerWeaponsUpdatePlayerCamera
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view read when the camera updates, with camera mode, input, pitch base, crouch, duck, angles, sway, eye position and zoom.
-
-### struct BodyWeaponsUpdatePlayerCamera
-
-```c
-struct BodyWeaponsUpdatePlayerCamera
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player body view read when the camera updates, with its position, room, rotation quaternion and heading.
-
-### struct PlayerViewSavedBytes
-
-```c
-struct PlayerViewSavedBytes
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view exposing a single saved byte at offset 1312.
-
-### struct Shared_HudOwner
-
-```c
-struct Shared_HudOwner
-```
-
-No docblock yet.
-
-Behavior:
-
-- HUD owner record holding a score, count, name, active flag and team of the player that owns a HUD.
-
-### struct Shared_HudPlayer
-
-```c
-struct Shared_HudPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view read by the HUD, with health, lives, ammo, weapon, score and count animation state, name fades and effect buffers.
-
-### struct SharedMovement
-
-```c
-struct SharedMovement
-```
-
-No docblock yet.
-
-Behavior:
-
-- Movement tuning with acceleration, speed limit, decay, strafe, boost and lift values, plus the boost sound id.
-
-### struct DraftAimPlayer
-
-```c
-struct DraftAimPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view used for aim assist, exposing the position, height, special aim vector, weapon and next player pointer.
+- Movement reads speed; actor setup reads the two levels.
 
 ### struct DraftAimWeapon
 
@@ -182,95 +74,23 @@ Behavior:
 struct DraftAimWeapon
 ```
 
-No docblock yet.
+Leading part of a weapon information record.
 
 Behavior:
 
-- Weapon view used for aim assist, exposing the weapon angle at offset 0x1C.
+- Aim assist reads the cone angle of the selected weapon.
 
-### struct ThrowDefinition
+### struct HudTickerWords
 
 ```c
-struct ThrowDefinition
+struct HudTickerWords
 ```
 
-No docblock yet.
+Words the heads up display keeps in the player record beyond those the record names.
 
 Behavior:
 
-- Definition of a throwable actor holding its kind.
-
-### struct ThrowState
-
-```c
-struct ThrowState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Throw state of an actor holding its flags, active flag, throw kind and timer.
-
-### struct ThrowActor
-
-```c
-struct ThrowActor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Thrown actor with its category, definition pointer, velocity vector and embedded throw state.
-
-### struct ThrowPlayer
-
-```c
-struct ThrowPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view used when throwing, exposing the effect pointer, flags, speed and the selected throw actor.
-
-### struct ThrowPosition
-
-```c
-struct ThrowPosition
-```
-
-No docblock yet.
-
-Behavior:
-
-- Position view used when throwing, exposing the position vector and the throw angle.
-
-### struct PowerHudAnimation
-
-```c
-struct PowerHudAnimation
-```
-
-No docblock yet.
-
-Behavior:
-
-- Animation state of one power HUD counter, holding its object pointer, state, screen position and last shown value.
-
-### struct PowerHudPlayer
-
-```c
-struct PowerHudPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view read by the power HUD, with three ammo values, the weapon, three counter animations and their refresh flags.
+- Player_DrawHeadsUpDisplay advances the icon frames and stores the drawn width of each ticker name here.
 
 ## Functions
 

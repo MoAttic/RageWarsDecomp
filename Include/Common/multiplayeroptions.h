@@ -6,312 +6,96 @@
 #include "Common/vector4f.h"
 #include "Common/resident_event_handler.h"
 #include "Ai/player_updateplayercamera.h"
-struct ThrowActor;
-struct ThrowDefinition;
-struct LevelActor;
-struct Player;
-
 
 extern float g_movementHealthRegenerationSpeedScale;
 
-
-struct BodyPlayerUpdateStandingState;
-/**
- * @behavior Player body view read while standing, exposing the position, surface pointer, stroke, flags and heading.
- */
-struct BodyPlayerUpdateStandingState {
-    char pad0[8];
-    s32 x;
-    s32 y;
-    s32 z;
-    char pad14[0x18 - 0x14];
-    struct LevelActor *surface;
-    char pad1C[0x20 - 0x1C];
-    s32 stroke;
-    char pad24[0x38 - 0x24];
-    s32 flags;
-    char pad3C[0x6C - 0x3C];
-    f32 heading;
-};
-
-struct BodyPlayerUpdateWadingState;
-/**
- * @behavior Player body view read while wading, exposing the position, surface pointer, stroke and flags.
- */
-struct BodyPlayerUpdateWadingState {
-    char pad0[8];
-    s32 x;
-    s32 y;
-    s32 z;
-    char pad14[0x18 - 0x14];
-    struct LevelActor *surface;
-    char pad1C[0x20 - 0x1C];
-    s32 stroke;
-    char pad24[0x38 - 0x24];
-    s32 flags;
-};
-
-struct BodyPlayerUpdateWadingState;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Player;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-/* This transition uses the canonical player record; its original fields have identical offsets. */
-
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-
-
-
-struct MovementDescriptor;
 typedef struct MovementDescriptor MovementDescriptor;
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Player;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-/* Movement and transition share the canonical player record. */
-
-struct BodyPlayerUpdateFloatingState;
-/**
- * @behavior Player body view read while floating, exposing the position, stroke and flags.
- */
-struct BodyPlayerUpdateFloatingState {
-    char pad0[8];
-    s32 x;
-    s32 y;
-    s32 z;
-    char pad14[0x20 - 0x14];
-    s32 stroke;
-    char pad24[0x38 - 0x24];
-    s32 flags;
-};
-
-struct BodyPlayerUpdateFloatingState;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
 
 extern float g_playerDebugThrowHeadingOffset;
 
 extern float g_playerFlyVerticalSpeedDecay;
 
-struct Tuning;
 /**
- * @behavior Tuning record exposing the stroke sound id at offset 0x22.
+ * Movement tuning of one movement mode.
+ * @behavior Thrust updates read the acceleration, limit, decay, strafe and boost values and play boostSoundId.
  */
-struct Tuning {
-    char pad0[0x22];
-    s16 strokeSound;
+struct SharedMovement {
+    /** Forward acceleration. */
+    f32 acceleration;
+    /** Forward speed limit. */
+    f32 speedLimit;
+    /** Forward speed decay. */
+    f32 speedDecay;
+    /** Strafe acceleration on foot, boost speed in flight. */
+    f32 strafeAccelerationOrBoostSpeed;
+    /** Strafe limit on foot, boost decay in flight. */
+    f32 strafeLimitOrBoostDecay;
+    /** Strafe decay on foot, lift acceleration in flight. */
+    f32 strafeDecayOrLiftAcceleration;
+    /** Boost speed on foot, lift limit in flight. */
+    f32 boostSpeedOrLiftLimit;
+    /** Boost decay on foot, lift impulse in flight. */
+    f32 boostDecayOrLiftImpulse;
+    char pad20[0x2];
+    /** Sound played by a boost or a stroke. */
+    s16 boostSoundId;
 };
 
-struct PlayerWeaponsUpdatePlayerCamera;
-typedef struct PlayerWeaponsUpdatePlayerCamera PlayerWeaponsUpdatePlayerCamera;
+/**
+ * Movement tuning read by the climb and swim states.
+ * @behavior Those states play movement.boostSoundId as their stroke sound.
+ */
+struct Tuning {
+    /** The tuning values, laid out as a movement record. */
+    struct SharedMovement movement;
+};
 
 extern float g_playerFlyNegativeYawPeriod;
 
-
-struct MovementDescriptor;
 #include "Common/actor_definition.h"
 /**
- * @behavior Actor definition with a header followed by a 32-bit health word, selected by the definition kind.
+ * Actor definition that carries a health word.
+ * @behavior Health setup reads health when the definition kind has a 32 bit value.
  */
 typedef struct ActorHealthDefinition {
+    /** Common definition header. */
     ActorDefinitionHeader header;
+    /** Starting health. */
     s32 health;
 } ActorHealthDefinition;
 /**
- * @behavior Pickup actor definition with a header followed by a 16-bit health halfword, selected by the definition kind.
+ * Pickup definition that carries a health half word.
+ * @behavior Health setup reads health when the definition kind has a 16 bit value.
  */
 typedef struct PickupHealthActorDefinition {
+    /** Common definition header. */
     ActorDefinitionHeader header;
+    /** Health value of the pickup. */
     s16 health;
 } PickupHealthActorDefinition;
 /**
- * @behavior Movement descriptor with a health definition body, a speed, a secondary level and a level.
+ * Character definition as read by movement and pickup setup.
+ * @behavior Movement reads speed; actor setup reads the two levels.
  */
 struct MovementDescriptor {
+    /** Header and health of the definition. */
     ActorHealthDefinition body;
+    /** Movement speed stored in the definition. */
     f32 speed;
-    u8 pad20[0x20];
+    u8 pad24[0x20];
+    /** Secondary level of the actor. */
     u8 secondaryLevel;
+    /** Level of the actor. */
     u8 level;
 };
 
-struct PlayerWeaponsUpdatePlayerCamera;
-/**
- * @behavior Player view read when the camera updates, with camera mode, input, pitch base, crouch, duck, angles, sway, eye position and zoom.
- */
-struct PlayerWeaponsUpdatePlayerCamera {
-    char pad0[0x5D0];
-    s32 cameraMode;
-    char pad5D4[0x5DC - 0x5D4];
-    void *view;
-    char pad5E0[0x6AC - 0x5E0];
-    s32 input;
-    char pad6B0[0x708 - 0x6B0];
-    f32 pitchBase;
-    char pad70C[0x718 - 0x70C];
-    f32 crouch;
-    char pad71C[0x720 - 0x71C];
-    f32 duck;
-    f32 angles[3];
-    f32 sway[3];
-    f32 eye[3];
-    char pad748[0x780 - 0x748];
-    f32 eyeOffset;
-    char pad784[0x7EC - 0x784];
-    f32 zoom;
-};
-
-struct BodyWeaponsUpdatePlayerCamera;
-/**
- * @behavior Player body view read when the camera updates, with its position, room, rotation quaternion and heading.
- */
-struct BodyWeaponsUpdatePlayerCamera {
-    char pad0[8];
-    f32 x;
-    f32 y;
-    f32 z;
-    s32 room;
-    char pad18[0x5C - 0x18];
-    Shared_Quad rotation;
-    f32 heading;
-};
-
-
-
-struct SharedMovement;
 typedef struct SharedMovement SharedMovement;
 
 extern float g_playerFlyYawInputScale;
 
-
-
-struct Tuning;
 typedef struct Tuning Tuning;
 
-
-
-
 extern float g_playerFlyStrafeSpeedDecay;
-
-struct Shared_HudPlayer;
-typedef struct Shared_HudPlayer Shared_HudPlayer;
-
-struct PlayerViewSavedBytes;
-/**
- * @behavior Player view exposing a single saved byte at offset 1312.
- */
-struct PlayerViewSavedBytes {
-    unsigned char padding_0[1312];
-    u8 savedByte;
-};
-
-struct Desc;
-
-
-
-
-
-struct Desc;
 
 extern float g_playerFlyPositiveYawPeriod;
 
@@ -319,374 +103,66 @@ extern float g_playerFlyLeftSpeedScale;
 
 extern float g_movementHealthRegenerationSpeedThreshold;
 
-
-union NavActor;
-
 extern float g_playerFlyForwardSpeedDecay;
 
 extern float g_playerFlyRightSpeedScale;
 
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
-struct Shared_HudOwner;
-/**
- * @behavior HUD owner record holding a score, count, name, active flag and team of the player that owns a HUD.
- */
-struct Shared_HudOwner {
-    char pad0[0x4];
-    s16 score;
-    s16 count;
-    char pad8[0x7C];
-    char name[11];
-    u8 active;
-    char pad90[0x2];
-    u8 team;
-};
-struct Shared_HudOwner;
-struct Shared_HudPlayer;
-/**
- * @behavior Player view read by the HUD, with health, lives, ammo, weapon, score and count animation state, name fades and effect buffers.
- */
-struct Shared_HudPlayer {
-    char pad0[0xE4];
-    u16 kind;
-    char padE6[0x4F2];
-    struct Shared_HudOwner *owner;
-    char pad5DC[0x8];
-    s32 health;
-    char pad5E8[0x2];
-    s16 lives;
-    char pad5EC[0xC];
-    s16 ammo;
-    char pad5FA[0x34];
-    s16 weapon;
-    char pad630[0x248];
-    char effect[192];
-    char strokes[916];
-    char trails[116];
-    char marks[236];
-    char anim0[60];
-    char anim1[60];
-    char anim2[60];
-    char anim3[16];
-    f32 healthX;
-    f32 healthY;
-    char padEF8[0x24];
-    s32 livesAnim;
-    char padF20[0x4];
-    s32 livesShown;
-    char padF28[0x4];
-    f32 livesX;
-    f32 livesY;
-    char padF34[0x20];
-    s32 livesLast;
-    char anim5[240];
-    s32 scoreAnim;
-    char pad104C[0x4];
-    u32 scoreState;
-    char pad1054[0x4];
-    f32 scoreX;
-    f32 scoreY;
-    char pad1060[0x1C];
-    f32 alpha;
-    s32 scoreLast;
-    s32 countAnim;
-    char pad1088[0x4];
-    u32 countState;
-    char pad1090[0x4];
-    f32 countX;
-    f32 countY;
-    char pad109C[0x20];
-    s32 countLast;
-    s32 squadAnim;
-    char pad10C4[0x4];
-    u32 squadState;
-    char pad10CC[0x4];
-    f32 squadX;
-    f32 squadY;
-    char pad10D8[0x20];
-    s32 squadLast;
-    char pad10FC[0x8];
-    s32 flashState;
-    char pad1108[0x28];
-    f32 flashAlpha;
-    s32 flashHealth;
-    char pad1138[0x8];
-    s32 iconState;
-    char pad1144[0x28];
-    f32 iconAlpha;
-    s32 iconLast;
-    char pad1174[0x8];
-    s32 statusState;
-    char pad1180[0x28];
-    f32 statusAlpha;
-    s32 statusLast;
-    char pad11B0[0x1C];
-    s32 scoreFrame;
-    s32 squadFrame;
-    s32 countFrame;
-    f32 hurt;
-    char pad11DC[0x8];
-    f32 boost;
-    char pad11E8[0x44];
-    s32 fxFlags;
-    f32 fxTime;
-    char pad1234[0x4];
-    s32 fxStage;
-    char pad123C[0x84];
-    f32 zoom;
-    char pad12C4[0x8];
-    struct Shared_HudPlayer *names[8];
-    char pad12EC[0x8];
-    s32 nameFades[8];
-    s32 nameWidths[8];
-    s32 nameTail;
-    s32 nameHead;
-    s32 lifeCount;
-    char pad1340[0x110];
-    s32 hideLives;
-};
-
-
 extern float g_playerFlyPitchInputScale;
 
-
-struct BodyPlayerUpdateStandingState;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
 extern float g_playerFlyRiseAcceleration;
-
-struct PlayerCamera;
-
-struct BodyWeaponsUpdatePlayerCamera;
-typedef struct BodyWeaponsUpdatePlayerCamera BodyWeaponsUpdatePlayerCamera;
-
-struct SharedMovement;
-/**
- * @behavior Movement tuning with acceleration, speed limit, decay, strafe, boost and lift values, plus the boost sound id.
- */
-struct SharedMovement {
-    f32 acceleration;
-    f32 speedLimit;
-    f32 speedDecay;
-    f32 strafeAccelerationOrBoostSpeed;
-    f32 strafeLimitOrBoostDecay;
-    f32 strafeDecayOrLiftAcceleration;
-    f32 boostSpeedOrLiftLimit;
-    f32 boostDecayOrLiftImpulse;
-    char pad20[0x2];
-    s16 boostSoundId;
-};
 
 extern float g_playerDebugThrowDistance;
 
 extern float g_hudPlayerMarkerHorizontalOffsets[];
 
-struct BodyPlayerUpdateFloatingState;
-typedef struct BodyPlayerUpdateFloatingState BodyPlayerUpdateFloatingState;
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct ModelBlend;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
 extern float g_playerFlyReverseSpeedScale;
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
-
-
-
-
-union NavActor;
-struct ActorDefinitionHeader;
 
 extern float g_playerFlyStrafeAcceleration;
 
-
 extern float g_playerFlyForwardSpeedScale;
-
-struct PlayerViewSavedBytes;
-typedef struct PlayerViewSavedBytes PlayerViewSavedBytes;
-
-
-struct Player;
-
-
-
-
-
-struct BodyPlayerUpdateStandingState;
-typedef struct BodyPlayerUpdateStandingState BodyPlayerUpdateStandingState;
-
-struct BodyPlayerUpdateWadingState;
-typedef struct BodyPlayerUpdateWadingState BodyPlayerUpdateWadingState;
-
-struct ModelBlend;
-struct Object;
-
 
 extern float g_playerFlyFallAcceleration;
 
-
 #include "Weapons/aim_types.h"
-typedef struct Shared_HudOwner Shared_HudOwner;
-
-
-
-
-
 
 extern const f32 g_playerAimSpringAcceleration;
 extern const f32 g_playerAimSpringDamping;
 
 /**
- * @behavior Player view used for aim assist, exposing the position, height, special aim vector, weapon and next player pointer.
+ * Leading part of a weapon information record.
+ * @behavior Aim assist reads the cone angle of the selected weapon.
  */
-typedef struct DraftAimPlayer {
-    char pad0[8]; CVector3 position;
-    char pad14[0x5C]; f32 height;
-    char pad74[0x1D4]; CVector3 specialAim;
-    char pad254[0x3DA]; s16 weapon;
-    char pad630[0x10B0]; struct DraftAimPlayer *next;
-} DraftAimPlayer;
-/**
- * @behavior Weapon view used for aim assist, exposing the weapon angle at offset 0x1C.
- */
-typedef struct DraftAimWeapon { char pad0[0x1C]; f32 angle; } DraftAimWeapon;
+typedef struct DraftAimWeapon {
+    char pad0[0x1C];
+    /** Aim assist cone angle in degrees, 0 for none. */
+    f32 angle;
+} DraftAimWeapon;
 extern f32 Playerai_GetObjectOwnerHeight(void *);
 
+/* Player records as the externally declared display and camera prototypes name them. */
+typedef struct PlayerWeaponsUpdatePlayerCamera PlayerWeaponsUpdatePlayerCamera;
+typedef struct BodyWeaponsUpdatePlayerCamera BodyWeaponsUpdatePlayerCamera;
+typedef struct Shared_HudPlayer Shared_HudPlayer;
+
 /**
- * @behavior Definition of a throwable actor holding its kind.
+ * Words the heads up display keeps in the player record beyond those the record names.
+ * @behavior Player_DrawHeadsUpDisplay advances the icon frames and stores the drawn width of each ticker name here.
  */
-typedef struct ThrowDefinition { s32 kind; } ThrowDefinition;
-/**
- * @behavior Throw state of an actor holding its flags, active flag, throw kind and timer.
- */
-typedef struct ThrowState { u32 flags; s32 active; char pad08[0x2C]; s8 kind, timer; } ThrowState;
-/**
- * @behavior Thrown actor with its category, definition pointer, velocity vector and embedded throw state.
- */
-typedef struct ThrowActor {
-    u8 category; char pad01[0x17]; struct ThrowDefinition *definition;
-    f32 vx, vy, vz; char pad28[0x148]; ThrowState state;
-} ThrowActor;
-/**
- * @behavior Player view used when throwing, exposing the effect pointer, flags, speed and the selected throw actor.
- */
-typedef struct ThrowPlayer {
-    char pad00[0x5DC]; void *effect;
-    char pad5E0[0x84]; u32 flags;
-    char pad668[0x58]; f32 speed;
-    char pad6C4[0x148]; struct ThrowActor *selected;
-} ThrowPlayer;
-/**
- * @behavior Position view used when throwing, exposing the position vector and the throw angle.
- */
-typedef struct ThrowPosition {
-    char pad00[8]; CVector3 pos; char pad14[0x58]; f32 angle;
-} ThrowPosition;
+typedef struct HudTickerWords {
+    u8 pad0[0x11D0];
+    /** Frame of the capture icon. */
+    s32 squadFrame;
+    /** Frame of the frag tag icon. */
+    s32 countFrame;
+    u8 pad11D8[0x1314 - 0x11D8];
+    /** Drawn width of each name in the ticker. */
+    s32 nameWidths[8];
+} HudTickerWords;
 extern f32 g_playerHeavyThrowShakeStrength;
 extern f32 g_playerLightThrowShakeStrength;
 struct GameplayCamera;
 extern void Gsky_StartScaledShake(struct GameplayCamera *obj, f32 a, f32 b, f32 c, f32 scale, s32 value, struct CVector3_t pos);
 
-/**
- * @behavior Animation state of one power HUD counter, holding its object pointer, state, screen position and last shown value.
- */
-typedef struct PowerHudAnimation {
-    void *object; s32 pad4, state; f32 padC, x, y;
-    char pad18[0x20]; s32 last;
-} PowerHudAnimation;
-/**
- * @behavior Player view read by the power HUD, with three ammo values, the weapon, three counter animations and their refresh flags.
- */
-typedef struct PowerHudPlayer {
-    char pad0[0x5F4]; s16 first, second, third;
-    char pad5FA[0x34]; s16 weapon;
-    char pad630[0x7FC]; PowerHudAnimation a,b,c;
-    char padEE0[0x4D8]; s32 refreshA,refreshB,refreshC;
-} PowerHudPlayer;
 extern s32 Frontend_GetScreenMode(void);
 extern s32 Playerai_GetSelectedAmmoIcon(void *);
 extern void OnScreen_StartMoverScript(void *,s32 *);

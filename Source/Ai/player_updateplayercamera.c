@@ -60,6 +60,15 @@
 
 
 /**
+ * Player record as the display's prototype names it.
+ * @behavior Player_DrawHeadsUpDisplay reads and updates the viewer's state through record.
+ */
+struct Shared_HudPlayer {
+    /** The player record. */
+    Player record;
+};
+
+/**
  * Gives the HUD short access to the active game rule and status counters.
  * @behavior Returns the address of g_gameSettings.counters; no side effects.
  * @return Pointer to the counters, never null.
@@ -73,7 +82,7 @@ static inline CGameStatus *hudRules(void) {
  *    hurt flash, lives, score and name ticker, frag tag or capture counts, status icons, zoom gauge, weapon 12
  *    ammo pips and team markers, gated by game settings. Also advances mover scripts, flash alpha, icon frames,
  *    name fades and the related HUD record fields, and appends to the display list.
- * @param player HUD record of the player; animation and counter fields are updated.
+ * @param player Player record of the viewer; animation and counter fields are updated.
  * @param view Camera whose viewport rectangle places and scales the display.
  * @note When the status icon fades out, the code clears iconState rather than statusState.
  */
@@ -118,22 +127,22 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
     s32 width;
     s32 level;
     if (g_gameSettings.state != 11 && g_gameSettings.state != 8) {
-        OnScreen_UpdateMoverScript(player->anim0);
-        OnScreen_UpdateMoverScript(player->anim1);
-        OnScreen_UpdateMoverScript(player->anim2);
-        OnScreen_UpdateMoverScript(player->anim3);
-        OnScreen_UpdateMoverScript(&player->livesAnim);
-        OnScreen_UpdateMoverScript(player->anim5);
-        OnScreen_UpdateMoverScript(&player->scoreAnim);
-        OnScreen_UpdateMoverScript(&player->countAnim);
-        OnScreen_UpdateMoverScript(&player->squadAnim);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[0]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[1]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[2]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[3]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[4]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[5]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[9]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[10]);
+        OnScreen_UpdateMoverScript(&player->record.hudMovers[11]);
         Playerai_DrawAimHud(player, view);
         if (view->bobSuppressed == 0) {
-            Playerai_DrawAnimatedSprite(player->effect, view);
+            Playerai_DrawAnimatedSprite(&player->record.hud, view);
         }
-        TeamSelect_DrawWeaponWheelSprites(player->strokes, view, player);
-        TeamSelect_DrawTeamWheelSprites(player->trails, view, player);
-        ItemMenu_DrawEntries(player->marks, player);
+        TeamSelect_DrawWeaponWheelSprites(&player->record.weaponBusy, view, player);
+        TeamSelect_DrawTeamWheelSprites(&player->record.teamWheel, view, player);
+        ItemMenu_DrawEntries(&player->record.itemMenu, player);
         Onscrn_SetupSpriteMode(g_gameSettings.hudFade);
         sx = view->viewWidth / (f32) g_hudReferenceViewportWidth;
         sy = view->viewHeight / (f32) g_hudReferenceViewportHeight;
@@ -147,35 +156,35 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
         if (hudRules()->state == 0) {
             Playerai_DrawAmmoCounters(player, view);
         }
-        n = (player->health + 0xFF) >> 8;
-        x = player->healthX * scaleX + view->viewLeft;
-        y = player->healthY * scaleY + view->viewTop + view->viewHeight;
+        n = (player->record.health + 0xFF) >> 8;
+        x = player->record.hudMovers[3].x * scaleX + view->viewLeft;
+        y = player->record.hudMovers[3].y * scaleY + view->viewTop + view->viewHeight;
         if (hudRules()->state == 0) {
             OnScreen_DrawSpriteNumber(n, x - scaleX * 3.0f, y - scaleY * 4.0f, scaleX, scaleY, 1, 0, 0);
         }
-        n = player->health;
-        if (n != player->flashHealth) {
-            if (n < player->flashHealth) {
-                player->flashAlpha += ((player->flashHealth - n) >> 8) * 5;
+        n = player->record.health;
+        if (n != player->record.hudMovers[12].handle) {
+            if (n < player->record.hudMovers[12].handle) {
+                player->record.hudMovers[12].alpha += ((player->record.hudMovers[12].handle - n) >> 8) * 5;
                 if (n == 0) {
-                    player->flashAlpha = 255.0f;
+                    player->record.hudMovers[12].alpha = 255.0f;
                 }
-                if (player->flashAlpha < 50.0f) {
-                    player->flashAlpha = 50.0f;
+                if (player->record.hudMovers[12].alpha < 50.0f) {
+                    player->record.hudMovers[12].alpha = 50.0f;
                 }
-                if (player->flashAlpha > 255.0f) {
-                    player->flashAlpha = 255.0f;
+                if (player->record.hudMovers[12].alpha > 255.0f) {
+                    player->record.hudMovers[12].alpha = 255.0f;
                 }
-                player->flashState = 2;
+                player->record.hudMovers[12].state = 2;
             }
-            player->flashHealth = n;
+            player->record.hudMovers[12].handle = n;
         }
         /* The two flash blocks keep the centre's x in y and its y in x. */
-        if (player->hurt > 0.0f) {
-            flashFade = player->flashAlpha - 12.0f;
+        if (player->record.cooldown > 0.0f) {
+            flashFade = player->record.hudMovers[12].alpha - 12.0f;
             fade = (flashFade < 0.0f) ? 0.0f : flashFade;
-            player->flashAlpha = fade;
-            if (player->fxFlags & 0x4000) {
+            player->record.hudMovers[12].alpha = fade;
+            if (player->record.reactionFlags & 0x4000) {
                 if (fade != 0.0f) {
                     r = 253.0f - (128.0f - fade * 0.512f);
                     g = 198.0f - fade * 0.792f;
@@ -205,26 +214,26 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     x + scaleY * g_hudSpriteHorizontalOffsets[cornerIndex + 4], sx,
                               scaleY * 1.5f, 1);
             }
-            player->flashState = 0;
+            player->record.hudMovers[12].state = 0;
         }
-        if (player->flashState == 2) {
-            flashFade2 = player->flashAlpha - 12.0f;
+        if (player->record.hudMovers[12].state == 2) {
+            flashFade2 = player->record.hudMovers[12].alpha - 12.0f;
             fade2 = (flashFade2 < 0.0f) ? 0.0f : flashFade2;
-            player->flashAlpha = fade2;
+            player->record.hudMovers[12].alpha = fade2;
             if (fade2 > 0.0f) {
                 y = view->viewLeft + view->viewWidth * 0.5f;
                 x = view->viewTop + view->viewHeight * 0.5f;
                 r = 253;
                 g = 0;
                 b = 0;
-                gDPSetEnvColor(g_displayListCursor++, (r), (g), (b), (player->flashAlpha));
+                gDPSetEnvColor(g_displayListCursor++, (r), (g), (b), (player->record.hudMovers[12].alpha));
                 for (cornerIndex = 0; cornerIndex < 4; cornerIndex++) {
                     OnScreen_DrawSpriteResource(520, cornerIndex, y + scaleX * g_hudSpriteVerticalOffsets[cornerIndex + 4],
                         x + scaleY * g_hudSpriteHorizontalOffsets[cornerIndex + 4], sx,
                                   scaleY * 1.5f, 1);
                 }
             } else {
-                player->flashState = 0;
+                player->record.hudMovers[12].state = 0;
             }
         }
         if (g_frontendCurrentVideoModeIndex == 0) {
@@ -235,26 +244,26 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
         scaleX = sx * kx;
         scaleY = sy * ky;
         if (g_gameSettings.local == 0) {
-            n = player->lives;
-            if (player->livesLast != n) {
-                OnScreen_StartMoverScript(&player->livesAnim, &g_hudLivesMoverScript);
-                player->livesLast = n;
+            n = player->record.respawnHealth;
+            if (player->record.hudMovers[4].handle != n) {
+                OnScreen_StartMoverScript(&player->record.hudMovers[4], &g_hudLivesMoverScript);
+                player->record.hudMovers[4].handle = n;
             }
-            if (player->livesAnim != 0 && player->livesShown != 0) {
-                x = player->livesX * sx + view->viewLeft;
-                y = player->livesY * sy + view->viewTop;
+            if (player->record.hudMovers[4].active != 0 && player->record.hudMovers[4].state != 0) {
+                x = player->record.hudMovers[4].x * sx + view->viewLeft;
+                y = player->record.hudMovers[4].y * sy + view->viewTop;
                 OnScreen_DrawSpriteResource(300, 0, x + sx * 18.0f, y + sy * 28.0f, sx, sy, 1);
                 OnScreen_DrawSpriteResource(502, 0, x, y, sx, sy, 1);
-                OnScreen_DrawSpriteNumber(player->lives, x + sx * 30.0f, y + sy * 24.0f, sx, sy, 1, 0, 0);
+                OnScreen_DrawSpriteNumber(player->record.respawnHealth, x + sx * 30.0f, y + sy * 24.0f, sx, sy, 1, 0, 0);
             }
-        } else if ((g_gameSettings.controllerMode == 1 || g_gameSettings.controllerMode == 4) && player->hideLives == 0) {
-            n = player->lifeCount - 1;
+        } else if ((g_gameSettings.controllerMode == 1 || g_gameSettings.controllerMode == 4) && player->record.computer == 0) {
+            n = player->record.countdown - 1;
             if (n < 0) {
                 n = 0;
             }
-            x = player->livesX * scaleX + view->viewLeft;
-            y = player->livesY * scaleY + view->viewTop;
-            Onscrn_SetupSpriteMode(player->alpha);
+            x = player->record.hudMovers[4].x * scaleX + view->viewLeft;
+            y = player->record.hudMovers[4].y * scaleY + view->viewTop;
+            Onscrn_SetupSpriteMode(player->record.hudMovers[9].alpha);
             OnScreen_DrawSpriteNumber(n, x, y + scaleY * 22.0f, scaleX, scaleY, 1, 0, 0);
             OnScreen_DrawSpriteResource(502, 0, x + scaleX * 20.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
             if (g_gameSettings.counters.enabled != 0) {
@@ -263,28 +272,28 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
         }
         if (hudRules()->state == 0 && g_gameSettings.local != 0) {
             if (hudRules()->teams != 0) {
-                if (player->owner->team != 0xFF) {
-                    score = hudRules()->scores[player->owner->team];
+                if (player->record.profile->team != 0xFF) {
+                    score = hudRules()->scores[player->record.profile->team];
                 } else {
                     score = 0;
                 }
             } else {
-                score = player->owner->score;
+                score = player->record.profile->roundTotals[2];
             }
             if (score < -99) {
                 score = -99;
             }
-            if (player->scoreLast != score) {
-                OnScreen_StartMoverScript(&player->scoreAnim, &g_hudScoreMoverScript);
-                player->scoreLast = score;
-                player->scoreFrame = 0;
+            if (player->record.hudMovers[9].handle != score) {
+                OnScreen_StartMoverScript(&player->record.hudMovers[9], &g_hudScoreMoverScript);
+                player->record.hudMovers[9].handle = score;
+                player->record.reservedWord11CC = 0;
             }
-            if (player->scoreState == 0) {
-                player->scoreState = 1;
+            if (player->record.hudMovers[9].state == 0) {
+                player->record.hudMovers[9].state = 1;
             }
-            player->scoreAnim = 1;
-            player->alpha = 255.0f;
-            if (player->scoreAnim != 0 && player->scoreState != 0) {
+            player->record.hudMovers[9].active = 1;
+            player->record.hudMovers[9].alpha = 255.0f;
+            if (player->record.hudMovers[9].active != 0 && player->record.hudMovers[9].state != 0) {
                 frames = 1;
                 if (g_gameSettings.counters.teams != 0) {
                     effectResource = Scene_StartWorldEffect(&g_world, 516, 0, 1);
@@ -295,14 +304,14 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     frames = (*effectResource != NULL) ? **effectResource : 1;
                     Cache_UnlockResource(0, effectResource);
                 }
-                x = player->scoreX * scaleX + view->viewLeft + view->viewWidth;
-                y = player->scoreY * scaleY + view->viewTop;
+                x = player->record.hudMovers[9].x * scaleX + view->viewLeft + view->viewWidth;
+                y = player->record.hudMovers[9].y * scaleY + view->viewTop;
                 if (x > 200.0f) {
                     x -= 12.0f;
                 }
-                Onscrn_SetupSpriteMode(player->alpha);
-                OnScreen_DrawSpriteNumber(player->scoreLast, x + scaleX * 48.0f, y + scaleY * 22.0f, scaleX, scaleY, 1, 0, 0);
-                if (player->scoreState < 2) {
+                Onscrn_SetupSpriteMode(player->record.hudMovers[9].alpha);
+                OnScreen_DrawSpriteNumber(player->record.hudMovers[9].handle, x + scaleX * 48.0f, y + scaleY * 22.0f, scaleX, scaleY, 1, 0, 0);
+                if ((u32)player->record.hudMovers[9].state < 2) {
                     if (hudRules()->enabled != 0) {
                         OnScreen_DrawSpriteResource(514, 0, x, y + scaleY * 11.0f, scaleX, scaleY * 1.5f, 1);
                     }
@@ -311,39 +320,39 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                     } else {
                         OnScreen_DrawSpriteResource(506, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
                     }
-                    player->nameHead = 0;
-                    player->nameTail = 0;
+                    player->record.reservedWord1338 = 0;
+                    player->record.reservedWord1334 = 0;
                     for (i = 0; i < 8; i++) {
-                        player->names[i] = NULL;
-                        player->nameFades[i] = 0xFF;
+                        player->record.reset12CC[i] = 0;
+                        player->record.reset12F4[i] = 0xFF;
                     }
                 } else {
-                    if (++player->scoreFrame >= frames * 4) {
-                        player->scoreFrame = 0;
-                        player->scoreState = 1;
-                        player->nameHead = 0;
-                        player->nameTail = 0;
+                    if (++player->record.reservedWord11CC >= frames * 4) {
+                        player->record.reservedWord11CC = 0;
+                        player->record.hudMovers[9].state = 1;
+                        player->record.reservedWord1338 = 0;
+                        player->record.reservedWord1334 = 0;
                         for (i = 0; i < 8; i++) {
-                            player->names[i] = NULL;
-                            player->nameFades[i] = 0xFF;
+                            player->record.reset12CC[i] = 0;
+                            player->record.reset12F4[i] = 0xFF;
                         }
                     }
                     if (hudRules()->enabled != 0) {
                         OnScreen_DrawSpriteResource(514, 0, x, y + scaleY * 11.0f, scaleX, scaleY * 1.5f, 1);
                     }
                     if (hudRules()->teams != 0) {
-                        OnScreen_DrawSpriteResource(516, player->scoreFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(516, player->record.reservedWord11CC % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     } else {
-                        OnScreen_DrawSpriteResource(506, player->scoreFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(506, player->record.reservedWord11CC % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     }
                     OnScreen_SetupTextRendering();
                     OnScreen_SetTextScale(1.0f, 1.0f);
                     if (g_gameSettings.counters.enabled == 0) {
                         /* Names scroll right to left, each fading out in steps of 6. */
-                        for (i = player->nameHead; i >= player->nameTail; i--) {
-                            if (player->names[i] != NULL) {
+                        for (i = player->record.reservedWord1338; i >= player->record.reservedWord1334; i--) {
+                            if (player->record.reset12CC[i] != NULL) {
                                 if (g_frontendCurrentVideoModeIndex == 0 && g_playerWeaponClassMode == 1) {
                                     nameZoom = 0.75f;
                                     indent = 15;
@@ -352,31 +361,31 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                                     indent = 0;
                                 }
                                 scaleX *= nameZoom;
-                                Libc_FormatString(text, s_hudPlayerNameFormat, player->names[i]->owner->name);
+                                Libc_FormatString(text, s_hudPlayerNameFormat, ((Player *)player->record.reset12CC[i])->profile->name);
                                 OnScreen_SetTextColors(0, 0, 0, 1, 1, 1);
                                 textScale = g_gameSession.hud.width * 0.5f * scaleX * OnScreen_GetGlyphWidth();
                                 scaleY *= nameZoom;
                                 lineWidth = Menu_MeasureLine(text, textScale, OnScreen_GetGlyphWidth());
-                                player->nameWidths[i] = lineWidth;
+                                ((HudTickerWords *)player)->nameWidths[i] = lineWidth;
                                 width = lineWidth;
-                                for (j = player->nameHead; i < j; j--) {
-                                    width += player->nameWidths[j] + 8;
+                                for (j = player->record.reservedWord1338; i < j; j--) {
+                                    width += ((HudTickerWords *)player)->nameWidths[j] + 8;
                                 }
                                 left = (x - 12.0f) + indent;
                                 top = y + 4.0f;
                                 Onscrn_DrawText(text, left - width + 2, (top + 2) + scaleY * 16.0f,
-                                              player->nameFades[i], 0, 0, scaleX * 0.5f, scaleY);
-                                if (player->names[i] == player) {
+                                              player->record.reset12F4[i], 0, 0, scaleX * 0.5f, scaleY);
+                                if (player->record.reset12CC[i] == (s32)player) {
                                     OnScreen_SetTextColors(0xFF, 0, 0, 1, 1, 1);
                                 } else {
                                     OnScreen_SetTextColors(0xFF, 0xFF, 0xFF, 1, 1, 1);
                                 }
-                                Onscrn_DrawText(text, left - width, top + scaleY * 16.0f, player->nameFades[i], 0, 0,
+                                Onscrn_DrawText(text, left - width, top + scaleY * 16.0f, player->record.reset12F4[i], 0, 0,
                                               scaleX * 0.5f, scaleY);
-                                player->nameFades[i] -= 6;
-                                if (player->nameFades[i] < 0) {
-                                    player->nameFades[i] = 0;
-                                    player->nameTail = (player->nameTail + 1) % 8;
+                                player->record.reset12F4[i] -= 6;
+                                if (player->record.reset12F4[i] < 0) {
+                                    player->record.reset12F4[i] = 0;
+                                    player->record.reservedWord1334 = (player->record.reservedWord1334 + 1) % 8;
                                 }
                                 scaleX /= nameZoom;
                                 scaleY /= nameZoom;
@@ -386,19 +395,19 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                 }
             }
             if (hudRules()->m_bFragTagOn != 0) {
-                n = player->owner->count;
-                if (player->countLast != n) {
-                    OnScreen_StartMoverScript(&player->countAnim, &g_hudCountMoverScript);
-                    if (player->countLast == -1) {
-                        player->countState = 1;
+                n = player->record.profile->roundTotals[3];
+                if (player->record.hudMovers[10].handle != n) {
+                    OnScreen_StartMoverScript(&player->record.hudMovers[10], &g_hudCountMoverScript);
+                    if (player->record.hudMovers[10].handle == -1) {
+                        player->record.hudMovers[10].state = 1;
                     }
-                    player->countLast = n;
+                    player->record.hudMovers[10].handle = n;
                 }
-                if (player->countState == 0) {
-                    player->countState = 1;
+                if (player->record.hudMovers[10].state == 0) {
+                    player->record.hudMovers[10].state = 1;
                 }
-                player->countAnim = 1;
-                if (player->countState != 0) {
+                player->record.hudMovers[10].active = 1;
+                if (player->record.hudMovers[10].state != 0) {
                     n = 1;
                     effectResource = Scene_StartWorldEffect(&g_world, 509, 0, 1);
                     if (effectResource != NULL) {
@@ -407,43 +416,43 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                         }
                         Cache_UnlockResource(0, effectResource);
                     }
-                    x = player->countX * scaleX + view->viewLeft + view->viewWidth;
-                    y = player->countY * scaleY + view->viewTop;
+                    x = player->record.hudMovers[10].x * scaleX + view->viewLeft + view->viewWidth;
+                    y = player->record.hudMovers[10].y * scaleY + view->viewTop;
                     if (x > 200.0f) {
                         x -= 12.0f;
                     }
-                    Onscrn_SetupSpriteMode(player->alpha);
-                    OnScreen_DrawSpriteNumber(player->owner->count, x + scaleX * 48.0f, y + scaleY * 20.0f, scaleX, scaleY, 1,
+                    Onscrn_SetupSpriteMode(player->record.hudMovers[9].alpha);
+                    OnScreen_DrawSpriteNumber(player->record.profile->roundTotals[3], x + scaleX * 48.0f, y + scaleY * 20.0f, scaleX, scaleY, 1,
                                   0, 0);
-                    if (player->countState < 2) {
+                    if ((u32)player->record.hudMovers[10].state < 2) {
                         OnScreen_DrawSpriteResource(509, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY, 1);
                     } else {
-                        if (++player->countFrame >= n * 4) {
-                            player->countFrame = 0;
-                            player->countState = 1;
+                        if (++((HudTickerWords *)player)->countFrame >= n * 4) {
+                            ((HudTickerWords *)player)->countFrame = 0;
+                            player->record.hudMovers[10].state = 1;
                         }
-                        OnScreen_DrawSpriteResource(509, player->countFrame % n, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX,
+                        OnScreen_DrawSpriteResource(509, ((HudTickerWords *)player)->countFrame % n, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX,
                                       scaleY, 1);
                     }
                 }
             } else if (hudRules()->m_bCTFOn != 0) {
-                if (player->owner->team != 0xFF) {
-                    score = hudRules()->counts[player->owner->team];
+                if (player->record.profile->team != 0xFF) {
+                    score = hudRules()->counts[player->record.profile->team];
                 } else {
                     score = 0;
                 }
-                if (player->squadLast != score) {
-                    OnScreen_StartMoverScript(&player->squadAnim, &g_hudSquadMoverScript);
-                    if (player->squadLast == -1) {
-                        player->squadState = 1;
+                if (player->record.hudMovers[11].handle != score) {
+                    OnScreen_StartMoverScript(&player->record.hudMovers[11], &g_hudSquadMoverScript);
+                    if (player->record.hudMovers[11].handle == -1) {
+                        player->record.hudMovers[11].state = 1;
                     }
-                    player->squadLast = score;
+                    player->record.hudMovers[11].handle = score;
                 }
-                if (player->squadState == 0) {
-                    player->squadState = 1;
+                if (player->record.hudMovers[11].state == 0) {
+                    player->record.hudMovers[11].state = 1;
                 }
-                player->squadAnim = 1;
-                if (player->squadState != 0) {
+                player->record.hudMovers[11].active = 1;
+                if (player->record.hudMovers[11].state != 0) {
                     frames = 1;
                     effectResource = Scene_StartWorldEffect(&g_world, 513, 0, 1);
                     if (effectResource != NULL) {
@@ -452,86 +461,86 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
                         }
                         Cache_UnlockResource(0, effectResource);
                     }
-                    x = player->squadX * scaleX + view->viewLeft + view->viewWidth;
-                    y = player->squadY * scaleY + view->viewTop;
+                    x = player->record.hudMovers[11].x * scaleX + view->viewLeft + view->viewWidth;
+                    y = player->record.hudMovers[11].y * scaleY + view->viewTop;
                     if (x > 200.0f) {
                         x -= 12.0f;
                     }
-                    Onscrn_SetupSpriteMode(player->alpha);
+                    Onscrn_SetupSpriteMode(player->record.hudMovers[9].alpha);
                     OnScreen_DrawSpriteNumber(score, x + scaleX * 48.0f, y + scaleY * 20.0f, scaleX, scaleY, 1, 0, 0);
-                    if (player->squadState < 2) {
+                    if ((u32)player->record.hudMovers[11].state < 2) {
                         OnScreen_DrawSpriteResource(513, 0, x + scaleX * 8.0f, y + scaleY * 16.0f, scaleX, scaleY * 1.5f, 1);
                     } else {
-                        if (++player->squadFrame >= frames * 4) {
-                            player->squadFrame = 0;
-                            player->squadState = 1;
+                        if (++((HudTickerWords *)player)->squadFrame >= frames * 4) {
+                            ((HudTickerWords *)player)->squadFrame = 0;
+                            player->record.hudMovers[11].state = 1;
                         }
-                        OnScreen_DrawSpriteResource(513, player->squadFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
+                        OnScreen_DrawSpriteResource(513, ((HudTickerWords *)player)->squadFrame % frames, x + scaleX * 8.0f, y + scaleY * 16.0f,
                                       scaleX, scaleY * 1.5f, 1);
                     }
                 }
             }
         }
-        if (player->fxFlags & 0x10000) {
-            level = player->fxTime;
-            if (level != player->iconLast) {
-                player->iconState = 2;
-                player->iconLast = level;
+        if (player->record.reactionFlags & 0x10000) {
+            level = player->record.fxTime;
+            if (level != player->record.hudMovers[13].handle) {
+                player->record.hudMovers[13].state = 2;
+                player->record.hudMovers[13].handle = level;
             }
-            if (player->iconState == 2) {
-                iconFade = player->fxTime * 5.0f;
+            if (player->record.hudMovers[13].state == 2) {
+                iconFade = player->record.fxTime * 5.0f;
                 icon = (iconFade > 255.0f) ? 255.0f : iconFade;
-                player->iconAlpha = icon;
+                player->record.hudMovers[13].alpha = icon;
                 if (icon > 0.0f) {
                     x = view->viewLeft + view->viewWidth * 0.5f;
                     y = view->viewTop + view->viewHeight * 0.5f;
                     Onscrn_SetupSpriteMode(icon);
                     OnScreen_DrawSpriteResource(521, 0, x - scaleX * 31.0f, y - scaleY * 32.0f, scaleX, scaleY, 1);
                 } else {
-                    player->iconState = 0;
+                    player->record.hudMovers[13].state = 0;
                 }
             }
         }
-        if ((player->fxFlags != 0 && player->fxFlags < 0x2000) || player->boost > 0.0f) {
-            level = player->fxTime;
-            if (level != player->statusLast || player->boost > 0.0f) {
-                player->statusState = 2;
-                player->statusLast = level;
+        if ((player->record.reactionFlags != 0 && player->record.reactionFlags < 0x2000) || player->record.pending > 0.0f) {
+            level = player->record.fxTime;
+            if (level != player->record.hudMovers[14].handle || player->record.pending > 0.0f) {
+                player->record.hudMovers[14].state = 2;
+                player->record.hudMovers[14].handle = level;
             }
-            if (player->statusState == 2) {
-                if (player->fxFlags & 0x20) {
-                    if (player->fxStage == 2) {
-                        status = 255.0f - player->fxTime * 1.7f;
+            if (player->record.hudMovers[14].state == 2) {
+                if (player->record.reactionFlags & 0x20) {
+                    if (player->record.fxStage == 2) {
+                        status = 255.0f - player->record.fxTime * 1.7f;
                         if (status < 0.0f) {
                             status = 0.0f;
                         }
-                        player->statusAlpha = status;
-                    } else if (player->fxStage == 3) {
-                        player->statusAlpha = 0.0f;
+                        player->record.hudMovers[14].alpha = status;
+                    } else if (player->record.fxStage == 3) {
+                        player->record.hudMovers[14].alpha = 0.0f;
                     } else {
-                        player->statusAlpha = 255.0f;
+                        player->record.hudMovers[14].alpha = 255.0f;
                     }
-                } else if (player->fxTime > 0.0f) {
-                    player->statusAlpha = (player->fxTime * 5.0f > 255.0f) ? 255.0f : player->fxTime * 5.0f;
-                } else if (player->boost > 0.0f) {
-                    player->statusAlpha = 255.0f;
+                } else if (player->record.fxTime > 0.0f) {
+                    player->record.hudMovers[14].alpha = (player->record.fxTime * 5.0f > 255.0f) ? 255.0f : player->record.fxTime * 5.0f;
+                } else if (player->record.pending > 0.0f) {
+                    player->record.hudMovers[14].alpha = 255.0f;
                 }
-                if (player->statusAlpha > 0.0f) {
+                if (player->record.hudMovers[14].alpha > 0.0f) {
                     x = view->viewLeft + view->viewWidth;
                     y = view->viewTop + view->viewHeight;
                     level = 0;
-                    if (player->boost > 0.0f) {
+                    if (player->record.pending > 0.0f) {
                         level = 1;
                     }
-                    Onscrn_SetupSpriteMode(player->statusAlpha);
+                    Onscrn_SetupSpriteMode(player->record.hudMovers[14].alpha);
                     OnScreen_DrawSpriteResource(524, level, x - scaleX * 70.0f, y - scaleY * 140.0f, scaleX, scaleY, 1);
                 } else {
                     /* Clears the icon state, not the status state. */
-                    player->iconState = 0;
+                    player->record.hudMovers[13].state = 0;
                 }
             }
         }
-        zoom = player->zoom;
+        zoom = player->record.reserve;
         if (zoom < 1.0f) {
             step = (1.0f - g_playerReserveBounds_de[1]) * 0.25f;
             y = view->viewTop + view->viewHeight;
@@ -564,10 +573,10 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
             Onscrn_SetupSpriteMode(0xFF);
             OnScreen_DrawSpriteResource(522, level, x + scaleX * 10.0f, y - scaleY * 140.0f, scaleX, scaleY, 1);
         }
-        if (player->weapon == 12 && player->kind != g_fragTagModelId) {
+        if (player->record.selectedAction == 12 && player->record.objectId != g_fragTagModelId) {
             ammo = 3 - Particle_CountOwnerListOneEffects(&g_actorParticleEffectSystem[0], player);
-            if (player->ammo < ammo) {
-                ammo = player->ammo;
+            if (player->record.ammo[2] < ammo) {
+                ammo = player->record.ammo[2];
             }
             x = view->viewLeft + view->viewWidth * 0.5f;
             y = view->viewTop + view->viewHeight * 0.5f;
@@ -577,10 +586,10 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
             }
         }
         if (hudRules()->state == 0) {
-            if (player->owner->active == 1 && hudRules()->m_bFragTagOn != 0) {
+            if (player->record.profile->bonus == 1 && hudRules()->m_bFragTagOn != 0) {
                 Playerai_DrawHudSprite1FC(player, view);
             }
-            if (hudRules()->state == 0 && hudRules()->m_bCTFOn != 0 && player->owner->active != 0) {
+            if (hudRules()->state == 0 && hudRules()->m_bCTFOn != 0 && player->record.profile->bonus != 0) {
                 Playerai_DrawHudSprite201(player, view);
             }
         }
@@ -600,37 +609,39 @@ void Player_DrawHeadsUpDisplay(Shared_HudPlayer *player, GameplayCamera *view) {
  *    sway and zoom to Gsky_SetPlayerViewInputs. Mode 2 orbits the body, adjusting the debug orbit globals from
  *    input bits 0x100, 0x200, 0x400 and 0x800. Then updates the view projection. Always calls
  *    Playerai_UpdateAimAndLockMarker.
- * @param player Player view of camera mode, view, angles, sway, eye offsets and input.
- * @param body Body view supplying position, heading, rotation and room.
+ * @param playerView Player record with camera mode, view, angles, sway, eye offsets and input.
+ * @param bodyView Player record supplying position, heading, rotation and room.
  */
-void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeaponsUpdatePlayerCamera *body) {
+void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *playerView, BodyWeaponsUpdatePlayerCamera *bodyView) {
+    Player *player = (Player *)playerView;
+    Player *body = (Player *)bodyView;
     void *view;
     f32 angle;
     f32 x;
     view = player->view;
     if (view != 0) {
-        if (player->cameraMode == 1) {
-            Gsky_SetPlayerViewInputs(view, 0, body->heading, player->angles[0] + player->sway[0] - player->pitchBase,
-                          player->angles[1] + player->sway[1], player->angles[2] + player->sway[2],
-                          body->x + player->eye[0], body->y, body->z + player->eye[2],
-                          ((player->eye[1] + player->eyeOffset - player->crouch - player->duck) < (40.96f) ? (40.96f)
-                              : (player->eye[1] + player->eyeOffset - player->crouch - player->duck)),
-                              body->rotation, body->room, player->zoom,
+        if (player->actorState == 1) {
+            Gsky_SetPlayerViewInputs(view, 0, body->heading, player->pitchOffset + player->sway[0] - player->pitchBias,
+                          player->kickYaw + player->sway[1], player->lean + player->sway[2],
+                          body->pos.x + player->sideOffset, body->pos.y, body->pos.z + player->forwardOffset,
+                          ((player->baseHeight + player->cameraOffset - player->crouchDepth - player->eyeOffset) < (40.96f) ? (40.96f)
+                              : (player->baseHeight + player->cameraOffset - player->crouchDepth - player->eyeOffset)),
+                              *(Shared_Quad *)&body->orientation, (s32)body->model14, player->chargeBlend,
                           3.0f);
-        } else if (player->cameraMode == 2) {
-            if (player->input & 0x200) {
+        } else if (player->actorState == 2) {
+            if (player->inputFlags & 0x200) {
                 g_playerDebugThrowHeadingOffset += 0.06981318f;
-            } else if (player->input & 0x100) {
+            } else if (player->inputFlags & 0x100) {
                 g_playerDebugThrowHeadingOffset -= 0.06981318f;
-            } else if (player->input & 0x800) {
+            } else if (player->inputFlags & 0x800) {
                 g_playerDebugThrowDistance -= 4.096f;
-            } else if (player->input & 0x400) {
+            } else if (player->inputFlags & 0x400) {
                 g_playerDebugThrowDistance += 4.096f;
             }
             angle = body->heading + g_playerDebugThrowHeadingOffset;
-            x = body->x + g_playerDebugThrowDistance * Gu_Sinf(angle);
-            Gsky_SetPlayerViewInputs(view, 1, angle, 0.0f, 0.0f, 0.0f, x, body->y + 81.92f,
-                          body->z + g_playerDebugThrowDistance * Math_Cosf(angle), 0.0f, body->rotation, body->room,
+            x = body->pos.x + g_playerDebugThrowDistance * Gu_Sinf(angle);
+            Gsky_SetPlayerViewInputs(view, 1, angle, 0.0f, 0.0f, 0.0f, x, body->pos.y + 81.92f,
+                          body->pos.z + g_playerDebugThrowDistance * Math_Cosf(angle), 0.0f, *(Shared_Quad *)&body->orientation, (s32)body->model14,
                           0.0f, 3.0f);
         }
         Camera_UpdateViewProjectionAndEffects(view);
@@ -1900,42 +1911,42 @@ s32 Player_TryEnterHitReactionState(void *player, void *bodyActor) {
  *    other than the selected actor, which must be set. An active actor gets velocity from the player's speed and
  *    angle, timer -1 and state 52 (flag 0x200 too if the selected actor's kind is 46), with a heavy shake;
  *    otherwise only a light shake starts.
- * @param playerObject Player viewed as ThrowPlayer.
+ * @param playerObject Player record of the thrower.
  * @param positionObject Position and facing angle of the player.
  * @param stateFlags Unused.
  * @return 1 when the contact was handled, otherwise 0.
  */
 s32 Player_TryThrowSelectedActor(void *playerObject, void *positionObject, s32 *stateFlags) {
-    ThrowPlayer *player = playerObject;
-    ThrowPosition *position = positionObject;
-    ThrowActor *actor, *selected;
+    Player *player = playerObject;
+    LevelActor *position = positionObject;
+    LevelActor *actor, *selected;
     s32 kind;
     f32 offset, scale, xSpeed, angle;
     { void *object = g_currentActorInstance.instance0; actor = object; }
-    if (!(player->flags & 0x8000)) goto invalid;
+    if (!(player->sequenceFlags & 0x8000)) goto invalid;
     if (!actor) return 0;
-    selected = player->selected;
+    selected = (LevelActor *)player->mount;
     if (actor == selected) goto invalid;
-    if (actor->category != 1) return 0;
+    if (actor->kind != 1) return 0;
     kind = actor->definition->kind;
     if (kind != 1 || !selected) return 0;
-    if (actor->state.active) {
-        angle = position->angle;
+    if (actor->active) {
+        angle = position->yaw;
         offset = g_playerThrowHeightOffset;
-        xSpeed = player->speed * Gu_Sinf(angle + offset);
+        xSpeed = player->stick * Gu_Sinf(angle + offset);
         scale = g_playerThrowForwardScale;
-        actor->vx = xSpeed * scale;
-        actor->vy = player->speed * g_playerThrowVerticalSpeedScale;
-        actor->vz = player->speed * Math_Cosf(position->angle + offset) * scale;
-        if (player->effect)
-            Gsky_StartScaledShake(player->effect, g_playerHeavyThrowShakeStrength, 100.0f, g_playerHeavyThrowShakeStrength,
-                g_playerHeavyThrowShakeDuration, kind, position->pos);
-        if (selected->state.kind == 46) actor->state.flags |= 0x200;
-        actor->state.timer = -1;
-        Actor_RequestActorState(actor, &actor->state, 52);
-    } else if (player->effect)
-        Gsky_StartScaledShake(player->effect, g_playerLightThrowShakeStrength, 60.0f, g_playerLightThrowShakeStrength,
-            g_playerLightThrowShakeDuration, kind, position->pos);
+        actor->position1.x = xSpeed * scale;
+        actor->position1.y = player->stick * g_playerThrowVerticalSpeedScale;
+        actor->position1.z = player->stick * Math_Cosf(position->yaw + offset) * scale;
+        if (player->camera)
+            Gsky_StartScaledShake(player->camera, g_playerHeavyThrowShakeStrength, 100.0f, g_playerHeavyThrowShakeStrength,
+                g_playerHeavyThrowShakeDuration, kind, position->position0);
+        if (selected->animationMarker == 46) actor->behaviorFlags |= 0x200;
+        actor->animationState = -1;
+        Actor_RequestActorState(actor, &actor->behaviorFlags, 52);
+    } else if (player->camera)
+        Gsky_StartScaledShake(player->camera, g_playerLightThrowShakeStrength, 60.0f, g_playerLightThrowShakeStrength,
+            g_playerLightThrowShakeDuration, kind, position->position0);
     return 1;
 invalid:
     return 0;

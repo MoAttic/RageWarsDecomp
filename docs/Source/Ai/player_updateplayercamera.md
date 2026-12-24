@@ -32,6 +32,18 @@ Behavior:
 
 - Ammo limits of a character come from intelligence.ammoMax.
 
+### struct Shared_HudPlayer
+
+```c
+struct Shared_HudPlayer
+```
+
+Player record as the display's prototype names it.
+
+Behavior:
+
+- Player_DrawHeadsUpDisplay reads and updates the viewer's state through record.
+
 ### struct ViewTuning
 
 ```c
@@ -70,7 +82,7 @@ Behavior:
 
 Parameters:
 
-- `player`: HUD record of the player; animation and counter fields are updated.
+- `player`: Player record of the viewer; animation and counter fields are updated.
 - `view`: Camera whose viewport rectangle places and scales the display.
 
 Note: When the status icon fades out, the code clears iconState rather than statusState.
@@ -78,7 +90,7 @@ Note: When the status icon fades out, the code clears iconState rather than stat
 ### Player_UpdatePlayerCamera
 
 ```c
-void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *player, BodyWeaponsUpdatePlayerCamera *body);
+void Player_UpdatePlayerCamera(PlayerWeaponsUpdatePlayerCamera *playerView, BodyWeaponsUpdatePlayerCamera *bodyView);
 ```
 
 Positions a player's view camera for this frame and refreshes aim and lock-on display state.
@@ -89,8 +101,8 @@ Behavior:
 
 Parameters:
 
-- `player`: Player view of camera mode, view, angles, sway, eye offsets and input.
-- `body`: Body view supplying position, heading, rotation and room.
+- `playerView`: Player record with camera mode, view, angles, sway, eye offsets and input.
+- `bodyView`: Player record supplying position, heading, rotation and room.
 
 ### Player_UpdateHealthRegeneration
 
@@ -267,7 +279,7 @@ Behavior:
 
 Parameters:
 
-- `playerObject`: Player viewed as ThrowPlayer.
+- `playerObject`: Player record of the thrower.
 - `positionObject`: Position and facing angle of the player.
 - `stateFlags`: Unused.
 

@@ -1308,8 +1308,8 @@ s32 Cbarrel_TestFlaggedAimObstruction(LevelActor *probingActor, void *trackerSta
 
     __builtin_memcpy(saved, probingActor, sizeof(saved));
     scale = g_barrelFlaggedAimProbeScale;
-    ((DraftAimPlayer *)probingActor)->position.y += Gobjinst_GetActorHeight(probingActor) * scale;
-    ((DraftAimPlayer *)probingActor)->position.y += ((DraftAimPlayer *)probingActor)->height;
+    ((LevelActor *)probingActor)->position0.y += Gobjinst_GetActorHeight(probingActor) * scale;
+    ((LevelActor *)probingActor)->position0.y += ((LevelActor *)probingActor)->eyeHeight;
 
     desired = ((LevelActor *)(target))->position0;
     desired.y += Gobjinst_GetActorHeight(target) * scale;

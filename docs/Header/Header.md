@@ -1095,28 +1095,13 @@ Page: [mtx](../Include/Common/mtx.md)
 
 Page: [multiplayeroptions](../Include/Common/multiplayeroptions.md)
 
-- [multiplayeroptions struct BodyPlayerUpdateStandingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatestandingstate): No docblock yet.
-- [multiplayeroptions struct BodyPlayerUpdateWadingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatewadingstate): No docblock yet.
-- [multiplayeroptions struct BodyPlayerUpdateFloatingState](../Include/Common/multiplayeroptions.md#struct-bodyplayerupdatefloatingstate): No docblock yet.
-- [multiplayeroptions struct Tuning](../Include/Common/multiplayeroptions.md#struct-tuning): No docblock yet.
-- [multiplayeroptions struct ActorHealthDefinition](../Include/Common/multiplayeroptions.md#struct-actorhealthdefinition): No docblock yet.
-- [multiplayeroptions struct PickupHealthActorDefinition](../Include/Common/multiplayeroptions.md#struct-pickuphealthactordefinition): No docblock yet.
-- [multiplayeroptions struct MovementDescriptor](../Include/Common/multiplayeroptions.md#struct-movementdescriptor): No docblock yet.
-- [multiplayeroptions struct PlayerWeaponsUpdatePlayerCamera](../Include/Common/multiplayeroptions.md#struct-playerweaponsupdateplayercamera): No docblock yet.
-- [multiplayeroptions struct BodyWeaponsUpdatePlayerCamera](../Include/Common/multiplayeroptions.md#struct-bodyweaponsupdateplayercamera): No docblock yet.
-- [multiplayeroptions struct PlayerViewSavedBytes](../Include/Common/multiplayeroptions.md#struct-playerviewsavedbytes): No docblock yet.
-- [multiplayeroptions struct Shared_HudOwner](../Include/Common/multiplayeroptions.md#struct-shared_hudowner): No docblock yet.
-- [multiplayeroptions struct Shared_HudPlayer](../Include/Common/multiplayeroptions.md#struct-shared_hudplayer): No docblock yet.
-- [multiplayeroptions struct SharedMovement](../Include/Common/multiplayeroptions.md#struct-sharedmovement): No docblock yet.
-- [multiplayeroptions struct DraftAimPlayer](../Include/Common/multiplayeroptions.md#struct-draftaimplayer): No docblock yet.
-- [multiplayeroptions struct DraftAimWeapon](../Include/Common/multiplayeroptions.md#struct-draftaimweapon): No docblock yet.
-- [multiplayeroptions struct ThrowDefinition](../Include/Common/multiplayeroptions.md#struct-throwdefinition): No docblock yet.
-- [multiplayeroptions struct ThrowState](../Include/Common/multiplayeroptions.md#struct-throwstate): No docblock yet.
-- [multiplayeroptions struct ThrowActor](../Include/Common/multiplayeroptions.md#struct-throwactor): No docblock yet.
-- [multiplayeroptions struct ThrowPlayer](../Include/Common/multiplayeroptions.md#struct-throwplayer): No docblock yet.
-- [multiplayeroptions struct ThrowPosition](../Include/Common/multiplayeroptions.md#struct-throwposition): No docblock yet.
-- [multiplayeroptions struct PowerHudAnimation](../Include/Common/multiplayeroptions.md#struct-powerhudanimation): No docblock yet.
-- [multiplayeroptions struct PowerHudPlayer](../Include/Common/multiplayeroptions.md#struct-powerhudplayer): No docblock yet.
+- [multiplayeroptions struct SharedMovement](../Include/Common/multiplayeroptions.md#struct-sharedmovement): Movement tuning of one movement mode.
+- [multiplayeroptions struct Tuning](../Include/Common/multiplayeroptions.md#struct-tuning): Movement tuning read by the climb and swim states.
+- [multiplayeroptions struct ActorHealthDefinition](../Include/Common/multiplayeroptions.md#struct-actorhealthdefinition): Actor definition that carries a health word.
+- [multiplayeroptions struct PickupHealthActorDefinition](../Include/Common/multiplayeroptions.md#struct-pickuphealthactordefinition): Pickup definition that carries a health half word.
+- [multiplayeroptions struct MovementDescriptor](../Include/Common/multiplayeroptions.md#struct-movementdescriptor): Character definition as read by movement and pickup setup.
+- [multiplayeroptions struct DraftAimWeapon](../Include/Common/multiplayeroptions.md#struct-draftaimweapon): Leading part of a weapon information record.
+- [multiplayeroptions struct HudTickerWords](../Include/Common/multiplayeroptions.md#struct-hudtickerwords): Words the heads up display keeps in the player record beyond those the record names.
 
 ## Include/Common/name.h
 
