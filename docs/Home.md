@@ -144,7 +144,6 @@
   - [menu_match_globals](Include/Common/menu_match_globals.md): 2 types, 0 functions
   - [menu_model_preview](Include/Common/menu_model_preview.md): 3 types, 0 functions
   - [menu_options_and_results](Include/Common/menu_options_and_results.md): 3 types, 0 functions
-  - [menu_overlay](Include/Common/menu_overlay.md): 5 types, 0 functions
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
   - [menu_screen_setup](Include/Common/menu_screen_setup.md): 3 types, 0 functions
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
@@ -701,12 +700,12 @@
       - [scenariosetupscreen](Source/Ui/Tsmos/Screens/scenariosetupscreen.md): 2 types, 48 functions
     - Smp
       - [linked](Source/Ui/Tsmos/Smp/linked.md): 0 types, 9 functions
-      - [smp_button](Source/Ui/Tsmos/Smp/smp_button.md): 0 types, 21 functions
+      - [smp_button](Source/Ui/Tsmos/Smp/smp_button.md): 1 type, 21 functions
       - [smp_fade](Source/Ui/Tsmos/Smp/smp_fade.md): 0 types, 3 functions
       - [smp_flicker](Source/Ui/Tsmos/Smp/smp_flicker.md): 0 types, 11 functions
       - [smp_frameanim](Source/Ui/Tsmos/Smp/smp_frameanim.md): 1 type, 15 functions
       - [smp_list](Source/Ui/Tsmos/Smp/smp_list.md): 0 types, 7 functions
-      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 1 type, 31 functions
+      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 3 types, 31 functions
       - [smp_slider](Source/Ui/Tsmos/Smp/smp_slider.md): 0 types, 17 functions
   - XFiles
     - [x_math](Source/Ui/XFiles/x_math.md): 3 types, 109 functions

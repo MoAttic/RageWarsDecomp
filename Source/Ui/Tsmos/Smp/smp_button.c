@@ -13,6 +13,20 @@
 #include "Ui/Tsmos/Smp/smp_button.h"
 
 /**
+ * Button controller widget that wraps another widget of a screen.
+ *
+ * @behavior The button code allocates one of these, puts it in the wrapped widget's place in the tree and lets it handle the focus events.
+ * @invariant The block is 68 bytes: the widget head, the linked screen id and the event handler.
+ */
+struct SmpButtonWrapper {
+    struct Widget widget; /* 0x00: tree links, id, kind, geometry and navigation links */
+    s32 linkedScreen; /* 0x3C: screen the default select action opens when widget flag 0x10 is set, 0 for none */
+    MenuElementHandler handler; /* 0x40: the widget's own event handler, or 0 */
+};
+
+typedef struct SmpButtonWrapper SmpButtonWrapper;
+
+/**
  * Wraps a widget of the current menu screen in a list controller that shows one of up to 10 text entries in a separate item widget.
  *
  * @behavior Allocates and zeroes a 280-byte kind 2916 widget, copies the header and instance words of the source widget into it, starts it with no entries and index 0, puts it in the source's place in the tree with the source as its child, sets the source's resource id to -1 and redirects tree links that pointed at the source.
@@ -278,19 +292,19 @@ void SmpButton_RegisterButtonClass(void) {
  * @hazard The lookup and the allocation are not checked for null.
  */
 void SmpButton_WrapButtonWidget(s32 widgetResourceId) {
-    RecordSmpButtonWrapButtonWidget *source;
+    SmpButtonWrapper *source;
     void *context;
-    RecordSmpButtonWrapButtonWidget *result;
+    SmpButtonWrapper *result;
 
     source = Node_FindWidgetByResourceId(Node_GetScreenData(GetMenuScreenOwner()), widgetResourceId & 0xFFFF);
     context = Node_GetScreenData(GetMenuScreenOwner());
     result = Cache_AllocateMemory(68);
     XPlus_FillBytes(result, 0, 68);
     *(Header44 *)result = *(Header44 *)source;
-    result->kind = 2913;
-    *(InstanceHdr *)&result->fields_2C = *(InstanceHdr *)&source->fields_2C;
+    result->widget.kind = 2913;
+    *(InstanceHdr *)&result->widget.links = *(InstanceHdr *)&source->widget.links;
     Node_WrapNodeInParent(source, result);
-    source->resource = -1;
+    source->widget.id = -1;
     Node_ReplaceNodeRefs(context, source, result);
 }
 
@@ -301,21 +315,21 @@ void SmpButton_WrapButtonWidget(s32 widgetResourceId) {
  * @param source Widget on the current menu screen.
  * @hazard The allocation is not checked for null.
  */
-void SmpButton_EnsureButtonWrapper(RecordSmpButtonEnsureButtonWrapper *source) {
+void SmpButton_EnsureButtonWrapper(SmpButtonWrapper *source) {
     void *context;
-    RecordSmpButtonEnsureButtonWrapper *result;
+    SmpButtonWrapper *result;
 
-    if (source->kind == 2913) {
+    if (source->widget.kind == 2913) {
         return;
     }
     context = Node_GetScreenData(GetMenuScreenOwner());
     result = Cache_AllocateMemory(68);
     XPlus_FillBytes(result, 0, 68);
     *(Header44 *)result = *(Header44 *)source;
-    result->kind = 2913;
-    *(InstanceHdr *)&result->fields_2C = *(InstanceHdr *)&source->fields_2C;
+    result->widget.kind = 2913;
+    *(InstanceHdr *)&result->widget.links = *(InstanceHdr *)&source->widget.links;
     Node_WrapNodeInParent(source, result);
-    source->resource = -1;
+    source->widget.id = -1;
     Node_ReplaceNodeRefs(context, source, result);
 }
 
@@ -427,10 +441,10 @@ s32 SmpButton_DimButtonItemsWithSound(struct MenuWidget *button) {
     node = button->child;
     if (node != 0) {
         do {
-            if ((u16)((NodeMenuCreateOverlayNode *)node)->kind != 8) {
-                ((NodeMenuCreateOverlayNode *)node)->alpha = 100;
+            if (((struct MenuWidget *)node)->kind != 8) {
+                ((struct MenuWidget *)node)->alpha = 100;
             }
-            node = (NodeMenuCreateOverlayNode *)((NodeMenuCreateOverlayNode *)node)->words_00[1];
+            node = ((struct MenuWidget *)node)->sibling;
         } while (node != 0);
     }
     return 0;

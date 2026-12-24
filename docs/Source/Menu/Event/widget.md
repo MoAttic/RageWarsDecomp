@@ -51,6 +51,6 @@ Parameters:
 
 ## Related
 
-- Uses: [menu_overlay](../../../Include/Common/menu_overlay.md), [N64_Eng](../../Ui/Quag/N64_Eng.md), [Source/menu](../../menu.md)
+- Uses: [N64_Eng](../../Ui/Quag/N64_Eng.md), [Source/menu](../../menu.md)
 - Used By: none
 - Related Blobs: none

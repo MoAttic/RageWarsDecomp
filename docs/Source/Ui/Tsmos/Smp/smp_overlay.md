@@ -20,6 +20,34 @@ Behavior:
 
 - Multi user overlay seen by the click forwarder: one widget and one muted flag for each of the four user slots.
 
+### struct NodeMenuShowSlotById
+
+```c
+struct NodeMenuShowSlotById
+```
+
+Widget that a user slot of a multi user overlay shows.
+
+Behavior:
+
+- A slot keeps a pointer to the widget it shows, so focus events can be routed by the widget's resource id.
+
+### struct sm_dlmultiuser_t
+
+```c
+struct sm_dlmultiuser_t
+```
+
+Overlay node of a multi user screen.
+
+Behavior:
+
+- Tracks the widget each of up to four user slots shows and whether the slot's input is locked.
+
+Invariants:
+
+- The node is 112 bytes, widget kind 2005, resource id 31313 and the first child of the screen root.
+
 ## Functions
 
 ### SmpOverlay_RegisterOverlayClass

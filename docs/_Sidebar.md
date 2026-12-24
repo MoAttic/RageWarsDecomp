@@ -139,7 +139,6 @@
     - [menu_match_globals](Include/Common/menu_match_globals.md)
     - [menu_model_preview](Include/Common/menu_model_preview.md)
     - [menu_options_and_results](Include/Common/menu_options_and_results.md)
-    - [menu_overlay](Include/Common/menu_overlay.md)
     - [menu_screen_elements](Include/Common/menu_screen_elements.md)
     - [menu_screen_setup](Include/Common/menu_screen_setup.md)
     - [menu_ui_providers](Include/Common/menu_ui_providers.md)

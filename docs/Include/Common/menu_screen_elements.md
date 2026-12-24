@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](menu_overlay.md) | [Up](../../Home.md) | [Next](menu_screen_setup.md)
+[Prev](menu_options_and_results.md) | [Up](../../Home.md) | [Next](menu_screen_setup.md)
 
 # menu_screen_elements
 

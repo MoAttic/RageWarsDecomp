@@ -35,6 +35,32 @@ struct Mixer {
 };
 
 /**
+ * Widget that a user slot of a multi user overlay shows.
+ *
+ * @behavior A slot keeps a pointer to the widget it shows, so focus events can be routed by the widget's resource id.
+ */
+struct NodeMenuShowSlotById {
+    struct Widget widget; /* 0x00: the shown widget, looked up by its resource id */
+};
+
+/**
+ * Overlay node of a multi user screen.
+ *
+ * @behavior Tracks the widget each of up to four user slots shows and whether the slot's input is locked.
+ * @invariant The node is 112 bytes, widget kind 2005, resource id 31313 and the first child of the screen root.
+ */
+struct sm_dlmultiuser_t {
+    struct Widget widget; /* 0x00: tree links, id, kind, geometry and navigation links */
+    s32 linkedScreen; /* 0x3C: screen the default select action opens when widget flag 0x10 is set, 0 for none */
+    MenuElementHandler handler; /* 0x40: the widget's own event handler, or 0 */
+    void *root; /* 0x44: root of the overlay's widgets */
+    s32 NUsers; /* 0x48: number of users */
+    struct NodeMenuShowSlotById *shown[4]; /* 0x4C: widget shown in each slot */
+    s32 locked[4]; /* 0x5C: non-zero blocks input for the slot */
+    s32 shared; /* 0x6C: non-zero when users share one view */
+};
+
+/**
  * Registers the multi-user overlay widget kind with the screen manager.
  *
  * @behavior Binds `SmpOverlay_DispatchSlotEvent` as event handler and `SmpOverlay_DrawOverlayWidget` as draw handler of widget kind 2005, with handler flags 3.
@@ -54,19 +80,19 @@ void SmpOverlay_RegisterOverlayClass(void) {
  * @hazard The allocation is not checked for null.
  */
 NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuWidget *owner, s32 value) {
-    NodeMenuCreateOverlayNode *node;
+    sm_dlmultiuser *node;
 
-    node = (NodeMenuCreateOverlayNode *)Cache_AllocateMemory(112);
+    node = (sm_dlmultiuser *)Cache_AllocateMemory(112);
     XPlus_FillBytes(node, 0, 112);
     *(Header44 *)node = *(Header44 *)owner->child;
-    node->kind = 2005;
-    node->flags = 8;
-    node->value = value;
-    node->owner = owner;
-    node->tag = 31313;
-    node->reservedWord = 0;
+    node->widget.kind = 2005;
+    node->widget.flags = 8;
+    node->NUsers = value;
+    node->root = owner;
+    node->widget.id = 31313;
+    node->shared = 0;
     Node_InsertWidgetBefore(owner->child, node);
-    return owner->overlay = node;
+    return owner->overlay = (NodeMenuCreateOverlayNode *)node;
 }
 
 /**
@@ -86,10 +112,10 @@ void SmpOverlay_ShowSlotById(MenuWidget *owner, s32 index, s32 id) {
     context = (sm_dlmultiuser *)owner->child;
     if (context->locked[index] == 0) {
         if (context->shown[index] != 0) {
-            Menu_RouteElementEvent(context->shown[index]->id, 16, 0, 0, 0);
+            Menu_RouteElementEvent(context->shown[index]->widget.id, 16, 0, 0, 0);
         }
         node = (NodeMenuShowSlotById *)Node_FindWidgetByResourceId(context->root, id & 0xFFFF);
-        Menu_RouteElementEvent(node->id, 15, 0, 0, 0);
+        Menu_RouteElementEvent(node->widget.id, 15, 0, 0, 0);
         if (context->shared == 0) {
             context->shown[index] = node;
         } else {
@@ -154,7 +180,7 @@ struct WidgetNode *SmpOverlay_GetSlotValue(struct sm_dlmultiuser_t *object, s32 
  * @hazard An empty slot is dereferenced as null.
  */
 s32 SmpOverlay_GetSlotNodeId(struct sm_dlmultiuser_t *object, s32 index) {
-    return object->shown[index]->id;
+    return object->shown[index]->widget.id;
 }
 
 /**
@@ -172,10 +198,10 @@ void SmpOverlay_ShowSlotNodeById(sm_dlmultiuser *context, s32 index, s32 id) {
 
     if (context->locked[index] == 0) {
         if (context->shown[index] != 0) {
-            Menu_RouteElementEvent(context->shown[index]->id, 16, 0, 0, 0);
+            Menu_RouteElementEvent(context->shown[index]->widget.id, 16, 0, 0, 0);
         }
         node = (NodeMenuShowSlotById *)Node_FindWidgetByResourceId(context->root, id & 0xFFFF);
-        Menu_RouteElementEvent(node->id, 15, 0, 0, 0);
+        Menu_RouteElementEvent(node->widget.id, 15, 0, 0, 0);
         if (context->shared == 0) {
             context->shown[index] = node;
         } else {

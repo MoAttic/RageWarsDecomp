@@ -8,7 +8,21 @@ Source: `Source/Ui/Tsmos/Smp/smp_button.c`
 
 ## Data
 
-None.
+### struct SmpButtonWrapper
+
+```c
+struct SmpButtonWrapper
+```
+
+Button controller widget that wraps another widget of a screen.
+
+Behavior:
+
+- The button code allocates one of these, puts it in the wrapped widget's place in the tree and lets it handle the focus events.
+
+Invariants:
+
+- The block is 68 bytes: the widget head, the linked screen id and the event handler.
 
 ## Functions
 
@@ -277,7 +291,7 @@ Parameters:
 ### SmpButton_EnsureButtonWrapper
 
 ```c
-void SmpButton_EnsureButtonWrapper(RecordSmpButtonEnsureButtonWrapper *source);
+void SmpButton_EnsureButtonWrapper(SmpButtonWrapper *source);
 ```
 
 Pointer hazard: The allocation is not checked for null.

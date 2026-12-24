@@ -1030,16 +1030,6 @@ Page: [menu_options_and_results](../Include/Common/menu_options_and_results.md)
 - [menu_options_and_results struct CompactOptionsCommitContext](../Include/Common/menu_options_and_results.md#struct-compactoptionscommitcontext): Widgets of the compact options screen.
 - [menu_options_and_results enum MatchEnd](../Include/Common/menu_options_and_results.md#enum-matchend): Reason a match ended.
 
-## Include/Common/menu_overlay.h
-
-Page: [menu_overlay](../Include/Common/menu_overlay.md)
-
-- [menu_overlay struct RecordSmpButtonEnsureButtonWrapper](../Include/Common/menu_overlay.md#struct-recordsmpbuttonensurebuttonwrapper): Button widget seen while a wrapper is ensured.
-- [menu_overlay struct NodeMenuCreateOverlayNode](../Include/Common/menu_overlay.md#struct-nodemenucreateoverlaynode): Overlay node of a menu.
-- [menu_overlay struct NodeMenuShowSlotById](../Include/Common/menu_overlay.md#struct-nodemenushowslotbyid): Overlay slot node looked up by id.
-- [menu_overlay struct sm_dlmultiuser_t](../Include/Common/menu_overlay.md#struct-sm_dlmultiuser_t): Context of a multi user overlay.
-- [menu_overlay struct RecordSmpButtonWrapButtonWidget](../Include/Common/menu_overlay.md#struct-recordsmpbuttonwrapbuttonwidget): Button widget seen while it is wrapped.
-
 ## Include/Common/menu_screen_elements.h
 
 Page: [menu_screen_elements](../Include/Common/menu_screen_elements.md)
