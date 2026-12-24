@@ -11,7 +11,7 @@ struct StagePreset {
     /** Nonzero when finishing the level is recorded per save slot; also the variant code. @behavior Results MUST record the level only when it is nonzero. */
     u8 recorded;
     /** Switch states of the four stage switch models; trial results read the same bytes as up to four linked trial numbers. @behavior A zero entry MUST disable its switch and MUST name no linked trial. */
-    u8 reservedAfterRecorded[4];
+    u8 switchStates[4];
     /** Seven opponent records, kind first then settings. @behavior Match setup MUST read them in order. */
     u8 opponents[7][4];
     /** Target score. @behavior MUST be applied to the match rules. */

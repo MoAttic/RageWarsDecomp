@@ -107,9 +107,9 @@ Animation *SmpFrameAnim_CreateFrameSequence(s32 id, s32 *frames) {
     anim->flags = 8;
     anim->kindA = 2911;
     anim->widget = widget;
-    anim->reservedWordA = 0;
+    anim->elapsed = 0;
     anim->frames = frames;
-    anim->reservedWordB = 0;
+    anim->playbackFlags = 0;
     anim->count = 0;
     while (frames[anim->count] != -1) {
         anim->count++;

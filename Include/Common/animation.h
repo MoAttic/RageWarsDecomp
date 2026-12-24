@@ -202,12 +202,12 @@ struct Animation {
     s32 frame;
     /** Number of frames before the terminator (+0x50). */
     s32 count;
-    /** Time spent on the current frame, cleared on creation; FrameSequence calls it elapsed (+0x54). */
-    s32 reservedWordA;
+    /** Time spent on the current frame, cleared on creation (+0x54). */
+    s32 elapsed;
     /** Time a frame stays before the next one (+0x58). */
     s32 duration;
-    /** Playback mode bits, cleared on creation; FrameSequence calls it flags (+0x5C). */
-    s32 reservedWordB;
+    /** Playback mode bits, cleared on creation (+0x5C). */
+    s32 playbackFlags;
     /** Restarts left in counted loop mode (+0x60). */
     s32 loops;
 };

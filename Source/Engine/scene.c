@@ -449,7 +449,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
             if (g_currentStagePreset != 0 && (unsigned)(descriptor->kind - 3380) < 4) {
                 switch (descriptor->model) {
                 case 3371:
-                    if (g_currentStagePreset->reservedAfterRecorded[0] == 0) {
+                    if (g_currentStagePreset->switchStates[0] == 0) {
                         descriptor->flags |= 4;
                     } else {
                         descriptor->flags &= ~4;
@@ -458,7 +458,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
                 case 3372:
                 case 3373:
                 case 3374:
-                    if (g_currentStagePreset->reservedAfterRecorded[((SceneSwitchDescriptor *)object->definition)->model - 3371] == 0) {
+                    if (g_currentStagePreset->switchStates[((SceneSwitchDescriptor *)object->definition)->model - 3371] == 0) {
                         ((SceneSwitchDescriptor *)object->definition)->flags |= 4;
                         break;
                     }

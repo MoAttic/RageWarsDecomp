@@ -219,10 +219,15 @@ struct CCollisionResults {
     CVector3 vec90;
     /** Flags of the contact record at 0xA0. @behavior Zero when there is none. */
     s32 contactFlags9C;
-    u8 padA0[0x10];
+    /** Point of the material contact. @behavior Valid while contactFlags9C is set. */
+    CVector3 materialContactPoint; /* 0xA0 */
+    u8 padAC[4];
     /** Flags of the contact record at 0xB4. @behavior Zero when there is none. */
     s32 contactFlagsB0;
-    u8 padB4[0x10];
+    /** Flags of the floor contact record at 0xB4. @behavior A particle MUST lie on the floor while they are set. */
+    s32 contactFlagsB4; /* 0xB4 */
+    /** Point of the floor contact. @behavior Valid while contactFlagsB4 is set. */
+    CVector3 floorContactPoint; /* 0xB8 */
     /** Model word of the third contact. @behavior Zero when there is none. */
     s32 instanceValueC4;
     /** Third contact point. @behavior Valid while instanceValueC4 is set. */

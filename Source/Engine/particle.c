@@ -1254,7 +1254,7 @@ void Particle_Update(Shared_Particle *particle) {
         }
     }
     if (particle->flags & 0x40000) {
-        if (Unicol_MoveActorWithCollision(particle, particle->inst.pos, &particle->render.dwFlags) && (*(s32 *)g_currentActorInstance.padB4) != 0) {
+        if (Unicol_MoveActorWithCollision(particle, particle->inst.pos, &particle->render.dwFlags) && g_currentActorInstance.contactFlagsB4 != 0) {
             particle->space = PARTICLE_ALIGN_FLOOR;
         }
         if (particle->inst.instanceFlags & 0x1000) {
@@ -1339,9 +1339,9 @@ void Particle_Update(Shared_Particle *particle) {
             } else if (g_currentActorInstance.instance88 != 0) {
                 Graphu64_SubtractVectors(&particle->direction, &particle->inst.pos, &(*(CVector3 *)&g_currentActorInstance.vec90));
             } else if (g_currentActorInstance.contactFlags9C != 0) {
-                Graphu64_SubtractVectors(&particle->direction, &particle->inst.pos, &(*(CVector3 *)g_currentActorInstance.padA0));
-            } else if ((*(s32 *)g_currentActorInstance.padB4) != 0) {
-                Graphu64_SubtractVectors(&particle->direction, &particle->inst.pos, &(*(CVector3 *)(g_currentActorInstance.padB4 + 4)));
+                Graphu64_SubtractVectors(&particle->direction, &particle->inst.pos, &g_currentActorInstance.materialContactPoint);
+            } else if (g_currentActorInstance.contactFlagsB4 != 0) {
+                Graphu64_SubtractVectors(&particle->direction, &particle->inst.pos, &g_currentActorInstance.floorContactPoint);
                 if (particle->space == PARTICLE_ALIGN_WORLD) {
                     particle->space = PARTICLE_ALIGN_FLOOR;
                 }
@@ -1757,7 +1757,7 @@ void Particle_HitTarget(void *particle) {
     if (g_currentActorInstance.value!=-1) {
         action=Barrel_GetImpactSlot(source);
         if (action!=9) {
-            action=((u8 *)&g_currentActorInstance.block18)[0x66];
+            action=g_currentActorInstance.block18.materialType;
             if (actor->inst.type==13) action=4;
             owner=g_currentActorInstance.instance0;
             if (owner->flags&0x3000000) {
