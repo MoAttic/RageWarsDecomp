@@ -20,18 +20,6 @@ Behavior:
 
 - Indexing by player slot MUST step by one whole profile.
 
-### struct GlobalState
-
-```c
-struct GlobalState
-```
-
-Head of a weapon record up to its two ammo class table pointers, read as words.
-
-Behavior:
-
-- Fire mode lookups MUST choose by the weapon action mode.
-
 ## Functions
 
 None.

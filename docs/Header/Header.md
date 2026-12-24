@@ -1006,7 +1006,6 @@ Page: [lldivresult](../Include/Common/lldivresult.md)
 Page: [loadout](../Include/Common/loadout.md)
 
 - [loadout struct Entry190](../Include/Common/loadout.md#struct-entry190): A health bonus stored at the 0x190 byte stride of the saved profiles.
-- [loadout struct GlobalState](../Include/Common/loadout.md#struct-globalstate): Head of a weapon record up to its two ammo class table pointers, read as words.
 
 ## Include/Common/localdecoderange.h
 

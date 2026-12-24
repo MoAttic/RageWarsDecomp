@@ -72,7 +72,7 @@
   - [active](Include/Common/active.md): 2 types, 0 functions
   - [actor_definition](Include/Common/actor_definition.md): 4 types, 0 functions
   - [actor_header](Include/Common/actor_header.md): 1 type, 0 functions
-  - [actorrec](Include/Common/actorrec.md): 8 types, 0 functions
+  - [actorrec](Include/Common/actorrec.md): 6 types, 0 functions
   - [actorresourceheader](Include/Common/actorresourceheader.md): 11 types, 0 functions
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 10 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 8 types, 0 functions
@@ -92,7 +92,7 @@
   - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md): 8 types, 0 functions
   - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 3 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 9 types, 0 functions
-  - [brain](Include/Common/brain.md): 1 type, 0 functions
+  - [brain](Include/Common/brain.md): 2 types, 0 functions
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions
   - [camera_shake](Include/Common/camera_shake.md): 2 types, 0 functions
@@ -125,7 +125,7 @@
   - [group](Include/Common/group.md): 1 type, 0 functions
   - [heap_arena](Include/Common/heap_arena.md): 5 types, 0 functions
   - [hud_effects](Include/Common/hud_effects.md): 14 types, 0 functions
-  - [integerstate2c](Include/Common/integerstate2c.md): 8 types, 0 functions
+  - [integerstate2c](Include/Common/integerstate2c.md): 5 types, 0 functions
   - [label](Include/Common/label.md): 1 type, 0 functions
   - [legacy_collision_actor](Include/Common/legacy_collision_actor.md): 4 types, 0 functions
   - [lens_flare](Include/Common/lens_flare.md): 3 types, 0 functions
@@ -139,7 +139,7 @@
   - [listheader](Include/Common/listheader.md): 5 types, 0 functions
   - [listnode](Include/Common/listnode.md): 19 types, 0 functions
   - [lldivresult](Include/Common/lldivresult.md): 1 type, 0 functions
-  - [loadout](Include/Common/loadout.md): 10 types, 0 functions
+  - [loadout](Include/Common/loadout.md): 1 type, 0 functions
   - [localdecoderange](Include/Common/localdecoderange.md): 3 types, 0 functions
   - [manager](Include/Common/manager.md): 6 types, 0 functions
   - [match_settings](Include/Common/match_settings.md): 4 types, 0 functions
@@ -161,7 +161,7 @@
   - [mtx](Include/Common/mtx.md): 1 type, 0 functions
   - [multiplayeroptions](Include/Common/multiplayeroptions.md): 22 types, 0 functions
   - [name](Include/Common/name.md): 13 types, 0 functions
-  - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 1 type, 0 functions
+  - [navigation_actor_search_views](Include/Common/navigation_actor_search_views.md): 9 types, 0 functions
   - [navigation_graph](Include/Common/navigation_graph.md): 5 types, 5 functions
   - [navigation_node_and_route_views](Include/Common/navigation_node_and_route_views.md): 2 types, 0 functions
   - [note_state](Include/Common/note_state.md): 2 types, 0 functions
@@ -210,7 +210,7 @@
   - [runtime_declarations](Include/Common/runtime_declarations.md): 75 types, 0 functions
   - [scene_switch](Include/Common/scene_switch.md): 4 types, 0 functions
   - [selectionscreenstate](Include/Common/selectionscreenstate.md): 6 types, 0 functions
-  - [self](Include/Common/self.md): 6 types, 0 functions
+  - [self](Include/Common/self.md): 5 types, 0 functions
   - [session_state](Include/Common/session_state.md): 5 types, 0 functions
   - [shared_debugfield](Include/Common/shared_debugfield.md): 2 types, 0 functions
   - [shared_gameslot](Include/Common/shared_gameslot.md): 3 types, 0 functions
@@ -346,7 +346,7 @@
   - [scroll](Include/Menu/scroll.md): 3 types, 0 functions
   - [smp_records](Include/Menu/smp_records.md): 4 types, 0 functions
   - [state](Include/Menu/state.md): 1 type, 0 functions
-  - [teammenu](Include/Menu/teammenu.md): 10 types, 0 functions
+  - [teammenu](Include/Menu/teammenu.md): 8 types, 0 functions
   - [track_tables](Include/Menu/track_tables.md): 3 types, 0 functions
   - [track_types](Include/Menu/track_types.md): 3 types, 0 functions
   - [widget_records](Include/Menu/widget_records.md): 4 types, 0 functions

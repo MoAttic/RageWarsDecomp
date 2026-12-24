@@ -1263,7 +1263,7 @@ Selects the fire mode value of a weapon for the player's action mode.
 
 Behavior:
 
-- Returns primaryFireMode when weaponActionMode is 1, otherwise alternateFireMode, from g_weaponInfoByType[weaponId].
+- Returns weaponClass when weaponActionMode is 1, otherwise alternateClass, from g_weaponInfoByType[weaponId].
 
 Parameters:
 
