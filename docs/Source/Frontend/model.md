@@ -18,18 +18,18 @@ None.
 s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count);
 ```
 
-Stores a model count in the record and looks up the model handle for it, or -1 when the count is not positive.
+Chooses which model a preview record shows.
 
 Behavior:
 
-- Selects the preview model for a count and returns its handle. A count that is not positive yields -1.
+- Stores the model id in the record, then stores the world's index for that id, or -1 when the id is not positive.
 
 Parameters:
 
-- `record`: preview model record.
-- `count`: model identifier to show.
+- `record`: preview record to update.
+- `count`: model id to show; 0 or less shows none.
 
-Returns: the handle stored in the record.
+Returns: the stored model index, or -1.
 
 ### Model_GetModelRecordCount
 
@@ -37,17 +37,17 @@ Returns: the handle stored in the record.
 s32 Model_GetModelRecordCount(s32 *record);
 ```
 
-Reads the model count of a preview record.
+Reads the model id a preview record was last given, which callers test for nonzero before drawing it.
 
 Behavior:
 
-- Returns how many models the preview record holds.
+- Changes nothing.
 
 Parameters:
 
-- `record`: preview model record.
+- `record`: preview record, passed as a word pointer.
 
-Returns: the count field.
+Returns: the stored model id; 0 or less means no model.
 
 ### Model_SetPreviewRenderFlags
 
@@ -55,16 +55,16 @@ Returns: the count field.
 void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value);
 ```
 
-Stores the preview render flags of a model object.
+Writes the render flags word at offset 0xB8 of a preview record.
 
 Behavior:
 
-- Sets the flags that control how the preview model is drawn.
+- Stores value without validating it.
 
 Parameters:
 
-- `object`: model object.
-- `value`: render flags to store.
+- `object`: preview record.
+- `value`: flags word to store.
 
 ### Model_GetPreviewPosition
 
@@ -72,17 +72,17 @@ Parameters:
 struct Triple Model_GetPreviewPosition(struct StateFrontendInitModelPreviewTransform *object);
 ```
 
-Reads the preview position vector of a model object.
+Reads where a model preview is placed.
 
 Behavior:
 
-- Returns where the preview model is placed.
+- Changes nothing.
 
 Parameters:
 
-- `object`: model object.
+- `object`: preview transform.
 
-Returns: the position vector by value.
+Returns: a copy of the position vector.
 
 ### Model_SetModelPreviewPosition
 
@@ -90,16 +90,16 @@ Returns: the position vector by value.
 void Model_SetModelPreviewPosition(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector);
 ```
 
-Stores the preview position vector of a model object.
+Places a model preview.
 
 Behavior:
 
-- Moves the preview model to the given position.
+- Overwrites the preview's position vector.
 
 Parameters:
 
-- `object`: model object.
-- `vector`: position vector to store.
+- `object`: preview transform.
+- `vector`: new position.
 
 ---
 

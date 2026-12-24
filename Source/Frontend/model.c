@@ -2,11 +2,12 @@
 
 /* unit MODEL.CPP */
 /**
- * Stores a model count in the record and looks up the model handle for it, or -1 when the count is not positive.
- * @param record preview model record.
- * @param count model identifier to show.
- * @return the handle stored in the record.
- * @behavior Selects the preview model for a count and returns its handle. A count that is not positive yields -1.
+ * Chooses which model a preview record shows.
+ * @behavior Stores the model id in the record, then stores the world's index for that id, or -1 when the id is not
+ *     positive.
+ * @param record preview record to update.
+ * @param count model id to show; 0 or less shows none.
+ * @return the stored model index, or -1.
  */
 s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 count) {
     record->count = count;
@@ -18,40 +19,40 @@ s32 Model_SetPreviewModel(struct RecordFrontendSetPreviewModel *record, s32 coun
 }
 
 /**
- * Reads the model count of a preview record.
- * @param record preview model record.
- * @return the count field.
- * @behavior Returns how many models the preview record holds.
+ * Reads the model id a preview record was last given, which callers test for nonzero before drawing it.
+ * @behavior Changes nothing.
+ * @param record preview record, passed as a word pointer.
+ * @return the stored model id; 0 or less means no model.
  */
 s32 Model_GetModelRecordCount(s32 *record) {
     return ((struct RecordFrontendSetPreviewModel *)record)->count;
 }
 
 /**
- * Stores the preview render flags of a model object.
- * @param object model object.
- * @param value render flags to store.
- * @behavior Sets the flags that control how the preview model is drawn.
+ * Writes the render flags word at offset 0xB8 of a preview record.
+ * @behavior Stores value without validating it.
+ * @param object preview record.
+ * @param value flags word to store.
  */
 void Model_SetPreviewRenderFlags(struct ObjectB8 *object, s32 value) {
     object->value = value;
 }
 
 /**
- * Reads the preview position vector of a model object.
- * @param object model object.
- * @return the position vector by value.
- * @behavior Returns where the preview model is placed.
+ * Reads where a model preview is placed.
+ * @behavior Changes nothing.
+ * @param object preview transform.
+ * @return a copy of the position vector.
  */
 struct Triple Model_GetPreviewPosition(struct StateFrontendInitModelPreviewTransform *object) {
     return object->second;
 }
 
 /**
- * Stores the preview position vector of a model object.
- * @param object model object.
- * @param vector position vector to store.
- * @behavior Moves the preview model to the given position.
+ * Places a model preview.
+ * @behavior Overwrites the preview's position vector.
+ * @param object preview transform.
+ * @param vector new position.
  */
 void Model_SetModelPreviewPosition(struct StateFrontendInitModelPreviewTransform *object, struct Triple vector) {
     object->second = vector;

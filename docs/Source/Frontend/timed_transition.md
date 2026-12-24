@@ -18,13 +18,13 @@ None.
 int Frontend_WrapNodePairExtended(void);
 ```
 
-Wraps the two button widgets 990 and 991.
+Menu setup handler of the EU-X build that makes widgets 990 and 991 selectable buttons.
 
 Behavior:
 
-- Wraps the two button widgets of the extended pair so they follow the menu layout.
+- Wraps both widgets of the current screen in button wrappers.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_UpdateTimedTransition
 
@@ -32,13 +32,13 @@ Returns: always zero.
 s32 Frontend_UpdateTimedTransition(void);
 ```
 
-Handles the focused element: switches to a screen chosen by controller mode, or sends menu choice result -1 and returns to the previous screen.
+Select handler of a two button prompt, where one button moves to another screen and the other cancels.
 
 Behavior:
 
-- Acts on the focused element. It opens the screen that fits the controller mode, or cancels and returns to the previous screen.
+- Marks the menu event handled. The first button switches to screen 20, 15, 10 or 3, chosen by the controller mode setting (0; 2; 3 or 4; any other). The second reports menu choice -1 and returns to the previous screen. The button ids differ by build.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_CancelNodePairMenu
 
@@ -46,13 +46,13 @@ Returns: always zero.
 s32 Frontend_CancelNodePairMenu(void);
 ```
 
-Sends menu choice result -1 and returns to the previous screen.
+Back handler of the two button prompt.
 
 Behavior:
 
-- Reports a cancel result and returns to the previous screen.
+- Marks the menu event handled, reports menu choice -1 and returns to the previous screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_DispatchNodePairMenuEvent
 
@@ -60,21 +60,21 @@ Returns: always zero.
 s32 Frontend_DispatchNodePairMenuEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount);
 ```
 
-Calls the node pair menu handler whose event matches and whose actor kind equals the target's id or the 30000 wildcard.
+Forwards an event of the two button prompt to its handler.
 
 Behavior:
 
-- Routes a node pair menu event to the first handler that matches it for this target. Handlers that name the wildcard kind accept any target.
+- Scans the handler table for the first row with this event whose kind is the target's id or the 30000 wildcard, and calls it with all five arguments.
 
 Parameters:
 
-- `eventTarget`: tree node the event targets.
-- `eventId`: event identifier to match.
-- `eventCode`: first event argument passed to the handler.
-- `eventValue`: second event argument passed to the handler.
-- `repeatCount`: third event argument passed to the handler.
+- `eventTarget`: widget the event targets.
+- `eventId`: event code to match.
+- `eventCode`: first event argument.
+- `eventValue`: second event argument.
+- `repeatCount`: third event argument.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the handler's result, or 0 when no row matches.
 
 ---
 

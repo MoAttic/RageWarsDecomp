@@ -4,17 +4,12 @@
 #if defined(VERSION_EU_X)
 
 /**
- * Wraps the two button widgets 990 and 991.
- * @return always zero.
- * @behavior Wraps the two button widgets of the extended pair so they follow the menu layout.
+ * Menu setup handler of the EU-X build that makes widgets 990 and 991 selectable buttons.
+ * @behavior Wraps both widgets of the current screen in button wrappers.
+ * @return always 0.
  */
 int Frontend_WrapNodePairExtended(void) { SmpButton_WrapButtonWidget(990); SmpButton_WrapButtonWidget(991); return 0; }
 #endif
-
-/* Handles the menu message Menu_GetFocusedElementId reports after MarkMenuEventHandled: 0x3DA waits through
-   SmXlate_SwitchScreen for a time chosen by setting g_gameControllerMode through k_timedTransitionControllerModeJumpTable (20, 15 or 10, and
-   3 for any other setting); 0x3DB sends code -1 to Random_SetMenuChoiceResult and calls Menu_ReturnToPreviousScreen.
-   Returns zero. */
 
 #if defined(VERSION_DE)
 enum { MENU_TIMED_TRANSITION_SWITCH_SCREEN = 980, MENU_TIMED_TRANSITION_RETURN = 981 };
@@ -25,9 +20,11 @@ enum { MENU_TIMED_TRANSITION_SWITCH_SCREEN = 986, MENU_TIMED_TRANSITION_RETURN =
 #endif
 
 /**
- * Handles the focused element: switches to a screen chosen by controller mode, or sends menu choice result -1 and returns to the previous screen.
- * @return always zero.
- * @behavior Acts on the focused element. It opens the screen that fits the controller mode, or cancels and returns to the previous screen.
+ * Select handler of a two button prompt, where one button moves to another screen and the other cancels.
+ * @behavior Marks the menu event handled. The first button switches to screen 20, 15, 10 or 3, chosen by the
+ *     controller mode setting (0; 2; 3 or 4; any other). The second reports menu choice -1 and returns to the
+ *     previous screen. The button ids differ by build.
+ * @return always 0.
  */
 s32 Frontend_UpdateTimedTransition(void) {
     s32 time;
@@ -62,9 +59,9 @@ s32 Frontend_UpdateTimedTransition(void) {
 }
 
 /**
- * Sends menu choice result -1 and returns to the previous screen.
- * @return always zero.
- * @behavior Reports a cancel result and returns to the previous screen.
+ * Back handler of the two button prompt.
+ * @behavior Marks the menu event handled, reports menu choice -1 and returns to the previous screen.
+ * @return always 0.
  */
 s32 Frontend_CancelNodePairMenu(void) {
     MarkMenuEventHandled();
@@ -77,14 +74,15 @@ s32 Frontend_CancelNodePairMenu(void) {
 
 
 /**
- * Calls the node pair menu handler whose event matches and whose actor kind equals the target's id or the 30000 wildcard.
- * @param eventTarget tree node the event targets.
- * @param eventId event identifier to match.
- * @param eventCode first event argument passed to the handler.
- * @param eventValue second event argument passed to the handler.
- * @param repeatCount third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Routes a node pair menu event to the first handler that matches it for this target. Handlers that name the wildcard kind accept any target.
+ * Forwards an event of the two button prompt to its handler.
+ * @behavior Scans the handler table for the first row with this event whose kind is the target's id or the 30000
+ *     wildcard, and calls it with all five arguments.
+ * @param eventTarget widget the event targets.
+ * @param eventId event code to match.
+ * @param eventCode first event argument.
+ * @param eventValue second event argument.
+ * @param repeatCount third event argument.
+ * @return the handler's result, or 0 when no row matches.
  */
 s32 Frontend_DispatchNodePairMenuEvent(struct Tree *eventTarget, s32 eventId, s32 eventCode, s32 eventValue, s32 repeatCount) {
     char *entry;

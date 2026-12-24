@@ -18,13 +18,13 @@ None.
 s32 Frontend_WrapNodePairUsRev1(void);
 ```
 
-Wraps the two button widgets 986 and 987.
+Menu setup handler of the US revision 1 build that makes widgets 986 and 987 selectable buttons.
 
 Behavior:
 
-- Wraps the two button widgets of the pair so they follow the menu layout.
+- Wraps both widgets of the current screen in button wrappers.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_WrapNodePairUs
 
@@ -32,13 +32,13 @@ Returns: always zero.
 int Frontend_WrapNodePairUs(void);
 ```
 
-Wraps the two button widgets 986 and 987.
+Menu setup handler of the US build that makes widgets 986 and 987 selectable buttons.
 
 Behavior:
 
-- Wraps the two button widgets of the pair so they follow the menu layout.
+- Wraps both widgets of the current screen in button wrappers.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_WrapNodePairEuropean
 
@@ -46,13 +46,13 @@ Returns: always zero.
 int Frontend_WrapNodePairEuropean(void);
 ```
 
-Wraps the two button widgets 986 and 987.
+Menu setup handler of the EU build that makes widgets 986 and 987 selectable buttons.
 
 Behavior:
 
-- Wraps the two button widgets of the pair so they follow the menu layout.
+- Wraps both widgets of the current screen in button wrappers.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_WrapNodePairGerman
 
@@ -60,13 +60,13 @@ Returns: always zero.
 int Frontend_WrapNodePairGerman(void);
 ```
 
-Wraps the two button widgets 980 and 981.
+Menu setup handler of the German and EU-X builds that makes widgets 980 and 981 selectable buttons.
 
 Behavior:
 
-- Wraps the two button widgets of the German pair so they follow the menu layout.
+- Wraps both widgets of the current screen in button wrappers.
 
-Returns: always zero.
+Returns: always 0.
 
 ---
 
