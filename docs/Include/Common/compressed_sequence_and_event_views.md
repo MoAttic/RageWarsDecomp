@@ -14,11 +14,11 @@ Source: `Include/Common/compressed_sequence_and_event_views.h`
 struct InitParams
 ```
 
-No docblock yet.
+Setup values of a sequence player, in the libaudio sequence player configuration layout.
 
 Behavior:
 
-- Holds the sequence player setup values, including two counts, a kind, debug flags, a context pointer and the oscillator init, update and stop callbacks.
+- A sequence player constructor MUST size its voice, event and channel pools from these values.
 
 ### struct CompressedSequenceEventNode
 
@@ -26,11 +26,11 @@ Behavior:
 struct CompressedSequenceEventNode
 ```
 
-No docblock yet.
+Head of one item of the sequence event queue: its list links, delay and event type.
 
 Behavior:
 
-- Forms one node of a doubly linked compressed sequence event list, with previous and next links, a value and an event type.
+- Queue walkers MUST treat the delay as relative to the item before it.
 
 ### struct CompressedSequenceEventQueueHead
 
@@ -38,11 +38,11 @@ Behavior:
 struct CompressedSequenceEventQueueHead
 ```
 
-No docblock yet.
+Start of an audio event queue: the free list followed by the allocated list.
 
 Behavior:
 
-- Views the head of a compressed sequence event queue, exposing the pointer to its list of allocated events.
+- Reposting an event MUST walk the allocated list in delay order.
 
 ### struct DecodeResult
 
@@ -50,11 +50,11 @@ Behavior:
 struct DecodeResult
 ```
 
-No docblock yet.
+One decoded compressed sequence event.
 
 Behavior:
 
-- Holds the result of decoding one compressed sequence event, with its type, status byte, two data bytes and extra values.
+- The track decoder MUST fill the members that match the event type it reports.
 
 ### struct CompressedSequenceEventLink
 
@@ -62,11 +62,11 @@ Behavior:
 struct CompressedSequenceEventLink
 ```
 
-No docblock yet.
+The forward link at the start of a sequence event item.
 
 Behavior:
 
-- Wraps a single pointer to a compressed sequence event node.
+- A queue walker MAY read it to step before unlinking the item.
 
 ### struct CompressedSequenceMetaEvent
 
@@ -74,11 +74,11 @@ Behavior:
 struct CompressedSequenceMetaEvent
 ```
 
-No docblock yet.
+A sequence meta event carrying a tempo split into three bytes.
 
 Behavior:
 
-- Holds a decoded sequence meta event with its type, status, meta type and a tempo split into high, middle and low bytes.
+- The player MUST change tempo only for a meta status with the tempo meta type.
 
 ## Functions
 

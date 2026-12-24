@@ -26,7 +26,7 @@ extern s32 alMainBusParam(void *, s32, void *);
 
 
                    /* alLink */
-extern void alLoadNew(ALLoadFilter *, ALDMANew, ALHeap *);
+extern void alLoadNew(ALLoadFilter48_2 *, ALDMANew, ALHeap *);
 
    /* alLoadNew */
 

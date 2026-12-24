@@ -76,7 +76,7 @@
   - [actorresourceheader](Include/Common/actorresourceheader.md): 11 types, 0 functions
   - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 10 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 8 types, 0 functions
-  - [alauxbus_s](Include/Common/alauxbus_s.md): 9 types, 0 functions
+  - [alauxbus_s](Include/Common/alauxbus_s.md): 7 types, 0 functions
   - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
   - [alparam_s](Include/Common/alparam_s.md): 7 types, 0 functions
   - [alsequenceplayer](Include/Common/alsequenceplayer.md): 0 types, 1 function
@@ -90,7 +90,7 @@
   - [audio_effect_chain](Include/Common/audio_effect_chain.md): 6 types, 0 functions
   - [audio_initialize](Include/Common/audio_initialize.md): 3 types, 0 functions
   - [audio_loaddecodedsamples](Include/Common/audio_loaddecodedsamples.md): 8 types, 0 functions
-  - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 4 types, 0 functions
+  - [audio_voice_allocation](Include/Common/audio_voice_allocation.md): 3 types, 0 functions
   - [box_contact](Include/Common/box_contact.md): 9 types, 0 functions
   - [brain](Include/Common/brain.md): 1 type, 0 functions
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions

@@ -45,7 +45,7 @@ void __resetPerfChanState(void *playerObject, s32 index);
 extern void __initChanState(void *);
 
 void Seqplayer_CreateSequencePlayer(ALSeqPlayer *seqp, InitParams *c) {
-    void *heap = c->context;
+    void *heap = c->heap;
     void *drvr = g_audioGlobals;
     ALVoiceState *vs;
     ALVoiceState *voices;
@@ -69,20 +69,20 @@ void Seqplayer_CreateSequencePlayer(ALSeqPlayer *seqp, InitParams *c) {
     seqp->loopEnd = 0;
     seqp->loopCount = 0;
     seqp->nextEvent.type = 9;
-    seqp->maxChannels = c->kind;
-    seqp->chanState = alHeapDBAlloc(0, 0, heap, c->kind, sizeof(ALChanState));
+    seqp->maxChannels = c->maxChannels;
+    seqp->chanState = alHeapDBAlloc(0, 0, heap, c->maxChannels, sizeof(ALChanState));
     __initChanState(seqp);
-    voices = alHeapDBAlloc(0, 0, heap, c->count38, sizeof(ALVoiceState));
+    voices = alHeapDBAlloc(0, 0, heap, c->maxVoices, sizeof(ALVoiceState));
     seqp->vFreeList = 0;
-    for (i = 0; i < c->count38; i++) {
+    for (i = 0; i < c->maxVoices; i++) {
         vs = &voices[i];
         vs->next = seqp->vFreeList;
         seqp->vFreeList = vs;
     }
     seqp->vAllocHead = 0;
     seqp->vAllocTail = 0;
-    items = alHeapDBAlloc(0, 0, heap, c->count1C, sizeof(ALEventListItem));
-    alEvtqNew(&seqp->evtq, items, c->count1C);
+    items = alHeapDBAlloc(0, 0, heap, c->maxEvents, sizeof(ALEventListItem));
+    alEvtqNew(&seqp->evtq, items, c->maxEvents);
     seqp->node.next = 0;
     seqp->node.handler = &Seqplayer_ProcessSequenceEvents_Address;
     seqp->node.clientData = seqp;

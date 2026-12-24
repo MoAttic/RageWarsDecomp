@@ -385,15 +385,13 @@ Page: [aiprofile](../Include/Common/aiprofile.md)
 
 Page: [alauxbus_s](../Include/Common/alauxbus_s.md)
 
-- [alauxbus_s struct ALParam_s1C](../Include/Common/alauxbus_s.md#struct-alparam_s1c): No docblock yet.
-- [alauxbus_s struct ALLoadFilter](../Include/Common/alauxbus_s.md#struct-alloadfilter): No docblock yet.
-- [alauxbus_s struct ALFilter_sC](../Include/Common/alauxbus_s.md#struct-alfilter_sc): No docblock yet.
-- [alauxbus_s struct ALSynth4C](../Include/Common/alauxbus_s.md#struct-alsynth4c): No docblock yet.
-- [alauxbus_s struct ALAuxBus_s](../Include/Common/alauxbus_s.md#struct-alauxbus_s): No docblock yet.
-- [alauxbus_s struct ALResampler](../Include/Common/alauxbus_s.md#struct-alresampler): No docblock yet.
-- [alauxbus_s struct ALMainBus_s](../Include/Common/alauxbus_s.md#struct-almainbus_s): No docblock yet.
-- [alauxbus_s struct AudioStopVoiceUpdate](../Include/Common/alauxbus_s.md#struct-audiostopvoiceupdate): No docblock yet.
-- [alauxbus_s struct ALSave](../Include/Common/alauxbus_s.md#struct-alsave): No docblock yet.
+- [alauxbus_s struct ALParam_s1C](../Include/Common/alauxbus_s.md#struct-alparam_s1c): Audio parameter update node of 0x1C bytes.
+- [alauxbus_s struct ALFilter_sC](../Include/Common/alauxbus_s.md#struct-alfilter_sc): Start of an audio filter node: its source and callbacks.
+- [alauxbus_s struct ALSynth4C](../Include/Common/alauxbus_s.md#struct-alsynth4c): State of the audio synthesizer driver.
+- [alauxbus_s struct ALAuxBus_s](../Include/Common/alauxbus_s.md#struct-alauxbus_s): An effect send bus mixing the voices routed to it.
+- [alauxbus_s struct ALMainBus_s](../Include/Common/alauxbus_s.md#struct-almainbus_s): The main output bus.
+- [alauxbus_s struct AudioStopVoiceUpdate](../Include/Common/alauxbus_s.md#struct-audiostopvoiceupdate): Parameter update that stops a voice.
+- [alauxbus_s struct ALSave](../Include/Common/alauxbus_s.md#struct-alsave): Filter that writes the mixed output to memory.
 
 ## Include/Common/albank_s.h
 
@@ -548,10 +546,9 @@ Page: [audio_loaddecodedsamples](../Include/Common/audio_loaddecodedsamples.md)
 
 Page: [audio_voice_allocation](../Include/Common/audio_voice_allocation.md)
 
-- [audio_voice_allocation struct AudioVoiceAllocationUpdate](../Include/Common/audio_voice_allocation.md#struct-audiovoiceallocationupdate): No docblock yet.
-- [audio_voice_allocation struct AudioIntegerControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiointegercontrolupdate): No docblock yet.
-- [audio_voice_allocation struct AudioPitchControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiopitchcontrolupdate): No docblock yet.
-- [audio_voice_allocation struct Limit](../Include/Common/audio_voice_allocation.md#struct-limit): No docblock yet.
+- [audio_voice_allocation struct AudioVoiceAllocationUpdate](../Include/Common/audio_voice_allocation.md#struct-audiovoiceallocationupdate): Queued filter update used while a voice is allocated.
+- [audio_voice_allocation struct AudioIntegerControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiointegercontrolupdate): Queued voice update carrying one integer setting.
+- [audio_voice_allocation struct AudioPitchControlUpdate](../Include/Common/audio_voice_allocation.md#struct-audiopitchcontrolupdate): Queued voice update carrying a pitch ratio.
 
 ## Include/Common/box_contact.h
 
@@ -657,12 +654,12 @@ Page: [colorentry](../Include/Common/colorentry.md)
 
 Page: [compressed_sequence_and_event_views](../Include/Common/compressed_sequence_and_event_views.md)
 
-- [compressed_sequence_and_event_views struct InitParams](../Include/Common/compressed_sequence_and_event_views.md#struct-initparams): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceEventNode](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventnode): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceEventQueueHead](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventqueuehead): No docblock yet.
-- [compressed_sequence_and_event_views struct DecodeResult](../Include/Common/compressed_sequence_and_event_views.md#struct-decoderesult): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceEventLink](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventlink): No docblock yet.
-- [compressed_sequence_and_event_views struct CompressedSequenceMetaEvent](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequencemetaevent): No docblock yet.
+- [compressed_sequence_and_event_views struct InitParams](../Include/Common/compressed_sequence_and_event_views.md#struct-initparams): Setup values of a sequence player, in the libaudio sequence player configuration layout.
+- [compressed_sequence_and_event_views struct CompressedSequenceEventNode](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventnode): Head of one item of the sequence event queue: its list links, delay and event type.
+- [compressed_sequence_and_event_views struct CompressedSequenceEventQueueHead](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventqueuehead): Start of an audio event queue: the free list followed by the allocated list.
+- [compressed_sequence_and_event_views struct DecodeResult](../Include/Common/compressed_sequence_and_event_views.md#struct-decoderesult): One decoded compressed sequence event.
+- [compressed_sequence_and_event_views struct CompressedSequenceEventLink](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequenceeventlink): The forward link at the start of a sequence event item.
+- [compressed_sequence_and_event_views struct CompressedSequenceMetaEvent](../Include/Common/compressed_sequence_and_event_views.md#struct-compressedsequencemetaevent): A sequence meta event carrying a tempo split into three bytes.
 
 ## Include/Common/contreadformat.h
 
@@ -1569,12 +1566,12 @@ Page: [respawn_menu_actor](../Include/Common/respawn_menu_actor.md)
 
 Page: [response](../Include/Common/response.md)
 
-- [response struct Response](../Include/Common/response.md#struct-response): No docblock yet.
-- [response struct TransferScratch](../Include/Common/response.md#struct-transferscratch): No docblock yet.
-- [response struct WriteWord](../Include/Common/response.md#struct-writeword): No docblock yet.
-- [response struct WordAndByteResult](../Include/Common/response.md#struct-wordandbyteresult): No docblock yet.
-- [response struct CommandState](../Include/Common/response.md#struct-commandstate): No docblock yet.
-- [response struct ReadHalfword](../Include/Common/response.md#struct-readhalfword): No docblock yet.
+- [response struct Response](../Include/Common/response.md#struct-response): Reply block of a debug link transfer.
+- [response struct TransferScratch](../Include/Common/response.md#struct-transferscratch): Scratch result of one debug link transfer step.
+- [response struct WriteWord](../Include/Common/response.md#struct-writeword): A pending debug link write.
+- [response struct WordAndByteResult](../Include/Common/response.md#struct-wordandbyteresult): A word read from the debug link and the byte after it.
+- [response struct CommandState](../Include/Common/response.md#struct-commandstate): State of the debug link command parser.
+- [response struct ReadHalfword](../Include/Common/response.md#struct-readhalfword): Result of a debug link halfword read.
 
 ## Include/Common/results.h
 

@@ -11,8 +11,6 @@ typedef struct AudioVoiceAllocationUpdate AudioVoiceAllocationUpdate;
 struct AudioIntegerControlUpdate;
 typedef struct AudioIntegerControlUpdate AudioIntegerControlUpdate;
 
-
-
 struct AudioPitchControlUpdate;
 typedef struct AudioPitchControlUpdate AudioPitchControlUpdate;
 
@@ -20,64 +18,64 @@ typedef void ( *SharedRecV7)(void *, signed int, void *);
 
 struct AudioVoiceAllocationUpdate;
 /**
- * @behavior Queued update used during voice allocation. Holds the next link, delta time, update type and two data unions of float or int.
+ * Queued filter update used while a voice is allocated.
+ * @behavior The voice filter MUST apply it at its delta time.
  */
 struct AudioVoiceAllocationUpdate {
+    /** Next queued update. @behavior MUST be null on the last update. */
     struct AudioVoiceAllocationUpdate *next;
+    /** Sample time at which the update applies. @behavior The filter MUST NOT apply it earlier. */
     s32 delta;
+    /** Filter update type. @behavior MUST select how the data members are read. */
     s16 type;
     union {
+        /** Value as a float. @behavior MUST be used by float updates. */
         f32 f;
+        /** Value as an integer. @behavior MUST be used by integer updates. */
         s32 i;
-    } data;
+    } data; /**< First argument of the update. @behavior MUST match the update type. */
     union {
+        /** Value as a float. @behavior MUST be used by float updates. */
         f32 f;
+        /** Value as an integer. @behavior MUST be used by integer updates. */
         s32 i;
-    } moredata;
+    } moredata; /**< Second argument of the update. @behavior MAY be unused by the type. */
 };
 
 typedef void ( *SharedRecV5)(void *, signed int, void *);
 
-
 struct AudioIntegerControlUpdate;
 /**
- * @behavior Queued control update that carries an integer value. Holds the next link, delta time, update type and the value at offset 0xC.
+ * Queued voice update carrying one integer setting.
+ * @behavior The filter MUST apply the value at its delta time.
  */
 struct AudioIntegerControlUpdate {
+    /** Address of the next queued update. @behavior MUST be zero when the update is queued alone. */
     s32 next;
-    char pad0[0x4 - 0x0 - sizeof(s32)];
+    /** Sample time at which the update applies. @behavior The filter MUST NOT apply it earlier. */
     s32 delta;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
+    /** Filter update type. @behavior MUST name the change the filter makes. */
     s16 type;
-    char pad8[0xC - 0x8 - sizeof(s16)];
+    /** New setting. @behavior MUST be in the range of the update type. */
     s32 value;
 };
-
-struct Limit;
 
 typedef void ( *SharedRecV8)(void *, signed int, void *);
 
 struct AudioPitchControlUpdate;
 /**
- * @behavior Queued control update that carries a pitch. Holds the next link, delta time, update type and the float pitch at offset 0xC.
+ * Queued voice update carrying a pitch ratio.
+ * @behavior The filter MUST apply the ratio at its delta time.
  */
 struct AudioPitchControlUpdate {
+    /** Address of the next queued update. @behavior MUST be zero when the update is queued alone. */
     s32 next;
-    char pad0[0x4 - 0x0 - sizeof(s32)];
+    /** Sample time at which the update applies. @behavior The filter MUST NOT apply it earlier. */
     s32 delta;
-    char pad4[0x8 - 0x4 - sizeof(s32)];
+    /** Filter update type. @behavior MUST name the change the filter makes. */
     s16 type;
-    char pad8[0xC - 0x8 - sizeof(s16)];
+    /** Playback pitch ratio. @behavior MUST be positive. */
     f32 pitch;
 };
-
-/**
- * @behavior View of a virtual voice exposing its limit value at offset 0x16.
- */
-struct Limit {
-    char pad[0x16];
-    s16 limit;
-};
-typedef struct Limit Limit;
 
 #endif

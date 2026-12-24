@@ -3,19 +3,29 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 #include "Common/alauxbus_s.h"
+#include "Common/alparam_s.h"
+#include "Common/audio_effect_chain.h"
+#include "Common/audio_loaddecodedsamples.h"
 typedef struct PVoice_s PVoice_s;
-typedef struct ALEnvMixer4C ALEnvMixer4C;
 
-struct ALEnvMixer4C {
-    char pad[0x4C];
-};
+/**
+ * A physical voice: its decoder, resampler and envelope mixer chain.
+ * @behavior The synthesizer MUST build the three filters before the voice is allocated.
+ */
 struct PVoice_s {
+    /** Link in a driver voice list. @behavior MUST be on exactly one list. */
     ListLink node;
+    /** Virtual voice bound to this voice. @behavior MUST be null while the voice is free. */
     struct Opaque_ALVoice_s *vvoice;
+    /** Filter that receives voice updates. @behavior MUST point at the envelope mixer. */
     ALFilter_s14 *channelKnob;
-    ALLoadFilter decoder;
-    ALResampler resampler;
-    ALEnvMixer4C envmixer;
+    /** Sample loading filter. @behavior MUST feed the resampler. */
+    ALLoadFilter48_2 decoder;
+    /** Pitch resampler. @behavior MUST feed the envelope mixer. */
+    ALResampler_s resampler;
+    /** Volume and pan mixer. @behavior MUST feed an effect bus. */
+    ALEnvMixer envmixer;
+    /** Sample delay before updates apply. @behavior Updates MUST add it to their delta time. */
     s32 offset;
 };
 

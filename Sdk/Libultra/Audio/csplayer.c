@@ -33,7 +33,7 @@ void __CSPRepostEvent(void *eventQueue, CompressedSequenceEventNode *repostedEve
 void alCSPNew(ALCSPlayer *sequencePlayer, ALSeqpConfig *config) {
     ALSeqPlayer *obj = sequencePlayer;
     InitParams *params = config;
-    s32 context = params->context;
+    s32 context = params->heap;
     s32 global = (s32)g_audioGlobals;
     s32 allocation;
     s32 i;
@@ -52,14 +52,14 @@ void alCSPNew(ALCSPlayer *sequencePlayer, ALSeqpConfig *config) {
     obj->updateOsc = params->updateOsc;
     obj->stopOsc = params->stopOsc;
     obj->nextEvent.type = 9;
-    obj->maxChannels = params->kind;
-    obj->chanState = alHeapDBAlloc(0, 0, (void *)context, params->kind, 0x10);
+    obj->maxChannels = params->maxChannels;
+    obj->chanState = alHeapDBAlloc(0, 0, (void *)context, params->maxChannels, 0x10);
     __initChanState(obj);
 
-    allocation = alHeapDBAlloc(0, 0, (void *)context, params->count38, 0x38);
+    allocation = alHeapDBAlloc(0, 0, (void *)context, params->maxVoices, 0x38);
     obj->vFreeList = 0;
     i = 0;
-    if (params->count38 > 0) {
+    if (params->maxVoices > 0) {
         {
             ALVoiceState *records = (ALVoiceState *)allocation;
             do {
@@ -67,14 +67,14 @@ void alCSPNew(ALCSPlayer *sequencePlayer, ALSeqpConfig *config) {
                 obj->vFreeList = records;
                 i++;
                 records++;
-            } while (i < params->count38);
+            } while (i < params->maxVoices);
         }
     }
 
     obj->vAllocHead = 0;
     obj->vAllocTail = 0;
-    allocation = alHeapDBAlloc(0, 0, (void *)context, params->count1C, 0x1C);
-    alEvtqNew(&obj->evtq, (void *)allocation, params->count1C);
+    allocation = alHeapDBAlloc(0, 0, (void *)context, params->maxEvents, 0x1C);
+    alEvtqNew(&obj->evtq, (void *)allocation, params->maxEvents);
     {
         ALPlayer *node = &obj->node;
         node->next = 0;
@@ -631,8 +631,8 @@ void __CSPHandleMetaMsg(void *sequencePlayer, CompressedSequenceMetaEvent *metaE
                     alLink(node, head);
                 } else {
                     head = node;
-                    node->prev = 0;
                     node->next = 0;
+                    node->prev = 0;
                 }
                 node_total = total;
                 if (next != 0) {
@@ -645,7 +645,7 @@ void __CSPHandleMetaMsg(void *sequencePlayer, CompressedSequenceMetaEvent *metaE
         }
         node = head;
         while (node != 0) {
-            next = node->prev;
+            next = node->next;
             node->value = (node->value / scale) * ((ALSeqPlayer *)sequencePlayer)->uspt;
             __CSPRepostEvent(&((ALSeqPlayer *)sequencePlayer)->evtq, node);
             node = next;

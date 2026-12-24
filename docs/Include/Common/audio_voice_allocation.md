@@ -14,11 +14,11 @@ Source: `Include/Common/audio_voice_allocation.h`
 struct AudioVoiceAllocationUpdate
 ```
 
-No docblock yet.
+Queued filter update used while a voice is allocated.
 
 Behavior:
 
-- Queued update used during voice allocation. Holds the next link, delta time, update type and two data unions of float or int.
+- The voice filter MUST apply it at its delta time.
 
 ### struct AudioIntegerControlUpdate
 
@@ -26,11 +26,11 @@ Behavior:
 struct AudioIntegerControlUpdate
 ```
 
-No docblock yet.
+Queued voice update carrying one integer setting.
 
 Behavior:
 
-- Queued control update that carries an integer value. Holds the next link, delta time, update type and the value at offset 0xC.
+- The filter MUST apply the value at its delta time.
 
 ### struct AudioPitchControlUpdate
 
@@ -38,23 +38,11 @@ Behavior:
 struct AudioPitchControlUpdate
 ```
 
-No docblock yet.
+Queued voice update carrying a pitch ratio.
 
 Behavior:
 
-- Queued control update that carries a pitch. Holds the next link, delta time, update type and the float pitch at offset 0xC.
-
-### struct Limit
-
-```c
-struct Limit
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a virtual voice exposing its limit value at offset 0x16.
+- The filter MUST apply the ratio at its delta time.
 
 ## Functions
 

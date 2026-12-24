@@ -14,11 +14,11 @@ Source: `Include/Common/response.h`
 struct Response
 ```
 
-No docblock yet.
+Reply block of a debug link transfer.
 
 Behavior:
 
-- Reply block of the debug link transfer that holds the handshake byte, a 32-bit output word and a data byte.
+- A transfer MUST check the handshake before using the payload.
 
 ### struct TransferScratch
 
@@ -26,11 +26,11 @@ Behavior:
 struct TransferScratch
 ```
 
-No docblock yet.
+Scratch result of one debug link transfer step.
 
 Behavior:
 
-- Scratch result of one debug link transfer step that stores the response byte, the status byte and an output word.
+- Each step MUST refill the members it reads.
 
 ### struct WriteWord
 
@@ -38,11 +38,11 @@ Behavior:
 struct WriteWord
 ```
 
-No docblock yet.
+A pending debug link write.
 
 Behavior:
 
-- Pending debug link write that holds a 32-bit word together with a byte and a value byte.
+- The writer MUST send the word before the command is acknowledged.
 
 ### struct WordAndByteResult
 
@@ -50,11 +50,11 @@ Behavior:
 struct WordAndByteResult
 ```
 
-No docblock yet.
+A word read from the debug link and the byte after it.
 
 Behavior:
 
-- Result pair of the debug link that returns a 32-bit word and the byte that followed it.
+- A reader MUST fill both members together.
 
 ### struct CommandState
 
@@ -62,11 +62,11 @@ Behavior:
 struct CommandState
 ```
 
-No docblock yet.
+State of the debug link command parser.
 
 Behavior:
 
-- State of the debug link command parser that holds the command byte, the address and callback results and the pending output write.
+- The parser MUST collect every operand before it runs a command.
 
 ### struct ReadHalfword
 
@@ -74,11 +74,11 @@ Behavior:
 struct ReadHalfword
 ```
 
-No docblock yet.
+Result of a debug link halfword read.
 
 Behavior:
 
-- Result of a debug link halfword read that stores the word, the byte, the 16-bit value and the next byte.
+- A reader MUST fill the members in the order they arrive.
 
 ## Functions
 

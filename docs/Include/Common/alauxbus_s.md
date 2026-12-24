@@ -14,23 +14,11 @@ Source: `Include/Common/alauxbus_s.h`
 struct ALParam_s1C
 ```
 
-No docblock yet.
+Audio parameter update node of 0x1C bytes.
 
 Behavior:
 
-- Audio parameter update node of 0x1C bytes. Holds the next link, delta time, update type and up to four data words.
-
-### struct ALLoadFilter
-
-```c
-struct ALLoadFilter
-```
-
-No docblock yet.
-
-Behavior:
-
-- Audio filter that loads sample data. Occupies 0x48 bytes whose fields are not accessed by name.
+- The synthesizer MUST recycle nodes through its free list.
 
 ### struct ALFilter_sC
 
@@ -38,11 +26,11 @@ Behavior:
 struct ALFilter_sC
 ```
 
-No docblock yet.
+Start of an audio filter node: its source and callbacks.
 
 Behavior:
 
-- Base audio filter node of 0xC bytes. Holds the upstream source filter, command handler and parameter setter.
+- A filter MUST pull samples through its handler.
 
 ### struct ALSynth4C
 
@@ -50,11 +38,11 @@ Behavior:
 struct ALSynth4C
 ```
 
-No docblock yet.
+State of the audio synthesizer driver.
 
 Behavior:
 
-- Audio synthesizer driver state. Holds the free, allocated and lame voice lists, sample counters, DMA and heap pointers, bus pointers and the output rate.
+- The synthesizer MUST build each audio frame from this state.
 
 ### struct ALAuxBus_s
 
@@ -62,23 +50,11 @@ Behavior:
 struct ALAuxBus_s
 ```
 
-No docblock yet.
+An effect send bus mixing the voices routed to it.
 
 Behavior:
 
-- Auxiliary audio bus. Holds its filter, the count and capacity of source filters, the source array and the effect storage.
-
-### struct ALResampler
-
-```c
-struct ALResampler
-```
-
-No docblock yet.
-
-Behavior:
-
-- Audio resampler filter. Occupies 0x34 bytes whose fields are not accessed by name.
+- The bus MUST mix every source added to it.
 
 ### struct ALMainBus_s
 
@@ -86,11 +62,11 @@ Behavior:
 struct ALMainBus_s
 ```
 
-No docblock yet.
+The main output bus.
 
 Behavior:
 
-- Main audio bus. Holds its filter, the count and capacity of source filters and the source array.
+- The bus MUST mix every source added to it.
 
 ### struct AudioStopVoiceUpdate
 
@@ -98,11 +74,11 @@ Behavior:
 struct AudioStopVoiceUpdate
 ```
 
-No docblock yet.
+Parameter update that stops a voice.
 
 Behavior:
 
-- Parameter update that stops a voice. Holds the next link, the delta time and the update type.
+- The voice filter MUST stop at the delta time.
 
 ### struct ALSave
 
@@ -110,11 +86,11 @@ Behavior:
 struct ALSave
 ```
 
-No docblock yet.
+Filter that writes the mixed output to memory.
 
 Behavior:
 
-- Audio save filter that writes mixed output to memory. Holds its filter, the DRAM output address and a first run flag.
+- The synthesizer MUST set the output address before pulling it.
 
 ## Functions
 
