@@ -55,7 +55,7 @@
     - [weapon](Include/Ai/Weapon/weapon.md): 1 type, 0 functions
 - Anim
   - [animation_frame](Include/Anim/animation_frame.md): 2 types, 0 functions
-  - [collision_ray](Include/Anim/collision_ray.md): 23 types, 0 functions
+  - [collision_ray](Include/Anim/collision_ray.md): 17 types, 0 functions
 - Audio
   - [externs](Include/Audio/externs.md): 0 types, 1 function
   - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 5 types, 0 functions

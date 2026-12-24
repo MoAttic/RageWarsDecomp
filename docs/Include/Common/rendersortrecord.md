@@ -14,7 +14,7 @@ Source: `Include/Common/rendersortrecord.h`
 struct RenderSortRecord
 ```
 
-No docblock yet.
+Sortable render item.
 
 Behavior:
 
@@ -26,11 +26,15 @@ Behavior:
 struct Quad
 ```
 
-No docblock yet.
+Four cornered collision polygon.
 
 Behavior:
 
 - Describes a four cornered collision surface with its kind, corner positions and surface normal.
+
+Invariants:
+
+- The layout is the start of SurfaceHit.
 
 ### struct Plane
 
@@ -38,11 +42,15 @@ Behavior:
 struct Plane
 ```
 
-No docblock yet.
+Collision plane stored as a polygon.
 
 Behavior:
 
 - Describes a collision plane with a position on the plane and its surface normal.
+
+Invariants:
+
+- The layout is the start of SurfaceHit; vertices[0] is a point on the plane.
 
 ## Functions
 

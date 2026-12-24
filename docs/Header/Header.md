@@ -200,27 +200,21 @@ Page: [animation_frame](../Include/Anim/animation_frame.md)
 
 Page: [collision_ray](../Include/Anim/collision_ray.md)
 
-- [collision_ray struct Ray180](../Include/Anim/collision_ray.md#struct-ray180): Collision ray with its reach, radius and hit results.
-- [collision_ray struct ElementE8](../Include/Anim/collision_ray.md#struct-elemente8): One collision element of a model.
+- [collision_ray struct Ray180](../Include/Anim/collision_ray.md#struct-ray180): Ray of a world element collision query.
+- [collision_ray struct ElementE8](../Include/Anim/collision_ray.md#struct-elemente8): Placed scene object as a collision element of a model.
 - [collision_ray struct Hit8](../Include/Anim/collision_ray.md#struct-hit8): A ray hit on an element.
-- [collision_ray struct PlatformCollisionEntryOwner](../Include/Anim/collision_ray.md#struct-platformcollisionentryowner): Owner of the platform collision entries.
-- [collision_ray struct ActorCPlatformCollisionTraceShape](../Include/Anim/collision_ray.md#struct-actorcplatformcollisiontraceshape): Actor fields used to trace a platform's collision shape.
+- [collision_ray struct PlatformCollisionEntryOwner](../Include/Anim/collision_ray.md#struct-platformcollisionentryowner): Platform actor that owns a collision shape.
+- [collision_ray struct ActorCPlatformCollisionTraceShape](../Include/Anim/collision_ray.md#struct-actorcplatformcollisiontraceshape): Sweep of an actor traced against a platform shape.
 - [collision_ray struct EntryC](../Include/Anim/collision_ray.md#struct-entryc): Collision entry that names a resource and rectangle.
 - [collision_ray struct CollisionShapeDefinition](../Include/Anim/collision_ray.md#struct-collisionshapedefinition): Definition of a collision shape.
-- [collision_ray struct PlatformCollisionQuery](../Include/Anim/collision_ray.md#struct-platformcollisionquery): Query record of platform collision.
-- [collision_ray struct Footprint](../Include/Anim/collision_ray.md#struct-footprint): Four corner footprint of an object.
-- [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): Actor fields used by collision.
+- [collision_ray struct ActorB0](../Include/Anim/collision_ray.md#struct-actorb0): Moving actor tested against the ceiling of its floor triangle.
 - [collision_ray struct RayCornerBounds](../Include/Anim/collision_ray.md#struct-raycornerbounds): The eight corners of a bounding box.
-- [collision_ray struct CollisionKindValueRecord](../Include/Anim/collision_ray.md#struct-collisionkindvaluerecord): Collision record of a kind and a value.
-- [collision_ray struct RayEntryBlock](../Include/Anim/collision_ray.md#struct-rayentryblock): Block that holds a collision kind and value entry.
-- [collision_ray struct SurfaceHit](../Include/Anim/collision_ray.md#struct-surfacehit): Result of a surface test.
-- [collision_ray struct CollisionKindRecord](../Include/Anim/collision_ray.md#struct-collisionkindrecord): Collision record with its kind.
+- [collision_ray struct SurfaceHit](../Include/Anim/collision_ray.md#struct-surfacehit): Collision polygon record of one surface test.
 - [collision_ray struct ContextB0](../Include/Anim/collision_ray.md#struct-contextb0): Context shared by the ray traversal callbacks.
-- [collision_ray struct CollisionProbe](../Include/Anim/collision_ray.md#struct-collisionprobe): Probe record used for collision queries.
-- [collision_ray struct QueryE0](../Include/Anim/collision_ray.md#struct-querye0): Query record with four vectors and a result.
-- [collision_ray struct ActorCPlatformCollisionPushActorFromBox](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionpushactorfrombox): Actor fields used when a platform pushes an actor out of a box.
-- [collision_ray struct ActorCPlatformCollisionProcessRiderMotion](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionprocessridermotion): Actor fields used to carry a rider with a platform.
-- [collision_ray struct InputCPlatformCollisionLiftActorToSurface](../Include/Anim/collision_ray.md#struct-inputcplatformcollisionliftactortosurface): Input record of lifting an actor to a surface.
+- [collision_ray struct CollisionProbe](../Include/Anim/collision_ray.md#struct-collisionprobe): Actor tested against a platform that pushes or lifts it.
+- [collision_ray struct ActorCPlatformCollisionPushActorFromBox](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionpushactorfrombox): Motion record of a platform that pushes an actor out of a box.
+- [collision_ray struct ActorCPlatformCollisionProcessRiderMotion](../Include/Anim/collision_ray.md#struct-actorcplatformcollisionprocessridermotion): Motion record of a platform that carries a rider.
+- [collision_ray struct InputCPlatformCollisionLiftActorToSurface](../Include/Anim/collision_ray.md#struct-inputcplatformcollisionliftactortosurface): Actor that a platform lifts onto its surface.
 - [collision_ray struct ModelF0](../Include/Anim/collision_ray.md#struct-modelf0): Model with its collision elements.
 - [collision_ray struct CollisionVertex](../Include/Anim/collision_ray.md#struct-collisionvertex): One collision vertex.
 
@@ -1142,8 +1136,8 @@ Page: [model_tree_region_operations](../Include/Common/model_tree_region_operati
 
 Page: [motion_step](../Include/Common/motion_step.md)
 
-- [motion_step struct MotionContactResult](../Include/Common/motion_step.md#struct-motioncontactresult): No docblock yet.
-- [motion_step struct ActorMotion](../Include/Common/motion_step.md#struct-actormotion): No docblock yet.
+- [motion_step struct MotionContactResult](../Include/Common/motion_step.md#struct-motioncontactresult): Contact words at the start of the contact record of a moving object.
+- [motion_step struct ActorMotion](../Include/Common/motion_step.md#struct-actormotion): State of one swept movement of an actor.
 
 ## Include/Common/mtx.h
 
@@ -1507,9 +1501,9 @@ Page: [rendersettings](../Include/Common/rendersettings.md)
 
 Page: [rendersortrecord](../Include/Common/rendersortrecord.md)
 
-- [rendersortrecord struct RenderSortRecord](../Include/Common/rendersortrecord.md#struct-rendersortrecord): No docblock yet.
-- [rendersortrecord struct Quad](../Include/Common/rendersortrecord.md#struct-quad): No docblock yet.
-- [rendersortrecord struct Plane](../Include/Common/rendersortrecord.md#struct-plane): No docblock yet.
+- [rendersortrecord struct RenderSortRecord](../Include/Common/rendersortrecord.md#struct-rendersortrecord): Sortable render item.
+- [rendersortrecord struct Quad](../Include/Common/rendersortrecord.md#struct-quad): Four cornered collision polygon.
+- [rendersortrecord struct Plane](../Include/Common/rendersortrecord.md#struct-plane): Collision plane stored as a polygon.
 
 ## Include/Common/resident_event_handler.h
 

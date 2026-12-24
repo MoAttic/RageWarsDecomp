@@ -7,54 +7,53 @@
 #include "Common/output.h"
 #include "Ai/cbarrel.h"
 #include "Common/rendersortrecord.h"
+#include "Common/motion_step.h"
+#include "Common/level_actor.h"
+#include "Engine/graphics_math.h"
 struct ContextB0;
 struct ElementE8;
 struct MatrixF;
 struct Ray180;
 struct CCollisionInfo2_t;
+struct StaticModelAnimationDescriptor;
+
 /**
- * Collision ray with its reach, radius and hit results.
- * @behavior A ray collision query reads the ray's start, end, radius and flags and writes the nearest hit through this layout.
+ * Ray of a world element collision query.
+ * @behavior A ray collision query reads the sweep of the moving actor and records the nearest hit in the same record.
  */
 struct Ray180 {
-    char pad0[0x8];
-    f32 spacing;
-    f32 secondaryRadius;
-    f32 length;
-    char pad14[0x4];
-    f32 radius;
-    f32 height; /* 0x1C */
-    char pad20[0x1C];
-    u32 flags; /* 0x3C */
-    struct CCollisionInfo2_t *surface; /* 0x40 */
-    CVector3 start;
-    CVector3 end;
-    CVector3 movement; /* 0x5C: platform movement the ray follows */
-    char pad68[0x18];
-    f32 scale;
-    Box box;
-    CQuatern rect;
-    char padAC[0xD0];
-    f32 nearest;
+    ActorMotion motion; /* moving actor whose sweep is the ray */
 };
 
 struct EntryC;
 typedef struct EntryC EntryC;
 
-struct ElementE8;
 /**
- * One collision element of a model.
+ * Placed scene object as a collision element of a model.
  * @behavior Ray tests read the element's transform, resource, bounding box and flags through this layout.
  */
 struct ElementE8 {
-    char pad0[0x68];
-    MatrixF transform; /* 0x68 */
-    u8 padA8[0xC];
-    void **resource; /* 0xB4 */
-    Box box;
-    char padD0[0x8];
-    u16 flags;
-    char padDA[0xE];
+    s8 state; /* 0x00: placement state */
+    s8 type; /* 0x01: object type */
+    u16 unusedAfterType; /* 0x02: not read by collision code */
+    u16 id; /* 0x04: placement id */
+    CVector3 position; /* 0x08: world position */
+    void *segment; /* 0x14: segment of the object */
+    struct StaticModelAnimationDescriptor *descriptor; /* 0x18: animation description */
+    s32 owner; /* 0x1C: owner of the object */
+    void **block; /* 0x20: cached resource block */
+    Mtx fixedTransform; /* 0x28: fixed point placement matrix */
+    MatrixF transform; /* 0x68: placement and attachment transform */
+    s32 renderIndex; /* 0xA8: render index, -1 until drawn */
+    s32 renderState[2]; /* 0xAC: words cleared during placement */
+    void **resource; /* 0xB4: mesh resource, or NULL for an element without a mesh */
+    Box box; /* 0xB8: world bounds */
+    s32 placementFlags; /* 0xD0: flag word set at placement */
+    s32 surfaceType; /* 0xD4: surface selection of the placement */
+    u16 flags; /* 0xD8: element flags; 0x10 excludes the element from ray tests */
+    u8 colorFrame; /* 0xDA: colour animation frame */
+    u32 timer; /* 0xDC: object timer */
+    s8 fade; /* 0xE0: signed distance fade */
 };
 
 struct ElementE8;
@@ -66,45 +65,31 @@ struct Hit8;
  * @behavior A ray test reports the element it hit and the distance along the ray.
  */
 struct Hit8 {
-    struct ElementE8 *element;
-    f32 t;
+    struct ElementE8 *element; /* element the ray hit */
+    f32 t; /* fraction along the ray */
 };
 
 extern float g_frontPlaneIntersectionFallbackFraction;
-
-struct RayEntryBlock;
-typedef struct RayEntryBlock RayEntryBlock;
 
 struct ActorCPlatformCollisionPushActorFromBox;
 
 struct PlatformCollisionEntryOwner;
 typedef struct PlatformCollisionEntryOwner PlatformCollisionEntryOwner;
 
-struct PlatformCollisionEntryOwner;
 /**
- * Owner of the platform collision entries.
- * @behavior Platform collision finds its entry array through the owner.
+ * Platform actor that owns a collision shape.
+ * @behavior Platform collision finds the shape in the definition of the platform actor.
  */
 struct PlatformCollisionEntryOwner {
-    u8 pad0[0x18];
-    u8 *entries;
+    LevelActor actor; /* the platform */
 };
 
-struct ActorCPlatformCollisionTraceShape;
 /**
- * Actor fields used to trace a platform's collision shape.
- * @behavior The platform trace reads the owner, radius, shape and movement of the actor through this layout.
+ * Sweep of an actor traced against a platform shape.
+ * @behavior The platform trace reads the moving actor, its radius, collision settings and velocity, and records the nearest hit.
  */
 struct ActorCPlatformCollisionTraceShape {
-    struct PlatformCollisionEntryOwner *owner;
-    u8 pad04[8];
-    f32 radius;
-    u8 pad10[0x30];
-    void *collisionShape;
-    u8 pad44[0x18];
-    f32 movementX;
-    f32 movementY;
-    f32 movementZ;
+    ActorMotion motion; /* sweep of the moving actor */
 };
 
 struct InputCPlatformCollisionLiftActorToSurface;
@@ -112,8 +97,6 @@ typedef struct InputCPlatformCollisionLiftActorToSurface InputCPlatformCollision
 
 struct ContextB0;
 typedef struct ContextB0 ContextB0;
-
-
 
 struct Ray180;
 typedef struct Ray180 Ray180;
@@ -127,9 +110,9 @@ struct EntryC;
  * @behavior A collision entry points at its resource and rectangle.
  */
 struct EntryC {
-    void **resource;
-    CQuatern *rect;
-    s32 reservedWord;
+    void **resource; /* model resource of the entry */
+    CQuatern *rect; /* ground rectangle as minimum x, minimum z, maximum x, maximum z */
+    s32 reservedWord; /* not read by collision code */
 };
 
 struct CollisionShapeDefinition;
@@ -138,77 +121,32 @@ struct CollisionShapeDefinition;
  * @behavior Collision code reads the shape's kind, radius, half sizes, height and center from this record.
  */
 struct CollisionShapeDefinition {
-    s32 flags;
-    u16 kind;
-    f32 radius;
-    f32 halfWidth;
-    f32 height;
-    f32 halfDepth;
-    CVector3 center;
-};
-
-struct PlatformCollisionQuery;
-/**
- * Query record of platform collision.
- * @behavior A platform collision query carries its result words, the owner and the entry index.
- */
-struct PlatformCollisionQuery {
-    s32 word0;
-    s32 word4;
-    s32 word8;
-    s32 wordC;
-    s32 word10;
-    u8 pad14[0x40];
-    struct PlatformCollisionEntryOwner *owner;
-    s32 index;
-    u8 pad5C[0x84];
+    s32 flags; /* 0x00: bit 1 extends the box down to the floor */
+    u16 kind; /* 0x04: 1 for a cylinder, 2 for a box */
+    f32 radius; /* 0x08: cylinder radius */
+    f32 halfWidth; /* 0x0C: box width, halved when used */
+    f32 height; /* 0x10: height above the center */
+    f32 halfDepth; /* 0x14: box depth, halved when used */
+    CVector3 center; /* 0x18: center relative to the actor */
 };
 
 struct ActorCPlatformCollisionTraceShape;
 typedef struct ActorCPlatformCollisionTraceShape ActorCPlatformCollisionTraceShape;
-
-struct Footprint;
-typedef struct Footprint Footprint;
 
 extern float g_frontPlaneIntersectionInitialFraction;
 
 struct ModelF0;
 typedef struct ModelF0 ModelF0;
 
-struct Footprint;
 /**
- * Four corner footprint of an object.
- * @behavior Collision code reads the four footprint corners and the winding of the footprint.
- */
-struct Footprint {
-    char pad0[0x18];
-    CVector3 corner[4];
-    f32 pad48;
-    f32 winding;
-};
-
-
-struct ActorB0;
-/**
- * Actor fields used by collision.
- * @behavior Collision code reads the actor's height, flag pointer and data pointer through this layout.
+ * Moving actor tested against the ceiling of its floor triangle.
+ * @behavior The ceiling test reads the actor height, collision settings and floor triangle from the sweep.
  */
 struct ActorB0 {
-    u8 pad0[0x1C];
-    f32 height; /* 0x1C */
-    u8 pad20[0x20];
-    s32 *flags;
-    u8 pad44[0x68];
-    u8 *data;
+    ActorMotion motion; /* sweep of the moving actor */
 };
 
-
-
-struct PlatformCollisionQuery;
-typedef struct PlatformCollisionQuery PlatformCollisionQuery;
-
 struct IntPair;
-
 
 struct RayCornerBounds;
 /**
@@ -216,72 +154,34 @@ struct RayCornerBounds;
  * @behavior Ray tests receive the box as eight corner points.
  */
 struct RayCornerBounds {
-    CVector3 corners[8];
+    CVector3 corners[8]; /* 0 to 3 are the top face, 4 to 7 the bottom face */
 };
 
-struct CollisionKindValueRecord;
 /**
- * Collision record of a kind and a value.
- * @behavior Collision code reads the kind and the value of an entry from this record.
- */
-struct CollisionKindValueRecord {
-    u8 pad0[4];
-    u16 kind;
-    u8 pad6[2];
-    f32 value;
-};
-
-struct CollisionKindValueRecord;
-typedef struct CollisionKindValueRecord CollisionKindValueRecord;
-
-struct RayEntryBlock;
-/**
- * Block that holds a collision kind and value entry.
- * @behavior Collision code finds a kind and value entry after the block header.
- */
-struct RayEntryBlock {
-    u8 pad[0x14];
-    CollisionKindValueRecord entry;
-};
-
-struct SurfaceHit;
-/**
- * Result of a surface test.
- * @behavior A surface test reports whether it hit, the hit point, the surface normal and the input and index it tested.
+ * Collision polygon record of one surface test.
+ * @behavior A surface test fills the polygon and its normal, and the segment tests add the hit parameter and point.
+ * @invariant The layout is that of the contact record inside ActorMotion, from collisionState to interpolated.
  */
 struct SurfaceHit {
-    s32 word0;
-    s32 word4;
-    s32 word8;
-    s32 wordC;
-    s32 word10;
-    s32 valid; /* 0x14 */
-    CVector3 point; /* 0x18 */
-    u8 pad24[0x24];
-    CVector3 normal; /* 0x48 */
-    void *input;
-    s32 index;
-    u8 pad5C[0x80];
+    s32 type; /* 0x00: surface type */
+    f32 response; /* 0x04: fraction of the response the surface takes away */
+    s32 kind; /* 0x08: response behaviour of a contact */
+    s32 category; /* 0x0C: material of the surface */
+    u32 flags; /* 0x10: surface class bits */
+    s32 vertexCount; /* 0x14: number of vertices */
+    CVector3 vertices[4]; /* 0x18: polygon points */
+    CVector3 normal; /* 0x48: face normal */
+    void *input; /* 0x54: actor or element the surface belongs to */
+    s32 index; /* 0x58: part index, -1 for none */
+    BoxContactTransform part; /* 0x5C: part record of the hit */
+    f32 t; /* 0xCC: fraction along the segment */
+    CVector3 hit; /* 0xD0: hit point */
 };
 
 struct ActorCPlatformCollisionPushActorFromBox;
 
-struct CollisionKindRecord;
-/**
- * Collision record with its kind.
- * @behavior Collision code reads the kind of a record through this layout.
- */
-struct CollisionKindRecord {
-    u8 pad0[4];
-    u16 kind;
-};
-
-struct QueryE0;
-typedef struct QueryE0 QueryE0;
-
 struct ActorB0;
 typedef struct ActorB0 ActorB0;
-
 
 struct ContextB0;
 /**
@@ -290,94 +190,44 @@ struct ContextB0;
  */
 struct ContextB0 {
     void *ray; /* Ray shared by collision traversal callbacks. */
-    CVector3 *start;
-    CVector3 *end;
-    MatrixF matrix;
-    f32 reach;
-    s32 segments;
-    f32 step;
-    struct ElementE8 *element;
-    s32 kind;
-    u32 flags; /* 0x60 */
-    MatrixF transform; /* 0x64 */
-    void *vertices; /* 0xA4 */
-    s32 isKind9;
-    char padAC[0x4];
+    CVector3 *start; /* ray start */
+    CVector3 *end; /* ray end */
+    MatrixF matrix; /* view matrix that maps world space to trace space */
+    f32 reach; /* far clip distance of the trace */
+    s32 segments; /* number of swept offsets */
+    f32 step; /* height between swept offsets */
+    struct ElementE8 *element; /* element being traced */
+    s32 kind; /* impact slot of the element */
+    u32 flags; /* 0x60: flags of the current mesh */
+    MatrixF transform; /* 0x64: element transform times view matrix */
+    void *vertices; /* 0xA4: vertex base of the current mesh */
+    s32 isKind9; /* non-zero when kind is 9 */
 };
 
-
-
-struct CollisionProbe;
-struct PlatformCollisionEntryOwner;
 /**
- * Probe record used for collision queries.
- * @behavior A probe carries a position, a floor height, an owner and two flag words for the query.
+ * Actor tested against a platform that pushes or lifts it.
+ * @behavior Platform pushing and lifting read the position, velocity and state words of the actor and move it.
  */
 struct CollisionProbe {
-    u8 kind;
-    u8 pad01[7];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad14[0xC];
-    f32 floor;
-    u8 pad24[0x10];
-    struct PlatformCollisionEntryOwner *owner;
-    s32 flags38;
-    u8 pad3C[0xC4];
-    s32 flags100;
+    LevelActor actor; /* actor being pushed; position1 is its velocity */
 };
-
-struct CollisionKindRecord;
-typedef struct CollisionKindRecord CollisionKindRecord;
 
 extern float g_platformCollisionHeightClearance;
 
-struct QueryE0;
 /**
- * Query record with four vectors and a result.
- * @behavior A query carries its input vectors and writes the result vector, the input and the index.
- */
-struct QueryE0 {
-    s32 word0;
-    f32 word4;
-    s32 word8;
-    s32 wordC;
-    s32 word10;
-    s32 word14;
-    CVector3 vectors[4];
-    CVector3 result;
-    void *input;
-    s32 index;
-    u8 pad5C[0x84];
-};
-
-struct ActorCPlatformCollisionPushActorFromBox;
-/**
- * Actor fields used when a platform pushes an actor out of a box.
- * @behavior Pushing reads the actor's flags and writes its movement and saved surface hit through this layout.
+ * Motion record of a platform that pushes an actor out of a box.
+ * @behavior Pushing reads the platform's sweep and writes its flags and contact record.
  */
 struct ActorCPlatformCollisionPushActorFromBox {
-    u8 pad00[0x3C];
-    s32 flags;
-    u8 pad40[0x1C];
-    CVector3 movement; /* 0x5C */
-    u8 pad68[0x48];
-    SurfaceHit saved_query;
+    ActorMotion motion; /* sweep of the platform */
 };
 
-struct ActorCPlatformCollisionProcessRiderMotion;
 /**
- * Actor fields used to carry a rider with a platform.
- * @behavior Rider motion reads the actor's owner, flags and previous, current and delta positions through this layout.
+ * Motion record of a platform that carries a rider.
+ * @behavior Rider motion reads the platform owner, collision settings and sweep positions.
  */
 struct ActorCPlatformCollisionProcessRiderMotion {
-    struct PlatformCollisionEntryOwner *owner;
-    u8 pad04[0x3C];
-    s32 *flags;
-    Triple previous;
-    Triple position;
-    Triple delta;
+    ActorMotion motion; /* sweep of the platform */
 };
 
 struct ActorCPlatformCollisionProcessRiderMotion;
@@ -386,29 +236,16 @@ typedef struct ActorCPlatformCollisionProcessRiderMotion ActorCPlatformCollision
 struct CollisionProbe;
 typedef struct CollisionProbe CollisionProbe;
 
-struct InputCPlatformCollisionLiftActorToSurface;
 /**
- * Input record of lifting an actor to a surface.
- * @behavior Lifting reads the actor's kind, position, floor height, owner and flags from this record.
+ * Actor that a platform lifts onto its surface.
+ * @behavior Lifting reads the actor's kind, position, velocity, owner and flags and moves it up.
  */
 struct InputCPlatformCollisionLiftActorToSurface {
-    u8 kind;
-    u8 pad01[7];
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 pad14[0xC];
-    f32 floor;
-    u8 pad24[0x10];
-    void *owner;
-    s32 flags38;
-    u8 pad3C[0xC4];
-    s32 flags100;
+    LevelActor actor; /* actor being lifted; position1 is its velocity */
 };
 
 struct ActorCPlatformCollisionPushActorFromBox;
 typedef struct ActorCPlatformCollisionPushActorFromBox ActorCPlatformCollisionPushActorFromBox;
-
 
 struct RayCornerBounds;
 typedef struct RayCornerBounds RayCornerBounds;
@@ -422,9 +259,9 @@ struct ModelF0;
  * @behavior Ray tests walk the element count and the elements of a model through this layout.
  */
 struct ModelF0 {
-    s32 reservedWord;
-    s32 count;
-    ElementE8 elements[1];
+    s32 reservedWord; /* not read by collision code */
+    s32 count; /* number of elements */
+    ElementE8 elements[1]; /* element records */
 };
 
 struct Hit8;
@@ -435,12 +272,13 @@ typedef struct Hit8 Hit8;
  * @behavior Collision code reads the vertex position, clip flags and compressed position pointer from this record.
  */
 typedef struct CollisionVertex {
-    f32 x, y, z;
-    char padC[0xC];
-    u32 clipFlags; /* 0x18 */
-    s16 *position; /* 0x1C */
+    f32 x; /* 0x00: x in trace space */
+    f32 y; /* 0x04: y in trace space */
+    f32 z; /* 0x08: z in trace space */
+    f32 untouched[3]; /* 0x0C: no collision routine reads or writes these words */
+    u32 clipFlags; /* 0x18: clip planes the vertex is outside of */
+    s16 *position; /* 0x1C: compressed model position */
 } CollisionVertex;
-
 
 extern void PolyCol_TraceMeshDisplayList(struct ContextB0 *context, void *resource);
 

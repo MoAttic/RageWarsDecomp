@@ -2022,5 +2022,5 @@ Returns: The plane height, or 0 for a null node.
 ## Related
 
 - Uses: [aiprofile](../../Include/Common/aiprofile.md), [material_tree](../../Include/Common/material_tree.md), [vector](../../Include/Common/vector.md), [types](../../Include/types.md), [gregion](gregion.md)
-- Used By: [particle](particle.md)
+- Used By: [collision_ray](../../Include/Anim/collision_ray.md), [particle](particle.md)
 - Related Blobs: none

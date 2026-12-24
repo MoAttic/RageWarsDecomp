@@ -146,50 +146,50 @@ void CPlatformCollision_PushActorFromBox(ActorCPlatformCollisionPushActorFromBox
     void *saved_collision;
     s32 hit;
 
-    if (actor->movement.y > 0.0f) {
-        query->word0 = 3;
+    if (actor->motion.velocity.y > 0.0f) {
+        query->type = 3;
         Plane_BuildBoxFace0(query, bounds);
         if (CCollision_TestSegmentPolygon(actor, query, 0)) {
             saved_collision = g_collisionCurrentActor;
             g_collisionCurrentActor = collision;
-            hit_y = CCollision_GetSurfaceHeight(query, input->x, input->z);
-            input->owner = owner;
+            hit_y = CCollision_GetSurfaceHeight(query, input->actor.position0.x, input->actor.position0.z);
+            input->actor.attached = owner;
             extent0 = InstHdr_GetActorReach(input);
             extent1 = Gobjinst_GetActorRadius(input);
             extent2 = Gobjinst_GetActorHeight(input);
             extent3 = InstHdr_GetActorBaseOffset(input);
-            next.x = input->x;
+            next.x = input->actor.position0.x;
             next.y = hit_y + g_platformCollisionHeightOffsets[0];
-            next.z = input->z;
-            if (Unicol_SweepActorMotion(input, *(CVector3 *)&input->x, next, &g_playerCollisionProbe,
+            next.z = input->actor.position0.z;
+            if (Unicol_SweepActorMotion(input, input->actor.position0, next, &g_playerCollisionProbe,
                 extent0, extent1, extent2, extent3)) {
-                actor->saved_query = *query;
-                actor->flags |= 8;
-                input->flags38 |= 0x10;
+                *(SurfaceHit *)&actor->motion.collisionState = *query;
+                actor->motion.flags |= 8;
+                input->actor.motionState |= 0x10;
             } else {
-                input->y = next.y;
-                if (input->floor < 0.0f) input->floor = 0.0f;
+                input->actor.position0.y = next.y;
+                if (input->actor.position1.y < 0.0f) input->actor.position1.y = 0.0f;
                 {
-                    s32 flags = actor->flags;
-                    actor->flags = flags | 0x20;
-                    if (input->kind == 1 && (input->flags100 & 0x300000))
-                    actor->flags = flags | 0x60;
+                    s32 flags = actor->motion.flags;
+                    actor->motion.flags = flags | 0x20;
+                    if (input->actor.kind == 1 && (input->actor.flags & 0x300000))
+                    actor->motion.flags = flags | 0x60;
                 }
-                input->flags38 = (input->flags38 & ~3) | 2;
+                input->actor.motionState = (input->actor.motionState & ~3) | 2;
             }
             g_collisionCurrentActor = saved_collision;
         }
     }
-    if (actor->movement.y < 0.0f) {
-        query->word0 = 2;
+    if (actor->motion.velocity.y < 0.0f) {
+        query->type = 2;
         Plane_BuildBoxFace1(query, bounds);
         if (CCollision_TestSegmentPolygon(actor, query, 1)) {
-            actor->flags |= 8;
-            input->flags38 |= 0x10;
+            actor->motion.flags |= 8;
+            input->actor.motionState |= 0x10;
         }
     }
-    if (actor->movement.x != 0.0f || actor->movement.z != 0.0f) {
-        query->word0 = 3;
+    if (actor->motion.velocity.x != 0.0f || actor->motion.velocity.z != 0.0f) {
+        query->type = 3;
         Plane_BuildBoxFace2(query, bounds);
         hit = CCollision_TestSegmentPolygon(actor, query, 1);
         Plane_BuildBoxFace3(query, bounds);
@@ -199,10 +199,10 @@ void CPlatformCollision_PushActorFromBox(ActorCPlatformCollisionPushActorFromBox
         Plane_BuildBoxFace5(query, bounds);
         hit |= CCollision_TestSegmentPolygon(actor, query, 1);
         if (hit) {
-            actor->flags |= 8;
-            Graphu64_AddVec3(&((LevelActor *)input)->position1,
-                &((LevelActor *)input)->position1,
-                &actor->movement);
+            actor->motion.flags |= 8;
+            Graphu64_AddVec3(&input->actor.position1,
+                &input->actor.position1,
+                &actor->motion.velocity);
         }
     }
 }
@@ -233,60 +233,60 @@ void CPlatformCollision_PushActorFromCylinder(ActorCPlatformCollisionPushActorFr
     void *entry;
     void *owner_data;
 
-    owner_data = &((LevelActor *)owner)->position0;
-    entry = &((ActorDefinitionHeader *)owner->entries)->flags;
+    owner_data = &owner->actor.position0;
+    entry = &owner->actor.definition->flags;
     height = ((CollisionShapeDefinition *)entry)->radius + Gobjinst_GetActorRadius(input);
-    if (actor->movement.y > 0.0f) {
-        query->word0 = 3;
+    if (actor->motion.velocity.y > 0.0f) {
+        query->type = 3;
         Plane_BuildBoxFace0(query, bounds);
         if (CCollision_TestSegmentDisk(actor, query, owner_data, height, 0)) {
             saved_collision = g_collisionCurrentActor;
             g_collisionCurrentActor = collision;
-            hit_y = CCollision_GetSurfaceHeight(query, input->x, input->z);
-            input->owner = owner;
+            hit_y = CCollision_GetSurfaceHeight(query, input->actor.position0.x, input->actor.position0.z);
+            input->actor.attached = owner;
             extent0 = InstHdr_GetActorReach(input);
             extent1 = Gobjinst_GetActorRadius(input);
             extent2 = Gobjinst_GetActorHeight(input);
             extent3 = InstHdr_GetActorBaseOffset(input);
-            next.x = input->x;
+            next.x = input->actor.position0.x;
             next.y = hit_y + g_platformCollisionHeightOffsets[1];
-            next.z = input->z;
-            if (Unicol_SweepActorMotion(input, *(CVector3 *)&input->x, next, &g_playerCollisionProbe,
+            next.z = input->actor.position0.z;
+            if (Unicol_SweepActorMotion(input, input->actor.position0, next, &g_playerCollisionProbe,
                 extent0, extent1, extent2, extent3)) {
-                actor->saved_query = *query;
-                actor->flags |= 8;
-                input->flags38 |= 0x10;
+                *(SurfaceHit *)&actor->motion.collisionState = *query;
+                actor->motion.flags |= 8;
+                input->actor.motionState |= 0x10;
             } else {
-                input->y = next.y;
-                if (input->floor < 0.0f) input->floor = 0.0f;
+                input->actor.position0.y = next.y;
+                if (input->actor.position1.y < 0.0f) input->actor.position1.y = 0.0f;
                 {
-                    s32 flags = actor->flags;
-                    actor->flags = flags | 0x20;
-                    if (input->kind == 1 && (input->flags100 & 0x300000))
-                    actor->flags = flags | 0x60;
+                    s32 flags = actor->motion.flags;
+                    actor->motion.flags = flags | 0x20;
+                    if (input->actor.kind == 1 && (input->actor.flags & 0x300000))
+                    actor->motion.flags = flags | 0x60;
                 }
-                input->flags38 = (input->flags38 & ~3) | 2;
+                input->actor.motionState = (input->actor.motionState & ~3) | 2;
             }
             g_collisionCurrentActor = saved_collision;
         }
     }
-    if (actor->movement.y < 0.0f) {
-        query->word0 = 2;
+    if (actor->motion.velocity.y < 0.0f) {
+        query->type = 2;
         Plane_BuildBoxFace1(query, bounds);
         if (CCollision_TestSegmentDisk(actor, query, owner_data, height, 1)) {
-            actor->flags |= 8;
-            input->flags38 |= 0x10;
+            actor->motion.flags |= 8;
+            input->actor.motionState |= 0x10;
         }
     }
-    if (actor->movement.x != 0.0f || actor->movement.z != 0.0f) {
-        query->word0 = 3;
+    if (actor->motion.velocity.x != 0.0f || actor->motion.velocity.z != 0.0f) {
+        query->type = 3;
         if (CCollision_TestRayCylinder(actor, owner_data, height,
             bounds->corners[0].y, bounds->corners[4].y,
             1, query, 1)) {
-            actor->flags |= 8;
-            Graphu64_AddVec3(&((LevelActor *)input)->position1,
-                &((LevelActor *)input)->position1,
-                &actor->movement);
+            actor->motion.flags |= 8;
+            Graphu64_AddVec3(&input->actor.position1,
+                &input->actor.position1,
+                &actor->motion.velocity);
         }
     }
 }
@@ -302,40 +302,40 @@ void CPlatformCollision_PushActorFromCylinder(ActorCPlatformCollisionPushActorFr
  * @param owner Platform actor.
  */
 void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, PlatformCollisionEntryOwner *owner) {
-    PlatformCollisionQuery query;
+    SurfaceHit query;
     RayCornerBounds bounds;
-    CollisionKindValueRecord *entry;
+    CollisionShapeDefinition *entry;
 
-    entry = &((RayEntryBlock *)owner->entries)->entry;
-    if ((actor->collisionShape != &g_supportingPlatformCollisionQuery[0]) && (((Shape *)actor->collisionShape)->enabled != 0)) {
+    entry = (CollisionShapeDefinition *)&owner->actor.definition->flags;
+    if ((actor->motion.surface != (void *)&g_supportingPlatformCollisionQuery[0]) && (actor->motion.surface->InstanceBehavior != 0)) {
         f32 value;
         s32 *word;
         void *owner_data;
 
-        CPlatformCollision_BuildWorldBounds(owner, &bounds, actor, actor->owner);
-        query.word4 = 0;
-        query.word8 = 2;
-        query.wordC = 0;
-        query.word10 = 0;
-        query.owner = owner;
+        CPlatformCollision_BuildWorldBounds(owner, &bounds, actor, actor->motion.actor);
+        query.response = 0;
+        query.kind = 2;
+        query.category = 0;
+        query.flags = 0;
+        query.input = owner;
         query.index = -1;
         switch (entry->kind) {
         case 1:
-            word = &query.word0;
-            owner_data = &((LevelActor *)owner)->position0;
-            value = ((RayEntryBlock *)owner->entries)->entry.value + actor->radius;
-            if ((actor->movementX != *(f32 *)&query.word4) ||
-                (actor->movementZ != *(f32 *)&query.word4)) {
+            word = &query.type;
+            owner_data = &owner->actor.position0;
+            value = ((CollisionShapeDefinition *)&owner->actor.definition->flags)->radius + actor->motion.radius;
+            if ((actor->motion.velocity.x != query.response) ||
+                (actor->motion.velocity.z != query.response)) {
                 *word = 3;
                 CCollision_TestRayCylinder(actor, owner_data, value, bounds.corners[0].y,
                     bounds.corners[4].y, 1, word, 1);
             }
-            if (actor->movementY > 0.0f) {
+            if (actor->motion.velocity.y > 0.0f) {
                 *word = 2;
                 Plane_BuildBoxFace1(word, &bounds);
                 CCollision_TestSegmentDisk(actor, word, owner_data, value, 1);
             }
-            if (actor->movementY < 0.0f) {
+            if (actor->motion.velocity.y < 0.0f) {
                 *word = 9;
                 Plane_BuildBoxFace0(word, &bounds);
                 CCollision_TestSegmentDisk(actor, word, owner_data, value, 1);
@@ -347,15 +347,15 @@ void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, Pla
                 f32 movement;
                 f32 zero;
 
-                word = &query.word0;
-                movement = actor->movementY;
-                zero = *(f32 *)&query.word4;
+                word = &query.type;
+                movement = actor->motion.velocity.y;
+                zero = query.response;
                 if (zero < movement) {
                     *word = 2;
                     Plane_BuildBoxFace1(word, &bounds);
                     CCollision_TestSegmentPolygon(actor, word, 1);
                 }
-                if ((actor->movementX != zero) || (actor->movementZ != zero)) {
+                if ((actor->motion.velocity.x != zero) || (actor->motion.velocity.z != zero)) {
                     *word = 3;
                     Plane_BuildBoxFace2(word, &bounds);
                     CCollision_TestSegmentPolygon(actor, word, 1);
@@ -366,7 +366,7 @@ void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, Pla
                     Plane_BuildBoxFace5(word, &bounds);
                     CCollision_TestSegmentPolygon(actor, word, 1);
                 }
-                if (actor->movementY < 0.0f) {
+                if (actor->motion.velocity.y < 0.0f) {
                     *word = 9;
                     Plane_BuildBoxFace0(word, &bounds);
                     CCollision_TestSegmentPolygon(actor, word, 1);
@@ -387,24 +387,24 @@ void CPlatformCollision_TraceShape(ActorCPlatformCollisionTraceShape *actor, Pla
  * @param input Actor that the platform may push or carry.
  */
 void CPlatformCollision_ProcessRiderMotion(ActorCPlatformCollisionProcessRiderMotion *actor, struct SourceBarrelUpdateActorController *input) {
-    Triple saved_previous;
-    Triple saved_position;
+    CVector3 saved_previous;
+    CVector3 saved_position;
     SurfaceHit query;
     RayCornerBounds bounds;
     PlatformCollisionEntryOwner *owner;
-    CollisionKindRecord *entry;
+    CollisionShapeDefinition *entry;
 
-    owner = actor->owner;
-    entry = (CollisionKindRecord *)(&((ActorDefinitionHeader *)owner->entries)->flags);
-    if (*actor->flags & 0x40000) {
-        saved_previous = actor->previous;
-        saved_position = actor->position;
-        actor->previous = (*(Triple *)&((LevelActor *)input)->position0);
-        Graphu64_SubtractVectors(&actor->position, &(*(Triple *)&((LevelActor *)input)->position0), &actor->delta);
-        query.word4 = 0;
-        query.word8 = 1;
-        query.wordC = 0;
-        query.word10 = 0;
+    owner = actor->motion.actor;
+    entry = (CollisionShapeDefinition *)&owner->actor.definition->flags;
+    if (actor->motion.surface->dwFlags & 0x40000) {
+        saved_previous = actor->motion.start;
+        saved_position = actor->motion.end;
+        actor->motion.start = ((LevelActor *)input)->position0;
+        Graphu64_SubtractVectors(&actor->motion.end, &((LevelActor *)input)->position0, &actor->motion.velocity);
+        query.response = 0;
+        query.kind = 1;
+        query.category = 0;
+        query.flags = 0;
         query.input = input;
         query.index = -1;
         CPlatformCollision_BuildWorldBounds(owner, &bounds, actor, input);
@@ -416,8 +416,8 @@ void CPlatformCollision_ProcessRiderMotion(ActorCPlatformCollisionProcessRiderMo
             CPlatformCollision_PushActorFromBox(actor, owner, &bounds, &query, input);
             break;
         }
-        actor->previous = saved_previous;
-        actor->position = saved_position;
+        actor->motion.start = saved_previous;
+        actor->motion.end = saved_position;
     }
 }
 
@@ -447,30 +447,30 @@ void CPlatformCollision_LiftActorToSurface(ActorCPlatformCollisionPushActorFromB
 
     saved_collision = g_collisionCurrentActor;
     g_collisionCurrentActor = collision;
-    hit_y = CCollision_GetSurfaceHeight(query, input->x, input->z);
-    input->owner = owner;
+    hit_y = CCollision_GetSurfaceHeight(query, input->actor.position0.x, input->actor.position0.z);
+    input->actor.attached = owner;
     extent0 = InstHdr_GetActorReach(input);
     extent1 = Gobjinst_GetActorRadius(input);
     extent2 = Gobjinst_GetActorHeight(input);
     extent3 = InstHdr_GetActorBaseOffset(input);
-    next.x = input->x;
+    next.x = input->actor.position0.x;
     next.y = hit_y + g_platformCollisionHeightClearance;
-    next.z = input->z;
-    if (Unicol_SweepActorMotion(input, *(CVector3 *)&input->x, next, &g_playerCollisionProbe,
+    next.z = input->actor.position0.z;
+    if (Unicol_SweepActorMotion(input, input->actor.position0, next, &g_playerCollisionProbe,
         extent0, extent1, extent2, extent3)) {
-        actor->saved_query = *query;
-        actor->flags |= 8;
-        input->flags38 |= 0x10;
+        *(SurfaceHit *)&actor->motion.collisionState = *query;
+        actor->motion.flags |= 8;
+        input->actor.motionState |= 0x10;
     } else {
-        input->y = next.y;
-        if (input->floor < 0.0f) input->floor = 0.0f;
+        input->actor.position0.y = next.y;
+        if (input->actor.position1.y < 0.0f) input->actor.position1.y = 0.0f;
         {
-            s32 flags = actor->flags;
-            actor->flags = flags | 0x20;
-            if (input->kind == 1 && (input->flags100 & 0x300000))
-            actor->flags = flags | 0x60;
+            s32 flags = actor->motion.flags;
+            actor->motion.flags = flags | 0x20;
+            if (input->actor.kind == 1 && (input->actor.flags & 0x300000))
+            actor->motion.flags = flags | 0x60;
         }
-        input->flags38 = (input->flags38 & ~3) | 2;
+        input->actor.motionState = (input->actor.motionState & ~3) | 2;
     }
     g_collisionCurrentActor = saved_collision;
 }
@@ -487,8 +487,8 @@ void CPlatformCollision_LiftActorToSurface(ActorCPlatformCollisionPushActorFromB
 void CPlatformCollision_MarkBlocked(void *first, void *second) {
     ActorCPlatformCollisionPushActorFromBox *actor = first;
     InputCPlatformCollisionLiftActorToSurface *input = second;
-    actor->flags |= 8;
-    input->flags38 |= 0x10;
+    actor->motion.flags |= 8;
+    input->actor.motionState |= 0x10;
 }
 
 /**
@@ -502,8 +502,8 @@ void CPlatformCollision_ApplyMovement(void *platformMotion, void *levelActor) {
     ActorCPlatformCollisionPushActorFromBox *actor = platformMotion;
     LevelActor *target = levelActor;
     CVector3 *position = &target->position1;
-    actor->flags |= 8;
-    Graphu64_AddVec3(position, position, &actor->movement);
+    actor->motion.flags |= 8;
+    Graphu64_AddVec3(position, position, &actor->motion.velocity);
 }
 
 /* CPLATFORMCOLLISION_PUSHACTORFROMBOX_DATA.CPP */

@@ -147,9 +147,9 @@ static inline f32 CPlane_GetHeightAt(Plane *plane, f32 x, f32 z) {
     CVector3 anchor;
 
     if (normal.y == 0) {
-        return plane->pos.y;
+        return plane->vertices[0].y;
     }
-    anchor = plane->pos;
+    anchor = plane->vertices[0];
     return ((anchor.z - z) * normal.z + (anchor.x - x) * normal.x + anchor.y * normal.y) / normal.y;
 }
 
@@ -234,20 +234,20 @@ static inline void quad_normal(struct Quad *quad) {
 /**
  * Builds the unit normal of a triangle.
  *
- * @behavior Crosses edge v2 - v1 with edge v1 - v0, normalizes and stores the result in the query's result vector.
- * @param query Record holding the three vertices and the result (QueryE0).
+ * @behavior Crosses edge v2 - v1 with edge v1 - v0, normalizes and stores the result in the query's normal.
+ * @param query Polygon holding the three vertices; its normal receives the result (SurfaceHit).
  */
 void CPlane_BuildTriangleNormal(void *query) {
-    QueryE0 *object = query;
+    SurfaceHit *object = query;
     CVector3 firstEdge;
     CVector3 secondEdge;
     CVector3 *middleVertex;
     CVector3 *outputNormal;
 
-    middleVertex = &object->vectors[1];
-    Graphu64_SubtractVectors(&firstEdge, middleVertex, &object->vectors[0]);
-    Graphu64_SubtractVectors(&secondEdge, &object->vectors[2], middleVertex);
-    outputNormal = &object->result;
+    middleVertex = &object->vertices[1];
+    Graphu64_SubtractVectors(&firstEdge, middleVertex, &object->vertices[0]);
+    Graphu64_SubtractVectors(&secondEdge, &object->vertices[2], middleVertex);
+    outputNormal = &object->normal;
     Graphu64_CrossVectors(outputNormal, &secondEdge, &firstEdge);
     Graphu64_NormalizeVec3(outputNormal);
 }
@@ -255,14 +255,14 @@ void CPlane_BuildTriangleNormal(void *query) {
 /**
  * Builds the first face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 3, 2, 1 and 0 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 3, 2, 1 and 0 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace0(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[0];
     quad->corner[2] = points[1];
     quad->corner[1] = points[2];
@@ -273,14 +273,14 @@ void Plane_BuildBoxFace0(struct Quad *quad, CVector3 *points) {
 /**
  * Builds the second face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 4, 5, 6 and 7 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 4, 5, 6 and 7 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace1(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[7];
     quad->corner[2] = points[6];
     quad->corner[1] = points[5];
@@ -291,14 +291,14 @@ void Plane_BuildBoxFace1(struct Quad *quad, CVector3 *points) {
 /**
  * Builds the third face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 7, 6, 2 and 3 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 7, 6, 2 and 3 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace2(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[3];
     quad->corner[2] = points[2];
     quad->corner[1] = points[6];
@@ -309,14 +309,14 @@ void Plane_BuildBoxFace2(struct Quad *quad, CVector3 *points) {
 /**
  * Builds the fourth face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 0, 1, 5 and 4 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 0, 1, 5 and 4 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace3(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[4];
     quad->corner[2] = points[5];
     quad->corner[1] = points[1];
@@ -327,14 +327,14 @@ void Plane_BuildBoxFace3(struct Quad *quad, CVector3 *points) {
 /**
  * Builds the fifth face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 4, 7, 3 and 0 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 4, 7, 3 and 0 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace4(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[0];
     quad->corner[2] = points[3];
     quad->corner[1] = points[7];
@@ -345,14 +345,14 @@ void Plane_BuildBoxFace4(struct Quad *quad, CVector3 *points) {
 /**
  * Builds the sixth face quad of a box.
  *
- * @behavior Sets kind 4, sets corners 0 to 3 from box points 6, 5, 1 and 2 and computes the normal.
+ * @behavior Sets vertexCount 4, sets corners 0 to 3 from box points 6, 5, 1 and 2 and computes the normal.
  * @param quad Quad to fill.
  * @param points The eight box corners.
  * @note The edge vectors belong to the normal helper; declared here, GCC 2.8.1 keeps the second edge's frame
  *    address in a saved register, grows the frame and breaks the ROM match.
  */
 void Plane_BuildBoxFace5(struct Quad *quad, CVector3 *points) {
-    quad->kind = 4;
+    quad->vertexCount = 4;
     quad->corner[3] = points[2];
     quad->corner[2] = points[1];
     quad->corner[1] = points[5];
@@ -373,7 +373,7 @@ s32 CPlane_IsPointBehind(void *plane, CVector3 *testPoint) {
     CVector3 offset;
     s32 outside;
 
-    Graphu64_SubtractVectors(&offset, testPoint, &object->pos);
+    Graphu64_SubtractVectors(&offset, testPoint, &object->vertices[0]);
     outside = 0;
     if (!((object->normal.x * offset.x) + (object->normal.y * offset.y) + (object->normal.z * offset.z) >= 0.0f)) {
         outside = 1;
@@ -516,12 +516,12 @@ s32 CCollision_IsPointInsideDisk(void *poly, void *point, f32 radius, void *test
 /**
  * Tests whether a point lies inside a four-corner footprint in the x-z plane.
  *
- * @behavior Checks each of the four edges, walking them reversed when the winding value is negative. Writes nothing.
- * @param fp Footprint.
+ * @behavior Checks each of the four edges, walking them reversed when the normal points down. Writes nothing.
+ * @param fp Footprint polygon.
  * @param p Point to test; y is ignored.
  * @return 0 when the point is outside any edge, otherwise 1.
  */
-s32 CCollision_IsPointInsideFootprint(Footprint *fp, CVector3 *p)
+s32 CCollision_IsPointInsideFootprint(struct Quad *fp, CVector3 *p)
 {
     s32 i;
     CVector3 *a;
@@ -529,7 +529,7 @@ s32 CCollision_IsPointInsideFootprint(Footprint *fp, CVector3 *p)
     f32 ax;
 
     for (i = 0; i < 4; i++) {
-        if (fp->winding < 0.0f) {
+        if (fp->normal.y < 0.0f) {
             b = &fp->corner[i];
             a = &fp->corner[(i + 1) & 3];
         } else {
@@ -548,7 +548,7 @@ s32 CCollision_IsPointInsideFootprint(Footprint *fp, CVector3 *p)
  * Returns the height of a surface plane at x and z.
  *
  * @behavior Solves the plane equation for y, or returns the plane point's height when the normal has no vertical part. Writes nothing.
- * @param query Surface record with point and normal (SurfaceHit).
+ * @param query Surface record with a first vertex and normal (SurfaceHit).
  * @param x X position.
  * @param z Z position.
  * @return The height.
@@ -559,9 +559,9 @@ f32 CCollision_GetSurfaceHeight(void *query, f32 x, f32 z) {
 
     normal = ((SurfaceHit *)query)->normal;
     if (normal.y == 0.0f) {
-        return ((SurfaceHit *)query)->point.y;
+        return ((SurfaceHit *)query)->vertices[0].y;
     }
-    point = ((SurfaceHit *)query)->point;
+    point = ((SurfaceHit *)query)->vertices[0];
     return (((point.z - z) * normal.z) + ((point.x - x) * normal.x) + (point.y * normal.y)) / normal.y;
 }
 

@@ -163,11 +163,11 @@ Builds the unit normal of a triangle.
 
 Behavior:
 
-- Crosses edge v2 - v1 with edge v1 - v0, normalizes and stores the result in the query's result vector.
+- Crosses edge v2 - v1 with edge v1 - v0, normalizes and stores the result in the query's normal.
 
 Parameters:
 
-- `query`: Record holding the three vertices and the result (QueryE0).
+- `query`: Polygon holding the three vertices; its normal receives the result (SurfaceHit).
 
 ### Plane_BuildBoxFace0
 
@@ -179,7 +179,7 @@ Builds the first face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 3, 2, 1 and 0 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 3, 2, 1 and 0 and computes the normal.
 
 Parameters:
 
@@ -198,7 +198,7 @@ Builds the second face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 4, 5, 6 and 7 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 4, 5, 6 and 7 and computes the normal.
 
 Parameters:
 
@@ -217,7 +217,7 @@ Builds the third face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 7, 6, 2 and 3 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 7, 6, 2 and 3 and computes the normal.
 
 Parameters:
 
@@ -236,7 +236,7 @@ Builds the fourth face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 0, 1, 5 and 4 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 0, 1, 5 and 4 and computes the normal.
 
 Parameters:
 
@@ -255,7 +255,7 @@ Builds the fifth face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 4, 7, 3 and 0 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 4, 7, 3 and 0 and computes the normal.
 
 Parameters:
 
@@ -274,7 +274,7 @@ Builds the sixth face quad of a box.
 
 Behavior:
 
-- Sets kind 4, sets corners 0 to 3 from box points 6, 5, 1 and 2 and computes the normal.
+- Sets vertexCount 4, sets corners 0 to 3 from box points 6, 5, 1 and 2 and computes the normal.
 
 Parameters:
 
@@ -391,18 +391,18 @@ Returns: 1 when the distance is at most radius, otherwise 0.
 ### CCollision_IsPointInsideFootprint
 
 ```c
-s32 CCollision_IsPointInsideFootprint(Footprint *fp, CVector3 *p);
+s32 CCollision_IsPointInsideFootprint(struct Quad *fp, CVector3 *p);
 ```
 
 Tests whether a point lies inside a four-corner footprint in the x-z plane.
 
 Behavior:
 
-- Checks each of the four edges, walking them reversed when the winding value is negative. Writes nothing.
+- Checks each of the four edges, walking them reversed when the normal points down. Writes nothing.
 
 Parameters:
 
-- `fp`: Footprint.
+- `fp`: Footprint polygon.
 - `p`: Point to test; y is ignored.
 
 Returns: 0 when the point is outside any edge, otherwise 1.
@@ -421,7 +421,7 @@ Behavior:
 
 Parameters:
 
-- `query`: Surface record with point and normal (SurfaceHit).
+- `query`: Surface record with a first vertex and normal (SurfaceHit).
 - `x`: X position.
 - `z`: Z position.
 

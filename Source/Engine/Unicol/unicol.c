@@ -372,9 +372,9 @@ s32 CCollision_SweepPoint(char *actorStorage, CVector3 startPosition, CVector3 d
     ((struct ActorMotion *)(out))->candidate = 0;
     ((struct ActorMotion *)(out))->candidateIndex = 0;
     ((struct ActorMotion *)(out))->orientationActive = 0;
-    ((struct ActorMotion *)(out))->iteration = 0;
+    ((struct ActorMotion *)(out))->scaledSweepReach = 0;
     ((struct ActorMotion *)(out))->surface = (CCollisionInfo2_t *)motionSettings;
-    ((struct ActorMotion *)(out))->queryFlags = 0;
+    ((struct ActorMotion *)(out))->floorPolygon = 0;
     ((struct ActorMotion *)(out))->horizontalTicks = 0;
     ((struct ActorMotion *)(out))->verticalTicks = 0;
     CCollision_ResetContactNormal(out);
@@ -461,9 +461,9 @@ s32 CCollision_SweepUniformExtent(char *actorStorage, CVector3 startPosition, CV
     ((struct ActorMotion *)(out))->candidate = 0;
     ((struct ActorMotion *)(out))->candidateIndex = 0;
     ((struct ActorMotion *)(out))->orientationActive = 0;
-    ((struct ActorMotion *)(out))->iteration = 0;
+    ((struct ActorMotion *)(out))->scaledSweepReach = 0;
     ((struct ActorMotion *)(out))->surface = sweepSurfaceSettings;
-    ((struct ActorMotion *)(out))->queryFlags = 0;
+    ((struct ActorMotion *)(out))->floorPolygon = 0;
     ((struct ActorMotion *)(out))->horizontalTicks = 0;
     ((struct ActorMotion *)(out))->verticalTicks = 0;
     CCollision_ResetContactNormal(out);
@@ -551,9 +551,9 @@ s32 Unicol_SweepActorMotion(char *actorStorage, CVector3 startPosition, CVector3
     ((struct ActorMotion *)(out))->candidate = 0;
     ((struct ActorMotion *)(out))->candidateIndex = 0;
     ((struct ActorMotion *)(out))->orientationActive = 0;
-    ((struct ActorMotion *)(out))->iteration = 0;
+    ((struct ActorMotion *)(out))->scaledSweepReach = 0;
     ((struct ActorMotion *)(out))->surface = motionSettings;
-    ((struct ActorMotion *)(out))->queryFlags = 0;
+    ((struct ActorMotion *)(out))->floorPolygon = 0;
     ((struct ActorMotion *)(out))->horizontalTicks = 0;
     ((struct ActorMotion *)(out))->verticalTicks = 0;
     CCollision_ResetContactNormal(out);
@@ -632,9 +632,9 @@ s32 CCollision_SweepWithWorkBuffer(char *actorStorage, char *motionWork, CVector
     ((struct ActorMotion *)(out))->candidate = 0;
     ((struct ActorMotion *)(out))->candidateIndex = 0;
     ((struct ActorMotion *)(out))->orientationActive = 0;
-    ((struct ActorMotion *)(out))->iteration = 0;
+    ((struct ActorMotion *)(out))->scaledSweepReach = 0;
     ((struct ActorMotion *)(out))->surface = motionSurface;
-    ((struct ActorMotion *)(out))->queryFlags = 0;
+    ((struct ActorMotion *)(out))->floorPolygon = 0;
     ((struct ActorMotion *)(out))->horizontalTicks = 0;
     ((struct ActorMotion *)(out))->verticalTicks = 0;
     CCollision_ResetContactNormal(out);

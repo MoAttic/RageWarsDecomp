@@ -14,7 +14,7 @@ Source: `Include/Common/motion_step.h`
 struct MotionContactResult
 ```
 
-No docblock yet.
+Contact words at the start of the contact record of a moving object.
 
 Behavior:
 
@@ -26,11 +26,15 @@ Behavior:
 struct ActorMotion
 ```
 
-No docblock yet.
+State of one swept movement of an actor.
 
 Behavior:
 
-- Movement solver state of one actor, with its sweep extents, start and end points, velocity, contacts, bounds and interpolated position.
+- Movement solver state of one actor, with its sweep extents, start and end points, velocity, contact record, bounds and interpolated position.
+
+Invariants:
+
+- The words from collisionState to interpolated form one collision polygon record that the segment tests write.
 
 ## Functions
 
@@ -40,6 +44,6 @@ None.
 
 ## Related
 
-- Uses: [ccollisioninfo2_t](ccollisioninfo2_t.md), [sharedplayer](sharedplayer.md), [types](../types.md)
-- Used By: [collision_sweep_views](../Camera/collision_sweep_views.md), [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md)
+- Uses: [box_contact](box_contact.md), [ccollisioninfo2_t](ccollisioninfo2_t.md), [sharedplayer](sharedplayer.md), [types](../types.md)
+- Used By: [collision_ray](../Anim/collision_ray.md), [collision_sweep_views](../Camera/collision_sweep_views.md), [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md)
 - Related Blobs: none

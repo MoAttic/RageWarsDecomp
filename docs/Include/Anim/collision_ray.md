@@ -14,11 +14,11 @@ Source: `Include/Anim/collision_ray.h`
 struct Ray180
 ```
 
-Collision ray with its reach, radius and hit results.
+Ray of a world element collision query.
 
 Behavior:
 
-- A ray collision query reads the ray's start, end, radius and flags and writes the nearest hit through this layout.
+- A ray collision query reads the sweep of the moving actor and records the nearest hit in the same record.
 
 ### struct ElementE8
 
@@ -26,7 +26,7 @@ Behavior:
 struct ElementE8
 ```
 
-One collision element of a model.
+Placed scene object as a collision element of a model.
 
 Behavior:
 
@@ -50,11 +50,11 @@ Behavior:
 struct PlatformCollisionEntryOwner
 ```
 
-Owner of the platform collision entries.
+Platform actor that owns a collision shape.
 
 Behavior:
 
-- Platform collision finds its entry array through the owner.
+- Platform collision finds the shape in the definition of the platform actor.
 
 ### struct ActorCPlatformCollisionTraceShape
 
@@ -62,11 +62,11 @@ Behavior:
 struct ActorCPlatformCollisionTraceShape
 ```
 
-Actor fields used to trace a platform's collision shape.
+Sweep of an actor traced against a platform shape.
 
 Behavior:
 
-- The platform trace reads the owner, radius, shape and movement of the actor through this layout.
+- The platform trace reads the moving actor, its radius, collision settings and velocity, and records the nearest hit.
 
 ### struct EntryC
 
@@ -92,41 +92,17 @@ Behavior:
 
 - Collision code reads the shape's kind, radius, half sizes, height and center from this record.
 
-### struct PlatformCollisionQuery
-
-```c
-struct PlatformCollisionQuery
-```
-
-Query record of platform collision.
-
-Behavior:
-
-- A platform collision query carries its result words, the owner and the entry index.
-
-### struct Footprint
-
-```c
-struct Footprint
-```
-
-Four corner footprint of an object.
-
-Behavior:
-
-- Collision code reads the four footprint corners and the winding of the footprint.
-
 ### struct ActorB0
 
 ```c
 struct ActorB0
 ```
 
-Actor fields used by collision.
+Moving actor tested against the ceiling of its floor triangle.
 
 Behavior:
 
-- Collision code reads the actor's height, flag pointer and data pointer through this layout.
+- The ceiling test reads the actor height, collision settings and floor triangle from the sweep.
 
 ### struct RayCornerBounds
 
@@ -140,53 +116,21 @@ Behavior:
 
 - Ray tests receive the box as eight corner points.
 
-### struct CollisionKindValueRecord
-
-```c
-struct CollisionKindValueRecord
-```
-
-Collision record of a kind and a value.
-
-Behavior:
-
-- Collision code reads the kind and the value of an entry from this record.
-
-### struct RayEntryBlock
-
-```c
-struct RayEntryBlock
-```
-
-Block that holds a collision kind and value entry.
-
-Behavior:
-
-- Collision code finds a kind and value entry after the block header.
-
 ### struct SurfaceHit
 
 ```c
 struct SurfaceHit
 ```
 
-Result of a surface test.
+Collision polygon record of one surface test.
 
 Behavior:
 
-- A surface test reports whether it hit, the hit point, the surface normal and the input and index it tested.
+- A surface test fills the polygon and its normal, and the segment tests add the hit parameter and point.
 
-### struct CollisionKindRecord
+Invariants:
 
-```c
-struct CollisionKindRecord
-```
-
-Collision record with its kind.
-
-Behavior:
-
-- Collision code reads the kind of a record through this layout.
+- The layout is that of the contact record inside ActorMotion, from collisionState to interpolated.
 
 ### struct ContextB0
 
@@ -206,23 +150,11 @@ Behavior:
 struct CollisionProbe
 ```
 
-Probe record used for collision queries.
+Actor tested against a platform that pushes or lifts it.
 
 Behavior:
 
-- A probe carries a position, a floor height, an owner and two flag words for the query.
-
-### struct QueryE0
-
-```c
-struct QueryE0
-```
-
-Query record with four vectors and a result.
-
-Behavior:
-
-- A query carries its input vectors and writes the result vector, the input and the index.
+- Platform pushing and lifting read the position, velocity and state words of the actor and move it.
 
 ### struct ActorCPlatformCollisionPushActorFromBox
 
@@ -230,11 +162,11 @@ Behavior:
 struct ActorCPlatformCollisionPushActorFromBox
 ```
 
-Actor fields used when a platform pushes an actor out of a box.
+Motion record of a platform that pushes an actor out of a box.
 
 Behavior:
 
-- Pushing reads the actor's flags and writes its movement and saved surface hit through this layout.
+- Pushing reads the platform's sweep and writes its flags and contact record.
 
 ### struct ActorCPlatformCollisionProcessRiderMotion
 
@@ -242,11 +174,11 @@ Behavior:
 struct ActorCPlatformCollisionProcessRiderMotion
 ```
 
-Actor fields used to carry a rider with a platform.
+Motion record of a platform that carries a rider.
 
 Behavior:
 
-- Rider motion reads the actor's owner, flags and previous, current and delta positions through this layout.
+- Rider motion reads the platform owner, collision settings and sweep positions.
 
 ### struct InputCPlatformCollisionLiftActorToSurface
 
@@ -254,11 +186,11 @@ Behavior:
 struct InputCPlatformCollisionLiftActorToSurface
 ```
 
-Input record of lifting an actor to a surface.
+Actor that a platform lifts onto its surface.
 
 Behavior:
 
-- Lifting reads the actor's kind, position, floor height, owner and flags from this record.
+- Lifting reads the actor's kind, position, velocity, owner and flags and moves it up.
 
 ### struct ModelF0
 
@@ -292,6 +224,6 @@ None.
 
 ## Related
 
-- Uses: [output](../Common/output.md), [rendersortrecord](../Common/rendersortrecord.md), [resident_event_handler](../Common/resident_event_handler.md), [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md), [cbarrel](../../Source/Ai/cbarrel.md)
+- Uses: [level_actor](../Common/level_actor.md), [motion_step](../Common/motion_step.md), [output](../Common/output.md), [rendersortrecord](../Common/rendersortrecord.md), [resident_event_handler](../Common/resident_event_handler.md), [sharedplayer](../Common/sharedplayer.md), [vector4f](../Common/vector4f.md), [types](../types.md), [cbarrel](../../Source/Ai/cbarrel.md), [graphics_math](../../Source/Engine/graphics_math.md)
 - Used By: [polycol_tracegeometry](../Engine/Unicol/Polycol/polycol_tracegeometry.md), [PLTFMCOL](../../Source/Engine/Unicol/PLTFMCOL.md), [polycol](../../Source/Engine/Unicol/polycol.md)
 - Related Blobs: none
