@@ -249,8 +249,10 @@ typedef struct Shared_MenuAmountColumn Shared_MenuAmountColumn;
  * @behavior Indexing by column MUST step over the whole record.
  */
 struct Shared_MenuAmountColumn {
-    s32 value; /* amount of this column */
-    u8 rest[396]; /* remaining rows of the column */
+    /** Amount of this column. @behavior MUST be read from the selected column. */
+    s32 value;
+    /** Remaining rows of the column. @behavior Column indexing MUST step over them. */
+    u8 rest[396];
 };
 
 #include "pickup_layouts.h"
@@ -680,15 +682,24 @@ command_done:
  * @behavior Collecting the item MUST run the handler, which fills the action slot and grants the ammunition.
  */
 typedef struct PowerupEntry {
-    u8 **text; /* 0x0: pickup message, one per language */
-    s16 id; /* 0x4: item id looked up by Pickup_DispatchHandler */
-    s16 sound; /* 0x6: sound played on collection */
-    s16 event; /* 0x8: event raised on collection */
-    s16 reservedA; /* 0xA: not read by the pickup code */
-    s16 slot; /* 0xC: row in Player.actions */
-    s16 ammoSlot; /* 0xE: Player.ammo index for Player_AddAmmo_PickupApplyspecialpickup */
-    s16 ammoCount; /* 0x10: rounds granted */
-    s32 (*handle)(struct Player *player, struct PowerupEntry *entry); /* 0x14: applies the powerup */
+    /** Pickup message, one per language. @behavior Announcing MUST post the current language. */
+    u8 **text;
+    /** Item id. @behavior Pickup_DispatchHandler MUST find the row by it. */
+    s16 id;
+    /** Sound id. @behavior Collecting MUST play it at the player. */
+    s16 sound;
+    /** Event id. @behavior Collecting MUST raise it. */
+    s16 event;
+    /** Halfword at 0xA. @behavior The pickup code MUST NOT read it. */
+    s16 reservedA;
+    /** Row in Player.actions. @behavior The handler MUST fill this action slot. */
+    s16 slot;
+    /** Player.ammo index. @behavior Player_AddAmmo_PickupApplyspecialpickup MUST fill this entry. */
+    s16 ammoSlot;
+    /** Rounds granted. @behavior Collecting MUST add this many. */
+    s16 ammoCount;
+    /** Powerup handler. @behavior Collecting MUST run it. */
+    s32 (*handle)(struct Player *player, struct PowerupEntry *entry);
 } PowerupEntry;
 /**
  * Announces a powerup: flashes the player's view, posts the entry's message in the current language, plays its

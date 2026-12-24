@@ -862,18 +862,24 @@ s32 Scene_FindPlacedObjectsByKey(void *world, s32 kind, s32 key, Shared_Placed *
  * @behavior Keys MUST be in the same order as the objects of section 1.
  */
 typedef struct PlacedObjectKeys {
-    s32 tag; /* section tag */
-    s32 count; /* number of keys */
-    s32 keys[1]; /* object kind keys */
+    /** Section tag. @behavior The search MUST NOT read it. */
+    s32 tag;
+    /** Number of keys. @behavior The search MUST stay below it. */
+    s32 count;
+    /** Object kind keys. @behavior A key MUST describe the object of the same index. */
+    s32 keys[1];
 } PlacedObjectKeys;
 /**
  * Section 1 of the placed object table: the placed objects.
  * @behavior Objects MUST be in the same order as the keys of section 0.
  */
 typedef struct PlacedObjectList {
-    s32 tag; /* section tag */
-    s32 count; /* number of objects */
-    Shared_Placed objects[1]; /* the objects */
+    /** Section tag. @behavior The search MUST NOT read it. */
+    s32 tag;
+    /** Number of objects. @behavior MUST match the number of keys. */
+    s32 count;
+    /** The objects. @behavior The search MUST copy the nearest one out. */
+    Shared_Placed objects[1];
 } PlacedObjectList;
 /**
  * Finds the placed object of the given kind nearest to a position and copies it to the output.
