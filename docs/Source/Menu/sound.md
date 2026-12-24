@@ -84,6 +84,150 @@ Behavior:
 
 Returns: always 0.
 
+### Menu_CancelSoundOptionsScreen
+
+```c
+s32 Menu_CancelSoundOptionsScreen(void);
+```
+
+Leaves the sound options screen on the cancel event.
+
+Behavior:
+
+- Marks the event handled, sets the target screen to -1 and starts fade phase 2. Slider changes already applied are kept.
+
+Returns: always 0.
+
+### Menu_DispatchSoundOptionsEvent
+
+```c
+s32 Menu_DispatchSoundOptionsEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context);
+```
+
+Routes a menu event to the first matching row of the sound options handler table.
+
+Behavior:
+
+- Scans rows until a null handler; a row matches when its event equals event and its kind equals the widget's resource id or the wildcard 30000. Side effects are those of the handler called.
+
+Parameters:
+
+- `eventTarget`: widget receiving the event; its resource id is matched against the row's kind.
+- `event`: event id to match.
+- `itemId`: passed to the handler.
+- `value`: passed to the handler.
+- `context`: passed to the handler.
+
+Returns: the handler's result, or 0 when the table is empty or no row matches.
+
+### Menu_CreateSoundSliders
+
+```c
+s32 Menu_CreateSoundSliders(void);
+```
+
+Pointer hazard: The allocation is not checked for failure.
+
+Builds the sound slider popup with its two volume sliders and button.
+
+Behavior:
+
+- Allocates two slider pointers into g_soundOptionSliders, creates the music (index 0) and effects (index 1) sliders set from g_gameSettings.volume, and wraps the button widget. Widget ids differ by build.
+
+Returns: always 0.
+
+### Menu_FreeSoundSliders
+
+```c
+s32 Menu_FreeSoundSliders(void);
+```
+
+Frees the sound slider popup state.
+
+Behavior:
+
+- Frees g_soundOptionSliders with Cache_FreeMemory and sets the pointer to null.
+
+Returns: always 0.
+
+### Menu_SoundSliderReturnZero
+
+```c
+s32 Menu_SoundSliderReturnZero(void);
+```
+
+Sound slider popup event handler that does nothing.
+
+Behavior:
+
+- No side effects.
+
+Returns: always 0.
+
+### Menu_ApplySoundSliders
+
+```c
+int Menu_ApplySoundSliders(void);
+```
+
+Applies the two popup slider values to the volume settings.
+
+Behavior:
+
+- Stores changed values in g_gameSettings.volume. A new effects volume plays sound 1120. A new music volume below 5 stops music playback; 5 or more starts it (track 52) if it is not already on.
+
+Returns: always 0.
+
+### Menu_ConfirmSoundSliderPopup
+
+```c
+s32 Menu_ConfirmSoundSliderPopup(void);
+```
+
+Closes the sound slider popup when its button is selected.
+
+Behavior:
+
+- Marks the event handled. When the focused element is the button (463 in DE, 476 in EU-X, 467 otherwise), sets the menu choice result to -1 if Menu_GetPreviousScreenOwner(0) is 22, else 11, and returns to the previous screen.
+
+Returns: always 0.
+
+### Menu_CancelSoundSliderPopup
+
+```c
+s32 Menu_CancelSoundSliderPopup(void);
+```
+
+Closes the sound slider popup on the cancel event.
+
+Behavior:
+
+- Marks the event handled, sets the menu choice result to -1 if Menu_GetPreviousScreenOwner(0) is 22, else 11, and returns to the previous screen. Applied slider values are kept.
+
+Returns: always 0.
+
+### Menu_DispatchSoundSliderEvent
+
+```c
+s32 Menu_DispatchSoundSliderEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context);
+```
+
+Routes a menu event to the first matching row of the sound slider handler table.
+
+Behavior:
+
+- Scans rows until a null handler; a row matches when its event equals event and its kind equals the widget's resource id or the wildcard 30000. Side effects are those of the handler called.
+
+Parameters:
+
+- `eventTarget`: widget receiving the event; its resource id is matched against the row's kind.
+- `event`: event id to match.
+- `itemId`: passed to the handler.
+- `value`: passed to the handler.
+- `context`: passed to the handler.
+
+Returns: the handler's result, or 0 when the table is empty or no row matches.
+
 ---
 
 ## Related

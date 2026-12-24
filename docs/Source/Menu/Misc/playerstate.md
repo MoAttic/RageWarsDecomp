@@ -303,6 +303,221 @@ Parameters:
 
 Returns: Always 0.
 
+### CMenuProfile_FormatProfileQuantityLabel
+
+```c
+s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHandle *holder);
+```
+
+Row callback that selects the label for a profile quantity and writes the number into it.
+
+Behavior:
+
+- Quantity 0 selects g_profileQuantityZeroLabels and 10 selects g_profileHandicapMaxLabels. Otherwise selection index 1 to 3 picks a choice label and any other index the default, and the quantity is formatted into the last two characters of that shared text.
+
+Parameters:
+
+- `field`: Row whose text pointer is replaced.
+- `holder`: Menu handle whose owner profile holds the quantity and whose selection index picks the label set.
+
+Returns: Always 0.
+
+### CMenuProfile_ToggleProfileMode
+
+```c
+s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuContext);
+```
+
+Row callback that toggles the selecting player's profile mode between 0 and 1 from controller input.
+
+Behavior:
+
+- Steps profileMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+
+Parameters:
+
+- `menuItem`: Not used.
+- `menuContext`: Menu whose selection player and profile options MUST be valid; also supplies the controller.
+
+Returns: Always 0.
+
+### CMenuProfile_OpenPrimaryProfileMenu
+
+```c
+s32 CMenuProfile_OpenPrimaryProfileMenu(void *entry, void *menuOwner, void *menuContext);
+```
+
+Menu handler that opens the primary profile menu.
+
+Behavior:
+
+- Calls Menu_AllocateMenu with g_profilePrimaryMenuResource.
+
+Parameters:
+
+- `entry`: Not used.
+- `menuOwner`: Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+- `menuContext`: Message list that will own the new menu.
+
+Returns: Always 1, even when allocation fails.
+
+### CMenuProfile_BindSelectedDebugField
+
+```c
+s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuHandle *handle);
+```
+
+Row callback that points a widget at the resource for the current selection.
+
+Behavior:
+
+- Sets widget->field from g_profileSelectionResources at that index.
+
+Parameters:
+
+- `widget`: Widget whose field is replaced.
+- `handle`: Menu handle whose selection index MUST be within g_profileSelectionResources; it is not checked.
+
+Returns: Always 0.
+
+### CMenuProfile_OpenSecondaryProfileMenu
+
+```c
+s32 CMenuProfile_OpenSecondaryProfileMenu(void *entry, void *menuOwner, void *menuContext);
+```
+
+Menu handler that opens the secondary profile menu.
+
+Behavior:
+
+- Calls Menu_AllocateMenu with g_profileSecondaryMenuResource.
+
+Parameters:
+
+- `entry`: Not used.
+- `menuOwner`: Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+- `menuContext`: Message list that will own the new menu.
+
+Returns: Always 1, even when allocation fails.
+
+### CMenuProfile_UpdateProfileModeLabel
+
+```c
+s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, struct MenuCMenuProfileUpdateProfileModeLabel *menu);
+```
+
+Row callback that labels a row from the owner's profile mode.
+
+Behavior:
+
+- Sets modeLabel->resource to the mode zero label for mode 0 or g_profileMenuLabelWords for mode 1; other modes leave it unchanged.
+
+Parameters:
+
+- `modeLabel`: Row to label.
+- `menu`: Menu whose owner record holds the mode.
+
+Returns: Always 0.
+
+### CMenuProfile_EnableOwnerControllerPak
+
+```c
+void CMenuProfile_EnableOwnerControllerPak(MenuBuildState *menuOwner);
+```
+
+Enables the controller pak on the port of the menu's controller.
+
+Behavior:
+
+- Calls Control_EnableControllerPak with the controller's port.
+
+Parameters:
+
+- `menuOwner`: Menu whose input controller MUST be valid.
+
+### CMenuProfile_EnableControllerPakAndClearState
+
+```c
+void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu);
+```
+
+Enables the controller pak of the pak menu's owner and drops any pending player message.
+
+Behavior:
+
+- Enables the pak on the owner's controller port and clears g_pakPlayerMessagePending.
+
+Parameters:
+
+- `pakMenu`: Pak menu whose owner MUST be valid.
+
+### CMenuProfile_HasProfileRoundProgress
+
+```c
+s32 CMenuProfile_HasProfileRoundProgress(void);
+```
+
+Tells whether the match counters show round progress, for the profile rows.
+
+Behavior:
+
+- Reads g_gameSettings.counters only.
+
+Returns: 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+
+### CMenuProfile_OpenTimedPlayerDialog
+
+```c
+s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext);
+```
+
+Menu handler that silences audio and opens the profile action dialog for the row's player.
+
+Behavior:
+
+- Clears the pending player message flag, calls SoundElement_StopAudioExceptKey with key -1 and opens g_pakProfileActionDialogResource on g_matchEndingTeamWheelClose.
+
+Parameters:
+
+- `entry`: Not used.
+- `menuContext`: Menu context giving the player and controller passed to the dialog.
+
+Returns: Always 1.
+
+### CMenuProfile_ProfileModeReturnZero
+
+```c
+s32 CMenuProfile_ProfileModeReturnZero(void);
+```
+
+Constant-zero profile mode hook.
+
+Behavior:
+
+- Returns 0. Reads and writes no state.
+
+Returns: Always 0.
+
+### CMenuProfile_UpdatePlayerAnimationChoice
+
+```c
+s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext);
+```
+
+Row callback that browses the player's character with a preview, and confirms it with A.
+
+Behavior:
+
+- On A it starts the character's animation, plays the sound for the player's state and opens the character preview menu. Otherwise it steps the player's character setting within 0 to 18 with wrapping, animates the player and selects preview model kind 11.
+
+Parameters:
+
+- `previewWidget`: Preview row that shows the model.
+- `menu`: Menu giving the player and its controller.
+- `menuContext`: Message list that will own the menu opened on confirm.
+
+Returns: 1 when A was newly pressed, otherwise 0.
+
 ---
 
 ## Related

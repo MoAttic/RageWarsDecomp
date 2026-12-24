@@ -415,6 +415,170 @@ Invariants:
 
 Note: Each path that shows a panel restarts the tick counter and activates controller input.
 
+### SmpOverlay_FinishPakDialog
+
+```c
+s32 SmpOverlay_FinishPakDialog(void);
+```
+
+Leaves the pak dialog for screen 2 and asks for the paks to be checked again.
+
+Behavior:
+
+- Deactivates controller input, marks the event handled, switches to screen 2 and sets `g_pakRecheckRequested` to 1.
+
+Returns: Always 1.
+
+### SmpOverlay_ProbePakDialogPorts
+
+```c
+void SmpOverlay_ProbePakDialogPorts(void);
+```
+
+Records whether any controller port holds a Controller Pak worth handling.
+
+Behavior:
+
+- Probes ports 0 to 3 in turn and sets the dialog's `ready` flag to 1 at the first whose status is 0, -1, -3 or -4; otherwise the flag stays 0.
+
+Invariants:
+
+- `g_pakDialog` MUST be built.
+
+### SmpOverlay_AdvancePakDialogPort
+
+```c
+void SmpOverlay_AdvancePakDialogPort(void);
+```
+
+Moves the pak dialog on to the next controller port, leaving the dialog after port 3.
+
+Behavior:
+
+- Increments `g_pakProfileControllerPort`. At 4 or more it deactivates controller input, marks the event handled, switches to screen 2 and sets `g_pakRecheckRequested`; otherwise it calls `SmpOverlay_RefreshPakDialog`, which can call back here.
+
+Invariants:
+
+- The port MUST be -1 before the first call of a check.
+
+### SmpOverlay_CreatePakDialog
+
+```c
+s32 SmpOverlay_CreatePakDialog(void *parent);
+```
+
+Pointer hazard: The allocation is not checked, and leaves only 12 bytes for the `text` buffer.
+
+Builds the pak dialog state on its screen and prepares an empty game session behind it.
+
+Behavior:
+
+- Allocates 44 bytes for `g_pakDialog`, shows the main panel and hides the absent, unavailable and prompt panels, resets the counters, requests screen mode 0, deactivates controller input, clears the intro pak selection, resets the session player pools and loads level 0.
+
+Parameters:
+
+- `parent`: Widget tree of the dialog; MUST contain the four panel ids of this version.
+
+Returns: Always 0.
+
+### SmpOverlay_DestroyPakDialog
+
+```c
+s32 SmpOverlay_DestroyPakDialog(void);
+```
+
+Releases the pak dialog state.
+
+Behavior:
+
+- Frees `g_pakDialog` and sets it to null.
+
+Returns: Always 0.
+
+### SmpOverlay_TickPakDialog
+
+```c
+int SmpOverlay_TickPakDialog(void);
+```
+
+Starts the first port check of the pak dialog a few ticks after it opens.
+
+Behavior:
+
+- While `g_selectionMessageStage` is below 2 it counts `elapsed` up. In state 0, from the sixth tick, it activates controller input and calls `SmpOverlay_AdvancePakDialogPort`.
+
+Invariants:
+
+- `g_pakDialog` MUST be built.
+
+Returns: Always 0.
+
+### SmpOverlay_ReturnUnhandledPakDialogEvent
+
+```c
+s32 SmpOverlay_ReturnUnhandledPakDialogEvent(void);
+```
+
+Accepts a pak dialog event without acting on it.
+
+Behavior:
+
+- Has no effect and does not mark the event handled.
+
+Returns: Always 0.
+
+### SmpOverlay_ConsumePakDialogEvent
+
+```c
+s32 SmpOverlay_ConsumePakDialogEvent(void);
+```
+
+Swallows a pak dialog event.
+
+Behavior:
+
+- Marks the event handled and does nothing else.
+
+Returns: Always 0.
+
+### SmpOverlay_HandlePakDialogChoice
+
+```c
+s32 SmpOverlay_HandlePakDialogChoice(void);
+```
+
+Runs the action of the focused pak dialog button.
+
+Behavior:
+
+- Marks the event handled. Retry hides the absent panel and refreshes; cancel calls `SmpOverlay_FinishPakDialog`; next port calls `SmpOverlay_AdvancePakDialogPort`; continue latches a pak request, stores phase 1 and switches to screen 19. Other ids do nothing.
+
+Returns: Always 0.
+
+Note: Element ids of retry, cancel, next port and continue are 971, 970, 967, 966; on EU-X 975, 974, 970, 969; on DE 964, 965, 962, 961.
+
+### SmpOverlay_DispatchPakDialogEvent
+
+```c
+s32 SmpOverlay_DispatchPakDialogEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
+```
+
+Routes a widget event to the first handler in the pak dialog event table that matches its id and the widget's resource id.
+
+Behavior:
+
+- Walks the id, resource id and handler columns of `g_pakDialogEventHandlers` row by row up to the first null handler and calls the first match, where `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
+
+Parameters:
+
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
+
+Returns: The handler's result, or 0 when no entry matches.
+
 ---
 
 ## Related

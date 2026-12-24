@@ -518,9 +518,9 @@
   - [defs](Source/Engine/defs.md): 0 types, 21 functions
   - [earlier_credits](Source/Engine/earlier_credits.md): 1 type, 0 functions
   - [early_math_literals](Source/Engine/early_math_literals.md): 1 type, 0 functions
-  - [events](Source/Engine/events.md): 14 types, 27 functions
+  - [events](Source/Engine/events.md): 14 types, 63 functions
   - [gdynlight](Source/Engine/gdynlight.md): 0 types, 6 functions
-  - [geometry](Source/Engine/geometry.md): 2 types, 19 functions
+  - [geometry](Source/Engine/geometry.md): 2 types, 49 functions
   - [ghot](Source/Engine/ghot.md): 5 types, 1 function
   - [graphics_math](Source/Engine/graphics_math.md): 1 type, 109 functions
   - [gregion](Source/Engine/gregion.md): 1 type, 31 functions
@@ -533,9 +533,9 @@
   - [ppdecom](Source/Engine/ppdecom.md): 0 types, 2 functions
   - [resource_sort](Source/Engine/resource_sort.md): 0 types, 2 functions
   - [rumble](Source/Engine/rumble.md): 3 types, 13 functions
-  - [scene](Source/Engine/scene.md): 8 types, 15 functions
+  - [scene](Source/Engine/scene.md): 9 types, 118 functions
   - [sched](Source/Engine/sched.md): 0 types, 6 functions
-  - [session](Source/Engine/session.md): 5 types, 43 functions
+  - [session](Source/Engine/session.md): 6 types, 146 functions
   - [simppool](Source/Engine/simppool.md): 0 types, 2 functions
   - [tengine](Source/Engine/tengine.md): 0 types, 3 functions
   - [textload](Source/Engine/textload.md): 1 type, 28 functions
@@ -557,7 +557,7 @@
     - [sequencer](Source/Engine/Audio/sequencer.md): 4 types, 13 functions
     - [soundinfo](Source/Engine/Audio/soundinfo.md): 0 types, 14 functions
   - Cache
-    - [cache](Source/Engine/Cache/cache.md): 6 types, 36 functions
+    - [cache](Source/Engine/Cache/cache.md): 6 types, 80 functions
     - [decmprsr](Source/Engine/Cache/decmprsr.md): 0 types, 8 functions
     - [hashtable](Source/Engine/Cache/hashtable.md): 1 type, 5 functions
     - [heap](Source/Engine/Cache/heap.md): 3 types, 8 functions
@@ -633,9 +633,9 @@
   - [optiontransition](Source/Menu/optiontransition.md): 0 types, 8 functions
   - [pak](Source/Menu/pak.md): 1 type, 49 functions
   - [paktext](Source/Menu/paktext.md): 1 type, 5 functions
-  - [player](Source/Menu/player.md): 0 types, 11 functions
+  - [player](Source/Menu/player.md): 0 types, 24 functions
   - [sessionoptions](Source/Menu/sessionoptions.md): 0 types, 3 functions
-  - [sound](Source/Menu/sound.md): 0 types, 5 functions
+  - [sound](Source/Menu/sound.md): 0 types, 14 functions
   - [title](Source/Menu/title.md): 0 types, 7 functions
   - [track](Source/Menu/track.md): 0 types, 26 functions
   - [track_angles](Source/Menu/track_angles.md): 0 types, 28 functions
@@ -664,7 +664,7 @@
   - Level
     - [event](Source/Menu/Level/event.md): 0 types, 1 function
   - Misc
-    - [playerstate](Source/Menu/Misc/playerstate.md): 0 types, 18 functions
+    - [playerstate](Source/Menu/Misc/playerstate.md): 0 types, 30 functions
   - Pak
     - [button](Source/Menu/Pak/button.md): 0 types, 3 functions
     - [note](Source/Menu/Pak/note.md): 0 types, 38 functions
@@ -713,7 +713,7 @@
     - [tsmos_updatefrontend](Source/Ui/Tsmos/tsmos_updatefrontend.md): 0 types, 2 functions
     - Screens
       - [match_reason](Source/Ui/Tsmos/Screens/match_reason.md): 0 types, 12 functions
-      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 18 types, 5 functions
+      - [pakinterfacescreen](Source/Ui/Tsmos/Screens/pakinterfacescreen.md): 54 types, 54 functions
       - [scenariosetupscreen](Source/Ui/Tsmos/Screens/scenariosetupscreen.md): 2 types, 48 functions
     - Smp
       - [linked](Source/Ui/Tsmos/Smp/linked.md): 0 types, 9 functions
@@ -722,7 +722,7 @@
       - [smp_flicker](Source/Ui/Tsmos/Smp/smp_flicker.md): 0 types, 11 functions
       - [smp_frameanim](Source/Ui/Tsmos/Smp/smp_frameanim.md): 0 types, 15 functions
       - [smp_list](Source/Ui/Tsmos/Smp/smp_list.md): 0 types, 7 functions
-      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 0 types, 21 functions
+      - [smp_overlay](Source/Ui/Tsmos/Smp/smp_overlay.md): 0 types, 31 functions
       - [smp_slider](Source/Ui/Tsmos/Smp/smp_slider.md): 0 types, 17 functions
   - XFiles
     - [x_math](Source/Ui/XFiles/x_math.md): 3 types, 109 functions

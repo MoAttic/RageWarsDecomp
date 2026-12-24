@@ -420,6 +420,502 @@ Parameters:
 - `b`: Tint blue, 0 to 255.
 - `a`: Tint alpha, 0 to 255.
 
+### Geometry_ExpandBasicModel
+
+```c
+void Geometry_ExpandBasicModel(s32 cacheContext, s32 modelResource);
+```
+
+Cache load callback that expands a model with the three basic sections.
+
+Behavior:
+
+- Calls Geometry_ExpandModelCommands with neither extra sections nor end marker.
+
+Parameters:
+
+- `cacheContext`: Passed through; not used.
+- `modelResource`: Address of the resource handle to convert.
+
+### Geometry_ExpandModelWithSentinel
+
+```c
+void Geometry_ExpandModelWithSentinel(s32 cacheContext, s32 modelResource);
+```
+
+Cache load callback that expands a model and appends an end marker section.
+
+Behavior:
+
+- Calls Geometry_ExpandModelCommands with the end marker requested.
+
+Parameters:
+
+- `cacheContext`: Passed through; not used.
+- `modelResource`: Address of the resource handle to convert.
+
+### Geometry_ExpandExtendedModel
+
+```c
+void Geometry_ExpandExtendedModel(s32 cacheContext, s32 modelResource);
+```
+
+Cache load callback that expands a model while keeping its three extra sections.
+
+Behavior:
+
+- Calls Geometry_ExpandModelCommands with the extra sections kept.
+
+Parameters:
+
+- `cacheContext`: Passed through; not used.
+- `modelResource`: Address of the resource handle to convert.
+
+### Geometry_AlternateNoOperation
+
+```c
+void Geometry_AlternateNoOperation(void);
+```
+
+Placeholder for an empty function of the original.
+
+Behavior:
+
+- Returns at once and touches no state.
+
+### Geometry_NoOperation
+
+```c
+void Geometry_NoOperation(void);
+```
+
+Second placeholder for an empty function of the original.
+
+Behavior:
+
+- Returns at once and touches no state.
+
+### Geometry_InitializeModelRenderState
+
+```c
+void Geometry_InitializeModelRenderState(void);
+```
+
+Resets the material caches and prepares the shared model scale matrix.
+
+Behavior:
+
+- Invalidates the cached presets and writes a uniform scale of g_geometryInitialScale into g_geometryInitialScaleMatrix in fixed point.
+
+### Geometry_SelectEffectModes
+
+```c
+void Geometry_SelectEffectModes(void);
+```
+
+Picks the fog-dependent geometry and render modes for the current frame.
+
+Behavior:
+
+- With fog enabled or the view effect on, sets the fog geometry bit and fog render modes; otherwise clears the bit and sets pass-through render modes. Writes the three mode globals only.
+
+### Geometry_InvalidateMaterialKeys
+
+```c
+void Geometry_InvalidateMaterialKeys(void);
+```
+
+Forgets the cached combine and render presets so the next selection is emitted.
+
+Behavior:
+
+- Sets both cache globals to -1.
+
+### Geometry_SetColorDither
+
+```c
+void Geometry_SetColorDither(s32 ditherMode);
+```
+
+Selects the color dither mode, forced to noise under the view effect.
+
+Behavior:
+
+- Appends a set-color-dither command.
+
+Parameters:
+
+- `ditherMode`: Dither field value in its command bit position.
+
+### Geometry_BeginModelBatch
+
+```c
+void Geometry_BeginModelBatch(void);
+```
+
+Starts a new batch of model instances to be grouped by material.
+
+Behavior:
+
+- Clears the batch resource, the queued, group, item and locked-resource counts and both group lists and trees.
+
+### Geometry_FlushModelBatch
+
+```c
+void Geometry_FlushModelBatch(void);
+```
+
+Draws everything queued in the batch and releases its models.
+
+Behavior:
+
+- Groups the remaining instances, draws all groups, then marks each locked model in use and unlocks it.
+
+Note: The counts are not reset here; Geometry_BeginModelBatch MUST precede the next batch.
+
+### Geometry_DrawModelResource
+
+```c
+void Geometry_DrawModelResource(void **resource, void *matrix, s32 segment, void *lights, void *textures, s32 pass);
+```
+
+Draws every part of a model with each part's own material.
+
+Behavior:
+
+- Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and vertex segment, lights from the first part and calls the list of each part whose material accepts.
+
+Parameters:
+
+- `resource`: Model resource handle.
+- `matrix`: Model matrix, or matrix array when segment is set.
+- `segment`: Non-zero binds matrix to segment 1 instead of loading it.
+- `lights`: Lighting block, may be null.
+- `textures`: Segment 2 base, or null for the model's section 0.
+- `pass`: Texture frame selector for Geometry_SetupMaterial.
+
+### Geometry_QueueModelInstance
+
+```c
+void Geometry_QueueModelInstance(void **a, void *b, s32 c, void *d, void *e, s32 f);
+```
+
+Queues one instance of a loaded model for the batched draw.
+
+Behavior:
+
+- When the model or pass changes or 32 instances are queued, groups the queue and locks the new resource into the batch. Appends the instance with its matrix, lights and vertex base.
+
+Parameters:
+
+- `a`: Model resource handle.
+- `b`: Model matrix or matrix array; MUST stay valid until the batch is flushed.
+- `c`: Non-zero when b is bound to segment 1.
+- `d`: Lighting block, may be null.
+- `e`: Segment 2 base, or null for the model's section 0.
+- `f`: Texture frame selector stored for the batch.
+
+Note: With 256 resources already locked in the batch the instance is dropped.
+
+### Geometry_DrawBlendParts
+
+```c
+void Geometry_DrawBlendParts(void **resource, s32 drawView, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass);
+```
+
+Draws only the parts of a model that carry all the 0x38 group bits.
+
+Behavior:
+
+- Returns when fewer than 3000 display commands remain. Marks the resource in use, sets the matrix and vertex segment, lights from the first part and calls the list of each matching part whose material accepts.
+
+Parameters:
+
+- `resource`: Model resource handle.
+- `drawView`: Not read.
+- `matrix`: Address of the model matrix or matrix array.
+- `segment`: Non-zero binds matrix to segment 1 instead of loading it.
+- `lights`: Address of the lighting block, or 0.
+- `textures`: Segment 2 base, or null for the model's section 0.
+- `pass`: Texture frame selector for Geometry_SetupMaterial.
+
+### Geometry_QueueDirectModel
+
+```c
+void Geometry_QueueDirectModel(s32 model, void *matrix, void *lights, s32 textures, s32 pass);
+```
+
+Queues a model by index with the direct request flag set.
+
+Behavior:
+
+- Calls Geometry_QueueModelById with direct 1.
+
+Parameters:
+
+- `model`: Key of the model type.
+- `matrix`: Model matrix; MUST stay valid until the batch is flushed.
+- `lights`: Lighting block.
+- `textures`: Variant number.
+- `pass`: Texture frame selector.
+
+### Geometry_QueueDeferredModel
+
+```c
+void Geometry_QueueDeferredModel(s32 modelIndex, void *matrix, void *lights, s32 textures, s32 pass);
+```
+
+Queues a model by index without the direct request flag.
+
+Behavior:
+
+- Calls Geometry_QueueModelById with direct 0.
+
+Parameters:
+
+- `modelIndex`: Key of the model type.
+- `matrix`: Model matrix; MUST stay valid until the batch is flushed.
+- `lights`: Lighting block.
+- `textures`: Variant number.
+- `pass`: Texture frame selector.
+
+### Geometry_DrawWithMaterialOverride
+
+```c
+void Geometry_DrawWithMaterialOverride(void *shared, s32 mode, void **resource, s32 matrix, s32 segment, s32 lights, void *textures, s32 pass);
+```
+
+Draws every part of a model with one caller-supplied material.
+
+Behavior:
+
+- Returns when fewer than 3000 display commands remain or the material is rejected. Sets the matrix, an optional render preset and the vertex segment, marks the resource in use, lights from the first part and calls every part's list.
+
+Parameters:
+
+- `shared`: Material applied to all parts.
+- `mode`: Render preset for Geometry_SetModePreset, or -1 to keep the material's.
+- `resource`: Model resource handle.
+- `matrix`: Address of the model matrix or matrix array.
+- `segment`: Non-zero binds matrix to segment 1 instead of loading it.
+- `lights`: Address of the lighting block, or 0.
+- `textures`: Segment 2 base, or null for the model's section 0.
+- `pass`: Texture frame selector for Geometry_SetupMaterial.
+
+### Geometry_UnlockMaterialResources
+
+```c
+void Geometry_UnlockMaterialResources(void **modelResource);
+```
+
+Loads every texture a model's materials use and leaves them unlocked.
+
+Behavior:
+
+- For each material with a texture, requests variation -1 synchronously, which waits for the load, then unlocks that request.
+
+Parameters:
+
+- `modelResource`: Loaded model resource handle.
+
+### Geometry_RefreshMaterialResources
+
+```c
+void Geometry_RefreshMaterialResources(void **resource);
+```
+
+Marks the textures of a model's materials as recently used.
+
+Behavior:
+
+- Calls Cache_TouchResourceByKey for each material that has a texture.
+
+Parameters:
+
+- `resource`: Loaded model resource handle.
+
+### Geometry_CollectMaterialResources
+
+```c
+s32 *Geometry_CollectMaterialResources(void **modelResource, s32 variation, s32 *resourcesOut);
+```
+
+Loads and locks the textures of a model and lists their handles.
+
+Behavior:
+
+- Requests the variation of every textured material synchronously and writes each non-null handle to the output array.
+
+Invariants:
+
+- The caller MUST unlock every handle written.
+
+Parameters:
+
+- `modelResource`: Loaded model resource handle.
+- `variation`: Texture variation passed to the request.
+- `resourcesOut`: Output array; MUST have room for one entry per material.
+
+Returns: One past the last handle written.
+
+### Geometry_SetViewEffect
+
+```c
+void Geometry_SetViewEffect(int viewEffect);
+```
+
+Switches the monochrome view effect used while drawing.
+
+Behavior:
+
+- Writes g_geometryViewEffect.
+
+Parameters:
+
+- `viewEffect`: Non-zero enables the effect.
+
+### Geometry_GetViewEffect
+
+```c
+int Geometry_GetViewEffect(void);
+```
+
+Reports whether the monochrome view effect is on.
+
+Behavior:
+
+- Reads g_geometryViewEffect without changing it.
+
+Returns: The stored value, 0 when off.
+
+### Geometry_SetPrimitiveColorOverride
+
+```c
+void Geometry_SetPrimitiveColorOverride(unsigned char first, unsigned char second, unsigned char third, unsigned char fourth);
+```
+
+Sets the color that replaces the primitive color of untextured materials.
+
+Behavior:
+
+- Writes the override enable flag and three channel globals.
+
+Parameters:
+
+- `first`: Non-zero enables the override.
+- `second`: Red.
+- `third`: Blue.
+- `fourth`: Green.
+
+Note: The last two arguments are ordered blue then green.
+
+### Geometry_SetPrimitiveAlphaOverride
+
+```c
+void Geometry_SetPrimitiveAlphaOverride(int enabled, int alpha);
+```
+
+Sets the alpha that replaces the primitive alpha of untextured materials.
+
+Behavior:
+
+- Writes the override enable flag and alpha globals, truncated to bytes.
+
+Parameters:
+
+- `enabled`: Non-zero enables the override.
+- `alpha`: Alpha, 0 to 255.
+
+### Geometry_LoadRenderMicrocode
+
+```c
+void Geometry_LoadRenderMicrocode(void);
+```
+
+Switches the frame's display list to the primary graphics microcode.
+
+Behavior:
+
+- Appends a full sync, a microcode load and calls to the two camera view setup lists.
+
+### Geometry_SwitchRenderMicrocode
+
+```c
+void Geometry_SwitchRenderMicrocode(void);
+```
+
+Switches the frame's display list to the alternate graphics microcode.
+
+Behavior:
+
+- Appends a full sync, a load of the alternate microcode and calls to the two camera view setup lists.
+
+### Geometry_ResetDisplayListState
+
+```c
+void Geometry_ResetDisplayListState(int *state);
+```
+
+Returns a two-word display list state to its empty value.
+
+Behavior:
+
+- Writes -1 to the first word and 0 to the second.
+
+Parameters:
+
+- `state`: Two consecutive words to initialize.
+
+### Geometry_ClearMaterialGroups
+
+```c
+void Geometry_ClearMaterialGroups(void);
+```
+
+Empties the opaque and translucent material group lists and trees.
+
+Behavior:
+
+- Sets the four head and root pointers to null; group storage counts are not changed.
+
+### Geometry_FindMaterialNodeOrParent
+
+```c
+void *Geometry_FindMaterialNodeOrParent(MaterialTreeNode **root, u32 materialKey);
+```
+
+Searches a material tree for a key and reports where a missing key belongs.
+
+Behavior:
+
+- Walks the binary tree by key without changing it.
+
+Parameters:
+
+- `root`: Address of the tree root pointer.
+- `materialKey`: Key to find.
+
+Returns: The node with the key, the node a new key would hang from, or null for an empty tree.
+
+### Geometry_InsertMaterialNode
+
+```c
+void Geometry_InsertMaterialNode(TreeNode **root, TreeNode **emptyRoot, TreeNode *node, TreeNode *current);
+```
+
+Links a new node into a keyed binary tree and its key-ordered list.
+
+Behavior:
+
+- With a parent, attaches node as its left or right child by key and splices it into the list beside the parent, moving the list head when it precedes it. With no parent, node becomes both tree root and list head.
+
+Parameters:
+
+- `root`: Address of the ordered list head.
+- `emptyRoot`: Address of the tree root; written only for an empty tree.
+- `node`: Node to insert; its key MUST be set and unused in the tree.
+- `current`: Parent found by Geometry_FindMaterialNodeOrParent, or null for an empty tree.
+
 ---
 
 ## Related
