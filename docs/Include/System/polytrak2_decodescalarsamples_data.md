@@ -18,7 +18,7 @@ Bit address and quantization range of a decode.
 
 Behavior:
 
-- The scalar decoder reads the bit address and the range from this record.
+- The address MUST be advanced by the range's bit width after each read.
 
 ### struct TrackBitarrayExpandCurveSamples
 
@@ -26,11 +26,11 @@ Behavior:
 struct TrackBitarrayExpandCurveSamples
 ```
 
-Track fields used to expand curve samples.
+Packed curve that is expanded into one float per frame.
 
 Behavior:
 
-- The curve expansion reads the keys and the stride through this layout.
+- The curve MUST be initialized before it is sampled.
 
 ### struct DecodeArray
 
@@ -42,7 +42,7 @@ Array decode parameters.
 
 Behavior:
 
-- The decoder reads the base, the range and the count from this record.
+- Elements MUST be addressed from the base by the range's bit width.
 
 ### struct BitFieldSource
 
@@ -54,7 +54,7 @@ Source of a bit field.
 
 Behavior:
 
-- The decoder reads the base and the width of the field from this record.
+- Fields MUST be addressed from the base in steps of the width.
 
 ### struct MotionPackHeader
 
@@ -62,11 +62,11 @@ Behavior:
 struct MotionPackHeader
 ```
 
-Header of a motion pack.
+Header of a compressed motion section.
 
 Behavior:
 
-- The motion decoder reads the header's values and counts through this layout.
+- Track decoding MUST use the track counts and mode stored here.
 
 ### struct PolytrakWordAndTripleRecord
 
@@ -78,7 +78,7 @@ A word followed by a triple.
 
 Behavior:
 
-- The decoder reads a word and a triple of values through this layout.
+- Both members MUST be stored together.
 
 ### struct RootActor
 
@@ -86,11 +86,11 @@ Behavior:
 struct RootActor
 ```
 
-Root actor flags.
+Level actor that receives root motion and frame events.
 
 Behavior:
 
-- The motion decoder reads the flags of the root actor through this layout.
+- Flag 0x08000000 MUST be cleared once the jump to the last frame is handled.
 
 ### struct RootClip
 
@@ -98,11 +98,11 @@ Behavior:
 struct RootClip
 ```
 
-Clip of a root animation.
+Transition record of an animation.
 
 Behavior:
 
-- The motion decoder reads the count, loop start and rate of the clip from this record.
+- A loop target of 0xFFFF MUST be treated as no loop.
 
 ### struct AngleKeys
 
@@ -110,11 +110,11 @@ Behavior:
 struct AngleKeys
 ```
 
-Angle keys of an animation.
+Angle key section of an animation.
 
 Behavior:
 
-- The motion decoder reads the angle keys after the eight byte header.
+- Keys MUST be read at a frame below the clip's frame count.
 
 ### struct PolytrakScalarSampleMetadata
 
@@ -122,11 +122,11 @@ Behavior:
 struct PolytrakScalarSampleMetadata
 ```
 
-Metadata of the scalar samples of an animation.
+Animation state read to pick the frames of a pose.
 
 Behavior:
 
-- The decoder reads the frame position, the frame count, the loop start and the animation handle from this record.
+- Frames MUST NOT be prepared while the handle is not retained.
 
 ## Functions
 
@@ -136,6 +136,6 @@ None.
 
 ## Related
 
-- Uses: [localdecoderange](../Common/localdecoderange.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md)
+- Uses: [level_actor](../Common/level_actor.md), [localdecoderange](../Common/localdecoderange.md), [runtime_declarations](../Common/runtime_declarations.md), [sharedplayer](../Common/sharedplayer.md), [small_records](../Common/small_records.md)
 - Used By: [compressed_motion](../../Source/Engine/Anim/compressed_motion.md)
 - Related Blobs: none

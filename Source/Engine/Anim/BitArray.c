@@ -34,7 +34,7 @@ void Bitarray_ExpandCurveSamples(char **stream, f32 *out, s32 frames)
         *out = Polytrak2_SampleAnimationCurve(&track, i, 0, 0);
         out += 4;
     }
-    cursor += track.stride * (track.keys * 4 + 6);
+    cursor += track.segmentCount * (track.valueBitWidth * 4 + 6);
     *stream = cursor;
 }
 
@@ -86,7 +86,7 @@ s32 Bitarray_ExpandMotionPack(void *sourceMotionPack, void *destinationMotionPac
     g_motionTrackDecodeRotation = 0;
     g_motionTrackDecodeRangeStart = g_motionTranslationQuantizationScale[0];
     g_motionTrackDecodeRangeEnd = (2000.0f);
-    g_motionTrackFrameScale = sourceHeader->f0C;
+    g_motionTrackFrameScale = sourceHeader->tolerance;
     if (
 #if defined(VERSION_EU)
 Polytrak2_DecodeTrackSectionsEu
@@ -99,14 +99,14 @@ Polytrak2_ExpandAnimationTracks
 #else
 Polytrak2_DecodeTrackSections
 #endif
-(sourceTranslationSection, destinationTranslationSection, sourceHeader->n14, 3, sourceHeader->x, sourceHeader->z) == 0) {
+(sourceTranslationSection, destinationTranslationSection, sourceHeader->translations, 3, sourceHeader->smoothSize, sourceHeader->decompMode) == 0) {
         return 0;
     }
     g_motionTrackDecodeTranslation = 0;
     g_motionTrackDecodeRotation = decodeEnabled;
     g_motionTrackDecodeRangeStart = g_motionRotationQuantizationScale[0];
     g_motionTrackDecodeRangeEnd = g_motionRotationDecodeLimit;
-    g_motionTrackFrameScale = sourceHeader->f0C;
+    g_motionTrackFrameScale = sourceHeader->tolerance;
     return
 #if defined(VERSION_EU)
 Polytrak2_DecodeTrackSectionsEu
@@ -119,7 +119,7 @@ Polytrak2_ExpandAnimationTracks
 #else
 Polytrak2_DecodeTrackSections
 #endif
-(sourceRotationSection, destinationRotationSection, sourceHeader->n10, 4, sourceHeader->x, sourceHeader->z) != 0;
+(sourceRotationSection, destinationRotationSection, sourceHeader->rotations, 4, sourceHeader->smoothSize, sourceHeader->decompMode) != 0;
 }
 
 /**

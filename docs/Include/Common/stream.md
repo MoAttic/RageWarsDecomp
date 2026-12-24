@@ -14,11 +14,11 @@ Source: `Include/Common/stream.h`
 struct Stream
 ```
 
-No docblock yet.
+Decoder state of a packed curve stream.
 
 Behavior:
 
-- Motion curve decoder state with coefficient bit width, segment bit address, four coefficients and segment sample range and index.
+- Seeking MUST reload the coefficients when the segment changes.
 
 ## Functions
 

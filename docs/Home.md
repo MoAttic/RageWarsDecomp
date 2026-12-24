@@ -304,7 +304,7 @@
 - Game
   - [attack_selectweightedattackbehavior](Include/Game/attack_selectweightedattackbehavior.md): 1 type, 0 functions
   - [player_rules](Include/Game/player_rules.md): 1 type, 0 functions
-  - [soundinfo](Include/Game/soundinfo.md): 11 types, 0 functions
+  - [soundinfo](Include/Game/soundinfo.md): 9 types, 0 functions
   - [weaponselect](Include/Game/weaponselect.md): 1 type, 0 functions
 - Gfx
   - [player_updatefragtagselection_data](Include/Gfx/player_updatefragtagselection_data.md): 1 type, 0 functions
@@ -532,7 +532,7 @@
   - Anim
     - [BitArray](Source/Engine/Anim/BitArray.md): 0 types, 9 functions
     - [GAState](Source/Engine/Anim/GAState.md): 0 types, 15 functions
-    - [compressed_motion](Source/Engine/Anim/compressed_motion.md): 6 types, 57 functions
+    - [compressed_motion](Source/Engine/Anim/compressed_motion.md): 5 types, 57 functions
   - Audio
     - [AUDIOMGR](Source/Engine/Audio/AUDIOMGR.md): 1 type, 5 functions
     - [RAXPlayer](Source/Engine/Audio/RAXPlayer.md): 1 type, 9 functions

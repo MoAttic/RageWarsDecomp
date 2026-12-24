@@ -32,16 +32,18 @@ struct PackedCurveSegment;
 
 struct Stream;
 /**
- * @behavior Motion curve decoder state with coefficient bit width, segment bit address, four coefficients and segment sample range and index.
+ * Decoder state of a packed curve stream.
+ * @behavior Seeking MUST reload the coefficients when the segment changes.
  */
 struct Stream {
-    s32 coefficientBitWidth;
-    char pad4[8];
-    s32 segmentBitAddress;
-    float coeff[4];
-    u32 segmentSampleCount;
-    u32 segmentStartSample;
-    s32 segmentIndex;
+    s32 coefficientBitWidth; /* bits per stored control value */
+    f32 baseValue; /* value of a zero sample */
+    f32 valueRange; /* span covered by a full scale sample */
+    s32 segmentBitAddress; /* bit address of the first segment record */
+    float coeff[4]; /* cubic coefficients of the current segment */
+    u32 segmentSampleCount; /* samples in the current segment */
+    u32 segmentStartSample; /* first sample of the current segment */
+    s32 segmentIndex; /* current segment */
 };
 
 struct ScalarSampleDecodeState;

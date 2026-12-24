@@ -12,123 +12,107 @@ typedef struct ScalarSampleOutput ScalarSampleOutput;
 extern int SoundInfo_GetReservedHalf(void *soundDescriptor);
 
 /**
- * Output of a decoded scalar sample.
- * @behavior The decoder writes one float value into the first word of the output.
+ * One four component frame seen from the component being decoded.
+ * @behavior The decoder MUST write only value and step one whole frame per sample.
  */
 struct ScalarSampleOutput {
-    f32 value;
-    s32 pad04;
-    s32 pad08;
-    s32 pad0C;
+    f32 value; /* decoded component */
+    f32 otherComponents[3]; /* the three following floats of the frame stride */
 };
 /**
  * Segment of a packed curve.
- * @behavior The decoder reads the bit width, base value, value range, bit stream and segment position from this record.
+ * @behavior A segment MUST be decoded before its coefficients are evaluated.
  */
 struct PackedCurveSegment {
-    s32 valueBitWidth;
-    f32 baseValue;
-    f32 valueRange;
-    u32 bitStreamAddress;
-    u8 pad10[0x24 - 0x10];
-    s32 segmentStartSample;
-    s32 segmentIndex;
-    s32 segmentCount;
+    s32 valueBitWidth; /* bits per stored control value */
+    f32 baseValue; /* value of a zero sample */
+    f32 valueRange; /* span covered by a full scale sample */
+    u32 bitStreamAddress; /* bit address of the first segment record */
+    f32 constantCoefficient; /* cubic term of degree zero */
+    f32 linearCoefficient; /* cubic term of degree one */
+    f32 quadraticCoefficient; /* cubic term of degree two */
+    f32 cubicCoefficient; /* cubic term of degree three */
+    u32 segmentSampleCount; /* samples in the current segment */
+    s32 segmentStartSample; /* first sample of the current segment */
+    s32 segmentIndex; /* current segment */
+    s32 segmentCount; /* segments in the curve */
 };
 /**
  * State of the scalar sample decoder.
- * @behavior The decoder keeps its quantization range, bit stream and bit widths in this state.
+ * @behavior The range MUST be read before any sample is unpacked.
  */
 struct ScalarSampleDecodeState {
-    Polytrak2QuantizationRange quantization;
-    s32 unused;
-    u32 stream;
-    s32 first_bits;
-    s32 second_bits;
+    Polytrak2QuantizationRange quantization; /* bit width, range start and range delta */
+    u32 stream __attribute__((aligned(8))); /* bit cursor */
+    s32 first_bits; /* raw first range end */
+    s32 second_bits; /* raw second range end */
 };
 /**
  * Cubic polynomial segment of a curve.
- * @behavior A curve segment is evaluated from the four coefficients over the given duration.
+ * @behavior The value MUST be evaluated as a + bt + ct^2 + dt^3.
  */
 struct Poly {
-    float a;
-    float b;
-    float c;
-    float d;
-    u32 duration;
+    float a; /* constant term */
+    float b; /* linear term */
+    float c; /* quadratic term */
+    float d; /* cubic term */
+    u32 duration; /* samples covered */
 };
 /**
  * Curve of packed samples and polynomial segments.
- * @behavior The curve reads its bit width, base, range, bit stream, polynomial coefficients and segment position from this record.
+ * @behavior Coefficients MUST be reloaded when the segment changes.
  */
 struct Curve {
-    s32 valueBitWidth;
-    f32 baseValue;
-    f32 valueRange;
-    s32 bitStreamAddress;
-    f32 constantCoefficient;
-    f32 linearCoefficient;
-    f32 quadraticCoefficient;
-    f32 cubicCoefficient;
-    u32 segmentSampleCount;
-    s32 segmentStartSample;
-    s32 segmentIndex;
+    s32 valueBitWidth; /* bits per stored control value */
+    f32 baseValue; /* value of a zero sample */
+    f32 valueRange; /* span covered by a full scale sample */
+    s32 bitStreamAddress; /* bit address of the first segment record */
+    f32 constantCoefficient; /* cubic term of degree zero */
+    f32 linearCoefficient; /* cubic term of degree one */
+    f32 quadraticCoefficient; /* cubic term of degree two */
+    f32 cubicCoefficient; /* cubic term of degree three */
+    u32 segmentSampleCount; /* samples in the current segment */
+    s32 segmentStartSample; /* first sample of the current segment */
+    s32 segmentIndex; /* current segment */
 };
 /**
- * Animation track with its length and rate.
- * @behavior Animation code reads the length and the rate of a track through this layout.
- */
-typedef struct AnimTrack {
-    /* 0x00 */ char pad0[0x18];
-    /* 0x18 */ f32 length;
-    /* 0x1C */ f32 rate;
-} AnimTrack;
-/**
- * Reference to an animation.
- * @behavior Animation code reads the id, frame, count, flags, span and data of the reference through this layout.
+ * Playback reference to an animation resource.
+ * @behavior The data handle MUST be retained before the sampled fields are used.
  */
 typedef struct AnimRef {
-    /* 0x00 */ char pad0[4];
-    /* 0x04 */ u16 id;
-    /* 0x06 */ u16 frame;
-    /* 0x08 */ u16 count;
-    /* 0x0A */ u8 flags[2];
-    /* 0x0C */ u32 span;
-    /* 0x10 */ void **data;
+    f32 time; /* current frame position */
+    u16 id; /* loaded animation id */
+    u16 frame; /* requested animation id */
+    u16 count; /* frames in the animation */
+    u8 flags[2]; /* cycle completed flag, then active flag */
+    u32 span; /* loop target frame; 0xFFFF does not loop */
+    void **data; /* resident resource handle */
 } AnimRef;
 /**
- * Position and rotation key of an animation.
- * @behavior Animation code reads the position and rotation indices of one key from this record.
+ * Track indices of one node.
+ * @behavior An index of -1 MUST select the node's initial pose.
  */
 typedef struct AnimKeyEntry {
-    s16 position, rotation;
+    s16 position, rotation; /* translation and rotation track indices */
 } AnimKeyEntry;
 /**
- * Table of animation keys.
- * @behavior Animation code reads the key entries after the two reserved words.
+ * Per node track index section of an animation.
+ * @behavior Entries MUST be indexed by node.
  */
 typedef struct AnimKeyTable {
-    s32 unusedHeadWord, unusedBeforeEntries;
-    AnimKeyEntry entries[1];
+    s32 entrySize; /* byte size of one entry */
+    s32 entryCount; /* number of entries */
+    AnimKeyEntry entries[1]; /* one entry per node */
 } AnimKeyTable;
 
 /**
- * Key indices of an animation.
- * @behavior Animation code reads the position and rotation indices from this layout.
+ * Track index section seen from one entry.
+ * @behavior Callers MUST advance the base by the entry stride before reading an index.
  */
 typedef struct KeyIndex {
-    /* 0x00 */ char pad0[8];
-    /* 0x08 */ s16 position;
-    /* 0x0A */ s16 rotation;
+    s32 entrySize; /* byte size of one entry */
+    s32 entryCount; /* number of entries */
+    s16 position; /* translation track index */
+    s16 rotation; /* rotation track index */
 } KeyIndex;
-/**
- * Table of pose values.
- * @behavior Animation code reads the stride and four pose values from this layout.
- */
-typedef struct PoseTable {
-    s32 stride;
-    char pad4[4];
-    s16 pad8[2];
-    s16 value[4];
-} PoseTable;
 #endif

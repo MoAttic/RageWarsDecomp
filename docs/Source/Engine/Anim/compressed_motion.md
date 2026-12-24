@@ -60,14 +60,6 @@ struct ResourceHandle
 
 No docblock yet.
 
-### struct CAnimCompInfo
-
-```c
-struct CAnimCompInfo
-```
-
-No docblock yet.
-
 ## Functions
 
 ### unsignedFloat

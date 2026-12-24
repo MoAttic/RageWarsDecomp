@@ -14,11 +14,11 @@ Source: `Include/Game/soundinfo.h`
 struct ScalarSampleOutput
 ```
 
-Output of a decoded scalar sample.
+One four component frame seen from the component being decoded.
 
 Behavior:
 
-- The decoder writes one float value into the first word of the output.
+- The decoder MUST write only value and step one whole frame per sample.
 
 ### struct PackedCurveSegment
 
@@ -30,7 +30,7 @@ Segment of a packed curve.
 
 Behavior:
 
-- The decoder reads the bit width, base value, value range, bit stream and segment position from this record.
+- A segment MUST be decoded before its coefficients are evaluated.
 
 ### struct ScalarSampleDecodeState
 
@@ -42,7 +42,7 @@ State of the scalar sample decoder.
 
 Behavior:
 
-- The decoder keeps its quantization range, bit stream and bit widths in this state.
+- The range MUST be read before any sample is unpacked.
 
 ### struct Poly
 
@@ -54,7 +54,7 @@ Cubic polynomial segment of a curve.
 
 Behavior:
 
-- A curve segment is evaluated from the four coefficients over the given duration.
+- The value MUST be evaluated as a + bt + ct^2 + dt^3.
 
 ### struct Curve
 
@@ -66,19 +66,7 @@ Curve of packed samples and polynomial segments.
 
 Behavior:
 
-- The curve reads its bit width, base, range, bit stream, polynomial coefficients and segment position from this record.
-
-### struct AnimTrack
-
-```c
-struct AnimTrack
-```
-
-Animation track with its length and rate.
-
-Behavior:
-
-- Animation code reads the length and the rate of a track through this layout.
+- Coefficients MUST be reloaded when the segment changes.
 
 ### struct AnimRef
 
@@ -86,11 +74,11 @@ Behavior:
 struct AnimRef
 ```
 
-Reference to an animation.
+Playback reference to an animation resource.
 
 Behavior:
 
-- Animation code reads the id, frame, count, flags, span and data of the reference through this layout.
+- The data handle MUST be retained before the sampled fields are used.
 
 ### struct AnimKeyEntry
 
@@ -98,11 +86,11 @@ Behavior:
 struct AnimKeyEntry
 ```
 
-Position and rotation key of an animation.
+Track indices of one node.
 
 Behavior:
 
-- Animation code reads the position and rotation indices of one key from this record.
+- An index of -1 MUST select the node's initial pose.
 
 ### struct AnimKeyTable
 
@@ -110,11 +98,11 @@ Behavior:
 struct AnimKeyTable
 ```
 
-Table of animation keys.
+Per node track index section of an animation.
 
 Behavior:
 
-- Animation code reads the key entries after the two reserved words.
+- Entries MUST be indexed by node.
 
 ### struct KeyIndex
 
@@ -122,23 +110,11 @@ Behavior:
 struct KeyIndex
 ```
 
-Key indices of an animation.
+Track index section seen from one entry.
 
 Behavior:
 
-- Animation code reads the position and rotation indices from this layout.
-
-### struct PoseTable
-
-```c
-struct PoseTable
-```
-
-Table of pose values.
-
-Behavior:
-
-- Animation code reads the stride and four pose values from this layout.
+- Callers MUST advance the base by the entry stride before reading an index.
 
 ## Functions
 

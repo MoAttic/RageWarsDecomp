@@ -45,7 +45,7 @@ static __inline__ f32 unsignedFloat(u32 value,const f64 *bias) {
 void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *out) {
     void *root;
     void *tracks;
-    AnimTrack *track;
+    MotionPackHeader *track;
     f32 length;
     f32 rate;
     f32 position;
@@ -62,8 +62,8 @@ void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *o
     tracks = SetN64_GetPackSection(root, 5);
     track = SetN64_GetPackSection(tracks, 0);
     { AnimKeyTable *keys=SetN64_GetPackSection(root,1); key=keys->entries[index].position; }
-    rate = track->rate;
-    length = track->length;
+    rate = track->frameStep;
+    length = track->newFrameCount;
     position = time * rate;
     if (key == -1) {
         u8 *table = SetN64_GetPackSection(root, 2);
@@ -121,7 +121,7 @@ void Polytrak2_SampleVectorTrack(AnimRef *anim, s32 index, f32 time, CVector3 *o
 void Polytrak2_SampleRotationTrack(AnimRef *anim, s32 index, f32 time, CQuatern *out) {
     void *root;
     void *tracks;
-    AnimTrack *track;
+    MotionPackHeader *track;
     f32 length;
     f32 rate;
     s32 key;
@@ -129,19 +129,18 @@ void Polytrak2_SampleRotationTrack(AnimRef *anim, s32 index, f32 time, CQuatern 
     s32 second;
     CQuatern *frames;
     s32 base;
-    PoseTable *pose;
 
     root = *anim->data;
     tracks = SetN64_GetPackSection((s32 *)root, 5);
-    track = (AnimTrack *)SetN64_GetPackSection((s32 *)tracks, 0);
+    track = (MotionPackHeader *)SetN64_GetPackSection((s32 *)tracks, 0);
     {
         u8 *keys = (u8 *)SetN64_GetPackSection((s32 *)root, 1);
         base = index * 4;
         keys += base;
         key = ((KeyIndex *)keys)->rotation;
     }
-    rate = track->rate;
-    length = track->length;
+    rate = track->frameStep;
+    length = track->newFrameCount;
     time *= rate;
     if (key == -1) {
         u8 *table = SetN64_GetPackSection((s32 *)root, 2);
@@ -806,16 +805,6 @@ typedef struct ResourceBlock { s32 count; s32 offset[1]; } ResourceBlock;
 
 typedef struct ResourceHandle { ResourceBlock *block; s32 bytes; } ResourceHandle;
 
-typedef struct CAnimCompInfo {
-    s32 channels;
-    s32 frames;
-    s32 flags;
-    f32 duration;
-    s32 rotations;
-    s32 translations;
-    f32 frameCount;
-    f32 frameStep;
-} CAnimCompInfo;
 
 
 /**
@@ -910,11 +899,11 @@ void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle
     s32 rotationBytes, translationBytes;
     void *section6;
     ResourceBlock *motion;
-    CAnimCompInfo *header;
+    MotionPackHeader *header;
     ResourceHandle *output;
     ResourceBlock *result;
     ResourceBlock *newMotion;
-    CAnimCompInfo *newHeader;
+    MotionPackHeader *newHeader;
     void *rotations, *translations, *newRotations, *newTranslations;
     s32 sourceBytes;
     s32 sourceFrames;
@@ -931,7 +920,7 @@ void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle
         section3 = (void *)SetN64_GetSizedPackSection((s32)source, 3, &bytes3);
         section4 = (void *)SetN64_GetSizedPackSection((s32)source, 4, &bytes4);
         motion = (ResourceBlock *)SetN64_GetSizedPackSection((s32)source, 5, &bytes5);
-        header = (CAnimCompInfo *)SetN64_GetPackSection((s32 *)motion, 0);
+        header = (MotionPackHeader *)SetN64_GetPackSection((s32 *)motion, 0);
         SetN64_GetSizedPackSection((s32)motion, 1, &fetchedRotationBytes);
         SetN64_GetSizedPackSection((s32)motion, 2, &fetchedTranslationBytes);
         section6 = (void *)SetN64_GetSizedPackSection((s32)source, 6, &bytes6);
@@ -939,7 +928,7 @@ void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle
         sourceFrames = header->frames;
         g_motionTrackSourceFrameCount = sourceFrames;
         g_motionTrackRotationFrameCount = sourceFrames;
-        header->frameCount = (f32)sourceFrames;
+        header->newFrameCount = (f32)sourceFrames;
         header->frameStep = g_expandedAnimationInitialFrameStep[0];
         if (sourceFrames >= 2) {
             count = (f32)(sourceFrames - 1);
@@ -963,7 +952,7 @@ void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle
             resource_reserve(newMotion, rotationBytes);
             resource_reserve(newMotion, translationBytes);
             resource_copy(result, section6, bytes6);
-            newHeader = (CAnimCompInfo *)SetN64_GetPackSection((s32 *)motion, 0);
+            newHeader = (MotionPackHeader *)SetN64_GetPackSection((s32 *)motion, 0);
             rotations = SetN64_GetPackSection((s32 *)motion, 1);
             translations = SetN64_GetPackSection((s32 *)motion, 2);
             newRotations = SetN64_GetPackSection((s32 *)newMotion, 1);
@@ -972,16 +961,16 @@ void Polytrak2_RebuildExpandedAnimationResource(s32 cacheContext, ResourceHandle
             g_motionTrackDecodeRotation = 0;
             g_motionTrackDecodeRangeStart = g_expandedTranslationRangeStart;
             g_motionTrackDecodeRangeEnd = g_expandedTranslationRangeEnd;
-            g_motionTrackFrameScale = newHeader->duration;
-            if (Polytrak2_ExpandAnimationTracks(rotations, newRotations, newHeader->translations, 3, newHeader->channels, newHeader->flags) == 0) {
+            g_motionTrackFrameScale = newHeader->tolerance;
+            if (Polytrak2_ExpandAnimationTracks(rotations, newRotations, newHeader->translations, 3, newHeader->smoothSize, newHeader->decompMode) == 0) {
                 success = 0;
             } else {
                 g_motionTrackDecodeTranslation = 0;
                 g_motionTrackDecodeRotation = 1;
                 g_motionTrackDecodeRangeStart = g_expandedRotationRangeStart;
                 g_motionTrackDecodeRangeEnd = g_expandedRotationRangeEnd;
-                g_motionTrackFrameScale = newHeader->duration;
-                success = Polytrak2_ExpandAnimationTracks(translations, newTranslations, newHeader->rotations, 4, newHeader->channels, newHeader->flags) != 0;
+                g_motionTrackFrameScale = newHeader->tolerance;
+                success = Polytrak2_ExpandAnimationTracks(translations, newTranslations, newHeader->rotations, 4, newHeader->smoothSize, newHeader->decompMode) != 0;
             }
             if (success == 0) {
                 Cache_ReleaseResource(0, output);

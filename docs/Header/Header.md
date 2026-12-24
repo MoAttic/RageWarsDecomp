@@ -972,9 +972,9 @@ Page: [loadout](../Include/Common/loadout.md)
 
 Page: [localdecoderange](../Include/Common/localdecoderange.md)
 
-- [localdecoderange struct Anim](../Include/Common/localdecoderange.md#struct-anim): No docblock yet.
-- [localdecoderange struct Pack](../Include/Common/localdecoderange.md#struct-pack): No docblock yet.
-- [localdecoderange struct CGameAnimateState_t](../Include/Common/localdecoderange.md#struct-cgameanimatestate_t): No docblock yet.
+- [localdecoderange struct Anim](../Include/Common/localdecoderange.md#struct-anim): Playback state of one animation track.
+- [localdecoderange struct Pack](../Include/Common/localdecoderange.md#struct-pack): Header of a packed resource.
+- [localdecoderange struct CGameAnimateState_t](../Include/Common/localdecoderange.md#struct-cgameanimatestate_t): Playback state of a game animation.
 
 ## Include/Common/manager.h
 
@@ -1849,7 +1849,7 @@ Page: [statepair](../Include/Common/statepair.md)
 
 Page: [Include/Common/stream](../Include/Common/stream.md)
 
-- [Include/Common/stream struct Stream](../Include/Common/stream.md#struct-stream): No docblock yet.
+- [Include/Common/stream struct Stream](../Include/Common/stream.md#struct-stream): Decoder state of a packed curve stream.
 
 ## Include/Common/struct_fade_meter_record.h
 
@@ -2852,17 +2852,15 @@ Page: [player_rules](../Include/Game/player_rules.md)
 
 Page: [Include/Game/soundinfo](../Include/Game/soundinfo.md)
 
-- [Include/Game/soundinfo struct ScalarSampleOutput](../Include/Game/soundinfo.md#struct-scalarsampleoutput): Output of a decoded scalar sample.
+- [Include/Game/soundinfo struct ScalarSampleOutput](../Include/Game/soundinfo.md#struct-scalarsampleoutput): One four component frame seen from the component being decoded.
 - [Include/Game/soundinfo struct PackedCurveSegment](../Include/Game/soundinfo.md#struct-packedcurvesegment): Segment of a packed curve.
 - [Include/Game/soundinfo struct ScalarSampleDecodeState](../Include/Game/soundinfo.md#struct-scalarsampledecodestate): State of the scalar sample decoder.
 - [Include/Game/soundinfo struct Poly](../Include/Game/soundinfo.md#struct-poly): Cubic polynomial segment of a curve.
 - [Include/Game/soundinfo struct Curve](../Include/Game/soundinfo.md#struct-curve): Curve of packed samples and polynomial segments.
-- [Include/Game/soundinfo struct AnimTrack](../Include/Game/soundinfo.md#struct-animtrack): Animation track with its length and rate.
-- [Include/Game/soundinfo struct AnimRef](../Include/Game/soundinfo.md#struct-animref): Reference to an animation.
-- [Include/Game/soundinfo struct AnimKeyEntry](../Include/Game/soundinfo.md#struct-animkeyentry): Position and rotation key of an animation.
-- [Include/Game/soundinfo struct AnimKeyTable](../Include/Game/soundinfo.md#struct-animkeytable): Table of animation keys.
-- [Include/Game/soundinfo struct KeyIndex](../Include/Game/soundinfo.md#struct-keyindex): Key indices of an animation.
-- [Include/Game/soundinfo struct PoseTable](../Include/Game/soundinfo.md#struct-posetable): Table of pose values.
+- [Include/Game/soundinfo struct AnimRef](../Include/Game/soundinfo.md#struct-animref): Playback reference to an animation resource.
+- [Include/Game/soundinfo struct AnimKeyEntry](../Include/Game/soundinfo.md#struct-animkeyentry): Track indices of one node.
+- [Include/Game/soundinfo struct AnimKeyTable](../Include/Game/soundinfo.md#struct-animkeytable): Per node track index section of an animation.
+- [Include/Game/soundinfo struct KeyIndex](../Include/Game/soundinfo.md#struct-keyindex): Track index section seen from one entry.
 
 ## Include/Game/weaponselect.h
 
@@ -3468,15 +3466,15 @@ Page: [engine_data_source](../Include/System/engine_data_source.md)
 Page: [polytrak2_decodescalarsamples_data](../Include/System/polytrak2_decodescalarsamples_data.md)
 
 - [polytrak2_decodescalarsamples_data struct LocalDecodeRange](../Include/System/polytrak2_decodescalarsamples_data.md#struct-localdecoderange): Bit address and quantization range of a decode.
-- [polytrak2_decodescalarsamples_data struct TrackBitarrayExpandCurveSamples](../Include/System/polytrak2_decodescalarsamples_data.md#struct-trackbitarrayexpandcurvesamples): Track fields used to expand curve samples.
+- [polytrak2_decodescalarsamples_data struct TrackBitarrayExpandCurveSamples](../Include/System/polytrak2_decodescalarsamples_data.md#struct-trackbitarrayexpandcurvesamples): Packed curve that is expanded into one float per frame.
 - [polytrak2_decodescalarsamples_data struct DecodeArray](../Include/System/polytrak2_decodescalarsamples_data.md#struct-decodearray): Array decode parameters.
 - [polytrak2_decodescalarsamples_data struct BitFieldSource](../Include/System/polytrak2_decodescalarsamples_data.md#struct-bitfieldsource): Source of a bit field.
-- [polytrak2_decodescalarsamples_data struct MotionPackHeader](../Include/System/polytrak2_decodescalarsamples_data.md#struct-motionpackheader): Header of a motion pack.
+- [polytrak2_decodescalarsamples_data struct MotionPackHeader](../Include/System/polytrak2_decodescalarsamples_data.md#struct-motionpackheader): Header of a compressed motion section.
 - [polytrak2_decodescalarsamples_data struct PolytrakWordAndTripleRecord](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakwordandtriplerecord): A word followed by a triple.
-- [polytrak2_decodescalarsamples_data struct RootActor](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootactor): Root actor flags.
-- [polytrak2_decodescalarsamples_data struct RootClip](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootclip): Clip of a root animation.
-- [polytrak2_decodescalarsamples_data struct AngleKeys](../Include/System/polytrak2_decodescalarsamples_data.md#struct-anglekeys): Angle keys of an animation.
-- [polytrak2_decodescalarsamples_data struct PolytrakScalarSampleMetadata](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakscalarsamplemetadata): Metadata of the scalar samples of an animation.
+- [polytrak2_decodescalarsamples_data struct RootActor](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootactor): Level actor that receives root motion and frame events.
+- [polytrak2_decodescalarsamples_data struct RootClip](../Include/System/polytrak2_decodescalarsamples_data.md#struct-rootclip): Transition record of an animation.
+- [polytrak2_decodescalarsamples_data struct AngleKeys](../Include/System/polytrak2_decodescalarsamples_data.md#struct-anglekeys): Angle key section of an animation.
+- [polytrak2_decodescalarsamples_data struct PolytrakScalarSampleMetadata](../Include/System/polytrak2_decodescalarsamples_data.md#struct-polytrakscalarsamplemetadata): Animation state read to pick the frames of a pose.
 
 ## Include/System/timed_effect_and_item_menu_views.h
 

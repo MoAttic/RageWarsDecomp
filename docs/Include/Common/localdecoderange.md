@@ -14,11 +14,11 @@ Source: `Include/Common/localdecoderange.h`
 struct Anim
 ```
 
-No docblock yet.
+Playback state of one animation track.
 
 Behavior:
 
-- Tracks playback of one animation, with the current and next frame, frame count, blend flag and resource pointer.
+- The resource MUST be resident before the frame fields are sampled.
 
 ### struct Pack
 
@@ -26,11 +26,11 @@ Behavior:
 struct Pack
 ```
 
-No docblock yet.
+Header of a packed resource.
 
 Behavior:
 
-- Header of a packed resource holding an entry count followed by the offset of each entry.
+- Offsets MUST be measured from the start of the pack.
 
 ### struct CGameAnimateState_t
 
@@ -38,11 +38,11 @@ Behavior:
 struct CGameAnimateState_t
 ```
 
-No docblock yet.
+Playback state of a game animation.
 
 Behavior:
 
-- Playback state of a game animation with a float time, current and next frame, frame count and resource pointer.
+- The animation data MUST be resident before it is advanced.
 
 ## Functions
 

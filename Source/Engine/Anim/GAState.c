@@ -187,11 +187,11 @@ void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *
     translationDeltaOut->y = 0.0f;
     translationDeltaOut->z = 0.0f;
     *angleDeltaOut = 0.0f;
-    if (rootMotionActor->flags & 0x08000000) {
+    if (rootMotionActor->actor.flags & 0x08000000) {
         forcedEndFrame = (f32) (animationChannel->frames - 1);
         animationChannel->time = forcedEndFrame;
         Gobjinst_DispatchAnimationIntervalEvents(rootMotionActor, animationChannel, 0.0f, forcedEndFrame);
-        rootMotionActor->flags = (s32) (rootMotionActor->flags & 0xF7FFFFFF);
+        rootMotionActor->actor.flags = (s32) (rootMotionActor->actor.flags & 0xF7FFFFFF);
     }
     rootMotionClip = SetN64_GetPackSection(header,3);
     rootMotionClip = SetN64_GetPackSection(rootMotionClip,0);
@@ -207,7 +207,7 @@ void Gastate_AdvanceRootMotion(CGameAnimateState_t *animationChannel, CVector3 *
     angleScale = g_rootMotionAngleScale[0];
     startRootAngle = Graphu64_InterpolateWrappedValue(angleSample - (f32) startAngleFrame, (f32) startAngleKeys[startAngleFrame] * angleScale, (f32) startAngleKeys[nextStartAngleFrame] * angleScale);
     previousFramePosition = animationChannel->time;
-    if (!(rootMotionActor->flags & 0x08000000)) {
+    if (!(rootMotionActor->actor.flags & 0x08000000)) {
         animationChannel->time = (f32) (previousFramePosition + (g_frameElapsedTime * rootMotionClip->rate * g_rootMotionFrameAdvanceScale));
     }
     Gobjinst_DispatchAnimationIntervalEvents(rootMotionActor, animationChannel, previousFramePosition, animationChannel->time);

@@ -3,17 +3,18 @@
 #include "Engine/folded_constants.h"
 #include "types.h"
 /**
- * @behavior Tracks playback of one animation, with the current and next frame, frame count, blend flag and resource pointer.
+ * Playback state of one animation track.
+ * @behavior The resource MUST be resident before the frame fields are sampled.
  */
 struct Anim {
-    s32 time;
-    s16 current;
-    s16 next;
-    u16 frames;
-    u8 blending;
-    u8 active;
-    s32 length;
-    void *resource;
+    s32 time; /* current frame position, float bits */
+    s16 current; /* playing animation */
+    s16 next; /* requested animation */
+    u16 frames; /* frames in the animation */
+    u8 blending; /* cycle completed flag */
+    u8 active; /* nonzero while playing */
+    s32 length; /* loop target frame */
+    void *resource; /* resident resource handle */
 };
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
@@ -63,11 +64,12 @@ struct PolytrakWordAndTripleRecord;
 
 struct Pack;
 /**
- * @behavior Header of a packed resource holding an entry count followed by the offset of each entry.
+ * Header of a packed resource.
+ * @behavior Offsets MUST be measured from the start of the pack.
  */
 struct Pack {
-    s32 count;
-    s32 offsets[1];
+    s32 count; /* number of sections */
+    s32 offsets[1]; /* offset of each section */
 };
 
 
@@ -101,13 +103,15 @@ struct PolytrakWordAndTripleRecord;
 
 
 /**
- * @behavior Playback state of a game animation with a float time, current and next frame, frame count and resource pointer.
+ * Playback state of a game animation.
+ * @behavior The animation data MUST be resident before it is advanced.
  */
 typedef struct CGameAnimateState_t {
-    f32 time;
-    s16 current,next,frames;
-    u8 active,blending;
-    char padc[4]; void *resource;
+    f32 time; /* current frame position */
+    s16 current,next,frames; /* playing animation, requested animation and frame count */
+    u8 active,blending; /* active and blend flags */
+    u32 loopTo; /* loop target frame; 0xFFFF does not loop */
+    void *resource; /* resident animation data */
 } CGameAnimateState_t;
 extern f32 Graphu64_InterpolateWrappedValue(f32,f32,f32);
 extern s32 Gastate_GetAnimationEventCount(void *);
