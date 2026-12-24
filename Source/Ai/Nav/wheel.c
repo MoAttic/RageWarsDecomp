@@ -15,10 +15,12 @@
 
 
 /**
- * Probes one of a vehicle's eight wheel rays and stores the reach as the horizontal distance to the hit, or the full ray length on a miss.
- * @param player Player whose controller stores the reach.
- * @param wheel Index of the wheel ray.
- * @behavior One of eight probe rays is cast, and the horizontal distance to what it hits is recorded as the reach.
+ * Measures how far the player's body can travel along one of eight radial probe rays.
+ * @behavior Sweeps from the position raised by 61.44 to the ray end at controller->length. On a hit it stores in
+ *    reach[wheel] the absolute x or z offset, or (|x| + |z|) * 0.7071 when both are nonzero; on a miss it stores the
+ *    full length. A hit with both offsets 0 leaves the old value.
+ * @param player Player whose controller receives the reach. player and its controller MUST be valid.
+ * @param wheel Ray index, 0 to 7, not range checked.
  */
 void Wheel_MeasureWheelReach(Player *player, s32 wheel) {
     CVector3 from;
@@ -60,20 +62,24 @@ void Wheel_MeasureWheelReach(Player *player, s32 wheel) {
 }
 
 /**
- * Stores the clearance reached before the given step, never below 0.
- * @param player Player whose controller stores the clearance.
- * @param wheel Index of the wheel ray.
+ * Records the clear distance of a ground probe that stopped early.
+ * @behavior Stores (stepIndex - 1, at least 0) times reach in clearance[wheel].
+ * @param player Player whose controller receives the value.
+ * @param wheel Ray index.
  * @param stepIndex Step at which the probe stopped.
- * @param reach Reach of one step.
+ * @param reach Actor reach used as the unit of distance.
  */
 static inline void storeClearance(Player *player, s32 wheel, s32 stepIndex, f32 reach) {
     player->controller->clearance[wheel] = (stepIndex - 1 >= 0 ? stepIndex - 1 : 0) * reach;
 }
 /**
- * Walks a wheel ray outward in steps probing the ground and stores the distance covered before a miss, a kind 5 or 6 surface or a drop.
- * @param player Player whose controller stores the clearance.
- * @param wheel Index of the wheel ray.
- * @behavior A probe ray walks outward over the ground and records how far it got before the floor ended or became unsafe.
+ * Probes the floor outward along one radial ray to find how far the ground stays usable.
+ * @behavior Sets clearance[wheel] to 100 and returns if the actor reach exceeds that. Otherwise it takes steps of
+ *    2.25 reach, sweeping down 307.2 from 153.6 above the player's height, and calls storeClearance at the first
+ *    miss, surface type 5 or 6, or hit 100 below the sweep end. If all steps pass, the value stays 100.
+ * @param player Player whose controller receives the value. player and its controller MUST be valid.
+ * @param wheel Ray index, 0 to 7, not range checked.
+ * @note The stored distance counts in single reach units although each step is 2.25 reach long.
  */
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
     CVector3 position;
@@ -134,9 +140,12 @@ void Wheel_MeasureWheelClearance(Player *player, s32 wheel) {
 
 
 /**
- * Builds the eight radial probe segments around the player at two heights from its reach and clearance, after turning its heading into a sector.
- * @param controller AI controller whose player heading, reach and clearance are used.
- * @behavior Eight probe segments surround the player at two heights, sized by the reach and clearance measured.
+ * Builds probe segment end points around the player from the measured reach and clearance, then discards them.
+ * @behavior Converts the heading to a sector value and, for each of eight directions, computes points raised by
+ *    180 and 140 from the reach and clearance. Everything stays in locals: no memory outside the function is
+ *    written.
+ * @param controller AI controller read for heading, position, reach and clearance.
+ * @note The routine has no observable effect.
  */
 void Wheel_PrepareProbeSegments(AiController *controller) {
     CVector3 probeEnd, probeStart;
@@ -182,10 +191,11 @@ void Wheel_MeasureWheelReach(Player *player, s32 wheel);
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel);
 
 /**
- * Measures reach and clearance for the next wheel and advances the frame, wrapping after wheel 7.
- * @param probe Probe state with the clip and frame.
- * @return 1 when there is no probe or after wrapping, otherwise 0.
- * @behavior Each call measures one more probe ray, and after the eighth the probe starts over with the first.
+ * Spreads the eight radial measurements over successive calls, one ray per call.
+ * @behavior While frame is below 8 it measures reach and clearance for that ray and increments frame. At 8 it
+ *    resets frame to 0 without measuring.
+ * @param probe Probe state holding the player pointer (clip) and ray index (frame).
+ * @return 0 when a ray was measured; 1 when probe or clip is NULL, or on the call that resets the index.
  */
 int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     if (probe == 0) {
@@ -205,10 +215,10 @@ int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
 }
 
 /**
- * Converts an angle to one of eight direction sectors.
+ * Maps a heading to one of eight 45 degree sectors, centered on the multiples of 45 degrees.
+ * @behavior Adds pi/8, wraps to 0..2 pi, clamps to 0.1..6.1831856 and scales to eight sectors.
  * @param angle Angle in radians.
- * @return The sector from 0 to 7.
- * @behavior The caller learns which of eight compass sectors an angle falls in.
+ * @return The sector, 0 to 7.
  */
 s32 Wheel_GetDirectionSector(f32 angle) {
     f32 zeroBound;
@@ -244,10 +254,10 @@ s32 Wheel_GetDirectionSector(f32 angle) {
 }
 
 /**
- * Returns the next direction sector, wrapping from 7 to 0.
- * @param sector Current sector.
+ * Steps one sector forward around the eight sector circle.
+ * @behavior Adds 1 and maps 8 to 0.
+ * @param sector Current sector, 0 to 7.
  * @return The next sector.
- * @behavior The caller gets the compass sector one step around, and the last sector leads back to the first.
  */
 int Wheel_NextDirectionSector(int sector) {
     int result = sector + 1;
@@ -258,10 +268,10 @@ int Wheel_NextDirectionSector(int sector) {
 }
 
 /**
- * Returns the previous direction sector, wrapping from 0 to 7.
- * @param sector Current sector.
+ * Steps one sector back around the eight sector circle.
+ * @behavior Subtracts 1, mapping sector 0 to 7.
+ * @param sector Current sector, 0 to 7.
  * @return The previous sector.
- * @behavior The caller gets the compass sector one step back, and the first sector leads back to the last.
  */
 int Wheel_PreviousDirectionSector(int sector) {
     int result = sector - 1;

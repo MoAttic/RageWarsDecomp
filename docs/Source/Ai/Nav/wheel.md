@@ -18,16 +18,16 @@ None.
 void Wheel_MeasureWheelReach(Player *player, s32 wheel);
 ```
 
-Probes one of a vehicle's eight wheel rays and stores the reach as the horizontal distance to the hit, or the full ray length on a miss.
+Measures how far the player's body can travel along one of eight radial probe rays.
 
 Behavior:
 
-- One of eight probe rays is cast, and the horizontal distance to what it hits is recorded as the reach.
+- Sweeps from the position raised by 61.44 to the ray end at controller->length. On a hit it stores in reach[wheel] the absolute x or z offset, or (|x| + |z|) * 0.7071 when both are nonzero; on a miss it stores the full length. A hit with both offsets 0 leaves the old value.
 
 Parameters:
 
-- `player`: Player whose controller stores the reach.
-- `wheel`: Index of the wheel ray.
+- `player`: Player whose controller receives the reach. player and its controller MUST be valid.
+- `wheel`: Ray index, 0 to 7, not range checked.
 
 ### storeClearance
 
@@ -35,14 +35,18 @@ Parameters:
 static inline void storeClearance(Player *player, s32 wheel, s32 stepIndex, f32 reach);
 ```
 
-Stores the clearance reached before the given step, never below 0.
+Records the clear distance of a ground probe that stopped early.
+
+Behavior:
+
+- Stores (stepIndex - 1, at least 0) times reach in clearance[wheel].
 
 Parameters:
 
-- `player`: Player whose controller stores the clearance.
-- `wheel`: Index of the wheel ray.
+- `player`: Player whose controller receives the value.
+- `wheel`: Ray index.
 - `stepIndex`: Step at which the probe stopped.
-- `reach`: Reach of one step.
+- `reach`: Actor reach used as the unit of distance.
 
 ### Wheel_MeasureWheelClearance
 
@@ -50,16 +54,18 @@ Parameters:
 void Wheel_MeasureWheelClearance(Player *player, s32 wheel);
 ```
 
-Walks a wheel ray outward in steps probing the ground and stores the distance covered before a miss, a kind 5 or 6 surface or a drop.
+Probes the floor outward along one radial ray to find how far the ground stays usable.
 
 Behavior:
 
-- A probe ray walks outward over the ground and records how far it got before the floor ended or became unsafe.
+- Sets clearance[wheel] to 100 and returns if the actor reach exceeds that. Otherwise it takes steps of 2.25 reach, sweeping down 307.2 from 153.6 above the player's height, and calls storeClearance at the first miss, surface type 5 or 6, or hit 100 below the sweep end. If all steps pass, the value stays 100.
 
 Parameters:
 
-- `player`: Player whose controller stores the clearance.
-- `wheel`: Index of the wheel ray.
+- `player`: Player whose controller receives the value. player and its controller MUST be valid.
+- `wheel`: Ray index, 0 to 7, not range checked.
+
+Note: The stored distance counts in single reach units although each step is 2.25 reach long.
 
 ### Wheel_PrepareProbeSegments
 
@@ -67,15 +73,17 @@ Parameters:
 void Wheel_PrepareProbeSegments(AiController *controller);
 ```
 
-Builds the eight radial probe segments around the player at two heights from its reach and clearance, after turning its heading into a sector.
+Builds probe segment end points around the player from the measured reach and clearance, then discards them.
 
 Behavior:
 
-- Eight probe segments surround the player at two heights, sized by the reach and clearance measured.
+- Converts the heading to a sector value and, for each of eight directions, computes points raised by 180 and 140 from the reach and clearance. Everything stays in locals: no memory outside the function is written.
 
 Parameters:
 
-- `controller`: AI controller whose player heading, reach and clearance are used.
+- `controller`: AI controller read for heading, position, reach and clearance.
+
+Note: The routine has no observable effect.
 
 ### Wheel_AdvanceWheelProbe
 
@@ -83,17 +91,17 @@ Parameters:
 int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe);
 ```
 
-Measures reach and clearance for the next wheel and advances the frame, wrapping after wheel 7.
+Spreads the eight radial measurements over successive calls, one ray per call.
 
 Behavior:
 
-- Each call measures one more probe ray, and after the eighth the probe starts over with the first.
+- While frame is below 8 it measures reach and clearance for that ray and increments frame. At 8 it resets frame to 0 without measuring.
 
 Parameters:
 
-- `probe`: Probe state with the clip and frame.
+- `probe`: Probe state holding the player pointer (clip) and ray index (frame).
 
-Returns: 1 when there is no probe or after wrapping, otherwise 0.
+Returns: 0 when a ray was measured; 1 when probe or clip is NULL, or on the call that resets the index.
 
 ### Wheel_GetDirectionSector
 
@@ -101,17 +109,17 @@ Returns: 1 when there is no probe or after wrapping, otherwise 0.
 s32 Wheel_GetDirectionSector(f32 angle);
 ```
 
-Converts an angle to one of eight direction sectors.
+Maps a heading to one of eight 45 degree sectors, centered on the multiples of 45 degrees.
 
 Behavior:
 
-- The caller learns which of eight compass sectors an angle falls in.
+- Adds pi/8, wraps to 0..2 pi, clamps to 0.1..6.1831856 and scales to eight sectors.
 
 Parameters:
 
 - `angle`: Angle in radians.
 
-Returns: The sector from 0 to 7.
+Returns: The sector, 0 to 7.
 
 ### Wheel_NextDirectionSector
 
@@ -119,15 +127,15 @@ Returns: The sector from 0 to 7.
 int Wheel_NextDirectionSector(int sector);
 ```
 
-Returns the next direction sector, wrapping from 7 to 0.
+Steps one sector forward around the eight sector circle.
 
 Behavior:
 
-- The caller gets the compass sector one step around, and the last sector leads back to the first.
+- Adds 1 and maps 8 to 0.
 
 Parameters:
 
-- `sector`: Current sector.
+- `sector`: Current sector, 0 to 7.
 
 Returns: The next sector.
 
@@ -137,15 +145,15 @@ Returns: The next sector.
 int Wheel_PreviousDirectionSector(int sector);
 ```
 
-Returns the previous direction sector, wrapping from 0 to 7.
+Steps one sector back around the eight sector circle.
 
 Behavior:
 
-- The caller gets the compass sector one step back, and the first sector leads back to the last.
+- Subtracts 1, mapping sector 0 to 7.
 
 Parameters:
 
-- `sector`: Current sector.
+- `sector`: Current sector, 0 to 7.
 
 Returns: The previous sector.
 

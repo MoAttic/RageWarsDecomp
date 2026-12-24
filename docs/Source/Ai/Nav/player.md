@@ -18,15 +18,15 @@ None.
 void Nav_ResetPlayerState(s32 *state);
 ```
 
-Resets a computer player's AI state: clears its route, node history, goals and targets, installs the default behavior table and sets behavior state 2.
+Puts a computer player's controller into its starting state, with no route, goals or targets.
 
 Behavior:
 
-- A computer player forgets its route, goals and targets and starts again with the default behavior set.
+- Sets the current and previous points, fallback, queue, pickup goal, route state, patrol route, fire timer and previous portal link to -1; sets the requested goal node to 11, candidate count to 1, link state to 0xFFFF; zeroes the destination, candidate, target, aim, speed, target position and action timer words. Installs g_playerDefaultBehaviorTable, selects behavior state 2 (running its enter callback), then calls Nav_ResetWheelProbeState, Scaled_ResetBehaviorState and Scaled_ClearAuxiliaryBehaviorState.
 
 Parameters:
 
-- `state`: AI brain state to reset, indexed as a brain record.
+- `state`: Controller to reset, addressed through the Brain layout. state MUST NOT be NULL and its player word MUST already be set.
 
 ### Nav_UpdateComputerPlayerStatus
 
@@ -34,15 +34,17 @@ Parameters:
 void Nav_UpdateComputerPlayerStatus(Brain *brain);
 ```
 
-Updates a computer player's brain each frame: runs its pitch planner and behavior update, counts down its cooldown, drives the health meter and restarts a stalled player.
+Pointer hazard: brain->behaviour is dereferenced without a NULL check.
+
+Runs the per-frame upkeep of a computer player: aim, behavior update, cooldown, tutorial health meter and stall recovery.
 
 Behavior:
 
-- Each frame a computer player plans its aim, runs its current behavior, and handles its cooldown, health meter and respawn.
+- Does nothing when player->computer is 0. Copies start into route when route is -1, calls Scaled_UpdateTargetPitch and the behavior's update callback, and counts a positive cooldown down. For a displayed player with g_gameSettings.counters.enabled set it updates a health bar: percent of 400 for characters 11 and 12, 300 for 13 and 14, else Player_GetMaxHealth; character 14's percent is folded into thirds by m_nTalsetLives. Character 11 also updates the shield bar and m_nBastilleTimer, clearing its input and fire words while the timer runs, then restores the shield to 100 and sets player state 2. While pose is 18 it increments resetState and calls Scaled_HandlePlayerTimeout.
 
 Parameters:
 
-- `brain`: AI brain of the player.
+- `brain`: Controller of the player. brain, its player and its behaviour pointer MUST be valid.
 
 ### Nav_SteerAlongRoute
 
@@ -50,15 +52,19 @@ Parameters:
 void Nav_SteerAlongRoute(AiController *controller);
 ```
 
-Walks the controller along its route queue: handles jump and platform links by phase, advances the queue on arrival and sets the destination.
+Original bug: The link index is tested with link > 0, so link 0 is treated as no link.
+
+Pointer hazard: The search node from Portal_FindSearchNode and its platform are used without NULL checks.
+
+Follows the queued route: sets the destination, works through jump and platform links and advances the queue on arrival.
 
 Behavior:
 
-- A computer player follows its queued route, jumps and rides platforms at the right links, and picks the next node on arrival.
+- Sets routeComplete and returns when mode or queue[0] is -1. Otherwise clears the link and hold flags, sets airPitchNode from point attributes 0x300000 and looks up the link into queue[0]. A kind 4 link sets kindFourLinkActive. A kind 8 link sets jumpLinkActive and steps linkTraversalPhase: walk to the current point, turn to the next point, wait, set actionFlags 0x10, and press again on movement flags 0x2000 or 0x1000. A kind 5 link walks to the current point, boards the node's platform (actionFlags 0x10), rides it and leaves when it is near the node endpoint, using holdMovement to wait. Within reach of queue[0] while it is the current point it pops the queue. The destination becomes queue[0]'s position, or home for point flag 2.
 
 Parameters:
 
-- `controller`: AI controller whose destination and link state are set.
+- `controller`: Controller to drive. controller and its player MUST be valid.
 
 ### navigationTurnLeft
 
@@ -66,11 +72,15 @@ Parameters:
 static __inline__ void navigationTurnLeft(CVector3 *direction);
 ```
 
-Rotates a horizontal direction a quarter turn left in place.
+Rotates a horizontal direction a quarter turn in place, the counterpart of navigationTurnRight.
+
+Behavior:
+
+- Maps (x, z) to (-z, x) and sets y to 0.
 
 Parameters:
 
-- `direction`: Direction vector rotated in place, y is cleared.
+- `direction`: Direction rotated in place.
 
 ### navigationTurnRight
 
@@ -78,11 +88,15 @@ Parameters:
 static __inline__ void navigationTurnRight(CVector3 *direction);
 ```
 
-Rotates a horizontal direction a quarter turn right in place.
+Rotates a horizontal direction a quarter turn in place, the counterpart of navigationTurnLeft.
+
+Behavior:
+
+- Maps (x, z) to (z, -x) and sets y to 0.
 
 Parameters:
 
-- `direction`: Direction vector rotated in place, y is cleared.
+- `direction`: Direction rotated in place.
 
 ### Nav_UpdatePlayerSteering
 
@@ -90,15 +104,17 @@ Parameters:
 void Nav_UpdatePlayerSteering(AiController *controller);
 ```
 
-Sets the player's forward and strafe inputs from the route destination, with air pitch handling and a stop while movement is held.
+Pointer hazard: controller->current indexes the point table without a check against -1.
+
+Turns the player toward the route destination and sets its forward and strafe inputs.
 
 Behavior:
 
-- A computer player walks and strafes toward its route destination, and stands still while movement is held.
+- Does nothing when routeComplete is set. Without movement flag 0x1000 it calls Nav_SteerTowardPoint, sets forward from the facing against the direction to the destination and strafe from a correction along the perpendicular of the current-point-to-destination line. With flag 0x1000 it steers and sets forward only beyond g_playerSteeringFallDistance and within the fall aim angles. With flag 0x2000 or 0x1000 on an airPitchNode it pitches toward the destination and overrides forward. Pose 15 sets forward by whether the player is above the destination. holdMovement zeroes forward and strafe.
 
 Parameters:
 
-- `controller`: AI controller whose player inputs are set.
+- `controller`: Controller to drive. controller and its player MUST be valid.
 
 ### Nav_UpdateTargetSteering
 
@@ -106,15 +122,17 @@ Parameters:
 void Nav_UpdateTargetSteering(AiController *controller);
 ```
 
-Steers toward the target or destination, dispatches the actor behavior, and sets forward and strafe inputs from the route destination.
+Pointer hazard: controller->current indexes the point table without a check against -1.
+
+Moves along the route while facing the target, and runs the attack behavior.
 
 Behavior:
 
-- A computer player heads for its target or destination, runs its attack behavior and steers its walk and strafe.
+- With a target and no jump link, kind 4 link or link phase active it turns toward the target's player and calls Portal_DispatchActorBehavior; otherwise it turns toward the destination. Unless routeComplete is set, it then sets forward and strafe by projecting the normalized, line-corrected direction to the destination onto the facing axes. Movement flag 0x1000 instead steers toward the destination beyond g_targetSteeringFallDistance. Flags 0x2000 or 0x1000 on an airPitchNode, pose 15 and holdMovement override forward, strafe and pitch as in Nav_UpdatePlayerSteering.
 
 Parameters:
 
-- `controller`: AI controller whose player inputs are set.
+- `controller`: Controller to drive. controller and its player MUST be valid.
 
 ### Nav_SteerTowardPoint
 
@@ -122,20 +140,20 @@ Parameters:
 f32 Nav_SteerTowardPoint(AiController *brain, CVector3 *target, f32 rate, f32 offset);
 ```
 
-Turns the player toward a point with a steer value chosen by the heading error and sets the aim pitch.
+Turns the player toward a point, steering harder the larger the heading error, and applies the aim pitch.
 
 Behavior:
 
-- A computer player turns toward a point, faster when it is far off the heading, and tilts its aim to match.
+- Computes the signed angle to the point plus offset, wrapped to -pi..pi. When its magnitude exceeds rate degrees it sets player->steer to the error's sign scaled by 1 above 60 degrees, 0.5 above 30, 0.25 above 10, 0.125 above 4, else 0.1; otherwise steer is left unchanged. It then calls Scaled_SetPitchFromAngle with speed[1] + speed[3] in gear 2, else speed[0] + speed[2], converted from degrees to radians.
 
 Parameters:
 
-- `brain`: Aim brain whose player steer and pitch are set.
+- `brain`: Controller whose player is steered. brain and its player MUST be valid.
 - `target`: Point to turn toward.
-- `rate`: Turn rate threshold in degrees.
-- `offset`: Angle offset added to the heading error.
+- `rate`: Dead zone in degrees, also passed on truncated to Scaled_SetPitchFromAngle, which ignores it.
+- `offset`: Angle in radians added to the heading error.
 
-Returns: The signed heading error wrapped to minus pi to pi.
+Returns: The signed heading error in radians, offset included.
 
 ### Scaled_UpdateTargetPitch
 
@@ -143,15 +161,15 @@ Returns: The signed heading error wrapped to minus pi to pi.
 void Scaled_UpdateTargetPitch(Brain *object);
 ```
 
-Computes the aim angle and distance to the brain's target from the view heights, or zero without a target.
+Computes the pitch angle in degrees and the distance from the player to the controller's target.
 
 Behavior:
 
-- A computer player works out how far up or down its target is and how far away, or nothing without a target.
+- With a target, measures from the player position to brain->targetPosition, writes the 3D length to distance, and writes atan2 of the vertical offset (corrected by target minus own view height) over the horizontal distance to angle. The target height is scaled by g_targetPitchHeightScale, and again by g_fragTagTargetHeightScale when m_bFragTagOn and the target profile's scaled byte are set. A zero horizontal distance gives the down or up limit angle. Without a target angle is 0. previousAngle is set to angle.
 
 Parameters:
 
-- `object`: Pitch brain whose angle and distance are set.
+- `object`: Controller viewed as a PitchBrain. object and its player MUST be valid.
 
 ### Scaled_InitPlayerState
 
@@ -159,16 +177,16 @@ Parameters:
 void Scaled_InitPlayerState(int *state, int player);
 ```
 
-Stores the player in the state and resets its AI state.
+Binds a controller to its player and resets its AI state.
 
 Behavior:
 
-- A computer player state is tied to its player and starts from a clean AI state.
+- Stores player in the controller's first word and calls Nav_ResetPlayerState.
 
 Parameters:
 
-- `state`: AI state that receives the player.
-- `player`: Player value to store.
+- `state`: Controller storage. state MUST NOT be NULL.
+- `player`: Address of the player record.
 
 ### Scaled_ClearNodeQueue
 
@@ -176,15 +194,15 @@ Parameters:
 void Scaled_ClearNodeQueue(AiController *controller);
 ```
 
-Sets the four node queue entries to -1.
+Empties the queued route.
 
 Behavior:
 
-- The computer player has no queued route nodes.
+- Sets all four queue entries to -1.
 
 Parameters:
 
-- `controller`: AI controller whose queue is cleared.
+- `controller`: Controller whose queue is cleared. controller MUST NOT be NULL.
 
 ### Scaled_AdvanceNodeQueue
 
@@ -192,17 +210,17 @@ Parameters:
 s32 Scaled_AdvanceNodeQueue(AiController *queue);
 ```
 
-Shifts the four entry node queue down by one and marks the last entry empty.
+Drops the front point of the route queue.
 
 Behavior:
 
-- The route moves up by one node, so the next node becomes the current one.
+- Shifts queue entries 1 to 3 down by one and sets the last entry to -1.
 
 Parameters:
 
-- `queue`: AI controller whose queue is advanced.
+- `queue`: Controller whose queue is advanced. queue MUST NOT be NULL.
 
-Returns: 1 when an entry remains at the front, otherwise 0.
+Returns: 1 when the new front entry is not -1, otherwise 0.
 
 ### Scaled_SetBehaviorTable
 
@@ -210,16 +228,16 @@ Returns: 1 when an entry remains at the front, otherwise 0.
 void Scaled_SetBehaviorTable(AiController *object, AiBehaviourTable *value);
 ```
 
-Stores the behavior table in the controller.
+Chooses the behavior table that behavior state lookups use.
 
 Behavior:
 
-- The computer player uses the given table to decide how each behavior state acts.
+- Stores value in controller->table. The current behaviour entry is not changed.
 
 Parameters:
 
-- `object`: AI controller to change.
-- `value`: Behavior table to store.
+- `object`: Controller to change. object MUST NOT be NULL.
+- `value`: First table of the chain.
 
 ### Scaled_SetBehaviourState
 
@@ -227,18 +245,18 @@ Parameters:
 s32 Scaled_SetBehaviourState(AiController *controller, s32 behaviourId);
 ```
 
-Sets the behavior state by looking up its entry in the controller's tables and running the entry's enter callback.
+Switches the controller to a behavior state and runs that behavior's enter callback.
 
 Behavior:
 
-- The computer player switches to the requested behavior, and the new behavior runs its start routine.
+- Stores behaviourId in controller->state, then searches the table chain for the first entry with that id; each entry list ends at id -1. On a match it stores the entry in controller->behaviour and calls its enter callback, when nonzero, with the player and 0. Without a match state keeps the new id and behaviour keeps the old entry.
 
 Parameters:
 
-- `controller`: AI controller to change.
+- `controller`: Controller to change. controller MUST NOT be NULL.
 - `behaviourId`: Behavior id to select.
 
-Returns: 1 when the behavior entry was found, otherwise 0.
+Returns: 1 when an entry was found, otherwise 0.
 
 ### Scaled_SetPitchFromAngle
 
@@ -246,17 +264,17 @@ Returns: 1 when the behavior entry was found, otherwise 0.
 void Scaled_SetPitchFromAngle(AiController *controller, float amount, s32 rate);
 ```
 
-Sets the player's pitch to the negated angle scaled by the difficulty aim amount.
+Sets the player's pitch input from an aim angle.
 
 Behavior:
 
-- The computer player looks up or down toward its target, and a harder difficulty aims more exactly.
+- Writes the negated product of amount and g_difficultyAimAmountScale to player->pitch.
 
 Parameters:
 
-- `controller`: AI controller whose player pitch is set, ignored when null.
+- `controller`: Controller whose player is pitched; NULL does nothing.
 - `amount`: Pitch angle in radians.
-- `rate`: Turn rate, unused.
+- `rate`: Unused.
 
 ### Scaled_GetControllerPosition
 
@@ -264,17 +282,17 @@ Parameters:
 CVector3 *Scaled_GetControllerPosition(AiController *controller);
 ```
 
-Returns the position of the controller's player.
+Gives access to the position of the controlled player.
 
 Behavior:
 
-- Callers read where the computer player stands.
+- Returns the address of player->pos without copying it.
 
 Parameters:
 
-- `controller`: AI controller to read.
+- `controller`: Controller to read. controller and its player MUST be valid.
 
-Returns: Pointer to the player position.
+Returns: Pointer to the live player position.
 
 ### Scaled_DistanceToNode
 
@@ -282,18 +300,20 @@ Returns: Pointer to the player position.
 f32 Scaled_DistanceToNode(AiController *controller, s32 nodeId);
 ```
 
-Returns the distance from the controller's player to a navigation node.
+Pointer hazard: nodeId is not range checked.
+
+Measures how far the player is from a navigation point.
 
 Behavior:
 
-- Callers learn how far a navigation node is from the computer player.
+- Passes the player position and the point nodeId of g_navigationGraph to Graphu64_GetPointDistance.
 
 Parameters:
 
-- `controller`: AI controller to read.
-- `nodeId`: Navigation node id.
+- `controller`: Controller to read. controller and its player MUST be valid.
+- `nodeId`: Navigation point index.
 
-Returns: The distance.
+Returns: The distance in world units.
 
 ### Scaled_ResetBehaviorState
 
@@ -301,15 +321,15 @@ Returns: The distance.
 void Scaled_ResetBehaviorState(void *object);
 ```
 
-Clears two behavior state words and sets the reset flag.
+Clears the per-behavior scratch words so a newly entered behavior starts fresh.
 
 Behavior:
 
-- The behavior starts over with its scratch values cleared and its reset flag raised.
+- Sets behaviorStateWordA and behaviorStateWordB to 0 and behaviorResetFlag to 1.
 
 Parameters:
 
-- `object`: AI controller to reset.
+- `object`: Controller to reset. object MUST NOT be NULL.
 
 ### Scaled_ClearAuxiliaryBehaviorState
 
@@ -317,15 +337,15 @@ Parameters:
 void Scaled_ClearAuxiliaryBehaviorState(AiController *controller);
 ```
 
-Clears the route complete, air pitch, jump link, kind four link and hold movement flags.
+Clears the movement flags that route following leaves behind.
 
 Behavior:
 
-- The computer player drops its leftover route, jump, link and hold flags, so the next behavior starts clean.
+- Zeroes routeComplete, airPitchNode, jumpLinkActive, kindFourLinkActive and holdMovement. linkTraversalPhase is not changed.
 
 Parameters:
 
-- `controller`: AI controller to clear.
+- `controller`: Controller to clear. controller MUST NOT be NULL.
 
 ### Scaled_HasLineOfSight
 
@@ -333,18 +353,18 @@ Parameters:
 s32 Scaled_HasLineOfSight(Player **fromRef, Player *target);
 ```
 
-Checks whether a player has a clear line to a target by sweeping a point between their raised positions.
+Tests whether one player has an unobstructed line to another.
 
 Behavior:
 
-- A nonzero result means nothing blocks the line from one player's eyes to another's.
+- Raises both positions by g_difficultyAimHeightOffset and calls CCollision_SweepPoint between them, writing g_particleCollisionProbeResult.
 
 Parameters:
 
-- `fromRef`: Pointer to the viewing player.
+- `fromRef`: Address of the viewing player pointer, such as a controller.
 - `target`: Target player.
 
-Returns: 1 when the sweep is clear or hits the target, otherwise 0.
+Returns: 0 when fromRef or target is NULL or something other than target is hit; 1 when the sweep is clear or hits target.
 
 ### Scaled_MatchesBehaviorStateFilter
 
@@ -352,17 +372,17 @@ Returns: 1 when the sweep is clear or hits the target, otherwise 0.
 s32 Scaled_MatchesBehaviorStateFilter(AiController *controller);
 ```
 
-Reports whether the controller's behavior state is 1, 3 to 7 or 13.
+Classifies the current behavior state for target-dependent transitions.
 
 Behavior:
 
-- A nonzero result means the computer player is in one of the fighting or pursuit behaviors.
+- Compares controller->state against 1, 3 through 7 and 13.
 
 Parameters:
 
-- `controller`: AI controller to test.
+- `controller`: Controller to test. controller MUST NOT be NULL.
 
-Returns: 1 when the state matches, otherwise 0.
+Returns: 1 for those states, otherwise 0.
 
 ### Scaled_IsSeekingPickup
 
@@ -370,17 +390,17 @@ Returns: 1 when the state matches, otherwise 0.
 int Scaled_IsSeekingPickup(AiController *object);
 ```
 
-Reports whether the controller is in the seek pickup state 8.
+Tests whether the computer player is in the pickup-seeking behavior.
 
 Behavior:
 
-- A nonzero result means the computer player is running to a pickup.
+- Compares controller->state with 8.
 
 Parameters:
 
-- `object`: AI controller to test.
+- `object`: Controller to test. object MUST NOT be NULL.
 
-Returns: 1 when seeking a pickup, otherwise 0.
+Returns: 1 when the state is 8, otherwise 0.
 
 ### Scaled_GetDifficultyEngagementAdjustment
 
@@ -388,17 +408,17 @@ Returns: 1 when seeking a pickup, otherwise 0.
 f32 Scaled_GetDifficultyEngagementAdjustment(AiController *controller);
 ```
 
-Returns the character's engagement value scaled by the player's difficulty.
+Gives the character's engagement value adjusted for the player's difficulty.
 
 Behavior:
 
-- A character's willingness to engage grows or shrinks with the difficulty setting.
+- Multiplies definition->engagement by g_difficultyEngagementScale, then by g_difficultyEngagementDefaultMultiplier at difficulty 0 or g_difficultyEngagementOtherMultiplier at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
-- `controller`: AI controller whose player definition and difficulty are read.
+- `controller`: Controller to read. Its player, definition and profile MUST be valid.
 
-Returns: The scaled engagement adjustment.
+Returns: The scaled engagement value.
 
 ### Scaled_GetScaledAggression
 
@@ -406,15 +426,15 @@ Returns: The scaled engagement adjustment.
 f32 Scaled_GetScaledAggression(AiController *controller);
 ```
 
-Returns the character's aggression scaled by the player's difficulty.
+Gives the character's aggression adjusted for the player's difficulty.
 
 Behavior:
 
-- A character's aggression grows or shrinks with the difficulty setting.
+- Multiplies definition->aggression by g_aiAggressionBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
-- `controller`: AI controller whose player definition and difficulty are read.
+- `controller`: Controller to read. Its player, definition and profile MUST be valid.
 
 Returns: The scaled aggression.
 
@@ -424,15 +444,15 @@ Returns: The scaled aggression.
 f32 Scaled_ScaleCharacterSettingByDifficulty(AiController *controller);
 ```
 
-Returns the character's setting value scaled by the player's difficulty.
+Gives the character's characterSetting value adjusted for the player's difficulty.
 
 Behavior:
 
-- A character setting grows or shrinks with the difficulty setting.
+- Multiplies definition->characterSetting by g_aiCharacterSettingBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
-- `controller`: AI controller whose player definition and difficulty are read.
+- `controller`: Controller to read. Its player, definition and profile MUST be valid.
 
 Returns: The scaled setting.
 
@@ -442,15 +462,15 @@ Returns: The scaled setting.
 f32 Scaled_GetScaledAttackRange(AiController *controller);
 ```
 
-Returns the character's attack range scaled by the player's difficulty.
+Gives the character's attack range value adjusted for the player's difficulty.
 
 Behavior:
 
-- A character's attack range grows or shrinks with the difficulty setting.
+- Multiplies definition->attackRange by g_aiAttackRangeBaseScale, then by the easy scale at difficulty 0 or the hard scale at 2; difficulty 1 is unscaled. Any other difficulty is rewritten to 0 in the player profile and treated as 0.
 
 Parameters:
 
-- `controller`: AI controller whose player definition and difficulty are read.
+- `controller`: Controller to read. Its player, definition and profile MUST be valid.
 
 Returns: The scaled attack range.
 
@@ -460,15 +480,15 @@ Returns: The scaled attack range.
 void Scaled_HandlePlayerTimeout(Player **brain);
 ```
 
-Places the player again for the round once its stall timer passes the limit for the game mode.
+Places a stalled computer player again for the round once its stall counter passes the limit.
 
 Behavior:
 
-- A computer player stuck for too long is put back in the round, which frees it from dead ends.
+- The limit on resetState is 30, or 900 when g_gameSettings.counters.enabled is set and controls->mode is 12 or 15. Past it, resetState is zeroed and Player_PlacePlayerForRound is called. With counters enabled the call happens only for team 0 when controls->active is 0 or m_nTalsetLives is 3, and for other teams only in mode 12 or 15.
 
 Parameters:
 
-- `brain`: Pointer to the shared player whose stall timer is read.
+- `brain`: Address of the player pointer, such as a controller. brain and the player MUST be valid.
 
 ### Scaled_UpdateDifficultyAimJitter
 
@@ -476,17 +496,17 @@ Parameters:
 f32 Scaled_UpdateDifficultyAimJitter(void *aiController);
 ```
 
-Moves the brain's aim value up or down by a jitter step depending on a random draw within the difficulty's aim limit.
+Advances the random aim error of a computer player, bounded more tightly at higher difficulty.
 
 Behavior:
 
-- A computer player's aim wobbles a little each frame, within a limit that depends on the difficulty.
+- Draws a value between plus and minus 70, 50 or 30 degrees (difficulty 0, 1, 2) and moves controller->aim up by g_difficultyAimPositiveJitter when aim is below it, else down by g_difficultyAimNegativeJitter. Any other difficulty is rewritten to 0 in the player profile.
 
 Parameters:
 
-- `aiController`: AI controller whose aim value is updated.
+- `aiController`: Controller whose aim is updated; MUST have a valid player and profile.
 
-Returns: The updated aim value.
+Returns: The new aim offset in radians.
 
 ---
 

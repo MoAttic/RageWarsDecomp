@@ -16,8 +16,9 @@
 
 
 /**
- * Builds an alignment matrix from the rider's aim direction.
- * @param matrix Matrix that receives the alignment.
+ * Builds the matrix that tilts straight up onto the rider's aim direction.
+ * @behavior Copies rider->aim, converts it with CVector3_GetDirectionRotation2 and writes the matrix.
+ * @param matrix Receives the 4x4 matrix.
  * @param rider Rider whose aim direction is used.
  */
 static inline void alignment_from_rider(f32 *matrix, Rider *rider) {
@@ -31,10 +32,11 @@ static inline void alignment_from_rider(f32 *matrix, Rider *rider) {
 }
 
 /**
- * Builds the quaternion that turns the up direction to a normalized aim direction, with identity and half turn cases at the vertical limits.
- * @param dir Aim direction, normalized in place.
+ * Builds the quaternion that rotates the world up vector onto a direction.
+ * @behavior Normalizes dir in place. Near straight up it returns identity, near straight down a half turn about
+ *    x, otherwise a turn about up cross dir. The last two cases also write g_turretAimSine.
+ * @param dir Target direction, modified.
  * @return The rotation quaternion.
- * @behavior The caller gets the rotation that turns straight up into the given direction, even when that direction is straight up or down.
  */
 CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
     CQuatern q;
@@ -69,10 +71,14 @@ CQuatern CVector3_GetDirectionRotation2(CVector3 *dir) {
 }
 
 /**
- * Builds the turret's orientation matrix from the rider's alignment and the heading rotation, scaled and moved to the turret position.
- * @param owner Turret owner whose transform is written.
- * @param rider Rider with the aim direction and heading.
- * @behavior The turret faces the way its rider aims, placed at the turret's position.
+ * Builds the turret's world matrix from its mounting direction, heading, scale and position.
+ * @behavior Composes a yaw quaternion with owner->orientation, scales it, clamps the length of owner->position to
+ *    20000 in place, translates, multiplies with the rider aim alignment and swaps the up and forward axes into
+ *    owner->transform. The yaw is the rider heading; also writes g_turretAimSine.
+ * @param owner Turret whose transform is written; its navigationTrack MUST be valid.
+ * @param rider Rider giving aim direction and heading.
+ * @bug With no rotation node (m_RotNode -1) the quaternion takes its sine from owner->heading and its cosine from
+ *    rider->heading.
  */
 void Turret_CalcOrientMtx(struct Owner *owner, Rider *rider) {
     CQuatern rotation;
@@ -138,12 +144,16 @@ unsigned int g_turretUpDirectionLinkerFill[2] = {
 };
 #endif
 /**
- * Moves a rider along its path segment, rocking the throttle between 0 and 1 or steering it toward the target's projected position, and places the rider at the matching point.
- * @param owner Turret owner whose track segment is read.
- * @param rider Rider with the throttle, change, direction and base.
- * @param mode Motion type, 1 rocks the throttle and 2 follows the target.
- * @param target Target player for mode 2, may be null.
- * @behavior A turret rider slides along its path, rocking back and forth or chasing the target's position.
+ * Slides the turret along its track segment, either shuttling end to end or following a target.
+ * @behavior The step limit is length over the length of (radius, rise). Mode 1 eases rider->change toward plus or
+ *    minus the limit and reverses past 0 or 1. Mode 2 with a target and nonzero segment angle aims for the target's
+ *    local z over radius (else 0), step clamped to the limit. The throttle is clamped to 0..1 and rider->frame is
+ *    set to the interpolation from rider->base to the segment end. Other modes only reposition.
+ * @param owner Turret whose track segment is read.
+ * @param rider Rider state updated.
+ * @param mode 0 hold, 1 shuttle, 2 follow.
+ * @param target Player followed in mode 2, may be NULL.
+ * @hazard Mode 2 divides by the segment radius without a zero check.
  */
 void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
     Segment *segment;
@@ -218,11 +228,14 @@ void Turret_Move(struct Owner *owner, Rider *rider, s32 mode, Player *target) {
 }
 
 /**
- * Picks the nearest enemy player in the segment's range with a clear line, and records it with its distance in the rider and result, or clears both.
- * @param player Turret player whose segment and position are used.
+ * Picks the nearest visible enemy player within the turret segment's range.
+ * @behavior Walks g_transientPlayerList, skipping the turret's linked player, players with no health and, in team
+ *    games, that player's teammates. A candidate needs a clear or self-hitting sweep between half heights. Stores
+ *    the winner in rider->target and result->target with result->distance, or NULL in both targets.
+ * @param player The turret viewed as a player record; its definition holds the track.
  * @param rider Rider that receives the target.
- * @param result Result that receives the target and distance.
- * @behavior A turret picks the nearest enemy player it can see within range and records where that player is.
+ * @param result Receives target and distance; distance is not written without a target.
+ * @hazard In team games the linked player pointer is dereferenced without a NULL check.
  */
 void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result) {
     f32 nearest;
@@ -289,19 +302,21 @@ void AI_DynTurretGetTargetInfo(Player *player, Rider *rider, Result *result) {
 #include "Ai/Enemies/turretai_layouts.h"
 
 /**
- * Computes the aim rotation quaternion into the caller supplied result.
- * @param rotation Quaternion that receives the rotation.
- * @param aim Aim direction.
+ * Calls the direction-to-quaternion routine with an explicit result pointer.
+ * @behavior Invokes CVector3_GetDirectionRotation2, which normalizes aim in place and fills rotation.
+ * @param rotation Receives the quaternion.
+ * @param aim Direction, modified.
  */
 static inline void navRotation(CQuatern *rotation, CVector3 *aim) {
     ((void (*)(CQuatern *, CVector3 *))CVector3_GetDirectionRotation2)(rotation, aim);
 }
 
 /**
- * Subtracts two points and transforms the difference through the transpose of a matrix.
- * @param matrix Matrix to transform with.
- * @param local Receives the difference of the points.
- * @param out Receives the transformed direction.
+ * Expresses the offset between two points in the frame of a rotation matrix.
+ * @behavior Writes to - from into local, then local transformed by the matrix transpose into out.
+ * @param matrix Rotation matrix.
+ * @param local Receives the difference.
+ * @param out Receives the transformed difference, may be the same vector as to.
  * @param to End point.
  * @param from Start point.
  */
@@ -331,11 +346,17 @@ typedef struct NavWork {
 struct Owner;
 
 /**
- * Tracks the target for a turret: finds a target, computes the aim error and fire cone, moves the rider, turns toward the target and sets the looping sound.
- * @param actor Turret actor with its player, owner and track.
- * @param riderState Rider state with the target, aim and speed.
- * @return 1 when the target is inside the fire cone, otherwise 0.
- * @behavior A turret finds a target, turns toward it and moves its rider, and fires once the target is inside the fire cone.
+ * Runs one frame of turret aiming: chooses a target, turns and moves toward it and reports whether it may fire.
+ * @behavior Object 1035 uses Barrel_UpdateTrackGoals, 1036 AI_DynTurretGetTargetInfo. For a target within
+ *    m_SightRadius it computes elevation and heading error in the mount's frame at half heights, clamps the turn
+ *    when limit is under 2 pi and calls Turret_Move with the visible motion type; otherwise it turns back to
+ *    rider->heading and level with the other type. It starts looping sound 3135 while
+ *    turning and stops it when settled, applies Barrel_ApplyClampedTurn and eases rider->speed (the elevation)
+ *    toward the target value.
+ * @param actor Turret actor.
+ * @param riderState Turret rider state, updated.
+ * @return 1 when the target is within range and half of m_FireAngle on either side, otherwise 0.
+ * @hazard For other object ids the target distance is read without having been set here.
  */
 s32 Turret_TrackTarget(NavActor *actor, Rider *riderState) {
     NavWork work;
@@ -434,12 +455,13 @@ changed:
 }
 
 /**
- * Builds the rotation quaternion for the angles of a rotation object into the output.
- * @param out Output that receives the rotation.
- * @param actor Actor, unused.
- * @param rotation Rotation object with the three angles.
- * @return The output pointer.
- * @behavior The caller gets the rotation described by a rotation object's angles.
+ * Gives the quaternion that tilts straight up onto a turret actor's mounting direction.
+ * @behavior Reads the three floats at offset 0x130 as a direction and passes a copy to
+ *    CVector3_GetDirectionRotation2, which writes the quaternion to out.
+ * @param out Address of the result quaternion.
+ * @param actor Unused.
+ * @param rotation Object holding the direction.
+ * @return out.
  */
 s32 Turret_BuildPlaneRot(s32 out, s32 actor, struct RotationObject *rotation) {
     f32 angles[3];
@@ -450,10 +472,12 @@ s32 Turret_BuildPlaneRot(s32 out, s32 actor, struct RotationObject *rotation) {
     return out;
 }
 /**
- * Installs the turret's dispatch table and routine pointers and, for type 1036, clears its counters and sets its rate, range and speed.
- * @param owner Level actor whose type is tested.
- * @param record Setup state that receives the tables and values.
- * @behavior A new turret gets its state handlers, and one turret type starts with fresh counters and fire rate.
+ * Installs the turret's handlers and initial counters on a new actor.
+ * @behavior Sets table to g_turretDispatchTable and the four routine words (advance, damage, orientation,
+ *    special effects). For type 1036 it also zeroes a, b and c, sets rate to 200, range to k_turretInitialRange
+ *    and speed to k_turretInitialSpeeds.
+ * @param owner Actor whose type is tested.
+ * @param record Actor state viewed as setup fields.
  */
 void Turret_Construct(struct LevelActor *owner, struct TurretSetupState *record)
 {
@@ -474,10 +498,13 @@ void Turret_Construct(struct LevelActor *owner, struct TurretSetupState *record)
 }
 
 /**
- * Sets the turret's speed and threshold from its definition and requests its starting state from its world state bit and flags.
- * @param actor Level actor whose definition is read.
- * @param turret Setup state to initialize.
- * @behavior A turret takes its speed and threshold from its definition and starts in the state its world flags call for.
+ * Initializes a placed turret and requests its starting state.
+ * @behavior Sets speed to k_turretInitialSpeeds[1] for type 1036, else 0, and threshold from the definition.
+ *    When the world state bit is set it requests state 64. Otherwise definition flag 0x1000 clears actor flags
+ *    0x2000 and 0x100, flag 0x800 clears 0x100 and requests state 0, and without it state 1 is requested. Zeroes
+ *    the state byte afterwards.
+ * @param actor Turret actor with a valid definition.
+ * @param turret Actor state viewed as setup fields.
  */
 void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
     s32 flags;
@@ -512,10 +539,11 @@ void Turret_Setup(LevelActor *actor, struct TurretSetupState *turret) {
 }
 
 /**
- * Runs the state's update hook and, for type 1036, advances its timer and requests state 64 on timeout or when empty.
+ * Runs the turret's per-frame state hook and retires a timed turret.
+ * @behavior Calls state->hook->fn when both are set. For type 1036 it adds g_frameElapsedTime to timer and
+ *    requests state 64 when timer exceeds k_turretStateTimeout or count is 0 or less.
  * @param actor Turret actor.
- * @param state State with the hook, timer and count.
- * @behavior A turret runs its current state each frame, and one turret type ends when its timer runs out or it is empty.
+ * @param state Actor state with hook, count and timer.
  */
 void Turret_Advance(char *actor, Obj *state) {
     if (state->hook != 0 && state->hook->fn != 0) {
@@ -530,10 +558,10 @@ void Turret_Advance(char *actor, Obj *state) {
 }
 
 /**
- * Returns the owner's activation animation, or 12100 when it is zero.
- * @param owner Owner whose track record is read.
- * @return The animation id.
- * @behavior The turret plays its own activation animation, or a stock one when it has none.
+ * Selects the animation of the activation state.
+ * @behavior Reads the word the track record names locked.
+ * @param owner Turret whose track record is read.
+ * @return That word when nonzero, otherwise 12100.
  */
 int Turret_Anim_ACTIVATE(struct Owner *owner) {
     int activationAnimation = ((struct MenuRules *) owner->track)->locked;
@@ -544,10 +572,10 @@ int Turret_Anim_ACTIVATE(struct Owner *owner) {
 }
 
 /**
- * Requests state 62 when the event source is enabled.
- * @param actor Actor to change.
- * @param eventSource Weapon event source whose enabled flag is read.
- * @behavior An enabled event source moves the turret on from its activation.
+ * Leaves the activation state for the idle state once the event flag is raised.
+ * @behavior Requests state 62 when eventEnabled is nonzero.
+ * @param actor Turret actor.
+ * @param eventSource Actor state holding the flag.
  */
 void Turret_Code_ACTIVATE(void *actor, struct WeaponEventSource *eventSource) {
     if (eventSource->eventEnabled != 0) {
@@ -556,10 +584,10 @@ void Turret_Code_ACTIVATE(void *actor, struct WeaponEventSource *eventSource) {
 }
 
 /**
- * Tracks the target and requests state 63 when it is inside the fire cone.
+ * Watches for a target and starts firing.
+ * @behavior Runs Turret_TrackTarget and requests state 63 when it returns nonzero.
  * @param actor Turret actor.
- * @param state Rider state.
- * @behavior An idle turret watches for targets and starts firing once one is inside its fire cone.
+ * @param state Turret rider state.
  */
 void Turret_Code_IDLE(void *actor, void *state) {
     if (Turret_TrackTarget(actor, state) != 0) {
@@ -568,10 +596,10 @@ void Turret_Code_IDLE(void *actor, void *state) {
 }
 
 /**
- * Tracks the target and requests state 62 when it leaves the fire cone.
+ * Keeps tracking while firing and returns to idle when the shot is lost.
+ * @behavior Runs Turret_TrackTarget and requests state 62 when it returns 0.
  * @param actor Turret actor.
- * @param state Rider state.
- * @behavior A firing turret keeps following its target and stops firing once the target leaves the fire cone.
+ * @param state Turret rider state.
  */
 void Turret_Code_FIRE(void *actor, void *state) {
     if (Turret_TrackTarget(actor, state) == 0) {
@@ -580,10 +608,11 @@ void Turret_Code_FIRE(void *actor, void *state) {
 }
 
 /**
- * Spawns the death effects, sets the world state bit, dispatches the links and updates the actor flags.
- * @param actor Turret actor.
- * @param state Motion state, its event is cleared.
- * @behavior A destroyed turret shows its death effects and tells its linked actors, and it counts as dead in the world.
+ * Performs the one-time effects of a turret's destruction.
+ * @behavior Spawns the definition's flagged effects, clears the state's event word, sets the world state bit,
+ *    dispatches the actor's links, clears actor flag 0x10000 and, unless world mode is 4, sets 0x08000000.
+ * @param actor Turret actor with a valid definition.
+ * @param state Actor motion state.
  */
 void Turret_Setup_DEATH(void *actor, void *state) {
     LevelActor *actorView = actor;
@@ -606,10 +635,10 @@ void Turret_Setup_DEATH(void *actor, void *state) {
 }
 
 /**
- * Releases the actor's scene effect when its action is pending and flag 0x80000 is set.
- * @param actor Level actor to test.
- * @param state Motion state with the pending action.
- * @behavior A dead turret lets go of its scene effect once the effect is waiting to be released.
+ * Removes a destroyed turret that was spawned as a scene effect once its pending action is raised.
+ * @behavior Calls Animpool_ReleaseSceneEffect when actionPending is nonzero and actor flag 0x80000 is set.
+ * @param actor Turret actor.
+ * @param state Actor motion state.
  */
 void Turret_Code_DEATH(LevelActor *actor, ActorMotionState *state) {
     if ((state->actionPending != 0) && (actor->flags & 0x80000)) {
@@ -617,11 +646,11 @@ void Turret_Code_DEATH(LevelActor *actor, ActorMotionState *state) {
     }
 }
 /**
- * Sets the visibility flags 0x2100 on the turret when its world state bit is clear.
+ * Shows the turret in response to a link event unless it is already recorded in the world state.
+ * @behavior Sets actor->weaponFlags bits 0x2100 when the world state bit is clear.
  * @param actor Turret actor.
- * @param effectActor Effect actor, unused.
- * @param unusedEvent Event, unused.
- * @behavior A hidden turret appears when a link effect reaches it.
+ * @param effectActor Unused.
+ * @param unusedEvent Unused.
  */
 void Turret_LinkEffect_MakeVisible(Shared_Actor *actor, void *effectActor, s32 unusedEvent) {
     if (Rumble_TestActorStateBit(&g_world, actor) == 0) {
@@ -630,9 +659,11 @@ void Turret_LinkEffect_MakeVisible(Shared_Actor *actor, void *effectActor, s32 u
 }
 
 /**
- * Builds a rotation matrix from the angles of a rotation object.
- * @param object Rotation object with the three angles.
- * @param matrix Matrix that receives the rotation.
+ * Builds the matrix that tilts straight up onto the object's mounting direction.
+ * @behavior Reads the three floats at offset 0x130 as a direction, converts them with
+ *    CVector3_GetDirectionRotation2 and writes the matrix.
+ * @param object Object holding the direction.
+ * @param matrix Receives the 4x4 matrix.
  */
 static inline void build_rotation(struct RotationObject *object, f32 *matrix) {
     CQuatern rotation;
@@ -658,11 +689,12 @@ static inline void build_rotation(struct RotationObject *object, f32 *matrix) {
 
 
 /**
- * Makes the turret visible and requests state 1 when its world state bit is clear and the variant is 0.
+ * Shows and wakes a variant 0 turret in response to a link event.
+ * @behavior When the world state bit is clear and state->variant is 0, calls Turret_LinkEffect_MakeVisible and
+ *    requests state 1.
  * @param actor Turret actor.
- * @param state Fire state with the variant.
- * @param unusedArg Argument, unused.
- * @behavior A hidden turret of the first variant appears and wakes up when a link effect reaches it.
+ * @param state Actor state holding the variant.
+ * @param unusedArg Passed through, unused by the callee.
  */
 void Turret_LinkEffect_Activate(void *actor, WeaponFireState *state, s32 unusedArg) {
     if ((Rumble_TestActorStateBit(&g_world, actor) == 0) &&
@@ -673,11 +705,11 @@ void Turret_LinkEffect_Activate(void *actor, WeaponFireState *state, s32 unusedA
 }
 
 /**
- * Builds the orientation matrix from the angles of a rotation object.
- * @param ownerActor Owner actor, unused.
- * @param object Rotation object with the three angles.
- * @param out Matrix that receives the orientation.
- * @behavior The caller gets the orientation matrix described by a rotation object's angles.
+ * Gives the orientation matrix of a turret actor's mounting direction.
+ * @behavior Reads the three floats at offset 0x130 as a direction and writes the matrix that rotates up onto it.
+ * @param ownerActor Unused.
+ * @param object Object holding the direction.
+ * @param out Receives the 4x4 matrix.
  */
 void Turret_BuildPlaneOrient(void *ownerActor, struct RotationObject *object, f32 *out) {
     CQuatern orientation;
@@ -691,12 +723,12 @@ void Turret_BuildPlaneOrient(void *ownerActor, struct RotationObject *object, f3
 }
 
 /**
- * Rotates a point about a pivot into the turret's space using the object's rotation.
- * @param ownerActor Owner actor, unused.
- * @param object Rotation object with the three angles.
- * @param pivot Pivot point.
- * @param point Point that is transformed in place.
- * @behavior A world point is turned about a pivot into the turret's own frame of reference.
+ * Re-expresses a point in the frame of a tilted turret, keeping the pivot fixed.
+ * @behavior Subtracts pivot, applies the transpose of the mounting rotation and adds pivot back.
+ * @param ownerActor Unused.
+ * @param object Object holding the mounting direction.
+ * @param pivot Center of the rotation.
+ * @param point Point transformed in place.
  */
 void Turret_MoveTargetIntoTurretSpace(void *ownerActor, struct RotationObject *object, CVector3 *pivot, CVector3 *point) {
     f32 matrix[16];
@@ -709,10 +741,11 @@ void Turret_MoveTargetIntoTurretSpace(void *ownerActor, struct RotationObject *o
 }
 
 /**
- * Applies the pitch to the gun node and the heading difference to the rotation node of the turret.
- * @param actor Matrix of the node being drawn.
- * @param event Effect event with the node index and owner.
- * @behavior The turret's gun nods up and down and its base turns to follow the aim.
+ * Poses the turret's gun and rotation nodes while the model is built.
+ * @behavior For node m_GunNode applies the actor's pitch; for node m_RotNode applies targetHeading minus yaw
+ *    with RollMatrix.
+ * @param actor Matrix of the node being posed.
+ * @param event Pose context with the node index and turret actor.
  */
 void Turret_SpecialEffects(void *actor, Shared_PoseContext *event) {
     LevelActor *eventOwner;
@@ -736,11 +769,11 @@ void Turret_SpecialEffects(void *actor, Shared_PoseContext *event) {
 }
 
 /**
- * Lowers the turret's health by the hits and requests state 64 at zero.
+ * Applies damage to a turret and destroys it at zero health.
+ * @behavior Subtracts m_Hits from health, clamps at 0 and requests state 64 when the result is 0.
  * @param actor Turret actor.
- * @param state State with the health.
- * @param damage Damage info with the hit count.
- * @behavior Each hit lowers the turret's health, and a turret at zero is destroyed.
+ * @param state Actor state holding health.
+ * @param damage Damage record.
  */
 void Turret_DecreaseHealth(void *actor, Dest *state, CDamageInfo *damage) {
     s32 health;
@@ -756,12 +789,14 @@ void Turret_DecreaseHealth(void *actor, Dest *state, CDamageInfo *damage) {
 }
 
 /**
- * Reports whether the target is an active player that the turret's linked player may attack, on another team in team play.
- * @param self Turret player relation with the linked player.
- * @param trackerState Tracker state, unused.
- * @param target Target player relation.
- * @return 1 when the target may be attacked, otherwise 0.
- * @behavior A nonzero result means the target is an active player that the turret's side may attack.
+ * Decides whether a player is a legitimate turret target.
+ * @behavior Rejects the turret's linked player and inactive targets, and in team games targets on the linked
+ *    player's team.
+ * @param self Turret relation holding the linked player.
+ * @param trackerState Unused.
+ * @param target Candidate player.
+ * @return 1 when the candidate may be attacked, otherwise 0.
+ * @hazard In team games linked is dereferenced without a NULL check.
  */
 int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, TurretPlayerRelation *target) {
     TurretPlayerRelation *linked = self->linked;
@@ -772,12 +807,13 @@ int AI_DynTurretOpposingPlayer(TurretPlayerRelation *self, int trackerState, Tur
 }
 
 /**
- * Tests whether a player can see another by casting a ray between their raised positions.
- * @param player Viewing player.
- * @param rider Rider view with the aim.
+ * Tests whether the turret has a clear line to a player.
+ * @behavior Sweeps between the two positions raised by half of each actor's height, writing
+ *    g_particleCollisionProbeResult.
+ * @param player Viewing turret.
+ * @param rider Read for its aim, which does not affect the result.
  * @param other Target player.
- * @return 1 when nothing or the target blocks the ray, otherwise 0.
- * @behavior A nonzero result means nothing blocks the line from one player's eyes to another's.
+ * @return 1 when nothing or other is hit, otherwise 0.
  */
 s32 AI_DynTurretCanSeePlayer(Player *player, Rider *rider, Player *other) {
     CVector3 from;

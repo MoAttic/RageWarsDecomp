@@ -33,9 +33,15 @@ struct LevelActor;
 
 
 /**
- * Dispatches the actor's current action mode through its per type behavior table to the matching action burst update.
- * @param controller Behavior state whose first field is the actor, ignored when null.
- * @behavior Each call advances one computer actor's attack pacing, so the actor holds fire or fires in bursts according to its mode and action type.
+ * Runs the attack pacing that matches the computer player's character and weapon gear, then applies the fire input.
+ * @behavior Returns while the player's cooldown is positive. Looks up g_actorBehaviorDispatchModes by
+ *    selectedAction * 2 + gear - 1: 0 to 3 timed burst, 4 held burst, 5 alternating bursts, 6 meter gated burst,
+ *    7 counted effect action, 8 one frame of fire; 9 or more returns. Timed and held bursts receive the half of the
+ *    g_actorBehaviorActionConfigs record chosen by gear. While actionFlagFrames is positive it sets 0x4000 in
+ *    actionFlags and inputFlags and decrements the count.
+ * @param controller AI controller, NULL does nothing. Its player MUST be valid; a target is needed by the burst
+ *    updates.
+ * @hazard selectedAction and gear index the dispatch and config tables unchecked.
  */
 void Portal_DispatchActorBehavior(void *controller)
 {
@@ -104,10 +110,17 @@ dispatched:
 }
 
 /**
- * Counts down the alternating burst timers, rolls the next delay and duration, and requests fire when the target is within the angle limit.
- * @param controller AI controller whose countdowns and fire request are updated.
- * @param aiConfig Action configuration with the delay, duration and countdown bases and spreads.
- * @behavior A computer player alternates between a primary and an alternate attack rhythm and fires only when its target sits inside the aim angle.
+ * Paces attacks between a primary rhythm and an occasional alternate rhythm, requesting fire when aimed closely
+ * enough.
+ * @behavior A positive alternateCountdown ticks down; at 0 a random roll either starts the alternate phase
+ *    (countdown -1, new alternate delay and duration) or rerolls the countdown. In the alternate phase
+ *    actionDuration ticks down with actionFlagFrames held at 1, and on reaching 0 the primary timings and countdown
+ *    are rerolled. A positive actionDelay then ticks down. Otherwise, if the signed angle to the target is not
+ *    above the alternate or primary limit, fireRequested is set and the next delay loaded.
+ * @param controller Controller to update. controller, its target and the target's player MUST be valid.
+ * @param aiConfig Full action configuration record.
+ * @hazard controller->target is dereferenced without a NULL check.
+ * @bug The signed angle has only an upper bound, so any negative angle passes the aim test.
  */
 void Portal_UpdateAlternatingActionBursts(AiController *controller, AiConfig *aiConfig)
 {
@@ -187,10 +200,16 @@ void Portal_UpdateAlternatingActionBursts(AiController *controller, AiConfig *ai
 }
 
 /**
- * Waits for the owner's effect count to reach its target, then counts down toward the target's range and starts the action.
- * @param controller Counted effect action state with the phase countdown and timers.
- * @param config Action configuration with the wait bases and spreads.
- * @behavior A computer player waits until enough of its effects exist, then closes on its target and fires once the effects reach it.
+ * Waits until enough of the player's type 1007 or 1054 effects exist, then triggers them when they reach the target.
+ * @behavior While phaseCountdown is positive it rerolls waitTimer from the first wait values and decrements. At 0
+ *    it counts the effects (a count of 3 lowers waitTimer to 3); below waitTimer it sets the word at 0x23C (fire
+ *    requested) and returns, else it sets phaseCountdown to -1 and rolls the second wait. Afterwards waitTimer
+ *    ticks down and is forced to 0 when the mean effect position, at the target's height, is within
+ *    g_alternatingActionTargetRange (squared) of the target. At 0 it sets actionFlagFrames to 1 and calls
+ *    Portal_InitializeRandomActionSettings.
+ * @param controller Controller viewed as counted-effect state; its first word is the owning player.
+ * @param config Action configuration record giving the two wait bases and spreads.
+ * @hazard controller->targetView is dereferenced without a NULL check.
  */
 void Portal_UpdateCountedEffectAction(CountedEffectActionState *controller, CountedEffectActionConfig *config) {
     s32 count;
@@ -240,10 +259,17 @@ void Portal_UpdateCountedEffectAction(CountedEffectActionState *controller, Coun
 }
 
 /**
- * Rolls the meter chance when no foreign effect is near, then runs the action delay and requests fire when the target is within the engagement angle.
- * @param object AI controller to update, ignored when null.
- * @param settings Action configuration with the meter threshold and cooldown values.
- * @behavior A computer player starts a burst only after a random meter roll passes and fires once its target is inside the engagement angle.
+ * Arms a fire press when another owner's effect is close, and paces aimed bursts.
+ * @behavior A positive alternateCountdown ticks down. At 0, when the squared distance to the nearest foreign
+ *    effect is under g_meterActionEffectDistanceLimit, a roll above meterThreshold sets actionFlagFrames from the
+ *    alternate duration, and the countdown is rerolled from the meter cooldown plus actionFlagFrames. A positive
+ *    actionDelay then ticks down. Delay -1 holds fireRequested and counts actionDuration down; delay 0 starts the
+ *    burst once the signed target angle is not above Portal_GetEngagementDistance. When the duration reaches 0 it
+ *    clears fireRequested and rerolls the timings.
+ * @param object AI controller, NULL does nothing.
+ * @param settings Full action configuration record.
+ * @hazard controller->target is dereferenced without a NULL check while actionDelay is 0.
+ * @bug The signed angle has only an upper bound, so any negative angle passes the aim test.
  */
 void Portal_UpdateMeterGatedActionBurst(void *object, void *settings) {
     AiController *controller = object;
@@ -307,9 +333,11 @@ void Portal_UpdateMeterGatedActionBurst(void *object, void *settings) {
 }
 
 /**
- * Copies 22 pairs of 28 byte collision queries from the resource pack into the actor behavior action config table.
- * @param resourcePack Resource pack whose sections hold the query records.
- * @behavior Level load fills the action configuration table that every computer player reads, so it must run before any actor behavior update.
+ * Loads the attack pacing configuration table from a resource pack.
+ * @behavior Despite the name, copies 44 pack sections of 28 bytes each, as 22 pairs, into
+ *    g_actorBehaviorActionConfigs.
+ * @param resourcePack Pack whose sections 0 to 43 hold the records.
+ * @hazard Each section is read as a full 28 byte record with no size or presence check.
  */
 void Portal_LoadCollisionTable(void *resourcePack) {
     s32 queryInPair;
@@ -341,10 +369,15 @@ void Portal_LoadCollisionTable(void *resourcePack) {
 }
 
 /**
- * Runs the random action pulse, then counts down the delay and requests fire when the target is within the engagement angle.
- * @param controller AI controller to update, ignored when null.
- * @param settings Action configuration.
- * @behavior A computer player fires after a randomized delay for a randomized duration, but only while its target is inside the engagement angle.
+ * Fires in bursts of a randomized duration, separated by a randomized delay and started only when aimed.
+ * @behavior Calls Portal_UpdateRandomActionPulse, then a positive actionDelay ticks down. At delay 0 it returns
+ *    while the signed target angle exceeds Portal_GetEngagementDistance, else sets fireRequested and delay -1. At
+ *    delay -1 it sets fireRequested and counts actionDuration down. When the duration is 0 it clears
+ *    fireRequested and calls Portal_InitializeRandomActionSettings.
+ * @param controller AI controller, NULL does nothing.
+ * @param settings Action configuration half for the current gear.
+ * @hazard The controller's target is dereferenced without a NULL check while actionDelay is 0.
+ * @bug The signed angle has only an upper bound, so any negative angle passes the aim test.
  */
 void Portal_UpdateTimedActionBurst(void *controller, void *settings) {
     s32 timer;
@@ -381,10 +414,14 @@ void Portal_UpdateTimedActionBurst(void *controller, void *settings) {
 }
 
 /**
- * Runs the random action pulse, holds the fire request for the action duration and then renews the action settings.
- * @param controller AI controller to update, ignored when null.
- * @param settings Action configuration.
- * @behavior A computer player keeps its fire request held for the whole burst and rerolls the next burst once the duration ends.
+ * Holds fire for a randomized duration and keeps holding afterwards while the target angle exceeds the limit.
+ * @behavior Calls Portal_UpdateRandomActionPulse, then a positive actionDelay ticks down. At delay 0 it sets
+ *    fireRequested and counts actionDuration down. Once the duration is 0 it sets actionDelay to -1; while the
+ *    signed target angle is above Portal_GetEngagementDistance fireRequested stays set, otherwise it is cleared
+ *    and Portal_InitializeRandomActionSettings rerolls the timings.
+ * @param controller AI controller, NULL does nothing.
+ * @param settings Action configuration half for the current gear.
+ * @hazard The controller's target is dereferenced without a NULL check once the duration is 0.
  */
 void Portal_UpdateHeldActionBurst(void *controller, void *settings) {
     AiController *brain = controller;
@@ -420,10 +457,13 @@ void Portal_UpdateHeldActionBurst(void *controller, void *settings) {
 }
 
 /**
- * Counts down the pulse timer and, by the pulse chance, sets an action flag and rerolls the action settings.
- * @param controller AI controller whose pulse countdown is updated.
- * @param settings Action configuration with the pulse chance and countdown values.
- * @behavior Now and then a computer player gets an extra action flag and fresh random timing, which makes its attacks vary.
+ * Occasionally injects a one-frame fire press with fresh timings between bursts.
+ * @behavior A nonzero alternateCountdown is decremented. At 0, only when fireRequested is 0 and actionFlagFrames
+ *    is not positive, a random roll above pulseChancePercent sets actionFlagFrames to 1 and calls
+ *    Portal_InitializeRandomActionSettings; the countdown is then rerolled from its base and spread.
+ * @param controller AI controller to update. controller MUST NOT be NULL.
+ * @param settings Action configuration giving the pulse value and countdown base and spread.
+ * @note The pulse happens when the roll exceeds pulseChancePercent, so a higher value makes it less likely.
  */
 void Portal_UpdateRandomActionPulse(void *controller, void *settings) {
     AiController *randomPulseController = controller;
@@ -450,10 +490,11 @@ void Portal_UpdateRandomActionPulse(void *controller, void *settings) {
 }
 
 /**
- * Rolls the action delay and duration from their bases and spreads and sets the action flag for a 100 percent pulse chance.
- * @param object AI controller whose action timers are set.
- * @param settings Action configuration with the delay and duration values.
- * @behavior After this call the controller has a new random attack delay and duration and raises its action flag.
+ * Rolls the timings of the next attack burst.
+ * @behavior Sets actionDelay and actionDuration to the primary base plus a random share of the primary spread.
+ *    When pulseChancePercent is exactly 100 it also sets actionFlagFrames to 1.
+ * @param object AI controller to update. object MUST NOT be NULL.
+ * @param settings Action configuration.
  */
 void Portal_InitializeRandomActionSettings(void *object, void *settings) {
     AiController *controller = object;
@@ -478,10 +519,11 @@ void Portal_InitializeRandomActionSettings(void *object, void *settings) {
 
 
 /**
- * Returns the scaled engagement distance from the difficulty adjustment.
- * @param controller AI controller whose difficulty adjustment is used.
- * @return The engagement distance.
- * @behavior The distance a computer player treats as close enough to attack grows or shrinks with the difficulty setting.
+ * Gives the aim angle limit used to start a burst, narrowed by the character's engagement value.
+ * @behavior Returns (g_portalEngagementBase minus Scaled_GetDifficultyEngagementAdjustment) times
+ *    g_portalEngagementScale. Callers compare it with a signed heading angle in radians, not with a distance.
+ * @param controller Controller whose character and difficulty are read.
+ * @return The angle limit in radians.
  */
 f32 Portal_GetEngagementDistance(AiController *controller) {
     return (g_portalEngagementBase - Scaled_GetDifficultyEngagementAdjustment(controller)) * g_portalEngagementScale;
@@ -535,9 +577,12 @@ f32 Portal_GetEngagementDistance(AiController *controller) {
 
 
 /**
- * Links each search node flagged for an object to the nearest matching actor, or clears the link and flag when none is close enough.
- * @param graph Navigation graph whose search nodes are linked.
- * @behavior Navigation nodes tied to a world object follow that object, and a node whose object is gone stops being a goal.
+ * Binds navigation points that stand for a world object to the nearest matching actor.
+ * @behavior For each search node whose point has flag 1 and object id other than 1619, scans g_world actors:
+ *    id 1614 matches actors with that object id, other ids match the model id of actors of type 1603 or 1604.
+ *    The nearest match closer than g_navigationObjectLinkDistanceLimits[2] is stored in the node; otherwise the
+ *    link is cleared and point flag 1 is removed.
+ * @param graph Navigation graph with its search nodes and point table.
  */
 void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
 {
@@ -634,9 +679,13 @@ void Portal_LinkNavigationObjects(Shared_Arg0 *graph)
 }
 
 /**
- * Gives every platform flagged search node the nearest moving platform and the nearest point on it, clearing the flag when none is found.
- * @param graph Navigation graph whose search nodes are updated.
- * @behavior Nodes marked as platform stops are bound to the nearest moving platform, so computer players can ride it between its endpoints.
+ * Binds each platform point of the graph to the nearest platform actor and the nearest stop on it.
+ * @behavior Collects actors with id 1602 from g_navigationPlatformActors. For each node whose point has flag
+ *    0x200 it measures every route point of mode 4 platforms, or the base and top (height, plus radius along
+ *    heading when radial) of others, and stores the closest platform and position in the node. With no candidate it
+ *    stores a NULL platform and clears flag 0x200.
+ * @param graph Navigation graph whose nodes are updated.
+ * @hazard The local platform list holds 30 entries and the count is not limited.
  */
 void Portal_AssignPlatformEndpoints(CNavData *graph) {
     NavigationPlatform *platforms[30];
@@ -722,11 +771,13 @@ void Portal_AssignPlatformEndpoints(CNavData *graph) {
 s32 Insthdr_IsInactiveOrCollisionOption4(void *actor);
 
 /**
- * Tests the collisions an actor would meet moving to a navigation point without committing the move.
- * @param actor Actor whose header is saved and restored around the trial move.
+ * Trial moves an actor to a navigation point to see whether the move collides.
+ * @behavior Raises the point by 61.44, picks a collision query from the actor's flags, moves it with
+ *    Unicol_MoveActorWithCollision, then restores the first 80 bytes of the actor.
+ * @param actor Actor to move and restore.
  * @param graph Navigation graph holding the points.
- * @param index Index of the point to move to.
- * @return The result of the trial move.
+ * @param index Destination point index.
+ * @return The number of collisions reported, 0 when there were none or the actor did not move.
  */
 static __inline__ s32 navigationBlocked(Player *actor, CNavData *graph, s32 index) {
     CVector3 position;
@@ -752,12 +803,14 @@ static __inline__ s32 navigationBlocked(Player *actor, CNavData *graph, s32 inde
     return result;
 }
 /**
- * Collects the points one portal away from a point, with the portal joining each.
+ * Lists the points that share a link with a point, ignoring link direction and kind.
+ * @behavior Scans all links and records the other end and the link index for each end that equals current.
  * @param graph Navigation graph holding the links.
- * @param current Point to find neighbors of.
+ * @param current Point whose neighbors are wanted.
  * @param targets Receives the neighbor point indices.
- * @param portals Receives the link indices.
- * @return The number of neighbors found.
+ * @param portals Receives the matching link indices.
+ * @return The number of entries written.
+ * @hazard The output arrays are not bounded.
  */
 static __inline__ s32 navigationNeighbours(CNavData *graph, s32 current, s32 *targets, s32 *portals) {
     NavigationPortal *portal;
@@ -779,10 +832,15 @@ static __inline__ s32 navigationNeighbours(CNavData *graph, s32 current, s32 *ta
     return count;
 }
 /**
- * Picks the controller's current point: follows a queued point when the actor may take it, otherwise the nearest reachable neighbor.
+ * Keeps the controller's current navigation point in step with where the player is.
+ * @behavior For a computer player with a queued point that is in a motion state, pose 15 or movement flag 0x2000,
+ *    it takes queue[0] when nearer and less than 307.2 vertically, then returns; a motion state while inactive
+ *    instead clears queue[0]. Otherwise it picks a nearer linked point whose trial move has no collision. Points
+ *    reached by link kinds 3, 10 or 5, or with flag 0x20 outside flag 0x1000, take priority when vertically closer.
+ *    Points with attributes 0x300000 need flag 0x1000 or 0x2000. previous is saved when current changes.
  * @param graph Navigation graph holding the points and links.
- * @param actor Player whose controller current and previous points are updated.
- * @behavior A computer player always has a current navigation point, which is its queued point when reachable and the nearest reachable one otherwise.
+ * @param actor Player whose controller is updated. actor and its controller MUST be valid.
+ * @hazard The current point is not checked against -1 and the 64 entry neighbor arrays are not bounded.
  */
 void Portal_UpdateActorCurrentNode(CNavData *graph, Player *actor) {
     s32 targets[64];
@@ -895,14 +953,18 @@ f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b);
 struct CNavData_t;
 
 /**
- * Collects the neighbor nodes of a node in one link direction and sorts them by distance to the preferred node.
- * @param graph Navigation graph holding the links.
- * @param nodeKey Node to find neighbors of.
- * @param preferredNodeKey Node to sort by distance to, or -1 for none.
- * @param neighborsOut Receives the neighbor node keys.
- * @param reverseDirection Nonzero to follow links in reverse.
- * @return The number of neighbors found.
- * @behavior The caller gets the nodes one link away in the chosen direction, nearest to the preferred node first.
+ * Lists the points one link away in a travel direction, nearest to a preferred point first.
+ * @behavior Forward lists the second end of links starting at nodeKey (not kind 6) and the first end of links of
+ *    kind 1, 4 or 7 ending there. Reverse lists the first end of all links ending at nodeKey and the second end of
+ *    kind 1, 4 or 7 links starting there, and adds preferredNodeKey again when a link leads to it and its point has
+ *    flag 2. With a preferred point the list is sorted by squared distance to it.
+ * @param graph Navigation graph holding the points and links.
+ * @param nodeKey Point whose neighbors are wanted.
+ * @param preferredNodeKey Point to sort toward, or -1 to keep table order.
+ * @param neighborsOut Receives the neighbor point indices.
+ * @param reverseDirection Nonzero to collect in the reverse direction.
+ * @return The number of entries written.
+ * @hazard neighborsOut is not bounded.
  */
 s32 Portal_CollectDirectedNeighbors(CNavData *graph, s32 nodeKey, s32 preferredNodeKey, s32 *neighborsOut, s32 reverseDirection) {
     NavigationPoint *point;
@@ -1033,13 +1095,17 @@ block_32:
 }
 
 /**
- * Resets the search state, adds the goal nodes linked to the requested node and runs a path search from the key.
+ * Searches for a path from a point to any point related to the requested one.
+ * @behavior Resets all search nodes and the goal list, weighs pickup goals for owner, adds requested as a goal,
+ *    then every point marked related to it in graph->links without attributes 0x04300000; when there is none, every
+ *    related point without flag 0x400. Runs Portal_SearchPath from key and copies graph->result to selected.
  * @param obj Navigation graph to search.
- * @param key Key of the start node.
- * @param requested Requested node whose linked nodes become goals.
- * @param owner Owner whose pickup goal weights are set.
- * @return The result node of the search.
- * @behavior The caller gets the end of the cheapest path from a node to any goal tied to the requested node, and the graph remembers the pick.
+ * @param key Start point index.
+ * @param requested Point whose related points become goals.
+ * @param owner Controller passed to Nav_SetPickupGoalWeights.
+ * @return graph->result.
+ * @hazard A key with no search node passes NULL to Portal_SearchPath.
+ * @bug result is not cleared first, so a failed search returns the value of an earlier one.
  */
 s32 Portal_SearchRelatedGoalPath(CNavData *obj, s32 key, s32 requested, void *owner) {
     NavigationSearchNode *node;
@@ -1137,12 +1203,14 @@ search_done:
 
 s32 Portal_SearchPortalRoute(CNavData *, s32, s32, u8, s32, f32 *, f32);
 /**
- * Collects the nodes linked to a key, with the link index of each.
+ * Lists the points that share a link with a point, ignoring link direction and kind.
+ * @behavior Scans all links and records the other end and the link index for each end that equals key.
  * @param graph Navigation graph holding the links.
- * @param key Node to find neighbors of.
- * @param out Receives the neighbor node keys.
- * @param edges Receives the link indices.
- * @return The number of neighbors found.
+ * @param key Point whose neighbors are wanted.
+ * @param out Receives the neighbor point indices.
+ * @param edges Receives the matching link indices.
+ * @return The number of entries written.
+ * @hazard The output arrays are not bounded.
  */
 static __inline__ s32 navigationNeighbors(CNavData *graph, s32 key, s32 *out, s32 *edges) {
     s32 i;
@@ -1163,13 +1231,17 @@ static __inline__ s32 navigationNeighbors(CNavData *graph, s32 key, s32 *out, s3
     return count;
 }
 /**
- * Returns the start node when one of its own links has the portal kind, else the portal node reached by the nearest route within the depth.
+ * Looks for a nearby point that starts a link of the wanted kind.
+ * @behavior Returns startNode when a link of portalKind starts at it. Otherwise it runs
+ *    Portal_SearchPortalRoute from each linked neighbor with depth maxDepth - 1 and the squared step distance, and
+ *    keeps the last result that is not -1.
  * @param graph Navigation graph to search.
- * @param startNode Node to start from.
- * @param portalKind Link kind to look for.
- * @param maxDepth Maximum number of links to follow.
- * @return The portal node found, or -1 when none.
- * @behavior The caller learns which portal node a start node reaches within the allowed number of links, or that none is reachable.
+ * @param startNode Start point index.
+ * @param portalKind Link kind wanted.
+ * @param maxDepth Search depth.
+ * @return The point found, or -1.
+ * @bug A later neighbor's result replaces an earlier one without a distance comparison, so a farther point can win.
+ * @hazard The 64 entry neighbor arrays are not bounded.
  */
 s32 Portal_FindPortalRoute(CNavData *graph, s32 startNode, u8 portalKind, s32 maxDepth) {
     s32 neighborNodes[64];
@@ -1203,16 +1275,20 @@ s32 Portal_FindPortalRoute(CNavData *graph, s32 startNode, u8 portalKind, s32 ma
 }
 
 /**
- * Depth limited search from a node that returns the node with a link of the portal kind on the shortest route under the distance limit.
+ * Depth limited recursive search for a point that starts a link of the wanted kind.
+ * @behavior Returns currentNode when a link of portalKind starts there, or -1 at depth 0. Otherwise it expands the
+ *    neighbors of previousNode, adding squared distances, recurses while under distanceLimit and keeps the shortest
+ *    result, writing its length to routeDistance when under the limit.
  * @param graph Navigation graph to search.
- * @param previousNode Node the search entered from.
- * @param currentNode Node to search from.
- * @param portalKind Link kind to look for.
- * @param remainingDepth Remaining number of links to follow.
- * @param routeDistance Route length so far, updated with the length of the found route.
- * @param distanceLimit Distance limit for the route.
- * @return The portal node found, or -1 when none.
- * @behavior The search follows links depth first and keeps the shortest route to a portal link of the requested kind.
+ * @param previousNode Point whose neighbors are expanded.
+ * @param currentNode Point tested for the link.
+ * @param portalKind Link kind wanted.
+ * @param remainingDepth Recursion levels left.
+ * @param routeDistance Summed squared length so far, updated on success.
+ * @param distanceLimit Upper bound on the summed length.
+ * @return The point found, or -1.
+ * @bug The neighbors expanded are those of previousNode, not currentNode, so the visited chain is not a link path.
+ * @hazard The 64 entry neighbor arrays are not bounded.
  */
 s32 Portal_SearchPortalRoute(CNavData *graph, s32 previousNode, s32 currentNode, u8 portalKind, s32 remainingDepth, f32 *routeDistance, f32 distanceLimit) {
     s32 neighborNodes[64];
@@ -1259,11 +1335,13 @@ s32 Portal_SearchPortalRoute(CNavData *graph, s32 previousNode, s32 currentNode,
 
 
 /**
- * Estimates the distance from a node to the nearest goal, also considering the exits of kind 9 links.
+ * Gives the search heuristic of a node: the straight-line distance to the closest goal.
+ * @behavior Takes the minimum distance from the node's point to every goal list entry, then also from the far end
+ *    of each kind 9 link starting at the node.
  * @param graph Navigation graph holding the points, links and goal list.
  * @param node Search node to estimate from.
- * @return The smallest distance found.
- * @behavior The search uses this estimate to rank nodes, so a lower value pulls the path toward a closer goal.
+ * @return The smallest distance, or g_portalEstimateEmptyDistance when the goal list is empty.
+ * @hazard The 64 entry neighbor arrays are not bounded.
  */
 f32 Portal_EstimateGoalDistance(CNavData *graph, NavigationSearchNode *node)
 {
@@ -1382,9 +1460,10 @@ f32 Portal_EstimateGoalDistance(CNavData *graph, NavigationSearchNode *node)
 
 
 /**
- * Reports whether any search node has the given open status.
- * @param graph Navigation graph whose search nodes are scanned.
- * @param status Open status to look for.
+ * Tests whether the search still has a node in a given open state.
+ * @behavior Walks the search node list comparing the open field.
+ * @param graph Navigation graph to scan.
+ * @param status Value of open to look for.
  * @return 1 when a node matches, otherwise 0.
  */
 static inline s32 navHasOpenNode(CNavData *graph, s32 status) {
@@ -1396,10 +1475,11 @@ static inline s32 navHasOpenNode(CNavData *graph, s32 status) {
     return 0;
 }
 /**
- * Finds the search node with the given key.
- * @param graph Navigation graph whose search nodes are scanned.
- * @param key Node key to look for.
- * @return The search node, or null when none matches.
+ * Looks up the search node of a navigation point.
+ * @behavior Walks the search node list comparing keys.
+ * @param graph Navigation graph to scan.
+ * @param key Point index.
+ * @return The first matching node, or NULL.
  */
 static inline NavigationSearchNode *navFindNode(CNavData *graph, s32 key) {
     NavigationSearchNode *node = graph->searchNodes.head;
@@ -1410,10 +1490,15 @@ static inline NavigationSearchNode *navFindNode(CNavData *graph, s32 key) {
     return 0;
 }
 /**
- * Runs an A* search from the start node, storing the key of the first goal reached in the graph result.
- * @param graph Navigation graph with the search nodes, links and goals.
- * @param start Node to start the search from.
- * @behavior After the call the graph names the first goal the search reached, or no goal when every route is blocked.
+ * Runs an A* search from a node to the first reachable goal node.
+ * @behavior Repeatedly closes the open node (open 1 to 2) with the lowest total; a goal node's key is written to
+ *    graph->result. Links of kind 1, 4 and 7 run both ways, others only from first to second; kinds 10 and 11 are
+ *    skipped and kind 9 has zero length. A step costs the length plus the neighbor's extra, plus
+ *    g_portalFlaggedNodeCost for point flag 0x400, at least 0. Cheaper routes reopen nodes.
+ * @param graph Navigation graph with prepared search nodes and goals.
+ * @param start Start node. MUST NOT be NULL.
+ * @note When no goal is reached graph->result is left unchanged.
+ * @hazard A neighbor without a search node is dereferenced as NULL.
  */
 void Portal_SearchPath(CNavData *graph, NavigationSearchNode *start) {
     s32 neighbors[64];
@@ -1531,9 +1616,10 @@ update_neighbor:
 }
 
 /**
- * Reports whether a link type is traversable in both directions (types 1, 4 and 7).
+ * Tests whether a link may be travelled in both directions.
+ * @behavior Matches link->type against 1, 4 and 7.
  * @param link Link to test.
- * @return 1 for a two way link, otherwise 0.
+ * @return 1 for those types, otherwise 0.
  */
 static inline int isTwoWay(Link *link) {
     switch (link->type) {
@@ -1548,9 +1634,10 @@ static inline int isTwoWay(Link *link) {
 
 
 /**
- * Returns the point record at an index in a record table whose first word is the stride, after an eight byte header.
- * @param table Record table.
- * @param index Record index.
+ * Addresses a record in a table that carries its own stride.
+ * @behavior Returns table + 8 + index * table[0].
+ * @param table Table whose first word is the record stride, followed by 4 more header bytes.
+ * @param index Record index, not range checked.
  * @return Pointer to the record.
  */
 static inline void *Portal_PointRecordAt(s32 *table, s32 index) {
@@ -1559,22 +1646,24 @@ static inline void *Portal_PointRecordAt(s32 *table, s32 index) {
 
 
 /**
- * Returns an indexed point record from the table the input references.
- * @param table Pointer to the record table pointer.
- * @param index Record index.
- * @return Pointer to the record.
- * @behavior Gives direct access to one navigation point by its index.
+ * Gives a navigation point by index.
+ * @behavior Reads the point table pointer from the first word of table and calls Portal_PointRecordAt.
+ * @param table Navigation graph, whose first word is the point table.
+ * @param index Point index.
+ * @return Pointer to the point record.
+ * @hazard index is not range checked.
  */
 void *Portal_GetGraphPoint(void *table, int index) {
     return Portal_PointRecordAt(*(s32 **)table, index);
 }
 
 /**
- * Returns an indexed record from the navigation link table.
- * @param object Navigation data holding the link table.
- * @param index Record index.
- * @return Pointer to the record.
- * @behavior Gives direct access to one navigation link by its index.
+ * Gives a navigation link by index.
+ * @behavior Returns the record at index in object->m_pusNavLinks, using the table's stride.
+ * @param object Navigation graph.
+ * @param index Link index.
+ * @return Pointer to the link record.
+ * @hazard index is not range checked.
  */
 void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index) {
     char *base = (char *)object->m_pusNavLinks;
@@ -1583,10 +1672,10 @@ void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index) {
 }
 
 /**
- * Reports whether a link type is reversible (types 1, 4 and 7).
- * @param link Link to test.
- * @return 1 when reversible, otherwise 0.
- * @behavior Path searches may walk a reversible link in both directions and all other links in one direction only.
+ * Tests whether a link may be travelled in both directions.
+ * @behavior Matches link->type against 1, 4 and 7.
+ * @param link Link to test. link MUST NOT be NULL.
+ * @return 1 for those types, otherwise 0.
  */
 s32 Portal_IsReversibleLink(Link *link) {
     u8 linkTypeByte;
@@ -1615,10 +1704,13 @@ ret0:
 }
 
 /**
- * Initializes a search node for a point key, setting its wait, tick and delay values from the point flags.
- * @param searchNode Search node to initialize.
- * @param nodeKey Key of the navigation point.
- * @behavior A fresh search node waits at its point as long as the point's flags ask for.
+ * Prepares the search node of one navigation point when the level is set up.
+ * @behavior Sets the key, initial value, state -1 and clears the list links, object, platform and endpoint. From
+ *    the point in g_navigationGraph: flag 2 sets wait to g_portalNodeWaitAndHeightOffset, flag 0x40 sets ticks
+ *    and flag 0x80 sets delay to a random 5 to 9; ticks and delay are otherwise 0.
+ * @param searchNode Node storage to initialize.
+ * @param nodeKey Index of the navigation point.
+ * @note wait is written only for points with flag 2.
  */
 void Portal_InitSearchNode(void *searchNode, s32 nodeKey)
 {
@@ -1659,11 +1751,11 @@ void Portal_InitSearchNode(void *searchNode, s32 nodeKey)
   }
 }
 /**
- * Returns the index of the point nearest to a position, keeping the first on ties.
- * @param pointSet Navigation data holding the points.
- * @param point Position to measure from.
- * @return The nearest point index, or -1 for an empty graph.
- * @behavior The caller gets the navigation point closest to a world position, or an invalid index when the graph has no points.
+ * Finds the navigation point closest to a world position.
+ * @behavior Compares squared 3D distances over all points; the first of equal points wins.
+ * @param pointSet Navigation graph holding the points.
+ * @param point Position as a vector.
+ * @return The point index, or -1 when the graph has no points.
  */
 s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point) {
     CVector3 offset;
@@ -1693,12 +1785,12 @@ s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point) {
     return bestIndex;
 }
 /**
- * Returns the first link joining two nodes, also matching reversed endpoints for two way links and type 6.
+ * Finds the link that leads from one point to another.
+ * @behavior Returns the first link stored as from to to, or stored reversed with type 1, 4, 7 or 6.
  * @param graph Navigation graph holding the links.
- * @param from Start node.
- * @param to End node.
+ * @param from Start point index.
+ * @param to End point index.
  * @return The link index, or -1 when none matches.
- * @behavior The caller learns which link connects two nodes, or that they are not directly connected.
  */
 int Portal_FindLinkIndex(CNavData *graph, int from, int to) {
     int i;
@@ -1719,13 +1811,15 @@ int Portal_FindLinkIndex(CNavData *graph, int from, int to) {
     return -1;
 }
 /**
- * Writes the partner node and link index of each link touching a node, in table order.
- * @param list Navigation data holding the links.
- * @param value Node to find links of.
- * @param partners Receives the partner nodes.
+ * Lists every link touching a point, with the point at its other end.
+ * @behavior Scans links in table order, ignoring direction and kind, and writes the partner and link index for
+ *    each end equal to value.
+ * @param list Navigation graph holding the links.
+ * @param value Point index.
+ * @param partners Receives the partner point indices.
  * @param indices Receives the link indices.
  * @return The number of entries written.
- * @behavior The caller gets every neighbor of a node together with the link that reaches it.
+ * @hazard The output arrays are not bounded.
  */
 s32 Portal_CollectIncidentLinks(CNavData *list, s32 value, s32 *partners, s32 *indices) {
     s32 i;
@@ -1764,12 +1858,14 @@ s32 Portal_CollectIncidentLinks(CNavData *list, s32 value, s32 *partners, s32 *i
 }
 
 /**
- * Trial moves an actor to a navigation point without keeping the move and reports the result.
- * @param nodeStorage Pointer to the point record table.
- * @param instance Actor whose header is saved and restored.
- * @param nodeKey Key of the point to move to.
- * @return 1 when the trial move result is zero, otherwise 0.
- * @behavior The actor is left where it was, and the answer tells whether geometry would stop it from reaching the point.
+ * Trial moves an actor to a navigation point and reports whether the move returned no collisions.
+ * @behavior Raises the point by 61.44, picks a collision query from the actor's flags, calls
+ *    Unicol_MoveActorWithCollision and then restores the actor's instance header.
+ * @param nodeStorage Address of the point table pointer, such as a navigation graph.
+ * @param instance Actor to move and restore.
+ * @param nodeKey Destination point index.
+ * @return 1 when the move result is 0 (no collision or no movement), otherwise 0.
+ * @note The result is the opposite of what the name says: collisions give 0.
  */
 s32 Portal_IsNodeMovementBlocked(s32 **nodeStorage, void *instance, s32 nodeKey) {
     CVector3 position;
@@ -1809,11 +1905,11 @@ s32 Portal_IsNodeMovementBlocked(s32 **nodeStorage, void *instance, s32 nodeKey)
 }
 
 /**
- * Finds the search node with the given key.
- * @param object Navigation graph whose search nodes are scanned.
- * @param current Node key to look for.
- * @return The search node, or null when none matches.
- * @behavior The caller gets the live search node of a point, or nothing when the search has not reached it.
+ * Looks up the search node of a navigation point.
+ * @behavior Walks the graph's search node list comparing keys.
+ * @param object Navigation graph.
+ * @param current Point index.
+ * @return The first matching node, or NULL.
  */
 void *Portal_FindSearchNode(char *object, s32 current) {
     CNavData *graph = (CNavData *)object;
@@ -1830,9 +1926,10 @@ void *Portal_FindSearchNode(char *object, s32 current) {
 }
 
 /**
- * Resets every search node's costs, flags and parent and the graph's selected node.
- * @param graph Navigation graph to reset.
- * @behavior Clears all search progress so the next path search starts from nothing.
+ * Discards the progress of the previous path search.
+ * @behavior For every search node sets value and state to -1 and zeroes extra, cost, estimate, total, open, goal
+ *    and parent; sets graph->value and graph->selected to -1. graph->result and the goal list are not changed.
+ * @param graph Navigation graph to reset. graph MUST NOT be NULL.
  */
 void Portal_ResetSearchState(struct CNavData_t *graph) {
     struct NavigationSearchNode *node;
