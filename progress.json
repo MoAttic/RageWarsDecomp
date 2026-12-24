@@ -2,13 +2,13 @@
  "carts": [
   {
    "blobs": {
-    "decoded": 6606878,
+    "decoded": 0,
     "total": 6999420
    },
    "cartridge_id": "NUS-NRWE-0",
    "code": {
-    "exact": 449264,
-    "fuzzy": 658308,
+    "exact": 395004,
+    "fuzzy": 712568,
     "matched": 1107572,
     "total": 1111972
    },
@@ -20,8 +20,8 @@
    },
    "description": "First NTSC release (black cartridge).",
    "functions": {
-    "exact": 2386,
-    "fuzzy": 1867,
+    "exact": 2214,
+    "fuzzy": 2039,
     "matched": 4253,
     "total": 4253
    },
@@ -50,25 +50,25 @@
     "version": 0
    },
    "id": "NRWE",
-   "image": "us.z64",
+   "image": "RageWars.z64",
    "region": "North America",
    "rom_size": 8388608,
    "sha256": "0433043aaba2649bdd1fe717c4020550ac663c0362527aa082490f5977a3e46b",
    "units": {
-    "total": 926,
+    "total": 919,
     "unmapped": 0
    },
    "version": "us"
   },
   {
    "blobs": {
-    "decoded": 6605838,
+    "decoded": 0,
     "total": 7143276
    },
    "cartridge_id": "NUS-NRWE-1",
    "code": {
-    "exact": 466816,
-    "fuzzy": 664504,
+    "exact": 416096,
+    "fuzzy": 715224,
     "matched": 1131320,
     "total": 1135684
    },
@@ -80,8 +80,8 @@
    },
    "description": "Revised NTSC release (grey cartridge).",
    "functions": {
-    "exact": 2467,
-    "fuzzy": 1891,
+    "exact": 2303,
+    "fuzzy": 2055,
     "matched": 4358,
     "total": 4358
    },
@@ -110,25 +110,25 @@
     "version": 1
    },
    "id": "NRWE",
-   "image": "us-rev1.z64",
+   "image": "RageWars.z64",
    "region": "North America",
    "rom_size": 8388608,
    "sha256": "5dfbae59e4a3860b740ccbb28f33aad624315e30bfca6d60abd62d12a89e0089",
    "units": {
-    "total": 819,
+    "total": 810,
     "unmapped": 0
    },
    "version": "us-rev1"
   },
   {
    "blobs": {
-    "decoded": 6513867,
+    "decoded": 0,
     "total": 6997008
    },
    "cartridge_id": "NUS-NRWP-0",
    "code": {
-    "exact": 455636,
-    "fuzzy": 657376,
+    "exact": 400728,
+    "fuzzy": 712284,
     "matched": 1113012,
     "total": 1117300
    },
@@ -140,8 +140,8 @@
    },
    "description": "PAL release.",
    "functions": {
-    "exact": 2394,
-    "fuzzy": 1863,
+    "exact": 2220,
+    "fuzzy": 2037,
     "matched": 4257,
     "total": 4257
    },
@@ -170,25 +170,25 @@
     "version": 0
    },
    "id": "NRWP",
-   "image": "eu.z64",
+   "image": "RageWars.z64",
    "region": "Europe",
    "rom_size": 8388608,
    "sha256": "d763cbbe485a5f9e1b7be97d5ac16735087e23d0bb62c05dc844e01b7e1156d1",
    "units": {
-    "total": 870,
+    "total": 865,
     "unmapped": 0
    },
    "version": "eu"
   },
   {
    "blobs": {
-    "decoded": 6629183,
+    "decoded": 0,
     "total": 7066336
    },
    "cartridge_id": "NUS-NRWX-0",
    "code": {
-    "exact": 455592,
-    "fuzzy": 657804,
+    "exact": 400424,
+    "fuzzy": 712972,
     "matched": 1113396,
     "total": 1117668
    },
@@ -200,8 +200,8 @@
    },
    "description": "PAL multi-language release.",
    "functions": {
-    "exact": 2393,
-    "fuzzy": 1865,
+    "exact": 2218,
+    "fuzzy": 2040,
     "matched": 4258,
     "total": 4258
    },
@@ -230,25 +230,25 @@
     "version": 0
    },
    "id": "NRWX",
-   "image": "eu-x.z64",
+   "image": "RageWars.z64",
    "region": "Europe",
    "rom_size": 8388608,
    "sha256": "511f6c876586bf401faf01a270c67f26fcb7db55ed3f35759c71ab15a29de750",
    "units": {
-    "total": 901,
+    "total": 895,
     "unmapped": 0
    },
    "version": "eu-x"
   },
   {
    "blobs": {
-    "decoded": 6588190,
+    "decoded": 0,
     "total": 7001904
    },
    "cartridge_id": "NUS-NRWD-0",
    "code": {
-    "exact": 451568,
-    "fuzzy": 655776,
+    "exact": 398104,
+    "fuzzy": 709240,
     "matched": 1107344,
     "total": 1111812
    },
@@ -260,8 +260,8 @@
    },
    "description": "Censored German release.",
    "functions": {
-    "exact": 2387,
-    "fuzzy": 1866,
+    "exact": 2217,
+    "fuzzy": 2036,
     "matched": 4253,
     "total": 4253
    },
@@ -290,12 +290,12 @@
     "version": 0
    },
    "id": "NRWD",
-   "image": "de.z64",
+   "image": "RageWars.z64",
    "region": "Germany",
    "rom_size": 8388608,
    "sha256": "9dc401252bacb2ad7412ef003f97f28cb225d76b3cc76f430fbc27fa05067ca8",
    "units": {
-    "total": 883,
+    "total": 874,
     "unmapped": 0
    },
    "version": "de"
