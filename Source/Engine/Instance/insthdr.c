@@ -733,30 +733,30 @@ typedef struct MeasureObject MeasureObject;
 /**
  * Returns the reach of an actor according to its definition kind.
  *
- * @behavior Kinds 11, 1, 4 and 5 read a definition field. A kind 11 controlled player actor with a redirect actor is measured as that actor instead. Otherwise a kind 2 actor expands the packed half float of its model resource. Writes nothing.
+ * @behavior Kinds 11, 1, 4 and 5 read a definition field. A kind 11 controlled player actor with a mount is measured as the mount instead. Otherwise a kind 2 actor expands the packed half float of its model resource. Writes nothing.
  * @param object Actor record with a non-null definition.
  * @return The reach in world units, or 0.
  */
 f32 InstHdr_GetActorReach(MeasureObject *object) {
-    MeasureDefinition *definition;
+    Resource_u1 *definition;
     top:
-    definition = object->definition;
+    definition = (Resource_u1 *)object->actor.definition;
     switch (definition->kind) {
     case 11:
-        if (object->kind == 1 && (object->flags & 0x300000) != 0 &&
-            object->owner->redirect != 0) {
-            object = object->owner->redirect;
+        if (object->actor.kind == 1 && (object->actor.flags & 0x300000) != 0 &&
+            ((Player *)object->actor.controller)->mount != 0) {
+            object = (MeasureObject *)((Player *)object->actor.controller)->mount;
             goto top;
         }
-        return object->definition->collisionExtent;
+        return ((Resource_u1 *)object->actor.definition)->collisionExtent;
     case 4:
     case 1:
-        return definition->bodyReach;
+        return definition->shadowRadius;
     case 5:
-        return definition->kindFiveReach;
+        return definition->radius;
     default:
-        if (object->kind == 2) {
-            return Menu_ExpandFloatHighWord(object->model->resource->packedValue);
+        if (object->actor.kind == 2) {
+            return Menu_ExpandFloatHighWord(((MeasureModel *)object->actor.animationReference)->resource->packedValue);
         }
         return 0.0f;
     }

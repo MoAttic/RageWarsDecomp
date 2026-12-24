@@ -1,62 +1,29 @@
 #ifndef ENGINE_INSTANCE_INSTHDR_LAYOUTS_H
 #define ENGINE_INSTANCE_INSTHDR_LAYOUTS_H
 #include "types.h"
+#include "Common/level_actor.h"
 
 /**
- * Definition record of an actor that the size measures read.
- *
- * @behavior Holds the actor kind and three measure values at offsets 0x18, 0x2C and 0xF0.
- */
-typedef struct MeasureDefinition {
-    s32 kind;
-    char pad4[0x14];
-    f32 kindFiveReach;
-    char pad1C[0x10];
-    f32 bodyReach;
-    char pad30[0xC0];
-    f32 collisionExtent;
-} MeasureDefinition;
-/**
- * Model resource that the size measures read.
- *
- * @behavior Holds the packed measure value at offset 0x14.
+ * Model resource read for the reach of a kind 2 actor.
+ * @behavior Consumers MUST expand packedValue as the high half of a float.
  */
 typedef struct MeasureResource {
     char pad0[0x14];
-    u16 packedValue;
+    u16 packedValue; /* reach: float stored as its high sixteen bits */
 } MeasureResource;
 /**
- * Model of an actor that the size measures read.
- *
- * @behavior Holds the model resource pointer at offset 0x30.
+ * Model record of a kind 2 actor.
+ * @behavior The resource pointer MUST be loaded before the reach is read.
  */
 typedef struct MeasureModel {
     char pad0[0x30];
-    MeasureResource *resource;
+    MeasureResource *resource; /* model resource */
 } MeasureModel;
 /**
- * Owner of an actor that the size measures read.
- *
- * @behavior Holds the redirect actor that stands in for the owner at offset 0x80C.
- */
-typedef struct MeasureOwner {
-    char pad0[0x80C];
-    MeasureObject *redirect;
-} MeasureOwner;
-/**
- * Actor record that the size measures read.
- *
- * @behavior Holds the actor kind, its definition, its flag word, its model and its owner.
+ * Actor whose reach is measured.
+ * @behavior The definition MUST NOT be null.
  */
 struct MeasureObject {
-    u8 kind;
-    char pad1[0x17];
-    MeasureDefinition *definition;
-    char pad1C[0xE4];
-    u32 flags;
-    char pad104[0x14];
-    MeasureModel *model;
-    char pad11C[0xBC];
-    MeasureOwner *owner;
+    struct LevelActor actor; /* the whole actor record */
 };
 #endif

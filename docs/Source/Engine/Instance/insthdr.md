@@ -549,7 +549,7 @@ Returns the reach of an actor according to its definition kind.
 
 Behavior:
 
-- Kinds 11, 1, 4 and 5 read a definition field. A kind 11 controlled player actor with a redirect actor is measured as that actor instead. Otherwise a kind 2 actor expands the packed half float of its model resource. Writes nothing.
+- Kinds 11, 1, 4 and 5 read a definition field. A kind 11 controlled player actor with a mount is measured as the mount instead. Otherwise a kind 2 actor expands the packed half float of its model resource. Writes nothing.
 
 Parameters:
 

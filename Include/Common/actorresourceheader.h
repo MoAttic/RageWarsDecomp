@@ -31,8 +31,12 @@ typedef struct ModelBoneRecord {
     f32 damageScaler; /* damage multiplier of a hit on the node */
     u32 eventMask; /* bits tested against the actor's mask before an event fires */
 } ModelBoneRecord;
+struct LevelActor;
+struct CGameRegion_t;
+struct SceneObject;
+struct DrawContext;
 /**
- * Leading part of an actor's AI state, starting at LevelActor::behaviorFlags.
+ * AI state of an actor, starting at LevelActor::behaviorFlags.
  * @behavior Impact twist MUST NOT start in mode 60 or while the countdown is 23 or more.
  */
 typedef struct ActorBoneTwistState {
@@ -41,7 +45,8 @@ typedef struct ActorBoneTwistState {
     s32 startHealth; /* health at spawn */
     u32 modelFlags; /* AI model flags */
     u8 tranqHealth; /* health left before tranquilizing */
-    s8 flinchCountdown __attribute__((aligned(2))); /* remaining twist steps */
+    s8 pad11; /* alignment byte of the original layout */
+    s8 flinchCountdown; /* remaining twist steps */
     s8 flinchTime; /* duration of the flinch */
     s8 flinchNode[4]; /* hit node followed by its three ancestors */
     CVector3 flinchAxis; /* unit twist axis of the flinch */
@@ -50,6 +55,56 @@ typedef struct ActorBoneTwistState {
     void *modeTable; /* AI mode table */
     void *modeInfo; /* entry of the running mode */
     s8 mode; /* running AI mode */
+    s8 modeLastFrame; /* mode of the previous frame */
+    s8 modeBefore; /* mode before the running one */
+    s8 action; /* running action */
+    u32 modeLastFrameFlags; /* mode flags of the previous frame */
+    u32 modeFlags; /* flags of the running mode */
+    f32 modeTime; /* time in the running mode */
+    f32 actionTime; /* time in the running action */
+    CVector3 positionLastFrame; /* position of the previous frame */
+    CVector3 desiredPosition; /* movement goal */
+    f32 yawLastFrame; /* heading of the previous frame */
+    f32 moveTime; /* time spent moving */
+    struct LevelActor *leader; /* actor being followed */
+    CVector3 targetOffset; /* aim offset from the target */
+    struct LevelActor *targetOverride; /* forced target */
+    f32 targetOverrideTime; /* time left on the forced target */
+    struct LevelActor *sightTarget; /* actor in sight */
+    struct CGameRegion_t *pathAvoidRegion; /* region the path avoids */
+    struct LevelActor *pathTarget; /* actor the path leads to */
+    f32 pathYaw; /* heading along the path */
+    f32 pathHeight; /* height along the path */
+    s32 pathTrack[2]; /* route cursor words */
+    f32 startYaw; /* heading at spawn */
+    CVector3 startPosition; /* position at spawn */
+    struct CGameRegion_t *startRegion; /* region at spawn */
+    CVector3 leashPosition; /* centre of the leash */
+    struct CGameRegion_t *leashRegion; /* region of the leash */
+    f32 animationSpeed; /* animation rate */
+    f32 modeAnimationSpeed; /* animation rate of the mode */
+    s16 animationType; /* running animation type */
+    s8 animationIndex; /* animation variant */
+    s8 animationPlayed; /* nonzero once the animation has played */
+    u8 aggression; /* aggression level */
+    u8 freezeTime; /* time left frozen */
+    s8 pathFindCount; /* path finding attempts */
+    s8 framesSinceLastPainSound; /* frames since the last pain sound */
+    f32 deathRegionTimer; /* time in a death region */
+    f32 onFireTimer; /* time left burning */
+    CVector3 boreTarget; /* target of the bore */
+    CVector3 boreCollisionNormal; /* surface normal hit by the bore */
+    CVector3 laserSightSource; /* origin of the laser sight */
+    void *attachedLoopingSound; /* looping sound on the actor */
+    s8 useAlternateModel; /* nonzero selects the alternate model */
+    s16 limbStatus; /* limb state bits */
+    s8 pad104; /* alignment byte of the original layout */
+    void (*advance)(void *, void *); /* per step update */
+    void (*draw)(struct SceneObject *, void *, struct DrawContext *); /* draws the actor into a display list */
+    void (*decreaseHealth)(void); /* damage handler */
+    void (*collision)(void); /* collision handler */
+    void (*hitByParticle)(void); /* particle hit handler */
+    void (*calculateOrientation)(struct SceneObject *, void *); /* rebuilds the orientation matrix */
 } ActorBoneTwistState;
 
 

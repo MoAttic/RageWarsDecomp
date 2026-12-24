@@ -18,19 +18,7 @@ Timing record of one profiled frame section.
 
 Behavior:
 
-- Holds the start time, the frame number, the previous and current counts, and the previous, current and average durations.
-
-### struct SceneModelRef
-
-```c
-struct SceneModelRef
-```
-
-Minimal view of a scene object's model.
-
-Behavior:
-
-- Skips 0x1C bytes and exposes the view mask at that offset.
+- Totals MUST be rolled over when the frame number changes.
 
 ### struct SceneObject
 
@@ -38,35 +26,23 @@ Behavior:
 struct SceneObject
 ```
 
-Partial view of a placed scene object used by the cached draw path.
+Actor seen by the cached display list draw.
 
 Behavior:
 
-- Exposes the two keys, the model reference, the transform, the cached display list pointer, the resource key and flags, the bounds, the flag words, and the draw and update callbacks at their offsets.
+- The draw callback MUST be set before the actor is drawn.
 
-### struct InteractionDescriptor
+### struct InteractionModeInfo
 
 ```c
-struct InteractionDescriptor
+struct InteractionModeInfo
 ```
 
-Minimal view of an actor definition used for interaction tests.
+AI mode entry an actor is attached to.
 
 Behavior:
 
-- Exposes the definition kind and the flag word at offset 0x14.
-
-### struct InteractionLink
-
-```c
-struct InteractionLink
-```
-
-Minimal view of a linked actor used for interaction tests.
-
-Behavior:
-
-- Exposes the flag word at offset 0x1C and the linked word at 0x85C.
+- Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
 
 ### struct InteractionActor
 
@@ -74,11 +50,11 @@ Behavior:
 struct InteractionActor
 ```
 
-Minimal view of an actor used by the interaction test.
+Actor tested for an interaction.
 
 Behavior:
 
-- Exposes the actor kind, its definition descriptor, the flags, the attached link and the player link at their offsets.
+- The definition MUST NOT be null.
 
 ## Functions
 
@@ -88,6 +64,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](../../Common/sharedplayer.md), [types](../../types.md)
+- Uses: [actorresourceheader](../../Common/actorresourceheader.md), [level_actor](../../Common/level_actor.md), [packed](../../Common/packed.md), [sharedplayer](../../Common/sharedplayer.md), [types](../../types.md)
 - Used By: [gobjinst](../../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

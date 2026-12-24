@@ -271,10 +271,8 @@
   - Cache
     - [mutex_layouts](Include/Engine/Cache/mutex_layouts.md): 1 type, 0 functions
   - Instance
-    - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 6 types, 0 functions
-    - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md): 5 types, 0 functions
-    - Statinst
-      - [statinst](Include/Engine/Instance/Statinst/statinst.md): 3 types, 0 functions
+    - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md): 4 types, 0 functions
+    - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md): 3 types, 0 functions
   - Unicol
     - [instcol_layouts](Include/Engine/Unicol/instcol_layouts.md): 2 types, 0 functions
     - Polycol
@@ -554,7 +552,7 @@
     - [cinema](Source/Engine/Cinema/cinema.md): 0 types, 36 functions
     - [sequence](Source/Engine/Cinema/sequence.md): 0 types, 6 functions
   - Instance
-    - [gobjinst](Source/Engine/Instance/gobjinst.md): 11 types, 97 functions
+    - [gobjinst](Source/Engine/Instance/gobjinst.md): 10 types, 97 functions
     - [insthdr](Source/Engine/Instance/insthdr.md): 2 types, 58 functions
     - [simpinst](Source/Engine/Instance/simpinst.md): 0 types, 15 functions
     - [statinst](Source/Engine/Instance/statinst.md): 0 types, 22 functions

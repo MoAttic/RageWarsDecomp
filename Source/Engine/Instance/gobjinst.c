@@ -1849,7 +1849,7 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
     s32 spare[6];
     DrawContext context;
 
-    if (!(object->flags & 0x40000) || object->draw == 0) {
+    if (!(object->flags & 0x40000) || object->ai.draw == 0) {
         return;
     }
     if (!(object->flags & 0x2000)) {
@@ -1862,19 +1862,19 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
     }
     model = SetN64_GetPackSection(*mem, 0);
     if (g_gameSession.clockPaused != 0) {
-        object->update(object, &object->behaviorFlags);
+        object->ai.calculateOrientation(object, &object->ai);
         Graphu64_TransformBoundingBox(object->transform, (s32)model, &object->bounds);
     }
     visible = 1;
     if (!(object->flags & 0x200000)) {
         second_needed = visible = 0;
-        if (object->model == 0 || (camera->floorSurface & object->model->viewMask)) {
+        if (object->region == 0 || (camera->floorSurface & object->region->mask)) {
             if (camera->clipBounds[1].x > object->bounds.min.x && camera->clipBounds[0].x < object->bounds.max.x &&
                 camera->clipBounds[1].z > object->bounds.min.z && camera->clipBounds[0].z < object->bounds.max.z &&
                 camera->clipBounds[1].y > object->bounds.min.y && camera->clipBounds[0].y < object->bounds.max.y &&
                 Visdata_TestBoxAgainstFrustum((char *)&((GameplayCamera *)camera)->clipPlanes, &object->bounds) != 0) {
                 visible = 1;
-                if (object->model != 0) {
+                if (object->region != 0) {
                     goto sync;
                 }
             }
@@ -1920,7 +1920,7 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
     context.reserved = 0;
     object->cached = g_displayListCursor;
     gSPBranchList(g_displayListCursor++, 0);
-    object->draw(object, &object->behaviorFlags, &context);
+    object->ai.draw(object, &object->ai, &context);
     gSPEndDisplayList(g_displayListCursor++);
     gSPBranchList(object->cached++, (unsigned int)g_displayListCursor);
     gSPDisplayList(g_displayListCursor++, (unsigned int)object->cached);
@@ -3053,22 +3053,22 @@ void **Gobjinst_RequestAnimatedModelVariant(MenuPanelRoot *actor, s32 variantInd
     if (variantIndex < 0) {
         return 0;
     }
-    if (variantIndex != actor->selected) {
-        resource = Cache_RequestResource(0, actor->resource,
-            actor->resource, actor->resourceSize,
+    if (variantIndex != actor->actor.resourceHandle) {
+        resource = Cache_RequestResource(0, actor->actor.animationKey,
+            actor->actor.animationKey, actor->actor.resourceAlignment,
             0, 0, 0, &s_animModelIndexText, 1);
         if (resource != 0) {
-            actor->selectedResource = SetN64_LocatePackSection((s32)*resource,
-                actor->resource,
+            actor->actor.resourceState = SetN64_LocatePackSection((s32)*resource,
+                actor->actor.animationKey,
                 variantIndex % *(s32 *)*resource,
-                &actor->window);
-            actor->selected = variantIndex;
+                &actor->actor.resourceWindow);
+            actor->actor.resourceHandle = variantIndex;
             Cache_UnlockResource(0, resource);
         }
     }
-    if (actor->selectedResource != 0) {
-        return Cache_RequestResource(0, actor->selectedResource,
-            actor->selectedResource, actor->window,
+    if (actor->actor.resourceState != 0) {
+        return Cache_RequestResource(0, actor->actor.resourceState,
+            actor->actor.resourceState, actor->actor.resourceWindow,
             0, 0, &g_Geometry_ExpandExtendedModelAddress, &s_animatedModelText, 0);
     }
     return 0;
@@ -3786,31 +3786,32 @@ void GameObject_BuildLitActorResource(void *levelActor, int **resourcePair) {
  */
 s32 InstHdr_CanActorReceiveInteraction(InteractionActor *actor) {
     s32 flags;
-    InteractionLink *link;
+    InteractionModeInfo *link;
+    Player *player;
     s32 bit;
-    switch (actor->descriptor->kind) {
+    switch (actor->actor.definition->kind) {
     case 11:
-        if (actor->kind == 1 && (actor->flags & 0x300000) != 0) {
-            link = actor->player;
-            if (g_gameSettings.local != 0 && link->linked != 0) return 0;
+        if (actor->actor.kind == 1 && (actor->actor.flags & 0x300000) != 0) {
+            player = (Player *)actor->actor.controller;
+            if (g_gameSettings.local != 0 && player->playerStateDirty != 0) return 0;
         }
     case 8: return 1;
-    case 0: return actor->descriptor->flags & 2;
+    case 0: return actor->actor.definition->flags & 2;
     case 2:
-        if (actor->kind != 1) return 0;
-        return actor->flags & 0x10000;
+        if (actor->actor.kind != 1) return 0;
+        return actor->actor.flags & 0x10000;
     case 1:
-        if (actor->kind != 1 || (actor->flags & 0x2000) == 0) return 0;
-        link = actor->attached;
+        if (actor->actor.kind != 1 || (actor->actor.flags & 0x2000) == 0) return 0;
+        link = (InteractionModeInfo *)actor->actor.collisionResource;
         if (link == 0) return 0;
         bit = link->flags & 0x10000;
         return !bit;
     case 4: case 5: case 7: case 10:
-        if (actor->kind != 1) return 0;
-        flags = actor->flags;
+        if (actor->actor.kind != 1) return 0;
+        flags = actor->actor.flags;
         if (!(flags & 0x2000)) return 0;
         return flags & 0x10000;
-    case 12: return actor->descriptor->flags & 1;
+    case 12: return actor->actor.definition->flags & 1;
     }
     return 0;
 }

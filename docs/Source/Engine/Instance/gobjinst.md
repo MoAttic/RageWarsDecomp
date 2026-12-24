@@ -8,29 +8,17 @@ Source: `Include/Engine/Instance/gobjinst.h`, `Source/Engine/Instance/gobjinst.c
 
 ## Data
 
-### struct BoneTwistAxis
-
-```c
-struct BoneTwistAxis
-```
-
-Twist axis of a bone.
-
-Behavior:
-
-- Holds the twist axis vector at offset 0x18.
-
 ### struct MenuPanelRoot
 
 ```c
 struct MenuPanelRoot
 ```
 
-Root record of a menu panel.
+Actor seen by the animated model request.
 
 Behavior:
 
-- Holds the panel resource and its size, the selected entry and its resource, and the window.
+- A variant change MUST relocate the model section before it is requested.
 
 ### struct ActorAnimationEventTable
 

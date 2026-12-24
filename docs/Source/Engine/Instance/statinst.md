@@ -357,7 +357,7 @@ Parameters:
 ### Statinst_DrawGeometryVariant
 
 ```c
-void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner, s32 drawContext, s32 remaining, s32 key);
+void Statinst_DrawGeometryVariant(struct ObjA *owner, s32 drawContext, s32 remaining, s32 key);
 ```
 
 Draws one chosen model variant of a static instance.
@@ -413,6 +413,6 @@ Returns: The near value in local mode or while resourceState is below twice the 
 
 ## Related
 
-- Uses: [propgeometry](../../../Include/Common/propgeometry.md), [Include/Engine/Instance/Statinst/statinst](../../../Include/Engine/Instance/Statinst/statinst.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [Source/Engine/Cache/cache](../Cache/cache.md)
+- Uses: [propgeometry](../../../Include/Common/propgeometry.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [Source/Engine/Cache/cache](../Cache/cache.md)
 - Used By: none
 - Related Blobs: none

@@ -13,29 +13,11 @@
 #include "Common/vector.h"
 
 /**
- * Twist axis of a bone.
- *
- * @behavior Holds the twist axis vector at offset 0x18.
- */
-struct BoneTwistAxis {
-    char pad[0x18];
-    CVector3 value;
-};
-typedef struct BoneTwistAxis BoneTwistAxis;
-
-/**
- * Root record of a menu panel.
- *
- * @behavior Holds the panel resource and its size, the selected entry and its resource, and the window.
+ * Actor seen by the animated model request.
+ * @behavior A variant change MUST relocate the model section before it is requested.
  */
 struct MenuPanelRoot {
-    char pad0[0xCC];
-    s32 resource;
-    char padD0[4];
-    s32 resourceSize;
-    s32 selected;
-    s32 selectedResource;
-    s32 window;
+    struct LevelActor actor; /* the whole actor record */
 };
 typedef struct MenuPanelRoot MenuPanelRoot;
 
@@ -58,9 +40,9 @@ struct ActorAnimationEventTable {
  * @behavior Holds the delta count and the packed delta words that follow.
  */
 struct Table {
-    s32 reservedWord;
-    s32 count;
-    s32 deltas[1];
+    s32 entrySize; /* byte size of one delta word */
+    s32 count; /* number of delta words */
+    s32 deltas[1]; /* packed vertex deltas */
 };
 typedef struct Table Table;
 

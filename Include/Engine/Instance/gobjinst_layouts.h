@@ -2,83 +2,96 @@
 #define ENGINE_INSTANCE_GOBJINST_LAYOUTS_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Common/actorresourceheader.h"
+#include "Common/level_actor.h"
+#include "Common/packed.h"
 
 /**
  * Timing record of one profiled frame section.
- *
- * @behavior Holds the start time, the frame number, the previous and current counts, and the previous, current
- *    and average durations.
+ * @behavior Totals MUST be rolled over when the frame number changes.
  */
 struct Shared_FrameProfile {
-    u64 start;
-    u32 unknown08[2];
-    s32 frame;
-    s32 prevCount;
-    s32 count;
-    u32 reservedWord;
-    f32 prev;
-    f32 cur;
-    f32 avg;
+    u64 start; /* count register at section start */
+    u32 pad08[2];
+    s32 frame; /* frame the current totals belong to */
+    s32 prevCount; /* sections of the previous frame */
+    s32 count; /* sections of the current frame */
+    u32 pad1C;
+    f32 prev; /* duration of the previous frame */
+    f32 cur; /* duration of the current frame */
+    f32 avg; /* running average duration */
 };
 /**
- * Minimal view of a scene object's model.
- *
- * @behavior Skips 0x1C bytes and exposes the view mask at that offset.
- */
-typedef struct SceneModelRef {
-    u8 pad0[0x1C];
-    u32 viewMask;
-} SceneModelRef;
-/**
- * Partial view of a placed scene object used by the cached draw path.
- *
- * @behavior Exposes the two keys, the model reference, the transform, the cached display list pointer, the
- *    resource key and flags, the bounds, the flag words, and the draw and update callbacks at their offsets.
+ * Actor seen by the cached display list draw.
+ * @behavior The draw callback MUST be set before the actor is drawn.
  */
 struct SceneObject {
-    u8 pad0;
-    s8 firstKey;
-    s8 secondKey;
-    u8 pad3[0x11];
-    SceneModelRef *model;
-    u8 pad18[0x5C];
-    f32 transform[16];
-    u8 padB4[0xC];
-    Gfx *cached;
-    s32 resource;
-    u8 padC8[8];
-    s32 resourceFlags;
-    u8 padD4[0x14];
-    Box bounds;
-    u32 flags;
-    u8 pad104[0x6C];
-    s32 behaviorFlags;
-    u8 pad174[0x108];
-    void (*draw)(struct SceneObject *, void *, struct DrawContext *);
-    u8 pad280[0xC];
-    void (*update)(struct SceneObject *, void *);
+    u8 kind; /* actor kind */
+    s8 firstKey; /* model variant */
+    s8 secondKey; /* shadow model variant */
+    s8 renderPass; /* texture pass */
+    s16 modelIndex; /* object type */
+    CVector3 position; /* world position */
+    CGameRegion *region; /* region the actor stands in */
+    struct ActorDefinitionHeader *definition; /* actor definition */
+    CVector3 velocity; /* velocity */
+    CVector3 current; /* current position */
+    void *instanceBelow; /* actor stood upon */
+    s32 collisionFlags; /* collision result flags */
+    s32 groundMaterial; /* material of the ground */
+    f32 groundHeight; /* height of the ground */
+    CVector3 groundNormal; /* normal of the ground */
+    CVector3 scale; /* model scale */
+    CQuatern groundRotation; /* rotation onto the ground */
+    f32 yaw; /* heading */
+    f32 collisionYOffset; /* collision height offset */
+    f32 transform[16]; /* world matrix */
+    void *drawMatrices; /* matrix buffer of this frame */
+    void *lastFrameDrawMatrices; /* matrix buffer of the previous frame */
+    void *shadow; /* shadow matrix */
+    Gfx *cached; /* cached display list */
+    s32 resource; /* model resource key */
+    s32 resourceKey; /* object info key */
+    s32 animationKey; /* animation set key */
+    s32 resourceFlags; /* model resource size */
+    s32 resourceAlignment; /* object info size */
+    s32 resourceHandle; /* current model number */
+    s32 resourceState; /* current model key */
+    s32 resourceWindow; /* current model size */
+    u16 type; /* type flag */
+    u8 animationCount; /* number of animations */
+    u8 modelCount; /* number of models */
+    Box bounds; /* world-space bounds */
+    u32 flags; /* actor flags */
+    CGameAnimateState_t currentTrack; /* playing animation */
+    CGameAnimateState_t blendTrack; /* animation blended from */
+    s16 blendLength; /* blend duration */
+    f32 blender; /* blend weight */
+    f32 blendPosition; /* blend progress */
+    u8 blendStart; /* first blend frame */
+    u8 blendFinish; /* last blend frame */
+    u8 shadowAlpha; /* shadow opacity */
+    u8 activeSwooshes; /* ribbons holding the actor */
+    Shared_ParticleLighting lighting[2] __attribute__((aligned(8))); /* per buffer lights */
+    ActorBoneTwistState ai; /* AI state and callbacks */
 };
 /**
- * Minimal view of an actor definition used for interaction tests.
- *
- * @behavior Exposes the definition kind and the flag word at offset 0x14.
+ * AI mode entry an actor is attached to.
+ * @behavior Flag 0x10000 MUST refuse the interaction of a kind 1 actor.
  */
-typedef struct InteractionDescriptor { s32 kind; char pad4[0x10]; s32 flags; } InteractionDescriptor;
+typedef struct InteractionModeInfo {
+    s32 id; /* mode id */
+    void *enter; /* entry callback */
+    void *update; /* update callback */
+    struct CollisionInfo *collisionInfo; /* collision settings of the mode */
+    u8 pad10[0xC];
+    s32 flags; /* interaction flags */
+} InteractionModeInfo;
 /**
- * Minimal view of a linked actor used for interaction tests.
- *
- * @behavior Exposes the flag word at offset 0x1C and the linked word at 0x85C.
- */
-typedef struct InteractionLink { char pad0[0x1C]; s32 flags; char pad20[0x83C]; s32 linked; } InteractionLink;
-/**
- * Minimal view of an actor used by the interaction test.
- *
- * @behavior Exposes the actor kind, its definition descriptor, the flags, the attached link and the player link
- *    at their offsets.
+ * Actor tested for an interaction.
+ * @behavior The definition MUST NOT be null.
  */
 typedef struct InteractionActor {
-    u8 kind; char pad1[0x17]; InteractionDescriptor *descriptor;
-    char pad1C[0xE4]; s32 flags; char pad104[0x9C]; InteractionLink *attached;
-    char pad1A4[0x34]; InteractionLink *player;
+    struct LevelActor actor; /* the whole actor record */
 } InteractionActor;
 #endif

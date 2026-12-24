@@ -1496,5 +1496,5 @@ Returns: The stale entry, or NULL.
 ## Related
 
 - Uses: [manager](../../../Include/Common/manager.md), [osthread_s](../../../Include/Common/osthread_s.md), [runtime_declarations](../../../Include/Common/runtime_declarations.md), [small_records](../../../Include/Common/small_records.md), [vector4f](../../../Include/Common/vector4f.md), [weapon_marker_and_profile_views](../../../Include/Common/weapon_marker_and_profile_views.md), [Include/Engine/cache](../../../Include/Engine/cache.md), [types](../../../Include/types.md), [heap](heap.md), [Source/Engine/session](../session.md)
-- Used By: [gobjinst](../Instance/gobjinst.md), [simpinst](../Instance/simpinst.md), [Source/Engine/Instance/statinst](../Instance/statinst.md), [Source/Ovlgame/scene](../../Ovlgame/scene.md)
+- Used By: [gobjinst](../Instance/gobjinst.md), [simpinst](../Instance/simpinst.md), [statinst](../Instance/statinst.md), [Source/Ovlgame/scene](../../Ovlgame/scene.md)
 - Related Blobs: none

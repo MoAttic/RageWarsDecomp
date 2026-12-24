@@ -268,8 +268,6 @@
     - Instance
       - [gobjinst_layouts](Include/Engine/Instance/gobjinst_layouts.md)
       - [insthdr_layouts](Include/Engine/Instance/insthdr_layouts.md)
-      - Statinst
-        - [statinst](Include/Engine/Instance/Statinst/statinst.md)
     - Unicol
       - [instcol_layouts](Include/Engine/Unicol/instcol_layouts.md)
       - Polycol

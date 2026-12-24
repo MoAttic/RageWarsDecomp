@@ -315,7 +315,7 @@ Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 
 - [actorresourceheader struct ActorResourceHeader](../Include/Common/actorresourceheader.md#struct-actorresourceheader): Section zero of a model resource.
 - [actorresourceheader struct ModelBoneRecord](../Include/Common/actorresourceheader.md#struct-modelbonerecord): Node record of model section five.
-- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): Leading part of an actor's AI state, starting at LevelActor::behaviorFlags.
+- [actorresourceheader struct ActorBoneTwistState](../Include/Common/actorresourceheader.md#struct-actorbonetwiststate): AI state of an actor, starting at LevelActor::behaviorFlags.
 - [actorresourceheader struct Scratch](../Include/Common/actorresourceheader.md#struct-scratch): Scratch area for matrix and vector math.
 - [actorresourceheader struct Camera](../Include/Common/actorresourceheader.md#struct-camera): Draw settings seen by the projected model pass.
 - [actorresourceheader struct AnimInfo](../Include/Common/actorresourceheader.md#struct-animinfo): Prepared animation sample of one model pose.
@@ -2381,20 +2381,11 @@ Page: [mutex_layouts](../Include/Engine/Cache/mutex_layouts.md)
 
 - [mutex_layouts struct Object](../Include/Engine/Cache/mutex_layouts.md#struct-object): A recursive style lock made of a message queue, its slot and a depth count.
 
-## Include/Engine/Instance/Statinst/statinst.h
-
-Page: [Include/Engine/Instance/Statinst/statinst](../Include/Engine/Instance/Statinst/statinst.md)
-
-- [Include/Engine/Instance/Statinst/statinst struct OwnerStaticInstanceDrawGeometryVariant](../Include/Engine/Instance/Statinst/statinst.md#struct-ownerstaticinstancedrawgeometryvariant): View of a static instance used to draw a geometry variant.
-- [Include/Engine/Instance/Statinst/statinst struct ResourceBinding](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcebinding): Shared layout of the static instances that bind a resource.
-- [Include/Engine/Instance/Statinst/statinst struct ResourceFadeDefinition](../Include/Engine/Instance/Statinst/statinst.md#struct-resourcefadedefinition): Definition fields that select a near or far variant.
-
 ## Include/Engine/Instance/gobjinst.h
 
 Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)
 
-- [gobjinst struct BoneTwistAxis](../Source/Engine/Instance/gobjinst.md#struct-bonetwistaxis): Twist axis of a bone.
-- [gobjinst struct MenuPanelRoot](../Source/Engine/Instance/gobjinst.md#struct-menupanelroot): Root record of a menu panel.
+- [gobjinst struct MenuPanelRoot](../Source/Engine/Instance/gobjinst.md#struct-menupanelroot): Actor seen by the animated model request.
 - [gobjinst struct ActorAnimationEventTable](../Source/Engine/Instance/gobjinst.md#struct-actoranimationeventtable): Animation event table of an actor.
 - [gobjinst struct Table](../Source/Engine/Instance/gobjinst.md#struct-table): Table of packed vertex deltas.
 - [gobjinst struct ActorInstanceHeader](../Source/Engine/Instance/gobjinst.md#struct-actorinstanceheader): Header of an actor instance.
@@ -2407,11 +2398,9 @@ Page: [gobjinst](../Source/Engine/Instance/gobjinst.md)
 Page: [gobjinst_layouts](../Include/Engine/Instance/gobjinst_layouts.md)
 
 - [gobjinst_layouts struct Shared_FrameProfile](../Include/Engine/Instance/gobjinst_layouts.md#struct-shared_frameprofile): Timing record of one profiled frame section.
-- [gobjinst_layouts struct SceneModelRef](../Include/Engine/Instance/gobjinst_layouts.md#struct-scenemodelref): Minimal view of a scene object's model.
-- [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): Partial view of a placed scene object used by the cached draw path.
-- [gobjinst_layouts struct InteractionDescriptor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactiondescriptor): Minimal view of an actor definition used for interaction tests.
-- [gobjinst_layouts struct InteractionLink](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionlink): Minimal view of a linked actor used for interaction tests.
-- [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): Minimal view of an actor used by the interaction test.
+- [gobjinst_layouts struct SceneObject](../Include/Engine/Instance/gobjinst_layouts.md#struct-sceneobject): Actor seen by the cached display list draw.
+- [gobjinst_layouts struct InteractionModeInfo](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionmodeinfo): AI mode entry an actor is attached to.
+- [gobjinst_layouts struct InteractionActor](../Include/Engine/Instance/gobjinst_layouts.md#struct-interactionactor): Actor tested for an interaction.
 
 ## Include/Engine/Instance/insthdr.h
 
@@ -2423,11 +2412,9 @@ Page: [insthdr](../Source/Engine/Instance/insthdr.md)
 
 Page: [insthdr_layouts](../Include/Engine/Instance/insthdr_layouts.md)
 
-- [insthdr_layouts struct MeasureDefinition](../Include/Engine/Instance/insthdr_layouts.md#struct-measuredefinition): Definition record of an actor that the size measures read.
-- [insthdr_layouts struct MeasureResource](../Include/Engine/Instance/insthdr_layouts.md#struct-measureresource): Model resource that the size measures read.
-- [insthdr_layouts struct MeasureModel](../Include/Engine/Instance/insthdr_layouts.md#struct-measuremodel): Model of an actor that the size measures read.
-- [insthdr_layouts struct MeasureOwner](../Include/Engine/Instance/insthdr_layouts.md#struct-measureowner): Owner of an actor that the size measures read.
-- [insthdr_layouts struct MeasureObject](../Include/Engine/Instance/insthdr_layouts.md#struct-measureobject): Actor record that the size measures read.
+- [insthdr_layouts struct MeasureResource](../Include/Engine/Instance/insthdr_layouts.md#struct-measureresource): Model resource read for the reach of a kind 2 actor.
+- [insthdr_layouts struct MeasureModel](../Include/Engine/Instance/insthdr_layouts.md#struct-measuremodel): Model record of a kind 2 actor.
+- [insthdr_layouts struct MeasureObject](../Include/Engine/Instance/insthdr_layouts.md#struct-measureobject): Actor whose reach is measured.
 
 ## Include/Engine/Unicol/PLTFMCOL.h
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](gobjinst_layouts.md) | [Up](../../../Home.md) | [Next](Statinst/statinst.md)
+[Prev](gobjinst_layouts.md) | [Up](../../../Home.md) | [Next](../Unicol/instcol_layouts.md)
 
 # insthdr_layouts
 
@@ -8,29 +8,17 @@ Source: `Include/Engine/Instance/insthdr_layouts.h`
 
 ## Data
 
-### struct MeasureDefinition
-
-```c
-struct MeasureDefinition
-```
-
-Definition record of an actor that the size measures read.
-
-Behavior:
-
-- Holds the actor kind and three measure values at offsets 0x18, 0x2C and 0xF0.
-
 ### struct MeasureResource
 
 ```c
 struct MeasureResource
 ```
 
-Model resource that the size measures read.
+Model resource read for the reach of a kind 2 actor.
 
 Behavior:
 
-- Holds the packed measure value at offset 0x14.
+- Consumers MUST expand packedValue as the high half of a float.
 
 ### struct MeasureModel
 
@@ -38,23 +26,11 @@ Behavior:
 struct MeasureModel
 ```
 
-Model of an actor that the size measures read.
+Model record of a kind 2 actor.
 
 Behavior:
 
-- Holds the model resource pointer at offset 0x30.
-
-### struct MeasureOwner
-
-```c
-struct MeasureOwner
-```
-
-Owner of an actor that the size measures read.
-
-Behavior:
-
-- Holds the redirect actor that stands in for the owner at offset 0x80C.
+- The resource pointer MUST be loaded before the reach is read.
 
 ### struct MeasureObject
 
@@ -62,11 +38,11 @@ Behavior:
 struct MeasureObject
 ```
 
-Actor record that the size measures read.
+Actor whose reach is measured.
 
 Behavior:
 
-- Holds the actor kind, its definition, its flag word, its model and its owner.
+- The definition MUST NOT be null.
 
 ## Functions
 
@@ -76,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [types](../../types.md)
+- Uses: [level_actor](../../Common/level_actor.md), [types](../../types.md)
 - Used By: [insthdr](../../../Source/Engine/Instance/insthdr.md)
 - Related Blobs: none

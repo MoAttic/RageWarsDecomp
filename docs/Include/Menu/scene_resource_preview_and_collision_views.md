@@ -101,5 +101,5 @@ None.
 ## Related
 
 - Uses: [gameplay_camera](../Common/gameplay_camera.md), [level_actor](../Common/level_actor.md), [objb](../Common/objb.md), [packed](../Common/packed.md), [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
-- Used By: [Include/Engine/Instance/Statinst/statinst](../Engine/Instance/Statinst/statinst.md), [pool](../../Source/Menu/Items/pool.md)
+- Used By: [pool](../../Source/Menu/Items/pool.md)
 - Related Blobs: none

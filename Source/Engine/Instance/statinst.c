@@ -548,15 +548,15 @@ int Statinst_FindPlacedPropIndex(void *wanted,int key) {
  * @param camera Not read.
  */
 void Statinst_RegisterGeometryResources(void *owner, void *camera) {
-    struct ResourceBinding *o = (struct ResourceBinding *) owner;
+    struct ObjA *o = (struct ObjA *) owner;
     void *geometryResource;
     CachedResource *ret2;
 
-    if (!(o->status & 0x40)) {
-        geometryResource = Statinst_AcquireGeometry(owner, o->variant);
+    if (!(o->flagsD8 & 0x40)) {
+        geometryResource = Statinst_AcquireGeometry(owner, o->type);
         if (geometryResource != 0) {
             Geometry_UnlockMaterialResources((void **) geometryResource);
-            ret2 = Cache_RequestPairedResource(0, o->registrationFlags | g_litGeometryResourceKeyFlags, geometryResource, (CachedResource *)o->resource, 8, owner, &g_Statinst_BuildLitGeometryResourceAddress, s_staticLitGeometryResourceTag, 0);
+            ret2 = Cache_RequestPairedResource(0, o->flagsD0 | g_litGeometryResourceKeyFlags, geometryResource, (CachedResource *)o->block, 8, owner, &g_Statinst_BuildLitGeometryResourceAddress, s_staticLitGeometryResourceTag, 0);
             if (ret2 != 0) {
                 Cache_UnlockResource(0, (s32)ret2);
             }
@@ -588,7 +588,7 @@ int Statinst_GetPropModelIndex(struct ObjA *object) {
  */
 s32 Statinst_GetPropGeometryIndex(struct ObjA *object) {
     void *linked = object->descriptor;
-    return ((struct ResourceFadeDefinition *)linked)->nearValue;
+    return ((StaticModelAnimationDescriptor *)linked)->key;
 }
 
 /**
@@ -613,9 +613,9 @@ void Statinst_DrawForGameMode(void *owner, void *camera) {
  * @param resourceBinding Static instance.
  */
 void Statinst_RefreshResourceUsage(void *resourceBinding) {
-    struct ResourceBinding *binding = resourceBinding;
-    if (!(binding->status & 0x40) && (binding->colorFrame != (u8)g_gameFrameCounter)) {
-        Cache_TouchResourceByKey(0, binding->registrationFlags | g_litGeometryResourceKeyFlags);
+    struct ObjA *binding = resourceBinding;
+    if (!(binding->flagsD8 & 0x40) && (binding->colorFrame != (u8)g_gameFrameCounter)) {
+        Cache_TouchResourceByKey(0, binding->flagsD0 | g_litGeometryResourceKeyFlags);
     }
 }
 
@@ -630,7 +630,7 @@ void Statinst_RefreshResourceUsage(void *resourceBinding) {
  * @return The next free slot, unchanged when no geometry is available.
  */
 s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource) {
-    struct ResourceBinding *o = (struct ResourceBinding *) prop;
+    struct ObjA *o = (struct ObjA *) prop;
     void *geometryResource;
     s32 *resourceCursor;
     CachedResource *ret2;
@@ -638,10 +638,10 @@ s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s
     resourceCursor = nextResource;
     geometryResource = Statinst_AcquireGeometry(prop, geometryVariant);
     if (geometryResource != 0) {
-        o->loadedResource = geometryResource;
+        o->renderState[2] = (s32)geometryResource;
         *resourceCursor = (s32) geometryResource;
         resourceCursor = Geometry_CollectMaterialResources(geometryResource, model, resourceCursor + 1);
-        ret2 = Cache_RequestPairedResource(0, o->registrationFlags | g_litGeometryResourceKeyFlags, geometryResource, (CachedResource *)o->resource, 8, prop, &g_Statinst_BuildLitGeometryResourceAddress, s_staticLitGeometryResourceTag, 1);
+        ret2 = Cache_RequestPairedResource(0, o->flagsD0 | g_litGeometryResourceKeyFlags, geometryResource, (CachedResource *)o->block, 8, prop, &g_Statinst_BuildLitGeometryResourceAddress, s_staticLitGeometryResourceTag, 1);
         if (ret2 != 0) {
             *resourceCursor = (s32)ret2;
             resourceCursor += 1;
@@ -676,10 +676,10 @@ int Statinst_AdvanceResourceKey(void) {
  */
 void Statinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair)
 {
-    struct ResourceBinding *binding = wanted;
+    struct ObjA *binding = wanted;
     s32 sourceGeometry;
     sourceGeometry = *(*resourcePair);
-    Cache_ReplaceResourcePairFirst(0, resourcePair, Lighting_BuildLitModel(sourceGeometry, *binding->resource, binding->runtimeState, (s32)binding->transform, 0, wanted));
+    Cache_ReplaceResourcePairFirst(0, resourcePair, Lighting_BuildLitModel(sourceGeometry, *(s32 *)binding->block, (u8 *)&binding->bounds, (s32)&binding->transform, 0, wanted));
 }
 
 /**
@@ -691,7 +691,7 @@ void Statinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair)
  * @param remaining Material pass passed to the geometry draw.
  * @param key Model variant index.
  */
-void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner, s32 drawContext, s32 remaining, s32 key) {
+void Statinst_DrawGeometryVariant(struct ObjA *owner, s32 drawContext, s32 remaining, s32 key) {
     void *instance;
     CachedResource *resource;
     LitModelResourceHeader *header;
@@ -701,7 +701,7 @@ void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner,
     if (instance == 0) {
         return;
     }
-    resource = Cache_RequestPairedResource(0, owner->flagsD0 | g_litGeometryResourceKeyFlags, instance, (CachedResource *)owner->resourceDescriptor, 8, owner, &g_Statinst_BuildLitGeometryResourceAddress,
+    resource = Cache_RequestPairedResource(0, owner->flagsD0 | g_litGeometryResourceKeyFlags, instance, (CachedResource *)(s32)owner->block, 8, owner, &g_Statinst_BuildLitGeometryResourceAddress,
         s_staticLitGeometryResourceTag, 0);
     if (resource != 0) {
         Cache_MarkResourceInUse(0, (s32)resource);
@@ -718,9 +718,9 @@ void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner,
             data = (char *)&header->vertexColorOffset;
         }
         if (g_menuModelFillEnabled != 0) {
-            Geometry_DrawModelResource(instance, owner->transform, 0, 0, data, remaining);
+            Geometry_DrawModelResource(instance, &owner->transform, 0, 0, data, remaining);
         } else {
-            Geometry_QueueModelInstance(instance, owner->transform, 0, 0, data, remaining);
+            Geometry_QueueModelInstance(instance, &owner->transform, 0, 0, data, remaining);
         }
         Cache_UnlockResource(0, (s32)resource);
     }
@@ -737,12 +737,12 @@ void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner,
  */
 int Statinst_SelectDistanceVariant(void *object) {
     LevelActor *actor = object;
-    struct ResourceFadeDefinition *nested = (struct ResourceFadeDefinition *)actor->definition;
+    StaticModelAnimationDescriptor *nested = (StaticModelAnimationDescriptor *)actor->definition;
     if ((u32)actor->resourceState <
-        nested->threshold * 2) {
-        return nested->nearValue;
+        nested->period * 2) {
+        return nested->key;
     }
-    return nested->farValue;
+    return nested->key2;
 }
 
 /**
@@ -756,13 +756,13 @@ s8 Statinst_SelectGameModeVariant(LevelActor *actor) {
     void *definition;
 
     if (g_gameSettings.local != 0) {
-        return ((struct ResourceFadeDefinition *)actor->definition)->nearValue;
+        return ((StaticModelAnimationDescriptor *)actor->definition)->key;
     }
     definition = actor->definition;
-    if ((u32)actor->resourceState < ((struct ResourceFadeDefinition *)definition)->threshold * 2) {
-        return ((struct ResourceFadeDefinition *)definition)->nearValue;
+    if ((u32)actor->resourceState < ((StaticModelAnimationDescriptor *)definition)->period * 2) {
+        return ((StaticModelAnimationDescriptor *)definition)->key;
     }
-    return ((struct ResourceFadeDefinition *)definition)->farValue;
+    return ((StaticModelAnimationDescriptor *)definition)->key2;
 }
 
 /* STATINST_UPDATEDISTANCEFADE_DATA.CPP */

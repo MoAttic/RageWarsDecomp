@@ -19,7 +19,6 @@
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Common/approachlocation.h"
 #include "System/engine_data_source.h"
-typedef struct OwnerStaticInstanceDrawGeometryVariant OwnerStaticInstanceDrawGeometryVariant;
 extern s32 g_gameFrameCounter;
 extern f32 g_staticObjectFadeThresholdAndAlpha[];
 /* The resource tag string every static placed object reads; each version names the same text differently. */
@@ -32,55 +31,6 @@ extern char s_staticGeometryResourceTag[];
 #elif defined(VERSION_US_REV1)
 extern char s_staticPropResourceTag[];
 #endif
-/**
- * View of a static instance used to draw a geometry variant.
- *
- * @behavior Exposes the resource descriptor, the transform, the lit resource key flags and the color frame at
- *    their offsets.
- */
-struct OwnerStaticInstanceDrawGeometryVariant {
-    char pad0[0x20];
-    s32 resourceDescriptor;
-    char pad24[4];
-    char transform[168];
-    s32 flagsD0;
-    char padD4[6];
-    u8 colorFrame;
-};
-/* Shared object layout established by resource-binding consumers. */
-/**
- * Shared layout of the static instances that bind a resource.
- *
- * @behavior Exposes the variant, the resource descriptor, the transform, the loaded resource, the runtime
- *    lighting state, the registration flags, the status flags and the color frame.
- */
-struct ResourceBinding {
-    u8 padding000[1];
-    s8 variant; /* 0x01 */
-    u8 padding002[0x1E];
-    s32 *resource; /* 0x20: loaded resource descriptor */
-    u8 padding024[4];
-    u8 transform[140]; /* 0x28 */
-    void *loadedResource; /* 0xB4 */
-    u8 runtimeState[24]; /* 0xB8 */
-    s32 registrationFlags; /* 0xD0 */
-    u8 padding0D4[4];
-    u16 status; /* 0xD8 */
-    u8 colorFrame; /* 0xDA */
-};
-/* Actor resource fade selects the near/far value using its frame threshold. */
-/**
- * Definition fields that select a near or far variant.
- *
- * @behavior Exposes the near value, the far value and the frame threshold that chooses between them.
- */
-struct ResourceFadeDefinition {
-    u8 padBeforeNearValue[0xE];
-    s8 nearValue; /* 0xE */
-    s8 farValue; /* 0xF */
-    u8 padBeforeThreshold[0x14];
-    u32 threshold; /* 0x24 */
-};
 struct LevelActor;
 extern int Statinst_SelectDistanceVariant(void *object);
 extern void Statinst_RefreshResourceUsage(void *resourceBinding);
