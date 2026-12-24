@@ -14,11 +14,11 @@ Source: `Include/Ai/cbarrel.h`, `Source/Ai/cbarrel.c`
 struct Tracker
 ```
 
-The tracker of an actor that aims at targets.
+The tracker of an actor that aims at targets, laid over the actor motion state.
 
 Behavior:
 
-- An actor's tracker holds its mode, whether targeting is off and the actor it belongs to.
+- Aiming updates MUST keep their lock, anchor and home state here between frames.
 
 ### struct BarrelTargetInfo
 

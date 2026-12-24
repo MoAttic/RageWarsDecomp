@@ -3,37 +3,93 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/route_chase_records.h"
-/* Tracker offsets retained from the folded AI record. Plan describes the aim
- * operation's fields in this same storage, rather than a route-chase bot. */
 /**
- * The tracker of an actor that aims at targets.
- * @behavior An actor's tracker holds its mode, whether targeting is off and the actor it belongs to.
+ * The tracker of an actor that aims at targets, laid over the actor motion state.
+ * @behavior Aiming updates MUST keep their lock, anchor and home state here between frames.
  */
 typedef struct Tracker {
+    /** Motion flags. @behavior Bit 0x80000 MUST limit anchor selection to a lock. */
     s32 flags;
+    /** Nonzero while the tracker is active. @behavior A zero value MUST stop classification. */
     s32 active;
-    u8 pad8[0x2C];
+    /** Words aiming does not read. @behavior Aiming MUST NOT depend on them. */
+    s32 wordsBeforeTable[9];
+    /** Motion table. @behavior Aiming MUST NOT change it. */
+    void *table;
+    /** Motion hooks. @behavior Aiming MUST NOT change them. */
+    void *hooks;
+    /** Behaviour mode. @behavior Mode 11 MUST allow the direct target to win over the anchor. */
     s8 mode;
-    u8 pad35[2];
+    /** Current action. @behavior Aiming MUST NOT change it. */
+    s8 action;
+    /** Team that owns the actor. @behavior Aiming MUST NOT change it. */
+    s8 ownerTeam;
+    /** Nonzero when targeting is off. @behavior Target selection MUST be skipped while set. */
     s8 targetingDisabled;
-    u8 pad38[0x30];
-    struct LevelActor *self;
-    CVector3 offset;
-    struct LevelActor *lockedTarget;
-    f32 targetTimer;
-    struct LevelActor *anchor;
-    u8 pad84[4];
-    struct LevelActor *target;
-    f32 angle;
-    f32 height;
-    s8 slot;
-    u8 pad95[7];
-    f32 homeYaw;
-    u8 padA0[0x10];
-    CVector3 homePos;
-    s32 homeRoom;
-    u8 padC0[0xE];
-    s8 team;
+    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
+    s32 wordBeforePathOptions;
+    /** Path options. @behavior Aiming MUST NOT change them. */
+    s32 pathOptions;
+    /** Motion timer. @behavior Aiming MUST NOT change it. */
+    f32 timer;
+    /** Time elapsed in the motion. @behavior Aiming MUST NOT change it. */
+    f32 elapsed;
+    /** Motion position. @behavior Aiming MUST NOT change it. */
+    CVector3 position;
+    /** Carried displacement. @behavior Aiming MUST NOT change it. */
+    CVector3 carried;
+    /** Motion height. @behavior Aiming MUST NOT change it. */
+    f32 motionHeight;
+    /** Motion speed. @behavior Aiming MUST NOT change it. */
+    f32 speed;
+    /** Actor that tracks. @behavior MUST be the owner of this tracker. */
+    struct LevelActor *self; /* 0x68 */
+    /** Offset applied to the goal. @behavior Goal resolving MAY add it. */
+    CVector3 offset; /* 0x6C */
+    /** Actor locked onto. @behavior MAY be null. */
+    struct LevelActor *lockedTarget; /* 0x78 */
+    /** Time left on the lock. @behavior A positive value MUST count down and then release the lock. */
+    f32 targetTimer; /* 0x7C */
+    /** Target picked by sight. @behavior MAY be null. */
+    struct LevelActor *anchor; /* 0x80 */
+    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
+    s32 wordBeforeTarget;
+    /** Target given to the tracker. @behavior MAY be null. */
+    struct LevelActor *target; /* 0x88 */
+    /** Steering angle. @behavior Goal resolving MUST update it. */
+    f32 angle; /* 0x8C */
+    /** Steering height. @behavior Goal resolving MUST update it. */
+    f32 height; /* 0x90 */
+    /** First byte of the route cursor. @behavior Route lookups MUST take its address. */
+    s8 slot; /* 0x94 */
+    /** Route index. @behavior Route updates MAY change it. */
+    u8 route;
+    /** Start point of the route. @behavior Route updates MAY change it. */
+    u16 routeStart;
+    /** Destination point of the route. @behavior Route updates MAY change it. */
+    u16 routeDestination;
+    /** Halfword aiming does not read. @behavior Aiming MUST NOT depend on it. */
+    u16 halfBeforeHomeYaw;
+    /** Heading to return to. @behavior The home goal MUST turn toward it. */
+    f32 homeYaw; /* 0x9C */
+    /** Base position of the motion. @behavior Aiming MUST NOT change it. */
+    CVector3 base;
+    /** Word aiming does not read. @behavior Aiming MUST NOT depend on it. */
+    s32 wordBeforeHome;
+    /** Position to return to. @behavior The home goal MUST aim at it. */
+    CVector3 homePos; /* 0xB0 */
+    /** Room of the home position. @behavior Visibility tests MUST use it. */
+    s32 homeRoom; /* 0xBC */
+    /** Bytes aiming does not read. @behavior Aiming MUST NOT depend on them. */
+    u8 bytesBeforeContactTeam[10];
+    /** Team of the last contact. @behavior Aiming MUST NOT change it. */
+    s8 contactTeam;
+    /** Nonzero while an action waits. @behavior Aiming MUST NOT change it. */
+    s8 actionPending;
+    /** Halfword aiming does not read. @behavior Aiming MUST NOT depend on it. */
+    u16 halfBeforeTeam;
+    /** Team the tracker serves. @behavior Anchor selection MUST only run on the matching turn. */
+    s8 team; /* 0xCE */
 } Tracker;
 
 /**

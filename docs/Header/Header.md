@@ -109,7 +109,7 @@ Page: [Include/Ai/Weapon/weapon](../Include/Ai/Weapon/weapon.md)
 
 Page: [cbarrel](../Source/Ai/cbarrel.md)
 
-- [cbarrel struct Tracker](../Source/Ai/cbarrel.md#struct-tracker): The tracker of an actor that aims at targets.
+- [cbarrel struct Tracker](../Source/Ai/cbarrel.md#struct-tracker): The tracker of an actor that aims at targets, laid over the actor motion state.
 - [cbarrel struct BarrelTargetInfo](../Source/Ai/cbarrel.md#struct-barreltargetinfo): What a tracker knows about its target.
 
 ## Include/Ai/cbarrel_layouts.h
