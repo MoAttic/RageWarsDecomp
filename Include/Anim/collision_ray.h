@@ -35,7 +35,7 @@ typedef struct EntryC EntryC;
 struct ElementE8 {
     s8 state; /* 0x00: placement state */
     s8 type; /* 0x01: object type */
-    u16 unusedAfterType; /* 0x02: not read by collision code */
+    u8 pad02[2]; /* 0x02: reset by Insthdr_ResetInstanceRenderIndices, not read by collision code */
     u16 id; /* 0x04: placement id */
     CVector3 position; /* 0x08: world position */
     void *segment; /* 0x14: segment of the object */
@@ -112,7 +112,8 @@ struct EntryC;
 struct EntryC {
     void **resource; /* model resource of the entry */
     CQuatern *rect; /* ground rectangle as minimum x, minimum z, maximum x, maximum z */
-    s32 reservedWord; /* not read by collision code */
+    s16 gridX; /* streamed cell x of the world sector, not read by collision code */
+    s16 gridZ; /* streamed cell z of the world sector, not read by collision code */
 };
 
 struct CollisionShapeDefinition;
@@ -259,7 +260,7 @@ struct ModelF0;
  * @behavior Ray tests walk the element count and the elements of a model through this layout.
  */
 struct ModelF0 {
-    s32 reservedWord; /* not read by collision code */
+    s32 size; /* bytes per element record, not read by collision code */
     s32 count; /* number of elements */
     ElementE8 elements[1]; /* element records */
 };
@@ -275,7 +276,7 @@ typedef struct CollisionVertex {
     f32 x; /* 0x00: x in trace space */
     f32 y; /* 0x04: y in trace space */
     f32 z; /* 0x08: z in trace space */
-    f32 untouched[3]; /* 0x0C: no collision routine reads or writes these words */
+    u8 pad0C[0xC]; /* 0x0C: not read or written by collision code */
     u32 clipFlags; /* 0x18: clip planes the vertex is outside of */
     s16 *position; /* 0x1C: compressed model position */
 } CollisionVertex;
