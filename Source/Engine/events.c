@@ -17,7 +17,6 @@
 
 /* EVENTS_DELIVERCONTACTEFFECT.CPP */
 
-typedef struct ContactNode ContactNode;
 #include "Engine/events_layouts.h"
 #include "Rsp/random_direction_and_affine_math.h"
 /**
@@ -54,7 +53,7 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
     LevelActor *actor;
     LevelActor *objects;
     void *other;
-    ContactNode *node;
+    Player *node;
     Shared_World *world = &g_world;
     if (world->mode != 4 && (g_effectCallbackFlags[effect].flags & 0x10) == 0) {
         return;
@@ -181,8 +180,8 @@ s32 Events_CanDamageActor(DamageActor *source, DamageActor *target) {
  * @param shield Shield to test.
  * @return 1 for effect kind 4 or 5, otherwise 0.
  */
-static inline s32 isReflectShield(ReactionShield *shield) {
-    if (shield->effectKind == 4 || shield->effectKind == 5) {
+static inline s32 isReflectShield(Shield *shield) {
+    if ((u8)shield->effectKind == 4 || (u8)shield->effectKind == 5) {
         return 1;
     }
     return 0;
@@ -191,9 +190,9 @@ static inline s32 isReflectShield(ReactionShield *shield) {
 /**
  * Shows the spark and event clips of a hit deflected by a reflecting shield.
  *
- * @behavior Does nothing without a player display. Otherwise it takes the player of target, turns the mirrored impulse into that player's view, spawns effect 233 on target above the hit point (size 3 for kind 5, else 1) and starts group 3 event clips at the player's sound base plus 320.
+ * @behavior Does nothing without a player camera. Otherwise it takes the player of target, turns the mirrored impulse into that player's view, spawns effect 233 on target above the hit point (size 3 for kind 5, else 1) and starts group 3 event clips at the player's sound base plus 320.
  * @param target Actor the effect is spawned on.
- * @param player Player tested for a display, then replaced by the target's player.
+ * @param player Player tested for a camera, then replaced by the target's player.
  * @param position Point of contact.
  * @param impulse Impulse of the hit, used for the spark direction.
  * @param effectKind Shield impact variant, 4 or 5.
@@ -204,15 +203,15 @@ static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *pl
     CVector3 zero;
     CQuatern rotation;
     s32 hit[2];
-    if (player->display) {
+    if (player->camera) {
         player = target->player;
         localImpulse.x = -impulse.x;
         localImpulse.y = impulse.y;
         localImpulse.z = impulse.z;
         Player_TransformPointByViewOrOwnerMatrix((s32)player, &localImpulse.x);
-        localImpulse.x -= player->display->origin.x;
-        localImpulse.y -= player->display->origin.y;
-        localImpulse.z -= player->display->origin.z;
+        localImpulse.x -= player->camera->position.x;
+        localImpulse.y -= player->camera->position.y;
+        localImpulse.z -= player->camera->position.z;
         rotation = Graphu64_BuildDirectionQuaternion(&localImpulse.x);
         InstHdr_CopyActorPositionAndModel((LevelActor *)target, position,
                          &effectPosition, hit, 0, 1);
@@ -243,7 +242,7 @@ static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *pl
  * @note The names sourceObject and targetObject are the reverse of the attack direction.
  */
 void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse,
-                      s32 applyTurn, ReactionShield *shield, u32 hitFlags) {
+                      s32 applyTurn, Shield *shield, u32 hitFlags) {
     ReactionActor *source = (ReactionActor *)sourceObject;
     ReactionActor *target = (ReactionActor *)targetObject;
     s32 absorb = absorbImpulse;
@@ -251,19 +250,19 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
     if (target->category == 1) {
         DamageActor *victim = (DamageActor *)target;
         target->eventFlags |= 0x8000;
-        if ((source->flags & 0x300000) && source->player->display) {
+        if ((source->flags & 0x300000) && source->player->camera) {
             if (target->effectFlags & 0x4000) {
-                Gsky_StartScaledShake((GameplayCamera *)source->player->display, k_damagePrimaryShakeLevel,
+                Gsky_StartScaledShake(source->player->camera, k_damagePrimaryShakeLevel,
                                  100.0f, k_damagePrimaryShakeLevel, k_damagePrimaryShakeScale, 1, position);
             } else if (target->effectFlags & 0x2000) {
-                Gsky_StartScaledShake((GameplayCamera *)source->player->display, k_damageSecondaryShakeLevel,
+                Gsky_StartScaledShake(source->player->camera, k_damageSecondaryShakeLevel,
                                  50.0f, k_damageSecondaryShakeLevel, k_damageSecondaryShakeScale, 1, position);
             }
         }
         if (absorb) {
             if (shield && (victim->flags & 0x300000) &&
                 isReflectShield(shield)) {
-                applyShieldReaction(target, victim->player, position, impulse, shield->effectKind);
+                applyShieldReaction(target, victim->player, position, impulse, (u8)shield->effectKind);
             }
             impulse.x = 0.0f; impulse.y = 0.0f; impulse.z = 0.0f;
         }

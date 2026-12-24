@@ -2477,13 +2477,10 @@ Page: [events](../Source/Engine/events.md)
 
 Page: [events_layouts](../Include/Engine/events_layouts.md)
 
-- [events_layouts struct ContactNode](../Include/Engine/events_layouts.md#struct-contactnode): Node of the chained player list that contact effects walk.
 - [events_layouts struct DamageDefinition](../Include/Engine/events_layouts.md#struct-damagedefinition): Definition of an actor as the damage code reads it.
-- [events_layouts struct DamageActor](../Include/Engine/events_layouts.md#struct-damageactor): Actor as the damage code reads it.
-- [events_layouts struct ReactionDisplay](../Include/Engine/events_layouts.md#struct-reactiondisplay): Display of a player as the hit reaction reads it.
+- [events_layouts struct DamageActor](../Include/Engine/events_layouts.md#struct-damageactor): Actor or effect as the damage code reads it.
 - [events_layouts struct ReactionPlayer](../Include/Engine/events_layouts.md#struct-reactionplayer): Player as the hit reaction reads it.
 - [events_layouts struct ReactionActor](../Include/Engine/events_layouts.md#struct-reactionactor): Actor as the hit reaction reads it.
-- [events_layouts struct ReactionShield](../Include/Engine/events_layouts.md#struct-reactionshield): Shield as the hit reaction reads it.
 - [events_layouts struct PushScale](../Include/Engine/events_layouts.md#struct-pushscale): Impulse scale of a radial push.
 
 ## Include/Engine/geometry.h

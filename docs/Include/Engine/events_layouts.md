@@ -8,18 +8,6 @@ Source: `Include/Engine/events_layouts.h`
 
 ## Data
 
-### struct ContactNode
-
-```c
-struct ContactNode
-```
-
-Node of the chained player list that contact effects walk.
-
-Behavior:
-
-- Holds the link to the next node at offset 0x16E0.
-
 ### struct DamageDefinition
 
 ```c
@@ -30,7 +18,7 @@ Definition of an actor as the damage code reads it.
 
 Behavior:
 
-- Holds the definition kind.
+- Lets the damage rules choose by the kind of the actor definition.
 
 ### struct DamageActor
 
@@ -38,23 +26,11 @@ Behavior:
 struct DamageActor
 ```
 
-Actor as the damage code reads it.
+Actor or effect as the damage code reads it.
 
 Behavior:
 
-- Holds the actor category and kind, its definition, team, flag word, property table, owner and player.
-
-### struct ReactionDisplay
-
-```c
-struct ReactionDisplay
-```
-
-Display of a player as the hit reaction reads it.
-
-Behavior:
-
-- Holds the origin of the player's view at offset 0x128.
+- Views a level actor or particle through the fields that the damage rules test.
 
 ### struct ReactionPlayer
 
@@ -66,7 +42,7 @@ Player as the hit reaction reads it.
 
 Behavior:
 
-- Holds the player display and the sound base number.
+- Gives the reaction the camera to shake and the sound base of the hit player.
 
 ### struct ReactionActor
 
@@ -78,19 +54,7 @@ Actor as the hit reaction reads it.
 
 Behavior:
 
-- Holds the actor category, position, definition, velocity, turn, flag word, event and effect flags, and its player.
-
-### struct ReactionShield
-
-```c
-struct ReactionShield
-```
-
-Shield as the hit reaction reads it.
-
-Behavior:
-
-- Holds the impact response variant, 4 or 5, at offset 0x66.
+- Views a level actor through the fields that the knockback and feedback code uses.
 
 ### struct PushScale
 
@@ -102,7 +66,7 @@ Impulse scale of a radial push.
 
 Behavior:
 
-- Holds the signed impulse byte of the damage packet in a word.
+- Passes the signed impulse byte of a damage packet as one word.
 
 ## Functions
 
@@ -112,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [vector](../Common/vector.md), [types](../types.md)
+- Uses: [gameplay_camera](../Common/gameplay_camera.md), [sharedplayer](../Common/sharedplayer.md), [vector](../Common/vector.md), [vector4f](../Common/vector4f.md), [types](../types.md)
 - Used By: [events](../../Source/Engine/events.md)
 - Related Blobs: none

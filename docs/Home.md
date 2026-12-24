@@ -259,7 +259,7 @@
 - Engine
   - [cache](Include/Engine/cache.md): 1 type, 0 functions
   - [debug_value_labels](Include/Engine/debug_value_labels.md): 2 types, 0 functions
-  - [events_layouts](Include/Engine/events_layouts.md): 8 types, 0 functions
+  - [events_layouts](Include/Engine/events_layouts.md): 5 types, 0 functions
   - [geometry_layouts](Include/Engine/geometry_layouts.md): 1 type, 0 functions
   - [light_volume_lookup](Include/Engine/light_volume_lookup.md): 1 type, 0 functions
   - [lighting_layouts](Include/Engine/lighting_layouts.md): 1 type, 0 functions

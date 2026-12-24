@@ -262,7 +262,7 @@ Note: The parameter names are the reverse of the roles. Dealers of other categor
 ### isReflectShield
 
 ```c
-static inline s32 isReflectShield(ReactionShield *shield);
+static inline s32 isReflectShield(Shield *shield);
 ```
 
 Tests whether a shield is one of the two reflecting impact variants.
@@ -287,12 +287,12 @@ Shows the spark and event clips of a hit deflected by a reflecting shield.
 
 Behavior:
 
-- Does nothing without a player display. Otherwise it takes the player of target, turns the mirrored impulse into that player's view, spawns effect 233 on target above the hit point (size 3 for kind 5, else 1) and starts group 3 event clips at the player's sound base plus 320.
+- Does nothing without a player camera. Otherwise it takes the player of target, turns the mirrored impulse into that player's view, spawns effect 233 on target above the hit point (size 3 for kind 5, else 1) and starts group 3 event clips at the player's sound base plus 320.
 
 Parameters:
 
 - `target`: Actor the effect is spawned on.
-- `player`: Player tested for a display, then replaced by the target's player.
+- `player`: Player tested for a camera, then replaced by the target's player.
 - `position`: Point of contact.
 - `impulse`: Impulse of the hit, used for the spark direction.
 - `effectKind`: Shield impact variant, 4 or 5.
@@ -300,7 +300,7 @@ Parameters:
 ### Events_ApplyDamageReaction
 
 ```c
-void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse, s32 applyTurn, ReactionShield *shield, u32 hitFlags);
+void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 absorbImpulse, CVector3 position, CVector3 impulse, s32 applyTurn, Shield *shield, u32 hitFlags);
 ```
 
 Applies the feedback of a landed hit: dealer hit flag, victim camera shake, shield spark and knockback.
