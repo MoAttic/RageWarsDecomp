@@ -41,7 +41,7 @@
  */
 void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect) {
     AiTarget *target = aiTarget;
-    Playerai_DispatchWeaponFireEffect(target->player, effect);
+    Playerai_DispatchWeaponFireEffect(target->record.linkedPlayer, effect);
 }
 
 /**

@@ -54,13 +54,13 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
     AiController *peer_state;
     s32 value;
 
-    state = actor->player->controller;
+    state = actor->record.linkedPlayer->controller;
     peer = state->target;
     if (peer == 0) {
         Nav_RunBehaviorHandler(state);
         return;
     }
-    peer_state = peer->player->controller;
+    peer_state = peer->record.linkedPlayer->controller;
     value = peer_state->current;
     if (value != state->fallback) {
         state->fallback = value;
@@ -80,7 +80,7 @@ void Nav_UpdateTargetRouteFollow(void *actorObject)
  * @param pThis Player view whose AI controller is reset.
  */
 void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
-    AiController *controller = pThis->player->controller;
+    AiController *controller = pThis->record.linkedPlayer->controller;
     controller->handlerIndex = 0;
     Scaled_ResetBehaviorState(controller);
     controller->behaviorResetFlag = 0;
@@ -96,12 +96,12 @@ void Nav_ResetTargetFollowStateEu(AiTarget *pThis) {
  * @param pThis Player view whose AI controller is updated.
  */
 void Nav_UpdateTargetRouteFollowEu(AiTarget *pThis) {
-    AiController *controller = pThis->player->controller;
+    AiController *controller = pThis->record.linkedPlayer->controller;
     s32 current;
     if (controller->target == 0) {
         Nav_RunBehaviorHandler(controller);
     } else {
-        current = controller->target->player->controller->current;
+        current = controller->target->record.linkedPlayer->controller->current;
         if (current != controller->fallback) {
             controller->fallback = current;
         }

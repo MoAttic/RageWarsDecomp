@@ -14,71 +14,11 @@ Source: `Include/Common/ai_behaviour_types.h`
 struct Behaviour
 ```
 
-No docblock yet.
+Behaviour a computer player is running: the leading words of its behaviour table entry.
 
 Behavior:
 
-- Behaviour object of a player. Holds the update callback word at offset 0x8.
-
-### struct PitchProfile
-
-```c
-struct PitchProfile
-```
-
-No docblock yet.
-
-Behavior:
-
-- Profile view used when computing target pitch. Exposes the scaled flag byte at offset 0x8F.
-
-### struct PitchModel
-
-```c
-struct PitchModel
-```
-
-No docblock yet.
-
-Behavior:
-
-- Model view used when computing target pitch. Exposes the model height at offset 0x12C.
-
-### struct PitchPlayer
-
-```c
-struct PitchPlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Player view used when computing target pitch. Exposes position, profile and model pointers and the transformed flag.
-
-### struct PitchTarget
-
-```c
-struct PitchTarget
-```
-
-No docblock yet.
-
-Behavior:
-
-- Target view used when computing target pitch. Exposes the targeted player pointer at offset 0x1D8.
-
-### struct PitchBrain
-
-```c
-struct PitchBrain
-```
-
-No docblock yet.
-
-Behavior:
-
-- Brain view used when computing target pitch. Holds the player and target pointers, current and previous angle, target position and distance.
+- Brain.behaviour points here; the frame update calls update when its address is nonzero.
 
 ### struct AiTarget
 
@@ -86,11 +26,11 @@ Behavior:
 struct AiTarget
 ```
 
-No docblock yet.
+Candidate target of a computer player, laid over the record of a player.
 
 Behavior:
 
-- Candidate target seen by an AI controller. Holds the position, a flag word where 0x300000 marks it targetable, and the player pointer.
+- Target selection reads record.pos, tests record.weaponFlags (0x300000 marks a player that may be targeted) and follows record.linkedPlayer to the player record.
 
 ### struct AiBehaviourEntry
 
@@ -98,11 +38,11 @@ Behavior:
 struct AiBehaviourEntry
 ```
 
-No docblock yet.
+One entry of an AI behaviour table.
 
 Behavior:
 
-- One entry of an AI behaviour table. Holds the behaviour id and its enter and update callback words.
+- Scaled_SetBehaviourState selects the entry whose id matches; an id of -1 ends the entry list.
 
 ### struct AiBehaviourTable
 
@@ -110,11 +50,11 @@ Behavior:
 struct AiBehaviourTable
 ```
 
-No docblock yet.
+Linked table of AI behaviours or weapon animations.
 
 Behavior:
 
-- Linked table of AI behaviours. Holds the next table pointer, a default animation and the array of behaviour entries.
+- Behaviour lookup walks entries and then next; weapon model changes read defaultAnimation.
 
 ### struct AiController
 
@@ -122,11 +62,11 @@ Behavior:
 struct AiController
 ```
 
-No docblock yet.
+State of one computer controlled player: route, targets, wheel rays, aim solver and action timers.
 
 Behavior:
 
-- State of one computer controlled player. Holds the current behaviour, route and target candidates, wheel ray measurements, aim and speed values, and action timers.
+- Navigation, targeting and aiming updates share this record; it is the storage that Brain names.
 
 ## Functions
 

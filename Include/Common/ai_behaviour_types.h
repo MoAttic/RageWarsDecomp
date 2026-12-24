@@ -11,194 +11,225 @@ typedef struct Behaviour Behaviour;
 struct AiBehaviourEntry;
 struct AiBehaviourTable;
 struct AiTarget;
-struct PitchModel;
-struct PitchPlayer;
-struct PitchProfile;
-struct PitchTarget;
-struct Player;
 struct Player;
 extern float g_difficultyAimAmountScale;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
-struct Behaviour;
 /**
- * @behavior Behaviour object of a player. Holds the update callback word at offset 0x8.
+ * Behaviour a computer player is running: the leading words of its behaviour table entry.
+ * @behavior Brain.behaviour points here; the frame update calls update when its address is nonzero.
  */
 struct Behaviour {
-    char pad0[8];
+    /** Behaviour id. */
+    s32 id;
+    /** Callback run when the behaviour is selected. */
+    RomCallbackWord enter;
+    /** Callback run every frame while the behaviour is selected. */
     RomCallbackWord update;
 };
-struct Behaviour;
-
-
-
-
 
 extern float g_difficultyAimHeightOffset;
-
-/**
- * @behavior Profile view used when computing target pitch. Exposes the scaled flag byte at offset 0x8F.
- */
-typedef struct PitchProfile { char pad00[0x8F]; u8 scaled; } PitchProfile;
-/**
- * @behavior Model view used when computing target pitch. Exposes the model height at offset 0x12C.
- */
-typedef struct PitchModel { char pad00[0x12C]; f32 height; } PitchModel;
-/**
- * @behavior Player view used when computing target pitch. Exposes position, profile and model pointers and the transformed flag.
- */
-typedef struct PitchPlayer {
-    char pad00[8]; CVector3 position; char pad14[0x5C4];
-    struct PitchProfile *profile; struct PitchModel *model;
-    char pad5E0[0xE70]; s32 transformed;
-} PitchPlayer;
-/**
- * @behavior Target view used when computing target pitch. Exposes the targeted player pointer at offset 0x1D8.
- */
-typedef struct PitchTarget { char pad00[0x1D8]; PitchPlayer *player; } PitchTarget;
-/**
- * @behavior Brain view used when computing target pitch. Holds the player and target pointers, current and previous angle, target position and distance.
- */
-typedef struct PitchBrain {
-    struct PitchPlayer *player; char pad04[0x60]; struct PitchTarget *target;
-    char pad68[0x1E0]; f32 angle, previousAngle; char pad250[8];
-    CVector3 targetPosition; f32 distance;
-} PitchBrain;
 extern f32 g_targetPitchDownAngle;
 extern f32 g_targetPitchUpAngle;
 
-
 #include "Common/aiprofile.h"
 /**
- * @behavior Candidate target seen by an AI controller. Holds the position, a flag word where 0x300000 marks it targetable, and the player pointer.
+ * Candidate target of a computer player, laid over the record of a player.
+ * @behavior Target selection reads record.pos, tests record.weaponFlags (0x300000 marks a player that may be
+ * targeted) and follows record.linkedPlayer to the player record.
  */
 typedef struct AiTarget {
-    u8 pad0[0x8];
-    CVector3 position; /* 0x8 */
-    u8 pad14[0xEC];
-    u32 flags; /* 0x100: 0x300000 = may be targeted */
-    u8 pad104[0xD4];
-    struct Player * player; /* 0x1D8 */
+    /** The targeted record. */
+    Player record;
 } AiTarget;
 /**
- * @behavior One entry of an AI behaviour table. Holds the behaviour id and its enter and update callback words.
+ * One entry of an AI behaviour table.
+ * @behavior Scaled_SetBehaviourState selects the entry whose id matches; an id of -1 ends the entry list.
  */
-typedef struct AiBehaviourEntry { s32 id; RomCallbackWord enter; RomCallbackWord update; u8 reserved[0x14]; } AiBehaviourEntry;
+typedef struct AiBehaviourEntry {
+    /** Behaviour id, or -1 at the end of the list. */
+    s32 id;
+    /** Callback run when the behaviour is selected. */
+    RomCallbackWord enter;
+    /** Callback run every frame while the behaviour is selected. */
+    RomCallbackWord update;
+    u8 pad0C[0x14];
+} AiBehaviourEntry;
 /**
- * @behavior Linked table of AI behaviours. Holds the next table pointer, a default animation and the array of behaviour entries.
+ * Linked table of AI behaviours or weapon animations.
+ * @behavior Behaviour lookup walks entries and then next; weapon model changes read defaultAnimation.
  */
-typedef struct AiBehaviourTable { struct AiBehaviourTable *next; u8 reserved[0xC]; s32 defaultAnimation; u8 pad14[0xC]; AiBehaviourEntry entries[1]; } AiBehaviourTable;
+typedef struct AiBehaviourTable {
+    /** Next table searched when an id is not found here, or null. */
+    struct AiBehaviourTable *next;
+    u8 pad04[0xC];
+    /** Animation given to the weapon model that uses this table. */
+    s32 defaultAnimation;
+    u8 pad14[0xC];
+    /** Entries, ended by an id of -1. */
+    AiBehaviourEntry entries[1];
+} AiBehaviourTable;
 /**
- * @behavior State of one computer controlled player. Holds the current behaviour, route and target candidates, wheel ray measurements, aim and speed values, and action timers.
+ * State of one computer controlled player: route, targets, wheel rays, aim solver and action timers.
+ * @behavior Navigation, targeting and aiming updates share this record; it is the storage that Brain names.
  */
 typedef struct AiController {
-    struct Player * player; /* 0x0 */
-    s32 current; /* 0x4 */
-    s32 previous; /* 0x8 */
-    s32 mode; /* 0xC: requested goal node of the route */
-    s32 fallback; /* 0x10: destination node of the route */
-    s32 queue[4]; /* 0x14 */
+    /** Controlled player. */
+    struct Player * player;
+    /** Node the player is at. */
+    s32 current;
+    /** Node the player was at before. */
+    s32 previous;
+    /** Requested goal node of the route. */
+    s32 mode;
+    /** Destination node of the route. */
+    s32 fallback;
+    /** Queued route nodes, -1 when empty. */
+    s32 queue[4];
     u8 pad24[4];
-    s32 routeGoal; /* 0x28 */
-    CVector3 destination; /* 0x2C */
-    s32 candidateCount; /* 0x38 */
-    struct AiTarget * candidates[10]; /* 0x3C */
-    struct AiTarget * target; /* 0x64 */
-    struct Player *routeObject; /* 0x68 */
-    s32 candidateAccepted[10]; /* 0x6C */
-    s32 candidateDistances[10]; /* 0x94: weighted by Nav_EvaluateAttackTarget */
-    s32 routeState; /* 0xBC */
-    u8 padC0[0xF0];
-    CVector3 home; /* 0x1B0 */
-    s32 linkState; /* 0x1BC: cleared when the route is rebuilt */
-    s32 selection; /* 0x1C0: set to -1 when the route is rebuilt */
-    u8 pad1C4[0xC];
-    f32 reach[8]; /* 0x1D0: free distance along each wheel ray (Wheel_MeasureWheelReach) */
-    f32 clearance[8]; /* 0x1F0: ground found along each wheel ray (Wheel_MeasureWheelClearance) */
-    f32 length; /* 0x210: wheel ray length */
-    struct AiBehaviourTable * table; /* 0x214 */
-    struct AiBehaviourEntry * behaviour; /* 0x218 */
-    s32 state; /* 0x21C */
-    s32 handlerIndex; /* 0x220 */
-    u8 pad224[8];
-    s32 roamingGoal; /* 0x22C: remembered randomly selected navigation goal */
-    u8 pad230[0xC];
-    s32 fireRequested; /* 0x23C */
-    s32 actionFlagFrames; /* 0x240 */
-    f32 aim; /* 0x244 */
-    f32 speed[4]; /* 0x248 */
-    CVector3 targetPosition; /* 0x258 */
-    f32 distance; /* 0x264 */
-    u8 pad268[0x24];
-    struct AiTarget * preferred; /* 0x28C */
-    u8 pad290[0x54];
-    s32 actionDelay; /* 0x2E4 */
-    s32 actionDuration; /* 0x2E8 */
-    s32 alternateCountdown; /* 0x2EC */
-    u8 pad2F0[0x4];
-    s32 behaviorStateWordA; /* 0x2F4 */
-    s32 behaviorStateWordB; /* 0x2F8 */
-    s32 behaviorResetFlag; /* 0x2FC */
-    s32 routeComplete; /* 0x300 */
-    s32 airPitchNode; /* 0x304 */
-    s32 jumpLinkActive; /* 0x308 */
-    s32 kindFourLinkActive; /* 0x30C */
-    s32 holdMovement; /* 0x310 */
-    s32 linkTraversalPhase; /* 0x314 */
-    s32 reservedWord; /* 0x318 */
-    s32 reservedWord1; /* 0x31C */
-    s32 jumpTimer; /* 0x320: timed jump route countdown */
-    s32 attackedTimer; /* 0x324: set to 500 when hit, counts down */
-    struct Player * lastAttacker; /* 0x328 */
-    s32 previousPortalLink; /* 0x32C */
+    /** Chosen pickup node, -1 for none. */
+    s32 routeGoal;
+    /** Point the steering moves toward. */
+    CVector3 destination;
+    /** Number of candidate targets. */
+    s32 candidateCount;
+    /** Candidate targets. */
+    struct AiTarget * candidates[10];
+    /** Target being fought, or null. */
+    struct AiTarget * target;
+    /** Object that routing follows. */
+    struct Player *routeObject;
+    /** Nonzero when the candidate is accepted. */
+    s32 candidateAccepted[10];
+    /** Candidate distances, weighted by Nav_EvaluateAttackTarget. */
+    s32 candidateDistances[10];
+    /** Phase of the route. */
+    s32 routeState;
+    /** Scored legs of the detour. */
+    NavigationStage stages[10];
+    /** Directions from each candidate to a leg end. */
+    CVector3 directions[10];
+    /** Aim point of the detour. */
+    CVector3 home;
+    /** Stage of the running detour, cleared when the route is rebuilt. */
+    s32 linkState;
+    /** Chosen detour node, set to -1 when the route is rebuilt. */
+    s32 selection;
+    /** Node inserted by the last route splice. */
+    s32 lastNode;
+    /** Number of kind 6 links leaving the chosen node. */
+    s32 matches;
+    /** Next wheel ray to measure. */
+    s32 wheelRay;
+    /** Free distance along each wheel ray (Wheel_MeasureWheelReach). */
+    f32 reach[8];
+    /** Ground found along each wheel ray (Wheel_MeasureWheelClearance). */
+    f32 clearance[8];
+    /** Wheel ray length. */
+    f32 length;
+    /** Behaviour table in use. */
+    struct AiBehaviourTable * table;
+    /** Running behaviour entry, or null. */
+    struct AiBehaviourEntry * behaviour;
+    /** Id of the running behaviour. */
+    s32 state;
+    /** Step of the running handler sequence. */
+    s32 handlerIndex;
+    /** Patrol route id. */
+    s32 patrolRoute;
+    /** Position on the patrol route. */
+    s32 patrolPosition;
+    /** Remembered randomly selected navigation goal. */
+    s32 roamingGoal;
+    /** Behaviour to return to after moving. */
+    s32 combat;
+    u8 pad234[4];
+    /** Set when an object chase arrives. */
+    s32 arrived;
+    /** Fire request, also the burst waiting flag. */
+    s32 fireRequested;
+    /** Frames the fire buttons stay held. */
+    s32 actionFlagFrames;
+    /** Aim jitter. */
+    f32 aim;
+    /** Pitch before solving, in degrees. */
+    f32 initialPitch;
+    /** Pitch of the last iteration, in degrees. */
+    f32 previousPitch;
+    /** Pitch correction of the primary pass. */
+    f32 pitchDelta;
+    /** Pitch correction of the second pass. */
+    f32 previousPitchDelta;
+    /** Point being aimed at. */
+    CVector3 targetPosition;
+    /** Distance to the aim point. */
+    f32 distance;
+    /** Solver iteration, 0 before the solver starts. */
+    s32 trajectoryInitialized;
+    /** Weapon the solve belongs to. */
+    s32 trajectoryMode;
+    /** Nonzero while the primary pass is pending. */
+    s32 trajectoryPending;
+    /** Nonzero while the second pass is wanted. */
+    s32 trajectoryComplete;
+    /** Pitch being tried, in degrees. */
+    f32 targetPitch;
+    /** Upper pitch bound, in degrees. */
+    f32 upperPitchBound;
+    /** Lower pitch bound, in degrees. */
+    f32 lowerPitchBound;
+    /** 45 degree band being searched. */
+    s32 pitchSearchStep;
+    /** Nonzero when the wheel probe is ready. */
+    s32 wheelReady;
+    /** Preferred target, or null. */
+    struct AiTarget * preferred;
+    u8 pad290[0x48];
+    /** Frames until the strafe pattern changes. */
+    s32 strafeTimer;
+    /** Strafe pattern: 0 left, 1 right, 2 stand. */
+    s32 strafePattern;
+    /** Squared distance to hold from the target. */
+    s32 holdDistance;
+    /** Delay before the next action. */
+    s32 actionDelay;
+    /** Frames the action lasts. */
+    s32 actionDuration;
+    /** Frames until the alternate action, -1 during the alternate phase. */
+    s32 alternateCountdown;
+    u8 pad2F0[4];
+    /** First behaviour scratch word. */
+    s32 behaviorStateWordA;
+    /** Second behaviour scratch word. */
+    s32 behaviorStateWordB;
+    /** Behaviour reset flag, cleared on entering a behaviour. */
+    s32 behaviorResetFlag;
+    /** Set when the route is done. */
+    s32 routeComplete;
+    /** Set when the next node needs air pitch. */
+    s32 airPitchNode;
+    /** Set while a jump link is being crossed. */
+    s32 jumpLinkActive;
+    /** Set while a kind 4 link is being crossed. */
+    s32 kindFourLinkActive;
+    /** Steering does not move while set. */
+    s32 holdMovement;
+    /** Phase of a link traversal. */
+    s32 linkTraversalPhase;
+    /** Frames spent in combat. */
+    s32 combatFrames;
+    /** Nonzero when the target is in sight. */
+    s32 targetVisible;
+    /** Timed jump route countdown, also the fire timer in combat. */
+    s32 jumpTimer;
+    /** Set to 500 when hit, counts down. */
+    s32 attackedTimer;
+    /** Player that last hit this one. */
+    struct Player * lastAttacker;
+    /** Previously used portal link. */
+    s32 previousPortalLink;
 } AiController;
 
 extern void OnScreen_SetFirstBarTarget(char *, s32);
-
 
 extern void *Playerai_FindPlayerWithMarker(char *);
 #endif

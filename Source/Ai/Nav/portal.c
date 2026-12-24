@@ -190,7 +190,7 @@ void Portal_UpdateAlternatingActionBursts(AiController *controller, AiConfig *ai
     }
     {
         AiTarget *aiTarget = controller->target;
-        Player *targetPlayer = aiTarget->player;
+        Player *targetPlayer = aiTarget->record.linkedPlayer;
         if (!(randomRangeOrAngleLimit < Barrel_GetSignedAngleToPoint(controller->player,
                                     targetPlayer->pos))) {
             controller->fireRequested = 1;
@@ -319,7 +319,7 @@ void Portal_UpdateMeterGatedActionBurst(void *object, void *settings) {
         controller->fireRequested = 1;
         controller->actionDuration += minus_one;
     } else {
-        record = controller->target->player;
+        record = controller->target->record.linkedPlayer;
         distance = Barrel_GetSignedAngleToPoint(controller->player,
                                  record->pos);
         if (Portal_GetEngagementDistance(controller) < distance) {
@@ -401,7 +401,7 @@ void Portal_UpdateTimedActionBurst(void *controller, void *settings) {
         ((AiController *)controller)->fireRequested = 1;
         ((AiController *)controller)->actionDuration += minus_one;
     } else {
-        record = ((AiController *)controller)->target->player;
+        record = ((AiController *)controller)->target->record.linkedPlayer;
         distance = Barrel_GetSignedAngleToPoint(((AiController *)controller)->player, record->pos);
         if (Portal_GetEngagementDistance(controller) < distance) {
             return;
@@ -448,7 +448,7 @@ void Portal_UpdateHeldActionBurst(void *controller, void *settings) {
         return;
     }
     brain->actionDelay = -1;
-    record = brain->target->player;
+    record = brain->target->record.linkedPlayer;
     distance = Barrel_GetSignedAngleToPoint(brain->player, record->pos);
     if (Portal_GetEngagementDistance(controller) < distance) {
         brain->fireRequested = 1;

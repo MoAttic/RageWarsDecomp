@@ -165,11 +165,11 @@ Computes the pitch angle in degrees and the distance from the player to the cont
 
 Behavior:
 
-- With a target, measures from the player position to brain->targetPosition, writes the 3D length to distance, and writes atan2 of the vertical offset (corrected by target minus own view height) over the horizontal distance to angle. The target height is scaled by g_targetPitchHeightScale, and again by g_fragTagTargetHeightScale when m_bFragTagOn and the target profile's scaled byte are set. A zero horizontal distance gives the down or up limit angle. Without a target angle is 0. previousAngle is set to angle.
+- With a target, measures from the player position to brain->targetPosition, writes the 3D length to distance, and writes atan2 of the vertical offset (corrected by target minus own view height) over the horizontal distance to initialPitch. The target height is scaled by g_targetPitchHeightScale, and again by g_fragTagTargetHeightScale when m_bFragTagOn and the target profile's bonus byte are set. A zero horizontal distance gives the down or up limit angle. Without a target initialPitch is 0. previousPitch is set to initialPitch.
 
 Parameters:
 
-- `object`: Controller viewed as a PitchBrain. object and its player MUST be valid.
+- `object`: Controller of the computer player, read as an AiController. object and its player MUST be valid.
 
 ### Scaled_InitPlayerState
 

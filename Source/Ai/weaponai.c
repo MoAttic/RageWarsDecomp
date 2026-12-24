@@ -564,7 +564,7 @@ void Weaponai_UpdateAlternateFire(void *actor, void *attack) {
             if (info->flags & 0x20) player->chargeEnabled = 0;
         }
     }
-    if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((AiTarget *)actor)->flags & 0x400)) {
+    if (Weaponai_TryRequestFiringState(actor, attack) == 0 && !(((AiTarget *)actor)->record.weaponFlags & 0x400)) {
         Actor_RequestActorState(actor, attack, action);
     }
 }

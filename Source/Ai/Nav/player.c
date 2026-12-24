@@ -551,7 +551,7 @@ void Nav_UpdateTargetSteering(AiController *controller) {
     if (target == 0 || controller->jumpLinkActive != 0 || controller->kindFourLinkActive != 0 || controller->linkTraversalPhase != 0) {
         Nav_SteerTowardPoint(controller, &controller->destination, 2.0f, 0.0f);
     } else {
-        Nav_SteerTowardPoint(controller, &target->player->pos, 2.0f, 0.0f);
+        Nav_SteerTowardPoint(controller, &target->record.linkedPlayer->pos, 2.0f, 0.0f);
         Portal_DispatchActorBehavior(controller);
     }
     if (controller->routeComplete == 0) {
@@ -688,7 +688,7 @@ f32 Nav_SteerTowardPoint(AiController *brain, CVector3 *target, f32 rate, f32 of
             brain->player->steer = direction * scale;
         }
     }
-    Scaled_SetPitchFromAngle(brain, (brain->player->gear == 2 ? brain->speed[1] + brain->speed[3] : brain->speed[0] + brain->speed[2]) * 0.017453294f, (s32)rate);
+    Scaled_SetPitchFromAngle(brain, (brain->player->gear == 2 ? brain->previousPitch + brain->previousPitchDelta : brain->initialPitch + brain->pitchDelta) * 0.017453294f, (s32)rate);
     return angle;
 }
 
@@ -709,28 +709,28 @@ unsigned int k_playerPointerAndByteScale[2] = {
  * Computes the pitch angle in degrees and the distance from the player to the controller's target.
  * @behavior With a target, measures from the player position to brain->targetPosition, writes the 3D length to
  *    distance, and writes atan2 of the vertical offset (corrected by target minus own view height) over the
- *    horizontal distance to angle. The target height is scaled by g_targetPitchHeightScale, and again by
- *    g_fragTagTargetHeightScale when m_bFragTagOn and the target profile's scaled byte are set. A zero horizontal
- *    distance gives the down or up limit angle. Without a target angle is 0. previousAngle is set to angle.
- * @param object Controller viewed as a PitchBrain. object and its player MUST be valid.
+ *    horizontal distance to initialPitch. The target height is scaled by g_targetPitchHeightScale, and again by
+ *    g_fragTagTargetHeightScale when m_bFragTagOn and the target profile's bonus byte are set. A zero horizontal
+ *    distance gives the down or up limit angle. Without a target initialPitch is 0. previousPitch is set to initialPitch.
+ * @param object Controller of the computer player, read as an AiController. object and its player MUST be valid.
  */
 void Scaled_UpdateTargetPitch(Brain *object) {
     void *memory = object;
-    PitchBrain *brain = memory;
+    AiController *brain = memory;
     CVector3 origin, delta;
     f32 ownHeight, targetHeight, correction, vertical, horizontal, zero;
-    PitchPlayer *target;
+    Player *target;
     if (brain->target) {
-        origin = brain->player->position;
+        origin = brain->player->pos;
         Player_GetPlayerViewTranslation(brain->player, &delta.x);
-        ownHeight = delta.y - brain->player->position.y;
-        target = brain->target->player;
-        if (target->transformed) {
+        ownHeight = delta.y - brain->player->pos.y;
+        target = brain->target->record.linkedPlayer;
+        if (target->computer) {
             Player_GetPlayerViewTranslation(target, &delta.x);
-            targetHeight = delta.y - target->position.y;
-        } else targetHeight = target->model->height - target->position.y;
+            targetHeight = delta.y - target->pos.y;
+        } else targetHeight = target->view5DC->position.y - target->pos.y;
         targetHeight *= g_targetPitchHeightScale;
-        if (g_gameSettings.counters.m_bFragTagOn && target->profile->scaled) targetHeight *= g_fragTagTargetHeightScale;
+        if (g_gameSettings.counters.m_bFragTagOn && target->profile->bonus) targetHeight *= g_fragTagTargetHeightScale;
         delta = brain->targetPosition;
         delta.x -= origin.x;
         delta.y -= origin.y;
@@ -743,11 +743,11 @@ void Scaled_UpdateTargetPitch(Brain *object) {
         zero = delta.y;
         horizontal = Gu_Sqrtf(delta.x*delta.x + delta.z*delta.z);
         if (horizontal == zero) {
-            if (vertical < zero) brain->angle = g_targetPitchDownAngle;
-            else brain->angle = g_targetPitchUpAngle;
-        } else brain->angle = XMath_EvaluateArcTangentTwo(vertical, horizontal) * g_targetPitchRadiansToDegrees;
-    } else brain->angle = 0.0f;
-    brain->previousAngle = brain->angle;
+            if (vertical < zero) brain->initialPitch = g_targetPitchDownAngle;
+            else brain->initialPitch = g_targetPitchUpAngle;
+        } else brain->initialPitch = XMath_EvaluateArcTangentTwo(vertical, horizontal) * g_targetPitchRadiansToDegrees;
+    } else brain->initialPitch = 0.0f;
+    brain->previousPitch = brain->initialPitch;
 }
 
 /**

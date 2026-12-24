@@ -1125,7 +1125,7 @@ void Nav_SetLinkedActorNodeCosts(char *actor) {
         for (i = 0; i < 10; i++) {
             AiTarget *a = ((AiController *)actor)->candidates[i];
             if (a != 0) {
-                ((NavigationSearchNode *) Portal_FindSearchNode(table, a->player->controller->current))->extra = value;
+                ((NavigationSearchNode *) Portal_FindSearchNode(table, a->record.linkedPlayer->controller->current))->extra = value;
             }
         }
     }
@@ -1721,7 +1721,7 @@ s32 Target_UpdateTargetSelection(void *object) {
 
     position = Scaled_GetControllerPosition(controller);
     if (controller->target != NULL) {
-        linked = controller->target->player;
+        linked = controller->target->record.linkedPlayer;
         if (linked->health == 0) {
             controller->target = NULL;
         }
@@ -1734,7 +1734,7 @@ s32 Target_UpdateTargetSelection(void *object) {
             }
         }
         if (controller->target != NULL) {
-            linked = controller->target->player;
+            linked = controller->target->record.linkedPlayer;
             linkedDistance = Graphu64_GetPointDistance(&position->x, &linked->pos.x);
         } else {
             linked = NULL;
@@ -1744,8 +1744,8 @@ s32 Target_UpdateTargetSelection(void *object) {
         linked = NULL;
         linkedDistance = 0.0f;
     }
-    if (controller->preferred != NULL && (controller->preferred->flags & 0x300000)) {
-        alternate = controller->preferred->player;
+    if (controller->preferred != NULL && (controller->preferred->record.weaponFlags & 0x300000)) {
+        alternate = controller->preferred->record.linkedPlayer;
         alternateDistance = Graphu64_GetPointDistance(&position->x, &alternate->pos.x);
     } else {
         alternate = NULL;
@@ -1763,7 +1763,7 @@ s32 Target_UpdateTargetSelection(void *object) {
         } else {
             index = Target_FindNearestFlaggedTarget(controller);
             target = setSelectedTarget(controller, controller->candidates[index]);
-            controller->targetPosition.x = target->position.x;
+            controller->targetPosition.x = target->record.pos.x;
         }
     } else if (alternate != NULL && alternateDistance <= linkedDistance) {
         controller->target = (AiTarget *)alternate;
@@ -1773,17 +1773,17 @@ s32 Target_UpdateTargetSelection(void *object) {
         index = Target_FindNearestFlaggedTarget(controller);
         if (index != -1 && (f32)controller->candidateDistances[index] < linkedDistance) {
             target = setSelectedTarget(controller, controller->candidates[index]);
-            controller->targetPosition.x = target->position.x;
+            controller->targetPosition.x = target->record.pos.x;
         } else if (controller->state == 1 && 3072.0f < linkedDistance) {
             controller->target = NULL;
             return 1;
         } else {
             target = controller->target;
-            controller->targetPosition.x = target->position.x;
+            controller->targetPosition.x = target->record.pos.x;
         }
     }
-    controller->targetPosition.y = target->position.y;
-    controller->targetPosition.z = target->position.z;
+    controller->targetPosition.y = target->record.pos.y;
+    controller->targetPosition.z = target->record.pos.z;
     return 1;
 }
 
@@ -1856,7 +1856,7 @@ s32 Target_FindNearestFlaggedTarget(AiController *controller) {
         unset = nearest;
         count = controller->candidateCount;
         do {
-            if ((controller->candidates[i]->flags & mask) &&
+            if ((controller->candidates[i]->record.weaponFlags & mask) &&
                 ((distance = (f32)controller->candidateDistances[i], distance < nearest) || (nearest == unset)) &&
                 (controller->candidateAccepted[i] != 0)) {
                 nearest = distance;
@@ -2921,7 +2921,7 @@ void Nav_SelectFarthestReachableNeighbor(AiController *object)
     Link *link;
     void *graph = &g_navigationGraph;
 
-    actor = object->target->player;
+    actor = object->target->record.linkedPlayer;
     actor_node = actor->controller->current;
     position = actor->pos;
     for (i = 0; i < 64; i++) {
@@ -3193,7 +3193,7 @@ void Nav_SeekUnclaimedMarker(void *actorStorage) {
  */
 void Nav_InitCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
-    controller = aiTarget->player->controller;
+    controller = aiTarget->record.linkedPlayer->controller;
     ((Brain *)controller)->state = 0;
     Scaled_ResetBehaviorState(controller);
     controller->behaviorResetFlag = 0;
@@ -3209,13 +3209,13 @@ void Nav_FollowMarkerCarrierRoute(AiTarget *aiTarget) {
     AiController *controller;
     void *markerHolder;
 
-    controller = aiTarget->player->controller;
+    controller = aiTarget->record.linkedPlayer->controller;
     markerHolder = Playerai_FindPlayerWithMarker((char *)&g_playerViewRenderContext);
     if (markerHolder == 0 || markerHolder != (void *)controller->player) {
         Scaled_SetBehaviourState(controller, 2);
         return;
     }
-    controller = aiTarget->player->controller;
+    controller = aiTarget->record.linkedPlayer->controller;
     Nav_RunBehaviorHandler(controller);
     Scaled_DistanceToNode(controller, controller->mode);
     Nav_SteerAlongRoute(controller);

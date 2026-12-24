@@ -325,16 +325,11 @@ Page: [actorresourceheader](../Include/Common/actorresourceheader.md)
 
 Page: [ai_behaviour_types](../Include/Common/ai_behaviour_types.md)
 
-- [ai_behaviour_types struct Behaviour](../Include/Common/ai_behaviour_types.md#struct-behaviour): No docblock yet.
-- [ai_behaviour_types struct PitchProfile](../Include/Common/ai_behaviour_types.md#struct-pitchprofile): No docblock yet.
-- [ai_behaviour_types struct PitchModel](../Include/Common/ai_behaviour_types.md#struct-pitchmodel): No docblock yet.
-- [ai_behaviour_types struct PitchPlayer](../Include/Common/ai_behaviour_types.md#struct-pitchplayer): No docblock yet.
-- [ai_behaviour_types struct PitchTarget](../Include/Common/ai_behaviour_types.md#struct-pitchtarget): No docblock yet.
-- [ai_behaviour_types struct PitchBrain](../Include/Common/ai_behaviour_types.md#struct-pitchbrain): No docblock yet.
-- [ai_behaviour_types struct AiTarget](../Include/Common/ai_behaviour_types.md#struct-aitarget): No docblock yet.
-- [ai_behaviour_types struct AiBehaviourEntry](../Include/Common/ai_behaviour_types.md#struct-aibehaviourentry): No docblock yet.
-- [ai_behaviour_types struct AiBehaviourTable](../Include/Common/ai_behaviour_types.md#struct-aibehaviourtable): No docblock yet.
-- [ai_behaviour_types struct AiController](../Include/Common/ai_behaviour_types.md#struct-aicontroller): No docblock yet.
+- [ai_behaviour_types struct Behaviour](../Include/Common/ai_behaviour_types.md#struct-behaviour): Behaviour a computer player is running: the leading words of its behaviour table entry.
+- [ai_behaviour_types struct AiTarget](../Include/Common/ai_behaviour_types.md#struct-aitarget): Candidate target of a computer player, laid over the record of a player.
+- [ai_behaviour_types struct AiBehaviourEntry](../Include/Common/ai_behaviour_types.md#struct-aibehaviourentry): One entry of an AI behaviour table.
+- [ai_behaviour_types struct AiBehaviourTable](../Include/Common/ai_behaviour_types.md#struct-aibehaviourtable): Linked table of AI behaviours or weapon animations.
+- [ai_behaviour_types struct AiController](../Include/Common/ai_behaviour_types.md#struct-aicontroller): State of one computer controlled player: route, targets, wheel rays, aim solver and action timers.
 
 ## Include/Common/aiprofile.h
 

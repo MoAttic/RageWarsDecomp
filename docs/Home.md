@@ -71,7 +71,7 @@
   - [actor_header](Include/Common/actor_header.md): 1 type, 0 functions
   - [actorrec](Include/Common/actorrec.md): 6 types, 0 functions
   - [actorresourceheader](Include/Common/actorresourceheader.md): 9 types, 0 functions
-  - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 10 types, 0 functions
+  - [ai_behaviour_types](Include/Common/ai_behaviour_types.md): 5 types, 0 functions
   - [aiprofile](Include/Common/aiprofile.md): 8 types, 0 functions
   - [alauxbus_s](Include/Common/alauxbus_s.md): 7 types, 0 functions
   - [albank_s](Include/Common/albank_s.md): 1 type, 0 functions
