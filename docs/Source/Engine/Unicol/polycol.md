@@ -64,20 +64,20 @@ Returns: 1 when the value is negative and beyond minus the limit, else 0.
 s32 CPolyCollision_TraceBoxFaces(void *ray, void *unusedPlatform, void *corners, s32 *quad);
 ```
 
-Traces a moving ray against the faces of a box.
+Traces a moving ray against the faces of a box that face its movement.
 
 Behavior:
 
-- Tests the top face when the ray moves up, the four side faces when it moves horizontally and the bottom face when it moves down, and returns whether any was hit.
+- Tests the bottom face when the ray moves up, the four side faces when it moves horizontally and the top face when it moves down. Each face is built into quad with its polygon type set (2, 3 or 9) and tested with the segment test, which records a nearer hit on the ray.
 
 Parameters:
 
-- `ray`: Ray.
-- `unusedPlatform`: Unused.
-- `corners`: Box corners.
-- `quad`: Quad that receives the face.
+- `ray`: Ray record; its movement vector selects the faces.
+- `unusedPlatform`: Not read.
+- `corners`: Eight box corner points, the first four on top.
+- `quad`: Scratch polygon that each tested face is written into.
 
-Returns: Nonzero when a face was hit.
+Returns: Nonzero when any tested face was hit.
 
 ### CPolyCollision_TraceCylinderFaces
 
@@ -85,20 +85,20 @@ Returns: Nonzero when a face was hit.
 s32 CPolyCollision_TraceCylinderFaces(void *ray, void *platform, void *corners, s32 *contactPolygon);
 ```
 
-Traces a moving ray against a cylinder.
+Traces a moving ray against the side and end disks of an upright cylinder.
 
 Behavior:
 
-- Tests the side of the cylinder when the ray moves horizontally and the top or bottom disk when it moves vertically, and returns whether any was hit.
+- The cylinder is centred on the platform position, with the definition's radius plus the ray's secondary radius. It tests the side when the ray moves horizontally, the bottom disk when it moves up and the top disk when it moves down, recording nearer hits on the ray.
 
 Parameters:
 
-- `ray`: Ray.
-- `platform`: Platform that holds the cylinder.
-- `corners`: Cylinder bounds.
-- `contactPolygon`: Polygon that receives the contact.
+- `ray`: Ray record; its movement vector selects the surfaces.
+- `platform`: Level actor that supplies the cylinder position and definition radius.
+- `corners`: Corner points; corners 0 and 4 give the top and bottom heights.
+- `contactPolygon`: Scratch polygon given type 3, 2 or 9 for the surface tested.
 
-Returns: Nonzero when it was hit.
+Returns: Nonzero when any tested surface was hit.
 
 ### CPolyCollision_TraceWorldElements
 
@@ -106,15 +106,18 @@ Returns: Nonzero when it was hit.
 void CPolyCollision_TraceWorldElements(Ray180 *ray);
 ```
 
-Traces a ray against the world's collision elements.
+Traces a ray against the meshes of the world collision elements along its path, nearest first.
 
 Behavior:
 
-- Walks the elements and, for each that the ray can touch, sets up the trace context with the element's kind and traces its mesh.
+- Filters the entries of g_worldCollisionElementTable by ground-plane rectangle, then their elements without flag 0x10 by bounding box, all grown by the ray radius. It records up to 128 hits, sorts them by fraction and traces each mesh while its fraction is below the ray's nearest hit, which the traces update.
 
 Parameters:
 
-- `ray`: Ray.
+- `ray`: Ray with its bounds, radius, spacing, length and nearest hit set.
+
+Note: With a nonzero spacing the context sweeps at least two offsets, one per spacing along the ray length; otherwise one.
+Note: Candidate elements beyond the first 128 are dropped without a report.
 
 ### PolyCol_TraceMeshDisplayList
 
@@ -122,16 +125,18 @@ Parameters:
 void PolyCol_TraceMeshDisplayList(ContextB0 *context, void *resource);
 ```
 
-Traces a ray against the triangles of a mesh display list.
+Pointer hazard: Vertex slots come from the command words and index a 32-entry stack array without a check.
+
+Traces the triangles of one mesh display list against the context's ray.
 
 Behavior:
 
-- Reads the mesh flags and walks the display list commands. It loads the vertices and traces each triangle command with PolyCol_TraceMeshTriangle until the end command.
+- Reads the mesh flags from section 0 into the context and runs the commands of section 1 until ENDDL. VTX transforms vertices into trace space and computes clip bits; TRI1 and TRI2 trace each triangle not outside one common clip plane, and trace it again with reversed winding when flag 4 is set or the context kind is 1, 7 or 8.
 
 Parameters:
 
-- `context`: Trace context.
-- `resource`: Mesh display list.
+- `context`: Trace context with the ray, transform, vertex base and kind set.
+- `resource`: Display list pack holding the flags and command sections.
 
 ### PolyCol_TraceMeshTriangle
 
@@ -139,16 +144,18 @@ Parameters:
 void PolyCol_TraceMeshTriangle(ContextB0 *mesh,CollisionVertex **points);
 ```
 
-Traces a ray against one mesh triangle.
+Classifies one front-facing mesh triangle and tests the context's ray against it.
 
 Behavior:
 
-- Builds the triangle polygon and its normal, rejects it by the bounds and the facing, and tests the segment or the offset sweep against it at each step of the context.
+- Returns for a triangle wound away in trace space, else builds its world polygon. Kinds 1, 7 and 8 need surface flag 8 without 0x80000 and are tested as type 6 and, raised by the ray height unless vertical, type 5 polygons. Other kinds become wall, ground or ceiling polygons by their normal and are tested as a segment, or swept at each context offset when the ray has a radius.
 
 Parameters:
 
-- `mesh`: Trace context.
-- `points`: Three vertices.
+- `mesh`: Trace context with the ray, element, kind, flags and sweep steps.
+- `points`: Three transformed vertices, in winding order.
+
+Note: In a swept test, ground is tried only at the first (lowest) offset and ceilings only at the last; walls are tried at every offset. With a single offset, ceilings are skipped.
 
 ### CPolyCollision_SwapHits
 
@@ -156,16 +163,16 @@ Parameters:
 void CPolyCollision_SwapHits(Hit8 *leftHit, Hit8 *rightHit);
 ```
 
-Swap two pairs of words.
+Swaps two collision hit records.
 
 Behavior:
 
-- Exchanges the contents of the two records.
+- Exchanges the whole contents of the two records in memory.
 
 Parameters:
 
-- `leftHit`: First hit.
-- `rightHit`: Second hit.
+- `leftHit`: First record.
+- `rightHit`: Second record.
 
 ### CPolyCollision_CompareHitFractions
 
@@ -173,18 +180,18 @@ Parameters:
 s32 CPolyCollision_CompareHitFractions(Hit8 *a, Hit8 *b);
 ```
 
-Compares two hits by their fraction.
+Orders two collision hits by their fraction along the ray.
 
 Behavior:
 
-- Returns -1 when the first fraction is below the second and 1 otherwise.
+- Reads both fractions and writes nothing.
 
 Parameters:
 
 - `a`: First hit.
 - `b`: Second hit.
 
-Returns: -1 or 1.
+Returns: -1 when a's fraction is below b's, otherwise 1, including when they are equal.
 
 ### CPolyCollision_TraceElementMesh
 
@@ -192,15 +199,15 @@ Returns: -1 or 1.
 void CPolyCollision_TraceElementMesh(void *contextAddress);
 ```
 
-Traces a ray against the mesh of a collision element.
+Traces every display list of the current collision element's mesh.
 
 Behavior:
 
-- Does nothing without a mesh. Otherwise it combines the element transform with the context's, loads the vertices and traces each display list of the mesh.
+- Does nothing when the element has no mesh resource. Otherwise it writes the combined element and view transform and the vertex base (section 0) into the context, then traces each display list in section 2.
 
 Parameters:
 
-- `contextAddress`: Trace context.
+- `contextAddress`: Trace context with the element, ray, view matrix and kind set.
 
 ### CPolyCollision_TraceCeilingTriangle
 
@@ -208,15 +215,15 @@ Parameters:
 void CPolyCollision_TraceCeilingTriangle(ActorB0 *actor);
 ```
 
-Traces a ray against the ceiling triangle of an actor.
+Tests an actor's ray against its current triangle at the triangle's ceiling heights, as a type 5 surface.
 
 Behavior:
 
-- Needs the actor's model record and flag 8 without 0x100000. It builds a polygon from the triangle's three vertices and tests the segment against it.
+- Requires triangle data with a model record, and surface flag 8 without 0x100000. It builds the triangle from the three ceiling heights raised by the actor height and, when the normal points up by more than 0.1, runs the segment test, which records a nearer hit.
 
 Parameters:
 
-- `actor`: Moving actor.
+- `actor`: Moving actor record with its triangle data, surface flags and height.
 
 ---
 

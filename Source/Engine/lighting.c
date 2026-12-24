@@ -11,11 +11,12 @@
 /* LIGHTING.CPP */
 
 /**
- * Decodes a stored light volume record into a runtime light volume.
+ * Converts a stored fixed-point light volume record into a runtime light volume.
  *
- * @behavior The fixed-point translation, rotation and scale become the transform matrix and its inverse, and the eight transformed unit-cube corners give the world bounds. A shape 1 volume derives its axis from the stored tilt instead of a rotation. The direction is zeroed when settings flag 0x4000 is set.
+ * @behavior Builds the volume-to-world matrix and its inverse from scale, rotation and translation, computes world bounds from the eight unit-cube corners, and copies the falloff, base value, colour and flags. A shape 1 volume takes its axis from the stored tilt and gets no rotation. flagB9 is set when no rotation component exceeds 0.01.
  * @param self Runtime light volume to fill.
  * @param src Stored light volume record.
+ * @note Settings flag 0x4000 zeroes the light colour, held in the direction field.
  */
 void Lighting_DecodeBoxTransform(SceneLightVolume *self, LightVolumeRecord *src) {
     CVector3 translation;
@@ -116,14 +117,14 @@ void Lighting_DecodeBoxTransform(SceneLightVolume *self, LightVolumeRecord *src)
 }
 
 /**
- * Measures how strongly a light volume lights a point in its local space.
+ * Measures how strongly a light volume lights a point given in the volume's local space.
  *
- * @behavior Fails when the point lies outside the local cube. Shape 0 measures a sphere, shape 2 a cone along +x, and shape 1 a box by its largest absolute axis. The result is the share of the falloff band left, 1 inside the core, and the direction is the volume axis for shape 1 and the normalized local position otherwise.
- * @param lightVolume Light volume that holds the shape and falloff.
+ * @behavior Fails outside the local cube. Shape 0 is a sphere, shape 2 a cone along +x and shape 1 a box measured by its largest absolute axis. The intensity is the remaining distance over the falloff band, at most 1. The direction is the volume axis for shape 1 and the normalized local position otherwise.
+ * @param lightVolume Volume that gives the shape, falloff and axis.
  * @param localPosition Point in the volume's local space.
  * @param vectorComponents Receives the light direction, or a default direction on failure.
- * @param intensity Receives the intensity, 0 on failure.
- * @return 1 when the point is lit, otherwise 0.
+ * @param intensity Receives the intensity, or 0 on failure.
+ * @return 1 when the point is inside the lit shape, otherwise 0.
  */
 s32 Lighting_EvaluateLocalVolume(SceneLightVolume *lightVolume, CVector3 localPosition,
                   CVector3 *vectorComponents, f32 *intensity) {
@@ -213,16 +214,16 @@ fail:
 }
 
 /**
- * Computes the light a volume adds to a surface point.
+ * Computes the light that one volume adds to a surface point.
  *
- * @behavior Moves the point and its normal into the volume's local space, using only the scale and translation entries of the transform when the volume has no rotation. It evaluates the local volume, then weights the intensity by the volume's base value plus the facing term of the normal. Negative volumes subtract light. The weight is optionally reported and the volume direction scaled by it is the contribution.
+ * @behavior Moves the point and normal into local space, using only the diagonal and translation entries for an unrotated volume, and evaluates the volume there. The weight is the intensity times the base value plus its complement times the facing term, floored at 0 and negated for a subtractive volume. The colour scaled by the weight is the contribution.
  * @param lightVolume Light volume.
  * @param worldPoint Surface point in world space.
- * @param surfaceNormal Surface normal.
- * @param lightTransform World to local transform of the volume.
- * @param lightContribution Receives the light direction scaled by the weight.
- * @param contributionWeight Receives the weight when not null.
- * @return 1 when the point is lit, otherwise 0.
+ * @param surfaceNormal Surface normal in world space.
+ * @param lightTransform World-to-local matrix of the volume.
+ * @param lightContribution Receives the volume colour scaled by the weight; not written on failure.
+ * @param contributionWeight Receives the weight when not null; not written on failure.
+ * @return 1 when the point is inside the volume, otherwise 0.
  */
 s32 Lighting_EvaluateLightVolume(SceneLightVolume *lightVolume, CVector3 worldPoint, CVector3 surfaceNormal, f32 *lightTransform,
                   CVector3 *lightContribution, f32 *contributionWeight) {
@@ -277,15 +278,17 @@ s32 Lighting_EvaluateLightVolume(SceneLightVolume *lightVolume, CVector3 worldPo
 }
 
 /**
- * Adds the light of every light volume to the vertices of a model.
+ * Adds the light of a set of volumes to each lit vertex of a model and tags animated vertices.
  *
- * @behavior Skips vertices flagged 0x80. Each other vertex goes to world space and sums the contribution of every light volume whose bounds hold it. An animated light also sets the vertex pulse bits: mode 1 from the light seed, mode 2 from the position, with a brightness level taken from the weight and the pulse cleared below 0.1. The sum is added to the output entry.
- * @param lights Light volumes that reach the model.
- * @param lightCount Number of light volumes.
- * @param mesh Model vertices.
+ * @behavior Skips vertices flagged 0x80. Each other vertex is taken to world space and sums every volume whose bounds hold it into the next output entry. Under an animated volume it rewrites the pulse phase bits (by seed for mode 1, by position for mode 2) and the level bits from the weight, clearing both below 0.1.
+ * @param lights Volumes that reach the model.
+ * @param lightCount Number of volumes.
+ * @param mesh Model vertices; their flag bits are modified.
  * @param matrices Model matrices.
- * @param output Accumulated light per vertex, added to.
- * @param multiple Nonzero picks the matrix per vertex from its flags.
+ * @param output Light accumulators, added to.
+ * @param multiple Nonzero to pick each vertex matrix by the high byte of its flags.
+ * @bug Output entries advance only for vertices that are lit, but Lighting_ApplyVertexColors reads one entry per vertex, so a skipped vertex shifts the light of all later ones.
+ * @hazard Mode 2 casts world coordinates, which may be negative, straight to u32; the result of that cast differs between CPUs.
  */
 void Lighting_AccumulateVertexLighting(SceneLightVolume **lights, s32 lightCount, Vertices38 *mesh,
                      FixedPointMatrix *matrices, CVector3 *output, s32 multiple)
@@ -380,13 +383,14 @@ void Lighting_AccumulateVertexLighting(SceneLightVolume **lights, s32 lightCount
 }
 
 /**
- * Adds the scene's directional light to the vertices of a model.
+ * Adds the first scene light source as a grey directional light to each lit vertex of a model.
  *
- * @behavior Normalizes the first scene light source. Each vertex not flagged 0x80 gets its transformed normal dotted with it, floored at 0 and offset by 0.2196, scaled by 255 and added to all three output channels.
+ * @behavior Skips vertices flagged 0x80. For each other one the transformed normal dotted with the normalized light direction, floored at 0, plus an ambient 0.2196 is scaled by 255 and added to all three channels of the next output entry.
  * @param data Model vertices.
  * @param matrices Model matrices.
- * @param output Accumulated light per vertex, added to.
- * @param skin Nonzero picks the matrix per vertex from its flags.
+ * @param output Light accumulators, added to.
+ * @param skin Nonzero to pick each vertex matrix by the high byte of its flags.
+ * @bug Output entries advance only for lit vertices, while Lighting_ApplyVertexColors reads one entry per vertex, so a skipped vertex shifts the light of all later ones.
  */
 void Lighting_AccumulateDirectionalLighting(Vertices38 *data, FixedPointMatrix *matrices, CVector3 *output, s32 skin) {
     CVector3 light;
@@ -449,13 +453,13 @@ typedef struct HitBoxTable {
 } HitBoxTable;
 
 /**
- * Collects the light volumes of the world that touch a box.
+ * Collects the world sector light volumes that touch a box.
  *
- * @behavior Takes the world sectors whose x and z extent overlaps the box. The hit boxes in pack section 2 of those sectors whose bounds intersect the box are accepted, at most 64, and duplicates across sectors are dropped by their summed signature words.
- * @param box Query bounds.
- * @param out Receives the accepted hit boxes.
- * @param outCount Receives the number accepted.
- * @return 1 when any accepted box has flagBA set, otherwise 0.
+ * @behavior Selects the sectors whose x and z extent overlaps the box, then gathers the volumes of their pack section 2 whose bounds intersect it, at most 64. Across several sectors it drops duplicates whose summed transform matrix words match.
+ * @param box Query bounds in world space.
+ * @param out Receives the volume pointers; MUST hold 64.
+ * @param outCount Receives the number collected.
+ * @return 1 when any collected volume is animated, otherwise 0.
  */
 s32 Lighting_QueryWorldLightVolumes(Bounds *box, void **out, s32 *outCount) {
     u32 keys[64];
@@ -559,15 +563,16 @@ typedef struct IdList {
 } IdList;
 
 /**
- * Collects the light volumes of a pack table that touch a box.
+ * Collects the light volumes that touch a box for one instance.
  *
- * @behavior Keeps the hit boxes of pack section 2 whose bounds intersect the box and that carry no id filter, are paired with wanted, or list the key that Statinst_FindPlacedPropIndex finds inside the id list stored for their index in section 3. At most 64 are kept. With no table it defers to Lighting_QueryWorldLightVolumes.
- * @param bounds Query bounds.
- * @param table Pack table of light volumes, or null for the world volumes.
- * @param out Receives the accepted hit boxes.
- * @param countOut Receives the number accepted.
- * @param wanted Placed prop the id filter is matched against.
- * @return 1 when any accepted box has flagBA set, otherwise 0.
+ * @behavior With no table it returns the world query. Otherwise it takes the volumes of pack section 2 that intersect the box, at most 64. A filtered volume (byte 0xBD set) is taken only when the instance's first byte is 1 or its prop index, found by Statinst_FindPlacedPropIndex, is in the volume's section 3 id list.
+ * @param bounds Query bounds in world space.
+ * @param table Pack holding the volumes and id lists, or null for the world volumes.
+ * @param out Receives the volume pointers; MUST hold 64.
+ * @param countOut Receives the number collected.
+ * @param wanted Instance the id filter is matched against; its first byte is read when a filtered volume intersects.
+ * @return 1 when any collected volume is animated, otherwise 0.
+ * @note Listed ids of 2000, 4000 or 6000 and above have that base subtracted before comparison. The id list is indexed by the countdown value, which runs opposite to the volume order.
  */
 s32 Lighting_QueryLightVolumes(Bounds *bounds, void *table, void **out, s32 *countOut, u8 *wanted) {
     s32 foundCount;
@@ -653,8 +658,10 @@ typedef struct { s32 tag, count; ColorVertex vertices[1]; } ColorMesh;
 typedef struct { f32 x, y, z; } VertexColor;
 
 /**
- * Clamps a light intensity to the range from 5 to 255.
- * @param c Intensity.
+ * Clamps one accumulated light channel to the range 5 to 255.
+ *
+ * @behavior Pure computation.
+ * @param c Channel intensity.
  * @return The clamped intensity.
  */
 static inline f32 clampIntensity(f32 c) {
@@ -669,11 +676,11 @@ static inline f32 clampIntensity(f32 c) {
     return r;
 }
 /**
- * Writes accumulated lighting into the vertex colors of a mesh.
+ * Writes accumulated lighting into the vertex colours of a mesh.
  *
- * @behavior Each channel is clamped to 5 through 255, blended toward white by the brightness setting (brightness over 255, at most 1) and stored clamped to a byte, except on vertices flagged 0x80. With settings flag 0x4000 the colors are masked to black instead.
- * @param mesh Mesh whose vertex colors are written.
- * @param colors Accumulated light per vertex.
+ * @behavior Clamps each channel to 5 through 255, blends it toward 255 by lightingGamma over 255 (at most 1) and stores it on every vertex not flagged 0x80. With settings flag 0x4000 it instead zeroes the red, green and blue of every vertex.
+ * @param mesh Mesh whose vertex colours are written.
+ * @param colors One accumulated light entry per vertex.
  */
 void Lighting_ApplyVertexColors(ColorMesh *mesh, VertexColor *colors) {
     u8 colorMask = 0;
@@ -733,9 +740,11 @@ typedef struct LitColorTable {
 #define MIN(X,Y) ((X) < (Y) ? (X) : (Y))
 #define MAX(X,Y) ((X) > (Y) ? (X) : (Y))
 /**
- * Clamps a vertex color to the range from 30 to 225 per channel and stores it as bytes.
+ * Stores a vertex colour with each channel clamped to 30 through 225.
+ *
+ * @behavior Writes three bytes; the fourth byte of the destination slot is left untouched.
  * @param dest Receives red, green and blue.
- * @param vertex Lit vertex.
+ * @param vertex Lit vertex to read.
  */
 static inline void clampLitColor(u8 *dest, LitVertex *vertex) {
     dest[0] = MAX((u8)MIN(vertex->color[0], 225), 30);
@@ -743,16 +752,18 @@ static inline void clampLitColor(u8 *dest, LitVertex *vertex) {
     dest[2] = MAX((u8)MIN(vertex->color[2], 225), 30);
 }
 /**
- * Builds a lit copy of a model.
+ * Builds a newly allocated, lit copy of a model's vertex data.
  *
- * @behavior Clears the per-vertex light accumulators and copies pack section 0 of the model into a new allocation, with a color trailer section when the bounds query found light volumes that need it. It adds the model's packed RGB lighting, then directional or volume lighting, applies the result to the vertex colors and, for the trailer, stores each vertex color clamped to 30 through 225.
- * @param modelResource Model pack.
- * @param lightResource Pack table of light volumes, or 0 for the world volumes.
- * @param bounds Model bounds used to find the light volumes.
+ * @behavior Copies pack section 0 into a cache allocation, adding a colour trailer section when an animated volume touches the bounds. It sums the model's packed RGB offsets with volume or directional light into g_vertexLightAccumulation, applies that to the copy's colours and fills the trailer with them clamped to 30 through 225.
+ * @param modelResource Model pack address.
+ * @param lightResource Pack of light volumes and id lists, or 0 for the world volumes.
+ * @param bounds World bounds of the instance, used to find volumes.
  * @param matrices Model matrices.
- * @param skinned Nonzero picks the matrix per vertex.
- * @param wanted Placed prop used by the light volume id filter.
- * @return The allocation handle, or 0 when allocation fails.
+ * @param skinned Nonzero to pick each vertex matrix by its flags.
+ * @param wanted Instance matched by the volume id filter.
+ * @return The cache allocation as an integer, or 0 when allocation fails.
+ * @note Directional light is used when g_vertexLightingMode is 0, or when no volume was collected and no world sector has any.
+ * @hazard The vertex count is not checked against the size of g_vertexLightAccumulation.
  */
 s32 Lighting_BuildLitModel(s32 modelResource, void *lightResource, Bounds *bounds, FixedPointMatrix *matrices, s32 skinned,
                          u8 *wanted) {

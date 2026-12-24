@@ -7,14 +7,16 @@
 /* GHOT.CPP */
 
 /**
- * Spawns the effects attached to an actor's model.
+ * Runs the per-frame effects of the model attachment points that an actor's render flags enable.
  *
- * @behavior Walks the attachment list and skips each entry whose effect mask does not match the actor render flags. It places the entry at its node matrix position and spawns the effect the mask selects. Mask 64 spawns the attack particle groups only for the matching actor poses, and masks 0x10000000, 0x800000 and 0x1000000 store a second position or a particle life range instead.
- * @param effectAttachments First attachment entry.
+ * @behavior Skips entries whose effect mask shares no bit with the actor render flags. It transforms each entry's local position by its bone matrix, scales it by 1/65536 and acts on the mask: most bits spawn a fixed actor effect, 0x10000000 stores secondaryAttachmentPosition, and 64 stores attachmentPosition and spawns particle groups for the matching poses. Bits 0x800000 to 0x4000000 deliver a type 3 contact effect with particle life range 5 to 20.
+ * @param effectAttachments First of the attachment entries; each gives a local position, an effect mask and a bone index.
  * @param attachmentsRemaining Number of entries to walk.
- * @param attachmentMatrices Node matrices that place each entry.
- * @param actor Actor that owns the attachments.
- * @param attachmentNodes Node table giving the byte stride and node kind.
+ * @param attachmentMatrices Bone matrices, indexed by each entry's bone index.
+ * @param actor Actor that owns the attachments; supplies the render flags, definition kind and pose, and receives the stored positions.
+ * @param attachmentNodes Node table indexed by bone index; a node whose first byte is 5 adds effect flag 2.
+ * @note The mask is matched as a whole value, so an entry with several bits set runs none of the cases. Masks 2 and 8 spawn effects only in non-DE builds.
+ * @note Mask 64 emits particle group 138 for definition kind 1 at animation marker 33, or kind 11 in player pose 38; it also emits group 230 while motionThreshold is below the emission threshold.
  */
 void Ghot_DispatchAttachmentEffects(ModelAttachmentEffect *effectAttachments, s32 attachmentsRemaining, struct MatrixF *attachmentMatrices, LevelActor *actor, AttachmentTable *attachmentNodes) {
     Triple pos;
@@ -211,7 +213,6 @@ const float g_dispatchAttachmentEffectsConstants[3] = {
 /* GEOMETRY_DRAWBLENDPARTS.CPP */
 
 
-/* Draws the parts of a model resource tinted by an RGBA colour through the shared material g_tintedModelSharedMaterial: sets the tint mode g_menuModelFillEnabled to 3, clears the material's fog colour and sets its flags, records the colour as floats and its alpha on the material, advances the pass modulo 18, and when the frame's command buffer still has 3000 commands free and Geometry_SetupMaterial accepts the material sets the render mode, selects blend 1, registers the resource, loads the matrix (or sets it as segment 1), sets segment 2 to the given texture base or the model's own, sets the lighting on the first part and emits each part whose material blend bits are all set and accepted for the pass, clearing the tint mode afterwards. */
 
 
 

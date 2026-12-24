@@ -76,19 +76,22 @@ Behavior:
 void Ghot_DispatchAttachmentEffects(ModelAttachmentEffect *effectAttachments, s32 attachmentsRemaining, struct MatrixF *attachmentMatrices, LevelActor *actor, AttachmentTable *attachmentNodes);
 ```
 
-Spawns the effects attached to an actor's model.
+Runs the per-frame effects of the model attachment points that an actor's render flags enable.
 
 Behavior:
 
-- Walks the attachment list and skips each entry whose effect mask does not match the actor render flags. It places the entry at its node matrix position and spawns the effect the mask selects. Mask 64 spawns the attack particle groups only for the matching actor poses, and masks 0x10000000, 0x800000 and 0x1000000 store a second position or a particle life range instead.
+- Skips entries whose effect mask shares no bit with the actor render flags. It transforms each entry's local position by its bone matrix, scales it by 1/65536 and acts on the mask: most bits spawn a fixed actor effect, 0x10000000 stores secondaryAttachmentPosition, and 64 stores attachmentPosition and spawns particle groups for the matching poses. Bits 0x800000 to 0x4000000 deliver a type 3 contact effect with particle life range 5 to 20.
 
 Parameters:
 
-- `effectAttachments`: First attachment entry.
+- `effectAttachments`: First of the attachment entries; each gives a local position, an effect mask and a bone index.
 - `attachmentsRemaining`: Number of entries to walk.
-- `attachmentMatrices`: Node matrices that place each entry.
-- `actor`: Actor that owns the attachments.
-- `attachmentNodes`: Node table giving the byte stride and node kind.
+- `attachmentMatrices`: Bone matrices, indexed by each entry's bone index.
+- `actor`: Actor that owns the attachments; supplies the render flags, definition kind and pose, and receives the stored positions.
+- `attachmentNodes`: Node table indexed by bone index; a node whose first byte is 5 adds effect flag 2.
+
+Note: The mask is matched as a whole value, so an entry with several bits set runs none of the cases. Masks 2 and 8 spawn effects only in non-DE builds.
+Note: Mask 64 emits particle group 138 for definition kind 1 at animation marker 33, or kind 11 in player pose 38; it also emits group 230 while motionThreshold is below the emission threshold.
 
 ---
 

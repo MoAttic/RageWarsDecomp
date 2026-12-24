@@ -96,15 +96,15 @@ No docblock yet.
 void Scene_UpdateAndDrawWorld(void *world);
 ```
 
-Updates and draws the world for one frame.
+Runs one frame of the world: simulation update, view drawing and the transition overlay.
 
 Behavior:
 
-- Updates the lit geometry key flags from the lighting settings, clearing the caches when they changed. It updates the actors and the round state, then draws the active views and updates the static event instances unless the world is frozen. It unlocks the section resources and draws the transition overlay.
+- Rebuilds the lit geometry key flags from the lighting settings, marking the keys changed when they differ. Rebuilds the visibility lists and, unless frozen or front-end status byte 7 is set, updates effects, actors, elapsed time and trigger timers. It updates particles, draws the views and then unlocks the sector resources and draws the overlay.
 
 Parameters:
 
-- `world`: World.
+- `world`: The Shared_World.
 
 ### Scene_UpdateActorsAndRoundState
 
@@ -112,15 +112,17 @@ Parameters:
 void Scene_UpdateActorsAndRoundState(Shared_World *world);
 ```
 
-Updates every registered actor and the round state.
+Updates every registered actor and opens the results screen when the round ends.
 
 Behavior:
 
-- Walks the registered actors, running the update of each with its frame time. Actors flagged 0x2000 also update their root displacement. It then retires finished sounds of the voice pool.
+- Runs the controller update of the leading kind 2 entries, skipping those flagged 0x40000000, then the mode 13 player update and the round end check, then the controller update of the remaining entries. Actors flagged 0x2000 also get root displacement. Frame time is restored after each, and finished voice sounds are retired.
 
 Parameters:
 
-- `world`: World.
+- `world`: World whose registered actor list is walked.
+
+Note: A round end enables music playback and opens the match results menu for modes 0 and 2 or the achievement results for modes 1, 3 and 4.
 
 ### Scene_DrawTransparentObjects
 
@@ -128,16 +130,18 @@ Parameters:
 void Scene_DrawTransparentObjects(Shared_World *world, void *camera);
 ```
 
-Draws the transparent objects of the world.
+Draws the world's translucent geometry and queued objects back to front.
 
 Behavior:
 
-- Calls the cached transparent list when there is one, then draws each drawable object by its kind and flushes the model batch.
+- Calls the cached translucent display list when built, sets clip ratio 1, sorts the drawable list by descending squared camera distance and draws each prop, simple instance or actor inside one model batch.
 
 Parameters:
 
-- `world`: World.
-- `camera`: Camera used.
+- `world`: World that holds the cached list and drawables.
+- `camera`: Camera used for distance and drawing.
+
+Note: Returns after the cached list when there are no drawables.
 
 ### Scene_FindFloorPolygon
 
@@ -145,18 +149,18 @@ Parameters:
 s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos);
 ```
 
-Finds the floor polygon under a position.
+Finds the volume or floor polygon under a position.
 
 Behavior:
 
-- Walks the terrain cells that hold the position and returns the highest polygon with flag 0x40 clear that holds it.
+- Walks the terrain cells whose x and z bounds hold the position. A polygon with flag 0x40 that contains the point between its floor and ceiling is returned at once; otherwise the containing polygon without that flag nearest in height is returned.
 
 Parameters:
 
-- `world`: World.
-- `pos`: Position.
+- `world`: World whose model sections hold the polygons and cells.
+- `pos`: World position.
 
-Returns: The polygon, or 0.
+Returns: The polygon address as an integer, or 0 when none holds the point or screen image resources are disabled.
 
 ### Scene_CollectLevelSwitches
 
@@ -164,15 +168,15 @@ Returns: The polygon, or 0.
 void Scene_CollectLevelSwitches(Shared_World *world);
 ```
 
-Collects the level switch actors of the world.
+Gathers the level's switch actors into the world's switch list.
 
 Behavior:
 
-- Clears the switch list and scans the actors for definitions of type 13, including the stage preset kinds, and stores up to 16 of them.
+- Clears the list, then stores up to 16 actors with definition kind 13. With a stage preset, characters 3380 to 3383 first set definition flag 4 when the preset byte for models 3371 to 3374 is zero, and clear it otherwise or for other models.
 
 Parameters:
 
-- `world`: World.
+- `world`: World whose actors are scanned and whose list is written.
 
 ### Scene_LoadLevelResources
 
@@ -180,17 +184,20 @@ Parameters:
 void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransition);
 ```
 
-Loads the resources of a level.
+Unloads the current level and loads another, leaving the world ready to run.
 
 Behavior:
 
-- Loads the level's sections, models, actors, sectors and navigation data into the world and initializes its pools, links and views. It sets the world mode to 4 when it ends.
+- Optionally shows the results transition, frees the old level, then loads the level's sections, sky, navigation and actors, initializes the pools, collects the special and tracked actors, updates the actors once and links navigation. World mode steps from 0 to 4; visibility and matrix pool size depend on the stage id.
 
 Parameters:
 
-- `table`: World resource state.
-- `target`: Level to load.
-- `allowTransition`: Nonzero to allow the transition.
+- `table`: The Shared_World.
+- `target`: Level index; one above the directory count is replaced by the last level and cancels the transition.
+- `allowTransition`: Nonzero to allow the results transition when a selection spawn is set.
+
+Note: An index equal to the directory count is not clamped.
+Note: When the special actor scan ends with fewer than ten found, a random frag tag skin from 0 to 2 is chosen.
 
 ### Scene_DispatchEnabledEntityTrigger
 
@@ -198,16 +205,16 @@ Parameters:
 void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity);
 ```
 
-Dispatches the trigger of an enabled entity.
+Dispatches an entity's trigger when the current level enables it.
 
 Behavior:
 
-- Reads the entity's enable bit from the level's bit sections and returns when the bit is clear or the entity's flag byte is set. Otherwise it dispatches the trigger.
+- Does nothing when the entity's bit in the level's trigger bit section is clear, or when the entity names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
 
 Parameters:
 
-- `world`: World.
-- `entity`: Entity.
+- `world`: World that holds the bit sections and level.
+- `entity`: Entity with its bit index and global flag number.
 
 ### Engine_TestInstanceBit
 
@@ -215,12 +222,16 @@ Parameters:
 static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance);
 ```
 
-Tests an instance's bit in the state mask of the current level.
+Tests a placed instance's bit in the current level's instance mask.
+
+Behavior:
+
+- Reads section 1 of the level's bit sections; writes nothing.
 
 Parameters:
 
 - `world`: World that holds the bit sections.
-- `instance`: Placed instance.
+- `instance`: Placed instance whose placement id is the bit index.
 
 Returns: 1 when the bit is set, otherwise 0.
 
@@ -230,16 +241,19 @@ Returns: 1 when the bit is set, otherwise 0.
 void Scene_BuildPlacedInstances(Shared_World *world, void ***handle);
 ```
 
-Builds the placed instances of a section.
+Pointer hazard: The handle is replaced even when the block allocation fails.
+Pointer hazard: The volume pointer list holds 128 entries and the volume count is not checked against it.
+
+Expands a grid section's compact records into live props, instances and light volumes.
 
 Behavior:
 
-- Sets up the props and simple instances of the section from its records and samples the volume lighting of each simple instance. It replaces the resource block.
+- Unpacks the resource and builds one block holding the props, simple instances, decoded light volumes and bit set. Instances with their level bit set are flagged, each instance samples the volume lighting at half its height, and the handle's block is replaced.
 
 Parameters:
 
-- `world`: World.
-- `handle`: Section resource handle.
+- `world`: World that supplies the level directories and masks.
+- `handle`: Loaded section resource handle.
 
 ### Scene_UpdateActorVisibility
 
@@ -247,15 +261,17 @@ Parameters:
 void Scene_UpdateActorVisibility(Shared_World *world);
 ```
 
-Updates the visibility of the world's actors.
+Recomputes which actors are visible and rebuilds the world's per-frame actor lists.
 
 Behavior:
 
-- For the actors of the current cursor range it tests the scene mask and the view and sets their active state, updates the scene effects and advances the kind 1 cursor, wrapping at the count.
+- Updates player render resources, then tests each allocated actor flagged 0x100 against the scene mask and camera bounds or distance. It moves the old visible bit into bit 15, sets or clears the visible bit and appends visible actors to the bounded lists, then updates scene effects and advances the kind 1 cursor.
 
 Parameters:
 
-- `world`: World.
+- `world`: World whose actors and lists are updated.
+
+Note: Kind 14 actors are only given the visible bit and are not listed.
 
 ### Scene_RequestVisibleGridSections
 
@@ -263,15 +279,17 @@ Parameters:
 void Scene_RequestVisibleGridSections(Shared_World *world);
 ```
 
-Requests the grid sections that cameras can see.
+Loads the grid sections the cameras can see and lists them as the world's active sectors.
 
 Behavior:
 
-- For each viewer it works out the range of grid cells in view and requests the sector resources of those cells, storing the sector count.
+- Narrows the cell range by the camera volume bounds, decodes the visibility grid for the first camera's cell, and requests each unflagged cell that overlaps a camera. Non-empty sections are listed, locked, up to 128, and the sector counts are stored.
 
 Parameters:
 
-- `world`: World.
+- `world`: World that receives the sectors and visibility grid.
+
+Note: Does nothing when there is no camera.
 
 ### Scene_BuildCachedGeometry
 
@@ -279,15 +297,19 @@ Parameters:
 void Scene_BuildCachedGeometry(Shared_World *world);
 ```
 
-Builds the cached geometry pack of the world.
+Pointer hazard: The stack lists hold 3000 resources and 512 props and are not bounds checked.
+
+Records the level's static props into one cached geometry pack.
 
 Behavior:
 
-- Records the resource list, the props and the opaque display commands into the cached geometry pack and restores the display list cursor.
+- Loads every grid section and draws each shown prop into a temporary display list, noting the resources used and the props that still need live drawing. It lowers minimumCollisionY to the lowest prop vertex, copies the three parts into a new pack and rewinds the display list cursor.
 
 Parameters:
 
-- `world`: World.
+- `world`: World that receives the pack and its handle.
+
+Note: The listed resources stay locked until Scene_ReleaseCachedGeometry.
 
 ### Scene_DrawCachedOpaqueGeometry
 
@@ -295,16 +317,18 @@ Parameters:
 void Scene_DrawCachedOpaqueGeometry(Shared_World *scene, void *camera);
 ```
 
-Draws the world's cached opaque geometry.
+Draws the level's static geometry from the cached pack.
 
 Behavior:
 
-- Builds the cached geometry first when it is missing. It calls the cached geometry list and builds the two cached display lists on first use, then calls the first one.
+- Builds the pack when missing and calls its display list. Once per frame it records two bypassed lists of the live props, without and with flag 4, then calls the first; the second is left for the translucent pass.
 
 Parameters:
 
-- `scene`: World.
-- `camera`: Camera used.
+- `scene`: World that holds the pack and list pointers.
+- `camera`: Camera passed to the prop draws.
+
+Note: Returns without drawing when the pack cannot be built.
 
 ### SceneFindShip
 
@@ -313,6 +337,10 @@ static __inline__ s32 SceneFindShip(SceneModelIdTable *table);
 ```
 
 Finds the ship model, id 51, in a scene model table.
+
+Behavior:
+
+- Reads the table only.
 
 Parameters:
 
@@ -326,16 +354,19 @@ Returns: Its index, or -1 when the scene has no ship.
 void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera);
 ```
 
-Draws the instances of the sectors in view.
+Draws the props and simple instances of the active sectors for one camera.
 
 Behavior:
 
-- In local mode it draws the cached opaque geometry. Otherwise it sets the clip ratios and, for each sector in view, draws the props that pass the scene mask, the visibility grid and the frustum, fades them by distance and queues the translucent ones. It then draws the visible simple instances and flushes the model batch.
+- In local mode draws only the cached geometry. Otherwise it culls props by scene mask, visibility grid and frustum, updates their fade, draws or defers them, queues event props, draws or defers simple instances and releases the visibility data. Off-screen props get flag 0x200.
 
 Parameters:
 
-- `world`: World.
-- `camera`: Camera used.
+- `world`: World with the sectors and lists.
+- `camera`: Camera drawn.
+
+Note: US rev 1 also takes the cached path only while the texture variation bypass is off.
+Note: The ship prop is queued only when the camera has a player and the game is not local.
 
 ---
 

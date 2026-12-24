@@ -6,10 +6,11 @@
 #include "Engine/Cache/mutex.h"
 
 /**
- * Waits for a mutex-like object to be released.
+ * Blocks the caller until the current holder of a held lock releases it, then passes the lock on.
  *
- * @behavior Returns at once when the nesting depth is zero. Otherwise it raises the depth with interrupts disabled and blocks on the object's message queue when the depth passes one. It then lowers the depth the same way and posts a message when the depth is not back at zero.
- * @param obj Object holding the nesting depth and its message queue.
+ * @behavior Returns at once when the nesting depth is zero. Otherwise it increments the depth with interrupts disabled and, unless the depth is then exactly one, blocks on the object's message queue. It then decrements the depth under the same protection and, when the depth is still nonzero, sends a message to wake the next waiter.
+ * @param obj Lock object holding the nesting depth and the message queue; its queue MUST already be created.
+ * @note The function MAY block the calling thread, so it MUST NOT be called from an interrupt handler.
  */
 void Mutex_WaitUntilReleased(Object *obj) {
     s32 mask;
@@ -35,10 +36,10 @@ void Mutex_WaitUntilReleased(Object *obj) {
 }
 
 /**
- * Prepares the lock of a menu rules block.
+ * Initializes the lock held in a menu rules block.
  *
- * @behavior Clears the locked flag and creates the block's one-slot message queue.
- * @param menuRules Rules block holding the lock flag and message queue.
+ * @behavior Clears the block's locked word and creates its one-slot message queue.
+ * @param menuRules Rules block holding the lock word, message queue and message slot; MUST NOT be null.
  */
 void Mutex_InitializeQueueLock(MenuRules *menuRules) {
     menuRules->locked = 0;

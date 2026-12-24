@@ -92,13 +92,10 @@
 /* SCENE_DRAWTRANSPARENTOBJECTS.CPP */
 
 /**
- * Updates and draws the world for one frame.
+ * Runs one frame of the world: simulation update, view drawing and the transition overlay.
  *
- * @behavior Updates the lit geometry key flags from the lighting settings, clearing the caches when they
- *    changed. It updates the actors and the round state, then draws the active views and updates the static
- *    event instances unless the world is frozen. It unlocks the section resources and draws the transition
- *    overlay.
- * @param world World.
+ * @behavior Rebuilds the lit geometry key flags from the lighting settings, marking the keys changed when they differ. Rebuilds the visibility lists and, unless frozen or front-end status byte 7 is set, updates effects, actors, elapsed time and trigger timers. It updates particles, draws the views and then unlocks the sector resources and draws the overlay.
+ * @param world The Shared_World.
  */
 void Scene_UpdateAndDrawWorld(void *world) {
     Shared_World *state;
@@ -164,11 +161,11 @@ void Scene_UpdateAndDrawWorld(void *world) {
 
 
 /**
- * Updates every registered actor and the round state.
+ * Updates every registered actor and opens the results screen when the round ends.
  *
- * @behavior Walks the registered actors, running the update of each with its frame time. Actors flagged 0x2000
- *    also update their root displacement. It then retires finished sounds of the voice pool.
- * @param world World.
+ * @behavior Runs the controller update of the leading kind 2 entries, skipping those flagged 0x40000000, then the mode 13 player update and the round end check, then the controller update of the remaining entries. Actors flagged 0x2000 also get root displacement. Frame time is restored after each, and finished voice sounds are retired.
+ * @param world World whose registered actor list is walked.
+ * @note A round end enables music playback and opens the match results menu for modes 0 and 2 or the achievement results for modes 1, 3 and 4.
  */
 void Scene_UpdateActorsAndRoundState(Shared_World *world) {
     s32 count;
@@ -268,16 +265,13 @@ first_pass_done:
 typedef struct SortEntry { void *object; f32 distance; } SortEntry;
 
 
-/* Draws a world's scene objects back to front: emits the world's static display list if there is one, then
- * measures each object's squared distance to the camera (offset by a jittered vector from Gsky_CopyObjectPositionDe),
- * sorts the list with PpDecom_QuickSortRecords and draws each object by its kind (0 actor, 1 prop, 3 effect). */
 /**
- * Draws the transparent objects of the world.
+ * Draws the world's translucent geometry and queued objects back to front.
  *
- * @behavior Calls the cached transparent list when there is one, then draws each drawable object by its kind
- *    and flushes the model batch.
- * @param world World.
- * @param camera Camera used.
+ * @behavior Calls the cached translucent display list when built, sets clip ratio 1, sorts the drawable list by descending squared camera distance and draws each prop, simple instance or actor inside one model batch.
+ * @param world World that holds the cached list and drawables.
+ * @param camera Camera used for distance and drawing.
+ * @note Returns after the cached list when there are no drawables.
  */
 void Scene_DrawTransparentObjects(Shared_World *world, void *camera) {
     LevelActor *object;
@@ -347,16 +341,13 @@ void Scene_DrawTransparentObjects(Shared_World *world, void *camera) {
 }
 
 
-/* The floor polygon under pos: a volume polygon (flag 0x40) that holds pos, else the one nearest in height. */
-/* Finds the containing solid volume, or the nearest floor polygon, as a legacy 32-bit handle. */
 /**
- * Finds the floor polygon under a position.
+ * Finds the volume or floor polygon under a position.
  *
- * @behavior Walks the terrain cells that hold the position and returns the highest polygon with flag 0x40 clear
- *    that holds it.
- * @param world World.
- * @param pos Position.
- * @return The polygon, or 0.
+ * @behavior Walks the terrain cells whose x and z bounds hold the position. A polygon with flag 0x40 that contains the point between its floor and ceiling is returned at once; otherwise the containing polygon without that flag nearest in height is returned.
+ * @param world World whose model sections hold the polygons and cells.
+ * @param pos World position.
+ * @return The polygon address as an integer, or 0 when none holds the point or screen image resources are disabled.
  */
 s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
     Node75 *polys;
@@ -434,14 +425,11 @@ s32 Scene_FindFloorPolygon(Shared_World *world, CVector3 *pos) {
 
 /* SCENE_LOADLEVELRESOURCES.CPP */
 
-/* Collects up to sixteen switch objects (descriptor type 0xD) of a world into its switch list, first syncing each one's flag 4 with the switch table g_currentStagePreset when its kind is 0xD34 to 0xD37: model 0xD2B follows table byte 1, models 0xD2C to 0xD2E follow their own table byte, and any other model clears the flag; the flag is set when the byte is zero. */
-
 /**
- * Collects the level switch actors of the world.
+ * Gathers the level's switch actors into the world's switch list.
  *
- * @behavior Clears the switch list and scans the actors for definitions of type 13, including the stage preset
- *    kinds, and stores up to 16 of them.
- * @param world World.
+ * @behavior Clears the list, then stores up to 16 actors with definition kind 13. With a stage preset, characters 3380 to 3383 first set definition flag 4 when the preset byte for models 3371 to 3374 is zero, and clear it otherwise or for other models.
+ * @param world World whose actors are scanned and whose list is written.
  */
 void Scene_CollectLevelSwitches(Shared_World *world) {
     LevelActor *object;
@@ -516,15 +504,15 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
 
 /* const */
 
-/* Initializes scene resources, actors, and game mode state. */
 /**
- * Loads the resources of a level.
+ * Unloads the current level and loads another, leaving the world ready to run.
  *
- * @behavior Loads the level's sections, models, actors, sectors and navigation data into the world and
- *    initializes its pools, links and views. It sets the world mode to 4 when it ends.
- * @param table World resource state.
- * @param target Level to load.
- * @param allowTransition Nonzero to allow the transition.
+ * @behavior Optionally shows the results transition, frees the old level, then loads the level's sections, sky, navigation and actors, initializes the pools, collects the special and tracked actors, updates the actors once and links navigation. World mode steps from 0 to 4; visibility and matrix pool size depend on the stage id.
+ * @param table The Shared_World.
+ * @param target Level index; one above the directory count is replaced by the last level and cancels the transition.
+ * @param allowTransition Nonzero to allow the results transition when a selection spawn is set.
+ * @note An index equal to the directory count is not clamped.
+ * @note When the special actor scan ends with fewer than ten found, a random frag tag skin from 0 to 2 is chosen.
  */
 void Scene_LoadLevelResources(Shared_World *table, s32 target, s32 allowTransition) {
     s32 actorType3, actorKindBd7, primarySlotByteOffset;
@@ -1054,17 +1042,12 @@ block_122:
 
 /* Native resident constant storage; absolute access symbols retain their addresses. */
 
-/* Spawns an entity through Link_DispatchTrigger when its bit is set in the current level's placement mask and it either names no flag or its flag in the global flag table g_levelFlagTable is clear. */
-
-
-
 /**
- * Dispatches the trigger of an enabled entity.
+ * Dispatches an entity's trigger when the current level enables it.
  *
- * @behavior Reads the entity's enable bit from the level's bit sections and returns when the bit is clear or
- *    the entity's flag byte is set. Otherwise it dispatches the trigger.
- * @param world World.
- * @param entity Entity.
+ * @behavior Does nothing when the entity's bit in the level's trigger bit section is clear, or when the entity names a global flag byte that is set. Otherwise calls Link_DispatchTrigger.
+ * @param world World that holds the bit sections and level.
+ * @param entity Entity with its bit index and global flag number.
  */
 void Scene_DispatchEnabledEntityTrigger(Shared_World *world, Entity *entity) {
     s32 index;
@@ -1112,12 +1095,12 @@ typedef struct RecordSet {
 
 #define ALIGN8(size) (((size) + 7) & ~7)
 
-/* Whether the instance's bit is set in the current level's instance mask (section 1 of the level's bit sections).
- * The same body as Scene_TestLevelRecordStateBit; it is inlined here. */
 /**
- * Tests an instance's bit in the state mask of the current level.
+ * Tests a placed instance's bit in the current level's instance mask.
+ *
+ * @behavior Reads section 1 of the level's bit sections; writes nothing.
  * @param world World that holds the bit sections.
- * @param instance Placed instance.
+ * @param instance Placed instance whose placement id is the bit index.
  * @return 1 when the bit is set, otherwise 0.
  */
 static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance) {
@@ -1139,16 +1122,14 @@ static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance) {
     return (bits[index / 8] & bit) != 0;
 }
 
-/* Builds a level's placed instances into one pool block of five sections: props (efficient then static records),
- * simple instances (flagged when the level's instance mask has their bit), light volumes, and a copy of the bit set.
- * Each simple instance then takes its lighting from the volumes at half its actor height. */
 /**
- * Builds the placed instances of a section.
+ * Expands a grid section's compact records into live props, instances and light volumes.
  *
- * @behavior Sets up the props and simple instances of the section from its records and samples the volume
- *    lighting of each simple instance. It replaces the resource block.
- * @param world World.
- * @param handle Section resource handle.
+ * @behavior Unpacks the resource and builds one block holding the props, simple instances, decoded light volumes and bit set. Instances with their level bit set are flagged, each instance samples the volume lighting at half its height, and the handle's block is replaced.
+ * @param world World that supplies the level directories and masks.
+ * @param handle Loaded section resource handle.
+ * @hazard The handle is replaced even when the block allocation fails.
+ * @hazard The volume pointer list holds 128 entries and the volume count is not checked against it.
  */
 void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
     SceneLightVolume *volumeList[128];
@@ -1292,16 +1273,12 @@ void Scene_BuildPlacedInstances(Shared_World *world, void ***handle) {
     (box)->y > (actor)->bounds.min.y && \
     ((Box *)((u8 *)(box) - 12))->min.y < (actor)->bounds.max.y)
 
-/* Per-frame visibility scan over the world's actors. Rebuilds the lists of registered, interactive, mover, flagged and
- * per-model actors from the actors that are visible this frame (inside the clip box and the camera frustum, or within
- * range for kind 14), copies each actor's visible bit into bit 15 of its flags, then culls the scene's effects. */
-
 /**
- * Updates the visibility of the world's actors.
+ * Recomputes which actors are visible and rebuilds the world's per-frame actor lists.
  *
- * @behavior For the actors of the current cursor range it tests the scene mask and the view and sets their
- *    active state, updates the scene effects and advances the kind 1 cursor, wrapping at the count.
- * @param world World.
+ * @behavior Updates player render resources, then tests each allocated actor flagged 0x100 against the scene mask and camera bounds or distance. It moves the old visible bit into bit 15, sets or clears the visible bit and appends visible actors to the bounded lists, then updates scene effects and advances the kind 1 cursor.
+ * @param world World whose actors and lists are updated.
+ * @note Kind 14 actors are only given the visible bit and are not listed.
  */
 void Scene_UpdateActorVisibility(Shared_World *world) {
     SceneVisibilitySettings *settings;
@@ -1442,11 +1419,11 @@ const char s_sceneMultiplayerResourceText[20] = "Multi player data";
 /* Tag of the cell grid packs (the first .rodata of this unit; the items overlay reads it too). */
 
 /**
- * Requests the grid sections that cameras can see.
+ * Loads the grid sections the cameras can see and lists them as the world's active sectors.
  *
- * @behavior For each viewer it works out the range of grid cells in view and requests the sector resources of
- *    those cells, storing the sector count.
- * @param world World.
+ * @behavior Narrows the cell range by the camera volume bounds, decodes the visibility grid for the first camera's cell, and requests each unflagged cell that overlaps a camera. Non-empty sections are listed, locked, up to 128, and the sector counts are stored.
+ * @param world World that receives the sectors and visibility grid.
+ * @note Does nothing when there is no camera.
  */
 void Scene_RequestVisibleGridSections(Shared_World *world)
 {
@@ -1546,11 +1523,12 @@ finished:
 typedef struct ScenePoint { s16 x, y, z; } ScenePoint;
 
 /**
- * Builds the cached geometry pack of the world.
+ * Records the level's static props into one cached geometry pack.
  *
- * @behavior Records the resource list, the props and the opaque display commands into the cached geometry pack
- *    and restores the display list cursor.
- * @param world World.
+ * @behavior Loads every grid section and draws each shown prop into a temporary display list, noting the resources used and the props that still need live drawing. It lowers minimumCollisionY to the lowest prop vertex, copies the three parts into a new pack and rewinds the display list cursor.
+ * @param world World that receives the pack and its handle.
+ * @note The listed resources stay locked until Scene_ReleaseCachedGeometry.
+ * @hazard The stack lists hold 3000 resources and 512 props and are not bounds checked.
  */
 void Scene_BuildCachedGeometry(Shared_World *world) {
     f32 matrix[16];
@@ -1703,15 +1681,13 @@ void Scene_BuildCachedGeometry(Shared_World *world) {
     g_displayListCursor = firstGfx;
 }
 
-/* Draws a scene through cached display lists: loads the scene if needed (returning if that fails), calls the model's base list, and on first use records two lists in the frame's command stream, one for objects without flag 4 and one for objects with it, each drawn through Statinst_DrawModel inside a Geometry_BeginModelBatch pass and preceded by a branch past its end; finally calls the first cached list. */
-
 /**
- * Draws the world's cached opaque geometry.
+ * Draws the level's static geometry from the cached pack.
  *
- * @behavior Builds the cached geometry first when it is missing. It calls the cached geometry list and builds
- *    the two cached display lists on first use, then calls the first one.
- * @param scene World.
- * @param camera Camera used.
+ * @behavior Builds the pack when missing and calls its display list. Once per frame it records two bypassed lists of the live props, without and with flag 4, then calls the first; the second is left for the translucent pass.
+ * @param scene World that holds the pack and list pointers.
+ * @param camera Camera passed to the prop draws.
+ * @note Returns without drawing when the pack cannot be built.
  */
 void Scene_DrawCachedOpaqueGeometry(Shared_World *scene, void *camera) {
     ObjA **objects;
@@ -1773,6 +1749,8 @@ typedef struct SceneStaticSection {
 
 /**
  * Finds the ship model, id 51, in a scene model table.
+ *
+ * @behavior Reads the table only.
  * @param table Model id table.
  * @return Its index, or -1 when the scene has no ship.
  */
@@ -1787,15 +1765,15 @@ static __inline__ s32 SceneFindShip(SceneModelIdTable *table) {
     }
     return -1;
 }
+
 /**
- * Draws the instances of the sectors in view.
+ * Draws the props and simple instances of the active sectors for one camera.
  *
- * @behavior In local mode it draws the cached opaque geometry. Otherwise it sets the clip ratios and, for each
- *    sector in view, draws the props that pass the scene mask, the visibility grid and the frustum, fades them
- *    by distance and queues the translucent ones. It then draws the visible simple instances and flushes the
- *    model batch.
- * @param world World.
- * @param camera Camera used.
+ * @behavior In local mode draws only the cached geometry. Otherwise it culls props by scene mask, visibility grid and frustum, updates their fade, draws or defers them, queues event props, draws or defers simple instances and releases the visibility data. Off-screen props get flag 0x200.
+ * @param world World with the sectors and lists.
+ * @param camera Camera drawn.
+ * @note US rev 1 also takes the cached path only while the texture variation bypass is off.
+ * @note The ship prop is queued only when the camera has a player and the game is not local.
  */
 void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera) {
     Shared_World *scene;
@@ -1945,8 +1923,15 @@ void Scene_DrawVisibleInstances(Shared_World *world, GameplayCamera *camera) {
 
 /* SCENE_SAMPLEVOLUMELIGHTING.CPP */
 
-/* Collects up to 10 light volumes holding a point from the world sector whose x/z extent holds it, returning their
- * count through total (0 outside every sector). */
+/**
+ * Gathers the light volumes of the sector that holds a point.
+ *
+ * @behavior Takes the first active sector whose x and z extent holds the point and collects the volumes whose bounds contain it.
+ * @param world World with the active sectors.
+ * @param point World position.
+ * @param volumes Receives the volume pointers; MUST hold 10.
+ * @param total Receives the count, 0 outside every sector.
+ */
 void Scene_FindLightVolumes(Shared_World *world, CVector3 *point, SceneLightVolume **volumes, s32 *total) {
     WorldSector *sector;
     s32 i, found, sectorCount, volumeCount;
@@ -1986,7 +1971,26 @@ void Scene_FindLightVolumes(Shared_World *world, CVector3 *point, SceneLightVolu
 }
 
 
+/**
+ * Dots a vector with one stored sample direction.
+ *
+ * @behavior Pure read.
+ * @param a Vector.
+ * @param b Base of the sample buffer; directions start at element 128.
+ * @param index Element offset of the direction, three per sample.
+ * @return The dot product.
+ */
 static inline f32 sampleDot(CVector3 *a, f32 *b, s32 index) { f32 *d=b+index+128; return a->x*d[0] + a->y*d[1] + a->z*d[2]; }
+/**
+ * Blends a set of light volumes into the ambient, diffuse and direction lighting of a point.
+ *
+ * @behavior Evaluates each volume, accumulating a weighted dominant direction and ambient and diffuse colours, including the animated level of animated volumes. Results are clamped to 5 through 255, brightened toward 255 by lightingGamma and stored with the direction times 127.
+ * @param volumes Volumes around the point.
+ * @param count Number of volumes; MUST NOT exceed 128.
+ * @param position World position being lit.
+ * @param lighting Receives ambient, diffuse, their copies and the direction.
+ * @note Settings flag 0x4000 gives black with direction (127, 0, 0). Only the last animated volume adds its animated diffuse.
+ */
 void Scene_SampleVolumeLighting(SceneLightVolume **volumes, s32 count, CVector3 *position, Shared_ParticleLighting *lighting) {
     Shared_Game *settings;
     /* The first 128 floats are weights; the remaining 384 hold XYZ directions. */
@@ -2191,13 +2195,12 @@ void Scene_SampleVolumeLighting(SceneLightVolume **volumes, s32 count, CVector3 
 /**
  * Fires the movement triggers an actor crosses between two positions.
  *
- * @behavior Only actors of kinds 11 and 1 trip triggers. Kind 6 triggers are rings that fire on crossing the enter
- *    radius inward or the exit radius outward. Kinds 10 and 7 fire inside their radius while the two actors overlap
- *    in height, and kind 10 asks for its message first. Distances are measured in the xz plane.
+ * @behavior For kind 11 and kind 1 actors it tests the flagged actors in the xz plane. Kind 6 rings request state 0 on crossing the enter radius inward and state 1 crossing the exit radius outward. Kinds 10 and 7 request state 1 while inside their radius with overlapping height; kind 10 first shows its message.
  * @param world World that lists the triggers.
  * @param actor Actor that moved.
  * @param before Position before the move.
  * @param after Position after the move.
+ * @note Returns when the position did not change.
  */
 void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVector3 *before, CVector3 *after) {
     s32 isKindB;
@@ -2358,10 +2361,25 @@ void Scene_UpdateMovementTriggers(Shared_World *world, LevelActor *actor, CVecto
 
 
 
+/**
+ * Picks the level index a transition loads.
+ *
+ * @behavior Reads the world only.
+ * @param scene World.
+ * @return The selection spawn kind when selection flags are set, otherwise the second selection value.
+ */
 static inline s32 transitionId(Shared_World *scene) {
     if (scene->selectionFlags != 0) return scene->selectionSpawn.kind;
     return scene->selectionValues[1];
 }
+
+/**
+ * Advances the level change fade and loads the next level at its midpoint.
+ *
+ * @behavior In state 1 the timer rises to the fade duration, then the level selection is resolved, the level is loaded and an option change message may be posted. In state 2 the timer falls to zero and the world unfreezes.
+ * @param scene World whose frozen state and timer are stepped.
+ * @note A negative pending level loads its complement without a selection spawn; value 999 requests track key 400.
+ */
 void Scene_UpdateSelectionTransition(Shared_World *scene)
 {
     ColorEntry *entry = &((ColorEntry *)&g_emacText)[scene->selectionState];
@@ -2409,6 +2427,15 @@ typedef struct ResultsText {
     s32 length;
 } ResultsText;
 
+/**
+ * Copies a level's name out of its index pack.
+ *
+ * @behavior Loads the level index and name section, copies at most limit bytes and releases them; the index of the current level is kept.
+ * @param world World with the level directory.
+ * @param level Level index.
+ * @param out Receives the bytes; no terminator is added.
+ * @param limit Maximum bytes to copy.
+ */
 static inline void copyLevelName(Shared_World *world, s32 level, char *out, s32 limit) {
     void *handle;
     s32 entry;
@@ -2429,6 +2456,15 @@ static inline void copyLevelName(Shared_World *world, s32 level, char *out, s32 
         Cache_ReleaseResource(0, bank);
     }
 }
+
+/**
+ * Gets the challenge record of a level, loading and caching it when needed.
+ *
+ * @behavior When another level is cached it releases it and requests this level's challenge block, updating the world's cached handle and key.
+ * @param world World that caches the block.
+ * @param level Level index.
+ * @return The challenge record, or 0 when it cannot be loaded.
+ */
 static inline LevelChallenge *findLevelChallenge(Shared_World *world, s32 level) {
     s32 size;
     void **index;
@@ -2461,7 +2497,12 @@ missing:
     return 0;
 }
 
-/* Print the level name, then the goal line and the mode's detail line of the results screen. */
+/**
+ * Queues the cinema messages that name the level and describe its goal.
+ *
+ * @behavior Clears the messages and adds the selected level's name. Unless the controller mode is 0 it adds the goal line for the goal kind and the mode's extra lines: lives, time limit, challenge character or mode message.
+ * @hazard In mode 4 the challenge record is used without a null check.
+ */
 void Scene_ShowResultsGoal(void) {
     char name[40];
     char goal[40];
@@ -2600,11 +2641,26 @@ void Scene_ShowResultsGoal(void) {
 
 /* SCENE_DRAWOPAQUEACTORS.CPP */
 
+/**
+ * Gets one section of the world's object pack.
+ *
+ * @behavior Reads only.
+ * @param world World with the object sections.
+ * @param resourceId Section index.
+ * @return The section address.
+ */
 char *Scene_GetLinkedResourceSection(Shared_World *world, s32 resourceId) {
     return SetN64_GetPackSection(world->objectSections, resourceId);
 }
 
-/** Return an indexed record from the table. */
+/**
+ * Gets an indexed record of the world's record table.
+ *
+ * @behavior Computes the address from the table stride; no bounds check.
+ * @param object World with the table.
+ * @param index Record index.
+ * @return The record address.
+ */
 void *Scene_GetStridedWorldRecord(struct Shared_World *object, int index) {
     StridedTable *table = (StridedTable *)object->records;
 
@@ -2615,17 +2671,13 @@ void *Scene_GetStridedWorldRecord(struct Shared_World *object, int index) {
 
 
 
-/* Draws a scene's object list inside a Geometry_BeginModelBatch and Geometry_FlushModelBatch pass: writes four G_MOVEWORD commands setting the words at 4, 0xC, 0x14 and 0x1C to 5, 5, 0xFFFB and 0xFFFB, then draws each object through Gobjinst_DrawVisibleCachedActor unless its flag 4 is set, in which case it is deferred to the scene's 64-entry late list. */
-
-
-
-
-
-
-
-
-
-
+/**
+ * Draws the registered actors that need no sorting and defers the rest.
+ *
+ * @behavior Sets clip ratio 5 and, in one model batch, draws each registered actor without flag 4; actors with it are added to the drawable list while it holds fewer than 64.
+ * @param scene World with the registered actors.
+ * @param camera Camera passed to the actor draw.
+ */
 void Scene_DrawOpaqueActors(Shared_World *scene, void *camera) {
     LevelActor *object;
     s32 count;
@@ -2659,6 +2711,13 @@ void Scene_DrawOpaqueActors(Shared_World *scene, void *camera) {
 struct EffectSystem; struct GameplayCamera;
 
 
+/**
+ * Draws the world's particle render list.
+ *
+ * @behavior Sets clip ratio 1 and draws the list inside one model batch.
+ * @param world Address of the world.
+ * @param view View passed to the particle draw.
+ */
 void Scene_DrawWorldParticles(s32 world, s32 view) {
     Gfx *cmd;
 
@@ -2675,6 +2734,14 @@ void Scene_DrawWorldParticles(s32 world, s32 view) {
     Geometry_FlushModelBatch();
 }
 
+/**
+ * Finds the index of a model id in the scene's model table.
+ *
+ * @behavior Reads the table only.
+ * @param world World with the model id table.
+ * @param modelId Id, compared as 16 bits.
+ * @return The index, or -1.
+ */
 s32 Scene_FindModelIdIndex(struct Shared_World *world, s32 modelId)
 {
   s32 count;
@@ -2708,16 +2775,41 @@ s32 Scene_FindModelIdIndex(struct Shared_World *world, s32 modelId)
 
 }
 
+/**
+ * Gets the model id stored at a model table index.
+ *
+ * @behavior Reads the table without a bounds check.
+ * @param world World with the model id table.
+ * @param modelIndex Table index.
+ * @return The model id.
+ */
 int Scene_GetModelIdAtIndex(Shared_World *world, int modelIndex) {
     return (world)->modelIds->entries[modelIndex];
 }
 
-/* Changes an object's model when the requested model id is present in the resource bank, then rebuilds its model data. */
+/**
+ * Searches a model table for an id.
+ *
+ * @behavior Reads the table only.
+ * @param table Model id table.
+ * @param id Model id.
+ * @return The index, or -1.
+ */
 static inline s32 find(SceneModelIdTable *table,u16 id) {
  s32 index=0,count; u16 *entry;entry=table->entries;count=table->count;
  if(count>0) { do {if(*entry==id) return index; index++;entry++;} while(index<count); }
  return -1;
 }
+
+/**
+ * Switches an object to another model of the level and loads it.
+ *
+ * @behavior When the id differs and is in the model table, stores the index and id and calls Gobjinst_LoadModel.
+ * @param modelBank World with the model table and directory.
+ * @param draw Object to change.
+ * @param modelId New model id.
+ * @param extra Passed to the model load.
+ */
 void Scene_ChangeInstanceModel(Shared_World *modelBank,ObjectSceneChangeInstanceModel *draw,s32 modelId,s32 extra) {
  s32 index=0;
  if(draw->id!=modelId) {
@@ -2727,6 +2819,14 @@ void Scene_ChangeInstanceModel(Shared_World *modelBank,ObjectSceneChangeInstance
 }
 
 
+/**
+ * Gets the 100-byte record of model section 0 named by a stored index.
+ *
+ * @behavior Reads only; the index is not bounds checked.
+ * @param world World with the model sections.
+ * @param modelIndex Address of the 16-bit index, or null.
+ * @return The record address, or 0 for a null pointer.
+ */
 void *Scene_GetModelRecordByIndexPointer(Shared_World *world, u16 *modelIndex) {
     s32 base;
     s32 idx;
@@ -2740,6 +2840,14 @@ void *Scene_GetModelRecordByIndexPointer(Shared_World *world, u16 *modelIndex) {
 }
 
 
+/**
+ * Converts the address of a 32-byte record of model section 2 to its index.
+ *
+ * @behavior Reads the section base only.
+ * @param world World with the model sections.
+ * @param modelId Record address, or 0.
+ * @return The index, or 0xFFFFFFFF for 0.
+ */
 u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId) {
     s32 offset;
     s32 result;
@@ -2758,6 +2866,14 @@ u32 Scene_GetModelSectionTwoIndex(Shared_World *world, s32 modelId) {
 
 
 
+/**
+ * Gets the address of a 32-byte record of model section 2.
+ *
+ * @behavior Reads only.
+ * @param world World with the model sections.
+ * @param modelId Record index.
+ * @return The record address as an integer, or 0 when the index is out of range.
+ */
 s32 Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId) {
     s32 raw;
     s32 base;
@@ -2775,6 +2891,15 @@ s32 Scene_GetModelSectionTwoRecord(Shared_World *world, s32 modelId) {
 
 
 
+/**
+ * Sets or clears a state bit of a level in the secondary bit sections.
+ *
+ * @behavior Writes one bit of section 0 of the level's secondary masks, without a bounds check.
+ * @param world World with the secondary sections.
+ * @param index Level index.
+ * @param bitIndex Bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetSecondaryLevelBit(struct Shared_World *world, s32 index, s32 bitIndex, s32 enabled) {
     void *table;
     u8 *stateBytes;
@@ -2804,6 +2929,11 @@ void Scene_SetSecondaryLevelBit(struct Shared_World *world, s32 index, s32 bitIn
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Does nothing.
+ *
+ * @behavior No effect.
+ */
 void Scene_EmptyHandlerAfterSetSecondaryLevelBit(void) {
 }
 
@@ -2811,6 +2941,14 @@ void Scene_EmptyHandlerAfterSetSecondaryLevelBit(void) {
 
 
 
+/**
+ * Sets or clears a state bit of the current level in the secondary bit sections.
+ *
+ * @behavior Writes one bit of section 0 of the current level's secondary masks, without a bounds check.
+ * @param world World with the secondary sections and level.
+ * @param bitIndex Bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex, s32 enabled) {
     void *secondaryLevels;
     s32 levelIndex;
@@ -2848,6 +2986,14 @@ void Scene_SetCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex,
 
 
 
+/**
+ * Tests a state bit of the current level in the secondary bit sections.
+ *
+ * @behavior Reads only, without a bounds check.
+ * @param world World with the secondary sections and level.
+ * @param bitIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex) {
     void *secondaryLevels;
     s32 levelIndex;
@@ -2872,6 +3018,15 @@ s32 Scene_TestCurrentSecondaryLevelBit(struct Shared_World *world, s32 bitIndex)
 
 /* SCENE_SETLEVELACTORSTATEBIT.CPP */
 
+/**
+ * Sets or clears the saved state bit of a level actor.
+ *
+ * @behavior Writes section 0 of the level's bit sections. Does nothing in world mode 2, or for a current-level actor of definition kind 9 or 10 with flag 0x200.
+ * @param world World with the bit sections and actors.
+ * @param index Level index.
+ * @param actorIndex Actor index, the bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetLevelActorStateBit(void *world, s32 index, s32 actorIndex, s32 enabled) {
   Shared_World *sceneWorld = (Shared_World *) world;
     LevelActor *entry;
@@ -2918,6 +3073,15 @@ void Scene_SetLevelActorStateBit(void *world, s32 index, s32 actorIndex, s32 ena
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Sets or clears an instance bit of a level.
+ *
+ * @behavior Writes one bit of section 1 of the level's bit sections, without a bounds check.
+ * @param worldState World with the bit sections.
+ * @param index Level index.
+ * @param recordBitIndex Bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetRecordBitForLevel(Shared_World *worldState, s32 index, s32 recordBitIndex, s32 enabled) {
     void *table;
     u8 *stateBytes;
@@ -2947,6 +3111,14 @@ void Scene_SetRecordBitForLevel(Shared_World *worldState, s32 index, s32 recordB
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Sets or clears the current level's bit for a placed instance.
+ *
+ * @behavior Writes the bit at the instance's placement id in section 1.
+ * @param world World with the bit sections and level.
+ * @param levelBitRecord Placed instance.
+ * @param recordIndex Nonzero sets the bit, zero clears it; despite the name it is not an index.
+ */
 void Scene_SetLevelRecordStateBit(void *world, struct ObjB *levelBitRecord, s32 recordIndex) {
     s32 bitIndex;
     void *levelResources;
@@ -2982,6 +3154,14 @@ void Scene_SetLevelRecordStateBit(void *world, struct ObjB *levelBitRecord, s32 
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Tests the current level's bit for a placed instance.
+ *
+ * @behavior Reads only.
+ * @param world World with the bit sections and level.
+ * @param levelBitRecord Placed instance.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestLevelRecordStateBit(void *world, struct ObjB *levelBitRecord) {
     s32 bitIndex;
     void *levelResources;
@@ -3004,6 +3184,15 @@ s32 Scene_TestLevelRecordStateBit(void *world, struct ObjB *levelBitRecord) {
     return (recordBits[bitIndex >> 3] & mask) != 0;
 }
 
+/**
+ * Sets or clears a trigger bit of a level.
+ *
+ * @behavior Writes one bit of section 2 of the level's bit sections, without a bounds check.
+ * @param worldState World with the bit sections.
+ * @param index Level index.
+ * @param triggerBitIndex Bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetTriggerBitForLevel(Shared_World *worldState, s32 index, s32 triggerBitIndex, s32 enabled) {
     void *table;
     u8 *stateBytes;
@@ -3033,6 +3222,14 @@ void Scene_SetTriggerBitForLevel(Shared_World *worldState, s32 index, s32 trigge
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Sets or clears the current level's bit of a trigger.
+ *
+ * @behavior Writes the bit at the trigger's bit index in section 2.
+ * @param world World with the bit sections and level.
+ * @param trigger Trigger record that holds the bit index.
+ * @param triggerIndex Nonzero sets the bit, zero clears it; despite the name it is not an index.
+ */
 void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex) {
     s32 bitIndex;
     void *levelResources;
@@ -3068,6 +3265,14 @@ void Scene_SetTriggerStateBit(void *world, void *trigger, s32 triggerIndex) {
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Tests the current level's bit of a trigger.
+ *
+ * @behavior Reads the bit at the trigger's visibility group in section 2.
+ * @param world World with the bit sections and level.
+ * @param trigger World trigger.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger) {
     s32 bitIndex;
     void *levelResources;
@@ -3090,7 +3295,14 @@ s32 Scene_TestTriggerStateBit(Shared_World *world, WorldTrigger *trigger) {
     return (stateBits[bitIndex >> 3] & mask) != 0;
 }
 
-/* Finds an identifier in the object's list and returns its mapped byte from the resource record, or -1 when absent. */
+/**
+ * Gets the counter byte that belongs to a counter id.
+ *
+ * @behavior Searches the world's counter id list and reads the byte at the same position in bit section 1.
+ * @param counterOwner World with the id list and counters.
+ * @param counterId Id to find.
+ * @return The counter value, or -1 when the id is not listed.
+ */
 s32 Scene_GetTriggerCounterById(Shared_World *counterOwner, s32 counterId) {
     s32 i;
     void *record;
@@ -3108,6 +3320,13 @@ s32 Scene_GetTriggerCounterById(Shared_World *counterOwner, s32 counterId) {
     return -1;
 }
 
+/**
+ * Subtracts one from a trigger counter byte.
+ *
+ * @behavior Decrements the byte in bit section 1; it wraps from 0 to 255.
+ * @param world World with the bit sections.
+ * @param triggerIndex Counter index; not bounds checked.
+ */
 void Scene_DecrementTriggerCounter(struct Shared_World *world, s32 triggerIndex) {
     u8 *counter;
     void *counterSections;
@@ -3117,6 +3336,14 @@ void Scene_DecrementTriggerCounter(struct Shared_World *world, s32 triggerIndex)
     *counter -= 1;
 }
 
+/**
+ * Tests whether a trigger counter has reached zero.
+ *
+ * @behavior Reads only.
+ * @param world World with the bit sections.
+ * @param triggerIndex Counter index.
+ * @return 1 when the byte is zero, otherwise 0.
+ */
 s32 Scene_TestTriggerCounterZero(struct Shared_World *world, s32 triggerIndex) {
     void *packSectionResult;
     u8 *result;
@@ -3127,6 +3354,16 @@ s32 Scene_TestTriggerCounterZero(struct Shared_World *world, s32 triggerIndex) {
     return *result == 0;
 }
 
+/**
+ * Requests a binary block resource by its id.
+ *
+ * @behavior Looks the id up in the sorted lookup table and requests the matching section from the cache.
+ * @param world World with the lookup table and directory.
+ * @param resourceId Resource id.
+ * @param mode Cache allocation mode.
+ * @param direct Passed to the cache request.
+ * @return The resource node as a pointer, or 0 when the id is unknown or the node is not available.
+ */
 void *Scene_RequestBinaryResourceByKey(Shared_World *world, s32 resourceId, s32 mode, s32 direct) {
     StridedTable *table;
     s32 idx;
@@ -3142,9 +3379,16 @@ void *Scene_RequestBinaryResourceByKey(Shared_World *world, s32 resourceId, s32 
     return Cache_RequestResource(0, result, result, resourceSize, mode, 0, &g_cResource_UnpackRequestEntry, &s_binaryBlockText, direct);
 }
 
-/* Starts a sound effect from the world's sound table: looks the id up (0 or unknown returns 0),
- * picks the effect's behaviour table (ids 5 and 7 have their own, everything else the default), sets
- * the loop/priority bits 0x4 or 0x18 from the id's range, and queues it through Cache_RequestResource. */
+/**
+ * Requests a graphics set resource of the world by its id.
+ *
+ * @behavior Looks the id up in the sorted resource kind table and requests it. Ids 5 and 7 unpack with a low or high brightness boost. Ids 1 to 7 and 100 to 104 add cache flags 0x18, others 4.
+ * @param world World with the resource kind table.
+ * @param id Resource id; 0 is ignored.
+ * @param flags Cache flags to start from.
+ * @param extra Passed to the cache request.
+ * @return The cache result, or 0 for id 0 or an unknown id.
+ */
 s32 Scene_StartWorldEffect(Shared_World *world, s32 id, s32 flags, s32 extra) {
     s32 index;
     s32 *behaviour;
@@ -3194,6 +3438,16 @@ s32 Scene_StartWorldEffect(Shared_World *world, s32 id, s32 flags, s32 extra) {
 
 /* SCENE_FINDACTORTRIGGERRANGE.CPP */
 
+/**
+ * Spawns a pooled model effect with no rotation.
+ *
+ * @behavior Calls SetN64_SpawnModelEffect on the world's effect slots.
+ * @param worldAddress Address of the world.
+ * @param ownerId Effect owner.
+ * @param position Effect position.
+ * @param modelId Effect model id.
+ * @param lifetime Effect lifetime.
+ */
 void Scene_SpawnUnrotatedEffect(s32 worldAddress, s32 ownerId, Triple position, s32 modelId, f32 lifetime) {
     Triple zero;
 
@@ -3203,6 +3457,14 @@ void Scene_SpawnUnrotatedEffect(s32 worldAddress, s32 ownerId, Triple position, 
     SetN64_SpawnModelEffect(&((Shared_World *)worldAddress)->effectSlots, 0, modelId, *(CVector3 *)&zero, *(CVector3 *)&position, ownerId, lifetime);
 }
 
+/**
+ * Keeps a hinted floor polygon when it still holds a position, else searches again.
+ *
+ * @behavior Returns the hint when the point is in its xz triangle and, for a flag 0x40 volume, between floor and ceiling; otherwise runs Scene_FindFloorPolygon on g_world.
+ * @param triangle Hint polygon, or null.
+ * @param position World position.
+ * @return The polygon, or 0.
+ */
 void *Scene_ResolveFloorPolygon(Triangle *triangle, CVector3 *position) {
     f32 lower;
     f32 upper;
@@ -3226,8 +3488,14 @@ void *Scene_ResolveFloorPolygon(Triangle *triangle, CVector3 *position) {
     return Scene_FindFloorPolygon(&g_world, position);
 }
 
-/* Searches the counted pointer list of a world record for the first entry whose definition id equals the given id, returning it or null. */
-
+/**
+ * Finds a collected switch actor by its definition character id.
+ *
+ * @behavior Searches the world's switch list; writes nothing.
+ * @param world World with the switch list.
+ * @param id Definition character id.
+ * @return The first match, or null.
+ */
 LevelActor *Scene_FindSwitchByDefinitionId(Shared_World *world, s32 id) {
     s32 i;
     LevelActor *found = 0;
@@ -3241,10 +3509,27 @@ LevelActor *Scene_FindSwitchByDefinitionId(Shared_World *world, s32 id) {
     return found;
 }
 
+/**
+ * Gets the key and size of a texture section.
+ *
+ * @behavior Looks the section up in the world's texture directory.
+ * @param world World.
+ * @param sectionIndex Section index.
+ * @param resourceAddressOutput Receives the resource key.
+ * @param sectionSizeOut Receives the size in bytes.
+ */
 void Scene_LocateTextureResource(void *world, s32 sectionIndex, s32 *resourceAddressOutput, s32 *sectionSizeOut) {
     *resourceAddressOutput = SetN64_LocatePackSection((((struct Shared_World *) ((s8 *) world))->textureDirectory), (((struct Shared_World *) ((s8 *) world))->textureBank), sectionIndex, sectionSizeOut);
 }
 
+/**
+ * Gets the directory entry of an indexed model.
+ *
+ * @behavior Reads the indexed directory only; negative ids are not rejected.
+ * @param world World with the directory.
+ * @param type Model id.
+ * @return The entry, or 0 when the id is not below the directory count.
+ */
 s32 Scene_GetIndexedModelResource(Shared_World *world, s32 type) {
     s32 *directory = world->indexedDirectory;
 
@@ -3254,13 +3539,20 @@ s32 Scene_GetIndexedModelResource(Shared_World *world, s32 type) {
     return 0;
 }
 
-/* Port hazard (unsequenced args + 64-bit pointer truncation): passes uninitialized
- * alternateRecordIndex and alternateRecordCount as args 1 and 2 to Defs_FindSortedGroupRange
- * while assigning them in arg 4 via a comma expression. Argument evaluation order is unspecified
- * in C (GCC x86_64/SN64 evaluate right-to-left and mask it; Clang AArch64 evaluates left-to-right
- * and faults). Also narrows alternateRecordIndex and alternateRecordArray pointers to s32.
- * Kept verbatim to preserve 100% ROM byte matching; native ports hoist the assignments and use
- * guest-address conversion. */
+/**
+ * Finds the alternate trigger records that belong to an id.
+ *
+ * @behavior Searches the alternate key list for the group and reports its 20-byte records.
+ * @param world World with the alternate records.
+ * @param triggerIds Address of the 16-bit group id.
+ * @param firstIndex Receives the address of the first record, or 0.
+ * @param lastIndex Receives the record count, or 0.
+ * @return The record count, or 0.
+ * @hazard The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
+ * @hazard The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right
+ *    (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST
+ *    hoist the assignments and use guest-address conversion.
+ */
 s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *firstIndex, s32 *lastIndex) {
     s32 groupFirst;
     s32 groupLast;
@@ -3282,11 +3574,20 @@ s32 Scene_FindAlternateTriggerRange(Shared_World *world, u16 *triggerIds, s32 *f
     return matchCount;
 }
 
-/* Port hazard (unsequenced args + 64-bit pointer truncation): passes uninitialized
- * recordIndex and recordCount as args 1 and 2 to Defs_FindSortedGroupRange while assigning them
- * in arg 4 via a comma expression (Clang AArch64 left-to-right SIGSEGV vs GCC x86_64 right-to-left).
- * Also casts levelActor, world->actors, world->recordIndex, and world->recordArray to 32-bit
- * u32/s32 integers. Kept verbatim to preserve 100% ROM byte matching. */
+/**
+ * Finds the trigger records attached to a level actor.
+ *
+ * @behavior Converts the actor to its array index and reports the records of that group in the primary list.
+ * @param world World with the actors and records.
+ * @param levelActor Actor to look up.
+ * @param firstIndex Receives the address of the first record, or 0.
+ * @param lastIndex Receives the record count, or 0.
+ * @note For an actor flagged 0x80000 or outside the array only lastIndex is written.
+ * @hazard The first two arguments of the search are read in the same call that assigns them, so correctness depends on argument evaluation order.
+ * @hazard The order is unspecified in C: right-to-left evaluation (SN64, GCC x86_64) masks it, left-to-right
+ *    (Clang AArch64) faults. Pointers also narrow to 32 bits. Both are kept to match the ROM; a native port MUST
+ *    hoist the assignments and use guest-address conversion.
+ */
 void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s32 *firstIndex, s32 *lastIndex) {
     s32 groupFirst;
     s32 last;
@@ -3326,6 +3627,13 @@ void Scene_FindActorTriggerRange(Shared_World *world, LevelActor *levelActor, s3
     }
 }
 
+/**
+ * Activates every primary and alternate trigger of one kind.
+ *
+ * @behavior Calls Link_ActivateTrigger on each matching record.
+ * @param world World with the records.
+ * @param triggerKind Trigger kind.
+ */
 void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind) {
     s32 primaryRemaining;
     s32 alternateRemaining;
@@ -3358,6 +3666,14 @@ void Scene_ActivateTriggersOfKind(Shared_World *world, s32 triggerKind) {
     }
 }
 
+/**
+ * Tests whether every trigger of a kind has flag 0x40.
+ *
+ * @behavior Scans the primary and alternate records; writes nothing.
+ * @param object World with the records.
+ * @param type Trigger kind.
+ * @return 0 when a matching record lacks the flag, otherwise 1, including when none match.
+ */
 s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type) {
     s32 index;
     WorldTrigger *record;
@@ -3397,6 +3713,13 @@ s32 Scene_TestTriggerKindFlags(Shared_World *object, s32 type) {
 
 /* SCENE_REGISTERACTORINSCENELISTS.CPP */
 
+/**
+ * Runs the exit dispatch of every trigger of one kind.
+ *
+ * @behavior Calls Link_DispatchTriggerExit on each matching primary and alternate record.
+ * @param world World with the records.
+ * @param triggerKind Trigger kind.
+ */
 void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind) {
     WorldTrigger *trigger;
     WorldTrigger *edgeTrigger;
@@ -3430,6 +3753,14 @@ void Scene_DispatchSecondaryTriggersOfKind(Shared_World *world, s32 triggerKind)
     }
 }
 
+/**
+ * Puts a trigger on a timer node.
+ *
+ * @behavior Moves a free node to the active list, or else dispatches the trigger of the last active node at once and reuses it. Stores the trigger and its lifetime, converted to frames when trigger flag 2 is set.
+ * @param world World with the timer lists.
+ * @param trigger Trigger to time; its lifetime is the high half of a float.
+ * @return Trigger flags bit 2.
+ */
 s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger) {
     CActiveLink *rec;
     f32 val;
@@ -3454,6 +3785,12 @@ s32 Scene_QueueTriggerTimer(Shared_World *world, WorldTrigger *trigger) {
     return flag;
 }
 
+/**
+ * Counts down the active trigger timers and fires the expired ones.
+ *
+ * @behavior Subtracts the frame time from each timer whose trigger has flag 2; at zero or below it dispatches the trigger and returns the node to the free list.
+ * @param world World with the timer lists.
+ */
 void Scene_UpdateTriggerTimers(Shared_World *world) {
     CActiveLink *node;
     void *next;
@@ -3492,8 +3829,13 @@ void Scene_UpdateTriggerTimers(Shared_World *world) {
     }
 }
 
-/* Lights a point: blends the light volumes around it when the world's sectors hold any and lighting is on (g_vertexLightingMode), else copies the default lights g_playerModelLighting. */
-
+/**
+ * Tests whether any active sector has light volumes.
+ *
+ * @behavior Reads each sector's pack section 2 count.
+ * @param world World.
+ * @return 1 when one does, otherwise 0.
+ */
 static inline s32 worldHasLightVolumes(Shared_World *world) {
     s32 i;
     for (i = 0; i < world->sectorCount; i++) {
@@ -3503,6 +3845,15 @@ static inline s32 worldHasLightVolumes(Shared_World *world) {
     }
     return 0;
 }
+
+/**
+ * Computes the lighting of a world position.
+ *
+ * @behavior Samples the surrounding light volumes; when no sector has any or g_vertexLightingMode is 0 it copies the default player model lighting.
+ * @param world World.
+ * @param position World position.
+ * @param out Receives the lighting.
+ */
 void Scene_SampleWorldLighting(Shared_World *world, CVector3 *position, Shared_ParticleLighting *out) {
     SceneLightVolume *volumes[10];
     s32 count;
@@ -3514,8 +3865,14 @@ void Scene_SampleWorldLighting(Shared_World *world, CVector3 *position, Shared_P
     }
 }
 
-/* Searches the counted pointer list of a world record for the first entry whose definition id equals the given id, returning it or null. */
-
+/**
+ * Finds a kind 14 actor by its definition character id.
+ *
+ * @behavior Searches the world's special actor list; writes nothing.
+ * @param world World.
+ * @param id Definition character id.
+ * @return The first match, or null.
+ */
 LevelActor *Scene_FindTypeFourteenActorByDefinitionId(Shared_World *world, s32 id) {
     s32 i;
     LevelActor *found = 0;
@@ -3529,18 +3886,17 @@ LevelActor *Scene_FindTypeFourteenActorByDefinitionId(Shared_World *world, s32 i
     return found;
 }
 
-/* Returns the object in the world's object list nearest to the current player actor, comparing whole-unit distances and starting from a bound of 9999999. */
-
-
-
-
-
-
-
-
 #ifdef VERSION_EU
 #endif
 
+/**
+ * Finds the kind 14 actor nearest to the first player.
+ *
+ * @behavior Compares whole-unit distances to each special actor; writes nothing.
+ * @param world World with the special actors.
+ * @return The nearest one, the later on a tie, or null when none is within 9999999.
+ * @hazard The first player is used without a null check.
+ */
 Player *Scene_FindNearestObjectToFirstPlayer(Shared_World *world) {
     CVector3 delta;
     Player *player;
@@ -3569,8 +3925,13 @@ Player *Scene_FindNearestObjectToFirstPlayer(Shared_World *world) {
     return nearest;
 }
 
-/* Registers an object with a world after preparing it with Gobjinst_RotatePoseMatrixBuffers: adds it to the lists of objects accepted by InstHdr_CanActorReceiveInteraction and InstHdr_HasEnabledMotionHooks, to the list of all objects, to the type 1 list (storing its slot in the object), to the list of objects flagged 2, to the type 5 list, and to the lists of model 0x64F and model 0x64D objects, each while that list has room. */
-
+/**
+ * Adds one actor to the per-frame scene lists it qualifies for.
+ *
+ * @behavior Rotates the actor's pose buffers and appends it to the interactive, mover, registered, kind 1, flagged, kind 5, model 1615 and model 1613 lists, each while it has room. A kind 1 actor stores its slot in byte 2 of actionReady.
+ * @param world World.
+ * @param object Actor to register.
+ */
 void Scene_RegisterActorInSceneLists(Shared_World *world, LevelActor *object) {
     Gobjinst_RotatePoseMatrixBuffers(object);
     if (InstHdr_CanActorReceiveInteraction(object) != 0) {
@@ -3631,7 +3992,17 @@ void Scene_RegisterActorInSceneLists(Shared_World *world, LevelActor *object) {
     }
 }
 
-/* Returns the nearest other object matching the optional team, kind and active filters, by squared distance. */
+/**
+ * Finds the nearest other actor that passes the filters.
+ *
+ * @behavior Scans all actors by squared distance; writes nothing.
+ * @param world World.
+ * @param self Reference actor, excluded.
+ * @param team Required actor type, or -1 for any.
+ * @param kind Required definition kind, or -1 for any.
+ * @param activeOnly Nonzero to require an active actor.
+ * @return The nearest match, or null.
+ */
 LevelActor *Scene_FindNearestMatchingActor(Shared_World *world, LevelActor *self, s32 team, s32 kind, s32 activeOnly) {
     s32 i;
     LevelActor *obj;
@@ -3671,8 +4042,14 @@ LevelActor *Scene_FindNearestMatchingActor(Shared_World *world, LevelActor *self
     return best;
 }
 
-/* Returns the entry in an object's pointer list, counted by its list size, whose position lies nearest a given position, or null when none lies closer than g_transitionAlphaScaleTable. */
-
+/**
+ * Finds the model 1615 actor nearest to an actor.
+ *
+ * @behavior Scans the world's model 1615 list by squared distance.
+ * @param owner World.
+ * @param pos Actor that gives the position.
+ * @return The nearest, or null when the list is empty.
+ */
 LevelActor *Scene_FindNearestListedEntry(Shared_World *owner, LevelActor *pos) {
     s32 i;
     LevelActor *best;
@@ -3710,12 +4087,14 @@ LevelActor *Scene_FindNearestListedEntry(Shared_World *owner, LevelActor *pos) {
     return best;
 }
 
-/* Finds the first of the object's listed actors (its actor count and pointer array) linked to an id, clears that actor's link and relinks every other actor with that id to it; returns the
-   actor, or 0. */
-
-
-
-
+/**
+ * Makes the first actor of a link id the leader of the others.
+ *
+ * @behavior The first registered actor whose controller word equals id gets it cleared; every other registered actor with that id gets the leader's address instead.
+ * @param obj World with the registered actors.
+ * @param id Link id.
+ * @return The leader, or null.
+ */
 LevelActor *Scene_ResolveActorLinkGroup(Shared_World *obj, int id) {
     int i;
     LevelActor *found;
@@ -3741,6 +4120,13 @@ LevelActor *Scene_ResolveActorLinkGroup(Shared_World *obj, int id) {
     return found;
 }
 
+/**
+ * Removes a link id from the registered actors.
+ *
+ * @behavior Zeroes the controller word of each registered actor that equals the id.
+ * @param scene World.
+ * @param linkId Link id.
+ */
 void Scene_ClearActorLinksById(Shared_World *scene, s32 linkId) {
     s32 count;
     s32 i;
@@ -3762,6 +4148,14 @@ void Scene_ClearActorLinksById(Shared_World *scene, s32 linkId) {
     }
 }
 
+/**
+ * Damages every listed kind 1 actor.
+ *
+ * @behavior Builds one packet with no source, radius 102.4 and no shield, and runs the damage hook on each actor of the kind 1 list.
+ * @param world World.
+ * @param damage Damage amount.
+ * @param flags Damage flags.
+ */
 void Scene_ApplyDamageToTypeOneActors(Shared_World *world, s32 damage, s32 flags) {
     CDamageInfo event;
     LevelActor **actors;
@@ -3778,8 +4172,12 @@ void Scene_ApplyDamageToTypeOneActors(Shared_World *world, s32 damage, s32 flags
 
 /* SCENE_DRAWTRANSITIONCOLOROVERLAY.CPP */
 
-/* Draws each selected entry in the object range with shared position and scale. */
-
+/**
+ * Sets the saved state bit of every kind 3 actor.
+ *
+ * @behavior Calls Rumble_SetActorStateBit with 1 for each actor of definition kind 3.
+ * @param world World.
+ */
 void Scene_SetTypeThreeActorStateBits(Shared_World *world) {
     s32 i, count, three, offset, field;
     Shared_World *object;
@@ -3806,6 +4204,12 @@ void Scene_SetTypeThreeActorStateBits(Shared_World *world) {
     }
 }
 
+/**
+ * Clears the saved state bit of every kind 3 actor.
+ *
+ * @behavior Calls Rumble_SetActorStateBit with 0 for each actor of definition kind 3.
+ * @param world World.
+ */
 void Scene_ClearTypeThreeActorStateBits(Shared_World *world) {
     s32 i, count, three, offset, field;
     Shared_World *object;
@@ -3832,13 +4236,31 @@ void Scene_ClearTypeThreeActorStateBits(Shared_World *world) {
     }
 }
 
-/** Return an indexed record from the world's strided table. */
+/**
+ * Gets an indexed record of the world's strided record table.
+ *
+ * @behavior Computes the address from the stride; no bounds check.
+ * @param world World.
+ * @param index Record index.
+ * @return The record address.
+ */
 void *Scene_GetEffectCurveRecord(Shared_World *world, s32 index) {
     StridedTable *table = world->stridedRecords;
 
     return &table->data[index * table->stride];
 }
 
+/**
+ * Starts the rumble effects of an event group.
+ *
+ * @behavior Finds the group's run in the event clip group table and allocates a rumble node from the pool for each clip definition in it.
+ * @param scene World with the clip tables.
+ * @param resource Address of the rumble node pool.
+ * @param group Event group key.
+ * @param pos Effect position.
+ * @param firstValue Effect radius.
+ * @param secondValue Effect strength.
+ */
 void CScene_StartEventClips(Shared_World *scene,s32 resource,s32 group,Triple pos,f32 firstValue,f32 secondValue) {
  s32 groupFirstIndex,groupLastIndex; void *data; s32 count; StridedTable *clipRecords; s32 i; StridedTable *clipGroups;
  clipGroups=scene->eventClipGroups;
@@ -3851,6 +4273,14 @@ void CScene_StartEventClips(Shared_World *scene,s32 resource,s32 group,Triple po
  }
 }
 
+/**
+ * Gets an actor definition section by index.
+ *
+ * @behavior Reads only.
+ * @param world World with the definitions pack.
+ * @param index Section index, or -1.
+ * @return The definition, or 0 for -1.
+ */
 void *Scene_GetActorDefinition(void *world, s32 index) {
     void *result;
 
@@ -3865,6 +4295,15 @@ end:
     return result;
 }
 
+/**
+ * Finds the first actor definition that matches a kind and character.
+ *
+ * @behavior Scans the definitions pack; writes nothing.
+ * @param world World.
+ * @param selection Definition kind, or -1 for any.
+ * @param modelKind Character id, or -1 for any.
+ * @return The definition, or 0.
+ */
 void *Scene_FindActorDefinition(Shared_World *world, s32 selection, s32 modelKind) {
     s32 *descriptor;
     s32 count;
@@ -3889,7 +4328,18 @@ void *Scene_FindActorDefinition(Shared_World *world, s32 selection, s32 modelKin
     return 0;
 }
 
-/* Collects matching actors from the remaining allocation range; -1 skips a filter. */
+/**
+ * Collects the allocated actors that match up to three filters.
+ *
+ * @behavior Scans actors from the created count to capacity and stores matches.
+ * @param container World.
+ * @param key0 Actor type, or -1 for any.
+ * @param key1 Definition kind, or -1 for any.
+ * @param key2 Definition character, or -1 for any.
+ * @param out Receives the actor pointers; MUST hold max.
+ * @param max Maximum matches.
+ * @return The number stored.
+ */
 s32 Scene_CollectMatchingLevelActors(Shared_World *container, s32 key0, s32 key1, s32 key2, LevelActor **out, s32 max) {
     s32 i = container->createdActorCount;
     s32 end = container->actorCapacity;
@@ -3911,6 +4361,12 @@ s32 Scene_CollectMatchingLevelActors(Shared_World *container, s32 key0, s32 key1
     return count;
 }
 
+/**
+ * Draws the level change fade over the screen.
+ *
+ * @behavior In frozen states 1 and 2 with a nonzero fade duration, draws a full-screen rectangle in the entry colour with alpha proportional to the timer.
+ * @param world World.
+ */
 void Scene_DrawTransitionColorOverlay(Shared_World *world) {
     s8 color[4];
     s32 state;
@@ -3949,6 +4405,14 @@ void Scene_DrawTransitionColorOverlay(Shared_World *world) {
     }
 }
 
+/**
+ * Gets section 0 of a platform route.
+ *
+ * @behavior Reads only.
+ * @param world World with the route pack.
+ * @param index Route index.
+ * @return The section address.
+ */
 char *Scene_GetPlatformRoute(void *world, s32 index) {
     return SetN64_GetPackSection(SetN64_GetPackSection((((struct Shared_World *) ((s8 *) world))->routeCount), index), 0);
 }
@@ -3959,10 +4423,15 @@ char *Scene_GetPlatformRoute(void *world, s32 index) {
 
 struct EffectSlotPool; struct Shared_World;
 
-/* Advances the fractional animation clock and updates every active object with the resulting tick flag. */
-
-/* Releases the resource of each of the owner's listed entries through Cache_UnlockResource, then clears its three entry counters, and moves the entry count to 0x1500 and zeroes it. */
-
+/**
+ * Gets one point record of a platform route.
+ *
+ * @behavior Reads only; no bounds check.
+ * @param world World.
+ * @param routeIndex Route index.
+ * @param pointIndex Point index.
+ * @return The point address.
+ */
 void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 pointIndex) {
     void *route;
     ResidentDataChunk *pointTable;
@@ -3974,6 +4443,15 @@ void *Scene_GetPlatformRoutePoint(Shared_World *world, s32 routeIndex, s32 point
     return pointTable->data + (pointIndex * pointStride);
 }
 
+/**
+ * Finds the route point nearest to a position.
+ *
+ * @behavior Compares squared distances to every frame of the route; writes nothing.
+ * @param worldPointer World.
+ * @param routeIndex Route index.
+ * @param queryPosition Position to match.
+ * @return The frame index, or -1 when the route is empty.
+ */
 s32 Scene_FindNearestRouteFrame(Shared_World *worldPointer, s32 routeIndex, void *queryPosition) {
     CVector3 position;
     AnimationPoseFrameSet *list;
@@ -4007,6 +4485,15 @@ s32 Scene_FindNearestRouteFrame(Shared_World *worldPointer, s32 routeIndex, void
     return (s32)bestIndex;
 }
 
+/**
+ * Copies a level's name out of its index pack.
+ *
+ * @behavior Loads the level index and name section, copies at most maximumBytes and releases them; the index of the current level is kept.
+ * @param world World with the level directory.
+ * @param type Level index.
+ * @param levelName Receives the bytes; no terminator is added.
+ * @param maximumBytes Maximum bytes to copy.
+ */
 void Scene_CopyLevelName(Shared_World *world, s32 type, void *levelName, s32 maximumBytes) {
     s32 specialTable;
     s32 resourceKey;
@@ -4028,6 +4515,14 @@ void Scene_CopyLevelName(Shared_World *world, s32 type, void *levelName, s32 max
     }
 }
 
+/**
+ * Gets the challenge data of a level, loading and caching it when needed.
+ *
+ * @behavior When another level is cached it releases it and requests this level's block, updating the world's cached handle and key.
+ * @param world World that caches the block.
+ * @param record Level index.
+ * @return The data, or 0 when it cannot be loaded.
+ */
 void *Scene_GetBlLevelData(Shared_World *world, s32 record) {
     s32 sectionSize;
     void **resource;
@@ -4064,6 +4559,13 @@ void *Scene_GetBlLevelData(Shared_World *world, s32 record) {
     return 0;
 }
 
+/**
+ * Frees the cached geometry pack.
+ *
+ * @behavior Unlocks every resource listed in the pack, releases the pack and clears the world's pointers.
+ * @param world World.
+ * @note Does nothing when no pack exists.
+ */
 void Scene_ReleaseCachedGeometry(Shared_World *world) {
     s32 *list;
     s32 val;
@@ -4083,18 +4585,34 @@ void Scene_ReleaseCachedGeometry(Shared_World *world) {
     }
 }
 
+/**
+ * Collects the world's visible model effects into its lists.
+ *
+ * @behavior Calls SetN64_CollectVisibleEffectNodes on the effect slots.
+ * @param results Address of the world.
+ */
 void Scene_CollectVisibleEffects(s32 results) {
     Shared_World *world = (Shared_World *)results;
     SetN64_CollectVisibleEffectNodes(&world->effectSlots, world);
 }
 
-/** Clear the object field. */
+/**
+ * Empties the drawable list.
+ *
+ * @behavior Sets drawableCount to 0.
+ * @param object The world.
+ */
 void Scene_ClearTransparentInstanceCount(void *object) {
     Shared_World *record = object;
     record->drawableCount = 0;
 }
 
-/** Clear the scene counters and linked state fields. */
+/**
+ * Empties the world's per-frame lists.
+ *
+ * @behavior Zeroes the interactive, mover, queued, registered, kind, flagged, model, drawable and sector counts.
+ * @param object World.
+ */
 void Scene_ClearSceneObjectCounts(Shared_World *object) {
     (object)->interactiveCount = 0;
     (object)->moverCount = 0;
@@ -4109,6 +4627,12 @@ void Scene_ClearSceneObjectCounts(Shared_World *object) {
     (object)->sectorCount = 0;
 }
 
+/**
+ * Delivers the attachment effects of the queued event props.
+ *
+ * @behavior Adds 1 to eventPhase; when positive it wraps the phase below zero and dispatches all attachments of every queued prop, otherwise only type 8.
+ * @param scene World.
+ */
 void Scene_UpdateStaticEventInstances(Shared_World *scene)
 {
   f32 nextEventPhase;
@@ -4141,6 +4665,14 @@ void Scene_UpdateStaticEventInstances(Shared_World *scene)
   }
 }
 
+/**
+ * Converts an actor address to its index in the world's actor array.
+ *
+ * @behavior Reads only.
+ * @param container World.
+ * @param actorStorage Actor address.
+ * @return The index, or -1 for an actor flagged 0x80000 or outside the array.
+ */
 s32 Scene_GetLevelActorIndex(void *container, void *actorStorage) {
     Shared_World *scene = container;
     LevelActor *actor = actorStorage;
@@ -4157,6 +4689,16 @@ s32 Scene_GetLevelActorIndex(void *container, void *actorStorage) {
     return -1;
 }
 
+/**
+ * Finds a group's trigger records in the primary or alternate list.
+ *
+ * @behavior Searches the chosen key list and reports the group's 20-byte records.
+ * @param world World.
+ * @param useAlternateRecords Nonzero for the alternate list.
+ * @param group Group key.
+ * @param recordsOutput Receives the address of the first record, or 0.
+ * @param countOutput Receives the record count, or 0.
+ */
 void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords, s32 group, s32 *recordsOutput, s32 *countOutput) {
     s32 firstRecordIndex;
     s32 lastRecordIndex;
@@ -4185,6 +4727,12 @@ void Scene_FindSelectedTriggerRange(Shared_World *world, s32 useAlternateRecords
     }
 }
 
+/**
+ * Unlocks the active sector resources at the end of a frame.
+ *
+ * @behavior Unlocks each sector, zeroes the interactive, queued, drawable and sector counts and keeps the old count in sectorEntryCount.
+ * @param owner World.
+ */
 void Scene_UnlockActiveSectionResources(Shared_World *owner) {
     s32 i;
     s32 n;
@@ -4204,6 +4752,11 @@ void Scene_UnlockActiveSectionResources(Shared_World *owner) {
     owner->sectorEntryCount = count;
 }
 
+/**
+ * Sets up the cinema viewport for a level transition.
+ *
+ * @behavior Turns loop mode off, sets the transition response and a centred viewport of 380 by 220 in video mode 0 and 480 by 360 otherwise.
+ */
 void Scene_ResetTransitionViewport(void) {
     s32 viewportWidth;
     s32 viewportHeight;
@@ -4220,6 +4773,13 @@ void Scene_ResetTransitionViewport(void) {
     Cinema_SetViewport(viewportWidth, viewportHeight, 0, 0);
 }
 
+/**
+ * Makes a level's challenge data the world's cached block.
+ *
+ * @behavior When another level is cached it releases it and requests this level's block.
+ * @param world World.
+ * @param sectionIndex Level index.
+ */
 void Scene_CacheBlLevelData(Shared_World *world, s32 sectionIndex) {
     s32 sectionSize;
     void **resource;
@@ -4258,6 +4818,12 @@ float g_trackedActorScaleTriple[3] = {
 #endif
 #endif
 
+/**
+ * Releases the cached challenge block.
+ *
+ * @behavior Releases the handle, clears it and sets the key to -1; does nothing without one.
+ * @param world World.
+ */
 void Scene_ReleaseCachedLevelData(Shared_World *world) {
     void *handle;
 
@@ -4269,6 +4835,15 @@ void Scene_ReleaseCachedLevelData(Shared_World *world) {
     }
 }
 
+/**
+ * Looks up a level's state bit section and discards it.
+ *
+ * @behavior Walks the pack accessors and keeps no result.
+ * @param world World.
+ * @param usePrimaryLevels Nonzero for the bit sections, zero for the secondary levels.
+ * @param index Section number within the level.
+ * @param levelIndex Level index.
+ */
 void Scene_AccessLevelStateSection(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex) {
     void *base;
     void *table;
@@ -4284,6 +4859,17 @@ void Scene_AccessLevelStateSection(struct Shared_World *world, s32 usePrimaryLev
     SetN64_GetPackSection(table, 1);
 }
 
+/**
+ * Sets or clears a bit of any level state section.
+ *
+ * @behavior Writes one bit without a bounds check.
+ * @param world World.
+ * @param usePrimaryLevels Nonzero for the bit sections, zero for the secondary levels.
+ * @param index Section number within the level.
+ * @param levelIndex Level index.
+ * @param bitIndex Bit number.
+ * @param enabled Nonzero sets the bit, zero clears it.
+ */
 void Scene_SetSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex, s32 bitIndex, s32 enabled) {
     void *base;
     void *table;
@@ -4319,6 +4905,17 @@ void Scene_SetSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLe
     stateBytesForClear[clearBitIndex >> 3] &= ~mask;
 }
 
+/**
+ * Tests a bit of any level state section.
+ *
+ * @behavior Reads only.
+ * @param world World.
+ * @param usePrimaryLevels Nonzero for the bit sections, zero for the secondary levels.
+ * @param index Section number within the level.
+ * @param levelIndex Level index.
+ * @param bitIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLevels, s32 index, s32 levelIndex, s32 bitIndex) {
     void *base;
     void *table;
@@ -4343,6 +4940,15 @@ s32 Scene_TestSelectedLevelStateBit(struct Shared_World *world, s32 usePrimaryLe
     return (stateBits[i >> 3] & mask) != 0;
 }
 
+/**
+ * Tests a state bit of a level in the secondary bit sections.
+ *
+ * @behavior Reads only.
+ * @param worldStorage World.
+ * @param index Level index.
+ * @param bitIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestSecondaryLevelBit(Shared_World *worldStorage, s32 index, s32 bitIndex) {
     void *table;
     u8 *stateBits;
@@ -4361,6 +4967,15 @@ s32 Scene_TestSecondaryLevelBit(Shared_World *worldStorage, s32 index, s32 bitIn
     return (stateBits[i >> 3] & mask) != 0;
 }
 
+/**
+ * Tests the saved actor bit of a level.
+ *
+ * @behavior Reads section 0 of the level's bit sections.
+ * @param world World.
+ * @param index Level index.
+ * @param actorIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestActorBitForLevel(Shared_World *world, s32 index, s32 actorIndex) {
     void *table;
     u8 *stateBits;
@@ -4379,6 +4994,15 @@ s32 Scene_TestActorBitForLevel(Shared_World *world, s32 index, s32 actorIndex) {
     return (stateBits[i >> 3] & mask) != 0;
 }
 
+/**
+ * Tests an instance bit of a level.
+ *
+ * @behavior Reads section 1 of the level's bit sections.
+ * @param world World.
+ * @param index Level index.
+ * @param recordIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestRecordBitForLevel(Shared_World *world, s32 index, s32 recordIndex) {
     void *table;
     u8 *stateBits;
@@ -4397,6 +5021,15 @@ s32 Scene_TestRecordBitForLevel(Shared_World *world, s32 index, s32 recordIndex)
     return (stateBits[i >> 3] & mask) != 0;
 }
 
+/**
+ * Tests a trigger bit of a level.
+ *
+ * @behavior Reads section 2 of the level's bit sections.
+ * @param world World.
+ * @param index Level index.
+ * @param triggerIndex Bit number.
+ * @return 1 when set, otherwise 0.
+ */
 s32 Scene_TestTriggerBitForLevel(Shared_World *world, s32 index, s32 triggerIndex) {
     void *table;
     u8 *stateBits;
@@ -4415,6 +5048,14 @@ s32 Scene_TestTriggerBitForLevel(Shared_World *world, s32 index, s32 triggerInde
     return (stateBits[i >> 3] & mask) != 0;
 }
 
+/**
+ * Gets the address of a trigger counter byte.
+ *
+ * @behavior Computes the address in bit section 1; no bounds check.
+ * @param world World.
+ * @param triggerIndex Counter index.
+ * @return The address as an integer.
+ */
 s32 Scene_GetTriggerCounterAddress(Shared_World *world, s32 triggerIndex) {
     void *packSectionResult;
     packSectionResult = SetN64_GetPackSection(world->bitSections, 1);
@@ -4422,6 +5063,13 @@ s32 Scene_GetTriggerCounterAddress(Shared_World *world, s32 triggerIndex) {
     return SetN64_GetPackSection(packSectionResult, 1) + triggerIndex;
 }
 
+/**
+ * Swaps two distance sort entries.
+ *
+ * @behavior Exchanges both records.
+ * @param left First entry.
+ * @param right Second entry.
+ */
 void Scene_SwapDistanceSortEntries(WorldSortEntry *left, WorldSortEntry *right) {
     WorldSortEntry tmp;
 
@@ -4430,6 +5078,14 @@ void Scene_SwapDistanceSortEntries(WorldSortEntry *left, WorldSortEntry *right) 
     *right = tmp;
 }
 
+/**
+ * Orders two sort entries nearest first.
+ *
+ * @behavior Reads the distances only.
+ * @param left First entry.
+ * @param right Second entry.
+ * @return -1 when left is nearer, otherwise 1.
+ */
 s32 Scene_CompareDistanceAscending(WorldSortEntry *left, WorldSortEntry *right) {
     s32 result;
     result = 1;
@@ -4439,6 +5095,14 @@ s32 Scene_CompareDistanceAscending(WorldSortEntry *left, WorldSortEntry *right) 
     return result;
 }
 
+/**
+ * Orders two sort entries farthest first.
+ *
+ * @behavior Reads the distances only.
+ * @param left First entry.
+ * @param right Second entry.
+ * @return -1 when left is farther, otherwise 1.
+ */
 s32 Scene_CompareDistanceDescending(WorldSortEntry *left, WorldSortEntry *right)
 {
   f32 leftDistance;
@@ -4452,6 +5116,12 @@ s32 Scene_CompareDistanceDescending(WorldSortEntry *left, WorldSortEntry *right)
   return sortOrder;
 }
 
+/**
+ * Rebuilds the world's list of kind 14 actors.
+ *
+ * @behavior Clears the 16 slots and stores up to 16 actors of definition kind 14 and their count.
+ * @param world World.
+ */
 void Scene_CollectTypeFourteenActors(Shared_World *world) {
     s32 found;
     s32 clearIndex;
@@ -4490,6 +5160,13 @@ void Scene_CollectTypeFourteenActors(Shared_World *world) {
     world->specialActorCount = found;
 }
 
+/**
+ * Records the frag tag objective and the four tracked actors.
+ *
+ * @behavior Clears the globals, then stores the kind 10 actors of types 1619 to 1622 in g_sceneTrackedActors. A kind 3 actor with model 3031 becomes the objective and ends the scan.
+ * @param world World.
+ * @note Tracked actors after the objective in the array are not recorded.
+ */
 void Scene_FindTrackedActors(Shared_World *world) {
     LevelActor *actor = world->actors;
     s32 i;
@@ -4525,8 +5202,13 @@ void Scene_FindTrackedActors(Shared_World *world) {
 
 /* SCENE_UNPACKIMAGESWITHHIGHBOOST.CPP */
 
-/* Collects platform actors, records the special actor and selects one of three random states. */
-
+/**
+ * Records the flag return pickup and up to ten special actors.
+ *
+ * @behavior Clears the globals, stores a kind 3 actor with id 3030 as the pickup and kind 10 actors of type 1614 in g_sceneSpecialActorTables. When the scan ends with fewer than ten, picks a random frag tag skin from 0 to 2.
+ * @param scene World.
+ * @note The function returns at the tenth special actor without choosing a skin.
+ */
 void Scene_CollectSecondarySpecialActors(Shared_World *scene) {
  s32 count=0,i=9,offset=36;LevelActor *actor=scene->actors;
  g_sceneFlagReturnPickupActor=0;
@@ -4542,9 +5224,15 @@ void Scene_CollectSecondarySpecialActors(Shared_World *scene) {
  g_gameSettings.counters.m_nFragTagSkin=XPlus_NextRandomInteger()%3;
 }
 
-/* Remaps every 4-bit pixel of every image in each of the 256 entries of a table through the given
-   nibble table. */
-
+/**
+ * Recolours 4-bit images through a 16-entry nibble table.
+ *
+ * @behavior For image table entries 0 to 255 it rewrites both nibbles of every pixel byte of every image in place.
+ * @param cacheContext Not read.
+ * @param table Loaded image table handle.
+ * @param remap Table of 16 replacement values.
+ * @note Entry indexes wrap by the table size, so a table of fewer than 256 entries has images remapped more than once.
+ */
 void Scene_RemapFourBitImagePixels(void *cacheContext, void *table, u8 *remap) {
     s32 i;
     void *data;
@@ -4601,8 +5289,14 @@ void Scene_RemapFourBitImagePixels(void *cacheContext, void *table, u8 *remap) {
     }
 }
 
-/* Remaps every 4-bit pixel of every image in each of the 256 entries of a resource through the nibble table g_imageLowBoostNibbleRemap, once the resource has been loaded by Ppdecom_UnpackResource_SceneUnpackimageswithhighboost. */
-
+/**
+ * Unpacks a graphics set and applies the low brightness remap.
+ *
+ * @behavior Unpacks the resource, then remaps every pixel through g_imageLowBoostNibbleRemap for entries 0 to 255.
+ * @param cacheContext Not read.
+ * @param resource Resource handle, replaced by the unpacked block.
+ * @note Entry indexes wrap by the table size, so small tables are remapped more than once.
+ */
 void Scene_UnpackImagesWithLowBoost(void *cacheContext, void **resource) {
     s32 i;
     void *data;
@@ -4666,8 +5360,14 @@ void Scene_UnpackImagesWithLowBoost(void *cacheContext, void **resource) {
     } while (0);
 }
 
-/* Remaps every 4-bit pixel of every image in each of the 256 entries of a resource through the nibble table g_imageHighBoostNibbleRemap, once the resource has been loaded by Ppdecom_UnpackResource_SceneUnpackimageswithhighboost. */
-
+/**
+ * Unpacks a graphics set and applies the high brightness remap.
+ *
+ * @behavior Unpacks the resource, then remaps every pixel through g_imageHighBoostNibbleRemap for entries 0 to 255.
+ * @param cacheContext Not read.
+ * @param resource Resource handle, replaced by the unpacked block.
+ * @note Entry indexes wrap by the table size, so small tables are remapped more than once.
+ */
 void Scene_UnpackImagesWithHighBoost(void *cacheContext, void **resource) {
     s32 i;
     void *data;
@@ -4733,6 +5433,13 @@ void Scene_UnpackImagesWithHighBoost(void *cacheContext, void **resource) {
 
 
 
+/**
+ * Tests whether any active sector has entries in its pack section 2.
+ *
+ * @behavior Reads each sector's count.
+ * @param world World.
+ * @return 1 when one does, otherwise 0.
+ */
 s32 Scene_TestSectorSectionTwoEntries(Shared_World *world)
 {
   Shared_World *elem;
@@ -4771,13 +5478,28 @@ s32 Scene_TestSectorSectionTwoEntries(Shared_World *world)
   return 0;
 }
 
-/** Return an indexed record from the table. */
+/**
+ * Gets an indexed event clip definition.
+ *
+ * @behavior Computes the address from the table stride; no bounds check.
+ * @param object World.
+ * @param index Record index.
+ * @return The record address.
+ */
 void *Scene_GetStridedActorRecord(struct Shared_World *object, int index) {
     char *base = (char *)object->eventClipDefinitions;
     int stride = *(int *)base;
     return base + (index * stride + 8);
 }
 
+/**
+ * Tests whether an active kind 1 actor is close to a position.
+ *
+ * @behavior Excludes types 1102, 1104, 1105 and 1107 to 1110, inactive actors and animation marker 61.
+ * @param actor Actor to test.
+ * @param rightVector World position.
+ * @return 1 when the squared distance is within g_sceneImageVectorTolerance, otherwise 0.
+ */
 s32 Scene_TestNearbyActiveActor(LevelActor *actor, CVector3 *rightVector) {
     CVector3 vector;
     f32 magnitude;
@@ -4802,8 +5524,14 @@ s32 Scene_TestNearbyActiveActor(LevelActor *actor, CVector3 *rightVector) {
     return magnitude <= g_sceneImageVectorTolerance;
 }
 
-/* Reports whether rightVector is within range of actor, using its type and state to pick the check. */
-
+/**
+ * Classifies an actor as one of the special kinds, with a range check for kind 7.
+ *
+ * @behavior A kind 1 actor of definition kind 7 qualifies within 512 units in the xz plane. A definition kind 1 actor of types 1102, 1104, 1105 or 1107 to 1110 qualifies at any distance.
+ * @param player Actor to test.
+ * @param rightVector World position.
+ * @return 0xFF when it qualifies, otherwise 0.
+ */
 s32 Scene_ClassifyNearbySpecialActor(LevelActor *player, CVector3 *rightVector) {
     CVector3 delta;
     u16 type;

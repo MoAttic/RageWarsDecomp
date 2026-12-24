@@ -8,22 +8,10 @@
 
 /* STATINST_INITIALIZEPLACEDPROP.CPP */
 
-/* Initialises a placed prop from its compact record: resets its state and owner, loads its model and
- * caches the squared model radius, places it on the grid by multiplying the record's byte cell
- * coordinates by the caller's cell spacing and its packed height by 5.12, mirrors either axis for
- * flags 0x10 and 0x20, turns it by the quarter turn the low two bits of the same byte select, builds
- * scale and position into a matrix copied into the object, sets its bounding box either as a fixed
- * cube for flag 0x40 or from the record's six signed extents at a tenth of a cell with a half-unit
- * margin, copies the position, links its path segment and takes the next colour key and colour
- * frame. This is the compact-record twin of Statinst_InitializePlacedPropFullRecord_eu, which does the same work from a record
- * carrying full floats. The rounded literals are the cartridge's: 5.12 is 0x40A3D70A, 102.4 is
- * 0x42CCCCCC and 10.24 is 0x4123D70A. */
-
-/* The record is packed into 0x1C bytes: the cell coordinates, the height and the six extents are
- * bytes scaled on the way in, where Statinst_InitializePlacedPropFullRecord_eu's record carries the same quantities as floats. */
-
 /**
- * Advances the serial number given to placed props and wraps it to the start of its range.
+ * Takes the next resource serial number for a placed prop.
+ *
+ * @behavior Increments g_staticObjectResourceSerial and resets it to 0x380000 when it reaches 0x3FFFFF.
  * @return The new serial number.
  */
 static inline s32 advancePropKey(void) {
@@ -38,16 +26,16 @@ static inline s32 advancePropKey(void) {
 }
 
 /**
- * Initializes a static instance from a placed prop definition.
+ * Initializes a static instance from a packed placed prop record that positions it on the level grid.
  *
- * @behavior Resets the render indices, sets the id, owner and descriptor from the record, copies the transform,
- *    flags and position fields and takes a resource key from the advancing counter. It sets the color frame to
- *    the previous frame.
+ * @behavior Resets the render state, caches the definition's squared radius and builds the placement matrix from the grid cell, height (times 5.12), axis mirrors, quarter turn and scale. Sets the bounds and surface type, links the path segment, takes a new resource serial and marks vertex colors stale.
  * @param prop Instance to fill.
- * @param record Packed prop definition.
- * @param owner Owner reference.
- * @param segments Segment table.
- * @param spacing Spacing value.
+ * @param record Packed record; placement bits 0-1 select the quarter turn, 0x10 mirrors x and 0x20 mirrors z.
+ * @param owner Model directory key stored on the instance.
+ * @param segments Base of the 32-byte path segment records; segment index 0xFFFF links none.
+ * @param spacing World units per grid cell.
+ * @note Flag 0x40 gives a cube of half-size 102.4 and the default surface type; otherwise the bounds are the six extents times 10.24 with a 0.5 margin and the record's value is the surface type.
+ * @note DE builds add flags 0x50 to actor types 9 and 10.
  */
 void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *record, s32 owner, char *segments, f32 spacing) {
     char matrix[64];
@@ -137,10 +125,10 @@ void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *recor
 
 /* STATINST_INITPLACEDPROP.CPP */
 
-/* Initialises a placed prop from its record: resets its state and owner, loads its model and caches the squared model radius, builds its rotation from the record's packed quaternion, scale and position into a matrix copied into the object, sets its bounding box either as a fixed cube for flag 0x40 or from the record's six extents through Menu_ExpandFloatHighWord with a half-unit margin, copies the position, links its path segment and takes the next colour key and colour frame. The fixed cube is written through do-while(0) vector macros, which the stores' order needs, and 102.4 is the cartridge's rounded 0x42CCCCCC. */
-
 /**
- * Advances the serial number given to placed props and wraps it to the start of its range.
+ * Takes the next resource serial number for a prop placed from a full record.
+ *
+ * @behavior Increments g_staticObjectResourceSerial and resets it to 0x380000 when it reaches 0x3FFFFF.
  * @return The new serial number.
  */
 static inline s32 advancePropKey_statinst_initplacedprop(void) {
@@ -155,15 +143,15 @@ static inline s32 advancePropKey_statinst_initplacedprop(void) {
 }
 
 /**
- * Initializes a static instance from a placed prop record.
+ * Initializes a static instance from a placed prop record with a full position, scale and rotation.
  *
- * @behavior Resets the render indices, sets the id, owner and descriptor from the record, copies the transform
- *    and flags and takes a resource key from the advancing counter. It sets the color frame to the previous
- *    frame.
+ * @behavior Resets the render state, caches the definition's squared radius and builds the placement matrix from the normalized quaternion (bytes over 127), scale and position. Sets the bounds and surface type, links the path segment, takes a new resource serial and marks vertex colors stale.
  * @param prop Instance to fill.
- * @param record Placed prop record.
- * @param owner Owner reference.
- * @param segments Segment table.
+ * @param record Placed prop record; its extents are the high halves of floats.
+ * @param owner Model directory key stored on the instance.
+ * @param segments Base of the 32-byte path segment records; segment index 0xFFFF links none.
+ * @note Flag 0x40 gives a cube of half-size 102.4 and the default surface type; otherwise the bounds are the extents around the position with a 0.5 margin and the record's value is the surface type.
+ * @note DE builds add flags 0x50 to actor types 9 and 10.
  */
 void Statinst_InitPlacedProp(ObjA *prop, PlacedPropRecord *record, s32 owner, char *segments) {
     f32 rotation[4];
@@ -225,13 +213,13 @@ void Statinst_InitPlacedProp(ObjA *prop, PlacedPropRecord *record, s32 owner, ch
 
 /* STATINST.CPP */
 
-/* Draws an owner model with timed descriptor selection and fade setup/reset; a named descriptor-slot reference preserves reload scheduling. */
-
 /**
- * Picks one of a descriptor's two models: the first for two periods, the second after that.
- * @param descriptor Animation descriptor with both keys and the period.
- * @param timer Time within the cycle.
- * @return Key of the model to draw.
+ * Picks the near or far model key of a descriptor for a squared camera distance.
+ *
+ * @behavior Reads the descriptor only.
+ * @param descriptor Model descriptor with both keys and the distance period.
+ * @param timer Squared distance to the camera, as stored on the instance.
+ * @return key2 when timer is at least twice the period, otherwise key.
  */
 static inline int select_key(StaticModelAnimationDescriptor *descriptor, u32 timer) {
     int key;
@@ -243,22 +231,13 @@ static inline int select_key(StaticModelAnimationDescriptor *descriptor, u32 tim
     return key;
 }
 
-/* Starts the effects attached to an object's model: loads the model resource named by the object's id,
- * finds its attachment table (group 3) and loads it, then for each attachment (all of them, or
- * only type 8 when all is clear) transforms its offset by the object's matrix and starts the
- * attachment's effect at that point through Events_DeliverContactEffect_ActorAnimationRootAndEventOperations, releasing both resources afterwards. */
-
-
 /**
- * Updates the distance fade of a static instance.
+ * Steps a static instance's distance fade and reports whether it is still to be drawn.
  *
- * @behavior Stores the squared distance to the camera and picks the resource key for it, the far key at twice
- *    the descriptor period and beyond and the near key otherwise. With no key it fades out by one step, or at
- *    once for flag 0x200, and returns 0 when the fade has reached zero. Otherwise it fades in by one step up to
- *    8 and returns 1.
+ * @behavior Stores the squared camera distance in the instance timer and selects the near or far model key. With no key it lowers the fade by one, or clears it when flag 0x200 is set; with a key it raises the fade by one up to 8, or sets 8 when flag 0x200 is set. It sets flag 4 while stepping and clears it on the instant fade-in.
  * @param prop Static instance.
- * @param cameraAddress Camera address.
- * @return 1 while the instance is visible, otherwise 0.
+ * @param cameraAddress Address of the gameplay camera.
+ * @return 0 when there is no key and the fade is already zero or is cleared at once, otherwise 1.
  */
 s32 Statinst_UpdateDistanceFade(void *prop, s32 cameraAddress) {
     ObjA *owner = prop;
@@ -329,14 +308,14 @@ s32 Statinst_UpdateDistanceFade(void *prop, s32 cameraAddress) {
     }
     return 1;
 }
-/* Draws with the owner's fade state. The camera parameter is unused. */
+
 /**
- * Draws a static instance with its distance fade.
+ * Draws a static instance with the model variant and alpha given by its distance fade.
  *
- * @behavior Skips hidden instances. It acquires the geometry variant, requests the paired lit resource and
- *    queues the model instance with the fade, then records the draw frame.
+ * @behavior Skips flag 0x40 instances and faded-out ones with no key. It acquires the variant and its lit model, animates the vertex colors once per frame, draws at once with alpha fade times 32 while fading or queues it when opaque, records the frame and restores the model fill globals.
  * @param owner Static instance.
- * @param camera Camera used.
+ * @param camera Not read.
+ * @note With no key and a remaining fade it draws the near model while fading out.
  */
 void Statinst_DrawDistanceFadedModel(ObjA *owner, void *camera) {
     StaticModelAnimationDescriptor *descriptor;
@@ -402,14 +381,13 @@ void Statinst_DrawDistanceFadedModel(ObjA *owner, void *camera) {
     g_menuModelFillEnabled = 0;
     g_menuModelFillColor[3] = g_staticObjectOpaqueAlpha;
 }
-/* Draws the cached geometry. The camera parameter is unused. */
+
 /**
- * Draws a static instance model.
+ * Draws a static instance with its near model, without distance fading.
  *
- * @behavior Skips hidden instances, acquires the geometry variant and its lit resource and queues the model
- *    instance, then records the draw frame.
+ * @behavior Skips flag 0x40 instances. It acquires the near variant and its lit model, animates the vertex colors once per frame, draws at once when the model fill mode is on or else queues the instance, releases both resources and records the frame.
  * @param owner Static instance.
- * @param camera Camera used.
+ * @param camera Not read.
  */
 void Statinst_DrawModel(ObjA *owner, void *camera) {
     s32 remaining;
@@ -454,13 +432,11 @@ void Statinst_DrawModel(ObjA *owner, void *camera) {
 }
 
 /**
- * Dispatches the attachment events of a static instance.
+ * Delivers the contact effects attached to a static instance's model.
  *
- * @behavior Requests the instance's model resource and its attachment table and delivers a contact effect at
- *    the transformed offset of each attachment, for every attachment or only the ones flagged by the all
- *    argument.
+ * @behavior Requests the model directory and its attachment table (section 3), and for each selected attachment transforms its offset by the instance matrix and delivers a contact effect of the attachment's type there. Releases both resources.
  * @param object Static instance.
- * @param all Nonzero to dispatch all attachments.
+ * @param all Nonzero to deliver every attachment; zero delivers only type 8.
  */
 void Statinst_DispatchAttachmentEvents(void *object, s32 all) {
     s32 **model;
@@ -511,16 +487,14 @@ void Statinst_DispatchAttachmentEvents(void *object, s32 all) {
 
 /* STATINST_ACQUIREGEOMETRY.CPP */
 
-/* Lock the bound resource or use the model index to resolve a changed variant. */
 /**
- * Acquires the geometry of a static instance.
+ * Gets a referenced model geometry resource for one variant of a static instance.
  *
- * @behavior Returns the held resource, locked, when there is one. Otherwise it looks up the variant in the
- *    model index and, when the index changed, records the selected resource. It requests the selected resource
- *    from the cache and returns it, or null.
- * @param owner Static instance.
- * @param index Variant index.
- * @return The geometry resource, or null.
+ * @behavior A held resource is locked and returned whatever the index. Otherwise a new variant index is resolved through the model index directory and cached on the instance as key and size, then that geometry is requested from the cache.
+ * @param owner Static instance with its directory key and variant cache.
+ * @param index Variant index, wrapped by the directory's entry count.
+ * @return The geometry resource, or null when none is selected or it is not available. The caller MUST unlock it.
+ * @note A failed directory request leaves the previously selected variant in place, and that one is requested.
  */
 void *Statinst_AcquireGeometry(ResourceOwner *owner,s32 index) {
     void **block;
@@ -553,30 +527,25 @@ void *Statinst_AcquireGeometry(ResourceOwner *owner,s32 index) {
 
 /* STATINST_DRAWGEOMETRYVARIANT.CPP */
 
-/* Returns the matching resource entry index, or minus one when absent. */
-
 /**
- * Finds the index of a prop record in the placement list.
+ * Finds the position of a placed prop instance in a level's instance list.
  *
- * @behavior Walks the 232 byte records of the list at the key and returns the index of the one at the given
- *    address, or -1.
- * @param wanted Record address to find.
- * @param key Placement list key.
- * @return The index, or -1.
+ * @behavior Walks the 232-byte records of section 0 of the pack and compares addresses.
+ * @param wanted Instance address to find.
+ * @param key Address of the pack holding the list.
+ * @return The zero-based index, or -1 when the address is not a record of the list.
  */
 int Statinst_FindPlacedPropIndex(void *wanted,int key) {
     int result=-1; int i,count,offset; char *entries;
     LevelNode *h=SetN64_GetPackSection(key,0);
     count=h->count; entries=(char *)h->records;
     i=0; if(count>0) {offset=i; do {if(entries+offset!=wanted) {i++;offset+=232;} else {result=i;break;}}while(i<count);}return result;}
-/* Acquires the paired lit resource. The camera parameter is unused. */
 /**
- * Registers the geometry resources of a static instance.
+ * Requests the geometry and lit model of a static instance so they are resident.
  *
- * @behavior Skips hidden instances. It acquires the geometry, unlocks its material resources, requests the
- *    paired lit resource with the registration flags and unlocks them.
+ * @behavior Skips flag 0x40 instances. It acquires the variant named by the instance type byte, unlocks its material resources, requests the paired lit model and releases both.
  * @param owner Static instance.
- * @param camera Unused.
+ * @param camera Not read.
  */
 void Statinst_RegisterGeometryResources(void *owner, void *camera) {
     struct ResourceBinding *o = (struct ResourceBinding *) owner;
@@ -597,11 +566,11 @@ void Statinst_RegisterGeometryResources(void *owner, void *camera) {
 }
 
 /**
- * Return the prop's model index, or 0 when the 0x40 status flag suppresses it.
+ * Gets the material variation argument of a static instance's model descriptor.
  *
- * @behavior Returns 0 for a hidden instance, otherwise the prop model index of its geometry variant.
+ * @behavior Reads the instance flags and descriptor only.
  * @param object Static instance.
- * @return The model index.
+ * @return The descriptor's argument, or 0 when flag 0x40 hides the instance.
  */
 int Statinst_GetPropModelIndex(struct ObjA *object) {
     if (object->flagsD8 & 0x40) {
@@ -611,23 +580,23 @@ int Statinst_GetPropModelIndex(struct ObjA *object) {
 }
 
 /**
- * Return the geometry index (near value) of the prop's linked fade definition.
+ * Gets the near model variant index of a static instance.
  *
- * @behavior Returns the near value of the prop's definition.
+ * @behavior Reads the descriptor only.
  * @param object Static instance.
- * @return The near value.
+ * @return The descriptor's near key; -1 means no model.
  */
 s32 Statinst_GetPropGeometryIndex(struct ObjA *object) {
     void *linked = object->descriptor;
     return ((struct ResourceFadeDefinition *)linked)->nearValue;
 }
-/* Uses the standard model draw in local mode and the distance-faded draw otherwise. */
+
 /**
- * Draws a static instance for the current game mode.
+ * Draws a static instance the way the current game mode requires.
  *
- * @behavior In local mode it draws the plain model, otherwise the distance faded model.
+ * @behavior Draws the plain near model when g_gameSettings.local is nonzero and the distance-faded model otherwise.
  * @param owner Static instance.
- * @param camera Camera used.
+ * @param camera Passed on; neither draw path reads it.
  */
 void Statinst_DrawForGameMode(void *owner, void *camera) {
     if (g_gameSettings.local != 0) {
@@ -636,11 +605,11 @@ void Statinst_DrawForGameMode(void *owner, void *camera) {
     }
     Statinst_DrawDistanceFadedModel(owner, camera);
 }
-/* Touch the paired lit resource for an unsuppressed binding with a stale color frame. */
+
 /**
- * Refreshes the cache usage of a static instance's lit resource.
+ * Keeps the lit model of a static instance that was not drawn this frame fresh in the cache.
  *
- * @behavior For a visible instance not drawn this frame it touches the lit resource by its key.
+ * @behavior When flag 0x40 is clear and the instance's color frame differs from the game frame, touches the lit resource by its key.
  * @param resourceBinding Static instance.
  */
 void Statinst_RefreshResourceUsage(void *resourceBinding) {
@@ -649,17 +618,16 @@ void Statinst_RefreshResourceUsage(void *resourceBinding) {
         Cache_TouchResourceByKey(0, binding->registrationFlags | g_litGeometryResourceKeyFlags);
     }
 }
-/* Append the geometry, its material resources, and any paired lit resource. */
+
 /**
- * Collects the resources that a static prop uses.
+ * Appends every resource a static instance needs for one variant to a resource list.
  *
- * @behavior Acquires the geometry of the variant, stores it and its material resources in the list and requests
- *    the paired lit resource, which it appends when it exists.
+ * @behavior Acquires the variant geometry, stores it on the instance and in the list, appends its material resources and then the paired lit model, requested without waiting, when it is available.
  * @param prop Static instance.
- * @param model Model index.
- * @param geometryVariant Variant index.
- * @param nextResource Output list cursor.
- * @return The list cursor after the added resources.
+ * @param model Material variation passed to the material collection.
+ * @param geometryVariant Model variant index.
+ * @param nextResource Next free slot of the output list; MUST have room for all entries.
+ * @return The next free slot, unchanged when no geometry is available.
  */
 s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource) {
     struct ResourceBinding *o = (struct ResourceBinding *) prop;
@@ -683,10 +651,10 @@ s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s
 }
 
 /**
- * Advance the wrapping counter g_staticObjectResourceSerial, resetting to 0x380000.
+ * Takes the next placed-object resource serial number.
  *
- * @behavior Adds 1 to the serial and wraps it to 0x380000 at 0x3FFFFF.
- * @return The new serial.
+ * @behavior Increments g_staticObjectResourceSerial and resets it to 0x380000 when it reaches 0x3FFFFF.
+ * @return The new serial number.
  */
 int Statinst_AdvanceResourceKey(void) {
     int nextResourceKey;
@@ -700,12 +668,11 @@ int Statinst_AdvanceResourceKey(void) {
 }
 
 /**
- * Builds the lit geometry of a static instance.
+ * Builds the lit model for a static instance when the cache loads the paired resource.
  *
- * @behavior Builds the lit model from the source geometry with the instance's resource and runtime state and
- *    replaces the first resource of the pair with it.
- * @param wanted Static instance.
- * @param resourcePair Resource pair to update.
+ * @behavior Lights the source geometry with the instance's cached lit block, bounds and transform and installs the result as the first resource of the pair.
+ * @param wanted Static instance that owns the request.
+ * @param resourcePair Pair whose first entry points at the source geometry.
  */
 void Statinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair)
 {
@@ -716,14 +683,13 @@ void Statinst_BuildLitGeometryResource(void *wanted, s32 **resourcePair)
 }
 
 /**
- * Draws one geometry variant of a static instance.
+ * Draws one chosen model variant of a static instance.
  *
- * @behavior Acquires the variant geometry and its paired lit resource, marks the resource in use and queues the
- *    model instance with the remaining count. It unlocks the resources and records the draw frame.
+ * @behavior Acquires the variant and its lit model, animates the vertex colors once per frame, draws at once when the model fill mode is on or else queues the instance, releases both resources and records the frame.
  * @param owner Static instance.
- * @param drawContext Draw context.
- * @param remaining Remaining value passed to the queue.
- * @param key Variant key.
+ * @param drawContext Not read.
+ * @param remaining Material pass passed to the geometry draw.
+ * @param key Model variant index.
  */
 void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner, s32 drawContext, s32 remaining, s32 key) {
     void *instance;
@@ -763,12 +729,11 @@ void Statinst_DrawGeometryVariant(OwnerStaticInstanceDrawGeometryVariant *owner,
 }
 
 /**
- * Return the near value while the resource state is below twice the threshold, else the far value.
+ * Picks an actor's near or far model variant by its distance value.
  *
- * @behavior Returns the definition's near value while the actor's resource state is below twice the threshold
- *    and the far value after that.
- * @param object Actor.
- * @return The variant value.
+ * @behavior Reads the actor and its definition only.
+ * @param object Level actor.
+ * @return The near value while resourceState is below twice the threshold, otherwise the far value.
  */
 int Statinst_SelectDistanceVariant(void *object) {
     LevelActor *actor = object;
@@ -781,12 +746,11 @@ int Statinst_SelectDistanceVariant(void *object) {
 }
 
 /**
- * Selects the variant of an actor for the game mode.
+ * Picks an actor's model variant for the current game mode.
  *
- * @behavior In local mode returns the near value. Otherwise it returns the near or far value by the resource
- *    state threshold.
- * @param actor Actor.
- * @return The variant value.
+ * @behavior Reads g_gameSettings.local, the actor and its definition.
+ * @param actor Level actor.
+ * @return The near value in local mode or while resourceState is below twice the threshold, otherwise the far value.
  */
 s8 Statinst_SelectGameModeVariant(LevelActor *actor) {
     void *definition;
