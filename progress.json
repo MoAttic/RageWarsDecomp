@@ -7,8 +7,8 @@
    },
    "cartridge_id": "NUS-NRWE-0",
    "code": {
-    "exact": 395004,
-    "fuzzy": 712568,
+    "exact": 349664,
+    "fuzzy": 757908,
     "matched": 1107572,
     "total": 1111972
    },
@@ -20,8 +20,8 @@
    },
    "description": "First NTSC release (black cartridge).",
    "functions": {
-    "exact": 2214,
-    "fuzzy": 2039,
+    "exact": 1995,
+    "fuzzy": 2258,
     "matched": 4253,
     "total": 4253
    },
@@ -67,8 +67,8 @@
    },
    "cartridge_id": "NUS-NRWE-1",
    "code": {
-    "exact": 416096,
-    "fuzzy": 715224,
+    "exact": 370964,
+    "fuzzy": 760356,
     "matched": 1131320,
     "total": 1135684
    },
@@ -80,8 +80,8 @@
    },
    "description": "Revised NTSC release (grey cartridge).",
    "functions": {
-    "exact": 2303,
-    "fuzzy": 2055,
+    "exact": 2082,
+    "fuzzy": 2276,
     "matched": 4358,
     "total": 4358
    },
@@ -127,8 +127,8 @@
    },
    "cartridge_id": "NUS-NRWP-0",
    "code": {
-    "exact": 400728,
-    "fuzzy": 712284,
+    "exact": 354600,
+    "fuzzy": 758412,
     "matched": 1113012,
     "total": 1117300
    },
@@ -140,8 +140,8 @@
    },
    "description": "PAL release.",
    "functions": {
-    "exact": 2220,
-    "fuzzy": 2037,
+    "exact": 2000,
+    "fuzzy": 2257,
     "matched": 4257,
     "total": 4257
    },
@@ -187,8 +187,8 @@
    },
    "cartridge_id": "NUS-NRWX-0",
    "code": {
-    "exact": 400424,
-    "fuzzy": 712972,
+    "exact": 354604,
+    "fuzzy": 758792,
     "matched": 1113396,
     "total": 1117668
    },
@@ -200,8 +200,8 @@
    },
    "description": "PAL multi-language release.",
    "functions": {
-    "exact": 2218,
-    "fuzzy": 2040,
+    "exact": 1999,
+    "fuzzy": 2259,
     "matched": 4258,
     "total": 4258
    },
@@ -247,8 +247,8 @@
    },
    "cartridge_id": "NUS-NRWD-0",
    "code": {
-    "exact": 398104,
-    "fuzzy": 709240,
+    "exact": 351972,
+    "fuzzy": 755372,
     "matched": 1107344,
     "total": 1111812
    },
@@ -260,8 +260,8 @@
    },
    "description": "Censored German release.",
    "functions": {
-    "exact": 2217,
-    "fuzzy": 2036,
+    "exact": 1995,
+    "fuzzy": 2258,
     "matched": 4253,
     "total": 4253
    },
