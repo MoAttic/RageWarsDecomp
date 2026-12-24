@@ -1207,7 +1207,7 @@ Page: [name](../Include/Common/name.md)
 
 Page: [navigation_actor_search_views](../Include/Common/navigation_actor_search_views.md)
 
-- [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): No docblock yet.
+- [navigation_actor_search_views struct WeaponSelectionDefinition](../Include/Common/navigation_actor_search_views.md#struct-weaponselectiondefinition): A character definition as weapon selection reads it.
 - [navigation_actor_search_views struct PlayerWeaponsGetAmmoCapacity](../Include/Common/navigation_actor_search_views.md#struct-playerweaponsgetammocapacity): A player as the ammo capacity lookup sees it.
 - [navigation_actor_search_views struct PlayerViewRenderListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewrenderlistnode): A listed player as first person weapon drawing sees it.
 - [navigation_actor_search_views struct PlayerViewListNode](../Include/Common/navigation_actor_search_views.md#struct-playerviewlistnode): A listed player as third person drawing sees it.
@@ -2006,11 +2006,11 @@ Page: [virtual_pager](../Include/Common/virtual_pager.md)
 
 Page: [weapon_marker_and_profile_views](../Include/Common/weapon_marker_and_profile_views.md)
 
-- [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): No docblock yet.
-- [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): No docblock yet.
-- [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): No docblock yet.
-- [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): No docblock yet.
-- [weapon_marker_and_profile_views struct MarkerActor](../Include/Common/weapon_marker_and_profile_views.md#struct-markeractor): No docblock yet.
+- [weapon_marker_and_profile_views struct WeaponMarkerActorContext](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponmarkeractorcontext): A weapon actor as the per frame weapon update sees it.
+- [weapon_marker_and_profile_views struct ObjectWeaponsNextAvailableWeapon](../Include/Common/weapon_marker_and_profile_views.md#struct-objectweaponsnextavailableweapon): A player as the replacement weapon search sees it.
+- [weapon_marker_and_profile_views struct WeaponAnimationState](../Include/Common/weapon_marker_and_profile_views.md#struct-weaponanimationstate): A player controller as the barrel spin updates see it.
+- [weapon_marker_and_profile_views struct MarkerNode](../Include/Common/weapon_marker_and_profile_views.md#struct-markernode): A player as the red marker drawing sees it through the actor link.
+- [weapon_marker_and_profile_views struct MarkerActor](../Include/Common/weapon_marker_and_profile_views.md#struct-markeractor): An actor as the red marker drawing receives it.
 
 ## Include/Common/weapon_unlock_presets.h
 

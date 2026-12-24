@@ -14,11 +14,11 @@ Source: `Include/Common/weapon_marker_and_profile_views.h`
 struct WeaponMarkerActorContext
 ```
 
-No docblock yet.
+A weapon actor as the per frame weapon update sees it.
 
 Behavior:
 
-- Partial view of an actor context exposing a state flag byte and the owner pointer at offset 0x1D8.
+- The update MUST reach the owner through the actor link.
 
 ### struct ObjectWeaponsNextAvailableWeapon
 
@@ -26,11 +26,11 @@ Behavior:
 struct ObjectWeaponsNextAvailableWeapon
 ```
 
-No docblock yet.
+A player as the replacement weapon search sees it.
 
 Behavior:
 
-- Partial view of a player weapon inventory with 43 weapon values at offset 0x603 and the selected weapon index.
+- The search MUST compare the second byte of each action entry.
 
 ### struct WeaponAnimationState
 
@@ -38,11 +38,11 @@ Behavior:
 struct WeaponAnimationState
 ```
 
-No docblock yet.
+A player controller as the barrel spin updates see it.
 
 Behavior:
 
-- Partial view of a weapon animation exposing its playback speed at offset 0x168.
+- Spin updates MUST set the feedback rate.
 
 ### struct MarkerNode
 
@@ -50,11 +50,11 @@ Behavior:
 struct MarkerNode
 ```
 
-No docblock yet.
+A player as the red marker drawing sees it through the actor link.
 
 Behavior:
 
-- Marker node with an active flag, an extra word and matrix sets used to draw weapon markers.
+- Drawing MUST only happen while the overlay state is nonzero.
 
 ### struct MarkerActor
 
@@ -62,11 +62,11 @@ Behavior:
 struct MarkerActor
 ```
 
-No docblock yet.
+An actor as the red marker drawing receives it.
 
 Behavior:
 
-- Partial view of an actor exposing its marker node pointer at offset 0x1D8.
+- Its link MUST name the player that carries the marker.
 
 ## Functions
 
@@ -76,6 +76,6 @@ None.
 
 ## Related
 
-- Uses: [gameplay_camera](gameplay_camera.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
+- Uses: [aiprofile](aiprofile.md), [gameplay_camera](gameplay_camera.md), [level_actor](level_actor.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [vector4f](vector4f.md), [types](../types.md)
 - Used By: [weapon_initializechargeandstartupcues_data](../Render/weapon_initializechargeandstartupcues_data.md), [weapon_switch_actions](../Weapons/weapon_switch_actions.md), [camera](../../Source/Camera/camera.md), [gsky](../../Source/Camera/gsky.md), [sky](../../Source/Camera/sky.md), [Source/Engine/Cache/cache](../../Source/Engine/Cache/cache.md), [map](../../Source/Engine/map.md), [menu_image](../../Source/Frontend/menu_image.md), [Source/Menu/pak](../../Source/Menu/pak.md), [track](../../Source/Menu/track.md), [linked](../../Source/Ui/Tsmos/Smp/linked.md), [fx](../../Source/fx.md), [onscrn](../../Source/onscrn.md)
 - Related Blobs: none

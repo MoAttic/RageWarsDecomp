@@ -33,9 +33,9 @@ void Weaponai_DrawRedMarkerQuad(void *object, void *drawContext) {
     MarkerActor *actor = object;
     MarkerNode *node;
     s32 red, alpha;
-    node = actor->node;
-    if (node->active) {
-        gSPMatrix(g_displayListCursor++, (uintptr_t)&node->matrices[g_lightingBufferIndex], G_MTX_LOAD);
+    node = (MarkerNode *)actor->record.linkedPlayer;
+    if (node->record.overlayState) {
+        gSPMatrix(g_displayListCursor++, (uintptr_t)&node->record.beams[g_lightingBufferIndex], G_MTX_LOAD);
         gDPPipeSync(g_displayListCursor++);
         Geometry_InvalidateMaterialKeys();
         Geometry_SetModePreset(14);
@@ -86,7 +86,7 @@ void Weaponai_DrawRedMarkerQuad(void *object, void *drawContext) {
         gSPVertex(g_displayListCursor++, (u32)g_weaponRedMarkerVertices, 4, 0);
         gSP1Triangle(g_displayListCursor++, 0, 1, 2, 0);
         gSP1Triangle(g_displayListCursor++, 1, 2, 3, 0);
-        if (node->extra) Fx_DrawRedParticleQuad((uintptr_t)&node->extraMatrices[g_lightingBufferIndex]);
+        if ((s32)node->record.aimTarget) Fx_DrawRedParticleQuad((uintptr_t)&node->record.dots[g_lightingBufferIndex]);
     }
 }
 
@@ -179,7 +179,7 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
     s32 index;
     s32 result;
 
-    value = player->values[player->selected * 2];
+    value = player->record.actions[player->record.selectedAction][1];
     if (value < 0) {
         value = 0;
     }
@@ -189,7 +189,7 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
     value++;
     while (value < 8) {
         number = 0;
-        while ((number < 22) && (value != player->values[number * 2])) {
+        while ((number < 22) && (value != player->record.actions[number][1])) {
             number++;
         }
         if ((number < 22) && (Playerai_PlayerHasAmmoForWeapon(player, number) != 0)) {
@@ -197,11 +197,11 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
         }
         value++;
     }
-    value = player->values[player->selected * 2];
+    value = player->record.actions[player->record.selectedAction][1];
     number = 1;
     while (number < value) {
         index = 0;
-        while ((index < 22) && (number != player->values[index * 2])) {
+        while ((index < 22) && (number != player->record.actions[index][1])) {
             index++;
         }
         if ((index < 22) && (Playerai_PlayerHasAmmoForWeapon(player, index) != 0)) {
@@ -210,7 +210,7 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
         number++;
     }
     SoundElement_PlayFlatSound(3405);
-    result = player->selected;
+    result = player->record.selectedAction;
     return result;
 }
 
@@ -233,7 +233,7 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
     void *callback_owner;
     void (*callback)(void *, void *);
 
-    actor = ((WeaponMarkerActorContext *)(actorStorage))->owner;
+    actor = ((WeaponMarkerActorContext *)(actorStorage))->actor.controller;
     index = ((Player *)(actor))->pose;
     value = g_weaponActionRecords[index].action;
 
@@ -253,9 +253,9 @@ void Weaponai_UpdateCallbacksAndTimers(void *actorStorage, void *stateController
     zero = 0.0f;
     if (zero < timer) {
         ((WeaponFireState *)(stateController))->cooldown = timer - g_frameElapsedTime;
-        ((WeaponMarkerActorContext *)(actorStorage))->stateFlag = 0;
+        ((WeaponMarkerActorContext *)(actorStorage))->actor.team = 0;
     } else {
-        ((WeaponMarkerActorContext *)(actorStorage))->stateFlag = 0;
+        ((WeaponMarkerActorContext *)(actorStorage))->actor.team = 0;
     }
 
     if (zero < ((WeaponFireState *)(stateController))->charge) {
@@ -607,7 +607,7 @@ void Weapon_UpdateIdleWeaponSelection(LevelActor *levelActor, void *weaponFireSt
     }
     Playerai_EndHeldAlternateFire(actor);
     ((Player *)actor)->idleAnimationState = 0;
-    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->speed = 0;
+    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->controller.spinRate = 0;
     ((Dest *)weaponFireState)->fireCounter = 0;
 
     audio = &g_gameSettings.counters;
@@ -770,12 +770,12 @@ void Weaponai_UpdateSpinAndAlternateFire(Shared_Actor *actor, WeaponFireState *f
         if (!(fire->spin < 0.0f ? 1.0f < -fire->spin * 1.7904929f
                                                      : 1.0f < fire->spin * 1.7904929f)) {
             if (fire->spin < 0.0f) {
-                ((WeaponAnimationState *)(model))->speed = -fire->spin * 1.7904929f;
+                ((WeaponAnimationState *)(model))->controller.spinRate = -fire->spin * 1.7904929f;
             } else {
-                ((WeaponAnimationState *)(model))->speed = fire->spin * 1.7904929f;
+                ((WeaponAnimationState *)(model))->controller.spinRate = fire->spin * 1.7904929f;
             }
         } else {
-            ((WeaponAnimationState *)(model))->speed = 1.0f;
+            ((WeaponAnimationState *)(model))->controller.spinRate = 1.0f;
         }
         fire->spinStep = fire->spin * g_frameElapsedTime * 2.0f;
         fire->mode = 1;
@@ -933,12 +933,12 @@ void Weaponai_DecaySpinAndActivateEffect(Shared_Actor *actor, WeaponFireState *w
     if (!(weapon->spin < 0.0f ? 1.0f < -weapon->spin * 1.7904929f
                                                    : 1.0f < weapon->spin * 1.7904929f)) {
         if (weapon->spin < 0.0f) {
-            ((WeaponAnimationState *)(model))->speed = -weapon->spin * 1.7904929f;
+            ((WeaponAnimationState *)(model))->controller.spinRate = -weapon->spin * 1.7904929f;
         } else {
-            ((WeaponAnimationState *)(model))->speed = weapon->spin * 1.7904929f;
+            ((WeaponAnimationState *)(model))->controller.spinRate = weapon->spin * 1.7904929f;
         }
     } else {
-        ((WeaponAnimationState *)(model))->speed = 1.0f;
+        ((WeaponAnimationState *)(model))->controller.spinRate = 1.0f;
     }
     if ((((Player *)(player))->inputFlags & 0x4000) && can_fire_Weaponai_DecaySpinAndActivateEffect(player)
             && ((Player *)(player))->ammo[1] > 0) {
@@ -1169,13 +1169,13 @@ void Weaponai_SettleSpinToThirdTurn(Shared_Actor *actor, WeaponFireState *fireSt
               : g_weaponPositiveSpinSpeedLimit < (remainingSpin * g_weaponPositiveSpinSpeedScale))) {
         animationSpin = fireState->spin;
         if (animationSpin < 0.0f) {
-            ((WeaponAnimationState *)weaponAnimation)->speed = (f32) (-animationSpin * g_weaponReverseAnimationSpinScale);
+            ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) (-animationSpin * g_weaponReverseAnimationSpinScale);
             return;
         }
-        ((WeaponAnimationState *)weaponAnimation)->speed = (f32) (animationSpin * g_weaponForwardAnimationSpinScale);
+        ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) (animationSpin * g_weaponForwardAnimationSpinScale);
         return;
     }
-    ((WeaponAnimationState *)weaponAnimation)->speed = (f32) g_weaponStoppedAnimationSpeed;
+    ((WeaponAnimationState *)weaponAnimation)->controller.spinRate = (f32) g_weaponStoppedAnimationSpeed;
 }
 
 /* Runs a player's rapid-fire action: when the current action is not allowed a type 2 request drops to type 1
@@ -1884,7 +1884,7 @@ void Weaponai_UpdateAfterAmmoModeChange(LevelActor *levelActor, void *weaponSlot
     }
     Playerai_EndHeldAlternateFire(actor);
     ((Player *)actor)->idleAnimationState = 0;
-    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->speed = 0;
+    ((WeaponAnimationState *)((Player *)actor)->weaponAnimation)->controller.spinRate = 0;
     ((Dest *)weaponSlot)->fireCounter = 0;
 
     audio = &g_gameSettings.counters;

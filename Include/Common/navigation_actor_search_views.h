@@ -5,6 +5,7 @@
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/aiprofile.h"
+#include "Common/actor_definition.h"
 #include "Common/runtime_declarations.h"
 #include "Common/argb_color.h"
 #include "Pr/ultratypes.h"
@@ -138,11 +139,16 @@ extern float g_linkedActorNodeDefaultCost;
 
 extern s32 Weapon_PickRandomArmedWeapon(void *player);
 /**
- * @behavior Views a weapon definition and exposes its three groups of eight ammo entries used when picking an armed weapon.
+ * A character definition as weapon selection reads it.
+ * @behavior Selection MUST take one of the three slot groups.
  */
 typedef struct WeaponSelectionDefinition {
-    u8 padBeforeAmmoGroups[0x8C];
-    s32 ammoGroups[3][8];
+    /** Common definition header. @behavior MUST describe a character. */
+    ActorDefinitionHeader header;
+    /** Words weapon selection does not read. @behavior Selection MUST NOT depend on them. */
+    s32 wordsBeforeAmmoGroups[29];
+    /** Preferred weapon slots, three groups of eight. @behavior A negative entry MUST be skipped. */
+    s32 ammoGroups[3][8]; /* 0x8C */
 } WeaponSelectionDefinition;
 
 struct PlayerWeaponsGetAmmoCapacity;

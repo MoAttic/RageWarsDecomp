@@ -5,6 +5,8 @@
 #include "Common/vector4f.h"
 #include "Common/gameplay_camera.h"
 #include "Common/runtime_declarations.h"
+#include "Common/aiprofile.h"
+#include "Common/level_actor.h"
 #include "Common/resident_event_handler.h"
 struct WeaponFireState;
 
@@ -23,13 +25,12 @@ typedef struct ObjectWeaponsNextAvailableWeapon ObjectWeaponsNextAvailableWeapon
 
 struct WeaponMarkerActorContext;
 /**
- * @behavior Partial view of an actor context exposing a state flag byte and the owner pointer at offset 0x1D8.
+ * A weapon actor as the per frame weapon update sees it.
+ * @behavior The update MUST reach the owner through the actor link.
  */
 struct WeaponMarkerActorContext {
-    char pad0[0x1];
-    u8 stateFlag;
-    char pad1[0x1D8 - 0x1 - sizeof(u8)];
-    void * owner;
+    /** The actor. @behavior Its link MUST name the owning player. */
+    LevelActor actor;
 };
 
 extern int g_weaponHandMirrorX;
@@ -42,12 +43,12 @@ extern void Weaponai_InitializeSwitchForSingleRound(void *actor, struct WeaponFi
 
 struct ObjectWeaponsNextAvailableWeapon;
 /**
- * @behavior Partial view of a player weapon inventory with 43 weapon values at offset 0x603 and the selected weapon index.
+ * A player as the replacement weapon search sees it.
+ * @behavior The search MUST compare the second byte of each action entry.
  */
 struct ObjectWeaponsNextAvailableWeapon {
-    s8 pad603[0x603];
-    s8 values[43];
-    s16 selected;
+    /** The player. @behavior Its selected action MUST be a valid slot. */
+    Player record;
 };
 
 
@@ -69,11 +70,12 @@ typedef struct WeaponMarkerActorContext WeaponMarkerActorContext;
 
 struct WeaponAnimationState;
 /**
- * @behavior Partial view of a weapon animation exposing its playback speed at offset 0x168.
+ * A player controller as the barrel spin updates see it.
+ * @behavior Spin updates MUST set the feedback rate.
  */
 struct WeaponAnimationState {
-    char pad0[0x168];
-    f32 speed;
+    /** The controller. @behavior Its spin rate MUST follow the held weapon. */
+    Controller controller;
 };
 
 extern float g_alternateAmmoPlayerViewMessageDuration;
@@ -112,13 +114,21 @@ extern float g_ammoCostScreenMessageDuration;
 
 
 /**
- * @behavior Marker node with an active flag, an extra word and matrix sets used to draw weapon markers.
+ * A player as the red marker drawing sees it through the actor link.
+ * @behavior Drawing MUST only happen while the overlay state is nonzero.
  */
-typedef struct MarkerNode { u8 pad0[0x1214]; s32 active; u8 pad1218[0x264]; s32 extra; u32 matrices[4][16], extraMatrices[4][16]; } MarkerNode;
+typedef struct MarkerNode {
+    /** The player. @behavior Its beam and dot matrices MUST be built for the frame. */
+    Player record;
+} MarkerNode;
 /**
- * @behavior Partial view of an actor exposing its marker node pointer at offset 0x1D8.
+ * An actor as the red marker drawing receives it.
+ * @behavior Its link MUST name the player that carries the marker.
  */
-typedef struct MarkerActor { u8 pad0[0x1D8]; MarkerNode *node; } MarkerActor;
+typedef struct MarkerActor {
+    /** The actor seen as a player record. @behavior Its link MUST be non null. */
+    Player record;
+} MarkerActor;
 extern s32 g_lightingBufferIndex;
 extern struct UnitVtx g_weaponRedMarkerVertices[];
 extern s32 Geometry_SetModePreset(s32);
