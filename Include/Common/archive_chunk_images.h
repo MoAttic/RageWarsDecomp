@@ -4,107 +4,59 @@
 #include "types.h"
 #include "Common/runtime_declarations.h"
 typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageReleaseTimers;
-typedef struct ResourceFrontendUpdateImageReleaseTimers ResourceFrontendUpdateImageReleaseTimers;
-typedef struct ArchiveOwnedImageEntry ArchiveOwnedImageEntry;
-
 
 extern void Node_SkipResourceOperation(void);
 
 struct ArchiveTextureEntry;
 typedef struct ArchiveTextureEntry ArchiveTextureEntry;
 
-
-struct ArchiveOwnedImageSlot;
-/**
- * @behavior Image slot that records its owner. Holds the owner id, a flag half word and 32 bytes of slot data.
- */
-struct ArchiveOwnedImageSlot {
-    char pad0[4];
-    s32 owner;
-    u16 flags;
-    char padA[2];
-    char data[32];
-};
-
-
-
-
-struct ResourceFrontendUpdateImageReleaseTimers;
-/**
- * @behavior Resource record visited by the frontend image release timer update. Holds a data pointer and a flag word.
- */
-struct ResourceFrontendUpdateImageReleaseTimers {
-    void *data;
-    s32 flags;
-    char pad8[0x14];
-};
 struct TimerFrontendUpdateImageReleaseTimers;
 /**
  * @behavior Timer record of the frontend image release update. Holds the owner id and the remaining delay.
  */
 struct TimerFrontendUpdateImageReleaseTimers {
+    /** Id of the texture that owns the timer. @behavior Release MUST act on this texture. */
     s32 owner;
+    /** Remaining delay. @behavior The image MUST NOT be released while it is positive. */
     s16 delay;
 };
 struct ArchiveImageReleasePool;
-struct ResourceFrontendUpdateImageReleaseTimers;
-struct TimerFrontendUpdateImageReleaseTimers;
+struct _sm_texture_element;
 /**
- * @behavior Pool of pending image releases. Holds a resource array with its count and a timer array with its count.
+ * @behavior The texture part of the open menu resource: texture count, texture records, chroma keys and use timers.
  */
 struct ArchiveImageReleasePool {
+    /** Number of textures. @behavior Texture indices MUST be below it. */
     s16 count;
-    struct ResourceFrontendUpdateImageReleaseTimers *resources;
+    /** Texture records of the resource. @behavior MUST hold count records. */
+    struct _sm_texture_element *resources;
+    /** Chroma key table word, which follows the texture records. @behavior It MUST keep the layout of t_resource. */
     s32 timerCount;
+    /** Use timers of the textures. @behavior MUST be indexed by texture. */
     struct TimerFrontendUpdateImageReleaseTimers *timers;
 };
 
 struct TextSpriteGlyphKey;
 
-
-
-
-
-
 struct UiWidget;
 
 extern s32 Node_GetFirstResourceScreen(void);
 
-
-struct ButtonWidget;
-typedef struct ButtonWidget ButtonWidget;
-
-
-
-
-
-
 extern s16 Node_GetTextureEntryHeight(s32 index);
 
-struct ArchiveOwnedImageEntry;
-struct ArchiveOwnedImageSlot;
-/**
- * @behavior Entry of loaded images with owned slots. Holds an active flag, 96 image buffers, the slot page array, the font record pointer and a reference count.
- */
-struct ArchiveOwnedImageEntry {
-    s32 active;
-    char pad4[0x300];
-    void *buffers[96];
-    struct ArchiveOwnedImageSlot **pages;
-    char pad488[4];
-    struct ArchiveFontRecord *def;
-    unsigned char refCount;
-    char pad491[0xB];
-};
-struct ArchiveOwnedImageEntry;
+struct _sm_font;
+struct ArchiveFontRecord;
 struct PoolFrontendReleaseActiveChunkImages;
 /**
- * @behavior Pool of active image entries released by the frontend. Holds the entry count and the entry array pointer.
+ * @behavior The font part of the open menu resource: font count, font table records and open fonts.
  */
 struct PoolFrontendReleaseActiveChunkImages {
+    /** Number of fonts. @behavior Font indices MUST be below it. */
     s16 count;
-    char pad2[6];
-    struct ArchiveOwnedImageEntry *entries;
+    /** Font table records read from the archive. @behavior Each open font MUST point into it. */
+    struct ArchiveFontRecord *fontTable;
+    /** Open fonts. @behavior MUST hold count fonts. */
+    struct _sm_font *entries;
 };
 extern struct PoolFrontendReleaseActiveChunkImages g_frontendResourceFontCount;
 
@@ -113,113 +65,131 @@ struct Style;
  * @behavior Widget style. Holds horizontal and vertical scale factors and five style values.
  */
 struct Style {
+    /** Horizontal scale. @behavior Offsets drawn with the style MUST be multiplied by it. */
     f32 scaleX;
+    /** Vertical scale. @behavior Offsets drawn with the style MUST be multiplied by it. */
     f32 scaleY;
+    /** Style values. @behavior Draw code MUST receive them unchanged. */
     s32 v[5];
 };
 
 struct UiWidget;
 /**
- * @behavior Node of the user interface widget tree. Holds the name, sibling and child links, type, flags and four value words.
+ * @behavior A widget as the resource loader and relocation code see it: links, id, type, transform and data words.
  */
 struct UiWidget {
+    /** Parent link word. @behavior Relocation MUST rebase it, or clear it on an empty type 2 widget. */
     s32 name;
+    /** Next sibling. @behavior MAY be null. */
     struct UiWidget *next;
+    /** First child. @behavior MAY be null. */
     struct UiWidget *children;
-    char padC[2];
+    /** Resource id of the widget. @behavior Lookups MUST match it. */
+    s16 id;
+    /** Widget type. @behavior Relocation MUST treat the data words by it. */
     u16 type;
-    char pad10[2];
+    /** Opacity of the widget, 0 to 255. @behavior Drawing MUST apply it. */
+    u8 alpha;
+    /** Widget flags. @behavior Bit 0x10 MUST mark data words that hold addresses. */
     u16 flags;
-    char pad14[0x18];
+    /** Horizontal position inside the parent. @behavior Layout MUST add the parent position. */
+    s16 x;
+    /** Vertical position inside the parent. @behavior Layout MUST add the parent position. */
+    s16 y;
+    /** Width of the bounds. @behavior Bounds MUST use it. */
+    s16 width;
+    /** Height of the bounds. @behavior Bounds MUST use it. */
+    s16 height;
+    /** Horizontal draw offset. @behavior Drawing MUST add it. */
+    s16 offsetX;
+    /** Vertical draw offset. @behavior Drawing MUST add it. */
+    s16 offsetY;
+    /** Horizontal draw scale. @behavior Children MUST inherit it. */
+    f32 scaleX;
+    /** Vertical draw scale. @behavior Children MUST inherit it. */
+    f32 scaleY;
+    /** Scale switch word of the widget record. @behavior It MUST keep the layout of struct Widget. */
+    s32 scaled;
+    /** Data words of the widget, by type. @behavior Flag 0x10 MUST make nonzero words relocatable addresses. */
     s32 words[4];
-    char pad3C[8];
+    /** Screen the default select action opens. @behavior Zero MUST mean none. */
+    s32 linkedScreen;
+    /** Event handler of the widget itself. @behavior MAY be null. */
+    void *handler;
+    /** Per type word after the common record. @behavior Type 2 widgets MUST hold an address or zero here. */
     s32 extra;
 };
 
 extern s16 Node_GetResourceScreenCount(void);
-
-struct FileHeader;
-typedef struct FileHeader FileHeader;
 
 struct ArchiveTextureEntry;
 /**
  * @behavior Texture entry of an archive. Holds the image handle, flags, bit depth, width, height, palette count and pixel and palette offsets.
  */
 struct ArchiveTextureEntry {
+    /** Image handle of the loaded texture. @behavior MUST be used only while the loaded flag is set. */
     s32 imageHandle;
+    /** Load state bits. @behavior Bit 0 MUST be set while the image is loaded. */
     s32 flags;
+    /** Pixel depth: 4, 8, 16, 24 or 32. @behavior Row stride MUST be computed from it. */
     s16 bitsPerPixel;
+    /** Width in pixels. @behavior MUST match the pixel data. */
     s16 width;
+    /** Height in pixels. @behavior MUST match the pixel data. */
     s16 height;
+    /** Palette entry count. @behavior Zero MUST mean no palette. */
     s16 paletteCount;
-    s32 reservedWord;
+    /** Texture option bits of the archive record. @behavior MUST keep the archive layout. */
+    u16 textureFlags;
+    /** Texture page of the archive record. @behavior MUST keep the archive layout. */
+    s16 texturePage;
+    /** Offset of the pixels in the texture data. @behavior Loading MUST seek from the texture data start. */
     s32 pixelOffset;
+    /** Offset of the palette in the texture data. @behavior Loading MUST seek from the texture data start. */
     s32 paletteOffset;
-};
-
-struct ArchiveTextureEntry;
-struct FileHeader;
-/**
- * @behavior Header of an archive file. Exposes the texture entry array pointer at offset 0x25C.
- */
-struct FileHeader {
-    char pad0[0x25C];
-    struct ArchiveTextureEntry *textureEntries;
 };
 
 struct UiWidget;
 typedef struct UiWidget UiWidget;
 
-struct Pair2C;
+struct FileHeader;
+typedef struct FileHeader FileHeader;
+
 /**
- * @behavior View of a record exposing two consecutive bytes at offset 0x2C.
+ * @behavior The open menu resource seen from its file name onward: name, open flag, file header, texture count and texture records.
  */
-struct Pair2C {
-    char pad[0x2C];
-    u8 first;
-    u8 second;
+struct FileHeader {
+    /** File name of the resource archive. @behavior Stream opens MUST use it. */
+    char name[512];
+    /** Nonzero once the resource is set up. @behavior It MUST keep the layout of t_resource. */
+    s32 init;
+    /** The 21 words of the archive file header, laid out as t_res_header. @behavior Table offsets MUST be taken from them. */
+    s32 headerWords[21];
+    /** Number of textures. @behavior Texture indices MUST be below it. */
+    s16 textureCount;
+    /** Texture records of the resource. @behavior MUST hold textureCount records. */
+    struct ArchiveTextureEntry *textureEntries;
 };
 
 struct Pair2C;
 
 extern s16 Node_GetTextureEntryWidth(s32 index);
 
-
-
-struct ArchiveOwnedImageSlot;
-typedef struct ArchiveOwnedImageSlot ArchiveOwnedImageSlot;
-
 struct Style;
 typedef struct Style Style;
 
-
-
 struct ArchiveImageReleasePool;
 typedef struct ArchiveImageReleasePool ArchiveImageReleasePool;
-
-struct Pair14;
-struct ButtonWidget;
-/**
- * @behavior Button widget. Holds pointers to the normal, highlighted and pressed image pairs at offset 0x2C.
- */
-struct ButtonWidget {
-    char pad0[0x2C];
-    struct Pair14 *normal;
-    struct Pair14 *highlighted;
-    struct Pair14 *pressed;
-};
 
 struct FrontendTextureTimerEntry;
 
 struct PoolFrontendReleaseActiveChunkImages;
 typedef struct PoolFrontendReleaseActiveChunkImages PoolFrontendReleaseActiveChunkImages;
 
-
 struct UiWidget;
 
 extern s32 Node_GetTextureChromaKey(s32 index);
 
-struct ArchiveOwnedImageSlot;
 struct ArchiveFontRecord;
 struct FrontendTextureTimerEntry;
 #endif

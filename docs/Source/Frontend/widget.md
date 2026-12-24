@@ -442,17 +442,17 @@ Note: Neither the visible flag nor the widget scale is taken into account.
 s32 Widget_CollectSiblingFlags(struct WidgetNode *node);
 ```
 
-Gathers the flag bits present anywhere in a sibling list.
+Gathers the flag bits present anywhere on a parent chain.
 
 Behavior:
 
-- ORs the flags of every node along the next links. Changes nothing.
+- ORs the flags of every node along the parent links. Changes nothing.
 
 Parameters:
 
-- `node`: first node of the list, or 0 for none.
+- `node`: widget the walk starts at, or 0 for none.
 
-Returns: the union of the flag halfwords, zero for an empty list.
+Returns: the union of the flag halfwords, zero for an empty chain.
 
 ### Widget_AnyVisibleSibling
 
@@ -460,15 +460,15 @@ Returns: the union of the flag halfwords, zero for an empty list.
 s32 Widget_AnyVisibleSibling(struct WidgetNode *node);
 ```
 
-Reports whether anything in a sibling list would be drawn.
+Reports whether anything on a parent chain would be drawn.
 
 Behavior:
 
-- Checks flag bit 3 across the list. Changes nothing.
+- Checks flag bit 3 up the chain. Changes nothing.
 
 Parameters:
 
-- `node`: first node of the list, or 0 for none.
+- `node`: widget the walk starts at, or 0 for none.
 
 Returns: 1 when at least one node is visible, otherwise 0.
 
@@ -478,15 +478,15 @@ Returns: 1 when at least one node is visible, otherwise 0.
 s32 Widget_AnySiblingFlag01(struct WidgetNode *node);
 ```
 
-Reports whether a sibling list holds a dimmed widget.
+Reports whether a parent chain holds a dimmed widget.
 
 Behavior:
 
-- Checks flag bit 0 across the list. Changes nothing.
+- Checks flag bit 0 up the chain. Changes nothing.
 
 Parameters:
 
-- `node`: first node of the list, or 0 for none.
+- `node`: widget the walk starts at, or 0 for none.
 
 Returns: 1 when at least one node has the flag, otherwise 0.
 
@@ -496,15 +496,15 @@ Returns: 1 when at least one node has the flag, otherwise 0.
 s32 Widget_AnySiblingFlag40(struct WidgetNode *node);
 ```
 
-Reports whether a sibling list holds a selected widget.
+Reports whether a parent chain holds a selected widget.
 
 Behavior:
 
-- Checks flag bit 6 across the list. Changes nothing.
+- Checks flag bit 6 up the chain. Changes nothing.
 
 Parameters:
 
-- `node`: first node of the list, or 0 for none.
+- `node`: widget the walk starts at, or 0 for none.
 
 Returns: 1 when at least one node has the flag, otherwise 0.
 
@@ -514,15 +514,15 @@ Returns: 1 when at least one node has the flag, otherwise 0.
 s32 Widget_ListHasFlag100(struct WidgetNode *node);
 ```
 
-Reports whether a sibling list holds a disabled widget.
+Reports whether a parent chain holds a disabled widget.
 
 Behavior:
 
-- Checks flag bit 8 across the list. Changes nothing. Menus use it to skip entries that cannot be chosen.
+- Checks flag bit 8 up the chain. Changes nothing. Menus use it to skip entries that cannot be chosen.
 
 Parameters:
 
-- `node`: first node of the list, or 0 for none.
+- `node`: widget the walk starts at, or 0 for none.
 
 Returns: 1 when at least one node has the flag, otherwise 0.
 

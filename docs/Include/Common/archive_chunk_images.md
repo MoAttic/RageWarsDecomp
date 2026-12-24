@@ -8,30 +8,6 @@ Source: `Include/Common/archive_chunk_images.h`
 
 ## Data
 
-### struct ArchiveOwnedImageSlot
-
-```c
-struct ArchiveOwnedImageSlot
-```
-
-No docblock yet.
-
-Behavior:
-
-- Image slot that records its owner. Holds the owner id, a flag half word and 32 bytes of slot data.
-
-### struct ResourceFrontendUpdateImageReleaseTimers
-
-```c
-struct ResourceFrontendUpdateImageReleaseTimers
-```
-
-No docblock yet.
-
-Behavior:
-
-- Resource record visited by the frontend image release timer update. Holds a data pointer and a flag word.
-
 ### struct TimerFrontendUpdateImageReleaseTimers
 
 ```c
@@ -54,19 +30,7 @@ No docblock yet.
 
 Behavior:
 
-- Pool of pending image releases. Holds a resource array with its count and a timer array with its count.
-
-### struct ArchiveOwnedImageEntry
-
-```c
-struct ArchiveOwnedImageEntry
-```
-
-No docblock yet.
-
-Behavior:
-
-- Entry of loaded images with owned slots. Holds an active flag, 96 image buffers, the slot page array, the font record pointer and a reference count.
+- The texture part of the open menu resource: texture count, texture records, chroma keys and use timers.
 
 ### struct PoolFrontendReleaseActiveChunkImages
 
@@ -78,7 +42,7 @@ No docblock yet.
 
 Behavior:
 
-- Pool of active image entries released by the frontend. Holds the entry count and the entry array pointer.
+- The font part of the open menu resource: font count, font table records and open fonts.
 
 ### struct Style
 
@@ -102,7 +66,7 @@ No docblock yet.
 
 Behavior:
 
-- Node of the user interface widget tree. Holds the name, sibling and child links, type, flags and four value words.
+- A widget as the resource loader and relocation code see it: links, id, type, transform and data words.
 
 ### struct ArchiveTextureEntry
 
@@ -126,31 +90,7 @@ No docblock yet.
 
 Behavior:
 
-- Header of an archive file. Exposes the texture entry array pointer at offset 0x25C.
-
-### struct Pair2C
-
-```c
-struct Pair2C
-```
-
-No docblock yet.
-
-Behavior:
-
-- View of a record exposing two consecutive bytes at offset 0x2C.
-
-### struct ButtonWidget
-
-```c
-struct ButtonWidget
-```
-
-No docblock yet.
-
-Behavior:
-
-- Button widget. Holds pointers to the normal, highlighted and pressed image pairs at offset 0x2C.
+- The open menu resource seen from its file name onward: name, open flag, file header, texture count and texture records.
 
 ## Functions
 

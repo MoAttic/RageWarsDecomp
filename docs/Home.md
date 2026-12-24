@@ -81,7 +81,7 @@
   - [animation_pool](Include/Common/animation_pool.md): 5 types, 0 functions
   - [animationtriggerdefinition](Include/Common/animationtriggerdefinition.md): 32 types, 0 functions
   - [approachlocation](Include/Common/approachlocation.md): 0 types, 1 function
-  - [archive_chunk_images](Include/Common/archive_chunk_images.md): 12 types, 0 functions
+  - [archive_chunk_images](Include/Common/archive_chunk_images.md): 7 types, 0 functions
   - [argb_color](Include/Common/argb_color.md): 1 type, 0 functions
   - [audio_context](Include/Common/audio_context.md): 3 types, 0 functions
   - [audio_effect_chain](Include/Common/audio_effect_chain.md): 6 types, 0 functions

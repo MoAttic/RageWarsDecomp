@@ -29,5 +29,5 @@ None.
 ## Related
 
 - Uses: [types](../types.md)
-- Used By: [Source/Frontend/widget](../../Source/Frontend/widget.md)
+- Used By: [node](../../Source/Frontend/node.md), [Source/Frontend/widget](../../Source/Frontend/widget.md)
 - Related Blobs: none

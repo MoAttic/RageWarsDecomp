@@ -445,18 +445,13 @@ Page: [approachlocation](../Include/Common/approachlocation.md)
 
 Page: [archive_chunk_images](../Include/Common/archive_chunk_images.md)
 
-- [archive_chunk_images struct ArchiveOwnedImageSlot](../Include/Common/archive_chunk_images.md#struct-archiveownedimageslot): No docblock yet.
-- [archive_chunk_images struct ResourceFrontendUpdateImageReleaseTimers](../Include/Common/archive_chunk_images.md#struct-resourcefrontendupdateimagereleasetimers): No docblock yet.
 - [archive_chunk_images struct TimerFrontendUpdateImageReleaseTimers](../Include/Common/archive_chunk_images.md#struct-timerfrontendupdateimagereleasetimers): No docblock yet.
 - [archive_chunk_images struct ArchiveImageReleasePool](../Include/Common/archive_chunk_images.md#struct-archiveimagereleasepool): No docblock yet.
-- [archive_chunk_images struct ArchiveOwnedImageEntry](../Include/Common/archive_chunk_images.md#struct-archiveownedimageentry): No docblock yet.
 - [archive_chunk_images struct PoolFrontendReleaseActiveChunkImages](../Include/Common/archive_chunk_images.md#struct-poolfrontendreleaseactivechunkimages): No docblock yet.
 - [archive_chunk_images struct Style](../Include/Common/archive_chunk_images.md#struct-style): No docblock yet.
 - [archive_chunk_images struct UiWidget](../Include/Common/archive_chunk_images.md#struct-uiwidget): No docblock yet.
 - [archive_chunk_images struct ArchiveTextureEntry](../Include/Common/archive_chunk_images.md#struct-archivetextureentry): No docblock yet.
 - [archive_chunk_images struct FileHeader](../Include/Common/archive_chunk_images.md#struct-fileheader): No docblock yet.
-- [archive_chunk_images struct Pair2C](../Include/Common/archive_chunk_images.md#struct-pair2c): No docblock yet.
-- [archive_chunk_images struct ButtonWidget](../Include/Common/archive_chunk_images.md#struct-buttonwidget): No docblock yet.
 
 ## Include/Common/argb_color.h
 
@@ -1907,15 +1902,15 @@ Page: [weapon_unlock_presets](../Include/Common/weapon_unlock_presets.md)
 Page: [widget_tree](../Include/Common/widget_tree.md)
 
 - [widget_tree struct WidgetRect](../Include/Common/widget_tree.md#struct-widgetrect): No docblock yet.
-- [widget_tree struct WidgetTreeNode](../Include/Common/widget_tree.md#struct-widgettreenode): No docblock yet.
+- [widget_tree struct WidgetTreeNode](../Include/Common/widget_tree.md#struct-widgettreenode): A widget seen as a node of the screen tree: links, id, type, bounds and transform.
 - [widget_tree struct NodeFrontendReplaceWidgetLinks](../Include/Common/widget_tree.md#struct-nodefrontendreplacewidgetlinks): No docblock yet.
-- [widget_tree struct WidgetNode](../Include/Common/widget_tree.md#struct-widgetnode): No docblock yet.
-- [widget_tree struct WidgetFrontendDrawImageWidget](../Include/Common/widget_tree.md#struct-widgetfrontenddrawimagewidget): No docblock yet.
-- [widget_tree struct WidgetLayout](../Include/Common/widget_tree.md#struct-widgetlayout): No docblock yet.
-- [widget_tree struct Tree](../Include/Common/widget_tree.md#struct-tree): No docblock yet.
-- [widget_tree struct t_dldc](../Include/Common/widget_tree.md#struct-t_dldc): No docblock yet.
-- [widget_tree struct WidgetFrontendUpdateSliderGeometry](../Include/Common/widget_tree.md#struct-widgetfrontendupdateslidergeometry): No docblock yet.
-- [widget_tree struct Slider](../Include/Common/widget_tree.md#struct-slider): No docblock yet.
+- [widget_tree struct WidgetNode](../Include/Common/widget_tree.md#struct-widgetnode): A widget seen as a link of its parent chain, with its resource id, flags and position.
+- [widget_tree struct WidgetFrontendDrawImageWidget](../Include/Common/widget_tree.md#struct-widgetfrontenddrawimagewidget): An image widget: the common widget header followed by its image number.
+- [widget_tree struct WidgetLayout](../Include/Common/widget_tree.md#struct-widgetlayout): A widget header followed by four corner colours, as bounds layout and gradient drawing read it.
+- [widget_tree struct Tree](../Include/Common/widget_tree.md#struct-tree): A widget seen by the tree edit functions: links, id, type, flags and position.
+- [widget_tree struct t_dldc](../Include/Common/widget_tree.md#struct-t_dldc): A draw context: origin, flags, scale, alpha and clip region.
+- [widget_tree struct WidgetFrontendUpdateSliderGeometry](../Include/Common/widget_tree.md#struct-widgetfrontendupdateslidergeometry): A slider part widget, read and resized through its position and size.
+- [widget_tree struct Slider](../Include/Common/widget_tree.md#struct-slider): A slider widget: the widget header and data words followed by its range, value, track bounds and parts.
 - [widget_tree struct BatchRec](../Include/Common/widget_tree.md#struct-batchrec): No docblock yet.
 
 ## Include/Common/world.h

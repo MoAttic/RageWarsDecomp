@@ -26,11 +26,11 @@ Behavior:
 struct WidgetTreeNode
 ```
 
-No docblock yet.
+A widget seen as a node of the screen tree: links, id, type, bounds and transform.
 
 Behavior:
 
-- Partial view of a widget tree node with parent, next and child links and a type code.
+- Tree edits MUST relink nodes through the parent, next and child pointers.
 
 ### struct NodeFrontendReplaceWidgetLinks
 
@@ -50,11 +50,11 @@ Behavior:
 struct WidgetNode
 ```
 
-No docblock yet.
+A widget seen as a link of its parent chain, with its resource id, flags and position.
 
 Behavior:
 
-- Widget node with a next link, a selected resource id, flags and an x and y position.
+- Flag queries MUST walk from a widget to the root through the parent pointers.
 
 ### struct WidgetFrontendDrawImageWidget
 
@@ -62,11 +62,11 @@ Behavior:
 struct WidgetFrontendDrawImageWidget
 ```
 
-No docblock yet.
+An image widget: the common widget header followed by its image number.
 
 Behavior:
 
-- Partial view of an image widget exposing its flags at offset 0x12 and its image handle at 0x2C.
+- Drawing MUST show the image at the widget bounds.
 
 ### struct WidgetLayout
 
@@ -74,11 +74,11 @@ Behavior:
 struct WidgetLayout
 ```
 
-No docblock yet.
+A widget header followed by four corner colours, as bounds layout and gradient drawing read it.
 
 Behavior:
 
-- Widget layout with alpha, flags, position, size, offset, scale and four corner colors.
+- Layout MUST derive the draw and hit rectangles from the position, size, offset and scale.
 
 ### struct Tree
 
@@ -86,11 +86,11 @@ Behavior:
 struct Tree
 ```
 
-No docblock yet.
+A widget seen by the tree edit functions: links, id, type, flags and position.
 
 Behavior:
 
-- Tree node with parent, next and child links and an id.
+- Tree edits MUST keep the parent, next and child links consistent.
 
 ### struct t_dldc
 
@@ -98,11 +98,11 @@ Behavior:
 struct t_dldc
 ```
 
-No docblock yet.
+A draw context: origin, flags, scale, alpha and clip region.
 
 Behavior:
 
-- Draw context with a position, flags, x and y scale, alpha and a clip region rectangle.
+- Drawing MUST pass it down the tree by value.
 
 ### struct WidgetFrontendUpdateSliderGeometry
 
@@ -110,11 +110,11 @@ Behavior:
 struct WidgetFrontendUpdateSliderGeometry
 ```
 
-No docblock yet.
+A slider part widget, read and resized through its position and size.
 
 Behavior:
 
-- Partial view of a slider part widget exposing its x, y, width and height at offset 0x14.
+- Slider updates MUST move and size the part with these fields.
 
 ### struct Slider
 
@@ -122,11 +122,11 @@ Behavior:
 struct Slider
 ```
 
-No docblock yet.
+A slider widget: the widget header and data words followed by its range, value, track bounds and parts.
 
 Behavior:
 
-- Slider widget with parent id, minimum, maximum, step and value, track bounds, and thumb and fill part widgets.
+- The value MUST stay between the minimum and maximum.
 
 ### struct BatchRec
 

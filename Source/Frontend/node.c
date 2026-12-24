@@ -14,6 +14,7 @@
 #include "Common/widget_texture_retention.h"
 #include "Node/node_configurescrolledtablecell.h"
 #include "Frontend/widget_drawtextwidget.h"
+#include "Frontend/widget_layouts.h"
 #include "Preview/preview.h"
 
 struct DraftWidget;
@@ -279,8 +280,8 @@ void Node_WrapNodeInParent(struct Tree *node, struct Tree *added) {
     }
     node->next = 0;
     node->parent = added;
-    node->reservedHalfwordFirst = 0;
-    node->reservedHalfwordSecond = 0;
+    node->x = 0;
+    node->y = 0;
 }
 
 /**
@@ -422,8 +423,8 @@ s32 Node_MeasureTextPrefix(s32 font, u8 *text, s32 length) {
  * @param second byte stored at offset 0x2D.
  */
 void Node_SetRecordBytePair(struct Pair2C *record, u8 first, u8 second) {
-    record->first = first;
-    record->second = second;
+    ((TextWidget *)record)->font = first;
+    ((TextWidget *)record)->style = second;
 }
 
 /**
@@ -473,19 +474,19 @@ void Node_SetRecordValueQuad(struct UiWidget *record, s32 first, s32 second, s32
  * @behavior Picks the pressed image when draw flag 0x100 is set, else the highlighted image for flag 0x40, else
  *     the normal one. Draws it shifted back by the image's own offset times the draw scale. Draws nothing when the
  *     widget bounds are rejected or that image is null.
- * @param widget button widget with its three image pointers.
+ * @param widget button widget with its normal, selected and disabled images.
  * @param args draw context passed by value: position, scale and state flags.
  */
-void Node_DrawButtonImage(ButtonWidget *widget, sm_dldc args) {
+void Node_DrawButtonImage(DraftWidget *widget, sm_dldc args) {
     Shared_Quad box0;
     Shared_Quad box1;
     struct Pair14 *image;
 
     if (Widget_ComputeWidgetBounds((struct WidgetRect *)&box0, (struct WidgetRect *)&box1, (WidgetLayout *)widget, &args) != 0) {
         if (args.flags & 0x100) {
-            image = widget->pressed;
+            image = widget->disabled;
         } else if (args.flags & 0x40) {
-            image = widget->highlighted;
+            image = widget->selected;
         } else {
             image = widget->normal;
         }
@@ -642,24 +643,24 @@ void Node_ReleaseActiveChunkImages(void) {
     s32 e;
     s32 n;
     s32 i;
-    ArchiveOwnedImageSlot *slot;
+    t_char *slot;
 
     for (e = 0; e < g_frontendResourceFontCount.count; e++) {
-        if (g_frontendResourceFontCount.entries[e].refCount != 0 && g_frontendResourceFontCount.entries[e].active != 0) {
-            for (n = 0; n < g_frontendResourceFontCount.entries[e].def->bitmapCount; n++) {
-                slot = g_frontendResourceFontCount.entries[e].pages[n];
+        if (g_frontendResourceFontCount.entries[e].NumInUse != 0 && g_frontendResourceFontCount.entries[e].Active != 0) {
+            for (n = 0; n < g_frontendResourceFontCount.entries[e].TableEntry->bitmapCount; n++) {
+                slot = g_frontendResourceFontCount.entries[e].Char[n];
                 for (i = 0; i < 96; i++) {
-                    if (slot[i].flags & 1) {
-                        Image_ReleaseImage((struct OwnedImage *)slot[i].data);
-                        slot[i].flags = 0;
-                        slot[i].owner = 0;
-                        g_frontendResourceFontCount.entries[e].refCount--;
+                    if (slot[i].SMFlags & 1) {
+                        Image_ReleaseImage(&slot[i].Vram);
+                        slot[i].SMFlags = 0;
+                        slot[i].CharTimer = 0;
+                        g_frontendResourceFontCount.entries[e].NumInUse--;
                     }
                 }
             }
-            if (g_frontendResourceFontCount.entries[e].refCount == 0) {
+            if (g_frontendResourceFontCount.entries[e].NumInUse == 0) {
                 Node_ReleaseChunkImages(e);
-                g_frontendResourceFontCount.entries[e].active = 0;
+                g_frontendResourceFontCount.entries[e].Active = 0;
             }
         }
     }
@@ -1273,9 +1274,9 @@ void Node_UpdateImageReleaseTimers(s32 mode) {
             if (g_frontendResourceTextureCount.timers[i].delay > 0) {
                 g_frontendResourceTextureCount.timers[i].delay--;
             } else {
-                if (g_frontendResourceTextureCount.resources[i].flags & 1) {
-                    Image_ReleaseImage((struct OwnedImage *)g_frontendResourceTextureCount.resources[i].data);
-                    g_frontendResourceTextureCount.resources[i].flags &= ~1;
+                if (g_frontendResourceTextureCount.resources[i].SMFlags & 1) {
+                    Image_ReleaseImage(g_frontendResourceTextureCount.resources[i].VramAddr);
+                    g_frontendResourceTextureCount.resources[i].SMFlags &= ~1;
                 }
                 g_frontendResourceTextureCount.timers[i].owner = 0;
             }
@@ -1431,25 +1432,25 @@ void *Node_GetBankTileTexture(u8 which, s32 group, s32 pass) {
 void Node_ReleaseChunkImages(s32 index) {
     s32 n;
     s32 i;
-    ArchiveOwnedImageSlot *slot;
+    t_char *slot;
 
-    for (n = 0; n < g_frontendResourceFontCount.entries[index].def->bitmapCount; n++) {
-        slot = g_frontendResourceFontCount.entries[index].pages[n];
+    for (n = 0; n < g_frontendResourceFontCount.entries[index].TableEntry->bitmapCount; n++) {
+        slot = g_frontendResourceFontCount.entries[index].Char[n];
         for (i = 0; i < 96; i++) {
-            if (slot[i].flags & 1) {
-                Image_ReleaseImage((struct OwnedImage *)slot[i].data);
-                slot[i].flags &= ~1;
+            if (slot[i].SMFlags & 1) {
+                Image_ReleaseImage(&slot[i].Vram);
+                slot[i].SMFlags &= ~1;
             }
         }
     }
-    if (g_frontendResourceFontCount.entries[index].buffers[0] != 0) {
-        Cache_FreeMemory(g_frontendResourceFontCount.entries[index].buffers[0]);
-        g_frontendResourceFontCount.entries[index].buffers[0] = 0;
+    if (g_frontendResourceFontCount.entries[index].CharBits[0] != 0) {
+        Cache_FreeMemory(g_frontendResourceFontCount.entries[index].CharBits[0]);
+        g_frontendResourceFontCount.entries[index].CharBits[0] = 0;
         for (n = 0; n < 96; n++) {
-            g_frontendResourceFontCount.entries[index].buffers[n] = 0;
+            g_frontendResourceFontCount.entries[index].CharBits[n] = 0;
         }
     }
-    g_frontendResourceFontCount.entries[index].active = 0;
+    g_frontendResourceFontCount.entries[index].Active = 0;
 }
 
 /* Loads entry index of the menu archive into memory and counts the use: in cache mode 1 an entry

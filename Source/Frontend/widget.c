@@ -812,25 +812,25 @@ void Widget_FindWidgetAtPoint(Widget **hit, Widget *node, sm_dldc args, s32 px, 
 }
 
 /**
- * Gathers the flag bits present anywhere in a sibling list.
- * @behavior ORs the flags of every node along the next links. Changes nothing.
- * @param node first node of the list, or 0 for none.
- * @return the union of the flag halfwords, zero for an empty list.
+ * Gathers the flag bits present anywhere on a parent chain.
+ * @behavior ORs the flags of every node along the parent links. Changes nothing.
+ * @param node widget the walk starts at, or 0 for none.
+ * @return the union of the flag halfwords, zero for an empty chain.
  */
 s32 Widget_CollectSiblingFlags(struct WidgetNode *node) {
     s32 flags = 0;
 
     while (node != 0) {
         flags |= node->flags;
-        node = node->next;
+        node = node->parent;
     }
     return flags;
 }
 
 /**
- * Reports whether anything in a sibling list would be drawn.
- * @behavior Checks flag bit 3 across the list. Changes nothing.
- * @param node first node of the list, or 0 for none.
+ * Reports whether anything on a parent chain would be drawn.
+ * @behavior Checks flag bit 3 up the chain. Changes nothing.
+ * @param node widget the walk starts at, or 0 for none.
  * @return 1 when at least one node is visible, otherwise 0.
  */
 s32 Widget_AnyVisibleSibling(struct WidgetNode *node) {
@@ -838,15 +838,15 @@ s32 Widget_AnyVisibleSibling(struct WidgetNode *node) {
 
     while (node != 0) {
         flags |= node->flags;
-        node = node->next;
+        node = node->parent;
     }
     return (flags >> 3) & 1;
 }
 
 /**
- * Reports whether a sibling list holds a dimmed widget.
- * @behavior Checks flag bit 0 across the list. Changes nothing.
- * @param node first node of the list, or 0 for none.
+ * Reports whether a parent chain holds a dimmed widget.
+ * @behavior Checks flag bit 0 up the chain. Changes nothing.
+ * @param node widget the walk starts at, or 0 for none.
  * @return 1 when at least one node has the flag, otherwise 0.
  */
 s32 Widget_AnySiblingFlag01(struct WidgetNode *node) {
@@ -854,15 +854,15 @@ s32 Widget_AnySiblingFlag01(struct WidgetNode *node) {
 
     while (node != 0) {
         flags |= node->flags;
-        node = node->next;
+        node = node->parent;
     }
     return flags & 1;
 }
 
 /**
- * Reports whether a sibling list holds a selected widget.
- * @behavior Checks flag bit 6 across the list. Changes nothing.
- * @param node first node of the list, or 0 for none.
+ * Reports whether a parent chain holds a selected widget.
+ * @behavior Checks flag bit 6 up the chain. Changes nothing.
+ * @param node widget the walk starts at, or 0 for none.
  * @return 1 when at least one node has the flag, otherwise 0.
  */
 s32 Widget_AnySiblingFlag40(struct WidgetNode *node) {
@@ -870,15 +870,15 @@ s32 Widget_AnySiblingFlag40(struct WidgetNode *node) {
 
     while (node != 0) {
         flags |= node->flags;
-        node = node->next;
+        node = node->parent;
     }
     return (flags >> 6) & 1;
 }
 
 /**
- * Reports whether a sibling list holds a disabled widget.
- * @behavior Checks flag bit 8 across the list. Changes nothing. Menus use it to skip entries that cannot be chosen.
- * @param node first node of the list, or 0 for none.
+ * Reports whether a parent chain holds a disabled widget.
+ * @behavior Checks flag bit 8 up the chain. Changes nothing. Menus use it to skip entries that cannot be chosen.
+ * @param node widget the walk starts at, or 0 for none.
  * @return 1 when at least one node has the flag, otherwise 0.
  */
 s32 Widget_ListHasFlag100(struct WidgetNode *node) {
@@ -886,7 +886,7 @@ s32 Widget_ListHasFlag100(struct WidgetNode *node) {
 
     while (node != 0) {
         flags |= node->flags;
-        node = node->next;
+        node = node->parent;
     }
     return (flags >> 8) & 1;
 }
