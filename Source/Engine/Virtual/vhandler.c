@@ -264,8 +264,17 @@ static __inline__ void detachPage(ResourcePageMapping *mapping) {
     }
 }
 /* The pager uses the same two-pointer list operations as its worker. */
-/* The LRU list as the pager helpers see it: head g_pagerLruHead, tail g_pagerLruTail, reached through a list pointer. */
-typedef struct PageList { ResourcePageMapping *head, *tail; } PageList;
+/**
+ * The usage list as the pager helpers see it.
+ *
+ * @behavior Overlays g_pagerLruHead and g_pagerLruTail so both ends are reached through one list pointer.
+ */
+typedef struct PageList {
+    /** Least recently used mapping. */
+    ResourcePageMapping *head;
+    /** Most recently used mapping. */
+    ResourcePageMapping *tail;
+} PageList;
 /**
  * Reads the head of a page list, the page used longest ago.
  *
@@ -391,7 +400,7 @@ void Vhandler_HandleResourcePageRequest(void) {
 /**
  * Ages the page mappings and records pager statistics.
  *
- * @behavior Adds 1 to the age of all 24 page mappings and writes into the pager counters, from byte 0x10, the oldest and youngest prior age, the age of the least recently used mapping, and the total bytes of all regions.
+ * @behavior Adds 1 to the age of all 24 page mappings and stores oldestAge, youngestAge, leastRecentAge and regionBytes of the pager counters. The two extremes are the ages before the increment.
  */
 void Vhandler_UpdatePagerStatistics(void) {
     u32 maximumAge;
@@ -580,8 +589,15 @@ void Vhandler_RunPageLoadWorker(void *threadArg) {
     }
 }
 
+/**
+ * Ends of a chain of page mappings.
+ *
+ * @behavior Both ends are NULL for an empty chain.
+ */
 typedef struct PageChain {
+    /** First mapping of the chain. */
     ResourcePageMapping *head;
+    /** Last mapping of the chain. */
     ResourcePageMapping *tail;
 } PageChain;
 

@@ -62,7 +62,11 @@ Behavior:
 struct ResourceCompaction
 ```
 
-No docblock yet.
+The resource manager from its compaction cursor onward, g_resourceAllocationCandidate.
+
+Behavior:
+
+- Aliases struct ResMgr from its compactionCursor member; both layouts MUST change together.
 
 ## Functions
 

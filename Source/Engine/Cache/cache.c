@@ -283,12 +283,19 @@ void *Cache_AcquireResourceNodeWithEviction(s32 cacheContext, s32 flags) {
     return node;
 }
 
-/* g_resourceCacheManager from compactionCursor (g_resourceAllocationCandidate) on: the compaction cursor, the
- * link records, the entries list and the recent list it walks. */
+/**
+ * The resource manager from its compaction cursor onward, g_resourceAllocationCandidate.
+ *
+ * @behavior Aliases struct ResMgr from its compactionCursor member; both layouts MUST change together.
+ */
 typedef struct ResourceCompaction {
+    /** Node at which the next compaction pass resumes, or NULL. */
     CacheEvictionNode *cursor;
+    /** Array of load requests. */
     struct ResourceLoadRequest *requestRecords;
+    /** Nodes in use, most recently used first. */
     IntrusiveList entries;
+    /** Nodes in use with a heap block, in address order. */
     IntrusiveList recent;
 } ResourceCompaction;
 

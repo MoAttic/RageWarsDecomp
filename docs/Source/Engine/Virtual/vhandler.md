@@ -38,7 +38,11 @@ Behavior:
 struct PageList
 ```
 
-No docblock yet.
+The usage list as the pager helpers see it.
+
+Behavior:
+
+- Overlays g_pagerLruHead and g_pagerLruTail so both ends are reached through one list pointer.
 
 ### struct PageChain
 
@@ -46,7 +50,11 @@ No docblock yet.
 struct PageChain
 ```
 
-No docblock yet.
+Ends of a chain of page mappings.
+
+Behavior:
+
+- Both ends are NULL for an empty chain.
 
 ## Functions
 
@@ -263,7 +271,7 @@ Ages the page mappings and records pager statistics.
 
 Behavior:
 
-- Adds 1 to the age of all 24 page mappings and writes into the pager counters, from byte 0x10, the oldest and youngest prior age, the age of the least recently used mapping, and the total bytes of all regions.
+- Adds 1 to the age of all 24 page mappings and stores oldestAge, youngestAge, leastRecentAge and regionBytes of the pager counters. The two extremes are the ages before the increment.
 
 ### Vhandler_MapBootstrapAddressRange
 
