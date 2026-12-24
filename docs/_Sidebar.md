@@ -193,7 +193,6 @@
     - [rendersortrecord](Include/Common/rendersortrecord.md)
     - [resident_event_handler](Include/Common/resident_event_handler.md)
     - [residentstate](Include/Common/residentstate.md)
-    - [respawn_menu_actor](Include/Common/respawn_menu_actor.md)
     - [response](Include/Common/response.md)
     - [results](Include/Common/results.md)
     - [results_text](Include/Common/results_text.md)
@@ -319,7 +318,6 @@
   - Menu
     - [bound](Include/Menu/bound.md)
     - [built_menu](Include/Menu/built_menu.md)
-    - [cmenuprofile_opentimedplayerdialog](Include/Menu/cmenuprofile_opentimedplayerdialog.md)
     - [frame_sequence](Include/Menu/frame_sequence.md)
     - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md)
     - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md)
@@ -352,7 +350,6 @@
       - [earlier_menu](Include/Menu/Build/earlier_menu.md)
     - Items
       - [game_and_player_options](Include/Menu/Items/game_and_player_options.md)
-      - [player_layouts](Include/Menu/Items/player_layouts.md)
       - Batch
         - [batch_symbols](Include/Menu/Items/Batch/batch_symbols.md)
     - Misc

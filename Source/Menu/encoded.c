@@ -98,20 +98,20 @@ static inline s32 firstUnlocked_menuHandleunlockedlevelselection(void) {
 
 /**
  * Selects the first unlocked level and enables or disables the level selection widget to match.
- * @param owner menu owner whose descriptor flags are changed.
- * @behavior Stores the level, or -1, in g_encodedSelectedLevelIndex. Sets descriptor flag bits 0x01800000 when a
+ * @param owner level select menu whose entry 18 flags are changed.
+ * @behavior Stores the level, or -1, in g_encodedSelectedLevelIndex. Sets entry 18 flag bits 0x01800000 when a
  * level is unlocked and clears them when none is, and always clears them when g_gameSettings.local is set.
  */
 void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner) {
     s32 level = firstUnlocked_menuHandleunlockedlevelselection();
     g_encodedSelectedLevelIndex = level;
     if (level != -1) {
-        owner->descriptor->flags |= 0x01800000;
+        owner->entries[18].flags |= 0x01800000;
     } else {
-        owner->descriptor->flags &= 0xFE7FFFFF;
+        owner->entries[18].flags &= 0xFE7FFFFF;
     }
     if (g_gameSettings.local) {
-        owner->descriptor->flags &= 0xFE7FFFFF;
+        owner->entries[18].flags &= 0xFE7FFFFF;
     }
 }
 #if defined(VERSION_DE)
@@ -422,8 +422,14 @@ s32 Level_GetSelectedResourceIdGerman(void) {
 
 
 #if defined(VERSION_EU_X)
+/**
+ * Header words and encoded cheat texts of the EU-X build.
+ * @behavior Menu tables MUST address the texts by byte offset into this object.
+ */
 struct {
+    /** Header words. @behavior MUST precede the texts. */
     unsigned int w0[3];
+    /** Encoded cheat texts. @behavior MUST stay at their byte offsets. */
     unsigned char b1[168];
 } g_encodedCheatTextAndHeaderEuX = {
     {

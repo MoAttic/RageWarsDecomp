@@ -96,7 +96,7 @@ Behavior:
 ### Items_GetPlayerSettingsText
 
 ```c
-char *Items_GetPlayerSettingsText(struct PlayerSettingsTextHolder *actor);
+char *Items_GetPlayerSettingsText(MenuPlayerContext *actor);
 ```
 
 Returns the name text of the player whose options a menu row edits.
@@ -128,7 +128,7 @@ Returns: Always 0.
 ### Items_SelectSceneMaskText
 
 ```c
-s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item);
+s32 Items_SelectSceneMaskText(MenuBuildEntry *item);
 ```
 
 Refreshes the label and availability of the scene mask row.
@@ -146,14 +146,14 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionControlType
 
 ```c
-s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionControlType(void *first, MenuPlayerContext *holder);
 ```
 
 Toggles the control type setting of the player that a menu row edits, from controller input.
 
 Behavior:
 
-- Left, right or A moves option7B between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
+- Left, right or A moves controlType between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -165,14 +165,14 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionControlTypeText
 
 ```c
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuPlayerContext *holder);
 ```
 
 Shows the current control type setting of the player that a menu row edits.
 
 Behavior:
 
-- Reads option7B from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1. Other values leave the text unchanged.
+- Reads controlType from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1. Other values leave the text unchanged.
 
 Parameters:
 
@@ -184,14 +184,14 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionControlSide
 
 ```c
-s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionControlSide(void *first, MenuPlayerContext *holder);
 ```
 
 Toggles the control side setting of the player that a menu row edits, from controller input.
 
 Behavior:
 
-- Left, right or A moves option7C between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
+- Left, right or A moves controlSide between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -203,14 +203,14 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionControlSideText
 
 ```c
-s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuPlayerContext *holder);
 ```
 
 Shows the current control side setting of the player that a menu row edits.
 
 Behavior:
 
-- Reads option7C from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionControlSideRightText for 0 or g_playerOptionControlSideLeftText for 1. Other values leave the text unchanged.
+- Reads controlSide from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionControlSideRightText for 0 or g_playerOptionControlSideLeftText for 1. Other values leave the text unchanged.
 
 Parameters:
 
@@ -222,14 +222,14 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionLookSpring
 
 ```c
-s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuPlayerContext *holder);
 ```
 
 Toggles the look spring setting of the player that a menu row edits, from controller input.
 
 Behavior:
 
-- Left, right or A moves option7D between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
+- Left, right or A moves lookSpring between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -241,14 +241,14 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionLookSpringText
 
 ```c
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuPlayerContext *holder);
 ```
 
 Shows the current look spring setting of the player that a menu row edits.
 
 Behavior:
 
-- Reads option7D from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values leave the text unchanged.
+- Reads lookSpring from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values leave the text unchanged.
 
 Parameters:
 
@@ -260,14 +260,14 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionAutoAim
 
 ```c
-s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuPlayerContext *holder);
 ```
 
 Toggles the auto aim setting of the player that a menu row edits, from controller input.
 
 Behavior:
 
-- Left, right or A moves option7E between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
+- Left, right or A moves autoAim between 0 and 1 with wrap. The record is the player's options, or g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -279,14 +279,14 @@ Returns: Always 0.
 ### Items_SelectPlayerOptionAutoAimText
 
 ```c
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuPlayerContext *holder);
 ```
 
 Shows the current auto aim setting of the player that a menu row edits.
 
 Behavior:
 
-- Reads option7E from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave the text unchanged.
+- Reads autoAim from the player's options, or from g_playerPartnerNameFallback when there is no player or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave the text unchanged.
 
 Parameters:
 
@@ -411,14 +411,14 @@ Returns: Always 0.
 ### Items_AdjustPlayerOptionStickHorizontal
 
 ```c
-s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuPlayerContext *holder);
 ```
 
 Steps the horizontal stick sensitivity of the player that a menu row edits.
 
 Behavior:
 
-- Moves option79 by 8 within 8 to 248 without wrap, in the player's options or in g_playerPartnerNameFallback when there is no player or record.
+- Moves horizAnalog by 8 within 8 to 248 without wrap, in the player's options or in g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -430,14 +430,14 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickHorizontalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuPlayerContext *holder);
 ```
 
 Shows the horizontal stick sensitivity of a player as a signed step from the middle value 128.
 
 Behavior:
 
-- Computes step = (option79 - 128) / 8, truncated toward zero, from the player's options or g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickHorizontalNormalText; otherwise the step text is selected and the number is formatted over the last four characters of its line (current language in EU builds).
+- Computes step = (horizAnalog - 128) / 8, truncated toward zero, from the player's options or g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickHorizontalNormalText; otherwise the step text is selected and the number is formatted over the last four characters of its line (current language in EU builds).
 
 Parameters:
 
@@ -451,14 +451,14 @@ Note: The formatted number is written into the shared label text in place. Value
 ### Items_AdjustPlayerOptionStickVertical
 
 ```c
-s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsTextHolder *holder);
+s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuPlayerContext *holder);
 ```
 
 Steps the vertical stick sensitivity of the player that a menu row edits.
 
 Behavior:
 
-- Moves option7A by 8 within 8 to 248 without wrap, in the player's options or in g_playerPartnerNameFallback when there is no player or record.
+- Moves vertAnalog by 8 within 8 to 248 without wrap, in the player's options or in g_playerPartnerNameFallback when there is no player or record.
 
 Parameters:
 
@@ -470,14 +470,14 @@ Returns: Always 0.
 ### Items_FormatPlayerOptionStickVerticalStep
 
 ```c
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuPlayerContext *holder);
 ```
 
 Shows the vertical stick sensitivity of a player as a signed step from the middle value 128.
 
 Behavior:
 
-- Computes step = (option7A - 128) / 8, truncated toward zero, from the player's options or g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickVerticalNormalText; otherwise the step text is selected and the number is formatted over the last four characters of its line (current language in EU builds).
+- Computes step = (vertAnalog - 128) / 8, truncated toward zero, from the player's options or g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickVerticalNormalText; otherwise the step text is selected and the number is formatted over the last four characters of its line (current language in EU builds).
 
 Parameters:
 
@@ -491,7 +491,7 @@ Note: The formatted number is written into the shared label text in place. Value
 ### Items_SelectQuickWeaponSelectText
 
 ```c
-s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder);
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuPlayerContext *holder);
 ```
 
 Pointer hazard: When there is a player, its options pointer is used without a null check.
@@ -500,7 +500,7 @@ Shows the weapon select style of the player that a menu row edits.
 
 Behavior:
 
-- Shows g_weaponSelectQuickText when flag82 is 1 and g_weaponSelectNormalText otherwise. Without a player, g_playerPartnerNameFallback is read.
+- Shows g_weaponSelectQuickText when weaponSelect is 1 and g_weaponSelectNormalText otherwise. Without a player, g_playerPartnerNameFallback is read.
 
 Parameters:
 
@@ -512,7 +512,7 @@ Returns: Always 0.
 ### Items_ToggleQuickWeaponSelect
 
 ```c
-s32 Items_ToggleQuickWeaponSelect(void *entry, struct PlayerSettingsTextHolder *holder);
+s32 Items_ToggleQuickWeaponSelect(void *entry, MenuPlayerContext *holder);
 ```
 
 Pointer hazard: When there is a player, its options pointer is used without a null check.
@@ -521,7 +521,7 @@ Flips the quick weapon select setting of the player that a menu row edits.
 
 Behavior:
 
-- Sets flag82 to 0 if it is 1 and to 1 otherwise, in the player's options, or in g_playerPartnerNameFallback when there is no player.
+- Sets weaponSelect to 0 if it is 1 and to 1 otherwise, in the player's options, or in g_playerPartnerNameFallback when there is no player.
 
 Parameters:
 

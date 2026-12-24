@@ -1,24 +1,23 @@
 #ifndef MENU_LEVELSELECT_TYPES_H
 #define MENU_LEVELSELECT_TYPES_H
 #include "types.h"
-
-struct LevelSelectDescriptor;
-/**
- * Partial view of a level select descriptor whose flag word sits at offset 0x2D8.
- * @behavior Tells the level select screen how a level entry is flagged.
- */
-typedef struct LevelSelectDescriptor {
-    u8 reservedPrefix[0x2D8];
-    u32 flags;
-} LevelSelectDescriptor;
+#include "Menu/built_menu.h"
 
 /**
- * Partial view of the level select owner whose descriptor pointer sits at offset 0xC.
- * @behavior Lets the level select code reach the descriptor of the level on show.
+ * The head of the live level select menu block, up to its entry pointer.
+ * @behavior Level select setup MUST reach the level selection row, entry 18, through this layout.
  */
 typedef struct LevelSelectOwner {
-    u32 reservedPrefix[3];
-    struct LevelSelectDescriptor *descriptor;
+    /** Index of the selected entry. @behavior Level select setup MUST NOT change it. */
+    s16 selected;
+    /** Vertical offset of the menu. @behavior Level select setup MUST NOT change it. */
+    s16 y;
+    /** Menu kind. @behavior Level select setup MUST NOT change it. */
+    s16 kind;
+    /** Allocation handle of the block. @behavior Level select setup MUST NOT release it. */
+    void **allocation;
+    /** Entries of the menu. @behavior MUST hold at least 19 entries. */
+    MenuBuildEntry *entries;
 } LevelSelectOwner;
 
 #endif

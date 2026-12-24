@@ -8,81 +8,104 @@ struct FieldRow;
 struct MenuFrontendUpdatePlayModeMenu;
 struct StateMenuUpdateScrollingChoiceScreen;
 /**
- * @behavior State of a scrolling choice screen, holding its parent menu, list widget, input delay, target value and seen flag.
+ * State of the scrolling choice screen, the record g_unlockGatedListScreen points at.
+ * @behavior The screen update MUST scroll the list and leave for the target screen.
  */
 struct StateMenuUpdateScrollingChoiceScreen {
+    /** Parent fade widget. @behavior Screen transitions MUST be set on it. */
     struct MenuFrontendUpdatePlayModeMenu *menu;
-    char pad4[0x8 - 0x4];
+    /** Flicker widget of the screen. @behavior MUST be created with the screen. */
+    s32 flickerWidget;
+    /** Scrolling list widget. @behavior The update MUST wrap it when it leaves the view. */
     struct MenuWidget *list;
+    /** Frames until the next scroll step. @behavior The update MUST count it down. */
     s32 delay;
+    /** Screen to switch to, or -1. @behavior MUST be -1 to go back. */
     s32 target;
+    /** Nonzero once the screen has been shown. @behavior The update MUST record it. */
     s32 seen;
 };
 
 struct MenuMenuCreateTitleButtonScreen;
 struct ResourceSmpFlickerCreateFlickerWidget;
 /**
- * @behavior State of a title button screen, holding its title and button pointers, flicker item, item count and selection.
+ * State of the title button screen.
+ * @behavior The screen MUST keep its widgets and choice here.
  */
 struct MenuMenuCreateTitleButtonScreen {
+    /** Fade widget of the screen. @behavior Screen transitions MUST be set on it. */
     void *title;
+    /** Flicker widget of the screen. @behavior MUST be created with the screen. */
     void *button;
+    /** Flickering item. @behavior MUST hold its item count value. */
     struct ResourceSmpFlickerCreateFlickerWidget *item;
+    /** Number of items. @behavior Selection MUST stay below it. */
     s32 count;
+    /** Chosen item, or -1. @behavior MUST be -1 until a choice is made. */
     s32 selection;
 };
-
 
 struct MenuListScreen;
 typedef struct MenuListScreen MenuListScreen;
 
-
 struct Label;
-struct MenuStepState;
-/**
- * @behavior State of a menu step, holding the menu pointer, a value, the current item, its label and trailing text.
- */
-struct MenuStepState {
-    void *menu;
-    char pad4[0x20 - 4];
-    s32 value;
-    char pad24[0x28 - 0x24];
-    s32 item;
-    struct Label *label;
-    char text[1];
-};
 
 struct MenuListScreen;
 /**
- * @behavior List screen state holding two panels, three list widgets, the current selection and the window pointer.
+ * State of the alternate player settings screen, the record g_alternatePlayerSettingsScreen points at.
+ * @behavior Selecting and storing a player MUST go through its list and slider widgets.
  */
 struct MenuListScreen {
-    void *panels[2];
-    void *listB;
-    void *listA;
-    void *listC;
-    s32 selection;
-    void *window;
+    /** Horizontal and vertical sensitivity sliders. @behavior MUST hold the settings of the current player. */
+    void *sliders[2];
+    /** Look spring list. @behavior MUST hold the setting of the current player. */
+    void *lookSpringList;
+    /** Control type list. @behavior MUST hold the setting of the current player. */
+    void *controlTypeList;
+    /** Weapon selection list. @behavior MUST hold the setting of the current player. */
+    void *weaponSelectList;
+    /** Player being edited, 0 to 3. @behavior MUST stay within the four players. */
+    s32 currentPlayer;
+    /** Player number label widget. @behavior MUST belong to the screen root. */
+    struct Label *numberLabel;
+    /** Formatted player number. @behavior The label MUST NOT outlive it. */
+    char numberText[0x34];
 };
 
 /**
- * @behavior State of the player settings entry screen, holding the pointers to its five list and widget objects.
+ * State of the player settings screen, the record g_playerSettingsScreen points at.
+ * @behavior The screen MUST keep its widgets, current player and pending screen change here.
  */
 typedef struct StateMenuSelectPlayerSettingsEntry {
-    char pad0[8];
-    void *c;
-    void *d;
-    void *b;
-    void *a;
-    void *e;
+    /** Parent fade widget. @behavior Screen transitions MUST be set on it. */
+    void *menu;
+    /** Flicker widget of the screen. @behavior MUST be created with the screen. */
+    void *flickerWidget;
+    /** Horizontal sensitivity slider. @behavior MUST hold the setting of the current player. */
+    void *horizontalSlider;
+    /** Vertical sensitivity slider. @behavior MUST hold the setting of the current player. */
+    void *verticalSlider;
+    /** Look spring list. @behavior MUST hold the setting of the current player. */
+    void *lookSpringList;
+    /** Control type list. @behavior MUST hold the setting of the current player. */
+    void *controlTypeList;
+    /** Weapon selection list. @behavior MUST hold the setting of the current player. */
+    void *weaponSelectList;
+    char pad1C[0x20 - 0x1C];
+    /** Screen to switch to, or -1. @behavior MUST be -1 to go back. */
+    s32 nextScreen;
+    /** Transition phase set when the screen opens. @behavior MUST start at 3. */
+    s32 transitionState;
+    /** Player being edited, 0 to 3. @behavior MUST stay within the four players. */
+    s32 currentPlayer;
+    /** Player number label widget. @behavior Its text MUST point at numberText. */
+    struct Label *numberLabel;
+    /** Formatted player number. @behavior The label MUST NOT outlive it. */
+    char numberText[0x34];
 } StateMenuSelectPlayerSettingsEntry;
-
-
-
 
 extern s32 g_playerSettingsSlotNumberFormat;
 extern s32 g_playerSettingsSlotNumberTranslations[];
-
 
 extern void Random_SetMenuChoiceResult(s32);
 

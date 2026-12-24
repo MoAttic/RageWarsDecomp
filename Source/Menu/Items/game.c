@@ -88,8 +88,14 @@ unsigned int g_gameItemsLayoutWords[3] = {
 #endif
 
 #if defined(VERSION_US)
+/**
+ * Stored word and status text of the US menu items.
+ * @behavior The layout MUST keep the text right after the word.
+ */
 struct {
+    /** Leading data word. @behavior MUST precede the text. */
     unsigned int words0[1];
+    /** Status text. @behavior MUST keep its eight bytes. */
     char text1[8];
 } g_menuItemStatusTextStorage = {
     {
@@ -339,11 +345,11 @@ void Items_ResetScreenModeFadeCooldown(void) {
  * player or no record. Never null.
  * @behavior Reads only.
  */
-char *Items_GetPlayerSettingsText(struct PlayerSettingsTextHolder *actor) {
+char *Items_GetPlayerSettingsText(MenuPlayerContext *actor) {
     char *name = g_playerPartnerNameFallback.text;
 
-    if (actor->owner != 0 && actor->owner->options != 0) {
-        name = actor->owner->options->text;
+    if (actor->player != 0 && actor->player->options != 0) {
+        name = actor->player->options->text;
     }
     return name;
 }
@@ -381,7 +387,7 @@ s32 Items_CycleSceneMask(void) {
  * skips the row and it is drawn dimmed). Points item->table at g_sceneMaskLabelTables[0], [1] or [2] for a
  * sceneMask of 8, 16 or 32; other values leave the table unchanged.
  */
-s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item) {
+s32 Items_SelectSceneMaskText(MenuBuildEntry *item) {
     if (g_gameSession.mode == 8) {
         item->flags |= 0x01000000;
     } else {
@@ -406,16 +412,16 @@ s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item) {
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Left, right or A moves option7B between 0 and 1 with wrap. The record is the player's options, or
+ * @behavior Left, right or A moves controlType between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionControlType(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option7B = Menu_AdjustValue(holder, settings->option7B, 1, 0, 1, 1);
+    settings->controlType = Menu_AdjustValue(holder, settings->controlType, 1, 0, 1, 1);
     return 0;
 }
 
@@ -424,17 +430,17 @@ s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHo
  * @param field Row whose text pointer is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Reads option7B from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * @behavior Reads controlType from the player's options, or from g_playerPartnerNameFallback when there is no player
  * or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1.
  * Other values leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    switch (settings->option7B) {
+    switch (settings->controlType) {
     case 0:
         field->text = &g_playerOptionControlTypeExpertText;
         break;
@@ -450,16 +456,16 @@ s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSe
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Left, right or A moves option7C between 0 and 1 with wrap. The record is the player's options, or
+ * @behavior Left, right or A moves controlSide between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionControlSide(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option7C = Menu_AdjustValue(holder, settings->option7C, 1, 0, 1, 1);
+    settings->controlSide = Menu_AdjustValue(holder, settings->controlSide, 1, 0, 1, 1);
     return 0;
 }
 
@@ -468,19 +474,19 @@ s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHo
  * @param field Row whose text pointer is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Reads option7C from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * @behavior Reads controlSide from the player's options, or from g_playerPartnerNameFallback when there is no player
  * or record, and shows g_playerOptionControlSideRightText for 0 or g_playerOptionControlSideLeftText for 1. Other
  * values leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, MenuPlayerContext *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    if (settings->option7C != 0) {
-        if (settings->option7C == 1) {
+    if (settings->controlSide != 0) {
+        if (settings->controlSide == 1) {
             field->text = g_playerOptionControlSideLeftText;
         }
     } else {
@@ -494,16 +500,16 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Left, right or A moves option7D between 0 and 1 with wrap. The record is the player's options, or
+ * @behavior Left, right or A moves lookSpring between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionLookSpring(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option7D = Menu_AdjustValue(holder, settings->option7D, 1, 0, 1, 1);
+    settings->lookSpring = Menu_AdjustValue(holder, settings->lookSpring, 1, 0, 1, 1);
     return 0;
 }
 
@@ -512,17 +518,17 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHol
  * @param field Row whose text pointer is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Reads option7D from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * @behavior Reads lookSpring from the player's options, or from g_playerPartnerNameFallback when there is no player
  * or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values
  * leave the text unchanged.
  */
-s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    switch (settings->option7D) {
+    switch (settings->lookSpring) {
     case 0:
         field->text = &g_playerOptionLookSpringOffText;
         break;
@@ -538,16 +544,16 @@ s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSet
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Left, right or A moves option7E between 0 and 1 with wrap. The record is the player's options, or
+ * @behavior Left, right or A moves autoAim between 0 and 1 with wrap. The record is the player's options, or
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionAutoAim(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option7E = Menu_AdjustValue(holder, settings->option7E, 1, 0, 1, 1);
+    settings->autoAim = Menu_AdjustValue(holder, settings->autoAim, 1, 0, 1, 1);
     return 0;
 }
 
@@ -556,17 +562,17 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder
  * @param field Row whose text pointer is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Reads option7E from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * @behavior Reads autoAim from the player's options, or from g_playerPartnerNameFallback when there is no player
  * or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave
  * the text unchanged.
  */
-s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    switch (settings->option7E) {
+    switch (settings->autoAim) {
     case 0:
         field->text = &g_playerOptionAutoAimOffText;
         break;
@@ -743,16 +749,16 @@ s32 Items_AdjustPackedGameOption(void *first, void *second) {
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Moves option79 by 8 within 8 to 248 without wrap, in the player's options or in
+ * @behavior Moves horizAnalog by 8 within 8 to 248 without wrap, in the player's options or in
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionStickHorizontal(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option79 = Menu_AdjustValue(holder, settings->option79, 8, 8, 248, 0);
+    settings->horizAnalog = Menu_AdjustValue(holder, settings->horizAnalog, 8, 8, 248, 0);
     return 0;
 }
 
@@ -761,21 +767,21 @@ s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTe
  * @param field Row whose text is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Computes step = (option79 - 128) / 8, truncated toward zero, from the player's options or
+ * @behavior Computes step = (horizAnalog - 128) / 8, truncated toward zero, from the player's options or
  * g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickHorizontalNormalText; otherwise the step text is
  * selected and the number is formatted over the last four characters of its line (current language in EU builds).
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    step = (settings->option79 - 128) / 8;
+    step = (settings->horizAnalog - 128) / 8;
     if (step == 0) {
         field->text = &g_playerOptionStickHorizontalNormalText;
     } else if (step > 0) {
@@ -823,16 +829,16 @@ field->text[g_gameSettings.language]
  * @param first Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
  * @return Always 0.
- * @behavior Moves option7A by 8 within 8 to 248 without wrap, in the player's options or in
+ * @behavior Moves vertAnalog by 8 within 8 to 248 without wrap, in the player's options or in
  * g_playerPartnerNameFallback when there is no player or record.
  */
-s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsTextHolder *holder) {
+s32 Items_AdjustPlayerOptionStickVertical(void *first, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    settings->option7A = Menu_AdjustValue(holder, settings->option7A, 8, 8, 248, 0);
+    settings->vertAnalog = Menu_AdjustValue(holder, settings->vertAnalog, 8, 8, 248, 0);
     return 0;
 }
 
@@ -841,21 +847,21 @@ s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsText
  * @param field Row whose text is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Computes step = (option7A - 128) / 8, truncated toward zero, from the player's options or
+ * @behavior Computes step = (vertAnalog - 128) / 8, truncated toward zero, from the player's options or
  * g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickVerticalNormalText; otherwise the step text is
  * selected and the number is formatted over the last four characters of its line (current language in EU builds).
  * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
  * label.
  */
-s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
     s32 step;
     char *text;
 
-    if (holder->owner != 0 && holder->owner->options != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0 && holder->player->options != 0) {
+        settings = holder->player->options;
     }
-    step = (settings->option7A - 128) / 8;
+    step = (settings->vertAnalog - 128) / 8;
     if (step == 0) {
         field->text = &g_playerOptionStickVerticalNormalText;
     } else if (step > 0) {
@@ -903,18 +909,18 @@ field->text[g_gameSettings.language]
  * @param field Row whose text pointer is set. MUST be valid.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Shows g_weaponSelectQuickText when flag82 is 1 and g_weaponSelectNormalText otherwise. Without a
+ * @behavior Shows g_weaponSelectQuickText when weaponSelect is 1 and g_weaponSelectNormalText otherwise. Without a
  * player, g_playerPartnerNameFallback is read.
  * @hazard When there is a player, its options pointer is used without a null check.
  */
-s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
+s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, MenuPlayerContext *holder) {
     s32 result = 0;
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0) {
+        settings = holder->player->options;
     }
-    if (settings->flag82 == 1) {
+    if (settings->weaponSelect == 1) {
         field->text = g_weaponSelectQuickText;
     } else {
         field->text = g_weaponSelectNormalText;
@@ -927,20 +933,20 @@ s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct Playe
  * @param entry Menu entry; not used.
  * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
  * @return Always 0.
- * @behavior Sets flag82 to 0 if it is 1 and to 1 otherwise, in the player's options, or in
+ * @behavior Sets weaponSelect to 0 if it is 1 and to 1 otherwise, in the player's options, or in
  * g_playerPartnerNameFallback when there is no player.
  * @hazard When there is a player, its options pointer is used without a null check.
  */
-s32 Items_ToggleQuickWeaponSelect(void *entry, struct PlayerSettingsTextHolder *holder) {
+s32 Items_ToggleQuickWeaponSelect(void *entry, MenuPlayerContext *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
 
-    if (holder->owner != 0) {
-        settings = holder->owner->options;
+    if (holder->player != 0) {
+        settings = holder->player->options;
     }
-    if (settings->flag82 == 1) {
-        settings->flag82 = 0;
+    if (settings->weaponSelect == 1) {
+        settings->weaponSelect = 0;
     } else {
-        settings->flag82 = 1;
+        settings->weaponSelect = 1;
     }
     return 0;
 }

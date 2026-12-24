@@ -14,11 +14,11 @@ Source: `Include/Common/rg.h`
 struct MenuOptionLabel
 ```
 
-No docblock yet.
+A menu entry read for its flags and its text.
 
 Behavior:
 
-- Menu option label that stores a flags word and a pointer to the text shown for the option.
+- Option rows MUST change their label and availability through this layout.
 
 ## Functions
 

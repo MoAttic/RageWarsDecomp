@@ -2,6 +2,7 @@
 #define COMMON_PAK_PROFILE_LOAD_H
 #include "types.h"
 #include "Common/sharedplayer.h"
+#include "Menu/built_menu.h"
 struct Body;
 struct Character;
 struct Controller;
@@ -34,10 +35,17 @@ struct RenderBufferResources;
 
 struct OwnerPakBeginProfileLoad;
 /**
- * @behavior Views the owner of a profile load and exposes its flags word at offset 0x328.
+ * The entries of the profile load menu, up to the flags of entry 20.
+ * @behavior The load handlers MUST treat the owner of the menu as its entry array.
  */
 struct OwnerPakBeginProfileLoad {
-    char pad0[0x328];
+    /** Entries 0 to 19. @behavior Handlers MAY change their flags. */
+    MenuBuildEntry precedingEntries[20];
+    /** Index of the entry. @behavior The menu builder MUST set it. */
+    s32 index;
+    /** Entry type. @behavior Builders MUST copy it from the item. */
+    s16 type;
+    /** Flags of entry 20. @behavior MUST control whether it is lit. */
     s32 flags;
 };
 struct MenuPakBeginProfileLoad;
@@ -60,11 +68,14 @@ struct DialogPlayerState;
 
 struct PakRecord;
 /**
- * @behavior Holds one pak slot record with a present flag and a 104 byte pak status block.
+ * One pak slot record with its present flag and motor file system handle.
+ * @behavior A probe MUST set present only when the handle was initialised.
  */
 struct PakRecord {
+    /** Nonzero when the accessory was found. @behavior Callers MUST check it before using the handle. */
     u8 present;
-    char pad[7];
+    char pad1[8 - 1];
+    /** Controller Pak file system handle. @behavior MUST be passed to the motor functions. */
     char pak[104];
 };
 

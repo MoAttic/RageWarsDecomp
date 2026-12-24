@@ -6,6 +6,7 @@
 #include "Common/packed_callback_symbols.h"
 #include "Common/pak_menu.h"
 #include "Common/shared_optionsscreen.h"
+#include "Menu/built_menu.h"
 struct Shared_Game;
 extern struct Saved g_pakControllerRecord;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -162,13 +163,29 @@ static __inline__ struct Dialog *rw_pak_load_error_dialog(void) { return &g_pakL
 static __inline__ struct Saved *rw_pak_loaded_profile(void) { return &g_pakLoadedProfile; }
 #endif
 /**
- * A pak dialog with its entry table, entry count and value.
- * @behavior Describes a dialog the pak menus show, such as the load error dialog, as a list of entries.
+ * A pak dialog with its entry table, callbacks, position and value: the definition a menu is built from.
+ * @behavior The menu builder MUST create count entries from the table.
  */
 typedef struct Dialog {
+    /** Entry table. @behavior MUST hold count items. */
     struct EntryPakCreateMenuFromParameters *entries;
+    /** Number of entries. @behavior MUST match the table. */
     s16 count;
-    char pad6[0x1A];
+    /** Setup callback. @behavior MAY be null. */
+    void (*initialize)(struct MenuBuildState *, struct MessageList *);
+    /** Teardown callback. @behavior MAY be null. */
+    void (*finalize)(struct MenuBuildState *, struct MessageList *);
+    /** Encoded draw callback. @behavior List dispatch MUST call it. */
+    u32 drawCallback;
+    /** Hold callback that may request closing. @behavior MAY be null. */
+    s32 (*hold)(struct MenuBuildState *, void *);
+    /** Horizontal position. @behavior The menu MUST be placed with it. */
+    s16 x;
+    /** Vertical position. @behavior The menu MUST be placed with it. */
+    s16 y;
+    /** Menu kind. @behavior MUST be copied into the menu. */
+    s16 kind;
+    /** Value given to the menu. @behavior MUST be copied into the menu. */
     signed int value;
 } Dialog;
 

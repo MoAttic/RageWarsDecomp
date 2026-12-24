@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](respawn_menu_actor.md) | [Up](../../Home.md) | [Next](results.md)
+[Prev](residentstate.md) | [Up](../../Home.md) | [Next](results.md)
 
 # response
 

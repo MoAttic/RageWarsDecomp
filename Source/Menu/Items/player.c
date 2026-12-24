@@ -133,10 +133,6 @@ s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
 }
 
 
-#include "Menu/Items/player_layouts.h"
-
-
-
 /**
  * Writes a player's partner status line into a menu row, naming the partner when there is one.
  * @param item Row whose field text receives the line; the EU builds pick the string by g_languageIndex. The buffer
@@ -149,12 +145,12 @@ s32 Player_RestoreControlsOrCreateMenu(void *first, void *second, void *third) {
  * @note A partnerStatus outside 0 to 6 leaves the text unchanged, except in the own-partner case. No output length
  * is checked.
  */
-s32 Player_FormatPlayerPartnerStatus(PartnerStatusItem *item, PartnerStatusMenuContext *owner) {
+s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuPlayerContext *owner) {
     Player *player = owner->player;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-    char *text = item->field->text[g_languageIndex];
+    char *text = ((char **)item->definition->resource)[g_languageIndex];
 #else
-    char *text = *item->field->text;
+    char *text = *(char **)item->definition->resource;
 #endif
     if (player->partner == player) {
         Libc_FormatString(text, playerStatusText(0));
@@ -336,40 +332,40 @@ s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder) {
 }
 
 /**
- * Menu handler that raises the flag of the item reached through the context's middle record.
+ * Menu handler that raises the round-ended flag of the menu player's profile.
  * @param entry Not used.
- * @param root Context whose middle and leaf pointers MUST be valid.
+ * @param root Context whose player and player profile MUST be valid.
  * @return Always 1.
- * @behavior Sets root->middle->leaf->flag to 1.
+ * @behavior Sets root->player->profile->roundFlags[1] to 1.
  */
-s32 Player_SetNestedItemFlag(void *entry, struct NestedPlayerMenuFlagContext *root) {
-    root->middle->leaf->flag = 1;
+s32 Player_SetNestedItemFlag(void *entry, MenuPlayerContext *root) {
+    root->player->profile->roundFlags[1] = 1;
     return 1;
 }
 
 /**
  * Menu handler that puts the row's player back into the round.
  * @param entry Not used.
- * @param menuState Menu context whose actor field MUST point at a live player.
+ * @param menuState Menu context whose player field MUST point at a live player.
  * @return Always 1.
  * @behavior Calls Player_PlacePlayerForRound, which resets and spawns the player.
  */
-s32 Player_RespawnItemPlayer(void *entry, PlayerRespawnMenuContext *menuState) {
-    Player_PlacePlayerForRound(menuState->actor);
+s32 Player_RespawnItemPlayer(void *entry, MenuPlayerContext *menuState) {
+    Player_PlacePlayerForRound(menuState->player);
     return 1;
 }
 
 /**
  * Row draw callback that draws a sprite whose alpha pulses as a triangle wave, placed relative to a caption.
  * @param spriteState Row holding the sprite resource; its selection field is the pulse phase in 0 to 511.
- * @param caption Caption giving position, width and scale.
+ * @param caption Placed rectangle of the entry, giving position, width and scale.
  * @param unusedEventKind Not used.
  * @param menuStyle Supplies the alpha and fade multipliers.
  * @behavior Advances the phase by 20 modulo 512, sets sprite mode with alpha from the wave times alpha and fade,
- * and draws the sprite at caption->x minus 8 times half the caption width. It sits 45 units below caption->y in
+ * and draws the sprite at caption->left minus 8 times half the caption width. It sits 45 units below caption->m_Top in
  * video mode index 0 and 80 units below in other modes.
  */
-void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CaptionEntry *caption, s32 unusedEventKind, MenuStyle *menuStyle) {
+void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuStyle *menuStyle) {
     s32 phase;
     s32 amount;
     s32 half;
@@ -388,27 +384,27 @@ void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CaptionEntry *cap
     if (g_frontendCurrentVideoModeIndex == 0) {
         drop = 45;
     }
-    sx = caption->scaleX;
+    sx = caption->m_ScaleX;
     scale = *(&k_playerMenuSpriteScaleConstants + 1);
-    OnScreen_DrawSpriteResource(spriteState->resource, 0, caption->x - (half * 8), caption->y + drop,
-                  sx * scale, caption->scaleY * scale, 1);
+    OnScreen_DrawSpriteResource(spriteState->resource, 0, (u16)caption->left - (half * 8), (u16)caption->m_Top + drop,
+                  sx * scale, caption->m_ScaleY * scale, 1);
 }
 
 /**
  * Menu handler that returns a player from the pause menu, or resets the match when the session option mode asks.
  * @param entry Not used.
- * @param player Menu context whose actor and actor info MUST be valid.
+ * @param player Menu context whose player and player record MUST be valid.
  * @return Always 1.
- * @behavior When frag tag is on and the actor's info has fragTagEnabled equal to 1, sets m_FragTagMode to 1. Then,
+ * @behavior When frag tag is on and the player's record has fragTagEnabled equal to 1, sets m_FragTagMode to 1. Then,
  * if g_sessionOptionResetMode is 1, resets the match controller state of g_gameSession; otherwise clears the
- * actor's waiting flag.
+ * player's actorState.
  */
-int Player_ResumePlayerFromMenu(int entry, PlayerMenuResumeContext *player) {
+int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player) {
     CGameStatus *sync = &g_gameSettings.counters;
     int team;
 
     if (sync->m_bFragTagOn != 0) {
-        team = player->actor->info->fragTagEnabled;
+        team = player->player->record->fragTagEnabled;
         if (team == 1) {
             sync->m_FragTagMode = team;
         }
@@ -416,31 +412,31 @@ int Player_ResumePlayerFromMenu(int entry, PlayerMenuResumeContext *player) {
     if (g_sessionOptionResetMode == 1) {
         Match_ResetMatchControllerState(&g_gameSession);
     } else {
-        player->actor->waiting = 0;
+        player->player->actorState = 0;
     }
     return 1;
 }
 
 /**
  * Counts frames for an inactive human player and respawns it once the delay has run out.
- * @param menuState Menu context whose actor field MUST point at a live player.
+ * @param menuState Menu context whose player field MUST point at a live player.
  * @return 1 when the player was placed this call; otherwise 1 if the round, elapsed or state counter is nonzero,
  * else 0.
- * @behavior For a human player with zero health, increments respawnDelayFrames and, from 76 on, calls
+ * @behavior For a human player with zero health, increments the player resetState frame count and, from 76 on, calls
  * Player_PlacePlayerForRound.
- * @note This function does not reset respawnDelayFrames.
+ * @note This function does not reset resetState.
  */
-s32 Player_UpdatePlayerRespawnDelay(PlayerRespawnMenuContext *menuState) {
+s32 Player_UpdatePlayerRespawnDelay(MenuPlayerContext *menuState) {
     CGameStatus *state;
     s32 respawnFrames;
     s32 roundFinished;
-    PlayerRespawnMenuActor *player;
-    player = menuState->actor;
-    if ((player->computerControlled == 0) && (Playerai_IsPlayerInactive(player) != 0)) {
-        respawnFrames = player->respawnDelayFrames + 1;
-        player->respawnDelayFrames = respawnFrames;
+    struct Player *player;
+    player = menuState->player;
+    if ((player->computer == 0) && (Playerai_IsPlayerInactive(player) != 0)) {
+        respawnFrames = player->resetState + 1;
+        player->resetState = respawnFrames;
         if (respawnFrames >= 76) {
-            Player_PlacePlayerForRound(menuState->actor);
+            Player_PlacePlayerForRound(menuState->player);
             return 1;
         }
     }
@@ -498,7 +494,7 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
 s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-    struct LocalizedInputState *players = &g_playerViewRenderContext;
+    Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
 #else
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->locked);
@@ -508,7 +504,7 @@ s32 Player_FormatPlayerResultScore(LayeredText *field, struct MenuRules *holder)
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[players->language];
+        field->text[players->game.language];
 #else
         *field->text;
 #endif
@@ -575,7 +571,7 @@ s32 Player_FormatPlayerRewardScore(LayeredText *field, struct Holder *holder) {
 s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *holder) {
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-    struct LocalizedInputState *players = &g_playerViewRenderContext;
+    Shared_MenuData *players = &g_playerViewRenderContext;
     s32 player = Player_GetPlayerIndex(players, holder->locked);
 #else
     s32 player = Player_GetPlayerIndex(&g_playerViewRenderContext, holder->locked);
@@ -585,7 +581,7 @@ s32 Player_FormatPlayerResultHalfword(LayeredText *field, struct MenuRules *hold
     char *text =
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-        field->text[players->language];
+        field->text[players->game.language];
 #else
         *field->text;
 #endif
@@ -647,33 +643,33 @@ void Player_SetFragTagItemFlag(struct MenuBuildState *record) {
 
 /**
  * Sets which player menu entries are drawn and which are dimmed.
- * @param object Menu context; its actor array is the menu entry list and MUST cover index 15.
- * @behavior Marks object->parent (when not null) as player state dirty. Flag 0x00800000 draws an entry and
+ * @param object Menu context; its entries array is the menu entry list and MUST cover index 15.
+ * @behavior Marks object->player (when not null) as player state dirty. Flag 0x00800000 draws an entry and
  * 0x01000000 keeps it lit: entry 11 gets drawn but dimmed, entry 2 drawn and lit, entries 13 to 15 lose both, and
  * entry 7 is lit only while frag tag is on.
  */
-void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object) {
- if(object->parent) object->parent->playerStateDirty=1;
- object->actor[11].flags |= 0x01800000;
- object->actor[11].flags &= 0xFEFFFFFF;
- object->actor[2].flags |= 0x01800000;
- object->actor[13].flags &= 0xFE7FFFFF;
- object->actor[14].flags &= 0xFE7FFFFF;
- object->actor[15].flags &= 0xFE7FFFFF;
- if(g_gameSettings.counters.m_bFragTagOn) {object->actor[7].flags |= 0x01000000; return;}
- object->actor[7].flags &= 0xFEFFFFFF;
+void Player_ConfigurePlayerMenuFlags(MenuPlayerContext *object) {
+ if(object->player) object->player->playerStateDirty=1;
+ object->entries[11].flags |= 0x01800000;
+ object->entries[11].flags &= 0xFEFFFFFF;
+ object->entries[2].flags |= 0x01800000;
+ object->entries[13].flags &= 0xFE7FFFFF;
+ object->entries[14].flags &= 0xFE7FFFFF;
+ object->entries[15].flags &= 0xFE7FFFFF;
+ if(g_gameSettings.counters.m_bFragTagOn) {object->entries[7].flags |= 0x01000000; return;}
+ object->entries[7].flags &= 0xFEFFFFFF;
 }
 
 /**
  * Sets up the controller pak menu entries, then enables and probes the pak of the selecting player.
- * @param menuContext Menu context; actor MUST cover entry 15, playerAddress is 0 or the address of a player in
+ * @param menuContext Menu context; entries MUST cover entry 15, player is null or points at a player in
  * g_playerViewRenderContext.
  * @behavior Draws and lights entries 14 and 15, removes entries 11, 2 and 13, lights entry 7 only with frag tag on,
  * clears g_pakUseScannedChannel and g_pakPlayerMessagePending, enables the pak for the player index (0 without a
  * player) and calls Note_ProbeStatus on it.
  * @note The player index is used as the controller port number without a range check.
  */
-void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext) {
+void Player_ConfigureAndProbeControllerPak(MenuPlayerContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;
     MenuBuildEntry *pakUnavailableWidgets;
@@ -683,27 +679,27 @@ void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext
     MenuBuildEntry *secondaryWidgets;
     MenuBuildEntry *headerWidgets;
     MenuBuildEntry *statusWidgets;
-    profileWidgets = menuContext->actor;
+    profileWidgets = menuContext->entries;
     profileWidgets[14].flags = (s32) (profileWidgets[14].flags | 0x01800000);
-    transferWidgets = menuContext->actor;
+    transferWidgets = menuContext->entries;
     transferWidgets[15].flags = (s32) (transferWidgets[15].flags | 0x01800000);
-    secondaryWidgets = menuContext->actor;
+    secondaryWidgets = menuContext->entries;
     secondaryWidgets[11].flags = (s32) (secondaryWidgets[11].flags & 0xFE7FFFFF);
-    headerWidgets = menuContext->actor;
+    headerWidgets = menuContext->entries;
     headerWidgets[2].flags = (s32) (headerWidgets[2].flags & 0xFE7FFFFF);
-    statusWidgets = menuContext->actor;
+    statusWidgets = menuContext->entries;
     statusWidgets[13].flags = (s32) (statusWidgets[13].flags & 0xFE7FFFFF);
     g_pakUseScannedChannel = 0;
     g_pakPlayerMessagePending = 0;
     controllerIndex = 0;
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
-        pakAvailableWidgets = menuContext->actor;
+        pakAvailableWidgets = menuContext->entries;
         pakAvailableWidgets[7].flags = (s32) (pakAvailableWidgets[7].flags | 0x01000000);
     } else {
-        pakUnavailableWidgets = menuContext->actor;
+        pakUnavailableWidgets = menuContext->entries;
         pakUnavailableWidgets[7].flags = (s32) (pakUnavailableWidgets[7].flags & 0xFEFFFFFF);
     }
-    playerId = menuContext->playerAddress;
+    playerId = (s32)menuContext->player;
     if (playerId != 0) {
         controllerIndex = Player_GetPlayerIndex((s32 *)&g_playerViewRenderContext, playerId);
     }
@@ -713,13 +709,13 @@ void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext
 
                          /**
  * Enables the selecting player's controller pak and sets up the controller pak menu entries, without probing.
- * @param menuContext Menu context; actor MUST cover entry 15, playerAddress is 0 or the address of a player in
+ * @param menuContext Menu context; entries MUST cover entry 15, player is null or points at a player in
  * g_playerViewRenderContext.
  * @behavior Clears g_pakPlayerMessagePending, enables the pak for the player index (0 without a player), draws and
  * lights entries 14 and 15, removes entries 11, 2 and 13, and lights entry 7 only with frag tag on.
  * @note The player index is used as the controller port number without a range check.
  */
-void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext) {
+void Player_ConfigureControllerPakMenu(MenuPlayerContext *menuContext) {
     s32 playerId;
     s32 controllerIndex;
     MenuBuildEntry *pakUnavailableWidgets;
@@ -730,29 +726,29 @@ void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext) {
     MenuBuildEntry *headerWidgets;
     MenuBuildEntry *statusWidgets;
 
-    playerId = menuContext->playerAddress;
+    playerId = (s32)menuContext->player;
     g_pakPlayerMessagePending = 0;
     controllerIndex = 0;
     if (playerId != 0) {
         controllerIndex = Player_GetPlayerIndex((s32 *)&g_playerViewRenderContext, playerId);
     }
     Control_EnableControllerPak(controllerIndex);
-    profileWidgets = menuContext->actor;
+    profileWidgets = menuContext->entries;
     profileWidgets[14].flags = (s32) (profileWidgets[14].flags | 0x01800000);
-    transferWidgets = menuContext->actor;
+    transferWidgets = menuContext->entries;
     transferWidgets[15].flags = (s32) (transferWidgets[15].flags | 0x01800000);
-    secondaryWidgets = menuContext->actor;
+    secondaryWidgets = menuContext->entries;
     secondaryWidgets[11].flags = (s32) (secondaryWidgets[11].flags & 0xFE7FFFFF);
-    headerWidgets = menuContext->actor;
+    headerWidgets = menuContext->entries;
     headerWidgets[2].flags = (s32) (headerWidgets[2].flags & 0xFE7FFFFF);
-    statusWidgets = menuContext->actor;
+    statusWidgets = menuContext->entries;
     statusWidgets[13].flags = (s32) (statusWidgets[13].flags & 0xFE7FFFFF);
     if (g_gameSettings.counters.m_bFragTagOn != 0) {
-        pakAvailableWidgets = menuContext->actor;
+        pakAvailableWidgets = menuContext->entries;
         pakAvailableWidgets[7].flags = (s32) (pakAvailableWidgets[7].flags | 0x01000000);
         return;
     }
-    pakUnavailableWidgets = menuContext->actor;
+    pakUnavailableWidgets = menuContext->entries;
     pakUnavailableWidgets[7].flags = (s32) (pakUnavailableWidgets[7].flags & 0xFEFFFFFF);
 }
 

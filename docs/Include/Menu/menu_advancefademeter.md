@@ -14,11 +14,11 @@ Source: `Include/Menu/menu_advancefademeter.h`
 struct ObjMenuUpdatePakActionMenu
 ```
 
-Partial view of the pak action menu whose transition cell sits at offset 0x44.
+A menu widget node as the fade meter reads it, up to its cell pointer.
 
 Behavior:
 
-- Lets the fade meter reach the cell that shows the menu transition.
+- The fade meter MUST reach the transition cell through this widget.
 
 ### struct ChoiceMenuState
 

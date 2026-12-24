@@ -54,11 +54,11 @@ Selects the first unlocked level and enables or disables the level selection wid
 
 Behavior:
 
-- Stores the level, or -1, in g_encodedSelectedLevelIndex. Sets descriptor flag bits 0x01800000 when a level is unlocked and clears them when none is, and always clears them when g_gameSettings.local is set.
+- Stores the level, or -1, in g_encodedSelectedLevelIndex. Sets entry 18 flag bits 0x01800000 when a level is unlocked and clears them when none is, and always clears them when g_gameSettings.local is set.
 
 Parameters:
 
-- `owner`: menu owner whose descriptor flags are changed.
+- `owner`: level select menu whose entry 18 flags are changed.
 
 ### Encoded_DrawTextEntryCursor
 

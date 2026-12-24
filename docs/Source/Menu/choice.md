@@ -14,7 +14,11 @@ Source: `Source/Menu/choice.c`
 enum PakScreenPhase
 ```
 
-No docblock yet.
+Screen phases the pak action menu requests from the pak interface screen.
+
+Behavior:
+
+- A phase MUST be passed to PAKInterface_SetScreenPhase.
 
 ### enum PakActionRow
 
@@ -22,7 +26,11 @@ No docblock yet.
 enum PakActionRow
 ```
 
-No docblock yet.
+Rows of the pak action menu in the order of their focused element ids.
+
+Behavior:
+
+- Each build MUST list the rows in its own screen order.
 
 ## Functions
 

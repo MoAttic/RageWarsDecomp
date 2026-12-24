@@ -11,12 +11,21 @@ extern const char g_musicPreviewValueFormat_de[];
 struct Shared_Effect;
 struct OptionsPakAdjustPackedButtonOption;
 /**
- * Partial view of a packed button option with its flags and its value at offset 0x10.
- * @behavior Lets the pak options adjust the value of a packed button choice.
+ * The head of the saved game options, up to the gamma word a packed button row adjusts.
+ * @behavior The row MUST adjust value and leave the earlier options alone.
  */
 struct OptionsPakAdjustPackedButtonOption {
+    /** Cheat flags of the options. @behavior The row MUST NOT change them. */
     s32 flags;
-    s32 pad4[3];
+    /** Enabled cheats. @behavior The row MUST NOT change them. */
+    u32 cheatEnabledFlags;
+    /** Difficulty. @behavior The row MUST NOT change it. */
+    u32 difficulty;
+    /** Slope pitch option. @behavior The row MUST NOT change it. */
+    u8 autoSlopePitch;
+    /** Game type option. @behavior The row MUST NOT change it. */
+    u8 overallGameType;
+    /** Packed button value. @behavior The row MUST store each step here. */
     s32 value;
 };
 
@@ -26,14 +35,19 @@ struct OptionEditState;
  * @behavior Gives the model editor the object it edits and the controller that edits it.
  */
 struct OptionEditState {
-    char p[20];
+    char pad0[0x14];
+    /** Address of the shown text. @behavior MUST point at a text slot. */
     s32 *textAddressPointer;
-    char q[4];
+    char pad18[0x1C - 0x18];
+    /** Object being edited. @behavior MUST be valid while editing. */
     struct OptionEditState *selectedObject;
+    /** Controller that edits. @behavior Input MUST be read from it. */
     s32 controller;
-    char r[52];
+    char pad24[0x58 - 0x24];
+    /** Model record being edited. @behavior MUST stay below the record count. */
     s32 modelIndex;
-    char a[1408];
+    char pad5C[0x5DC - 0x5C];
+    /** Owner of the model. @behavior MUST be valid while editing. */
     struct OptionEditState *modelOwner;
 };
 
@@ -42,6 +56,7 @@ struct OptionEditState {
  * @behavior Holds the bytes of one model record that the model editor changes in place.
  */
 typedef struct ModelEditRecord {
+    /** Raw record bytes. @behavior The editor MUST change fields by byte position. */
     u8 bytes[100];
 } ModelEditRecord;
 
@@ -50,8 +65,11 @@ typedef struct ModelEditRecord {
  * @behavior Gives the model editor the list of model records it can step through and edit.
  */
 struct OptionEditContext {
+    /** Size of one record. @behavior MUST match ModelEditRecord. */
     s32 recordSize;
+    /** Number of records. @behavior Indices MUST stay below it. */
     s32 count;
+    /** First record. @behavior The editor MUST index it within count. */
     ModelEditRecord records[1];
 };
 

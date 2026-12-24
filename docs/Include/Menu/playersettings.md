@@ -125,5 +125,5 @@ None.
 ## Related
 
 - Uses: [sharedplayer](../Common/sharedplayer.md), [types](../types.md)
-- Used By: [runtime_declarations](../Common/runtime_declarations.md), [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog](Misc/cmenuprofile_opentimedplayerdialog.md)
+- Used By: [runtime_declarations](../Common/runtime_declarations.md), [cmenuprofile_opentimedplayerdialog](Misc/cmenuprofile_opentimedplayerdialog.md)
 - Related Blobs: none

@@ -14,9 +14,31 @@ Source: `Include/Menu/course.h`, `Source/Menu/course.c`
 struct CourseSelectionState
 ```
 
-The German course options screen state.
+The 32 byte state of the German course options screen, laid out as CourseOptionsScreen.
+
+Behavior:
+
+- Menu_CreateGermanCourseOptions MUST allocate it for the whole life of the screen.
 
 ## Functions
+
+### Menu_CreateGermanCourseOptions
+
+```c
+extern s32 Menu_CreateGermanCourseOptions(s32 owner);
+```
+
+Builds the course options screen of the German version.
+
+Behavior:
+
+- The screen state MUST be freed when the screen closes.
+
+Parameters:
+
+- `owner`: address of the screen's root widget.
+
+Returns: 0.
 
 ### Menu_CreateGermanCourseOptions
 

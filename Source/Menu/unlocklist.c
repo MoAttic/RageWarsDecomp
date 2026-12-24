@@ -62,13 +62,41 @@ s32 Menu_CreateUnlockGatedListScreen(void *window) {
 #endif
 
 #if defined(VERSION_DE)
-enum { MENU_RESOURCE = 313 };
+/**
+ * Resource id of the highlight widget inside an option row.
+ * @behavior Row highlighting MUST look this id up.
+ */
+enum {
+    /** Highlight widget id of this build. @behavior MUST exist in every row. */
+    MENU_RESOURCE = 313
+};
 #elif defined(VERSION_EU)
-enum { MENU_RESOURCE = 315 };
+/**
+ * Resource id of the highlight widget inside an option row.
+ * @behavior Row highlighting MUST look this id up.
+ */
+enum {
+    /** Highlight widget id of this build. @behavior MUST exist in every row. */
+    MENU_RESOURCE = 315
+};
 #elif defined(VERSION_EU_X)
-enum { MENU_RESOURCE = 319 };
+/**
+ * Resource id of the highlight widget inside an option row.
+ * @behavior Row highlighting MUST look this id up.
+ */
+enum {
+    /** Highlight widget id of this build. @behavior MUST exist in every row. */
+    MENU_RESOURCE = 319
+};
 #elif defined(VERSION_US_REV1) || defined(VERSION_US)
-enum { MENU_RESOURCE = 315 };
+/**
+ * Resource id of the highlight widget inside an option row.
+ * @behavior Row highlighting MUST look this id up.
+ */
+enum {
+    /** Highlight widget id of this build. @behavior MUST exist in every row. */
+    MENU_RESOURCE = 315
+};
 #endif
 
 /**

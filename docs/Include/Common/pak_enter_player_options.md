@@ -14,23 +14,11 @@ Source: `Include/Common/pak_enter_player_options.h`
 struct ActorPakEnterPlayerOptions
 ```
 
-No docblock yet.
+The menu entries of the player options screen, read for the flags of entries 3 and 4.
 
 Behavior:
 
-- Views an actor entering the player options screen and exposes the two option masks at offsets 0x80 and 0xA8.
-
-### struct LocalizedInputState
-
-```c
-struct LocalizedInputState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the input state block and exposes the language byte at offset 0x1809.
+- Entering the screen MUST set or clear the drawn bit of both entries together.
 
 ## Functions
 
@@ -40,6 +28,6 @@ None.
 
 ## Related
 
-- Uses: [aiprofile](aiprofile.md), [types](../types.md)
+- Uses: [aiprofile](aiprofile.md), [built_menu](../Menu/built_menu.md), [types](../types.md)
 - Used By: [pak_menu_entries](../Menu/Pak/pak_menu_entries.md), [setup_setupnamespinner](../Multi/setup_setupnamespinner.md)
 - Related Blobs: none

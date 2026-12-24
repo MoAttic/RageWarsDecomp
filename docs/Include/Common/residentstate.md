@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](resident_event_handler.md) | [Up](../../Home.md) | [Next](respawn_menu_actor.md)
+[Prev](resident_event_handler.md) | [Up](../../Home.md) | [Next](response.md)
 
 # residentstate
 

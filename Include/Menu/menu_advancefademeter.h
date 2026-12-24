@@ -6,11 +6,12 @@
 typedef struct ObjMenuUpdatePakActionMenu ObjMenuUpdatePakActionMenu;
 extern s32 SmpSlider_GetTransitionMode(s32);
 /**
- * Partial view of the pak action menu whose transition cell sits at offset 0x44.
- * @behavior Lets the fade meter reach the cell that shows the menu transition.
+ * A menu widget node as the fade meter reads it, up to its cell pointer.
+ * @behavior The fade meter MUST reach the transition cell through this widget.
  */
 struct ObjMenuUpdatePakActionMenu {
-    char pad[0x44];
+    char pad0[0x44];
+    /** Cell that shows the menu transition. @behavior MUST NOT be null while the menu fades. */
     struct MenuWidget *transitionCell;
 };
 /**
@@ -18,10 +19,15 @@ struct ObjMenuUpdatePakActionMenu {
  * @behavior Tracks a choice menu while its labels flicker and it fades toward the next screen.
  */
 typedef struct ChoiceMenuState {
+    /** Parent fade widget. @behavior Its transition mode MUST drive the screen. */
     struct ObjMenuUpdatePakActionMenu *slider;
+    /** Flicker widget of the labels. @behavior MUST be created with the screen. */
     s32 labelFlicker;
+    /** Widget scrolled during the transition. @behavior MUST be valid while the menu fades. */
     struct MenuWidget *transitionCell;
+    /** Frames until the next transition step. @behavior The update MUST count it down. */
     s32 transitionTimer;
+    /** Screen to switch to, or -1. @behavior MUST be -1 until a choice is made. */
     s32 nextScreen;
 } ChoiceMenuState;
 

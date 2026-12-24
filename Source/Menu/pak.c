@@ -550,7 +550,12 @@ static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(MenuBuildEntry *entr
     return &owner->model;
 }
 /* Draws a menu entry's 3D preview model: scales it to the menu screen, loads and places the model once, pulses the global opacity, picks the selected or idle update for the cursor's row, then draws it. */
+/**
+ * Head of the placed rectangle of a menu entry.
+ * @behavior Preview drawing MUST highlight the entry whose index is selected.
+ */
 typedef struct PakMenuCursor {
+    /** Entry index. @behavior MUST match the menu selection numbering. */
     s32 selection;
 } PakMenuCursor;
 /**
@@ -1744,7 +1749,7 @@ void Menu_DispatchMenuListCallback(struct MenuCallbackListOwner *owner) {
     struct PakMenuVirtualNode *node = owner->head;
 
     while (node != 0) {
-        ((void (*)(struct PakMenuVirtualNode *, struct MenuCallbackListOwner *))node->vtable[4])(node, owner);
+        ((void (*)(struct PakMenuVirtualNode *, struct MenuCallbackListOwner *))node->definition->drawCallback)(node, owner);
         node = node->next;
     }
 }

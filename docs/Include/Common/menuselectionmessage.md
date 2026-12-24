@@ -14,11 +14,11 @@ Source: `Include/Common/menuselectionmessage.h`
 struct SoundOptionsScreen
 ```
 
-No docblock yet.
+State of the sound options screen, the record g_soundOptionsScreen points at.
 
 Behavior:
 
-- State of the sound options screen, holding its menu pointer, music and effects sliders and a target value.
+- The screen MUST apply its sliders to the game volumes and leave for the target screen.
 
 ## Functions
 

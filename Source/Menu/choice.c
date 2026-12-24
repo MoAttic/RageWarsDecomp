@@ -133,31 +133,53 @@ s32 Menu_UpdatePakActionMenu(void) {
     }
 }
 
-/* Screen phases the PAK action menu requests through PAKInterface_SetScreenPhase (the panel modes of the PAK
-   interface screen). */
+/**
+ * Screen phases the pak action menu requests from the pak interface screen.
+ * @behavior A phase MUST be passed to PAKInterface_SetScreenPhase.
+ */
 enum PakScreenPhase {
+    /** Default phase. @behavior MUST match the screen panel mode. */
     PAK_PHASE_DEFAULT = 0,
+    /** Profile selection. @behavior MUST match the screen panel mode. */
     PAK_PHASE_PROFILE_SELECT = 1,
+    /** Pak event. @behavior MUST match the screen panel mode. */
     PAK_PHASE_PAK_EVENT = 2,
+    /** Timed reset. @behavior MUST match the screen panel mode. */
     PAK_PHASE_TIMED_RESET = 3,
+    /** Pak dialog. @behavior MUST match the screen panel mode. */
     PAK_PHASE_PAK_DIALOG = 4
 };
 
-/* Rows of the PAK action menu, in the order of their focused element ids; eu-x orders them differently. */
+/**
+ * Rows of the pak action menu in the order of their focused element ids.
+ * @behavior Each build MUST list the rows in its own screen order.
+ */
 enum PakActionRow {
 #if defined(VERSION_EU_X)
+    /** Cancel row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_CANCEL,
+    /** Default row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_DEFAULT,
+    /** Timed reset row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_TIMED_RESET,
+    /** Pak dialog row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PAK_DIALOG,
+    /** Pak event row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PAK_EVENT,
+    /** Profile select row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PROFILE_SELECT,
 #else
+    /** Pak dialog row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PAK_DIALOG,
+    /** Timed reset row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_TIMED_RESET,
+    /** Default row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_DEFAULT,
+    /** Profile select row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PROFILE_SELECT,
+    /** Cancel row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_CANCEL,
+    /** Pak event row. @behavior MUST follow the focused element order. */
     PAK_ACTION_ROW_PAK_EVENT,
 #endif
     PAK_ACTION_ROW_COUNT

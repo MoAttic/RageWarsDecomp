@@ -2,20 +2,25 @@
 #define COMMON_PAK_ENTER_PLAYER_OPTIONS_H
 #include "types.h"
 #include "Common/aiprofile.h"
+#include "Menu/built_menu.h"
 typedef struct ActorPakEnterPlayerOptions ActorPakEnterPlayerOptions;
 extern const float g_multiplayerNameEntryTimingLimits;
-
 
 struct NameSpinnerMenu;
 
 struct ActorPakEnterPlayerOptions;
 /**
- * @behavior Views an actor entering the player options screen and exposes the two option masks at offsets 0x80 and 0xA8.
+ * The menu entries of the player options screen, read for the flags of entries 3 and 4.
+ * @behavior Entering the screen MUST set or clear the drawn bit of both entries together.
  */
 struct ActorPakEnterPlayerOptions {
-    char pad0[0x80];
+    /** Entries 0 to 2. @behavior Entering the screen MUST NOT change them. */
+    MenuBuildEntry precedingEntries[3];
+    char pad78[0x80 - 0x78];
+    /** Flags of entry 3. @behavior Its bit 0x800000 MUST match entry 4. */
     s32 mask80;
     char pad84[0xA8 - 0x84];
+    /** Flags of entry 4. @behavior Its bit 0x800000 MUST match entry 3. */
     s32 maskA8;
 };
 struct ActorPakEnterPlayerOptions;
@@ -23,31 +28,16 @@ struct PlayerOptionsEntry;
 
 struct PlayerOptionsEntry;
 
-
 struct Spinner;
 typedef struct Spinner Spinner;
 
 struct StyleMultiDrawNameCursor;
 
-
 struct NameSpinnerEntry;
-
-
 
 struct NameEditMenuContext;
 
-
-
 struct NameSpinnerEntry;
-
-struct LocalizedInputState;
-/**
- * @behavior Views the input state block and exposes the language byte at offset 0x1809.
- */
-struct LocalizedInputState {
-    u8 reserved[0x1809];
-    u8 language;
-};
 
 extern float g_multiplayerNameCursorWidthScale;
 
@@ -58,12 +48,7 @@ typedef struct PlayerNameTextEntry PlayerNameTextEntry;
 
 struct Spinner;
 
-
 struct NameSpinnerMenu;
-
-struct LocalizedInputState;
-typedef struct LocalizedInputState LocalizedInputState;
-
 
 struct PlayerNameTextEntry;
 

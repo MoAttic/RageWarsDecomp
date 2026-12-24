@@ -14,11 +14,11 @@ Source: `Include/Common/menulistscreen.h`
 struct StateMenuUpdateScrollingChoiceScreen
 ```
 
-No docblock yet.
+State of the scrolling choice screen, the record g_unlockGatedListScreen points at.
 
 Behavior:
 
-- State of a scrolling choice screen, holding its parent menu, list widget, input delay, target value and seen flag.
+- The screen update MUST scroll the list and leave for the target screen.
 
 ### struct MenuMenuCreateTitleButtonScreen
 
@@ -26,23 +26,11 @@ Behavior:
 struct MenuMenuCreateTitleButtonScreen
 ```
 
-No docblock yet.
+State of the title button screen.
 
 Behavior:
 
-- State of a title button screen, holding its title and button pointers, flicker item, item count and selection.
-
-### struct MenuStepState
-
-```c
-struct MenuStepState
-```
-
-No docblock yet.
-
-Behavior:
-
-- State of a menu step, holding the menu pointer, a value, the current item, its label and trailing text.
+- The screen MUST keep its widgets and choice here.
 
 ### struct MenuListScreen
 
@@ -50,11 +38,11 @@ Behavior:
 struct MenuListScreen
 ```
 
-No docblock yet.
+State of the alternate player settings screen, the record g_alternatePlayerSettingsScreen points at.
 
 Behavior:
 
-- List screen state holding two panels, three list widgets, the current selection and the window pointer.
+- Selecting and storing a player MUST go through its list and slider widgets.
 
 ### struct StateMenuSelectPlayerSettingsEntry
 
@@ -62,11 +50,11 @@ Behavior:
 struct StateMenuSelectPlayerSettingsEntry
 ```
 
-No docblock yet.
+State of the player settings screen, the record g_playerSettingsScreen points at.
 
 Behavior:
 
-- State of the player settings entry screen, holding the pointers to its five list and widget objects.
+- The screen MUST keep its widgets, current player and pending screen change here.
 
 ## Functions
 

@@ -14,11 +14,11 @@ Source: `Include/Track/track_drawtrackoverlay.h`
 struct TrackRequestIds
 ```
 
-Track and variant ids of a request.
+A trigger record read for the track and variant ids of a request.
 
 Behavior:
 
-- The track overlay reads the track id and the variant id through this layout.
+- The track request MUST match both ids against the cinema directory.
 
 ## Functions
 

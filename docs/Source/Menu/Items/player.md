@@ -133,7 +133,7 @@ Returns: Always 1, even when menu creation fails.
 ### Player_FormatPlayerPartnerStatus
 
 ```c
-s32 Player_FormatPlayerPartnerStatus(PartnerStatusItem *item, PartnerStatusMenuContext *owner);
+s32 Player_FormatPlayerPartnerStatus(MenuBuildEntry *item, MenuPlayerContext *owner);
 ```
 
 Writes a player's partner status line into a menu row, naming the partner when there is one.
@@ -248,26 +248,26 @@ Note: The player index computed by Player_GetPlayerIndex is discarded.
 ### Player_SetNestedItemFlag
 
 ```c
-s32 Player_SetNestedItemFlag(void *entry, struct NestedPlayerMenuFlagContext *root);
+s32 Player_SetNestedItemFlag(void *entry, MenuPlayerContext *root);
 ```
 
-Menu handler that raises the flag of the item reached through the context's middle record.
+Menu handler that raises the round-ended flag of the menu player's profile.
 
 Behavior:
 
-- Sets root->middle->leaf->flag to 1.
+- Sets root->player->profile->roundFlags[1] to 1.
 
 Parameters:
 
 - `entry`: Not used.
-- `root`: Context whose middle and leaf pointers MUST be valid.
+- `root`: Context whose player and player profile MUST be valid.
 
 Returns: Always 1.
 
 ### Player_RespawnItemPlayer
 
 ```c
-s32 Player_RespawnItemPlayer(void *entry, PlayerRespawnMenuContext *menuState);
+s32 Player_RespawnItemPlayer(void *entry, MenuPlayerContext *menuState);
 ```
 
 Menu handler that puts the row's player back into the round.
@@ -279,67 +279,67 @@ Behavior:
 Parameters:
 
 - `entry`: Not used.
-- `menuState`: Menu context whose actor field MUST point at a live player.
+- `menuState`: Menu context whose player field MUST point at a live player.
 
 Returns: Always 1.
 
 ### Player_DrawPulsingMenuSprite
 
 ```c
-void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CaptionEntry *caption, s32 unusedEventKind, MenuStyle *menuStyle);
+void Player_DrawPulsingMenuSprite(MenuBuildEntry *spriteState, CItemInfo *caption, s32 unusedEventKind, MenuStyle *menuStyle);
 ```
 
 Row draw callback that draws a sprite whose alpha pulses as a triangle wave, placed relative to a caption.
 
 Behavior:
 
-- Advances the phase by 20 modulo 512, sets sprite mode with alpha from the wave times alpha and fade, and draws the sprite at caption->x minus 8 times half the caption width. It sits 45 units below caption->y in video mode index 0 and 80 units below in other modes.
+- Advances the phase by 20 modulo 512, sets sprite mode with alpha from the wave times alpha and fade, and draws the sprite at caption->left minus 8 times half the caption width. It sits 45 units below caption->m_Top in video mode index 0 and 80 units below in other modes.
 
 Parameters:
 
 - `spriteState`: Row holding the sprite resource; its selection field is the pulse phase in 0 to 511.
-- `caption`: Caption giving position, width and scale.
+- `caption`: Placed rectangle of the entry, giving position, width and scale.
 - `unusedEventKind`: Not used.
 - `menuStyle`: Supplies the alpha and fade multipliers.
 
 ### Player_ResumePlayerFromMenu
 
 ```c
-int Player_ResumePlayerFromMenu(int entry, PlayerMenuResumeContext *player);
+int Player_ResumePlayerFromMenu(int entry, MenuPlayerContext *player);
 ```
 
 Menu handler that returns a player from the pause menu, or resets the match when the session option mode asks.
 
 Behavior:
 
-- When frag tag is on and the actor's info has fragTagEnabled equal to 1, sets m_FragTagMode to 1. Then, if g_sessionOptionResetMode is 1, resets the match controller state of g_gameSession; otherwise clears the actor's waiting flag.
+- When frag tag is on and the player's record has fragTagEnabled equal to 1, sets m_FragTagMode to 1. Then, if g_sessionOptionResetMode is 1, resets the match controller state of g_gameSession; otherwise clears the player's actorState.
 
 Parameters:
 
 - `entry`: Not used.
-- `player`: Menu context whose actor and actor info MUST be valid.
+- `player`: Menu context whose player and player record MUST be valid.
 
 Returns: Always 1.
 
 ### Player_UpdatePlayerRespawnDelay
 
 ```c
-s32 Player_UpdatePlayerRespawnDelay(PlayerRespawnMenuContext *menuState);
+s32 Player_UpdatePlayerRespawnDelay(MenuPlayerContext *menuState);
 ```
 
 Counts frames for an inactive human player and respawns it once the delay has run out.
 
 Behavior:
 
-- For a human player with zero health, increments respawnDelayFrames and, from 76 on, calls Player_PlacePlayerForRound.
+- For a human player with zero health, increments the player resetState frame count and, from 76 on, calls Player_PlacePlayerForRound.
 
 Parameters:
 
-- `menuState`: Menu context whose actor field MUST point at a live player.
+- `menuState`: Menu context whose player field MUST point at a live player.
 
 Returns: 1 when the player was placed this call; otherwise 1 if the round, elapsed or state counter is nonzero, else 0.
 
-Note: This function does not reset respawnDelayFrames.
+Note: This function does not reset resetState.
 
 ### Player_SelectFragTagLabel
 
@@ -495,23 +495,23 @@ Parameters:
 ### Player_ConfigurePlayerMenuFlags
 
 ```c
-void Player_ConfigurePlayerMenuFlags(PlayerMenuFlagContext *object);
+void Player_ConfigurePlayerMenuFlags(MenuPlayerContext *object);
 ```
 
 Sets which player menu entries are drawn and which are dimmed.
 
 Behavior:
 
-- Marks object->parent (when not null) as player state dirty. Flag 0x00800000 draws an entry and 0x01000000 keeps it lit: entry 11 gets drawn but dimmed, entry 2 drawn and lit, entries 13 to 15 lose both, and entry 7 is lit only while frag tag is on.
+- Marks object->player (when not null) as player state dirty. Flag 0x00800000 draws an entry and 0x01000000 keeps it lit: entry 11 gets drawn but dimmed, entry 2 drawn and lit, entries 13 to 15 lose both, and entry 7 is lit only while frag tag is on.
 
 Parameters:
 
-- `object`: Menu context; its actor array is the menu entry list and MUST cover index 15.
+- `object`: Menu context; its entries array is the menu entry list and MUST cover index 15.
 
 ### Player_ConfigureAndProbeControllerPak
 
 ```c
-void Player_ConfigureAndProbeControllerPak(ControllerPakMenuContext *menuContext);
+void Player_ConfigureAndProbeControllerPak(MenuPlayerContext *menuContext);
 ```
 
 Sets up the controller pak menu entries, then enables and probes the pak of the selecting player.
@@ -522,14 +522,14 @@ Behavior:
 
 Parameters:
 
-- `menuContext`: Menu context; actor MUST cover entry 15, playerAddress is 0 or the address of a player in g_playerViewRenderContext.
+- `menuContext`: Menu context; entries MUST cover entry 15, player is null or points at a player in g_playerViewRenderContext.
 
 Note: The player index is used as the controller port number without a range check.
 
 ### Player_ConfigureControllerPakMenu
 
 ```c
-void Player_ConfigureControllerPakMenu(ControllerPakMenuContext *menuContext);
+void Player_ConfigureControllerPakMenu(MenuPlayerContext *menuContext);
 ```
 
 Enables the selecting player's controller pak and sets up the controller pak menu entries, without probing.
@@ -540,7 +540,7 @@ Behavior:
 
 Parameters:
 
-- `menuContext`: Menu context; actor MUST cover entry 15, playerAddress is 0 or the address of a player in g_playerViewRenderContext.
+- `menuContext`: Menu context; entries MUST cover entry 15, player is null or points at a player in g_playerViewRenderContext.
 
 Note: The player index is used as the controller port number without a range check.
 
@@ -548,6 +548,6 @@ Note: The player index is used as the controller port number without a range che
 
 ## Related
 
-- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [Include/Menu/Items/player_layouts](../../../Include/Menu/Items/player_layouts.md), [pak_menu_entries](../../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_records](../../../Include/Menu/pak_records.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
+- Uses: [osviscale](../../../Include/Common/osviscale.md), [game_and_player_options](../../../Include/Menu/Items/game_and_player_options.md), [pak_menu_entries](../../../Include/Menu/Pak/pak_menu_entries.md), [bound](../../../Include/Menu/bound.md), [menu_createmenufromparameters](../../../Include/Menu/menu_createmenufromparameters.md), [pak_records](../../../Include/Menu/pak_records.md), [menu_handlesessionoptionpage](../../../Include/Ovlgame/menu_handlesessionoptionpage.md), [material_color_and_fog_views](../../../Include/Render/material_color_and_fog_views.md)
 - Used By: none
 - Related Blobs: none

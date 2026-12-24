@@ -14,11 +14,11 @@ Source: `Include/Common/pak_profile_load.h`
 struct OwnerPakBeginProfileLoad
 ```
 
-No docblock yet.
+The entries of the profile load menu, up to the flags of entry 20.
 
 Behavior:
 
-- Views the owner of a profile load and exposes its flags word at offset 0x328.
+- The load handlers MUST treat the owner of the menu as its entry array.
 
 ### struct PakRecord
 
@@ -26,11 +26,11 @@ Behavior:
 struct PakRecord
 ```
 
-No docblock yet.
+One pak slot record with its present flag and motor file system handle.
 
 Behavior:
 
-- Holds one pak slot record with a present flag and a 104 byte pak status block.
+- A probe MUST set present only when the handle was initialised.
 
 ## Functions
 
@@ -40,6 +40,6 @@ None.
 
 ## Related
 
-- Uses: [sharedplayer](sharedplayer.md), [types](../types.md)
+- Uses: [sharedplayer](sharedplayer.md), [built_menu](../Menu/built_menu.md), [types](../types.md)
 - Used By: [pak_load](../Menu/pak_load.md), [Source/Engine/session](../../Source/Engine/session.md), [note](../../Source/Menu/Pak/note.md)
 - Related Blobs: none

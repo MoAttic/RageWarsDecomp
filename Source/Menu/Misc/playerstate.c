@@ -8,7 +8,7 @@
 #include "Menu/menu_createmenufromparameters.h"
 #include "Menu/Misc/Playerstate/cmenuprofile_adjustgamespeedfactor_symbols.h"
 #include "Menu/Misc/Playerstate/cmenuprofile_formatprofilequantitylabel_symbols.h"
-#include "Menu/cmenuprofile_opentimedplayerdialog.h"
+#include "Menu/player_settings_text.h"
 #include "Menu/Misc/cmenuprofile_opentimedplayerdialog.h"
 #include "Common/packed_callback_symbols.h"
 #include "Menu/Pak/timer_cancelpendingoperation.h"
@@ -492,8 +492,8 @@ s32 CMenuProfile_OpenSecondaryProfileMenu(void *entry, void *menuOwner, void *me
  * @behavior Sets modeLabel->resource to the mode zero label for mode 0 or g_profileMenuLabelWords for mode 1; other
  * modes leave it unchanged.
  */
-s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, struct MenuCMenuProfileUpdateProfileModeLabel *menu) {
-    switch (menu->owner->record->mode) {
+s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, MenuPlayerContext *menu) {
+    switch (menu->modeOwner->record->mode) {
     case 0:
         modeLabel->resource = (s32)(&g_profileModeZeroLabel);
         break;

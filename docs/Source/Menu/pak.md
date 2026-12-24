@@ -14,7 +14,11 @@ Source: `Source/Menu/pak.c`
 struct PakMenuCursor
 ```
 
-No docblock yet.
+Head of the placed rectangle of a menu entry.
+
+Behavior:
+
+- Preview drawing MUST highlight the entry whose index is selected.
 
 ## Functions
 

@@ -5,13 +5,19 @@ struct SharedTrackObject;
 struct TrackRequestIds;
 void Track_RequestTrackByIds(struct SharedTrackObject *owner, struct TrackRequestIds *obj);
 /**
- * Track and variant ids of a request.
- * @behavior The track overlay reads the track id and the variant id through this layout.
+ * A trigger record read for the track and variant ids of a request.
+ * @behavior The track request MUST match both ids against the cinema directory.
  */
 typedef struct TrackRequestIds {
-    char pad0[0x4];
+    /** Activation mask of the trigger. @behavior The request MUST NOT change it. */
+    s32 mask;
+    /** Track id, in the actor field of the trigger. @behavior MUST match the second id of a directory entry. */
     unsigned short trackId;
-    char pad4[0xA - 0x4 - sizeof(unsigned short)];
+    /** Track argument of the trigger. @behavior The request MAY ignore it. */
+    unsigned short trackArgument;
+    /** Action of the trigger. @behavior The request MAY ignore it. */
+    unsigned short action;
+    /** Variant id, in the owner field of the trigger. @behavior MUST match the first id of a directory entry. */
     unsigned short variantId;
 } TrackRequestIds;
 

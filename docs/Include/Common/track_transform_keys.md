@@ -14,11 +14,11 @@ Source: `Include/Common/track_transform_keys.h`
 struct TrackTransformKey
 ```
 
-No docblock yet.
+A camera spline node of a track clip.
 
 Behavior:
 
-- Transform keyframe of a track exposing the key time at offset 0x1C.
+- Keys of one clip MUST be ordered by time.
 
 ### struct PositionKey
 
@@ -26,11 +26,11 @@ Behavior:
 struct PositionKey
 ```
 
-No docblock yet.
+A keyframe with a position or colour triple and a time.
 
 Behavior:
 
-- Position keyframe with x, y and z coordinates, a padding float and a key time.
+- Keys MUST be ordered by time.
 
 ### struct TrackResourceEntry
 
@@ -38,11 +38,11 @@ Behavior:
 struct TrackResourceEntry
 ```
 
-No docblock yet.
+One cinema directory entry with its ids, name and playback settings.
 
 Behavior:
 
-- Track resource entry with ids, flags, a scale, an aspect ratio and two setting words copied into the track context.
+- Loading a track MUST copy the whole entry into the track context.
 
 ## Functions
 
@@ -52,6 +52,6 @@ None.
 
 ## Related
 
-- Uses: [types](../types.md)
+- Uses: [vector](vector.md), [types](../types.md)
 - Used By: [shared_optionsscreen](shared_optionsscreen.md), [track_spline](track_spline.md), [track_tables](../Menu/track_tables.md)
 - Related Blobs: none

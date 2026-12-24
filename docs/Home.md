@@ -152,7 +152,7 @@
   - [menu_screen_elements](Include/Common/menu_screen_elements.md): 7 types, 0 functions
   - [menu_screen_setup](Include/Common/menu_screen_setup.md): 3 types, 0 functions
   - [menu_ui_providers](Include/Common/menu_ui_providers.md): 1 type, 0 functions
-  - [menulistscreen](Include/Common/menulistscreen.md): 5 types, 0 functions
+  - [menulistscreen](Include/Common/menulistscreen.md): 4 types, 0 functions
   - [menuselectionmessage](Include/Common/menuselectionmessage.md): 1 type, 0 functions
   - [model_instance](Include/Common/model_instance.md): 1 type, 0 functions
   - [model_preview_transform](Include/Common/model_preview_transform.md): 1 type, 0 functions
@@ -175,7 +175,7 @@
   - [output](Include/Common/output.md): 10 types, 0 functions
   - [packed](Include/Common/packed.md): 4 types, 0 functions
   - [packedmeshmaterial](Include/Common/packedmeshmaterial.md): 2 types, 0 functions
-  - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 2 types, 0 functions
+  - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 1 type, 0 functions
   - [pak_menu](Include/Common/pak_menu.md): 2 types, 0 functions
   - [pak_player_panel](Include/Common/pak_player_panel.md): 1 type, 0 functions
   - [pak_profile_load](Include/Common/pak_profile_load.md): 2 types, 0 functions
@@ -198,7 +198,6 @@
   - [rendersortrecord](Include/Common/rendersortrecord.md): 3 types, 0 functions
   - [resident_event_handler](Include/Common/resident_event_handler.md): 1 type, 0 functions
   - [residentstate](Include/Common/residentstate.md): 1 type, 0 functions
-  - [respawn_menu_actor](Include/Common/respawn_menu_actor.md): 10 types, 0 functions
   - [response](Include/Common/response.md): 6 types, 0 functions
   - [results](Include/Common/results.md): 3 types, 0 functions
   - [results_text](Include/Common/results_text.md): 0 types, 1 function
@@ -324,11 +323,10 @@
 - Menu
   - [bound](Include/Menu/bound.md): 1 type, 0 functions
   - [built_menu](Include/Menu/built_menu.md): 5 types, 0 functions
-  - [cmenuprofile_opentimedplayerdialog](Include/Menu/cmenuprofile_opentimedplayerdialog.md): 1 type, 0 functions
   - [frame_sequence](Include/Menu/frame_sequence.md): 1 type, 0 functions
   - [handle_unlocked_level_selection_body](Include/Menu/handle_unlocked_level_selection_body.md): 0 types, 2 functions
   - [image_and_display_command_views](Include/Menu/image_and_display_command_views.md): 2 types, 0 functions
-  - [levelselect_types](Include/Menu/levelselect_types.md): 2 types, 0 functions
+  - [levelselect_types](Include/Menu/levelselect_types.md): 1 type, 0 functions
   - [menu_advancefademeter](Include/Menu/menu_advancefademeter.md): 2 types, 0 functions
   - [menu_box](Include/Menu/menu_box.md): 1 type, 0 functions
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
@@ -342,7 +340,7 @@
   - [pak_profile_prompt_views](Include/Menu/pak_profile_prompt_views.md): 6 types, 0 functions
   - [pak_prompt_lines](Include/Menu/pak_prompt_lines.md): 1 type, 0 functions
   - [pak_records](Include/Menu/pak_records.md): 1 type, 0 functions
-  - [player_settings_text](Include/Menu/player_settings_text.md): 3 types, 0 functions
+  - [player_settings_text](Include/Menu/player_settings_text.md): 2 types, 0 functions
   - [playersettings](Include/Menu/playersettings.md): 9 types, 0 functions
   - [scene_resource_preview_and_collision_views](Include/Menu/scene_resource_preview_and_collision_views.md): 7 types, 0 functions
   - [scroll](Include/Menu/scroll.md): 3 types, 0 functions
@@ -357,7 +355,6 @@
     - [earlier_menu](Include/Menu/Build/earlier_menu.md): 4 types, 0 functions
   - Items
     - [game_and_player_options](Include/Menu/Items/game_and_player_options.md): 2 types, 1 function
-    - [player_layouts](Include/Menu/Items/player_layouts.md): 3 types, 0 functions
     - Batch
       - [batch_symbols](Include/Menu/Items/Batch/batch_symbols.md): 1 type, 0 functions
   - Misc
@@ -619,7 +616,7 @@
   - [character](Source/Menu/character.md): 0 types, 6 functions
   - [character_unlocks](Source/Menu/character_unlocks.md): 0 types, 8 functions
   - [choice](Source/Menu/choice.md): 2 types, 10 functions
-  - [course](Source/Menu/course.md): 1 type, 1 function
+  - [course](Source/Menu/course.md): 1 type, 2 functions
   - [encoded](Source/Menu/encoded.md): 0 types, 16 functions
   - [extraoptions](Source/Menu/extraoptions.md): 0 types, 14 functions
   - [floatconvert](Source/Menu/floatconvert.md): 1 type, 3 functions

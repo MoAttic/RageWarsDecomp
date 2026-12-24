@@ -1127,17 +1127,16 @@ Page: [menu_ui_providers](../Include/Common/menu_ui_providers.md)
 
 Page: [menulistscreen](../Include/Common/menulistscreen.md)
 
-- [menulistscreen struct StateMenuUpdateScrollingChoiceScreen](../Include/Common/menulistscreen.md#struct-statemenuupdatescrollingchoicescreen): No docblock yet.
-- [menulistscreen struct MenuMenuCreateTitleButtonScreen](../Include/Common/menulistscreen.md#struct-menumenucreatetitlebuttonscreen): No docblock yet.
-- [menulistscreen struct MenuStepState](../Include/Common/menulistscreen.md#struct-menustepstate): No docblock yet.
-- [menulistscreen struct MenuListScreen](../Include/Common/menulistscreen.md#struct-menulistscreen): No docblock yet.
-- [menulistscreen struct StateMenuSelectPlayerSettingsEntry](../Include/Common/menulistscreen.md#struct-statemenuselectplayersettingsentry): No docblock yet.
+- [menulistscreen struct StateMenuUpdateScrollingChoiceScreen](../Include/Common/menulistscreen.md#struct-statemenuupdatescrollingchoicescreen): State of the scrolling choice screen, the record g_unlockGatedListScreen points at.
+- [menulistscreen struct MenuMenuCreateTitleButtonScreen](../Include/Common/menulistscreen.md#struct-menumenucreatetitlebuttonscreen): State of the title button screen.
+- [menulistscreen struct MenuListScreen](../Include/Common/menulistscreen.md#struct-menulistscreen): State of the alternate player settings screen, the record g_alternatePlayerSettingsScreen points at.
+- [menulistscreen struct StateMenuSelectPlayerSettingsEntry](../Include/Common/menulistscreen.md#struct-statemenuselectplayersettingsentry): State of the player settings screen, the record g_playerSettingsScreen points at.
 
 ## Include/Common/menuselectionmessage.h
 
 Page: [menuselectionmessage](../Include/Common/menuselectionmessage.md)
 
-- [menuselectionmessage struct SoundOptionsScreen](../Include/Common/menuselectionmessage.md#struct-soundoptionsscreen): No docblock yet.
+- [menuselectionmessage struct SoundOptionsScreen](../Include/Common/menuselectionmessage.md#struct-soundoptionsscreen): State of the sound options screen, the record g_soundOptionsScreen points at.
 
 ## Include/Common/model_instance.h
 
@@ -1358,8 +1357,7 @@ Page: [packedmeshmaterial](../Include/Common/packedmeshmaterial.md)
 
 Page: [pak_enter_player_options](../Include/Common/pak_enter_player_options.md)
 
-- [pak_enter_player_options struct ActorPakEnterPlayerOptions](../Include/Common/pak_enter_player_options.md#struct-actorpakenterplayeroptions): No docblock yet.
-- [pak_enter_player_options struct LocalizedInputState](../Include/Common/pak_enter_player_options.md#struct-localizedinputstate): No docblock yet.
+- [pak_enter_player_options struct ActorPakEnterPlayerOptions](../Include/Common/pak_enter_player_options.md#struct-actorpakenterplayeroptions): The menu entries of the player options screen, read for the flags of entries 3 and 4.
 
 ## Include/Common/pak_menu.h
 
@@ -1378,8 +1376,8 @@ Page: [pak_player_panel](../Include/Common/pak_player_panel.md)
 
 Page: [pak_profile_load](../Include/Common/pak_profile_load.md)
 
-- [pak_profile_load struct OwnerPakBeginProfileLoad](../Include/Common/pak_profile_load.md#struct-ownerpakbeginprofileload): No docblock yet.
-- [pak_profile_load struct PakRecord](../Include/Common/pak_profile_load.md#struct-pakrecord): No docblock yet.
+- [pak_profile_load struct OwnerPakBeginProfileLoad](../Include/Common/pak_profile_load.md#struct-ownerpakbeginprofileload): The entries of the profile load menu, up to the flags of entry 20.
+- [pak_profile_load struct PakRecord](../Include/Common/pak_profile_load.md#struct-pakrecord): One pak slot record with its present flag and motor file system handle.
 
 ## Include/Common/pak_save_text.h
 
@@ -1536,21 +1534,6 @@ Page: [residentstate](../Include/Common/residentstate.md)
 
 - [residentstate struct ResidentState](../Include/Common/residentstate.md#struct-residentstate): No docblock yet.
 
-## Include/Common/respawn_menu_actor.h
-
-Page: [respawn_menu_actor](../Include/Common/respawn_menu_actor.md)
-
-- [respawn_menu_actor struct ControllerPakMenuContext](../Include/Common/respawn_menu_actor.md#struct-controllerpakmenucontext): No docblock yet.
-- [respawn_menu_actor struct PlayerRespawnMenuActor](../Include/Common/respawn_menu_actor.md#struct-playerrespawnmenuactor): No docblock yet.
-- [respawn_menu_actor struct PlayerRespawnMenuContext](../Include/Common/respawn_menu_actor.md#struct-playerrespawnmenucontext): No docblock yet.
-- [respawn_menu_actor struct Leaf](../Include/Common/respawn_menu_actor.md#struct-leaf): No docblock yet.
-- [respawn_menu_actor struct Middle](../Include/Common/respawn_menu_actor.md#struct-middle): No docblock yet.
-- [respawn_menu_actor struct NestedPlayerMenuFlagContext](../Include/Common/respawn_menu_actor.md#struct-nestedplayermenuflagcontext): No docblock yet.
-- [respawn_menu_actor struct PlayerMenuFlagContext](../Include/Common/respawn_menu_actor.md#struct-playermenuflagcontext): No docblock yet.
-- [respawn_menu_actor struct PlayerMenuResumeActor](../Include/Common/respawn_menu_actor.md#struct-playermenuresumeactor): No docblock yet.
-- [respawn_menu_actor struct PlayerMenuResumeContext](../Include/Common/respawn_menu_actor.md#struct-playermenuresumecontext): No docblock yet.
-- [respawn_menu_actor struct CaptionEntry](../Include/Common/respawn_menu_actor.md#struct-captionentry): No docblock yet.
-
 ## Include/Common/response.h
 
 Page: [response](../Include/Common/response.md)
@@ -1591,7 +1574,7 @@ Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 
 Page: [rg](../Include/Common/rg.md)
 
-- [rg struct MenuOptionLabel](../Include/Common/rg.md#struct-menuoptionlabel): No docblock yet.
+- [rg struct MenuOptionLabel](../Include/Common/rg.md#struct-menuoptionlabel): A menu entry read for its flags and its text.
 
 ## Include/Common/round_session.h
 
@@ -1937,11 +1920,11 @@ Page: [struct_fade_meter_record](../Include/Common/struct_fade_meter_record.md)
 
 Page: [textlayermetrics](../Include/Common/textlayermetrics.md)
 
-- [textlayermetrics struct LayeredText](../Include/Common/textlayermetrics.md#struct-layeredtext): No docblock yet.
-- [textlayermetrics struct StyledMenuTextPanel](../Include/Common/textlayermetrics.md#struct-styledmenutextpanel): No docblock yet.
-- [textlayermetrics struct PreviewWidget](../Include/Common/textlayermetrics.md#struct-previewwidget): No docblock yet.
-- [textlayermetrics struct MenuCharacterPreviewState](../Include/Common/textlayermetrics.md#struct-menucharacterpreviewstate): No docblock yet.
-- [textlayermetrics struct PakMenuVirtualNode](../Include/Common/textlayermetrics.md#struct-pakmenuvirtualnode): No docblock yet.
+- [textlayermetrics struct LayeredText](../Include/Common/textlayermetrics.md#struct-layeredtext): A menu entry as the text formatting callbacks read it.
+- [textlayermetrics struct StyledMenuTextPanel](../Include/Common/textlayermetrics.md#struct-styledmenutextpanel): A live menu block as the text drawing code reads it.
+- [textlayermetrics struct PreviewWidget](../Include/Common/textlayermetrics.md#struct-previewwidget): The 0x188 byte actor definition a preview entry copies and places at the menu.
+- [textlayermetrics struct MenuCharacterPreviewState](../Include/Common/textlayermetrics.md#struct-menucharacterpreviewstate): Private block of a menu entry that shows a spinning model.
+- [textlayermetrics struct PakMenuVirtualNode](../Include/Common/textlayermetrics.md#struct-pakmenuvirtualnode): A live menu block as the list draw dispatcher walks it.
 
 ## Include/Common/texture.h
 
@@ -1982,9 +1965,9 @@ Page: [track_spline](../Include/Common/track_spline.md)
 
 Page: [track_transform_keys](../Include/Common/track_transform_keys.md)
 
-- [track_transform_keys struct TrackTransformKey](../Include/Common/track_transform_keys.md#struct-tracktransformkey): No docblock yet.
-- [track_transform_keys struct PositionKey](../Include/Common/track_transform_keys.md#struct-positionkey): No docblock yet.
-- [track_transform_keys struct TrackResourceEntry](../Include/Common/track_transform_keys.md#struct-trackresourceentry): No docblock yet.
+- [track_transform_keys struct TrackTransformKey](../Include/Common/track_transform_keys.md#struct-tracktransformkey): A camera spline node of a track clip.
+- [track_transform_keys struct PositionKey](../Include/Common/track_transform_keys.md#struct-positionkey): A keyframe with a position or colour triple and a time.
+- [track_transform_keys struct TrackResourceEntry](../Include/Common/track_transform_keys.md#struct-trackresourceentry): One cinema directory entry with its ids, name and playback settings.
 
 ## Include/Common/trigger_and_float_value_operations.h
 
@@ -3026,19 +3009,11 @@ Page: [game_and_player_options](../Include/Menu/Items/game_and_player_options.md
 - [game_and_player_options struct COptions](../Include/Menu/Items/game_and_player_options.md#struct-coptions): The saved game options record with its cheat flags, difficulty, display, audio and control settings and its player records.
 - [game_and_player_options PlayerOptions_Reset](../Include/Menu/Items/game_and_player_options.md#playeroptions_reset): Resets a player's options to defaults: controls back to their default values, the controller index kept, and the default name set.
 
-## Include/Menu/Items/player_layouts.h
-
-Page: [Include/Menu/Items/player_layouts](../Include/Menu/Items/player_layouts.md)
-
-- [Include/Menu/Items/player_layouts struct PartnerStatusDescriptor](../Include/Menu/Items/player_layouts.md#struct-partnerstatusdescriptor): Partial view of a descriptor whose text list sits at offset 0x10.
-- [Include/Menu/Items/player_layouts struct PartnerStatusItem](../Include/Menu/Items/player_layouts.md#struct-partnerstatusitem): Partial view of a partner status item whose descriptor sits at offset 0x18.
-- [Include/Menu/Items/player_layouts struct PartnerStatusMenuContext](../Include/Menu/Items/player_layouts.md#struct-partnerstatusmenucontext): Partial view of the partner status menu whose player pointer sits at offset 0x1C.
-
 ## Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.h
 
-Page: [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
+Page: [cmenuprofile_opentimedplayerdialog](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md)
 
-- [Include/Menu/Misc/cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
+- [cmenuprofile_opentimedplayerdialog struct Arg1Struct](../Include/Menu/Misc/cmenuprofile_opentimedplayerdialog.md#struct-arg1struct): Partial view of the menu context of the timed player dialog, with its player at offset 0x1C and controller at 0x20.
 
 ## Include/Menu/Pak/pak_menu_entries.h
 
@@ -3079,17 +3054,12 @@ Page: [built_menu](../Include/Menu/built_menu.md)
 - [built_menu struct MenuBuildEntry](../Include/Menu/built_menu.md#struct-menubuildentry): A live menu entry built from one item (0x28 bytes); `extra` points at its private block.
 - [built_menu struct MenuBuildState](../Include/Menu/built_menu.md#struct-menubuildstate): The menu block: this header, then `count` entries, then the private blocks of the entries that need one.
 
-## Include/Menu/cmenuprofile_opentimedplayerdialog.h
-
-Page: [Include/Menu/cmenuprofile_opentimedplayerdialog](../Include/Menu/cmenuprofile_opentimedplayerdialog.md)
-
-- [Include/Menu/cmenuprofile_opentimedplayerdialog struct MenuCMenuProfileUpdateProfileModeLabel](../Include/Menu/cmenuprofile_opentimedplayerdialog.md#struct-menucmenuprofileupdateprofilemodelabel): Partial view of the profile menu whose owner pointer sits at offset 0x1C.
-
 ## Include/Menu/course.h
 
 Page: [course](../Source/Menu/course.md)
 
-- [course struct CourseSelectionState](../Source/Menu/course.md#struct-courseselectionstate): The German course options screen state.
+- [course struct CourseSelectionState](../Source/Menu/course.md#struct-courseselectionstate): The 32 byte state of the German course options screen, laid out as CourseOptionsScreen.
+- [course Menu_CreateGermanCourseOptions](../Source/Menu/course.md#menu_creategermancourseoptions): Builds the course options screen of the German version.
 
 ## Include/Menu/frame_sequence.h
 
@@ -3115,14 +3085,13 @@ Page: [image_and_display_command_views](../Include/Menu/image_and_display_comman
 
 Page: [levelselect_types](../Include/Menu/levelselect_types.md)
 
-- [levelselect_types struct LevelSelectDescriptor](../Include/Menu/levelselect_types.md#struct-levelselectdescriptor): Partial view of a level select descriptor whose flag word sits at offset 0x2D8.
-- [levelselect_types struct LevelSelectOwner](../Include/Menu/levelselect_types.md#struct-levelselectowner): Partial view of the level select owner whose descriptor pointer sits at offset 0xC.
+- [levelselect_types struct LevelSelectOwner](../Include/Menu/levelselect_types.md#struct-levelselectowner): The head of the live level select menu block, up to its entry pointer.
 
 ## Include/Menu/menu_advancefademeter.h
 
 Page: [menu_advancefademeter](../Include/Menu/menu_advancefademeter.md)
 
-- [menu_advancefademeter struct ObjMenuUpdatePakActionMenu](../Include/Menu/menu_advancefademeter.md#struct-objmenuupdatepakactionmenu): Partial view of the pak action menu whose transition cell sits at offset 0x44.
+- [menu_advancefademeter struct ObjMenuUpdatePakActionMenu](../Include/Menu/menu_advancefademeter.md#struct-objmenuupdatepakactionmenu): A menu widget node as the fade meter reads it, up to its cell pointer.
 - [menu_advancefademeter struct ChoiceMenuState](../Include/Menu/menu_advancefademeter.md#struct-choicemenustate): The state of a choice menu with its slider, label flicker, transition cell and timer, and the next screen.
 
 ## Include/Menu/menu_box.h
@@ -3167,7 +3136,7 @@ Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.
 
 Page: [optioneditstate](../Include/Menu/optioneditstate.md)
 
-- [optioneditstate struct OptionsPakAdjustPackedButtonOption](../Include/Menu/optioneditstate.md#struct-optionspakadjustpackedbuttonoption): Partial view of a packed button option with its flags and its value at offset 0x10.
+- [optioneditstate struct OptionsPakAdjustPackedButtonOption](../Include/Menu/optioneditstate.md#struct-optionspakadjustpackedbuttonoption): The head of the saved game options, up to the gamma word a packed button row adjusts.
 - [optioneditstate struct OptionEditState](../Include/Menu/optioneditstate.md#struct-optioneditstate): Partial view of the model editor state with its text address, selected object, controller, model index and model owner.
 - [optioneditstate struct ModelEditRecord](../Include/Menu/optioneditstate.md#struct-modeleditrecord): One 100-byte model record of the model editor's pack section; the menu edits a field of it by byte position.
 - [optioneditstate struct OptionEditContext](../Include/Menu/optioneditstate.md#struct-optioneditcontext): The model editor's pack section: the record size, the record count and the records.
@@ -3201,7 +3170,7 @@ Page: [pak_load](../Include/Menu/pak_load.md)
 - [pak_load rw_pak_other_note_dialog](../Include/Menu/pak_load.md#rw_pak_other_note_dialog): Returns the dialog shown for a note of another game.
 - [pak_load rw_pak_load_error_dialog](../Include/Menu/pak_load.md#rw_pak_load_error_dialog): Returns the dialog shown when loading failed.
 - [pak_load rw_pak_loaded_profile](../Include/Menu/pak_load.md#rw_pak_loaded_profile): Returns the loaded profile record.
-- [pak_load struct Dialog](../Include/Menu/pak_load.md#struct-dialog): A pak dialog with its entry table, entry count and value.
+- [pak_load struct Dialog](../Include/Menu/pak_load.md#struct-dialog): A pak dialog with its entry table, callbacks, position and value: the definition a menu is built from.
 
 ## Include/Menu/pak_preview_views.h
 
@@ -3236,9 +3205,8 @@ Page: [pak_records](../Include/Menu/pak_records.md)
 
 Page: [player_settings_text](../Include/Menu/player_settings_text.md)
 
-- [player_settings_text struct PlayerOptions](../Include/Menu/player_settings_text.md#struct-playeroptions): A player's option record: the record an owner holds at 0x5D8, or the defaults g_playerPartnerNameFallback.
-- [player_settings_text struct PlayerSettingsTextHolder](../Include/Menu/player_settings_text.md#struct-playersettingstextholder): Partial view of a settings text holder whose owner pointer sits at offset 0x1C.
-- [player_settings_text struct SceneMaskLabelItem](../Include/Menu/player_settings_text.md#struct-scenemasklabelitem): Partial view of a scene mask label item with its flag word at offset 8 and its text table at 0x14.
+- [player_settings_text struct PlayerOptions](../Include/Menu/player_settings_text.md#struct-playeroptions): A player's option record as the settings screens edit it: the record an owner holds at 0x5D8, or the defaults g_playerPartnerNameFallback.
+- [player_settings_text struct MenuPlayerContext](../Include/Menu/player_settings_text.md#struct-menuplayercontext): The head of a live menu block, up to the player the menu belongs to.
 
 ## Include/Menu/playersettings.h
 
@@ -3637,7 +3605,7 @@ Page: [textload_loadtextureframe](../Include/Texture/textload_loadtextureframe.m
 
 Page: [track_drawtrackoverlay](../Include/Track/track_drawtrackoverlay.md)
 
-- [track_drawtrackoverlay struct TrackRequestIds](../Include/Track/track_drawtrackoverlay.md#struct-trackrequestids): Track and variant ids of a request.
+- [track_drawtrackoverlay struct TrackRequestIds](../Include/Track/track_drawtrackoverlay.md#struct-trackrequestids): A trigger record read for the track and variant ids of a request.
 
 ## Include/Ui/Quag/N64_Eng.h
 

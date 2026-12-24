@@ -25,7 +25,6 @@
 #define PLAYER_SETTINGS_ID(id) (id)
 #endif
 
-#define ST ((void **)g_playerSettingsScreen)
 /**
  * Builds the player settings screen and loads player 0's settings into it.
  * @param root Root widget of the screen; it MUST contain the screen's widgets.
@@ -36,30 +35,29 @@
  */
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     g_playerSettingsScreen = (struct StateMenuSelectPlayerSettingsEntry *)Cache_AllocateMemory(100);
-    ST[0] = SmpFade_CreateFadeWidget(PLAYER_SETTINGS_ID(91), PLAYER_SETTINGS_ID(92));
+    g_playerSettingsScreen->menu = SmpFade_CreateFadeWidget(PLAYER_SETTINGS_ID(91), PLAYER_SETTINGS_ID(92));
     SmpButton_WrapButtonWidget(PLAYER_SETTINGS_ID(94));
-    g_playerSettingsScreen->a = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(100), PLAYER_SETTINGS_ID(101));
-    SmpButton_AppendListText(g_playerSettingsScreen->a, g_matchOptionsCursorNormalLabel[0]);
-    SmpButton_AppendListText(g_playerSettingsScreen->a, g_playerSettingsPrimaryListLabels[0]);
-    g_playerSettingsScreen->b = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(97), PLAYER_SETTINGS_ID(99));
-    SmpButton_AppendListText(g_playerSettingsScreen->b, g_toggleListClearLabel[0]);
-    SmpButton_AppendListText(g_playerSettingsScreen->b, g_toggleListSetLabel[0]);
-    g_playerSettingsScreen->c = SmpSlider_CreateSliderWidget(PLAYER_SETTINGS_ID(102), PLAYER_SETTINGS_ID(103), 248);
-    g_playerSettingsScreen->d = SmpSlider_CreateSliderWidget(PLAYER_SETTINGS_ID(106), PLAYER_SETTINGS_ID(107), 248);
-    g_playerSettingsScreen->e = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(104), PLAYER_SETTINGS_ID(105));
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_playerSettingsSecondaryListLabels[0]);
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_playerSettingsTapText[0]);
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_playerSettingsMixedText[0]);
+    g_playerSettingsScreen->controlTypeList = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(100), PLAYER_SETTINGS_ID(101));
+    SmpButton_AppendListText(g_playerSettingsScreen->controlTypeList, g_matchOptionsCursorNormalLabel[0]);
+    SmpButton_AppendListText(g_playerSettingsScreen->controlTypeList, g_playerSettingsPrimaryListLabels[0]);
+    g_playerSettingsScreen->lookSpringList = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(97), PLAYER_SETTINGS_ID(99));
+    SmpButton_AppendListText(g_playerSettingsScreen->lookSpringList, g_toggleListClearLabel[0]);
+    SmpButton_AppendListText(g_playerSettingsScreen->lookSpringList, g_toggleListSetLabel[0]);
+    g_playerSettingsScreen->horizontalSlider = SmpSlider_CreateSliderWidget(PLAYER_SETTINGS_ID(102), PLAYER_SETTINGS_ID(103), 248);
+    g_playerSettingsScreen->verticalSlider = SmpSlider_CreateSliderWidget(PLAYER_SETTINGS_ID(106), PLAYER_SETTINGS_ID(107), 248);
+    g_playerSettingsScreen->weaponSelectList = SmpButton_CreateListWidget(PLAYER_SETTINGS_ID(104), PLAYER_SETTINGS_ID(105));
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_playerSettingsSecondaryListLabels[0]);
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_playerSettingsTapText[0]);
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_playerSettingsMixedText[0]);
     SmpButton_WrapButtonWidget(PLAYER_SETTINGS_ID(96));
-    ST[1] = SmpFlicker_CreateFlickerWidget(PLAYER_SETTINGS_ID(93), 110);
-    ((s32 *)g_playerSettingsScreen)[9] = 3;
-    ((s32 *)g_playerSettingsScreen)[8] = -1;
-    ST[11] = Node_FindWidgetByResourceId(root, PLAYER_SETTINGS_ID(95));
-    ((s32 *)g_playerSettingsScreen)[10] = 0;
+    g_playerSettingsScreen->flickerWidget = SmpFlicker_CreateFlickerWidget(PLAYER_SETTINGS_ID(93), 110);
+    g_playerSettingsScreen->transitionState = 3;
+    g_playerSettingsScreen->nextScreen = -1;
+    g_playerSettingsScreen->numberLabel = Node_FindWidgetByResourceId(root, PLAYER_SETTINGS_ID(95));
+    g_playerSettingsScreen->currentPlayer = 0;
     Player_SelectPlayerSettingsEntry(0);
     return 0;
 }
-#undef ST
 #undef PLAYER_SETTINGS_ID
 #else
 #if defined(VERSION_EU_X)
@@ -68,7 +66,6 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 #define EU_ID(eu, eux) (eu)
 #endif
 
-#define ST ((void **)g_playerSettingsScreen)
 /**
  * Builds the player settings screen with labels in the selected language and loads player 0's settings into it.
  * @param root Root widget of the screen; it MUST contain the screen's widgets.
@@ -80,30 +77,29 @@ s32 Player_InitPlayerSettingsScreen(s32 root) {
 s32 Player_InitPlayerSettingsScreen(s32 root) {
     u8 *settings = (u8 *)&g_gameSettings;
     g_playerSettingsScreen = (struct StateMenuSelectPlayerSettingsEntry *)Cache_AllocateMemory(100);
-    ST[0] = SmpFade_CreateFadeWidget(EU_ID(91, 95), EU_ID(92, 96));
+    g_playerSettingsScreen->menu = SmpFade_CreateFadeWidget(EU_ID(91, 95), EU_ID(92, 96));
     SmpButton_WrapButtonWidget(EU_ID(94, 98));
-    g_playerSettingsScreen->a = SmpButton_CreateListWidget(EU_ID(100, 104), EU_ID(101, 105));
-    SmpButton_AppendListText(g_playerSettingsScreen->a, g_matchOptionsCursorNormalLabelByLanguage[settings[1409]]);
-    SmpButton_AppendListText(g_playerSettingsScreen->a, g_alternateSettingsModeLabels[settings[1409]]);
-    g_playerSettingsScreen->b = SmpButton_CreateListWidget(EU_ID(97, 101), EU_ID(99, 102));
-    SmpButton_AppendListText(g_playerSettingsScreen->b, g_optionsOffLabels[settings[1409]]);
-    SmpButton_AppendListText(g_playerSettingsScreen->b, g_alternateSettingsControlLabels[settings[1409]]);
-    g_playerSettingsScreen->c = SmpSlider_CreateSliderWidget(EU_ID(102, 106), EU_ID(103, 107), 248);
-    g_playerSettingsScreen->d = SmpSlider_CreateSliderWidget(EU_ID(106, 110), EU_ID(107, 111), 248);
-    g_playerSettingsScreen->e = SmpButton_CreateListWidget(EU_ID(104, 108), EU_ID(105, 109));
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_alternateSettingsHandLabels[settings[1409]]);
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_alternateSettingsFinalChoiceLabelsEu[settings[1409]]);
-    SmpButton_AppendListText(g_playerSettingsScreen->e, g_alternateSettingsFinalChoiceLabelsEuX[settings[1409]]);
+    g_playerSettingsScreen->controlTypeList = SmpButton_CreateListWidget(EU_ID(100, 104), EU_ID(101, 105));
+    SmpButton_AppendListText(g_playerSettingsScreen->controlTypeList, g_matchOptionsCursorNormalLabelByLanguage[settings[1409]]);
+    SmpButton_AppendListText(g_playerSettingsScreen->controlTypeList, g_alternateSettingsModeLabels[settings[1409]]);
+    g_playerSettingsScreen->lookSpringList = SmpButton_CreateListWidget(EU_ID(97, 101), EU_ID(99, 102));
+    SmpButton_AppendListText(g_playerSettingsScreen->lookSpringList, g_optionsOffLabels[settings[1409]]);
+    SmpButton_AppendListText(g_playerSettingsScreen->lookSpringList, g_alternateSettingsControlLabels[settings[1409]]);
+    g_playerSettingsScreen->horizontalSlider = SmpSlider_CreateSliderWidget(EU_ID(102, 106), EU_ID(103, 107), 248);
+    g_playerSettingsScreen->verticalSlider = SmpSlider_CreateSliderWidget(EU_ID(106, 110), EU_ID(107, 111), 248);
+    g_playerSettingsScreen->weaponSelectList = SmpButton_CreateListWidget(EU_ID(104, 108), EU_ID(105, 109));
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_alternateSettingsHandLabels[settings[1409]]);
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_alternateSettingsFinalChoiceLabelsEu[settings[1409]]);
+    SmpButton_AppendListText(g_playerSettingsScreen->weaponSelectList, g_alternateSettingsFinalChoiceLabelsEuX[settings[1409]]);
     SmpButton_WrapButtonWidget(EU_ID(96, 100));
-    ST[1] = SmpFlicker_CreateFlickerWidget(EU_ID(93, 97), 110);
-    ((s32 *)g_playerSettingsScreen)[9] = 3;
-    ((s32 *)g_playerSettingsScreen)[8] = -1;
-    ST[11] = Node_FindWidgetByResourceId(root, EU_ID(95, 99));
-    ((s32 *)g_playerSettingsScreen)[10] = 0;
+    g_playerSettingsScreen->flickerWidget = SmpFlicker_CreateFlickerWidget(EU_ID(93, 97), 110);
+    g_playerSettingsScreen->transitionState = 3;
+    g_playerSettingsScreen->nextScreen = -1;
+    g_playerSettingsScreen->numberLabel = Node_FindWidgetByResourceId(root, EU_ID(95, 99));
+    g_playerSettingsScreen->currentPlayer = 0;
     Player_SelectPlayerSettingsEntry(0);
     return 0;
 }
-#undef ST
 #undef EU_ID
 #endif
 
@@ -117,11 +113,11 @@ void Player_SelectPlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
 
     *slot = entryIndex;
-    SmpButton_SelectListEntry(g_playerSettingsScreen->a, g_profileSlotSettingsPrimaryListSelection[entryIndex * 400]);
-    SmpButton_SelectListEntry(g_playerSettingsScreen->b, g_profileSlotSettingsSecondaryListSelection[entryIndex * 400]);
-    SmpSlider_SetSliderItem(g_playerSettingsScreen->c, g_profileSlotSettingsPrimarySliderItem[entryIndex * 400]);
-    SmpSlider_SetSliderItem(g_playerSettingsScreen->d, g_profileSlotSettingsSecondarySliderItem[entryIndex * 400]);
-    SmpButton_SelectListEntry(g_playerSettingsScreen->e, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_playerSettingsScreen->controlTypeList, g_profileSlotSettingsPrimaryListSelection[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_playerSettingsScreen->lookSpringList, g_profileSlotSettingsSecondaryListSelection[entryIndex * 400]);
+    SmpSlider_SetSliderItem(g_playerSettingsScreen->horizontalSlider, g_profileSlotSettingsPrimarySliderItem[entryIndex * 400]);
+    SmpSlider_SetSliderItem(g_playerSettingsScreen->verticalSlider, g_profileSlotSettingsSecondarySliderItem[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_playerSettingsScreen->weaponSelectList, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
 }
 
 /**
@@ -134,12 +130,12 @@ void Player_StorePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
 
     config = (u8 *)&g_playerSettings[entryIndex];
-    g_profileSlotSettingsPrimaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->a);
+    g_profileSlotSettingsPrimaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->controlTypeList);
     do {
-        g_profileSlotSettingsSecondaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->b);
-        g_profileSlotSettingsPrimarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_playerSettingsScreen->c);
-        g_profileSlotSettingsSecondarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_playerSettingsScreen->d);
-        g_profileSlotSettingsExtraListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->e);
+        g_profileSlotSettingsSecondaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->lookSpringList);
+        g_profileSlotSettingsPrimarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_playerSettingsScreen->horizontalSlider);
+        g_profileSlotSettingsSecondarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_playerSettingsScreen->verticalSlider);
+        g_profileSlotSettingsExtraListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_playerSettingsScreen->weaponSelectList);
     } while (0);
     config[123] = g_profileSlotSettingsPrimaryListSelection[entryIndex * 400];
     config[125] = g_profileSlotSettingsSecondaryListSelection[entryIndex * 400];
@@ -171,28 +167,27 @@ s32 Player_OpenAlternatePlayerSettingsScreen(void *window) {
     SmpButton_WrapButtonWidget(ID(454));
     firstList = SmpButton_CreateListWidget(ID(457), ID(458));
     settings = (u8 *)&g_gameSettings;
-    g_alternatePlayerSettingsScreen->listA = firstList;
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listA, g_matchOptionsCursorNormalLabelByLanguage[settings[1409]]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listA, g_alternateSettingsModeLabels[settings[1409]]);
-    g_alternatePlayerSettingsScreen->listB = SmpButton_CreateListWidget(ID(465), ID(466));
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listB, g_optionsOffLabels[settings[1409]]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listB, g_alternateSettingsControlLabels[settings[1409]]);
-    g_alternatePlayerSettingsScreen->panels[0] = SmpSlider_CreateSliderWidget(ID(463), ID(464), 0xFF);
-    g_alternatePlayerSettingsScreen->panels[1] = SmpSlider_CreateSliderWidget(ID(461), ID(462), 0xFF);
-    g_alternatePlayerSettingsScreen->listC = SmpButton_CreateListWidget(ID(459), ID(460));
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listC, g_alternateSettingsHandLabels[settings[1409]]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listC, g_alternateSettingsFinalChoiceLabelsEu[settings[1409]]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listC, g_alternateSettingsFinalChoiceLabelsEuX[settings[1409]]);
+    g_alternatePlayerSettingsScreen->controlTypeList = firstList;
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->controlTypeList, g_matchOptionsCursorNormalLabelByLanguage[settings[1409]]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->controlTypeList, g_alternateSettingsModeLabels[settings[1409]]);
+    g_alternatePlayerSettingsScreen->lookSpringList = SmpButton_CreateListWidget(ID(465), ID(466));
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->lookSpringList, g_optionsOffLabels[settings[1409]]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->lookSpringList, g_alternateSettingsControlLabels[settings[1409]]);
+    g_alternatePlayerSettingsScreen->sliders[0] = SmpSlider_CreateSliderWidget(ID(463), ID(464), 0xFF);
+    g_alternatePlayerSettingsScreen->sliders[1] = SmpSlider_CreateSliderWidget(ID(461), ID(462), 0xFF);
+    g_alternatePlayerSettingsScreen->weaponSelectList = SmpButton_CreateListWidget(ID(459), ID(460));
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->weaponSelectList, g_alternateSettingsHandLabels[settings[1409]]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->weaponSelectList, g_alternateSettingsFinalChoiceLabelsEu[settings[1409]]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->weaponSelectList, g_alternateSettingsFinalChoiceLabelsEuX[settings[1409]]);
     SmpButton_WrapButtonWidget(ID(456));
-    g_alternatePlayerSettingsScreen->window = Node_FindWidgetByResourceId(window, ID(455));
-    g_alternatePlayerSettingsScreen->selection = 0;
+    g_alternatePlayerSettingsScreen->numberLabel = Node_FindWidgetByResourceId(window, ID(455));
+    g_alternatePlayerSettingsScreen->currentPlayer = 0;
     Player_SelectAlternatePlayerSettingsEntry(0);
     return 0;
 }
 #undef ID
 #endif
 #undef PLAYER_SETTINGS_ID
-#undef ST
 #undef EU_ID
 
 /**
@@ -205,11 +200,11 @@ void Player_SelectAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *slot = &g_gameSettings.playerSettings[entryIndex].slot;
 
     *slot = entryIndex;
-    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->listA, g_profileSlotSettingsPrimaryListSelection[entryIndex * 400]);
-    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->listB, g_profileSlotSettingsSecondaryListSelection[entryIndex * 400]);
-    SmpSlider_SetSliderItem(g_alternatePlayerSettingsScreen->panels[0], g_profileSlotSettingsPrimarySliderItem[entryIndex * 400]);
-    SmpSlider_SetSliderItem(g_alternatePlayerSettingsScreen->panels[1], g_profileSlotSettingsSecondarySliderItem[entryIndex * 400]);
-    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->listC, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->controlTypeList, g_profileSlotSettingsPrimaryListSelection[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->lookSpringList, g_profileSlotSettingsSecondaryListSelection[entryIndex * 400]);
+    SmpSlider_SetSliderItem(g_alternatePlayerSettingsScreen->sliders[0], g_profileSlotSettingsPrimarySliderItem[entryIndex * 400]);
+    SmpSlider_SetSliderItem(g_alternatePlayerSettingsScreen->sliders[1], g_profileSlotSettingsSecondarySliderItem[entryIndex * 400]);
+    SmpButton_SelectListEntry(g_alternatePlayerSettingsScreen->weaponSelectList, g_profileSlotSettingsExtraListSelection[entryIndex * 400]);
 }
 
 /**
@@ -222,12 +217,12 @@ void Player_StoreAlternatePlayerSettingsEntry(s32 entryIndex) {
     u8 *config;
 
     config = (u8 *)&g_playerSettings[entryIndex];
-    g_profileSlotSettingsPrimaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->listA);
+    g_profileSlotSettingsPrimaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->controlTypeList);
     do {
-        g_profileSlotSettingsSecondaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->listB);
-        g_profileSlotSettingsPrimarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_alternatePlayerSettingsScreen->panels[0]);
-        g_profileSlotSettingsSecondarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_alternatePlayerSettingsScreen->panels[1]);
-        g_profileSlotSettingsExtraListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->listC);
+        g_profileSlotSettingsSecondaryListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->lookSpringList);
+        g_profileSlotSettingsPrimarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_alternatePlayerSettingsScreen->sliders[0]);
+        g_profileSlotSettingsSecondarySliderItem[entryIndex * 400] = SmpSlider_GetSliderItem(g_alternatePlayerSettingsScreen->sliders[1]);
+        g_profileSlotSettingsExtraListSelection[entryIndex * 400] = SmpButton_GetListSelection(g_alternatePlayerSettingsScreen->weaponSelectList);
     } while (0);
     config[123] = g_profileSlotSettingsPrimaryListSelection[entryIndex * 400];
     config[125] = g_profileSlotSettingsSecondaryListSelection[entryIndex * 400];
@@ -263,13 +258,13 @@ s32 Player_EmptySettingsEntryHook(void) {
  * previous screen when it is -1. Other modes do nothing.
  */
 s32 Player_UpdatePlayerSettingsExit(void) {
-    switch (SmpSlider_GetTransitionMode(((struct MenuStepState *)g_playerSettingsScreen)->menu)) {
+    switch (SmpSlider_GetTransitionMode(g_playerSettingsScreen->menu)) {
     case 3:
         break;
     case 4:
         MarkMenuEventHandled();
-        if (((struct MenuStepState *)g_playerSettingsScreen)->value != -1) {
-            SmXlate_SwitchScreen(((struct MenuStepState *)g_playerSettingsScreen)->value);
+        if (g_playerSettingsScreen->nextScreen != -1) {
+            SmXlate_SwitchScreen(g_playerSettingsScreen->nextScreen);
         } else {
             Menu_ReturnToPreviousScreen();
         }
@@ -294,7 +289,7 @@ s32 Player_EmptySettingsConfirmHook(void) {
  * settings, sets the next screen to -1 and starts the fade out (transition mode 2).
  */
 s32 Player_ConfirmPlayerSettingsEntry(void) {
-    struct MenuStepState *state;
+    StateMenuSelectPlayerSettingsEntry *state;
     MarkMenuEventHandled();
 #if defined(VERSION_DE)
     if (Menu_GetFocusedElementId() == 94) {
@@ -303,9 +298,9 @@ s32 Player_ConfirmPlayerSettingsEntry(void) {
 #elif defined(VERSION_EU_X)
     if (Menu_GetFocusedElementId() == 100) {
 #endif
-        Player_StorePlayerSettingsEntry(((struct MenuStepState *)g_playerSettingsScreen)->item);
+        Player_StorePlayerSettingsEntry(g_playerSettingsScreen->currentPlayer);
         state = g_playerSettingsScreen;
-        state->value = -1;
+        state->nextScreen = -1;
         SmpSlider_SetTransitionMode(state->menu, 2);
     }
     return 0;
@@ -318,11 +313,11 @@ s32 Player_ConfirmPlayerSettingsEntry(void) {
  * @note The shown player's controls are not saved; players stepped away from earlier keep what was saved then.
  */
 s32 Player_CancelPlayerSettingsEntry(void) {
-    struct MenuStepState *state;
+    StateMenuSelectPlayerSettingsEntry *state;
 
     MarkMenuEventHandled();
     state = g_playerSettingsScreen;
-    state->value = -1;
+    state->nextScreen = -1;
     SmpSlider_SetTransitionMode(state->menu, 2);
     return 0;
 }
@@ -343,15 +338,15 @@ s32 Player_SelectNextPlayerSettingsEntry(s32 element, s32 eventId, s32 eventPayl
 
     MarkMenuEventHandled();
     if (buttonState == 1) {
-        Player_StorePlayerSettingsEntry(((struct MenuStepState *)g_playerSettingsScreen)->item);
-        nextItem = ((struct MenuStepState *)g_playerSettingsScreen)->item + 1;
-        ((struct MenuStepState *)g_playerSettingsScreen)->item = nextItem;
+        Player_StorePlayerSettingsEntry(g_playerSettingsScreen->currentPlayer);
+        nextItem = g_playerSettingsScreen->currentPlayer + 1;
+        g_playerSettingsScreen->currentPlayer = nextItem;
         if (nextItem >= 4) {
-            ((struct MenuStepState *)g_playerSettingsScreen)->item = 0;
+            g_playerSettingsScreen->currentPlayer = 0;
         }
-        Player_SelectPlayerSettingsEntry(((struct MenuStepState *)g_playerSettingsScreen)->item);
-        XStdio_FormatBuffer(((struct MenuStepState *)g_playerSettingsScreen)->text, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), ((struct MenuStepState *)g_playerSettingsScreen)->item + 1);
-        ((struct MenuStepState *)g_playerSettingsScreen)->label->text = (void *) (((struct MenuStepState *)g_playerSettingsScreen)->text);
+        Player_SelectPlayerSettingsEntry(g_playerSettingsScreen->currentPlayer);
+        XStdio_FormatBuffer(g_playerSettingsScreen->numberText, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), g_playerSettingsScreen->currentPlayer + 1);
+        g_playerSettingsScreen->numberLabel->text = (void *) (g_playerSettingsScreen->numberText);
         SoundElement_PlayFlatSound(3713);
         return 0;
     }
@@ -374,15 +369,15 @@ s32 Player_SelectPreviousPlayerSettingsEntry(s32 element, s32 eventId, s32 event
 
     MarkMenuEventHandled();
     if (buttonState == 1) {
-        Player_StorePlayerSettingsEntry(((struct MenuStepState *)g_playerSettingsScreen)->item);
-        previousItem = ((struct MenuStepState *)g_playerSettingsScreen)->item - 1;
-        ((struct MenuStepState *)g_playerSettingsScreen)->item = previousItem;
+        Player_StorePlayerSettingsEntry(g_playerSettingsScreen->currentPlayer);
+        previousItem = g_playerSettingsScreen->currentPlayer - 1;
+        g_playerSettingsScreen->currentPlayer = previousItem;
         if (previousItem < 0) {
-            ((struct MenuStepState *)g_playerSettingsScreen)->item = 3;
+            g_playerSettingsScreen->currentPlayer = 3;
         }
-        Player_SelectPlayerSettingsEntry(((struct MenuStepState *)g_playerSettingsScreen)->item);
-        XStdio_FormatBuffer(((struct MenuStepState *)g_playerSettingsScreen)->text, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), ((struct MenuStepState *)g_playerSettingsScreen)->item + 1);
-        ((struct MenuStepState *)g_playerSettingsScreen)->label->text = (void *) (((struct MenuStepState *)g_playerSettingsScreen)->text);
+        Player_SelectPlayerSettingsEntry(g_playerSettingsScreen->currentPlayer);
+        XStdio_FormatBuffer(g_playerSettingsScreen->numberText, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), g_playerSettingsScreen->currentPlayer + 1);
+        g_playerSettingsScreen->numberLabel->text = (void *) (g_playerSettingsScreen->numberText);
         SoundElement_PlayFlatSound(3713);
         return 0;
     }
@@ -430,9 +425,71 @@ s32 Player_DispatchPlayerSettingsEvent(void *eventTarget, s32 eventId, s32 event
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 #if defined(VERSION_DE)
-enum { k_altPlayerSettingsHeadButtonId = 450, k_altPlayerSettingsWindowWidgetId = 451, k_altPlayerSettingsTailButtonId = 452, k_altPlayerSettingsPrimaryListId = 453, k_altPlayerSettingsPrimaryListItemId = 454, k_altPlayerSettingsModeListId = 455, k_altPlayerSettingsModeListItemId = 456, k_altPlayerSettingsSliderBId = 457, k_altPlayerSettingsSliderBChildId = 458, k_altPlayerSettingsSliderAId = 459, k_altPlayerSettingsSliderAChildId = 460, k_altPlayerSettingsToggleListId = 461, k_altPlayerSettingsToggleListItemId = 462 };
+/**
+ * Widget resource ids of the alternate player settings screen.
+ * @behavior Screen setup MUST use the ids of its own build.
+ */
+enum {
+    /** Id of the leading button. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsHeadButtonId = 450,
+    /** Id of the window widget. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsWindowWidgetId = 451,
+    /** Id of the trailing button. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsTailButtonId = 452,
+    /** Id of the control type list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsPrimaryListId = 453,
+    /** Id of the control type list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsPrimaryListItemId = 454,
+    /** Id of the look spring list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsModeListId = 455,
+    /** Id of the look spring list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsModeListItemId = 456,
+    /** Id of the second slider. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderBId = 457,
+    /** Id of the second slider handle. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderBChildId = 458,
+    /** Id of the first slider. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderAId = 459,
+    /** Id of the first slider handle. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderAChildId = 460,
+    /** Id of the weapon selection list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsToggleListId = 461,
+    /** Id of the weapon selection list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsToggleListItemId = 462
+};
 #else
-enum { k_altPlayerSettingsHeadButtonId = 454, k_altPlayerSettingsWindowWidgetId = 455, k_altPlayerSettingsTailButtonId = 456, k_altPlayerSettingsPrimaryListId = 457, k_altPlayerSettingsPrimaryListItemId = 458, k_altPlayerSettingsModeListId = 459, k_altPlayerSettingsModeListItemId = 460, k_altPlayerSettingsSliderBId = 461, k_altPlayerSettingsSliderBChildId = 462, k_altPlayerSettingsSliderAId = 463, k_altPlayerSettingsSliderAChildId = 464, k_altPlayerSettingsToggleListId = 465, k_altPlayerSettingsToggleListItemId = 466 };
+/**
+ * Widget resource ids of the alternate player settings screen.
+ * @behavior Screen setup MUST use the ids of its own build.
+ */
+enum {
+    /** Id of the leading button. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsHeadButtonId = 454,
+    /** Id of the window widget. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsWindowWidgetId = 455,
+    /** Id of the trailing button. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsTailButtonId = 456,
+    /** Id of the control type list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsPrimaryListId = 457,
+    /** Id of the control type list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsPrimaryListItemId = 458,
+    /** Id of the look spring list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsModeListId = 459,
+    /** Id of the look spring list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsModeListItemId = 460,
+    /** Id of the second slider. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderBId = 461,
+    /** Id of the second slider handle. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderBChildId = 462,
+    /** Id of the first slider. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderAId = 463,
+    /** Id of the first slider handle. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsSliderAChildId = 464,
+    /** Id of the weapon selection list. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsToggleListId = 465,
+    /** Id of the weapon selection list item. @behavior MUST match the screen layout. */
+    k_altPlayerSettingsToggleListItemId = 466
+};
 #endif
 
 /**
@@ -449,23 +506,23 @@ s32 Player_BuildItemLabelList(void *parent) {
     g_alternatePlayerSettingsScreen = Cache_AllocateMemory(80);
     SmpButton_WrapButtonWidget(k_altPlayerSettingsHeadButtonId);
     list = SmpButton_CreateListWidget(k_altPlayerSettingsPrimaryListId, k_altPlayerSettingsPrimaryListItemId);
-    g_alternatePlayerSettingsScreen->listA = list;
+    g_alternatePlayerSettingsScreen->controlTypeList = list;
     SmpButton_AppendListText(list, g_matchOptionsCursorNormalLabel[0]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listA, g_playerSettingsPrimaryListLabels[0]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->controlTypeList, g_playerSettingsPrimaryListLabels[0]);
     list = SmpButton_CreateListWidget(k_altPlayerSettingsToggleListId, k_altPlayerSettingsToggleListItemId);
-    g_alternatePlayerSettingsScreen->listB = list;
+    g_alternatePlayerSettingsScreen->lookSpringList = list;
     SmpButton_AppendListText(list, g_toggleListClearLabel[0]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listB, g_toggleListSetLabel[0]);
-    g_alternatePlayerSettingsScreen->panels[0] = SmpSlider_CreateSliderWidget(k_altPlayerSettingsSliderAId, k_altPlayerSettingsSliderAChildId, 0xFF);
-    g_alternatePlayerSettingsScreen->panels[1] = SmpSlider_CreateSliderWidget(k_altPlayerSettingsSliderBId, k_altPlayerSettingsSliderBChildId, 0xFF);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->lookSpringList, g_toggleListSetLabel[0]);
+    g_alternatePlayerSettingsScreen->sliders[0] = SmpSlider_CreateSliderWidget(k_altPlayerSettingsSliderAId, k_altPlayerSettingsSliderAChildId, 0xFF);
+    g_alternatePlayerSettingsScreen->sliders[1] = SmpSlider_CreateSliderWidget(k_altPlayerSettingsSliderBId, k_altPlayerSettingsSliderBChildId, 0xFF);
     list = SmpButton_CreateListWidget(k_altPlayerSettingsModeListId, k_altPlayerSettingsModeListItemId);
-    g_alternatePlayerSettingsScreen->listC = list;
+    g_alternatePlayerSettingsScreen->weaponSelectList = list;
     SmpButton_AppendListText(list, g_playerSettingsSecondaryListLabels[0]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listC, g_playerSettingsTapText[0]);
-    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->listC, g_playerSettingsMixedText[0]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->weaponSelectList, g_playerSettingsTapText[0]);
+    SmpButton_AppendListText(g_alternatePlayerSettingsScreen->weaponSelectList, g_playerSettingsMixedText[0]);
     SmpButton_WrapButtonWidget(k_altPlayerSettingsTailButtonId);
-    g_alternatePlayerSettingsScreen->window = Node_FindWidgetByResourceId(parent, k_altPlayerSettingsWindowWidgetId);
-    g_alternatePlayerSettingsScreen->selection = 0;
+    g_alternatePlayerSettingsScreen->numberLabel = Node_FindWidgetByResourceId(parent, k_altPlayerSettingsWindowWidgetId);
+    g_alternatePlayerSettingsScreen->currentPlayer = 0;
     Player_SelectAlternatePlayerSettingsEntry(0);
     return 0;
 }
@@ -516,7 +573,7 @@ s32 Player_ConfirmAlternatePlayerSettingsEntry(void) {
 #elif defined(VERSION_EU_X)
     if (Menu_GetFocusedElementId() == 460) {
 #endif
-        Player_StoreAlternatePlayerSettingsEntry(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item);
+        Player_StoreAlternatePlayerSettingsEntry(g_alternatePlayerSettingsScreen->currentPlayer);
         Random_SetMenuChoiceResult(Menu_GetPreviousScreenOwner(0) == 22 ? -1 : 11);
         Menu_ReturnToPreviousScreen();
     }
@@ -553,15 +610,15 @@ s32 Player_SelectNextAlternatePlayerSettingsEntry(s32 element, s32 eventId, s32 
 
     MarkMenuEventHandled();
     if (selectionPressed == 1) {
-        Player_StoreAlternatePlayerSettingsEntry(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item);
-        selectedEntry = ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item + 1;
-        ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item = selectedEntry;
+        Player_StoreAlternatePlayerSettingsEntry(g_alternatePlayerSettingsScreen->currentPlayer);
+        selectedEntry = g_alternatePlayerSettingsScreen->currentPlayer + 1;
+        g_alternatePlayerSettingsScreen->currentPlayer = selectedEntry;
         if (selectedEntry >= 4) {
-            ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item = 0;
+            g_alternatePlayerSettingsScreen->currentPlayer = 0;
         }
-        Player_SelectAlternatePlayerSettingsEntry(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item);
-        XStdio_FormatBuffer(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->text, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item + 1);
-        ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->label->text = (void *) (((struct StyleNextState *)g_alternatePlayerSettingsScreen)->text);
+        Player_SelectAlternatePlayerSettingsEntry(g_alternatePlayerSettingsScreen->currentPlayer);
+        XStdio_FormatBuffer(g_alternatePlayerSettingsScreen->numberText, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), g_alternatePlayerSettingsScreen->currentPlayer + 1);
+        g_alternatePlayerSettingsScreen->numberLabel->text = (void *) (g_alternatePlayerSettingsScreen->numberText);
         return 0;
     }
     return 0;
@@ -583,15 +640,15 @@ s32 Player_SelectPreviousAlternatePlayerSettingsEntry(s32 element, s32 eventId, 
 
     MarkMenuEventHandled();
     if (selectionPressed == 1) {
-        Player_StoreAlternatePlayerSettingsEntry(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item);
-        selectedEntry = ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item - 1;
-        ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item = selectedEntry;
+        Player_StoreAlternatePlayerSettingsEntry(g_alternatePlayerSettingsScreen->currentPlayer);
+        selectedEntry = g_alternatePlayerSettingsScreen->currentPlayer - 1;
+        g_alternatePlayerSettingsScreen->currentPlayer = selectedEntry;
         if (selectedEntry < 0) {
-            ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item = 3;
+            g_alternatePlayerSettingsScreen->currentPlayer = 3;
         }
-        Player_SelectAlternatePlayerSettingsEntry(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item);
-        XStdio_FormatBuffer(((struct StyleNextState *)g_alternatePlayerSettingsScreen)->text, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->item + 1);
-        ((struct StyleNextState *)g_alternatePlayerSettingsScreen)->label->text = (void *) (((struct StyleNextState *)g_alternatePlayerSettingsScreen)->text);
+        Player_SelectAlternatePlayerSettingsEntry(g_alternatePlayerSettingsScreen->currentPlayer);
+        XStdio_FormatBuffer(g_alternatePlayerSettingsScreen->numberText, RW_LOCALIZED_TEXT(g_playerSettingsSlotNumberFormat, g_playerSettingsSlotNumberTranslations, g_playerSettingsSlotNumberTranslations, g_languageIndex), g_alternatePlayerSettingsScreen->currentPlayer + 1);
+        g_alternatePlayerSettingsScreen->numberLabel->text = (void *) (g_alternatePlayerSettingsScreen->numberText);
         return 0;
     }
     return 0;
