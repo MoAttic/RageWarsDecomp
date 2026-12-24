@@ -12,7 +12,6 @@
 #include "Render/playermatrix.h"
 #include "Ai/ai_functions.h"
 #include "Fx/target.h"
-#include "Attack/attack.h"
 #include "pickup.h"
 #include "Data/data_address_symbols.h"
 #include "Ai/Nav/Patrol/patrol.h"

@@ -188,7 +188,7 @@ splat-check:
 
 ifeq ($(CHECK),tree)
 check:
-	$(Q)for f in Makefile $(NAME).ld $(LAYOUT_HEADER)/include_asm.h $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml); do test -s $$f || { echo "$$f is missing" >&2; exit 1; }; done
+	$(Q)for f in Makefile $(NAME).ld $(foreach v,$(VERSIONS),$(LAYOUT_VERSIONS)/$(VDIR_$(v))/splat.yaml); do test -s $$f || { echo "$$f is missing" >&2; exit 1; }; done
 else ifeq ($(CHECK),rom)
 check: $(VERSIONS:%=$(LAYOUT_BUILD)/%/$(NAME).z64)
 else

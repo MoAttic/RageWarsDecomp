@@ -35,7 +35,6 @@ extern "C" {
 #endif
 
 #include <Pr/ultratypes.h>
-#include <Pr/os_version.h>
 
 #if defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS)
 

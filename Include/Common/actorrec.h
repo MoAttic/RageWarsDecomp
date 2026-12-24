@@ -136,7 +136,6 @@ typedef struct ObjNavComputeScaledPointCentroid ObjNavComputeScaledPointCentroid
 extern float g_teamMarkerAggressionScale;
 
 struct WeightSource;
-typedef struct WeightSource WeightSource;
 
 
 #include "Common/ballisticparams.h"

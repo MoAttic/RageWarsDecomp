@@ -6,4 +6,7 @@ extern void Items_PrepareMenuReturnUs(void);
 extern void Items_PrepareControllerReturnEuX(void);
 extern void Items_PrepareMenuReturnDe(void);
 extern void Items_PrepareControllerReturn(void);
+
+extern void Items_PrepareMenuReturnEuX(void);
+
 #endif

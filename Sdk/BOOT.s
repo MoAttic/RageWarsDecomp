@@ -1,6 +1,5 @@
-#include "Pr/R4300.h"
+#include "Pr/rcp.h"
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* entry.s */
 /* Origin: probably the game's own boot stub (the file's own header comment says entry.s), not SDK or SN code; its second half is the osMapTLB body inlined. Assembly because it runs before any C environment exists (sets sp, clears the TLB). */

@@ -7,12 +7,10 @@
 struct RegionDesc;
 struct VirtualRegionOwnerState;
 struct BlockVirtualFreeVirtualRegion;
-typedef struct BlockVirtualFreeVirtualRegion BlockVirtualFreeVirtualRegion;
 
 struct VirtualRegionOwnerState;
 
 struct VirtualRegionOwnerState;
-typedef struct VirtualRegionOwnerState VirtualRegionOwnerState;
 
 extern void Virtual_ReleaseVirtualRegion(struct VirtualRegionOwnerState *allocation);
 
@@ -31,7 +29,6 @@ typedef struct NodeVirtualAcquireRecycledPage NodeVirtualAcquireRecycledPage;
 
 
 struct Block10;
-typedef struct Block10 Block10;
 
 union PagerSlotLookupStorage;
 /**
@@ -75,7 +72,6 @@ struct Region;
 struct RegionDesc;
 
 struct RegionDesc;
-typedef struct RegionDesc RegionDesc;
 
 extern void Virtual_AssignVirtualRegion(struct RegionDesc *desc);
 
@@ -142,7 +138,6 @@ struct Region;
 typedef struct Region Region;
 
 struct PagerState;
-typedef struct PagerState PagerState;
 
 
 struct Block10;

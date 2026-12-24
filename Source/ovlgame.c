@@ -26,6 +26,7 @@ struct EffectSlotPool;
 #include "Control/control_cycleactorsnapshotmode.h"
 #include "Ai/player.h"
 #include "Engine/session.h"
+#include "Menu/Items/game.h"
 
 /**
  * Fills the free list of the scene effect pool.

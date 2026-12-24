@@ -2,6 +2,7 @@
 #define ENGINE_VISDATA_H
 #include "types.h"
 #include "Common/vector.h"
+typedef struct Frustum Frustum;
 
 /**
  * Equation of a plane.

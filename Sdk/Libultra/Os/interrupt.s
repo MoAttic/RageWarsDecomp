@@ -1,6 +1,5 @@
-#include "Pr/R4300.h"
+#include "Pr/rcp.h"
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* Origin: libultra (Nintendo N64 SDK, os/ directory), hand assembly in the original SDK. Assembly because it reads and writes CP0 Status. */
 .text

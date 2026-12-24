@@ -96,3 +96,8 @@ char s_NEngWEPURLINText[13] =
 const char k_N64engData[4] =
     "%d\000R";
 #endif
+
+#if defined(VERSION_DE)
+
+__attribute__((section(".data.g_N64engData"))) char g_N64engData[12] = "ATA\\TScredDa";
+#endif

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/textlayermetrics.h"
+typedef struct PlayerMenuResumeActor PlayerMenuResumeActor;
 
 struct Record;
 struct MenuBuildEntry;

@@ -10,7 +10,6 @@
 
 
 struct PakPreview;
-typedef struct PakPreview PakPreview;
 
 
 struct PakMenuSlot;

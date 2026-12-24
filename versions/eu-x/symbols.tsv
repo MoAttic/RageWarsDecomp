@@ -455,7 +455,7 @@ Player_CheckTeamPointWin	0x802283ac	204	func	Source/Ai/playerai.c
 Playerai_UpdateRoundLimits	0x80228478	560	func	Source/Ai/playerai.c
 Playerai_StopInactivePlayerSounds	0x802286a8	432	func	Source/Ai/playerai.c
 Playerai_UpdateViewModelBounds	0x80228858	448	func	Source/Ai/playerai.c
-Playerai_DrawPlayerModelsForView	0x80228a18	412	func	Source/Ai/playerai.c
+Playerai_DrawPlayerModelsForCamera	0x80228a18	412	func	Source/Ai/playerai.c
 Player_DrawMatchCountdown	0x80228bb4	720	func	Source/Ai/playerai.c
 Playerai_ToggleForceMarkerEuropean	0x80228e84	384	func	Source/Ai/playerai.c
 Playerai_ApplyPlayerForces	0x80229004	500	func	Source/Ai/playerai.c
@@ -470,7 +470,7 @@ Playerai_DrawAimMarker	0x80229f68	632	func	Source/Ai/player.c
 Playerai_CreditDamageSource	0x8022a1e0	464	func	Source/Ai/player.c
 Playerai_RotatePlayerPoseBuffers	0x8022a3b0	140	func	Source/Ai/player.c
 Playerai_UpdatePlayerRenderResources	0x8022a43c	164	func	Source/Ai/player.c
-Playerai_DrawPlayersForView	0x8022a4e0	136	func	Source/Ai/player.c
+Playerai_DrawPlayersForCamera	0x8022a4e0	136	func	Source/Ai/player.c
 Playerai_DrawViewPlayer	0x8022a568	112	func	Source/Ai/player.c
 Playerai_UpdateViewPlayerProjection	0x8022a5d8	96	func	Source/Ai/player.c
 Playerai_DrawViewMatchCountdown	0x8022a638	28	func	Source/Ai/player.c
@@ -533,7 +533,7 @@ Playerai_BeginHeldAlternateFire	0x8022baa8	64	func	Source/ai.c
 Playerai_EndHeldAlternateFire	0x8022bae8	72	func	Source/ai.c
 Playerai_FindHighestScoringOtherPlayer	0x8022bb30	132	func	Source/ai.c
 Playerai_GetPlayerCount	0x8022bbb4	16	func	Source/ai.c
-Playerai_HasActiveView	0x8022bbc4	32	func	Source/Ai/player.c
+Playerai_HasActiveCamera	0x8022bbc4	32	func	Source/Ai/player.c
 Player_IsClockPaused	0x8022bbe4	16	func	Source/Ai/player.c
 Playerai_LoadActorModel	0x8022bbf4	176	func	Source/Ai/player.c
 Playerai_UpdateCharacterModel	0x8022bca4	148	func	Source/Ai/player.c
@@ -1316,7 +1316,7 @@ AudioWorld_RecyclePendingSoundsByKey	0x80259978	100	func	Source/Engine/Audio/aud
 AudioWorld_RecyclePendingSoundsByTrack	0x802599dc	100	func	Source/Engine/Audio/audioworld.c
 AudioWorld_RecyclePendingSoundsByFlags	0x80259a40	104	func	Source/Engine/Audio/audioworld.c
 AudioWorld_HasPendingSoundWithKey	0x80259aa8	56	func	Source/Engine/Audio/audioworld.c
-Audio_InsertChannelLink	0x80259ae0	28	func	Source/Engine/Audio/audqueue.c
+Audio_InsertChannelLink	0x80259ae0	28	func	Source/Engine/Audio/audioworld.c
 Channel_ComputeListenerRelativePan	0x80259b00	332	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoicePitchMotion	0x80259c4c	780	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoiceMix	0x80259f58	1124	func	Source/Engine/Audio/channel.c
@@ -3309,7 +3309,7 @@ Gfx_ShutdownFrontendServices	0x804147c4	36	func	Source/Menu/Gfx/init.c
 Gfx_GetConvertedCounterRatio	0x804147f0	76	func	Source/Menu/gfx.c
 Gfx_FormatFloatingPoint	0x80414840	2252	func	Source/Menu/Gfx/printf.c
 Gfx_FormatArgumentList	0x8041510c	3920	func	Source/Menu/Gfx/printf.c
-Gfx_BlinkVideoUnlessBypassed	0x80416060	100	func	Source/Menu/Gfx/video.c
+Gfx_BlinkVideoUnlessBypassed	0x80416060	100	func	Source/Menu/Gfx/combine.c
 Combine_DrawClippedGradientQuad	0x804160d0	4196	func	Source/Menu/Gfx/combine.c
 Combine_SetCombineMode	0x80417134	472	func	Source/Menu/Gfx/combine.c
 Combine_SetPrimitiveVertexMode	0x8041730c	360	func	Source/Menu/Gfx/combine.c
@@ -4075,7 +4075,7 @@ Bound_DrawActorWithRedMenuEffect	0x804441a4	188	func	Source/Ui/Tsmos/Screens/pak
 Items_InvokeHandlerAndClearItemState	0x80444260	72	func	Source/Menu/items.c
 Items_CreateMenu	0x804442a8	288	func	Source/Menu/items.c
 Items_DestroyMenu	0x804443c8	108	func	Source/Menu/items.c
-Items_PrepareMenuReturnEuX	0x80444440	56	func	Source/Menu/Items/items_preparemenureturneux.c
+Items_PrepareMenuReturnEuX	0x80444440	56	func	Source/Menu/Items/return.c
 Items_PrepareControllerReturnEuX	0x80444478	52	func	Source/Menu/Items/return.c
 Player_PartnerStatusZeroHookOne	0x804444ac	8	func	Source/Menu/Items/player.c
 Player_PartnerStatusZeroHookTwo	0x804444b4	8	func	Source/Menu/Items/player.c

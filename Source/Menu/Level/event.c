@@ -1,4 +1,7 @@
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 #include "Menu/event.h"
 
 /* Maps an id from 1 to 33 to the address of its data block, returning 0 for any other id. */

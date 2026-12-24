@@ -1,4 +1,7 @@
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 
 /* UnsignedRemainder: libgcc2 remainder with the VR4300 HI/LO hazards. */
 /* gcc-2.8.1 libgcc2 __umoddi3 compiled in place: the remainder libcall of u64 '%'. */

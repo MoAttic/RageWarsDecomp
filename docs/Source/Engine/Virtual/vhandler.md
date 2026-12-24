@@ -438,6 +438,18 @@ Parameters:
 
 - `req`: Page job.
 
+### Virtual_RegionLifecycleNoOp
+
+```c
+void Virtual_RegionLifecycleNoOp(void);
+```
+
+Region lifecycle hook with no work to do in this version.
+
+Behavior:
+
+- Returns at once and touches no state.
+
 ---
 
 ## Related

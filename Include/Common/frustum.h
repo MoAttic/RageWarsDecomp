@@ -10,7 +10,6 @@ struct Frustum;
 extern f32 Visdata_GetPlaneSegmentFraction(f32 *plane, f32 *segmentStart, f32 *segmentEnd);
 
 struct Frustum;
-typedef struct Frustum Frustum;
 
 
 

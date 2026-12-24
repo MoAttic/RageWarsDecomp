@@ -27,11 +27,9 @@ struct Emitter;
 extern float g_voicePoolInitialUnitScale;
 
 struct ViewChannelUpdateVoicePlayback;
-typedef struct ViewChannelUpdateVoicePlayback ViewChannelUpdateVoicePlayback;
 
 extern float g_distancePitchFactorBounds;
 
 struct Emitter;
-typedef struct Emitter Emitter;
 
 #endif

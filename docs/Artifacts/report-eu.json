@@ -4273,7 +4273,7 @@
           }
         },
         {
-          "name": "Playerai_DrawPlayerModelsForView",
+          "name": "Playerai_DrawPlayerModelsForCamera",
           "size": "412",
           "fuzzy_match_percent": 99.99,
           "metadata": {
@@ -4639,7 +4639,7 @@
           }
         },
         {
-          "name": "Playerai_DrawPlayersForView",
+          "name": "Playerai_DrawPlayersForCamera",
           "size": "136",
           "fuzzy_match_percent": 99.99,
           "metadata": {
@@ -5079,7 +5079,7 @@
           }
         },
         {
-          "name": "Playerai_HasActiveView",
+          "name": "Playerai_HasActiveCamera",
           "size": "32",
           "fuzzy_match_percent": 99.99,
           "metadata": {

@@ -1,7 +1,7 @@
 #include "Audio/acmd.h"
 #include "../../Include/Libultra/Audio/EFFECT_FILTER_STATE.H"
 #include "../../Include/libgultra.h"
-#include "../../Include/al_globals.h"
+#include "Libultra/Audio/synthesizer.h"
 
 f32 _getDelta(ALDelay28 *d, s32 count);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);

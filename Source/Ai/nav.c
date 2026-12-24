@@ -23,7 +23,6 @@
 #include "Game/weaponselect.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
 #include "World/playerai_respawnfragtagplayer.h"
-#include "Attack/attack.h"
 #include "Ai/Nav/wheel.h"
 #include "Behaviour/behaviour.h"
 #include "Frontend/player.h"

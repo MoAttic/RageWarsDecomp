@@ -335,7 +335,7 @@ void Pak_AdjustDebugFarClip(void *first, void *second, void *third) {
  * @param second Menu state.
  * @param third Menu argument.
  */
-void Pak_AdjustDebugFieldOfView(void *first, void *second, void *third) {
+void Pak_AdjustDebugFieldOfViewAngle(void *first, void *second, void *third) {
     Pak_AdjustModelField(first, second, third, 2, 20, 1, 180, (1.0f));
 }
 #endif

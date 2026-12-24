@@ -91,7 +91,6 @@ typedef struct COptions {
     u8 language;
 } COptions;
 struct COptions;
-extern void Items_ResetPlayerSettings(struct CPlayerOptions *player, s8 controller);
 /* The default-name routine sits at different addresses in the PAL and non-PAL builds. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
@@ -135,4 +134,6 @@ extern const char g_gamePersistentData[];
 
 
 extern s32 Player_OpenPlayerDialog(void *entry, struct MenuBuildEntry *holder);
+
+
 #endif

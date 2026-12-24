@@ -5,6 +5,7 @@
 #include "Common/runtime_declarations.h"
 #include "Common/resident_event_handler.h"
 #include "Common/box_contact.h"
+typedef struct WeightSource WeightSource;
 /**
  * Three weights of an attack choice.
  * @behavior Attack selection reads the first, second and third weight from this layout.

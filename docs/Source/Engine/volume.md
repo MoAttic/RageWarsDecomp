@@ -157,10 +157,10 @@ Parameters:
 - `second`: Menu state.
 - `third`: Menu argument.
 
-### Pak_AdjustDebugFieldOfView
+### Pak_AdjustDebugFieldOfViewAngle
 
 ```c
-void Pak_AdjustDebugFieldOfView(void *first, void *second, void *third);
+void Pak_AdjustDebugFieldOfViewAngle(void *first, void *second, void *third);
 ```
 
 Adjusts the field of view of the selected model.

@@ -5,6 +5,10 @@
 #include "Common/audio_context.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
+typedef struct VoiceChannelUpdateVoicePan VoiceChannelUpdateVoicePan;
+typedef struct ViewChannelUpdateVoicePitch ViewChannelUpdateVoicePitch;
+typedef struct Emitter Emitter;
+typedef struct ViewChannelUpdateVoicePlayback ViewChannelUpdateVoicePlayback;
 struct Triple;
 /**
  * Envelope of a sound.

@@ -3,6 +3,11 @@
 #include "Common/sky_layers.h"
 #include "Common/gameplay_camera.h"
 #include "Common/virtual_pager.h"
+typedef struct AnimationInfo AnimationInfo;
+typedef struct Block10 Block10;
+typedef struct PagerState PagerState;
+typedef struct BlockVirtualFreeVirtualRegion BlockVirtualFreeVirtualRegion;
+typedef struct Rotor Rotor;
 struct ResourcePageMapping;
 /**
  * Rotor fields of a sky layer.

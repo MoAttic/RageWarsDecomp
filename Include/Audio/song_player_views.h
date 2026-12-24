@@ -1,6 +1,9 @@
 #ifndef AUDIO_SONG_PLAYER_VIEWS_H
 #define AUDIO_SONG_PLAYER_VIEWS_H
 #include "types.h"
+typedef struct DialogPlaybackPlayer DialogPlaybackPlayer;
+typedef struct DialogGroupPlayer DialogGroupPlayer;
+typedef struct SongHeader SongHeader;
 /**
  * Tempo and volume of a song.
  * @behavior A song starts at the tempo and volume this header holds.

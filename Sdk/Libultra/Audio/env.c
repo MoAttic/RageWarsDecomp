@@ -1,5 +1,4 @@
 #include "../../Include/Libultra.h"
-#include "../../Include/al_globals.h"
 #include "../../Include/VOICE_START_AND_PARAMETER_UPDATE_VIEWS.H"
 #include "../../Include/Libultra/Audio/synthesizer.h"
 #include "Data/Ovl1C/navigation_callback_address.h"
@@ -449,3 +448,4 @@ unsigned int g_ldexpfZeroTail[1] = {
 };
 #endif
 
+__attribute__((section(".rodata.s_audioEnvText"))) const char s_audioEnvText[12] = "audio/env.c";

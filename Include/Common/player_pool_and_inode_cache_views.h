@@ -77,7 +77,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 struct AiProfile;
 
 extern u16 Pfs_SumBytes(u8 *bytes, s32 count);
@@ -109,7 +109,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 
 struct CPlayerPool_t;

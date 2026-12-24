@@ -19,6 +19,5 @@ struct ItemOvlSceneDispatchSelectedEntityKinds {
 struct Level;
 
 struct Level;
-typedef struct Level Level;
 
 #endif

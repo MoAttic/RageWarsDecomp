@@ -32,7 +32,7 @@ struct Shared_CollisionActor {
 
 
 
-typedef struct UnicolCurrentActorRoom UnicolCurrentActorRoom;
+struct UnicolCurrentActorRoom;
 
 
 
@@ -139,7 +139,7 @@ struct Shared_CollisionMoveFrame {
 
 typedef Shared_CollisionActor UnicolActor;
 extern s32 Unicol_MoveActorWithCollision(UnicolActor *actor, CVector3 position, u32 *motionSettings);
-typedef UnicolCurrentActorRoom UnicolCurrentActor;
+typedef struct UnicolCurrentActorRoom UnicolCurrentActor;
 typedef Shared_CollisionProbeState CollisionProbeState;
 extern CollisionProbeState g_playerCollisionProbe;
 typedef Shared_CollisionSurface UnicolSurfaceRecord;

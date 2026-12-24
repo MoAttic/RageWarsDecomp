@@ -31,7 +31,6 @@ extern float g_motionTrackFrameScale;
 struct LocalDecodeRange;
 
 struct LocalDecodeRange;
-typedef struct LocalDecodeRange LocalDecodeRange;
 
 
 
@@ -45,13 +44,11 @@ struct TrackBitarrayExpandCurveSamples;
 struct DecodeArray;
 
 struct BitFieldSource;
-typedef struct BitFieldSource BitFieldSource;
 
 struct BitFieldSource;
 
 
 struct DecodeArray;
-typedef struct DecodeArray DecodeArray;
 
 
 
@@ -63,7 +60,6 @@ extern void Bitarray_ExpandCurveSamples(char **stream, f32 *out, s32 frames);
 
 
 struct PolytrakWordAndTripleRecord;
-typedef struct PolytrakWordAndTripleRecord PolytrakWordAndTripleRecord;
 
 struct Pack;
 /**
@@ -92,12 +88,10 @@ typedef struct Pack Pack;
 
 
 struct MotionPackHeader;
-typedef struct MotionPackHeader MotionPackHeader;
 
 extern float g_motionRotationDecodeLimit;
 
 struct TrackBitarrayExpandCurveSamples;
-typedef struct TrackBitarrayExpandCurveSamples TrackBitarrayExpandCurveSamples;
 
 
 

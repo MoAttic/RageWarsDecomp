@@ -4,7 +4,6 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 struct CollisionSweepWork;
-typedef struct CollisionSweepWork CollisionSweepWork;
 
 
 struct Group;
@@ -24,7 +23,6 @@ extern int Cinema_HasSequenceResource(void);
 struct VectorPair;
 
 struct Group;
-typedef struct Group Group;
 
 
 extern int g_collisionSweepCount;
@@ -37,7 +35,6 @@ extern float g_cinemaSequenceTimeScale;
 
 
 struct VectorPair;
-typedef struct VectorPair VectorPair;
 
 
 

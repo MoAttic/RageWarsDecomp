@@ -3,6 +3,8 @@
 #include "types.h"
 #include "Common/effectcontribution.h"
 #include "Common/sharedplayer.h"
+typedef struct Animator Animator;
+typedef struct Morph Morph;
 
 /**
  * Morph state of a ribbon.

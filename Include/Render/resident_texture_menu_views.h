@@ -4,6 +4,9 @@
 #include "Render/sequence_prompt_state_views.h"
 #include "Common/residentstate.h"
 #include "Engine/simppool.h"
+typedef struct SelectionTextLoadApplyArtsendTextureOverride SelectionTextLoadApplyArtsendTextureOverride;
+typedef struct ResidentEntry ResidentEntry;
+typedef struct ResidentSlot ResidentSlot;
 
 struct FrontendInputSelector;
 

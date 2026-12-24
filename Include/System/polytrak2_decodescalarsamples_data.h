@@ -4,6 +4,13 @@
 #include "Common/localdecoderange.h"
 #include "Common/runtime_declarations.h"
 #include "Common/sharedplayer.h"
+typedef struct PolytrakScalarSampleMetadata PolytrakScalarSampleMetadata;
+typedef struct PolytrakWordAndTripleRecord PolytrakWordAndTripleRecord;
+typedef struct MotionPackHeader MotionPackHeader;
+typedef struct BitFieldSource BitFieldSource;
+typedef struct DecodeArray DecodeArray;
+typedef struct TrackBitarrayExpandCurveSamples TrackBitarrayExpandCurveSamples;
+typedef struct LocalDecodeRange LocalDecodeRange;
 struct BitFieldSource;
 struct DecodeArray;
 struct PolytrakWordAndTripleRecord;

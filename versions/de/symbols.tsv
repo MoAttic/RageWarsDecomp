@@ -454,7 +454,7 @@ Player_CheckTeamPointWin	0x802282ec	204	func	Source/Ai/playerai.c
 Playerai_UpdateRoundLimits	0x802283b8	560	func	Source/Ai/playerai.c
 Playerai_StopInactivePlayerSounds	0x802285e8	432	func	Source/Ai/playerai.c
 Playerai_UpdateViewModelBounds	0x80228798	448	func	Source/Ai/playerai.c
-Playerai_DrawPlayerModelsForView	0x80228958	412	func	Source/Ai/playerai.c
+Playerai_DrawPlayerModelsForCamera	0x80228958	412	func	Source/Ai/playerai.c
 Player_DrawMatchCountdown	0x80228af4	720	func	Source/Ai/playerai.c
 Playerai_ApplyPlayerForces	0x80228dc4	500	func	Source/Ai/playerai.c
 Player_DrawTintedPlayer	0x80228fb8	768	func	Source/ai.c
@@ -468,7 +468,7 @@ Playerai_DrawAimMarker	0x80229d28	632	func	Source/Ai/player.c
 Playerai_CreditDamageSource	0x80229fa0	464	func	Source/Ai/player.c
 Playerai_RotatePlayerPoseBuffers	0x8022a170	140	func	Source/Ai/player.c
 Playerai_UpdatePlayerRenderResources	0x8022a1fc	164	func	Source/Ai/player.c
-Playerai_DrawPlayersForView	0x8022a2a0	136	func	Source/Ai/player.c
+Playerai_DrawPlayersForCamera	0x8022a2a0	136	func	Source/Ai/player.c
 Playerai_DrawViewPlayer	0x8022a328	112	func	Source/Ai/player.c
 Playerai_UpdateViewPlayerProjection	0x8022a398	96	func	Source/Ai/player.c
 Playerai_DrawViewMatchCountdown	0x8022a3f8	28	func	Source/Ai/player.c
@@ -532,7 +532,7 @@ Playerai_BeginHeldAlternateFire	0x8022b984	64	func	Source/ai.c
 Playerai_EndHeldAlternateFire	0x8022b9c4	72	func	Source/ai.c
 Playerai_FindHighestScoringOtherPlayer	0x8022ba0c	132	func	Source/ai.c
 Playerai_GetPlayerCount	0x8022ba90	16	func	Source/ai.c
-Playerai_HasActiveView	0x8022baa0	32	func	Source/Ai/player.c
+Playerai_HasActiveCamera	0x8022baa0	32	func	Source/Ai/player.c
 Player_IsClockPaused	0x8022bac0	16	func	Source/Ai/player.c
 Playerai_LoadActorModel	0x8022bad0	176	func	Source/Ai/player.c
 Playerai_UpdateCharacterModel	0x8022bb80	148	func	Source/Ai/player.c
@@ -864,7 +864,7 @@ Virtual_AcquireRecycledPage	0x8023cc08	204	func	Source/Engine/Virtual/vhandler.c
 Virtual_ReleaseVirtualRegion	0x8023ccd4	256	func	Source/Engine/Virtual/vhandler.c
 Virtual_AssignVirtualRegion	0x8023cdd4	200	func	Source/Engine/Virtual/vhandler.c
 Virtual_FinishPageJob	0x8023ce9c	300	func	Source/Engine/Virtual/vhandler.c
-Virtual_RegionLifecycleNoOp	0x8023cfd0	8	func	Source/Engine/virtual.c
+Virtual_RegionLifecycleNoOp	0x8023cfd0	8	func	Source/Engine/Virtual/vhandler.c
 CCollision_IntegrateGravityAndDrag	0x8023cfe0	376	func	Source/Engine/Unicol/collide.c
 CCollision_TraceActorMotion	0x8023d158	552	func	Source/Engine/Unicol/collide.c
 CCollision_ApplyMotionResponse	0x8023d380	1824	func	Source/Engine/Unicol/collide.c
@@ -1315,7 +1315,7 @@ AudioWorld_RecyclePendingSoundsByKey	0x80259988	100	func	Source/Engine/Audio/aud
 AudioWorld_RecyclePendingSoundsByTrack	0x802599ec	100	func	Source/Engine/Audio/audioworld.c
 AudioWorld_RecyclePendingSoundsByFlags	0x80259a50	104	func	Source/Engine/Audio/audioworld.c
 AudioWorld_HasPendingSoundWithKey	0x80259ab8	56	func	Source/Engine/Audio/audioworld.c
-Audio_InsertChannelLink	0x80259af0	28	func	Source/Engine/Audio/audqueue.c
+Audio_InsertChannelLink	0x80259af0	28	func	Source/Engine/Audio/audioworld.c
 Channel_ComputeListenerRelativePan	0x80259b10	332	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoicePitchMotion	0x80259c5c	780	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoiceMix	0x80259f68	1124	func	Source/Engine/Audio/channel.c
@@ -3307,7 +3307,7 @@ Gfx_ShutdownFrontendServices	0x80414384	36	func	Source/Menu/Gfx/init.c
 Gfx_GetNormalizedCounter	0x804143b0	76	func	Source/Menu/gfx.c
 Gfx_FormatFloatingPoint	0x80414400	2252	func	Source/Menu/Gfx/printf.c
 Gfx_FormatArgumentList	0x80414ccc	3920	func	Source/Menu/Gfx/printf.c
-Gfx_BlinkVideoUnlessBypassed	0x80415c20	100	func	Source/Menu/Gfx/video.c
+Gfx_BlinkVideoUnlessBypassed	0x80415c20	100	func	Source/Menu/Gfx/combine.c
 Combine_DrawClippedGradientQuad	0x80415c90	4196	func	Source/Menu/Gfx/combine.c
 Combine_SetCombineMode	0x80416cf4	472	func	Source/Menu/Gfx/combine.c
 Combine_SetPrimitiveVertexMode	0x80416ecc	360	func	Source/Menu/Gfx/combine.c
@@ -4013,7 +4013,7 @@ Initial_OpenTrackPreviewMenu	0x8043ecc4	132	func	Source/Multi/initial.c
 Initial_ReturnSuccess	0x8043ed48	8	func	Source/Multi/initial.c
 Initial_RequestSessionTransition	0x8043ed50	40	func	Source/Multi/initial.c
 Initial_OpenInitialDialog	0x8043ed78	44	func	Source/Multi/initial.c
-Items_ResetGameOverTimer	0x8043edb0	44	func	Source/Menu/Items/gameover.c
+Items_ResetGameOverTimer	0x8043edb0	44	func	Source/Menu/Items/game.c
 Multi_CompleteGameOverDelay	0x8043eddc	72	func	Source/multi.c
 Multi_DecreaseGameOverTimer	0x8043ee24	56	func	Source/multi.c
 Multi_DrawPlayerItemAvailability	0x8043ee60	480	func	Source/Multi/item.c

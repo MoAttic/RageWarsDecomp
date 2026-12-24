@@ -11,7 +11,6 @@
 struct SplineSource;
 struct Pack;
 struct TriggerStateBitDescriptor;
-extern CVector3 Menu_GetTrackStartEye(void);
 
 
 
@@ -81,7 +80,6 @@ typedef struct Spline Spline;
 struct TrackOverlayNamedEntry;
 typedef struct TrackOverlayNamedEntry TrackOverlayNamedEntry;
 
-extern CVector3 Menu_GetTrackStartTarget(void);
 
 struct SplineNode;
 /**
@@ -108,7 +106,6 @@ struct Spline {
     SplineNode nodes[1];
 };
 
-extern f32 Menu_GetTrackDuration(void);
 
 struct TrackTimedItemEvent;
 typedef struct TrackTimedItemEvent TrackTimedItemEvent;
@@ -133,10 +130,8 @@ extern void *CTrackResource_GetRecordPayload(void *value);
 
 
 
-extern void *Menu_GetTrackCues(void);
 
 
-extern s32 Menu_GetTrackClipCount(void);
 
 
 
@@ -167,5 +162,4 @@ typedef union SplineSourceCursor { struct SplineSource *header; CVector3 *points
 
 extern char g_Track_BuildTrackResourceSplinesAddress[];
 extern const char s_cinemaText[];
-extern void *Menu_GetTrackClip(s32);
 #endif

@@ -24,7 +24,6 @@
 #include <Pr/mbi.h>
 #include <Pr/ultratypes.h>
 #include <Pr/sptask.h>
-#include <Pr/os_version.h>
 
 #ifndef MAX
 #define MAX(a,b) (((a)>(b))?(a):(b))

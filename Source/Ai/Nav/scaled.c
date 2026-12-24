@@ -10,7 +10,6 @@
 #include "Ai/Nav/roam.h"
 #include "Ai/Nav/targetfollow.h"
 #include "Ai/Nav/wheel.h"
-#include "Attack/attack.h"
 #include "Fx/target.h"
 #include "pickup.h"
 #include "Ai/nav_behavior_callback_rows.h"

@@ -7,7 +7,6 @@
 
 struct ScalarSampleOutput;
 struct ScalarSampleOutput;
-typedef struct ScalarSampleOutput ScalarSampleOutput;
 
 struct ScalarSampleOutput;
 
@@ -19,7 +18,6 @@ struct Stream;
 typedef struct Stream Stream;
 
 struct PackedCurveSegment;
-typedef struct PackedCurveSegment PackedCurveSegment;
 
 
 
@@ -49,7 +47,6 @@ struct Stream {
 struct ScalarSampleDecodeState;
 
 struct Curve;
-typedef struct Curve Curve;
 
 
 
@@ -61,12 +58,10 @@ extern double g_trackSectionUnsignedConversionBias;
 
 
 struct ScalarSampleDecodeState;
-typedef struct ScalarSampleDecodeState ScalarSampleDecodeState;
 
 struct Poly;
 
 struct Poly;
-typedef struct Poly Poly;
 
 struct Curve;
 

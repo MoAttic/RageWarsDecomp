@@ -1,6 +1,5 @@
-#include "Pr/R4300.h"
+#include "Pr/rcp.h"
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* pfs_setwatchpoint.s */
 /* Origin: probably SN Systems libsn/libgultra debugger support (header comment says pfs_setwatchpoint.s); same body as libsn/setwatchpoint.s. Assembly because it writes CP0 WatchLo/WatchHi. The version-specific lead-in words below appear to be neighbouring bytes of the original object, not part of the routine. */

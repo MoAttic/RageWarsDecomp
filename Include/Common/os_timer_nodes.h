@@ -40,5 +40,4 @@ struct ThreadNode;
 typedef struct ThreadNode ThreadNode;
 
 struct TimerInterruptNode;
-typedef struct TimerInterruptNode TimerInterruptNode;
 #endif

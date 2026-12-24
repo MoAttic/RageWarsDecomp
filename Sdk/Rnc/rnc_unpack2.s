@@ -1,5 +1,4 @@
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* Origin: probably Rob Northen Compression (RNC ProPack) unpacker, hand assembly in the original RNC decoder as linked into the game; exact RNC source file name not known. Assembly because it is the entry wrapper around the hand-written decoder and uses an address alias trick (low and kseg1 entry). */
 .text

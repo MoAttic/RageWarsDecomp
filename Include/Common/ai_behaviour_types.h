@@ -2,6 +2,7 @@
 #ifndef COMMON_AI_BEHAVIOUR_TYPES_H
 #define COMMON_AI_BEHAVIOUR_TYPES_H
 #include "types.h"
+typedef struct Behaviour Behaviour;
 #include "Common/brain.h"
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
@@ -61,7 +62,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct Behaviour;
 /**

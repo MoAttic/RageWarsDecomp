@@ -1,7 +1,7 @@
 #include "Libgultra/__INITCHANSTATE.H"
-#include "al_globals.h"
 #include "Libultra.h"
 #include "Common/alsequenceplayer.h"
+#include "Libultra/Audio/synthesizer.h"
 
 /* seqplayer_2.c */
  /* 2147483648.0f */

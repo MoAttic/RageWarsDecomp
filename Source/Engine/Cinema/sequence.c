@@ -76,6 +76,7 @@ void CCinema_ResetSequenceContext(void)
 /* CCINEMA_UPDATESEQUENCE.CPP */
 
 #include "Common/viewflags.h"
+#include "Menu/track_angles.h"
 
 /**
  * Starts the cinema scene of the current sequence once.

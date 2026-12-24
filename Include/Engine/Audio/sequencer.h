@@ -8,6 +8,8 @@
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
 #include "Common/music_track_volume.h"
+typedef struct MusicStopState MusicStopState;
+typedef struct MusicFadeState MusicFadeState;
 
 /**
  * Fade state of a music track.

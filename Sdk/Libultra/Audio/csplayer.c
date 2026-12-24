@@ -2,7 +2,7 @@
 #include "../../Include/Libgultra/__INITCHANSTATE.H"
 #include "../../Include/libgultra.h"
 #include "../../Include/Libultra.h"
-#include "../../Include/al_globals.h"
+#include "Libultra/Audio/synthesizer.h"
 
 extern s16 __vsVol(ALVoiceState *, ALSeqPlayer *);
 

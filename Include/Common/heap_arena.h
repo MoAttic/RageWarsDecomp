@@ -19,10 +19,8 @@ struct EntryList;
 struct CacheEvictionEntry;
 
 struct HeapArena_Heap;
-typedef struct HeapArena_Heap HeapArena_Heap;
 
 struct EntryList;
-typedef struct EntryList EntryList;
 
 
 struct CacheHashEntry;
@@ -71,7 +69,6 @@ struct CacheHashEntry {
 
 
 struct HeapFreeBlockList;
-typedef struct HeapFreeBlockList HeapFreeBlockList;
 
 
 struct HeapAllocationBlock;

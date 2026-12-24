@@ -886,3 +886,13 @@ f32 g_pagerSlotFill = 1.5629761f;
 #elif defined(VERSION_US_REV1)
 f32 g_pagerSlotFill = 1.5668863f;
 #endif
+
+#if defined(VERSION_DE)
+/**
+ * Region lifecycle hook with no work to do in this version.
+ *
+ * @behavior Returns at once and touches no state.
+ */
+void Virtual_RegionLifecycleNoOp(void) {
+}
+#endif

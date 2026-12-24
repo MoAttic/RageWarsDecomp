@@ -1,7 +1,6 @@
 #include "Frontend/archivedata.h"
 #include "Menu/menu_advancefademeter.h"
 #include "Scene/cache_allocateresourceat.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "Ui/smp_slider.h"
 #include "Menu/Choice/menu_advancefademeter_symbols.h"
 #include "Menu/choice.h"

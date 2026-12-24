@@ -2,6 +2,7 @@
 #define GAME_WEAPONSELECT_H
 #include "types.h"
 #include "Common/weapon_select_brain.h"
+typedef struct WeaponSelectBrain WeaponSelectBrain;
 struct Player;
 /**
  * Brain fields used to select a weapon.

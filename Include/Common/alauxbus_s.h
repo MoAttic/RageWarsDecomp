@@ -126,10 +126,8 @@ typedef struct ALSynth4C ALSynth4C;
 
 
 struct PVoice_s;
-typedef struct PVoice_s PVoice_s;
 
 struct ALEnvMixer4C;
-typedef struct ALEnvMixer4C ALEnvMixer4C;
 
 struct Opaque_ALVoice_s;
 struct PVoice_s;

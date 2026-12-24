@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/rotation_extraction.h"
 #include "Common/matrixrecord.h"
+typedef struct RotationMatrixWords RotationMatrixWords;
 struct MatrixRecord;
 struct Matrix;
 struct Matrix3x4;

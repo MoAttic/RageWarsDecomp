@@ -10,6 +10,7 @@
 #include "Common/shared_debugfield.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Common/menu_ui_providers.h"
+typedef struct SourceWeaponApplyScaledSideYaw SourceWeaponApplyScaledSideYaw;
 extern float g_weaponSpinClampedFeedback;
 
 struct WeaponFireState;

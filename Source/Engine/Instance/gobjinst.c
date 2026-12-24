@@ -4493,3 +4493,5 @@ const char s_animModelIndexText[17] =
 const char s_animatedModelText[15] =
     "animated model\000";
 #endif
+
+int g_actorRootMotionSampleCount = 0;

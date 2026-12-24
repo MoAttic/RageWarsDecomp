@@ -5,6 +5,12 @@
 #include "Common/trigger_and_float_value_operations.h"
 #include "Common/level.h"
 #include "Common/note_state.h"
+typedef struct SceneTriggerQueueOwner SceneTriggerQueueOwner;
+typedef struct PieceGroup PieceGroup;
+typedef struct ParticleEffectRelocationFrame ParticleEffectRelocationFrame;
+typedef struct Ent Ent;
+typedef struct SceneFrameItemBank SceneFrameItemBank;
+typedef struct Level Level;
 struct ItemOvlSceneDispatchSelectedEntityKinds;
 struct SceneTriggerQueueOwner;
 /**

@@ -3,6 +3,7 @@
 #include "Common/numberpadscreen.h"
 #include "Common/struct_fade_meter_record.h"
 #include "Menu/choice.h"
+typedef struct ObjMenuUpdatePakActionMenu ObjMenuUpdatePakActionMenu;
 extern s32 SmpSlider_GetTransitionMode(s32);
 /**
  * Partial view of the pak action menu whose transition cell sits at offset 0x44.

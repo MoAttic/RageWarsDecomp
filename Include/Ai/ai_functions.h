@@ -78,4 +78,7 @@ struct NavigationSearchNode;
 void Portal_SearchPath(CNavData *graph, struct NavigationSearchNode *start);
 struct CNavData_t;
 int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
+
+s32 UpdateCloseAttack(void *brainAddress);
+
 #endif

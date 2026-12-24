@@ -11,4 +11,7 @@ extern s32 Combine_LoadPalette(s32 bits, void *palette);
 extern void Combine_BindImageTexture(struct Texture *image);
 extern void Combine_DrawClippedImageRectangle(f32 x, f32 y, f32 unusedDepth, f32 width, f32 height, f32 startU, f32 startV, f32 endU, f32 endV, u32 color);
 extern void Combine_DrawTextureRectangleChunks(s32 x0, s32 y0, s32 x1, s32 y1, f32 startU, f32 startV, f32 endU, f32 endV);
+
+extern void Gfx_BlinkVideoUnlessBypassed(s32 bypass);
+
 #endif

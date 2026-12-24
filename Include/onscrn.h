@@ -2,6 +2,7 @@
 #define ONSCRN_H
 #include "Common/small_records.h"
 #include "Common/hud_effects.h"
+typedef struct LoadedImageTable LoadedImageTable;
 
 
 

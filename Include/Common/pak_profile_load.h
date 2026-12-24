@@ -23,10 +23,9 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct MenuPakBeginProfileLoad;
-typedef struct MenuPakBeginProfileLoad MenuPakBeginProfileLoad;
 
 
 struct DialogPlayerState;
@@ -71,10 +70,10 @@ struct PakRecord {
 
 
 struct MenuPakConfirmProfileOrDeleteNote;
-typedef struct MenuPakConfirmProfileOrDeleteNote MenuPakConfirmProfileOrDeleteNote;
 
 struct PakRecord;
 typedef struct PakRecord PakRecord;
 
 #include "Menu/Pak/note.h"
+typedef struct OwnerPakBeginProfileLoad OwnerPakBeginProfileLoad;
 #endif

@@ -3,6 +3,9 @@
 #include "Frontend/frontend.h"
 #include "types.h"
 #include "Common/runtime_declarations.h"
+typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageReleaseTimers;
+typedef struct ResourceFrontendUpdateImageReleaseTimers ResourceFrontendUpdateImageReleaseTimers;
+typedef struct ArchiveOwnedImageEntry ArchiveOwnedImageEntry;
 
 
 extern void Node_SkipResourceOperation(void);

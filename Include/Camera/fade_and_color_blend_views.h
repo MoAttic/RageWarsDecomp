@@ -2,6 +2,9 @@
 #define CAMERA_FADE_AND_COLOR_BLEND_VIEWS_H
 #include "Common/viewflags.h"
 #include "Common/sharedplayer.h"
+typedef struct LensFlareEffectState LensFlareEffectState;
+typedef struct ThreeChannels ThreeChannels;
+typedef struct Overlay Overlay;
 struct Overlay;
 /* XYZ minimum and maximum bounds, copied as a single record. */
 /**

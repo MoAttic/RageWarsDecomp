@@ -72,7 +72,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct Body;
 struct Character;
@@ -96,7 +96,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 /* This transition uses the canonical player record; its original fields have identical offsets. */
 
 struct Character;
@@ -147,7 +147,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 /* Movement and transition share the canonical player record. */
 
 struct BodyPlayerUpdateFloatingState;
@@ -186,7 +186,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 
 extern float g_playerDebugThrowHeadingOffset;
@@ -347,7 +347,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct Shared_HudOwner;
 /**
@@ -493,11 +493,11 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 extern float g_playerFlyRiseAcceleration;
 
-struct View;
+struct PlayerCamera;
 
 struct BodyWeaponsUpdatePlayerCamera;
 typedef struct BodyWeaponsUpdatePlayerCamera BodyWeaponsUpdatePlayerCamera;
@@ -547,7 +547,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 extern float g_playerFlyReverseSpeedScale;
 
@@ -572,7 +572,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 
 
@@ -610,6 +610,7 @@ extern float g_playerFlyFallAcceleration;
 
 
 #include "Weapons/aim_types.h"
+typedef struct Shared_HudOwner Shared_HudOwner;
 
 
 

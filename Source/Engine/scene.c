@@ -490,6 +490,7 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
 
 
 #include "Portal/portal__player.h"
+#include "Menu/track_angles.h"
 struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
 
 

@@ -25,7 +25,29 @@
 extern "C" {
 #endif
 
-#include "os.h"
+#include "Pr/os_thread.h"
+#include "Pr/os_message.h"
+#include "Pr/os_exception.h"
+#include "Pr/os_tlb.h"
+#include "Pr/os_pi.h"
+#include "Pr/os_vi.h"
+#include "Pr/os_ai.h"
+#include "Pr/os_time.h"
+#include "Pr/os_cont.h"
+#include "Pr/os_pfs.h"
+#include "Pr/os_gbpak.h"
+#include "Pr/os_voice.h"
+#include "Pr/os_cache.h"
+#include "Pr/os_debug.h"
+#include "Pr/os_system.h"
+#include "Pr/os_eeprom.h"
+#include "Pr/os_flash.h"
+#include "Pr/os_host.h"
+#include "Pr/os_convert.h"
+#include "Pr/os_rdp.h"
+#include "Pr/os_motor.h"
+#include "Pr/os_libc.h"
+#include "Pr/ultratypes.h"
 
 #if defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS)
 

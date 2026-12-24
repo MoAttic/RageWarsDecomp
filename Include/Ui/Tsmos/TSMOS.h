@@ -1,6 +1,7 @@
 #ifndef UI_TSMOS_TSMOS_H
 #define UI_TSMOS_TSMOS_H
 #include "types.h"
+typedef struct StatePair StatePair;
 extern u8 g_Level_GetScreenEventTableAddress[];
 extern char s_frontendResourceArchiveNameEuX[];
 

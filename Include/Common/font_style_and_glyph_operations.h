@@ -6,7 +6,6 @@
 extern void OnScreen_LoadTextTileModeOne(void);
 
 struct LoadedImageTable;
-typedef struct LoadedImageTable LoadedImageTable;
 
 
 
@@ -29,7 +28,6 @@ extern void OnScreen_LoadTextTileModeTwo(void);
 extern float g_maskedImageTextureCoordinateScale;
 
 struct COverlay;
-typedef struct COverlay COverlay;
 
 struct COverlay;
 

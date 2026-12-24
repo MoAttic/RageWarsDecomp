@@ -176,7 +176,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 struct ControllerProfile;
 
 extern float g_barrelApproachClearance;
@@ -227,7 +227,6 @@ struct MenuBuildState;
 extern s32 Menu_StepValue(struct MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap);
 
 
-extern void Menu_ProcessTrackItemEvents(void);
 
 
 extern void SmpFade_RegisterFadeClass(void);

@@ -9,6 +9,7 @@ extern int g_controllerPakState[];
 #include "Common/runtime_declarations.h"
 #include "Common/sharedplayer.h"
 #include "Engine/rumble.h"
+typedef struct ActorList ActorList;
 
 /**
  * Counters of one controller button.

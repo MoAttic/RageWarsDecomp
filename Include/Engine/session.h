@@ -434,6 +434,7 @@ extern void CCredits_UpdateScroll(void *);
 extern void SetN64_StartBootstrapThread(s32 *session);
 extern void SetN64_StartGameThreadAndIdle(s32 *gameSession, s32 threadArgument);
 #include "types.h"
+typedef struct IntegerStateB0 IntegerStateB0;
 
 extern s16 Ovlgame_InitializeControllerSession(void);
 #endif

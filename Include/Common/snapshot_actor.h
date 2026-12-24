@@ -77,7 +77,6 @@ extern void Control_EnableAllControllerPaks(void);
 extern void Control_CycleActorSnapshotMode(void);
 
 struct ActorList;
-typedef struct ActorList ActorList;
 
 extern void Control_ResetControllerProfiles(void);
 

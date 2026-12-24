@@ -1833,7 +1833,7 @@ Page: [sharedplayer](../Include/Common/sharedplayer.md)
 - [sharedplayer struct Shared_Emitter](../Include/Common/sharedplayer.md#struct-shared_emitter): No docblock yet.
 - [sharedplayer struct Shared_Effect](../Include/Common/sharedplayer.md#struct-shared_effect): No docblock yet.
 - [sharedplayer struct Record](../Include/Common/sharedplayer.md#struct-record): No docblock yet.
-- [sharedplayer struct View](../Include/Common/sharedplayer.md#struct-view): No docblock yet.
+- [sharedplayer struct PlayerCamera](../Include/Common/sharedplayer.md#struct-playercamera): No docblock yet.
 - [sharedplayer struct Shared_Body](../Include/Common/sharedplayer.md#struct-shared_body): No docblock yet.
 - [sharedplayer struct Shared_Input](../Include/Common/sharedplayer.md#struct-shared_input): No docblock yet.
 - [sharedplayer struct Shared_Slot](../Include/Common/sharedplayer.md#struct-shared_slot): No docblock yet.
@@ -3087,6 +3087,12 @@ Page: [built_menu](../Include/Menu/built_menu.md)
 Page: [Include/Menu/cmenuprofile_opentimedplayerdialog](../Include/Menu/cmenuprofile_opentimedplayerdialog.md)
 
 - [Include/Menu/cmenuprofile_opentimedplayerdialog struct MenuCMenuProfileUpdateProfileModeLabel](../Include/Menu/cmenuprofile_opentimedplayerdialog.md#struct-menucmenuprofileupdateprofilemodelabel): Partial view of the profile menu whose owner pointer sits at offset 0x1C.
+
+## Include/Menu/course.h
+
+Page: [course](../Source/Menu/course.md)
+
+- [course struct CourseSelectionState](../Source/Menu/course.md#struct-courseselectionstate): The German course options screen state.
 
 ## Include/Menu/frame_sequence.h
 

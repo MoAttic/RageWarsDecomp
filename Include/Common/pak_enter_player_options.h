@@ -2,6 +2,7 @@
 #define COMMON_PAK_ENTER_PLAYER_OPTIONS_H
 #include "types.h"
 #include "Common/aiprofile.h"
+typedef struct ActorPakEnterPlayerOptions ActorPakEnterPlayerOptions;
 extern const float g_multiplayerNameEntryTimingLimits;
 
 
@@ -21,7 +22,6 @@ struct ActorPakEnterPlayerOptions;
 struct PlayerOptionsEntry;
 
 struct PlayerOptionsEntry;
-typedef struct PlayerOptionsEntry PlayerOptionsEntry;
 
 
 struct Spinner;
@@ -39,7 +39,6 @@ struct NameEditMenuContext;
 
 
 struct NameSpinnerEntry;
-typedef struct NameSpinnerEntry NameSpinnerEntry;
 
 struct LocalizedInputState;
 /**
@@ -53,7 +52,6 @@ struct LocalizedInputState {
 extern float g_multiplayerNameCursorWidthScale;
 
 struct StyleMultiDrawNameCursor;
-typedef struct StyleMultiDrawNameCursor StyleMultiDrawNameCursor;
 
 struct PlayerNameTextEntry;
 typedef struct PlayerNameTextEntry PlayerNameTextEntry;
@@ -62,7 +60,6 @@ struct Spinner;
 
 
 struct NameSpinnerMenu;
-typedef struct NameSpinnerMenu NameSpinnerMenu;
 
 struct LocalizedInputState;
 typedef struct LocalizedInputState LocalizedInputState;
@@ -71,7 +68,6 @@ typedef struct LocalizedInputState LocalizedInputState;
 struct PlayerNameTextEntry;
 
 struct NameEditMenuContext;
-typedef struct NameEditMenuContext NameEditMenuContext;
 
 struct Field;
 

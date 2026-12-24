@@ -5,6 +5,7 @@
 #include "Common/results.h"
 #include "Common/sessionhandlerrow.h"
 #include "Common/audio_voice_allocation.h"
+typedef struct Inner Inner;
 struct LevelActor;
 struct Player;
 struct CAnimPool;

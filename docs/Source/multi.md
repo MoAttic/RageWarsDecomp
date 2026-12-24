@@ -44,6 +44,6 @@ Returns: Always 0.
 
 ## Related
 
-- Uses: none
+- Uses: [navigation_graph](../Include/Common/navigation_graph.md), [particle_lighting](../Include/Common/particle_lighting.md), [sharedplayer](../Include/Common/sharedplayer.md), [types](../Include/types.md)
 - Used By: none
 - Related Blobs: none

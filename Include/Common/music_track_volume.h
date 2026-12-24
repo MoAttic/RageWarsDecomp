@@ -21,14 +21,12 @@ extern float g_musicFadeGainStep;
 
 
 struct MusicFadeState;
-typedef struct MusicFadeState MusicFadeState;
 
 extern float g_sequencerInitialVolumeScale;
 
 struct Track;
 
 struct MusicStopState;
-typedef struct MusicStopState MusicStopState;
 
 
 

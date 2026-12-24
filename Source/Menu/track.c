@@ -15,6 +15,7 @@
 #include "Common/track_spline.h"
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/ppdecom.h"
+#include "Menu/track_angles.h"
 
 /**
  * Computes the second derivatives of a natural cubic spline.

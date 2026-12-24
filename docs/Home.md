@@ -556,7 +556,6 @@
   - [tengine](Source/Engine/tengine.md): 0 types, 3 functions
   - [textload](Source/Engine/textload.md): 1 type, 28 functions
   - [trigger_links](Source/Engine/trigger_links.md): 1 type, 21 functions
-  - [virtual](Source/Engine/virtual.md): 0 types, 1 function
   - [visdata](Source/Engine/visdata.md): 2 types, 6 functions
   - [visdata_decoderegiongrid](Source/Engine/visdata_decoderegiongrid.md): 0 types, 17 functions
   - [volume](Source/Engine/volume.md): 0 types, 58 functions
@@ -568,8 +567,7 @@
     - [AUDIOMGR](Source/Engine/Audio/AUDIOMGR.md): 1 type, 5 functions
     - [RAXPlayer](Source/Engine/Audio/RAXPlayer.md): 1 type, 9 functions
     - [T2SoundElement](Source/Engine/Audio/T2SoundElement.md): 0 types, 32 functions
-    - [audioworld](Source/Engine/Audio/audioworld.md): 4 types, 73 functions
-    - [audqueue](Source/Engine/Audio/audqueue.md): 0 types, 1 function
+    - [audioworld](Source/Engine/Audio/audioworld.md): 4 types, 74 functions
     - [channel](Source/Engine/Audio/channel.md): 7 types, 60 functions
     - [decoder](Source/Engine/Audio/decoder.md): 1 type, 25 functions
     - [sequencer](Source/Engine/Audio/sequencer.md): 4 types, 13 functions
@@ -601,7 +599,7 @@
     - [polycol](Source/Engine/Unicol/polycol.md): 0 types, 12 functions
     - [unicol](Source/Engine/Unicol/unicol.md): 0 types, 5 functions
   - Virtual
-    - [vhandler](Source/Engine/Virtual/vhandler.md): 6 types, 27 functions
+    - [vhandler](Source/Engine/Virtual/vhandler.md): 6 types, 28 functions
 - Frontend
   - [achievement](Source/Frontend/achievement.md): 0 types, 1 function
   - [equip](Source/Frontend/equip.md): 1 type, 7 functions
@@ -638,7 +636,7 @@
   - [character_unlocks](Source/Menu/character_unlocks.md): 0 types, 8 functions
   - [choice](Source/Menu/choice.md): 2 types, 10 functions
   - [course](Source/Menu/course.md): 1 type, 1 function
-  - [encoded](Source/Menu/encoded.md): 0 types, 15 functions
+  - [encoded](Source/Menu/encoded.md): 0 types, 16 functions
   - [extraoptions](Source/Menu/extraoptions.md): 0 types, 14 functions
   - [floatconvert](Source/Menu/floatconvert.md): 1 type, 3 functions
   - [gfx](Source/Menu/gfx.md): 0 types, 15 functions
@@ -662,18 +660,15 @@
     - [slider](Source/Menu/Event/slider.md): 0 types, 2 functions
     - [widget](Source/Menu/Event/widget.md): 0 types, 2 functions
   - Gfx
-    - [combine](Source/Menu/Gfx/combine.md): 0 types, 20 functions
+    - [combine](Source/Menu/Gfx/combine.md): 0 types, 21 functions
     - [debug](Source/Menu/Gfx/debug.md): 0 types, 2 functions
     - [image](Source/Menu/Gfx/image.md): 0 types, 4 functions
     - [init](Source/Menu/Gfx/init.md): 0 types, 2 functions
     - [printf](Source/Menu/Gfx/printf.md): 1 type, 6 functions
-    - [video](Source/Menu/Gfx/video.md): 0 types, 1 function
   - Items
     - [batch](Source/Menu/Items/batch.md): 1 type, 2 functions
     - [character](Source/Menu/Items/character.md): 1 type, 2 functions
-    - [game](Source/Menu/Items/game.md): 1 type, 30 functions
-    - [gameover](Source/Menu/Items/gameover.md): 0 types, 1 function
-    - [items_preparemenureturneux](Source/Menu/Items/items_preparemenureturneux.md): 0 types, 1 function
+    - [game](Source/Menu/Items/game.md): 1 type, 31 functions
     - [language](Source/Menu/Items/language.md): 0 types, 3 functions
     - [option](Source/Menu/Items/option.md): 0 types, 32 functions
     - [player](Source/Menu/Items/player.md): 0 types, 30 functions
@@ -684,7 +679,6 @@
     - [session](Source/Menu/Items/session.md): 0 types, 2 functions
   - Level
     - [event](Source/Menu/Level/event.md): 0 types, 1 function
-    - [select](Source/Menu/Level/select.md): 0 types, 1 function
   - Misc
     - [playerstate](Source/Menu/Misc/playerstate.md): 0 types, 18 functions
   - Pak

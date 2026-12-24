@@ -8,6 +8,7 @@ extern int g_audioContextInitialized;
 #include "Audio/list_and_channel_views.h"
 #include "Audio/audio_chooseweightedsoundvariant.h"
 #include "Common/music_track_volume.h"
+#include "Engine/lists.h"
 
 
 
@@ -80,4 +81,7 @@ extern void Sound_LoadSoundAndSequenceTables(struct GameAudioContext *ctx);
 
 extern void Audio_StopMusic(s32 a);
 extern void Audio_SetClampedAudioLevel(struct GameAudioContext *obj, float value);
+
+extern void Audio_InsertChannelLink(void **listHead, struct ListLink *channelLink);
+
 #endif

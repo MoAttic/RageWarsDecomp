@@ -28,7 +28,6 @@ struct PresetTable;
 
 
 struct PresetTable;
-typedef struct PresetTable PresetTable;
 
 
 #include "Weapons/player_inventory.h"

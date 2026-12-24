@@ -17,7 +17,6 @@ extern "C" {
 #include <Pr/ultratypes.h>
 #include "os_message.h"
 #include "os_pfs.h"
-#include "os_version.h"
 
 
 #if defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS)

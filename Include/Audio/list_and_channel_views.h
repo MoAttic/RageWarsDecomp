@@ -3,6 +3,11 @@
 #include "types.h"
 #include "Common/listnode.h"
 #include "Common/runtime_declarations.h"
+typedef struct Bytes12 Bytes12;
+typedef struct LinkPair LinkPair;
+typedef struct AudioSoundCell AudioSoundCell;
+typedef struct Lists Lists;
+typedef struct AudioVoiceListLinks AudioVoiceListLinks;
 /**
  * Two pending flag lists.
  * @behavior Audio code walks the first and second pending flag lists through this layout.

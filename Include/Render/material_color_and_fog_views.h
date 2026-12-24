@@ -1,6 +1,9 @@
 #ifndef RENDER_MATERIAL_COLOR_AND_FOG_VIEWS_H
 #define RENDER_MATERIAL_COLOR_AND_FOG_VIEWS_H
 #include "types.h"
+typedef struct SharedModelTintMaterial SharedModelTintMaterial;
+typedef struct Owner104 Owner104;
+typedef struct Material Material;
 /**
  * Material flags.
  * @behavior Render code reads the material flag byte through this layout.

@@ -15,7 +15,6 @@ extern void SetN64_DrawSessionWithRoundTimeout(struct GameSession *session);
 
 
 struct IntegerStateB0;
-typedef struct IntegerStateB0 IntegerStateB0;
 
 
 

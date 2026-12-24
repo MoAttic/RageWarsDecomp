@@ -1,5 +1,4 @@
 #include "Menu/player_initplayersettingsscreen.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "Frontend/options_list_declarations.h"
 #include "Ui/smp_slider.h"
 #include "Ui/ui_address_symbols.h"

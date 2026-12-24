@@ -1,5 +1,4 @@
 #include "Menu/menu_createsoundoptionsscreen.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "Ui/smp_slider.h"
 #include "Common/soundinfo.h"
 #include "Common/osviscale.h"

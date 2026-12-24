@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](textload.md) | [Up](../../Home.md) | [Next](virtual.md)
+[Prev](textload.md) | [Up](../../Home.md) | [Next](visdata.md)
 
 # trigger_links
 

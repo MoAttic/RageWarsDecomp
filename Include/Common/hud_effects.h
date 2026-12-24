@@ -2,6 +2,8 @@
 #define COMMON_HUD_EFFECTS_H
 #include "types.h"
 #include "Common/vector.h"
+typedef struct RibbonActor RibbonActor;
+typedef struct COverlay COverlay;
 struct MarkerItemMenuRestoreBootMemory;
 /**
  * @behavior Fifteen character text buffer holding the marker item menu text kept for the boot memory restore.

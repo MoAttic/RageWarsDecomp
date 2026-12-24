@@ -138,4 +138,7 @@ struct MenuResourceWidget {
 extern f32 g_fadeProgressRetreatStep;
 extern f32 g_fadeProgressHorizontalMaximum;
 extern f32 g_fadeProgressHorizontalAdvanceStep;
+
+struct MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId);
+
 #endif

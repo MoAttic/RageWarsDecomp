@@ -17,14 +17,12 @@ extern f32 Cinema_GetSequenceResponse(void);
 
 
 struct UnicolMotionSettings;
-typedef struct UnicolMotionSettings UnicolMotionSettings;
 
 
 
 extern void Cinema_ClearResponse(void);
 
 struct Access_s32_C4;
-typedef struct Access_s32_C4 Access_s32_C4;
 
 
 extern void Cinema_ClearMessageCount(void);
@@ -76,7 +74,6 @@ struct Access_s32_D0;
 
 
 struct Access_s32_D0;
-typedef struct Access_s32_D0 Access_s32_D0;
 
 
 

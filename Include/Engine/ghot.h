@@ -3,6 +3,9 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+typedef struct AttachmentTable AttachmentTable;
+typedef struct ModelAttachmentEffect ModelAttachmentEffect;
+typedef struct AttachmentEffectBinding AttachmentEffectBinding;
 
 /**
  * Eight-byte attachment effect payload.

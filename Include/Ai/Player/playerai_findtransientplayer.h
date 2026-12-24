@@ -6,7 +6,7 @@
 
 struct Player16C0;
 void Playerai_DrawAimMarker(struct Player16C0 *player);
-void Playerai_DrawPlayersForView(void *world, void *view);
+void Playerai_DrawPlayersForCamera(void *world, void *view);
 void Playerai_DrawViewMatchCountdown(void *roundContext, void *viewState);
 void Playerai_DrawViewPlayer(void *world, void *view);
 struct Context;

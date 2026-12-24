@@ -55,7 +55,6 @@ extern float g_ribbonDistancePhaseScale;
 
 
 struct RibbonActor;
-typedef struct RibbonActor RibbonActor;
 
 
 
@@ -65,7 +64,6 @@ typedef struct RibbonActor RibbonActor;
 extern float g_particleRibbonActorScale;
 
 struct Morph;
-typedef struct Morph Morph;
 
 
 struct Shade;

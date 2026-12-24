@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/weapon_unlock_presets.h"
 #include "Achieve/weapon_unlock_records.h"
+typedef struct PresetTable PresetTable;
 /**
  * Table of preset rows of a level.
  * @behavior The preset reader finds the rows of presets behind the table header through this layout.

@@ -8,6 +8,7 @@ typedef signed int ( *WidgetEventHandler)(void *, signed int, signed int, signed
 #include "Common/menu_screen_elements.h"
 #include "Common/sharedplayer.h"
 #include "Common/resident_event_handler.h"
+typedef struct WidgetFrontendUpdateSliderGeometry WidgetFrontendUpdateSliderGeometry;
 
 /**
  * @behavior Screen rectangle in pixels with left, right, top and bottom edges, used for clip, widget and text batch bounds.

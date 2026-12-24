@@ -1,6 +1,9 @@
 #include "Common/matrixrecord.h"
 #include "Math/math_double.h"
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Data/rest_source_records.h"
 

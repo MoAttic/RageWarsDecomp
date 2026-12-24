@@ -18,7 +18,6 @@ struct CMatrix4;
 extern float g_playerInitialAimScale;
 
 struct RouteCursorState;
-typedef struct RouteCursorState RouteCursorState;
 
 extern float g_playerHeightScalePair_us;
 

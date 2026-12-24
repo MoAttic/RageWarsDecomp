@@ -4,6 +4,10 @@
 #include "Common/runtime_declarations.h"
 #include "Common/cartridgereadworker.h"
 #include "Common/sky_layers.h"
+typedef struct AudioDmaState AudioDmaState;
+typedef struct SoundVoiceGroupRecord SoundVoiceGroupRecord;
+typedef struct CartridgeReadRequest CartridgeReadRequest;
+typedef struct Chunk Chunk;
 
 /**
  * Timing of the audio initialization.

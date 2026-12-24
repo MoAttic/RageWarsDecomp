@@ -6,7 +6,41 @@
 #include "Menu/option_and_text_layer_views.h"
 struct AiProfile;
 struct GameplayCamera;
-#include <platform_sdk.h>
+#include "Pr/ultratypes.h"
+#include "Pr/rcp.h"
+#include "Pr/os_thread.h"
+#include "Pr/os_message.h"
+#include "Pr/os_exception.h"
+#include "Pr/os_tlb.h"
+#include "Pr/os_pi.h"
+#include "Pr/os_vi.h"
+#include "Pr/os_ai.h"
+#include "Pr/os_time.h"
+#include "Pr/os_cont.h"
+#include "Pr/os_pfs.h"
+#include "Pr/os_gbpak.h"
+#include "Pr/os_voice.h"
+#include "Pr/os_cache.h"
+#include "Pr/os_debug.h"
+#include "Pr/os_system.h"
+#include "Pr/os_eeprom.h"
+#include "Pr/os_flash.h"
+#include "Pr/os_host.h"
+#include "Pr/os_convert.h"
+#include "Pr/os_rdp.h"
+#include "Pr/os_motor.h"
+#include "Pr/os_libc.h"
+#include "Pr/region.h"
+#include "Pr/rmon.h"
+#include "Pr/sptask.h"
+#include "Pr/mbi.h"
+#include "Pr/libaudio.h"
+#include "Pr/gu.h"
+#include "Pr/ramrom.h"
+#include "Pr/sp.h"
+#include "Pr/ucode.h"
+#include "Pr/ultraerror.h"
+#include "Pr/ultralog.h"
 #include "Common/model_instance.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
@@ -151,7 +185,7 @@ struct Player {
     s32 actorState; /* +0x5D0 */
     s32 slot; /* 0x5D4 */
     union { struct AiProfile * profile; struct Controls * controls; struct Ctrl * ctrl; struct Shared_Profile * profile5D8; struct Profile * profile5D8B; struct Record * record; struct Settings * settings; struct PlayerOptions * options; struct Shared_PlayerSettingsRecord * settingsRecord; }; /* 0x5D8 */
-    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct Rider * rider; char * storage; void * view; struct View * view5DC; }; /* 0x5DC: the camera following this player */
+    union { struct GameplayCamera *camera; void * entity; struct Shared_Hud * hud5DC; void * messageCamera; struct MatrixF * transformOwner; char * messages; struct Rider * rider; char * storage; void * view; struct PlayerCamera * view5DC; }; /* 0x5DC: the camera following this player */
     s32 state; /* 0x5E0 */
     s32 health; /* 0x5E4 */
     u16 healthFraction; /* +0x5E8 */
@@ -453,7 +487,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 
 extern int g_fragTagModelId;

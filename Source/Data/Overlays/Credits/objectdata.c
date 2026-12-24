@@ -528,7 +528,7 @@ struct {
         (unsigned int)g_menuPaged_Pak_AdjustDebugFarClip, 0x00000000 },
         { 0x0000, 0x0000, 0x00410041, 0x0000, 0x0000, 0x00, 0x00, 0xFF, 0x01, (unsigned int)&g_debugFieldOfViewLabel.fieldOfViewTextPointer,
         (unsigned int)g_menuPaged_Menu_DrawLocalizedMenuItemText, 0x00000000,
-        (unsigned int)g_menuPaged_Pak_AdjustDebugFieldOfView, 0x00000000 },
+        (unsigned int)g_menuPaged_Pak_AdjustDebugFieldOfViewAngle, 0x00000000 },
         { 0x0000, 0x0000, 0x00010101, 0x0000, 0x0014, 0x00, 0x00, 0xFF, 0x01, (unsigned int)&g_debugAmbientColorLabel,
         (unsigned int)g_menuPaged_Menu_DrawLocalizedMenuItemText, (unsigned int)g_menuPaged_Pak_UpdateChoiceText,
         (unsigned int)g_menuPaged_Pak_ToggleTextChoice, 0x00000000 },

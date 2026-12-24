@@ -4,7 +4,6 @@
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
 struct AttachmentEffectBinding;
-typedef struct AttachmentEffectBinding AttachmentEffectBinding;
 
 
 extern float g_randomDirectionZRangeConstants;
@@ -81,7 +80,6 @@ extern float g_randomDirectionPairNormalizeConstants[2];
 
 
 struct TreeNode;
-typedef struct TreeNode TreeNode;
 
 extern float g_randomDirectionYRangeConstants;
 extern float k_randomDirectionYRangeConstantsTail;
@@ -102,7 +100,6 @@ extern void Geometry_ResetDisplayListState(int *state);
 extern void Geometry_LoadRenderMicrocode(void);
 
 struct ModelAttachmentEffect;
-typedef struct ModelAttachmentEffect ModelAttachmentEffect;
 
 extern float g_quaternionSlerpUnitScale;
 
@@ -131,7 +128,6 @@ extern float g_inputDirectionNormalizeScale[2];
 
 
 struct AttachmentTable;
-typedef struct AttachmentTable AttachmentTable;
 
 extern float g_quaternionDirectionUnitScale;
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](virtual.md) | [Up](../../Home.md) | [Next](visdata_decoderegiongrid.md)
+[Prev](trigger_links.md) | [Up](../../Home.md) | [Next](visdata_decoderegiongrid.md)
 
 # visdata
 

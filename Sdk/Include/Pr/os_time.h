@@ -98,6 +98,7 @@ typedef struct OSTimer_s {
 
 /* Timer interface */
 
+extern u32		osGetCount(void);
 extern OSTime		osGetTime(void);
 extern void		osSetTime(OSTime);
 extern int		osSetTimer(OSTimer *, OSTime, OSTime,

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../Gfx/video.md) | [Up](../../../Home.md) | [Next](character.md)
+[Prev](../Gfx/printf.md) | [Up](../../../Home.md) | [Next](character.md)
 
 # batch
 

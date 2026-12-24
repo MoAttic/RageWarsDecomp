@@ -2,6 +2,9 @@
 #define RENDER_MOVINGAI_H
 #include "Common/rec.h"
 #include "Common/sharedplayer.h"
+typedef struct PathMotionWaypoint PathMotionWaypoint;
+typedef struct Rec Rec;
+typedef struct PathMotionInterpolationState PathMotionInterpolationState;
 /**
  * Interpolation state of a path follower.
  * @behavior Path motion reads and writes the next position, the path cursor, the angles, the direction blend, the speed and the pause time through this layout.

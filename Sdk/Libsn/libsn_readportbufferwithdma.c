@@ -1,4 +1,7 @@
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 
 int Libsn_ReadPortByte(int address) {
     u32 shift = (~address & 3) << 3;

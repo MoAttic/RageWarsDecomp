@@ -8,7 +8,41 @@ extern void Cache_ReleaseResourceCompletely(void *cacheContext, struct Intrusive
 extern s32 Cache_RequestWordCountedResourcePinned(s32 unusedCache, void **handle, s32 resourceKey, void *loadTag);
 #include "Audio/hashtable.h"
 #include "Common/manager.h"
-#include <platform_sdk.h>
+#include "Pr/ultratypes.h"
+#include "Pr/rcp.h"
+#include "Pr/os_thread.h"
+#include "Pr/os_message.h"
+#include "Pr/os_exception.h"
+#include "Pr/os_tlb.h"
+#include "Pr/os_pi.h"
+#include "Pr/os_vi.h"
+#include "Pr/os_ai.h"
+#include "Pr/os_time.h"
+#include "Pr/os_cont.h"
+#include "Pr/os_pfs.h"
+#include "Pr/os_gbpak.h"
+#include "Pr/os_voice.h"
+#include "Pr/os_cache.h"
+#include "Pr/os_debug.h"
+#include "Pr/os_system.h"
+#include "Pr/os_eeprom.h"
+#include "Pr/os_flash.h"
+#include "Pr/os_host.h"
+#include "Pr/os_convert.h"
+#include "Pr/os_rdp.h"
+#include "Pr/os_motor.h"
+#include "Pr/os_libc.h"
+#include "Pr/region.h"
+#include "Pr/rmon.h"
+#include "Pr/sptask.h"
+#include "Pr/mbi.h"
+#include "Pr/libaudio.h"
+#include "Pr/gu.h"
+#include "Pr/ramrom.h"
+#include "Pr/sp.h"
+#include "Pr/ucode.h"
+#include "Pr/ultraerror.h"
+#include "Pr/ultralog.h"
 #include <Pr/os_internal_reg.h>
 #include <Pr/os_internal_si.h>
 #include "Common/osthread_s.h"
@@ -126,6 +160,8 @@ extern void Cache_DetachResourceRequest(void *cacheContext, void *resourceCacheE
 #include "Common/packed_callback_symbols.h"
 #include "Common/controller_motor_state.h"
 #include "Common/os_timer_interrupt_internals.h"
+typedef struct ResourceNodePair ResourceNodePair;
+typedef struct Manager Manager;
 extern void Cache_ReleasePendingResourceEntry(s32 cacheContext, s32 entryAddress);
 extern s32 g_resourceRecencyList;
 extern s32 g_resourceCacheFrameStamp;

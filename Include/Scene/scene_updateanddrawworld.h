@@ -6,6 +6,8 @@
 #include "Common/world.h"
 #include "Common/scene_switch.h"
 #include "Common/worldsortentry.h"
+typedef struct GlobalMode GlobalMode;
+typedef struct Entity Entity;
 struct CacheResourceNode;
 /**
  * Grid of floor cells.

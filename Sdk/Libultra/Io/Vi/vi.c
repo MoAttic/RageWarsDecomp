@@ -1,4 +1,7 @@
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 #include "Common/packed_callback_symbols.h"
 #include "../../../Include/Audio/__OSVISWAPCONTEXT.H"
 #include "Ui/XFiles/x_plus.h"

@@ -11,6 +11,7 @@ extern int g_geometryOpaqueRenderMode;
 #include "Common/runtime_declarations.h"
 #include "types.h"
 #include "Common/geometry_blend_and_instance_views.h"
+typedef struct TreeNode TreeNode;
 
 struct QueuedModelInstance;
 struct SharedModelTintMaterial;

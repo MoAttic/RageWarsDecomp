@@ -7,6 +7,8 @@
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
 #include "Audio/audio_chooseweightedsoundvariant.h"
+typedef struct AudioScene AudioScene;
+typedef struct Font Font;
 
 struct ListNode;
 /**
@@ -46,10 +48,8 @@ extern void Audio_ResolveInstrumentSectionOne(void *instrument, s16 index);
 
 
 struct AudioVoiceListLinks;
-typedef struct AudioVoiceListLinks AudioVoiceListLinks;
 
 struct Lists;
-typedef struct Lists Lists;
 
 struct AudioPendingSoundLinks;
 typedef struct AudioPendingSoundLinks AudioPendingSoundLinks;
@@ -294,7 +294,6 @@ struct LinkAudioWorldQueuePrioritizedSound {
 
 
 struct AudioSoundCell;
-typedef struct AudioSoundCell AudioSoundCell;
 
 struct AudioInstanceLimitOwner;
 typedef struct AudioInstanceLimitOwner AudioInstanceLimitOwner;
@@ -355,7 +354,6 @@ typedef struct AudioPrioritizedSoundNode AudioPrioritizedSoundNode;
 
 
 struct LinkPair;
-typedef struct LinkPair LinkPair;
 
 struct Glyphs;
 typedef struct Glyphs Glyphs;

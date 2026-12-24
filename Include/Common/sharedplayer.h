@@ -10,6 +10,9 @@ typedef struct Box Box;
 #include "Common/vector.h"
 #include "Common/small_records.h"
 #include "Ai/Player/player_placeplayerforround.h"
+typedef struct Shared_Body Shared_Body;
+typedef struct Controls Controls;
+typedef struct Settings Settings;
 
 struct Box;
 /**
@@ -230,12 +233,12 @@ struct Record {
     u8 display;
 };
 
-struct View;
-typedef struct View View;
+struct PlayerCamera;
+typedef struct PlayerCamera PlayerCamera;
 /**
  * @behavior Camera view state with key pointer, viewport rectangle, position, plane normal, blend values and colors.
  */
-struct View {
+struct PlayerCamera {
     char pad0[0x58];
     u16 *key; /* 0x58 */
     f32 blendOffset; /* 0x5C */
@@ -410,7 +413,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 
 struct PakStatusProfile;

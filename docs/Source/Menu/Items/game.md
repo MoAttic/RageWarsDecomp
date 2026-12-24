@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](character.md) | [Up](../../../Home.md) | [Next](gameover.md)
+[Prev](character.md) | [Up](../../../Home.md) | [Next](language.md)
 
 # game
 
@@ -553,6 +553,22 @@ Behavior:
 - Does nothing while the cooldown runs. Otherwise it starts the fade, remembers the current video mode and starts the cooldown.
 
 Returns: zero.
+
+### Items_ResetGameOverTimer
+
+```c
+void Items_ResetGameOverTimer(MenuBuildState *menuContext);
+```
+
+Restarts the game over countdown.
+
+Behavior:
+
+- Sets the game over timer to 120 and clears the pending flag bit on the second menu entry.
+
+Parameters:
+
+- `menuContext`: menu state whose second entry is updated.
 
 ---
 

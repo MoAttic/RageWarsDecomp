@@ -13,7 +13,7 @@
 #include "types.h"
 struct ViewFlags;
 struct Overlay;
-struct View;
+struct PlayerCamera;
 extern void Camera_DrawAndAdvanceMessages(struct ScreenMessageOwner*race, struct GameplayCamera*racer);
 extern void Camera_DrawViewportBorder(struct GameplayCamera*racer);
 extern void Camera_UpdateScreenMessages(struct ScreenMessageOwner*owner, struct GameplayCamera*pool);
@@ -21,9 +21,9 @@ extern struct ViewFlags g_cameraRenderFlagState;
 
 extern void Camera_AccumulateDistanceScaledShake(CShake *shake, CVector3 position, CVector3 *out);
 extern void Camera_AdvanceOverlayFade(struct Overlay *overlay);
-extern void Camera_DrawViewportOverlays(struct View *entity);
-extern void Camera_AnimateViewColorsAndLight(struct View *actor);
-extern void Camera_BlendEnvironmentColors(struct View *self);
+extern void Camera_DrawViewportOverlays(struct PlayerCamera *entity);
+extern void Camera_AnimateViewColorsAndLight(struct PlayerCamera *actor);
+extern void Camera_BlendEnvironmentColors(struct PlayerCamera *self);
 extern void Camera_BuildShakenViewTransform(void *cameraTransform);
 extern void Camera_UpdateFrustumBounds(struct GameplayCamera *camera);
 extern void Camera_SetupViewportAndFog(struct GameplayCamera *view);

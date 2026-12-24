@@ -1624,3 +1624,5 @@ const float k_intensityTextureScale[1] = {
 };
 
 const float g_maskedImageTextureCoordinateScale = 4.0f;
+
+const float g_onscreenDefaultTextScale = 1.0f;

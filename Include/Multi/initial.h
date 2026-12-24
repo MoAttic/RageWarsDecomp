@@ -2,6 +2,8 @@
 #define MULTI_INITIAL_H
 #include "Menu/built_menu.h"
 #include "Common/player_item_inventory.h"
+typedef struct ControllerPakDialogContext ControllerPakDialogContext;
+typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 
 struct Arg1Struct;
 struct ControllerPakDialogContext;

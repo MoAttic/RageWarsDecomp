@@ -542,10 +542,10 @@ Parameters:
 - `game`: Menu data block with the transient player list.
 - `view`: View being drawn.
 
-### Playerai_DrawPlayerModelsForView
+### Playerai_DrawPlayerModelsForCamera
 
 ```c
-void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view);
+void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view);
 ```
 
 Draws the zoom models, the red marker quads and the team aim markers of the players for a view.

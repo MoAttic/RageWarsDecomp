@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
+typedef struct ScoreTable ScoreTable;
 struct Context;
 extern f32 g_playerDamageTimerDurationScale;
 
@@ -67,7 +68,6 @@ struct PlayerEffectTimerSet;
 extern void Playerai_DrawForceMarker(char *player);
 
 struct PlayerEffectTimerSet;
-typedef struct PlayerEffectTimerSet PlayerEffectTimerSet;
 
 
 struct Context;

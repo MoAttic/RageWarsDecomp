@@ -401,4 +401,6 @@ extern int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 #endif
 #include "Engine/actor_state_bits.h"
 #include "Engine/Audio/T2SoundElement.h"
+typedef struct ActorActionDescriptor ActorActionDescriptor;
+typedef struct Descriptor Descriptor;
 #endif

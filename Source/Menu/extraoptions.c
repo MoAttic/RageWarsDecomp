@@ -6,7 +6,6 @@
 #include "Menu/event.h"
 #include "Data/Ovltbl/menu_openoptionskeypad_data.h"
 #include "Menu/Extraoptions/menu_openoptionskeypad_data_symbols.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "Frontend/options_list_declarations.h"
 #include "Menu/Extraoptions/menu_openruletogglescreen_symbols.h"
 #include "Common/pakqueuestate.h"

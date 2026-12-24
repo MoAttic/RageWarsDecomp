@@ -161,6 +161,7 @@
 #include "Engine/Instance/simpinst.h"
 #include "Engine/engine_address_symbols.h"
 #include "Graphu64/graphu64_buildlookatmatrix.h"
+#include "Menu/track_angles.h"
 
 /* SETN64.CPP */
 

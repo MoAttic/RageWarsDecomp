@@ -7,6 +7,9 @@
 #include "Common/shared_debugfield.h"
 #include "Ui/Tsmos/Screens/pakinterfacescreen.h"
 #include "Common/menu_ui_providers.h"
+typedef struct Shared_ReactionObjectStatistics Shared_ReactionObjectStatistics;
+typedef struct Shared_ReactionAttribution Shared_ReactionAttribution;
+typedef struct Shared_ReactionSource Shared_ReactionSource;
 struct Shared_ReactionPlayer;
 struct Shared_ReactionPlayerIndex;
 /**

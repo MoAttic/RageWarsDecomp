@@ -5,6 +5,7 @@ struct PakMenuSlot;
 struct Player;
 #include "Common/runtime_declarations.h"
 #include "Common/sharedplayer.h"
+typedef struct PakNotesMenuItem PakNotesMenuItem;
 /**
  * @behavior Holds one 0x28 byte Controller Pak menu item record with its flags word.
  */

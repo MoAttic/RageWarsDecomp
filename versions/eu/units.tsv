@@ -165,7 +165,7 @@ Source/Data/runtime_constants.c	game_data	0x800c6140	0x800c6148	data
 Source/Data/attached_transform_data.c	game_data	0x800c6168	0x800c6170	data
 Source/itemmenu.c	game_data	0x800c6170	0x800c61c0	data
 Source/onscrn.c	game_data	0x800c61c0	0x800c64fc	data
-Source/Onscrn/default_text_scale.c	game_data	0x800c6250	0x800c6254	data
+Source/onscrn.c	game_data	0x800c6250	0x800c6254	data
 Source/pickup.c	game_data	0x800c6500	0x800c6580	data
 Source/Pickup/flash_constants.c	game_data	0x800c6580	0x800c6588	data
 Source/Data/audio_disk_transfer_link_table.c	game_data	0x800c6588	0x800c7ee0	data
@@ -188,7 +188,7 @@ Source/Data/Ovl1C/audio_driver_fractional_constant.c	game_data	0x800c81b0	0x800c
 Source/Data/Ovl1C/audio_driver_link_gap.c	game_data	0x800c81b8	0x800c81d4	data
 Source/Data/Ovl1C/drvrnew.c	game_data	0x800c81d8	0x800c81f0	data
 Source/Data/runtime_constants.c	game_data	0x800c81f0	0x800c81f4	data
-Source/Data/ovl1_c.c	game_data	0x800c81f4	0x800c8200	data
+Sdk/Libultra/Audio/env.c	game_data	0x800c81f4	0x800c8200	data
 Sdk/Libultra/Audio/env.c	game_data	0x800c8200	0x800c82f8	data
 Source/Data/Audio/envelope_constants.c	game_data	0x800c82f8	0x800c8330	data
 Sdk/Libultra/Audio/Reverb/reverb.c.c	game_data	0x800c8330	0x800c8370	data
@@ -250,7 +250,7 @@ Source/Data/Overlays/Weaponslot/constants.c	game_data	0x800cbf68	0x800cbf78	data
 Source/Engine/Virtual/vhandler.c	game_data	0x800cbf78	0x800cbfe0	data
 Source/Engine/Unicol/collide.c	game_data	0x800cbfe0	0x800cbfec	data
 Source/Engine/Instance/gobjinst.c	game_data	0x800cbff0	0x800cc05c	data
-Source/Engine/Instance/root_motion_count.c	game_data	0x800cc05c	0x800cc060	data
+Source/Engine/Instance/gobjinst.c	game_data	0x800cc05c	0x800cc060	data
 Source/Engine/Instance/bone_twist_data.c	game_data	0x800cc060	0x800cc2b0	data
 Source/Engine/Audio/audioworld.c	game_data	0x800cc2b0	0x800cc3cc	data
 Source/Engine/Audio/channel.c	game_data	0x800cc3cc	0x800cc718	data
@@ -419,7 +419,7 @@ Source/Data/Frontend/menu_screen_state.c	game_data	0x800f1ec0	0x800f1ec8	data
 Source/Data/Frontend/menu_screen_state.c	game_data	0x800f1f70	0x800f1f74	data
 Source/Data/Overlays/Portal/linktables.c	game_data	0x800f1f74	0x800f2000	data
 Source/Data/Frontend/J/constants.c	game_data	0x800f2000	0x800f24b8	data
-Source/Data/Frontend/encoded_text_entry.c	game_data	0x800f22c0	0x800f22cc	data
+Source/Menu/encoded.c	game_data	0x800f22c0	0x800f22cc	data
 Source/Data/runtime_constants.c	game_data	0x800f24b8	0x800f24e4	data
 Source/Data/Frontend/J/constants.c	game_data	0x800f24e4	0x800f2a90	data
 Source/Data/Frontend/J/initialized_player_names.c	game_data	0x800f2a90	0x800f4000	data
@@ -505,7 +505,7 @@ Source/Engine/Cache/loader.c	game_code	0x80256240	0x802566a8	code
 Source/Engine/Cache/mutex.c	game_code	0x802566b0	0x80256788	code
 Source/Engine/Audio/AUDIOMGR.c	game_code	0x80256790	0x80256f80	code
 Source/Engine/Audio/audioworld.c	game_code	0x80256f80	0x80259ab0	code
-Source/Engine/Audio/audqueue.c	game_code	0x80259ab0	0x80259acc	code
+Source/Engine/Audio/audioworld.c	game_code	0x80259ab0	0x80259acc	code
 Source/Engine/Audio/channel.c	game_code	0x80259ad0	0x8025cc44	code
 Source/Engine/Audio/RAXPlayer.c	game_code	0x8025cc50	0x8025d408	code
 Source/Engine/Audio/sequencer.c	game_code	0x8025d410	0x8025ddec	code
@@ -760,7 +760,7 @@ Source/Menu/Gfx/debug.c	ovl_frontendMenu	0x804146f0	0x80414798	code
 Source/Menu/Gfx/init.c	ovl_frontendMenu	0x804147a0	0x804147e8	code
 Source/Menu/gfx.c	ovl_frontendMenu	0x804147f0	0x8041483c	code
 Source/Menu/Gfx/printf.c	ovl_frontendMenu	0x80414840	0x8041605c	code
-Source/Menu/Gfx/video.c	ovl_frontendMenu	0x80416060	0x804160c4	code
+Source/Menu/Gfx/combine.c	ovl_frontendMenu	0x80416060	0x804160c4	code
 Source/Menu/Gfx/combine.c	ovl_frontendMenu	0x804160d0	0x804191e0	code
 Source/Menu/gfx.c	ovl_frontendMenu	0x804191e0	0x80419868	code
 Source/Menu/Gfx/image.c	ovl_frontendMenu	0x80419870	0x80419a80	code

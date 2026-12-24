@@ -114,7 +114,7 @@ void Camera_AdvanceOverlayFade(Overlay *overlay) {
  * @param entity View to look up.
  * @return The owning player, or null when none owns the view.
  */
-static inline Player *Camera_FindPlayerOwningView(View *entity) {
+static inline Player *Camera_FindPlayerOwningCamera(PlayerCamera *entity) {
     Player *player;
 
     for (player = g_transientPlayerList.actorList; player != 0; player = player->next) {
@@ -130,12 +130,12 @@ static inline Player *Camera_FindPlayerOwningView(View *entity) {
  * @param entity View whose viewport and color are used.
  * @behavior A view shows its colored outline, its projection stays current and its sequence overlays appear on top.
  */
-void Camera_DrawViewportOverlays(View *entity) {
+void Camera_DrawViewportOverlays(PlayerCamera *entity) {
     Player *owner;
     u8 color[4];
     s32 i;
 
-    owner = Camera_FindPlayerOwningView(entity);
+    owner = Camera_FindPlayerOwningCamera(entity);
     if (owner == 0) {
         return;
     }
@@ -201,7 +201,7 @@ const unsigned int k_CameraZeroWords[1] = {
  * @param actor View whose color and secondary color are set.
  * @behavior Player models are lit by a light whose color and direction drift with time, and the view tints follow.
  */
-void Camera_AnimateViewColorsAndLight(View *actor) {
+void Camera_AnimateViewColorsAndLight(PlayerCamera *actor) {
     CVector3 direction;
     f32 phaseScale;
     f32 ambientScale;
@@ -261,7 +261,7 @@ void Camera_AnimateViewColorsAndLight(View *actor) {
  * @param self View whose color, secondary color and blend state are updated.
  * @behavior View color and fog change smoothly toward the environment of the area the camera is in.
  */
-void Camera_BlendEnvironmentColors(View *self) {
+void Camera_BlendEnvironmentColors(PlayerCamera *self) {
     u8 target[4];
     ColorBlendRecord *rec;
     Player *node;
@@ -701,7 +701,7 @@ void Camera_UpdateViewProjectionAndEffects(GameplayCamera *camera) {
     cameraOwner = 0;
 owner_found:
     camera->elapsed = (f32) (camera->elapsed + g_frameElapsedTime);
-    Camera_BlendEnvironmentColors((View *) camera);
+    Camera_BlendEnvironmentColors((PlayerCamera *) camera);
     camera->dirty = 1;
     if (Cinema_IsSequenceInWindow() == 0) {
         modeCallback = g_cameraModeCallbacks[camera->mode].fn;
@@ -1063,7 +1063,7 @@ void Camera_DrawWorldViewLayers(char *view, char *world) {
         Playerai_UpdateViewModelBounds(&g_playerViewRenderContext, view);
     }
     if (SetN64_IsModeThirteen() != 0) {
-        Playerai_DrawPlayersForView(&g_playerViewRenderContext, view);
+        Playerai_DrawPlayersForCamera(&g_playerViewRenderContext, view);
     }
     Scene_DrawOpaqueActors(world, view);
     Fx_DrawBoundedParticleQuads(&g_gameSession.hud.actors, view);
@@ -1071,7 +1071,7 @@ void Camera_DrawWorldViewLayers(char *view, char *world) {
         SetN64_DrawVisibleEffects(&((Shared_World *)world)->effectSlots, view);
     }
     Scene_DrawTransparentObjects(world, view);
-    Playerai_DrawPlayerModelsForView(&g_playerViewRenderContext, view);
+    Playerai_DrawPlayerModelsForCamera(&g_playerViewRenderContext, view);
     Sky_DrawDepthSortedSceneEffects((char *)&((GameplayCamera *)view)->sceneEffects, (GameplayCamera *)view);
     Scene_DrawWorldParticles(world, view);
     Fx_DrawLinkedGeometry(&g_gameSession.hud.actors, view);
@@ -1511,7 +1511,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
         if (racer->monochrome != 0) {
             Gsky_DrawViewportEffectNoOp(racer, racer->effectArgument);
         }
-        Camera_DrawViewportOverlays((View *) racer);
+        Camera_DrawViewportOverlays((PlayerCamera *) racer);
         Camera_DrawAndAdvanceMessages(race, racer);
         Menu_DispatchMenuListCallback(&racer->messageList);
         Camera_DrawViewportBorder(racer);
@@ -1523,7 +1523,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
     }
     Camera_SetupViewportAndFog(&race->self);
     if (race->header.views.count == 0) {
-        Camera_DrawViewportOverlays((View *) &race->self);
+        Camera_DrawViewportOverlays((PlayerCamera *) &race->self);
     }
     Camera_DrawAndAdvanceMessages(race, &race->self);
     if (g_playerViewRenderContext.game.local != 0) {
@@ -1541,7 +1541,7 @@ void Camera_DrawActiveViews(ScreenMessageOwner *race, s32 world)
  * @behavior A thin black frame separates this view from its neighbors on the screen.
  */
 void Camera_DrawViewportBorder(GameplayCamera *racer) {
-    View *entity = (View *)racer;
+    PlayerCamera *entity = (PlayerCamera *)racer;
     f32 x;
     f32 y;
     f32 width;

@@ -690,7 +690,6 @@ unsigned int k_FrontendHandletaboptionsshortcutEncodedWords[2] = {
 
 /* unit MENU_CREATELOCALIZEDSETTINGSPAGE.CPP */
 #if defined(VERSION_EU_X)
-#include "Ui/Tsmos/Smp/smp_fade.h"
 /* Per-language label pointer tables, indexed by the settings language byte (0x581). */
 
 /**

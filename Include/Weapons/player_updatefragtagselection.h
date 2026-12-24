@@ -8,7 +8,7 @@ struct Round;
 void Player_ReleaseWaitingPlayer(struct Round *round);
 void Player_UpdateFragTagSelection(s8 *world);
 struct Shared_MenuData;
-void Playerai_DrawPlayerModelsForView(struct Shared_MenuData *game, s32 view);
+void Playerai_DrawPlayerModelsForCamera(struct Shared_MenuData *game, s32 view);
 struct Player;
 void Playerai_ToggleForceMarkerEuropean(struct Player *player, s32 attract);
 struct PlayerWorldActorTables;

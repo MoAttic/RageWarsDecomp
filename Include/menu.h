@@ -2,6 +2,7 @@
 #define MENU_H
 #include "types.h"
 #include "Common/callback.h"
+typedef struct MenuDrawEventArgs MenuDrawEventArgs;
 
 /**
  * Arguments of a menu draw event.

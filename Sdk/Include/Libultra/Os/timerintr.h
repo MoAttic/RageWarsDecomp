@@ -1,6 +1,7 @@
 #ifndef LIBULTRA_OS_TIMERINTR_H
 #define LIBULTRA_OS_TIMERINTR_H
 #include "types.h"
+typedef struct TimerInterruptNode TimerInterruptNode;
 struct TimerInterruptNode {
     void *next;
     void *prev;

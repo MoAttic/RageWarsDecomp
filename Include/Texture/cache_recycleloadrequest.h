@@ -2,6 +2,8 @@
 #define TEXTURE_CACHE_RECYCLELOADREQUEST_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
+typedef struct ResourceRequest ResourceRequest;
+typedef struct EntryList EntryList;
 struct ResourceRequest;
 /**
  * List of cache eviction entries.

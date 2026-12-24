@@ -1,6 +1,7 @@
 #ifndef MENU_PAK_PREVIEW_VIEWS_H
 #define MENU_PAK_PREVIEW_VIEWS_H
 #include "types.h"
+typedef struct PakPreview PakPreview;
 /**
  * The pak preview block g_controllerPakSnapshotPayload: a position, a packed value and the colour depth.
  * @behavior Holds the preview image data a pak snapshot saves, its position, packed value, handle and colour depth.

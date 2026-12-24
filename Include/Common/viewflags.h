@@ -16,7 +16,6 @@ struct Triple;
 struct GameplayCamera;
 
 struct Overlay;
-typedef struct Overlay Overlay;
 
 
 
@@ -42,12 +41,10 @@ struct GameplayCamera;
 
 
 struct ThreeChannels;
-typedef struct ThreeChannels ThreeChannels;
 
 extern float k_cameraInitialBobAmplitudeX;
 
 struct LensFlareEffectState;
-typedef struct LensFlareEffectState LensFlareEffectState;
 
 struct ScreenMessageOwner;
 

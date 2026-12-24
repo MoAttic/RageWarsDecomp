@@ -3,6 +3,8 @@
 #include "Common/virtual_pager.h"
 #include "Common/sky_layers.h"
 #include "types.h"
+typedef struct RegionDesc RegionDesc;
+typedef struct VirtualRegionOwnerState VirtualRegionOwnerState;
 
 struct ResourcePageThread;
 struct ListHeader;

@@ -4,7 +4,6 @@
 #include "Common/sharedplayer.h"
 
 
-typedef struct RotationMatrixWords RotationMatrixWords;
 
 
 struct RotationMatrixWords;

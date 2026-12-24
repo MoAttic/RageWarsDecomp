@@ -1,5 +1,5 @@
 #include "../../Include/libgultra.h"
-#include "../../Include/al_globals.h"
+#include "Libultra/Audio/synthesizer.h"
 
 void alUnlink(ALLink *node) {
     if (node->next != 0) {

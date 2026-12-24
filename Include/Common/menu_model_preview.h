@@ -71,7 +71,6 @@ struct MenuModelItem;
 typedef struct MenuModelItem MenuModelItem;
 
 struct Shared_Body;
-typedef struct Shared_Body Shared_Body;
 
 struct MenuModelScreen;
 typedef struct MenuModelScreen MenuModelScreen;

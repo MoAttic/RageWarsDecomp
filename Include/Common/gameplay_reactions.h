@@ -17,11 +17,11 @@ typedef struct Shared_ReactionActor Shared_ReactionActor;
 typedef struct Shared_ReactionPlayer Shared_ReactionPlayer;
 typedef struct Shared_ReactionFlags Shared_ReactionFlags;
 typedef struct Shared_ReactionObjectKind Shared_ReactionObjectKind;
-typedef struct Shared_ReactionSource Shared_ReactionSource;
-typedef struct Shared_ReactionAttribution Shared_ReactionAttribution;
+struct Shared_ReactionSource;
+struct Shared_ReactionAttribution;
 typedef struct Shared_ReactionPlayerIndex Shared_ReactionPlayerIndex;
 typedef struct Shared_ReactionStatistics Shared_ReactionStatistics;
-typedef struct Shared_ReactionObjectStatistics Shared_ReactionObjectStatistics;
+struct Shared_ReactionObjectStatistics;
 typedef struct Shared_ReactionPlayerRecord Shared_ReactionPlayerRecord;
 
 

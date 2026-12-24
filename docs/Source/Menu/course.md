@@ -4,7 +4,7 @@
 
 # course
 
-Source: `Source/Menu/course.c`
+Source: `Include/Menu/course.h`, `Source/Menu/course.c`
 
 ## Data
 
@@ -14,7 +14,7 @@ Source: `Source/Menu/course.c`
 struct CourseSelectionState
 ```
 
-No docblock yet.
+The German course options screen state.
 
 ## Functions
 
@@ -40,6 +40,6 @@ Returns: zero.
 
 ## Related
 
-- Uses: [player_join_requests](../../Include/Common/player_join_requests.md)
+- Uses: [player_join_requests](../../Include/Common/player_join_requests.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

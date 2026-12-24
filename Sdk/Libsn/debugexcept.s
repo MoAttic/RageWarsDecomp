@@ -1,9 +1,8 @@
 .set gp=64
 .set fp=64
 
-#include "Pr/R4300.h"
+#include "Pr/rcp.h"
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* Origin: probably SN Systems N64 debugger library (libsn / libgultra, the ProDG debug stub linked into the game); exact SN source file name not known. Assembly because it is exception-return code (eret, k0/k1 use, CP0 and FPU register dump). */
 .text

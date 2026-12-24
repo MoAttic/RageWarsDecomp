@@ -2,7 +2,6 @@
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/playerprofiles.h"
 #include "Ui/XFiles/x_plus.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "World/playerprofile.h"
 #include "Frontend/scenario_cup_catalogue.h"
 #include "Resmgr/stream.h"

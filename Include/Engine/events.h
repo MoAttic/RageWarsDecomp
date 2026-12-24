@@ -15,6 +15,7 @@ extern float k_eventEmitterAngleConstants;
 #include "Common/sharedplayer.h"
 #include "Common/particle_lighting.h"
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
+typedef struct Spawn Spawn;
 
 
 
@@ -136,7 +137,7 @@ struct StateInfo;
 
 struct TeamInfo;
 
-struct View;
+struct PlayerCamera;
 
 struct GameplayCamera;
 

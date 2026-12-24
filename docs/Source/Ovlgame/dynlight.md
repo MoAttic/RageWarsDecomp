@@ -32,6 +32,6 @@ Parameters:
 
 ## Related
 
-- Uses: [ovlgame_initializedynamiclightpool](../../Include/Ovlgame/ovlgame_initializedynamiclightpool.md)
+- Uses: [navigation_graph](../../Include/Common/navigation_graph.md), [particle_lighting](../../Include/Common/particle_lighting.md), [sharedplayer](../../Include/Common/sharedplayer.md), [ovlgame_initializedynamiclightpool](../../Include/Ovlgame/ovlgame_initializedynamiclightpool.md), [types](../../Include/types.md)
 - Used By: none
 - Related Blobs: none

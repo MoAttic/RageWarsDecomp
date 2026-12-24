@@ -6,6 +6,7 @@
 #include "Common/objb.h"
 #include "Common/packed.h"
 #include "Common/sharedplayer.h"
+typedef struct Node_Items_FindPlacedObjectsByKey Node_Items_FindPlacedObjectsByKey;
 /**
  * The resource header is followed by count input records or runtime actors.
  * @behavior Holds the actors of a level resource with their count and total size, which scene loading walks to place objects.

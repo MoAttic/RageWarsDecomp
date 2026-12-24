@@ -26,6 +26,7 @@ struct Rules;
 #include "Ai/Player/playerai_entermovingsequencestate_data.h"
 extern const char s_playersText[];
 #include "Engine/Cache/mutex.h"
+typedef struct Scores Scores;
 
 struct Scores;
 /**
@@ -203,7 +204,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct PlayerWorldActorTables;
 /**
@@ -412,7 +413,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 
 struct ControllerProfile;
 

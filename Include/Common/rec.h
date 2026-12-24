@@ -27,7 +27,6 @@ struct Trigger;
 
 
 struct Rec;
-typedef struct Rec Rec;
 
 
 
@@ -48,7 +47,6 @@ struct Rec;
 
 
 struct Settings;
-typedef struct Settings Settings;
 
 union TriggeredPathActorPositionWords;
 typedef union TriggeredPathActorPositionWords TriggeredPathActorPositionWords;
@@ -77,7 +75,6 @@ union WaypointFlags {
 
 
 struct PathMotionWaypoint;
-typedef struct PathMotionWaypoint PathMotionWaypoint;
 
 union WaypointFlags;
 typedef union WaypointFlags WaypointFlags;
@@ -127,7 +124,6 @@ typedef struct CPlatformIntelligence CPlatformIntelligence;
 
 
 struct PathMotionInterpolationState;
-typedef struct PathMotionInterpolationState PathMotionInterpolationState;
 
 
 

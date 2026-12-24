@@ -18,7 +18,6 @@ extern int Cache_GetPendingRequestCount(void);
 extern int g_resourceEntryCount;
 
 struct ResourceNodePair;
-typedef struct ResourceNodePair ResourceNodePair;
 
 extern int g_resourcePendingRequestCount;
 

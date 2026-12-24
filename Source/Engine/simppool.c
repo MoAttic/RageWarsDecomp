@@ -2,6 +2,7 @@
 #include "Engine/session.h"
 #include "Ai/player.h"
 #include "Engine/simppool.h"
+#include "Menu/track_angles.h"
 
 /* SIMPPOOL.CPP */
 

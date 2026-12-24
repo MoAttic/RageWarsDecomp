@@ -55,7 +55,7 @@ extern char g_menuPaged_Pak_AdjustDebugGreen[];
 extern char g_menuPaged_Pak_AdjustDebugBlue[];
 extern char g_menuPaged_Pak_AdjustDebugRed[];
 extern char g_menuPaged_Pak_AdjustDebugFarClip[];
-extern char g_menuPaged_Pak_AdjustDebugFieldOfView[];
+extern char g_menuPaged_Pak_AdjustDebugFieldOfViewAngle[];
 extern char g_menuPaged_Pak_AdjustDebugThickness[];
 extern char g_menuPaged_Pak_AdjustOwnerNotificationOption[];
 extern char g_menuPaged_Pak_AdjustPackedButtonOption[];

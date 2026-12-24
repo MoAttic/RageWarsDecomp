@@ -7,6 +7,8 @@ struct Player;
 #include "types.h"
 #include "Common/sharedplayer.h"
 #include "Common/vector4f.h"
+typedef struct MenuPakConfirmProfileOrDeleteNote MenuPakConfirmProfileOrDeleteNote;
+typedef struct MenuPakBeginProfileLoad MenuPakBeginProfileLoad;
 /**
  * Partial view of a pak prompt with its player at offset 0x1C, its pak slot and its prompt text.
  * @behavior Gives pak prompt handlers the player, slot and text that they act on.

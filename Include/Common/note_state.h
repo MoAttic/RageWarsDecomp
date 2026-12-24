@@ -45,7 +45,6 @@ extern char *g_pakLegacySnapshotGameNameFixed; /* Controller Pak game code "NRWE
 struct SceneFrameItemReference;
 
 struct PakDirectory;
-typedef struct PakDirectory PakDirectory;
 
 
 struct CMenuItem_t;

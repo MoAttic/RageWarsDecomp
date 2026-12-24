@@ -9,7 +9,6 @@
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 #include "Menu/scroll.h"
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #include "Frontend/game_options_labels.h"
 #include "Engine/defs.h"
 #include "Ui/smp_slider.h"

@@ -2,6 +2,7 @@
 #define MENU_IMAGE_AND_DISPLAY_COMMAND_VIEWS_H
 #include "types.h"
 #include "Common/runtime_declarations.h"
+typedef union Vtx10 Vtx10;
 /**
  * One display list command of two words.
  * @behavior Holds a single graphics command that menu code writes into a display list.

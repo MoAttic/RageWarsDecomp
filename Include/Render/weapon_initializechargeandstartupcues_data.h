@@ -14,6 +14,7 @@ struct PlayerEffectTimerSet {
 extern void Playerai_StopPrimaryAttachedSound(void *);
 void Playerai_StartTransitionState(void *player, s32 transitionParameter);
 #include "Common/gameplay_transition.h"
+typedef struct PlayerEffectTimerSet PlayerEffectTimerSet;
 struct Player;
 extern void Playerai_StartSecondaryAttachedSound(struct Player *actor, s32 soundId);
 #endif

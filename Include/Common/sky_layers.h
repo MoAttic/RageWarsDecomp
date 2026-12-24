@@ -92,7 +92,6 @@ struct Effect;
 typedef struct Effect Effect;
 
 struct Rotor;
-typedef struct Rotor Rotor;
 
 extern float g_skyRotorAngleAScale;
 

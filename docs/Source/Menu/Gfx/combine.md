@@ -277,6 +277,22 @@ Parameters:
 Note: Each strip loads at most 2047 as its texel count, the largest value of the 11 bit field. When g_combineImageRequiresChunks is zero the dxt value is computed from the stride in 64 bit words, and when it is set the dxt value is zero, so no odd row swap happens for the strips.
 Note: The function returns without drawing when the image has no width or height or when x0 equals x1 or y0 equals y1.
 
+### Gfx_BlinkVideoUnlessBypassed
+
+```c
+void Gfx_BlinkVideoUnlessBypassed(s32 bypass);
+```
+
+Blinks the video output forever, as a fatal error signal, unless bypassed.
+
+Behavior:
+
+- Returns at once for a bypass of 5. For any other value it never returns and toggles the video blanking in a steady rhythm.
+
+Parameters:
+
+- `bypass`: value 5 skips the blink and returns.
+
 ---
 
 ## Related

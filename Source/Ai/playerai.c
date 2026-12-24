@@ -2122,7 +2122,7 @@ void Playerai_StopInactivePlayerSounds(char *game) {
             if (owner == 0) {
                 blocked = 0;
             } else {
-                blocked = ((View *)(owner))->shieldActive != 0;
+                blocked = ((PlayerCamera *)(owner))->shieldActive != 0;
             }
             if (blocked == 0) {
                 Block *base;
@@ -2236,7 +2236,7 @@ generic:
  * @param view View being drawn.
  * @behavior A view shows the zoom models, the red marker quads and the team aim markers of the players.
  */
-void Playerai_DrawPlayerModelsForView(Shared_MenuData *game, s32 view) {
+void Playerai_DrawPlayerModelsForCamera(Shared_MenuData *game, s32 view) {
     char *player;
     GameRules *match;
     s32 team;

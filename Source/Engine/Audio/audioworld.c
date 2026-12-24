@@ -22,6 +22,7 @@
 #include "Voice/voice.h"
 #include "Common/soundinfo.h"
 #include "Common/externs.h"
+#include "Engine/lists.h"
 
 /* SOUND.CPP */
 
@@ -2488,3 +2489,17 @@ const float g_sound_UpdateAudioContextConstant[1] = {
 const float g_audio_PlayPositionedSoundWithScaleConstant[1] = {
     1.0f,
 };
+
+/**
+ * Links an audio channel at the front of a doubly linked list.
+ *
+ * @behavior The channel's first word points to the old head, its second word points back to the list head slot, the old head's back pointer points to the channel, and the head slot now holds the channel.
+ * @param listHead Slot holding the first node of the list.
+ * @param channelLink Channel node to insert.
+ */
+void Audio_InsertChannelLink(void **listHead, ListLink *channelLink) {
+    channelLink->next = *listHead;
+    channelLink->prev = (ListLink *)listHead;
+    ((ListLink *)(*listHead))->prev = channelLink;
+    *listHead = channelLink;
+}

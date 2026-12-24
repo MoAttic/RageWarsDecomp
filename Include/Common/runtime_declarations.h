@@ -2,7 +2,41 @@
 #include "Common/resident_event_handler.h"
 #ifndef COMMON_RUNTIME_DECLARATIONS_H
 #define COMMON_RUNTIME_DECLARATIONS_H
-#include "platform_sdk.h"
+#include "Pr/ultratypes.h"
+#include "Pr/rcp.h"
+#include "Pr/os_thread.h"
+#include "Pr/os_message.h"
+#include "Pr/os_exception.h"
+#include "Pr/os_tlb.h"
+#include "Pr/os_pi.h"
+#include "Pr/os_vi.h"
+#include "Pr/os_ai.h"
+#include "Pr/os_time.h"
+#include "Pr/os_cont.h"
+#include "Pr/os_pfs.h"
+#include "Pr/os_gbpak.h"
+#include "Pr/os_voice.h"
+#include "Pr/os_cache.h"
+#include "Pr/os_debug.h"
+#include "Pr/os_system.h"
+#include "Pr/os_eeprom.h"
+#include "Pr/os_flash.h"
+#include "Pr/os_host.h"
+#include "Pr/os_convert.h"
+#include "Pr/os_rdp.h"
+#include "Pr/os_motor.h"
+#include "Pr/os_libc.h"
+#include "Pr/region.h"
+#include "Pr/rmon.h"
+#include "Pr/sptask.h"
+#include "Pr/mbi.h"
+#include "Pr/libaudio.h"
+#include "Pr/gu.h"
+#include "Pr/ramrom.h"
+#include "Pr/sp.h"
+#include "Pr/ucode.h"
+#include "Pr/ultraerror.h"
+#include "Pr/ultralog.h"
 #include "Menu/pak_profile_prompt_views.h"
 #include "Texture/archive_image_records.h"
 #include "Menu/bound.h"
@@ -21,7 +55,6 @@ extern OSDevMgr __osPiDevMgr;
 #include "Frontend/frontend_address_symbols.h"
 #include "Camera/camera_address_symbols.h"
 #include "Common/gameplay_camera.h"
-#include <platform_sdk.h>
 #include "Engine/sched.h"
 #include "Common/packed_callback_symbols.h"
 #include "Common/packed_callback_symbols.h"
@@ -2436,7 +2469,6 @@ typedef struct ALSoundStatehandleEvent ALSoundStatehandleEvent;
 
 
 struct Access_s8_E6;
-typedef struct Access_s8_E6 Access_s8_E6;
 
 
 
@@ -2457,7 +2489,6 @@ struct VoicePitchAngles;
 typedef struct VoicePitchAngles VoicePitchAngles;
 
 struct Animator;
-typedef struct Animator Animator;
 
 
 
@@ -2467,7 +2498,6 @@ typedef struct Attachment Attachment;
 
 
 struct SceneFrameItemBank;
-typedef struct SceneFrameItemBank SceneFrameItemBank;
 
 struct Binding;
 typedef struct Binding Binding;
@@ -2479,7 +2509,6 @@ typedef struct Binding Binding;
 
 
 struct Bytes12;
-typedef struct Bytes12 Bytes12;
 
 
 
@@ -2553,7 +2582,6 @@ struct Shared_ParticleDesc;
 struct Shared_Particle;
 
 struct Ent;
-typedef struct Ent Ent;
 
 
 
@@ -2561,13 +2589,10 @@ typedef struct Ent Ent;
 
 
 struct MenuObjectContextEntry;
-typedef struct MenuObjectContextEntry MenuObjectContextEntry;
 
 struct EntrySmosSetFocusedElement;
-typedef struct EntrySmosSetFocusedElement EntrySmosSetFocusedElement;
 
 struct ArchiveOwnedImageEntry;
-typedef struct ArchiveOwnedImageEntry ArchiveOwnedImageEntry;
 
 
 struct EntryOvlSceneDispatchAndRecycleQueuedTriggers;
@@ -2594,7 +2619,6 @@ typedef struct EntryOvlSceneDispatchAndRecycleQueuedTriggers EntryOvlSceneDispat
 
 
 struct ParticleEffectRelocationFrame;
-typedef struct ParticleEffectRelocationFrame ParticleEffectRelocationFrame;
 
 
 
@@ -2607,7 +2631,6 @@ struct GlobalsMenuSetOptionsSceneSelection;
 typedef struct GlobalsMenuSetOptionsSceneSelection GlobalsMenuSetOptionsSceneSelection;
 
 struct PieceGroup;
-typedef struct PieceGroup PieceGroup;
 
 
 struct HudCue;
@@ -2652,7 +2675,6 @@ struct ListScreenScreen;
 typedef struct ListScreenScreen ListScreenScreen;
 
 struct Loadout;
-typedef struct Loadout Loadout;
 
 
 
@@ -2752,13 +2774,11 @@ typedef struct OptionsOpenScreen OptionsOpenScreen;
 
 
 struct SceneTriggerQueueOwner;
-typedef struct SceneTriggerQueueOwner SceneTriggerQueueOwner;
 
 struct PakNotesMenu;
 typedef struct PakNotesMenu PakNotesMenu;
 
 struct PakNotesMenuItem;
-typedef struct PakNotesMenuItem PakNotesMenuItem;
 
 
 
@@ -2792,7 +2812,6 @@ struct Plan;
 typedef struct Plan Plan;
 
 struct Player1680;
-typedef struct Player1680 Player1680;
 
 struct PlayerList;
 typedef struct PlayerList PlayerList;
@@ -2820,11 +2839,9 @@ typedef struct SoundPlayerSlotPool SoundPlayerSlotPool;
 
 
 struct ResourceRequest;
-typedef struct ResourceRequest ResourceRequest;
 
 
 struct ResourceFrontendUpdateImageReleaseTimers;
-typedef struct ResourceFrontendUpdateImageReleaseTimers ResourceFrontendUpdateImageReleaseTimers;
 
 struct ResultsHeadingCharacter;
 typedef struct ResultsHeadingCharacter ResultsHeadingCharacter;
@@ -2851,7 +2868,6 @@ typedef struct ResultsHeadingStage ResultsHeadingStage;
 
 
 struct Screen;
-typedef struct Screen Screen;
 
 
 
@@ -2877,7 +2893,6 @@ struct Shared_GlobalRuntimeState;
 typedef struct Shared_GlobalRuntimeState Shared_GlobalRuntimeState;
 
 struct Shared_HudOwner;
-typedef struct Shared_HudOwner Shared_HudOwner;
 
 
 
@@ -2904,7 +2919,6 @@ typedef struct Shared_PoseWorld Shared_PoseWorld;
 
 
 struct PolytrakScalarSampleMetadata;
-typedef struct PolytrakScalarSampleMetadata PolytrakScalarSampleMetadata;
 
 
 struct SlotDialog;
@@ -2922,7 +2936,6 @@ typedef struct Source110 Source110;
 
 
 struct Spawn;
-typedef struct Spawn Spawn;
 
 
 struct StateEntry;
@@ -2967,7 +2980,6 @@ struct TextBoundsText;
 typedef struct TextBoundsText TextBoundsText;
 
 struct TimerFrontendUpdateImageReleaseTimers;
-typedef struct TimerFrontendUpdateImageReleaseTimers TimerFrontendUpdateImageReleaseTimers;
 
 
 
@@ -2980,13 +2992,10 @@ struct Variable;
 typedef struct Variable Variable;
 
 struct ViewChannelUpdateVoicePitch;
-typedef struct ViewChannelUpdateVoicePitch ViewChannelUpdateVoicePitch;
 
 struct VoiceChannelUpdateVoicePan;
-typedef struct VoiceChannelUpdateVoicePan VoiceChannelUpdateVoicePan;
 
 union Vtx10;
-typedef union Vtx10 Vtx10;
 
 
 
@@ -3861,7 +3870,7 @@ struct Shared_Profile;
 struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
-struct View;
+struct PlayerCamera;
 struct Body;
 struct Character;
 struct Controller;
@@ -3904,7 +3913,7 @@ struct Shared_StateInfo;
 struct Shared_Voice;
 struct StateInfo;
 struct TeamInfo;
-struct View;
+struct PlayerCamera;
 struct Record;
 struct Shared_AnimState;
 /**
@@ -4241,54 +4250,38 @@ struct SelectedLevelLabelItem {
 };
 
 struct PlayerMenuResumeActor;
-typedef struct PlayerMenuResumeActor PlayerMenuResumeActor;
 struct ActorPakEnterPlayerOptions;
-typedef struct ActorPakEnterPlayerOptions ActorPakEnterPlayerOptions;
 struct Behaviour;
-typedef struct Behaviour Behaviour;
 struct Body;
 struct Controller;
 struct Ctrl;
 struct Descriptor;
-typedef struct Descriptor Descriptor;
 struct ActorActionDescriptor;
-typedef struct ActorActionDescriptor ActorActionDescriptor;
 struct Flagged;
-typedef struct Flagged Flagged;
 struct Font;
-typedef struct Font Font;
 struct ImageHeader;
 struct Inner;
-typedef struct Inner Inner;
 struct Instance;
-typedef struct Instance Instance;
 struct CROMLevel_t;
 struct LinkTable;
 typedef struct LinkTable LinkTable;
 struct Messages;
 struct Mode;
 struct ObjMenuUpdatePakActionMenu;
-typedef struct ObjMenuUpdatePakActionMenu ObjMenuUpdatePakActionMenu;
 struct ProfileModeSelectionPlayer;
 struct OwnerPakBeginProfileLoad;
-typedef struct OwnerPakBeginProfileLoad OwnerPakBeginProfileLoad;
 struct OwnerCMenuProfileUpdateProfileModeLabel;
 struct AudioScene;
-typedef struct AudioScene AudioScene;
 struct ScoreTable;
-typedef struct ScoreTable ScoreTable;
 struct Scores;
-typedef struct Scores Scores;
 struct Shared_ParticleColors;
 struct Shared_ParticleDesc;
 struct Shared_ParticleFade;
 struct SourceWeaponApplyScaledSideYaw;
-typedef struct SourceWeaponApplyScaledSideYaw SourceWeaponApplyScaledSideYaw;
 struct StateInfo;
 struct TablePakUpdateDialogList;
 typedef struct TablePakUpdateDialogList TablePakUpdateDialogList;
 struct CROMSwoosh_t;
 struct WidgetFrontendUpdateSliderGeometry;
-typedef struct WidgetFrontendUpdateSliderGeometry WidgetFrontendUpdateSliderGeometry;
 typedef char * va_list;
 #endif

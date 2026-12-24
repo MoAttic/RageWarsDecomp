@@ -2,6 +2,11 @@
 #define MULTI_SETUP_SETUPNAMESPINNER_H
 #include "Common/pak_enter_player_options.h"
 #include "Common/aiprofile.h"
+typedef struct NameEditMenuContext NameEditMenuContext;
+typedef struct NameSpinnerEntry NameSpinnerEntry;
+typedef struct StyleMultiDrawNameCursor StyleMultiDrawNameCursor;
+typedef struct PlayerOptionsEntry PlayerOptionsEntry;
+typedef struct NameSpinnerMenu NameSpinnerMenu;
 struct NameSlotModel;
 struct NameSpinnerEntry;
 struct NameSpinnerMenu;

@@ -19,6 +19,7 @@
 #include "Statinst/statinst_acquiregeometry.h"
 #include "Common/approachlocation.h"
 #include "System/engine_data_source.h"
+typedef struct OwnerStaticInstanceDrawGeometryVariant OwnerStaticInstanceDrawGeometryVariant;
 extern s32 g_gameFrameCounter;
 extern f32 g_staticObjectFadeThresholdAndAlpha[];
 /* The resource tag string every static placed object reads; each version names the same text differently. */

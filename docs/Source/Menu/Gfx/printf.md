@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](init.md) | [Up](../../../Home.md) | [Next](video.md)
+[Prev](init.md) | [Up](../../../Home.md) | [Next](../Items/batch.md)
 
 # printf
 

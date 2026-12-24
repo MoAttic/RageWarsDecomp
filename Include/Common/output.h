@@ -5,6 +5,7 @@
 #include "Common/runtime_declarations.h"
 #include "World/collision_records.h"
 #include "Sched/sky_postscreenmessage.h"
+typedef struct Instance Instance;
 struct CollisionSegmentLimit;
 struct CCollisionResults;
 typedef struct CCollisionResults CCollisionResults;

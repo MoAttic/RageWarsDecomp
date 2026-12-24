@@ -239,7 +239,7 @@ Parameters:
 ### Playerai_DrawProjectedAimIcon
 
 ```c
-void Playerai_DrawProjectedAimIcon(View *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size);
+void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size);
 ```
 
 Projects a world point to the screen and draws an aim icon there, or at the view center for the fixed icons.
@@ -790,10 +790,10 @@ Parameters:
 - `playerPool`: Player pool with the active list.
 - `world`: World with the item counts.
 
-### Playerai_DrawPlayersForView
+### Playerai_DrawPlayersForCamera
 
 ```c
-void Playerai_DrawPlayersForView(void *world, void *view);
+void Playerai_DrawPlayersForCamera(void *world, void *view);
 ```
 
 Draws the models of the transient players for a view, skipping the view's own player in first person.
@@ -1789,10 +1789,10 @@ Parameters:
 
 - `player`: Player with the delayed damage state.
 
-### Playerai_HasActiveView
+### Playerai_HasActiveCamera
 
 ```c
-int Playerai_HasActiveView(void *object);
+int Playerai_HasActiveCamera(void *object);
 ```
 
 Reports whether the player's camera has an active shield.

@@ -5,7 +5,6 @@
 
 struct StatePair;
 struct StatePair;
-typedef struct StatePair StatePair;
 extern struct StatePair g_frontendTimerState;
 
 

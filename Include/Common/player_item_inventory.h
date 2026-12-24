@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Common/aiprofile.h"
 #include "Frontend/player_menu_records.h"
+typedef struct Flagged Flagged;
 
 
 struct HolderMultiIsPlayerItemAvailable;
@@ -20,14 +21,12 @@ struct MultiplayerAvailabilityItem;
 
 
 struct ControllerPakDialogContext;
-typedef struct ControllerPakDialogContext ControllerPakDialogContext;
 
 
 
 struct ControllerPakDialogContext;
 
 struct MultiplayerAvailabilityItem;
-typedef struct MultiplayerAvailabilityItem MultiplayerAvailabilityItem;
 
 
 struct Shared_PakMenu;

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](audqueue.md) | [Up](../../../Home.md) | [Next](decoder.md)
+[Prev](audioworld.md) | [Up](../../../Home.md) | [Next](decoder.md)
 
 # channel
 

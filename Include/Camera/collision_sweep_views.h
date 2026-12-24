@@ -6,6 +6,14 @@
 #include "Common/legacy_collision_actor.h"
 #include "Common/motion_step.h"
 #include "Common/sharedplayer.h"
+typedef struct Access_s8_E6 Access_s8_E6;
+typedef struct UnicolCurrentActorRoom UnicolCurrentActorRoom;
+typedef struct VectorPair VectorPair;
+typedef struct Group Group;
+typedef struct CollisionSweepWork CollisionSweepWork;
+typedef struct Access_s32_D0 Access_s32_D0;
+typedef struct Access_s32_C4 Access_s32_C4;
+typedef struct UnicolMotionSettings UnicolMotionSettings;
 struct ActorMotion;
 /**
  * How an actor's motion reacts to the ground and to other actors.

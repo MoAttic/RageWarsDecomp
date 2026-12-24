@@ -88,7 +88,6 @@ extern double g_dialogUnsignedTimeCorrection;
 
 
 struct SongHeader;
-typedef struct SongHeader SongHeader;
 
 
 struct DialogPlaybackPlayer;
@@ -105,7 +104,6 @@ struct Resource {
 };
 
 struct DialogGroupPlayer;
-typedef struct DialogGroupPlayer DialogGroupPlayer;
 
 struct QueueRec;
 typedef struct QueueRec QueueRec;
@@ -171,7 +169,6 @@ struct Track {
 
 
 struct DialogPlaybackPlayer;
-typedef struct DialogPlaybackPlayer DialogPlaybackPlayer;
 
 
 

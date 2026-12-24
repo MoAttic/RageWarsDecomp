@@ -80,7 +80,6 @@ struct ResourceHashEntry {
 };
 
 struct Manager;
-typedef struct Manager Manager;
 
 
 
@@ -144,7 +143,6 @@ typedef struct ResourceHashEntry ResourceHashEntry;
 
 
 struct OwnerStaticInstanceDrawGeometryVariant;
-typedef struct OwnerStaticInstanceDrawGeometryVariant OwnerStaticInstanceDrawGeometryVariant;
 
 struct ResourceHashEntry;
 

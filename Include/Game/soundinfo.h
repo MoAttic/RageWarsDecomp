@@ -3,6 +3,11 @@
 #include "Common/stream.h"
 #include "types.h"
 #include "Common/small_records.h"
+typedef struct Curve Curve;
+typedef struct Poly Poly;
+typedef struct ScalarSampleDecodeState ScalarSampleDecodeState;
+typedef struct PackedCurveSegment PackedCurveSegment;
+typedef struct ScalarSampleOutput ScalarSampleOutput;
 
 extern int SoundInfo_GetReservedHalf(void *soundDescriptor);
 

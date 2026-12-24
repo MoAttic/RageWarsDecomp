@@ -4,6 +4,7 @@
 #include "Common/active.h"
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
+typedef struct Loadout Loadout;
 struct Player;
 struct Shared_Effect;
 struct Loadout;

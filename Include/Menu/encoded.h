@@ -27,4 +27,7 @@ extern unsigned int g_encodedLevelHandlersAndCheatTextEu[1];
 #if defined(VERSION_US)
 extern unsigned int g_encodedLevelHandlersAndCheatTextUs[1];
 #endif
+
+extern s32 Level_GetSelectedResourceId(void);
+
 #endif

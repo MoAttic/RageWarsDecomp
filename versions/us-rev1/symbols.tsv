@@ -455,7 +455,7 @@ Player_CheckTeamPointWin	0x802282c8	204	func	Source/Ai/playerai.c
 Playerai_UpdateRoundLimits	0x80228394	560	func	Source/Ai/playerai.c
 Playerai_StopInactivePlayerSounds	0x802285c4	432	func	Source/Ai/playerai.c
 Playerai_UpdateViewModelBounds	0x80228774	448	func	Source/Ai/playerai.c
-Playerai_DrawPlayerModelsForView	0x80228934	412	func	Source/Ai/playerai.c
+Playerai_DrawPlayerModelsForCamera	0x80228934	412	func	Source/Ai/playerai.c
 Player_DrawMatchCountdown	0x80228ad0	720	func	Source/Ai/playerai.c
 Playerai_ApplyPlayerForces	0x80228da0	500	func	Source/Ai/playerai.c
 Player_DrawTintedPlayer	0x80228f94	768	func	Source/ai.c
@@ -469,7 +469,7 @@ Playerai_DrawAimMarker	0x80229cfc	632	func	Source/Ai/player.c
 Playerai_CreditDamageSource	0x80229f74	464	func	Source/Ai/player.c
 Playerai_RotatePlayerPoseBuffers	0x8022a144	140	func	Source/Ai/player.c
 Playerai_UpdatePlayerRenderResources	0x8022a1d0	164	func	Source/Ai/player.c
-Playerai_DrawPlayersForView	0x8022a274	136	func	Source/Ai/player.c
+Playerai_DrawPlayersForCamera	0x8022a274	136	func	Source/Ai/player.c
 Playerai_DrawViewPlayer	0x8022a2fc	128	func	Source/Ai/player.c
 Playerai_UpdateViewPlayerProjection	0x8022a37c	108	func	Source/Ai/player.c
 Playerai_DrawViewMatchCountdown	0x8022a3e8	28	func	Source/Ai/player.c
@@ -533,7 +533,7 @@ Playerai_BeginHeldAlternateFire	0x8022b974	64	func	Source/ai.c
 Playerai_EndHeldAlternateFire	0x8022b9b4	72	func	Source/ai.c
 Playerai_FindHighestScoringOtherPlayer	0x8022b9fc	132	func	Source/ai.c
 Playerai_GetPlayerCount	0x8022ba80	16	func	Source/ai.c
-Playerai_HasActiveView	0x8022ba90	32	func	Source/Ai/player.c
+Playerai_HasActiveCamera	0x8022ba90	32	func	Source/Ai/player.c
 Player_IsClockPaused	0x8022bab0	16	func	Source/Ai/player.c
 Playerai_LoadActorModel	0x8022bac0	176	func	Source/Ai/player.c
 Playerai_UpdateCharacterModel	0x8022bb70	148	func	Source/Ai/player.c
@@ -1316,7 +1316,7 @@ AudioWorld_RecyclePendingSoundsByKey	0x802599a8	100	func	Source/Engine/Audio/aud
 AudioWorld_RecyclePendingSoundsByTrack	0x80259a0c	100	func	Source/Engine/Audio/audioworld.c
 AudioWorld_RecyclePendingSoundsByFlags	0x80259a70	104	func	Source/Engine/Audio/audioworld.c
 AudioWorld_HasPendingSoundWithKey	0x80259ad8	56	func	Source/Engine/Audio/audioworld.c
-Audio_InsertChannelLink	0x80259b10	28	func	Source/Engine/Audio/audqueue.c
+Audio_InsertChannelLink	0x80259b10	28	func	Source/Engine/Audio/audioworld.c
 Channel_ComputeListenerRelativePan	0x80259b30	332	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoicePitchMotion	0x80259c7c	780	func	Source/Engine/Audio/channel.c
 Channel_InitializeVoiceMix	0x80259f88	1124	func	Source/Engine/Audio/channel.c
@@ -3385,7 +3385,7 @@ Gfx_ShutdownFrontendServices	0x80414404	36	func	Source/Menu/Gfx/init.c
 Gfx_GetConvertedCounterRatio	0x80414430	76	func	Source/Menu/gfx.c
 Gfx_FormatFloatingPoint	0x80414480	2252	func	Source/Menu/Gfx/printf.c
 Gfx_FormatArgumentList	0x80414d4c	3920	func	Source/Menu/Gfx/printf.c
-Gfx_BlinkVideoUnlessBypassed	0x80415ca0	100	func	Source/Menu/Gfx/video.c
+Gfx_BlinkVideoUnlessBypassed	0x80415ca0	100	func	Source/Menu/Gfx/combine.c
 Combine_DrawClippedGradientQuad	0x80415d10	4196	func	Source/Menu/Gfx/combine.c
 Combine_SetCombineMode	0x80416d74	472	func	Source/Menu/Gfx/combine.c
 Combine_SetPrimitiveVertexMode	0x80416f4c	360	func	Source/Menu/Gfx/combine.c
@@ -4005,7 +4005,7 @@ Encoded_FindUnlockedLevel	0x8043d164	252	func	Source/Menu/encoded.c
 Menu_UpdateUnlockedOptionLabel	0x8043d260	84	func	Source/Menu/option.c
 Menu_ToggleGameOptionBits	0x8043d2b4	28	func	Source/Menu/option.c
 Menu_SetSelectedLevelLabel	0x8043d2d0	236	func	Source/Menu/option.c
-Level_GetSelectedResourceId	0x8043d3bc	128	func	Source/Menu/Level/select.c
+Level_GetSelectedResourceId	0x8043d3bc	128	func	Source/Menu/encoded.c
 Level_ToggleGameFlagOne	0x8043d43c	28	func	Source/Menu/level.c
 Option_UpdateOptionInvincibilityItem	0x8043d458	108	func	Source/Menu/Items/option.c
 Option_ToggleOptionInfiniteLives	0x8043d4c4	28	func	Source/Menu/Items/option.c
@@ -4217,7 +4217,7 @@ Pak_AdjustDebugGreen	0x80445288	60	func	Source/Engine/volume.c
 Pak_AdjustDebugBlue	0x804452c4	64	func	Source/Engine/volume.c
 Pak_AdjustDebugThickness	0x80445304	64	func	Source/Engine/volume.c
 Pak_AdjustDebugFarClip	0x80445344	64	func	Source/Engine/volume.c
-Pak_AdjustDebugFieldOfView	0x80445384	64	func	Source/Engine/volume.c
+Pak_AdjustDebugFieldOfViewAngle	0x80445384	64	func	Source/Engine/volume.c
 Pak_ToggleTextChoice	0x804453c4	28	func	Source/Engine/volume.c
 Pak_UpdateChoiceText	0x804453e0	52	func	Source/Engine/volume.c
 Pak_SyncPrimaryByteOption	0x80445414	160	func	Source/Engine/volume.c

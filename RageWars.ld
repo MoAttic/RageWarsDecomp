@@ -776,7 +776,7 @@ SECTIONS
         . = MAX(., 0x28434);
         Source/Ai/playerai.c.o(.text.Playerai_UpdateViewModelBounds);
         . = MAX(., 0x285F4);
-        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForView);
+        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForCamera);
         . = MAX(., 0x28790);
         Source/Ai/playerai.c.o(.text.Player_DrawMatchCountdown);
         . = MAX(., 0x28A60);
@@ -806,7 +806,7 @@ SECTIONS
         . = MAX(., 0x2A010);
         Source/Ai/player.c.o(.text.Playerai_UpdatePlayerRenderResources);
         . = MAX(., 0x2A0B4);
-        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForView);
+        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForCamera);
         . = MAX(., 0x2A13C);
         Source/Ai/player.c.o(.text.Playerai_DrawViewPlayer);
         . = MAX(., 0x2A1AC);
@@ -932,7 +932,7 @@ SECTIONS
         . = MAX(., 0x2B788);
         Source/ai.c.o(.text.Playerai_GetPlayerCount);
         . = MAX(., 0x2B798);
-        Source/Ai/player.c.o(.text.Playerai_HasActiveView);
+        Source/Ai/player.c.o(.text.Playerai_HasActiveCamera);
         . = MAX(., 0x2B7B8);
         Source/Ai/player.c.o(.text.Player_IsClockPaused);
         . = MAX(., 0x2B7C8);
@@ -2380,7 +2380,7 @@ SECTIONS
         . = MAX(., 0x59678);
         Source/Engine/Audio/audioworld.c.o(.text.AudioWorld_HasPendingSoundWithKey);
         . = MAX(., 0x596B0);
-        Source/Engine/Audio/audqueue.c.o(.text);
+        Source/Engine/Audio/audioworld.c.o(.text.Audio_InsertChannelLink);
         . = 0x596CC; BYTE(0x8E); BYTE(0x22); BYTE(0xFF); BYTE(0xF8);
         . = MAX(., 0x596D0);
         Source/Engine/Audio/channel.c.o(.text.Channel_ComputeListenerRelativePan);
@@ -5950,7 +5950,7 @@ SECTIONS
         . = MAX(., 0x28458);
         Source/Ai/playerai.c.o(.text.Playerai_UpdateViewModelBounds);
         . = MAX(., 0x28618);
-        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForView);
+        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForCamera);
         . = MAX(., 0x287B4);
         Source/Ai/playerai.c.o(.text.Player_DrawMatchCountdown);
         . = MAX(., 0x28A84);
@@ -5980,7 +5980,7 @@ SECTIONS
         . = MAX(., 0x2A03C);
         Source/Ai/player.c.o(.text.Playerai_UpdatePlayerRenderResources);
         . = MAX(., 0x2A0E0);
-        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForView);
+        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForCamera);
         . = MAX(., 0x2A168);
         Source/Ai/player.c.o(.text.Playerai_DrawViewPlayer);
         . = MAX(., 0x2A1D8);
@@ -6106,7 +6106,7 @@ SECTIONS
         . = MAX(., 0x2B7B4);
         Source/ai.c.o(.text.Playerai_GetPlayerCount);
         . = MAX(., 0x2B7C4);
-        Source/Ai/player.c.o(.text.Playerai_HasActiveView);
+        Source/Ai/player.c.o(.text.Playerai_HasActiveCamera);
         . = MAX(., 0x2B7E4);
         Source/Ai/player.c.o(.text.Player_IsClockPaused);
         . = MAX(., 0x2B7F4);
@@ -7553,7 +7553,7 @@ SECTIONS
         . = MAX(., 0x596A8);
         Source/Engine/Audio/audioworld.c.o(.text.AudioWorld_HasPendingSoundWithKey);
         . = MAX(., 0x596E0);
-        Source/Engine/Audio/audqueue.c.o(.text);
+        Source/Engine/Audio/audioworld.c.o(.text.Audio_InsertChannelLink);
         . = 0x596FC; BYTE(0x46); BYTE(0x00); BYTE(0x08); BYTE(0x01);
         . = MAX(., 0x59700);
         Source/Engine/Audio/channel.c.o(.text.Channel_ComputeListenerRelativePan);
@@ -11158,7 +11158,7 @@ SECTIONS
         . = MAX(., 0x28374);
         Source/Ai/playerai.c.o(.text.Playerai_UpdateViewModelBounds);
         . = MAX(., 0x28534);
-        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForView);
+        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForCamera);
         . = MAX(., 0x286D0);
         Source/Ai/playerai.c.o(.text.Player_DrawMatchCountdown);
         . = MAX(., 0x289A0);
@@ -11186,7 +11186,7 @@ SECTIONS
         . = MAX(., 0x29DD0);
         Source/Ai/player.c.o(.text.Playerai_UpdatePlayerRenderResources);
         . = MAX(., 0x29E74);
-        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForView);
+        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForCamera);
         . = MAX(., 0x29EFC);
         Source/Ai/player.c.o(.text.Playerai_DrawViewPlayer);
         . = MAX(., 0x29F6C);
@@ -11314,7 +11314,7 @@ SECTIONS
         . = MAX(., 0x2B664);
         Source/ai.c.o(.text.Playerai_GetPlayerCount);
         . = MAX(., 0x2B674);
-        Source/Ai/player.c.o(.text.Playerai_HasActiveView);
+        Source/Ai/player.c.o(.text.Playerai_HasActiveCamera);
         . = MAX(., 0x2B694);
         Source/Ai/player.c.o(.text.Player_IsClockPaused);
         . = MAX(., 0x2B6A4);
@@ -12765,7 +12765,7 @@ SECTIONS
         . = MAX(., 0x59658);
         Source/Engine/Audio/audioworld.c.o(.text.AudioWorld_HasPendingSoundWithKey);
         . = MAX(., 0x59690);
-        Source/Engine/Audio/audqueue.c.o(.text);
+        Source/Engine/Audio/audioworld.c.o(.text.Audio_InsertChannelLink);
         . = 0x596AC; BYTE(0x96); BYTE(0x0D); BYTE(0x00); BYTE(0x08);
         . = MAX(., 0x596B0);
         Source/Engine/Audio/channel.c.o(.text.Channel_ComputeListenerRelativePan);
@@ -16344,7 +16344,7 @@ SECTIONS
         . = MAX(., 0x28374);
         Source/Ai/playerai.c.o(.text.Playerai_UpdateViewModelBounds);
         . = MAX(., 0x28534);
-        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForView);
+        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForCamera);
         . = MAX(., 0x286D0);
         Source/Ai/playerai.c.o(.text.Player_DrawMatchCountdown);
         . = MAX(., 0x289A0);
@@ -16372,7 +16372,7 @@ SECTIONS
         . = MAX(., 0x29DD0);
         Source/Ai/player.c.o(.text.Playerai_UpdatePlayerRenderResources);
         . = MAX(., 0x29E74);
-        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForView);
+        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForCamera);
         . = MAX(., 0x29EFC);
         Source/Ai/player.c.o(.text.Playerai_DrawViewPlayer);
         . = MAX(., 0x29F7C);
@@ -16500,7 +16500,7 @@ SECTIONS
         . = MAX(., 0x2B680);
         Source/ai.c.o(.text.Playerai_GetPlayerCount);
         . = MAX(., 0x2B690);
-        Source/Ai/player.c.o(.text.Playerai_HasActiveView);
+        Source/Ai/player.c.o(.text.Playerai_HasActiveCamera);
         . = MAX(., 0x2B6B0);
         Source/Ai/player.c.o(.text.Player_IsClockPaused);
         . = MAX(., 0x2B6C0);
@@ -17946,7 +17946,7 @@ SECTIONS
         . = MAX(., 0x596D8);
         Source/Engine/Audio/audioworld.c.o(.text.AudioWorld_HasPendingSoundWithKey);
         . = MAX(., 0x59710);
-        Source/Engine/Audio/audqueue.c.o(.text);
+        Source/Engine/Audio/audioworld.c.o(.text.Audio_InsertChannelLink);
         . = 0x5972C; BYTE(0x46); BYTE(0x00); BYTE(0x08); BYTE(0x01);
         . = MAX(., 0x59730);
         Source/Engine/Audio/channel.c.o(.text.Channel_ComputeListenerRelativePan);
@@ -20889,7 +20889,6 @@ SECTIONS
         Source/Engine/Cache/mutex.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/AUDIOMGR.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Source/Engine/Audio/audqueue.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -21185,7 +21184,6 @@ SECTIONS
         Source/Engine/Cache/mutex.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/AUDIOMGR.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Source/Engine/Audio/audqueue.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -21482,7 +21480,6 @@ SECTIONS
         Source/Engine/Cache/mutex.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/AUDIOMGR.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Source/Engine/Audio/audqueue.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -21779,7 +21776,6 @@ SECTIONS
         Source/Engine/Cache/mutex.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/AUDIOMGR.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Source/Engine/Audio/audqueue.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -22762,7 +22758,7 @@ SECTIONS
         . = MAX(., 0x264B8);
         Source/Ai/playerai.c.o(.text.Playerai_UpdateViewModelBounds);
         . = MAX(., 0x26678);
-        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForView);
+        Source/Ai/playerai.c.o(.text.Playerai_DrawPlayerModelsForCamera);
         . = MAX(., 0x26814);
         Source/Ai/playerai.c.o(.text.Player_DrawMatchCountdown);
         . = MAX(., 0x26AE4);
@@ -22790,7 +22786,7 @@ SECTIONS
         . = MAX(., 0x27F1C);
         Source/Ai/player.c.o(.text.Playerai_UpdatePlayerRenderResources);
         . = MAX(., 0x27FC0);
-        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForView);
+        Source/Ai/player.c.o(.text.Playerai_DrawPlayersForCamera);
         . = MAX(., 0x28048);
         Source/Ai/player.c.o(.text.Playerai_DrawViewPlayer);
         . = MAX(., 0x280B8);
@@ -22918,7 +22914,7 @@ SECTIONS
         . = MAX(., 0x297B0);
         Source/ai.c.o(.text.Playerai_GetPlayerCount);
         . = MAX(., 0x297C0);
-        Source/Ai/player.c.o(.text.Playerai_HasActiveView);
+        Source/Ai/player.c.o(.text.Playerai_HasActiveCamera);
         . = MAX(., 0x297E0);
         Source/Ai/player.c.o(.text.Player_IsClockPaused);
         . = MAX(., 0x297F0);
@@ -23586,7 +23582,7 @@ SECTIONS
         Source/Engine/Virtual/vhandler.c.o(.text.Virtual_FinishPageJob);
         . = 0x3ACE8; BYTE(0x27); BYTE(0xBD); BYTE(0xFF); BYTE(0xF0); BYTE(0x3C); BYTE(0x01); BYTE(0x80); BYTE(0x0D);
         . = MAX(., 0x3ACF0);
-        Source/Engine/virtual.c.o(.text);
+        Source/Engine/Virtual/vhandler.c.o(.text.Virtual_RegionLifecycleNoOp);
         . = 0x3ACF8; BYTE(0xC4); BYTE(0x20); BYTE(0x36); BYTE(0x10); BYTE(0x46); BYTE(0x00); BYTE(0x08); BYTE(0xC2);
         . = MAX(., 0x3AD00);
         Source/Engine/Unicol/collide.c.o(.text.CCollision_IntegrateGravityAndDrag);
@@ -24366,7 +24362,7 @@ SECTIONS
         . = MAX(., 0x577D8);
         Source/Engine/Audio/audioworld.c.o(.text.AudioWorld_HasPendingSoundWithKey);
         . = MAX(., 0x57810);
-        Source/Engine/Audio/audqueue.c.o(.text);
+        Source/Engine/Audio/audioworld.c.o(.text.Audio_InsertChannelLink);
         . = 0x5782C; BYTE(0xAF); BYTE(0xBF); BYTE(0x00); BYTE(0x48);
         . = MAX(., 0x57830);
         Source/Engine/Audio/channel.c.o(.text.Channel_ComputeListenerRelativePan);
@@ -27191,7 +27187,6 @@ SECTIONS
         Source/Camera/gsky.c.o(.bss .sbss COMMON);
         Source/Camera/sky.c.o(.bss .sbss COMMON);
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
-        Source/Engine/virtual.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/instcol.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/plane.c.o(.bss .sbss COMMON);
@@ -27213,7 +27208,6 @@ SECTIONS
         Source/Engine/Cache/mutex.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/AUDIOMGR.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
-        Source/Engine/Audio/audqueue.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/RAXPlayer.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/sequencer.c.o(.bss .sbss COMMON);
@@ -28596,8 +28590,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_StopInactivePlayerSounds .rdata.literals_Playerai_StopInactivePlayerSounds);
         . = DEFINED(__align8_literals_Playerai_UpdateViewModelBounds) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_UpdateViewModelBounds .rdata.literals_Playerai_UpdateViewModelBounds);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForView) ? ALIGN(8) : .;
-        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForView .rdata.literals_Playerai_DrawPlayerModelsForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForCamera) ? ALIGN(8) : .;
+        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForCamera .rdata.literals_Playerai_DrawPlayerModelsForCamera);
         . = DEFINED(__align8_literals_Player_DrawMatchCountdown) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Player_DrawMatchCountdown .rdata.literals_Player_DrawMatchCountdown);
         . = DEFINED(__align8_literals_Playerai_ApplyPlayerForces) ? ALIGN(8) : .;
@@ -32357,8 +32351,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_StopInactivePlayerSounds .rdata.literals_Playerai_StopInactivePlayerSounds);
         . = DEFINED(__align8_literals_Playerai_UpdateViewModelBounds) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_UpdateViewModelBounds .rdata.literals_Playerai_UpdateViewModelBounds);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForView) ? ALIGN(8) : .;
-        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForView .rdata.literals_Playerai_DrawPlayerModelsForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForCamera) ? ALIGN(8) : .;
+        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForCamera .rdata.literals_Playerai_DrawPlayerModelsForCamera);
         . = DEFINED(__align8_literals_Player_DrawMatchCountdown) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Player_DrawMatchCountdown .rdata.literals_Player_DrawMatchCountdown);
         . = DEFINED(__align8_literals_Playerai_ApplyPlayerForces) ? ALIGN(8) : .;
@@ -32954,8 +32948,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_StopInactivePlayerSounds .rdata.literals_Playerai_StopInactivePlayerSounds);
         . = DEFINED(__align8_literals_Playerai_UpdateViewModelBounds) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_UpdateViewModelBounds .rdata.literals_Playerai_UpdateViewModelBounds);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForView) ? ALIGN(8) : .;
-        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForView .rdata.literals_Playerai_DrawPlayerModelsForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForCamera) ? ALIGN(8) : .;
+        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForCamera .rdata.literals_Playerai_DrawPlayerModelsForCamera);
         . = DEFINED(__align8_literals_Player_DrawMatchCountdown) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Player_DrawMatchCountdown .rdata.literals_Player_DrawMatchCountdown);
         . = DEFINED(__align8_literals_Playerai_ToggleForceMarkerEuropean) ? ALIGN(8) : .;
@@ -33554,8 +33548,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_StopInactivePlayerSounds .rdata.literals_Playerai_StopInactivePlayerSounds);
         . = DEFINED(__align8_literals_Playerai_UpdateViewModelBounds) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_UpdateViewModelBounds .rdata.literals_Playerai_UpdateViewModelBounds);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForView) ? ALIGN(8) : .;
-        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForView .rdata.literals_Playerai_DrawPlayerModelsForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForCamera) ? ALIGN(8) : .;
+        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForCamera .rdata.literals_Playerai_DrawPlayerModelsForCamera);
         . = DEFINED(__align8_literals_Player_DrawMatchCountdown) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Player_DrawMatchCountdown .rdata.literals_Player_DrawMatchCountdown);
         . = DEFINED(__align8_literals_Playerai_ToggleForceMarkerEuropean) ? ALIGN(8) : .;
@@ -33876,8 +33870,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_RotatePlayerPoseBuffers .rdata.literals_Playerai_RotatePlayerPoseBuffers);
         . = DEFINED(__align8_literals_Playerai_UpdatePlayerRenderResources) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdatePlayerRenderResources .rdata.literals_Playerai_UpdatePlayerRenderResources);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayersForView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForView .rdata.literals_Playerai_DrawPlayersForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayersForCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForCamera .rdata.literals_Playerai_DrawPlayersForCamera);
         . = DEFINED(__align8_literals_Playerai_DrawViewPlayer) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawViewPlayer .rdata.literals_Playerai_DrawViewPlayer);
         . = DEFINED(__align8_literals_Playerai_UpdateViewPlayerProjection) ? ALIGN(8) : .;
@@ -34029,8 +34023,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Player_StartSourceEffect .rdata.literals_Player_StartSourceEffect);
         . = DEFINED(__align8_literals_Playerai_UpdateDelayedDamage) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateDelayedDamage .rdata.literals_Playerai_UpdateDelayedDamage);
-        . = DEFINED(__align8_literals_Playerai_HasActiveView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveView .rdata.literals_Playerai_HasActiveView);
+        . = DEFINED(__align8_literals_Playerai_HasActiveCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveCamera .rdata.literals_Playerai_HasActiveCamera);
         . = DEFINED(__align8_literals_Player_IsClockPaused) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_IsClockPaused .rdata.literals_Player_IsClockPaused);
         . = DEFINED(__align8_literals_Playerai_LoadActorModel) ? ALIGN(8) : .;
@@ -34634,8 +34628,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_RotatePlayerPoseBuffers .rdata.literals_Playerai_RotatePlayerPoseBuffers);
         . = DEFINED(__align8_literals_Playerai_UpdatePlayerRenderResources) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdatePlayerRenderResources .rdata.literals_Playerai_UpdatePlayerRenderResources);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayersForView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForView .rdata.literals_Playerai_DrawPlayersForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayersForCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForCamera .rdata.literals_Playerai_DrawPlayersForCamera);
         . = DEFINED(__align8_literals_Playerai_DrawViewPlayer) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawViewPlayer .rdata.literals_Playerai_DrawViewPlayer);
         . = DEFINED(__align8_literals_Playerai_UpdateViewPlayerProjection) ? ALIGN(8) : .;
@@ -34787,8 +34781,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Player_StartSourceEffect .rdata.literals_Player_StartSourceEffect);
         . = DEFINED(__align8_literals_Playerai_UpdateDelayedDamage) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateDelayedDamage .rdata.literals_Playerai_UpdateDelayedDamage);
-        . = DEFINED(__align8_literals_Playerai_HasActiveView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveView .rdata.literals_Playerai_HasActiveView);
+        . = DEFINED(__align8_literals_Playerai_HasActiveCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveCamera .rdata.literals_Playerai_HasActiveCamera);
         . = DEFINED(__align8_literals_Player_IsClockPaused) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_IsClockPaused .rdata.literals_Player_IsClockPaused);
         . = DEFINED(__align8_literals_Playerai_LoadActorModel) ? ALIGN(8) : .;
@@ -36702,8 +36696,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_RotatePlayerPoseBuffers .rdata.literals_Playerai_RotatePlayerPoseBuffers);
         . = DEFINED(__align8_literals_Playerai_UpdatePlayerRenderResources) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdatePlayerRenderResources .rdata.literals_Playerai_UpdatePlayerRenderResources);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayersForView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForView .rdata.literals_Playerai_DrawPlayersForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayersForCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForCamera .rdata.literals_Playerai_DrawPlayersForCamera);
         . = DEFINED(__align8_literals_Playerai_DrawViewPlayer) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawViewPlayer .rdata.literals_Playerai_DrawViewPlayer);
         . = DEFINED(__align8_literals_Playerai_UpdateViewPlayerProjection) ? ALIGN(8) : .;
@@ -36843,8 +36837,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Player_StartSourceEffect .rdata.literals_Player_StartSourceEffect);
         . = DEFINED(__align8_literals_Playerai_UpdateDelayedDamage) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateDelayedDamage .rdata.literals_Playerai_UpdateDelayedDamage);
-        . = DEFINED(__align8_literals_Playerai_HasActiveView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveView .rdata.literals_Playerai_HasActiveView);
+        . = DEFINED(__align8_literals_Playerai_HasActiveCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveCamera .rdata.literals_Playerai_HasActiveCamera);
         . = DEFINED(__align8_literals_Player_IsClockPaused) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_IsClockPaused .rdata.literals_Player_IsClockPaused);
         . = DEFINED(__align8_literals_Playerai_LoadActorModel) ? ALIGN(8) : .;
@@ -37463,8 +37457,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_RotatePlayerPoseBuffers .rdata.literals_Playerai_RotatePlayerPoseBuffers);
         . = DEFINED(__align8_literals_Playerai_UpdatePlayerRenderResources) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdatePlayerRenderResources .rdata.literals_Playerai_UpdatePlayerRenderResources);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayersForView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForView .rdata.literals_Playerai_DrawPlayersForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayersForCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForCamera .rdata.literals_Playerai_DrawPlayersForCamera);
         . = DEFINED(__align8_literals_Playerai_DrawViewPlayer) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawViewPlayer .rdata.literals_Playerai_DrawViewPlayer);
         . = DEFINED(__align8_literals_Playerai_UpdateViewPlayerProjection) ? ALIGN(8) : .;
@@ -37604,8 +37598,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Player_StartSourceEffect .rdata.literals_Player_StartSourceEffect);
         . = DEFINED(__align8_literals_Playerai_UpdateDelayedDamage) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateDelayedDamage .rdata.literals_Playerai_UpdateDelayedDamage);
-        . = DEFINED(__align8_literals_Playerai_HasActiveView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveView .rdata.literals_Playerai_HasActiveView);
+        . = DEFINED(__align8_literals_Playerai_HasActiveCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveCamera .rdata.literals_Playerai_HasActiveCamera);
         . = DEFINED(__align8_literals_Player_IsClockPaused) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_IsClockPaused .rdata.literals_Player_IsClockPaused);
         . = DEFINED(__align8_literals_Playerai_LoadActorModel) ? ALIGN(8) : .;
@@ -53014,11 +53008,10 @@ SECTIONS
 #if defined(VERSION_DE)
     .n64eng_data 0x800C5D94 : AT(0xC6994) SUBALIGN(1)
     {
-        Source/Data/Ui/Quag/n64eng_data.c.o(.data);
+        Source/Ui/n64eng.c.o(.data.g_N64engData);
     }
     .n64eng_data.bss (NOLOAD) :
     {
-        Source/Data/Ui/Quag/n64eng_data.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -53240,7 +53233,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
+        Source/onscrn.c.o(.rodata.g_onscreenDefaultTextScale .rdata.g_onscreenDefaultTextScale);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54069,7 +54062,6 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Frontend/A/constants.c.o(.bss .sbss COMMON);
@@ -54139,7 +54131,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
+        Source/onscrn.c.o(.rodata.g_onscreenDefaultTextScale .rdata.g_onscreenDefaultTextScale);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54270,7 +54262,6 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
@@ -54367,7 +54358,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0x90);
-        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
+        Source/onscrn.c.o(.rodata.g_onscreenDefaultTextScale .rdata.g_onscreenDefaultTextScale);
         . = MAX(., 0x98);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54493,7 +54484,6 @@ SECTIONS
     .game_data_C6DC0.bss (NOLOAD) :
     {
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
     }
@@ -54518,7 +54508,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0x90);
-        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
+        Source/onscrn.c.o(.rodata.g_onscreenDefaultTextScale .rdata.g_onscreenDefaultTextScale);
         . = MAX(., 0x98);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -54601,7 +54591,6 @@ SECTIONS
     .game_data_C6E00.bss (NOLOAD) :
     {
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_DE)
@@ -55381,7 +55370,7 @@ SECTIONS
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x2684);
-        Source/Data/ovl1_c.c.o(.rodata .rdata);
+        Sdk/Libultra/Audio/env.c.o(.rodata.s_audioEnvText .rdata.s_audioEnvText);
         . = MAX(., 0x2690);
         . = ALIGN(8) /* Sdk/Libultra/Audio/env.c.o */;
         Sdk/Libultra/Audio/env.c.o(.rodata .rdata);
@@ -55602,7 +55591,6 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/DrvrnewLowpassScale/drvrnew.c.o(.bss .sbss COMMON);
-        Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
@@ -56384,8 +56372,8 @@ SECTIONS
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_StopInactivePlayerSounds .rdata.literals_Playerai_StopInactivePlayerSounds);
         . = DEFINED(__align8_literals_Playerai_UpdateViewModelBounds) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Playerai_UpdateViewModelBounds .rdata.literals_Playerai_UpdateViewModelBounds);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForView) ? ALIGN(8) : .;
-        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForView .rdata.literals_Playerai_DrawPlayerModelsForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayerModelsForCamera) ? ALIGN(8) : .;
+        Source/Ai/playerai.c.o(.rodata.literals_Playerai_DrawPlayerModelsForCamera .rdata.literals_Playerai_DrawPlayerModelsForCamera);
         . = DEFINED(__align8_literals_Player_DrawMatchCountdown) ? ALIGN(8) : .;
         Source/Ai/playerai.c.o(.rodata.literals_Player_DrawMatchCountdown .rdata.literals_Player_DrawMatchCountdown);
         . = DEFINED(__align8_literals_Playerai_ApplyPlayerForces) ? ALIGN(8) : .;
@@ -56847,7 +56835,7 @@ SECTIONS
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x314);
-        Source/Data/ovl1_c.c.o(.rodata .rdata);
+        Sdk/Libultra/Audio/env.c.o(.rodata.s_audioEnvText .rdata.s_audioEnvText);
         . = MAX(., 0x320);
         . = ALIGN(8) /* Sdk/Libultra/Audio/env.c.o */;
         Sdk/Libultra/Audio/env.c.o(.rodata .rdata);
@@ -57082,7 +57070,6 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
         Sdk/Math/reverb.c.o(.bss .sbss COMMON);
@@ -57145,7 +57132,7 @@ SECTIONS
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x1C);
-        Source/Data/ovl1_c.c.o(.rodata .rdata);
+        Sdk/Libultra/Audio/env.c.o(.rodata.s_audioEnvText .rdata.s_audioEnvText);
         . = MAX(., 0x28);
         . = ALIGN(8) /* Sdk/Libultra/Audio/env.c.o */;
         Sdk/Libultra/Audio/env.c.o(.rodata .rdata);
@@ -57347,7 +57334,6 @@ SECTIONS
     {
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
@@ -57402,8 +57388,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Playerai_RotatePlayerPoseBuffers .rdata.literals_Playerai_RotatePlayerPoseBuffers);
         . = DEFINED(__align8_literals_Playerai_UpdatePlayerRenderResources) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdatePlayerRenderResources .rdata.literals_Playerai_UpdatePlayerRenderResources);
-        . = DEFINED(__align8_literals_Playerai_DrawPlayersForView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForView .rdata.literals_Playerai_DrawPlayersForView);
+        . = DEFINED(__align8_literals_Playerai_DrawPlayersForCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_DrawPlayersForCamera .rdata.literals_Playerai_DrawPlayersForCamera);
         . = DEFINED(__align8_literals_Playerai_DrawViewPlayer) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_DrawViewPlayer .rdata.literals_Playerai_DrawViewPlayer);
         . = DEFINED(__align8_literals_Playerai_UpdateViewPlayerProjection) ? ALIGN(8) : .;
@@ -57555,8 +57541,8 @@ SECTIONS
         Source/Ai/player.c.o(.rodata.literals_Player_StartSourceEffect .rdata.literals_Player_StartSourceEffect);
         . = DEFINED(__align8_literals_Playerai_UpdateDelayedDamage) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Playerai_UpdateDelayedDamage .rdata.literals_Playerai_UpdateDelayedDamage);
-        . = DEFINED(__align8_literals_Playerai_HasActiveView) ? ALIGN(8) : .;
-        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveView .rdata.literals_Playerai_HasActiveView);
+        . = DEFINED(__align8_literals_Playerai_HasActiveCamera) ? ALIGN(8) : .;
+        Source/Ai/player.c.o(.rodata.literals_Playerai_HasActiveCamera .rdata.literals_Playerai_HasActiveCamera);
         . = DEFINED(__align8_literals_Player_IsClockPaused) ? ALIGN(8) : .;
         Source/Ai/player.c.o(.rodata.literals_Player_IsClockPaused .rdata.literals_Player_IsClockPaused);
         . = DEFINED(__align8_literals_Playerai_LoadActorModel) ? ALIGN(8) : .;
@@ -58670,7 +58656,7 @@ SECTIONS
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x314);
-        Source/Data/ovl1_c.c.o(.rodata .rdata);
+        Sdk/Libultra/Audio/env.c.o(.rodata.s_audioEnvText .rdata.s_audioEnvText);
         . = MAX(., 0x320);
         . = ALIGN(8) /* Sdk/Libultra/Audio/env.c.o */;
         Sdk/Libultra/Audio/env.c.o(.rodata .rdata);
@@ -58949,7 +58935,6 @@ SECTIONS
         Source/Data/Ovl1C/audio_driver_link_gap.c.o(.bss .sbss COMMON);
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
@@ -63494,7 +63479,7 @@ SECTIONS
         . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x11A4);
-        Source/Engine/Instance/root_motion_count.c.o(.data);
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorRootMotionSampleCount);
         . = MAX(., 0x11A8);
         Source/Engine/Instance/bone_twist_data.c.o(.data);
         . = MAX(., 0x13F8);
@@ -63530,7 +63515,6 @@ SECTIONS
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
@@ -63738,7 +63722,7 @@ SECTIONS
         . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x11A4);
-        Source/Engine/Instance/root_motion_count.c.o(.data);
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorRootMotionSampleCount);
         . = MAX(., 0x11A8);
         Source/Engine/Instance/bone_twist_data.c.o(.data);
         . = MAX(., 0x13F8);
@@ -63822,7 +63806,6 @@ SECTIONS
         Source/Engine/Virtual/vhandler.c.o(.bss .sbss COMMON);
         Source/Engine/Unicol/collide.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
@@ -64004,11 +63987,10 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .justin_text 0x800CB058 : AT(0xCBC58) SUBALIGN(1)
     {
-        Source/Data/Overlays/Credits/justin_text.c.o(.data);
+        Source/Data/Overlays/Credits/linktables.c.o(.data.s_justinText);
     }
     .justin_text.bss (NOLOAD) :
     {
-        Source/Data/Overlays/Credits/justin_text.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -64035,7 +64017,7 @@ SECTIONS
         . = DEFINED(__align8_literals_OnScreen_LoadTextTileModeTwo) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_LoadTextTileModeTwo .rdata.literals_OnScreen_LoadTextTileModeTwo);
         . = MAX(., 0xE0);
-        Source/Onscrn/default_text_scale.c.o(.rodata .rdata);
+        Source/onscrn.c.o(.rodata.g_onscreenDefaultTextScale .rdata.g_onscreenDefaultTextScale);
         . = MAX(., 0xE8);
         . = DEFINED(__align8_literals_OnScreen_DrawTextGlyphs) ? ALIGN(8) : .;
         Source/onscrn.c.o(.rodata.literals_OnScreen_DrawTextGlyphs .rdata.literals_OnScreen_DrawTextGlyphs);
@@ -64167,11 +64149,11 @@ SECTIONS
         . = ALIGN(8) /* Sdk/Libultra/libultra_exchangedebuglinkwords.c.o */;
         Sdk/Libultra/libultra_exchangedebuglinkwords.c.o(.rodata .rdata);
         . = MAX(., 0x4F0);
-        Source/data.c.o(.data);
+        Source/Data/Overlays/Credits/linktables.c.o(.data.s_controllerPakText);
         . = MAX(., 0x500);
         Source/Data/Debuglink/credits_blank_label.c.o(.data);
         . = MAX(., 0x504);
-        Source/Data/debuglink.c.o(.data);
+        Source/Data/Overlays/Credits/linktables.c.o(.data.g_expansionPakNoticeTextPool);
         . = MAX(., 0x9EC);
         . = DEFINED(__align8_g_techniciansCreditsText) ? ALIGN(8) : .;
         Source/Data/Overlays/Credits/linktables.c.o(.data.g_techniciansCreditsText);
@@ -64371,7 +64353,7 @@ SECTIONS
         . = DEFINED(__align8_g_audioEnvelopeSourceAssertText) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_audioEnvelopeSourceAssertText);
         . = MAX(., 0x17F4);
-        Source/Data/ovl1_c.c.o(.rodata .rdata);
+        Sdk/Libultra/Audio/env.c.o(.rodata.s_audioEnvText .rdata.s_audioEnvText);
         . = MAX(., 0x1800);
         . = ALIGN(8) /* Sdk/Libultra/Audio/env.c.o */;
         Sdk/Libultra/Audio/env.c.o(.rodata .rdata);
@@ -64617,14 +64599,11 @@ SECTIONS
     {
         Source/itemmenu.c.o(.bss .sbss COMMON);
         Source/onscrn.c.o(.bss .sbss COMMON);
-        Source/Onscrn/default_text_scale.c.o(.bss .sbss COMMON);
         Source/pickup.c.o(.bss .sbss COMMON);
         Source/Pickup/flash_constants.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Credits/linktables.c.o(.bss .sbss COMMON);
         Sdk/Libultra/libultra_exchangedebuglinkwords.c.o(.bss .sbss COMMON);
-        Source/data.c.o(.bss .sbss COMMON);
         Source/Data/Debuglink/credits_blank_label.c.o(.bss .sbss COMMON);
-        Source/Data/debuglink.c.o(.bss .sbss COMMON);
         Source/Data/Overlays/Actor/resources.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/cseq.c.o(.bss .sbss COMMON);
         Source/Data/AudioSequenceData/compact_sequence_constants.c.o(.bss .sbss COMMON);
@@ -64645,7 +64624,6 @@ SECTIONS
         Source/Data/Ovl1C/drvrnew.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/DrvrnewLowpassScale/drvrnew.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
-        Source/Data/ovl1_c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/env.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/Reverb/reverb.c.c.o(.bss .sbss COMMON);
         Sdk/Libultra/Audio/reverb.c.o(.bss .sbss COMMON);
@@ -64722,7 +64700,7 @@ SECTIONS
         . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
-        Source/Engine/Instance/root_motion_count.c.o(.data);
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorRootMotionSampleCount);
         . = MAX(., 0x50);
         Source/Engine/Instance/bone_twist_data.c.o(.data);
         . = MAX(., 0x2A0);
@@ -64752,7 +64730,6 @@ SECTIONS
     .game_data_CBF40.bss (NOLOAD) :
     {
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
@@ -65027,7 +65004,7 @@ SECTIONS
         . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
-        Source/Engine/Instance/root_motion_count.c.o(.data);
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorRootMotionSampleCount);
         . = MAX(., 0x50);
         Source/Engine/Instance/bone_twist_data.c.o(.data);
         . = MAX(., 0x2A0);
@@ -65057,7 +65034,6 @@ SECTIONS
     .game_data_CD5E0.bss (NOLOAD) :
     {
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
@@ -65702,9 +65678,7 @@ SECTIONS
         . = DEFINED(__align8_g_engDispatchNumericWidgetEventWords) ? ALIGN(8) : .;
         Source/Ui/Quag/N64_Eng.c.o(.data.g_engDispatchNumericWidgetEventWords);
         . = MAX(., 0x36C);
-        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.data);
-        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.data);
-        Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
+        Source/Ui/Tsmos/frontend_state.c.o(.data);
         . = MAX(., 0x378);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendMenuModelFlag);
@@ -65929,9 +65903,7 @@ SECTIONS
     {
         Source/Data/Ui/Quag/n64_eng_dispatch_numeric_widget_event_words.c.o(.data);
         . = MAX(., 0x70);
-        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.data);
-        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.data);
-        Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
+        Source/Ui/Tsmos/frontend_state.c.o(.data);
         . = MAX(., 0x7C);
         . = DEFINED(__align8_g_frontendMenuModelFlag) ? ALIGN(8) : .;
         Source/Data/runtime_constants.c.o(.data.g_frontendMenuModelFlag);
@@ -66759,7 +66731,7 @@ SECTIONS
         . = DEFINED(__align8_g_actorTypeOperations) ? ALIGN(8) : .;
         Source/Engine/Instance/gobjinst.c.o(.data.g_actorTypeOperations);
         . = MAX(., 0x4C);
-        Source/Engine/Instance/root_motion_count.c.o(.data);
+        Source/Engine/Instance/gobjinst.c.o(.data.g_actorRootMotionSampleCount);
         . = MAX(., 0x50);
         . = DEFINED(__align8_g_blastFalloffCurveSamples) ? ALIGN(8) : .;
         Source/Engine/Instance/bone_twist_data.c.o(.data.g_blastFalloffCurveSamples);
@@ -66800,7 +66772,6 @@ SECTIONS
     .game_data_D1270.bss (NOLOAD) :
     {
         Source/Engine/Instance/gobjinst.c.o(.bss .sbss COMMON);
-        Source/Engine/Instance/root_motion_count.c.o(.bss .sbss COMMON);
         Source/Engine/Instance/bone_twist_data.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/audioworld.c.o(.bss .sbss COMMON);
         Source/Engine/Audio/channel.c.o(.bss .sbss COMMON);
@@ -67148,17 +67119,12 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .game_data_D3890 0x800D2C90 : AT(0xD3890) SUBALIGN(1)
     {
-        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.data);
+        Source/Ui/Tsmos/frontend_state.c.o(.data);
         . = MAX(., 0x4);
-        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.data);
         . = MAX(., 0x8);
-        Source/Ui/Tsmos/g_frontendactivestate.c.o(.data);
     }
     .game_data_D3890.bss (NOLOAD) :
     {
-        Source/Ui/Tsmos/g_frontendshutdownstate.c.o(.bss .sbss COMMON);
-        Source/Ui/Tsmos/g_frontendcontrollerstate.c.o(.bss .sbss COMMON);
-        Source/Ui/Tsmos/g_frontendactivestate.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -72851,8 +72817,8 @@ SECTIONS
         . = DEFINED(__align8_literals_Initial_OpenInitialDialog) ? ALIGN(8) : .;
         Source/Multi/initial.c.o(.rodata.literals_Initial_OpenInitialDialog .rdata.literals_Initial_OpenInitialDialog);
         . = MAX(., 0x8F0);
-        . = ALIGN(8) /* Source/Menu/Items/gameover.c.o */;
-        Source/Menu/Items/gameover.c.o(.rodata .rdata);
+        . = ALIGN(8);
+        Source/Menu/Items/game.c.o(.rodata.literals_Items_ResetGameOverTimer .rdata.literals_Items_ResetGameOverTimer);
         . = MAX(., 0x8F4);
         . = DEFINED(__align8_g_MultiEncodedWords) ? ALIGN(8) : .;
         Source/Multi/initial.c.o(.data.g_MultiEncodedWords);
@@ -73192,7 +73158,6 @@ SECTIONS
         Source/Menu/Items/character.c.o(.bss .sbss COMMON);
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
-        Source/Menu/Items/gameover.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/items.c.o(.bss .sbss COMMON);
@@ -73427,7 +73392,7 @@ SECTIONS
         . = DEFINED(__align8_g_equipmentAndPlayerSettingsMenuDataEuX) ? ALIGN(8) : .;
         Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.data.g_equipmentAndPlayerSettingsMenuDataEuX);
         . = MAX(., 0x18A0);
-        Source/Data/Frontend/encoded_text_entry.c.o(.data);
+        Source/Menu/encoded.c.o(.data.g_encodedTextEntryState);
         . = MAX(., 0x18AC);
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x1A48);
@@ -74042,7 +74007,7 @@ SECTIONS
         . = DEFINED(__align8_g_equipmentPanelItemTable) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentPanelItemTable);
         . = MAX(., 0x1800);
-        Source/Data/Frontend/encoded_text_entry.c.o(.data);
+        Source/Menu/encoded.c.o(.data.g_encodedTextEntryState);
         . = MAX(., 0x180C);
         . = DEFINED(__align8_k_EncodedInserttextentrycharacterEncodedHalfwords) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
@@ -76331,8 +76296,8 @@ SECTIONS
         . = ALIGN(8) /* Source/Menu/option.c.o */;
         Source/Menu/option.c.o(.rodata .rdata);
         . = MAX(., 0x848);
-        . = ALIGN(8) /* Source/Menu/Level/select.c.o */;
-        Source/Menu/Level/select.c.o(.rodata .rdata);
+        . = ALIGN(8);
+        Source/Menu/encoded.c.o(.rodata.literals_Level_GetSelectedResourceId .rdata.literals_Level_GetSelectedResourceId);
         . = MAX(., 0x874);
         Source/Menu/Level/level_getselectedresourceid.c.o(.data);
         . = MAX(., 0x880);
@@ -76480,7 +76445,6 @@ SECTIONS
         Source/Menu/Level/level_getscreeneventtable.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
-        Source/Menu/Level/select.c.o(.bss .sbss COMMON);
         Source/Menu/Level/level_getselectedresourceid.c.o(.bss .sbss COMMON);
         Source/Data/runtime_constants.c.o(.bss .sbss COMMON);
         Source/Menu/Items/session.c.o(.bss .sbss COMMON);
@@ -76802,8 +76766,8 @@ SECTIONS
         Source/Engine/volume.c.o(.rodata.literals_Pak_AdjustDebugThickness .rdata.literals_Pak_AdjustDebugThickness);
         . = DEFINED(__align8_literals_Pak_AdjustDebugFarClip) ? ALIGN(8) : .;
         Source/Engine/volume.c.o(.rodata.literals_Pak_AdjustDebugFarClip .rdata.literals_Pak_AdjustDebugFarClip);
-        . = DEFINED(__align8_literals_Pak_AdjustDebugFieldOfView) ? ALIGN(8) : .;
-        Source/Engine/volume.c.o(.rodata.literals_Pak_AdjustDebugFieldOfView .rdata.literals_Pak_AdjustDebugFieldOfView);
+        . = DEFINED(__align8_literals_Pak_AdjustDebugFieldOfViewAngle) ? ALIGN(8) : .;
+        Source/Engine/volume.c.o(.rodata.literals_Pak_AdjustDebugFieldOfViewAngle .rdata.literals_Pak_AdjustDebugFieldOfViewAngle);
         . = DEFINED(__align8_literals_Pak_ToggleTextChoice) ? ALIGN(8) : .;
         Source/Engine/volume.c.o(.rodata.literals_Pak_ToggleTextChoice .rdata.literals_Pak_ToggleTextChoice);
         . = DEFINED(__align8_literals_Pak_UpdateChoiceText) ? ALIGN(8) : .;
@@ -77410,7 +77374,7 @@ SECTIONS
         . = MAX(., 0x1A78);
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentScreenEventHandlers);
         . = MAX(., 0x1AE4);
-        Source/Data/Frontend/encoded_text_entry.c.o(.data);
+        Source/Menu/encoded.c.o(.data.g_encodedTextEntryState);
         . = MAX(., 0x1AF0);
         Source/Data/Frontend/J/constants.c.o(.data.g_insertTextEntryCharacterSelfLinkedWords);
         . = MAX(., 0x1B0C);
@@ -79281,7 +79245,7 @@ SECTIONS
         . = DEFINED(__align8_g_equipmentAndPlayerSettingsMenuDataEu) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentAndPlayerSettingsMenuDataEu);
         . = MAX(., 0x1820);
-        Source/Data/Frontend/encoded_text_entry.c.o(.data);
+        Source/Menu/encoded.c.o(.data.g_encodedTextEntryState);
         . = MAX(., 0x182C);
         . = DEFINED(__align8_k_EncodedInserttextentrycharacterEncodedHalfwords) ? ALIGN(8) : .;
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
@@ -81094,7 +81058,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.text.Gfx_FormatArgumentList);
         . = 0x15C1C; BYTE(0xAF); BYTE(0xA2); BYTE(0x00); BYTE(0x10);
         . = MAX(., 0x15C20);
-        Source/Menu/Gfx/video.c.o(.text);
+        Source/Menu/Gfx/combine.c.o(.text.Gfx_BlinkVideoUnlessBypassed);
         . = 0x15C84; BYTE(0x46); BYTE(0x00); BYTE(0x63); BYTE(0x02); BYTE(0x46); BYTE(0x03); BYTE(0x10); BYTE(0x81); BYTE(0x46); BYTE(0x02); BYTE(0x70); BYTE(0x02);
         . = MAX(., 0x15C90);
         Source/Menu/Gfx/combine.c.o(.text.Combine_DrawClippedGradientQuad);
@@ -81923,7 +81887,7 @@ SECTIONS
         Source/Multi/initial.c.o(.text.Initial_OpenInitialDialog);
         . = 0x3EDA4; BYTE(0x44); BYTE(0x80); BYTE(0x00); BYTE(0x00); BYTE(0x27); BYTE(0xBD); BYTE(0xFF); BYTE(0xE8); BYTE(0x46); BYTE(0x00); BYTE(0x08); BYTE(0x3E);
         . = MAX(., 0x3EDB0);
-        Source/Menu/Items/gameover.c.o(.text);
+        Source/Menu/Items/game.c.o(.text.Items_ResetGameOverTimer);
         . = MAX(., 0x3EDDC);
         Source/multi.c.o(.text);
         . = 0x3EE5C; BYTE(0x00); BYTE(0x00); BYTE(0x80); BYTE(0x21);
@@ -82758,7 +82722,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.text.Gfx_FormatArgumentList);
         . = 0x1605C; BYTE(0x86); BYTE(0x02); BYTE(0x00); BYTE(0x0C);
         . = MAX(., 0x16060);
-        Source/Menu/Gfx/video.c.o(.text);
+        Source/Menu/Gfx/combine.c.o(.text.Gfx_BlinkVideoUnlessBypassed);
         . = 0x160C4; BYTE(0x86); BYTE(0x02); BYTE(0x00); BYTE(0x0E); BYTE(0x18); BYTE(0x40); BYTE(0x00); BYTE(0x28); BYTE(0x00); BYTE(0x00); BYTE(0x00); BYTE(0x00);
         . = MAX(., 0x160D0);
         Source/Menu/Gfx/combine.c.o(.text.Combine_DrawClippedGradientQuad);
@@ -84437,7 +84401,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.text.Gfx_FormatArgumentList);
         . = 0x1605C; BYTE(0x3C); BYTE(0x06); BYTE(0x08); BYTE(0x02);
         . = MAX(., 0x16060);
-        Source/Menu/Gfx/video.c.o(.text);
+        Source/Menu/Gfx/combine.c.o(.text.Gfx_BlinkVideoUnlessBypassed);
         . = 0x160C4; BYTE(0x34); BYTE(0xC6); BYTE(0x02); BYTE(0x04); BYTE(0x3C); BYTE(0x05); BYTE(0x00); BYTE(0x04); BYTE(0x3C); BYTE(0x04); BYTE(0x80); BYTE(0x11);
         . = MAX(., 0x160D0);
         Source/Menu/Gfx/combine.c.o(.text.Combine_DrawClippedGradientQuad);
@@ -85420,7 +85384,7 @@ SECTIONS
         Source/Menu/items.c.o(.text);
         . = 0x44434; BYTE(0x8C); BYTE(0x83); BYTE(0x00); BYTE(0x00); BYTE(0x10); BYTE(0x65); BYTE(0x00); BYTE(0x0E); BYTE(0x2C); BYTE(0x62); BYTE(0x00); BYTE(0x11);
         . = MAX(., 0x44440);
-        Source/Menu/Items/items_preparemenureturneux.c.o(.text);
+        Source/Menu/Items/return.c.o(.text.Items_PrepareMenuReturnEuX);
         . = MAX(., 0x44478);
         Source/Menu/Items/return.c.o(.text);
         . = MAX(., 0x444AC);
@@ -86143,7 +86107,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.text.Gfx_FormatArgumentList);
         . = 0x15C9C; BYTE(0x4F); BYTE(0x57); BYTE(0x34); BYTE(0x65);
         . = MAX(., 0x15CA0);
-        Source/Menu/Gfx/video.c.o(.text);
+        Source/Menu/Gfx/combine.c.o(.text.Gfx_BlinkVideoUnlessBypassed);
         . = 0x15D04; BYTE(0x5F); BYTE(0x41); BYTE(0x4E); BYTE(0x49); BYTE(0x4D); BYTE(0x5F); BYTE(0x41); BYTE(0x49); BYTE(0x52); BYTE(0x5F); BYTE(0x4D); BYTE(0x4F);
         . = MAX(., 0x15D10);
         Source/Menu/Gfx/combine.c.o(.text.Combine_DrawClippedGradientQuad);
@@ -87158,7 +87122,7 @@ SECTIONS
         Source/Menu/Gfx/printf.c.o(.text.Gfx_FormatArgumentList);
         . = 0x15C9C; BYTE(0x3C); BYTE(0x06); BYTE(0x08); BYTE(0x02);
         . = MAX(., 0x15CA0);
-        Source/Menu/Gfx/video.c.o(.text);
+        Source/Menu/Gfx/combine.c.o(.text.Gfx_BlinkVideoUnlessBypassed);
         . = 0x15D04; BYTE(0x34); BYTE(0xC6); BYTE(0x02); BYTE(0x04); BYTE(0x3C); BYTE(0x05); BYTE(0x00); BYTE(0x04); BYTE(0x3C); BYTE(0x04); BYTE(0x80); BYTE(0x11);
         . = MAX(., 0x15D10);
         Source/Menu/Gfx/combine.c.o(.text.Combine_DrawClippedGradientQuad);
@@ -88003,7 +87967,7 @@ SECTIONS
         . = MAX(., 0x3D260);
         Source/Menu/option.c.o(.text);
         . = MAX(., 0x3D3BC);
-        Source/Menu/Level/select.c.o(.text);
+        Source/Menu/encoded.c.o(.text.Level_GetSelectedResourceId);
         . = MAX(., 0x3D43C);
         Source/Menu/level.c.o(.text);
         . = MAX(., 0x3D458);
@@ -88131,7 +88095,6 @@ SECTIONS
         Source/Menu/Gfx/init.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Source/Menu/Gfx/video.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/image.c.o(.bss .sbss COMMON);
         Source/Ui/smp.c.o(.bss .sbss COMMON);
@@ -88195,7 +88158,6 @@ SECTIONS
         Source/Ovlgame/confirming.c.o(.bss .sbss COMMON);
         Source/Menu/Misc/playerstate.c.o(.bss .sbss COMMON);
         Source/Multi/initial.c.o(.bss .sbss COMMON);
-        Source/Menu/Items/gameover.c.o(.bss .sbss COMMON);
         Source/multi.c.o(.bss .sbss COMMON);
         Source/Multi/item.c.o(.bss .sbss COMMON);
         Source/Multi/variable.c.o(.bss .sbss COMMON);
@@ -88248,7 +88210,6 @@ SECTIONS
         Source/Menu/Gfx/init.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Source/Menu/Gfx/video.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/image.c.o(.bss .sbss COMMON);
         Source/Ui/smp.c.o(.bss .sbss COMMON);
@@ -88360,7 +88321,6 @@ SECTIONS
         Source/Menu/Gfx/init.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Source/Menu/Gfx/video.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/image.c.o(.bss .sbss COMMON);
         Source/Ui/smp.c.o(.bss .sbss COMMON);
@@ -88428,7 +88388,6 @@ SECTIONS
         Source/Multi/variable.c.o(.bss .sbss COMMON);
         Source/Menu/pak.c.o(.bss .sbss COMMON);
         Source/Menu/items.c.o(.bss .sbss COMMON);
-        Source/Menu/Items/items_preparemenureturneux.c.o(.bss .sbss COMMON);
         Source/Menu/Items/return.c.o(.bss .sbss COMMON);
         Source/Menu/Items/player.c.o(.bss .sbss COMMON);
         Source/Menu/Items/game.c.o(.bss .sbss COMMON);
@@ -88476,7 +88435,6 @@ SECTIONS
         Source/Menu/Gfx/init.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Source/Menu/Gfx/video.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/image.c.o(.bss .sbss COMMON);
         Source/Ui/smp.c.o(.bss .sbss COMMON);
@@ -88534,7 +88492,6 @@ SECTIONS
         Source/Menu/Gfx/init.c.o(.bss .sbss COMMON);
         Source/Menu/gfx.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/printf.c.o(.bss .sbss COMMON);
-        Source/Menu/Gfx/video.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/combine.c.o(.bss .sbss COMMON);
         Source/Menu/Gfx/image.c.o(.bss .sbss COMMON);
         Source/Ui/smp.c.o(.bss .sbss COMMON);
@@ -88592,7 +88549,6 @@ SECTIONS
         Source/Menu/Level/event.c.o(.bss .sbss COMMON);
         Source/Menu/encoded.c.o(.bss .sbss COMMON);
         Source/Menu/option.c.o(.bss .sbss COMMON);
-        Source/Menu/Level/select.c.o(.bss .sbss COMMON);
         Source/Menu/level.c.o(.bss .sbss COMMON);
         Source/Menu/Items/option.c.o(.bss .sbss COMMON);
         Source/Menu/sessionoptions.c.o(.bss .sbss COMMON);
@@ -88699,7 +88655,7 @@ SECTIONS
         . = MAX(., 0x1548);
         Source/Data/Frontend/J/constants.c.o(.data.g_equipmentPanelItemTable);
         . = MAX(., 0x1800);
-        Source/Data/Frontend/encoded_text_entry.c.o(.data);
+        Source/Menu/encoded.c.o(.data.g_encodedTextEntryState);
         . = MAX(., 0x180C);
         Source/Data/Frontend/J/constants.c.o(.data.k_EncodedInserttextentrycharacterEncodedHalfwords);
         . = MAX(., 0x19F8);
@@ -90370,11 +90326,10 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_148224 0x0044F224 (INFO) : AT(0x148224) SUBALIGN(1)
     {
-        Source/addrtable.c.o(.data);
+        Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.data.g_optionNamePointerTable);
     }
     .debug_symbols_earlier_148224.bss ADDR(.debug_symbols_earlier_148224) + SIZEOF(.debug_symbols_earlier_148224) (INFO) : SUBALIGN(1)
     {
-        Source/addrtable.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -91210,11 +91165,10 @@ SECTIONS
 #if defined(VERSION_EU_X)
     .debug_symbols_and_assets_earlier_14AD78 0x0045CD78 (INFO) : AT(0x14AD78) SUBALIGN(1)
     {
-        Source/Ui/XFiles/x_math_src_string.c.o(.data);
+        Source/Ui/XFiles/x_math_vxyz_assert.c.o(.data.g_xmathTextSrc);
     }
     .debug_symbols_and_assets_earlier_14AD78.bss ADDR(.debug_symbols_and_assets_earlier_14AD78) + SIZEOF(.debug_symbols_and_assets_earlier_14AD78) (INFO) : SUBALIGN(1)
     {
-        Source/Ui/XFiles/x_math_src_string.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU_X)
@@ -97408,11 +97362,10 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155D44 0x0045CD44 (INFO) : AT(0x155D44) SUBALIGN(1)
     {
-        Source/Ui/XFiles/vertex_label.c.o(.data);
+        Source/Ui/XFiles/x_math_vxyz_assert.c.o(.data.g_stringV);
     }
     .debug_symbols_earlier_155D44.bss ADDR(.debug_symbols_earlier_155D44) + SIZEOF(.debug_symbols_earlier_155D44) (INFO) : SUBALIGN(1)
     {
-        Source/Ui/XFiles/vertex_label.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -97436,31 +97389,28 @@ SECTIONS
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155D70 0x0045CD70 (INFO) : AT(0x155D70) SUBALIGN(1)
     {
-        Source/Ui/XFiles/vertex_pair_labels.c.o(.data);
+        Source/Ui/XFiles/x_math_vxyz_assert.c.o(.data.g_stringsVaVb);
     }
     .debug_symbols_earlier_155D70.bss ADDR(.debug_symbols_earlier_155D70) + SIZEOF(.debug_symbols_earlier_155D70) (INFO) : SUBALIGN(1)
     {
-        Source/Ui/XFiles/vertex_pair_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155D78 0x0045CD78 (INFO) : AT(0x155D78) SUBALIGN(1)
     {
-        Source/Ui/XFiles/x_math_src_string.c.o(.data);
+        Source/Ui/XFiles/x_math_vxyz_assert.c.o(.data.g_xmathTextSrc);
     }
     .debug_symbols_earlier_155D78.bss ADDR(.debug_symbols_earlier_155D78) + SIZEOF(.debug_symbols_earlier_155D78) (INFO) : SUBALIGN(1)
     {
-        Source/Ui/XFiles/x_math_src_string.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
     .debug_symbols_earlier_155D7C 0x0045CD7C (INFO) : AT(0x155D7C) SUBALIGN(1)
     {
-        Source/Ui/XFiles/rotation_axis_labels.c.o(.data);
+        Source/Ui/XFiles/x_math_vxyz_assert.c.o(.data.g_stringsRxRy);
     }
     .debug_symbols_earlier_155D7C.bss ADDR(.debug_symbols_earlier_155D7C) + SIZEOF(.debug_symbols_earlier_155D7C) (INFO) : SUBALIGN(1)
     {
-        Source/Ui/XFiles/rotation_axis_labels.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_EU)
@@ -102960,11 +102910,10 @@ SECTIONS
 #if defined(VERSION_US_REV1)
     .ovl_frontendMenuGapData 0x8043EF1C : AT(0x1ACF1C) SUBALIGN(1)
     {
-        Source/Ui/Tsmos/Screens/session_option_link_gap.c.o(.data);
+        Source/Ui/Tsmos/Screens/pakinterfacescreen.c.o(.data.g_sessionOptionPageLinkGapWords);
     }
     .ovl_frontendMenuGapData.bss (NOLOAD) :
     {
-        Source/Ui/Tsmos/Screens/session_option_link_gap.c.o(.bss .sbss COMMON);
     }
 #endif
 #if defined(VERSION_US_REV1)
@@ -103208,7 +103157,7 @@ SECTIONS
         . = MAX(., 0x63F8);
         Source/Engine/volume.c.o(.text.Pak_AdjustDebugFarClip);
         . = MAX(., 0x6438);
-        Source/Engine/volume.c.o(.text.Pak_AdjustDebugFieldOfView);
+        Source/Engine/volume.c.o(.text.Pak_AdjustDebugFieldOfViewAngle);
         . = MAX(., 0x6478);
         Source/Engine/volume.c.o(.text.Pak_ToggleTextChoice);
         . = MAX(., 0x6494);

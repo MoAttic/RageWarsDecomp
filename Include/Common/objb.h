@@ -85,7 +85,6 @@ typedef struct ObjA ObjA;
 
 
 struct Node_Items_FindPlacedObjectsByKey;
-typedef struct Node_Items_FindPlacedObjectsByKey Node_Items_FindPlacedObjectsByKey;
 
 
 

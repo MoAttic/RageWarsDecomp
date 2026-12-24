@@ -46,7 +46,6 @@
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X))) || ((defined(VERSION_DE)))
 #endif
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X))) || ((defined(VERSION_DE)))
-#include "Ui/Tsmos/Smp/smp_fade.h"
 #endif
 #include "Scene/cache_allocateresourceat.h"
 #include "Menu/character_unlocks.h"

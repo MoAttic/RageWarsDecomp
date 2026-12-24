@@ -1,4 +1,7 @@
-#include "include_asm.h"
+#include "types.h"
+#include "Common/sharedplayer.h"
+#include "Common/navigation_graph.h"
+#include "Common/particle_lighting.h"
 #if !(defined(VERSION_US))
 #ifdef VERSION_DE
 #if defined(VERSION_DE)

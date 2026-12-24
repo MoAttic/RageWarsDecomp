@@ -4,6 +4,9 @@
 #include "Common/callback.h"
 #include "Common/aiprofile.h"
 #include "Common/resident_event_handler.h"
+typedef struct Screen Screen;
+typedef struct EntrySmosSetFocusedElement EntrySmosSetFocusedElement;
+typedef struct MenuObjectContextEntry MenuObjectContextEntry;
 
 
 
@@ -200,7 +203,6 @@ struct ScreenManager {
 extern struct ScreenManager *g_screenManager;
 
 struct MenuDrawEventArgs;
-typedef struct MenuDrawEventArgs MenuDrawEventArgs;
 
 
 struct Widget;

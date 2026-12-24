@@ -1,9 +1,8 @@
 .set gp=64
 .set fp=64
 
-#include "Pr/R4300.h"
+#include "Pr/rcp.h"
 #include "Sys/asm.h"
-#include "Sys/regdef.h"
 
 /* Origin: libultra (Nintendo N64 SDK, os/exceptasm.s), hand assembly in the original SDK (uses the SDK LEAF()/END() macros). Assembly because it is the CPU exception vector and thread dispatcher (eret, k0/k1, CP0). */
 .text

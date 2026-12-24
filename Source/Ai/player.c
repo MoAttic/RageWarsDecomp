@@ -1021,7 +1021,7 @@ void Player_DrawHeldWeapon(void *player, GameplayCamera *camera) {
  * @return 1 when shielded, otherwise 0.
  */
 static inline s32 Weapons_TargetShielded(NavActor *target) {
-    View *view = target->player.view;
+    PlayerCamera *view = target->player.view;
     if (view == NULL) {
         return 0;
     }
@@ -1547,7 +1547,7 @@ reset_position:
  * @param size Icon size.
  * @behavior An aim icon appears over a world point on screen, or in the middle of the view for icons that never move.
  */
-void Playerai_DrawProjectedAimIcon(View *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size) {
+void Playerai_DrawProjectedAimIcon(PlayerCamera *view, CVector3 *point, s32 icon, f32 frame, f32 scale, f32 size) {
     f32 x;
     f32 y;
     f32 offset;
@@ -3680,7 +3680,7 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
  * @param view View being drawn.
  * @behavior A view shows every other player's model but not its own player in first person.
  */
-void Playerai_DrawPlayersForView(void *world, void *view) {
+void Playerai_DrawPlayersForCamera(void *world, void *view) {
     Shared_MenuData *object;
     GameplayCamera *argument;
     PlayerViewListNode *cur;
@@ -4987,9 +4987,9 @@ void Playerai_UpdateDelayedDamage(void *player) {
  * @return 1 when the shield is active, otherwise 0.
  * @behavior A nonzero result means the player's camera has an active shield.
  */
-int Playerai_HasActiveView(void *object) {
+int Playerai_HasActiveCamera(void *object) {
     Player *object_record = object;
-    View *nested = object_record->camera;
+    PlayerCamera *nested = object_record->camera;
     if (nested != 0) {
         return nested->shieldActive != 0;
     }
