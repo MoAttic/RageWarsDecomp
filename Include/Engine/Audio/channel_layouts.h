@@ -15,7 +15,7 @@ typedef struct SoundBankState {
     char pool[88]; /* sound player storage */
     s16 slots[16]; /* sound handle of each slot, -1 when free */
     u16 allocated; /* sounds allocated since start */
-    u16 unusedAfterAllocated[2]; /* halves no code reads */
+    u16 padAfterAllocated[2]; /* halves no code reads */
     s16 current; /* slot being started, -1 idle */
 } SoundBankState;
 /**

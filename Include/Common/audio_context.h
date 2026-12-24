@@ -36,18 +36,18 @@ typedef struct VoiceQueueNode {
  * @invariant The voice pool starts at 0x1DB8 and the spare record is voice 16.
  */
 struct GameAudioContext {
-    u8 unusedAtStart[0x24]; /* bytes before the player configuration that no code reads */
+    u8 padAtStart[0x24]; /* bytes before the player configuration that no code reads */
     s32 maximumSoundCount; /* first word of the sound player configuration */
     s32 eventCount; /* event queue length of the sound player */
     ALHeap *soundHeap; /* heap of the sound player */
-    u8 unusedAfterSoundHeap[0x4C]; /* bytes between the configuration and the bank that no code reads */
+    u8 padAfterSoundHeap[0x4C]; /* bytes between the configuration and the bank that no code reads */
     ALBank *font; /* first bank in the relocated bank file */
     ALBankFile *resource; /* bank file */
     ALSndPlayer list[1]; /* +0x84, a single SDK sound player */
     s32 soundState; /* +0xD8, separately cleared before player construction */
     s16 handles[16]; /* +0xDC, sound handle of each voice slot, -1 when free */
     u16 allocatedSoundCount; /* +0xFC, sounds allocated since start */
-    u16 unusedAfterSoundCount[2]; /* halves no code reads */
+    u16 padAfterSoundCount[2]; /* halves no code reads */
     s16 selectedHandle; /* +0x102, slot being started, -1 idle */
     s32 frame; /* 0x104 */
     s32 soundCounter; /* +0x108, serial of the next voice */
@@ -67,7 +67,7 @@ struct GameAudioContext {
     s32 *envelopeData; /* pick weight of each entry */
     s32 *sequenceData; /* sorted sequence ids */
     s32 sequenceCount; /* number of sequences */
-    u8 unusedBeforeMetadataSections[8]; /* bytes no code reads */
+    u8 padBeforeMetadataSections[8]; /* bytes no code reads */
     struct AudioMetadataRecord *metadataSectionThree; /* volume envelope presets */
     struct AudioMetadataRecord *metadataSectionFour; /* pitch ramp presets */
     struct AudioMetadataRecord *metadataSectionFive; /* pan envelope presets */

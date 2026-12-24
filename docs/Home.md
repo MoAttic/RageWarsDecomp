@@ -61,7 +61,7 @@
   - [list_and_channel_views](Include/Audio/list_and_channel_views.md): 5 types, 0 functions
   - [song_player_views](Include/Audio/song_player_views.md): 3 types, 0 functions
   - [synth_player_and_voice_records](Include/Audio/synth_player_and_voice_records.md): 1 type, 0 functions
-  - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 6 types, 0 functions
+  - [voice_and_spatial_source_views](Include/Audio/voice_and_spatial_source_views.md): 5 types, 0 functions
 - Cache
   - [cache_allocresourceblock](Include/Cache/cache_allocresourceblock.md): 1 type, 0 functions
 - Camera
@@ -96,7 +96,7 @@
   - [breakable_hits](Include/Common/breakable_hits.md): 2 types, 0 functions
   - [callback](Include/Common/callback.md): 4 types, 0 functions
   - [camera_shake](Include/Common/camera_shake.md): 2 types, 0 functions
-  - [cartridgereadworker](Include/Common/cartridgereadworker.md): 5 types, 0 functions
+  - [cartridgereadworker](Include/Common/cartridgereadworker.md): 8 types, 0 functions
   - [ccollisioninfo2_t](Include/Common/ccollisioninfo2_t.md): 1 type, 0 functions
   - [ccollisionsetup_t](Include/Common/ccollisionsetup_t.md): 2 types, 0 functions
   - [channel_set](Include/Common/channel_set.md): 3 types, 0 functions
@@ -137,7 +137,7 @@
   - [level_spawn](Include/Common/level_spawn.md): 1 type, 0 functions
   - [lightdata](Include/Common/lightdata.md): 2 types, 0 functions
   - [listheader](Include/Common/listheader.md): 5 types, 0 functions
-  - [listnode](Include/Common/listnode.md): 19 types, 0 functions
+  - [listnode](Include/Common/listnode.md): 14 types, 0 functions
   - [lldivresult](Include/Common/lldivresult.md): 1 type, 0 functions
   - [loadout](Include/Common/loadout.md): 1 type, 0 functions
   - [localdecoderange](Include/Common/localdecoderange.md): 3 types, 0 functions
@@ -272,7 +272,7 @@
   - [scene_emac_text](Include/Engine/scene_emac_text.md): 1 type, 0 functions
   - Audio
     - [audio](Include/Engine/Audio/audio.md): 1 type, 0 functions
-    - [channel_layouts](Include/Engine/Audio/channel_layouts.md): 7 types, 0 functions
+    - [channel_layouts](Include/Engine/Audio/channel_layouts.md): 6 types, 0 functions
   - Cache
     - [mutex_layouts](Include/Engine/Cache/mutex_layouts.md): 1 type, 0 functions
   - Instance
