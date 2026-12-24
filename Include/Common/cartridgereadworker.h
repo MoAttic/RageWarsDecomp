@@ -14,26 +14,26 @@ struct Voice {
     s32 resetWord;
     s32 left; /* +0x18 */
     s32 right; /* +0x1C */
-    u8 reserved20[0xC];
+    u8 padBeforeAttenuation[0xC];
     f32 attenuation; /* probe 20261019T020116365530Z */
     f32 baseAttenuation;
     f32 reservedFloat34;
     s16 priority;
     s16 channel;
-    s32 reserved3C;
-    s32 reserved40;
+    s32 unusedAfterChannel;
+    s32 clearedBeforePosition;
     CVector3 position; /* +0x44; probe 20261019T012703451174Z */
     s32 flag;
     s8 distanceMode;
-    u8 reserved55[3];
-    s32 reserved58;
-    s32 reserved5C;
-    u8 reserved60[0x14];
+    u8 padAfterDistanceMode[3];
+    s32 clearedAfterDistanceMode;
+    s32 clearedBeforeEnvelope;
+    u8 padBeforeEnvelope[0x14];
     u16 envelope[3];
     s16 envelopeFrames; /* +0x7A; probe 20261019T012704137584Z */
     u32 envelopeExtra;
     f32 envelopeValue, envelopeStep;
-    u8 reserved88[0x18];
+    u8 padBeforePending[0x18];
     s32 pending;
     s32 flags;
     s32 soundId;
@@ -108,7 +108,7 @@ struct CartridgeReadWorker {
     OSMesg requestMessages[512]; /* +0x248 */
     OSMesgQueue completionQueueStorage; /* +0xA48 */
     OSMesg completionMessage; /* +0xA60 */
-    u32 reservedA64;
+    u32 unusedBeforeStack;
     u8 stack[0x400]; /* osCreateThread stack top is &stack[sizeof(stack)] */
     u8 requests[0x5068 - 0xE68];
     IntrusiveList available; /* 0x5068 */

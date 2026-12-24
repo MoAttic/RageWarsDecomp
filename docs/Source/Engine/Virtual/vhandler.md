@@ -80,7 +80,13 @@ No docblock yet.
 static inline void fill(void *dst, u8 value, s32 n);
 ```
 
-No docblock yet.
+Fills memory with a byte.
+
+Parameters:
+
+- `dst`: First byte to write.
+- `value`: Byte to store.
+- `n`: Number of bytes.
 
 ### Vhandler_InitializePagerEuroExtended
 
@@ -100,7 +106,13 @@ Behavior:
 static __inline__ ResourcePageMapping *readLink(ResourcePageMapping **value);
 ```
 
-No docblock yet.
+Reads a page mapping link.
+
+Parameters:
+
+- `value`: Address of the link.
+
+Returns: The linked mapping.
 
 ### writeLink
 
@@ -108,7 +120,12 @@ No docblock yet.
 static __inline__ void writeLink(ResourcePageMapping **where, ResourcePageMapping *value);
 ```
 
-No docblock yet.
+Writes a page mapping link.
+
+Parameters:
+
+- `where`: Address of the link.
+- `value`: Mapping to link.
 
 ### Vhandler_RecycleTlbSlot
 
@@ -165,7 +182,11 @@ Parameters:
 static __inline__ void detachPage(ResourcePageMapping *mapping);
 ```
 
-No docblock yet.
+Detaches a page mapping from the recency list and moves the list's head or tail when it was at that end.
+
+Parameters:
+
+- `mapping`: Mapping to detach.
 
 ### oldestPage
 
@@ -173,7 +194,13 @@ No docblock yet.
 static __inline__ ResourcePageMapping *oldestPage(PageList *list);
 ```
 
-No docblock yet.
+Reads the page at the head of a page list, which was used longest ago.
+
+Parameters:
+
+- `list`: Page list.
+
+Returns: The first mapping.
 
 ### appendPage
 
@@ -181,7 +208,12 @@ No docblock yet.
 static __inline__ void appendPage(ListHeader *list, ListLink *node);
 ```
 
-No docblock yet.
+Links a node in at the tail of a list.
+
+Parameters:
+
+- `list`: List to extend.
+- `node`: Node to link.
 
 ### findPageRegion
 
@@ -189,7 +221,13 @@ No docblock yet.
 static __inline__ Region *findPageRegion(u32 page);
 ```
 
-No docblock yet.
+Finds the pager region that holds a page.
+
+Parameters:
+
+- `page`: Page number.
+
+Returns: The region, or null when no region holds the page.
 
 ### Vhandler_HandleResourcePageRequest
 

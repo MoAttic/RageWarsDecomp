@@ -103,7 +103,14 @@ Parameters:
 static inline RibbonActor *FX_FIND_NODE(RibbonWorld *world, Shared_Particle *actor);
 ```
 
-No docblock yet.
+Finds the live ribbon of a particle's owner and type.
+
+Parameters:
+
+- `world`: Ribbon world.
+- `actor`: Particle that owns the ribbon.
+
+Returns: The ribbon, or null when there is none.
 
 ### Fx_AttachActorRibbon
 
@@ -129,7 +136,13 @@ Parameters:
 static inline void Render_DrawLinkedRibbon(RibbonWorld *pool, RibbonActor *ribbon, GameplayCamera *camera);
 ```
 
-No docblock yet.
+Updates a ribbon's linked transforms and points, then draws it once it has at least two points.
+
+Parameters:
+
+- `pool`: Ribbon world.
+- `ribbon`: Ribbon to draw.
+- `camera`: Camera that sees it.
 
 ### Fx_DrawLinkedGeometry
 
@@ -248,6 +261,10 @@ Reset the object and compute its trailing-data end pointer.
 Behavior:
 
 - The vertex pool of the current buffer starts empty with 300 vertices free and no display list.
+
+Parameters:
+
+- `object`: Ribbon world whose vertex pool is reset.
 
 ### Fx_AllocateRibbonSegment
 

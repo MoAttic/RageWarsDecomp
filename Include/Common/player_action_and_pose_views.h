@@ -120,7 +120,7 @@ struct Actor126 {
     u8 pad0[0x100];
     s32 flags;
     u8 pad104[0xD0];
-    f32 value1D4;
+    f32 forceMarkerOffset;
     u8 pad1D8[0x47A];
     s16 state652;
     u8 pad654[0xD4];

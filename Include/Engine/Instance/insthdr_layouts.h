@@ -12,9 +12,9 @@ typedef struct MeasureDefinition {
     char pad4[0x14];
     f32 kindFiveReach;
     char pad1C[0x10];
-    f32 value2C;
+    f32 bodyReach;
     char pad30[0xC0];
-    f32 valueF0;
+    f32 collisionExtent;
 } MeasureDefinition;
 /**
  * Model resource that the size measures read.

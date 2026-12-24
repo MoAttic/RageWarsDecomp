@@ -129,7 +129,13 @@ Parameters:
 static inline s32 lookupPanValue(s32 panAngle);
 ```
 
-No docblock yet.
+Reads the attenuation table for a pan angle, which is symmetric around zero.
+
+Parameters:
+
+- `panAngle`: Angle in table steps, of either sign.
+
+Returns: The attenuation of the angle.
 
 ### Channel_InitializeVoiceMix
 
@@ -155,7 +161,12 @@ Parameters:
 static inline void apply_volume(AudioVolumeVoice *voice, f32 level);
 ```
 
-No docblock yet.
+Applies a level to the sound of a voice after truncating it and scaling it by the voice's volume.
+
+Parameters:
+
+- `voice`: Voice whose sound is changed.
+- `level`: Attenuated level.
 
 ### Channel_UpdateVoiceVolume
 
@@ -228,7 +239,14 @@ Parameters:
 static inline char *selectChannel(VoicePitchChannelContext *context, s32 slot);
 ```
 
-No docblock yet.
+Selects the sound of a slot on its player.
+
+Parameters:
+
+- `context`: Context that holds the player and its slots.
+- `slot`: Slot to select.
+
+Returns: The sound player.
 
 ### apply
 
@@ -236,7 +254,14 @@ No docblock yet.
 static inline void apply(VoicePitchChannelContext *context, s32 slot, f32 value, ViewChannelUpdateVoicePitch *view);
 ```
 
-No docblock yet.
+Scales a pitch by the voice's motion factor and pitch scale and sets it on the sound of a slot.
+
+Parameters:
+
+- `context`: Context that holds the player and its slots.
+- `slot`: Slot whose sound is changed.
+- `value`: Unscaled pitch.
+- `view`: Voice that supplies the two factors.
 
 ### Channel_UpdateVoicePitch
 

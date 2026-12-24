@@ -34,7 +34,7 @@ typedef struct PreviewActorDefinition {
 typedef struct ModelPreviewActor {
     u8 kind;
     s8 team;
-    s8 reserved2;
+    s8 unusedAfterTeam;
     s8 actorStateByte;
     u16 modelIndex; /* 0x4: LevelActor modelIndex */
     char pad6[0x8 - 0x6];

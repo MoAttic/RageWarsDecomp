@@ -29,6 +29,12 @@ const unsigned int k_PrintfEncodedWords[2] = {
 };
 #endif
 
+/**
+ * Copies characters to the output and advances it.
+ * @param pp Output cursor.
+ * @param p Characters to copy.
+ * @param len Number of characters.
+ */
 static inline void put_gfxFormatargumentlist(u8 **pp, const u8 *p, s32 len) {
     s32 i;
     for (i = 0; i < len; i++) {
@@ -37,6 +43,12 @@ static inline void put_gfxFormatargumentlist(u8 **pp, const u8 *p, s32 len) {
     }
 }
 
+/**
+ * Writes padding to the output, sixteen characters at a time.
+ * @param pp Output cursor.
+ * @param howmany Number of characters. Zero or less writes none.
+ * @param with Sixteen padding characters.
+ */
 static inline void pad_gfxFormatargumentlist(u8 **pp, s32 howmany, const u8 *with) {
     s32 n;
 
@@ -50,10 +62,24 @@ static inline void pad_gfxFormatargumentlist(u8 **pp, s32 howmany, const u8 *wit
     }
 }
 
+/**
+ * Takes the next word of an argument list.
+ * @param app Argument cursor, advanced by the call.
+ * @return The word.
+ */
 static inline s32 fetch_gfxFormatargumentlist(u8 **app) {
     return VA(*app, s32);
 }
 
+/**
+ * Writes a number backward from the end of a buffer.
+ * @param val Number to write.
+ * @param endp End of the buffer.
+ * @param base Number base.
+ * @param octzero Nonzero to begin an octal number with a zero.
+ * @param xdigs Digits for base 16.
+ * @return Address of the first digit.
+ */
 static inline u8 *ultoa_gfxFormatargumentlist(u32 val, u8 *endp, s32 base, s32 octzero, const u8 *xdigs) {
     u8 *cp = endp;
     s32 sval;

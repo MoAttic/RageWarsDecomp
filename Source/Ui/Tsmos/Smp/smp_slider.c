@@ -9,13 +9,6 @@
 #include "Frontend/widget_drawtextwidget.h"
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Engine/Audio/T2SoundElement.h"
-extern char addrLow_SmpList_DestroyController[];
-extern char addrLow_SmpList_HandleDecrementInput[];
-extern char addrLow_SmpList_HandleIncrementInput[];
-extern char addrLow_SmpList_HandleStopEvent[];
-extern char addrLow_SmpList_ResetEntryCommands[];
-extern char addrLow_SmpList_UpdateSliderMotion[];
-extern char addrLow_SmpSlider_HighlightSliderItems[];
 
 /* Stores the transition mode of an object and plays sound 0xE77 for mode 1 or 0xE76 for mode 2
    through SoundElement_PlayFlatSound. */

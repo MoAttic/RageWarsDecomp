@@ -26,7 +26,7 @@ struct OptionsCommitContext {
     void * bloodModeList;
     void * twoPlayerScreenList;
     void * resolutionList;
-    s32 reserved18[2];
+    s32 padBeforeValue[2];
     s32 value;
     s32 state;
 };

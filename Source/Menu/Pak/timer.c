@@ -35,6 +35,10 @@
 #include "Menu/menu_event_handlers.h"
 #include "Cache/cache_allocateresourceat.h"
 
+/**
+ * Opens the pak dialog of a menu and records that the prompt was accepted when the pak status asked for it.
+ * @param menu Profile load menu with its prompt, player and slot.
+ */
 static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
     if (g_pakUseScannedChannel) channel = g_introSelectedItem;
@@ -47,6 +51,11 @@ static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLo
     }
 }
 
+/**
+ * Chooses the prompt that names a controller port.
+ * @param channel Address of the channel. An unknown channel gives the first port.
+ * @return The prompt text.
+ */
 static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
     char *result;
     switch (*channel) {
@@ -59,6 +68,11 @@ static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel) {
     return result;
 }
 
+/**
+ * Chooses the prompt to show after a pending pak operation is cancelled.
+ * @param menu Profile load menu.
+ * @return The prompt, or null when no operation was active.
+ */
 static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu) {
     s32 channel;
     void *prompt;
@@ -435,6 +449,11 @@ s32 Pak_GetMenuChannel(struct Shared_PakMenu *record) {
 }
 
 /* Latches g_pakMenuPromptAccepted to one when the record's team value (g_introSelectedItem when g_pakUseScannedChannel is set, otherwise the pak menu's channel from the record's owner object) is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakMenuPromptAccepted. */
+/**
+ * Chooses the channel a pak menu works on.
+ * @param record Pak menu.
+ * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ */
 static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
@@ -462,6 +481,11 @@ s32 Timer_CheckMenuPakChange(struct Shared_PakMenu *record) {
 }
 
 /* Latches g_pakMenuPromptAccepted to one when the record's team value is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakMenuPromptAccepted. */
+/**
+ * Chooses the channel a pak menu works on.
+ * @param record Pak menu.
+ * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ */
 static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;
@@ -628,6 +652,12 @@ char *Timer_GetPromptByKind(int promptOwner, int kind) {
     }
 }
 
+/**
+ * Chooses the channel whose prompt is shown: the scanned channel while one is in use, otherwise the port of the
+ * menu's owner.
+ * @param menu Pak menu.
+ * @param channel Receives the channel.
+ */
 static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
@@ -636,6 +666,11 @@ static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu
     }
 }
 
+/**
+ * Chooses the prompt that names a controller port.
+ * @param channel Controller channel. An unknown channel gives the first port.
+ * @return The prompt text.
+ */
 static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel) {
     char *prompt;
     switch (channel) {

@@ -78,22 +78,22 @@ typedef struct {
     u8 pad4[0x10];
     s32 flags14; /* 0x14 */
     f32 radius; /* 0x18: scalar-radius resource kinds */
-    f32 value1C;
+    f32 standardHeight;
     f32 baseOffset;
     u8 pad24[4];
     f32 bodyRadius;
-    f32 value2C; /* 0x2C */
+    f32 shadowRadius; /* 0x2C */
     f32 bodyHeight; /* 0x30: class-specific height */
     f32 inactiveHeight; /* 0x34 */
     u8 pad38[4];
-    f32 value3C; /* 0x3C */
+    f32 territoryRadius; /* 0x3C */
     u8 pad40[0xC];
     s32 flags4C; /* 0x4C */
     f32 typeOneValue; /* 0x50 */
     u8 pad54[0x98];
     f32 valueEC;
     f32 collisionExtent; /* +0xF0: 8024E464 returns this for kind 11 collision queries. */
-    f32 valueF4; /* 0xF4: player descriptor height */
+    f32 playerHeight; /* 0xF4: player descriptor height */
     f32 kind11InactiveHeight; /* 0xF8: InstHdr_GetInactiveActorHeight returns it for kind 11 */
 } Resource_u1;
 

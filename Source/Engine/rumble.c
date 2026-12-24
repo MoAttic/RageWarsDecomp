@@ -9,6 +9,12 @@
 
 /* RUMBLE.CPP */
 
+/**
+ * Measures the distance from a point to a rumble effect.
+ * @param node Rumble effect with a position.
+ * @param from Point to measure from.
+ * @return The distance.
+ */
 static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
     f32 x = from.x - node->position.x;
     f32 y = from.y - node->position.y;
@@ -57,6 +63,15 @@ f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position) {
 }
 
 
+/**
+ * Fills a rumble effect node and starts its amplitude and lifetime curves.
+ * @param node Node to fill.
+ * @param key Clip that names both curves.
+ * @param position World position.
+ * @param radius Reach of the effect.
+ * @param strength Strength of the effect.
+ * @param owner Receives the node address, or null.
+ */
 static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner) {
     node->key = key;
     node->position = position;

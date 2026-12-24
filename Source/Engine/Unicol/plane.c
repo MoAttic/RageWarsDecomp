@@ -140,7 +140,14 @@ s32 Plane_TestPointNearPolygon(Polygon *polygon, CVector3 *point, f32 radius)
     return 1;
 }
 
-/* Height of the plane above the horizontal point (x, z); a plane with a flat normal (y component zero) reports its anchor height. */
+/**
+ * Computes the height of a plane above a horizontal point. A plane whose normal has no vertical part reports its
+ * anchor height.
+ * @param plane Plane to read.
+ * @param x Horizontal x.
+ * @param z Horizontal z.
+ * @return The height.
+ */
 static inline f32 CPlane_GetHeightAt(Plane *plane, f32 x, f32 z) {
     CVector3 normal = plane->normal;
     CVector3 anchor;
@@ -223,6 +230,10 @@ void CPlane_ResetContact(void *contactStorage)
 
 /* The edge vectors belong to this helper; declared in the face function itself, GCC 2.8.1 keeps
    the second edge's frame address in a saved register and grows the frame. */
+/**
+ * Computes the normalized face normal of a quad from two of its edges.
+ * @param quad Quad whose first three corners are read and whose normal is stored.
+ */
 static inline void quad_normal(struct Quad *quad) {
     CVector3 first;
     CVector3 second;
@@ -652,7 +663,7 @@ f32 CCollision_GetContactYaw(f32 *contactRecord) {
  * @return The distance.
  */
 f32 CCollision_DistanceToSegment(CVector3 *a, CVector3 *b, CVector3 *p) {
-    extern void Graphu64_SubtractVectors(CVector3 *, CVector3 *, CVector3 *);
+
     CVector3 offset;
     CVector3 dir;
     f32 value;

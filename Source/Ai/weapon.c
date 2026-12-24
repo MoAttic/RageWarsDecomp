@@ -29,6 +29,7 @@
 #include "Ai/weaponai.h"
 #include "Ai/ai_functions.h"
 #include "Ai/Weapon/weapon.h"
+#include "Render/weapon_initializechargeandstartupcues_data.h"
 
 /**
  * Dispatches a weapon fire effect for the target's player.
@@ -216,8 +217,6 @@ int Weapon_CheckSinglePlayerFirePermission(Player *player) {
 #endif
 
 /* 80231F5C_7.CPP */
-extern void Playerai_StartSecondaryAttachedSound(Player *actor, s32 soundId);
-
 /**
  * Sets the fire state's charge from the weapon's charge rate and starts the looping sound for weapon 5.
  * @param actorView Weapon part whose controller is the owning player.
@@ -294,15 +293,15 @@ void Weapon_InitializeFireStateCallbacks(void *actor, void *fireState) {
     ((Dest *)fireState)->draw = &Weapon_FireStateDrawCallbackEntry;
     ((Dest *)fireState)->definitionHealth = 0;
     ((Dest *)fireState)->charge = 0;
-    ((Dest *)fireState)->reserved130 = 0;
+    ((Dest *)fireState)->clearedAfterCharge = 0;
     ((Dest *)fireState)->fireCounter = 0;
     ((Dest *)fireState)->fireMode = 1;
     ((Dest *)fireState)->initialCharge = initialCharge;
     ((LevelActor *)actor)->team = 0;
-    ((Dest *)fireState)->reserved148 = 0;
+    ((Dest *)fireState)->clearedAfterFireEnabled = 0;
     ((Dest *)fireState)->fireEnabled = 1;
-    ((Dest *)fireState)->reserved14C = 0;
-    ((Dest *)fireState)->reserved150 = 0;
+    ((Dest *)fireState)->clearedFireSecond = 0;
+    ((Dest *)fireState)->clearedFireThird = 0;
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 Weapon_ApplySwitchAndRequestIdle

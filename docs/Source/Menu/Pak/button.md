@@ -37,7 +37,14 @@ Returns: zero.
 static inline char *Button_StepNumberField_button(u8 *text, s32 textLength);
 ```
 
-No docblock yet.
+Finds the step number at the end of a button text.
+
+Parameters:
+
+- `text`: Button text.
+- `textLength`: Length of the text.
+
+Returns: Address of the number.
 
 ### Pak_FormatPackedButtonOption
 

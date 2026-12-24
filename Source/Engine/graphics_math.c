@@ -1107,7 +1107,11 @@ f32 Graphu64_GetHorizontalAngle(CVector3 *direction) {
 
 
 
-/** Wrap an angle into [-pi, pi]. */
+/**
+ * Wrap an angle into [-pi, pi].
+ * @param angle Angle in radians.
+ * @return The same angle within the range.
+ */
 static inline f32 WrapAngle(f32 angle) {
     while (angle < -3.1415927f) {
         angle += 6.2831855f;
@@ -1319,6 +1323,10 @@ void *Graphu64_ProjectVectorOntoPlane(CVector3 *result, CVector3 *remaining, CVe
 
 /* GRAPHU64_PROJECTONTOCROSSNORMAL.CPP */
 
+/**
+ * Scales a normal to the projection unit length. A zero vector is left alone.
+ * @param normal Normal, changed in place.
+ */
 static inline void normalizeProjectionNormal(CVector3 *normal) {
     f32 length;
     f32 inverse;
@@ -1331,12 +1339,24 @@ static inline void normalizeProjectionNormal(CVector3 *normal) {
     }
 }
 
+/**
+ * Computes the cross product of two vectors.
+ * @param normal Receives the product.
+ * @param a First vector.
+ * @param b Second vector.
+ */
 static inline void projectionCross(CVector3 *normal, CVector3 *a, CVector3 *b) {
     normal->x = a->y * b->z - a->z * b->y;
     normal->y = a->z * b->x - a->x * b->z;
     normal->z = a->x * b->y - a->y * b->x;
 }
 
+/**
+ * Scales a normal by a projection length.
+ * @param out Receives the scaled vector.
+ * @param normal Normal to scale.
+ * @param projection Length along the normal.
+ */
 static inline void projectionScale(CVector3 *out, CVector3 *normal, f32 projection) {
     out->x = normal->x * projection;
     out->y = normal->y * projection;
@@ -1369,6 +1389,12 @@ CVector3 *Graphu64_ProjectOntoCrossNormal(CVector3 *out, CVector3 *value, CVecto
 /* GRAPHU64_MATRIXFROMEULERXYZ.CPP */
 
 
+/**
+ * Projects a vector onto a plane by removing its part along the normal.
+ * @param vector Vector to project.
+ * @param planeNormal Unit normal of the plane.
+ * @return The projected vector.
+ */
 static __inline__ CVector3 project(CVector3 *vector, CVector3 *planeNormal) {
     CVector3 projected;
     f32 dot;
@@ -2853,6 +2879,13 @@ void Graphu64_ApproachQuaternion(CQuatern *rotation, CQuatern *target) {
 
 /* Returns the normalised cross product of a path node's two edge vectors, cached in g_cachedSurfaceNormal for the last node seen, with a default up vector for a null node. */
 
+/**
+ * Computes the cross product of a node's two ceiling edges and keeps it for the last node seen. Without a node it
+ * is the default ceiling normal.
+ * @param out Receives the product.
+ * @param node Collision node, or null.
+ * @return The output address.
+ */
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node) {
     CVector3 a;
     CVector3 b;

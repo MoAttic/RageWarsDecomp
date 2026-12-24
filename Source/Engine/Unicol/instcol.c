@@ -11,10 +11,21 @@
 /* Tests a contact sweep against instance collision. The query is read-only (0x30 bytes);
  * contact storage is local (0xDC bytes). Floor and ceiling crossings use opposite signed
  * height tests, and their normal constants are -1 and +1 in all five ROMs. */
+/**
+ * Adds the radius of a sweep to the radius of the actor it meets.
+ * @param sweep Contact sweep.
+ * @param actorRadius Radius of the actor.
+ * @return The distance at which they touch.
+ */
 static inline f32 Anim_GetContactRadius(struct Query *sweep, f32 actorRadius) {
     return sweep->radius + actorRadius;
 }
 
+/**
+ * Chooses the surface kind that contact with an actor reports.
+ * @param entity Actor that was touched.
+ * @return 2 when its definition carries gate flag 0x80, otherwise 7.
+ */
 static inline s8 Anim_GetSurfaceKind(LevelActor *entity) {
     if (entity->definition->gate & 0x80) return 2;
     return 7;

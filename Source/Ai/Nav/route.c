@@ -1,14 +1,8 @@
 #include "Ai/portal_isnodemovementblocked.h"
 #include "Ai/Nav/Route/route.h"
-
-extern void Portal_ResetSearchState(struct CNavData_t *graph);
-
+#include "Ai/ai_functions.h"
 
 struct CNavData_t;
-
-extern void Route_SearchPathByKey(void *graph, s32 startKey);
-
-struct CNavData_t; struct NavigationSearchNode; extern void Portal_SearchPath(struct CNavData_t *graph, struct NavigationSearchNode *start);
 
 /**
  * Resets the search state and goal list, adds the goal node and searches a path from the start key.

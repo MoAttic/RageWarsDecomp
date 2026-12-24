@@ -10,6 +10,7 @@
 #include "Frontend/widget_findwidgetatpoint.h"
 #include "Engine/Audio/T2SoundElement.h"
 #include "Resmgr/resmgr_string_memory.h"
+#include "Ui/Tsmos/Smp/smp_button.h"
 
 /* Allocates a zeroed list widget that copies the header of the widget found for the first resource id, makes the widget found for the second its owner with no entries, and registers it in place of the source widget. */
 

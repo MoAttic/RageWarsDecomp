@@ -38,7 +38,13 @@ Parameters:
 static inline int offset(int v);
 ```
 
-No docblock yet.
+Shifts a centered grid coordinate so that the grid starts at zero.
+
+Parameters:
+
+- `v`: Centered coordinate.
+
+Returns: The table coordinate.
 
 ### make_plane
 
@@ -46,7 +52,15 @@ No docblock yet.
 static inline void make_plane(PlaneEquation *plane, CVector3 *from, CVector3 *through, CVector3 *to, CVector3 *point);
 ```
 
-No docblock yet.
+Builds a clipping plane from two edges and a point on it.
+
+Parameters:
+
+- `plane`: Plane to fill.
+- `from`: Start of the first edge.
+- `through`: End of the first edge and start of the second.
+- `to`: End of the second edge.
+- `point`: Point the plane passes through.
 
 ### Visdata_AnyPointInsidePlane
 
@@ -54,7 +68,15 @@ No docblock yet.
 static inline s32 Visdata_AnyPointInsidePlane(CVector3 *points, s32 count, f32 *plane);
 ```
 
-No docblock yet.
+Tests whether any point lies on the inner side of a plane.
+
+Parameters:
+
+- `points`: Points to test.
+- `count`: Number of points.
+- `plane`: Normal and distance of the plane.
+
+Returns: 1 when a point is inside, otherwise 0.
 
 ### Visdata_GetVisibilityCellState
 

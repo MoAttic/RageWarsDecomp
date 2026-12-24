@@ -37,6 +37,11 @@
 
 float g_menuTextDefaultScale = 1.0f;
 
+/**
+ * Finds the font that a text's style bits select in the current language.
+ * @param text Text with its flags.
+ * @return The font. Text without a known style uses the first one.
+ */
 static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text) {
     s32 style = 0;
     switch ((u32)text->flags & 0x3FE0) {
@@ -604,7 +609,11 @@ void Menu_DrawMenuModel(MenuBuildEntry *entry, PakMenuCursor *cursor, void *boun
     Geometry_FlushModelBatch();
 }
 
-/* Private block size of an item: type 3 items own 0x480 bytes (inline copy of Menu_GetMenuItemExtraSize). */
+/**
+ * Finds the private block size of an item. This is the inline copy of Menu_GetMenuItemExtraSize.
+ * @param definition Item to build.
+ * @return 1152 bytes for type 3, otherwise 0.
+ */
 static inline s32 menuItemExtraSize_menuDrawmenumodel(MenuBuildItem *definition) {
     s32 size = 0;
     if (definition->type == 3) size = 1152;
@@ -685,7 +694,7 @@ void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefin
     menu->openA = 0;
     menu->openB = 0;
     menu->active = 1;
-    menu->value3C = 0;
+    menu->clearedAfterActive = 0;
     menu->context = Menu_GetListContext(owner);
     menu->owner = owner;
     for (bank = 0; bank < 2; bank++) {
@@ -1016,7 +1025,11 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     }
 }
 
-/* The font a text entry's style bits select (the switch of Menu_DrawStyledMenuText). */
+/**
+ * Finds the font that a text entry's style bits select, by the switch of Menu_DrawStyledMenuText.
+ * @param text Text with its flags.
+ * @return The font. Text without a known style uses the first one.
+ */
 static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *text) {
     s32 style = 0;
     switch ((u32)text->flags & 0x3FE0) {

@@ -9,6 +9,13 @@
 
 struct Shared_World;
 
+/**
+ * Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode
+ * off, at most three effects are in use.
+ * @param scene Effect pool.
+ * @param ref Counter raised while the effect lives, or null.
+ * @return The effect, or null when none may be used.
+ */
 static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref) {
     SceneEffect *effect;
     if (g_world.visibilityEnabled == 0 && (unsigned int)scene->UsedList.count >= 3) {
@@ -25,6 +32,20 @@ static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref) {
     }
     return effect;
 }
+/**
+ * Spawns a scene effect: resolves its model, takes a pool slot and starts its actor.
+ * @param scene Effect pool.
+ * @param id Model index, or -1 to find it by the variant.
+ * @param variant Model id.
+ * @param count Number of effects asked for. Zero spawns nothing.
+ * @param owner Owner of the effect.
+ * @param position World position.
+ * @param scale Size of the effect.
+ * @param direction Direction it faces.
+ * @param color Color of the effect.
+ * @param ref Counter raised while the effect lives, or null.
+ * @return The effect, or null when it was not spawned.
+ */
 static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
@@ -99,6 +120,13 @@ SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant,
 
 /* ANIMPOOL_SPAWNDESCRIBEDSCENEEFFECT.CPP */
 
+/**
+ * Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode
+ * off, at most three effects are in use.
+ * @param scene Effect pool.
+ * @param ref Counter raised while the effect lives, or null.
+ * @return The effect, or null when none may be used.
+ */
 static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 *ref) {
     SceneEffect *effect;
 
@@ -117,6 +145,20 @@ static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct
     return effect;
 }
 
+/**
+ * Spawns a scene effect for a description: resolves its model, takes a pool slot and starts its actor.
+ * @param scene Effect pool.
+ * @param id Model index, or -1 to find it by the variant.
+ * @param variant Model id.
+ * @param count Number of effects asked for. Zero spawns nothing.
+ * @param owner Owner of the effect.
+ * @param position World position.
+ * @param scale Size of the effect.
+ * @param direction Direction it faces.
+ * @param color Color of the effect.
+ * @param ref Counter raised while the effect lives, or null.
+ * @return The effect, or null when it was not spawned.
+ */
 static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position,
                                    f32 scale, CVector3 direction, CVector3 color, s32 *ref) {
     SceneEffect *effect;
@@ -179,6 +221,13 @@ s32 Animpool_ReleaseSceneEffect(struct SceneEffect *node) {
 
 /* ANIMPOOL_SPAWNSCENEEFFECT.CPP */
 
+/**
+ * Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode
+ * off, at most three effects are in use.
+ * @param scene Effect pool.
+ * @param ref Counter raised while the effect lives, or null.
+ * @return The effect, or null when none may be used.
+ */
 static inline SceneEffect *take_effect_animpool_spawnsceneeffect(struct CAnimPool *scene, s32 *ref) {
     SceneEffect *effect;
 
@@ -199,6 +248,12 @@ static inline SceneEffect *take_effect_animpool_spawnsceneeffect(struct CAnimPoo
 
 struct Shared_World; struct LevelActor;
 
+/**
+ * Tests whether the bounds of an effect overlap a box.
+ * @param effect Effect whose actor bounds are read.
+ * @param max Maximum corner of the box. The minimum corner lies in the three floats before it.
+ * @return 1 when they overlap, otherwise 0.
+ */
 static inline s32 overlaps(SceneEffect *effect, f32 *max) {
     if (max[0] > effect->actor.bounds.min.x && max[-3] < effect->actor.bounds.max.x && max[2] > effect->actor.bounds.min.z &&
         max[-1] < effect->actor.bounds.max.z && max[1] > effect->actor.bounds.min.y && max[-2] < effect->actor.bounds.max.y) {

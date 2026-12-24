@@ -215,7 +215,14 @@ Parameters:
 static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance);
 ```
 
-No docblock yet.
+Tests an instance's bit in the state mask of the current level.
+
+Parameters:
+
+- `world`: World that holds the bit sections.
+- `instance`: Placed instance.
+
+Returns: 1 when the bit is set, otherwise 0.
 
 ### Scene_BuildPlacedInstances
 
@@ -305,7 +312,13 @@ Parameters:
 static __inline__ s32 SceneFindShip(SceneModelIdTable *table);
 ```
 
-No docblock yet.
+Finds the ship model, id 51, in a scene model table.
+
+Parameters:
+
+- `table`: Model id table.
+
+Returns: Its index, or -1 when the scene has no ship.
 
 ### Scene_DrawVisibleInstances
 
@@ -328,6 +341,6 @@ Parameters:
 
 ## Related
 
-- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [colorentry](../../Include/Common/colorentry.md), [hud_effects](../../Include/Common/hud_effects.md), [level_actor](../../Include/Common/level_actor.md), [level_goal](../../Include/Common/level_goal.md), [objb](../../Include/Common/objb.md), [player_join_requests](../../Include/Common/player_join_requests.md), [results_text](../../Include/Common/results_text.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [scene_switch](../../Include/Common/scene_switch.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [track_spline](../../Include/Common/track_spline.md), [world](../../Include/Common/world.md), [character_preview](../../Include/Data/CharacterPreview/character_preview.md), [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [sceneprimaryactors](../../Include/Scene/sceneprimaryactors.md), [simple_instance_record](../../Include/Scene/simple_instance_record.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [link](link.md), [map](map.md), [Source/Engine/session](session.md)
+- Uses: [farthest](../../Include/Ai/Nav/farthest.md), [animationtriggerdefinition](../../Include/Common/animationtriggerdefinition.md), [colorentry](../../Include/Common/colorentry.md), [hud_effects](../../Include/Common/hud_effects.md), [level_actor](../../Include/Common/level_actor.md), [level_goal](../../Include/Common/level_goal.md), [objb](../../Include/Common/objb.md), [player_join_requests](../../Include/Common/player_join_requests.md), [results_text](../../Include/Common/results_text.md), [runtime_declarations](../../Include/Common/runtime_declarations.md), [scene_switch](../../Include/Common/scene_switch.md), [sharedplayer](../../Include/Common/sharedplayer.md), [small_records](../../Include/Common/small_records.md), [track_spline](../../Include/Common/track_spline.md), [world](../../Include/Common/world.md), [character_preview](../../Include/Data/CharacterPreview/character_preview.md), [Include/Engine/Instance/Statinst/statinst](../../Include/Engine/Instance/Statinst/statinst.md), [Include/Engine/cache](../../Include/Engine/cache.md), [frontend_address_symbols](../../Include/Frontend/frontend_address_symbols.md), [ovlgame_initializeplayerpool](../../Include/Ovlgame/ovlgame_initializeplayerpool.md), [scene_dispatchandrecyclequeuedtriggers](../../Include/Ovlgame/scene_dispatchandrecyclequeuedtriggers.md), [sceneprimaryactors](../../Include/Scene/sceneprimaryactors.md), [simple_instance_record](../../Include/Scene/simple_instance_record.md), [engine_data_source](../../Include/System/engine_data_source.md), [types](../../Include/types.md), [cbarrel](../Ai/cbarrel.md), [link](link.md), [map](map.md), [Source/Engine/session](session.md)
 - Used By: [level_spawn](../../Include/Common/level_spawn.md), [player_controller_reset_views](../../Include/Render/player_controller_reset_views.md), [scene_updateanddrawworld](../../Include/Scene/scene_updateanddrawworld.md), [Source/Menu/Items/scene](../Menu/Items/scene.md), [Source/Ovlgame/scene](../Ovlgame/scene.md)
 - Related Blobs: none

@@ -89,7 +89,11 @@ Returns: The new count.
 static inline void clear_list(ListHeader *list);
 ```
 
-No docblock yet.
+Resets a pool list header to an empty list.
+
+Parameters:
+
+- `list`: List to reset.
 
 ### append
 
@@ -97,7 +101,14 @@ No docblock yet.
 static inline s32 append(ListHeader *list, ListLink *node);
 ```
 
-No docblock yet.
+Links a free node in at the tail of a pool list.
+
+Parameters:
+
+- `list`: List to extend.
+- `node`: Node to link.
+
+Returns: The new length of the list.
 
 ### Lists_InitFromPool
 

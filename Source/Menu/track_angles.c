@@ -94,7 +94,10 @@ void Menu_ProcessTrackItemEvents(void) {
     }
 }
 
-/* First point of the current track's camera path (pack section 0 of section 0 of the resource), or the origin with no track. */
+/**
+ * Finds the first point of the current track's camera path, which is pack section 0 of section 0 of the resource.
+ * @return The point, or the origin with no track.
+ */
 static inline CVector3 TrackStartEye_trackAngles(void) {
     CVector3 point;
     CVector3 origin;
@@ -110,7 +113,10 @@ static inline CVector3 TrackStartEye_trackAngles(void) {
     return point;
 }
 
-/* First point of the current track's target path (pack section 1), or 10 units along x with no track. */
+/**
+ * Finds the first point of the current track's target path, which is pack section 1.
+ * @return The point, or 10 units along x with no track.
+ */
 static inline CVector3 TrackStartTarget_trackAngles(void) {
     CVector3 point;
     CVector3 fallback;
@@ -162,7 +168,12 @@ void Track_RequestCameraRefresh(void) {
 
 /* Track events 601 to 606 play once per actor. The first byte holds their low-to-high bits;
    the first trigger sets its bit and later triggers are ignored. */
-/* Tests bit index of a byte-packed bit array. */
+/**
+ * Tests a bit of a byte packed bit array.
+ * @param bits Bit array.
+ * @param index Bit number.
+ * @return Nonzero when the bit is set.
+ */
 static inline int Track_TestEventBit(unsigned char *bits, int index) {
     int offset = index >> 3;
     int mask;
@@ -172,7 +183,11 @@ static inline int Track_TestEventBit(unsigned char *bits, int index) {
     return *bits & (mask << index);
 }
 
-/* Sets bit index of a byte-packed bit array. */
+/**
+ * Sets a bit of a byte packed bit array.
+ * @param bits Bit array.
+ * @param index Bit number.
+ */
 static inline void Track_SetEventBit(unsigned char *bits, int index) {
     int offset = index >> 3;
     int mask;

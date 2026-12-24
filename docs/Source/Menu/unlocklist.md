@@ -18,7 +18,13 @@ None.
 static inline s32 unlockRes_menuCreateunlockgatedlistscreen(s32 id);
 ```
 
-No docblock yet.
+Converts a resource id of this screen to the one of the version built. Relative to the US ids, EU X adds 4 and DE subtracts 2.
+
+Parameters:
+
+- `id`: Resource id in the US builds.
+
+Returns: Resource id in this build.
 
 ### Menu_CreateUnlockGatedListScreen
 

@@ -45,6 +45,7 @@
 #include "Camera/camera.h"
 #include "Engine/contpad.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
+#include "Ai/player_ammo_gift.h"
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 #include "Render/rangenode.h"
 #endif
@@ -1147,12 +1148,6 @@ void Player_ResetPlayerWeapons(struct Player *player) {
         player->weaponAnimationCount = weaponInfo->animationCount;
     }
 }
-
-
-
-extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
-struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-
 
 /**
  * Places the player at a level spawn point, choosing the one farthest from other players in multiplayer, and updates its navigation cell.
@@ -2362,7 +2357,7 @@ static inline void buildForceMarkerTransform(Player *player, s32 attract, CVecto
     SwapMatrixUpForward((struct CMatrix4 *)&matrix);
     Graphu64_ConvertMatrixToFixed(&matrix, player->transform1600);
 }
-extern const float g_forceMarkerDurationEuropean;
+
 /**
  * Removes the force marker or places it at the aim point as attract or repulse and posts the localized notice.
  * @param player Player whose marker is toggled.

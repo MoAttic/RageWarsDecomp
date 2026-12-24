@@ -32,7 +32,16 @@ No docblock yet.
 static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32 id);
 ```
 
-No docblock yet.
+Finds the record with an id in a pickup definition table.
+
+Parameters:
+
+- `table`: First record of the table.
+- `count`: Number of records.
+- `size`: Size of a record in bytes.
+- `id`: Id to find.
+
+Returns: The record, or null when no id matches.
 
 ### Pickup_CanCollect
 
@@ -40,7 +49,7 @@ No docblock yet.
 s32 Pickup_CanCollect(s32 prop, Player *actor);
 ```
 
-Returns whether a player actor can use the pickup: never for non-players or disabled actors; always during a team round when the model says so; otherwise by the pickup's definition table. A power-up is usable when the actor's team matches a special model id, or its slot is free while the two states 3 and 7 are not both in use. A weapon is usable on those teams or while below the ammo capacity level. A health item is usable while the actor's health is below its maximum. Any ammo item is usable. A special item is usable unless it is item 0xBD6.
+Returns whether a player actor can use the pickup, by the rule of the definition table that holds the pickup.
 
 Behavior:
 
@@ -52,6 +61,8 @@ Parameters:
 - `actor`: Actor that wants to collect it.
 
 Returns: 1 when the actor can use the pickup, otherwise 0.
+
+Note: In frag tag the bonus player can use any pickup. A powerup needs a special model id, or a free slot while keys 3 and 7 are not both in use. A weapon needs a special model id or room below the ammo capacity. A health item needs health below the maximum. Any ammo item is usable, and so is any special item but 0xBD6.
 
 ### Pickup_DispatchHandler
 
@@ -117,7 +128,12 @@ Returns: 1 when handled.
 static inline void announcePowerup(struct Player *player, PowerupEntry *entry);
 ```
 
-No docblock yet.
+Announces a powerup: flashes the player's view, posts the entry's message in the current language, plays its sound at the player and raises its event.
+
+Parameters:
+
+- `player`: Player that took the powerup.
+- `entry`: Powerup definition.
 
 ### Pickup_HandlePowerWeaponPickup
 
@@ -125,7 +141,7 @@ No docblock yet.
 s32 Pickup_HandlePowerWeaponPickup(struct Player *player, PowerupEntry *entry);
 ```
 
-Powerup pickup handler (g_pickupPowerupDefinitions rows). A powerup the player already holds, or any pickup in a tag match by a player not on one of the g_playerSpecialModelIds teams, only gives the pickup feedback. Otherwise the powerup takes weapon key 3 or 7, whichever no action slot uses yet (none free: refused, returns 0); outside tag matches it becomes the pending weapon. Then the feedback plays and the entry's ammunition is added. Returns 1 when taken.
+Takes a powerup: it gets weapon key 3 or 7, whichever no action slot uses yet, and its ammunition is added. A powerup the player already holds only gives the pickup feedback.
 
 Behavior:
 
@@ -137,6 +153,8 @@ Parameters:
 - `entry`: Powerup definition.
 
 Returns: 1 when taken, otherwise 0.
+
+Note: For the bonus player of a tag match the powerup does not become the pending weapon, and a held powerup only counts as held for the g_playerSpecialModelIds teams.
 
 ### Pickup_ApplyEuropeanExtendedPowerup
 
@@ -315,6 +333,13 @@ Behavior:
 
 - The pickup adds its ammo type when it names one, and the player sees the screen flash, message, sound and dialog.
 
+Parameters:
+
+- `player`: Player that collects the ammunition.
+- `pickupEntry`: Ammunition definition.
+
+Returns: Always 1.
+
 ### Pickup_ApplyHealth
 
 ```c
@@ -327,6 +352,13 @@ Behavior:
 
 - A living player gains the pickup's health up to the maximum, and the pickup feedback plays only when health was added.
 
+Parameters:
+
+- `player`: Player that collects the health.
+- `pickup`: Health definition.
+
+Returns: 1 when a living player gained health, otherwise 0.
+
 ### Pickup_ApplyLifePoints
 
 ```c
@@ -338,6 +370,13 @@ Apply an accumulating effect descriptor and its optional payloads.
 Behavior:
 
 - The pickup adds to the player's health fraction, and each 100 gives a respawn life up to nine, then the feedback plays.
+
+Parameters:
+
+- `player`: Player that collects the life points.
+- `pickup`: Life point definition.
+
+Returns: Always 1.
 
 ### Pickup_ApplyPowerup
 
@@ -371,6 +410,13 @@ Behavior:
 
 - The three ammo channels of the bundle are added to the player and the feedback plays.
 
+Parameters:
+
+- `player`: Player that collects the bundle.
+- `ammoBundle`: Bundle with three ammunition amounts.
+
+Returns: Always 1.
+
 ### Pickup_FindBonusEntry
 
 ```c
@@ -401,6 +447,13 @@ Behavior:
 
 - A pickup flashes the actor's camera, shows its message, plays its sound at the actor and starts its dialog.
 
+Parameters:
+
+- `recipientActor`: Player that collected the pickup.
+- `resource`: Message text, or null for none.
+- `sound`: Sound to play, or 0 for none.
+- `callback`: Dialog group to play, or 0 for none.
+
 ### Pickup_ToggleEffectAndFlash
 
 ```c
@@ -430,6 +483,8 @@ Return the one status used by callers.
 Behavior:
 
 - The item update step reports success and changes nothing.
+
+Returns: Always 1.
 
 ### Pickup_NoOp_de
 

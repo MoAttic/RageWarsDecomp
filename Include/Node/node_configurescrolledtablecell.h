@@ -12,6 +12,9 @@ void Node_ConfigureScrolledTableCell(struct sm_dllistbox *table, struct t_dltext
 extern struct GlyphBuffer *Node_GetGlyphBuffer(s32 index);
 extern void Node_ReleaseRetainedImageSlot(s32 i);
 void Node_ReleaseUnprotectedBuffers(s32 force);
+extern void Node_ReleaseActiveChunkImages(void);
+extern void Node_UpdateImageReleaseTimers(s32 mode);
+extern void Node_ReleaseAllChunkImages(void);
 
 extern void Node_AcquireArchiveEntry(s32 index);
 

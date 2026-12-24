@@ -11,6 +11,7 @@
 #include "Frontend/controllerpak_message_pool.h"
 #include "Game/game.h"
 #include "Frontend/widget_findwidgetatpoint.h"
+#include "MatchReason/match_reason.h"
 
 /* Calls InitFrontendMenus and Tsmos_DeactivateControllerState, then SmXlate_SwitchScreen with 0x11. */
 
@@ -21,16 +22,6 @@
 /* Reports why a match ended: time running out on a timed match, the score limit (Player_CheckScoreLimit),
    the rule set's own target (Player_CheckTeamPointWin_PlayerUpdatefragtagselection for rule set 0, the Frag Tag limit Player_CheckTotalScoreWin_MatchReason for
    rule set 1), or otherwise whether the last-player-standing check reached its end. */
-
-
-
-
-
-extern s32 Player_CheckScoreLimit(struct Round *world);
-
-extern s32 Player_CheckTotalScoreWin(struct Root *world);
-
-extern s32 Player_CheckTeamPointWin(Shared_World *world);
 
 /* For each of the 8 occupied slots without the pending-remove flag, runs its two release callbacks. */
 

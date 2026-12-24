@@ -54,10 +54,10 @@ typedef struct ActorMotion {
     CVector3 contacts[4];
     CVector3 normal;
     struct LevelActor *specialCandidate; /* 0x104: skipped when it is the special collision candidate */
-    u8 reserved108[0x74];
+    u8 padBeforeBlend[0x74];
     f32 blend;
     CVector3 interpolated;
-    u8 reserved18C[12];
+    u8 padBeforePosition[12];
     CVector3 position;
     CVector3 projectedOrientation;
 } ActorMotion;

@@ -22,44 +22,6 @@
    shades. While Geometry_GetViewEffect holds, the shade is instead greyed: red and green are cleared and
    blue carries the blended sum of the three channels over three, as an unsigned divide. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern void Graphu64_SubtractVectors(CVector3 *, CVector3 *, CVector3 *);
-
-
-
-
-
-
-
-
-
-
-extern void Linked_BuildRibbonSegmentMatrix(RibbonSegment *, RibbonSegment *, struct GameplayCamera *, void *);
-
-
-
 /**
  * Allocates a ribbon segment, fills it from the local matrix and measures its distance to the previous segment, then updates the ribbon length and each segment's texture fraction.
  * @param effectSystem effect system that owns the segment pool.
@@ -459,8 +421,6 @@ apply:
     matrix[14] = first->position.z;
     Graphu64_ConvertMatrixToFixed(matrix, first->matrices[g_lightingBufferIndex].m);
 }
-
-extern f32 g_ribbonPositiveLayerScale, g_ribbonNegativeLayerScale;
 
 /**
  * Copies a linked source's matrix into a node, scaled by a layer constant, as a position and scale or as a fixed point matrix.

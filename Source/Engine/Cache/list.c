@@ -200,7 +200,11 @@ void List_DropIntrusiveTail(IntrusiveList *list) {
     list->count = list->count - 1;
 }
 
-/* Detaches node from its neighbours and from the list's head and tail, and decrements the count. */
+/**
+ * Detaches a node from its neighbours and from the head and tail of its list, and counts it out.
+ * @param owner List that holds the node.
+ * @param node Node to detach.
+ */
 static inline void List_UnlinkIntrusiveNode(IntrusiveList *owner, void *node) {
     void *previous = LinkAt(node, owner->prevOffset);
     void *following;

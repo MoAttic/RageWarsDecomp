@@ -1,18 +1,7 @@
 #include "Data/WeaponCallbacks/weapon_fire_state_table.h"
 #include "Data/Overlays/Debug/constants.h"
 #include "Ai/player_reaction_rate_data.h"
-extern char addrLow_Weaponai_SelectReleasedFireState[];
-extern char addrLow_Weapon_AdvanceSpinAndTriggerMode[];
-extern char addrLow_Weapon_PlayStartupCue9E2[];
-extern char addrLow_Weaponai_UpdateSpinAndAlternateFire[];
-extern char addrLow_Weapon_ReleaseHandlesAndExitState39[];
-extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
-extern char addrLow_Weapon_InitializeChargeForWeaponEight[];
-extern char addrLow_Weapon_UpdateIdleWeaponSelection[];
-extern char addrLow_Weapon_UpdateTriggerReleaseState[];
-extern char addrLow_Weaponai_InitializeSwitchForSingleRound[];
-extern char addrLow_Weaponai_UpdateAlternateFire[];
-extern char addrLow_Weaponai_UpdateHeldFire[];
+#include "Ai/ai_address_labels.h"
 
 #if defined(VERSION_US_REV1)
 

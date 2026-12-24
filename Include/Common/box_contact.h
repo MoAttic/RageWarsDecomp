@@ -18,25 +18,25 @@ typedef struct BoxContactBone {
  * @behavior Views the parts of an actor that box contact tests read, including its scale, transform, bones, bounding box and part mask.
  */
 typedef struct BoxContactActor {
-    u8 reserved0;
+    u8 actorKind;
     s8 animation;
-    u8 reserved2[0x16];
+    u8 padBeforeKind[0x16];
     s32 *kind;
-    u8 reserved1C[0x34];
+    u8 padBeforeScale[0x34];
     CVector3 scale;
-    u8 reserved5C[0x18];
+    u8 padBeforeTransform[0x18];
     f32 transform[4][4];
-    u8 reservedB4[4];
+    u8 padBeforeBones[4];
     struct BoxContactBone *bones;
     u8 reservedBC[8];
     s32 shapeId;
-    u8 reservedC8[8];
+    u8 padBeforeShapeBank[8];
     s32 shapeBank;
-    u8 reservedD4[0x14];
+    u8 padBeforeBox[0x14];
     Box box;
-    u8 reserved100[0x7C];
+    u8 padBeforePartMask[0x7C];
     u32 partMask;
-    u8 reserved180[0x58];
+    u8 padBeforeWidget[0x58];
     struct ItemsHandleOwner *widget;
 } BoxContactActor;
 /**
@@ -44,19 +44,19 @@ typedef struct BoxContactActor {
  */
 typedef struct ContactProjectile {
     u8 type;
-    u8 reserved1[3];
+    u8 padBeforeKind[3];
     u16 kind;
-    u8 reserved6[2];
+    u8 padBeforePosition[2];
     CVector3 position;
-    u8 reserved14[8];
+    u8 padBeforeColor[8];
     CVector3 color;
-    u8 reserved28[0x104];
+    u8 padBeforeOwner[0x104];
     struct BoxContactActor *owner;
-    u8 reserved130[4];
+    u8 padBeforeTicks[4];
     s32 ticks;
-    u8 reserved138[4];
+    u8 padBeforeLastHit[4];
     struct BoxContactActor *lastHit;
-    u8 reserved140[12];
+    u8 padBeforeContactState[12];
     u16 contactState;
 } ContactProjectile;
 /**
@@ -65,7 +65,7 @@ typedef struct ContactProjectile {
 typedef struct BoxContactMaterial {
     u32 flags;
     s8 kind, alternateKind;
-    u8 reserved6[10];
+    u8 padBeforeResponse[10];
     f32 response;
 } BoxContactMaterial;
 /**
@@ -74,9 +74,9 @@ typedef struct BoxContactMaterial {
 typedef struct BoxContactTransform {
     CVector3 corners[8];
     f32 radius;
-    u8 reserved64;
+    u8 unusedAfterRadius;
     u8 flags;
-    u8 reserved66[6];
+    u8 padBeforeMask[6];
     u32 mask;
 } BoxContactTransform;
 /**
@@ -90,7 +90,7 @@ typedef struct BoxContactPolygon {
     s32 flags;
     s32 valid;
     CVector3 point;
-    u8 reserved24[0x24];
+    u8 padBeforeNormal[0x24];
     CVector3 normal;
     struct BoxContactActor *actor;
     s32 index;
@@ -111,13 +111,13 @@ typedef struct BoxContactPartTable {
  */
 typedef struct BoxContactRay {
     struct ContactProjectile *projectile;
-    u8 reserved4[0x3C];
+    u8 padBeforeMaterial[0x3C];
     struct BoxContactMaterial *material;
     CVector3 start, end, direction;
-    u8 reserved68[0x18];
+    u8 padBeforeSlack[0x18];
     f32 slack;
     Box bounds;
-    u8 reserved9C[0x14];
+    u8 padBeforeNearest[0x14];
     BoxContactPolygon nearest;
 } BoxContactRay;
 /**

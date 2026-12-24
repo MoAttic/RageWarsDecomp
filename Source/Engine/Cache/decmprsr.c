@@ -2,6 +2,7 @@
 #include "Texture/cache_recycleloadrequest.h"
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/Cache/decmprsr.h"
+#include "Engine/link.h"
 
 /* DECMPRSR.CPP */
 
@@ -63,6 +64,7 @@ s32 Cache_TrySubmitResourceLoad(ResourceLoadWorker *worker, ResourceRequest *req
  *
  * @behavior While requests remain queued it raises the worker to the busy priority, then drops it back to the idle priority.
  * @param resourceLoadWorker Worker to drain.
+ * @return No meaningful value. The function ends without a return statement.
  */
 s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker) {
     if (resourceLoadWorker->requests.validCount != 0) {
@@ -83,7 +85,6 @@ s32 Cache_WaitForResourceLoads(ResourceLoadWorker *resourceLoadWorker) {
 void Cache_RunResourceLoadWorkerUs(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
-    extern s32 g_gameFrameCounter;
 
     for (;;) {
         osRecvMesg(&worker->requests, (void **)&request, 1);
@@ -104,7 +105,6 @@ void Cache_RunResourceLoadWorkerUs(ResourceLoadWorker *worker)
 void Cache_RunResourceLoadWorkerEu(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
-    extern s32 g_gameFrameCounter;
 
     for (;;) {
         osRecvMesg(&worker->requests, (void **)&request, 1);
@@ -125,7 +125,6 @@ void Cache_RunResourceLoadWorkerEu(ResourceLoadWorker *worker)
 void Cache_RunResourceLoadWorkerDe(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
-    extern s32 g_gameFrameCounter;
 
     for (;;) {
         osRecvMesg(&worker->requests, (void **)&request, 1);
@@ -146,7 +145,6 @@ void Cache_RunResourceLoadWorkerDe(ResourceLoadWorker *worker)
 void Cache_RunResourceLoadWorkerEuX(ResourceLoadWorker *worker)
 {
     ResourceRequest *request;
-    extern s32 g_gameFrameCounter;
 
     for (;;) {
         osRecvMesg(&worker->requests, (void **)&request, 1);

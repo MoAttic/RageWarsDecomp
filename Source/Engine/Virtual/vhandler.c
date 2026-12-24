@@ -20,6 +20,12 @@
 
 
 
+/**
+ * Fills memory with a byte.
+ * @param dst First byte to write.
+ * @param value Byte to store.
+ * @param n Number of bytes.
+ */
 static inline void fill(void *dst, u8 value, s32 n) {
     u8 *p = dst;
 
@@ -91,8 +97,18 @@ void Vhandler_InitializePagerEuroExtended(void) {
  * the two four-byte-stride index streams occupy adjacent bytes. */
 
 
+/**
+ * Reads a page mapping link.
+ * @param value Address of the link.
+ * @return The linked mapping.
+ */
 static __inline__ ResourcePageMapping *readLink(ResourcePageMapping **value) { return *value; }
 
+/**
+ * Writes a page mapping link.
+ * @param where Address of the link.
+ * @param value Mapping to link.
+ */
 static __inline__ void writeLink(ResourcePageMapping **where, ResourcePageMapping *value) { *where = value; }
 
 /* Releases one page of a resource's TLB slot: clears the odd (flag 1) or even page of the slot's entry in
@@ -237,6 +253,10 @@ void Vhandler_UnmapResourcePage(ResourcePageMapping *mapping) {
     mapping->slot = 0xFF;
 }
 
+/**
+ * Detaches a page mapping from the recency list and moves the list's head or tail when it was at that end.
+ * @param mapping Mapping to detach.
+ */
 static __inline__ void detachPage(ResourcePageMapping *mapping) {
     if (readLink(&mapping->prev)) readLink(&mapping->prev)->next = readLink(&mapping->next);
     else {
@@ -252,9 +272,19 @@ static __inline__ void detachPage(ResourcePageMapping *mapping) {
 /* The pager uses the same two-pointer list operations as its worker. */
 /* The LRU list as the pager helpers see it: head g_pagerLruHead, tail g_pagerLruTail, reached through a list pointer. */
 typedef struct PageList { ResourcePageMapping *head, *tail; } PageList;
+/**
+ * Reads the page at the head of a page list, which was used longest ago.
+ * @param list Page list.
+ * @return The first mapping.
+ */
 static __inline__ ResourcePageMapping *oldestPage(PageList *list) {
     return list->head;
 }
+/**
+ * Links a node in at the tail of a list.
+ * @param list List to extend.
+ * @param node Node to link.
+ */
 static __inline__ void appendPage(ListHeader *list, ListLink *node) {
     ListLink *tail;
     node->next = 0;
@@ -264,6 +294,11 @@ static __inline__ void appendPage(ListHeader *list, ListLink *node) {
     list->tail = node;
     if (!list->head) list->head = node;
 }
+/**
+ * Finds the pager region that holds a page.
+ * @param page Page number.
+ * @return The region, or null when no region holds the page.
+ */
 static __inline__ Region *findPageRegion(u32 page) {
     Region *region;
     for (region = &g_resourcePager.regions; region != 0; region = region->next) {

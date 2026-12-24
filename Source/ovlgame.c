@@ -49,7 +49,10 @@ void Ovlgame_InitializeSceneEffectPool(struct CAnimPool *animationPool) {
 }
 
 /**
- * Resets the controller and profile state for a new session: reinitialises the input buffers and stream through Rumble_InitPoolNodes_Controller, osCreateMesgQueue, osSetEventMesg_Controller, osContInit, osGetThreadId and osSendMesg_Mutex, then for slots 3 down to 0 clears the slot's three state words, refreshes its pad through Control_DisableControllerPakDe and counts the profiles Ovlgame_ResetControllerProfile accepts in g_connectedControllerProfileCount, remembering the lowest accepted slot in g_firstConnectedControllerPort; finally checks the profile just below slot 0 with mode 4, marks the session reset and returns the remembered slot.
+ * Resets the controller and profile state for a new session: sets up the controller queues, clears the pak state of
+ * every port and finds the connected controllers.
+ * @note Ports are visited from 3 down to 0. Ovlgame_ResetControllerProfile decides which ones count in
+ * g_connectedControllerProfileCount, and the lowest one stays in g_firstConnectedControllerPort.
  * @return The lowest connected controller port, or -1.
  * @behavior Controller queues are set up and every port is reset, so the session knows which pads are connected.
  */
@@ -127,6 +130,7 @@ s32 Ovlgame_ResetControllerProfile(ControllerProfile *profile, s32 port) {
 /**
  * Initialises the pool of 32 effect slots in a world record: threads them into a free list (slot 0 has no predecessor, slot 31 no successor), empties the live list, sets up the two shared effect definitions and points every slot at the default definition through SetN64_InitializeEffectSlot.
  * @behavior The 32 effect slots are linked into the free list and the default and bounded effect definitions are prepared.
+ * @param world Effect pool to reset.
  */
 void Effect_InitEffectPool(EffectSlotPool *world) {
     s32 i;

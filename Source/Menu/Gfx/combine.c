@@ -13,7 +13,13 @@
 #include "Menu/Gfx/Combine/gfx_drawclippedgradientquad_symbols.h"
 #include "Menu/Gfx/combine.h"
 
-/* Sets vertex index's screen position, colour and texture coordinates. */
+/**
+ * Sets a loaded vertex's screen position, color and texture coordinates.
+ * @param index Vertex index.
+ * @param x Screen x.
+ * @param y Screen y.
+ * @param color Color with alpha in the top byte.
+ */
 static inline void putVertex_gfxDrawclippedgradientquad(s32 index, s32 x, s32 y, u32 color) {
     Gfx *g;
 
@@ -127,6 +133,9 @@ void Combine_DrawClippedGradientQuad(f32 x, f32 y, f32 w, f32 h, u32 col0, u32 c
 }
 
 /* Switches the graphics combiner and emits a pipeline sync once per frame. */
+/**
+ * Emits a pipeline sync and marks it as sent for this batch.
+ */
 static inline void Gradient_PipeSync_gfxDrawclippedgradientquad(void){g_combinePipelineSyncPending=1;gDPPipeSync(g_displayListCursor++);}
 
 /**
@@ -235,6 +244,9 @@ void Combine_SetRenderMode(s32 mode) {
 }
 
 /* Emits the display-list state for the requested flag groups: records which of five two-bit flag pairs are fully set, clears the pending-sync flag and emits one pipe sync through the shared inline helper, then the other-mode and geometry-mode commands (adding the lighting bit for the fifth group) and the render mode chosen by the fourth and fifth groups, then stores the flag record. */
+/**
+ * Emits a pipeline sync unless one was already sent for this batch.
+ */
 static inline void Combine_PipeSync_gfxDrawclippedgradientquad(void) {
     Gfx *cmd;
 
@@ -305,6 +317,9 @@ void Combine_ConfigurePrimitiveRenderFlags(s32 flags) {
    and, for 4-bit and 8-bit textures, enables the RGBA16 lookup table and loads the 16 or 256
    palette entries (texture image, tile sync, tile, load sync, load TLUT, pipeline sync), or for
    16-bit textures turns the lookup table off; returns 0. */
+/**
+ * Emits a pipeline sync unless one was already sent for this batch.
+ */
 static inline void Chunks_PipeSync_gfxDrawclippedgradientquad(void) {
     Gfx *cmd;
 
@@ -315,6 +330,10 @@ static inline void Chunks_PipeSync_gfxDrawclippedgradientquad(void) {
     }
 }
 
+/**
+ * Builds the second word of a block load for the bound image at 16 bits per texel.
+ * @return Tile, texel count and line step of the load command.
+ */
 static inline u32 blockWord16_gfxDrawclippedgradientquad(void) {
    s32 num; s32 count;
    num=(g_combineBoundImage->stride/16>0 ? g_combineBoundImage->stride/16+2047:2048);
@@ -323,6 +342,10 @@ static inline u32 blockWord16_gfxDrawclippedgradientquad(void) {
  return _SHIFTL(G_TX_LOADTILE,24,3) | _SHIFTL(count,12,12) | _SHIFTL(g_combineBoundImage->stride/16>0 ? num/(g_combineBoundImage->stride/16):num,0,12);
 }
 
+/**
+ * Builds the second word of a block load for the bound image at 8 bits per texel.
+ * @return Tile, texel count and line step of the load command.
+ */
 static inline u32 blockWord8_gfxDrawclippedgradientquad(void) {
    s32 num; s32 count;
    num=(g_combineBoundImage->stride/8>0 ? g_combineBoundImage->stride/8+2047:2048);
@@ -331,6 +354,10 @@ static inline u32 blockWord8_gfxDrawclippedgradientquad(void) {
  return _SHIFTL(G_TX_LOADTILE,24,3) | _SHIFTL(count,12,12) | _SHIFTL(g_combineBoundImage->stride/8>0 ? num/(g_combineBoundImage->stride/8):num,0,12);
 }
 
+/**
+ * Builds the second word of a block load for the bound image at 4 bits per texel.
+ * @return Tile, texel count and line step of the load command.
+ */
 static inline u32 blockWord4_gfxDrawclippedgradientquad(void) {
    s32 num; s32 count;
    num=(g_combineBoundImage->stride/4>0 ? g_combineBoundImage->stride/4+2047:2048);
@@ -339,15 +366,32 @@ static inline u32 blockWord4_gfxDrawclippedgradientquad(void) {
  return _SHIFTL(G_TX_LOADTILE,24,3) | _SHIFTL(count,12,12) | _SHIFTL(g_combineBoundImage->stride/4>0 ? num/(g_combineBoundImage->stride/4):num,0,12);
 }
 
+/**
+ * Appends a raw command to the display list.
+ * @param w0 First command word.
+ * @param w1 Second command word.
+ */
 static __inline__ void rectangleEmit_gfxDrawclippedgradientquad(u32 w0, u32 w1) { Gfx *cmd = g_displayListCursor++; cmd->words.w0 = w0; cmd->words.w1 = w1; }
-/* Appends a G_TEXTURE command that turns texture sampling on or off with both scale factors at 0x8000 (1.0). */
+/**
+ * Appends a texture command that turns sampling on or off with both scale factors at 0x8000, which is 1.0.
+ * @param on Nonzero to turn sampling on.
+ */
 static __inline__ void rectangleEmitTextureState_gfxDrawclippedgradientquad(s32 on) { Gfx *cmd = g_displayListCursor++; gSPTexture(cmd, 0x8000, 0x8000, 0, G_TX_RENDERTILE, on); }
 
+/**
+ * Emits a pipeline sync unless one was already sent for this batch.
+ */
 static __inline__ void rectangleSync_gfxDrawclippedgradientquad(void) {
  Gfx *cmd;
  if (g_combinePipelineSyncPending == 0) { g_combinePipelineSyncPending = 1; cmd = g_displayListCursor++; gDPPipeSync(cmd); }
 }
 
+/**
+ * Scales a clipped distance by the texture step.
+ * @param delta Distance that was clipped.
+ * @param ratio Texture step per unit.
+ * @return The texture distance.
+ */
 static inline f32 scaleClip_gfxDrawclippedgradientquad(f32 delta, f32 ratio) { return ratio * delta; }
 
 /**
@@ -838,7 +882,7 @@ Ovl3EncodedWordsLayout k_combineImageRegionWords = {
 
 struct {
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
 } g_menuItemFragmentTail = {
     0x0001,
@@ -878,7 +922,7 @@ struct {
     unsigned int initializeCallback1;
     unsigned int parameter1;
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;

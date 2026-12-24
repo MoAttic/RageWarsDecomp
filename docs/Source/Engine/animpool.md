@@ -18,7 +18,14 @@ None.
 static inline SceneEffect *take_effect(struct CAnimPool *scene, s32 *ref);
 ```
 
-No docblock yet.
+Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+
+Parameters:
+
+- `scene`: Effect pool.
+- `ref`: Counter raised while the effect lives, or null.
+
+Returns: The effect, or null when none may be used.
 
 ### spawn_effect
 
@@ -26,7 +33,22 @@ No docblock yet.
 static inline SceneEffect *spawn_effect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
-No docblock yet.
+Spawns a scene effect: resolves its model, takes a pool slot and starts its actor.
+
+Parameters:
+
+- `scene`: Effect pool.
+- `id`: Model index, or -1 to find it by the variant.
+- `variant`: Model id.
+- `count`: Number of effects asked for. Zero spawns nothing.
+- `owner`: Owner of the effect.
+- `position`: World position.
+- `scale`: Size of the effect.
+- `direction`: Direction it faces.
+- `color`: Color of the effect.
+- `ref`: Counter raised while the effect lives, or null.
+
+Returns: The effect, or null when it was not spawned.
 
 ### Animpool_SpawnAnimationObject
 
@@ -59,7 +81,14 @@ Returns: The effect, or 0 when the variant or a resource is missing.
 static inline SceneEffect *take_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 *ref);
 ```
 
-No docblock yet.
+Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+
+Parameters:
+
+- `scene`: Effect pool.
+- `ref`: Counter raised while the effect lives, or null.
+
+Returns: The effect, or null when none may be used.
 
 ### spawn_effect_animpool_spawndescribedsceneeffect
 
@@ -67,7 +96,22 @@ No docblock yet.
 static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struct CAnimPool *scene, s32 id, s32 variant, s32 count, s32 owner, CVector3 position, f32 scale, CVector3 direction, CVector3 color, s32 *ref);
 ```
 
-No docblock yet.
+Spawns a scene effect for a description: resolves its model, takes a pool slot and starts its actor.
+
+Parameters:
+
+- `scene`: Effect pool.
+- `id`: Model index, or -1 to find it by the variant.
+- `variant`: Model id.
+- `count`: Number of effects asked for. Zero spawns nothing.
+- `owner`: Owner of the effect.
+- `position`: World position.
+- `scale`: Size of the effect.
+- `direction`: Direction it faces.
+- `color`: Color of the effect.
+- `ref`: Counter raised while the effect lives, or null.
+
+Returns: The effect, or null when it was not spawned.
 
 ### Animpool_SpawnDescribedSceneEffect
 
@@ -112,7 +156,14 @@ Returns: Result of appending the effect to the spawn list.
 static inline SceneEffect *take_effect_animpool_spawnsceneeffect(struct CAnimPool *scene, s32 *ref);
 ```
 
-No docblock yet.
+Takes a free scene effect, moves it to the used list and counts its owner's reference. With the visibility mode off, at most three effects are in use.
+
+Parameters:
+
+- `scene`: Effect pool.
+- `ref`: Counter raised while the effect lives, or null.
+
+Returns: The effect, or null when none may be used.
 
 ### overlaps
 
@@ -120,7 +171,14 @@ No docblock yet.
 static inline s32 overlaps(SceneEffect *effect, f32 *max);
 ```
 
-No docblock yet.
+Tests whether the bounds of an effect overlap a box.
+
+Parameters:
+
+- `effect`: Effect whose actor bounds are read.
+- `max`: Maximum corner of the box. The minimum corner lies in the three floats before it.
+
+Returns: 1 when they overlap, otherwise 0.
 
 ### Animpool_SpawnSceneEffect
 

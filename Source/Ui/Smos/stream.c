@@ -1,6 +1,7 @@
 #include "Resmgr/resmgr_string_memory.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Common/selectionscreenstate.h"
+#include "Resmgr/stream.h"
 
 /**
  * Stores -1.0 into both outputs.

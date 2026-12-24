@@ -32,7 +32,10 @@ s32 Menu_ConfirmGermanExtraOptions(void) {
 
 #if defined(VERSION_DE)
 /**
- * Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_extraOptionsEventCodes, an actor kind at g_extraOptionsActorKinds and a handler at g_extraOptionsEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero.
+ * Dispatches an event through this file's handler table. The first row with the event code and the actor's kind, or
+ * the wildcard kind 0x7530, receives all five arguments.
+ * @note The rows are 12 bytes long. They hold the event at g_extraOptionsEventCodes, the kind at
+ * g_extraOptionsActorKinds and the handler at g_extraOptionsEventCallbacks.
  * @param object Widget that received the event.
  * @param event Event code.
  * @param eventData First event argument.

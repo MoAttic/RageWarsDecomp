@@ -352,6 +352,9 @@ extern char s_pakAssertListItem[];
 
 #if defined(VERSION_US_REV1)
 #endif
+#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
+extern const unsigned char g_noteInfoIntFormat[3];
+#endif
 /* Versioned setup strings and control identifiers from the native menu tables. */
 #if defined(VERSION_US)
 extern const char g_modeToken[];

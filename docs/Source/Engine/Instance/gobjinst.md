@@ -549,7 +549,9 @@ Parameters:
 static inline CVector3 randVec(void);
 ```
 
-No docblock yet.
+Builds a vector of three random whole numbers from 0 to 99.
+
+Returns: The random vector.
 
 ### twistPart
 
@@ -557,7 +559,14 @@ No docblock yet.
 static inline void twistPart(Shared_PosePart *part, PoseMatrix cur, s32 n, s32 i);
 ```
 
-No docblock yet.
+Twists a bone matrix about the part's impact axis while the twist impulse plays, turning it around its own position. The first joint of the twist also counts the impulse down.
+
+Parameters:
+
+- `part`: Part that holds the twist axis and step.
+- `cur`: Bone matrix, changed in place.
+- `n`: Depth of the bone in the twisted chain, which scales the angle.
+- `i`: Bone index. The root bone 0 is never twisted.
 
 ### trackPos
 
@@ -565,7 +574,13 @@ No docblock yet.
 static inline void trackPos(Shared_PoseTrack *t, s32 i, CVector3 *out);
 ```
 
-No docblock yet.
+Samples a joint's position from its track, or takes the default frame when the joint has no track.
+
+Parameters:
+
+- `t`: Pose track with its frame pair and blend.
+- `i`: Joint index.
+- `out`: Receives the position.
 
 ### trackRot
 
@@ -573,7 +588,14 @@ No docblock yet.
 static inline void trackRot(Shared_PoseTrack *t, s32 i, CQuatern *out, s32 slerp);
 ```
 
-No docblock yet.
+Samples a joint's rotation from its track, or takes the default frame when the joint has no track.
+
+Parameters:
+
+- `t`: Pose track with its frame pair and blend.
+- `i`: Joint index.
+- `out`: Receives the quaternion.
+- `slerp`: Nonzero to interpolate along the arc, zero to blend the components.
 
 ### quatToMtx
 
@@ -581,7 +603,13 @@ No docblock yet.
 static inline void quatToMtx(PoseMatrix m, CQuatern *q, CVector3 *t);
 ```
 
-No docblock yet.
+Builds a matrix from a quaternion and a translation.
+
+Parameters:
+
+- `m`: Receives the matrix.
+- `q`: Rotation.
+- `t`: Translation.
 
 ### packMtx
 
@@ -589,7 +617,12 @@ No docblock yet.
 static inline void packMtx(u32 *out, PoseMatrix m);
 ```
 
-No docblock yet.
+Packs a scaled float matrix into the split fixed point layout of the display processor: whole halves first, then fractions.
+
+Parameters:
+
+- `out`: Receives sixteen words.
+- `m`: Matrix whose elements are already scaled to 16.16.
 
 ### Gobjinst_BuildActorPose
 
@@ -651,7 +684,11 @@ Parameters:
 static inline void spawn(LevelActor *actor);
 ```
 
-No docblock yet.
+Spawns the view effect of an actor at a share of its height above its position.
+
+Parameters:
+
+- `actor`: Actor that owns the effect.
 
 ### Gobjinst_DrawActorModelWithViewEffects
 
@@ -696,7 +733,11 @@ Parameters:
 static inline void spawn_blend_effect(TintedPlayerRenderActor *actor);
 ```
 
-No docblock yet.
+Spawns the blended view effect of an actor at a share of its height above its position.
+
+Parameters:
+
+- `actor`: Actor that owns the effect.
 
 ### Gobjinst_DrawBlendPartsWithViewEffects
 
@@ -723,7 +764,11 @@ Parameters:
 static inline void spawn_gobjinst_drawteammaskedmodel(LevelActor *actor);
 ```
 
-No docblock yet.
+Spawns the model view effect of an actor at a share of its height above its position.
+
+Parameters:
+
+- `actor`: Actor that owns the effect.
 
 ### Gobjinst_DrawTeamMaskedModel
 
@@ -1585,7 +1630,14 @@ Parameters:
 static inline s32 Gobjinst_FloatToUnsignedFlaggedWord(f32 value, f32 threshold);
 ```
 
-No docblock yet.
+Converts a float to a word: a value at or above the threshold is lowered by it and flagged with the top bit, which stores it as an unsigned integer.
+
+Parameters:
+
+- `value`: Value to convert.
+- `threshold`: Two to the 31, the first value a signed word cannot hold.
+
+Returns: The converted word.
 
 ### Gobjinst_PackAffineMatrixWords
 

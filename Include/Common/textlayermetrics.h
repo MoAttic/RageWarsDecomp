@@ -104,7 +104,7 @@ struct MenuCharacterPreviewState;
 struct MenuCharacterPreviewState {
     int selection;
     PreviewWidget model;
-    s32 reserved18C;
+    s32 unusedBeforeActor;
     LevelActor actor; /* 0x190 */
     int active;
     float size;

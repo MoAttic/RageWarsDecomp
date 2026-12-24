@@ -13,11 +13,11 @@ typedef struct WeaponFireStateTableRow {
     u32 state;
     void *enter;
     void *update;
-    s32 reserved0;
+    s32 unusedBeforeSoundId;
     s32 soundId;
     f32 scale;
     s32 mode;
-    s32 reserved1;
+    s32 unusedAfterMode;
 } WeaponFireStateTableRow;
 
 extern WeaponFireStateTableRow k_weaponFireStateTable[5];

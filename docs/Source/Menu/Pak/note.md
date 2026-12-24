@@ -18,7 +18,13 @@ None.
 static inline void *pak27_noteCreateandwritenote(s32 ch);
 ```
 
-No docblock yet.
+Finds the file system record of a Controller Pak.
+
+Parameters:
+
+- `ch`: Controller channel.
+
+Returns: The file system record.
 
 ### Note_EncodeUppercaseFilename_noteCreateandwritenote
 
@@ -26,7 +32,13 @@ No docblock yet.
 static inline void Note_EncodeUppercaseFilename_noteCreateandwritenote(u8 *dst, u8 *src, s32 n);
 ```
 
-No docblock yet.
+Uppercases a file name in place and encodes it in the pak font. A character the font lacks becomes 0.
+
+Parameters:
+
+- `dst`: Receives the font codes.
+- `src`: Name to encode.
+- `n`: Number of characters.
 
 ### Note_RefreshNotes
 
@@ -107,7 +119,13 @@ Returns: zero on success, -2 when the pak is not ready, otherwise a pak error co
 static inline void Pak_DecodeNoteName_noteReadnoteinfo(u8 *src, u8 *dst, s32 n);
 ```
 
-No docblock yet.
+Inline copy of Note_DecodeNoteText: decodes pak font codes into text. Codes from 0x42 up become '~', leading zero codes become blanks, trailing blanks are trimmed and the text is terminated.
+
+Parameters:
+
+- `src`: Font codes.
+- `dst`: Receives the text.
+- `n`: Number of codes.
 
 ### Note_ReadFileIntoBuffer_noteReadnoteinfo
 
@@ -115,7 +133,16 @@ No docblock yet.
 static inline s32 Note_ReadFileIntoBuffer_noteReadnoteinfo(s32 ch, s32 file_no, void *dst, s32 size);
 ```
 
-No docblock yet.
+Reads a Controller Pak note into a buffer through a scratch block rounded up to whole 256 byte pages.
+
+Parameters:
+
+- `ch`: Controller channel.
+- `file_no`: Note number.
+- `dst`: Receives the data.
+- `size`: Number of bytes wanted.
+
+Returns: The file system result, or -2 when the pak is not ready.
 
 ### Note_ReadNoteInfo
 
@@ -190,7 +217,15 @@ Returns: zero on success, -2 when the pak is not ready, otherwise a pak error co
 static inline s32 Pak_PeekNoteGameName_noteReadnoteinfo(s32 channel, s32 note, u8 **gameName);
 ```
 
-No docblock yet.
+Inline copy of Note_GetNoteGameName: finds a note's encoded game name in the cached pak directory.
+
+Parameters:
+
+- `channel`: Controller channel.
+- `note`: Note number.
+- `gameName`: Receives the address of the name. It is left alone when the pak is not ready.
+
+Returns: 0, or -2 when the pak is not ready.
 
 ### Note_FindNoteByName
 

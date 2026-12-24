@@ -13,7 +13,7 @@ struct {
     unsigned int parameter1;
     struct MenuBuildItemData items1[3];
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
 } g_menuPakProfileChoiceItems = {
     (unsigned int)g_menuPaged_Menu_DrawMenuItemLabel,
     (unsigned int)addrLow_Timer_UpdateOwnerChannelLabel,
@@ -72,7 +72,7 @@ struct {
     unsigned int initializeCallback1;
     unsigned int parameter1;
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;
@@ -112,7 +112,7 @@ struct {
     unsigned int parameter1;
     struct MenuBuildItemData items1[3];
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;
@@ -159,7 +159,7 @@ struct {
 struct {
     unsigned int parameter1;
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;

@@ -42,6 +42,8 @@
 #include "Engine/trigger_links.h"
 #include "Engine/Instance/Simpinst/simpinst_drawgroundshadow.h"
 #include "Cache/cache.h"
+#include "Engine/Instance/gobjinst.h"
+#include "Particle/particle_releaseownerlistoneeffects.h"
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */
 
@@ -1309,6 +1311,10 @@ typedef f32 PoseMatrix[4][4];
 typedef void (*PoseCallback)(PoseMatrix, Shared_PoseContext *);
 
 
+/**
+ * Builds a vector of three random whole numbers from 0 to 99.
+ * @return The random vector.
+ */
 static inline CVector3 randVec(void) {
     CVector3 v;
 
@@ -1318,6 +1324,14 @@ static inline CVector3 randVec(void) {
     return v;
 }
 
+/**
+ * Twists a bone matrix about the part's impact axis while the twist impulse plays, turning it around its own
+ * position. The first joint of the twist also counts the impulse down.
+ * @param part Part that holds the twist axis and step.
+ * @param cur Bone matrix, changed in place.
+ * @param n Depth of the bone in the twisted chain, which scales the angle.
+ * @param i Bone index. The root bone 0 is never twisted.
+ */
 static inline void twistPart(Shared_PosePart *part, PoseMatrix cur, s32 n, s32 i) {
     CVector3 turn;
     CVector3 axis;
@@ -1346,6 +1360,12 @@ static inline void twistPart(Shared_PosePart *part, PoseMatrix cur, s32 n, s32 i
     }
 }
 
+/**
+ * Samples a joint's position from its track, or takes the default frame when the joint has no track.
+ * @param t Pose track with its frame pair and blend.
+ * @param i Joint index.
+ * @param out Receives the position.
+ */
 static inline void trackPos(Shared_PoseTrack *t, s32 i, CVector3 *out) {
     if (t->joints[i].pos == -1) {
         *out = t->frames[i].pos;
@@ -1360,6 +1380,13 @@ static inline void trackPos(Shared_PoseTrack *t, s32 i, CVector3 *out) {
     }
 }
 
+/**
+ * Samples a joint's rotation from its track, or takes the default frame when the joint has no track.
+ * @param t Pose track with its frame pair and blend.
+ * @param i Joint index.
+ * @param out Receives the quaternion.
+ * @param slerp Nonzero to interpolate along the arc, zero to blend the components.
+ */
 static inline void trackRot(Shared_PoseTrack *t, s32 i, CQuatern *out, s32 slerp) {
     Shared_PoseDefaultFrame *frame;
     f32 z;
@@ -1398,6 +1425,12 @@ static inline void trackRot(Shared_PoseTrack *t, s32 i, CQuatern *out, s32 slerp
     }
 }
 
+/**
+ * Builds a matrix from a quaternion and a translation.
+ * @param m Receives the matrix.
+ * @param q Rotation.
+ * @param t Translation.
+ */
 static inline void quatToMtx(PoseMatrix m, CQuatern *q, CVector3 *t) {
     f32 xx = q->x * q->x;
     f32 yy = q->y * q->y;
@@ -1432,6 +1465,12 @@ static inline void quatToMtx(PoseMatrix m, CQuatern *q, CVector3 *t) {
  * MIPS trunc.w.s and x86_64 wrap negative values in two's complement, whereas ARM64 fcvtzu
  * saturates negative floats to 0 and flattens actor bone transforms. Kept verbatim to preserve
  * 100% ROM byte matching; native ports convert through a bit-level IEEE-754 helper. */
+/**
+ * Packs a scaled float matrix into the split fixed point layout of the display processor: whole halves first, then
+ * fractions.
+ * @param out Receives sixteen words.
+ * @param m Matrix whose elements are already scaled to 16.16.
+ */
 static inline void packMtx(u32 *out, PoseMatrix m) {
     u32 *hi = out;
     u32 *lo = out + 8;
@@ -1927,14 +1966,6 @@ void Gobjinst_DrawVisibleCachedActor(SceneObject *object, struct GameplayCamera 
 
 /* Refreshes the actor's animation from the lookup through GameObject_DrawActorShadow and Geometry_DrawModelResource and, when the lookup's third node carries flag 0x8000, spawns a 0x94 effect at the actor scaled by its size, then clears g_menuModelFillEnabled. */
 
-extern char g_actorParticleEffectSystem[];
-
-extern s32 Geometry_GetViewEffect(void);
-
-struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem);
-
-
-
 /**
  * Spawns the view effect of an actor and sizes it to the actor.
  * @param actor Actor that gets the effect.
@@ -1965,6 +1996,10 @@ static inline void Gobjinst_SpawnViewEffectForModel(LevelActor *actor, Lookup *l
     }
 }
 
+/**
+ * Spawns the view effect of an actor at a share of its height above its position.
+ * @param actor Actor that owns the effect.
+ */
 static inline void spawn(LevelActor *actor) {
     CVector3 position;
 
@@ -2039,6 +2074,10 @@ void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, Player *player, s
 
 /* Optionally runs GameObject_DrawActorShadow, then starts the actor's current block through Geometry_DrawBlendParts and, when the resulting animation node is flagged, spawns an effect at the actor raised by its height and scales it to the actor's size, always clearing g_menuModelFillEnabled at the end. */
 
+/**
+ * Spawns the blended view effect of an actor at a share of its height above its position.
+ * @param actor Actor that owns the effect.
+ */
 static inline void spawn_blend_effect(TintedPlayerRenderActor *actor) {
     CVector3 position;
 
@@ -2090,6 +2129,10 @@ void Gobjinst_DrawBlendPartsWithViewEffects(TintedPlayerRenderActor *actor, s32 
 struct CacheResourceNode;
 
 
+/**
+ * Spawns the model view effect of an actor at a share of its height above its position.
+ * @param actor Actor that owns the effect.
+ */
 static inline void spawn_gobjinst_drawteammaskedmodel(LevelActor *actor) {
     CVector3 position;
 
@@ -2726,7 +2769,6 @@ void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState) {
     (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->previousPoseMatrices) = previousPoseMatrices;
 }
 
-extern s32 g_lightingBufferIndex;
 /**
  * Draws an actor's model with its team mask.
  *
@@ -3274,14 +3316,6 @@ void Gobjinst_ApplyHorizontalAnimationRootOffset(LevelActor *actor, CGameAnimate
 
 /* GOBJINST_PACKAFFINEMATRIXWORDS.CPP */
 
-
-
-
-
-struct EffectSystem; extern int Particle_GetLastSpawnedEffect(struct EffectSystem *effectSystem);
-
-
-
 /* Applies a blast from a source to a body when an owner is given: the strength comes from the falloff table
  * g_boneTwistImpulseCurve indexed by the source's remaining charges, times 0.5 and 0.3 and the kind (-2 for kind 5);
  * the body's reversed velocity is placed in its offset transform, an impulse at the source position is
@@ -3609,8 +3643,13 @@ void Gobjinst_SampleInterpolatedBoneRotation(AnimInfo *animation, s32 boneIndex,
         (char *)base + o->rotationNext * 4);
 }
 
-/* Converts a float to a signed word; values at or above the threshold are shifted down by it and flagged with the top bit,
- * which stores them as unsigned integers beyond the signed range. */
+/**
+ * Converts a float to a word: a value at or above the threshold is lowered by it and flagged with the top bit,
+ * which stores it as an unsigned integer.
+ * @param value Value to convert.
+ * @param threshold Two to the 31, the first value a signed word cannot hold.
+ * @return The converted word.
+ */
 static inline s32 Gobjinst_FloatToUnsignedFlaggedWord(f32 value, f32 threshold) {
     s32 word;
 
@@ -3874,7 +3913,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
         if (actor->kind == 1 && (actor->flags & 0x300000)) {
             return actor->state->heightDelta;
         }
-        return actor->resource->valueF4;
+        return actor->resource->playerHeight;
     case 1:
     case 4:
         return actor->resource->bodyHeight;
@@ -3883,7 +3922,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
         if (resource->flags14 & 1) {
             return 122.88f;
         }
-        return resource->value1C;
+        return resource->standardHeight;
     case 7:
         return actor->resource->baseOffset;
     case 6:
@@ -3894,7 +3933,7 @@ f32 Gobjinst_GetActorHeight(Actor_u1 *actor) {
     case 12:
     case 13:
     case 14:
-        return actor->resource->value1C;
+        return actor->resource->standardHeight;
     }
     return 0.0f;
 }
@@ -3934,7 +3973,7 @@ f32 Gobjinst_GetActorRadius(Actor_u1 *actor)
         }
         return ((CollisionShapeResource *)resource)->height;
     case 7:
-        return actor->resource->value1C;
+        return actor->resource->standardHeight;
     default:
         return 0.0f;
     }
@@ -4105,24 +4144,13 @@ CQuatern Gobjinst_BuildActorDirectionTilt(ActorDirectionTiltInput *input) {
 
 /* GOBJINST_DATA.CPP */
 
-
-extern const char g_gameObjectAnimIndexText[18];
-
 /* G_ANIMMODELSINDEXTEXT.CPP */
 
 #if !(defined(VERSION_US_REV1))
 
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const char s_animModelsIndexText[18];
-#endif
-
 /* GAMEOBJECT_LOADMODEL_DATA.CPP */
-
-#if !(defined(VERSION_US_REV1))
-extern const char g_gameObjectResetAnimInfoText[45];
-#endif
 
 #if defined(VERSION_US_REV1)
 
@@ -4174,25 +4202,13 @@ extern const char g_gameObjectResetAnimInfoText[45];
 
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const char g_unitScaleMultiplierAnimObjectInfoRev1Text[62];
-#endif
-
 /* S_ANIMMODELINDEXTEXT.CPP */
-
-#if !(defined(VERSION_US_REV1))
-extern const char s_animModelIndexText[17];
-#endif
 
 #if defined(VERSION_US_REV1)
 
 #endif
 
 /* S_ANIMATEDMODELTEXT.CPP */
-
-#if !(defined(VERSION_US_REV1))
-extern const char s_animatedModelText[15];
-#endif
 
 #if defined(VERSION_US_REV1)
 
@@ -4219,14 +4235,6 @@ extern const char s_animatedModelText[15];
 
 
 /* GOBJINST_PACKAFFINEMATRIXWORDS_DATA.CPP */
-
-
-
-
-
-#if defined(VERSION_EU_X)
-extern char k_GobjinstPackaffinematrixwordsEncodedBytes[12];
-#endif
 
 /* GOBJINST_BUILDACTORDIRECTIONTILT_DATA.CPP */
 
@@ -4314,14 +4322,6 @@ f32 g_actorTypePrefix[2] = { 1.5522225f, 1.5512447f };
 /* Each operation record begins with the initializer and the callback used
  * by Gobjinst_DispatchActorTypeUpdate. The same seven kinds have records
  * in all five builds. */
-extern TypeEntry g_triggeredActorOperations;
-extern TypeEntry g_spawnActorOperations;
-extern TypeEntry g_turretActorOperations;
-extern TypeEntry g_actionActorOperations;
-extern TypeEntry g_damageActorOperations;
-extern TypeEntry g_movingActorOperations;
-extern TypeEntry g_breakableActorOperations;
-
 void *g_actorTypeOperations[15] = {
     0, 0,
     &g_triggeredActorOperations,

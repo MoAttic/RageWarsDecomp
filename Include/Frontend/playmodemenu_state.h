@@ -17,7 +17,7 @@ typedef struct PlayModeMenuState {
     void *prompt;
     struct MenuWidget *title;
     s32 opening;
-    s32 reserved10;
+    s32 unusedAfterOpening;
     s32 scrollDelay;
     s32 nextScreen;
 } PlayModeMenuState;

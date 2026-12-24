@@ -505,7 +505,7 @@ void Frontend_GetPixelFormatDescriptor(s32 index, struct Format *out) {
  * @behavior Returns the colour of a source pixel as 0xAARRGGBB. Formats without alpha read as fully opaque.
  */
 u32 Frontend_ReadSourcePixelColor(s32 x, s32 y) {
-    extern ImageDescriptor *g_conversionSourceImage;
+
     u32 r;
     u32 g;
     u32 b;
@@ -548,7 +548,7 @@ u32 Frontend_ReadSourcePixelColor(s32 x, s32 y) {
  * @behavior Returns the palette index stored at a source pixel.
  */
 s32 Frontend_ReadSourcePixelIndex(s32 x, s32 y) {
-    extern struct ImageDescriptor *g_conversionSourceImage;
+
     g_sourcePixelOffset = x + y * g_conversionSourceImage->width;
     g_readSourceIndex();
     return g_sourcePixelIndex;
@@ -602,7 +602,7 @@ u32 Frontend_ReadSourceColorEntry(s32 index) {
  * @behavior Writes a 0xAARRGGBB colour into a destination pixel, packed in the destination format.
  */
 void Frontend_WriteDestinationPixelColor(s32 x, s32 y, u32 color) {
-    extern ImageDescriptor *g_conversionDestinationImage;
+
     u32 r;
     u32 g;
     u32 b;
@@ -648,7 +648,7 @@ void Frontend_WriteDestinationPixelColor(s32 x, s32 y, u32 color) {
  * @behavior Writes a palette index into a destination pixel.
  */
 void Frontend_WriteDestinationPixelIndex(s32 x, s32 y, s32 value) {
-    extern struct ImageDescriptor *g_conversionDestinationImage;
+
     g_destinationPixelIndex = value;
     g_destinationPixelOffset = x + y * g_conversionDestinationImage->width;
     g_writeDestinationIndex();

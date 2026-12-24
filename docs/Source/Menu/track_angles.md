@@ -30,7 +30,9 @@ Behavior:
 static inline CVector3 TrackStartEye_trackAngles(void);
 ```
 
-No docblock yet.
+Finds the first point of the current track's camera path, which is pack section 0 of section 0 of the resource.
+
+Returns: The point, or the origin with no track.
 
 ### TrackStartTarget_trackAngles
 
@@ -38,7 +40,9 @@ No docblock yet.
 static inline CVector3 TrackStartTarget_trackAngles(void);
 ```
 
-No docblock yet.
+Finds the first point of the current track's target path, which is pack section 1.
+
+Returns: The point, or 10 units along x with no track.
 
 ### Menu_GetTrackStartAngles
 
@@ -72,7 +76,14 @@ Behavior:
 static inline int Track_TestEventBit(unsigned char *bits, int index);
 ```
 
-No docblock yet.
+Tests a bit of a byte packed bit array.
+
+Parameters:
+
+- `bits`: Bit array.
+- `index`: Bit number.
+
+Returns: Nonzero when the bit is set.
 
 ### Track_SetEventBit
 
@@ -80,7 +91,12 @@ No docblock yet.
 static inline void Track_SetEventBit(unsigned char *bits, int index);
 ```
 
-No docblock yet.
+Sets a bit of a byte packed bit array.
+
+Parameters:
+
+- `bits`: Bit array.
+- `index`: Bit number.
 
 ### Menu_TriggerTrackEvent
 

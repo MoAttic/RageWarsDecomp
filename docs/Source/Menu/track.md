@@ -56,7 +56,15 @@ Parameters:
 static inline char *packAppend_trackLoadtracksequence(Pack *pack,const void *source,s32 size);
 ```
 
-No docblock yet.
+Appends a section to a resource pack.
+
+Parameters:
+
+- `pack`: Pack to extend.
+- `source`: Bytes to copy, or null to only reserve the section.
+- `size`: Size of the section.
+
+Returns: Address of the section.
 
 ### splineRecordSize_trackLoadtracksequence
 
@@ -64,7 +72,14 @@ No docblock yet.
 static inline s32 splineRecordSize_trackLoadtracksequence(s32 left,s32 right);
 ```
 
-No docblock yet.
+Computes the size of a spline record with two sets of nine word nodes and its 48 byte header.
+
+Parameters:
+
+- `left`: Nodes of the first set.
+- `right`: Nodes of the second set.
+
+Returns: Size in bytes.
 
 ### minTime_trackLoadtracksequence
 
@@ -72,7 +87,12 @@ No docblock yet.
 static inline void minTime_trackLoadtracksequence(f32 *dest,f32 *src);
 ```
 
-No docblock yet.
+Lowers a time to another one when that is earlier.
+
+Parameters:
+
+- `dest`: Time to lower.
+- `src`: Time to compare.
 
 ### maxTime_trackLoadtracksequence
 
@@ -80,7 +100,12 @@ No docblock yet.
 static inline void maxTime_trackLoadtracksequence(f32 *dest,f32 *src);
 ```
 
-No docblock yet.
+Raises a time to another one when that is later.
+
+Parameters:
+
+- `dest`: Time to raise.
+- `src`: Time to compare.
 
 ### setTimes_trackLoadtracksequence
 
@@ -88,7 +113,14 @@ No docblock yet.
 static inline void setTimes_trackLoadtracksequence(f32 *a,f32 *b,f32 *c,f32 *t);
 ```
 
-No docblock yet.
+Stores one time in three places.
+
+Parameters:
+
+- `a`: First time.
+- `b`: Second time.
+- `c`: Third time.
+- `t`: Time to copy.
 
 ### Track_BuildTrackResourceSplines
 
@@ -197,7 +229,14 @@ Behavior:
 static inline u32 toUnsigned_trackDrawtrackoverlay(f32 v,f32 limit);
 ```
 
-No docblock yet.
+Converts a float to an unsigned word, setting the top bit for a value a signed word cannot hold.
+
+Parameters:
+
+- `v`: Value to convert.
+- `limit`: Two to the 31.
+
+Returns: The unsigned word.
 
 ### unsignedWidth_trackDrawtrackoverlay
 
@@ -205,7 +244,13 @@ No docblock yet.
 static inline f32 unsignedWidth_trackDrawtrackoverlay(u32 v);
 ```
 
-No docblock yet.
+Converts the unsigned overlay width to a float.
+
+Parameters:
+
+- `v`: Width.
+
+Returns: The width as a float.
 
 ### unsignedHeight_trackDrawtrackoverlay
 
@@ -213,7 +258,13 @@ No docblock yet.
 static inline f32 unsignedHeight_trackDrawtrackoverlay(u32 v);
 ```
 
-No docblock yet.
+Converts the unsigned overlay height to a float.
+
+Parameters:
+
+- `v`: Height.
+
+Returns: The height as a float.
 
 ### Track_DrawTrackOverlay
 

@@ -514,7 +514,7 @@ struct ModelBlend {
     s32 modelId; /* +0x18: frag tag health base */
     u8 reservedBytes1C[4];
     f32 scalar; /* 0x20: scalar the surface key returns */
-    u8 reserved24[4];
+    u8 padBeforeModelIndex[4];
     s16 modelIndex; /* +0x28: kind-3 actor definition selects a model */
     u8 pad2A[2];
     f32 blend; /* 0x2C: model-specific player interpolation target */
@@ -531,7 +531,7 @@ struct ModelBlend {
     u8 byte59; /* model byte queried by Region_GetModelBlendByte59 */
     u8 reservedBytes5A[3];
     u8 currentStrength; /* 0x5D: push strength of the surface current */
-    u8 reserved5E;
+    u8 unusedAfterCurrentStrength;
     s8 currentX; /* 0x5F: push direction of the surface current */
     s8 currentY;
     s8 currentZ;

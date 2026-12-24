@@ -18,7 +18,16 @@ None.
 static inline s32 load(Anim *anim, s32 table, s32 key, s32 id);
 ```
 
-No docblock yet.
+Requests a clip's animation resource and reads its frame count and length into the track once it is resident.
+
+Parameters:
+
+- `anim`: Track that receives the resource.
+- `table`: Pack table that holds the clip.
+- `key`: Key of the clip set in the table.
+- `id`: Clip id, or -1 to clear the track's resource.
+
+Returns: 1 when the clip is resident and the track was filled, otherwise 0.
 
 ### unsignedDouble
 
@@ -26,7 +35,14 @@ No docblock yet.
 static __inline__ f64 unsignedDouble(u32 value,const f64 *bias);
 ```
 
-No docblock yet.
+Converts an unsigned word to a double, adding the bias when its top bit is set.
+
+Parameters:
+
+- `value`: Word to convert.
+- `bias`: Address of the 2 to the 32 bias.
+
+Returns: The unsigned value as a double.
 
 ### wrapAngle
 
@@ -34,7 +50,14 @@ No docblock yet.
 static __inline__ f32 wrapAngle(CGameAnimateState_t *anim,f32 time);
 ```
 
-No docblock yet.
+Interpolates the root angle between two neighbouring key frames, holding the last frame at the end of the clip.
+
+Parameters:
+
+- `anim`: Track whose resident resource holds the angle keys.
+- `time`: Frame position within the clip.
+
+Returns: The interpolated wrapped angle.
 
 ### Gastate_SwitchRequestedAnimation
 

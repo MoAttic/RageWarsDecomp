@@ -19,7 +19,7 @@ typedef struct AudioMetadataRecord { u8 bytes[12]; } AudioMetadataRecord;
 typedef struct VoiceQueueNode {
     struct VoiceQueueNode *prev;
     struct VoiceQueueNode *next;
-    u8 reserved8[0x38];
+    u8 padBeforePriority[0x38];
     s16 priority;
 } VoiceQueueNode;
 /**
@@ -58,7 +58,7 @@ struct GameAudioContext {
     s32 *envelopeData;
     s32 *sequenceData;
     s32 sequenceCount;
-    u8 reserved2B68[8];
+    u8 padBeforeMetadataSections[8];
     struct AudioMetadataRecord *metadataSectionThree;
     struct AudioMetadataRecord *metadataSectionFour;
     struct AudioMetadataRecord *metadataSectionFive;

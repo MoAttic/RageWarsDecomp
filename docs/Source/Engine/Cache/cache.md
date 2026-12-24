@@ -101,7 +101,13 @@ Parameters:
 static inline CMemEntry *find_stale(CMemEntry **recent);
 ```
 
-No docblock yet.
+Finds an unlocked resource node last used five or more frames ago, searching in list order.
+
+Parameters:
+
+- `recent`: Receives the first unlocked node that is too recent, when one is met first.
+
+Returns: The stale node, or null when there is none.
 
 ### pool_alloc
 
@@ -109,7 +115,13 @@ No docblock yet.
 static inline void *pool_alloc(s32 byteCount);
 ```
 
-No docblock yet.
+Takes a free resource node, resets it, stamps it with the current frame and puts it at the head of the entry list.
+
+Parameters:
+
+- `byteCount`: Allocation flags, of which bits 2 and 3 are kept on the node.
+
+Returns: The node, or null when the pool is empty.
 
 ### Cache_WaitForResourceSlotRelease
 
@@ -208,7 +220,7 @@ Returns: The retained resource node, or null when the key is not cached.
 static inline void Cache_LockHeap(void);
 ```
 
-No docblock yet.
+Takes the heap lock: the first user passes straight through and later users wait on the manager's lock queue.
 
 ### Cache_UnlockHeap
 
@@ -216,7 +228,7 @@ No docblock yet.
 static inline void Cache_UnlockHeap(void);
 ```
 
-No docblock yet.
+Drops the heap lock and wakes the next waiting user, if any.
 
 ### Cache_FindRequestByKey
 
@@ -224,7 +236,12 @@ No docblock yet.
 static inline void Cache_FindRequestByKey(u32 key, ResourceLoadRequest **out);
 ```
 
-No docblock yet.
+Looks up the load request registered under a key: the home bucket first, then its collision chain.
+
+Parameters:
+
+- `key`: Resource key.
+- `out`: Receives the request, or null when the key is not registered.
 
 ### Cache_AddResourceReference
 
@@ -232,7 +249,11 @@ No docblock yet.
 static inline void Cache_AddResourceReference(CachedResource *node);
 ```
 
-No docblock yet.
+Adds one reference to a cached resource and marks it referenced.
+
+Parameters:
+
+- `node`: Resource to hold.
 
 ### Cache_StampResource
 
@@ -240,7 +261,11 @@ No docblock yet.
 static inline void Cache_StampResource(CachedResource *node);
 ```
 
-No docblock yet.
+Records the current frame stamp on a resource and moves it to the head of the recency list.
+
+Parameters:
+
+- `node`: Resource that was used.
 
 ### Cache_AllocateResourceNode
 
@@ -248,7 +273,14 @@ No docblock yet.
 static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags);
 ```
 
-No docblock yet.
+Takes a resource node and a heap block of the requested size for it, and gives the node back when the heap has no room.
+
+Parameters:
+
+- `size`: Size of the block in bytes.
+- `flags`: Allocation flags kept on the node.
+
+Returns: The node, or null when no node or block was free.
 
 ### Cache_RequestResource
 
@@ -282,7 +314,11 @@ Returns: The resource node when it is available now, or null when it is still lo
 static inline void addref(CachedResource *node);
 ```
 
-No docblock yet.
+Adds one reference to a cached resource and marks it referenced.
+
+Parameters:
+
+- `node`: Resource to hold.
 
 ### stamp
 
@@ -290,7 +326,11 @@ No docblock yet.
 static inline void stamp(CachedResource *node);
 ```
 
-No docblock yet.
+Records the current frame stamp on a resource and moves it to the head of the recency list.
+
+Parameters:
+
+- `node`: Resource that was used.
 
 ### unref
 
@@ -298,7 +338,11 @@ No docblock yet.
 static inline void unref(CachedResource *node);
 ```
 
-No docblock yet.
+Drops one reference to a cached resource and clears its referenced mark with the last one.
+
+Parameters:
+
+- `node`: Resource to let go.
 
 ### acquire
 
@@ -306,7 +350,7 @@ No docblock yet.
 static inline void acquire(void);
 ```
 
-No docblock yet.
+Takes the heap lock: the first user passes and later users wait on the manager's lock queue.
 
 ### release
 
@@ -314,7 +358,7 @@ No docblock yet.
 static inline void release(void);
 ```
 
-No docblock yet.
+Drops the heap lock and wakes the next waiting user, if any.
 
 ### lock
 
@@ -322,7 +366,7 @@ No docblock yet.
 static inline void lock(void);
 ```
 
-No docblock yet.
+Takes the heap lock for the manager thread: the first user passes and later users wait on the lock queue.
 
 ### unlock
 
@@ -330,7 +374,7 @@ No docblock yet.
 static inline void unlock(void);
 ```
 
-No docblock yet.
+Drops the heap lock of the manager thread and wakes the next waiting user, if any.
 
 ### Cache_RequestPairedResource
 
@@ -380,7 +424,12 @@ Parameters:
 static inline void find(s32 key, ResourceLoadRequest **out);
 ```
 
-No docblock yet.
+Looks up the load request registered under a key: the home bucket first, then its collision chain.
+
+Parameters:
+
+- `key`: Resource key.
+- `out`: Receives the request, or null when the key is not registered.
 
 ### release_cache_drawmemoryusage
 
@@ -388,7 +437,11 @@ No docblock yet.
 static inline void release_cache_drawmemoryusage(s32 node);
 ```
 
-No docblock yet.
+Unlinks a resource node from the entry and recency lists, clears its flags and returns it to the free node stack.
+
+Parameters:
+
+- `node`: Address of the node.
 
 ### Cache_FinalizeResourceLoad
 
@@ -416,7 +469,9 @@ Returns: The request now registered for the key, or null when the request had no
 static inline struct Heap *mainHeap(void);
 ```
 
-No docblock yet.
+Reads the main heap through its heap record.
+
+Returns: The main heap.
 
 ### lock_cache_drawmemoryusage
 
@@ -424,7 +479,7 @@ No docblock yet.
 static inline void lock_cache_drawmemoryusage(void);
 ```
 
-No docblock yet.
+Takes the heap lock while the memory display reads the cache: the first user passes and later users wait.
 
 ### unlock_cache_drawmemoryusage
 
@@ -432,7 +487,7 @@ No docblock yet.
 static inline void unlock_cache_drawmemoryusage(void);
 ```
 
-No docblock yet.
+Drops the heap lock after the memory display has read the cache and wakes the next waiting user, if any.
 
 ### Cache_DrawMemoryUsage
 

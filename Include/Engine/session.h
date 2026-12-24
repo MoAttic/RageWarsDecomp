@@ -69,7 +69,7 @@ struct Draw {
     s32 updateAnimation;
     s32 allocationMode; /* 0x08: resource allocation request */
     void **model;
-    char reserved10[0x10];
+    char padBeforeRecycled[0x10];
     IntrusiveList recycled; /* 0x20 */
 };
 typedef struct Draw Draw;
@@ -82,7 +82,7 @@ typedef struct Draw Draw;
  */
 typedef struct SessionHandlerRow {
     void (*update)(void *);
-    char reserved4[8];
+    char padAfterUpdate[8];
 } SessionHandlerRow;
 
 /**

@@ -477,6 +477,13 @@ s32 CCollision_IntersectSegmentRectangle(Ray *ray, CQuatern *rect, f32 *t) {
  * as the ray's nearest hit.
  */
 
+/**
+ * Decides whether a swept sphere may keep a polygon hit: hits behind the start pass only for solid kinds within the
+ * slack, and only a hit nearer than the best one counts.
+ * @param ray Sweep with its slack and nearest hit.
+ * @param poly Polygon hit to test.
+ * @return 1 when the hit is kept, otherwise 0.
+ */
 static inline s32 accepts(CapsuleSweep *ray, Polygon *poly) {
     if (poly->t <= 0.0f) {
         if (poly->kind == 7) {
@@ -549,6 +556,13 @@ s32 CCollision_TestOffsetPolygon(CapsuleSweep *ray, CVector3 *offset, f32 radius
  * ray's nearest hit.
  */
 
+/**
+ * Decides whether a cylinder test may keep a hit: hits behind the start pass only for solid kinds within the slack,
+ * and only a hit nearer than the best one counts.
+ * @param ray Ray with its slack and nearest hit.
+ * @param poly Hit to test.
+ * @return 1 when the hit is kept, otherwise 0.
+ */
 static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinder *ray, PolygonCCollisionTestRayCylinder *poly) {
     if (poly->t <= 0.0f) {
         if (poly->kind == 7) {
@@ -772,6 +786,13 @@ void CCollision_SetUniformSweepExtent(void *actorMotion, float extent) {
 
 struct Polygon;
 
+/**
+ * Decides whether a segment test may keep a polygon hit: hits behind the start pass only for solid kinds within the
+ * slack, and only a hit nearer than the best one counts.
+ * @param ray Sweep with its slack and nearest hit.
+ * @param poly Polygon hit to test.
+ * @return 1 when the hit is kept, otherwise 0.
+ */
 static inline s32 accepts_ccollision_testsegmentpolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly) {
     if (poly->t <= 0.0f) {
         if (poly->kind == 7) {
@@ -939,6 +960,13 @@ s32 CCollision_TestSegmentPolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmen
  * given point and radius through CCollision_IsPointInsideDisk. On a hit the polygon record is optionally kept as the ray's
  * nearest hit. */
 
+/**
+ * Decides whether a disk test may keep a hit: hits behind the start pass only for solid kinds within the slack, and
+ * only a hit nearer than the best one counts.
+ * @param ray Sweep with its slack and nearest hit.
+ * @param poly Hit to test.
+ * @return 1 when the hit is kept, otherwise 0.
+ */
 static inline s32 accepts_ccollision_testsegmentdisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly) {
     if (poly->t <= 0.0f) {
         if (poly->kind == 7) {

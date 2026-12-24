@@ -108,7 +108,7 @@ typedef struct AnimKeyEntry {
  * @behavior Animation code reads the key entries after the two reserved words.
  */
 typedef struct AnimKeyTable {
-    s32 reserved0, reserved4;
+    s32 unusedHeadWord, unusedBeforeEntries;
     AnimKeyEntry entries[1];
 } AnimKeyTable;
 

@@ -1,28 +1,6 @@
-#include "Ai/early_movement.h"
+#include "Ai/early_water_movement.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
-extern const u32 g_earlyEnterWading[];
-extern const u32 g_earlyUpdateWadingState[];
-extern const u8 g_earlyWadingCollision[];
-extern const u32 g_earlyAbsorbImpact[];
-extern const u32 g_earlyUpdateFloatingState[];
-extern const u8 g_earlyFloatingCollision[];
-extern const u32 g_earlyDampMotion[];
-extern const u32 g_earlyResetMovementInput[];
-extern const u8 g_earlyTravelCollision[];
-extern const u32 g_earlyEnterSwimming[];
-extern const u32 g_earlyUpdateSwimmingState[];
-extern const u8 g_earlySwimmingCollision[];
-extern const u32 g_earlyResetObjectVelocity[];
-extern const u32 g_earlyResetStunAndMotion[];
-extern const u8 g_earlyGroundCollision[];
-extern const u32 g_earlyStartAimPreviousPositionAtReset[];
-extern const u32 g_earlyAimPreviousPositionAtReset[];
-extern const u8 g_earlyFlyCollision[];
-extern const u32 g_earlyResetPlayerAfterDeath[];
-extern const u32 g_earlyUpdateAfterReset[];
-extern const u8 g_earlyDeathCollision[];
-
 const EarlyMovementTargets g_earlyWadingTargets = { g_earlyEnterWading, g_earlyUpdateWadingState, g_earlyWadingCollision };
 
 const EarlyMovementSettings g_earlyWadingSettings = { 0x80, 2210, 2, 0 };

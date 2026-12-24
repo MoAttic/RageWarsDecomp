@@ -39,7 +39,6 @@
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/ppdecom.h"
 
-extern char g_sceneCollisionStorage;
 /**
  * Resets the scene state, then requests every pack section and directory of the cartridge bank into the scene and loads the level resources.
  * @param sceneToLoad World whose resource handles and counters are filled.

@@ -180,7 +180,15 @@ No docblock yet.
 static inline void dispatchEffect(void *object, void *source, s32 effect, CVector3 position, ContactEffectStyle style);
 ```
 
-No docblock yet.
+Calls the handler of an effect kind when it has one.
+
+Parameters:
+
+- `object`: Object that receives the effect.
+- `source`: Object that caused it.
+- `effect`: Effect kind.
+- `position`: World position.
+- `style`: Style of the contact effect.
 
 ### Events_DeliverContactEffect
 
@@ -209,7 +217,14 @@ Parameters:
 static inline s32 canDamage(DamageActor *source, DamageActor *actor);
 ```
 
-No docblock yet.
+Decides whether one actor may damage another: always in local play, never within a team, and otherwise by the source's flags and definition kind.
+
+Parameters:
+
+- `source`: Actor that deals the damage.
+- `actor`: Actor that would take it.
+
+Returns: 1 when damage is allowed, otherwise 0.
 
 ### Events_CanDamageActor
 
@@ -236,7 +251,13 @@ Returns: 1 when the damage is allowed, otherwise 0.
 static inline s32 isReflectShield(ReactionShield *shield);
 ```
 
-No docblock yet.
+Tests whether a shield reflects what hits it.
+
+Parameters:
+
+- `shield`: Shield to test.
+
+Returns: 1 for the two reflecting effect kinds, otherwise 0.
 
 ### applyShieldReaction
 
@@ -244,7 +265,15 @@ No docblock yet.
 static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *player, CVector3 position, CVector3 impulse, s32 effectKind);
 ```
 
-No docblock yet.
+Shows a player's shield reacting to a hit: turns the impulse into the player's view and starts the shield's clips at the point of contact.
+
+Parameters:
+
+- `target`: Actor that was hit.
+- `player`: Player that owns the shield.
+- `position`: Point of contact.
+- `impulse`: Impulse of the hit.
+- `effectKind`: Effect kind of the hit.
 
 ### Events_ApplyDamageReaction
 
@@ -275,7 +304,12 @@ Parameters:
 static inline void storeActorHealth(Shared_ReactionActor *actor, s32 value);
 ```
 
-No docblock yet.
+Stores the health of an actor.
+
+Parameters:
+
+- `actor`: Actor to change.
+- `value`: New health.
 
 ### storePlayerHealth
 
@@ -283,7 +317,12 @@ No docblock yet.
 static inline void storePlayerHealth(Shared_ReactionPlayer *player, s32 value);
 ```
 
-No docblock yet.
+Stores the health of a player and copies it to the player's actor.
+
+Parameters:
+
+- `player`: Player to change.
+- `value`: New health.
 
 ### buildDamage
 
@@ -291,7 +330,16 @@ No docblock yet.
 static inline void buildDamage(CDamageInfo *event, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield);
 ```
 
-No docblock yet.
+Fills a damage packet from a damage value, truncating it to a whole number.
+
+Parameters:
+
+- `event`: Packet to fill.
+- `target`: Actor that takes the damage.
+- `damage`: Damage value.
+- `radius`: Radius of the damage.
+- `flags`: Damage flags.
+- `shield`: Address of the shield that applies.
 
 ### reflectedProjectile
 
@@ -341,7 +389,14 @@ Parameters:
 static inline s32 adjustHit(Shared_ReactionActor *target, CVector3 *position);
 ```
 
-No docblock yet.
+Moves a hit toward the body of a player whose weapon slot sits at 0, 16 or 17, and raises it by a share of the player's height.
+
+Parameters:
+
+- `target`: Actor that was hit.
+- `position`: Hit position, changed in place.
+
+Returns: 1 when the position moved, otherwise 0.
 
 ### hitSize
 
@@ -349,7 +404,13 @@ No docblock yet.
 static inline f32 hitSize(Shared_ReactionActor *target);
 ```
 
-No docblock yet.
+Chooses the size of the effect a hit shows.
+
+Parameters:
+
+- `target`: Actor that was hit.
+
+Returns: The mean scale of a player, or the default size.
 
 ### hitImpulse
 
@@ -357,7 +418,14 @@ No docblock yet.
 static inline void hitImpulse(Shared_ReactionActor *source, Shared_ReactionActor *target, Shared_DamageParameters copied, CVector3 *out);
 ```
 
-No docblock yet.
+Computes the push of a hit, which weakens with the distance between the two actors. Only targets of category 2 inside the radius are pushed.
+
+Parameters:
+
+- `source`: Actor that deals the damage.
+- `target`: Actor that takes it.
+- `copied`: Damage parameters with the radius and impulse.
+- `out`: Receives the impulse.
 
 ### scaleHit
 
@@ -365,7 +433,19 @@ No docblock yet.
 static inline f32 scaleHit(Shared_ReactionActor *self, Shared_ReactionActor *target, CVector3 position, f32 radius, s32 falloff, s32 flags, Shield **found);
 ```
 
-No docblock yet.
+Computes how much of a hit reaches the target after distance falloff and shields.
+
+Parameters:
+
+- `self`: Actor that deals the damage.
+- `target`: Actor that takes it.
+- `position`: Center of the hit.
+- `radius`: Radius of the hit.
+- `falloff`: Nonzero when the damage drops with distance.
+- `flags`: Damage flags.
+- `found`: Receives the shield that took the hit.
+
+Returns: The share of the damage that applies.
 
 ### Events_ApplyDamageEvent
 

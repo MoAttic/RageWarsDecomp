@@ -8,10 +8,21 @@
 /* GREGION.CPP */
 
 
+/**
+ * Computes the edge between two points.
+ * @param out Receives the edge.
+ * @param a End point.
+ * @param b Start point.
+ */
 static inline void edge(CVector3 *out, CVector3 *a, CVector3 *b) {
     Graphu64_SubtractVectors(out, a, b);
 }
 
+/**
+ * Copies a vector and normalizes the copy.
+ * @param out Receives the unit vector.
+ * @param in Vector to copy.
+ */
 static inline void normalize_copy(CVector3 *out, CVector3 *in) {
     *out = *in;
     Graphu64_NormalizeVec3(out);
@@ -256,6 +267,13 @@ bounds_loop:
     }
 }
 
+/**
+ * Computes the cross product of a polygon's two edges and keeps it for the last polygon seen. Without a polygon it
+ * points up.
+ * @param out Receives the product.
+ * @param node Polygon node, or null.
+ * @return The output address.
+ */
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node) {
     CVector3 a;
     CVector3 b;
@@ -400,6 +418,10 @@ CVector3 *Region_GetNodeNormal(CVector3 *out, Node75 *node) {
     return out;
 }
 
+/**
+ * Computes the cross product of a polygon's two edges into the region's cached vector.
+ * @param node Polygon node.
+ */
 static inline void cross_node_edges(Node75 *node) {
     CVector3 a;
     CVector3 b;
@@ -657,6 +679,7 @@ void Region_UnmarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 matchin
  * @param modelTreeNode Model tree node, whose first word is its model id.
  * @param height Height to store.
  * @param modelId Model id to match.
+ * @return No meaningful value. The function ends without a return statement.
  */
 f32 Region_SetMatchingVertexHeights(u16 *modelTreeNode, f32 height, u16 modelId) {
     u16 *node = modelTreeNode;

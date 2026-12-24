@@ -19,7 +19,7 @@ typedef struct SoundEnvelope {
     u16 initial;
     u16 target;
     s16 frames;
-    u32 reserved8;
+    u32 unusedAfterFrames;
 } __attribute__((packed)) SoundEnvelope;
 /**
  * Channel fields the voice playback update reads.
@@ -28,8 +28,8 @@ typedef struct SoundEnvelope {
 struct ViewChannelUpdateVoicePlayback {
     s32 slot;
     s32 handle;
-    s32 reserved8;
-    s32 reservedC;
+    s32 primaryKey;
+    s32 secondaryKey;
     s32 frame;
     char pad14[4];
     s32 finished;
@@ -38,19 +38,19 @@ struct ViewChannelUpdateVoicePlayback {
     u8 pad2A[2];
     f32 time;
     char pad30[0x38 - 0x30];
-    s16 reserved38;
-    s16 reserved3A;
+    s16 voicePriority;
+    s16 channel;
     char pad3C[0x44 - 0x3C];
     Triple position;
     struct Triple *tracked;
     s8 distanceMode; /* 0x54 */
-    u8 reserved55[0x74 - 0x55];
+    u8 padBeforeVolumeInitial[0x74 - 0x55];
     u16 volumeInitial; /* 0x74 */
-    u16 reserved76;
+    u16 unusedAfterVolumeInitial;
     u16 volumeTarget; /* 0x78 */
-    u16 reserved7A;
+    u16 unusedAfterVolumeTarget;
     s16 volumeDelay; /* 0x7C */
-    u8 reserved7E[2];
+    u8 padAfterVolumeDelay[2];
     f32 volume; /* 0x80 */
     f32 volumeStep; /* 0x84 */
     s32 sweeping; /* 0x88 */
@@ -62,7 +62,7 @@ struct ViewChannelUpdateVoicePlayback {
     s32 trackId;
     s32 done;
     struct GameAudioContext *context;
-    s32 reservedB4;
+    s32 clearedAfterContext;
     char padB8[4];
     s32 followTrack;
     s32 fixed; /* 0xC0 */
@@ -95,9 +95,9 @@ struct Emitter {
  * @behavior Spatial sound reads the source position and attenuation curve from this layout.
  */
 typedef struct SoundSpatialSource {
-    u8 reserved0[0x34];
+    u8 padBeforePosition[0x34];
     CVector3 position;
-    u8 reserved40[4];
+    u8 padBeforeCurve[4];
     s8 curve;
 } SoundSpatialSource;
 /**

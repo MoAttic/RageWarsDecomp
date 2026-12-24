@@ -98,7 +98,13 @@ Parameters:
 static inline f32 offset_x(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Reads the sideways sprite offset of a particle. A particle that draws a model has none.
+
+Parameters:
+
+- `actor`: Particle to read.
+
+Returns: The horizontal offset.
 
 ### offset_y
 
@@ -106,7 +112,13 @@ No docblock yet.
 static inline f32 offset_y(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Reads the upward sprite offset of a particle. A particle that draws a model has none.
+
+Parameters:
+
+- `actor`: Particle to read.
+
+Returns: The vertical offset.
 
 ### Particle_SpawnChildEffect
 
@@ -150,7 +162,13 @@ Parameters:
 static inline void makeImpulse(CVector3 *input,f32 scale,CVector3 *out);
 ```
 
-No docblock yet.
+Scales a direction into an impulse.
+
+Parameters:
+
+- `input`: Direction.
+- `scale`: Strength of the impulse.
+- `out`: Receives the impulse.
 
 ### addImpulse
 
@@ -158,7 +176,12 @@ No docblock yet.
 static inline void addImpulse(CVector3 *v,CVector3 *impulse);
 ```
 
-No docblock yet.
+Adds an impulse to a velocity.
+
+Parameters:
+
+- `v`: Velocity, changed in place.
+- `impulse`: Impulse to add.
 
 ### Particle_SteerSoundTrackingParticle
 
@@ -215,7 +238,13 @@ Parameters:
 static inline s32 is_group_a(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Tests whether a particle is of type 2, 86, 273 or 294, the first group of the collision report.
+
+Parameters:
+
+- `actor`: Particle to test.
+
+Returns: 1 when it belongs to the group, otherwise 0.
 
 ### is_group_b
 
@@ -223,7 +252,13 @@ No docblock yet.
 static inline s32 is_group_b(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Tests whether a particle is of type 5, 6, 7, 9, 17, 19, 26, 257 or 272, the second group of the collision report.
+
+Parameters:
+
+- `actor`: Particle to test.
+
+Returns: 1 when it belongs to the group, otherwise 0.
 
 ### is_group_c
 
@@ -231,7 +266,13 @@ No docblock yet.
 static inline s32 is_group_c(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Tests whether a particle is of type 8, 13 or 18, the third group of the collision report.
+
+Parameters:
+
+- `actor`: Particle to test.
+
+Returns: 1 when it belongs to the group, otherwise 0.
 
 ### Particle_UpdateTargetedAcceleration
 
@@ -386,7 +427,13 @@ Parameters:
 static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform, s32 action);
 ```
 
-No docblock yet.
+Fixes a particle to the actor it struck by storing its position and direction in the space of the struck bone.
+
+Parameters:
+
+- `particle`: Particle to attach.
+- `transform`: Transform of the bone, or null to read the actor's own matrix.
+- `action`: Surface action. Action 2 makes type 86 move against its direction.
 
 ### Particle_DispatchSurfaceContact
 
@@ -394,7 +441,11 @@ No docblock yet.
 static inline void Particle_DispatchSurfaceContact(Shared_Particle *actor);
 ```
 
-No docblock yet.
+Runs the surface contact event of a particle: its contact effect, its child particle and its sound, each when the descriptor names one.
+
+Parameters:
+
+- `actor`: Particle that touched a surface.
 
 ### Particle_HitTarget
 
@@ -524,7 +575,14 @@ Parameters:
 static inline s32 Particle_IsSpriteOccluded(Shared_Particle *particle, GameplayCamera *view);
 ```
 
-No docblock yet.
+Tests whether geometry hides a particle from a view by moving a probe from the camera to the particle.
+
+Parameters:
+
+- `particle`: Particle to test.
+- `view`: View that looks at it.
+
+Returns: Nonzero when something is in the way.
 
 ### Particle_GetSpriteViewMode
 
@@ -532,7 +590,13 @@ No docblock yet.
 static inline s32 Particle_GetSpriteViewMode(Shared_Particle *particle);
 ```
 
-No docblock yet.
+Chooses the view mode of a particle whose descriptor has flag 0x2000000.
+
+Parameters:
+
+- `particle`: Particle to draw.
+
+Returns: 2 when the particle has flag 2, 1 for others in sprite view mode 2, otherwise 0.
 
 ### Particle_GetNonnegativeScaledSpriteSize
 
@@ -540,7 +604,14 @@ No docblock yet.
 static inline s32 Particle_GetNonnegativeScaledSpriteSize(f32 value, f32 div);
 ```
 
-No docblock yet.
+Divides a sprite size by a view scale and keeps it from going negative.
+
+Parameters:
+
+- `value`: Sprite size.
+- `div`: Divisor of the view.
+
+Returns: The scaled size, or 0 for a negative one.
 
 ### Particle_DrawSprite
 
@@ -581,7 +652,13 @@ Parameters:
 static inline s32 effect_spawn_random_count(s32 range);
 ```
 
-No docblock yet.
+Picks a random count from zero up to a limit.
+
+Parameters:
+
+- `range`: Highest count.
+
+Returns: The count, or 0 when the limit is zero.
 
 ### effect_spawn_find_owned
 
@@ -589,7 +666,15 @@ No docblock yet.
 static inline Shared_Particle *effect_spawn_find_owned(IntrusiveList *list, void *ownerId, Shared_ParticleDesc *entry);
 ```
 
-No docblock yet.
+Finds a live effect of an owner.
+
+Parameters:
+
+- `list`: Effect list to search.
+- `ownerId`: Address that identifies the owner.
+- `entry`: Descriptor to match, or null to accept any.
+
+Returns: The effect, or null when there is none.
 
 ### effect_spawn_allocate
 
@@ -597,7 +682,14 @@ No docblock yet.
 static inline Shared_Particle *effect_spawn_allocate(EffectSystem *sys, u8 index);
 ```
 
-No docblock yet.
+Takes a free particle for a priority list. When none is free it releases the last particle of the first list, up to its own, that has one.
+
+Parameters:
+
+- `sys`: Effect system.
+- `index`: Priority list that receives the particle.
+
+Returns: The particle, or null when none could be freed.
 
 ### effect_spawn_aim
 
@@ -605,7 +697,14 @@ No docblock yet.
 static inline void effect_spawn_aim(Shared_Particle *effect, EffectTarget *aimTarget, CVector3 *vel, s32 sourceType);
 ```
 
-No docblock yet.
+Aims a new effect at its target and fixes it to the target's bone when the target names one.
+
+Parameters:
+
+- `effect`: Effect to aim.
+- `aimTarget`: Target with its position, team and matrix index.
+- `vel`: Receives the velocity.
+- `sourceType`: Type of the source that spawned the effect.
 
 ### Particle_SpawnEffectGroup
 
@@ -661,7 +760,12 @@ Parameters:
 static __inline__ void Particle_Free(EffectSystem *world, Shared_Particle *p);
 ```
 
-No docblock yet.
+Frees a particle: runs its end effects, returns its swooshes and light, drops its owner's count and moves it to the free list.
+
+Parameters:
+
+- `world`: Effect system.
+- `p`: Particle to free.
 
 ### Particle_UpdateSystem
 
@@ -1598,7 +1702,14 @@ Parameters:
 static inline void nearby(s32 particleContext, Shared_Particle *center, Shared_Particle **objects, s32 count);
 ```
 
-No docblock yet.
+Wakes every object within 256 units of a particle, except type 0x57.
+
+Parameters:
+
+- `particleContext`: Unused context word.
+- `center`: Particle at the center.
+- `objects`: Objects to test.
+- `count`: Number of objects.
 
 ### Particle_UpdateNearbyObjectFlags
 

@@ -82,7 +82,7 @@ struct HeapAllocationBlock {
     struct HeapAllocationBlock *next;
     u32 size;
     u32 free;
-    u8 reserved18[8];
+    u8 padBeforeData[8];
     u8 data[1]; /* +0x20: allocation payload */
 };
 

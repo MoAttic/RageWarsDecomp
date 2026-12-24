@@ -46,9 +46,9 @@ struct Shared_MenuData {
             s32 pause;
         };
         struct {
-            u8 reserved0000[0x5DC];
+            u8 padBeforeDialogOwner[0x5DC];
             struct MessageList dialogOwner; /* g_matchEndingTeamWheelClose */
-            u8 reserved05F2[0x1288 - 0x5DC - sizeof(struct MessageList)];
+            u8 padBeforeGame[0x1288 - 0x5DC - sizeof(struct MessageList)];
             Shared_Game game; /* g_gameSettings; language at root + 0x1809 */
         };
     };

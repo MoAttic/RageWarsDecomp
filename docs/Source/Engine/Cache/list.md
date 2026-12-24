@@ -157,7 +157,12 @@ Parameters:
 static inline void List_UnlinkIntrusiveNode(IntrusiveList *owner, void *node);
 ```
 
-No docblock yet.
+Detaches a node from its neighbours and from the head and tail of its list, and counts it out.
+
+Parameters:
+
+- `owner`: List that holds the node.
+- `node`: Node to detach.
 
 ### List_MoveIntrusiveToHead
 

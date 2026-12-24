@@ -23,7 +23,6 @@ typedef s32 (*Handler)(void *aiController);
 extern RomCallbackWord *g_aiCharacterBehaviorTables[];
 #endif
 extern u8 ACTOR_TABLE_A[];
-extern u8 ACTOR_TABLE_B[];
 #include "Data/Common/common_resource_link_words.h"
 extern f32 g_navigationRetreatDistanceLimit;
 extern f32 g_playerSteeringAirForward;

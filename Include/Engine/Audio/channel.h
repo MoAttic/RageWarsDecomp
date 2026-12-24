@@ -17,7 +17,7 @@ struct Channel;
  *    priority and channel, the sound position and tracked position pointer, and the attenuation curve id.
  */
 typedef struct AudioVolumeMix {
-    s32 frame, reserved4;
+    s32 frame, unusedAfterFrame;
     s32 left, right;
     s16 volume, unusedAfterVolume;
     f32 pitch;
@@ -25,11 +25,11 @@ typedef struct AudioVolumeMix {
     s16 unusedAfterPan;
     f32 attenuation, baseAttenuation, spareAfterBaseAttenuation;
     s16 priority, channel;
-    u8 reserved2C[8];
+    u8 padBeforePosition[8];
     CVector3 position;
     void *tracked;
     s8 curve;
-    u8 reserved45[0x1F];
+    u8 padAfterCurve[0x1F];
 } AudioVolumeMix;
 
 struct GameAudioContext;

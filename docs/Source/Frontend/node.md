@@ -75,7 +75,14 @@ Parameters:
 static inline struct Tree *findPredecessor(struct Tree *node, s32 id);
 ```
 
-No docblock yet.
+Finds the node whose next sibling has an id, searching the children too.
+
+Parameters:
+
+- `node`: First node to search.
+- `id`: Id of the sibling to find.
+
+Returns: The node before it, or null when there is none.
 
 ### Node_InsertWidgetBefore
 
@@ -100,7 +107,11 @@ Parameters:
 static inline void Node_ResolveWidgetResourceReference(UiWidget *widget);
 ```
 
-No docblock yet.
+Turns the packed resource references of a widget into addresses, loading each archive entry that is not resident yet.
+
+Parameters:
+
+- `widget`: Widget whose resource words are rewritten.
 
 ### Node_WrapNodeInParent
 
@@ -415,7 +426,12 @@ Parameters:
 static inline void Frontend_TouchTextureEntry(s32 index, s32 mode);
 ```
 
-No docblock yet.
+Updates how long a texture stays resident.
+
+Parameters:
+
+- `index`: Texture index.
+- `mode`: 1 keeps it ten more frames, 2 keeps it for good and 3 counts one more holder.
 
 ### Node_CloseResourceArchive
 

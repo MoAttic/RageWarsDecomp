@@ -187,13 +187,17 @@ u32 Sound_GetSampleDmaWindowAddress(s32 offset, s32 length) {
 }
 
 typedef struct AudioBankHeader {
-    s32 reserved0;
+    s32 unusedBeforeTable;
     s32 table;
-    s32 reserved8;
+    s32 unusedAfterTable;
     ALBankFile *bankFile;
 } AudioBankHeader;
 
 void *Vhandler_AllocateVirtualRegion(s32 byteCount, s32 arg1_unused, s32 allocationMode);
+/**
+ * Enters a lock: the first user passes and every later user waits on the lock's queue.
+ * @param lock Lock to enter.
+ */
 static inline void LockEnter(MenuRules *lock) {
     u32 mask = __osDisableInt();
     if (++lock->locked != 1) {
@@ -203,6 +207,10 @@ static inline void LockEnter(MenuRules *lock) {
         __osRestoreInt(mask);
     }
 }
+/**
+ * Leaves a lock and wakes the next waiting user, if any.
+ * @param lock Lock to leave.
+ */
 static inline void LockLeave(MenuRules *lock) {
     u32 mask = __osDisableInt();
     if (--lock->locked != 0) {
@@ -585,6 +593,10 @@ s32 Sound_StartSoundRecord(void *context, SoundVoiceGroupRecord *soundRecord, CV
     return 0;
 }
 
+/**
+ * Enters the sound lock: the first user passes and every later user waits on the lock's queue.
+ * @param lock Lock to enter.
+ */
 static inline void soundAcquireLock(MenuRules *lock) {
     u32 mask = __osDisableInt();
     s32 held = lock->locked + 1;
@@ -597,6 +609,10 @@ static inline void soundAcquireLock(MenuRules *lock) {
     }
 }
 
+/**
+ * Leaves the sound lock and wakes the next waiting user, if any.
+ * @param lock Lock to leave.
+ */
 static inline void soundReleaseLock(MenuRules *lock) {
     u32 mask = __osDisableInt();
     s32 held = lock->locked - 1;
@@ -614,12 +630,23 @@ typedef struct SoundVoiceGroup {
     u32 count;
 } SoundVoiceGroup;
 
-/* Voice records follow the group header back to back, `stride` bytes apart. */
+/**
+ * Finds a voice record of a group. The records follow the group header back to back, one stride apart.
+ * @param group Group whose records are read.
+ * @param index Record number.
+ * @return Address of the record.
+ */
 static inline SoundVoiceGroupRecord *voiceGroupRecord(SoundVoiceGroup *group, u32 index) {
     return (SoundVoiceGroupRecord *)((u8 *)(group + 1) + index * group->stride);
 }
 
-/* The definition range is inclusive; weights are signed 32-bit entries. */
+/**
+ * Picks one variant of a sound at random by its signed weight. The range of variants is inclusive.
+ * @param context Audio context that holds the instrument table and the weights.
+ * @param sound Sound whose variants are searched.
+ * @param avoidPrevious Nonzero to avoid the variant picked last.
+ * @return Index of the picked variant, or -1 when there is none.
+ */
 static inline s32 selectSoundVariant(GameAudioContext *context, s32 sound, s16 avoidPrevious) {
     s32 first;
     s32 last;
@@ -1712,6 +1739,11 @@ int Audio_IsSoundInstanceLimitReached(AudioInstanceLimitOwner *obj, int id) {
 
 /* Services the pending glyph requests of a text cache: each request still counting down its delay is ticked and, when it reaches zero, stamped with the current frame and the next sequence number; a request older than sixteen frames is moved to the done list, otherwise it reserves a cell for its glyph and a texture for its bitmap, stopping when none is free, copies itself into the cell, uploads the cell through Sound_UpdateSoundSlot and moves to the done list. The slot address is written as the doubled slot plus the table address because the cartridge adds the scaled index first; array indexing puts the table first (1 word). */
 
+/**
+ * Links an entry in at the tail of a circular list.
+ * @param head List head.
+ * @param entry Entry to link.
+ */
 static inline void append(ListHead *head, EntryAudioWorldDispatchPendingSounds *entry) {
     entry->prev = head->prev;
     entry->next = (EntryAudioWorldDispatchPendingSounds *)head;
@@ -1877,11 +1909,20 @@ void *AudioWorld_UnlinkChannelNode(LinkPair *channelNode) {
     return channelNode;
 }
 
+/**
+ * Makes a link point at itself, which is an empty circular list.
+ * @param link Link to reset.
+ */
 static inline void AudioWorld_InitializeListLink(ListLink *link) {
     link->prev = link;
     link->next = link;
 }
 
+/**
+ * Inserts a link right after another one in a circular list.
+ * @param at Link that stays in front.
+ * @param link Link to insert.
+ */
 static inline void AudioWorld_InsertLinkAfter(ListLink *at, ListLink *link) {
     link->next = at->next;
     link->prev = at;
@@ -1889,6 +1930,11 @@ static inline void AudioWorld_InsertLinkAfter(ListLink *at, ListLink *link) {
     at->next = link;
 }
 
+/**
+ * Resets a pooled voice: its list link stands alone and its record has no slot.
+ * @param voice Voice node to reset.
+ * @param owner Audio context that owns the voice.
+ */
 static inline void AudioWorld_InitializePoolVoice(AudioChannelVoiceNode *voice, s32 owner) {
     AudioWorld_InitializeListLink(&voice->link);
     Audio_InitializeVoiceRecord(&voice->header, owner, -1);

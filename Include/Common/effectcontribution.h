@@ -10,13 +10,13 @@ struct RibbonWorld;
 typedef struct EffectContribution {
     s32 id;
     s32 state;
-    u8 reserved8[4];
+    u8 padBeforeStateC[4];
     s32 stateC;
     s32 state10;
     f32 scale;
-    u8 reserved18[0xC];
+    u8 padBeforeWeight[0xC];
     f32 weight;
-    u8 reserved28[0xC];
+    u8 padBeforeDisplacement[0xC];
     f32 x, y, z;
 } EffectContribution;
 

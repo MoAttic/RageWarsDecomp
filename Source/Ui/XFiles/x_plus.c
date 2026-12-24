@@ -6,6 +6,7 @@
 #include "Common/particle_lighting.h"
 #include "Resmgr/resmgr_string_memory.h"
 #include "Data/rest_source_records.h"
+#include "Ui/XFiles/x_plus.h"
 
 /* Copies n bytes between possibly overlapping buffers and returns the destination: forwards when the destination is below the source and backwards otherwise, aligning to a word boundary with single bytes when both pointers share alignment, then copying whole words and the remaining bytes. */
 

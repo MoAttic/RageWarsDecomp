@@ -51,12 +51,12 @@ struct RouteCursorState;
 typedef struct CompactAnimationState {
     s32 state;
     s32 active;
-    u8 reserved8[4];
+    u8 padBeforeCursor[4];
     s16 cursor;
     u8 flags;
     u8 reservedF[3];
     s8 clip;
-    u8 reserved13;
+    u8 unusedAfterClip;
 } CompactAnimationState;
 
 /**
@@ -64,13 +64,13 @@ typedef struct CompactAnimationState {
  * @behavior Animation code reads the model, matrices, scale, pitch, yaw, position and active flag of the sprite from this record.
  */
 typedef struct AnimationSprite {
-    u8 reserved0[8];
+    u8 padBeforeModel[8];
     s32 model;
     u8 reservedC[4];
     u8 matrices[2][0x40];
     f32 scaleX, scaleY, scaleZ;
     f32 pitch, yaw;
-    u8 reservedA4[4];
+    u8 padBeforePosition[4];
     CVector3 position;
     s32 active;
 } AnimationSprite;

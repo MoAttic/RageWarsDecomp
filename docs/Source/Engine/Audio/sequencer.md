@@ -64,7 +64,15 @@ Behavior:
 static inline f32 fade_rate(Track *track,f32 time,f32 rate);
 ```
 
-No docblock yet.
+Stores the length of a fade and computes the volume it drops per step.
+
+Parameters:
+
+- `track`: Track that fades.
+- `time`: Length of the fade.
+- `rate`: Steps per unit of time.
+
+Returns: Volume change per step.
 
 ### Audio_UpdateMusicPlayback
 

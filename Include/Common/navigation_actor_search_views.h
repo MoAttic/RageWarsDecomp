@@ -141,7 +141,7 @@ extern s32 Weapon_PickRandomArmedWeapon(void *player);
  * @behavior Views a weapon definition and exposes its three groups of eight ammo entries used when picking an armed weapon.
  */
 typedef struct WeaponSelectionDefinition {
-    u8 reserved0[0x8C];
+    u8 padBeforeAmmoGroups[0x8C];
     s32 ammoGroups[3][8];
 } WeaponSelectionDefinition;
 #endif

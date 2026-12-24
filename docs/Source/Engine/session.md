@@ -726,7 +726,9 @@ Parameters:
 static inline Shared_Game *currentGame(void);
 ```
 
-No docblock yet.
+Reads the game settings record.
+
+Returns: The game settings.
 
 ### gameStatus
 
@@ -734,7 +736,9 @@ No docblock yet.
 static inline CGameStatus *gameStatus(void);
 ```
 
-No docblock yet.
+Reads the round counters of the game settings.
+
+Returns: The round counters.
 
 ### SetN64_RunGameLoop
 

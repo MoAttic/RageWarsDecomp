@@ -7,6 +7,7 @@
 #include "Menu/Items/Character/character_symbols.h"
 #include "Control/control.h"
 #include "Menu/built_menu.h"
+#include "Menu/Items/character.h"
 
 #if defined(VERSION_DE)
 /* Steps the choice a field of the slot the record in menuContext points to: while the player passes Control_IsAButtonPressed_Character it plays the sound for the record's style and runs the resource g_characterPreviewMenuRomResource; otherwise Menu_StepValue moves the choice and the remapping tables g_characterPreviewLeftChoices (Control_IsLeftPressed) and g_characterPreviewRightChoices (Control_IsRightPressed or Control_IsAButtonPressed_Character) are applied before the display is refreshed; returns 1 or 0. */

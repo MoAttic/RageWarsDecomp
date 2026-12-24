@@ -18,7 +18,9 @@ None.
 static inline s32 advancePropKey(void);
 ```
 
-No docblock yet.
+Advances the serial number given to placed props and wraps it to the start of its range.
+
+Returns: The new serial number.
 
 ### Statinst_InitializePlacedProp
 
@@ -46,7 +48,9 @@ Parameters:
 static inline s32 advancePropKey_statinst_initplacedprop(void);
 ```
 
-No docblock yet.
+Advances the serial number given to placed props and wraps it to the start of its range.
+
+Returns: The new serial number.
 
 ### Statinst_InitPlacedProp
 
@@ -73,7 +77,14 @@ Parameters:
 static inline int select_key(StaticModelAnimationDescriptor *descriptor, u32 timer);
 ```
 
-No docblock yet.
+Picks one of a descriptor's two models: the first for two periods, the second after that.
+
+Parameters:
+
+- `descriptor`: Animation descriptor with both keys and the period.
+- `timer`: Time within the cycle.
+
+Returns: Key of the model to draw.
 
 ### Statinst_UpdateDistanceFade
 

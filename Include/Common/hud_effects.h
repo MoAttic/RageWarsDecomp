@@ -160,7 +160,7 @@ struct ProjectedMark {
  */
 typedef struct RibbonWorld {
     Gfx *displayList; /* +0x0: cached ribbon display list */
-    s32 reserved4;
+    s32 unusedAfterDisplayList;
     Vtx vertices[2][300]; /* +0x8: double-buffered ribbon vertex arena */
     s32 remaining; /* +0x2588 */
     Vtx *next; /* +0x258C */

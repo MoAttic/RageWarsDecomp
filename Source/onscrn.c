@@ -14,7 +14,10 @@
 #include "address_symbols.h"
 #include "Ai/ai_functions.h"
 
-/* The advance and kerning scale follow the currently selected font. */
+/**
+ * Finds the glyph width of the selected font, which the advance and the kerning scale follow.
+ * @return The width in pixels, or 1 for an unknown font.
+ */
 static inline f32 fontGlyphWidth(void)
 {
     f32 result;
@@ -1250,6 +1253,17 @@ void OnScreen_DrawStatusBar(Hud *hud, s32 which) {
     }
 }
 
+/**
+ * Fills a screen rectangle with a color. Corners left of or above the screen move to its edge.
+ * @param x0 Left edge.
+ * @param y0 Top edge.
+ * @param x1 Right edge.
+ * @param y1 Bottom edge.
+ * @param r Red.
+ * @param g Green.
+ * @param b Blue.
+ * @param a Alpha.
+ */
 static inline void rectangle(s32 x0,s32 y0,s32 x1,s32 y1,s32 r,s32 g,s32 b,s32 a) {
     gDPPipeSync(g_displayListCursor++);
     gDPSetPrimColor(g_displayListCursor++,255,255,r,g,b,a);

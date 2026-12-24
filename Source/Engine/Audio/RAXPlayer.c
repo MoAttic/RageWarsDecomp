@@ -79,6 +79,12 @@ void Audio_UpdateDialogPlayer(DialogPlaybackPlayer *player) {
 
 /* Starts a random song from a group on a music player: picks one of the group's songs with equal weight, returning -1 when the group has none, records the group and song and takes the next request id, repeats the pick for the queued group, sets the volume to 0x40 and the speed from the given scale, then either stops the current song so it restarts (while starting or playing) or requests a start, and returns the request id. The picker and restart are inline helpers; the pick for the queued group is repeated with its result discarded, as in the cartridge. */
 
+/**
+ * Picks one entry of a sorted group at random with equal weight.
+ * @param bank Bank that holds the sorted group table.
+ * @param group Group to pick from.
+ * @return Index of the picked entry, or -1 when the group has none.
+ */
 static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group) {
     s32 first;
     s32 last;
@@ -107,6 +113,10 @@ static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group) {
     return first;
 }
 
+/**
+ * Stops a playing dialog so that it can start again.
+ * @param player Dialog player to stop. One that is already stopping or idle is left alone.
+ */
 static inline void restart(DialogGroupPlayer *player) {
 
     char *channel;

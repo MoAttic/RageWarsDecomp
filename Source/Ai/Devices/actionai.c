@@ -16,6 +16,7 @@
 #include "Engine/Audio/T2SoundElement.h"
 #include "Camera/camera.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ai/Devices/actionai.h"
 
 
 #if defined(VERSION_EU_X)
@@ -179,9 +180,6 @@ typedef struct Owner Owner;
 
 
 struct RibbonWorld;
-extern void Fx_RecycleOwnerParticles(struct RibbonWorld *, s32);
-
-
 
 /* Supplies the nonnegative blend remaining after the incoming strength is
  * scaled, then applies the actor animation using the original lookup. */

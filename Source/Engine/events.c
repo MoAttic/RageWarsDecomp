@@ -13,12 +13,21 @@
 #include "Engine/session.h"
 #include "Ai/Nav/Patrol/patrol.h"
 #include "Camera/camera.h"
+#include "Ai/Player/player_getammocapacity.h"
 
 /* EVENTS_DELIVERCONTACTEFFECT.CPP */
 
 typedef struct ContactNode ContactNode;
 #include "Engine/events_layouts.h"
 #include "Rsp/random_direction_and_affine_math.h"
+/**
+ * Calls the handler of an effect kind when it has one.
+ * @param object Object that receives the effect.
+ * @param source Object that caused it.
+ * @param effect Effect kind.
+ * @param position World position.
+ * @param style Style of the contact effect.
+ */
 static inline void dispatchEffect(void *object, void *source, s32 effect, CVector3 position, ContactEffectStyle style) {
     if (g_effectCallbackFlags[effect].handler != 0) {
         g_effectCallbackFlags[effect].handler(object, source, effect, position, style);
@@ -85,6 +94,13 @@ void Events_DeliverContactEffect(void *target, void *source, s32 effect, s32 con
 /* EVENTS_APPLYDAMAGEEVENT.CPP */
 
 
+/**
+ * Decides whether one actor may damage another: always in local play, never within a team, and otherwise by the
+ * source's flags and definition kind.
+ * @param source Actor that deals the damage.
+ * @param actor Actor that would take it.
+ * @return 1 when damage is allowed, otherwise 0.
+ */
 static inline s32 canDamage(DamageActor *source, DamageActor *actor) {
     if (g_gameSettings.local) {
         return 1;
@@ -150,12 +166,26 @@ s32 Events_CanDamageActor(DamageActor *source, DamageActor *target) {
 
 
 
+/**
+ * Tests whether a shield reflects what hits it.
+ * @param shield Shield to test.
+ * @return 1 for the two reflecting effect kinds, otherwise 0.
+ */
 static inline s32 isReflectShield(ReactionShield *shield) {
     if (shield->effectKind == 4 || shield->effectKind == 5) {
         return 1;
     }
     return 0;
 }
+/**
+ * Shows a player's shield reacting to a hit: turns the impulse into the player's view and starts the shield's clips
+ * at the point of contact.
+ * @param target Actor that was hit.
+ * @param player Player that owns the shield.
+ * @param position Point of contact.
+ * @param impulse Impulse of the hit.
+ * @param effectKind Effect kind of the hit.
+ */
 static inline void applyShieldReaction(ReactionActor *target, ReactionPlayer *player, CVector3 position, CVector3 impulse, s32 effectKind) {
     CVector3 localImpulse;
     CVector3 effectPosition;
@@ -239,24 +269,33 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
 
 /* Published contiguous pool of damage scaling constants, read by index. */
 /* Forwards the actor, event value and three-component input with a zero final flag. */
-extern void Graphu64_InterpolateVector(CVector3 *, f32, CVector3 *, CVector3 *);
 #include "Engine/Instance/gobjinst.h"
-extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
-extern f32 Events_GetActorSizeScale(u8 *);
 
-extern s32 Player_GetMaxHealth(void *);
-
-
-
-
-extern s32 g_damageShieldSelection;
-extern Shield g_damageFallbackShield;
+/**
+ * Stores the health of an actor.
+ * @param actor Actor to change.
+ * @param value New health.
+ */
 static inline void storeActorHealth(Shared_ReactionActor *actor, s32 value) { actor->health = value; }
+/**
+ * Stores the health of a player and copies it to the player's actor.
+ * @param player Player to change.
+ * @param value New health.
+ */
 static inline void storePlayerHealth(Shared_ReactionPlayer *player, s32 value) {
     player->health = value;
     player->actorHealth = player->health;
     storeActorHealth(&player->actor2E8, player->health);
 }
+/**
+ * Fills a damage packet from a damage value, truncating it to a whole number.
+ * @param event Packet to fill.
+ * @param target Actor that takes the damage.
+ * @param damage Damage value.
+ * @param radius Radius of the damage.
+ * @param flags Damage flags.
+ * @param shield Address of the shield that applies.
+ */
 static inline void buildDamage(CDamageInfo *event, Shared_ReactionActor *target, f32 damage, f32 radius, s32 flags, Shield **shield) {
     Barrel_FillDamagePacket(event, target, (s32)damage, radius, flags, *shield);
 }
@@ -293,6 +332,13 @@ static inline void reflectedActor(Shared_ReactionPlayer *player, Shared_Reaction
     buildDamage(damageInfo, target, value, radius, flags, shield);
     if (value > 0.0f) Barrel_RunDamageHook(player, (struct ActorMotionState *)&player->damageState, damageInfo);
 }
+/**
+ * Moves a hit toward the body of a player whose weapon slot sits at 0, 16 or 17, and raises it by a share of the
+ * player's height.
+ * @param target Actor that was hit.
+ * @param position Hit position, changed in place.
+ * @return 1 when the position moved, otherwise 0.
+ */
 static inline s32 adjustHit(Shared_ReactionActor *target, CVector3 *position) {
     s32 adjusted;
     s16 ownerState;
@@ -311,10 +357,23 @@ static inline s32 adjustHit(Shared_ReactionActor *target, CVector3 *position) {
         }
         return adjusted;
 }
+/**
+ * Chooses the size of the effect a hit shows.
+ * @param target Actor that was hit.
+ * @return The mean scale of a player, or the default size.
+ */
 static inline f32 hitSize(Shared_ReactionActor *target) {
     if (target->category == 1) return Gobjinst_GetRootMeanSquareScale(target);
     else return k_damageEventScaleConstants[2];
 }
+/**
+ * Computes the push of a hit, which weakens with the distance between the two actors. Only targets of category 2
+ * inside the radius are pushed.
+ * @param source Actor that deals the damage.
+ * @param target Actor that takes it.
+ * @param copied Damage parameters with the radius and impulse.
+ * @param out Receives the impulse.
+ */
 static inline void hitImpulse(Shared_ReactionActor *source, Shared_ReactionActor *target, Shared_DamageParameters copied, CVector3 *out) {
     CVector3 delta;
     CVector3 direction;
@@ -340,6 +399,17 @@ static inline void hitImpulse(Shared_ReactionActor *source, Shared_ReactionActor
         }
     }
 }
+/**
+ * Computes how much of a hit reaches the target after distance falloff and shields.
+ * @param self Actor that deals the damage.
+ * @param target Actor that takes it.
+ * @param position Center of the hit.
+ * @param radius Radius of the hit.
+ * @param falloff Nonzero when the damage drops with distance.
+ * @param flags Damage flags.
+ * @param found Receives the shield that took the hit.
+ * @return The share of the damage that applies.
+ */
 static inline f32 scaleHit(Shared_ReactionActor *self, Shared_ReactionActor *target, CVector3 position, f32 radius, s32 falloff, s32 flags, Shield **found) {
     Shared_ReactionPlayer *player;
     s32 shielded;
@@ -650,9 +720,9 @@ void Events_PlayClipEvent(s32 unusedSource, BoxContactActor *targetActor, s32 un
     }
 
     if (targetActor != 0) {
-        switch (targetActor->reserved0) {
+        switch (targetActor->actorKind) {
         case 1:
-            if (*targetActor->kind == targetActor->reserved0) {
+            if (*targetActor->kind == targetActor->actorKind) {
                 if (global[-371] & 0x40) {
                     scale = k_clipEventHighFlagScale;
                 } else if (global[-371] & 0x20) {

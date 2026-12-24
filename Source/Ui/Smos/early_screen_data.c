@@ -1,4 +1,4 @@
-#include "types.h"
+#include "Ui/Smos/early_screen_data.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Screen manager and controller translation diagnostics. */
@@ -226,13 +226,6 @@ const char g_earlyStreamCheck[4] = "Byte";
 #endif
 
 /* Default element actions for events 1 through 16. */
-extern const u32 g_earlyScreenAccept[];
-extern const u32 g_earlyScreenCancel[];
-extern const u32 g_earlyScreenDefault[];
-extern const u32 g_earlyMoveFocus[];
-extern const u32 g_earlyGainFocus[];
-extern const u32 g_earlyLoseFocus[];
-
 const u32 *const g_earlyScreenDispatch[16] = {
     g_earlyScreenAccept,
     g_earlyScreenCancel,
@@ -253,14 +246,6 @@ const u32 *const g_earlyScreenDispatch[16] = {
 };
 
 /* DispatchControllerButtonEvent indexes controls 4 through 12. */
-extern const u32 g_earlyButtonUp[];
-extern const u32 g_earlyButtonDown[];
-extern const u32 g_earlyButtonLeft[];
-extern const u32 g_earlyButtonRight[];
-extern const u32 g_earlyButtonDefault[];
-extern const u32 g_earlyButtonAccept[];
-extern const u32 g_earlyButtonCancel[];
-
 const u32 *const g_earlyButtonDispatch[9] = {
     g_earlyButtonUp,
     g_earlyButtonDown,

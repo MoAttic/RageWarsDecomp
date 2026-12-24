@@ -5,12 +5,6 @@
 #include "Menu/smp_frameanim.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Frontend/frontend.h"
-extern char addrLow_SmpFlicker_DestroyController[];
-extern char addrLow_SmpFlicker_UpdateFlicker[];
-extern char addrLow_SmpSlider_DestroyController[];
-extern char addrLow_Smp_UpdateFadeProgress[];
-extern char addrLow_SmpFrameAnim_DestroyController[];
-extern char addrLow_SmpFrameAnim_UpdateFrameSequence[];
 
 /* Advances a frame sequence after its duration expires, honoring pause, forward/reverse, ping-pong and finite/infinite loop modes, and publishes the selected frame to its target. Reuses the matched FrameSequence contract from SmpFrameAnim_HasSequenceFlags. */
 

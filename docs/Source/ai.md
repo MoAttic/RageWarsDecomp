@@ -1065,7 +1065,11 @@ Parameters:
 static inline void Player_ResetProfileSlotMetadata(s32 profileSlot);
 ```
 
-No docblock yet.
+Resets the metadata of a profile slot: no time, no owner, its own player number and marked fresh.
+
+Parameters:
+
+- `profileSlot`: Profile slot.
 
 ### Player_InitializeProfileSlot
 

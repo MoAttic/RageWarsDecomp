@@ -69,6 +69,10 @@ s32 Initial_ToggleMenuRowOption(s32 *optionValue) {
 /**
  * Forwards menuOwner through and menuContext as the first parameter, adding the g_matchSetupMenuResource_Initial record.
  * @behavior The match setup menu opens.
+ * @param owner Unused owner.
+ * @param menuOwner Message list that owns the menu.
+ * @param menuContext Menu to allocate.
+ * @return Always 1.
  */
 s32 Initial_OpenMatchSetupMenu(void *owner, void *menuOwner, void *menuContext) {
     Menu_AllocateMenu(menuContext, menuOwner, &g_matchSetupMenuResource);
@@ -105,6 +109,9 @@ struct List;
 /**
  * Marks dialog's inner record's byte tag via Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog, then hands the record and dialog's fields to Menu_OpenDialog; ignores owner.
  * @behavior The pak of the dialog's port is switched on, and the pak enabled dialog opens for that player.
+ * @param owner Unused owner.
+ * @param dialog Dialog context with the player and the controller slot.
+ * @return Always 1.
  */
 s32 Initial_OpenDialogWithControllerPak(void *owner, ControllerPakDialogContext *dialog) {
     Control_EnableControllerPak(dialog->controller->controllerPort);
@@ -216,6 +223,9 @@ void Initial_SelectInitialController(void *owner, struct MenuBuildState *menu) {
 /**
  * Clears or sets bit 24 of item's record's flags depending on how many of Control_CountConnectedControllers_FrontendUpdateplayercountscreen's four slots are active, and demotes item->availability from state 2 to 1 in the low-count case.
  * @behavior Multiplayer is greyed out when fewer than two controllers are connected, and offered when two or more are.
+ * @param owner Unused owner.
+ * @param item Menu item that offers multiplayer.
+ * @return Always 0.
  */
 s32 Initial_UpdateMultiplayerAvailability(void *owner, MultiplayerAvailabilityItem *item) {
     if (Control_CountConnectedControllers() < 2) {
@@ -355,24 +365,8 @@ void Initial_ResetPlayerGameOverTimer(HolderMultiResetPlayerGameOverTimer *holde
 }
 #endif
 
-#if defined(VERSION_DE)
-extern unsigned int g_MultiEncodedWords[3];
-#endif
-
 #if !(defined(VERSION_US))
 
-#endif
-
-#if defined(VERSION_EU_X)
-extern unsigned int k_itemFragment[1];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_itemFragment[1];
-#endif
-
-#if defined(VERSION_DE)
-extern unsigned int k_itemFragment[1];
 #endif
 
 /* Retained data for this translation unit. */

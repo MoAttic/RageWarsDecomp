@@ -6,6 +6,7 @@
 #include "Resmgr/frame_heap_marks.h"
 #include "menu.h"
 #include "Ui/ui_address_symbols.h"
+#include "Resmgr/tsmos_updatefrontend.h"
 
 /**
  * Runs one frontend frame: swaps the frame heap, sends the tick event, draws the screen stack, advances timers, starts an attract match after idling on the title screens and shuts down on request.

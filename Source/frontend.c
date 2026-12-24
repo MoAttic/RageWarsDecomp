@@ -24,7 +24,12 @@
 /* unit SLOT.CPP */
 #if defined(VERSION_US_REV1) || defined(VERSION_US) || defined(VERSION_EU) || defined(VERSION_DE) || defined(VERSION_EU_X)
 
-/* Resource ids of this screen are numbered per version: de -4, eu-x 4 relative to us. */
+/**
+ * Converts a resource id of this screen to the one of the version built. Relative to the US ids, DE subtracts 4 and
+ * EU X adds 4.
+ * @param id Resource id in the US builds.
+ * @return Resource id in this build.
+ */
 static inline s32 slotRes(s32 id) {
 #if defined(VERSION_DE)
     return id - 4;
@@ -737,6 +742,14 @@ void Stage_PlaceStageOpponents(void) {
 
 /* Selects the video mode and applies framebuffer and display configuration; the mode-to-word-array cast preserves configuration-store and mode-load scheduling. */
 void Frontend_SetVideoModeAndViewports(unsigned, int, int, int, int, int);
+/**
+ * Stores the five video options.
+ * @param a Dither filter switch.
+ * @param b Antialiasing switch.
+ * @param c Variant bit of the video mode.
+ * @param d Texture filter override.
+ * @param e Texture perspective override.
+ */
 static inline void Frontend_ApplyVideoConfig(int a,int b,int c,int d,int e) {
         g_frontendViDitherFilterEnabled = a;
         g_geometryAntialiasingEnabled = b;
@@ -744,6 +757,10 @@ static inline void Frontend_ApplyVideoConfig(int a,int b,int c,int d,int e) {
         g_geometryTextureFilterOverride = d;
         g_geometryTexturePerspectiveOverride = e;
 }
+/**
+ * Applies a video mode: stores its size as the HUD reference and sets the mode and viewports.
+ * @param videoMode Six words with the size and the viewport of the mode.
+ */
 static inline void Frontend_ApplyHudReferenceViewport(s32 *videoMode) {
         g_hudReferenceViewportWidth = (s32) videoMode[0];
         g_hudReferenceViewportHeight = (s32) videoMode[1];

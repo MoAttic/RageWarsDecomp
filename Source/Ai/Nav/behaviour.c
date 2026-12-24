@@ -1,5 +1,6 @@
 #include "Common/ai_behaviour_types.h"
 #include "Common/self.h"
+#include "Behaviour/behaviour.h"
 
 /**
  * Runs the current behavior handler of the brain's state table and advances its handler index when it finishes.

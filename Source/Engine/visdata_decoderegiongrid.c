@@ -77,12 +77,25 @@ void Visdata_DecodeRegionGrid(ResourceBitGrid *grid, s32 originX, s32 originZ,
 
 /* Tests a centered grid cell and interprets its sentinel value. */
 
+/**
+ * Shifts a centered grid coordinate so that the grid starts at zero.
+ * @param v Centered coordinate.
+ * @return The table coordinate.
+ */
 static inline int offset(int v){return v+9;}
 
 /* Looks up the neighbour cell for (x,y) in the object's inline grid when both axes are within 9, and sets its state from the sentinel found (or starts a placement for a normal cell). */
 
 /* Builds six clipping planes from an eye point and four corner points: each of the first five planes takes as its normal the normalised cross product of two edges between the points and as its distance the normal's projection of a point on it (the third plane through the corners, the others through the eye), and the sixth plane is the third plane with its normal reversed, its distance projected through the eye. */
 
+/**
+ * Builds a clipping plane from two edges and a point on it.
+ * @param plane Plane to fill.
+ * @param from Start of the first edge.
+ * @param through End of the first edge and start of the second.
+ * @param to End of the second edge.
+ * @param point Point the plane passes through.
+ */
 static inline void make_plane(PlaneEquation *plane, CVector3 *from, CVector3 *through, CVector3 *to, CVector3 *point) {
     CVector3 a;
     CVector3 b;
@@ -94,6 +107,13 @@ static inline void make_plane(PlaneEquation *plane, CVector3 *from, CVector3 *th
     plane->distance = plane->normal.x * point->x + plane->normal.y * point->y + plane->normal.z * point->z;
 }
 
+/**
+ * Tests whether any point lies on the inner side of a plane.
+ * @param points Points to test.
+ * @param count Number of points.
+ * @param plane Normal and distance of the plane.
+ * @return 1 when a point is inside, otherwise 0.
+ */
 static inline s32 Visdata_AnyPointInsidePlane(CVector3 *points, s32 count, f32 *plane) {
     s32 i;
     s32 inside = 0;

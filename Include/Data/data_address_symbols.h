@@ -1,6 +1,7 @@
 #ifndef DATA_DATA_ADDRESS_SYMBOLS_H
 #define DATA_DATA_ADDRESS_SYMBOLS_H
 #include "types.h"
+#include "Ai/ai_address_labels.h"
 #include "Data/rest_source_records.h"
 #include "Fx/eu_screen_message_setup.h"
 #include "Fx/sky_postscaledscreenmessage_data.h"
@@ -160,7 +161,6 @@ extern char addrLow_Weapon_EaseSpinAndUpdateFeedback_de[];
 extern char addrLow_Weapon_TranslateEventSixByPitch_de[];
 extern char addrLow_Weaponai_DecaySpinAndActivateEffect_de_eu[];
 extern char addrLow_Weapon_UpdateHeldAlternateFire[];
-extern char addrLow_Weapon_ReleaseLinkedActorHandles[];
 #if defined(VERSION_US_REV1)
 extern char s_justinText[8];
 #endif
@@ -182,7 +182,6 @@ extern unsigned int k_OverlaysLinkGapConstantsZeroWords[1];
 #if defined(VERSION_US_REV1)
 extern char g_defaultActorCollisionInfo[];
 extern s32 g_globalGameplayFlags[];
-extern char addrLow_Playerai_InitializeActorModelEffect[];
 extern char addrLow_Playerai_OffsetActorForForceMarker[];
 #endif
 #if defined(VERSION_DE)
@@ -292,7 +291,6 @@ extern char addrLow_Weaponai_TryEnterAmmoCostState[];
 extern char addrLow_Weaponai_TryEnterChargedAlternateMode[];
 extern char addrLow_Weaponai_UpdateAnimatedFiringMode[];
 extern char addrLow_Weaponai_UpdateForceMarkerTrigger[];
-extern char addrLow_Weaponai_UpdateHeldFire[];
 extern char addrLow_Weaponai_UpdateSpinAndRepeatCue[];
 #endif
 extern float g_directionMatrixDefaultUp[3];

@@ -9,7 +9,10 @@
 
 /* Q16 predictor coefficient pairs, indexed by the top 2 bits of a predictor code. */
 
-/* Drops width bits from the sample bit stream and refills it a byte at a time. */
+/**
+ * Drops bits from the sample bit stream and refills it a byte at a time.
+ * @param width Number of bits to drop.
+ */
 static inline void skip_sample_bits(s32 width) {
     u32 previous = g_curveSampleBitWindow;
     s32 available = g_curveSampleBitCount_de;
@@ -26,7 +29,10 @@ static inline void skip_sample_bits(s32 width) {
     }
 }
 
-/* Takes the next 6-bit predictor code (2-bit coefficient pair index, 4-bit shift) from the control stream. */
+/**
+ * Takes the next predictor code from the control stream.
+ * @return Six bits: a 2 bit coefficient pair index and a 4 bit shift.
+ */
 static inline u32 read_predictor_code(void) {
     u32 previous = g_curvePredictorBitWindow;
     u32 bits = previous & 63;
@@ -45,7 +51,12 @@ static inline u32 read_predictor_code(void) {
     return bits;
 }
 
-/* Takes a signed width-bit delta from the sample stream and scales it by 1 << shift. */
+/**
+ * Takes a signed delta from the sample stream and scales it.
+ * @param width Width of the delta in bits.
+ * @param shift Power of two that scales it.
+ * @return The scaled delta.
+ */
 static inline s32 read_scaled_delta(s32 width, s32 shift) {
     u32 mask = (1U << width) - 1;
     u16 encoded = (u16)g_curveSampleBitWindow;

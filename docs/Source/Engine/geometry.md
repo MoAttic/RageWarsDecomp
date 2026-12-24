@@ -206,7 +206,14 @@ Parameters:
 static inline NodeGeometryGroupModelInstances *find_node(NodeGeometryGroupModelInstances *n, u32 key);
 ```
 
-No docblock yet.
+Searches a key tree.
+
+Parameters:
+
+- `n`: Root of the tree.
+- `key`: Key to find.
+
+Returns: The node with the key, or the node a new key would hang from.
 
 ### Geometry_GroupModelInstances
 

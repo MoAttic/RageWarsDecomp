@@ -35,4 +35,13 @@ typedef struct {
     EarlyMovementSettings settings;
 } EarlyMovementRow;
 
+#if defined(VERSION_EU) || defined(VERSION_EU_X)
+/* Collision data that more than one of the earlier state tables points at. */
+extern const u8 g_earlyFlyCollision[];
+extern const u8 g_earlyDefaultCollision[];
+extern const u8 g_earlyGroundCollision[];
+extern const u8 g_earlyTravelCollision[];
+extern const u8 g_earlyDeathCollision[];
+#endif
+
 #endif

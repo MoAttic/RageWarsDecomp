@@ -18,7 +18,11 @@ None.
 static __inline__ void pakShow_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu);
 ```
 
-No docblock yet.
+Opens the pak dialog of a menu and records that the prompt was accepted when the pak status asked for it.
+
+Parameters:
+
+- `menu`: Profile load menu with its prompt, player and slot.
 
 ### pakPrompt_timerCancelpendingoperation
 
@@ -26,7 +30,13 @@ No docblock yet.
 static __inline__ void *pakPrompt_timerCancelpendingoperation(s32 *channel);
 ```
 
-No docblock yet.
+Chooses the prompt that names a controller port.
+
+Parameters:
+
+- `channel`: Address of the channel. An unknown channel gives the first port.
+
+Returns: The prompt text.
 
 ### menuPrompt_timerCancelpendingoperation
 
@@ -34,7 +44,13 @@ No docblock yet.
 static __inline__ void *menuPrompt_timerCancelpendingoperation(MenuPakBeginProfileLoad *menu);
 ```
 
-No docblock yet.
+Chooses the prompt to show after a pending pak operation is cancelled.
+
+Parameters:
+
+- `menu`: Profile load menu.
+
+Returns: The prompt, or null when no operation was active.
 
 ### Timer_CancelPendingOperation
 
@@ -285,7 +301,13 @@ Returns: the scanned port when a scan picked one, otherwise the menu's own port.
 static inline s32 Pak_GetMenuChannel_timerCheckmenupakchange(struct Shared_PakMenu *record);
 ```
 
-No docblock yet.
+Chooses the channel a pak menu works on.
+
+Parameters:
+
+- `record`: Pak menu.
+
+Returns: The scanned channel while one is in use, otherwise the port of the menu's owner.
 
 ### Timer_CheckMenuPakChange
 
@@ -311,7 +333,13 @@ Returns: zero.
 static inline s32 Pak_GetMenuChannel_timerGetprompttext(struct Shared_PakMenu *record);
 ```
 
-No docblock yet.
+Chooses the channel a pak menu works on.
+
+Parameters:
+
+- `record`: Pak menu.
+
+Returns: The scanned channel while one is in use, otherwise the port of the menu's owner.
 
 ### Timer_CheckChangedMenuChannel
 
@@ -465,7 +493,12 @@ Returns: the prompt text, or the first prompt for an unknown kind.
 static inline void Pak_GetPromptChannel_timerGetprompttext(struct Shared_PakMenu *menu, s32 *channel);
 ```
 
-No docblock yet.
+Chooses the channel whose prompt is shown: the scanned channel while one is in use, otherwise the port of the menu's owner.
+
+Parameters:
+
+- `menu`: Pak menu.
+- `channel`: Receives the channel.
 
 ### Pak_GetChannelPrompt_timerGetprompttext
 
@@ -473,7 +506,13 @@ No docblock yet.
 static inline char *Pak_GetChannelPrompt_timerGetprompttext(s32 channel);
 ```
 
-No docblock yet.
+Chooses the prompt that names a controller port.
+
+Parameters:
+
+- `channel`: Controller channel. An unknown channel gives the first port.
+
+Returns: The prompt text.
 
 ### Timer_GetPromptText
 

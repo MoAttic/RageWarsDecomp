@@ -34,7 +34,11 @@ Parameters:
 static inline void resetShakeAxis_pools(CShakeAxis *axis);
 ```
 
-No docblock yet.
+Stops one axis of a camera shake.
+
+Parameters:
+
+- `axis`: Axis to clear.
 
 ### resetShake_pools
 
@@ -42,7 +46,12 @@ No docblock yet.
 static inline void resetShake_pools(CShake *entry, f32 value);
 ```
 
-No docblock yet.
+Resets a camera shake: its position and all three axes are cleared and its radius is stored.
+
+Parameters:
+
+- `entry`: Shake to reset.
+- `value`: Radius of the shake.
 
 ### Pools_ResetActorPools
 

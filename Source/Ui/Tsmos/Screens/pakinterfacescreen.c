@@ -1285,8 +1285,6 @@ s32 PAKInterface_ActivatePlayerPanelAction(s32 element, s32 eventId, s32 playerE
     return 0;
 }
 
-extern const char g_modeToken[7];
-
 /* Updates the selected player's setup panel and its linked controls. */
 #include "Frontend/widget_findwidgetatpoint.h"
 /* menu_setup_versions.h declares this scalar only cart-guarded; the slot-error scalar is real in every cart */
@@ -1928,10 +1926,6 @@ void PAKInterface_ResolvePlayerPakState(s32 player)
   PAKInterface_RefreshPlayerPanel(player);
 }
 
-#if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
-extern const unsigned char g_noteInfoIntFormat[3];
-#endif
-
 /* Builds a player's controller pak note list: each of the sixteen notes gets its name (a default when unnamed), its size and a numbered label with the extension when it has one, or empty entries once the pak cannot be read; then the free and used page counts are formatted into their menu items, and on any read failure the slot is marked failed instead of opening the note menu. */
 #if defined(VERSION_DE)
 enum { PAK_RESOURCE_2D7 = 750, PAK_RESOURCE_2D8 = 749, PAK_RESOURCE_2DB = 746, PAK_RESOURCE_2DC = 745, PAK_RESOURCE_2DD = 747 };
@@ -2122,22 +2116,6 @@ void PAKInterface_BeginScreenExit(s32 focusEntry) {
     }
 }
 
-#if defined(VERSION_US)
-extern char k_PakinterfaceBeginscreenexitData[4];
-#endif
-
-#if defined(VERSION_EU_X)
-extern unsigned int g_pakBeginScreenExitUnreferencedWordsEuX[1];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int g_pakBeginScreenExitUnreferencedWordsEu[1];
-#endif
-
-#if defined(VERSION_DE)
-extern unsigned int g_pakBeginScreenExitUnreferencedWordsDe[1];
-#endif
-
 /* Does nothing. Nothing in the cartridge image calls it or stores its address as a word. */
 void PAKInterface_ReturnWithoutAction(void) {
 }
@@ -2211,26 +2189,6 @@ s32 Items_SelectOptionRowLabel(TextBoundsText *row) {
     }
     return 0;
 }
-#endif
-#if defined(VERSION_EU_X)
-extern char addrLow_Menu_ApplySoundSliders[];
-extern char addrLow_Menu_CancelSoundSliderPopup[];
-extern char addrLow_Menu_ConfirmSoundSliderPopup[];
-extern char addrLow_Menu_CreateSoundSliders[];
-extern char addrLow_Menu_FreeSoundSliders[];
-extern char addrLow_Menu_SoundSliderReturnZero[];
-extern char addrLow_Frontend_CancelEquipmentSelection[];
-extern char addrLow_Frontend_ConfirmEquipmentSelection[];
-extern char addrLow_Frontend_FreeEquipmentScreen[];
-extern char addrLow_Frontend_RestoreEquipmentSelections[];
-extern char addrLow_Frontend_SelectNextEquipmentChoice[];
-extern char addrLow_Frontend_SelectNextEquipmentColumn[];
-extern char addrLow_Frontend_SelectPreviousEquipmentChoice[];
-extern char addrLow_Frontend_SelectPreviousEquipmentColumn[];
-extern char addrLow_Player_CreateFourPlayerResults[];
-extern char addrLow_Player_DrawFourPlayerResults[];
-extern char addrLow_Player_StartFourPlayerResults[];
-extern char addrLow_Player_UpdateFourPlayerResults[];
 #endif
 
 #if !(defined(VERSION_US))
@@ -2355,7 +2313,7 @@ EventHandlerRecord g_alternatePlayerSettingsEventHandlerRecords[9] = {
     { 7, 454, g_Player_SelectPreviousAlternatePlayerSettingsEntryAddress },
     { 0, 0, 0 },
 };
-extern char g_playerSettingsPackedTextFragment[4];
+
 #endif
 
 
@@ -2447,14 +2405,7 @@ typedef struct EquipmentAndResultsMenuRecords {
 } EquipmentAndResultsMenuRecords;
 typedef char EquipmentChoiceRecordSize[(sizeof(EquipmentChoiceRecord) == 16) ? 1 : -1];
 typedef char EquipmentMenuRecordsSize[(sizeof(EquipmentAndResultsMenuRecords) == 696) ? 1 : -1];
-extern char addrLow_Frontend_CancelEquipmentSelection[];
-extern char addrLow_Frontend_ConfirmEquipmentSelection[];
-extern char addrLow_Frontend_FreeEquipmentScreen[];
-extern char addrLow_Frontend_RestoreEquipmentSelections[];
-extern char addrLow_Frontend_SelectNextEquipmentChoice[];
-extern char addrLow_Frontend_SelectNextEquipmentColumn[];
-extern char addrLow_Frontend_SelectPreviousEquipmentChoice[];
-extern char addrLow_Frontend_SelectPreviousEquipmentColumn[];
+
 EquipmentAndResultsMenuRecords g_equipmentAndPlayerSettingsMenuDataEuX = {
     {
         0x00000132, 0x000000EA, 0x000000EB, 0x000000EC, 0x000000ED, 0x000000EE, 0x000000EF, 0x00000122,
@@ -4209,7 +4160,7 @@ EventHandlerRecord g_achieveResultsScreenEventHandlers[5] = {
     { 3594, 18, g_Achieve_UpdateResultsScreenAddress },
     { 0, 0, 0 },
 };
-extern char g_frontendScreenRetainedTextFragment[12];
+
 #endif
 
 #if defined(VERSION_US_REV1)
@@ -4234,7 +4185,6 @@ EventHandlerRecord g_frontendSliderTransitionHandlerWords[7] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-extern unsigned int g_FrontendDispatchnodepairmenueventData[2];
 EventHandlerRecord g_menuNodePairEventHandlers[4] = {
     { 3590, 33, (void *)((u32)Frontend_WrapNodePairUsRev1 - K0BASE) },
     { 2, 33, g_frontend_CancelNodePairMenuEntry },
@@ -4246,12 +4196,6 @@ EventHandlerRecord g_menuNodePairEventHandlers[4] = {
 #if defined(VERSION_US_REV1)
 
 #endif
-
-#if defined(VERSION_US_REV1)
-extern char g_firstPlayerName[];
-#endif
-
-
 
 /* Marks a player's record as ready for the next round: clears its pending counters, and on mode 1 advances its tier, gives the newly reached tier its default entry and flags the acquired handle for the notice sent to 0xE74. */
 
@@ -5167,7 +5111,6 @@ void PAKInterface_LoadLinkedPlayerProfile(s32 linkIndex) {
 
 #if !(defined(VERSION_US_REV1))
 /* Toggles bit 0 of the game settings flags (through their scalar view) and returns 0. */
-extern u32 g_gameSettingsOptionFlags;
 s32 Pak_ToggleTextChoice(void) {
     g_gameSettingsOptionFlags ^= 1;
     return 0;
@@ -5213,10 +5156,6 @@ s32 Frontend_CreateProfileResetScreenEuropean(MenuWidget *tree) {
 #endif
 
 #if defined(VERSION_EU)
-#endif
-
-#if defined(VERSION_US)
-extern unsigned int g_itemsHandlesessionoptionpageLinkGapWords[12];
 #endif
 
 /* Retained data for this translation unit. */

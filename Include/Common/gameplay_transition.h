@@ -41,11 +41,11 @@ struct Shared_PickupAmmoDefinition {
     void **labelSlot; /* entry of g_pickupLabelDirectory naming the ammo item */
     s16 id; /* lookup key */
     s16 sharedMessageId;
-    s16 reserved8[2];
+    s16 unusedAfterMessageId[2];
     s16 firstAmmoDrop;
     s16 secondAmmoDrop;
     s16 thirdAmmoDrop;
-    s16 reserved12;
+    s16 unusedAfterAmmoDrops;
     void *applyEntry; /* g_pickup_ApplyAmmoBundleEntry */
 };
 extern struct Shared_PickupAmmoDefinition g_pickupAmmoDefinitions[16]; /* item records, looked up by id */

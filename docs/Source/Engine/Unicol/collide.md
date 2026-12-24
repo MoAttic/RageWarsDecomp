@@ -110,7 +110,14 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts(CapsuleSweep *ray, Polygon *poly);
 ```
 
-No docblock yet.
+Decides whether a swept sphere may keep a polygon hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+
+Parameters:
+
+- `ray`: Sweep with its slack and nearest hit.
+- `poly`: Polygon hit to test.
+
+Returns: 1 when the hit is kept, otherwise 0.
 
 ### CCollision_TestOffsetPolygon
 
@@ -140,7 +147,14 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts_ccollision_testraycylinder(RayCCollisionTestRayCylinder *ray, PolygonCCollisionTestRayCylinder *poly);
 ```
 
-No docblock yet.
+Decides whether a cylinder test may keep a hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+
+Parameters:
+
+- `ray`: Ray with its slack and nearest hit.
+- `poly`: Hit to test.
+
+Returns: 1 when the hit is kept, otherwise 0.
 
 ### CCollision_TestRayCylinder
 
@@ -226,7 +240,14 @@ Parameters:
 static inline s32 accepts_ccollision_testsegmentpolygon(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly);
 ```
 
-No docblock yet.
+Decides whether a segment test may keep a polygon hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+
+Parameters:
+
+- `ray`: Sweep with its slack and nearest hit.
+- `poly`: Polygon hit to test.
+
+Returns: 1 when the hit is kept, otherwise 0.
 
 ### CCollision_ProjectSegmentOntoSurface
 
@@ -339,7 +360,14 @@ Returns: 1 when hit, otherwise 0.
 static inline s32 accepts_ccollision_testsegmentdisk(CapsuleSweep *ray, PolygonCCollisionTestSegmentPolygon *poly);
 ```
 
-No docblock yet.
+Decides whether a disk test may keep a hit: hits behind the start pass only for solid kinds within the slack, and only a hit nearer than the best one counts.
+
+Parameters:
+
+- `ray`: Sweep with its slack and nearest hit.
+- `poly`: Hit to test.
+
+Returns: 1 when the hit is kept, otherwise 0.
 
 ### CCollision_TestSegmentDisk
 

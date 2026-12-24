@@ -23,7 +23,7 @@ typedef struct MeshMaterial {
     s32 flags;
     s16 renderMode;
     u8 mode;
-    u8 reserved7;
+    u8 unusedAfterMode;
     s32 texture;
     u8 reservedC[4];
     u8 primaryColor[4];

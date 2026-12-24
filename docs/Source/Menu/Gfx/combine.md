@@ -18,7 +18,14 @@ None.
 static inline void putVertex_gfxDrawclippedgradientquad(s32 index, s32 x, s32 y, u32 color);
 ```
 
-No docblock yet.
+Sets a loaded vertex's screen position, color and texture coordinates.
+
+Parameters:
+
+- `index`: Vertex index.
+- `x`: Screen x.
+- `y`: Screen y.
+- `color`: Color with alpha in the top byte.
 
 ### Combine_DrawClippedGradientQuad
 
@@ -49,7 +56,7 @@ Parameters:
 static inline void Gradient_PipeSync_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Emits a pipeline sync and marks it as sent for this batch.
 
 ### Combine_SetCombineMode
 
@@ -105,7 +112,7 @@ Parameters:
 static inline void Combine_PipeSync_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Emits a pipeline sync unless one was already sent for this batch.
 
 ### Combine_ConfigurePrimitiveRenderFlags
 
@@ -129,7 +136,7 @@ Parameters:
 static inline void Chunks_PipeSync_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Emits a pipeline sync unless one was already sent for this batch.
 
 ### blockWord16_gfxDrawclippedgradientquad
 
@@ -137,7 +144,9 @@ No docblock yet.
 static inline u32 blockWord16_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Builds the second word of a block load for the bound image at 16 bits per texel.
+
+Returns: Tile, texel count and line step of the load command.
 
 ### blockWord8_gfxDrawclippedgradientquad
 
@@ -145,7 +154,9 @@ No docblock yet.
 static inline u32 blockWord8_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Builds the second word of a block load for the bound image at 8 bits per texel.
+
+Returns: Tile, texel count and line step of the load command.
 
 ### blockWord4_gfxDrawclippedgradientquad
 
@@ -153,7 +164,9 @@ No docblock yet.
 static inline u32 blockWord4_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Builds the second word of a block load for the bound image at 4 bits per texel.
+
+Returns: Tile, texel count and line step of the load command.
 
 ### rectangleEmit_gfxDrawclippedgradientquad
 
@@ -161,7 +174,12 @@ No docblock yet.
 static __inline__ void rectangleEmit_gfxDrawclippedgradientquad(u32 w0, u32 w1);
 ```
 
-No docblock yet.
+Appends a raw command to the display list.
+
+Parameters:
+
+- `w0`: First command word.
+- `w1`: Second command word.
 
 ### rectangleEmitTextureState_gfxDrawclippedgradientquad
 
@@ -169,7 +187,11 @@ No docblock yet.
 static __inline__ void rectangleEmitTextureState_gfxDrawclippedgradientquad(s32 on);
 ```
 
-No docblock yet.
+Appends a texture command that turns sampling on or off with both scale factors at 0x8000, which is 1.0.
+
+Parameters:
+
+- `on`: Nonzero to turn sampling on.
 
 ### rectangleSync_gfxDrawclippedgradientquad
 
@@ -177,7 +199,7 @@ No docblock yet.
 static __inline__ void rectangleSync_gfxDrawclippedgradientquad(void);
 ```
 
-No docblock yet.
+Emits a pipeline sync unless one was already sent for this batch.
 
 ### scaleClip_gfxDrawclippedgradientquad
 
@@ -185,7 +207,14 @@ No docblock yet.
 static inline f32 scaleClip_gfxDrawclippedgradientquad(f32 delta, f32 ratio);
 ```
 
-No docblock yet.
+Scales a clipped distance by the texture step.
+
+Parameters:
+
+- `delta`: Distance that was clipped.
+- `ratio`: Texture step per unit.
+
+Returns: The texture distance.
 
 ### Combine_LoadPalette
 

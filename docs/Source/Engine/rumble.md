@@ -52,7 +52,14 @@ Behavior:
 static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from);
 ```
 
-No docblock yet.
+Measures the distance from a point to a rumble effect.
+
+Parameters:
+
+- `node`: Rumble effect with a position.
+- `from`: Point to measure from.
+
+Returns: The distance.
 
 ### Rumble_GetSpatialEffectLevel
 
@@ -79,7 +86,16 @@ Returns: Rumble strength from 0 to 1.
 static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f32 radius, f32 strength, RumbleEffectNode **owner);
 ```
 
-No docblock yet.
+Fills a rumble effect node and starts its amplitude and lifetime curves.
+
+Parameters:
+
+- `node`: Node to fill.
+- `key`: Clip that names both curves.
+- `position`: World position.
+- `radius`: Reach of the effect.
+- `strength`: Strength of the effect.
+- `owner`: Receives the node address, or null.
 
 ### active_list
 

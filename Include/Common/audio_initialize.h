@@ -20,10 +20,10 @@ typedef struct AudioTask {
  */
 typedef struct AudioWork {
     s16 *samples;
-    u8 reserved4[0x14]; AudioTask task;
+    u8 padBeforeTask[0x14]; AudioTask task;
     OSMesgQueue *queue;
     struct AudioWork *message;
-    u8 reserved60[0x10];
+    u8 padAfterMessage[0x10];
 } AudioWork;
 /**
  * @behavior Entry of the audio buffer cache. Holds next and previous links, a state word and the buffer pointer at offset 0x10.
@@ -31,7 +31,7 @@ typedef struct AudioWork {
 typedef struct AudioCacheEntry {
     struct AudioCacheEntry *next, *prev;
     u32 state;
-    u8 reserved0C[4];
+    u8 padBeforeBuffer[4];
     void *buffer; /* +0x10: 80256880 allocator stores, entries stride 0x14. */
 } AudioCacheEntry;
 #include "Common/runtime_declarations.h"

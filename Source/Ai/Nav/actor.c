@@ -1,7 +1,6 @@
 #include "Ai/source.h"
 #include "Actor/actor.h"
 #include "Gobjinst/gameobject_loadmodel.h"
-extern u8 ACTOR_TABLE_B[];
 #include "Ui/XFiles/x_plus.h"
 #include "Engine/gregion.h"
 #include "Insthdr/insthdr_getactorshadowradius.h"
@@ -9,6 +8,7 @@ extern u8 ACTOR_TABLE_B[];
 #include "Cbarrel/barrel_spawnflaggedeffects.h"
 #include "Engine/defs.h"
 #include "Gobjinst/gobjinst_buildactortransform.h"
+#include "Ai/ai_address_labels.h"
 
 /**
  * Seeds an actor record from its definition: clears its handles, copies the definition bytes into the source actor and sets the health scaled by the scene mask.
@@ -131,11 +131,11 @@ void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks
     actor->animationCount[2] = 0;
     actor->initialHeight = source->yaw;
     actor->cueTimer = 0;
-    actor->reserved78[0] = 0;
-    actor->reserved78[1] = 0;
-    actor->reserved78[2] = 0;
-    actor->reserved78[3] = 0;
-    actor->reserved78[4] = 0;
+    actor->clearedAnimationWords[0] = 0;
+    actor->clearedAnimationWords[1] = 0;
+    actor->clearedAnimationWords[2] = 0;
+    actor->clearedAnimationWords[3] = 0;
+    actor->clearedAnimationWords[4] = 0;
     actor->height8C = source->yaw;
     actor->height90 = source->position0.y;
     actor->height9C = source->yaw;
@@ -164,14 +164,14 @@ void Actor_InitSpawnedActor(LevelActor *source, Dest *actor, ActorSpawnCallbacks
     actor->channel = bits;
     actor->state96 = bits;
     actor->count = 0;
-    actor->reservedD0 = 0;
+    actor->clearedAfterLevels = 0;
     actor->reservedWordBeforeTail = 0;
-    actor->reserved44 = 0;
+    actor->clearedAfterTimer = 0;
     actor->state12 = 0;
-    actor->reserved1C[0] = 0;
-    actor->reserved1C[1] = 0;
-    actor->reserved1C[2] = 0;
-    actor->reserved1C[3] = 0;
+    actor->clearedSpawnWords[0] = 0;
+    actor->clearedSpawnWords[1] = 0;
+    actor->clearedSpawnWords[2] = 0;
+    actor->clearedSpawnWords[3] = 0;
     actor->pending = 0;
     actor->state94 = 0;
     actor->sound = NULL;
@@ -401,7 +401,6 @@ unsigned int k_actorZeroPad[1] = {
 };
 #endif
 #if defined(VERSION_EU_X)
-extern char addrLow_Playerai_ApplyLinkedProjectileStatus_label2276[];
 void *k_actorZeroPad[1] = {
     (void *)addrLow_Playerai_ApplyLinkedProjectileStatus_label2276,
 };

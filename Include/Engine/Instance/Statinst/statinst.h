@@ -75,10 +75,10 @@ struct ResourceBinding {
  * @behavior Exposes the near value, the far value and the frame threshold that chooses between them.
  */
 struct ResourceFadeDefinition {
-    u8 reserved0[0xE];
+    u8 padBeforeNearValue[0xE];
     s8 nearValue; /* 0xE */
     s8 farValue; /* 0xF */
-    u8 reserved10[0x14];
+    u8 padBeforeThreshold[0x14];
     u32 threshold; /* 0x24 */
 };
 struct LevelActor;

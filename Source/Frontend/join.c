@@ -723,15 +723,6 @@ s32 Join_DispatchJoinOptionsEvent(MenuWidget *object, s32 event, s32 eventData, 
 #endif
 
 /* unit CHARACTER_PREVIEW_VERTICAL_OFFSET.CPP */
-#if !(defined(VERSION_US_REV1))
-#if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
-extern const unsigned char g_characterPreviewVerticalOffset[3];
-#endif
-#endif
-#if defined(VERSION_US_REV1)
-extern const float g_characterPreviewVerticalOffset;
-#endif
-
 /* unit CHARACTER_PREVIEW_DEFINITIONS.CPP */
 #if !(defined(VERSION_DE))
 #if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)

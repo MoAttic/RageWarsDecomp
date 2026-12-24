@@ -12,7 +12,10 @@
 #if defined(VERSION_US)
 
 
-/* Tells the slider geometry and the parent screen that the slider changed. */
+/**
+ * Tells the slider geometry and the parent screen that the slider changed.
+ * @param slider Slider that changed.
+ */
 static inline void Slider_NotifyChanged_slider(Slider *slider) {
     Frontend_UpdateSliderGeometry(slider);
     Menu_RouteElementEvent(GetMenuScreenOwner(), SLIDER_MSG_VALUE_CHANGED, slider->parentId, slider->value, 0);

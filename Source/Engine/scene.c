@@ -79,6 +79,9 @@
 #include "Rsp/random_direction_and_affine_math.h"
 #include "Engine/ppdecom.h"
 #include "Render/setn64_updatefadetransition.h"
+#include "Engine/cache.h"
+#include "Render/timed_session_transitions.h"
+#include "Onscrn/onscreen_drawscaledmaskedtilegrid.h"
 #if defined(VERSION_US)
 #endif
 #if defined(VERSION_US)
@@ -491,40 +494,6 @@ void Scene_CollectLevelSwitches(Shared_World *world) {
 
 #include "Portal/portal__player.h"
 #include "Menu/track_angles.h"
-struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-
-
-extern s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
-
-extern void Scene_ShowResultsGoal(void);
-
-extern void Scene_CopyLevelName(struct Shared_World *world, s32 type, void *levelName, s32 maximumBytes);
-
-extern void Scene_UnlockActiveSectionResources(struct Shared_World *owner);
-extern void Scene_ResetTransitionViewport(void);
-struct Shared_World; extern void Scene_ReleaseCachedLevelData(struct Shared_World *world);
-
-extern void OnScreen_StartFirstStatusBar();
-
-extern void Menu_TriggerTrackEvent(int event);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern const unsigned char s_matricesText[];                          /* unable to generate initializer: unknown type; const */
 
                           /* unable to generate initializer: unknown type; const */
 /* unable to generate initializer: unknown type; const */
@@ -1145,6 +1114,12 @@ typedef struct RecordSet {
 
 /* Whether the instance's bit is set in the current level's instance mask (section 1 of the level's bit sections).
  * The same body as Scene_TestLevelRecordStateBit; it is inlined here. */
+/**
+ * Tests an instance's bit in the state mask of the current level.
+ * @param world World that holds the bit sections.
+ * @param instance Placed instance.
+ * @return 1 when the bit is set, otherwise 0.
+ */
 static inline s32 Engine_TestInstanceBit(Shared_World *world, ObjB *instance) {
     s32 index;
     void *sections;
@@ -1466,10 +1441,6 @@ const char s_sceneMultiplayerResourceText[20] = "Multi player data";
 
 /* Tag of the cell grid packs (the first .rodata of this unit; the items overlay reads it too). */
 
-
-
-extern void Cache_LockResource(void *, CacheResourceNode *);
-
 /**
  * Requests the grid sections that cameras can see.
  *
@@ -1573,12 +1544,6 @@ finished:
 
 /* One geometry vertex of a prop's collision mesh (stride from its section header). */
 typedef struct ScenePoint { s16 x, y, z; } ScenePoint;
-extern int Statinst_GetPropModelIndex(struct ObjA *object);
-
-extern s32 *Statinst_CollectPropResources(void *prop, s32 model, s32 geometryVariant, s32 *nextResource);
-
-
-
 
 /**
  * Builds the cached geometry pack of the world.
@@ -1806,6 +1771,11 @@ typedef struct SceneStaticSection {
 
 
 
+/**
+ * Finds the ship model, id 51, in a scene model table.
+ * @param table Model id table.
+ * @return Its index, or -1 when the scene has no ship.
+ */
 static __inline__ s32 SceneFindShip(SceneModelIdTable *table) {
     s32 i;
     s32 count = table->count;
@@ -2492,9 +2462,6 @@ missing:
 }
 
 /* Print the level name, then the goal line and the mode's detail line of the results screen. */
-/* Syra's name pointer, the name table word at +0x34, is a variable of its own: the original reads it by its own address. */
-extern int g_syraName;
-
 void Scene_ShowResultsGoal(void) {
     char name[40];
     char goal[40];
@@ -3604,14 +3571,6 @@ Player *Scene_FindNearestObjectToFirstPlayer(Shared_World *world) {
 
 /* Registers an object with a world after preparing it with Gobjinst_RotatePoseMatrixBuffers: adds it to the lists of objects accepted by InstHdr_CanActorReceiveInteraction and InstHdr_HasEnabledMotionHooks, to the list of all objects, to the type 1 list (storing its slot in the object), to the list of objects flagged 2, to the type 5 list, and to the lists of model 0x64F and model 0x64D objects, each while that list has room. */
 
-
-
-
-
-
-
-extern s32 InstHdr_HasEnabledMotionHooks(void *actor);
-
 void Scene_RegisterActorInSceneLists(Shared_World *world, LevelActor *object) {
     Gobjinst_RotatePoseMatrixBuffers(object);
     if (InstHdr_CanActorReceiveInteraction(object) != 0) {
@@ -3997,22 +3956,6 @@ char *Scene_GetPlatformRoute(void *world, s32 index) {
 /* SCENE_FINDTRACKEDACTORS.CPP */
 
 /* SCENE_14.CPP */
-
-
-
-
-
-
-
-
-
-extern void Scene_ReleaseCachedLevelData(Shared_World *world);
-
-
-
-
-
-
 
 struct EffectSlotPool; struct Shared_World;
 
@@ -4884,10 +4827,6 @@ s32 Scene_ClassifyNearbySpecialActor(LevelActor *player, CVector3 *rightVector) 
     return 0;
 }
 
-#if defined(VERSION_DE)
-extern float g_imageUnpackEpsilonTriple[3];
-#endif
-
 /* SCENE_UPDATEANDDRAWWORLD_DATA.CPP */
 
 
@@ -4902,13 +4841,7 @@ extern float g_imageUnpackEpsilonTriple[3];
 
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const unsigned char s_matricesText[9];
-#endif
-
 /* G_LEVELINDEXTEXT.CPP */
-
-extern const char g_levelIndexText[12];
 
 /* S_COLLISIONTEXT.CPP */
 
@@ -4927,8 +4860,6 @@ const char g_collisionText[12] =
 #endif
 
 /* GRID_INDEX_AND_VISIBILITY_TEXT.CPP */
-
-extern const char g_gridBoundsAndSectionsIndexText[32];
 
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
 
@@ -4988,19 +4919,7 @@ const char g_skyLayersText[11] =
 #endif
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const unsigned char s_skyLayersText[11];
-#endif
-
 /* S_ANIMATEDINSTANCESTEXT.CPP */
-
-#if !(defined(VERSION_US_REV1))
-extern const char s_animatedInstancesText[19];
-#endif
-
-#if defined(VERSION_US_REV1)
-extern const unsigned char s_animatedInstancesText[19];
-#endif
 
 /* SCENE_LEVEL_RESOURCE_CONSTANT_DATA.CPP */
 
@@ -5023,37 +4942,17 @@ const f32 g_loadLevelResourcesConstants = 3.40282347e+38f;
 
 /* S_BINARYBLOCKTEXT.CPP */
 
-#if !(defined(VERSION_US_REV1))
-extern const char s_binaryBlockText[13];
-#endif
-
 #if defined(VERSION_US_REV1)
 
 #endif
 
 /* S_GRAPHICSETTEXT.CPP */
 
-#if !(defined(VERSION_US_REV1))
-#if defined(VERSION_DE)
-extern const char s_graphicsetText[12];
-#endif
-#if defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US)
-extern const char s_graphicsetText[11];
-#endif
-#endif
-
 #if defined(VERSION_US_REV1)
 
 #endif
 
 /* SCENE.CPP */
-
-#if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
-extern const char g_levelNameText[11];
-#endif
-#if defined(VERSION_US)
-extern const char g_levelNameText[12];
-#endif
 
 /* SCENE_SHOWRESULTSGOAL_DATA.CPP */
 
@@ -5110,9 +5009,7 @@ RestemacTextLayout324 g_emacText = {
     { 65280, 20 }
 };
 #endif
-#if defined(VERSION_EU)
-extern unsigned short g_emacText[14];
-#endif
+
 #if defined(VERSION_EU_X)
 RestemacTextLayout325 g_emacText = {
     { 0, 0 },
@@ -5171,28 +5068,12 @@ SceneEmacRev1 g_emacText = {
 #endif
 
 /* PLAYER_CONTROLLER_STATE_RECORDS.CPP */
-#if defined(VERSION_EU)
-extern unsigned char g_playerControllerStateByteLookupEu[40];
-#endif
-
 /* SCENE_LOADLEVELRESOURCES_DATA_CONSTANTS.CPP */
 #if defined(VERSION_EU_X)
 
 #endif
 
 /* S_SCHEDACCLAIMNETTEXT.CPP */
-#if defined(VERSION_EU) || defined(VERSION_EU_X)
-#if defined(VERSION_EU)
-#if defined(VERSION_EU_X)
-
-extern unsigned int s_SchedACCLAIMNETText[3];
-#endif
-#endif
-#if defined(VERSION_EU_X)
-extern char s_SchedACCLAIMNETText[12];
-#endif
-#endif
-
 /* S_EMACTEXT.CPP */
 
 #if defined(VERSION_EU_X)
@@ -5219,9 +5100,6 @@ typedef char s_emacTextSizeCheck[(sizeof(s_emacText) == 40) ? 1 : -1];
 
 
 #endif
-#if defined(VERSION_US)
-extern char s_SchedRuneventloopusBAdvanceCameText[12];
-#endif
 
 /* S_IATORTEXT.CPP */
 
@@ -5244,10 +5122,6 @@ typedef char s_iatorTextSizeCheck[(sizeof(s_iatorText) == 40) ? 1 : -1];
 s32 g_schedHandleretraceWords[6] = {
     0, 0, 0, 20, 0, 0,
 };
-#endif
-#if defined(VERSION_US)
-
-extern char g_schedHandleretraceTailBytesUs[19];
 #endif
 
 /* PARTICLE_DRAWRENDERLIST_DATA.CPP */
@@ -5327,10 +5201,6 @@ SmackFormatTableLayoutD g_smackFormatTable = {
 
 /* S_VISIBILITYTEXT.CPP */
 
-#if defined(VERSION_US_REV1)
-extern const unsigned char s_visibilityText[11];
-#endif
-
 /* S_LEVELINFOTEXT.CPP */
 
 #if defined(VERSION_US_REV1)
@@ -5342,15 +5212,7 @@ extern const unsigned char s_visibilityText[11];
 #endif
 
 /* PLAYERAI_INITIALIZEPLAYERHEALTH_DATA.CPP */
-#if defined(VERSION_US_REV1)
-extern float g_playerAiHealthLimits[3];
-#endif
-
 /* S_IFLETEXT.CPP */
-
-#if defined(VERSION_US_REV1)
-extern unsigned char s_ifleText[40];
-#endif
 
 /* Retained data for this translation unit. */
 

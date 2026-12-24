@@ -44,7 +44,14 @@ Parameters:
 static inline s32 pick(BankAudioStartDialogGroup *bank, s32 group);
 ```
 
-No docblock yet.
+Picks one entry of a sorted group at random with equal weight.
+
+Parameters:
+
+- `bank`: Bank that holds the sorted group table.
+- `group`: Group to pick from.
+
+Returns: Index of the picked entry, or -1 when the group has none.
 
 ### restart
 
@@ -52,7 +59,11 @@ No docblock yet.
 static inline void restart(DialogGroupPlayer *player);
 ```
 
-No docblock yet.
+Stops a playing dialog so that it can start again.
+
+Parameters:
+
+- `player`: Dialog player to stop. One that is already stopping or idle is left alone.
 
 ### Audio_StartDialogGroup
 

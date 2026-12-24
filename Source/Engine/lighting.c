@@ -652,6 +652,11 @@ typedef struct { s32 tag, count; ColorVertex vertices[1]; } ColorMesh;
 /* Accumulated light per vertex (0..255 per channel). */
 typedef struct { f32 x, y, z; } VertexColor;
 
+/**
+ * Clamps a light intensity to the range from 5 to 255.
+ * @param c Intensity.
+ * @return The clamped intensity.
+ */
 static inline f32 clampIntensity(f32 c) {
     f32 r;
     if (!(c <= 255.0f)) {
@@ -727,6 +732,11 @@ typedef struct LitColorTable {
 } LitColorTable;
 #define MIN(X,Y) ((X) < (Y) ? (X) : (Y))
 #define MAX(X,Y) ((X) > (Y) ? (X) : (Y))
+/**
+ * Clamps a vertex color to the range from 30 to 225 per channel and stores it as bytes.
+ * @param dest Receives red, green and blue.
+ * @param vertex Lit vertex.
+ */
 static inline void clampLitColor(u8 *dest, LitVertex *vertex) {
     dest[0] = MAX((u8)MIN(vertex->color[0], 225), 30);
     dest[1] = MAX((u8)MIN(vertex->color[1], 225), 30);

@@ -76,7 +76,14 @@ No docblock yet.
 static __inline__ f32 unsignedFloat(u32 value,const f64 *bias);
 ```
 
-No docblock yet.
+Converts an unsigned word to a float, adding the bias when its top bit is set.
+
+Parameters:
+
+- `value`: Word to convert.
+- `bias`: Address of the 2 to the 32 bias.
+
+Returns: The unsigned value as a float.
 
 ### Polytrak2_SampleVectorTrack
 
@@ -255,7 +262,14 @@ Returns: 1 on success.
 static inline f32 round_up(f32 x, f32 floor);
 ```
 
-No docblock yet.
+Rounds a float up to a whole number, or truncates it when it does not exceed the floor.
+
+Parameters:
+
+- `x`: Value to round.
+- `floor`: Limit up to which the value is only truncated.
+
+Returns: The whole number as a float.
 
 ### Polytrak2_ChooseQuantizedTrackRate
 
@@ -282,7 +296,13 @@ Returns: The chosen rate.
 static inline void resource_begin(ResourceBlock *block, s32 count, s32 bytes);
 ```
 
-No docblock yet.
+Starts a resource block: stores its section count and first offset and marks every later offset as free.
+
+Parameters:
+
+- `block`: Block to start.
+- `count`: Number of sections.
+- `bytes`: Offset of the first section.
 
 ### resource_reserve
 
@@ -290,7 +310,14 @@ No docblock yet.
 static inline char *resource_reserve(ResourceBlock *block, s32 bytes);
 ```
 
-No docblock yet.
+Reserves the next free section of a resource block and records where the section after it begins.
+
+Parameters:
+
+- `block`: Block that owns the section.
+- `bytes`: Size of the section.
+
+Returns: Address of the reserved section.
 
 ### resource_copy
 
@@ -298,7 +325,13 @@ No docblock yet.
 static inline void resource_copy(ResourceBlock *block, void *from, s32 bytes);
 ```
 
-No docblock yet.
+Reserves the next section of a resource block and fills it from a source when there is one.
+
+Parameters:
+
+- `block`: Block that owns the section.
+- `from`: Bytes to copy, or null to leave the section unwritten.
+- `bytes`: Size of the section.
 
 ### motion_storage
 
@@ -306,7 +339,14 @@ No docblock yet.
 static inline s32 motion_storage(s32 channels, s32 frames);
 ```
 
-No docblock yet.
+Computes the storage of a motion: an aligned offset table and sixteen bytes per channel and frame.
+
+Parameters:
+
+- `channels`: Number of channels.
+- `frames`: Number of frames.
+
+Returns: Size in bytes.
 
 ### Polytrak2_RebuildExpandedAnimationResource
 
@@ -347,7 +387,12 @@ Parameters:
 static inline void seek(Stream *compressedCurve, u32 sampleIndex);
 ```
 
-No docblock yet.
+Moves a compressed curve to the segment that holds a sample and loads that segment's start, length and bit position.
+
+Parameters:
+
+- `compressedCurve`: Curve stream to move.
+- `sampleIndex`: Sample to reach.
 
 ### evaluate
 
@@ -355,7 +400,14 @@ No docblock yet.
 static inline float evaluate(Poly p,float t);
 ```
 
-No docblock yet.
+Evaluates a cubic polynomial.
+
+Parameters:
+
+- `p`: Coefficients from constant to cubic.
+- `t`: Parameter.
+
+Returns: The value of the polynomial at the parameter.
 
 ### Polytrak2_InitializePackedCurve
 
@@ -399,7 +451,13 @@ Returns: The curve value.
 inline static void write_bits(u32 value, u32 bitAddress, u32 width);
 ```
 
-No docblock yet.
+Writes a bit field into packed words, splitting it over two words when it crosses a boundary.
+
+Parameters:
+
+- `value`: Value to store, cut to the field width.
+- `bitAddress`: Bit address of the field.
+- `width`: Field width in bits.
 
 ### writeQuantized
 
@@ -407,7 +465,13 @@ No docblock yet.
 static inline void writeQuantized(u32 bitAddress, Polytrak2QuantizationRange range, f32 value);
 ```
 
-No docblock yet.
+Quantizes a float into a range, rounds it and writes it as a bit field.
+
+Parameters:
+
+- `bitAddress`: Bit address of the field.
+- `range`: Start, span and bit width of the field.
+- `value`: Value to store.
 
 ### Polytrak2_WriteQuantizedFloatAndAdvance
 
@@ -674,7 +738,13 @@ Returns: The range with start, delta and bit width.
 inline static void write_bits_polytrak2_decodescalarsamples_data(u32 value, u32 bitAddress, u32 bitWidth);
 ```
 
-No docblock yet.
+Writes a bit field into packed words, splitting it over two words when it crosses a boundary.
+
+Parameters:
+
+- `value`: Value to store, cut to the field width.
+- `bitAddress`: Bit address of the field.
+- `bitWidth`: Field width in bits.
 
 ### decode
 
@@ -682,7 +752,14 @@ No docblock yet.
 static inline f32 decode(s32 bitAddress, Polytrak2QuantizationRange range);
 ```
 
-No docblock yet.
+Reads a bit field from packed words and scales it into its range.
+
+Parameters:
+
+- `bitAddress`: Bit address of the field.
+- `range`: Start, span and bit width of the field.
+
+Returns: The decoded value.
 
 ### Polytrak2_ReadQuantizedFloatAtAddress
 
@@ -878,7 +955,14 @@ Parameters:
 static inline f32 decode_polytrak2_readquantizedstreamvalue(u32 *stream, Polytrak2QuantizationRange range);
 ```
 
-No docblock yet.
+Reads the next bit field of a stream, scales it into its range and advances the stream by the field width.
+
+Parameters:
+
+- `stream`: Bit address of the stream, advanced by the call.
+- `range`: Start, span and bit width of the field.
+
+Returns: The decoded value.
 
 ### Polytrak2_ReadQuantizedStreamValue
 

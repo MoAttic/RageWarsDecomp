@@ -71,7 +71,7 @@ struct GameSessionState {
     char pad18[0xCAC - sizeof(MessageList)];
     Settings580 settings;
     char pad122C[0x1278 - 0x122C];
-    char reserved1278[4]; /* GameSession.clockPaused owns this word. */
+    char padClockPaused[4]; /* GameSession.clockPaused owns this word. */
     char pad127C[0x1284 - 0x127C];
     GameRules rules[1];
 };

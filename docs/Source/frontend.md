@@ -32,7 +32,13 @@ No docblock yet.
 static inline s32 slotRes(s32 id);
 ```
 
-No docblock yet.
+Converts a resource id of this screen to the one of the version built. Relative to the US ids, DE subtracts 4 and EU X adds 4.
+
+Parameters:
+
+- `id`: Resource id in the US builds.
+
+Returns: Resource id in this build.
 
 ### Frontend_CreateSlotSelectionMenu
 
@@ -140,7 +146,15 @@ Behavior:
 static inline void Frontend_ApplyVideoConfig(int a,int b,int c,int d,int e);
 ```
 
-No docblock yet.
+Stores the five video options.
+
+Parameters:
+
+- `a`: Dither filter switch.
+- `b`: Antialiasing switch.
+- `c`: Variant bit of the video mode.
+- `d`: Texture filter override.
+- `e`: Texture perspective override.
 
 ### Frontend_ApplyHudReferenceViewport
 
@@ -148,7 +162,11 @@ No docblock yet.
 static inline void Frontend_ApplyHudReferenceViewport(s32 *videoMode);
 ```
 
-No docblock yet.
+Applies a video mode: stores its size as the HUD reference and sets the mode and viewports.
+
+Parameters:
+
+- `videoMode`: Six words with the size and the viewport of the mode.
 
 ### Frontend_ApplyVideoMode
 

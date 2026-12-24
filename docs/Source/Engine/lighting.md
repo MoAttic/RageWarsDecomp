@@ -271,7 +271,13 @@ Returns: 1 when any accepted box has flagBA set, otherwise 0.
 static inline f32 clampIntensity(f32 c);
 ```
 
-No docblock yet.
+Clamps a light intensity to the range from 5 to 255.
+
+Parameters:
+
+- `c`: Intensity.
+
+Returns: The clamped intensity.
 
 ### Lighting_ApplyVertexColors
 
@@ -296,7 +302,12 @@ Parameters:
 static inline void clampLitColor(u8 *dest, LitVertex *vertex);
 ```
 
-No docblock yet.
+Clamps a vertex color to the range from 30 to 225 per channel and stores it as bytes.
+
+Parameters:
+
+- `dest`: Receives red, green and blue.
+- `vertex`: Lit vertex.
 
 ### Lighting_BuildLitModel
 

@@ -5,7 +5,6 @@
 /* Menu state seed block: seventeen zero words followed by a six-word tail. The zeros are the
    runtime's cleared fields; the tail words are cartridge settings — small numbers on eu, eu-x and
    us-rev1, and packed text or values on de, eu and us. */
-extern RestsmpControllerStateAndEventWordsLayout872 g_smpControllerStateAndEventWords;
 #elif defined(VERSION_EU)
 RestsmpControllerStateAndEventWordsLayout873 g_smpControllerStateAndEventWords = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },

@@ -18,7 +18,7 @@ None.
 static inline void sync_rect(void);
 ```
 
-No docblock yet.
+Emits a pipeline sync unless one was already sent for this batch.
 
 ### emit_rect
 
@@ -26,7 +26,12 @@ No docblock yet.
 static inline void emit_rect(unsigned int w0, unsigned int w1);
 ```
 
-No docblock yet.
+Appends a raw command to the display list.
+
+Parameters:
+
+- `w0`: First command word.
+- `w1`: Second command word.
 
 ### emitTextureState_rect
 
@@ -34,7 +39,11 @@ No docblock yet.
 static inline void emitTextureState_rect(s32 on);
 ```
 
-No docblock yet.
+Appends a texture command that turns sampling on or off with both scale factors at 0x8000, which is 1.0.
+
+Parameters:
+
+- `on`: Nonzero to turn sampling on.
 
 ### beginFrame_rect
 
@@ -42,7 +51,7 @@ No docblock yet.
 static inline void beginFrame_rect(void);
 ```
 
-No docblock yet.
+Emits the first pipeline sync of a batch and marks it as sent.
 
 ### Rect_DrawRect
 

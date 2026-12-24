@@ -149,6 +149,11 @@ typedef struct SoundEnvelopeControl {
 
 
 
+/**
+ * Reads the attenuation table for a pan angle, which is symmetric around zero.
+ * @param panAngle Angle in table steps, of either sign.
+ * @return The attenuation of the angle.
+ */
 static inline s32 lookupPanValue(s32 panAngle) {
     if ((f32)panAngle < 0.0f) return g_voiceAttenuationTable[-panAngle];
     return g_voiceAttenuationTable[panAngle];
@@ -265,6 +270,11 @@ void Channel_InitializeVoiceMix(Voice *voice, SoundDescriptor *control, s32 voic
 /* Spatial mix and runtime envelope controls embedded in a sound voice. */
 
 /* Converts the attenuated level to a volume and applies it, scaled, to the voice sound. */
+/**
+ * Applies a level to the sound of a voice after truncating it and scaling it by the voice's volume.
+ * @param voice Voice whose sound is changed.
+ * @param level Attenuated level.
+ */
 static inline void apply_volume(AudioVolumeVoice *voice, f32 level) {
     GameAudioContext *outputContext;
     ALSndPlayer *outputSound;
@@ -545,11 +555,24 @@ void Channel_UpdateDistancePitchFactor(Emitter *emitter) {
 
 /* Ramps a voice pitch toward its target, interpolates the pitch curve and applies its scaled value to the context channel. */
 
+/**
+ * Selects the sound of a slot on its player.
+ * @param context Context that holds the player and its slots.
+ * @param slot Slot to select.
+ * @return The sound player.
+ */
 static inline char *selectChannel(VoicePitchChannelContext *context, s32 slot) {
     alSndpSetSound(context->channels, context->slots[slot]);
     return context->channels;
 }
 
+/**
+ * Scales a pitch by the voice's motion factor and pitch scale and sets it on the sound of a slot.
+ * @param context Context that holds the player and its slots.
+ * @param slot Slot whose sound is changed.
+ * @param value Unscaled pitch.
+ * @param view Voice that supplies the two factors.
+ */
 static inline void apply(VoicePitchChannelContext *context, s32 slot, f32 value, ViewChannelUpdateVoicePitch *view) {
     char *channel = context->channels;
 
@@ -698,12 +721,12 @@ void Channel_UpdateVoicePlayback(ViewChannelUpdateVoicePlayback *view) {
         ids = (SoundBankState *)&context->font;
         alSndpDeallocate(context->list, ids->slots[view->slot]);
         ids->slots[view->slot] = -1;
-        view->reserved38 = 0;
-        view->reservedC = -1;
-        view->reserved8 = -1;
+        view->voicePriority = 0;
+        view->secondaryKey = -1;
+        view->primaryKey = -1;
         view->trackId = -1;
-        view->reserved3A = -1;
-        view->reservedB4 = -1;
+        view->channel = -1;
+        view->clearedAfterContext = -1;
         return;
     }
     if (view->tracked != 0) {
@@ -972,14 +995,14 @@ void Audio_InitializeVoiceRecord(void *voiceRecord, int owner, int slotIndex) {
     slot->secondaryKey = -1;
     slot->primaryKey = -1;
     slot->channel = -1;
-    slot->reserved40 = -1;
+    slot->clearedBeforePosition = -1;
     slot->reservedWordB4 = -1;
     slot->context = (GameAudioContext *)owner;
     slot->soundHandleIndex = slotIndex;
     slot->priority = 0;
     slot->resetWord = 0;
-    slot->reserved58 = 0;
-    slot->reserved5C = 0;
+    slot->clearedAfterDistanceMode = 0;
+    slot->clearedBeforeEnvelope = 0;
     slot->flags = 0;
     slot->releasePending = 0;
     slot->reservedWordBC = 0;
@@ -1038,11 +1061,11 @@ void Audio_InitializeVoicePool(s32 *voicePool, s32 ownerAddress) {
         rec->primaryKey = negone;
         rec->channel = (s16)negone;
         rec->priority = 0;
-        rec->reserved40 = negone;
+        rec->clearedBeforePosition = negone;
         rec->resetWord = 0;
         rec->attenuation = initialScale;
-        rec->reserved58 = 0;
-        rec->reserved5C = 0;
+        rec->clearedAfterDistanceMode = 0;
+        rec->clearedBeforeEnvelope = 0;
         rec->reservedFloat34 = initialScale;
         rec->flags = 0;
         rec->releasePending = 0;

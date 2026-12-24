@@ -12,6 +12,7 @@
 #include "Gobjinst/gameobject_movetoxzkeepheight.h"
 #include "Scene/scene_findtrackedactors.h"
 #include "Engine/session.h"
+#include "Ai/ai_functions.h"
 
 /* Runs a computer player's engagement timer: while the countdown is positive it rerolls the
    wait as the config's base at 8 plus a random share (scale g_timedActionWaitRandomScale) of its spread
@@ -893,8 +894,6 @@ f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b);
 
 struct CNavData_t;
 
-extern void Portal_SearchPath(CNavData *, NavigationSearchNode *);
-
 /**
  * Collects the neighbor nodes of a node in one link direction and sorts them by distance to the preferred node.
  * @param graph Navigation graph holding the links.
@@ -1530,12 +1529,6 @@ update_neighbor:
         current->open = 2;
     }
 }
-
-extern CNavData g_navigationGraph;
-
-
-
-
 
 /**
  * Reports whether a link type is traversable in both directions (types 1, 4 and 7).

@@ -72,7 +72,13 @@ Returns: zero.
 static inline s32 tabRes_menuAnimatetaboptionsmenu(s32 id);
 ```
 
-No docblock yet.
+Converts a resource id of this screen to the one of the version built. Relative to the US ids, DE subtracts 10 and EU X adds 4.
+
+Parameters:
+
+- `id`: Resource id in the US builds.
+
+Returns: Resource id in this build.
 
 ### Menu_AnimateTabOptionsMenu
 

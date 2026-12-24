@@ -308,7 +308,7 @@ void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed) 
     event.device = device;
     event.kind = 1;
     event.control = control;
-    event.reserved08 = 0;
+    event.clearedAfterControl = 0;
     event.pressed = pressed != 0;
     event.x = 0;
     event.y = 0;
@@ -331,7 +331,7 @@ void Controller_SendControllerStickEvent(s16 device, s32 stickX, s32 stickY) {
     m.control = 354;
     m.x = stickX * 100;
     m.device = device;
-    m.reserved08 = 0;
+    m.clearedAfterControl = 0;
     m.pressed = 0;
     m.y = stickY * 100;
     m.z = 0;

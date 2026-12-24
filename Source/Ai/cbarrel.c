@@ -16,6 +16,7 @@
 #include "Engine/Audio/audio.h"
 #include "Gobjinst/gameobject_loadmodel.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ai/cbarrel.h"
 
 typedef struct CAIMovementInfo {
     CVector3 first;
@@ -366,17 +367,6 @@ LevelActor *Cbarrel_SelectCombatTarget(LevelActor *actor, Tracker *tracker, s32 
 
 struct Cursor;
 
-
-
-
-extern void InstHdr_CopyActorPositionAndModel(LevelActor *levelActor, CVector3 pos, CVector3 *outPos, s32 *outRoom, s32 copyFlags, s32 copyMode);
-
-extern f32 Graphu64_GetHorizontalAngle(CVector3 *direction);
-extern void Graphu64_AddVec3(CVector3 *result, CVector3 *left, CVector3 *right);
-extern void Graphu64_SubtractVectors(CVector3 *result, CVector3 *left, CVector3 *right);
-
-
-
 /**
  * Places the goal beside a kind 7 target, pushed away from the anchor by both actor radii and a clearance.
  * @param actor Actor that approaches.
@@ -550,8 +540,6 @@ void Cbarrel_ResolveTrackGoal(LevelActor *actor, Tracker *tracker, s32 boost, Ba
 /* 80213ED4_4.CPP */
 /* Picks an actor's target (the tracked enemy when the aim point is chosen, else the nearest permitted target from Cbarrel_SelectCombatTarget), classifies it into one of eight kinds, and fills the target record with the kind, target, height difference, position, direction and distance, both in full and flattened to the horizontal plane. */
 
-
-extern void Graphu64_SubtractVectors(CVector3 *, CVector3 *, CVector3 *);
 /**
  * Classifies a target into one of eight kinds from the tracker state and the target's definition and controller.
  * @param self Actor that classifies.
@@ -1432,10 +1420,6 @@ f32 Barrel_GetSignedAngleToPoint(void *actor, CVector3 point) {
     return -angle;
 }
 
-#if defined(VERSION_US)
-extern const float g_barrelFlaggedEffectRandomRanges[];
-#endif
-
 /**
  * Adds a yaw delta to the actor and wraps it.
  * @param actor Actor to turn.
@@ -1768,10 +1752,6 @@ s32 g_barrelPrimaryFlagSoundTable[64] = {
     0x40000000, 2200,
     0x80000000, 2200,
 };
-#endif
-
-#if defined(VERSION_US_REV1)
-extern const float g_barrelFlaggedEffectRandomRanges[4];
 #endif
 
 /* Retained data for this translation unit. */

@@ -83,7 +83,7 @@ struct ResourceNodePair {
  */
 typedef struct ResourceLockState {
     s32 slot;
-    u8 reserved4[0xB98 - 4];
+    u8 padBeforeWaitQueue[0xB98 - 4];
     OSMesgQueue waitQueue;
 } ResourceLockState;
 extern struct CachedResource *Cache_RequestPairedResource(s32 cacheContext, s32 key, struct CachedResource *first, struct CachedResource *second, s32 mode, void *owner, void *tag, void *spare, s32 async);

@@ -1,5 +1,6 @@
 #include "Common/weapon_special_fire.h"
 #include "Common/weapon_screen_message_operations.h"
+#include "Weaponshake/weaponshake.h"
 
 /**
  * Advances one shake axis: tracks the peak, decays the values, and advances or decays its angle and amplitude by mode.

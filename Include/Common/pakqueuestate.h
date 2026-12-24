@@ -11,7 +11,7 @@ struct ControllerProfile;
  */
 typedef struct PakQueueState {
     s8 status;
-    char reserved1[7];
+    char padBeforeQueue[7];
     OSMesgQueue queue;
 } PakQueueState;
 

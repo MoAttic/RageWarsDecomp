@@ -44,7 +44,7 @@ struct SelectionTextLoadApplyArtsendTextureOverride {
  */
 typedef struct FrontendInputSelector {
     u8 mode;
-    u8 reserved1;
+    u8 unusedAfterMode;
     u8 primaryButton;
     u8 secondaryButton;
 } FrontendInputSelector;

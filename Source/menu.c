@@ -142,7 +142,12 @@ const unsigned int k_widgetOffsetWord[1] = {
 };
 #endif
 
-/* Resource ids of this screen are numbered per version: de -10, eu-x 4 relative to us. */
+/**
+ * Converts a resource id of this screen to the one of the version built. Relative to the US ids, DE subtracts 10
+ * and EU X adds 4.
+ * @param id Resource id in the US builds.
+ * @return Resource id in this build.
+ */
 static inline s32 tabRes_menuAnimatetaboptionsmenu(s32 id) {
 #if defined(VERSION_DE)
     return id - 10;

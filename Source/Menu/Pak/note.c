@@ -23,9 +23,20 @@
    exists it reads the state of each of the 16 notes through osPfsFileState (osPfsFileState),
    retrying a failure once and clearing the cached note when it does not exist (5), then reads the
    free space through osPfsFreeBlocks into the buffer on success and returns that result. */
+/**
+ * Finds the file system record of a Controller Pak.
+ * @param ch Controller channel.
+ * @return The file system record.
+ */
 static inline void *pak27_noteCreateandwritenote(s32 ch) {return &g_controllerPakFileSystems[ch];}
 
 
+/**
+ * Uppercases a file name in place and encodes it in the pak font. A character the font lacks becomes 0.
+ * @param dst Receives the font codes.
+ * @param src Name to encode.
+ * @param n Number of characters.
+ */
 static inline void Note_EncodeUppercaseFilename_noteCreateandwritenote(u8 *dst, u8 *src, s32 n) {
     s32 i;
     s32 j;
@@ -300,8 +311,13 @@ s32 g_controllerPakFilenameAlphabetTrailingWords[8] = {
     -1, 0,
 };
 
-/* Inline copy of Note_DecodeNoteText: decodes the n pak font codes at src into dst as text (codes from
-   0x42 up become '~', leading zero codes blanks), trims trailing blanks and terminates dst. */
+/**
+ * Inline copy of Note_DecodeNoteText: decodes pak font codes into text. Codes from 0x42 up become '~', leading zero
+ * codes become blanks, trailing blanks are trimmed and the text is terminated.
+ * @param src Font codes.
+ * @param dst Receives the text.
+ * @param n Number of codes.
+ */
 static inline void Pak_DecodeNoteName_noteReadnoteinfo(u8 *src, u8 *dst, s32 n) {
     s32 i;
     u8 *p;
@@ -337,6 +353,14 @@ static inline void Pak_DecodeNoteName_noteReadnoteinfo(u8 *src, u8 *dst, s32 n) 
    company code, reads it back into a temporary buffer through an inlined note read, and stops when
    the bytes compare equal or deletes the note through Note_DeleteNote and retries, returning the
    write result. */
+/**
+ * Reads a Controller Pak note into a buffer through a scratch block rounded up to whole 256 byte pages.
+ * @param ch Controller channel.
+ * @param file_no Note number.
+ * @param dst Receives the data.
+ * @param size Number of bytes wanted.
+ * @return The file system result, or -2 when the pak is not ready.
+ */
 static inline s32 Note_ReadFileIntoBuffer_noteReadnoteinfo(s32 ch, s32 file_no, void *dst, s32 size) {
     s32 result;
     s32 blocks;
@@ -485,9 +509,13 @@ s32 Note_SaveNote(s32 ch, s32 size, void *data, u8 *name, u8 *ext, u8 *code) {
     return result;
 }
 
-/* Inline copy of Note_GetNoteGameName: points *gameName at note's encoded game name in the cached
-   directory of channel's pak and returns 0, or returns -2 (leaving *gameName untouched) unless that
-   pak is ready. */
+/**
+ * Inline copy of Note_GetNoteGameName: finds a note's encoded game name in the cached pak directory.
+ * @param channel Controller channel.
+ * @param note Note number.
+ * @param gameName Receives the address of the name. It is left alone when the pak is not ready.
+ * @return 0, or -2 when the pak is not ready.
+ */
 static inline s32 Pak_PeekNoteGameName_noteReadnoteinfo(s32 channel, s32 note, u8 **gameName) {
     if (g_controllerPakChannelStates[channel] != 3) {
         return -2;

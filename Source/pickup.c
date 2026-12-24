@@ -21,7 +21,14 @@
 #include "Camera/camera.h"
 #include "Engine/Audio/T2soundelement/sound_context_control.h"
 
-/* Each lookup returns the record of its pickup definition table whose id matches, or null when none does. */
+/**
+ * Finds the record with an id in a pickup definition table.
+ * @param table First record of the table.
+ * @param count Number of records.
+ * @param size Size of a record in bytes.
+ * @param id Id to find.
+ * @return The record, or null when no id matches.
+ */
 static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32 id) {
     PowerupIdEntry *entry;
     s32 i;
@@ -38,7 +45,10 @@ static inline PowerupIdEntry *find_handler(char *table, s32 count, s32 size, s32
 }
 
 /**
- * Returns whether a player actor can use the pickup: never for non-players or disabled actors; always during a team round when the model says so; otherwise by the pickup's definition table. A power-up is usable when the actor's team matches a special model id, or its slot is free while the two states 3 and 7 are not both in use. A weapon is usable on those teams or while below the ammo capacity level. A health item is usable while the actor's health is below its maximum. Any ammo item is usable. A special item is usable unless it is item 0xBD6.
+ * Returns whether a player actor can use the pickup, by the rule of the definition table that holds the pickup.
+ * @note In frag tag the bonus player can use any pickup. A powerup needs a special model id, or a free slot while
+ * keys 3 and 7 are not both in use. A weapon needs a special model id or room below the ammo capacity. A health
+ * item needs health below the maximum. Any ammo item is usable, and so is any special item but 0xBD6.
  * @param prop Pickup object being tested.
  * @param actor Actor that wants to collect it.
  * @return 1 when the actor can use the pickup, otherwise 0.
@@ -673,8 +683,12 @@ typedef struct PowerupEntry {
     s16 ammoCount; /* 0x10 */
     s32 (*handle)(struct Player *player, struct PowerupEntry *entry); /* 0x14 */
 } PowerupEntry;
-/* Pickup feedback: flash the player's view, post the entry's message in the current language,
-   play its sound at the player and raise its event. */
+/**
+ * Announces a powerup: flashes the player's view, posts the entry's message in the current language, plays its
+ * sound at the player and raises its event.
+ * @param player Player that took the powerup.
+ * @param entry Powerup definition.
+ */
 static inline void announcePowerup(struct Player *player, PowerupEntry *entry)
 {
     u8 **text = entry->text;
@@ -688,7 +702,10 @@ static inline void announcePowerup(struct Player *player, PowerupEntry *entry)
     if (event) SoundElement_PlayDialogGroup(event);
 }
 /**
- * Powerup pickup handler (g_pickupPowerupDefinitions rows). A powerup the player already holds, or any pickup in a tag match by a player not on one of the g_playerSpecialModelIds teams, only gives the pickup feedback. Otherwise the powerup takes weapon key 3 or 7, whichever no action slot uses yet (none free: refused, returns 0); outside tag matches it becomes the pending weapon. Then the feedback plays and the entry's ammunition is added. Returns 1 when taken.
+ * Takes a powerup: it gets weapon key 3 or 7, whichever no action slot uses yet, and its ammunition is added. A
+ * powerup the player already holds only gives the pickup feedback.
+ * @note For the bonus player of a tag match the powerup does not become the pending weapon, and a held powerup only
+ * counts as held for the g_playerSpecialModelIds teams.
  * @param player Player that collects the pickup.
  * @param entry Powerup definition.
  * @return 1 when taken, otherwise 0.
@@ -967,6 +984,9 @@ void Pickup_TryCollectActor(void *actor, void *pickup) {
 /**
  * Apply an effect descriptor's optional setup, resource, sound, and callback.
  * @behavior The pickup adds its ammo type when it names one, and the player sees the screen flash, message, sound and dialog.
+ * @param player Player that collects the ammunition.
+ * @param pickupEntry Ammunition definition.
+ * @return Always 1.
  */
 s32 Pickup_ApplyAmmo(void *player, void *pickupEntry) {
     void *resource;
@@ -1006,6 +1026,9 @@ s32 Pickup_ApplyAmmo(void *player, void *pickupEntry) {
 /**
  * Advance a timed effect and apply its optional resource, sound, and callback.
  * @behavior A living player gains the pickup's health up to the maximum, and the pickup feedback plays only when health was added.
+ * @param player Player that collects the health.
+ * @param pickup Health definition.
+ * @return 1 when a living player gained health, otherwise 0.
  */
 s32 Pickup_ApplyHealth(void *player, void *pickup) {
     s32 result;
@@ -1059,6 +1082,9 @@ s32 Pickup_ApplyHealth(void *player, void *pickup) {
 /**
  * Apply an accumulating effect descriptor and its optional payloads.
  * @behavior The pickup adds to the player's health fraction, and each 100 gives a respawn life up to nine, then the feedback plays.
+ * @param player Player that collects the life points.
+ * @param pickup Life point definition.
+ * @return Always 1.
  */
 s32 Pickup_ApplyLifePoints(void *player, void *pickup) {
     void *resource;
@@ -1168,6 +1194,9 @@ s32 Pickup_ApplyPowerup(Player *player, PowerupIdEntry *pickup, LevelActor *effe
 /**
  * Apply a three-channel effect descriptor and its optional payloads.
  * @behavior The three ammo channels of the bundle are added to the player and the feedback plays.
+ * @param player Player that collects the bundle.
+ * @param ammoBundle Bundle with three ammunition amounts.
+ * @return Always 1.
  */
 s32 Pickup_ApplyAmmoBundle(Player *player, AmmoBundleDefinition *ammoBundle) {
     void *resource;
@@ -1232,6 +1261,10 @@ void *Pickup_FindBonusEntry(s32 bonusId) {
 /**
  * Apply optional resource, sound, and callback effects for an actor.
  * @behavior A pickup flashes the actor's camera, shows its message, plays its sound at the actor and starts its dialog.
+ * @param recipientActor Player that collected the pickup.
+ * @param resource Message text, or null for none.
+ * @param sound Sound to play, or 0 for none.
+ * @param callback Dialog group to play, or 0 for none.
  */
 void Pickup_ShowFeedback(void *recipientActor, void *resource, s32 sound, s32 callback) {
     if (((Player *)recipientActor)->camera != 0) {
@@ -1289,6 +1322,7 @@ s32 Pickup_ToggleEffectAndFlash(Player *actorView) {
 /**
  * Return the one status used by callers.
  * @behavior The item update step reports success and changes nothing.
+ * @return Always 1.
  */
 int Pickup_HandleItemUpdate(void) {
     return 1;
@@ -1338,22 +1372,10 @@ s32 Pickup_ClassifyMenuCode(s32 menuCode) {
 }
 #endif
 
-#if defined(VERSION_DE)
-extern unsigned int k_pickupMaximumColorComponentWord[1];
-#endif
-
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const float g_specialPickupShieldDurationEu[2] = {
     1.2e+02f, 1.2e+02f,
 };
-#endif
-
-#if defined(VERSION_EU)
-extern PickupTrailingTextEu g_audioDiskTransferLinkTable;
-#endif
-
-#if defined(VERSION_EU_X)
-extern char k_OvlsceneLoadsceneresourcesEncodedWords[4];
 #endif
 
 #if defined(VERSION_EU_X)
@@ -2728,10 +2750,6 @@ PickupTrailingTextEuX g_pickupTrailingRodataEuX = {
         0x00800000, 0x00000000,
     },
 };
-#endif
-
-#if defined(VERSION_US_REV1)
-extern unsigned int s_mattText[1];
 #endif
 
 #if defined(VERSION_US_REV1)

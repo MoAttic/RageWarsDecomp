@@ -1,5 +1,6 @@
 #include "Common/menu_screen_elements.h"
 #include "menu.h"
+#include "Ui/smos_screen_events.h"
 
 /**
  * Sends an event to the descendants of a screen tree node, left then right, and then to the node itself when it is a valid element, restoring the handled flag.

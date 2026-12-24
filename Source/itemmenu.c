@@ -6,6 +6,11 @@
 
 /* Steps a four-item toggle menu: counts frames, and once ItemMenu_IsSelectedEntryActive allows input opens the menu on button 0x20 or, on release, closes it after running the selected item's select callback (toggling it when that reports 1, or directly when it has none); each frame it settles every item's bounce animation toward zero, toggles the selected item off when an enabled item's update callback fails, advances the blink counter twice, and then either finishes opening, finishes closing, or moves the selection through ItemMenu_AdvanceSelection on buttons 0x100 and 0x200. Toggling an item starts its bounce at +5 with the current frame and its restore values, or at -5 when switching off. */
 
+/**
+ * Switches a menu item on or off. An item that turns on starts its transition now and gets its restore values back.
+ * @param menu Item menu with the frame counter.
+ * @param item Item to switch.
+ */
 static inline void toggle(CItemMenu *menu, CItem *item) {
     if ((item->state = !item->state) != 0) {
         item->transitionStep = 5;
@@ -83,6 +88,10 @@ void ItemMenu_UpdateToggleMenu(CItemMenu *menu, Player *input) {
 
 /* Clears a record: its four 0x38-byte entries through an inline per-entry clear, its two leading
    flag bytes and trailing words, and sets the word at 0xE6 to -5. */
+/**
+ * Clears one menu item: its state, active mark, generation and transition.
+ * @param e Item to clear.
+ */
 static inline void clearEntry(CItem *e) {
     e->state = 0;
     e->active = 0;
@@ -92,6 +101,12 @@ static inline void clearEntry(CItem *e) {
 }
 
 /* Soft-resets the game: checks the "systembootdone" marker (copied from s_systembootdoneText and zero-padded with the memset XPlus_FillMemory) through SetN64_CompareByteStrings (recording the result in g_systemBootMarkerComparison and re-arming it through SetN64_CopyString_Itemmenu), and on a cold boot copies the resident code and data back from the cartridge word by word after each PI idle wait, then clears the BSS from g_graphicsTaskYieldBuffer to g_runtimeHeapStart, in both passes skipping the marker, its flag and, when not cold booting, the preserved save, settings and pad regions; finally reinitialises through osInitialize and SetN64_StartSessionThreads. */
+/**
+ * Decides whether a soft reset may clear an address. The boot marker always survives, and a warm boot also keeps
+ * the settings, snapshots and other session records.
+ * @param address Address of the word.
+ * @return 1 when it may be cleared, otherwise 0.
+ */
 static inline s32 isRestorable(u32 address) {
     if (address >= (uintptr_t)&g_systemBootMarker && address < (uintptr_t)&g_systemBootMarker + 16) {
         return 0;

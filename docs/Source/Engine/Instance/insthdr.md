@@ -36,7 +36,13 @@ No docblock yet.
 static inline s32 is_held(char *obj);
 ```
 
-No docblock yet.
+Reads the held flag of a player.
+
+Parameters:
+
+- `obj`: Actor to read.
+
+Returns: The held flag, or 0 when the actor is not a player.
 
 ### Insthdr_BuildActorGroundRotation
 

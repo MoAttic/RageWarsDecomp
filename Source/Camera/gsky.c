@@ -17,6 +17,8 @@
 #include "Common/resourcelockstate.h"
 #include "Common/frontend_clock_state.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Camera/gsky.h"
+#include "Common/weapon_marker_and_profile_views.h"
 
 /* Stores its parameters into the camera's view-input fields, then refreshes the camera's ground reference and picks its surface value from the ground under it. */
 
@@ -1269,8 +1271,6 @@ void Sky_InitializeLensFlareState(LensFlareEffectState *effectState) {
 }
 
 /* 80238670.CPP */
-extern s32 g_hudReferenceViewportWidth;
-extern Gfx *g_displayListCursor;
 /**
  * Draws a chain of up to seven flare sprites from a screen position toward the screen center, fading with the distance from the edge.
  * @param actor Clip view that supplies the hidden flag.
@@ -1351,10 +1351,6 @@ void Sky_DrawLensFlare(GameplayCamera *actor, f32 x, f32 y, f32 intensity, s32 s
 }
 
 /* The lens sources are the effect owner's group list at +0xFC14. */
-
-extern void Onscrn_SetupSpriteMode(s32);
-extern s32 Geometry_SetModePreset(s32);
-
 
 /**
  * Projects a world point through the view projection to screen pixel coordinates.

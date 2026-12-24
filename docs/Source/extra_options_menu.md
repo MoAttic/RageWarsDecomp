@@ -32,7 +32,7 @@ Returns: Always 0.
 s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 eventValue, s32 eventContext);
 ```
 
-Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_extraOptionsEventCodes, an actor kind at g_extraOptionsActorKinds and a handler at g_extraOptionsEventCallbacks: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero.
+Dispatches an event through this file's handler table. The first row with the event code and the actor's kind, or the wildcard kind 0x7530, receives all five arguments.
 
 Behavior:
 
@@ -47,6 +47,8 @@ Parameters:
 - `eventContext`: Third event argument.
 
 Returns: The handler's result, or 0 when no row matches.
+
+Note: The rows are 12 bytes long. They hold the event at g_extraOptionsEventCodes, the kind at g_extraOptionsActorKinds and the handler at g_extraOptionsEventCallbacks.
 
 ---
 

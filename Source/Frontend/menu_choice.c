@@ -406,9 +406,6 @@ s32 Frontend_DispatchPlayModeEvent(void *eventTarget, s32 event, s32 itemId, s32
 /* unit FRONTEND.CPP */
 #if defined(VERSION_US)
 /* The US addresses of three callbacks; the other slots keep the older addresses the US data still holds. */
-extern char addrLow_Timer_FormatPreviewDottedTriple_us[];
-extern char addrLow_Pak_FormatOperationChannelLabel_us[];
-extern char addrLow_Initial_OpenDialogWithControllerPak_us[];
 struct {
     unsigned int words0[1724];
     float floats1[1];

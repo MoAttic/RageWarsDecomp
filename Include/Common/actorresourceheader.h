@@ -16,19 +16,19 @@ typedef struct ActorResourceHeader {
  * @behavior Variable stride record of model section 5. Holds the parent bone, render flags and event mask read by Gastate.
  */
 typedef struct ModelBoneRecord {
-    u8 reserved0[0x64];
+    u8 padBeforeParent[0x64];
     s8 parent;
     u8 flags;
-    u8 reserved66[6];
+    u8 padBeforeEventMask[6];
     u32 eventMask;
 } ModelBoneRecord;
 /**
  * @behavior Bone twist state used by the impact twist solver. Holds the ancestor count, the ancestor bone chain at 0x14 and the solver state.
  */
 typedef struct ActorBoneTwistState {
-    u8 reserved0[0x12];
+    u8 padBeforeCount[0x12];
     s8 count;
-    u8 reserved13;
+    u8 unusedAfterCount;
     s8 ancestorBones[32];
     s8 state;
 } ActorBoneTwistState;
@@ -173,7 +173,7 @@ extern void Gobjinst_EuropeExtendedAlternateNoOperation(void);
  * @behavior Section five of an actor frame resource. Holds the render mode byte at offset 0x6E.
  */
 struct ActorFrameMetadata {
-    u8 reserved0[0x6E];
+    u8 padBeforeRenderMode[0x6E];
     u8 renderMode; /* 0x6E */
 };
 

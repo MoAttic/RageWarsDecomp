@@ -86,13 +86,13 @@ struct Shared_Game {
             s32 threePlayerLayout;
         };
         struct {
-            u8 reserved20[0xB0];
+            u8 padBeforePlayerSettings[0xB0];
             Shared_PlayerSettingsRecord playerSettings[8];
             u8 resolution;
             u8 language;
-            u8 reserved582[0x32];
+            u8 padBeforeState[0x32];
             s32 state;
-            u8 reserved5B8[0x14];
+            u8 padBeforeSimpleObjectsPaused[0x14];
             s32 simpleObjectsPaused; /* +0x5CC: g_simpleObjectPauseState */
             s32 playerSpawnSelector; /* +0x5D0: g_playerSpawnSelector */
             s32 unusedSpawnWord; /* +0x5D4: no function reads it */
@@ -100,7 +100,7 @@ struct Shared_Game {
         };
     };
     /* origin/legacy shared/game.h retains the complete 0xCAC-byte game record. */
-    u8 reserved688[0xCAC - 0x688];
+    u8 padToRecordEnd[0xCAC - 0x688];
 };
 extern struct Shared_Game g_gameSettings;
 

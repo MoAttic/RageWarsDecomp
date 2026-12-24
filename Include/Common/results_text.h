@@ -13,6 +13,8 @@ struct Shared_Game;
 static inline struct Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }
+/* Syra's name pointer, the name table word at +0x34, is a variable of its own: the original reads it by its own address. */
+extern int g_syraName;
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* PAL builds keep one text per language, chosen by the game settings. */
 #define RESULTS_LANGUAGE (currentGame()->language)

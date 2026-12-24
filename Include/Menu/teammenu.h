@@ -111,7 +111,7 @@ struct TeamMenu {
     s32 subState;
     f32 open;
     s32 reset;
-    u8 reserved10[4];
+    u8 padBeforeSpin[4];
     f32 spin;
     s32 count;
     TeamMenuSlot slots[4];

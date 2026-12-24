@@ -15,6 +15,7 @@
 #include "Camera/camera.h"
 #include "Ai/Player/player_updatefragtagselection_data_player_updatefragtagselection_data.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Ai/cteamselect.h"
 
 /**
  * Draws the weapon wheel icons at their view positions, highlighting the selected slot and dimming weapons without ammo.
@@ -925,8 +926,6 @@ void Cteamselect_UpdateTeamChoiceInput(char *menu, void *player) {
         ((TeamMenu *)(menu))->hover = result;
     }
 }
-
-extern const char s_selectTeamText[12];
 
 /* Both copies of these fractions flank the selected slot scale and its table.
  * The fourth word varies with the image and is outside the three floats. */

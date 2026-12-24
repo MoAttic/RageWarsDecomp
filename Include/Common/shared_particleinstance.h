@@ -273,7 +273,7 @@ struct Shared_Particle {
     s32 *ownerId; /* 0x130: shared effect reference counter */
     struct LevelActor *target;
     s32 handle;
-    s32 reserved13C; /* 0x13C: cleared when allocating an effect */
+    s32 clearedOnSpawn; /* 0x13C: cleared when allocating an effect */
     f32 time;
     f32 frame;
     f32 lifetime;

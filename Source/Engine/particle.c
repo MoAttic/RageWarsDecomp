@@ -106,6 +106,11 @@ reset_state:
 }
 
 
+/**
+ * Reads the sideways sprite offset of a particle. A particle that draws a model has none.
+ * @param actor Particle to read.
+ * @return The horizontal offset.
+ */
 static inline f32 offset_x(Shared_Particle *actor) {
     if (actor->desc->renderModel != 0) {
         return 0.0f;
@@ -113,6 +118,11 @@ static inline f32 offset_x(Shared_Particle *actor) {
     return actor->rot.x;
 }
 
+/**
+ * Reads the upward sprite offset of a particle. A particle that draws a model has none.
+ * @param actor Particle to read.
+ * @return The vertical offset.
+ */
 static inline f32 offset_y(Shared_Particle *actor) {
     if (actor->desc->renderModel != 0) {
         return 0.0f;
@@ -246,7 +256,18 @@ void Particle_UpdateSineMotion(Shared_Particle *particle, f32 amplitudeScale) {
 
 /* PARTICLE_UPDATETYPEDMOTION.CPP */
 
+/**
+ * Scales a direction into an impulse.
+ * @param input Direction.
+ * @param scale Strength of the impulse.
+ * @param out Receives the impulse.
+ */
 static inline void makeImpulse(CVector3 *input,f32 scale,CVector3 *out){Graphu64_ScaleVector(out,input,scale);}
+/**
+ * Adds an impulse to a velocity.
+ * @param v Velocity, changed in place.
+ * @param impulse Impulse to add.
+ */
 static inline void addImpulse(CVector3 *v,CVector3 *impulse){Graphu64_AddVec3(v,v,impulse);}
 /**
  * Steers a particle toward the nearest sound or tracking point.
@@ -381,8 +402,6 @@ block_21:
 #define FIELD(type, base, off) (*(type *)((char *)(base) + (off)))
 #endif
 
-
-struct EffectSystem; struct Shared_Particle; extern void Particle_Release(struct EffectSystem *owner, struct Shared_Particle *releasedEffect);
 /* Steers a homing particle (sound 0x8AC) at its target, or straight ahead when it has none: keeps its loop
  * sound alive, drops the target after g_homingParticleSteeringStartTime seconds, ends the particle when it gets close enough,
  * otherwise turns the direction toward the target by a blend rate chosen from the turn angle and age,
@@ -586,6 +605,11 @@ void Particle_SteerToward(Shared_Particle *particle, CVector3 *goal) {
 
 
 
+/**
+ * Tests whether a particle is of type 2, 86, 273 or 294, the first group of the collision report.
+ * @param actor Particle to test.
+ * @return 1 when it belongs to the group, otherwise 0.
+ */
 static inline s32 is_group_a(Shared_Particle *actor) {
     switch (actor->inst.type) {
         case 2:
@@ -597,6 +621,11 @@ static inline s32 is_group_a(Shared_Particle *actor) {
     return 0;
 }
 
+/**
+ * Tests whether a particle is of type 5, 6, 7, 9, 17, 19, 26, 257 or 272, the second group of the collision report.
+ * @param actor Particle to test.
+ * @return 1 when it belongs to the group, otherwise 0.
+ */
 static inline s32 is_group_b(Shared_Particle *actor) {
     switch (actor->inst.type) {
         case 5:
@@ -613,6 +642,11 @@ static inline s32 is_group_b(Shared_Particle *actor) {
     return 0;
 }
 
+/**
+ * Tests whether a particle is of type 8, 13 or 18, the third group of the collision report.
+ * @param actor Particle to test.
+ * @return 1 when it belongs to the group, otherwise 0.
+ */
 static inline s32 is_group_c(Shared_Particle *actor) {
     switch (actor->inst.type) {
         case 8:
@@ -1063,19 +1097,7 @@ static inline f32 Particle_GetPlayerTargetDistanceSquared(Shared_Particle *parti
 
 /* Picks an animation slot from a global mode, then plays the slot's effect, spawns its object at the owner or a fixed position, plays its sound, and flags the owner. */
 
-
-struct EffectSystem; struct Shared_Particle; extern void Particle_Release(struct EffectSystem *owner, struct Shared_Particle *releasedEffect);
 /* Picks an animation slot from a global mode, then plays the slot's effect, spawns its object at the owner or a fixed position, plays its sound, and flags the owner. Adapted from Particle_HandleMaterialContact, with the slot chosen by a switch on g_particleContactMode (the extra case below 7 that shares the default body is needed for the decision tree; its value is not recoverable), the constant triple, one argument, the dropped Graphu64_ScaleVector call, and the final test changed. */
-
-
-
-
-
-
-
-struct Triangle; extern s32 Region_TestPolygonSlopeFlag(struct Triangle *polygon);
-
-
 
 /* Per-frame step of one live particle: sizes its culling box, resolves target hit and death, grows and spins it,
  * applies influence to nearby players, then runs the move and collision passes. */
@@ -1663,6 +1685,12 @@ int InstHdr_UsesDefaultDefinitionHandling(struct LevelActor *source);
 #include "Engine/Instance/gobjinst.h"
 
 
+/**
+ * Fixes a particle to the actor it struck by storing its position and direction in the space of the struck bone.
+ * @param particle Particle to attach.
+ * @param transform Transform of the bone, or null to read the actor's own matrix.
+ * @param action Surface action. Action 2 makes type 86 move against its direction.
+ */
 static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform, s32 action) {
     f32 localTransform[16];
     f32 inverse[16];
@@ -1687,6 +1715,11 @@ static __inline__ void attachParticle(Shared_Particle *particle, f32 *transform,
 }
 #if defined(VERSION_DE)
 /* This cartridge routes type 0x129 through its surface-contact event. */
+/**
+ * Runs the surface contact event of a particle: its contact effect, its child particle and its sound, each when the
+ * descriptor names one.
+ * @param actor Particle that touched a surface.
+ */
 static inline void Particle_DispatchSurfaceContact(Shared_Particle *actor) {
     struct Shared_ParticleDesc *desc;
     s32 event;
@@ -2574,6 +2607,12 @@ struct Shared_AnimInfo;
 
 
 
+/**
+ * Tests whether geometry hides a particle from a view by moving a probe from the camera to the particle.
+ * @param particle Particle to test.
+ * @param view View that looks at it.
+ * @return Nonzero when something is in the way.
+ */
 static inline s32 Particle_IsSpriteOccluded(Shared_Particle *particle, GameplayCamera *view) {
     Shared_ParticleInstance *inst;
     s32 hit;
@@ -2594,6 +2633,11 @@ static inline s32 Particle_IsSpriteOccluded(Shared_Particle *particle, GameplayC
     return hit;
 }
 
+/**
+ * Chooses the view mode of a particle whose descriptor has flag 0x2000000.
+ * @param particle Particle to draw.
+ * @return 2 when the particle has flag 2, 1 for others in sprite view mode 2, otherwise 0.
+ */
 static inline s32 Particle_GetSpriteViewMode(Shared_Particle *particle) {
     s32 mode = 0;
 
@@ -2607,6 +2651,12 @@ static inline s32 Particle_GetSpriteViewMode(Shared_Particle *particle) {
     return mode;
 }
 
+/**
+ * Divides a sprite size by a view scale and keeps it from going negative.
+ * @param value Sprite size.
+ * @param div Divisor of the view.
+ * @return The scaled size, or 0 for a negative one.
+ */
 static inline s32 Particle_GetNonnegativeScaledSpriteSize(f32 value, f32 div) {
     return (value < 0.0f) ? 0 : (s32)((s32)value / div);
 }
@@ -2980,10 +3030,22 @@ void Particle_RecycleReleasedEffects(EffectSystem *recycleSystem) {
 #else
 #endif
 
+/**
+ * Picks a random count from zero up to a limit.
+ * @param range Highest count.
+ * @return The count, or 0 when the limit is zero.
+ */
 static inline s32 effect_spawn_random_count(s32 range) {
     return range != 0 ? Graphu64_NextRandom() % (range + 1) : 0;
 }
 
+/**
+ * Finds a live effect of an owner.
+ * @param list Effect list to search.
+ * @param ownerId Address that identifies the owner.
+ * @param entry Descriptor to match, or null to accept any.
+ * @return The effect, or null when there is none.
+ */
 static inline Shared_Particle *effect_spawn_find_owned(IntrusiveList *list, void *ownerId, Shared_ParticleDesc *entry) {
     Shared_Particle *effect;
 
@@ -3004,6 +3066,13 @@ static inline Shared_Particle *effect_spawn_find_owned(IntrusiveList *list, void
     return 0;
 }
 
+/**
+ * Takes a free particle for a priority list. When none is free it releases the last particle of the first list, up
+ * to its own, that has one.
+ * @param sys Effect system.
+ * @param index Priority list that receives the particle.
+ * @return The particle, or null when none could be freed.
+ */
 static inline Shared_Particle *effect_spawn_allocate(EffectSystem *sys, u8 index) {
     Shared_Particle *effect;
     IntrusiveList *list;
@@ -3031,6 +3100,13 @@ static inline Shared_Particle *effect_spawn_allocate(EffectSystem *sys, u8 index
     return effect;
 }
 
+/**
+ * Aims a new effect at its target and fixes it to the target's bone when the target names one.
+ * @param effect Effect to aim.
+ * @param aimTarget Target with its position, team and matrix index.
+ * @param vel Receives the velocity.
+ * @param sourceType Type of the source that spawned the effect.
+ */
 static inline void effect_spawn_aim(Shared_Particle *effect, EffectTarget *aimTarget, CVector3 *vel, s32 sourceType) {
     MatrixF targetMtx;
     MatrixF targetInv;
@@ -3318,7 +3394,7 @@ s32 Particle_SpawnEffectGroup(EffectSystem *sys, void *source, void *owner, s32 
                     (*refCount)++;
                 }
                 effect->target = (LevelActor *)followTarget;
-                effect->reserved13C = 0;
+                effect->clearedOnSpawn = 0;
                 effect->flags = (effect->flags & ~0xE600) | (spawnFlags | extra);
                 bits = &effect->model;
                 layer = 0;
@@ -3609,6 +3685,12 @@ void Particle_MarkCrowdedActor(s32 particleContext, Shared_Particle *actor, Shar
 /* Frees a particle: runs its end hook (and its swoosh teardown when it has swooshes), hands its dynamic light back to
  * g_dynamicLightPool, drops one owner count, unlinks it from its active list onto the free list and, when flagged, from the
  * draw list. */
+/**
+ * Frees a particle: runs its end effects, returns its swooshes and light, drops its owner's count and moves it to
+ * the free list.
+ * @param world Effect system.
+ * @param p Particle to free.
+ */
 static __inline__ void Particle_Free(EffectSystem *world, Shared_Particle *p) {
     Particle_FinishActorEffects(p);
     if (p->ribbonReferenceCount) {
@@ -4131,30 +4213,6 @@ s32 Particle_HasKindTwoEntry(Shared_ParticleInstance *obj) {
     return 0;
 }
 
-
-
-
-
-
-
-
-
-struct EffectSystem; struct Shared_Particle; extern void Particle_Release(struct EffectSystem *owner, struct Shared_Particle *releasedEffect);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /**
  * Handles a particle reaching a player.
  *
@@ -4230,24 +4288,6 @@ void Particle_EncodeRenderLayer(Shared_Particle *actor, s32 *renderFlags) {
 }
 
 /* PARTICLE_RELEASEOWNERLISTONEEFFECTS.CPP */
-
-
-
-
-
-
-
-
-
-
-
-
-
-struct EffectSystem; struct Shared_Particle; extern void Particle_Release(struct EffectSystem *owner, struct Shared_Particle *releasedEffect);
-
-
-
-
 
 /* Apply resource indices and dispatch the optional object effect. */
 
@@ -5522,6 +5562,13 @@ void Particle_MarkNearbyObjects(s32 particleContext, Shared_Particle *center, Sh
 
 /* Checks object proximity through type-specific handlers and marks nearby objects active. */
 
+/**
+ * Wakes every object within 256 units of a particle, except type 0x57.
+ * @param particleContext Unused context word.
+ * @param center Particle at the center.
+ * @param objects Objects to test.
+ * @param count Number of objects.
+ */
 static inline void nearby(s32 particleContext, Shared_Particle *center, Shared_Particle **objects, s32 count) {
  f32 d[3]; s32 i; Shared_Particle *o;
  for(i=0;i<count;i++) {

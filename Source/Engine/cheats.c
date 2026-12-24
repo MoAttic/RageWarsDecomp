@@ -17,7 +17,7 @@ struct {
     unsigned int parameter1;
     struct MenuBuildItemData items1[1];
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;
@@ -451,7 +451,7 @@ unsigned int g_menuPakOptionsZeroTailPadding[1] = {
 struct {
     struct MenuBuildItemData items1[3];
     short type1;
-    unsigned short reserved021;
+    unsigned short unusedAfterType1;
     unsigned int flags1;
     short x1;
     short y1;

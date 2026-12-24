@@ -18,7 +18,11 @@ None.
 static inline void skip_sample_bits(s32 width);
 ```
 
-No docblock yet.
+Drops bits from the sample bit stream and refills it a byte at a time.
+
+Parameters:
+
+- `width`: Number of bits to drop.
 
 ### read_predictor_code
 
@@ -26,7 +30,9 @@ No docblock yet.
 static inline u32 read_predictor_code(void);
 ```
 
-No docblock yet.
+Takes the next predictor code from the control stream.
+
+Returns: Six bits: a 2 bit coefficient pair index and a 4 bit shift.
 
 ### read_scaled_delta
 
@@ -34,7 +40,14 @@ No docblock yet.
 static inline s32 read_scaled_delta(s32 width, s32 shift);
 ```
 
-No docblock yet.
+Takes a signed delta from the sample stream and scales it.
+
+Parameters:
+
+- `width`: Width of the delta in bits.
+- `shift`: Power of two that scales it.
+
+Returns: The scaled delta.
 
 ### Curve_DecodeThreeBitSamples
 

@@ -36,7 +36,7 @@ typedef struct Extra Extra;
 struct Shield {
     char pad0[0x66];
     char effectKind; /* 0x66: impact response variant (4 or 5) */
-    u8 reserved67;
+    u8 unusedAfterEffectKind;
     f32 factor;
 };
 typedef struct Shield Shield;

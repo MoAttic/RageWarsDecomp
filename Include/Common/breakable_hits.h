@@ -78,11 +78,11 @@ struct Lookup;
  * @behavior Holds the definition fields that breakable actor flag setup reads, namely flags, a state callback trigger value and health.
  */
 typedef struct BreakableDefinition {
-    u8 reserved0[0x14];
+    u8 padBeforeFlags[0x14];
     s32 flags;
-    u8 reserved18[8];
+    u8 padBeforeTriggerValue[8];
     s16 triggerValue; /* 0x20: kind-10 state callback result */
-    u8 reserved22[6];
+    u8 padBeforeHealth[6];
     s16 health; /* 0x28 */
 } BreakableDefinition;
 #endif

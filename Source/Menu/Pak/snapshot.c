@@ -159,6 +159,10 @@ void Snapshot_CreateSaveSnapshot(u8 *player) {
 
 /* Inlined into each title lookup: the loop pass merges the two address loads into one hoisted register,
  * which then outranks the loop-hoisted length constants 4 and 2 (a local pointer loses that race). */
+/**
+ * Reads the game settings record.
+ * @return The game settings.
+ */
 static __inline__ Shared_Game *getSettings_snapshotCheckstatusprompt(void) {
     return &g_gameSettings;
 }
@@ -227,6 +231,11 @@ void Snapshot_MarkSaveNotes(Shared_PakMenu *menu) {
     }
 }
 
+/**
+ * Chooses the prompt that names a controller port.
+ * @param channel Address of the channel. An unknown channel gives the first port.
+ * @return The prompt text.
+ */
 static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel) {
     char *result;
     switch (*channel) {
@@ -407,6 +416,12 @@ void Snapshot_BeginProfileLoad(Shared_PakMenu *menu) {
    pak's free space and note count and, when the pak is readable but has no notes or lacks the
    space the save image needs, records the pak as the best candidate if that need beats the
    current score and returns 0; a readable pak with room returns 1 and a read error returns 0. */
+/**
+ * Tests whether one of the sixteen notes of a pak has a game name.
+ * @param name Name to find.
+ * @param channel Controller channel.
+ * @return 1 when a note has the name, otherwise 0.
+ */
 static inline s32 Pak_HasNamedNote_snapshotCheckeuropeansaveavailability(char *name, s32 channel) {
     u8 text[16];
     char *note;
@@ -518,7 +533,12 @@ s32 Snapshot_EvaluateSaveChannel(void *menu, s32 ch, s32 *bestCh, s32 *bestScore
 #define PAK_NOTE_NAME_1 g_pakProfileGameNameFixed
 #define PAK_NOTE_NAME_2 g_pakSnapshotGameNameFixed
 #endif
-/* Timer_FindNextAvailableChannel's scan: from the channel after currentChannel (or 0), the first channel whose probe is not -2; -1 if none. */
+/**
+ * Finds the first channel after the current one whose probe is not -2. This is the scan of
+ * Timer_FindNextAvailableChannel.
+ * @param currentChannel Channel to start after, or -1 to start at channel 0.
+ * @return The channel, or -1 when none answers.
+ */
 static inline s32 Pak_ScanNextChannel_snapshotCheckeuropeansaveavailability(s32 currentChannel) {
     s32 channel = 0;
     s32 attempts;
@@ -683,7 +703,12 @@ void Snapshot_CheckControllerPak(Shared_PakMenu *menu) {
 
 }
 
-/* The channel the pak menu works on: the scanned channel g_introSelectedItem while g_pakUseScannedChannel is set, else the slot's. */
+/**
+ * Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the
+ * menu's owner.
+ * @param menu Pak menu.
+ * @param channel Receives the channel.
+ */
 static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
@@ -810,6 +835,12 @@ void Snapshot_BeginBlockLoad(Shared_PakMenu *menu)
 
 /* Save the small controller-pak record when capacity allows, release the
  * pending resources, and show the channel-specific success/error dialog. */
+/**
+ * Chooses the channel and the player that save the controller record.
+ * @param menu Pak menu.
+ * @param channel Receives the channel.
+ * @return The menu's player, or null while a scanned channel is in use.
+ */
 static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMenu *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;
@@ -819,6 +850,11 @@ static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMe
     return menu->player;
 }
 
+/**
+ * Chooses the prompt that names a controller port.
+ * @param channel Controller channel. An unknown channel gives the first port.
+ * @return The prompt text.
+ */
 static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel) {
     switch (channel) {
     case 0:
@@ -889,13 +925,29 @@ s32 Snapshot_SaveControllerRecord(s32 owner, struct Shared_PakMenu *menu, s32 un
 
 /* The capacity prompt is per release. */
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
+/**
+ * Chooses the text that reports a pak without room for a snapshot in the EU and EU X builds.
+ * @return The prompt text.
+ */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptEu; }
 #else
 #if defined(VERSION_US_REV1)
+/**
+ * Chooses the text that reports a pak without room for a snapshot in the US rev 1 build.
+ * @return The prompt text.
+ */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return g_pakSnapshotCapacityPromptEuX; }
 #elif defined(VERSION_US)
+/**
+ * Chooses the text that reports a pak without room for a snapshot in the US build.
+ * @return The prompt text.
+ */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptUsRevision; }
 #else
+/**
+ * Chooses the text that reports a pak without room for a snapshot in the DE build.
+ * @return The prompt text.
+ */
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void) { return (char *)&g_pakSnapshotCapacityPromptDe; }
 #endif
 #endif
@@ -948,8 +1000,20 @@ s32 Snapshot_SaveSnapshotAndClose(void *owner, Shared_PakMenu *menu, void *event
     return 1;
 }
 
+/**
+ * Tests whether a note's company and game codes are those of this game.
+ * @param company Company code of the note.
+ * @param code Game code of the note.
+ * @return 1 when both match, otherwise 0.
+ */
 static __inline__ s32 pakNoteHasGameId_snapshotSelectnote(u8 *company, u8 *code) { if ((XPlus_StringLength(code) == 4) && (XPlus_StringLength(company) == 2) && (XPlus_CompareStrings(code, rw_pak_game_code(&g_playerViewRenderContext.game)) == 0) && (XPlus_CompareStrings(company, rw_pak_company(&g_playerViewRenderContext.game)) == 0)) return 1; return 0; }
 #define PAK_SNAPSHOT_CHECKSUM_SEED 11
+/**
+ * Tests whether a pak payload has the expected length.
+ * @param data Payload with its header.
+ * @param expected Expected length.
+ * @return 1 when it does, otherwise 0.
+ */
 static __inline__ s32 pakBlockHasSize_snapshotSelectnote(ControllerPakPayload *data, s32 expected) { return data->header.length == expected; }
 /* Reports whether the payload's checksum word (stored after its data) and note byte count match this save. */
 /* Ends a note selection: opens the load-error dialog when the read failed (returns 1), otherwise returns 0. */
@@ -1206,6 +1270,11 @@ show_error:
 #endif
 
 /* Native resident constant storage; absolute access symbols retain their addresses. */
+/**
+ * Computes the pak pages a snapshot needs, including its 1552 byte header.
+ * @param size Size of the snapshot data in bytes.
+ * @return Number of pages.
+ */
 static inline int spaceRequired_snapshotHandlemenuaction(int size) {size += 1552; return Note_BytesToPakPages(size);}
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -1214,6 +1283,12 @@ static inline int spaceRequired_snapshotHandlemenuaction(int size) {size += 1552
 #define PAK_OVERWRITE_NOTE_DIALOG g_pakOverwriteNoteDialogResource
 #endif
 
+/**
+ * Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the
+ * menu's owner.
+ * @param menu Pak menu.
+ * @param ch Receives the channel.
+ */
 static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s32 *ch)
 {
     if (g_pakUseScannedChannel != 0) {
@@ -1223,6 +1298,12 @@ static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s3
     }
 }
 
+/**
+ * Searches the sixteen notes of a pak for a snapshot of this game and clears the overwrite choice first.
+ * @param ch Controller channel.
+ * @param found Receives the note number, or null when it is not wanted.
+ * @return 1 when a snapshot was found, otherwise 0.
+ */
 static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found)
 {
     char name[16];
@@ -1493,6 +1574,11 @@ s32 Snapshot_HandleMenuAction(s32 entry, Shared_PakMenu *menu, s32 unusedEvent)
 #undef PAK_OVERWRITE_NOTE_DIALOG
 
 /* Releases temporary profile buffers and opens the controller-pak prompt for the selected player and channel, labelling the port prompt by channel. */
+/**
+ * Chooses the channel of the note browser: the scanned channel while one is in use, otherwise the port of its slot.
+ * @param menu Note browser.
+ * @param channel Receives the channel.
+ */
 static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *menu, s32 *channel) {
     if (g_pakUseScannedChannel != 0) {
         *channel = g_introSelectedItem;

@@ -428,15 +428,6 @@ const float g_multiplayerNameCursorTuning[2] = {
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 #ifdef VERSION_DE
-extern unsigned int k_LibsnEnumeratememoryrangesEncodedWords[1055];
-#endif
-#if defined(VERSION_DE)
-extern unsigned int g_libsnHostMemoryRanges_LibsnEnumeratememoryrangesData[3];
-#endif
-#endif
-
-#if defined(VERSION_DE) || defined(VERSION_US)
-#ifdef VERSION_DE
 unsigned int k_itemsCopylocalizedplayernamesuffixFragment[8] = {
     0x00435988, 0x00000E0A, 0x00000013, 0x0042F768, 0x00000E08, 0x00000013, 0x0042F8DC, 0x00000E06,
 };
@@ -684,9 +675,6 @@ unsigned int g_VhandlerHandleresourcepagerequestEncodedWordsTriple[3] = {
     0x2EDF001D, 0x83F4FCA0, 0x0302D211,
 };
 #endif
-#endif
-#if defined(VERSION_DE)
-extern unsigned int g_resourcePageRequestEncodedData[93];
 #endif
 
 /* Retained data for this translation unit. */

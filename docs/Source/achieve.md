@@ -18,7 +18,13 @@ None.
 static inline s32 Achieve_CountPlayerAchievements(s32 index);
 ```
 
-No docblock yet.
+Counts the achievements a player has earned.
+
+Parameters:
+
+- `index`: Player profile index.
+
+Returns: Number of set flags among the 50 achievements.
 
 ### Achieve_AwardCharacterCompletionUnlock
 

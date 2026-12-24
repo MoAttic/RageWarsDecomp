@@ -28,7 +28,13 @@ Behavior:
 static inline void edge(CVector3 *out, CVector3 *a, CVector3 *b);
 ```
 
-No docblock yet.
+Computes the edge between two points.
+
+Parameters:
+
+- `out`: Receives the edge.
+- `a`: End point.
+- `b`: Start point.
 
 ### normalize_copy
 
@@ -36,7 +42,12 @@ No docblock yet.
 static inline void normalize_copy(CVector3 *out, CVector3 *in);
 ```
 
-No docblock yet.
+Copies a vector and normalizes the copy.
+
+Parameters:
+
+- `out`: Receives the unit vector.
+- `in`: Vector to copy.
 
 ### Region_GetPolygonUpQuat
 
@@ -118,7 +129,14 @@ Parameters:
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Computes the cross product of a polygon's two edges and keeps it for the last polygon seen. Without a polygon it points up.
+
+Parameters:
+
+- `out`: Receives the product.
+- `node`: Polygon node, or null.
+
+Returns: The output address.
 
 ### Region_ScaleWordsToFloats
 
@@ -220,7 +238,11 @@ Returns: The out pointer.
 static inline void cross_node_edges(Node75 *node);
 ```
 
-No docblock yet.
+Computes the cross product of a polygon's two edges into the region's cached vector.
+
+Parameters:
+
+- `node`: Polygon node.
 
 ### Region_GetPolygonHeight
 
@@ -418,6 +440,8 @@ Parameters:
 - `modelTreeNode`: Model tree node, whose first word is its model id.
 - `height`: Height to store.
 - `modelId`: Model id to match.
+
+Returns: No meaningful value. The function ends without a return statement.
 
 ### Region_ExpandPointBounds
 

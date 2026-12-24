@@ -9,6 +9,11 @@
 /* Upgrades the thirteen weapon levels of player record g_localPlayerProfiles[index] from the number of its 50
    achievement flags Defs_TestBit reports set: every two achievements from 2 raise one more weapon
    to level 2 and, from 28, one more of twelve to level 3, in a fixed weapon order. */
+/**
+ * Counts the achievements a player has earned.
+ * @param index Player profile index.
+ * @return Number of set flags among the 50 achievements.
+ */
 static inline s32 Achieve_CountPlayerAchievements(s32 index) {
     s32 count;
     s32 i;

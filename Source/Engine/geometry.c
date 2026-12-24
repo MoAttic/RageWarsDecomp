@@ -1146,7 +1146,12 @@ void Geometry_DrawVisibleOwnerParts(void **resource, struct Owner104 *owner, s32
     }
 }
 
-/* Returns the node keyed key in the tree under n, or the node a new key would hang from. */
+/**
+ * Searches a key tree.
+ * @param n Root of the tree.
+ * @param key Key to find.
+ * @return The node with the key, or the node a new key would hang from.
+ */
 static inline NodeGeometryGroupModelInstances *find_node(NodeGeometryGroupModelInstances *n, u32 key) {
     NodeGeometryGroupModelInstances *parent = ((void *) 0);
 

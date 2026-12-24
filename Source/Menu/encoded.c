@@ -4,7 +4,11 @@
 #include "Control/control.h"
 #include "Render/setn64_updatefadetransition.h"
 #include "Engine/Audio/T2SoundElement.h"
-/* The unlock bit of a level: an inlined switch whose default (level 0 and level >= 11) is 0x10000; levels 6 and 7 hold swapped bits. */
+/**
+ * Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
+ * @param level Level number.
+ * @return The bit in the unlocked level mask.
+ */
 static inline s32 levelBit(s32 level) {
     s32 bit;
 
@@ -69,6 +73,10 @@ static inline s32 levelBit(s32 level) {
 
 
 /* Choose the first unlocked level, then enable the corresponding widget flags. */
+/**
+ * Finds the first unlocked level.
+ * @return The level number, or -1 when no level is unlocked.
+ */
 static inline s32 firstUnlocked_menuHandleunlockedlevelselection(void) {
     s32 level = 0;
     s32 i;
@@ -474,6 +482,11 @@ struct EncodedCheatText g_encodedCheatTextAndHeaderUs = {
 
 
 
+/**
+ * Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
+ * @param level Level number.
+ * @return The bit in the unlocked level mask.
+ */
 static inline s32 levelBit_encodedHandleunlockedlevelselection(s32 level) {
     s32 bit;
 

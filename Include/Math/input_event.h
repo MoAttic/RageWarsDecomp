@@ -10,7 +10,7 @@ typedef struct input_event {
     s16 device;
     s16 kind;
     s16 control;
-    s32 reserved08;
+    s32 clearedAfterControl;
     s16 pressed;
     s16 x;
     s16 y;

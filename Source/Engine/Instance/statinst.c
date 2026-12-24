@@ -22,6 +22,10 @@
 /* The record is packed into 0x1C bytes: the cell coordinates, the height and the six extents are
  * bytes scaled on the way in, where Statinst_InitializePlacedPropFullRecord_eu's record carries the same quantities as floats. */
 
+/**
+ * Advances the serial number given to placed props and wraps it to the start of its range.
+ * @return The new serial number.
+ */
 static inline s32 advancePropKey(void) {
     s32 next;
 
@@ -135,6 +139,10 @@ void Statinst_InitializePlacedProp(ObjA *prop, PackedPlacedPropDefinition *recor
 
 /* Initialises a placed prop from its record: resets its state and owner, loads its model and caches the squared model radius, builds its rotation from the record's packed quaternion, scale and position into a matrix copied into the object, sets its bounding box either as a fixed cube for flag 0x40 or from the record's six extents through Menu_ExpandFloatHighWord with a half-unit margin, copies the position, links its path segment and takes the next colour key and colour frame. The fixed cube is written through do-while(0) vector macros, which the stores' order needs, and 102.4 is the cartridge's rounded 0x42CCCCCC. */
 
+/**
+ * Advances the serial number given to placed props and wraps it to the start of its range.
+ * @return The new serial number.
+ */
 static inline s32 advancePropKey_statinst_initplacedprop(void) {
     s32 next;
 
@@ -219,6 +227,12 @@ void Statinst_InitPlacedProp(ObjA *prop, PlacedPropRecord *record, s32 owner, ch
 
 /* Draws an owner model with timed descriptor selection and fade setup/reset; a named descriptor-slot reference preserves reload scheduling. */
 
+/**
+ * Picks one of a descriptor's two models: the first for two periods, the second after that.
+ * @param descriptor Animation descriptor with both keys and the period.
+ * @param timer Time within the cycle.
+ * @return Key of the model to draw.
+ */
 static inline int select_key(StaticModelAnimationDescriptor *descriptor, u32 timer) {
     int key;
     if (timer >= (u32)(descriptor->period * 2)) {

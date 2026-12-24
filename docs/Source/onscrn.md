@@ -64,7 +64,9 @@ Behavior:
 static inline f32 fontGlyphWidth(void);
 ```
 
-No docblock yet.
+Finds the glyph width of the selected font, which the advance and the kerning scale follow.
+
+Returns: The width in pixels, or 1 for an unknown font.
 
 ### OnScreen_DrawTextGlyphs
 
@@ -765,7 +767,18 @@ Parameters:
 static inline void rectangle(s32 x0,s32 y0,s32 x1,s32 y1,s32 r,s32 g,s32 b,s32 a);
 ```
 
-No docblock yet.
+Fills a screen rectangle with a color. Corners left of or above the screen move to its edge.
+
+Parameters:
+
+- `x0`: Left edge.
+- `y0`: Top edge.
+- `x1`: Right edge.
+- `y1`: Bottom edge.
+- `r`: Red.
+- `g`: Green.
+- `b`: Blue.
+- `a`: Alpha.
 
 ### OnScreen_UpdateMoverScript
 

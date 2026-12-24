@@ -3,37 +3,16 @@
 #include "Ai/Player/scaled_updatetargetpitch.h"
 #include "Ai/shared_pickupgoalnode.h"
 #include "Ai/Nav/Patrol/patrol.h"
+#include "Scene/scene_findtrackedactors.h"
+#include "Engine/Scene/scene_findtrackedactors.h"
+#include "Behaviour/behaviour.h"
+#include "Ai/nav_symbols.h"
 
 /* Runs a computer player's patrol step: starts its route on the first route of g_world_AchieveUpdateresultsscreen,
    or random roaming (-2) when there are none; once within g_patrolGoalArrivalDistance of its goal node it advances the
    route position (wrapping at the route length) and drops the goal; a dropped goal is then
    taken from the route through Scene_GetPlatformRoutePoint and Portal_FindNearestPointIndex_Patrol, or a random node of g_navigationGraph when
    roaming; finally runs Nav_SteerAlongRoute, Nav_RunBehaviorHandler and Nav_UpdatePlayerSteering. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern CNavData g_navigationGraph;
-
-
-
-extern char *Scene_GetPlatformRoute(void *world, s32 index);
-extern void *Scene_GetPlatformRoutePoint(void *a, s32 b, s32 c);
-struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-
-extern f32 Graphu64_GetPointDistance(f32 *a, f32 *b);
-struct AiController; extern void Nav_SteerAlongRoute(struct AiController *controller);
-extern void Nav_RunBehaviorHandler(void *aiController);
-struct AiController; extern void Nav_UpdatePlayerSteering(struct AiController *controller);
 
 /**
  * Follows the bot's patrol route: advances the route position on arrival, picks the next goal node and runs steering and the behavior handler.

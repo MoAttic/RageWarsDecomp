@@ -1,5 +1,6 @@
 #ifndef ACTOR_ACTOR_H
 #define ACTOR_ACTOR_H
+#include "types.h"
 struct LevelActor;
 struct Dest;
 struct ActorSpawnCallbacks;
@@ -21,4 +22,5 @@ void Actor_InitSpawnedActor(struct LevelActor *source, struct Dest *actor, struc
 #define ACTOR_TABLE_A g_Gobjinst_BuildActorTransformAddressDe
 #define ACTOR_TABLE_B g_Gobjinst_DrawMaskedModelAddressDe
 #endif
+extern u8 ACTOR_TABLE_B[];
 #endif

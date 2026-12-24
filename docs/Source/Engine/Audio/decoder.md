@@ -46,7 +46,13 @@ Returns: The command list cursor after the new commands.
 static inline void Audio_SignExtend(u16 *value, u16 width, s16 signExtend);
 ```
 
-No docblock yet.
+Extends the sign of a packed value over its upper bits.
+
+Parameters:
+
+- `value`: Value to extend in place.
+- `width`: Width of the packed value in bits.
+- `signExtend`: Nonzero when the value is signed.
 
 ### Audio_ReadPackedSamples
 
@@ -76,7 +82,14 @@ Returns: The number of values read.
 static inline s16 Audio_CopyPhrase(DecodePhrase *phrase, u16 *out);
 ```
 
-No docblock yet.
+Copies the samples of a dictionary phrase to the output.
+
+Parameters:
+
+- `phrase`: Phrase to copy.
+- `out`: Output samples.
+
+Returns: Number of samples copied.
 
 ### Audio_DecodeHuffmanSamples
 
@@ -194,7 +207,12 @@ Parameters:
 static inline void interleaveMirrored(f32 *dst, f32 *src);
 ```
 
-No docblock yet.
+Interleaves the front of a block with its mirrored back: even outputs read forward and odd outputs read backward.
+
+Parameters:
+
+- `dst`: Receives 256 values.
+- `src`: Holds 256 values.
 
 ### rotatePairs
 
@@ -202,7 +220,13 @@ No docblock yet.
 static inline void rotatePairs(f32 *data, f32 *a, f32 *b);
 ```
 
-No docblock yet.
+Rotates 128 complex pairs in place, each by its own cosine and sine.
+
+Parameters:
+
+- `data`: Pairs of real and imaginary parts.
+- `a`: Cosine factors.
+- `b`: Sine factors.
 
 ### transformFft
 
@@ -210,7 +234,13 @@ No docblock yet.
 static inline void transformFft(f32 *data, FftTables *tables, s32 sign);
 ```
 
-No docblock yet.
+Runs the complex transform with a table set.
+
+Parameters:
+
+- `data`: Complex samples, transformed in place.
+- `tables`: Size, sine, cosine and order tables.
+- `sign`: Direction of the transform.
 
 ### roundToSample
 
@@ -218,7 +248,13 @@ No docblock yet.
 static inline s16 roundToSample(f32 value);
 ```
 
-No docblock yet.
+Rounds a float to the nearest sample and clamps it to the signed 16 bit range.
+
+Parameters:
+
+- `value`: Value to round.
+
+Returns: The sample.
 
 ### Audio_DecodeTransformBlock
 

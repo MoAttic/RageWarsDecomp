@@ -15,6 +15,11 @@
 #endif
 
 /* Latches g_pakNamePromptAccepted to one when the record's team value is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakNamePromptAccepted. */
+/**
+ * Chooses the channel a pak menu works on.
+ * @param record Pak menu.
+ * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ */
 static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
         return g_introSelectedItem;

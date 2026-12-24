@@ -13,7 +13,12 @@
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1) || defined(VERSION_EU_X) || defined(VERSION_EU) || defined(VERSION_DE)
 
-/* Resource ids of this screen are numbered per version (relative to us): eu-x 4, de -2. */
+/**
+ * Converts a resource id of this screen to the one of the version built. Relative to the US ids, EU X adds 4 and DE
+ * subtracts 2.
+ * @param id Resource id in the US builds.
+ * @return Resource id in this build.
+ */
 static inline s32 unlockRes_menuCreateunlockgatedlistscreen(s32 id) {
 #if defined(VERSION_EU_X)
     return id + 4;

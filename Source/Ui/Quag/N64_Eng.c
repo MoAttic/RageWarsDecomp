@@ -444,14 +444,7 @@ s32 N64Eng_FreeNumericWidget(void *allocation) {
 /* bytes live in the preceding array */
 #endif
 
-#if defined(VERSION_DE)
-extern char g_N64engData[12];
-#endif
-
 #if !(defined(VERSION_US_REV1))
-#if defined(VERSION_DE)
-extern NumericWidgetEventTable g_engDispatchNumericWidgetEventWords;
-#endif
 #if defined(VERSION_EU)
 NumericWidgetEventTable g_engDispatchNumericWidgetEventWords = {
     {
@@ -502,14 +495,6 @@ NumericWidgetEventTable g_engDispatchNumericWidgetEventWords = {
 #endif
 #endif
 
-#if defined(VERSION_US_REV1)
-extern EventHandlerRecord g_numericWidgetEventIds_StorageWords[9];
-#endif
-
-
-
-
-
 #if !(defined(VERSION_DE))
 const char k_InitfrontendmenusData[23] =
     "..\\DATA\\TScredData.exp\000";
@@ -521,12 +506,4 @@ s32 g_tsmosFloatWordTable[4] = { 0, 0, 0, 1 };
 
 #if defined(VERSION_EU_X)
 s32 g_tsmosUpdateFrontendWritable[4] = { 0, 0, 0, 1 };
-#endif
-
-#if defined(VERSION_US_REV1)
-extern char g_N64engEncodedTextWords[12];
-#endif
-
-#if defined(VERSION_US_REV1)
-extern char s_petrText[4];
 #endif

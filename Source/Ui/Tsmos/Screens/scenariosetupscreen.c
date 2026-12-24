@@ -1,5 +1,4 @@
 #include "Engine/Audio/T2SoundElement.h"
-extern float g_scenarioPreviewOffsetY;
 #include "Ui/Tsmos/Screens/scenariosetupscreen.h"
 #include "Common/menulistscreen.h"
 #include "Render/rangenode.h"
@@ -1730,7 +1729,6 @@ void ScenarioSetup_InitResultModelPreview(void) {
 }
 
 #if defined(VERSION_US_REV1)
-extern char *g_resultsSingleLapsPluralFormat;
 unsigned int g_scenarioSetupLabelRecord[3] = {
     0x00000000, 0xFFFFFFEC, (unsigned int)&g_resultsSingleLapsPluralFormat,
 };

@@ -166,19 +166,48 @@ void Track_BuildWeightedSpline(s32 count, CVector3 *points, f32 *weights, Spline
 
 #endif
 
-/* A nonnull source is copied into the new pack section; null reserves it. */
+/**
+ * Appends a section to a resource pack.
+ * @param pack Pack to extend.
+ * @param source Bytes to copy, or null to only reserve the section.
+ * @param size Size of the section.
+ * @return Address of the section.
+ */
 static inline char *packAppend_trackLoadtracksequence(Pack *pack,const void *source,s32 size) { return Polytrak2_AppendOutputPackSection(pack,source,size); }
 
+/**
+ * Computes the size of a spline record with two sets of nine word nodes and its 48 byte header.
+ * @param left Nodes of the first set.
+ * @param right Nodes of the second set.
+ * @return Size in bytes.
+ */
 static inline s32 splineRecordSize_trackLoadtracksequence(s32 left,s32 right) { s32 a=left*9,b=right*9; return (b+a)*4+48; }
 
+/**
+ * Lowers a time to another one when that is earlier.
+ * @param dest Time to lower.
+ * @param src Time to compare.
+ */
 static inline void minTime_trackLoadtracksequence(f32 *dest,f32 *src) {
     if(*dest>*src)*dest=*src;
 }
 
+/**
+ * Raises a time to another one when that is later.
+ * @param dest Time to raise.
+ * @param src Time to compare.
+ */
 static inline void maxTime_trackLoadtracksequence(f32 *dest,f32 *src) {
     if(*dest<*src)*dest=*src;
 }
 
+/**
+ * Stores one time in three places.
+ * @param a First time.
+ * @param b Second time.
+ * @param c Third time.
+ * @param t Time to copy.
+ */
 static inline void setTimes_trackLoadtracksequence(f32 *a,f32 *b,f32 *c,f32 *t) {
     *a=*t;
     *b=*t;
@@ -627,8 +656,24 @@ void Track_DrawLetterboxBands(void) {
 #undef MENU_CLAMP_PIXEL
 #undef MENU_CLAMP_HEIGHT
 
+/**
+ * Converts a float to an unsigned word, setting the top bit for a value a signed word cannot hold.
+ * @param v Value to convert.
+ * @param limit Two to the 31.
+ * @return The unsigned word.
+ */
 static inline u32 toUnsigned_trackDrawtrackoverlay(f32 v,f32 limit) { u32 result; if(!(limit<=v)) result=(u32)(s32)v; else { v-=limit; result=(u32)(s32)v; result|=0x80000000U; } return result; }
+/**
+ * Converts the unsigned overlay width to a float.
+ * @param v Width.
+ * @return The width as a float.
+ */
 static inline f32 unsignedWidth_trackDrawtrackoverlay(u32 v) { f64 d=(s32)v; if((s32)v<0)d+=g_trackOverlayWidthUnsignedBias; return (f32)d; }
+/**
+ * Converts the unsigned overlay height to a float.
+ * @param v Height.
+ * @return The height as a float.
+ */
 static inline f32 unsignedHeight_trackDrawtrackoverlay(u32 v) { f64 d=(s32)v; if((s32)v<0)d+=g_trackOverlayHeightUnsignedBias; return (f32)d; }
 /**
  * Draws the color overlay of a cinema sequence.

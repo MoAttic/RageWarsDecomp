@@ -88,6 +88,14 @@ Behavior:
 
 - The match setup menu opens.
 
+Parameters:
+
+- `owner`: Unused owner.
+- `menuOwner`: Message list that owns the menu.
+- `menuContext`: Menu to allocate.
+
+Returns: Always 1.
+
 ### Initial_ProbeMenuControllerPak
 
 ```c
@@ -131,6 +139,13 @@ Marks dialog's inner record's byte tag via Control_EnableControllerPak_Cmenuprof
 Behavior:
 
 - The pak of the dialog's port is switched on, and the pak enabled dialog opens for that player.
+
+Parameters:
+
+- `owner`: Unused owner.
+- `dialog`: Dialog context with the player and the controller slot.
+
+Returns: Always 1.
 
 ### Initial_OpenDialogAfterTimerReset
 
@@ -198,6 +213,13 @@ Clears or sets bit 24 of item's record's flags depending on how many of Control_
 Behavior:
 
 - Multiplayer is greyed out when fewer than two controllers are connected, and offered when two or more are.
+
+Parameters:
+
+- `owner`: Unused owner.
+- `item`: Menu item that offers multiplayer.
+
+Returns: Always 0.
 
 ### Initial_OpenLocalPlayerSetup
 

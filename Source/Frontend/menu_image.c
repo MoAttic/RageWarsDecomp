@@ -5,6 +5,7 @@
 #include "Render/rangenode.h"
 #include "Scene/cache_allocateresourceat.h"
 #include "Engine/Audio/T2SoundElement.h"
+#include "Frontend/menu_image.h"
 
 /* unit MENU_IMAGE.CPP */
 /**

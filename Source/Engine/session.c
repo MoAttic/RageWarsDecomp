@@ -626,12 +626,6 @@ void SetN64_UpdateEffectMotionAndBounds(EffectSlot *effect)
 
 /* 8028FD2C_12.CPP */
 
-
-struct ObjB; extern void Simple_DrawCachedModel(struct ObjB *obj);
-
-
-
-
 /**
  * Unlink an active node and return it to the global free list.
  *
@@ -1244,9 +1238,17 @@ void SetN64_InitFrameRing(RenderState *state) {
 
 
 /* The game settings record and its round counters. */
+/**
+ * Reads the game settings record.
+ * @return The game settings.
+ */
 static inline Shared_Game *currentGame(void) {
     return &g_gameSettings;
 }
+/**
+ * Reads the round counters of the game settings.
+ * @return The round counters.
+ */
 static inline CGameStatus *gameStatus(void) {
     return &g_gameSettings.counters;
 }
@@ -3161,10 +3163,6 @@ const char g_buildDateTimeText[21] =
 #endif
 #endif
 
-#if defined(VERSION_US_REV1)
-extern const char g_buildTimestampText[21];
-#endif
-
 /* SETN64_UPDATEFRAMETIMING_DATA.CPP */
 
 
@@ -3204,18 +3202,6 @@ s32 g_schedHandleretraceWords[6] = {
     0, 0, 0, 20, 0, 0,
 };
 #endif
-#if defined(VERSION_EU_X)
-
-extern char g_schedHandleretraceTailBytesEuX[19];
-#endif
-#if defined(VERSION_EU)
-
-extern unsigned char g_schedHandleretraceTailBytesEu[19];
-#endif
-#if defined(VERSION_DE)
-
-extern unsigned char g_schedHandleretraceTailBytesDe[19];
-#endif
 
 /* PARTICLE_DRAWRENDERLIST_DATA.CPP */
 #if defined(VERSION_DE) || defined(VERSION_EU) || defined(VERSION_EU_X) || defined(VERSION_US_REV1)
@@ -3235,22 +3221,6 @@ s32 g_particleRenderFrameState[3] = {
 /* SCENE_FINDTRACKEDACTORS.CPP */
 
 /* SCENE_14.CPP */
-
-
-
-
-
-
-
-
-
-extern void Scene_ReleaseCachedLevelData(Shared_World *world);
-
-
-
-
-
-
 
 struct EffectSlotPool; struct Shared_World;
 
@@ -3300,9 +3270,6 @@ EngineSessionHandlers g_schedHandleRspCompletionSessionHandlers[21] = {
 #endif
 #endif
 #if defined(VERSION_US_REV1)
-
-
-extern char addrLow_SetN64_DrawFullscreenBackdrop[];
 EngineSessionHandlers g_initialSessionHandlers[21] = {
     { (EngineSessionCallback)((u32)SetN64_InitializeFrontendScreenState - 0x80000000u), (EngineSessionCallback)((u32)SetN64_ExitSessionAndDisablePaks - 0x80000000u), (EngineSessionCallback)((u32)SetN64_DrawRoundTimeoutSession - 0x80000000u) },
     { (EngineSessionCallback)((u32)SetN64_ResetSceneForIntro - 0x80000000u), (EngineSessionCallback)((u32)SetN64_AdvanceIntroForMemorySize - 0x80000000u), (EngineSessionCallback)((u32)SetN64_DrawIntroBackdrop - 0x80000000u) },
@@ -3414,11 +3381,6 @@ const float literals_SetN64_StartRound[1] = {
 
 /* S_BURSTETEXT.CPP */
 
-
-#if defined(VERSION_US_REV1)
-extern char s_bursteText[12];
-#endif
-
 #if defined(VERSION_US_REV1)
 /* A word (read as a word by its users) followed by three bytes; packed so the object stays 7 bytes. */
 struct {
@@ -3437,7 +3399,6 @@ float g_resumeSessionUnitScale[3] = {
     1.0f, 1.0f, 1.0f,
 };
 
-extern unsigned int g_resumeSessionZero[1];
 #endif
 
 /* Retained data for this translation unit. */

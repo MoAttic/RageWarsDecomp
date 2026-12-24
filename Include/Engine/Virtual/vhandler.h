@@ -41,9 +41,9 @@ struct RegionDesc {
  * @behavior Holds the thread state, the TLB slot, and the message and address of the page fault it waits on.
  */
 typedef struct ResourcePageThread {
-    u8 reserved0[0x12]; s16 state;
-    u8 reserved14[3]; u8 slot;
-    u8 reserved18[0x108]; u32 message, address;
+    u8 padBeforeState[0x12]; s16 state;
+    u8 padBeforeSlot[3]; u8 slot;
+    u8 padBeforeMessage[0x108]; u32 message, address;
 } ResourcePageThread;
 
 /**
@@ -52,7 +52,7 @@ typedef struct ResourcePageThread {
  * @behavior Holds the source address, the byte size, the page number, the page mapping, the waiting thread and the TLB slot of the page.
  */
 typedef struct ResourcePageJob {
-    u32 reserved0; u8 *source; u32 size;
+    u32 unusedBeforeSource; u8 *source; u32 size;
     u16 page; u8 reservedE[2];
     struct ResourcePageMapping *mapping;
     struct ResourcePageThread *thread;

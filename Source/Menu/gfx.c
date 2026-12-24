@@ -8,6 +8,9 @@
 #include "Menu/gfx.h"
 #include "Menu/gfx.h"
 
+/**
+ * Emits a pipeline sync unless one was already sent for this batch.
+ */
 static inline void sync_rect(void) {
     Gfx *cmd;
 
@@ -18,6 +21,11 @@ static inline void sync_rect(void) {
     }
 }
 
+/**
+ * Appends a raw command to the display list.
+ * @param w0 First command word.
+ * @param w1 Second command word.
+ */
 static inline void emit_rect(unsigned int w0, unsigned int w1) {
     Gfx *cmd;
 
@@ -26,12 +34,18 @@ static inline void emit_rect(unsigned int w0, unsigned int w1) {
     cmd->words.w1 = w1;
 }
 
-/* Appends a G_TEXTURE command that turns texture sampling on or off with both scale factors at 0x8000 (1.0). */
+/**
+ * Appends a texture command that turns sampling on or off with both scale factors at 0x8000, which is 1.0.
+ * @param on Nonzero to turn sampling on.
+ */
 static inline void emitTextureState_rect(s32 on) {
     Gfx *cmd = g_displayListCursor++;
     gSPTexture(cmd, 0x8000, 0x8000, 0, G_TX_RENDERTILE, on);
 }
 
+/**
+ * Emits the first pipeline sync of a batch and marks it as sent.
+ */
 static inline void beginFrame_rect(void) {
     Gfx *g;
 

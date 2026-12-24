@@ -18,7 +18,11 @@ None.
 static inline void Slider_NotifyChanged_slider(Slider *slider);
 ```
 
-No docblock yet.
+Tells the slider geometry and the parent screen that the slider changed.
+
+Parameters:
+
+- `slider`: Slider that changed.
 
 ### Event_HandleSliderMessage
 

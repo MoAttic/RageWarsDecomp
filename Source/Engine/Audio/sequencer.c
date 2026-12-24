@@ -8,6 +8,13 @@
 
 /* Advances streamed music through fade, retry, loading and playback states while updating volume. */
 
+/**
+ * Stores the length of a fade and computes the volume it drops per step.
+ * @param track Track that fades.
+ * @param time Length of the fade.
+ * @param rate Steps per unit of time.
+ * @return Volume change per step.
+ */
 static inline f32 fade_rate(Track *track,f32 time,f32 rate) {track->fadeDuration=time;return (f32)track->fadeStartVolume/(time*rate);}
 /**
  * Runs one frame of the music playback state machine.

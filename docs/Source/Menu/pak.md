@@ -24,7 +24,13 @@ No docblock yet.
 static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text);
 ```
 
-No docblock yet.
+Finds the font that a text's style bits select in the current language.
+
+Parameters:
+
+- `text`: Text with its flags.
+
+Returns: The font. Text without a known style uses the first one.
 
 ### Menu_MeasureMenuText
 
@@ -147,7 +153,13 @@ Parameters:
 static inline s32 menuItemExtraSize_menuDrawmenumodel(MenuBuildItem *definition);
 ```
 
-No docblock yet.
+Finds the private block size of an item. This is the inline copy of Menu_GetMenuItemExtraSize.
+
+Parameters:
+
+- `definition`: Item to build.
+
+Returns: 1152 bytes for type 3, otherwise 0.
 
 ### initializeMenuEntry_menuDrawmenumodel
 
@@ -251,7 +263,13 @@ Parameters:
 static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *text);
 ```
 
-No docblock yet.
+Finds the font that a text entry's style bits select, by the switch of Menu_DrawStyledMenuText.
+
+Parameters:
+
+- `text`: Text with its flags.
+
+Returns: The font. Text without a known style uses the first one.
 
 ### Menu_DrawMenuPanel
 

@@ -106,7 +106,14 @@ Parameters:
 static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes);
 ```
 
-No docblock yet.
+Finds the block that starts a number of bytes after another block.
+
+Parameters:
+
+- `block`: Block to start from.
+- `skipBytes`: Distance in bytes.
+
+Returns: The later block.
 
 ### Heap_AllocateFromFront
 

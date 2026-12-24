@@ -106,6 +106,7 @@ struct PoolFrontendReleaseActiveChunkImages {
     char pad2[6];
     struct ArchiveOwnedImageEntry *entries;
 };
+extern struct PoolFrontendReleaseActiveChunkImages g_frontendResourceFontCount;
 
 struct Style;
 /**

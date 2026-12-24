@@ -21,7 +21,7 @@ struct Player;
 typedef struct AnimationTriggerDefinition {
     s32 flags;
     s32 enabled;
-    s16 reserved8;
+    s16 unusedAfterEnabled;
     s16 animation;
     f32 delayMinimum;
     f32 delayMaximum;
@@ -33,7 +33,7 @@ typedef struct AnimationTriggerDefinition {
  */
 typedef struct AnimationTriggerResource {
     s32 kind;
-    u8 reserved4[0x10];
+    u8 padBeforeTrigger[0x10];
     AnimationTriggerDefinition trigger;
 } AnimationTriggerResource;
 

@@ -18,7 +18,13 @@ None.
 static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record);
 ```
 
-No docblock yet.
+Chooses the channel a pak menu works on.
+
+Parameters:
+
+- `record`: Pak menu.
+
+Returns: The scanned channel while one is in use, otherwise the port of the menu's owner.
 
 ### Pak_FormatPreviewFourDigitValue
 

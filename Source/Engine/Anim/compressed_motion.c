@@ -18,6 +18,12 @@
 
 /* POLYTRAK2_SAMPLEROTATIONTRACK.CPP */
 
+/**
+ * Converts an unsigned word to a float, adding the bias when its top bit is set.
+ * @param value Word to convert.
+ * @param bias Address of the 2 to the 32 bias.
+ * @return The unsigned value as a float.
+ */
 static __inline__ f32 unsignedFloat(u32 value,const f64 *bias) {
     f64 result=(f64)(s32)value;
     if((s32)value<0) result+=*bias;
@@ -756,6 +762,12 @@ s32 Polytrak2_ExpandAnimationTracks(s32 source, AnimationSampleTable *buffer, s3
  * equal to it or a period not above g_motionQuantizedRatePeriodThreshold; otherwise the ratio scaled by g_motionQuantizedRatePeriodThreshold + 4 and rounded up
  * when that stays below the limit g_motionMinimumQuantizedRate, else the ratio scaled by g_motionQuantizedRateFallbackScale rounded up when that
  * stays below the limit, else the amount itself. Rounding up is a static helper. */
+/**
+ * Rounds a float up to a whole number, or truncates it when it does not exceed the floor.
+ * @param x Value to round.
+ * @param floor Limit up to which the value is only truncated.
+ * @return The whole number as a float.
+ */
 static inline f32 round_up(f32 x, f32 floor) {
     s32 i;
 
@@ -825,6 +837,12 @@ typedef struct CAnimCompInfo {
 } CAnimCompInfo;
 
 
+/**
+ * Starts a resource block: stores its section count and first offset and marks every later offset as free.
+ * @param block Block to start.
+ * @param count Number of sections.
+ * @param bytes Offset of the first section.
+ */
 static inline void resource_begin(ResourceBlock *block, s32 count, s32 bytes) {
     s32 i = 1;
     s32 *entry = &block->offset[0];
@@ -837,6 +855,12 @@ static inline void resource_begin(ResourceBlock *block, s32 count, s32 bytes) {
     } while (i <= count);
 }
 
+/**
+ * Reserves the next free section of a resource block and records where the section after it begins.
+ * @param block Block that owns the section.
+ * @param bytes Size of the section.
+ * @return Address of the reserved section.
+ */
 static inline char *resource_reserve(ResourceBlock *block, s32 bytes) {
     s32 count = block->count;
     s32 i = 0;
@@ -857,11 +881,23 @@ loop:
     return (char *)block + block->offset[i];
 }
 
+/**
+ * Reserves the next section of a resource block and fills it from a source when there is one.
+ * @param block Block that owns the section.
+ * @param from Bytes to copy, or null to leave the section unwritten.
+ * @param bytes Size of the section.
+ */
 static inline void resource_copy(ResourceBlock *block, void *from, s32 bytes) {
     char *destination = resource_reserve(block, bytes);
     if (from != 0) Libc_CopyBytes(destination, from, bytes);
 }
 
+/**
+ * Computes the storage of a motion: an aligned offset table and sixteen bytes per channel and frame.
+ * @param channels Number of channels.
+ * @param frames Number of frames.
+ * @return Size in bytes.
+ */
 static inline s32 motion_storage(s32 channels, s32 frames) {
     s32 data = channels * 16;
     s32 offsets = (channels * 4 + 15) & ~7;
@@ -1062,6 +1098,12 @@ void Polytrak2_DecodeCubicSegment(Curve *compressedCurve)
 
 /* Reads one envelope segment from a bitstream, either as raw floats or as scaled table values. */
 
+/**
+ * Moves a compressed curve to the segment that holds a sample and loads that segment's start, length and bit
+ * position.
+ * @param compressedCurve Curve stream to move.
+ * @param sampleIndex Sample to reach.
+ */
 static inline void seek(Stream *compressedCurve, u32 sampleIndex) {
     u32 segmentSampleCounts[64];
     s32 segmentSampleCount;
@@ -1105,6 +1147,12 @@ static inline void seek(Stream *compressedCurve, u32 sampleIndex) {
     }
 }
 
+/**
+ * Evaluates a cubic polynomial.
+ * @param p Coefficients from constant to cubic.
+ * @param t Parameter.
+ * @return The value of the polynomial at the parameter.
+ */
 static inline float evaluate(Poly p,float t) { return p.a + p.b*t + p.c*t*t + p.d*t*t*t; }
 
 /**
@@ -1164,6 +1212,12 @@ float Polytrak2_EvaluateAnimationCurve(Stream *stream, float time) {
     return evaluate(*(Poly *)&stream->coeff[0], time - stream->segmentStartSample);
 }
 
+/**
+ * Writes a bit field into packed words, splitting it over two words when it crosses a boundary.
+ * @param value Value to store, cut to the field width.
+ * @param bitAddress Bit address of the field.
+ * @param width Field width in bits.
+ */
 inline static void write_bits(u32 value, u32 bitAddress, u32 width)
 {
   u32 address;
@@ -1199,6 +1253,12 @@ inline static void write_bits(u32 value, u32 bitAddress, u32 width)
   words->low = (words->low & (~lowMask)) | low;
   words->high = (words->high & (~highMask)) | high;
 }
+/**
+ * Quantizes a float into a range, rounds it and writes it as a bit field.
+ * @param bitAddress Bit address of the field.
+ * @param range Start, span and bit width of the field.
+ * @param value Value to store.
+ */
 static inline void writeQuantized(u32 bitAddress, Polytrak2QuantizationRange range, f32 value) {
     f32 scaled;
     s32 integral;
@@ -1568,6 +1628,12 @@ Polytrak2QuantizationRange Polytrak2_ComputeQuantizationRange(f32 minimumValue, 
 
 /* Quantizes a float into a range's bit width and writes the value into the packed bit words at an address. */
 
+/**
+ * Writes a bit field into packed words, splitting it over two words when it crosses a boundary.
+ * @param value Value to store, cut to the field width.
+ * @param bitAddress Bit address of the field.
+ * @param bitWidth Field width in bits.
+ */
 inline static void write_bits_polytrak2_decodescalarsamples_data(u32 value, u32 bitAddress, u32 bitWidth)
 {
   u32 wordAddress;
@@ -1607,6 +1673,12 @@ inline static void write_bits_polytrak2_decodescalarsamples_data(u32 value, u32 
 
 /* Decodes element elementIndex of a packed bit-field float array into a float scaled into its range. */
 
+/**
+ * Reads a bit field from packed words and scales it into its range.
+ * @param bitAddress Bit address of the field.
+ * @param range Start, span and bit width of the field.
+ * @return The decoded value.
+ */
 static inline f32 decode(s32 bitAddress, Polytrak2QuantizationRange range) {
     s32 shift;
     u32 *word;
@@ -1916,6 +1988,12 @@ void Polytrak2_StoreWordAndTriple(PolytrakWordAndTripleRecord *destination, int 
 
 /* Decodes the next packed bit-field float from a stream record into its range and advances the record's bit address by the field width. */
 
+/**
+ * Reads the next bit field of a stream, scales it into its range and advances the stream by the field width.
+ * @param stream Bit address of the stream, advanced by the call.
+ * @param range Start, span and bit width of the field.
+ * @return The decoded value.
+ */
 static inline f32 decode_polytrak2_readquantizedstreamvalue(u32 *stream, Polytrak2QuantizationRange range) {
     u32 bitAddress;
     u32 *streamPtr;

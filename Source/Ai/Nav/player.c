@@ -87,11 +87,6 @@ void Nav_ResetPlayerState(s32 *state) {
 /* Nav_UpdateComputerPlayerStatus_Player.CPP */
 /* Updates a computer player's brain for the frame: fixes its route start, runs its planner through Scaled_UpdateTargetPitch and its state callback, counts down its cooldown at 0x324, and for a displayed player sets the health meter from its health over the character's maximum (400 for kinds 11 and 12, 300 for 13 and 14, otherwise Player_GetMaxHealth_Player), as a percentage, rescaled for kind 14 by the difficulty g_difficulty; in the tutorial (g_gameSettings.counters) kind 11 also shows the timer and refills its ammunition, then the meter is drawn through OnScreen_SetFirstBarTarget or OnScreen_SetSecondBarTarget; finally it restarts a stalled player (state 0x12) through Scaled_HandlePlayerTimeout. */
 
-
-extern void Scaled_UpdateTargetPitch(Brain *);
-
-
-
 /**
  * Updates a computer player's brain each frame: runs its pitch planner and behavior update, counts down its cooldown, drives the health meter and restarts a stalled player.
  * @param brain AI brain of the player.
@@ -1153,16 +1148,6 @@ f32 Scaled_UpdateDifficultyAimJitter(void *aiController) {
     brain->aim = aim;
     return aim;
 }
-
-#if defined(VERSION_US)
-extern unsigned int k_ScaledUpdatetargetpitchData[1];
-#endif
-
-#if defined(VERSION_EU)
-#if defined(VERSION_EU)
-extern SceneEffectLookupWordsEuEncodedHalfwordsLayout k_SceneEffectLookupWordsEuEncodedHalfwords;
-#endif
-#endif
 
 /* Retained data for this translation unit. */
 

@@ -343,6 +343,12 @@ static inline f32 WrapAngle(f32 angle);
 
 Wrap an angle into [-pi, pi].
 
+Parameters:
+
+- `angle`: Angle in radians.
+
+Returns: The same angle within the range.
+
 ### Graphu64_GetAngleDistance
 
 ```c
@@ -553,7 +559,11 @@ Returns: The result pointer.
 static inline void normalizeProjectionNormal(CVector3 *normal);
 ```
 
-No docblock yet.
+Scales a normal to the projection unit length. A zero vector is left alone.
+
+Parameters:
+
+- `normal`: Normal, changed in place.
 
 ### projectionCross
 
@@ -561,7 +571,13 @@ No docblock yet.
 static inline void projectionCross(CVector3 *normal, CVector3 *a, CVector3 *b);
 ```
 
-No docblock yet.
+Computes the cross product of two vectors.
+
+Parameters:
+
+- `normal`: Receives the product.
+- `a`: First vector.
+- `b`: Second vector.
 
 ### projectionScale
 
@@ -569,7 +585,13 @@ No docblock yet.
 static inline void projectionScale(CVector3 *out, CVector3 *normal, f32 projection);
 ```
 
-No docblock yet.
+Scales a normal by a projection length.
+
+Parameters:
+
+- `out`: Receives the scaled vector.
+- `normal`: Normal to scale.
+- `projection`: Length along the normal.
 
 ### Graphu64_ProjectOntoCrossNormal
 
@@ -598,7 +620,14 @@ Returns: The out pointer.
 static __inline__ CVector3 project(CVector3 *vector, CVector3 *planeNormal);
 ```
 
-No docblock yet.
+Projects a vector onto a plane by removing its part along the normal.
+
+Parameters:
+
+- `vector`: Vector to project.
+- `planeNormal`: Unit normal of the plane.
+
+Returns: The projected vector.
 
 ### Graphu64_ProjectVectorPreservingLength
 
@@ -1501,7 +1530,14 @@ Parameters:
 static inline CVector3 *cross_edges(CVector3 *out, Node75 *node);
 ```
 
-No docblock yet.
+Computes the cross product of a node's two ceiling edges and keeps it for the last node seen. Without a node it is the default ceiling normal.
+
+Parameters:
+
+- `out`: Receives the product.
+- `node`: Collision node, or null.
+
+Returns: The output address.
 
 ### Graphu64_ReturnWithoutWork
 

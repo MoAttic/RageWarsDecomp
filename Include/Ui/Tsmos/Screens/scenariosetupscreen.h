@@ -103,6 +103,7 @@ extern void ScenarioSetup_SortResultsPlayers(void);
 extern void ScenarioSetup_InitResultModelPreview(void);
 s32 ScenarioSetup_OpenResultsScreen(void *root);
 /* Catalogue widget pairs, catalogue event handlers and the per-profile-slot tables the scenario setup screen reads. */
+extern float g_scenarioPreviewOffsetY;
 extern ArenaCatalogueEntry g_scenarioCatalogueWidgetPairs[];
 extern ScenarioCatalogueEventHandler g_scenarioCatalogueEventHandlers;
 

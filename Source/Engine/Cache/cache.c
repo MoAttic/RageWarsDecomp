@@ -109,6 +109,11 @@ void Cache_InitializeResourceCache(s32 cacheContext, s32 count) {
  * from its lists, cleared, and pushed back on the free stack, returning Heap_FreeAllocation's result (0 when no
  * node could be reclaimed). */
 
+/**
+ * Finds an unlocked resource node last used five or more frames ago, searching in list order.
+ * @param recent Receives the first unlocked node that is too recent, when one is met first.
+ * @return The stale node, or null when there is none.
+ */
 static inline CMemEntry *find_stale(CMemEntry **recent) {
     CMemEntry *node;
 
@@ -134,6 +139,12 @@ static inline CMemEntry *find_stale(CMemEntry **recent) {
  * Keep only the caller's 0xC flag bits alongside the node's initial 0x800 flag.
  */
 
+/**
+ * Takes a free resource node, resets it, stamps it with the current frame and puts it at the head of the entry
+ * list.
+ * @param byteCount Allocation flags, of which bits 2 and 3 are kept on the node.
+ * @return The node, or null when the pool is empty.
+ */
 static inline void *pool_alloc(s32 byteCount) {
     struct CMemEntry *cacheEntry;
 
@@ -236,7 +247,7 @@ void Cache_WaitForResourceSlotRelease(s32 slot) {
  * @return The result of freeing the heap block, or 0 when nothing was evicted.
  */
 s32 Cache_EvictResource(s32 cacheContext, s32 evictionMode, s32 keep_recent) {
-    extern CMemEntry **g_resourceFreeNodeStack;
+
     CMemEntry *recent;
     CMemEntry *node;
     s32 result;
@@ -450,7 +461,9 @@ void *Cache_RetainResourceByKey(s32 unusedCache, s32 resourceKey) {
 
 /* CACHE_REQUESTRESOURCE.CPP */
 
-/* Takes the heap lock: the first user passes straight through, later users wait on the manager's lock queue. */
+/**
+ * Takes the heap lock: the first user passes straight through and later users wait on the manager's lock queue.
+ */
 static inline void Cache_LockHeap(void) {
     u32 token = __osDisableInt();
     s32 count = g_resourceHeapLockUsers + 1;
@@ -464,7 +477,9 @@ static inline void Cache_LockHeap(void) {
     }
 }
 
-/* Drops the heap lock and wakes the next waiting user, if any. */
+/**
+ * Drops the heap lock and wakes the next waiting user, if any.
+ */
 static inline void Cache_UnlockHeap(void) {
     u32 token = __osDisableInt();
     s32 count = g_resourceHeapLockUsers - 1;
@@ -478,7 +493,11 @@ static inline void Cache_UnlockHeap(void) {
     }
 }
 
-/* Looks up the load request registered under a key: tests the home bucket first, then follows its collision chain. */
+/**
+ * Looks up the load request registered under a key: the home bucket first, then its collision chain.
+ * @param key Resource key.
+ * @param out Receives the request, or null when the key is not registered.
+ */
 static inline void Cache_FindRequestByKey(u32 key, ResourceLoadRequest **out) {
     ResourceHashEntry *node = g_resourceHashBuckets + (((key << 5) ^ (key >> 1) ^ (key >> 9) ^ (key >> 17)) & g_resourceHashEvenIndexMask);
 
@@ -495,19 +514,31 @@ static inline void Cache_FindRequestByKey(u32 key, ResourceLoadRequest **out) {
     }
 }
 
-/* Adds one reference to a cached resource and marks it referenced. */
+/**
+ * Adds one reference to a cached resource and marks it referenced.
+ * @param node Resource to hold.
+ */
 static inline void Cache_AddResourceReference(CachedResource *node) {
     node->count++;
     node->flags |= 0x100;
 }
 
-/* Records the current frame stamp on a resource and moves it to the head of the recency list. */
+/**
+ * Records the current frame stamp on a resource and moves it to the head of the recency list.
+ * @param node Resource that was used.
+ */
 static inline void Cache_StampResource(CachedResource *node) {
     node->stamp = g_resourceCacheManager.activity.count;
     List_MoveIntrusiveToHead(&g_resourceCacheManager.entries, (s32)node);
 }
 
-/* Takes a resource node and a heap block of the requested size for it; gives the node back and returns 0 when the heap has no room. */
+/**
+ * Takes a resource node and a heap block of the requested size for it, and gives the node back when the heap has no
+ * room.
+ * @param size Size of the block in bytes.
+ * @param flags Allocation flags kept on the node.
+ * @return The node, or null when no node or block was free.
+ */
 static inline CachedResource *Cache_AllocateResourceNode(u32 size, u32 flags) {
     CachedResource *node = Cache_AcquireResourceNodeWithEviction(0, flags);
 
@@ -663,22 +694,37 @@ alreadyLoading:
    members is already in a base register; g_resourceHeapLockUsers is a separate symbol although it lies past the
    members named here, because every reference to it materialises its own address. */
 
+/**
+ * Adds one reference to a cached resource and marks it referenced.
+ * @param node Resource to hold.
+ */
 static inline void addref(CachedResource *node) {
     node->count += 1;
     node->flags |= 0x100;
 }
 
+/**
+ * Records the current frame stamp on a resource and moves it to the head of the recency list.
+ * @param node Resource that was used.
+ */
 static inline void stamp(CachedResource *node) {
     node->stamp = g_resourceCacheManager.activity.count;
     List_MoveIntrusiveToHead(&g_resourceCacheManager.entries, node);
 }
 
+/**
+ * Drops one reference to a cached resource and clears its referenced mark with the last one.
+ * @param node Resource to let go.
+ */
 static inline void unref(CachedResource *node) {
     if (--node->count == 0) {
         node->flags &= ~0x100;
     }
 }
 
+/**
+ * Takes the heap lock: the first user passes and later users wait on the manager's lock queue.
+ */
 static inline void acquire(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers + 1;
@@ -692,6 +738,9 @@ static inline void acquire(void) {
     }
 }
 
+/**
+ * Drops the heap lock and wakes the next waiting user, if any.
+ */
 static inline void release(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers - 1;
@@ -707,6 +756,9 @@ static inline void release(void) {
 
 /* Runs the resource manager thread: waits for messages on its queue g_resourceRequestManager and, under the manager lock, frees the heap for messages 0 and 1, retries or completes a pending load request (flag 8) by unlinking it, draining its node's reference count, releasing an unreferenced node's data and handle, and finishing the request, or otherwise (flag 4) starts it through Cache_FinalizeResourceLoad. The flag 8 path clears its reference loop with an inner do-while, and each branch unlocks itself. */
 
+/**
+ * Takes the heap lock for the manager thread: the first user passes and later users wait on the lock queue.
+ */
 static inline void lock(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers + 1;
@@ -720,6 +772,9 @@ static inline void lock(void) {
     }
 }
 
+/**
+ * Drops the heap lock of the manager thread and wakes the next waiting user, if any.
+ */
 static inline void unlock(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers - 1;
@@ -917,6 +972,11 @@ void Cache_RunResourceCompletionWorker(void *arg) {
 
 /* Activates a load request: moves it from the pending to the active list and, when its node is set, looks its key up in the request hash table; an existing request with lower priority is removed from the table and finished, releasing its node's data and node when nothing else holds them, while an existing request with at least the same priority wins and this request's node is released and the request finished, returning the existing one; otherwise, or after replacing, the request is inserted, owns its node and optionally drops the node's pending reference. The hash lookup and node release are the inline forms of Cache_RetainResourceByKey's lookup and Cache_ReleasePendingResourceEntry. */
 
+/**
+ * Looks up the load request registered under a key: the home bucket first, then its collision chain.
+ * @param key Resource key.
+ * @param out Receives the request, or null when the key is not registered.
+ */
 static inline void find(s32 key, ResourceLoadRequest **out) {
     CacheHashEntry *node = g_resourceHashBuckets + (((key << 5) ^ ((u32)key >> 1) ^ ((u32)key >> 9) ^ ((u32)key >> 17)) & g_resourceHashEvenIndexMask);
 
@@ -934,6 +994,10 @@ static inline void find(s32 key, ResourceLoadRequest **out) {
     }
 }
 
+/**
+ * Unlinks a resource node from the entry and recency lists, clears its flags and returns it to the free node stack.
+ * @param node Address of the node.
+ */
 static inline void release_cache_drawmemoryusage(s32 node) {
     List_RemoveIntrusive(&g_resourceCacheManager.entries, (void *)node);
     if (((CachedResource *)node)->flags & 0x1000) {
@@ -1001,6 +1065,10 @@ ResourceLoadRequest *Cache_FinalizeResourceLoad(s32 cacheContext, ResourceLoadRe
 
 
 /* The main heap (its other users declare g_runtimeHeap as a plain byte); its block list is read through this view. */
+/**
+ * Reads the main heap through its heap record.
+ * @return The main heap.
+ */
 static inline struct Heap *mainHeap(void) {
     return (struct Heap *)&g_runtimeHeap;
 }
@@ -1009,6 +1077,9 @@ static inline struct Heap *mainHeap(void) {
 #define DARKEN(c) ((s32)((u32)(c) >> 1) < 0x100 ? (s32)((u32)(c) >> 1) : 0xFF)
 #define BRIGHTEN(c) ((((c) * 3) >> 1) > 0xFF ? 0xFF : (((c) * 3) >> 1))
 
+/**
+ * Takes the heap lock while the memory display reads the cache: the first user passes and later users wait.
+ */
 static inline void lock_cache_drawmemoryusage(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers + 1;
@@ -1022,6 +1093,9 @@ static inline void lock_cache_drawmemoryusage(void) {
     }
 }
 
+/**
+ * Drops the heap lock after the memory display has read the cache and wakes the next waiting user, if any.
+ */
 static inline void unlock_cache_drawmemoryusage(void) {
     u32 token = __osDisableInt();
     s32 counter = g_resourceHeapLockUsers - 1;

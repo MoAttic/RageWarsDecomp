@@ -18,6 +18,11 @@
  * blending lean and tilt halfway through Graphu64_InterpolateQuaternionWithLinearFallback; other players take Gobjinst_BuildActorDirectionTilt's tilt, and
  * objects without a floor or held players get the identity. The sine is kept in g_turretAimSine. */
 
+/**
+ * Reads the held flag of a player.
+ * @param obj Actor to read.
+ * @return The held flag, or 0 when the actor is not a player.
+ */
 static inline s32 is_held(char *obj) {
     return (((LevelActor *)obj)->kind != 1) ? 0 : (((LevelActor *)(obj))->flags & 1);
 }
@@ -26,24 +31,6 @@ static inline s32 is_held(char *obj) {
  * in g_navigationGraph when there is one, draws a random direction and (except for sound 0xBD7) scales it to a
  * velocity of 409.6, then starts the sound through SetN64_SpawnModelEffect on g_modelEffectPool with the actor's id and
  * the given volume. */
-
-
-
-
-
-
-
-
-
-
-struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
-
-
-
-
-
-
-
 
 /* Callers write the lean through a pointer (the MIPS hidden result pointer); a native host cannot call a
  * struct-returning function that way, so the host entry takes the pointer and the body stays by value. */
@@ -699,7 +686,7 @@ f32 InstHdr_GetActorShadowRadius(Actor_u1 *actor) {
         sw_state_11:
         return actor->resource->valueEC;
         sw_state_1:
-        return actor->resource->value2C;
+        return actor->resource->shadowRadius;
         sw_state_2:
         state = actor->resource;
         if (((CollisionShapeResource *)state)->mode == 0) {
@@ -785,10 +772,10 @@ f32 InstHdr_GetActorReach(MeasureObject *object) {
             object = object->owner->redirect;
             goto top;
         }
-        return object->definition->valueF0;
+        return object->definition->collisionExtent;
     case 4:
     case 1:
-        return definition->value2C;
+        return definition->bodyReach;
     case 5:
         return definition->kindFiveReach;
     default:
@@ -828,7 +815,7 @@ float InstHdr_GetActorTerritoryRadius(void *object) {
     Actor_u1 *actor = object;
     Resource_u1 *nested = actor->resource;
     if (nested->kind == 1) {
-        return nested->value3C;
+        return nested->territoryRadius;
     }
     return 0.0f;
 }

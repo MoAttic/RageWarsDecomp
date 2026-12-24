@@ -84,14 +84,14 @@ struct ParticleKindEntrySets;
  */
 typedef struct ParticleAttachmentState {
     struct LevelActor *current;
-    s32 reserved4;
+    s32 unusedAfterCurrent;
     CVector3 origin;
     union { s32 frame; u8 frameBytes[4]; };
-    char reserved18[0x66];
+    char padBeforeMode[0x66];
     u8 mode;
-    char reserved7F[0x88 - 0x7F];
+    char padAfterMode[0x88 - 0x7F];
     s32 pointHit;
-    char reserved8C[0x4];
+    char padAfterPointHit[0x4];
     CVector3 pointHitPosition;
     s32 materialHit;
     CVector3 materialHitPosition;
@@ -101,9 +101,9 @@ typedef struct ParticleAttachmentState {
     CVector3 spaceHitPosition;
     s32 typedHit;
     CVector3 typedHitPosition;
-    char reservedD4[0x4];
+    char padBeforeDirection[0x4];
     CVector3 direction;
-    char reservedE4[0xC];
+    char padBeforePoint[0xC];
     CVector3 point;
 } ParticleAttachmentState;
 

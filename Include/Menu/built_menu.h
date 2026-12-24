@@ -67,7 +67,7 @@ typedef s32 (*MenuBuildItemCallback)(struct MenuBuildEntry *, struct MenuBuildSt
  */
 typedef struct MenuBuildItem {
     s16 type;
-    u16 reserved02;
+    u16 unusedAfterType;
     u32 flags;
     s16 x, y;
     u8 red, green, blue, alpha;
@@ -91,13 +91,13 @@ typedef struct MenuBuildItem {
 typedef struct MenuBuildDefinition {
     struct MenuBuildItem *items;
     s16 count;
-    u16 reserved06;
+    u16 unusedAfterCount;
     void (*initialize)(struct MenuBuildState *, struct MessageList *);
     void (*finalize)(struct MenuBuildState *, struct MessageList *);
     u32 drawCallback; /* encoded cartridge callback */
     MenuBuildHoldCallback hold;
     s16 x, y, kind;
-    u16 reserved1E;
+    u16 unusedAfterKind;
     s32 value;
 } MenuBuildDefinition;
 /**
@@ -107,7 +107,7 @@ typedef struct MenuBuildDefinition {
 struct MenuBuildEntry {
     s32 index;
     s16 type;
-    u16 reserved06;
+    u16 unusedAfterType;
     s32 flags;
     s16 x, y;
     u8 red, green, blue, alpha;
@@ -133,7 +133,7 @@ struct MenuBuildEntry {
  */
 struct MenuBuildState {
     s16 selected, y, kind;
-    u16 reserved06;
+    u16 unusedAfterKind;
     void **allocation;
     struct MenuBuildEntry *entries;
     s32 count;
@@ -144,13 +144,13 @@ struct MenuBuildState {
     s16 state;
     u16 ownerSlot;
     f32 fade, openA, openB;
-    s32 active, value3C;
+    s32 active, clearedAfterActive;
     void *context;
     struct MessageList *owner;
     Vtx_t vertices[2][8];
-    u8 reserved148[0x1C8 - 0x148];
+    u8 padAfterVertices[0x1C8 - 0x148];
     s32 pulseFrame, pulseActive;
-    u32 reserved1D0;
+    u32 unusedAfterPulse;
     struct MenuBuildState *next;
 };
 #endif

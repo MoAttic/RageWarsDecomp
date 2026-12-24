@@ -18,7 +18,13 @@ None.
 static inline s32 levelBit(s32 level);
 ```
 
-No docblock yet.
+Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
+
+Parameters:
+
+- `level`: Level number.
+
+Returns: The bit in the unlocked level mask.
 
 ### firstUnlocked_menuHandleunlockedlevelselection
 
@@ -26,7 +32,9 @@ No docblock yet.
 static inline s32 firstUnlocked_menuHandleunlockedlevelselection(void);
 ```
 
-No docblock yet.
+Finds the first unlocked level.
+
+Returns: The level number, or -1 when no level is unlocked.
 
 ### Encoded_UpdateLevelSelectionAvailability
 
@@ -204,7 +212,13 @@ Returns: the resource id for the selected level index.
 static inline s32 levelBit_encodedHandleunlockedlevelselection(s32 level);
 ```
 
-No docblock yet.
+Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
+
+Parameters:
+
+- `level`: Level number.
+
+Returns: The bit in the unlocked level mask.
 
 ### Encoded_ResetTextEntryResult
 

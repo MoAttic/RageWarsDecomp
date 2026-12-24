@@ -18,7 +18,12 @@ None.
 static inline void toggle(CItemMenu *menu, CItem *item);
 ```
 
-No docblock yet.
+Switches a menu item on or off. An item that turns on starts its transition now and gets its restore values back.
+
+Parameters:
+
+- `menu`: Item menu with the frame counter.
+- `item`: Item to switch.
 
 ### ItemMenu_UpdateToggleMenu
 
@@ -43,7 +48,11 @@ Parameters:
 static inline void clearEntry(CItem *e);
 ```
 
-No docblock yet.
+Clears one menu item: its state, active mark, generation and transition.
+
+Parameters:
+
+- `e`: Item to clear.
 
 ### isRestorable
 
@@ -51,7 +60,13 @@ No docblock yet.
 static inline s32 isRestorable(u32 address);
 ```
 
-No docblock yet.
+Decides whether a soft reset may clear an address. The boot marker always survives, and a warm boot also keeps the settings, snapshots and other session records.
+
+Parameters:
+
+- `address`: Address of the word.
+
+Returns: 1 when it may be cleared, otherwise 0.
 
 ### ItemMenu_DrawEntries
 

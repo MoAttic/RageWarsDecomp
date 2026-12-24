@@ -113,9 +113,9 @@ typedef struct Six Six;
  */
 typedef struct AnimationBlendEntry {
     u16 frames;
-    u8 reserved2[3];
+    u8 padBeforeStart[3];
     u8 start;
-    u8 reserved6;
+    u8 unusedAfterStart;
     u8 end;
 } AnimationBlendEntry;
 

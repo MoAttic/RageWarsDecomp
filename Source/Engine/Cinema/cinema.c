@@ -419,6 +419,9 @@ s32 Cinema_GetSequenceRequest(void) {
 /* Returns the word of the object g_cinemaSequenceState points to. The interval also holds an
    empty function with no symbol of its own, compiled here as the file-local stub after it. */
 
+/**
+ * Does nothing. It stands for a function of the original that has an empty body.
+ */
 static void Cinema_NoOperation(void) {
 }
 

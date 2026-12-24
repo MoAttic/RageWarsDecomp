@@ -89,13 +89,21 @@ int Lists_Remove(ListLinkHeader *listHeader, ListLink *listLink) {
     listHeader->count -= 1;
     return listHeader->count;
 }
-/* Reset a pool list header. */
+/**
+ * Resets a pool list header to an empty list.
+ * @param list List to reset.
+ */
 static inline void clear_list(ListHeader *list) {
     list->head = 0;
     list->tail = 0;
     list->count = 0;
 }
-/* Append a free node and return the new list length. */
+/**
+ * Links a free node in at the tail of a pool list.
+ * @param list List to extend.
+ * @param node Node to link.
+ * @return The new length of the list.
+ */
 static inline s32 append(ListHeader *list, ListLink *node) {
     s32 count;
     if (list->count == 0) {

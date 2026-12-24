@@ -3324,7 +3324,7 @@ struct Dest {
     u8 state12, state13;
     s8 state14[4];
     f32 initialScale; /* +0x18 */
-    s32 reserved1C[4];
+    s32 clearedSpawnWords[4];
     void *table; /* 0x2C */
     struct StateEntry *entry;
     s8 state;
@@ -3334,19 +3334,19 @@ struct Dest {
     u32 old_entry_flags;
     u32 entry_flags;
     s32 stateTimer; /* 0x40 */
-    s32 reserved44;
+    s32 clearedAfterTimer;
     CVector3 initialPosition; /* +0x48 */
     CVector3 previousPosition; /* +0x54 */
     f32 initialHeight; /* +0x60 */
     f32 cueTimer; /* 0x64 */
     void *animation; /* saved across the 0x170-byte clear; pointee unresolved */
     s32 animationCount[3];
-    s32 reserved78[5];
+    s32 clearedAnimationWords[5];
     f32 height8C;
     f32 height90;
     u8 state94, state95;
     s16 state96;
-    u8 reserved98[4];
+    u8 padBeforeHeight9C[4];
     f32 height9C;
     CVector3 positionA0;
     void *surfaceAC;
@@ -3359,8 +3359,8 @@ struct Dest {
     u8 count;
     s8 secondaryLevel; /* 0xCC */
     u8 padCD[3];
-    s32 reservedD0, reservedWordBeforeTail;
-    u8 reservedD8[0x24];
+    s32 clearedAfterLevels, reservedWordBeforeTail;
+    u8 padBeforeSound[0x24];
     struct CLoopingSoundData_t *sound; /* 0xFC */
     u8 pending; /* 0x100 */
     u8 pad101;
@@ -3371,16 +3371,16 @@ struct Dest {
     void *hit; /* 0x110 */
     u8 pad114[8];
     void *callback11C; /* address stored by Actor_InitSpawnedActor */
-    u8 reserved120[4];
+    u8 padBeforeDefinitionHealth[4];
     s32 definitionHealth;
     f32 charge; /* 0x128 */
     f32 initialCharge;
-    s32 reserved130;
+    s32 clearedAfterCharge;
     f32 restPitch; /* 0x134 */
     s32 fireCounter, fireMode;
     u8 pad140[4];
-    s32 fireEnabled, reserved148, reserved14C, reserved150;
-    u8 reserved154[0x1C];
+    s32 fireEnabled, clearedAfterFireEnabled, clearedFireSecond, clearedFireThird;
+    u8 padAfterFireState[0x1C];
 };
 typedef void *( *StateCallback)(struct Source110 *, struct Dest *);
 /**
@@ -3510,7 +3510,7 @@ struct HudCue {
     s32 cue0;
     s32 cue1;
     char pad10[4];
-    s32 reserved14;
+    s32 resetAfterCues;
     s32 state;
 };
 struct Init;
@@ -3603,7 +3603,7 @@ struct Variable {
     float minimum;
     float maximum;
     float step;
-    int reserved14;
+    int unusedAfterStep;
     void *(*accessor)();
 };
 struct Variable;
@@ -3639,7 +3639,7 @@ struct CacheEvictionNode;
 struct CacheEvictionNode {
     u32 start;
     u32 end;
-    s32 reserved8;
+    s32 unusedAfterEnd;
     u32 flags;
     s32 stamp; /* 0x10: last-use tick */
     char pad14[0x10];
@@ -4180,11 +4180,11 @@ struct TextBoundsText {
     s32 flags;
     s16 x; /* 0x0C */
     s16 y; /* 0x0E */
-    s32 reserved10;
+    s32 unusedAfterPosition;
     void *text;
     struct TextBoundsHandlers *handlers;
     s32 spacing;
-    s32 reserved20;
+    s32 unusedAfterSpacing;
     struct TextBoundsDescriptor *descriptor; /* 0x24 */
 };
 struct VoicePitchChannelContext;

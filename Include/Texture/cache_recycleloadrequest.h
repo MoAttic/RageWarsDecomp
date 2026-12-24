@@ -32,7 +32,7 @@ struct ResourceRequest {
     u8 reserved[0x14];
     void (*dispatch)(s32 argument, struct ResourceRequest *request);
     s32 argument;
-    u8 reserved1C[4];
+    u8 padBeforeReplyQueue[4];
     void *replyQueue;
 };
 extern void Cache_RecycleLoadRequest(s32 cacheContext, void *request);

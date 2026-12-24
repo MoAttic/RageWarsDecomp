@@ -439,7 +439,7 @@ Returns: The request.
 static void Cinema_NoOperation(void);
 ```
 
-No docblock yet.
+Does nothing. It stands for a function of the original that has an empty body.
 
 ### Cinema_ReleaseSequenceContext
 

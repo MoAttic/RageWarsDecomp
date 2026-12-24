@@ -253,6 +253,12 @@ loop_4:
 
 
 
+/**
+ * Finds the live ribbon of a particle's owner and type.
+ * @param world Ribbon world.
+ * @param actor Particle that owns the ribbon.
+ * @return The ribbon, or null when there is none.
+ */
 static inline RibbonActor *FX_FIND_NODE(RibbonWorld *world, Shared_Particle *actor) {
     RibbonActor *it;
     void *owner = actor->owner;
@@ -324,7 +330,12 @@ void Fx_AttachActorRibbon(RibbonWorld *world, Shared_Particle *actor, s32 resour
 }
 
 
-/* Updates one ribbon's linked transforms and points, then draws it once it has at least two points. */
+/**
+ * Updates a ribbon's linked transforms and points, then draws it once it has at least two points.
+ * @param pool Ribbon world.
+ * @param ribbon Ribbon to draw.
+ * @param camera Camera that sees it.
+ */
 static inline void Render_DrawLinkedRibbon(RibbonWorld *pool, RibbonActor *ribbon, GameplayCamera *camera) {
     if (ribbon->flags & 8) {
         Linked_UpdateLinkedNodeTransforms(ribbon);
@@ -604,6 +615,7 @@ Vtx *Fx_AllocateRibbonVertices(RibbonWorld *pool, s32 vertexCount)
 /**
  * Reset the object and compute its trailing-data end pointer.
  * @behavior The vertex pool of the current buffer starts empty with 300 vertices free and no display list.
+ * @param object Ribbon world whose vertex pool is reset.
  */
 void Fx_ResetRibbonVertexPool(void *object) {
     struct RibbonWorld *pool = object;

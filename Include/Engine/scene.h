@@ -143,9 +143,7 @@ extern void *Scene_GetStridedWorldRecord(struct Shared_World *object, int index)
 extern void Scene_ActivateTriggersOfKind(struct Shared_World *world, s32 triggerKind);
 extern void Scene_ReleaseCachedLevelData(struct Shared_World *world);
 extern void Scene_ShowResultsGoal(void);
-#if defined(VERSION_US_REV1)
-extern const unsigned char s_matricesText[9];
-#endif
+extern const unsigned char s_matricesText[];
 extern const char s_collisionText[10];
 extern const char s_linksText[6];
 extern const char s_levelPathsText[12];

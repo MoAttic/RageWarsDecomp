@@ -81,15 +81,6 @@
 /* Player state, projectiles, effects and linked-actor transitions. */
 /* Apply player transitions, regional control gates, and localized linked-actor notifications. */
 
-
-
-
-
-
-extern const Shared_HeightBonuses g_playerDeathHeightOffsets;
-
-
-
                                                   /* size = 0x18 */
 
 
@@ -103,20 +94,6 @@ struct CNavData_t; s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet,
 
 
 struct EffectSlot;
-
-extern char g_actorParticleEffectSystem[];
-
-
-extern CNavData g_navigationGraph;
-
-
-
-
-
-
-
-
-
 
  /* unable to generate initializer: non-zero padding; const */
 
@@ -7194,16 +7171,6 @@ loop_1:
     return result;
 }
 
-
-
-#if defined(VERSION_EU_X)
-extern char s_PlayeraiSelectmovementanimationElsIndeText[8];
-#endif
-
-#if defined(VERSION_EU)
-extern unsigned int k_playeraiSelectMovementAnimationInstructionWords[2];
-#endif
-
 /* The packed state tables store selected callbacks without the KSEG0 base. */
 #define ENCODE_MOVEMENT_CALLBACK(callback) ((unsigned int)(callback) - 0x80000000U)
 
@@ -7435,7 +7402,6 @@ struct {
 
 
 #if defined(VERSION_EU_X)
-extern char addrLow_Playerai_InitializeActorModelEffect[];
 struct {
     unsigned int words0[11];
     float floats1[1];
@@ -7669,11 +7635,6 @@ struct {
 };
 #endif
 #undef ENCODE_MOVEMENT_CALLBACK
-
-#if defined(VERSION_US)
-extern float k_DecodeData[16];
-#endif
-
 
 /* Retained data for this translation unit. */
 

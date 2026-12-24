@@ -117,12 +117,21 @@ void Pools_InitializeGameplayCamera(GameplayCamera *camera) {
     Gsky_InitializeMessageEntryPool(camera);
 }
 
+/**
+ * Stops one axis of a camera shake.
+ * @param axis Axis to clear.
+ */
 static inline void resetShakeAxis_pools(CShakeAxis *axis) {
     axis->value = 0;
     axis->m_LastShake = 0;
     axis->m_Amp = 0;
     axis->m_Angle = 0;
 }
+/**
+ * Resets a camera shake: its position and all three axes are cleared and its radius is stored.
+ * @param entry Shake to reset.
+ * @param value Radius of the shake.
+ */
 static inline void resetShake_pools(CShake *entry, f32 value) {
     entry->m_vPos.x = 0;
     entry->m_vPos.y = 0;

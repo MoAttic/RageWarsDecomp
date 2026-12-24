@@ -2,6 +2,7 @@
 #define MENU_ITEMS_GAME_GAME_SYMBOLS_H
 #include "types.h"
 extern f32 g_controllerPakProbeState;
+extern s32 g_twoPlayerLayoutVerticalText;
 #if (defined(VERSION_EU))
 #endif
 #if !((defined(VERSION_EU))) && (defined(VERSION_EU_X))

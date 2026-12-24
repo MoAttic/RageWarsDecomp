@@ -31,6 +31,7 @@
 #include "Ai/Nav/roam.h"
 #include "Ai/weaponselect.h"
 #include "Rsp/random_direction_and_affine_math.h"
+#include "Ai/ai_address_labels.h"
 
 /* Stores an id in the first free (-1) of the object's 64 id slots and flags the node with that
    id in the object's list as active. */
@@ -177,19 +178,7 @@ void Nav_ClearSearchNodeStatus(void *controller) {
     record->state = 0;
 }
 
-
-struct CNavData_t; extern s32 Portal_SearchRelatedGoalPath(struct CNavData_t *obj, s32 key, s32 requested, void *owner);
-
 /** Reset the float field of each occupied player slot's table entry to the default value. */
-
-
-
-
-
-
-#if defined(VERSION_US_REV1)
-extern float g_FindData[3];
-#endif
 
 #if defined(VERSION_EU_X)
 /* One page ahead, the player pool holds the same half and both float pose thresholds. */
@@ -201,8 +190,6 @@ const f32 g_routeFloatPoseFill[3] = { 0.5f, 1.024f, -1.024f };
    id matches the selection id, then runs Nav_AppendDirectionalRouteStage while the stage is within that count,
    Nav_InsertPickupRouteNode on the stage right after it and Nav_ComputeScaledPointCentroid on the one after that. */
 /* Navigation selection/list/node canonical ownership remains unresolved. */
-
-extern void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index);
 
 /**
  * Advances a committed pickup route selection through its stages: counts its kind 6 links, then appends a stage, inserts the route node or computes the centroid.
@@ -248,8 +235,6 @@ s32 Nav_AdvancePickupRouteSelection(Selection *sel)
  * multiplies the unit directions from each attached object to the stage's node (Graphu64_NormalizeVector_de)
  * into a facing term, and stores the distance scaled by that term (made positive for a single object) before
  * advancing the stage count. Returns zero. */
-
-extern f32 Graphu64_GetSquaredDistance(f32 *a, f32 *b);
 
 #if defined(VERSION_DE)
 const unsigned int k_FindData[3] = {
@@ -316,7 +301,6 @@ s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel
     return 0;
 }
 
-struct CNavData_t; extern int Portal_FindLinkIndex(struct CNavData_t *graph, int from, int to);
 /**
  * Inserts the best stage's node into the selection's id list and sets the result to its point offset by the average direction.
  * @param sel Selection with the stages, ids and directions.
@@ -465,12 +449,7 @@ int Nav_FindSpecialLinkedCandidate(ObjNavFindSpecialLinkedCandidate *request) {
     return 1;
 }
 
-#if !(defined(VERSION_US_REV1))
-extern const float g_pointCentroidUnitScale;
-#endif
-
 #if defined(VERSION_DE)
-extern char addrLow_Nav_RefineBallisticAim_label336[];
 void *const k_NavComputescaledpointcentroidData[1] = {
     (void *)addrLow_Nav_RefineBallisticAim_label336,
 };
@@ -870,16 +849,7 @@ s32 Nav_IsBallisticArcObstructed(ActorRec *actor, f32 scale, f32 lateral) {
     return 0;
 }
 
-#if defined(VERSION_US)
-extern const unsigned int k_navIsballisticarcobstructedFragment[1];
-#endif
-
-#if defined(VERSION_DE)
-extern const unsigned int k_navIsballisticarcobstructedFragment[1];
-#endif
-
 #if defined(VERSION_US_REV1)
-extern char addrLow_Playerai_ApplyLinkedProjectileStatus_label2276[];
 void *const g_navBallisticArcCodePointer[1] = {
     (void *)addrLow_Playerai_ApplyLinkedProjectileStatus_label2276,
 };
@@ -931,14 +901,12 @@ s32 Nav_EvaluateCaptureFlagMarkerSearch(void **controller) {
 
 
 #if defined(VERSION_EU_X)
-extern char addrLow_Playerai_ApplyLinkedProjectileStatus_label2276[];
 void *const k_playeraiApplyLinkedProjectileStatusCaseAddress[1] = {
     (void *)addrLow_Playerai_ApplyLinkedProjectileStatus_label2276,
 };
 #endif
 
 #if defined(VERSION_DE)
-extern char addrLow_Nav_RebuildRequestedGoalRoute_label544[];
 void *const k_navRebuildRequestedGoalRouteCaseAddress[1] = {
     (void *)addrLow_Nav_RebuildRequestedGoalRoute_label544,
 };
@@ -957,13 +925,6 @@ void *const g_navTeamMarkerCodePointer[1] = {
    sides, rebuilds through Nav_SetPickupGoalWeights, loads the request, clears the controller's link word,
    reselects the active entry, copies the four link words and records the request as
    committed. Always returns 1. Written from its own assembly with early returns. */
-
-extern CNavData g_navigationGraph;
-extern void Portal_ResetSearchState(struct CNavData_t *graph);
-extern void Route_ClearGoalList(s32 cNavData);
-
-extern void Route_SearchPathByKey(void *graph, s32 key);
-extern void Route_ReconstructSearchPath(char *owner, s32 *output, s32 count);
 
 /**
  * Rebuilds the search for the requested goal node unless it is already reached or committed, and runs the path search.
@@ -1022,8 +983,6 @@ s32 Nav_RebuildRequestedGoalRoute(void *controller) {
     return 1;
 }
 
-extern char g_actorParticleEffectSystem[];
-struct CNavData_t; extern s32 Portal_FindNearestPointIndex(struct CNavData_t *pointSet, void *point);
 /* Finds the nav node of obj and stores weight as its goal weight (+0x18). */
 #define navigationNodeOf(graph, obj, out) do { (out) = Portal_FindSearchNode((CNavData *)(graph), Portal_FindNearestPointIndex((CNavData *)(graph), (obj))); } while (0)
 #define navigationSetGoalWeight(graph, obj, weight) do { u8 *node_; navigationNodeOf(graph, obj, node_); ((NavigationSearchNode *)node_)->extra = (weight); } while (0)
@@ -1078,10 +1037,6 @@ void *const k_PickupgoalData[2] = {
     (void *)&Weapon_FireStateEnterCallbackEntry_label1120, (void *)&Weapon_FireStateEnterCallbackEntry_label948,
 };
 #endif
-
-
-
-struct CNavData_t; extern s32 Portal_SearchRelatedGoalPath(struct CNavData_t *obj, s32 key, s32 requested, void *owner);
 
 /** Reset the float field of each occupied player slot's table entry to the default value. */
 
@@ -1181,8 +1136,6 @@ void Nav_AddPickupCategoryCosts(struct AiController *controller) {
 
 
 #if defined(VERSION_DE)
-extern char addrLow_Nav_SelectPickupGoal_label188[];
-extern char addrLow_Nav_SelectPickupGoal_label200[];
 void *const k_navFragment[2] = {
     (void *)addrLow_Nav_SelectPickupGoal_label188, (void *)addrLow_Nav_SelectPickupGoal_label200,
 };
@@ -1404,7 +1357,6 @@ int Nav_SelectPickupGoalEu(void *self) {
    matching node is selected regardless of owner. Returns the number of selections. Written from its
    own assembly in the style of Nav_AddPickupCategoryCosts. */
 
-extern void *Portal_GetGraphPoint(void *, s32);
 struct CNavData_t;
 
 
@@ -2222,11 +2174,6 @@ s32 Nav_CheckCloseAttackRoute(Brain *brain) {
     return 1;
 }
 
-
-#if defined(VERSION_EU)
-extern const unsigned int k_navFragment[3];
-#endif
-
 #if defined(VERSION_DE)
 float g_Nav_EvaluateAttackTargetConstants[3] = {
     921.6f, 512.0f, 0.78539824f,
@@ -2859,8 +2806,6 @@ unsigned int g_combatInitZeroTail[1] = {
 /* FARTHEST.CPP */
 /* 802106E0_17.CPP */
 void *Portal_GetStridedTableEntry(struct CNavData_t *object, int index);
-extern void *Portal_GetGraphPoint(void *, s32);
-extern f32 Graphu64_GetSquaredDistance(f32 *, f32 *);
 
 /**
  * Chooses the farthest neighbor of the current node, reached by link kinds 1, 2 or 7, from the actor that this state follows.
@@ -2920,12 +2865,6 @@ struct AiController;
 struct AiController;
 
 struct CNavData_t;
-
-struct AiController; extern void Nav_UpdatePlayerSteering(struct AiController *controller);
-
-struct AiController; extern s32 Nav_SelectPlayerState(struct AiController *controller);
-
-
 
 /**
  * Resets the brain's handler index, behavior state and reset flag for approaching a combat target.
@@ -3252,8 +3191,6 @@ const f32 k_navUpdateobjectarrivalchaseDataFloatConstants[2] = {
    object's position to 0x2C; then, within g_objectChaseArrivalDistance of the object and not yet arrived, it marks
    arrival and plans a new route through Portal_CollectDirectedNeighbors to pick the next goal node. */
 
-extern const f32 g_Nav_ResetPatrolRouteSelectionConstantWords[2];
-
 struct CNavData_t;
 
 
@@ -3319,12 +3256,6 @@ void Nav_UpdateObjectArrivalChase(RouteChaseActor *actor)
    node it heads there through Nav_SteerAlongRoute, otherwise it takes mode 8 once arrived or copies the
    object's position to 0x2C; then, within g_objectChaseArrivalDistance of the object and not yet arrived, it marks
    arrival and plans a new route through Portal_CollectDirectedNeighbors to pick the next goal node. */
-
-
-struct AiController; extern s32 Scaled_SetBehaviourState(struct AiController *controller, s32 behaviourId);
-extern void Nav_RunBehaviorHandler(void *aiController);
-
-struct AiController; extern void Nav_SteerAlongRoute(struct AiController *controller);
 
 struct CNavData_t;
 
@@ -3455,17 +3386,6 @@ void Nav_UpdateTransientJumpRoute(LevelActor *actor)
     Nav_SteerAlongRoute(state);
     Nav_UpdatePlayerSteering(state);
 }
-
-
-#if defined(VERSION_EU_X)
-extern const unsigned int k_jumprouteFragment[3];
-#endif
-
-#if defined(VERSION_EU)
-extern const unsigned int k_jumprouteFragment[3];
-#endif
-
-
 
 /**
  * Picks a random node with flag 0x800 as the roaming goal and searches a route to it.

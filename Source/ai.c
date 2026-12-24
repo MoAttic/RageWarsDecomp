@@ -747,7 +747,7 @@ void Playerai_OffsetActorForForceMarker(Actor126 *actor, Object126 *positionedOb
     f32 cosine;
 
     actor->flags |= 0x800000;
-    actor->value1D4 = k_playeraiForceMarkerActorOffset;
+    actor->forceMarkerOffset = k_playeraiForceMarkerActorOffset;
     if (actor->state652 == 15) {
         object = positionedObject;
         object_angle = object->angle;
@@ -1180,6 +1180,10 @@ void Player_InitializeProfile(void *profileStorage) {
 
 
 
+/**
+ * Resets the metadata of a profile slot: no time, no owner, its own player number and marked fresh.
+ * @param profileSlot Profile slot.
+ */
 static inline void Player_ResetProfileSlotMetadata(s32 profileSlot) {
     g_localPlayerProfiles[profileSlot].time = 0;
     g_localPlayerProfiles[profileSlot].player = profileSlot;

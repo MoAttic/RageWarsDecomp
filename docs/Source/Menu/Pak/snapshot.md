@@ -34,7 +34,9 @@ Parameters:
 static __inline__ Shared_Game *getSettings_snapshotCheckstatusprompt(void);
 ```
 
-No docblock yet.
+Reads the game settings record.
+
+Returns: The game settings.
 
 ### Snapshot_MarkSaveNotes
 
@@ -58,7 +60,13 @@ Parameters:
 static __inline__ char *pakPrompt_snapshotCheckstatusprompt(s32 *channel);
 ```
 
-No docblock yet.
+Chooses the prompt that names a controller port.
+
+Parameters:
+
+- `channel`: Address of the channel. An unknown channel gives the first port.
+
+Returns: The prompt text.
 
 ### Snapshot_CheckStatusPrompt
 
@@ -118,7 +126,14 @@ Parameters:
 static inline s32 Pak_HasNamedNote_snapshotCheckeuropeansaveavailability(char *name, s32 channel);
 ```
 
-No docblock yet.
+Tests whether one of the sixteen notes of a pak has a game name.
+
+Parameters:
+
+- `name`: Name to find.
+- `channel`: Controller channel.
+
+Returns: 1 when a note has the name, otherwise 0.
 
 ### Snapshot_EvaluateSaveChannel
 
@@ -147,7 +162,13 @@ Returns: zero when the channel is usable, otherwise a status code.
 static inline s32 Pak_ScanNextChannel_snapshotCheckeuropeansaveavailability(s32 currentChannel);
 ```
 
-No docblock yet.
+Finds the first channel after the current one whose probe is not -2. This is the scan of Timer_FindNextAvailableChannel.
+
+Parameters:
+
+- `currentChannel`: Channel to start after, or -1 to start at channel 0.
+
+Returns: The channel, or -1 when none answers.
 
 ### Snapshot_CheckControllerPak
 
@@ -171,7 +192,12 @@ Parameters:
 static __inline__ void pakGetChannel_snapshotCheckeuropeansaveavailability(Shared_PakMenu *menu, s32 *channel);
 ```
 
-No docblock yet.
+Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the menu's owner.
+
+Parameters:
+
+- `menu`: Pak menu.
+- `channel`: Receives the channel.
 
 ### pakSetChecksum_snapshotCheckeuropeansaveavailability
 
@@ -228,7 +254,14 @@ Parameters:
 static inline Player *pakRecordChannel_snapshotSavecontrollerrecord(Shared_PakMenu *menu, s32 *channel);
 ```
 
-No docblock yet.
+Chooses the channel and the player that save the controller record.
+
+Parameters:
+
+- `menu`: Pak menu.
+- `channel`: Receives the channel.
+
+Returns: The menu's player, or null while a scanned channel is in use.
 
 ### pakRecordChannelLabel_snapshotSavecontrollerrecord
 
@@ -236,7 +269,13 @@ No docblock yet.
 static inline char *pakRecordChannelLabel_snapshotSavecontrollerrecord(s32 channel);
 ```
 
-No docblock yet.
+Chooses the prompt that names a controller port.
+
+Parameters:
+
+- `channel`: Controller channel. An unknown channel gives the first port.
+
+Returns: The prompt text.
 
 ### Snapshot_SaveControllerRecord
 
@@ -264,7 +303,9 @@ Returns: one when the event is handled.
 static inline char *pakSnapshotCapacityPrompt_snapshotSavecontrollerrecord(void);
 ```
 
-No docblock yet.
+Chooses the text that reports a pak without room for a snapshot in the EU and EU X builds.
+
+Returns: The prompt text.
 
 ### Snapshot_SaveSnapshotAndClose
 
@@ -292,7 +333,14 @@ Returns: one when the event is handled.
 static __inline__ s32 pakNoteHasGameId_snapshotSelectnote(u8 *company, u8 *code);
 ```
 
-No docblock yet.
+Tests whether a note's company and game codes are those of this game.
+
+Parameters:
+
+- `company`: Company code of the note.
+- `code`: Game code of the note.
+
+Returns: 1 when both match, otherwise 0.
 
 ### pakBlockHasSize_snapshotSelectnote
 
@@ -300,7 +348,14 @@ No docblock yet.
 static __inline__ s32 pakBlockHasSize_snapshotSelectnote(ControllerPakPayload *data, s32 expected);
 ```
 
-No docblock yet.
+Tests whether a pak payload has the expected length.
+
+Parameters:
+
+- `data`: Payload with its header.
+- `expected`: Expected length.
+
+Returns: 1 when it does, otherwise 0.
 
 ### Snapshot_SelectNote
 
@@ -327,7 +382,13 @@ Returns: zero.
 static inline int spaceRequired_snapshotHandlemenuaction(int size);
 ```
 
-No docblock yet.
+Computes the pak pages a snapshot needs, including its 1552 byte header.
+
+Parameters:
+
+- `size`: Size of the snapshot data in bytes.
+
+Returns: Number of pages.
 
 ### pickChannel_snapshotHandlemenuaction
 
@@ -335,7 +396,12 @@ No docblock yet.
 static inline void pickChannel_snapshotHandlemenuaction(Shared_PakMenu *menu, s32 *ch);
 ```
 
-No docblock yet.
+Chooses the channel a pak menu works on: the scanned channel while one is in use, otherwise the port of the menu's owner.
+
+Parameters:
+
+- `menu`: Pak menu.
+- `ch`: Receives the channel.
 
 ### findNote_snapshotHandlemenuaction
 
@@ -343,7 +409,14 @@ No docblock yet.
 static inline s32 findNote_snapshotHandlemenuaction(s32 ch, s32 *found);
 ```
 
-No docblock yet.
+Searches the sixteen notes of a pak for a snapshot of this game and clears the overwrite choice first.
+
+Parameters:
+
+- `ch`: Controller channel.
+- `found`: Receives the note number, or null when it is not wanted.
+
+Returns: 1 when a snapshot was found, otherwise 0.
 
 ### Snapshot_UpdateNoteLabel
 
@@ -409,7 +482,12 @@ Returns: one when the action is handled.
 static inline void getChannel_snapshotClosenotebrowser(PakNoteBrowserContext *menu, s32 *channel);
 ```
 
-No docblock yet.
+Chooses the channel of the note browser: the scanned channel while one is in use, otherwise the port of its slot.
+
+Parameters:
+
+- `menu`: Note browser.
+- `channel`: Receives the channel.
 
 ### Snapshot_CloseNoteBrowser
 

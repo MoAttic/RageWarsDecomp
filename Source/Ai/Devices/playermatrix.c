@@ -6,6 +6,8 @@
 #include "types.h"
 #include "Common/world.h"
 #include "Engine/actor_state_bits.h"
+#include "Render/playermatrix.h"
+#include "Ai/Devices/Playermatrix/playermatrix.h"
 
 
 /**

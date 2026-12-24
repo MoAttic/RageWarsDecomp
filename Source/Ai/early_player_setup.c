@@ -1,12 +1,10 @@
 #include "Common/multiplayeroptions.h"
 #include "Onscrn/mover_opcodes.h"
+#include "Ai/early_player_setup.h"
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 /* Earlier image references. The text and values themselves are absent.
  * Each count advances the next value pointer by that many words. */
-extern const char g_earlyLabelText[];
-extern const u32 g_earlyLabelValues[];
-
 #if defined(VERSION_EU)
 const struct {
     const char *labels[65];

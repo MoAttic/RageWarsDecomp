@@ -1,5 +1,4 @@
 #include "Menu/built_menu.h"
-extern s32 g_twoPlayerLayoutVerticalText;
 #include "Menu/Items/game_and_player_options.h"
 #include "Common/game_session.h"
 #include "Render/setn64_updatefadetransition.h"
@@ -119,13 +118,6 @@ const float g_Player_DrawPulsingMenuSpriteConstantWords_us_rev1[1] = {
 
 #if defined(VERSION_US) || defined(VERSION_US_REV1)
 
-#if defined(VERSION_US)
-extern const float g_Player_DrawPulsingMenuSpriteConstantWords_us[1];
-#endif
-#endif
-
-#if defined(VERSION_US) || defined(VERSION_US_REV1)
-
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const char s_ammoCountFormat[8] =
     " %03d\000\000\000";
@@ -139,10 +131,6 @@ const char s_ammoCountFormat[8] =
 #if defined(VERSION_US_REV1)
 
 #endif
-
-extern const char g_fmtDecPadShort[5];
-
-
 
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_US_REV1)
@@ -154,21 +142,10 @@ const float g_Player_DrawPulsingMenuSpriteConstantWords_us_rev1[1] = {
 
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 
-#if defined(VERSION_US)
-extern const float g_Player_DrawPulsingMenuSpriteConstantWords_us[1];
-#endif
-#endif
-
-#if !(defined(VERSION_US) || defined(VERSION_US_REV1))
-
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 const char s_ammoCountFormat[8] =
     " %03d\000\000\000";
 #endif
-#endif
-
-#if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-extern const char g_fmtSpaceWidePaddedDec[6];
 #endif
 
 #if defined(VERSION_DE)

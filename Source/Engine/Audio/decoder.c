@@ -88,6 +88,12 @@ Acmd *Audio_LoadDecodedSamples(ALLoadFilter48_2 *filter, s16 *outp, s32 byteCoun
 
 /* DECODE.CPP */
 
+/**
+ * Extends the sign of a packed value over its upper bits.
+ * @param value Value to extend in place.
+ * @param width Width of the packed value in bits.
+ * @param signExtend Nonzero when the value is signed.
+ */
 static inline void Audio_SignExtend(u16 *value, u16 width, s16 signExtend) {
     if (signExtend && ((s16)*value & gPackedSignBits[width])) {
         *value |= ~gPackedBitMasks[width];
@@ -149,7 +155,12 @@ u16 Audio_ReadPackedSamples(u16 *out, u16 width, u16 count, s16 signExtend, Deco
     return 1;
 }
 
-/* Copies a dictionary phrase's samples to out; returns how many. */
+/**
+ * Copies the samples of a dictionary phrase to the output.
+ * @param phrase Phrase to copy.
+ * @param out Output samples.
+ * @return Number of samples copied.
+ */
 static inline s16 Audio_CopyPhrase(DecodePhrase *phrase, u16 *out) {
     s16 j;
     for (j = 0; j < phrase->count; j++) {
@@ -505,6 +516,11 @@ void Audio_ComplexFft(f32 *data, s32 count, s32 sign, f32 *cosines, f32 *sines, 
 
 /* Decoder stage helpers. Their out-of-line copies are Audio_ReorderTransformSamples, Audio_RotateComplexSamples,
    Audio_TransformFft and Audio_QuantizeSampleS16 in the next unit (each with its own literal pool). */
+/**
+ * Interleaves the front of a block with its mirrored back: even outputs read forward and odd outputs read backward.
+ * @param dst Receives 256 values.
+ * @param src Holds 256 values.
+ */
 static inline void interleaveMirrored(f32 *dst, f32 *src) {
     s16 i = 0;
     do {
@@ -513,6 +529,12 @@ static inline void interleaveMirrored(f32 *dst, f32 *src) {
         i++;
     } while (i < 128);
 }
+/**
+ * Rotates 128 complex pairs in place, each by its own cosine and sine.
+ * @param data Pairs of real and imaginary parts.
+ * @param a Cosine factors.
+ * @param b Sine factors.
+ */
 static inline void rotatePairs(f32 *data, f32 *a, f32 *b) {
     s16 i = 0;
     do {
@@ -525,9 +547,20 @@ static inline void rotatePairs(f32 *data, f32 *a, f32 *b) {
         i++;
     } while (i < 128);
 }
+/**
+ * Runs the complex transform with a table set.
+ * @param data Complex samples, transformed in place.
+ * @param tables Size, sine, cosine and order tables.
+ * @param sign Direction of the transform.
+ */
 static inline void transformFft(f32 *data, FftTables *tables, s32 sign) {
     Audio_ComplexFft(data, tables->size, sign, tables->sines, tables->cosines, tables->order);
 }
+/**
+ * Rounds a float to the nearest sample and clamps it to the signed 16 bit range.
+ * @param value Value to round.
+ * @return The sample.
+ */
 static inline s16 roundToSample(f32 value) {
     f32 rounded;
     if (value >= 0.0f) {

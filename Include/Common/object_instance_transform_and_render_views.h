@@ -143,6 +143,14 @@ struct TypeEntry {
     void *data;
     void (*callback)(void *, void *);
 };
+/* The operation record of each actor kind that has one. */
+extern struct TypeEntry g_triggeredActorOperations;
+extern struct TypeEntry g_spawnActorOperations;
+extern struct TypeEntry g_turretActorOperations;
+extern struct TypeEntry g_actionActorOperations;
+extern struct TypeEntry g_damageActorOperations;
+extern struct TypeEntry g_movingActorOperations;
+extern struct TypeEntry g_breakableActorOperations;
 
 struct LevelPlacedActorRecord;
 
@@ -238,9 +246,9 @@ typedef struct Actor36 {
 typedef struct ActorRenderSettings {
     s32 drawModel;
     s32 drawShadow;
-    s32 reserved8;
+    s32 unusedAfterDrawShadow;
     s32 view;
-    s32 reserved10;
+    s32 unusedAfterView;
     CVector3 *shadowOffset; /* 0x14: offset of the blob shadow from the actor */
 } ActorRenderSettings;
 #endif

@@ -94,7 +94,11 @@ Returns: Physical address of the data in a window.
 static inline void LockEnter(MenuRules *lock);
 ```
 
-No docblock yet.
+Enters a lock: the first user passes and every later user waits on the lock's queue.
+
+Parameters:
+
+- `lock`: Lock to enter.
 
 ### LockLeave
 
@@ -102,7 +106,11 @@ No docblock yet.
 static inline void LockLeave(MenuRules *lock);
 ```
 
-No docblock yet.
+Leaves a lock and wakes the next waiting user, if any.
+
+Parameters:
+
+- `lock`: Lock to leave.
 
 ### Sound_InitializeContext
 
@@ -225,7 +233,11 @@ Returns: The voice handle, or -1 when no voice started.
 static inline void soundAcquireLock(MenuRules *lock);
 ```
 
-No docblock yet.
+Enters the sound lock: the first user passes and every later user waits on the lock's queue.
+
+Parameters:
+
+- `lock`: Lock to enter.
 
 ### soundReleaseLock
 
@@ -233,7 +245,11 @@ No docblock yet.
 static inline void soundReleaseLock(MenuRules *lock);
 ```
 
-No docblock yet.
+Leaves the sound lock and wakes the next waiting user, if any.
+
+Parameters:
+
+- `lock`: Lock to leave.
 
 ### voiceGroupRecord
 
@@ -241,7 +257,14 @@ No docblock yet.
 static inline SoundVoiceGroupRecord *voiceGroupRecord(SoundVoiceGroup *group, u32 index);
 ```
 
-No docblock yet.
+Finds a voice record of a group. The records follow the group header back to back, one stride apart.
+
+Parameters:
+
+- `group`: Group whose records are read.
+- `index`: Record number.
+
+Returns: Address of the record.
 
 ### selectSoundVariant
 
@@ -249,7 +272,15 @@ No docblock yet.
 static inline s32 selectSoundVariant(GameAudioContext *context, s32 sound, s16 avoidPrevious);
 ```
 
-No docblock yet.
+Picks one variant of a sound at random by its signed weight. The range of variants is inclusive.
+
+Parameters:
+
+- `context`: Audio context that holds the instrument table and the weights.
+- `sound`: Sound whose variants are searched.
+- `avoidPrevious`: Nonzero to avoid the variant picked last.
+
+Returns: Index of the picked variant, or -1 when there is none.
 
 ### soundVoiceLimitReached
 
@@ -1001,7 +1032,12 @@ Returns: 1 when the limit is reached, otherwise 0.
 static inline void append(ListHead *head, EntryAudioWorldDispatchPendingSounds *entry);
 ```
 
-No docblock yet.
+Links an entry in at the tail of a circular list.
+
+Parameters:
+
+- `head`: List head.
+- `entry`: Entry to link.
 
 ### AudioWorld_QueuePrioritizedSound
 
@@ -1082,7 +1118,11 @@ Returns: The node.
 static inline void AudioWorld_InitializeListLink(ListLink *link);
 ```
 
-No docblock yet.
+Makes a link point at itself, which is an empty circular list.
+
+Parameters:
+
+- `link`: Link to reset.
 
 ### AudioWorld_InsertLinkAfter
 
@@ -1090,7 +1130,12 @@ No docblock yet.
 static inline void AudioWorld_InsertLinkAfter(ListLink *at, ListLink *link);
 ```
 
-No docblock yet.
+Inserts a link right after another one in a circular list.
+
+Parameters:
+
+- `at`: Link that stays in front.
+- `link`: Link to insert.
 
 ### AudioWorld_InitializePoolVoice
 
@@ -1098,7 +1143,12 @@ No docblock yet.
 static inline void AudioWorld_InitializePoolVoice(AudioChannelVoiceNode *voice, s32 owner);
 ```
 
-No docblock yet.
+Resets a pooled voice: its list link stands alone and its record has no slot.
+
+Parameters:
+
+- `voice`: Voice node to reset.
+- `owner`: Audio context that owns the voice.
 
 ### AudioWorld_InitializePendingSoundPool
 

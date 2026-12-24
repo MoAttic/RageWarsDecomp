@@ -208,7 +208,12 @@ void Heap_InitializeArena(struct Heap *heap, char *start, s32 size) {
     }
 }
 
-/* Returns the block that starts `skipBytes` after the start of `block`. */
+/**
+ * Finds the block that starts a number of bytes after another block.
+ * @param block Block to start from.
+ * @param skipBytes Distance in bytes.
+ * @return The later block.
+ */
 static inline HeapAllocationBlock *Heap_BlockAfter(HeapAllocationBlock *block, s32 skipBytes) {
     return (HeapAllocationBlock *)((char *)block + skipBytes);
 }

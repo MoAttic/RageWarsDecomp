@@ -11,17 +11,17 @@ typedef struct ObjectRecord {
     unsigned int key;
     short slot[6];
     unsigned int kind;
-    unsigned int reserved0;
+    unsigned int unusedBeforeAngle;
     float angle;
     ObjectLinkPair *linkA[2];
-    unsigned int reserved1;
+    unsigned int unusedAfterLinkA;
     ObjectLinkPair *linkB[2];
-    unsigned int reserved2;
+    unsigned int unusedAfterLinkB;
     float extent[3];
     float origin[2];
     float scale[2];
     unsigned int *templateData;
-    unsigned int reserved3;
+    unsigned int unusedBeforeFlags;
     unsigned int flags;
 } ObjectRecord;
 

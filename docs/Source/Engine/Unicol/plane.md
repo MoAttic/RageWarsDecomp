@@ -83,7 +83,15 @@ Returns: 1 when near, otherwise 0.
 static inline f32 CPlane_GetHeightAt(Plane *plane, f32 x, f32 z);
 ```
 
-No docblock yet.
+Computes the height of a plane above a horizontal point. A plane whose normal has no vertical part reports its anchor height.
+
+Parameters:
+
+- `plane`: Plane to read.
+- `x`: Horizontal x.
+- `z`: Horizontal z.
+
+Returns: The height.
 
 ### CPlane_GetSlopeAngle
 
@@ -129,7 +137,11 @@ Parameters:
 static inline void quad_normal(struct Quad *quad);
 ```
 
-No docblock yet.
+Computes the normalized face normal of a quad from two of its edges.
+
+Parameters:
+
+- `quad`: Quad whose first three corners are read and whose normal is stored.
 
 ### CPlane_BuildTriangleNormal
 

@@ -44,7 +44,14 @@ No docblock yet.
 static inline f32 Anim_GetContactRadius(struct Query *sweep, f32 actorRadius);
 ```
 
-No docblock yet.
+Adds the radius of a sweep to the radius of the actor it meets.
+
+Parameters:
+
+- `sweep`: Contact sweep.
+- `actorRadius`: Radius of the actor.
+
+Returns: The distance at which they touch.
 
 ### Anim_GetSurfaceKind
 
@@ -52,7 +59,13 @@ No docblock yet.
 static inline s8 Anim_GetSurfaceKind(LevelActor *entity);
 ```
 
-No docblock yet.
+Chooses the surface kind that contact with an actor reports.
+
+Parameters:
+
+- `entity`: Actor that was touched.
+
+Returns: 2 when its definition carries gate flag 0x80, otherwise 7.
 
 ### Instcol_TestEntityContact
 

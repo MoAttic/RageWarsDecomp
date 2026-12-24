@@ -1,6 +1,7 @@
 #include "Common/statepair.h"
 #include "Ui/ui_address_symbols.h"
 #include "Common/record.h"
+#include "Ui/Tsmos/TSMOS.h"
 
 /** Set g_frontendShutdownState to one. */
 

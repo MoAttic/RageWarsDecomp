@@ -24,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [early_movement](../../Include/Ai/early_movement.md)
+- Uses: none
 - Used By: none
 - Related Blobs: none

@@ -24,7 +24,13 @@ No docblock yet.
 static inline void put_gfxFormatargumentlist(u8 **pp, const u8 *p, s32 len);
 ```
 
-No docblock yet.
+Copies characters to the output and advances it.
+
+Parameters:
+
+- `pp`: Output cursor.
+- `p`: Characters to copy.
+- `len`: Number of characters.
 
 ### pad_gfxFormatargumentlist
 
@@ -32,7 +38,13 @@ No docblock yet.
 static inline void pad_gfxFormatargumentlist(u8 **pp, s32 howmany, const u8 *with);
 ```
 
-No docblock yet.
+Writes padding to the output, sixteen characters at a time.
+
+Parameters:
+
+- `pp`: Output cursor.
+- `howmany`: Number of characters. Zero or less writes none.
+- `with`: Sixteen padding characters.
 
 ### fetch_gfxFormatargumentlist
 
@@ -40,7 +52,13 @@ No docblock yet.
 static inline s32 fetch_gfxFormatargumentlist(u8 **app);
 ```
 
-No docblock yet.
+Takes the next word of an argument list.
+
+Parameters:
+
+- `app`: Argument cursor, advanced by the call.
+
+Returns: The word.
 
 ### ultoa_gfxFormatargumentlist
 
@@ -48,7 +66,17 @@ No docblock yet.
 static inline u8 *ultoa_gfxFormatargumentlist(u32 val, u8 *endp, s32 base, s32 octzero, const u8 *xdigs);
 ```
 
-No docblock yet.
+Writes a number backward from the end of a buffer.
+
+Parameters:
+
+- `val`: Number to write.
+- `endp`: End of the buffer.
+- `base`: Number base.
+- `octzero`: Nonzero to begin an octal number with a zero.
+- `xdigs`: Digits for base 16.
+
+Returns: Address of the first digit.
 
 ### Gfx_FormatArgumentList
 

@@ -13,6 +13,14 @@
 
 /* Switches an animation track to its pending clip when asked and the clip differs: keeps a copy of the track, loads the pending clip's resource and, when it is ready, reads its frame count and length, hands the old state to the previous track slot, restarts the track on the new clip and reports the switch; otherwise, or when not switching, it reloads the current clip and reports no switch. */
 
+/**
+ * Requests a clip's animation resource and reads its frame count and length into the track once it is resident.
+ * @param anim Track that receives the resource.
+ * @param table Pack table that holds the clip.
+ * @param key Key of the clip set in the table.
+ * @param id Clip id, or -1 to clear the track's resource.
+ * @return 1 when the clip is resident and the track was filled, otherwise 0.
+ */
 static inline s32 load(Anim *anim, s32 table, s32 key, s32 id) {
     s32 size;
     s32 clip;
@@ -35,12 +43,24 @@ static inline s32 load(Anim *anim, s32 table, s32 key, s32 id) {
 }
 
 
+/**
+ * Converts an unsigned word to a double, adding the bias when its top bit is set.
+ * @param value Word to convert.
+ * @param bias Address of the 2 to the 32 bias.
+ * @return The unsigned value as a double.
+ */
 static __inline__ f64 unsignedDouble(u32 value,const f64 *bias) {
     f64 result=(f64)(s32)value;
     if ((s32)value<0) result+=*bias;
     return result;
 }
 
+/**
+ * Interpolates the root angle between two neighbouring key frames, holding the last frame at the end of the clip.
+ * @param anim Track whose resident resource holds the angle keys.
+ * @param time Frame position within the clip.
+ * @return The interpolated wrapped angle.
+ */
 static __inline__ f32 wrapAngle(CGameAnimateState_t *anim,f32 time) {
     s16 *keys;
     s32 first,next,last;

@@ -24,6 +24,12 @@ s32 Pak_AdjustPackedButtonOption(void *first, void *second) {
 /* The step text ends in a four-character number field that the step code overwrites. */
 #define BUTTON_STEP_NUMBER_LENGTH 4
 
+/**
+ * Finds the step number at the end of a button text.
+ * @param text Button text.
+ * @param textLength Length of the text.
+ * @return Address of the number.
+ */
 static inline char *Button_StepNumberField_button(u8 *text, s32 textLength) {
     return (char *)text + (textLength - BUTTON_STEP_NUMBER_LENGTH);
 }

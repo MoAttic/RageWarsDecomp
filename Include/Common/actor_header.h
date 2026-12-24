@@ -8,7 +8,7 @@ struct ModelBlend;
 struct EffectOwnerObject {
     char pad[0x18];
     struct ModelBlend *owner;
-    u8 reserved1C[0x740 - 0x1C];
+    u8 padBeforeEffect[0x740 - 0x1C];
     u8 effect740;
 };
 #endif

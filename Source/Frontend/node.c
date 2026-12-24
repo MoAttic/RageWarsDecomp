@@ -18,7 +18,6 @@
 
 struct DraftWidget;
 void Widget_DrawWidget(struct DraftWidget *widget, sm_dldc args);
-extern struct PoolFrontendReleaseActiveChunkImages g_frontendResourceFontCount;
 
 /* unit FRONTEND_OPENRESOURCEARCHIVE_DATA.CPP */
 const unsigned char s_frontendResourceBinaryReadModeStorage[] = {
@@ -34,10 +33,6 @@ const unsigned char s_frontendResourceBinaryReadModeStorage[] = {
     0xC4,
 #endif
 };
-
-#if defined(VERSION_US)
-extern char s_FrontendOpenresourcearchiveELINTRO4equText[13];
-#endif
 
 #if defined(VERSION_DE)
 char k_FrontendOpenresourcearchiveEncodedBytes[13] =
@@ -148,6 +143,12 @@ void Node_ReplaceWidgetLinks(NodeFrontendReplaceWidgetLinks *node, NodeFrontendR
 
 /* unit NODE_INSERTWIDGETBEFORE.CPP */
 /* Links a new node into a tree just before a given node, making it the parent's first child when the given node was, and otherwise attaching it after the predecessor that Node_FindWidgetPredecessor's search finds from the parent by the given node's id. */
+/**
+ * Finds the node whose next sibling has an id, searching the children too.
+ * @param node First node to search.
+ * @param id Id of the sibling to find.
+ * @return The node before it, or null when there is none.
+ */
 static inline struct Tree *findPredecessor(struct Tree *node, s32 id) {
     s32 childId;
     struct Tree *found = 0;
@@ -195,6 +196,11 @@ void Node_InsertWidgetBefore(struct Tree *node, struct Tree *added) {
    relocates recursively, and the next pointer. */
 
 
+/**
+ * Turns the packed resource references of a widget into addresses, loading each archive entry that is not resident
+ * yet.
+ * @param widget Widget whose resource words are rewritten.
+ */
 static inline void Node_ResolveWidgetResourceReference(UiWidget *widget) {
     UiWidget *w;
     u32 index;
@@ -857,28 +863,9 @@ void Node_OpenResourceArchive(u8 *name) {
 }
 
 /* unit NODE_GETIMAGETEXTURE.CPP */
-extern ArchiveTextureEntry *g_frontendResourceTextures;
-extern struct Record *Cache_AllocateMemory(s32 size);
-
 /* Tears down the UI resource set: releases eligible entries, closes active
    subsystems, frees each nested chunk allocation and the shared tables, then
    clears the complete state record. */
-
-
-
-
-
-
-
-
-
-
-extern void Node_ReleaseRetainedImageSlot(s32 i);
-
-extern void Node_ReleaseActiveChunkImages(void);
-
-extern void Node_ReleaseUnprotectedBuffers(s32), Node_UpdateImageReleaseTimers(s32), Node_ReleaseAllChunkImages(void);
-
 
 /* Expires cached UI resources against the current tick from N64Eng_GetFrameCounter unless the cache is
    locked: releases through Node_ReleaseRetainedImageSlot the first flagged entry whose unretained resource has an
@@ -887,6 +874,11 @@ extern void Node_ReleaseUnprotectedBuffers(s32), Node_UpdateImageReleaseTimers(s
    slots after one expires, freeing through Node_ReleaseChunkImages and clearing each chunk left empty. */
 
 /* Returns a texture's resource id, first loading its pixel and 16-bit palette data, detecting a transparent palette entry and creating the texture resource when it is not yet loaded, and in both cases updates the texture's usage record for the requested mode (1 stamps the next expiry time, 2 pins it, 3 counts a reference); the opened file handle is stored through the header symbol as in the paletted texture loader, and the resource id is held in two locals (the second passed to Smp_CopyAndSwizzleImage), which reproduces the cartridge's three stack slots. */
+/**
+ * Updates how long a texture stays resident.
+ * @param index Texture index.
+ * @param mode 1 keeps it ten more frames, 2 keeps it for good and 3 counts one more holder.
+ */
 static inline void Frontend_TouchTextureEntry(s32 index, s32 mode) {
     switch (mode) {
         case 1:

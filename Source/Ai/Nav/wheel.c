@@ -4,6 +4,8 @@
 #include "Engine/Unicol/instcol.h"
 #include "Ai/ai_functions.h"
 #include "Engine/Instance/insthdr.h"
+#include "Ai/ai_address_labels.h"
+#include "Ai/Nav/wheel.h"
 #if defined(VERSION_US_REV1)
 #endif
 
@@ -277,8 +279,6 @@ char s_WheelDirectionSectorConstantReSetRText[8] =
 #endif
 
 #if defined(VERSION_EU_X)
-extern char addrLow_Weaponai_UpdateHeldFire_label752[];
-extern char addrLow_Weaponai_UpdateHeldFire_label744[];
 void *k_weaponaiUpdateHeldFireCaseAddresses[2] = {
     (void *)addrLow_Weaponai_UpdateHeldFire_label752, (void *)addrLow_Weaponai_UpdateHeldFire_label744,
 };
@@ -309,7 +309,6 @@ const unsigned int k_navResetwheelprobestateFragment[2] = {
 #endif
 
 #if defined(VERSION_US_REV1)
-extern char addrLow_Weaponai_UpdateHeldFire_label1064[];
 void *g_NavData[2] = {
     (void *)addrLow_Weaponai_UpdateHeldFire_label1064, (void *)addrLow_Weaponai_UpdateHeldFire_label1064,
 };
