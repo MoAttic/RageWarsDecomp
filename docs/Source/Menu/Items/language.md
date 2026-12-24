@@ -18,18 +18,18 @@ None.
 s32 Items_AdjustLanguage(void *first, void *second);
 ```
 
-Steps the language setting from the language menu row.
+Steps the language setting from controller input (EU builds).
 
 Behavior:
 
-- Changes the stored language by the requested step and keeps it within the four languages.
+- Moves g_gameSettings.language by one within 0 to 3 with wrap: left steps down, right or A steps up.
 
 Parameters:
 
-- `first`: menu entry, not used.
-- `second`: row that carries the step request.
+- `first`: Menu entry; not used.
+- `second`: Menu state that carries the controller input. MUST be valid.
 
-Returns: zero.
+Returns: Always 0.
 
 ### CItemValue_BindItemValueField
 
@@ -37,17 +37,17 @@ Returns: zero.
 s32 CItemValue_BindItemValueField(struct MenuBuildEntry *field);
 ```
 
-Binds the alternate language text table to a menu value field.
+Binds the language menu value row to its text table (EU build).
 
 Behavior:
 
-- Points the field at the alternate language menu text table.
+- Sets field->table to g_languageMenuAlternateTextTable.
 
 Parameters:
 
-- `field`: value field to bind.
+- `field`: Row whose table pointer is set. MUST be valid.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Items_SetLanguageTextTable
 
@@ -55,17 +55,17 @@ Returns: zero.
 s32 Items_SetLanguageTextTable(struct MenuBuildEntry *field);
 ```
 
-Binds the language menu text table to a menu value field.
+Binds the language menu value row to its text table (EU-X build).
 
 Behavior:
 
-- Points the field at the language menu text table.
+- Sets field->table to g_languageMenuTextTable.
 
 Parameters:
 
-- `field`: value field to bind.
+- `field`: Row whose table pointer is set. MUST be valid.
 
-Returns: zero.
+Returns: Always 0.
 
 ---
 

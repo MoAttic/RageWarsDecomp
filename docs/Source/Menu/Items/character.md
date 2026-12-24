@@ -18,19 +18,21 @@ None.
 s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, MenuBuildState *menuContext, s32 owner);
 ```
 
-Handles input on the character preview row of the German build.
+Handles input on the character selection row with preview model (German build).
 
 Behavior:
 
-- Confirming plays the character sound and opens the next menu. Otherwise left and right pick another character and the preview model follows.
+- On A it starts the player's animation for the chosen character, plays its sound and opens g_characterPreviewMenuRomResource. Otherwise left or right steps profile->character in 0 to 18 with wrap, remaps it through the left or right choice table, updates the player and shows the preview model for selection 11 and the chosen character.
 
 Parameters:
 
-- `widget`: preview widget.
-- `menuContext`: menu context that holds the player.
-- `owner`: menu owner.
+- `widget`: Menu entry of the preview row, as an address.
+- `menuContext`: Menu state holding the player and the controller input. MUST be valid, with a player that has a profile.
+- `owner`: Message list address that receives the next menu.
 
-Returns: one when the player confirms, otherwise zero.
+Returns: 1 when A confirms the choice, otherwise 0.
+
+Note: The A test in the right choice remap can never be true, because A has already returned.
 
 ### Items_SelectToggleRowTextGerman
 
@@ -38,17 +40,17 @@ Returns: one when the player confirms, otherwise zero.
 s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow);
 ```
 
-Chooses the enabled or disabled label of a toggle row in the German build.
+Shows the enabled or disabled label of a weapon toggle row (German build).
 
 Behavior:
 
-- Points the row text at the enabled or disabled label of the toggle that the row value names.
+- Reads g_gameSettings.menuToggles[0..6] for rows 2 to 8 and menuToggles[8] for row 9 (other rows act as row 2) and points the row text at that weapon's enabled or disabled label.
 
 Parameters:
 
-- `textRow`: row whose text is set.
+- `textRow`: Row whose entry index (value) names the toggle: 2 to 9. MUST be valid.
 
-Returns: the row result.
+Returns: Always 0.
 
 ---
 

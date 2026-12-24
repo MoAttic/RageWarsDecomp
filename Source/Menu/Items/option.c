@@ -2,12 +2,15 @@
 #include "Menu/Items/Option/option_symbols.h"
 #include "Menu/Items/option.h"
 
-/* Updates the option item's flag bit and selects its associated text pointer. */
 /**
- * Refreshes the invincibility row of the options menu.
- * @param optionItem row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the invincibility row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param optionItem Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x1 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionInvincibilityEnabledText when bit 0x1 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionInvincibilityDisabledText.
  */
 s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem) {
     if (g_menuOptionAvailabilityFlags & 1) {
@@ -23,11 +26,11 @@ s32 Option_UpdateOptionInvincibilityItem(TextBoundsText *optionItem) {
     return 0;
 }
 
-/* Toggles bit 1 of the settings flag word g_gameSettings and returns 0. */
 /**
- * Flips the infinite lives option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the infinite lives cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x2 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionInfiniteLives(void) {
     g_gameSettingsOptionFlags ^= 2;
@@ -36,10 +39,14 @@ s32 Option_ToggleOptionInfiniteLives(void) {
 
 #if !(defined(VERSION_US_REV1))
 /**
- * Refreshes the infinite lives row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the infinite lives row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x2 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionInfiniteLivesEnabledText when bit 0x2 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionInfiniteLivesDisabledText.
  */
 s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item) {
     if (g_menuOptionAvailabilityFlags & 2) item->flags |= 0x01000000; else item->flags &= 0xFEFFFFFF;
@@ -50,12 +57,16 @@ s32 Option_UpdateOptionInfiniteLivesItem(TextBoundsText *item) {
 
 #if defined(VERSION_US_REV1)
 
-/* Updates the option item's flag bit and selects its associated text pointer. */
 /**
- * Refreshes the infinite lives row of the options menu.
- * @param optionItem row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the infinite lives row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param optionItem Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x2 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionInfiniteLivesEnabledText when bit 0x2 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionInfiniteLivesDisabledText.
+ * @note Built only for US rev 1, in place of Option_UpdateOptionInfiniteLivesItem, and does the same work.
  */
 s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem) {
     if (g_menuOptionAvailabilityFlags & 2) {
@@ -72,29 +83,25 @@ s32 Option_RefreshOptionInfiniteLivesItem(struct MenuOptionLabel *optionItem) {
 }
 #endif
 
-/* Toggles bit 4 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the all weapons option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the all weapons cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x4 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionAllWeapons(void) {
     g_gameSettingsOptionFlags ^= 4;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x4 of the option words: the item's availability flag
-   follows the bit in g_menuOptionAvailabilityFlags, and its label becomes g_menuOptionAllWeaponsEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionAllWeaponsDisabledText otherwise; returns zero. */
-
-
-
 /**
- * Refreshes the all weapons row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the all weapons row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x4 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionAllWeaponsEnabledText when bit 0x4 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionAllWeaponsDisabledText.
  */
 s32 Option_UpdateOptionAllWeaponsItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x4) {
@@ -110,29 +117,26 @@ s32 Option_UpdateOptionAllWeaponsItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 8 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the unlimited ammo option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the unlimited ammo cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x8 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionUnlimitedAmmo(void) {
     g_gameSettingsOptionFlags ^= 8;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x8 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionUnlimitedAmmoEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionUnlimitedAmmoDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the unlimited ammo row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the unlimited ammo row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x8 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionUnlimitedAmmoEnabledText when bit 0x8 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionUnlimitedAmmoDisabledText.
  */
 s32 Option_UpdateOptionUnlimitedAmmoItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x8) {
@@ -148,29 +152,26 @@ s32 Option_UpdateOptionUnlimitedAmmoItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x10 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the all special objects option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the all special objects cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x10 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionAllSpecialObjects(void) {
     g_gameSettingsOptionFlags ^= 0x10;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x10 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionAllSpecialObjectsEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionAllSpecialObjectsDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the all special objects row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the all special objects row of the options menu in step with whether the option is available and whether it
+ * is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x10 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionAllSpecialObjectsEnabledText when bit 0x10 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionAllSpecialObjectsDisabledText.
  */
 s32 Option_UpdateOptionAllSpecialObjectsItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x10) {
@@ -186,29 +187,26 @@ s32 Option_UpdateOptionAllSpecialObjectsItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x20 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the big head mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the big head mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x20 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionBigHeadMode(void) {
     g_gameSettingsOptionFlags ^= 0x20;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x20 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionBigHeadModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionBigHeadModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the big head mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the big head mode row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x20 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionBigHeadModeEnabledText when bit 0x20 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionBigHeadModeDisabledText.
  */
 s32 Option_UpdateOptionBigHeadModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x20) {
@@ -224,29 +222,25 @@ s32 Option_UpdateOptionBigHeadModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x40 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the tiny mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the tiny mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x40 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionTinyMode(void) {
     g_gameSettingsOptionFlags ^= 0x40;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x40 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionTinyModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionTinyModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the tiny mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the tiny mode row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x40 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionTinyModeEnabledText when bit 0x40 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionTinyModeDisabledText.
  */
 s32 Option_UpdateOptionTinyModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x40) {
@@ -262,29 +256,25 @@ s32 Option_UpdateOptionTinyModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x80 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the stick mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the stick mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x80 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionStickMode(void) {
     g_gameSettingsOptionFlags ^= 0x80;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x80 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionStickModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionStickModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the stick mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the stick mode row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x80 of g_menuOptionAvailabilityFlags is set and clears it otherwise;
+ * without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionStickModeEnabledText when bit 0x80 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionStickModeDisabledText.
  */
 s32 Option_UpdateOptionStickModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x80) {
@@ -300,29 +290,26 @@ s32 Option_UpdateOptionStickModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x100 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the big hands and feet mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the big hands and feet mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x100 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionBigHandsFeetMode(void) {
     g_gameSettingsOptionFlags ^= 0x100;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x100 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionBigHandsFeetModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionBigHandsFeetModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the big hands and feet mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the big hands and feet mode row of the options menu in step with whether the option is available and
+ * whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x100 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionBigHandsFeetModeEnabledText when bit 0x100 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionBigHandsFeetModeDisabledText.
  */
 s32 Option_UpdateOptionBigHandsFeetModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x100) {
@@ -338,29 +325,26 @@ s32 Option_UpdateOptionBigHandsFeetModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x200 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the pen and ink mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the pen and ink mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x200 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionPenAndInkMode(void) {
     g_gameSettingsOptionFlags ^= 0x200;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x200 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionPenAndInkModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionPenAndInkModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the pen and ink mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the pen and ink mode row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x200 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionPenAndInkModeEnabledText when bit 0x200 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionPenAndInkModeDisabledText.
  */
 s32 Option_UpdateOptionPenAndInkModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x200) {
@@ -376,29 +360,25 @@ s32 Option_UpdateOptionPenAndInkModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x400 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the Gouraud mode option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the Gouraud mode cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x400 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionGouraudMode(void) {
     g_gameSettingsOptionFlags ^= 0x400;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x400 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionGouraudModeEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionGouraudModeDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the Gouraud mode row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the Gouraud mode row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x400 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionGouraudModeEnabledText when bit 0x400 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionGouraudModeDisabledText.
  */
 s32 Option_UpdateOptionGouraudModeItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x400) {
@@ -414,29 +394,25 @@ s32 Option_UpdateOptionGouraudModeItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x800 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the Juan's cheat option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the Juan's cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x800 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionJuansCheat(void) {
     g_gameSettingsOptionFlags ^= 0x800;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x800 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionJuansCheatEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionJuansCheatDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the Juan's cheat row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the Juan's cheat row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x800 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionJuansCheatEnabledText when bit 0x800 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionJuansCheatDisabledText.
  */
 s32 Option_UpdateOptionJuansCheatItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x800) {
@@ -452,29 +428,26 @@ s32 Option_UpdateOptionJuansCheatItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x1000 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the Zach attack cheat option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the Zach attack cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x1000 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionZachAttackCheat(void) {
     g_gameSettingsOptionFlags ^= 0x1000;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x1000 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionZachAttackCheatEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionZachAttackCheatDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the Zach attack cheat row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the Zach attack cheat row of the options menu in step with whether the option is available and whether it
+ * is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x1000 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionZachAttackCheatEnabledText when bit 0x1000 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionZachAttackCheatDisabledText.
  */
 s32 Option_UpdateOptionZachAttackCheatItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x1000) {
@@ -490,29 +463,25 @@ s32 Option_UpdateOptionZachAttackCheatItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x2000 of the option word g_gameSettings and returns zero; the functions after it in this
-   run each toggle the next bit. */
 /**
- * Flips the all map option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the all map cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x2000 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionAllMap(void) {
     g_gameSettingsOptionFlags ^= 0x2000;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x2000 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionAllMapEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionAllMapDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the all map row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the all map row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x2000 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionAllMapEnabledText when bit 0x2000 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionAllMapDisabledText.
  */
 s32 Option_UpdateOptionAllMapItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x2000) {
@@ -528,29 +497,25 @@ s32 Option_UpdateOptionAllMapItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x4000 of the option word g_gameSettings and returns zero; it is one of a run of
-   functions that each toggle one bit of that word. */
 /**
- * Flips the blackout option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the blackout cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x4000 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionBlackout(void) {
     g_gameSettingsOptionFlags ^= 0x4000;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x4000 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionBlackoutEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionBlackoutDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the blackout row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the blackout row of the options menu in step with whether the option is available and whether it is on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x4000 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionBlackoutEnabledText when bit 0x4000 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionBlackoutDisabledText.
  */
 s32 Option_UpdateOptionBlackoutItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x4000) {
@@ -566,29 +531,26 @@ s32 Option_UpdateOptionBlackoutItem(struct MenuBuildEntry *item) {
     return 0;
 }
 
-/* Toggles bit 0x8000 of the option word g_gameSettings and returns zero; it is one of a run of
-   functions that each toggle one bit of that word. */
 /**
- * Flips the frooty stripes option.
- * @return zero.
- * @behavior Turns the option on when it is off and off when it is on.
+ * Switches the frooty stripes cheat option between on and off.
+ * @return Always 0.
+ * @behavior Inverts bit 0x8000 of g_gameSettingsOptionFlags (the option word at the start of g_gameSettings).
+ * Availability is not checked here.
  */
 s32 Option_ToggleOptionFrootyStripes(void) {
     g_gameSettingsOptionFlags ^= 0x8000;
     return 0;
 }
 
-/* Refreshes option item item from bit 0x8000 of the option words: the item's flag 0x1000000 at 0x8
-   follows the bit in g_menuOptionAvailabilityFlags, and its text pointer at 0x14 becomes g_menuOptionFrootyStripesEnabledText when the bit is
-   set in g_gameSettings and g_menuOptionFrootyStripesDisabledText otherwise; returns zero. Adapted from Option_UpdateOptionAllWeaponsItem with the bit changed. */
-
-
-
 /**
- * Refreshes the frooty stripes row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only when the option is available and shows the enabled or disabled text that matches the current setting.
+ * Keeps the frooty stripes row of the options menu in step with whether the option is available and whether it is
+ * on.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when bit 0x8000 of g_menuOptionAvailabilityFlags is set and clears it
+ * otherwise; without the flag the cursor skips the row and it is drawn dimmed. Points the row text at
+ * g_menuOptionFrootyStripesEnabledText when bit 0x8000 of g_gameSettingsOptionFlags is set, else at
+ * g_menuOptionFrootyStripesDisabledText.
  */
 s32 Option_UpdateOptionFrootyStripesItem(struct MenuBuildEntry *item) {
     if (g_menuOptionAvailabilityFlags & 0x8000) {

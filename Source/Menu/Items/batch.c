@@ -10,11 +10,13 @@ typedef struct EntryBlock {
 } EntryBlock;
 
 /**
- * Sets up a batch of identity matrices.
- * @param batch batch record that remembers the block.
- * @param entries first of the 64 byte matrix entries.
- * @param count number of entries.
- * @behavior Fills every entry with an identity matrix, records the block with half its count, and resets the frame pool for the batch.
+ * Sets up a double buffered pool of identity matrices for the two lighting buffers.
+ * @param batch Allocator record of four words (base, blocks per buffer, remaining, next). MUST be that large,
+ * although only base and half are declared in EntryBlock.
+ * @param entries Array of 64 byte matrices. MUST hold count matrices.
+ * @param count Number of matrices; half of it is given to each lighting buffer.
+ * @behavior Stores entries and count / 2 in batch, writes an identity matrix to every entry, and calls
+ * Map_ResetFramePool, which sets the remaining count and next block for g_lightingBufferIndex.
  */
 void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count) {
     s32 i;
@@ -28,10 +30,12 @@ void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count) {
 }
 
 /**
- * Prepares the particle pool of an effect system.
- * @param pool effect system that owns the particles.
- * @param owner owner word to record.
- * @behavior Leaves all 128 particle slots free, with the live and group lists empty, and builds the shared white unit quad and quarter turn matrix that every particle draws with.
+ * Initializes the particle pool of an effect system and the shared geometry that particles are drawn with.
+ * @param pool Effect system to initialize. MUST be valid.
+ * @param owner Word stored in pool->resource.
+ * @behavior Resets all 128 particles and puts them on pool->free, empties pool->groups and the three pool->lists,
+ * and zeroes pool->last. Also prepares g_particleActorDefinition's animation state, fills the four white quad
+ * vertices of g_particleSpriteVertices and builds a pi/2 pitch matrix in g_particlePitchMatrixScratch.
  */
 void Batch_InitSlotPool(struct EffectSystem *pool, s32 owner) {
     s32 i;

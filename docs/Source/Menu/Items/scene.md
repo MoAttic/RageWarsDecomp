@@ -18,17 +18,17 @@ None.
 void Scene_CopySimpleModelHeader(void *level, void *buffer, s32 name);
 ```
 
-Copies the header of a named model of a level into a buffer.
+Loads a model of a level and copies its simple model header into a caller buffer.
 
 Behavior:
 
-- Clears the model slot of the buffer when the level has no such model, and otherwise fills the header from the model resource.
+- When the id is not in the level, stores 0 in the third word of buffer. Otherwise requests the model resources from the cache, copies the header and releases them. If any request fails, buffer is left unchanged.
 
 Parameters:
 
-- `level`: level that holds the model table.
-- `buffer`: destination header.
-- `name`: model id to find.
+- `level`: Loaded level that holds the model id table and the indexed model directory. MUST be valid.
+- `buffer`: Destination SimpleModelHeader. MUST be large enough for one.
+- `name`: Model id to find; only its low 16 bits are compared.
 
 ---
 

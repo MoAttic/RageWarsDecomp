@@ -18,18 +18,18 @@ None.
 s32 Items_ForwardRulesLock(void *entry, MenuRules *rules);
 ```
 
-Applies the locked player placement from a rules row.
+Puts the player of the menu back into the round when the row is activated (EU build).
 
 Behavior:
 
-- Places the player for the round using the lock value of the rules.
+- Calls Player_PlacePlayerForRound on that player.
 
 Parameters:
 
-- `entry`: menu entry, not used.
-- `rules`: rules whose lock value is applied.
+- `entry`: Menu entry; not used.
+- `rules`: Menu state viewed as MenuRules; the word at offset 0x1C (rules->locked) is the menu's Player pointer and MUST be valid.
 
-Returns: one.
+Returns: Always 1.
 
 ### Items_HandleSessionOptionPage
 
@@ -37,18 +37,18 @@ Returns: one.
 s32 Items_HandleSessionOptionPage(void *entry, void **menu);
 ```
 
-Handles entry into the session option page.
+Handles the second choice of the session option page: end the match or clear the player's actor state (EU build).
 
 Behavior:
 
-- Resets the match controller state when the reset mode is 1, and otherwise clears the actor state of the menu's player.
+- When g_sessionOptionResetMode is 1, calls Match_ResetMatchControllerState on g_gameSession. Otherwise sets the player's actorState to 0.
 
 Parameters:
 
-- `entry`: menu entry, not used.
-- `menu`: menu record whose player state is cleared.
+- `entry`: Menu entry; not used.
+- `menu`: Menu state as pointer words; menu[7] (offset 0x1C) is the Player and MUST be valid unless g_sessionOptionResetMode is 1.
 
-Returns: one.
+Returns: Always 1.
 
 ---
 

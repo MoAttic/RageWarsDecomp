@@ -18,15 +18,17 @@ None.
 void Pools_InitializeGameplayCamera(GameplayCamera *camera);
 ```
 
-Resets a gameplay camera to its starting state.
+Resets a gameplay camera to its neutral starting state.
 
 Behavior:
 
-- Sets identity view matrices, zeroes orientation, shake and effect values and restores the default viewport, so the camera starts neutral.
+- Resets lens flare, fade, matrices, orientation, shake, clear color, fog, field of view, mode 0, both viewports, message list, object list and scene effect pool. Also sets the global g_cameraFramingTransitionTimer to 0. View size comes from the HUD reference viewport globals.
 
 Parameters:
 
-- `camera`: camera to reset.
+- `camera`: Camera to reset. MUST be valid.
+
+Note: Both the horizontal and vertical viewport scale and translation are computed from the reference width; the height is not used for them.
 
 ### resetShakeAxis_pools
 
@@ -34,11 +36,15 @@ Parameters:
 static inline void resetShakeAxis_pools(CShakeAxis *axis);
 ```
 
-Stops one axis of a camera shake.
+Stops the motion of one camera shake axis.
+
+Behavior:
+
+- Zeroes value, m_LastShake, m_Amp and m_Angle.
 
 Parameters:
 
-- `axis`: Axis to clear.
+- `axis`: Axis to clear. MUST be valid.
 
 ### resetShake_pools
 
@@ -46,12 +52,16 @@ Parameters:
 static inline void resetShake_pools(CShake *entry, f32 value);
 ```
 
-Resets a camera shake: its position and all three axes are cleared and its radius is stored.
+Returns a camera shake to rest at the origin with a given radius.
+
+Behavior:
+
+- Zeroes the position and all three axes and stores the radius.
 
 Parameters:
 
-- `entry`: Shake to reset.
-- `value`: Radius of the shake.
+- `entry`: Shake to reset. MUST be valid.
+- `value`: Radius stored in m_Radius.
 
 ### Pools_ResetActorPools
 
@@ -59,16 +69,18 @@ Parameters:
 void Pools_ResetActorPools(ScreenMessageOwner *owner, s32 actorCount);
 ```
 
-Rebuilds the camera and message pools of a screen message owner.
+Pointer hazard: Allocation results are not checked for null. A negative actorCount is not rejected.
+
+Rebuilds the cameras, shakes and message entries of a screen message owner for a new view count.
 
 Behavior:
 
-- Frees any earlier camera and message storage, then allocates and clears fresh storage for the cameras and 16 messages and puts every one on its active list.
+- Resets the embedded camera and lists, puts 8 shakes on the free list, releases old camera and message storage, then allocates zeroed cameras (if any) and 16 message entries of 64 bytes and links them. Sets the audio listener to the first camera, or the embedded one when there are none; state is 0 with cameras and 1 without.
 
 Parameters:
 
-- `owner`: owner to rebuild.
-- `actorCount`: number of cameras wanted, capped at 4.
+- `owner`: Owner to rebuild; its allocation fields MUST be valid or zero.
+- `actorCount`: Number of cameras, 0 or more; values above 4 are reduced to 4.
 
 ### Pools_ResetPlayers
 
@@ -76,15 +88,17 @@ Parameters:
 void Pools_ResetPlayers(ScreenMessageOwner *actor);
 ```
 
-Clears a screen message owner and sets up its embedded camera.
+Clears a screen message owner and sets up its embedded camera, leaving it with no cameras or message storage.
 
 Behavior:
 
-- Zeroes the whole owner, leaves its lists empty, and then initializes and updates its own camera.
+- Zeroes the owner, initializes its active, view and message lists, sets state 1 and layout timer 2, then initializes and updates the embedded camera.
 
 Parameters:
 
-- `actor`: owner to reset.
+- `actor`: Owner to clear. MUST be valid and 4616 bytes long.
+
+Note: Earlier camera and message allocations are not released; the pointers to them are overwritten with 0.
 
 ### Pools_InitGroupPools
 
@@ -92,15 +106,15 @@ Parameters:
 void Pools_InitGroupPools(Triple *group);
 ```
 
-Prepares the scene effect pool of every camera in a group.
+Resets the scene effect pool of every camera of a screen message owner.
 
 Behavior:
 
-- Resets the entry pool of each camera in the group and the pool of the group's own camera.
+- Calls Pool_InitEntryPool on the pool of each of the count cameras and then on the pool of the embedded camera.
 
 Parameters:
 
-- `group`: camera group.
+- `group`: Start of a ScreenMessageOwner viewed as three words: allocation, camera array and camera count. MUST be valid.
 
 ### Pools_RecycleModel
 
@@ -108,17 +122,17 @@ Parameters:
 void *Pools_RecycleModel(struct Draw *owner);
 ```
 
-Moves the owner's current model to its recycled list.
+Takes a free camera from the owner: resets it and moves it from the free list to the in-use list.
 
 Behavior:
 
-- Resets the model, then takes it off the model list and appends it to the recycled list. An owner with no model is left unchanged.
+- Calls Pools_InitializeGameplayCamera on the first free camera, removes it from the free list and appends it to the in-use list. Does nothing when the list is empty.
 
 Parameters:
 
-- `owner`: draw owner.
+- `owner`: Owner header; model is the head of the free camera list (offset 0x0C) and recycled the in-use list. MUST be valid.
 
-Returns: the model, or null when the owner has none.
+Returns: The camera taken, or null when the free list is empty.
 
 ### Pools_TransferPoolEntry
 
@@ -126,16 +140,16 @@ Returns: the model, or null when the owner has none.
 void Pools_TransferPoolEntry(char *object, void *value);
 ```
 
-Brings a recycled pool entry back into use.
+Returns a camera from the in-use list of an owner to its free list.
 
 Behavior:
 
-- Removes the entry from the recycled list and places it at the front of the model list.
+- Removes value from the recycled (in-use) list and prepends it to the model (free) list.
 
 Parameters:
 
-- `object`: draw owner.
-- `value`: entry to move.
+- `object`: Owner header viewed as Draw. MUST be valid.
+- `value`: Camera to return. MUST currently be on the list at recycled.
 
 ---
 

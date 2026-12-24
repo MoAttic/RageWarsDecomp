@@ -13,16 +13,11 @@
 #include "Control/control.h"
 #include "Menu/Items/game.h"
 
-/* Updates the selected menu option in response to the current input state. */
-
-/* Replaces a field of the second argument's owner settings (or the defaults g_playerPartnerNameFallback) with what Menu_AdjustValue returns for the second argument, that byte, 8, 8, 0xF8 and 0, and returns zero. */
 #if defined(VERSION_EU)
-/* Points an option field at the holder's owner settings value (or the defaults g_playerPartnerNameFallback) as a signed offset from 128 in steps of eight, using the text g_playerOptionStickHorizontalNormalText for zero and otherwise the text g_playerOptionStickHorizontalStepText formatted with g_playerMenuStepFormatGerman for a positive or g_fmtSpaceDec_Playeroption for a negative step into the last four characters of the field text (the length Menu_CountLineChars reports), returning zero. */
 #elif defined(VERSION_EU_X)
 #endif
 
 #if defined(VERSION_EU)
-/* Replaces a field of the second argument's owner settings (or the defaults g_playerPartnerNameFallback) with what Menu_AdjustValue returns for the second argument, that byte, 8, 8, 0xF8 and 0, and returns zero. */
 #elif defined(VERSION_EU_X)
 #endif
 
@@ -31,12 +26,13 @@
 
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
-/* Fills the record's eight-byte name from the language table the record's slot selects: slots 0 (and any
-   slot out of range) to 3 pick the partner suffix, name prefix, localized suffix and name suffix tables; slots 4 to 7 leave the name alone. */
 /**
- * Gives a player record the default name of its slot in the selected language.
- * @param record player settings record.
- * @behavior Fills the eight byte name from the language table of the record's slot. Slots 4 to 7 keep their name.
+ * Gives a player settings record the default name of its controller slot in the selected language (EU builds).
+ * @param record Record to rename. MUST be valid; its slot byte is read as signed.
+ * @behavior Copies eight bytes into record->name from a table indexed by g_gameSettings.language: slot 1 uses
+ * g_playerNamePrefixByLanguage, 2 g_localizedPlayerNameSuffixes, 3 g_playerNameSuffixByLanguage, and 0 or any value
+ * outside 1 to 7 g_playerPartnerSuffixByLanguage. Slots 4 to 7 keep their name.
+ * @hazard g_gameSettings.language is not range checked before indexing the tables.
  */
 void Items_CopyDefaultLocalizedPlayerName(Shared_PlayerSettingsRecord *record) {
     s32 i;
@@ -150,9 +146,14 @@ const char s_ammoCountFormat[8] =
 
 #if defined(VERSION_DE)
 /**
- * Restores the game options to their factory values.
- * @param options options record to reset.
- * @behavior Sets sound levels, opacity, cheat flags, match limits, the multiplayer weapon set and every player's options back to their defaults.
+ * Restores the whole game options record to its factory values.
+ * @param options Game settings record to reset. MUST be valid.
+ * @behavior Sets stereo, volumes (music 128, sfx 250, speech 255), opacity 128, gamma 0, difficulty 16, cheatFlags
+ * 0x04000000, cheatEnabledFlags all ones, blood 0, debug, split preference and resolution 0, match limits 10,
+ * friendly fire and crosshairs on, speed scale 1.0, all ten multiplayer weapons on, training levels 0 with 3 laps,
+ * and all eight multiplayer and the single player options (active). Ends with a single player session of one
+ * player.
+ * @note This definition is the German build one.
  */
 void Items_ResetGameOptions(COptions *options) {
     s32 i;
@@ -206,9 +207,14 @@ void Items_ResetGameOptions(COptions *options) {
 
 #if !(defined(VERSION_DE))
 /**
- * Restores the game options to their factory values.
- * @param options options record to reset.
- * @behavior Sets sound levels, opacity, cheat flags, match limits, the multiplayer weapon set and every player's options back to their defaults.
+ * Restores the whole game options record to its factory values.
+ * @param options Game settings record to reset. MUST be valid.
+ * @behavior Sets stereo, volumes (music 128, sfx 250, speech 255), opacity 128, gamma 0, difficulty 16, cheatFlags
+ * 0x04000000, cheatEnabledFlags all ones, blood 1, debug, split preference and resolution 0, match limits 10,
+ * friendly fire and crosshairs on, speed scale 1.0, all ten multiplayer weapons on, training levels 0 with 3 laps,
+ * and all eight multiplayer and the single player options (active). Ends with a single player session of one
+ * player.
+ * @note This definition is used by every build except the German one.
  */
 void Items_ResetGameOptions(COptions *options) {
     s32 i;
@@ -260,12 +266,14 @@ void Items_ResetGameOptions(COptions *options) {
 }
 #endif
 
-/* The out-of-line copy of CPlayerOptions_t's reset (PlayerOptions_Reset). */
 /**
- * Restores one player's options to their defaults.
- * @param player options of the player.
- * @param controller controller number of the player.
- * @behavior Gives the player the same defaults as a fresh start, tied to the controller.
+ * Restores one player's options to their defaults (out-of-line copy of PlayerOptions_Reset).
+ * @param player Options record to reset. MUST be valid.
+ * @param controller Controller index stored in the record; it also selects the default name (0 to 3 have their
+ * own).
+ * @behavior Sets active 0, horizAnalog 134, vertAnalog 132, controlSide 0, controlType 0, lookSpring 1, autoAim 0,
+ * controller, and zeroes character, weaponSelect, handicap, characterSkin, isBoss and talsetPosse, then sets the
+ * default name.
  */
 void Items_ResetPlayerSettings(CPlayerOptions *player, s8 controller) {
     PlayerOptions_Reset(player, controller);
@@ -273,12 +281,12 @@ void Items_ResetPlayerSettings(CPlayerOptions *player, s8 controller) {
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
 
-/* Copies an eight-byte default name into a player-settings record, choosing the preset by the record's slot:
-   slots 1 to 3 use their own tables, slots 4 to 7 leave the record unchanged, and any other slot uses the first table. */
 /**
- * Gives a player record the default name of its slot.
- * @param recordBytes player settings record.
- * @behavior Copies one of four preset eight byte names by slot. Slots 4 to 7 keep their name and unknown slots use the first preset.
+ * Gives a player settings record the default name of its controller slot (non-EU builds).
+ * @param recordBytes Shared_PlayerSettingsRecord to rename, passed as bytes. MUST be valid; its slot byte is read
+ * as signed.
+ * @behavior Copies the eight bytes of g_defaultPlayerNames[slot] into the record name for slots 1 to 3, and
+ * g_defaultPlayerNames[0] for slot 0 or any value outside 1 to 7. Slots 4 to 7 keep their name.
  */
 void Items_SetDefaultPlayerName(u8 *recordBytes) {
     Shared_PlayerSettingsRecord *record = (Shared_PlayerSettingsRecord *)recordBytes;
@@ -315,21 +323,21 @@ void Items_SetDefaultPlayerName(u8 *recordBytes) {
 }
 #endif
 
-/* Updates the menu item visibility and text for the current configuration. */
-
 /**
- * Clears the screen mode fade cooldown.
- * @behavior Lets the screen mode row start a fade again at once.
+ * Ends the screen mode cooldown so that the screen mode row can act again at once.
+ * @behavior Sets g_controllerPakProbeState, the cooldown timer of that row, to 0.
  */
 void Items_ResetScreenModeFadeCooldown(void) {
     g_controllerPakProbeState = 0.0f;
 }
 
 /**
- * Returns the name text of the player that a menu row edits.
- * @param actor row holder.
- * @return the player's name, or the fallback name when the row has no player.
- * @behavior Never returns null, so a row without a player shows the fallback name.
+ * Returns the name text of the player whose options a menu row edits.
+ * @param actor Menu state holding the player pointer at offset 0x1C. MUST be valid; the player and its options MAY
+ * be null.
+ * @return The text of the player's options record, or the text of g_playerPartnerNameFallback when there is no
+ * player or no record. Never null.
+ * @behavior Reads only.
  */
 char *Items_GetPlayerSettingsText(struct PlayerSettingsTextHolder *actor) {
     char *name = g_playerPartnerNameFallback.text;
@@ -341,9 +349,11 @@ char *Items_GetPlayerSettingsText(struct PlayerSettingsTextHolder *actor) {
 }
 
 /**
- * Cycles the scene mask setting with the d-pad.
- * @return zero.
- * @behavior Moves between the values 8, 16 and 32. Left steps back, and right or the A button steps forward, wrapping at both ends.
+ * Steps the scene mask setting through the values 8, 16 and 32 from controller input.
+ * @return Always 0.
+ * @behavior Reads g_combinedControllerProfile. Left steps g_gameSettings.sceneMask backwards, then right or the A
+ * button steps it forwards, both wrapping; if both occur in one call both steps apply. Any other mask value is left
+ * unchanged.
  */
 s32 Items_CycleSceneMask(void) {
  if(Control_IsLeftPressed(&g_combinedControllerProfile)) {
@@ -363,12 +373,13 @@ s32 Items_CycleSceneMask(void) {
  return 0;
 }
 
-/* Sets bit 24 of the item's flags when g_gameSessionMode is 8 (clears it otherwise) and points the item at the text table for the configuration g_gameOptions (8, 0x10 or 0x20); returns 0. */
 /**
- * Refreshes the scene mask row of the options menu.
- * @param item row to refresh.
- * @return zero.
- * @behavior Makes the row selectable only in session mode 8 and shows the label table of the current mask value.
+ * Refreshes the label and availability of the scene mask row.
+ * @param item Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets row flag 0x01000000 when g_gameSession.mode is 8 and clears it otherwise (without it the cursor
+ * skips the row and it is drawn dimmed). Points item->table at g_sceneMaskLabelTables[0], [1] or [2] for a
+ * sceneMask of 8, 16 or 32; other values leave the table unchanged.
  */
 s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item) {
     if (g_gameSession.mode == 8) {
@@ -391,11 +402,12 @@ s32 Items_SelectSceneMaskText(SceneMaskLabelItem *item) {
 }
 
 /**
- * Steps the control type of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Toggles between the expert and arcade control types, and edits the fallback settings when the row has no player.
+ * Toggles the control type setting of the player that a menu row edits, from controller input.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Left, right or A moves option7B between 0 and 1 with wrap. The record is the player's options, or
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -408,11 +420,13 @@ s32 Items_AdjustPlayerOptionControlType(void *first, struct PlayerSettingsTextHo
 }
 
 /**
- * Shows the control type label of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Sets the field to the expert or arcade label that matches the player's control type.
+ * Shows the current control type setting of the player that a menu row edits.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Reads option7B from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * or record, and shows g_playerOptionControlTypeExpertText for 0 or g_playerOptionControlTypeArcadeText for 1.
+ * Other values leave the text unchanged.
  */
 s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -432,11 +446,12 @@ s32 Items_SelectPlayerOptionControlTypeText(struct Field *field, struct PlayerSe
 }
 
 /**
- * Steps the control side of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Toggles between the left and right control side, and edits the fallback settings when the row has no player.
+ * Toggles the control side setting of the player that a menu row edits, from controller input.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Left, right or A moves option7C between 0 and 1 with wrap. The record is the player's options, or
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -449,11 +464,13 @@ s32 Items_AdjustPlayerOptionControlSide(void *first, struct PlayerSettingsTextHo
 }
 
 /**
- * Shows the control side label of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Sets the field to the left or right label that matches the player's control side.
+ * Shows the current control side setting of the player that a menu row edits.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Reads option7C from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * or record, and shows g_playerOptionControlSideRightText for 0 or g_playerOptionControlSideLeftText for 1. Other
+ * values leave the text unchanged.
  */
 s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
     s32 result = 0;
@@ -473,11 +490,12 @@ s32 Items_SelectPlayerOptionControlSideText(struct MenuBuildEntry *field, struct
 }
 
 /**
- * Steps the look spring setting of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Toggles look spring on or off, and edits the fallback settings when the row has no player.
+ * Toggles the look spring setting of the player that a menu row edits, from controller input.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Left, right or A moves option7D between 0 and 1 with wrap. The record is the player's options, or
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -490,11 +508,13 @@ s32 Items_AdjustPlayerOptionLookSpring(void *first, struct PlayerSettingsTextHol
 }
 
 /**
- * Shows the look spring label of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Sets the field to the on or off label that matches the player's look spring setting.
+ * Shows the current look spring setting of the player that a menu row edits.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Reads option7D from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * or record, and shows g_playerOptionLookSpringOffText for 0 or g_playerOptionLookSpringOnText for 1. Other values
+ * leave the text unchanged.
  */
 s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -514,11 +534,12 @@ s32 Items_SelectPlayerOptionLookSpringText(struct Field *field, struct PlayerSet
 }
 
 /**
- * Steps the auto aim setting of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Toggles auto aim on or off, and edits the fallback settings when the row has no player.
+ * Toggles the auto aim setting of the player that a menu row edits, from controller input.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Left, right or A moves option7E between 0 and 1 with wrap. The record is the player's options, or
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -531,11 +552,13 @@ s32 Items_AdjustPlayerOptionAutoAim(void *first, struct PlayerSettingsTextHolder
 }
 
 /**
- * Shows the auto aim label of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Sets the field to the on or off label that matches the player's auto aim setting.
+ * Shows the current auto aim setting of the player that a menu row edits.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Reads option7E from the player's options, or from g_playerPartnerNameFallback when there is no player
+ * or record, and shows g_playerOptionAutoAimOffText for 0 or g_playerOptionAutoAimOnText for 1. Other values leave
+ * the text unchanged.
  */
 s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -555,11 +578,12 @@ s32 Items_SelectPlayerOptionAutoAimText(struct Field *field, struct PlayerSettin
 }
 
 /**
- * Steps the blood color setting.
- * @param first menu entry, not used.
- * @param second row that carries the step request.
- * @return zero.
- * @behavior Moves the blood mode through off, red and green.
+ * Steps the blood color setting from controller input.
+ * @param first Menu entry; not used.
+ * @param second Menu state that carries the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Moves g_gameSettings.bloodMode through 0 (off), 1 (red) and 2 (green) with wrap: left steps down, right
+ * or A steps up.
  */
 s32 Items_AdjustBloodColor(void *first, void *second) {
     u8 *option = &g_gameSettings.bloodMode;
@@ -569,10 +593,11 @@ s32 Items_AdjustBloodColor(void *first, void *second) {
 }
 
 /**
- * Shows the blood color label.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the off, red or green label of the current blood mode.
+ * Shows the label of the current blood color setting.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_bloodColorOffText, g_bloodColorRedText or g_bloodColorGreenText for a bloodMode
+ * of 0, 1 or 2; other values leave it unchanged.
  */
 s32 Items_SelectBloodColorText(struct MenuBuildEntry *field) {
     switch (g_gameSettings.bloodMode) {
@@ -592,11 +617,12 @@ s32 Items_SelectBloodColorText(struct MenuBuildEntry *field) {
 }
 
 /**
- * Steps the two player split screen preference.
- * @param first menu entry, not used.
- * @param second row that carries the step request.
- * @return zero.
- * @behavior Switches between the horizontal and vertical split.
+ * Toggles the two player split screen orientation from controller input.
+ * @param first Menu entry; not used.
+ * @param second Menu state that carries the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Left, right or A moves g_gameSettings.twoPlayerScreenPreference between 0 (horizontal) and 1 (vertical)
+ * with wrap.
  */
 s32 Items_AdjustSplitScreenPreference(void *first, void *second) {
     u8 *option = &g_gameSettings.twoPlayerScreenPreference;
@@ -606,10 +632,12 @@ s32 Items_AdjustSplitScreenPreference(void *first, void *second) {
 }
 
 /**
- * Refreshes the split screen preference row.
- * @param textRow row to refresh.
- * @return zero.
- * @behavior Hides the row in the one mode that cannot split and otherwise shows the horizontal or vertical label of the preference.
+ * Refreshes the label and availability of the split screen preference row.
+ * @param textRow Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Clears row flag 0x01000000 (row skipped by the cursor and drawn dimmed) when the session is in mode 13
+ * and g_gameSettings.local is 0, and sets it otherwise. Shows the horizontal label for preference 0 and the
+ * vertical label for 1.
  */
 s32 Items_SelectSplitScreenPreferenceText(MenuBuildEntry *textRow) {
     s32 unusedResult;
@@ -633,10 +661,13 @@ s32 Items_SelectSplitScreenPreferenceText(MenuBuildEntry *textRow) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Shows the packed game option value as text, in the selected language.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows a zero label, an opaque label for the maximum, or the number formatted into the end of the label text.
+ * Shows the packed game option as a label or as a number from 1 to 15 (EU builds).
+ * @param field Layered text of the row. MUST be valid.
+ * @return Always 0.
+ * @behavior value = g_gameSettings.packedOptions >> 4. 0 shows g_packedGameOptionZeroText, 16 shows
+ * g_opacityOpaqueText, anything else selects g_packedGameOptionValueText and formats the number over the last two
+ * characters of its line for g_gameSettings.language.
+ * @note The number is written into the shared label text in place.
  */
 s32 Items_FormatPackedGameOption(LayeredText *field) {
     char *text;
@@ -656,13 +687,15 @@ s32 Items_FormatPackedGameOption(LayeredText *field) {
 #endif
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-/* Shows g_packedGameOptionZeroText in a field when the top twelve bits of g_gamePackedOptions are zero, g_opacityOpaqueText when they are sixteen, and otherwise points the field at g_packedGameOptionValueText and formats their value into it with g_fmtDecPadShort_ItemsFormatpackedgameoption into the last two characters of the field text (the length Menu_CountLineChars reports), returning zero. */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /**
- * Shows the packed game option value as text.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows a zero label, an opaque label for the maximum, or the number formatted into the end of the label text.
+ * Shows the packed game option as a label or as a number from 1 to 15 (non-EU builds).
+ * @param field Layered text of the row. MUST be valid.
+ * @return Always 0.
+ * @behavior value = g_gameSettings.packedOptions >> 4. 0 shows g_packedGameOptionZeroText, 16 shows
+ * g_opacityOpaqueText, anything else selects g_packedGameOptionValueText and formats the number over the last two
+ * characters of its line.
+ * @note The number is written into the shared label text in place.
  */
 s32 Items_FormatPackedGameOption(LayeredText *field) {
     char *text;
@@ -684,11 +717,13 @@ s32 Items_FormatPackedGameOption(LayeredText *field) {
 #endif
 
 /**
- * Steps the packed game option value.
- * @param first menu entry, not used.
- * @param second row that carries the step request.
- * @return zero.
- * @behavior Moves the value in steps of 16 within 0 to 256 without wrapping, and caps the stored sprite mode at 255.
+ * Steps the 0 to 256 packed game option (packedOptions) from controller input and mirrors it into the byte that
+ * follows it.
+ * @param first Menu entry; not used.
+ * @param second Menu state that carries the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Moves g_gamePackedOptions.value by 16 within 0 to 256 without wrap, then stores min(value, 255) in
+ * g_gamePackedOptions.spriteMode (the byte after packedOptions, hudFade in g_gameSettings).
  */
 s32 Items_AdjustPackedGameOption(void *first, void *second) {
     PackedGameOptions *option = &g_gamePackedOptions;
@@ -704,11 +739,12 @@ s32 Items_AdjustPackedGameOption(void *first, void *second) {
 }
 
 /**
- * Steps the horizontal stick sensitivity of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Moves the value in steps of 8 between 8 and 248 without wrapping.
+ * Steps the horizontal stick sensitivity of the player that a menu row edits.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Moves option79 by 8 within 8 to 248 without wrap, in the player's options or in
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -721,11 +757,15 @@ s32 Items_AdjustPlayerOptionStickHorizontal(void *first, struct PlayerSettingsTe
 }
 
 /**
- * Shows the horizontal stick sensitivity of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Formats the sensitivity as a step number into the field text.
+ * Shows the horizontal stick sensitivity of a player as a signed step from the middle value 128.
+ * @param field Row whose text is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Computes step = (option79 - 128) / 8, truncated toward zero, from the player's options or
+ * g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickHorizontalNormalText; otherwise the step text is
+ * selected and the number is formatted over the last four characters of its line (current language in EU builds).
+ * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
+ * label.
  */
 s32 Items_FormatPlayerOptionStickHorizontalStep(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -779,11 +819,12 @@ field->text[g_gameSettings.language]
 }
 
 /**
- * Steps the vertical stick sensitivity of the player that a row edits.
- * @param first menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Moves the value in steps of 8 between 8 and 248 without wrapping.
+ * Steps the vertical stick sensitivity of the player that a menu row edits.
+ * @param first Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C) and the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Moves option7A by 8 within 8 to 248 without wrap, in the player's options or in
+ * g_playerPartnerNameFallback when there is no player or record.
  */
 s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -796,11 +837,15 @@ s32 Items_AdjustPlayerOptionStickVertical(void *first, struct PlayerSettingsText
 }
 
 /**
- * Shows the vertical stick sensitivity of the player that a row edits.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Formats the sensitivity as a step number into the field text.
+ * Shows the vertical stick sensitivity of a player as a signed step from the middle value 128.
+ * @param field Row whose text is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Computes step = (option7A - 128) / 8, truncated toward zero, from the player's options or
+ * g_playerPartnerNameFallback. Step 0 shows g_playerOptionStickVerticalNormalText; otherwise the step text is
+ * selected and the number is formatted over the last four characters of its line (current language in EU builds).
+ * @note The formatted number is written into the shared label text in place. Values 121 to 135 all show the normal
+ * label.
  */
 s32 Items_FormatPlayerOptionStickVerticalStep(struct Field *field, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -854,11 +899,13 @@ field->text[g_gameSettings.language]
 }
 
 /**
- * Shows the weapon select style label of a player.
- * @param field text field to fill.
- * @param holder row holder.
- * @return zero.
- * @behavior Sets the field to the quick or normal weapon select label that matches the player's setting.
+ * Shows the weapon select style of the player that a menu row edits.
+ * @param field Row whose text pointer is set. MUST be valid.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Shows g_weaponSelectQuickText when flag82 is 1 and g_weaponSelectNormalText otherwise. Without a
+ * player, g_playerPartnerNameFallback is read.
+ * @hazard When there is a player, its options pointer is used without a null check.
  */
 s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct PlayerSettingsTextHolder *holder) {
     s32 result = 0;
@@ -876,11 +923,13 @@ s32 Items_SelectQuickWeaponSelectText(struct MenuBuildEntry *field, struct Playe
 }
 
 /**
- * Flips the quick weapon select setting of a player.
- * @param entry menu entry, not used.
- * @param holder row holder.
- * @return zero.
- * @behavior Switches between quick and normal weapon select.
+ * Flips the quick weapon select setting of the player that a menu row edits.
+ * @param entry Menu entry; not used.
+ * @param holder Menu state holding the player (offset 0x1C). MUST be valid.
+ * @return Always 0.
+ * @behavior Sets flag82 to 0 if it is 1 and to 1 otherwise, in the player's options, or in
+ * g_playerPartnerNameFallback when there is no player.
+ * @hazard When there is a player, its options pointer is used without a null check.
  */
 s32 Items_ToggleQuickWeaponSelect(void *entry, struct PlayerSettingsTextHolder *holder) {
     struct PlayerOptions *settings = &g_playerPartnerNameFallback;
@@ -897,10 +946,12 @@ s32 Items_ToggleQuickWeaponSelect(void *entry, struct PlayerSettingsTextHolder *
 }
 
 /**
- * Refreshes the screen mode row each frame.
- * @param record row to refresh.
- * @return zero.
- * @behavior Counts the fade cooldown down to zero, makes the row selectable only when the console has expanded memory, and shows the palette of the current screen mode.
+ * Per frame update of the screen mode row: runs its cooldown, sets availability and shows the current mode.
+ * @param record Row to update. MUST be valid.
+ * @return Always 0.
+ * @behavior Subtracts g_frameElapsedTime from g_controllerPakProbeState, clamping at 0. Sets row flag 0x01000000
+ * when Defs_GetMemorySize is not 0x400000 and clears it on a 4 MB console. Sets the row resource to
+ * Frontend_GetScreenModePalette.
  */
 s32 Items_UpdateScreenModeMenuItem(struct MenuBuildEntry *record) {
     g_controllerPakProbeState -= g_frameElapsedTime;
@@ -917,9 +968,11 @@ s32 Items_UpdateScreenModeMenuItem(struct MenuBuildEntry *record) {
 }
 
 /**
- * Starts a screen mode change with a fade.
- * @return zero.
- * @behavior Does nothing while the cooldown runs. Otherwise it starts the fade, remembers the current video mode and starts the cooldown.
+ * Starts the screen mode confirmation countdown when the screen mode row is activated and its cooldown has expired.
+ * @return Always 0.
+ * @behavior Does nothing unless g_controllerPakProbeState is exactly 0. Otherwise calls
+ * Frontend_StartScreenModeFade, sets the cooldown to 18 and saves g_frontendCurrentVideoModeIndex in
+ * g_frontendSavedVideoModeIndex[0].
  */
 s32 Items_RequestScreenModeFade(void) {
     if (g_controllerPakProbeState == 0.0f) {
@@ -962,11 +1015,10 @@ const char g_fmtSpaceWidePaddedDec[6] =
 #endif
 
 #if defined(VERSION_DE)
-/* Resets the game-over timer to 120.0f and clears bit 26 of the flags in the record in menuContext. */
 /**
- * Restarts the game over countdown.
- * @param menuContext menu state whose second entry is updated.
- * @behavior Sets the game over timer to 120 and clears the pending flag bit on the second menu entry.
+ * Restarts the game over countdown (German build).
+ * @param menuContext Menu state. MUST have at least two entries.
+ * @behavior Sets g_gameSettings.counters.m_GameOverTimer to 120.0 and clears flag 0x04000000 on entries[1].
  */
 void Items_ResetGameOverTimer(MenuBuildState *menuContext) {
     g_gameSettings.counters.m_GameOverTimer = 120.0f;

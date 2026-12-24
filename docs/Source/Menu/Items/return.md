@@ -18,11 +18,11 @@ None.
 void Items_CacheIdentifierBand(void);
 ```
 
-Caches the resource range of the active actor kind for the menu return.
+Records the thousand-group of the active actor kind and requests a menu rebuild on return (EU and US rev 1).
 
 Behavior:
 
-- Stores the range and marks the controller return as pending.
+- Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1, so that unpausing recreates a menu.
 
 ### Items_PrepareMenuReturnUs
 
@@ -30,11 +30,11 @@ Behavior:
 void Items_PrepareMenuReturnUs(void);
 ```
 
-Prepares the return from the menu for the North American build.
+Prepares a return that rebuilds the menu (US build).
 
 Behavior:
 
-- Stores the resource range of the active actor kind and marks the controller return as pending.
+- Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1, so that unpausing recreates a menu.
 
 ### Items_PrepareControllerReturnEuX
 
@@ -42,11 +42,11 @@ Behavior:
 void Items_PrepareControllerReturnEuX(void);
 ```
 
-Prepares the controller return for the extended European build.
+Prepares a return that hands control back to the game (EU-X build).
 
 Behavior:
 
-- Stores the resource range of the active actor kind and marks the controller return as not pending.
+- Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets g_controllerReturnPending to 0, so that unpausing restores the controller setup.
 
 ### Items_PrepareMenuReturnDe
 
@@ -54,11 +54,11 @@ Behavior:
 void Items_PrepareMenuReturnDe(void);
 ```
 
-Prepares the return from the menu for the German build.
+Prepares a return that rebuilds the menu (German build).
 
 Behavior:
 
-- Stores the menu code of the active actor kind and marks the controller return as pending.
+- Stores Pickup_ClassifyMenuCode(g_activeActorKind) in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1, so that unpausing recreates a menu.
 
 ### Items_PrepareControllerReturn
 
@@ -66,11 +66,11 @@ Behavior:
 void Items_PrepareControllerReturn(void);
 ```
 
-Prepares the controller return after the menu closes.
+Prepares a return from the menu that hands control back to the game (all builds except EU-X).
 
 Behavior:
 
-- Stores the resource range of the active actor kind and marks the controller return as not pending.
+- Stores Menu_ClassifyResourceRange (Pickup_ClassifyMenuCode in the German build)(g_activeActorKind) in g_controllerReturnResourceRange and sets g_controllerReturnPending to 0, so that unpausing restores the controller setup.
 
 ---
 

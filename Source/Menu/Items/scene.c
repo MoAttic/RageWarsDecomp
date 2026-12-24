@@ -22,11 +22,12 @@ const char g_gamePersistentData[21] =
 #endif
 
 /**
- * Copies the header of a named model of a level into a buffer.
- * @param level level that holds the model table.
- * @param buffer destination header.
- * @param name model id to find.
- * @behavior Clears the model slot of the buffer when the level has no such model, and otherwise fills the header from the model resource.
+ * Loads a model of a level and copies its simple model header into a caller buffer.
+ * @param level Loaded level that holds the model id table and the indexed model directory. MUST be valid.
+ * @param buffer Destination SimpleModelHeader. MUST be large enough for one.
+ * @param name Model id to find; only its low 16 bits are compared.
+ * @behavior When the id is not in the level, stores 0 in the third word of buffer. Otherwise requests the model
+ * resources from the cache, copies the header and releases them. If any request fails, buffer is left unchanged.
  */
 void Scene_CopySimpleModelHeader(void *level, void *buffer, s32 name) {
     void *table;

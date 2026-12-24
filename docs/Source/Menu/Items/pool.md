@@ -18,15 +18,15 @@ None.
 void Pool_InitEntryPool(Scene *pool);
 ```
 
-Prepares the four entry pool of a scene.
+Initializes the scene effect pool of a camera with all four entries free.
 
 Behavior:
 
-- Leaves all four entries on the free list, the active list empty and the effect mask cleared.
+- Empties activeObjects and freeObjects, appends the four entries to freeObjects and clears effectMask.
 
 Parameters:
 
-- `pool`: scene that owns the entries.
+- `pool`: Scene effect storage to initialize. MUST be valid.
 
 ---
 

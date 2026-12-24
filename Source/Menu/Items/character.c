@@ -10,14 +10,18 @@
 #include "Menu/Items/character.h"
 
 #if defined(VERSION_DE)
-/* Steps the choice a field of the slot the record in menuContext points to: while the player passes Control_IsAButtonPressed_Character it plays the sound for the record's style and runs the resource g_characterPreviewMenuRomResource; otherwise Menu_StepValue moves the choice and the remapping tables g_characterPreviewLeftChoices (Control_IsLeftPressed) and g_characterPreviewRightChoices (Control_IsRightPressed or Control_IsAButtonPressed_Character) are applied before the display is refreshed; returns 1 or 0. */
 /**
- * Handles input on the character preview row of the German build.
- * @param widget preview widget.
- * @param menuContext menu context that holds the player.
- * @param owner menu owner.
- * @return one when the player confirms, otherwise zero.
- * @behavior Confirming plays the character sound and opens the next menu. Otherwise left and right pick another character and the preview model follows.
+ * Handles input on the character selection row with preview model (German build).
+ * @param widget Menu entry of the preview row, as an address.
+ * @param menuContext Menu state holding the player and the controller input. MUST be valid, with a player that has
+ * a profile.
+ * @param owner Message list address that receives the next menu.
+ * @return 1 when A confirms the choice, otherwise 0.
+ * @behavior On A it starts the player's animation for the chosen character, plays its sound and opens
+ * g_characterPreviewMenuRomResource. Otherwise left or right steps profile->character in 0 to 18 with wrap, remaps
+ * it through the left or right choice table, updates the player and shows the preview model for selection 11 and
+ * the chosen character.
+ * @note The A test in the right choice remap can never be true, because A has already returned.
  */
 s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, MenuBuildState *menuContext, s32 owner) {
     Player *rec = (Player *)menuContext->player;
@@ -43,10 +47,11 @@ s32 Items_HandleCharacterPreviewSelectionGerman(s32 widget, MenuBuildState *menu
 #if defined(VERSION_DE) || defined(VERSION_US)
 #if defined(VERSION_DE)
 /**
- * Chooses the enabled or disabled label of a toggle row in the German build.
- * @param textRow row whose text is set.
- * @return the row result.
- * @behavior Points the row text at the enabled or disabled label of the toggle that the row value names.
+ * Shows the enabled or disabled label of a weapon toggle row (German build).
+ * @param textRow Row whose entry index (value) names the toggle: 2 to 9. MUST be valid.
+ * @return Always 0.
+ * @behavior Reads g_gameSettings.menuToggles[0..6] for rows 2 to 8 and menuToggles[8] for row 9 (other rows act as
+ * row 2) and points the row text at that weapon's enabled or disabled label.
  */
 s32 Items_SelectToggleRowTextGerman(TextBoundsText *textRow) {
     s32 toggleRow;

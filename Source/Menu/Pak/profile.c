@@ -14,11 +14,11 @@
 #if ((defined(VERSION_EU) || defined(VERSION_EU_X)))
 #endif
 
-/* Latches g_pakNamePromptAccepted to one when the record's team value is not -1 and both Control_PeekPakChange_Pak and Snapshot_CheckStatusPrompt accept it, then returns g_pakNamePromptAccepted. */
 /**
- * Chooses the channel a pak menu works on.
- * @param record Pak menu.
- * @return The scanned channel while one is in use, otherwise the port of the menu's owner.
+ * Returns the controller channel that the pak menu currently operates on.
+ * @param record Pak menu. When no scanned channel is in use, record and record->owner MUST be valid.
+ * @return g_introSelectedItem when g_pakUseScannedChannel is nonzero, otherwise record->owner->controllerPort.
+ * @behavior Reads g_pakUseScannedChannel and g_introSelectedItem; changes nothing.
  */
 static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record) {
     if (g_pakUseScannedChannel != 0) {
@@ -28,10 +28,14 @@ static inline s32 Pak_GetMenuChannel_profile(struct Shared_PakMenu *record) {
 }
 
 /**
- * Writes a four digit preview value into a menu field.
- * @param field text field to fill.
- * @return zero.
- * @behavior Formats the loaded profile rank score into the last four characters of the field text.
+ * Writes the rank score of the profile into the last four characters of the preview row text.
+ * @param field Layered text of the row. Its current line MUST hold at least four writable characters; the EU builds
+ * use the text of g_languageIndex.
+ * @return Always 0.
+ * @behavior EU and EU-X builds format g_pakProfileRankScore with g_pakProfileValueFormat; other builds format
+ * g_pakLoadedProfile.values[2] with g_pakProfileRankScoreFormat. The text buffer is modified in place.
+ * @hazard The line length is not checked. A line shorter than four characters makes the write start before the
+ * buffer.
  */
 s32 Pak_FormatPreviewFourDigitValue(LayeredText *field) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
@@ -48,13 +52,12 @@ s32 Pak_FormatPreviewFourDigitValue(LayeredText *field) {
     return 0;
 }
 
-/* Points a field's text at g_pakAlternateActionLabel when g_pakProfileLoaded is set, at g_pakDefaultPreviewActionLabel when g_pakUseDefaultPreviewLabels is set instead, and at
-   g_pakActionLabel otherwise. Returns zero. */
 /**
- * Chooses the label of the profile action row.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the alternate label once a profile is loaded, the preview label while defaults show, and the normal label otherwise.
+ * Picks the label of the profile action row from the profile load state.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_pakAlternateActionLabel when g_pakProfileLoaded is nonzero, else to
+ * g_pakDefaultPreviewActionLabel when g_pakUseDefaultPreviewLabels is nonzero, else to g_pakActionLabel.
  */
 s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
     if (g_pakProfileLoaded != 0) {
@@ -68,11 +71,14 @@ s32 Pak_UpdateProfileActionLabel(struct MenuBuildEntry *field) {
 }
 
 /**
- * Opens the prompt of the profile action row.
- * @param entry menu entry, not used.
- * @param item menu that holds the player, the controller and the prompt dialog.
- * @return one.
- * @behavior Opens the profile action dialog when a profile is loaded and the row's own prompt otherwise.
+ * Opens the confirmation dialog of the profile action row.
+ * @param entry Menu entry that was activated; not used.
+ * @param item Menu holding the player index, the input profile and, in extraArgument, the MenuBuildDefinition used
+ * while no profile is loaded. MUST be valid.
+ * @return Always 1.
+ * @behavior Opens a dialog on g_matchEndingTeamWheelClose for item->player and item->input:
+ * g_pakProfileActionDialogResource when g_pakProfileLoaded is nonzero, otherwise the definition in
+ * item->extraArgument. The result of Menu_OpenDialog is ignored.
  */
 int Pak_OpenProfileActionPrompt(int entry, MenuBuildState *item) {
     if (g_pakProfileLoaded != 0) {
@@ -84,73 +90,82 @@ int Pak_OpenProfileActionPrompt(int entry, MenuBuildState *item) {
 }
 
 /**
- * Selects pak prompt kind 0.
- * @behavior Makes kind 0 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 0.
+ * @behavior Stores 0 in g_controllerPakPromptKind; the label functions of this file then show the default prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindZero(void) {
     g_controllerPakPromptKind = 0;
 }
 
 /**
- * Selects pak prompt kind 1.
- * @behavior Makes kind 1 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 1.
+ * @behavior Stores 1 in g_controllerPakPromptKind; the label functions of this file then show the kind 1 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindOne(void) {
     g_controllerPakPromptKind = 1;
 }
 
 /**
- * Selects pak prompt kind 2.
- * @behavior Makes kind 2 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 2.
+ * @behavior Stores 2 in g_controllerPakPromptKind; the label functions of this file then show the kind 2 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindTwo(void) {
     g_controllerPakPromptKind = 2;
 }
 
 /**
- * Selects pak prompt kind 3.
- * @behavior Makes kind 3 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 3.
+ * @behavior Stores 3 in g_controllerPakPromptKind; the label functions of this file then show the kind 3 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindThree(void) {
     g_controllerPakPromptKind = 3;
 }
 
 /**
- * Selects pak prompt kind 4.
- * @behavior Makes kind 4 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 4.
+ * @behavior Stores 4 in g_controllerPakPromptKind; the label functions of this file then show the kind 4 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindFour(void) {
     g_controllerPakPromptKind = 4;
 }
 
 /**
- * Selects pak prompt kind 5.
- * @behavior Makes kind 5 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 5.
+ * @behavior Stores 5 in g_controllerPakPromptKind; the label functions of this file then show the kind 5 prompt
+ * lines under g_promptActionHeadingText.
  */
 void Pak_SelectPromptKindFive(void) {
     g_controllerPakPromptKind = 5;
 }
 
 /**
- * Selects pak prompt kind 6.
- * @behavior Makes kind 6 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 6.
+ * @behavior Stores 6 in g_controllerPakPromptKind; the label functions of this file then show the kind 6 prompt
+ * lines under g_promptActionHeadingText.
  */
 void Pak_SelectPromptKindSix(void) {
     g_controllerPakPromptKind = 6;
 }
 
 /**
- * Selects pak prompt kind 7.
- * @behavior Makes kind 7 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 7.
+ * @behavior Stores 7 in g_controllerPakPromptKind; the label functions of this file then show the kind 7 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindSeven(void) {
     g_controllerPakPromptKind = 7;
 }
 
 /**
- * Selects pak prompt kind 8.
- * @param record menu state whose eighth entry is updated.
- * @behavior Makes kind 8 the active prompt kind, updates the flags of the eighth entry and clears the menu control flag.
+ * Sets up the controller pak dialog for prompt kind 8, with its eighth row unable to take input.
+ * @param record Menu state of the dialog. MUST have at least eight entries.
+ * @behavior Clears flag 0x04000000 and sets flag 8 on entries[7] (flag 8 makes the menu ignore input on that
+ * entry), stores 8 in g_controllerPakPromptKind, and calls Control_ClearMenuControlFlag.
  */
 void Pak_SelectPromptKindEight(MenuBuildState *record) {
     record->entries[7].flags &= ~0x04000000;
@@ -160,8 +175,8 @@ void Pak_SelectPromptKindEight(MenuBuildState *record) {
 }
 
 /**
- * Selects the profile prompt.
- * @behavior Makes kind 9 the active prompt kind with no save pending.
+ * Configures the pak dialog for the profile prompt (kind 9) without a pending save.
+ * @behavior Stores 9 in g_controllerPakPromptKind and 0 in g_pakProfileSavePending.
  */
 void Pak_SelectProfilePrompt(void) {
     g_controllerPakPromptKind = 9;
@@ -169,8 +184,8 @@ void Pak_SelectProfilePrompt(void) {
 }
 
 /**
- * Selects the profile prompt with a save pending.
- * @behavior Makes kind 9 the active prompt kind and marks a profile save as pending.
+ * Configures the pak dialog for the profile prompt (kind 9) while a profile save is waiting.
+ * @behavior Stores 9 in g_controllerPakPromptKind and 1 in g_pakProfileSavePending.
  */
 void Pak_SelectProfilePromptWithSavePending(void) {
     g_controllerPakPromptKind = 9;
@@ -178,58 +193,65 @@ void Pak_SelectProfilePromptWithSavePending(void) {
 }
 
 /**
- * Selects pak prompt kind 10.
- * @behavior Makes kind 10 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 10.
+ * @behavior Stores 10 in g_controllerPakPromptKind; the label functions of this file then show the kind 10 prompt
+ * lines under g_promptActionHeadingText.
  */
 void Pak_SelectPromptKindTen(void) {
     g_controllerPakPromptKind = 10;
 }
 
 /**
- * Selects pak prompt kind 11.
- * @behavior Makes kind 11 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 11.
+ * @behavior Stores 11 in g_controllerPakPromptKind; the label functions of this file then show the kind 11 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindEleven(void) {
     g_controllerPakPromptKind = 11;
 }
 
 /**
- * Selects pak prompt kind 12.
- * @behavior Makes kind 12 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 12.
+ * @behavior Stores 12 in g_controllerPakPromptKind; the label functions of this file then show the kind 12 prompt
+ * lines under g_promptActionHeadingText.
  */
 void Pak_SelectPromptKindTwelve(void) {
     g_controllerPakPromptKind = 12;
 }
 
 /**
- * Selects pak prompt kind 13.
- * @behavior Makes kind 13 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 13.
+ * @behavior Stores 13 in g_controllerPakPromptKind; the label functions of this file then show the kind 13 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindThirteen(void) {
     g_controllerPakPromptKind = 13;
 }
 
 /**
- * Selects pak prompt kind 14.
- * @behavior Makes kind 14 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 14.
+ * @behavior Stores 14 in g_controllerPakPromptKind; the label functions of this file then show the kind 14 prompt
+ * lines under g_promptActionHeadingDefault.
  */
 void Pak_SelectPromptKindFourteen(void) {
     g_controllerPakPromptKind = 14;
 }
 
 /**
- * Selects pak prompt kind 15.
- * @behavior Makes kind 15 the active prompt kind.
+ * Configures the controller pak dialog to show the message of prompt kind 15.
+ * @behavior Stores 15 in g_controllerPakPromptKind; the label functions of this file then show the kind 15 prompt
+ * lines under g_promptActionHeadingText.
  */
 void Pak_SelectPromptKindFifteen(void) {
     g_controllerPakPromptKind = 15;
 }
 
 /**
- * Chooses the action heading of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the heading text of the current prompt kind, and to the default heading for an unknown kind.
+ * Points the heading row of the pak dialog at the heading of the active prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_promptActionHeadingText when g_controllerPakPromptKind is 5, 6, 9, 10, 12 or 15,
+ * and to g_promptActionHeadingDefault for every other value.
  */
 s32 Pak_SelectPromptActionHeading(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -252,10 +274,11 @@ s32 Pak_SelectPromptActionHeading(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the first prompt text line of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the first line of the current prompt kind, and to the default line for an unknown kind.
+ * Points a dialog row at the first message line of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to line 0 of the g_pakPromptLineCells row that matches g_controllerPakPromptKind (0 to
+ * 15). Kind 0 and values above 15 use the default row.
  */
 s32 Pak_SelectPromptTextGroupOne(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -315,10 +338,11 @@ s32 Pak_SelectPromptTextGroupOne(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the second prompt text line of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the second line of the current prompt kind, and to the default line for an unknown kind.
+ * Points a dialog row at the second message line of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to line 1 of the g_pakPromptLineCells row that matches g_controllerPakPromptKind (0 to
+ * 15). Kind 0 and values above 15 use the default row.
  */
 s32 Pak_SelectPromptTextGroupTwo(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -378,10 +402,11 @@ s32 Pak_SelectPromptTextGroupTwo(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the third prompt text line of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the third line of the current prompt kind, and to the default line for an unknown kind.
+ * Points a dialog row at the third message line of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to line 2 of the g_pakPromptLineCells row that matches g_controllerPakPromptKind (0 to
+ * 15). Kind 0 and values above 15 use the default row.
  */
 s32 Pak_SelectPromptTextGroupThree(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -441,10 +466,11 @@ s32 Pak_SelectPromptTextGroupThree(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the fourth prompt text line of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the fourth line of the current prompt kind, and to the default line for an unknown kind.
+ * Points a dialog row at the fourth message line of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to line 3 of the g_pakPromptLineCells row that matches g_controllerPakPromptKind (0 to
+ * 15). Kind 0 and values above 15 use the default row.
  */
 s32 Pak_SelectPromptTextGroupFour(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -504,10 +530,11 @@ s32 Pak_SelectPromptTextGroupFour(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the fifth prompt text line of the active pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the fifth line of the current prompt kind, and to the default line for an unknown kind.
+ * Points a dialog row at the fifth message line of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to line 4 of the g_pakPromptLineCells row that matches g_controllerPakPromptKind (0 to
+ * 15). Kind 0 and values above 15 use the default row.
  */
 s32 Pak_SelectPromptTextGroupFive(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -567,10 +594,11 @@ s32 Pak_SelectPromptTextGroupFive(struct MenuBuildEntry *field) {
 }
 
 /**
- * Chooses the label of the modal pak prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the label that matches the current prompt kind, and to a fallback label for kind 8.
+ * Points the modal prompt row at the label of the active pak prompt kind.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_SelectModalPromptLabelEmptyText when g_controllerPakPromptKind is 8 and to
+ * g_SelectModalPromptLabelStateOtherText otherwise.
  */
 s32 Pak_SelectModalPromptLabel(struct MenuBuildEntry *field) {
     u32 state = g_controllerPakPromptKind;
@@ -590,10 +618,12 @@ s32 Pak_SelectModalPromptLabel(struct MenuBuildEntry *field) {
 }
 
 /**
- * Checks whether the pak changed while an operation prompt waits.
- * @param record pak menu.
- * @return zero.
- * @behavior Does nothing once the name prompt is accepted. Otherwise it checks the pak of the menu channel for a swap and raises the status prompt when one happened.
+ * Watches for a controller pak change while an operation prompt is open and reports when the prompt was handled.
+ * @param record Pak menu. record->owner MUST be valid when g_pakUseScannedChannel is zero.
+ * @return g_pakNamePromptAccepted: 1 once a status check has reported a problem, otherwise 0.
+ * @behavior While g_pakNamePromptAccepted is 0 and the menu channel is not -1, peeks the channel's pak change
+ * state. On a change it calls Snapshot_CheckStatusPrompt (not quiet, so it may open a status dialog) and latches
+ * g_pakNamePromptAccepted to 1 if that returns nonzero.
  */
 s32 Pak_CheckOperationPakChange(struct Shared_PakMenu *record) {
     if (g_pakNamePromptAccepted == 0) {
@@ -608,10 +638,9 @@ s32 Pak_CheckOperationPakChange(struct Shared_PakMenu *record) {
     return g_pakNamePromptAccepted;
 }
 
-/* Stores 0 in g_pakNamePromptAccepted and 1 in g_pakAlternateNameSelected. */
 /**
- * Switches the operation prompt to its alternate heading.
- * @behavior Clears the name prompt accepted flag and selects the alternate heading and description.
+ * Sets up the operation prompt to use its alternate heading and description.
+ * @behavior Clears g_pakNamePromptAccepted and sets g_pakAlternateNameSelected to 1.
  */
 void Pak_EnableOperationHeading(void) {
     g_pakNamePromptAccepted = 0;
@@ -619,21 +648,20 @@ void Pak_EnableOperationHeading(void) {
 }
 
 /**
- * Switches the operation prompt back to its normal heading.
- * @behavior Clears the name prompt accepted flag and selects the normal heading and description.
+ * Sets up the operation prompt to use its normal heading and description.
+ * @behavior Clears g_pakNamePromptAccepted and g_pakAlternateNameSelected.
  */
 void Pak_DisableOperationHeading(void) {
     g_pakNamePromptAccepted = 0;
     g_pakAlternateNameSelected = 0;
 }
 
-/* Points a field's text at g_pakAlternateOperationHeadingLabel when the option g_pakAlternateNameSelected is set and at g_pakOperationHeadingLabel otherwise, and returns
-   zero: the label an option menu shows for that option. */
 /**
- * Chooses the heading of the operation prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the alternate heading when it is selected and the normal heading otherwise.
+ * Points the heading row of the operation prompt at the variant chosen when the prompt was set up.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_pakAlternateOperationHeadingLabel when g_pakAlternateNameSelected is nonzero and
+ * to g_pakOperationHeadingLabel otherwise.
  */
 s32 Pak_SelectOperationHeading(struct MenuBuildEntry *field) {
     if (g_pakAlternateNameSelected != 0) {
@@ -644,13 +672,12 @@ s32 Pak_SelectOperationHeading(struct MenuBuildEntry *field) {
     return 0;
 }
 
-/* Points a field's text at g_pakAlternateOperationDescriptionLabel when the option g_pakAlternateNameSelected is set and at g_pakOperationDescriptionLabel otherwise, and returns
-   zero: the label an option menu shows for that option. */
 /**
- * Chooses the description of the operation prompt.
- * @param field text field to fill.
- * @return zero.
- * @behavior Shows the alternate description when it is selected and the normal description otherwise.
+ * Points the description row of the operation prompt at the variant chosen when the prompt was set up.
+ * @param field Menu entry whose text pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->text to g_pakAlternateOperationDescriptionLabel when g_pakAlternateNameSelected is nonzero
+ * and to g_pakOperationDescriptionLabel otherwise.
  */
 s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
     if (g_pakAlternateNameSelected != 0) {
@@ -664,11 +691,14 @@ s32 Pak_SelectOperationDescription(struct MenuBuildEntry *field) {
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Writes the channel number of the operation into a label.
- * @param field text field to fill.
- * @param pThis pak menu.
- * @return zero.
- * @behavior Shows the scanned channel when a scan picked one and the menu's own port otherwise.
+ * Writes the label that names the controller channel of a pak operation (EU builds).
+ * @param field Row whose text is set. MUST be valid.
+ * @param pThis Pak menu. When g_pakUseScannedChannel is zero, it and its owner MUST be valid.
+ * @return Always 0.
+ * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort.
+ * With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label
+ * and writes channel + 1 over the last two characters of its line for g_gameSettings.language.
+ * @note The number is written into the shared label text in place.
  */
 s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) {
     char *text;
@@ -692,15 +722,16 @@ s32 Pak_FormatOperationChannelLabel(struct Field *field, Shared_PakMenu *pThis) 
 #endif
 
 #if !(defined(VERSION_EU) || defined(VERSION_EU_X))
-/* Takes g_introSelectedItem when g_pakUseScannedChannel is set and otherwise the signed channel byte of the record the second argument carries, then shows g_pakAlternateChannelLabelTexts in a field when g_pakAlternateNameSelected is set and otherwise points the field at g_pakChannelLabelTexts and formats one more than that value into it with g_digitDotFormat_Profile into the last two characters of the field text (the length Menu_CountLineChars reports), returning zero.
-   */
 #if defined(VERSION_DE) || defined(VERSION_US) || defined(VERSION_US_REV1)
 /**
- * Writes the channel number of the operation into a label.
- * @param field text field to fill.
- * @param holder pak menu.
- * @return zero.
- * @behavior Shows the scanned channel when a scan picked one and the menu's own port otherwise.
+ * Writes the label that names the controller channel of a pak operation (non-EU builds).
+ * @param field Row whose text is set. MUST be valid.
+ * @param holder Pak menu. When g_pakUseScannedChannel is zero, it and its owner MUST be valid.
+ * @return Always 0.
+ * @behavior The channel is g_introSelectedItem if g_pakUseScannedChannel is set, else the owner's controllerPort.
+ * With g_pakAlternateNameSelected set, shows g_pakAlternateChannelLabelTexts; otherwise selects the channel label
+ * and writes channel + 1 over the last two characters of its line.
+ * @note The number is written into the shared label text in place.
  */
 s32 Pak_FormatOperationChannelLabel(LayeredText *field, struct Shared_PakMenu *holder) {
     char *text;

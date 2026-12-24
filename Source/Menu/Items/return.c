@@ -4,10 +4,10 @@
 #include "Menu/Items/return.h"
 
 #if defined(VERSION_EU) || defined(VERSION_US_REV1)
-/* Stores what Menu_ClassifyResourceRange returns for g_activeActorKind in g_controllerReturnResourceRange and sets g_controllerReturnPending to 1. */
 /**
- * Caches the resource range of the active actor kind for the menu return.
- * @behavior Stores the range and marks the controller return as pending.
+ * Records the thousand-group of the active actor kind and requests a menu rebuild on return (EU and US rev 1).
+ * @behavior Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets
+ * g_controllerReturnPending to 1, so that unpausing recreates a menu.
  */
 void Items_CacheIdentifierBand(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
@@ -18,8 +18,9 @@ void Items_CacheIdentifierBand(void) {
 #if defined(VERSION_US)
 
 /**
- * Prepares the return from the menu for the North American build.
- * @behavior Stores the resource range of the active actor kind and marks the controller return as pending.
+ * Prepares a return that rebuilds the menu (US build).
+ * @behavior Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets
+ * g_controllerReturnPending to 1, so that unpausing recreates a menu.
  */
 void Items_PrepareMenuReturnUs(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
@@ -30,8 +31,9 @@ void Items_PrepareMenuReturnUs(void) {
 #if defined(VERSION_EU_X)
 
 /**
- * Prepares the controller return for the extended European build.
- * @behavior Stores the resource range of the active actor kind and marks the controller return as not pending.
+ * Prepares a return that hands control back to the game (EU-X build).
+ * @behavior Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets
+ * g_controllerReturnPending to 0, so that unpausing restores the controller setup.
  */
 void Items_PrepareControllerReturnEuX(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);
@@ -42,8 +44,9 @@ void Items_PrepareControllerReturnEuX(void) {
 #if defined(VERSION_DE)
 
 /**
- * Prepares the return from the menu for the German build.
- * @behavior Stores the menu code of the active actor kind and marks the controller return as pending.
+ * Prepares a return that rebuilds the menu (German build).
+ * @behavior Stores Pickup_ClassifyMenuCode(g_activeActorKind) in g_controllerReturnResourceRange and sets
+ * g_controllerReturnPending to 1, so that unpausing recreates a menu.
  */
 void Items_PrepareMenuReturnDe(void) {
     g_controllerReturnResourceRange = Pickup_ClassifyMenuCode(g_activeActorKind);
@@ -52,10 +55,11 @@ void Items_PrepareMenuReturnDe(void) {
 #endif
 
 #if !(defined(VERSION_EU_X))
-/* Stores what Menu_ClassifyResourceRange returns for g_activeActorKind in g_controllerReturnResourceRange and sets g_controllerReturnPending to 0. */
 /**
- * Prepares the controller return after the menu closes.
- * @behavior Stores the resource range of the active actor kind and marks the controller return as not pending.
+ * Prepares a return from the menu that hands control back to the game (all builds except EU-X).
+ * @behavior Stores Menu_ClassifyResourceRange (Pickup_ClassifyMenuCode in the German build)(g_activeActorKind) in
+ * g_controllerReturnResourceRange and sets g_controllerReturnPending to 0, so that unpausing restores the
+ * controller setup.
  */
 void Items_PrepareControllerReturn(void) {
     g_controllerReturnResourceRange =
@@ -80,8 +84,9 @@ const char g_fmtDecPadLong[8] =
 
 #if defined(VERSION_EU_X)
 /**
- * Prepares the return from the menu for the extended European build.
- * @behavior Records the resource range of the active actor kind and marks the controller return as pending.
+ * Prepares a return that rebuilds the menu (EU-X build).
+ * @behavior Stores Menu_ClassifyResourceRange(g_activeActorKind) in g_controllerReturnResourceRange and sets
+ * g_controllerReturnPending to 1, so that unpausing recreates a menu.
  */
 __attribute__((section(".text.Items_PrepareMenuReturnEuX"))) void Items_PrepareMenuReturnEuX(void) {
     g_controllerReturnResourceRange = Menu_ClassifyResourceRange(g_activeActorKind);

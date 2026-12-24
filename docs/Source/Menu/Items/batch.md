@@ -24,17 +24,17 @@ No docblock yet.
 void Batch_InitEntryBatch(EntryBlock *batch, s32 *entries, s32 count);
 ```
 
-Sets up a batch of identity matrices.
+Sets up a double buffered pool of identity matrices for the two lighting buffers.
 
 Behavior:
 
-- Fills every entry with an identity matrix, records the block with half its count, and resets the frame pool for the batch.
+- Stores entries and count / 2 in batch, writes an identity matrix to every entry, and calls Map_ResetFramePool, which sets the remaining count and next block for g_lightingBufferIndex.
 
 Parameters:
 
-- `batch`: batch record that remembers the block.
-- `entries`: first of the 64 byte matrix entries.
-- `count`: number of entries.
+- `batch`: Allocator record of four words (base, blocks per buffer, remaining, next). MUST be that large, although only base and half are declared in EntryBlock.
+- `entries`: Array of 64 byte matrices. MUST hold count matrices.
+- `count`: Number of matrices; half of it is given to each lighting buffer.
 
 ### Batch_InitSlotPool
 
@@ -42,16 +42,16 @@ Parameters:
 void Batch_InitSlotPool(struct EffectSystem *pool, s32 owner);
 ```
 
-Prepares the particle pool of an effect system.
+Initializes the particle pool of an effect system and the shared geometry that particles are drawn with.
 
 Behavior:
 
-- Leaves all 128 particle slots free, with the live and group lists empty, and builds the shared white unit quad and quarter turn matrix that every particle draws with.
+- Resets all 128 particles and puts them on pool->free, empties pool->groups and the three pool->lists, and zeroes pool->last. Also prepares g_particleActorDefinition's animation state, fills the four white quad vertices of g_particleSpriteVertices and builds a pi/2 pitch matrix in g_particlePitchMatrixScratch.
 
 Parameters:
 
-- `pool`: effect system that owns the particles.
-- `owner`: owner word to record.
+- `pool`: Effect system to initialize. MUST be valid.
+- `owner`: Word stored in pool->resource.
 
 ---
 

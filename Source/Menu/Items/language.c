@@ -9,11 +9,11 @@
 #if defined(VERSION_EU) || defined(VERSION_EU_X)
 
 /**
- * Steps the language setting from the language menu row.
- * @param first menu entry, not used.
- * @param second row that carries the step request.
- * @return zero.
- * @behavior Changes the stored language by the requested step and keeps it within the four languages.
+ * Steps the language setting from controller input (EU builds).
+ * @param first Menu entry; not used.
+ * @param second Menu state that carries the controller input. MUST be valid.
+ * @return Always 0.
+ * @behavior Moves g_gameSettings.language by one within 0 to 3 with wrap: left steps down, right or A steps up.
  */
 s32 Items_AdjustLanguage(void *first, void *second) {
     Shared_Game *game = &g_gameSettings;
@@ -25,10 +25,10 @@ s32 Items_AdjustLanguage(void *first, void *second) {
 #if defined(VERSION_EU)
 /* opaque address transport */
 /**
- * Binds the alternate language text table to a menu value field.
- * @param field value field to bind.
- * @return zero.
- * @behavior Points the field at the alternate language menu text table.
+ * Binds the language menu value row to its text table (EU build).
+ * @param field Row whose table pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->table to g_languageMenuAlternateTextTable.
  */
 s32 CItemValue_BindItemValueField(struct MenuBuildEntry *field) {
     field->table = &g_languageMenuAlternateTextTable; /* types.abi.opaque_pointer: field carries an address only */
@@ -41,10 +41,10 @@ s32 CItemValue_BindItemValueField(struct MenuBuildEntry *field) {
 
  /* opaque address transport */
 /**
- * Binds the language menu text table to a menu value field.
- * @param field value field to bind.
- * @return zero.
- * @behavior Points the field at the language menu text table.
+ * Binds the language menu value row to its text table (EU-X build).
+ * @param field Row whose table pointer is set. MUST be valid.
+ * @return Always 0.
+ * @behavior Sets field->table to g_languageMenuTextTable.
  */
 s32 Items_SetLanguageTextTable(struct MenuBuildEntry *field) {
     field->table = &g_languageMenuTextTable; /* types.abi.opaque_pointer: field carries an address only */
