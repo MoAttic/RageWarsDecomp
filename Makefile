@@ -127,6 +127,8 @@ Tools/gcc-2.8.1-sn64/.stamp:
 # make extract           splits every baserom into $(LAYOUT_ASM)/<version>/ with splat; a data file's section is its stand-in's.
 #                        A build extracts a version that has no $(LAYOUT_ASM)/<version>/ yet on its own.
 # make nm                (or NON_MATCHING=1) links one ROM per version with every draft compiled in (see below).
+# make blobs-decoded     writes $(LAYOUT_BUILD)/<version>/blobs-decoded.json, the ROM spans the decoders in Tools/Blobs verified.
+# make report            checks every version, writes the blob spans, then runs cakeunbake report.
 # make V=1               echoes every command; JOBS (local.mk) sets the parallel jobs.
 # local.mk can override tool paths.
 SHELL := /bin/sh
@@ -194,6 +196,16 @@ check: $(VERSIONS:%=$(LAYOUT_BUILD)/%/$(NAME).z64)
 else
 $(error CHECK must be rom or tree)
 endif
+
+# ---------------------------------------------------------------- report
+# The spans are made again on every run: the report counts a blob byte only when a decoder just wrote it back.
+PYTHON ?= python3
+.PHONY: report blobs-decoded $(VERSIONS:%=blobs-decoded-%)
+blobs-decoded: $(VERSIONS:%=blobs-decoded-%)
+$(VERSIONS:%=blobs-decoded-%): blobs-decoded-%: $(LAYOUT_ROMS)/baserom.%.z64
+	$(Q)$(PYTHON) -B -m Tools.Blobs $*
+report: check blobs-decoded
+	$(Q)$(CAKEUNBAKE) report
 
 # ---------------------------------------------------------------- extraction
 # A data file holds the ROM bytes from its symbol to the next one, in the section its stand-in names: its own

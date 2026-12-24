@@ -1,0 +1,412 @@
+"""Unit tests for Tools/Blobs. Every input is made here, so no game byte is involved.
+
+Run from the root of the checkout: python3 -m unittest Tools.test_blobs
+"""
+
+import contextlib
+import hashlib
+import io
+import json
+import os
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+
+from Tools.Blobs import __main__ as command
+from Tools.Blobs import archive, audio, image, rnc, sndebug, tree
+from Tools.Blobs.spans import BlobError, Ledger, Span, check_disjoint, credit_padding, uncovered
+
+FLAT = [4] * 16
+BOOK = ((0,) * 8 + (2048,) + (0,) * 7, (0,) * 8 + (1024,) * 8)
+
+
+def pack_stream(method, payload, stream, chunks=1):
+    head = struct.pack(">II2H", len(payload), len(stream), rnc.crc16(payload), rnc.crc16(stream))
+    return b"RNC" + bytes([method]) + head + bytes([0, chunks]) + stream
+
+
+def stream1(text=b"abcabcabcabcX"):
+    pairs = [(text[:3], 3, 9), (text[-1:], 0, 0)]
+    return pack_stream(1, text, rnc.encode1(0, [([FLAT] * 3, pairs)]))
+
+
+def stream2():
+    tokens = [("literal", b"a"), ("literal", b"b"), ("match", 2, 2), ("match", 3, 2), ("match", 7, 4)]
+    tokens += [("run", bytes(range(16))), ("match", 20, 5), ("literal", b"z"), ("end", 0)]
+    stream = rnc.encode2(0, tokens)
+    payload = bytearray(b"ab")
+    for length, distance in ((2, 2), (3, 2), (7, 4)):
+        rnc.extend(payload, distance, length)
+    payload += bytes(range(16))
+    rnc.extend(payload, 5, 20)
+    return pack_stream(2, bytes(payload + b"z"), stream), bytes(payload + b"z")
+
+
+def flip(data, at, mask=1):
+    out = bytearray(data)
+    out[at] ^= mask
+    return bytes(out)
+
+
+def make_directory(parts):
+    head = tree.align8(8 + 4 * len(parts))
+    offsets = [head]
+    for part in parts:
+        offsets.append(offsets[-1] + len(part))
+    return tree.write_directory(offsets) + b"".join(parts)
+
+
+def total(spans):
+    return sum(s.end - s.start for s in spans)
+
+
+class LedgerTest(unittest.TestCase):
+    def test_credit_needs_the_same_bytes(self):
+        ledger = Ledger(b"\1\2\3\4")
+        ledger.credit(1, b"\2\3", "a", "k")
+        self.assertEqual(ledger.spans, [Span(1, 3, "a", "k")])
+        for start, again in ((1, b"\2\4"), (3, b"\4\0"), (0, b""), (-1, b"\4")):
+            with self.assertRaises(BlobError):
+                ledger.credit(start, again, "a", "k")
+        self.assertEqual(len(ledger.spans), 1)
+
+    def test_uncovered(self):
+        self.assertEqual(uncovered([(2, 4), (3, 6), (9, 20)], 1, 12), [(1, 2), (6, 9)])
+        self.assertEqual(uncovered([], 1, 3), [(1, 3)])
+
+    def test_overlap_is_refused(self):
+        check_disjoint([Span(0, 4, "a", "k"), Span(4, 6, "b", "k")], [(6, 8)])
+        with self.assertRaises(BlobError):
+            check_disjoint([Span(0, 4, "a", "k"), Span(3, 6, "b", "k")], [])
+        with self.assertRaises(BlobError):
+            check_disjoint([Span(0, 4, "a", "k")], [(3, 8)])
+
+    def test_padding_is_zero_from_end_to_end(self):
+        ledger = Ledger(b"A" + bytes(3) + b"B" + b"\0\1\0" + b"C" + bytes(2) + b"\xff" * 2)
+        credit_padding(ledger, [(0, 1), (4, 5), (8, 9)])
+        self.assertEqual([(s.start, s.end) for s in ledger.spans], [(1, 4), (9, 11), (11, 13)])
+        self.assertEqual([(s.start, s.end) for s in ledger.unread], [(5, 8)])
+
+    def test_unwritten_fill_counts_only_at_the_image_end(self):
+        ledger = Ledger(b"A" + b"\xff" * 4 + b"B")
+        credit_padding(ledger, [(0, 1), (5, 6)])
+        self.assertEqual((ledger.spans, total(ledger.unread)), ([], 4))
+
+    def test_unread_zeros_are_not_padding(self):
+        ledger = Ledger(bytes(8))
+        ledger.skip(0, 4, "record", "no reader")
+        credit_padding(ledger, [])
+        self.assertEqual([(s.start, s.end) for s in ledger.spans], [(4, 8)])
+
+
+class RncTest(unittest.TestCase):
+    def test_method_1(self):
+        block = stream1()
+        self.assertEqual(rnc.read(block + b"tail"), (b"abcabcabcabcX", block))
+
+    def test_method_2(self):
+        block, payload = stream2()
+        self.assertEqual(rnc.read(b"??" + block, 2), (payload, block))
+
+    def test_every_changed_byte_is_refused(self):
+        for block in (stream1(), stream2()[0]):
+            for at in range(len(block)):
+                if at == 16:
+                    continue  # the leeway byte is a free field: it is carried, not checked
+                with self.subTest(method=block[3], at=at), self.assertRaises(BlobError):
+                    self.assertNotEqual(rnc.read(flip(block, at))[1], block)
+
+    def test_a_stream_with_spare_bits_set_does_not_write_back(self):
+        block = stream1()
+        stream = flip(block[18:], len(block) - 20, 0x80)  # the last word sits before the last run, the byte `X`
+        with self.assertRaisesRegex(BlobError, "write back"):
+            rnc.read(pack_stream(1, b"abcabcabcabcX", stream))
+
+    def test_a_cut_stream_is_refused(self):
+        with self.assertRaises(BlobError):
+            rnc.read(stream1()[:-1])
+
+
+class TreeTest(unittest.TestCase):
+    def test_walk_credits_what_it_reads(self):
+        rows = struct.pack(">2I", 4, 3) + b"AAAABBBBCCCC" + bytes(4)
+        odd = b"\xff\xfe\xfd\xfc" * 2
+        slack = stream1() + b"\1"
+        root = make_directory([rows, odd, b"TWO WORDS".ljust(16, b"\0"), slack])
+        ledger = Ledger(b"head" + root)
+        tree.walk(ledger, 4, 4 + len(root), "r", "k")
+        kinds = {s.name: s.kind for s in ledger.spans}
+        self.assertEqual(kinds, {"r": "directory", "r.0": "k", "r.2": "text", "r.3": "k"})
+        self.assertEqual({s.name: s.end - s.start for s in ledger.unread}, {"r.1": 8, "r.3.slack": 1})
+        self.assertEqual(total(ledger.spans + ledger.unread), len(root))
+
+    def test_a_broken_stream_stops_the_walk(self):
+        block = flip(stream1(), 20)
+        with self.assertRaises(BlobError):
+            tree.walk(Ledger(block), 0, len(block), "r", "k")
+
+    def test_no_directory(self):
+        good = make_directory([b"12345678", b"12345678"])
+        self.assertEqual(tree.directory(good), [16, 24, 32])
+        for bad in (good[:-1], flip(good, 7), flip(good, 11, 0x20), good[:4], struct.pack(">I", 1 << 30) + good[4:]):
+            self.assertIsNone(tree.directory(bad))
+
+    def test_no_table(self):
+        for stride, count, rest in ((4, 1, b"AAAA\0\0\0\1"), (0, 3, b""), (1 << 20, 0, b"")):
+            self.assertIsNone(tree.table(struct.pack(">2I", stride, count) + rest))
+
+
+def make_control():
+    """One bank file with one instrument, one sound and one looped wave of two frames."""
+    p = audio.POINTER_BASE
+    pcm = audio.decode_samples(SAMPLE, BOOK)[0][2]
+    out = struct.pack(">3I", 1, p + 16, 0).ljust(16, b"\0")
+    out += struct.pack(">2HI", 0x4231, 1, p + 32).ljust(16, b"\0")
+    out += struct.pack(">H2B3I", 1, 0, 0, 22050, 0, p + 48)  # 32: the bank
+    out += struct.pack(">12B2hI", *range(12), 0, 1, p + 72).ljust(24, b"\0")  # 48: the instrument
+    out += struct.pack(">3I4B", p + 88, p + 104, p + 112, 64, 127, 0, 0)  # 72: the sound
+    out += struct.pack(">3i2BH", 0, 1, 2, 127, 127, 0) + struct.pack(">6BH", 0, 127, 0, 127, 60, 0, 0)
+    out += struct.pack(">2i2BH2I", 0, len(SAMPLE), 0, 1, 0, p + 136, p + 184).ljust(24, b"\0")  # 112: the wave
+    out += struct.pack(">3I16h", 1, 32, 0, *pcm).ljust(48, b"\0")  # 136: the loop
+    return out + struct.pack(">2i32h", 2, 2, *BOOK[0], *BOOK[1])
+
+
+SAMPLE = bytes([0xC1, 0x7F, 0x7F, 0x12, 0x34, 0x89, 0xAB, 0xCD, 0xEF, 0x20, 1, 2, 3, 4, 5, 6, 7, 8])
+
+
+class AudioTest(unittest.TestCase):
+    def test_samples_round_trip_through_pcm(self):
+        frames = audio.decode_samples(SAMPLE, BOOK)
+        self.assertTrue(frames[0][3], "the first frame should clip")
+        self.assertEqual(audio.encode_samples(frames, BOOK), SAMPLE)
+        frames[1][2][3] += 4
+        self.assertNotEqual(audio.encode_samples(frames, BOOK), SAMPLE)
+
+    def test_a_frame_outside_the_book_is_refused(self):
+        for head in (0x02, 0xD0):
+            with self.assertRaises(BlobError):
+                audio.decode_samples(bytes([head]) + bytes(8), BOOK)
+
+    def test_control_writes_back(self):
+        data = make_control()
+        control = audio.read_control(data)
+        self.assertEqual(control.write(), data)
+        (wave,) = control.waves.values()
+        self.assertEqual((wave.start, wave.size, wave.book), (0, 18, BOOK))
+        self.assertEqual(audio.Samples().read(SAMPLE, wave, "s"), SAMPLE)
+
+    def test_a_wrong_loop_state_is_refused(self):
+        data = make_control()
+        (wave,) = audio.read_control(flip(data, 136 + 12)).waves.values()
+        with self.assertRaisesRegex(BlobError, "loop state"):
+            audio.Samples().read(SAMPLE, wave, "s")
+
+    def test_control_refuses_stray_bytes_and_pointers(self):
+        data = make_control()
+        self.assertNotEqual(audio.read_control(flip(data, 71)).write(), flip(data, 71))
+        for at in (16, 32 + 3, 32 + 13, 112 + 8):
+            with self.subTest(at=at), self.assertRaises(BlobError):
+                audio.read_control(flip(data, at))
+
+    def test_sequence_writes_back(self):
+        first = bytes([0, 0x90, 60, 100, 0x81, 0x00, 5, 62, 100, 7, 0, 0xFF, 0x2F])
+        second = bytes([0, 0xB0, 7, 0x7F, 0xFE, 0, 10, 3, 1, 0xFF, 0x51, 1, 0xFE, 0xFE, 3, 0, 0xFF, 0x2F])
+        # The copy reads `62, 100, 7` of the first track, which is a delta and two data bytes here.
+        starts = [68, 68 + len(first)] + [0] * 14
+        data = struct.pack(">17I", *starts, 480) + first + second + b"\0"
+        self.assertEqual(audio.read_sequence(data), data)
+        cases = {
+            "first start": (3, 1), "second start": (7, 1), "status": (69, 0x80), "copy distance": (87, 0x40),
+            "end event": (len(data) - 2, 1), "alignment": (len(data) - 1, 1),
+        }  # fmt: skip
+        for name, (at, mask) in cases.items():
+            with self.subTest(name), self.assertRaises(BlobError):
+                audio.read_sequence(flip(data, at, mask))
+
+
+def make_archive():
+    """One 4 bit image, one font of one style, two languages and one page of two nodes."""
+    pixel = bytes([0x01] * 16) + struct.pack(">2H", 0xF801, 0x07C1) + bytes(4)
+    glyphs = [(0, 0, 8, 1, 5)] + [(0, 8, 0, 0, 0)] * 95
+    root = struct.pack(">19I", 0, 0, 76, 1 << 16 | 2, *range(15))
+    child = struct.pack(">11I", 0, 0, 0, 2 << 16 | 1, *range(7))
+    parts = [
+        struct.pack(">2I6H2I", 0, 0, 4, 9, 2, 2, 0, 0, 0, 16),
+        struct.pack(">2I6H3I", 0, 0, 2, 8, 8, 1, 0, 0, 0, 0, 8),
+        struct.pack(">I", 8),
+        b"".join(archive.GLYPH.pack(*g) for g in glyphs),
+        struct.pack(">4I", 0, 1, 3, 2),
+        b"ab\0c\0\0",
+        struct.pack(">3I", 0, 120, 0),
+        root + child,
+        pixel,
+        b"\x01" * 8 + struct.pack(">2H", 1, 0xFFFF),
+    ]
+    words, at = [], 84
+    for part in parts:
+        words += [at, len(part)]
+        at += len(part)
+    return struct.pack(">21I", *words, 0xFFFFFFFF) + b"".join(parts), words
+
+
+class ArchiveTest(unittest.TestCase):
+    def test_every_byte_is_read(self):
+        data, _words = make_archive()
+        ledger = Ledger(b"##" + data)
+        self.assertEqual(archive.walk_archive(ledger, 2), len(data) + 2)
+        check_disjoint(ledger.spans, [])
+        self.assertEqual(total(ledger.spans), len(data) - 4)  # less the alignment of the pixel section
+
+    def test_bad_records_are_refused(self):
+        data, words = make_archive()
+        starts = [words[2 * i] for i in (0, 1, 3, 4, 6, 7, 8)]
+        image_at, font_at, glyph_at, language_at, page_at, node_at, pixel_at = starts
+        cases = {
+            "section": 4, "image depth": image_at + 9, "font style": font_at + 15, "glyph": glyph_at + 5,
+            "language": language_at + 11, "count": language_at + 15, "page": page_at + 7, "node type": node_at + 15,
+            "node link": node_at + 11, "pixel": pixel_at,
+        }  # fmt: skip
+        for name, at in cases.items():
+            with self.subTest(name), self.assertRaises(BlobError):
+                archive.walk_archive(Ledger(flip(data, at, 0x02)), 0)
+
+
+def linked(value, tag, layout, *fields):
+    return sndebug.write_record((value, tag, list(fields)), True)
+
+
+class DebugTest(unittest.TestCase):
+    def setUp(self):
+        self.linked = [linked(i, 0x94, "HHIs", 8, 4, 4, f"m{i}") for i in range(48)]
+        self.linked += [linked(9, 0x86, "I", 7), linked(0, 0x96, "HHIdss", 9, 0x38, 8, [2, 4], "Tag", "field")]
+        self.linked += [linked(4, 0x8C, "HIHIiIss", 29, 32, 31, 0, -4, 12, "a.c", "main")]
+        self.objects = [sndebug.write_record((0, 0x52, [1, i, 16, 11, 0, f"E{i}"]), False) for i in range(50)]
+
+    def spans(self, data):
+        ledger = Ledger(data)
+        sndebug.walk_debug(ledger, 0, len(data))
+        return [(s.start, s.end) for s in ledger.spans], ledger
+
+    def test_both_dialects(self):
+        first, second = b"".join(self.linked), b"".join(self.objects)
+        data = b"\xee" * 7 + first + b"\xee" * 3 + second + b"\xee"
+        middle = 7 + len(first) + 3
+        self.assertEqual(self.spans(data)[0], [(7, 7 + len(first)), (middle, middle + len(second))])
+
+    def test_an_object_file_starts_at_its_magic(self):
+        body = sndebug.write_record((0, 0x2E, [7]), False) + b"".join(self.objects)
+        self.assertEqual(self.spans(b"\xee" * 5 + b"LNK\2" + body)[0], [(5, 9), (9, 9 + len(body))])
+
+    def test_a_short_run_earns_nothing(self):
+        self.assertEqual(self.spans(b"".join(self.linked[:40]))[0], [])
+
+    def test_a_run_ends_at_its_last_named_record(self):
+        data = b"".join(self.linked)
+        for after in (linked(1, 0x80, ""), linked(1, 0x01, "s", "")):
+            self.assertEqual(self.spans(data + after + b"\xee" * 9)[0], [(0, len(data))])
+
+    def test_object_code_is_not_credited(self):
+        code = sndebug.write_record((0, 0x02, [b"\x03\xe0\x00\x08"]), False)
+        patch = sndebug.write_record((0, 0x0A, [1, 4, (0x2C, (0x00, 5), (0x02, 6))]), False)
+        data = b"".join(self.objects[:30]) + patch + code + b"".join(self.objects[30:])
+        spans, ledger = self.spans(data)
+        at = data.index(b"\x03\xe0\x00\x08")
+        self.assertEqual(spans, [(0, at), (at + 4, len(data))])
+        self.assertEqual([(s.start, s.end) for s in ledger.unread], [(at, at + 4)])
+
+    def test_bad_records_are_refused(self):
+        good = linked(1, 0x94, "HHIs", 8, 4, 4, "ok")
+        sndebug.read_record(good, 0, len(good), True)
+        for bad in (good[:-1], flip(good, 4, 8), flip(good, 5, 0x40), flip(good, 12), flip(good, len(good) - 1, 0x80)):
+            with self.assertRaises(BlobError):
+                sndebug.read_record(bad, 0, len(bad), True)
+
+
+def make_image():
+    """A whole image: a header, one code segment, a leftover stream, the archive and the four banks."""
+    menu, _words = make_archive()
+    menu += bytes(-len(menu) % 8)
+    control = make_control()
+    sequence = struct.pack(">17I", 68, *[0] * 15, 480) + bytes([0, 0xFF, 0x2F, 0])
+    music = make_directory([struct.pack(">3I", 4, 1, 50) + bytes(4), make_directory([b"\0" * 7 + b"\1", sequence])])
+    cues = make_directory([make_directory([struct.pack(">2I", 0, 0)]), music])
+    resources = make_directory([stream1().ljust(48, b"\0")] + [struct.pack(">2I", 0, 0)] * 23)
+    body = bytearray(b"H" * 0x1000 + b"C" * 0x100 + bytes(4) + stream1() + b"??")
+    body = body.ljust(image.ARCHIVE, b"\0")
+    body += menu
+    # The archive has its own alignment, so its end is the end of the last section.
+    del body[image.ARCHIVE + struct.unpack_from(">20I", menu)[18] + struct.unpack_from(">20I", menu)[19] :]
+    words, at = [], len(body) + 32
+    for part in (control, SAMPLE, cues, resources):
+        words += [at, at + len(part)]
+        at += len(part)
+    body += struct.pack(">8I", *words) + control + SAMPLE + cues + resources
+    return bytes(body) + bytes(32) + b"\xff" * 64
+
+
+class ImageTest(unittest.TestCase):
+    OWNED = [(0, 0x1000), (0x1000, 0x1100)]
+
+    def test_every_byte_is_verified_or_unread(self):
+        rom = make_image()
+        ledger = image.decode(rom, self.OWNED, audio.Samples())
+        self.assertEqual(total(ledger.spans) + total(ledger.unread), len(rom) - 0x1100)
+        self.assertIn(Span(0x1104, 0x1104 + len(stream1()), "stream.1104", "stream"), ledger.spans)
+        reasons = {s.name: s.end - s.start for s in ledger.unread}
+        self.assertEqual(reasons.pop("audio.music.0"), 8)
+        self.assertEqual(len(reasons), 1, reasons)  # the leftover gap that holds `??`
+
+    def test_a_damaged_leftover_stream_earns_nothing(self):
+        rom = flip(make_image(), 0x1104 + 20)
+        names = [s.name for s in image.decode(rom, self.OWNED, audio.Samples()).spans]
+        self.assertNotIn("stream.1104", names)
+
+    def test_a_damaged_bank_stops_the_run(self):
+        rom = make_image()
+        at = rom.index(SAMPLE)
+        with self.assertRaises(BlobError):
+            image.decode(flip(rom, at, 0x0F), self.OWNED, audio.Samples())
+
+
+class CommandTest(unittest.TestCase):
+    def run_in(self, rom, digest, argv=()):
+        """The exit code, the spans written and the messages of a run on a project of one version."""
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "dump.z64").write_bytes(rom)
+            Path(folder, "cakeunbake.toml").write_text(
+                f'[project]\nbuild = "build"\n[[version]]\nname = "v"\ndump = "dump.z64"\nhash = "{digest}"\n'
+                "[[version.segment]]\nrom = 0x1000\nend = 0x1100\n"
+            )
+            out = Path(folder, "build", "v", "blobs-decoded.json")
+            out.parent.mkdir(parents=True)
+            out.write_text("[[0, 1]]")
+            before = os.getcwd()
+            messages = io.StringIO()
+            os.chdir(folder)
+            try:
+                with contextlib.redirect_stdout(messages), contextlib.redirect_stderr(messages):
+                    code = command.main(list(argv))
+            finally:
+                os.chdir(before)
+            return code, json.loads(out.read_text()) if out.exists() else None, messages.getvalue()
+
+    def test_spans_are_written_for_the_report(self):
+        rom = make_image()
+        code, rows, messages = self.run_in(rom, hashlib.sha1(rom).hexdigest())
+        self.assertEqual(code, 0, messages)
+        self.assertTrue(all(set(r) == {"start", "end", "name", "kind"} and r["name"] and r["kind"] for r in rows))
+        self.assertEqual(rows, sorted(rows, key=lambda r: r["start"]))
+
+    def test_a_wrong_dump_leaves_no_spans(self):
+        rom = make_image()
+        code, rows, messages = self.run_in(flip(rom, 0), hashlib.sha1(rom).hexdigest())
+        self.assertEqual((code, rows), (1, None))
+        self.assertIn("not the one of record", messages)
+
+    def test_an_unknown_version_is_refused(self):
+        self.assertEqual(self.run_in(b"", "", ["w"])[0], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -38,3 +38,14 @@ make check
 
 `make check` extracts the dumps into `asm/<version>/`, builds all five versions, and checks each
 output against its configured SHA-1.
+
+## Report
+
+```sh
+make report
+python3 -m unittest Tools.test_blobs
+```
+
+`make report` runs the check, then the decoders in `Tools/Blobs/`, then `cakeunbake report`.
+A blob byte counts only when a decoder reads it into fields and writes the same byte back.
+Bytes that no decoder reads stay out of the count. The decoders do not read `Config/blobs.toml`.
