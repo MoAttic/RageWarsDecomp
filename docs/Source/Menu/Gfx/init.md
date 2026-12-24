@@ -18,11 +18,11 @@ None.
 void Gfx_InitializeFrontendServices(void);
 ```
 
-Starts the stream and math services that the frontend draws with.
+Starts the stream and math services used by the frontend.
 
 Behavior:
 
-- Leaves both services ready for use. Pair it with the shutdown call.
+- Calls XStdio_InitializeStreams, then XMath_InitializeMath.
 
 ### Gfx_ShutdownFrontendServices
 
@@ -30,11 +30,11 @@ Behavior:
 void Gfx_ShutdownFrontendServices(void);
 ```
 
-Stops the math and stream services that the frontend draws with.
+Stops the math and stream services used by the frontend.
 
 Behavior:
 
-- Shuts the math service down first and the streams after it.
+- Calls XMath_ShutdownMath, then XStdio_ShutdownStreams.
 
 ---
 

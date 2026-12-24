@@ -13,10 +13,11 @@
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 /**
- * Reads the value that a menu row is bound to.
- * @param item bound row.
- * @return the value as a float.
- * @behavior Reads the storage of the binding as its declared scalar type and converts it to a float. An unknown type reads as zero.
+ * Reads the scalar a menu row is bound to and returns it as a float.
+ * @param item Row whose binding is read; binding and its storage callback MUST be valid.
+ * @return The stored value converted to float for binding types 0 (f32), 1, 2 and 5 (s32), 3 (s8), 4 (s16), 6 (u8),
+ * 7 (u16) and 8 (u32); 0.0f for any other type.
+ * @behavior Calls the binding's storage callback to obtain the address, then reads it. Writes nothing itself.
  */
 f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  Binding *v = item->binding;
@@ -32,12 +33,13 @@ f32 Bound_ReadBoundValue(MenuBuildEntry *item) {
  case 8: return *(u32 *)p;
  }
 }
-/* Writes a numeric menu value through its bound storage callback using the selected scalar type. */
 /**
- * Writes a number into the storage that a menu row is bound to.
- * @param item bound row.
- * @param value value to store.
- * @behavior Converts the float to the declared scalar type of the binding and stores it there. An unknown type stores nothing.
+ * Stores a float into the scalar a menu row is bound to, converted to the bound type.
+ * @param item Row whose binding is written; binding and its storage callback MUST be valid.
+ * @param value Value to store; integer types receive it converted to an integer.
+ * @behavior Calls the binding's storage callback and writes through the returned address using the binding type (0
+ * f32; 1, 2, 5 s32; 3 s8; 4 s16; 6 u8; 7 u16; 8 u32). Other types write nothing.
+ * @note No range check is made before narrowing the value.
  */
 void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  float *storage;
@@ -57,14 +59,14 @@ void Bound_WriteBoundValue(MenuBuildEntry *item,float value) {
  }
 }
 #endif
-/* Calls Gobjinst_DrawMaskedModelWithLighting with its three arguments and the table g_defaultParticleLighting as the fourth. */
 #if defined(VERSION_DE) || defined(VERSION_US)
 /**
- * Draws a masked actor model with the default menu lighting.
- * @param first draw argument passed on.
- * @param second draw argument passed on.
- * @param third draw argument passed on.
- * @behavior Draws the model lit by the default particle lighting table.
+ * Draws a masked actor model lit by the default menu lighting block.
+ * @param first Actor to draw.
+ * @param second Shadow context, forwarded and not used by the draw routine.
+ * @param third Draw settings, forwarded.
+ * @behavior Calls Gobjinst_DrawMaskedModelWithLighting with g_defaultParticleLighting, which is copied into the
+ * actor's current lighting slot before the model is drawn.
  */
 void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third) {
     Gobjinst_DrawMaskedModelWithLighting(first, second, third, &g_defaultParticleLighting);
@@ -73,11 +75,13 @@ void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third) {
 
 #if defined(VERSION_DE) || defined(VERSION_US)
 /**
- * Draws an actor model with a red tint for the menu.
- * @param object actor to draw.
- * @param context draw context.
- * @param lookup draw lookup table.
- * @behavior Fills the model with red at half the menu alpha for this draw only, and turns the fill off again afterward.
+ * Draws an actor model with a red fill at half the menu tint alpha, for this draw only.
+ * @param object Actor to draw; its view entry at g_lightingBufferIndex is overwritten.
+ * @param context Draw context, forwarded.
+ * @param lookup Draw lookup table, forwarded.
+ * @behavior Sets g_menuModelFillEnabled to 3, copies g_defaultParticleLighting into the actor, sets
+ * g_menuModelFillColor to red 255, green and blue 0, alpha g_menuTintAlpha / 2 and element 4 to 0, draws, then
+ * clears g_menuModelFillEnabled. The color values stay set.
  */
 void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *object, void *context, void *lookup) {
  g_menuModelFillEnabled=3;
@@ -101,12 +105,11 @@ unsigned int k_boundFragment[1] = {
 };
 #endif
 
-/* Runs the optional callback in an object's handler table, then clears the three input
-   state words the object owns. */
 /**
- * Runs the close handler of a menu item and clears its state.
- * @param object menu item.
- * @behavior Calls the item callback when it has one and then clears the input state of the item.
+ * Runs a menu's finalize callback, if any, then clears its controller's button state.
+ * @param object Menu whose definition and input controller MUST be valid.
+ * @behavior Calls definition->finalize(object) when set, then zeroes the controller's buttons, pressedButtons and
+ * history[1]. The menu is not removed or released.
  */
 void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
     struct ControllerProfile *state;
@@ -120,19 +123,19 @@ void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object) {
     state->history[1] = 0;
 }
 
-/* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from four arguments, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. Adapted from Menu_AllocateMenu with the list and all four values passed as arguments instead of read from a parameter block changed. */
 
 
 /**
- * Creates a menu from a dialog list.
- * @param owner message list that owns the menu.
- * @param list dialog definition.
- * @param a first creation value.
- * @param b second creation value.
- * @param c third creation value.
- * @param d fourth creation value.
- * @return the new menu.
- * @behavior Allocates a block sized for the entries of the list, builds the menu in it and adds it to the owner.
+ * Allocates a menu sized for a definition, initializes it and prepends it to a message list.
+ * @param owner Message list that will own the menu.
+ * @param list Dialog definition giving the entry count and entry types.
+ * @param a Open mode stored in the menu.
+ * @param b Player value stored in the menu.
+ * @param c Controller profile address stored as the menu's input.
+ * @param d Extra argument stored in the menu.
+ * @return The new menu, or 0 when the allocation or its data pointer is null.
+ * @behavior Allocates 472 bytes plus 40 per entry, plus 1152 per entry of type 3, from the resource cache; calls
+ * Menu_InitializeMenu, links it into owner and advances owner->rotation modulo 4.
  */
 void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s32 b, s32 c, s32 d) {
     s32 size = list->count * 40 + 472;
@@ -163,14 +166,12 @@ void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s3
     return first;
 }
 
-/* Removes an item from a list: runs the item's optional callback in its handler table
-   with the item and the list, clears three words of its input state, unlinks it through
-   List_RemoveIntrusive and releases its resource through Cache_ReleaseResource. */
 /**
- * Destroys one menu item of a list.
- * @param list owner list.
- * @param item item to destroy.
- * @behavior Calls the item callback with the list when it has one and then clears the input state of the item.
+ * Runs a menu's finalize callback, clears its controller's buttons, unlinks the menu and releases it.
+ * @param list Message list that holds the menu.
+ * @param item Menu to destroy; it MUST NOT be used after this call.
+ * @behavior Calls definition->finalize(item, list) when set, zeroes the controller's buttons, pressedButtons and
+ * history[1], removes the menu from list and releases its cache allocation.
  */
 void Items_DestroyMenu(void *list, struct MenuBuildState *item) {
     struct ControllerProfile *state;
@@ -189,8 +190,8 @@ void Items_DestroyMenu(void *list, struct MenuBuildState *item) {
 #if defined(VERSION_US_REV1)
 /* Does nothing. Nothing in the cartridge image calls it or stores its address as a word. */
 /**
- * Menu creation hook that does nothing.
- * @behavior Returns at once and changes nothing.
+ * Empty menu creation hook present in the US revision 1 build.
+ * @behavior Does nothing.
  */
 void Items_MenuCreationNoOpUsRevisionOne(void) {
 }

@@ -4,13 +4,12 @@
 #include "Common/particle_lighting.h"
 #include "Menu/event.h"
 
-/* Maps an id from 1 to 33 to the address of its data block, returning 0 for any other id. */
 
 /**
- * Looks up the screen event handler table for a menu screen id.
- * @param id screen id from 1 to 33.
- * @return the handler table, or null for an unknown id.
- * @behavior Answers with the same table for the same id every time and null outside the known ids.
+ * Returns the event handler address for a menu screen id.
+ * @param id Menu screen id; 1 and 3 to 33 have handlers.
+ * @return The address registered for the id, or null for 2 and any value outside 1 to 33.
+ * @behavior Reads and writes no state.
  */
 void *Level_GetScreenEventTable(s32 id) {
     switch (id) {

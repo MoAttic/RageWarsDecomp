@@ -18,17 +18,17 @@ None.
 f32 Bound_ReadBoundValue(MenuBuildEntry *item);
 ```
 
-Reads the value that a menu row is bound to.
+Reads the scalar a menu row is bound to and returns it as a float.
 
 Behavior:
 
-- Reads the storage of the binding as its declared scalar type and converts it to a float. An unknown type reads as zero.
+- Calls the binding's storage callback to obtain the address, then reads it. Writes nothing itself.
 
 Parameters:
 
-- `item`: bound row.
+- `item`: Row whose binding is read; binding and its storage callback MUST be valid.
 
-Returns: the value as a float.
+Returns: The stored value converted to float for binding types 0 (f32), 1, 2 and 5 (s32), 3 (s8), 4 (s16), 6 (u8), 7 (u16) and 8 (u32); 0.0f for any other type.
 
 ### Bound_WriteBoundValue
 
@@ -36,16 +36,18 @@ Returns: the value as a float.
 void Bound_WriteBoundValue(MenuBuildEntry *item,float value);
 ```
 
-Writes a number into the storage that a menu row is bound to.
+Stores a float into the scalar a menu row is bound to, converted to the bound type.
 
 Behavior:
 
-- Converts the float to the declared scalar type of the binding and stores it there. An unknown type stores nothing.
+- Calls the binding's storage callback and writes through the returned address using the binding type (0 f32; 1, 2, 5 s32; 3 s8; 4 s16; 6 u8; 7 u16; 8 u32). Other types write nothing.
 
 Parameters:
 
-- `item`: bound row.
-- `value`: value to store.
+- `item`: Row whose binding is written; binding and its storage callback MUST be valid.
+- `value`: Value to store; integer types receive it converted to an integer.
+
+Note: No range check is made before narrowing the value.
 
 ### Bound_DrawActorWithMenuLighting
 
@@ -53,17 +55,17 @@ Parameters:
 void Bound_DrawActorWithMenuLighting(void *first, void *second, void *third);
 ```
 
-Draws a masked actor model with the default menu lighting.
+Draws a masked actor model lit by the default menu lighting block.
 
 Behavior:
 
-- Draws the model lit by the default particle lighting table.
+- Calls Gobjinst_DrawMaskedModelWithLighting with g_defaultParticleLighting, which is copied into the actor's current lighting slot before the model is drawn.
 
 Parameters:
 
-- `first`: draw argument passed on.
-- `second`: draw argument passed on.
-- `third`: draw argument passed on.
+- `first`: Actor to draw.
+- `second`: Shadow context, forwarded and not used by the draw routine.
+- `third`: Draw settings, forwarded.
 
 ### Bound_DrawActorWithRedMenuEffect
 
@@ -71,17 +73,17 @@ Parameters:
 void Bound_DrawActorWithRedMenuEffect(ObjectItemsDrawActorWithRedMenuEffect *object, void *context, void *lookup);
 ```
 
-Draws an actor model with a red tint for the menu.
+Draws an actor model with a red fill at half the menu tint alpha, for this draw only.
 
 Behavior:
 
-- Fills the model with red at half the menu alpha for this draw only, and turns the fill off again afterward.
+- Sets g_menuModelFillEnabled to 3, copies g_defaultParticleLighting into the actor, sets g_menuModelFillColor to red 255, green and blue 0, alpha g_menuTintAlpha / 2 and element 4 to 0, draws, then clears g_menuModelFillEnabled. The color values stay set.
 
 Parameters:
 
-- `object`: actor to draw.
-- `context`: draw context.
-- `lookup`: draw lookup table.
+- `object`: Actor to draw; its view entry at g_lightingBufferIndex is overwritten.
+- `context`: Draw context, forwarded.
+- `lookup`: Draw lookup table, forwarded.
 
 ### Items_InvokeHandlerAndClearItemState
 
@@ -89,15 +91,15 @@ Parameters:
 void Items_InvokeHandlerAndClearItemState(struct MenuBuildState *object);
 ```
 
-Runs the close handler of a menu item and clears its state.
+Runs a menu's finalize callback, if any, then clears its controller's button state.
 
 Behavior:
 
-- Calls the item callback when it has one and then clears the input state of the item.
+- Calls definition->finalize(object) when set, then zeroes the controller's buttons, pressedButtons and history[1]. The menu is not removed or released.
 
 Parameters:
 
-- `object`: menu item.
+- `object`: Menu whose definition and input controller MUST be valid.
 
 ### Items_CreateMenu
 
@@ -105,22 +107,22 @@ Parameters:
 void *Items_CreateMenu(struct MessageList *owner, struct Dialog *list, s32 a, s32 b, s32 c, s32 d);
 ```
 
-Creates a menu from a dialog list.
+Allocates a menu sized for a definition, initializes it and prepends it to a message list.
 
 Behavior:
 
-- Allocates a block sized for the entries of the list, builds the menu in it and adds it to the owner.
+- Allocates 472 bytes plus 40 per entry, plus 1152 per entry of type 3, from the resource cache; calls Menu_InitializeMenu, links it into owner and advances owner->rotation modulo 4.
 
 Parameters:
 
-- `owner`: message list that owns the menu.
-- `list`: dialog definition.
-- `a`: first creation value.
-- `b`: second creation value.
-- `c`: third creation value.
-- `d`: fourth creation value.
+- `owner`: Message list that will own the menu.
+- `list`: Dialog definition giving the entry count and entry types.
+- `a`: Open mode stored in the menu.
+- `b`: Player value stored in the menu.
+- `c`: Controller profile address stored as the menu's input.
+- `d`: Extra argument stored in the menu.
 
-Returns: the new menu.
+Returns: The new menu, or 0 when the allocation or its data pointer is null.
 
 ### Items_DestroyMenu
 
@@ -128,16 +130,16 @@ Returns: the new menu.
 void Items_DestroyMenu(void *list, struct MenuBuildState *item);
 ```
 
-Destroys one menu item of a list.
+Runs a menu's finalize callback, clears its controller's buttons, unlinks the menu and releases it.
 
 Behavior:
 
-- Calls the item callback with the list when it has one and then clears the input state of the item.
+- Calls definition->finalize(item, list) when set, zeroes the controller's buttons, pressedButtons and history[1], removes the menu from list and releases its cache allocation.
 
 Parameters:
 
-- `list`: owner list.
-- `item`: item to destroy.
+- `list`: Message list that holds the menu.
+- `item`: Menu to destroy; it MUST NOT be used after this call.
 
 ### Items_MenuCreationNoOpUsRevisionOne
 
@@ -145,11 +147,11 @@ Parameters:
 void Items_MenuCreationNoOpUsRevisionOne(void);
 ```
 
-Menu creation hook that does nothing.
+Empty menu creation hook present in the US revision 1 build.
 
 Behavior:
 
-- Returns at once and changes nothing.
+- Does nothing.
 
 ---
 

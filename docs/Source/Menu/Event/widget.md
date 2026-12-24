@@ -18,17 +18,17 @@ None.
 s32 Event_IgnoreWidgetValueUs(s32 unusedValue);
 ```
 
-Accepts a widget value and discards it.
+Widget value hook that discards its argument.
 
 Behavior:
 
-- Always reports zero, whatever value it is given.
+- Reads and writes no state.
 
 Parameters:
 
-- `unusedValue`: value that is ignored.
+- `unusedValue`: Not used.
 
-Returns: zero.
+Returns: Always 0.
 
 ### Event_DrawClippedWidgetChildren
 
@@ -36,16 +36,16 @@ Returns: zero.
 void Event_DrawClippedWidgetChildren(void *widget, sm_dldc args);
 ```
 
-Draws the visible children of a widget, narrowing the clip rectangle to the widget bounds when the widget asks for clipping.
+Draws a widget's visible children, narrowing the clip rectangle to its bounds when the widget asks for it.
 
 Behavior:
 
-- Draws nothing when the widget bounds are off screen, and restores the previous clip rectangle after the children are drawn.
+- Draws nothing when Widget_ComputeWidgetBounds reports the widget not visible. With widget flag 0x200 set, intersects the current clip rectangle with the hit box for the children and restores it afterwards.
 
 Parameters:
 
-- `widget`: parent widget.
-- `args`: draw context of the parent.
+- `widget`: Parent widget; MUST NOT be null.
+- `args`: Draw context, passed by value; bounds computation updates this copy before the children receive it.
 
 ---
 

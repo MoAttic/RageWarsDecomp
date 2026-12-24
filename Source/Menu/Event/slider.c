@@ -13,8 +13,10 @@
 
 
 /**
- * Tells the slider geometry and the parent screen that the slider changed.
- * @param slider Slider that changed.
+ * Updates the slider's layout and tells the owning screen that its value changed.
+ * @param slider Slider that changed; MUST NOT be null.
+ * @behavior Calls Frontend_UpdateSliderGeometry, routes SLIDER_MSG_VALUE_CHANGED with the slider's parentId and
+ * value to the current screen owner and marks the menu event handled.
  */
 static inline void Slider_NotifyChanged_slider(Slider *slider) {
     Frontend_UpdateSliderGeometry(slider);
@@ -22,16 +24,20 @@ static inline void Slider_NotifyChanged_slider(Slider *slider) {
     MarkMenuEventHandled();
 }
 
-/* Clamps the slider value into its range, then answers a read message with the requested field,
-   or applies an input or write message and notifies the parent. Returns zero for everything else. */
 /**
- * Handles one message for a slider widget, clamping its value into range first.
- * @param slider slider widget.
- * @param msg message code.
- * @param value value carried by a write message.
- * @param inputState nonzero while the input is pressed.
- * @return the answer to a read message, otherwise zero.
- * @behavior Steps the slider up or down by its step while the input is held, always keeps the value inside the minimum and maximum, and answers read messages with the requested field.
+ * Message handler for slider widgets: clamps the value into range, then answers a query or applies a change.
+ * @param slider Slider widget; MUST NOT be null.
+ * @param msg 5 or 8 step up, 6 or 7 step down, 4096, 4098, 4099, 4102, 4104 read value, min, max, step, flags; 4101
+ * set value, 4100 set range, 4103 set step, 4105 set flags.
+ * @param value New value, maximum (4100), step or flags, according to msg.
+ * @param inputState For step messages, nonzero to apply the step; for 4100, the new minimum.
+ * @return The requested field for read messages; 0 for every other message.
+ * @behavior Every message first clamps the slider value to min and max. Step and set messages, even when they
+ * change nothing, then update the geometry, send message 4106 with parentId and value to the screen owner and mark
+ * the event handled.
+ * @note 4101 ignores out of range values. 4100 sets max only if value exceeds min, then min only if inputState is
+ * below max. 4103 sets the step only if value is below max minus min. The range setters do not re-clamp the current
+ * value.
  */
 s32 Event_HandleSliderMessage(Slider *slider, s32 msg, s32 value, s32 inputState) {
     s32 result;

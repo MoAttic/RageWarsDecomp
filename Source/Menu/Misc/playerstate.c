@@ -21,12 +21,11 @@
 #include "Common/shared_gameslot.h"
 #include "Ai/player.h"
 
-/* Advances the frame timer g_profileConfirmationElapsedTime by g_frameElapsedTime and, once it reaches
-   threshold g_profileGameSpeedPreview, clears a flag at g_gameSettings.counters+0x24 and reports the
-   round over through Playerai_EndRound on the menu root g_playerViewRenderContext. */
 /**
- * Marks the player slots that the pressed controllers claim.
- * @behavior Clears the active flag of all eight player slots, then gives each slot to the controllers that press the confirm button, in controller order.
+ * Resets the eight player slots' character and enables the slot of the first controller pressing A.
+ * @behavior Sets the character byte of all eight player settings records to 0. Then checks controllers 0 to 3 in
+ * order and, for the first with A newly pressed, sets that record's enabled byte to 1 and its slot number to the
+ * controller index. Records that were already enabled are not cleared.
  */
 void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
     Shared_PlayerSettingsRecord *step;
@@ -52,10 +51,10 @@ void CMenuProfile_ActivateFirstConfirmingPlayer(void) {
 }
 
 /**
- * Finds the first controller that presses the confirm button.
- * @param out receives the controller index, or -1 when none presses it.
- * @return the controller profile, or null when none presses it.
- * @behavior Checks the four controllers in order and stops at the first one that confirms.
+ * Finds the first controller, in port order, with A newly pressed.
+ * @param[out] out Receives the controller index 0 to 3, or -1 when none has it pressed. MUST NOT be null.
+ * @return The matching controller profile, or null when none has A pressed.
+ * @behavior Reads the four controller profiles and writes only *out.
  */
 ControllerProfile *CMenuProfile_FindConfirmingController(s32 *out) {
     s32 i;
@@ -74,11 +73,11 @@ ControllerProfile *CMenuProfile_FindConfirmingController(s32 *out) {
     return 0;
 }
 
-/* Counts the connected controllers; returns 0 as soon as one connected controller's player slot is not enabled. */
 /**
- * Counts the connected controllers when every one of them has a player enabled.
- * @return the connected count, or zero as soon as one connected controller has no enabled player.
- * @behavior Reports zero when any connected controller is not ready, so a nonzero answer means all of them are.
+ * Counts connected controllers, giving 0 unless every one of them has its player slot enabled.
+ * @return The number of connected controllers, or 0 as soon as a connected controller's settings record is not
+ * enabled.
+ * @behavior Reads the four controller profiles and the matching player settings records. Writes nothing.
  */
 s32 CMenuProfile_CountReadyConnectedPlayers(void) {
     char *rosterRecord;
@@ -107,17 +106,18 @@ loop_1:
 }
 
 /**
- * Restarts the round end delay.
- * @behavior Sets the elapsed delay time back to zero.
+ * Restarts the round end delay timer.
+ * @behavior Sets g_profileConfirmationElapsedTime to 0.
  */
 void CMenuProfile_ResetRoundEndDelay(void) {
     g_profileConfirmationElapsedTime = 0;
 }
 
 /**
- * Advances the round end delay by one frame.
- * @return one once the delay reaches 120 and the round has been ended, otherwise zero.
- * @behavior Ends the round and clears the teams when the delay runs out.
+ * Accumulates frame time and ends the round once the delay reaches 120.
+ * @return 1 when the delay has reached 120.0, otherwise 0.
+ * @behavior Adds g_frameElapsedTime to g_profileConfirmationElapsedTime. At 120.0 it clears the match teams counter
+ * and calls Playerai_EndRound, and it does so again on later calls until the timer is reset.
  */
 s32 CMenuProfile_UpdateRoundEndDelay(void) {
     f32 time;
@@ -135,10 +135,10 @@ s32 CMenuProfile_UpdateRoundEndDelay(void) {
 }
 
 /**
- * Sets the label of the first team result row.
- * @param labelItem row to label.
- * @return zero.
- * @behavior Points the row at the blue blood score label.
+ * Row callback that shows the blue blood score label.
+ * @param labelItem Row to label.
+ * @return Always 0.
+ * @behavior Sets labelItem->resource to g_profileBlueBloodScoreLabel.
  */
 s32 CMenuProfile_SetFirstResultLabel(MenuBuildEntry *labelItem) {
     labelItem->resource = (s32)(&g_profileBlueBloodScoreLabel);
@@ -146,10 +146,10 @@ s32 CMenuProfile_SetFirstResultLabel(MenuBuildEntry *labelItem) {
 }
 
 /**
- * Sets the label of the second team result row.
- * @param labelItem row to label.
- * @return zero.
- * @behavior Points the row at the red blood score label.
+ * Row callback that shows the red blood score label.
+ * @param labelItem Row to label.
+ * @return Always 0.
+ * @behavior Sets labelItem->resource to g_redBloodScoreText.
  */
 s32 CMenuProfile_SetSecondResultLabel(MenuBuildEntry *labelItem) {
     labelItem->resource = (s32)(&g_redBloodScoreText);
@@ -157,18 +157,18 @@ s32 CMenuProfile_SetSecondResultLabel(MenuBuildEntry *labelItem) {
 }
 
 /**
- * Placeholder controller selection hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Constant-zero controller selection hook.
+ * @return Always 0.
+ * @behavior Returns 0. Reads and writes no state.
  */
 s32 CMenuProfile_ControllerSelectionReturnZero(void) {
     return 0;
 }
 
 /**
- * Tells whether a round is under way.
- * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
- * @behavior Reads the match counters only and changes nothing.
+ * Tells whether the match counters show a round under way or finished.
+ * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ * @behavior Reads g_gameSettings.counters only.
  */
 s32 CMenuProfile_HasRoundProgress(void) {
     CGameStatus *base = &g_gameSettings.counters;
@@ -182,11 +182,12 @@ s32 CMenuProfile_HasRoundProgress(void) {
 }
 
 /**
- * Resets the controller pak profile of a player from the profile menu.
- * @param entry menu entry, not used.
- * @param menu menu context that holds the player slot.
- * @return one.
- * @behavior Clears the frag tag mode, turns the controller pak off, resets it and puts the slot in profile mode.
+ * Menu handler that resets the controller pak state of the menu's controller.
+ * @param entry Not used.
+ * @param menu Menu context whose owner and widget (controller profile) MUST be valid.
+ * @return Always 1.
+ * @behavior Clears m_FragTagMode, disables the pak on the controller's port, resets that controller's pak state,
+ * sets its profile mode to 1 and clears the owner's playerStateDirty.
  */
 s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContext *menu) {
     PakMenuSlot **slot;
@@ -201,9 +202,9 @@ s32 CMenuProfile_ResetPlayerControllerProfile(s32 entry, PlayerProfileMenuContex
 }
 
 /**
- * Tells whether the match counters show a saved round.
- * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
- * @behavior Reads the match counters only and changes nothing.
+ * Tells whether the match counters show round progress.
+ * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ * @behavior Reads g_gameSettings.counters only.
  */
 s32 CMenuProfile_HasSavedRoundProgress(void) {
     s32 hasProgress;
@@ -218,11 +219,13 @@ s32 CMenuProfile_HasSavedRoundProgress(void) {
 }
 
 /**
- * Steps the menu selection stored on a player's profile.
- * @param menuItem menu entry, not used.
- * @param menuContext menu context that holds the player.
- * @return zero.
- * @behavior Moves the stored selection in single steps within 0 to 10 without wrapping.
+ * Row callback that steps the menu selection stored in the player's profile from controller input.
+ * @param menuItem Not used.
+ * @param menuContext Menu (PlayerProfileMenuContext view) whose owner player and profile MUST be valid; also
+ * supplies the controller.
+ * @return Always 0.
+ * @behavior Left lowers and right or A raises the profile's menuSelection byte by 1, clamped to 0 to 10, and stores
+ * it back.
  */
 s32 CMenuProfile_AdjustControllerSelection(void *menuItem, void *menuContext) {
     Player *p;
@@ -241,18 +244,18 @@ const float g_CMenuProfile_AdjustGameSpeedFactorConstantWords[2] = {
 };
 
 /**
- * Placeholder game speed hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Constant-zero game speed hook.
+ * @return Always 0.
+ * @behavior Returns 0. Reads and writes no state.
  */
 s32 CMenuProfile_GameSpeedReturnZero(void) {
     return 0;
 }
 
 /**
- * Tells whether a round is under way before a dialog opens.
- * @return one when the round, elapsed or state counter is nonzero, otherwise zero.
- * @behavior Reads the match counters only and changes nothing.
+ * Tells whether the match counters show round progress, for the dialog rows.
+ * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ * @behavior Reads g_gameSettings.counters only.
  */
 s32 CMenuProfile_HasDialogRoundProgress(void) {
     CGameStatus *s = &g_gameSettings.counters;
@@ -266,11 +269,12 @@ s32 CMenuProfile_HasDialogRoundProgress(void) {
 }
 
 /**
- * Opens the primary player dialog.
- * @param entry menu entry, not used.
- * @param menuContext menu context that holds the selected player.
- * @return one.
- * @behavior Clears the alternate dialog flag and the character choice of the player, then opens the dialog.
+ * Menu handler that opens the player dialog in its primary form.
+ * @param entry Not used.
+ * @param menuContext Menu context whose selection player, character view and dialog parent MUST be valid.
+ * @return Always 1.
+ * @behavior Clears the player's alternate dialog flag, sets its character to 0 and opens g_playerMenuDialogTable on
+ * the parent's message list.
  */
 s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
     Obj1C *selectionPlayer;
@@ -283,11 +287,12 @@ s32 CMenuProfile_OpenPrimaryPlayerDialog(void *entry, PlayerDialogMenuContext *m
 }
 
 /**
- * Opens the alternate player dialog.
- * @param entry menu entry, not used.
- * @param menuContext menu context that holds the selected player.
- * @return one.
- * @behavior Sets the alternate dialog flag, clears the character choice of the player, then opens the dialog.
+ * Menu handler that opens the player dialog in its alternate form.
+ * @param entry Not used.
+ * @param menuContext Menu context whose selection player, character view and dialog parent MUST be valid.
+ * @return Always 1.
+ * @behavior Sets the player's alternate dialog flag, sets its character to 0 and opens g_playerMenuDialogTable on
+ * the parent's message list.
  */
 s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext *menuContext) {
     Obj1C *selectionPlayer;
@@ -299,15 +304,16 @@ s32 CMenuProfile_OpenAlternatePlayerDialog(void *entry, PlayerDialogMenuContext 
     return 1;
 }
 
-/* Steps the selection g_profileGameSpeedSelection through Menu_AdjustValue (a second step when Control_IsRightPressed or
-   Control_IsAButtonPressed_Character reports the object's controller busy), then sets g_gameSettingsSpeedFactor to the chosen entry of the
-   float table k_gameSpeedSelectionOffsets plus the offset in g_profileGameSpeedPreview, clamped between g_profileGameSpeedWrapLimit and (2.0f). */
 /**
- * Steps the game speed selection and updates the speed factor.
- * @param menuItem menu entry, not used.
- * @param obj menu value that holds the controller.
- * @return zero.
- * @behavior Moves the selection by one step, or two when right or confirm is held, then derives a speed factor that stays between the lower limit and 2.
+ * Row callback that steps the game speed selection and derives the match speed factor from it.
+ * @param menuItem Not used.
+ * @param obj Menu passed to Menu_AdjustValue; its word at 0x20 is the controller profile that is read.
+ * @return Always 0.
+ * @behavior Steps g_profileGameSpeedSelection within 0 to 15, then writes the table offset for it plus
+ * g_profileGameSpeedPreview.scale into g_gameSettings.speedFactor, clamped to the range g_profileGameSpeedWrapLimit
+ * to 2.0.
+ * @bug When right or A is pressed a second Menu_AdjustValue call is made but its result is discarded, so the
+ * selection still moves by only one step.
  */
 s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue *obj)
 {
@@ -335,10 +341,12 @@ s32 CMenuProfile_AdjustGameSpeedFactor(void *menuItem, struct GameSpeedMenuValue
 
 
 /**
- * Refreshes the game speed label.
- * @param widget label widget.
- * @return zero.
- * @behavior Shows the default label at the default speed, and otherwise the scaled label with the speed step number written into its end.
+ * Row callback that shows the default speed label, or the scaled label with the current step number.
+ * @param widget Label row whose text pointer is replaced.
+ * @return Always 0.
+ * @behavior When speedFactor equals g_profileGameSpeedDefault the default label is selected. Otherwise the scaled
+ * label is selected and the selection minus 5 is formatted into the last three characters of its shared text (per
+ * language on EU builds).
  */
 s32 CMenuProfile_UpdateGameSpeedLabel(Shared_DebugWidget *widget) {
     char *text;
@@ -373,6 +381,15 @@ struct Field;
 #else
 #endif
 
+/**
+ * Row callback that selects the label for a profile quantity and writes the number into it.
+ * @param field Row whose text pointer is replaced.
+ * @param holder Menu handle whose owner profile holds the quantity and whose selection index picks the label set.
+ * @return Always 0.
+ * @behavior Quantity 0 selects g_profileQuantityZeroLabels and 10 selects g_profileHandicapMaxLabels. Otherwise
+ * selection index 1 to 3 picks a choice label and any other index the default, and the quantity is formatted into
+ * the last two characters of that shared text.
+ */
 s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHandle *holder) {
     s32 value = holder->owner->profile5D8->quantity;
     char *text;
@@ -413,12 +430,14 @@ s32 CMenuProfile_FormatProfileQuantityLabel(struct Field *field, Shared_MenuHand
 }
 #undef PROFILE_QUANTITY_DEFAULT_LABELS_EU
 
-/* Restarts a round for the player passed in menuContext: clears the world timer flag g_pakPlayerMessagePending via
-   Timer_ClearTimerFlag, cancels the active countdown sound through SoundElement_StopAudioExceptKey, then reallocates a
-   fresh scoreboard entry via Menu_OpenDialog using menuContext's fields at 0x1C and 0x20, and always
-   reports success. */
 
-/** Runs a target's animation/state transition through Menu_AdjustValue and stores the new state. */
+/**
+ * Row callback that toggles the selecting player's profile mode between 0 and 1 from controller input.
+ * @param menuItem Not used.
+ * @param menuContext Menu whose selection player and profile options MUST be valid; also supplies the controller.
+ * @return Always 0.
+ * @behavior Steps profileMode with Menu_AdjustValue over 0 to 1 with wrapping and stores the result.
+ */
 s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuContext) {
     ProfileOptions *profileOptions;
 
@@ -427,23 +446,52 @@ s32 CMenuProfile_ToggleProfileMode(void *menuItem, ProfileModeMenuContext *menuC
     return 0;
 }
 
-/** Forwards menuOwner through and menuContext as the first parameter, adding the g_profilePrimaryMenuResource record. */
+/**
+ * Menu handler that opens the primary profile menu.
+ * @param entry Not used.
+ * @param menuOwner Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+ * @param menuContext Message list that will own the new menu.
+ * @return Always 1, even when allocation fails.
+ * @behavior Calls Menu_AllocateMenu with g_profilePrimaryMenuResource.
+ */
 s32 CMenuProfile_OpenPrimaryProfileMenu(void *entry, void *menuOwner, void *menuContext) {
     Menu_AllocateMenu(menuContext, menuOwner, &g_profilePrimaryMenuResource);
     return 1;
 }
 
+/**
+ * Row callback that points a widget at the resource for the current selection.
+ * @param widget Widget whose field is replaced.
+ * @param handle Menu handle whose selection index MUST be within g_profileSelectionResources; it is not checked.
+ * @return Always 0.
+ * @behavior Sets widget->field from g_profileSelectionResources at that index.
+ */
 s32 CMenuProfile_BindSelectedDebugField(Shared_DebugWidget *widget, Shared_MenuHandle *handle) {
     widget->field = g_profileSelectionResources[handle->selection->index];
     return 0;
 }
 
-/* Forwards menuOwner through and menuContext as the first parameter, adding the g_profileSecondaryMenuResource record. */
+/**
+ * Menu handler that opens the secondary profile menu.
+ * @param entry Not used.
+ * @param menuOwner Creation parameters (struct ParamsPakAllocateMenu *) for the new menu.
+ * @param menuContext Message list that will own the new menu.
+ * @return Always 1, even when allocation fails.
+ * @behavior Calls Menu_AllocateMenu with g_profileSecondaryMenuResource.
+ */
 s32 CMenuProfile_OpenSecondaryProfileMenu(void *entry, void *menuOwner, void *menuContext) {
     Menu_AllocateMenu(menuContext, menuOwner, &g_profileSecondaryMenuResource);
     return 1;
 }
 
+/**
+ * Row callback that labels a row from the owner's profile mode.
+ * @param modeLabel Row to label.
+ * @param menu Menu whose owner record holds the mode.
+ * @return Always 0.
+ * @behavior Sets modeLabel->resource to the mode zero label for mode 0 or g_profileMenuLabelWords for mode 1; other
+ * modes leave it unchanged.
+ */
 s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, struct MenuCMenuProfileUpdateProfileModeLabel *menu) {
     switch (menu->owner->record->mode) {
     case 0:
@@ -456,22 +504,44 @@ s32 CMenuProfile_UpdateProfileModeLabel(MenuBuildEntry *modeLabel, struct MenuCM
     return 0;
 }
 
-/** Forwards the pointed-to inner byte field on to Control_EnableControllerPak_CmenuprofileOpentimedplayerdialog. */
+/**
+ * Enables the controller pak on the port of the menu's controller.
+ * @param menuOwner Menu whose input controller MUST be valid.
+ * @behavior Calls Control_EnableControllerPak with the controller's port.
+ */
 void CMenuProfile_EnableOwnerControllerPak(MenuBuildState *menuOwner) {
     Control_EnableControllerPak(menuOwner->input->port);
 }
 
+/**
+ * Enables the controller pak of the pak menu's owner and drops any pending player message.
+ * @param pakMenu Pak menu whose owner MUST be valid.
+ * @behavior Enables the pak on the owner's controller port and clears g_pakPlayerMessagePending.
+ */
 void CMenuProfile_EnableControllerPakAndClearState(struct Shared_PakMenu *pakMenu) {
     Control_EnableControllerPak(pakMenu->owner->controllerPort);
     g_pakPlayerMessagePending = 0;
 }
 
+/**
+ * Tells whether the match counters show round progress, for the profile rows.
+ * @return 1 when the round, elapsed or state counter is nonzero, otherwise 0.
+ * @behavior Reads g_gameSettings.counters only.
+ */
 s32 CMenuProfile_HasProfileRoundProgress(void) {
     CGameStatus *state = &g_gameSettings.counters;
 
     return state->round != 0 || state->elapsed != 0 || state->state != 0;
 }
 
+/**
+ * Menu handler that silences audio and opens the profile action dialog for the row's player.
+ * @param entry Not used.
+ * @param menuContext Menu context giving the player and controller passed to the dialog.
+ * @return Always 1.
+ * @behavior Clears the pending player message flag, calls SoundElement_StopAudioExceptKey with key -1 and opens
+ * g_pakProfileActionDialogResource on g_matchEndingTeamWheelClose.
+ */
 s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext) {
     s32 val1C;
 
@@ -482,13 +552,26 @@ s32 CMenuProfile_OpenTimedPlayerDialog(void *entry, Arg1Struct *menuContext) {
     return 1;
 }
 
-/** Return 0. */
+/**
+ * Constant-zero profile mode hook.
+ * @return Always 0.
+ * @behavior Returns 0. Reads and writes no state.
+ */
 s32 CMenuProfile_ProfileModeReturnZero(void) {
     return 0;
 }
 
 #if !(defined(VERSION_DE))
-/* Handles the team option of a menu: unless Control_IsAButtonPressed_Character reports the confirm input, it steps the owner's team a field through Menu_StepValue between 1 and 18, applies it with Player_StartPlayerAnimation_CmenuprofileUpdateplayeranimationchoice and redraws it with Menu_SelectPreviewModel, returning zero; on confirm it applies the team, plays the sound g_profilePlayerAnimationChoices gives for the player's slot at 0x5E0 and shows the resource g_characterPreviewMenuRomResource_CmenuprofileUpdateplayeranimationchoice through Menu_AllocateMenu, returning one. */
+/**
+ * Row callback that browses the player's character with a preview, and confirms it with A.
+ * @param previewWidget Preview row that shows the model.
+ * @param menu Menu giving the player and its controller.
+ * @param menuContext Message list that will own the menu opened on confirm.
+ * @return 1 when A was newly pressed, otherwise 0.
+ * @behavior On A it starts the character's animation, plays the sound for the player's state and opens the
+ * character preview menu. Otherwise it steps the player's character setting within 0 to 18 with wrapping, animates
+ * the player and selects preview model kind 11.
+ */
 s32 CMenuProfile_UpdatePlayerAnimationChoice(void *previewWidget, MenuCMenuProfileUpdatePlayerAnimationChoice *menu, void *menuContext) {
     Player *player = menu->player;
     struct AiProfile *settings = player->settings;

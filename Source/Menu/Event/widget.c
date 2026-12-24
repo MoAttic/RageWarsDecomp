@@ -9,10 +9,10 @@
 #if defined(VERSION_US)
 
 /**
- * Accepts a widget value and discards it.
- * @param unusedValue value that is ignored.
- * @return zero.
- * @behavior Always reports zero, whatever value it is given.
+ * Widget value hook that discards its argument.
+ * @param unusedValue Not used.
+ * @return Always 0.
+ * @behavior Reads and writes no state.
  */
 s32 Event_IgnoreWidgetValueUs(s32 unusedValue) {
     unusedValue << 0;
@@ -20,10 +20,11 @@ s32 Event_IgnoreWidgetValueUs(s32 unusedValue) {
 }
 
 /**
- * Draws the visible children of a widget, narrowing the clip rectangle to the widget bounds when the widget asks for clipping.
- * @param widget parent widget.
- * @param args draw context of the parent.
- * @behavior Draws nothing when the widget bounds are off screen, and restores the previous clip rectangle after the children are drawn.
+ * Draws a widget's visible children, narrowing the clip rectangle to its bounds when the widget asks for it.
+ * @param widget Parent widget; MUST NOT be null.
+ * @param args Draw context, passed by value; bounds computation updates this copy before the children receive it.
+ * @behavior Draws nothing when Widget_ComputeWidgetBounds reports the widget not visible. With widget flag 0x200
+ * set, intersects the current clip rectangle with the hit box for the children and restores it afterwards.
  */
 void Event_DrawClippedWidgetChildren(void *widget, sm_dldc args) {
     Widget *record = widget;

@@ -4,8 +4,8 @@
 #include "Common/texture.h"
 
 /**
- * Starts the stream and math services that the frontend draws with.
- * @behavior Leaves both services ready for use. Pair it with the shutdown call.
+ * Starts the stream and math services used by the frontend.
+ * @behavior Calls XStdio_InitializeStreams, then XMath_InitializeMath.
  */
 void Gfx_InitializeFrontendServices(void) {
     XStdio_InitializeStreams();
@@ -13,8 +13,8 @@ void Gfx_InitializeFrontendServices(void) {
 }
 
 /**
- * Stops the math and stream services that the frontend draws with.
- * @behavior Shuts the math service down first and the streams after it.
+ * Stops the math and stream services used by the frontend.
+ * @behavior Calls XMath_ShutdownMath, then XStdio_ShutdownStreams.
  */
 void Gfx_ShutdownFrontendServices(void) {
 #if defined(VERSION_US)

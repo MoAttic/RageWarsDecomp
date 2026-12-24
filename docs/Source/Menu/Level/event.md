@@ -18,17 +18,17 @@ None.
 void *Level_GetScreenEventTable(s32 id);
 ```
 
-Looks up the screen event handler table for a menu screen id.
+Returns the event handler address for a menu screen id.
 
 Behavior:
 
-- Answers with the same table for the same id every time and null outside the known ids.
+- Reads and writes no state.
 
 Parameters:
 
-- `id`: screen id from 1 to 33.
+- `id`: Menu screen id; 1 and 3 to 33 have handlers.
 
-Returns: the handler table, or null for an unknown id.
+Returns: The address registered for the id, or null for 2 and any value outside 1 to 33.
 
 ---
 

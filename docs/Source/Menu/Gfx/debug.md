@@ -18,19 +18,21 @@ None.
 s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...);
 ```
 
-Formats a diagnostic line into the shared message buffer.
+Pointer hazard: Output length is not bounded; the whole line MUST fit the buffer.
+
+Formats a labelled, numbered diagnostic line into the shared message buffer.
 
 Behavior:
 
-- Writes the label and number, then the formatted text, into the shared message buffer. A null format leaves the buffer untouched.
+- When format is not null, writes the label and number into g_uiFormattedMessage and appends the formatted arguments with Gfx_FormatArgumentList.
 
 Parameters:
 
-- `name`: label printed first, or null for the unnamed label.
-- `number`: number printed after the label.
-- `format`: printf style format for the rest of the line.
+- `name`: Label text, or null for the unnamed label.
+- `number`: Number shown after the label.
+- `format`: printf style format for the rest of the line; when null nothing is written.
 
-Returns: 1.
+Returns: Always 1.
 
 ### Gfx_GetDiagnosticMessage
 
@@ -42,9 +44,9 @@ Returns the shared diagnostic message buffer.
 
 Behavior:
 
-- Gives callers read access to the line built by the latest diagnostic format call.
+- Reads and writes no state.
 
-Returns: the buffer that holds the last formatted diagnostic line.
+Returns: g_uiFormattedMessage.
 
 ---
 

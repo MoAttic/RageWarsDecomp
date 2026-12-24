@@ -30,10 +30,11 @@ const unsigned int k_PrintfEncodedWords[2] = {
 #endif
 
 /**
- * Copies characters to the output and advances it.
+ * Copies bytes to the output cursor and advances it.
  * @param pp Output cursor.
- * @param p Characters to copy.
- * @param len Number of characters.
+ * @param p Bytes to copy.
+ * @param len Number of bytes; zero or less copies none.
+ * @behavior Writes len bytes without bounds checking.
  */
 static inline void put_gfxFormatargumentlist(u8 **pp, const u8 *p, s32 len) {
     s32 i;
@@ -44,10 +45,11 @@ static inline void put_gfxFormatargumentlist(u8 **pp, const u8 *p, s32 len) {
 }
 
 /**
- * Writes padding to the output, sixteen characters at a time.
+ * Writes padding to the output in runs of up to sixteen bytes.
  * @param pp Output cursor.
- * @param howmany Number of characters. Zero or less writes none.
- * @param with Sixteen padding characters.
+ * @param howmany Number of bytes; zero or less writes none.
+ * @param with At least sixteen identical padding bytes.
+ * @behavior Writes through put_gfxFormatargumentlist.
  */
 static inline void pad_gfxFormatargumentlist(u8 **pp, s32 howmany, const u8 *with) {
     s32 n;
@@ -63,22 +65,24 @@ static inline void pad_gfxFormatargumentlist(u8 **pp, s32 howmany, const u8 *wit
 }
 
 /**
- * Takes the next word of an argument list.
- * @param app Argument cursor, advanced by the call.
+ * Takes the next 32 bit word from an argument list.
+ * @param app Argument cursor.
  * @return The word.
+ * @behavior Advances the cursor to the next 4 byte aligned slot and past it.
  */
 static inline s32 fetch_gfxFormatargumentlist(u8 **app) {
     return VA(*app, s32);
 }
 
 /**
- * Writes a number backward from the end of a buffer.
+ * Writes an unsigned number backward, ending just before a given buffer position.
  * @param val Number to write.
- * @param endp End of the buffer.
- * @param base Number base.
- * @param octzero Nonzero to begin an octal number with a zero.
- * @param xdigs Digits for base 16.
- * @return Address of the first digit.
+ * @param endp One past the last digit position.
+ * @param base 8, 10 or 16.
+ * @param octzero Nonzero to prefix an octal number with 0.
+ * @param xdigs Digit characters for base 16.
+ * @return Address of the first digit, or 0 for any other base.
+ * @behavior Writes only the digits, with no terminator.
  */
 static inline u8 *ultoa_gfxFormatargumentlist(u32 val, u8 *endp, s32 base, s32 octzero, const u8 *xdigs) {
     u8 *cp = endp;
@@ -123,12 +127,17 @@ static inline u8 *ultoa_gfxFormatargumentlist(u32 val, u8 *endp, s32 base, s32 o
 }
 
 /**
- * Formats an argument list into a buffer using printf style conversions.
- * @param out destination buffer.
- * @param fmt0 format string.
- * @param ap argument list.
- * @return the number of characters written.
- * @behavior Expands the format into the buffer and ends it with a terminator. Integer, string, character and floating point conversions are supported.
+ * Minimal vsprintf: expands a printf style format and argument list into a buffer.
+ * @param out Destination; MUST be large enough, as no length is checked.
+ * @param fmt0 NUL terminated format.
+ * @param ap Argument list; doubles are read at 8 byte alignment.
+ * @return Count of characters produced, excluding the terminator.
+ * @behavior Supports flags space # + - 0, width, precision, L h l q, and c d i D u U o x X p s n e E f g G; any
+ * other character is copied. Terminates the output.
+ * @bug With + a floating point conversion writes '+' first even for negative values, giving "+-". With - a padded
+ * floating point field is left out of the returned count, and 0 padding can put zeros before the minus sign.
+ * @hazard Floating point text is built in a 128 byte stack buffer with the field width applied, so large widths
+ * overflow it. %s does not check for null.
  */
 s32 Gfx_FormatArgumentList(u8 *out, u8 *fmt0, u8 *ap) {
     u8 *fmt;
@@ -510,14 +519,19 @@ const double g_gfx_FormatFloatingPointConstantWords[28] = {
 #endif
 
 /**
- * Converts a double to text for the e, f and g conversions.
- * @param buf destination buffer.
- * @param input value to convert.
- * @param ch conversion character.
- * @param width minimum field width.
- * @param precision digits after the point.
- * @return the number of characters written.
- * @behavior Writes the decimal or exponent form of the value into the buffer, rounded to the requested precision.
+ * Converts a double to text for the e, f and g conversions, right aligned to a minimum width.
+ * @param buf Destination; MUST hold the padded result and terminator.
+ * @param input Value to convert.
+ * @param ch Conversion character; only 'f' and 'g' can give fixed notation.
+ * @param width Minimum field width; padded on the left with spaces.
+ * @param precision Digits after the point (significant digits for g); capped at 126.
+ * @return Number of characters written, excluding the terminator.
+ * @behavior Writes the rounded fixed or exponent form, exponents as e, sign and at least two digits. g uses fixed
+ * form only for zero or values from about 0.0001 up to the precision scale, and strips trailing zeros.
+ * @bug The decimal point is written even at precision 0 for f and e, giving "3.".
+ * @note E and G produce a lowercase e, and G is formatted like e.
+ * @hazard The digit buffers are 128 bytes and unchecked; very large magnitudes, and infinity in particular, can
+ * overrun them or loop forever.
  */
 s32 Gfx_FormatFloatingPoint(u8 *buf, f64 input, s32 ch, s32 width, s32 precision) {
     u8 fraction[128];

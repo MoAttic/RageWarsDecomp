@@ -8,12 +8,14 @@
 #include "Menu/Gfx/debug.h"
 
 /**
- * Formats a diagnostic line into the shared message buffer.
- * @param name label printed first, or null for the unnamed label.
- * @param number number printed after the label.
- * @param format printf style format for the rest of the line.
- * @return 1.
- * @behavior Writes the label and number, then the formatted text, into the shared message buffer. A null format leaves the buffer untouched.
+ * Formats a labelled, numbered diagnostic line into the shared message buffer.
+ * @param name Label text, or null for the unnamed label.
+ * @param number Number shown after the label.
+ * @param format printf style format for the rest of the line; when null nothing is written.
+ * @return Always 1.
+ * @behavior When format is not null, writes the label and number into g_uiFormattedMessage and appends the
+ * formatted arguments with Gfx_FormatArgumentList.
+ * @hazard Output length is not bounded; the whole line MUST fit the buffer.
  */
 s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {
     va_list arguments;
@@ -34,8 +36,8 @@ s32 Gfx_FormatDiagnosticMessage(char *name, s32 number, char *format, ...) {
 
 /**
  * Returns the shared diagnostic message buffer.
- * @return the buffer that holds the last formatted diagnostic line.
- * @behavior Gives callers read access to the line built by the latest diagnostic format call.
+ * @return g_uiFormattedMessage.
+ * @behavior Reads and writes no state.
  */
 char *Gfx_GetDiagnosticMessage(void) {
     return g_uiFormattedMessage;

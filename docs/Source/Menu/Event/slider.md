@@ -18,11 +18,15 @@ None.
 static inline void Slider_NotifyChanged_slider(Slider *slider);
 ```
 
-Tells the slider geometry and the parent screen that the slider changed.
+Updates the slider's layout and tells the owning screen that its value changed.
+
+Behavior:
+
+- Calls Frontend_UpdateSliderGeometry, routes SLIDER_MSG_VALUE_CHANGED with the slider's parentId and value to the current screen owner and marks the menu event handled.
 
 Parameters:
 
-- `slider`: Slider that changed.
+- `slider`: Slider that changed; MUST NOT be null.
 
 ### Event_HandleSliderMessage
 
@@ -30,20 +34,22 @@ Parameters:
 s32 Event_HandleSliderMessage(Slider *slider, s32 msg, s32 value, s32 inputState);
 ```
 
-Handles one message for a slider widget, clamping its value into range first.
+Message handler for slider widgets: clamps the value into range, then answers a query or applies a change.
 
 Behavior:
 
-- Steps the slider up or down by its step while the input is held, always keeps the value inside the minimum and maximum, and answers read messages with the requested field.
+- Every message first clamps the slider value to min and max. Step and set messages, even when they change nothing, then update the geometry, send message 4106 with parentId and value to the screen owner and mark the event handled.
 
 Parameters:
 
-- `slider`: slider widget.
-- `msg`: message code.
-- `value`: value carried by a write message.
-- `inputState`: nonzero while the input is pressed.
+- `slider`: Slider widget; MUST NOT be null.
+- `msg`: 5 or 8 step up, 6 or 7 step down, 4096, 4098, 4099, 4102, 4104 read value, min, max, step, flags; 4101 set value, 4100 set range, 4103 set step, 4105 set flags.
+- `value`: New value, maximum (4100), step or flags, according to msg.
+- `inputState`: For step messages, nonzero to apply the step; for 4100, the new minimum.
 
-Returns: the answer to a read message, otherwise zero.
+Returns: The requested field for read messages; 0 for every other message.
+
+Note: 4101 ignores out of range values. 4100 sets max only if value exceeds min, then min only if inputState is below max. 4103 sets the step only if value is below max minus min. The range setters do not re-clamp the current value.
 
 ---
 
