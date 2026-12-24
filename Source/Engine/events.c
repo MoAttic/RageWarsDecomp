@@ -181,7 +181,7 @@ s32 Events_CanDamageActor(DamageActor *source, DamageActor *target) {
  * @return 1 for effect kind 4 or 5, otherwise 0.
  */
 static inline s32 isReflectShield(Shield *shield) {
-    if ((u8)shield->effectKind == 4 || (u8)shield->effectKind == 5) {
+    if (shield->node.materialType == 4 || shield->node.materialType == 5) {
         return 1;
     }
     return 0;
@@ -273,7 +273,7 @@ void Events_ApplyDamageReaction(void *sourceObject, char *targetObject, s32 abso
         if (absorb) {
             if (shield && (victim->flags & 0x300000) &&
                 isReflectShield(shield)) {
-                applyShieldReaction(target, victim->player, position, impulse, (u8)shield->effectKind);
+                applyShieldReaction(target, victim->player, position, impulse, shield->node.materialType);
             }
             impulse.x = 0.0f; impulse.y = 0.0f; impulse.z = 0.0f;
         }
@@ -488,11 +488,11 @@ static inline f32 scaleHit(Shared_ReactionActor *self, Shared_ReactionActor *tar
             goto have;
         }
     }
-    shield = Gobjinst_FindNearestBoneBounds(self, position, &g_damageBoneBoundsShield) ? &g_damageBoneBoundsShield : 0;
+    shield = Gobjinst_FindNearestBoneBounds(self, position, &g_damageBoneBoundsShield.node) ? &g_damageBoneBoundsShield : 0;
 have:
     *found = shield;
     if (shielded && shield != 0) {
-        scale *= shield->factor;
+        scale *= shield->node.damageScaler;
     }
     if (falloff != 0) {
         if (player != 0 && (player->reactionFlags & 2) && scale == k_damageEventScaleConstants[4] && (flags & 0x200)) {
@@ -942,7 +942,7 @@ void Events_ComputeRadialImpulse(struct Player *actor, Player *other, PushStreng
  * @param found Receives the shield, or 0.
  * @return The damage multiplier, 0 beyond reach.
  */
-f32 Events_ComputeDamageScale(ActorEventsComputeDamageScale *self, Target *target, CVector3 position, f32 radius, s32 falloff, s32 flags, Shield **found) {
+f32 Events_ComputeDamageScale(LevelActor *self, Target *target, CVector3 position, f32 radius, s32 falloff, s32 flags, Shield **found) {
     struct Player *player;
     s32 shielded;
     s32 scaled;
@@ -961,7 +961,7 @@ f32 Events_ComputeDamageScale(ActorEventsComputeDamageScale *self, Target *targe
     scale = *(&k_damageEuropeanFalloffScale + 1);
     scaled = 1;
     if (self->flags & 0x300000) {
-        player = self->player;
+        player = (struct Player *)self->controller;
     }
     if (g_gameSettings.local != 0 && (flags & 0x200)) {
         shielded = 0;
@@ -976,18 +976,18 @@ f32 Events_ComputeDamageScale(ActorEventsComputeDamageScale *self, Target *targe
             goto have;
         }
     }
-    shield = Gobjinst_FindNearestBoneBounds(self, position, &g_damageBoneBoundsShield) ? &g_damageBoneBoundsShield : 0;
+    shield = Gobjinst_FindNearestBoneBounds(self, position, &g_damageBoneBoundsShield.node) ? &g_damageBoneBoundsShield : 0;
 have:
     *found = shield;
     if (shielded && shield != 0) {
-        scale *= shield->factor;
+        scale *= shield->node.damageScaler;
     }
     if (falloff != 0) {
         if (player != 0 && (player->flags & 2) && scale == k_damageSpecialScale && (flags & 0x200)) {
             scale = 0.0f;
         } else {
-            body = self->position;
-            bottom = self->position.y + self->height;
+            body = self->position0;
+            bottom = self->position0.y + self->eyeHeight;
             top = bottom + Gobjinst_GetActorHeight(self);
             if (top < position.y) {
                 body.y = top;
@@ -1019,7 +1019,7 @@ have:
  * @param direction Direction of the hit.
  * @param kind Impact variant.
  */
-void Events_SpawnRiderImpactEffect(Player *target, ActorEventsSpawnRiderImpactEffect *actor, Triple position, CVector3 direction, s32 kind) {
+void Events_SpawnRiderImpactEffect(Player *target, LevelActor *actor, Triple position, CVector3 direction, s32 kind) {
     Player *player;
     CVector3 v;
     Triple point;
@@ -1030,7 +1030,7 @@ void Events_SpawnRiderImpactEffect(Player *target, ActorEventsSpawnRiderImpactEf
     if (target->rider == 0) {
         return;
     }
-    player = actor->player;
+    player = (Player *)actor->controller;
     v.x = -direction.x;
     v.y = direction.y;
     v.z = direction.z;
@@ -1149,7 +1149,7 @@ void Events_RunSecondNodeOperation(s32 actor, s32 unusedTarget, s32 unusedKind, 
  * @param fadeParams Fade mode, range, step and colour.
  */
 void Events_StartCameraFadeAtPoint(s32 source, s32 target, s32 kind, Triple testPoint, CEventValueFormat7a fadeParams) {
-    NodeEventsStartCameraFadeAtPoint *node;
+    GameplayCamera *node;
 
     node = g_gameplayCameraList.camera;
     while (node != 0) {
@@ -1514,7 +1514,7 @@ void Events_SetActorEventBit(void *sourceActor, s32 targetActor, s32 eventKind, 
     u8 actorKind = ((LevelActor *)sourceActor)->kind;
     if (actorKind == 1) {
         s32 *p = &eventPositionBase;
-        ((struct ActorEventBitWord *)sourceActor)->value = ((struct ActorEventBitWord *)sourceActor)->value | (actorKind << p[3]);
+        ((LevelActor *)sourceActor)->renderFlags = ((LevelActor *)sourceActor)->renderFlags | (actorKind << p[3]);
     }
 }
 
@@ -1535,7 +1535,7 @@ void Events_ClearActorEventBit(void *actor, s32 targetActor, s32 eventKind, s32 
     u8 actorKind = ((LevelActor *)actor)->kind;
     if (actorKind == 1) {
         s32 *p = &eventPositionWord;
-        ((struct ActorEventBitWord *)actor)->value = ((struct ActorEventBitWord *)actor)->value & ~(actorKind << p[3]);
+        ((LevelActor *)actor)->renderFlags = ((LevelActor *)actor)->renderFlags & ~(actorKind << p[3]);
     }
 }
 

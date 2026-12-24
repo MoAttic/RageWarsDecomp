@@ -2419,7 +2419,7 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, ModelBoneRecord *o
     if (best != 0) {
         *out = *best;
         if ((((LevelActor *) obj)->flags & 0x300000) && g_gameSettings.local == 0) {
-            ((struct Shield *) ((char *) out))->factor = 1.0f;
+            out->damageScaler = 1.0f;
         }
     }
     Cache_UnlockResource(0, resource);

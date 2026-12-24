@@ -500,7 +500,7 @@
   - [defs](Source/Engine/defs.md): 0 types, 21 functions
   - [earlier_credits](Source/Engine/earlier_credits.md): 1 type, 0 functions
   - [early_math_literals](Source/Engine/early_math_literals.md): 1 type, 0 functions
-  - [events](Source/Engine/events.md): 14 types, 64 functions
+  - [events](Source/Engine/events.md): 9 types, 64 functions
   - [gdynlight](Source/Engine/gdynlight.md): 0 types, 6 functions
   - [geometry](Source/Engine/geometry.md): 2 types, 49 functions
   - [ghot](Source/Engine/ghot.md): 6 types, 1 function

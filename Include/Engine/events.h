@@ -11,6 +11,7 @@ extern float k_eventEmitterAngleConstants;
 #include "types.h"
 #include "Common/vector4f.h"
 #include "Common/sharedplayer.h"
+#include "Common/actorresourceheader.h"
 #include "Common/particle_lighting.h"
 #include "Menu/Items/Scene/scene_registeractorinscenelists.h"
 typedef struct Spawn Spawn;
@@ -23,21 +24,19 @@ typedef struct Spawn Spawn;
  * @behavior Holds the id of an effect and the scale it plays at.
  */
 struct Extra {
-    s32 id;
-    f32 scale;
+    s32 id; /* effect id */
+    f32 scale; /* play scale */
 };
 typedef struct Extra Extra;
 
 /**
- * Shield of an actor that scales and reflects incoming damage.
+ * Model node that covers a hit, used as the shield of an actor.
  *
- * @behavior The factor scales the damage the shield takes, and the effect kind selects the reflect response, 4 or 5.
+ * @behavior The node's damage scaler multiplies the damage taken, and its material type selects the reflect
+ *    response, 4 or 5.
  */
 struct Shield {
-    char pad0[0x66];
-    char effectKind; /* 0x66: impact response variant (4 or 5) */
-    u8 unusedAfterEffectKind;
-    f32 factor;
+    ModelBoneRecord node; /* model node found nearest to the hit */
 };
 typedef struct Shield Shield;
 
@@ -53,14 +52,16 @@ struct Shared_ReactionActor;
 struct Target;
 
 /**
- * Head of an actor record that names its kind and type.
+ * Head of an instance record.
  *
- * @behavior Holds the actor category byte and its 16-bit object type.
+ * @behavior Holds the instance category, its model and texture selectors and its 16-bit object type.
  */
 struct Target {
-    u8 kind;
-    char pad1[3];
-    u16 type;
+    u8 kind; /* instance category */
+    s8 model; /* model variant */
+    s8 shadowModel; /* shadow model variant */
+    s8 texture; /* texture variant */
+    u16 type; /* object type */
 };
 
 struct Vec4s;
@@ -75,25 +76,7 @@ struct Triple;
 
 extern float k_damageSpecialScale;
 
-struct ActorEventsComputeDamageScale;
-
 struct Player;
-
-/**
- * Fields of an actor that the damage scale reads.
- *
- * @behavior Holds the actor position, height, flag word and its player pointer.
- */
-struct ActorEventsComputeDamageScale {
-    char pad0[8];
-    CVector3 position;
-    char pad14[0x70 - 0x14];
-    f32 height;
-    char pad74[0x100 - 0x74];
-    s32 flags;
-    char pad104[0x1D8 - 0x104];
-    struct Player *player;
-};
 
 struct Body;
 
@@ -139,12 +122,6 @@ struct PlayerCamera;
 
 struct GameplayCamera;
 
-struct ActorEventsSpawnRiderImpactEffect;
-
-typedef void ( *EventsDispatchCallbackCallback)(void *, void *, signed int, CVector3, struct ResourceManagerState);
-
-struct EventCallbackEntry;
-
 extern float k_clipEventDefaultScale;
 
 struct BoxContactActor;
@@ -155,33 +132,11 @@ typedef struct s_CEventValueFormat7a CEventValueFormat7a;
 
 extern float k_damageDefaultScale;
 
-typedef struct ActorEventsSpawnRiderImpactEffect ActorEventsSpawnRiderImpactEffect;
-
-
-typedef struct EventCallbackEntry EventCallbackEntry;
-
-
-typedef struct ActorEventsComputeDamageScale ActorEventsComputeDamageScale;
-
 extern float k_playerEventClipHeightAndAngle;
-
-struct NodeEventsStartCameraFadeAtPoint;
-
-/**
- * Link of the camera list that the fade event walks.
- *
- * @behavior Holds the link to the next camera of the list.
- */
-struct NodeEventsStartCameraFadeAtPoint {
-    s32 unused;
-    struct NodeEventsStartCameraFadeAtPoint *next;
-};
 
 extern float k_damageEuropeanFalloffScale;
 
 extern float k_clipEventHighFlagScale;
-
-typedef struct NodeEventsStartCameraFadeAtPoint NodeEventsStartCameraFadeAtPoint;
 
 extern float k_weaponHitHeightScale;
 
@@ -191,24 +146,14 @@ typedef struct Target Target;
 extern void Weapon_SpawnTargetPlayerFireEffect(void *aiTarget, s32 behaviorFlags, s32 effect);
 
 /**
- * Word of an actor record that holds its event bits.
- *
- * @behavior Holds the event bit word at offset 0x2E0.
- */
-struct ActorEventBitWord {
-    char pad[0x2E0];
-    s32 value;
-};
-
-/**
  * Event position as passed by the fire within height range event.
  *
  * @behavior Holds the x and z words and the height float of the event position.
  */
 struct TripleEventsFireWithinHeightRange {
-    s32 x;
-    f32 y;
-    s32 z;
+    s32 x; /* x word of the position */
+    f32 y; /* height of the position */
+    s32 z; /* z word of the position */
 };
 
 
@@ -219,9 +164,9 @@ struct TripleEventsFireWithinHeightRange {
  * @behavior Holds the spawn position, the effect kind and the effect size.
  */
 struct Spawn {
-    CVector3 position;
-    s32 kind;
-    f32 size;
+    CVector3 position; /* spawn position */
+    s32 kind; /* effect kind */
+    f32 size; /* effect size */
 };
 
 
@@ -231,38 +176,17 @@ struct Spawn {
  * @behavior Holds the hit radius, the damage amount and a control word whose low byte is the impulse.
  */
 typedef struct Shared_DamageParameters {
-    u16 radius;
-    u16 damage;
+    u16 radius; /* hit radius */
+    u16 damage; /* damage amount */
     union {
-        s32 control;
-        struct { s8 impulse; u8 reserved[3]; };
+        s32 control; /* whole control word */
+        s8 impulse; /* knockback strength, the first byte of control */
     };
 } Shared_DamageParameters;
-
-/**
- * Entry of the event callback table.
- *
- * @behavior Holds the handler that Events_DispatchCallback calls for an event kind.
- */
-struct EventCallbackEntry {
-    EventsDispatchCallbackCallback callback;
-    s32 unused;
-};
-
 
 extern void Events_DispatchCallback(void *actor, void *source, s32 event, CVector3 position, struct ResourceManagerState state);
 
 extern void Events_ForwardCallback(void *sourceActor, void *targetActor, s32 eventKind, CVector3 eventPosition, ResourceManagerState eventParams);
-
-/**
- * Actor fields the rider impact effect reads.
- *
- * @behavior Holds the player pointer at offset 0x1D8.
- */
-struct ActorEventsSpawnRiderImpactEffect {
-    char pad0[0x1D8];
-    struct Player *player;
-};
 
 /**
  * Four signed 16-bit values.
@@ -270,10 +194,10 @@ struct ActorEventsSpawnRiderImpactEffect {
  * @behavior Holds the x, y, z and w of an event value.
  */
 struct Vec4s {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
+    s16 x; /* first value */
+    s16 y; /* second value */
+    s16 z; /* third value */
+    s16 w; /* fourth value */
 };
 
 /**
@@ -282,13 +206,13 @@ struct Vec4s {
  * @behavior Holds the fade step, the fade red and the fade blue with four more bytes of fade settings.
  */
 struct s_CEventValueFormat7a {
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 m_FadeStep;
-    u8 m_FadeRed;
-    u8 f;
-    u8 m_FadeBlue;
+    u8 a; /* first fade setting */
+    u8 b; /* second fade setting */
+    u8 c; /* third fade setting */
+    u8 m_FadeStep; /* fade step */
+    u8 m_FadeRed; /* fade red */
+    u8 f; /* sixth fade setting */
+    u8 m_FadeBlue; /* fade blue */
 };
 
 extern void Events_RequestActorPosition(s32 source, void *target, s32 kind, CVector3 position, struct IntPair positionParams);

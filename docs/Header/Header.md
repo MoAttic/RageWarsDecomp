@@ -2405,16 +2405,11 @@ Page: [debug_value_labels](../Include/Engine/debug_value_labels.md)
 Page: [events](../Source/Engine/events.md)
 
 - [events struct Extra](../Source/Engine/events.md#struct-extra): Effect id and scale pair.
-- [events struct Shield](../Source/Engine/events.md#struct-shield): Shield of an actor that scales and reflects incoming damage.
-- [events struct Target](../Source/Engine/events.md#struct-target): Head of an actor record that names its kind and type.
-- [events struct ActorEventsComputeDamageScale](../Source/Engine/events.md#struct-actoreventscomputedamagescale): Fields of an actor that the damage scale reads.
-- [events struct NodeEventsStartCameraFadeAtPoint](../Source/Engine/events.md#struct-nodeeventsstartcamerafadeatpoint): Link of the camera list that the fade event walks.
-- [events struct ActorEventBitWord](../Source/Engine/events.md#struct-actoreventbitword): Word of an actor record that holds its event bits.
+- [events struct Shield](../Source/Engine/events.md#struct-shield): Model node that covers a hit, used as the shield of an actor.
+- [events struct Target](../Source/Engine/events.md#struct-target): Head of an instance record.
 - [events struct TripleEventsFireWithinHeightRange](../Source/Engine/events.md#struct-tripleeventsfirewithinheightrange): Event position as passed by the fire within height range event.
 - [events struct Spawn](../Source/Engine/events.md#struct-spawn): Request to spawn an effect.
 - [events struct Shared_DamageParameters](../Source/Engine/events.md#struct-shared_damageparameters): Damage packet passed by value to the area-hit callbacks.
-- [events struct EventCallbackEntry](../Source/Engine/events.md#struct-eventcallbackentry): Entry of the event callback table.
-- [events struct ActorEventsSpawnRiderImpactEffect](../Source/Engine/events.md#struct-actoreventsspawnriderimpacteffect): Actor fields the rider impact effect reads.
 - [events struct Vec4s](../Source/Engine/events.md#struct-vec4s): Four signed 16-bit values.
 - [events struct s_CEventValueFormat7a](../Source/Engine/events.md#struct-s_ceventvalueformat7a): Event value that starts a camera fade.
 
