@@ -615,8 +615,8 @@ Page: [cheatcode](../Include/Common/cheatcode.md)
 
 Page: [colorentry](../Include/Common/colorentry.md)
 
-- [colorentry struct ColorEntry](../Include/Common/colorentry.md#struct-colorentry): No docblock yet.
-- [colorentry struct AnimationPoseFrame](../Include/Common/colorentry.md#struct-animationposeframe): No docblock yet.
+- [colorentry struct ColorEntry](../Include/Common/colorentry.md#struct-colorentry): A fade duration paired with a red, green and blue color.
+- [colorentry struct AnimationPoseFrame](../Include/Common/colorentry.md#struct-animationposeframe): One 0x38 byte record of section 1 of a platform route.
 
 ## Include/Common/compressed_sequence_and_event_views.h
 
@@ -1624,8 +1624,8 @@ Page: [runtime_declarations](../Include/Common/runtime_declarations.md)
 Page: [scene_switch](../Include/Common/scene_switch.md)
 
 - [scene_switch struct Bounds2D37](../Include/Common/scene_switch.md#struct-bounds2d37): No docblock yet.
-- [scene_switch struct SceneModelIdTable](../Include/Common/scene_switch.md#struct-scenemodelidtable): No docblock yet.
-- [scene_switch struct SceneSwitchDescriptor](../Include/Common/scene_switch.md#struct-sceneswitchdescriptor): No docblock yet.
+- [scene_switch struct SceneModelIdTable](../Include/Common/scene_switch.md#struct-scenemodelidtable): Table of 16-bit model ids of a level.
+- [scene_switch struct SceneSwitchDescriptor](../Include/Common/scene_switch.md#struct-sceneswitchdescriptor): Descriptor of a scene change object.
 - [scene_switch struct SceneStreamPair](../Include/Common/scene_switch.md#struct-scenestreampair): No docblock yet.
 
 ## Include/Common/selectionscreenstate.h
@@ -1978,11 +1978,11 @@ Page: [world](../Include/Common/world.md)
 
 Page: [worldsortentry](../Include/Common/worldsortentry.md)
 
-- [worldsortentry struct WorldSortEntry](../Include/Common/worldsortentry.md#struct-worldsortentry): No docblock yet.
-- [worldsortentry struct Def](../Include/Common/worldsortentry.md#struct-def): No docblock yet.
-- [worldsortentry struct Panel](../Include/Common/worldsortentry.md#struct-panel): No docblock yet.
-- [worldsortentry struct OSScClientWork](../Include/Common/worldsortentry.md#struct-osscclientwork): No docblock yet.
-- [worldsortentry struct ImageSet](../Include/Common/worldsortentry.md#struct-imageset): No docblock yet.
+- [worldsortentry struct WorldSortEntry](../Include/Common/worldsortentry.md#struct-worldsortentry): Sort entry pairing an item with its distance.
+- [worldsortentry struct Def](../Include/Common/worldsortentry.md#struct-def): Definition record of an actor, seen through its type, flags and id.
+- [worldsortentry struct Panel](../Include/Common/worldsortentry.md#struct-panel): Scheduler state, laid out like the OSSched record of libultra.
+- [worldsortentry struct OSScClientWork](../Include/Common/worldsortentry.md#struct-osscclientwork): Scheduler client list node.
+- [worldsortentry struct ImageSet](../Include/Common/worldsortentry.md#struct-imageset): Image set descriptor.
 
 ## Include/Data/CharacterPreview/character_preview.h
 
@@ -3311,11 +3311,10 @@ Page: [player_controller_reset_views](../Include/Render/player_controller_reset_
 
 Page: [rangenode](../Include/Render/rangenode.md)
 
-- [rangenode struct Blast](../Include/Render/rangenode.md#struct-blast): Blast radius and damage.
+- [rangenode struct Blast](../Include/Render/rangenode.md#struct-blast): Parameters of a contact handler that carries a position and two words.
 - [rangenode struct ParamsEventsStartActorEmitter](../Include/Render/rangenode.md#struct-paramseventsstartactoremitter): Parameters of the actor emitter start event.
-- [rangenode struct EventCounterParameters](../Include/Render/rangenode.md#struct-eventcounterparameters): Parameters of the event counter.
-- [rangenode struct Filter](../Include/Render/rangenode.md#struct-filter): Filter with a type and a mask.
-- [rangenode struct Inner](../Include/Render/rangenode.md#struct-inner): Inner object that holds a resource.
+- [rangenode struct EventCounterParameters](../Include/Render/rangenode.md#struct-eventcounterparameters): Parameters of the team clip event.
+- [rangenode struct Filter](../Include/Render/rangenode.md#struct-filter): Actor whose category and model flags filter an effect.
 - [rangenode struct ContextEventsStartActorEmitter](../Include/Render/rangenode.md#struct-contexteventsstartactoremitter): Context of the actor emitter start event.
 
 ## Include/Render/resident_texture_menu_views.h

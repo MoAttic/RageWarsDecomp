@@ -378,7 +378,7 @@
   - [movingai](Include/Render/movingai.md): 3 types, 0 functions
   - [particle_spawninterpolatedtrail](Include/Render/particle_spawninterpolatedtrail.md): 2 types, 0 functions
   - [player_controller_reset_views](Include/Render/player_controller_reset_views.md): 3 types, 0 functions
-  - [rangenode](Include/Render/rangenode.md): 6 types, 0 functions
+  - [rangenode](Include/Render/rangenode.md): 5 types, 0 functions
   - [resident_texture_menu_views](Include/Render/resident_texture_menu_views.md): 6 types, 0 functions
   - [sequence_prompt_state_views](Include/Render/sequence_prompt_state_views.md): 1 type, 0 functions
   - [shared_reactioninteraction](Include/Render/shared_reactioninteraction.md): 1 type, 0 functions

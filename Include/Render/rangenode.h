@@ -5,7 +5,7 @@
 #include "Common/results.h"
 #include "Common/sessionhandlerrow.h"
 #include "Common/audio_voice_allocation.h"
-typedef struct Inner Inner;
+#include "Engine/events_layouts.h"
 struct LevelActor;
 struct Player;
 struct CAnimPool;
@@ -35,12 +35,16 @@ typedef struct EventCounterParameters EventCounterParameters;
 
 struct Blast;
 /**
- * Blast radius and damage.
- * @behavior Blast code reads the radius and the damage through this layout.
+ * Parameters of a contact handler that carries a position and two words.
+ *
+ * @behavior Passes the event position, radius and damage to the blast handlers by value.
  */
 struct Blast {
-    char pad0[0xC];
+    /** World position of the contact. @behavior Handlers MUST treat it as the event centre. */
+    CVector3 position;
+    /** Blast radius word. @behavior The counter handler MUST scale it to world units. */
     s32 radius;
+    /** Blast damage word. @behavior The counter handler MUST use it as the full amount. */
     s32 damage;
 };
 
@@ -49,13 +53,16 @@ extern void Events_IncrementNearbyPlayerCounter(struct LevelActor *actor, struct
 struct ParamsEventsStartActorEmitter;
 /**
  * Parameters of the actor emitter start event.
- * @behavior The emitter start reads the value, angle and scale from this record.
+ *
+ * @behavior The emitter start reads the clip group, angle and scale from this record.
  */
 struct ParamsEventsStartActorEmitter {
+    /** Clip group to start. @behavior MUST name a valid group. */
     s32 value;
+    /** Angle in fixed-point halfword units. @behavior MUST be scaled to radians before use. */
     s16 angle;
+    /** Clip scale byte. @behavior MUST be scaled before use. */
     u8 scale;
-    u8 pad;
 };
 
 
@@ -72,12 +79,16 @@ typedef struct ContextEventsStartActorEmitter ContextEventsStartActorEmitter;
 
 struct EventCounterParameters;
 /**
- * Parameters of the event counter.
- * @behavior The event counter reads the half value, the value and the team from this record.
+ * Parameters of the team clip event.
+ *
+ * @behavior Passes the sound id and team number to Events_PlayTeamClip by value.
  */
 struct EventCounterParameters {
+    /** Halfword ahead of the value. @behavior Handlers MUST NOT read it. */
     s16 halfBeforeValue;
+    /** Sound id. @behavior MUST name a positioned sound. */
     s16 value;
+    /** Team number. @behavior The handler MUST compare it with the actors. */
     s32 team;
 };
 
@@ -85,13 +96,13 @@ struct EventCounterParameters {
 
 struct Filter;
 /**
- * Filter with a type and a mask.
- * @behavior Event code reads the type and the mask of the filter through this layout.
+ * Actor whose category and model flags filter an effect.
+ *
+ * @behavior Events_SpawnFilteredActorEffect chooses its team test from it.
  */
 struct Filter {
-    u8 type;
-    u8 pad[0x17B];
-    s32 mask;
+    /** Actor record. @behavior Category 0 MUST compare the team and 1 the model flags. */
+    DamageActor actor;
 };
 
 extern float g_dynamicLightFalloffUnit;
@@ -102,24 +113,15 @@ typedef struct ParamsEventsStartActorEmitter ParamsEventsStartActorEmitter;
 struct Filter;
 typedef struct Filter Filter;
 
-struct Inner;
-/**
- * Inner object that holds a resource.
- * @behavior The emitter start reaches the resource of the inner object through this layout.
- */
-struct Inner {
-    char pad[0x698];
-    char *resource;
-};
 struct ContextEventsStartActorEmitter;
-struct Inner;
 /**
  * Context of the actor emitter start event.
- * @behavior The emitter start reaches the inner object through this layout.
+ *
+ * @behavior The emitter start reaches the player of the context actor through it.
  */
 struct ContextEventsStartActorEmitter {
-    char pad[0x1D8];
-    struct Inner *inner;
+    /** Actor record of the context. @behavior Its player MUST be set when the source is a player. */
+    DamageActor actor;
 };
 
 extern float g_dynamicLightDirectionScale;

@@ -62,8 +62,8 @@ typedef struct ActorIntelligence {
     s8 flinchCountdown; /* +0x12 */
     /** Frames of the current flinch. @behavior MUST count down while flinching. */
     s8 flinchTime; /* +0x13 */
-    /** Skeleton nodes that flinch. @behavior MUST name up to four nodes. */
-    s8 flinchNodes[4]; /* +0x14 */
+    /** Skeleton nodes that flinch. @behavior MUST name up to four nodes, one per byte. */
+    s32 flinchNodes; /* +0x14: four node bytes */
     /** Axis of the flinch. @behavior MUST be a unit vector while flinching. */
     CVector3 flinchAxis; /* +0x18 */
     /** Head turn angle. @behavior Head tracking MUST set it. */

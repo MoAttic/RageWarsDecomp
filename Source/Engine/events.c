@@ -1374,7 +1374,7 @@ void Events_StartActorEmitter(ActorEmitterSource *sourceActor, ContextEventsStar
     void *resource;
 
     if ((sourceActor->actorKind == 1) && (sourceActor->flags & 0x300000)) {
-        resource = &((ControllerProfile *)targetContext->inner->resource)->effectPool;
+        resource = &((ControllerProfile *)targetContext->actor.player->weaponAnimation)->effectPool;
         emitterPosition.x = 0;
         emitterPosition.y = 0;
         emitterPosition.z = 0;
@@ -1462,14 +1462,14 @@ void Events_PlayTeamClip(LevelActor *sourceActor, LevelActor *targetActor, s32 u
  * @param effectParams First word is the effect number, second the team.
  */
 void Events_SpawnFilteredActorEffect(void *actor, Filter *filter, s32 unusedEventKind, Triple position, struct IntPair effectParams) {
-    switch (filter->type) {
+    switch (filter->actor.category) {
     case 0:
         if (((LevelActor *)actor)->team != effectParams.second) {
             return;
         }
         break;
     case 1:
-        if (!(filter->mask & (filter->type << effectParams.second))) {
+        if (!(filter->actor.intelligence.modelFlags & (filter->actor.category << effectParams.second))) {
             return;
         }
         break;

@@ -14,11 +14,11 @@ Source: `Include/Common/colorentry.h`
 struct ColorEntry
 ```
 
-No docblock yet.
+A fade duration paired with a red, green and blue color.
 
 Behavior:
 
-- Holds a float value paired with a red, green and blue byte color.
+- The selection transition and its overlay read one entry per state.
 
 ### struct AnimationPoseFrame
 
@@ -26,11 +26,11 @@ Behavior:
 struct AnimationPoseFrame
 ```
 
-No docblock yet.
+One 0x38 byte record of section 1 of a platform route.
 
 Behavior:
 
-- Holds one 0x38-byte pose record of animation clip section 1, whose position selects the nearest frame and whose remaining pose data feeds the animation routines.
+- Scene_FindNearestRouteFrame picks the record whose position is nearest.
 
 ## Functions
 

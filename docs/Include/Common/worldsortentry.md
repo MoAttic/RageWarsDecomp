@@ -14,11 +14,11 @@ Source: `Include/Common/worldsortentry.h`
 struct WorldSortEntry
 ```
 
-No docblock yet.
+Sort entry pairing an item with its distance.
 
 Behavior:
 
-- Sort entry pairing an item with its distance, used to order world draw items.
+- World drawing orders its items by the distance.
 
 ### struct Def
 
@@ -26,11 +26,11 @@ Behavior:
 struct Def
 ```
 
-No docblock yet.
+Definition record of an actor, seen through its type, flags and id.
 
 Behavior:
 
-- Partial view of a definition record exposing its type, flags at offset 0x4 and id at 0x28.
+- Scene state code reads it to pick switches and pickups.
 
 ### struct Panel
 
@@ -38,11 +38,11 @@ Behavior:
 struct Panel
 ```
 
-No docblock yet.
+Scheduler state, laid out like the OSSched record of libultra.
 
 Behavior:
 
-- Scheduler panel with active flag, mode, two label rows with slots, an element block and scheduler client and task list state.
+- The scheduler thread keeps its messages, queues, thread and task lists here.
 
 ### struct OSScClientWork
 
@@ -50,11 +50,11 @@ Behavior:
 struct OSScClientWork
 ```
 
-No docblock yet.
+Scheduler client list node.
 
 Behavior:
 
-- Scheduler client list node with a next link and the message queue that receives the client messages.
+- The scheduler posts retrace messages to the queue of every client.
 
 ### struct ImageSet
 
@@ -62,11 +62,11 @@ Behavior:
 struct ImageSet
 ```
 
-No docblock yet.
+Image set descriptor.
 
 Behavior:
 
-- Image set descriptor with the column and row counts and the width and height of each image.
+- Gives the grid and size of the images of a set.
 
 ## Functions
 

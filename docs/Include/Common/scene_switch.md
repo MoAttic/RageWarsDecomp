@@ -26,11 +26,11 @@ Behavior:
 struct SceneModelIdTable
 ```
 
-No docblock yet.
+Table of 16-bit model ids of a level.
 
 Behavior:
 
-- Variable length table of 16-bit model ids that a scene switch picks from, with an entry count.
+- A scene switch picks a model from it by index.
 
 ### struct SceneSwitchDescriptor
 
@@ -38,11 +38,11 @@ Behavior:
 struct SceneSwitchDescriptor
 ```
 
-No docblock yet.
+Descriptor of a scene change object.
 
 Behavior:
 
-- Descriptor of a scene change object that holds its type, flags, model id and kind.
+- Scene_FindTrackedActors reads it to enable or disable the switch objects of a stage.
 
 ### struct SceneStreamPair
 

@@ -61,25 +61,37 @@ typedef struct SceneSwitchDescriptor SceneSwitchDescriptor;
 
 struct SceneModelIdTable;
 /**
- * @behavior Variable length table of 16-bit model ids that a scene switch picks from, with an entry count.
+ * Table of 16-bit model ids of a level.
+ *
+ * @behavior A scene switch picks a model from it by index.
  */
 struct SceneModelIdTable {
-    s32 unused;
+    /** Byte stride of an entry. @behavior Readers MUST NOT assume it from the entry type. */
+    s32 stride;
+    /** Number of entries. @behavior Searches MUST stop at it. */
     s32 count;
+    /** Model ids. @behavior MUST hold count values. */
     u16 entries[1];
 };
 
 
 struct SceneSwitchDescriptor;
 /**
- * @behavior Descriptor of a scene change object that holds its type, flags, model id and kind.
+ * Descriptor of a scene change object.
+ *
+ * @behavior Scene_FindTrackedActors reads it to enable or disable the switch objects of a stage.
  */
 struct SceneSwitchDescriptor {
+    /** Definition type. @behavior 13 MUST mark a tracked switch. */
     s32 type;
+    /** Flag word. @behavior Bit 4 MUST disable the switch. */
     s32 flags;
-    char pad8[4];
+    /** Squared level of detail distance. @behavior The switch code MUST leave it unchanged. */
+    f32 lodDistanceSquared;
+    /** Model id of the switch. @behavior 3371 to 3374 MUST choose a stage preset record. */
     s16 model;
     char padE[0x20 - 0xE];
+    /** Kind number. @behavior 3380 to 3383 MUST select the preset gated switches. */
     s32 kind;
 };
 

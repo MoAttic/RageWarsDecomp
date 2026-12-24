@@ -147,7 +147,7 @@ s32 Sched_SelectRunnableTasks(OSSched *scheduler, OSScTask **rspTaskOut, OSScTas
  * @param style Number of retraces between VI retrace events.
  */
 void Sched_InitializeSchedulerThread(Panel *panel, s32 threadStack, s32 priority, s32 unusedVideoMode, unsigned char style) {
-    panel->active = 1;
+    panel->retraceMessage.type = 1;
     panel->curRSPTask = 0;
     panel->curRDPTask = 0;
     panel->clientList = 0;
@@ -157,7 +157,7 @@ void Sched_InitializeSchedulerThread(Panel *panel, s32 threadStack, s32 priority
     panel->audioListTail = 0;
     panel->gfxListTail = 0;
     panel->doAudio = 0;
-    panel->mode = 4;
+    panel->prenmiMessage.type = 4;
     osCreateMesgQueue(panel->row0, panel->row0Slots, 8);
     osCreateMesgQueue(panel->row1, panel->row1Slots, 8);
     osSetEventMesg(4, panel->row0, 667);
