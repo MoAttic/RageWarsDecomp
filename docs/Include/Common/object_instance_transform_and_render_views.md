@@ -8,53 +8,17 @@ Source: `Include/Common/object_instance_transform_and_render_views.h`
 
 ## Data
 
-### struct ActorAnimationResetState
-
-```c
-struct ActorAnimationResetState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes its flags, animation time and the pending and changed animation bytes that a reset clears.
-
 ### struct SineTable
 
 ```c
 struct SineTable
 ```
 
-No docblock yet.
+Sine lookup table.
 
 Behavior:
 
-- Holds a sine lookup table with an entry count and 120 sampled values.
-
-### struct Box70
-
-```c
-struct Box70
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds the eight corner points of a bounding box followed by a mask word, 0x70 bytes in total.
-
-### struct ActorPoseBufferState
-
-```c
-struct ActorPoseBufferState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes its current and previous pose matrix buffers, two cleared words and its flags.
+- Samples MUST be indexed modulo the table size.
 
 ### struct ActorModelLoadState
 
@@ -62,11 +26,11 @@ Behavior:
 struct ActorModelLoadState
 ```
 
-No docblock yet.
+Actor whose ground rotation is updated after its model loads.
 
 Behavior:
 
-- Views an actor while its model loads and exposes the model header pointer, a four float rotation and the flags.
+- The ground polygon MUST be set before the rotation follows it.
 
 ### struct Lookup
 
@@ -74,11 +38,11 @@ Behavior:
 struct Lookup
 ```
 
-No docblock yet.
+Model draw settings.
 
 Behavior:
 
-- Holds the draw model and draw shadow switches of an actor lookup entry together with its resource pointer.
+- The model MUST be drawn only when drawModel is nonzero.
 
 ### struct TypeEntry
 
@@ -86,11 +50,11 @@ Behavior:
 struct TypeEntry
 ```
 
-No docblock yet.
+Operations of one actor type.
 
 Behavior:
 
-- Pairs a data pointer with the callback that is invoked for that actor type entry.
+- The callback MUST be checked for null before it is called.
 
 ### struct TintedPlayerRenderActor
 
@@ -98,23 +62,11 @@ Behavior:
 struct TintedPlayerRenderActor
 ```
 
-No docblock yet.
+Player actor drawn with a tint.
 
 Behavior:
 
-- Views a player actor drawn with a tint and exposes its render variant, positions, rotation, pose matrices and four blend part blocks.
-
-### struct Actor36
-
-```c
-struct Actor36
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views an actor and exposes its position, scale, heading, matrix, bounding box, current and previous animation tracks, blend values and update callback.
+- Lighting MUST be selected by the current lighting buffer index.
 
 ### struct ActorRenderSettings
 
@@ -122,11 +74,11 @@ Behavior:
 struct ActorRenderSettings
 ```
 
-No docblock yet.
+Options passed with an actor render submission.
 
 Behavior:
 
-- Holds the options passed with an actor render submission: draw model and shadow switches, the view and the blob shadow offset.
+- Each switch MUST be tested before its part is drawn.
 
 ## Functions
 
@@ -136,6 +88,6 @@ None.
 
 ## Related
 
-- Uses: [level_input](level_input.md), [localdecoderange](localdecoderange.md), [material_tree](material_tree.md), [particle_lighting](particle_lighting.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [vector4f](vector4f.md), [types](../types.md)
+- Uses: [level_actor](level_actor.md), [level_input](level_input.md), [localdecoderange](localdecoderange.md), [material_tree](material_tree.md), [particle_lighting](particle_lighting.md), [resident_event_handler](resident_event_handler.md), [runtime_declarations](runtime_declarations.md), [sharedplayer](sharedplayer.md), [small_records](small_records.md), [vector4f](vector4f.md), [types](../types.md)
 - Used By: [navigation_actor_search_views](navigation_actor_search_views.md), [runtime_declarations](runtime_declarations.md), [gobjinst](../../Source/Engine/Instance/gobjinst.md)
 - Related Blobs: none

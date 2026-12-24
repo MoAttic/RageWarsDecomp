@@ -59,12 +59,12 @@ struct SceneObject {
     s32 resourceState; /* current model key */
     s32 resourceWindow; /* current model size */
     u16 type; /* type flag */
-    u8 animationCount; /* number of animations */
+    s8 animationCount; /* number of animations */
     u8 modelCount; /* number of models */
     Box bounds; /* world-space bounds */
     u32 flags; /* actor flags */
-    CGameAnimateState_t currentTrack; /* playing animation */
-    CGameAnimateState_t blendTrack; /* animation blended from */
+    struct Anim currentTrack; /* playing animation */
+    struct Anim previousTrack; /* animation blended from */
     s16 blendLength; /* blend duration */
     f32 blender; /* blend weight */
     f32 blendPosition; /* blend progress */
@@ -75,6 +75,7 @@ struct SceneObject {
     Shared_ParticleLighting lighting[2] __attribute__((aligned(8))); /* per buffer lights */
     ActorBoneTwistState ai; /* AI state and callbacks */
 };
+typedef struct SceneObject SceneObject;
 /**
  * AI mode entry an actor is attached to.
  * @behavior Flag 0x10000 MUST refuse the interaction of a kind 1 actor.

@@ -44,6 +44,7 @@
 #include "Cache/cache.h"
 #include "Engine/Instance/gobjinst.h"
 #include "Particle/particle_releaseownerlistoneeffects.h"
+#include "Engine/Instance/gobjinst_layouts.h"
 
 /* GAMEOBJECT_MOVETOXZKEEPHEIGHT.CPP */
 
@@ -621,7 +622,7 @@ struct CollisionInfo;
  *    plus displacement, running movement triggers for kind 1. Updates ground rotation, callback and bounds.
  * @param actor Actor to update.
  */
-void Gobjinst_UpdateActorRootDisplacement(Actor36 *actor) {
+void Gobjinst_UpdateActorRootDisplacement(SceneObject *actor) {
     CVector3 before, after;
     u32 flags, mode;
     void **resource;
@@ -634,20 +635,20 @@ void Gobjinst_UpdateActorRootDisplacement(Actor36 *actor) {
     Gobjinst_AdvanceActorRootMotion(actor);
     after = actor->position;
     actor->position = before;
-    if (mode == 0 && *actor->kind != 0) {
+    if (mode == 0 && actor->definition->kind != 0) {
         Graphu64_SubtractVectors(&after, &after, &before);
-        Graphu64_AddVec3(&after, &after, &actor->displacement);
+        Graphu64_AddVec3(&after, &after, &actor->ai.desiredPosition);
         Gobjinst_MoveActorWithContactCallback((void *)actor, &after);
-        if (*actor->kind == 1) {
+        if (actor->definition->kind == 1) {
             Scene_UpdateMovementTriggers(&g_world, actor, &before, &actor->position);
         }
     }
     Gobjinst_UpdateActorGroundRotation((void *)actor);
-    resource = Cache_RequestResource(0, actor->size, actor->size, actor->alignment, 0, 0, 0, s_actorModelAllocationTag, 1);
+    resource = Cache_RequestResource(0, actor->resource, actor->resource, actor->resourceFlags, 0, 0, 0, s_actorModelAllocationTag, 1);
     if (resource != 0) {
         box = SetN64_GetPackSection(*resource, 0);
-        actor->update(actor, actor->state);
-        Graphu64_TransformBoundingBox(actor->matrix, box, &actor->box);
+        actor->ai.calculateOrientation(actor, &actor->ai);
+        Graphu64_TransformBoundingBox(actor->transform, box, &actor->bounds);
         Cache_UnlockResource(0, (void *)resource);
     }
 }
@@ -670,19 +671,19 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
     s32 flags;
     void *rotation;
     void *rotationDestination;
-    actorFlags = actor->flags;
+    actorFlags = actor->actor.flags;
     flags = actorFlags & 0x300000;
-    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->modelHeader != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->modelHeader[1] & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
+    if (!(actorFlags & 1) && (rotationState = InstHdr_GetActorMotionState(actor), (actor->actor.modelIds != NULL)) && (vec = Insthdr_BuildActorGroundRotation(actor), resetRotationFlag = actor->actor.modelIds[1] & 1, (InstHdr_UsesGroundRotation(actor) != 0))) {
         if (resetRotationFlag != 0) {
             vec.x = vec.y = vec.z = 0.0f;
             vec.w = g_actorGroundRotationUnitW;
         }
         if (flags) {
-            if ((!(actor->flags & 0x1000) && (rotationDestination = actor->rotation, (rotationState != 0))) || (rotationDestination = actor->rotation, (resetRotationFlag != 0))) {
+            if ((!(actor->actor.flags & 0x1000) && (rotationDestination = (f32 *)&actor->actor.rotation, (rotationState != 0))) || (rotationDestination = (f32 *)&actor->actor.rotation, (resetRotationFlag != 0))) {
                 Graphu64_ApproachQuaternion(rotationDestination, &vec);
             }
         } else {
-            if ((rotationState != 0) && !(actor->flags & 0x1000)) {
+            if ((rotationState != 0) && !(actor->actor.flags & 0x1000)) {
                 rotationBlend = g_frameElapsedTime;
                 rotationBlendRate = g_actorGroundRotationBlendRates[0];
             } else {
@@ -690,7 +691,7 @@ void Gobjinst_UpdateActorGroundRotation(ActorModelLoadState *actor) {
                 rotationBlendRate = g_actorGroundRotationBlendRates[1];
             }
             rotationBlend = rotationBlend * rotationBlendRate;
-            rotation = actor->rotation;
+            rotation = (f32 *)&actor->actor.rotation;
             if (rotationBlend > g_actorRotationBlendAndResourceTuning) {
                 rotationBlend = g_actorRotationBlendAndResourceTuning;
             }
@@ -776,25 +777,25 @@ void Gobjinst_AdvanceActorRootMotion(void *actor) {
     f32 value;
 
     if (g_world.mode == 4) {
-        if ((s8)((Actor36 *)actor)->currentTrack.active == 0)
-        ((Actor36 *)actor)->currentTrack.blending = 1;
-        if ((s8)((Actor36 *)actor)->previousTrack.active == 0)
-        ((Actor36 *)actor)->previousTrack.blending = 1;
-        if ((s8)((Actor36 *)actor)->currentTrack.active == 0 && !(((Actor36 *)actor)->flags & 0x400))
+        if ((s8)((SceneObject *)actor)->currentTrack.active == 0)
+        ((SceneObject *)actor)->currentTrack.blending = 1;
+        if ((s8)((SceneObject *)actor)->previousTrack.active == 0)
+        ((SceneObject *)actor)->previousTrack.blending = 1;
+        if ((s8)((SceneObject *)actor)->currentTrack.active == 0 && !(((SceneObject *)actor)->flags & 0x400))
         return;
-        if (!(((Actor36 *)actor)->flags & 0x2000))
+        if (!(((SceneObject *)actor)->flags & 0x2000))
         return;
     }
 
-    resource = Cache_RequestResource(0, ((Actor36 *)actor)->animationKey, ((Actor36 *)actor)->animationKey,
-        ((((Actor36 *)actor)->animationCount * 4) + 15) & ~7, 4, 0, 0,
+    resource = Cache_RequestResource(0, ((SceneObject *)actor)->resourceKey, ((SceneObject *)actor)->resourceKey,
+        ((((SceneObject *)actor)->animationCount * 4) + 15) & ~7, 4, 0, 0,
         g_animationsIndexText, 0);
     if (resource == 0)
     return;
 
-    track0 = &((Actor36 *)(actor))->currentTrack;
-    track1 = &((Actor36 *)(actor))->previousTrack;
-    Gastate_SwitchRequestedAnimation(track0, (s32)*resource, ((Actor36 *)actor)->animationKey, 1, &active, track1);
+    track0 = &((SceneObject *)actor)->currentTrack;
+    track1 = &((SceneObject *)actor)->previousTrack;
+    Gastate_SwitchRequestedAnimation(track0, (s32)*resource, ((SceneObject *)actor)->resourceKey, 1, &active, track1);
     if (Gastate_IsAnimationResourceRetained(track0) != 0) {
         void *entry;
         Gastate_AdvanceRootMotion(track0, &first, &first_value, actor);
@@ -804,54 +805,54 @@ void Gobjinst_AdvanceActorRootMotion(void *actor) {
             u16 count;
             entry = Gastate_GetAnimationPoseSection(track0);
             if (((AnimationBlendEntry *)entry)->frames != 0) {
-                ((Actor36 *)actor)->flags |= 0x400;
+                ((SceneObject *)actor)->flags |= 0x400;
                 count = ((AnimationBlendEntry *)entry)->frames;
-                ((Actor36 *)actor)->blendTime = 0.0f;
-                ((Actor36 *)actor)->blendFrames = count;
-                ((Actor36 *)actor)->blendStart = ((AnimationBlendEntry *)entry)->start;
-                ((Actor36 *)actor)->blendEnd = ((AnimationBlendEntry *)entry)->end;
+                ((SceneObject *)actor)->blendPosition = 0.0f;
+                ((SceneObject *)actor)->blendLength = count;
+                ((SceneObject *)actor)->blendStart = ((AnimationBlendEntry *)entry)->start;
+                ((SceneObject *)actor)->blendFinish = ((AnimationBlendEntry *)entry)->end;
             } else {
-                ((Actor36 *)actor)->flags &= ~0x400;
+                ((SceneObject *)actor)->flags &= ~0x400;
             }
         }
-        if (((Actor36 *)actor)->flags & 0x400) {
-            Gastate_SwitchRequestedAnimation(track1, (s32)*resource, ((Actor36 *)actor)->animationKey, 0, 0, 0);
+        if (((SceneObject *)actor)->flags & 0x400) {
+            Gastate_SwitchRequestedAnimation(track1, (s32)*resource, ((SceneObject *)actor)->resourceKey, 0, 0, 0);
             if (Gastate_IsAnimationResourceRetained(track1) != 0) {
                 f32 time;
                 f32 end;
-                time = ((Actor36 *)actor)->blendTime + g_frameElapsedTime;
-                end = (f32)((Actor36 *)actor)->blendFrames;
-                ((Actor36 *)actor)->blendTime = time;
+                time = ((SceneObject *)actor)->blendPosition + g_frameElapsedTime;
+                end = (f32)((SceneObject *)actor)->blendLength;
+                ((SceneObject *)actor)->blendPosition = time;
                 if (end < time) {
-                    ((Actor36 *)actor)->flags &= ~0x400;
+                    ((SceneObject *)actor)->flags &= ~0x400;
                 } else {
-                    f32 endTangent = (f32)((Actor36 *)actor)->blendEnd;
-                    f32 startTangent = (f32)((Actor36 *)actor)->blendStart;
+                    f32 endTangent = (f32)((SceneObject *)actor)->blendFinish;
+                    f32 startTangent = (f32)((SceneObject *)actor)->blendStart;
                     f32 progress = time / (end + g_frameElapsedTime);
-                    ((Actor36 *)actor)->blend = (((endTangent + g_actorRootMotionBlendCoefficients + startTangent) * progress * progress * progress) +
+                    ((SceneObject *)actor)->blender = (((endTangent + g_actorRootMotionBlendCoefficients + startTangent) * progress * progress * progress) +
                         ((((&g_actorRootMotionBlendCoefficients)[1] - endTangent) - (2.0f * startTangent)) * progress * progress) + (startTangent * progress));
-                    Gastate_AdvanceRootMotion(&((Actor36 *)(actor))->previousTrack, &second, &second_value, actor);
-                    Graphu64_InterpolateVector(&saved, ((Actor36 *)actor)->blend, &second, &first);
-                    value = Graphu64_InterpolateWrappedValue(((Actor36 *)actor)->blend, second_value, first_value);
+                    Gastate_AdvanceRootMotion(&((SceneObject *)actor)->previousTrack, &second, &second_value, actor);
+                    Graphu64_InterpolateVector(&saved, ((SceneObject *)actor)->blender, &second, &first);
+                    value = Graphu64_InterpolateWrappedValue(((SceneObject *)actor)->blender, second_value, first_value);
                 }
                 Gastate_ReleaseAnimationResource(track1);
             } else {
-                ((Actor36 *)actor)->flags &= ~0x400;
+                ((SceneObject *)actor)->flags &= ~0x400;
             }
         }
         Gastate_ReleaseAnimationResource(track0);
-        if (((Actor36 *)actor)->flags & 0x20000) {
-            ((Actor36 *)actor)->heading -= value;
-            Graphu64_WrapPeriodicValue(&((Actor36 *)(actor))->heading);
+        if (((SceneObject *)actor)->flags & 0x20000) {
+            ((SceneObject *)actor)->yaw -= value;
+            Graphu64_WrapPeriodicValue(&((SceneObject *)actor)->yaw);
             saved.z = saved.y;
             saved.y = 0.0f;
-            BuildYawMatrix(&matrix, ((Actor36 *)actor)->heading);
+            BuildYawMatrix(&matrix, ((SceneObject *)actor)->yaw);
             Graphu64_TransformPoint(&matrix, &saved, &moved);
-            ((Actor36 *)actor)->position.x += moved.x * ((Actor36 *)actor)->scaleX;
-            ((Actor36 *)actor)->position.z += moved.z * ((Actor36 *)actor)->scaleZ;
-        } else if (!(((Actor36 *)actor)->flags & 0x300000) && ((Actor36 *)actor)->ownerId == 311) {
-            ((Actor36 *)actor)->heading -= value;
-            Graphu64_WrapPeriodicValue(&((Actor36 *)(actor))->heading);
+            ((SceneObject *)actor)->position.x += moved.x * ((SceneObject *)actor)->scale.x;
+            ((SceneObject *)actor)->position.z += moved.z * ((SceneObject *)actor)->scale.z;
+        } else if (!(((SceneObject *)actor)->flags & 0x300000) && ((SceneObject *)actor)->type == 311) {
+            ((SceneObject *)actor)->yaw -= value;
+            Graphu64_WrapPeriodicValue(&((SceneObject *)actor)->yaw);
         }
     }
     Cache_UnlockResource(0, resource);
@@ -1266,7 +1267,6 @@ struct Shared_PoseFlags {
     s32 mode;
 };
 typedef struct Shared_FrameProfile Shared_FrameProfile;
-#include "Engine/Instance/gobjinst_layouts.h"
 
 typedef f32 PoseMatrix[4][4];
 typedef void (*PoseCallback)(PoseMatrix, Shared_PoseContext *);
@@ -1818,7 +1818,6 @@ s32 Gobjinst_BuildActorPose(Shared_PoseActor *actor, void *modelPack, s32 model)
     return ret;
 }
 
-typedef struct SceneObject SceneObject;
 typedef struct DrawContext {
     s32 visible;
     s32 hasSecond;
@@ -2054,10 +2053,10 @@ void Gobjinst_DrawActorPartsWithViewEffects(LevelActor *actor, Player *player, s
 static inline void spawn_blend_effect(TintedPlayerRenderActor *actor) {
     CVector3 position;
 
-    position = actor->position0;
+    position = actor->actor.position0;
     position.y += Gobjinst_GetActorHeight(actor) * *(&g_actorBlendedViewEffectTuning + 1);
     Particle_SpawnEffectGroup((struct EffectSystem *)&g_actorParticleEffectSystem[0], actor, actor, 0, 0, 148,
-                  actor->position1, actor->rotation, position, 0, -1, 0);
+                  actor->actor.position1, actor->actor.rotation, position, 0, -1, 0);
 }
 
 /**
@@ -2080,7 +2079,7 @@ void Gobjinst_DrawBlendPartsWithViewEffects(TintedPlayerRenderActor *actor, s32 
         GameObject_DrawActorShadow(actor, animationContext, params);
     }
     if (params->drawModel != 0) {
-        Geometry_DrawBlendParts(params->value, drawView, actor->poseMatrices, 1, &actor->blocks[g_lightingBufferIndex], 0, actor->renderVariant);
+        Geometry_DrawBlendParts(params->value, drawView, actor->actor.animationMatrices, 1, &actor->actor.lighting[g_lightingBufferIndex], 0, actor->actor.renderPass);
         if (Geometry_GetViewEffect() != 0) {
             node = SetN64_GetPackSection(*params->value, 2);
             if ((*node != 0) &&
@@ -2349,15 +2348,15 @@ void GameObject_DrawBlobShadow(struct LevelActor *actor, CVector3 *offset, s32 r
  * @param out Receives the nearest box.
  * @return 1 when a box was found, otherwise 0.
  */
-s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
+s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, ModelBoneRecord *out) {
     CVector3 center;
     CVector3 diff;
     f32 matrix[16];
     s32 *resource;
     s32 count;
     struct ActorAnimationEventTable *table;
-    Box70 *box;
-    Box70 *best;
+    ModelBoneRecord *box;
+    ModelBoneRecord *best;
     char *bones;
     s32 i;
     s32 j;
@@ -2380,11 +2379,11 @@ s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out) {
     bestDist = 3.4028235e38f;
     best = 0;
     for (i = 0; i < count; i++) {
-        box = (Box70 *)&table->records[i * table->entrySize];
-        if (box->mask & ((LevelActor *) obj)->mask) {
-            center = box->corners[0];
+        box = (ModelBoneRecord *)&table->records[i * table->entrySize];
+        if (box->eventMask & ((LevelActor *) obj)->mask) {
+            center = box->boundsCorners[0];
             for (j = 1; j < 8; j++) {
-                Graphu64_AddVec3(&center, &center, &box->corners[j]);
+                Graphu64_AddVec3(&center, &center, &box->boundsCorners[j]);
             }
             Graphu64_ScaleVector(&center, &center, 0.125f);
             Graphu64_ConvertMatrixToFloat(matrix, &((Matrix *)bones)[i]);
@@ -2510,10 +2509,10 @@ void Gobjinst_InitializePlacedActor(void *actorStorage, LevelPlacedActorRecord *
  * @param model Model bounding box source.
  */
 void Gobjinst_UpdateModelBounds(void *actorStorage, int model) {
-    Actor36 *actor = actorStorage;
-    ActorBoneBoundsCallback fn = actor->update;
-    fn(actorStorage, actor->state);
-    Graphu64_TransformBoundingBox(actor->matrix, model, &actor->box);
+    SceneObject *actor = actorStorage;
+    ActorBoneBoundsCallback fn = (ActorBoneBoundsCallback)actor->ai.calculateOrientation;
+    fn(actorStorage, &actor->ai);
+    Graphu64_TransformBoundingBox(actor->transform, model, &actor->bounds);
 }
 
 /* GOBJINST_BUILDACTORTRANSFORM.CPP */
@@ -2600,10 +2599,12 @@ void Gobjinst_QueueAnimation(void *actorStorage, unsigned int animationIndex)
  * @param actorAnimationState Actor to restart.
  */
 void Gobjinst_RestartAnimation(void *actorAnimationState) {
-    (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->animationChanged) = 1;
-    (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->animationTime) = 0;
-    (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->animationPending) = 0;
-    (((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->flags) = (s32) ((((struct ActorAnimationResetState *) ((s8 *) actorAnimationState))->flags) & ~0x400);
+    SceneObject *actor = actorAnimationState;
+
+    actor->currentTrack.active = 1;
+    actor->currentTrack.time = 0;
+    actor->currentTrack.blending = 0;
+    actor->flags &= ~0x400;
 }
 
 /**
@@ -2721,13 +2722,15 @@ s32 Gobjinst_BuildAnimatedPose(void *actorStorage, s32 resourceRequestMode)
  * @param actorRenderState Actor to update.
  */
 void Gobjinst_RotatePoseMatrixBuffers(void *actorRenderState) {
-    s32 previousPoseMatrices;
-    previousPoseMatrices = (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->poseMatrices);
-    (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->poseMatrices) = 0;
-    (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->clearedWordFirst) = 0;
-    (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->clearedWordSecond) = 0;
-    (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->flags) = (s32) ((((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->flags) & ~0x200);
-    (((struct ActorPoseBufferState *) ((s8 *) actorRenderState))->previousPoseMatrices) = previousPoseMatrices;
+    SceneObject *actor = actorRenderState;
+    void *previousPoseMatrices;
+
+    previousPoseMatrices = actor->drawMatrices;
+    actor->drawMatrices = 0;
+    actor->shadow = 0;
+    actor->cached = 0;
+    actor->flags &= ~0x200;
+    actor->lastFrameDrawMatrices = previousPoseMatrices;
 }
 
 /**

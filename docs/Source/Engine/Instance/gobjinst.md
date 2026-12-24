@@ -374,7 +374,7 @@ Parameters:
 ### Gobjinst_UpdateActorRootDisplacement
 
 ```c
-void Gobjinst_UpdateActorRootDisplacement(Actor36 *actor);
+void Gobjinst_UpdateActorRootDisplacement(SceneObject *actor);
 ```
 
 Advances an actor's root motion and applies it through collision.
@@ -863,7 +863,7 @@ Parameters:
 ### Gobjinst_FindNearestBoneBounds
 
 ```c
-s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, Box70 *out);
+s32 Gobjinst_FindNearestBoneBounds(char *obj, CVector3 point, ModelBoneRecord *out);
 ```
 
 Finds the hit box of an actor's bones nearest to a point.

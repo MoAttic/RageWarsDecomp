@@ -1243,16 +1243,12 @@ Page: [objb](../Include/Common/objb.md)
 
 Page: [object_instance_transform_and_render_views](../Include/Common/object_instance_transform_and_render_views.md)
 
-- [object_instance_transform_and_render_views struct ActorAnimationResetState](../Include/Common/object_instance_transform_and_render_views.md#struct-actoranimationresetstate): No docblock yet.
-- [object_instance_transform_and_render_views struct SineTable](../Include/Common/object_instance_transform_and_render_views.md#struct-sinetable): No docblock yet.
-- [object_instance_transform_and_render_views struct Box70](../Include/Common/object_instance_transform_and_render_views.md#struct-box70): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorPoseBufferState](../Include/Common/object_instance_transform_and_render_views.md#struct-actorposebufferstate): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorModelLoadState](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelloadstate): No docblock yet.
-- [object_instance_transform_and_render_views struct Lookup](../Include/Common/object_instance_transform_and_render_views.md#struct-lookup): No docblock yet.
-- [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): No docblock yet.
-- [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): No docblock yet.
-- [object_instance_transform_and_render_views struct Actor36](../Include/Common/object_instance_transform_and_render_views.md#struct-actor36): No docblock yet.
-- [object_instance_transform_and_render_views struct ActorRenderSettings](../Include/Common/object_instance_transform_and_render_views.md#struct-actorrendersettings): No docblock yet.
+- [object_instance_transform_and_render_views struct SineTable](../Include/Common/object_instance_transform_and_render_views.md#struct-sinetable): Sine lookup table.
+- [object_instance_transform_and_render_views struct ActorModelLoadState](../Include/Common/object_instance_transform_and_render_views.md#struct-actormodelloadstate): Actor whose ground rotation is updated after its model loads.
+- [object_instance_transform_and_render_views struct Lookup](../Include/Common/object_instance_transform_and_render_views.md#struct-lookup): Model draw settings.
+- [object_instance_transform_and_render_views struct TypeEntry](../Include/Common/object_instance_transform_and_render_views.md#struct-typeentry): Operations of one actor type.
+- [object_instance_transform_and_render_views struct TintedPlayerRenderActor](../Include/Common/object_instance_transform_and_render_views.md#struct-tintedplayerrenderactor): Player actor drawn with a tint.
+- [object_instance_transform_and_render_views struct ActorRenderSettings](../Include/Common/object_instance_transform_and_render_views.md#struct-actorrendersettings): Options passed with an actor render submission.
 
 ## Include/Common/os_timer_nodes.h
 
