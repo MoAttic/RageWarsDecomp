@@ -18,13 +18,13 @@ None.
 s32 Level_ToggleGameFlagOne(void);
 ```
 
-Flips the first game option flag.
+Menu callback that flips the first game option flag.
 
 Behavior:
 
-- Turns the flag on when it is off and off when it is on.
+- XORs bit 0 of g_gameSettingsOptionFlags.
 
-Returns: zero.
+Returns: 0.
 
 ---
 

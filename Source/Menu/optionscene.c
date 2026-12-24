@@ -13,8 +13,10 @@
    Scene_LoadLevelResources, calls Cache_SetResourceActivityState with one when Cache_GetResourceActivityState reports nothing, then calls
    Cinema_ClearResponse_Optionscene, Cinema_SetLoopMode with zero and Cinema_ResetViewport. */
 /**
- * Tears down the scene behind the options menu.
- * @behavior Releases the cinema sequence, empties the actor and player pools and unloads the scene resources.
+ * Tears down the scene shown behind the options menu.
+ * @behavior Releases the cinema sequence, empties the actor and player pools of g_playerViewRenderContext, calls
+ * Scene_LoadLevelResources on g_world with 36, sets the resource activity state to 1 if it is 0, then clears the
+ * sequence response and loop mode and resets the viewport.
  */
 void Menu_ReleaseOptionsScene(void) {
     Cinema_ReleaseSequenceContext();
@@ -30,9 +32,12 @@ void Menu_ReleaseOptionsScene(void) {
 }
 
 /**
- * Selects the track shown behind the options menu.
- * @param key track key.
- * @behavior Sets a fixed camera field of view and aspect, then requests the track for the key and selects it in the world.
+ * Switches the track shown behind the options menu.
+ * @param key Track key passed to Track_RequestTrackByKey.
+ * @behavior Gives the g_gameplayCameraList camera a 45 degree field of view, the aspect g_cameraAspectRatios[1] and
+ * the viewport held in the cinema sequence state. It requests the track, sets the resource activity state to 1 if
+ * it is 0, stores the complemented track id as the g_world selection and records the field of view and aspect
+ * beside the camera list.
  */
 void Menu_SetOptionsSceneSelection(int key) {
  GlobalsMenuSetOptionsSceneSelection *g = &g_gameplayCameraList;
@@ -55,8 +60,9 @@ unsigned int k_menuOptionSceneAspectRatio[1] = {
 };
 #endif
 /**
- * Builds the scene behind the options menu.
- * @behavior Configures the camera, sets up one actor pool and one player, and selects the options track in the world.
+ * Builds the scene shown behind the options menu.
+ * @behavior Configures the sequence camera, creates one actor pool and one player in g_playerViewRenderContext,
+ * requests track key 637 and selects it in g_world, and sets the resource activity state to 1 if it is 0.
  */
 void Menu_InitializeOptionsScene(void) {
     Menu_ConfigureOptionsCamera();
@@ -71,8 +77,8 @@ void Menu_InitializeOptionsScene(void) {
 /* Calls Cinema_SetLoopMode with 1, Cinema_SetResponse_Setn64Drawsplashimage with the pooled constant k_optionsCameraResponse and
    Cinema_SetViewport with 0x43, 0x4F, 0x12 and 0x80. */
 /**
- * Sets the camera used behind the options menu.
- * @behavior Turns on looping, sets a 45 degree response and sets a fixed viewport.
+ * Sets up the cinema sequence view used behind the options menu.
+ * @behavior Sets loop mode 1, sequence response 45.0 and a viewport 67 wide and 79 high at left 18, top 128.
  */
 void Menu_ConfigureOptionsCamera(void) {
     Cinema_SetLoopMode(1);

@@ -6,9 +6,9 @@
 
 /* Toggles bit 0 of the settings flag word g_gameSettings (through its scalar view) and returns 0. */
 /**
- * Flips the first game option flag.
- * @return zero.
- * @behavior Turns the flag on when it is off and off when it is on.
+ * Menu callback that flips the first game option flag.
+ * @return 0.
+ * @behavior XORs bit 0 of g_gameSettingsOptionFlags.
  */
 s32 Level_ToggleGameFlagOne(void) {
     g_gameSettingsOptionFlags ^= 1;

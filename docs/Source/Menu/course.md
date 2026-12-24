@@ -24,17 +24,19 @@ The German course options screen state.
 s32 Menu_CreateGermanCourseOptions(s32 owner);
 ```
 
-Creates the course options screen of the German build.
+Pointer hazard: The allocation and widget lookups are not checked.
+
+Builds the course options screen of the German version.
 
 Behavior:
 
-- Allocates the course selection state, shows the first overlay slot and builds the option widgets.
+- Allocates the 32 byte g_courseOptionsScreen state, creates an overlay node and shows widget 899 in its four slots, sets byte 16 (alpha) of widget 901 to 140 and hides it when the previous screen owner is 22. It records the three rows and the used join slot count, redraws the rows, activates controller handling and shows the cursor (widget 908) of the first row only.
 
 Parameters:
 
-- `owner`: screen that hosts the options.
+- `owner`: Address of the screen's root widget; MUST contain widgets 901, 902, 911 and 912.
 
-Returns: zero.
+Returns: 0.
 
 ---
 

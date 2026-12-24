@@ -16,10 +16,13 @@
 #if defined(VERSION_DE)
 /* Shows the eight-character name g_pakDisplayNameBytes in the field 0xC bytes into the text (right aligned, blank padded after trimming trailing blanks), or points the text at g_pakDefaultPreviewNameLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
 /**
- * Writes the previewed note name into a label, right aligned.
- * @param labelWidget label to fill.
- * @return zero.
- * @behavior Pads the eight character name with spaces on the left so that it ends at the right edge of the label.
+ * Points a label at the previewed note name, writing it right aligned into the preview name buffer.
+ * @param labelWidget Label whose table field receives the string pointer; MUST NOT be null.
+ * @return 0.
+ * @behavior With g_pakUseDefaultPreviewLabels set it points the label at g_pakDefaultPreviewNameLabel. Otherwise it
+ * points it at g_pakPreviewNameLabelBuffer, trims trailing spaces from the 8 byte g_pakDisplayNameBytes, blanks 8
+ * characters at offset 0xC of the buffered string and copies the name so it ends at the last of them.
+ * @note For an all-space name the trimming loop reads one byte before the name buffer.
  */
 s32 Menu_FormatRightAlignedName(struct MenuBuildEntry *labelWidget) {
     u8 *last;
@@ -68,10 +71,12 @@ typedef struct { s8 value; } PakModeByte;
 #if defined(VERSION_DE)
 /* Copies the 14-byte label chosen by g_pakPreviewNoteType (default g_pakNoteTypeDefaultLabel) into the label's text after its fixed prefix, or points the text at g_pakDefaultPreviewTypeLabel when g_pakUseDefaultPreviewLabels is set; returns zero. */
 /**
- * Writes the note type of the preview into a label.
- * @param labelWidget label to fill.
- * @return zero.
- * @behavior Shows the default type label when preview defaults are on and otherwise the label of the previewed note type.
+ * Points a label at the note type text of the previewed Controller Pak note.
+ * @param labelWidget Label whose table field receives the string pointer; MUST NOT be null.
+ * @return 0.
+ * @behavior With g_pakUseDefaultPreviewLabels set it points the label at g_pakDefaultPreviewTypeLabel. Otherwise it
+ * points it at g_pakPreviewTypeLabelBuffer and overwrites 14 characters from offset 6 of the string with the label
+ * for g_pakPreviewNoteType: 5 Adon, 3 Fireborn, 2 Campaigner, 14 Telset, anything else the default.
  */
 s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget) {
     char *src;
@@ -123,10 +128,13 @@ s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget) {
 /* Pak status line: picks the 11-character status text for the state g_pakPreviewNoteType in the current language and copies it into
    the entry's line; with g_pakUseDefaultPreviewLabels set it only selects the heading table. */
 /**
- * Writes the pak status of the preview into a field in the selected language.
- * @param entry text field to fill.
- * @return zero.
- * @behavior Shows the default heading when preview defaults are on and otherwise the status text of the previewed note.
+ * Writes the previewed note type status into the status line of the current language.
+ * @param entry Text field whose string table is set; MUST NOT be null.
+ * @return 0.
+ * @behavior With g_pakUseDefaultPreviewLabels set it points the field at g_localizedPakStatusHeading. Otherwise it
+ * points it at g_localizedPakStatusLines and overwrites the last 11 characters of the current language line with
+ * the text for g_pakPreviewNoteType (5, 3, 2, 14, or the default).
+ * @hazard The line MUST hold at least 11 characters, or the copy starts before it.
  */
 s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
     char *src;
@@ -172,10 +180,11 @@ s32 Menu_FormatLocalizedPakStatus(struct Field *entry) {
 /* Points a field's text at the pak action label for the frontend resource load stage: stages 1 and 2
    use the alternate label, every other stage uses the default label. Returns zero. */
 /**
- * Chooses the pak action label for the current load stage in the selected language.
- * @param field text field to fill.
- * @return zero.
- * @behavior Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
+ * Sets a field's pak action label from the frontend resource load stage.
+ * @param field Entry whose text field is set; MUST NOT be null.
+ * @return 0.
+ * @behavior For g_frontendResourceLoadStage 1 or 2 it stores s_nodeAlternateFieldText, for every other value
+ * s_nodeDefaultFieldText.
  */
 s32 Menu_SelectEuropeanPakActionLabel(struct MenuBuildEntry *field) {
     u32 state = g_frontendResourceLoadStage;
@@ -217,10 +226,13 @@ const unsigned int k_widgetPackedHalfwords[1] = {
 /* Pak size line: picks the 11-character text for the value range g_pakProfileRankScore falls in (the bands end at 0x32, 0x96, 0x12C, 0x1F4,
    0x320, 0x514, 0x7D0, 0xBB8, 0x1194, 0x1964, 0x270F) in the current language and copies it onto the entry's line. */
 /**
- * Writes the size range of the loaded profile into a field in the selected language.
- * @param entry text field to fill.
- * @return zero.
- * @behavior Picks the range text from the rank score bands starting at 50, 150, 300, and so on.
+ * Writes the text for the band of the loaded profile's rank score into a line of the current language.
+ * @param entry Text entry whose table field holds the per-language lines; MUST NOT be null.
+ * @return 0.
+ * @behavior Picks one of 12 texts for g_pakProfileRankScore, with bands ending below 50, 150, 300, 500, 800, 1300,
+ * 2000, 3000, 4500, 6500, 9999 and from 9999, and overwrites the last 11 characters of the current language line. A
+ * score of 0x80000000 or more copies nothing.
+ * @hazard The line MUST hold at least 11 characters, or the copy starts before it.
  */
 s32 Menu_FormatLocalizedPakSizeRange(struct MenuBuildEntry *entry) {
     u32 v = g_pakProfileRankScore;

@@ -18,11 +18,11 @@ None.
 void Menu_ReleaseOptionsScene(void);
 ```
 
-Tears down the scene behind the options menu.
+Tears down the scene shown behind the options menu.
 
 Behavior:
 
-- Releases the cinema sequence, empties the actor and player pools and unloads the scene resources.
+- Releases the cinema sequence, empties the actor and player pools of g_playerViewRenderContext, calls Scene_LoadLevelResources on g_world with 36, sets the resource activity state to 1 if it is 0, then clears the sequence response and loop mode and resets the viewport.
 
 ### Menu_SetOptionsSceneSelection
 
@@ -30,15 +30,15 @@ Behavior:
 void Menu_SetOptionsSceneSelection(int key);
 ```
 
-Selects the track shown behind the options menu.
+Switches the track shown behind the options menu.
 
 Behavior:
 
-- Sets a fixed camera field of view and aspect, then requests the track for the key and selects it in the world.
+- Gives the g_gameplayCameraList camera a 45 degree field of view, the aspect g_cameraAspectRatios[1] and the viewport held in the cinema sequence state. It requests the track, sets the resource activity state to 1 if it is 0, stores the complemented track id as the g_world selection and records the field of view and aspect beside the camera list.
 
 Parameters:
 
-- `key`: track key.
+- `key`: Track key passed to Track_RequestTrackByKey.
 
 ### Menu_InitializeOptionsScene
 
@@ -46,11 +46,11 @@ Parameters:
 void Menu_InitializeOptionsScene(void);
 ```
 
-Builds the scene behind the options menu.
+Builds the scene shown behind the options menu.
 
 Behavior:
 
-- Configures the camera, sets up one actor pool and one player, and selects the options track in the world.
+- Configures the sequence camera, creates one actor pool and one player in g_playerViewRenderContext, requests track key 637 and selects it in g_world, and sets the resource activity state to 1 if it is 0.
 
 ### Menu_ConfigureOptionsCamera
 
@@ -58,11 +58,11 @@ Behavior:
 void Menu_ConfigureOptionsCamera(void);
 ```
 
-Sets the camera used behind the options menu.
+Sets up the cinema sequence view used behind the options menu.
 
 Behavior:
 
-- Turns on looping, sets a 45 degree response and sets a fixed viewport.
+- Sets loop mode 1, sequence response 45.0 and a viewport 67 wide and 79 high at left 18, top 128.
 
 ---
 

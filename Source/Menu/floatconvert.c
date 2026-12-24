@@ -13,10 +13,10 @@ typedef union FloatBits {
 
 /* Returns the high half of the float's bit pattern: the sign, exponent and top mantissa bits. */
 /**
- * Returns the high half of a float.
- * @param value float to read.
- * @return the top 16 bits of the float.
- * @behavior Keeps the sign, exponent and top mantissa bits and drops the low half.
+ * Packs a float into 16 bits by keeping the upper half of its bit pattern.
+ * @param value Float to pack.
+ * @return Sign, exponent and top 7 mantissa bits of value.
+ * @behavior Reads only; the low 16 mantissa bits are dropped.
  */
 unsigned short Menu_GetFloatHighWord(float value) {
     return ((unsigned short *)&value)[0];
@@ -25,10 +25,10 @@ unsigned short Menu_GetFloatHighWord(float value) {
 #if defined(VERSION_EU)
 
 /**
- * Rebuilds a float from its high half.
- * @param value the top 16 bits of a float.
- * @return the float with a zero low half.
- * @behavior Reverses Menu_GetFloatHighWord up to the lost low bits.
+ * Unpacks a float stored as the upper half of its bit pattern.
+ * @param value Packed value; only the low 16 bits matter.
+ * @return The float whose upper half is value and whose lower half is zero.
+ * @behavior Has no side effects.
  */
 f32 Menu_ExpandFloatHighWord(s32 value) {
     u32 bits = value << 16;
@@ -42,10 +42,10 @@ unsigned int g_floatConvertStaleCode[4] = {
 
 #if !(defined(VERSION_EU))
 /**
- * Rebuilds a float from its high half.
- * @param floatHighBits the top 16 bits of a float.
- * @return the float with a zero low half.
- * @behavior Reverses Menu_GetFloatHighWord up to the lost low bits.
+ * Unpacks a float stored as the upper half of its bit pattern.
+ * @param floatHighBits Packed value; only the low 16 bits matter.
+ * @return The float whose upper half is floatHighBits and whose lower half is zero.
+ * @behavior Has no side effects.
  */
 float Menu_ExpandFloatHighWord(int floatHighBits) {
     int tmp = floatHighBits << 16;

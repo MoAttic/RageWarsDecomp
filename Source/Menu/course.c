@@ -5,10 +5,14 @@
 
 /* Opens the 0x20-byte screen state g_courseOptionsScreen for owner owner: a four-row list, the widgets 0x385, 0x386, 0x38F, 0x390 and three 0x38C rows (shown one by one through Join_UpdateJoinRequestDisplay); returns zero. */
 /**
- * Creates the course options screen of the German build.
- * @param owner screen that hosts the options.
- * @return zero.
- * @behavior Allocates the course selection state, shows the first overlay slot and builds the option widgets.
+ * Builds the course options screen of the German version.
+ * @param owner Address of the screen's root widget; MUST contain widgets 901, 902, 911 and 912.
+ * @return 0.
+ * @behavior Allocates the 32 byte g_courseOptionsScreen state, creates an overlay node and shows widget 899 in its
+ * four slots, sets byte 16 (alpha) of widget 901 to 140 and hides it when the previous screen owner is 22. It
+ * records the three rows and the used join slot count, redraws the rows, activates controller handling and shows
+ * the cursor (widget 908) of the first row only.
+ * @hazard The allocation and widget lookups are not checked.
  */
 s32 Menu_CreateGermanCourseOptions(s32 owner) {
     u8 *widget;

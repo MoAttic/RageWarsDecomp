@@ -24,17 +24,17 @@ No docblock yet.
 unsigned short Menu_GetFloatHighWord(float value);
 ```
 
-Returns the high half of a float.
+Packs a float into 16 bits by keeping the upper half of its bit pattern.
 
 Behavior:
 
-- Keeps the sign, exponent and top mantissa bits and drops the low half.
+- Reads only; the low 16 mantissa bits are dropped.
 
 Parameters:
 
-- `value`: float to read.
+- `value`: Float to pack.
 
-Returns: the top 16 bits of the float.
+Returns: Sign, exponent and top 7 mantissa bits of value.
 
 ### Menu_ExpandFloatHighWord
 
@@ -42,17 +42,17 @@ Returns: the top 16 bits of the float.
 f32 Menu_ExpandFloatHighWord(s32 value);
 ```
 
-Rebuilds a float from its high half.
+Unpacks a float stored as the upper half of its bit pattern.
 
 Behavior:
 
-- Reverses Menu_GetFloatHighWord up to the lost low bits.
+- Has no side effects.
 
 Parameters:
 
-- `value`: the top 16 bits of a float.
+- `value`: Packed value; only the low 16 bits matter.
 
-Returns: the float with a zero low half.
+Returns: The float whose upper half is value and whose lower half is zero.
 
 ### Menu_ExpandFloatHighWord
 
@@ -60,17 +60,17 @@ Returns: the float with a zero low half.
 float Menu_ExpandFloatHighWord(int floatHighBits);
 ```
 
-Rebuilds a float from its high half.
+Unpacks a float stored as the upper half of its bit pattern.
 
 Behavior:
 
-- Reverses Menu_GetFloatHighWord up to the lost low bits.
+- Has no side effects.
 
 Parameters:
 
-- `floatHighBits`: the top 16 bits of a float.
+- `floatHighBits`: Packed value; only the low 16 bits matter.
 
-Returns: the float with a zero low half.
+Returns: The float whose upper half is floatHighBits and whose lower half is zero.
 
 ---
 

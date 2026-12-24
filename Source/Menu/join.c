@@ -22,10 +22,14 @@
    when the pad answer is 0x16, collects the three root items and hides their cursors, then shows the cursor of the
    current root. Returns 0. */
 /**
- * Creates the join options screen of the extended European build.
- * @param window window that hosts the screen.
- * @return zero.
- * @behavior Allocates the course options state and builds the option widgets of the join screen.
+ * Builds the join options screen of the extended European version.
+ * @param window Root widget of the screen; MUST NOT be null and MUST contain widgets 911, 912, 921 and 922.
+ * @return 0.
+ * @behavior Allocates the 32 byte g_courseOptionsScreen state, creates an overlay node and shows widget 909 in its
+ * four slots, sets the alpha of widget 911 to 140 and hides it when the previous screen owner is 22. It records the
+ * three rows and the used join slot count, redraws the rows, activates controller handling and shows the cursor
+ * (widget 918) of the first row only.
+ * @hazard The allocation and widget lookups are not checked.
  */
 s32 Menu_CreateEuxJoinOptions(void *window) {
     struct CourseOptionsScreen *screen;

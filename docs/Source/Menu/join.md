@@ -18,17 +18,19 @@ None.
 s32 Menu_CreateEuxJoinOptions(void *window);
 ```
 
-Creates the join options screen of the extended European build.
+Pointer hazard: The allocation and widget lookups are not checked.
+
+Builds the join options screen of the extended European version.
 
 Behavior:
 
-- Allocates the course options state and builds the option widgets of the join screen.
+- Allocates the 32 byte g_courseOptionsScreen state, creates an overlay node and shows widget 909 in its four slots, sets the alpha of widget 911 to 140 and hides it when the previous screen owner is 22. It records the three rows and the used join slot count, redraws the rows, activates controller handling and shows the cursor (widget 918) of the first row only.
 
 Parameters:
 
-- `window`: window that hosts the screen.
+- `window`: Root widget of the screen; MUST NOT be null and MUST contain widgets 911, 912, 921 and 922.
 
-Returns: zero.
+Returns: 0.
 
 ---
 

@@ -38,9 +38,11 @@
 float g_menuTextDefaultScale = 1.0f;
 
 /**
- * Finds the font that a text's style bits select in the current language.
- * @param text Text with its flags.
- * @return The font. Text without a known style uses the first one.
+ * Selects the font record used to measure a text item, from its style bits and the current language.
+ * @param text Text item whose flags bits 0x3FE0 pick the style; MUST NOT be null.
+ * @return Pointer into g_menuFontStyles at style 0 to 8 plus MENU_LANGUAGE * 9. No bit or more than one style bit
+ * set selects style 0.
+ * @behavior Reads only the item flags and MENU_LANGUAGE.
  */
 static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsText *text) {
     s32 style = 0;
@@ -63,10 +65,22 @@ static __inline__ TextBoundsFont *textBoundsFont_menuMeasuremenutext(TextBoundsT
 /* Measures a text item into its metrics: size by kind (glyph run, image, three-part composite, box), then the scaled screen
  * rectangle from the item position (284 x 222 virtual screen). */
 /**
- * Measures the size of a menu text.
- * @param text text whose lines are measured.
- * @param metrics receives the measured size.
- * @behavior Sizes the text from its glyph advances and line breaks, and writes the width and height to the metrics.
+ * Computes the size, scale and screen rectangle of one menu item according to its kind.
+ * @param text Item to measure. It MUST NOT be null and its descriptor MUST point at a menu whose list context key
+ * lies in a camera.
+ * @param metrics In and out. On entry right and m_Bottom hold the previous item's edges, and left or m_Top hold
+ * values to keep when the item flags pin that axis; on return it holds the size, scales and rectangle. MUST NOT be
+ * null.
+ * @behavior Kind 0 and 5 measure the first line of the language or run-time text with the style font. Kind 4 uses
+ * the font cell, kind 1 an image resource, kind 2 the union of a text and two images, kind 3 a box sized against
+ * the camera view; other kinds measure 1 x 1. The position is then scaled from a 284 x 222 reference screen, with
+ * flags 0x4000 and 0x10000 offsetting from the previous edges and 0x8000 and 0x20000 keeping the old left or top.
+ * It recurses for kind 2 and writes only the metrics.
+ * @note The default branch of the image kind uses the reference viewport scale; flag 0x10000000 instead fits the
+ * image to the camera view, and in video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the
+ * local setting on) the image is 284 x 222.
+ * @hazard If an image resource cannot be loaded, the image width and height keep whatever the metrics held on
+ * entry.
  */
 void Menu_MeasureMenuText(TextBoundsText *text, CItemInfo *metrics) {
     TextBoundsText part;
@@ -213,14 +227,19 @@ void Onscrn_SetupSpriteMode(s32);
 /* unable to generate initializer: unknown type */
 
 /**
- * Draws one line of styled menu text.
- * @param option menu entry that sets color and position.
- * @param entry text entry that holds the style.
- * @param unusedDirection direction, not used.
- * @param menu panel that holds the fade and alpha.
- * @param text text pointer to draw.
- * @param forceTileMode nonzero to draw the text in tile mode.
- * @behavior Draws the text with its shadow in the colors of the entry, scaled by the panel fade.
+ * Draws one line of menu text in the style its flags select, brightened when selected and faded with its menu.
+ * @param option Text item that supplies the style and behaviour flags. MUST NOT be null.
+ * @param entry Placed rectangle of the item: its entry index picks the highlight and its left and top (read through
+ * the resource and selection fields) give the position.
+ * @param unusedDirection Not read.
+ * @param menu Menu block that supplies the selected index, alpha, fade and shadow switches. MUST NOT be null.
+ * @param text Text to draw.
+ * @param forceTileMode Nonzero uses render mode 6 whatever the font kind.
+ * @behavior Clears menu->shadowEnabled in video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with
+ * the local setting on), and draws both backing panels for flag 0x08000000 without a shadow. Sets up the text
+ * pipeline when g_multiplayerItemRenderState differs, and may set g_creditsTextDrawingEnabled. Colours are scaled
+ * by 1.25 if selected, else 0.9 with flag 0x01000000 or 0.25 without, then clamped to 255. Writes the text colours,
+ * the HUD shadow offsets and text scale, and queues the text with alpha menu->alpha * menu->fade * 255.
  */
 void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 unusedDirection, StyledMenuTextPanel *menu, void *text, s32 forceTileMode) {
     f32 colorScale;
@@ -340,12 +359,18 @@ void Menu_DrawStyledMenuText(MenuBuildEntry *option, MenuBuildEntry *entry, s32 
 }
 
 /**
- * Draws the sprite of a menu option.
- * @param option option to draw.
- * @param box box that places the sprite.
- * @param dir draw direction.
- * @param fadeState fade state that scales the alpha.
- * @behavior Draws the option sprite inside its box with an alpha that follows the fade.
+ * Draws the image of a menu item, or a plain translucent box where images are suppressed.
+ * @param option Item that supplies the flags and the image resource id. MUST NOT be null.
+ * @param box Placed rectangle of the item (position, size and scale).
+ * @param dir Not read.
+ * @param fadeState Menu block that supplies fade and alpha and receives the highlight flag. MUST NOT be null.
+ * @behavior In video mode 13 (flag 0x40000000) or on a 4 MB console (negative flags with the local setting on) it
+ * sets fadeState->highlighted, which makes later panel text drop its shadow, switches to fill mode and draws a
+ * black box of alpha 128, 192 or 255. Otherwise it sets up sprite drawing when the render state changes and draws
+ * image 0 of the resource at the box position with the box scale. Writes g_multiplayerItemRenderState and the
+ * display list.
+ * @note The sprite alpha (fade * alpha * g_menuSpriteAlphaScale) is applied only when the render state changes to
+ * 3, so consecutive sprites reuse the first item's alpha.
  */
 void Menu_DrawMenuOptionSprite(MenuOption *option, MenuOptionBox *box, s32 dir, MenuOptionFade *fadeState) {
     s32 boxAlpha;
@@ -396,12 +421,15 @@ const float k_menuDrawMenuOptionSpriteByteMax[1] = {
 
 #if !(defined(VERSION_DE) || defined(VERSION_US_REV1))
 /**
- * Draws menu text in three stacked layers.
- * @param source layered text to draw.
- * @param position position box.
- * @param bounds bounds that the text is centered in.
- * @param flags draw flags.
- * @behavior Draws a shadow layer, a mid layer and a top layer of the text, each with its own metrics.
+ * Draws a slider item: its label, then two copies of image resource 0, the second offset by the slider value.
+ * @param source Slider item; spacing is its value in 0 to 255 and flag 1 centres it in the bounds. MUST NOT be
+ * null.
+ * @param position Placed rectangle of the item. MUST NOT be null and is modified.
+ * @param bounds Bounds of the whole menu, used for the horizontal centre. MUST NOT be null.
+ * @param flags Menu block, passed on as the fade and style panel despite its integer type.
+ * @behavior Measures the label and the two images, draws the first image below the label at half an image width
+ * in, draws the second on the same line at value / 256 of the image width from the start, then draws the label
+ * text (the current language on European builds). Writes the display list and moves position.
  */
 void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
     LayeredText current;
@@ -444,12 +472,15 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
 
 #if defined(VERSION_DE) || defined(VERSION_US_REV1)
 /**
- * Draws menu text in three stacked layers.
- * @param source layered text to draw.
- * @param position position box.
- * @param bounds bounds that the text is centered in.
- * @param flags draw flags.
- * @behavior Draws a shadow layer, a mid layer and a top layer of the text, each with its own metrics.
+ * Draws a slider item: its label, then two copies of image resource 0, the second offset by the slider value.
+ * @param source Slider item; spacing is its value in 0 to 255 and flag 1 centres it in the bounds. MUST NOT be
+ * null.
+ * @param position Placed rectangle of the item. MUST NOT be null and is modified.
+ * @param bounds Bounds of the whole menu, used for the horizontal centre. MUST NOT be null.
+ * @param flags Menu block, passed on as the fade and style panel despite its integer type.
+ * @behavior Measures the label and the two images, draws the first image below the label at half an image width
+ * in, draws the second on the same line at value / 256 of the image width from the start, then draws the label
+ * text (the current language on European builds). Writes the display list and moves position.
  */
 void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, MenuOptionBox *bounds, int flags) {
     LayeredText current;
@@ -491,12 +522,13 @@ void Menu_DrawLayeredMenuText(LayeredText *source, MenuOptionBox *position, Menu
 #endif
 
 /**
- * Loads the model of a menu entry into the entry's preview state.
- * @param entry model entry.
- * @param id actor definition id.
- * @param variant variant of the definition.
- * @return the preview model, or zero when the world has no such definition.
- * @behavior Marks the preview inactive when the definition is missing. Otherwise it copies the definition, centers it and keeps its size.
+ * Looks up an actor definition and stores a centred copy of it as the preview model of a menu entry.
+ * @param entry Menu entry whose extra block is a MenuCharacterPreviewState; MUST have one.
+ * @param id Actor definition kind to find, or -1 for any.
+ * @param variant Definition character to match, or -1 for any.
+ * @return Pointer to the preview model inside the entry's block, or null when no definition matches.
+ * @behavior Searches g_world. On failure clears the preview active flag. On success records the kind, sets the
+ * flag, copies the definition, zeroes its position and direction, sets its depth to 10240 and saves its size.
  */
 static inline PreviewWidget *pakLoadModel_menuDrawmenumodel(MenuBuildEntry *entry, s32 id, s32 variant) {
     MenuCharacterPreviewState *owner = (MenuCharacterPreviewState *)entry->extra;
@@ -522,12 +554,19 @@ typedef struct PakMenuCursor {
     s32 selection;
 } PakMenuCursor;
 /**
- * Draws a 3D model inside a menu entry.
- * @param entry model entry.
- * @param cursor cursor that places the model.
- * @param bounds bounds of the entry.
- * @param context draw context.
- * @behavior Places the previewed model at the entry position and draws it lit like the rest of the menu.
+ * Draws the spinning 3D preview model of a menu entry, creating its actor on first use.
+ * @param entry Menu entry with a preview block in extra and a MenuModelDefinition in table. Without an extra block
+ * or an active preview nothing is drawn.
+ * @param cursor Placed rectangle of the entry; only its entry index is read.
+ * @param bounds Not read.
+ * @param context Menu block that supplies the camera, selection and open fractions. MUST NOT be null.
+ * @behavior Loads the projection matrix and scales the model to the camera view. Until entry flag 0x2000000 is set
+ * it loads the model and initializes the actor, then sets the flag. Writes g_menuTintAlpha (pulsing, scaled by
+ * openA * openB), selects the red or lit update routine by selection, may set the resource activity state, swaps
+ * the model for preview kind 11, sets up the render mode, advances the yaw and draws the actor into the display
+ * list.
+ * @hazard A failed first load leaves the flag clear, so the lookup is retried on every frame while the preview
+ * stays active.
  */
 void Menu_DrawMenuModel(MenuBuildEntry *entry, PakMenuCursor *cursor, void *bounds, MenuBuildState *context) {
     CVector3 zero;
@@ -610,9 +649,10 @@ void Menu_DrawMenuModel(MenuBuildEntry *entry, PakMenuCursor *cursor, void *boun
 }
 
 /**
- * Finds the private block size of an item. This is the inline copy of Menu_GetMenuItemExtraSize.
- * @param definition Item to build.
- * @return 1152 bytes for type 3, otherwise 0.
+ * Gives the private block size a menu item needs; inline copy of Menu_GetMenuItemExtraSize.
+ * @param definition Item definition; MUST NOT be null.
+ * @return 1152 for item type 3, otherwise 0.
+ * @behavior Reads only the item type.
  */
 static inline s32 menuItemExtraSize_menuDrawmenumodel(MenuBuildItem *definition) {
     s32 size = 0;
@@ -620,13 +660,14 @@ static inline s32 menuItemExtraSize_menuDrawmenumodel(MenuBuildItem *definition)
     return size;
 }
 /**
- * Fills one entry from its item and hands it the next private block (inline copy of Menu_InitMenuItemFromDescriptor).
- * @param entry entry to fill.
- * @param definition item definition the entry copies.
- * @param index position of the entry in its menu.
- * @param menu menu that owns the entry.
- * @param extra cursor over the private blocks, advanced past the block the entry takes.
- * @behavior Copies the position, colour, resource and flags of the definition and gives type 3 items a private block with its flag set.
+ * Fills one live entry from its item definition and gives it the next private block.
+ * @param entry Entry to fill; MUST NOT be null.
+ * @param definition Item definition the entry copies; MUST NOT be null.
+ * @param index Position of the entry in its menu.
+ * @param menu Menu that owns the entry.
+ * @param extra In and out cursor over the private blocks, advanced past the block taken.
+ * @behavior Copies type, flags (with 0x1800000 added), position, colour bytes and resource, records the definition
+ * and menu and sets selection to -1. A type 3 item takes 1152 bytes and has its preview marked active.
  */
 static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, MenuBuildItem *definition, s32 index, MenuBuildState *menu, u8 **extra) {
     entry->index = index;
@@ -653,16 +694,20 @@ static inline void initializeMenuEntry_menuDrawmenumodel(MenuBuildEntry *entry, 
    vertices of both banks from the default corner table, clears the input words, runs the definition's setup
    callback and then the setup callback of every entry whose item asks for one (flag 0x4000000). */
 /**
- * Builds a menu from its definition.
- * @param menu menu state to fill.
- * @param allocation memory block that holds the entries.
- * @param definition menu definition.
- * @param openMode open mode stored on the menu.
- * @param player player the menu belongs to.
- * @param input controller state whose button words are cleared.
- * @param extraArgument extra argument stored on the menu.
- * @param owner list that owns the menu and supplies its context.
- * @behavior Copies the position and kind, sets up one entry per definition row and selects the first usable entry.
+ * Builds a menu in a preallocated block from its definition.
+ * @param menu Block to fill; MUST hold the header, one entry per item and 1152 bytes per type 3 item.
+ * @param allocation Cache node of the block, kept so the menu can be released.
+ * @param definition Menu definition; MUST NOT be null and SHOULD outlive the menu.
+ * @param openMode Value stored in openMode; menu creators use it to record the dialog to reopen.
+ * @param player Player index stored on the menu.
+ * @param input Controller profile that drives the menu. MUST NOT be null; its button words are cleared.
+ * @param extraArgument Value stored in extraArgument.
+ * @param owner Message list of the camera that shows the menu; MUST NOT be null.
+ * @behavior Copies selection, position and kind from the definition, builds the entries, resets fade, open state
+ * and pulse, takes the list rotation as ownerSlot, builds both vertex banks from g_menuBoxCorners and clears the
+ * input buttons, pressed buttons and second history word. It then starts the pulse, calls the definition initialize
+ * callback and, for every entry whose item has flag 0x4000000, its activate callback. It does not link the menu
+ * into the list.
  */
 void Menu_InitializeMenu(MenuBuildState *menu, void **allocation, MenuBuildDefinition *definition, s32 openMode, s32 player, struct ControllerProfile *input, s32 extraArgument, MessageList *owner) {
     u8 *extra;
@@ -735,10 +780,15 @@ const f32 g_pakMenuAnimationLimits[4] = {
 /* An entry stores its four neighbour steps in the colour bytes: red, green, blue and alpha hold the
    relative index to move to for directions 16, 17, 18 and 19. */
 /**
- * Moves the menu cursor in a direction.
- * @param menu menu state.
- * @param dir direction code.
- * @behavior Follows the links of the current entry and skips entries that cannot be selected.
+ * Moves the selection along the current entry's direction link until it lands on a selectable entry.
+ * @param menu Menu whose selection changes; MUST NOT be null.
+ * @param dir Direction: 16 left, 17 right, 18 up, 19 down. Other values MUST NOT be passed.
+ * @behavior Adds the signed offset stored in the entry's red, green, blue or alpha byte, wrapping to the other end
+ * of the entry list. An entry reached with its 0x80000, 0x40000, 0x200000 or 0x100000 flag (matching left, right,
+ * up, down) has its opposite link overwritten with the step back. Entries lacking flags 0x1800000 or an activate
+ * callback are passed over.
+ * @hazard Loops forever if the chain of links never reaches a selectable entry, for example through a zero link on
+ * an unselectable one.
  */
 void Menu_MoveMenuCursor(MenuBuildState *menu, u8 dir) {
     MenuBuildEntry *entry;
@@ -782,11 +832,17 @@ void Menu_MoveMenuCursor(MenuBuildState *menu, u8 dir) {
 
 /* Update entry callbacks, animate opening/closing, and handle the selected entry. */
 /**
- * Updates every entry of a menu for one frame.
- * @param menu menu state.
- * @param context update context.
- * @return nonzero when the menu asks to close.
- * @behavior Reads the controller, moves the cursor, runs the handler of the confirmed entry and refreshes the entry values.
+ * Runs one frame of a menu: callbacks, open and close animation, controller input and activation.
+ * @param menu Menu to update; MUST NOT be null.
+ * @param context Value passed to the hold, update and activate callbacks (the owning list).
+ * @return 1 once the closing animation has finished, otherwise 0.
+ * @behavior Calls the definition hold callback and every entry update callback, advances fade and the pulse, and
+ * steps state 0 (openA rises), 1 (openB rises), 2 (open), 3 (openB falls) and 4 (openA falls). In states 0 to 2 it
+ * moves the cursor, or changes a type 2 slider by 2 within 0 to 255; in state 2 an A press, or left or right on a
+ * flag 0x400000 entry, calls activate and starts closing unless it returns zero. An entry with flag 8 takes no
+ * input.
+ * @note A nonzero hold result jumps straight to state 4, skipping the openB fade. An entry without an activate
+ * callback closes the menu when confirmed.
  */
 s32 Menu_UpdateMenuEntries(MenuBuildState *menu, void *context) {
     s32 closeRequested = 0;
@@ -909,10 +965,13 @@ s32 Menu_UpdateMenuEntries(MenuBuildState *menu, void *context) {
 
 /* Lay out visible menu entries and draw their callbacks with a pulsing selection highlight. */
 /**
- * Draws all entries of a menu.
- * @param menu menu style.
- * @param member list member that the menu belongs to.
- * @behavior Centers the entries in the menu bounds and draws each visible entry with the menu alpha.
+ * Lays out the visible entries of a menu around the camera view centre and draws each through its draw callback.
+ * @param menu Menu block viewed as MenuStyle; MUST NOT be null.
+ * @param member Message list member of the camera that shows the menu.
+ * @behavior Measures all entries with flag 0x800000 to find the block bounds, returning if they are empty. Each is
+ * then placed relative to the block, except flag 0x20000000 entries which keep their own position at the view
+ * origin, and flags 1, 2 and 4 centre, left-align or right-align it. The selected entry (unless kind 3 or flag 8)
+ * gets a pulsing green box. Resets g_multiplayerItemRenderState and writes the display list.
  */
 void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
     CItemInfo bounds, metrics, placed;
@@ -1026,9 +1085,10 @@ void Menu_DrawMenuEntries(struct MenuStyle *menu, s8 *member) {
 }
 
 /**
- * Finds the font that a text entry's style bits select, by the switch of Menu_DrawStyledMenuText.
- * @param text Text with its flags.
- * @return The font. Text without a known style uses the first one.
+ * Selects the font record for a text item's style bits, without the language offset.
+ * @param text Text item whose flags bits 0x3FE0 pick the style; MUST NOT be null.
+ * @return Pointer to g_menuFontStyles entry 0 to 8; no bit or more than one style bit selects entry 0.
+ * @behavior Reads only the item flags.
  */
 static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *text) {
     s32 style = 0;
@@ -1050,11 +1110,13 @@ static __inline__ TextBoundsFont *textBoundsFont_pakMenuEntries(TextBoundsText *
  * tall as a fraction of the screen height less a margin. The relative pass places it above the anchor, the
  * other below. Measures every entry first and draws nothing when the menu has no extent. */
 /**
- * Draws the background panel behind menu text.
- * @param menu panel to draw.
- * @param text text that the panel surrounds.
- * @param relative nonzero places the panel relative to the text.
- * @behavior Sizes the panel from the text bounds and draws it centered.
+ * Draws a dark translucent band across the view behind a menu, at its bottom or at its top.
+ * @param menu Menu block that supplies the entries, count, offsets, alpha and camera. MUST NOT be null.
+ * @param text Item whose style picks a font that is then not used; MUST NOT be null.
+ * @param relative Nonzero places the band at the bottom of the view, zero at the top.
+ * @behavior Measures every entry and returns when the combined extent is negative. Otherwise it draws a box as wide
+ * as the reference viewport, centred on the view plus menu->x, with a height of about 21.6 percent of the viewport
+ * less 13 pixels (9 below 223 lines) and alpha menu->alpha * 192. Writes the display list.
  */
 void Menu_DrawMenuPanel(StyledMenuTextPanel *menu, TextBoundsText *text, s32 relative) {
     TextBoundsData *data = menu->data;
@@ -1120,11 +1182,13 @@ const char g_menuText[5] =
 
 
 /**
- * Creates a menu from creation parameters.
- * @param owner message list that owns the menu.
- * @param params creation parameters.
- * @return the new menu, or null when it cannot be created.
- * @behavior Allocates a block sized for the entries of the list, builds the menu in it and adds it to the owner.
+ * Opens the dialog recorded in a parameter block, typically a menu's way back to its parent.
+ * @param owner Message list that receives the menu; MUST NOT be null.
+ * @param params Block with the dialog at offset 0x18 and player, input and extra argument after it; MUST NOT be
+ * null.
+ * @return The new menu, or null when the dialog is null or the allocation fails.
+ * @behavior Allocates a cache block sized for the dialog's entries, builds the menu with the dialog value as
+ * openMode, prepends it to the list and advances the list rotation modulo 4.
  */
 void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreationParameters *params) {
     struct Dialog *list = params->list;
@@ -1168,15 +1232,11 @@ void *Menu_CreateMenuFromParameters(struct MessageList *owner, struct MenuCreati
 }
 
 /**
- * Counts the characters of a layered text item up to its first newline or terminator.
- * @param item The layered text item, read from its dynamic text or its language text.
- * @return The number of characters before the line ends.
- */
-/**
- * Counts the characters of a text line.
- * @param item layered text.
- * @return the number of characters before the end of the line.
- * @behavior Counts the dynamic text for mode 5 and the stored text otherwise, and stops at the terminator.
+ * Counts the characters in the first line of a menu item's text.
+ * @param item Text item; MUST NOT be null.
+ * @return Number of bytes before the first newline or terminator, or 0 when the text pointer is null.
+ * @behavior Uses the run-time text for mode 5, otherwise the stored text (the current language entry on European
+ * builds). Changes nothing itself.
  */
 int Menu_CountLineChars(LayeredText *item) {
     u8 *p;
@@ -1202,12 +1262,13 @@ p = *item->text;
 }
 
 /**
- * Draws the label of a menu item.
- * @param object item with the label text.
- * @param second draw argument passed on.
- * @param third draw argument passed on.
- * @param fourth draw argument passed on.
- * @behavior Draws the label in the language of the player with the standard menu style.
+ * Draw callback for a menu item with a stored label.
+ * @param object Item whose text field holds the string table; MUST NOT be null.
+ * @param second Placed rectangle of the item, forwarded as entry.
+ * @param third Bounds of the menu, forwarded and unused.
+ * @param fourth Menu block, forwarded as the style panel.
+ * @behavior Draws the label (the current language entry on European builds, otherwise the first) with
+ * Menu_DrawStyledMenuText.
  */
 void Menu_DrawMenuItemLabel(struct Field *object, s32 second, s32 third, s32 fourth) {
 
@@ -1220,12 +1281,13 @@ Menu_DrawStyledMenuText(object, second, third, fourth, *object->text, 0);
 }
 
 /**
- * Draws the localized text of a menu item.
- * @param object item with the text.
- * @param second draw argument passed on.
- * @param third draw argument passed on.
- * @param fourth draw argument passed on.
- * @behavior Draws the text in the selected language with the standard menu style.
+ * Draw callback for a menu item with per-language text; it does the same work as Menu_DrawMenuItemLabel.
+ * @param object Item whose text field holds the string table; MUST NOT be null.
+ * @param second Placed rectangle of the item, forwarded as entry.
+ * @param third Bounds of the menu, forwarded and unused.
+ * @param fourth Menu block, forwarded as the style panel.
+ * @behavior Draws the text (the current language entry on European builds, otherwise the first) with
+ * Menu_DrawStyledMenuText.
  */
 void Menu_DrawLocalizedMenuItemText(struct Field *object, s32 second, s32 third, s32 fourth) {
 
@@ -1238,12 +1300,12 @@ Menu_DrawStyledMenuText(object, second, third, fourth, *object->text, 0);
 }
 
 /**
- * Draws a single menu character.
- * @param object item that holds the character.
- * @param second draw argument passed on.
- * @param third draw argument passed on.
- * @param fourth draw argument passed on.
- * @behavior Draws the one character as a text of length one in the standard menu style.
+ * Draw callback that shows the single character stored in a menu item.
+ * @param object Item whose byte at offset 0x17, the low byte of the resource word, is the character.
+ * @param second Placed rectangle of the item.
+ * @param third Bounds of the menu, forwarded and unused.
+ * @param fourth Menu block used as the style panel.
+ * @behavior Builds a one-character string on the stack and draws it with Menu_DrawStyledMenuText.
  */
 void Menu_DrawMenuCharacter(struct ObjectPakDrawMenuCharacter *object, s32 second, s32 third, s32 fourth) {
     u8 text[2];
@@ -1254,12 +1316,12 @@ void Menu_DrawMenuCharacter(struct ObjectPakDrawMenuCharacter *object, s32 secon
 }
 
 /**
- * Draws a menu text that is built at run time.
- * @param object layered text.
- * @param second draw argument passed on.
- * @param third draw argument passed on.
- * @param fourth draw argument passed on.
- * @behavior Draws the dynamic text of the item in the standard menu style.
+ * Draw callback for a menu item whose text is produced at run time.
+ * @param object Text item handed to the dynamic text lookup.
+ * @param second Placed rectangle of the item.
+ * @param third Bounds of the menu, forwarded and unused.
+ * @param fourth Menu block used as the style panel.
+ * @behavior Fetches the item's run-time text and draws it with Menu_DrawStyledMenuText in forced tile mode 6.
  */
 void Menu_DrawDynamicMenuText(LayeredText *object, s32 second, s32 third, s32 fourth) {
 #if defined(VERSION_DE)
@@ -1276,12 +1338,14 @@ Menu_GetGermanDynamicItemText
 }
 
 /**
- * Selects the model that a preview widget shows.
- * @param widget preview widget.
- * @param selection model selection.
- * @param kind model kind.
- * @return the model, or null when none matches.
- * @behavior Turns the preview off when no model matches and otherwise copies the model into the widget and turns it on.
+ * Changes which actor definition a preview entry shows.
+ * @param widget Menu entry whose extra block is a MenuCharacterPreviewState; MUST NOT be null and MUST have one
+ * (not checked).
+ * @param selection Actor definition kind, or -1 for any.
+ * @param kind Definition character, or -1 for any.
+ * @return Pointer to the preview model in the entry's block, or null when no definition matches.
+ * @behavior On failure clears the preview active flag. Otherwise it records the selection, sets the flag, copies
+ * the definition with position and direction zeroed and depth 10240, and saves its size.
  */
 PreviewWidget *Menu_SelectPreviewModel(MenuBuildEntry *widget,int selection,int kind) {
  MenuCharacterPreviewState *state=(MenuCharacterPreviewState *)widget->extra;
@@ -1301,10 +1365,10 @@ PreviewWidget *Menu_SelectPreviewModel(MenuBuildEntry *widget,int selection,int 
    object has no block. */
 
 /**
- * Returns the detail data that follows a menu entry's profile.
- * @param object menu entry.
- * @return the detail data, or null when the entry has none.
- * @behavior Points just past the profile block of the entry's extra data.
+ * Locates the data that follows a Profile-sized region in a menu entry's private block.
+ * @param object Menu entry; MUST NOT be null.
+ * @return extra plus sizeof(Profile), or null when the entry has no private block.
+ * @behavior Reads only object->extra.
  */
 char *Menu_GetObjectDetailData(struct MenuBuildEntry *object) {
     char *result = 0;
@@ -1317,13 +1381,14 @@ char *Menu_GetObjectDetailData(struct MenuBuildEntry *object) {
 
 /* Computes a glyph advance using character widths and special spacing before T. */
 /**
- * Gives the horizontal advance of a glyph.
- * @param ch glyph character.
- * @param nextCh the character that follows.
- * @param scale text scale.
- * @param specialAdvance advance used for special glyphs.
- * @return the advance in pixels.
- * @behavior Scales the base advance and adjusts it for the pair of the glyph and its successor.
+ * Gives the horizontal advance of one glyph, narrowing or widening particular letters.
+ * @param ch Glyph code; only the low byte is used.
+ * @param nextCh Following character, used to tighten L and A before t or T.
+ * @param scale Base advance in pixels.
+ * @param specialAdvance Advance in pixels for '$', '&' and '~'.
+ * @return specialAdvance for those three glyphs, otherwise scale times 0.5 (I), 0.7 (L before T), 0.8 (A before T),
+ * 1.2 (M), 0.4 (! and .) or 1.0; letters match in both cases.
+ * @behavior Pure function with no side effects.
  */
 f32 Menu_GetGlyphAdvance(s32 ch, u8 nextCh, f32 scale, f32 specialAdvance) {
     f32 factor;
@@ -1371,12 +1436,12 @@ f32 Menu_GetGlyphAdvance(s32 ch, u8 nextCh, f32 scale, f32 specialAdvance) {
 
 /* Sums the glyph advances that Menu_GetGlyphAdvance returns for each character pair of a string at the given scales, stopping at a newline, the end of the string or a null pointer. */
 /**
- * Measures the width of one text line.
- * @param p text start.
- * @param sx horizontal scale.
- * @param sy special advance scale.
- * @return the line width in pixels.
- * @behavior Adds up the glyph advances until the end of the text or a line break.
+ * Measures the pixel width of the first line of a string.
+ * @param p String; may be null.
+ * @param sx Base glyph advance in pixels.
+ * @param sy Advance for the special glyphs '$', '&' and '~'.
+ * @return Sum of glyph advances up to the terminator or newline, 0 for a null or empty string.
+ * @behavior Reads the string only.
  */
 f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy) {
     f32 total;
@@ -1392,46 +1457,47 @@ f32 Menu_MeasureLine(u8 *p, f32 sx, f32 sy) {
 
 /* Returns whether Menu_CreateMenuFromParameters gives a non-zero answer for the third argument. */
 /**
- * Tries to create a menu from parameters.
- * @param first not used.
- * @param second creation parameters.
- * @param third message list that owns the menu.
- * @return nonzero when a menu was created.
- * @behavior Reports whether the menu now exists.
+ * Activate callback that opens the dialog a menu has recorded and reports whether it did.
+ * @param first Not read.
+ * @param second Parameter block, normally the current menu.
+ * @param third Message list that receives the new menu.
+ * @return 1 when a menu was created (which closes the caller's menu), otherwise 0.
+ * @behavior Calls Menu_CreateMenuFromParameters with the list and the block.
  */
 s32 Menu_TryCreateMenu(void *first, void *second, void *third) {
     return Menu_CreateMenuFromParameters(third, second) != 0;
 }
 
 /**
- * Template hook that does nothing.
- * @return zero.
- * @behavior Always returns zero.
+ * Callback stub that always reports zero.
+ * @return 0.
+ * @behavior Has no side effects.
  */
 s32 Menu_ReturnZeroTemplateHook(void) {
     return 0;
 }
 
 /**
- * Reads the locked flag of an inner menu.
- * @param outer outer record that points at the inner menu.
- * @return the locked flag.
- * @behavior Reads the flag only.
+ * Reads the lock count word of the rules object wrapped by an outer record.
+ * @param outer Record pointing at the rules object; it and its inner pointer MUST NOT be null.
+ * @return The inner object's locked word.
+ * @behavior Reads only.
  */
 s32 Menu_GetInnerMenuLock(struct Outer *outer) {
     return outer->inner->locked;
 }
 
 /**
- * Adjusts a value from controller input.
- * @param menu menu that carries the controller flags.
- * @param value current value.
- * @param step amount to move by.
- * @param minimum lowest value.
- * @param maximum highest value.
- * @param wrap nonzero wraps past the ends, zero clamps.
- * @return the new value.
- * @behavior Left lowers the value, and right or confirm raises it. Past either end it wraps to the other end or stops, as asked.
+ * Moves a setting by one step according to the menu's controller input.
+ * @param menu Menu whose input is tested; MUST NOT be null.
+ * @param value Current value.
+ * @param step Amount added or subtracted.
+ * @param minimum Lowest allowed value.
+ * @param maximum Highest allowed value.
+ * @param wrap Nonzero jumps to the opposite end when the range is left, zero clamps.
+ * @return The adjusted value within the range.
+ * @behavior Left subtracts step, right or A adds it; both can apply in one call. The range check is applied even
+ * without input. No memory is written.
  */
 s32 Menu_AdjustValue(MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 maximum,s32 wrap) {
  if(((s32 (*)(s32))Control_IsLeftPressed)((s32)menu->input))value-=step;
@@ -1447,15 +1513,16 @@ s32 Menu_AdjustValue(MenuBuildState *menu,s32 value,s32 step,s32 minimum,s32 max
 /* Steps a menu value left or right with optional range wrapping. */
 
 /**
- * Steps a value from controller input and reports the result.
- * @param menu menu that carries the controller flags.
- * @param value current value.
- * @param step amount to move by.
- * @param minimum lowest value.
- * @param maximum highest value.
- * @param wrap nonzero wraps past the ends, zero clamps.
- * @return the new value.
- * @behavior Left lowers the value and right raises it, wrapping or clamping at the ends.
+ * Moves a setting left or right according to the menu's controller input.
+ * @param menu Menu whose input is tested; MUST NOT be null.
+ * @param value Current value.
+ * @param step Amount added or subtracted.
+ * @param minimum Lowest allowed value.
+ * @param maximum Highest allowed value.
+ * @param wrap Nonzero jumps to the opposite end when the range is left, zero clamps.
+ * @return The new value.
+ * @behavior Left subtracts step and then checks only the minimum; right adds step and then checks only the maximum.
+ * Without input the value is returned unchanged even if out of range. No memory is written.
  */
 s32 Menu_StepValue(MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 maximum, s32 wrap) {
     s32 stepped;
@@ -1488,9 +1555,10 @@ s32 Menu_StepValue(MenuBuildState *menu, s32 value, s32 step, s32 minimum, s32 m
 }
 
 /**
- * Prepares an empty menu message list.
- * @param object message list.
- * @behavior Leaves the list empty and its rotation at zero.
+ * Initializes an empty menu list.
+ * @param object MessageList to initialize; MUST NOT be null.
+ * @behavior Empties the intrusive list with the previous link at node offset 0x1D0 and the next link at 0x1D4, and
+ * zeroes the rotation.
  */
 void Menu_InitMenuMessageList(void *object) {
     List_InitializeIntrusive(object, 464, 468);
@@ -1499,14 +1567,15 @@ void Menu_InitMenuMessageList(void *object) {
 
 /* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from a zero and three arguments, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. */
 /**
- * Opens a dialog menu.
- * @param parent screen that owns the dialog.
- * @param list dialog definition.
- * @param player player the dialog belongs to.
- * @param controller controller that drives it.
- * @param d extra argument.
- * @return the new menu.
- * @behavior Allocates and builds the dialog from the definition, and adds it to the message list of the screen.
+ * Creates a menu from a definition and adds it to a message list.
+ * @param parent Message list that receives the menu; MUST NOT be null.
+ * @param list Menu definition; MUST NOT be null.
+ * @param player Player index stored on the menu.
+ * @param controller Address of the controller profile that drives the menu.
+ * @param d Stored as the menu's extraArgument.
+ * @return The new menu, or null when the allocation fails.
+ * @behavior Allocates a cache block sized for the entries, builds the menu with openMode 0, prepends it to the list
+ * and advances the list rotation modulo 4.
  */
 MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, s32 player, s32 controller, s32 d) {
     struct MessageList *owner;
@@ -1542,12 +1611,13 @@ MenuBuildState *Menu_OpenDialog(void *parent, MenuBuildDefinition *list, s32 pla
 /* Allocates a block sized for the entries of a list (forty bytes each plus 0x480 for every entry of type three, over a 0x1D8 header) through Cache_AllocateResource, builds it with Menu_InitializeMenu from four parameters, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. */
 
 /**
- * Creates a menu from a template.
- * @param owner message list that owns the menu.
- * @param params template parameters.
- * @param list menu definition.
- * @return the new menu.
- * @behavior Allocates a block sized for the entries, builds the menu from the template values and adds it to the owner.
+ * Creates a menu that inherits open mode, player, controller and extra argument from another menu.
+ * @param owner Message list that receives the menu; MUST NOT be null.
+ * @param params Block read at offsets 0x18 to 0x24 (normally the current menu); MUST NOT be null.
+ * @param list Menu definition; MUST NOT be null.
+ * @return The new menu, or null when the allocation fails.
+ * @behavior Allocates a cache block sized for the entries, builds the menu, prepends it to the list and advances
+ * the list rotation modulo 4.
  */
 MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct MenuTemplateParameters *params, MenuBuildDefinition *list) {
     s32 a = params->a;
@@ -1585,12 +1655,14 @@ MenuBuildState *Menu_CreateMenuFromTemplate(struct MessageList *owner, struct Me
 /* Allocates a block sized for the entries of a list through Cache_AllocateResource, builds it with Menu_InitializeMenu from four parameters, registers it with List_PrependIntrusive and advances the owner's rotating counter below four, returning the block or zero. Adapted from Menu_CreateMenuFromTemplate with the first parameter read from offset 0x14 instead of 0x18. */
 
 /**
- * Allocates and builds a menu.
- * @param owner message list that owns the menu.
- * @param params allocation parameters.
- * @param list menu definition.
- * @return the new menu.
- * @behavior Allocates a block sized for the entries, builds the menu and adds it to the owner.
+ * Creates a child menu that records the parent's definition as its open mode, so it can reopen the parent.
+ * @param owner Message list that receives the menu; MUST NOT be null.
+ * @param params Block read at offsets 0x14 (definition), 0x1C (player), 0x20 (input) and 0x24 (extra argument),
+ * normally the parent menu.
+ * @param list Menu definition; MUST NOT be null.
+ * @return The new menu, or null when the allocation fails.
+ * @behavior Allocates a cache block sized for the entries, builds the menu, prepends it to the list and advances
+ * the list rotation modulo 4.
  */
 MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAllocateMenu *params, MenuBuildDefinition *list) {
     s32 a = params->a;
@@ -1631,9 +1703,11 @@ MenuBuildState *Menu_AllocateMenu(struct MessageList *owner, struct ParamsPakAll
    optional finalize handler called, its input button state cleared, and is unlinked with List_RemoveIntrusive and
    its allocation released through Cache_ReleaseResource. */
 /**
- * Updates every dialog in a list.
- * @param list message list of dialogs.
- * @behavior Updates each dialog in turn and removes the ones that have finished closing.
+ * Updates every menu of a list and destroys those that have finished closing.
+ * @param list Menu list; MUST NOT be null.
+ * @behavior While g_matchEndingTeamWheelClose holds any menu, fully open (state 2) menus of other lists are not
+ * updated. A menu whose update returns nonzero has its finalize callback run, its controller buttons cleared, is
+ * unlinked and its cache block is released.
  */
 void Menu_UpdateDialogList(MessageList *list) {
     MenuBuildState *node;
@@ -1661,9 +1735,10 @@ void Menu_UpdateDialogList(MessageList *list) {
 }
 
 /**
- * Calls the callback of every menu in a list.
- * @param owner list owner.
- * @behavior Calls one handler of each node in list order.
+ * Draws every menu of a list, oldest first, through each definition's draw callback.
+ * @param owner Message list viewed so that head is its tail pointer; MUST NOT be null.
+ * @behavior Starting at the oldest menu and following the previous links to the newest, calls the fifth word of
+ * each menu's definition (the draw callback) with the menu and the list. The callback MUST be non-null.
  */
 void Menu_DispatchMenuListCallback(struct MenuCallbackListOwner *owner) {
     struct PakMenuVirtualNode *node = owner->head;
@@ -1675,10 +1750,10 @@ void Menu_DispatchMenuListCallback(struct MenuCallbackListOwner *owner) {
 }
 
 /**
- * Counts the menus that are still alive.
- * @param head list head.
- * @return the number of menus that are not closed.
- * @behavior Skips menus in state 4, which are closed.
+ * Counts the menus of a list that are not in their final closing state.
+ * @param head Address of the list's head pointer; MUST NOT be null.
+ * @return Number of menus whose state is not 4.
+ * @behavior Walks the next links and changes nothing.
  */
 int Menu_CountLiveNodes(struct CMenu_t **head) {
     MenuBuildState *node = (MenuBuildState *)*head;
@@ -1697,19 +1772,20 @@ int Menu_CountLiveNodes(struct CMenu_t **head) {
 /* Returns the GameplayCamera that contains the given messageList member: callers pass the
    address of that member and get back the start of the enclosing structure. */
 /**
- * Finds the camera that owns a menu list member.
- * @param member message list member.
- * @return the owning gameplay camera.
- * @behavior Steps back from the member to its owner by a fixed offset.
+ * Recovers the camera that embeds a message list.
+ * @param member Address of the messageList member of a GameplayCamera.
+ * @return Address of the enclosing GameplayCamera.
+ * @behavior Subtracts the member offset; no memory is accessed.
  */
 void *Menu_GetListContext(void *member) {
     return (char *)member - MEMBER_OFFSET(GameplayCamera, messageList);
 }
 
 /**
- * Empties a menu item list.
- * @param list item list.
- * @behavior Removes each item in turn and frees its resources, leaving the list empty.
+ * Destroys every menu in a list at once, without closing animations.
+ * @param list Menu list; MUST NOT be null.
+ * @behavior Repeatedly takes the head menu, runs its finalize callback, clears its controller buttons, unlinks it
+ * and releases its cache block until the list is empty.
  */
 void Menu_ClearMenuItemList(struct ListPakClearMenuItemList *list) {
     struct MenuBuildState *item;
@@ -1735,10 +1811,12 @@ next_item:
 }
 
 /**
- * Measures the text of a menu item.
- * @param object item to measure.
- * @param scale text scale.
- * @behavior Measures the dynamic text for kind 5 and the stored text otherwise, and stores the size on the item.
+ * Measures an entry's text line and discards the result.
+ * @param object Menu entry with text in resource, or run-time text when its type is 5; MUST NOT be null.
+ * @param scale Advance used for both normal and special glyphs.
+ * @behavior Obtains the string (the current language entry on European builds) and calls Menu_MeasureLine. Nothing
+ * is stored.
+ * @note The measured width is thrown away, so the call has no lasting effect beyond the run-time text lookup.
  */
 void Menu_MeasureMenuItemText(MenuBuildEntry *object, f32 scale) {
     void *target;
@@ -1764,9 +1842,9 @@ Menu_GetGermanDynamicItemText
 
 /* Clears the pulse frame and the pulse-active flag of a menu entry; Menu_StartMenuPulse tests the flag. */
 /**
- * Stops the pulse animation of a menu.
- * @param object menu state.
- * @behavior Clears the pulse flag and frame.
+ * Cancels the pulse animation of a menu.
+ * @param object Menu; MUST NOT be null.
+ * @behavior Zeroes pulseActive and pulseFrame.
  */
 void Menu_StopMenuPulse(MenuBuildState *object) {
     object->pulseActive = 0;
@@ -1774,9 +1852,9 @@ void Menu_StopMenuPulse(MenuBuildState *object) {
 }
 
 /**
- * Starts a one shot pulse animation of a menu.
- * @param object menu state.
- * @behavior Starts the pulse at its first frame, and does nothing when one is already running.
+ * Starts the one-shot pulse animation of a menu.
+ * @param object Menu; MUST NOT be null.
+ * @behavior Sets pulseActive to 1 and pulseFrame to 0 unless a pulse is already running.
  */
 void Menu_StartMenuPulse(MenuBuildState *object) {
     if (object->pulseActive == 0) {
@@ -1788,9 +1866,9 @@ void Menu_StartMenuPulse(MenuBuildState *object) {
 /* Advances the pulse frame by the pulse-active step and clears both fields once the frame
    reaches 0x30. */
 /**
- * Advances the pulse animation by one frame.
- * @param object menu state.
- * @behavior Steps the frame while the pulse runs and ends the pulse after 48 frames.
+ * Advances the pulse animation of a menu by one frame.
+ * @param object Menu; MUST NOT be null.
+ * @behavior Adds pulseActive to pulseFrame and clears both when the frame reaches 48.
  */
 void Menu_StepSpriteFrame(MenuBuildState *object) {
     object->pulseFrame += object->pulseActive;
@@ -1803,10 +1881,10 @@ void Menu_StepSpriteFrame(MenuBuildState *object) {
 /* Folds the counter in an object into a triangle wave: values below 0x18 are
    returned as they are and the rest as 0x2F less the value. */
 /**
- * Gives the pulse frame as a mirrored ramp.
- * @param object menu state.
- * @return a frame number from 0 up to 23 and back down.
- * @behavior Counts up through the first 24 frames and back down through the last 24, so the pulse grows and shrinks.
+ * Folds the pulse frame into a rising and falling ramp.
+ * @param object Menu; MUST NOT be null.
+ * @return pulseFrame when below 24, otherwise 47 minus pulseFrame.
+ * @behavior Reads only.
  */
 s32 Menu_GetMirroredMenuFrame(MenuBuildState *object) {
     s32 count = object->pulseFrame;
@@ -1818,9 +1896,11 @@ s32 Menu_GetMirroredMenuFrame(MenuBuildState *object) {
 }
 
 /**
- * Draws the animated sprite of a menu while it pulses.
- * @param e menu state.
- * @behavior Draws nothing unless the pulse is running, and scales the sprite with the mirrored pulse frame.
+ * Draws the red pulse sprite of a menu at the top left of its camera view while the pulse runs.
+ * @param e Menu whose context is a GameplayCamera; MUST NOT be null.
+ * @behavior When pulseActive is nonzero, sets up sprite drawing with red colours and draws the mirrored frame of
+ * resource 103, scaled by the view size over the reference viewport times 5 horizontally and 4 vertically. Writes
+ * the display list.
  */
 void Menu_DrawAnimatedMenuSprite(MenuBuildState *e) {
     s32 frame;
@@ -1851,10 +1931,10 @@ void Menu_DrawAnimatedMenuSprite(MenuBuildState *e) {
 
 /* Returns 0x480 when the halfword a record starts with is 3, otherwise zero. */
 /**
- * Gives the extra memory that a menu item type needs.
- * @param record item type.
- * @return 1152 bytes for type 3, otherwise zero.
- * @behavior Depends only on the item type.
+ * Gives the private block size that a menu item type needs.
+ * @param record Address of the item type halfword; MUST NOT be null.
+ * @return 1152 for type 3, otherwise 0.
+ * @behavior Reads only.
  */
 s32 Menu_GetMenuItemExtraSize(s16 *record) {
     if (*record == 3) {
@@ -1866,10 +1946,10 @@ s32 Menu_GetMenuItemExtraSize(s16 *record) {
 /* Sets a field of the second argument when the halfword the first starts with
    is 3. */
 /**
- * Turns on the extra state of a menu item.
- * @param record item type.
- * @param object item whose flag is set.
- * @behavior Sets the flag only for type 3 items.
+ * Marks the preview block of a type 3 menu item active.
+ * @param record Address of the item type halfword; MUST NOT be null.
+ * @param object Preview block; MUST NOT be null when the type is 3.
+ * @behavior Sets object->active to 1 for type 3 and otherwise does nothing.
  */
 void Menu_EnableMenuItemExtra(s16 *record, struct MenuCharacterPreviewState *object) {
     if (*record == 3) {
@@ -1878,13 +1958,14 @@ void Menu_EnableMenuItemExtra(s16 *record, struct MenuCharacterPreviewState *obj
 }
 
 /**
- * Initializes a menu item from its descriptor.
- * @param w item to fill.
- * @param d descriptor.
- * @param arena memory arena for extra state.
- * @param id item id.
- * @param arg owning menu.
- * @behavior Copies position, color, value and flags from the descriptor, and reserves extra state from the arena for type 3 items.
+ * Fills one menu item from its descriptor and reserves its private block.
+ * @param w Item to fill; MUST NOT be null.
+ * @param d Descriptor to copy; MUST NOT be null.
+ * @param arena In and out cursor over private blocks, advanced by 1152 for type 3.
+ * @param id Index of the item in its menu.
+ * @param arg Owning menu, stored as an integer.
+ * @behavior Copies type, flags (with 0x1800000 added), position, colour and value, records the descriptor, sets
+ * index to -1 and, for type 3, assigns the block at the cursor and marks its preview active.
  */
 void Menu_InitMenuItemFromDescriptor(CMenuItem *w, WidgetDescriptor *d, char **arena, int id, int arg) {
  int size; char *extra;
@@ -1903,11 +1984,12 @@ void Menu_InitMenuItemFromDescriptor(CMenuItem *w, WidgetDescriptor *d, char **a
 /* The name and encoded-text cursors pass zero in the second slot.
  * The style index comes from the widget flags. */
 /**
- * Picks the style record of a menu item.
- * @param widget item with style flags.
- * @param unused argument, not used.
- * @return the style that matches the item's style flags.
- * @behavior Maps each style flag value to a fixed style slot.
+ * Selects the font style record for a menu entry's style bits.
+ * @param widget Entry whose flags bits 0x3FE0 pick the style; MUST NOT be null.
+ * @param unused Not read.
+ * @return Pointer into g_menuFontStyles at style 0 to 8 (0 when none or several bits are set), plus g_languageIndex
+ * * 9 on European builds.
+ * @behavior Reads only.
  */
 struct CMenuFontInfo_t *Menu_GetWidgetStyle(MenuBuildEntry *widget, s32 unused) {
  s32 index=0;

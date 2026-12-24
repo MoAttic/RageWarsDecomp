@@ -18,20 +18,20 @@ None.
 s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText);
 ```
 
-Refreshes an option row that depends on an unlock.
+Refreshes the label of an option that has to be unlocked before it can be chosen.
 
 Behavior:
 
-- Makes the row selectable only when the option is unlocked and shows the text that matches the current flag.
+- Sets row flag 0x01000000 if g_menuOptionAvailabilityFlags has a mask bit and clears it otherwise, then picks the text from the mask bits of g_gameSettings.flags.
 
 Parameters:
 
-- `label`: row to refresh.
-- `optionMask`: flag bit of the option.
-- `enabledText`: text shown when the option is on.
-- `disabledText`: text shown when the option is off.
+- `label`: Row to refresh; MUST NOT be null.
+- `optionMask`: Flag bits of the option.
+- `enabledText`: Text shown when the option flag is on.
+- `disabledText`: Text shown when the option flag is off.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_ToggleGameOptionBits
 
@@ -39,18 +39,18 @@ Returns: zero.
 s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask);
 ```
 
-Flips game option flag bits.
+Flips bits of the game option flags.
 
 Behavior:
 
-- Toggles each bit of the mask in the game flags.
+- XORs the mask into g_gameSettings.flags.
 
 Parameters:
 
-- `entry`: menu entry, not used.
-- `optionMask`: bits to flip.
+- `entry`: Not read.
+- `optionMask`: Bits to flip.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_SetSelectedLevelLabel
 
@@ -58,17 +58,17 @@ Returns: zero.
 s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label);
 ```
 
-Shows the name of the selected level.
+Sets a label to the name of the currently selected level.
 
 Behavior:
 
-- Sets the label to the name of the level at the selected index, and to the unlocked level label for an unknown index.
+- Stores in the label the name for g_encodedSelectedLevelIndex 0 to 10 (the levels, bosses and credits), and g_unlockedLevelResultLabel for any other value.
 
 Parameters:
 
-- `label`: label to fill.
+- `label`: Label to fill; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_UpdateOptionToggleLabel
 
@@ -76,17 +76,17 @@ Returns: zero.
 s32 Menu_UpdateOptionToggleLabel(struct MenuBuildEntry *row);
 ```
 
-Refreshes the label of an option toggle row.
+Refreshes the text of a weapon toggle row from its setting.
 
 Behavior:
 
-- Sets the row text to the enabled or disabled label of the toggle that the row id names.
+- Sets row->table to the enabled or disabled text of g_gameSettings.menuToggles 0 to 6 for indices 2 to 8, or toggle 8 for index 9. Any other index is treated as 2.
 
 Parameters:
 
-- `row`: option row.
+- `row`: Entry whose index (2 to 9) names the toggle; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ---
 

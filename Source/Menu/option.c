@@ -4,13 +4,14 @@
 #include "types.h"
 
 /**
- * Refreshes an option row that depends on an unlock.
- * @param label row to refresh.
- * @param optionMask flag bit of the option.
- * @param enabledText text shown when the option is on.
- * @param disabledText text shown when the option is off.
- * @return zero.
- * @behavior Makes the row selectable only when the option is unlocked and shows the text that matches the current flag.
+ * Refreshes the label of an option that has to be unlocked before it can be chosen.
+ * @param label Row to refresh; MUST NOT be null.
+ * @param optionMask Flag bits of the option.
+ * @param enabledText Text shown when the option flag is on.
+ * @param disabledText Text shown when the option flag is off.
+ * @return 0.
+ * @behavior Sets row flag 0x01000000 if g_menuOptionAvailabilityFlags has a mask bit and clears it otherwise, then
+ * picks the text from the mask bits of g_gameSettings.flags.
  */
 s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask, s32 *enabledText, s32 *disabledText) {
     if (g_menuOptionAvailabilityFlags & optionMask) label->flags |= 0x01000000;
@@ -22,11 +23,11 @@ s32 Menu_UpdateUnlockedOptionLabel(struct MenuOptionLabel *label, s32 optionMask
 
 /* Toggles the bits optionMask names in the settings flag word g_gameSettings and returns 0. */
 /**
- * Flips game option flag bits.
- * @param entry menu entry, not used.
- * @param optionMask bits to flip.
- * @return zero.
- * @behavior Toggles each bit of the mask in the game flags.
+ * Flips bits of the game option flags.
+ * @param entry Not read.
+ * @param optionMask Bits to flip.
+ * @return 0.
+ * @behavior XORs the mask into g_gameSettings.flags.
  */
 s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask) {
     s32 *flags = (s32 *)&g_gameSettings.flags;
@@ -36,10 +37,11 @@ s32 Menu_ToggleGameOptionBits(s32 entry, s32 optionMask) {
 }
 
 /**
- * Shows the name of the selected level.
- * @param label label to fill.
- * @return zero.
- * @behavior Sets the label to the name of the level at the selected index, and to the unlocked level label for an unknown index.
+ * Sets a label to the name of the currently selected level.
+ * @param label Label to fill; MUST NOT be null.
+ * @return 0.
+ * @behavior Stores in the label the name for g_encodedSelectedLevelIndex 0 to 10 (the levels, bosses and credits),
+ * and g_unlockedLevelResultLabel for any other value.
  */
 s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
     switch (g_encodedSelectedLevelIndex) {
@@ -85,16 +87,11 @@ s32 Menu_SetSelectedLevelLabel(SelectedLevelLabelItem *label) {
 
 #if defined(VERSION_EU_X)
 /**
- * Picks the label of option row 2..9 from its on/off flag (the eu-x twin of Items_SelectOptionRowLabel, without the
- * language table).
- * @param row Option row whose id selects the toggle and that receives the label text.
- * @return Always 0.
- */
-/**
- * Refreshes the label of an option toggle row.
- * @param row option row.
- * @return zero.
- * @behavior Sets the row text to the enabled or disabled label of the toggle that the row id names.
+ * Refreshes the text of a weapon toggle row from its setting.
+ * @param row Entry whose index (2 to 9) names the toggle; MUST NOT be null.
+ * @return 0.
+ * @behavior Sets row->table to the enabled or disabled text of g_gameSettings.menuToggles 0 to 6 for indices 2 to
+ * 8, or toggle 8 for index 9. Any other index is treated as 2.
  */
 s32 Menu_UpdateOptionToggleLabel(struct MenuBuildEntry *row) {
     switch (row->index) {

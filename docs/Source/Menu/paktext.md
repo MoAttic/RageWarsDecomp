@@ -24,17 +24,19 @@ No docblock yet.
 s32 Menu_FormatRightAlignedName(struct MenuBuildEntry *labelWidget);
 ```
 
-Writes the previewed note name into a label, right aligned.
+Points a label at the previewed note name, writing it right aligned into the preview name buffer.
 
 Behavior:
 
-- Pads the eight character name with spaces on the left so that it ends at the right edge of the label.
+- With g_pakUseDefaultPreviewLabels set it points the label at g_pakDefaultPreviewNameLabel. Otherwise it points it at g_pakPreviewNameLabelBuffer, trims trailing spaces from the 8 byte g_pakDisplayNameBytes, blanks 8 characters at offset 0xC of the buffered string and copies the name so it ends at the last of them.
 
 Parameters:
 
-- `labelWidget`: label to fill.
+- `labelWidget`: Label whose table field receives the string pointer; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
+
+Note: For an all-space name the trimming loop reads one byte before the name buffer.
 
 ### Menu_FormatNoteTypeLabel
 
@@ -42,17 +44,17 @@ Returns: zero.
 s32 Menu_FormatNoteTypeLabel(struct MenuBuildEntry *labelWidget);
 ```
 
-Writes the note type of the preview into a label.
+Points a label at the note type text of the previewed Controller Pak note.
 
 Behavior:
 
-- Shows the default type label when preview defaults are on and otherwise the label of the previewed note type.
+- With g_pakUseDefaultPreviewLabels set it points the label at g_pakDefaultPreviewTypeLabel. Otherwise it points it at g_pakPreviewTypeLabelBuffer and overwrites 14 characters from offset 6 of the string with the label for g_pakPreviewNoteType: 5 Adon, 3 Fireborn, 2 Campaigner, 14 Telset, anything else the default.
 
 Parameters:
 
-- `labelWidget`: label to fill.
+- `labelWidget`: Label whose table field receives the string pointer; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_FormatLocalizedPakStatus
 
@@ -60,17 +62,19 @@ Returns: zero.
 s32 Menu_FormatLocalizedPakStatus(struct Field *entry);
 ```
 
-Writes the pak status of the preview into a field in the selected language.
+Pointer hazard: The line MUST hold at least 11 characters, or the copy starts before it.
+
+Writes the previewed note type status into the status line of the current language.
 
 Behavior:
 
-- Shows the default heading when preview defaults are on and otherwise the status text of the previewed note.
+- With g_pakUseDefaultPreviewLabels set it points the field at g_localizedPakStatusHeading. Otherwise it points it at g_localizedPakStatusLines and overwrites the last 11 characters of the current language line with the text for g_pakPreviewNoteType (5, 3, 2, 14, or the default).
 
 Parameters:
 
-- `entry`: text field to fill.
+- `entry`: Text field whose string table is set; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_SelectEuropeanPakActionLabel
 
@@ -78,17 +82,17 @@ Returns: zero.
 s32 Menu_SelectEuropeanPakActionLabel(struct MenuBuildEntry *field);
 ```
 
-Chooses the pak action label for the current load stage in the selected language.
+Sets a field's pak action label from the frontend resource load stage.
 
 Behavior:
 
-- Sets the field to the label of the load stage, and to a fallback label for a stage outside the known ones.
+- For g_frontendResourceLoadStage 1 or 2 it stores s_nodeAlternateFieldText, for every other value s_nodeDefaultFieldText.
 
 Parameters:
 
-- `field`: text field to fill.
+- `field`: Entry whose text field is set; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ### Menu_FormatLocalizedPakSizeRange
 
@@ -96,17 +100,19 @@ Returns: zero.
 s32 Menu_FormatLocalizedPakSizeRange(struct MenuBuildEntry *entry);
 ```
 
-Writes the size range of the loaded profile into a field in the selected language.
+Pointer hazard: The line MUST hold at least 11 characters, or the copy starts before it.
+
+Writes the text for the band of the loaded profile's rank score into a line of the current language.
 
 Behavior:
 
-- Picks the range text from the rank score bands starting at 50, 150, 300, and so on.
+- Picks one of 12 texts for g_pakProfileRankScore, with bands ending below 50, 150, 300, 500, 800, 1300, 2000, 3000, 4500, 6500, 9999 and from 9999, and overwrites the last 11 characters of the current language line. A score of 0x80000000 or more copies nothing.
 
 Parameters:
 
-- `entry`: text field to fill.
+- `entry`: Text entry whose table field holds the per-language lines; MUST NOT be null.
 
-Returns: zero.
+Returns: 0.
 
 ---
 

@@ -18,18 +18,18 @@ None.
 s32 Menu_ForwardRulesLock(void *unusedContext, MenuRules *menuRules);
 ```
 
-Applies the locked player placement from a rules row.
+Menu activate callback that starts the round of the player who owns the menu.
 
 Behavior:
 
-- Places the player for the round using the lock value of the rules.
+- Calls Player_PlacePlayerForRound, which resets the player and places it at its spawn point.
 
 Parameters:
 
-- `unusedContext`: menu context, not used.
-- `menuRules`: rules whose lock value is applied.
+- `unusedContext`: Not read.
+- `menuRules`: The menu block viewed as rules: its word at offset 0x1C, the player, MUST be a valid Player pointer.
 
-Returns: one.
+Returns: 1, which closes the menu.
 
 ### Menu_ForwardRulesLock
 
@@ -37,18 +37,18 @@ Returns: one.
 s32 Menu_ForwardRulesLock(void *owner, MenuRules *rules);
 ```
 
-Applies the locked player placement from a rules row.
+Menu activate callback that starts the round of the player who owns the menu.
 
 Behavior:
 
-- Places the player for the round using the lock value of the rules.
+- Calls Player_PlacePlayerForRound, which resets the player and places it at its spawn point.
 
 Parameters:
 
-- `owner`: menu owner, not used.
-- `rules`: rules whose lock value is applied.
+- `owner`: Not read.
+- `rules`: The menu block viewed as rules: its word at offset 0x1C, the player, MUST be a valid Player pointer.
 
-Returns: one.
+Returns: 1, which closes the menu.
 
 ### Menu_HandleSessionOptionPage
 
@@ -56,18 +56,18 @@ Returns: one.
 s32 Menu_HandleSessionOptionPage(void *menuOwner, struct Holder *holder);
 ```
 
-Handles entry into the session option page.
+Menu activate callback that either resets the match or clears the owning player's actor state.
 
 Behavior:
 
-- Resets the match controller state when the reset mode is 1, and otherwise clears the value of the holder's owner.
+- When g_sessionOptionResetMode is 1 calls Match_ResetMatchControllerState on g_gameSession, otherwise sets the player's actorState to 0.
 
 Parameters:
 
-- `menuOwner`: menu owner, not used.
-- `holder`: holder whose owner value is cleared.
+- `menuOwner`: Not read.
+- `holder`: Menu block; its player pointer at offset 0x1C MUST be valid when the reset mode is not 1.
 
-Returns: one.
+Returns: 1, which closes the menu.
 
 ---
 
