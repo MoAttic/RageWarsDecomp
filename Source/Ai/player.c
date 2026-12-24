@@ -3165,7 +3165,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
             world->spin = 0;
         }
         rules = &g_gameplayRoundState.rules;
-        for (player = world->players; player != 0; player = player->next) {
+        for (player = ((Shared_MenuData *)world)->transientPlayers; player != 0; player = player->next) {
             ContPad_BuildControllerState((struct ControllerInput *)player->tuning, (Player *)player);
             g_frameElapsedTime = frameTime;
             if (rules->match.teams != 0 || rules->match.teamRule != 0) {
@@ -3176,7 +3176,7 @@ void Player_UpdateWorldPlayers(struct WorldWeaponsUpdateWorldPlayers *world) {
             }
             Player_UpdatePlayerCamera(player, player);
         }
-        for (player = world->players; player != 0; player = player->next) {
+        for (player = ((Shared_MenuData *)world)->transientPlayers; player != 0; player = player->next) {
             if (Cinema_IsSequenceActive() != 0 && (player->actionFlags & 0x8000)) {
                 Cinema_RequestSequenceFade();
             } else if (Control_IsStartPressed(player->weaponAnimation) != 0) {
@@ -3414,19 +3414,19 @@ s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game) {
             case 0xFF:
                 return 0;
             case 0:
-                total0 += ((Stats *) stats)->kills[other];
+                total0 += ((AiProfile *) stats)->roundCounts[3][other];
                 break;
             case 1:
-                total1 += ((Stats *) stats)->kills[other];
+                total1 += ((AiProfile *) stats)->roundCounts[3][other];
                 break;
             case 2:
-                total2 += ((Stats *) stats)->kills[other];
+                total2 += ((AiProfile *) stats)->roundCounts[3][other];
                 break;
             case 3:
-                total3 += ((Stats *) stats)->kills[other];
+                total3 += ((AiProfile *) stats)->roundCounts[3][other];
                 break;
             case 4:
-                total4 += ((Stats *) stats)->kills[other];
+                total4 += ((AiProfile *) stats)->roundCounts[3][other];
                 break;
             }
         }
@@ -3558,7 +3558,7 @@ void Playerai_DrawAimMarker(Player16C0 *player) {
     s32 green;
     s32 alpha;
 
-    if (player->alive != 0) {
+    if (((Player *)player)->health != 0) {
         if (Tsmos_IsFrontendActive() != 0) {
             gSPMatrix(g_displayListCursor++, (uintptr_t) &player->markers[0], G_MTX_LOAD);
         } else {
@@ -3755,14 +3755,14 @@ void Playerai_UpdatePlayerRenderResources(struct CPlayerPool_t *playerPool, void
             ((Player *)(node))->actorParts[1].eyeHeight = 0;
             if (InstHdr_CanActorReceiveInteraction(node) != 0) {
                 if (node) {
-                    count1 = ((TransientPlayerWorldCounts *)(world))->itemCount1;
+                    count1 = ((IntegerStateB4C *)(world))->itemCount1;
                 } else {
-                    count1 = ((TransientPlayerWorldCounts *)(world))->itemCount1;
+                    count1 = ((IntegerStateB4C *)(world))->itemCount1;
                 }
                 if (count1 != 512) {
                     scale = 4;
                     ((ControllerProfile *)(((s32)world + count1 * scale)))->effectPool.free.tail = node;
-                    ((TransientPlayerWorldCounts *)(world))->itemCount1 = count1 + 1;
+                    ((IntegerStateB4C *)(world))->itemCount1 = count1 + 1;
                 }
                 count1 = 2888;
                 count2 = ((IntegerStateB4C *)world)->itemCount2;
@@ -3868,7 +3868,7 @@ void Playerai_UpdateViewPlayerProjection(void *roundContext, void *entity) {
     if (g_playerViewRenderingEnabled != 0) {
 #endif
         Gsky_LoadProjectionMatrix(entity);
-        viewPlayer = round->players;
+        viewPlayer = ((Shared_MenuData *)round)->transientPlayers;
         if (viewPlayer != 0) {
             do {
                 if (viewPlayer->camera == entity) {
@@ -4027,7 +4027,7 @@ s32 Player_GetPlayerIndex(void *world, unsigned int playerAddress)
  */
 void *Playerai_FindPlayerByController(char *object, s32 controllerAddress) {
     Round *round = (Round *)object;
-    Player *record = (Player *)round->players;
+    Player *record = (Player *)((Shared_MenuData *)round)->transientPlayers;
     if (record != 0) {
         do {
             if ((s32)record->weaponAnimation == controllerAddress) {
@@ -4120,7 +4120,7 @@ int Playerai_BeginRoundEnd(char *forcePlayerList) {
         return 0;
     }
     count = 0;
-    for (p = (Player *)((ForcePlayerList *)forcePlayerList)->head; p != 0; p = p->next) {
+    for (p = (Player *)((Shared_MenuData *)forcePlayerList)->transientPlayers; p != 0; p = p->next) {
         if (p->profile->roundFlags[1] == 1) {
             count++;
         }
@@ -4155,7 +4155,7 @@ void Playerai_EndRound(void *roundContext) {
     if (state->teams != 0) {
         if (state->round == 0) {
             state->round = 1;
-            node = (Node_Weapons_EndRound *)round->players;
+            node = (Node_Weapons_EndRound *)((Shared_MenuData *)round)->transientPlayers;
             while (node != 0) {
                 Player_SetPlayerState(node, node, 21);
                 node = (Node_Weapons_EndRound *)node->record.next;
@@ -4163,7 +4163,7 @@ void Playerai_EndRound(void *roundContext) {
         }
     } else {
         state->elapsed = 1;
-        node = (Node_Weapons_EndRound *)round->players;
+        node = (Node_Weapons_EndRound *)((Shared_MenuData *)round)->transientPlayers;
         while (node != 0) {
             Player_SetPlayerState(node, node, 21);
             node = (Node_Weapons_EndRound *)node->record.next;
@@ -4171,7 +4171,7 @@ void Playerai_EndRound(void *roundContext) {
     }
 
     g_playerRoundEndSignal.value = 1;
-    node = (Node_Weapons_EndRound *)round->players;
+    node = (Node_Weapons_EndRound *)((Shared_MenuData *)round)->transientPlayers;
     while (node != 0) {
         node->record.playerStateDirty = 0;
         node->record.profile->roundFlags[1] = 1;
@@ -4813,14 +4813,14 @@ void Playerai_ToggleForceMarker(Player *player, s32 attract) {
  * @param position Point to measure from.
  * @return The owner of the nearest marker, or NULL when none is placed.
  */
-void *Playerai_FindNearestForceMarker(ForcePlayerList *forcePlayerList, void *position) {
+void *Playerai_FindNearestForceMarker(void *forcePlayerList, void *position) {
     CVector3 markerDelta;
     Player *node;
     void *bestNode;
     f32 bestDist;
     f32 distSq;
 
-    node = (Player *)forcePlayerList->head;
+    node = ((Shared_MenuData *)forcePlayerList)->transientPlayers;
     bestDist = 0.0f;
     bestNode = 0;
     if (node != 0) {
@@ -5684,7 +5684,7 @@ void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerInd
     actor = 0;
     eligibleOrdinal = 0;
     if (eligiblePlayerIndex < 8U) {
-        actor = (void *)world->players;
+        actor = ((Shared_MenuData *)world)->transientPlayers;
         if (actor != 0) {
             do {
                 if ((u8)actor->profile->state90 == 0) {
@@ -5707,7 +5707,7 @@ void *Playerai_GetEligiblePlayerByIndex(void *playerWorld, u32 eligiblePlayerInd
  */
 void Playerai_ClearPlayerResetFlags(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
-    Player *record = (void *)world->players;
+    Player *record = ((Shared_MenuData *)world)->transientPlayers;
     while (record != 0) {
         AiProfile *nested = record->profile;
         if ((u8)nested->state90 == 1) {
@@ -5725,7 +5725,7 @@ void Playerai_ClearPlayerResetFlags(char *object) {
  */
 void Playerai_ResetAllPlayerHealth(void *object) {
     struct PlayerWorldActorTables *world = (void *)object;
-    Player *record = (void *)world->players;
+    Player *record = ((Shared_MenuData *)world)->transientPlayers;
     if (record != 0) {
         do {
             record->profile->bonus = 0;
@@ -5743,7 +5743,7 @@ void Playerai_ResetAllPlayerHealth(void *object) {
  */
 s32 Playerai_CountEligiblePlayers(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
-    Player *record = (void *)world->players;
+    Player *record = ((Shared_MenuData *)world)->transientPlayers;
     s32 count = 0;
     while (record != 0) {
         AiProfile *nested = record->profile;
@@ -5763,7 +5763,7 @@ s32 Playerai_CountEligiblePlayers(char *object) {
  */
 s32 Playerai_CountActivePlayers(char *object) {
     struct PlayerWorldActorTables *world = (void *)object;
-    Player *record = (void *)world->players;
+    Player *record = ((Shared_MenuData *)world)->transientPlayers;
     s32 count = 0;
     while (record != 0) {
         if (record->actorState != 0) {
@@ -6830,7 +6830,7 @@ f32 Playerai_SumActivePlayerDistances(void *roundContext, f32 *position) {
     Round *round = roundContext;
     Player *actorView;
 
-    actorView = round->players;
+    actorView = ((Shared_MenuData *)round)->transientPlayers;
     result = 0.0f;
     if (actorView != 0) {
         do {

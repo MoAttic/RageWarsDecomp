@@ -107,7 +107,7 @@
   - [effect_slot_pool](Include/Common/effect_slot_pool.md): 2 types, 0 functions
   - [effectcontribution](Include/Common/effectcontribution.md): 3 types, 0 functions
   - [format](Include/Common/format.md): 2 types, 0 functions
-  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 28 types, 0 functions
+  - [frag_tag_scores](Include/Common/frag_tag_scores.md): 12 types, 0 functions
   - [frontend_video_mode](Include/Common/frontend_video_mode.md): 4 types, 0 functions
   - [game_player_and_menu_state](Include/Common/game_player_and_menu_state.md): 1 type, 0 functions
   - [game_session](Include/Common/game_session.md): 1 type, 0 functions

@@ -8,77 +8,17 @@ Source: `Include/Common/frag_tag_scores.h`
 
 ## Data
 
-### struct Scores
-
-```c
-struct Scores
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a player score record, exposing the table of eight per player scores at offset 0x1C.
-
-### struct FragTagPlayerListNode
-
-```c
-struct FragTagPlayerListNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views one node of the player list used by frag tag scoring, exposing the player index, the score record and the next node link.
-
-### struct Root
-
-```c
-struct Root
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the match root record, exposing the head of its player list at offset 0x20.
-
-### struct ObjRecV6
-
-```c
-struct ObjRecV6
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a saved player object record, exposing the saved position, source handle, resource block, yaw and flags.
-
 ### struct HudGlobals
 
 ```c
 struct HudGlobals
 ```
 
-No docblock yet.
+Heads up display globals at the sprite mode word.
 
 Behavior:
 
-- Holds the global heads up display fade value, a reserved byte and the display state.
-
-### struct SubActor
-
-```c
-struct SubActor
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the fields of a player actor that hold its score, tested against the score limit, and its waiting request and wait state bytes.
+- Player_DrawMatchCountdown reads fade and takes the address of state as its timer record.
 
 ### struct PlayerDamageVisualState
 
@@ -86,11 +26,11 @@ Behavior:
 struct PlayerDamageVisualState
 ```
 
-No docblock yet.
+Player damage state and health that drive the damage visuals.
 
 Behavior:
 
-- Views the player damage state byte and the health value that drive the damage visuals.
+- The visuals read damageState and health.
 
 ### struct WorldWeaponsUpdateWorldPlayers
 
@@ -98,11 +38,11 @@ Behavior:
 struct WorldWeaponsUpdateWorldPlayers
 ```
 
-No docblock yet.
+World record words past the player list.
 
 Behavior:
 
-- Views the world record fields that the weapons update reads, namely the player array pointer and the spin value.
+- Player_UpdateWorldPlayers advances spin by 5 degrees each frame and wraps it at 360.
 
 ### struct Receiver
 
@@ -110,11 +50,11 @@ Behavior:
 struct Receiver
 ```
 
-No docblock yet.
+Receiving end of a transfer inside a player record.
 
 Behavior:
 
-- Views the receiving player fields of a transfer, exposing an index at offset 0x5A4 and an amount.
+- The transfer reads index and amount.
 
 ### struct CPlayerDamageOverTime_t
 
@@ -122,35 +62,11 @@ Behavior:
 struct CPlayerDamageOverTime_t
 ```
 
-No docblock yet.
+A damage over time effect on a player.
 
 Behavior:
 
-- Tracks a damage over time effect on a player, with frames remaining, the damage source, total damage, damage already issued and an inflator flag.
-
-### struct PlayerWorldActorTables
-
-```c
-struct PlayerWorldActorTables
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the world record fields that actor tables read, exposing the pointer to the player array at offset 0x20.
-
-### struct ViewState
-
-```c
-struct ViewState
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a screen view record, exposing its float width and height at offset 0x29C.
+- Damage updates count the frames down and issue the total damage over them.
 
 ### struct IntegerStateB4C
 
@@ -158,11 +74,11 @@ Behavior:
 struct IntegerStateB4C
 ```
 
-No docblock yet.
+World record lists of the players that can receive an interaction.
 
 Behavior:
 
-- Views the world record count word at offset 0xB48 that tracks the second item count.
+- The registration loop appends to both lists up to 512 and 128 entries.
 
 ### struct Game
 
@@ -170,35 +86,11 @@ Behavior:
 struct Game
 ```
 
-No docblock yet.
+State of the running round: the state word and its rules.
 
 Behavior:
 
-- Holds the match state word followed by the rules record of the current game.
-
-### struct ActorNode
-
-```c
-struct ActorNode
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views one node of the player actor list, exposing the actor kind, its score record and the link to the next node.
-
-### struct TransientPlayerWorldCounts
-
-```c
-struct TransientPlayerWorldCounts
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the world record count word at offset 0x944 that tracks the first item count.
+- The update loops skip their work in states 8 and 11 and read rules.
 
 ### struct MenuWeaponsUpdateWorldPlayers
 
@@ -206,11 +98,11 @@ Behavior:
 struct MenuWeaponsUpdateWorldPlayers
 ```
 
-No docblock yet.
+Match words the player update reads before it opens the frontend.
 
 Behavior:
 
-- Views the world record fields that the menu weapons update reads, namely the allowed byte, the open flag and the menu rules.
+- A start press opens the frontend unless rules.locked and allowed are both set.
 
 ### struct TransientPlayerDamagePacket
 
@@ -218,23 +110,11 @@ Behavior:
 struct TransientPlayerDamagePacket
 ```
 
-No docblock yet.
+A hit on a player: who dealt it and how much.
 
 Behavior:
 
-- Pairs the player that dealt a hit with the amount of damage it delivers.
-
-### struct Stats
-
-```c
-struct Stats
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a player statistics record, exposing the table of eight kill counts at offset 0x3C.
+- Playerai_CreditDamageSource scales amount according to the source.
 
 ### struct HudState
 
@@ -242,11 +122,11 @@ Behavior:
 struct HudState
 ```
 
-No docblock yet.
+Countdown timer record that starts at the display state byte.
 
 Behavior:
 
-- Views the heads up display state of a player, exposing its float timer at offset 0x5D4.
+- Player_DrawMatchCountdown draws while timer is positive.
 
 ### struct Player16C0
 
@@ -254,11 +134,11 @@ Behavior:
 struct Player16C0
 ```
 
-No docblock yet.
+Marker matrices of a player record.
 
 Behavior:
 
-- Views a player record, exposing its alive flag and the pair of marker matrices at offset 0x1640.
+- Playerai_DrawAimMarker loads the matrix of the current buffer.
 
 ### struct Inventory
 
@@ -266,83 +146,11 @@ Behavior:
 struct Inventory
 ```
 
-No docblock yet.
+Ammo counts inside a player record.
 
 Behavior:
 
-- Views a player inventory, exposing the three item entries at offset 0x5F4.
-
-### struct PlayerResourceHandle
-
-```c
-struct PlayerResourceHandle
-```
-
-No docblock yet.
-
-Behavior:
-
-- Stores a player resource reference that is read either as a pointer or as an integer handle.
-
-### struct ObjRecV5
-
-```c
-struct ObjRecV5
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a live player object record, exposing its position, source handle, resource block, yaw, actor block, controller state, resource handles and cooldown.
-
-### struct Round
-
-```c
-struct Round
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the round record, exposing the head of its player actor list at offset 0x20.
-
-### struct ForcePlayer
-
-```c
-struct ForcePlayer
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a player affected by a force field, exposing its active flag, strength, origin, attract flag and next player link.
-
-### struct ForcePlayerList
-
-```c
-struct ForcePlayerList
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views the record that holds the head of the force affected player list at offset 0x20.
-
-### struct ForceBody
-
-```c
-struct ForceBody
-```
-
-No docblock yet.
-
-Behavior:
-
-- Views a body pushed by a force field, exposing its position, velocity and direction vectors.
+- Callers read the three leading ammo counts.
 
 ## Functions
 

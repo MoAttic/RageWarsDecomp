@@ -1692,7 +1692,7 @@ Parameters:
 ### Playerai_FindNearestForceMarker
 
 ```c
-void *Playerai_FindNearestForceMarker(ForcePlayerList *forcePlayerList, void *position);
+void *Playerai_FindNearestForceMarker(void *forcePlayerList, void *position);
 ```
 
 Finds the player whose force marker is closest to a point.

@@ -673,34 +673,18 @@ Page: [format](../Include/Common/format.md)
 
 Page: [frag_tag_scores](../Include/Common/frag_tag_scores.md)
 
-- [frag_tag_scores struct Scores](../Include/Common/frag_tag_scores.md#struct-scores): No docblock yet.
-- [frag_tag_scores struct FragTagPlayerListNode](../Include/Common/frag_tag_scores.md#struct-fragtagplayerlistnode): No docblock yet.
-- [frag_tag_scores struct Root](../Include/Common/frag_tag_scores.md#struct-root): No docblock yet.
-- [frag_tag_scores struct ObjRecV6](../Include/Common/frag_tag_scores.md#struct-objrecv6): No docblock yet.
-- [frag_tag_scores struct HudGlobals](../Include/Common/frag_tag_scores.md#struct-hudglobals): No docblock yet.
-- [frag_tag_scores struct SubActor](../Include/Common/frag_tag_scores.md#struct-subactor): No docblock yet.
-- [frag_tag_scores struct PlayerDamageVisualState](../Include/Common/frag_tag_scores.md#struct-playerdamagevisualstate): No docblock yet.
-- [frag_tag_scores struct WorldWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-worldweaponsupdateworldplayers): No docblock yet.
-- [frag_tag_scores struct Receiver](../Include/Common/frag_tag_scores.md#struct-receiver): No docblock yet.
-- [frag_tag_scores struct CPlayerDamageOverTime_t](../Include/Common/frag_tag_scores.md#struct-cplayerdamageovertime_t): No docblock yet.
-- [frag_tag_scores struct PlayerWorldActorTables](../Include/Common/frag_tag_scores.md#struct-playerworldactortables): No docblock yet.
-- [frag_tag_scores struct ViewState](../Include/Common/frag_tag_scores.md#struct-viewstate): No docblock yet.
-- [frag_tag_scores struct IntegerStateB4C](../Include/Common/frag_tag_scores.md#struct-integerstateb4c): No docblock yet.
-- [frag_tag_scores struct Game](../Include/Common/frag_tag_scores.md#struct-game): No docblock yet.
-- [frag_tag_scores struct ActorNode](../Include/Common/frag_tag_scores.md#struct-actornode): No docblock yet.
-- [frag_tag_scores struct TransientPlayerWorldCounts](../Include/Common/frag_tag_scores.md#struct-transientplayerworldcounts): No docblock yet.
-- [frag_tag_scores struct MenuWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-menuweaponsupdateworldplayers): No docblock yet.
-- [frag_tag_scores struct TransientPlayerDamagePacket](../Include/Common/frag_tag_scores.md#struct-transientplayerdamagepacket): No docblock yet.
-- [frag_tag_scores struct Stats](../Include/Common/frag_tag_scores.md#struct-stats): No docblock yet.
-- [frag_tag_scores struct HudState](../Include/Common/frag_tag_scores.md#struct-hudstate): No docblock yet.
-- [frag_tag_scores struct Player16C0](../Include/Common/frag_tag_scores.md#struct-player16c0): No docblock yet.
-- [frag_tag_scores struct Inventory](../Include/Common/frag_tag_scores.md#struct-inventory): No docblock yet.
-- [frag_tag_scores struct PlayerResourceHandle](../Include/Common/frag_tag_scores.md#struct-playerresourcehandle): No docblock yet.
-- [frag_tag_scores struct ObjRecV5](../Include/Common/frag_tag_scores.md#struct-objrecv5): No docblock yet.
-- [frag_tag_scores struct Round](../Include/Common/frag_tag_scores.md#struct-round): No docblock yet.
-- [frag_tag_scores struct ForcePlayer](../Include/Common/frag_tag_scores.md#struct-forceplayer): No docblock yet.
-- [frag_tag_scores struct ForcePlayerList](../Include/Common/frag_tag_scores.md#struct-forceplayerlist): No docblock yet.
-- [frag_tag_scores struct ForceBody](../Include/Common/frag_tag_scores.md#struct-forcebody): No docblock yet.
+- [frag_tag_scores struct HudGlobals](../Include/Common/frag_tag_scores.md#struct-hudglobals): Heads up display globals at the sprite mode word.
+- [frag_tag_scores struct PlayerDamageVisualState](../Include/Common/frag_tag_scores.md#struct-playerdamagevisualstate): Player damage state and health that drive the damage visuals.
+- [frag_tag_scores struct WorldWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-worldweaponsupdateworldplayers): World record words past the player list.
+- [frag_tag_scores struct Receiver](../Include/Common/frag_tag_scores.md#struct-receiver): Receiving end of a transfer inside a player record.
+- [frag_tag_scores struct CPlayerDamageOverTime_t](../Include/Common/frag_tag_scores.md#struct-cplayerdamageovertime_t): A damage over time effect on a player.
+- [frag_tag_scores struct IntegerStateB4C](../Include/Common/frag_tag_scores.md#struct-integerstateb4c): World record lists of the players that can receive an interaction.
+- [frag_tag_scores struct Game](../Include/Common/frag_tag_scores.md#struct-game): State of the running round: the state word and its rules.
+- [frag_tag_scores struct MenuWeaponsUpdateWorldPlayers](../Include/Common/frag_tag_scores.md#struct-menuweaponsupdateworldplayers): Match words the player update reads before it opens the frontend.
+- [frag_tag_scores struct TransientPlayerDamagePacket](../Include/Common/frag_tag_scores.md#struct-transientplayerdamagepacket): A hit on a player: who dealt it and how much.
+- [frag_tag_scores struct HudState](../Include/Common/frag_tag_scores.md#struct-hudstate): Countdown timer record that starts at the display state byte.
+- [frag_tag_scores struct Player16C0](../Include/Common/frag_tag_scores.md#struct-player16c0): Marker matrices of a player record.
+- [frag_tag_scores struct Inventory](../Include/Common/frag_tag_scores.md#struct-inventory): Ammo counts inside a player record.
 
 ## Include/Common/frontend_video_mode.h
 

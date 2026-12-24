@@ -376,7 +376,7 @@ Counts the players of a round that are not sitting out.
 
 Behavior:
 
-- Walks the player list and counts records whose waitState is 0.
+- Walks the player list and counts records whose profile assigned byte is 0.
 
 Parameters:
 
@@ -387,14 +387,14 @@ Returns: Number of such players.
 ### Weapons_FindWaitingPlayer
 
 ```c
-static inline ActorNode *Weapons_FindWaitingPlayer(Round *round);
+static inline Player *Weapons_FindWaitingPlayer(Round *round);
 ```
 
 Finds the first player waiting to come back into a round.
 
 Behavior:
 
-- Returns the first list entry whose waitingRequest or waitState is 1.
+- Returns the first list entry whose profile bonus or assigned byte is 1.
 
 Parameters:
 
@@ -648,14 +648,14 @@ Parameters:
 ### playerHasForce
 
 ```c
-static inline s32 playerHasForce(ForcePlayer *player, f32 zero);
+static inline s32 playerHasForce(Player *player, f32 zero);
 ```
 
 Tests whether a player's force marker strength is positive.
 
 Behavior:
 
-- Compares player->strength against the supplied zero.
+- Compares player->zoom, the marker strength, against the supplied zero.
 
 Parameters:
 

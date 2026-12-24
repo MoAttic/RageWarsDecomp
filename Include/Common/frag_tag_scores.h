@@ -8,441 +8,216 @@
 #include "Common/vector4f.h"
 #include "Common/resident_event_handler.h"
 #include "Common/multiplayeroptions.h"
-struct SharedMovement;
-struct ForcePlayer;
-struct Record;
 struct Player;
-struct ObjRecV5;
-typedef struct ObjRecV5 ObjRecV5;
 
 extern float g_playerTargetFacingTurnThreshold;
 
 extern float g_playerTargetFacingBodyYawPeriod;
-
-
 
 struct Rules;
 #include "Game/player_rules.h"
 #include "Ai/Player/playerai_entermovingsequencestate_data.h"
 extern const char s_playersText[];
 #include "Engine/Cache/mutex.h"
-typedef struct Scores Scores;
 
-struct Scores;
-/**
- * @behavior Views a player score record, exposing the table of eight per player scores at offset 0x1C.
- */
-struct Scores {
-    char pad[0x1c];
-    short score[8];
-};
-struct FragTagPlayerListNode;
-struct Scores;
-/**
- * @behavior Views one node of the player list used by frag tag scoring, exposing the player index, the score record and the next node link.
- */
-struct FragTagPlayerListNode {
-    char pad[0x5d4];
-    int playerIndex;
-    struct Scores *scores;
-    char pad5dc[0x1104];
-    struct FragTagPlayerListNode *next;
-};
-
-struct FragTagPlayerListNode;
 struct Root;
-/**
- * @behavior Views the match root record, exposing the head of its player list at offset 0x20.
- */
-struct Root {
-    char pad[0x20];
-    struct FragTagPlayerListNode *players;
-};
-
-struct Stats;
-typedef struct Stats Stats;
-
-struct CacheResourceNode;
-struct ObjRecV6;
-/**
- * @behavior Views a saved player object record, exposing the saved position, source handle, resource block, yaw and flags.
- */
-struct ObjRecV6 {
-    char pad0[0x2F0];
-    Triple savedPosition;
-    char pad2F0[0x2FC - 0x2F0 - sizeof(Triple)];
-    s32 savedSourceHandle;
-    char pad2FC[0x344 - 0x2FC - sizeof(s32)];
-    struct CacheResourceNode savedResourceBlock;
-    char pad344[0x354 - 0x344 - sizeof(struct CacheResourceNode)];
-    f32 savedYaw;
-    char pad354[0x3E8 - 0x354 - sizeof(f32)];
-    s32 savedFlags;
-};
 
 extern float g_playerMatchCountdownDigitLimit;
 
 extern float g_playerTargetFacingPositiveWrapThreshold;
 
-struct HudGlobals;
 /**
- * @behavior Holds the global heads up display fade value, a reserved byte and the display state.
+ * Heads up display globals at the sprite mode word.
+ * @behavior Player_DrawMatchCountdown reads fade and takes the address of state as its timer record.
  */
 struct HudGlobals {
+    /** Sprite fade level. */
     u8 fade;
-    u8 reserved;
+    u8 pad1;
+    /** First byte of the display state. */
     u8 state;
 };
-
-struct ObjRecV6;
-typedef struct ObjRecV6 ObjRecV6;
-
-struct SubActor;
-/**
- * @behavior Views the fields of a player actor that hold its score, tested against the score limit, and its waiting request and wait state bytes.
- */
-struct SubActor {
-    char pad0[4];
-    s16 score; /* +0x04: Player_CheckScoreLimit tests it against the score limit */
-    char pad6[0x8F - 6];
-    u8 waitingRequest;
-    u8 waitState;
-};
-
-
-struct Held;
-
-struct Rules;
-
 
 struct Round;
 typedef struct Round Round;
 
 extern float g_playerTargetFacingBodyYawThreshold;
 
-
-struct PlayerDamageVisualState;
 /**
- * @behavior Views the player damage state byte and the health value that drive the damage visuals.
+ * Player damage state and health that drive the damage visuals.
+ * @behavior The visuals read damageState and health.
  */
 struct PlayerDamageVisualState {
     char pad0[0x170];
+    /** Damage state byte. */
     char damageState;
-    char pad170[0x5E4 - 0x170 - sizeof(char)];
+    char pad171[0x5E4 - 0x171];
+    /** Remaining health. */
     s32 health;
 };
 
-
 extern float g_playerTargetFacingYawPeriod;
 
-struct WorldWeaponsUpdateWorldPlayers;
 /**
- * @behavior Views the world record fields that the weapons update reads, namely the player array pointer and the spin value.
+ * World record words past the player list.
+ * @behavior Player_UpdateWorldPlayers advances spin by 5 degrees each frame and wraps it at 360.
  */
 struct WorldWeaponsUpdateWorldPlayers {
-    char pad0[0x20];
-    struct Player *players;
-    char pad24[0x40 - 0x24];
+    u8 pad0[0x40];
+    /** Spin angle in degrees. */
     s32 spin;
 };
 
-struct ActorNode;
-typedef struct ActorNode ActorNode;
-
-struct Receiver;
 /**
- * @behavior Views the receiving player fields of a transfer, exposing an index at offset 0x5A4 and an amount.
+ * Receiving end of a transfer inside a player record.
+ * @behavior The transfer reads index and amount.
  */
 struct Receiver {
-    char pad[0x5A4];
+    char pad0[0x5A4];
+    /** Ammo type given. */
     s32 index;
+    /** Amount given. */
     s32 amount;
 };
 
-
 extern float g_playerMatchCountdownDigitOffsets;
 
-struct CPlayerDamageOverTime_t;
 /**
- * @behavior Tracks a damage over time effect on a player, with frames remaining, the damage source, total damage, damage already issued and an inflator flag.
+ * A damage over time effect on a player.
+ * @behavior Damage updates count the frames down and issue the total damage over them.
  */
 struct CPlayerDamageOverTime_t {
     char pad0[0x4];
+    /** Frames the effect still lasts. */
     f32 m_FramesRemaining;
-    char pad4[0x8 - 0x4 - sizeof(f32)];
+    /** Source of the damage. */
     void * m_pDamageSource;
-    char pad8[0xC - 0x8 - sizeof(void*)];
+    /** Total damage to deal. */
     f32 m_TotalDamage;
-    char padC[0x10 - 0xC - sizeof(f32)];
+    /** Damage dealt so far. */
     f32 m_DamageIssued;
-    char pad10[0x14 - 0x10 - sizeof(f32)];
+    /** Nonzero for the inflator effect. */
     s32 m_bIsInflator;
 };
 
-struct SubActor;
-typedef struct SubActor SubActor;
-
-
-
-struct Body;
-struct Character;
-struct Controller;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
 struct PlayerWorldActorTables;
-/**
- * @behavior Views the world record fields that actor tables read, exposing the pointer to the player array at offset 0x20.
- */
-struct PlayerWorldActorTables {
-    char pad0[0x20];
-    struct Player *players;
-};
 
-struct IntegerStateB4C;
 typedef struct IntegerStateB4C IntegerStateB4C;
 
-
-
 struct ViewState;
+
 /**
- * @behavior Views a screen view record, exposing its float width and height at offset 0x29C.
- */
-struct ViewState {
-    u8 bytes[668];
-    f32 width;
-    f32 height;
-};
-
-
-
-
-
-struct IntegerStateB4C;
-/**
- * @behavior Views the world record count word at offset 0xB48 that tracks the second item count.
+ * World record lists of the players that can receive an interaction.
+ * @behavior The registration loop appends to both lists up to 512 and 128 entries.
  */
 struct IntegerStateB4C {
-    char pad0[0x948];
-    void *secondItemSlots[128]; /* 0x948 */
+    u8 pad0[0x944];
+    /** Number of entries of the first list. */
+    s32 itemCount1;
+    /** Entries of the second list. */
+    void *secondItemSlots[128];
+    /** Number of entries of the second list. */
     s32 itemCount2;
 };
 
-struct CPlayerDamageOverTime_t;
 typedef struct CPlayerDamageOverTime_t CPlayerDamageOverTime;
 
-struct Game;
 /**
- * @behavior Holds the match state word followed by the rules record of the current game.
+ * State of the running round: the state word and its rules.
+ * @behavior The update loops skip their work in states 8 and 11 and read rules.
  */
 struct Game {
+    /** Round state. */
     s32 state;
     char pad4[0x24 - 0x4];
+    /** Rules of the round. */
     Rules rules;
 };
 
-
-
-struct ActorNode;
-struct SubActor;
-/**
- * @behavior Views one node of the player actor list, exposing the actor kind, its score record and the link to the next node.
- */
-struct ActorNode {
-    char pad0[0x5D4];
-    s32 kind; /* +0x5D4: below 4 for the human players */
-    struct SubActor *scores;
-    char pad1[0x16E0 - 0x5D8 - 4];
-    struct ActorNode *next;
-};
-
-struct Receiver;
 typedef struct Receiver Receiver;
-
-struct ObjRecV5;
 
 extern float g_playerTargetFacingNegativeWrapThreshold;
 
-struct Player;
-
-struct TransientPlayerWorldCounts;
-/**
- * @behavior Views the world record count word at offset 0x944 that tracks the first item count.
- */
-struct TransientPlayerWorldCounts {
-    char pad0[0x944];
-    s32 itemCount1;
-};
-
-struct TransientPlayerWorldCounts;
-typedef struct TransientPlayerWorldCounts TransientPlayerWorldCounts;
-
 extern float g_playerMatchCountdownCenterXScale;
 
-
-struct ControllerProfile;
-
-
-
-struct HudGlobals;
 typedef struct HudGlobals HudGlobals;
 
-
-struct Body;
-struct Character;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-
-struct Game;
 typedef struct Game Game;
 
-struct MenuWeaponsUpdateWorldPlayers;
 /**
- * @behavior Views the world record fields that the menu weapons update reads, namely the allowed byte, the open flag and the menu rules.
+ * Match words the player update reads before it opens the frontend.
+ * @behavior A start press opens the frontend unless rules.locked and allowed are both set.
  */
 struct MenuWeaponsUpdateWorldPlayers {
-    char pad0[0xCC9];
+    u8 pad0[0xCC9];
+    /** Nonzero while the lock of the rules applies. */
     u8 allowed;
-    char padCCA[0x1278 - 0xCCA];
+    u8 padCCA[0x1278 - 0xCCA];
+    /** Set when the frontend is opened during play. */
     s32 open;
-    char pad127C[0x1284 - 0x127C];
+    u8 pad127C[0x1284 - 0x127C];
+    /** Menu rules of the match. */
     MenuRules rules;
 };
 
-struct TransientPlayerDamagePacket;
 /**
- * @behavior Pairs the player that dealt a hit with the amount of damage it delivers.
+ * A hit on a player: who dealt it and how much.
+ * @behavior Playerai_CreditDamageSource scales amount according to the source.
  */
 struct TransientPlayerDamagePacket {
+    /** Actor or player that dealt the hit, or null. */
     struct Player *source;
+    /** Damage amount. */
     int amount;
 };
 
-struct WorldWeaponsUpdateWorldPlayers;
 typedef struct WorldWeaponsUpdateWorldPlayers WorldWeaponsUpdateWorldPlayers;
 
-struct Stats;
-/**
- * @behavior Views a player statistics record, exposing the table of eight kill counts at offset 0x3C.
- */
-struct Stats {
-    char pad0[0x3C];
-    s16 kills[8];
-};
-
-struct HudState;
 typedef struct HudState HudState;
 
-struct HudState;
 /**
- * @behavior Views the heads up display state of a player, exposing its float timer at offset 0x5D4.
+ * Countdown timer record that starts at the display state byte.
+ * @behavior Player_DrawMatchCountdown draws while timer is positive.
  */
 struct HudState {
-    u8 reserved[0x5D4];
+    u8 pad0[0x5D4];
+    /** Match countdown time. */
     f32 timer;
 };
 
-struct Player16C0;
 typedef struct Player16C0 Player16C0;
 
 extern float g_playerMatchCountdownSpriteScale;
 
-struct Player16C0;
 /**
- * @behavior Views a player record, exposing its alive flag and the pair of marker matrices at offset 0x1640.
+ * Marker matrices of a player record.
+ * @behavior Playerai_DrawAimMarker loads the matrix of the current buffer.
  */
 struct Player16C0 {
-    char pad0[0x5E4];
-    s32 alive;
-    char pad5E8[0x1640 - 0x5E8];
+    u8 pad0[0x1640];
+    /** Aim marker matrix of each display buffer. */
     UnitMtx markers[2];
 };
 
-
-struct Body;
-struct Controller;
-struct Controls;
-struct Ctrl;
-struct Desc;
-struct Held;
-struct Mode;
-struct Model;
-struct Mount;
-struct Profile;
-struct Record;
-struct Rider;
-struct Settings;
-struct Shared_Body;
-struct Shared_Hud;
-struct Shared_Model;
-struct Shared_Profile;
-struct Shared_StateInfo;
-struct Shared_Voice;
-struct StateInfo;
-struct TeamInfo;
-struct PlayerCamera;
-
-struct ControllerProfile;
-
-struct Inventory;
 /**
- * @behavior Views a player inventory, exposing the three item entries at offset 0x5F4.
+ * Ammo counts inside a player record.
+ * @behavior Callers read the three leading ammo counts.
  */
 struct Inventory {
-    char pad[0x5F4];
+    char pad0[0x5F4];
+    /** Ammo of the first three weapons. */
     s16 items[3];
 };
 
-struct Inventory;
 typedef struct Inventory Inventory;
 
-
-struct TransientPlayerDamagePacket;
 typedef struct TransientPlayerDamagePacket TransientPlayerDamagePacket;
 
-struct ViewState;
 typedef struct ViewState ViewState;
 
-struct Root;
 typedef struct Root Root;
 
-struct MenuWeaponsUpdateWorldPlayers;
 typedef struct MenuWeaponsUpdateWorldPlayers MenuWeaponsUpdateWorldPlayers;
-
-
 
 struct CPlayerPool_t;
 extern s32 Playerai_FindHighestScoringPlayerIndex(struct CPlayerPool_t *game);
@@ -451,100 +226,16 @@ extern float g_playerMatchCountdownDigitScales;
 
 extern float g_playerMatchCountdownTimeScale;
 
-union PlayerResourceHandle;
-typedef union PlayerResourceHandle PlayerResourceHandle;
-
-union PlayerResourceHandle;
-/**
- * @behavior Stores a player resource reference that is read either as a pointer or as an integer handle.
- */
-union PlayerResourceHandle {
-    void * pointer;
-    s32 handle;
-};
-
-struct CacheResourceNode;
-struct ObjRecV5;
-/**
- * @behavior Views a live player object record, exposing its position, source handle, resource block, yaw, actor block, controller state, resource handles and cooldown.
- */
-struct ObjRecV5 {
-    char pad0[0x8];
-    Triple currentPosition;
-    char pad8[0x14 - 0x8 - sizeof(Triple)];
-    s32 sourceHandle;
-    char pad14[0x5C - 0x14 - sizeof(s32)];
-    struct CacheResourceNode resourceBlock;
-    char pad5C[0x6C - 0x5C - sizeof(struct CacheResourceNode)];
-    f32 yaw;
-    char pad6C[0x10E - 0x6C - sizeof(f32)];
-    u8 stateChangeClear;
-    char pad10E[0x2E8 - 0x10E - sizeof(u8)];
-    Block actorBlock;
-    char pad2E8[0x5DC - 0x2E8 - sizeof(Block)];
-    void * view;
-    char pad5DC[0x5EA - 0x5DC - sizeof(void*)];
-    s16 voiceActive;
-    char pad5EA[0x86C - 0x5EA - sizeof(s16)];
-    s32 controllerState;
-    char pad86C[0x11BC - 0x86C - sizeof(s32)];
-    PlayerResourceHandle firstResourceHandle;
-    char pad11BC[0x11C0 - 0x11BC - sizeof(PlayerResourceHandle)];
-    PlayerResourceHandle secondResourceHandle;
-    char pad11C0[0x11D8 - 0x11C0 - sizeof(PlayerResourceHandle)];
-    f32 cooldown;
-    char pad11D8[0x16E0 - 0x11D8 - sizeof(f32)];
-    char * next;
-};
-
-struct PlayerWorldActorTables;
 typedef struct PlayerWorldActorTables PlayerWorldActorTables;
-
-struct FragTagPlayerListNode;
-typedef struct FragTagPlayerListNode FragTagPlayerListNode;
-
-struct Player;
-
 
 extern float g_playerMatchCountdownFractionLimit;
 
-
-struct PlayerDamageVisualState;
 typedef struct PlayerDamageVisualState PlayerDamageVisualState;
 
-struct ObjRecV5;
-
-struct ActorNode;
-struct Round;
-/**
- * @behavior Views the round record, exposing the head of its player actor list at offset 0x20.
- */
-struct Round {
-    char pad0[0x20];
-    struct ActorNode *players;
-};
-
-struct Player;
-
-typedef struct ForcePlayer ForcePlayer;
-/**
- * @behavior Views a player affected by a force field, exposing its active flag, strength, origin, attract flag and next player link.
- */
-struct ForcePlayer { u8 pad0[0x5D0]; s32 active; u8 pad5D4[0xC28]; f32 strength; CVector3 origin; s32 attract; u8 pad1210[0x4D0]; struct ForcePlayer *next; };
-/**
- * @behavior Views the record that holds the head of the force affected player list at offset 0x20.
- */
-typedef struct { u8 pad0[0x20]; ForcePlayer *head; } ForcePlayerList;
-/**
- * @behavior Views a body pushed by a force field, exposing its position, velocity and direction vectors.
- */
-typedef struct { u8 pad0[8]; CVector3 position; u8 pad14[8]; CVector3 velocity; u8 pad28[0x14C]; CVector3 direction; } ForceBody;
 
 extern char g_playerRideViewAngleParameters;
 extern f32 g_playerRideMovementParameters;
 extern CVector3 g_playerRideOffset;
-
-
 
 void Playerai_ClearPlayerResetFlags(char *);
 void Playerai_ResetAllPlayerHealth(void *);

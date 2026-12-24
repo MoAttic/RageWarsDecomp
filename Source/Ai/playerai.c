@@ -1778,15 +1778,15 @@ static inline void Weapons_CountRelease(s16 *counter) {
 }
 /**
  * Counts the players of a round that are not sitting out.
- * @behavior Walks the player list and counts records whose waitState is 0.
+ * @behavior Walks the player list and counts records whose profile assigned byte is 0.
  * @param round Round holding the player list.
  * @return Number of such players.
  */
 static inline s32 Weapons_CountPlayersIn(Round *round) {
-    ActorNode *node;
+    Player *node;
     s32 count = 0;
-    for (node = round->players; node != 0; node = node->next) {
-        if (node->scores->waitState == 0) {
+    for (node = ((Shared_MenuData *)round)->transientPlayers; node != 0; node = node->next) {
+        if (node->profile->assigned == 0) {
             count += 1;
         }
     }
@@ -1794,14 +1794,14 @@ static inline s32 Weapons_CountPlayersIn(Round *round) {
 }
 /**
  * Finds the first player waiting to come back into a round.
- * @behavior Returns the first list entry whose waitingRequest or waitState is 1.
+ * @behavior Returns the first list entry whose profile bonus or assigned byte is 1.
  * @param round Round holding the player list.
  * @return The waiting player, or NULL.
  */
-static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
-    ActorNode *node;
-    for (node = round->players; node != 0; node = node->next) {
-        if ((node->scores->waitingRequest == 1) || (node->scores->waitState == 1)) {
+static inline Player *Weapons_FindWaitingPlayer(Round *round) {
+    Player *node;
+    for (node = ((Shared_MenuData *)round)->transientPlayers; node != 0; node = node->next) {
+        if ((node->profile->bonus == 1) || (node->profile->assigned == 1)) {
             break;
         }
     }
@@ -1817,7 +1817,7 @@ static inline ActorNode *Weapons_FindWaitingPlayer(Round *round) {
  */
 void Player_ReleaseWaitingPlayer(Round *round) {
     s32 count;
-    ActorNode *node;
+    Player *node;
     CGameStatus *state;
     s32 waiting;
     if ((g_gameSettings.counters.m_bCTFOn != 0) && (Cinema_IsSequenceActive() == 0) && (Cinema_IsSequenceInWindow() == 0)) {
@@ -1834,7 +1834,7 @@ void Player_ReleaseWaitingPlayer(Round *round) {
                 if (count > 0) {
                     node = Weapons_FindWaitingPlayer(round);
                     if (node != 0) {
-                        node->scores->waitState = 0;
+                        node->profile->assigned = 0;
                         g_gameSettings.counters.m_CTFMode = 3;
                     }
                 } else {
@@ -1845,8 +1845,8 @@ void Player_ReleaseWaitingPlayer(Round *round) {
                 state->m_CTFMode = 2;
                 node = Weapons_FindWaitingPlayer(round);
                 if (node != 0) {
-                    node->scores->waitState = 0;
-                    Weapons_CountRelease(&node->scores->score);
+                    node->profile->assigned = 0;
+                    Weapons_CountRelease(&node->profile->roundTotals[2]);
                     g_ctfWaitingPlayerFlag = 0;
                 }
                 break;
@@ -1890,7 +1890,7 @@ static inline CGameStatus *gameStatus(void) {
  */
 s32 Player_CheckScoreLimit(Round *round) {
     Shared_Game *game;
-    ActorNode *player;
+    Player *player;
     u32 team, i;
     u32 slot;
     u8 mode;
@@ -1933,11 +1933,11 @@ s32 Player_CheckScoreLimit(Round *round) {
             }
         }
     } else {
-        for (player = round->players; player != 0; player = player->next) {
-            if (gameStatus()->mode <= player->scores->score) {
+        for (player = ((Shared_MenuData *)round)->transientPlayers; player != 0; player = player->next) {
+            if (gameStatus()->mode <= player->profile->roundTotals[2]) {
                 mode = currentGame()->controllerMode;
                 if (mode != 0) {
-                    if (player->kind < 4) {
+                    if (player->slot < 4) {
                         gameStatus()->humanWon = 1;
                         return 1;
                     }
@@ -1984,7 +1984,7 @@ static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
     player = 0;
     count = 0;
     if (index < 8U) {
-        player = world->players;
+        player = ((Shared_MenuData *)world)->transientPlayers;
         if (player != 0) {
             do {
                 if (count == (s32) index) {
@@ -2012,19 +2012,19 @@ static inline Player *player_at(PlayerWorldActorTables *world, u32 index) {
 s32 Player_CheckTotalScoreWin(Root *root) {
     GameRules *initial = g_gameSession.match.rules; GameRules *state;
  Settings580 *settings;
- FragTagPlayerListNode *node; int i, sum, skip;
+ Player *node; int i, sum, skip;
  if (initial->totalScoreTarget == 0) return 0;
- node = root->players; state = initial;
+ node = ((Shared_MenuData *)root)->transientPlayers; state = initial;
  for (;node;node = node->next) {
   settings = &g_gameSession.match.settings;
   skip = Player_GetPlayerIndex(root, node);
   sum = 0;
   for (i = 0;i<8;i++) {
    if (i != skip) {
-    sum += node->scores->score[i];
+    sum += node->profile->roundCounts[1][i];
     if (sum >= state->totalScoreTarget) {
      { unsigned char controllerMode = settings->trialKind; if (controllerMode) {
-      if (node->playerIndex<4) {state->humanWon = 1;return 1;}
+      if (node->slot<4) {state->humanWon = 1;return 1;}
       state->humanWon = 0;
       if (controllerMode == 1) continue;
      }
@@ -2176,17 +2176,17 @@ void Playerai_StopInactivePlayerSounds(char *game) {
     }
     actor = ((Shared_MenuData *)(game))->transientPlayers;
     while (actor != 0) {
-        if (Cinema_IsSequenceInWindow() != 0 || ((ObjRecV5 *)(actor))->voiceActive == 0) {
+        if (Cinema_IsSequenceInWindow() != 0 || ((Player *)actor)->respawnHealth == 0) {
             void *work;
 
             work = SoundVoicePool_GetGlobalState();
-            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->firstResourceHandle.pointer);
-            ((ObjRecV5 *)(actor))->firstResourceHandle.handle = 0;
+            SoundVoicePool_StopNode(work, ((Player *)actor)->firstHandle);
+            ((Player *)actor)->firstHandle = 0;
             work = SoundVoicePool_GetGlobalState();
-            SoundVoicePool_StopNode(work, ((ObjRecV5 *)(actor))->secondResourceHandle.pointer);
-            ((ObjRecV5 *)(actor))->secondResourceHandle.handle = 0;
+            SoundVoicePool_StopNode(work, ((Player *)actor)->secondHandle);
+            ((Player *)actor)->secondHandle = 0;
         } else if (g_frontendScreenStatus.status[7] == 0) {
-            void *owner = ((ObjRecV5 *)(actor))->view;
+            void *owner = ((Player *)actor)->view;
             s32 blocked;
 
             if (owner == 0) {
@@ -2200,29 +2200,29 @@ void Playerai_StopInactivePlayerSounds(char *game) {
                 s32 new_value;
                 f32 saved_value;
 
-                base = &((ObjRecV5 *)(actor))->actorBlock;
-                old_value = ((ObjRecV5 *)actor)->controllerState;
+                base = (Block *)&((Player *)actor)->actorParts[1];
+                old_value = ((Player *)actor)->animation;
                 saved_value = g_frameElapsedTime;
-                ((ObjRecV5 *)actor)->actorBlock.actor.flags |= 0x200;
+                ((Player *)actor)->actorParts[1].flags |= 0x200;
                 base->actor.renderFlags = 16;
                 base->actor.flags &= 0xFFFDFFFF;
                 Gobjinst_UpdateActorController(base);
-                if (((ObjRecV5 *)(actor))->cooldown <= 0.0f) {
+                if (((Player *)actor)->cooldown <= 0.0f) {
                     Gobjinst_UpdateActorRootDisplacement((char *)base);
                 }
-                new_value = ((ObjRecV5 *)(actor))->controllerState;
+                new_value = ((Player *)actor)->animation;
                 g_frameElapsedTime = saved_value;
                 if (old_value != new_value) {
-                    ((ObjRecV5 *)(actor))->stateChangeClear = 0;
+                    ((Player *)actor)->animationDone = 0;
                 }
-                ((ObjRecV6 *)(actor))->savedPosition = ((ObjRecV5 *)(actor))->currentPosition;
-                ((ObjRecV6 *)(actor))->savedYaw = ((ObjRecV5 *)(actor))->yaw;
-                ((ObjRecV6 *)(actor))->savedSourceHandle = ((ObjRecV5 *)(actor))->sourceHandle;
-                ((ObjRecV6 *)(actor))->savedResourceBlock = ((ObjRecV5 *)(actor))->resourceBlock;
-                ((ObjRecV6 *)(actor))->savedFlags &= ~0x200;
+                ((Player *)actor)->actorParts[1].position0 = ((Player *)actor)->pos;
+                ((Player *)actor)->actorParts[1].yaw = ((Player *)actor)->heading;
+                ((Player *)actor)->actorParts[1].model = (s32)((Player *)actor)->model14;
+                ((Player *)actor)->actorParts[1].rotation = ((Player *)actor)->orientation;
+                ((Player *)actor)->actorParts[1].flags &= ~0x200;
             }
         }
-        actor = ((ObjRecV5 *)(actor))->next;
+        actor = (char *)((Player *)actor)->next;
     }
 }
 
@@ -2385,9 +2385,9 @@ void Player_DrawMatchCountdown(void *unusedPlayer, ViewState *viewState) {
 
     position = ((HudState *)&hud->state)->timer * g_playerMatchCountdownTimeScale;
     x = (f32)(s32)(position * g_playerMatchCountdownDigitScales);
-    scale_x = viewState->width / (f32)g_hudReferenceViewportWidth;
+    scale_x = ((GameplayCamera *)viewState)->viewWidth / (f32)g_hudReferenceViewportWidth;
     position -= x * ((ScalarPair *)&g_playerMatchCountdownDigitScales)->second;
-    scale_y = viewState->height / (f32)((struct IntPair *)&g_hudReferenceViewportWidth)->second;
+    scale_y = ((GameplayCamera *)viewState)->viewHeight / (f32)((struct IntPair *)&g_hudReferenceViewportWidth)->second;
     if ((x < g_playerMatchCountdownDigitLimit) && (position < g_playerMatchCountdownFractionLimit) &&
         ((g_gameLoopFrameCount % 15U) < 5U)) {
         return;
@@ -2479,12 +2479,12 @@ void Playerai_ToggleForceMarkerEuropean(Player *player, s32 attract) {
 
 /**
  * Tests whether a player's force marker strength is positive.
- * @behavior Compares player->strength against the supplied zero.
+ * @behavior Compares player->zoom, the marker strength, against the supplied zero.
  * @param player Force player to test.
  * @param zero Value compared against, 0.0 from the caller.
  * @return 1 when strength exceeds zero, otherwise 0.
  */
-static inline s32 playerHasForce(ForcePlayer *player, f32 zero) { s32 value = 0; if (zero < player->strength) value = 1; return value; }
+static inline s32 playerHasForce(Player *player, f32 zero) { s32 value = 0; if (zero < player->zoom) value = 1; return value; }
 /**
  * Adds the pull or push of every active force marker to a body's velocity.
  * @behavior For each listed player that is active with positive strength, takes the unit vector from the body to
@@ -2497,29 +2497,29 @@ static inline s32 playerHasForce(ForcePlayer *player, f32 zero) { s32 value = 0;
  * marker is added, even for repulse.
  */
 void Playerai_ApplyPlayerForces(void *listObject, void *bodyObject) {
-    ForcePlayerList *list = listObject;
-    ForceBody *body = bodyObject;
-    ForcePlayer *player;
+    Shared_MenuData *list = listObject;
+    Shared_Particle *body = bodyObject;
+    Player *player;
     s32 changed;
     CVector3 delta, direction;
     f32 distance, force, dot;
     f32 one, zero;
-    player = list->head;
+    player = list->transientPlayers;
     changed = 0;
     if (player != 0) {
         zero = 0.0f;
         one = g_playerForceMarkerUnit;
     do {
-        if (player->active != 0 && playerHasForce(player, zero)) {
-            Graphu64_SubtractVectors(&delta, &player->origin, &body->position);
+        if (player->actorState != 0 && playerHasForce(player, zero)) {
+            Graphu64_SubtractVectors(&delta, &player->aimPosition, &body->inst.pos);
             distance = (delta.x * delta.x + delta.y * delta.y) + delta.z * delta.z;
             Graphu64_NormalizeVec3(&delta);
             changed = 1;
             if (g_playerForceMarkerMaximumDistance < distance) {
                 force = g_playerForceMarkerStrength / distance;
                 if (g_frameElapsedTime < one) force *= g_frameElapsedTime;
-                if (player->attract == 0) force = -force;
-                direction = body->velocity;
+                if (player->zoomMode == 0) force = -force;
+                direction = body->inst.velocity;
                 Graphu64_NormalizeVec3(&direction);
                 dot = delta.x * direction.x + delta.y * direction.y;
                 dot += delta.z * direction.z;
@@ -2529,13 +2529,13 @@ void Playerai_ApplyPlayerForces(void *listObject, void *bodyObject) {
                 force *= dot;
                 Graphu64_ScaleVector(&delta, &delta, force);
             }
-            Graphu64_AddVec3(&body->velocity, &body->velocity, &delta);
+            Graphu64_AddVec3(&body->inst.velocity, &body->inst.velocity, &delta);
         }
         player = player->next;
     } while (player != 0);
     }
     if (changed != 0) {
-        delta = body->velocity;
+        delta = body->inst.velocity;
         Graphu64_NormalizeVec3(&delta);
         body->direction = delta;
     }
