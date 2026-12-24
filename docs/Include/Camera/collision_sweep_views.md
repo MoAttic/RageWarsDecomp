@@ -20,30 +20,6 @@ Behavior:
 
 - A moving actor collides with the ground and with instances as these flags and behaviors say.
 
-### struct Access_s32_C4
-
-```c
-struct Access_s32_C4
-```
-
-A word at offset 0xC4 of a collision actor.
-
-Behavior:
-
-- A collision sweep reads that word through this layout.
-
-### struct Access_s32_D0
-
-```c
-struct Access_s32_D0
-```
-
-A word at offset 0xD0 of a collision actor.
-
-Behavior:
-
-- A collision sweep reads that word through this layout.
-
 ### struct Group
 
 ```c
@@ -79,30 +55,6 @@ Scratch space of one collision sweep.
 Behavior:
 
 - A collision sweep keeps its working data here while it runs.
-
-### struct UnicolCurrentActorRoom
-
-```c
-struct UnicolCurrentActorRoom
-```
-
-The room position of the actor being moved.
-
-Behavior:
-
-- A collision sweep reads the room position of the current actor through this layout.
-
-### struct Access_s8_E6
-
-```c
-struct Access_s8_E6
-```
-
-A byte at offset 0xE6 of a collision actor.
-
-Behavior:
-
-- A collision sweep reads that byte through this layout.
 
 ## Functions
 

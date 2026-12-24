@@ -6,13 +6,9 @@
 #include "Common/legacy_collision_actor.h"
 #include "Common/motion_step.h"
 #include "Common/sharedplayer.h"
-typedef struct Access_s8_E6 Access_s8_E6;
-typedef struct UnicolCurrentActorRoom UnicolCurrentActorRoom;
 typedef struct VectorPair VectorPair;
 typedef struct Group Group;
 typedef struct CollisionSweepWork CollisionSweepWork;
-typedef struct Access_s32_D0 Access_s32_D0;
-typedef struct Access_s32_C4 Access_s32_C4;
 typedef struct UnicolMotionSettings UnicolMotionSettings;
 struct ActorMotion;
 /**
@@ -20,70 +16,35 @@ struct ActorMotion;
  * @behavior A moving actor collides with the ground and with instances as these flags and behaviors say.
  */
 struct UnicolMotionSettings {
-    s32 flags;
-    u8 ground_behavior;
-    u8 instance_behavior;
-    u8 pad[2];
-    s32 w[5];
-};
-/**
- * A word at offset 0xC4 of a collision actor.
- * @behavior A collision sweep reads that word through this layout.
- */
-struct Access_s32_C4 {
-    char pad[0xC4];
-    s32 field;
-};
-/**
- * A word at offset 0xD0 of a collision actor.
- * @behavior A collision sweep reads that word through this layout.
- */
-struct Access_s32_D0 {
-    char pad[0xD0];
-    s32 field;
+    s32 flags; /* motion and collision flags */
+    u8 ground_behavior; /* how the actor reacts to the ground */
+    u8 instance_behavior; /* how the actor reacts to other instances */
+    s32 w[5]; /* remaining settings words, saved and restored whole */
 };
 /**
  * A group of actors with a lead and its members.
  * @behavior A collision sweep walks the members of a group starting from its lead.
  */
 struct Group {
-    void *lead;
+    void *lead; /* first actor of the group */
     char pad4[0x24];
-    char members[1];
+    char members[1]; /* start of the member message pools */
 };
 /**
  * Two vectors, the start and the end of a sweep.
  * @behavior A collision sweep moves a point from the first vector to the second.
  */
 struct VectorPair {
-    CVector3 first;
-    CVector3 second;
-    char pad[8];
+    CVector3 first; /* sweep start */
+    CVector3 second; /* sweep end */
+    char pad[8]; /* stack space no code reads; the sweep frames depend on its size */
 };
 /**
  * Scratch space of one collision sweep.
  * @behavior A collision sweep keeps its working data here while it runs.
  */
 struct CollisionSweepWork {
-    char data[440];
-};
-/**
- * The room position of the actor being moved.
- * @behavior A collision sweep reads the room position of the current actor through this layout.
- */
-struct UnicolCurrentActorRoom {
-    u8 pad[216]; /* +0x0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
-    s32 x; /* +0xD8: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
-    f32 y; /* +0xDC: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
-    s32 z; /* +0xE0: src/Unicol_MoveActorWithCollision_CollisionSweepViews.c */
-};
-/**
- * A byte at offset 0xE6 of a collision actor.
- * @behavior A collision sweep reads that byte through this layout.
- */
-struct Access_s8_E6 {
-    char pad[0xE6];
-    s8 field;
+    char data[440]; /* working storage of the sweep */
 };
 struct Range;
 extern s32 CCollision_TraceActorMotion(struct ActorMotion *object);

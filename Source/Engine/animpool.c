@@ -101,7 +101,7 @@ SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant,
     s32 key;
     void **descriptor;
     void **resource;
-    RecordAnimPoolSpawnAnimationObject *record;
+    CROMObjectInfo *record;
     s32 count;
     s32 size;
     s32 clip;
@@ -115,8 +115,8 @@ SceneEffect *Animpool_SpawnAnimationObject(struct CAnimPool *scene, s32 variant,
             resource = Cache_RequestResource(0, clip, clip, size, 0, 0, 0, &s_animObjectInfoText, 1);
             if (resource != 0) {
                 record = SetN64_GetPackSection(*resource, 0);
-                count = Scene_GetActorDefinition(&g_world, record->count);
-                Graphu64_ScaleVector(&color, &color, Menu_ExpandFloatHighWord(record->angle));
+                count = Scene_GetActorDefinition(&g_world, record->variation);
+                Graphu64_ScaleVector(&color, &color, Menu_ExpandFloatHighWord(record->unitScale));
                 effect = spawn_effect(scene, id, variant, count, owner, position, scale, direction, color, ref);
                 Cache_UnlockResource(0, resource);
             }
@@ -210,8 +210,8 @@ static inline SceneEffect *spawn_effect_animpool_spawndescribedsceneeffect(struc
  * @return The effect, or 0 when resources are off, the count is 0, the id is unresolved or no node is free.
  */
 SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *scene, EffectDesc *desc) {
-    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->id, desc->variant, desc->count, desc->owner, desc->position, desc->scale,
-                        desc->direction, desc->color, 0);
+    return spawn_effect_animpool_spawndescribedsceneeffect(scene, desc->actor.kind, desc->actor.type, (s32)desc->actor.definition, desc->actor.model,
+                        desc->actor.position0, desc->actor.yaw, desc->actor.position1, desc->actor.scale, 0);
 }
 
 /**

@@ -495,8 +495,8 @@ s32 Gobjinst_ChooseAnimationVariant(LevelActor *owner, s32 animationKind, s32 ex
     if (!(owner->flags & 0x40000)) {
         goto fail;
     }
-    resource = Cache_RequestResource(0, ((struct Access_s32_C4 *)(owner))->field,
-        ((struct Access_s32_C4 *)(owner))->field, ((struct Access_s32_D0 *)(owner))->field,
+    resource = Cache_RequestResource(0, owner->resource,
+        owner->resource, owner->resourceFlags,
         0, 0, 0, g_lookupAIAnimTypeAnimObjectInfoText, 1);
     if (resource == 0) {
         goto fail;
@@ -504,7 +504,7 @@ s32 Gobjinst_ChooseAnimationVariant(LevelActor *owner, s32 animationKind, s32 ex
     data = SetN64_GetPackSection(*resource, 1);
     entries = (s32 *)((struct StridedTable *)data)->data;
     total = ((struct StridedTable *)(data))->count;
-    count = Defs_FindSortedValue(entries, ((struct Access_s8_E6 *)(owner))->field, animationKind);
+    count = Defs_FindSortedValue(entries, ((SceneObject *)owner)->animationCount, animationKind);
     if (count != -1) {
         original = count;
         while (count > 0) {

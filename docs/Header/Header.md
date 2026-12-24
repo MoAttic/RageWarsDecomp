@@ -261,13 +261,9 @@ Page: [camera_layouts](../Include/Camera/camera_layouts.md)
 Page: [collision_sweep_views](../Include/Camera/collision_sweep_views.md)
 
 - [collision_sweep_views struct UnicolMotionSettings](../Include/Camera/collision_sweep_views.md#struct-unicolmotionsettings): How an actor's motion reacts to the ground and to other actors.
-- [collision_sweep_views struct Access_s32_C4](../Include/Camera/collision_sweep_views.md#struct-access_s32_c4): A word at offset 0xC4 of a collision actor.
-- [collision_sweep_views struct Access_s32_D0](../Include/Camera/collision_sweep_views.md#struct-access_s32_d0): A word at offset 0xD0 of a collision actor.
 - [collision_sweep_views struct Group](../Include/Camera/collision_sweep_views.md#struct-group): A group of actors with a lead and its members.
 - [collision_sweep_views struct VectorPair](../Include/Camera/collision_sweep_views.md#struct-vectorpair): Two vectors, the start and the end of a sweep.
 - [collision_sweep_views struct CollisionSweepWork](../Include/Camera/collision_sweep_views.md#struct-collisionsweepwork): Scratch space of one collision sweep.
-- [collision_sweep_views struct UnicolCurrentActorRoom](../Include/Camera/collision_sweep_views.md#struct-unicolcurrentactorroom): The room position of the actor being moved.
-- [collision_sweep_views struct Access_s8_E6](../Include/Camera/collision_sweep_views.md#struct-access_s8_e6): A byte at offset 0xE6 of a collision actor.
 
 ## Include/Camera/fade_and_color_blend_views.h
 
@@ -392,11 +388,11 @@ Page: [animation](../Include/Common/animation.md)
 
 Page: [animation_pool](../Include/Common/animation_pool.md)
 
-- [animation_pool struct EffectDesc](../Include/Common/animation_pool.md#struct-effectdesc): No docblock yet.
-- [animation_pool struct RecordAnimPoolSpawnAnimationObject](../Include/Common/animation_pool.md#struct-recordanimpoolspawnanimationobject): No docblock yet.
+- [animation_pool struct EffectDesc](../Include/Common/animation_pool.md#struct-effectdesc): Description of a scene effect to spawn, laid out as a level actor.
+- [animation_pool struct CROMObjectInfo](../Include/Common/animation_pool.md#struct-cromobjectinfo): Object information record of an animation object.
 - [animation_pool struct Six](../Include/Common/animation_pool.md#struct-six): No docblock yet.
 - [animation_pool struct ResourceEntry](../Include/Common/animation_pool.md#struct-resourceentry): No docblock yet.
-- [animation_pool struct AnimationBlendEntry](../Include/Common/animation_pool.md#struct-animationblendentry): No docblock yet.
+- [animation_pool struct AnimationBlendEntry](../Include/Common/animation_pool.md#struct-animationblendentry): Blend parameters of a transition into an animation.
 
 ## Include/Common/animationtriggerdefinition.h
 

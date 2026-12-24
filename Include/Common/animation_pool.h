@@ -6,6 +6,7 @@ struct SceneEffect;
 struct CAnimPool;
 #include "types.h"
 #include "Common/world.h"
+#include "Common/level_actor.h"
 
 #include "Common/sharedplayer.h"
 #include "Common/runtime_declarations.h"
@@ -22,35 +23,33 @@ typedef struct EffectDesc EffectDesc;
 
 struct EffectDesc;
 /**
- * @behavior Description of a scene effect to spawn. Holds the effect id, position, owner, count, direction, color, scale and variant.
+ * Description of a scene effect to spawn, laid out as a level actor.
+ *
+ * @behavior A spawn reads the model index from kind, the model id from type, the definition, the owner from model,
+ *    position0, the heading from yaw, the offset from position1 and the extent from scale.
  */
 struct EffectDesc {
-    u8 id;
-    char pad1[7];
-    CVector3 position;
-    s32 owner;
-    s32 count;
-    CVector3 direction;
-    char pad28[0x28];
-    CVector3 color;
-    char pad5C[0x10];
-    f32 scale;
-    char pad70[0x74];
-    u16 variant;
+    LevelActor actor; /* actor record the effect is described by */
 };
 
 extern struct SceneEffect *Animpool_SpawnDescribedSceneEffect(struct CAnimPool *scene, struct EffectDesc *desc);
 
 extern void *Animpool_AcquireSceneEffect(s32 effectPool, s32 *referenceCount);
 
-struct RecordAnimPoolSpawnAnimationObject;
+struct CROMObjectInfo;
 /**
- * @behavior Animation object view read when spawning from the animation pool. Exposes a count and an angle at offset 0x1C.
+ * Object information record of an animation object.
+ *
+ * @behavior Spawning from the animation pool takes the definition index from variation and the packed size factor
+ *    from unitScale.
  */
-struct RecordAnimPoolSpawnAnimationObject {
-    char pad0[0x1C];
-    u16 count;
-    u16 angle;
+struct CROMObjectInfo {
+    Box bounds; /* model bounds */
+    u8 headTrackStartNode; /* first node that tracks the head */
+    u8 headTrackEndNode; /* last node that tracks the head */
+    u8 headTrackFactor; /* strength of the head tracking */
+    u16 variation; /* actor definition index */
+    u16 unitScale; /* unit scale as the high half of a float */
 };
 
 
@@ -64,12 +63,12 @@ struct Six;
  * @behavior Record of six consecutive 32 bit integers.
  */
 struct Six {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    int f;
+    int a; /* first word */
+    int b; /* second word */
+    int c; /* third word */
+    int d; /* fourth word */
+    int e; /* fifth word */
+    int f; /* sixth word */
 };
 
 
@@ -79,8 +78,8 @@ struct Six {
 
 
 
-struct RecordAnimPoolSpawnAnimationObject;
-typedef struct RecordAnimPoolSpawnAnimationObject RecordAnimPoolSpawnAnimationObject;
+struct CROMObjectInfo;
+typedef struct CROMObjectInfo CROMObjectInfo;
 
 
 struct Anim;
@@ -97,9 +96,9 @@ struct ResourceEntry;
  */
 struct ResourceEntry {
     u16 reservedHalf;
-    u16 span;
+    u16 span; /* span taken by animation loading */
     u16 reservedHalf2;
-    u16 count;
+    u16 count; /* element count taken by animation loading */
 };
 
 struct Six;
@@ -109,14 +108,16 @@ typedef struct Six Six;
 
 
 /**
- * @behavior Eight byte easing parameters returned for a motion animation segment. Holds the frame count and the start and end values.
+ * Blend parameters of a transition into an animation.
+ *
+ * @behavior A nonzero frame count starts a blend that eases between the start and end values.
  */
 typedef struct AnimationBlendEntry {
-    u16 frames;
-    u8 padBeforeStart[3];
-    u8 start;
-    u8 unusedAfterStart;
-    u8 end;
+    u16 frames; /* blend length in frames */
+    u16 exitToFrame; /* frame the previous animation exits to */
+    u16 start; /* easing tangent at the start */
+    u16 end; /* easing tangent at the end */
+    f32 fps; /* playback rate of the transition */
 } AnimationBlendEntry;
 
 #endif

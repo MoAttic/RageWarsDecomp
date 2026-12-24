@@ -64,7 +64,7 @@
   - [cache_allocresourceblock](Include/Cache/cache_allocresourceblock.md): 1 type, 0 functions
 - Camera
   - [camera_layouts](Include/Camera/camera_layouts.md): 1 type, 0 functions
-  - [collision_sweep_views](Include/Camera/collision_sweep_views.md): 8 types, 0 functions
+  - [collision_sweep_views](Include/Camera/collision_sweep_views.md): 4 types, 0 functions
   - [fade_and_color_blend_views](Include/Camera/fade_and_color_blend_views.md): 7 types, 0 functions
 - Common
   - [actor_definition](Include/Common/actor_definition.md): 4 types, 0 functions
