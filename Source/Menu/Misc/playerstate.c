@@ -78,6 +78,7 @@ ControllerProfile *CMenuProfile_FindConfirmingController(s32 *out) {
  * @return The number of connected controllers, or 0 as soon as a connected controller's settings record is not
  * enabled.
  * @behavior Reads the four controller profiles and the matching player settings records. Writes nothing.
+ * @note The settings pointer advances one player record per controller, so the first record it shows is that player's.
  */
 s32 CMenuProfile_CountReadyConnectedPlayers(void) {
     char *rosterRecord;
@@ -92,7 +93,7 @@ s32 CMenuProfile_CountReadyConnectedPlayers(void) {
 loop_1:
     if (*(s32 *) ((char *) g_controllerProfiles + controllerOffset) != 0) {
         connectedCount += 1;
-        if (((Ovldat10EncodedWordsBlock14RestLayout *)rosterRecord)->record49_patch_opcode == 0) {
+        if (((Shared_Game *)rosterRecord)->playerSettings[0].enabled == 0) {
             return 0;
         }
     }

@@ -147,10 +147,10 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
 /**
  * Advances the cursor blink and moves the cursor with left and right input.
  * @param entry not used.
- * @param menu menu whose state and input are read.
+ * @param menu menu whose cursor row and input are read.
  * @return always 0.
  * @behavior Adds g_frameElapsedTime to the blink timer and subtracts the period g_encodedTextCursorTiming[1] once
- * reached. In menu state 2, left moves the cursor down to no less than 0 and right up to no more than the text
+ * reached. While cursor row 2 is selected, left moves the cursor down to no less than 0 and right up to no more than the text
  * length; a move restarts the blink.
  */
 s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
@@ -161,11 +161,11 @@ s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
     if (t >= g_encodedTextCursorTiming[1]) {
         g_encodedTextEntryState.timer = t - g_encodedTextCursorTiming[1];
     }
-    if (menu->state == 2) {
-        if (((s32 (*)(s32))Control_IsLeftPressed)(menu->input) != 0 && g_encodedTextEntryState.value > 0) {
+    if (menu->head.selected == 2) {
+        if (Control_IsLeftPressed(menu->input) != 0 && g_encodedTextEntryState.value > 0) {
             g_encodedTextEntryState.value--;
             g_encodedTextEntryState.timer = 0.0f;
-        } else if (((s32 (*)(s32))Control_IsRightPressed)(menu->input) != 0) {
+        } else if (Control_IsRightPressed(menu->input) != 0) {
             if (g_encodedTextEntryState.value < g_encodedTextEntryState.count) {
                 g_encodedTextEntryState.value++;
                 g_encodedTextEntryState.timer = 0.0f;

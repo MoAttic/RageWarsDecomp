@@ -56,6 +56,8 @@ Behavior:
 
 Returns: The number of connected controllers, or 0 as soon as a connected controller's settings record is not enabled.
 
+Note: The settings pointer advances one player record per controller, so the first record it shows is that player's.
+
 ### CMenuProfile_ResetRoundEndDelay
 
 ```c

@@ -19,42 +19,6 @@ struct Rotor {
     SkyLayerRuntime layer;
 };
 /**
- * The current collision result as the reset code writes it, with the contact records at 0x9C to 0xC4.
- * @behavior Resetting MUST zero the hit instances and contact words and set the part index to -1.
- */
-struct Reusable {
-    /** First hit instance. @behavior A reset MUST zero it. */
-    struct LevelActor *instance0;
-    /** Model word of the first instance. @behavior A reset MUST NOT change it. */
-    s32 instanceValue4;
-    /** Contact point of the first instance. @behavior A reset MUST NOT change it. */
-    CVector3 vec8;
-    /** Part index of the first instance. @behavior A reset MUST set it to -1. */
-    s32 value;
-    /** Part record of the struck instance. @behavior A reset MUST NOT change it. */
-    struct Block70 block18;
-    /** Second hit instance. @behavior A reset MUST zero it. */
-    struct LevelActor *instance88;
-    /** Model word of the second instance. @behavior A reset MUST NOT change it. */
-    s32 instanceValue8C;
-    /** Contact point of the second instance. @behavior A reset MUST NOT change it. */
-    CVector3 vec90;
-    /** Flags of the first surface contact. @behavior A reset MUST zero them. */
-    s32 contactFlags9C;
-    /** Point of the first surface contact. @behavior Particle code reads it while the flags are set. */
-    CVector3 vecA0;
-    char padAC[0xB0 - 0xAC];
-    /** Flags of the second surface contact. @behavior A reset MUST zero them. */
-    s32 contactFlagsB0;
-    /** Flags of the third surface contact. @behavior A reset MUST zero them. */
-    s32 contactFlagsB4;
-    /** Point of the third surface contact. @behavior Particle code reads it while the flags are set. */
-    CVector3 vecB8;
-    /** Model word of the last contact record. @behavior A reset MUST zero it. */
-    s32 instanceValueC4;
-};
-typedef struct Reusable Reusable;
-/**
  * Request to free a virtual region.
  * @behavior The pager reads the type, value and data of the request from this record.
  */

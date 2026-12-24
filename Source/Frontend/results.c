@@ -1502,6 +1502,7 @@ void Results_FillProfileWeaponRows(void) {
  * Lists the weapons the selected player owns.
  * @behavior Empties the rows, then adds a row for each owned weapon from 1 to 21 of the selected player settings. Weapon 0 is left out.
  * @note The row number is not capped: a sixth or later weapon is drawn on the first window.
+ * @note Each flag is read through a settings pointer shifted by the player and weapon offset, so it sits at weapon 0 of the first record.
  */
 void Results_FillSelectedPlayerWeaponRows(void) {
     s32 count;
@@ -1510,9 +1511,9 @@ void Results_FillSelectedPlayerWeaponRows(void) {
 
     CTrialCatalogue_ShowTrialOptionChildren();
     count = 0;
-    base = g_trialCatalogueScreen->player * 150;
+    base = g_trialCatalogueScreen->player * sizeof(Shared_PlayerSettingsRecord);
     for (weapon = 0; weapon < 22; weapon++) {
-        if (((Ovldat10EncodedWordsBlock14RestLayout *)(weapon + base + (u8 *)&g_gameSettings))->record41_line_inc_opcode == 1) {
+        if (((Shared_Game *)(weapon + base + (u8 *)&g_gameSettings))->playerSettings[0].weapons[0] == 1) {
             if (weapon != 0) {
                 Results_SetTrialWeaponRow(count, weapon, 0);
                 count += 1;

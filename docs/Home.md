@@ -241,7 +241,7 @@
 - Data
   - [g_unlockgatedlistscreen](Include/Data/g_unlockgatedlistscreen.md): 1 type, 0 functions
   - [initialized_runtime_buffers](Include/Data/initialized_runtime_buffers.md): 2 types, 0 functions
-  - [rest_source_records](Include/Data/rest_source_records.md): 180 types, 0 functions
+  - [rest_source_records](Include/Data/rest_source_records.md): 179 types, 0 functions
   - [rom_callback_word](Include/Data/rom_callback_word.md): 1 type, 0 functions
   - [sn_link_records](Include/Data/sn_link_records.md): 12 types, 0 functions
   - [totals_panels](Include/Data/totals_panels.md): 5 types, 0 functions
@@ -355,7 +355,7 @@
 - Multi
   - [initial_layouts](Include/Multi/initial_layouts.md): 1 type, 0 functions
   - [player_slots](Include/Multi/player_slots.md): 2 types, 0 functions
-  - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 7 types, 0 functions
+  - [setup_setupnamespinner](Include/Multi/setup_setupnamespinner.md): 3 types, 0 functions
 - Ovlgame
   - [menu_handlesessionoptionpage](Include/Ovlgame/menu_handlesessionoptionpage.md): 1 type, 0 functions
   - [ovlgame_initializedynamiclightpool](Include/Ovlgame/ovlgame_initializedynamiclightpool.md): 1 type, 0 functions
@@ -389,7 +389,7 @@
   - [sceneprimaryactors](Include/Scene/sceneprimaryactors.md): 1 type, 0 functions
   - [simple_instance_record](Include/Scene/simple_instance_record.md): 1 type, 0 functions
 - Sched
-  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 5 types, 0 functions
+  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 4 types, 0 functions
 - System
   - [contact_effect](Include/System/contact_effect.md): 1 type, 0 functions
   - [engine_data_source](Include/System/engine_data_source.md): 7 types, 0 functions

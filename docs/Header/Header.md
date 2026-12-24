@@ -2171,7 +2171,6 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct RestDecimalPowersPool793](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool793): Decimal powers table with a prefix and tail.
 - [rest_source_records struct Ovldat10EncodedWordsBlock17AfterLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17afterlayout): Linker records that follow the block 17 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock17MidLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17midlayout): Linker records in the middle of block 17 of the tenth overlay data.
-- [rest_source_records struct Ovldat10EncodedWordsBlock14RestLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock14restlayout): Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
 - [rest_source_records struct Ovldat10EncodedWordsBlock3Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock3layout): Linker records of block 3 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock4Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock4layout): Linker records of block 4 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock8Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock8layout): Linker records of block 8 of the tenth overlay data.
@@ -3123,13 +3122,9 @@ Page: [player_slots](../Include/Multi/player_slots.md)
 
 Page: [setup_setupnamespinner](../Include/Multi/setup_setupnamespinner.md)
 
-- [setup_setupnamespinner struct NameSlotPart](../Include/Multi/setup_setupnamespinner.md#struct-nameslotpart): Name-slot model a spinner menu points at: four 0x28-byte part records from +0x30, each with display flags at +0 (0x1800000 marks the highlighted slot).
-- [setup_setupnamespinner struct NameSlotModel](../Include/Multi/setup_setupnamespinner.md#struct-nameslotmodel): Name slot model with four parts.
-- [setup_setupnamespinner struct NameSpinnerMenu](../Include/Multi/setup_setupnamespinner.md#struct-namespinnermenu): Name spinner menu fields.
-- [setup_setupnamespinner struct PlayerOptionsEntry](../Include/Multi/setup_setupnamespinner.md#struct-playeroptionsentry): Player options entry fields.
-- [setup_setupnamespinner struct StyleMultiDrawNameCursor](../Include/Multi/setup_setupnamespinner.md#struct-stylemultidrawnamecursor): Style fields used to draw the name cursor.
+- [setup_setupnamespinner struct NameSpinnerMenu](../Include/Multi/setup_setupnamespinner.md#struct-namespinnermenu): The front of a live menu block as the name entry callbacks use it, up to the second opening factor.
+- [setup_setupnamespinner struct PlayerOptionsEntry](../Include/Multi/setup_setupnamespinner.md#struct-playeroptionsentry): The front of the player options menu block: cursor, placement and entries.
 - [setup_setupnamespinner struct NameSpinnerEntry](../Include/Multi/setup_setupnamespinner.md#struct-namespinnerentry): Name entry state of one player.
-- [setup_setupnamespinner struct NameEditMenuContext](../Include/Multi/setup_setupnamespinner.md#struct-nameeditmenucontext): Name edit menu context.
 
 ## Include/Ovlgame/menu_handlesessionoptionpage.h
 
@@ -3322,7 +3317,6 @@ Page: [simple_instance_record](../Include/Scene/simple_instance_record.md)
 Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 
 - [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): A sky layer record as the rotor update and the layer sorts use it.
-- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): The current collision result as the reset code writes it, with the contact records at 0x9C to 0xC4.
 - [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): Request to free a virtual region.
 - [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.
 - [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): Pager operation request.

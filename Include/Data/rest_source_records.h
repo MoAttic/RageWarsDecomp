@@ -2947,27 +2947,6 @@ typedef struct Ovldat10EncodedWordsBlock17MidLayout {
 } Ovldat10EncodedWordsBlock17MidLayout;
 
 /**
- * Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
- * @behavior Results_FillSelectedPlayerWeaponRows and CMenuProfile_CountReadyConnectedPlayers add a multiple of the
- * player settings stride to the record address and read the fields of the matching player through this layout.
- * @note The type and the field names record41_line_inc_opcode and record49_patch_opcode are historical; the bytes
- * are game settings, not linker records.
- */
-typedef struct Ovldat10EncodedWordsBlock14RestLayout {
-    /* Game header, default player record and the first player's results fields, laid out by Shared_Game. No read
-     * goes through this layout. */
-    u8 pad[0x11C];
-    /** Owned flag of weapon 0 of the first player. @behavior The results weapon menu reads it as the base of the owned weapon flags; a value of 1 lists the weapon. */
-    u8 record41_line_inc_opcode;
-    /** Owned flags of weapons 1 to 21. @readers Results_FillSelectedPlayerWeaponRows */
-    u8 remainingWeaponFlags[21];
-    /** Level each owned item is equipped at. @behavior Indexed by weapon id, as in the player settings record. */
-    u8 loadoutLevels[22];
-    /** Enabled flag of the first player slot. @behavior A connected controller with a zero flag makes the ready player count zero. */
-    u8 record49_patch_opcode;
-} Ovldat10EncodedWordsBlock14RestLayout;
-
-/**
  * Linker records of block 3 of the tenth overlay data.
  * @behavior The overlay linker records are read as line increments in this block.
  */

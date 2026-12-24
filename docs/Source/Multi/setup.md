@@ -50,7 +50,7 @@ Parameters:
 s32 Setup_UpdateNameCursor(void *owner, NameSpinnerMenu *menu);
 ```
 
-Advances the name cursor blink timer and moves the cursor left or right while the menu is active.
+Advances the name cursor blink timer and moves the cursor left or right while the name entry row is selected.
 
 Behavior:
 
@@ -105,7 +105,7 @@ Returns: 1 when the last pair compared is equal, otherwise 0.
 ### Setup_DrawNameCursor
 
 ```c
-void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, StyleMultiDrawNameCursor *style);
+void Setup_DrawNameCursor(void *menu, SetupScreenModel *item, void *third, NameSpinnerMenu *style);
 ```
 
 Draws the blinking name cursor bar under the selected character, then draws the item text.
@@ -119,12 +119,12 @@ Parameters:
 - `menu`: Menu that owns the item.
 - `item`: Localized text item being drawn.
 - `third`: Third argument passed on to the item text draw.
-- `style`: Draw style with the player id, alpha and fade.
+- `style`: Draw style with the player and opening factors.
 
 ### Setup_DeleteNameCharacter
 
 ```c
-s32 Setup_DeleteNameCharacter(s32 owner, NameEditMenuContext *menuEntry);
+s32 Setup_DeleteNameCharacter(s32 owner, NameSpinnerMenu *menuEntry);
 ```
 
 Deletes the last character of the player's name entry and resets its cursor timer.
@@ -136,14 +136,14 @@ Behavior:
 Parameters:
 
 - `owner`: Menu owner, unused.
-- `menuEntry`: Name edit context identifying the player.
+- `menuEntry`: Name entry menu identifying the player.
 
 Returns: Always 0.
 
 ### Setup_CommitPlayerName
 
 ```c
-s32 Setup_CommitPlayerName(s32 first, NameEditMenuContext *second, s32 third);
+s32 Setup_CommitPlayerName(s32 first, NameSpinnerMenu *second, s32 third);
 ```
 
 Copies the saved name into the player's settings with blanks for empty characters, restores the default name when empty, and creates the menu.
@@ -155,7 +155,7 @@ Behavior:
 Parameters:
 
 - `first`: First argument passed to Menu_TryCreateMenu.
-- `second`: Name edit context holding the player.
+- `second`: Name entry menu holding the player.
 - `third`: Third argument passed to Menu_TryCreateMenu.
 
 Returns: Always 1.

@@ -1,4 +1,5 @@
 #include "Common/level_actor.h"
+#include "Common/output.h"
 #include "Engine/Unicol/Collide/ccollision_testoffsetpolygon.h"
 #include "Polycol/polycol_tracegeometry.h"
 #include "Polycol/cpolycollision_traceceilingtriangle.h"
@@ -1151,7 +1152,7 @@ void CCollision_Initialize(void) {
  * @behavior Zeroes the hit instances and contact words and sets the part index to -1, through g_collisionCurrentActor.
  */
 void CCollision_ResetResult(void) {
-    Reusable *record = g_collisionCurrentActor;
+    CCollisionResults *record = g_collisionCurrentActor;
     record->instance0 = 0;
     record->value = -1;
     record->instance88 = 0;
@@ -1178,13 +1179,13 @@ void CCollision_ApplySetupTable(CCollisionSetup_t *setupTable)
         do {
             CCollisionInfo2_t *info = setup->m_pCollInfo;
 
-            ((Reusable *)g_collisionCurrentActor)->instance0 = 0;
-            ((Reusable *)g_collisionCurrentActor)->value = counter;
-            ((Reusable *)g_collisionCurrentActor)->instance88 = 0;
-            ((Reusable *)g_collisionCurrentActor)->contactFlags9C = 0;
-            ((Reusable *)g_collisionCurrentActor)->contactFlagsB0 = 0;
-            ((Reusable *)g_collisionCurrentActor)->contactFlagsB4 = 0;
-            ((Reusable *)g_collisionCurrentActor)->instanceValueC4 = 0;
+            g_collisionCurrentActor->instance0 = 0;
+            g_collisionCurrentActor->value = counter;
+            g_collisionCurrentActor->instance88 = 0;
+            g_collisionCurrentActor->contactFlags9C = 0;
+            g_collisionCurrentActor->contactFlagsB0 = 0;
+            g_collisionCurrentActor->contactFlagsB4 = 0;
+            g_collisionCurrentActor->instanceValueC4 = 0;
 
             info->dwFlags = setup->m_dwFlags;
             info->InstanceBehavior = setup->m_InstanceBehavior;

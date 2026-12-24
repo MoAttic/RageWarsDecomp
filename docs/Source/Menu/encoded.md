@@ -89,12 +89,12 @@ Advances the cursor blink and moves the cursor with left and right input.
 
 Behavior:
 
-- Adds g_frameElapsedTime to the blink timer and subtracts the period g_encodedTextCursorTiming[1] once reached. In menu state 2, left moves the cursor down to no less than 0 and right up to no more than the text length; a move restarts the blink.
+- Adds g_frameElapsedTime to the blink timer and subtracts the period g_encodedTextCursorTiming[1] once reached. While cursor row 2 is selected, left moves the cursor down to no less than 0 and right up to no more than the text length; a move restarts the blink.
 
 Parameters:
 
 - `entry`: not used.
-- `menu`: menu whose state and input are read.
+- `menu`: menu whose cursor row and input are read.
 
 Returns: always 0.
 

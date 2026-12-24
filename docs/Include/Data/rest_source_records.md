@@ -2096,20 +2096,6 @@ Behavior:
 
 - The overlay linker records are read as patches and switch offsets in this block.
 
-### struct Ovldat10EncodedWordsBlock14RestLayout
-
-```c
-struct Ovldat10EncodedWordsBlock14RestLayout
-```
-
-Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
-
-Behavior:
-
-- Results_FillSelectedPlayerWeaponRows and CMenuProfile_CountReadyConnectedPlayers add a multiple of the player settings stride to the record address and read the fields of the matching player through this layout.
-
-Note: The type and the field names record41_line_inc_opcode and record49_patch_opcode are historical; the bytes are game settings, not linker records.
-
 ### struct Ovldat10EncodedWordsBlock3Layout
 
 ```c

@@ -632,6 +632,7 @@ Behavior:
 - Empties the rows, then adds a row for each owned weapon from 1 to 21 of the selected player settings. Weapon 0 is left out.
 
 Note: The row number is not capped: a sixth or later weapon is drawn on the first window.
+Note: Each flag is read through a settings pointer shifted by the player and weapon offset, so it sits at weapon 0 of the first record.
 
 ### Results_FillTrialPresetWeaponRows
 
