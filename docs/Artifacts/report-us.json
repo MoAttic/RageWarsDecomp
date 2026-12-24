@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 99.9942,
+    "fuzzy_match_percent": 99.9944,
     "total_code": "1107572",
-    "matched_code": "461300",
-    "matched_code_percent": 41.6497,
+    "matched_code": "482164",
+    "matched_code_percent": 43.5334,
     "total_data": "273120",
     "matched_data": "203843",
     "matched_data_percent": 74.635,
     "total_functions": 4253,
-    "matched_functions": 2417,
-    "matched_functions_percent": 56.8305,
-    "complete_code": "144036",
-    "complete_code_percent": 13.0047,
+    "matched_functions": 2487,
+    "matched_functions_percent": 58.4764,
+    "complete_code": "144984",
+    "complete_code_percent": 13.0903,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 402,
-    "complete_units": 199
+    "complete_units": 201
   },
   "units": [
     {
@@ -6996,16 +6996,16 @@
     {
       "name": "Source/Ai/weapon.c",
       "measures": {
-        "fuzzy_match_percent": 99.9909,
+        "fuzzy_match_percent": 99.991,
         "total_code": "4228",
-        "matched_code": "384",
-        "matched_code_percent": 9.0823,
+        "matched_code": "416",
+        "matched_code_percent": 9.8392,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 34,
-        "matched_functions": 8,
-        "matched_functions_percent": 23.5294,
+        "matched_functions": 9,
+        "matched_functions_percent": 26.4706,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -7017,7 +7017,7 @@
         {
           "name": "Weapon_SpawnTargetPlayerFireEffect",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149787428"
           }
@@ -8278,16 +8278,16 @@
     {
       "name": "Source/Engine/Unicol/collide.c",
       "measures": {
-        "fuzzy_match_percent": 99.9966,
+        "fuzzy_match_percent": 99.9968,
         "total_code": "7956",
-        "matched_code": "5240",
-        "matched_code_percent": 65.8622,
+        "matched_code": "5388",
+        "matched_code_percent": 67.7225,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 25,
-        "matched_functions": 19,
-        "matched_functions_percent": 76.0,
+        "matched_functions": 20,
+        "matched_functions_percent": 80.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -8467,7 +8467,7 @@
         {
           "name": "CCollision_IsNearerContact",
           "size": "148",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149838148"
           }
@@ -8508,16 +8508,16 @@
     {
       "name": "Source/Engine/Unicol/instcol.c",
       "measures": {
-        "fuzzy_match_percent": 99.9909,
+        "fuzzy_match_percent": 99.9932,
         "total_code": "5968",
-        "matched_code": "548",
-        "matched_code_percent": 9.1823,
+        "matched_code": "1900",
+        "matched_code_percent": 31.8365,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 9,
-        "matched_functions": 4,
-        "matched_functions_percent": 44.4444,
+        "matched_functions": 5,
+        "matched_functions_percent": 55.5556,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -8561,7 +8561,7 @@
         {
           "name": "CInstanceCollision_TraceActorBounds",
           "size": "1352",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149842168"
           }
@@ -9470,16 +9470,16 @@
     {
       "name": "Source/Engine/Instance/gobjinst.c",
       "measures": {
-        "fuzzy_match_percent": 99.9916,
+        "fuzzy_match_percent": 99.992,
         "total_code": "31552",
-        "matched_code": "4992",
-        "matched_code_percent": 15.8215,
+        "matched_code": "6276",
+        "matched_code_percent": 19.891,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 77,
-        "matched_functions": 23,
-        "matched_functions_percent": 29.8701,
+        "matched_functions": 25,
+        "matched_functions_percent": 32.4675,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -9531,7 +9531,7 @@
         {
           "name": "Gobjinst_HasClearInstancePath",
           "size": "300",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149868856"
           }
@@ -9595,7 +9595,7 @@
         {
           "name": "Gobjinst_AdvanceActorRootMotion",
           "size": "984",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149872336"
           }
@@ -10602,16 +10602,16 @@
     {
       "name": "Source/Engine/Instance/simpinst.c",
       "measures": {
-        "fuzzy_match_percent": 99.9901,
+        "fuzzy_match_percent": 99.9955,
         "total_code": "4020",
-        "matched_code": "40",
-        "matched_code_percent": 0.995,
+        "matched_code": "2204",
+        "matched_code_percent": 54.8259,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 15,
-        "matched_functions": 1,
-        "matched_functions_percent": 6.6667,
+        "matched_functions": 9,
+        "matched_functions_percent": 60.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -10631,7 +10631,7 @@
         {
           "name": "Simple_DrawCachedModel",
           "size": "512",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149903216"
           }
@@ -10655,7 +10655,7 @@
         {
           "name": "Simpinst_RefreshModelResourceUsage",
           "size": "396",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149904616"
           }
@@ -10663,7 +10663,7 @@
         {
           "name": "Simpinst_RegisterModelVariantResources",
           "size": "476",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149905012"
           }
@@ -10671,7 +10671,7 @@
         {
           "name": "Simpinst_ClearCachedResource",
           "size": "8",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149905488"
           }
@@ -10695,7 +10695,7 @@
         {
           "name": "Simpinst_UpdateScaleTransition",
           "size": "120",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149905792"
           }
@@ -10711,7 +10711,7 @@
         {
           "name": "Simpinst_BuildObjectTransform",
           "size": "184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149905940"
           }
@@ -10719,7 +10719,7 @@
         {
           "name": "Simpinst_RequestModelVariant",
           "size": "364",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149906124"
           }
@@ -10735,7 +10735,7 @@
         {
           "name": "Simpinst_BuildLitGeometryResource",
           "size": "104",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149906620"
           }
@@ -10752,16 +10752,16 @@
     {
       "name": "Source/Engine/Instance/statinst.c",
       "measures": {
-        "fuzzy_match_percent": 99.9904,
+        "fuzzy_match_percent": 99.9936,
         "total_code": "5328",
-        "matched_code": "228",
-        "matched_code_percent": 4.2793,
+        "matched_code": "1944",
+        "matched_code_percent": 36.4865,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 19,
-        "matched_functions": 3,
-        "matched_functions_percent": 15.7895,
+        "matched_functions": 11,
+        "matched_functions_percent": 57.8947,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -10805,7 +10805,7 @@
         {
           "name": "Statinst_DrawModel",
           "size": "372",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149909576"
           }
@@ -10821,7 +10821,7 @@
         {
           "name": "Statinst_AcquireGeometry",
           "size": "396",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149910340"
           }
@@ -10837,7 +10837,7 @@
         {
           "name": "Statinst_RegisterGeometryResources",
           "size": "188",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149910848"
           }
@@ -10845,7 +10845,7 @@
         {
           "name": "Statinst_GetPropModelIndex",
           "size": "40",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149911036"
           }
@@ -10869,7 +10869,7 @@
         {
           "name": "Statinst_RefreshResourceUsage",
           "size": "80",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149911148"
           }
@@ -10877,7 +10877,7 @@
         {
           "name": "Statinst_CollectPropResources",
           "size": "204",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149911228"
           }
@@ -10893,7 +10893,7 @@
         {
           "name": "Statinst_BuildLitGeometryResource",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149911492"
           }
@@ -10901,7 +10901,7 @@
         {
           "name": "Statinst_DrawGeometryVariant",
           "size": "348",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2149911580"
           }
@@ -15072,16 +15072,16 @@
     {
       "name": "Source/Engine/events.c",
       "measures": {
-        "fuzzy_match_percent": 99.9913,
+        "fuzzy_match_percent": 99.9922,
         "total_code": "11280",
-        "matched_code": "1452",
-        "matched_code_percent": 12.8723,
+        "matched_code": "2476",
+        "matched_code_percent": 21.9504,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 49,
-        "matched_functions": 14,
-        "matched_functions_percent": 28.5714,
+        "matched_functions": 24,
+        "matched_functions_percent": 48.9796,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -15157,7 +15157,7 @@
         {
           "name": "Events_PlayClipEvent",
           "size": "224",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150003364"
           }
@@ -15221,7 +15221,7 @@
         {
           "name": "Events_ApplyDirectDamage",
           "size": "96",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150005496"
           }
@@ -15229,7 +15229,7 @@
         {
           "name": "Events_ApplyRadialDamage",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150005592"
           }
@@ -15237,7 +15237,7 @@
         {
           "name": "Events_ApplyRadialDamageWithKnockback",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150005680"
           }
@@ -15317,7 +15317,7 @@
         {
           "name": "Events_ApplyFlag100RadialDamage",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150006568"
           }
@@ -15325,7 +15325,7 @@
         {
           "name": "Events_ApplyFlag100RadialKnockback",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150006656"
           }
@@ -15333,7 +15333,7 @@
         {
           "name": "Events_ApplyFlag200RadialDamage",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150006744"
           }
@@ -15341,7 +15341,7 @@
         {
           "name": "Events_ApplyFlag200RadialKnockback",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150006832"
           }
@@ -15349,7 +15349,7 @@
         {
           "name": "Events_ApplyFlag400RadialDamage",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150006920"
           }
@@ -15357,7 +15357,7 @@
         {
           "name": "Events_ApplyFlag400RadialKnockback",
           "size": "88",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150007008"
           }
@@ -21222,16 +21222,16 @@
     {
       "name": "Source/Ui/Smos/SM_SMngr.c",
       "measures": {
-        "fuzzy_match_percent": 99.9958,
+        "fuzzy_match_percent": 99.9964,
         "total_code": "5784",
-        "matched_code": "3364",
-        "matched_code_percent": 58.1604,
+        "matched_code": "3704",
+        "matched_code_percent": 64.0387,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 10,
-        "matched_functions": 6,
-        "matched_functions_percent": 60.0,
+        "matched_functions": 7,
+        "matched_functions_percent": 70.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -21307,7 +21307,7 @@
         {
           "name": "FindMenuElement",
           "size": "340",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150203568"
           }
@@ -23296,16 +23296,16 @@
     {
       "name": "Source/Ui/Quag/N64_Eng.c",
       "measures": {
-        "fuzzy_match_percent": 99.9944,
+        "fuzzy_match_percent": 99.9972,
         "total_code": "1628",
-        "matched_code": "720",
-        "matched_code_percent": 44.226,
+        "matched_code": "1172",
+        "matched_code_percent": 71.9902,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 15,
-        "matched_functions_percent": 71.4286,
+        "matched_functions": 17,
+        "matched_functions_percent": 80.9524,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -23389,7 +23389,7 @@
         {
           "name": "N64Eng_DispatchNumericWidgetEvent",
           "size": "144",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150242960"
           }
@@ -23397,7 +23397,7 @@
         {
           "name": "N64Eng_DrawNumericWidgetChildren",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2150243104"
           }
@@ -34188,16 +34188,16 @@
     {
       "name": "Source/frontend.c",
       "measures": {
-        "fuzzy_match_percent": 99.9937,
+        "fuzzy_match_percent": 99.9941,
         "total_code": "8628",
-        "matched_code": "3220",
-        "matched_code_percent": 37.3204,
+        "matched_code": "3560",
+        "matched_code_percent": 41.261,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 13,
-        "matched_functions_percent": 61.9048,
+        "matched_functions": 14,
+        "matched_functions_percent": 66.6667,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34289,7 +34289,7 @@
         {
           "name": "Frontend_UpdateSliderGeometry",
           "size": "340",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151729616"
           }
@@ -34432,35 +34432,35 @@
     {
       "name": "Source/Menu/Event/slider.c",
       "measures": {
-        "fuzzy_match_percent": 99.99,
+        "fuzzy_match_percent": 100.0,
         "total_code": "584",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "584",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "584",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "Event_HandleSliderMessage",
           "size": "584",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151729024"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Menu/Event/slider.c",
         "progress_categories": [
           "game"
@@ -34470,16 +34470,16 @@
     {
       "name": "Source/Frontend/widget.c",
       "measures": {
-        "fuzzy_match_percent": 99.9965,
+        "fuzzy_match_percent": 100.0,
         "total_code": "8576",
-        "matched_code": "5536",
-        "matched_code_percent": 64.5522,
+        "matched_code": "8564",
+        "matched_code_percent": 99.8601,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 12,
-        "matched_functions_percent": 57.1429,
+        "matched_functions": 20,
+        "matched_functions_percent": 95.2381,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34499,7 +34499,7 @@
         {
           "name": "Widget_DrawImageWidget",
           "size": "572",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151730640"
           }
@@ -34507,7 +34507,7 @@
         {
           "name": "Widget_DrawGradientWidget",
           "size": "836",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151731212"
           }
@@ -34531,7 +34531,7 @@
         {
           "name": "Widget_ComputeWidgetBounds",
           "size": "1448",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151735636"
           }
@@ -34611,7 +34611,7 @@
         {
           "name": "Widget_CollectSiblingFlags",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738312"
           }
@@ -34619,7 +34619,7 @@
         {
           "name": "Widget_AnyVisibleSibling",
           "size": "36",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738344"
           }
@@ -34627,7 +34627,7 @@
         {
           "name": "Widget_AnySiblingFlag01",
           "size": "32",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738380"
           }
@@ -34635,7 +34635,7 @@
         {
           "name": "Widget_AnySiblingFlag40",
           "size": "36",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738412"
           }
@@ -34643,7 +34643,7 @@
         {
           "name": "Widget_ListHasFlag100",
           "size": "36",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738448"
           }
@@ -34668,16 +34668,16 @@
     {
       "name": "Source/Frontend/node.c",
       "measures": {
-        "fuzzy_match_percent": 99.9933,
+        "fuzzy_match_percent": 99.9961,
         "total_code": "16556",
-        "matched_code": "5460",
-        "matched_code_percent": 32.979,
+        "matched_code": "10168",
+        "matched_code_percent": 61.4158,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 79,
-        "matched_functions": 47,
-        "matched_functions_percent": 59.4937,
+        "matched_functions": 59,
+        "matched_functions_percent": 74.6835,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -34697,7 +34697,7 @@
         {
           "name": "Node_FindWidgetPredecessor",
           "size": "144",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738664"
           }
@@ -34713,7 +34713,7 @@
         {
           "name": "Node_InsertWidgetBefore",
           "size": "192",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151738980"
           }
@@ -34721,7 +34721,7 @@
         {
           "name": "Node_WrapNodeInParent",
           "size": "224",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151739172"
           }
@@ -34737,7 +34737,7 @@
         {
           "name": "Node_SwapWidgetTreePositions",
           "size": "284",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151739588"
           }
@@ -34753,7 +34753,7 @@
         {
           "name": "Node_SetRecordBytePair",
           "size": "12",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151740028"
           }
@@ -34777,7 +34777,7 @@
         {
           "name": "Node_SetRecordValueQuad",
           "size": "24",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151740056"
           }
@@ -34793,7 +34793,7 @@
         {
           "name": "Node_DrawClippedChildren",
           "size": "312",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151740368"
           }
@@ -34833,7 +34833,7 @@
         {
           "name": "Node_ReleaseActiveChunkImages",
           "size": "348",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151740928"
           }
@@ -34841,7 +34841,7 @@
         {
           "name": "Node_RelocateWidgetTree",
           "size": "772",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151741276"
           }
@@ -34881,7 +34881,7 @@
         {
           "name": "Node_GetImageTexture",
           "size": "1184",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151745268"
           }
@@ -34889,7 +34889,7 @@
         {
           "name": "Node_LoadTextureIntoOutput",
           "size": "776",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151746452"
           }
@@ -34913,7 +34913,7 @@
         {
           "name": "Node_ReleaseChunkImages",
           "size": "436",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151749016"
           }
@@ -36194,16 +36194,16 @@
     {
       "name": "Source/Ui/Tsmos/Smp/smp_frameanim.c",
       "measures": {
-        "fuzzy_match_percent": 99.9961,
+        "fuzzy_match_percent": 99.9987,
         "total_code": "1068",
-        "matched_code": "652",
-        "matched_code_percent": 61.0487,
+        "matched_code": "924",
+        "matched_code_percent": 86.5169,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 15,
-        "matched_functions": 13,
-        "matched_functions_percent": 86.6667,
+        "matched_functions": 14,
+        "matched_functions_percent": 93.3333,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -36231,7 +36231,7 @@
         {
           "name": "SmpFrameAnim_CreateFrameSequence",
           "size": "272",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151782732"
           }
@@ -36516,16 +36516,16 @@
     {
       "name": "Source/Ui/Tsmos/Smp/smp_slider.c",
       "measures": {
-        "fuzzy_match_percent": 99.9907,
+        "fuzzy_match_percent": 99.9929,
         "total_code": "1408",
-        "matched_code": "96",
-        "matched_code_percent": 6.8182,
+        "matched_code": "404",
+        "matched_code_percent": 28.6932,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 17,
-        "matched_functions": 3,
-        "matched_functions_percent": 17.6471,
+        "matched_functions": 4,
+        "matched_functions_percent": 23.5294,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -36633,7 +36633,7 @@
         {
           "name": "SmpSlider_DrawSliderWidget",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151786548"
           }
@@ -36768,16 +36768,16 @@
     {
       "name": "Source/Ui/Tsmos/Smp/smp_button.c",
       "measures": {
-        "fuzzy_match_percent": 99.9937,
+        "fuzzy_match_percent": 99.9961,
         "total_code": "2588",
-        "matched_code": "952",
-        "matched_code_percent": 36.7852,
+        "matched_code": "1568",
+        "matched_code_percent": 60.5873,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 21,
-        "matched_functions": 10,
-        "matched_functions_percent": 47.619,
+        "matched_functions": 12,
+        "matched_functions_percent": 57.1429,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -36829,7 +36829,7 @@
         {
           "name": "SmpButton_DrawListWidget",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151788172"
           }
@@ -36917,7 +36917,7 @@
         {
           "name": "SmpButton_DrawButtonWidget",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151789648"
           }
@@ -36966,16 +36966,16 @@
     {
       "name": "Source/Ui/Tsmos/Smp/smp_overlay.c",
       "measures": {
-        "fuzzy_match_percent": 99.9943,
+        "fuzzy_match_percent": 99.9951,
         "total_code": "4124",
-        "matched_code": "1788",
-        "matched_code_percent": 43.356,
+        "matched_code": "2116",
+        "matched_code_percent": 51.3094,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 31,
-        "matched_functions": 19,
-        "matched_functions_percent": 61.2903,
+        "matched_functions": 21,
+        "matched_functions_percent": 67.7419,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -37027,7 +37027,7 @@
         {
           "name": "SmpOverlay_GetSlotValue",
           "size": "20",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151790716"
           }
@@ -37075,7 +37075,7 @@
         {
           "name": "SmpOverlay_DrawOverlayWidget",
           "size": "308",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151791232"
           }
@@ -40184,16 +40184,16 @@
     {
       "name": "Source/Frontend/pakprofile.c",
       "measures": {
-        "fuzzy_match_percent": 99.9937,
+        "fuzzy_match_percent": 99.9939,
         "total_code": "4644",
-        "matched_code": "1704",
-        "matched_code_percent": 36.6925,
+        "matched_code": "1808",
+        "matched_code_percent": 38.932,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 11,
-        "matched_functions": 7,
-        "matched_functions_percent": 63.6364,
+        "matched_functions": 8,
+        "matched_functions_percent": 72.7273,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -40285,7 +40285,7 @@
         {
           "name": "Frontend_ResetNameRepeatOnEvent",
           "size": "104",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151898092"
           }
@@ -41870,22 +41870,22 @@
     {
       "name": "Source/Frontend/timed_transition.c",
       "measures": {
-        "fuzzy_match_percent": 99.996,
+        "fuzzy_match_percent": 100.0,
         "total_code": "364",
-        "matched_code": "220",
-        "matched_code_percent": 60.4396,
+        "matched_code": "364",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 3,
-        "matched_functions": 2,
-        "matched_functions_percent": 66.6667,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 100.0,
+        "complete_code": "364",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -41907,14 +41907,14 @@
         {
           "name": "Frontend_DispatchNodePairMenuEvent",
           "size": "144",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151915540"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "Source/Frontend/timed_transition.c",
         "progress_categories": [
           "game"
@@ -42330,16 +42330,16 @@
     {
       "name": "Source/Menu/encoded.c",
       "measures": {
-        "fuzzy_match_percent": 99.9969,
+        "fuzzy_match_percent": 99.9976,
         "total_code": "2992",
-        "matched_code": "2056",
-        "matched_code_percent": 68.7166,
+        "matched_code": "2272",
+        "matched_code_percent": 75.9358,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 13,
-        "matched_functions": 10,
-        "matched_functions_percent": 76.9231,
+        "matched_functions": 11,
+        "matched_functions_percent": 84.6154,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -42383,7 +42383,7 @@
         {
           "name": "Encoded_UpdateTextEntryCursor",
           "size": "216",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151927056"
           }
@@ -44538,16 +44538,16 @@
     {
       "name": "Source/Engine/volume.c",
       "measures": {
-        "fuzzy_match_percent": 99.9985,
+        "fuzzy_match_percent": 99.9991,
         "total_code": "2212",
-        "matched_code": "1876",
-        "matched_code_percent": 84.8101,
+        "matched_code": "2020",
+        "matched_code_percent": 91.3201,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 24,
-        "matched_functions": 21,
-        "matched_functions_percent": 87.5,
+        "matched_functions": 22,
+        "matched_functions_percent": 91.6667,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44727,7 +44727,7 @@
         {
           "name": "Pak_EnterPlayerOptions",
           "size": "144",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151962492"
           }
@@ -44760,16 +44760,16 @@
     {
       "name": "Source/Multi/setup.c",
       "measures": {
-        "fuzzy_match_percent": 99.9915,
+        "fuzzy_match_percent": 99.9989,
         "total_code": "2124",
-        "matched_code": "324",
-        "matched_code_percent": 15.2542,
+        "matched_code": "1884",
+        "matched_code_percent": 88.7006,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 8,
-        "matched_functions": 3,
-        "matched_functions_percent": 37.5,
+        "matched_functions": 7,
+        "matched_functions_percent": 87.5,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -44781,7 +44781,7 @@
         {
           "name": "Setup_SetupNameSpinner",
           "size": "644",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151962704"
           }
@@ -44789,7 +44789,7 @@
         {
           "name": "Setup_UpdateNameCursor",
           "size": "336",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151963348"
           }
@@ -44813,7 +44813,7 @@
         {
           "name": "Setup_DrawNameCursor",
           "size": "428",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151963952"
           }
@@ -44821,7 +44821,7 @@
         {
           "name": "Setup_DeleteNameCharacter",
           "size": "152",
-          "fuzzy_match_percent": 99.99,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2151964380"
           }
@@ -46109,22 +46109,22 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 99.9942,
+        "fuzzy_match_percent": 99.9944,
         "total_code": "1107572",
-        "matched_code": "461300",
-        "matched_code_percent": 41.6497,
+        "matched_code": "482164",
+        "matched_code_percent": 43.5334,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 4253,
-        "matched_functions": 2417,
-        "matched_functions_percent": 56.8305,
-        "complete_code": "144036",
-        "complete_code_percent": 13.0047,
+        "matched_functions": 2487,
+        "matched_functions_percent": 58.4764,
+        "complete_code": "144984",
+        "complete_code_percent": 13.0903,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 402,
-        "complete_units": 199
+        "complete_units": 201
       }
     }
   ]
