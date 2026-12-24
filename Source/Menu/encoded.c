@@ -5,9 +5,11 @@
 #include "Render/setn64_updatefadetransition.h"
 #include "Engine/Audio/T2SoundElement.h"
 /**
- * Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
- * @param level Level number.
- * @return The bit in the unlocked level mask.
+ * Maps a level number to its bit in the unlocked level mask.
+ * @param level level number 0 to 10.
+ * @return 0x10000 shifted by the level, except that level 6 gives 0x800000 and level 7 gives 0x400000; other
+ * numbers give 0x10000.
+ * @behavior Pure computation.
  */
 static inline s32 levelBit(s32 level) {
     s32 bit;
@@ -72,10 +74,10 @@ static inline s32 levelBit(s32 level) {
    supplies the descriptor whose option flags are at+728. */
 
 
-/* Choose the first unlocked level, then enable the corresponding widget flags. */
 /**
- * Finds the first unlocked level.
- * @return The level number, or -1 when no level is unlocked.
+ * Finds the lowest numbered unlocked level.
+ * @return the level 0 to 10, or -1 when none of them is unlocked.
+ * @behavior Reads g_gameSettings.unlockedLevels only.
  */
 static inline s32 firstUnlocked_menuHandleunlockedlevelselection(void) {
     s32 level = 0;
@@ -95,9 +97,10 @@ static inline s32 firstUnlocked_menuHandleunlockedlevelselection(void) {
 }
 
 /**
- * Refreshes whether the level selection is available.
- * @param owner level select owner.
- * @behavior Picks the first unlocked level and turns the selection on when one exists and off when none does.
+ * Selects the first unlocked level and enables or disables the level selection widget to match.
+ * @param owner menu owner whose descriptor flags are changed.
+ * @behavior Stores the level, or -1, in g_encodedSelectedLevelIndex. Sets descriptor flag bits 0x01800000 when a
+ * level is unlocked and clears them when none is, and always clears them when g_gameSettings.local is set.
  */
 void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner) {
     s32 level = firstUnlocked_menuHandleunlockedlevelselection();
@@ -114,14 +117,14 @@ void Encoded_UpdateLevelSelectionAvailability(LevelSelectOwner *owner) {
 #if defined(VERSION_DE)
 #endif
 
-/* Draws the g_encodedTextEntryState spinner: during the first part of its blink period it fills a two-pixel white bar below the item under the digit its value selects, placed from the item's x by the character width Menu_GetWidgetStyle_EncodedDrawtextentrycursor reports scaled to the screen, with the style's alpha, through OnScreen_SetupFillMode and OnScreen_DrawBevelBox; then draws the item through Menu_DrawLocalizedMenuItemText. */
 /**
- * Draws the blinking cursor of the code entry field.
- * @param menu menu that owns the field.
- * @param item text item.
- * @param third draw argument passed on.
- * @param style menu style.
- * @behavior Draws the cursor bar after the entered text for the first part of each blink and hides it for the rest.
+ * Draws the code entry text with a blinking cursor bar at the insert position.
+ * @param menu menu that owns the item.
+ * @param item text item; initial.second.y gives the text x and initial.rotation.y the cursor row.
+ * @param third passed unchanged to Menu_DrawLocalizedMenuItemText.
+ * @param style menu style; supplies alpha and fade.
+ * @behavior While the blink timer is at most 6, draws a white bar one character wide at the cursor column and sets
+ * g_multiplayerItemRenderState to -1. Always draws the item text.
  */
 void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third, MenuStyle *style) {
     f32 width;
@@ -142,11 +145,13 @@ void Encoded_DrawTextEntryCursor(void *menu, SetupScreenModel *item, void *third
 }
 
 /**
- * Advances the blink timer of the code entry cursor.
- * @param entry menu entry, not used.
- * @param menu menu input view.
- * @return zero.
- * @behavior Adds the frame time and restarts the blink once the period is over.
+ * Advances the cursor blink and moves the cursor with left and right input.
+ * @param entry not used.
+ * @param menu menu whose state and input are read.
+ * @return always 0.
+ * @behavior Adds g_frameElapsedTime to the blink timer and subtracts the period g_encodedTextCursorTiming[1] once
+ * reached. In menu state 2, left moves the cursor down to no less than 0 and right up to no more than the text
+ * length; a move restarts the blink.
  */
 s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
     f32 t;
@@ -170,21 +175,22 @@ s32 Encoded_UpdateTextEntryCursor(void *entry, NameSpinnerMenu *menu) {
     return 0;
 }
 
-/* Does nothing and returns 0. */
 /**
- * Placeholder text entry hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Code entry callback that does nothing.
+ * @return always 0.
+ * @behavior No side effects.
  */
 s32 Encoded_TextEntryReturnZero(void) {
     return 0;
 }
 
 /**
- * Adds the selected character to the code entry.
- * @param textEntry entry buffer.
- * @return zero.
- * @behavior Clears the last result and restarts the cursor blink. A full entry of 22 characters takes no more.
+ * Inserts the character of the pressed key at the cursor.
+ * @param textEntry key whose first text character is inserted; the EU and EU-X builds use the current language's
+ * string.
+ * @return always 0.
+ * @behavior Sets g_encodedCheatCharacterIndex to -1 and the blink timer to 0. Unless the text already holds 22
+ * characters, shifts the tail right, stores the character, advances cursor and length and writes a NUL terminator.
  */
 s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry) {
     s32 index;
@@ -216,9 +222,10 @@ s32 Encoded_InsertTextEntryCharacter(PakNoteTextEntry *textEntry) {
 }
 
 /**
- * Removes the last character of the code entry.
- * @return zero.
- * @behavior Clears the last result and restarts the cursor blink. An empty entry stays empty.
+ * Deletes the character before the cursor.
+ * @return always 0.
+ * @behavior Sets g_encodedCheatCharacterIndex to -1 and the blink timer to 0. Unless the text is empty or the
+ * cursor is at 0, shifts the buffer from the deleted position left and lowers cursor and length.
  */
 s32 Encoded_DeletePreviousTextEntryCharacter(void) {
     s32 index;
@@ -246,10 +253,11 @@ s32 Encoded_DeletePreviousTextEntryCharacter(void) {
 }
 
 /**
- * Compares entered text with the stored code.
- * @param input entered text.
- * @return one when the text equals the code, otherwise zero.
- * @behavior Requires the same length and the same characters.
+ * Tests whether a stored code, obfuscated by XOR with the character index, matches the typed text.
+ * @param input NUL terminated obfuscated code.
+ * @return 1 when its length equals that of g_encodedCheatCode and every input[i] XOR i equals
+ * g_encodedCheatCode[i], otherwise 0.
+ * @behavior Reads both strings only.
  */
 s32 Encoded_CheckEncodedText(u8 *input) {
     s32 index = 0;
@@ -271,7 +279,6 @@ const float g_Encoded_UpdateTextEntryCursorConstantWords[1] = {
 };
 #endif
 
-/* Points labelItem's label field at the entry of g_encodedCheatLabelTable_EncodedFindunlockedlevel that g_encodedCheatCharacterIndex selects when it is below 12, else at g_unlockedLevelResultLabel, and returns 0. */
 
 
 
@@ -280,10 +287,11 @@ const float g_Encoded_UpdateTextEntryCursorConstantWords[1] = {
 
 
 /**
- * Sets the result label of the code entry.
- * @param labelItem label row.
- * @return zero.
- * @behavior Shows the label of the matched code, and the level unlocked label when the result is out of the code table.
+ * Points a label at the message for the last code entry result.
+ * @param labelItem menu entry whose resource field receives the text pointer.
+ * @return always 0.
+ * @behavior Uses g_encodedCheatLabelTable[index] when g_encodedCheatCharacterIndex is below 12, otherwise
+ * (including -1, compared as unsigned) g_unlockedLevelResultLabel.
  */
 s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem) {
     if (g_encodedCheatCharacterIndex < 12) {
@@ -294,14 +302,14 @@ s32 Encoded_SetTextEntryResultLabel(MenuBuildEntry *labelItem) {
     return 0;
 }
 
-/* Steps index through the eleven entries (wrapping 10 to 0 and below 0 to 10), before the test when mode is 0 and after it otherwise, until one whose flag bit is set in g_menuOptionAvailabilityFlags; returns that index, or -1 after eleven tries. */
 /**
- * Finds the next unlocked level in a direction.
- * @param index level to start from.
- * @param step direction of the search.
- * @param mode search mode.
- * @return the level index, or -1 when none is unlocked.
- * @behavior Checks up to 11 levels in a row and wraps around the list.
+ * Searches the level list cyclically for an unlocked level.
+ * @param index level to start from; MUST be 0 to 10 when mode is nonzero.
+ * @param step amount added per try, normally 1 or -1; passing either end wraps to the other end.
+ * @param mode 0 steps before testing, so the start is skipped; nonzero tests the start first.
+ * @return the first unlocked level found, or -1 after 11 tries.
+ * @behavior Reads g_gameSettings.unlockedLevels only.
+ * @note With nonzero mode an index outside 0 to 10 is tested against level 0's bit and can be returned unchanged.
  */
 s32 Encoded_FindUnlockedLevel(s32 index, s32 step, s32 mode) {
     s32 i;
@@ -376,11 +384,11 @@ const float k_LevelGetselectedresourceidgermanEncodedWords[1] = {
 #endif
 
 #if !(defined(VERSION_US_REV1))
-/* Maps the state number g_encodedSelectedLevelIndex (0 to 10) to a fixed value through a jump table; anything else gives 1000. */
 /**
- * Returns the resource id of the selected level in the German build.
- * @return the resource id for the selected level index.
- * @behavior Maps the selected level index to its resource id in steps of 1000 and falls back to 1000 for index 0 or an unknown index.
+ * Maps the selected level index to its number; compiled for every build except US revision 1.
+ * @return 1000, 2000, 3000, 4000, 5000, 6000, 7401, 7501, 7601, 7602 or 8000 for indices 0 to 10, and 1000 for any
+ * other index.
+ * @behavior Reads g_encodedSelectedLevelIndex only.
  */
 s32 Level_GetSelectedResourceIdGerman(void) {
     switch (g_encodedSelectedLevelIndex) {
@@ -483,9 +491,11 @@ struct EncodedCheatText g_encodedCheatTextAndHeaderUs = {
 
 
 /**
- * Finds the unlock bit of a level. Levels 6 and 7 hold swapped bits, and an unknown level gives the bit of level 0.
- * @param level Level number.
- * @return The bit in the unlocked level mask.
+ * Maps a level number to its bit in the unlocked level mask, a second copy of levelBit.
+ * @param level level number 0 to 10.
+ * @return 0x10000 shifted by the level, except that level 6 gives 0x800000 and level 7 gives 0x400000; other
+ * numbers give 0x10000.
+ * @behavior Pure computation.
  */
 static inline s32 levelBit_encodedHandleunlockedlevelselection(s32 level) {
     s32 bit;
@@ -532,10 +542,9 @@ static inline s32 levelBit_encodedHandleunlockedlevelselection(s32 level) {
 
 #endif
 
-/* Resets g_encodedCheatCharacterIndex to -1. */
 /**
- * Clears the result of the code entry.
- * @behavior Marks that no code matched.
+ * Clears the result of the last code entry.
+ * @behavior Sets g_encodedCheatCharacterIndex to -1.
  */
 void Encoded_ResetTextEntryResult(void) {
     g_encodedCheatCharacterIndex = -1;
@@ -556,9 +565,12 @@ void Encoded_ResetTextEntryResult(void) {
  *         (-1 when none).
  */
 /**
- * Applies the entered code when it matches a known code.
- * @return one when a code matched, otherwise zero.
- * @behavior Compares the entry with each of the 12 codes, switches on the matching option, and plays the sound of the code.
+ * Checks the typed text against all 12 cheat codes and applies every one that matches.
+ * @return always 0; the last matching index is left in g_encodedCheatCharacterIndex, or -1 when none matched.
+ * @behavior Sets the index to -1. For each match ORs the entry's flags into g_gameSettings.unlockedLevels, copies
+ * that word to g_persistedOptionUnlockFlags[0], records the index and plays the entry's sound if it is nonzero.
+ * @note Each stored code holds every character XORed with its position, so code[j] XOR j is compared with the typed
+ * character.
  */
 s32 Encoded_ApplyCheatCode(void)
 {
@@ -624,11 +636,11 @@ struct EncodedTextEntry g_encodedTextEntryState = { 0, 0.0f, 0 };
 
 #if defined(VERSION_US_REV1)
 
-/* Returns the score threshold for the current level index, 1000 for level 0 or out of range. */
 /**
- * Returns the resource id of the level chosen on the level select screen.
- * @return the resource id for the selected level index.
- * @behavior Maps the selected level index to its resource id in steps of 1000 and falls back to 1000 for index 0 or an unknown index.
+ * Maps the selected level index to its number; compiled for US revision 1 only.
+ * @return 1000, 2000, 3000, 4000, 5000, 6000, 7401, 7501, 7601, 7602 or 8000 for indices 0 to 10, and 1000 for any
+ * other index.
+ * @behavior Reads g_encodedSelectedLevelIndex only.
  */
 s32 Level_GetSelectedResourceId(void) {
     switch (g_encodedSelectedLevelIndex) {

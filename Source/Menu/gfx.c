@@ -9,7 +9,8 @@
 #include "Menu/gfx.h"
 
 /**
- * Emits a pipeline sync unless one was already sent for this batch.
+ * Emits a pipe sync unless one is already recorded as sent.
+ * @behavior When g_combinePipelineSyncPending is 0, sets it to 1 and appends gDPPipeSync to the display list.
  */
 static inline void sync_rect(void) {
     Gfx *cmd;
@@ -22,9 +23,10 @@ static inline void sync_rect(void) {
 }
 
 /**
- * Appends a raw command to the display list.
- * @param w0 First command word.
- * @param w1 Second command word.
+ * Appends a raw two word command to the display list.
+ * @param w0 first command word.
+ * @param w1 second command word.
+ * @behavior Writes the words at g_displayListCursor and advances the cursor.
  */
 static inline void emit_rect(unsigned int w0, unsigned int w1) {
     Gfx *cmd;
@@ -35,8 +37,9 @@ static inline void emit_rect(unsigned int w0, unsigned int w1) {
 }
 
 /**
- * Appends a texture command that turns sampling on or off with both scale factors at 0x8000, which is 1.0.
- * @param on Nonzero to turn sampling on.
+ * Appends a gSPTexture command for the render tile with both scale factors 0x8000.
+ * @param on G_ON or G_OFF to enable or disable texturing.
+ * @behavior Writes one command and advances g_displayListCursor.
  */
 static inline void emitTextureState_rect(s32 on) {
     Gfx *cmd = g_displayListCursor++;
@@ -44,7 +47,9 @@ static inline void emitTextureState_rect(s32 on) {
 }
 
 /**
- * Emits the first pipeline sync of a batch and marks it as sent.
+ * Appends a pipe sync and records it as sent.
+ * @behavior Sets g_combinePipelineSyncPending to 1 and writes gDPPipeSync at the display list cursor, without
+ * testing the flag.
  */
 static inline void beginFrame_rect(void) {
     Gfx *g;
@@ -55,31 +60,33 @@ static inline void beginFrame_rect(void) {
 }
 
 /**
- * Draws a filled rectangle.
- * @param x left edge.
- * @param y top edge.
- * @param z depth.
- * @param width rectangle width.
- * @param height rectangle height.
- * @param color fill color.
- * @behavior Draws the rectangle through the clipped image path with the full texture area, so the clip bounds apply.
+ * Draws a colored rectangle that samples the whole bound image, honoring the clip bounds.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param z depth, passed on to a parameter the callee does not use.
+ * @param width rectangle width in pixels.
+ * @param height rectangle height in pixels.
+ * @param color packed color.
+ * @behavior Calls Combine_DrawClippedImageRectangle with texture coordinates from 0 to
+ * g_fullImageTextureCoordinate, which updates the render state and appends display list commands.
  */
 void Rect_DrawRect(f32 x, f32 y, f32 z, f32 width, f32 height, u32 color) {
     Combine_DrawClippedImageRectangle(x, y, z, width, height, 0.0f, 0.0f, g_fullImageTextureCoordinate, g_fullImageTextureCoordinate, color);
 }
 
 /**
- * Draws a rectangle with a four color gradient.
- * @param x left edge.
- * @param y top edge.
- * @param depth depth value.
- * @param z rectangle width.
- * @param a4 rectangle height.
- * @param a5 first corner color.
- * @param a6 second corner color.
- * @param a7 third corner color.
- * @param a8 fourth corner color.
- * @behavior Sets the shaded render and combine modes first and then draws the rectangle with the corner colors.
+ * Draws an untextured rectangle with a color per corner.
+ * @param x left edge in screen pixels.
+ * @param y top edge in screen pixels.
+ * @param depth not used.
+ * @param z rectangle width in pixels.
+ * @param a4 rectangle height in pixels.
+ * @param a5 top left color.
+ * @param a6 top right color.
+ * @param a7 bottom left color.
+ * @param a8 bottom right color.
+ * @behavior Clears the textured rectangle and pipe sync flags, selects render mode 12, combine mode 5, no texture
+ * perspective and texturing off, then, only when the texturing render switch is 0, draws the clipped gradient quad.
  */
 void Rect_DrawGradientRectangle(f32 x, f32 y, s32 depth, f32 z, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     g_combineTexturedRectangleState = 0;
@@ -103,8 +110,9 @@ void Rect_DrawGradientRectangle(f32 x, f32 y, s32 depth, f32 z, f32 a4, s32 a5, 
 }
 
 /**
- * Clears the cached render state.
- * @behavior Forgets every cached combine, tile and render mode, so the next draw reloads them. It does nothing when the state is already clear.
+ * Invalidates the cached render state so that later draws emit it again.
+ * @behavior When g_combineRenderStateEnabled is nonzero, clears it and the cached combine, tile, primitive, render,
+ * texture, state word, palette, color and textured rectangle values. Otherwise does nothing. Emits no commands.
  */
 void Rect_ResetRenderState(void) {
     if (g_combineRenderStateEnabled != 0) {
@@ -122,9 +130,10 @@ void Rect_ResetRenderState(void) {
 }
 
 /**
- * Selects the texture filtering and perspective mode.
- * @param mode texture tile mode.
- * @behavior Does nothing when the mode is already active, and otherwise emits the other mode command for it after a pipe sync.
+ * Switches texture perspective correction on or off.
+ * @param mode 6 for perspective correction, 7 for none; other values only update the cache.
+ * @behavior Does nothing when mode matches g_combineTextureTileMode. Otherwise stores it, emits a pipe sync if none
+ * is recorded, and appends gDPSetTexturePersp for mode 6 or 7.
  */
 void Rect_SetTexturePerspectiveMode(s32 mode) {
     if (mode != g_combineTextureTileMode) {
@@ -147,13 +156,12 @@ void Rect_SetTexturePerspectiveMode(s32 mode) {
     }
 }
 
-/* Sets the environment and primitive colours from a packed 0xAARRGGBB colour when it differs from
-   the last one set, g_combineRectangleColor: appends 0xFB (environment, alpha zero) and 0xFA (primitive, with
-   alpha) commands to the display list g_displayListCursor_SimpleDrawcachedmodel points into. */
 /**
- * Selects the texture render mode.
- * @param mode texture render mode.
- * @behavior Falls back to mode 14 when translucency is off, ignores a mode that is already active and otherwise emits the render mode command after a pipe sync.
+ * Switches RSP texturing on or off.
+ * @param mode 13 for texturing on, 14 for off; other values only update the cache.
+ * @behavior Forces mode 14 when the translucency render switch is off. Does nothing when mode matches
+ * g_combineTextureRenderMode; otherwise stores it, emits a pipe sync if none is recorded, and appends gSPTexture
+ * for 13 or 14.
  */
 void Rect_SetTextureMode(s32 mode) {
     if (g_combineRenderSwitches.translucencyEnabled == 0) {
@@ -169,8 +177,8 @@ void Rect_SetTextureMode(s32 mode) {
 }
 
 /**
- * Emits a pipe sync once.
- * @behavior Adds a pipe sync to the display list unless one is already pending.
+ * Emits a pipe sync unless one is already recorded.
+ * @behavior When g_combinePipelineSyncPending is 0, sets it to 1 and appends gDPPipeSync.
  */
 void Rect_SyncPipeline(void) {
     Gfx *gfx;
@@ -182,17 +190,18 @@ void Rect_SyncPipeline(void) {
 }
 
 /**
- * Clears the pending pipe sync flag.
- * @behavior Lets the next state change emit a new pipe sync.
+ * Forgets that a pipe sync was sent.
+ * @behavior Clears g_combinePipelineSyncPending, so the next state change emits a new sync.
  */
 void Rect_ResetPipelineSync(void) {
     g_combinePipelineSyncPending = 0;
 }
 
 /**
- * Sets the color used for rectangles.
- * @param color packed color.
- * @behavior Does nothing when the color is already set, and otherwise emits the fill color command.
+ * Sets the environment and primitive colors for rectangle drawing from one packed color.
+ * @param color color as 0xAARRGGBB.
+ * @behavior Does nothing when color matches g_combineRectangleColor. Otherwise stores it and appends an environment
+ * color command (RGB, alpha 0) and a primitive color command (RGB and alpha), without a pipe sync.
  */
 void Rect_SetPackedColor(u32 color) {
     Gfx *gfx;
@@ -209,16 +218,19 @@ void Rect_SetPackedColor(u32 color) {
 }
 
 /**
- * Emits a texture rectangle command.
- * @param left left edge in screen pixels.
- * @param top top edge in screen pixels.
- * @param right right edge in screen pixels.
- * @param bottom bottom edge in screen pixels.
- * @param startU left texture coordinate.
- * @param startV top texture coordinate.
- * @param endU right texture coordinate.
- * @param endV bottom texture coordinate.
- * @behavior Converts the edges and texture coordinates to the fixed point values of the command and appends it to the display list.
+ * Appends a texture rectangle that maps part of the bound image onto inclusive screen edges.
+ * @param left first column in screen pixels.
+ * @param top first row in screen pixels.
+ * @param right last column, inclusive.
+ * @param bottom last row, inclusive.
+ * @param startU left texture coordinate as a fraction of the image width.
+ * @param startV top texture coordinate as a fraction of the image height.
+ * @param endU right texture coordinate as a fraction of the image width.
+ * @param endV bottom texture coordinate as a fraction of the image height.
+ * @behavior Reads g_combineBoundImage, which MUST be set, and draws nothing when it has zero width or height or
+ * when left equals right or top equals bottom. Otherwise appends gSPTextureRectangle on tile 0.
+ * @note Because the edges are inclusive, the equality test also rejects rectangles exactly one pixel wide or tall.
+ * @hazard right equal to left - 1 or bottom equal to top - 1 divides by zero.
  */
 void Rect_EmitTextureRect(s32 left, s32 top, s32 right, s32 bottom, f32 startU, f32 startV, f32 endU, f32 endV) {
     f32 scaleU;
@@ -269,11 +281,10 @@ const float g_rect_DrawRectConstantWords[1] = {
 };
 
 #if !(defined(VERSION_EU_X) || defined(VERSION_US_REV1))
-/* Ratio of the cycle counter osGetTime returns to the counter rate g_systemClockFrequency, each converted to a double. */
 /**
- * Reads the system timer in seconds.
- * @return the elapsed time as a double.
- * @behavior Divides the hardware counter by the counter frequency.
+ * Gives the time of the OS counter in seconds.
+ * @return osGetTime() divided by g_systemClockFrequency, both as doubles.
+ * @behavior Reads the OS timer and the counter rate; changes nothing.
  */
 f64 Gfx_GetNormalizedCounter(void) {
     return Libc_SignedLongLongToDouble(osGetTime()) / Libc_SignedLongLongToDouble(g_systemClockFrequency);
@@ -282,9 +293,9 @@ f64 Gfx_GetNormalizedCounter(void) {
 
 #if defined(VERSION_EU_X) || defined(VERSION_US_REV1)
 /**
- * Reads the system timer in seconds.
- * @return the elapsed time as a double.
- * @behavior Divides the hardware counter by the counter frequency.
+ * Gives the time of the OS counter in seconds, using the US revision 1 conversion helper.
+ * @return osGetTime() divided by g_systemClockFrequency, both as doubles.
+ * @behavior Reads the OS timer and the counter rate; changes nothing.
  */
 f64 Gfx_GetConvertedCounterRatio(void) {
     return Libc_SignedLongLongToDoubleUsRev1(osGetTime()) / Libc_SignedLongLongToDoubleUsRev1(g_systemClockFrequency);

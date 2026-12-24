@@ -16,9 +16,11 @@
 #if defined(VERSION_DE) || defined(VERSION_EU_X)
 
 /**
- * Builds the sound options screen.
- * @return zero.
- * @behavior Allocates the screen state and creates the fade and volume slider widgets set to the saved levels.
+ * Builds the sound options screen with its fade widget, two volume sliders, button and flicker widget.
+ * @return always 0.
+ * @behavior Allocates 28 bytes into g_soundOptionsScreen, creates the widgets (DE and EU-X ids), sets the music and
+ * effects sliders from g_gameSettings.volume, stores state 3 and sets the target screen to -1.
+ * @hazard The allocation is not checked for failure.
  */
 s32 Menu_CreateSoundOptionsScreen(void) {
     s32 cue;
@@ -64,12 +66,12 @@ s32 Menu_CreateSoundOptionsScreen(void) {
 #endif
 
 #if !(defined(VERSION_DE) || defined(VERSION_EU_X))
-/* Phase1 source candidate; contract holds and immutable inputs in per-function JSON. */
-
 /**
- * Builds the sound options screen.
- * @return zero.
- * @behavior Allocates the screen state, starts the two timed cues at the saved volumes and the ambient loop, and arms the screen.
+ * Builds the sound options screen with its fade widget, two volume sliders, button and flicker widget.
+ * @return always 0.
+ * @behavior Allocates 28 bytes into g_soundOptionsScreen, creates the widgets (ids 108 to 115 and 110), sets the
+ * music and effects sliders from g_gameSettings.volume, stores state 3 and sets the target screen to -1.
+ * @hazard The allocation is not checked for failure.
  */
 s32 Menu_CreateSoundOptionsScreen(void) {
     s32 cue;
@@ -92,12 +94,10 @@ s32 Menu_CreateSoundOptionsScreen(void) {
 }
 #endif
 
-/* Calls MarkMenuEventHandled; when Menu_GetFocusedElementId reports 0x73, sets a field of the object
-   g_soundOptionsScreen points to to -1 and calls SmpSlider_SetTransitionMode on its first word with 2. Returns zero. */
 /**
- * Frees the sound options screen.
- * @return zero.
- * @behavior Releases the screen state so no state remains.
+ * Frees the sound options screen state.
+ * @return always 0.
+ * @behavior Frees g_soundOptionsScreen with Cache_FreeMemory and sets the pointer to null.
  */
 s32 Menu_FreeSoundOptionsScreen(void) {
     Cache_FreeMemory(g_soundOptionsScreen);
@@ -105,21 +105,21 @@ s32 Menu_FreeSoundOptionsScreen(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
 /**
- * Placeholder sound options hook.
- * @return zero.
- * @behavior Always returns zero and changes nothing.
+ * Sound options event handler that does nothing.
+ * @return always 0.
+ * @behavior No side effects.
  */
 s32 Menu_SoundOptionsReturnZero(void) {
     return 0;
 }
 
 /**
- * Updates the sound options screen each frame.
- * @return zero.
- * @behavior Runs the transition, stores the slider levels in the game options and switches to the chosen next screen when the fade ends.
+ * Per frame update that applies the two volume sliders, or leaves the screen once its fade widget finishes.
+ * @return always 0.
+ * @behavior In fade phase 4 marks the event handled and switches to the stored target screen, or returns to the
+ * previous one when it is -1. Otherwise stores changed slider values in g_gameSettings.volume: a new effects volume
+ * plays sound 1120; a new music volume below 5 stops music, and 5 or more starts it if it is off.
  */
 s32 Menu_UpdateSoundOptionsScreen(void) {
     u8 *options;
@@ -160,9 +160,10 @@ s32 Menu_UpdateSoundOptionsScreen(void) {
 }
 
 /**
- * Handles the confirm button of the sound options screen.
- * @return zero.
- * @behavior Marks the event handled and starts the fade out when the confirm row is focused.
+ * Leaves the sound options screen when its confirm button is selected.
+ * @return always 0.
+ * @behavior Marks the event handled. When the focused element is the confirm button (113 in DE, 119 in EU-X, 115
+ * otherwise), sets the target screen to -1 and starts fade phase 2.
  */
 s32 Menu_ConfirmSoundOptionsScreen(void) {
     struct SoundOptionsScreen *state;
@@ -181,10 +182,13 @@ s32 Menu_ConfirmSoundOptionsScreen(void) {
     return 0;
 }
 
-/* Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_soundOptionsEventIds, an actor kind at g_soundOptionsEventKinds and a handler at g_soundOptionsEventHandlers: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
 
-
-/* Updates the two menu options and plays their change sounds. */
+/**
+ * Leaves the sound options screen on the cancel event.
+ * @return always 0.
+ * @behavior Marks the event handled, sets the target screen to -1 and starts fade phase 2. Slider changes already
+ * applied are kept.
+ */
 s32 Menu_CancelSoundOptionsScreen(void) {
     struct SoundOptionsScreen *state;
 
@@ -195,6 +199,17 @@ s32 Menu_CancelSoundOptionsScreen(void) {
     return 0;
 }
 
+/**
+ * Routes a menu event to the first matching row of the sound options handler table.
+ * @param eventTarget widget receiving the event; its resource id is matched against the row's kind.
+ * @param event event id to match.
+ * @param itemId passed to the handler.
+ * @param value passed to the handler.
+ * @param context passed to the handler.
+ * @return the handler's result, or 0 when the table is empty or no row matches.
+ * @behavior Scans rows until a null handler; a row matches when its event equals event and its kind equals the
+ * widget's resource id or the wildcard 30000. Side effects are those of the handler called.
+ */
 s32 Menu_DispatchSoundOptionsEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context) {
     SoundOptionsEventHandler *entry;
     s32 index;
@@ -223,6 +238,13 @@ s32 Menu_DispatchSoundOptionsEvent(void *eventTarget, s32 event, s32 itemId, s32
     return 0;
 }
 
+/**
+ * Builds the sound slider popup with its two volume sliders and button.
+ * @return always 0.
+ * @behavior Allocates two slider pointers into g_soundOptionSliders, creates the music (index 0) and effects (index
+ * 1) sliders set from g_gameSettings.volume, and wraps the button widget. Widget ids differ by build.
+ * @hazard The allocation is not checked for failure.
+ */
 s32 Menu_CreateSoundSliders(void) {
     u8 *options;
     void *slider;
@@ -256,20 +278,32 @@ s32 Menu_CreateSoundSliders(void) {
     return 0;
 }
 
+/**
+ * Frees the sound slider popup state.
+ * @return always 0.
+ * @behavior Frees g_soundOptionSliders with Cache_FreeMemory and sets the pointer to null.
+ */
 s32 Menu_FreeSoundSliders(void) {
     Cache_FreeMemory(g_soundOptionSliders);
     g_soundOptionSliders = 0;
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Sound slider popup event handler that does nothing.
+ * @return always 0.
+ * @behavior No side effects.
+ */
 s32 Menu_SoundSliderReturnZero(void) {
     return 0;
 }
 
-/* Stores the two sound slider positions as the volume options: a changed effects volume plays a confirmation sound; a changed
-   music volume below 5 stops music playback and otherwise starts it when it is not already playing. Returns zero. */
+/**
+ * Applies the two popup slider values to the volume settings.
+ * @return always 0.
+ * @behavior Stores changed values in g_gameSettings.volume. A new effects volume plays sound 1120. A new music
+ * volume below 5 stops music playback; 5 or more starts it (track 52) if it is not already on.
+ */
 int Menu_ApplySoundSliders(void) {
     int value;
     unsigned char *options;
@@ -296,8 +330,13 @@ done:
     return 0;
 }
 
-/* Calls MarkMenuEventHandled, then passes -1 to Random_SetMenuChoiceResult when Menu_GetPreviousScreenOwner reports 0x16 for zero
-   and 0xB otherwise, then calls Menu_ReturnToPreviousScreen. Returns zero. */
+/**
+ * Closes the sound slider popup when its button is selected.
+ * @return always 0.
+ * @behavior Marks the event handled. When the focused element is the button (463 in DE, 476 in EU-X, 467
+ * otherwise), sets the menu choice result to -1 if Menu_GetPreviousScreenOwner(0) is 22, else 11, and returns to
+ * the previous screen.
+ */
 s32 Menu_ConfirmSoundSliderPopup(void) {
     MarkMenuEventHandled();
 #if defined(VERSION_DE)
@@ -313,6 +352,12 @@ s32 Menu_ConfirmSoundSliderPopup(void) {
     return 0;
 }
 
+/**
+ * Closes the sound slider popup on the cancel event.
+ * @return always 0.
+ * @behavior Marks the event handled, sets the menu choice result to -1 if Menu_GetPreviousScreenOwner(0) is 22,
+ * else 11, and returns to the previous screen. Applied slider values are kept.
+ */
 s32 Menu_CancelSoundSliderPopup(void) {
     MarkMenuEventHandled();
     Random_SetMenuChoiceResult(Menu_GetPreviousScreenOwner(0) == 22 ? -1 : 11);
@@ -320,9 +365,18 @@ s32 Menu_CancelSoundSliderPopup(void) {
     return 0;
 }
 
-/* Dispatches event event through this file's 12-byte handler table, whose rows hold an event at g_soundSliderEventIds, an actor kind at g_soundSliderEventKinds and a handler at g_soundSliderEventHandlers: the first row whose event equals event and whose kind equals the actor's input kind, or is the wildcard 0x7530, receives all five arguments and its result is returned; with no such row, or an empty table, the result is zero. */
 
-
+/**
+ * Routes a menu event to the first matching row of the sound slider handler table.
+ * @param eventTarget widget receiving the event; its resource id is matched against the row's kind.
+ * @param event event id to match.
+ * @param itemId passed to the handler.
+ * @param value passed to the handler.
+ * @param context passed to the handler.
+ * @return the handler's result, or 0 when the table is empty or no row matches.
+ * @behavior Scans rows until a null handler; a row matches when its event equals event and its kind equals the
+ * widget's resource id or the wildcard 30000. Side effects are those of the handler called.
+ */
 s32 Menu_DispatchSoundSliderEvent(void *eventTarget, s32 event, s32 itemId, s32 value, s32 context) {
     SoundSliderEventHandler *entry;
     s32 index;

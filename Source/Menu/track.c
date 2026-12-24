@@ -18,12 +18,16 @@
 #include "Menu/track_angles.h"
 
 /**
- * Computes the second derivatives of a natural cubic spline.
- * @param n number of points.
- * @param ys values at the points.
- * @param xs positions of the points.
- * @param out receives the second derivatives.
- * @behavior Solves the tridiagonal system with scratch arrays that it frees before it returns. A degenerate interval is replaced by one so the solve never divides by zero.
+ * Solves for the second derivatives of a natural cubic spline through the samples (xs[i], ys[i]).
+ * @param n number of samples; sizes the scratch arrays and out.
+ * @param ys n values at the samples.
+ * @param xs n sample positions, expected in increasing order; a zero spacing is tolerated as noted below.
+ * @param out receives n second derivatives; the first and last are 0.
+ * @behavior For n equal to 1 it only writes out[0] = 0. Otherwise it allocates three scratch arrays of n words with
+ * Cache_AllocateMemory, solves the tridiagonal system, writes out and frees the arrays.
+ * @note A zero interval width, or a zero xs[i+1] - xs[i-1], is replaced by 1 to avoid division by zero, and then
+ * every entry of out is left 0, which makes the spline piecewise linear.
+ * @hazard The scratch allocations are not checked for failure.
  */
 void Track_SolveSplineSecondDerivatives(s32 n, f32 *ys, f32 *xs, f32 *out) {
     f32 *diagonal;
@@ -75,12 +79,19 @@ void Track_SolveSplineSecondDerivatives(s32 n, f32 *ys, f32 *xs, f32 *out) {
 }
 
 /**
- * Builds a spline through weighted points.
- * @param count number of points.
- * @param points control points.
- * @param weights weight of each point.
- * @param spline receives the spline.
- * @behavior Spaces the points by the distance between them and solves the second derivatives of each axis separately.
+ * Builds a spline over 3D control points, parameterised by cumulative chord length and addressed by a per-point
+ * weight.
+ * @param count number of control points.
+ * @param points count control positions.
+ * @param weights count weights, one per point; Track_EvaluateCameraSpline searches them, so they SHOULD increase.
+ * @param spline receives a header (nodeSize 36, count) and count nodes; the caller MUST supply 8 + 36 * count
+ * bytes.
+ * @behavior Stores each point and weight, sets each node's s to the summed distance from the first point, and
+ * solves second derivatives of x, y and z over s and of s over the weight. Allocates three temporary arrays with
+ * Cache_AllocateMemory and frees them.
+ * @note With count equal to 1 only the point, the second derivatives and w are written (all zero but the point);
+ * the node's s is left unset.
+ * @bug The early return for count equal to 1 leaks the three temporary allocations.
  */
 void Track_BuildWeightedSpline(s32 count, CVector3 *points, f32 *weights, Spline *spline) {
     CVector3 delta;
@@ -167,46 +178,51 @@ void Track_BuildWeightedSpline(s32 count, CVector3 *points, f32 *weights, Spline
 #endif
 
 /**
- * Appends a section to a resource pack.
- * @param pack Pack to extend.
- * @param source Bytes to copy, or null to only reserve the section.
- * @param size Size of the section.
- * @return Address of the section.
+ * Appends a section to an output pack through Polytrak2_AppendOutputPackSection.
+ * @param pack pack initialised with Polytrak2_InitializeOutputPack that still has a free section.
+ * @param source bytes to copy into the section, or null to reserve it without writing.
+ * @param size section size in bytes.
+ * @return address of the new section inside the pack.
+ * @behavior Records the end offset of the section in the pack and copies source into it when source is not null.
  */
 static inline char *packAppend_trackLoadtracksequence(Pack *pack,const void *source,s32 size) { return Polytrak2_AppendOutputPackSection(pack,source,size); }
 
 /**
- * Computes the size of a spline record with two sets of nine word nodes and its 48 byte header.
- * @param left Nodes of the first set.
- * @param right Nodes of the second set.
- * @return Size in bytes.
+ * Computes the size of one clip record: two splines of 36 byte nodes plus 48 bytes of pack and spline headers.
+ * @param left node count of the eye spline.
+ * @param right node count of the target spline.
+ * @return (left + right) * 36 + 48, in bytes.
+ * @behavior Pure computation.
  */
 static inline s32 splineRecordSize_trackLoadtracksequence(s32 left,s32 right) { s32 a=left*9,b=right*9; return (b+a)*4+48; }
 
 /**
- * Lowers a time to another one when that is earlier.
- * @param dest Time to lower.
- * @param src Time to compare.
+ * Lowers a time to another one when the other is earlier.
+ * @param dest time that may be lowered.
+ * @param src time compared against dest.
+ * @behavior Writes *src to *dest only when *dest is greater than *src.
  */
 static inline void minTime_trackLoadtracksequence(f32 *dest,f32 *src) {
     if(*dest>*src)*dest=*src;
 }
 
 /**
- * Raises a time to another one when that is later.
- * @param dest Time to raise.
- * @param src Time to compare.
+ * Raises a time to another one when the other is later.
+ * @param dest time that may be raised.
+ * @param src time compared against dest.
+ * @behavior Writes *src to *dest only when *dest is less than *src.
  */
 static inline void maxTime_trackLoadtracksequence(f32 *dest,f32 *src) {
     if(*dest<*src)*dest=*src;
 }
 
 /**
- * Stores one time in three places.
- * @param a First time.
- * @param b Second time.
- * @param c Third time.
- * @param t Time to copy.
+ * Copies one time into three destinations.
+ * @param a first destination.
+ * @param b second destination.
+ * @param c third destination.
+ * @param t source time, read again for each store.
+ * @behavior Writes *t to a, b and c in that order.
  */
 static inline void setTimes_trackLoadtracksequence(f32 *a,f32 *b,f32 *c,f32 *t) {
     *a=*t;
@@ -215,10 +231,14 @@ static inline void setTimes_trackLoadtracksequence(f32 *a,f32 *b,f32 *c,f32 *t) 
 }
 
 /**
- * Builds the camera splines of a track resource.
- * @param requestOwner owner of the request.
- * @param handle receives the resource that holds the built splines.
- * @behavior Allocates one resource and fills it with the eye and target splines of every clip in the track.
+ * Load callback that turns a raw track resource into one holding ready-to-evaluate camera splines.
+ * @param requestOwner not used.
+ * @param handle resource handle of the track; its block is replaced by the built one.
+ * @behavior Unpacks the resource if it is compressed, then allocates a new block holding a four section pack: one
+ * record per clip (eye spline, target spline, 8 bytes of hold flags) followed by copies of source sections 1, 2 and
+ * 3. Installs it with Cache_ReplaceResourceBlock.
+ * @note If unpacking or the allocation fails the function returns early and the handle is not given a built block;
+ * no status is reported.
  */
 void Track_BuildTrackResourceSplines(s32 requestOwner, struct CacheResourceNode **handle) {
     struct CacheResourceNode *output;
@@ -293,10 +313,16 @@ void Track_BuildTrackResourceSplines(s32 requestOwner, struct CacheResourceNode 
 }
 
 /**
- * Loads a track sequence.
- * @param index sequence index.
- * @return nonzero when the sequence loads.
- * @behavior Loads the sequence resources and cues into the world and leaves the sequence ready to play.
+ * Loads the track of a cinema directory entry and resets the cinema sequence state to play it.
+ * @param index entry number in the cinema directory, also used (plus one) as the section of the world's track
+ * bundle; it is not range checked.
+ * @return 1 on success; 0 when the world has no track lookup or bundle, or the track request fails.
+ * @behavior Releases any active sequence, requests the track resource (built by Track_BuildTrackResourceSplines)
+ * and copies the directory entry into g_cinemaSequenceState. Sets start, end and clip times from the clip durations
+ * and cue times, sets the reference position and yaw, and applies or clears the pending state and its callbacks.
+ * @note The mode is forced to 0 for request ids 10 to 80 and 400 to 403 of a pending load, and for id 159. A
+ * non-pending load with id below 3 keeps the previous id as the request id.
+ * @hazard The directory resource is dereferenced without a null check.
  */
 s32 Track_LoadTrackSequence(s32 index) {
     s32 size,size2,i,count,previous,pending,loaded;
@@ -411,14 +437,16 @@ s32 Track_LoadTrackSequence(s32 index) {
     }
 }
 
-/* Evaluates a spline built by Track_BuildWeightedSpline at weight w, returning the position: zero for no nodes, the first or last node's position outside the weight range, and otherwise locates the weight segment, eases the arc length across it with a cubic blend of the neighbouring arc-length spacings, locates the arc-length segment and interpolates the position with the stored second derivatives. */
 /**
- * Evaluates a camera spline at one position.
- * @param nodes spline nodes.
+ * Evaluates a spline built by Track_BuildWeightedSpline at a weight, easing the travel speed between nodes.
+ * @param nodes spline nodes with increasing w and s.
  * @param count number of nodes.
- * @param w position along the spline.
- * @return the point on the spline.
- * @behavior Finds the span that holds the position and blends its two nodes with the cubic spline formula.
+ * @param w weight (track time within a clip) to evaluate at.
+ * @return the point: the zero vector when count is 0, the first point when count is 1 or w is not above the first
+ * weight, the last point when w reaches the last weight, otherwise the interpolated point.
+ * @behavior Blends the arc length across the weight segment with a cubic whose end slopes are limited by the
+ * neighbouring segment lengths (zero at both ends of the spline), then interpolates x, y and z in the matching arc
+ * length segment with the stored second derivatives. Reads only.
  */
 CVector3 Track_EvaluateCameraSpline(SplineNode *nodes, s32 count, f32 w) {
     CVector3 out;
@@ -516,15 +544,12 @@ CVector3 Track_EvaluateCameraSpline(SplineNode *nodes, s32 count, f32 w) {
     return out;
 }
 
-/* Evaluates the position keyframe track 1 of the current record's resource at time t: holds the
-   first or last key's position outside the track, is zero when the track is empty, and otherwise
-   blends the surrounding keys' positions linearly with the vector scale and add helpers. Vector
-   counterpart of Track_EvaluateTrackOpacity. */
 /**
- * Evaluates the track color at a time.
- * @param t time in the track.
- * @return the color at that time.
- * @behavior Blends the two color keys around the time and holds the first or last key outside the range.
+ * Evaluates the color keys (section 1 of the current track resource) at a time.
+ * @param t time in sequence time units.
+ * @return the color as x, y, z; zero when there are no keys, the first or last key's color outside their range,
+ * otherwise a linear blend of the two surrounding keys.
+ * @behavior Reads g_cinemaSequenceState->resource, which MUST hold a loaded track; changes nothing.
  */
 CVector3 Track_EvaluateTrackColor(f32 t) {
     s32 *track;
@@ -575,12 +600,15 @@ CVector3 Track_EvaluateTrackColor(f32 t) {
 
 #endif
 
-/* Draw the inset viewport border with black bands and a one-pixel outline. */
 
 /**
- * Draws the border of the letterbox.
- * @param inset border thickness in pixels.
- * @behavior Draws four bars around the screen so the inner area keeps the cinema aspect.
+ * Draws the outline around the visible area between the letterbox bands.
+ * @param inset height in pixels of each band; the outlined area starts at this row and is the viewport height minus
+ * twice this tall.
+ * @behavior Invalidates the geometry material keys and appends display list commands: four 2 pixel strips in
+ * 1-cycle mode with primitive color and alpha 0, then four black 1 pixel lines in fill mode (color 0x10001).
+ * @note The first four strips use primitive alpha 0 with a translucent render mode, so they do not change the
+ * picture. The display list is left in fill cycle mode.
  */
 void Track_DrawLetterboxBorder(s32 inset) {
     f32 left;
@@ -618,10 +646,11 @@ void Track_DrawLetterboxBorder(s32 inset) {
 #define MENU_CLAMP_HEIGHT(value) \
     ({ f32 edge = (value); if (!(edge >= 0.0f)) edge = 0.0f; edge; })
 
-/* Fade letterbox bands around the active track and draw the viewport border. */
 /**
- * Draws the letterbox bands of a cinema sequence.
- * @behavior Sizes the top and bottom bands from the sequence aspect ratio and fades them in and out around the start and end of the sequence.
+ * Draws the black top and bottom letterbox bands of the current sequence and their outline.
+ * @behavior Sizes each band to half the difference between the viewport height and viewport width divided by the
+ * sequence aspect ratio. Before the start and after the end of the sequence the height shrinks to zero over 0.3
+ * time units. Appends both fill rectangles to the display list and calls Track_DrawLetterboxBorder.
  */
 void Track_DrawLetterboxBands(void) {
     f32 fade = 1.0f;
@@ -657,28 +686,36 @@ void Track_DrawLetterboxBands(void) {
 #undef MENU_CLAMP_HEIGHT
 
 /**
- * Converts a float to an unsigned word, setting the top bit for a value a signed word cannot hold.
- * @param v Value to convert.
- * @param limit Two to the 31.
- * @return The unsigned word.
+ * Converts a float to an unsigned word with the signed-conversion idiom.
+ * @param v value to convert.
+ * @param limit the constant 2^31.
+ * @return v truncated to a word; for v at or above limit, the truncation of v - limit with the top bit set.
+ * @behavior Pure computation.
  */
 static inline u32 toUnsigned_trackDrawtrackoverlay(f32 v,f32 limit) { u32 result; if(!(limit<=v)) result=(u32)(s32)v; else { v-=limit; result=(u32)(s32)v; result|=0x80000000U; } return result; }
 /**
- * Converts the unsigned overlay width to a float.
- * @param v Width.
- * @return The width as a float.
+ * Converts the unsigned overlay left coordinate to a float.
+ * @param v value treated as an unsigned word.
+ * @return v as a float.
+ * @behavior Converts as signed and, when the top bit is set, adds g_trackOverlayWidthUnsignedBias. Reads that
+ * constant only.
  */
 static inline f32 unsignedWidth_trackDrawtrackoverlay(u32 v) { f64 d=(s32)v; if((s32)v<0)d+=g_trackOverlayWidthUnsignedBias; return (f32)d; }
 /**
- * Converts the unsigned overlay height to a float.
- * @param v Height.
- * @return The height as a float.
+ * Converts the unsigned overlay top coordinate to a float.
+ * @param v value treated as an unsigned word.
+ * @return v as a float.
+ * @behavior Converts as signed and, when the top bit is set, adds g_trackOverlayHeightUnsignedBias. Reads that
+ * constant only.
  */
 static inline f32 unsignedHeight_trackDrawtrackoverlay(u32 v) { f64 d=(s32)v; if((s32)v<0)d+=g_trackOverlayHeightUnsignedBias; return (f32)d; }
 /**
- * Draws the color overlay of a cinema sequence.
- * @param rectangle screen rectangle to cover.
- * @behavior Draws nothing unless a sequence is active, and tints the rectangle with the track color and opacity of the current time.
+ * Tints a view with the track's color and opacity at the current time, then draws the letterbox if enabled.
+ * @param rectangle view whose width and height fields hold the left and top edge and whose x and y fields hold the
+ * extent added to them.
+ * @behavior While a sequence is active, evaluates color and opacity, and while a fade is requested scales the color
+ * by the fade (floored at 0) and adds one minus the fade to the opacity; draws through SetN64_DrawColorRectangle,
+ * which skips zero alpha. Calls Track_DrawLetterboxBands when g_cinemaLetterboxEnabled is set, active or not.
  */
 void Track_DrawTrackOverlay(ScreenRectangle *rectangle) {
     CVector3 color,baseColor;
@@ -731,14 +768,14 @@ void Track_DrawTrackOverlay(ScreenRectangle *rectangle) {
     if(g_cinemaLetterboxEnabled)Track_DrawLetterboxBands();
 }
 
-/* Returns 1 unless one of the current record's track-2 references names an item, in the first or
-   second item table of g_world_AchieveUpdateresultsscreen by its side flag, whose kind and subkind are 1 and 5, 9 and 4,
-   or 10 and 3. */
 /**
- * Requests the resources of a track by their ids.
- * @param owner track owner.
- * @param obj ids of the wanted resources.
- * @behavior Marks each wanted resource as requested so the cache loads it, and skips the ones that are already loaded.
+ * Queues the cinema directory entry that matches the two ids of a trigger.
+ * @param owner object the sequence is tied to; stored as the sequence target and MAY be null.
+ * @param obj supplies trackId (matched with the entry's id4) and variantId (matched with id0).
+ * @behavior Does nothing unless g_cinemaPlaybackFlag is set. Searches the directory and, on a match (the last one
+ * wins), stores target, targetD8 and resourceDC and sets pendingTrackId to 1 so the sequence update loads it.
+ * Unlocks the directory.
+ * @hazard The directory resource is dereferenced without a null check.
  */
 void Track_RequestTrackByIds(struct SharedTrackObject *owner, TrackRequestIds *obj) {
     s32 size;
@@ -779,10 +816,13 @@ void Track_RequestTrackByIds(struct SharedTrackObject *owner, TrackRequestIds *o
 }
 
 /**
- * Requests a track by its key.
- * @param key track key.
- * @return the id of the requested track, or zero when no track has the key.
- * @behavior Looks the key up in the track table and requests the matching resources.
+ * Queues the first cinema directory entry whose id8 equals a key.
+ * @param key track request id.
+ * @return 0 when playback is disabled, otherwise the sequence's targetD8 after the search, which is unchanged if
+ * nothing matched.
+ * @behavior On a match stores requestE0, resourceDC and pendingTrackId, and also targetD8 = entry id0 when entry
+ * flag bits 0 and 1 are both clear. Always unlocks the directory and clears the cinema message count.
+ * @hazard The directory resource is dereferenced without a null check.
  */
 s32 Track_RequestTrackByKey(s32 key) {
     s32 size;
@@ -821,9 +861,11 @@ s32 Track_RequestTrackByKey(s32 key) {
 }
 
 /**
- * Requests a track by its name.
- * @param name track name.
- * @behavior Looks the name up in the track table and requests the matching resources. An unknown name requests nothing.
+ * Queues the first cinema directory entry with a given name.
+ * @param name NUL terminated track name.
+ * @behavior Does nothing unless g_cinemaPlaybackFlag is set. On a match stores requestE0, targetD8, resourceDC and
+ * pendingTrackId; an unknown name changes no sequence state. Unlocks the directory.
+ * @hazard The directory resource is dereferenced without a null check.
  */
 void Track_RequestTrackByName(char *name) {
     s32 size;
@@ -859,9 +901,11 @@ void Track_RequestTrackByName(char *name) {
 }
 
 /**
- * Tells whether the track has no request items.
- * @return one when the track holds no request item, otherwise zero.
- * @behavior Scans the directory entries of the track for a request item and answers from the result.
+ * Tells whether none of the track's timed item events refers to a track request item.
+ * @return 0 when some event's item has kind and subkind 1 and 5, 9 and 4, or 10 and 3; otherwise 1.
+ * @behavior Reads section 2 of the current track resource and looks up each event's item in the world's primary
+ * (side 0) or alternate record array. Changes nothing.
+ * @hazard Event item indices are not range checked.
  */
 s32 Track_HasNoTrackRequestItems(void) {
     s32 found;
@@ -916,15 +960,14 @@ s32 Track_HasNoTrackRequestItems(void) {
 
 #endif
 
-/* Samples the current record's clip sequence at time t: walks clip list 0 accumulating each
-   clip's end time (the time of its last 0x24-byte key) until the clip spanning t is found or the
-   ends are passed, then evaluates that clip's keys through Track_EvaluateCameraSpline at the time into the
-   clip, frozen at the clip start when the clip's flag word is set. */
 /**
- * Gives the camera eye position of the track at a time.
- * @param t time in the track.
- * @return the eye position.
- * @behavior Picks the clip that holds the time and evaluates its eye spline there.
+ * Gives the camera eye position of the current track at a time.
+ * @param t time from the start of the track.
+ * @return the point on the eye spline of the clip that spans t; times before or after the track give its first or
+ * last point.
+ * @behavior Sums clip durations to find the clip; when that clip's first hold flag is set the eye stays at the
+ * clip's start. Reads the current track resource only.
+ * @hazard The track MUST have at least one clip and every clip at least one node.
  */
 CVector3 Track_GetTrackEyePosition(f32 t) {
     s32 i;
@@ -965,15 +1008,14 @@ CVector3 Track_GetTrackEyePosition(f32 t) {
     return Track_EvaluateCameraSpline((SplineNode *)keys, count, t - start);
 }
 
-/* Samples the current record's clip sequence at time t: walks clip list 0 accumulating each
-   clip's end time (the time of its last 0x24-byte key) until the clip spanning t is found or the
-   ends are passed, then evaluates that clip's keys through Track_EvaluateCameraSpline at the time into the
-   clip, frozen at the clip start when the clip's second flag word is set; the track-1 counterpart of Track_GetTrackEyePosition, matched the same way. */
 /**
- * Gives the camera target position of the track at a time.
- * @param t time in the track.
- * @return the target position.
- * @behavior Picks the clip that holds the time and evaluates its target spline there.
+ * Gives the camera look-at position of the current track at a time.
+ * @param t time from the start of the track.
+ * @return the point on the target spline of the clip that spans t; times before or after the track give its first
+ * or last point.
+ * @behavior Sums clip durations to find the clip; when that clip's second hold flag is set the target stays at the
+ * clip's start. Reads the current track resource only.
+ * @hazard The track MUST have at least one clip and every clip at least one node.
  */
 CVector3 Track_GetTrackTargetPosition(f32 t) {
     s32 i;
@@ -1019,10 +1061,11 @@ CVector3 Track_GetTrackTargetPosition(f32 t) {
 /* The two adjacent track constants are consumed at base and base+4. */
 
 /**
- * Evaluates the track opacity at a time.
- * @param t time in the track.
- * @return the opacity.
- * @behavior Blends the two opacity keys around the time and holds the first or last key outside the range.
+ * Evaluates the opacity of the color keys (section 1 of the current track resource) at a time.
+ * @param t time in sequence time units.
+ * @return an opacity of at least 0 and at most g_trackSplineOutputBounds[0] (1.0).
+ * @behavior Takes 0 with no keys, holds the first or last key outside their range and blends linearly between, then
+ * stretches the value by g_trackSplineRangeScale about the range and clamps it. Changes nothing.
  */
 f32 Track_EvaluateTrackOpacity(f32 t) {
     s32 *track;
@@ -1060,14 +1103,12 @@ f32 Track_EvaluateTrackOpacity(f32 t) {
 
 
 
-/* Evaluates keyframe track 3 of the current record's resource at time t: before the first key or
-   after the last it holds that key's value, otherwise it finds the surrounding keys and blends
-   their values with the smoothstep weight 3u^2 - 2u^3; an empty track yields g_trackSplineOutputBounds[1]. */
 /**
- * Evaluates the track scalar curve at a time.
- * @param t time in the track.
- * @return the scalar value.
- * @behavior Blends the two keys around the time and holds the first or last key outside the range.
+ * Evaluates the scalar keys (section 3 of the current track resource) at a time.
+ * @param t time in sequence time units.
+ * @return g_trackSplineOutputBounds[1] (47.5) with no keys, the first or last key's value outside their range,
+ * otherwise a smoothstep blend of the two surrounding values.
+ * @behavior Reads the current track resource only.
  */
 f32 Track_EvaluateTrackScalar(f32 t) {
     s32 *track;
@@ -1098,11 +1139,14 @@ f32 Track_EvaluateTrackScalar(f32 t) {
 }
 
 
-/* Follow the keyframe camera and keep the collision result across world cleanup. */
 /**
- * Moves the camera along the track.
- * @param camera camera to update.
- * @behavior Places the camera at the eye position of the current time and aims it at the target position.
+ * Drives a camera from the current track's eye and target splines.
+ * @param camera receives position, pitch and, in the distance field, the heading.
+ * @behavior Does nothing outside an active sequence's start to end window. Draws queued cinema messages, scales
+ * both spline points by 10.24 and, for relative sequences (flags 1 with a target, or 2), rotates them by the
+ * sequence yaw, offsets them by its position and pulls the eye back to any collision between target and eye.
+ * @note The collision test moves the first player's position block temporarily and restores it. The view angles are
+ * computed before the eye is corrected.
  */
 void Track_UpdateTrackCamera(SharedTrackCamera *camera) {
     CVector3 eye;

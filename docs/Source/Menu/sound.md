@@ -18,13 +18,15 @@ None.
 s32 Menu_CreateSoundOptionsScreen(void);
 ```
 
-Builds the sound options screen.
+Pointer hazard: The allocation is not checked for failure.
+
+Builds the sound options screen with its fade widget, two volume sliders, button and flicker widget.
 
 Behavior:
 
-- Allocates the screen state and creates the fade and volume slider widgets set to the saved levels.
+- Allocates 28 bytes into g_soundOptionsScreen, creates the widgets (DE and EU-X ids), sets the music and effects sliders from g_gameSettings.volume, stores state 3 and sets the target screen to -1.
 
-Returns: zero.
+Returns: always 0.
 
 ### Menu_FreeSoundOptionsScreen
 
@@ -32,13 +34,13 @@ Returns: zero.
 s32 Menu_FreeSoundOptionsScreen(void);
 ```
 
-Frees the sound options screen.
+Frees the sound options screen state.
 
 Behavior:
 
-- Releases the screen state so no state remains.
+- Frees g_soundOptionsScreen with Cache_FreeMemory and sets the pointer to null.
 
-Returns: zero.
+Returns: always 0.
 
 ### Menu_SoundOptionsReturnZero
 
@@ -46,13 +48,13 @@ Returns: zero.
 s32 Menu_SoundOptionsReturnZero(void);
 ```
 
-Placeholder sound options hook.
+Sound options event handler that does nothing.
 
 Behavior:
 
-- Always returns zero and changes nothing.
+- No side effects.
 
-Returns: zero.
+Returns: always 0.
 
 ### Menu_UpdateSoundOptionsScreen
 
@@ -60,13 +62,13 @@ Returns: zero.
 s32 Menu_UpdateSoundOptionsScreen(void);
 ```
 
-Updates the sound options screen each frame.
+Per frame update that applies the two volume sliders, or leaves the screen once its fade widget finishes.
 
 Behavior:
 
-- Runs the transition, stores the slider levels in the game options and switches to the chosen next screen when the fade ends.
+- In fade phase 4 marks the event handled and switches to the stored target screen, or returns to the previous one when it is -1. Otherwise stores changed slider values in g_gameSettings.volume: a new effects volume plays sound 1120; a new music volume below 5 stops music, and 5 or more starts it if it is off.
 
-Returns: zero.
+Returns: always 0.
 
 ### Menu_ConfirmSoundOptionsScreen
 
@@ -74,13 +76,13 @@ Returns: zero.
 s32 Menu_ConfirmSoundOptionsScreen(void);
 ```
 
-Handles the confirm button of the sound options screen.
+Leaves the sound options screen when its confirm button is selected.
 
 Behavior:
 
-- Marks the event handled and starts the fade out when the confirm row is focused.
+- Marks the event handled. When the focused element is the confirm button (113 in DE, 119 in EU-X, 115 otherwise), sets the target screen to -1 and starts fade phase 2.
 
-Returns: zero.
+Returns: always 0.
 
 ---
 

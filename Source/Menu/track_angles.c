@@ -12,13 +12,14 @@
 
 
 
-/* Releases the current record's track-2 timed items whose time has come (or all live ones once the
-   record's end time has passed): special items (kind and subkind 1 and 5, 9 and 4, 10 and 3) go to
-   Track_RequestTrackByIds_MenuProcesstrackitemevents and clear the record's pending flag, others to Link_ActivateTrigger, then each entry is
-   marked spent and its item is flagged and refreshed through Scene_SetTriggerStateBit. */
 /**
- * Fires the timed item events of the track.
- * @behavior Triggers each item event whose time has passed since the last call, and skips events that are late.
+ * Fires the track's timed item events that have come due.
+ * @behavior Only while the sequence is active and sequenceAdvanceRequested is set. Each live event whose time has
+ * been reached (every live one once the time reaches the end) requests a track for request items (clearing
+ * pendingTrackId) or activates the trigger, is marked spent in the resource, and its item is flagged and has its
+ * persistent trigger bit cleared.
+ * @note An event time of -10000 or less counts as spent; fired events are set to -20000 inside the loaded resource.
+ * @hazard Event item indices are not range checked.
  */
 void Menu_ProcessTrackItemEvents(void) {
     f32 time;
@@ -95,8 +96,9 @@ void Menu_ProcessTrackItemEvents(void) {
 }
 
 /**
- * Finds the first point of the current track's camera path, which is pack section 0 of section 0 of the resource.
- * @return The point, or the origin with no track.
+ * Gives the first eye point of the first clip of the current track.
+ * @return the point at weight 0 of the eye spline, or the zero vector when no sequence is active.
+ * @behavior Reads the current track resource only.
  */
 static inline CVector3 TrackStartEye_trackAngles(void) {
     CVector3 point;
@@ -114,8 +116,9 @@ static inline CVector3 TrackStartEye_trackAngles(void) {
 }
 
 /**
- * Finds the first point of the current track's target path, which is pack section 1.
- * @return The point, or 10 units along x with no track.
+ * Gives the first look-at point of the first clip of the current track.
+ * @return the point at weight 0 of the target spline, or (10, 0, 0) when no sequence is active.
+ * @behavior Reads the current track resource only.
  */
 static inline CVector3 TrackStartTarget_trackAngles(void) {
     CVector3 point;
@@ -132,11 +135,10 @@ static inline CVector3 TrackStartTarget_trackAngles(void) {
     return point;
 }
 
-/* Pitch and heading from the track's start point toward its end point (roll 0); all zero with no active track. */
 /**
- * Gives the view angles at the start of the track.
- * @return the angles, or zero angles when no track is active.
- * @behavior Derives the angles from the direction between the starting eye and target.
+ * Gives the view angles that look from the track's starting eye point to its starting target.
+ * @return x is the negated vertical angle, y the horizontal angle, z 0; all zero when no sequence is active.
+ * @behavior Reads the current track resource only.
  */
 CVector3 Menu_GetTrackStartAngles(void) {
     CVector3 eye, target, direction, angles;
@@ -156,23 +158,22 @@ CVector3 Menu_GetTrackStartAngles(void) {
     }
 }
 
-/* Returns the initial track vector or the configured fallback when no track is active. */
 
 /**
- * Asks the cinema sequence to refresh its camera.
- * @behavior Marks the sequence end as requested so the camera is rebuilt.
+ * Requests that the current cinema sequence end.
+ * @behavior Sets g_cinemaSequenceState->sequenceEndRequested to 1; when the sequence update reaches the clip end
+ * without looping it pauses the sequence and clears the request.
  */
 void Track_RequestCameraRefresh(void) {
     g_cinemaSequenceState->sequenceEndRequested = 1;
 }
 
-/* Track events 601 to 606 play once per actor. The first byte holds their low-to-high bits;
-   the first trigger sets its bit and later triggers are ignored. */
 /**
- * Tests a bit of a byte packed bit array.
- * @param bits Bit array.
- * @param index Bit number.
- * @return Nonzero when the bit is set.
+ * Tests one bit of a byte packed bit array.
+ * @param bits bit array.
+ * @param index bit number; MUST lie within the array.
+ * @return the bit's mask value (1 << (index & 7)) when set, otherwise 0.
+ * @behavior Reads one byte.
  */
 static inline int Track_TestEventBit(unsigned char *bits, int index) {
     int offset = index >> 3;
@@ -184,9 +185,10 @@ static inline int Track_TestEventBit(unsigned char *bits, int index) {
 }
 
 /**
- * Sets a bit of a byte packed bit array.
- * @param bits Bit array.
- * @param index Bit number.
+ * Sets one bit of a byte packed bit array.
+ * @param bits bit array.
+ * @param index bit number; MUST lie within the array.
+ * @behavior ORs the bit into the byte at index >> 3.
  */
 static inline void Track_SetEventBit(unsigned char *bits, int index) {
     int offset = index >> 3;
@@ -198,9 +200,11 @@ static inline void Track_SetEventBit(unsigned char *bits, int index) {
 }
 
 /**
- * Plays a one shot track event.
- * @param event event number from 601 to 606.
- * @behavior Plays the event once per actor and ignores later triggers of the same event.
+ * Requests the track of an event, letting events 601 to 606 fire only once per player.
+ * @param event track request id.
+ * @behavior Does nothing unless g_cinemaPlaybackFlag is set. For 601 to 606 with a player present, returns if the
+ * player's trackEventBits bit is already set, else sets it. Then calls Track_RequestTrackByKey(event), also for
+ * other ids and when there is no player.
  */
 void Menu_TriggerTrackEvent(int event) {
     Player *actor = (Player *)g_transientPlayerList.actorList;
@@ -216,9 +220,9 @@ void Menu_TriggerTrackEvent(int event) {
 }
 
 /**
- * Gives the camera eye position at the start of the track.
- * @return the eye position, or the origin when no track is active.
- * @behavior Reads the first point of the eye spline.
+ * Gives the camera eye position at the start of the current track.
+ * @return the point at weight 0 of the first clip's eye spline, or the zero vector when no sequence is active.
+ * @behavior Reads the current track resource only.
  */
 CVector3 Menu_GetTrackStartEye(void) {
     CVector3 splinePoint;
@@ -236,9 +240,10 @@ CVector3 Menu_GetTrackStartEye(void) {
 }
 
 /**
- * Gives the camera target position at the start of the track.
- * @return the target position, or the origin when no track is active.
- * @behavior Reads the first point of the target spline.
+ * Gives the camera look-at position at the start of the current track.
+ * @return the point at weight 0 of the first clip's target spline, or (g_trackStartTargetFallbackX, 0, 0), x being
+ * 10, when no sequence is active.
+ * @behavior Reads the current track resource only.
  */
 CVector3 Menu_GetTrackStartTarget(void) {
     CVector3 splinePoint;
@@ -256,9 +261,10 @@ CVector3 Menu_GetTrackStartTarget(void) {
 }
 
 /**
- * Gives the total length of the track.
- * @return the duration in seconds.
- * @behavior Adds up the durations of all clips in the track.
+ * Gives the total length of the current track.
+ * @return the sum over all clips of the weight of the last eye spline node, in sequence time units.
+ * @behavior Reads the current track resource only.
+ * @hazard A track resource MUST be loaded and every clip MUST have at least one node.
  */
 f32 Menu_GetTrackDuration(void) {
     f32 clipDuration;
@@ -279,38 +285,38 @@ f32 Menu_GetTrackDuration(void) {
 }
 
 /**
- * Gives the number of clips in the track.
- * @return the clip count.
- * @behavior Reads the count from the first section of the track resource.
+ * Gives the number of clips in the current track.
+ * @return the section count of the clip pack (section 0 of the resource).
+ * @behavior Reads the current track resource, which MUST be loaded.
  */
 s32 Menu_GetTrackClipCount(void) {
     return *((s32 *)SetN64_GetPackSection(g_cinemaSequenceState->resource, 0));
 }
 
 /**
- * Gives the first section of a track clip.
- * @param key clip key.
- * @return the section of the clip.
- * @behavior Reads the section from the track resource without copying.
+ * Gives the eye spline of one clip of the current track.
+ * @param key clip index, 0 to Menu_GetTrackClipCount() - 1; not checked.
+ * @return address of the clip's section 0 inside the resource.
+ * @behavior Reads the current track resource; copies nothing.
  */
 void *Menu_GetTrackClip(s32 key) {
     return SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(g_cinemaSequenceState->resource, 0), key), 0);
 }
 
 /**
- * Gives the cue table of the track.
- * @return the cue section.
- * @behavior Reads the section from the track resource without copying.
+ * Gives the color and opacity key section of the current track, whose times are also used as cue times.
+ * @return address of section 1 of the resource: a count word at offset 4 and 20 byte keys from offset 8.
+ * @behavior Reads the current track resource; copies nothing.
  */
 void *Menu_GetTrackCues(void) {
     return SetN64_GetPackSection(g_cinemaSequenceState->resource, 1);
 }
 
 /**
- * Gives the payload of a track record.
- * @param value track record.
- * @return the payload that follows the record header.
- * @behavior Points eight bytes past the start of the record.
+ * Skips the 8 byte header of a track record.
+ * @param value address of the record.
+ * @return value plus 8 bytes.
+ * @behavior Address arithmetic only.
  */
 void *CTrackResource_GetRecordPayload(void *value) {
     s32 *record = value;
@@ -318,11 +324,11 @@ void *CTrackResource_GetRecordPayload(void *value) {
 }
 
 /**
- * Reads one bit of a packed bit array.
- * @param actor byte array.
- * @param index bit number.
- * @return one when the bit is set, otherwise zero.
- * @behavior Reads the bit without changing the array.
+ * Tests one bit of a byte packed bit array.
+ * @param actor bit array.
+ * @param index bit number; MUST lie within the array.
+ * @return the bit's mask value (1 << (index & 7)) when set, otherwise 0; not normalised to 1.
+ * @behavior Reads one byte.
  */
 u32 Menu_TestBit(u8 *actor, s32 index)
 {
@@ -335,13 +341,12 @@ u32 Menu_TestBit(u8 *actor, s32 index)
     return *actor & (mask << index);
 }
 
-/* Sets or clears bit n of a bitmap according to the third argument. */
 /**
- * Sets or clears one bit of a packed bit array.
- * @param actor byte array.
- * @param n bit number.
+ * Sets or clears one bit of a byte packed bit array.
+ * @param actor bit array.
+ * @param n bit number; MUST lie within the array.
  * @param set nonzero sets the bit, zero clears it.
- * @behavior Changes only the named bit.
+ * @behavior Modifies only that bit of the byte at n >> 3.
  */
 void Menu_AssignBit(u8 *actor, s32 n, s32 set) {
     s32 index = n >> 3;
@@ -355,10 +360,10 @@ void Menu_AssignBit(u8 *actor, s32 n, s32 set) {
 }
 
 /**
- * Gives the memory that the splines of a track need.
- * @param object track resource.
- * @return the size in bytes.
- * @behavior Adds the node storage of the two spline sections to a fixed header.
+ * Computes the bytes needed for the built record of one raw clip.
+ * @param object raw clip pack whose sections 0 and 2 are the eye and target point sources.
+ * @return (eye count + target count) * 36 + 48.
+ * @behavior Reads the two counts only.
  */
 s32 Menu_GetTrackSplineStorageSize(void *object) {
     struct IntPair *first = SetN64_GetPackSection(object, 0);
@@ -372,21 +377,20 @@ s32 Menu_GetTrackSplineStorageSize(void *object) {
 
 
 
-/* Looks up the cinema sequence's second resource through SetN64_GetPackSection
-   with zero, then looks up the result again with the argument, and returns that. */
 /**
- * Gives the number of cinema sequences.
- * @return the count of sequences in the directory.
- * @behavior Does not count the directory header entry.
+ * Gives the number of entries in the cinema directory.
+ * @return the directory's first word minus 1, which leaves out the header entry.
+ * @behavior Reads g_trackResourceDirectory only.
  */
 s32 Menu_GetCinemaSequenceCount(void) {
     return *g_trackResourceDirectory - 1;
 }
 
 /**
- * Requests the track bundle of the world.
- * @return the size of the bundle, or zero when it cannot be found.
- * @behavior Locates the bundle section in the track lookup of the world.
+ * Requests section 0 of the world's track bundle from the resource cache.
+ * @return the resource handle from Cache_RequestResource, as an int, or 0 when the located address is 0.
+ * @behavior Locates the section using the world's trackBundle and trackLookup and requests it under the cinema
+ * directory label.
  */
 int Menu_RequestTrackBundle(void) {
     int size;
@@ -401,12 +405,12 @@ int Menu_RequestTrackBundle(void) {
 }
 
 /**
- * Computes the cubic blend term between two values.
- * @param from value at the start.
- * @param to value at the end.
- * @param t position between 0 and 1.
- * @return the blend term of the cubic spline formula.
- * @behavior Weights each value by the cube of its distance so the result is smooth at both ends.
+ * Computes the curvature term of a cubic spline between two second derivative values.
+ * @param from value weighted by the distance from the end, u = 1 - t.
+ * @param to value weighted by t.
+ * @param t position in the segment, 0 to 1.
+ * @return from * (u^3 - u) + to * (t^3 - t); 0 at both ends.
+ * @behavior Pure computation using k_MenuBlendUnitConstants[0] as the unit.
  */
 f32 Menu_BlendCubic(f32 from, f32 to, f32 t) {
     f32 u = k_MenuBlendUnitConstants[0] - t;
@@ -416,69 +420,69 @@ f32 Menu_BlendCubic(f32 from, f32 to, f32 t) {
 
 /**
  * Blends two values linearly.
- * @param from value at weight zero.
- * @param to value at weight one.
- * @param weight position between 0 and 1.
- * @return the blended value.
- * @behavior Gives from at weight 0 and to at weight 1.
+ * @param from value at weight 0.
+ * @param to value at weight 1.
+ * @param weight blend position, normally 0 to 1; not clamped.
+ * @return from * (k_MenuBlendUnitConstants[1] - weight) + to * weight.
+ * @behavior Pure computation.
  */
 f32 Menu_BlendLinear(f32 from, f32 to, f32 weight) {
     return from * (k_MenuBlendUnitConstants[1] - weight) + to * weight;
 }
 
 /**
- * Gives one clip entry of the track resource.
- * @param key clip key.
- * @return the entry.
- * @behavior Reads the entry from the track resource without copying.
+ * Gives the whole record of one clip of the current track.
+ * @param key clip index, 0 to Menu_GetTrackClipCount() - 1; not checked.
+ * @return address of the clip pack (eye spline, target spline, hold flags).
+ * @behavior Reads the current track resource; copies nothing.
  */
 void *Menu_GetPackEntry(s32 key) {
     return SetN64_GetPackSection(SetN64_GetPackSection(g_cinemaSequenceState->resource, 0), key);
 }
 
 /**
- * Tells whether the eye of a clip holds still.
- * @param key clip key.
- * @return the hold flag of the clip.
- * @behavior Reads the flag from the clip data only.
+ * Gives the eye hold flag of a clip.
+ * @param key clip index; not checked.
+ * @return the first word of the clip's section 2; nonzero keeps the eye at the clip start.
+ * @behavior Reads the current track resource only.
  */
 s32 Menu_GetTrackEyeHoldFlag(s32 key) {
     return ((s32 *) SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(g_cinemaSequenceState->resource, 0), key), 2))[0];
 }
 
 /**
- * Tells whether the target of a clip holds still.
- * @param key clip key.
- * @return the hold flag of the clip.
- * @behavior Reads the flag from the clip data only.
+ * Gives the target hold flag of a clip.
+ * @param key clip index; not checked.
+ * @return the second word of the clip's section 2; nonzero keeps the target at the clip start.
+ * @behavior Reads the current track resource only.
  */
 s32 Menu_GetTrackTargetHoldFlag(s32 key) {
     return ((s32 *) SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(g_cinemaSequenceState->resource, 0), key), 2))[1];
 }
 
 /**
- * Gives the target section of a track clip.
- * @param key clip key.
- * @return the target section.
- * @behavior Reads the section from the track resource without copying.
+ * Gives the target spline of one clip of the current track.
+ * @param key clip index; not checked.
+ * @return address of the clip's section 1 inside the resource.
+ * @behavior Reads the current track resource; copies nothing.
  */
 void *Menu_GetTrackTargetClip(s32 key) {
     return SetN64_GetPackSection(SetN64_GetPackSection(SetN64_GetPackSection(g_cinemaSequenceState->resource, 0), key), 1);
 }
 
 /**
- * Touches the fourth section of the track resource.
- * @behavior Looks the section up and discards it, and changes nothing.
+ * Looks up the scalar key section of the current track and discards the result.
+ * @behavior Calls SetN64_GetPackSection on section 3 of the current track resource; changes nothing.
  */
 void CTrackResource_AccessResourceSection(void) {
     SetN64_GetPackSection(g_cinemaSequenceState->resource, 3);
 }
 
 /**
- * Tells whether a directory entry is a track request item.
- * @param rec directory entry.
- * @return one when the subtype is the one its kind requires, otherwise zero.
- * @behavior Expects subtype 5 for kind 1, 4 for kind 9 and 3 for kind 10, and answers zero for every other kind.
+ * Tells whether a menu item record is one that requests a track.
+ * @param rec item record; field g is its kind and field b its subkind.
+ * @return 1 for kind 1 with subkind 5, kind 9 with 4, or kind 10 with 3; otherwise 0.
+ * @behavior Reads the record only.
  */
 int Menu_IsTrackRequestItem(CMenuItem *rec) {
     int result = 0;

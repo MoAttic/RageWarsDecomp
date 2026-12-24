@@ -18,11 +18,15 @@ None.
 void Menu_ProcessTrackItemEvents(void);
 ```
 
-Fires the timed item events of the track.
+Pointer hazard: Event item indices are not range checked.
+
+Fires the track's timed item events that have come due.
 
 Behavior:
 
-- Triggers each item event whose time has passed since the last call, and skips events that are late.
+- Only while the sequence is active and sequenceAdvanceRequested is set. Each live event whose time has been reached (every live one once the time reaches the end) requests a track for request items (clearing pendingTrackId) or activates the trigger, is marked spent in the resource, and its item is flagged and has its persistent trigger bit cleared.
+
+Note: An event time of -10000 or less counts as spent; fired events are set to -20000 inside the loaded resource.
 
 ### TrackStartEye_trackAngles
 
@@ -30,9 +34,13 @@ Behavior:
 static inline CVector3 TrackStartEye_trackAngles(void);
 ```
 
-Finds the first point of the current track's camera path, which is pack section 0 of section 0 of the resource.
+Gives the first eye point of the first clip of the current track.
 
-Returns: The point, or the origin with no track.
+Behavior:
+
+- Reads the current track resource only.
+
+Returns: the point at weight 0 of the eye spline, or the zero vector when no sequence is active.
 
 ### TrackStartTarget_trackAngles
 
@@ -40,9 +48,13 @@ Returns: The point, or the origin with no track.
 static inline CVector3 TrackStartTarget_trackAngles(void);
 ```
 
-Finds the first point of the current track's target path, which is pack section 1.
+Gives the first look-at point of the first clip of the current track.
 
-Returns: The point, or 10 units along x with no track.
+Behavior:
+
+- Reads the current track resource only.
+
+Returns: the point at weight 0 of the target spline, or (10, 0, 0) when no sequence is active.
 
 ### Menu_GetTrackStartAngles
 
@@ -50,13 +62,13 @@ Returns: The point, or 10 units along x with no track.
 CVector3 Menu_GetTrackStartAngles(void);
 ```
 
-Gives the view angles at the start of the track.
+Gives the view angles that look from the track's starting eye point to its starting target.
 
 Behavior:
 
-- Derives the angles from the direction between the starting eye and target.
+- Reads the current track resource only.
 
-Returns: the angles, or zero angles when no track is active.
+Returns: x is the negated vertical angle, y the horizontal angle, z 0; all zero when no sequence is active.
 
 ### Track_RequestCameraRefresh
 
@@ -64,11 +76,11 @@ Returns: the angles, or zero angles when no track is active.
 void Track_RequestCameraRefresh(void);
 ```
 
-Asks the cinema sequence to refresh its camera.
+Requests that the current cinema sequence end.
 
 Behavior:
 
-- Marks the sequence end as requested so the camera is rebuilt.
+- Sets g_cinemaSequenceState->sequenceEndRequested to 1; when the sequence update reaches the clip end without looping it pauses the sequence and clears the request.
 
 ### Track_TestEventBit
 
@@ -76,14 +88,18 @@ Behavior:
 static inline int Track_TestEventBit(unsigned char *bits, int index);
 ```
 
-Tests a bit of a byte packed bit array.
+Tests one bit of a byte packed bit array.
+
+Behavior:
+
+- Reads one byte.
 
 Parameters:
 
-- `bits`: Bit array.
-- `index`: Bit number.
+- `bits`: bit array.
+- `index`: bit number; MUST lie within the array.
 
-Returns: Nonzero when the bit is set.
+Returns: the bit's mask value (1 << (index & 7)) when set, otherwise 0.
 
 ### Track_SetEventBit
 
@@ -91,12 +107,16 @@ Returns: Nonzero when the bit is set.
 static inline void Track_SetEventBit(unsigned char *bits, int index);
 ```
 
-Sets a bit of a byte packed bit array.
+Sets one bit of a byte packed bit array.
+
+Behavior:
+
+- ORs the bit into the byte at index >> 3.
 
 Parameters:
 
-- `bits`: Bit array.
-- `index`: Bit number.
+- `bits`: bit array.
+- `index`: bit number; MUST lie within the array.
 
 ### Menu_TriggerTrackEvent
 
@@ -104,15 +124,15 @@ Parameters:
 void Menu_TriggerTrackEvent(int event);
 ```
 
-Plays a one shot track event.
+Requests the track of an event, letting events 601 to 606 fire only once per player.
 
 Behavior:
 
-- Plays the event once per actor and ignores later triggers of the same event.
+- Does nothing unless g_cinemaPlaybackFlag is set. For 601 to 606 with a player present, returns if the player's trackEventBits bit is already set, else sets it. Then calls Track_RequestTrackByKey(event), also for other ids and when there is no player.
 
 Parameters:
 
-- `event`: event number from 601 to 606.
+- `event`: track request id.
 
 ### Menu_GetTrackStartEye
 
@@ -120,13 +140,13 @@ Parameters:
 CVector3 Menu_GetTrackStartEye(void);
 ```
 
-Gives the camera eye position at the start of the track.
+Gives the camera eye position at the start of the current track.
 
 Behavior:
 
-- Reads the first point of the eye spline.
+- Reads the current track resource only.
 
-Returns: the eye position, or the origin when no track is active.
+Returns: the point at weight 0 of the first clip's eye spline, or the zero vector when no sequence is active.
 
 ### Menu_GetTrackStartTarget
 
@@ -134,13 +154,13 @@ Returns: the eye position, or the origin when no track is active.
 CVector3 Menu_GetTrackStartTarget(void);
 ```
 
-Gives the camera target position at the start of the track.
+Gives the camera look-at position at the start of the current track.
 
 Behavior:
 
-- Reads the first point of the target spline.
+- Reads the current track resource only.
 
-Returns: the target position, or the origin when no track is active.
+Returns: the point at weight 0 of the first clip's target spline, or (g_trackStartTargetFallbackX, 0, 0), x being 10, when no sequence is active.
 
 ### Menu_GetTrackDuration
 
@@ -148,13 +168,15 @@ Returns: the target position, or the origin when no track is active.
 f32 Menu_GetTrackDuration(void);
 ```
 
-Gives the total length of the track.
+Pointer hazard: A track resource MUST be loaded and every clip MUST have at least one node.
+
+Gives the total length of the current track.
 
 Behavior:
 
-- Adds up the durations of all clips in the track.
+- Reads the current track resource only.
 
-Returns: the duration in seconds.
+Returns: the sum over all clips of the weight of the last eye spline node, in sequence time units.
 
 ### Menu_GetTrackClipCount
 
@@ -162,13 +184,13 @@ Returns: the duration in seconds.
 s32 Menu_GetTrackClipCount(void);
 ```
 
-Gives the number of clips in the track.
+Gives the number of clips in the current track.
 
 Behavior:
 
-- Reads the count from the first section of the track resource.
+- Reads the current track resource, which MUST be loaded.
 
-Returns: the clip count.
+Returns: the section count of the clip pack (section 0 of the resource).
 
 ### Menu_GetTrackClip
 
@@ -176,17 +198,17 @@ Returns: the clip count.
 void *Menu_GetTrackClip(s32 key);
 ```
 
-Gives the first section of a track clip.
+Gives the eye spline of one clip of the current track.
 
 Behavior:
 
-- Reads the section from the track resource without copying.
+- Reads the current track resource; copies nothing.
 
 Parameters:
 
-- `key`: clip key.
+- `key`: clip index, 0 to Menu_GetTrackClipCount() - 1; not checked.
 
-Returns: the section of the clip.
+Returns: address of the clip's section 0 inside the resource.
 
 ### Menu_GetTrackCues
 
@@ -194,13 +216,13 @@ Returns: the section of the clip.
 void *Menu_GetTrackCues(void);
 ```
 
-Gives the cue table of the track.
+Gives the color and opacity key section of the current track, whose times are also used as cue times.
 
 Behavior:
 
-- Reads the section from the track resource without copying.
+- Reads the current track resource; copies nothing.
 
-Returns: the cue section.
+Returns: address of section 1 of the resource: a count word at offset 4 and 20 byte keys from offset 8.
 
 ### CTrackResource_GetRecordPayload
 
@@ -208,17 +230,17 @@ Returns: the cue section.
 void *CTrackResource_GetRecordPayload(void *value);
 ```
 
-Gives the payload of a track record.
+Skips the 8 byte header of a track record.
 
 Behavior:
 
-- Points eight bytes past the start of the record.
+- Address arithmetic only.
 
 Parameters:
 
-- `value`: track record.
+- `value`: address of the record.
 
-Returns: the payload that follows the record header.
+Returns: value plus 8 bytes.
 
 ### Menu_TestBit
 
@@ -226,18 +248,18 @@ Returns: the payload that follows the record header.
 u32 Menu_TestBit(u8 *actor, s32 index);
 ```
 
-Reads one bit of a packed bit array.
+Tests one bit of a byte packed bit array.
 
 Behavior:
 
-- Reads the bit without changing the array.
+- Reads one byte.
 
 Parameters:
 
-- `actor`: byte array.
-- `index`: bit number.
+- `actor`: bit array.
+- `index`: bit number; MUST lie within the array.
 
-Returns: one when the bit is set, otherwise zero.
+Returns: the bit's mask value (1 << (index & 7)) when set, otherwise 0; not normalised to 1.
 
 ### Menu_AssignBit
 
@@ -245,16 +267,16 @@ Returns: one when the bit is set, otherwise zero.
 void Menu_AssignBit(u8 *actor, s32 n, s32 set);
 ```
 
-Sets or clears one bit of a packed bit array.
+Sets or clears one bit of a byte packed bit array.
 
 Behavior:
 
-- Changes only the named bit.
+- Modifies only that bit of the byte at n >> 3.
 
 Parameters:
 
-- `actor`: byte array.
-- `n`: bit number.
+- `actor`: bit array.
+- `n`: bit number; MUST lie within the array.
 - `set`: nonzero sets the bit, zero clears it.
 
 ### Menu_GetTrackSplineStorageSize
@@ -263,17 +285,17 @@ Parameters:
 s32 Menu_GetTrackSplineStorageSize(void *object);
 ```
 
-Gives the memory that the splines of a track need.
+Computes the bytes needed for the built record of one raw clip.
 
 Behavior:
 
-- Adds the node storage of the two spline sections to a fixed header.
+- Reads the two counts only.
 
 Parameters:
 
-- `object`: track resource.
+- `object`: raw clip pack whose sections 0 and 2 are the eye and target point sources.
 
-Returns: the size in bytes.
+Returns: (eye count + target count) * 36 + 48.
 
 ### Menu_GetCinemaSequenceCount
 
@@ -281,13 +303,13 @@ Returns: the size in bytes.
 s32 Menu_GetCinemaSequenceCount(void);
 ```
 
-Gives the number of cinema sequences.
+Gives the number of entries in the cinema directory.
 
 Behavior:
 
-- Does not count the directory header entry.
+- Reads g_trackResourceDirectory only.
 
-Returns: the count of sequences in the directory.
+Returns: the directory's first word minus 1, which leaves out the header entry.
 
 ### Menu_RequestTrackBundle
 
@@ -295,13 +317,13 @@ Returns: the count of sequences in the directory.
 int Menu_RequestTrackBundle(void);
 ```
 
-Requests the track bundle of the world.
+Requests section 0 of the world's track bundle from the resource cache.
 
 Behavior:
 
-- Locates the bundle section in the track lookup of the world.
+- Locates the section using the world's trackBundle and trackLookup and requests it under the cinema directory label.
 
-Returns: the size of the bundle, or zero when it cannot be found.
+Returns: the resource handle from Cache_RequestResource, as an int, or 0 when the located address is 0.
 
 ### Menu_BlendCubic
 
@@ -309,19 +331,19 @@ Returns: the size of the bundle, or zero when it cannot be found.
 f32 Menu_BlendCubic(f32 from, f32 to, f32 t);
 ```
 
-Computes the cubic blend term between two values.
+Computes the curvature term of a cubic spline between two second derivative values.
 
 Behavior:
 
-- Weights each value by the cube of its distance so the result is smooth at both ends.
+- Pure computation using k_MenuBlendUnitConstants[0] as the unit.
 
 Parameters:
 
-- `from`: value at the start.
-- `to`: value at the end.
-- `t`: position between 0 and 1.
+- `from`: value weighted by the distance from the end, u = 1 - t.
+- `to`: value weighted by t.
+- `t`: position in the segment, 0 to 1.
 
-Returns: the blend term of the cubic spline formula.
+Returns: from * (u^3 - u) + to * (t^3 - t); 0 at both ends.
 
 ### Menu_BlendLinear
 
@@ -333,15 +355,15 @@ Blends two values linearly.
 
 Behavior:
 
-- Gives from at weight 0 and to at weight 1.
+- Pure computation.
 
 Parameters:
 
-- `from`: value at weight zero.
-- `to`: value at weight one.
-- `weight`: position between 0 and 1.
+- `from`: value at weight 0.
+- `to`: value at weight 1.
+- `weight`: blend position, normally 0 to 1; not clamped.
 
-Returns: the blended value.
+Returns: from * (k_MenuBlendUnitConstants[1] - weight) + to * weight.
 
 ### Menu_GetPackEntry
 
@@ -349,17 +371,17 @@ Returns: the blended value.
 void *Menu_GetPackEntry(s32 key);
 ```
 
-Gives one clip entry of the track resource.
+Gives the whole record of one clip of the current track.
 
 Behavior:
 
-- Reads the entry from the track resource without copying.
+- Reads the current track resource; copies nothing.
 
 Parameters:
 
-- `key`: clip key.
+- `key`: clip index, 0 to Menu_GetTrackClipCount() - 1; not checked.
 
-Returns: the entry.
+Returns: address of the clip pack (eye spline, target spline, hold flags).
 
 ### Menu_GetTrackEyeHoldFlag
 
@@ -367,17 +389,17 @@ Returns: the entry.
 s32 Menu_GetTrackEyeHoldFlag(s32 key);
 ```
 
-Tells whether the eye of a clip holds still.
+Gives the eye hold flag of a clip.
 
 Behavior:
 
-- Reads the flag from the clip data only.
+- Reads the current track resource only.
 
 Parameters:
 
-- `key`: clip key.
+- `key`: clip index; not checked.
 
-Returns: the hold flag of the clip.
+Returns: the first word of the clip's section 2; nonzero keeps the eye at the clip start.
 
 ### Menu_GetTrackTargetHoldFlag
 
@@ -385,17 +407,17 @@ Returns: the hold flag of the clip.
 s32 Menu_GetTrackTargetHoldFlag(s32 key);
 ```
 
-Tells whether the target of a clip holds still.
+Gives the target hold flag of a clip.
 
 Behavior:
 
-- Reads the flag from the clip data only.
+- Reads the current track resource only.
 
 Parameters:
 
-- `key`: clip key.
+- `key`: clip index; not checked.
 
-Returns: the hold flag of the clip.
+Returns: the second word of the clip's section 2; nonzero keeps the target at the clip start.
 
 ### Menu_GetTrackTargetClip
 
@@ -403,17 +425,17 @@ Returns: the hold flag of the clip.
 void *Menu_GetTrackTargetClip(s32 key);
 ```
 
-Gives the target section of a track clip.
+Gives the target spline of one clip of the current track.
 
 Behavior:
 
-- Reads the section from the track resource without copying.
+- Reads the current track resource; copies nothing.
 
 Parameters:
 
-- `key`: clip key.
+- `key`: clip index; not checked.
 
-Returns: the target section.
+Returns: address of the clip's section 1 inside the resource.
 
 ### CTrackResource_AccessResourceSection
 
@@ -421,11 +443,11 @@ Returns: the target section.
 void CTrackResource_AccessResourceSection(void);
 ```
 
-Touches the fourth section of the track resource.
+Looks up the scalar key section of the current track and discards the result.
 
 Behavior:
 
-- Looks the section up and discards it, and changes nothing.
+- Calls SetN64_GetPackSection on section 3 of the current track resource; changes nothing.
 
 ### Menu_IsTrackRequestItem
 
@@ -433,17 +455,17 @@ Behavior:
 int Menu_IsTrackRequestItem(CMenuItem *rec);
 ```
 
-Tells whether a directory entry is a track request item.
+Tells whether a menu item record is one that requests a track.
 
 Behavior:
 
-- Expects subtype 5 for kind 1, 4 for kind 9 and 3 for kind 10, and answers zero for every other kind.
+- Reads the record only.
 
 Parameters:
 
-- `rec`: directory entry.
+- `rec`: item record; field g is its kind and field b its subkind.
 
-Returns: one when the subtype is the one its kind requires, otherwise zero.
+Returns: 1 for kind 1 with subkind 5, kind 9 with 4, or kind 10 with 3; otherwise 0.
 
 ---
 
