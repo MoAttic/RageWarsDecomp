@@ -157,7 +157,7 @@ static __inline__ s32 copySpawnId(s32 id) {
  * @behavior Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes
  * `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful
  * SetN64_SpawnModelEffect (with `owner->spawn` as the live counter) it zeroes the effect's state, decrements
- * `owner->remaining` and spawns effect group 285 on it.
+ * `owner->motion.remainingCount` and spawns effect group 285 on it.
  * @param object Spawning actor, which supplies the rotation.
  * @param id Model id.
  * @param position Spawn position.
@@ -177,11 +177,11 @@ static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
             return;
         }
     }
-    actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->spawn, id,
+    actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
         object->rotation, position, (s32)world, 0);
     if (actor) {
         actor->state = 0;
-        owner->remaining--;
+        owner->motion.remainingCount--;
         Barrel_SpawnActorEffect(actor, 285, actor->position, 0);
     }
 }
@@ -190,7 +190,7 @@ static __inline__ void spawn(SpawnDispatchObject *object, s32 id,
  * Spawns the pickup chosen by the weighted draw and charges it against the spawner's budget.
  * @behavior Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes
  * `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful spawn it zeroes the
- * effect's state, decrements `owner->remaining` and spawns effect group 285 on it.
+ * effect's state, decrements `owner->motion.remainingCount` and spawns effect group 285 on it.
  * @param object Spawning actor, which supplies the rotation.
  * @param owner The spawner's state record.
  * @param id Chosen model id.
@@ -209,11 +209,11 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
             return;
         }
     }
-    actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->spawn, id,
+    actor = SetN64_SpawnModelEffect(&g_modelEffectPool, &owner->motion.animation, id,
         object->rotation, position, (s32)world, 0);
     if (actor) {
         actor->state = 0;
-        owner->remaining--;
+        owner->motion.remainingCount--;
         Barrel_SpawnActorEffect(actor, 285, actor->position, 0);
     }
 }
@@ -221,7 +221,7 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
 /**
  * Spawns one scene effect for a spawner and charges it against the spawner's budget.
  * @behavior Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->spawn` as the live
- * counter; decrements `owner->remaining` when an effect results.
+ * counter; decrements `owner->motion.remainingCount` when an effect results.
  * @param object Spawning actor.
  * @param owner The spawner's state record.
  * @param position Spawn position.
@@ -233,15 +233,15 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
 static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
         CVector3 position, CVector3 velocity, s32 type, s32 *entry, void *world) {
     if (Animpool_SpawnSceneEffect(&g_sceneEffectPool, type, 0, (s32)entry, (s32)world, position,
-            object->scale, object->rotation, velocity, &owner->spawn)) {
-        owner->remaining--;
+            object->scale, object->rotation, velocity, &owner->motion.animation)) {
+        owner->motion.remainingCount--;
     }
 }
 
 /**
  * Spawns a particle group for a spawner and charges each particle against the spawner's budget.
  * @behavior Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->spawn` as the live
- * counter, then subtracts the returned number from `owner->remaining`.
+ * counter, then subtracts the returned number from `owner->motion.remainingCount`.
  * @param object Spawning actor.
  * @param owner The spawner's state record.
  * @param position Spawn position.
@@ -249,7 +249,7 @@ static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatch
  */
 static __inline__ void spawnGroup(SpawnDispatchObject *object, SpawnDispatchOwner *owner,
         CVector3 position, s32 count) {
-    owner->remaining -= Particle_SpawnEffectGroup((EffectSystem *)g_actorParticleEffectSystem, object, object, &owner->spawn,
+    owner->motion.remainingCount -= Particle_SpawnEffectGroup((EffectSystem *)g_actorParticleEffectSystem, object, object, &owner->motion.animation,
             0, count, object->rotation, object->motion, position, 0, -1, 0);
 }
 
@@ -434,9 +434,9 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
         actor->flags &= ~0x100;
         return;
     }
-    action->delay = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
-    action->timer = 0;
-    action->duration = info->duration;
+    action->motion.speed = Graphu64_RandomBetween(k_spawnActionMinimumDelay, k_spawnActionMaximumDelay);
+    action->motion.animation = 0;
+    action->motion.remainingCount = info->duration;
     if (actor->type == 1604 || (info->flags & 8)) actor->flags &= ~0x2000;
     Actor_RequestActorState(actor, action, 0);
     if (!(info->flags & 0x10) || g_gameSettings.mode1E == 1) return;
@@ -445,7 +445,7 @@ void SpawnAI_InitializeActionDelay(LevelActor *actor, Action *action) {
 
 /**
  * Runs the current state's update callback only while the actor's state bit is set.
- * @behavior When the bit is set, calls `holder->callback(actor, callbackRecord)` if both pointers are set.
+ * @behavior When the bit is set, calls `holder->hooks.onStep(actor, callbackRecord)` if both pointers are set.
  * @param actor Spawner actor.
  * @param callbackRecord The actor's state record; `holder` is its current state entry.
  */
@@ -455,9 +455,9 @@ void SpawnAI_InvokeActiveActorCallback(void *actor, ActorLinkCallbackEvent *call
 
     different = Rumble_TestActorStateBit(&g_world, actor) != 1;
     if (different == 0) {
-        holder = callbackRecord->holder;
-        if ((holder != 0) && (holder->callback != 0)) {
-            holder->callback(actor, callbackRecord);
+        holder = (CallbackHolder *)callbackRecord->motion.hooks;
+        if ((holder != 0) && (holder->hooks.onStep != 0)) {
+            holder->hooks.onStep(actor, callbackRecord);
         }
     }
 }

@@ -24,7 +24,7 @@ Applies a hit to a damageable object, picks its damage stage and requests the de
 
 Behavior:
 
-- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the US, US rev 1 and EU X builds.
+- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the US, US rev 1 and EU X builds.
 
 Parameters:
 
@@ -44,7 +44,7 @@ Applies a hit to a damageable object, picks its damage stage and requests the de
 
 Behavior:
 
-- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the EU build.
+- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the EU build.
 
 Parameters:
 
@@ -64,7 +64,7 @@ Applies a hit to a damageable object, picks its damage stage and requests the de
 
 Behavior:
 
-- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the DE build.
+- Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state 2 when damage flag 0x40 is set, else state 1. Compiled for the DE build.
 
 Parameters:
 

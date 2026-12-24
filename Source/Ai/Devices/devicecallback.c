@@ -66,10 +66,10 @@ void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *m
     SpawnDispatchOwner *owner = spawnDispatchOwner;
     Lookup *lookup = modelLookup;
 
-    actor->mask = 1 << owner->spawn;
+    actor->mask = 1 << owner->motion.animation;
     if (lookup->drawModel != 0) {
         Geometry_QueueModelInstance(lookup->value, actor->animationMatrices, 1,
-                        &actor->lighting[g_lightingBufferIndex], 0, owner->remaining);
+                        &actor->lighting[g_lightingBufferIndex], 0, owner->motion.remainingCount);
     }
 }
 

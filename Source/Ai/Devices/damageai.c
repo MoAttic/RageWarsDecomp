@@ -23,7 +23,7 @@
  * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
  * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
  * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
- * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state
  * 2 when damage flag 0x40 is set, else state 1. Compiled for the US, US rev 1 and EU X builds.
  * @param damageable Level actor whose definition holds the damage descriptor.
  * @param health The actor's state record.
@@ -42,8 +42,8 @@ void DamageAI_ApplyHitEuropeanExtended(Damageable *damageable, Health *health, H
     s32 kind;
     Damage *damage;
 
-    flags = damageable->desc->damage.flags;
-    damage = &damageable->desc->damage;
+    flags = ((Descriptor *)damageable->actor.definition)->damage.flags;
+    damage = &((Descriptor *)damageable->actor.definition)->damage;
     bestIndex = canHit;
     if (flags & 1) {
         canHit = ((hit->flags >> 9) ^ 1) & 1;
@@ -68,10 +68,10 @@ void DamageAI_ApplyHitEuropeanExtended(Damageable *damageable, Health *health, H
         }
         health->model = damage->model[bestIndex];
         health->time = damage->time[bestIndex];
-        damageable->stage = damage->model[bestIndex];
+        damageable->actor.team = damage->model[bestIndex];
         if (health->health == 0) {
             kind = 1;
-            if (damageable->desc->damage.flags & 0x40) {
+            if (((Descriptor *)damageable->actor.definition)->damage.flags & 0x40) {
                 kind = 2;
             }
             Actor_RequestActorState(damageable, health, kind);
@@ -99,7 +99,7 @@ unsigned int k_damageaiFragment[2] = {
  * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
  * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
  * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
- * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state
  * 2 when damage flag 0x40 is set, else state 1. Compiled for the EU build.
  * @param damageable Level actor whose definition holds the damage descriptor.
  * @param health The actor's state record.
@@ -118,8 +118,8 @@ void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
     s32 kind;
     Damage *damage;
 
-    flags = damageable->desc->damage.flags;
-    damage = &damageable->desc->damage;
+    flags = ((Descriptor *)damageable->actor.definition)->damage.flags;
+    damage = &((Descriptor *)damageable->actor.definition)->damage;
     bestIndex = canHit;
     if (flags & 1) {
         canHit = ((hit->flags >> 9) ^ 1) & 1;
@@ -144,10 +144,10 @@ void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
         }
         health->model = damage->model[bestIndex];
         health->time = damage->time[bestIndex];
-        damageable->stage = damage->model[bestIndex];
+        damageable->actor.team = damage->model[bestIndex];
         if (health->health == 0) {
             kind = 1;
-            if (damageable->desc->damage.flags & 0x40) {
+            if (((Descriptor *)damageable->actor.definition)->damage.flags & 0x40) {
                 kind = 2;
             }
             Actor_RequestActorState(damageable, health, kind);
@@ -162,7 +162,7 @@ void DamageAI_ApplyHitEuropean(Damageable *damageable, Health *health, Hit *hit)
  * @behavior Accepts a hit without flag 0x200 when damage flag 1 is set, and one with 0x200 when damage flag 2 is
  * set. It subtracts the damage from the health, floored at 0, and takes the stage with the lowest nonzero threshold
  * (below 100) above the remaining percentage, or stage 0 if none. It writes that stage's `model` byte to
- * `health->model` and `damageable->stage`, and its `time` byte to `health->time`. At zero health it requests state
+ * `health->model` and `damageable->actor.team`, and its `time` byte to `health->time`. At zero health it requests state
  * 2 when damage flag 0x40 is set, else state 1. Compiled for the DE build.
  * @param damageable Level actor whose definition holds the damage descriptor.
  * @param health The actor's state record.
@@ -181,8 +181,8 @@ void DamageAI_ApplyHitGerman(Damageable *damageable, Health *health, Hit *hit)
     s32 kind;
     Damage *damage;
 
-    flags = damageable->desc->damage.flags;
-    damage = &damageable->desc->damage;
+    flags = ((Descriptor *)damageable->actor.definition)->damage.flags;
+    damage = &((Descriptor *)damageable->actor.definition)->damage;
     bestIndex = canHit;
     if (flags & 1) {
         canHit = ((hit->flags >> 9) ^ 1) & 1;
@@ -207,10 +207,10 @@ void DamageAI_ApplyHitGerman(Damageable *damageable, Health *health, Hit *hit)
         }
         health->model = damage->model[bestIndex];
         health->time = damage->time[bestIndex];
-        damageable->stage = damage->model[bestIndex];
+        damageable->actor.team = damage->model[bestIndex];
         if (health->health == 0) {
             kind = 1;
-            if (damageable->desc->damage.flags & 0x40) {
+            if (((Descriptor *)damageable->actor.definition)->damage.flags & 0x40) {
                 kind = 2;
             }
             Actor_RequestActorState(damageable, health, kind);
@@ -236,12 +236,12 @@ struct Owner;
  * @param dest The actor's state record.
  */
 void DamageAI_InitializeDispatch(LevelActor *source, void *dest) {
-    ((SpawnDispatchOwner *)dest)->callbacks = &g_damageDispatchTable;
-    ((SpawnDispatchOwner *)dest)->update = &g_damageUpdateRomEntry;
-    ((SpawnDispatchOwner *)dest)->draw = &g_deviceDrawRomEntry;
-    ((SpawnDispatchOwner *)dest)->hit = &g_damageHitRomEntry;
-    ((SpawnDispatchOwner *)dest)->spawn = 0;
-    ((SpawnDispatchOwner *)dest)->remaining = source->renderPass;
+    ((SpawnDispatchOwner *)dest)->motion.table = &g_damageDispatchTable;
+    ((SpawnDispatchOwner *)dest)->motion.update = &g_damageUpdateRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.secondaryUpdate = &g_deviceDrawRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.event = &g_damageHitRomEntry;
+    ((SpawnDispatchOwner *)dest)->motion.animation = 0;
+    ((SpawnDispatchOwner *)dest)->motion.remainingCount = source->renderPass;
 }
 
 /**

@@ -333,8 +333,8 @@ int Action_TestScaledTriggerRange(BreakableHitContext *actor, Cell *cell, float 
     if (actor->forced == 1) {
         return 1;
     }
-    if (actor->teamIdFirst == (signed char)cell->pos && actor->teamIdSecond == (signed char)cell->pos) {
-        if (cell->open != 0 && !(actor->flags & 0x400)) {
+    if (actor->teamIdFirst == (signed char)cell->motion.contactTeam && actor->teamIdSecond == (signed char)cell->motion.contactTeam) {
+        if (cell->motion.actionPending != 0 && !(actor->flags & 0x400)) {
             return 1;
         }
         if (actor->hitCount < 3 && (actor->flags & 0x400)) {

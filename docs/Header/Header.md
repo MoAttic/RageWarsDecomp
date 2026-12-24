@@ -439,36 +439,36 @@ Page: [animation_pool](../Include/Common/animation_pool.md)
 Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md)
 
 - [animationtriggerdefinition struct AnimationTriggerDefinition](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerdefinition): No docblock yet.
-- [animationtriggerdefinition struct AnimationTriggerResource](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerresource): No docblock yet.
-- [animationtriggerdefinition struct ActionInfo](../Include/Common/animationtriggerdefinition.md#struct-actioninfo): No docblock yet.
-- [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): No docblock yet.
-- [animationtriggerdefinition struct Health](../Include/Common/animationtriggerdefinition.md#struct-health): No docblock yet.
-- [animationtriggerdefinition struct Hit](../Include/Common/animationtriggerdefinition.md#struct-hit): No docblock yet.
-- [animationtriggerdefinition struct Action](../Include/Common/animationtriggerdefinition.md#struct-action): No docblock yet.
-- [animationtriggerdefinition struct CallbackHolder](../Include/Common/animationtriggerdefinition.md#struct-callbackholder): No docblock yet.
-- [animationtriggerdefinition struct ActorLinkCallbackEvent](../Include/Common/animationtriggerdefinition.md#struct-actorlinkcallbackevent): No docblock yet.
-- [animationtriggerdefinition struct Descriptor](../Include/Common/animationtriggerdefinition.md#struct-descriptor): No docblock yet.
-- [animationtriggerdefinition struct Damageable](../Include/Common/animationtriggerdefinition.md#struct-damageable): No docblock yet.
-- [animationtriggerdefinition struct Cell](../Include/Common/animationtriggerdefinition.md#struct-cell): No docblock yet.
-- [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): No docblock yet.
-- [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): No docblock yet.
+- [animationtriggerdefinition struct AnimationTriggerResource](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerresource): An actor definition that wraps an animation trigger.
+- [animationtriggerdefinition struct ActionInfo](../Include/Common/animationtriggerdefinition.md#struct-actioninfo): Action settings of an actor definition.
+- [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): Damage stages of an actor definition.
+- [animationtriggerdefinition struct Health](../Include/Common/animationtriggerdefinition.md#struct-health): Health words of an actor motion state.
+- [animationtriggerdefinition struct Hit](../Include/Common/animationtriggerdefinition.md#struct-hit): A hit delivered to an actor.
+- [animationtriggerdefinition struct Action](../Include/Common/animationtriggerdefinition.md#struct-action): The motion state as a timed action uses it.
+- [animationtriggerdefinition struct CallbackHolder](../Include/Common/animationtriggerdefinition.md#struct-callbackholder): The motion hooks as the state callback dispatch sees them.
+- [animationtriggerdefinition struct ActorLinkCallbackEvent](../Include/Common/animationtriggerdefinition.md#struct-actorlinkcallbackevent): The motion state as the state callback dispatch sees it.
+- [animationtriggerdefinition struct Descriptor](../Include/Common/animationtriggerdefinition.md#struct-descriptor): An actor definition as damage handling reads it.
+- [animationtriggerdefinition struct Damageable](../Include/Common/animationtriggerdefinition.md#struct-damageable): A level actor that takes damage.
+- [animationtriggerdefinition struct Cell](../Include/Common/animationtriggerdefinition.md#struct-cell): The motion state as trigger range tests see it.
+- [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): An actor definition as its value word is read.
+- [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): An actor definition as timed action setup reads it.
 - [animationtriggerdefinition struct Half5324](../Include/Common/animationtriggerdefinition.md#struct-half5324): No docblock yet.
 - [animationtriggerdefinition struct Word5324](../Include/Common/animationtriggerdefinition.md#struct-word5324): No docblock yet.
-- [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): No docblock yet.
-- [animationtriggerdefinition struct Hold5324](../Include/Common/animationtriggerdefinition.md#struct-hold5324): No docblock yet.
+- [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): Activation settings in the 0x5324 layout.
+- [animationtriggerdefinition struct Hold5324](../Include/Common/animationtriggerdefinition.md#struct-hold5324): An actor definition that carries the 0x5324 settings.
 - [animationtriggerdefinition struct Pos5324](../Include/Common/animationtriggerdefinition.md#struct-pos5324): No docblock yet.
-- [animationtriggerdefinition struct Obj5324](../Include/Common/animationtriggerdefinition.md#struct-obj5324): No docblock yet.
+- [animationtriggerdefinition struct Obj5324](../Include/Common/animationtriggerdefinition.md#struct-obj5324): A level actor as the 0x5324 activation reads it.
 - [animationtriggerdefinition struct Half54E0](../Include/Common/animationtriggerdefinition.md#struct-half54e0): No docblock yet.
 - [animationtriggerdefinition struct Word54E0](../Include/Common/animationtriggerdefinition.md#struct-word54e0): No docblock yet.
-- [animationtriggerdefinition struct Rec54E0](../Include/Common/animationtriggerdefinition.md#struct-rec54e0): No docblock yet.
-- [animationtriggerdefinition struct Hold54E0](../Include/Common/animationtriggerdefinition.md#struct-hold54e0): No docblock yet.
+- [animationtriggerdefinition struct Rec54E0](../Include/Common/animationtriggerdefinition.md#struct-rec54e0): Activation settings in the 0x54E0 layout.
+- [animationtriggerdefinition struct Hold54E0](../Include/Common/animationtriggerdefinition.md#struct-hold54e0): An actor definition that carries the 0x54E0 settings.
 - [animationtriggerdefinition struct Pos54E0](../Include/Common/animationtriggerdefinition.md#struct-pos54e0): No docblock yet.
-- [animationtriggerdefinition struct Obj54E0](../Include/Common/animationtriggerdefinition.md#struct-obj54e0): No docblock yet.
-- [animationtriggerdefinition struct SpawnDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndefinition): No docblock yet.
-- [animationtriggerdefinition struct SpawnDispatchDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchdefinition): No docblock yet.
-- [animationtriggerdefinition struct SpawnDispatchActor](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchactor): No docblock yet.
-- [animationtriggerdefinition struct SpawnDispatchObject](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchobject): No docblock yet.
-- [animationtriggerdefinition struct SpawnDispatchOwner](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchowner): No docblock yet.
+- [animationtriggerdefinition struct Obj54E0](../Include/Common/animationtriggerdefinition.md#struct-obj54e0): A level actor as the 0x54E0 activation reads it.
+- [animationtriggerdefinition struct SpawnDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndefinition): What a spawner creates.
+- [animationtriggerdefinition struct SpawnDispatchDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchdefinition): A spawner definition with its spawn settings.
+- [animationtriggerdefinition struct SpawnDispatchActor](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchactor): A spawned level actor and its list link.
+- [animationtriggerdefinition struct SpawnDispatchObject](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchobject): A spawner level actor.
+- [animationtriggerdefinition struct SpawnDispatchOwner](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchowner): The motion state as spawners and damageable actors install their handlers.
 - [animationtriggerdefinition struct SpawnDispatchConfig](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchconfig): No docblock yet.
 
 ## Include/Common/approachlocation.h
