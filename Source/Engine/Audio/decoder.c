@@ -951,10 +951,15 @@ unsigned int g_audioInitdecodestreamDataConstantWords[43] = {
 };
 #endif
 #ifdef VERSION_US
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    unsigned int words0[3];
-    char textThGuardDam[12];
-    unsigned int words2[37];
+    unsigned int words0[3]; /* leading words of the data block */
+    char textThGuardDam[12]; /* text bytes retained from the ROM */
+    unsigned int words2[37]; /* trailing words of the data block */
 } g_audioInitdecodestreamDataConstantWords = {
     {
         0x00000000, 0x00000000, 0x00000000, 0x54485F47, 0x55415244, 0x5F44414D, 0xFFFFFF81, 0x0000007F,
@@ -970,14 +975,19 @@ struct {
 };
 #endif
 #ifdef VERSION_US_REV1
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    u16 gPackedBitsLeft;
-    u16 g_audioDecodeBitBuffer;
-    u16 g_audioDecodeBitsLeft;
-    s16 g_audioDecodeFrameHeaderRead;
-    s16 g_audioTransformTablesInitialized;
-    u16 g_audioDecodedBlockCounter;
-    u8 zeroConstantTail[12];
+    u16 gPackedBitsLeft; /* bits left in the packed input word */
+    u16 g_audioDecodeBitBuffer; /* decoder bit buffer */
+    u16 g_audioDecodeBitsLeft; /* bits left in the bit buffer */
+    s16 g_audioDecodeFrameHeaderRead; /* nonzero once the frame header is read */
+    s16 g_audioTransformTablesInitialized; /* nonzero once the transform tables are built */
+    u16 g_audioDecodedBlockCounter; /* blocks decoded so far */
+    u8 zeroConstantTail[12]; /* zero bytes up to the block size */
 } g_audioInitdecodestreamDataConstantWords __attribute__((aligned(4))) = {
     0x0,
     0x0,
@@ -1563,14 +1573,19 @@ u8 g_rspBootTextImage[208] = {
 
 #endif
 #ifdef VERSION_EU
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    unsigned int decodeBlockWords[20];
-    unsigned char alignmentBytes1[16];
-    unsigned int segmentWords2[621];
-    unsigned char alignmentBytes3[16];
-    unsigned int segmentWords4[1069];
-    unsigned char alignmentBytes5[16];
-    unsigned int segmentWords6[5801];
+    unsigned int decodeBlockWords[20]; /* decode table records that point into g_audioDecodeTables */
+    unsigned char alignmentBytes1[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords2[621]; /* words of a microcode segment */
+    unsigned char alignmentBytes3[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords4[1069]; /* words of a microcode segment */
+    unsigned char alignmentBytes5[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords6[5801]; /* words of a microcode segment */
 } g_AudioDecodeframe = {
     {
         0x00000001, 0x00000000, 0x00000010, 0x00000000, (unsigned int)&g_audioDecodeTables[3], 0x00000000, 0x00000000, 0x00000023,
@@ -2533,14 +2548,19 @@ struct {
 };
 #endif
 #ifdef VERSION_EU_X
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    unsigned int decodeBlockWords[20];
-    unsigned char alignmentBytes1[16];
-    unsigned int segmentWords2[621];
-    unsigned char alignmentBytes3[16];
-    unsigned int segmentWords4[1069];
-    unsigned char alignmentBytes5[16];
-    unsigned int segmentWords6[5801];
+    unsigned int decodeBlockWords[20]; /* decode table records that point into g_audioDecodeTables */
+    unsigned char alignmentBytes1[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords2[621]; /* words of a microcode segment */
+    unsigned char alignmentBytes3[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords4[1069]; /* words of a microcode segment */
+    unsigned char alignmentBytes5[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords6[5801]; /* words of a microcode segment */
 } g_AudioDecodeframe = {
     {
         0x00000001, 0x00000000, 0x00000010, 0x00000000, (unsigned int)&g_audioDecodeTables[3], 0x00000000, 0x00000000, 0x00000023,
@@ -3503,14 +3523,19 @@ struct {
 };
 #endif
 #ifdef VERSION_US
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    unsigned int decodeBlockWords[20];
-    unsigned char alignmentBytes1[16];
-    unsigned int segmentWords2[621];
-    unsigned char alignmentBytes3[16];
-    unsigned int segmentWords4[1069];
-    unsigned char alignmentBytes5[16];
-    unsigned int segmentWords6[5801];
+    unsigned int decodeBlockWords[20]; /* decode table records that point into g_audioDecodeTables */
+    unsigned char alignmentBytes1[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords2[621]; /* words of a microcode segment */
+    unsigned char alignmentBytes3[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords4[1069]; /* words of a microcode segment */
+    unsigned char alignmentBytes5[16]; /* alignment bytes between microcode segments */
+    unsigned int segmentWords6[5801]; /* words of a microcode segment */
 } g_AudioDecodeframe = {
     {
         0x00000001, 0x00000000, 0x00000010, 0x00000000, (unsigned int)&g_audioDecodeTables[3], 0x00000000, 0x00000000, 0x00000023,
@@ -4480,8 +4505,13 @@ s32 g_audioDecodeBlockCount = sizeof(g_audioDecodeBlock) / sizeof(g_audioDecodeB
 /* AUDIO_READPACKEDSAMPLES_DATA.CPP */
 
 #if defined(VERSION_US_REV1)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    u8 zeroTail[4];
+    u8 zeroTail[4]; /* zero bytes up to the object boundary */
 } g_audioReadpackedsamplesDataZeroWords __attribute__((aligned(4))) = {
     { 0x00, 0x00, 0x00, 0x00 }
 };
@@ -4512,9 +4542,14 @@ DecodeTable g_audioDecodeTables[4] = {
 #endif
 
 /* GFXDATA.CPP */
+/**
+ * Node of a Huffman decode tree.
+ *
+ * @behavior Holds the two words of one node of the decoder dictionaries.
+ */
 typedef struct HuffmanNode {
-    unsigned short left;
-    short right;
+    unsigned short left; /* first child word of the decode tree node */
+    short right; /* second child word, negative in a leaf */
 } HuffmanNode;
 #if defined(VERSION_US_REV1)
 HuffmanSingleZeroRuns g_huffmanSingleZeroRuns = {

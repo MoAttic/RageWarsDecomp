@@ -47,7 +47,7 @@ struct GameAudioContext {
     s32 soundState; /* +0xD8, separately cleared before player construction */
     s16 handles[16]; /* +0xDC, sound handle of each voice slot, -1 when free */
     u16 allocatedSoundCount; /* +0xFC, sounds allocated since start */
-    u16 unusedAfterSoundCount[2];
+    u16 unusedAfterSoundCount[2]; /* halves no code reads */
     s16 selectedHandle; /* +0x102, slot being started, -1 idle */
     s32 frame; /* 0x104 */
     s32 soundCounter; /* +0x108, serial of the next voice */
@@ -67,11 +67,11 @@ struct GameAudioContext {
     s32 *envelopeData; /* pick weight of each entry */
     s32 *sequenceData; /* sorted sequence ids */
     s32 sequenceCount; /* number of sequences */
-    u8 unusedBeforeMetadataSections[8];
+    u8 unusedBeforeMetadataSections[8]; /* bytes no code reads */
     struct AudioMetadataRecord *metadataSectionThree; /* volume envelope presets */
     struct AudioMetadataRecord *metadataSectionFour; /* pitch ramp presets */
     struct AudioMetadataRecord *metadataSectionFive; /* pan envelope presets */
-    s32 metadataSectionThreeCount, metadataSectionFourCount, metadataSectionFiveCount;
+    s32 metadataSectionThreeCount, metadataSectionFourCount, metadataSectionFiveCount; /* record counts of the three preset sections */
     u8 *selectedEntry; /* section 0 of the playing variant (gain range, Channel_InitializeVoiceMix) */
     s16 selectedSound; /* sound-bank entry being started, -1 idle */
     s32 selectedOwner; /* owner id while its voices start, -1 otherwise */

@@ -22,9 +22,14 @@
 typedef struct Queue Queue;
 
 /* The worker owns a table of read-request slots (its requests array); all of them start on the available list. */
+/**
+ * Read request table shape.
+ *
+ * @behavior Gives the byte stride and the count of the worker's read request slots.
+ */
 enum {
-    READ_REQUEST_STRIDE = 32,
-    READ_REQUEST_COUNT = 528
+    READ_REQUEST_STRIDE = 32, /* bytes of one request slot */
+    READ_REQUEST_COUNT = 528 /* request slots of the worker */
 };
 
 /**

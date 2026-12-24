@@ -74,7 +74,11 @@ Behavior:
 struct SoundEnvelopeControl
 ```
 
-No docblock yet.
+Volume envelope view of a voice.
+
+Behavior:
+
+- Overlays the levels, ramp frames and start delay of the voice envelope.
 
 ### struct SoundPlayer
 
@@ -82,7 +86,11 @@ No docblock yet.
 struct SoundPlayer
 ```
 
-No docblock yet.
+Voice pool as the note starter reads it.
+
+Behavior:
+
+- Holds the owning audio context followed by the voice records.
 
 ## Functions
 
@@ -252,7 +260,7 @@ Behavior:
 
 Parameters:
 
-- `emitter`: Voice record viewed as an emitter.
+- `emitter`: Voice record in its emitter layout.
 
 ### selectChannel
 
@@ -961,7 +969,7 @@ Reads the sound handle of a slot.
 
 Behavior:
 
-- Returns the handle stored for the slot index in the sound bank state.
+- Returns the handle stored for the slot index.
 
 Parameters:
 

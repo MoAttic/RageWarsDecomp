@@ -46,23 +46,23 @@ typedef struct VoiceMixState {
     s32 left; /* left level */
     s32 right; /* right level */
     s16 fxMix; /* effect send */
-    u16 unusedAfterFxMix;
+    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitch; /* playback pitch ratio */
     s16 pan; /* 0 left, 64 center, 127 right */
-    u16 unusedAfterPan;
+    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* distance attenuation */
     f32 baseAttenuation; /* attenuation at start */
-    f32 reservedFloat34;
+    f32 reservedFloat34; /* pitch factor, 1 until the pitch motion changes it */
     s16 priority; /* queue priority */
     s16 channel; /* exclusive key of the sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant;
-    s32 clearedBeforePosition;
+    u16 unusedAfterVariant; /* high half no code reads */
+    s32 clearedBeforePosition; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* world position */
     s32 flag; /* address of a followed position */
     s8 distanceMode; /* attenuation curve */
-    s32 clearedAfterDistanceMode;
-    s32 clearedBeforeEnvelope;
+    s32 clearedAfterDistanceMode; /* first pitch motion rate, cleared on reset */
+    s32 clearedBeforeEnvelope; /* second pitch motion rate, cleared on reset */
 } VoiceMixState;
 /**
  * Pending sound list node seen by the flag recycle.
@@ -113,8 +113,8 @@ struct AudioPrioritizedSoundNode;
  * @behavior Link pair holding the prev and next pointers of the prioritized pending sound list.
  */
 struct AudioPendingSoundLinks {
-    struct AudioPrioritizedSoundNode *prev;
-    struct AudioPrioritizedSoundNode *next;
+    struct AudioPrioritizedSoundNode *prev; /* previous link */
+    struct AudioPrioritizedSoundNode *next; /* next link */
 };
 
 struct AudioVoiceListLinks;
@@ -159,10 +159,10 @@ struct NodeAudioWorldRecyclePendingSoundsByIdentifier;
  * @behavior Pending sound list node with prev and next links and the identifier value used to select sounds to recycle.
  */
 struct NodeAudioWorldRecyclePendingSoundsByIdentifier {
-    struct NodeAudioWorldRecyclePendingSoundsByIdentifier *prev;
-    struct NodeAudioWorldRecyclePendingSoundsByIdentifier *next;
-    s32 unused;
-    s32 value;
+    struct NodeAudioWorldRecyclePendingSoundsByIdentifier *prev; /* previous link */
+    struct NodeAudioWorldRecyclePendingSoundsByIdentifier *next; /* next link */
+    s32 unused; /* voice slot word the recycle skips */
+    s32 value; /* play id of the queued sound */
 };
 
 
@@ -218,8 +218,8 @@ struct AudioQueuedSoundNode;
  * @behavior Link pair holding the prev and next queued sound node pointers of the prioritized sound queue.
  */
 struct LinkAudioWorldQueuePrioritizedSound {
-    struct AudioQueuedSoundNode *prev;
-    struct AudioQueuedSoundNode *next;
+    struct AudioQueuedSoundNode *prev; /* previous link */
+    struct AudioQueuedSoundNode *next; /* next link */
 };
 
 
@@ -251,8 +251,8 @@ struct ListHead;
  * @behavior List head holding the prev and next pointers of pending sound entries.
  */
 struct ListHead {
-    struct EntryAudioWorldDispatchPendingSounds *prev;
-    struct EntryAudioWorldDispatchPendingSounds *next;
+    struct EntryAudioWorldDispatchPendingSounds *prev; /* previous link */
+    struct EntryAudioWorldDispatchPendingSounds *next; /* next link */
 };
 
 struct ListHead;

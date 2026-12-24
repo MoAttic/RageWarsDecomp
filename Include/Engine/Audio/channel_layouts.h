@@ -15,7 +15,7 @@ typedef struct SoundBankState {
     char pool[88]; /* sound player storage */
     s16 slots[16]; /* sound handle of each slot, -1 when free */
     u16 allocated; /* sounds allocated since start */
-    u16 unusedAfterAllocated[2];
+    u16 unusedAfterAllocated[2]; /* halves no code reads */
     s16 current; /* slot being started, -1 idle */
 } SoundBankState;
 /**
@@ -26,21 +26,21 @@ typedef struct SoundBankState {
  */
 typedef struct SoundVoiceParameters {
     s32 startFrame; /* context frame of the start */
-    s32 delayFrames;
+    s32 delayFrames; /* frames left before a queued sound starts */
     s32 left; /* left level */
     s32 right; /* right level */
     s16 fxMix; /* effect send */
     s32 pitchWord; /* cleared before the pitch motion sets it */
     s16 pan; /* 64 is center */
-    u16 unusedAfterPan;
-    f32 attenuation;
-    f32 baseAttenuation;
+    u16 unusedAfterPan; /* alignment half no code reads */
+    f32 attenuation; /* distance attenuation */
+    f32 baseAttenuation; /* attenuation at start */
     f32 pitchFactor; /* starts at 1 */
-    s16 priority;
+    s16 priority; /* voice priority, higher survives stealing */
     s16 channel; /* sound group */
     s16 variant; /* sound variant */
-    u16 unusedAfterVariant;
-    s32 ownerSerial;
+    u16 unusedAfterVariant; /* high half no code reads */
+    s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* sound position */
     s32 trackedPosition; /* followed position, 0 for none */
     u8 curve; /* attenuation curve */
@@ -57,8 +57,8 @@ typedef struct SoundVoice {
     s32 slot; /* sound handle, 99 for the spare record */
     s32 serial; /* serial of the voice */
     SoundVoiceParameters parameters; /* 0x10 */
-    s32 pitchRateOne;
-    s32 pitchRateTwo;
+    s32 pitchRateOne; /* first pitch motion rate */
+    s32 pitchRateTwo; /* second pitch motion rate */
     VoicePitchSweep pitchSweep; /* 0x60 */
     VoiceGainSweep gainSweep; /* 0x74 */
     VoicePanSweep panSweep; /* 0x88 */
@@ -85,7 +85,7 @@ typedef struct {
     u16 end; /* packed level the sweep ends at */
     s16 duration; /* frames of the sweep */
     s16 delay; /* frames before the sweep starts */
-    u16 unusedAfterDelay;
+    u16 unusedAfterDelay; /* half no code reads */
 } VoiceEnvelopeBlock;
 typedef struct VoicePanEnvelopeState VoicePanEnvelopeState;
 typedef struct SoundPanEnvelopeDescriptor SoundPanEnvelopeDescriptor;
@@ -100,42 +100,42 @@ struct VoicePanEnvelopeState {
     s32 sound; /* play id */
     s32 primaryKey; /* -1 marks a free record */
     s32 secondaryKey; /* serial of the voice */
-    s32 startFrame;
-    s32 delayFrames;
-    s32 left;
-    s32 right;
-    s16 fxMix;
-    u16 unusedAfterFxMix;
-    f32 pitchRatio;
+    s32 startFrame; /* frame the voice was started in */
+    s32 delayFrames; /* frames left before a queued sound starts */
+    s32 left; /* left level */
+    s32 right; /* right level */
+    s16 fxMix; /* effect send before the context offset */
+    u16 unusedAfterFxMix; /* alignment half no code reads */
+    f32 pitchRatio; /* playback pitch ratio */
     s16 pan; /* 0x28, 64 is center */
-    u16 unusedAfterPan;
-    f32 attenuation;
-    f32 baseAttenuation;
-    f32 pitchFactor;
-    s16 priority;
-    s16 channel;
-    s16 variant;
-    u16 unusedAfterVariant;
-    s32 ownerSerial;
+    u16 unusedAfterPan; /* alignment half no code reads */
+    f32 attenuation; /* distance attenuation */
+    f32 baseAttenuation; /* attenuation at start */
+    f32 pitchFactor; /* second pitch factor */
+    s16 priority; /* voice priority, higher survives stealing */
+    s16 channel; /* exclusive key of the sound group */
+    s16 variant; /* sound variant */
+    u16 unusedAfterVariant; /* high half no code reads */
+    s32 ownerSerial; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* 0x44 */
-    s32 trackedPosition;
-    s8 curve;
-    s32 pitchRateOne;
-    s32 pitchRateTwo;
-    VoicePitchSweep pitchSweep;
-    VoiceGainSweep gainSweep;
+    s32 trackedPosition; /* followed position, 0 for none */
+    s8 curve; /* attenuation curve, 0 to 2 */
+    s32 pitchRateOne; /* first pitch motion rate */
+    s32 pitchRateTwo; /* second pitch motion rate */
+    VoicePitchSweep pitchSweep; /* pitch ramp */
+    VoiceGainSweep gainSweep; /* volume ramp */
     s32 sweeping; /* 0x88 */
     VoiceEnvelopeBlock envelope; /* 0x8C */
     f32 envelopeValue; /* 0x98 */
     f32 envelopeStep; /* 0x9C */
-    s32 pending;
-    s32 flags;
+    s32 pending; /* frames left before the voice starts */
+    s32 flags; /* state and sound flags */
     s32 trackId; /* 0xA8, sound id */
-    s32 releasePending;
+    s32 releasePending; /* nonzero releases the voice */
     struct GameAudioContext *context; /* 0xB0 */
-    s32 ownerKey;
-    f32 volumeAlpha;
-    s32 followTrack;
+    s32 ownerKey; /* owner key of the sound */
+    f32 volumeAlpha; /* volume scale given when the sound started */
+    s32 followTrack; /* nonzero stops the voice when the track changes */
     s32 fixedPan; /* 0xC0 */
 };
 /**
@@ -145,12 +145,12 @@ struct VoicePanEnvelopeState {
  */
 struct SoundPanEnvelopeDescriptor {
     s16 group; /* sound description group */
-    s16 sample;
-    s8 priority;
-    s8 mode;
-    u16 flags;
-    s16 volumePresetIndex;
-    s16 pitchPresetIndex;
+    s16 sample; /* start delay of the sound in frames */
+    s8 priority; /* voice priority in percent */
+    s8 mode; /* start chance in percent, 100 always */
+    u16 flags; /* pan and sound flags */
+    s16 volumePresetIndex; /* volume envelope preset, -1 for none */
+    s16 pitchPresetIndex; /* pitch ramp preset, -1 for none */
     s16 panEnvelopeIndex; /* 0x0C, -1 for none */
 };
 #endif

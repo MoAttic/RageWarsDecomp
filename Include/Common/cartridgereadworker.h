@@ -61,38 +61,38 @@ struct Voice {
     s32 left; /* +0x18 */
     s32 right; /* +0x1C */
     s16 fxMix; /* effect send before the context offset */
-    u16 unusedAfterFxMix;
+    u16 unusedAfterFxMix; /* alignment half no code reads */
     f32 pitch; /* playback pitch ratio */
     s16 pan; /* 0 left, 64 center, 127 right */
-    u16 unusedAfterPan;
+    u16 unusedAfterPan; /* alignment half no code reads */
     f32 attenuation; /* probe 20261019T020116365530Z */
-    f32 baseAttenuation;
-    f32 reservedFloat34;
-    s16 priority;
+    f32 baseAttenuation; /* attenuation at start */
+    f32 reservedFloat34; /* pitch factor, 1 until the pitch motion changes it */
+    s16 priority; /* voice priority, higher survives stealing */
     s16 channel; /* exclusive key of the sound group */
-    s16 variant;
-    u16 unusedAfterVariant;
-    s32 clearedBeforePosition;
+    s16 variant; /* sound variant */
+    u16 unusedAfterVariant; /* high half no code reads */
+    s32 clearedBeforePosition; /* handle of a queued voice, -1 otherwise */
     CVector3 position; /* +0x44; probe 20261019T012703451174Z */
     s32 flag; /* address of a followed position, 0 for none */
     s8 distanceMode; /* attenuation curve, 0 to 2 */
-    s32 clearedAfterDistanceMode;
-    s32 clearedBeforeEnvelope;
+    s32 clearedAfterDistanceMode; /* first pitch motion rate, cleared on reset */
+    s32 clearedBeforeEnvelope; /* second pitch motion rate, cleared on reset */
     VoicePitchSweep pitchSweep; /* +0x60 */
-    u16 envelope[3];
+    u16 envelope[3]; /* packed start, ramp start and target levels */
     s16 envelopeFrames; /* +0x7A; probe 20261019T012704137584Z */
-    u32 envelopeExtra;
-    f32 envelopeValue, envelopeStep;
+    u32 envelopeExtra; /* start delay in the high half */
+    f32 envelopeValue, envelopeStep; /* current volume ramp level and its change per frame */
     VoicePanSweep panSweep; /* +0x88 */
     s32 pending; /* frames left before the voice starts */
-    s32 flags;
-    s32 soundId;
-    s32 releasePending;
+    s32 flags; /* state and sound flags */
+    s32 soundId; /* sound id */
+    s32 releasePending; /* nonzero releases the voice */
     struct GameAudioContext *context; /* +0xB0; probe 20261019T012703451174Z */
     s32 reservedWordB4; /* owner key of the sound */
-    f32 reservedFloat;
-    s32 reservedWordBC, fixedPosition, musicGainScalingEnabled;
-    f32 volumeScale;
+    f32 reservedFloat; /* second pitch factor, the sound volume alpha at start */
+    s32 reservedWordBC, fixedPosition, musicGainScalingEnabled; /* follow track flag, mix value for queued voices */
+    f32 volumeScale; /* per sound volume scale */
 };
 typedef struct Voice Voice;
 struct GameAudioContext;
@@ -163,7 +163,7 @@ struct CartridgeReadWorker {
     OSMesg requestMessages[512]; /* +0x248, storage of the request queue */
     OSMesgQueue completionQueueStorage; /* +0xA48, PI transfer completions */
     OSMesg completionMessage; /* +0xA60, storage of the completion queue */
-    u32 unusedBeforeStack;
+    u32 unusedBeforeStack; /* word no code reads */
     u8 stack[0x400]; /* osCreateThread stack top is &stack[sizeof(stack)] */
     u8 requests[0x5068 - 0xE68]; /* 528 read request slots of 32 bytes */
     IntrusiveList available; /* 0x5068, free request slots */
@@ -253,7 +253,7 @@ struct CacheEntry {
     void *key; /* address of the source block */
     u16 state; /* frames the entry stays in use, 0 when idle */
     u16 size; /* bytes copied */
-    s32 unusedBeforeData;
+    s32 unusedBeforeData; /* word no code reads */
     char data[128]; /* copy of the block */
 };
 

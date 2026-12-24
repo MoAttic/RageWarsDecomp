@@ -462,10 +462,15 @@ void Sequencer_AttachTrackSequence(Track *track) {
 /* G_AUDIOPITCHRATIOCURVE.CPP */
 
 #if defined(VERSION_DE)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_musicRequestedTrack;
-    s32 g_musicStartupFrameCount;
-    u8 retainedInstructionWords[8];
+    s32 g_musicRequestedTrack; /* music track waiting to start */
+    s32 g_musicStartupFrameCount; /* frames counted before music starts */
+    u8 retainedInstructionWords[8]; /* bytes retained from the ROM that no code reads */
 } g_sequencerDrDonLabel __attribute__((aligned(4))) = {
     0,
     0,
@@ -479,10 +484,15 @@ char g_sequencerDrDonLabel[16] __attribute__((aligned(4))) = "\000\000\000\000\0
 #endif
 
 #if defined(VERSION_EU_X)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_musicRequestedTrack;
-    s32 g_musicStartupFrameCount;
-    u8 retainedPitchRatioWords[8];
+    s32 g_musicRequestedTrack; /* music track waiting to start */
+    s32 g_musicStartupFrameCount; /* frames counted before music starts */
+    u8 retainedPitchRatioWords[8]; /* bytes retained from the ROM that no code reads */
 } g_sequencerDrDonLabel __attribute__((aligned(4))) = {
     0,
     0,
@@ -492,10 +502,15 @@ typedef char g_sequencerDrDonLabelSizeCheck[(sizeof(g_sequencerDrDonLabel) == 16
 #endif
 
 #if defined(VERSION_US)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_musicRequestedTrack;
-    s32 g_musicStartupFrameCount;
-    u8 retainedEosTagWords[8];
+    s32 g_musicRequestedTrack; /* music track waiting to start */
+    s32 g_musicStartupFrameCount; /* frames counted before music starts */
+    u8 retainedEosTagWords[8]; /* bytes retained from the ROM that no code reads */
 } g_sequencerDrDonLabel __attribute__((aligned(4))) = {
     0,
     0,
@@ -505,10 +520,15 @@ typedef char g_sequencerDrDonLabelSizeCheck[(sizeof(g_sequencerDrDonLabel) == 16
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_musicRequestedTrack;
-    s32 g_musicStartupFrameCount;
-    u8 retainedPitchRatioWords[8];
+    s32 g_musicRequestedTrack; /* music track waiting to start */
+    s32 g_musicStartupFrameCount; /* frames counted before music starts */
+    u8 retainedPitchRatioWords[8]; /* bytes retained from the ROM that no code reads */
 } g_sequencerDrDonLabel __attribute__((aligned(4))) = {
     0,
     0,

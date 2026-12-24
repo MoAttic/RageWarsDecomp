@@ -132,11 +132,16 @@ void Channel_InitializeVoicePitchMotion(ViewChannelUpdateVoicePitch *view, Sound
     angles->heading = Menu_GetFloatHighWord(result);
 }
 
+/**
+ * Volume envelope view of a voice.
+ *
+ * @behavior Overlays the levels, ramp frames and start delay of the voice envelope.
+ */
 typedef struct SoundEnvelopeControl {
-    u16 flags, initial, target;
-    s16 frames;
-    s16 delay;
-    u16 reservedA;
+    u16 flags, initial, target; /* packed current, ramp start and target levels */
+    s16 frames; /* frames of the ramp */
+    s16 delay; /* frames before the ramp starts */
+    u16 reservedA; /* half no code reads */
 } SoundEnvelopeControl;
 
 
@@ -490,7 +495,7 @@ void Channel_UpdateVoicePan(VoiceChannelUpdateVoicePan *voice) {
  * @behavior Does nothing for other ids. Resets the factor when the reset word is set, stores the squared listener
  *    distance, lowers the factor a step when receding and raises it when closing, clamped to its bounds. With no
  *    change it eases one step toward the rest factor.
- * @param emitter Voice record viewed as an emitter.
+ * @param emitter Voice record in its emitter layout.
  */
 void Channel_UpdateDistancePitchFactor(Emitter *emitter) {
     GameplayCamera *listener;
@@ -787,9 +792,14 @@ s16 Channel_SelectVoiceSlot(VoicePool *record, s32 variant, s32 count, s16 prior
     return 16;
 }
 
+/**
+ * Voice pool as the note starter reads it.
+ *
+ * @behavior Holds the owning audio context followed by the voice records.
+ */
 typedef struct SoundPlayer {
-    GameAudioContext *engine;
-    SoundVoice voices[1];
+    GameAudioContext *engine; /* audio context that owns the voices */
+    SoundVoice voices[1]; /* voice records that follow the context pointer */
 } SoundPlayer;
 
 /**
@@ -1768,7 +1778,7 @@ void Audio_InitVoiceVolume(VoicePanEnvelopeState *voiceRecord, SoundPanEnvelopeD
 /**
  * Reads the sound handle of a slot.
  *
- * @behavior Returns the handle stored for the slot index in the sound bank state.
+ * @behavior Returns the handle stored for the slot index.
  * @param bank Sound bank state of the context.
  * @param index Slot index.
  * @return The sound handle.
@@ -2175,10 +2185,15 @@ unsigned int g_audioPitchRatioCurveZeroWords[15] = {
 };
 #endif
 #ifdef VERSION_EU
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    unsigned int words0[2];
-    char text1[12];
-    unsigned int words2[10];
+    unsigned int words0[2]; /* leading words of the data block */
+    char text1[12]; /* text bytes retained from the ROM */
+    unsigned int words2[10]; /* trailing words of the data block */
 } g_audioPitchRatioCurveZeroWords = {
     {
         0x00000000, 0x00000000,

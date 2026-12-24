@@ -171,11 +171,16 @@ u32 Sound_GetSampleDmaWindowAddress(s32 offset, s32 length) {
     return osVirtualToPhysical(word) + odd;
 }
 
+/**
+ * Header of the loaded sound bank region.
+ *
+ * @behavior Gives the sequence table address and the bank file pointer.
+ */
 typedef struct AudioBankHeader {
-    s32 unusedBeforeTable;
-    s32 table;
-    s32 unusedAfterTable;
-    ALBankFile *bankFile;
+    s32 unusedBeforeTable; /* word no code reads */
+    s32 table; /* address of the sequence table */
+    s32 unusedAfterTable; /* word no code reads */
+    ALBankFile *bankFile; /* relocated bank file */
 } AudioBankHeader;
 
 void *Vhandler_AllocateVirtualRegion(s32 byteCount, s32 arg1_unused, s32 allocationMode);
@@ -596,9 +601,14 @@ static inline void soundReleaseLock(MenuRules *lock) {
     }
 }
 
+/**
+ * Header of a variant's voice records.
+ *
+ * @behavior Holds the record stride and count; the records follow it.
+ */
 typedef struct SoundVoiceGroup {
-    s32 stride;
-    u32 count;
+    s32 stride; /* bytes from one record to the next */
+    u32 count; /* records that follow the header */
 } SoundVoiceGroup;
 
 /**
@@ -1633,9 +1643,9 @@ void Audio_ResolveInstrumentSectionOne(void *audioContext, s16 index) {
  * Tests whether a sound may not start another instance.
  *
  * @behavior Counts slots of an id below 256; writes nothing.
- * @param obj Audio context viewed by its selection and voice slots.
+ * @param obj Audio context whose selected slot and voice sound ids are tested.
  * @param id Sound id.
- * @return 1 while the selection field is not -1 or six slots play the id, otherwise 0.
+ * @return 1 while a slot is selected or six voices play the id, otherwise 0.
  */
 int Audio_IsSoundInstanceLimitReached(AudioInstanceLimitOwner *obj, int id) {
     int count;
@@ -2030,7 +2040,7 @@ void AudioWorld_RecyclePendingSoundsByKey(void *channelOwner, s32 matchingKey)
 /**
  * Discards the pending sounds of an owner key.
  *
- * @behavior Moves nodes whose word at 0xBC matches to the unused list.
+ * @behavior Moves nodes whose voice owner key matches to the unused list.
  * @param listNode Pending sound pool.
  * @param matchingValue Owner key.
  */
@@ -2137,23 +2147,28 @@ int AudioWorld_HasPendingSoundWithKey(void *channelOwner, int wantedKey) {
 /* STATINST_DRAWGEOMETRYVARIANT_DATA.CPP */
 
 #if defined(VERSION_DE)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_staticObjectResourceSerial;
-    u8 retainedResourceSerialInstructions[12];
-    s32 g_resourceCacheNodeCapacity;
-    u8 retainedCacheCapacityWords[12];
-    s32 g_resourceHashBucketCount;
-    u32 g_resourceHashSlotCount;
-    s32 g_resourceHashInitialized;
-    u8 zeroHashTail[4];
-    u32 g_audioTaskFrameIndex;
-    u32 g_audioDmaPendingReadCount;
-    s32 g_audioCommandBufferIndex;
-    u32 g_audioWorkerEventCount;
-    u32 g_audioWorkerElapsedTicks;
-    s32 g_audioCacheEntryAllocCount;
-    u8 retainedResourceStateWords[8];
-    s32 g_audioContextInitialized;
+    s32 g_staticObjectResourceSerial; /* next static object resource serial */
+    u8 retainedResourceSerialInstructions[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceCacheNodeCapacity; /* resource cache node capacity */
+    u8 retainedCacheCapacityWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceHashBucketCount; /* resource hash bucket count */
+    u32 g_resourceHashSlotCount; /* resource hash slot count */
+    s32 g_resourceHashInitialized; /* nonzero once the resource hash is built */
+    u8 zeroHashTail[4]; /* zero bytes after the hash flag */
+    u32 g_audioTaskFrameIndex; /* audio frame counter */
+    u32 g_audioDmaPendingReadCount; /* sample reads awaiting completion */
+    s32 g_audioCommandBufferIndex; /* audio command buffer in use */
+    u32 g_audioWorkerEventCount; /* events the audio worker has handled */
+    u32 g_audioWorkerElapsedTicks; /* ticks the audio worker spent */
+    s32 g_audioCacheEntryAllocCount; /* audio cache entries allocated */
+    u8 retainedResourceStateWords[8]; /* bytes retained from the ROM that no code reads */
+    s32 g_audioContextInitialized; /* nonzero once the audio context is ready */
 } g_statinstDrawGeometryVariant __attribute__((aligned(4))) = {
     3670016,
     { 0x3c, 0x1, 0x80, 0xd, 0x0, 0x22, 0x8, 0x21, 0xac, 0x30, 0x43, 0x70 },
@@ -2178,10 +2193,15 @@ typedef char g_statinstDrawGeometryVariantWordsSizeCheck[(sizeof(g_statinstDrawG
 /* G_OVERLAYSSEVENSCALEFACTORWORDS_US.CPP */
 #if defined(VERSION_DE)
 
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 sectionCount;
-    s32 delayLength;
-    s32 sections[48];
+    s32 sectionCount; /* number of effect sections */
+    s32 delayLength; /* delay line length in samples */
+    s32 sections[48]; /* eight words per effect section */
 } g_overlayssevenscalefactorwordsUs __attribute__((aligned(4))) = {
     6,
     4800,
@@ -2190,10 +2210,15 @@ struct {
 typedef char g_overlayssevenscalefactorwordsUsSizeCheck[(sizeof(g_overlayssevenscalefactorwordsUs) == 200) ? 1 : -1];
 #endif
 #if defined(VERSION_EU)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 sectionCount;
-    s32 delayLength;
-    s32 sections[48];
+    s32 sectionCount; /* number of effect sections */
+    s32 delayLength; /* delay line length in samples */
+    s32 sections[48]; /* eight words per effect section */
 } g_overlayssevenscalefactorwordsUs __attribute__((aligned(4))) = {
     6,
     4800,
@@ -2202,10 +2227,15 @@ struct {
 typedef char g_overlayssevenscalefactorwordsUsSizeCheck[(sizeof(g_overlayssevenscalefactorwordsUs) == 200) ? 1 : -1];
 #endif
 #if defined(VERSION_EU_X)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 sectionCount;
-    s32 delayLength;
-    s32 sections[48];
+    s32 sectionCount; /* number of effect sections */
+    s32 delayLength; /* delay line length in samples */
+    s32 sections[48]; /* eight words per effect section */
 } g_overlayssevenscalefactorwordsUs __attribute__((aligned(4))) = {
     6,
     4800,
@@ -2214,10 +2244,15 @@ struct {
 typedef char g_overlayssevenscalefactorwordsUsSizeCheck[(sizeof(g_overlayssevenscalefactorwordsUs) == 200) ? 1 : -1];
 #endif
 #if defined(VERSION_US)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 sectionCount;
-    s32 delayLength;
-    s32 sections[48];
+    s32 sectionCount; /* number of effect sections */
+    s32 delayLength; /* delay line length in samples */
+    s32 sections[48]; /* eight words per effect section */
 } g_overlayssevenscalefactorwordsUs __attribute__((aligned(4))) = {
     6,
     4800,
@@ -2226,10 +2261,15 @@ struct {
 typedef char g_overlayssevenscalefactorwordsUsSizeCheck[(sizeof(g_overlayssevenscalefactorwordsUs) == 200) ? 1 : -1];
 #endif
 #if defined(VERSION_US_REV1)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 sectionCount;
-    s32 delayLength;
-    s32 sections[48];
+    s32 sectionCount; /* number of effect sections */
+    s32 delayLength; /* delay line length in samples */
+    s32 sections[48]; /* eight words per effect section */
 } g_overlayssevenscalefactorwordsUs __attribute__((aligned(4))) = {
     6,
     4800,
@@ -2241,23 +2281,28 @@ typedef char g_overlayssevenscalefactorwordsUsSizeCheck[(sizeof(g_overlayssevens
 /* STATINST_ADVANCERESOURCEKEY_DATA_RESOURCES.CPP */
 
 #if defined(VERSION_EU)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_staticObjectResourceSerial;
-    u8 retainedRyanTracyText[12];
-    s32 g_resourceCacheNodeCapacity;
-    u8 retainedOmlanskyText[12];
-    s32 g_resourceHashBucketCount;
-    u32 g_resourceHashSlotCount;
-    s32 g_resourceHashInitialized;
-    u8 zeroHashTail[4];
-    u32 g_audioTaskFrameIndex;
-    u32 g_audioDmaPendingReadCount;
-    s32 g_audioCommandBufferIndex;
-    u32 g_audioWorkerEventCount;
-    u32 g_audioWorkerElapsedTicks;
-    s32 g_audioCacheEntryAllocCount;
-    u8 retainedSpaceText[8];
-    s32 g_audioContextInitialized;
+    s32 g_staticObjectResourceSerial; /* next static object resource serial */
+    u8 retainedRyanTracyText[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceCacheNodeCapacity; /* resource cache node capacity */
+    u8 retainedOmlanskyText[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceHashBucketCount; /* resource hash bucket count */
+    u32 g_resourceHashSlotCount; /* resource hash slot count */
+    s32 g_resourceHashInitialized; /* nonzero once the resource hash is built */
+    u8 zeroHashTail[4]; /* zero bytes after the hash flag */
+    u32 g_audioTaskFrameIndex; /* audio frame counter */
+    u32 g_audioDmaPendingReadCount; /* sample reads awaiting completion */
+    s32 g_audioCommandBufferIndex; /* audio command buffer in use */
+    u32 g_audioWorkerEventCount; /* events the audio worker has handled */
+    u32 g_audioWorkerElapsedTicks; /* ticks the audio worker spent */
+    s32 g_audioCacheEntryAllocCount; /* audio cache entries allocated */
+    u8 retainedSpaceText[8]; /* bytes retained from the ROM that no code reads */
+    s32 g_audioContextInitialized; /* nonzero once the audio context is ready */
 } g_staticObjectResourceStateWords_eu __attribute__((aligned(4))) = {
     3670016,
     { 0x52, 0x59, 0x41, 0x4e, 0x20, 0x54, 0x52, 0x41, 0x43, 0x59, 0x0, 0x0 },
@@ -2283,23 +2328,28 @@ typedef char g_staticObjectResourceStateWords_euSizeCheck[(sizeof(g_staticObject
 
 
 #if defined(VERSION_EU_X)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_staticObjectResourceSerial;
-    u8 retainedResourceSerialFloatWords[12];
-    s32 g_resourceCacheNodeCapacity;
-    u8 retainedCacheCapacityFloatWords[12];
-    s32 g_resourceHashBucketCount;
-    u32 g_resourceHashSlotCount;
-    s32 g_resourceHashInitialized;
-    u8 retainedHashSizeFloatWord[4];
-    u32 g_audioTaskFrameIndex;
-    u32 g_audioDmaPendingReadCount;
-    s32 g_audioCommandBufferIndex;
-    u32 g_audioWorkerEventCount;
-    u32 g_audioWorkerElapsedTicks;
-    s32 g_audioCacheEntryAllocCount;
-    u8 retainedResourceStateFloatWords[8];
-    s32 g_audioContextInitialized;
+    s32 g_staticObjectResourceSerial; /* next static object resource serial */
+    u8 retainedResourceSerialFloatWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceCacheNodeCapacity; /* resource cache node capacity */
+    u8 retainedCacheCapacityFloatWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceHashBucketCount; /* resource hash bucket count */
+    u32 g_resourceHashSlotCount; /* resource hash slot count */
+    s32 g_resourceHashInitialized; /* nonzero once the resource hash is built */
+    u8 retainedHashSizeFloatWord[4]; /* bytes retained from the ROM that no code reads */
+    u32 g_audioTaskFrameIndex; /* audio frame counter */
+    u32 g_audioDmaPendingReadCount; /* sample reads awaiting completion */
+    s32 g_audioCommandBufferIndex; /* audio command buffer in use */
+    u32 g_audioWorkerEventCount; /* events the audio worker has handled */
+    u32 g_audioWorkerElapsedTicks; /* ticks the audio worker spent */
+    s32 g_audioCacheEntryAllocCount; /* audio cache entries allocated */
+    u8 retainedResourceStateFloatWords[8]; /* bytes retained from the ROM that no code reads */
+    s32 g_audioContextInitialized; /* nonzero once the audio context is ready */
 } g_statinstDrawGeometryVariantTable_eu_x __attribute__((aligned(4))) = {
     3670016,
     { 0x3f, 0xb1, 0x26, 0x5e, 0x3f, 0xb1, 0x5, 0xc4, 0x3f, 0xb0, 0xe5, 0x28 },
@@ -2326,23 +2376,28 @@ typedef char g_statinstDrawGeometryVariantTable_eu_xSizeCheck[
 
 
 #if defined(VERSION_US)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_staticObjectResourceSerial;
-    u8 retainedSfxTagWords[12];
-    s32 g_resourceCacheNodeCapacity;
-    u8 retainedChamberTagText[12];
-    s32 g_resourceHashBucketCount;
-    u32 g_resourceHashSlotCount;
-    s32 g_resourceHashInitialized;
-    u8 retainedHashWords[4];
-    u32 g_audioTaskFrameIndex;
-    u32 g_audioDmaPendingReadCount;
-    s32 g_audioCommandBufferIndex;
-    u32 g_audioWorkerEventCount;
-    u32 g_audioWorkerElapsedTicks;
-    s32 g_audioCacheEntryAllocCount;
-    u8 retainedHissTagText[8];
-    s32 g_audioContextInitialized;
+    s32 g_staticObjectResourceSerial; /* next static object resource serial */
+    u8 retainedSfxTagWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceCacheNodeCapacity; /* resource cache node capacity */
+    u8 retainedChamberTagText[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceHashBucketCount; /* resource hash bucket count */
+    u32 g_resourceHashSlotCount; /* resource hash slot count */
+    s32 g_resourceHashInitialized; /* nonzero once the resource hash is built */
+    u8 retainedHashWords[4]; /* bytes retained from the ROM that no code reads */
+    u32 g_audioTaskFrameIndex; /* audio frame counter */
+    u32 g_audioDmaPendingReadCount; /* sample reads awaiting completion */
+    s32 g_audioCommandBufferIndex; /* audio command buffer in use */
+    u32 g_audioWorkerEventCount; /* events the audio worker has handled */
+    u32 g_audioWorkerElapsedTicks; /* ticks the audio worker spent */
+    s32 g_audioCacheEntryAllocCount; /* audio cache entries allocated */
+    u8 retainedHissTagText[8]; /* bytes retained from the ROM that no code reads */
+    s32 g_audioContextInitialized; /* nonzero once the audio context is ready */
 } g_statinstAdvanceResourceKeyDataWords __attribute__((aligned(4))) = {
     3670016,
     { 0xa, 0x0, 0x4, 0x0, 0x0, 0x0, 0x1b, 0x53, 0x46, 0x58, 0x5f, 0x53 },
@@ -2368,23 +2423,28 @@ typedef char g_statinstAdvanceResourceKeyDataWordsSizeCheck[
 /* STATINST_ADVANCERESOURCEKEY_DATA.CPP */
 
 #if defined(VERSION_US_REV1)
+/**
+ * Retained data block of this translation unit.
+ *
+ * @behavior Lays out the bytes the original build stores at this address for this version.
+ */
 struct {
-    s32 g_staticObjectResourceSerial;
-    u8 retainedResourceSerialFloatWords[12];
-    s32 g_resourceCacheNodeCapacity;
-    u8 retainedCacheCapacityFloatWords[12];
-    s32 g_resourceHashBucketCount;
-    u32 g_resourceHashSlotCount;
-    s32 g_resourceHashInitialized;
-    u8 retainedHashSizeFloatWord[4];
-    u32 g_audioTaskFrameIndex;
-    u32 g_audioDmaPendingReadCount;
-    s32 g_audioCommandBufferIndex;
-    u32 g_audioWorkerEventCount;
-    u32 g_audioWorkerElapsedTicks;
-    s32 g_audioCacheEntryAllocCount;
-    u8 retainedResourceStateFloatWords[8];
-    s32 g_audioContextInitialized;
+    s32 g_staticObjectResourceSerial; /* next static object resource serial */
+    u8 retainedResourceSerialFloatWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceCacheNodeCapacity; /* resource cache node capacity */
+    u8 retainedCacheCapacityFloatWords[12]; /* bytes retained from the ROM that no code reads */
+    s32 g_resourceHashBucketCount; /* resource hash bucket count */
+    u32 g_resourceHashSlotCount; /* resource hash slot count */
+    s32 g_resourceHashInitialized; /* nonzero once the resource hash is built */
+    u8 retainedHashSizeFloatWord[4]; /* bytes retained from the ROM that no code reads */
+    u32 g_audioTaskFrameIndex; /* audio frame counter */
+    u32 g_audioDmaPendingReadCount; /* sample reads awaiting completion */
+    s32 g_audioCommandBufferIndex; /* audio command buffer in use */
+    u32 g_audioWorkerEventCount; /* events the audio worker has handled */
+    u32 g_audioWorkerElapsedTicks; /* ticks the audio worker spent */
+    s32 g_audioCacheEntryAllocCount; /* audio cache entries allocated */
+    u8 retainedResourceStateFloatWords[8]; /* bytes retained from the ROM that no code reads */
+    s32 g_audioContextInitialized; /* nonzero once the audio context is ready */
 } g_statinstAdvanceResourceKeyWritable __attribute__((aligned(4))) = {
     3670016,
     { 0x3f, 0xb1, 0xa8, 0xb6, 0x3f, 0xb1, 0x88, 0x23, 0x3f, 0xb1, 0x67, 0x8d },

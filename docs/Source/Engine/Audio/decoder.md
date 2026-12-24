@@ -14,7 +14,11 @@ Source: `Source/Engine/Audio/decoder.c`
 struct HuffmanNode
 ```
 
-No docblock yet.
+Node of a Huffman decode tree.
+
+Behavior:
+
+- Holds the two words of one node of the decoder dictionaries.
 
 ## Functions
 

@@ -26,7 +26,11 @@ Behavior:
 struct AudioBankHeader
 ```
 
-No docblock yet.
+Header of the loaded sound bank region.
+
+Behavior:
+
+- Gives the sequence table address and the bank file pointer.
 
 ### struct SoundVoiceGroup
 
@@ -34,7 +38,11 @@ No docblock yet.
 struct SoundVoiceGroup
 ```
 
-No docblock yet.
+Header of a variant's voice records.
+
+Behavior:
+
+- Holds the record stride and count; the records follow it.
 
 ## Functions
 
@@ -1057,10 +1065,10 @@ Behavior:
 
 Parameters:
 
-- `obj`: Audio context viewed by its selection and voice slots.
+- `obj`: Audio context whose selected slot and voice sound ids are tested.
 - `id`: Sound id.
 
-Returns: 1 while the selection field is not -1 or six slots play the id, otherwise 0.
+Returns: 1 while a slot is selected or six voices play the id, otherwise 0.
 
 ### append
 
@@ -1299,7 +1307,7 @@ Discards the pending sounds of an owner key.
 
 Behavior:
 
-- Moves nodes whose word at 0xBC matches to the unused list.
+- Moves nodes whose voice owner key matches to the unused list.
 
 Parameters:
 
