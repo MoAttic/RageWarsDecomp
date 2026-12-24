@@ -405,10 +405,6 @@ block_21:
     }
 }
 
-#ifndef FIELD
-#define FIELD(type, base, off) (*(type *)((char *)(base) + (off)))
-#endif
-
 /**
  * Flies a particle out to its target and back to the player who launched it.
  *
@@ -446,7 +442,7 @@ void Particle_SteerHoming(Shared_Particle *particle) {
     q78 = Graphu64_BuildDirectionQuaternion(&particle->direction);
     speed = Gu_Sqrtf(particle->inst.velocity.x * particle->inst.velocity.x + particle->inst.velocity.y * particle->inst.velocity.y +
                              particle->inst.velocity.z * particle->inst.velocity.z);
-    owner = FIELD(void *, FIELD(void *, particle, 300), 472);
+    owner = ((LevelActor *)particle->owner)->controller;
     loopSoundId = 2220;
     sound = particle->sound;
     if (sound != 0) {
@@ -463,7 +459,7 @@ create_sound:
             particle->target = 0;
         }
     }
-    if (FIELD(void *, particle, 308) == 0) {
+    if (particle->target == 0) {
         v58.x = 0;
         v58.y = 0;
         v58.z = g_homingParticleForwardZ;
@@ -477,8 +473,8 @@ create_sound:
             return;
         }
     } else {
-        v18 = FIELD(CVector3, FIELD(void *, particle, 308), 8);
-        v18.y += Gobjinst_GetActorHeight(FIELD(void *, particle, 308)) * g_homingParticleTargetHeightScale;
+        v18 = particle->target->position0;
+        v18.y += Gobjinst_GetActorHeight((void *)particle->target) * g_homingParticleTargetHeightScale;
         Graphu64_SubtractVectors(&v68, &v18, &particle->inst.pos);
     }
     v28 = v68;
