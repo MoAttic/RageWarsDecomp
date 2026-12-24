@@ -2568,7 +2568,6 @@ Page: [rumble](../Source/Engine/rumble.md)
 
 - [rumble struct RumbleEffectNode](../Source/Engine/rumble.md#struct-rumbleeffectnode): One playing rumble effect.
 - [rumble struct RumbleNodePool](../Source/Engine/rumble.md#struct-rumblenodepool): Pool of rumble effect nodes.
-- [rumble struct RumbleSpatialEffectNode](../Source/Engine/rumble.md#struct-rumblespatialeffectnode): One spatial rumble effect.
 
 ## Include/Engine/scene.h
 

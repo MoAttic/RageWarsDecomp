@@ -17,7 +17,7 @@
  * @param from Point to measure from, in world units.
  * @return The distance in world units.
  */
-static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
+static inline f32 distanceToNode(RumbleEffectNode *node, CVector3 from) {
     f32 x = from.x - node->position.x;
     f32 y = from.y - node->position.y;
     f32 z = from.z - node->position.z;
@@ -36,7 +36,7 @@ static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from) {
 f32 Rumble_GetSpatialEffectLevel(RumbleNodePool *pool, CVector3 position) {
     f32 value = pool->baseLevel;
     s32 mask = __osDisableInt();
-    RumbleSpatialEffectNode *node;
+    RumbleEffectNode *node;
     f32 distance, amount, first, second, limit;
     if (g_gameSettings.counters.transitionActive == 1 || Cinema_IsSequenceInWindow() != 0) {
         value = 0.0f;
@@ -88,8 +88,8 @@ static inline void init(RumbleEffectNode *node, Clip *key, CVector3 position, f3
     if (owner != 0) {
         *owner = node;
     }
-    Control_InitializeCurvePlayer(&node->amplitudeHandle, Scene_GetEffectCurveRecord(&g_world, key->mode));
-    Control_InitializeCurvePlayer(&node->lifetimeHandle, Scene_GetEffectCurveRecord(&g_world, key->frames));
+    Control_InitializeCurvePlayer((unsigned int *)&node->amplitudeCurve, Scene_GetEffectCurveRecord(&g_world, key->mode));
+    Control_InitializeCurvePlayer((unsigned int *)&node->lifetimeCurve, Scene_GetEffectCurveRecord(&g_world, key->frames));
 }
 
 /**
@@ -126,9 +126,9 @@ void Rumble_InitEffectNode(RumbleEffectNode *effectNode, Clip *effectClip, CVect
     if (ownerSlot != 0) {
         *ownerSlot = effectNode;
     }
-    Control_InitializeCurvePlayer(&effectNode->amplitudeHandle,
+    Control_InitializeCurvePlayer((unsigned int *)&effectNode->amplitudeCurve,
                   (unsigned int)Scene_GetEffectCurveRecord(&g_world, effectClip->mode));
-    Control_InitializeCurvePlayer(&effectNode->lifetimeHandle,
+    Control_InitializeCurvePlayer((unsigned int *)&effectNode->lifetimeCurve,
                   (unsigned int)Scene_GetEffectCurveRecord(&g_world, effectClip->frames));
 }
 
@@ -170,9 +170,9 @@ s32 Rumble_TestEffectHandleCompletion(RumbleEffectNode *effectNode) {
     s32 result;
 
     result = 0;
-    if (Control_AdvanceEffectCurve(&effectNode->amplitudeHandle) != 0) {
+    if (Control_AdvanceEffectCurve(&effectNode->amplitudeCurve) != 0) {
         result = 1;
-    } else if (Control_AdvanceEffectCurve(&effectNode->lifetimeHandle) != 0) {
+    } else if (Control_AdvanceEffectCurve(&effectNode->lifetimeCurve) != 0) {
         result = 1;
     }
     return result;
@@ -211,8 +211,8 @@ f32 Rumble_EvaluateSpatialEffectNode(RumbleEffectNode *effectNode, u32 positionX
         }
     }
     factor *= effectNode->strength;
-    first = Control_SampleEffectCurve((SampledEffectCurveState *)&effectNode->amplitudeHandle);
-    return factor * first * Control_SampleEffectCurve((SampledEffectCurveState *)&effectNode->lifetimeHandle);
+    first = Control_SampleEffectCurve(&effectNode->amplitudeCurve);
+    return factor * first * Control_SampleEffectCurve(&effectNode->lifetimeCurve);
 }
 
 /**
@@ -295,7 +295,7 @@ void Rumble_RecycleFinishedEffectNodes(void *pool) {
     for (node = (*active_list(pool)).head; node != 0; node = next) {
         next = node->next;
         flag = 0;
-        if (Control_AdvanceEffectCurve(&node->amplitudeHandle) != 0 || Control_AdvanceEffectCurve(&node->lifetimeHandle) != 0) {
+        if (Control_AdvanceEffectCurve(&node->amplitudeCurve) != 0 || Control_AdvanceEffectCurve(&node->lifetimeCurve) != 0) {
             flag = 1;
         }
         if (flag == 0) {

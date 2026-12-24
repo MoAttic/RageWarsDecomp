@@ -18,7 +18,7 @@ One playing rumble effect.
 
 Behavior:
 
-- Holds the list links, the clip that names it, the effect position, radius and strength, the handles of its amplitude and lifetime curves, and the slot that points back at the node.
+- Lets a pool keep, sample and retire an effect that shakes the controller around a world position.
 
 ### struct RumbleNodePool
 
@@ -30,26 +30,14 @@ Pool of rumble effect nodes.
 
 Behavior:
 
-- Holds the free list, the active list and the base level that Rumble_InitPoolNodes initialises.
-
-### struct RumbleSpatialEffectNode
-
-```c
-struct RumbleSpatialEffectNode
-```
-
-One spatial rumble effect.
-
-Behavior:
-
-- Holds the link to the next node, the clip, the position, radius and strength, the amplitude and lifetime curve states, and the owner slot.
+- Owns the nodes of one controller and the level that is added to their strength.
 
 ## Functions
 
 ### distanceToNode
 
 ```c
-static inline f32 distanceToNode(RumbleSpatialEffectNode *node, CVector3 from);
+static inline f32 distanceToNode(RumbleEffectNode *node, CVector3 from);
 ```
 
 Measures the straight-line distance from a point to a rumble effect.

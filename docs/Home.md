@@ -515,7 +515,7 @@
   - [particle](Source/Engine/particle.md): 4 types, 102 functions
   - [ppdecom](Source/Engine/ppdecom.md): 0 types, 2 functions
   - [resource_sort](Source/Engine/resource_sort.md): 0 types, 2 functions
-  - [rumble](Source/Engine/rumble.md): 3 types, 13 functions
+  - [rumble](Source/Engine/rumble.md): 2 types, 13 functions
   - [scene](Source/Engine/scene.md): 9 types, 118 functions
   - [sched](Source/Engine/sched.md): 0 types, 6 functions
   - [session](Source/Engine/session.md): 6 types, 146 functions
