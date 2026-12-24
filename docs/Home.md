@@ -390,7 +390,7 @@
   - [sceneprimaryactors](Include/Scene/sceneprimaryactors.md): 1 type, 0 functions
   - [simple_instance_record](Include/Scene/simple_instance_record.md): 1 type, 0 functions
 - Sched
-  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 6 types, 0 functions
+  - [sky_postscreenmessage](Include/Sched/sky_postscreenmessage.md): 5 types, 0 functions
 - System
   - [contact_effect](Include/System/contact_effect.md): 1 type, 0 functions
   - [engine_data_source](Include/System/engine_data_source.md): 7 types, 0 functions

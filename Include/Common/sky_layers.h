@@ -24,7 +24,8 @@ struct Host;
  * @behavior A boost MUST apply only while bob is not suppressed; height scaling uses the camera position.
  */
 struct Host {
-    GameplayCamera camera; /* bobSuppressed and position.y are read */
+    /** The camera record. @behavior Its bobSuppressed and position.y MUST be read. */
+    GameplayCamera camera;
 };
 
 
@@ -35,19 +36,39 @@ struct CROMSkyLayer;
  * @behavior Flag 1 MUST scale depth by host height and flag 2 MUST place the layer at the floor limit.
  */
 struct CROMSkyLayer {
-    s16 texture; /* +0: passed to Textload_LocateTextureResource */
-    u8 red, green, blue; /* primitive tint */
-    u8 envRed, envGreen, envBlue; /* environment tint */
-    f32 spinRate; /* scroll and rotation speed */
-    f32 textureScale; /* texture repeat scale */
-    f32 phaseRate; /* wave phase speed */
-    f32 baseSpeed; /* base depth of the layer */
-    f32 fadeDepth; /* depth over which the layer fades */
-    f32 hostScale; /* host height multiplier */
-    f32 throttleRate; /* fade in and out rate per second */
+    /** Texture id. @behavior MUST be passed to Textload_LocateTextureResource. */
+    s16 texture;
+    /** Primitive red. @behavior The layer MUST be tinted with it. */
+    u8 red;
+    /** Primitive green. @behavior The layer MUST be tinted with it. */
+    u8 green;
+    /** Primitive blue. @behavior The layer MUST be tinted with it. */
+    u8 blue;
+    /** Environment red. @behavior It MUST set the environment color. */
+    u8 envRed;
+    /** Environment green. @behavior It MUST set the environment color. */
+    u8 envGreen;
+    /** Environment blue. @behavior It MUST set the environment color. */
+    u8 envBlue;
+    /** Scroll and rotation speed. @behavior Updates MUST scroll by it. */
+    f32 spinRate;
+    /** Texture repeat scale. @behavior Drawing MUST scale the texture by it. */
+    f32 textureScale;
+    /** Wave phase speed. @behavior Updates MUST advance the phase by it. */
+    f32 phaseRate;
+    /** Base depth of the layer. @behavior The layer depth MUST start from it. */
+    f32 baseSpeed;
+    /** Depth over which the layer fades. @behavior Nearer views MUST fade the layer. */
+    f32 fadeDepth;
+    /** Host height multiplier. @behavior MUST apply with flag 1. */
+    f32 hostScale;
+    /** Fade in and out rate per second. @behavior The throttle MUST move at it. */
+    f32 throttleRate;
     char pad24[0x4];
-    u8 alpha; /* layer opacity */
-    u8 flags; /* 1 follow host height, 2 follow floor limit */
+    /** Layer opacity. @behavior Drawing MUST start from it. */
+    u8 alpha;
+    /** Bit 1 follows the host height, bit 2 the floor limit. @behavior Updates MUST test both. */
+    u8 flags;
 };
 
 struct Effect;
@@ -57,7 +78,8 @@ struct Effect;
  * @behavior Initialization MUST clear the scroll, throttle and phase before the layer updates.
  */
 struct Effect {
-    SkyLayerRuntime layer; /* the runtime record */
+    /** The runtime record. @behavior Initialization MUST clear its scroll, throttle and phase. */
+    SkyLayerRuntime layer;
 };
 
 struct Host;

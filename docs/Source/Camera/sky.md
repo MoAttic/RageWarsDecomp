@@ -128,15 +128,15 @@ Advances one sky rotor.
 
 Behavior:
 
-- MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and angles, wrapping the angles. MUST set the speed from the base speed plus boost, host height or fallback.
+- MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and scroll offsets, wrapping the offsets. MUST set the depth from the base depth plus boost, host height or fallback.
 
 Parameters:
 
 - `rotor`: rotor to update
 - `mask`: active effect mask
-- `fallback`: speed added for descriptors with flag 2
+- `fallback`: depth added for descriptors with flag 2
 - `boosting`: nonzero to add the boost while bob is not suppressed
-- `boost`: speed added when boosting
+- `boost`: depth added when boosting
 - `host`: camera that hosts the rotor
 
 Returns: 1 once an inactive rotor has no throttle, otherwise 0.
@@ -199,7 +199,7 @@ Parameters:
 s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry);
 ```
 
-Compares two effect entries by their sort value for a descending sort.
+Compares two effect entries by their depth for a descending sort.
 
 Behavior:
 
@@ -218,23 +218,23 @@ Returns: -1 when the right value is lower than the left, otherwise 1.
 int Sky_CompareRotorSpeeds(void *first, void *second);
 ```
 
-Compares two rotor pointers by their speed for an ascending sort.
+Compares two rotor pointers by their depth for an ascending sort.
 
 Behavior:
 
-- A sort that uses this puts the slowest rotor first.
+- A sort that uses this puts the rotor with the lowest depth first.
 
 Parameters:
 
 - `first`: Pointer to the first rotor pointer.
 - `second`: Pointer to the second rotor pointer.
 
-Returns: -1 when the first speed is lower, otherwise 1.
+Returns: -1 when the first depth is lower, otherwise 1.
 
 ---
 
 ## Related
 
-- Uses: [residentstate](../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [gregion](../Engine/gregion.md)
+- Uses: [animation_frame](../../Include/Anim/animation_frame.md), [residentstate](../../Include/Common/residentstate.md), [weapon_marker_and_profile_views](../../Include/Common/weapon_marker_and_profile_views.md), [cartridge_dma_and_audio_timing_views](../../Include/Texture/cartridge_dma_and_audio_timing_views.md), [textload_loadtextureframe](../../Include/Texture/textload_loadtextureframe.md), [gregion](../Engine/gregion.md)
 - Used By: none
 - Related Blobs: none

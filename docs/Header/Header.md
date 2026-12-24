@@ -3385,12 +3385,11 @@ Page: [simple_instance_record](../Include/Scene/simple_instance_record.md)
 
 Page: [sky_postscreenmessage](../Include/Sched/sky_postscreenmessage.md)
 
-- [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): Rotor fields of a sky layer.
-- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): Reusable object with its counters.
+- [sky_postscreenmessage struct Rotor](../Include/Sched/sky_postscreenmessage.md#struct-rotor): A sky layer record as the rotor update and the layer sorts use it.
+- [sky_postscreenmessage struct Reusable](../Include/Sched/sky_postscreenmessage.md#struct-reusable): The current collision result as the reset code writes it.
 - [sky_postscreenmessage struct BlockVirtualFreeVirtualRegion](../Include/Sched/sky_postscreenmessage.md#struct-blockvirtualfreevirtualregion): Request to free a virtual region.
 - [sky_postscreenmessage struct PagerState](../Include/Sched/sky_postscreenmessage.md#struct-pagerstate): State of the resource pager.
 - [sky_postscreenmessage struct Block10](../Include/Sched/sky_postscreenmessage.md#struct-block10): Pager operation request.
-- [sky_postscreenmessage struct AnimationInfo](../Include/Sched/sky_postscreenmessage.md#struct-animationinfo): Frame count and frames of an animation.
 
 ## Include/System/contact_effect.h
 

@@ -21,7 +21,8 @@ struct SceneTriggerQueueOwner;
  * @behavior Both record arrays MUST be walked by their matching counts.
  */
 struct Level {
-    Shared_World world; /* record counts and arrays are read */
+    /** The world record. @behavior Both record arrays and their counts MUST be read from it. */
+    Shared_World world;
 };
 
 /**
@@ -29,9 +30,12 @@ struct Level {
  * @behavior Indexes outside 0 to count minus 1 MUST resolve to null.
  */
 struct SceneFrameItemBank {
-    s32 reservedWord; /* not read by the resolver */
-    s32 count; /* number of items */
-    struct SceneFrameItemReference items[1]; /* the items */
+    /** Byte size of one item, as the set header stores it. @behavior The resolver MUST NOT read it. */
+    s32 stride;
+    /** Number of items. @behavior Indexes MUST stay below it. */
+    s32 count;
+    /** The items. @behavior Frames MUST point into this array. */
+    struct SceneFrameItemReference items[1];
 };
 
 /**
@@ -39,25 +43,40 @@ struct SceneFrameItemBank {
  * @behavior Loading MUST scale the kind 1 and kind 11 dimensions exactly once. Unnamed spans are padding here.
  */
 struct Ent {
-    ActorDefinitionHeader header; /* kind selects what is scaled */
-    f32 radius; /* radius of scalar radius kinds */
-    f32 standardHeight; /* standing height */
-    f32 baseOffset; /* vertical base offset */
+    /** Common definition header. @behavior Its kind MUST select what is scaled. */
+    ActorDefinitionHeader header;
+    /** Radius of scalar radius kinds. @behavior Scaling MUST NOT change it. */
+    f32 radius;
+    /** Standing height. @behavior Scaling MUST NOT change it. */
+    f32 standardHeight;
+    /** Vertical base offset. @behavior Scaling MUST NOT change it. */
+    f32 baseOffset;
     char pad24[0x4];
-    f32 bodyRadius; /* kind 1, scaled */
-    f32 shadowRadius; /* shadow radius */
-    f32 bodyHeight; /* kind 1, scaled */
-    f32 inactiveHeight; /* kind 1, scaled */
+    /** Body radius of kind 1. @behavior Loading MUST scale it once. */
+    f32 bodyRadius;
+    /** Shadow radius. @behavior Scaling MUST NOT change it. */
+    f32 shadowRadius;
+    /** Body height of kind 1. @behavior Loading MUST scale it once. */
+    f32 bodyHeight;
+    /** Inactive height of kind 1. @behavior Loading MUST scale it once. */
+    f32 inactiveHeight;
     char pad38[0x4];
-    f32 territoryRadius; /* territory radius */
+    /** Territory radius. @behavior Scaling MUST NOT change it. */
+    f32 territoryRadius;
     char pad40[0xC];
-    s32 collisionFlags; /* definition flags */
-    f32 typeOneExtent; /* kind 1, scaled */
-    f32 typeOneExtentB; /* kind 1, scaled */
-    f32 typeOneExtentC; /* kind 1, scaled */
+    /** Definition flags. @behavior Scaling MUST NOT change them. */
+    s32 collisionFlags;
+    /** First extent of kind 1. @behavior Loading MUST scale it once. */
+    f32 typeOneExtent;
+    /** Second extent of kind 1. @behavior Loading MUST scale it once. */
+    f32 typeOneExtentB;
+    /** Third extent of kind 1. @behavior Loading MUST scale it once. */
+    f32 typeOneExtentC;
     char pad5C[0x90];
-    f32 kind11CollisionReach; /* kind 11, scaled */
-    f32 kind11CollisionExtent; /* kind 11 collision extent, scaled */
+    /** Collision reach of kind 11. @behavior Loading MUST scale it once. */
+    f32 kind11CollisionReach;
+    /** Collision extent of kind 11. @behavior Loading MUST scale it once. */
+    f32 kind11CollisionExtent;
 };
 
 /**
@@ -65,10 +84,14 @@ struct Ent {
  * @behavior Loading MUST replace each item index with a bank pointer or null.
  */
 struct ParticleEffectRelocationFrame {
-    s32 reservedWord; /* frame stride */
-    s32 count; /* number of frames */
-    CVector3 firstPosition; /* position of the first frame; each slot is the rest of one frame */
-    ParticleEffectRelocationSlot slots[1]; /* item reference of each frame */
+    /** Byte size of one frame. @behavior MUST match the step from one frame to the next. */
+    s32 stride;
+    /** Number of frames. @behavior Loading MUST visit this many. */
+    s32 count;
+    /** Position of the first frame. @behavior Each slot holds the rest of one frame. */
+    CVector3 firstPosition;
+    /** Item reference of each frame. @behavior Loading MUST replace each index with a pointer or null. */
+    ParticleEffectRelocationSlot slots[1];
 };
 
 /**
@@ -76,9 +99,12 @@ struct ParticleEffectRelocationFrame {
  * @behavior Loading MUST relocate every piece up to the count.
  */
 struct PieceGroup {
-    s32 reservedWord; /* not read by the relocator */
-    s32 count; /* number of pieces */
-    Piece pieces[1]; /* the pieces */
+    /** Byte size of one piece, as the set header stores it. @behavior The relocator MUST NOT read it. */
+    s32 stride;
+    /** Number of pieces. @behavior Loading MUST visit this many. */
+    s32 count;
+    /** The pieces. @behavior Their section offsets MUST be turned into addresses. */
+    Piece pieces[1];
 };
 
 /**
@@ -86,7 +112,8 @@ struct PieceGroup {
  * @behavior A dispatched entry MUST move from the active to the free list.
  */
 struct SceneTriggerQueueOwner {
-    Shared_World world; /* model sections, routes and trigger timer lists are used */
+    /** The world record. @behavior Its model sections, routes and trigger timer lists are used. */
+    Shared_World world;
 };
 /**
  * Release every active entry of owner and move it onto the spare list.

@@ -8,6 +8,7 @@
 #include "Engine/gregion.h"
 #include "Engine/scene_drawopaqueactors.h"
 #include "Textload/textload_readtextureanimationinfo.h"
+#include "Anim/animation_frame.h"
 #include "Cache/cache_allocateresourceat.h"
 
 /**
@@ -17,7 +18,7 @@
  * @behavior A sky effect appears as a see through fan of one texture, cut off at the view plane so nothing draws behind the camera.
  */
 void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view) {
-    AnimationInfo animation;
+    Shared_AnimInfo animation;
     CVector3 points[5];
     f32 red[5], green[5], blue[5], alpha[5];
     CVector3 triangle[3];
@@ -40,15 +41,15 @@ void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view) {
     resource = Textload_RequestTextureVariation(object->texture, -1);
     if (resource != 0) {
         Textload_ReadTextureAnimationInfo(resource, &animation);
-        if (animation.frameCount != 0) {
+        if (animation.count != 0) {
             descriptor = object->descriptor;
-            frame = animation.frames;
+            frame = (u8 *)animation.frame;
             phase = object->phase / frame[1];
             scale = descriptor->textureScale * (object->textureScale * 768.0f);
             scaleS = (s32)((1 << frame[2]) * scale);
             scaleT = (s32)((1 << frame[3]) * scale);
             gDPPipeSync(g_displayListCursor++);
-            frameIndex = (s32)phase % animation.frameCount;
+            frameIndex = (s32)phase % animation.count;
 #if defined(VERSION_US_REV1)
             Textload_LoadTextureFrameTiles(object->texture, resource,
 #else
@@ -58,7 +59,7 @@ void Sky_DrawClippedEffectFan(SkyLayerRuntime *object, GameplayCamera *view) {
                 scaleS, scaleT, 0, 0, 15);
             texturePeriod = 5120.0f;
             wrapPeriod = 10240.0f;
-            frame = animation.frames;
+            frame = (u8 *)animation.frame;
             format = frame[0];
             switch (format) {
             case 2:
@@ -424,12 +425,12 @@ void Sky_InitializeEffect(Effect *effect, s16 *definition, s16 mask, f32 scale,
 
 /**
  * Advances one sky rotor.
- * @behavior MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and angles, wrapping the angles. MUST set the speed from the base speed plus boost, host height or fallback.
+ * @behavior MUST raise the throttle while the mask bit is held and lower it otherwise, then advance phase and scroll offsets, wrapping the offsets. MUST set the depth from the base depth plus boost, host height or fallback.
  * @param rotor rotor to update
  * @param mask active effect mask
- * @param fallback speed added for descriptors with flag 2
+ * @param fallback depth added for descriptors with flag 2
  * @param boosting nonzero to add the boost while bob is not suppressed
- * @param boost speed added when boosting
+ * @param boost depth added when boosting
  * @param host camera that hosts the rotor
  * @return 1 once an inactive rotor has no throttle, otherwise 0.
  */
@@ -443,16 +444,16 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
     f32 zero;
     f32 wrap;
 
-    descriptor = rotor->descriptor;
-    if (rotor->mask & mask) {
-        throttle = rotor->throttle + descriptor->throttleRate * g_frameElapsedTime;
+    descriptor = rotor->layer.descriptor;
+    if (rotor->layer.mask & mask) {
+        throttle = rotor->layer.throttle + descriptor->throttleRate * g_frameElapsedTime;
         if (g_skyRotorMaximumThrottle < throttle) {
             throttle = g_skyRotorMaximumThrottle;
         }
-        rotor->throttle = throttle;
+        rotor->layer.throttle = throttle;
     } else {
         zero = 0.0f;
-        value = rotor->throttle;
+        value = rotor->layer.throttle;
         if (value == zero) {
             return 1;
         }
@@ -460,22 +461,22 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
         if (lowered < zero) {
             lowered = zero;
         }
-        rotor->throttle = lowered;
+        rotor->layer.throttle = lowered;
     }
-    rotor->phase += g_frameElapsedTime * descriptor->phaseRate * rotor->phaseScale;
+    rotor->layer.phase += g_frameElapsedTime * descriptor->phaseRate * rotor->layer.phaseScale;
     value = g_frameElapsedTime * g_skyRotorSpinScale * descriptor->spinRate;
-    angle = rotor->angleA + value * g_skyRotorAngleAScale;
+    angle = rotor->layer.offsetS + value * g_skyRotorAngleAScale;
     wrap = g_skyRotorAngleWrap;
-    rotor->angleA = angle;
+    rotor->layer.offsetS = angle;
     if (wrap < angle) {
-        rotor->angleA = angle - wrap;
+        rotor->layer.offsetS = angle - wrap;
     }
-    angle = rotor->angleB + value * g_skyRotorAngleBScale;
-    rotor->angleB = angle;
+    angle = rotor->layer.offsetT + value * g_skyRotorAngleBScale;
+    rotor->layer.offsetT = angle;
     if (wrap < angle) {
-        rotor->angleB = angle - wrap;
+        rotor->layer.offsetT = angle - wrap;
     }
-    speed = descriptor->baseSpeed + rotor->trim;
+    speed = descriptor->baseSpeed + rotor->layer.trim;
     if (boosting != 0 && host->camera.bobSuppressed == 0) {
         speed += boost;
     } else if (descriptor->flags & 1) {
@@ -483,7 +484,7 @@ s32 Sky_UpdateRotor(Rotor *rotor, s32 mask, f32 fallback, s32 boosting, f32 boos
     } else if (descriptor->flags & 2) {
         speed += fallback;
     }
-    rotor->speed = speed;
+    rotor->layer.depth = speed;
     return 0;
 }
 
@@ -530,7 +531,7 @@ void Sky_SwapEntries(int *leftEntry, int *rightEntry) {
 }
 
 /**
- * Compares two effect entries by their sort value for a descending sort.
+ * Compares two effect entries by their depth for a descending sort.
  * @param leftEntry Pointer to the first entry pointer.
  * @param rightEntry Pointer to the second entry pointer.
  * @return -1 when the right value is lower than the left, otherwise 1.
@@ -542,8 +543,8 @@ s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
   int comparisonMagnitude;
   s32 comparisonResult;
   comparisonResult = 1;
-  leftSortValue = ((Rotor *) (*leftEntry))->speed;
-  if ((((Rotor *) (*rightEntry))->speed) < leftSortValue)
+  leftSortValue = ((Rotor *) (*leftEntry))->layer.depth;
+  if ((((Rotor *) (*rightEntry))->layer.depth) < leftSortValue)
   {
     comparisonMagnitude = 1;
     comparisonResult = -comparisonMagnitude;
@@ -552,18 +553,18 @@ s32 Sky_CompareRotorSpeedsDescending(void **leftEntry, void **rightEntry)
 }
 
 /**
- * Compares two rotor pointers by their speed for an ascending sort.
+ * Compares two rotor pointers by their depth for an ascending sort.
  * @param first Pointer to the first rotor pointer.
  * @param second Pointer to the second rotor pointer.
- * @return -1 when the first speed is lower, otherwise 1.
- * @behavior A sort that uses this puts the slowest rotor first.
+ * @return -1 when the first depth is lower, otherwise 1.
+ * @behavior A sort that uses this puts the rotor with the lowest depth first.
  */
 int Sky_CompareRotorSpeeds(void *first, void *second) {
     Rotor *left = *(void **)first;
     Rotor *right = *(void **)second;
     int result = 1;
-    if (left->speed <
-        right->speed) {
+    if (left->layer.depth <
+        right->layer.depth) {
         result = -1;
     }
     return result;

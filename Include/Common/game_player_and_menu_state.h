@@ -10,16 +10,25 @@ struct Player;
  * @behavior The layout MUST match the adjacent pool and frontend objects in memory.
  */
 struct GamePlayerAndMenuState {
-    struct Player * entries; /* player records */
-    s32 count; /* number of records */
-    IntrusiveList freePlayers; /* unused player records */
-    IntrusiveList activePlayers; /* active players, linked through next */
-    s32 enteredAddonSaveLocation; /* pool flag cleared on reset */
-    s32 addonSaveLocationMenuEnabled; /* pool flag cleared on reset */
-    s32 teamTriangleTimer; /* team marker timer */
-    s32 triangleSpin; /* team marker spin */
+    /** Player records. @behavior MUST hold count records. */
+    struct Player * entries;
+    /** Number of records. @behavior Walks over entries MUST stay below it. */
+    s32 count;
+    /** Unused player records. @behavior New players MUST be taken from it. */
+    IntrusiveList freePlayers;
+    /** Active players, linked through next. @behavior Walks over active players MUST start at its head. */
+    IntrusiveList activePlayers;
+    /** Pool flag cleared on reset. @behavior A pool reset MUST clear it. */
+    s32 enteredAddonSaveLocation;
+    /** Pool flag cleared on reset. @behavior A pool reset MUST clear it. */
+    s32 addonSaveLocationMenuEnabled;
+    /** Team marker timer. @behavior The team marker MUST be timed by it. */
+    s32 teamTriangleTimer;
+    /** Team marker spin. @behavior The team marker MUST rotate by it. */
+    s32 triangleSpin;
     char pad40[0x4];
-    MenuMatchGlobals game __attribute__((packed, aligned(4))); /* g_frontendScreenStatus, not eight byte aligned from here */
+    /** The frontend state, g_frontendScreenStatus, only four byte aligned here. @behavior MUST start 0x44 bytes into the object. */
+    MenuMatchGlobals game __attribute__((packed, aligned(4)));
 };
 
 extern struct GamePlayerAndMenuState g_gamePlayerAndMenuState;
