@@ -67,12 +67,18 @@ extern void Region_MarkMatchingNodes(struct ModelTreeNode *modelTreeNode, u16 no
 
 
 /**
- * @behavior Node of a model tree with a model id, flags and three child branch pointers, shared by all model tree consumers.
+ * Node of a model tree with a model id, flags, three corners and three neighbour branches.
+ *
+ * @behavior Lets the gregion walks mark and reshape every connected node that shares a model id.
  */
 struct ModelTreeNode {
+    /** Region set of the node. @behavior Matching walks MUST compare it with the wanted model id. */
     u16 modelId; /* 0x00 */
+    /** Region flag bits. @behavior Bit 4 MUST mark a node as visited by the group flag walks. */
     u16 flags; /* 0x02 */
-    u8 padding004[0xC];
+    /** Corner vertices of the region triangle. @behavior MUST point at three vertices. */
+    CVector3 *corners[3]; /* 0x04 */
+    /** Neighbouring nodes. @behavior MAY be null on an edge with no neighbour. */
     struct ModelTreeNode *branches[3]; /* 0x10 */
 };
 

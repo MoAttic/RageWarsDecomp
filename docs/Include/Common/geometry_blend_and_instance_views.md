@@ -14,11 +14,11 @@ Source: `Include/Common/geometry_blend_and_instance_views.h`
 struct Mesh
 ```
 
-No docblock yet.
+Display list mesh segment linked into a material group.
 
 Behavior:
 
-- Display list mesh segment holding the list, matrix, auxiliary and vertex addresses, texture scales, segmented flag and the next mesh link.
+- Draws one list with its matrix, auxiliary data and texture scales.
 
 ### struct Material18
 
@@ -26,11 +26,11 @@ Behavior:
 struct Material18
 ```
 
-No docblock yet.
+Material record of a model group.
 
 Behavior:
 
-- Partial material record exposing the flag word and the alpha byte used when blending a model group.
+- Drawing reads the flag word and the alpha byte when it blends the group.
 
 ### struct Group18
 
@@ -38,11 +38,11 @@ Behavior:
 struct Group18
 ```
 
-No docblock yet.
+Model geometry group with a render mode, its material, its meshes and its links.
 
 Behavior:
 
-- Model geometry group holding a render mode, its material, the list of meshes and the next group link.
+- The material group list draws each group in list order.
 
 ### struct GeometryModelInstanceEntry
 
@@ -50,11 +50,11 @@ Behavior:
 struct GeometryModelInstanceEntry
 ```
 
-No docblock yet.
+Queued model instance waiting in a material group.
 
 Behavior:
 
-- Queued model instance holding a data pointer, model parameters, two source half words and the next entry link.
+- Carries the display list data and parameters of one instance until the batch is drawn.
 
 ### struct ResourceSource
 
@@ -62,11 +62,11 @@ Behavior:
 struct ResourceSource
 ```
 
-No docblock yet.
+Material read while model instances are grouped.
 
 Behavior:
 
-- Resource source record holding flags, an identifier and two half words copied into model instance entries.
+- Supplies the group key and the texture scales of each queued instance.
 
 ### struct NodeGeometryGroupModelInstances
 
@@ -74,11 +74,11 @@ Behavior:
 struct NodeGeometryGroupModelInstances
 ```
 
-No docblock yet.
+Tree node keyed by material that holds the list of queued model instances.
 
 Behavior:
 
-- Tree node keyed by resource that holds the head and tail of its model instance list, with prev, next, left and right links.
+- Groups instances of one material so they draw with one state setup.
 
 ## Functions
 

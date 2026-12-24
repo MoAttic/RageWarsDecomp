@@ -67,12 +67,26 @@ extern void Geometry_ClearMaterialGroups(void);
 
 struct MaterialTreeNode;
 /**
- * @behavior Binary search tree node keyed by a material key, with left and right child pointers.
+ * Node of the material search tree keyed by a material key.
+ *
+ * @behavior Geometry_FindMaterialNodeOrParent walks the left and right children to find a key.
  */
 struct MaterialTreeNode {
+    /** Material key. @behavior The walk MUST compare by it. */
     u32 key;
-    char pad4[0x14];
+    /** Material of the group. @behavior MUST match the key. */
+    struct ResourceSource *source;
+    /** First queued instance of the group. @behavior MAY be null. */
+    struct GeometryModelInstanceEntry *head;
+    /** Last queued instance of the group. @behavior MUST be null when head is null. */
+    struct GeometryModelInstanceEntry *tail;
+    /** Previous node in list order. @behavior MAY be null at the front. */
+    struct MaterialTreeNode *previous;
+    /** Next node in list order. @behavior MAY be null at the back. */
+    struct MaterialTreeNode *next;
+    /** Left child. @behavior Keys under it MUST be smaller. */
     struct MaterialTreeNode *left;
+    /** Right child. @behavior Keys under it MUST be larger. */
     struct MaterialTreeNode *right;
 };
 
@@ -109,10 +123,14 @@ extern void Geometry_RefreshMaterialResources(void **resource);
 
 struct ModelBoundingBox;
 /**
- * @behavior Axis aligned bounding box of a model given by its minimum and maximum corner vectors.
+ * Axis aligned bounding box of a model.
+ *
+ * @behavior Keeps the minimum and maximum corner of the model in model space.
  */
 struct ModelBoundingBox {
+    /** Smallest corner. @behavior Each component MUST NOT exceed the matching max. */
     f32 min[3];
+    /** Largest corner. @behavior Each component MUST NOT be below the matching min. */
     f32 max[3];
 };
 
@@ -142,10 +160,14 @@ extern float g_quaternionHalfAngleScale;
 
 
 /**
- * @behavior Reference stored in section zero of a resource entry, holding two prefix words and the resource value.
+ * Reference stored in section zero of a resource entry.
+ *
+ * @behavior Holds two prefix words ahead of the resource value.
  */
 typedef struct ResourceSectionReference {
+    /** Two words ahead of the resource. @behavior Readers MUST skip them. */
     s32 prefix[2];
+    /** Resource value. @behavior Readers MUST use it as the reference. */
     s32 resource;
 } ResourceSectionReference;
 #endif

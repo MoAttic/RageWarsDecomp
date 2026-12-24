@@ -41,5 +41,5 @@ None.
 ## Related
 
 - Uses: [vector](vector.md), [vector4f](vector4f.md), [types](../types.md)
-- Used By: [aiprofile](aiprofile.md), [scene_switch](scene_switch.md), [events_layouts](../Engine/events_layouts.md)
+- Used By: [aiprofile](aiprofile.md), [scene_switch](scene_switch.md), [events_layouts](../Engine/events_layouts.md), [material_color_and_fog_views](../Render/material_color_and_fog_views.md)
 - Related Blobs: none

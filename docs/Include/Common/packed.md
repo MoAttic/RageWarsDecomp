@@ -14,11 +14,11 @@ Source: `Include/Common/packed.h`
 struct Packed
 ```
 
-No docblock yet.
+A packed collision region record as the level stores it.
 
 Behavior:
 
-- Holds a packed collision region record with its kind, flags, two sets of three halfword offsets and a mask.
+- Region_DecodePackedRegion MUST expand it into a CGameRegion.
 
 ### struct CGameRegion_t
 
@@ -26,11 +26,11 @@ Behavior:
 struct CGameRegion_t
 ```
 
-No docblock yet.
+A decoded game region with its kind, flags, two sets of three pointers and a mask.
 
 Behavior:
 
-- Holds a decoded game region with its kind, flags, two sets of three pointers and a mask.
+- Collision and drawing walk the level through these records.
 
 ### struct Triangle
 
@@ -38,11 +38,11 @@ Behavior:
 struct Triangle
 ```
 
-No docblock yet.
+A collision triangle with its flags and pointers to three vertices.
 
 Behavior:
 
-- Holds a collision triangle with its flags and pointers to three vertices.
+- Gives the slope and containment tests the fields they read from a decoded region.
 
 ### struct GeometryEdge
 
@@ -50,11 +50,11 @@ Behavior:
 struct GeometryEdge
 ```
 
-No docblock yet.
+Start and end of an edge with the vectors that the edge helpers derive.
 
 Behavior:
 
-- Holds the start and end points of an edge plus the direction, unit direction and normal that the edge helpers derive.
+- Graphu64_InitializeEdge MUST fill it before the other edge helpers read it.
 
 ## Functions
 

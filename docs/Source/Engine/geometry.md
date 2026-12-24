@@ -14,11 +14,11 @@ Source: `Include/Engine/geometry.h`, `Source/Engine/geometry.c`
 struct TreeNode
 ```
 
-Node of a search tree keyed by a word.
+Node of a material group search tree keyed by a word.
 
 Behavior:
 
-- Holds a key, twelve bytes of node data and four links.
+- Geometry_InsertMaterialNode links it into both a sorted list and a tree.
 
 ### struct ModelMaterial
 
@@ -26,11 +26,11 @@ Behavior:
 struct ModelMaterial
 ```
 
-Minimal view of a model material.
+Model material as the lighting setup reads it.
 
 Behavior:
 
-- Exposes the flag word and a flag byte at offset 6.
+- Gives Geometry_ApplyMaterialLighting the flag word and node type of a material.
 
 ## Functions
 

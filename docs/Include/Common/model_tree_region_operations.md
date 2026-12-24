@@ -26,11 +26,11 @@ Behavior:
 struct ModelTreeNode
 ```
 
-No docblock yet.
+Node of a model tree with a model id, flags, three corners and three neighbour branches.
 
 Behavior:
 
-- Node of a model tree with a model id, flags and three child branch pointers, shared by all model tree consumers.
+- Lets the gregion walks mark and reshape every connected node that shares a model id.
 
 ## Functions
 

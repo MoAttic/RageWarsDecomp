@@ -14,11 +14,11 @@ Source: `Include/Common/packedmeshmaterial.h`
 struct CROMSection
 ```
 
-No docblock yet.
+Section zero of a packed mesh material, named after the original CROMSection record.
 
 Behavior:
 
-- Holds section zero of packed and expanded mesh resources: texture id, flags, render mode, colors and texture size.
+- Rumble_ExpandMeshMaterial MUST expand it into a MeshMaterial.
 
 ### struct MeshMaterial
 
@@ -26,11 +26,11 @@ Behavior:
 struct MeshMaterial
 ```
 
-No docblock yet.
+Runtime material of a mesh, named after the original CGameSection record.
 
 Behavior:
 
-- Holds one mesh material with its flags, render mode, texture pointer, primary and secondary colors and texture size.
+- Drawing reads its flags, render mode, texture and colors to set the graphics state.
 
 ## Functions
 

@@ -14,11 +14,11 @@ Source: `Include/Common/material_tree.h`
 struct MaterialTreeNode
 ```
 
-No docblock yet.
+Node of the material search tree keyed by a material key.
 
 Behavior:
 
-- Binary search tree node keyed by a material key, with left and right child pointers.
+- Geometry_FindMaterialNodeOrParent walks the left and right children to find a key.
 
 ### struct ModelBoundingBox
 
@@ -26,11 +26,11 @@ Behavior:
 struct ModelBoundingBox
 ```
 
-No docblock yet.
+Axis aligned bounding box of a model.
 
 Behavior:
 
-- Axis aligned bounding box of a model given by its minimum and maximum corner vectors.
+- Keeps the minimum and maximum corner of the model in model space.
 
 ### struct ResourceSectionReference
 
@@ -38,11 +38,11 @@ Behavior:
 struct ResourceSectionReference
 ```
 
-No docblock yet.
+Reference stored in section zero of a resource entry.
 
 Behavior:
 
-- Reference stored in section zero of a resource entry, holding two prefix words and the resource value.
+- Holds two prefix words ahead of the resource value.
 
 ## Functions
 

@@ -6,13 +6,20 @@ struct GeometryEdge;
 struct Packed;
 struct Packed;
 /**
- * @behavior Holds a packed collision region record with its kind, flags, two sets of three halfword offsets and a mask.
+ * A packed collision region record as the level stores it.
+ *
+ * @behavior Region_DecodePackedRegion MUST expand it into a CGameRegion.
  */
 struct Packed {
+    /** Region set of the record. @behavior The decoder MUST copy it. */
     unsigned short kind;
+    /** Surface flag bits. @behavior The decoder MUST copy them. */
     unsigned short flags;
+    /** Indices of the three corner vertices. @behavior Each index MUST select a 16 byte vertex. */
     unsigned short first[3];
+    /** Indices of the three neighbours. @behavior 0xFFFF MUST mean no neighbour. */
     unsigned short second[3];
+    /** Visibility bit mask. @behavior The decoder MUST copy it. */
     int mask;
 };
 
@@ -24,13 +31,20 @@ extern CVector3 g_regionCachedUnitNormal;
 
 struct CGameRegion_t;
 /**
- * @behavior Holds a decoded game region with its kind, flags, two sets of three pointers and a mask.
+ * A decoded game region with its kind, flags, two sets of three pointers and a mask.
+ *
+ * @behavior Collision and drawing walk the level through these records.
  */
 struct CGameRegion_t {
+    /** Region set of the region. @behavior It MUST select the region attributes. */
     short kind;
+    /** Surface flag bits. @behavior Collision code MAY change them at run time. */
     short flags;
+    /** Corner vertices. @behavior MUST point at three vertices. */
     void *first[3];
+    /** Neighbour regions. @behavior MUST be null where an edge has no neighbour. */
     void *second[3];
+    /** Visibility bit mask. @behavior Visibility code MUST test it. */
     int mask;
 };
 
@@ -74,12 +88,17 @@ extern f32 Graphu64_GetNegatedWrappedDifference(f32 angleA, f32 angleB);
 
 struct Triangle;
 /**
- * @behavior Holds a collision triangle with its flags and pointers to three vertices.
+ * A collision triangle with its flags and pointers to three vertices.
+ *
+ * @behavior Gives the slope and containment tests the fields they read from a decoded region.
  */
 struct Triangle {
-    char pad0[2];
-    u16 flags;
-    CVector3 *vertices[3];
+    /** Region set the triangle belongs to. @behavior It MUST follow the packed region record. */
+    u16 regionSet; /* 0x0 */
+    /** Surface flag bits. @behavior Slope tests MUST read them. */
+    u16 flags; /* 0x2 */
+    /** Corner vertices. @behavior MUST point at three vertices in one winding. */
+    CVector3 *vertices[3]; /* 0x4 */
 };
 
 extern s32 Graphu64_IsPointOnPositiveEdgeSide(struct GeometryEdge *geometryEdge, void *pointPosition);
@@ -119,13 +138,20 @@ extern float g_wrappedDifferenceLowerConstants;
 extern s32 Graphu64_GetHorizontalIntersectionParameter(f32 *point, f32 *edgeStart, f32 *edgeEnd);
 
 /**
- * @behavior Holds the start and end points of an edge plus the direction, unit direction and normal that the edge helpers derive.
+ * Start and end of an edge with the vectors that the edge helpers derive.
+ *
+ * @behavior Graphu64_InitializeEdge MUST fill it before the other edge helpers read it.
  */
 typedef struct GeometryEdge {
+    /** First point of the edge. @behavior MUST be set by Graphu64_InitializeEdge. */
     CVector3 start;
+    /** Second point of the edge. @behavior MUST be set by Graphu64_InitializeEdge. */
     CVector3 end;
+    /** Vector from start to end. @behavior MUST follow the two points. */
     CVector3 direction;
+    /** Normalized direction. @behavior Normalize helpers MUST set it. */
     CVector3 unitDirection;
+    /** Normal of the edge. @behavior Point side tests MUST use it. */
     CVector3 normal;
 } GeometryEdge;
 #endif

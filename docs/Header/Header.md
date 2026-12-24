@@ -803,12 +803,12 @@ Page: [gameplay_transition](../Include/Common/gameplay_transition.md)
 
 Page: [geometry_blend_and_instance_views](../Include/Common/geometry_blend_and_instance_views.md)
 
-- [geometry_blend_and_instance_views struct Mesh](../Include/Common/geometry_blend_and_instance_views.md#struct-mesh): No docblock yet.
-- [geometry_blend_and_instance_views struct Material18](../Include/Common/geometry_blend_and_instance_views.md#struct-material18): No docblock yet.
-- [geometry_blend_and_instance_views struct Group18](../Include/Common/geometry_blend_and_instance_views.md#struct-group18): No docblock yet.
-- [geometry_blend_and_instance_views struct GeometryModelInstanceEntry](../Include/Common/geometry_blend_and_instance_views.md#struct-geometrymodelinstanceentry): No docblock yet.
-- [geometry_blend_and_instance_views struct ResourceSource](../Include/Common/geometry_blend_and_instance_views.md#struct-resourcesource): No docblock yet.
-- [geometry_blend_and_instance_views struct NodeGeometryGroupModelInstances](../Include/Common/geometry_blend_and_instance_views.md#struct-nodegeometrygroupmodelinstances): No docblock yet.
+- [geometry_blend_and_instance_views struct Mesh](../Include/Common/geometry_blend_and_instance_views.md#struct-mesh): Display list mesh segment linked into a material group.
+- [geometry_blend_and_instance_views struct Material18](../Include/Common/geometry_blend_and_instance_views.md#struct-material18): Material record of a model group.
+- [geometry_blend_and_instance_views struct Group18](../Include/Common/geometry_blend_and_instance_views.md#struct-group18): Model geometry group with a render mode, its material, its meshes and its links.
+- [geometry_blend_and_instance_views struct GeometryModelInstanceEntry](../Include/Common/geometry_blend_and_instance_views.md#struct-geometrymodelinstanceentry): Queued model instance waiting in a material group.
+- [geometry_blend_and_instance_views struct ResourceSource](../Include/Common/geometry_blend_and_instance_views.md#struct-resourcesource): Material read while model instances are grouped.
+- [geometry_blend_and_instance_views struct NodeGeometryGroupModelInstances](../Include/Common/geometry_blend_and_instance_views.md#struct-nodegeometrygroupmodelinstances): Tree node keyed by material that holds the list of queued model instances.
 
 ## Include/Common/group.h
 
@@ -995,9 +995,9 @@ Page: [match_settings](../Include/Common/match_settings.md)
 
 Page: [material_tree](../Include/Common/material_tree.md)
 
-- [material_tree struct MaterialTreeNode](../Include/Common/material_tree.md#struct-materialtreenode): No docblock yet.
-- [material_tree struct ModelBoundingBox](../Include/Common/material_tree.md#struct-modelboundingbox): No docblock yet.
-- [material_tree struct ResourceSectionReference](../Include/Common/material_tree.md#struct-resourcesectionreference): No docblock yet.
+- [material_tree struct MaterialTreeNode](../Include/Common/material_tree.md#struct-materialtreenode): Node of the material search tree keyed by a material key.
+- [material_tree struct ModelBoundingBox](../Include/Common/material_tree.md#struct-modelboundingbox): Axis aligned bounding box of a model.
+- [material_tree struct ResourceSectionReference](../Include/Common/material_tree.md#struct-resourcesectionreference): Reference stored in section zero of a resource entry.
 
 ## Include/Common/memory_stream_buffer.h
 
@@ -1087,7 +1087,7 @@ Page: [model_preview_transform](../Include/Common/model_preview_transform.md)
 Page: [model_tree_region_operations](../Include/Common/model_tree_region_operations.md)
 
 - [model_tree_region_operations struct RegionVertexReference](../Include/Common/model_tree_region_operations.md#struct-regionvertexreference): No docblock yet.
-- [model_tree_region_operations struct ModelTreeNode](../Include/Common/model_tree_region_operations.md#struct-modeltreenode): No docblock yet.
+- [model_tree_region_operations struct ModelTreeNode](../Include/Common/model_tree_region_operations.md#struct-modeltreenode): Node of a model tree with a model id, flags, three corners and three neighbour branches.
 
 ## Include/Common/motion_step.h
 
@@ -1274,17 +1274,17 @@ Page: [output](../Include/Common/output.md)
 
 Page: [packed](../Include/Common/packed.md)
 
-- [packed struct Packed](../Include/Common/packed.md#struct-packed): No docblock yet.
-- [packed struct CGameRegion_t](../Include/Common/packed.md#struct-cgameregion_t): No docblock yet.
-- [packed struct Triangle](../Include/Common/packed.md#struct-triangle): No docblock yet.
-- [packed struct GeometryEdge](../Include/Common/packed.md#struct-geometryedge): No docblock yet.
+- [packed struct Packed](../Include/Common/packed.md#struct-packed): A packed collision region record as the level stores it.
+- [packed struct CGameRegion_t](../Include/Common/packed.md#struct-cgameregion_t): A decoded game region with its kind, flags, two sets of three pointers and a mask.
+- [packed struct Triangle](../Include/Common/packed.md#struct-triangle): A collision triangle with its flags and pointers to three vertices.
+- [packed struct GeometryEdge](../Include/Common/packed.md#struct-geometryedge): Start and end of an edge with the vectors that the edge helpers derive.
 
 ## Include/Common/packedmeshmaterial.h
 
 Page: [packedmeshmaterial](../Include/Common/packedmeshmaterial.md)
 
-- [packedmeshmaterial struct CROMSection](../Include/Common/packedmeshmaterial.md#struct-cromsection): No docblock yet.
-- [packedmeshmaterial struct MeshMaterial](../Include/Common/packedmeshmaterial.md#struct-meshmaterial): No docblock yet.
+- [packedmeshmaterial struct CROMSection](../Include/Common/packedmeshmaterial.md#struct-cromsection): Section zero of a packed mesh material, named after the original CROMSection record.
+- [packedmeshmaterial struct MeshMaterial](../Include/Common/packedmeshmaterial.md#struct-meshmaterial): Runtime material of a mesh, named after the original CGameSection record.
 
 ## Include/Common/pak_enter_player_options.h
 
@@ -2488,8 +2488,8 @@ Page: [events_layouts](../Include/Engine/events_layouts.md)
 
 Page: [geometry](../Source/Engine/geometry.md)
 
-- [geometry struct TreeNode](../Source/Engine/geometry.md#struct-treenode): Node of a search tree keyed by a word.
-- [geometry struct ModelMaterial](../Source/Engine/geometry.md#struct-modelmaterial): Minimal view of a model material.
+- [geometry struct TreeNode](../Source/Engine/geometry.md#struct-treenode): Node of a material group search tree keyed by a word.
+- [geometry struct ModelMaterial](../Source/Engine/geometry.md#struct-modelmaterial): Model material as the lighting setup reads it.
 
 ## Include/Engine/geometry_layouts.h
 
@@ -3279,9 +3279,9 @@ Page: [animation_frame_and_ribbon_views](../Include/Render/animation_frame_and_r
 
 Page: [material_color_and_fog_views](../Include/Render/material_color_and_fog_views.md)
 
-- [material_color_and_fog_views struct Material](../Include/Render/material_color_and_fog_views.md#struct-material): Material flags.
-- [material_color_and_fog_views struct Owner104](../Include/Render/material_color_and_fog_views.md#struct-owner104): Owner flags.
-- [material_color_and_fog_views struct SharedModelTintMaterial](../Include/Render/material_color_and_fog_views.md#struct-sharedmodeltintmaterial): Tint material of a shared model.
+- [material_color_and_fog_views struct Material](../Include/Render/material_color_and_fog_views.md#struct-material): Material flags as render code reads them.
+- [material_color_and_fog_views struct Owner104](../Include/Render/material_color_and_fog_views.md#struct-owner104): Actor whose flag word drawing reads.
+- [material_color_and_fog_views struct SharedModelTintMaterial](../Include/Render/material_color_and_fog_views.md#struct-sharedmodeltintmaterial): Tint material of a shared model, laid out as a mesh material.
 - [material_color_and_fog_views struct QueuedModelInstance](../Include/Render/material_color_and_fog_views.md#struct-queuedmodelinstance): Model instance waiting to be drawn.
 
 ## Include/Render/movingai.h

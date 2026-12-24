@@ -42,17 +42,27 @@ struct SharedModelTintMaterial;
 
 struct Mesh;
 /**
- * @behavior Display list mesh segment holding the list, matrix, auxiliary and vertex addresses, texture scales, segmented flag and the next mesh link.
+ * Display list mesh segment linked into a material group.
+ *
+ * @behavior Draws one list with its matrix, auxiliary data and texture scales.
  */
 struct Mesh {
+    /** Display list address. @behavior Drawing MUST call it. */
     u32 list;
+    /** Matrix address. @behavior Drawing MUST load it first. */
     u32 matrix;
+    /** Auxiliary address, the lights of the mesh. @behavior Lighting setup MUST read it. */
     u32 aux;
+    /** Vertex address. @behavior Drawing MUST bind it as a segment. */
     u32 vertices;
+    /** Texture scale in S. @behavior Texture setup MUST apply it. */
     u16 scaleS;
+    /** Texture scale in T. @behavior Texture setup MUST apply it. */
     u16 scaleT;
+    /** Set when addresses are segmented. @behavior Drawing MUST choose the address form by it. */
     s32 segmented;
-    s32 unused;
+    s32 pad;
+    /** Next mesh of the group. @behavior MUST be null at the end. */
     struct Mesh *next;
 };
 
@@ -61,11 +71,28 @@ typedef struct Mesh Mesh;
 
 struct Material18;
 /**
- * @behavior Partial material record exposing the flag word and the alpha byte used when blending a model group.
+ * Material record of a model group.
+ *
+ * @behavior Drawing reads the flag word and the alpha byte when it blends the group.
  */
 struct Material18 {
+    /** Material flag bits. @behavior Bits 0x2000 and 0x4000 MUST select tiled and deferred drawing. */
     u32 flags;
-    char pad4[0x13];
+    /** Render mode of the material. @behavior Blending MUST leave it unchanged. */
+    s16 renderMode;
+    /** Node type of the material. @behavior Blending MUST leave it unchanged. */
+    u8 nodeType;
+    /** Texture frame last loaded. @behavior Texture setup MUST own it. */
+    u8 lastTextureFrame;
+    /** Texture set resource. @behavior MAY be zero. */
+    s32 texture;
+    /** Size of the texture set. @behavior Blending MUST leave it unchanged. */
+    u32 textureSetSize;
+    /** Primary RGBA color. @behavior Blending MUST leave it unchanged. */
+    u8 primaryColor[4];
+    /** Red, green and blue of the secondary color. @behavior Blending MUST leave them unchanged. */
+    u8 secondaryColor[3];
+    /** Alpha of the secondary color. @behavior Blended drawing MUST use it as the primitive alpha. */
     u8 alpha;
 };
 
@@ -74,42 +101,80 @@ typedef struct Material18 Material18;
 
 struct Group18;
 /**
- * @behavior Model geometry group holding a render mode, its material, the list of meshes and the next group link.
+ * Model geometry group with a render mode, its material, its meshes and its links.
+ *
+ * @behavior The material group list draws each group in list order.
  */
 struct Group18 {
-    char pad0[3];
+    /** Upper bytes of the group key. @behavior Drawing MUST NOT read them.
+     *  @readers Geometry_DrawMaterialGroups */
+    u8 keyUpperBytes[3];
+    /** Render pass, the low byte of the key. @behavior Material setup MUST receive it. */
     s8 mode;
+    /** Material of the group. @behavior MUST NOT be null. */
     struct Material18 *material;
+    /** First mesh of the group. @behavior MAY be null for an empty group. */
     struct Mesh *meshes;
-    char padc[8];
+    /** Last mesh of the group. @behavior Grouping MUST append after it. */
+    struct Mesh *meshTail;
+    /** Previous group. @behavior MAY be null at the front. */
+    struct Group18 *previous;
+    /** Next group. @behavior Deferred drawing MAY relink it. */
     struct Group18 *next;
 };
 
 struct GeometryModelInstanceEntry;
 /**
- * @behavior Queued model instance holding a data pointer, model parameters, two source half words and the next entry link.
+ * Queued model instance waiting in a material group.
+ *
+ * @behavior Carries the display list data and parameters of one instance until the batch is drawn.
  */
 struct GeometryModelInstanceEntry {
+    /** Display list of the instance. @behavior Drawing MUST call it. */
     s32 *data;
+    /** First model parameter, the matrix. @behavior Drawing MUST load it. */
     s32 modelParamFirst;
+    /** Second model parameter, the lights. @behavior Lighting setup MUST read it. */
     s32 modelParamSecond;
+    /** Third model parameter, the vertices. @behavior Drawing MUST bind it. */
     s32 modelParamThird;
+    /** Texture scale in S from the material. @behavior Grouping MUST copy it. */
     u16 sourceHalfFirst;
+    /** Texture scale in T from the material. @behavior Grouping MUST copy it. */
     u16 sourceHalfSecond;
+    /** Segmented address flag. @behavior Drawing MUST choose the address form by it. */
     s32 modelParamFourth;
-    s32 reservedWord;
+    s32 pad;
+    /** Next queued instance. @behavior MUST be null at the end. */
     struct GeometryModelInstanceEntry *next;
 };
 
 struct ResourceSource;
 /**
- * @behavior Resource source record holding flags, an identifier and two half words copied into model instance entries.
+ * Material read while model instances are grouped.
+ *
+ * @behavior Supplies the group key and the texture scales of each queued instance.
  */
 struct ResourceSource {
+    /** Material flag bits. @behavior Bits 0x700 MUST place the group in the translucent tree. */
     s32 flags;
+    /** Material number. @behavior The group key MUST use it. */
     u16 id;
-    u8 pad6[0x12];
+    /** Node type of the material. @behavior Grouping MUST leave it unchanged. */
+    u8 nodeType;
+    /** Texture frame last loaded. @behavior Grouping MUST leave it unchanged. */
+    u8 lastTextureFrame;
+    /** Texture set resource. @behavior MAY be zero. */
+    s32 texture;
+    /** Size of the texture set. @behavior Grouping MUST leave it unchanged. */
+    u32 textureSetSize;
+    /** Primary RGBA color. @behavior Grouping MUST leave it unchanged. */
+    u8 primaryColor[4];
+    /** Secondary RGBA color. @behavior Grouping MUST leave it unchanged. */
+    u8 secondaryColor[4];
+    /** Texture scale in S. @behavior Grouping MUST copy it to the instance. */
     u16 copiedHalfFirst;
+    /** Texture scale in T. @behavior Grouping MUST copy it to the instance. */
     u16 copiedHalfSecond;
 };
 
@@ -117,16 +182,26 @@ struct GeometryModelInstanceEntry;
 struct NodeGeometryGroupModelInstances;
 struct ResourceSource;
 /**
- * @behavior Tree node keyed by resource that holds the head and tail of its model instance list, with prev, next, left and right links.
+ * Tree node keyed by material that holds the list of queued model instances.
+ *
+ * @behavior Groups instances of one material so they draw with one state setup.
  */
 struct NodeGeometryGroupModelInstances {
+    /** Material number and pass. @behavior Tree order MUST follow it. */
     u32 key;
+    /** Material of the group. @behavior MUST match the key. */
     struct ResourceSource *source;
+    /** First queued instance. @behavior MAY be null. */
     struct GeometryModelInstanceEntry *head;
+    /** Last queued instance. @behavior New instances MUST append after it. */
     struct GeometryModelInstanceEntry *tail;
+    /** Previous group in list order. @behavior MAY be null at the front. */
     struct NodeGeometryGroupModelInstances *prev;
+    /** Next group in list order. @behavior MAY be null at the back. */
     struct NodeGeometryGroupModelInstances *next;
+    /** Left child of the search tree. @behavior Keys under it MUST be smaller. */
     struct NodeGeometryGroupModelInstances *left;
+    /** Right child of the search tree. @behavior Keys under it MUST be larger. */
     struct NodeGeometryGroupModelInstances *right;
 };
 

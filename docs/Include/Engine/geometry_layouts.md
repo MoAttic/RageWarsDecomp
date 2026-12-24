@@ -18,7 +18,7 @@ Material record used to set up the graphics state for a mesh.
 
 Behavior:
 
-- Holds the flags, the cached texture index, the texture resource, the primitive and environment colors and the S and T texture masks.
+- Geometry_SetupMaterial reads it and caches the texture frame in it.
 
 ## Functions
 

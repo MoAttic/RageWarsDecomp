@@ -3,32 +3,54 @@
 #include "types.h"
 #include "Common/sharedplayer.h"
 /**
- * @behavior Holds section zero of packed and expanded mesh resources: texture id, flags, render mode, colors and texture size.
+ * Section zero of a packed mesh material, named after the original CROMSection record.
+ *
+ * @behavior Rumble_ExpandMeshMaterial MUST expand it into a MeshMaterial.
  */
 typedef struct CROMSection {
+    /** Id of the texture set. @behavior A value of -1 MUST mean no texture. */
     s32 textureId;
+    /** Material flag bits. @behavior Flag 0x40 MUST set the low render mode bit. */
     s32 flags;
+    /** Material number. @behavior The expansion MUST double it. */
     u16 renderMode;
+    /** Node type of the material. @behavior The expansion MUST copy it. */
     u8 mode;
-    u8 reservedB;
+    u8 pad;
+    /** Primary RGBA color. @behavior The expansion MUST copy it. */
     u8 primaryColor[4];
+    /** Secondary RGBA color. @behavior The expansion MUST copy it. */
     u8 secondaryColor[4];
+    /** Texture width multiplier. @behavior The expansion MUST copy it. */
     u16 width;
+    /** Texture height multiplier. @behavior The expansion MUST copy it. */
     u16 height;
 } CROMSection;
 /**
- * @behavior Holds one mesh material with its flags, render mode, texture pointer, primary and secondary colors and texture size.
+ * Runtime material of a mesh, named after the original CGameSection record.
+ *
+ * @behavior Drawing reads its flags, render mode, texture and colors to set the graphics state.
  */
 typedef struct MeshMaterial {
+    /** Material flag bits. @behavior Drawing MUST test them for the texture and blend setup. */
     s32 flags;
+    /** Render mode derived from the material number. @behavior Bit 0 MUST follow flag 0x40. */
     s16 renderMode;
+    /** Node type of the material. @behavior Drawing MUST select its passes by it. */
     u8 mode;
-    u8 unusedAfterMode;
+    /** Texture frame last loaded. @behavior Texture setup MUST reload when it changes. */
+    u8 lastTextureFrame;
+    /** Texture set resource. @behavior A null value MUST mean an untextured material. */
     s32 texture;
-    u8 reservedC[4];
+    /** Size of the texture set. @behavior Texture lookup MUST set it with the resource. */
+    u32 textureSetSize;
+    /** Primary RGBA color. @behavior Drawing MUST use it as the primitive color. */
     u8 primaryColor[4];
+    /** Secondary RGBA color. @behavior Drawing MUST use it as the environment color. */
     u8 secondaryColor[4];
+    /** Texture width multiplier. @behavior Drawing MUST scale the S coordinate by it. */
     u16 width;
+    /** Texture height multiplier. @behavior Drawing MUST scale the T coordinate by it. */
     u16 height;
 } MeshMaterial;
 
