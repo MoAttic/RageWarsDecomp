@@ -1679,7 +1679,7 @@ Behavior:
 ### struct RestPlayerDispatchPlayerSettingsEventDataVariant2
 
 ```c
-struct RestPlayerDispatchPlayerSettingsEventDataVariant2
+struct RestPlayerDispatchPlayerSettingsEventDataVariant2 (typedef __attribute__)
 ```
 
 Second layout of the player settings event handlers.
@@ -2102,11 +2102,13 @@ Behavior:
 struct Ovldat10EncodedWordsBlock14RestLayout
 ```
 
-Linker records of block 14 of the tenth overlay data.
+Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
 
 Behavior:
 
-- The overlay linker records are read as line increments and patches in this block.
+- Results_FillSelectedPlayerWeaponRows and CMenuProfile_CountReadyConnectedPlayers add a multiple of the player settings stride to the record address and read the fields of the matching player through this layout.
+
+Note: The type and the field names record41_line_inc_opcode and record49_patch_opcode are historical; the bytes are game settings, not linker records.
 
 ### struct Ovldat10EncodedWordsBlock3Layout
 

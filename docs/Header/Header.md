@@ -2221,7 +2221,7 @@ Page: [rest_source_records](../Include/Data/rest_source_records.md)
 - [rest_source_records struct RestDecimalPowersPool793](../Include/Data/rest_source_records.md#struct-restdecimalpowerspool793): Decimal powers table with a prefix and tail.
 - [rest_source_records struct Ovldat10EncodedWordsBlock17AfterLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17afterlayout): Linker records that follow the block 17 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock17MidLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock17midlayout): Linker records in the middle of block 17 of the tenth overlay data.
-- [rest_source_records struct Ovldat10EncodedWordsBlock14RestLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock14restlayout): Linker records of block 14 of the tenth overlay data.
+- [rest_source_records struct Ovldat10EncodedWordsBlock14RestLayout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock14restlayout): Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
 - [rest_source_records struct Ovldat10EncodedWordsBlock3Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock3layout): Linker records of block 3 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock4Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock4layout): Linker records of block 4 of the tenth overlay data.
 - [rest_source_records struct Ovldat10EncodedWordsBlock8Layout](../Include/Data/rest_source_records.md#struct-ovldat10encodedwordsblock8layout): Linker records of block 8 of the tenth overlay data.

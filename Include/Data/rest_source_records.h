@@ -2021,15 +2021,22 @@ typedef char GMenuboxcornersOurclevelTextWords1LayoutSizeCheck[sizeof(GMenuboxco
  * @behavior Menu text drawing reads the style's kind, size, spacing, colors and shadow color from this record.
  */
 typedef struct MenuFontStyleRecord {
+    /** Text render mode. @behavior Selects the texture tile setup before the string is drawn. */
     s32 kind;
+    /** Character cell width. @behavior Text measuring sizes a font cell item from it. */
     float width;
+    /** Character cell height. @behavior Text measuring sizes a font cell item from it. */
     float height;
+    /** Horizontal text scale. @behavior Scaled by the reference viewport width when drawn. */
     float scaleX;
+    /** Vertical text scale. @behavior Scaled by the reference viewport height when drawn. */
     float scaleY;
+    /** Drop shadow offset. @behavior Applied to both shadow axes; zero draws no offset. */
     u8 shadowOffset;
+    /** Text color. @behavior Red, green and blue of the glyphs before the fade scale. */
     u8 textColor[3];
+    /** Shadow color. @behavior Red, green and blue of the drop shadow before the fade scale. */
     u8 shadowColor[3];
-    u8 alignmentPadding;
 } MenuFontStyleRecord;
 typedef char MenuFontStyleRecordSizeCheck[sizeof(MenuFontStyleRecord) == 28 ? 1 : -1];
 
@@ -2191,8 +2198,12 @@ typedef char RestMenuDispatchSettingsTableEventDataVariant2SizeCheck[sizeof(Rest
  * @behavior The player settings screen reads its handler rows and the alternate handler rows from this block.
  */
 typedef struct RestPlayerDispatchPlayerSettingsEventData {
+    /** Main handler rows. @behavior Nine event rows and the zero row that ends the table. */
     EventHandlerRecord playerSettingsHandlers[10];
+    /** Alternate handler rows. @behavior Eight event rows and the zero row that ends the table. */
     EventHandlerRecord alternatePlayerSettingsHandlers[9];
+    /* Word after the last table that rounds the block to 8 bytes. It holds the leftover value 9 in the German ROM,
+     * so alignment alone cannot rebuild it; no code reads it. */
     u32 alignmentPadding;
 } RestPlayerDispatchPlayerSettingsEventData;
 typedef char RestPlayerDispatchPlayerSettingsEventDataSizeCheck[sizeof(RestPlayerDispatchPlayerSettingsEventData) == 232 ? 1 : -1];
@@ -2202,10 +2213,11 @@ typedef char RestPlayerDispatchPlayerSettingsEventDataSizeCheck[sizeof(RestPlaye
  * @behavior The player settings screen reads its handler rows and the alternate handler rows from this block.
  */
 typedef struct RestPlayerDispatchPlayerSettingsEventDataVariant2 {
+    /** Main handler rows. @behavior Nine event rows and the zero row that ends the table. */
     EventHandlerRecord playerSettingsHandlers[10];
+    /** Alternate handler rows. @behavior Eight event rows and the zero row that ends the table. */
     EventHandlerRecord alternatePlayerSettingsHandlers[9];
-    u32 alignmentPadding;
-} RestPlayerDispatchPlayerSettingsEventDataVariant2;
+} __attribute__((aligned(8))) RestPlayerDispatchPlayerSettingsEventDataVariant2;
 typedef char RestPlayerDispatchPlayerSettingsEventDataVariant2SizeCheck[sizeof(RestPlayerDispatchPlayerSettingsEventDataVariant2) == 232 ? 1 : -1];
 
 /**
@@ -2546,14 +2558,50 @@ typedef char RestsmpEventHandlerTablesLayout880SizeCheck[sizeof(RestsmpEventHand
  * @behavior Each widget kind reads its event table from here, which ends with a zero row and is padded to 16 bytes.
  */
 typedef struct RestsmpEventHandlerTablesLayout881 {
-    /* Each SMP widget kind's event table ends with a zero record and is padded to 16 bytes with stale words. */
-    struct { EventHandlerRecord handlers[3]; u32 alignmentFill[3]; } frameAnimHandlers;
-    struct { EventHandlerRecord handlers[3]; u32 alignmentFill[3]; } flickerHandlers;
-    struct { EventHandlerRecord handlers[3]; u32 alignmentFill[3]; } sliderFadeHandlers;
-    struct { EventHandlerRecord handlers[9]; u32 alignmentFill; } sliderListHandlers;
-    struct { EventHandlerRecord handlers[7]; u32 alignmentFill[3]; } buttonListHandlers;
-    struct { EventHandlerRecord handlers[5]; u32 alignmentFill; } buttonHandlers;
-    struct { EventHandlerRecord handlers[9]; u32 alignmentFill; } overlayHandlers;
+    /* Each SMP widget kind's table ends with a zero record and is filled to 16 bytes. The fill words hold leftover
+     * nonzero ROM values in some builds and no code reads them, so alignment alone cannot rebuild them. */
+    /** Event table of the frame animation widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[3];
+        u32 alignmentFill[3];
+    } frameAnimHandlers;
+    /** Event table of the flicker widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[3];
+        u32 alignmentFill[3];
+    } flickerHandlers;
+    /** Event table of the slider fade widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[3];
+        u32 alignmentFill[3];
+    } sliderFadeHandlers;
+    /** Event table of the slider list widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[9];
+        u32 alignmentFill;
+    } sliderListHandlers;
+    /** Event table of the button list widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[7];
+        u32 alignmentFill[3];
+    } buttonListHandlers;
+    /** Event table of the button widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[5];
+        u32 alignmentFill;
+    } buttonHandlers;
+    /** Event table of the overlay widget. @behavior Scanned in order up to the row with a null handler. */
+    struct {
+        /** Handler rows. @behavior The last row is zero. */
+        EventHandlerRecord handlers[9];
+        u32 alignmentFill;
+    } overlayHandlers;
 } RestsmpEventHandlerTablesLayout881;
 typedef char RestsmpEventHandlerTablesLayout881SizeCheck[sizeof(RestsmpEventHandlerTablesLayout881) == 528 ? 1 : -1];
 
@@ -2899,428 +2947,24 @@ typedef struct Ovldat10EncodedWordsBlock17MidLayout {
 } Ovldat10EncodedWordsBlock17MidLayout;
 
 /**
- * Linker records of block 14 of the tenth overlay data.
- * @behavior The overlay linker records are read as line increments and patches in this block.
+ * Byte view laid over g_gameSettings, the Shared_Game record, to reach player settings by fixed offset.
+ * @behavior Results_FillSelectedPlayerWeaponRows and CMenuProfile_CountReadyConnectedPlayers add a multiple of the
+ * player settings stride to the record address and read the fields of the matching player through this layout.
+ * @note The type and the field names record41_line_inc_opcode and record49_patch_opcode are historical; the bytes
+ * are game settings, not linker records.
  */
 typedef struct Ovldat10EncodedWordsBlock14RestLayout {
-    u8 record0_line_inc_opcode;
-    u8 record0_line_inc_offsetLE[2];
-    u8 record0_line_inc_deltaLE;
-    u8 record1_patch_opcode;
-    u8 record1_patch_relocationKind;
-    u8 record1_patch_offsetLE[2];
-    u8 record1_patch_expression[9];
-    u8 record2_patch_opcode;
-    u8 record2_patch_relocationKind;
-    u8 record2_patch_offsetLE[2];
-    u8 record2_patch_expression[9];
-    u8 record3_line_inc_opcode;
-    u8 record3_line_inc_offsetLE[2];
-    u8 record4_line_inc_opcode;
-    u8 record4_line_inc_offsetLE[2];
-    u8 record4_line_inc_deltaLE;
-    u8 record5_patch_opcode;
-    u8 record5_patch_relocationKind;
-    u8 record5_patch_offsetLE[2];
-    u8 record5_patch_expression[3];
-    u8 record6_line_inc_opcode;
-    u8 record6_line_inc_offsetLE[2];
-    u8 record6_line_inc_deltaLE;
-    u8 record7_line_inc_opcode;
-    u8 record7_line_inc_offsetLE[2];
-    u8 record7_line_inc_deltaLE;
-    u8 record8_line_inc_opcode;
-    u8 record8_line_inc_offsetLE[2];
-    u8 record8_line_inc_deltaLE;
-    u8 record9_patch_opcode;
-    u8 record9_patch_relocationKind;
-    u8 record9_patch_offsetLE[2];
-    u8 record9_patch_expression[9];
-    u8 record10_line_inc_opcode;
-    u8 record10_line_inc_offsetLE[2];
-    u8 record10_line_inc_deltaLE;
-    u8 record11_line_inc_opcode;
-    u8 record11_line_inc_offsetLE[2];
-    u8 record12_line_inc_opcode;
-    u8 record12_line_inc_offsetLE[2];
-    u8 record12_line_inc_deltaLE;
-    u8 record13_line_inc_opcode;
-    u8 record13_line_inc_offsetLE[2];
-    u8 record13_line_inc_deltaLE;
-    u8 record14_line_inc_opcode;
-    u8 record14_line_inc_offsetLE[2];
-    u8 record14_line_inc_deltaLE;
-    u8 record15_line_inc_opcode;
-    u8 record15_line_inc_offsetLE[2];
-    u8 record16_line_inc_opcode;
-    u8 record16_line_inc_offsetLE[2];
-    u8 record16_line_inc_deltaLE;
-    u8 record17_patch_opcode;
-    u8 record17_patch_relocationKind;
-    u8 record17_patch_offsetLE[2];
-    u8 record17_patch_expression[9];
-    u8 record18_patch_opcode;
-    u8 record18_patch_relocationKind;
-    u8 record18_patch_offsetLE[2];
-    u8 record18_patch_expression[9];
-    u8 record19_patch_opcode;
-    u8 record19_patch_relocationKind;
-    u8 record19_patch_offsetLE[2];
-    u8 record19_patch_expression[9];
-    u8 record20_patch_opcode;
-    u8 record20_patch_relocationKind;
-    u8 record20_patch_offsetLE[2];
-    u8 record20_patch_expression[9];
-    u8 record21_patch_opcode;
-    u8 record21_patch_relocationKind;
-    u8 record21_patch_offsetLE[2];
-    u8 record21_patch_expression[9];
-    u8 record22_patch_opcode;
-    u8 record22_patch_relocationKind;
-    u8 record22_patch_offsetLE[2];
-    u8 record22_patch_expression[3];
-    u8 record23_line_inc_opcode;
-    u8 record23_line_inc_offsetLE[2];
-    u8 record23_line_inc_deltaLE;
-    u8 record24_line_inc_opcode;
-    u8 record24_line_inc_offsetLE[2];
-    u8 record25_patch_opcode;
-    u8 record25_patch_relocationKind;
-    u8 record25_patch_offsetLE[2];
-    u8 record25_patch_expression[9];
-    u8 record26_patch_opcode;
-    u8 record26_patch_relocationKind;
-    u8 record26_patch_offsetLE[2];
-    u8 record26_patch_expression[9];
-    u8 record27_patch_opcode;
-    u8 record27_patch_relocationKind;
-    u8 record27_patch_offsetLE[2];
-    u8 record27_patch_expression[3];
-    u8 record28_patch_opcode;
-    u8 record28_patch_relocationKind;
-    u8 record28_patch_offsetLE[2];
-    u8 record28_patch_expression[3];
-    u8 record29_patch_opcode;
-    u8 record29_patch_relocationKind;
-    u8 record29_patch_offsetLE[2];
-    u8 record29_patch_expression[3];
-    u8 record30_line_inc_opcode;
-    u8 record30_line_inc_offsetLE[2];
-    u8 record30_line_inc_deltaLE;
-    u8 record31_patch_opcode;
-    u8 record31_patch_relocationKind;
-    u8 record31_patch_offsetLE[2];
-    u8 record31_patch_expression[3];
-    u8 record32_line_inc_opcode;
-    u8 record32_line_inc_offsetLE[2];
-    u8 record33_line_inc_opcode;
-    u8 record33_line_inc_offsetLE[2];
-    u8 record33_line_inc_deltaLE;
-    u8 record34_line_inc_opcode;
-    u8 record34_line_inc_offsetLE[2];
-    u8 record34_line_inc_deltaLE;
-    u8 record35_patch_opcode;
-    u8 record35_patch_relocationKind;
-    u8 record35_patch_offsetLE[2];
-    u8 record35_patch_expression[9];
-    u8 record36_line_inc_opcode;
-    u8 record36_line_inc_offsetLE[2];
-    u8 record36_line_inc_deltaLE;
-    u8 record37_patch_opcode;
-    u8 record37_patch_relocationKind;
-    u8 record37_patch_offsetLE[2];
-    u8 record37_patch_expression[9];
-    u8 record38_line_inc_opcode;
-    u8 record38_line_inc_offsetLE[2];
-    u8 record39_line_inc_opcode;
-    u8 record39_line_inc_offsetLE[2];
-    u8 record39_line_inc_deltaLE;
-    u8 record40_line_inc_opcode;
-    u8 record40_line_inc_offsetLE[2];
-    u8 record40_line_inc_deltaLE;
+    /* Game header, default player record and the first player's results fields, laid out by Shared_Game. No read
+     * goes through this layout. */
+    u8 pad[0x11C];
+    /** Owned flag of weapon 0 of the first player. @behavior The results weapon menu reads it as the base of the owned weapon flags; a value of 1 lists the weapon. */
     u8 record41_line_inc_opcode;
-    u8 record41_line_inc_offsetLE[2];
-    u8 record41_line_inc_deltaLE;
-    u8 record42_line_inc_opcode;
-    u8 record42_line_inc_offsetLE[2];
-    u8 record42_line_inc_deltaLE;
-    u8 record43_line_inc_opcode;
-    u8 record43_line_inc_offsetLE[2];
-    u8 record43_line_inc_deltaLE;
-    u8 record44_patch_opcode;
-    u8 record44_patch_relocationKind;
-    u8 record44_patch_offsetLE[2];
-    u8 record44_patch_expression[3];
-    u8 record45_line_inc_opcode;
-    u8 record45_line_inc_offsetLE[2];
-    u8 record45_line_inc_deltaLE;
-    u8 record46_line_inc_opcode;
-    u8 record46_line_inc_offsetLE[2];
-    u8 record46_line_inc_deltaLE;
-    u8 record47_patch_opcode;
-    u8 record47_patch_relocationKind;
-    u8 record47_patch_offsetLE[2];
-    u8 record47_patch_expression[9];
-    u8 record48_line_inc_opcode;
-    u8 record48_line_inc_offsetLE[2];
-    u8 record48_line_inc_deltaLE;
+    /** Owned flags of weapons 1 to 21. @readers Results_FillSelectedPlayerWeaponRows */
+    u8 remainingWeaponFlags[21];
+    /** Level each owned item is equipped at. @behavior Indexed by weapon id, as in the player settings record. */
+    u8 loadoutLevels[22];
+    /** Enabled flag of the first player slot. @behavior A connected controller with a zero flag makes the ready player count zero. */
     u8 record49_patch_opcode;
-    u8 record49_patch_relocationKind;
-    u8 record49_patch_offsetLE[2];
-    u8 record49_patch_expression[9];
-    u8 record50_line_inc_opcode;
-    u8 record50_line_inc_offsetLE[2];
-    u8 record50_line_inc_deltaLE;
-    u8 record51_patch_opcode;
-    u8 record51_patch_relocationKind;
-    u8 record51_patch_offsetLE[2];
-    u8 record51_patch_expression[9];
-    u8 record52_patch_opcode;
-    u8 record52_patch_relocationKind;
-    u8 record52_patch_offsetLE[2];
-    u8 record52_patch_expression[9];
-    u8 record53_line_inc_opcode;
-    u8 record53_line_inc_offsetLE[2];
-    u8 record53_line_inc_deltaLE;
-    u8 record54_patch_opcode;
-    u8 record54_patch_relocationKind;
-    u8 record54_patch_offsetLE[2];
-    u8 record54_patch_expression[9];
-    u8 record55_line_inc_opcode;
-    u8 record55_line_inc_offsetLE[2];
-    u8 record56_line_set_opcode;
-    u8 record56_line_set_offsetLE[2];
-    u8 record56_line_set_lineLE[4];
-    u8 record57_patch_opcode;
-    u8 record57_patch_relocationKind;
-    u8 record57_patch_offsetLE[2];
-    u8 record57_patch_expression[9];
-    u8 record58_line_inc_opcode;
-    u8 record58_line_inc_offsetLE[2];
-    u8 record58_line_inc_deltaLE;
-    u8 record59_patch_opcode;
-    u8 record59_patch_relocationKind;
-    u8 record59_patch_offsetLE[2];
-    u8 record59_patch_expression[9];
-    u8 record60_patch_opcode;
-    u8 record60_patch_relocationKind;
-    u8 record60_patch_offsetLE[2];
-    u8 record60_patch_expression[9];
-    u8 record61_patch_opcode;
-    u8 record61_patch_relocationKind;
-    u8 record61_patch_offsetLE[2];
-    u8 record61_patch_expression[3];
-    u8 record62_patch_opcode;
-    u8 record62_patch_relocationKind;
-    u8 record62_patch_offsetLE[2];
-    u8 record62_patch_expression[3];
-    u8 record63_patch_opcode;
-    u8 record63_patch_relocationKind;
-    u8 record63_patch_offsetLE[2];
-    u8 record63_patch_expression[3];
-    u8 record64_line_inc_opcode;
-    u8 record64_line_inc_offsetLE[2];
-    u8 record64_line_inc_deltaLE;
-    u8 record65_patch_opcode;
-    u8 record65_patch_relocationKind;
-    u8 record65_patch_offsetLE[2];
-    u8 record65_patch_expression[9];
-    u8 record66_patch_opcode;
-    u8 record66_patch_relocationKind;
-    u8 record66_patch_offsetLE[2];
-    u8 record66_patch_expression[9];
-    u8 record67_patch_opcode;
-    u8 record67_patch_relocationKind;
-    u8 record67_patch_offsetLE[2];
-    u8 record67_patch_expression[3];
-    u8 record68_patch_opcode;
-    u8 record68_patch_relocationKind;
-    u8 record68_patch_offsetLE[2];
-    u8 record68_patch_expression[3];
-    u8 record69_patch_opcode;
-    u8 record69_patch_relocationKind;
-    u8 record69_patch_offsetLE[2];
-    u8 record69_patch_expression[3];
-    u8 record70_line_inc_opcode;
-    u8 record70_line_inc_offsetLE[2];
-    u8 record70_line_inc_deltaLE;
-    u8 record71_line_inc_opcode;
-    u8 record71_line_inc_offsetLE[2];
-    u8 record72_line_inc_opcode;
-    u8 record72_line_inc_offsetLE[2];
-    u8 record72_line_inc_deltaLE;
-    u8 record73_line_inc_opcode;
-    u8 record73_line_inc_offsetLE[2];
-    u8 record73_line_inc_deltaLE;
-    u8 record74_patch_opcode;
-    u8 record74_patch_relocationKind;
-    u8 record74_patch_offsetLE[2];
-    u8 record74_patch_expression[9];
-    u8 record75_patch_opcode;
-    u8 record75_patch_relocationKind;
-    u8 record75_patch_offsetLE[2];
-    u8 record75_patch_expression[9];
-    u8 record76_line_inc_opcode;
-    u8 record76_line_inc_offsetLE[2];
-    u8 record77_patch_opcode;
-    u8 record77_patch_relocationKind;
-    u8 record77_patch_offsetLE[2];
-    u8 record77_patch_expression[9];
-    u8 record78_patch_opcode;
-    u8 record78_patch_relocationKind;
-    u8 record78_patch_offsetLE[2];
-    u8 record78_patch_expression[9];
-    u8 record79_line_inc_opcode;
-    u8 record79_line_inc_offsetLE[2];
-    u8 record80_patch_opcode;
-    u8 record80_patch_relocationKind;
-    u8 record80_patch_offsetLE[2];
-    u8 record80_patch_expression[9];
-    u8 record81_line_inc_opcode;
-    u8 record81_line_inc_offsetLE[2];
-    u8 record81_line_inc_deltaLE;
-    u8 record82_patch_opcode;
-    u8 record82_patch_relocationKind;
-    u8 record82_patch_offsetLE[2];
-    u8 record82_patch_expression[9];
-    u8 record83_line_inc_opcode;
-    u8 record83_line_inc_offsetLE[2];
-    u8 record84_line_inc_opcode;
-    u8 record84_line_inc_offsetLE[2];
-    u8 record84_line_inc_deltaLE;
-    u8 record85_line_inc_opcode;
-    u8 record85_line_inc_offsetLE[2];
-    u8 record85_line_inc_deltaLE;
-    u8 record86_line_inc_opcode;
-    u8 record86_line_inc_offsetLE[2];
-    u8 record86_line_inc_deltaLE;
-    u8 record87_line_inc_opcode;
-    u8 record87_line_inc_offsetLE[2];
-    u8 record88_line_inc_opcode;
-    u8 record88_line_inc_offsetLE[2];
-    u8 record88_line_inc_deltaLE;
-    u8 record89_patch_opcode;
-    u8 record89_patch_relocationKind;
-    u8 record89_patch_offsetLE[2];
-    u8 record89_patch_expression[9];
-    u8 record90_patch_opcode;
-    u8 record90_patch_relocationKind;
-    u8 record90_patch_offsetLE[2];
-    u8 record90_patch_expression[9];
-    u8 record91_patch_opcode;
-    u8 record91_patch_relocationKind;
-    u8 record91_patch_offsetLE[2];
-    u8 record91_patch_expression[9];
-    u8 record92_patch_opcode;
-    u8 record92_patch_relocationKind;
-    u8 record92_patch_offsetLE[2];
-    u8 record92_patch_expression[9];
-    u8 record93_patch_opcode;
-    u8 record93_patch_relocationKind;
-    u8 record93_patch_offsetLE[2];
-    u8 record93_patch_expression[9];
-    u8 record94_patch_opcode;
-    u8 record94_patch_relocationKind;
-    u8 record94_patch_offsetLE[2];
-    u8 record94_patch_expression[3];
-    u8 record95_line_inc_opcode;
-    u8 record95_line_inc_offsetLE[2];
-    u8 record95_line_inc_deltaLE;
-    u8 record96_line_inc_opcode;
-    u8 record96_line_inc_offsetLE[2];
-    u8 record96_line_inc_deltaLE;
-    u8 record97_patch_opcode;
-    u8 record97_patch_relocationKind;
-    u8 record97_patch_offsetLE[2];
-    u8 record97_patch_expression[9];
-    u8 record98_line_inc_opcode;
-    u8 record98_line_inc_offsetLE[2];
-    u8 record99_patch_opcode;
-    u8 record99_patch_relocationKind;
-    u8 record99_patch_offsetLE[2];
-    u8 record99_patch_expression[9];
-    u8 record100_patch_opcode;
-    u8 record100_patch_relocationKind;
-    u8 record100_patch_offsetLE[2];
-    u8 record100_patch_expression[9];
-    u8 record101_line_inc_opcode;
-    u8 record101_line_inc_offsetLE[2];
-    u8 record102_patch_opcode;
-    u8 record102_patch_relocationKind;
-    u8 record102_patch_offsetLE[2];
-    u8 record102_patch_expression[3];
-    u8 record103_line_inc_opcode;
-    u8 record103_line_inc_offsetLE[2];
-    u8 record104_line_inc_opcode;
-    u8 record104_line_inc_offsetLE[2];
-    u8 record104_line_inc_deltaLE;
-    u8 record105_line_inc_opcode;
-    u8 record105_line_inc_offsetLE[2];
-    u8 record105_line_inc_deltaLE;
-    u8 record106_patch_opcode;
-    u8 record106_patch_relocationKind;
-    u8 record106_patch_offsetLE[2];
-    u8 record106_patch_expression[3];
-    u8 record107_line_inc_opcode;
-    u8 record107_line_inc_offsetLE[2];
-    u8 record107_line_inc_deltaLE;
-    u8 record108_line_inc_opcode;
-    u8 record108_line_inc_offsetLE[2];
-    u8 record108_line_inc_deltaLE;
-    u8 record109_patch_opcode;
-    u8 record109_patch_relocationKind;
-    u8 record109_patch_offsetLE[2];
-    u8 record109_patch_expression[9];
-    u8 record110_line_inc_opcode;
-    u8 record110_line_inc_offsetLE[2];
-    u8 record111_line_inc_opcode;
-    u8 record111_line_inc_offsetLE[2];
-    u8 record112_patch_opcode;
-    u8 record112_patch_relocationKind;
-    u8 record112_patch_offsetLE[2];
-    u8 record112_patch_expression[9];
-    u8 record113_line_inc_opcode;
-    u8 record113_line_inc_offsetLE[2];
-    u8 record113_line_inc_deltaLE;
-    u8 record114_patch_opcode;
-    u8 record114_patch_relocationKind;
-    u8 record114_patch_offsetLE[2];
-    u8 record114_patch_expression[3];
-    u8 record115_line_inc_opcode;
-    u8 record115_line_inc_offsetLE[2];
-    u8 record115_line_inc_deltaLE;
-    u8 record116_patch_opcode;
-    u8 record116_patch_relocationKind;
-    u8 record116_patch_offsetLE[2];
-    u8 record116_patch_expression[9];
-    u8 record117_line_inc_opcode;
-    u8 record117_line_inc_offsetLE[2];
-    u8 record117_line_inc_deltaLE;
-    u8 record118_patch_opcode;
-    u8 record118_patch_relocationKind;
-    u8 record118_patch_offsetLE[2];
-    u8 record118_patch_expression[3];
-    u8 record119_line_inc_opcode;
-    u8 record119_line_inc_offsetLE[2];
-    u8 record119_line_inc_deltaLE;
-    u8 record120_line_inc_opcode;
-    u8 record120_line_inc_offsetLE[2];
-    u8 record120_line_inc_deltaLE;
-    u8 record121_patch_opcode;
-    u8 record121_patch_relocationKind;
-    u8 record121_patch_offsetLE[2];
-    u8 record121_patch_expression[9];
-    u8 record122_patch_opcode;
-    u8 record122_patch_relocationKind;
-    u8 record122_patch_offsetLE[2];
-    u8 record122_patch_expression[9];
-    u8 record123_line_inc_opcode;
-    u8 record123_line_inc_offsetLE[2];
-    u8 record124_patch_opcode;
-    u8 record124_patch_relocationKind;
-    u8 record124_patch_offsetLE[2];
-    u8 record124_patch_expression[9];
-    u8 recordContinuationTail[7];
 } Ovldat10EncodedWordsBlock14RestLayout;
 
 /**
