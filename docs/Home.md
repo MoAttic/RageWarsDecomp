@@ -171,7 +171,7 @@
   - [packed](Include/Common/packed.md): 4 types, 0 functions
   - [packedmeshmaterial](Include/Common/packedmeshmaterial.md): 2 types, 0 functions
   - [pak_enter_player_options](Include/Common/pak_enter_player_options.md): 1 type, 0 functions
-  - [pak_menu](Include/Common/pak_menu.md): 2 types, 0 functions
+  - [pak_menu](Include/Common/pak_menu.md): 1 type, 0 functions
   - [pak_player_panel](Include/Common/pak_player_panel.md): 1 type, 0 functions
   - [pak_profile_load](Include/Common/pak_profile_load.md): 2 types, 0 functions
   - [pak_save_text](Include/Common/pak_save_text.md): 1 type, 6 functions
@@ -323,7 +323,7 @@
   - [menu_createmenufromparameters](Include/Menu/menu_createmenufromparameters.md): 1 type, 0 functions
   - [menu_item_views](Include/Menu/menu_item_views.md): 3 types, 0 functions
   - [option_and_text_layer_views](Include/Menu/option_and_text_layer_views.md): 12 types, 0 functions
-  - [optioneditstate](Include/Menu/optioneditstate.md): 4 types, 0 functions
+  - [optioneditstate](Include/Menu/optioneditstate.md): 3 types, 0 functions
   - [options_types](Include/Menu/options_types.md): 1 type, 0 functions
   - [pak_directory_views](Include/Menu/pak_directory_views.md): 1 type, 0 functions
   - [pak_load](Include/Menu/pak_load.md): 1 type, 13 functions

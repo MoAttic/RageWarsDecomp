@@ -142,13 +142,13 @@ const char k_pakSyncprimarybyteoptionDataTextBytes[5] = "%03d";
 
 #if defined(VERSION_US_REV1)
 /**
- * Edits one field of the selected model record from a debug menu row and shows the new value.
+ * Edits one field of the model record under the player's camera from a debug menu row and shows the new value.
  *
- * @behavior Start opens the next menu instead. Otherwise, for a selected model, it reads the field, steps it by
+ * @behavior Start opens the next menu instead. Otherwise, for the model of the floor polygon under the camera, it reads the field, steps it by
  *    left or right input wrapping within 0 to maximum, stores it and prints it divided by displayDivisor into
  *    the last six label characters. With apply-to-all on, it copies the value into every model record.
  * @param label Menu row whose text shows the value.
- * @param menu Menu state with the controller and the selected object.
+ * @param menu Menu block with the controller and the player.
  * @param third Menu argument passed on to the start press path.
  * @param wrap Field type: 0 byte, 1 int, 2 float.
  * @param fieldOffset Byte offset of the field in the model record.
@@ -158,30 +158,30 @@ const char k_pakSyncprimarybyteoptionDataTextBytes[5] = "%03d";
  * @return 0, or the result of Menu_TryCreateMenu when start was pressed.
  * @hazard The field is addressed by raw byte offset and is not checked against the type or record size.
  */
-s32 Pak_AdjustModelField(OptionEditState *label, OptionEditState *menu, s32 third, s32 wrap, s32 fieldOffset, s32 step, s32 maximum, f32 displayDivisor) {
-    s32 modelIndex;
+s32 Pak_AdjustModelField(MenuBuildEntry *label, MenuBuildState *menu, s32 third, s32 wrap, s32 fieldOffset, s32 step, s32 maximum, f32 displayDivisor) {
+    u16 *floorModel;
     s32 recordIndex;
     s32 modelRecordIndexOrLimit;
-    s32 textAddress;
+    char *text;
     s32 length;
     u8 *fieldAddress;
     s32 fieldValue;
-    OptionEditState *modelOwner;
-    OptionEditState *selectedObject;
+    struct GameplayCamera *camera;
+    Player *player;
     OptionEditContext *modelPack;
     ModelEditRecord *record;
     s32 recordCount;
     fieldValue = 0;
-    if (Control_IsStartPressed(menu->controller) != 0) {
+    if (Control_IsStartPressed((struct Shared_Effect *)menu->input) != 0) {
         return Menu_TryCreateMenu(label, menu, third);
     }
-    selectedObject = menu->selectedObject;
-    if (selectedObject != NULL) {
-        modelOwner = selectedObject->modelOwner;
-        if (modelOwner != NULL) {
-            modelIndex = modelOwner->modelIndex;
-            if (modelIndex != 0) {
-                fieldAddress = Scene_GetModelRecordByIndexPointer(&g_world, modelIndex) + fieldOffset;
+    player = (Player *)menu->player;
+    if (player != NULL) {
+        camera = player->camera;
+        if (camera != NULL) {
+            floorModel = (u16 *)camera->floorPoly;
+            if (floorModel != 0) {
+                fieldAddress = Scene_GetModelRecordByIndexPointer(&g_world, floorModel) + fieldOffset;
                 switch (wrap) { /* irregular */
                 case 0:
                     fieldValue = *fieldAddress;
@@ -200,10 +200,10 @@ s32 Pak_AdjustModelField(OptionEditState *label, OptionEditState *menu, s32 thir
                     *(f32 *)fieldAddress = fieldValue;
                     break;
                 }
-                textAddress = *label->textAddressPointer;
-                length=Menu_CountLineChars(label);
+                text = *(char **)label->table;
+                length=Menu_CountLineChars((struct LayeredText *)label);
                 length-=6;
-                Libc_FormatString(textAddress + length, &g_menuScaledLabelValueFormat, (s32) ((f32) fieldValue / displayDivisor));
+                Libc_FormatString(text + length, &g_menuScaledLabelValueFormat, (s32) ((f32) fieldValue / displayDivisor));
                 if (g_modelEditorApplyToAllRecords != 0) {
                     modelPack = (OptionEditContext *)SetN64_GetPackSection(g_modelEditPack, 0);
                     modelRecordIndexOrLimit = 0;
@@ -1426,11 +1426,11 @@ void Pak_EnterPlayerOptions(PlayerOptionsEntry *player) {
     mask = 0x800000;
     if (g_gameSettings.local != 0) {
         mask = 0xFF7FFFFF;
-        player->actor->mask80 &= mask;
-        player->actor->maskA8 &= mask;
+        player->actor->entries[3].flags &= mask;
+        player->actor->entries[4].flags &= mask;
     } else {
-        player->actor->mask80 |= mask;
-        player->actor->maskA8 |= mask;
+        player->actor->entries[3].flags |= mask;
+        player->actor->entries[4].flags |= mask;
     }
     SoundVoicePool_Pause(SoundVoicePool_GetGlobalState());
 }

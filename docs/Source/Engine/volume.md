@@ -15,21 +15,21 @@ None.
 ### Pak_AdjustModelField
 
 ```c
-s32 Pak_AdjustModelField(OptionEditState *label, OptionEditState *menu, s32 third, s32 wrap, s32 fieldOffset, s32 step, s32 maximum, f32 displayDivisor);
+s32 Pak_AdjustModelField(MenuBuildEntry *label, MenuBuildState *menu, s32 third, s32 wrap, s32 fieldOffset, s32 step, s32 maximum, f32 displayDivisor);
 ```
 
 Pointer hazard: The field is addressed by raw byte offset and is not checked against the type or record size.
 
-Edits one field of the selected model record from a debug menu row and shows the new value.
+Edits one field of the model record under the player's camera from a debug menu row and shows the new value.
 
 Behavior:
 
-- Start opens the next menu instead. Otherwise, for a selected model, it reads the field, steps it by left or right input wrapping within 0 to maximum, stores it and prints it divided by displayDivisor into the last six label characters. With apply-to-all on, it copies the value into every model record.
+- Start opens the next menu instead. Otherwise, for the model of the floor polygon under the camera, it reads the field, steps it by left or right input wrapping within 0 to maximum, stores it and prints it divided by displayDivisor into the last six label characters. With apply-to-all on, it copies the value into every model record.
 
 Parameters:
 
 - `label`: Menu row whose text shows the value.
-- `menu`: Menu state with the controller and the selected object.
+- `menu`: Menu block with the controller and the player.
 - `third`: Menu argument passed on to the start press path.
 - `wrap`: Field type: 0 byte, 1 int, 2 float.
 - `fieldOffset`: Byte offset of the field in the model record.

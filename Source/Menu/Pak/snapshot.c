@@ -1055,7 +1055,7 @@ static __inline__ s32 pakBlockHasSize_snapshotSelectnote(ControllerPakPayload *d
  * @return 1 when a status or note dialog was raised, otherwise 0.
  * @behavior In save and scan flows a profile or snapshot note is read and verified, and any other or unverifiable
  * note is offered for overwrite, its name copied to the dialog text. In load flows only a matching note is read.
- * Reading fills g_pakControllerRecord or a new loaded-note buffer; an empty slot sets menu->state to 20 and
+ * Reading fills g_pakControllerRecord or a new loaded-note buffer; an empty slot sets menu->selected to 20 and
  * re-marks the notes.
  * @note In save and scan flows a corrupt profile or snapshot falls through to the other-note dialog; the load error
  * dialog appears only in load flows.
@@ -1106,7 +1106,7 @@ s32 Snapshot_SelectNote(s32 *selection, Shared_PakMenu *menu) {
     if (g_pakNoteSelectProbesNote != 0) {
         status = Note_ReadNoteInfo(channel, noteIndex, &exists, name, extension, &pages, company, code);
         if ((status == 0) && (exists == 0)) {
-            menu->state = 20;
+            menu->selected = 20;
             Snapshot_MarkSaveNotes(menu);
             return 0;
         }

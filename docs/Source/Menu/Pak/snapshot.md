@@ -428,7 +428,7 @@ Confirm handler for a note row: loads or validates the chosen note according to 
 
 Behavior:
 
-- In save and scan flows a profile or snapshot note is read and verified, and any other or unverifiable note is offered for overwrite, its name copied to the dialog text. In load flows only a matching note is read. Reading fills g_pakControllerRecord or a new loaded-note buffer; an empty slot sets menu->state to 20 and re-marks the notes.
+- In save and scan flows a profile or snapshot note is read and verified, and any other or unverifiable note is offered for overwrite, its name copied to the dialog text. In load flows only a matching note is read. Reading fills g_pakControllerRecord or a new loaded-note buffer; an empty slot sets menu->selected to 20 and re-marks the notes.
 
 Parameters:
 

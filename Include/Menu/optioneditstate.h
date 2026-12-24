@@ -29,28 +29,6 @@ struct OptionsPakAdjustPackedButtonOption {
     s32 value;
 };
 
-struct OptionEditState;
-/**
- * Partial view of the model editor state with its text address, selected object, controller, model index and model owner.
- * @behavior Gives the model editor the object it edits and the controller that edits it.
- */
-struct OptionEditState {
-    char pad0[0x14];
-    /** Address of the shown text. @behavior MUST point at a text slot. */
-    s32 *textAddressPointer;
-    char pad18[0x1C - 0x18];
-    /** Object being edited. @behavior MUST be valid while editing. */
-    struct OptionEditState *selectedObject;
-    /** Controller that edits. @behavior Input MUST be read from it. */
-    s32 controller;
-    char pad24[0x58 - 0x24];
-    /** Model record being edited. @behavior MUST stay below the record count. */
-    s32 modelIndex;
-    char pad5C[0x5DC - 0x5C];
-    /** Owner of the model. @behavior MUST be valid while editing. */
-    struct OptionEditState *modelOwner;
-};
-
 /**
  * One 100-byte model record of the model editor's pack section; the menu edits a field of it by byte position.
  * @behavior Holds the bytes of one model record that the model editor changes in place.
@@ -76,9 +54,6 @@ struct OptionEditContext {
 
 struct OptionEditContext;
 typedef struct OptionEditContext OptionEditContext;
-
-struct OptionEditState;
-typedef struct OptionEditState OptionEditState;
 
 
 

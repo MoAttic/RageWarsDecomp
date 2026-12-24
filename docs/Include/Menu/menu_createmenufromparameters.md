@@ -14,11 +14,15 @@ Source: `Include/Menu/menu_createmenufromparameters.h`
 struct Field
 ```
 
-Partial view of a menu field with its text list at offset 0x14 and its value after it.
+A live menu entry whose text is chosen from a text slot.
 
 Behavior:
 
-- Gives menu creation the strings and value of a field.
+- Gives label callbacks the text slot and the selected choice of the entry.
+
+Invariants:
+
+- The layout is that of the head of MenuBuildEntry.
 
 ## Functions
 

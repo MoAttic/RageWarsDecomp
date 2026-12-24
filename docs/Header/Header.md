@@ -1296,8 +1296,7 @@ Page: [pak_enter_player_options](../Include/Common/pak_enter_player_options.md)
 
 Page: [pak_menu](../Include/Common/pak_menu.md)
 
-- [pak_menu struct PakNotesMenuItem](../Include/Common/pak_menu.md#struct-paknotesmenuitem): No docblock yet.
-- [pak_menu struct Shared_PakMenu](../Include/Common/pak_menu.md#struct-shared_pakmenu): No docblock yet.
+- [pak_menu struct Shared_PakMenu](../Include/Common/pak_menu.md#struct-shared_pakmenu): The menu block of a Controller Pak screen as its callbacks see it.
 
 ## Include/Common/pak_player_panel.h
 
@@ -2983,7 +2982,7 @@ Page: [menu_box](../Include/Menu/menu_box.md)
 
 Page: [menu_createmenufromparameters](../Include/Menu/menu_createmenufromparameters.md)
 
-- [menu_createmenufromparameters struct Field](../Include/Menu/menu_createmenufromparameters.md#struct-field): Partial view of a menu field with its text list at offset 0x14 and its value after it.
+- [menu_createmenufromparameters struct Field](../Include/Menu/menu_createmenufromparameters.md#struct-field): A live menu entry whose text is chosen from a text slot.
 
 ## Include/Menu/menu_item_views.h
 
@@ -3015,7 +3014,6 @@ Page: [option_and_text_layer_views](../Include/Menu/option_and_text_layer_views.
 Page: [optioneditstate](../Include/Menu/optioneditstate.md)
 
 - [optioneditstate struct OptionsPakAdjustPackedButtonOption](../Include/Menu/optioneditstate.md#struct-optionspakadjustpackedbuttonoption): The head of the saved game options, up to the gamma word a packed button row adjusts.
-- [optioneditstate struct OptionEditState](../Include/Menu/optioneditstate.md#struct-optioneditstate): Partial view of the model editor state with its text address, selected object, controller, model index and model owner.
 - [optioneditstate struct ModelEditRecord](../Include/Menu/optioneditstate.md#struct-modeleditrecord): One 100-byte model record of the model editor's pack section; the menu edits a field of it by byte position.
 - [optioneditstate struct OptionEditContext](../Include/Menu/optioneditstate.md#struct-optioneditcontext): The model editor's pack section: the record size, the record count and the records.
 

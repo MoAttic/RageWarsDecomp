@@ -20,18 +20,6 @@ Behavior:
 
 - The row MUST adjust value and leave the earlier options alone.
 
-### struct OptionEditState
-
-```c
-struct OptionEditState
-```
-
-Partial view of the model editor state with its text address, selected object, controller, model index and model owner.
-
-Behavior:
-
-- Gives the model editor the object it edits and the controller that edits it.
-
 ### struct ModelEditRecord
 
 ```c

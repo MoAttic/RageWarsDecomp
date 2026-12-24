@@ -8,29 +8,21 @@ Source: `Include/Common/pak_menu.h`
 
 ## Data
 
-### struct PakNotesMenuItem
-
-```c
-struct PakNotesMenuItem
-```
-
-No docblock yet.
-
-Behavior:
-
-- Holds one 0x28 byte Controller Pak menu item record with its flags word.
-
 ### struct Shared_PakMenu
 
 ```c
 struct Shared_PakMenu
 ```
 
-No docblock yet.
+The menu block of a Controller Pak screen as its callbacks see it.
 
 Behavior:
 
-- Holds the shared menu passed to note enumeration and note selection callbacks, with its state, items, dialog data, player and owner slot.
+- Note enumeration and selection callbacks reach the cursor, entries, follow-up dialog, player and controller through it.
+
+Invariants:
+
+- The layout is that of the head of MenuBuildState.
 
 ## Functions
 
