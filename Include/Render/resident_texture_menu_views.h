@@ -102,7 +102,8 @@ struct ArtsendTextureMenuState {
     u8 alternateTitle; /* +0x0 */
     /** Viewer state. @behavior Initialisation MUST clear it. */
     u8 state; /* +0x1 */
-    s32 pad;
+    /** Word at 0x4. @readers none found; the texture viewer reset and initialisation only clear it. @behavior Meaning unproven. */
+    s32 reservedWord;
     /** Item count, the selection modulus. @behavior MUST NOT be zero. */
     s32 active; /* +0x8: item count, the selection modulus */
     /** Selected row. @behavior MUST stay below the item count. */

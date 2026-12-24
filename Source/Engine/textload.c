@@ -650,7 +650,7 @@ void TextLoad_InitializeArtsendPreviewState(void) {
     object->selectionIndex = 0;
     object->selectionValue = 0;
     object->active = 1;
-    object->pad = 0;
+    object->reservedWord = 0;
     object->titleWasShown = 0;
     object->resource = 0;
     object->textureOverride = 0;
