@@ -14,7 +14,11 @@ Source: `Source/Frontend/equip.c`
 struct EquipEntry
 ```
 
-No docblock yet.
+One choice of an equipment column: its item, resource, kind and label table.
+
+Behavior:
+
+- The equipment screen shows the chosen entry's label in the panel widget.
 
 ## Functions
 

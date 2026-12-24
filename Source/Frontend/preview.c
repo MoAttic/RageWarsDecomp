@@ -5,8 +5,14 @@
 #include "Gobjinst/gameobject_loadmodel.h"
 
 /* unit FRONTEND_DRAWMODELPREVIEW.CPP */
+/**
+ * Head of a cached model info section, up to its actor definition index.
+ * @behavior Preview model matching reads the definition index to compare the model's actor definition.
+ */
 typedef struct FrontendModelHeader {
+    /** Leading bytes of the section, ahead of the definition index. @behavior Preview matching skips them. */
     u8 prefix[28];
+    /** Index of the actor definition of the model. @behavior Definition lookup MUST use it. */
     u16 definitionIndex;
 } FrontendModelHeader;
 /**

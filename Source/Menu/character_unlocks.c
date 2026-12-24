@@ -14,10 +14,22 @@
 #define g_gameSettingsView ((HudStatusShared_Settings *)&g_gameSettings)
 
 #if defined(VERSION_DE)
+/**
+ * Widget resource id of the unlock mark for this language build.
+ * @behavior Unlock refresh MUST use the id of its build.
+ */
 enum { UNLOCK_MARK = 129 };
 #elif defined(VERSION_EU_X)
+/**
+ * Widget resource id of the unlock mark for this language build.
+ * @behavior Unlock refresh MUST use the id of its build.
+ */
 enum { UNLOCK_MARK = 135 };
 #else
+/**
+ * Widget resource id of the unlock mark for this language build.
+ * @behavior Unlock refresh MUST use the id of its build.
+ */
 enum { UNLOCK_MARK = 131 };
 #endif
 
@@ -405,8 +417,14 @@ OverlayScissorRect g_menuPlayerScissorRects[4] = {
 #endif
 
 #if defined(VERSION_US_REV1)
+/**
+ * The selection screen pointer and the first character kind, stored together.
+ * @behavior The screen pointer starts null and the kind starts at 146.
+ */
 struct {
+    /** Selection screen pointer. @behavior MUST start null. */
     void * screen;
+    /** First character kind. @behavior MUST start at 146. */
     s32 firstKind;
 } g_selectionScreenAndInitialKind __attribute__((aligned(4))) = {
     0,

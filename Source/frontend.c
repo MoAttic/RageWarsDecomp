@@ -809,28 +809,42 @@ void Frontend_ApplyVideoMode(void) {
  * @behavior A little endian host MUST keep the low half at the first address.
  */
 typedef union VideoInterval {
-    u32 packed; /* register value */
+    /** The register value. @behavior MUST alias the halves. */
+    u32 packed;
+    /**
+     * A video register word split into its first and last position halves.
+     * @behavior Both halves MUST alias the register value.
+     */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        /** First and last position of the register. @behavior MUST alias the register value. */
         u16 last, first; /* last and first position */
 #else
+        /** First and last position of the register. @behavior MUST alias the register value. */
         u16 first, last; /* first and last position */
 #endif
-    } half; /* the two halves of the register */
+    } half;
 } VideoInterval;
 /**
  * VI horizontal start register, signed first pixel in the high half and last pixel in the low half.
  * @behavior A little endian host MUST keep the low half at the first address.
  */
 typedef union VideoHorizontal {
-    u32 packed; /* register value */
+    /** The register value. @behavior MUST alias the halves. */
+    u32 packed;
+    /**
+     * A video register word split into its signed first pixel and last pixel.
+     * @behavior Both halves MUST alias the register value.
+     */
     struct {
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+        /** Signed first pixel and last pixel of the register. @behavior MUST alias the register value. */
         u32 last : 16; s32 first : 16; /* last pixel, signed first pixel */
 #else
+        /** Signed first pixel and last pixel of the register. @behavior MUST alias the register value. */
         s32 first : 16; u32 last : 16; /* signed first pixel, last pixel */
 #endif
-    } edge; /* the two halves of the register */
+    } edge;
 } VideoHorizontal;
 /* Resizes the selected VI mode (table g_videoModeLabels[g_frontendVideoModeId], copied to g_frontendVideoMode) to width x height around its
  * horizontal and field centres moved by (x, y), shrinks the active area by the borders, rescales X and Y, clamps the
@@ -1369,8 +1383,10 @@ u16 g_setupPreviewPrefix[4] = { 2048, 39, 2048, 40 };
  * @behavior The data MUST keep its position before the preview values.
  */
 struct {
-    s32 index; /* first word of the span */
-    f32 scale; /* second word, a float */
+    /** First word of the span. @behavior MUST lead the span. */
+    s32 index;
+    /** Second word of the span, a float. @behavior MUST follow index. */
+    f32 scale;
 } g_setupPreviewPrefix = { 22, 0.11f };
 #elif defined(VERSION_US)
 char g_setupPreviewPrefix[8] = "_3T\0\0\004";

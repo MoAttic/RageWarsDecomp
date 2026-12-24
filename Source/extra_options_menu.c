@@ -6,6 +6,10 @@
 #if defined(VERSION_EU_X)
 #endif
 #if defined(VERSION_DE)
+/**
+ * Widget resource ids of the German extra options screen.
+ * @behavior German handlers MUST look widgets up by these ids.
+ */
 enum { menuId3ac = 934, menuId3b6 = 944 };
 /**
  * Calls MarkMenuEventHandled, then Menu_ShowExtraOptionsPanel when a field of the object g_extraOptionsScreen points to is clear, or SmpSlider_SetTransitionMode on its first word with 2 and Menu_ApplyExtraOptionFlags otherwise. Returns zero.
@@ -72,7 +76,12 @@ s32 Menu_DispatchExtraOptionsEvent(void *object, s32 event, s32 eventData, s32 e
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Zero initialised storage of the extra options screen pointer.
+ * @behavior The pointer MUST start null.
+ */
 struct {
+    /** The extra options screen. @behavior MUST start null. */
     void * g_extraOptionsScreen;
 } k_MenuOpenoptionskeypadZeroWords __attribute__((aligned(4))) = {
     0
@@ -81,8 +90,14 @@ typedef char k_MenuOpenoptionskeypadZeroWordsSizeCheck[(sizeof(k_MenuOpenoptions
 #endif
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_DE)
+/**
+ * Event handler table of the extra options screen with the word retained after it.
+ * @behavior Events are matched against the rows until the null handler.
+ */
 struct {
+    /** Event rows of the screen. @behavior A null handler MUST end the list. */
     ResidentEventHandlerEntry handlers[6];
+    /** Word retained after the table. @behavior MUST stay in place. */
     u32 retainedRecordWords[1];
 } g_menuOpenOptionsKeypadRecord __attribute__((aligned(4))) = {
     { { 3592, 28, (ResidentEventHandler)(void *)&Menu_UpdateExtraOptionsMenu_Address }, { 3590, 28, (ResidentEventHandler)(void *)&Menu_OpenRuleToggleScreen_Address }, { 3587, 28, (ResidentEventHandler)(void *)&Menu_DestroyExtraOptionsMenu_Address }, { 2, 28, (ResidentEventHandler)(void *)(Menu_UpdateExtraOptionsMenu_Address + 348) }, { 1, 28, (ResidentEventHandler)(void *)(Menu_UpdateExtraOptionsMenu_Address + 164) }, { 0, 0, (ResidentEventHandler)0 } },

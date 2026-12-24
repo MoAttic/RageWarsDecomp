@@ -420,10 +420,14 @@ s32 Menu_CreateEuropeanSettingsPage(void) {
  * @behavior The screen handlers MUST read their widgets from this record while the screen is open.
  */
 typedef struct GameOptionsScreen {
-    void *slider; /* slider widget */
-    void *firstList; /* first option list */
-    void *secondList; /* second option list */
-    s32 state; /* screen state */
+    /** Slider widget. @behavior MUST be created with the screen. */
+    void *slider;
+    /** First option list. @behavior MUST be created with the screen. */
+    void *firstList;
+    /** Second option list. @behavior MUST be created with the screen. */
+    void *secondList;
+    /** State of the screen. @behavior Updates MUST branch on it. */
+    s32 state;
 } GameOptionsScreen;
 /* PAL Frontend_CreateGameOptionsScreen: the list labels come from the per-language tables. */
 /**

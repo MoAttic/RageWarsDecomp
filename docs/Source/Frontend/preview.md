@@ -14,7 +14,11 @@ Source: `Source/Frontend/preview.c`
 struct FrontendModelHeader
 ```
 
-No docblock yet.
+Head of a cached model info section, up to its actor definition index.
+
+Behavior:
+
+- Preview model matching reads the definition index to compare the model's actor definition.
 
 ## Functions
 

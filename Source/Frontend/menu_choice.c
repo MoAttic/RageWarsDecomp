@@ -409,20 +409,38 @@ s32 Frontend_DispatchPlayModeEvent(void *eventTarget, s32 event, s32 itemId, s32
 /* unit FRONTEND.CPP */
 #if defined(VERSION_US)
 /* The US addresses of three callbacks; the other slots keep the older addresses the US data still holds. */
+/**
+ * Retained US data of the menu choice unit: callback addresses, words and short texts.
+ * @behavior The bytes MUST keep their order and place in the image.
+ */
 struct {
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words0[1724];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     float floats1[1];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words2[1];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text3[4];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words4[307];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text5[4];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words6[507];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text7[4];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words8[370];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text9[8];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words10[226];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text11[8];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words12[414];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     char text13[8];
 } g_FrontendMenuChoiceRetainedPointerWords = {
     {

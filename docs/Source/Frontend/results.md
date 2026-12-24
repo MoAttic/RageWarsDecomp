@@ -14,7 +14,11 @@ Source: `Source/Frontend/results.c`
 struct GameOptions
 ```
 
-No docblock yet.
+View of the option block whose byte 5 holds the screen mode.
+
+Behavior:
+
+- Readers use the mode to tell which kind of game is set up.
 
 ## Functions
 

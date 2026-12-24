@@ -39,12 +39,24 @@ const float g_playerResultsRodataFloats[7] = {
  */
 s32 Player_CreateFourPlayerResults(void *window) {
 #if defined(VERSION_DE)
+    /**
+     * Widget resource ids of the four player results screen for this language build.
+     * @behavior Screen creation MUST use them to look up its slot, arrow, title and message widgets.
+     */
     enum { slotResource = 198, leftResource = 204, rightResource = 244,
            titleResource = 201, messageResource = 199 };
 #elif defined(VERSION_EU_X)
+    /**
+     * Widget resource ids of the four player results screen for this language build.
+     * @behavior Screen creation MUST use them to look up its slot, arrow, title and message widgets.
+     */
     enum { slotResource = 204, leftResource = 210, rightResource = 250,
            titleResource = 207, messageResource = 205 };
 #else
+    /**
+     * Widget resource ids of the four player results screen for this language build.
+     * @behavior Screen creation MUST use them to look up its slot, arrow, title and message widgets.
+     */
     enum { slotResource = 200, leftResource = 206, rightResource = 246,
            titleResource = 203, messageResource = 201 };
 #endif
@@ -336,8 +348,14 @@ s32 Player_DrawFourPlayerResults(void *window, void *item, s32 event) {
 }
 
 #if defined(VERSION_US)
+/**
+ * Retained US data holding a text fragment and two words.
+ * @behavior No code of this unit reads it; its bytes MUST stay in place.
+ */
 struct {
+    /** Retained text fragment. @behavior MUST stay in place. */
     char text0[8];
+    /** Retained run of US data. @behavior Its bytes MUST keep their place. */
     unsigned int words1[2];
 } s_mitetText = {
     "RY_MITET",

@@ -385,10 +385,22 @@ int Results_GetWeaponIconValue(int id) {
 #define g_gameSettingsView ((u8 *)&g_gameSettings)
 
 #if defined(VERSION_DE)
+/**
+ * Widget resource ids of the weapon list rows of the trial catalogue for this language build.
+ * @behavior Row lookups MUST use these ids.
+ */
 enum { RESULTS_OPTION_329 = 327, RESULTS_OPTION_331 = 329, RESULTS_OPTION_332 = 330, RESULTS_OPTION_333 = 331, RESULTS_OPTION_334 = 332, RESULTS_OPTION_335 = 333 };
 #elif defined(VERSION_EU_X)
+/**
+ * Widget resource ids of the weapon list rows of the trial catalogue for this language build.
+ * @behavior Row lookups MUST use these ids.
+ */
 enum { RESULTS_OPTION_329 = 333, RESULTS_OPTION_331 = 335, RESULTS_OPTION_332 = 336, RESULTS_OPTION_333 = 337, RESULTS_OPTION_334 = 338, RESULTS_OPTION_335 = 339 };
 #else
+/**
+ * Widget resource ids of the weapon list rows of the trial catalogue for this language build.
+ * @behavior Row lookups MUST use these ids.
+ */
 enum { RESULTS_OPTION_329 = 329, RESULTS_OPTION_331 = 331, RESULTS_OPTION_332 = 332, RESULTS_OPTION_333 = 333, RESULTS_OPTION_334 = 334, RESULTS_OPTION_335 = 335 };
 #endif
 
@@ -779,9 +791,16 @@ void Results_SelectSuggestedTrial(void);
 void Frontend_InitMenuImage(s32 *record, s32 first, s32 second, s32 third, s32 fourth);
 
 /* The option block at g_gameOptions: its byte 5 is the screen mode, also read as g_gameControllerMode elsewhere. */
+/**
+ * View of the option block whose byte 5 holds the screen mode.
+ * @behavior Readers use the mode to tell which kind of game is set up.
+ */
 struct GameOptions {
+    /** Leading word of the option block. @behavior Readers of the mode MUST NOT depend on it. */
     s32 word0;
+    /** Byte ahead of the mode. @behavior Readers of the mode MUST NOT depend on it. */
     u8 byte4;
+    /** Screen mode of the game. @behavior MUST match the controller mode. */
     u8 mode;
 };
 /**
@@ -1148,10 +1167,22 @@ void Results_RefreshTrialCharacterPreview(void) {
    its name phrase 0x6B, its time phrase 0x3F and its time item 0x154; on eu-x 0x157, 0x6C, 0x40 and
    0x15A. eu and eu-x pick the heading and character name strings by language (RES_* above). */
 #if defined(VERSION_DE)
+/**
+ * Widget and phrase ids of the results heading for this language build.
+ * @behavior Heading updates MUST use these ids.
+ */
 enum { HEADING_ITEM = 337, NAME_PHRASE = 107, TIME_PHRASE = 63, TIME_ITEM = 340 };
 #elif defined(VERSION_EU_X)
+/**
+ * Widget and phrase ids of the results heading for this language build.
+ * @behavior Heading updates MUST use these ids.
+ */
 enum { HEADING_ITEM = 343, NAME_PHRASE = 108, TIME_PHRASE = 64, TIME_ITEM = 346 };
 #else
+/**
+ * Widget and phrase ids of the results heading for this language build.
+ * @behavior Heading updates MUST use these ids.
+ */
 enum { HEADING_ITEM = 339, NAME_PHRASE = 105, TIME_PHRASE = 61, TIME_ITEM = 342 };
 #endif
 

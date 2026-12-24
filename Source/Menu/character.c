@@ -9,14 +9,34 @@
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Base menu resource id of the character screen for this language build.
+ * @behavior Screen setup MUST use the id of its build.
+ */
 enum { MENU_RESOURCE = 908 };
 #elif defined(VERSION_EU)
+/**
+ * Base menu resource id of the character screen for this language build.
+ * @behavior Screen setup MUST use the id of its build.
+ */
 enum { MENU_RESOURCE = 914 };
 #elif defined(VERSION_EU_X)
+/**
+ * Base menu resource id of the character screen for this language build.
+ * @behavior Screen setup MUST use the id of its build.
+ */
 enum { MENU_RESOURCE = 918 };
 #elif defined(VERSION_US)
+/**
+ * Base menu resource id of the character screen for this language build.
+ * @behavior Screen setup MUST use the id of its build.
+ */
 enum { MENU_RESOURCE = 914 };
 #elif defined(VERSION_US_REV1)
+/**
+ * Base menu resource id of the character screen for this language build.
+ * @behavior Screen setup MUST use the id of its build.
+ */
 enum { MENU_RESOURCE = 914 };
 #endif
 

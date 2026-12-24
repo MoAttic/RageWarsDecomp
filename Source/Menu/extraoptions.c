@@ -18,18 +18,42 @@
 #include "Ui/Tsmos/Smp/smp_button.h"
 
 #if defined(VERSION_DE)
+/**
+ * Lock widget ids of the four extra option tiers for this language build.
+ * @behavior Lock refresh MUST use these ids.
+ */
 enum { k_extraOptionHighTierLockId = 935, k_extraOptionTopTierLockId = 937, k_extraOptionLowTierLockId = 939, k_extraOptionLowestTierLockId = 942 };
 #elif defined(VERSION_EU_X)
+/**
+ * Lock widget ids of the four extra option tiers for this language build.
+ * @behavior Lock refresh MUST use these ids.
+ */
 enum { k_extraOptionHighTierLockId = 950, k_extraOptionTopTierLockId = 952, k_extraOptionLowTierLockId = 947, k_extraOptionLowestTierLockId = 944 };
 #else
+/**
+ * Lock widget ids of the four extra option tiers for this language build.
+ * @behavior Lock refresh MUST use these ids.
+ */
 enum { k_extraOptionHighTierLockId = 941, k_extraOptionTopTierLockId = 943, k_extraOptionLowTierLockId = 945, k_extraOptionLowestTierLockId = 948 };
 #endif
 
 #if defined(VERSION_DE)
+/**
+ * Widget ids of the number pad for this language build.
+ * @behavior Opening the pad MUST hide the first and label the digits from the second.
+ */
 enum { k_keypadHiddenWidget = 933, k_keypadDigitWidgetBase = 946 };
 #elif defined(VERSION_EU_X)
+/**
+ * Widget ids of the number pad for this language build.
+ * @behavior Opening the pad MUST hide the first and label the digits from the second.
+ */
 enum { k_keypadHiddenWidget = 943, k_keypadDigitWidgetBase = 956 };
 #else
+/**
+ * Widget ids of the number pad for this language build.
+ * @behavior Opening the pad MUST hide the first and label the digits from the second.
+ */
 enum { k_keypadHiddenWidget = 939, k_keypadDigitWidgetBase = 952 };
 #endif
 
@@ -268,7 +292,12 @@ void Menu_AdvanceTextRows(void) {
 #undef ID_CLOSE
 
 #if defined(VERSION_EU)
+/**
+ * Zero initialised storage of the extra options screen pointer.
+ * @behavior The pointer MUST start null.
+ */
 struct {
+    /** The extra options screen. @behavior MUST start null. */
     void * g_extraOptionsScreen;
 } k_MenuOpenoptionskeypadZeroWords __attribute__((aligned(4))) = {
     0
@@ -276,7 +305,12 @@ struct {
 typedef char k_MenuOpenoptionskeypadZeroWordsSizeCheck[(sizeof(k_MenuOpenoptionskeypadZeroWords) == 4) ? 1 : -1];
 #endif
 #if defined(VERSION_EU_X)
+/**
+ * Zero initialised storage of the extra options screen pointer.
+ * @behavior The pointer MUST start null.
+ */
 struct {
+    /** The extra options screen. @behavior MUST start null. */
     void * g_extraOptionsScreen;
 } k_MenuOpenoptionskeypadZeroWords __attribute__((aligned(4))) = {
     0
@@ -284,7 +318,12 @@ struct {
 typedef char k_MenuOpenoptionskeypadZeroWordsSizeCheck[(sizeof(k_MenuOpenoptionskeypadZeroWords) == 4) ? 1 : -1];
 #endif
 #if defined(VERSION_US)
+/**
+ * Zero initialised storage of the extra options screen pointer.
+ * @behavior The pointer MUST start null.
+ */
 struct {
+    /** The extra options screen. @behavior MUST start null. */
     void * g_extraOptionsScreen;
 } k_MenuOpenoptionskeypadZeroWords __attribute__((aligned(4))) = {
     0
@@ -292,7 +331,12 @@ struct {
 typedef char k_MenuOpenoptionskeypadZeroWordsSizeCheck[(sizeof(k_MenuOpenoptionskeypadZeroWords) == 4) ? 1 : -1];
 #endif
 #if defined(VERSION_US_REV1)
+/**
+ * Zero initialised storage of the extra options screen pointer.
+ * @behavior The pointer MUST start null.
+ */
 struct {
+    /** The extra options screen. @behavior MUST start null. */
     void * g_extraOptionsScreen;
 } k_MenuOpenoptionskeypadZeroWords __attribute__((aligned(4))) = {
     0
@@ -301,8 +345,14 @@ typedef char k_MenuOpenoptionskeypadZeroWordsSizeCheck[(sizeof(k_MenuOpenoptions
 #endif
 #if !(defined(VERSION_US) || defined(VERSION_US_REV1))
 #if defined(VERSION_EU)
+/**
+ * Event handler table of the extra options screen with the word retained after it.
+ * @behavior Events are matched against the rows until the null handler.
+ */
 struct {
+    /** Event rows of the screen. @behavior A null handler MUST end the list. */
     ResidentEventHandlerEntry handlers[6];
+    /** Word retained after the table. @behavior MUST stay in place. */
     u32 retainedInstructionWord[1];
 } g_menuOpenOptionsKeypadRecord __attribute__((aligned(4))) = {
     { { 3592, 28, (ResidentEventHandler)(void *)&addrLow_Menu_UpdateExtraOptionsMenu }, { 3590, 28, (ResidentEventHandler)(void *)&addrLow_Menu_OpenRuleToggleScreen }, { 3587, 28, (ResidentEventHandler)(void *)&addrLow_Menu_DestroyExtraOptionsMenu }, { 2, 28, (ResidentEventHandler)(void *)&addrLow_Menu_ConfirmExtraOptions }, { 1, 28, (ResidentEventHandler)(void *)&addrLow_Menu_HandleExtraOptionsChoice }, { 0, 0, (ResidentEventHandler)0 } },
@@ -310,8 +360,14 @@ struct {
 };
 #endif
 #if defined(VERSION_EU_X)
+/**
+ * Event handler table of the extra options screen with the word retained after it.
+ * @behavior Events are matched against the rows until the null handler.
+ */
 struct {
+    /** Event rows of the screen. @behavior A null handler MUST end the list. */
     ResidentEventHandlerEntry handlers[6];
+    /** Word retained after the table. @behavior MUST stay in place. */
     u32 zeroTail[1];
 } g_menuOpenOptionsKeypadRecord __attribute__((aligned(4))) = {
     { { 3592, 28, (ResidentEventHandler)(void *)(g_Selection_DispatchCharacterSelectionEventAddress + 2956) }, { 3590, 28, (ResidentEventHandler)(void *)(g_Selection_DispatchCharacterSelectionEventAddress + 144) }, { 3587, 28, (ResidentEventHandler)(void *)(g_Selection_DispatchCharacterSelectionEventAddress + 2908) }, { 2, 28, (ResidentEventHandler)(void *)(g_Selection_DispatchCharacterSelectionEventAddress + 3264) }, { 1, 28, (ResidentEventHandler)(void *)(g_Selection_DispatchCharacterSelectionEventAddress + 3120) }, { 0, 0, (ResidentEventHandler)0 } },
@@ -332,7 +388,12 @@ ResidentEventHandlerEntry g_MenuOpenoptionskeypadEncodedWords[6] = {
 #endif
 #endif
 #if defined(VERSION_US)
+/**
+ * Retained US bytes that follow the extra options data.
+ * @behavior No code of this unit reads them; they MUST stay in place.
+ */
 struct {
+    /** Retained bytes. @behavior MUST stay in place. */
     u8 retainedEosTagWords[4];
 } g_MenuOpenoptionskeypadTrailingWord __attribute__((aligned(4))) = {
     { 0x75, 0x04, 0x2E, 0x65 }
@@ -567,6 +628,10 @@ s32 Menu_HandleEuxExtraOptionsChoice(void) {
 }
 #endif
 #if defined(VERSION_DE)
+/**
+ * Widget resource ids of the German extra options screen.
+ * @behavior German handlers MUST look widgets up by these ids.
+ */
 enum { menuId3ac = 934, menuId3b6 = 944 };
 /**
  * Confirm-button handler of the extra options screen on DE.

@@ -358,8 +358,10 @@ void Player_InitActorHudState(Player *actor) {
  * @behavior Respawn MUST clear a slot in state 3 or 7 and set its state to -1.
  */
 typedef struct RespawnPair {
-    signed char kind; /* action kind, 0 when cleared */
-    signed char state; /* action state, -1 when free */
+    /** Action kind. @behavior It MUST be 0 when cleared. */
+    signed char kind;
+    /** Action state. @behavior It MUST be -1 when free. */
+    signed char state;
 } RespawnPair;
 #include "Ovlgame/player_layouts.h"
 /**

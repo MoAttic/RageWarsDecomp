@@ -19,10 +19,18 @@
 
 
 
+/**
+ * One choice of an equipment column: its item, resource, kind and label table.
+ * @behavior The equipment screen shows the chosen entry's label in the panel widget.
+ */
 typedef struct EquipEntry {
+    /** Item the entry stands for. @behavior MUST name an equipment item. */
     s32 item;
+    /** Resource of the entry. @behavior MUST be kept with the item. */
     s32 resource;
+    /** Kind of the entry. @behavior MUST be kept with the item. */
     s32 kind;
+    /** Label of the entry per language. @behavior The first element MUST serve builds with one language. */
     s32 *label;
 } EquipEntry;
 
