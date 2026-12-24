@@ -14,8 +14,7 @@ struct Entry190;
 struct Entry190 {
     /** Extra starting health. @behavior Human players MUST add it to their health. */
     s32 value;
-    /** Rest of the profile stride. @behavior Health bonus readers MUST NOT use it. */
-    u8 profileStrideRemainder[0x18C];
+    u8 padAfterValue[0x18c];
 };
 
 struct CacheResourceNode;
@@ -58,37 +57,6 @@ extern void Playerai_SetTrackedRecordValue(struct PlayerHudEffect *record, int n
 
 
 extern float g_playerUndefinedActorHeight;
-
-
-struct GlobalState;
-typedef struct GlobalState GlobalState;
-
-
-struct GlobalState;
-/**
- * Head of a weapon record up to its two ammo class table pointers, read as words.
- * @behavior Fire mode lookups MUST choose by the weapon action mode.
- */
-struct GlobalState {
-    /** Resource table of the weapon. @behavior Fire mode lookups MAY ignore it. */
-    void **resource;
-    /** Weapon model id. @behavior Fire mode lookups MAY ignore it. */
-    u16 model;
-    /** Weapon icon id. @behavior Fire mode lookups MAY ignore it. */
-    u16 icon;
-    /** Ammo capacity and alternate settings. @behavior Fire mode lookups MUST NOT change them. */
-    s16 settings[6];
-    /** Pickup availability flags. @behavior Fire mode lookups MAY ignore them. */
-    u32 flags;
-    /** Charge rate. @behavior Fire mode lookups MAY ignore it. */
-    f32 chargeRate;
-    /** Word between the rate and the tables. @behavior Fire mode lookups MUST NOT use it. */
-    s32 wordBeforeClasses;
-    /** Primary ammo class table, as a word. @behavior MUST be returned in action mode 1. */
-    s32 primaryFireMode; /* 0x20 */
-    /** Alternate ammo class table, as a word. @behavior MUST be returned in other modes. */
-    s32 alternateFireMode; /* 0x24 */
-};
 
 
 extern float g_playerDefaultOwnerHeight;

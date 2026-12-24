@@ -4337,7 +4337,7 @@ f32 Playerai_GetSequenceFade(Player *rampState) {
 
 /**
  * Selects the fire mode value of a weapon for the player's action mode.
- * @behavior Returns primaryFireMode when weaponActionMode is 1, otherwise alternateFireMode, from
+ * @behavior Returns weaponClass when weaponActionMode is 1, otherwise alternateClass, from
  * g_weaponInfoByType[weaponId].
  * @param aimPlayer Player with the action mode.
  * @param weaponId Weapon table index.
@@ -4347,9 +4347,9 @@ f32 Playerai_GetSequenceFade(Player *rampState) {
 s32 Playerai_GetWeaponFireMode(AimPlayer *aimPlayer, s32 weaponId) {
     void *weaponInfo = g_weaponInfoByType[weaponId];
     if (aimPlayer->weaponActionMode == 1) {
-        return ((GlobalState *)weaponInfo)->primaryFireMode;
+        return (s32)((WeaponInfo *)weaponInfo)->weaponClass;
     }
-    return ((GlobalState *)weaponInfo)->alternateFireMode;
+    return (s32)((WeaponInfo *)weaponInfo)->alternateClass;
 }
 
 /**
