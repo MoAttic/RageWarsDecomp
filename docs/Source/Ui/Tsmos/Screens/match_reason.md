@@ -18,11 +18,11 @@ None.
 void Frontend_InitMatchResultsMenu(void);
 ```
 
-Initializes the frontend menus, deactivates the controller state and switches to screen 17.
+Starts the frontend and opens the match results screen.
 
 Behavior:
 
-- Opens the match results screen as the next frontend screen, with the controller state cleared.
+- Initializes the frontend menus (the European variant on EU), turns frontend controller handling off and switches to screen 17.
 
 ### Frontend_ContinueCupOrOpenResults
 
@@ -30,11 +30,11 @@ Behavior:
 void Frontend_ContinueCupOrOpenResults(void);
 ```
 
-Clears the capture the flag and frag tag switches, then starts the next cup stage when a cup is selected, otherwise switches to screen 20.
+Continues a running cup with its next stage, or opens the scenario setup screen.
 
 Behavior:
 
-- Moves on after a match. A cup in progress starts its next stage and any other match opens the results screen.
+- Clears the capture the flag and frag tag switches. When a cup is selected and a new stage can be drawn it starts the match; otherwise it switches to screen 20.
 
 ### Frontend_OpenControllerModeResults
 
@@ -42,11 +42,11 @@ Behavior:
 void Frontend_OpenControllerModeResults(void);
 ```
 
-Clears the capture the flag and frag tag switches and switches to screen 15.
+Clears the match mode switches and switches to screen 15.
 
 Behavior:
 
-- Opens the controller mode results screen after clearing the match mode switches.
+- Clears the capture the flag and frag tag switches, then switches screens.
 
 ### Frontend_GetMatchEndReason
 
@@ -54,15 +54,15 @@ Behavior:
 s32 Frontend_GetMatchEndReason(void);
 ```
 
-Returns why the current match ended.
+Original bug: The score limit is tested before the Frag Tag limit and always passes for Frag Tag, so the tag limit reason is never returned and results rank by frags instead of tags.
+
+Determines why the finished match ended.
 
 Behavior:
 
-- Reports the cause that ended the last match, such as a score limit or a time limit, for the results screen to explain.
+- Tests in order: time up (laps setting positive and the first rule's time limit at 0), score limit, then the point target for result mode kind 0 or the tag limit for kind 1.
 
-Returns: A MATCH_END_* reason, or the last standing flag when none applies.
-
-Note: Retail bug: the score limit is tested before the Frag Tag tag limit and always passes for Frag Tag, so the tag limit reason is never reached and results rank by frags instead of tags.
+Returns: MATCH_END_TIME_UP, MATCH_END_SCORE_LIMIT, MATCH_END_TAG_LIMIT or MATCH_END_POINT_TARGET; when none applies, 1 if the first rule's lastStanding is 1 and 0 otherwise.
 
 ### Frontend_AwardResultAchievements
 
@@ -70,11 +70,11 @@ Note: Retail bug: the score limit is tested before the Frag Tag tag limit and al
 void Frontend_AwardResultAchievements(void);
 ```
 
-Awards the match achievements and updates the unlock tiers of each player listed on the results screen.
+Awards the match achievements to each listed human player.
 
 Behavior:
 
-- Grants the achievements earned in the match to the players on the results screen and refreshes their unlock tiers.
+- For each of the 8 result entries that names a player without the locked byte set, grants the newly earned achievements, records up to two in the screen's icons row and updates the player's unlock tiers.
 
 ### Frontend_AwardResultMilestones
 
@@ -82,11 +82,13 @@ Behavior:
 void Frontend_AwardResultMilestones(void);
 ```
 
-Awards the milestone completion of each listed player, stores the result as the selection and updates the unlock tiers.
+Awards the stage milestone to each listed human player.
 
 Behavior:
 
-- Records milestone completion for every listed player and makes that result the screen's selection.
+- For each listed player without the locked byte set, awards the milestone, stores the result in the screen's selection, awards the all milestones achievement into the player's icons row and updates the unlock tiers.
+
+Note: Each player overwrites selection, so it holds the result of the last one processed, even when an earlier player earned the milestone.
 
 ### Frontend_DrawResultSelectionPreview
 
@@ -94,11 +96,11 @@ Behavior:
 void Frontend_DrawResultSelectionPreview(void);
 ```
 
-When a selection exists and the preview is dirty, draws its model preview in fill mode at the badge alpha.
+Draws the awarded item's model preview over the results screen.
 
 Behavior:
 
-- Redraws the model preview of the selected result when it changed, and draws nothing without a selection.
+- Acts only when selection is not -1 and dirty is set. Draws the preview with model fill enabled at the badge alpha, then turns fill off and restores the default alpha.
 
 ### Frontend_ShowResultRankBadge
 
@@ -106,17 +108,19 @@ Behavior:
 void Frontend_ShowResultRankBadge(s32 player, s32 kind, unsigned short group);
 ```
 
-Shows the badge item for a player's rank in a group, picking the item id by badge kind and the frame by rank.
+Pointer hazard: The group and item lookups are not checked for null.
+
+Shows a player's badge in one row of a badge group.
 
 Behavior:
 
-- Reveals the badge that shows how a player ranked in a result group, using the frame that matches the rank.
+- Shows the row's item with alpha 150 and sets its frame from the player's byte at offset 0x92: 0 to 4 give frames 99, 98, 97, 95 and 96; any other value hides the item again.
 
 Parameters:
 
-- `player`: player index.
-- `kind`: badge kind from 0 to 3.
-- `group`: resource id of the group holding the badge items.
+- `player`: player index into g_playerSettings.
+- `kind`: result row 0 to 3; other values use row 0.
+- `group`: resource id of the group holding the four row items.
 
 ### Frontend_HideResultBadgeGroup
 
@@ -124,15 +128,15 @@ Parameters:
 void Frontend_HideResultBadgeGroup(s32 screenAddress);
 ```
 
-Hides the four badge items of a result group.
+Hides the four row badges of one badge group.
 
 Behavior:
 
-- Hides all four rank badges of one result group.
+- Looks the group up in the results window and clears the visible flag of its four items.
 
 Parameters:
 
-- `screenAddress`: resource id of the group, in its low 16 bits.
+- `screenAddress`: resource id of the group; only the low 16 bits are used.
 
 ### Frontend_DestroyMatchResults
 
@@ -140,13 +144,13 @@ Parameters:
 s32 Frontend_DestroyMatchResults(void);
 ```
 
-Frees the match results screen and clears the pointer to it.
+Releases the results screen state.
 
 Behavior:
 
-- Releases the match results screen so a later visit builds it fresh.
+- Frees g_matchResultBadgeScreen and clears the pointer.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_UpdateMatchResultsTransition
 
@@ -154,19 +158,19 @@ Returns: always zero.
 s32 Frontend_UpdateMatchResultsTransition(void *window, void *eventKind, s32 event);
 ```
 
-On event 1, advances the results screen transition and, when it ends, either reloads the level resources for the next match or switches to screen 15 or 20.
+Runs the results screen's sliding image transition and acts when it completes.
 
 Behavior:
 
-- Runs the results screen exit transition each frame. When it ends the game reloads for the next match or returns to a results screen.
+- Acts only for event 1. While no transition is running it draws the award preview. Otherwise it draws and advances the image; on completion with active 1 (opening) it requests screen mode 0, shows the window, rebuilds the actor and player pools empty, loads level 0 and sets a frontend status word to 8. With active 0 (leaving) it hides the window, consumes the event, clears the replay and exit flags and then starts the next cup stage, or switches to screen 20, or to screen 15 when a controller mode is set.
 
 Parameters:
 
-- `window`: root widget of the screen.
-- `eventKind`: unused event identifier.
-- `event`: event value, only 1 acts.
+- `window`: root widget of the results screen.
+- `eventKind`: not read.
+- `event`: draw pass value of the screen draw event; only 1, the pass after drawing, acts.
 
-Returns: always zero.
+Returns: always 0.
 
 ### Frontend_HandleResultsConfirmation
 
@@ -174,17 +178,17 @@ Returns: always zero.
 s32 Frontend_HandleResultsConfirmation(s32 context);
 ```
 
-Opens the confirmation prompt once and then waits for its reply, either leaving through the chosen screen or showing the screen buttons again.
+Focuses the results screen's default button once, then applies the reply of a sub screen opened from it.
 
 Behavior:
 
-- Asks the player to confirm leaving the results and acts on the answer, either leaving or restoring the buttons.
+- Does nothing while a video mode change is counting down. The first time, focuses the confirm element, or the fallback when the confirm element's list has flag 0x100, and turns controller handling on. When a reply is ready it is consumed: a screen number hides the stored widget, stops the preview and switches there; -1 shows both again.
 
 Parameters:
 
-- `context`: widget tree holding the confirmation message.
+- `context`: root widget of the results screen.
 
-Returns: always zero.
+Returns: always 0.
 
 ---
 

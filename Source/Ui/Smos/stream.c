@@ -4,10 +4,10 @@
 #include "Resmgr/stream.h"
 
 /**
- * Stores -1.0 into both outputs.
+ * Sets two floats to -1.0.
+ * @behavior Writes only the two outputs.
  * @param first receives -1.0.
  * @param second receives -1.0.
- * @behavior Marks both values as unset by writing minus one to each.
  */
 void Stream_SetFloatPairToNegativeOne(float *first, float *second) {
     float value = -1.0f;
@@ -18,11 +18,14 @@ void Stream_SetFloatPairToNegativeOne(float *first, float *second) {
 struct Record;
 
 /**
- * Appends bytes to a stream buffer, allocating it at the first write.
+ * Appends bytes at the write position of a stream buffer, creating its storage on first use.
+ * @behavior A buffer without storage gets exactly byteCount bytes from the resource heap, with write position 0.
+ *     Copies the bytes and advances the write position.
  * @param streamBuffer buffer to extend.
  * @param sourceData bytes to copy.
- * @param byteCount number of bytes to copy.
- * @behavior Adds bytes to the end of a stream buffer, creating its storage on the first write.
+ * @param byteCount number of bytes. The total appended MUST NOT exceed the capacity.
+ * @hazard Neither the capacity nor the allocation is checked, and the storage never grows; a first call that sizes
+ *     the buffer too small makes the next append write past it.
  */
 void StreamBufferAppend(StreamBuffer *streamBuffer, const void *sourceData, s32 byteCount) {
     if ((streamBuffer->data) == 0) {
@@ -42,11 +45,12 @@ void StreamBufferAppend(StreamBuffer *streamBuffer, const void *sourceData, s32 
 s32 Cache_WaitForResourceLoads(struct ResourceLoadWorker *resourceLoadWorker);
 
 /**
- * Copies bytes from the stream buffer's read position and advances it.
- * @param readStream buffer to read.
- * @param destination receives the bytes.
+ * Copies the next bytes of a stream buffer and advances its read position.
+ * @behavior Reads from data + readPosition.
+ * @param readStream buffer to read; it MUST have storage.
+ * @param destination receives byteCount bytes.
  * @param byteCount number of bytes to copy.
- * @behavior Takes the next bytes from a stream buffer in order and moves its read position past them.
+ * @hazard The read position is not checked against the written length or the capacity.
  */
 void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount)
 {
@@ -60,10 +64,11 @@ void StreamBufferRead(StreamBuffer *readStream, void *destination, s32 byteCount
 }
 
 /**
- * Allocates the stream buffer's storage when it has none.
+ * Gives a stream buffer storage of a fixed size when it has none.
+ * @behavior Allocates from the resource heap, sets the capacity and clears the write position. A buffer that
+ *     already has storage is left as it is. The read position is not written.
  * @param streamBuffer buffer to prepare.
- * @param capacityBytes size of the storage in bytes.
- * @behavior Gives a stream buffer storage of the requested size, unless it already has some.
+ * @param capacityBytes storage size in bytes.
  */
 void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
     if (streamBuffer->data == 0) {
@@ -75,9 +80,9 @@ void StreamBufferAllocate(StreamBuffer *streamBuffer, s32 capacityBytes) {
 }
 
 /**
- * Frees the stream buffer's storage and clears its positions and capacity.
+ * Releases a stream buffer's storage and resets it.
+ * @behavior Frees the storage if there is any, then clears the data pointer, both positions and the capacity.
  * @param streamBuffer buffer to release.
- * @behavior Empties a stream buffer and releases its storage.
  */
 void StreamBufferFree(StreamBuffer *streamBuffer) {
     void *bufferData;
@@ -92,8 +97,8 @@ void StreamBufferFree(StreamBuffer *streamBuffer) {
 }
 
 /**
- * Waits for the pending resource loads and compacts the resource cache.
- * @behavior Blocks until all pending resource loads finish and the resource cache is tidy.
+ * Waits for pending resource loads and compacts the resource heap.
+ * @behavior Blocks on g_resourceCacheWorker until its queue is drained, then calls Cache_DrainAndCompactResources.
  */
 void Stream_DrainResourceWork(void) {
     Cache_WaitForResourceLoads(&g_resourceCacheWorker);

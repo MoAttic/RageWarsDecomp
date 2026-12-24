@@ -12,16 +12,18 @@
 #include "Ui/smsmngr_initializescreenmanager.h"
 #include "Frontend/widget_drawtextwidget.h"
 
-/* Moves menu focus and sends leave and enter events through menu and element callbacks. */
-
 /**
- * Sends an event to an element of the current screen through the menu callback, then the primary screen handler or the element dispatcher, unless the screen is blocked or invalid.
- * @param value element or screen identifier.
- * @param event event code.
- * @param source first event argument.
- * @param amount second event argument.
- * @param context third event argument.
- * @return the handler's result, or zero when the event is not delivered.
+ * Delivers an event to an element of the current screen; the inline counterpart of Menu_RouteElementEvent.
+ * @behavior Delivers nothing when value is a valid screen number other than the current owner, equals
+ *     ScreenManager.focus, or no screen is stacked. Otherwise the menu callback runs first with the handled flag
+ *     cleared; unless it marks the event handled, the screen's primary id goes to
+ *     SmSmngr_DispatchPrimaryScreenEvent and any other id to DispatchElementEvent. The handled flag is restored.
+ * @param value id of the target element or screen.
+ * @param event menu event code.
+ * @param source first event payload word.
+ * @param amount second event payload word.
+ * @param context third event payload word.
+ * @return the result of the callback or dispatcher that ran; 0 when the event is not delivered.
  */
 static inline s32 send_event(s32 value, s32 event, s32 source, s32 amount, s32 context) {
     ScreenManager *manager;
@@ -66,8 +68,15 @@ typedef s32 (*MenuEventCallback)(s32, s32, s32, s32);
 void SmXlate_SwitchScreen(s32);
 
 /**
- * Pops the current screen off the stack: deactivates it, frees its stream buffer and archive entry and clears its slot.
- * @behavior Removes the top screen from the stack and releases what it loaded, so the screen below becomes current.
+ * Removes the top screen from the screen stack and releases what it loaded.
+ * @behavior When the slot holds a loaded screen, calls SmSmngr_DeactivateCurrentScreen with the owner of the slot
+ *     below, frees the slot's stream buffer and releases the archive entry named by the primary element id. Clears
+ *     the slot's primary, owner and focus, decrements current and lowers lowIndex to it when needed.
+ * @invariant A screen MUST be stacked (current >= 0) when this is called.
+ * @hazard When the last screen (current == 0) is popped with a loaded primary, the owner passed on is read from
+ *     screens[-1], outside the stack.
+ * @hazard A slot whose screen was already released (primary == 0) keeps its stream buffer: the storage is not
+ *     freed here, and a later save into the slot appends after the old bytes.
  */
 void Menu_PopScreen(void) {
     s32 index;
@@ -91,8 +100,11 @@ void Menu_PopScreen(void) {
 }
 
 /**
- * Draws every screen from the lowest to the current one with the stored origin, sending the draw events before and after and tracking the frame tick.
- * @behavior Draws all stacked screens bottom to top each frame, so upper screens cover lower ones.
+ * Draws the stacked screens from lowIndex up to the current one, with a draw event before and after.
+ * @behavior Builds the draw arguments from the stored origin and screen size with alpha 255, resets
+ *     g_menuEventCount, and updates s_menuLastDrawTick. Sends event 3594 with value 0 and the arguments, draws
+ *     each screen's primary widget tree, resets the text clip and render state, then sends event 3594 with value
+ *     1. Both events carry the elapsed ticks as context (0 on the first call). Resets g_menuElementLoadCount.
  */
 void Menu_DrawScreenStack(void) {
     MenuDrawEventArgs args;
@@ -145,9 +157,12 @@ void Menu_DrawScreenStack(void) {
 }
 
 /**
- * Moves the current screen's focus to an element, sending the lose focus event to the old one and the gain focus event to the new one.
- * @param id identifier of the element to focus.
- * @behavior Makes the given element the focused one on the current screen, telling the previous element it lost focus and the new one it gained it.
+ * Moves the current screen's focus to an element and notifies the old and new elements.
+ * @behavior Does nothing when the element's widget kind has no registered handler. Otherwise sends event 16 (focus
+ *     lost) to the previously focused element, stores the new element as the screen's focus and sends it event 15
+ *     (focus gained).
+ * @param id resource id of the element to focus; it MUST exist on the current screen.
+ * @hazard The result of FindMenuElement is dereferenced without a null check.
  */
 void Menu_SetFocusedElement(s32 id) {
     Element *previous;
@@ -164,8 +179,12 @@ void Menu_SetFocusedElement(s32 id) {
 }
 
 /**
- * Pops every screen, sends the destroy event, frees the screen manager and its buffers and frees the controller context.
- * @behavior Tears down every screen and the screen manager itself, leaving no menu state allocated.
+ * Pops the drawn screens, then frees the screen manager and the controller event state.
+ * @behavior Pops every screen from current down to the lowIndex held on entry, with a deactivate pending for each.
+ *     Sends event 3589 to the menu callback, frees the element cache, screen stack and manager, clears
+ *     g_screenManager, frees the controller event state and clears the resource initialization flag.
+ * @hazard Slots below lowIndex are not popped, so any stream buffer still held by them is lost when the screen
+ *     stack is freed.
  */
 void Menu_DestroyScreenManager(void) {
     ScreenManager *manager;
@@ -197,9 +216,10 @@ void Menu_DestroyScreenManager(void) {
 }
 
 /**
- * Sets the menu event callback and sends it the install event.
- * @param callback callback to install, or 0 to remove it.
- * @behavior Installs the callback that sees every menu event first, and notifies it of the installation.
+ * Installs the callback that sees menu events before the screens do.
+ * @behavior Stores the callback in the screen manager and, when it is not null, calls it at once with event 3588.
+ * @param callback callback to install, or 0 to remove it. It MUST call MarkMenuEventHandled to keep an event from
+ *     the screens.
  */
 void Menu_SetEventCallback(MenuEventCallback callback) {
     g_screenManager->callback = callback;
@@ -209,9 +229,9 @@ void Menu_SetEventCallback(MenuEventCallback callback) {
 }
 
 /**
- * Turns the paging bit of the screen manager on or off.
- * @param enabled nonzero turns paging on.
- * @behavior Allows or forbids paging between screens of the manager.
+ * Sets or clears bit 0 of the screen manager's paging word.
+ * @behavior Writes ScreenManager.paging; the other bits are kept.
+ * @param enabled nonzero sets the bit, 0 clears it.
  */
 void Menu_SetPagingEnabled(s32 enabled) {
     if (enabled != 0) {
@@ -222,23 +242,26 @@ void Menu_SetPagingEnabled(s32 enabled) {
 }
 
 /**
- * Stores an override for the screen owner.
- * @param screenOwner owner id to use.
- * @behavior Makes later owner lookups answer with the given screen owner while the override stands.
+ * Stores a screen owner override value.
+ * @behavior Writes g_menuScreenOwnerOverride. GetMenuScreenOwner does not read it.
+ * @param screenOwner value to store.
  */
 void Menu_SetScreenOwnerOverride(int screenOwner) {
     g_menuScreenOwnerOverride = screenOwner;
 }
 
 /**
- * Routes an event to an element of the current screen through the menu callback, then the primary screen handler or the element dispatcher, unless the screen is blocked or invalid.
- * @param value element or screen identifier.
- * @param event event code.
- * @param source first event argument.
- * @param control second event argument.
- * @param extra third event argument.
- * @return the handler's result, or zero when the event is not delivered.
- * @behavior Sends an event to one element of the current screen, giving the menu callback first refusal. A blocked or invalid screen receives nothing.
+ * Delivers an event to one element of the current screen, giving the menu callback first refusal.
+ * @behavior Delivers nothing when value is a valid screen number other than the current owner, equals
+ *     ScreenManager.focus (the owner that was current before the last screen switch), or no screen is stacked.
+ *     Otherwise the menu callback runs first; unless it marks the event handled, the screen's primary id goes to
+ *     SmSmngr_DispatchPrimaryScreenEvent and any other id to DispatchElementEvent. The handled flag is restored.
+ * @param value id of the target element or screen.
+ * @param event menu event code.
+ * @param source first event payload word.
+ * @param control second event payload word.
+ * @param extra third event payload word.
+ * @return the result of the callback or dispatcher that ran; 0 when the event is not delivered.
  */
 s32 Menu_RouteElementEvent(s32 value, s32 event, s32 source, s32 control, s32 extra) {
     ScreenManager *manager;
@@ -281,8 +304,9 @@ s32 Menu_RouteElementEvent(s32 value, s32 event, s32 source, s32 control, s32 ex
 }
 
 /**
- * Sets the screen manager's handled flag, stopping further handlers for the current event.
- * @behavior Tells the dispatcher the event was consumed, so no further handler sees it.
+ * Marks the event being dispatched as consumed.
+ * @behavior Sets ScreenManager.handled to 1, so the dispatcher that called the current handler runs no later
+ *     handler for the event.
  */
 void MarkMenuEventHandled(void) {
     ScreenManager *object = g_screenManager;
@@ -290,21 +314,26 @@ void MarkMenuEventHandled(void) {
 }
 
 /**
- * Stores a user value on an element.
- * @param elementId element identifier.
- * @param userData value to store.
- * @behavior Attaches a caller chosen value to an element so handlers can read it later.
+ * Writes a value into the element's own event handler field.
+ * @behavior Overwrites Element.handler of the element found by id.
+ * @param elementId resource id of an element on the current screen.
+ * @param userData value to store; DispatchElementEvent calls a nonzero value as a MenuElementHandler, so it MUST
+ *     be 0 or a handler address.
+ * @hazard The result of FindMenuElement is not checked for null.
  */
 void Menu_SetElementUserData(s32 elementId, s32 userData) {
     FindMenuElement(elementId)->handler = (MenuElementHandler)userData;
 }
 
 /**
- * Sets the default or override event handler of a widget kind.
- * @param id widget kind identifier.
- * @param mode 1 sets the default handler and clears the override, any other value sets the override.
+ * Sets the default or override event handler of a registered widget kind.
+ * @behavior With mode 1 stores the handler as the kind's default and clears its override; with any other mode
+ *     stores it as the override.
+ * @param id widget kind; it MUST already be registered.
+ * @param mode 1 for the default handler, any other value for the override.
  * @param handler handler to store.
- * @behavior Registers the event handler used for every widget of a kind, either as its default or as an override that takes priority.
+ * @hazard For an unregistered kind the index stays -1 and the write lands before the handler table, on other
+ *     screen manager fields (the screens pointer or callback2).
  */
 void Menu_SetKindEventHandler(s32 id, s32 mode, MenuElementHandler handler)
 {
@@ -329,9 +358,9 @@ void Menu_SetKindEventHandler(s32 id, s32 mode, MenuElementHandler handler)
 
 /**
  * Finds the event handler of a widget kind, preferring the override over the default.
- * @param id widget kind identifier.
- * @return the handler, or 0 when the kind is not registered.
- * @behavior Gives back the handler a widget kind answers with, or none when the kind has no handler.
+ * @behavior Searches the 64 handler entries of the screen manager for the first one with the kind.
+ * @param id widget kind.
+ * @return the override handler if set, otherwise the default handler; 0 when the kind is not registered.
  */
 MenuElementHandler FindKindHandler(s32 id)
 {
@@ -356,9 +385,9 @@ MenuElementHandler FindKindHandler(s32 id)
 
 /**
  * Reads the flags registered for a widget kind.
- * @param kind widget kind identifier.
- * @return the flags, or 0 when the kind is not registered.
- * @behavior Reports the flag bits recorded for a widget kind, and zero for a kind that was never registered.
+ * @behavior Searches the 64 handler entries for the first one with the kind.
+ * @param kind widget kind.
+ * @return the entry's flags; 0 when the kind is not registered.
  */
 s32 Menu_GetElementHandlerFlags(s32 kind)
 {
@@ -392,10 +421,11 @@ s32 Menu_GetElementHandlerFlags(s32 kind)
 }
 
 /**
- * Sets the flags registered for a widget kind.
- * @param kind widget kind identifier.
- * @param flags flags to store.
- * @behavior Records the flag bits that later lookups report for a widget kind.
+ * Sets the flags of a registered widget kind.
+ * @behavior Writes the flags into every one of the 64 handler entries with the kind; an unregistered kind changes
+ *     nothing.
+ * @param kind widget kind.
+ * @param flags flag word to store.
  */
 void Menu_SetKindHandlerFlags(s32 kind, s32 flags) {
     s32 i;
@@ -412,8 +442,9 @@ void Menu_SetKindHandlerFlags(s32 kind, s32 flags) {
 }
 
 /**
- * Switches back to the previous screen when the stack holds more than one.
- * @behavior Goes back one screen. With only one screen on the stack nothing changes.
+ * Switches back to the screen below the current one.
+ * @behavior When more than one screen is stacked, calls SmXlate_SwitchScreen with the owner of the screen below.
+ *     Otherwise does nothing.
  */
 void Menu_ReturnToPreviousScreen(void) {
     if (g_screenManager->current > 0) {
@@ -422,14 +453,14 @@ void Menu_ReturnToPreviousScreen(void) {
 }
 
 /**
- * Calls the event handler of an element's kind, when one is registered.
+ * Runs the handler registered for an element's widget kind.
+ * @behavior Looks the handler up with FindKindHandler and calls it. The handled flag is not touched here.
  * @param elementStorage element receiving the event.
- * @param event event code.
- * @param source first event argument.
- * @param parameter second event argument.
- * @param value third event argument.
- * @return the handler's result, or zero when the kind has none.
- * @behavior Runs the registered handler for the element's kind and returns its result, or zero when the kind has none.
+ * @param event menu event code.
+ * @param source first event payload word.
+ * @param parameter second event payload word.
+ * @param value third event payload word.
+ * @return the handler's result; 0 when the kind has no handler.
  */
 s32 Menu_InvokeKindEventHandler(void *elementStorage, s32 event, s32 source, s32 parameter, s32 value)
 {
@@ -444,9 +475,10 @@ s32 Menu_InvokeKindEventHandler(void *elementStorage, s32 event, s32 source, s32
 }
 
 /**
- * Gives the owner id of the screen being dispatched, or of the current screen otherwise.
- * @return the owner id, or -1 when there is no screen.
- * @behavior Names the screen that owns the event being handled, which is the current screen outside of dispatch.
+ * Returns the owner of the screen being dispatched to, or of the current screen.
+ * @behavior Returns g_dispatchingScreenOwner while it is not negative, otherwise the owner of the current stack
+ *     entry.
+ * @return the screen number; -1 when no screen is stacked and none is being dispatched to.
  */
 s32 GetMenuScreenOwner(void) {
     s32 result;
@@ -463,10 +495,10 @@ s32 GetMenuScreenOwner(void) {
 }
 
 /**
- * Gives the owner id of a screen below the current one.
- * @param screenOwner how many entries below the previous screen to look.
- * @return the owner id, or -1 when there is no such screen.
- * @behavior Names the owner of the screen directly beneath the given one on the stack.
+ * Returns the owner of a screen below the current one.
+ * @behavior Reads the stack entry at current - 1 - screenOwner.
+ * @param screenOwner depth below the current screen: 0 is the screen directly beneath it. MUST NOT be negative.
+ * @return that entry's screen number; -1 when the index falls below the bottom of the stack.
  */
 s32 Menu_GetPreviousScreenOwner(s32 screenOwner) {
     s32 idx;
@@ -480,27 +512,28 @@ s32 Menu_GetPreviousScreenOwner(s32 screenOwner) {
 }
 
 /**
- * Returns the number of screens on the screen stack, the current index plus one.
- * @return the stack depth.
- * @behavior Counts the screens now stacked, so one means only the base screen is open.
+ * Returns the number of screens on the screen stack.
+ * @behavior Reads ScreenManager.current.
+ * @return current + 1; 0 when no screen is stacked.
  */
 unsigned int Menu_GetScreenStackDepth(void) {
     return g_screenManager->current + 1;
 }
 
 /**
- * Returns the screen that currently holds the input focus.
- * @return the focused screen owner id.
- * @behavior Names the screen that receives input exclusively, which stops the screens beneath from reacting.
+ * Returns the screen number whose events are currently dropped.
+ * @behavior Reads ScreenManager.focus, which SmXlate_SwitchScreen sets to the owner that was current before the
+ *     switch.
+ * @return that screen number; -1 when no switch has set it.
  */
 unsigned int Menu_GetBlockedScreenOwner(void) {
     return g_screenManager->focus;
 }
 
 /**
- * Gives the identifier of the element focused on the current screen.
- * @return the element id, or -1 when none is focused.
- * @behavior Names the element of the current screen that has focus.
+ * Returns the id of the element focused on the current screen.
+ * @behavior Reads the focus of the current stack entry. A screen MUST be stacked.
+ * @return the element id; -1 when nothing is focused.
  */
 s32 Menu_GetFocusedElementId(void) {
     Element *ptr;
@@ -512,10 +545,10 @@ s32 Menu_GetFocusedElementId(void) {
 }
 
 /**
- * Stores the origin used when drawing the screen stack.
+ * Stores the origin at which the screen stack is drawn.
+ * @behavior Writes ScreenManager.eventArgument0 and eventArgument1, used by Menu_DrawScreenStack.
  * @param x origin x.
  * @param y origin y.
- * @behavior Shifts where the whole screen stack is drawn on later frames.
  */
 void Menu_SetScreenDrawOrigin(int x, int y) {
     g_screenManager->eventArgument0 = x;
@@ -523,10 +556,10 @@ void Menu_SetScreenDrawOrigin(int x, int y) {
 }
 
 /**
- * Reads the origin used when drawing the screen stack.
- * @param xOut receives origin x.
- * @param yOut receives origin y.
- * @behavior Reports the offset currently applied when the screen stack is drawn.
+ * Reads the origin at which the screen stack is drawn.
+ * @behavior Copies ScreenManager.eventArgument0 and eventArgument1 to the outputs.
+ * @param xOut receives the origin x.
+ * @param yOut receives the origin y.
  */
 void Menu_GetScreenDrawOrigin(s32 *xOut, s32 *yOut) {
     *xOut = g_screenManager->eventArgument0;

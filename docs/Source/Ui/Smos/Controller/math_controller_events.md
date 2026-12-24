@@ -18,14 +18,18 @@ None.
 static inline s32 ControllerButtonIsHeld(s16 device, s16 control);
 ```
 
-Tests the held flag bit of a control on a device.
+Tests the held bit of a button on a device.
+
+Behavior:
+
+- Reads one bit of the four flag bytes of the device.
 
 Parameters:
 
-- `device`: device index.
-- `control`: control index.
+- `device`: device index, 0 to 15.
+- `control`: button index, 0 to 31.
 
-Returns: nonzero when the control's held bit is set.
+Returns: nonzero when the button is recorded as held.
 
 ### ControllerButtonSetHeld
 
@@ -33,13 +37,17 @@ Returns: nonzero when the control's held bit is set.
 static inline void ControllerButtonSetHeld(s16 device, s16 control, s16 pressed);
 ```
 
-Sets the held flag bit of a control on a device on a press and clears it otherwise.
+Records whether a button on a device is held.
+
+Behavior:
+
+- Sets the button's held bit when pressed is 1 and clears it otherwise.
 
 Parameters:
 
-- `device`: device index.
-- `control`: control index.
-- `pressed`: 1 for a press.
+- `device`: device index, 0 to 15.
+- `control`: button index, 0 to 31.
+- `pressed`: 1 for a press, any other value for a release.
 
 ### DispatchControllerButtonEvent
 
@@ -47,15 +55,15 @@ Parameters:
 void DispatchControllerButtonEvent(input_event *event);
 ```
 
-Turns one control event into screen manager events: directional controls send their own event, then every control sends 10 on a first press and 9 on a press, or 11 on a release, and its held flag is updated.
+Turns a button press or release into the menu events of the current screen.
 
 Behavior:
 
-- Translates a button press or release into the screen events menus react to, including direction events for the pad, and tracks whether the button is held.
+- On a first press, button 11 (A) sends event 1 and button 12 (B) sends event 2. Buttons 4 to 7 (D-pad up, down, left, right) send events 5 to 8 with amount 0 on each press event, preceded by one with amount 1 on a first press. Every button then sends 10 on a first press and 9 on each press, or 11 on release, and its held bit is updated. The payload is source and device packed into one word.
 
 Parameters:
 
-- `event`: control event to turn into menu events.
+- `event`: button event; control -1 is ignored.
 
 ### Controller_FindAxisState
 
@@ -63,14 +71,18 @@ Parameters:
 static inline ControllerAxisState *Controller_FindAxisState(s32 device, s16 control);
 ```
 
-Finds the stored axis state of a control on a device.
+Returns the stored axis state of an axis group on a device.
+
+Behavior:
+
+- Computes the address only.
 
 Parameters:
 
-- `device`: device index.
-- `control`: axis control index.
+- `device`: device index, 0 to 15.
+- `control`: axis group index, 0 to 15.
 
-Returns: the axis state.
+Returns: pointer into the controller event state.
 
 ### DispatchControllerAxisEvents
 
@@ -78,15 +90,17 @@ Returns: the axis state.
 void DispatchControllerAxisEvents(input_event *event);
 ```
 
-Updates a device's stored axis position from the event and sends direction events for each axis that moved, flagging crossings of the repeat threshold.
+Records an axis event and sends direction events for the axes that changed.
 
 Behavior:
 
-- Turns stick movement into direction events, sending one when an axis crosses the repeat threshold.
+- Stores the new position of axis group control - 352. A rising or falling y sends event 5 or 6, x sends 8 or 7, to the current screen. The event's amount is 1 only when this change crossed the repeat threshold (positive or negative) and its context is the new axis value. The old x and y are then brought up to date.
 
 Parameters:
 
-- `event`: axis event.
+- `event`: axis event; kind 2 updates x only, 3 x and y, 4 x, y and z. control MUST be 352 to 367.
+
+Note: Events are sent on every change of value; only those with amount 1 move menu focus.
 
 ### Controller_DispatchControllerEvent
 
@@ -94,15 +108,15 @@ Parameters:
 void Controller_DispatchControllerEvent(input_event *event);
 ```
 
-Runs the controller filter, then routes a control event by kind to the button or axis dispatcher, or as a plain menu event.
+Routes a raw controller event by kind, unless the installed filter consumes it.
 
 Behavior:
 
-- Passes a controller event through the installed filter, then sends whatever remains to the button, axis or menu path.
+- Returns at once when the filter returns 1. Kind 0 sends menu event 17. Kind 1 (button) and kinds 2 to 4 (axis) are handled only for source 4, which is rewritten to 3 before the button or axis dispatcher runs. Other events are ignored.
 
 Parameters:
 
-- `event`: control event to dispatch.
+- `event`: event to dispatch; its source field is modified for button and axis events.
 
 ### Controller_DispatchControllerProfileChanges
 
@@ -110,15 +124,17 @@ Parameters:
 void Controller_DispatchControllerProfileChanges(char *controllerProfile);
 ```
 
-Dispatch the first controller-button edge since the previous sample.
+Posts a controller's stick position and the first button change since the previous frame.
 
 Behavior:
 
-- Compares the controller profile with the previous sample and dispatches the first button that changed.
+- Always sends a stick event. Then tests the buttons in the order Start, A, B, L, R, Z, D-pad up, left, right, down, C up, left, right, down, mapped to button ids 13, 11, 12, 9, 8, 10, 4, 6, 7, 5, 0, 2, 3 and 1, and sends a press or release for the first one that differs.
 
 Parameters:
 
-- `controllerProfile`: Per-controller input context: its port identifier is carried by emitted events, it holds the current and previous button bitfields and the current analog-stick X and Y samples. The analog-stick sample is posted first through Controller_SendControllerStickEvent. If the digital button bitfields differ, the masks are then tested in priority order. The first 0-to-1 transition calls Controller_SendControllerButtonEvent(port, event, 1) for a press, while the first 1-to-0 transition calls it with 0 for a release; the function returns after dispatching that one digital edge. Button event map: Start 0x1000 -> 13; A 0x8000 -> 11; B 0x4000 -> 12; L 0x0020 -> 9; R 0x0010 -> 8; Z 0x2000 -> 10; D-Up 0x0800 -> 4; D-Left 0x0200 -> 6; D-Right 0x0100 -> 7; D-Down 0x0400 -> 5; C-Up 0x0008 -> 0; C-Left 0x0002 -> 2; C-Right 0x0001 -> 3; C-Down 0x0004 -> 1. Game role: Converts raw controller state into the press/release events used by firing, jumping, weapon switching, menu navigation, and pausing.
+- `controllerProfile`: controller profile (struct ControllerProfile) giving port, current and previous button masks and stick values.
+
+Note: Only one button edge is posted per call, so further changes made in the same frame are not reported.
 
 ### Controller_SetControllerEventFilter
 
@@ -126,15 +142,15 @@ Parameters:
 void Controller_SetControllerEventFilter(s32 (*filter)(void));
 ```
 
-Sets the callback that may consume controller events before dispatch.
+Installs the callback that may consume controller events before dispatch.
 
 Behavior:
 
-- Installs a callback that may swallow controller events before they reach the menus.
+- Stores the callback in the controller event state, which MUST be allocated.
 
 Parameters:
 
-- `filter`: callback returning 1 to consume an event.
+- `filter`: callback returning 1 to consume the event, or 0 to remove the filter.
 
 ### Controller_ClearControllerFlags
 
@@ -142,11 +158,11 @@ Parameters:
 void Controller_ClearControllerFlags(void);
 ```
 
-Clears the held flags of all 16 devices.
+Marks every button of all 16 devices as released.
 
 Behavior:
 
-- Forgets every held button on all sixteen devices, so no input appears stuck down.
+- Clears the 64 held flag bytes; the axis states and the filter are kept.
 
 ### Controller_AllocateControllerContext
 
@@ -154,11 +170,13 @@ Behavior:
 void Controller_AllocateControllerContext(void);
 ```
 
-Allocates and clears the controller event state.
+Pointer hazard: The allocation is not checked for failure.
+
+Creates the controller event state.
 
 Behavior:
 
-- Creates the cleared event state that controller dispatch keeps between frames.
+- Allocates 3140 bytes from the resource heap, stores them in g_controllerEventState and clears them.
 
 ### Controller_FreeControllerContext
 
@@ -166,11 +184,11 @@ Behavior:
 void Controller_FreeControllerContext(void);
 ```
 
-Frees the controller event state and clears its pointer.
+Releases the controller event state.
 
 Behavior:
 
-- Discards the controller event state, after which dispatch must not run until it is allocated again.
+- Frees it and clears g_controllerEventState. No controller event MUST be dispatched until it is allocated again.
 
 ### Controller_SendControllerButtonEvent
 
@@ -178,17 +196,17 @@ Behavior:
 void Controller_SendControllerButtonEvent(s16 device, s16 control, s32 pressed);
 ```
 
-Builds a button event for a device and control and dispatches it.
+Posts a button press or release for a device.
 
 Behavior:
 
-- Injects a button press or release for a device as if the player had pressed it.
+- Builds a kind 1 event with source 4 and passes it to Controller_DispatchControllerEvent.
 
 Parameters:
 
-- `device`: device index.
-- `control`: control index.
-- `pressed`: nonzero for a press.
+- `device`: device index, 0 to 15.
+- `control`: button index, 0 to 31.
+- `pressed`: nonzero for a press, 0 for a release.
 
 ### Controller_SendControllerStickEvent
 
@@ -196,17 +214,17 @@ Parameters:
 void Controller_SendControllerStickEvent(s16 device, s32 stickX, s32 stickY);
 ```
 
-Builds a stick event from scaled stick values and dispatches it.
+Posts a stick position for a device.
 
 Behavior:
 
-- Injects a stick position for a device as if the player had moved it.
+- Builds a kind 3 event for axis control 354 with both values multiplied by 100 and dispatches it.
 
 Parameters:
 
-- `device`: device index.
-- `stickX`: stick x value, scaled by 100.
-- `stickY`: stick y value, scaled by 100.
+- `device`: device index, 0 to 15.
+- `stickX`: raw stick x value.
+- `stickY`: raw stick y value.
 
 ---
 

@@ -18,15 +18,17 @@ None.
 void SmXlate_SwitchScreen(s32 index);
 ```
 
-Switches the screen manager to the screen with the given owner id: pops back to it when it is on the stack, otherwise pushes it, running the load, ready and focus callbacks and events.
+Pointer hazard: The push paths do not check current against the size of the screen stack.
+
+Makes a screen current: returns to it when it is already stacked, otherwise opens it on top.
 
 Behavior:
 
-- Makes the screen with the given owner the current one, going back to it if already stacked and loading it on top otherwise.
+- For a stacked screen, pops the screens above it, reloading it (and, for an overlay, the screens beneath) when it had been released; an already loaded one only gets event 3591. A new overlay screen (flag bit 12) sends focus lost, is pushed and gets events 3590 and 3591. Any other new screen first sends 3585 (save) and 3587 (leave), releases the loaded screens beneath and clears all kind override handlers. Records the old owner in ScreenManager.focus, sets screenChangePending, then sends focus gained (15) and event 3592.
 
 Parameters:
 
-- `index`: owner id of the target screen.
+- `index`: screen number; it MUST exist in the open archive.
 
 ---
 

@@ -84,13 +84,17 @@ Returns: The rank text, per language in the PAL builds.
 static inline s32 setupRes(s32 id);
 ```
 
-Maps a resource id of the scenario setup screen to the id used by the current version.
+Converts a US resource id of the setup screen to the id of the built version.
+
+Behavior:
+
+- Pure function.
 
 Parameters:
 
-- `id`: resource id of the US layout.
+- `id`: resource id in the US layout.
 
-Returns: the id, shifted by 4 on EU-X.
+Returns: id + 4 on EU-X, otherwise id.
 
 ### ScenarioSetup_UpdateSetupTransition
 
@@ -98,19 +102,19 @@ Returns: the id, shifted by 4 on EU-X.
 s32 ScenarioSetup_UpdateSetupTransition(void *root, s32 unusedEventId, s32 phaseStep);
 ```
 
-Runs the scenario setup screen state machine each frame: handles the options dialog reply, slides the side panels, activates the controller and pulses the selected item.
+Advances the setup screen's state machine by one update.
 
 Behavior:
 
-- Drives the scenario setup screen each frame, sliding its panels and handling the options dialog reply.
+- First applies a ready sub screen reply: a screen number switches to it, -1 restores the widgets and fades the catalogue back in. Then by state: 1 slides the panels in, 4 waits for the title flicker, 9 fades the catalogue in, 3 (main) turns controller handling on once and pulses the selected item while no reply is pending, 5 and 2 slide the panels out and switch to screen 8, and 8 fades the catalogue out and posts screen 11 as the reply. State changes play sounds.
 
 Parameters:
 
 - `root`: root widget of the screen.
-- `unusedEventId`: unused event identifier.
-- `phaseStep`: amount added to the pulse phase.
+- `unusedEventId`: not read.
+- `phaseStep`: ticks since the previous update, added to the pulse phase in state 3.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_UpdateSetupTransitionDe
 
@@ -118,19 +122,19 @@ Returns: always zero.
 s32 ScenarioSetup_UpdateSetupTransitionDe(void *root, s32 eventKind, s32 delta);
 ```
 
-Runs the German scenario setup screen state machine each frame: handles the options dialog reply, slides the side panels, activates the controller and pulses the selected item.
+Advances the German build's setup screen state machine by one update.
 
 Behavior:
 
-- Drives the German scenario setup screen each frame, sliding its panels and handling the options dialog reply.
+- First applies a ready sub screen reply: a screen number switches to it, -1 restores the widgets and fades the catalogue back in. Then by state: 1 slides the panels in, 4 waits for the title flicker, 9 fades the catalogue in, 3 (main) turns controller handling on once and pulses the selected item while no reply is pending, 5 and 2 slide the panels out and switch to screen 8, and 8 fades the catalogue out and posts screen 11 as the reply. State changes play sounds.
 
 Parameters:
 
 - `root`: root widget of the screen.
-- `eventKind`: unused event identifier.
-- `delta`: amount added to the pulse phase.
+- `eventKind`: not read.
+- `delta`: ticks since the previous update, added to the pulse phase in state 3.
 
-Returns: always zero.
+Returns: always 0.
 
 ### map_category
 
@@ -138,13 +142,17 @@ Returns: always zero.
 static inline int map_category(int mode);
 ```
 
-Maps a game mode 0 to 3 to its catalogue category.
+Maps a screen catalogue category to its cup index.
+
+Behavior:
+
+- Pure function.
 
 Parameters:
 
-- `mode`: game mode.
+- `mode`: catalogue category 0 to 3.
 
-Returns: the category, or 0 for an unknown mode.
+Returns: 2, 3, 1 or 0 for categories 0 to 3; 0 for any other value.
 
 ### ScenarioSetup_SetCatalogueAlpha
 
@@ -152,15 +160,15 @@ Returns: the category, or 0 for an unknown mode.
 void ScenarioSetup_SetCatalogueAlpha(s32 alpha);
 ```
 
-Shows or hides the catalogue widgets of every category and sets their alpha, showing them from alpha 12.
+Sets the alpha of every catalogue entry widget of all four categories.
 
 Behavior:
 
-- Fades the arena catalogue in or out. Widgets stay hidden at low alpha and appear once it passes a small threshold.
+- For each entry, sets the alpha of its widget and of its second widget when it has one, and shows them from alpha 12 while hiding them below it.
 
 Parameters:
 
-- `alpha`: alpha applied to each catalogue widget.
+- `alpha`: alpha 0 to 255.
 
 ### ScenarioSetup_RefreshSelectedArenaLabel
 
@@ -168,11 +176,11 @@ Parameters:
 void ScenarioSetup_RefreshSelectedArenaLabel(void);
 ```
 
-Finds the selected arena's widget and sets the label to its level name in upper case, or the cup title for the first entry.
+Points the setup screen at the selected entry's widget and updates the arena name label.
 
 Behavior:
 
-- Updates the arena name label to match the selected entry, or to the cup title for the cup entry.
+- Stores the entry widget in item. Entry 0 shows the cup title, others the level name in upper case. Then releases the cinema sequence context. An unknown category does nothing.
 
 ### ScenarioSetup_StartSelectedScenario
 
@@ -180,11 +188,11 @@ Behavior:
 void ScenarioSetup_StartSelectedScenario(void);
 ```
 
-Hides the catalogue widgets, stores the selected arena as the chosen stage and starts a random cup stage for the first entry or records the stage count.
+Commits the selected entry as the next stage and posts screen 21 as the reply.
 
 Behavior:
 
-- Commits the chosen arena as the stage to play. The cup entry begins a random cup stage instead.
+- Hides the catalogue and setup widgets, stores cup index and arena as the selected stage, and clears the played stage bits. Entry 0 selects the cup, resets its stage count and draws a random first stage; any other entry clears the cup selection and stores the entry number as the stage count.
 
 ### cup_stages
 
@@ -192,13 +200,17 @@ Behavior:
 static inline s32 cup_stages(s32 cup);
 ```
 
-Gives the number of stages of a cup.
+Returns the number of catalogue entries of a cup, counting its cup entry.
+
+Behavior:
+
+- Pure function.
 
 Parameters:
 
 - `cup`: cup index 0 to 3.
 
-Returns: the stage count, or 0 for an unknown cup.
+Returns: 5, 7, 17 or 11 for cups 0 to 3; 0 for any other value.
 
 ### stage_arena
 
@@ -206,14 +218,18 @@ Returns: the stage count, or 0 for an unknown cup.
 static inline s32 stage_arena(s32 cup, s32 stage);
 ```
 
-Finds the arena value of a stage of a cup in the catalogue widget pairs.
+Looks up the arena value of one stage of a cup.
+
+Behavior:
+
+- Finds the cup's stage widget id among the 40 catalogue entries.
 
 Parameters:
 
 - `cup`: cup index 0 to 3.
-- `stage`: stage index, with 0 treated as 1.
+- `stage`: entry number within the cup, with 0 treated as 1; MUST be below the cup's entry count.
 
-Returns: the arena value, or 0 when none matches.
+Returns: the matching entry's arena value; 0 for an unknown cup or an id not in the catalogue.
 
 ### ScenarioSetup_StartRandomCupStage
 
@@ -221,13 +237,15 @@ Returns: the arena value, or 0 when none matches.
 s32 ScenarioSetup_StartRandomCupStage(void);
 ```
 
-Draws a random unplayed stage of the selected cup, marks it played, counts it and stores it as the selected stage.
+Draws an unplayed stage of the selected cup and stores it as the next stage.
 
 Behavior:
 
-- Picks a random stage of the selected cup that has not been played yet and selects it as the next stage.
+- Picks random stage numbers until one is unplayed, marks it, increments the cup's stage count and records the selected stage.
 
-Returns: 1 when a stage was started, or 0 when the cup is complete.
+Returns: 1 when a stage was selected; 0 when the cup is complete or none is selected.
+
+Note: After 15001 draws it gives up and uses the last number drawn, even if already played.
 
 ### ScenarioSetup_IsCupSelected
 
@@ -235,13 +253,13 @@ Returns: 1 when a stage was started, or 0 when the cup is complete.
 s32 ScenarioSetup_IsCupSelected(void);
 ```
 
-Tells whether a cup is selected.
+Tells whether a cup is being played.
 
 Behavior:
 
-- Answers whether the player picked a cup rather than a single arena.
+- Reads g_scenarioCupProgress.
 
-Returns: nonzero when the cup index is not -1.
+Returns: 1 when the cup index is not -1, otherwise 0.
 
 ### ScenarioSetup_IsCupComplete
 
@@ -249,13 +267,13 @@ Returns: nonzero when the cup index is not -1.
 s32 ScenarioSetup_IsCupComplete(void);
 ```
 
-Tells whether the selected cup has run all its stages.
+Tells whether the selected cup has no stage left to play.
 
 Behavior:
 
-- Answers whether every stage of the selected cup has been played.
+- Compares the stage count with the cup's entry count less one.
 
-Returns: 1 when no cup is selected or all stages were played, otherwise 0.
+Returns: 1 when all stages were played or the cup index is negative, otherwise 0.
 
 ### ScenarioSetup_ReturnResultsGateTrue
 
@@ -263,11 +281,11 @@ Returns: 1 when no cup is selected or all stages were played, otherwise 0.
 s32 ScenarioSetup_ReturnResultsGateTrue(void);
 ```
 
-Gate placeholder for the results screen.
+Constant gate read by the results screen.
 
 Behavior:
 
-- Always answers yes, so the results screen is never blocked by this gate.
+- No side effects.
 
 Returns: always 1.
 
@@ -281,11 +299,11 @@ Stores the selected cup index.
 
 Behavior:
 
-- Records which cup the player selected.
+- Writes g_scenarioCupProgress.index.
 
 Parameters:
 
-- `value`: cup index, or -1 for none.
+- `value`: cup index 0 to 3, or -1 for no cup.
 
 ### ScenarioSetup_SetCupStageCount
 
@@ -293,11 +311,11 @@ Parameters:
 void ScenarioSetup_SetCupStageCount(s32 value);
 ```
 
-Stores the number of stages played in the cup.
+Stores the cup's stage count.
 
 Behavior:
 
-- Records how many stages of the cup have been played.
+- Writes g_scenarioCupProgress.stages.
 
 Parameters:
 
@@ -309,11 +327,11 @@ Parameters:
 void ScenarioSetup_LoadSetupArenaLabel(void);
 ```
 
-Sets the label to the cup title for the first entry, otherwise to the selected arena's level name in upper case.
+Updates the arena name label for the current selection.
 
 Behavior:
 
-- Shows the cup title or the selected arena's name in capitals in the setup screen label.
+- Entry 0 shows the cup title, others the level name in upper case; the text is stored in the setup screen and the label points at it.
 
 ### ScenarioSetup_HideSetupCatalogue
 
@@ -321,11 +339,11 @@ Behavior:
 void ScenarioSetup_HideSetupCatalogue(void);
 ```
 
-Hides the arena catalogue widgets and sets their alpha to zero.
+Hides the whole arena catalogue.
 
 Behavior:
 
-- Makes the arena catalogue invisible.
+- Hides every catalogue widget and sets their alpha to 0.
 
 ### ScenarioSetup_HideArenaCatalogueWidgets
 
@@ -333,11 +351,11 @@ Behavior:
 void ScenarioSetup_HideArenaCatalogueWidgets(void);
 ```
 
-Hides every widget named by the 40 entries of the arena catalogue.
+Hides the widgets of all 40 catalogue entries.
 
 Behavior:
 
-- Hides every arena entry widget of the catalogue.
+- Clears the visible flag of each entry's widget and of its second widget when it has one.
 
 ### ScenarioSetup_GetCategoryEntryCount
 
@@ -345,17 +363,17 @@ Behavior:
 int ScenarioSetup_GetCategoryEntryCount(int index);
 ```
 
-Gives the number of entries of a catalogue list.
+Returns the number of entries of a cup's catalogue list, counting the cup entry.
 
 Behavior:
 
-- Reports how many arenas a catalogue list offers.
+- Pure function.
 
 Parameters:
 
-- `index`: list index 0 to 3.
+- `index`: cup index 0 to 3.
 
-Returns: 5, 7, 17 or 11 for lists 0 to 3, otherwise 0.
+Returns: 5, 7, 17 or 11 for 0 to 3; 0 for any other value.
 
 ### ScenarioSetup_ResolveArenaFromSelection
 
@@ -363,18 +381,18 @@ Returns: 5, 7, 17 or 11 for lists 0 to 3, otherwise 0.
 s32 ScenarioSetup_ResolveArenaFromSelection(s32 gameMode, s32 arenaSelection);
 ```
 
-Looks up the arena value of a selected entry of a game mode's control table.
+Looks up the arena value of a selected catalogue entry.
 
 Behavior:
 
-- Turns the chosen catalogue entry into the arena value that the selected game mode plays on.
+- Finds the entry's widget id among the 40 catalogue entries.
 
 Parameters:
 
-- `gameMode`: game mode 0 to 3.
-- `arenaSelection`: entry index, with 0 treated as 1.
+- `gameMode`: cup index 0 to 3.
+- `arenaSelection`: entry number, with 0 (the cup entry) treated as 1.
 
-Returns: the arena value, or 0 when none matches.
+Returns: the arena value; 0 for an unknown cup or an id not in the catalogue.
 
 ### ScenarioSetup_CategoryToList
 
@@ -382,17 +400,17 @@ Returns: the arena value, or 0 when none matches.
 s32 ScenarioSetup_CategoryToList(s32 category);
 ```
 
-Maps a catalogue category to its list index.
+Maps a screen catalogue category to its cup index.
 
 Behavior:
 
-- Converts a catalogue category into the index of the list that shows it.
+- Pure function.
 
 Parameters:
 
-- `category`: category 0 to 3.
+- `category`: catalogue category 0 to 3.
 
-Returns: the list index.
+Returns: 2, 3, 1 or 0 for categories 0 to 3; 0 for any other value.
 
 ### ScenarioSetup_ReturnSetupEventZero
 
@@ -400,13 +418,13 @@ Returns: the list index.
 s32 ScenarioSetup_ReturnSetupEventZero(void);
 ```
 
-Event handler placeholder that ignores the event.
+Event handler that does nothing.
 
 Behavior:
 
-- Ignores the event and reports zero.
+- No side effects.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_ResetSelectionIndicators
 
@@ -414,11 +432,11 @@ Returns: always zero.
 void ScenarioSetup_ResetSelectionIndicators(void);
 ```
 
-Makes the two selection indicator widgets visible at full alpha and clears the pulse word.
+Shows the two selection indicator widgets at full alpha.
 
 Behavior:
 
-- Shows both selection arrows fully opaque and stops their pulse.
+- Sets both to alpha 255 and visible, and clears reservedWord3 of the setup screen.
 
 ### ScenarioSetup_ClearFlagBits
 
@@ -426,11 +444,13 @@ Behavior:
 void ScenarioSetup_ClearFlagBits(void);
 ```
 
-Clears the 40 played bits of the cup progress.
+Pointer hazard: The played array is 4 bytes, so bits 32 to 39 land one byte past it.
+
+Forgets which cup stages were played.
 
 Behavior:
 
-- Forgets which cup stages were played, so a cup can start over.
+- Writes 40 played bits as 0.
 
 ### ScenarioSetup_CloseSetupScreen
 
@@ -438,13 +458,13 @@ Behavior:
 s32 ScenarioSetup_CloseSetupScreen(void);
 ```
 
-Frees the setup screen, reactivates the controller state, releases the options scene and clears the pointer.
+Releases the scenario setup screen.
 
 Behavior:
 
-- Closes the scenario setup screen and hands control back to the controller state.
+- Frees the screen state, turns frontend controller handling on, releases the options scene and clears g_setupScreen.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_ReturnSetupEventZeroAlt
 
@@ -452,13 +472,13 @@ Returns: always zero.
 s32 ScenarioSetup_ReturnSetupEventZeroAlt(void);
 ```
 
-Event handler placeholder that ignores the event.
+Screen ready handler that does nothing.
 
 Behavior:
 
-- Ignores the event and reports zero.
+- No side effects.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_BeginSetupConfirmation
 
@@ -466,20 +486,20 @@ Returns: always zero.
 s32 ScenarioSetup_BeginSetupConfirmation(s32 element, s32 eventId, s32 eventPayload, s32 eventValue);
 ```
 
-When the screen is in state 3, no reply is pending and the event is a type 3 release, dims the catalogue, hides the buttons and moves to the confirmation state.
+Starts the fade out to screen 11 on a first press of C up.
 
 Behavior:
 
-- Starts the confirmation step when the player releases the select control on the main setup state, hiding the catalogue and buttons.
+- Acts only in state 3 with no reply pending, for a payload from controller source 3 and button 0. Consumes the event, enters state 8, sets the catalogue to alpha 65, hides the selection widgets, dims one widget and plays a sound.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `eventPayload`: event data whose high 16 bits give the event kind.
-- `eventValue`: event value, only 0 acts.
+- `element`: not read.
+- `eventId`: not read.
+- `eventPayload`: packed controller source (high 16 bits) and device.
+- `eventValue`: button id of the press.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_SelectPreviousCatalogueItem
 
@@ -487,20 +507,20 @@ Returns: always zero.
 s32 ScenarioSetup_SelectPreviousCatalogueItem(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-On event 1, moves the selection to the previous entry of the category, updating the label, indicators and preview.
+Moves the arena selection one entry back within the category.
 
 Behavior:
 
-- Moves the arena selection back one entry in its category and refreshes the label, arrows and preview.
+- Always consumes the event. In category 0 entries 11 and above step upward, mirroring the second row. On a change plays a sound, resets the indicators and pulse, and updates the label; on reaching entry 0 also shows the cup marker and the category's preview model.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `event`: event value, only 1 acts.
+- `element`: not read.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `event`: 1 on a new press of the direction; other values do not move.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_SelectNextSetupItem
 
@@ -508,20 +528,20 @@ Returns: always zero.
 s32 ScenarioSetup_SelectNextSetupItem(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-On event 1, moves the selection to the next entry of the category, reversing the order on the second page, and updates the label and indicators.
+Moves the arena selection one entry forward within the category.
 
 Behavior:
 
-- Moves the arena selection forward one entry in its category and refreshes the label and arrows.
+- Always consumes the event. In category 0 entries 11 and above step downward to entry 11 at the lowest, and entry 10 does not advance. On a change plays a sound, resets the indicators and pulse, updates the label and switches which selection widgets are shown.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `event`: event value, only 1 acts.
+- `element`: not read.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `event`: 1 on a new press of the direction; other values do not move.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_SelectPreviousCatalogueCategory
 
@@ -529,20 +549,20 @@ Returns: always zero.
 s32 ScenarioSetup_SelectPreviousCatalogueCategory(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-On event 1, moves to the previous category, keeping the selection within its entries, and updates the label, indicators and preview.
+Moves to the previous arena category.
 
 Behavior:
 
-- Switches to the previous arena category, keeping the selection inside its entries, and refreshes the label, arrows and preview.
+- Always consumes the event. In category 0, entries 5 to 10 instead jump to entry 21 - selection when it exists. On a change plays a sound, resets the indicators and pulse, clamps the selection to the category, updates the label and, for entry 0, the preview model and cup marker.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `event`: event value, only 1 acts.
+- `element`: not read.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `event`: 1 on a new press of the direction; other values do not move.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_SelectNextCatalogueCategory
 
@@ -550,20 +570,20 @@ Returns: always zero.
 s32 ScenarioSetup_SelectNextCatalogueCategory(void *element, void *eventId, void *eventPayload, s32 event);
 ```
 
-On event 1, moves to the next category, keeping the selection within its entries, and updates the label, indicators and preview.
+Moves to the next arena category.
 
 Behavior:
 
-- Switches to the next arena category, keeping the selection inside its entries, and refreshes the label, arrows and preview.
+- Always consumes the event. Category 3 does not move; in category 0, entries 11 and above instead jump to entry 21 - selection. On a change plays a sound, resets the indicators and pulse, clamps the selection to the category, updates the label and, for entry 0, the preview model and cup marker.
 
 Parameters:
 
-- `element`: unused menu element.
-- `eventId`: unused event identifier.
-- `eventPayload`: unused event data.
-- `event`: event value, only 1 acts.
+- `element`: not read.
+- `eventId`: not read.
+- `eventPayload`: not read.
+- `event`: 1 on a new press of the direction; other values do not move.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_EndSetupInput
 
@@ -571,13 +591,13 @@ Returns: always zero.
 s32 ScenarioSetup_EndSetupInput(void);
 ```
 
-Marks the event handled and, in state 3, starts the exit by moving to state 5 with a countdown of 4.
+Starts leaving the setup screen.
 
 Behavior:
 
-- Consumes the event and begins leaving the setup screen when it is in the main state.
+- Consumes the event. In state 3 enters state 5 with a countdown of 4.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_RefreshSetupScreen
 
@@ -585,13 +605,13 @@ Returns: always zero.
 s32 ScenarioSetup_RefreshSetupScreen(void);
 ```
 
-Starts the selected scenario while the setup screen is in state 3.
+Confirms the selected scenario.
 
 Behavior:
 
-- Starts the selected scenario when the screen is in its main state.
+- In state 3 calls ScenarioSetup_StartSelectedScenario; the event is not marked handled.
 
-Returns: always zero.
+Returns: always 0.
 
 ### ScenarioSetup_DispatchCatalogueEvent
 
@@ -599,21 +619,21 @@ Returns: always zero.
 s32 ScenarioSetup_DispatchCatalogueEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the scenario catalogue handler whose event matches and whose actor kind equals the widget's resource or the 30000 wildcard.
+Screen handler that runs the first table entry matching the event and widget id.
 
 Behavior:
 
-- Runs the catalogue handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans the catalogue handler table until a null handler. An entry matches when its event equals eventId and its id equals the widget's resource id or is 30000.
 
 Parameters:
 
 - `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `eventId`: event code.
+- `eventData0`: first payload word, passed on.
+- `eventData1`: second payload word, passed on.
+- `eventData2`: third payload word, passed on.
 
-Returns: the handler's result, or zero when none matches.
+Returns: the matching handler's result; 0 when none matches.
 
 ### ScenarioSetup_OpenResultsScreen
 
@@ -621,19 +641,21 @@ Returns: the handler's result, or zero when none matches.
 s32 ScenarioSetup_OpenResultsScreen(void *root);
 ```
 
-Builds the results screen for a finished match: sorts the players, awards achievements and fills the result rows.
+Original bug: The wrong end reason from Frontend_GetMatchEndReason makes a won Frag Tag trial report failure and withholds its medal.
+
+Pointer hazard: The allocation is neither checked nor cleared, and mode is only written for controller modes 0 and 2.
+
+Builds the results screen of a finished match: ranks the players, grants awards and fills the rows.
 
 Behavior:
 
-- Opens the results screen of a finished match, ranking the players and granting achievements before it shows.
+- Allocates g_matchResultBadgeScreen (816 bytes), starts the opening image transition, accumulates player statistics and sorts the players. Controller mode 0 updates counters and achievements; mode 2 awards milestones when the humans won. Shows the rows, the failure text or the award preview, wraps the buttons, sets headings and level name, and turns controller handling off.
 
 Parameters:
 
-- `root`: Window the results widgets belong to.
+- `root`: root widget of the results screen.
 
-Returns: Result of the final screen setup step.
-
-Note: Retail bug: the wrong end reason from Frontend_GetMatchEndReason makes a won Frag Tag trial report failure and withholds its medal.
+Returns: always 0.
 
 ### ScenarioSetup_FillResultRows
 
@@ -641,11 +663,11 @@ Note: Retail bug: the wrong end reason from Frontend_GetMatchEndReason makes a w
 void ScenarioSetup_FillResultRows(void);
 ```
 
-Fills the four visible player rows of the match results screen with portrait, name, rank, kills, score and badges.
+Fills the up to four visible player rows of the results screen, starting at the scroll position.
 
 Behavior:
 
-- Shows the four visible players of the results screen with their portrait, name, rank, kills, score and badges.
+- Hides all rows, then per row shows portrait, name, rank title, two score columns, a team badge or hit percentage, a team badge or mode counter, and up to two achievement badges for human players. Computer players' names are upper cased in place in their settings record.
 
 ### resultsGame
 
@@ -653,9 +675,13 @@ Behavior:
 static inline Shared_Game *resultsGame(void);
 ```
 
-Gives the game settings record.
+Returns the game settings record.
 
-Returns: the game settings.
+Behavior:
+
+- No side effects.
+
+Returns: address of g_gameSettings.
 
 ### levelGoal
 
@@ -663,9 +689,13 @@ Returns: the game settings.
 static inline LevelGoal *levelGoal(void);
 ```
 
-Gives the current result mode record.
+Returns the current result mode record.
 
-Returns: the level goal.
+Behavior:
+
+- No side effects.
+
+Returns: address of g_currentResultMode.
 
 ### gameStatus
 
@@ -673,9 +703,13 @@ Returns: the level goal.
 static inline CGameStatus *gameStatus(void);
 ```
 
-Gives the game status counters.
+Returns the match status counters.
 
-Returns: the counters block.
+Behavior:
+
+- No side effects.
+
+Returns: address of the counters block in g_gameSettings.
 
 ### resultsTeamTotal
 
@@ -683,13 +717,17 @@ Returns: the counters block.
 static inline s32 resultsTeamTotal(s32 group);
 ```
 
-Gives a team's total for the current goal: its count in goal kind 0, otherwise its score.
+Returns a team's total for the current result mode.
+
+Behavior:
+
+- Reads the status counters.
 
 Parameters:
 
-- `group`: team index.
+- `group`: team index 0 to 4.
 
-Returns: the team total.
+Returns: counts[group] in result mode kind 0, otherwise scores[group].
 
 ### playerSettings
 
@@ -697,7 +735,11 @@ Returns: the team total.
 static inline Shared_PlayerSettingsRecord *playerSettings(void);
 ```
 
-Gives the player settings array of the game settings.
+Returns the player settings array of the game settings.
+
+Behavior:
+
+- No side effects.
 
 Returns: the first player settings record.
 
@@ -707,11 +749,11 @@ Returns: the first player settings record.
 void ScenarioSetup_SortResultsPlayers(void);
 ```
 
-Orders the joined players for the results screen: in team games teams by total and players by their team, otherwise players by the mode's score, with ties falling back to kills.
+Lists the enabled players on the results screen in ranking order.
 
 Behavior:
 
-- Ranks the players for the results screen by team total or score, breaking ties by kills.
+- Rebuilds players and count and resets the scroll position. Result mode kinds 0 and 3 order teams by total, then players by team total and, within a team, by the end reason's score. Other kinds order players by that score. Ties fall back to the score field.
 
 ### ScenarioSetup_HideResultCatalogueWidgets
 
@@ -719,11 +761,11 @@ Behavior:
 void ScenarioSetup_HideResultCatalogueWidgets(void);
 ```
 
-Hides the ten widgets of each of the four result rows, then hides the two rank badge groups.
+Hides all player rows and badges of the results screen.
 
 Behavior:
 
-- Clears the results screen rows and badges so a fresh set of results can be shown.
+- Hides the ten widgets of each of the four rows and both badge groups.
 
 ### ScenarioSetup_InitResultModelPreview
 
@@ -731,11 +773,11 @@ Behavior:
 void ScenarioSetup_InitResultModelPreview(void);
 ```
 
-Shows the result model item and sets up its model preview transform, rotation and speed when a model is selected.
+Shows the awarded item's model preview on the results screen.
 
 Behavior:
 
-- Shows the model preview for a selected result with its starting turn and spin speed.
+- Does nothing when selection is -1. Otherwise shows the preview item at alpha 175 with its caption text, sets the preview's scale, offset, rotation and spin speed and loads the model.
 
 ---
 
