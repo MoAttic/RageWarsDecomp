@@ -1499,7 +1499,7 @@ Page: [resultsoptionsscreen](../Include/Common/resultsoptionsscreen.md)
 - [resultsoptionsscreen struct PlayerSettingsOptionRow](../Include/Common/resultsoptionsscreen.md#struct-playersettingsoptionrow): The portrait record of one character, 0x70 bytes, with its preview placement for each of four players.
 - [resultsoptionsscreen struct Pair](../Include/Common/resultsoptionsscreen.md#struct-pair): Two 32-bit values followed by a third word that reads as one id or as two halfwords.
 - [resultsoptionsscreen struct ResultsOptionEntry](../Include/Common/resultsoptionsscreen.md#struct-resultsoptionentry): One 28 byte node of the trial catalogue, with its widget id and stage selection.
-- [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): A link table row that lists the first trial and up to three follow-up trials that unlock together.
+- [resultsoptionsscreen struct TableFrontendMarkLinkedTrialsAvailable](../Include/Common/resultsoptionsscreen.md#struct-tablefrontendmarklinkedtrialsavailable): The head of a stage preset copy, seen as the record flag and the trials that finishing this one unlocks.
 
 ## Include/Common/rg.h
 

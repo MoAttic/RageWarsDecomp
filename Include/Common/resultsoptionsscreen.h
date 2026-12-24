@@ -200,13 +200,13 @@ extern struct ResultsOptionEntry g_trialCatalogueStages[36];
 
 struct TableFrontendMarkLinkedTrialsAvailable;
 /**
- * A link table row that lists the first trial and up to three follow-up trials that unlock together.
- * @behavior Tells which trials become available when the first one is finished.
+ * The head of a stage preset copy, seen as the record flag and the trials that finishing this one unlocks.
+ * @behavior Tells which trials become available when a trial is finished.
  */
 struct TableFrontendMarkLinkedTrialsAvailable {
     /** Record flag of the stage preset copy. @behavior Trial unlocking MUST NOT read it. */
     u8 recorded; /* +0x0 */
-    /** Trial that unlocks the others. @behavior Finishing it MUST mark the items pending. */
+    /** First follow-up trial number. @behavior A value above zero MUST be marked pending unless owned. */
     u8 first; /* +0x1 */
     /** Trials unlocked together with it. @behavior Only trials not yet owned MUST be marked. */
     u8 items[3]; /* +0x2 */

@@ -30,7 +30,7 @@ Head of a level challenge record: title, opponent character and starting weapons
 
 Behavior:
 
-- Challenge setup MUST equip the listed weapons.
+- Challenge setup MUST equip the listed weapons, and the trial catalogue MUST list them.
 
 ## Functions
 

@@ -10,7 +10,7 @@ struct StagePreset;
 struct StagePreset {
     /** Nonzero when finishing the level is recorded per save slot; also the variant code. @behavior Results MUST record the level only when it is nonzero. */
     u8 recorded;
-    /** Switch states of the four stage switch models. @behavior A zero entry MUST disable its switch. */
+    /** Switch states of the four stage switch models; trial results read the same bytes as up to four linked trial numbers. @behavior A zero entry MUST disable its switch and MUST name no linked trial. */
     u8 reservedAfterRecorded[4];
     /** Seven opponent records, kind first then settings. @behavior Match setup MUST read them in order. */
     u8 opponents[7][4];
@@ -30,7 +30,7 @@ typedef struct StagePreset StagePreset;
 
 /**
  * Head of a level challenge record: title, opponent character and starting weapons.
- * @behavior Challenge setup MUST equip the listed weapons.
+ * @behavior Challenge setup MUST equip the listed weapons, and the trial catalogue MUST list them.
  */
 typedef struct LevelChallenge {
     u8 pad0[2];

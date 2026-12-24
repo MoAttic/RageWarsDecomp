@@ -9,9 +9,11 @@ typedef struct LoadedImageTable LoadedImageTable;
  * @behavior Readers MUST NOT index past the entry count. Header bytes 2 to 7 have no known reader.
  */
 struct LoadedImageTable {
-    s16 count; /* number of entries */
+    /** Number of entries. @behavior Readers MUST bound entry indices by it. */
+    s16 count;
     u8 pad2[6];
-    ImageTableEntry entries[0]; /* one record per image */
+    /** One record per image. @behavior MUST be indexed below count. */
+    ImageTableEntry entries[0];
 };
 
 /* Packed intensity font pixels installed by the resource loader. */
@@ -22,9 +24,12 @@ extern u8 *g_onScreenFontTexture;
  * @behavior The tile loader MUST read width times height pixels from the block.
  */
 typedef struct TextureTileBlock {
-    u32 width; /* texels */
-    u32 height; /* texels */
-    u8 pixels[0]; /* tile pixels follow the header */
+    /** Block width in texels. @behavior MUST be multiplied with height to size the pixels. */
+    u32 width;
+    /** Block height in texels. @behavior MUST be multiplied with width to size the pixels. */
+    u32 height;
+    /** Tile pixels following the header. @behavior The tile loader MUST read them in place. */
+    u8 pixels[0];
 } TextureTileBlock;
 
 /**
@@ -32,10 +37,13 @@ typedef struct TextureTileBlock {
  * @behavior Blocks MUST be read row by row, columns times rows in total.
  */
 typedef struct TextureTileGrid {
-    u16 columns; /* blocks across */
-    u16 rows; /* blocks down */
+    /** Blocks across. @behavior MUST bound the column index. */
+    u16 columns;
+    /** Blocks down. @behavior MUST bound the row index. */
+    u16 rows;
     u8 pad4[4]; /* not read by the tile loader */
-    u8 blocks[1]; /* consecutive tile blocks */
+    /** Consecutive tile blocks. @behavior MUST be walked block by block. */
+    u8 blocks[1];
 } TextureTileGrid;
 struct Hud;
 void OnScreen_DrawStatusBar(struct Hud *hud, s32 which);
@@ -47,8 +55,10 @@ void OnScreen_UpdateMoverScript(struct COverlay *m);
  * @behavior The tag MUST select how the data is decoded.
  */
 typedef struct ResolvedImageResource {
-    u8 *data; /* image bytes */
-    u8 type; /* resource tag */
+    /** Image bytes. @behavior MUST be decoded as the tag says. */
+    u8 *data;
+    /** Resource tag of the image. @behavior MUST select the decoder. */
+    u8 type;
 } ResolvedImageResource;
 /* Byte sizes of one tile image of the given number of texels, and the step from one tile image to the next. */
 
