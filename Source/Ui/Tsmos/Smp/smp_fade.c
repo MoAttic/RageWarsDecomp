@@ -6,10 +6,11 @@
 #include "Smp/smp_slider.h"
 
 /**
- * Steps a running fade widget's two progress values toward their targets by phase and moves it to the next phase when they arrive.
- * @param object fade widget.
- * @return always zero.
- * @behavior Advances a fade widget each frame and switches to its next phase once both progress values reach their targets.
+ * Animates the zoom of a fade controller's frame widget for one tick, opening it horizontally then vertically or closing it in the reverse order.
+ *
+ * @behavior Does nothing unless `running` is 1. In phase 1 it grows the frame's X scale by `scaleX` to `g_fadeProgressTarget`, then its Y scale by `scaleY`; passing the target sets `g_fadeProgressMinimum` as an overshoot, and the next tick snaps to the target and enters phase 3. In phase 2 it shrinks Y to near `g_fadeProgressAlternateTarget`, then X to 0, and enters phase 4. Other phases change nothing.
+ * @param object Fade controller; its `frame` widget MUST be set.
+ * @return Always 0.
  */
 s32 Smp_UpdateFadeProgress(MenuFadeWidget *object) {
     MenuFadeWidget *owner = object;
@@ -78,19 +79,15 @@ const float g_fadeProgressConstants[8] = {
 };
 #endif
 
-/* Creates a fading widget between a frame and an item: finds the frame named by the low half of frameId and the item named
-   by itemId in the current screen, allocates and zeroes the widget, links the frame and the item, resets the frame's
-   progress to g_fadeWidgetInitialProgress, sets both scales to g_fadeWidgetInitialScale, copies the item's four colours and
-   computes the green and red step per tick of the fade over 75 steps. Marks the widget active, starts it through
-   SmpSlider_EnableTransition and SmpSlider_SetTransitionMode(1) and attaches it to the frame through Node_InsertWidgetBefore.
-   Returns the widget. */
-
 /**
- * Creates a fade widget of kind 2912 over a frame widget, copies the item's colours and fade steps and starts its transition.
- * @param frameId resource id of the frame widget.
- * @param itemId resource id of the item widget whose colours fade.
- * @return the new fade widget.
- * @behavior Builds a fade widget over an existing frame widget that starts fading as soon as it exists.
+ * Creates a controller that zooms a frame widget open from zero width and starts it with the opening sound.
+ *
+ * @behavior Allocates and zeroes a 124-byte kind 2912 widget linked to the frame and the colour widget, sets both scale steps to `g_fadeWidgetInitialScale`, sets the frame's scale to (0, `g_fadeWidgetInitialProgress`), copies the four colours and derives two colour steps over 75 ticks. Sets `active` and `running`, enters phase 1, which plays flat sound 3703, and inserts the controller before the frame.
+ * @param frameId Resource id of the frame widget on the current menu screen.
+ * @param itemId Resource id of the widget whose colours are copied.
+ * @return The new fade controller.
+ * @note The colour steps are unsigned, so a negative channel difference wraps to a large value. This file does not read them back.
+ * @hazard The lookups and the allocation are not checked for null.
  */
 MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
     MenuFadeWidget *frame;
@@ -125,8 +122,9 @@ MenuFadeWidget *SmpFade_CreateFadeWidget(s32 frameId, s32 itemId) {
 }
 
 /**
- * Registers the event and draw handlers of the fade class, 2912, with the screen manager.
- * @behavior Makes the screen manager route kind 2912 widgets to the fade handlers.
+ * Registers the fade widget kind with the screen manager.
+ *
+ * @behavior Binds `SmpSlider_DispatchTransitionEvent` as event handler and `SmpSlider_IgnoreFormattedMessage` as draw handler of widget kind 2912, with handler flags 3.
  */
 void SmpFade_RegisterFadeClass(void) {
     SmSmngr_RegisterElementHandlers(2912, g_SmpSlider_DispatchTransitionEventAddress, g_SmpSlider_IgnoreFormattedMessageAddress, 3);

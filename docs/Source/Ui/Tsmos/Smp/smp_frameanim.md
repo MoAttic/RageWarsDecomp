@@ -18,19 +18,23 @@ None.
 s32 SmpFrameAnim_UpdateFrameSequence(struct FrameSequence *sequence, s32 eventId, s32 elapsed);
 ```
 
-Advances a frame sequence by the elapsed time and, when a frame's duration passes, steps forward or backward and applies the ping pong, loop or repeat flags at the ends.
+Pointer hazard: Ping-pong on a one-frame sequence sets an index outside the frames, -1 or 1.
+
+Plays a frame animation for one tick: shows the current frame and advances the index once the frame duration is exceeded.
 
 Behavior:
 
-- Plays a frame animation forward in time. Frames change when their duration passes, and the loop, ping pong and repeat flags decide what happens at either end.
+- Does nothing while flag 4 is set. Otherwise it adds `elapsed`, stores the current frame handle in the target widget and, past `duration`, resets the timer and steps forward (flag 1) or backward. At an end, flag 16 reverses direction; else flag 32 restarts while `loops` is positive, decrementing it; else flag 8 restarts; else the frame holds.
 
 Parameters:
 
-- `sequence`: frame sequence to update.
-- `eventId`: unused event identifier.
-- `elapsed`: time added to the sequence.
+- `sequence`: Frame animation controller.
+- `eventId`: Not read.
+- `elapsed`: Time passed since the last tick, in the units of `duration`.
 
-Returns: always zero.
+Returns: Always 0.
+
+Note: The widget shows a new index from the following tick.
 
 ### SmpFrameAnim_RegisterFrameAnimClass
 
@@ -38,11 +42,11 @@ Returns: always zero.
 void SmpFrameAnim_RegisterFrameAnimClass(void);
 ```
 
-Registers the event and draw handlers of the frame animation class, 2911, with the screen manager.
+Registers the frame animation widget kind with the screen manager.
 
 Behavior:
 
-- Makes the screen manager route kind 2911 widgets to the frame animation handlers.
+- Binds `SmpFrameAnim_DispatchEvent` as event handler and `SmpFrameAnim_IgnoreEvent` as draw handler of widget kind 2911, with handler flags 3.
 
 ### SmpFrameAnim_CreateFrameSequence
 
@@ -50,18 +54,20 @@ Behavior:
 Animation *SmpFrameAnim_CreateFrameSequence(s32 id, s32 *frames);
 ```
 
-Creates a frame animation widget of kind 2911 over a resource widget, counts the frames up to the -1 terminator and starts it forward at frame 0.
+Pointer hazard: The lookup and the allocation are not checked for null.
+
+Creates a controller that animates a widget through a list of frame handles, playing forward once from frame 0.
 
 Behavior:
 
-- Builds a frame animation from a list of frame ids ending in minus one, positioned at the first frame and playing forward.
+- Allocates and zeroes a 100-byte kind 2911 widget, counts the frames up to the -1 terminator, sets flag 1, frame 0, duration 0 and loop count 0, and inserts the controller before the target widget.
 
 Parameters:
 
-- `id`: resource id of the widget that is animated.
-- `frames`: frame handles ending with -1.
+- `id`: Resource id of the animated widget on the current menu screen.
+- `frames`: Frame handles ending with -1. The pointer is kept, so the array MUST outlive the controller.
 
-Returns: the new animation.
+Returns: The new controller.
 
 ### SmpFrameAnim_SetSequenceFrame
 
@@ -69,16 +75,16 @@ Returns: the new animation.
 void SmpFrameAnim_SetSequenceFrame(struct FrameSequence *sequence, s32 frame);
 ```
 
-Sets the current frame of a sequence.
+Sets the frame index of an animation.
 
 Behavior:
 
-- Jumps the animation to the given frame.
+- Stores the index; the widget shows it at the next unpaused tick. The frame timer is not reset.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `frame`: frame index.
+- `sequence`: Frame animation controller.
+- `frame`: Frame index; MUST be from 0 to the frame count minus 1. It is not checked.
 
 ### SmpFrameAnim_SetSequenceDuration
 
@@ -86,16 +92,16 @@ Parameters:
 void SmpFrameAnim_SetSequenceDuration(struct FrameSequence *sequence, s32 duration);
 ```
 
-Sets how long each frame of a sequence is shown.
+Sets how long each frame of an animation is shown.
 
 Behavior:
 
-- Sets how long each frame stays on screen, which changes the playback speed.
+- Stores the duration; the index advances on the first tick whose accumulated time exceeds it.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `duration`: frame duration.
+- `sequence`: Frame animation controller.
+- `duration`: Time per frame, in the units of the tick time.
 
 ### SmpFrameAnim_GetSequenceFrame
 
@@ -103,17 +109,17 @@ Parameters:
 s32 SmpFrameAnim_GetSequenceFrame(struct FrameSequence *sequence);
 ```
 
-Reads the current frame of a sequence.
+Reads the frame index of an animation.
 
 Behavior:
 
-- Reports the frame the animation is showing.
+- Reads only.
 
 Parameters:
 
-- `sequence`: frame sequence.
+- `sequence`: Frame animation controller.
 
-Returns: the frame index.
+Returns: The current frame index, counted from 0.
 
 ### SmpFrameAnim_GetFrameCount
 
@@ -121,17 +127,17 @@ Returns: the frame index.
 s32 SmpFrameAnim_GetFrameCount(struct FrameSequence *sequence);
 ```
 
-Reads the number of frames of a sequence.
+Reads the number of frames of an animation.
 
 Behavior:
 
-- Reports how many frames the animation holds.
+- Reads only.
 
 Parameters:
 
-- `sequence`: frame sequence.
+- `sequence`: Frame animation controller.
 
-Returns: the frame count.
+Returns: The number of handles before the -1 terminator, counted at creation.
 
 ### SmpFrameAnim_SetLoopCount
 
@@ -139,16 +145,16 @@ Returns: the frame count.
 void SmpFrameAnim_SetLoopCount(struct FrameSequence *sequence, s32 loops);
 ```
 
-Sets the number of loops left in a sequence.
+Sets how many counted restarts an animation has left.
 
 Behavior:
 
-- Sets how many more loops the animation plays.
+- Stores the count, which only takes effect with flag 32.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `loops`: loop count.
+- `sequence`: Frame animation controller.
+- `loops`: Number of restarts; 0 or less holds the end frame.
 
 ### SmpFrameAnim_GetLoopCount
 
@@ -156,17 +162,17 @@ Parameters:
 s32 SmpFrameAnim_GetLoopCount(struct FrameSequence *sequence);
 ```
 
-Reads the number of loops left in a sequence.
+Reads how many counted restarts an animation has left.
 
 Behavior:
 
-- Reports how many more loops the animation plays.
+- Reads only.
 
 Parameters:
 
-- `sequence`: frame sequence.
+- `sequence`: Frame animation controller.
 
-Returns: the loop count.
+Returns: The remaining restart count.
 
 ### SmpFrameAnim_AddSequenceFlags
 
@@ -174,16 +180,16 @@ Returns: the loop count.
 void SmpFrameAnim_AddSequenceFlags(struct FrameSequence *sequence, s32 bits);
 ```
 
-Sets flag bits on a sequence.
+Turns on playback flags of an animation.
 
 Behavior:
 
-- Turns on the given playback flags and leaves the other flags as they were.
+- Sets the given bits and keeps the others.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `bits`: flag bits to set.
+- `sequence`: Frame animation controller.
+- `bits`: Flags: 1 forward, 2 backward, 4 paused, 8 loop, 16 ping-pong, 32 counted loop.
 
 ### SmpFrameAnim_ClearSequenceFlags
 
@@ -191,16 +197,16 @@ Parameters:
 void SmpFrameAnim_ClearSequenceFlags(struct FrameSequence *sequence, s32 bits);
 ```
 
-Clears flag bits on a sequence.
+Turns off playback flags of an animation.
 
 Behavior:
 
-- Turns off the given playback flags and leaves the other flags as they were.
+- Clears the given bits and keeps the others.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `bits`: flag bits to clear.
+- `sequence`: Frame animation controller.
+- `bits`: Flag bits to clear.
 
 ### SmpFrameAnim_HasSequenceFlags
 
@@ -208,18 +214,18 @@ Parameters:
 s32 SmpFrameAnim_HasSequenceFlags(struct FrameSequence *sequence, s32 bits);
 ```
 
-Tests whether any of the given flag bits is set on a sequence.
+Tests whether an animation has any of the given playback flags.
 
 Behavior:
 
-- Answers whether at least one of the given playback flags is on.
+- Reads only.
 
 Parameters:
 
-- `sequence`: frame sequence.
-- `bits`: flag bits to test.
+- `sequence`: Frame animation controller.
+- `bits`: Flag bits to test.
 
-Returns: 1 when one is set, otherwise 0.
+Returns: 1 when at least one of the bits is set, otherwise 0.
 
 ### SmpFrameAnim_DispatchEvent
 
@@ -227,21 +233,21 @@ Returns: 1 when one is set, otherwise 0.
 s32 SmpFrameAnim_DispatchEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the frame animation handler whose event matches and whose actor kind equals the widget's resource or any kind, walking the handler column by row offset.
+Routes a widget event to the first handler in the frame animation event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the frame animation handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_smpEventHandlerTables`, walking the handler column by row offset from `g_frameAnimationEventHandlers`, up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpFrameAnim_IgnoreEvent
 
@@ -249,16 +255,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpFrameAnim_IgnoreEvent(s32 widget, struct Triple eventData);
 ```
 
-Draw handler placeholder that does nothing.
+Draws nothing for a frame animation controller widget, which has no picture of its own.
 
 Behavior:
 
-- Accepts a draw call and does nothing, because a frame animation widget draws through its child.
+- Has no effect. It is the draw handler of the frame animation widget kind.
 
 Parameters:
 
-- `widget`: unused widget.
-- `eventData`: unused event data.
+- `widget`: Not read.
+- `eventData`: Not read.
 
 ### SmpFrameAnim_DestroyController
 
@@ -266,17 +272,17 @@ Parameters:
 s32 SmpFrameAnim_DestroyController(void *allocation);
 ```
 
-Frees a frame animation controller allocation.
+Releases the memory of a frame animation controller widget.
 
 Behavior:
 
-- Returns the frame animation controller's memory to the allocator and reports zero.
+- Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
 
 Parameters:
 
-- `allocation`: memory to free.
+- `allocation`: Controller widget to free.
 
-Returns: always zero.
+Returns: Always 0.
 
 ---
 

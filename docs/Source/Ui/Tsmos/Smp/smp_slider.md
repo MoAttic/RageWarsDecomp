@@ -18,16 +18,16 @@ None.
 void SmpSlider_SetTransitionMode(struct MenuFadeWidget *object, s32 mode);
 ```
 
-Sets the transition mode of a widget and plays the sound for mode 1 or 2.
+Sets the zoom phase of a fade controller and plays the sound of opening or closing.
 
 Behavior:
 
-- Selects how a widget transitions in or out, and plays the matching sound for the two audible modes.
+- Stores the phase. Phase 1 plays flat sound 3703 and phase 2 flat sound 3702.
 
 Parameters:
 
-- `object`: widget with a transition mode.
-- `mode`: transition mode.
+- `object`: Fade controller.
+- `mode`: Phase: 1 opening, 2 closing, 3 open, 4 closed.
 
 ### SmpSlider_GetTransitionMode
 
@@ -35,17 +35,17 @@ Parameters:
 s32 SmpSlider_GetTransitionMode(s32 *record);
 ```
 
-Reads the transition mode of a widget.
+Reads the zoom phase of a fade controller.
 
 Behavior:
 
-- Reports the transition mode a widget is using.
+- Reads only.
 
 Parameters:
 
-- `record`: widget with a transition mode.
+- `record`: Fade controller.
 
-Returns: the mode.
+Returns: The phase: 1 opening, 2 closing, 3 open, 4 closed.
 
 ### SmpSlider_EnableTransition
 
@@ -53,15 +53,15 @@ Returns: the mode.
 void SmpSlider_EnableTransition(struct Access_s32_5C *object);
 ```
 
-Turns on the transition flag of a widget.
+Lets a fade controller animate on each tick.
 
 Behavior:
 
-- Lets the widget run its transition.
+- Sets the running word at offset 0x5C to 1.
 
 Parameters:
 
-- `object`: widget to change.
+- `object`: Fade controller.
 
 ### SmpSlider_DisableTransition
 
@@ -69,15 +69,15 @@ Parameters:
 void SmpSlider_DisableTransition(struct Access_s32_5C *object);
 ```
 
-Turns off the transition flag of a widget.
+Freezes the zoom animation of a fade controller.
 
 Behavior:
 
-- Stops the widget from running its transition.
+- Sets the running word at offset 0x5C to 0.
 
 Parameters:
 
-- `object`: widget to change.
+- `object`: Fade controller.
 
 ### SmpSlider_DispatchTransitionEvent
 
@@ -85,21 +85,21 @@ Parameters:
 s32 SmpSlider_DispatchTransitionEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the transition handler whose event matches and whose actor kind equals the widget's resource or any kind.
+Routes a widget event to the first handler in the fade event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the transition handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_sliderTransitionEventIds` up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpSlider_IgnoreFormattedMessage
 
@@ -107,16 +107,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpSlider_IgnoreFormattedMessage(void *target, const char *format, ...);
 ```
 
-Disabled debug print that takes a target and a format and does nothing.
+Draws nothing: the empty draw handler of the fade controller widget kind.
 
 Behavior:
 
-- Accepts a debug message and discards it, because debug printing is disabled in the shipped game.
+- Has no effect.
 
 Parameters:
 
-- `target`: unused target.
-- `format`: unused format string.
+- `target`: Not read.
+- `format`: Not read.
 
 ### SmpSlider_DestroyController
 
@@ -124,17 +124,17 @@ Parameters:
 s32 SmpSlider_DestroyController(void *allocation);
 ```
 
-Frees a slider controller allocation.
+Releases the memory of a fade controller widget.
 
 Behavior:
 
-- Returns the slider controller's memory to the allocator and reports zero.
+- Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
 
 Parameters:
 
-- `allocation`: memory to free.
+- `allocation`: Controller widget to free.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpSlider_RegisterSliderClass
 
@@ -142,11 +142,11 @@ Returns: always zero.
 void SmpSlider_RegisterSliderClass(void);
 ```
 
-Registers the event and draw handlers of the slider class, 2915, with the screen manager.
+Registers the slider widget kind with the screen manager.
 
 Behavior:
 
-- Makes the screen manager route kind 2915 widgets to the slider handlers.
+- Binds `SmpSlider_DispatchSliderEvent` as event handler and `SmpSlider_DrawSliderWidget` as draw handler of widget kind 2915, with handler flags 3.
 
 ### SmpSlider_CreateSliderWidget
 
@@ -154,19 +154,21 @@ Behavior:
 MenuSliderWidget *SmpSlider_CreateSliderWidget(s32 sliderWidgetId, s32 childWidgetId, s32 initialTransition);
 ```
 
-Replaces a widget with a slider controller of kind 2915 that tracks the bar widget, its length and its step count.
+Pointer hazard: The lookups and the allocation are not checked for null.
+
+Wraps a widget in a slider controller whose value is shown by the width of a bar widget.
 
 Behavior:
 
-- Turns a widget into a scroll slider that moves a bar widget along its track in discrete steps.
+- Allocates and zeroes an 88-byte kind 2915 widget, copies the source's header and instance words, records the bar widget and its current width as the full length, sets value 0 and scroll mode 2, takes the source's place in the tree with the source as child, sets the source's resource id to -1 and redirects tree links. The bar width is not changed yet.
 
 Parameters:
 
-- `sliderWidgetId`: resource id of the widget replaced.
-- `childWidgetId`: resource id of the bar widget.
-- `initialTransition`: number of slider steps.
+- `sliderWidgetId`: Resource id of the widget to wrap.
+- `childWidgetId`: Resource id of the bar widget.
+- `initialTransition`: Largest value of the slider; MUST NOT be 0.
 
-Returns: the new slider widget.
+Returns: The new slider controller.
 
 ### SmpSlider_GetSliderItem
 
@@ -174,17 +176,17 @@ Returns: the new slider widget.
 s32 SmpSlider_GetSliderItem(s32 *record);
 ```
 
-Reads the item the scroll bar currently shows.
+Reads the value of a slider.
 
 Behavior:
 
-- Reports which item the scroll bar is on.
+- Reads only.
 
 Parameters:
 
-- `record`: scroll bar.
+- `record`: Slider controller.
 
-Returns: the item index.
+Returns: The current value, normally from 0 to the slider's maximum.
 
 ### SmpSlider_SetSliderItem
 
@@ -192,16 +194,16 @@ Returns: the item index.
 void SmpSlider_SetSliderItem(struct Scroll *scroll, s32 item);
 ```
 
-Sets the scroll bar's item and moves the bar to the matching position.
+Sets the value of a slider and resizes its bar to match.
 
 Behavior:
 
-- Moves the scroll bar to the given item and slides the bar to its position.
+- Stores the value and sets the bar widget's width to the value divided by the maximum, times the full length.
 
 Parameters:
 
-- `scroll`: scroll bar.
-- `item`: item index.
+- `scroll`: Slider controller; its maximum MUST NOT be 0.
+- `item`: New value, 0 to the maximum. It is not clamped.
 
 ### SmpSlider_DispatchSliderEvent
 
@@ -209,21 +211,21 @@ Parameters:
 s32 SmpSlider_DispatchSliderEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the slider handler whose event matches and whose actor kind equals the widget's resource or any kind.
+Routes a widget event to the first handler in the slider event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the slider handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_sliderWidgetEventIds` up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpSlider_DrawSliderWidget
 
@@ -231,16 +233,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpSlider_DrawSliderWidget(void *widget, Args args);
 ```
 
-Draws the visible children of a slider widget inside its clip rectangle and restores the previous clip.
+Draws the wrapped contents of a slider widget, clipped to the widget's rectangle when its clip flag is set.
 
 Behavior:
 
-- Draws the visible children of the slider only inside its clip rectangle, then restores the earlier clip.
+- Does nothing when `Widget_ComputeWidgetBounds` reports the widget invisible. Otherwise it draws the visible widgets in the child list; with flag 0x200 it narrows the clip bounds to the widget's hit box for that draw and then restores them.
 
 Parameters:
 
-- `widget`: slider widget.
-- `args`: draw context holding the origin, scale, flags and alpha.
+- `widget`: Slider widget to draw.
+- `args`: Draw context passed by value: origin, scale, flags and alpha.
 
 ### SmpSlider_DecrementSliderItem
 
@@ -248,15 +250,15 @@ Parameters:
 void SmpSlider_DecrementSliderItem(struct Scroll *scroll);
 ```
 
-Steps the scroll bar's item down by one unless it is at zero.
+Steps a slider value down by one, stopping at 0.
 
 Behavior:
 
-- Moves the scroll bar back one item and stops at the first.
+- Unless the value is already at 0, stores the new value and resizes the bar widget.
 
 Parameters:
 
-- `scroll`: scroll bar.
+- `scroll`: Slider controller.
 
 ### SmpSlider_IncrementSliderItem
 
@@ -264,15 +266,15 @@ Parameters:
 void SmpSlider_IncrementSliderItem(struct Scroll *scroll);
 ```
 
-Steps the scroll bar's item up by one unless it is at its maximum.
+Steps a slider value up by one, stopping at the maximum.
 
 Behavior:
 
-- Moves the scroll bar forward one item and stops at the last.
+- Unless the value is already at the maximum, stores the new value and resizes the bar widget.
 
 Parameters:
 
-- `scroll`: scroll bar.
+- `scroll`: Slider controller.
 
 ### SmpSlider_DimSliderItems
 
@@ -280,17 +282,17 @@ Parameters:
 s32 SmpSlider_DimSliderItems(struct MenuSliderWidget *menu);
 ```
 
-Sets the state to 2 and the alpha of every item not of kind 8 to 100.
+Stops held scrolling of a slider and dims its children.
 
 Behavior:
 
-- Puts the slider into its idle state and fades every item except kind 8 items to the dim level.
+- Sets the scroll mode to 2 (idle) and the alpha of each direct child whose kind is not 8 to 100.
 
 Parameters:
 
-- `menu`: slider whose items are dimmed.
+- `menu`: Slider controller.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpSlider_HighlightSliderItems
 
@@ -298,17 +300,17 @@ Returns: always zero.
 s32 SmpSlider_HighlightSliderItems(struct MenuSliderWidget *menu);
 ```
 
-Sets the state to 2 and the alpha of every item not of kind 8 to 200.
+Stops held scrolling of a slider and highlights its children.
 
 Behavior:
 
-- Puts the slider into its idle state and brightens every item except kind 8 items to the highlight level.
+- Sets the scroll mode to 2 (idle) and the alpha of each direct child whose kind is not 8 to 200.
 
 Parameters:
 
-- `menu`: slider whose items are highlighted.
+- `menu`: Slider controller.
 
-Returns: always zero.
+Returns: Always 0.
 
 ---
 

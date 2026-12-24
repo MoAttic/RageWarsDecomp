@@ -18,18 +18,20 @@ None.
 MenuListWidget *SmpButton_CreateListWidget(s32 listWidgetId, s32 itemWidgetId);
 ```
 
-Replaces a list widget with a list controller of kind 2916 that holds its entries and the item widget it selects.
+Pointer hazard: The lookups and the allocation are not checked for null.
+
+Wraps a widget of the current menu screen in a list controller that shows one of up to 10 text entries in a separate item widget.
 
 Behavior:
 
-- Turns a widget into a scrollable list that keeps its entries and a separate item widget that shows the selection.
+- Allocates and zeroes a 280-byte kind 2916 widget, copies the header and instance words of the source widget into it, starts it with no entries and index 0, puts it in the source's place in the tree with the source as its child, sets the source's resource id to -1 and redirects tree links that pointed at the source.
 
 Parameters:
 
-- `listWidgetId`: resource id of the list widget.
-- `itemWidgetId`: resource id of the item widget shown.
+- `listWidgetId`: Resource id of the widget to wrap; MUST exist on the current menu screen.
+- `itemWidgetId`: Resource id of the widget that displays the selected entry; MUST exist on the same screen.
 
-Returns: the new list widget.
+Returns: The new list widget.
 
 ### SmpButton_GetListSelection
 
@@ -37,17 +39,17 @@ Returns: the new list widget.
 s32 SmpButton_GetListSelection(s32 *record);
 ```
 
-Reads the selected entry index of a menu list.
+Reads the selected entry index of a list widget.
 
 Behavior:
 
-- Reports which entry of the list is selected.
+- Reads only.
 
 Parameters:
 
-- `record`: list widget.
+- `record`: List widget, a `MenuListWidget`.
 
-Returns: the selected index.
+Returns: The selected entry index, counted from 0.
 
 ### SmpButton_SelectListEntry
 
@@ -55,16 +57,18 @@ Returns: the selected index.
 void SmpButton_SelectListEntry(struct MenuListWidget *menu, s32 index);
 ```
 
-Selects an entry of a list and points the item widget at it.
+Pointer hazard: The index is not range checked against the 10 entry slots.
+
+Selects a list entry by index and shows its text in the item widget.
 
 Behavior:
 
-- Chooses a list entry and makes the item widget show it.
+- Stores the index in the list and points the item widget's text at that entry.
 
 Parameters:
 
-- `menu`: list widget.
-- `index`: entry index to select.
+- `menu`: List widget.
+- `index`: Entry index; MUST be from 0 to the entry count minus 1.
 
 ### SmpButton_AppendListText
 
@@ -72,16 +76,18 @@ Parameters:
 void SmpButton_AppendListText(struct MenuListWidget *menu, u8 *text);
 ```
 
-Copies a text into the next entry of a list.
+Pointer hazard: Neither the entry count nor the string length is checked.
+
+Adds a copy of a text as the next entry of a list widget.
 
 Behavior:
 
-- Adds a line of text as the next entry of the list.
+- Copies the string into the first unused entry and increments the entry count. The selection and the item widget are not changed.
 
 Parameters:
 
-- `menu`: list widget.
-- `text`: text to append.
+- `menu`: List widget; MUST hold fewer than 10 entries.
+- `text`: NUL-terminated string; MUST fit in one entry.
 
 ### SmpButton_DispatchListEvent
 
@@ -89,21 +95,21 @@ Parameters:
 s32 SmpButton_DispatchListEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the list handler whose event matches and whose actor kind equals the widget's resource or any kind.
+Routes a widget event to the first handler in the list event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the list handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_listButtonEventIds` up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpButton_DrawListWidget
 
@@ -111,16 +117,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpButton_DrawListWidget(Shared_Item *widget, Args args);
 ```
 
-Draws the visible label children of a list widget inside its clip rectangle and restores the previous clip.
+Draws the wrapped contents of a list widget, clipped to the widget's rectangle when its clip flag is set.
 
 Behavior:
 
-- Draws the visible entries of the list only inside its clip rectangle, then restores the earlier clip.
+- Does nothing when `Widget_ComputeWidgetBounds` reports the widget invisible. Otherwise it draws the visible widgets in the child list; with flag 0x200 it narrows the clip bounds to the widget's hit box for that draw and then restores them.
 
 Parameters:
 
-- `widget`: list widget.
-- `args`: draw context holding the origin, scale, flags and alpha.
+- `widget`: List widget to draw.
+- `args`: Draw context passed by value: origin, scale, flags and alpha.
 
 ### SmpButton_DimListItems
 
@@ -128,17 +134,17 @@ Parameters:
 s32 SmpButton_DimListItems(struct Widget *menu);
 ```
 
-Sets the alpha of every list item not of kind 8 to 100.
+Dims the contents of a list widget.
 
 Behavior:
 
-- Fades every list item except kind 8 items to the dim level.
+- Sets the alpha of each direct child whose kind is not 8 to 100.
 
 Parameters:
 
-- `menu`: list whose items are dimmed.
+- `menu`: List widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_HighlightListItems
 
@@ -146,17 +152,17 @@ Returns: always zero.
 s32 SmpButton_HighlightListItems(struct Widget *menu);
 ```
 
-Sets the alpha of every list item not of kind 8 to 200.
+Highlights the contents of a list widget.
 
 Behavior:
 
-- Brightens every list item except kind 8 items to the highlight level.
+- Sets the alpha of each direct child whose kind is not 8 to 200.
 
 Parameters:
 
-- `menu`: list whose items are highlighted.
+- `menu`: List widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_DimListItemsWithSound
 
@@ -164,17 +170,17 @@ Returns: always zero.
 s32 SmpButton_DimListItemsWithSound(struct Widget *list);
 ```
 
-Plays a sound and sets the alpha of every list item not of kind 8 to 100.
+Dims the contents of a list widget and plays a sound.
 
 Behavior:
 
-- Fades the list items like the plain dim and plays the interface sound with it.
+- Plays flat sound 3700. Sets the alpha of each direct child whose kind is not 8 to 100.
 
 Parameters:
 
-- `list`: list whose items are dimmed.
+- `list`: List widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_SelectNextListEntry
 
@@ -182,20 +188,20 @@ Returns: always zero.
 s32 SmpButton_SelectNextListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active);
 ```
 
-On a press, steps the list selection forward with wrap, points the item widget at it and plays a sound.
+Moves a list selection one entry forward with wrap-around when the input is active.
 
 Behavior:
 
-- Moves the selection to the next list entry on a press, wrapping from the last to the first, with a sound.
+- When `active` is 1, steps the index forward, wrapping from the last entry to the first, points the item widget's text at the selected entry and plays flat sound 3713. Otherwise it does nothing.
 
 Parameters:
 
-- `menu`: list widget.
-- `second`: unused.
-- `third`: unused.
-- `active`: event value, only 1 acts.
+- `menu`: List widget.
+- `second`: Not read.
+- `third`: Not read.
+- `active`: Input value of the event; only 1 moves the selection.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_SelectPreviousListEntry
 
@@ -203,20 +209,22 @@ Returns: always zero.
 s32 SmpButton_SelectPreviousListEntry(struct MenuListWidget *menu, void *second, void *third, s32 active);
 ```
 
-On a press, steps the list selection back with wrap, points the item widget at it and plays a sound.
+Pointer hazard: With no entries the index becomes -1 and the item widget points before the entry array.
+
+Moves a list selection one entry back with wrap-around when the input is active.
 
 Behavior:
 
-- Moves the selection to the previous list entry on a press, wrapping from the first to the last, with a sound.
+- When `active` is 1, steps the index back, wrapping from the first entry to the last, points the item widget's text at the selected entry and plays flat sound 3713. Otherwise it does nothing.
 
 Parameters:
 
-- `menu`: list widget.
-- `second`: unused.
-- `third`: unused.
-- `active`: event value, only 1 acts.
+- `menu`: List widget.
+- `second`: Not read.
+- `third`: Not read.
+- `active`: Input value of the event; only 1 moves the selection.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_DestroyListController
 
@@ -224,17 +232,17 @@ Returns: always zero.
 s32 SmpButton_DestroyListController(void *allocation);
 ```
 
-Frees a list controller allocation.
+Releases the memory of a list controller widget.
 
 Behavior:
 
-- Returns the list controller's memory to the allocator and reports zero.
+- Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
 
 Parameters:
 
-- `allocation`: memory to free.
+- `allocation`: Controller widget to free.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_RegisterButtonClass
 
@@ -242,11 +250,11 @@ Returns: always zero.
 void SmpButton_RegisterButtonClass(void);
 ```
 
-Registers the event and draw handlers of the button class, 2913, with the screen manager.
+Registers the button wrapper widget kind with the screen manager.
 
 Behavior:
 
-- Makes the screen manager route kind 2913 widgets to the button handlers.
+- Binds `SmpButton_DispatchButtonEvent` and `SmpButton_DrawButtonWidget` to widget kind 2913 with handler flags 3.
 
 ### SmpButton_WrapButtonWidget
 
@@ -254,15 +262,17 @@ Behavior:
 void SmpButton_WrapButtonWidget(s32 widgetResourceId);
 ```
 
-Replaces a widget with a button wrapper of kind 2913 that takes over its place in the tree.
+Pointer hazard: The lookup and the allocation are not checked for null.
+
+Wraps a widget of the current menu screen in a button controller that handles its focus events.
 
 Behavior:
 
-- Puts a button wrapper around a widget, in the widget's place in the tree, so the widget reacts as a button.
+- Allocates and zeroes a 68-byte kind 2913 widget, copies the header and instance words of the source into it, puts it in the source's place in the tree with the source as its child, sets the source's resource id to -1 and redirects tree links that pointed at the source.
 
 Parameters:
 
-- `widgetResourceId`: resource id of the widget to wrap.
+- `widgetResourceId`: Resource id of the widget to wrap; MUST exist on the current menu screen.
 
 ### SmpButton_EnsureButtonWrapper
 
@@ -270,15 +280,17 @@ Parameters:
 void SmpButton_EnsureButtonWrapper(RecordSmpButtonEnsureButtonWrapper *source);
 ```
 
-Wraps a widget in a button wrapper unless it already is one.
+Pointer hazard: The allocation is not checked for null.
+
+Wraps a widget in a button controller unless the widget is itself a button controller.
 
 Behavior:
 
-- Guarantees a widget has a button wrapper, adding one only when it is missing.
+- Returns at once for a kind 2913 widget. Otherwise it wraps the widget as `SmpButton_WrapButtonWidget` does: allocates the controller, takes over the widget's place and resource id and redirects tree links.
 
 Parameters:
 
-- `source`: widget to wrap.
+- `source`: Widget on the current menu screen.
 
 ### SmpButton_DispatchButtonEvent
 
@@ -286,21 +298,21 @@ Parameters:
 s32 SmpButton_DispatchButtonEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the button handler whose event matches and whose actor kind equals the widget's resource or any kind.
+Routes a widget event to the first handler in the button event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the button handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_buttonWidgetEventIds` up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpButton_DrawButtonWidget
 
@@ -308,16 +320,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpButton_DrawButtonWidget(Shared_Item *widget, Args args);
 ```
 
-Draws the visible label children of a button widget inside its clip rectangle and restores the previous clip.
+Draws the wrapped contents of a button widget, clipped to the widget's rectangle when its clip flag is set.
 
 Behavior:
 
-- Draws the visible labels of the button only inside its clip rectangle, then restores the earlier clip.
+- Does nothing when `Widget_ComputeWidgetBounds` reports the widget invisible. Otherwise it draws the visible widgets in the child list; with flag 0x200 it narrows the clip bounds to the widget's hit box for that draw and then restores them.
 
 Parameters:
 
-- `widget`: button widget.
-- `args`: draw context holding the origin, scale, flags and alpha.
+- `widget`: Button widget to draw.
+- `args`: Draw context passed by value: origin, scale, flags and alpha.
 
 ### SmpButton_DimButtonItems
 
@@ -325,17 +337,17 @@ Parameters:
 s32 SmpButton_DimButtonItems(struct Widget *menu);
 ```
 
-Sets the alpha of every button item not of kind 8 to 100.
+Dims the contents of a button widget.
 
 Behavior:
 
-- Fades every button item except kind 8 items to the dim level.
+- Sets the alpha of each direct child whose kind is not 8 to 100.
 
 Parameters:
 
-- `menu`: button whose items are dimmed.
+- `menu`: Button widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_HighlightButtonItems
 
@@ -343,17 +355,17 @@ Returns: always zero.
 s32 SmpButton_HighlightButtonItems(struct Widget *menu);
 ```
 
-Sets the alpha of every button item not of kind 8 to 200.
+Highlights the contents of a button widget.
 
 Behavior:
 
-- Brightens every button item except kind 8 items to the highlight level.
+- Sets the alpha of each direct child whose kind is not 8 to 200.
 
 Parameters:
 
-- `menu`: button whose items are highlighted.
+- `menu`: Button widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_DimButtonItemsWithSound
 
@@ -361,17 +373,17 @@ Returns: always zero.
 s32 SmpButton_DimButtonItemsWithSound(struct MenuWidget *button);
 ```
 
-Plays a sound and sets the alpha of every button item not of kind 8 to 100.
+Dims the contents of a button widget and plays a sound.
 
 Behavior:
 
-- Fades the button items like the plain dim and plays the interface sound with it.
+- Plays flat sound 3700. Sets the alpha of each direct child whose kind is not 8 to 100.
 
 Parameters:
 
-- `button`: button whose items are dimmed.
+- `button`: Button widget whose children are updated.
 
-Returns: always zero.
+Returns: Always 0.
 
 ### SmpButton_DestroyButtonController
 
@@ -379,17 +391,17 @@ Returns: always zero.
 int SmpButton_DestroyButtonController(void *object);
 ```
 
-Frees a button controller allocation.
+Releases the memory of a button controller widget.
 
 Behavior:
 
-- Returns the button controller's memory to the allocator and reports zero.
+- Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
 
 Parameters:
 
-- `object`: memory to free.
+- `object`: Controller widget to free.
 
-Returns: always zero.
+Returns: Always 0.
 
 ---
 

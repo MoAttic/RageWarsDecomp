@@ -18,17 +18,19 @@ None.
 s32 SmpFlicker_UpdateFlicker(FlickerUpdateState *flicker);
 ```
 
-Per-frame flicker step: an armed idle flicker counts its timer down and may start by chance, a running one holds each entry for its count and then restarts after the last.
+Plays one tick of a widget's alpha flicker: an armed controller starts a burst at random and steps through its entries.
 
 Behavior:
 
-- Advances a flicker one frame, starting it at random while idle and stepping through its brightness entries while running.
+- Does nothing unless `armed` is 1. While idle it counts `timer` down, then with 2 chances in 100 starts a burst, shows the first entry's alpha and plays flat sound 3701. While flickering it restores the alpha, counts the entry's hold down and then shows the next entry with the sound. After the last entry it draws a new set of entries, restores the alpha and sets the timer to 50.
 
 Parameters:
 
-- `flicker`: flicker state.
+- `flicker`: Flicker controller; its target widget MUST be set.
 
-Returns: always zero.
+Returns: Always 0.
+
+Note: Each entry alpha is visible for one tick. The last entry ends the burst on the next tick, whatever its hold count.
 
 ### SmpFlicker_InitFlicker
 
@@ -36,16 +38,20 @@ Returns: always zero.
 void SmpFlicker_InitFlicker(FlickerUpdateState *flicker, s32 sampleCount);
 ```
 
-Initializes a flicker effect with a random or given number of entries, each with a random hold count and intensity.
+Original bug: The limit test and the stored alpha use separate random draws, so with a `restoreValue` below 69 an entry can be negative.
+
+Pointer hazard: A count above 5 writes past both entry arrays.
+
+Draws a new random set of flicker entries and leaves the controller idle.
 
 Behavior:
 
-- Fills a flicker with random hold times and intensities so each run looks different.
+- Clears `flickering` and the entry index, sets the entry count and gives each entry a hold of 1 to 3 ticks and an alpha 30 to 69 below `restoreValue`, limited to 0..255. Advances the random generator.
 
 Parameters:
 
-- `flicker`: flicker state.
-- `sampleCount`: number of entries, or a value below 1 for a random count.
+- `flicker`: Flicker controller with `restoreValue` set.
+- `sampleCount`: Number of entries, at most 5; a value below 1 picks 1 to 5 at random.
 
 ### SmpFlicker_RegisterFlickerClass
 
@@ -53,11 +59,11 @@ Parameters:
 void SmpFlicker_RegisterFlickerClass(void);
 ```
 
-Registers the event and draw handlers of the flicker class, 2914, with the screen manager.
+Registers the flicker widget kind with the screen manager.
 
 Behavior:
 
-- Makes the screen manager route kind 2914 widgets to the flicker handlers.
+- Binds `SmpFlicker_DispatchEvent` as event handler and `SmpFlicker_IgnoreEvent` as draw handler of widget kind 2914, with handler flags 3.
 
 ### SmpFlicker_CreateFlickerWidget
 
@@ -65,18 +71,20 @@ Behavior:
 MenuResourceWidget *SmpFlicker_CreateFlickerWidget(s32 widgetResourceId, s32 ownerValue);
 ```
 
-Creates a flicker widget of kind 2914 over a resource widget, sets its restore value and enables it.
+Pointer hazard: The lookup and the allocation are not checked for null.
+
+Creates an armed controller that makes a widget's alpha flicker around a resting value.
 
 Behavior:
 
-- Builds a flicker widget over a resource widget that is armed and ready to flicker.
+- Allocates and zeroes a 136-byte kind 2914 widget, targets the given widget, sets the target's alpha to the low byte of the value, draws random entries, arms the controller and inserts it before the target.
 
 Parameters:
 
-- `widgetResourceId`: resource id of the widget that flickers.
-- `ownerValue`: value whose low byte is the restore value.
+- `widgetResourceId`: Resource id of the target widget on the current menu screen.
+- `ownerValue`: Resting alpha, 0 to 255.
 
-Returns: the new flicker widget.
+Returns: The new flicker controller.
 
 ### SmpFlicker_EnableFlicker
 
@@ -84,15 +92,15 @@ Returns: the new flicker widget.
 void SmpFlicker_EnableFlicker(struct StateBlock *object);
 ```
 
-Arms a flicker so its update step may start it.
+Arms a flicker controller so that its tick update runs.
 
 Behavior:
 
-- Allows the flicker to begin on a later update.
+- Sets the armed word to 1 and changes nothing else.
 
 Parameters:
 
-- `object`: flicker state.
+- `object`: Flicker controller.
 
 ### SmpFlicker_RestoreFlickerValue
 
@@ -100,15 +108,15 @@ Parameters:
 void SmpFlicker_RestoreFlickerValue(struct FlickerUpdateState *source);
 ```
 
-Puts the widget back to its restore value and clears the pending flag.
+Disarms a flicker controller and returns the target widget to its resting alpha.
 
 Behavior:
 
-- Returns the widget to the value it had before flickering began.
+- Clears `armed` and writes the low byte of `restoreValue` to the target's alpha. The entries and `flickering` are left as they are.
 
 Parameters:
 
-- `source`: flicker state.
+- `source`: Flicker controller.
 
 ### SmpFlicker_IsFlickerIdle
 
@@ -116,17 +124,17 @@ Parameters:
 s32 SmpFlicker_IsFlickerIdle(struct FlickerUpdateState *object);
 ```
 
-Tells whether a flicker has finished or is not pending.
+Tells whether a flicker controller is at rest.
 
 Behavior:
 
-- Answers whether the flicker is at rest, meaning it is finished or never started.
+- Reads only.
 
 Parameters:
 
-- `object`: flicker state.
+- `object`: Flicker controller.
 
-Returns: 1 when idle, otherwise 0.
+Returns: 1 when the controller is disarmed or no burst is running, otherwise 0.
 
 ### SmpFlicker_StartFlicker
 
@@ -134,16 +142,16 @@ Returns: 1 when idle, otherwise 0.
 void SmpFlicker_StartFlicker(struct FlickerUpdateState *object, s32 count);
 ```
 
-Initializes a flicker with the given entry count, starts it and shows its first entry.
+Starts a flicker burst of a given length at once.
 
 Behavior:
 
-- Begins a flicker of the given length and shows its first brightness at once.
+- Draws new random entries, sets `flickering` and writes the first entry's alpha to the target. It plays no sound and does not arm the controller, so the burst advances only if the controller is armed.
 
 Parameters:
 
-- `object`: flicker state.
-- `count`: number of entries.
+- `object`: Flicker controller.
+- `count`: Number of entries, at most 5; a value below 1 picks a random number.
 
 ### SmpFlicker_DispatchEvent
 
@@ -151,21 +159,21 @@ Parameters:
 s32 SmpFlicker_DispatchEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2);
 ```
 
-Calls the flicker handler whose event matches and whose actor kind equals the widget's resource or any kind.
+Routes a widget event to the first handler in the flicker event table that matches its id and the widget's resource id.
 
 Behavior:
 
-- Runs the flicker handler that accepts the event for this widget and returns its result, or zero when none does.
+- Scans `g_flickerWidgetEventIds` up to the first entry with a null handler and calls the first match, where an entry actor kind of `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
 
 Parameters:
 
-- `widget`: widget the event targets.
-- `eventId`: event identifier to match.
-- `eventData0`: first event argument passed to the handler.
-- `eventData1`: second event argument passed to the handler.
-- `eventData2`: third event argument passed to the handler.
+- `widget`: Widget that receives the event.
+- `eventId`: Event id to match.
+- `eventData0`: First event argument, passed to the handler.
+- `eventData1`: Second event argument, passed to the handler.
+- `eventData2`: Third event argument, passed to the handler.
 
-Returns: the handler's result, or zero when none matches.
+Returns: The handler's result, or 0 when no entry matches.
 
 ### SmpFlicker_IgnoreEvent
 
@@ -173,16 +181,16 @@ Returns: the handler's result, or zero when none matches.
 void SmpFlicker_IgnoreEvent(s32 widget, struct Triple eventData);
 ```
 
-Draw handler placeholder that does nothing.
+Draws nothing for a flicker controller widget, which has no picture of its own.
 
 Behavior:
 
-- Accepts a draw call and does nothing, because a flicker widget draws through its child.
+- Has no effect. It is the draw handler of the flicker widget kind.
 
 Parameters:
 
-- `widget`: unused widget.
-- `eventData`: unused event data.
+- `widget`: Not read.
+- `eventData`: Not read.
 
 ### SmpFlicker_DestroyController
 
@@ -190,17 +198,17 @@ Parameters:
 s32 SmpFlicker_DestroyController(void *allocation);
 ```
 
-Frees a flicker controller allocation.
+Releases the memory of a flicker controller widget.
 
 Behavior:
 
-- Returns the flicker controller's memory to the allocator and reports zero.
+- Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
 
 Parameters:
 
-- `allocation`: memory to free.
+- `allocation`: Controller widget to free.
 
-Returns: always zero.
+Returns: Always 0.
 
 ---
 

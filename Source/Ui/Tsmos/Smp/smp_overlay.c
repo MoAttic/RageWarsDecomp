@@ -19,31 +19,24 @@
 #include "Common/frontend_clock_state.h"
 #include "Engine/session.h"
 
-/* Allocates and zeroes an overlay node, copies the header of the owner's tree root into it, tags it as an overlay node, links it to its owner and the given value, inserts it under the root through Node_InsertWidgetBefore and records it as the owner's overlay. */
-
-/* Unless slot index is locked, hides the node shown in that slot, finds node id under the context root through Node_FindWidgetByResourceId, shows it, and stores it in that slot or, in shared mode, in all four slots; then clears the slot's lock. */
-
-/* Unless slot index is locked, hides the node in that slot and shows the given node through Widget_SetWidgetFlag40_EquipActivateequipmentpanel, storing it in that slot or, in shared mode, in all four slots. */
-
-/* Dispatches event eventId to the first row of this widget's event handler table whose event matches and whose actor kind
-   equals the widget's actor kind or is ANY_ACTOR_KIND; returns that handler's result, or 0 when no row matches. */
-
-/* Draws the child widget of the window with the arguments passed by value once Widget_ComputeWidgetBounds resolves the window rectangle; when the window clips its children it saves the current clip bounds, narrows them to the resolved rectangle for the draw and restores them afterwards. */
-
 /**
- * Registers the event and draw handlers of the overlay class, 2005, with the screen manager.
- * @behavior Makes the screen manager route kind 2005 widgets to the overlay handlers.
+ * Registers the multi-user overlay widget kind with the screen manager.
+ *
+ * @behavior Binds `SmpOverlay_DispatchSlotEvent` as event handler and `SmpOverlay_DrawOverlayWidget` as draw handler of widget kind 2005, with handler flags 3.
  */
 void SmpOverlay_RegisterOverlayClass(void) {
     SmSmngr_RegisterElementHandlers(2005, g_SmpOverlay_DispatchSlotEventAddress, g_SmpOverlay_DrawOverlayWidgetAddress, 3);
 }
 
 /**
- * Creates an overlay node of kind 2005 under an owner's root widget, copying the root's header, and stores it on the owner.
- * @param owner overlay owner whose root receives the node.
- * @param value value stored in the node.
- * @return the new overlay node.
- * @behavior Adds an overlay node under the owner's root widget and records it on the owner so slots can be shown through it.
+ * Adds the multi-user overlay node that tracks which widget each user slot shows under a screen's root.
+ *
+ * @behavior Allocates and zeroes a 112-byte kind 2005 widget, copies the header of the root's first child, sets it visible with resource id 31313, records the root and the user count, leaves shared mode off, inserts it as the root's first child and stores it on the root.
+ * @param owner Root widget; MUST have at least one child.
+ * @param value Number of user slots, at most 4.
+ * @return The new overlay node.
+ * @invariant `ShowSlotById` reads this node back as the root's first child.
+ * @hazard The allocation is not checked for null.
  */
 NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuWidget *owner, s32 value) {
     NodeMenuCreateOverlayNode *node;
@@ -62,11 +55,13 @@ NodeMenuCreateOverlayNode *SmpOverlay_CreateOverlayNode(struct MenuWidget *owner
 }
 
 /**
- * Shows the widget with the given id in a slot, sending lose focus to the old one and gain focus to the new one, and clears the slot's lock.
- * @param owner multi user owner holding the slots.
- * @param index slot index.
- * @param id resource id of the widget to show.
- * @behavior Puts the widget with the given id into a slot, moving focus from the previous widget to it and unlocking the slot.
+ * Moves a user slot's focus to the widget with a resource id, then releases the slot's lock.
+ *
+ * @behavior For an unlocked slot it sends event 16 (focus lost) to the slot's current widget and event 15 (focus gained) to the new one, and stores it in the slot, or in all four in shared mode. It always clears the slot's lock, so a locked slot keeps its widget and becomes unlocked.
+ * @param owner Root widget whose first child is the overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @param id Resource id of the widget to show; MUST exist under the root.
+ * @hazard The lookup result is not checked for null.
  */
 void SmpOverlay_ShowSlotById(MenuWidget *owner, s32 index, s32 id) {
     sm_dlmultiuser *context;
@@ -91,28 +86,24 @@ void SmpOverlay_ShowSlotById(MenuWidget *owner, s32 index, s32 id) {
     context->locked[index] = 0;
 }
 
-/* Stores a value into entry i of the slot value array of an object; SmpOverlay_GetSlotValue reads
-   the parallel slot node array. */
-
 /**
- * Stores a value in a slot array.
- * @param object slot value array.
- * @param index slot index.
- * @param value value to store.
- * @behavior Records a value for one slot of the overlay.
+ * Sets the lock word of a user slot.
+ *
+ * @behavior Writes the slot's lock word; a non-zero value keeps the slot's widget from being changed by the slot input handlers.
+ * @param object Overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @param value 1 to lock, 0 to unlock.
  */
 void SmpOverlay_SetSlotValue(struct sm_dlmultiuser_t *object, s32 index, s32 value) {
     object->locked[index] = value;
 }
 
-/* Counts the non-zero entries among the first n of the slot value array of an object, n being
-   the object's slot count. */
-
 /**
- * Counts the slots whose value is not zero.
- * @param object counted slot value array.
- * @return the number of used slots.
- * @behavior Counts how many slots currently hold a nonzero value.
+ * Counts the locked user slots of an overlay node.
+ *
+ * @behavior Reads only.
+ * @param object Overlay node; its user count MUST be at most 4.
+ * @return The number of slots below the user count whose lock word is non-zero.
  */
 s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object) {
     s32 used = 0;
@@ -126,39 +117,39 @@ s32 SmpOverlay_CountUsedSlots(struct sm_dlmultiuser_t *object) {
     return used;
 }
 
-/* Returns entry i of the slot node array of an object; SmpOverlay_SetSlotValue writes the
-   parallel slot value array. */
-
 /**
- * Reads the value stored in a slot.
- * @param object slot array.
- * @param index slot index.
- * @return the slot's node.
- * @behavior Reports what a slot currently holds.
+ * Reads the widget shown in a user slot.
+ *
+ * @behavior Reads only.
+ * @param object Overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @return The slot's widget, or null when none was shown.
  */
 struct WidgetNode *SmpOverlay_GetSlotValue(struct sm_dlmultiuser_t *object, s32 index) {
     return (struct WidgetNode *)object->shown[index];
 }
 
-/* Returns the input id of the node held in entry i of the slot node array of an object. */
-
 /**
- * Reads the resource id of the node in a slot.
- * @param object slot array.
- * @param index slot index.
- * @return the node's resource id.
- * @behavior Reports the resource id of the widget shown in a slot.
+ * Reads the resource id of the widget shown in a user slot.
+ *
+ * @behavior Reads only.
+ * @param object Overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @return The resource id of the slot's widget.
+ * @hazard An empty slot is dereferenced as null.
  */
 s32 SmpOverlay_GetSlotNodeId(struct sm_dlmultiuser_t *object, s32 index) {
     return object->shown[index]->id;
 }
 
 /**
- * Shows the widget with the given id in a slot, sending lose focus to the old one and gain focus to the new one, unless the slot is locked.
- * @param context multi user context holding the slots.
- * @param index slot index.
- * @param id resource id of the widget to show.
- * @behavior Puts the widget with the given id into a slot with focus handover, but leaves a locked slot untouched.
+ * Moves an unlocked user slot's focus to the widget with a resource id.
+ *
+ * @behavior Does nothing for a locked slot. Otherwise it sends event 16 (focus lost) to the slot's current widget and event 15 (focus gained) to the new one, and stores it in the slot, or in all four in shared mode.
+ * @param context Overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @param id Resource id of the widget to show; MUST exist under the overlay's root.
+ * @hazard The lookup result is not checked for null.
  */
 void SmpOverlay_ShowSlotNodeById(sm_dlmultiuser *context, s32 index, s32 id) {
     NodeMenuShowSlotById *node;
@@ -181,11 +172,12 @@ void SmpOverlay_ShowSlotNodeById(sm_dlmultiuser *context, s32 index, s32 id) {
 }
 
 /**
- * Shows a node in a slot by setting its highlight flag and clearing the old node's, unless the slot is locked.
- * @param context multi user context holding the slots.
- * @param index slot index.
- * @param node node to show.
- * @behavior Highlights the given node in a slot in place of the previous one, but leaves a locked slot untouched.
+ * Moves the highlight of an unlocked user slot to another widget.
+ *
+ * @behavior Does nothing for a locked slot. Otherwise it clears flag 0x40 on the slot's current widget, sets it on the new one and stores the new widget in the slot, or in all four in shared mode. No focus events are sent.
+ * @param context Overlay node.
+ * @param index Slot index, 0 to 3; not checked.
+ * @param node Widget to show; MUST NOT be null.
  */
 void SmpOverlay_ShowSlotNode(sm_dlmultiuser *context, s32 index, NodeMenuShowSlotById *node) {
     s32 i;
@@ -205,28 +197,27 @@ void SmpOverlay_ShowSlotNode(sm_dlmultiuser *context, s32 index, NodeMenuShowSlo
     }
 }
 
-/* Stores a value into the value field of an object; Preview_SelectPreviewModel uses it to set the field
-   to one on the preview object of the structure g_profileStatisticsScreen points to. */
-
 /**
- * Stores a value on an overlay object.
- * @param object overlay object.
- * @param value value to store.
- * @behavior Records a value on an overlay object for later reads.
+ * Sets the shared mode of an overlay node.
+ *
+ * @behavior Writes the word at offset 0x6C. While it is non-zero, showing a widget in one slot stores it in all four.
+ * @param object Overlay node.
+ * @param value Non-zero for one selection shared by all slots, 0 for one per slot.
  */
 void SmpOverlay_SetObjectValue(struct Object6C *object, s32 value) {
     object->value = value;
 }
 
 /**
- * Calls the overlay slot handler whose event matches and whose actor kind equals the widget's resource or any kind.
- * @param widget widget the event targets.
- * @param eventId event identifier to match.
- * @param eventData0 first event argument passed to the handler.
- * @param eventData1 second event argument passed to the handler.
- * @param eventData2 third event argument passed to the handler.
- * @return the handler's result, or zero when none matches.
- * @behavior Runs the overlay handler that accepts the event for this widget and returns its result, or zero when none does.
+ * Routes a widget event to the first handler in the overlay event table that matches its id and the widget's resource id.
+ *
+ * @behavior Walks the id, resource id and handler columns of `g_overlaySlotEventHandlers` row by row up to the first null handler and calls the first match, where `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
+ * @param widget Widget that receives the event.
+ * @param eventId Event id to match.
+ * @param eventData0 First event argument, passed to the handler.
+ * @param eventData1 Second event argument, passed to the handler.
+ * @param eventData2 Third event argument, passed to the handler.
+ * @return The handler's result, or 0 when no entry matches.
  */
 s32 SmpOverlay_DispatchSlotEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     WidgetEventHandler *handler;
@@ -255,10 +246,11 @@ s32 SmpOverlay_DispatchSlotEvent(void *widget, s32 eventId, s32 eventData0, s32 
 }
 
 /**
- * Draws the visible label children of an overlay widget inside its clip rectangle and restores the previous clip.
- * @param widget overlay widget.
- * @param args draw context holding the origin, scale, flags and alpha.
- * @behavior Draws the visible labels of the overlay only inside its clip rectangle, then restores the earlier clip.
+ * Draws the wrapped contents of an overlay widget, clipped to the widget's rectangle when its clip flag is set.
+ *
+ * @behavior Does nothing when `Widget_ComputeWidgetBounds` reports the widget invisible. Otherwise it draws the visible widgets in the child list; with flag 0x200 it narrows the clip bounds to the widget's hit box for that draw and then restores them.
+ * @param widget Overlay widget to draw.
+ * @param args Draw context passed by value: origin, scale, flags and alpha.
  */
 void SmpOverlay_DrawOverlayWidget(Shared_Item *widget, Args args) {
     struct WidgetRect first;
@@ -285,30 +277,24 @@ void SmpOverlay_DrawOverlayWidget(Shared_Item *widget, Args args) {
 }
 
 /**
- * Event handler placeholder that ignores the event.
- * @return always zero.
- * @behavior Declines every event, so the event travels on to other handlers.
+ * Accepts an overlay event without acting on it.
+ *
+ * @behavior Has no effect and does not mark the event handled.
+ * @return Always 0.
  */
 s32 SmpOverlay_ReturnUnhandledEvent(void) {
     return 0;
 }
 
-/* Calls MarkMenuEventHandled and, for an event of kind one on a slot with no pending popup whose child is marked as showing and which has a target, passes the owner, the slot and the target to SmpOverlay_ShowSlotNode, returning zero. */
-
-/* After MarkMenuEventHandled, forwards an event for a channel to Menu_RouteElementEvent with the channel's handler id
-   (the handler's id) when the channel is not muted and has a handler;
-   returns 0. */
-
-/* Calls Cache_FreeMemory with the arguments it was given and returns zero. */
-
 /**
- * On a press, shows the target of the child shown in an unlocked slot when the child can be followed.
- * @param owner multi user owner holding the slots.
- * @param eventId unused event identifier.
- * @param slot slot index.
- * @param kind event value, only 1 acts.
- * @return always zero.
- * @behavior Follows the link of the child shown in a slot when the player presses select, unless the slot is locked.
+ * Moves a user's selection left along the current widget's navigation link.
+ *
+ * @behavior Marks the event handled. When `kind` is 1, the slot is unlocked and its widget has flag 0x10 and a non-null left link (the word at 0x34), it calls `SmpOverlay_ShowSlotNode` with the linked widget.
+ * @param owner Overlay node.
+ * @param eventId Not read.
+ * @param slot Slot index; only its low 16 bits are used, and it is not range checked.
+ * @param kind Input value of the event; only 1 moves the selection.
+ * @return Always 0.
  */
 s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct Child *child;
@@ -335,13 +321,14 @@ s32 SmpOverlay_FollowChildSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId
 }
 
 /**
- * On a press, shows the target of the list shown in an unlocked slot when it can be followed.
- * @param owner multi user owner holding the slots.
- * @param eventId unused event identifier.
- * @param slot slot index.
- * @param kind event value, only 1 acts.
- * @return always zero.
- * @behavior Follows the link of the list shown in a slot when the player presses select, unless the slot is locked.
+ * Moves a user's selection up along the current widget's navigation link.
+ *
+ * @behavior Marks the event handled. When `kind` is 1, the slot is unlocked and its widget has flag 0x10 and a non-null up link (the word at 0x2C), it calls `SmpOverlay_ShowSlotNode` with the linked widget.
+ * @param owner Overlay node.
+ * @param eventId Not read.
+ * @param slot Slot index; only its low 16 bits are used, and it is not range checked.
+ * @param kind Input value of the event; only 1 moves the selection.
+ * @return Always 0.
  */
 s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuWidget *child;
@@ -368,13 +355,14 @@ s32 SmpOverlay_FollowListSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
 }
 
 /**
- * On a press, shows the target of the overlay shown in an unlocked slot when it can be followed.
- * @param owner multi user owner holding the slots.
- * @param eventId unused event identifier.
- * @param slot slot index.
- * @param kind event value, only 1 acts.
- * @return always zero.
- * @behavior Follows the link of the overlay shown in a slot when the player presses select, unless the slot is locked.
+ * Moves a user's selection right along the current widget's navigation link.
+ *
+ * @behavior Marks the event handled. When `kind` is 1, the slot is unlocked and its widget has flag 0x10 and a non-null right link (the word at 0x38), it calls `SmpOverlay_ShowSlotNode` with the linked widget.
+ * @param owner Overlay node.
+ * @param eventId Not read.
+ * @param slot Slot index; only its low 16 bits are used, and it is not range checked.
+ * @param kind Input value of the event; only 1 moves the selection.
+ * @return Always 0.
  */
 s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuWidget *child;
@@ -401,13 +389,14 @@ s32 SmpOverlay_FollowOverlaySlotTarget(struct sm_dlmultiuser_t *owner, s32 event
 }
 
 /**
- * On a press, shows the target of the text widget shown in an unlocked slot when it can be followed.
- * @param owner multi user owner holding the slots.
- * @param eventId unused event identifier.
- * @param slot slot index.
- * @param kind event value, only 1 acts.
- * @return always zero.
- * @behavior Follows the link of the text widget shown in a slot when the player presses select, unless the slot is locked.
+ * Moves a user's selection down along the current widget's navigation link.
+ *
+ * @behavior Marks the event handled. When `kind` is 1, the slot is unlocked and its widget has flag 0x10 and a non-null down link (the word at 0x30), it calls `SmpOverlay_ShowSlotNode` with the linked widget.
+ * @param owner Overlay node.
+ * @param eventId Not read.
+ * @param slot Slot index; only its low 16 bits are used, and it is not range checked.
+ * @param kind Input value of the event; only 1 moves the selection.
+ * @return Always 0.
  */
 s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId, s32 slot, s32 kind) {
     struct MenuWidget *child;
@@ -434,14 +423,15 @@ s32 SmpOverlay_FollowTextSlotTarget(struct sm_dlmultiuser_t *owner, s32 eventId,
 }
 
 /**
- * Marks the event handled and, unless the slot is muted, routes a click event to the widget shown in it.
- * @param mixer slot table holding the muted flags and widgets.
- * @param eventId unused event identifier.
- * @param channel slot index.
- * @param value event value passed on.
- * @param extra event argument passed on.
- * @return always zero.
- * @behavior Consumes a click for a slot and passes it on to the widget shown there, unless the slot is muted.
+ * Passes a user's press on to the widget selected in that user's slot.
+ *
+ * @behavior Marks the event handled. Unless the slot is locked or empty, it routes event 1 to the element with the slot widget's resource id, with the slot index, `value` and `extra` as arguments.
+ * @param mixer Overlay node, seen as its slot widgets and lock words.
+ * @param eventId Not read.
+ * @param channel Slot index; only its low 16 bits index the slot, and it is not range checked.
+ * @param value Second event argument, passed on.
+ * @param extra Third event argument, passed on.
+ * @return Always 0.
  */
 int SmpOverlay_ForwardSlotEvent(Mixer *mixer, int eventId, int channel, int value, int extra) {
     MenuWidget *h;
@@ -459,10 +449,11 @@ int SmpOverlay_ForwardSlotEvent(Mixer *mixer, int eventId, int channel, int valu
 }
 
 /**
- * Frees an overlay event object allocation.
- * @param allocation memory to free.
- * @return always zero.
- * @behavior Returns the overlay event object's memory to the allocator and reports zero.
+ * Releases the memory of an overlay node.
+ *
+ * @behavior Frees the block with `Cache_FreeMemory`; the pointer MUST NOT be used afterwards.
+ * @param allocation Overlay node to free.
+ * @return Always 0.
  */
 s32 SmpOverlay_FreeEventObject(void *allocation) {
     Cache_FreeMemory(allocation);
@@ -470,10 +461,6 @@ s32 SmpOverlay_FreeEventObject(void *allocation) {
 }
 
 
-/* Calls Widget_SetWidgetFlag40_EquipActivateequipmentpanel with flag 1 on each of the list's items (the item count and item array of the list) and
-   returns 0. */
-
-/* Updates the slot-selection dialog after availability and capacity probes, choosing unavailable, empty and confirmation states or entering the requested transition. The negative probe statuses -4, -3 and -1 trigger the error transition. */
 
 #if defined(VERSION_DE)
 enum { SLOT_RESOURCE_962 = 956, SLOT_RESOURCE_966 = 961, SLOT_RESOURCE_968 = 960, SLOT_RESOURCE_971 = 964 };
@@ -488,36 +475,13 @@ enum { SLOT_RESOURCE_962 = 962, SLOT_RESOURCE_966 = 966, SLOT_RESOURCE_968 = 968
 
 #endif
 
-/* Calls Tsmos_DeactivateControllerState and MarkMenuEventHandled, then SmXlate_SwitchScreen with 2, sets g_pakRecheckRequested and returns
-   one. */
-
-/* Refreshes each of the four ports through Note_ProbeStatus and sets the pak-present flag of g_pakDialog as soon as one reports status 0, -1, -3 or -4 through Note_GetStatus, clearing it otherwise. */
-
-/* Advances the slot-dialog retry counter. Before the fourth attempt it updates
- * the dialog; later attempts start the transition and mark it active. */
-
-/* Builds the pak dialog state g_pakDialog under a parent window: allocates it, keeps the parent, opens the dialog windows
-   (the first shown, the other three hidden), clears the dialog's counters, resets the frontend screen mode through
-   Frontend_RequestScreenMode(0) and Tsmos_DeactivateControllerState, sets g_introSelectedItem to -1 and
-   g_introSelectionState to 0, resets the session player pools and loads the level resources of g_gameSession,
-   clears the dialog's ready flag and returns zero. */
-
-/* Releases the object g_pakDialog holds through Cache_FreeMemory, clears g_pakDialog and returns zero. */
-
-/* In one- or no-player mode, counts a tick on the state g_pakDialog and, while it is not paused, once
-   more than five ticks have passed runs Tsmos_ActivateControllerState and SmpOverlay_AdvancePakDialogPort; always returns 0. */
-
-/* The slot-error scalar is real external storage in every ROM version: the de cart writes
-   800DF4C4, eu writes 800EFB34, eu-x writes 800EACF4, us writes 800DE174, us-rev1 800E3514. */
-
-/* Dispatches event eventId to the first row of this widget's event handler table whose event matches and whose actor kind
-   equals the widget's actor kind or is ANY_ACTOR_KIND; returns that handler's result, or 0 when no row matches. */
-
 /**
- * Sets the highlight flag of every widget in a list.
- * @param list widget list.
- * @return always zero.
- * @behavior Highlights every widget of a list at once.
+ * Keeps the widget of every user slot highlighted.
+ *
+ * @behavior Sets flag 0x40 on the widget of each slot below the user count.
+ * @param list Overlay node.
+ * @return Always 0.
+ * @hazard Every counted slot MUST hold a widget and the count MUST be at most 4.
  */
 int SmpOverlay_SelectListWidgets(struct sm_dlmultiuser_t *list) {
     int i;
@@ -529,8 +493,11 @@ int SmpOverlay_SelectListWidgets(struct sm_dlmultiuser_t *list) {
 }
 
 /**
- * Refreshes the pak dialog from the controller and pak status, showing the main, absent, unavailable or prompt widgets and focusing the matching button.
- * @behavior Redraws the pak dialog to match the controller and pak in use, showing the right message and focusing its button.
+ * Re-evaluates the Controller Pak state and either shows the matching pak dialog panel, tries the next port or leaves for the pak screen.
+ *
+ * @behavior Focuses the default button and hides the side panels. With no controller in port 0 it shows the unavailable panel (state 1); with no pak in any port, the absent panel (state 2). On a pak error or held START it latches a pak request, stores phase 2 or 0 and switches to screen 19. A current port that can hold the records, or already has the note, advances to the next port. Otherwise it shows the no-room prompt with the port number (state 3).
+ * @note Each path that shows a panel restarts the tick counter and activates controller input.
+ * @invariant `g_pakDialog` MUST be built.
  */
 void SmpOverlay_RefreshPakDialog(void) {
     s32 foundNote;
@@ -643,6 +610,12 @@ block_25:
     Tsmos_ActivateControllerState();
 }
 
+/**
+ * Leaves the pak dialog for screen 2 and asks for the paks to be checked again.
+ *
+ * @behavior Deactivates controller input, marks the event handled, switches to screen 2 and sets `g_pakRecheckRequested` to 1.
+ * @return Always 1.
+ */
 s32 SmpOverlay_FinishPakDialog(void) {
     Tsmos_DeactivateControllerState();
     MarkMenuEventHandled();
@@ -651,6 +624,12 @@ s32 SmpOverlay_FinishPakDialog(void) {
     return 1;
 }
 
+/**
+ * Records whether any controller port holds a Controller Pak worth handling.
+ *
+ * @behavior Probes ports 0 to 3 in turn and sets the dialog's `ready` flag to 1 at the first whose status is 0, -1, -3 or -4; otherwise the flag stays 0.
+ * @invariant `g_pakDialog` MUST be built.
+ */
 void SmpOverlay_ProbePakDialogPorts(void) {
     s32 port;
 
@@ -670,6 +649,12 @@ void SmpOverlay_ProbePakDialogPorts(void) {
     }
 }
 
+/**
+ * Moves the pak dialog on to the next controller port, leaving the dialog after port 3.
+ *
+ * @behavior Increments `g_pakProfileControllerPort`. At 4 or more it deactivates controller input, marks the event handled, switches to screen 2 and sets `g_pakRecheckRequested`; otherwise it calls `SmpOverlay_RefreshPakDialog`, which can call back here.
+ * @invariant The port MUST be -1 before the first call of a check.
+ */
 void SmpOverlay_AdvancePakDialogPort(void) {
     g_pakProfileControllerPort++;
     if (g_pakProfileControllerPort >= 4) {
@@ -682,6 +667,14 @@ void SmpOverlay_AdvancePakDialogPort(void) {
     }
 }
 
+/**
+ * Builds the pak dialog state on its screen and prepares an empty game session behind it.
+ *
+ * @behavior Allocates 44 bytes for `g_pakDialog`, shows the main panel and hides the absent, unavailable and prompt panels, resets the counters, requests screen mode 0, deactivates controller input, clears the intro pak selection, resets the session player pools and loads level 0.
+ * @param parent Widget tree of the dialog; MUST contain the four panel ids of this version.
+ * @return Always 0.
+ * @hazard The allocation is not checked, and leaves only 12 bytes for the `text` buffer.
+ */
 s32 SmpOverlay_CreatePakDialog(void *parent) {
     void *window;
     g_pakDialog = Cache_AllocateMemory(44);
@@ -734,12 +727,25 @@ s32 SmpOverlay_CreatePakDialog(void *parent) {
     return 0;
 }
 
+/**
+ * Releases the pak dialog state.
+ *
+ * @behavior Frees `g_pakDialog` and sets it to null.
+ * @return Always 0.
+ */
 s32 SmpOverlay_DestroyPakDialog(void) {
     Cache_FreeMemory(g_pakDialog);
     g_pakDialog = 0;
     return 0;
 }
 
+/**
+ * Starts the first port check of the pak dialog a few ticks after it opens.
+ *
+ * @behavior While `g_selectionMessageStage` is below 2 it counts `elapsed` up. In state 0, from the sixth tick, it activates controller input and calls `SmpOverlay_AdvancePakDialogPort`.
+ * @return Always 0.
+ * @invariant `g_pakDialog` MUST be built.
+ */
 int SmpOverlay_TickPakDialog(void) {
     if (g_selectionMessageStage < 2) {
         g_pakDialog->elapsed++;
@@ -754,20 +760,34 @@ int SmpOverlay_TickPakDialog(void) {
     return 0;
 }
 
-/* Returns zero. Nothing in the cartridge image calls it or stores its address as a word, so it is
-   either reached through a pointer built at run time or never used. */
+/**
+ * Accepts a pak dialog event without acting on it.
+ *
+ * @behavior Has no effect and does not mark the event handled.
+ * @return Always 0.
+ */
 s32 SmpOverlay_ReturnUnhandledPakDialogEvent(void) {
     return 0;
 }
 
+/**
+ * Swallows a pak dialog event.
+ *
+ * @behavior Marks the event handled and does nothing else.
+ * @return Always 0.
+ */
 s32 SmpOverlay_ConsumePakDialogEvent(void) {
     MarkMenuEventHandled();
     return 0;
 }
 
-/* The dialog-event codes Menu_GetFocusedElementId reports differ per cartridge family: the European
-   eu-x cart numbers them 0x3C9..0x3CF, the de cart 0x3C1..0x3C5, and eu/us/us-rev1 0x3C6..0x3CB.
-   Each case below carries the same work in every family, only its label changes. */
+/**
+ * Runs the action of the focused pak dialog button.
+ *
+ * @behavior Marks the event handled. Retry hides the absent panel and refreshes; cancel calls `SmpOverlay_FinishPakDialog`; next port calls `SmpOverlay_AdvancePakDialogPort`; continue latches a pak request, stores phase 1 and switches to screen 19. Other ids do nothing.
+ * @return Always 0.
+ * @note Element ids of retry, cancel, next port and continue are 971, 970, 967, 966; on EU-X 975, 974, 970, 969; on DE 964, 965, 962, 961.
+ */
 s32 SmpOverlay_HandlePakDialogChoice(void) {
     MarkMenuEventHandled();
     switch (Menu_GetFocusedElementId()) {
@@ -827,6 +847,17 @@ s32 SmpOverlay_HandlePakDialogChoice(void) {
     return 0;
 }
 
+/**
+ * Routes a widget event to the first handler in the pak dialog event table that matches its id and the widget's resource id.
+ *
+ * @behavior Walks the id, resource id and handler columns of `g_pakDialogEventHandlers` row by row up to the first null handler and calls the first match, where `ANY_ACTOR_KIND` matches every widget. All side effects are those of the handler.
+ * @param widget Widget that receives the event.
+ * @param eventId Event id to match.
+ * @param eventData0 First event argument, passed to the handler.
+ * @param eventData1 Second event argument, passed to the handler.
+ * @param eventData2 Third event argument, passed to the handler.
+ * @return The handler's result, or 0 when no entry matches.
+ */
 s32 SmpOverlay_DispatchPakDialogEvent(void *widget, s32 eventId, s32 eventData0, s32 eventData1, s32 eventData2) {
     WidgetEventHandler *handler;
     s32 offset;
