@@ -332,8 +332,8 @@ Page: [actorrec](../Include/Common/actorrec.md)
 - [actorrec struct SelectionNavAppendDirectionalRouteStage](../Include/Common/actorrec.md#struct-selectionnavappenddirectionalroutestage): The brain as the detour scoring and splicing steps see it.
 - [actorrec struct ActorRec](../Include/Common/actorrec.md#struct-actorrec): The brain as the ballistic pitch solver sees it.
 - [actorrec struct ObjNavFindSpecialLinkedCandidate](../Include/Common/actorrec.md#struct-objnavfindspeciallinkedcandidate): The brain as the detour node search sees it.
-- [actorrec struct BallisticResourceKeys](../Include/Common/actorrec.md#struct-ballisticresourcekeys): No docblock yet.
-- [actorrec struct BallisticResourceRecords](../Include/Common/actorrec.md#struct-ballisticresourcerecords): No docblock yet.
+- [actorrec struct BallisticResourceKeys](../Include/Common/actorrec.md#struct-ballisticresourcekeys): The resource key section of the ballistic pack.
+- [actorrec struct BallisticResourceRecords](../Include/Common/actorrec.md#struct-ballisticresourcerecords): The particle record section of the ballistic pack.
 
 ## Include/Common/actorresourceheader.h
 
@@ -438,7 +438,7 @@ Page: [animation_pool](../Include/Common/animation_pool.md)
 
 Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.md)
 
-- [animationtriggerdefinition struct AnimationTriggerDefinition](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerdefinition): No docblock yet.
+- [animationtriggerdefinition struct AnimationTriggerDefinition](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerdefinition): Trigger settings of an actor: flags, animation ids and delay bounds.
 - [animationtriggerdefinition struct AnimationTriggerResource](../Include/Common/animationtriggerdefinition.md#struct-animationtriggerresource): An actor definition that wraps an animation trigger.
 - [animationtriggerdefinition struct ActionInfo](../Include/Common/animationtriggerdefinition.md#struct-actioninfo): Action settings of an actor definition.
 - [animationtriggerdefinition struct Damage](../Include/Common/animationtriggerdefinition.md#struct-damage): Damage stages of an actor definition.
@@ -452,24 +452,24 @@ Page: [animationtriggerdefinition](../Include/Common/animationtriggerdefinition.
 - [animationtriggerdefinition struct Cell](../Include/Common/animationtriggerdefinition.md#struct-cell): The motion state as trigger range tests see it.
 - [animationtriggerdefinition struct Access_s32_40](../Include/Common/animationtriggerdefinition.md#struct-access_s32_40): An actor definition as its value word is read.
 - [animationtriggerdefinition struct ActorActionDescriptor](../Include/Common/animationtriggerdefinition.md#struct-actoractiondescriptor): An actor definition as timed action setup reads it.
-- [animationtriggerdefinition struct Half5324](../Include/Common/animationtriggerdefinition.md#struct-half5324): No docblock yet.
-- [animationtriggerdefinition struct Word5324](../Include/Common/animationtriggerdefinition.md#struct-word5324): No docblock yet.
+- [animationtriggerdefinition struct Half5324](../Include/Common/animationtriggerdefinition.md#struct-half5324): A sound word split in halves, 0x5324 layout.
+- [animationtriggerdefinition struct Word5324](../Include/Common/animationtriggerdefinition.md#struct-word5324): A sound word read whole or in halves, 0x5324 layout.
 - [animationtriggerdefinition struct Rec5324](../Include/Common/animationtriggerdefinition.md#struct-rec5324): Activation settings in the 0x5324 layout.
 - [animationtriggerdefinition struct Hold5324](../Include/Common/animationtriggerdefinition.md#struct-hold5324): An actor definition that carries the 0x5324 settings.
-- [animationtriggerdefinition struct Pos5324](../Include/Common/animationtriggerdefinition.md#struct-pos5324): No docblock yet.
+- [animationtriggerdefinition struct Pos5324](../Include/Common/animationtriggerdefinition.md#struct-pos5324): An actor position as a vector or three words, 0x5324 layout.
 - [animationtriggerdefinition struct Obj5324](../Include/Common/animationtriggerdefinition.md#struct-obj5324): A level actor as the 0x5324 activation reads it.
-- [animationtriggerdefinition struct Half54E0](../Include/Common/animationtriggerdefinition.md#struct-half54e0): No docblock yet.
-- [animationtriggerdefinition struct Word54E0](../Include/Common/animationtriggerdefinition.md#struct-word54e0): No docblock yet.
+- [animationtriggerdefinition struct Half54E0](../Include/Common/animationtriggerdefinition.md#struct-half54e0): A sound word split in halves, 0x54E0 layout.
+- [animationtriggerdefinition struct Word54E0](../Include/Common/animationtriggerdefinition.md#struct-word54e0): A sound word read whole or in halves, 0x54E0 layout.
 - [animationtriggerdefinition struct Rec54E0](../Include/Common/animationtriggerdefinition.md#struct-rec54e0): Activation settings in the 0x54E0 layout.
 - [animationtriggerdefinition struct Hold54E0](../Include/Common/animationtriggerdefinition.md#struct-hold54e0): An actor definition that carries the 0x54E0 settings.
-- [animationtriggerdefinition struct Pos54E0](../Include/Common/animationtriggerdefinition.md#struct-pos54e0): No docblock yet.
+- [animationtriggerdefinition struct Pos54E0](../Include/Common/animationtriggerdefinition.md#struct-pos54e0): An actor position as a vector or three words, 0x54E0 layout.
 - [animationtriggerdefinition struct Obj54E0](../Include/Common/animationtriggerdefinition.md#struct-obj54e0): A level actor as the 0x54E0 activation reads it.
 - [animationtriggerdefinition struct SpawnDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndefinition): What a spawner creates.
 - [animationtriggerdefinition struct SpawnDispatchDefinition](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchdefinition): A spawner definition with its spawn settings.
 - [animationtriggerdefinition struct SpawnDispatchActor](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchactor): A spawned level actor and its list link.
 - [animationtriggerdefinition struct SpawnDispatchObject](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchobject): A spawner level actor.
 - [animationtriggerdefinition struct SpawnDispatchOwner](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchowner): The motion state as spawners and damageable actors install their handlers.
-- [animationtriggerdefinition struct SpawnDispatchConfig](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchconfig): No docblock yet.
+- [animationtriggerdefinition struct SpawnDispatchConfig](../Include/Common/animationtriggerdefinition.md#struct-spawndispatchconfig): Game settings as spawn dispatch reads them.
 
 ## Include/Common/approachlocation.h
 
@@ -888,10 +888,10 @@ Page: [hud_effects](../Include/Common/hud_effects.md)
 Page: [integerstate2c](../Include/Common/integerstate2c.md)
 
 - [integerstate2c struct Shared_Arg0](../Include/Common/integerstate2c.md#struct-shared_arg0): The navigation graph as object linking sees it.
-- [integerstate2c struct NavigationRawByteStorage](../Include/Common/integerstate2c.md#struct-navigationrawbytestorage): No docblock yet.
+- [integerstate2c struct NavigationRawByteStorage](../Include/Common/integerstate2c.md#struct-navigationrawbytestorage): A byte window onto loaded navigation data.
 - [integerstate2c struct Shared_WeaponSlot](../Include/Common/integerstate2c.md#struct-shared_weaponslot): A level actor as object linking sees it.
 - [integerstate2c struct AiCharacterDefinition](../Include/Common/integerstate2c.md#struct-aicharacterdefinition): A character definition as the computer player reads it.
-- [integerstate2c struct AiConfig](../Include/Common/integerstate2c.md#struct-aiconfig): No docblock yet.
+- [integerstate2c struct AiConfig](../Include/Common/integerstate2c.md#struct-aiconfig): Timing settings of one computer player action.
 
 ## Include/Common/label.h
 

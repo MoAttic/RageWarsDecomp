@@ -14,11 +14,11 @@ Source: `Include/Common/animationtriggerdefinition.h`
 struct AnimationTriggerDefinition
 ```
 
-No docblock yet.
+Trigger settings of an actor: flags, animation ids and delay bounds.
 
 Behavior:
 
-- Animation trigger definition. Holds flags, an enabled word, animation ids and minimum and maximum delay bounds, where movement definitions carry event masks instead.
+- Delays MUST be rolled between the two bounds.
 
 ### struct AnimationTriggerResource
 
@@ -182,11 +182,11 @@ Behavior:
 struct Half5324
 ```
 
-No docblock yet.
+A sound word split in halves, 0x5324 layout.
 
 Behavior:
 
-- Pair of 16 bit values holding a high half and a sound id for the 0x5324 spawn effect layout.
+- The low half MUST name the sound.
 
 ### struct Word5324
 
@@ -194,11 +194,11 @@ Behavior:
 struct Word5324
 ```
 
-No docblock yet.
+A sound word read whole or in halves, 0x5324 layout.
 
 Behavior:
 
-- Overlays a whole 32 bit word on its high and sound id halves for the 0x5324 spawn effect layout.
+- -1 in the whole word MUST mean no sound.
 
 ### struct Rec5324
 
@@ -230,11 +230,11 @@ Behavior:
 struct Pos5324
 ```
 
-No docblock yet.
+An actor position as a vector or three words, 0x5324 layout.
 
 Behavior:
 
-- Position of the 0x5324 spawn object, readable as a vector or as a triple.
+- Both members MUST describe the same point.
 
 ### struct Obj5324
 
@@ -254,11 +254,11 @@ Behavior:
 struct Half54E0
 ```
 
-No docblock yet.
+A sound word split in halves, 0x54E0 layout.
 
 Behavior:
 
-- Pair of 16 bit values holding a high half and a sound id for the 0x54E0 spawn effect layout.
+- The low half MUST name the sound.
 
 ### struct Word54E0
 
@@ -266,11 +266,11 @@ Behavior:
 struct Word54E0
 ```
 
-No docblock yet.
+A sound word read whole or in halves, 0x54E0 layout.
 
 Behavior:
 
-- Overlays a whole 32 bit word on its high and sound id halves for the 0x54E0 spawn effect layout.
+- -1 in the whole word MUST mean no sound.
 
 ### struct Rec54E0
 
@@ -302,11 +302,11 @@ Behavior:
 struct Pos54E0
 ```
 
-No docblock yet.
+An actor position as a vector or three words, 0x54E0 layout.
 
 Behavior:
 
-- Position of the 0x54E0 spawn object, readable as a vector or as a triple.
+- Both members MUST describe the same point.
 
 ### struct Obj54E0
 
@@ -386,11 +386,11 @@ Behavior:
 struct SpawnDispatchConfig
 ```
 
-No docblock yet.
+Game settings as spawn dispatch reads them.
 
 Behavior:
 
-- Configuration of a spawn dispatch. Exposes the enabled byte at offset 0x1D.
+- Dispatch MUST test the pickup switch.
 
 ## Functions
 

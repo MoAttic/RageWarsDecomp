@@ -22,7 +22,7 @@ Puts a computer player's controller into its starting state, with no route, goal
 
 Behavior:
 
-- Sets the current and previous points, fallback, queue, pickup goal, route state, patrol route, fire timer and previous portal link to -1; sets the requested goal node to 11, candidate count to 1, link state to 0xFFFF; zeroes the destination, candidate, target, aim, speed, target position and action timer words. Installs g_playerDefaultBehaviorTable, selects behavior state 2 (running its enter callback), then calls Nav_ResetWheelProbeState, Scaled_ResetBehaviorState and Scaled_ClearAuxiliaryBehaviorState.
+- Sets `currentNode`, `previousNode`, `node`, `recentNodes`, `pickupGoal`, `routeState`, `patrolRoute`, `fireTimer` and `previousPortalLink` to -1; sets `destination` to 11, `searchEnabled` to 1 and `stage` to 0xFFFF; zeroes the goal tables, target, tracking and combat timer words. Installs g_playerDefaultBehaviorTable, selects behavior state 2 (running its enter callback), then calls Nav_ResetWheelProbeState, Scaled_ResetBehaviorState and Scaled_ClearAuxiliaryBehaviorState.
 
 Parameters:
 
@@ -40,7 +40,7 @@ Runs the per-frame upkeep of a computer player: aim, behavior update, cooldown, 
 
 Behavior:
 
-- Does nothing when player->computer is 0. Copies start into route when route is -1, calls Scaled_UpdateTargetPitch and the behavior's update callback, and counts a positive cooldown down. For a displayed player with g_gameSettings.counters.enabled set it updates a health bar: percent of 400 for characters 11 and 12, 300 for 13 and 14, else Player_GetMaxHealth; character 14's percent is folded into thirds by m_nTalsetLives. Character 11 also updates the shield bar and m_nBastilleTimer, clearing its input and fire words while the timer runs, then restores the shield to 100 and sets player state 2. While pose is 18 it increments resetState and calls Scaled_HandlePlayerTimeout.
+- Does nothing when player->computer is 0. Copies currentNode into previousNode when previousNode is -1, calls Scaled_UpdateTargetPitch and the behavior's update callback, and counts a positive cooldown down. For a displayed player with g_gameSettings.counters.enabled set it updates a health bar: percent of 400 for characters 11 and 12, 300 for 13 and 14, else Player_GetMaxHealth; character 14's percent is folded into thirds by m_nTalsetLives. Character 11 also updates the shield bar and m_nBastilleTimer, clearing its input and fire words while the timer runs, then restores the shield to 100 and sets player state 2. While pose is 18 it increments resetState and calls Scaled_HandlePlayerTimeout.
 
 Parameters:
 

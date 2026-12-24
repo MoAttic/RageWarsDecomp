@@ -54,12 +54,14 @@ void Device_ClearCollisionFlagsOnHit(void *levelActor, void *hitState) {
 
 /**
  * Draws an actor's model with the part selected by its state record.
- * @behavior Sets the actor's `mask` to `1 << owner->spawn`. When `lookup->drawModel` is nonzero, queues one model
- * instance with the current lighting buffer and `owner->remaining` as the last argument.
+ * @behavior Sets the actor's `mask` to `1 << owner->motion.animation`. When `lookup->drawModel` is nonzero, queues one
+ * model
+ * instance with the current lighting buffer and `owner->motion.remainingCount`
+ * as the last argument.
  * @param levelActor Actor being drawn.
  * @param spawnDispatchOwner The actor's state record.
  * @param modelLookup Draw settings with the draw flag and model.
- * @hazard The shift count `owner->spawn` is not range checked.
+ * @hazard The shift count `owner->motion.animation` is not range checked.
  */
 void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup) {
     LevelActor *actor = levelActor;

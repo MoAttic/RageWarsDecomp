@@ -45,6 +45,7 @@ typedef struct Brain {
     s32 pickupGoal; /* 0x28 */
     /** Goal bookkeeping counters. @behavior Resets MUST clear them. */
     s32 goalCounters[3]; /* 0x2C */
+    /** Goal search members, or the detour candidate list. @behavior A reader MUST use the view of the running behaviour. */
     union {
         struct {
             /** Search switch. @behavior Every reset MUST set it again. */
@@ -61,13 +62,13 @@ typedef struct Brain {
             s32 goalSlotsB[10]; /* 0x94 */
             /** Route phase. @behavior Followers MUST advance it as the route progresses. */
             s32 routeState; /* 0xBC */
-        };
+        }; /**< Goal search view. @behavior Goal updates MUST use these members. */
         struct {
             /** Number of candidate players of the detour. @behavior Readers MUST stop at this count. */
             s32 candidateCount; /* 0x38 */
             /** Candidate players of the detour. @behavior A null entry MUST end the list. */
             struct Player *candidates[33]; /* 0x3C */
-        };
+        }; /**< Detour candidate view. @behavior Detour steps MUST use these members. */
     };
     /** Scored legs of the detour. @behavior Index MUST stay below ten. */
     NavigationStage stages[10]; /* 0xC0 */
@@ -111,18 +112,21 @@ typedef struct Brain {
     s32 unusedAfterCombat;
     /** Set when an object chase arrives. @behavior Chase updates MUST raise it on arrival. */
     s32 arrived; /* 0x238 */
+    /** Burst wait and fire request share this word. @behavior A reader MUST use the member of its own update. */
     union {
         /** Burst is waiting. @behavior Alternating action updates MUST set it while waiting. */
         s32 waitingFlag; /* 0x23C */
         /** Fire is requested. @behavior The action update MAY raise it. */
         s32 fireRequested;
     };
+    /** Pursuit flag and held button frames share this word. @behavior A reader MUST use the member of its own update. */
     union {
         /** Pursuit wait ran out. @behavior Pursuit updates MUST raise it. */
         s32 pursuitEndedFlag; /* 0x240 */
         /** Frames the fire buttons stay held. @behavior Button updates MUST count it down. */
         s32 actionFlagFrames;
     };
+    /** Tracking reset words or ballistic aim values. @behavior A reset MUST clear all eight words. */
     union {
         /** Tracking words reset together. @behavior Resets MUST clear all eight. */
         f32 tracking[8]; /* 0x244 */
@@ -139,7 +143,7 @@ typedef struct Brain {
             f32 previousPitchDelta; /* 0x254 */
             /** Point being aimed at. @behavior MUST be set before the solver runs. */
             CVector3 targetPosition; /* 0x258 */
-        };
+        }; /**< Ballistic aim view. @behavior The solver MUST use these members. */
     };
     /** Distance to the aim point. @behavior A zero value MUST skip the arc test. */
     f32 trajectoryDistance; /* 0x264 */

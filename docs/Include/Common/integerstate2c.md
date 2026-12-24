@@ -26,11 +26,11 @@ Behavior:
 struct NavigationRawByteStorage
 ```
 
-No docblock yet.
+A byte window onto loaded navigation data.
 
 Behavior:
 
-- Raw byte window onto navigation data, accessed by indexing past its single declared byte.
+- Indexing MUST stay inside the loaded data.
 
 ### struct Shared_WeaponSlot
 
@@ -62,11 +62,11 @@ Behavior:
 struct AiConfig
 ```
 
-No docblock yet.
+Timing settings of one computer player action.
 
 Behavior:
 
-- AI action timing configuration with base and spread values for primary and alternate delays, durations, countdown and meter cooldown, plus pulse chance and meter threshold.
+- Each roll MUST add a spread share to its base.
 
 ## Functions
 

@@ -95,13 +95,13 @@ Spreads the eight radial measurements over successive calls, one ray per call.
 
 Behavior:
 
-- While frame is below 8 it measures reach and clearance for that ray and increments frame. At 8 it resets frame to 0 without measuring.
+- While `wheelRay` is below 8 it measures reach and clearance for that ray and increments `wheelRay`. At 8 it resets `wheelRay` to 0 without measuring.
 
 Parameters:
 
-- `probe`: Probe state holding the player pointer (clip) and ray index (frame).
+- `probe`: Probe state holding the player pointer and ray index.
 
-Returns: 0 when a ray was measured; 1 when probe or clip is NULL, or on the call that resets the index.
+Returns: 0 when a ray was measured; 1 when probe or its player is NULL, or on the call that resets the index.
 
 ### Wheel_GetDirectionSector
 

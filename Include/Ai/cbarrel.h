@@ -97,14 +97,23 @@ typedef struct Tracker {
  * @behavior A tracker records the kind, the target, the angle and the distances to what it aims at here.
  */
 typedef struct BarrelTargetInfo {
+    /** What the tracker aims at. @behavior MUST select how the angle was found. */
     s32 kind;
+    /** Aimed actor. @behavior MAY be null. */
     struct LevelActor *target;
+    /** Turn needed to face the goal. @behavior Steering MUST apply it. */
     f32 m_DeltaAngle;
+    /** Goal position. @behavior MUST be set for every kind. */
     CVector3 m_vTargetPos;
+    /** Goal position relative to the actor. @behavior MUST match the goal position. */
     CVector3 m_vDeltaTargetPos;
+    /** Distance to the goal. @behavior MUST be the length of the relative position. */
     f32 m_DistFrom;
+    /** Goal position on the floor plane. @behavior MUST have the actor height. */
     CVector3 m_vXZTargetPos;
+    /** Relative position on the floor plane. @behavior MUST ignore height. */
     CVector3 m_vXZDeltaTargetPos;
+    /** Flat distance to the goal. @behavior MUST ignore height. */
     f32 m_XZDistFrom;
 } BarrelTargetInfo;
 extern float g_barrelClearAimClearance;

@@ -91,9 +91,11 @@ extern float g_aiAggressionBaseScale;
 
 struct NavigationRawByteStorage;
 /**
- * @behavior Raw byte window onto navigation data, accessed by indexing past its single declared byte.
+ * A byte window onto loaded navigation data.
+ * @behavior Indexing MUST stay inside the loaded data.
  */
 struct NavigationRawByteStorage {
+    /** First byte of the storage. @behavior Readers MUST index from it within the loaded data. */
     char bytes[1];
 };
 
@@ -186,22 +188,37 @@ typedef struct AiCharacterDefinition {
     u32 loadout[4]; /* 0x4C */
 } AiCharacterDefinition;
 /**
- * @behavior AI action timing configuration with base and spread values for primary and alternate delays, durations, countdown and meter cooldown, plus pulse chance and meter threshold.
+ * Timing settings of one computer player action.
+ * @behavior Each roll MUST add a spread share to its base.
  */
 typedef struct AiConfig {
+    /** Base delay between attacks. @behavior Rolls MUST add it to the spread roll. */
     s32 primaryDelayBase; /* 0x0 */
+    /** Spread of that delay. @behavior Rolls MUST stay within it. */
     s32 primaryDelaySpread; /* 0x4 */
+    /** Base length of an attack. @behavior Rolls MUST add it to the spread roll. */
     s32 primaryDurationBase; /* 0x8 */
+    /** Spread of that length. @behavior Rolls MUST stay within it. */
     s32 primaryDurationSpread; /* 0xC */
+    /** Base countdown to the alternate phase. @behavior Rolls MUST add it to the spread roll. */
     s32 alternateCountdownBase; /* 0x10 */
+    /** Spread of that countdown. @behavior Rolls MUST stay within it. */
     s32 alternateCountdownSpread; /* 0x14 */
+    /** Pulse roll threshold. @behavior A pulse MUST need a roll above it. */
     s32 pulseChancePercent; /* 0x18 */
+    /** Base delay of the alternate phase. @behavior Rolls MUST add it to the spread roll. */
     s32 alternateDelayBase; /* 0x1C */
+    /** Spread of that delay. @behavior Rolls MUST stay within it. */
     s32 alternateDelaySpread; /* 0x20 */
+    /** Base length of the alternate phase. @behavior Rolls MUST add it to the spread roll. */
     s32 alternateDurationBase; /* 0x24 */
+    /** Spread of that length. @behavior Rolls MUST stay within it. */
     s32 alternateDurationSpread; /* 0x28 */
+    /** Base meter cooldown. @behavior Rolls MUST add it to the spread roll. */
     s32 meterCooldownBase; /* 0x2C */
+    /** Spread of that cooldown. @behavior Rolls MUST stay within it. */
     s32 meterCooldownSpread; /* 0x30 */
+    /** Meter roll threshold. @behavior A burst MUST need a roll above it. */
     s32 meterThreshold; /* 0x34 */
 } AiConfig;
 #endif

@@ -23,8 +23,9 @@
 
 /**
  * Draws a red translucent marker shape at a node's matrix.
- * @behavior If the node is active, appends matrix and render state commands to g_displayListCursor, rewrites the
- * four g_weaponRedMarkerVertices and draws two triangles; when node->extra is set also draws a red particle
+ * @behavior If the node's `overlayState` is set, appends matrix and render state commands to g_displayListCursor,
+ * rewrites the
+ * four g_weaponRedMarkerVertices and draws two triangles; when its `aimTarget` is set also draws a red particle
  * quad. Uses the g_lightingBufferIndex matrix copy.
  * @param object Marker actor holding the node.
  * @param drawContext Unused.
@@ -217,7 +218,7 @@ s32 Weaponai_NextAvailableWeapon(ObjectWeaponsNextAvailableWeapon *player) {
 /**
  * Per-frame weapon update: ticks timers, handles a pending switch and runs the weapon callbacks.
  * @behavior Returns while the owner is stunned. Reaction flag 0x2000 scales the frame time for this update.
- * Counts down cooldown and charge, clears the actor's stateFlag, requests state 1 for action code 1 or a changed
+ * Counts down cooldown and charge, clears the actor's `team`, requests state 1 for action code 1 or a changed
  * weapon, calls the hook and weapon callbacks, updates the held model and restores the frame time.
  * @param actorStorage Weapon marker actor with its owner.
  * @param stateController Weapon fire state.

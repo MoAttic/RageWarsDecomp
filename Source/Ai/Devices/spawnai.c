@@ -156,7 +156,7 @@ static __inline__ s32 copySpawnId(s32 id) {
  * Spawns one model effect for a spawner and charges it against the spawner's budget.
  * @behavior Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes
  * `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful
- * SetN64_SpawnModelEffect (with `owner->spawn` as the live counter) it zeroes the effect's state, decrements
+ * SetN64_SpawnModelEffect (with `owner->motion.animation` as the live counter) it zeroes the effect's state, decrements
  * `owner->motion.remainingCount` and spawns effect group 285 on it.
  * @param object Spawning actor, which supplies the rotation.
  * @param id Model id.
@@ -220,7 +220,8 @@ static __inline__ void spawnSelected(SpawnDispatchObject *object, SpawnDispatchO
 
 /**
  * Spawns one scene effect for a spawner and charges it against the spawner's budget.
- * @behavior Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->spawn` as the live
+ * @behavior Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->motion.animation` as the
+ * live
  * counter; decrements `owner->motion.remainingCount` when an effect results.
  * @param object Spawning actor.
  * @param owner The spawner's state record.
@@ -240,7 +241,8 @@ static __inline__ void spawnParticles(SpawnDispatchObject *object, SpawnDispatch
 
 /**
  * Spawns a particle group for a spawner and charges each particle against the spawner's budget.
- * @behavior Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->spawn` as the live
+ * @behavior Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->motion.animation` as the
+ * live
  * counter, then subtracts the returned number from `owner->motion.remainingCount`.
  * @param object Spawning actor.
  * @param owner The spawner's state record.

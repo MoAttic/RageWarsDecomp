@@ -192,10 +192,10 @@ void Wheel_MeasureWheelClearance(Player *player, s32 wheel);
 
 /**
  * Spreads the eight radial measurements over successive calls, one ray per call.
- * @behavior While frame is below 8 it measures reach and clearance for that ray and increments frame. At 8 it
- *    resets frame to 0 without measuring.
- * @param probe Probe state holding the player pointer (clip) and ray index (frame).
- * @return 0 when a ray was measured; 1 when probe or clip is NULL, or on the call that resets the index.
+ * @behavior While `wheelRay` is below 8 it measures reach and clearance for that ray and increments
+ *    `wheelRay`. At 8 it resets `wheelRay` to 0 without measuring.
+ * @param probe Probe state holding the player pointer and ray index.
+ * @return 0 when a ray was measured; 1 when probe or its player is NULL, or on the call that resets the index.
  */
 int Wheel_AdvanceWheelProbe(WheelProbeClipState *probe) {
     if (probe == 0) {

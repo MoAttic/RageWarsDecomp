@@ -321,7 +321,8 @@ void Action_RaiseMotionSpeed(void *ownerActor, char *object, float value) {
 /**
  * Tests whether the actor's current animation has reached a given fraction of its length.
  * @behavior Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next
- * animation must equal `cell->pos` (the state's chosen animation), and then either `cell->open` (finished cycles)
+ * animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.contactTeam` (the state's chosen animation), and
+ * then either `cell->motion.actionPending` (finished cycles)
  * is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend
  * frames against blend time while blending with fewer than 3 frames).
  * @param actor The level actor, viewed as a hit context.

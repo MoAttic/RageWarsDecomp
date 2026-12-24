@@ -82,7 +82,7 @@ Installs the handlers of a damageable actor and resets its draw selectors.
 
 Behavior:
 
-- Stores the damage state table and the update, draw and hit entries in the state record, sets its `spawn` word (0x124) to 0 and copies the actor's `renderPass` to `remaining` (0x128).
+- Stores the damage state table and the update, draw and hit entries in the state record, sets `motion.animation` to 0 and copies the actor's `renderPass` to `motion.remainingCount`.
 
 Parameters:
 

@@ -4137,7 +4137,7 @@ int Playerai_BeginRoundEnd(char *forcePlayerList) {
  * Ends the running round and puts every player into the round end state.
  * @behavior Does nothing unless counters elapsed and state are both 0. Sets controller mode 0. In team play sets
  * round to 1 and enters state 21 only if round was 0; otherwise sets elapsed to 1 and enters state 21. Then raises
- * g_playerRoundEndSignal and sets roundEndTimer 0 and roundFlags[1] on every player.
+ * g_playerRoundEndSignal and sets playerStateDirty to 0 and roundFlags[1] on every player.
  * @param roundContext Round with the player list.
  */
 void Playerai_EndRound(void *roundContext) {
@@ -4199,7 +4199,7 @@ void *Playerai_FindPlayerWithMarker(char *object) {
 
 /**
  * Stops all rumble on every player's controller.
- * @behavior For each player frees the controller's rumble pool nodes and clears its word at 0xD0.
+ * @behavior For each player frees the controller's rumble pool nodes and clears its `pakAmount`.
  * @param object Context with the player list head.
  * @hazard Each player's weaponAnimation controller pointer is used without a NULL check.
  */

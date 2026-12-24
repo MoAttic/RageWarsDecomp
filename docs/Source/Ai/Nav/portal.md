@@ -57,17 +57,17 @@ Parameters:
 void Portal_UpdateCountedEffectAction(Brain *controller, AiConfig *config);
 ```
 
-Pointer hazard: controller->targetView is dereferenced without a NULL check.
+Pointer hazard: controller->target is dereferenced without a NULL check.
 
 Waits until enough of the player's type 1007 or 1054 effects exist, then triggers them when they reach the target.
 
 Behavior:
 
-- While phaseCountdown is positive it rerolls waitTimer from the first wait values and decrements. At 0 it counts the effects (a count of 3 lowers waitTimer to 3); below waitTimer it sets the word at 0x23C (fire requested) and returns, else it sets phaseCountdown to -1 and rolls the second wait. Afterwards waitTimer ticks down and is forced to 0 when the mean effect position, at the target's height, is within g_alternatingActionTargetRange (squared) of the target. At 0 it sets actionFlagFrames to 1 and calls Portal_InitializeRandomActionSettings.
+- While `actionDelay` is positive it rerolls `actionDuration` from the primary wait values and decrements it. At 0 it counts the effects (a count of 3 lowers `actionDuration` to 3); below `actionDuration` it sets `waitingFlag` and returns, else it sets `actionDelay` to -1 and rolls the alternate wait. Afterwards `actionDuration` ticks down and is forced to 0 when the mean effect position, at the target's height, is within g_alternatingActionTargetRange (squared) of the target. At 0 it sets actionFlagFrames to 1 and calls Portal_InitializeRandomActionSettings.
 
 Parameters:
 
-- `controller`: Controller viewed as counted-effect state; its first word is the owning player.
+- `controller`: Controller of the computer player; its player and target MUST be set.
 - `config`: Action configuration record giving the two wait bases and spreads.
 
 ### Portal_UpdateMeterGatedActionBurst

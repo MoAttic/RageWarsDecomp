@@ -62,11 +62,11 @@ Behavior:
 struct BallisticResourceKeys
 ```
 
-No docblock yet.
+The resource key section of the ballistic pack.
 
 Behavior:
 
-- Ballistic resource section returned by SetN64_GetPackSection for selector 1. Holds a tag, a count and the array of resource keys.
+- The solver MUST load it by selector 1.
 
 ### struct BallisticResourceRecords
 
@@ -74,11 +74,11 @@ Behavior:
 struct BallisticResourceRecords
 ```
 
-No docblock yet.
+The particle record section of the ballistic pack.
 
 Behavior:
 
-- Ballistic resource section returned by SetN64_GetPackSection for selector 2. Holds a tag, a count and the array of particle descriptors.
+- The solver MUST load it by selector 2.
 
 ## Functions
 

@@ -196,13 +196,13 @@ Returns: The result of the stage handler called, or 1 for any other stage. 0 ask
 s32 Nav_AppendDirectionalRouteStage(SelectionNavAppendDirectionalRouteStage *sel);
 ```
 
-Pointer hazard: The stage index is not bounded to the ten entries of stages and dirs. The link's end point stays null when no kind 6 link leaves sel->id, and is then read.
+Pointer hazard: The stage index is not bounded to the ten entries of `stages` and `directions`. The link's end point stays null when no kind 6 link leaves `brain.selection`, and is then read.
 
 Scores one kind 6 link leaving the chosen node by its distance to the goal and its direction from the candidates.
 
 Behavior:
 
-- Takes the stageCount-th kind 6 link from sel->id, storing its ends in stages[stageCount - 1]. Multiplies component by component the unit vectors from each listed player to the link's end, sums the components (made positive for a single player), stores that times the squared distance to sel->node, and increments stageCount.
+- Takes kind 6 link number `brain.stage` (counted from 1) leaving `brain.selection` and stores its ends in `brain.stages[brain.stage - 1]`. Multiplies component by component the unit vectors from each listed player to the link's end, sums the components (made positive for a single player), stores that times the squared distance to the `brain.destination` node, and increments `brain.stage`.
 
 Parameters:
 
@@ -216,15 +216,15 @@ Returns: Always 0.
 s32 Nav_InsertPickupRouteNode(SelectionNavAppendDirectionalRouteStage *sel);
 ```
 
-Original bug: The loop never records a best score, so it keeps the last positive stage, not the highest. It also runs over objectCount, the number of candidate players, rather than the number of stages filled.
+Original bug: The loop never records a best score, so it keeps the last positive stage, not the highest. It also runs over `brain.candidateCount`, the number of candidate players, rather than the number of stages filled.
 
-Pointer hazard: objectCount is not bounded to the ten entries of stages and dirs.
+Pointer hazard: `brain.candidateCount` is not bounded to the ten entries of `stages` and `directions`.
 
 Splices the end node of a scored kind 6 link into the route queue and sets an aim point beside it.
 
 Behavior:
 
-- Picks a stage with a positive score, checks that its end node is linked from both sel->id and the queued node after it, inserts it after sel->id in ids, and stores in result its point plus the mean of dirs times the search node's scale. Sets lastNode and increments stageCount. On failure clears failed and adds 20 to stageCount.
+- Picks a stage with a positive `distance`, checks that its end node is linked from both `brain.selection` and the queued node after it, inserts it after `brain.selection` in `brain.recentNodes`, and stores in `brain.home` its point plus the mean of `brain.directions` times the search node's `radius`. Sets `brain.lastNode` and increments `brain.stage`. On failure clears `brain.matches` and adds 20 to `brain.stage`.
 
 Parameters:
 
@@ -238,13 +238,13 @@ Returns: 0 when the node was inserted, otherwise 1.
 s32 Nav_ComputeScaledPointCentroid(ObjNavComputeScaledPointCentroid *request);
 ```
 
-Pointer hazard: count is not bounded to the ten entries of points, and the search node is not null checked.
+Pointer hazard: `brain.candidateCount` is not bounded to the ten entries of `directions`, and the search node is not null checked.
 
 Sets the aim point to the inserted node's position offset by the average of the stored direction vectors.
 
 Behavior:
 
-- Averages the first count entries of points, scales the average by g_pointCentroidUnitScale and by the scale value of search node infoIndex, adds that node's position and writes result. Writes nothing when count is 0.
+- Averages the first `brain.candidateCount` entries of `brain.directions`, scales the average by g_pointCentroidUnitScale and by the scale of search node `brain.lastNode`, adds that node's position and writes `brain.home`. Writes nothing when `brain.candidateCount` is 0.
 
 Parameters:
 
@@ -262,7 +262,7 @@ Chooses the first queued route node that has a kind 6 link leaving it.
 
 Behavior:
 
-- Sets node to -1 and pending to 0, then tests the four queued nodes in order against every link. On the first kind 6 link from one of them, increments hits (the stage number) and stores that node in node.
+- Sets `brain.selection` to -1 and `brain.matches` to 0, then tests the four queued nodes in order against every link. On the first kind 6 link from one of them, increments `brain.stage` and stores that node in `brain.selection`.
 
 Parameters:
 
@@ -278,7 +278,7 @@ s32 Nav_RefineBallisticAim(ActorRec *actor);
 
 Original bug: A converged secondary pass stores its offset in pitchDelta, not previousPitchDelta, so it replaces the primary offset. previousPitchDelta is written by a direct aim or when the secondary pass runs out of iterations.
 
-Pointer hazard: actor->instance is read before actor is tested for null.
+Pointer hazard: actor->brain.player is read before actor is tested for null.
 
 Solves the launch pitch that carries the current weapon's projectile to the target, one bisection step per call.
 
@@ -527,7 +527,7 @@ Routes the computer player to a pickup with object id 3031.
 
 Behavior:
 
-- Resets the search, adds the id 3031 nodes as goals and searches from the current node. On success writes destination, routeObject and routeNodes; with no node or no path clears routeObject and sets routeState to -1.
+- Resets the search, adds the id 3031 nodes as goals and searches from the current node. On success writes destination, routeObject and recentNodes; with no node or no path clears routeObject and sets routeState to -1.
 
 Parameters:
 
@@ -778,11 +778,11 @@ Chooses which weapon a computer player should switch to from one of its characte
 
 Behavior:
 
-- Returns for non computer players; state 14 defers to Nav_RequestRandomArmedWeapon. Gathers enabled slots with ammo, filtered by difficulty. When the held weapon qualifies it is usually kept (changed about 21 percent of the time). Else picks at random into weapon and clears switchTimer if it differs from the held one.
+- Returns for non computer players; state 14 defers to Nav_RequestRandomArmedWeapon. Gathers enabled slots with ammo, filtered by difficulty. When the held weapon qualifies it is usually kept (changed about 21 percent of the time). Else picks at random into weapon and clears `brain.actionDelay` if it differs from the held one.
 
 Parameters:
 
-- `brain`: AI controller view whose player and switch timer are used.
+- `brain`: AI controller view whose player and action delay are used.
 - `ammo`: Eight slot enable words of the chosen group; 0 excludes the slot.
 
 Note: Difficulty 0 (and invalid values, reset to 0) drops weapon class 1 and 2 and maps kind 6 to 5; 1 drops class 2; 2 allows all. Weapons 0 and 1 are never filtered.
@@ -1251,7 +1251,7 @@ Enter routine of the object chase state.
 
 Behavior:
 
-- Clears the chased object (offset 0x68), arrived and the handler index, then calls Scaled_ResetBehaviorState.
+- Clears `routeObject`, the chased object, arrived and the handler index, then calls Scaled_ResetBehaviorState.
 
 Parameters:
 

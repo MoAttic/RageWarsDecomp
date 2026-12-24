@@ -188,7 +188,7 @@ Spawns one model effect for a spawner and charges it against the spawner's budge
 
 Behavior:
 
-- Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful SetN64_SpawnModelEffect (with `owner->spawn` as the live counter) it zeroes the effect's state, decrements `owner->motion.remainingCount` and spawns effect group 285 on it.
+- Skips id 3031 while CTF is on and a player carries the flag. In controller mode 1, id 5000 becomes `g_currentStagePreset->recorded + 5000`, and nothing spawns if that is 5000. On a successful SetN64_SpawnModelEffect (with `owner->motion.animation` as the live counter) it zeroes the effect's state, decrements `owner->motion.remainingCount` and spawns effect group 285 on it.
 
 Parameters:
 
@@ -228,7 +228,7 @@ Spawns one scene effect for a spawner and charges it against the spawner's budge
 
 Behavior:
 
-- Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->spawn` as the live counter; decrements `owner->motion.remainingCount` when an effect results.
+- Calls Animpool_SpawnSceneEffect with the object's scale and rotation and `owner->motion.animation` as the live counter; decrements `owner->motion.remainingCount` when an effect results.
 
 Parameters:
 
@@ -250,7 +250,7 @@ Spawns a particle group for a spawner and charges each particle against the spaw
 
 Behavior:
 
-- Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->spawn` as the live counter, then subtracts the returned number from `owner->motion.remainingCount`.
+- Calls Particle_SpawnEffectGroup with the object as source and owner and `owner->motion.animation` as the live counter, then subtracts the returned number from `owner->motion.remainingCount`.
 
 Parameters:
 

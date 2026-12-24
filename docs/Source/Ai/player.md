@@ -1105,7 +1105,7 @@ Ends the running round and puts every player into the round end state.
 
 Behavior:
 
-- Does nothing unless counters elapsed and state are both 0. Sets controller mode 0. In team play sets round to 1 and enters state 21 only if round was 0; otherwise sets elapsed to 1 and enters state 21. Then raises g_playerRoundEndSignal and sets roundEndTimer 0 and roundFlags[1] on every player.
+- Does nothing unless counters elapsed and state are both 0. Sets controller mode 0. In team play sets round to 1 and enters state 21 only if round was 0; otherwise sets elapsed to 1 and enters state 21. Then raises g_playerRoundEndSignal and sets playerStateDirty to 0 and roundFlags[1] on every player.
 
 Parameters:
 
@@ -1141,7 +1141,7 @@ Stops all rumble on every player's controller.
 
 Behavior:
 
-- For each player frees the controller's rumble pool nodes and clears its word at 0xD0.
+- For each player frees the controller's rumble pool nodes and clears its `pakAmount`.
 
 Parameters:
 

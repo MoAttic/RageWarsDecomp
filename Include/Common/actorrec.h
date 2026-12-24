@@ -84,19 +84,27 @@ struct WeightSource;
 #include "Common/ballisticparams.h"
 #include "Common/resident_event_handler.h"
 /**
- * @behavior Ballistic resource section returned by SetN64_GetPackSection for selector 1. Holds a tag, a count and the array of resource keys.
+ * The resource key section of the ballistic pack.
+ * @behavior The solver MUST load it by selector 1.
  */
 typedef struct BallisticResourceKeys {
+    /** Section tag. @behavior Readers MAY ignore it. */
     s32 tag;
+    /** Number of keys. @behavior Indexing MUST stay below it. */
     s32 count;
+    /** First resource key. @behavior The array MUST continue past the struct. */
     u32 keys[1];
 } BallisticResourceKeys;
 /**
- * @behavior Ballistic resource section returned by SetN64_GetPackSection for selector 2. Holds a tag, a count and the array of particle descriptors.
+ * The particle record section of the ballistic pack.
+ * @behavior The solver MUST load it by selector 2.
  */
 typedef struct BallisticResourceRecords {
+    /** Section tag. @behavior Readers MAY ignore it. */
     s32 tag;
+    /** Number of records. @behavior Indexing MUST stay below it. */
     s32 count;
+    /** First particle record. @behavior The array MUST continue past the struct. */
     Shared_ParticleDesc records[1];
 } BallisticResourceRecords;
 

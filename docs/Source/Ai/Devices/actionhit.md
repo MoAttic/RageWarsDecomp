@@ -294,7 +294,7 @@ Tests whether the actor's current animation has reached a given fraction of its 
 
 Behavior:
 
-- Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next animation must equal `cell->pos` (the state's chosen animation), and then either `cell->open` (finished cycles) is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend frames against blend time while blending with fewer than 3 frames).
+- Passes when `actor->forced` (the animation count at 0xE6) is 1. Otherwise both the current and next animation (`teamIdFirst`, `teamIdSecond`) must equal `cell->motion.contactTeam` (the state's chosen animation), and then either `cell->motion.actionPending` (finished cycles) is nonzero with no blend running (flag 0x400), or the scaled frame count is not above the animation time (blend frames against blend time while blending with fewer than 3 frames).
 
 Parameters:
 

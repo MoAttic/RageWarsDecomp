@@ -54,13 +54,13 @@ Parameters:
 void Device_DrawSpawnedModel(void *levelActor, void *spawnDispatchOwner, void *modelLookup);
 ```
 
-Pointer hazard: The shift count `owner->spawn` is not range checked.
+Pointer hazard: The shift count `owner->motion.animation` is not range checked.
 
 Draws an actor's model with the part selected by its state record.
 
 Behavior:
 
-- Sets the actor's `mask` to `1 << owner->spawn`. When `lookup->drawModel` is nonzero, queues one model instance with the current lighting buffer and `owner->remaining` as the last argument.
+- Sets the actor's `mask` to `1 << owner->motion.animation`. When `lookup->drawModel` is nonzero, queues one model instance with the current lighting buffer and `owner->motion.remainingCount` as the last argument.
 
 Parameters:
 

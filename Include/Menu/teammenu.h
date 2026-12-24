@@ -26,11 +26,17 @@ struct Player;
  * @behavior Describes one weapon on the wheel, its enabled state and its rotation, spin and scale, which the wheel animates and draws.
  */
 typedef struct CBarrelWeapon_t {
+    /** Weapon id of the slot. @behavior MUST name the weapon the slot selects. */
     s32 m_Weapon;
+    /** Weapon information. @behavior MUST be read for drawing. */
     void *m_pInfo;
+    /** Slot can be chosen. @behavior A zero slot MUST NOT be selected. */
     s32 m_bEnabled;
+    /** Angle of the slot. @behavior Drawing MUST place the icon by it. */
     f32 m_Rot;
+    /** Spin of the icon. @behavior Drawing MUST apply it. */
     f32 m_Spin;
+    /** Scale of the icon. @behavior Drawing MUST apply it. */
     f32 m_Scale;
 } CBarrelWeapon;
 /**
@@ -38,19 +44,33 @@ typedef struct CBarrelWeapon_t {
  * @behavior Runs the weapon selection wheel a player opens in play, which tracks the opening, the highlighted weapon and the quick select.
  */
 typedef struct CBarrel_t {
+    /** Phase of the wheel. @behavior Updates MUST switch on it. */
     s32 m_Mode;
+    /** Time in the phase. @behavior Phase changes MUST reset it. */
     f32 m_Time;
+    /** Opacity of the wheel. @behavior Drawing MUST apply it. */
     f32 m_Alpha;
+    /** Rotation of the wheel. @behavior Turning MUST update it. */
     f32 m_Rot;
+    /** Turn direction. @behavior Turning MUST follow it. */
     s32 m_Dir;
+    /** Highlight glow phase. @behavior Drawing MUST pulse by it. */
     f32 m_Glow;
+    /** Number of weapons listed. @behavior Index MUST stay below it. */
     s32 CurrentWeaponListSize;
+    /** The listed weapon slots. @behavior Index MUST stay below 36. */
     CBarrelWeapon m_WeaponList[36];
+    /** Highlighted slot. @behavior MUST name a listed slot. */
     s32 m_Selected;
+    /** Quick selection state. @behavior MAY bypass the open wheel. */
     s32 m_QuickSelect;
+    /** Wheel was opened by a button. @behavior Closing MUST honor it. */
     s32 m_ButtonAWheel;
+    /** Slot shown on the display. @behavior Drawing MUST mark it. */
     s32 m_DisplaySlot;
+    /** Wheel was set up under water. @behavior Updates MUST rebuild on a change. */
     s32 m_UnderwaterWhenSetup;
+    /** Index of the last frame. @behavior Updates MUST compare it to detect a move. */
     s32 m_WheelIndexLastFrame;
 } CBarrel;
 
@@ -79,11 +99,17 @@ struct Item;
  * @behavior Places one weapon icon on the wheel.
  */
 struct Item {
+    /** Wheel slot of the item. @behavior MUST name a listed slot. */
     s32 slot;
+    /** Weapon the item shows. @behavior MUST select the icon. */
     s32 weapon;
+    /** Position on the wheel. @behavior Drawing MUST project it. */
     CVector3 position;
+    /** Icon image id. @behavior MUST be drawn. */
     s32 icon;
+    /** Icon width. @behavior Drawing MUST apply it. */
     f32 width;
+    /** Icon height. @behavior Drawing MUST apply it. */
     f32 height;
 };
 
@@ -170,10 +196,15 @@ struct TeamMenuIcon;
  * @behavior Places one team icon on the wheel.
  */
 struct TeamMenuIcon {
+    /** Team slot of the icon. @behavior MUST stay below four. */
     s32 slot;
+    /** Position on the wheel. @behavior Drawing MUST project it. */
     CVector3 position;
+    /** Icon image id. @behavior MUST be drawn. */
     s32 icon;
+    /** Icon width. @behavior Drawing MUST apply it. */
     f32 width;
+    /** Icon height. @behavior Drawing MUST apply it. */
     f32 height;
 };
 

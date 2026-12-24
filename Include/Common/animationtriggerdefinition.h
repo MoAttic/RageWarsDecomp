@@ -18,16 +18,25 @@ struct Player;
 #include "Ai/player_symbols.h"
 #include "Engine/trigger_links.h"
 /**
- * @behavior Animation trigger definition. Holds flags, an enabled word, animation ids and minimum and maximum delay bounds, where movement definitions carry event masks instead.
+ * Trigger settings of an actor: flags, animation ids and delay bounds.
+ * @behavior Delays MUST be rolled between the two bounds.
  */
 typedef struct AnimationTriggerDefinition {
+    /** Trigger flags. @behavior MUST select the trigger conditions. */
     s32 flags;
+    /** Spawn kind switch. @behavior Zero MUST require both animation ids. */
     s32 enabled;
+    /** Halfword no trigger code reads. @behavior Readers MUST NOT depend on it. */
     s16 unusedAfterEnabled;
+    /** Live spawn limit. @behavior Spawning MUST stop at this count. */
     s16 animation;
+    /** Shortest delay. @behavior MUST NOT exceed the longest delay. */
     f32 delayMinimum;
+    /** Longest delay. @behavior The delay MUST be rolled below it. */
     f32 delayMaximum;
+    /** First animation id. @behavior -1 MUST block a spawn of kind 0. */
     s16 firstAnimation;
+    /** Second animation id. @behavior -1 MUST block a spawn of kind 0. */
     s16 secondAnimation;
 } AnimationTriggerDefinition;
 /**
@@ -280,17 +289,23 @@ struct ActorActionDescriptor;
 
 
 /**
- * @behavior Pair of 16 bit values holding a high half and a sound id for the 0x5324 spawn effect layout.
+ * A sound word split in halves, 0x5324 layout.
+ * @behavior The low half MUST name the sound.
  */
 typedef struct {
+    /** Upper half of the sound word. @behavior Sound playback MUST NOT use it. */
     s16 hi;
+    /** Sound id. @behavior MUST be passed to sound playback. */
     s16 id;
 } Half5324;
 /**
- * @behavior Overlays a whole 32 bit word on its high and sound id halves for the 0x5324 spawn effect layout.
+ * A sound word read whole or in halves, 0x5324 layout.
+ * @behavior -1 in the whole word MUST mean no sound.
  */
 typedef union {
+    /** Whole sound word. @behavior -1 MUST mean no sound. */
     s32 whole;
+    /** Halves of the sound word. @behavior The low half MUST name the sound. */
     Half5324 half;
 } Word5324;
 /**
@@ -326,10 +341,13 @@ typedef struct {
     Rec5324 r;
 } Hold5324;
 /**
- * @behavior Position of the 0x5324 spawn object, readable as a vector or as a triple.
+ * An actor position as a vector or three words, 0x5324 layout.
+ * @behavior Both members MUST describe the same point.
  */
 typedef union {
+    /** Position as a vector. @behavior Sounds MUST use it. */
     CVector3 v;
+    /** Position as three words. @behavior Effects MUST receive it by value. */
     Triple t;
 } Pos5324;
 /**
@@ -358,17 +376,23 @@ struct Player;
 struct Shared_World;
 
 /**
- * @behavior Pair of 16 bit values holding a high half and a sound id for the 0x54E0 spawn effect layout.
+ * A sound word split in halves, 0x54E0 layout.
+ * @behavior The low half MUST name the sound.
  */
 typedef struct {
+    /** Upper half of the sound word. @behavior Sound playback MUST NOT use it. */
     s16 hi;
+    /** Sound id. @behavior MUST be passed to sound playback. */
     s16 id;
 } Half54E0;
 /**
- * @behavior Overlays a whole 32 bit word on its high and sound id halves for the 0x54E0 spawn effect layout.
+ * A sound word read whole or in halves, 0x54E0 layout.
+ * @behavior -1 in the whole word MUST mean no sound.
  */
 typedef union {
+    /** Whole sound word. @behavior -1 MUST mean no sound. */
     s32 whole;
+    /** Halves of the sound word. @behavior The low half MUST name the sound. */
     Half54E0 half;
 } Word54E0;
 /**
@@ -400,10 +424,13 @@ typedef struct {
     Rec54E0 r;
 } Hold54E0;
 /**
- * @behavior Position of the 0x54E0 spawn object, readable as a vector or as a triple.
+ * An actor position as a vector or three words, 0x54E0 layout.
+ * @behavior Both members MUST describe the same point.
  */
 typedef union {
+    /** Position as a vector. @behavior Sounds MUST use it. */
     CVector3 v;
+    /** Position as three words. @behavior Effects MUST receive it by value. */
     Triple t;
 } Pos54E0;
 /**
@@ -519,9 +546,15 @@ typedef struct {
     ActorMotionState motion;
 } SpawnDispatchOwner;
 /**
- * @behavior Configuration of a spawn dispatch. Exposes the enabled byte at offset 0x1D.
+ * Game settings as spawn dispatch reads them.
+ * @behavior Dispatch MUST test the pickup switch.
  */
-typedef struct { u8 header[0x1D]; u8 enabled; } SpawnDispatchConfig;
+typedef struct {
+    /** Common settings bytes. @behavior Readers MUST NOT depend on them. */
+    u8 header[0x1D];
+    /** Pickup table switch. @behavior A nonzero switch MUST use the fixed pickup tables. */
+    u8 enabled;
+} SpawnDispatchConfig;
 extern s32 Player_IsAmmoPickupBelowCapacity(void *context, s32 pickupType);
 extern int Playerai_IsHealthBelowThreshold(struct Player *object, s32 choiceId);
 
